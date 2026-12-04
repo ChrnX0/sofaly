@@ -159,19 +159,23 @@ object MidiaRecente {
         val sub = listOf(MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE, MediaMetadata.METADATA_KEY_ALBUM)
             .firstNotNullOfOrNull { k -> md.getString(k)?.takeIf { it.isNotBlank() && it != titulo } } ?: ""
         val pos = posicaoAgora(st.position, st.lastPositionUpdateTime, st.playbackSpeed.takeIf { it > 0f } ?: 1f, tocando, SystemClock.elapsedRealtime())
-        val perfil = runCatching { br.paulo.tvlauncher.family.Perfil.chaveDados(app) }.getOrDefault("")
-        val r = Registro(pacote, titulo.trim(), sub.trim(), pos, md.getLong(MediaMetadata.METADATA_KEY_DURATION).coerceAtLeast(0), System.currentTimeMillis(), perfil)
-        // A capa só é copiada quando o título muda (a mesma música/episódio não regrava a cada pausa). Título novo sem
-        // capa apaga a velha (senão o episódio novo apareceria com a arte do anterior).
+        val duracao = md.getLong(MediaMetadata.METADATA_KEY_DURATION).coerceAtLeast(0)
+        val quando = System.currentTimeMillis()
         ultimaEscrita[pacote] = chaveEscrita to SystemClock.elapsedRealtime()
-        val mudou = tituloDaCapa["$pacote@$perfil"] != r.titulo
-        tituloDaCapa["$pacote@$perfil"] = r.titulo
-        val capa = if (mudou) listOf(MediaMetadata.METADATA_KEY_ART, MediaMetadata.METADATA_KEY_ALBUM_ART, MediaMetadata.METADATA_KEY_DISPLAY_ICON)
-            .firstNotNullOfOrNull { k -> md.getBitmap(k) }?.let { reduzir(it) } else null
+        // O perfil dos dados vem de um arquivo (Perfil.chaveDados): lido já no Fundo, junto com o resto do disco
+        // (caça 03/12/2026: era relido aqui, na thread principal, a cada título novo).
         Fundo.rodar("midia-recente") {
             runCatching {
+                val perfil = runCatching { br.paulo.tvlauncher.family.Perfil.chaveDados(app) }.getOrDefault("")
+                val r = Registro(pacote, titulo.trim(), sub.trim(), pos, duracao, quando, perfil)
                 synchronized(trava) {
+                    // A capa só é copiada quando o título muda (a mesma música/episódio não regrava a cada pausa). Título
+                    // novo sem capa apaga a velha (senão o episódio novo apareceria com a arte do anterior).
+                    val mudou = tituloDaCapa["$pacote@$perfil"] != r.titulo
+                    tituloDaCapa["$pacote@$perfil"] = r.titulo
                     if (mudou) {
+                        val capa = listOf(MediaMetadata.METADATA_KEY_ART, MediaMetadata.METADATA_KEY_ALBUM_ART, MediaMetadata.METADATA_KEY_DISPLAY_ICON)
+                            .firstNotNullOfOrNull { k -> md.getBitmap(k) }?.let { reduzir(it) }
                         // Grava ao lado e troca de uma vez: a cruz pode ler a capa enquanto ela é escrita (JPEG pela metade).
                         val destino = arqCapa(app, pacote, perfil)
                         if (capa != null) {

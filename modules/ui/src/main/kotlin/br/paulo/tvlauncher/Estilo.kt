@@ -200,8 +200,11 @@ object Estilo {
     /** Fio que separa as opções de uma lista (régua: separar por fio, não por caixa): branco a 12%. */
     const val FIO = 0x1FFFFFFF
 
-    /** O jeito de foco escolhido (Ajuste fino > Foco). Lido a cada mudança de foco: trocar vale na hora. */
-    fun focoAtual(ctx: Context): br.paulo.tvlauncher.settings.FocusStyle = br.paulo.tvlauncher.settings.FocusStyle.ler(ctx)
+    /**
+     * O jeito de foco escolhido (Ajuste fino > Foco). Lido a cada mudança de foco: trocar vale na hora. O perfil ativo
+     * vem da memória ([br.paulo.tvlauncher.settings.FocusStyle.lerNoFoco]): o arquivo dele não é aberto a cada tecla.
+     */
+    fun focoAtual(ctx: Context): br.paulo.tvlauncher.settings.FocusStyle = br.paulo.tvlauncher.settings.FocusStyle.lerNoFoco(ctx)
 
     /**
      * O traço do foco [FocusStyle.LINE] (Paulo, 22/11/2026): laranja, VERTICAL (horizontal parecia barra de progresso),

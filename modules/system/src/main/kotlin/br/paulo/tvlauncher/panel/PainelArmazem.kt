@@ -102,7 +102,9 @@ object PainelArmazem {
     fun definirDesligadoPorErros(ctx: Context, sim: Boolean) {
         val ed = prefs(ctx).edit().putBoolean("desligado_por_erros", sim)
         if (!sim) ed.putInt("falhas", 0)   // religar pelas Configurações zera a contagem de PIN errado
-        ed.commit()   // commit (no disco já): o "desligado por 20 erros" não pode se perder se o processo morrer logo depois
+        // Desligar: commit (no disco já), o "desligado por 20 erros" não pode se perder se o processo morrer logo depois
+        // (vem da thread do servidor do painel). Religar vem do clique nas Configurações, na thread da tela: apply().
+        if (sim) ed.commit() else ed.apply()
     }
 
     fun podeLigar(ctx: Context): Boolean = ligado(ctx) && temPin(ctx) && !desligadoPorErros(ctx)

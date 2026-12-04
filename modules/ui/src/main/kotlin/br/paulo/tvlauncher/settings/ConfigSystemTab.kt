@@ -284,84 +284,18 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
     // Limpeza de apps de fábrica (Debloat.kt, 05/11/2026): só os apps já testados nesta TV, com desfazer.
     // Chave ligada = app visível (como na seção de cima).
     secao(c, getString(R.string.cl_limpeza))
-    val limpaveis = Debloat.disponiveis(this)
-    val sugeridas = DebloatCatalog.sugestoes(this)
-    if (limpaveis.isEmpty() && sugeridas.isEmpty()) c.addView(info(getString(R.string.cl_nenhum_liberado), getString(R.string.cl_nenhum_liberado_det)), lp())
-    limpaveis.forEach { item ->
-        lateinit var linhaApp: LinhaCfg
-        linhaApp = linha(nomeDebloat(item), getString(R.string.cl_ocultar_perde, perdeDebloat(item)), chave = !TvOwner.isHidden(this, item.pacote)) {
-            val app = applicationContext
-            Fundo.rodar {   // fora da thread da tela (sem Device Owner vai pelo shell, ver Congelar.kt)
-                val ocultar = !TvOwner.isHidden(app, item.pacote)
-                val mudou = Debloat.definir(app, item.pacote, ocultar)
-                val ocultoAgora = TvOwner.isHidden(app, item.pacote)
-                // Elevação 2.11: a limpeza desfaz pela ação contrária (mostrar o que ocultou e vice-versa).
-                if (mudou) Desfazer.registrarLimpeza(app, item.pacote, nomeDebloat(item), ocultar)
-                runOnUiThread {
-                    if (isDestroyed) return@runOnUiThread
-                    if (mudou) linhaApp.ligado(!ocultoAgora)
-                    else linhaApp.detalhe(getString(R.string.cl_nao_mudou))
-                    // sem aviso de desfazer aqui: o foco fica na linha; a volta está no Diário e no próprio OK
-                }
-            }
+    // As linhas da limpeza leem o catálogo (194 KB de JSON), a lista da comunidade, todos os apps do sistema e as medidas
+    // (caça 03/12/2026: travava a aba na thread da tela). Montadas fora dela, num lugar guardado logo abaixo do título; o
+    // índice da busca (indexando) continua montando na hora, para achar as linhas.
+    if (indexando >= 0) linhasDaLimpeza(c, dadosDaLimpeza(this))
+    else {
+        val lugar = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        c.addView(lugar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        val app = applicationContext
+        Fundo.rodar("limpeza-aba") {
+            val d = dadosDaLimpeza(app)
+            runOnUiThread { if (!isDestroyed) linhasDaLimpeza(lugar, d) }
         }
-        c.addView(linhaApp, lp())
-    }
-    // Sugestões do catálogo mundial (DebloatCatalog, 22/11/2026): não testadas nesta TV, nunca marcadas de fábrica.
-    // Uma chave por app (ligada = visível), o mesmo caminho da lista testada: Debloat.definir + Desfazer.
-    if (sugeridas.isNotEmpty()) {
-        secao(c, getString(R.string.cl_sugestoes))
-        c.addView(info(getString(R.string.cl_sugestoes_aviso), getString(R.string.cl_sugestoes_aviso_det, DebloatCatalog.catalogo(this).devices)), lp())
-        val ingles = resources.configuration.locales[0].language == "en"
-        sugeridas.forEach { sug ->
-            val nome = runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(sug.pkg, android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES)).toString() }
-                .getOrNull()?.takeIf { it.isNotBlank() && it != sug.pkg && !(' ' !in it && it.count { c -> c == '.' } >= 2) }
-                ?: DebloatCatalog.readableName(sug.pkg)   // rótulo que é nome de classe ("com.android...Application") vira legível
-            val tipo = getString(when (sug.entry.kind) {
-                DebloatCatalog.Kind.TELEMETRY -> R.string.cl_sug_telemetria
-                DebloatCatalog.Kind.PRELOADED -> R.string.cl_sug_fabrica
-                DebloatCatalog.Kind.OTHER -> R.string.cl_sug_outro
-            })
-            val det = (if (ingles) sug.entry.note else null)
-                ?: getString(if (sug.sameBrand) R.string.cl_sug_marca else R.string.cl_sug_listas, tipo, sug.entry.lists)
-            lateinit var linhaSug: LinhaCfg
-            linhaSug = linha(nome, det, chave = !TvOwner.isHidden(this, sug.pkg)) {
-                val app = applicationContext
-                Fundo.rodar {
-                    val ocultar = !TvOwner.isHidden(app, sug.pkg)
-                    val mudou = Debloat.definir(app, sug.pkg, ocultar)
-                    val ocultoAgora = TvOwner.isHidden(app, sug.pkg)
-                    if (mudou) Desfazer.registrarLimpeza(app, sug.pkg, nome, ocultar)
-                    runOnUiThread {
-                        if (isDestroyed) return@runOnUiThread
-                        if (mudou) linhaSug.ligado(!ocultoAgora) else linhaSug.detalhe(getString(R.string.cl_nao_mudou))
-                    }
-                }
-            }
-            c.addView(linhaSug, lp())
-        }
-    }
-    // Antes e depois (elevação 14.3): memória livre e tempo de abrir os 3 apps mais usados, medidos a pedido.
-    if (limpaveis.isNotEmpty() || sugeridas.isNotEmpty()) {
-        val antes = LimpezaMedida.antes(this)
-        val det = when {
-            antes == null -> getString(R.string.elv_lp_det_antes)
-            else -> LimpezaMedida.ultimaFrase(this) ?: getString(R.string.elv_lp_det_depois)
-        }
-        lateinit var linhaMedir: LinhaCfg
-        linhaMedir = linha(getString(R.string.elv_lp_titulo), det, seta = true) {
-            val app = applicationContext
-            val depois = LimpezaMedida.antes(app) != null
-            linhaMedir.detalhe(getString(R.string.elv_lp_medindo))
-            Fundo.rodar("limpeza-medir") {
-                val frase = if (depois) LimpezaMedida.medirDepois(app) else { LimpezaMedida.medirAntes(app); null }
-                runOnUiThread {
-                    if (isDestroyed) return@runOnUiThread
-                    linhaMedir.detalhe(frase ?: getString(R.string.elv_lp_det_depois))
-                }
-            }
-        }
-        c.addView(linhaMedir, lp())
     }
     if (Debloat.ocultosPorAqui(this).isNotEmpty()) {
         lateinit var linhaDesfazer: LinhaCfg
@@ -517,5 +451,116 @@ internal fun ConfigLauncherActivity.escolherLingua() {
             AppLanguage.countRepeat(this, pickedCurrent = false)
             AppLanguage.set(this, tags[i])   // o sistema recria esta tela já na língua nova
         }
+    }
+}
+
+/** O que as linhas da limpeza mostram, lido fora da thread da tela ([dadosDaLimpeza]). */
+internal class DadosLimpeza(
+    val limpaveis: List<Debloat.Item>,
+    val sugeridas: List<DebloatCatalog.Suggestion>,
+    /** Pacotes (das duas listas) ocultos agora. */
+    val ocultos: Set<String>,
+    /** O nome do app de cada sugestão, quando o sistema dá um legível. */
+    val nomes: Map<String, String>,
+    val aparelhos: Int,
+    val temAntes: Boolean,
+    val frase: String?,
+)
+
+/** Disco, catálogo e PackageManager: chamar fora da thread da tela (a busca dos ajustes é a exceção, ver abaAvancado). */
+internal fun dadosDaLimpeza(ctx: android.content.Context): DadosLimpeza {
+    val limpaveis = Debloat.disponiveis(ctx)
+    val sugeridas = DebloatCatalog.sugestoes(ctx)
+    val pm = ctx.packageManager
+    val nomes = sugeridas.mapNotNull { sug ->
+        runCatching { pm.getApplicationLabel(pm.getApplicationInfo(sug.pkg, android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES)).toString() }
+            .getOrNull()?.takeIf { it.isNotBlank() && it != sug.pkg && !(' ' !in it && it.count { c -> c == '.' } >= 2) }   // rótulo que é nome de classe ("com.android...Application") vira legível
+            ?.let { sug.pkg to it }
+    }.toMap()
+    val ocultos = (limpaveis.map { it.pacote } + sugeridas.map { it.pkg }).filter { TvOwner.isHidden(ctx, it) }.toSet()
+    val medir = limpaveis.isNotEmpty() || sugeridas.isNotEmpty()
+    val temAntes = medir && LimpezaMedida.antes(ctx) != null
+    return DadosLimpeza(limpaveis, sugeridas, ocultos, nomes,
+        aparelhos = if (sugeridas.isNotEmpty()) DebloatCatalog.catalogo(ctx).devices else 0,
+        temAntes = temAntes, frase = if (temAntes) LimpezaMedida.ultimaFrase(ctx) else null)
+}
+
+/** As linhas da limpeza de apps de fábrica (Debloat.kt, 05/11/2026) em [c], com os dados já lidos. */
+internal fun ConfigLauncherActivity.linhasDaLimpeza(c: LinearLayout, d: DadosLimpeza) {
+    val limpaveis = d.limpaveis
+    val sugeridas = d.sugeridas
+    if (limpaveis.isEmpty() && sugeridas.isEmpty()) c.addView(info(getString(R.string.cl_nenhum_liberado), getString(R.string.cl_nenhum_liberado_det)), lp())
+    limpaveis.forEach { item ->
+        lateinit var linhaApp: LinhaCfg
+        linhaApp = linha(nomeDebloat(item), getString(R.string.cl_ocultar_perde, perdeDebloat(item)), chave = item.pacote !in d.ocultos) {
+            val app = applicationContext
+            Fundo.rodar {   // fora da thread da tela (sem Device Owner vai pelo shell, ver Congelar.kt)
+                val ocultar = !TvOwner.isHidden(app, item.pacote)
+                val mudou = Debloat.definir(app, item.pacote, ocultar)
+                val ocultoAgora = TvOwner.isHidden(app, item.pacote)
+                // Elevação 2.11: a limpeza desfaz pela ação contrária (mostrar o que ocultou e vice-versa).
+                if (mudou) Desfazer.registrarLimpeza(app, item.pacote, nomeDebloat(item), ocultar)
+                runOnUiThread {
+                    if (isDestroyed) return@runOnUiThread
+                    if (mudou) linhaApp.ligado(!ocultoAgora)
+                    else linhaApp.detalhe(getString(R.string.cl_nao_mudou))
+                    // sem aviso de desfazer aqui: o foco fica na linha; a volta está no Diário e no próprio OK
+                }
+            }
+        }
+        c.addView(linhaApp, lp())
+    }
+    // Sugestões do catálogo mundial (DebloatCatalog, 22/11/2026): não testadas nesta TV, nunca marcadas de fábrica.
+    // Uma chave por app (ligada = visível), o mesmo caminho da lista testada: Debloat.definir + Desfazer.
+    if (sugeridas.isNotEmpty()) {
+        secao(c, getString(R.string.cl_sugestoes))
+        c.addView(info(getString(R.string.cl_sugestoes_aviso), getString(R.string.cl_sugestoes_aviso_det, d.aparelhos)), lp())
+        val ingles = resources.configuration.locales[0].language == "en"
+        sugeridas.forEach { sug ->
+            val nome = d.nomes[sug.pkg] ?: DebloatCatalog.readableName(sug.pkg)
+            val tipo = getString(when (sug.entry.kind) {
+                DebloatCatalog.Kind.TELEMETRY -> R.string.cl_sug_telemetria
+                DebloatCatalog.Kind.PRELOADED -> R.string.cl_sug_fabrica
+                DebloatCatalog.Kind.OTHER -> R.string.cl_sug_outro
+            })
+            val det = (if (ingles) sug.entry.note else null)
+                ?: getString(if (sug.sameBrand) R.string.cl_sug_marca else R.string.cl_sug_listas, tipo, sug.entry.lists)
+            lateinit var linhaSug: LinhaCfg
+            linhaSug = linha(nome, det, chave = sug.pkg !in d.ocultos) {
+                val app = applicationContext
+                Fundo.rodar {
+                    val ocultar = !TvOwner.isHidden(app, sug.pkg)
+                    val mudou = Debloat.definir(app, sug.pkg, ocultar)
+                    val ocultoAgora = TvOwner.isHidden(app, sug.pkg)
+                    if (mudou) Desfazer.registrarLimpeza(app, sug.pkg, nome, ocultar)
+                    runOnUiThread {
+                        if (isDestroyed) return@runOnUiThread
+                        if (mudou) linhaSug.ligado(!ocultoAgora) else linhaSug.detalhe(getString(R.string.cl_nao_mudou))
+                    }
+                }
+            }
+            c.addView(linhaSug, lp())
+        }
+    }
+    // Antes e depois (elevação 14.3): memória livre e tempo de abrir os 3 apps mais usados, medidos a pedido.
+    if (limpaveis.isNotEmpty() || sugeridas.isNotEmpty()) {
+        val det = when {
+            !d.temAntes -> getString(R.string.elv_lp_det_antes)
+            else -> d.frase ?: getString(R.string.elv_lp_det_depois)
+        }
+        lateinit var linhaMedir: LinhaCfg
+        linhaMedir = linha(getString(R.string.elv_lp_titulo), det, seta = true) {
+            val app = applicationContext
+            linhaMedir.detalhe(getString(R.string.elv_lp_medindo))
+            Fundo.rodar("limpeza-medir") {
+                val depois = LimpezaMedida.antes(app) != null
+                val frase = if (depois) LimpezaMedida.medirDepois(app) else { LimpezaMedida.medirAntes(app); null }
+                runOnUiThread {
+                    if (isDestroyed) return@runOnUiThread
+                    linhaMedir.detalhe(frase ?: getString(R.string.elv_lp_det_depois))
+                }
+            }
+        }
+        c.addView(linhaMedir, lp())
     }
 }

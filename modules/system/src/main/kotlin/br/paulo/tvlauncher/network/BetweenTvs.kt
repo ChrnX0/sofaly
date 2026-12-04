@@ -16,8 +16,11 @@ object BetweenTvs {
     /** O opt-in "TVs da família" (Configurações › Família › Família conectada). Desligado de fábrica. */
     fun on(ctx: Context): Boolean = prefs(ctx).getBoolean("ligado", false)
 
-    /** Só grava a escolha; quem religa o servidor e o túnel é o EntreTvs.definir. */
-    fun save(ctx: Context, on: Boolean) { prefs(ctx).edit().putBoolean("ligado", on).commit() }
+    /**
+     * Só grava a escolha; quem religa o servidor e o túnel é o EntreTvs.definir. apply(): vem do clique na tela, e a
+     * memória já muda na hora (o player lê pelo JuntoTvsProvider, não por este arquivo).
+     */
+    fun save(ctx: Context, on: Boolean) { prefs(ctx).edit().putBoolean("ligado", on).apply() }
 
     /** A autoridade do JuntoTvsProvider (no manifesto: ${applicationId}.juntotvs). */
     fun authority(ctx: Context) = "${ctx.packageName}.juntotvs"

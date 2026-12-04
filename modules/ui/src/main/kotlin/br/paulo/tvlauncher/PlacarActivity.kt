@@ -35,14 +35,15 @@ class PlacarActivity : Activity() {
         // tudo de uma vez sem rolar. Antes: uma coluna de linhas esticada nos 960 dp.
         tela = CardsScreen(this, getString(R.string.elv_placar_titulo), getString(R.string.elv_placar_sub))
         setContentView(tela.root)
-        // Sete arquivos de poucos centésimos de KB: ler na hora custa menos que um quadro e a tela já abre completa.
-        val linhas = runCatching { MedidasTv.linhas(this) }.getOrElse { Placar.linhas(Placar.Entradas()) }
-        val quedas = runCatching { VitaisTv.resumo30(this) }.getOrNull()
-        // Elevação 2.3: o que precisa de atenção vem antes dos pilares. Sem rede primeiro (abre na hora); depois, com a
-        // hora da internet (relógio errado), redesenha se mudou.
-        val falhas = runCatching { FalhasTv.atuais(this, comRede = false) }.getOrDefault(emptyList())
-        desenhar(linhas, quedas, falhas)
-        Fundo.rodar("placar-falhas") {
+        // Sete arquivos pequenos, lidos fora da thread da tela (caça 03/12/2026: eram lidos aqui, com trava compartilhada
+        // com quem grava as medidas); chegam numa fração de quadro e a tela desenha tudo de uma vez.
+        Fundo.rodar("placar") {
+            val quedas = runCatching { VitaisTv.resumo30(this) }.getOrNull()
+            val linhas = runCatching { MedidasTv.linhas(this) }.getOrElse { Placar.linhas(Placar.Entradas()) }
+            // Elevação 2.3: o que precisa de atenção vem antes dos pilares. Sem rede primeiro (abre na hora); depois, com
+            // a hora da internet (relógio errado), redesenha se mudou.
+            val falhas = runCatching { FalhasTv.atuais(this, comRede = false) }.getOrDefault(emptyList())
+            runOnUiThread { if (!isDestroyed) desenhar(linhas, quedas, falhas) }
             val comRede = runCatching { FalhasTv.atuais(this, comRede = true) }.getOrNull() ?: return@rodar
             if (comRede != falhas) runOnUiThread { if (!isDestroyed) desenhar(linhas, quedas, comRede) }
         }

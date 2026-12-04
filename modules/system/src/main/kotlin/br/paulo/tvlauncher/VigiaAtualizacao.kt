@@ -97,11 +97,20 @@ object VigiaAtualizacao {
         nome == null || nome == ctx.packageName
     } catch (_: Exception) { true }
 
-    /** O processo abriu. Rápido (um arquivo pequeno): roda antes da HOME, para uma queda logo em seguida já contar. */
+    /**
+     * O processo abriu. Fora da thread da tela (caça 03/12/2026: a trava de arquivo, a leitura e a gravação rodavam no
+     * Application.onCreate, e a trava pode estar com o :player). Uma queda logo em seguida conta do mesmo jeito: o
+     * [aoCair] aplica o VigiaRegras.aoIniciar antes de contar a queda.
+     */
     fun aoIniciar(ctx: Context) {
         // Só no processo principal: o :player gravaria o registro do painel (SharedPreferences) de outro processo, e o
         // cache das prefs do principal apagaria a linha; e lá o AvisoTv nunca tem a acessibilidade.
         if (!processoPrincipal(ctx)) return
+        val app = ctx.applicationContext ?: ctx
+        Fundo.rodar("vigia-inicio") { anotarInicio(app) }
+    }
+
+    private fun anotarInicio(ctx: Context) {
         val saidas = saidas(ctx)
         val e = mexer(ctx) {
             val n = VigiaRegras.aoIniciar(it, versao(), System.currentTimeMillis())
@@ -145,7 +154,7 @@ object VigiaAtualizacao {
     fun aoCair(ctx: Context, erro: Throwable) {
         val tela = VigiaRegras.telaDoErro(classesDaPilha(erro))
         // Com o processo morrendo: uma linha no arquivo, sem thread nova.
-        br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.CRASH, "launcher_crash", ok = false,
+        br.paulo.tvlauncher.observer.SofyBusTv.emitNow(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.CRASH, "launcher_crash", ok = false,
             detail = "${erro.javaClass.simpleName}${tela?.let { " em $it" } ?: ""}")
         val q = mexer(ctx) { val q = VigiaRegras.aoCair(it, versao(), System.currentTimeMillis(), tela); q.estado to q } ?: return
         if (q.marcouRuim) Log.e(TAG, "versão ${versao()} caiu ${VigiaRegras.QUEDAS_PARA_RUIM} vezes: marcada ruim (tela: ${tela ?: "?"})")

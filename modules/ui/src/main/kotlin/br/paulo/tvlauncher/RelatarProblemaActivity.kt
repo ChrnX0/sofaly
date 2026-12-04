@@ -13,7 +13,9 @@ import br.paulo.tvlauncher.panel.QrCodigo
 class RelatarProblemaActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        val d = RelatarProblema.dados(this)
+        // O que vai junto lê os vitais e os arquivos de erro (caça 03/12/2026): fora da thread da tela, e a tela se completa
+        // quando chega (o texto do "vai junto", o QR e o Enviar).
+        var d: RelatarProblema.Dados? = null
         val r = RelatarProblema.rotulos(this)
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -39,15 +41,16 @@ class RelatarProblemaActivity : Activity() {
         texto.addView(Estilo.texto(this, Estilo.Papel.TITULO, getString(R.string.rel_vai_junto)),
             LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(16) })
         // O que vai junto, sem o cabeçalho em branco para a pessoa escrever.
-        texto.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, RelatarProblema.corpo(d, r).substringAfter("---\n").trim()).apply { textSize = 18f },
-            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+        val junto = Estilo.texto(this, Estilo.Papel.LEGENDA, "…").apply { textSize = 18f }
+        texto.addView(junto, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
         val situacao: TextView = Estilo.texto(this, Estilo.Papel.CORPO, "").apply { visibility = android.view.View.GONE }
         val botoes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val enviar = Estilo.linhaOpcao(this, getString(R.string.rel_enviar))
         enviar.setOnClickListener {
+            val dados = d ?: return@setOnClickListener   // ainda lendo o que vai junto
             enviar.isEnabled = false
             situacao.visibility = android.view.View.VISIBLE; situacao.text = getString(R.string.rel_enviando)
-            val relato = RelatarProblema.envio(d, campo.text?.toString().orEmpty())
+            val relato = RelatarProblema.envio(dados, campo.text?.toString().orEmpty())
             Fundo.rodar("Relatar") {
                 val res = RelatarProblema.enviar(applicationContext, relato)
                 runOnUiThread {
@@ -67,16 +70,25 @@ class RelatarProblemaActivity : Activity() {
         texto.addView(botoes, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(20) })
         texto.addView(situacao, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         raiz.addView(texto, LinearLayout.LayoutParams(0, -2, 1f))
-        // Reserva: o QR do e-mail de suporte, só quando o build tem um.
-        RelatarProblema.destino(BuildConfig.SUPORTE_EMAIL, d, r)?.let { mailto ->
-            val lado = (resources.displayMetrics.heightPixels * 0.42f).toInt()
-            val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
-            col.addView(ImageView(this).apply { setImageBitmap(QrCodigo.bitmap(mailto, lado)) }, LinearLayout.LayoutParams(lado, lado))
-            col.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.rel_email)).apply { gravity = Gravity.CENTER },
-                LinearLayout.LayoutParams(lado, -2).apply { topMargin = dp(8) })
-            raiz.addView(col, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(40) })
-        }
         setContentView(raiz)
+        val app = applicationContext
+        Fundo.rodar("relatar-dados") {
+            val lidos = RelatarProblema.dados(app)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                d = lidos
+                junto.text = RelatarProblema.corpo(lidos, r).substringAfter("---\n").trim()
+                // Reserva: o QR do e-mail de suporte, só quando o build tem um.
+                RelatarProblema.destino(BuildConfig.SUPORTE_EMAIL, lidos, r)?.let { mailto ->
+                    val lado = (resources.displayMetrics.heightPixels * 0.42f).toInt()
+                    val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
+                    col.addView(ImageView(this).apply { setImageBitmap(QrCodigo.bitmap(mailto, lado)) }, LinearLayout.LayoutParams(lado, lado))
+                    col.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.rel_email)).apply { gravity = Gravity.CENTER },
+                        LinearLayout.LayoutParams(lado, -2).apply { topMargin = dp(8) })
+                    raiz.addView(col, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(40) })
+                }
+            }
+        }
         campo.requestFocus()
     }
 
