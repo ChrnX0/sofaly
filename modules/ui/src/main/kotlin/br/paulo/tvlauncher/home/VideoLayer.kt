@@ -74,11 +74,29 @@ class VideoLayer(ctx: Context) : FrameLayout(ctx) {
 
     fun tocar(f: java.io.File) = tocar(Uri.fromFile(f))
 
+    private val ouvinte: Player.Listener = object : Player.Listener {
+        override fun onRenderedFirstFrame() {
+            veu.animate().alpha(0f).setDuration(VideoLayerRules.ENTRADA_MS)
+                .withEndAction { veu.visibility = GONE }.start()
+            aoPrimeiroQuadro?.invoke()
+        }
+        override fun onVideoSizeChanged(s: VideoSize) {
+            if (s.width > 0 && s.height > 0) {
+                proporcao = s.width * s.pixelWidthHeightRatio / s.height
+                requestLayout()
+            }
+        }
+        // Vídeo que o aparelho não toca: fica o véu preto, sem caixa de erro (nada aqui derruba a HOME).
+        override fun onPlayerError(error: androidx.media3.common.PlaybackException) {}
+    }
+
     private fun criarTocador(): ExoPlayer {
         val carga = DefaultLoadControl.Builder()
             .setBufferDurationsMs(2_000, 5_000, 500, 500)
             .build()
-        return ExoPlayer.Builder(context).setLoadControl(carga).build().apply {
+        // HomeLeakFixes "video": o player não guarda a Activity (a thread dele pode passar do release num decodificador lento).
+        val c = if (HomeLeakFixes.ligada("video")) context.applicationContext else context
+        return ExoPlayer.Builder(c).setLoadControl(carga).build().apply {
             repeatMode = Player.REPEAT_MODE_ONE
             volume = 0f
             trackSelectionParameters = trackSelectionParameters.buildUpon()
@@ -86,21 +104,7 @@ class VideoLayer(ctx: Context) : FrameLayout(ctx) {
                 .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
                 .build()
             setVideoSurfaceView(superficie)
-            addListener(object : Player.Listener {
-                override fun onRenderedFirstFrame() {
-                    veu.animate().alpha(0f).setDuration(VideoLayerRules.ENTRADA_MS)
-                        .withEndAction { veu.visibility = GONE }.start()
-                    aoPrimeiroQuadro?.invoke()
-                }
-                override fun onVideoSizeChanged(s: VideoSize) {
-                    if (s.width > 0 && s.height > 0) {
-                        proporcao = s.width * s.pixelWidthHeightRatio / s.height
-                        requestLayout()
-                    }
-                }
-                // Vídeo que o aparelho não toca: fica o véu preto, sem caixa de erro (nada aqui derruba a HOME).
-                override fun onPlayerError(error: androidx.media3.common.PlaybackException) {}
-            })
+            addListener(ouvinte)
         }
     }
 
@@ -126,7 +130,10 @@ class VideoLayer(ctx: Context) : FrameLayout(ctx) {
 
     /** Solta o decodificador (a camada pode voltar a tocar depois com [tocar]). */
     fun soltar() {
-        tocador?.let { runCatching { it.release() } }
+        tocador?.let { p ->
+            if (HomeLeakFixes.ligada("video")) runCatching { p.clearVideoSurfaceView(superficie); p.removeListener(ouvinte) }
+            runCatching { p.release() }
+        }
         tocador = null
     }
 

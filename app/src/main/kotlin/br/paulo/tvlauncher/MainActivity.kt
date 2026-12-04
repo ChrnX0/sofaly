@@ -660,6 +660,9 @@ class MainActivity : Activity() {
         vigiaTela?.let { runCatching { unregisterReceiver(it) } }; vigiaTela = null
         rede.shutdownNow()
         ui.removeCallbacks(tarefaTocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
+        // Candidatas do vazamento da HOME recriada, atrás de chave até o retrato da Sala confirmar (HomeLeakFixes).
+        if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("media_session")) vigiaTocando.soltar()
+        if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("imagens")) br.paulo.tvlauncher.home.HomeLeakFixes.soltarImagens(window.decorView)
         // Cada recriar() deixa uma Activity velha: o que ainda esperava na fila dela (encolher a dica da ilha, prévia do tema,
         // congelar atrás, religar a ilha) não pode rodar nem segurá-la na memória depois de morta.
         ui.removeCallbacksAndMessages(null)
@@ -856,7 +859,11 @@ class MainActivity : Activity() {
     internal var tocandoNosso = false   // a pílula é a nossa rádio (OuvirServico), não outro app
     internal var tipoNosso = ""          // "radio" ou "podcast"
     internal var capaTocandoDe: String? = null   // pacote + título da capa na tela (não redesenha a mesma)
-    private val vigiaTocando by lazy { TocandoAgoraTv.Vigia(this) { ui.removeCallbacks(tarefaTocando); ui.post(tarefaTocando) } }
+    // HomeLeakFixes "media_session" (04/12/2026): Context da aplicação, para o binder que o sistema guardar não segurar a HOME.
+    private val vigiaTocando by lazy {
+        val c: android.content.Context = if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("media_session")) applicationContext else this
+        TocandoAgoraTv.Vigia(c) { ui.removeCallbacks(tarefaTocando); ui.post(tarefaTocando) }
+    }
 
     /** Lê o que toca fora da thread da tela e mostra ou esconde a pílula. Pausada e visível: confere de novo em 1 min. */
     internal val tarefaTocando = Runnable {
