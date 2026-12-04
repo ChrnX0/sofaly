@@ -1,5 +1,8 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.ShortText
+import br.paulo.tvlauncher.takeSafe
+
 import br.paulo.tvlauncher.DesignTokens
 import android.content.Context
 import android.graphics.Canvas
@@ -140,7 +143,8 @@ class CapaOuvir(ctx: Context, private val raioDp: Float = 14f) : ImageView(ctx) 
             val palavras = nome.split(Regex("[\\s/|·–—-]+")).map { it.trim { ch -> !ch.isLetterOrDigit() } }.filter { it.isNotEmpty() }
             val boas = palavras.filter { it.lowercase() !in vazias }.ifEmpty { palavras }
             if (boas.isEmpty()) return ""
-            val r = if (boas.size == 1) boas[0].take(2) else "${boas[0].first()}${boas[1].first()}"
+            val r = if (boas.size == 1) boas[0].takeSafe(2).ifEmpty { ShortText.first(boas[0]) }
+                else ShortText.first(boas[0]) + ShortText.first(boas[1])   // um emoji no meio da palavra não sai partido
             return r.uppercase()
         }
 

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.PlayPolicy
 import org.json.JSONArray
@@ -67,7 +68,7 @@ object McpProtocolo {
                 val args = semNulos(params.optJSONObject("arguments"))
                 val lista = ferramentas.lista()   // monta a lista UMA vez (antes era montada de novo a cada item)
                 val conhecida = (0 until lista.length()).any { lista.getJSONObject(it).optString("name") == nome }
-                if (!conhecida) return erro(id, -32602, "ferramenta desconhecida: ${nome.take(40)}")
+                if (!conhecida) return erro(id, -32602, "ferramenta desconhecida: ${nome.takeSafe(40)}")
                 try {
                     val blocos = (ferramentas as? ComConteudo)?.conteudo(nome, args)
                     ok(id, if (blocos != null) JSONObject().put("content", blocos).put("isError", false) else resultado(ferramentas.chamar(nome, args), false))

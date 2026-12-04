@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ShortText
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -220,7 +221,7 @@ object MtpNaRede {
             app.getString(R.string.mtp_pergunta, nome), ip)
         if (!sim) { castigo.castigar(ip, System.currentTimeMillis()); return false }
         if (geracao.get() != g) return false   // "Esquecer computadores" foi apertado enquanto a pergunta estava na tela
-        prefs(app).edit().putString(pc, nome.take(80)).apply()
+        prefs(app).edit().putString(pc, ShortText.name(nome, 80)).apply()
         return true
     }
 }

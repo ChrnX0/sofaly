@@ -338,7 +338,7 @@ class JogosActivity : Activity() {
                 val gente = t.salas.flatMap { it.membros } + t.outros
                 for ((i, m) in gente.withIndex()) itens += CruzOuvir.Item("membro:$i:" + m.nome, m.nome, statusMembro(m), capa = m.avatar.orEmpty(),
                     cobrir = true, cor = Estilo.corCapa(m.nome),
-                    monograma = m.nome.take(1).uppercase(), abrir = { m.canalVoz?.let { id -> t.salas.firstOrNull { it.id == id } }?.let { mostrarQrGrande(it, servidor) } })
+                    monograma = ShortText.first(m.nome).uppercase(), abrir = { m.canalVoz?.let { id -> t.salas.firstOrNull { it.id == id } }?.let { mostrarQrGrande(it, servidor) } })
                 if (gente.isEmpty()) itens += CruzOuvir.Item("ninguem", getString(R.string.turma_ninguem), "", icone = IconeOuvir.Tipo.TURMA)
                 else if (t.online > gente.size) itens += CruzOuvir.Item("mais_online", getString(R.string.turma_mais_online, t.online - gente.size),
                     t.servidor, icone = IconeOuvir.Tipo.TURMA)

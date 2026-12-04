@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.takeSafe
 import android.content.Context
 import android.media.MediaScannerConnection
 import android.os.Environment
@@ -130,7 +131,7 @@ object PainelArquivos {
         // Nome temporário ÚNICO (auditoria 10/11/2026): com um nome fixo, dois envios do mesmo arquivo ao mesmo tempo
         // (duas abas) escreviam no mesmo .parcial e o resultado saía misturado. createTempFile cria um nome livre na
         // hora, sem corrida. O nome entra cortado (40 letras) para o total caber no limite de 255 bytes do Linux.
-        val parcial = File.createTempFile(".${nome.take(40)}.", ".parcial", pasta)
+        val parcial = File.createTempFile(".${nome.takeSafe(40)}.", ".parcial", pasta)
         try {
             FileOutputStream(parcial).use { saida ->
                 val buf = ByteArray(64 * 1024)

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.takeSafe
 import java.security.KeyFactory
 import java.security.MessageDigest
 import java.security.PublicKey
@@ -91,7 +92,7 @@ object ChaveAcesso {
         if (a.size < 55 + l || !MessageDigest.isEqual(a.copyOfRange(55, 55 + l), id)) throw Recusa("id não confere com o authData")
         val spki = deB64(chavePublicaB64)
         chaveEc(spki)   // lê agora: chave quebrada recusa no cadastro, não na hora de entrar
-        return Chave(b64(id), b64(spki), nome.take(40).ifBlank { "Celular" }, agora, contador(a))
+        return Chave(b64(id), b64(spki), nome.takeSafe(40).ifBlank { "Celular" }, agora, contador(a))
     }
 
     private fun chaveEc(spki: ByteArray): PublicKey {

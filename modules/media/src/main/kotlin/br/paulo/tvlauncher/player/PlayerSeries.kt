@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.JsonEmFluxo
 import java.net.URLEncoder
 import kotlinx.serialization.json.JsonArray
@@ -388,7 +389,7 @@ object Series {
 
     fun ultimosParaJson(u: Map<String, UltimoEpisodio>): String = JSONObject().apply {
         u.forEach { (k, v) ->
-            put(k, JSONObject().put("e", v.episodioId).put("t", v.temporada).put("n", v.numero).put("ti", v.titulo.take(120))
+            put(k, JSONObject().put("e", v.episodioId).put("t", v.temporada).put("n", v.numero).put("ti", v.titulo.takeSafe(120))
                 .put("x", v.extensao).put("q", v.quando))
         }
     }.toString()

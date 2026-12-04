@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.takeSafe
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -57,7 +58,7 @@ object WallpaperPlugins {
                 fun txt(k: String) = md?.get(k)?.toString()
                 val nome = txt("name")?.takeIf { it.isNotBlank() }
                     ?: runCatching { s.loadLabel(pm).toString() }.getOrNull() ?: s.packageName
-                Provider(s.packageName, s.name, nome.take(40), txt("uuid"), txt("apiVersion")?.toIntOrNull() ?: 1,
+                Provider(s.packageName, s.name, nome.takeSafe(40), txt("uuid"), txt("apiVersion")?.toIntOrNull() ?: 1,
                     WallpaperPluginContract.classeConfig(s.packageName, txt("settingsActivity")),
                     WallpaperPluginContract.cacheMs(txt("itemsCacheDurationMillis")?.toLongOrNull()),
                     txt("updateMode")?.toIntOrNull() ?: WallpaperPluginContract.EV_TIME_ELAPSED)

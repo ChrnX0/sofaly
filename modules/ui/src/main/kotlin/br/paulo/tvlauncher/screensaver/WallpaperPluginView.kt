@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.recreateOnce
 
 import br.paulo.tvlauncher.Fundo
@@ -173,7 +174,7 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
         val r = Runnable {
             emSegundoPlano {
                 val l = WallpaperPlugins.buscar(app, p, WallpaperPluginContract.Event(WallpaperPluginContract.EV_CARD_FOCUSED,
-                    titulo?.take(80), pacote), WallpaperPlugins.PRAZO_FOCO_MS)
+                    titulo?.takeSafe(80), pacote), WallpaperPlugins.PRAZO_FOCO_MS)
                 val primeiro = l?.firstOrNull() ?: return@emSegundoPlano
                 post { if (ultimoFoco == chave) mostrar(primeiro) }
             }
@@ -196,7 +197,7 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
         val r = Runnable {
             emSegundoPlano {
                 val l = WallpaperPlugins.buscar(app, p, WallpaperPluginContract.Event(WallpaperPluginContract.EV_PROGRAM_CARD_FOCUSED,
-                    titulo?.take(80), programType = tipo, iconUri = poster?.take(2048)), WallpaperPlugins.PRAZO_FOCO_MS)
+                    titulo?.takeSafe(80), programType = tipo, iconUri = poster?.take(2048)), WallpaperPlugins.PRAZO_FOCO_MS)
                 val primeiro = l?.firstOrNull() ?: return@emSegundoPlano
                 post { if (ultimoFoco == chave) mostrar(primeiro) }
             }
@@ -219,7 +220,7 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
         ultimoTocando = chave
         emSegundoPlano {
             val l = WallpaperPlugins.buscar(app, p, WallpaperPluginContract.Event(WallpaperPluginContract.EV_NOW_PLAYING_CHANGED,
-                titulo?.take(120), playing = tocandoAgora, artist = artista?.take(120)), WallpaperPlugins.PRAZO_FOCO_MS)
+                titulo?.takeSafe(120), playing = tocandoAgora, artist = artista?.takeSafe(120)), WallpaperPlugins.PRAZO_FOCO_MS)
             l?.firstOrNull()?.let { post { mostrar(it) } }
         }
     }
