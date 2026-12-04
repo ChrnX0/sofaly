@@ -34,7 +34,7 @@ class FamiliaConectadaActivity : Activity() {
         col.addView(Estilo.texto(this, Estilo.Papel.CORPO, getString(if (link != null) R.string.famc_texto else R.string.famc_sem_tunel)).apply { textSize = 20f },
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
         // Horário de silêncio (FamiliaConectada.Regras.silencioso): dito na tela para quem manda o link saber o que esperar.
-        col.addView(Estilo.texto(this, Estilo.Papel.CORPO, getString(R.string.famc_silencio)).apply { textSize = 20f },
+        col.addView(Estilo.texto(this, Estilo.Papel.CORPO, getString(R.string.famc_silencio)),
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         val pronto = Estilo.linhaOpcao(this, getString(R.string.fp_fechar)).apply { setOnClickListener { finish() } }   // era "Começar"
         col.addView(pronto, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
