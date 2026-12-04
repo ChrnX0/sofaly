@@ -223,6 +223,13 @@ dependencies {
     // Ideia 90: tradução de legenda NA TV (ML Kit, offline; modelo de ~30 MB baixado no primeiro uso). +~12 MB no APK.
     // Com -Psplits ele vai para a parte features/translate (baixada sob demanda), não para a base.
     if (!comPartes) implementation("com.google.mlkit:translate:17.0.3")
+    // Segurança (04/12/2026): o ML Kit translate 17.0.3 puxa okhttp 3.0.0 e okio 1.6.0 (GHSA-3cqm: certificado errado aceito,
+    // corrigido só na linha 4.x; GHSA-w33c no okio). Presentes no APK (strings "okhttp/3.0.0" no dex). Força a linha corrigida;
+    // OkHttpPatchGateTest confere os dois arquivos. Teste na TV: ligar a tradução, baixar um modelo novo e traduzir uma legenda.
+    constraints {
+        implementation("com.squareup.okhttp3:okhttp:4.12.0") { because("GHSA-3cqm-mf7h-prrj, GHSA-4hc2-jh7r-wrc3 (mlkit translate puxa 3.0.0)") }
+        implementation("com.squareup.okio:okio:3.9.1") { because("GHSA-w33c-445m-f8w7 (mlkit translate puxa 1.6.0)") }
+    }
     // Player completo (15/11/2026): FFmpeg (LGPL-2.1) e libass compilados por nós (nativo/compilar.sh), com cola própria
     // (nativo/cola + FfNativo.kt). Substitui a NextLib (GPL). As .so prontas ficam em nativo/libs (ver sourceSets abaixo).
     // SMB, FTP/FTPS e SFTP: declarados no :system (Ftp/Sftp/Smb moram lá desde 01/12/2026) e expostos por api().
