@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"القراءة متوقفة.",
 "A semana ainda não foi montada (domingo, 20h).":"لم يُجهَّز الأسبوع بعد (الأحد، 20:00).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"شاشة التلفزيون مطفأة: تظهر الرسالة عند تشغيلها.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"وضع عدم الإزعاج يحجز الإشعارات: تظهر الرسالة في ملخص عند انتهائه.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"افتح اللوحة على العنوان المعتاد (عنوان IP للتلفزيون أو tv:8080).",
 "Abrindo na TV.":"جارٍ الفتح على التلفزيون.",
 "Abrindo no YouTube da TV.":"جارٍ الفتح في YouTube على التلفزيون.",

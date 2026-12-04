@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Das Lesen ist ausgeschaltet.",
 "A semana ainda não foi montada (domingo, 20h).":"Die Woche ist noch nicht zusammengestellt (Sonntag, 20 Uhr).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"Der Bildschirm des Fernsehers ist aus: Die Nachricht erscheint, wenn er angeht.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"„Nicht stören“ hält Hinweise zurück: Die Nachricht erscheint in einer Zusammenfassung, wenn es endet.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Öffne die Steuerung unter der gewohnten Adresse (IP des Fernsehers oder tv:8080).",
 "Abrindo na TV.":"Wird am Fernseher geöffnet.",
 "Abrindo no YouTube da TV.":"Wird in YouTube am Fernseher geöffnet.",

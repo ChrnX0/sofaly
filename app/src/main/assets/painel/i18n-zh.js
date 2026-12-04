@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"朗读已关闭。",
 "A semana ainda não foi montada (domingo, 20h).":"本周总结尚未生成（周日 20:00）。",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"电视屏幕已关闭：屏幕开启时会显示消息。",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"勿扰模式正在暂缓通知：结束后消息会出现在摘要中。",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"请在平常的地址打开面板（电视的 IP 或 tv:8080）。",
 "Abrindo na TV.":"正在电视上打开。",
 "Abrindo no YouTube da TV.":"正在电视的 YouTube 中打开。",

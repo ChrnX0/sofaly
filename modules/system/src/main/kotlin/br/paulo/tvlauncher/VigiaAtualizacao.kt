@@ -218,7 +218,7 @@ object VigiaAtualizacao {
         val r = try {
             TvNotice.show(ctx, txt(R.string.vig_aviso_titulo), texto, seconds = 20, sound = false, keepIfScreenOff = true)
         } catch (ex: Exception) { TvNotice.Result.NO_ACCESSIBILITY }
-        if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) {
+        if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT || r == TvNotice.Result.HELD) {
             mexer(ctx) { it.copy(avisoPendente = false) to Unit }
             return true
         }

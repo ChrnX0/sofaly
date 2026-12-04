@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Lukeminen on pois päältä.",
 "A semana ainda não foi montada (domingo, 20h).":"Viikkoa ei ole vielä koottu (sunnuntaina klo 20).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"TV:n näyttö on pois päältä: viesti näkyy, kun se käynnistyy.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Älä häiritse pidättää ilmoituksia: viesti näkyy yhteenvedossa, kun se päättyy.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Avaa paneeli tavallisessa osoitteessa (TV:n IP tai tv:8080).",
 "Abrindo na TV.":"Avataan TV:ssä.",
 "Abrindo no YouTube da TV.":"Avataan YouTubessa TV:ssä.",

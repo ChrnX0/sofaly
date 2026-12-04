@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"읽어 주기가 꺼져 있습니다.",
 "A semana ainda não foi montada (domingo, 20h).":"이번 주 요약이 아직 준비되지 않았습니다 (일요일 오후 8시).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"TV 화면이 꺼져 있습니다. 화면이 켜지면 메시지가 나타납니다.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"방해 금지가 알림을 보류하고 있습니다. 끝나면 요약으로 메시지가 나타납니다.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"평소 주소(TV의 IP 또는 tv:8080)로 패널을 여세요.",
 "Abrindo na TV.":"TV에서 여는 중.",
 "Abrindo no YouTube da TV.":"TV의 YouTube에서 여는 중.",

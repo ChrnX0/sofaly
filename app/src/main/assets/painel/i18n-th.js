@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"การอ่านปิดอยู่",
 "A semana ainda não foi montada (domingo, 20h).":"ยังไม่ได้สรุปสัปดาห์ (วันอาทิตย์ 20:00)",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"หน้าจอทีวีปิดอยู่: ข้อความจะแสดงเมื่อเปิด",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"ห้ามรบกวนกำลังพักการแจ้งเตือน: ข้อความจะแสดงในสรุปเมื่อจบ",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"เปิดแผงควบคุมด้วยที่อยู่ปกติ (IP ของทีวีหรือ tv:8080)",
 "Abrindo na TV.":"กำลังเปิดบนทีวี",
 "Abrindo no YouTube da TV.":"กำลังเปิดใน YouTube บนทีวี",

@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Зчитування вимкнено.",
 "A semana ainda não foi montada (domingo, 20h).":"Тиждень ще не підсумовано (неділя, 20:00).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"Екран телевізора вимкнено: повідомлення з'явиться, коли він увімкнеться.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Режим «Не турбувати» затримує сповіщення: повідомлення з'явиться в підсумку, коли він закінчиться.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Відкрийте панель за звичайною адресою (IP телевізора або tv:8080).",
 "Abrindo na TV.":"Відкривається на телевізорі.",
 "Abrindo no YouTube da TV.":"Відкривається в YouTube на телевізорі.",

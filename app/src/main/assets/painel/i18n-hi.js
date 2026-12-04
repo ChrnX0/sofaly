@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"पढ़ना बंद है।",
 "A semana ainda não foi montada (domingo, 20h).":"हफ़्ता अभी तैयार नहीं हुआ (रविवार, रात 8 बजे)।",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"TV की स्क्रीन बंद है: स्क्रीन चालू होने पर संदेश दिखेगा।",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"परेशान न करें सूचनाएँ रोक रहा है: इसके खत्म होने पर संदेश सारांश में दिखेगा।",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"पैनल को हमेशा वाले पते पर खोलें (TV का IP या tv:8080)।",
 "Abrindo na TV.":"TV पर खुल रहा है।",
 "Abrindo no YouTube da TV.":"TV पर YouTube में खुल रहा है।",

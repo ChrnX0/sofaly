@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Čtení je vypnuté.",
 "A semana ainda não foi montada (domingo, 20h).":"Týden ještě nebyl sestaven (neděle, 20:00).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"Obrazovka TV je vypnutá: zpráva se zobrazí, až se zapne.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Nerušit zadržuje upozornění: zpráva se zobrazí v souhrnu, až skončí.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Otevřete panel na obvyklé adrese (IP TV nebo tv:8080).",
 "Abrindo na TV.":"Otevírá se na TV.",
 "Abrindo no YouTube da TV.":"Otevírá se v YouTube na TV.",

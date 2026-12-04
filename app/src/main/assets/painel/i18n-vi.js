@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Việc đọc đang tắt.",
 "A semana ainda não foi montada (domingo, 20h).":"Tuần này chưa được tổng hợp (Chủ nhật, 20 giờ).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"Màn hình TV đang tắt: tin nhắn sẽ hiện khi TV bật.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Không làm phiền đang giữ thông báo: tin nhắn sẽ hiện trong bản tóm tắt khi kết thúc.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Mở bảng điều khiển bằng địa chỉ thường dùng (IP của TV hoặc tv:8080).",
 "Abrindo na TV.":"Đang mở trên TV.",
 "Abrindo no YouTube da TV.":"Đang mở trong YouTube trên TV.",

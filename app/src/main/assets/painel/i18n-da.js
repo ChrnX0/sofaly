@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Læsning er slået fra.",
 "A semana ainda não foi montada (domingo, 20h).":"Ugen er ikke samlet endnu (søndag kl. 20).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"Tv-skærmen er slukket: beskeden vises, når den tændes.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Forstyr ikke holder beskeder tilbage: beskeden vises i en oversigt, når det slutter.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Åbn panelet på den sædvanlige adresse (tv'ets IP eller tv:8080).",
 "Abrindo na TV.":"Åbner på tv'et.",
 "Abrindo no YouTube da TV.":"Åbner i YouTube på tv'et.",

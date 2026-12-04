@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Okuma kapalı.",
 "A semana ainda não foi montada (domingo, 20h).":"Hafta henüz hazırlanmadı (pazar, 20:00).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"TV ekranı kapalı: mesaj ekran açılınca görünür.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Rahatsız etmeyin bildirimleri bekletiyor: mesaj bitince bir özette görünür.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Paneli her zamanki adresten açın (TV'nin IP'si veya tv:8080).",
 "Abrindo na TV.":"TV'de açılıyor.",
 "Abrindo no YouTube da TV.":"TV'de YouTube'da açılıyor.",

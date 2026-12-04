@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"A mérés ki van kapcsolva.",
 "A semana ainda não foi montada (domingo, 20h).":"A hét még nincs összeállítva (vasárnap, 20:00).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"A TV képernyője ki van kapcsolva: az üzenet bekapcsoláskor jelenik meg.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"A Ne zavarjanak visszatartja az értesítéseket: az üzenet egy összefoglalóban jelenik meg, amikor véget ér.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Nyissa meg a panelt a szokásos címen (a TV IP-címe vagy tv:8080).",
 "Abrindo na TV.":"Megnyitás a TV-n.",
 "Abrindo no YouTube da TV.":"Megnyitás a YouTube-ban a TV-n.",

@@ -55,7 +55,7 @@ internal fun PainelWeb.compartilhar(req: Requisicao, ip: String): Resposta {
         Compartilhar.Tipo.RECADO -> {
             val r = TvNotice.show(app, app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado), d.valor, 60, sound = true, keepIfScreenOff = true)
             Gatilhos.disparar(app, Gatilhos.Evento.RECADO_CHEGOU)   // elevação 10.6
-            if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT) json(200, JSONObject().put("ok", true).put("feito", "recado"))
+            if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT || r == TvNotice.Result.HELD) json(200, JSONObject().put("ok", true).put("feito", "recado"))
             else erro(409, "a acessibilidade do launcher está desligada na TV: sem ela o recado não aparece")
         }
         else -> (if (d.tipo == Compartilhar.Tipo.LINK) PainelControle.abrirNoNavegador(app, d.valor) else PainelControle.abrirLink(app, d.valor))?.let { erro(409, it) }
@@ -76,6 +76,7 @@ internal fun PainelWeb.recado(req: Requisicao, ip: String): Resposta {
     return when (r) {
         TvNotice.Result.SHOWN -> json(200, JSONObject().put("ok", true).put("situacao", "na tela"))
         TvNotice.Result.KEPT -> json(200, JSONObject().put("ok", true).put("situacao", "guardado"))
+        TvNotice.Result.HELD -> json(200, JSONObject().put("ok", true).put("situacao", "segurado"))
         else -> erro(409, "a acessibilidade do launcher está desligada na TV: sem ela o recado não aparece")
     }
 }

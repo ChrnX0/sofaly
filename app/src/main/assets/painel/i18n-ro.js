@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Citirea este oprită.",
 "A semana ainda não foi montada (domingo, 20h).":"Săptămâna încă nu a fost alcătuită (duminică, 20:00).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"Ecranul TV-ului este stins: mesajul apare când se aprinde.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Nu deranja reține notificările: mesajul apare într-un rezumat când se termină.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Deschideți panoul la adresa obișnuită (IP-ul TV-ului sau tv:8080).",
 "Abrindo na TV.":"Se deschide pe TV.",
 "Abrindo no YouTube da TV.":"Se deschide în YouTube pe TV.",
