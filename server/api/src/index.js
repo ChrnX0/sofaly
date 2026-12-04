@@ -184,6 +184,12 @@ export default {
       return json({ ok: true, n: ids.length });
     }
 
+    // Limite diário por aparelho (e por rede) nas duas pontas do pareamento: cada chute de código gastava um Durable Object.
+    // 20 por dia sobra para quem digita errado algumas vezes; a TV que pede código e o celular que o usa dividem a conta.
+    if ((path === '/v1/pairing' || /^\/v1\/pairing\/[A-Z2-9]{8}$/.test(path)) && req.method === 'POST'
+        && !(await quotaFor(env, who.id, ip)('pairing'))) {
+      return json({ error: 'daily limit' }, 429);
+    }
     if (path === '/v1/pairing' && req.method === 'POST') {
       await mailbox(env, who.id).claim();   // a TV que mostra o código vai receber a apresentação na caixa dela
       for (let attempt = 0; attempt < 3; attempt++) {
