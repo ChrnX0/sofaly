@@ -21,20 +21,20 @@ class CastRelay(
     private val random: SecureRandom = SecureRandom(),
     private val maxEntries: Int = 512,
 ) {
-    class Target(val url: String, val userAgent: String?) { internal var expiresAt: Long = 0 }
+    class Target(val url: String, val userAgent: String?, val parent: String? = null) { internal var expiresAt: Long = 0 }
 
     /** Ordem de acesso: quem é lido de novo (lista de segmentos que o aparelho atualiza) fica; segmento lido uma vez sai primeiro. */
     private val tokens = LinkedHashMap<String, Target>(16, 0.75f, true)
     private val byUrl = HashMap<String, String>()
 
     /** Cadastra [url] e devolve `/relay/<ficha>/<nome>`; o mesmo endereço volta com a mesma ficha. */
-    @Synchronized fun add(url: String, userAgent: String? = null): String {
+    @Synchronized fun add(url: String, userAgent: String? = null, parent: String? = null): String {
         purge()
-        val key = (userAgent ?: "") + "\n" + url
+        val key = (userAgent ?: "") + "\n" + (parent ?: "") + "\n" + url
         byUrl[key]?.let { t -> tokens[t]?.let { it.expiresAt = clock() + ttlMs; return "/relay/$t/${nameOf(url)}" } }
         while (tokens.size >= maxEntries) removeOldest()
         val token = ByteArray(16).also(random::nextBytes).joinToString("") { "%02x".format(it) }
-        tokens[token] = Target(url, userAgent).also { it.expiresAt = clock() + ttlMs }
+        tokens[token] = Target(url, userAgent, parent).also { it.expiresAt = clock() + ttlMs }
         byUrl[key] = token
         return "/relay/$token/${nameOf(url)}"
     }

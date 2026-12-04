@@ -15,6 +15,8 @@ import java.net.Socket
 class CastRelayServerTest {
     private val video = ByteArray(100_000) { (it % 251).toByte() }
     private val asked = mutableListOf<Pair<String, Map<String, String>>>()
+    /** (endereço buscado, lista que o citou): o repasse diz de onde veio cada busca (04/12/2026). */
+    private val pais = mutableListOf<Pair<String, String?>>()
     private var originDown = false
 
     private fun up(code: Int, base: String, headers: Map<String, String>, body: ByteArray) = object : CastRelay.Upstream {
@@ -24,8 +26,9 @@ class CastRelayServerTest {
         override fun stream(): InputStream = ByteArrayInputStream(body)
     }
 
-    private val srv = CastFileServer({ true }, hostFor = { "127.0.0.1" }, fetch = { url, h, use ->
+    private val srv = CastFileServer({ true }, hostFor = { "127.0.0.1" }, fetch = { url, h, pai, use ->
         asked += url to h
+        pais += url to pai
         if (originDown) throw IOException("caiu")
         when {
             url.endsWith("/1.m3u8") -> use(up(200, url, mapOf("Content-Type" to "application/vnd.apple.mpegurl"),
@@ -87,6 +90,9 @@ class CastRelayServerTest {
         assertTrue(h2, h2.startsWith("HTTP/1.1 200") && h2.contains("Content-Length: 100000"))
         assertTrue(b2.contentEquals(video))
         assertEquals("http://h.com/live/usuario/senha/seg1.ts", asked.last().first)
+        // a lista veio do que a pessoa cadastrou (sem pai); o segmento, escrito pelo servidor da lista, leva a lista como pai
+        assertNull(pais.first().second)
+        assertEquals("http://h.com/live/usuario/senha/1.m3u8", pais.last().second)
     }
 
     @Test fun arquivoComFaixaPassaOCabecalhoRange() {
@@ -123,7 +129,7 @@ class CastRelayServerTest {
 
     @Test fun recusaAlvoLocalSemRedeESemRepasse() {
         assertNull(srv.publishRelay("http://127.0.0.1:8080/painel"))
-        assertNull(CastFileServer({ true }, hostFor = { null }, fetch = { _, _, _ -> }).publishRelay("http://h.com/a"))
+        assertNull(CastFileServer({ true }, hostFor = { null }, fetch = { _, _, _, _ -> }).publishRelay("http://h.com/a"))
         assertNull(CastFileServer({ true }, hostFor = { "127.0.0.1" }).publishRelay("http://h.com/a"))
     }
 }
@@ -134,7 +140,7 @@ class CastRelayCloseTest {
     private val upOpened = java.util.concurrent.CountDownLatch(1)
 
     /** Origem sem fim: 1 KB a cada 5 ms até alguém fechar. */
-    private val srv = CastFileServer({ true }, hostFor = { "127.0.0.1" }, fetch = { url, _, use ->
+    private val srv = CastFileServer({ true }, hostFor = { "127.0.0.1" }, fetch = { url, _, _, use ->
         val endless = object : InputStream() {
             override fun read(): Int = 1
             override fun read(b: ByteArray, off: Int, len: Int): Int { Thread.sleep(5); upOpened.countDown(); return minOf(len, 1024) }

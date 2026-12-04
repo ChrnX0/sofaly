@@ -122,6 +122,19 @@ class HttpTest {
         assertEquals(true, e is Http.RedirectRefused)
     }
 
+    @Test fun primeiroPedidoSoPassaPeloConferidorQuandoVeioDeUmaLista() {
+        val vistos = mutableListOf<String>()
+        val guarda = { de: String, _: InetAddress -> vistos += de; true }
+        // sem origem (endereço cadastrado pela pessoa): segue livre, o conferidor nem é chamado
+        Http.call(Http.Request("$base/host", redirects = Http.Redirects.Checked(2) { true }.comEndereco(guarda))) { it.code }
+        assertEquals(true, vistos.isEmpty())
+        // com origem (segmento citado por uma lista): é conferido, e quem confere recebe a lista como "de onde veio"
+        Http.call(Http.Request("$base/host", redirects = Http.Redirects.Checked(2) { true }.comEndereco(guarda).comOrigem("http://lista.exemplo/l.m3u8"))) { it.code }
+        assertEquals(listOf("http://lista.exemplo/l.m3u8"), vistos)
+        val recusa = Http.Redirects.Checked(2) { true }.comEndereco { _, _ -> false }.comOrigem("http://lista.exemplo/l.m3u8")
+        assertEquals(true, runCatching { Http.call(Http.Request("$base/host", redirects = recusa)) { it.code } }.exceptionOrNull() is Http.RedirectRefused)
+    }
+
     @Test fun fixarEnderecoMantemPortaCaminhoEConsultaESoAceitaSeTodosPassam() {
         val v4 = InetAddress.getByAddress(byteArrayOf(8, 8, 8, 8))
         val casa = InetAddress.getByAddress(byteArrayOf(192.toByte(), 168.toByte(), 1, 1))
