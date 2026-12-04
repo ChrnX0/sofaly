@@ -70,7 +70,7 @@ internal object NetworkMediaFetch {
         val bytes = downloadCapped(req, 5 * 1024 * 1024) ?: return null
         // Cobre 400x600 (potência de 2) e já sai do decodificador no tamanho exato que cobre 400x600: o cache de 12 MB
         // guardava pôsteres de até ~2x por lado.
-        return Images.decodeSized("MidiaRedeActivity", bytes, SampleSize.Mode.BOTH_SIDES_HALF, 400, 600, exactTarget = true)
+        return Images.decodeSized("player/NetworkMediaFetch", bytes, SampleSize.Mode.BOTH_SIDES_HALF, 400, 600, exactTarget = true)
     }
 
     /** A foto [e] de [origem], reduzida para a tela; null se não deu. */
@@ -101,6 +101,6 @@ internal object NetworkMediaFetch {
     /** Reduz para caber na tela (1920 px): foto de câmera tem 4000+ px e estouraria a memória do processo. */
     fun shrink(bytes: ByteArray): Bitmap? {
         // RGB_565 (metade da memória, como no FotosProtetor): foto de 24 MP fica 3000x2000 = 12 MB, não 24 MB, na TV de 32 bits.
-        return Images.decodeSized("MidiaRedeActivity", bytes, SampleSize.Mode.ANY_SIDE_HALF, 1920, 1080, config = Bitmap.Config.RGB_565)
+        return Images.decodeSized("player/NetworkMediaFetch", bytes, SampleSize.Mode.ANY_SIDE_HALF, 1920, 1080, config = Bitmap.Config.RGB_565)
     }
 }
