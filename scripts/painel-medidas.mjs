@@ -127,7 +127,8 @@ function medirPagina(celular) {
   return { achados, tamanhos: t, controles: controles.length };
 }
 
-const navegador = await pw.chromium.launch();
+const iChrome = args.indexOf('--chrome'); const chrome = iChrome >= 0 ? args[iChrome + 1] : null;
+const navegador = await pw.chromium.launch(chrome ? { executablePath: chrome } : (process.env.CI ? { channel: 'chrome' } : {}));  // como painel-navegador.mjs: na CI usa o Chrome do runner
 const tudo = {};
 const md = ['# Painel: medidas por página', ''];
 for (const tema of TEMAS) for (const v of VISOES) {
