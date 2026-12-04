@@ -236,7 +236,7 @@ which references shaped the result.
 - In Developer options, "Revoke authorizations", turning debugging off, etc. drop the adb connection.
 - `pm dump` / `resolve-activity` don't show the Device Owner's persistent preferred activity.
 - `am dumpheap` refuses the launcher (not debuggable). `EXTRAS --es o retrato` dumps the heap from inside the process
-  (gzip in `/sdcard/Android/data/tv.sofaly.launcher/files/diag/`; holds secrets: one `adb pull`, then `retrato_apagar`); read it with `python3 -I scripts/hprof_leaks.py <file>`, which prints only class/field names).
+  (gzip in `/sdcard/Android/data/tv.sofaly.launcher/files/diag/`; holds secrets: one `adb pull`, then `retrato_apagar`); read it with `python3 -I scripts/hprof_leaks.py <file>`, which prints only class/field names.
 
 ## Known bugs fixed (don't repeat)
 
