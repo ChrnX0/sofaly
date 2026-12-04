@@ -151,6 +151,26 @@
     "highlights_title": "Tüm ev için yapıldı",
     "highlights": [
       [
+        "bell",
+        "Her şeyi bilen bir ada",
+        "Ekranın üstünde saat bir adaya dönüşür: çalan şey, sıradaki alarm, kapı zili ve günün hatırlatıcısı orada görünür, sonra yeniden sadece saat olur."
+      ],
+      [
+        "moon",
+        "Bakması keyifli bir dinlenme ekranı",
+        "TV boşta kalınca ana ekran kaybolur ve ada ile birlikte duvar kâğıdı kalır: saat, hava ve şu an önemli olan. Sonra TV uyuyana kadar yavaşça kararır."
+      ],
+      [
+        "speaker",
+        "Uyku sesleri",
+        "TV'nin kendisinde üretilen beyaz, pembe ya da kahverengi gürültü, internetsiz. Kısık başlar ve zamanlayıcı bitince yavaşça kaybolur."
+      ],
+      [
+        "cast",
+        "Başka bir TV'ye gönder",
+        "Canlı kanal ya da çalan radyo, telefondan veya panelden evdeki başka bir TV'ye geçer. Panelden fotoğraf ve videolar da gider."
+      ],
+      [
         "access",
         "Büyükler için de",
         "Büyük yazı, uygulamanın adını söyleyen kolay ekran, yüksek kontrast ve ekran okuyucu. 27 dilde."
@@ -159,26 +179,6 @@
         "alarm",
         "Sizinle uyanır",
         "Alarm televizyonu kendiliğinden açar, sesi yavaşça yükseltir ve Günaydın'ı açar: saat, hava ve ajanda."
-      ],
-      [
-        "house",
-        "Evi gözetir",
-        "Home Assistant ışıkları, sahneleri ve kapı zili televizyonda. Herkes çıkınca uyur."
-      ],
-      [
-        "phone",
-        "Telefonunuzla konuşur",
-        "Evdeki her telefon veya bilgisayardan PIN ile kontrol edin, yazın ve mesaj gönderin."
-      ],
-      [
-        "sun",
-        "Doğru hava durumu",
-        "Anlık hava en yakın havalimanından gelir: tahmin değil, ölçüm. Tek OK ile 9 günlük tahmin."
-      ],
-      [
-        "lock",
-        "Kendine bakar",
-        "Her gece kilitli bir yedek, siz uyurken bakım ve neyin ters gittiğini anlatan bir teşhis."
       ]
     ],
     "chapters_title": "Yaptığı her şey, kendisi gibi düzenli",
@@ -200,7 +200,7 @@
       ],
       [
         "Kurmak için bilgisayar gerekir mi?",
-        "Hayır. Google Play'den doğrudan televizyona kurun ve adımları kumandayla izleyin."
+        "Hayır. TV'nin kendisinde Downloader uygulamasını açın, 6566820 kodunu girin ve adımları kumandayla izleyin."
       ],
       [
         "Uygulamalarım kalır mı?",
@@ -546,8 +546,8 @@
       "Ana ekran › Hava durumu."
     ],
     "screensaver": [
-      "Açık bırakmaya değer ekran koruyucu",
-      "Bir fotoğraf ya da kendi videolarınız ekranı büyük bir saatle doldurur; altında tarih, hava durumu ve yağmur olasılığı yer alır. Saatin yanında bir kart, ana ekrandaki ada gibi şu an önemli olanı gösterir: kapı zili, sonraki alarm, bir hatırlatıcı, çalan şarkı ya da bir doğum günü. Ekran, TV uykuya geçene kadar yavaşça kararır.",
+      "Açık bırakmaya değer bir ekran koruyucu",
+      "TV boşta kalınca ana ekran kaybolur ve ada ile birlikte duvar kâğıdı kalır: saat, hava ve şu an önemli olan. Sonra TV uyuyana kadar yavaşça kararır. Herhangi bir tuş geri getirir.",
       "Ekran ve güç › Ekran koruyucu."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radyo ve podcast",
-        "Dünyanın her yerinden istasyonlar ve podcast'leriniz, tam ekran oynatıcıyla.",
+        "Dünyanın her yerinden radyolar, podcast'leriniz ve uyku sesleri, tam ekran oynatıcıyla.",
         [
           "Şimdi çalıyor",
           "Canlı radyo",

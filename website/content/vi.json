@@ -151,6 +151,26 @@
     "highlights_title": "Làm cho cả nhà",
     "highlights": [
       [
+        "bell",
+        "Một hòn đảo biết mọi điều",
+        "Ở đầu màn hình, đồng hồ biến thành một hòn đảo: thứ đang phát, báo thức kế tiếp, chuông cửa và lời nhắc trong ngày hiện ở đó, rồi lại chỉ còn là giờ."
+      ],
+      [
+        "moon",
+        "Màn hình nghỉ dễ chịu",
+        "Khi TV để yên, màn hình chính biến mất và chỉ còn hình nền cùng hòn đảo: giờ, thời tiết và điều quan trọng lúc này. Sau đó nó tối dần cho đến khi TV ngủ."
+      ],
+      [
+        "speaker",
+        "Âm thanh ru ngủ",
+        "Tiếng ồn trắng, hồng hoặc nâu do chính TV tạo ra, không cần internet. Bắt đầu nhỏ và nhỏ dần khi hẹn giờ kết thúc."
+      ],
+      [
+        "cast",
+        "Truyền sang TV khác",
+        "Kênh trực tiếp hoặc radio đang phát chuyển sang một TV khác trong nhà, từ điện thoại hoặc bảng điều khiển. Từ bảng điều khiển còn gửi được ảnh và video."
+      ],
+      [
         "access",
         "Cả ông bà cũng dùng được",
         "Chữ lớn, một màn hình dễ dùng đọc to tên ứng dụng, độ tương phản cao và trình đọc màn hình. Có 27 ngôn ngữ."
@@ -159,26 +179,6 @@
         "alarm",
         "Thức dậy cùng bạn",
         "Báo thức tự bật TV, tăng âm lượng từ từ và mở Chào buổi sáng: giờ, thời tiết và lịch hẹn."
-      ],
-      [
-        "house",
-        "Trông nhà",
-        "Đèn, cảnh và chuông cửa Home Assistant trên TV. Tự đi ngủ khi mọi người đã ra ngoài."
-      ],
-      [
-        "phone",
-        "Nói chuyện với điện thoại",
-        "Điều khiển, gõ chữ và gửi tin nhắn từ bất kỳ điện thoại hay máy tính nào trong nhà, bảo vệ bằng PIN."
-      ],
-      [
-        "sun",
-        "Thời tiết chính xác",
-        "Thời tiết hiện tại lấy từ sân bay gần nhất: đo thật, không đoán. Dự báo 9 ngày chỉ với một lần OK."
-      ],
-      [
-        "lock",
-        "Tự chăm sóc mình",
-        "Bản sao lưu được khóa mỗi đêm, bảo trì trong lúc bạn ngủ và chẩn đoán giải thích điều gì đã trục trặc."
       ]
     ],
     "chapters_title": "Mọi thứ nó làm, sắp xếp đúng như cách nó vận hành",
@@ -200,7 +200,7 @@
       ],
       [
         "Tôi có cần máy tính để cài không?",
-        "Không. Cài từ Google Play ngay trên TV và làm theo các bước bằng điều khiển."
+        "Không. Ngay trên TV, mở ứng dụng Downloader, nhập mã 6566820 và làm theo các bước bằng điều khiển."
       ],
       [
         "Ứng dụng của tôi có còn không?",
@@ -546,8 +546,8 @@
       "Màn hình chính › Thời tiết."
     ],
     "screensaver": [
-      "Trình bảo vệ màn hình đáng để luôn bật",
-      "Một bức ảnh, hoặc video của chính bạn, phủ kín màn hình với đồng hồ lớn, bên dưới là ngày, thời tiết và khả năng mưa. Cạnh đồng hồ, một thẻ cho thấy điều quan trọng lúc này, giống hòn đảo trên màn hình chính: chuông cửa, báo thức tiếp theo, lời nhắc, bài hát đang phát hoặc sinh nhật. Màn hình mờ dần cho đến khi TV ngủ.",
+      "Trình bảo vệ màn hình đáng để bật",
+      "Khi TV để yên, màn hình chính biến mất và chỉ còn hình nền cùng hòn đảo: giờ, thời tiết và điều quan trọng lúc này. Sau đó nó tối dần cho đến khi TV ngủ. Bấm phím bất kỳ để quay lại.",
       "Màn hình và nguồn › Trình bảo vệ màn hình."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio và podcast",
-        "Đài từ khắp thế giới và podcast của bạn, với trình phát toàn màn hình.",
+        "Đài radio khắp thế giới, podcast của bạn và âm thanh ru ngủ, với trình phát toàn màn hình.",
         [
           "Đang phát",
           "Radio trực tiếp",

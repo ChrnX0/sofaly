@@ -151,6 +151,26 @@
     "highlights_title": "Dla całego domu",
     "highlights": [
       [
+        "bell",
+        "Wyspa, która wie, co się dzieje",
+        "U góry ekranu zegar zmienia się w wyspę: to, co gra, następny alarm, dzwonek do drzwi i przypomnienie dnia pojawiają się tam, a potem znów jest tylko godziną."
+      ],
+      [
+        "moon",
+        "Odpoczynek, na który miło patrzeć",
+        "Gdy telewizor stoi bezczynnie, ekran główny znika i zostaje tapeta z wyspą: godzina, pogoda i to, co ważne teraz. Potem powoli ciemnieje, aż telewizor zaśnie."
+      ],
+      [
+        "speaker",
+        "Dźwięki do snu",
+        "Biały, różowy lub brązowy szum tworzony w samym telewizorze, bez internetu. Zaczyna cicho i powoli wycisza się, gdy kończy się minutnik."
+      ],
+      [
+        "cast",
+        "Wyślij na inny telewizor",
+        "Kanał na żywo albo grające radio przechodzi na inny telewizor w domu, z telefonu lub panelu. Z panelu także zdjęcia i filmy."
+      ],
+      [
         "access",
         "Także dla dziadków",
         "Duże litery, łatwy ekran, który mówi nazwę aplikacji, wysoki kontrast i czytnik ekranu. W 27 językach."
@@ -159,26 +179,6 @@
         "alarm",
         "Budzi się razem z Tobą",
         "Budzik sam włącza telewizor, powoli podgłaśnia i otwiera Dzień dobry: godzina, pogoda i plan dnia."
-      ],
-      [
-        "house",
-        "Dba o dom",
-        "Światła, sceny i dzwonek z Home Assistant na telewizorze. Zasypia, gdy wszyscy wyjdą."
-      ],
-      [
-        "phone",
-        "Rozmawia z telefonem",
-        "Steruj, pisz i wysyłaj wiadomości z każdego telefonu lub komputera w domu, chronione PIN-em."
-      ],
-      [
-        "sun",
-        "Trafna pogoda",
-        "Aktualna pogoda pochodzi z najbliższego lotniska: zmierzona, nie zgadywana. Prognoza na 9 dni jednym OK."
-      ],
-      [
-        "lock",
-        "Sama o siebie dba",
-        "Zabezpieczona kopia co noc, konserwacja, gdy śpisz, i diagnoza, która wyjaśnia, co poszło nie tak."
       ]
     ],
     "chapters_title": "Wszystko, co potrafi, ułożone jak ona sama",
@@ -200,7 +200,7 @@
       ],
       [
         "Czy do instalacji potrzebny jest komputer?",
-        "Nie. Zainstaluj z Google Play na samym telewizorze i przejdź kroki pilotem."
+        "Nie. Na samym telewizorze otwórz aplikację Downloader, wpisz kod 6566820 i wykonaj kroki pilotem."
       ],
       [
         "Czy moje aplikacje zostaną?",
@@ -546,9 +546,9 @@
       "Ekran główny › Pogoda."
     ],
     "screensaver": [
-      "Wygaszacz, który warto zostawić",
-      "Zdjęcie albo Twoje własne filmy wypełniają ekran dużym zegarem, a pod nim datą, pogodą i szansą na deszcz. Obok zegara karta pokazuje to, co ważne w tej chwili, jak wyspa na ekranie głównym: dzwonek do drzwi, następny alarm, przypomnienie, graną piosenkę albo urodziny. Ekran powoli przygasa, aż telewizor zaśnie.",
-      "Ekran i zasilanie › Wygaszacz."
+      "Wygaszacz ekranu, który warto zostawić",
+      "Gdy telewizor stoi bezczynnie, ekran główny znika i zostaje tapeta z wyspą: godzina, pogoda i to, co ważne teraz. Potem powoli ciemnieje, aż telewizor zaśnie. Dowolny przycisk go przywraca.",
+      "Ekran i zasilanie › Wygaszacz ekranu."
     ],
     "photos": [
       "Twoje zdjęcia na wygaszaczu",
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio i podcasty",
-        "Stacje z całego świata i twoje podcasty, z odtwarzaczem na cały ekran.",
+        "Stacje radiowe z całego świata, twoje podcasty i dźwięki do snu, z odtwarzaczem na pełnym ekranie.",
         [
           "Teraz gra",
           "Radio na żywo",

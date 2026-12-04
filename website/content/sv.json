@@ -151,6 +151,26 @@
     "highlights_title": "Gjord för hela hemmet",
     "highlights": [
       [
+        "bell",
+        "En ö som vet saker",
+        "Högst upp på skärmen blir klockan en ö: det som spelas, nästa larm, dörrklockan och dagens påminnelse visas där, sedan blir den bara klockan igen."
+      ],
+      [
+        "moon",
+        "En vila som är fin att se",
+        "När TV:n står stilla försvinner startskärmen och bakgrundsbilden blir kvar med ön: tiden, vädret och det som är viktigt nu. Sedan mörknar den sakta tills TV:n somnar."
+      ],
+      [
+        "speaker",
+        "Ljud för sömn",
+        "Vitt, rosa eller brunt brus som skapas i TV:n själv, utan internet. Det börjar tyst och tonar långsamt ut när timern tar slut."
+      ],
+      [
+        "cast",
+        "Skicka till en annan TV",
+        "Livekanalen eller radion som spelas går till en annan TV hemma, från mobilen eller panelen. Från panelen går även foton och videor."
+      ],
+      [
         "access",
         "Mor- och farföräldrar också",
         "Stor text, en enkel skärm som säger appens namn, hög kontrast och skärmläsaren. På 27 språk."
@@ -159,26 +179,6 @@
         "alarm",
         "Vaknar med dig",
         "Larmet slår på tv:n av sig själv, höjer volymen långsamt och öppnar God morgon: tid, väder och kalender."
-      ],
-      [
-        "house",
-        "Håller koll på hemmet",
-        "Lampor, scener och dörrklocka från Home Assistant på tv:n. Somnar när alla har gått."
-      ],
-      [
-        "phone",
-        "Pratar med din mobil",
-        "Styr, skriv och skicka meddelanden från vilken mobil eller dator som helst hemma, skyddat med PIN-kod."
-      ],
-      [
-        "sun",
-        "Väder som stämmer",
-        "Det aktuella vädret kommer från närmaste flygplats: uppmätt, inte gissat. En 9-dagarsprognos med ett OK."
-      ],
-      [
-        "lock",
-        "Tar hand om sig själv",
-        "En låst säkerhetskopia varje natt, underhåll medan du sover och en diagnos som förklarar vad som gick fel."
       ]
     ],
     "chapters_title": "Allt den gör, ordnat som den är",
@@ -200,7 +200,7 @@
       ],
       [
         "Behöver jag en dator för att installera den?",
-        "Nej. Installera den från Google Play på själva tv:n och följ stegen med fjärrkontrollen."
+        "Nej. Öppna appen Downloader på TV:n, skriv koden 6566820 och följ stegen med fjärrkontrollen."
       ],
       [
         "Finns mina appar kvar?",
@@ -546,8 +546,8 @@
       "Startskärm › Väder."
     ],
     "screensaver": [
-      "En skärmsläckare värd att lämna på",
-      "Ett foto, eller dina egna videor, fyller skärmen med en stor klocka och under den datum, väder och risk för regn. Bredvid klockan visar ett kort det som är viktigt just nu, som ön på startskärmen: dörrklockan, nästa alarm, en påminnelse, låten som spelas eller en födelsedag. Skärmen dämpas långsamt tills tv:n somnar.",
+      "En skärmsläckare som är värd det",
+      "När TV:n står stilla försvinner startskärmen och bakgrundsbilden blir kvar med ön: tiden, vädret och det som är viktigt nu. Sedan mörknar den sakta tills TV:n somnar. Valfri knapp tar tillbaka den.",
       "Skärm och ström › Skärmsläckare."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio och poddar",
-        "Kanaler från hela världen och dina poddar, med en spelare i helskärm.",
+        "Radiostationer från hela världen, dina poddar och ljud för sömn, med spelare i helskärm.",
         [
           "Spelas nu",
           "Liveradio",

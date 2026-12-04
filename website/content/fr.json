@@ -151,6 +151,26 @@
     "highlights_title": "Faite pour toute la maison",
     "highlights": [
       [
+        "bell",
+        "Une île qui sait tout",
+        "En haut de l'écran, l'heure devient une île : ce qui joue, la prochaine alarme, la sonnette et le rappel du jour s'y affichent, puis elle redevient simplement l'heure."
+      ],
+      [
+        "moon",
+        "Un repos agréable à voir",
+        "Quand la TV reste inactive, l'écran d'accueil s'efface et il reste le fond d'écran avec l'île : l'heure, la météo et ce qui compte maintenant. Puis il s'assombrit doucement jusqu'à la mise en veille."
+      ],
+      [
+        "speaker",
+        "Sons pour dormir",
+        "Bruit blanc, rose ou brun produit par la TV elle-même, sans internet. Il démarre doucement et s'estompe lentement à la fin du minuteur."
+      ],
+      [
+        "cast",
+        "Diffuser sur une autre TV",
+        "La chaîne en direct ou la radio en cours passe sur une autre TV de la maison, depuis le téléphone ou le panneau. Depuis le panneau, les photos et vidéos aussi."
+      ],
+      [
         "access",
         "Les grands-parents aussi",
         "Gros caractères, un écran facile qui dit le nom de l'appli, contraste élevé et lecteur d'écran. En 27 langues."
@@ -159,26 +179,6 @@
         "alarm",
         "Se réveille avec vous",
         "Le réveil allume la TV tout seul, monte le volume doucement et ouvre Bonjour : heure, météo et agenda."
-      ],
-      [
-        "house",
-        "Veille sur la maison",
-        "Lumières, scènes et sonnette Home Assistant sur la TV. Elle s'endort quand tout le monde est parti."
-      ],
-      [
-        "phone",
-        "Parle à votre téléphone",
-        "Pilotez, tapez et envoyez des messages depuis le téléphone ou l'ordinateur de la maison, protégé par PIN."
-      ],
-      [
-        "sun",
-        "Une météo juste",
-        "La météo actuelle vient de l'aéroport le plus proche : mesurée, pas devinée. Prévisions sur 9 jours en un OK."
-      ],
-      [
-        "lock",
-        "Prend soin d'elle-même",
-        "Sauvegarde verrouillée chaque nuit, entretien pendant votre sommeil et un diagnostic qui explique ce qui cloche."
       ]
     ],
     "chapters_title": "Tout ce qu'elle fait, rangé comme elle",
@@ -200,7 +200,7 @@
       ],
       [
         "Faut-il un ordinateur pour l'installer ?",
-        "Non. Installez-la depuis Google Play sur la TV et suivez les étapes avec la télécommande."
+        "Non. Sur la TV elle-même, ouvrez l'appli Downloader, saisissez le code 6566820 et suivez les étapes avec la télécommande."
       ],
       [
         "Mes applis restent ?",
@@ -546,9 +546,9 @@
       "Accueil › Météo."
     ],
     "screensaver": [
-      "Un économiseur qui vaut le coup",
-      "Une photo, ou vos propres vidéos, remplit l'écran avec une grande horloge et, dessous, la date, la météo et le risque de pluie. À côté de l'horloge, une carte montre ce qui compte maintenant, comme l'îlot de l'écran d'accueil : la sonnette, le prochain réveil, un rappel, la chanson en cours ou un anniversaire. L'écran s'assombrit doucement jusqu'à la mise en veille de la TV.",
-      "Écran et énergie › Économiseur d'écran."
+      "Un économiseur d’écran qui vaut le coup",
+      "Quand la TV reste inactive, l'écran d'accueil s'efface et il reste le fond d'écran avec l'île : l'heure, la météo et ce qui compte maintenant. Puis il s'assombrit doucement jusqu'à la mise en veille. N'importe quelle touche le ramène.",
+      "Écran et alimentation › Économiseur d’écran."
     ],
     "photos": [
       "Vos photos sur l'économiseur",
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio et podcasts",
-        "Des radios du monde entier et vos podcasts, avec un lecteur plein écran.",
+        "Les radios du monde entier, vos podcasts et des sons pour dormir, avec un lecteur plein écran.",
         [
           "En cours",
           "Radio en direct",

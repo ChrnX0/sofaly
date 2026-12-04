@@ -137,7 +137,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 ## Every feature
 
 <!-- auto:features -->
-**119 features in 12 areas**, the same list as [sofaly.tv](https://sofaly.tv/#mundos). Open an area to see each one and where to find it on the TV.
+**121 features in 12 areas**, the same list as [sofaly.tv](https://sofaly.tv/#mundos). Open an area to see each one and where to find it on the TV.
 
 <details>
 <summary><b>The home screen</b> · A tidy screen anyone understands, arranged the way you like. (19)</summary>
@@ -185,13 +185,14 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 </details>
 
 <details>
-<summary><b>Listen</b> · Radio and podcasts with the same care as video. (5)</summary>
+<summary><b>Listen</b> · Radio and podcasts with the same care as video. (6)</summary>
 
 - **Radio from all over the world.** Thousands of open radio stations, by name, country or genre, with your favorites and the last ones you played. <sub>Listen › Radio.</sub>
 - **Podcasts.** Subscribe by name, listen on the TV and pick the episode up where you stopped. <sub>Listen › Podcasts.</sub>
 - **Discover podcasts.** Search the whole open podcast catalog and see what's trending in your country. <sub>Listen › Podcasts › Search.</sub>
 - **Full-screen player.** Big cover, chapters, speed and a sleep timer that pauses at the end of the episode. <sub>Listen › Podcasts › OK on Continue.</sub>
 - **Sound in your headphones.** The movie's sound goes to your phone's headphones, in sync, to watch at night without waking anyone. <sub>Player MENU key › Sound on headphones (phone).</sub>
+- **Sleep sounds.** White, pink or brown noise made on the TV itself, no internet needed. It starts quiet and fades out slowly when the timer ends. <sub>Listen › Radio › Sleep sounds.</sub>
 
 </details>
 
@@ -242,7 +243,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Rain from three models.** The chance of rain is the median of three weather models (ECMWF, ICON and GFS), which misses less than any one of them. <sub>Shows up in the forecast by itself.</sub>
 - **Full-screen forecast.** Now and tips, the next hours with the chance of rain, 9 days, details, the sun and the moon. <sub>OK on the weather.</sub>
 - **Rain alert.** A notice over your app when rain is about to start. Time to bring the laundry in. <sub>Home screen › Weather.</sub>
-- **A screensaver worth leaving on.** A photo, or your own videos, fills the screen with a big clock and, below it, the date, the weather and the chance of rain. Beside the clock, a card shows what matters right now, like the island on the home screen: the doorbell, the next alarm, a reminder, the song playing or a birthday. The screen dims slowly until the TV sleeps. <sub>Screen and power › Screensaver.</sub>
+- **A rest screen worth leaving on.** When the TV sits idle, the home screen fades away and the wallpaper stays with the island: the time, the weather and what matters now. Then it dims slowly until the TV sleeps. Any key brings it back. <sub>Screen and power › Screensaver.</sub>
 - **Your photos on the screensaver.** Send photos from your phone or pick a network folder. They stay in a folder only the TV can see. <sub>A QR opens the panel on the right page.</sub>
 - **Good morning.** When you stop the alarm: greeting, time, forecast and today's agenda, and the TV can read it aloud. <sub>“Hey Google, open Good morning”.</sub>
 - **Google Calendar.** Today's events and birthdays on the TV, from one account or all of them together. <sub>OK on the date at the top.</sub>
@@ -273,7 +274,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 </details>
 
 <details>
-<summary><b>Phone and computer</b> · The TV talks to the devices at home. (11)</summary>
+<summary><b>Phone and computer</b> · The TV talks to the devices at home. (12)</summary>
 
 - **Panel on your phone and computer.** Remote control, typing with accents, a live view of the TV screen, screensaver photos, the board and backups, from the browser of any device at home. <sub>Remote access › Sign in from the phone (QR).</sub>
 - **Ask the TV.** Type or say “open YouTube”, “remind me in 7 minutes”, “turn off in 30 minutes” and the TV does it. <sub>In the panel on the phone.</sub>
@@ -283,6 +284,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Continue on another TV.** Stopped in the living room? Send it to the bedroom: the other TV shows “Continue where you stopped?” and opens at the same spot. <sub>Player menu › Send to another TV.</sub>
 - **Watch together.** Two homes watch the same thing at the same time: pause here, it pauses there, with reactions in the corner. <sub>Invite between family TVs.</sub>
 - **Several homes.** Look after the TV at your place and at your parents' from the same phone. <sub>From the phone app.</sub>
+- **Cast to another TV.** The live channel or the station playing goes to another TV at home, from your phone or the panel. From the panel, photos and videos go too. <sub>On the remote in the phone app, or in the panel.</sub>
 - **Talk to your TV through Claude.** Chat with your TV through Claude: it tells you what is on, opens apps and adjusts things. A QR code on the screen, no key and no password. <sub>Remote access › Claude over the internet.</sub>
 - **Phone keyboard.** A text field opened on the TV? The keyboard shows up on your phone. <sub>Turns on by itself with the panel.</sub>
 - **Alerts on your phone.** Alarm, doorbell and notes reach your phone, with no server in between. <sub>Panel › Alerts on your phone.</sub>
