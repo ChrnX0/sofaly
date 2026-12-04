@@ -273,7 +273,7 @@ internal fun MainActivity.montarTela(): View {
         if (direita.width > 0) {
             val resto = v.width - txtChuva.width                       // tudo da esquerda menos o texto do clima
             // Ilha com asas (barra única, 30/11/2026): a asa da esquerda termina antes da ilha do centro, não da hora.
-            val limite = ilhaPilula?.takeIf { ilhaNoCanto() && it.width > 0 }?.let { (it.parent as View).left + it.left } ?: direita.left
+            val limite = ilha.pilula?.takeIf { ilhaNoCanto() && it.width > 0 }?.let { (it.parent as View).left + it.left } ?: direita.left
             val livre = limite - dp(24) - v.left - resto
             val alvo = livre.coerceIn(dp(80), dp(320))
             if (txtChuva.maxWidth != alvo) txtChuva.post { txtChuva.maxWidth = alvo }
@@ -424,12 +424,12 @@ internal fun MainActivity.montarTela(): View {
 internal fun MainActivity.centralAoSegurarCima(event: KeyEvent): Boolean {
     if (event.keyCode != KeyEvent.KEYCODE_DPAD_UP) return false
     if (event.action == KeyEvent.ACTION_UP) {
-        val engole = ilhaCentralAberta
-        ilhaCimaDaCruz = false; ilhaCentralAberta = false
+        val engole = ilha.centralAberta
+        ilha.cimaDaCruz = false; ilha.centralAberta = false
         return engole
     }
-    if (event.repeatCount == 0) { ilhaCentralAberta = false; return false }
-    if (!ilhaCimaDaCruz) return false
-    if (!ilhaCentralAberta) { ilhaCentralAberta = true; abrirPopup() }
+    if (event.repeatCount == 0) { ilha.centralAberta = false; return false }
+    if (!ilha.cimaDaCruz) return false
+    if (!ilha.centralAberta) { ilha.centralAberta = true; abrirPopup() }
     return true
 }

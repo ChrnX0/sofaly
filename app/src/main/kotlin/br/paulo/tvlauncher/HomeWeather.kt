@@ -40,7 +40,7 @@ internal fun MainActivity.buscarClima() {
                 val mudou = txtTemp.text.toString() != "${r.temp}°"
                 txtTemp.text = "${r.temp}°"
                 ultimaTemp = r.temp
-                ilhaUv = r.uvAviso?.let { it to System.currentTimeMillis() }
+                ilha.uv = r.uvAviso?.let { it to System.currentTimeMillis() }
                 if (mudou) atualizarCruz()
                 // Guarda o que o topo mostra: a previsão aberta por voz ("Boletim do Tempo") e o protetor de tela
                 // (ProtetorTela.kt, sem rede própria) não passam por aqui e leem isto.
