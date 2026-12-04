@@ -15,7 +15,7 @@ class CastSubtitleTest {
         assertTrue(v, "00:00:01.500 --> 00:00:03.000" in v)
         assertTrue(v, "00:01:02.500 --> 00:01:04.250" in v)   // milésimos curtos viram 3 dígitos
         assertTrue(v, "Olá <i>mundo</i>" in v)
-        assertFalse(v, "," in v.lines().filter { "-->" in it }.joinToString())
+        assertFalse(v, "," in v.lines().filter { "-->" in it }.joinToString("|"))
         assertFalse(v, "\r" in v)
     }
 
