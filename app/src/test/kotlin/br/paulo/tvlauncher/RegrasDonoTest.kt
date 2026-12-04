@@ -110,6 +110,9 @@ class RegrasDonoTest {
         val m = listOf(File("src/main/AndroidManifest.xml"), File("app/src/main/AndroidManifest.xml")).first { it.exists() }.readText()
         assertFalse(Regex("<permission[^>]+com\\.rosan\\.dhizuku").containsMatchIn(m))
         assertTrue(m.contains("dhizuku_server.provider"))
+        // Visível aos clientes da Dhizuku-API (Android 11+): a ação que a biblioteca põe nos <queries> deles.
+        val provedor = Regex("""<provider\s+android:name="\.ProvedorDhizuku".*?</provider>""", RegexOption.DOT_MATCHES_ALL).find(m)?.value ?: ""
+        assertTrue(provedor, provedor.contains("""<action android:name="com.rosan.dhizuku.server.provider" />"""))
     }
 
     @Test fun pacotesDeQueATvDependeFicamDeFora() {
