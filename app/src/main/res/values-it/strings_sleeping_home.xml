@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Foto e video che scorrono</string>
     <string name="sh_fundo_arquivo">Un file solo per il salvaschermo</string>
     <string name="sh_modo">Quando la TV resta sulla home</string>
-    <string name="sh_modo_det">Se nessuno usa il telecomando, la home si scurisce piano fino a diventare molto scura. Oppure parte il salvaschermo.</string>
+    <string name="sh_modo_det">Se nessuno tocca il telecomando, gli elementi della Home spariscono, resta lo sfondo con l\'isola e si scurisce piano finché la TV si spegne. Oppure parte il salvaschermo di Android.</string>
     <string name="sh_modo_escurecer">La home si scurisce</string>
     <string name="sh_modo_descanso">Salvaschermo</string>
     <string name="sh_tocando">In riproduzione nel salvaschermo</string>

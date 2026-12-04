@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Bilder og videoer som skifter</string>
     <string name="sh_fundo_arquivo">Én fil bare for skjermspareren</string>
     <string name="sh_modo">Når TV-en står på startskjermen</string>
-    <string name="sh_modo_det">Når ingen bruker fjernkontrollen, blir startskjermen sakte mørkere til den er helt mørk. Eller skjermspareren starter.</string>
+    <string name="sh_modo_det">Når ingen rører fjernkontrollen, forsvinner elementene på startskjermen, bakgrunnen blir igjen med øyen og blir sakte mørkere til TV-en slår seg av. Eller skjermspareren til Android starter.</string>
     <string name="sh_modo_escurecer">Startskjermen blir mørkere</string>
     <string name="sh_modo_descanso">Skjermsparer</string>
     <string name="sh_tocando">Spilles nå på skjermsparer</string>

@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Фото и видео по очереди</string>
     <string name="sh_fundo_arquivo">Файл только для заставки</string>
     <string name="sh_modo">Когда ТВ стоит на главном экране</string>
-    <string name="sh_modo_det">Если никто не трогает пульт, главный экран медленно темнеет, пока не станет совсем тёмным. Или включается заставка.</string>
+    <string name="sh_modo_det">Если никто не трогает пульт, элементы главного экрана исчезают, остаются обои с островком и медленно темнеют, пока телевизор не выключится. Или запускается заставка Android.</string>
     <string name="sh_modo_escurecer">Главный экран темнеет</string>
     <string name="sh_modo_descanso">Заставка</string>
     <string name="sh_tocando">Сейчас играет на заставке</string>

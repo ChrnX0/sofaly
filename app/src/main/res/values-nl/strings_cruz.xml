@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Losmaken van bovenaan</string>
     <string name="cruz_tocando">Speelt: %1$s</string>
     <string name="cruz_precisa_internet">Vereist internet</string>
-    <string name="cruz_ambiente">Sfeermodus</string>
+    <string name="cruz_ambiente">Schermbeveiliging</string>
     <string name="cruz_ambiente_det">Na 2 min zonder gebruik blijven alleen de afbeelding en een grote klok</string>
     <string name="cruz_paralaxe">Bewegende afbeelding</string>
     <string name="cruz_paralaxe_det">De afbeelding schuift een beetje mee als je beweegt</string>

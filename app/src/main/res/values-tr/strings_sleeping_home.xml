@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Fotoğraflar ve videolar sırayla</string>
     <string name="sh_fundo_arquivo">Yalnızca ekran koruyucu için bir dosya</string>
     <string name="sh_modo">TV ana ekranda kaldığında</string>
-    <string name="sh_modo_det">Kumandayı kimse kullanmazsa ana ekran yavaşça kararır ve çok koyu olur. Ya da ekran koruyucu başlar.</string>
+    <string name="sh_modo_det">Kimse kumandaya dokunmazsa ana ekran öğeleri kaybolur, duvar kâğıdı adayla kalır ve TV kapanana kadar yavaşça kararır. Ya da Android\'in ekran koruyucusu başlar.</string>
     <string name="sh_modo_escurecer">Ana ekran kararır</string>
     <string name="sh_modo_descanso">Ekran koruyucu</string>
     <string name="sh_tocando">Ekran koruyucuda şimdi çalıyor</string>

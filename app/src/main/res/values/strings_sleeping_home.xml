@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Photos and videos going by</string>
     <string name="sh_fundo_arquivo">One file just for the screensaver</string>
     <string name="sh_modo">When the TV sits on the home</string>
-    <string name="sh_modo_det">With nobody using the remote, the home items fade out, a clock with the date and weather shows in the corner and the screen darkens slowly until it is very dark. Or the screensaver comes in.</string>
+    <string name="sh_modo_det">When nobody touches the remote, the home items fade away, the wallpaper stays with the island and slowly dims until the TV turns off. Or Android\'s screensaver starts.</string>
     <string name="sh_modo_escurecer">Home dims slowly</string>
     <string name="sh_modo_descanso">Screensaver</string>
     <string name="sh_tocando">Now playing on the screensaver</string>

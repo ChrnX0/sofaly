@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Střídající se fotky a videa</string>
     <string name="sh_fundo_arquivo">Jeden soubor jen pro spořič</string>
     <string name="sh_modo">Když TV zůstane na domovské obrazovce</string>
-    <string name="sh_modo_det">Když nikdo nepoužívá ovladač, domovská obrazovka pomalu tmavne, až je velmi tmavá. Nebo se spustí spořič obrazovky.</string>
+    <string name="sh_modo_det">Když nikdo nesahá na ovladač, prvky domovské obrazovky zmizí, zůstane tapeta s ostrůvkem a pomalu tmavne, dokud se televize nevypne. Nebo se spustí spořič obrazovky Androidu.</string>
     <string name="sh_modo_escurecer">Domovská obrazovka tmavne</string>
     <string name="sh_modo_descanso">Spořič obrazovky</string>
     <string name="sh_tocando">Právě hraje v šetřiči</string>

@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">写真と動画のスライド</string>
     <string name="sh_fundo_arquivo">スクリーンセーバー専用のファイル</string>
     <string name="sh_modo">ホーム画面のまま置いたとき</string>
-    <string name="sh_modo_det">リモコンを誰も使わないと、ホーム画面がゆっくり暗くなり、とても暗くなります。またはスクリーンセーバーが始まります。</string>
+    <string name="sh_modo_det">リモコンに誰も触れないと、ホームの項目が消え、壁紙とアイランドが残り、テレビが消えるまでゆっくり暗くなります。または Android のスクリーンセーバーが始まります。</string>
     <string name="sh_modo_escurecer">ホームがゆっくり暗くなる</string>
     <string name="sh_modo_descanso">スクリーンセーバー</string>
     <string name="sh_tocando">スクリーンセーバーで再生中を表示</string>

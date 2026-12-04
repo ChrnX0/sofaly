@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Открепить</string>
     <string name="cruz_tocando">Играет: %1$s</string>
     <string name="cruz_precisa_internet">Нужен интернет</string>
-    <string name="cruz_ambiente">Фоновый режим</string>
+    <string name="cruz_ambiente">Заставка</string>
     <string name="cruz_ambiente_det">Через 2 мин без действий остаются только картинка и большие часы</string>
     <string name="cruz_paralaxe">Движение картинки</string>
     <string name="cruz_paralaxe_det">Картинка слегка сдвигается при перемещении</string>

@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Zdjęcia i filmy po kolei</string>
     <string name="sh_fundo_arquivo">Plik tylko dla wygaszacza</string>
     <string name="sh_modo">Gdy telewizor stoi na ekranie głównym</string>
-    <string name="sh_modo_det">Gdy nikt nie używa pilota, ekran główny powoli ciemnieje, aż będzie bardzo ciemny. Albo włącza się wygaszacz ekranu.</string>
+    <string name="sh_modo_det">Gdy nikt nie dotyka pilota, elementy ekranu głównego znikają, zostaje tapeta z wyspą i powoli ciemnieje, aż telewizor się wyłączy. Albo włącza się wygaszacz ekranu Androida.</string>
     <string name="sh_modo_escurecer">Ekran główny ciemnieje</string>
     <string name="sh_modo_descanso">Wygaszacz ekranu</string>
     <string name="sh_tocando">Teraz odtwarzane na wygaszaczu</string>

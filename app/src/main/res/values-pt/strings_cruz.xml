@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Tirar do topo</string>
     <string name="cruz_tocando">Tocando: %1$s</string>
     <string name="cruz_precisa_internet">Precisa de internet</string>
-    <string name="cruz_ambiente">Modo ambiente</string>
+    <string name="cruz_ambiente">Descanso de tela</string>
     <string name="cruz_ambiente_det">Parada 2 min, ficam só a arte e a hora grande</string>
     <string name="cruz_paralaxe">Movimento da arte</string>
     <string name="cruz_paralaxe_det">A arte desliza um pouco ao andar</string>

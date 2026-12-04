@@ -30,7 +30,7 @@
     <string name="sh_fundo_fotos">Vuorottelevat kuvat ja videot</string>
     <string name="sh_fundo_arquivo">Yksi tiedosto vain näytönsäästäjälle</string>
     <string name="sh_modo">Kun TV jää aloitusnäyttöön</string>
-    <string name="sh_modo_det">Kun kukaan ei käytä kaukosäädintä, aloitusnäyttö tummuu hitaasti hyvin tummaksi. Tai näytönsäästäjä käynnistyy.</string>
+    <string name="sh_modo_det">Kun kukaan ei koske kaukosäätimeen, aloitusnäytön kohteet häviävät, taustakuva jää saarekkeen kanssa ja tummuu hitaasti, kunnes televisio sammuu. Tai Androidin näytönsäästäjä käynnistyy.</string>
     <string name="sh_modo_escurecer">Aloitusnäyttö tummuu</string>
     <string name="sh_modo_descanso">Näytönsäästäjä</string>
     <string name="sh_tocando">Nyt soi näytönsäästäjässä</string>

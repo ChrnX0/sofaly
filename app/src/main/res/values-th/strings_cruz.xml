@@ -31,7 +31,7 @@
     <string name="cruz_soltar">เลิกปักหมุดจากด้านบน</string>
     <string name="cruz_tocando">กำลังเล่น: %1$s</string>
     <string name="cruz_precisa_internet">ต้องใช้อินเทอร์เน็ต</string>
-    <string name="cruz_ambiente">โหมดแอมเบียนต์</string>
+    <string name="cruz_ambiente">ภาพพักหน้าจอ</string>
     <string name="cruz_ambiente_det">เมื่อว่าง 2 นาที จะเหลือเพียงภาพและนาฬิกาใหญ่</string>
     <string name="cruz_paralaxe">ภาพเคลื่อนไหว</string>
     <string name="cruz_paralaxe_det">ภาพเลื่อนเล็กน้อยเมื่อคุณเลื่อน</string>
