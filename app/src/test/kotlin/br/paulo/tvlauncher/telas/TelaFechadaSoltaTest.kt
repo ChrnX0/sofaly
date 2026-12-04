@@ -21,9 +21,10 @@ import java.util.concurrent.TimeUnit
  * nossas classes, do Looper, do Choreographer e do app). Foi assim que o Rádio e os Podcasts apareceram presos só
  * enquanto a busca em fundo não acaba (o runOnUiThread dela segura a tela por alguns segundos): por isso a espera.
  *
- * A HOME (MainActivity) fica de fora: no Robolectric ela segue viva depois de fechar e a busca não acha quem segura pelas
- * raízes Java, nem com as entranhas do JDK abertas (threads, ThreadLocal, filas; 04/12/2026): quem segura é nativo (JNI)
- * ou do próprio Robolectric. Na TV quem diz é o `EXTRAS --es o vazamentos` (LeakWatch). Só roda com -Ptelas.
+ * A HOME (MainActivity) fica de fora: no Robolectric quem a segura são duas guardas do próprio Robolectric
+ * (ShadowPendingIntent.createdIntents e ShadowConnectivityManager.historicallyRegisteredCallbacks; achadas com o Shark
+ * em 04/12/2026), que esta busca não alcança. A HOME tem o teste dela: HomeRecriadaSoltaTest. Na TV quem diz é o
+ * `EXTRAS --es o vazamentos` (LeakWatch) e o retrato lido pelo RetratoVazamentosTest. Só roda com -Ptelas.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

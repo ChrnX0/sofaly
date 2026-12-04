@@ -65,8 +65,12 @@ object CastToTv {
             .filterIsInstance<java.net.Inet4Address>().mapNotNull { it.hostAddress }.toSet()
     }.getOrDefault(emptySet())
 
-    /** Para a anterior (se houver), conecta e envia. [aoMudar] roda em thread de fundo a cada estado novo. */
-    fun enviar(ctx: Context, d: CastDevice, enviado: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
+    /**
+     * Para a anterior (se houver), conecta e envia; [aoMudar] roda em thread de fundo a cada estado novo. É @Synchronized: dois celulares mandando ao mesmo tempo pelo painel chegam em
+     * threads diferentes do servidor, e sem a trava os dois paravam "a anterior" (nenhuma) e ambos viravam [ativa]: o primeiro
+     * ficava tocando na TV sem ninguém que pudesse pará-lo (04/12/2026).
+     */
+    @Synchronized fun enviar(ctx: Context, d: CastDevice, enviado: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
         pararEnvio()   // não fecha CastFiles: o arquivo deste envio já foi publicado antes de chamar
         // Usuário e senha da lista nunca vão ao aparelho de destino (ele grava a URL no log): a TV repassa por um endereço curto.
         val job = CastFiles.semCredencial(enviado) ?: run { aoMudar(CastSession.State.Failed("SEM_REDE_DA_CASA"), false); return }
@@ -92,7 +96,7 @@ object CastToTv {
     }
 
     /** Esquece a transmissão ANTES de parar: o fim que o stop publica (às vezes na hora, nesta thread) não volta à tela como "acabou lá". */
-    fun parar() { pararEnvio(); CastFiles.fechar(); soltarServico() }
+    @Synchronized fun parar() { pararEnvio(); CastFiles.fechar(); soltarServico() }
     private fun soltarServico() { app?.let { br.paulo.tvlauncher.CastServico.soltar(it) } }
     private fun pararEnvio() {
         val a = ativa; ativa = null
