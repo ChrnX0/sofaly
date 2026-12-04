@@ -225,17 +225,6 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
         }
     }
 
-    /** Modo ambiente da cruz ligou/desligou: só para plugins que pediram esse evento. */
-    fun ocioso(sim: Boolean) {
-        val p = provider ?: return
-        if (!WallpaperPluginContract.quer(p.updateMode, WallpaperPluginContract.EV_LAUNCHER_IDLE_MODE_CHANGED)) return
-        emSegundoPlano {
-            val l = WallpaperPlugins.buscar(app, p, WallpaperPluginContract.Event(WallpaperPluginContract.EV_LAUNCHER_IDLE_MODE_CHANGED,
-                idle = sim), WallpaperPlugins.PRAZO_FOCO_MS)
-            l?.firstOrNull()?.let { post { mostrar(it) } }
-        }
-    }
-
     // ---------------------------------------------------------------- exibição
 
     private fun mostrar(item: WallpaperPluginContract.Item) {

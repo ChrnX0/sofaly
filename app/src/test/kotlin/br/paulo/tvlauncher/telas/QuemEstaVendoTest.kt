@@ -100,7 +100,7 @@ class QuemEstaVendoTest {
         while (a.menuAberto == null && System.currentTimeMillis() < ateMenu) ShadowLooper.idleMainLooper(250, TimeUnit.MILLISECONDS)
         val d = a.menuAberto
         // A mensagem diz qual freio de talvezPerguntarQuemVe barrou (HOME recriada, fora da frente, perfis...).
-        assertNotNull("a pergunta abriu: frente=${a.homeNaFrente} destruida=${a.isDestroyed} dormiu=${a.ambienteEstado.dormiuMs} acendeu=${a.ambienteEstado.acendeuEm} agora=${android.os.SystemClock.elapsedRealtime()} perguntou=${a.ambienteEstado.perguntouNestaVez} perfis=${Perfil.perfis(a).size} quem=${CruzOnda3.ligado(app, CruzOnda3.CHAVE_QUEM)} visita=${br.paulo.tvlauncher.family.ModoVisita.ativo(a)}", d)
+        assertNotNull("a pergunta abriu: frente=${a.homeNaFrente} destruida=${a.isDestroyed} dormiu=${a.telaEstado.dormiuMs} acendeu=${a.telaEstado.acendeuEm} agora=${android.os.SystemClock.elapsedRealtime()} perguntou=${a.telaEstado.perguntouNestaVez} perfis=${Perfil.perfis(a).size} quem=${CruzOnda3.ligado(app, CruzOnda3.CHAVE_QUEM)} visita=${br.paulo.tvlauncher.family.ModoVisita.ativo(a)}", d)
         assertTrue(d!!.isShowing)
         val t = textos(d.window!!.decorView)
         assertTrue("título: $t", app.getString(br.paulo.tvlauncher.resources.R.string.cruz_quem_titulo) in t)

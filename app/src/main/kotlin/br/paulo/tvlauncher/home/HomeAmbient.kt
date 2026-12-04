@@ -1,11 +1,8 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Intent
-import android.view.Gravity
 import android.view.KeyEvent
-import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import br.paulo.tvlauncher.alarm.Desligamento
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
@@ -15,81 +12,17 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.PerfilCriancaTv
-import br.paulo.tvlauncher.games.JogosTv
-import br.paulo.tvlauncher.screensaver.WallpaperPluginView
 import br.paulo.tvlauncher.preencherContinuar
 import br.paulo.tvlauncher.reorganizar
 import br.paulo.tvlauncher.atualizarFotoPerfil
 import br.paulo.tvlauncher.icCruz
-import br.paulo.tvlauncher.montarRelogioCruz
 
-private const val WRAP = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
+/** Onda 3 da cruz (CruzOnda3): paralaxe, "Quem está vendo?" e "Dormir em 30 min". Saiu da MainActivity na refatoração de 21/11/2026. */
 
-/** Onda 3 da cruz (CruzOnda3): ambiente, paralaxe, "Quem está vendo?" e "Dormir em 30 min". Saiu da MainActivity na refatoração de 21/11/2026. */
-
-internal fun MainActivity.reagendarAmbiente() {
-    ui.removeCallbacks(tarefaAmbiente)
-    // Com a home que escurece (HomeDimmer, padrão desde 28/11/2026) é ela quem faz o esmaecer, em qualquer home.
-    // O ambiente da cruz não entra mais sozinho (03/12/2026): a HOME parada segue só o descanso ditado pelo Paulo
-    // (HomeDimmer + ilha, ou o descanso de tela do Android no modo "Descanso de tela").
-}
-
-internal fun MainActivity.tocandoAgora() = capsulaPronta && capsulaTocando.visibility == View.VISIBLE && barrasTocando.tocando
-
-/**
- * [pedido] = o descanso foi pedido (Voltar duas vezes, "Descansar a tela" do ruído): entra mesmo com o som tocando e
- * com o esmaecer automático desligado. Sem isso o ruído (a pílula Tocando sempre acesa) recusava e a HOME ficava clara a
- * noite inteira (revisão do #809).
- */
-internal fun MainActivity.entrarAmbiente(pedido: Boolean = false) {
-    val c = cruz ?: return
-    if (ambiente || !homeNaFrente) return
-    if (!pedido && !CruzOnda3.entraAmbiente(CruzOnda3.ligado(this, CruzOnda3.CHAVE_AMBIENTE), c.hasFocus() || c.isFocused, todosAbertos,
-            menuAberto?.isShowing == true, tocandoAgora())) { reagendarAmbiente(); return }
-    ambiente = true
-    (fundo as? WallpaperPluginView)?.ocioso(true)
-    val d = CruzOnda3.AMBIENTE_FADE_MS
-    val alfa = CruzOnda3.ambienteAlfa(this)
-    c.animate().alpha(alfa).setDuration(d).start()
-    topoRaiz?.animate()?.alpha(alfa)?.setDuration(d)?.start()
-    if (!CruzOnda3.ambienteHora(this)) { c.announceForAccessibility(getString(R.string.cruz_ambiente)); return }
-    // A hora grande no canto livre de baixo (a mesma da barra "Relógio grande"), com a data e o tempo.
-    val r = ambienteEstado.relogioAmbiente ?: montarRelogioCruz().also { v ->
-        v.alpha = 0f
-        raizCruz?.addView(v, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.END).apply {
-            marginEnd = dp(Grade.MARGEM); bottomMargin = dp(40)
-        })
-        ambienteEstado.relogioAmbiente = v
-    }
-    r.visibility = View.VISIBLE
-    r.animate().alpha(1f).setDuration(d).start()
-    c.announceForAccessibility(getString(R.string.cruz_ambiente))
-}
-
-/** Volta exatamente onde estava (a cruz não mudou de lugar; só a transparência). */
-internal fun MainActivity.sairAmbiente(animar: Boolean = true) {
-    if (!ambiente) return
-    ambiente = false
-    (fundo as? WallpaperPluginView)?.ocioso(false)
-    val d = if (animar) CruzOnda3.VOLTA_MS else 0L
-    cruz?.animate()?.alpha(1f)?.setDuration(d)?.start()
-    topoRaiz?.animate()?.alpha(1f)?.setDuration(d)?.start()
-    ambienteEstado.relogioAmbiente?.animate()?.alpha(0f)?.setDuration(d)?.withEndAction { ambienteEstado.relogioAmbiente?.visibility = View.GONE }?.start()
-    reagendarAmbiente()
-}
-
-/** Antes de tudo no dispatchKeyEvent: no modo ambiente, a 1ª tecla só acorda a cruz (volume passa direto). */
-internal fun MainActivity.teclaDoAmbiente(e: KeyEvent): Boolean {
-    val volume = e.keyCode == KeyEvent.KEYCODE_VOLUME_UP || e.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || e.keyCode == KeyEvent.KEYCODE_VOLUME_MUTE
-    if (ambiente && !volume) {
-        if (e.action == KeyEvent.ACTION_DOWN) { ambienteEstado.engolirTecla = e.keyCode; sairAmbiente() }
-        return true
-    }
-    if (e.keyCode == ambienteEstado.engolirTecla && e.action == KeyEvent.ACTION_UP) { ambienteEstado.engolirTecla = -1; return true }
-    if (e.keyCode == ambienteEstado.engolirTecla) return true   // repetição da mesma tecla segurada
-    if (e.action == KeyEvent.ACTION_DOWN) reagendarAmbiente()
-    return false
+/** Antes de tudo no dispatchKeyEvent: o "soltar" (e a repetição) do 2º Voltar do Voltar duplo é engolido. */
+internal fun MainActivity.teclaEngolida(e: KeyEvent): Boolean {
+    if (e.keyCode == telaEstado.engolirTecla && e.action == KeyEvent.ACTION_UP) { telaEstado.engolirTecla = -1; return true }
+    return e.keyCode == telaEstado.engolirTecla   // repetição da mesma tecla segurada
 }
 
 /** Paralaxe: a arte anda [CruzOnda3.PARALAXE_DP] para o lado oposto da tecla e volta devagar. */
@@ -107,19 +40,19 @@ internal fun MainActivity.deslizarArte(t: CruzLogica.Tecla) {
 }
 
 internal fun MainActivity.vigiarTela() {
-    if (ambienteEstado.vigiaTela != null) return
+    if (telaEstado.vigiaTela != null) return
     val r = object : android.content.BroadcastReceiver() {
         override fun onReceive(ctx: android.content.Context, i: Intent) {
             val agora = android.os.SystemClock.elapsedRealtime()
             when (i.action) {
-                Intent.ACTION_SCREEN_OFF -> { ambienteEstado.apagouEm = agora; sairAmbiente(animar = false); TravaCartaoTv.telaApagou(); trancarEscondidos() }
+                Intent.ACTION_SCREEN_OFF -> { telaEstado.apagouEm = agora; TravaCartaoTv.telaApagou(); trancarEscondidos() }
                 Intent.ACTION_SCREEN_ON -> {
-                    ambienteEstado.acendeuEm = agora
-                    ambienteEstado.dormiuMs = if (ambienteEstado.apagouEm > 0) agora - ambienteEstado.apagouEm else 0L
-                    ambienteEstado.perguntouNestaVez = false
+                    telaEstado.acendeuEm = agora
+                    telaEstado.dormiuMs = if (telaEstado.apagouEm > 0) agora - telaEstado.apagouEm else 0L
+                    telaEstado.perguntouNestaVez = false
                     // Logo Sofaly ao acordar a TV (SplashRules): HOME na frente = já; pausada = no onResume dos próximos 3 s.
-                    if (SplashRules.onWake(SplashOverlay.enabled(ctx), ambienteEstado.dormiuMs, homeInFront = true)) {
-                        if (homeNaFrente) SplashOverlay.show(this@vigiarTela) else ambienteEstado.splashPendenteAte = agora + 3000L
+                    if (SplashRules.onWake(SplashOverlay.enabled(ctx), telaEstado.dormiuMs, homeInFront = true)) {
+                        if (homeNaFrente) SplashOverlay.show(this@vigiarTela) else telaEstado.splashPendenteAte = agora + 3000L
                     }
                     abrirIlhaAoAcordar()
                     // "Abrir ao ligar" ao acordar: é o StartupApp (KEY_WAKE) quem abre, com os freios de lá (caça 03/12/2026).
@@ -131,20 +64,20 @@ internal fun MainActivity.vigiarTela() {
     val f = android.content.IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) }
     runCatching {
         if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(r, f, android.content.Context.RECEIVER_NOT_EXPORTED) else registerReceiver(r, f)
-        ambienteEstado.vigiaTela = r
+        telaEstado.vigiaTela = r
     }
 }
 
 internal fun MainActivity.talvezPerguntarQuemVe() {
-    if (ambienteEstado.perguntouNestaVez || !homeNaFrente || isDestroyed) return
-    val desde = android.os.SystemClock.elapsedRealtime() - ambienteEstado.acendeuEm
+    if (telaEstado.perguntouNestaVez || !homeNaFrente || isDestroyed) return
+    val desde = android.os.SystemClock.elapsedRealtime() - telaEstado.acendeuEm
     val contas = Perfil.perfis(this)   // contas Google + perfis locais (01/12/2026)
-    if (!CruzOnda3.perguntaQuemVe(CruzOnda3.ligado(this, CruzOnda3.CHAVE_QUEM), contas.size, ambienteEstado.dormiuMs, desde, ModoVisita.ativo(this))) {
-        if (desde > CruzOnda3.QUEM_JANELA_MS) ambienteEstado.perguntouNestaVez = true
+    if (!CruzOnda3.perguntaQuemVe(CruzOnda3.ligado(this, CruzOnda3.CHAVE_QUEM), contas.size, telaEstado.dormiuMs, desde, ModoVisita.ativo(this))) {
+        if (desde > CruzOnda3.QUEM_JANELA_MS) telaEstado.perguntouNestaVez = true
         return
     }
     if (menuAberto?.isShowing == true) return
-    ambienteEstado.perguntouNestaVez = true
+    telaEstado.perguntouNestaVez = true
     val ativa = Perfil.ativa(this, contas)
     val nomes = contas.map { Perfil.nome(this, it) + if (it == ativa) getString(R.string.pp_ativo) else "" }
     menuAberto = Estilo.lista(this, getString(R.string.cruz_quem_titulo), nomes) { i ->
@@ -202,17 +135,17 @@ internal fun MainActivity.contagemGrade(): Pair<Int, Int> {
 }
 
 /**
- * Voltar duas vezes na HOME (bloco 7): abre o protetor de tela do sistema (o nosso ProtetorTela) pelo shell próprio;
- * sem shell, entra no modo ambiente da HOME. O 1º Voltar segue o caminho normal (não é engolido).
+ * Voltar duas vezes na HOME (bloco 7): descansa a tela já ([descansarAgora]: a home que escurece, o padrão, ou o
+ * protetor de tela do sistema pelo shell próprio). O 1º Voltar segue o caminho normal (não é engolido).
  */
 internal fun MainActivity.voltarDuplo(e: KeyEvent): Boolean {
     if (e.keyCode != KeyEvent.KEYCODE_BACK || e.action != KeyEvent.ACTION_DOWN || e.repeatCount > 0) return false
     if (!CruzOnda3.voltar2(this) || todosAbertos || menuAberto?.isShowing == true) return false
     val agora = android.os.SystemClock.uptimeMillis()
-    val duplo = CruzOnda3.voltarDuplo(ambienteEstado.ultimoVoltar, agora)
-    ambienteEstado.ultimoVoltar = if (duplo) 0L else agora
+    val duplo = CruzOnda3.voltarDuplo(telaEstado.ultimoVoltar, agora)
+    telaEstado.ultimoVoltar = if (duplo) 0L else agora
     if (!duplo) return false
-    ambienteEstado.engolirTecla = KeyEvent.KEYCODE_BACK
+    telaEstado.engolirTecla = KeyEvent.KEYCODE_BACK
     descansarAgora()
     return true
 }
@@ -223,7 +156,7 @@ const val EXTRA_DESCANSAR = TvScreens.MAIN_EXTRA_REST
 
 /**
  * Descansa a tela agora: o protetor de tela do sistema (o nosso ProtetorTela, que mostra o que o Ouvir toca) pelo shell
- * próprio ([br.paulo.tvlauncher.TvShell]); sem shell, o modo ambiente da HOME. Escurece sem apagar: apagar a tela
+ * próprio ([br.paulo.tvlauncher.TvShell]), ou a home que escurece (o padrão). Escurece sem apagar: apagar a tela
  * (SCREEN_OFF) pararia o som. Quem chama: Voltar duas vezes na HOME e "Descansar a tela" do ruído para dormir (01/12/2026).
  */
 internal fun MainActivity.descansarAgora() {
@@ -235,11 +168,8 @@ internal fun MainActivity.descansarAgora() {
         // `service call dreams 1` = IDreamManager.dream(), como no painel rápido. O `cmd dreams start-dreaming` exige root:
         // com o shell próprio ligado ele devolvia o erro (não null), e Voltar duas vezes não fazia nada (caça 01/12).
         val r = br.paulo.tvlauncher.TvShell.run(this, "service call dreams 1", 5_000)
-        // Vindo de outra tela (o Rádio), a HOME só fica "na frente" depois do onResume: espera um pouco.
-        // Com a home que escurece (o padrão), ela escurece já, mesmo com o som tocando; senão, o ambiente da cruz.
-        if (!br.paulo.tvlauncher.PainelRapidoActivity.chamadaRespondeu(r)) ui.postDelayed({
-            if (isDestroyed) return@postDelayed
-            entrarAmbiente(pedido = true)
-        }, 600)
+        // Sem shell não há como chamar o descanso de tela do Android daqui: o modo ambiente da cruz, que era a reserva,
+        // saiu com a espec do descanso (Paulo, 03/12/2026). O descanso do próprio Android segue o tempo dele.
+        if (!br.paulo.tvlauncher.PainelRapidoActivity.chamadaRespondeu(r)) android.util.Log.i("TvLauncher", "descansar: sem shell, o descanso de tela segue o tempo do Android")
     }
 }

@@ -1,13 +1,10 @@
 package br.paulo.tvlauncher
 
-import android.graphics.Color
 import android.graphics.Typeface
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.LinearLayout
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.home.BarraIlha
 import br.paulo.tvlauncher.home.CruzLogica
@@ -20,12 +17,10 @@ import br.paulo.tvlauncher.home.vitrineDoItem
 import br.paulo.tvlauncher.home.focarBotaoDaIlha
 import br.paulo.tvlauncher.home.botaoDoEvento
 import br.paulo.tvlauncher.home.deslizarArte
-import br.paulo.tvlauncher.home.espelho
 import br.paulo.tvlauncher.home.montarIlha
 import br.paulo.tvlauncher.home.ilhaNoCanto
 import br.paulo.tvlauncher.home.asaDeslize
 import br.paulo.tvlauncher.home.vigiarTela
-import br.paulo.tvlauncher.screensaver.RelogioTela
 import br.paulo.tvlauncher.settings.Fontes
 
 private const val WRAP = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
@@ -149,39 +144,3 @@ internal fun MainActivity.recolherBarra(recolher: Boolean, animar: Boolean = tru
     // Os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734), então a barra única não desce.
 }
 
-/** Relógio grande do descanso (HomeAmbient): hora, data por extenso e o tempo de agora (espelha a pílula do clima). */
-internal fun MainActivity.montarRelogioCruz(): View = LinearLayout(this).apply {
-    // Enfeite para o leitor de tela: a hora ele lê na Ilha, e o descanso já se anuncia (cruz_ambiente). Assim o tique
-    // do minuto não vira aviso de mudança com a TV parada (caça TalkBack lento, 02/12/2026).
-    br.paulo.tvlauncher.home.ReaderQuiet.decorative(this)
-    orientation = LinearLayout.VERTICAL
-    gravity = Gravity.END
-    val sombra = 0x99000000.toInt()
-    addView(RelogioTela(this@montarRelogioCruz, data = false).apply {
-        format12Hour = "HH:mm"; format24Hour = "HH:mm"
-        // 44 sp (era 72): o relógio do canto não pode gritar mais que o item em foco da cruz (32 sp); crítica 19/11/2026
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 44f)
-        setTextColor(Color.WHITE)
-        typeface = Typeface.create(fonteUi, Typeface.NORMAL)
-        letterSpacing = -0.02f
-        includeFontPadding = false
-        setShadowLayer(dp(10).toFloat(), 0f, 0f, sombra)
-        maxLines = 1
-    // WRAP explícito (24/11/2026): sem ele a coluna vertical dava ao relógio a largura da data, e uma data curta
-    // ("M01 1, Thu" no klingon, sem dados do ICU) quebrava o "00 : 00" em duas linhas.
-    }, LinearLayout.LayoutParams(WRAP, WRAP))
-    val padrao = android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEEdMMMM")
-    addView(RelogioTela(this@montarRelogioCruz, data = true).apply {
-        format12Hour = padrao; format24Hour = padrao
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-        setTextColor(Color.WHITE)
-        typeface = Typeface.create(fonteUi, Typeface.BOLD)
-        setShadowLayer(dp(8).toFloat(), 0f, 0f, sombra)
-    }, LinearLayout.LayoutParams(WRAP, WRAP).apply { topMargin = dp(6) })
-    val clima = texto(18f, textoClaro, fonteUi).apply { setShadowLayer(dp(8).toFloat(), 0f, 0f, sombra); maxLines = 1 }
-    fun copiar() { clima.text = listOf(txtTemp.text, txtChuva.text).filter { it.isNotBlank() && it != "…" }.joinToString(" · ") }
-    txtTemp.addTextChangedListener(espelho { copiar() })
-    txtChuva.addTextChangedListener(espelho { copiar() })
-    copiar()
-    addView(clima, LinearLayout.LayoutParams(WRAP, WRAP).apply { topMargin = dp(2) })
-}

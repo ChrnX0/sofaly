@@ -1,17 +1,14 @@
 package br.paulo.tvlauncher.home
 
-import android.view.View
-
 /**
- * Modo ambiente e a tela da TV apagando/acendendo: relógio do ambiente, tecla a engolir, o vigia da tela, os tempos
+ * A tela da TV apagando/acendendo e o Voltar duplo: tecla a engolir, o vigia da tela, os tempos
  * de dormir e acordar, a pergunta "Quem está vendo?" e a logo pendente.
  * Refatoração G (04/12/2026): estes campos estavam soltos na MainActivity só para um arquivo alcançar; agora ficam
- * juntos aqui e a MainActivity guarda um só ([br.paulo.tvlauncher.MainActivity.ambienteEstado]). Mesmos tipos e valores
+ * juntos aqui e a MainActivity guarda um só ([br.paulo.tvlauncher.MainActivity.telaEstado]). Mesmos tipos e valores
  * iniciais.
  */
-internal class HomeAmbientState {
-    var relogioAmbiente: View? = null
-    /** Tecla que tirou do modo ambiente: o "soltar" dela também é engolido (senão o OK abriria o item). */
+internal class HomeWakeState {
+    /** O 2º Voltar do Voltar duplo: o "soltar" dele também é engolido. -1 = nada a engolir. */
     var engolirTecla = -1
     var vigiaTela: android.content.BroadcastReceiver? = null
     /** Quando foi o último Voltar na HOME (Voltar duplo = protetor de tela). */
