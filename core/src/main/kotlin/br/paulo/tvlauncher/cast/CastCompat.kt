@@ -59,7 +59,7 @@ object CastCompat {
     fun isLocalHost(lowerUrl: String): Boolean {
         val host = hostOf(lowerUrl) ?: return false
         if (host == "localhost" || host.endsWith(".localhost")) return true
-        if (host.all { it.isDigit() }) {               // IPv4 como número único (decimal)
+        if (host.all { it.isDigit() } && !(host.length > 1 && host.startsWith("0"))) {   // IPv4 como número único (decimal; com zero na frente é octal, abaixo)
             val n = host.toLongOrNull() ?: return false
             return n == 0L || (n ushr 24) == 127L
         }
