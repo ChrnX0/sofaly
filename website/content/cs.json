@@ -151,6 +151,26 @@
     "highlights_title": "Pro celou domácnost",
     "highlights": [
       [
+        "bell",
+        "Ostrůvek, který ví, co se děje",
+        "Nahoře na obrazovce se z hodin stane ostrůvek: co hraje, další budík, zvonek a dnešní připomínka se objeví tam, a pak jsou to zase jen hodiny."
+      ],
+      [
+        "moon",
+        "Odpočinek, na který je radost se dívat",
+        "Když televize stojí bez použití, domovská obrazovka zmizí a zůstane tapeta s ostrůvkem: čas, počasí a to, co je teď důležité. Pak pomalu tmavne, dokud televize neusne."
+      ],
+      [
+        "speaker",
+        "Zvuky na spaní",
+        "Bílý, růžový nebo hnědý šum vytvořený přímo v televizi, bez internetu. Začne potichu a na konci časovače pomalu zeslábne."
+      ],
+      [
+        "cast",
+        "Poslat do jiné televize",
+        "Živý kanál nebo hrající rádio přejde do jiné televize v domě, z telefonu nebo z panelu. Z panelu i fotky a videa."
+      ],
+      [
         "přístupnost",
         "I pro babičku a dědu",
         "Velké písmo, snadná obrazovka, která vysloví název aplikace, vysoký kontrast a čtečka obrazovky. V 27 jazycích."
@@ -159,26 +179,6 @@
         "budík",
         "Vstává s vámi",
         "Budík sám zapne TV, pomalu zesílí a otevře Dobré ráno: čas, počasí a program dne."
-      ],
-      [
-        "domov",
-        "Stará se o domácnost",
-        "Světla, scény a zvonek z Home Assistantu na TV. Usne, když všichni odejdou."
-      ],
-      [
-        "telefon",
-        "Mluví s vaším telefonem",
-        "Ovládejte, pište a posílejte zprávy z jakéhokoli telefonu nebo počítače doma, chráněno PIN."
-      ],
-      [
-        "slunce",
-        "Počasí, které sedí",
-        "Aktuální počasí pochází z nejbližšího letiště: naměřené, ne odhadnuté. Předpověď na 9 dní jedním OK."
-      ],
-      [
-        "zámek",
-        "Stará se sama o sebe",
-        "Každou noc zamčená záloha, údržba, zatímco spíte, a diagnostika, která vysvětlí, co se pokazilo."
       ]
     ],
     "chapters_title": "Vše, co umí, uspořádané stejně jako ona sama",
@@ -200,7 +200,7 @@
       ],
       [
         "Potřebuji k instalaci počítač?",
-        "Ne. Nainstalujte ji z Google Play přímo na TV a postupujte podle kroků ovladačem."
+        "Ne. Na samotné televizi otevřete aplikaci Downloader, zadejte kód 6566820 a projděte kroky ovladačem."
       ],
       [
         "Zůstanou mi aplikace?",
@@ -546,8 +546,8 @@
       "Domovská obrazovka › Počasí."
     ],
     "screensaver": [
-      "Spořič, který stojí za to nechat běžet",
-      "Fotka nebo vaše vlastní videa vyplní obrazovku velkými hodinami a pod nimi datem, počasím a pravděpodobností deště. Vedle hodin karta ukazuje, co je právě důležité, jako ostrůvek na domovské obrazovce: zvonek, další budík, připomínku, hrající skladbu nebo narozeniny. Obrazovka pomalu tmavne, dokud televize neusne.",
+      "Spořič obrazovky, který stojí za to",
+      "Když televize stojí bez použití, domovská obrazovka zmizí a zůstane tapeta s ostrůvkem: čas, počasí a to, co je teď důležité. Pak pomalu tmavne, dokud televize neusne. Jakékoli tlačítko ji vrátí.",
       "Obrazovka a napájení › Spořič obrazovky."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Rádio a podcasty",
-        "Stanice z celého světa a vaše podcasty, s přehrávačem přes celou obrazovku.",
+        "Rádia z celého světa, vaše podcasty a zvuky na spaní, s přehrávačem na celou obrazovku.",
         [
           "Právě hraje",
           "Živé rádio",

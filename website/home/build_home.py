@@ -52,6 +52,7 @@ def world_colors(F):
 EXTRA = {
     "home": [("A Ilha no alto da tela", "Os avisos se revezam na ilha, no alto da tela: sem internet, lembrete, agenda e despertador. O que é importante cresce por 5 segundos, a campainha da Casa aparece na hora e, ao ligar a TV, vem um resumo do que aconteceu.", "Tela inicial, no alto.", "bell"),
              ("Sugestão na hora certa", "Sem inteligência artificial: pelo uso da semana, a TV sugere o que faz sentido naquela hora.", "Tela inicial.", "bulb")],
+    "listen": [("Sons para dormir", "Ruído branco, rosa ou marrom feito na própria TV, sem internet. Começa baixo e some devagar no fim do timer.", "Ouvir › Rádio › Sons para dormir.", "speaker")],
     "watch": [("Duas legendas ao mesmo tempo", "Por exemplo, português embaixo e a original em cima, para aprender ou para ver junto.", "Menu ▼ do player › Legenda.", "subtitle"),
               ("Diálogo mais alto", "Quando o som 5.1 vira estéreo, a fala fica na frente e as explosões não abafam a voz.", "Menu ▼ do player.", "speaker"),
               ("Sem spoiler e segundo idioma", "O resumo do episódio que você não viu fica escondido. Sem áudio ou legenda no seu idioma, entra o segundo que você escolheu.", "TV e filmes › Áudio e legendas.", "eye-off")],
@@ -64,7 +65,8 @@ EXTRA = {
     "family": [("Classificação indicativa", "No modo infantil, filmes e séries pela idade certa, além das categorias.", "Família.", "child"),
                ("Modo anfitrião", "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.", "Família › Mais opções.", "door"),
                ("Cuidar de longe", "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.", "Família › Cuidar de longe.", "heart")],
-    "phone": [("Fale com a TV pelo Claude", "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.", "Acesso remoto › Claude pela internet.", "chat"),
+    "phone": [("Transmitir para outra TV", "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.", "No controle do app do celular ou no painel.", "cast"),
+              ("Fale com a TV pelo Claude", "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.", "Acesso remoto › Claude pela internet.", "chat"),
               ("Teclado do celular", "Um campo de texto abriu na TV? O teclado aparece no seu celular.", "Liga sozinho com o painel.", "text"),
               ("Avisos no celular", "Despertador, campainha e recados chegam no celular, sem servidor no meio.", "Painel › Avisos no celular.", "bell")],
     "care": [("Wi-Fi que volta sozinho", "Se o Wi-Fi não volta depois de uma queda, a TV reconecta sozinha.", "Liga sozinho.", "wifi"),

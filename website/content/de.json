@@ -151,6 +151,26 @@
     "highlights_title": "Für das ganze Zuhause gemacht",
     "highlights": [
       [
+        "bell",
+        "Eine Insel, die Bescheid weiß",
+        "Oben auf dem Bildschirm wird die Uhrzeit zur Insel: was gerade läuft, der nächste Wecker, die Türklingel und die Erinnerung des Tages erscheinen dort, danach ist sie wieder nur die Uhr."
+      ],
+      [
+        "moon",
+        "Eine Ruhepause, die gefällt",
+        "Bleibt der Fernseher unbenutzt, verschwindet der Startbildschirm und das Hintergrundbild bleibt mit der Insel: Uhrzeit, Wetter und was gerade wichtig ist. Dann wird es langsam dunkler, bis der Fernseher schläft."
+      ],
+      [
+        "speaker",
+        "Schlafklänge",
+        "Weißes, rosa oder braunes Rauschen, auf dem Fernseher selbst erzeugt, ohne Internet. Es beginnt leise und klingt am Ende des Timers langsam aus."
+      ],
+      [
+        "cast",
+        "An einen anderen Fernseher senden",
+        "Der Live-Sender oder das laufende Radio geht an einen anderen Fernseher im Haus, vom Handy oder vom Panel aus. Über das Panel auch Fotos und Videos."
+      ],
+      [
         "access",
         "Auch für Großeltern",
         "Große Schrift, eine einfache Ansicht, die den App-Namen ansagt, hoher Kontrast und Bildschirmleser. In 27 Sprachen."
@@ -159,26 +179,6 @@
         "alarm",
         "Wacht mit dir auf",
         "Der Wecker schaltet den Fernseher selbst ein, erhöht langsam die Lautstärke und öffnet Guten Morgen: Uhrzeit, Wetter und Termine."
-      ],
-      [
-        "house",
-        "Kümmert sich ums Zuhause",
-        "Licht, Szenen und Türklingel von Home Assistant auf dem Fernseher. Schläft ein, wenn alle weg sind."
-      ],
-      [
-        "phone",
-        "Spricht mit dem Handy",
-        "Steuern, tippen und Nachrichten senden vom Handy oder Computer im Haus, per PIN geschützt."
-      ],
-      [
-        "sun",
-        "Wetter, das stimmt",
-        "Das aktuelle Wetter kommt vom nächsten Flughafen: gemessen, nicht geraten. 9-Tage-Vorhersage mit einem OK."
-      ],
-      [
-        "lock",
-        "Pflegt sich selbst",
-        "Verschlüsseltes Backup jede Nacht, Wartung während du schläfst und eine Diagnose, die erklärt, was schiefging."
       ]
     ],
     "chapters_title": "Alles, was sie kann, geordnet wie sie selbst",
@@ -200,7 +200,7 @@
       ],
       [
         "Brauche ich zum Installieren einen Computer?",
-        "Nein. Installiere sie über Google Play direkt auf dem Fernseher und folge den Schritten mit der Fernbedienung."
+        "Nein. Öffne auf dem Fernseher die App Downloader, gib den Code 6566820 ein und folge den Schritten mit der Fernbedienung."
       ],
       [
         "Bleiben meine Apps?",
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Ein Bildschirmschoner, der sich lohnt",
-      "Ein Foto oder deine eigenen Videos füllen den Bildschirm mit einer großen Uhr und darunter Datum, Wetter und Regenwahrscheinlichkeit. Neben der Uhr zeigt eine Karte, was gerade zählt, wie die Insel auf dem Startbildschirm: die Türklingel, den nächsten Wecker, eine Erinnerung, den laufenden Song oder einen Geburtstag. Der Bildschirm wird langsam dunkler, bis der Fernseher schläft.",
+      "Bleibt der Fernseher unbenutzt, verschwindet der Startbildschirm und das Hintergrundbild bleibt mit der Insel: Uhrzeit, Wetter und was gerade wichtig ist. Dann wird es langsam dunkler, bis der Fernseher schläft. Jede Taste holt ihn zurück.",
       "Bildschirm und Energie › Bildschirmschoner."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio und Podcasts",
-        "Sender aus der ganzen Welt und deine Podcasts, mit Vollbild-Player.",
+        "Radiosender aus aller Welt, deine Podcasts und Schlafklänge, mit Vollbild-Player.",
         [
           "Läuft gerade",
           "Live-Radio",

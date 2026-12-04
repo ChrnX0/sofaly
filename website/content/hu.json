@@ -151,6 +151,26 @@
     "highlights_title": "Az egész háznak készült",
     "highlights": [
       [
+        "bell",
+        "Egy sziget, ami tudja a dolgokat",
+        "A képernyő tetején az óra szigetté válik: ami szól, a következő ébresztő, a csengő és a nap emlékeztetője ott jelenik meg, utána újra csak az idő."
+      ],
+      [
+        "moon",
+        "Pihenőkép, amit jó nézni",
+        "Ha a tévét nem használják, a kezdőképernyő eltűnik, és marad a háttérkép a szigettel: az idő, az időjárás és ami most fontos. Aztán lassan elsötétül, amíg a tévé el nem alszik."
+      ],
+      [
+        "speaker",
+        "Altató hangok",
+        "Fehér, rózsaszín vagy barna zaj, amit maga a tévé kelt, internet nélkül. Halkan indul, és az időzítő végén lassan elhalkul."
+      ],
+      [
+        "cast",
+        "Küldés másik tévére",
+        "Az élő csatorna vagy a szóló rádió átkerül egy másik otthoni tévére, telefonról vagy a panelről. A panelről fotók és videók is."
+      ],
+      [
         "access",
         "A nagyszülőknek is",
         "Nagy betűk, egyszerű mód, amely kimondja az alkalmazás nevét, nagy kontraszt és képernyőolvasó. 27 nyelven."
@@ -159,26 +179,6 @@
         "alarm",
         "Önnel együtt ébred",
         "Az ébresztő magától bekapcsolja a TV-t, lassan felhangosít, és megnyitja a Jó reggelt képernyőt: idő, időjárás és napirend."
-      ],
-      [
-        "house",
-        "Vigyáz az otthonra",
-        "Home Assistant lámpák, jelenetek és csengő a TV-n. Elalszik, ha mindenki elment."
-      ],
-      [
-        "phone",
-        "Beszél a telefonjával",
-        "Vezérelje, gépeljen és küldjön üzeneteket bármelyik otthoni telefonról vagy számítógépről, PIN-nel védve."
-      ],
-      [
-        "sun",
-        "Időjárás, amely stimmel",
-        "Az aktuális időjárás a legközelebbi repülőtérről jön: mért, nem becsült. 9 napos előrejelzés egyetlen OK-val."
-      ],
-      [
-        "lock",
-        "Gondoskodik magáról",
-        "Minden éjjel lezárt mentés, karbantartás, amíg alszik, és diagnosztika, amely elmagyarázza, mi romlott el."
       ]
     ],
     "chapters_title": "Minden, amit tud, úgy rendezve, ahogy ő maga",
@@ -200,7 +200,7 @@
       ],
       [
         "Kell számítógép a telepítéshez?",
-        "Nem. Telepítse a Google Playről magán a TV-n, és kövesse a lépéseket a távirányítóval."
+        "Nem. Magán a tévén nyisd meg a Downloader appot, írd be a 6566820 kódot, és kövesd a lépéseket a távirányítóval."
       ],
       [
         "Megmaradnak az alkalmazásaim?",
@@ -546,8 +546,8 @@
       "Kezdőképernyő › Időjárás."
     ],
     "screensaver": [
-      "Képernyővédő, amelyet érdemes bekapcsolva hagyni",
-      "Egy fotó vagy a saját videóid töltik ki a képernyőt nagy órával, alatta a dátummal, az időjárással és az eső esélyével. Az óra mellett egy kártya mutatja, ami most fontos, mint a kezdőképernyő szigete: a csengőt, a következő ébresztőt, egy emlékeztetőt, a szóló dalt vagy egy születésnapot. A képernyő lassan elsötétül, amíg a TV elalszik.",
+      "Képernyővédő, amit megéri bekapcsolva hagyni",
+      "Ha a tévét nem használják, a kezdőképernyő eltűnik, és marad a háttérkép a szigettel: az idő, az időjárás és ami most fontos. Aztán lassan elsötétül, amíg a tévé el nem alszik. Bármelyik gomb visszahozza.",
       "Képernyő és energia › Képernyővédő."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Rádió és podcastok",
-        "Állomások az egész világról és az Ön podcastjai, teljes képernyős lejátszóval.",
+        "Rádiók az egész világról, a podcastjaid és altató hangok, teljes képernyős lejátszóval.",
         [
           "Most szól",
           "Élő rádió",

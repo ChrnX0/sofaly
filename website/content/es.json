@@ -151,6 +151,26 @@
     "highlights_title": "Hecha para toda la casa",
     "highlights": [
       [
+        "bell",
+        "Una isla que sabe de todo",
+        "Arriba en la pantalla, la hora se vuelve una isla: lo que suena, la próxima alarma, el timbre y el recordatorio del día aparecen ahí, y luego vuelve a ser solo la hora."
+      ],
+      [
+        "moon",
+        "Un reposo que da gusto",
+        "Con la TV quieta, la pantalla de inicio desaparece y queda el fondo con la isla: la hora, el tiempo y lo que importa ahora. Después se oscurece despacio hasta que la TV se duerme."
+      ],
+      [
+        "speaker",
+        "Sonidos para dormir",
+        "Ruido blanco, rosa o marrón generado en la propia TV, sin internet. Empieza bajo y se apaga despacio al terminar el temporizador."
+      ],
+      [
+        "cast",
+        "Transmitir a otra TV",
+        "El canal en vivo o la radio que suena pasa a otra TV de la casa, desde el móvil o el panel. Desde el panel también van fotos y vídeos."
+      ],
+      [
         "access",
         "También para los abuelos",
         "Letra grande, una pantalla fácil que dice el nombre de la app, alto contraste y lector de pantalla. En 27 idiomas."
@@ -159,26 +179,6 @@
         "alarm",
         "Despierta contigo",
         "El despertador enciende la TV solo, sube el volumen despacio y abre Buenos días: hora, tiempo y agenda."
-      ],
-      [
-        "house",
-        "Cuida la casa",
-        "Luces, escenas y el timbre de Home Assistant en la TV. Se apaga sola cuando todos salen."
-      ],
-      [
-        "phone",
-        "Habla con el móvil",
-        "Controla, escribe y manda mensajes desde el móvil o el ordenador de casa, protegido con PIN."
-      ],
-      [
-        "sun",
-        "Tiempo de verdad",
-        "El tiempo actual viene del aeropuerto más cercano: medido, no adivinado. Pronóstico de 9 días con un OK."
-      ],
-      [
-        "lock",
-        "Se cuida sola",
-        "Copia cerrada cada noche, mantenimiento de madrugada y un diagnóstico que explica qué falló."
       ]
     ],
     "chapters_title": "Todo lo que hace, ordenado como ella",
@@ -200,7 +200,7 @@
       ],
       [
         "¿Necesito un ordenador para instalarla?",
-        "No. Instálala desde Google Play en la propia TV y sigue los pasos con el mando."
+        "No. En la propia TV, abre la app Downloader, escribe el código 6566820 y sigue los pasos con el control."
       ],
       [
         "¿Mis apps siguen?",
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Un salvapantallas que vale la pena",
-      "Una foto, o tus propios vídeos, llena la pantalla con un reloj grande y, debajo, la fecha, el tiempo y la probabilidad de lluvia. Junto al reloj, una tarjeta muestra lo que importa ahora, como la isla de la pantalla de inicio: el timbre, la próxima alarma, un recordatorio, la canción que suena o un cumpleaños. La pantalla se oscurece poco a poco hasta que la TV se duerme.",
+      "Con la TV quieta, la pantalla de inicio desaparece y queda el fondo con la isla: la hora, el tiempo y lo que importa ahora. Después se oscurece despacio hasta que la TV se duerme. Cualquier tecla vuelve.",
       "Pantalla y energía › Salvapantallas."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio y pódcasts",
-        "Emisoras de todo el mundo y tus pódcasts, con reproductor a pantalla completa.",
+        "Radios de todo el mundo, tus podcasts y sonidos para dormir, con reproductor a pantalla completa.",
         [
           "Sonando ahora",
           "Radio en directo",

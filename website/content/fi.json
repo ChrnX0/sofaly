@@ -151,6 +151,26 @@
     "highlights_title": "Tehty koko perheelle",
     "highlights": [
       [
+        "bell",
+        "Saareke, joka tietää asioita",
+        "Näytön yläreunassa kellosta tulee saareke: mitä soi, seuraava herätys, ovikello ja päivän muistutus näkyvät siinä, ja sitten se on taas pelkkä kello."
+      ],
+      [
+        "moon",
+        "Lepotila, jota on mukava katsoa",
+        "Kun televisio on käyttämättä, aloitusnäyttö häviää ja taustakuva jää saarekkeen kanssa: aika, sää ja se, mikä on nyt tärkeää. Sitten kuva tummuu hitaasti, kunnes televisio menee lepoon."
+      ],
+      [
+        "speaker",
+        "Unen äänet",
+        "Valkoista, vaaleanpunaista tai ruskeaa kohinaa, joka tehdään itse televisiossa ilman internetiä. Se alkaa hiljaa ja hiipuu hitaasti ajastimen loppuessa."
+      ],
+      [
+        "cast",
+        "Lähetä toiseen televisioon",
+        "Suora kanava tai soiva radio siirtyy toiseen kodin televisioon puhelimesta tai paneelista. Paneelista voi lähettää myös kuvia ja videoita."
+      ],
+      [
         "saavutettavuus",
         "Isovanhemmillekin",
         "Iso teksti, helppo näyttö, joka sanoo sovelluksen nimen, korkea kontrasti ja näytönlukija. 27 kielellä."
@@ -159,26 +179,6 @@
         "herätys",
         "Herää kanssasi",
         "Herätys käynnistää TV:n itse, nostaa äänenvoimakkuutta hitaasti ja avaa Hyvää huomenta -näkymän: aika, sää ja kalenteri."
-      ],
-      [
-        "koti",
-        "Pitää huolta kodista",
-        "Home Assistantin valot, tilanteet ja ovikello TV:ssä. Menee lepotilaan, kun kaikki ovat lähteneet."
-      ],
-      [
-        "puhelin",
-        "Puhuu puhelimesi kanssa",
-        "Ohjaa, kirjoita ja lähetä viestejä mistä tahansa kodin puhelimesta tai tietokoneesta, PIN-koodilla suojattuna."
-      ],
-      [
-        "aurinko",
-        "Sää, joka osuu oikeaan",
-        "Nykyinen sää tulee lähimmältä lentoasemalta: mitattu, ei arvattu. 9 päivän ennuste yhdellä OK:lla."
-      ],
-      [
-        "lukko",
-        "Pitää huolta itsestään",
-        "Lukittu varmuuskopio joka yö, huolto nukkuessasi ja diagnoosi, joka selittää, mikä meni vikaan."
       ]
     ],
     "chapters_title": "Kaikki, mitä se tekee, järjestettynä kuten se itse",
@@ -200,7 +200,7 @@
       ],
       [
         "Tarvitsenko tietokoneen asennukseen?",
-        "Et. Asenna se Google Playsta suoraan TV:ssä ja seuraa ohjeita kaukosäätimellä."
+        "Ei. Avaa televisiossa Downloader-sovellus, kirjoita koodi 6566820 ja seuraa ohjeita kaukosäätimellä."
       ],
       [
         "Säilyvätkö sovellukseni?",
@@ -546,8 +546,8 @@
       "Aloitusnäyttö › Sää."
     ],
     "screensaver": [
-      "Näytönsäästäjä, jonka haluaa jättää päälle",
-      "Valokuva tai omat videosi täyttävät näytön isolla kellolla, ja sen alla ovat päivämäärä, sää ja sateen todennäköisyys. Kellon vieressä kortti näyttää, mikä on juuri nyt tärkeää, kuten aloitusnäytön saareke: ovikellon, seuraavan herätyksen, muistutuksen, soivan kappaleen tai syntymäpäivän. Näyttö himmenee hitaasti, kunnes TV menee lepoon.",
+      "Näytönsäästäjä, joka kannattaa pitää päällä",
+      "Kun televisio on käyttämättä, aloitusnäyttö häviää ja taustakuva jää saarekkeen kanssa: aika, sää ja se, mikä on nyt tärkeää. Sitten kuva tummuu hitaasti, kunnes televisio menee lepoon. Mikä tahansa näppäin tuo sen takaisin.",
       "Näyttö ja virta › Näytönsäästäjä."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio ja podcastit",
-        "Asemia koko maailmasta ja podcastisi koko näytön soittimella.",
+        "Radiokanavat koko maailmasta, podcastisi ja unen äänet, koko näytön soittimella.",
         [
           "Nyt soi",
           "Suora radio",

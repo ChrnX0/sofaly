@@ -151,6 +151,26 @@
     "highlights_title": "Pensata per tutta la casa",
     "highlights": [
       [
+        "bell",
+        "Un'isola che sa le cose",
+        "In alto sullo schermo, l'ora diventa un'isola: ciò che suona, la prossima sveglia, il campanello e il promemoria del giorno compaiono lì, poi torna a essere solo l'ora."
+      ],
+      [
+        "moon",
+        "Un riposo che fa piacere",
+        "Quando la TV resta ferma, la schermata Home svanisce e resta lo sfondo con l'isola: l'ora, il meteo e ciò che conta adesso. Poi si scurisce piano finché la TV non si spegne."
+      ],
+      [
+        "speaker",
+        "Suoni per dormire",
+        "Rumore bianco, rosa o marrone creato dalla TV stessa, senza internet. Parte piano e si spegne lentamente alla fine del timer."
+      ],
+      [
+        "cast",
+        "Trasmetti a un'altra TV",
+        "Il canale in diretta o la radio che suona passa a un'altra TV di casa, dal telefono o dal pannello. Dal pannello anche foto e video."
+      ],
+      [
         "access",
         "Anche per i nonni",
         "Testo grande, una schermata facile che pronuncia il nome dell'app, alto contrasto e lettore di schermo. In 27 lingue."
@@ -159,26 +179,6 @@
         "alarm",
         "Si sveglia con te",
         "La sveglia accende la TV da sola, alza il volume piano e apre il Buongiorno: ora, meteo e agenda."
-      ],
-      [
-        "house",
-        "Si prende cura della casa",
-        "Luci, scene e campanello di Home Assistant sulla TV. Va a dormire quando tutti sono usciti."
-      ],
-      [
-        "phone",
-        "Parla con il telefono",
-        "Comandala, scrivi e manda messaggi da qualsiasi telefono o computer di casa, con un PIN."
-      ],
-      [
-        "sun",
-        "Il meteo giusto",
-        "Il meteo attuale arriva dall'aeroporto più vicino: misurato, non indovinato. Previsioni di 9 giorni con un OK."
-      ],
-      [
-        "lock",
-        "Si cura da sola",
-        "Backup protetto ogni notte, manutenzione mentre dormi e una diagnosi che spiega cosa non va."
       ]
     ],
     "chapters_title": "Tutto quello che fa, ordinato come lei",
@@ -200,7 +200,7 @@
       ],
       [
         "Serve un computer per installarla?",
-        "No. Si installa da Google Play sulla TV stessa e si seguono i passaggi con il telecomando."
+        "No. Sulla TV stessa apri l'app Downloader, digita il codice 6566820 e segui i passaggi con il telecomando."
       ],
       [
         "Le mie app restano?",
@@ -546,9 +546,9 @@
       "Home › Meteo."
     ],
     "screensaver": [
-      "Un salvaschermo da lasciare acceso",
-      "Una foto, o i tuoi video, riempie lo schermo con un grande orologio e, sotto, la data, il meteo e la probabilità di pioggia. Accanto all'orologio, una scheda mostra ciò che conta adesso, come l'isola della home: il campanello, la prossima sveglia, un promemoria, la canzone in riproduzione o un compleanno. Lo schermo si scurisce piano finché la TV va in standby.",
-      "Schermo e alimentazione › Salvaschermo."
+      "Un salvaschermo che vale la pena",
+      "Quando la TV resta ferma, la schermata Home svanisce e resta lo sfondo con l'isola: l'ora, il meteo e ciò che conta adesso. Poi si scurisce piano finché la TV non si spegne. Qualsiasi tasto la riporta.",
+      "Schermo ed energia › Salvaschermo."
     ],
     "photos": [
       "Le tue foto nel salvaschermo",
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio e podcast",
-        "Radio da tutto il mondo e i tuoi podcast, con lettore a schermo intero.",
+        "Radio di tutto il mondo, i tuoi podcast e suoni per dormire, con lettore a schermo intero.",
         [
           "In riproduzione",
           "Radio in diretta",
