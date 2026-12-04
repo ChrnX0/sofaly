@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit
  *
  * Achou na 1ª vez (corrigidos no mesmo PR): a trava + leitura do vigia-atualizacao.txt no 1º onCreate da HOME (que nunca
  * é bloqueada), o contas.json a cada onResume (pílula de vencimento) e a data do ultimo.json ao desenhar o Continuar.
- * O descanso não tocou o disco na thread da tela. Ficam só os de [VigiaDisco.PERMITIDOS], cada um com o motivo.
+ * commit() de preferências na thread da tela também falha (nenhum hoje). O descanso não tocou o disco na thread da tela. Ficam só os de [VigiaDisco.PERMITIDOS], cada um com o motivo.
  * O vigia é o [VigiaDisco] (também no DiscoNasTelasTest).
  */
 @RunWith(RobolectricTestRunner::class)
@@ -56,8 +56,10 @@ class DiscoNaTelaTest {
         c.pause(); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS); c.resume()
         repeat(4) { Thread.sleep(100); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }
         val voltar = v.colher()
+        val commits = HashMap(v.commits)
 
         assertTrue("o descanso não entrou: a 2ª fase não provaria nada", descansando)
+        assertTrue("commit() de preferências na thread da tela (use apply ou Fundo):\n" + commits.entries.joinToString("\n") { "  ${it.key}: ${it.value}" }, commits.isEmpty())
         val falhas = listOf("abrir a HOME" to abrir, "descanso" to descanso, "voltar à HOME" to voltar)
             .map { (fase, m) -> fase to VigiaDisco.naoPermitidos(m) }.filter { it.second.isNotEmpty() }
         assertTrue("Disco/rede na thread da tela (leve para Fundo.rodar ou, se não der, ponha em PERMITIDOS com o motivo):\n" +

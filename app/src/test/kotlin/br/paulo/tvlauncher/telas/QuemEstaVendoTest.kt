@@ -89,6 +89,11 @@ class QuemEstaVendoTest {
         Perfil.definirAtiva(app, ana)
         val a = home()
         dormirEAcordar(Duration.ofMinutes(61))
+        // A pergunta sai 1,5 s depois do SCREEN_ON. Na CI o aviso às vezes chega à HOME já dentro dos 2 s de fila (#1447,
+        // 04/12/2026: agora - acendeu = 1020 ms, todos os freios abertos, a tarefa ainda não tinha rodado): anda a fila
+        // até a janela abrir, com teto de tempo real.
+        val ateMenu = System.currentTimeMillis() + 10_000
+        while (a.menuAberto == null && System.currentTimeMillis() < ateMenu) ShadowLooper.idleMainLooper(250, TimeUnit.MILLISECONDS)
         val d = a.menuAberto
         // Falhou uma vez na CI (#1420, 04/12/2026) e passou na repetição; 31 execuções locais e a suíte de telas inteira
         // passaram. A mensagem diz qual freio de talvezPerguntarQuemVe barrou (HOME recriada, fora da frente, perfis...).

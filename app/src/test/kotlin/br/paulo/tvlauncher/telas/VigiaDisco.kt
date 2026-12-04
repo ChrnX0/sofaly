@@ -7,7 +7,8 @@ import java.util.concurrent.ConcurrentHashMap
  * Vigia de disco e rede na thread da tela (caça de ANR/StrictMode, 04/12/2026; DiscoNaTelaTest e DiscoNasTelasTest).
  * Um SecurityManager: o Java o chama a cada arquivo aberto, lido, gravado ou apagado e a cada conexão. Anota só o que a
  * thread da tela pede e só o que o NOSSO código pede direto ao Java (java.io, nio, kotlin.io, net, zip). Precisa de
- * -Djava.security.manager=allow (app/build.gradle.kts, só com -Ptelas).
+ * -Djava.security.manager=allow (app/build.gradle.kts, só com -Ptelas). Também anota [Vigia.commits]: commit() de
+ * preferências pedido pela thread da tela (grava o arquivo ali mesmo). Não vê a espera da 1ª carga de uma prefs.
  */
 object VigiaDisco {
     /** IO do ambiente de teste ou de inicialização única do sistema (fontes, ICU, classes), não da tela. */
@@ -36,11 +37,22 @@ object VigiaDisco {
         override fun checkConnect(host: String, port: Int) = anota("rede", "$host:$port")
         override fun checkConnect(host: String, port: Int, context: Any?) = anota("rede", "$host:$port")
 
+        /** commit() pedidos pela thread da tela: classe.método de quem pediu -> arquivo. */
+        val commits = ConcurrentHashMap<String, String>()
+
         private fun anota(tipo: String, alvo: String) {
             if (!ligado || Thread.currentThread() !== tela || dentro.get() == true) return
             dentro.set(true)
             try {
                 val pilha = Throwable().stackTrace
+                if (pilha.any { it.className == "android.app.SharedPreferencesImpl\$EditorImpl" && it.methodName == "commit" }) {
+                    pilha.firstOrNull { it.className.startsWith("br.paulo.tvlauncher") && !it.className.contains(".telas.") }?.let { f ->
+                        commits.putIfAbsent("${f.className.substringAfterLast('.').substringBefore('$')}.${f.methodName}",
+                            alvo.substringAfterLast('/') + " <- " + pilha.filter { it.className.startsWith("br.paulo.tvlauncher") && !it.className.contains(".telas.") }
+                                .take(4).joinToString(" <- ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" })
+                    }
+                    return
+                }
                 val i = pilha.indexOfFirst { it.className.startsWith("br.paulo.tvlauncher") && !it.className.contains(".telas.") }
                 if (i < 1) return
                 val meio = pilha.take(i)

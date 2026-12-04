@@ -169,7 +169,7 @@ class VigiaDesfazer private constructor(
         if (ativa) return
         ativa = true
         nomeDoLote = null; loteComNome = false
-        for (nome in DesfazerRegras.PREFS_VIGIADAS) {
+        for (nome in DesfazerRegras.prefsDe(categorias)) {
             val sp = activity.getSharedPreferences(nome, Context.MODE_PRIVATE)
             vigiadas[sp] = nome
             fotos[nome] = HashMap(sp.all)
