@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Pembacaan nonaktif.",
 "A semana ainda não foi montada (domingo, 20h).":"Minggu ini belum disusun (Minggu, pukul 20.00).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"Layar TV mati: pesan muncul saat layar menyala.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Jangan ganggu sedang menahan pemberitahuan: pesan muncul dalam ringkasan saat selesai.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Buka panel di alamat biasa (IP TV atau tv:8080).",
 "Abrindo na TV.":"Membuka di TV.",
 "Abrindo no YouTube da TV.":"Membuka di YouTube di TV.",

@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Η μέτρηση είναι ανενεργή.",
 "A semana ainda não foi montada (domingo, 20h).":"Η εβδομάδα δεν έχει συγκεντρωθεί ακόμα (Κυριακή, 20:00).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"Η οθόνη της τηλεόρασης είναι σβηστή: το μήνυμα εμφανίζεται όταν ανάψει.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Η λειτουργία «Μην ενοχλείτε» κρατά τις ειδοποιήσεις: το μήνυμα εμφανίζεται σε σύνοψη όταν τελειώσει.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Ανοίξτε τον πίνακα στη συνηθισμένη διεύθυνση (την IP της τηλεόρασης ή tv:8080).",
 "Abrindo na TV.":"Άνοιγμα στην τηλεόραση.",
 "Abrindo no YouTube da TV.":"Άνοιγμα στο YouTube στην τηλεόραση.",

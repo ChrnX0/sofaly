@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"Reading is off.",
 "A semana ainda não foi montada (domingo, 20h).":"The week hasn't been put together yet (Sunday, 8 PM).",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"The TV screen is off: the message shows when it turns on.",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"Do not disturb is holding notices: the message shows in a summary when it ends.",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"Open the panel at the usual address (the TV's IP or tv:8080).",
 "Abrindo na TV.":"Opening on the TV.",
 "Abrindo no YouTube da TV.":"Opening in YouTube on the TV.",

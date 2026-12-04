@@ -382,6 +382,7 @@ traduzirPainelCom({T:{
 "A leitura está desligada.":"読み上げはオフです。",
 "A semana ainda não foi montada (domingo, 20h).":"今週のまとめはまだできていません（日曜 20:00）。",
 "A tela da TV está apagada: o recado aparece quando ela ligar.":"テレビの画面がオフです。画面がオンになるとメッセージが表示されます。",
+"O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.":"おやすみモードが通知を保留しています。終了するとまとめてメッセージが表示されます。",
 "Abra o painel pelo endereço de sempre (o IP da TV ou tv:8080).":"いつものアドレス（テレビの IP または tv:8080）でパネルを開いてください。",
 "Abrindo na TV.":"テレビで開いています。",
 "Abrindo no YouTube da TV.":"テレビの YouTube で開いています。",

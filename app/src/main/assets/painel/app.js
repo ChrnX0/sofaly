@@ -3438,7 +3438,9 @@ $('formRecado').addEventListener('submit', async (ev) => {
     $('campoRecado').value = '';
     mostrar($('statusControle'), r.situacao === 'guardado'
       ? 'A tela da TV está apagada: o recado aparece quando ela ligar.'
-      : 'Recado na tela da TV.');
+      : r.situacao === 'segurado'
+        ? 'O Não perturbe está segurando os avisos: o recado aparece num resumo quando ele acabar.'
+        : 'Recado na tela da TV.');
     setTimeout(atualizarFoto, 600);   // a foto mostra o recado
   } catch (e) { mostrar($('statusControle'), textoErro(e)); }
 });
