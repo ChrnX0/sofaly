@@ -52,7 +52,9 @@ const comPin = (titulo, texto, ok, fazer) => confirmar(titulo, texto, ok, fazer)
 // O mudarAba do app.js avisa com o evento "aba": aqui carrega a nossa, e para o vídeo ao sair dela.
 document.addEventListener('aba', (ev) => {
   if (ev.detail === 'extras') carregarExtras(); else pararVideo();
-  if (ev.detail === 'controle') chamar('GET', '/api/extras/estado').then((e) => { if (e.chaves.TOCANDO_AGORA) verTocando(); }).catch(() => {});
+  // Direto no /api/extras/tocando (que diz se a chave está ligada): o /api/extras/estado é só do dono, e família e
+  // visita nunca viam o "Tocando agora" sozinho (caça 03/12/2026).
+  if (ev.detail === 'controle') verTocando();
 });
 
 async function carregarExtras() {
@@ -125,6 +127,7 @@ async function carregarChavesExtras(dados) {
     if (cartao) { cartao.querySelector('.lista-chaves').append(linhaChave(chave, ligado, e)); cartao.hidden = false; }
     else lista.append(linhaChave(chave, ligado, e));
   }
+  if (e.noite) { $('noiteInicio').value = hhmm(e.noite.inicio); $('noiteFim').value = hhmm(e.noite.fim); }
   $('filtroInicio').value = hhmm(e.filtro.inicio);
   $('filtroFim').value = hhmm(e.filtro.fim);
   $('filtroForca').value = e.filtro.forca;
@@ -149,6 +152,16 @@ $('btnFiltroExtras').addEventListener('click', async () => {
     }));
     mostrar($('statusFiltro'), 'Filtro salvo.');   // no cartão do filtro (Tela e energia); #statusExtras fica em Avançado
   } catch (e) { mostrar($('statusFiltro'), textoErro(e)); }
+});
+
+// Noite da casa (caça 03/12/2026): o horário que o Não perturbe e o filtro seguem. A resposta traz o filtro de novo
+// (quem segue a noite muda junto).
+$('btnNoiteCasa').addEventListener('click', async () => {
+  if (!$('noiteInicio').value || !$('noiteFim').value) return;   // campos ainda vazios (estado não chegou): não grava 00:00
+  try {
+    await carregarChavesExtras(await chamar('POST', '/api/extras/noite', { inicio: minutos($('noiteInicio').value), fim: minutos($('noiteFim').value) }));
+    mostrar($('statusNoiteCasa'), 'Noite da casa salva.');
+  } catch (e) { mostrar($('statusNoiteCasa'), textoErro(e)); }
 });
 
 // ---------- tela ao vivo (H.264 cru em quadros [4 bytes de tamanho][NAL], ver VideoAoVivo.kt) ----------
@@ -630,14 +643,50 @@ $('btnTeclas').addEventListener('click', async () => {
   } catch (e) { if (minha === geracaoTeclas) mostrar($('saidaTeclas'), textoErro(e)); }
 });
 
-$('btnDiarioDns').addEventListener('click', async () => {
+// Outros dias (caça 03/12/2026): a TV guarda 7 dias e a rota aceita ?dia=, mas o painel só pedia o de hoje. O seletor ao
+// lado do botão aparece com os dias guardados depois da primeira leitura (que pede o PIN); trocar o dia vai direto
+// enquanto a sessão está confirmada e só pede o PIN de novo se a TV pedir.
+
+/** "2026-12-02" -> "qua., 2 de dez." na língua do painel (o valor da opção continua a data). */
+function rotuloDiaDiario(dia) {
+  const d = new Date(dia + 'T12:00:00');
+  return isNaN(d) ? dia : d.toLocaleDateString(localPainel(), { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+/** Enche o seletor com os dias guardados (o mais novo primeiro) e marca o que está na tela. */
+function desenharDiasDiario(r) {
+  if (!Array.isArray(r.dias) || !r.dia) return;
+  const sel = $('diaDiarioDns');
+  const dias = [...new Set([r.dia, ...r.dias])].sort().reverse();
+  sel.replaceChildren(...dias.map((d) => {
+    const o = document.createElement('option');
+    o.value = d;
+    o.textContent = rotuloDiaDiario(d);
+    return o;
+  }));
+  sel.value = r.dia;
+  sel.hidden = false;
+}
+
+/** Mostra o diário de [dia] (sem dia = hoje, pelo botão, que confirma com o PIN). */
+async function verDiarioDns(dia) {
+  const pedir = () => chamar('GET', '/api/extras/diario' + (dia ? '?dia=' + encodeURIComponent(dia) : ''));
+  const confirmarPin = () => comPin('Diário de DNS', dia ? 'Ver os nomes que cada app consultou neste dia?'
+    : 'Ver os nomes que cada app consultou hoje?', 'Ver', pedir);
   try {
-    const r = await comPin('Diário de DNS', 'Ver os nomes que cada app consultou hoje?', 'Ver', () => chamar('GET', '/api/extras/diario'));
+    let r;
+    if (!dia) r = await confirmarPin();
+    else {
+      try { r = await pedir(); } catch (e) { if (e instanceof PrecisaPin) r = await confirmarPin(); else throw e; }
+    }
     if (!r) return;
+    desenharDiasDiario(r);
     mostrar($('saidaExtras'), r.linhas.length ? r.linhas.map((l) => `${String(l.vezes).padStart(5)}  ${l.nome}  (${l.app})`).join('\n')
-      : (r.erro || 'Nada registrado hoje. A chave do diário está ligada?'));
+      : (r.erro || (dia ? 'Nada registrado neste dia.' : 'Nada registrado hoje. A chave do diário está ligada?')));
   } catch (e) { mostrar($('saidaExtras'), textoErro(e)); }
-});
+}
+$('btnDiarioDns').addEventListener('click', () => verDiarioDns());
+$('diaDiarioDns').addEventListener('change', () => verDiarioDns($('diaDiarioDns').value));
 
 $('btnApagarDiario').addEventListener('click', async () => {
   try {

@@ -1428,8 +1428,26 @@ body.com-visor { overflow: hidden; }
 .cartao-app .botao-primario { text-decoration: none; display: inline-flex; align-items: center; }
 /* Celular: a barra de abas fica no pé; a faixa sobe para ficar acima dela, sem cobrir a navegação (revisor 26/11). */
 @media (max-width: 899px) { .faixa-pedetexto { bottom: calc(var(--barra-baixo) + env(safe-area-inset-bottom)); } }
+/* Receitas prontas ("Para quem é esta TV?", Família): uma por bloco, separadas por linha, como as linhas de registro. */
+.lista-receitas { display: grid; gap: 4px; }
+.receita { padding: 12px 0; border-top: 1px solid var(--borda); }
+.receita:first-child { border-top: 0; }
+.receita h3 { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.receita ul { margin: 4px 0 8px; padding-inline-start: 20px; }
 /* "Use pelo app": só o dono pareia o app do celular; convidado e família não veem o cartão (revisor 26/11). */
 body:not([data-papel="dono"]) #cartaoApp { display: none !important; }
+/* Caça 03/12/2026: o que a TV recusa ao papel some da página Controle, em vez de responder "seu acesso a esta TV não
+   inclui isto" (a trava de verdade é PapeisPainel.permite; o PapeisPainelTest confere os dois lados). A visita (convite
+   de um dia: controle e abrir apps) não vê a tela nem manda recado ou foto; família e visita não têm vídeo ao vivo,
+   Ouvir aqui, Reiniciar TV, Transmitir para outra TV (/api/cast) nem a dica de arrastar arquivo (/api/arquivos). */
+body[data-papel="convidado"] .tela-tv,
+body[data-papel="convidado"] [data-painel="cartaoRecado"], body[data-papel="convidado"] #cartaoRecado,
+body[data-papel="convidado"] [data-painel="cartaoRecadoComFoto"], body[data-papel="convidado"] #cartaoRecadoComFoto,
+body[data-papel="familia"] #btnVideoControle, body[data-papel="convidado"] #btnVideoControle,
+body[data-papel="familia"] #ouvirNoCelular, body[data-papel="convidado"] #ouvirNoCelular,
+body[data-papel="familia"] #reiniciarTvControle, body[data-papel="convidado"] #reiniciarTvControle,
+body[data-papel="familia"] #btnCastAgora, body[data-papel="convidado"] #btnCastAgora,
+body[data-papel="familia"] #dicaArrastar, body[data-papel="convidado"] #dicaArrastar { display: none !important; }
 
 /* ---------------------------------------------------------------- tema do sistema (28/11/2026)
    O tema escolhido na TV (Configurações > Ajuste fino > Tema) vale aqui também: html[data-look] vem de /api/estado.

@@ -3354,10 +3354,16 @@ let fotoRapidaAte = 0;   // logo depois de uma tecla, a foto vem mais rápido (7
 function pararFoto() { if (fotoTimer) { clearTimeout(fotoTimer); fotoTimer = null; } }
 function fotoRapida() { fotoRapidaAte = Date.now() + 6000; }
 
+/**
+ * O papel vê a tela da TV? O convite de um dia é só o controle e abrir apps (PapeisPainel.kt: GET /api/tela/foto não é
+ * dele). Sem isto a página pedia a foto a cada 2 s, a TV recusava sempre e a área da tela mostrava o erro (caça 03/12).
+ */
+function veATela() { return document.body.dataset.papel !== 'convidado'; }
+
 /** Pede uma foto a cada 2 s, só com a aba Controle aberta e o navegador visível (sem ninguém olhando, custo zero). */
 async function atualizarFoto() {
   pararFoto();
-  if ($('abaControle').hidden || $('telaPainel').hidden) return;
+  if ($('abaControle').hidden || $('telaPainel').hidden || !veATela()) return;
   if (!$('videoControle').hidden) return;   // vídeo ao vivo no lugar da foto (controle.js): nada de foto por cima
   if (document.visibilityState === 'visible' && !fotoPedindo) {
     fotoPedindo = true;
