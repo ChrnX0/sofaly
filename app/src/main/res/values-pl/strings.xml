@@ -571,7 +571,7 @@
     <string name="pr_sem_notificacoes">Brak powiadomień</string>
     <string name="pr_notificacoes_desligadas">Włączanie dostępu do powiadomień…</string>
     <string name="pr_perfis">Profile</string>
-    <string name="pr_protetor">Wygaszacz</string>
+    <string name="pr_protetor">Wygaszacz ekranu</string>
     <string name="pr_timer">Wyłącznik czasowy</string>
     <string name="pr_timer_as">Do %1$s</string>
     <string name="pr_audio_arc">Amplituner (HDMI ARC)</string>

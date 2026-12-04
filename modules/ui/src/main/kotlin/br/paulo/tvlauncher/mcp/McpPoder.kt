@@ -312,7 +312,9 @@ object McpPoder {
         return when (r) {
             TvNotice.Result.SHOWN -> "aviso na tela"
             TvNotice.Result.KEPT -> "a TV está dormindo: o aviso aparece quando a tela acender"
-            TvNotice.Result.DROPPED -> "a TV está dormindo e o aviso foi descartado"
+            TvNotice.Result.HELD -> "o Não perturbe segurou o aviso: ele aparece num resumo quando o Não perturbe acabar (já está na central de avisos)"
+            // Com keepIfScreenOff = true, só o modo jogo descarta (o aviso fica só na central de avisos).
+            TvNotice.Result.DROPPED -> "o modo jogo está ligado: o aviso ficou só na central de avisos, sem aparecer por cima"
             TvNotice.Result.NO_ACCESSIBILITY -> throw McpProtocolo.ErroFerramenta("o serviço de acessibilidade do launcher está desligado")
         }
     }

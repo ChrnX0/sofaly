@@ -417,7 +417,7 @@
     <string name="atu_versao">Release %1$d: versão do APK (%2$d) não bate com a tag</string>
     <string name="atu_chave">o GitHub tem a versão %1$d, mas ela é assinada com outra chave e esta TV não aceita: esta TV se atualiza pelo PC</string>
     <string name="atu_migracao_disponivel">versão %1$d: pronta para passar esta TV para o app novo (tv.sofaly.launcher)</string>
-    <string name="atu_migracao_instalando">instalando o app novo (%1$d); depois ele assume esta TV com todos os ajustes</string>
+    <string name="atu_migracao_instalando">instalando o app novo (%1$d); depois ele assume esta TV com todas as configurações</string>
     <string name="atu_disponivel">versão %1$d pronta para instalar (instalada %2$d)</string>
     <string name="atu_trocou">a versão mudou desde a última procura</string>
     <string name="atu_instalando">instalando %1$d (instalada %2$d)</string>
@@ -784,7 +784,7 @@
     <string name="pm_versao_legendada">Assistir legendado</string>
     <string name="pm_versao_dublada">Assistir dublado</string>
     <string name="pm_versao_info">Continua deste ponto</string>
-    <string name="pm_leg_ajustes">Ajustes da legenda</string>
+    <string name="pm_leg_ajustes">Configurações da legenda</string>
     <string name="pm_leg_tamanho">Tamanho</string>
     <string name="pm_leg_estilo">Estilo</string>
     <string name="pm_leg_posicao">Posição</string>

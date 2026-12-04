@@ -2,7 +2,7 @@
 <!-- Tradução (zh-rCN) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">更多选项</string>
-    <string name="qrd_fotos">从手机设置屏保照片</string>
+    <string name="qrd_fotos">从手机设置屏幕保护程序照片</string>
     <string name="qrd_fotos_det">显示代码：手机会直接打开面板的照片页面</string>
     <string name="qrd_mural">从手机设置家庭留言板</string>
     <string name="qrd_mural_det">购物清单和便签</string>

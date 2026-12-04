@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.app.Application
@@ -194,7 +195,7 @@ class VigiaDesfazer private constructor(
         ui.removeCallbacks(anotarDepois)
         if (!ativa) return
         val ctx = activity.applicationContext
-        val proprio = System.currentTimeMillis() - Desfazer.desfezEm < 1500
+        val proprio = ClockAge.of(Desfazer.desfezEm) < 1500
         val mudancas = ArrayList<Mudanca>()
         for ((sp, nome) in vigiadas) {
             val agora = HashMap(sp.all)

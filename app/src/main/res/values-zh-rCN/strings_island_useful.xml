@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
 <resources>
-    <string name="sh_ilha_clima">屏保显示天气变化</string>
+    <string name="sh_ilha_clima">屏幕保护程序显示天气变化</string>
     <string name="sh_ilha_clima_det">提示未来 3 小时内雨何时开始或停止。</string>
-    <string name="sh_ilha_contagem">屏保显示倒计时</string>
+    <string name="sh_ilha_contagem">屏幕保护程序显示倒计时</string>
     <string name="sh_ilha_contagem_det">在日程或已标记节目开始前的最后一小时，显示还剩多久：“25 分钟后”。</string>
-    <string name="sh_ilha_amanha">屏保显示明天的日程</string>
+    <string name="sh_ilha_amanha">屏幕保护程序显示明天的日程</string>
     <string name="sh_ilha_amanha_det">晚上 6 点起，显示明天日历中的第一个日程。</string>
     <string name="sh_em_min">%1$d 分钟后</string>
     <string name="sh_chuva_as">%1$s左右有雨</string>

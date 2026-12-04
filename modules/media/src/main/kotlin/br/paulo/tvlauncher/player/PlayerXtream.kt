@@ -170,25 +170,25 @@ object Xtream {
     /** Igual, de um fluxo ([JsonEmFluxo]): para no máximo e não lê o resto. */
     fun lerCanais(itens: Sequence<JSONObject>, conta: Conta, categorias: List<Categoria> = emptyList(), formato: String = "ts"): List<Canal> {
         val grupos = categorias.associate { it.id to it.nome }
-        val usados = HashSet<Int>()
+        val numeracao = M3u.Numeracao()
+        val usados = numeracao.usados
         val canais = ArrayList<Canal>()
         for (o in itens) {
             if (canais.size >= M3u.MAX_CANAIS) break
             val sid = o.opt("stream_id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: continue
             // "num" é o número que o servidor sugere; repetido ou ausente -> próximo livre
-            var numero = (o.opt("num")?.toString()?.toIntOrNull())?.takeIf { it in 1..99_999 && it !in usados }
-                ?: (canais.size + 1)
-            while (numero in usados) numero++
+            val numero = (o.opt("num")?.toString()?.toIntOrNull())?.takeIf { it in 1..99_999 && it !in usados }
+                ?: numeracao.livre(canais.size + 1)
             usados += numero
             val logo = o.optString("stream_icon", "").trim()
             canais += Canal(
                 id = "x$sid",
-                nome = o.optString("name", "").trim().ifEmpty { "Canal $numero" },
+                nome = M3u.curto(o.optString("name", "").trim()).ifEmpty { "Canal $numero" },
                 numero = numero,
-                grupo = PlayerFiltro.grupoDoServidor(grupos[o.opt("category_id")?.toString()].orEmpty(), o.opt("is_adult")),
+                grupo = PlayerFiltro.grupoDoServidor(M3u.curto(grupos[o.opt("category_id")?.toString()].orEmpty()), o.opt("is_adult")),
                 logo = if (M3u.urlAceita(logo)) logo else "",
                 url = urlCanal(conta, sid, formato),
-                guiaId = o.optString("epg_channel_id", "").let { if (it == "null") "" else it.trim() },
+                guiaId = o.optString("epg_channel_id", "").let { if (it == "null") "" else it.trim() }.takeIf { it.length <= M3u.MAX_NOME }.orEmpty(),
                 // TV de volta: tv_archive = 1 e tv_archive_duration = dias guardados
                 arquivoDias = if (o.optString("tv_archive", "0").trim() == "1") TvDeVolta.dias(o.opt("tv_archive_duration")).coerceAtLeast(1) else 0,
                 // Quando o canal entrou na lista (vem como texto ou número): alimenta a categoria "Novos".

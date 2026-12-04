@@ -16,5 +16,5 @@
     <string name="rw_travar_sem_acesso">Verrouillée sur l\'écran d\'accueil. Pour la verrouiller aussi depuis la recherche et ailleurs, activez le service d\'accessibilité Sofaly.</string>
     <string name="rw_destravar">Déverrouiller</string>
     <string name="rw_travado">Cette app est verrouillée</string>
-    <string name="rw_voltar2">Appuyez deux fois sur RETOUR pour l\'économiseur d\'écran</string>
+    <string name="rw_voltar2">Appuyez deux fois sur RETOUR pour l\'économiseur d’écran</string>
 </resources>

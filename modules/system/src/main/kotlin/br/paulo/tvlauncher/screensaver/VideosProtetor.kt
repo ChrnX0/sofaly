@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.ExternalStore
 import java.io.File
@@ -64,7 +65,7 @@ object VideosProtetor {
         val dir = pasta(ctx).apply { mkdirs() }
         if (!cabe(dir.usableSpace, tamanho)) return "a TV não tem espaço livre para este vídeo"
         dir.listFiles { f -> f.name.startsWith(".envio") && f.name.endsWith(".tmp") &&
-            System.currentTimeMillis() - f.lastModified() > 3_600_000L }?.forEach { it.delete() }
+            ClockAge.of(f.lastModified()) > 3_600_000L }?.forEach { it.delete() }
         val tmp = File.createTempFile(".envio", ".tmp", dir)
         try {
             tmp.outputStream().use { saida -> corpo.copyTo(saida) }

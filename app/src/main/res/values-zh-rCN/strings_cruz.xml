@@ -31,7 +31,7 @@
     <string name="cruz_soltar">取消置顶</string>
     <string name="cruz_tocando">正在播放：%1$s</string>
     <string name="cruz_precisa_internet">需要联网</string>
-    <string name="cruz_ambiente">屏幕保护</string>
+    <string name="cruz_ambiente">屏幕保护程序</string>
     <string name="cruz_paralaxe">图片随动</string>
     <string name="cruz_paralaxe_det">移动时图片会轻轻滑动</string>
     <string name="cruz_paralaxe_so_tema">仅限“%1$s”背景</string>

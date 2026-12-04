@@ -30,9 +30,9 @@
     <string name="sh_fundo_fotos">Fotos e vídeos a passar</string>
     <string name="sh_fundo_arquivo">Um ficheiro só do protetor</string>
     <string name="sh_modo">Quando a TV fica parada no início</string>
-    <string name="sh_modo_det">Sem ninguém mexer no comando, os itens do ecrã inicial desaparecem, fica a imagem de fundo com a ilha e ela escurece devagar até a TV desligar. Ou entra a proteção de ecrã do Android.</string>
+    <string name="sh_modo_det">Sem ninguém mexer no comando, os itens do ecrã inicial desaparecem, fica a imagem de fundo com a ilha e ela escurece devagar até a TV desligar. Ou entra a protetor de ecrã do Android.</string>
     <string name="sh_modo_escurecer">O início vai escurecendo</string>
-    <string name="sh_modo_descanso">Proteção de ecrã</string>
-    <string name="sh_tocando">A tocar agora no descanso</string>
-    <string name="sh_tocando_det">Mostra no descanso a música ou a rádio que está a tocar. Só aparece enquanto algo toca.</string>
+    <string name="sh_modo_descanso">Protetor de ecrã</string>
+    <string name="sh_tocando">A tocar agora no protetor de ecrã</string>
+    <string name="sh_tocando_det">Mostra no protetor de ecrã a música ou a rádio que está a tocar. Só aparece enquanto algo toca.</string>
 </resources>

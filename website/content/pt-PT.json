@@ -29,7 +29,7 @@
     "description": "Sofaly é o ecrã inicial para Google TV e Android TV: uma barra de apps por categoria, letra grande e nenhuma publicidade.",
     "eyebrow": "Ecrã inicial para Google TV e Android TV",
     "h1": "Aconchego na sua TV.",
-    "lead": "A Sofaly troca o ecrã inicial da sua TV por uma cruz organizada: Ver, Ouvir, Jogar e Aplicações, com letra grande e nenhuma publicidade. E ainda cuida da casa, acorda-o e conversa com o seu telemóvel.",
+    "lead": "A Sofaly troca o ecrã inicial da sua TV por uma cruz organizada: Ver, Ouvir, Jogar e Apps, com letra grande e nenhuma publicidade. E ainda cuida da casa, acorda-o e conversa com o seu telemóvel.",
     "hero_note": "Sem conta, sem publicidade, sem rastrear o que assiste.",
     "cross_title": "Um ecrã, quatro caminhos",
     "cross_lead": "◀ ▶ escolhem o mundo. ▲ ▼ descem pelo que tem dentro. É só isso, e qualquer pessoa da casa aprende em um minuto.",
@@ -51,7 +51,7 @@
         "Jogos na nuvem, do PC e retro num lugar só, com o comando já pareado."
       ],
       "apps": [
-        "Aplicações",
+        "Apps",
         "As 8 que mais usa na frente, e todas as outras a um clique."
       ]
     },
@@ -88,7 +88,7 @@
         "Prime Video",
         "Todas as apps"
       ],
-      "apps_title": "Aplicações",
+      "apps_title": "Apps",
       "apps_detail": "As 8 que mais usa",
       "continue_items": [
         "Episódio 4",
@@ -247,7 +247,7 @@
       "Todos os jogos num lugar só, prontos para o comando."
     ],
     "apps": [
-      "Aplicações",
+      "Apps",
       "As suas apps na ordem que faz sentido."
     ],
     "house": [
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Uma barra de aplicações",
-      "As suas aplicações numa barra única, com a categoria logo acima (Ferramentas, Ver, Ouvir, Jogar e Aplicações). ◀ ▶ escolhem a aplicação, ▲ ▼ mudam de categoria. O resto do ecrã fica livre para o seu fundo, com letra grande.",
+      "As suas aplicações numa barra única, com a categoria logo acima (Ferramentas, Ver, Ouvir, Jogar e Apps). ◀ ▶ escolhem a aplicação, ▲ ▼ mudam de categoria. O resto do ecrã fica livre para o seu fundo, com letra grande.",
       "É o ecrã inicial: aparece ao carregar em HOME."
     ],
     "continue": [
@@ -432,7 +432,7 @@
     ],
     "games-hub": [
       "Todos os jogos num lugar",
-      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e os jogos da TV saem de Aplicações e moram no Jogar, separados em Na nuvem, Do PC e do console, Retro e Jogos da TV.",
+      "GeForce NOW, Steam Link, Moonlight, PS Remote Play, RetroArch e os jogos da TV saem de Apps e moram no Jogar, separados em Na nuvem, Do PC e do console, Retro e Jogos da TV.",
       "Segure OK num jogo para mudar de grupo."
     ],
     "pc-games": [
@@ -546,9 +546,9 @@
       "Ecrã inicial › Clima."
     ],
     "screensaver": [
-      "Um descanso de ecrã que vale a pena",
+      "Um protetor de ecrã que vale a pena",
       "Com a TV parada, o ecrã inicial desaparece e fica a imagem de fundo com a ilha: a hora, o tempo e o que importa agora. Depois escurece devagar até a TV adormecer. Qualquer tecla volta.",
-      "Ecrã e energia › Descanso de ecrã."
+      "Ecrã e energia › Protetor de ecrã."
     ],
     "photos": [
       "Suas fotos no protetor",

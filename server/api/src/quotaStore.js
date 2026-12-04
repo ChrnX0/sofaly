@@ -20,7 +20,30 @@ export class Quota extends DurableObject {
     this.sql.exec('DELETE FROM sigs WHERE until < ?', nowSec);
     if (this.sql.exec('SELECT 1 AS x FROM sigs WHERE h = ?', hash).toArray().length) return false;
     this.sql.exec('INSERT INTO sigs (h, until) VALUES (?, ?)', hash, untilSec);
+    await this.arm(untilSec * 1000 + 1000);
     return true;
+  }
+
+  /**
+   * Faxina (04/12/2026): cada id novo (criar chave é de graça) abre um destes objetos para o anti-replay, e sem alarme eles
+   * ficavam guardados para sempre. O alarme apaga as linhas vencidas e, quando não sobra nenhuma, o objeto inteiro.
+   */
+  async arm(whenMs) {
+    const atual = await this.ctx.storage.getAlarm();
+    if (atual == null || atual > whenMs) await this.ctx.storage.setAlarm(whenMs);
+  }
+
+  async alarm(agoraMs = Date.now()) {
+    this.sql.exec('DELETE FROM sigs WHERE until < ?', Math.floor(agoraMs / 1000));
+    const dia = Math.floor(agoraMs / 86_400_000);
+    this.sql.exec('DELETE FROM used WHERE day < ?', dia - 1);
+    const sig = this.sql.exec('SELECT MIN(until) AS m FROM sigs').one().m;
+    const uso = this.sql.exec('SELECT MIN(day) AS m FROM used').one().m;
+    if (sig == null && uso == null) { await this.ctx.storage.deleteAll(); return; }
+    const proximos = [];
+    if (sig != null) proximos.push(sig * 1000 + 1000);
+    if (uso != null) proximos.push((uso + 2) * 86_400_000);
+    await this.ctx.storage.setAlarm(Math.max(Math.min(...proximos), agoraMs + 1000));
   }
 
   /** Soma 1 se ainda cabe. */
@@ -30,6 +53,7 @@ export class Quota extends DurableObject {
     const n = row ? row.n : 0;
     if (n >= limit) return false;
     this.sql.exec('INSERT INTO used (bucket, day, n) VALUES (?, ?, 1) ON CONFLICT(bucket, day) DO UPDATE SET n = n + 1', bucket, day);
+    await this.arm((day + 2) * 86_400_000);
     return true;
   }
 }

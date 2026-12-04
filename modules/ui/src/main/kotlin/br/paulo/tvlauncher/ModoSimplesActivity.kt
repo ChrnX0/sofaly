@@ -175,17 +175,23 @@ class ModoSimplesActivity : Activity() {
 
     private fun card(nome: String, pacote: String?, cor: Int, abrir: () -> Unit): View = FrameLayout(this).apply {
         isFocusable = true; isClickable = true
+        // O leitor de tela lê o nó focado: sem descrição, o cartão chegava com texto vazio (Revisão, checklist 62, 04/12/2026).
+        contentDescription = nome
         background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Estilo.matiz(cor, 0.6f), Estilo.matiz(cor, 0.35f)))
             .apply { cornerRadius = dp(Estilo.RAIO).toFloat() }
         if (pacote != null) {
             val icone = try { Images.systemBanner("ModoSimplesActivity", packageManager, pacote) ?: Images.systemIcon("ModoSimplesActivity", packageManager, pacote) } catch (_: Exception) { null }
-            if (icone != null) addView(ImageView(context).apply { setImageDrawable(icone); scaleType = ImageView.ScaleType.FIT_CENTER },
+            if (icone != null) addView(ImageView(context).apply {
+                setImageDrawable(icone); scaleType = ImageView.ScaleType.FIT_CENTER
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // o nome já está no cartão
+            },
                 FrameLayout.LayoutParams(-1, -1).apply { setMargins(dp(24), dp(16), dp(24), dp(48)) })
         }
         addView(TextView(context).apply {
             text = nome; setTextColor(Estilo.TEXTO); setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
             typeface = Estilo.fonte(700); maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END   // "Amazon Prime Vid…" em vez de letra cortada ao meio
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // lido uma vez só, pelo cartão (nome inteiro, sem "…")
         }, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { setMargins(dp(18), 0, dp(12), dp(12)) })
         setOnClickListener { abrir() }
         setOnFocusChangeListener { v, foco ->

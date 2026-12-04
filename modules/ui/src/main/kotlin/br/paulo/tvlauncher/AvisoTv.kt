@@ -49,7 +49,7 @@ object AvisoTv {
     @Volatile private var vistoAtual: String? = null   // id do recado da família na tela (OK = "❤ Vi")
     private var ouvindoTela = false
 
-    enum class Resultado { MOSTRADO, GUARDADO, DESCARTADO, SEM_ACESSIBILIDADE }
+    enum class Resultado { MOSTRADO, GUARDADO, DESCARTADO, SEM_ACESSIBILIDADE, SEGURADO }
 
     /**
      * Mostra o aviso agora (ou guarda até a tela acender). Pode chamar de qualquer thread.
@@ -68,7 +68,9 @@ object AvisoTv {
         // Elevação 11.4: não perturbe (filme, madrugada, visita). Confirmação curta (sem histórico) passa: a pessoa pediu.
         if (historico && runCatching { NaoPerturbeTv.segurar(app, titulo, texto, prioridade, guardarSeApagada) }.getOrDefault(false)) {
             NotificacoesTv.avisarMudanca()
-            return if (guardarSeApagada) Resultado.GUARDADO else Resultado.DESCARTADO
+            // SEGURADO, não GUARDADO: GUARDADO quer dizer "tela apagada", e o MCP respondia "a TV está dormindo" com a
+            // TV acesa no meio do filme (Revisão, checklist 261, 04/12/2026).
+            return if (guardarSeApagada) Resultado.SEGURADO else Resultado.DESCARTADO
         }
         NotificacoesTv.avisarMudanca()
         // Modo jogo (card Jogos, 14/11/2026): o aviso fica só na central de avisos (painel rápido), sem cartão por cima do jogo.
@@ -102,6 +104,7 @@ object AvisoTv {
             Resultado.GUARDADO -> TvNotice.Result.KEPT
             Resultado.DESCARTADO -> TvNotice.Result.DROPPED
             Resultado.SEM_ACESSIBILIDADE -> TvNotice.Result.NO_ACCESSIBILITY
+            Resultado.SEGURADO -> TvNotice.Result.HELD
         }
 
         override fun quick(ctx: Context, title: String, text: String, seconds: Int) = rapido(ctx, title, text, seconds)
@@ -190,7 +193,7 @@ object AvisoTv {
         val som = p.getBoolean("som", true)
         val visto = p.getString("visto", null)
         p.edit().clear().apply()
-        if (titulo == null || texto == null || System.currentTimeMillis() - em > VALIDADE_PENDENTE_MS) return
+        if (titulo == null || texto == null || ClockAge.of(em) > VALIDADE_PENDENTE_MS) return
         val h = TimeText.clock(em)
         // historico = false: o aviso já entrou na central quando chegou; entregar de novo o repetia lá com "(enviado às
         // 14:09)" (Sala, 18/11/2026: o mesmo "Aparelho novo na rede" duas vezes).

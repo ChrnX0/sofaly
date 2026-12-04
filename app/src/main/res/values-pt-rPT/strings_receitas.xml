@@ -9,7 +9,7 @@
     <string name="rec_criancas">TV das crianças</string>
     <string name="rec_criancas_det">Só conteúdo infantil, hora de dormir e a categoria Jogar.</string>
     <string name="rec_gamer">TV do jogador</string>
-    <string name="rec_gamer_det">Categoria Jogar, modo jogo (sem proteção de ecrã nem avisos durante o jogo) e o comando de jogos abre os Jogos.</string>
+    <string name="rec_gamer_det">Categoria Jogar, modo jogo (sem protetor de ecrã nem avisos durante o jogo) e o comando de jogos abre os Jogos.</string>
     <string name="rec_aluguel">TV de alojamento local</string>
     <string name="rec_aluguel_det">Modo hóspede: boas-vindas, nada pessoal no ecrã inicial e limpeza no check-out.</string>
     <string name="rec_desfazer">Desfazer</string>

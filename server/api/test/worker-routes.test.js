@@ -22,12 +22,12 @@ async function aparelho() {
   const publica = new Uint8Array(await crypto.subtle.exportKey('raw', par.publicKey));
   const id = await idFromKey(publica);
   // Assina com o relógio de agora; `body` entra na assinatura, então mudar o corpo muda a assinatura.
-  async function pedir(env, method, path, body = new Uint8Array(0), ip = '1.2.3.4') {
+  async function pedir(env, method, path, body = new Uint8Array(0), ip = '1.2.3.4', query = '') {
     const time = Math.floor(Date.now() / 1000);
     const texto = await signedText(method, path, time, body);
     const sig = new Uint8Array(await crypto.subtle.sign({ name: 'Ed25519' }, par.privateKey, texto));
     const headers = { 'x-sofaly-key': b64u(publica), 'x-sofaly-time': String(time), 'x-sofaly-signature': b64u(sig), 'cf-connecting-ip': ip };
-    const req = new Request('https://api.sofaly.tv' + path, { method, headers, body: method === 'GET' ? undefined : body });
+    const req = new Request('https://api.sofaly.tv' + path + query, { method, headers, body: method === 'GET' ? undefined : body });
     return worker.fetch(req, env, {});
   }
   return { id, pedir };
@@ -45,9 +45,9 @@ function memoriaDoDO() {
 
 function ambiente() {
   const contadores = new Map(); const vistas = new Map(); const pares = new Map(); const caixas = new Map();
-  const entregas = []; const registro = { usosDeCodigo: 0 };
+  const entregas = []; const registro = { usosDeCodigo: 0, paginas: [] };
   const caixa = (nome) => caixas.get(nome) ?? caixas.set(nome, {
-    claim: async () => ({}), allow: async () => ({}), pending: async () => [], ack: async () => ({}),
+    claim: async () => ({}), allow: async () => ({}), pending: async () => [], page: async (limit) => { registro.paginas.push(limit); return { envelopes: [], more: limit > 0 }; }, ack: async () => ({}),
     deliver: async (de, buf) => { entregas.push({ de, nome, n: buf.byteLength }); return {}; },
   }).get(nome);
   return {
@@ -138,4 +138,62 @@ test('envelope grande demais volta 413 SEM gastar o código', async () => {
   assert.equal(env.registro.usosDeCodigo, 0, 'o Durable Object do código nem foi chamado');
   const bom = await celular.pedir(env, 'POST', `/v1/pairing/${code}`, enc('ok'), '9.9.9.9');
   assert.equal(bom.status, 200, 'o código ainda vale depois do 413');
+});
+
+test('rotas assinadas: o limite por rede responde 429 antes de qualquer conferência, e sem o binding nada muda', async () => {
+  const env = ambiente(); const tv = await aparelho();
+  const chaves = [];
+  env.SIGNED_IP_LIMITER = { limit: async ({ key }) => { chaves.push(key); return { success: false }; } };
+  const r = await tv.pedir(env, 'POST', '/v1/inbox/ack', enc('{"ids":[]}'), '2001:db8:1:2:aaaa:bbbb:cccc:dddd');
+  assert.equal(r.status, 429);
+  assert.deepEqual(chaves, ['2001:db8:1:2::/64'], 'IPv6 conta pela rede /64');
+  // Sem assinatura nenhuma também volta 429 (o limite vem antes da conferência).
+  const sem = await worker.fetch(new Request('https://api.sofaly.tv/v1/inbox/pending', { headers: { 'cf-connecting-ip': '9.9.9.9' } }), env, {});
+  assert.equal(sem.status, 429);
+  env.SIGNED_IP_LIMITER = { limit: async () => ({ success: true }) };
+  assert.equal((await tv.pedir(env, 'POST', '/v1/inbox/ack', enc('{"ids":[]}'))).status, 200);
+  delete env.SIGNED_IP_LIMITER;
+  assert.equal((await tv.pedir(env, 'POST', '/v1/inbox/ack', enc('{"ids":["z"]}'))).status, 200);
+});
+
+test('GET /v1/inbox/pending?limit=N pagina (teto 50) e devolve more; sem limit é tudo, como antes', async () => {
+  const env = ambiente(); const tv = await aparelho();
+  const a = await tv.pedir(env, 'GET', '/v1/inbox/pending', new Uint8Array(0), '1.2.3.4', '?limit=25');
+  assert.deepEqual(await a.json(), { envelopes: [], more: true });
+  await new Promise((r) => setTimeout(r, 1100));   // a assinatura é por segundo
+  await tv.pedir(env, 'GET', '/v1/inbox/pending', new Uint8Array(0), '1.2.3.4', '?limit=9999');
+  await new Promise((r) => setTimeout(r, 1100));
+  const velho = await tv.pedir(env, 'GET', '/v1/inbox/pending');
+  assert.deepEqual(await velho.json(), { envelopes: [] });
+  assert.deepEqual(env.registro.paginas, [25, 50, 0]);
+});
+
+test('toda resposta da API leva os cabeçalhos de segurança, e CORS não é aberto', async () => {
+  const env = ambiente(); const tv = await aparelho();
+  const rotas = [
+    await worker.fetch(new Request('https://api.sofaly.tv/v1/health', { headers: { origin: 'https://evil.example' } }), env, {}),
+    await worker.fetch(new Request('https://api.sofaly.tv/v1/plugins/recommended'), env, {}),
+    await worker.fetch(new Request('https://api.sofaly.tv/v1/nao-existe'), env, {}),   // 401: sem assinatura
+    await tv.pedir(env, 'GET', '/v1/inbox/pending'),
+    await worker.fetch(new Request('https://api.sofaly.tv/v1/health', { method: 'OPTIONS', headers: { origin: 'https://evil.example', 'access-control-request-method': 'GET' } }), env, {}),
+  ];
+  for (const r of rotas) {
+    assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+    assert.match(r.headers.get('strict-transport-security'), /^max-age=\d{7,}$/);
+    assert.ok(!/includeSubDomains/i.test(r.headers.get('strict-transport-security')));
+    assert.equal(r.headers.get('content-security-policy'), "default-src 'none'; frame-ancestors 'none'");
+    assert.equal(r.headers.get('x-frame-options'), 'DENY');
+    assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
+    assert.equal(r.headers.get('access-control-allow-origin'), null);   // ninguém de fora lê a API pelo navegador
+  }
+  assert.equal(rotas[1].headers.get('cache-control'), 'public, max-age=3600');   // o que a rota pôs continua
+});
+
+test('withSecurityHeaders deixa passar a troca de protocolo do WebSocket e não sobrescreve cabeçalho da rota', async () => {
+  const { withSecurityHeaders } = await import('../src/securityHeaders.js');
+  const ws = { status: 101, webSocket: {}, headers: new Headers() };
+  assert.equal(withSecurityHeaders(ws), ws);
+  const r = withSecurityHeaders(new Response('x', { headers: { 'x-frame-options': 'SAMEORIGIN' } }));
+  assert.equal(r.headers.get('x-frame-options'), 'SAMEORIGIN');
+  assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
 });

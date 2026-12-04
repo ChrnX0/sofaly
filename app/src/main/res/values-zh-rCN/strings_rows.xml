@@ -16,5 +16,5 @@
     <string name="rw_travar_sem_acesso">已在主屏幕锁定。若要在搜索和其他地方也锁定，请开启 Sofaly 无障碍服务。</string>
     <string name="rw_destravar">解锁</string>
     <string name="rw_travado">此应用已锁定</string>
-    <string name="rw_voltar2">按两次返回打开屏保</string>
+    <string name="rw_voltar2">按两次返回打开屏幕保护程序</string>
 </resources>

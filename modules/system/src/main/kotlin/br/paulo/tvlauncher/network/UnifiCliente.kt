@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.TvNotice
@@ -98,7 +99,7 @@ object UnifiCliente {
         val endereco = UnifiArmazem.endereco(app) ?: throw Falha("falta o endereço do roteador")
         val cert = UnifiArmazem.certificado(app) ?: throw Falha("confirme o certificado do roteador primeiro")
         val chave = UnifiArmazem.chave(app) ?: throw Falha("falta a chave de API do roteador")
-        if (!forcar) ultima?.let { if (System.currentTimeMillis() - it.em < CACHE_MS) return it }
+        if (!forcar) ultima?.let { if (ClockAge.of(it.em) < CACHE_MS) return it }
 
         val t0 = System.nanoTime()
         val info = pegar(app, endereco, cert, chave, "/info")

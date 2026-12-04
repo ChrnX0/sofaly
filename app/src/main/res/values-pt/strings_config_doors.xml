@@ -2,7 +2,7 @@
 <!-- As seis portas das Configurações (23/11/2026, ConfigDoors.kt). -->
 <resources>
     <string name="cfg3_porta_casa_rede">Casa e acesso remoto</string>
-    <string name="cfg3_mais_ajustes">Mais ajustes</string>
+    <string name="cfg3_mais_ajustes">Mais configurações</string>
     <string name="cfg3_mais_ajustes_det">Escondidos para ficar mais curto: %1$d</string>
     <string name="cfg3_modo">Modo: %1$s</string>
     <string name="cfg3_porta_0_det">Categorias, ícones e fundo</string>
@@ -11,5 +11,5 @@
     <string name="cfg3_porta_3_det">Protetor, sono e despertar</string>
     <string name="cfg3_porta_4_det">Casa, celular e painel</string>
     <string name="cfg3_porta_5_det">Atualizar, backup e ajuda</string>
-    <string name="cfg4_fila_portas">Ajustes</string>
+    <string name="cfg4_fila_portas">Áreas das configurações</string>
 </resources>

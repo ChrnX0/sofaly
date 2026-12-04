@@ -12,7 +12,7 @@
     <string name="wp_tipo_icones">Ícones</string>
     <string name="wp_em_uso">Em uso</string>
     <string name="wp_usar">Usar como fundo</string>
-    <string name="wp_configurar">Ajustes do plugin</string>
+    <string name="wp_configurar">Configurações do plugin</string>
     <string name="wp_parar">Parar de usar</string>
     <string name="wp_sem_cert">Não deu para ler a assinatura deste plugin.</string>
     <string name="wp_nenhum_fundo">Nenhum plugin de fundo ainda. Veja abaixo onde conseguir.</string>

@@ -5,7 +5,7 @@
     <string name="net_photos_dim_text">“%1$s” está em “%2$s”, que não mostra fotos. Para vê-las, troque para “%3$s”.</string>
     <string name="net_photos_dim_switch">Trocar para “%1$s”</string>
     <string name="net_photos_dim_keep">Manter “%1$s”</string>
-    <string name="net_photos_dim_kept">Fotos escolhidas. Com a home só escurecendo, elas aparecem apenas quando o descanso de tela abre sobre outro app.</string>
+    <string name="net_photos_dim_kept">Fotos escolhidas. Com a home só escurecendo, elas aparecem apenas quando o protetor de tela abre sobre outro app.</string>
     <string name="energy_watts">Consumo da TV</string>
     <string name="energy_watts_det">Watts da TV com o Chromecast, da etiqueta ou de uma tomada medidora. A Retrospectiva da semana transforma as horas em kWh.</string>
     <string name="energy_price">Preço da energia</string>

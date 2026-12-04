@@ -6,7 +6,7 @@
     <string name="cl_aba_conta_det_play">Servicii de filme și seriale, audio și subtitrări</string>
     <string name="cl_aba_parental">Control parental</string>
     <string name="cl_aba_energia">Ecran și alimentare</string>
-    <string name="cl_aba_energia_det">Screensaver și oprire automată</string>
+    <string name="cl_aba_energia_det">Economizor de ecran și oprire automată</string>
     <string name="cl_aba_rede">Rețea</string>
     <string name="cl_aba_remoto">Acces la distanță</string>
     <string name="cl_aba_remoto_det">Panou în browser, PIN și Claude prin internet</string>
@@ -117,8 +117,8 @@
     <string name="cl_nao_deu">eșuat: %1$s</string>
     <string name="cl_aviso_chuva">Alertă de ploaie</string>
     <string name="cl_aviso_chuva_det">Apare peste orice aplicație când șansa depășește %1$d%% în următoarele %2$d h</string>
-    <string name="cl_protetor">Screensaver</string>
-    <string name="cl_protetor_det">Timp de inactivitate înainte de screensaver</string>
+    <string name="cl_protetor">Economizor de ecran</string>
+    <string name="cl_protetor_det">Timp de inactivitate înainte de economizor de ecran</string>
     <string name="cl_desligar">Oprire la inactivitate</string>
     <string name="cl_visita_det">Ascunde profilul, calendarul și aplicațiile pe care le alegeți</string>
     <string name="cl_apps_visita">Aplicații ascunse în modul invitat</string>

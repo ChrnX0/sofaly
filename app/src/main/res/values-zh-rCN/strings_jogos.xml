@@ -2,7 +2,7 @@
 <!-- Tradução (zh-rCN) de values/strings_jogos.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="extras_CARD_JOGOS">主屏幕上的“游戏”类别（关闭后游戏留在“应用”中）</string>
-    <string name="extras_MODO_JOGO">游戏模式：游戏打开期间，屏保、夜间滤镜和提醒会等待</string>
+    <string name="extras_MODO_JOGO">游戏模式：游戏打开期间，屏幕保护程序、夜间滤镜和提醒会等待</string>
     <string name="extras_CONTROLE_ABRE_JOGOS">打开游戏手柄时打开游戏界面</string>
     <string name="jogos_titulo">游戏</string>
     <string name="jogos_medindo">正在检查网络…</string>

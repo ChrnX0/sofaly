@@ -48,7 +48,7 @@
     <string name="cfg_erro">त्रुटि: %1$s</string>
     <string name="cfg_licencas">लाइसेंस और श्रेय</string>
     <string name="cfg_licencas_det">यहाँ इस्तेमाल हुआ तीसरे पक्ष का कोड, फ़ॉन्ट, आइकन और डेटा</string>
-    <string name="rec_do_sem">इसके बिना: ऐप छिपाना, HOME या VPN स्थिर करना और स्क्रीन सेवर समय नहीं</string>
+    <string name="rec_do_sem">इसके बिना: ऐप छिपाना, HOME या VPN स्थिर करना और स्क्रीनसेवर समय नहीं</string>
     <string name="rec_agenda">कैलेंडर</string>
     <string name="rec_agenda_sem">इसके बिना: कैलेंडर में कोई इवेंट नहीं दिखता</string>
     <string name="rec_local">स्थान</string>
@@ -66,7 +66,7 @@
     <string name="rec_tudo">सब चालू</string>
     <string name="rec_faltam">%2$d में से %1$d सुविधाएँ बाकी</string>
     <string name="bv_titulo">स्वागत है</string>
-    <string name="bv_texto">होम स्क्रीन, घड़ी, मौसम, अलार्म और स्क्रीन सेवर पहले से काम करते हैं। चाहें तो बाकी यहाँ चालू करें (%1$s)।</string>
+    <string name="bv_texto">होम स्क्रीन, घड़ी, मौसम, अलार्म और स्क्रीनसेवर पहले से काम करते हैं। चाहें तो बाकी यहाँ चालू करें (%1$s)।</string>
     <string name="bv_comecar">शुरू करें</string>
     <string name="bv_comecar_det">होम स्क्रीन पर जाता है</string>
     <string name="bv_perm">कैलेंडर, स्थान और खाते चालू करें</string>
@@ -571,7 +571,7 @@
     <string name="pr_sem_notificacoes">कोई सूचना नहीं</string>
     <string name="pr_notificacoes_desligadas">सूचना की पहुँच चालू की जा रही है…</string>
     <string name="pr_perfis">प्रोफ़ाइल</string>
-    <string name="pr_protetor">स्क्रीन सेवर</string>
+    <string name="pr_protetor">स्क्रीनसेवर</string>
     <string name="pr_timer">टाइमर</string>
     <string name="pr_timer_as">%1$s तक</string>
     <string name="pr_audio_arc">रिसीवर (HDMI ARC)</string>

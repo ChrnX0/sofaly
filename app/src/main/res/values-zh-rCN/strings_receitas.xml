@@ -9,7 +9,7 @@
     <string name="rec_criancas">孩子的电视</string>
     <string name="rec_criancas_det">只有儿童内容、睡觉时间和“游戏”类别。</string>
     <string name="rec_gamer">玩家的电视</string>
-    <string name="rec_gamer_det">“游戏”类别、游戏模式（玩游戏时没有屏保和提醒），手柄一连就打开游戏。</string>
+    <string name="rec_gamer_det">“游戏”类别、游戏模式（玩游戏时没有屏幕保护程序和提醒），手柄一连就打开游戏。</string>
     <string name="rec_aluguel">出租房的电视</string>
     <string name="rec_aluguel_det">访客模式：欢迎页，主屏不显示个人内容，退房时清理。</string>
     <string name="rec_desfazer">撤销</string>

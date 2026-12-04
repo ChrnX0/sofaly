@@ -159,6 +159,14 @@ class RelayCryptoTest {
         assertTrue(RelayEnvelope.lerPendentes(null).isEmpty())
     }
 
+    @Test fun temMaisLeOCampoDaPaginaEAceitaRespostaAntiga() {
+        assertTrue(RelayEnvelope.temMais("{\"envelopes\":[],\"more\":true}"))
+        assertFalse(RelayEnvelope.temMais("{\"envelopes\":[],\"more\":false}"))
+        assertFalse(RelayEnvelope.temMais("{\"envelopes\":[]}"))   // servidor sem paginação
+        assertFalse(RelayEnvelope.temMais("lixo"))
+        assertFalse(RelayEnvelope.temMais(null))
+    }
+
     @Test fun novoIdTemTamanhoValido() {
         val id = RelayEnvelope.novoId()
         assertTrue(id.length in 8..64)

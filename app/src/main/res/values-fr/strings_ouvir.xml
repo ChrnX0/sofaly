@@ -2,7 +2,7 @@
 <!-- Ouvir parte 1 (17/11/2026): rádio que continua fora da tela (OuvirServico, RadioActivity, pílula da HOME). -->
 <resources>
     <string name="ra_parar">Arrêter</string>
-    <string name="ra_parar_det">La radio continue sur l\'écran d\'accueil et l\'économiseur d\'écran jusqu\'à ce que vous l\'arrêtiez</string>
+    <string name="ra_parar_det">La radio continue sur l\'écran d\'accueil et l\'économiseur d’écran jusqu\'à ce que vous l\'arrêtiez</string>
     <string name="ra_parar_det_antigo">Quitter cet écran l\'arrête aussi</string>
     <string name="ouv_canal">Radio en cours</string>
     <string name="ouv_abrir">Ouvrir l\'écran de la radio</string>

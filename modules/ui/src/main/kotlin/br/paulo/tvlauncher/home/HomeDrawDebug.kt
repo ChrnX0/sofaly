@@ -30,8 +30,10 @@ object HomeDrawDebug {
      * - cards: tudo o que tem elevation;
      * - guardar_cards: os cards de cada mundo guardados para a volta (StripLayer, 04/12/2026); desligada, cada ▲▼ refaz
      *   todos os cards, o jeito antigo. Não é peça do desenho: [aplicar] não percorre nada por ela.
+     * - fundo_gpu: a imagem pronta do fundo só na placa de vídeo (PhotoBackground, 04/12/2026); desligada, ela fica também
+     *   na memória do app, o jeito antigo. Também não é peça do desenho.
      */
-    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards")
+    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu")
 
     /**
      * As reduções candidatas (03/12/2026), achadas lendo o código da HOME:
@@ -51,6 +53,7 @@ object HomeDrawDebug {
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados")   // fundo_opaco virou padrão (04/12/2026)
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados")
+    private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
 
@@ -82,8 +85,9 @@ object HomeDrawDebug {
      * as listas vazias não percorre nada.
      */
     fun aplicar(raiz: View) {
-        // guardar_cards, camada_cards e icones_parados o StripLayer aplica ao desenhar: aqui não percorrem nada.
-        val p = desligadas - "guardar_cards"; val r = reducoes - SO_NO_STRIP
+        // guardar_cards, camada_cards e icones_parados o StripLayer aplica ao desenhar, fundo_gpu o PhotoBackground: aqui
+        // não percorrem nada.
+        val p = desligadas - SO_NA_VIEW; val r = reducoes - SO_NO_STRIP
         if (p.isEmpty() && r.isEmpty()) return
         val d = raiz.resources.displayMetrics.density
         percorrer(raiz) { v ->

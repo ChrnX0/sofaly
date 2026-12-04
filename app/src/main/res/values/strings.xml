@@ -50,7 +50,7 @@
     <string name="cfg_licencas">Licenses and credits</string>
     <string name="cfg_licencas_det">Third-party code, fonts, icons and data used here</string>
     <!-- Recursos.kt -->
-    <string name="rec_do_sem">without it: no hiding apps, no pinned HOME or VPN, no screen saver timeout</string>
+    <string name="rec_do_sem">without it: no hiding apps, no pinned HOME or VPN, no screensaver timeout</string>
     <string name="rec_agenda">Calendar</string>
     <string name="rec_agenda_sem">without it: the calendar shows no events</string>
     <string name="rec_local">Location</string>
@@ -69,7 +69,7 @@
     <string name="rec_faltam">%1$d of %2$d features missing</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Welcome</string>
-    <string name="bv_texto">The home screen, clock, weather, alarm and screen saver already work. Turn on the rest here if you want (%1$s).</string>
+    <string name="bv_texto">The home screen, clock, weather, alarm and screensaver already work. Turn on the rest here if you want (%1$s).</string>
     <string name="bv_comecar">Start</string>
     <string name="bv_comecar_det">Goes to the home screen</string>
     <string name="bv_perm">Turn on calendar, location and accounts</string>
