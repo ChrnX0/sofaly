@@ -397,9 +397,9 @@ class MainActivity : Activity() {
             ui.removeCallbacks(tarefaIlhaGira); if (ilha.fila.size > 1) ui.postDelayed(tarefaIlhaGira, BarraIlha.RODIZIO_MS)
         }
         // A tela acendeu com a HOME ainda pausada (o Android retoma a HOME logo depois do SCREEN_ON): a logo entra agora.
-        if (splashPendenteAte > 0L) {
-            if (android.os.SystemClock.elapsedRealtime() <= splashPendenteAte) SplashOverlay.show(this)
-            splashPendenteAte = 0L
+        if (ambienteEstado.splashPendenteAte > 0L) {
+            if (android.os.SystemClock.elapsedRealtime() <= ambienteEstado.splashPendenteAte) SplashOverlay.show(this)
+            ambienteEstado.splashPendenteAte = 0L
         }
         if (desviadaParaSegura) return
         ModoSeguro.aoRetomarHome(this)   // 30 s de pé = a HOME firmou (zera a conta de quedas seguidas)
@@ -591,7 +591,7 @@ class MainActivity : Activity() {
         desligarPrevia()
         br.paulo.tvlauncher.settings.Extras.parar(this, ouvinteAjuste)
         br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = null
-        vigiaTela?.let { runCatching { unregisterReceiver(it) } }; vigiaTela = null
+        ambienteEstado.vigiaTela?.let { runCatching { unregisterReceiver(it) } }; ambienteEstado.vigiaTela = null
         rede.shutdownNow()
         ui.removeCallbacks(tarefaTocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
         // recreate() preserva a janela: os ouvintes do observador dela seguravam cada HOME velha (WindowListeners).
@@ -976,21 +976,10 @@ class MainActivity : Activity() {
 
     internal var raizCruz: FrameLayout? = null
     internal var ambiente = false
-    internal var relogioAmbiente: View? = null
-    /** Tecla que tirou do modo ambiente: o "soltar" dela também é engolido (senão o OK abriria o item). */
-    internal var engolirTecla = -1
+    internal val ambienteEstado = br.paulo.tvlauncher.home.HomeAmbientState()   // ver HomeAmbientState
     internal val tarefaAmbiente = Runnable { entrarAmbiente() }
 
     // ---- "Quem está vendo?" ao ligar a TV
-    internal var vigiaTela: android.content.BroadcastReceiver? = null
-    /** Quando foi o último Voltar na HOME (Voltar duplo = protetor de tela). */
-    internal var ultimoVoltar = 0L
-    internal var apagouEm = 0L
-    internal var acendeuEm = 0L
-    internal var dormiuMs = 0L
-    internal var perguntouNestaVez = true   // começa true: abrir o launcher não é "ligar a TV"
-    /** Até quando (elapsedRealtime) a logo ainda entra no onResume depois de a tela acender; 0 = nada pendente. */
-    internal var splashPendenteAte = 0L
     internal val tarefaQuemVe = Runnable { talvezPerguntarQuemVe() }
 
     // ---- "Dormir em 30 min" (Continuar, à noite)

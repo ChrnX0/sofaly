@@ -55,12 +55,12 @@ internal fun MainActivity.entrarAmbiente(pedido: Boolean = false) {
     topoRaiz?.animate()?.alpha(alfa)?.setDuration(d)?.start()
     if (!CruzOnda3.ambienteHora(this)) { c.announceForAccessibility(getString(R.string.cruz_ambiente)); return }
     // A hora grande no canto livre de baixo (a mesma da barra "Relógio grande"), com a data e o tempo.
-    val r = relogioAmbiente ?: montarRelogioCruz().also { v ->
+    val r = ambienteEstado.relogioAmbiente ?: montarRelogioCruz().also { v ->
         v.alpha = 0f
         raizCruz?.addView(v, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.BOTTOM or Gravity.END).apply {
             marginEnd = dp(Grade.MARGEM); bottomMargin = dp(40)
         })
-        relogioAmbiente = v
+        ambienteEstado.relogioAmbiente = v
     }
     r.visibility = View.VISIBLE
     r.animate().alpha(1f).setDuration(d).start()
@@ -75,7 +75,7 @@ internal fun MainActivity.sairAmbiente(animar: Boolean = true) {
     val d = if (animar) CruzOnda3.VOLTA_MS else 0L
     cruz?.animate()?.alpha(1f)?.setDuration(d)?.start()
     topoRaiz?.animate()?.alpha(1f)?.setDuration(d)?.start()
-    relogioAmbiente?.animate()?.alpha(0f)?.setDuration(d)?.withEndAction { relogioAmbiente?.visibility = View.GONE }?.start()
+    ambienteEstado.relogioAmbiente?.animate()?.alpha(0f)?.setDuration(d)?.withEndAction { ambienteEstado.relogioAmbiente?.visibility = View.GONE }?.start()
     reagendarAmbiente()
 }
 
@@ -83,11 +83,11 @@ internal fun MainActivity.sairAmbiente(animar: Boolean = true) {
 internal fun MainActivity.teclaDoAmbiente(e: KeyEvent): Boolean {
     val volume = e.keyCode == KeyEvent.KEYCODE_VOLUME_UP || e.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || e.keyCode == KeyEvent.KEYCODE_VOLUME_MUTE
     if (ambiente && !volume) {
-        if (e.action == KeyEvent.ACTION_DOWN) { engolirTecla = e.keyCode; sairAmbiente() }
+        if (e.action == KeyEvent.ACTION_DOWN) { ambienteEstado.engolirTecla = e.keyCode; sairAmbiente() }
         return true
     }
-    if (e.keyCode == engolirTecla && e.action == KeyEvent.ACTION_UP) { engolirTecla = -1; return true }
-    if (e.keyCode == engolirTecla) return true   // repetição da mesma tecla segurada
+    if (e.keyCode == ambienteEstado.engolirTecla && e.action == KeyEvent.ACTION_UP) { ambienteEstado.engolirTecla = -1; return true }
+    if (e.keyCode == ambienteEstado.engolirTecla) return true   // repetição da mesma tecla segurada
     if (e.action == KeyEvent.ACTION_DOWN) reagendarAmbiente()
     return false
 }
@@ -107,19 +107,19 @@ internal fun MainActivity.deslizarArte(t: CruzLogica.Tecla) {
 }
 
 internal fun MainActivity.vigiarTela() {
-    if (vigiaTela != null) return
+    if (ambienteEstado.vigiaTela != null) return
     val r = object : android.content.BroadcastReceiver() {
         override fun onReceive(ctx: android.content.Context, i: Intent) {
             val agora = android.os.SystemClock.elapsedRealtime()
             when (i.action) {
-                Intent.ACTION_SCREEN_OFF -> { apagouEm = agora; sairAmbiente(animar = false); TravaCartaoTv.telaApagou(); trancarEscondidos() }
+                Intent.ACTION_SCREEN_OFF -> { ambienteEstado.apagouEm = agora; sairAmbiente(animar = false); TravaCartaoTv.telaApagou(); trancarEscondidos() }
                 Intent.ACTION_SCREEN_ON -> {
-                    acendeuEm = agora
-                    dormiuMs = if (apagouEm > 0) agora - apagouEm else 0L
-                    perguntouNestaVez = false
+                    ambienteEstado.acendeuEm = agora
+                    ambienteEstado.dormiuMs = if (ambienteEstado.apagouEm > 0) agora - ambienteEstado.apagouEm else 0L
+                    ambienteEstado.perguntouNestaVez = false
                     // Logo Sofaly ao acordar a TV (SplashRules): HOME na frente = já; pausada = no onResume dos próximos 3 s.
-                    if (SplashRules.onWake(SplashOverlay.enabled(ctx), dormiuMs, homeInFront = true)) {
-                        if (homeNaFrente) SplashOverlay.show(this@vigiarTela) else splashPendenteAte = agora + 3000L
+                    if (SplashRules.onWake(SplashOverlay.enabled(ctx), ambienteEstado.dormiuMs, homeInFront = true)) {
+                        if (homeNaFrente) SplashOverlay.show(this@vigiarTela) else ambienteEstado.splashPendenteAte = agora + 3000L
                     }
                     abrirIlhaAoAcordar()
                     // "Abrir ao ligar" ao acordar: é o StartupApp (KEY_WAKE) quem abre, com os freios de lá (caça 03/12/2026).
@@ -131,20 +131,20 @@ internal fun MainActivity.vigiarTela() {
     val f = android.content.IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) }
     runCatching {
         if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(r, f, android.content.Context.RECEIVER_NOT_EXPORTED) else registerReceiver(r, f)
-        vigiaTela = r
+        ambienteEstado.vigiaTela = r
     }
 }
 
 internal fun MainActivity.talvezPerguntarQuemVe() {
-    if (perguntouNestaVez || !homeNaFrente || isDestroyed) return
-    val desde = android.os.SystemClock.elapsedRealtime() - acendeuEm
+    if (ambienteEstado.perguntouNestaVez || !homeNaFrente || isDestroyed) return
+    val desde = android.os.SystemClock.elapsedRealtime() - ambienteEstado.acendeuEm
     val contas = Perfil.perfis(this)   // contas Google + perfis locais (01/12/2026)
-    if (!CruzOnda3.perguntaQuemVe(CruzOnda3.ligado(this, CruzOnda3.CHAVE_QUEM), contas.size, dormiuMs, desde, ModoVisita.ativo(this))) {
-        if (desde > CruzOnda3.QUEM_JANELA_MS) perguntouNestaVez = true
+    if (!CruzOnda3.perguntaQuemVe(CruzOnda3.ligado(this, CruzOnda3.CHAVE_QUEM), contas.size, ambienteEstado.dormiuMs, desde, ModoVisita.ativo(this))) {
+        if (desde > CruzOnda3.QUEM_JANELA_MS) ambienteEstado.perguntouNestaVez = true
         return
     }
     if (menuAberto?.isShowing == true) return
-    perguntouNestaVez = true
+    ambienteEstado.perguntouNestaVez = true
     val ativa = Perfil.ativa(this, contas)
     val nomes = contas.map { Perfil.nome(this, it) + if (it == ativa) getString(R.string.pp_ativo) else "" }
     menuAberto = Estilo.lista(this, getString(R.string.cruz_quem_titulo), nomes) { i ->
@@ -209,10 +209,10 @@ internal fun MainActivity.voltarDuplo(e: KeyEvent): Boolean {
     if (e.keyCode != KeyEvent.KEYCODE_BACK || e.action != KeyEvent.ACTION_DOWN || e.repeatCount > 0) return false
     if (!CruzOnda3.voltar2(this) || todosAbertos || menuAberto?.isShowing == true) return false
     val agora = android.os.SystemClock.uptimeMillis()
-    val duplo = CruzOnda3.voltarDuplo(ultimoVoltar, agora)
-    ultimoVoltar = if (duplo) 0L else agora
+    val duplo = CruzOnda3.voltarDuplo(ambienteEstado.ultimoVoltar, agora)
+    ambienteEstado.ultimoVoltar = if (duplo) 0L else agora
     if (!duplo) return false
-    engolirTecla = KeyEvent.KEYCODE_BACK
+    ambienteEstado.engolirTecla = KeyEvent.KEYCODE_BACK
     descansarAgora()
     return true
 }
