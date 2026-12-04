@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Versiunea %1$s · %2$s</string>
     <string name="cfg_procurando">se verifică GitHub…</string>
     <string name="cfg_instalar">Instalează acum versiunea %1$d</string>
-    <string name="cfg_instalar_det">Launcherul se închide și revine singur în câteva secunde</string>
+    <string name="cfg_instalar_det">Sofaly se închide și revine singură în câteva secunde</string>
     <string name="cfg_instalando">se descarcă și se verifică…</string>
     <string name="cfg_sec_rede">Rețea</string>
     <string name="cfg_dns">DNS privat</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Asociere fără PC</string>
     <string name="cfg_parear_det">Deschide ecranul de asociere Android cu o tastatură a launcherului deasupra</string>
     <string name="cfg_acess_off">serviciul de accesibilitate al launcherului este dezactivat</string>
-    <string name="cfg_versao">Versiunea launcherului</string>
+    <string name="cfg_versao">Versiunea Sofaly</string>
     <string name="cfg_desconhecida">necunoscută</string>
     <string name="cfg_depuracao">Depanare wireless</string>
     <string name="cfg_depuracao_on">menținută activă de launcher</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">Nicio permisiune pentru a citi blocările altor aplicații</string>
     <string name="diag_sem_perm_det">Launcherul își acordă singur READ_LOGS și DUMP prin propriul shell; așteptați câteva minute sau reporniți TV-ul</string>
     <string name="diag_nada">nimic înregistrat</string>
-    <string name="diag_erros">Erori ale launcherului (înregistrate de el)</string>
+    <string name="diag_erros">Erori ale Sofaly (înregistrate chiar de Sofaly)</string>
     <string name="diag_sem_erros">Nicio eroare înregistrată</string>
-    <string name="diag_sem_erros_det">Launcherul își păstrează aici ultimele %1$d blocări</string>
-    <string name="diag_erro">Eroare launcher</string>
+    <string name="diag_sem_erros_det">Sofaly își păstrează aici ultimele %1$d blocări</string>
+    <string name="diag_erro">Eroare Sofaly</string>
     <string name="diag_apagar">Șterge erorile înregistrate</string>
     <string name="diag_apagar_det">Golește lista de mai sus (nu atinge nimic altceva)</string>
     <string name="diag_app_ok">Nicio blocare, înghețare sau ieșire anormală în ultimele 7 zile.\n\nDacă aplicația se deschide dar nu încarcă nimic, problema este de obicei rețeaua: vedeți secțiunea Rețea de pe ecranul anterior.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Actualizare în pauză</string>
     <string name="vig_pausada">versiunea %1$d s-a blocat de două ori imediat după instalare · actualizarea automată așteaptă următoarea</string>
     <string name="vig_pausada_tela">versiunea %1$d s-a blocat de două ori imediat după instalare · \"%2$s\" rămâne dezactivat până la următoarea</string>
-    <string name="vig_tela_bloqueada">Acest ecran e dezactivat până la următoarea actualizare (a blocat launcherul)</string>
+    <string name="vig_tela_bloqueada">Acest ecran e dezactivat până la următoarea actualizare (a blocat Sofaly)</string>
     <string name="cfg_vig_liberar">Mod sigur</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Căutarea vocală nu s-a deschis pe acest TV</string>
@@ -655,7 +655,7 @@
     <string name="pr_dispensar">Închide</string>
     <string name="pr_ontem">ieri</string>
     <string name="pr_agora">acum</string>
-    <string name="pr_configuracoes">Setările launcherului</string>
+    <string name="pr_configuracoes">Setările Sofaly</string>
     <string name="pr_tocar_pausar">Redare sau pauză</string>
     <string name="pr_proxima">Următorul</string>
     <string name="pr_tocando">se redă</string>
@@ -798,7 +798,6 @@
     <string name="pv_sem_lugar_titulo">În ce oraș este televizorul?</string>
     <string name="pv_sem_lugar">Pentru a afișa prognoza, televizorul trebuie să-și știe orașul. Este folosit doar pentru vreme.</string>
     <string name="pv_escolher_cidade">Alege orașul</string>
-    <string name="pv_cidade_dica">Numele orașului</string>
     <string name="pv_cidade_nao_achei">Orașul nu a fost găsit. Încearcă un oraș mai mare din apropiere.</string>
     <string name="bu_voz_grupo">Vorbiți</string>
     <string name="bu_falar">Spuneți ce căutați</string>

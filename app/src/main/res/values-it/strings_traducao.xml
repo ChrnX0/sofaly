@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude via internet</string>
     <string name="lbl_entrar_celular">Accedi con il telefono</string>
     <string name="lbl_bem_vindo">Benvenuto</string>
-    <string name="lbl_config">Impostazioni del launcher</string>
+    <string name="lbl_config">Impostazioni di Sofaly</string>
     <string name="lbl_canais_bloqueados">Canali bloccati</string>
     <string name="lbl_despertador">Sveglia</string>
     <string name="lbl_avisar5">Ricordamelo tra 5 minuti</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">Apri %1$s</string>
     <string name="cf_instalar_de">Installa APK da %1$s</string>
     <string name="cf_desinstalar">Disinstalla %1$s</string>
-    <string name="cf_atualizar">Aggiorna ora il launcher</string>
+    <string name="cf_atualizar">Aggiorna ora Sofaly</string>
     <string name="cf_aviso">Avviso sullo schermo: %1$s</string>
     <string name="cf_criar_despertador">Crea la sveglia %1$s</string>
     <string name="cf_despertador">Sveglia %1$s: %2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">Tutti sono usciti di casa e la TV era accesa senza che nessuno la usasse.</string>
     <string name="mn_madrugada">TV accesa in piena notte</string>
     <string name="mn_madrugada_det">Alle %1$02d:%2$02d la TV era accesa. Puoi spegnerla dal pannello.</string>
-    <string name="ii_atualizado">Launcher aggiornato</string>
+    <string name="ii_atualizado">Sofaly aggiornato</string>
     <string name="ii_versao">Versione %1$s installata sulla TV.</string>
-    <string name="ii_erro">Errore del launcher</string>
+    <string name="ii_erro">Errore di Sofaly</string>
     <string name="bu_buscar">Cerca</string>
     <string name="bu_dica">Canale, programma, film, serie o app</string>
     <string name="bu_canais">Canali</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">Prima, un PIN</string>
     <string name="cc_pin_det">Imposta il PIN in Impostazioni › Casa e accesso remoto › Accesso remoto › Pannello nel browser.\nÈ ciò che digiti quando Claude chiede di accedere alla TV.</string>
     <string name="cc_sem_tunel">Questa versione è arrivata senza il tunnel</string>
-    <string name="cc_sem_tunel_det">Il launcher è stato compilato senza Tailscale. Installa la versione completa.</string>
+    <string name="cc_sem_tunel_det">Sofaly è stato compilato senza Tailscale. Installa la versione completa.</string>
     <string name="cc_desligado">Disattivo</string>
     <string name="cc_desligado_det">Attivalo in Impostazioni › Casa e accesso remoto › Accesso remoto › Claude via internet.</string>
     <string name="cc_login">1. Accedi a Tailscale</string>

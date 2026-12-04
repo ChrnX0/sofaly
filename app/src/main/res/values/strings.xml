@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Version %1$s · %2$s</string>
     <string name="cfg_procurando">checking GitHub…</string>
     <string name="cfg_instalar">Install version %1$d now</string>
-    <string name="cfg_instalar_det">The launcher closes and comes back by itself in a few seconds</string>
+    <string name="cfg_instalar_det">Sofaly closes and comes back by itself in a few seconds</string>
     <string name="cfg_instalando">downloading and checking…</string>
     <string name="cfg_sec_rede">Network</string>
     <string name="cfg_dns">Private DNS</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Pair without a PC</string>
     <string name="cfg_parear_det">Opens the Android pairing screen with a launcher keypad on top</string>
     <string name="cfg_acess_off">the launcher accessibility service is off</string>
-    <string name="cfg_versao">Launcher version</string>
+    <string name="cfg_versao">Sofaly version</string>
     <string name="cfg_desconhecida">unknown</string>
     <string name="cfg_depuracao">Wireless debugging</string>
     <string name="cfg_depuracao_on">kept on by the launcher</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">No permission to read other apps\' crashes</string>
     <string name="diag_sem_perm_det">The launcher grants itself READ_LOGS and DUMP through its own shell; wait a few minutes or restart the TV</string>
     <string name="diag_nada">nothing recorded</string>
-    <string name="diag_erros">Launcher errors (recorded by it)</string>
+    <string name="diag_erros">Sofaly errors (recorded by it)</string>
     <string name="diag_sem_erros">No errors recorded</string>
-    <string name="diag_sem_erros_det">The launcher keeps its last %1$d crashes here</string>
-    <string name="diag_erro">Launcher error</string>
+    <string name="diag_sem_erros_det">Sofaly keeps its last %1$d crashes here</string>
+    <string name="diag_erro">Sofaly error</string>
     <string name="diag_apagar">Delete recorded errors</string>
     <string name="diag_apagar_det">Clears the list above (touches nothing else)</string>
     <string name="diag_app_ok">No crash, freeze or abnormal exit in the last 7 days.\n\nIf the app opens but loads nothing, the problem is usually the network: see the Network section on the previous screen.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Update paused</string>
     <string name="vig_pausada">version %1$d crashed twice right after installing · automatic update waits for the next one</string>
     <string name="vig_pausada_tela">version %1$d crashed twice right after installing · \"%2$s\" stays off until the next one</string>
-    <string name="vig_tela_bloqueada">This screen is off until the next update (it crashed the launcher)</string>
+    <string name="vig_tela_bloqueada">This screen is off until the next update (it crashed Sofaly)</string>
     <string name="cfg_vig_liberar">Safe mode</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Voice search did not open on this TV</string>
@@ -652,7 +652,7 @@
     <string name="pr_dispensar">Dismiss</string>
     <string name="pr_ontem">yesterday</string>
     <string name="pr_agora">now</string>
-    <string name="pr_configuracoes">Launcher settings</string>
+    <string name="pr_configuracoes">Sofaly settings</string>
     <string name="pr_tocar_pausar">Play or pause</string>
     <string name="pr_proxima">Next</string>
     <string name="pr_tocando">playing</string>
@@ -795,7 +795,6 @@
     <string name="pv_sem_lugar_titulo">Which city is the TV in?</string>
     <string name="pv_sem_lugar">To show the forecast, the TV needs to know its city. It\'s used only for the weather.</string>
     <string name="pv_escolher_cidade">Choose city</string>
-    <string name="pv_cidade_dica">City name</string>
     <string name="pv_cidade_nao_achei">Couldn\'t find that city. Try a larger city nearby.</string>
     <string name="bu_voz_grupo">Speak</string>
     <string name="bu_falar">Say what you are looking for</string>

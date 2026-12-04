@@ -4,7 +4,7 @@
      when a menu path or a key changes, change it here too. -->
 <resources>
     <string name="aj_aba">Ajutor</string>
-    <string name="aj_aba_det">Manual: ce face launcherul și cum se folosește și se configurează fiecare parte</string>
+    <string name="aj_aba_det">Manual: ce face Sofaly și cum se folosește și se configurează fiecare parte</string>
     <string name="aj_dica_assunto">alt subiect</string>
     <string name="aj_dica_rolar">derulează</string>
     <string name="aj_posicao">%1$d din %2$d</string>

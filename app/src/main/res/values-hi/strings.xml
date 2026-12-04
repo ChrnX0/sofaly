@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">वर्शन %1$s · %2$s</string>
     <string name="cfg_procurando">GitHub देखा जा रहा है…</string>
     <string name="cfg_instalar">वर्शन %1$d अभी इंस्टॉल करें</string>
-    <string name="cfg_instalar_det">लॉन्चर बंद होकर कुछ सेकंड में अपने-आप वापस आता है</string>
+    <string name="cfg_instalar_det">Sofaly बंद होकर कुछ सेकंड में अपने-आप वापस आता है</string>
     <string name="cfg_instalando">डाउनलोड और जाँच हो रही है…</string>
     <string name="cfg_sec_rede">नेटवर्क</string>
     <string name="cfg_dns">निजी DNS</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">बिना PC के पेयर करें</string>
     <string name="cfg_parear_det">Android की पेयरिंग स्क्रीन खोलता है, ऊपर लॉन्चर का कीपैड रहता है</string>
     <string name="cfg_acess_off">लॉन्चर की सुलभता सेवा बंद है</string>
-    <string name="cfg_versao">लॉन्चर वर्शन</string>
+    <string name="cfg_versao">Sofaly वर्शन</string>
     <string name="cfg_desconhecida">अज्ञात</string>
     <string name="cfg_depuracao">वायरलेस डीबगिंग</string>
     <string name="cfg_depuracao_on">लॉन्चर इसे चालू रखता है</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">दूसरे ऐप के क्रैश पढ़ने की अनुमति नहीं</string>
     <string name="diag_sem_perm_det">लॉन्चर अपने शेल से खुद को READ_LOGS और DUMP देता है; कुछ मिनट रुकें या TV फिर से शुरू करें</string>
     <string name="diag_nada">कुछ दर्ज नहीं</string>
-    <string name="diag_erros">लॉन्चर त्रुटियाँ (इसके द्वारा दर्ज)</string>
+    <string name="diag_erros">Sofaly त्रुटियाँ (इसके द्वारा दर्ज)</string>
     <string name="diag_sem_erros">कोई त्रुटि दर्ज नहीं</string>
-    <string name="diag_sem_erros_det">लॉन्चर अपने पिछले %1$d क्रैश यहाँ रखता है</string>
-    <string name="diag_erro">लॉन्चर त्रुटि</string>
+    <string name="diag_sem_erros_det">Sofaly अपने पिछले %1$d क्रैश यहाँ रखता है</string>
+    <string name="diag_erro">Sofaly त्रुटि</string>
     <string name="diag_apagar">दर्ज त्रुटियाँ हटाएँ</string>
     <string name="diag_apagar_det">ऊपर की सूची साफ़ करता है (और कुछ नहीं छूता)</string>
     <string name="diag_app_ok">पिछले 7 दिनों में कोई क्रैश, अटकना या असामान्य बंद होना नहीं।\n\nअगर ऐप खुलता है पर कुछ लोड नहीं होता, तो आम तौर पर समस्या नेटवर्क की होती है: पिछली स्क्रीन का नेटवर्क भाग देखें।</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">अपडेट रुका</string>
     <string name="vig_pausada">वर्शन %1$d इंस्टॉल के तुरंत बाद दो बार क्रैश हुआ · अपने-आप अपडेट अगले वर्शन की प्रतीक्षा करेगा</string>
     <string name="vig_pausada_tela">वर्शन %1$d इंस्टॉल के तुरंत बाद दो बार क्रैश हुआ · “%2$s” अगले वर्शन तक बंद रहेगा</string>
-    <string name="vig_tela_bloqueada">यह स्क्रीन अगले अपडेट तक बंद है (इसने लॉन्चर क्रैश किया)</string>
+    <string name="vig_tela_bloqueada">यह स्क्रीन अगले अपडेट तक बंद है (इसने Sofaly क्रैश किया)</string>
     <string name="cfg_vig_liberar">सुरक्षित मोड</string>
     <string name="home_voz_indisponivel">इस TV पर वॉइस सर्च नहीं खुला</string>
     <string name="home_alarme_hoje">आज</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">हटाएँ</string>
     <string name="pr_ontem">कल</string>
     <string name="pr_agora">अभी</string>
-    <string name="pr_configuracoes">लॉन्चर सेटिंग्स</string>
+    <string name="pr_configuracoes">Sofaly सेटिंग्स</string>
     <string name="pr_tocar_pausar">चलाएँ या रोकें</string>
     <string name="pr_proxima">अगला</string>
     <string name="pr_tocando">चल रहा</string>
@@ -756,7 +756,6 @@
     <string name="pv_sem_lugar_titulo">टीवी किस शहर में है?</string>
     <string name="pv_sem_lugar">मौसम का पूर्वानुमान दिखाने के लिए टीवी को अपना शहर जानना होगा। इसका उपयोग केवल मौसम के लिए होता है।</string>
     <string name="pv_escolher_cidade">शहर चुनें</string>
-    <string name="pv_cidade_dica">शहर का नाम</string>
     <string name="pv_cidade_nao_achei">यह शहर नहीं मिला। पास का कोई बड़ा शहर आज़माएँ।</string>
     <string name="bu_voz_grupo">बोलें</string>
     <string name="bu_falar">बोलें आप क्या ढूंढ रहे हैं</string>

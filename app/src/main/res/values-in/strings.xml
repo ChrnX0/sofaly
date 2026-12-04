@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">Versi %1$s · %2$s</string>
     <string name="cfg_procurando">memeriksa GitHub…</string>
     <string name="cfg_instalar">Pasang versi %1$d sekarang</string>
-    <string name="cfg_instalar_det">Launcher tertutup dan kembali sendiri dalam beberapa detik</string>
+    <string name="cfg_instalar_det">Sofaly tertutup dan kembali sendiri dalam beberapa detik</string>
     <string name="cfg_instalando">mengunduh dan memeriksa…</string>
     <string name="cfg_sec_rede">Jaringan</string>
     <string name="cfg_dns">DNS pribadi</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">Pasangkan tanpa PC</string>
     <string name="cfg_parear_det">Membuka layar pemasangan Android dengan keypad launcher di atasnya</string>
     <string name="cfg_acess_off">layanan aksesibilitas launcher nonaktif</string>
-    <string name="cfg_versao">Versi launcher</string>
+    <string name="cfg_versao">Versi Sofaly</string>
     <string name="cfg_desconhecida">tidak diketahui</string>
     <string name="cfg_depuracao">Debugging nirkabel</string>
     <string name="cfg_depuracao_on">dijaga tetap aktif oleh launcher</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">Tidak ada izin untuk membaca crash aplikasi lain</string>
     <string name="diag_sem_perm_det">Launcher memberi dirinya READ_LOGS dan DUMP lewat shell sendiri; tunggu beberapa menit atau mulai ulang TV</string>
     <string name="diag_nada">tidak ada catatan</string>
-    <string name="diag_erros">Galat launcher (dicatat olehnya)</string>
+    <string name="diag_erros">Galat Sofaly (dicatat oleh Sofaly sendiri)</string>
     <string name="diag_sem_erros">Tidak ada galat tercatat</string>
-    <string name="diag_sem_erros_det">Launcher menyimpan %1$d crash terakhirnya di sini</string>
-    <string name="diag_erro">Galat launcher</string>
+    <string name="diag_sem_erros_det">Sofaly menyimpan %1$d crash terakhirnya di sini</string>
+    <string name="diag_erro">Galat Sofaly</string>
     <string name="diag_apagar">Hapus galat tercatat</string>
     <string name="diag_apagar_det">Mengosongkan daftar di atas (tidak menyentuh yang lain)</string>
     <string name="diag_app_ok">Tidak ada crash, macet, atau keluar tidak normal dalam 7 hari terakhir.\n\nJika aplikasi terbuka tetapi tidak memuat apa pun, masalahnya biasanya jaringan: lihat bagian Jaringan di layar sebelumnya.</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">Pembaruan dijeda</string>
     <string name="vig_pausada">versi %1$d crash dua kali tepat setelah dipasang · pembaruan otomatis menunggu versi berikutnya</string>
     <string name="vig_pausada_tela">versi %1$d crash dua kali tepat setelah dipasang · “%2$s” tetap nonaktif sampai versi berikutnya</string>
-    <string name="vig_tela_bloqueada">Layar ini nonaktif sampai pembaruan berikutnya (membuat launcher crash)</string>
+    <string name="vig_tela_bloqueada">Layar ini nonaktif sampai pembaruan berikutnya (membuat Sofaly crash)</string>
     <string name="cfg_vig_liberar">Mode aman</string>
     <string name="home_voz_indisponivel">Pencarian suara tidak terbuka di TV ini</string>
     <string name="home_alarme_hoje">hari ini</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">Tutup</string>
     <string name="pr_ontem">kemarin</string>
     <string name="pr_agora">sekarang</string>
-    <string name="pr_configuracoes">Setelan launcher</string>
+    <string name="pr_configuracoes">Setelan Sofaly</string>
     <string name="pr_tocar_pausar">Putar atau jeda</string>
     <string name="pr_proxima">Berikutnya</string>
     <string name="pr_tocando">diputar</string>
@@ -753,7 +753,6 @@
     <string name="pv_sem_lugar_titulo">TV ada di kota mana?</string>
     <string name="pv_sem_lugar">Untuk menampilkan prakiraan, TV perlu tahu kotanya. Ini hanya dipakai untuk cuaca.</string>
     <string name="pv_escolher_cidade">Pilih kota</string>
-    <string name="pv_cidade_dica">Nama kota</string>
     <string name="pv_cidade_nao_achei">Kota itu tidak ditemukan. Coba kota yang lebih besar di dekatnya.</string>
     <string name="bu_voz_grupo">Bicara</string>
     <string name="bu_falar">Ucapkan yang kamu cari</string>

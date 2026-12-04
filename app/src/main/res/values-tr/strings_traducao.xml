@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">İnternet üzerinden Claude</string>
     <string name="lbl_entrar_celular">Telefonla oturum aç</string>
     <string name="lbl_bem_vindo">Hoş geldiniz</string>
-    <string name="lbl_config">Launcher ayarları</string>
+    <string name="lbl_config">Sofaly ayarları</string>
     <string name="lbl_canais_bloqueados">Engellenen kanallar</string>
     <string name="lbl_despertador">Çalar saat</string>
     <string name="lbl_avisar5">5 dakika sonra hatırlat</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">%1$s aç</string>
     <string name="cf_instalar_de">%1$s kaynağından APK yükle</string>
     <string name="cf_desinstalar">%1$s kaldır</string>
-    <string name="cf_atualizar">Launcher’ı şimdi güncelle</string>
+    <string name="cf_atualizar">Sofaly’yi şimdi güncelle</string>
     <string name="cf_aviso">Ekranda uyarı: %1$s</string>
     <string name="cf_criar_despertador">%1$s alarmını oluştur</string>
     <string name="cf_despertador">Alarm %1$s: %2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">Herkes evden çıktı ve TV kimse kullanmadan açıktı.</string>
     <string name="mn_madrugada">Gece yarısı TV açık</string>
     <string name="mn_madrugada_det">%1$02d:%2$02d’de TV açıktı. Panelden kapatabilirsiniz.</string>
-    <string name="ii_atualizado">Launcher güncellendi</string>
+    <string name="ii_atualizado">Sofaly güncellendi</string>
     <string name="ii_versao">TV’ye %1$s sürümü yüklendi.</string>
-    <string name="ii_erro">Launcher hatası</string>
+    <string name="ii_erro">Sofaly hatası</string>
     <string name="bu_buscar">Ara</string>
     <string name="bu_dica">Kanal, program, film, dizi veya uygulama</string>
     <string name="bu_canais">Kanallar</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">Önce bir PIN</string>
     <string name="cc_pin_det">PIN’i şurada belirleyin: Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › Tarayıcı paneli.\nClaude TV’de oturum açmak istediğinde yazdığınız odur.</string>
     <string name="cc_sem_tunel">Bu sürüm tünelsiz geldi</string>
-    <string name="cc_sem_tunel_det">Launcher Tailscale olmadan derlendi. Tam sürümü yükleyin.</string>
+    <string name="cc_sem_tunel_det">Sofaly Tailscale olmadan derlendi. Tam sürümü yükleyin.</string>
     <string name="cc_desligado">Kapalı</string>
     <string name="cc_desligado_det">Şuradan açın: Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › İnternet üzerinden Claude.</string>
     <string name="cc_login">1. Tailscale’de oturum açın</string>

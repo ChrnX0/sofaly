@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">인터넷으로 Claude 사용</string>
     <string name="lbl_entrar_celular">휴대폰으로 로그인</string>
     <string name="lbl_bem_vindo">환영합니다</string>
-    <string name="lbl_config">런처 설정</string>
+    <string name="lbl_config">Sofaly 설정</string>
     <string name="lbl_canais_bloqueados">차단된 채널</string>
     <string name="lbl_despertador">알람</string>
     <string name="lbl_avisar5">5분 후 알려 줘</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">%1$s 열기</string>
     <string name="cf_instalar_de">%1$s에서 APK 설치</string>
     <string name="cf_desinstalar">%1$s 제거</string>
-    <string name="cf_atualizar">지금 런처 업데이트</string>
+    <string name="cf_atualizar">지금 Sofaly 업데이트</string>
     <string name="cf_aviso">화면 알림: %1$s</string>
     <string name="cf_criar_despertador">알람 %1$s 만들기</string>
     <string name="cf_despertador">알람 %1$s: %2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">모두 외출했는데 아무도 사용하지 않는 TV가 켜져 있었습니다.</string>
     <string name="mn_madrugada">한밤중에 TV가 켜져 있음</string>
     <string name="mn_madrugada_det">%1$02d:%2$02d에 TV가 켜져 있었습니다. 패널에서 끌 수 있습니다.</string>
-    <string name="ii_atualizado">런처 업데이트됨</string>
+    <string name="ii_atualizado">Sofaly 업데이트됨</string>
     <string name="ii_versao">버전 %1$s이(가) TV에 설치되었습니다.</string>
-    <string name="ii_erro">런처 오류</string>
+    <string name="ii_erro">Sofaly 오류</string>
     <string name="bu_buscar">검색</string>
     <string name="bu_dica">채널, 프로그램, 영화, 시리즈 또는 앱</string>
     <string name="bu_canais">채널</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">먼저 PIN</string>
     <string name="cc_pin_det">설정 › 홈 및 원격 액세스 › 원격 액세스 › 브라우저 패널에서 PIN을 설정하세요.\nClaude가 TV 로그인을 요청할 때 입력하는 PIN입니다.</string>
     <string name="cc_sem_tunel">이 버전에는 터널이 없습니다</string>
-    <string name="cc_sem_tunel_det">이 런처는 Tailscale 없이 빌드되었습니다. 전체 버전을 설치하세요.</string>
+    <string name="cc_sem_tunel_det">이 Sofaly는 Tailscale 없이 빌드되었습니다. 전체 버전을 설치하세요.</string>
     <string name="cc_desligado">꺼짐</string>
     <string name="cc_desligado_det">설정 › 홈 및 원격 액세스 › 원격 액세스 › 인터넷으로 Claude 사용에서 켜세요.</string>
     <string name="cc_login">1. Tailscale 로그인</string>

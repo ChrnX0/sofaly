@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">Wersja %1$s · %2$s</string>
     <string name="cfg_procurando">sprawdzanie GitHub…</string>
     <string name="cfg_instalar">Zainstaluj teraz wersję %1$d</string>
-    <string name="cfg_instalar_det">Launcher zamknie się i sam wróci za kilka sekund</string>
+    <string name="cfg_instalar_det">Sofaly zamknie się i wróci za kilka sekund</string>
     <string name="cfg_instalando">pobieranie i sprawdzanie…</string>
     <string name="cfg_sec_rede">Sieć</string>
     <string name="cfg_dns">Prywatny DNS</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">Paruj bez komputera</string>
     <string name="cfg_parear_det">Otwiera ekran parowania Androida z klawiaturą launchera na wierzchu</string>
     <string name="cfg_acess_off">usługa ułatwień dostępu launchera jest wyłączona</string>
-    <string name="cfg_versao">Wersja launchera</string>
+    <string name="cfg_versao">Wersja Sofaly</string>
     <string name="cfg_desconhecida">nieznana</string>
     <string name="cfg_depuracao">Debugowanie bezprzewodowe</string>
     <string name="cfg_depuracao_on">utrzymywane przez launcher</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">Brak uprawnień do odczytu awarii innych aplikacji</string>
     <string name="diag_sem_perm_det">Launcher sam przyznaje sobie READ_LOGS i DUMP przez własną powłokę; poczekaj kilka minut lub uruchom telewizor ponownie</string>
     <string name="diag_nada">nic nie zapisano</string>
-    <string name="diag_erros">Błędy launchera (zapisane przez niego)</string>
+    <string name="diag_erros">Błędy Sofaly (zapisane przez Sofaly)</string>
     <string name="diag_sem_erros">Brak zapisanych błędów</string>
-    <string name="diag_sem_erros_det">Launcher przechowuje tu swoje ostatnie %1$d awarii</string>
-    <string name="diag_erro">Błąd launchera</string>
+    <string name="diag_sem_erros_det">Sofaly przechowuje tu swoje ostatnie %1$d awarii</string>
+    <string name="diag_erro">Błąd Sofaly</string>
     <string name="diag_apagar">Usuń zapisane błędy</string>
     <string name="diag_apagar_det">Czyści listę powyżej (nic więcej nie rusza)</string>
     <string name="diag_app_ok">Brak awarii, zawieszeń i nietypowych zamknięć w ostatnich 7 dniach.\n\nJeśli aplikacja się otwiera, ale nic nie ładuje, problemem jest zwykle sieć: zobacz sekcję Sieć na poprzednim ekranie.</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">Aktualizacja wstrzymana</string>
     <string name="vig_pausada">wersja %1$d dwa razy uległa awarii tuż po instalacji · automatyczna aktualizacja czeka na następną</string>
     <string name="vig_pausada_tela">wersja %1$d dwa razy uległa awarii tuż po instalacji · „%2$s” pozostaje wyłączone do następnej</string>
-    <string name="vig_tela_bloqueada">Ten ekran jest wyłączony do następnej aktualizacji (spowodował awarię launchera)</string>
+    <string name="vig_tela_bloqueada">Ten ekran jest wyłączony do następnej aktualizacji (spowodował awarię Sofaly)</string>
     <string name="cfg_vig_liberar">Tryb bezpieczny</string>
     <string name="home_voz_indisponivel">Wyszukiwanie głosowe nie otworzyło się na tym telewizorze</string>
     <string name="home_alarme_hoje">dziś</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">Odrzuć</string>
     <string name="pr_ontem">wczoraj</string>
     <string name="pr_agora">teraz</string>
-    <string name="pr_configuracoes">Ustawienia launchera</string>
+    <string name="pr_configuracoes">Ustawienia Sofaly</string>
     <string name="pr_tocar_pausar">Odtwórz lub wstrzymaj</string>
     <string name="pr_proxima">Następny</string>
     <string name="pr_tocando">odtwarzanie</string>
@@ -762,7 +762,6 @@
     <string name="pv_sem_lugar_titulo">W jakim mieście jest telewizor?</string>
     <string name="pv_sem_lugar">Aby pokazać prognozę, telewizor musi znać swoje miasto. Służy ono tylko do pogody.</string>
     <string name="pv_escolher_cidade">Wybierz miasto</string>
-    <string name="pv_cidade_dica">Nazwa miasta</string>
     <string name="pv_cidade_nao_achei">Nie znaleziono tego miasta. Spróbuj większego miasta w pobliżu.</string>
     <string name="bu_voz_grupo">Mów</string>
     <string name="bu_falar">Powiedz, czego szukasz</string>

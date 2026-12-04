@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">パネルから。権限の削除は確認しません。</string>
     <string name="cl_acao_abrir_fora">TV を家の外に開放</string>
     <string name="cl_acao_abrir_fora_det">インターネット経由のアクセス（MCP）または Tailscale ネットワークをオンにします。</string>
-    <string name="cl_acao_atualizacao">ランチャーの自動アップデート</string>
+    <string name="cl_acao_atualizacao">Sofaly の自動アップデート</string>
     <string name="cl_acao_atualizacao_det">画面が消えているときに新しいバージョンを自動でインストールします。ブロック = 通知のみ。</string>
     <string name="cl_tema">テーマ</string>
     <string name="cl_clima">天気</string>

@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">الإصدار %1$s · %2$s</string>
     <string name="cfg_procurando">جارٍ فحص GitHub…</string>
     <string name="cfg_instalar">تثبيت الإصدار %1$d الآن</string>
-    <string name="cfg_instalar_det">يُغلق المشغّل ويعود وحده خلال ثوانٍ</string>
+    <string name="cfg_instalar_det">يُغلق Sofaly ويعود وحده خلال ثوانٍ</string>
     <string name="cfg_instalando">جارٍ التنزيل والتحقق…</string>
     <string name="cfg_sec_rede">الشبكة</string>
     <string name="cfg_dns">DNS خاص</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">الإقران بدون كمبيوتر</string>
     <string name="cfg_parear_det">يفتح شاشة إقران Android مع لوحة أرقام المشغّل فوقها</string>
     <string name="cfg_acess_off">خدمة إمكانية الوصول للمشغّل متوقفة</string>
-    <string name="cfg_versao">إصدار المشغّل</string>
+    <string name="cfg_versao">إصدار Sofaly</string>
     <string name="cfg_desconhecida">غير معروف</string>
     <string name="cfg_depuracao">تصحيح الأخطاء اللاسلكي</string>
     <string name="cfg_depuracao_on">يبقيه المشغّل مفعّلًا</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">لا يوجد إذن لقراءة أعطال التطبيقات الأخرى</string>
     <string name="diag_sem_perm_det">المشغّل يمنح نفسه READ_LOGS وDUMP عبر صدفته الخاصة؛ انتظر بضع دقائق أو أعد تشغيل التلفزيون</string>
     <string name="diag_nada">لا شيء مسجّل</string>
-    <string name="diag_erros">أخطاء المشغّل (سجّلها بنفسه)</string>
+    <string name="diag_erros">أخطاء Sofaly (سجّلها بنفسه)</string>
     <string name="diag_sem_erros">لا أخطاء مسجّلة</string>
-    <string name="diag_sem_erros_det">يحتفظ المشغّل هنا بآخر %1$d أعطال له</string>
-    <string name="diag_erro">خطأ في المشغّل</string>
+    <string name="diag_sem_erros_det">يحتفظ Sofaly هنا بآخر %1$d أعطال له</string>
+    <string name="diag_erro">خطأ في Sofaly</string>
     <string name="diag_apagar">حذف الأخطاء المسجّلة</string>
     <string name="diag_apagar_det">يمسح القائمة أعلاه (لا يمس أي شيء آخر)</string>
     <string name="diag_app_ok">لا أعطال ولا تجمّد ولا خروج غير طبيعي في آخر 7 أيام.\n\nإذا فُتح التطبيق ولم يحمّل شيئًا، فالمشكلة عادةً في الشبكة: انظر قسم الشبكة في الشاشة السابقة.</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">التحديث متوقف مؤقتًا</string>
     <string name="vig_pausada">الإصدار %1$d تعطّل مرتين بعد التثبيت مباشرة · التحديث التلقائي ينتظر الإصدار التالي</string>
     <string name="vig_pausada_tela">الإصدار %1$d تعطّل مرتين بعد التثبيت مباشرة · “%2$s” تبقى متوقفة حتى الإصدار التالي</string>
-    <string name="vig_tela_bloqueada">هذه الشاشة متوقفة حتى التحديث التالي (تسببت في تعطّل المشغّل)</string>
+    <string name="vig_tela_bloqueada">هذه الشاشة متوقفة حتى التحديث التالي (تسببت في تعطّل Sofaly)</string>
     <string name="cfg_vig_liberar">الوضع الآمن</string>
     <string name="home_voz_indisponivel">البحث الصوتي لم يُفتح على هذا التلفزيون</string>
     <string name="home_alarme_hoje">اليوم</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">تجاهل</string>
     <string name="pr_ontem">أمس</string>
     <string name="pr_agora">الآن</string>
-    <string name="pr_configuracoes">إعدادات المشغّل</string>
+    <string name="pr_configuracoes">إعدادات Sofaly</string>
     <string name="pr_tocar_pausar">تشغيل أو إيقاف مؤقت</string>
     <string name="pr_proxima">التالي</string>
     <string name="pr_tocando">قيد التشغيل</string>
@@ -768,7 +768,6 @@
     <string name="pv_sem_lugar_titulo">في أي مدينة يوجد التلفزيون؟</string>
     <string name="pv_sem_lugar">لعرض التوقعات، يحتاج التلفزيون إلى معرفة مدينته. تُستخدم للطقس فقط.</string>
     <string name="pv_escolher_cidade">اختيار المدينة</string>
-    <string name="pv_cidade_dica">اسم المدينة</string>
     <string name="pv_cidade_nao_achei">لم يتم العثور على هذه المدينة. جرّب مدينة أكبر قريبة.</string>
     <string name="bu_voz_grupo">تحدّث</string>
     <string name="bu_falar">قل ما تبحث عنه</string>

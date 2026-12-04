@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">Der NFS-Server hat den Fernseher abgelehnt. Erlaube auf dem NAS Verbindungen von nicht privilegierten Ports (Linux: die Option „insecure“ in /etc/exports).</string>
     <string name="rede_erro_nfs_ip">Der NFS-Server hat diesen Fernseher nicht erlaubt. Füge auf dem NAS die IP des Fernsehers (oder dein Heimnetz) zur NFS-Regel dieses Ordners hinzu.</string>
     <string name="rede_erro_chave_mudou">Der Schlüssel dieses Servers hat sich seit dem Hinzufügen geändert. Hast du den Server neu installiert, entferne ihn hier und füge ihn erneut hinzu; wenn nicht, gibt sich vielleicht jemand als er aus.</string>
-    <string name="rede_erro_usb_acesso">Der Fernseher hat dem Launcher keinen Zugriff auf den USB-Stick gegeben. Versuch es gleich noch einmal.</string>
+    <string name="rede_erro_usb_acesso">Der Fernseher hat Sofaly keinen Zugriff auf den USB-Stick gegeben. Versuch es gleich noch einmal.</string>
 </resources>

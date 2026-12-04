@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Από τον πίνακα. Η αφαίρεση άδειας δεν ρωτά ποτέ.</string>
     <string name="cl_acao_abrir_fora">Άνοιγμα της τηλεόρασης προς τα έξω</string>
     <string name="cl_acao_abrir_fora_det">Ενεργοποίηση πρόσβασης μέσω internet (MCP) ή του δικτύου Tailscale.</string>
-    <string name="cl_acao_atualizacao">Αυτόματες ενημερώσεις του launcher</string>
+    <string name="cl_acao_atualizacao">Αυτόματες ενημερώσεις της Sofaly</string>
     <string name="cl_acao_atualizacao_det">Εγκαθιστά μόνο του τη νέα έκδοση με την οθόνη κλειστή. Αποκλεισμένο = μόνο ειδοποιεί.</string>
     <string name="cl_tema">Θέμα</string>
     <string name="cl_clima">Καιρός</string>

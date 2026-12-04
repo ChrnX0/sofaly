@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Versjon %1$s · %2$s</string>
     <string name="cfg_procurando">sjekker GitHub…</string>
     <string name="cfg_instalar">Installer versjon %1$d nå</string>
-    <string name="cfg_instalar_det">Launcheren lukkes og kommer tilbake av seg selv om noen sekunder</string>
+    <string name="cfg_instalar_det">Sofaly lukkes og kommer tilbake av seg selv om noen sekunder</string>
     <string name="cfg_instalando">laster ned og sjekker…</string>
     <string name="cfg_sec_rede">Nettverk</string>
     <string name="cfg_dns">Privat DNS</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Par uten PC</string>
     <string name="cfg_parear_det">Åpner Androids paringsskjerm med et tastatur fra launcheren øverst</string>
     <string name="cfg_acess_off">launcherens tilgjengelighetstjeneste er av</string>
-    <string name="cfg_versao">Launcherversjon</string>
+    <string name="cfg_versao">Sofaly-versjon</string>
     <string name="cfg_desconhecida">ukjent</string>
     <string name="cfg_depuracao">Trådløs feilsøking</string>
     <string name="cfg_depuracao_on">holdes på av launcheren</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">Ingen tillatelse til å lese andre appers krasj</string>
     <string name="diag_sem_perm_det">Launcheren gir seg selv READ_LOGS og DUMP via sitt eget skall; vent noen minutter eller start TV-en på nytt</string>
     <string name="diag_nada">ingenting registrert</string>
-    <string name="diag_erros">Launcherfeil (registrert av den)</string>
+    <string name="diag_erros">Sofaly-feil (registrert av Sofaly selv)</string>
     <string name="diag_sem_erros">Ingen feil registrert</string>
-    <string name="diag_sem_erros_det">Launcheren holder sine siste %1$d krasj her</string>
-    <string name="diag_erro">Launcherfeil</string>
+    <string name="diag_sem_erros_det">Sofaly holder sine siste %1$d krasj her</string>
+    <string name="diag_erro">Sofaly-feil</string>
     <string name="diag_apagar">Slett registrerte feil</string>
     <string name="diag_apagar_det">Tømmer listen ovenfor (rører ingenting annet)</string>
     <string name="diag_app_ok">Ingen krasj, frysing eller unormal avslutning de siste 7 dagene.\n\nHvis appen åpnes men ikke laster noe, er problemet som regel nettverket: se Nettverk-delen på forrige skjerm.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Oppdatering satt på pause</string>
     <string name="vig_pausada">versjon %1$d krasjet to ganger rett etter installering · automatisk oppdatering venter på den neste</string>
     <string name="vig_pausada_tela">versjon %1$d krasjet to ganger rett etter installering · \"%2$s\" forblir av til den neste</string>
-    <string name="vig_tela_bloqueada">Denne skjermen er av til neste oppdatering (den krasjet launcheren)</string>
+    <string name="vig_tela_bloqueada">Denne skjermen er av til neste oppdatering (den krasjet Sofaly)</string>
     <string name="cfg_vig_liberar">Sikker modus</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Talesøk åpnet ikke på denne TV-en</string>
@@ -652,7 +652,7 @@
     <string name="pr_dispensar">Avvis</string>
     <string name="pr_ontem">i går</string>
     <string name="pr_agora">nå</string>
-    <string name="pr_configuracoes">Launcherens innstillinger</string>
+    <string name="pr_configuracoes">Sofalys innstillinger</string>
     <string name="pr_tocar_pausar">Spill av eller pause</string>
     <string name="pr_proxima">Neste</string>
     <string name="pr_tocando">spiller</string>
@@ -795,7 +795,6 @@
     <string name="pv_sem_lugar_titulo">Hvilken by står TV-en i?</string>
     <string name="pv_sem_lugar">For å vise værvarselet må TV-en vite hvilken by den er i. Det brukes bare til været.</string>
     <string name="pv_escolher_cidade">Velg by</string>
-    <string name="pv_cidade_dica">Bynavn</string>
     <string name="pv_cidade_nao_achei">Fant ikke byen. Prøv en større by i nærheten.</string>
     <string name="bu_voz_grupo">Snakk</string>
     <string name="bu_falar">Si hva du leter etter</string>

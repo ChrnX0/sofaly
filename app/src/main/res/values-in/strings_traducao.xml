@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude lewat internet</string>
     <string name="lbl_entrar_celular">Masuk dengan ponsel</string>
     <string name="lbl_bem_vindo">Selamat datang</string>
-    <string name="lbl_config">Setelan launcher</string>
+    <string name="lbl_config">Setelan Sofaly</string>
     <string name="lbl_canais_bloqueados">Saluran diblokir</string>
     <string name="lbl_despertador">Jam alarm</string>
     <string name="lbl_avisar5">Ingatkan saya dalam 5 menit</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">Buka %1$s</string>
     <string name="cf_instalar_de">Pasang APK dari %1$s</string>
     <string name="cf_desinstalar">Copot %1$s</string>
-    <string name="cf_atualizar">Perbarui launcher sekarang</string>
+    <string name="cf_atualizar">Perbarui Sofaly sekarang</string>
     <string name="cf_aviso">Pemberitahuan di layar: %1$s</string>
     <string name="cf_criar_despertador">Buat alarm %1$s</string>
     <string name="cf_despertador">Alarm %1$s: %2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">Semua orang pergi dari rumah dan TV menyala tanpa ada yang memakainya.</string>
     <string name="mn_madrugada">TV menyala di tengah malam</string>
     <string name="mn_madrugada_det">Pukul %1$02d:%2$02d TV menyala. Anda bisa mematikannya dari panel.</string>
-    <string name="ii_atualizado">Launcher diperbarui</string>
+    <string name="ii_atualizado">Sofaly diperbarui</string>
     <string name="ii_versao">Versi %1$s terpasang di TV.</string>
-    <string name="ii_erro">Galat launcher</string>
+    <string name="ii_erro">Galat Sofaly</string>
     <string name="bu_buscar">Cari</string>
     <string name="bu_dica">Saluran, acara, film, serial, atau aplikasi</string>
     <string name="bu_canais">Saluran</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">Pertama, PIN</string>
     <string name="cc_pin_det">Atur PIN di Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Panel browser.\nItulah yang Anda ketik saat Claude meminta masuk ke TV.</string>
     <string name="cc_sem_tunel">Versi ini tidak membawa terowongan</string>
-    <string name="cc_sem_tunel_det">Launcher dibuat tanpa Tailscale. Pasang versi lengkap.</string>
+    <string name="cc_sem_tunel_det">Sofaly dibuat tanpa Tailscale. Pasang versi lengkap.</string>
     <string name="cc_desligado">Nonaktif</string>
     <string name="cc_desligado_det">Aktifkan di Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Claude lewat internet.</string>
     <string name="cc_login">1. Masuk ke Tailscale</string>

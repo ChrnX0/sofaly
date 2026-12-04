@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">インターネット経由の Claude</string>
     <string name="lbl_entrar_celular">スマートフォンでログイン</string>
     <string name="lbl_bem_vindo">ようこそ</string>
-    <string name="lbl_config">ランチャーの設定</string>
+    <string name="lbl_config">Sofaly の設定</string>
     <string name="lbl_canais_bloqueados">ブロックしたチャンネル</string>
     <string name="lbl_despertador">目覚まし</string>
     <string name="lbl_avisar5">5 分後にお知らせ</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">%1$s を開く</string>
     <string name="cf_instalar_de">%1$s から APK をインストール</string>
     <string name="cf_desinstalar">%1$s をアンインストール</string>
-    <string name="cf_atualizar">今すぐランチャーをアップデート</string>
+    <string name="cf_atualizar">今すぐ Sofaly をアップデート</string>
     <string name="cf_aviso">画面上のお知らせ: %1$s</string>
     <string name="cf_criar_despertador">アラーム %1$s を作成</string>
     <string name="cf_despertador">アラーム %1$s: %2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">全員が外出し、誰も使っていないのに TV がついていました。</string>
     <string name="mn_madrugada">深夜に TV がついています</string>
     <string name="mn_madrugada_det">%1$02d:%2$02d に TV がついていました。パネルから消せます。</string>
-    <string name="ii_atualizado">ランチャーをアップデートしました</string>
+    <string name="ii_atualizado">Sofaly をアップデートしました</string>
     <string name="ii_versao">TV にバージョン %1$s をインストールしました。</string>
-    <string name="ii_erro">ランチャーのエラー</string>
+    <string name="ii_erro">Sofaly のエラー</string>
     <string name="bu_buscar">検索</string>
     <string name="bu_dica">チャンネル、番組、映画、シリーズ、アプリ</string>
     <string name="bu_canais">チャンネル</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">まず PIN</string>
     <string name="cc_pin_det">設定 › ホームとリモートアクセス › リモートアクセス › ブラウザのパネル で PIN を設定してください。\nClaude が TV へのログインを求めたときに入力するものです。</string>
     <string name="cc_sem_tunel">このバージョンにはトンネルがありません</string>
-    <string name="cc_sem_tunel_det">このランチャーは Tailscale なしでビルドされています。完全版をインストールしてください。</string>
+    <string name="cc_sem_tunel_det">この Sofaly は Tailscale なしでビルドされています。完全版をインストールしてください。</string>
     <string name="cc_desligado">オフ</string>
     <string name="cc_desligado_det">設定 › ホームとリモートアクセス › リモートアクセス › インターネット経由の Claude でオンにしてください。</string>
     <string name="cc_login">1. Tailscale にログイン</string>

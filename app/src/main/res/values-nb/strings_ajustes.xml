@@ -39,7 +39,7 @@
     <string name="cfg2_sec_visitas">Gjester</string>
     <string name="cfg2_sec_celular">Fra telefonen</string>
     <string name="cfg2_sec_ferramentas">Verktøy</string>
-    <string name="cfg2_sec_ocultos_sistema">Systemapper skjult av launcheren</string>
+    <string name="cfg2_sec_ocultos_sistema">Systemapper skjult av Sofaly</string>
     <string name="cfg2_apps_visita_det">Velg hvilke apper som forsvinner mens gjestemodus er på</string>
     <string name="cfg2_apps_visita_sub">disse forsvinner mens gjestemodus er på</string>
     <string name="cfg2_some_visita">skjult for gjester</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">på startskjermen</string>
     <string name="oc_aviso_titulo">App skjult</string>
     <string name="oc_aviso">For å vise den igjen: Innstillinger › Startskjerm › Skjulte apper</string>
-    <string name="extras_LER_FOCO">Les høyt det som har fokus, på alle launcherens skjermer</string>
+    <string name="extras_LER_FOCO">Les høyt det som har fokus, på alle skjermer i Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Slå av TV-en av seg selv?</string>
     <string name="sug_desligar">TV-en var på etter midnatt %1$d netter denne uken. Slå den av etter 2 timer uten at noen bruker fjernkontrollen? (Den varsler 60 sekunder før.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">For å endre det senere: Innstillinger › Skjerm og strøm</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Tekststørrelse</string>
-    <string name="tt_det">På alle launcherens skjermer. Filmer, serier og direkte-TV var allerede større og vokser med</string>
+    <string name="tt_det">På alle skjermer i Sofaly. Filmer, serier og direkte-TV var allerede større og vokser med</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Stor</string>
     <string name="tt_maior">Større</string>

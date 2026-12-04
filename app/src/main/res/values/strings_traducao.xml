@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude over the internet</string>
     <string name="lbl_entrar_celular">Sign in with your phone</string>
     <string name="lbl_bem_vindo">Welcome</string>
-    <string name="lbl_config">Launcher settings</string>
+    <string name="lbl_config">Sofaly settings</string>
     <string name="lbl_canais_bloqueados">Blocked channels</string>
     <string name="lbl_despertador">Alarm clock</string>
     <string name="lbl_avisar5">Remind me in 5 minutes</string>
@@ -81,7 +81,7 @@
     <string name="cf_abrir">Open %1$s</string>
     <string name="cf_instalar_de">Install APK from %1$s</string>
     <string name="cf_desinstalar">Uninstall %1$s</string>
-    <string name="cf_atualizar">Update the launcher now</string>
+    <string name="cf_atualizar">Update Sofaly now</string>
     <string name="cf_aviso">On-screen notice: %1$s</string>
     <string name="cf_criar_despertador">Create alarm %1$s</string>
     <string name="cf_despertador">Alarm %1$s: %2$s</string>
@@ -138,9 +138,9 @@
     <string name="pr_todos_sairam">Everyone left home and the TV was on with nobody using it.</string>
     <string name="mn_madrugada">TV on in the middle of the night</string>
     <string name="mn_madrugada_det">At %1$02d:%2$02d the TV was on. You can turn it off from the panel.</string>
-    <string name="ii_atualizado">Launcher updated</string>
+    <string name="ii_atualizado">Sofaly updated</string>
     <string name="ii_versao">Version %1$s installed on the TV.</string>
-    <string name="ii_erro">Launcher error</string>
+    <string name="ii_erro">Sofaly error</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d new error. See web panel › System.</item>
         <item quantity="other">%d new errors. See web panel › System.</item>
@@ -197,7 +197,7 @@
     <string name="cc_pin">First, a PIN</string>
     <string name="cc_pin_det">Set the PIN in Settings › Home and remote access › Remote access › Browser panel.\nIt\'s what you type when Claude asks to sign in to the TV.</string>
     <string name="cc_sem_tunel">This version came without the tunnel</string>
-    <string name="cc_sem_tunel_det">The launcher was built without Tailscale. Install the full version.</string>
+    <string name="cc_sem_tunel_det">Sofaly was built without Tailscale. Install the full version.</string>
     <string name="cc_desligado">Off</string>
     <string name="cc_desligado_det">Turn it on in Settings › Home and remote access › Remote access › Claude over the internet.</string>
     <string name="cc_login">1. Sign in to Tailscale</string>

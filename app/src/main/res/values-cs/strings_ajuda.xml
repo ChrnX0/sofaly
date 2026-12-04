@@ -4,7 +4,7 @@
      when a menu path or a key changes, change it here too. -->
 <resources>
     <string name="aj_aba">Nápověda</string>
-    <string name="aj_aba_det">Příručka: co launcher dělá a jak používat a nastavit každou část</string>
+    <string name="aj_aba_det">Příručka: co Sofaly dělá a jak používat a nastavit každou část</string>
     <string name="aj_dica_assunto">jiné téma</string>
     <string name="aj_dica_rolar">posunout</string>
     <string name="aj_posicao">%1$d z %2$d</string>

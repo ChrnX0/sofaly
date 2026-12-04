@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude prin internet</string>
     <string name="lbl_entrar_celular">Conectare de pe telefon</string>
     <string name="lbl_bem_vindo">Bun venit</string>
-    <string name="lbl_config">Setările launcherului</string>
+    <string name="lbl_config">Setările Sofaly</string>
     <string name="lbl_canais_bloqueados">Canale blocate</string>
     <string name="lbl_despertador">Ceas cu alarmă</string>
     <string name="lbl_avisar5">Amintește-mi în 5 minute</string>
@@ -84,7 +84,7 @@
     <string name="cf_abrir">Deschide %1$s</string>
     <string name="cf_instalar_de">Instalează APK de la %1$s</string>
     <string name="cf_desinstalar">Dezinstalează %1$s</string>
-    <string name="cf_atualizar">Actualizează launcherul acum</string>
+    <string name="cf_atualizar">Actualizează Sofaly acum</string>
     <string name="cf_aviso">Anunț pe ecran: %1$s</string>
     <string name="cf_criar_despertador">Creează alarma %1$s</string>
     <string name="cf_despertador">Alarma %1$s: %2$s</string>
@@ -142,9 +142,9 @@
     <string name="pr_todos_sairam">Toți au plecat de acasă, iar TV-ul era pornit fără să-l folosească nimeni.</string>
     <string name="mn_madrugada">TV pornit în miezul nopții</string>
     <string name="mn_madrugada_det">La %1$02d:%2$02d TV-ul era pornit. Îl puteți opri din panou.</string>
-    <string name="ii_atualizado">Launcher actualizat</string>
+    <string name="ii_atualizado">Sofaly a fost actualizată</string>
     <string name="ii_versao">Versiunea %1$s instalată pe TV.</string>
-    <string name="ii_erro">Eroare a launcherului</string>
+    <string name="ii_erro">Eroare a Sofaly</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d eroare nouă. Vedeți panoul web › Sistem.</item>
         <item quantity="few">%d erori noi. Vedeți panoul web › Sistem.</item>
@@ -203,7 +203,7 @@
     <string name="cc_pin">Mai întâi, un PIN</string>
     <string name="cc_pin_det">Setați PIN-ul în Setări › Casă și acces la distanță › Acces la distanță › Panou în browser.\nEste ce tastați când Claude cere să se conecteze la TV.</string>
     <string name="cc_sem_tunel">Această versiune a venit fără tunel</string>
-    <string name="cc_sem_tunel_det">Launcherul a fost construit fără Tailscale. Instalați versiunea completă.</string>
+    <string name="cc_sem_tunel_det">Sofaly a fost construită fără Tailscale. Instalați versiunea completă.</string>
     <string name="cc_desligado">Dezactivat</string>
     <string name="cc_desligado_det">Activați-l în Setări › Casă și acces la distanță › Acces la distanță › Claude prin internet.</string>
     <string name="cc_login">1. Conectați-vă la Tailscale</string>

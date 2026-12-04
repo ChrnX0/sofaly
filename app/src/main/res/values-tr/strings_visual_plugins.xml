@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Bu eklentinin imzası okunamadı.</string>
     <string name="wp_nenhum_fundo">Henüz arka plan eklentisi yok. Nereden alınacağı aşağıda.</string>
     <string name="wp_nenhum_icone">Henüz simge paketi yok. Nereden alınacağı aşağıda.</string>
-    <string name="wp_icones_det">Dondurulmuş kalır: başlatıcı kullandığı simgelerin bir kopyasını tutar.</string>
+    <string name="wp_icones_det">Dondurulmuş kalır: Sofaly kullandığı simgelerin bir kopyasını tutar.</string>
     <string name="wp_usar_icones">Kullan</string>
     <string name="wp_instalado">Yüklü</string>
     <string name="wp_instalar">Yükle</string>

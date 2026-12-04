@@ -2,7 +2,7 @@
 <!-- Tradução (tr) de values/strings_ajuda.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="aj_aba">Yardım</string>
-    <string name="aj_aba_det">Kılavuz: launcher ne yapar ve her bölüm nasıl kullanılır ve ayarlanır</string>
+    <string name="aj_aba_det">Kılavuz: Sofaly ne yapar ve her bölüm nasıl kullanılır ve ayarlanır</string>
     <string name="aj_dica_assunto">başka konu</string>
     <string name="aj_dica_rolar">kaydır</string>
     <string name="aj_posicao">%1$d / %2$d</string>

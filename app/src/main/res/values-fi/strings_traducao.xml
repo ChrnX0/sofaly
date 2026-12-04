@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude internetin kautta</string>
     <string name="lbl_entrar_celular">Kirjaudu puhelimella</string>
     <string name="lbl_bem_vindo">Tervetuloa</string>
-    <string name="lbl_config">Launcherin asetukset</string>
+    <string name="lbl_config">Sofalyn asetukset</string>
     <string name="lbl_canais_bloqueados">Estetyt kanavat</string>
     <string name="lbl_despertador">Herätyskello</string>
     <string name="lbl_avisar5">Muistuta 5 minuutin päästä</string>
@@ -81,7 +81,7 @@
     <string name="cf_abrir">Avaa %1$s</string>
     <string name="cf_instalar_de">Asenna APK lähteestä %1$s</string>
     <string name="cf_desinstalar">Poista %1$s</string>
-    <string name="cf_atualizar">Päivitä launcher nyt</string>
+    <string name="cf_atualizar">Päivitä Sofaly nyt</string>
     <string name="cf_aviso">Ilmoitus näytöllä: %1$s</string>
     <string name="cf_criar_despertador">Luo herätys %1$s</string>
     <string name="cf_despertador">Herätys %1$s: %2$s</string>
@@ -138,9 +138,9 @@
     <string name="pr_todos_sairam">Kaikki lähtivät kotoa ja TV oli päällä ilman käyttäjää.</string>
     <string name="mn_madrugada">TV päällä keskellä yötä</string>
     <string name="mn_madrugada_det">Klo %1$02d.%2$02d TV oli päällä. Voit sammuttaa sen paneelista.</string>
-    <string name="ii_atualizado">Launcher päivitetty</string>
+    <string name="ii_atualizado">Sofaly päivitetty</string>
     <string name="ii_versao">Versio %1$s asennettu TV:hen.</string>
-    <string name="ii_erro">Launcherin virhe</string>
+    <string name="ii_erro">Sofalyn virhe</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d uusi virhe. Katso verkkopaneeli › Järjestelmä.</item>
         <item quantity="other">%d uutta virhettä. Katso verkkopaneeli › Järjestelmä.</item>
@@ -197,7 +197,7 @@
     <string name="cc_pin">Ensin PIN</string>
     <string name="cc_pin_det">Aseta PIN kohdassa Asetukset › Koti ja etäkäyttö › Etäkäyttö › Selainpaneeli.\nSe on se, mitä kirjoitat, kun Claude pyytää kirjautumaan TV:hen.</string>
     <string name="cc_sem_tunel">Tämä versio tuli ilman tunnelia</string>
-    <string name="cc_sem_tunel_det">Launcher koottiin ilman Tailscalea. Asenna täysi versio.</string>
+    <string name="cc_sem_tunel_det">Sofaly koottiin ilman Tailscalea. Asenna täysi versio.</string>
     <string name="cc_desligado">Pois</string>
     <string name="cc_desligado_det">Kytke se päälle kohdassa Asetukset › Koti ja etäkäyttö › Etäkäyttö › Claude internetin kautta.</string>
     <string name="cc_login">1. Kirjaudu Tailscaleen</string>

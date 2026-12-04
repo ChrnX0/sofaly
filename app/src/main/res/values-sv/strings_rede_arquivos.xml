@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">NFS-servern avvisade tv:n. På NAS:en, tillåt anslutningar från icke-privilegierade portar (Linux: alternativet \"insecure\" i /etc/exports).</string>
     <string name="rede_erro_nfs_ip">NFS-servern tillät inte den här tv:n. På NAS:en, lägg till tv:ns IP (eller ditt hemnätverk) i den här mappens NFS-regel.</string>
     <string name="rede_erro_chave_mudou">Den här serverns nyckel har ändrats sedan den lades till. Om du installerade om servern, ta bort den här och lägg till den igen; om inte, kan någon utge sig för att vara den.</string>
-    <string name="rede_erro_usb_acesso">Tv:n gav inte launchern åtkomst till USB-minnet. Försök igen om en stund.</string>
+    <string name="rede_erro_usb_acesso">Tv:n gav inte Sofaly åtkomst till USB-minnet. Försök igen om en stund.</string>
 </resources>

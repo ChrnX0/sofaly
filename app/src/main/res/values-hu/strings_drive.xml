@@ -17,5 +17,5 @@
     <string name="drv_escolha">Melyik másolat?</string>
     <string name="drv_senha">A mentés jelszava</string>
     <string name="drv_senha_errada">Hibás mentési jelszó (vagy a fájl módosult). Semmi sem lett visszaállítva.</string>
-    <string name="drv_restaurado">Visszaállítva. A launcher egy pillanat múlva újraindul.</string>
+    <string name="drv_restaurado">Visszaállítva. A Sofaly egy pillanat múlva újraindul.</string>
 </resources>

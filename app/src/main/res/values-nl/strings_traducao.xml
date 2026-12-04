@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">Claude via internet</string>
     <string name="lbl_entrar_celular">Inloggen met je telefoon</string>
     <string name="lbl_bem_vindo">Welkom</string>
-    <string name="lbl_config">Launcher-instellingen</string>
+    <string name="lbl_config">Sofaly-instellingen</string>
     <string name="lbl_canais_bloqueados">Geblokkeerde zenders</string>
     <string name="lbl_despertador">Wekker</string>
     <string name="lbl_avisar5">Herinner me over 5 minuten</string>
@@ -81,7 +81,7 @@
     <string name="cf_abrir">%1$s openen</string>
     <string name="cf_instalar_de">APK van %1$s installeren</string>
     <string name="cf_desinstalar">%1$s verwijderen</string>
-    <string name="cf_atualizar">De launcher nu bijwerken</string>
+    <string name="cf_atualizar">Sofaly nu bijwerken</string>
     <string name="cf_aviso">Bericht op het scherm: %1$s</string>
     <string name="cf_criar_despertador">Wekker %1$s maken</string>
     <string name="cf_despertador">Wekker %1$s: %2$s</string>
@@ -138,9 +138,9 @@
     <string name="pr_todos_sairam">Iedereen verliet het huis en de tv stond aan zonder dat iemand hem gebruikte.</string>
     <string name="mn_madrugada">Tv aan midden in de nacht</string>
     <string name="mn_madrugada_det">Om %1$02d:%2$02d stond de tv aan. Je kunt hem uitzetten vanuit het paneel.</string>
-    <string name="ii_atualizado">Launcher bijgewerkt</string>
+    <string name="ii_atualizado">Sofaly bijgewerkt</string>
     <string name="ii_versao">Versie %1$s geïnstalleerd op de tv.</string>
-    <string name="ii_erro">Launcherfout</string>
+    <string name="ii_erro">Sofaly-fout</string>
     <plurals name="ii_erros_novos">
         <item quantity="one">%d nieuwe fout. Zie webpaneel › Systeem.</item>
         <item quantity="other">%d nieuwe fouten. Zie webpaneel › Systeem.</item>
@@ -197,7 +197,7 @@
     <string name="cc_pin">Eerst een pincode</string>
     <string name="cc_pin_det">Stel de pincode in bij Instellingen › Huis en toegang op afstand › Toegang op afstand › Browserpaneel.\nDie typ je als Claude vraagt om op de tv in te loggen.</string>
     <string name="cc_sem_tunel">Deze versie kwam zonder de tunnel</string>
-    <string name="cc_sem_tunel_det">De launcher is gebouwd zonder Tailscale. Installeer de volledige versie.</string>
+    <string name="cc_sem_tunel_det">Sofaly is gebouwd zonder Tailscale. Installeer de volledige versie.</string>
     <string name="cc_desligado">Uit</string>
     <string name="cc_desligado_det">Zet het aan in Instellingen › Huis en toegang op afstand › Toegang op afstand › Claude via internet.</string>
     <string name="cc_login">1. Inloggen bij Tailscale</string>

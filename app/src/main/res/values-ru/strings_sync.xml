@@ -29,7 +29,7 @@
     <string name="sync_sair">Выйти из %1$s</string>
     <string name="sync_bloqueado">Приостановлено: включён гостевой режим или детский профиль.</string>
     <string name="sync_outro_perfil">Приостановлено: синхронизация принадлежит другому профилю.</string>
-    <string name="sync_trakt_cheia">Ваш список Trakt заполнен (бесплатные аккаунты вмещают 100). Лаунчер продолжает только на ТВ.</string>
+    <string name="sync_trakt_cheia">Ваш список Trakt заполнен (бесплатные аккаунты вмещают 100). Sofaly продолжает только на ТВ.</string>
     <string name="sync_ligado">Вкл</string>
     <string name="sync_desligado">Выкл</string>
     <string name="sync_fonte_trakt">Данные Trakt (trakt.tv)</string>

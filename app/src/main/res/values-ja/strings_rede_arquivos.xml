@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">NFS サーバーが TV を拒否しました。NAS で非特権ポートからの接続を許可してください（Linux: /etc/exports の「insecure」オプション）。</string>
     <string name="rede_erro_nfs_ip">NFS サーバーがこの TV を許可しませんでした。NAS で、このフォルダの NFS ルールに TV の IP（またはホームネットワーク）を追加してください。</string>
     <string name="rede_erro_chave_mudou">このサーバーの鍵が追加時から変わっています。サーバーを再インストールした場合は、ここで削除してもう一度追加してください。そうでない場合は、誰かがなりすましている可能性があります。</string>
-    <string name="rede_erro_usb_acesso">TV がランチャーに USB メモリへのアクセスを許可しませんでした。少ししてからもう一度お試しください。</string>
+    <string name="rede_erro_usb_acesso">TV が Sofaly に USB メモリへのアクセスを許可しませんでした。少ししてからもう一度お試しください。</string>
 </resources>

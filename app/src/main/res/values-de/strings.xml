@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">Version %1$s · %2$s</string>
     <string name="cfg_procurando">GitHub wird abgefragt …</string>
     <string name="cfg_instalar">Version %1$d jetzt installieren</string>
-    <string name="cfg_instalar_det">Der Launcher schließt sich und ist in wenigen Sekunden von selbst zurück</string>
+    <string name="cfg_instalar_det">Sofaly schließt sich und ist in wenigen Sekunden von selbst zurück</string>
     <string name="cfg_instalando">wird heruntergeladen und geprüft …</string>
     <string name="cfg_sec_rede">Netzwerk</string>
     <string name="cfg_dns">Privates DNS</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">Ohne PC koppeln</string>
     <string name="cfg_parear_det">Öffnet den Android-Kopplungsbildschirm mit einer Launcher-Tastatur darüber</string>
     <string name="cfg_acess_off">der Bedienungshilfedienst des Launchers ist aus</string>
-    <string name="cfg_versao">Launcher-Version</string>
+    <string name="cfg_versao">Sofaly-Version</string>
     <string name="cfg_desconhecida">unbekannt</string>
     <string name="cfg_depuracao">Kabelloses Debugging</string>
     <string name="cfg_depuracao_on">vom Launcher eingeschaltet gehalten</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">Keine Berechtigung, Abstürze anderer Apps zu lesen</string>
     <string name="diag_sem_perm_det">Der Launcher erteilt sich READ_LOGS und DUMP über die eigene Shell; warte ein paar Minuten oder starte den Fernseher neu</string>
     <string name="diag_nada">nichts aufgezeichnet</string>
-    <string name="diag_erros">Launcher-Fehler (von ihm aufgezeichnet)</string>
+    <string name="diag_erros">Sofaly-Fehler (von Sofaly selbst aufgezeichnet)</string>
     <string name="diag_sem_erros">Keine Fehler aufgezeichnet</string>
-    <string name="diag_sem_erros_det">Der Launcher bewahrt hier seine letzten %1$d Abstürze auf</string>
-    <string name="diag_erro">Launcher-Fehler</string>
+    <string name="diag_sem_erros_det">Sofaly bewahrt hier seine letzten %1$d Abstürze auf</string>
+    <string name="diag_erro">Sofaly-Fehler</string>
     <string name="diag_apagar">Aufgezeichnete Fehler löschen</string>
     <string name="diag_apagar_det">Leert die Liste oben (sonst wird nichts angefasst)</string>
     <string name="diag_app_ok">Kein Absturz, Einfrieren oder unerwartetes Beenden in den letzten 7 Tagen.\n\nWenn die App öffnet, aber nichts lädt, liegt es meist am Netzwerk: siehe den Abschnitt Netzwerk auf dem vorherigen Bildschirm.</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">Update pausiert</string>
     <string name="vig_pausada">Version %1$d ist zweimal direkt nach der Installation abgestürzt · das automatische Update wartet auf die nächste</string>
     <string name="vig_pausada_tela">Version %1$d ist zweimal direkt nach der Installation abgestürzt · \"%2$s\" bleibt bis zur nächsten aus</string>
-    <string name="vig_tela_bloqueada">Dieser Bildschirm bleibt bis zum nächsten Update aus (er hat den Launcher abstürzen lassen)</string>
+    <string name="vig_tela_bloqueada">Dieser Bildschirm bleibt bis zum nächsten Update aus (er hat Sofaly abstürzen lassen)</string>
     <string name="cfg_vig_liberar">Abgesicherter Modus</string>
     <string name="home_voz_indisponivel">Die Sprachsuche hat sich auf diesem Fernseher nicht geöffnet</string>
     <string name="home_alarme_hoje">heute</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">Verwerfen</string>
     <string name="pr_ontem">gestern</string>
     <string name="pr_agora">jetzt</string>
-    <string name="pr_configuracoes">Launcher-Einstellungen</string>
+    <string name="pr_configuracoes">Sofaly-Einstellungen</string>
     <string name="pr_tocar_pausar">Abspielen oder pausieren</string>
     <string name="pr_proxima">Weiter</string>
     <string name="pr_tocando">läuft</string>
@@ -756,7 +756,6 @@
     <string name="pv_sem_lugar_titulo">In welcher Stadt steht der Fernseher?</string>
     <string name="pv_sem_lugar">Für die Vorhersage muss der Fernseher seine Stadt kennen. Sie wird nur für das Wetter verwendet.</string>
     <string name="pv_escolher_cidade">Stadt wählen</string>
-    <string name="pv_cidade_dica">Name der Stadt</string>
     <string name="pv_cidade_nao_achei">Diese Stadt wurde nicht gefunden. Versuch eine größere Stadt in der Nähe.</string>
     <string name="bu_voz_grupo">Sprechen</string>
     <string name="bu_falar">Sag, was du suchst</string>

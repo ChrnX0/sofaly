@@ -12,5 +12,5 @@
     <string name="rede_erro_nfs_porta">Сервер NFS відхилив телевізор. На NAS дозвольте з\'єднання з непривілейованих портів (Linux: параметр \"insecure\" в /etc/exports).</string>
     <string name="rede_erro_nfs_ip">Сервер NFS не дозволив цей телевізор. На NAS додайте IP телевізора (або вашу домашню мережу) до правила NFS цієї папки.</string>
     <string name="rede_erro_chave_mudou">Ключ цього сервера змінився відтоді, як його додали. Якщо ви перевстановили сервер, вилучіть його тут і додайте знову; якщо ні, хтось може видавати себе за нього.</string>
-    <string name="rede_erro_usb_acesso">Телевізор не надав лаунчеру доступу до USB-накопичувача. Спробуйте ще раз за мить.</string>
+    <string name="rede_erro_usb_acesso">Телевізор не надав Sofaly доступу до USB-накопичувача. Спробуйте ще раз за мить.</string>
 </resources>

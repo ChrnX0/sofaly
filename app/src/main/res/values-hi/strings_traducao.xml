@@ -10,7 +10,7 @@
     <string name="lbl_claude_internet">इंटरनेट पर Claude</string>
     <string name="lbl_entrar_celular">फ़ोन से साइन इन करें</string>
     <string name="lbl_bem_vindo">स्वागत है</string>
-    <string name="lbl_config">लॉन्चर सेटिंग्स</string>
+    <string name="lbl_config">Sofaly सेटिंग्स</string>
     <string name="lbl_canais_bloqueados">ब्लॉक चैनल</string>
     <string name="lbl_despertador">अलार्म घड़ी</string>
     <string name="lbl_avisar5">5 मिनट में याद दिलाओ</string>
@@ -69,7 +69,7 @@
     <string name="cf_abrir">%1$s खोलें</string>
     <string name="cf_instalar_de">%1$s से APK इंस्टॉल करें</string>
     <string name="cf_desinstalar">%1$s अनइंस्टॉल करें</string>
-    <string name="cf_atualizar">अभी लॉन्चर अपडेट करें</string>
+    <string name="cf_atualizar">अभी Sofaly अपडेट करें</string>
     <string name="cf_aviso">स्क्रीन पर सूचना: %1$s</string>
     <string name="cf_criar_despertador">अलार्म %1$s बनाएँ</string>
     <string name="cf_despertador">अलार्म %1$s: %2$s</string>
@@ -122,9 +122,9 @@
     <string name="pr_todos_sairam">सब घर से चले गए और TV बिना किसी के इस्तेमाल किए चालू था।</string>
     <string name="mn_madrugada">आधी रात को TV चालू</string>
     <string name="mn_madrugada_det">%1$02d:%2$02d बजे TV चालू था। आप इसे पैनल से बंद कर सकते हैं।</string>
-    <string name="ii_atualizado">लॉन्चर अपडेट हुआ</string>
+    <string name="ii_atualizado">Sofaly अपडेट हुआ</string>
     <string name="ii_versao">वर्शन %1$s TV पर इंस्टॉल हुआ।</string>
-    <string name="ii_erro">लॉन्चर त्रुटि</string>
+    <string name="ii_erro">Sofaly त्रुटि</string>
     <string name="bu_buscar">खोजें</string>
     <string name="bu_dica">चैनल, शो, फ़िल्म, सीरीज़ या ऐप</string>
     <string name="bu_canais">चैनल</string>
@@ -173,7 +173,7 @@
     <string name="cc_pin">पहले, एक PIN</string>
     <string name="cc_pin_det">सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › ब्राउज़र पैनल में PIN सेट करें।\nजब Claude TV में साइन इन करने को कहे तो यही टाइप करें।</string>
     <string name="cc_sem_tunel">यह वर्शन टनल के बिना आया</string>
-    <string name="cc_sem_tunel_det">लॉन्चर Tailscale के बिना बना है। पूरा वर्शन इंस्टॉल करें।</string>
+    <string name="cc_sem_tunel_det">Sofaly Tailscale के बिना बना है। पूरा वर्शन इंस्टॉल करें।</string>
     <string name="cc_desligado">बंद</string>
     <string name="cc_desligado_det">इसे सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › इंटरनेट पर Claude में चालू करें।</string>
     <string name="cc_login">1. Tailscale में साइन इन करें</string>

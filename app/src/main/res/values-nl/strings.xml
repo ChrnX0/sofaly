@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Versie %1$s · %2$s</string>
     <string name="cfg_procurando">GitHub controleren…</string>
     <string name="cfg_instalar">Versie %1$d nu installeren</string>
-    <string name="cfg_instalar_det">De launcher sluit en komt binnen enkele seconden vanzelf terug</string>
+    <string name="cfg_instalar_det">Sofaly sluit en komt binnen enkele seconden vanzelf terug</string>
     <string name="cfg_instalando">downloaden en controleren…</string>
     <string name="cfg_sec_rede">Netwerk</string>
     <string name="cfg_dns">Privé-DNS</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Koppelen zonder pc</string>
     <string name="cfg_parear_det">Opent het Android-koppelscherm met een launcher-toetsenblok erboven</string>
     <string name="cfg_acess_off">de toegankelijkheidsservice van de launcher staat uit</string>
-    <string name="cfg_versao">Launcherversie</string>
+    <string name="cfg_versao">Sofaly-versie</string>
     <string name="cfg_desconhecida">onbekend</string>
     <string name="cfg_depuracao">Draadloze foutopsporing</string>
     <string name="cfg_depuracao_on">door de launcher aan gehouden</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">Geen toestemming om crashes van andere apps te lezen</string>
     <string name="diag_sem_perm_det">De launcher geeft zichzelf READ_LOGS en DUMP via zijn eigen shell; wacht een paar minuten of herstart de tv</string>
     <string name="diag_nada">niets geregistreerd</string>
-    <string name="diag_erros">Launcherfouten (door hem geregistreerd)</string>
+    <string name="diag_erros">Sofaly-fouten (door Sofaly zelf geregistreerd)</string>
     <string name="diag_sem_erros">Geen fouten geregistreerd</string>
-    <string name="diag_sem_erros_det">De launcher bewaart hier zijn laatste %1$d crashes</string>
-    <string name="diag_erro">Launcherfout</string>
+    <string name="diag_sem_erros_det">Sofaly bewaart hier zijn laatste %1$d crashes</string>
+    <string name="diag_erro">Sofaly-fout</string>
     <string name="diag_apagar">Geregistreerde fouten wissen</string>
     <string name="diag_apagar_det">Wist de lijst hierboven (verder niets)</string>
     <string name="diag_app_ok">Geen crash, bevriezing of abnormale afsluiting in de laatste 7 dagen.\n\nAls de app opent maar niets laadt, ligt het probleem meestal aan het netwerk: zie het onderdeel Netwerk op het vorige scherm.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Update gepauzeerd</string>
     <string name="vig_pausada">versie %1$d crashte twee keer direct na de installatie · de automatische update wacht op de volgende</string>
     <string name="vig_pausada_tela">versie %1$d crashte twee keer direct na de installatie · \"%2$s\" blijft uit tot de volgende</string>
-    <string name="vig_tela_bloqueada">Dit scherm staat uit tot de volgende update (het liet de launcher crashen)</string>
+    <string name="vig_tela_bloqueada">Dit scherm staat uit tot de volgende update (het liet Sofaly crashen)</string>
     <string name="cfg_vig_liberar">Veilige modus</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Gesproken zoeken ging niet open op deze tv</string>
@@ -652,7 +652,7 @@
     <string name="pr_dispensar">Sluiten</string>
     <string name="pr_ontem">gisteren</string>
     <string name="pr_agora">nu</string>
-    <string name="pr_configuracoes">Launcher-instellingen</string>
+    <string name="pr_configuracoes">Sofaly-instellingen</string>
     <string name="pr_tocar_pausar">Afspelen of pauzeren</string>
     <string name="pr_proxima">Volgende</string>
     <string name="pr_tocando">speelt af</string>
@@ -795,7 +795,6 @@
     <string name="pv_sem_lugar_titulo">In welke stad staat de tv?</string>
     <string name="pv_sem_lugar">Om de voorspelling te tonen, moet de tv zijn stad weten. Die wordt alleen voor het weer gebruikt.</string>
     <string name="pv_escolher_cidade">Stad kiezen</string>
-    <string name="pv_cidade_dica">Naam van de stad</string>
     <string name="pv_cidade_nao_achei">Die stad is niet gevonden. Probeer een grotere stad in de buurt.</string>
     <string name="bu_voz_grupo">Spreken</string>
     <string name="bu_falar">Zeg wat je zoekt</string>

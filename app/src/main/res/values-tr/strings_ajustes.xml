@@ -35,7 +35,7 @@
     <string name="cfg2_sec_visitas">Misafirler</string>
     <string name="cfg2_sec_celular">Telefonunuzdan</string>
     <string name="cfg2_sec_ferramentas">Araçlar</string>
-    <string name="cfg2_sec_ocultos_sistema">Launcher’ın gizlediği sistem uygulamaları</string>
+    <string name="cfg2_sec_ocultos_sistema">Sofaly’nin gizlediği sistem uygulamaları</string>
     <string name="cfg2_apps_visita_det">Misafir modu açıkken hangi uygulamaların kaybolacağını seçin</string>
     <string name="cfg2_apps_visita_sub">bunlar misafir modu açıkken kaybolur</string>
     <string name="cfg2_some_visita">misafirlerden gizli</string>
@@ -49,7 +49,7 @@
     <string name="oc_aparece">ana ekranda</string>
     <string name="oc_aviso_titulo">Uygulama gizlendi</string>
     <string name="oc_aviso">Yeniden göstermek için: Ayarlar › Ana ekran › Gizli uygulamalar</string>
-    <string name="extras_LER_FOCO">Odaktakini her launcher ekranında sesli oku</string>
+    <string name="extras_LER_FOCO">Odaktakini her Sofaly ekranında sesli oku</string>
     <string name="sug_desligar_titulo">TV kendiliğinden kapansın mı?</string>
     <string name="sug_desligar">TV bu hafta %1$d gece gece yarısından sonra açıktı. Kumandayı kimse kullanmazsa 2 saat sonra kapatılsın mı? (60 saniye önce uyarır.)</string>
     <string name="sug_filtro_titulo">Gece filtresi açılsın mı?</string>
@@ -60,7 +60,7 @@
     <string name="sug_feito_titulo">Tamam</string>
     <string name="sug_feito">Sonra değiştirmek için: Ayarlar › Ekran ve güç</string>
     <string name="tt_titulo">Metin boyutu</string>
-    <string name="tt_det">Her launcher ekranında. Filmler, diziler ve canlı TV zaten daha büyüktü ve birlikte büyür</string>
+    <string name="tt_det">Her Sofaly ekranında. Filmler, diziler ve canlı TV zaten daha büyüktü ve birlikte büyür</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Büyük</string>
     <string name="tt_maior">Daha büyük</string>

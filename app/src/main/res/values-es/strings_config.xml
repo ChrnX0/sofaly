@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Desde el panel. Quitar un permiso nunca pregunta.</string>
     <string name="cl_acao_abrir_fora">Abrir la TV fuera de casa</string>
     <string name="cl_acao_abrir_fora_det">Activar el acceso por internet (MCP) o la red Tailscale.</string>
-    <string name="cl_acao_atualizacao">Actualizaciones automáticas del launcher</string>
+    <string name="cl_acao_atualizacao">Actualizaciones automáticas de Sofaly</string>
     <string name="cl_acao_atualizacao_det">Instala sola la versión nueva con la pantalla apagada. Bloqueado = solo avisa.</string>
     <string name="cl_tema">Tema</string>
     <string name="cl_clima">Clima</string>

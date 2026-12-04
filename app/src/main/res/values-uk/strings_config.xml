@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">З панелі. Відкликання дозволу ніколи не запитується.</string>
     <string name="cl_acao_abrir_fora">Відкриття телевізора назовні дому</string>
     <string name="cl_acao_abrir_fora_det">Увімкнення доступу через інтернет (MCP) або мережі Tailscale.</string>
-    <string name="cl_acao_atualizacao">Автоматичні оновлення лаунчера</string>
+    <string name="cl_acao_atualizacao">Автоматичні оновлення Sofaly</string>
     <string name="cl_acao_atualizacao_det">Сам установлює нову версію з вимкненим екраном. Заблоковано = лише повідомляє.</string>
     <string name="cl_tema">Тема</string>
     <string name="cl_clima">Погода</string>

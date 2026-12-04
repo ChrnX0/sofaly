@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">패널에서. 권한을 제거할 때는 묻지 않습니다.</string>
     <string name="cl_acao_abrir_fora">집 밖에서 TV에 접근 허용</string>
     <string name="cl_acao_abrir_fora_det">인터넷 액세스(MCP) 또는 Tailscale 네트워크 켜기.</string>
-    <string name="cl_acao_atualizacao">런처 자동 업데이트</string>
+    <string name="cl_acao_atualizacao">Sofaly 자동 업데이트</string>
     <string name="cl_acao_atualizacao_det">화면이 꺼진 상태에서 새 버전을 자동으로 설치합니다. 차단됨 = 알림만 표시.</string>
     <string name="cl_tema">테마</string>
     <string name="cl_clima">날씨</string>

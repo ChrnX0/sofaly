@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Version %1$s · %2$s</string>
     <string name="cfg_procurando">kontrollerar GitHub…</string>
     <string name="cfg_instalar">Installera version %1$d nu</string>
-    <string name="cfg_instalar_det">Launchern stängs och kommer tillbaka av sig själv om några sekunder</string>
+    <string name="cfg_instalar_det">Sofaly stängs och kommer tillbaka av sig själv om några sekunder</string>
     <string name="cfg_instalando">laddar ner och kontrollerar…</string>
     <string name="cfg_sec_rede">Nätverk</string>
     <string name="cfg_dns">Privat DNS</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Koppla utan dator</string>
     <string name="cfg_parear_det">Öppnar Androids kopplingsskärm med en knappsats från launchern ovanpå</string>
     <string name="cfg_acess_off">launcherns tillgänglighetstjänst är av</string>
-    <string name="cfg_versao">Launcherversion</string>
+    <string name="cfg_versao">Sofaly-version</string>
     <string name="cfg_desconhecida">okänd</string>
     <string name="cfg_depuracao">Trådlös felsökning</string>
     <string name="cfg_depuracao_on">hålls på av launchern</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">Ingen behörighet att läsa andra appars krascher</string>
     <string name="diag_sem_perm_det">Launchern ger sig själv READ_LOGS och DUMP via sitt eget skal; vänta några minuter eller starta om tv:n</string>
     <string name="diag_nada">inget registrerat</string>
-    <string name="diag_erros">Launcherfel (registrerade av den)</string>
+    <string name="diag_erros">Sofaly-fel (som Sofaly själv registrerat)</string>
     <string name="diag_sem_erros">Inga fel registrerade</string>
-    <string name="diag_sem_erros_det">Launchern sparar sina senaste %1$d krascher här</string>
-    <string name="diag_erro">Launcherfel</string>
+    <string name="diag_sem_erros_det">Sofaly sparar sina senaste %1$d krascher här</string>
+    <string name="diag_erro">Sofaly-fel</string>
     <string name="diag_apagar">Ta bort registrerade fel</string>
     <string name="diag_apagar_det">Rensar listan ovan (rör inget annat)</string>
     <string name="diag_app_ok">Ingen krasch, frysning eller onormal avslutning de senaste 7 dagarna.\n\nOm appen öppnas men inte laddar något är problemet oftast nätverket: se avsnittet Nätverk på föregående skärm.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Uppdatering pausad</string>
     <string name="vig_pausada">version %1$d kraschade två gånger direkt efter installationen · den automatiska uppdateringen väntar på nästa</string>
     <string name="vig_pausada_tela">version %1$d kraschade två gånger direkt efter installationen · \"%2$s\" är av till nästa</string>
-    <string name="vig_tela_bloqueada">Den här skärmen är av till nästa uppdatering (den fick launchern att krascha)</string>
+    <string name="vig_tela_bloqueada">Den här skärmen är av till nästa uppdatering (den fick Sofaly att krascha)</string>
     <string name="cfg_vig_liberar">Felsäkert läge</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Röstsökning öppnades inte på den här tv:n</string>
@@ -652,7 +652,7 @@
     <string name="pr_dispensar">Stäng</string>
     <string name="pr_ontem">i går</string>
     <string name="pr_agora">nu</string>
-    <string name="pr_configuracoes">Launcherinställningar</string>
+    <string name="pr_configuracoes">Sofaly-inställningar</string>
     <string name="pr_tocar_pausar">Spela upp eller pausa</string>
     <string name="pr_proxima">Nästa</string>
     <string name="pr_tocando">spelas</string>
@@ -795,7 +795,6 @@
     <string name="pv_sem_lugar_titulo">Vilken stad står tv:n i?</string>
     <string name="pv_sem_lugar">För att visa prognosen behöver tv:n veta sin stad. Den används bara för vädret.</string>
     <string name="pv_escolher_cidade">Välj stad</string>
-    <string name="pv_cidade_dica">Stadens namn</string>
     <string name="pv_cidade_nao_achei">Hittade inte staden. Prova en större stad i närheten.</string>
     <string name="bu_voz_grupo">Tala</string>
     <string name="bu_falar">Säg vad du letar efter</string>

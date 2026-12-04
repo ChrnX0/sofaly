@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">版本 %1$s · %2$s</string>
     <string name="cfg_procurando">正在检查 GitHub…</string>
     <string name="cfg_instalar">立即安装版本 %1$d</string>
-    <string name="cfg_instalar_det">启动器会关闭并在几秒后自动恢复</string>
+    <string name="cfg_instalar_det">Sofaly 会关闭并在几秒后自动恢复</string>
     <string name="cfg_instalando">正在下载并校验…</string>
     <string name="cfg_sec_rede">网络</string>
     <string name="cfg_dns">私人 DNS</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">无需电脑配对</string>
     <string name="cfg_parear_det">打开 Android 配对界面，并在上方显示启动器的数字键盘</string>
     <string name="cfg_acess_off">启动器的无障碍服务已关闭</string>
-    <string name="cfg_versao">启动器版本</string>
+    <string name="cfg_versao">Sofaly 版本</string>
     <string name="cfg_desconhecida">未知</string>
     <string name="cfg_depuracao">无线调试</string>
     <string name="cfg_depuracao_on">由启动器保持开启</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">没有读取其他应用崩溃记录的权限</string>
     <string name="diag_sem_perm_det">启动器会通过自有 Shell 为自己授予 READ_LOGS 和 DUMP；请等待几分钟或重启电视</string>
     <string name="diag_nada">无记录</string>
-    <string name="diag_erros">启动器错误（由启动器记录）</string>
+    <string name="diag_erros">Sofaly 错误（由 Sofaly 记录）</string>
     <string name="diag_sem_erros">没有记录的错误</string>
-    <string name="diag_sem_erros_det">启动器会在此保留最近 %1$d 次崩溃</string>
-    <string name="diag_erro">启动器错误</string>
+    <string name="diag_sem_erros_det">Sofaly 会在此保留最近 %1$d 次崩溃</string>
+    <string name="diag_erro">Sofaly 错误</string>
     <string name="diag_apagar">删除记录的错误</string>
     <string name="diag_apagar_det">清空上方列表（不影响其他内容）</string>
     <string name="diag_app_ok">最近 7 天没有崩溃、卡死或异常退出。\n\n如果应用能打开但加载不出内容，问题通常在网络：请查看上一屏的“网络”部分。</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">更新已暂停</string>
     <string name="vig_pausada">版本 %1$d 安装后立即崩溃了两次 · 自动更新将等待下一个版本</string>
     <string name="vig_pausada_tela">版本 %1$d 安装后立即崩溃了两次 · “%2$s”在下一个版本前保持关闭</string>
-    <string name="vig_tela_bloqueada">此界面在下次更新前保持关闭（它导致启动器崩溃）</string>
+    <string name="vig_tela_bloqueada">此界面在下次更新前保持关闭（它导致 Sofaly 崩溃）</string>
     <string name="cfg_vig_liberar">安全模式</string>
     <string name="home_voz_indisponivel">此电视无法打开语音搜索</string>
     <string name="home_alarme_hoje">今天</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">关闭</string>
     <string name="pr_ontem">昨天</string>
     <string name="pr_agora">现在</string>
-    <string name="pr_configuracoes">启动器设置</string>
+    <string name="pr_configuracoes">Sofaly 设置</string>
     <string name="pr_tocar_pausar">播放或暂停</string>
     <string name="pr_proxima">下一个</string>
     <string name="pr_tocando">正在播放</string>
@@ -753,7 +753,6 @@
     <string name="pv_sem_lugar_titulo">电视在哪个城市？</string>
     <string name="pv_sem_lugar">要显示天气预报，电视需要知道所在城市。仅用于天气。</string>
     <string name="pv_escolher_cidade">选择城市</string>
-    <string name="pv_cidade_dica">城市名称</string>
     <string name="pv_cidade_nao_achei">找不到该城市。请试试附近较大的城市。</string>
     <string name="bu_voz_grupo">说话</string>
     <string name="bu_falar">说出你要找的内容</string>

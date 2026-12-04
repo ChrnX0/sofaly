@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Из панели. Отзыв разрешения никогда не спрашивает.</string>
     <string name="cl_acao_abrir_fora">Открыть ТВ для доступа извне дома</string>
     <string name="cl_acao_abrir_fora_det">Включение доступа через интернет (MCP) или сети Tailscale.</string>
-    <string name="cl_acao_atualizacao">Автообновление лаунчера</string>
+    <string name="cl_acao_atualizacao">Автообновление Sofaly</string>
     <string name="cl_acao_atualizacao_det">Сам ставит новую версию при выключенном экране. Заблокировано = только уведомляет.</string>
     <string name="cl_tema">Тема</string>
     <string name="cl_clima">Погода</string>

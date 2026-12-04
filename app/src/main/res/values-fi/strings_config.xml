@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Paneelista. Käyttöoikeuden poistaminen ei koskaan kysy.</string>
     <string name="cl_acao_abrir_fora">TV:n avaaminen kodin ulkopuolelle</string>
     <string name="cl_acao_abrir_fora_det">Internetkäytön (MCP) tai Tailscale-verkon kytkeminen päälle.</string>
-    <string name="cl_acao_atualizacao">Launcherin automaattiset päivitykset</string>
+    <string name="cl_acao_atualizacao">Sofalyn automaattiset päivitykset</string>
     <string name="cl_acao_atualizacao_det">Asentaa uuden version itse näytön ollessa pois päältä. Estetty = vain ilmoittaa.</string>
     <string name="cl_tema">Teema</string>
     <string name="cl_clima">Sää</string>

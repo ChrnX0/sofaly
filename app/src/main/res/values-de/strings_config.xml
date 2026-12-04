@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">Vom Panel. Das Entziehen einer Berechtigung fragt nie.</string>
     <string name="cl_acao_abrir_fora">Den Fernseher nach außen öffnen</string>
     <string name="cl_acao_abrir_fora_det">Internetzugriff (MCP) oder das Tailscale-Netzwerk einschalten.</string>
-    <string name="cl_acao_atualizacao">Automatische Launcher-Updates</string>
+    <string name="cl_acao_atualizacao">Automatische Sofaly-Updates</string>
     <string name="cl_acao_atualizacao_det">Installiert die neue Version selbst bei ausgeschaltetem Bildschirm. Gesperrt = nur Hinweis.</string>
     <string name="cl_tema">Design</string>
     <string name="cl_clima">Wetter</string>

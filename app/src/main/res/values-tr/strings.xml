@@ -18,7 +18,7 @@
     <string name="cfg_atualizar_det">Sürüm %1$s · %2$s</string>
     <string name="cfg_procurando">GitHub denetleniyor…</string>
     <string name="cfg_instalar">%1$d sürümünü şimdi yükle</string>
-    <string name="cfg_instalar_det">Launcher kapanır ve birkaç saniyede kendiliğinden geri gelir</string>
+    <string name="cfg_instalar_det">Sofaly kapanır ve birkaç saniyede kendiliğinden geri gelir</string>
     <string name="cfg_instalando">indiriliyor ve denetleniyor…</string>
     <string name="cfg_sec_rede">Ağ</string>
     <string name="cfg_dns">Özel DNS</string>
@@ -38,7 +38,7 @@
     <string name="cfg_parear">Bilgisayarsız eşleştir</string>
     <string name="cfg_parear_det">Android eşleştirme ekranını üstünde launcher tuş takımıyla açar</string>
     <string name="cfg_acess_off">launcher erişilebilirlik hizmeti kapalı</string>
-    <string name="cfg_versao">Launcher sürümü</string>
+    <string name="cfg_versao">Sofaly sürümü</string>
     <string name="cfg_desconhecida">bilinmiyor</string>
     <string name="cfg_depuracao">Kablosuz hata ayıklama</string>
     <string name="cfg_depuracao_on">launcher tarafından açık tutuluyor</string>
@@ -338,10 +338,10 @@
     <string name="diag_sem_perm">Diğer uygulamaların çökmelerini okuma izni yok</string>
     <string name="diag_sem_perm_det">Launcher kendi kabuğuyla kendine READ_LOGS ve DUMP verir; birkaç dakika bekleyin veya TV’yi yeniden başlatın</string>
     <string name="diag_nada">kayıt yok</string>
-    <string name="diag_erros">Launcher hataları (kendi kaydettiği)</string>
+    <string name="diag_erros">Sofaly hataları (kendi kaydettiği)</string>
     <string name="diag_sem_erros">Kayıtlı hata yok</string>
-    <string name="diag_sem_erros_det">Launcher son %1$d çökmesini burada tutar</string>
-    <string name="diag_erro">Launcher hatası</string>
+    <string name="diag_sem_erros_det">Sofaly son %1$d çökmesini burada tutar</string>
+    <string name="diag_erro">Sofaly hatası</string>
     <string name="diag_apagar">Kayıtlı hataları sil</string>
     <string name="diag_apagar_det">Yukarıdaki listeyi temizler (başka bir şeye dokunmaz)</string>
     <string name="diag_app_ok">Son 7 günde çökme, donma veya anormal çıkış yok.\n\nUygulama açılıyor ama hiçbir şey yüklemiyorsa sorun genellikle ağdadır: önceki ekrandaki Ağ bölümüne bakın.</string>
@@ -368,7 +368,7 @@
     <string name="vig_aviso_titulo">Güncelleme duraklatıldı</string>
     <string name="vig_pausada">%1$d sürümü yüklendikten hemen sonra iki kez çöktü · otomatik güncelleme bir sonrakini bekliyor</string>
     <string name="vig_pausada_tela">%1$d sürümü yüklendikten hemen sonra iki kez çöktü · «%2$s» bir sonrakine kadar kapalı kalır</string>
-    <string name="vig_tela_bloqueada">Bu ekran bir sonraki güncellemeye kadar kapalı (launcher’ı çökertti)</string>
+    <string name="vig_tela_bloqueada">Bu ekran bir sonraki güncellemeye kadar kapalı (Sofaly’yi çökertti)</string>
     <string name="cfg_vig_liberar">Güvenli mod</string>
     <string name="home_voz_indisponivel">Sesli arama bu TV’de açılmadı</string>
     <string name="home_alarme_hoje">bugün</string>
@@ -578,7 +578,7 @@
     <string name="pr_dispensar">Kapat</string>
     <string name="pr_ontem">dün</string>
     <string name="pr_agora">şimdi</string>
-    <string name="pr_configuracoes">Launcher ayarları</string>
+    <string name="pr_configuracoes">Sofaly ayarları</string>
     <string name="pr_tocar_pausar">Oynat veya duraklat</string>
     <string name="pr_proxima">Sonraki</string>
     <string name="pr_tocando">çalıyor</string>
@@ -756,7 +756,6 @@
     <string name="pv_sem_lugar_titulo">TV hangi şehirde?</string>
     <string name="pv_sem_lugar">Hava tahminini göstermek için TV\'nin şehrini bilmesi gerekir. Yalnızca hava durumu için kullanılır.</string>
     <string name="pv_escolher_cidade">Şehir seç</string>
-    <string name="pv_cidade_dica">Şehir adı</string>
     <string name="pv_cidade_nao_achei">Bu şehir bulunamadı. Yakındaki daha büyük bir şehri deneyin.</string>
     <string name="bu_voz_grupo">Konuş</string>
     <string name="bu_falar">Ne aradığını söyle</string>

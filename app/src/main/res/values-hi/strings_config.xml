@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">पैनल से। अनुमति हटाने पर कभी नहीं पूछा जाता।</string>
     <string name="cl_acao_abrir_fora">TV को घर के बाहर के लिए खोलें</string>
     <string name="cl_acao_abrir_fora_det">इंटरनेट पहुँच (MCP) या Tailscale नेटवर्क चालू करना।</string>
-    <string name="cl_acao_atualizacao">लॉन्चर के अपने-आप अपडेट</string>
+    <string name="cl_acao_atualizacao">Sofaly के अपने-आप अपडेट</string>
     <string name="cl_acao_atualizacao_det">स्क्रीन बंद होने पर नया वर्शन खुद इंस्टॉल करता है। ब्लॉक = सिर्फ़ सूचना।</string>
     <string name="cl_tema">थीम</string>
     <string name="cl_clima">मौसम</string>

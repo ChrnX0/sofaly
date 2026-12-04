@@ -29,7 +29,7 @@
     <string name="sync_sair">Kirjaudu ulos palvelusta %1$s</string>
     <string name="sync_bloqueado">Keskeytetty: vierastila tai lapsen profiili on päällä.</string>
     <string name="sync_outro_perfil">Keskeytetty: synkronointi kuuluu toiselle profiilille.</string>
-    <string name="sync_trakt_cheia">Trakt-listasi on täynnä (ilmaisissa tileissä mahtuu 100). Launcher jatkaa vain TV:ssä.</string>
+    <string name="sync_trakt_cheia">Trakt-listasi on täynnä (ilmaisissa tileissä mahtuu 100). Sofaly jatkaa vain TV:ssä.</string>
     <string name="sync_ligado">Päällä</string>
     <string name="sync_desligado">Pois</string>
     <string name="sync_fonte_trakt">Tiedot Traktista (trakt.tv)</string>

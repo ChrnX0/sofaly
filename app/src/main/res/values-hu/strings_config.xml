@@ -107,7 +107,7 @@
     <string name="cl_acao_permissoes_det">A panelről. Engedély visszavonása soha nem kérdez.</string>
     <string name="cl_acao_abrir_fora">A TV megnyitása az otthonon kívülre</string>
     <string name="cl_acao_abrir_fora_det">Internetes hozzáférés (MCP) vagy a Tailscale-hálózat bekapcsolása.</string>
-    <string name="cl_acao_atualizacao">Automatikus launcher-frissítések</string>
+    <string name="cl_acao_atualizacao">Automatikus Sofaly-frissítések</string>
     <string name="cl_acao_atualizacao_det">Kikapcsolt képernyővel magától telepíti az új verziót. Letiltva = csak értesít.</string>
     <string name="cl_tema">Téma</string>
     <string name="cl_clima">Időjárás</string>

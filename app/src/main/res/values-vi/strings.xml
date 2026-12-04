@@ -19,7 +19,7 @@
     <string name="cfg_atualizar_det">Phiên bản %1$s · %2$s</string>
     <string name="cfg_procurando">đang kiểm tra GitHub…</string>
     <string name="cfg_instalar">Cài phiên bản %1$d ngay</string>
-    <string name="cfg_instalar_det">Launcher sẽ đóng và tự mở lại sau vài giây</string>
+    <string name="cfg_instalar_det">Sofaly sẽ đóng và tự mở lại sau vài giây</string>
     <string name="cfg_instalando">đang tải và kiểm tra…</string>
     <string name="cfg_sec_rede">Mạng</string>
     <string name="cfg_dns">DNS riêng tư</string>
@@ -39,7 +39,7 @@
     <string name="cfg_parear">Ghép nối không cần PC</string>
     <string name="cfg_parear_det">Mở màn hình ghép nối của Android với bàn phím số của launcher ở trên</string>
     <string name="cfg_acess_off">dịch vụ hỗ trợ tiếp cận của launcher đang tắt</string>
-    <string name="cfg_versao">Phiên bản launcher</string>
+    <string name="cfg_versao">Phiên bản Sofaly</string>
     <string name="cfg_desconhecida">không rõ</string>
     <string name="cfg_depuracao">Gỡ lỗi không dây</string>
     <string name="cfg_depuracao_on">được launcher giữ bật</string>
@@ -394,10 +394,10 @@
     <string name="diag_sem_perm">Không có quyền đọc lỗi của ứng dụng khác</string>
     <string name="diag_sem_perm_det">Launcher tự cấp quyền READ_LOGS và DUMP qua shell riêng; hãy đợi vài phút hoặc khởi động lại TV</string>
     <string name="diag_nada">không có ghi nhận nào</string>
-    <string name="diag_erros">Lỗi của launcher (do nó tự ghi)</string>
+    <string name="diag_erros">Lỗi của Sofaly (do chính Sofaly ghi)</string>
     <string name="diag_sem_erros">Không có lỗi nào được ghi</string>
-    <string name="diag_sem_erros_det">Launcher giữ %1$d lần lỗi gần nhất ở đây</string>
-    <string name="diag_erro">Lỗi launcher</string>
+    <string name="diag_sem_erros_det">Sofaly giữ %1$d lần lỗi gần nhất ở đây</string>
+    <string name="diag_erro">Lỗi Sofaly</string>
     <string name="diag_apagar">Xóa các lỗi đã ghi</string>
     <string name="diag_apagar_det">Xóa danh sách bên trên (không đụng gì khác)</string>
     <string name="diag_app_ok">Không có lỗi, treo hay thoát bất thường trong 7 ngày qua.\n\nNếu ứng dụng mở nhưng không tải gì, thường là do mạng: xem mục Mạng ở màn hình trước.</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Đã tạm dừng cập nhật</string>
     <string name="vig_pausada">phiên bản %1$d bị lỗi hai lần ngay sau khi cài · cập nhật tự động sẽ đợi bản tiếp theo</string>
     <string name="vig_pausada_tela">phiên bản %1$d bị lỗi hai lần ngay sau khi cài · \"%2$s\" sẽ tắt cho đến bản tiếp theo</string>
-    <string name="vig_tela_bloqueada">Màn hình này tắt cho đến bản cập nhật tiếp theo (nó làm launcher bị lỗi)</string>
+    <string name="vig_tela_bloqueada">Màn hình này tắt cho đến bản cập nhật tiếp theo (nó làm Sofaly bị lỗi)</string>
     <string name="cfg_vig_liberar">Chế độ an toàn</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">Tìm kiếm bằng giọng nói không mở được trên TV này</string>
@@ -652,7 +652,7 @@
     <string name="pr_dispensar">Bỏ qua</string>
     <string name="pr_ontem">hôm qua</string>
     <string name="pr_agora">bây giờ</string>
-    <string name="pr_configuracoes">Cài đặt launcher</string>
+    <string name="pr_configuracoes">Cài đặt Sofaly</string>
     <string name="pr_tocar_pausar">Phát hoặc tạm dừng</string>
     <string name="pr_proxima">Tiếp</string>
     <string name="pr_tocando">đang phát</string>
@@ -795,7 +795,6 @@
     <string name="pv_sem_lugar_titulo">TV đang ở thành phố nào?</string>
     <string name="pv_sem_lugar">Để hiện dự báo, TV cần biết thành phố của mình. Thông tin này chỉ dùng cho thời tiết.</string>
     <string name="pv_escolher_cidade">Chọn thành phố</string>
-    <string name="pv_cidade_dica">Tên thành phố</string>
     <string name="pv_cidade_nao_achei">Không tìm thấy thành phố này. Hãy thử một thành phố lớn hơn gần đó.</string>
     <string name="bu_voz_grupo">Nói</string>
     <string name="bu_falar">Nói điều bạn đang tìm</string>

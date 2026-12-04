@@ -17,7 +17,7 @@
     <string name="wp_sem_cert">Could not read this plugin\'s signature.</string>
     <string name="wp_nenhum_fundo">No background plugin yet. See where to get one below.</string>
     <string name="wp_nenhum_icone">No icon pack yet. See where to get one below.</string>
-    <string name="wp_icones_det">Kept frozen: the launcher keeps a copy of the icons it uses.</string>
+    <string name="wp_icones_det">Kept frozen: Sofaly keeps a copy of the icons it uses.</string>
     <string name="wp_usar_icones">Use</string>
     <string name="wp_instalado">Installed</string>
     <string name="wp_instalar">Install</string>

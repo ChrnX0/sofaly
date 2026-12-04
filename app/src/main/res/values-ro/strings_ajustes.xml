@@ -39,7 +39,7 @@
     <string name="cfg2_sec_visitas">Invitați</string>
     <string name="cfg2_sec_celular">De pe telefon</string>
     <string name="cfg2_sec_ferramentas">Instrumente</string>
-    <string name="cfg2_sec_ocultos_sistema">Aplicații de sistem ascunse de launcher</string>
+    <string name="cfg2_sec_ocultos_sistema">Aplicații de sistem ascunse de Sofaly</string>
     <string name="cfg2_apps_visita_det">Alegeți ce aplicații dispar cât timp modul invitat e activ</string>
     <string name="cfg2_apps_visita_sub">acestea dispar cât timp modul invitat e activ</string>
     <string name="cfg2_some_visita">ascunsă pentru invitați</string>
@@ -53,7 +53,7 @@
     <string name="oc_aparece">pe ecranul principal</string>
     <string name="oc_aviso_titulo">Aplicație ascunsă</string>
     <string name="oc_aviso">Pentru a o afișa din nou: Setări › Ecran principal › Aplicații ascunse</string>
-    <string name="extras_LER_FOCO">Citește cu voce tare elementul selectat, pe fiecare ecran al launcherului</string>
+    <string name="extras_LER_FOCO">Citește cu voce tare elementul selectat, pe fiecare ecran al Sofaly</string>
     <!-- Ideia 44: sugestões -->
     <string name="sug_desligar_titulo">Să se oprească TV-ul singur?</string>
     <string name="sug_desligar">TV-ul a fost pornit după miezul nopții în %1$d nopți săptămâna aceasta. Să se oprească după 2 ore fără ca cineva să folosească telecomanda? (Avertizează cu 60 de secunde înainte.)</string>
@@ -66,7 +66,7 @@
     <string name="sug_feito">Pentru a schimba mai târziu: Setări › Ecran și alimentare</string>
     <!-- Ideia 47: tamanho do texto -->
     <string name="tt_titulo">Mărimea textului</string>
-    <string name="tt_det">Pe fiecare ecran al launcherului. Filmele, serialele și TV-ul live erau deja mai mari și cresc odată cu el</string>
+    <string name="tt_det">Pe fiecare ecran al Sofaly. Filmele, serialele și TV-ul live erau deja mai mari și cresc odată cu ea</string>
     <string name="tt_normal">Normal</string>
     <string name="tt_grande">Mare</string>
     <string name="tt_maior">Mai mare</string>
