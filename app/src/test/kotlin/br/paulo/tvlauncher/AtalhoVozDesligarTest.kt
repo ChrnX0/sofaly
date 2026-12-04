@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import android.content.ComponentName
 import android.content.Intent
+import br.paulo.tvlauncher.alarm.Desligamento
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
