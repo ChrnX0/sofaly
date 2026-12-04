@@ -25,7 +25,7 @@ object SofyPrivacy {
     private val RUN = Regex("$MASK(?:[\\s'’·,.-]+$MASK)+")
 
     /** Um texto do app com argumentos ("Hoje, %s"): as partes fixas passam, o que entra no lugar do argumento é mascarado. */
-    private class Template(val literals: List<String>) {
+    internal class Template(val literals: List<String>) {
         val regex = Regex(literals.joinToString("(.{0,80}?)") { Regex.escape(it) }, RegexOption.DOT_MATCHES_ALL)
         val weight = literals.sumOf { it.length }
     }
