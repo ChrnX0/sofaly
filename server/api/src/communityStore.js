@@ -19,7 +19,16 @@ export class Community extends DurableObject {
       this.sql.exec('INSERT INTO reports (lesson, home, day) VALUES (?, ?, ?) ON CONFLICT(lesson, home) DO UPDATE SET day = excluded.day', l, home, day);
     }
     this.sql.exec('DELETE FROM reports WHERE day < ?', day - WINDOW_DAYS);
+    // O texto de privacidade promete apagar depois de 14 dias; sem alarme isso só acontecia no próximo relato.
+    if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(now + DAY_MS);
     return { ok: true };
+  }
+
+  // Todo dia: apaga o que passou da janela; reagenda só se ainda sobrou linha.
+  async alarm(now = Date.now()) {
+    const day = Math.floor(now / DAY_MS);
+    this.sql.exec('DELETE FROM reports WHERE day < ?', day - WINDOW_DAYS);
+    if (this.sql.exec('SELECT COUNT(*) AS n FROM reports').one().n > 0) await this.ctx.storage.setAlarm(now + DAY_MS);
   }
 
   async list(now = Date.now()) {
