@@ -171,16 +171,16 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **A player that plays everything.** Dolby (AC3, E-AC3), DTS and TrueHD sound, and Blu-ray, DVD and anime subtitles, without installing Kodi or VLC. <sub>Press ▼ during a video for audio, subtitles and subtitle size.</sub>
 - **Picks up where you stopped.** Movies and episodes come back at the right spot. The next episode starts after 10 seconds, and after 3 in a row the TV asks if you're still watching. <sub>Works by itself.</sub>
 - **Skip intro.** When a series' intro is known, “Skip intro · OK” shows up. You can also mark the intro once and the TV remembers. <sub>On out of the box.</sub>
-- **Preferred audio and subtitles.** Original with subtitles or dubbed, chosen once and remembered per title. Subtitles from the internet when the file has none. <sub>TV and movies › Audio and subtitles.</sub>
+- **Preferred audio and subtitles.** Original with subtitles or dubbed, chosen once and remembered per title. Subtitles from the internet when the file has none. <sub>TV and movies › Preferred audio.</sub>
 - **Movies without judder.** The TV switches to 24 Hz while a movie plays, so camera pans stay smooth. <sub>Turns on with the movie; the screen blinks black for a second.</sub>
 - **See and hear better.** Subtitles on a black box or in yellow, “Clearer voice” that brings out speech, and “Even volume” that tames loud movies and lifts quiet ones. <sub>In the player's ▼ menu.</sub>
 - **Automatic subtitles.** When the movie's audio isn't in your language, the TV looks for a subtitle online by itself. <sub>Automatic: no need to pick it. Settings › TV and movies.</sub>
 - **Full movie pages.** Poster, rating, cast, trailer, age rating and the movie's collection on a beautiful page, in large text. With “Who is that actor?”: photo, character and other work. <sub>OK on a movie or series.</sub>
-- **Your Trakt and Simkl lists.** What you want to watch and what you've watched, synced with your account and your other devices. <sub>Sign in with the QR in TV and movies › Services.</sub>
+- **Your Trakt and Simkl lists.** What you want to watch and what you've watched, synced with your account and your other devices. <sub>Sign in with the QR in TV and movies › Movie and series services.</sub>
 - **One search for everything.** Finds movies, series, stations and apps at once, and carries the same search to YouTube, Netflix or Prime Video. <sub>In the top bar, or by voice.</sub>
 - **Two subtitles at once.** For example, your language at the bottom and the original on top, to learn or to watch together. <sub>Player ▼ menu › Subtitles.</sub>
 - **Louder dialogue.** When 5.1 sound becomes stereo, speech stays in front and explosions don't drown out voices. <sub>Player ▼ menu.</sub>
-- **No spoilers and a second language.** The summary of an episode you haven't seen stays hidden. No audio or subtitles in your language? The second one you chose comes in.
+- **No spoilers and a second language.** The summary of an episode you haven't seen stays hidden. No audio or subtitles in your language? The second one you chose comes in. <sub>TV and movies › Second language.</sub>
 
 </details>
 
@@ -225,7 +225,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Gentle shutdown.** The sleep timer dims the screen and lowers the volume in the last 5 minutes, so nobody wakes up at the cut. <sub>Timer tile in the quick panel.</sub>
 - **Turns off if nobody's watching.** After the time you pick without a key press, the TV asks in large text whether you're still watching, and then sleeps. <sub>Screen and power › Turn off when idle.</sub>
 - **Ready-made scenes.** Sleep, Soap opera and Match set up the TV in one go (sound, screen and notices). One OK applies, another undoes. <sub>Quick panel.</sub>
-- **Automations.** At a set time, when a button is pressed or when something happens (the movie paused, everyone left, rain is coming): the TV opens an app, runs a scene or turns off. <sub>House and automations › Automations.</sub>
+- **Automations.** At a set time, when a button is pressed or when something happens (the movie paused, everyone left, rain is coming): the TV opens an app, runs a scene or turns off. <sub>Home and automations › Automations.</sub>
 - **Home Assistant on the TV.** Lights, plugs, fans, covers, air conditioning and scenes, right from the couch. It talks to your server on your network, with no cloud in between. <sub>Hold HOME.</sub>
 - **Who's at the door.** When the doorbell rings, the camera's snapshot pops up over whatever you're watching. <sub>With Home Assistant.</sub>
 - **Sleeps when everyone leaves.** With a UniFi router, the TV notices that the household's phones have left and goes to sleep. <sub>Screen and power › More options.</sub>
@@ -276,10 +276,10 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>Phone and computer</b> · The TV talks to the devices at home. (12)</summary>
 
-- **Panel on your phone and computer.** Remote control, typing with accents, a live view of the TV screen, screensaver photos, the board and backups, from the browser of any device at home. <sub>Remote access › Sign in from the phone (QR).</sub>
+- **Panel on your phone and computer.** Remote control, typing with accents, a live view of the TV screen, screensaver photos, the board and backups, from the browser of any device at home. <sub>Remote access › Sign in from your phone.</sub>
 - **Ask the TV.** Type or say “open YouTube”, “remind me in 7 minutes”, “turn off in 30 minutes” and the TV does it. <sub>In the panel on the phone.</sub>
 - **Share from your phone.** Installed as an app, the panel shows up in Share: a YouTube video opens on the TV, a link opens on the TV and a text becomes a message. <sub>Share › Sofaly.</sub>
-- **The TV as a network drive.** Copy files to the TV by dragging them: on Windows it shows up in This PC like a phone; on Mac, Linux and phones, over secure WebDAV. <sub>Remote access › Show as a network drive.</sub>
+- **The TV as a network drive.** Copy files to the TV by dragging them: on Windows it shows up in This PC like a phone; on Mac, Linux and phones, over secure WebDAV. <sub>Remote access › Show the TV as a network drive.</sub>
 - **Shortcut on Windows.** The TV shows up in Explorer's Network with a shortcut that opens the panel, even if its IP changes. <sub>On whenever the panel is on.</sub>
 - **Continue on another TV.** Stopped in the living room? Send it to the bedroom: the other TV shows “Continue where you stopped?” and opens at the same spot. <sub>Player menu › Send to another TV.</sub>
 - **Watch together.** Two homes watch the same thing at the same time: pause here, it pauses there, with reactions in the corner. <sub>Invite between family TVs.</sub>
@@ -298,14 +298,14 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **A copy in the cloud.** Copies also go to your Google Drive, OneDrive, Dropbox, Box, NAS or USB drive. Locked: not even the cloud can read them. <sub>System › Automatic backup.</sub>
 - **Overnight maintenance.** Clears leftovers, repairs permissions and reschedules alarms while you sleep. <sub>Runs by itself.</sub>
 - **TV diagnosis.** Internet, DNS and why an app stopped, all at once and in sentences you can understand. <sub>“Hey Google, open TV diagnosis”.</sub>
-- **Internet speed test.** Measures your internet speed in one tap, in plain words. Wi-Fi signal and latency are in Diagnostics. <sub>Settings › Advanced › Network.</sub>
+- **Internet speed test.** Measures your internet speed in one tap, in plain words. Wi-Fi signal and latency are in Diagnostics. <sub>Settings › System › Advanced › Network.</sub>
 - **How this TV is doing.** The TV measures its own numbers (time to open, crashes, alarms on time) and shows them on one screen. Nothing leaves your home. <sub>System › How this TV is doing.</sub>
 - **Safe mode.** If a new version misbehaves right after installing, the TV falls back to a safe mode and shows the way out. <sub>Shows up only when needed.</sub>
 - **What changed.** Each version explains what changed and brings a short checklist to try with the remote. <sub>System › What changed.</sub>
 - **Report a problem.** Tell what happened with the remote or from the phone; the TV gathers what's needed, nothing personal. <sub>System › Report a problem.</sub>
 - **Wi-Fi that comes back by itself.** If Wi-Fi doesn't come back after an outage, the TV reconnects on its own.
 - **No internet, no scare.** The home screen tells you in one line what still works while the internet is down.
-- **Clean up factory apps.** Moves out of the way the apps that came with the TV and you don't use, with undo, and shows the measured before and after. <sub>System › Cleanup.</sub>
+- **Clean up factory apps.** Moves out of the way the apps that came with the TV and you don't use, with undo, and shows the measured before and after. <sub>System › Advanced › Preinstalled app cleanup.</sub>
 
 </details>
 

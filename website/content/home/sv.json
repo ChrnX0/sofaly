@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Startskärmen säger på en rad vad som fortfarande fungerar medan internet är nere.",
  "Limpeza de apps de fábrica": "Rensa fabriksappar",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Flyttar undan apparna som kom med tv:n och som du inte använder, med ångra, och visar uppmätt före och efter.",
- "Sistema › Limpeza.": "System › Rensning.",
  "PIN para mexer na tela inicial": "PIN-kod för att ändra startskärmen",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Ingen stökar till din skärm: att flytta, dölja eller byta frågar efter PIN-koden.",
  "Já na TV:": "Redan på tv:n:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Lyssna › Radio › Ljud för sömn.",
  "Transmitir para outra TV": "Skicka till en annan TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Livekanalen eller radion som spelas går till en annan TV hemma, från mobilen eller panelen. Från panelen går även foton och videor.",
- "No controle do app do celular ou no painel.": "På fjärrkontrollen i mobilappen eller i panelen."
+ "No controle do app do celular ou no painel.": "På fjärrkontrollen i mobilappen eller i panelen.",
+ "TV e filmes › Segundo idioma.": "Tv och filmer › Andra språk.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Avancerat › Rensning av förinstallerade appar."
 }

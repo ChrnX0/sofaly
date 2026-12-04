@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "ネットが戻るまでの間に使えるものを、ホーム画面が1行で教えてくれます。",
  "Limpeza de apps de fábrica": "プリインストールアプリの整理",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "テレビに最初から入っていて使わないアプリを、元に戻せる形で片付け、計測した前後の差を表示します。",
- "Sistema › Limpeza.": "システム › 整理。",
  "PIN para mexer na tela inicial": "ホーム画面の変更に PIN",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "誰もあなたの画面を散らかせません：移動・非表示・入れ替えには PIN が必要。",
  "Já na TV:": "テレビではすでに：",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "聴く › ラジオ › 睡眠サウンド.",
  "Transmitir para outra TV": "別のテレビに送る",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "ライブのチャンネルや再生中のラジオを、スマホやパネルから家の別のテレビに送れます。パネルからは写真や動画も送れます。",
- "No controle do app do celular ou no painel.": "スマホアプリのリモコン、またはパネルから。"
+ "No controle do app do celular ou no painel.": "スマホアプリのリモコン、またはパネルから。",
+ "TV e filmes › Segundo idioma.": "TV と映画 › 第2言語。",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "システム › 詳細 › プリインストールアプリの整理。"
 }

@@ -56,7 +56,6 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Для оренди: гості користуються телевізором, а ваші речі лишаються прибраними й повертаються наприкінці перебування.",
  "Cuidar de longe": "Турбота здалеку",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Той, хто живе сам, просить допомоги, утримуючи кнопку, і телефон того, хто доглядає, отримує сповіщення. Вмикається лише за згоди мешканця, наданої на самому телевізорі.",
- "Família › Cuidar de longe.": "Родина › Турбота здалеку.",
  "Fale com a TV pelo Claude": "Говоріть із телевізором через Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Спілкуйтеся з телевізором через Claude: він розповідає, що зараз іде, відкриває застосунки й налаштовує різне. QR-код на екрані, без ключа й пароля.",
  "Acesso remoto › Claude pela internet.": "Віддалений доступ › Claude через інтернет.",
@@ -75,7 +74,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Головний екран одним рядком каже, що й далі працює, поки інтернет не повернувся.",
  "Limpeza de apps de fábrica": "Прибирання заводських застосунків",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Прибирає з дороги застосунки, що прийшли з телевізором і якими ви не користуєтеся, з можливістю скасувати, і показує виміряне «до» і «після».",
- "Sistema › Limpeza.": "Система › Очищення.",
  "PIN para mexer na tela inicial": "PIN для змін головного екрана",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Ніхто не зіпсує ваш екран: переміщення, приховування чи заміна потребують PIN.",
  "Já na TV:": "Уже на телевізорі:",
@@ -112,5 +110,8 @@
  "Ouvir › Rádio › Sons para dormir.": "Слухати › Радіо › Звуки для сну.",
  "Transmitir para outra TV": "Надіслати на інший телевізор",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Прямий ефір або радіо, що грає, переходить на інший телевізор у домі, з телефона чи з панелі. З панелі можна надіслати й фото та відео.",
- "No controle do app do celular ou no painel.": "На пульті в застосунку телефона або в панелі."
+ "No controle do app do celular ou no painel.": "На пульті в застосунку телефона або в панелі.",
+ "TV e filmes › Segundo idioma.": "ТБ і фільми › Друга мова.",
+ "Família › Cuidar de longe.": "Сім'я › Турбота на відстані.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Система › Додатково › Очищення попередньо встановлених застосунків."
 }

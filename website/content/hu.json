@@ -323,17 +323,17 @@
     "card-moon": [
       "Holdfázis",
       "A ma esti Hold, és hogy mekkora része világos, magán a TV-n kiszámolva, internet nélkül.",
-      "Az előrejelzésben, a képernyővédőn és éjjel az időjárás ikonján. Beállítások › Megjelenés."
+      "Az előrejelzésben, a képernyővédőn és éjjel az időjárás ikonján. Beállítások › Kezdőképernyő."
     ],
     "card-countdown": [
       "Visszaszámlálás",
       "Hány nap van hátra az Ön által választott dátumig vagy a következő ünnepnapig.",
-      "A képernyő tetején lévő szigetben. Beállítások › Megjelenés."
+      "A képernyő tetején lévő szigetben. Beállítások › Kezdőképernyő."
     ],
     "card-reminder": [
       "Otthoni emlékeztető",
       "Egy jegyzet, amely a választott napokon visszatér: szelektív hulladék napja, gyógyszer, egy óra.",
-      "A képernyő tetején lévő szigetben. Beállítások › Megjelenés."
+      "A képernyő tetején lévő szigetben. Beállítások › Kezdőképernyő."
     ],
     "card-status": [
       "Szolgáltatása állapota",
@@ -343,7 +343,7 @@
     "card-rates": [
       "Mai árfolyamok",
       "Pénznemek, bitcoin és ether mai értéken, nyílt hivatalos forrásokból.",
-      "Az időjárás mellett, a felső sávban. Beállítások › Megjelenés."
+      "Az időjárás mellett, a felső sávban. Beállítások › Kezdőképernyő."
     ],
     "card-match": [
       "Csapata következő meccse",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Előnyben részesített hang és felirat",
       "Eredeti felirattal vagy szinkronnal, egyszer kiválasztva és címenként megjegyezve. Feliratok az internetről, ha a fájlban nincs.",
-      "TV és filmek › Hang és feliratok."
+      "TV és filmek › Előnyben részesített hang."
     ],
     "easy-viewing": [
       "Jobb látás és hallás",
@@ -398,7 +398,7 @@
     "lists": [
       "Trakt- és Simkl-listái",
       "Amit meg szeretne nézni, és amit már megnézett, szinkronban a fiókjával és a többi eszközével.",
-      "Jelentkezzen be QR-kóddal a TV és filmek › Szolgáltatások menüben."
+      "Jelentkezzen be QR-kóddal a TV és filmek › Film- és sorozatszolgáltatások."
     ],
     "search": [
       "Egy keresés mindenre",
@@ -503,7 +503,7 @@
     "automations": [
       "Automatizálások",
       "Megadott időpontban, gombnyomásra vagy ha valami történik (szünetel a film, mindenki elment, eső jön): a TV megnyit egy alkalmazást, lefuttat egy jelenetet, vagy kikapcsol.",
-      "Otthon és automatizálások › Automatizálások."
+      "Otthon és automatizálás › Automatizálások."
     ],
     "home-assistant": [
       "Home Assistant a TV-n",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel a telefonján és a számítógépén",
       "Távirányító, ékezetes gépelés, a TV képernyőjének élő képe, képernyővédő-fotók, a tábla és a mentések, bármely otthoni eszköz böngészőjéből.",
-      "Távoli hozzáférés › Bejelentkezés a telefonról (QR)."
+      "Távoli hozzáférés › Bejelentkezés a telefonjáról."
     ],
     "ask-tv": [
       "Kérdezze a TV-t",
@@ -638,7 +638,7 @@
     "network-drive": [
       "A TV mint hálózati meghajtó",
       "Másoljon fájlokat a TV-re áthúzással: Windowson az Ez a gép mappában jelenik meg, mint egy telefon; Macen, Linuxon és telefonokon biztonságos WebDAV-on keresztül.",
-      "Távoli hozzáférés › Megjelenítés hálózati meghajtóként."
+      "Távoli hozzáférés › A TV megjelenítése hálózati meghajtóként."
     ],
     "windows": [
       "Parancsikon Windowson",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Mi változott",
       "Minden verzió elmagyarázza, mi változott, és egy rövid ellenőrzőlistát hoz a távirányítós kipróbáláshoz.",
-      "Rendszer › Mi változott."
+      "Rendszer › Újdonságok."
     ],
     "report": [
       "Probléma bejelentése",
@@ -758,7 +758,7 @@
     "motion": [
       "A TV-hez illő animációk",
       "Az erős TV-k mindent animálnak; az egyszerűbbek csak azt, amit kiválasztott, és maguktól lassítanak, ha kiesnek képkockák.",
-      "Beállítások › Megjelenés."
+      "Beállítások › Képernyő és energia."
     ],
     "frame-rate": [
       "Filmek akadozás nélkül",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Internetsebesség-teszt",
       "Egy koppintással méri az internetét, és közérthetően mutatja a Wi-Fi-jelet, a késleltetést és a sebességet.",
-      "Beállítások › Haladó › Hálózat."
+      "Beállítások › Rendszer › Haladó › Hálózat."
     ]
   },
   "plans_page": {

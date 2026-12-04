@@ -59,7 +59,6 @@
  "Família › Cuidar de longe.": "Familie › Grijă de la distanță.",
  "Fale com a TV pelo Claude": "Vorbește cu televizorul prin Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Discută cu televizorul prin Claude: îți spune ce rulează, deschide aplicații și ajustează lucruri. Un cod QR pe ecran, fără cheie și fără parolă.",
- "Acesso remoto › Claude pela internet.": "Acces de la distanță › Claude prin internet.",
  "Teclado do celular": "Tastatura telefonului",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "S-a deschis un câmp de text pe televizor? Tastatura apare pe telefonul tău.",
  "Liga sozinho com o painel.": "Pornește singur odată cu panoul.",
@@ -75,7 +74,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Ecranul principal îți spune pe un rând ce funcționează în continuare cât internetul nu revine.",
  "Limpeza de apps de fábrica": "Curățarea aplicațiilor din fabrică",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Dă la o parte aplicațiile venite cu televizorul pe care nu le folosești, cu anulare, și arată diferența măsurată înainte și după.",
- "Sistema › Limpeza.": "Sistem › Curățenie.",
  "PIN para mexer na tela inicial": "PIN pentru a schimba ecranul principal",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Nimeni nu-ți strică ecranul: mutarea, ascunderea sau schimbarea cer PIN-ul.",
  "Já na TV:": "Deja pe televizor:",
@@ -112,5 +110,8 @@
  "Ouvir › Rádio › Sons para dormir.": "Ascultare › Radio › Sunete pentru somn.",
  "Transmitir para outra TV": "Trimite pe alt televizor",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Canalul live sau radioul care cântă trece pe alt televizor din casă, de pe telefon sau din panou. Din panou merg și poze și videoclipuri.",
- "No controle do app do celular ou no painel.": "Pe telecomanda din aplicația de telefon sau în panou."
+ "No controle do app do celular ou no painel.": "Pe telecomanda din aplicația de telefon sau în panou.",
+ "TV e filmes › Segundo idioma.": "TV și filme › A doua limbă.",
+ "Acesso remoto › Claude pela internet.": "Acces la distanță › Claude prin internet.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistem › Avansat › Curățarea aplicațiilor preinstalate."
 }

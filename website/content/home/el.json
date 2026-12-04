@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Η αρχική οθόνη σας λέει σε μία γραμμή τι λειτουργεί ακόμα όσο το internet είναι πεσμένο.",
  "Limpeza de apps de fábrica": "Καθαρισμός εργοστασιακών εφαρμογών",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Βγάζει από τη μέση τις εφαρμογές που ήρθαν με την τηλεόραση και δεν χρησιμοποιείτε, με αναίρεση, και δείχνει το μετρημένο πριν και μετά.",
- "Sistema › Limpeza.": "Σύστημα › Καθαρισμός.",
  "PIN para mexer na tela inicial": "PIN για αλλαγές στην αρχική οθόνη",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Κανείς δεν ανακατεύει την οθόνη σας: η μετακίνηση, η απόκρυψη ή η αλλαγή ζητούν το PIN.",
  "Já na TV:": "Ήδη στην τηλεόραση:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Ακούω › Ραδιόφωνο › Ήχοι για ύπνο.",
  "Transmitir para outra TV": "Αποστολή σε άλλη τηλεόραση",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Το ζωντανό κανάλι ή το ραδιόφωνο που παίζει περνά σε άλλη τηλεόραση του σπιτιού, από το κινητό ή τον πίνακα. Από τον πίνακα πηγαίνουν και φωτογραφίες και βίντεο.",
- "No controle do app do celular ou no painel.": "Στο τηλεχειριστήριο της εφαρμογής του κινητού ή στον πίνακα."
+ "No controle do app do celular ou no painel.": "Στο τηλεχειριστήριο της εφαρμογής του κινητού ή στον πίνακα.",
+ "TV e filmes › Segundo idioma.": "TV και ταινίες › Δεύτερη γλώσσα.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Σύστημα › Για προχωρημένους › Καθαρισμός προεγκατεστημένων εφαρμογών."
 }

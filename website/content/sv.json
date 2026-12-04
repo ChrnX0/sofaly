@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Föredraget ljud och undertexter",
       "Original med undertexter eller dubbat, valt en gång och ihågkommet per titel. Undertexter från internet när filen saknar.",
-      "Tv och filmer › Ljud och undertexter."
+      "Tv och filmer › Föredraget ljud."
     ],
     "easy-viewing": [
       "Se och hör bättre",
@@ -398,7 +398,7 @@
     "lists": [
       "Dina listor i Trakt och Simkl",
       "Det du vill se och det du har sett, synkat med ditt konto och dina andra enheter.",
-      "Logga in med QR-koden i Tv och filmer › Tjänster."
+      "Logga in med QR-koden i Tv och filmer › Tjänster för filmer och serier."
     ],
     "search": [
       "En sökning för allt",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel på mobilen och datorn",
       "Fjärrkontroll, skrivande med accenter, en livebild av tv-skärmen, skärmsläckarfoton, tavlan och säkerhetskopior, från webbläsaren på vilken enhet som helst hemma.",
-      "Fjärråtkomst › Logga in från mobilen (QR)."
+      "Fjärråtkomst › Logga in från telefonen."
     ],
     "ask-tv": [
       "Fråga tv:n",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Tv:n som nätverksenhet",
       "Kopiera filer till tv:n genom att dra dem: på Windows visas den i Den här datorn som en mobil; på Mac, Linux och mobiler via säker WebDAV.",
-      "Fjärråtkomst › Visa som nätverksenhet."
+      "Fjärråtkomst › Visa tv:n som nätverksenhet."
     ],
     "windows": [
       "Genväg på Windows",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Vad som har ändrats",
       "Varje version förklarar vad som har ändrats och har med en kort checklista att prova med fjärrkontrollen.",
-      "System › Vad som har ändrats."
+      "System › Vad som ändrats."
     ],
     "report": [
       "Rapportera ett problem",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Hastighetstest för internet",
       "Mäter din internethastighet med ett tryck, i klartext. Wifi-signal och fördröjning finns i Diagnostik.",
-      "Inställningar › Avancerat › Nätverk."
+      "Inställningar › System › Avancerat › Nätverk."
     ]
   },
   "plans_page": {

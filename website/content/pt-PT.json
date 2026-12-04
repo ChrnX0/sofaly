@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Áudio e legenda preferidos",
       "Original com legenda ou dobrado, escolhido uma vez e lembrado por título. Legendas da internet quando o ficheiro não tem.",
-      "TV e filmes › Áudio e legendas."
+      "TV e filmes › Áudio preferido."
     ],
     "easy-viewing": [
       "Ver e ouvir melhor",
@@ -398,7 +398,7 @@
     "lists": [
       "Suas listas do Trakt e do Simkl",
       "O que quer ver e o que já viu, sincronizado com a sua conta e com os outros aparelhos.",
-      "Entre pelo QR em TV e filmes › Serviços."
+      "Entre pelo QR em TV e filmes › Serviços de filmes e séries."
     ],
     "search": [
       "Uma pesquisa para tudo",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Desliga se ninguém está a ver",
       "Depois do tempo que escolher sem tocar no comando, a TV pergunta em letra grande se ainda está a ver e desliga.",
-      "Ecrã e energia › Desligar sem uso."
+      "Ecrã e energia › Desligar a TV sem uso."
     ],
     "recipes": [
       "Cenas prontas",
@@ -638,7 +638,7 @@
     "network-drive": [
       "A TV como unidade de rede",
       "Copie ficheiros para a TV a arrastar: no Windows ela aparece em Este Computador como um telemóvel; no Mac, no Linux e no telemóvel, por WebDAV seguro.",
-      "Acesso remoto › Mostrar como unidade de rede."
+      "Acesso remoto › Mostrar a TV como unidade de rede."
     ],
     "windows": [
       "Atalho no Windows",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Como esta TV está indo",
       "A TV mede os próprios números (tempo para abrir, quedas, alarmes no horário) e mostra numa ecrã só. Nada sai da sua casa.",
-      "Sistema › Como esta TV está indo."
+      "Sistema › Como está esta TV."
     ],
     "safe-mode": [
       "Modo seguro",
@@ -698,7 +698,7 @@
     "report": [
       "Relatar um problema",
       "Conte o que aconteceu com o comando ou pelo telemóvel; a TV junta o que precisa, sem nada pessoal.",
-      "Sistema › Relatar problema."
+      "Sistema › Comunicar um problema."
     ],
     "languages": [
       "27 línguas",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Teste de velocidade",
       "Mede a velocidade da sua internet num toque, em palavras simples. O sinal Wi-Fi e a latência ficam no Diagnóstico.",
-      "Definições › Avançado › Rede."
+      "Definições › Sistema › Avançado › Rede."
     ]
   },
   "plans_page": {

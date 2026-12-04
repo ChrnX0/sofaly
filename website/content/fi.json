@@ -308,7 +308,7 @@
     "now-playing": [
       "Nyt soi",
       "Saari ylhäällä soivan sisällön kannella ja nimellä. OK keskeyttää tai jatkaa, OK:n pitäminen avaa sovelluksen.",
-      "Kytke päälle kohdassa Aloitusnäyttö › Lisää vaihtoehtoja."
+      "Kytke päälle kohdassa Aloitusnäyttö › Lisää valintoja."
     ],
     "themes": [
       "Teemat ja taustat",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Ensisijainen ääni ja tekstitys",
       "Alkuperäinen tekstityksellä tai dubattu, valittu kerran ja muistettu nimikkeittäin. Tekstitykset internetistä, kun tiedostossa ei ole niitä.",
-      "TV ja elokuvat › Ääni ja tekstitykset."
+      "TV ja elokuvat › Ensisijainen ääni."
     ],
     "easy-viewing": [
       "Näe ja kuule paremmin",
@@ -398,7 +398,7 @@
     "lists": [
       "Trakt- ja Simkl-listasi",
       "Mitä haluat katsoa ja mitä olet katsonut, synkronoituna tiliisi ja muihin laitteisiisi.",
-      "Kirjaudu QR-koodilla kohdassa TV ja elokuvat › Palvelut."
+      "Kirjaudu QR-koodilla kohdassa TV ja elokuvat › Elokuva- ja sarjapalvelut."
     ],
     "search": [
       "Yksi haku kaikkeen",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Sammuu, jos kukaan ei katso",
       "Kun valitsemasi aika on kulunut ilman näppäinpainallusta, TV kysyy isolla tekstillä, katsotko yhä, ja menee sitten lepotilaan.",
-      "Näyttö ja virta › Sammuta käyttämättömänä."
+      "Näyttö ja virta › Sammuta, kun toimeton."
     ],
     "recipes": [
       "Valmiit tilanteet",
@@ -518,7 +518,7 @@
     "presence": [
       "Nukkuu, kun kaikki lähtevät",
       "UniFi-reitittimen kanssa TV huomaa, että perheen puhelimet ovat lähteneet, ja menee lepotilaan.",
-      "Näyttö ja virta › Lisää vaihtoehtoja."
+      "Näyttö ja virta › Lisää valintoja."
     ],
     "voice": [
       "Ääni-pikakomennot",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Yösuodatin",
       "Illalla näyttö muuttuu lämpimämmäksi ja silmille pehmeämmäksi.",
-      "Näyttö ja virta › Lisää vaihtoehtoja."
+      "Näyttö ja virta › Lisää valintoja."
     ],
     "recap": [
       "Viikkokooste",
       "Sunnuntai-iltana kortti, jossa on ruutuaika sovelluksittain, käytetty internet ja verkkokatkokset.",
-      "Näyttö ja virta › Lisää vaihtoehtoja."
+      "Näyttö ja virta › Lisää valintoja."
     ],
     "profiles": [
       "Profiili jokaiselle",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Nukkumaanmenoaika",
       "Valitsemiesi tuntien aikana vain sallitut sovellukset aukeavat ja äänenvoimakkuudella on katto.",
-      "Perhe › Lisää vaihtoehtoja."
+      "Perhe › Lisää valintoja."
     ],
     "screen-time": [
       "Päivittäinen ruutuaika",
       "Päivittäinen TV-raja valitsemallesi.",
-      "Perhe › Lisää vaihtoehtoja."
+      "Perhe › Lisää valintoja."
     ],
     "guest": [
       "Vierastila",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Vieras-Wi-Fi",
       "Kirjoita salasana kerran; vieraat skannaavat QR-koodin TV:stä ja pääsevät verkkoon.",
-      "Perhe › Vieras-Wi-Fi."
+      "Perhe › Vieraiden Wi-Fi."
     ],
     "family-board": [
       "Perheen taulu",
@@ -638,7 +638,7 @@
     "network-drive": [
       "TV verkkoasemana",
       "Kopioi tiedostoja TV:hen vetämällä: Windowsissa se näkyy kohdassa Tämä tietokone kuten puhelin; Macilla, Linuxilla ja puhelimilla suojatun WebDAVin kautta.",
-      "Etäkäyttö › Näytä verkkoasemana."
+      "Etäkäyttö › Näytä TV verkkoasemana."
     ],
     "windows": [
       "Pikakuvake Windowsissa",
@@ -663,12 +663,12 @@
     "backup": [
       "Lukittu varmuuskopio, joka yö",
       "Kun TV on joutilaana, täysi varmuuskopio lukittuna salasanallasi. 7 viimeisintä säilytetään, ja joka yö TV tarkistaa, että palautus onnistuisi.",
-      "Järjestelmä › Automaattinen varmuuskopio."
+      "Järjestelmä › Automaattinen varmuuskopiointi."
     ],
     "cloud-backup": [
       "Kopio pilveen",
       "Kopiot menevät myös Google Driveen, OneDriveen, Dropboxiin, Boxiin, NAS:iin tai USB-asemalle. Lukittuina: edes pilvi ei voi lukea niitä.",
-      "Järjestelmä › Automaattinen varmuuskopio."
+      "Järjestelmä › Automaattinen varmuuskopiointi."
     ],
     "maintenance": [
       "Yöllinen huolto",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Mitä muuttui",
       "Jokainen versio kertoo, mitä muuttui, ja tuo lyhyen tarkistuslistan kokeiltavaksi kaukosäätimellä.",
-      "Järjestelmä › Mitä muuttui."
+      "Järjestelmä › Mikä muuttui."
     ],
     "report": [
       "Ilmoita ongelmasta",
@@ -718,7 +718,7 @@
     "read-aloud": [
       "Lue ääneen",
       "TV sanoo, mikä on kohdistettuna, ja navigointiäänet kertovat, missä olet.",
-      "Aloitusnäyttö › Lisää vaihtoehtoja."
+      "Aloitusnäyttö › Lisää valintoja."
     ],
     "contrast": [
       "Korkea kontrasti",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Internetin nopeustesti",
       "Mittaa internetisi nopeuden yhdellä napautuksella, selkokielellä. Wi-Fi-signaali ja viive ovat Diagnostiikassa.",
-      "Asetukset › Lisäasetukset › Verkko."
+      "Asetukset › Järjestelmä › Lisäasetukset › Verkko."
     ]
   },
   "plans_page": {

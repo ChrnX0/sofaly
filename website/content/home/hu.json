@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "A kezdőképernyő egy sorban elmondja, mi működik még, amíg nincs internet.",
  "Limpeza de apps de fábrica": "Gyári alkalmazások eltakarítása",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Félreteszi a TV-vel érkezett, nem használt alkalmazásokat, visszavonási lehetőséggel, és megmutatja a mért előtte-utána állapotot.",
- "Sistema › Limpeza.": "Rendszer › Takarítás.",
  "PIN para mexer na tela inicial": "PIN a kezdőképernyő módosításához",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Senki nem forgatja fel a képernyőjét: az áthelyezés, elrejtés vagy csere PIN-t kér.",
  "Já na TV:": "Már a TV-n:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Hallgatni › Rádió › Altató hangok.",
  "Transmitir para outra TV": "Küldés másik tévére",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Az élő csatorna vagy a szóló rádió átkerül egy másik otthoni tévére, telefonról vagy a panelről. A panelről fotók és videók is.",
- "No controle do app do celular ou no painel.": "A telefonos app távirányítóján vagy a panelen."
+ "No controle do app do celular ou no painel.": "A telefonos app távirányítóján vagy a panelen.",
+ "TV e filmes › Segundo idioma.": "TV és filmek › Második nyelv.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Rendszer › Haladó › Előtelepített alkalmazások takarítása."
 }

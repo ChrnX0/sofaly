@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Het startscherm zegt in één regel wat nog werkt zolang het internet weg is.",
  "Limpeza de apps de fábrica": "Fabrieksapps opruimen",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Zet de apps die met de tv meekwamen en die je niet gebruikt uit de weg, met ongedaan maken, en toont het gemeten verschil tussen voor en na.",
- "Sistema › Limpeza.": "Systeem › Opruimen.",
  "PIN para mexer na tela inicial": "Pincode om het startscherm te wijzigen",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Niemand gooit je scherm overhoop: verplaatsen, verbergen of verwisselen vraagt om de pincode.",
  "Já na TV:": "Al op de tv:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Luisteren › Radio › Slaapgeluiden.",
  "Transmitir para outra TV": "Naar een andere tv sturen",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "De live zender of de radio die speelt gaat naar een andere tv in huis, via de telefoon of het paneel. Via het paneel ook foto's en video's.",
- "No controle do app do celular ou no painel.": "Op de afstandsbediening in de telefoon-app of in het paneel."
+ "No controle do app do celular ou no painel.": "Op de afstandsbediening in de telefoon-app of in het paneel.",
+ "TV e filmes › Segundo idioma.": "Tv en films › Tweede taal.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Systeem › Geavanceerd › Opruimen van voorgeïnstalleerde apps."
 }

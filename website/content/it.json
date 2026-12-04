@@ -308,7 +308,7 @@
     "now-playing": [
       "In riproduzione",
       "Un'isola in alto con copertina e titolo di ciò che sta suonando. OK mette in pausa o riprende, tenere premuto OK apre l'app.",
-      "Attivala in Home › Altre opzioni."
+      "Attivala in Schermata Home › Altre opzioni."
     ],
     "themes": [
       "Temi e sfondi",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Audio e sottotitoli preferiti",
       "Originale con sottotitoli o doppiato, scelto una volta e ricordato per ogni titolo. Sottotitoli da internet quando il file non li ha.",
-      "TV e film › Audio e sottotitoli."
+      "TV e film › Audio preferito."
     ],
     "easy-viewing": [
       "Vedere e sentire meglio",
@@ -398,7 +398,7 @@
     "lists": [
       "Le tue liste Trakt e Simkl",
       "Quello che vuoi vedere e quello che hai visto, sincronizzato con il tuo account e gli altri dispositivi.",
-      "Accedi con il QR in TV e film › Servizi."
+      "Accedi con il QR in TV e film › Servizi per film e serie."
     ],
     "search": [
       "Una ricerca per tutto",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Si spegne se nessuno guarda",
       "Dopo il tempo che scegli senza premere tasti, la TV chiede con testo grande se stai ancora guardando, poi va a dormire.",
-      "Schermo e alimentazione › Spegni se inattiva."
+      "Schermo ed energia › Spegni se inattiva."
     ],
     "recipes": [
       "Scene pronte",
@@ -518,7 +518,7 @@
     "presence": [
       "Dorme quando escono tutti",
       "Con un router UniFi, la TV si accorge che i telefoni di casa sono usciti e va a dormire.",
-      "Schermo e alimentazione › Altre opzioni."
+      "Schermo ed energia › Altre opzioni."
     ],
     "voice": [
       "Scorciatoie vocali",
@@ -543,7 +543,7 @@
     "rain-alert": [
       "Avviso pioggia",
       "Un avviso sopra la tua app quando sta per piovere. È ora di ritirare il bucato.",
-      "Home › Meteo."
+      "Schermata Home › Meteo."
     ],
     "screensaver": [
       "Un salvaschermo che vale la pena",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filtro notturno",
       "Di notte lo schermo diventa più caldo e più riposante per gli occhi.",
-      "Schermo e alimentazione › Altre opzioni."
+      "Schermo ed energia › Altre opzioni."
     ],
     "recap": [
       "Riepilogo settimanale",
       "Domenica sera, una scheda con il tempo davanti allo schermo per app, internet usato e cadute della rete.",
-      "Schermo e alimentazione › Altre opzioni."
+      "Schermo ed energia › Altre opzioni."
     ],
     "profiles": [
       "Un profilo per ognuno",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Pannello su telefono e computer",
       "Telecomando, scrittura con accenti, schermo della TV dal vivo, foto del salvaschermo, bacheca e backup, dal browser di qualsiasi dispositivo di casa.",
-      "Accesso remoto › Entra dal telefono (QR)."
+      "Accesso remoto › Accedi dal telefono."
     ],
     "ask-tv": [
       "Chiedi alla TV",
@@ -638,7 +638,7 @@
     "network-drive": [
       "La TV come unità di rete",
       "Copia file sulla TV trascinandoli: su Windows compare in Questo PC come un telefono; su Mac, Linux e telefoni, via WebDAV sicuro.",
-      "Accesso remoto › Mostra come unità di rete."
+      "Accesso remoto › Mostra la TV come unità di rete."
     ],
     "windows": [
       "Collegamento su Windows",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Come sta questa TV",
       "La TV misura i propri numeri (tempo di apertura, arresti, sveglie puntuali) e li mostra in una schermata. Niente esce da casa.",
-      "Sistema › Come sta questa TV."
+      "Sistema › Come sta andando questa TV."
     ],
     "safe-mode": [
       "Modalità sicura",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Cosa è cambiato",
       "Ogni versione spiega cosa è cambiato e porta una breve lista da provare con il telecomando.",
-      "Sistema › Cosa è cambiato."
+      "Sistema › Novità."
     ],
     "report": [
       "Segnala un problema",
@@ -708,7 +708,7 @@
     "text-size": [
       "Dimensione del testo",
       "Normale, Grande o Più grande, in ogni schermata, provato perché il testo non venga mai tagliato né si sovrapponga.",
-      "Home › Dimensione del testo."
+      "Schermata Home › Dimensione del testo."
     ],
     "simple-mode": [
       "Schermata facile",
@@ -718,7 +718,7 @@
     "read-aloud": [
       "Lettura ad alta voce",
       "La TV dice cosa è selezionato, con suoni di navigazione per sapere dove sei.",
-      "Home › Altre opzioni."
+      "Schermata Home › Altre opzioni."
     ],
     "contrast": [
       "Alto contrasto",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test di velocità",
       "Misura la velocità di internet con un tocco, a parole semplici. Segnale Wi-Fi e latenza sono in Diagnostica.",
-      "Impostazioni › Avanzate › Rete."
+      "Impostazioni › Sistema › Avanzate › Rete."
     ]
   },
   "plans_page": {

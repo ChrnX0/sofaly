@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Âm thanh và phụ đề ưu tiên",
       "Bản gốc có phụ đề hoặc lồng tiếng, chọn một lần và được ghi nhớ theo từng tựa. Phụ đề từ internet khi tệp không có.",
-      "TV và phim › Âm thanh và phụ đề."
+      "TV và phim › Âm thanh ưu tiên."
     ],
     "easy-viewing": [
       "Nhìn và nghe rõ hơn",
@@ -398,7 +398,7 @@
     "lists": [
       "Danh sách Trakt và Simkl của bạn",
       "Những gì bạn muốn xem và đã xem, đồng bộ với tài khoản và các thiết bị khác của bạn.",
-      "Đăng nhập bằng QR trong TV và phim › Dịch vụ."
+      "Đăng nhập bằng QR trong TV và phim › Dịch vụ phim và phim bộ."
     ],
     "search": [
       "Một ô tìm kiếm cho mọi thứ",
@@ -638,7 +638,7 @@
     "network-drive": [
       "TV làm ổ mạng",
       "Sao chép tệp vào TV bằng cách kéo thả: trên Windows, TV hiện trong This PC như một chiếc điện thoại; trên Mac, Linux và điện thoại, qua WebDAV bảo mật.",
-      "Truy cập từ xa › Hiện như ổ mạng."
+      "Truy cập từ xa › Hiện TV như một ổ mạng."
     ],
     "windows": [
       "Lối tắt trên Windows",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Tình trạng của TV này",
       "TV tự đo các chỉ số của mình (thời gian mở, sự cố, báo thức đúng giờ) và hiển thị trên một màn hình. Không có gì rời khỏi nhà bạn.",
-      "Hệ thống › Tình trạng của TV này."
+      "Hệ thống › TV này đang thế nào."
     ],
     "safe-mode": [
       "Chế độ an toàn",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Kiểm tra tốc độ internet",
       "Đo tốc độ internet của bạn chỉ với một lần chạm, bằng lời đơn giản. Tín hiệu Wi-Fi và độ trễ nằm trong Chẩn đoán.",
-      "Cài đặt › Nâng cao › Mạng."
+      "Cài đặt › Hệ thống › Nâng cao › Mạng."
     ]
   },
   "plans_page": {

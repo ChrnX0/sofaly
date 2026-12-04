@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Ana ekran, internet dönene kadar neyin çalışmaya devam ettiğini tek satırda söyler.",
  "Limpeza de apps de fábrica": "Fabrika uygulamalarını temizleme",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "TV ile gelen ve kullanmadığınız uygulamaları geri alma seçeneğiyle aradan çıkarır ve ölçülmüş öncesi/sonrasını gösterir.",
- "Sistema › Limpeza.": "Sistem › Temizlik.",
  "PIN para mexer na tela inicial": "Ana ekranı değiştirmek için PIN",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Kimse ekranınızı dağıtamaz: taşımak, gizlemek ya da değiştirmek PIN ister.",
  "Já na TV:": "TV'de şimdiden:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Dinle › Radyo › Uyku sesleri.",
  "Transmitir para outra TV": "Başka bir TV'ye gönder",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Canlı kanal ya da çalan radyo, telefondan veya panelden evdeki başka bir TV'ye geçer. Panelden fotoğraf ve videolar da gider.",
- "No controle do app do celular ou no painel.": "Telefon uygulamasının kumandasında ya da panelde."
+ "No controle do app do celular ou no painel.": "Telefon uygulamasının kumandasında ya da panelde.",
+ "TV e filmes › Segundo idioma.": "TV ve filmler › İkinci dil.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistem › Gelişmiş › Önceden yüklü uygulama temizliği."
 }

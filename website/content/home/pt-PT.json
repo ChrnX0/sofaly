@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "O ecrã inicial diz numa linha o que continua a funcionar enquanto a internet não volta.",
  "Limpeza de apps de fábrica": "Limpeza de apps de fábrica",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.",
- "Sistema › Limpeza.": "Sistema › Limpeza.",
  "PIN para mexer na tela inicial": "PIN para mexer no ecrã inicial",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Ninguém desarruma o seu ecrã: mover, esconder ou trocar pede o PIN.",
  "Já na TV:": "Já na TV:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Ouvir › Rádio › Sons para adormecer.",
  "Transmitir para outra TV": "Transmitir para outra TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "O canal em direto ou a rádio que está a tocar passa para outra TV da casa, pelo telemóvel ou pelo painel. Pelo painel vão também fotos e vídeos.",
- "No controle do app do celular ou no painel.": "No comando da app do telemóvel ou no painel."
+ "No controle do app do celular ou no painel.": "No comando da app do telemóvel ou no painel.",
+ "TV e filmes › Segundo idioma.": "TV e filmes › Segundo idioma.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistema › Avançado › Limpeza de apps de fábrica."
 }

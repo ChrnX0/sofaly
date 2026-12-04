@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Startskjermen sier på én linje hva som fortsatt virker mens internettet er nede.",
  "Limpeza de apps de fábrica": "Opprydding i fabrikkapper",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Flytter appene som fulgte med TV-en og som du ikke bruker, ut av veien, med angre, og viser målt før og etter.",
- "Sistema › Limpeza.": "System › Opprydding.",
  "PIN para mexer na tela inicial": "PIN-kode for å endre startskjermen",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Ingen roter til skjermen din: å flytte, skjule eller bytte ber om PIN-koden.",
  "Já na TV:": "Allerede på TV-en:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Lytt › Radio › Lyder for søvn.",
  "Transmitir para outra TV": "Send til en annen TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Direktekanalen eller radioen som spilles går til en annen TV i huset, fra mobilen eller panelet. Fra panelet kan også bilder og videoer sendes.",
- "No controle do app do celular ou no painel.": "På fjernkontrollen i mobilappen eller i panelet."
+ "No controle do app do celular ou no painel.": "På fjernkontrollen i mobilappen eller i panelet.",
+ "TV e filmes › Segundo idioma.": "TV og filmer › Andre språk.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Avansert › Opprydding i forhåndsinstallerte apper."
 }

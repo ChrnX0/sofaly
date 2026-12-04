@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Áudio e legenda preferidos",
       "Original com legenda ou dublado, escolhido uma vez e lembrado por título. Legendas da internet quando o arquivo não tem.",
-      "TV e filmes › Áudio e legendas."
+      "TV e filmes › Áudio preferido."
     ],
     "easy-viewing": [
       "Ver e ouvir melhor",
@@ -398,7 +398,7 @@
     "lists": [
       "Suas listas do Trakt e do Simkl",
       "O que você quer ver e o que já viu, sincronizado com a sua conta e com os outros aparelhos.",
-      "Entre pelo QR em TV e filmes › Serviços."
+      "Entre pelo QR em TV e filmes › Serviços de filmes e séries."
     ],
     "search": [
       "Uma busca para tudo",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Desliga se ninguém está vendo",
       "Depois do tempo que você escolher sem tocar no controle, a TV pergunta em letra grande se você ainda está vendo e desliga.",
-      "Tela e energia › Desligar sem uso."
+      "Tela e energia › Desligar a TV sem uso."
     ],
     "recipes": [
       "Cenas prontas",
@@ -638,7 +638,7 @@
     "network-drive": [
       "A TV como unidade de rede",
       "Copie arquivos para a TV arrastando: no Windows ela aparece em Este Computador como um celular; no Mac, no Linux e no celular, por WebDAV seguro.",
-      "Acesso remoto › Mostrar como unidade de rede."
+      "Acesso remoto › Mostrar a TV como unidade de rede."
     ],
     "windows": [
       "Atalho no Windows",
@@ -698,7 +698,7 @@
     "report": [
       "Relatar um problema",
       "Conte o que aconteceu com o controle ou pelo celular; a TV junta o que precisa, sem nada pessoal.",
-      "Sistema › Relatar problema."
+      "Sistema › Relatar um problema."
     ],
     "languages": [
       "27 línguas",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Teste de velocidade",
       "Mede a velocidade da sua internet com um toque, em palavras simples. O sinal do Wi-Fi e a latência ficam no Diagnóstico.",
-      "Configurações › Avançado › Rede."
+      "Configurações › Sistema › Avançado › Rede."
     ]
   },
   "plans_page": {

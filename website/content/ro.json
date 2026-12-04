@@ -313,7 +313,7 @@
     "themes": [
       "Teme și fundaluri",
       "Întunecat, cu imaginea a ceea ce e în focus. Galerie, cu un tablou de la The Met în fiecare zi. Cerul real, cu satelit și hartă. Sau un fundal propriu, fotografie ori video. Merg și fundalurile din pluginuri, precum filmările aeriene Overflight.",
-      "Setări › Ecran de pornire."
+      "Setări › Ecran principal."
     ],
     "icons": [
       "Pictograme pe placul tău",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Audio și subtitrări preferate",
       "Original cu subtitrări sau dublat, ales o dată și ținut minte pentru fiecare titlu. Subtitrări de pe internet când fișierul nu are.",
-      "TV și filme › Audio și subtitrări."
+      "TV și filme › Audio preferat."
     ],
     "easy-viewing": [
       "Vezi și auzi mai bine",
@@ -398,7 +398,7 @@
     "lists": [
       "Listele tale Trakt și Simkl",
       "Ce vrei să vezi și ce ai văzut, sincronizate cu contul tău și cu celelalte dispozitive.",
-      "Conectează-te cu QR-ul din TV și filme › Servicii."
+      "Conectează-te cu QR-ul din TV și filme › Servicii de filme și seriale."
     ],
     "search": [
       "O singură căutare pentru tot",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Se oprește dacă nu se uită nimeni",
       "După timpul ales fără nicio tastă apăsată, televizorul întreabă cu text mare dacă te mai uiți, apoi intră în repaus.",
-      "Ecran și energie › Oprire când nu e folosit."
+      "Ecran și alimentare › Oprire la inactivitate."
     ],
     "recipes": [
       "Scene gata făcute",
@@ -518,7 +518,7 @@
     "presence": [
       "Doarme când pleacă toți",
       "Cu un router UniFi, televizorul observă că telefoanele familiei au plecat și intră în repaus.",
-      "Ecran și energie › Mai multe opțiuni."
+      "Ecran și alimentare › Mai multe opțiuni."
     ],
     "voice": [
       "Scurtături vocale",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filtru de noapte",
       "Noaptea ecranul devine mai cald și mai blând cu ochii.",
-      "Ecran și energie › Mai multe opțiuni."
+      "Ecran și alimentare › Mai multe opțiuni."
     ],
     "recap": [
       "Rezumatul săptămânii",
       "Duminică seara, un card cu timpul de ecran pe aplicație, internetul consumat și căderile de rețea.",
-      "Ecran și energie › Mai multe opțiuni."
+      "Ecran și alimentare › Mai multe opțiuni."
     ],
     "profiles": [
       "Un profil pentru fiecare",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi pentru oaspeți",
       "Tastezi parola o dată; oaspeții scanează un QR de pe televizor și sunt conectați.",
-      "Familie › Wi-Fi pentru oaspeți."
+      "Familie › Wi-Fi pentru invitați."
     ],
     "family-board": [
       "Tabla familiei",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panou pe telefon și computer",
       "Telecomandă, scriere cu diacritice, imaginea live a ecranului, fotografii pentru screensaver, tabla și backupurile, din browserul oricărui dispozitiv din casă.",
-      "Acces de la distanță › Conectare de pe telefon (QR)."
+      "Acces la distanță › Conectare de pe telefon (QR)."
     ],
     "ask-tv": [
       "Întreabă televizorul",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Televizorul ca unitate de rețea",
       "Copiază fișiere pe televizor trăgându-le: pe Windows apare în This PC ca un telefon; pe Mac, Linux și telefoane, prin WebDAV securizat.",
-      "Acces de la distanță › Afișați ca unitate de rețea."
+      "Acces la distanță › Afișează TV-ul ca unitate de rețea."
     ],
     "windows": [
       "Scurtătură în Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Backup încuiat, în fiecare noapte",
       "Cât televizorul stă nefolosit, un backup complet încuiat cu parola ta. Se păstrează ultimele 7, iar în fiecare noapte televizorul verifică dacă s-ar restaura.",
-      "Sistem › Backup automat."
+      "Sistem › Copie de siguranță automată."
     ],
     "cloud-backup": [
       "O copie în cloud",
       "Copiile merg și în Google Drive, OneDrive, Dropbox, Box, NAS sau pe un stick USB. Încuiate: nici măcar cloudul nu le poate citi.",
-      "Sistem › Backup automat."
+      "Sistem › Copie de siguranță automată."
     ],
     "maintenance": [
       "Întreținere de noapte",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Cum se simte acest televizor",
       "Televizorul își măsoară singur cifrele (timpul de deschidere, blocările, alarmele la timp) și le arată pe un singur ecran. Nimic nu iese din casă.",
-      "Sistem › Cum se simte acest televizor."
+      "Sistem › Cum se descurcă acest TV."
     ],
     "safe-mode": [
       "Mod sigur",
@@ -738,7 +738,7 @@
     "pin": [
       "Un PIN acolo unde contează",
       "Tot ce schimbă televizorul cere un PIN, iar acțiunile care șterg ceva îl cer din nou. Prea multe încercări greșite? Așteptarea crește de fiecare dată.",
-      "Acces de la distanță › PIN."
+      "Acces la distanță › PIN."
     ],
     "private-dns": [
       "DNS privat",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test de viteză a internetului",
       "Îți măsoară viteza internetului dintr-o atingere, în cuvinte simple. Semnalul Wi-Fi și latența sunt în Diagnosticare.",
-      "Setări › Avansat › Rețea."
+      "Setări › Sistem › Avansat › Rețea."
     ]
   },
   "plans_page": {

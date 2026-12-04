@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Tercih ettiğiniz ses ve altyazı",
       "Altyazılı orijinal veya dublaj, bir kez seçilir ve her başlık için hatırlanır. Dosyada yoksa internetten altyazı.",
-      "TV ve filmler › Ses ve altyazı."
+      "TV ve filmler › Tercih edilen ses."
     ],
     "easy-viewing": [
       "Daha iyi gör ve duy",
@@ -398,7 +398,7 @@
     "lists": [
       "Trakt ve Simkl listeleriniz",
       "İzlemek istedikleriniz ve izledikleriniz, hesabınız ve diğer cihazlarınızla eşitlenmiş.",
-      "TV ve filmler › Hizmetler'deki QR ile giriş yapın."
+      "TV ve filmler › Film ve dizi hizmetleri."
     ],
     "search": [
       "Her şey için tek arama",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Misafir Wi-Fi",
       "Parolayı bir kez yazın; misafirler televizyondaki QR'ı okutur ve bağlanır.",
-      "Aile › Misafir Wi-Fi."
+      "Aile › Misafir Wi-Fi’si."
     ],
     "family-board": [
       "Aile panosu",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Telefonda ve bilgisayarda panel",
       "Kumanda, Türkçe karakterlerle yazma, televizyon ekranını canlı görme, ekran koruyucu fotoğrafları, pano ve yedekler, evdeki her cihazın tarayıcısından.",
-      "Uzaktan erişim › Telefondan giriş (QR)."
+      "Uzaktan erişim › Telefondan oturum aç."
     ],
     "ask-tv": [
       "Televizyona sorun",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Ağ sürücüsü olarak televizyon",
       "Dosyaları sürükleyerek televizyona kopyalayın: Windows'ta Bu Bilgisayar'da telefon gibi görünür; Mac, Linux ve telefonlarda güvenli WebDAV ile.",
-      "Uzaktan erişim › Ağ sürücüsü olarak göster."
+      "Uzaktan erişim › TV’yi ağ sürücüsü olarak göster."
     ],
     "windows": [
       "Windows'ta kısayol",
@@ -663,12 +663,12 @@
     "backup": [
       "Her gece kilitli yedek",
       "Televizyon boştayken, parolanızla kilitli tam bir yedek. Son 7'si tutulur ve televizyon her gece geri yüklenebildiğini kontrol eder.",
-      "Sistem › Otomatik yedek."
+      "Sistem › Otomatik yedekleme."
     ],
     "cloud-backup": [
       "Bulutta bir kopya",
       "Kopyalar ayrıca Google Drive, OneDrive, Dropbox, Box, NAS veya USB belleğe gider. Kilitli: bulut bile okuyamaz.",
-      "Sistem › Otomatik yedek."
+      "Sistem › Otomatik yedekleme."
     ],
     "maintenance": [
       "Gece bakımı",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Bu televizyon nasıl",
       "Televizyon kendi sayılarını (açılış süresi, çökmeler, zamanında çalan alarmlar) ölçer ve tek ekranda gösterir. Hiçbir şey evden çıkmaz.",
-      "Sistem › Bu televizyon nasıl."
+      "Sistem › Bu TV nasıl gidiyor."
     ],
     "safe-mode": [
       "Güvenli mod",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Neler değişti",
       "Her sürüm neyin değiştiğini açıklar ve kumandayla denemek için kısa bir liste getirir.",
-      "Sistem › Neler değişti."
+      "Sistem › Yenilikler."
     ],
     "report": [
       "Sorun bildir",
@@ -708,7 +708,7 @@
     "text-size": [
       "Yazı boyutu",
       "Normal, Büyük veya Daha büyük, her ekranda; yazı asla kesilmesin veya üst üste binmesin diye test edildi.",
-      "Ana ekran › Yazı boyutu."
+      "Ana ekran › Metin boyutu."
     ],
     "simple-mode": [
       "Kolay ekran",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Hız testi",
       "İnternet hızınızı tek dokunuşla ölçer, sade sözcüklerle. Wi-Fi sinyali ve gecikme Teşhis’te.",
-      "Ayarlar › Gelişmiş › Ağ."
+      "Ayarlar › Sistem › Gelişmiş › Ağ."
     ]
   },
   "plans_page": {
