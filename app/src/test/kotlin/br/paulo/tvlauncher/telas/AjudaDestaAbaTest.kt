@@ -26,7 +26,8 @@ import org.robolectric.shadows.ShadowLooper
 import java.util.concurrent.TimeUnit
 
 /**
- * "Ajuda desta aba" (checklist 539, 552, 563, 566; 04/12/2026), sem TV: a última linha das abas Tela inicial, Família,
+ * "Ajuda desta aba" (checklist 539, 546, 552, 563, 566, 571, 577; 04/12/2026), sem TV: a última linha das abas Tela inicial,
+ * TV e filmes, Família, Casa, Acesso remoto,
  * Tela e energia e Sistema abre a Ajuda já no assunto daquela aba (o mesmo título que a linha promete).
  */
 @RunWith(RobolectricTestRunner::class)
@@ -73,8 +74,8 @@ class AjudaDestaAbaTest {
 
     @Test fun cadaAbaAbreAAjudaNoAssuntoDela() {
         assertEquals(false, BuildConfig.PLAY)
-        // Tela inicial (0), Família (2), Tela e energia (3), Sistema (6): os quatro itens do checklist.
-        for (aba in listOf(0, 2, 3, 6)) {
+        // Tela inicial (0), TV e filmes (1), Família (2), Tela e energia (3), Casa (4), Acesso remoto (5), Sistema (6).
+        for (aba in listOf(0, 1, 2, 3, 4, 5, 6)) {
             val (titulo, naAjuda) = ajudaDaAba(aba)
             assertTrue("aba $aba: a Ajuda abriu em \"$titulo\" (textos: ${naAjuda.take(8)})", titulo in naAjuda)
         }
