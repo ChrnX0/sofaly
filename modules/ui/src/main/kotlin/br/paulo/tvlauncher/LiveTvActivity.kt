@@ -44,12 +44,22 @@ class LiveTvActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
-        // Modo infantil: live de emissora de notícia não é categoria infantil (caça 02/12/2026; ver LiveTvListActivity).
-        if (runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)) { finish(); return }
         // Versão da Play: catálogo oficial desligado (PlayPolicy.Power.OFFICIAL_CATALOG, caça 03/12/2026).
         if (!br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) { finish(); return }
         val c = LiveChannels.byId(intent.getStringExtra(EXTRA_CANAL))
         if (c == null) { finish(); return }
+        // Modo infantil: live de emissora de notícia não é categoria infantil (caça 02/12/2026; ver LiveTvListActivity).
+        // As regras são um arquivo (parental.json): lidas em Fundo (03/12/2026); o canal só abre depois da resposta.
+        Fundo.rodar("live-parental") {
+            val infantil = runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (infantil) finish() else abrirCanal(c)
+            }
+        }
+    }
+
+    private fun abrirCanal(c: LiveChannels.Channel) {
         canal = c
         // Canal com fluxo oficial liberado (TV Câmara, CC BY 4.0): toca no nosso player, inteiro e sem nada sobre o canto da marca d'água.
         c.hls?.let { VodActivity.abrirUrl(this, it, c.name); finish(); return }

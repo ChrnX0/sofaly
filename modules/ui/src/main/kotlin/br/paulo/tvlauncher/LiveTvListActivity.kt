@@ -26,8 +26,18 @@ class LiveTvListActivity : Activity() {
         // voz ou IA volta (caça 03/12/2026).
         if (!br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) { finish(); return }
         // Modo infantil: as lives são de emissoras de notícia, fora das categorias que os pais marcaram (caça
-        // 02/12/2026). O card some da HOME; quem chega por outro caminho (busca, voz) volta.
-        if (runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)) { finish(); return }
+        // 02/12/2026). O card some da HOME; quem chega por outro caminho (busca, voz) volta. As regras são um arquivo
+        // (parental.json): lidas em Fundo (03/12/2026); a lista só se monta depois da resposta.
+        Fundo.rodar("live-parental") {
+            val infantil = runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (infantil) finish() else montar()
+            }
+        }
+    }
+
+    private fun montar() {
         val (raiz, coluna) = Estilo.telaLista(this, getString(R.string.live_tv_title), getString(R.string.live_tv_sub))
         // Os do país da TV primeiro, depois os na língua dela (03/12/2026): o país e a língua vêm do idioma do sistema.
         val local = java.util.Locale.getDefault()

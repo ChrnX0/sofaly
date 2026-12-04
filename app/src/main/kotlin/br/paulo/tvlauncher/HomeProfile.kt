@@ -24,7 +24,6 @@ private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
 /** A bolinha do perfil, no canto superior direito: mostra a foto/inicial da conta ativa e abre o popup (OK). */
 internal fun MainActivity.botaoPerfil(): View {
     fotoPerfil = ImageView(this).apply {
-        setImageBitmap(avatarDaBolinha())
         scaleType = ImageView.ScaleType.CENTER_CROP
         clipToOutline = true
         outlineProvider = object : ViewOutlineProvider() {
@@ -33,6 +32,7 @@ internal fun MainActivity.botaoPerfil(): View {
             }
         }
     }
+    atualizarFotoPerfil()   // a foto chega pela filaApps (disco e decodificação fora da thread da tela)
     return FrameLayout(this).apply {
         contentDescription = getString(R.string.home_perfil)
         isFocusable = true
@@ -49,9 +49,18 @@ internal fun MainActivity.botaoPerfil(): View {
     }
 }
 
-/** Redesenha a bolinha: a conta ativa mudou, ou chegou uma foto nova. */
+/**
+ * Redesenha a bolinha: a conta ativa mudou, ou chegou uma foto nova. 03/12/2026: o avatar (contas, procura da foto no
+ * disco e, sem cache, decodificar e recortar) sai na filaApps, como no onResume desde 13/11/2026; a tela só recebe o
+ * Bitmap pronto. A fila é uma thread só: o último pedido é o último a chegar na bolinha.
+ */
 internal fun MainActivity.atualizarFotoPerfil() {
-    fotoPerfil.setImageBitmap(avatarDaBolinha())
+    try {
+        filaApps.execute {
+            val foto = runCatching { avatarDaBolinha() }.getOrNull() ?: return@execute
+            ui.post { if (!isDestroyed) fotoPerfil.setImageBitmap(foto) }
+        }
+    } catch (_: java.util.concurrent.RejectedExecutionException) { /* a HOME já fechou */ }
 }
 
 /** A foto da conta ativa; no modo visita, o boneco genérico (conta = null), para não mostrar quem é o dono. */

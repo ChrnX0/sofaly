@@ -355,7 +355,9 @@ object GuardiaoShizuku {
         garantir(app, "periodico")
         Fundo.rodar("vpn-reforco") { PrivilegioDO.reforcarVpn(app) }   // e a VPN fixa (AdGuard), se o túnel caiu
         Fundo.rodar("dns-conferir") { Dns.voltarAoAutomaticoSeQuebrado(app) }   // e o DNS fixo, se parou de responder
-        Atualizador.talvezVerificar(app)   // e uma versão nova no GitHub (a cada 6 h, só com a tela apagada)
+        // e uma versão nova no GitHub (a cada 6 h, só com a tela apagada). Fora da thread principal (03/12/2026): o
+        // aviso de versão ruim pendente lê o estado da vigia sob trava de arquivo a cada tique.
+        Fundo.rodar("atualizacao-conferir") { Atualizador.talvezVerificar(app) }
     }
 
     /**

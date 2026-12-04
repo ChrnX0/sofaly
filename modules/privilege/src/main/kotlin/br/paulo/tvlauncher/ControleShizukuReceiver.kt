@@ -231,13 +231,17 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
             //   --es tipo m3u --es endereco <link> [--es nome X] [--es guia <link xmltv>]
             //   --es tipo xtream --es endereco <servidor> --es usuario U --es senha S [--es nome X]
             // Apagar: --es apagar <id>. A resposta nunca repete o link nem a senha.
+            // Trava entre processos, Keystore, gravação com fsync e caches apagados: fora da thread principal (03/12/2026).
             PLAYER_FONTE -> if (this is ControleShizukuAdbReceiver) {
                 val apagar = intent.getStringExtra("apagar")
-                resultData = if (apagar != null) { if (PlayerArmazem.apagar(ctx, apagar)) "apagada" else "não existe" }
-                else PlayerArmazem.adicionar(ctx, intent.getStringExtra("nome").orEmpty(), intent.getStringExtra("tipo").orEmpty(),
-                    intent.getStringExtra("endereco").orEmpty(), intent.getStringExtra("usuario").orEmpty(),
-                    intent.getStringExtra("senha").orEmpty(), intent.getStringExtra("guia").orEmpty())
-                    .fold({ "ok id=${it.id} ${it.tipo} ${it.servidorVisivel}" }, { "erro: ${it.message}" })
+                val pendente = goAsync()
+                Fundo.rodar("player-fonte") { try {
+                    pendente.resultData = if (apagar != null) { if (PlayerArmazem.apagar(ctx, apagar)) "apagada" else "não existe" }
+                    else PlayerArmazem.adicionar(ctx, intent.getStringExtra("nome").orEmpty(), intent.getStringExtra("tipo").orEmpty(),
+                        intent.getStringExtra("endereco").orEmpty(), intent.getStringExtra("usuario").orEmpty(),
+                        intent.getStringExtra("senha").orEmpty(), intent.getStringExtra("guia").orEmpty())
+                        .fold({ "ok id=${it.id} ${it.tipo} ${it.servidorVisivel}" }, { "erro: ${it.message}" })
+                } finally { pendente.finish() } }
             }
             // Só pelo adb: as contas (sem link nem senha) e, com --ez carregar true, baixa e conta canais e programas.
             PLAYER_ESTADO -> if (this is ControleShizukuAdbReceiver) {
@@ -287,7 +291,13 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
                 }, 500)
             }
             // Só pelo adb (05/11/2026): o registro local de erros (RegistroErros.kt). Resposta: um erro por linha.
-            ERROS -> resultData = RegistroErros.listar(ctx).joinToString("\n") { "${it.arquivo.name} ${it.resumo}" }.ifEmpty { "nenhum" }
+            // Lê todos os erro-*.txt: fora da thread principal (03/12/2026), como o ESTADO.
+            ERROS -> {
+                val pendente = goAsync()
+                Fundo.rodar("erros-listar") { try {
+                    pendente.resultData = RegistroErros.listar(ctx).joinToString("\n") { "${it.arquivo.name} ${it.resumo}" }.ifEmpty { "nenhum" }
+                } finally { pendente.finish() } }
+            }
             // Só pelo adb: testar o registro. Sem extra, grava um erro de mentira (nada cai). Com --ez derrubar true,
             // lança a exceção numa thread de verdade: o processo do launcher CAI (como um crash real) e o sistema o
             // sobe de novo, igual ao REINICIAR. Serve para provar que o tratador grava antes do Android fechar o app.
@@ -297,8 +307,11 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
                     resultData = "derrubando pid=${android.os.Process.myPid()}"
                     Fundo.rodar("teste-erro") { throw erro }
                 } else {
-                    RegistroErros.gravar(ctx, "adb", erro)
-                    resultData = "gravado"
+                    val pendente = goAsync()   // grava o arquivo e poda a pasta: fora da thread principal
+                    Fundo.rodar("teste-erro-gravar") { try {
+                        RegistroErros.gravar(ctx, "adb", erro)
+                        pendente.resultData = "gravado"
+                    } finally { pendente.finish() } }
                 }
             }
             // Só pelo adb (05/11/2026): sem extra, lista as rotinas e a próxima; com --ei id N, roda a rotina N agora.
