@@ -343,8 +343,8 @@
     <string name="diag_net_ok">funcionando (teste em %1$d ms) · %2$s</string>
     <string name="diag_net_falhou">o teste não chegou ao Google · %1$s</string>
     <string name="diag_net_estranha">resposta estranha (%1$d): rede pode estar pedindo login · %2$s</string>
-    <string name="diag_cripto">criptografado ativo</string>
-    <string name="diag_sem_cripto">criptografado NÃO ativo</string>
+    <string name="diag_cripto">criptografia ativa</string>
+    <string name="diag_sem_cripto">criptografia NÃO ativa</string>
     <string name="diag_resolve">resolve nomes (%1$d ms)</string>
     <string name="diag_nao_resolve">NÃO resolve nomes</string>
     <string name="diag_caiu">%1$s caiu antes e voltei para o automático</string>
@@ -384,7 +384,7 @@
     <string name="diag_m_permissao">reiniciado por mudança de permissão</string>
     <string name="diag_i_tela">estava na tela</string>
     <string name="diag_i_visivel">visível</string>
-    <string name="diag_i_servico">rodando por trás</string>
+    <string name="diag_i_servico">rodando em segundo plano</string>
     <string name="diag_i_cache">em segundo plano (cache)</string>
     <!-- DiagnosticoActivity.kt -->
     <string name="diag_titulo">Diagnóstico</string>
@@ -827,7 +827,7 @@
     <string name="st_modo_comum">Pendrive comum</string>
     <string name="st_modo_misto">Misto</string>
     <string name="st_modo_tv">Memória da TV</string>
-    <string name="st_modo_desconhecido">Sem formato</string>
+    <string name="st_modo_desconhecido">Não formatado</string>
     <string name="st_recomendado">Recomendado: %1$s (%2$s)</string>
     <string name="st_motivo_lento">pendrive lento: como memória da TV, os apps travariam</string>
     <string name="st_motivo_pequeno">menos de 8 GB, pequeno demais para ajudar</string>
@@ -871,8 +871,8 @@
     <string name="st_lento_titulo">Pendrive lento demais</string>
     <string name="st_lento_bloqueado">Este pendrive grava a %1$s MB/s. Para virar memória da TV ele precisa de pelo menos %2$d MB/s: abaixo disso os apps travam e a TV pode não ligar. Use como pendrive comum.</string>
     <string name="st_aviso_boot">Deixe-o sempre ligado: se ele falhar ou for tirado, a TV pode não ligar até você desconectá-lo.</string>
-    <string name="st_ilegivel_titulo">Não deu para ler tudo do pen drive</string>
-    <string name="st_ilegivel">Algumas pastas não abriram, então a cópia deixaria arquivos de fora. A formatação fica bloqueada aqui para não perdê-los. Copie o pen drive pelo PC antes.</string>
+    <string name="st_ilegivel_titulo">Não deu para ler tudo do pendrive</string>
+    <string name="st_ilegivel">Algumas pastas não abriram, então a cópia deixaria arquivos de fora. A formatação fica bloqueada aqui para não perdê-los. Copie o pendrive pelo PC antes.</string>
     <string name="home_grande_titulo">Mover %1$s?</string>
     <string name="home_grande_aviso">%1$s ocupa %2$s. Em pendrive lento a mudança pode passar de 10 minutos e já travou uma TV no meio. Só continue com ninguém assistindo.</string>
     <string name="home_liberar_arquivos">Deixar abrir pendrives e arquivos</string>
