@@ -56,9 +56,10 @@ class DiscoNasTelasTest {
         val andar = v.colher()
         c.pause(); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS); c.resume(); esperar(1000)
         val voltar = v.colher()
+        val commits = HashMap(v.commits)
         VigiaDisco.desligar()
         runCatching { c.pause().stop().destroy() }
-        return listOf("abrir" to abrir, "setas" to andar, "voltar" to voltar)
+        return listOf("abrir" to abrir, "setas" to andar, "voltar" to voltar, "commit() de preferências" to commits)
             .map { (f, m) -> f to VigiaDisco.naoPermitidos(m) }.filter { it.second.isNotEmpty() }
             .joinToString("\n") { (f, m) -> "${cls.simpleName} $f:\n" + VigiaDisco.relato(m) }
     }
