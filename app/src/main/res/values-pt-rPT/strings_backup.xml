@@ -2,19 +2,19 @@
 <!-- Tradução (pt-rPT) de values/strings_backup.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="bkn_titulo">Backup automático</string>
-    <string name="bkn_explica">Toda noite, com a TV parada, guarda um backup completo trancado com a sua senha. Ficam os 7 últimos. Anote a senha: sem ela o backup não abre.</string>
+    <string name="bkn_explica">Todas as noites, com a TV parada, guarda um backup completo trancado com a sua palavra-passe. Ficam os 7 últimos. Anote a palavra-passe: sem ela o backup não abre.</string>
     <string name="bkn_ligado">ligado</string>
     <string name="bkn_desligado">desligado</string>
-    <string name="bkn_sem_senha">desligado · defina a senha do backup primeiro</string>
-    <string name="bkn_senha">Senha do backup</string>
+    <string name="bkn_sem_senha">desligado · defina a palavra-passe do backup primeiro</string>
+    <string name="bkn_senha">Palavra-passe do backup</string>
     <string name="bkn_senha_ok">definida</string>
     <string name="bkn_senha_falta">não definida</string>
-    <string name="bkn_senha_nova">Senha do backup (8 ou mais caracteres)</string>
-    <string name="bkn_senha_repetir">Introduza a senha de novo</string>
-    <string name="bkn_senha_curta">A senha precisa ter de 8 a 128 caracteres.</string>
-    <string name="bkn_senha_diferente">As duas senhas não bateram.</string>
-    <string name="bkn_senha_gravada">Senha gravada. Anote em lugar seguro.</string>
-    <string name="bkn_senha_erro">Não consegui gravar a senha.</string>
+    <string name="bkn_senha_nova">Palavra-passe do backup (8 ou mais caracteres)</string>
+    <string name="bkn_senha_repetir">Introduza a palavra-passe de novo</string>
+    <string name="bkn_senha_curta">A palavra-passe precisa ter de 8 a 128 caracteres.</string>
+    <string name="bkn_senha_diferente">As duas palavras-passe não bateram.</string>
+    <string name="bkn_senha_gravada">Palavra-passe gravada. Anote em lugar seguro.</string>
+    <string name="bkn_senha_erro">Não consegui gravar a palavra-passe.</string>
     <string name="bkn_horario">Horário</string>
     <string name="bkn_extra">Cópia extra</string>
     <string name="bkn_destino_tv">só na TV</string>

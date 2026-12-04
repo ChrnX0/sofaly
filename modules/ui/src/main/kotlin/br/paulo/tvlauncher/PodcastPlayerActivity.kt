@@ -350,18 +350,19 @@ class PodcastPlayerActivity : Activity() {
             info.text = if (ci >= 0) caber(listOf(infoBase, getString(R.string.cap_de, ci + 1, caps.size), caps[ci].titulo)
                 .filter { it.isNotEmpty() }.joinToString(" · "), info, dpi(TEXTO_L), 1) else infoBase
         }
-        passou.text = PodcastPlayerLogic.tempo(pos)
-        falta.text = PodcastPlayerLogic.falta(pos, dur, v)
+        // Só troca o que mudou: pausado, este relógio de 500 ms redesenhava a tela à toa (TextIfChanged, 03/12/2026).
+        passou.setTextIfChanged(PodcastPlayerLogic.tempo(pos))
+        falta.setTextIfChanged(PodcastPlayerLogic.falta(pos, dur, v))
         val fim = PodcastPlayerLogic.terminaEm(System.currentTimeMillis(), pos, dur, v)
         val dormir = PodcastPlayerLogic.minutosParaDormir(s?.dormirAte ?: 0L, SystemClock.elapsedRealtime())
-        termina.text = fim?.let { getString(R.string.pl_termina, DateFormat.getTimeFormat(this).format(Date(it))) }.orEmpty()
+        termina.setTextIfChanged(fim?.let { getString(R.string.pl_termina, DateFormat.getTimeFormat(this).format(Date(it))) }.orEmpty())
         // O timer vai no rótulo de cima (largo): no meio da linha dos tempos "dorme em 15 min" era cortado (Sala, v463223).
         val pausado = jaTocou && s?.episodio != null && s.pausado
-        rotulo.text = listOfNotNull(
+        rotulo.setTextIfChanged(listOfNotNull(
             getString(if (pausado) R.string.ouv_pausado else R.string.ouv_tocando_agora),
             dormir.takeIf { it > 0 }?.let { getString(R.string.pl_dorme_em, it) },
-        ).joinToString("  ·  ")
-        if (andar != ANDAR_SEGUIR) rotuloBotao.text = rotuloDoBotao(Acao.entries[botao])
+        ).joinToString("  ·  "))
+        if (andar != ANDAR_SEGUIR) rotuloBotao.setTextIfChanged(rotuloDoBotao(Acao.entries[botao]))
     }
 
     private fun rotuloDoBotao(a: Acao): String = when (a) {

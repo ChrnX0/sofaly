@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">A(z) %1$s nincs rajta a szülők által engedélyezett listán.</string>
     <string name="browser_kids_allow">Engedélyezés (szülők)</string>
     <string name="browser_kids_pin">Szülői PIN az oldal engedélyezéséhez</string>
+    <string name="browser_kids_sites">A böngészőben engedélyezett oldalak</string>
+    <string name="browser_kids_sites_det">Gyerekmódban csak ezek az oldalak nyílnak meg · nézd meg a listát vagy távolíts el egyet</string>
+    <string name="browser_kids_sites_empty">Még nincs engedélyezett oldal. A szülők magában a böngészőben engedélyeznek egy oldalt, PIN-kóddal.</string>
+    <string name="browser_kids_remove_q">Eltávolítod a(z) %1$s oldalt az engedélyezettek közül?</string>
+    <string name="browser_kids_remove">Eltávolítás</string>
     <string name="browser_insecure">Nem biztonságos · %1$s</string>
     <string name="browser_ssl_error">%1$s: érvénytelen tanúsítvány, az oldal letiltva</string>
     <string name="browser_page_crashed">A(z) %1$s leállt (túl nehéz a tévének)</string>

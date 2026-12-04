@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Weather changes in the screensaver</string>
+    <string name="sh_ilha_clima_det">Says when rain should start or stop in the next 3 hours.</string>
+    <string name="sh_ilha_contagem">Countdown in the screensaver</string>
+    <string name="sh_ilha_contagem_det">In the last hour before an event or a marked show, shows how long is left: “in 25 min”.</string>
+    <string name="sh_ilha_amanha">Tomorrow’s first event in the screensaver</string>
+    <string name="sh_ilha_amanha_det">At night, from 6 PM, shows the first event on tomorrow’s calendar.</string>
+    <string name="sh_em_min">in %1$d min</string>
+    <string name="sh_chuva_as">Rain around %1$s</string>
+    <string name="sh_chuva_para">Rain stops around %1$s</string>
+</resources>

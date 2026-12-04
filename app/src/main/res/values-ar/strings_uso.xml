@@ -13,6 +13,6 @@
     <string name="uso_cuidar_longe">الرعاية عن بُعد</string>
     <string name="uso_cuidar_longe_det">مُطفأ حتى يوافق ساكن المنزل على التلفاز.</string>
     <string name="uso_cartoes">بطاقات كبيرة بدل الشاشة الرئيسية</string>
-    <string name="uso_cartoes_det">تطبيقات قليلة كبيرة، ويُقرأ الاسم بصوت عالٍ، وزر “اطلب المساعدة” (بعد إعداد هاتف العائلة). إيقافه يطلب الرمز.</string>
+    <string name="uso_cartoes_det">تطبيقات قليلة كبيرة، ويُقرأ الاسم بصوت عالٍ، وزر “اطلب المساعدة” (بعد إعداد هاتف العائلة). إيقافه يطلب PIN.</string>
     <string name="uso_trocar_det">الآن: %1$s.</string>
 </resources>

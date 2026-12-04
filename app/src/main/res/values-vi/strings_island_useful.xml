@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Thời tiết thay đổi trên màn hình chờ</string>
+    <string name="sh_ilha_clima_det">Báo khi mưa sắp bắt đầu hoặc tạnh trong 3 giờ tới.</string>
+    <string name="sh_ilha_contagem">Đếm ngược trên màn hình chờ</string>
+    <string name="sh_ilha_contagem_det">Trong giờ cuối trước một sự kiện hoặc chương trình đã đánh dấu, hiện thời gian còn lại: “sau 25 phút”.</string>
+    <string name="sh_ilha_amanha">Sự kiện ngày mai trên màn hình chờ</string>
+    <string name="sh_ilha_amanha_det">Buổi tối, từ 18 giờ, hiện sự kiện đầu tiên trong lịch ngày mai.</string>
+    <string name="sh_em_min">sau %1$d phút</string>
+    <string name="sh_chuva_as">Mưa khoảng %1$s</string>
+    <string name="sh_chuva_para">Mưa tạnh khoảng %1$s</string>
+</resources>

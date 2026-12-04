@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">स्क्रीनसेवर में मौसम का बदलाव</string>
+    <string name="sh_ilha_clima_det">बताता है कि अगले 3 घंटों में बारिश कब शुरू या बंद होगी।</string>
+    <string name="sh_ilha_contagem">स्क्रीनसेवर में उलटी गिनती</string>
+    <string name="sh_ilha_contagem_det">किसी कार्यक्रम या चिह्नित शो से पहले के आख़िरी घंटे में बताता है कि कितना समय बचा है: “25 मिनट में”।</string>
+    <string name="sh_ilha_amanha">स्क्रीनसेवर में कल का कार्यक्रम</string>
+    <string name="sh_ilha_amanha_det">रात को, शाम 6 बजे से, कल के कैलेंडर का पहला कार्यक्रम दिखाता है।</string>
+    <string name="sh_em_min">%1$d मिनट में</string>
+    <string name="sh_chuva_as">लगभग %1$s बारिश</string>
+    <string name="sh_chuva_para">बारिश लगभग %1$s रुकेगी</string>
+</resources>

@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s staat niet op de lijst die de ouders hebben toegestaan.</string>
     <string name="browser_kids_allow">Toestaan (ouders)</string>
     <string name="browser_kids_pin">Ouder-pincode om deze site toe te staan</string>
+    <string name="browser_kids_sites">Toegestane sites in de browser</string>
+    <string name="browser_kids_sites_det">In de kindermodus openen alleen deze sites · bekijk de lijst of verwijder er een</string>
+    <string name="browser_kids_sites_empty">Nog geen site toegestaan. Ouders staan een site toe in de browser zelf, met de pincode.</string>
+    <string name="browser_kids_remove_q">%1$s verwijderen uit de toegestane sites?</string>
+    <string name="browser_kids_remove">Verwijderen</string>
     <string name="browser_insecure">Niet veilig · %1$s</string>
     <string name="browser_ssl_error">%1$s: ongeldig certificaat, pagina geblokkeerd</string>
     <string name="browser_page_crashed">%1$s werkt niet meer (te zwaar voor de tv)</string>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Zmiana pogody w wygaszaczu</string>
+    <string name="sh_ilha_clima_det">Informuje, kiedy deszcz ma zacząć lub przestać padać w ciągu 3 godzin.</string>
+    <string name="sh_ilha_contagem">Odliczanie w wygaszaczu</string>
+    <string name="sh_ilha_contagem_det">W ostatniej godzinie przed wydarzeniem lub zaznaczonym programem pokazuje, ile zostało: „za 25 min”.</string>
+    <string name="sh_ilha_amanha">Jutrzejsze wydarzenie w wygaszaczu</string>
+    <string name="sh_ilha_amanha_det">Wieczorem, od 18:00, pokazuje pierwsze wydarzenie z jutrzejszego kalendarza.</string>
+    <string name="sh_em_min">za %1$d min</string>
+    <string name="sh_chuva_as">Deszcz około %1$s</string>
+    <string name="sh_chuva_para">Deszcz ustanie około %1$s</string>
+</resources>

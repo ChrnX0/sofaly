@@ -1,0 +1,113 @@
+package br.paulo.tvlauncher.home
+
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+
+/**
+ * Medição da HOME (03/12/2026). Na Sala cada quadro da HOME custa ~22 ms: ~11 ms na RenderThread e ~11 ms na placa de
+ * vídeo, com a thread da tela em ~2 ms. Por isso a volta à HOME e qualquer animação dela ficam acima dos 16,7 ms de um
+ * quadro a 60 Hz. O código não diz qual peça pesa: na tela de Rádio (30/11) foi o número de camadas de tela cheia, e só
+ * desligando uma peça por vez na TV deu para achar.
+ *
+ * Este comando faz o mesmo na HOME:
+ * - desligar: `EXTRAS --es o home_pecas --es desligar sombra,recorte` (a HOME se refaz já sem as peças);
+ * - reduzir: `EXTRAS --es o home_pecas --es reduzir fundo_opaco` liga uma redução candidata, que deixa a HOME com a mesma
+ *   cara (ou quase) e custa menos se a peça pesar. A que baixar o tempo do quadro na Sala vira o padrão;
+ * - voltar tudo: o mesmo comando com as duas listas vazias.
+ * Fica só na memória do processo principal (a HOME roda nele): um REINICIAR também volta tudo.
+ */
+object HomeDrawDebug {
+    /**
+     * Cada peça que pode ser desligada:
+     * - fundo: a foto/pintura de tela cheia;
+     * - capa: a arte do item em foco;
+     * - sombra: a elevation dos cards;
+     * - sombra_texto: o setShadowLayer dos textos;
+     * - recorte: os cantos arredondados (clipToOutline);
+     * - textos: os textos;
+     * - cards: tudo o que tem elevation.
+     */
+    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards")
+
+    /**
+     * As reduções candidatas (03/12/2026), achadas lendo o código da HOME:
+     * - fundo_opaco: a imagem pronta do fundo marcada como opaca (ela já é: começa com a cor da noite cheia), para a placa
+     *   de vídeo não misturar a tela cheia com o que está atrás. Mesma cara;
+     * - sombra_texto_leve: a sombra dos textos sobre a foto com desfoque de 3 dp em vez de 10 (nome do mundo e descrição);
+     * - recorte_banner: o recorte dos cantos só nos cards com banner à mostra (sem banner, a placa redonda já desenha os
+     *   cantos e nada passa da borda). Mesma cara;
+     * - sombra_foco: sombra (elevation) só no card em foco e no anel, não nos outros cards de 4 dp.
+     */
+    val REDUCOES = listOf("fundo_opaco", "sombra_texto_leve", "recorte_banner", "sombra_foco")
+
+    private const val SOMBRA_TEXTO_LEVE_DP = 3f
+    private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
+
+    @Volatile var desligadas: Set<String> = emptySet()
+        private set
+
+    @Volatile var reducoes: Set<String> = emptySet()
+        private set
+
+    /** A HOME aberta se refaz quando a lista muda (MainActivity põe aqui o recriar dela). */
+    @Volatile var aoMudar: (() -> Unit)? = null
+
+    /** Nomes conhecidos da lista do adb (separados por vírgula); o resto fica de fora. Puro (HomeDrawDebugTest). */
+    fun ler(lista: String?, conhecidos: List<String> = PECAS): Set<String> =
+        lista.orEmpty().split(',').map { it.trim().lowercase() }.filter { it in conhecidos }.toSet()
+
+    fun comando(desligar: String?, reduzir: String? = null): String {
+        desligadas = ler(desligar)
+        reducoes = ler(reduzir, REDUCOES)
+        aoMudar?.invoke()
+        return "desligadas=${desligadas.joinToString(",").ifEmpty { "nenhuma" }}; " +
+            "reducoes=${reducoes.joinToString(",").ifEmpty { "nenhuma" }}; " +
+            "peças: ${PECAS.joinToString(",")}; reduções: ${REDUCOES.joinToString(",")}"
+    }
+
+    /**
+     * Aplica nas views da HOME. É chamado antes de cada quadro enquanto houver algo ligado, porque os cards são refeitos e
+     * o foco troca a sombra deles depois. Só mexe no que está diferente (mexer de novo pediria outro quadro, sem fim). Com
+     * as listas vazias não percorre nada. O fundo_opaco não passa aqui: vale na hora de assar a imagem do fundo.
+     */
+    fun aplicar(raiz: View) {
+        val p = desligadas; val r = reducoes
+        if (p.isEmpty() && r.isEmpty()) return
+        val d = raiz.resources.displayMetrics.density
+        percorrer(raiz) { v ->
+            val nome = v.javaClass.simpleName
+            if ("fundo" in p && (nome == "PhotoBackground" || nome == "WallpaperPluginView")) v.visibility = View.INVISIBLE
+            if ("capa" in p && nome == "CapaFoco") v.visibility = View.INVISIBLE
+            if ("cards" in p && v.elevation > 0f) v.visibility = View.INVISIBLE
+            if ("sombra" in p && v.elevation != 0f) v.elevation = 0f
+            if ("recorte" in p && v.clipToOutline) v.clipToOutline = false
+            if (v is TextView) {
+                if ("sombra_texto" in p && v.shadowRadius > 0f) v.setShadowLayer(0f, 0f, 0f, 0)
+                if ("textos" in p) v.visibility = View.INVISIBLE
+                val leve = SOMBRA_TEXTO_LEVE_DP * d
+                if ("sombra_texto_leve" in r && v.shadowRadius > leve) v.setShadowLayer(leve, v.shadowDx, v.shadowDy, v.shadowColor)
+            }
+            if ("sombra_foco" in r && v.elevation > 0f && v.elevation <= SOMBRA_CARD_PARADO_DP * d) v.elevation = 0f
+            if ("recorte_banner" in r && v is ViewGroup) {
+                val banner = bannerDe(v)
+                if (banner != null) { val quer = banner.visibility == View.VISIBLE; if (v.clipToOutline != quer) v.clipToOutline = quer }
+            }
+        }
+    }
+
+    /** O banner do card do StripLayer: a ImageView de corte central filha direta da raiz do card. */
+    private fun bannerDe(g: ViewGroup): ImageView? {
+        for (i in 0 until g.childCount) {
+            val c = g.getChildAt(i)
+            if (c is ImageView && c.scaleType == ImageView.ScaleType.CENTER_CROP) return c
+        }
+        return null
+    }
+
+    private fun percorrer(v: View, f: (View) -> Unit) {
+        f(v)
+        if (v is ViewGroup) for (i in 0 until v.childCount) percorrer(v.getChildAt(i), f)
+    }
+}

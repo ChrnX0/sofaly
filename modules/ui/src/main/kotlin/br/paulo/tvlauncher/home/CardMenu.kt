@@ -4,27 +4,47 @@ import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
 import android.os.Process
-import android.provider.Settings
 import android.util.Log
+import br.paulo.tvlauncher.settings.Extras
 
 /**
  * Bloco 4 do clone do Projectivy (26/11/2026): o que faltava no menu do card (segurar OK num app). O menu dele tem Abrir,
  * Atalhos, Reordenar, Abrir ao ligar e Detalhes; o resto (ocultar, trocar ícone, mover de categoria, desinstalar) o
- * nosso já tinha. Aqui ficam os dados (abrir ao ligar, trava por PIN, atalhos); as linhas do menu, que dependem da
- * HOME, estão em CardMenuOptions.kt e são montadas no menuAppCruz, ambos no :app.
+ * nosso já tinha. Aqui ficam os dados (abrir ao ligar, que é a escolha do StartupApp, trava por PIN, atalhos); as
+ * linhas do menu, que dependem da HOME, estão em CardMenuOptions.kt e são montadas no menuAppCruz, ambos no :app.
  */
 object CardMenu {
-    private const val PREFS = "launch_on_boot"
-    private const val KEY_APP = "app"
-    private const val KEY_DONE = "done_boot"
+    // "Abrir ao ligar" (caça 03/12/2026): era um segundo sistema, com prefs próprias (launch_on_boot) e espera/acordar
+    // (boot_app_delay/boot_app_wake) que nada mais gravava desde que as Fileiras saíram (#837): abria sempre depois de
+    // 1 s, só no boot do zero (raro no Chromecast) e não aparecia em Ajustes > Ao ligar a TV. Agora o card só liga e
+    // desliga a MESMA escolha de lá (StartupApp): a espera, o "também ao acordar" e os freios (Cast, alarme) são os de lá.
+    private const val LEGACY_PREFS = "launch_on_boot"
+    private const val LEGACY_APP = "app"
 
-    /** O app que abre sozinho quando a TV liga (só um, como no dele), ou null. */
-    fun bootApp(ctx: Context): String? = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_APP, null)
+    /** O app do card é o escolhido em "Ao ligar a TV" (do perfil ativo, ou o da TV). */
+    fun isBootApp(ctx: Context, pkg: String): Boolean = StartupApp.choice(ctx) == pkg
 
-    /** Liga/desliga o "Abrir ao ligar" de [pkg]. Ligar agora não abre já: o boot de agora conta como feito. */
+    /**
+     * Liga/desliga o "Abrir ao ligar" de [pkg] (null = volta à tela inicial). Grava onde a escolha que vale mora hoje:
+     * se o perfil ativo tem a sua, muda a dele; senão, a da TV.
+     */
     fun setBootApp(ctx: Context, pkg: String?) {
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putString(KEY_APP, pkg).putInt(KEY_DONE, bootCount(ctx)).apply()
+        StartupApp.setChoice(ctx, pkg ?: StartupApp.HOME, soPerfil = StartupApp.choiceForProfile(ctx) != null)
+    }
+
+    /**
+     * Roda no início do processo: o app escolhido no sistema velho passa para "Ao ligar a TV", só se lá ainda estiver na
+     * tela inicial (uma escolha feita nos Ajustes ganha). Depois a pref velha some, então rodar de novo não faz nada; uma
+     * cópia de segurança antiga que a traga de volta é migrada no próximo início.
+     */
+    fun migrateLegacyBootApp(ctx: Context) {
+        val p = ctx.getSharedPreferences(LEGACY_PREFS, Context.MODE_PRIVATE)
+        if (p.all.isEmpty()) return
+        val app = p.getString(LEGACY_APP, null)
+        // Direto na chave da TV (sem Perfil.ativa): roda no onCreate do app, antes de qualquer tela.
+        if (!app.isNullOrBlank() && StartupApp.choiceForTv(ctx) == StartupApp.HOME) Extras.definirTexto(ctx, StartupApp.KEY, app)
+        p.edit().clear().apply()
+        Extras.prefs(ctx).edit().remove("boot_app_delay").remove("boot_app_wake").apply()
     }
 
     // Controle parental do card (bloco 7, o "Parental control" dele): apps que só abrem com o PIN da TV.
@@ -34,31 +54,6 @@ object CardMenu {
     fun setLocked(ctx: Context, pkg: String, on: Boolean) {
         val novo = locked(ctx).toMutableSet().apply { if (on) add(pkg) else remove(pkg) }
         ctx.getSharedPreferences(LOCKS, Context.MODE_PRIVATE).edit().putStringSet("apps", novo).apply()
-    }
-
-    // Ajustes do "Abrir ao ligar" (bloco 7): espera antes de abrir e abrir também ao acordar a TV. Em Extras.numero.
-    const val KEY_DELAY = "boot_app_delay"
-    const val KEY_WAKE = "boot_app_wake"
-    val DELAYS_S = listOf(1, 3, 5, 10, 20)
-    fun delayMs(ctx: Context) = delayMs(br.paulo.tvlauncher.settings.Extras.numero(ctx, KEY_DELAY, 0))
-    fun delayMs(i: Int) = DELAYS_S.getOrElse(i) { 1 } * 1000L
-    fun onWake(ctx: Context) = br.paulo.tvlauncher.settings.Extras.numero(ctx, KEY_WAKE, 0) == 1
-
-    /** Número do boot (o Android conta cada vez que liga do zero); -1 se não der para ler. */
-    private fun bootCount(ctx: Context): Int =
-        runCatching { Settings.Global.getInt(ctx.contentResolver, Settings.Global.BOOT_COUNT) }.getOrDefault(-1)
-
-    /** Regra pura: abre quando há app escolhido e este boot ainda não abriu (contagem conhecida e diferente). */
-    fun shouldOpen(app: String?, count: Int, done: Int): Boolean = app != null && count >= 0 && count != done
-
-    /** Na 1ª vez que a HOME aparece depois de ligar: devolve o app a abrir (e marca o boot como feito). */
-    fun takeBootApp(ctx: Context): String? {
-        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val app = p.getString(KEY_APP, null)
-        val count = bootCount(ctx)
-        if (!shouldOpen(app, count, p.getInt(KEY_DONE, -1))) return null
-        p.edit().putInt(KEY_DONE, count).apply()
-        return app
     }
 
     /** Atalhos que o app publica (os do launcher: estáticos, dinâmicos e fixados). Só a HOME padrão pode ler. */

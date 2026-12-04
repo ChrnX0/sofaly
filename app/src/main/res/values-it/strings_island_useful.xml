@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Cambio del tempo nel salvaschermo</string>
+    <string name="sh_ilha_clima_det">Avvisa quando la pioggia dovrebbe iniziare o finire nelle prossime 3 ore.</string>
+    <string name="sh_ilha_contagem">Conto alla rovescia nel salvaschermo</string>
+    <string name="sh_ilha_contagem_det">Nell’ultima ora prima di un impegno o di un programma segnato, mostra quanto manca: “tra 25 min”.</string>
+    <string name="sh_ilha_amanha">Impegno di domani nel salvaschermo</string>
+    <string name="sh_ilha_amanha_det">La sera, dalle 18, mostra il primo impegno del calendario di domani.</string>
+    <string name="sh_em_min">tra %1$d min</string>
+    <string name="sh_chuva_as">Pioggia verso le %1$s</string>
+    <string name="sh_chuva_para">La pioggia smette verso le %1$s</string>
+</resources>

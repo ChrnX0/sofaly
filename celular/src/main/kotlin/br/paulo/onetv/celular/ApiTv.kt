@@ -32,6 +32,34 @@ object ApiTv {
     fun lembrar(ctx: Context, tv: Pareamento.Tv) =
         ctx.getSharedPreferences("controle", Context.MODE_PRIVATE).edit().putString("ultima", Pareamento.chave(tv)).apply()
 
+    /**
+     * A TV foi esquecida ([Tvs.esquecer]): o que este processo lembra dela sai também (recusou a chave, recusou o relay,
+     * fora de casa há pouco). Lida de novo pelo QR, o app pede a chave e as chaves do relay outra vez sem precisar fechar.
+     */
+    fun esquecer(tv: Pareamento.Tv) {
+        val k = Pareamento.chave(tv)
+        ultimoPedido.remove(k); semChave.remove(k); semRelay.remove(k); foraAte.remove(k)
+    }
+
+    /**
+     * Apaga o cookie da sessão do painel desta TV (o mesmo CookieManager do WebView): esquecer a TV não deixa uma sessão
+     * viva no celular, que iria junto para outra TV que um dia ocupe o mesmo IP. Expira cada cookie pelo nome, como o
+     * painel faz ao sair (cookieApagado); o CookieManager não tem "apagar só deste endereço". Antes de expirar, troca o
+     * valor por vazio: se a expiração não pegar (WebView antigo, ou o CookieManager do teste, que ignora cookie vencido),
+     * o que fica não é mais uma sessão.
+     */
+    fun apagarSessao(tv: Pareamento.Tv) {
+        val base = "https://${tv.ip}:${Pareamento.PORTA_HTTPS}/"
+        runCatching {   // WebView atualizando ou ausente lança aqui
+            val cm = CookieManager.getInstance()
+            cm.getCookie(base)?.split(';')?.map { it.substringBefore('=').trim() }?.filter { it.isNotEmpty() }?.forEach {
+                cm.setCookie(base, "$it=; Path=/")
+                cm.setCookie(base, "$it=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT")
+            }
+            cm.flush()
+        }
+    }
+
     /** O controle nativo só existe com a TV pareada pelo QR (certificado fixado). Sem isso, o painel com o PIN. */
     fun podeUsar(tv: Pareamento.Tv): Boolean = tv.fp.isNotEmpty()
 

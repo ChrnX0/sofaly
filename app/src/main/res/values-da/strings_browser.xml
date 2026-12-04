@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s står ikke på listen, som forældrene har tilladt.</string>
     <string name="browser_kids_allow">Tillad (forældre)</string>
     <string name="browser_kids_pin">Forældre-pinkode til at tillade webstedet</string>
+    <string name="browser_kids_sites">Tilladte websteder i browseren</string>
+    <string name="browser_kids_sites_det">I børnetilstand åbner kun disse websteder · se listen eller fjern et</string>
+    <string name="browser_kids_sites_empty">Intet websted er tilladt endnu. Forældre tillader et websted i selve browseren med pinkoden.</string>
+    <string name="browser_kids_remove_q">Fjern %1$s fra de tilladte websteder?</string>
+    <string name="browser_kids_remove">Fjern</string>
     <string name="browser_insecure">Ikke sikker · %1$s</string>
     <string name="browser_ssl_error">%1$s: ugyldigt certifikat, siden er blokeret</string>
     <string name="browser_page_crashed">%1$s holdt op med at virke (for tung til tv\'et)</string>

@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s 不在家长允许的名单中。</string>
     <string name="browser_kids_allow">允许（家长）</string>
     <string name="browser_kids_pin">允许此网站需要家长 PIN</string>
+    <string name="browser_kids_sites">浏览器中允许的网站</string>
+    <string name="browser_kids_sites_det">儿童模式下只能打开这些网站 · 查看列表或移除一个</string>
+    <string name="browser_kids_sites_empty">还没有允许的网站。家长在浏览器中输入 PIN 即可允许网站。</string>
+    <string name="browser_kids_remove_q">要从允许的网站中移除 %1$s 吗？</string>
+    <string name="browser_kids_remove">移除</string>
     <string name="browser_insecure">不安全 · %1$s</string>
     <string name="browser_ssl_error">%1$s：证书无效，页面已被拦截</string>
     <string name="browser_page_crashed">%1$s 已停止运行（对电视来说太重）</string>

@@ -121,7 +121,7 @@
     <string name="cl_protetor_det">Czas bezczynności przed wygaszaczem</string>
     <string name="cl_desligar">Wyłącz przy bezczynności</string>
     <string name="cl_desligar_det">Dźwięk odtwarzany w dowolnej aplikacji liczy się jako użycie (do 3 godz. bez naciśnięcia przycisku); ostrzega 60 s wcześniej</string>
-    <string name="cl_visita_det">Ukrywa profil, kalendarz i wybrane przez ciebie aplikacje</string>
+    <string name="cl_visita_det">Ukrywa profil, kalendarz i wybrane przez Ciebie aplikacje</string>
     <string name="cl_apps_visita">Aplikacje ukryte w trybie gościa</string>
     <string name="cl_carregando_apps">Ładowanie aplikacji…</string>
     <string name="cl_vpn_nao_fixa">launcher nie przypina VPN</string>

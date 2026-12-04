@@ -181,6 +181,13 @@ class PlayerGradeView(
 
     fun fechar() { removeCallbacks(relogio); visibility = GONE }
 
+    /** Saiu da janela com a grade aberta (player fechado, tela trocada): o relógio de 30 s para junto e volta ao reentrar. */
+    override fun onDetachedFromWindow() { removeCallbacks(relogio); super.onDetachedFromWindow() }
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (aberta) { removeCallbacks(relogio); postDelayed(relogio, 30_000) }
+    }
+
     fun atualizarGuia(g: Guia) { guia = g; if (aberta) invalidate() }
 
     /** A linha vermelha do "agora" anda sozinha; e o cursor não pode ficar no passado. */

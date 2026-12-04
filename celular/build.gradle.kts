@@ -76,6 +76,9 @@ dependencies {
 
 // As telas (pasta telas/) só rodam com -Ptelas (workflow telas.yml), como no app da TV: baixam o Android do Robolectric.
 tasks.withType<Test>().configureEach {
+    // O HttpURLConnection do Java descarta em silêncio o cabeçalho Origin (lista de "restritos"); o do Android (OkHttp)
+    // manda. Sem isto, os testes de fluxo (fluxos/) não veriam o Origin que o painel da TV exige num POST (03/12/2026).
+    systemProperty("sun.net.http.allowRestrictedHeaders", "true")
     if (!project.hasProperty("telas")) exclude("br/paulo/onetv/celular/telas/**")
     else {
         filter { includeTestsMatching("br.paulo.onetv.celular.telas.*") }

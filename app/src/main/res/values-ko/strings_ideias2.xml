@@ -25,7 +25,7 @@
     <string name="dormir_voltar_padrao">이 요일을 기본값으로 되돌리기</string>
     <string name="extras_VER_TELA">Claude가 화면 보기(MCP ver_tela, TV에 알림 표시)</string>
     <string name="casa_titulo">홈</string>
-    <string name="casa_sem_config">휴대폰 패널에서 Home Assistant를 설정하세요: 설정 › 홈 및 자동화, 집(Home Assistant) 카드.</string>
+    <string name="casa_sem_config">휴대폰 패널에서 Home Assistant를 설정하세요: 설정 › 홈 및 자동화, 홈(Home Assistant) 카드.</string>
     <string name="casa_carregando">기기 로드 중…</string>
     <string name="casa_vazio">Home Assistant에 조명, 플러그, 장면이 없습니다.</string>
     <string name="casa_google_home">Google Home</string>

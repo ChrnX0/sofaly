@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.setTextIfChanged
 import br.paulo.tvlauncher.resources.R
 import android.view.SurfaceView
 import android.view.View
@@ -160,11 +161,13 @@ internal fun VodActivity.atualizarBarra() {
     // Pausado: o selo da TV ao vivo ("⏸ PAUSADO · OK continua"), à direita, em vez do ⏸ solto no começo do tempo.
     val pausado = !p.isPlaying && p.playbackState == Player.STATE_READY
     estadoBarra.visibility = if (pausado) View.VISIBLE else View.GONE
-    if (pausado) estadoBarra.setText(R.string.pausa_selo)
+    if (pausado) estadoBarra.setTextIfChanged(getString(R.string.pausa_selo))
     // "termina às 22:40" (como Plex e Apple TV; proposta C, etapa 1): na velocidade atual, no formato 12/24 h da TV.
     val fim = dur?.let { EpisodeSegments.terminaEm(System.currentTimeMillis(), pos, it, p.playbackParameters.speed) }
     val termina = fim?.let { "   ·   " + getString(R.string.seg_termina, android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(it))) }.orEmpty()
-    tempo.text = (dur?.let { "${relogio(pos)} / ${relogio(it)}   −${relogio(it - pos)}" } ?: relogio(pos)) + termina
+    // Só troca o que mudou: pausado com a barra fixa, o tique de 1 s reescrevia o mesmo texto e a tela redesenhava à toa
+    // (TextIfChanged, 03/12/2026).
+    tempo.setTextIfChanged((dur?.let { "${relogio(pos)} / ${relogio(it)}   −${relogio(it - pos)}" } ?: relogio(pos)) + termina)
     progresso.progress = dur?.let { (pos * 1000 / it).toInt() } ?: 0
     progresso.secondaryProgress = dur?.let { (p.bufferedPosition * 1000 / it).toInt() } ?: 0
 }

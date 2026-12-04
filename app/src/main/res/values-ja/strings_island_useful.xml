@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">スクリーンセーバーで天気の変化</string>
+    <string name="sh_ilha_clima_det">今後3時間で雨が降り始める、または止む時刻を知らせます。</string>
+    <string name="sh_ilha_contagem">スクリーンセーバーでカウントダウン</string>
+    <string name="sh_ilha_contagem_det">予定や印を付けた番組の前の1時間、残り時間を表示します：「あと25分」。</string>
+    <string name="sh_ilha_amanha">スクリーンセーバーで明日の予定</string>
+    <string name="sh_ilha_amanha_det">夜18時以降、明日のカレンダーの最初の予定を表示します。</string>
+    <string name="sh_em_min">あと%1$d分</string>
+    <string name="sh_chuva_as">%1$sごろ雨</string>
+    <string name="sh_chuva_para">%1$sごろ雨が止む</string>
+</resources>

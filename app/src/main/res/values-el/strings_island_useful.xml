@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Αλλαγή καιρού στην προφύλαξη οθόνης</string>
+    <string name="sh_ilha_clima_det">Ειδοποιεί πότε η βροχή αναμένεται να αρχίσει ή να σταματήσει τις επόμενες 3 ώρες.</string>
+    <string name="sh_ilha_contagem">Αντίστροφη μέτρηση στην προφύλαξη οθόνης</string>
+    <string name="sh_ilha_contagem_det">Την τελευταία ώρα πριν από ένα ραντεβού ή μια σημειωμένη εκπομπή, δείχνει πόσο μένει: «σε 25 λεπ.».</string>
+    <string name="sh_ilha_amanha">Το αυριανό ραντεβού στην προφύλαξη οθόνης</string>
+    <string name="sh_ilha_amanha_det">Το βράδυ, από τις 18:00, δείχνει το πρώτο ραντεβού του αυριανού ημερολογίου.</string>
+    <string name="sh_em_min">σε %1$d λεπ.</string>
+    <string name="sh_chuva_as">Βροχή γύρω στις %1$s</string>
+    <string name="sh_chuva_para">Η βροχή σταματά γύρω στις %1$s</string>
+</resources>

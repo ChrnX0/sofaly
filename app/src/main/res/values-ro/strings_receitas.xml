@@ -5,7 +5,7 @@
     <string name="rec_subtitulo">Puteți anula oricând.</string>
     <string name="rec_cfg_det">Setări gata făcute pentru bunica, copii, gameri sau închiriere. Se pot anula.</string>
     <string name="rec_vo">TV-ul bunicii</string>
-    <string name="rec_vo_det">Carduri mari cu nume citite cu voce tare, text mai mare și un buton Cere ajutor.</string>
+    <string name="rec_vo_det">Carduri mari cu nume citite cu voce tare, text mai mare și un buton \"Cere ajutor\".</string>
     <string name="rec_criancas">TV-ul copiilor</string>
     <string name="rec_criancas_det">Doar conținut pentru copii, ora de culcare și categoria Joc.</string>
     <string name="rec_gamer">TV-ul gamerului</string>

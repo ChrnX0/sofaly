@@ -23,6 +23,11 @@
     <string name="browser_kids_msg">%1$s tidak ada dalam daftar yang diizinkan orang tua.</string>
     <string name="browser_kids_allow">Izinkan (orang tua)</string>
     <string name="browser_kids_pin">PIN orang tua untuk mengizinkan situs ini</string>
+    <string name="browser_kids_sites">Situs yang diizinkan di browser</string>
+    <string name="browser_kids_sites_det">Di mode anak hanya situs ini yang terbuka · lihat daftarnya atau hapus satu</string>
+    <string name="browser_kids_sites_empty">Belum ada situs yang diizinkan. Orang tua mengizinkan situs di browser itu sendiri, dengan PIN.</string>
+    <string name="browser_kids_remove_q">Hapus %1$s dari situs yang diizinkan?</string>
+    <string name="browser_kids_remove">Hapus</string>
     <string name="browser_insecure">Tidak aman · %1$s</string>
     <string name="browser_ssl_error">%1$s: sertifikat tidak valid, halaman diblokir</string>
     <string name="browser_page_crashed">%1$s berhenti bekerja (terlalu berat untuk TV)</string>

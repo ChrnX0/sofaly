@@ -23,6 +23,7 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.RegrasDono
 import br.paulo.tvlauncher.privilege.RegrasEmprestimo
+import br.paulo.tvlauncher.web.BrowserKids
 
 /** Aba Controle parental das Configurações. Saiu da ConfigLauncherActivity na refatoração de 21/11/2026. */
 
@@ -112,6 +113,12 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
         }
     }
     c.addView(linhaIdade, lp())
+    // Sites liberados no navegador do modo infantil (caça 03/12/2026): o navegador só sabia liberar (PIN na hora); aqui os
+    // pais veem a lista e tiram o que liberaram por engano. Abrir pede o PIN, como as outras mudanças do controle.
+    c.addView(linha(getString(R.string.browser_kids_sites), getString(R.string.browser_kids_sites_det),
+        valor = PlayerArmazem.kidsSites(this).size.toString(), seta = true) {
+        pedirPinParental { kidsSitesList() }
+    }, lp())
     // PIN das crianças (ideia 34): destrava na frente da criança sem entregar o PIN que administra a TV.
     c.addView(linha(getString(R.string.fam_pin), getString(R.string.fam_pin_det),
         valor = getString(if (PainelArmazem.temPinFamilia(this)) R.string.cl_definido else R.string.cl_nao_definido)) {
@@ -125,6 +132,28 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
         addView(valor(getString(R.string.cl_cf_tranca), getString(R.string.cl_cf_tranca_det)))
         addView(valor(getString(R.string.cl_cf_pin), getString(R.string.cl_cf_pin_det)))
     }, lp())
+}
+
+/**
+ * A lista dos sites liberados no navegador do modo infantil; escolher um pergunta e tira da lista. Quem chama já conferiu
+ * o PIN dos pais. Lê e grava o arquivo do player (PlayerArmazem.kidsSites): o navegador aberto relê quando ele muda.
+ */
+internal fun ConfigLauncherActivity.kidsSitesList() {
+    val sites = PlayerArmazem.kidsSites(this).sorted()
+    if (sites.isEmpty()) { aviso(getString(R.string.browser_kids_sites_empty)); return }
+    Estilo.lista(this, getString(R.string.browser_kids_sites), sites) { i ->
+        val site = sites[i]
+        CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(getString(R.string.browser_kids_remove_q, site))
+            .setPositiveButton(getString(R.string.browser_kids_remove)) { _, _ ->
+                val ok = PlayerArmazem.setKidsSites(this, BrowserKids.remove(PlayerArmazem.kidsSites(this), site))
+                if (!ok) aviso(getString(R.string.cl_nao_gravei_tente))
+                recarregarAba()
+                if (ok && PlayerArmazem.kidsSites(this).isNotEmpty()) kidsSitesList()
+            }
+            .setNegativeButton(getString(R.string.cl_cancelar), null)
+            .show()
+    }
 }
 
 /** Definir, trocar ou apagar o PIN das crianças (ideia 34). Quem chama já conferiu o PIN do painel. */

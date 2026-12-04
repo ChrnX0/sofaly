@@ -48,10 +48,12 @@ import org.json.JSONObject
 object PedidoIa {
     private const val TAG = "TvLauncher.Ia"
     const val ESPERA_CONFIRMAR_MS = 180_000L   // dono, 15/11/2026: 3 min (antes 60 s)
+    /** O mesmo tempo em minutos, para os textos que a IA lê (instruções do MCP, descrição de pedir_acoes). */
+    const val WAIT_MINUTES = ESPERA_CONFIRMAR_MS / 60_000
 
     enum class Situacao(val texto: String) {
         PENSANDO("conferindo o pedido"), ESPERANDO("esperando o OK na TV"), FEITO("feito"),
-        CANCELADO("cancelado na TV"), EXPIRADO("ninguém confirmou na TV em 3 min; ficou nas notificações da TV"), NADA("nada a fazer"), ERRO("erro")
+        CANCELADO("cancelado na TV"), EXPIRADO("ninguém confirmou na TV em $WAIT_MINUTES min; ficou nas notificações da TV"), NADA("nada a fazer"), ERRO("erro")
     }
 
     class Pedido(val id: String, val frase: String, val origem: String, val acoesJson: String = "") {

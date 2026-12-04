@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Værskifte i skjermspareren</string>
+    <string name="sh_ilha_clima_det">Sier når regnet ventes å starte eller stoppe innen 3 timer.</string>
+    <string name="sh_ilha_contagem">Nedtelling i skjermspareren</string>
+    <string name="sh_ilha_contagem_det">Den siste timen før en avtale eller et merket program vises hvor lang tid som er igjen: «om 25 min».</string>
+    <string name="sh_ilha_amanha">Morgendagens avtale i skjermspareren</string>
+    <string name="sh_ilha_amanha_det">Om kvelden, fra kl. 18, vises den første avtalen i morgendagens kalender.</string>
+    <string name="sh_em_min">om %1$d min</string>
+    <string name="sh_chuva_as">Regn rundt %1$s</string>
+    <string name="sh_chuva_para">Regnet stopper rundt %1$s</string>
+</resources>

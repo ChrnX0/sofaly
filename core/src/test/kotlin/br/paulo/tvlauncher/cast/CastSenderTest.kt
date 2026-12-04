@@ -18,7 +18,8 @@ class CastSenderTest {
         lateinit var deliver: (CastMessage) -> Unit
         lateinit var dropped: (String) -> Unit
         override fun connect() { failWith?.let { throw it } }
-        override fun send(m: CastMessage) { sent += m }
+        val sentOn = CopyOnWriteArrayList<String>()
+        override fun send(m: CastMessage) { sent += m; sentOn += Thread.currentThread().name }
         override fun close() { if (!closed) { closed = true; dropped("fechado") } }
         fun types() = sent.map { JSONObject(it.payload).getString("type") }
     }
@@ -66,6 +67,20 @@ class CastSenderTest {
         assertEquals(CastSession.State.Ended, s.state)
     }
 
+    @Test fun pararEscreveForaDaThreadDeQuemChama() {
+        val d = FakeDial(); val st = CopyOnWriteArrayList<CastSession.State>()
+        val s = make(d, st); s.start()
+        until { d.types().contains("LAUNCH") }
+        d.deliver(rodando); d.deliver(media("PLAYING"))
+        until { s.state is CastSession.State.Playing }
+        val chamador = Thread.currentThread().name
+        s.stop()
+        until { d.types().contains("STOP") }
+        val tipos = d.types()
+        val onde = tipos.indices.filter { tipos[it] == "STOP" }.map { d.sentOn[it] }
+        assertTrue("o STOP não pode sair na thread de quem chamou (a principal, no app): $onde", onde.isNotEmpty() && onde.none { it == chamador })
+    }
+
     @Test fun pausaEContinuaSoComMidia() {
         val d = FakeDial(); val st = CopyOnWriteArrayList<CastSession.State>()
         val s = make(d, st); s.start()
@@ -74,6 +89,7 @@ class CastSenderTest {
         d.deliver(rodando); d.deliver(media("PLAYING"))
         until { s.state is CastSession.State.Playing }
         s.pause(); s.play()
+        until { d.types().count { it == "PAUSE" || it == "PLAY" } == 2 }
         assertEquals(listOf("PAUSE", "PLAY"), d.types().filter { it == "PAUSE" || it == "PLAY" })
         s.stop()
     }

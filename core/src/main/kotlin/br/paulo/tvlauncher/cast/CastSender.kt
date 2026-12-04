@@ -28,6 +28,14 @@ class CastSender(
     @Volatile private var link: Dial? = null
     private var last: CastSession.State? = null
 
+    /**
+     * Toda escrita no socket feita a pedido de quem chama (parar, pausar, volume) sai por aqui, nunca na thread do chamador:
+     * o receiver do painel roda na thread principal e a escrita falhava com NetworkOnMainThreadException, então o STOP nunca
+     * saía e a rádio seguia tocando no receptor (Sala 03/12/2026). Uma só thread mantém a ordem dos comandos.
+     */
+    private fun off(job: () -> Unit) { try { io.execute(job) } catch (_: java.util.concurrent.RejectedExecutionException) { /* sessão já acabou */ } }
+    private val io by lazy { java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "cast-io").apply { isDaemon = true } } }
+
     /** O aparelho apresentou outra identidade que a guardada: não enviamos nada (só o dono na TV pode fixar de novo). */
     @Volatile var identityChanged = false
         private set
@@ -57,13 +65,14 @@ class CastSender(
             try { Thread.sleep(tickMs) } catch (e: InterruptedException) { break }
             rn.tick(clock()); publish()
         }
+        io.shutdown()
     }
 
     /** Encerra o app na TV (volta para a tela de repouso dela) e fecha a conexão. Pode ser chamado de qualquer thread. */
     fun stop() {
         synchronized(this) {
             if (!stopped.compareAndSet(false, true)) return
-            runner?.takeIf { link != null }?.let { if (session.state != CastSession.State.Idle) it.stop(clock()) }
+            runner?.takeIf { link != null }?.let { rn -> if (session.state != CastSession.State.Idle) off { rn.stop(clock()) } }
         }
         publish()
     }
@@ -75,7 +84,7 @@ class CastSender(
 
     private fun control(msgs: List<CastMessage>) {
         val l = link ?: return
-        msgs.forEach { runCatching { l.send(it) } }
+        if (msgs.isNotEmpty()) off { msgs.forEach { runCatching { l.send(it) } } }
     }
 
     @Synchronized private fun publish() {

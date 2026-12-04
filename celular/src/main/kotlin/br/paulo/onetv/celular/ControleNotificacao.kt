@@ -63,7 +63,20 @@ class TeclaRecebedor : BroadcastReceiver() {
         if (tecla !in setOf("play", "volume+", "volume-", "mudo")) return   // só as teclas que a notificação oferece
         val tv = ApiTv.ultima(ctx) ?: return
         val fim = goAsync()
-        ApiTv.emSegundoPlano { try { ApiTv.tecla(tv, tecla) } finally { fim.finish() } }
+        // Na mesma fila das teclas do controle (caça 03/12/2026): uma Thread por toque deixava "Vol −, ⏯, Vol +" chegar
+        // trocado na TV quando os toques vinham seguidos.
+        // Tecla que esperou demais na fila (TV fora do ar: cada envio pode levar ~20 s) não vale mais e é jogada fora,
+        // para o goAsync nunca passar do prazo do Android (60 s) com vários toques seguidos.
+        val pedidaEm = android.os.SystemClock.elapsedRealtime()
+        ApiTv.emOrdem {
+            try { if (android.os.SystemClock.elapsedRealtime() - pedidaEm <= ESPERA_MAX_MS) ApiTv.tecla(tv, tecla) }
+            finally { fim.finish() }
+        }
+    }
+
+    companion object {
+        /** Quanto uma tecla da notificação pode esperar na fila antes de virar velha (5 s). */
+        const val ESPERA_MAX_MS = 5_000L
     }
 }
 

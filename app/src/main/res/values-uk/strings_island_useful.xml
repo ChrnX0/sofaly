@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
+<resources>
+    <string name="sh_ilha_clima">Зміна погоди на заставці</string>
+    <string name="sh_ilha_clima_det">Повідомляє, коли дощ має почати чи перестати йти в найближчі 3 години.</string>
+    <string name="sh_ilha_contagem">Зворотний відлік на заставці</string>
+    <string name="sh_ilha_contagem_det">В останню годину перед подією чи позначеною передачею показує, скільки лишилося: «за 25 хв».</string>
+    <string name="sh_ilha_amanha">Завтрашня подія на заставці</string>
+    <string name="sh_ilha_amanha_det">Увечері, з 18:00, показує першу подію з календаря на завтра.</string>
+    <string name="sh_em_min">за %1$d хв</string>
+    <string name="sh_chuva_as">Дощ близько %1$s</string>
+    <string name="sh_chuva_para">Дощ припиниться близько %1$s</string>
+</resources>

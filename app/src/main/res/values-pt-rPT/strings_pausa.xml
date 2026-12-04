@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (pt-rPT) de values/strings_pausa.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="pausa_pausar">Pausar o em direto</string>
+    <string name="pausa_pausar">Colocar o direto em pausa</string>
     <string name="pausa_continuar">Continuar</string>
     <string name="pausa_ao_vivo">Voltar em direto</string>
     <string name="pausa_selo">⏸ PAUSADO</string>
