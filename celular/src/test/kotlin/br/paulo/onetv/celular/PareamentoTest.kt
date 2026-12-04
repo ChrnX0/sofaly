@@ -254,4 +254,10 @@ class PareamentoTest {
         assertEquals("Pais", Pareamento.casaDigitada("Pais", casas, "Casa"))
         assertEquals("Casa", Pareamento.casaDigitada("Casa", listOf("", "Casa"), "Casa"))   // já existe uma "Casa" salva
     }
+
+    @Test fun linkQueNaoEDaTvSoAbreNoNavegador() {
+        assertTrue(Pareamento.abreFora("https"))
+        assertTrue(Pareamento.abreFora("http"))
+        for (e in listOf("tel", "sms", "intent", "market", "file", "content", "javascript", "", null)) assertFalse("esquema $e", Pareamento.abreFora(e))
+    }
 }
