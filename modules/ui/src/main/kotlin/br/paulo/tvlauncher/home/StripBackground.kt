@@ -364,7 +364,7 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     private val destinoPronta = RectF()
 
     override fun onDraw(c: Canvas) {
-        foto?.let { img -> fazerPronta(img)?.let { pronta = it; foto = null } }
+        foto?.let { img -> fazerPronta(img)?.let { pronta = it; foto = null; levarParaPlaca(it) } }
         val b = pronta
         if (b == null) { desenharDireto(c); return }
         if (outraProporcao()) recarregar()
@@ -375,6 +375,22 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
             pintaNova.alpha = (mistura * 255).toInt()
             c.drawBitmap(b, null, destinoPronta, pintaNova)
         } else c.drawBitmap(b, null, destinoPronta, pinta)
+    }
+
+    /**
+     * A pronta só na placa de vídeo (04/12/2026, memória da HOME). Desenhada, ela existe duas vezes: os pixels na memória
+     * do app (5,8 MB na Sala, EXTRAS leveza) e a textura que a RenderThread sobe para desenhar. Uma cópia HARDWARE vive só
+     * na placa; trocada, a de software é largada e o coletor devolve os 5,8 MB. Mesma imagem, mesma cara.
+     * Fora da thread da tela (a cópia sobe a imagem para a placa). Só com aceleração: uma imagem HARDWARE não desenha num
+     * Canvas de software (o teste de telas, Robolectric, desenha assim e fica com a de software).
+     */
+    private fun levarParaPlaca(b: Bitmap) {
+        if (!isHardwareAccelerated || "fundo_gpu" in HomeDrawDebug.desligadas) return
+        emSegundoPlano {
+            val gpu = runCatching { Images.copy("home/StripBackground", b, Bitmap.Config.HARDWARE, false) }.getOrNull() ?: return@emSegundoPlano
+            // Outra pronta no meio (foto nova, outro tamanho): esta cópia já não serve e fica para o coletor.
+            post { if (pronta === b) { pronta = gpu; invalidate() } }
+        }
     }
 
     /** A view mudou de proporção depois da pronta (mais de 1%): esticar entortaria a foto. */
