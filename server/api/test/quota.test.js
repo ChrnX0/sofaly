@@ -129,7 +129,18 @@ test('firstUse: leitura (GET) e ambiente sem Durable Object deixam passar; Durab
   const env = envSigs();
   assert.equal(await firstUse(env, 'tv1', 'sigA', 'GET', 1), true);
   assert.equal(await firstUse(env, 'tv1', 'sigA', 'GET', 2), true);
+  assert.equal(await firstUse(env, 'tv1', 'sigA', 'GET', 2, '/v1/health'), true);
   assert.equal(await firstUse({}, 'tv1', 'sigA', 'POST', 1), true);
   const quebrado = { QUOTA: { idFromName: (k) => k, get: () => ({ once: async () => { throw new Error('fora'); } }) } };
   assert.equal(await firstUse(quebrado, 'tv1', 'sigA', 'POST', 1), true);
+});
+
+test('firstUse: GET de /v1/inbox/pending também vale uma vez; outro GET assinado não', async () => {
+  const { firstUse } = await import('../src/quota.js');
+  const env = envSigs();
+  assert.equal(await firstUse(env, 'tv1', 'sigP', 'GET', 10, '/v1/inbox/pending'), true);
+  assert.equal(await firstUse(env, 'tv1', 'sigP', 'GET', 12, '/v1/inbox/pending'), false);   // gravado e repetido
+  assert.equal(await firstUse(env, 'tv1', 'sigQ', 'GET', 12, '/v1/inbox/pending'), true);    // novo pedido (outro segundo)
+  assert.equal(await firstUse(env, 'tv1', 'sigR', 'GET', 12, '/v1/reports'), true);
+  assert.equal(await firstUse(env, 'tv1', 'sigR', 'GET', 13, '/v1/reports'), true);          // GET comum segue livre
 });
