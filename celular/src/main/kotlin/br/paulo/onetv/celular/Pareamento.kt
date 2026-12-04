@@ -160,6 +160,13 @@ object Pareamento {
         else -> false
     }
 
+    /**
+     * O que um link que NÃO é da TV pode abrir fora do app: só http e https (o navegador). A página do painel do http da
+     * primeira configuração viaja sem criptografia na rede de casa; quem estiver no meio dela não pode, por um link, discar
+     * (tel:), mandar SMS ou abrir o esquema de outro app sem a pessoa pedir (revisão de segurança 04/12/2026). Pura.
+     */
+    fun abreFora(esquema: String?): Boolean = esquema == "http" || esquema == "https"
+
     /** Fora de casa: o https do Tailscale (certificado de verdade, sem fixação), se a TV mandou o nome. */
     fun enderecoFora(tv: Tv): String? = tv.ts.takeIf { it.isNotEmpty() }?.let { "https://$it:$PORTA_TAILSCALE/" }
 
