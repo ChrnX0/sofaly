@@ -8,7 +8,7 @@ import org.junit.Test
  * Manual da Ajuda (assets/help/<pasta>.xml), todos os níveis, nas 28 línguas (04/12/2026, coerência manual × app).
  * O ManualTest só confere a primeira aba depois de "Configurações ›". Aqui cada caminho "A › B › C" do manual em
  * inglês é lido e, no texto da MESMA chave em cada língua, tem de existir o mesmo caminho escrito com os rótulos
- * que o app mostra naquela língua (res/<pasta>/*.xml, com o mesmo recuo de pasta do Android). Achados da primeira
+ * que o app mostra naquela língua (res/<pasta>/(arquivos .xml), com o mesmo recuo de pasta do Android). Achados da primeira
  * rodada: "Pasta de rede" (o rótulo é "Pasta da rede"), "Aplicativos › Todos os apps" em pt-PT, partícula no meio do
  * caminho (hu "menüben ›", ja "では ›", tr "güç’te ›") e rótulos com outra flexão (cs, da, nb, hi, ko, ru, zh).
  *
@@ -24,7 +24,7 @@ class ManualCaminhosTest {
 
     private val reString = Regex("""<string name="([^"]+)"[^>]*>(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
 
-    /** Todas as strings de res/<pasta>/*.xml (o rótulo da tela vem de qualquer arquivo da pasta). */
+    /** Todas as strings de res/<pasta>/(arquivos .xml) (o rótulo da tela vem de qualquer arquivo da pasta). */
     private fun carrega(pasta: String): Map<String, String> {
         val dir = File(raiz, "res/$pasta")
         val arquivos = dir.listFiles { f -> f.name.endsWith(".xml") } ?: return emptyMap()
