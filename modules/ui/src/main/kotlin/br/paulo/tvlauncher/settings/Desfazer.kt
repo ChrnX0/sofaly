@@ -168,6 +168,7 @@ class VigiaDesfazer private constructor(
     private fun iniciar() {
         if (ativa) return
         ativa = true
+        nomeDoLote = null; loteComNome = false
         for (nome in DesfazerRegras.PREFS_VIGIADAS) {
             val sp = activity.getSharedPreferences(nome, Context.MODE_PRIVATE)
             vigiadas[sp] = nome
@@ -186,7 +187,16 @@ class VigiaDesfazer private constructor(
 
     private val anotarDepois = Runnable { anotar() }
 
+    /** O nome da linha com o foco na 1ª mudança do lote, lido na hora da mudança: em [anotar], 400 ms depois, o foco
+     *  pode já ter ido para outra linha (Revisão, Sala 04/12/2026: alternar "Logo ao ligar a TV" e subir com o foco
+     *  anotou "Devolver a tela inicial ao Google"). */
+    private var nomeDoLote: String? = null
+    /** A view com o foco: a da janela, ou a que a árvore diz ter o foco (no Robolectric a janela devolve null). */
+    private fun focoAgora(): View? = activity.currentFocus ?: activity.window?.peekDecorView()?.findFocus()
+    private var loteComNome = false
+
     override fun onSharedPreferenceChanged(sp: SharedPreferences?, chave: String?) {
+        if (!loteComNome) { nomeDoLote = nomeDaLinha(focoAgora()); loteComNome = true }
         ui.removeCallbacks(anotarDepois)
         ui.postDelayed(anotarDepois, 400)
     }
@@ -204,8 +214,10 @@ class VigiaDesfazer private constructor(
         }
         var ultimo: Passo? = null
         // "Configurações › Tema" em vez de só "Configurações" (Revisão, 04/12/2026: "Mudanças recentes" dizia só a tela e a
-        // categoria, sem qual ajuste mudou). O nome é o da linha com o foco, que é a que a pessoa acabou de apertar.
-        val qual = nomeDaLinha(activity.currentFocus)?.takeIf { it != rotulo }
+        // categoria, sem qual ajuste mudou). O nome é o da linha com o foco quando a mudança chegou ([nomeDoLote]), que é a
+        // que a pessoa acabou de apertar; não o foco de agora.
+        val qual = (if (loteComNome) nomeDoLote else nomeDaLinha(focoAgora()))?.takeIf { it != rotulo }
+        nomeDoLote = null; loteComNome = false
         val nome = if (qual == null) rotulo else "$rotulo › $qual"
         mudancas.groupBy { DesfazerRegras.categoria(it.prefs, it.chave)!! }
             .filterKeys { categorias == null || it in categorias }
