@@ -26,7 +26,12 @@ object CofreBackup {
     const val TIPO = "tv-launcher-backup-cifrado"
     /** O texto aberto do backup completo; um backup real tem dezenas de KB (o BackupCompleto e o Drive usam o mesmo). */
     const val LIMITE_BYTES = 3 * 1024 * 1024
-    private const val VOLTAS = 150_000          // ~1 a 2 s na TV de 32 bits; o PIN usa 100 mil
+    /**
+     * 220 mil voltas (era 150 mil até 04/12/2026): pela estimativa de 1 a 2 s por 150 mil na TV de 32 bits, no pior caso
+     * dá ~3 s, o teto combinado. NÃO medi num aparelho ARM; se medir mais que isso, baixar. Arquivos antigos abrem como
+     * sempre: o número de voltas vai dentro do arquivo (aceita de 50 mil a 1 milhão). O PIN usa 100 mil.
+     */
+    const val VOLTAS = 220_000
     private val aleatorio = SecureRandom()
 
     class SenhaErrada : Exception("senha errada ou arquivo alterado")
