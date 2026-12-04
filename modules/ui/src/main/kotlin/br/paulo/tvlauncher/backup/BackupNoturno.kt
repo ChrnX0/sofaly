@@ -42,7 +42,7 @@ import br.paulo.tvlauncher.TvScreensaver
  * tranca com a senha do dono (CofreBackup) e guarda:
  *  1. na memória da TV: filesDir/backups-cifrados, as [BackupNoturnoRegras.MANTER] últimas;
  *  2. opcionalmente, uma cópia extra numa pasta SMB do NAS (as contas de "Mídias na rede"), num pendrive ou no Google
- *     Drive (DriveBackup, 13/11/2026), na pasta "OneTV-backup", também com as 7 últimas. A cópia de FORA é a que sobrevive a um reset de fábrica.
+ *     Drive (DriveBackup, 13/11/2026), na pasta "Sofaly-backup" (a "OneTV-backup" de antes continua lida no Drive), também com as 7 últimas. A cópia de FORA é a que sobrevive a um reset de fábrica.
  *
  * A senha: o painel pede a senha a cada download e não guarda. Aqui ela precisa ficar guardada (a TV gera o backup
  * sozinha de madrugada), então vai cifrada pelo Android Keystore (a mesma chave das contas de TV, PlayerArmazem).
@@ -99,7 +99,7 @@ object BackupNoturno {
         prefs(ctx).edit().putString("destino", d).putString("destino_nome", nome).apply()
     }
 
-    /** OneDrive, Dropbox e Box de "Na rede" (ideia 98): recebem a cópia na pasta OneTV-backup. Fora da tela (Keystore). */
+    /** OneDrive, Dropbox e Box de "Na rede" (ideia 98): recebem a cópia na pasta Sofaly-backup. Fora da tela (Keystore). */
     fun contasNuvem(ctx: Context): List<ContaMidia> = MidiaArmazem.contas(ctx).filter { it.tipo in NuvemBackup.TIPOS }
 
     /** O nome que aparece para a conta da nuvem: "OneDrive · Ana". */
@@ -142,7 +142,7 @@ object BackupNoturno {
         pasta(ctx).listFiles { f -> BackupNoturnoRegras.nomeValido(f.name) }?.sortedByDescending { it.name } ?: emptyList()
 
     /**
-     * Uma cópia guardada na TV pelo nome ("onetv-backup-20261201.json"), para baixar ou restaurar (tela da TV e painel).
+     * Uma cópia guardada na TV pelo nome ("sofaly-backup-20261201.json"), para baixar ou restaurar (tela da TV e painel).
      * Só um nome nosso, dentro da pasta, e que existe: o nome vem do painel, então nada de "../" nem outro arquivo.
      */
     fun localCopy(ctx: Context, nome: String): File? = localCopy(pasta(ctx), nome)
@@ -333,7 +333,7 @@ object BackupNoturno {
         return sm.storageVolumes.firstOrNull { it.isRemovable && it.state == Environment.MEDIA_MOUNTED }?.folder
     }
 
-    /** NAS: grava em <pasta da conta>/OneTV-backup com nome temporário, renomeia e apaga as cópias além das 7. */
+    /** NAS: grava em <pasta da conta>/Sofaly-backup com nome temporário, renomeia e apaga as cópias além das 7. */
     private fun enviarSmb(conta: ContaMidia, nome: String, bytes: ByteArray) {
         Smb.abrir(conta).use { a ->
             val base = MidiaContas.juntar(Smb.inicio(conta), BackupNoturnoRegras.PASTA_EXTERNA)

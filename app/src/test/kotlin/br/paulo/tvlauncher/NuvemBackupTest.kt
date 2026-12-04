@@ -9,13 +9,13 @@ import org.junit.Test
 /** Envio do backup noturno para OneDrive, Dropbox e Box (NuvemBackup, ideia 98): só a parte pura. */
 class NuvemBackupTest {
     @Test fun oneDriveVaiParaAPastaDoApp() {
-        assertEquals("https://graph.microsoft.com/v1.0/me/drive/special/approot:/OneTV-backup/onetv-backup-20261114.json:",
+        assertEquals("https://graph.microsoft.com/v1.0/me/drive/special/approot:/Sofaly-backup/sofaly-backup-20261114.json:",
             NuvemBackup.oneDriveArquivo("onetv-backup-20261114.json"))
     }
 
     @Test fun dropboxSubstituiODoMesmoDia() {
         val o = JSONObject(NuvemBackup.argDropbox("onetv-backup-20261114.json"))
-        assertEquals("/OneTV-backup/onetv-backup-20261114.json", o.getString("path"))
+        assertEquals("/Sofaly-backup/sofaly-backup-20261114.json", o.getString("path"))
         assertEquals("overwrite", o.getString("mode"))
     }
 

@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"neconectat",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"lipsește conectarea Google a TV-ului (Acces de la distanță › Conectare cu contul Google)",
 "Conectar o Google Drive?":"Conectați Google Drive?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"TV-ul cere un cod de la Google. Apoi, pe telefon, vă conectați cu contul Google al TV-ului și tastați codul. Copiile merg în folderul OneTV-backup, încuiate cu parola backupului.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"TV-ul cere un cod de la Google. Apoi, pe telefon, vă conectați cu contul Google al TV-ului și tastați codul. Copiile merg în folderul Sofaly-backup, încuiate cu parola backupului.",
 "Pedir código":"Obțineți codul",
 "Desconectar o Google Drive?":"Deconectați Google Drive?",
 "Desconectar":"Deconectați",

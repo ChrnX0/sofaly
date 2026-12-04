@@ -9,16 +9,16 @@ import java.io.File
  * A marca é Sofaly (27/11/2026, Paulo: "por que AINDA está com o nome de one-tv?"). Este teste falha se o nome antigo
  * voltar em algo que a pessoa vê, ou se um pacote público ou um arquivo do Release levar o nome do Paulo / "one-tv".
  *
- * Fica de fora de propósito, até o Paulo decidir: as pastas "OneTV-backup" e "OneTV-gravacoes" (trocar o nome deixaria
- * as cópias já feitas de fora da restauração) e o nome "onetv-<TV>" das TVs que já estavam no Tailscale (TV nova nasce "sofaly-"; trocar muda o endereço
+ * Fica de fora de propósito, até o Paulo decidir: a pasta "OneTV-gravacoes" (a tela das gravações lê de uma pasta só; trocar o nome
+ * esconderia as gravações já feitas; "OneTV-backup" já virou "Sofaly-backup", 04/12/2026) e o nome "onetv-<TV>" das TVs que já estavam no Tailscale (TV nova nasce "sofaly-"; trocar muda o endereço
  * público e o conector MCP, então é feito por adb no horário combinado: EXTRAS --es o tailscale_prefixo). Nomes internos (pacote do código br.paulo.tvlauncher, ids de UPnP/MTP,
  * travas de energia) não aparecem para ninguém e não entram aqui.
  */
 class BrandNamesTest {
     private val raiz = listOf(File(".."), File(".")).first { File(it, ".github/workflows/release.yml").isFile }
 
-    /** "One TV", "one-tv" e "OneTV" (menos as duas pastas de cópia em espera da decisão). */
-    private val proibido = Regex("""One ?TV(?!-backup|-gravacoes)|one-tv""")
+    /** "One TV", "one-tv" e "OneTV" (menos a pasta de gravações em espera da decisão). */
+    private val proibido = Regex("""One ?TV(?!-gravacoes)|one-tv""")
 
     private fun arquivos(dir: String, vararg ext: String): Sequence<File> =
         File(raiz, dir).walkTopDown().filter { it.isFile && ext.any { e -> it.name.endsWith(e) } && "node_modules" !in it.path }

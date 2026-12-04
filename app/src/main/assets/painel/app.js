@@ -1404,7 +1404,7 @@ $('btnDriveConectar').addEventListener('click', async () => {
   mostrar($('statusNoturno'), '');
   // Pede o PIN de novo (quem conecta a conta decide para onde vão as cópias da casa).
   const r = await confirmar('Conectar o Google Drive?',
-    'A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.',
+    'A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.',
     'Pedir código', () => chamar('POST', '/api/backup/drive/conectar'), false);
   if (r) desenharDriveLogin(r);
 });

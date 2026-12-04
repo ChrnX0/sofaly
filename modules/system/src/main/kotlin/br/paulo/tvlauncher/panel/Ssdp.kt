@@ -20,7 +20,7 @@ object Ssdp {
     const val CAMINHO_DESCRICAO = "/upnp/onetv.xml"
     /** O anúncio vale 30 min; reenviamos a cada 10 (o Windows esquece o aparelho se o anúncio vencer). */
     const val VALIDADE_S = 1800
-    private const val SERVIDOR = "Android UPnP/1.0 OneTV/1.0"
+    private const val SERVIDOR = "Android UPnP/1.0 Sofaly/1.0"
 
     /** Os três anúncios que a especificação manda: raiz, o aparelho (uuid) e o tipo dele. NT -> USN. */
     fun alvos(uuid: String, tipo: String = TIPO): List<Pair<String, String>> = listOf(

@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"ei yhdistetty",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"TV:n Google-kirjautuminen puuttuu (Etäkäyttö › Kirjautuminen Google-tilillä)",
 "Conectar o Google Drive?":"Yhdistetäänkö Google Drive?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"TV pyytää Googlelta koodin. Sitten kirjaudut puhelimessa TV:n Google-tilillä ja kirjoitat koodin. Kopiot menevät kansioon OneTV-backup, lukittuina varmuuskopion salasanalla.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"TV pyytää Googlelta koodin. Sitten kirjaudut puhelimessa TV:n Google-tilillä ja kirjoitat koodin. Kopiot menevät kansioon Sofaly-backup, lukittuina varmuuskopion salasanalla.",
 "Pedir código":"Hae koodi",
 "Desconectar o Google Drive?":"Katkaistaanko Google Driven yhteys?",
 "Desconectar":"Katkaise yhteys",

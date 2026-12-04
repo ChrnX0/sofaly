@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"bağlı değil",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"TV'nin Google girişi eksik (Uzaktan erişim › Google hesabıyla giriş)",
 "Conectar o Google Drive?":"Google Drive bağlansın mı?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"TV Google'dan bir kod ister. Sonra telefonda TV'nin Google hesabıyla giriş yapar ve kodu yazarsınız. Kopyalar OneTV-backup klasörüne, yedek şifresiyle kilitli olarak gider.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"TV Google'dan bir kod ister. Sonra telefonda TV'nin Google hesabıyla giriş yapar ve kodu yazarsınız. Kopyalar Sofaly-backup klasörüne, yedek şifresiyle kilitli olarak gider.",
 "Pedir código":"Kod al",
 "Desconectar o Google Drive?":"Google Drive bağlantısı kesilsin mi?",
 "Desconectar":"Bağlantıyı kes",

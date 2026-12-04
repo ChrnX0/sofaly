@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"未接続",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"テレビのGoogleログインが未設定です（リモートアクセス › Googleアカウントでログイン）",
 "Conectar o Google Drive?":"Googleドライブを接続しますか?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"テレビがGoogleにコードを要求します。次にスマホでテレビのGoogleアカウントでログインし、コードを入力します。コピーは OneTV-backup フォルダに、バックアップのパスワードで保護されて保存されます。",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"テレビがGoogleにコードを要求します。次にスマホでテレビのGoogleアカウントでログインし、コードを入力します。コピーは Sofaly-backup フォルダに、バックアップのパスワードで保護されて保存されます。",
 "Pedir código":"コードを取得",
 "Desconectar o Google Drive?":"Googleドライブを切断しますか?",
 "Desconectar":"切断",

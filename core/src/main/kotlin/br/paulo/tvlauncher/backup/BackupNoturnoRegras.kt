@@ -22,13 +22,19 @@ object BackupNoturnoRegras {
     const val OCIOSO_MIN = 30L
     /** Sem cópia boa há mais que isto (TV desligada da tomada nas noites, por exemplo): tenta logo, sem esperar a noite. */
     const val ATRASO_MS = 48L * 60 * 60 * 1000
-    const val PASTA_EXTERNA = "OneTV-backup"
+    const val PASTA_EXTERNA = "Sofaly-backup"
+    /**
+     * O nome que as pastas e os arquivos tinham antes da marca Sofaly (04/12/2026). Quem já tem cópias com ele continua com
+     * elas: o Drive adota a pasta antiga se não achar a nova, e o nome do arquivo antigo ainda vale na lista e na rotação.
+     * "sofaly-" ordena depois de "onetv-", então ordenar pelo nome continua sendo ordenar pelo tempo.
+     */
+    const val PASTA_LEGADA = "OneTV-backup"
 
-    private val NOME = Regex("""onetv-backup-\d{8}\.json""")
+    private val NOME = Regex("""(?:sofaly|onetv)-backup-\d{8}\.json""")
 
     /** Nome da cópia do dia: a data vai em ordem (ano primeiro), então ordenar pelo nome = ordenar pelo tempo. */
     fun nomeDoDia(quando: Long, fuso: TimeZone = TimeZone.getDefault()): String =
-        "onetv-backup-" + SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = fuso }.format(Date(quando)) + ".json"
+        "sofaly-backup-" + SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = fuso }.format(Date(quando)) + ".json"
 
     /** Só os arquivos com o nosso nome exato: a rotação nunca apaga outra coisa da pasta (nem no NAS, nem no pendrive). */
     fun nomeValido(nome: String) = NOME.matches(nome)

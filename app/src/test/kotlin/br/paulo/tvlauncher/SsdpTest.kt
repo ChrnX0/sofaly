@@ -32,7 +32,7 @@ class SsdpTest {
         assertEquals("NOTIFY * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nNT: uuid:$u\r\nNTS: ssdp:byebye\r\nUSN: uuid:$u\r\n\r\n",
             Ssdp.avisoDoAparelho(u, l, false))
         assertEquals("NOTIFY * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nCACHE-CONTROL: max-age=1800\r\nLOCATION: $l\r\n" +
-            "SERVER: Android UPnP/1.0 OneTV/1.0\r\nNT: uuid:$u\r\nNTS: ssdp:alive\r\nUSN: uuid:$u\r\n\r\n",
+            "SERVER: Android UPnP/1.0 Sofaly/1.0\r\nNT: uuid:$u\r\nNTS: ssdp:alive\r\nUSN: uuid:$u\r\n\r\n",
             Ssdp.avisoDoAparelho(u, l, true))
     }
 

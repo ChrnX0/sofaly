@@ -100,8 +100,9 @@ class BackupNoturnoTest {
     // ---------------------------------------------------------------- nomes, rotação e destino
 
     @Test fun nomeDoDiaUsaOFuso() {
-        assertEquals("onetv-backup-20261111.json", Rg.nomeDoDia(em(2026, 11, 11, 3, 30), sp))
-        assertTrue(Rg.nomeValido("onetv-backup-20261111.json"))
+        assertEquals("sofaly-backup-20261111.json", Rg.nomeDoDia(em(2026, 11, 11, 3, 30), sp))
+        assertTrue(Rg.nomeValido("sofaly-backup-20261111.json"))
+        assertTrue(Rg.nomeValido("onetv-backup-20261111.json"))   // o nome de antes da marca Sofaly continua valendo (lista e rotação)
         assertFalse(Rg.nomeValido("onetv-backup-20261111.json.tmp"))
         assertFalse(Rg.nomeValido("../onetv-backup-20261111.json"))
         assertFalse(Rg.nomeValido("backup-20261111.json"))   // as do BackupAutomatico não entram na conta
@@ -111,6 +112,15 @@ class BackupNoturnoTest {
         val nomes = (1..10).map { "onetv-backup-202611%02d.json".format(it) } + listOf("fotos.jpg", "onetv-backup-20261111.json.tmp")
         assertEquals((1..3).map { "onetv-backup-202611%02d.json".format(it) }, Rg.quaisApagar(nomes).sorted())
         assertTrue(Rg.quaisApagar(nomes.take(7)).isEmpty())
+    }
+
+    @Test fun rotacaoMisturaNomeNovoEAntigoPelaData() {
+        val velhos = (1..5).map { "onetv-backup-202611%02d.json".format(it) }
+        val novos = (6..10).map { "sofaly-backup-202611%02d.json".format(it) }
+        // 10 cópias: ficam as 7 mais novas, saem os dias 1 a 3 (todos do nome de antes da marca)
+        assertEquals((1..3).map { "onetv-backup-202611%02d.json".format(it) }, Rg.quaisApagar(velhos + novos).sorted())
+        assertEquals("Sofaly-backup", Rg.PASTA_EXTERNA)
+        assertEquals("OneTV-backup", Rg.PASTA_LEGADA)
     }
 
     @Test fun gravarLocalSubstituiNoMesmoDiaERoda() {

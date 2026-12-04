@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"nepřipojeno",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"chybí přihlášení Google pro TV (Vzdálený přístup › Přihlášení účtem Google)",
 "Conectar o Google Drive?":"Připojit Google Drive?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"TV požádá Google o kód. Pak se v telefonu přihlásíte účtem Google TV a zadáte kód. Kopie jdou do složky OneTV-backup, zamčené heslem zálohy.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"TV požádá Google o kód. Pak se v telefonu přihlásíte účtem Google TV a zadáte kód. Kopie jdou do složky Sofaly-backup, zamčené heslem zálohy.",
 "Pedir código":"Získat kód",
 "Desconectar o Google Drive?":"Odpojit Google Drive?",
 "Desconectar":"Odpojit",

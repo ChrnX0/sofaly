@@ -1097,7 +1097,7 @@ traduzirPainelCom({T:{
 "não conectada":"chưa kết nối",
 "falta o login Google da TV (Acesso remoto › Login pela conta Google)":"thiếu đăng nhập Google của TV (Truy cập từ xa › Đăng nhập bằng tài khoản Google)",
 "Conectar o Google Drive?":"Kết nối Google Drive?",
-"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta OneTV-backup, trancadas com a senha do backup.":"TV xin Google một mã. Sau đó, trên điện thoại, bạn đăng nhập bằng tài khoản Google của TV và gõ mã. Các bản sao được lưu vào thư mục OneTV-backup, khóa bằng mật khẩu sao lưu.",
+"A TV pede um código ao Google. Depois, no celular, você entra com a conta Google da TV e digita o código. As cópias vão para a pasta Sofaly-backup, trancadas com a senha do backup.":"TV xin Google một mã. Sau đó, trên điện thoại, bạn đăng nhập bằng tài khoản Google của TV và gõ mã. Các bản sao được lưu vào thư mục Sofaly-backup, khóa bằng mật khẩu sao lưu.",
 "Pedir código":"Lấy mã",
 "Desconectar o Google Drive?":"Ngắt kết nối Google Drive?",
 "Desconectar":"Ngắt kết nối",
