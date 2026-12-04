@@ -46,6 +46,10 @@ class DebugStrictModeGateTest {
             // A BuildConfig é a do próprio pacote (gerada por variante), nunca outra importada.
             assertTrue("$p: BuildConfig importada de fora", Regex("""import\s+\S+\.BuildConfig""").find(codigo) == null)
             assertTrue("$p: sem penaltyDeathOnNetwork", "penaltyDeathOnNetwork()" in codigo)
+            // Parte das políticas do Android: um Builder() vazio apagaria a morte por file:// exposto (targetSdk >= 24).
+            assertTrue("$p: ThreadPolicy sem partir da atual", "ThreadPolicy.Builder(StrictMode.getThreadPolicy())" in codigo)
+            assertTrue("$p: VmPolicy sem partir da atual", "VmPolicy.Builder(StrictMode.getVmPolicy())" in codigo)
+            assertTrue("$p: Builder() vazio", "Policy.Builder()" !in codigo)
         }
     }
 

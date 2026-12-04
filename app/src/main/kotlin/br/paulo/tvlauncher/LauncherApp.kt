@@ -66,7 +66,7 @@ class LauncherApp : Application() {
      */
     override fun attachBaseContext(base: android.content.Context) {
         super.attachBaseContext(base)
-        DebugStrictMode.install(getProcessName())
+        DebugStrictMode.install()
     }
 
     override fun onCreate() {

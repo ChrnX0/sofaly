@@ -8,12 +8,13 @@ import android.os.StrictMode
  * (`adb logcat -s StrictMode`) com a pilha, e rede na thread da tela derruba o app na hora. No release
  * [BuildConfig.DEBUG] é a constante false e o R8 corta o resto (DebugStrictModeGateTest, no app da TV, confere a guarda).
  * Sem detectCleartextNetwork: a TV sem certificado fixado responde em http na rede de casa (Pareamento.kt), por desenho.
+ * As políticas partem das que o Android já pôs (um Builder() vazio apagaria a morte por file:// exposto do targetSdk >= 24).
  */
 object DebugStrictMode {
     fun install() {
         if (!BuildConfig.DEBUG) return
         StrictMode.setThreadPolicy(
-            StrictMode.ThreadPolicy.Builder()
+            StrictMode.ThreadPolicy.Builder(StrictMode.getThreadPolicy())
                 .detectNetwork()
                 .detectDiskReads()
                 .detectDiskWrites()
@@ -24,7 +25,7 @@ object DebugStrictMode {
                 .build()
         )
         StrictMode.setVmPolicy(
-            StrictMode.VmPolicy.Builder()
+            StrictMode.VmPolicy.Builder(StrictMode.getVmPolicy())
                 .detectLeakedClosableObjects()
                 .detectLeakedRegistrationObjects()
                 .detectActivityLeaks()

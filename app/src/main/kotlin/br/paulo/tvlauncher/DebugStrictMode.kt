@@ -13,15 +13,18 @@ import android.os.StrictMode
  * Fora de propósito: detectCleartextNetwork (o painel na 8080, o MTP, o SSDP e as listas IPTV em http são texto puro na
  * rede de casa por desenho; a regra é do uid inteiro no netd e só encheria o log) e detectNonSdkApiUsage (o shell próprio
  * e o Shizuku usam APIs escondidas de propósito).
+ * As duas políticas partem das que o Android já pôs no processo (StrictMode.initThreadDefaults/initVmDefaults, antes do
+ * attachBaseContext): um Builder() vazio apagaria o detectFileUriExposure + penaltyDeathOnFileUriExposure do
+ * targetSdk >= 24, e o debug deixaria passar um file:// que derruba o release.
  */
 object DebugStrictMode {
     /** Liga as políticas na thread que chamou (a da tela) e no processo. No release não faz nada. */
-    fun install(processName: String?) {
+    fun install() {
         if (!BuildConfig.DEBUG) return
         // ":dhizuku_usuario" roda código de OUTRO app (UserService do Dhizuku): nada nosso para vigiar lá.
-        if (processName?.endsWith(":dhizuku_usuario") == true) return
+        if (android.app.Application.getProcessName().endsWith(":dhizuku_usuario")) return
         StrictMode.setThreadPolicy(
-            StrictMode.ThreadPolicy.Builder()
+            StrictMode.ThreadPolicy.Builder(StrictMode.getThreadPolicy())
                 .detectNetwork()
                 .detectDiskReads()
                 .detectDiskWrites()
@@ -32,7 +35,7 @@ object DebugStrictMode {
                 .build()
         )
         StrictMode.setVmPolicy(
-            StrictMode.VmPolicy.Builder()
+            StrictMode.VmPolicy.Builder(StrictMode.getVmPolicy())
                 .detectLeakedClosableObjects()
                 .detectLeakedRegistrationObjects()
                 .detectActivityLeaks()
