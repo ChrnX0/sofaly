@@ -26,7 +26,7 @@
     <string name="aj_clima_resumo">OK ที่สภาพอากาศเพื่อดูพยากรณ์ OK ที่วันที่เพื่อดูปฏิทิน</string>
 
     <string name="aj_protetor_titulo">หน้าจอและพลังงาน</string>
-    <string name="aj_protetor_resumo">ภาพพักหน้าจอ, เสียงสำหรับนอนหลับ, ปิดเมื่อไม่ได้ใช้งาน</string>
+    <string name="aj_protetor_resumo">โปรแกรมรักษาหน้าจอ, เสียงสำหรับนอนหลับ, ปิดเมื่อไม่ได้ใช้งาน</string>
 
     <string name="aj_relogio_titulo">นาฬิกาปลุกและตัวจับเวลา</string>
     <string name="aj_relogio_resumo">นาฬิกาปลุก ตัวจับเวลาพร้อมการแจ้งเตือน นาฬิกาจับเวลา การปิดเครื่อง</string>

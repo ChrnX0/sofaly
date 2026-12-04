@@ -50,7 +50,7 @@
     <string name="cfg_licencas">Licențe și credite</string>
     <string name="cfg_licencas_det">Cod, fonturi, pictograme și date de la terți folosite aici</string>
     <!-- Recursos.kt -->
-    <string name="rec_do_sem">fără ea: nu se pot ascunde aplicații, nu există HOME sau VPN fixat, nici timp pentru screensaver</string>
+    <string name="rec_do_sem">fără ea: nu se pot ascunde aplicații, nu există HOME sau VPN fixat, nici timp pentru economizor de ecran</string>
     <string name="rec_agenda">Calendar</string>
     <string name="rec_agenda_sem">fără ea: calendarul nu afișează evenimente</string>
     <string name="rec_local">Locație</string>
@@ -648,7 +648,7 @@
     <string name="pr_sem_notificacoes">Nicio notificare</string>
     <string name="pr_notificacoes_desligadas">Se activează accesul la notificări…</string>
     <string name="pr_perfis">Profiluri</string>
-    <string name="pr_protetor">Screensaver</string>
+    <string name="pr_protetor">Economizor de ecran</string>
     <string name="pr_timer">Temporizator</string>
     <string name="pr_timer_as">Până la %1$s</string>
     <string name="pr_audio_arc">Receiver (HDMI ARC)</string>

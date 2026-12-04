@@ -18,7 +18,7 @@
     <string name="aj_clima_titulo">Clima, pronóstico y calendario</string>
     <string name="aj_clima_resumo">OK en el clima para el pronóstico, OK en la fecha para el calendario</string>
     <string name="aj_protetor_titulo">Pantalla y energía</string>
-    <string name="aj_protetor_resumo">Salvapantallas, Sonido para dormir, Apagar sin uso</string>
+    <string name="aj_protetor_resumo">Protector de pantalla, Sonido para dormir, Apagar sin uso</string>
     <string name="aj_relogio_titulo">Despertador y temporizadores</string>
     <string name="aj_relogio_resumo">Alarmas, temporizadores con aviso, cronómetro, apagado</string>
     <string name="aj_tv_titulo">TV en vivo</string>

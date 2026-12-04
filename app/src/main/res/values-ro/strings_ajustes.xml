@@ -4,7 +4,7 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Mai multe opțiuni</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Fotografii pentru screensaver de pe telefon</string>
+    <string name="qrd_fotos">Fotografii pentru economizor de ecran de pe telefon</string>
     <string name="qrd_fotos_det">Arată un cod: telefonul deschide panoul direct pe pagina de fotografii</string>
     <string name="qrd_mural">Panoul familiei de pe telefon</string>
     <string name="qrd_mural_det">Lista de cumpărături și notițe fixate</string>
@@ -103,7 +103,7 @@
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>
-    <string name="pl_basico_itens">• Ecran principal, screensaver\n• Alarmă, ecran simplu\n• Player și radiouri\n• 1 listă IPTV\n• 3 teme și propria fotografie</string>
+    <string name="pl_basico_itens">• Ecran principal, economizor de ecran\n• Alarmă, ecran simplu\n• Player și radiouri\n• 1 listă IPTV\n• 3 teme și propria fotografie</string>
     <string name="pl_pro_itens">• Tot ce are Basic\n• Multe liste IPTV, înregistrare\n• Panou web complet\n• Claude, rutine, Home Assistant\n• Toate temele, copie în cloud</string>
     <string name="pl_ultra_itens">• Tot ce are Pro\n• Vreme mai bună (3 modele)\n• Grijă de la distanță\n• Subtitrări automate\n• Până la 3 TV-uri</string>
     <string name="pl_qr">Scanați cu telefonul pentru a vedea prețurile și a cumpăra.</string>

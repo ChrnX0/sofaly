@@ -11,7 +11,7 @@
         <item quantity="other">%d controles ligados</item>
         <item quantity="many">%d controles ligados</item>
     </plurals>
-    <string name="extras_CARD_JOGOS">Categoria Jogar na tela inicial (desligada, os jogos ficam em Aplicativos)</string>
+    <string name="extras_CARD_JOGOS">Categoria Jogar na tela inicial (desligada, os jogos ficam em Apps)</string>
     <string name="extras_MODO_JOGO">Modo jogo: com um jogo aberto, protetor, filtro noturno e avisos esperam</string>
     <string name="extras_CONTROLE_ABRE_JOGOS">Ligar um controle de videogame abre a tela Jogos</string>
 
@@ -30,7 +30,7 @@
     <string name="jogos_escolher">Escolher apps</string>
     <string name="jogos_escolher_sub">Quais apps moram em Jogar.</string>
     <string name="jogos_no_card">em Jogar</string>
-    <string name="jogos_na_linha">em Aplicativos</string>
+    <string name="jogos_na_linha">em Apps</string>
     <string name="jogos_grupo_nuvem">Na nuvem</string>
     <string name="jogos_grupo_pc">Do PC e do console</string>
     <string name="jogos_grupo_retro">Retrô</string>

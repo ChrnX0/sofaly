@@ -117,7 +117,7 @@
     <string name="cl_nao_deu">nie udało się: %1$s</string>
     <string name="cl_aviso_chuva">Alert deszczu</string>
     <string name="cl_aviso_chuva_det">Pojawia się nad każdą aplikacją, gdy szansa przekroczy %1$d%% w ciągu %2$d h</string>
-    <string name="cl_protetor">Wygaszacz</string>
+    <string name="cl_protetor">Wygaszacz ekranu</string>
     <string name="cl_protetor_det">Czas bezczynności przed wygaszaczem</string>
     <string name="cl_desligar">Wyłącz przy bezczynności</string>
     <string name="cl_visita_det">Ukrywa profil, kalendarz i wybrane przez Ciebie aplikacje</string>

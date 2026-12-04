@@ -16,5 +16,5 @@
     <string name="rw_travar_sem_acesso">ล็อกที่หน้าหลักแล้ว หากต้องการล็อกจากการค้นหาและที่อื่นด้วย ให้เปิดบริการการช่วยเหลือพิเศษของ Sofaly</string>
     <string name="rw_destravar">ปลดล็อก</string>
     <string name="rw_travado">แอปนี้ถูกล็อก</string>
-    <string name="rw_voltar2">กดย้อนกลับสองครั้งเพื่อเปิดภาพพักหน้าจอ</string>
+    <string name="rw_voltar2">กดย้อนกลับสองครั้งเพื่อเปิดโปรแกรมรักษาหน้าจอ</string>
 </resources>

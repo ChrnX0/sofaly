@@ -8,7 +8,7 @@
     <string name="wdg_estado_tamanho">Tamanho: %1$s · %2$d × %3$d</string>
     <string name="wdg_mover">Mover</string>
     <string name="wdg_tamanho">Mudar o tamanho</string>
-    <string name="wdg_ajustes">Ajustes do widget</string>
+    <string name="wdg_ajustes">Configurações do widget</string>
     <string name="wdg_proximo">Próximo widget</string>
     <string name="wdg_por">Pôr um widget</string>
     <string name="wdg_tirar">Tirar este widget</string>

@@ -5,7 +5,7 @@
     <string name="strip_desc_listen">Música, rádio e podcasts</string>
     <string name="strip_desc_play">Jogos e jogos na nuvem</string>
     <string name="strip_desc_apps">Tudo o que está instalado</string>
-    <string name="strip_desc_tools">Despertador, clima e ajustes</string>
+    <string name="strip_desc_tools">Despertador, clima e configurações</string>
     <string name="strip_apps_count">%1$d apps</string>
     <string name="st_desc">Descrição da categoria</string>
     <string name="st_desc_fixa">Frase fixa</string>
