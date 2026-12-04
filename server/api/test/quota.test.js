@@ -135,6 +135,19 @@ test('firstUse: leitura (GET) e ambiente sem Durable Object deixam passar; Durab
   assert.equal(await firstUse(quebrado, 'tv1', 'sigA', 'POST', 1), true);
 });
 
+test('pareamento tem cota diária por aparelho e por rede (cada chute de código gasta um Durable Object)', () => {
+  assert.equal(DAILY.pairing, 20);
+  assert.equal(limitFor('pairing', 'id:x', true), 20);
+  assert.equal(limitFor('pairing', 'net:1.2.3.4', true), 20 * SIGNED_NET_FACTOR);
+});
+
+test('quotaFor: o 21º pedido de pareamento do mesmo aparelho é recusado', async () => {
+  const env = envFalso();
+  const take = quotaFor(env, 'tv1', '1.2.3.4');
+  for (let i = 0; i < 20; i++) assert.equal(await take('pairing'), true);
+  assert.equal(await take('pairing'), false);
+});
+
 test('firstUse: GET de /v1/inbox/pending também vale uma vez; outro GET assinado não', async () => {
   const { firstUse } = await import('../src/quota.js');
   const env = envSigs();

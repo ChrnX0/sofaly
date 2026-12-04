@@ -18,13 +18,20 @@ jobs:
     steps:
       - name: Perguntar /v1/health
         id: saude
+        env:
+          # O deep só responde completo com este token (sofaly-api #1314). Sem o secret, vem {"ok":true} e a issue mostra só isso.
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
         run: |
           ok=0
           for tentativa in 1 2; do
             if curl -fsS --max-time 15 https://api.sofaly.tv/v1/health -o /dev/null; then ok=1; break; fi
             sleep 60
           done
-          profundo=$(curl -sS --max-time 15 'https://api.sofaly.tv/v1/health?deep=1' || echo '{}')
+          if [ -n "$HEALTH_TOKEN" ]; then
+            profundo=$(curl -sS --max-time 15 -H "Authorization: Bearer $HEALTH_TOKEN" 'https://api.sofaly.tv/v1/health?deep=1' || echo '{}')
+          else
+            profundo=$(curl -sS --max-time 15 'https://api.sofaly.tv/v1/health?deep=1' || echo '{}')
+          fi
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
           { echo 'profundo<<FIM'; echo "$profundo"; echo 'FIM'; } >> "$GITHUB_OUTPUT"
       - name: Abrir ou fechar a issue

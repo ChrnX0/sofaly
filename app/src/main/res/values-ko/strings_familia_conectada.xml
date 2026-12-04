@@ -11,4 +11,10 @@
     <string name="famc_desligar">끄기</string>
     <string name="famc_alguem">가족</string>
     <string name="famc_de">%1$s 님이 보냄</string>
+    <string name="famc_validade">링크 유효 기간</string>
+    <string name="famc_validade_det">이 기간이 지나면 링크가 작동하지 않고 새 링크가 만들어집니다</string>
+    <string name="famc_validade_sempre">제한 없음</string>
+    <string name="famc_validade_7">7일</string>
+    <string name="famc_validade_30">30일</string>
+    <string name="famc_silencio">오후 11시부터 오전 7시까지는 메시지가 소리 없이 도착하고 화면을 켜지 않습니다.</string>
 </resources>

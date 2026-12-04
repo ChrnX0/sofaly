@@ -11,4 +11,10 @@
     <string name="famc_desligar">Turn off</string>
     <string name="famc_alguem">Family</string>
     <string name="famc_de">From %1$s</string>
+    <string name="famc_validade">Link validity</string>
+    <string name="famc_validade_det">After this time the link stops working and a new one is made</string>
+    <string name="famc_validade_sempre">No limit</string>
+    <string name="famc_validade_7">7 days</string>
+    <string name="famc_validade_30">30 days</string>
+    <string name="famc_silencio">From 11 pm to 7 am, notes arrive without sound and don\'t turn the screen on.</string>
 </resources>

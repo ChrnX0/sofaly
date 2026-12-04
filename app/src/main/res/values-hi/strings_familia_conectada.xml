@@ -11,4 +11,10 @@
     <string name="famc_desligar">बंद करें</string>
     <string name="famc_alguem">परिवार</string>
     <string name="famc_de">%1$s की ओर से</string>
+    <string name="famc_validade">लिंक की वैधता</string>
+    <string name="famc_validade_det">इस अवधि के बाद लिंक काम करना बंद कर देता है और नया बन जाता है</string>
+    <string name="famc_validade_sempre">कोई सीमा नहीं</string>
+    <string name="famc_validade_7">7 दिन</string>
+    <string name="famc_validade_30">30 दिन</string>
+    <string name="famc_silencio">रात 11 से सुबह 7 बजे तक संदेश बिना आवाज़ के आते हैं और स्क्रीन चालू नहीं करते।</string>
 </resources>

@@ -11,4 +11,10 @@
     <string name="famc_desligar">Kytke pois</string>
     <string name="famc_alguem">Perhe</string>
     <string name="famc_de">Lähettäjä: %1$s</string>
+    <string name="famc_validade">Linkin voimassaolo</string>
+    <string name="famc_validade_det">Tämän ajan jälkeen linkki lakkaa toimimasta ja tilalle tehdään uusi</string>
+    <string name="famc_validade_sempre">Ei rajaa</string>
+    <string name="famc_validade_7">7 päivää</string>
+    <string name="famc_validade_30">30 päivää</string>
+    <string name="famc_silencio">Klo 23–7 viestit tulevat ilman ääntä eivätkä sytytä näyttöä.</string>
 </resources>

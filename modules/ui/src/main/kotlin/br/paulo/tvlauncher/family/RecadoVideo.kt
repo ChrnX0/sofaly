@@ -220,7 +220,8 @@ object RecadoVideo {
             } catch (_: Exception) {}
         }
         // Vendo um filme, de madrugada ou com a tela apagada: só o aviso de passagem (que já respeita a tela apagada).
-        TvNotice.show(app, titulo, whereToWatch(app), 20, sound = true, keepIfScreenOff = true)
+        val calado = FamiliaConectada.Regras.silencioso(hora)   // 23h às 7h: sem som e sem acender a tela (revisão 04/12/2026)
+        TvNotice.show(app, titulo, whereToWatch(app), 20, sound = !calado, keepIfScreenOff = !calado)
     }
 
     /**

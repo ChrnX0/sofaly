@@ -111,12 +111,12 @@ internal fun PainelWeb.conferirPin(req: Requisicao, ip: String, acao: String): R
         // Painel desligado (por erros ou nas Configurações) ou contador esgotado: não confere mais nada, nem os
         // pedidos que já estavam na fila quando a porta fechou.
         if (ctl.esgotado() || !PainelArmazem.podeLigar(app)) return erro(403, "painel desligado. Religue na TV, em Configurações › Casa e acesso remoto › Acesso remoto.")
-        val espera = ctl.esperaMs()
+        val espera = maxOf(ctl.esperaMs(), tentativasIp.esperaMs(ip))
         if (espera > 0) return erro(429, "muitas tentativas erradas; espere ${(espera + 999) / 1000} s") { put("esperarSeg", (espera + 999) / 1000) }
-        if (PainelArmazem.conferirPin(app, pin)) { ctl.registrarSucesso(); return null }
+        if (PainelArmazem.conferirPin(app, pin)) { ctl.registrarSucesso(); tentativasIp.registrarSucesso(ip); return null }
         PainelArmazem.registrar(app, ip, acao, "PIN errado")
         runCatching { br.paulo.tvlauncher.observer.SofyGuardTv.pinWrong(app) }   // Sofy, ideia 47
-        return when (val r = ctl.registrarFalha()) {
+        return when (val r = registrarFalhaDePin(ip)) {
             is ControleTentativas.Resultado.Errou -> erro(401, "PIN errado") { put("restantes", r.restantes) }
             is ControleTentativas.Resultado.Bloqueou -> erro(429, "PIN errado; bloqueado por ${r.ms / 60_000} min") { put("esperarSeg", r.ms / 1000) }
             ControleTentativas.Resultado.Desligar -> { desligarPorErros(ip); erro(403, "PIN errado demais: o painel foi desligado. Religue na TV, em Configurações › Casa e acesso remoto › Acesso remoto.") }
@@ -135,13 +135,14 @@ internal fun PainelWeb.conferirSenhaDav(cabecalho: String?, ip: String): PainelD
     synchronized(travaPin) {
         val ctl = controle()
         if (ctl.esgotado() || !PainelArmazem.podeLigar(app)) return PainelDav.Recusa(403, "painel desligado. Religue na TV, em Configurações › Casa e acesso remoto › Acesso remoto.")
-        val espera = ctl.esperaMs()
+        val espera = maxOf(ctl.esperaMs(), tentativasIp.esperaMs(ip))
         if (espera > 0) return PainelDav.Recusa(429, "muitas tentativas erradas; espere ${(espera + 999) / 1000} s",
             mapOf("Retry-After" to ((espera + 999) / 1000).toString()))
         // A mesma senha errada repetida pelo cliente (o Windows e o davfs2 repetem sozinhos) conta uma vez só.
         if (senhasDav.errado(chave)) return PainelDav.Recusa(401, "PIN errado")
         if (PainelArmazem.conferirPin(app, pin)) {
             ctl.registrarSucesso()
+            tentativasIp.registrarSucesso(ip)
             senhasDav.lembrarCerto(chave)
             PainelArmazem.registrar(app, ip, "unidade de rede: entrar", "ok")
             return null
@@ -149,13 +150,25 @@ internal fun PainelWeb.conferirSenhaDav(cabecalho: String?, ip: String): PainelD
         senhasDav.lembrarErrado(chave)
         PainelArmazem.registrar(app, ip, "unidade de rede", "PIN errado")
         runCatching { br.paulo.tvlauncher.observer.SofyGuardTv.pinWrong(app) }   // Sofy, ideia 47
-        return when (val r = ctl.registrarFalha()) {
+        return when (val r = registrarFalhaDePin(ip)) {
             is ControleTentativas.Resultado.Errou -> PainelDav.Recusa(401, "PIN errado")
             is ControleTentativas.Resultado.Bloqueou -> PainelDav.Recusa(429, "PIN errado; bloqueado por ${r.ms / 60_000} min",
                 mapOf("Retry-After" to (r.ms / 1000).toString()))
             ControleTentativas.Resultado.Desligar -> { desligarPorErros(ip); PainelDav.Recusa(403, "PIN errado demais: o painel foi desligado.") }
         }
     }
+}
+
+/**
+ * Soma um erro de PIN do [ip]. Quem errou só trava a si mesmo ([TentativasPorIp]); o contador global só recebe o erro da
+ * PRIMEIRA vez que um IP erra, então ele conta IPs diferentes (ataque espalhado) e um aparelho sozinho nunca o enche.
+ * Vale o pior dos dois: desligar > bloqueio geral > bloqueio do IP. Só chamar dentro de synchronized(travaPin).
+ */
+internal fun PainelWeb.registrarFalhaDePin(ip: String): ControleTentativas.Resultado {
+    val porIp = tentativasIp.registrarFalha(ip)
+    if (!porIp.novo) return porIp.resultado
+    val global = controle().registrarFalha()
+    return if (global is ControleTentativas.Resultado.Errou) porIp.resultado else global
 }
 
 internal fun PainelWeb.desligarPorErros(ip: String) {

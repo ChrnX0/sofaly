@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ajuda por QR (degrau 2, 16/11/2026): copia o manual da TV (res/values*/strings_ajuda.xml) para o site, em
+"""Ajuda por QR (degrau 2, 16/11/2026): copia o manual da TV (res/values*/strings_ajuda.xml e assets/help/) para o site, em
 site/ajuda/<idioma>.json, que a página site/help.html mostra no celular. Rode depois de mudar o texto do manual:
     python3 scripts/gerar-ajuda-site.py
 O AjudaSiteTest falha se o site ficou para trás do app."""
@@ -7,6 +7,7 @@ import json, os, re, sys, xml.etree.ElementTree as ET
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(RAIZ, "app/src/main/res")
+ASSETS = os.path.join(RAIZ, "app/src/main/assets/help")
 SAIDA = os.path.join(RAIZ, "site/ajuda")
 # pasta values -> código do idioma no site (o mesmo que o launcher põe no link do QR: Locale.toLanguageTag curto)
 IDIOMAS = {"values": "en", "values-pt": "pt", "values-pt-rPT": "pt-PT", "values-es": "es", "values-de": "de",
@@ -25,7 +26,10 @@ def main():
     for pasta, codigo in IDIOMAS.items():
         arq = os.path.join(RES, pasta, "strings_ajuda.xml")
         if not os.path.exists(arq): sys.exit(f"falta {arq}")
-        s = {e.get("name"): limpar("".join(e.itertext())) for e in ET.parse(arq).getroot().iter("string")}
+        # títulos e resumos nos recursos; o corpo de cada assunto em assets/help/<pasta>.xml (HelpText.kt, 04/12/2026)
+        corpo = os.path.join(ASSETS, pasta + ".xml")
+        if not os.path.exists(corpo): sys.exit(f"falta {corpo}")
+        s = {e.get("name"): limpar("".join(e.itertext())) for a in (arq, corpo) for e in ET.parse(a).getroot().iter("string")}
         topicos = {}
         for nome, v in s.items():
             m = re.fullmatch(r"aj_(\w+?)_(titulo|resumo|texto)", nome)

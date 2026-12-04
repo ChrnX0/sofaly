@@ -11,4 +11,10 @@
     <string name="famc_desligar">إيقاف</string>
     <string name="famc_alguem">العائلة</string>
     <string name="famc_de">من %1$s</string>
+    <string name="famc_validade">مدة صلاحية الرابط</string>
+    <string name="famc_validade_det">بعد هذه المدة يتوقف الرابط عن العمل ويُنشأ رابط جديد</string>
+    <string name="famc_validade_sempre">بلا حد</string>
+    <string name="famc_validade_7">٧ أيام</string>
+    <string name="famc_validade_30">٣٠ يومًا</string>
+    <string name="famc_silencio">من الساعة ١١ مساءً إلى ٧ صباحًا تصل الرسائل بلا صوت ولا تُشغّل الشاشة.</string>
 </resources>

@@ -12,12 +12,13 @@ import android.widget.TextView
 import br.paulo.tvlauncher.family.UsoLocal
 import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.settings.AjudaQr
+import br.paulo.tvlauncher.settings.HelpText
 import br.paulo.tvlauncher.settings.Manual
 
 /**
  * Um assunto do manual (14/11/2026), aberto pela aba "Ajuda" das Configurações. Tela de LER a 3 m do sofá: letra
  * maior que a das listas (20 sp, e cresce com o "Tamanho do texto"), ◀ ▶ trocam de assunto sem voltar ao menu e
- * ▲ ▼ rolam. Os assuntos e as regras estão em [Manual]; os textos, em res/values(-pt)/strings_ajuda.xml.
+ * ▲ ▼ rolam. Os assuntos e as regras estão em [Manual]; os títulos e resumos, em res/values(-pt)/strings_ajuda.xml, e o corpo, em assets/help/ (HelpText).
  */
 class AjudaActivity : Activity() {
     /** No :player, ajustes pelo dono do processo principal (CrossProcessPrefs.kt). */
@@ -26,13 +27,24 @@ class AjudaActivity : Activity() {
         const val EXTRA_TOPICO = "topico"   // índice em Manual.topicos(BuildConfig.PLAY)
 
         /**
-         * O texto de [id]/[parte] no idioma da TV. O ManualTest garante que o recurso existe nos dois idiomas. Na versão
+         * O texto de [id]/[parte] no idioma da TV. O ManualTest garante que o texto existe nos dois idiomas. Na versão
          * da Play, os assuntos de [Manual.PLAY_TEXT] usam o texto sem autoatualização nem APK.
          */
         fun texto(ctx: Context, id: String, parte: Manual.Parte): String {
-            val res = ctx.resources.getIdentifier(Manual.recurso(id, parte, BuildConfig.PLAY), "string", ctx.packageName)
+            val nome = Manual.recurso(id, parte, BuildConfig.PLAY)
+            // O corpo mora em assets/help/ (fora do resources.arsc, HelpText.kt); título e resumo seguem nos recursos.
+            if (parte == Manual.Parte.TEXTO) return HelpText.escolher(nome, corpos(ctx, ctx.getString(R.string.aj_lingua)), corpos(ctx, "values") ?: emptyMap())
+            val res = ctx.resources.getIdentifier(nome, "string", ctx.packageName)
             return if (res != 0) ctx.getString(res) else ""
         }
+
+        /** Corpos já lidos, por pasta ("values-pt"): cada arquivo tem uns 45 KB e só é lido quando a Ajuda abre. */
+        private val lidos = java.util.concurrent.ConcurrentHashMap<String, Map<String, String>>()
+
+        /** Os corpos da pasta [pasta], ou null se não houver arquivo dela (aí vale o inglês, como num recurso sem tradução). */
+        private fun corpos(ctx: Context, pasta: String): Map<String, String>? = lidos[pasta] ?: runCatching {
+            ctx.assets.open(HelpText.arquivo(pasta)).bufferedReader().use { it.readText() }
+        }.getOrNull()?.let { HelpText.ler(it) }?.also { lidos[pasta] = it }
     }
 
     private var atual = 0

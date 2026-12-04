@@ -146,7 +146,7 @@ class AuditoriaTelasTest {
         for (n in naoAbriu) md.append("- ").append(n).append('\n')
         File(saida, "auditoria-$idioma.json").writeText(tudo.toString(1))
         File(saida, "auditoria-$idioma.md").writeText(md.toString())
-        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, texto cortado, foco invisível ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
+        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, texto cortado, foco invisível, alvo menor que 32 dp ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
             "propósito, ponha uma regex com o motivo em app/src/test/telas/padrao-excecoes.txt:\n" + reprovados.joinToString("\n"),
             reprovados.isEmpty())
     }
@@ -257,6 +257,14 @@ class AuditoriaTelasTest {
         for ((v, r) in focaveis) {
             val nome = (v.contentDescription ?: (v as? TextView)?.text ?: v.javaClass.simpleName).toString().take(30)
             if (r.height() < 32 * dp) achados += "FOCO PEQUENO \"$nome\" com ${(r.height() / dp).roundToInt()} dp de altura (mínimo 32 dp)"
+            // Alvo (04/12/2026, acessibilidade por código): o lado menor do focável NO LAYOUT (o retângulo visto vem cortado
+            // quando o item está meio fora da lista que rola, e aí 5 dp seria engano). Só no relatório por enquanto; tela
+            // inteira (lista desenhada à mão num focável só) não é um alvo.
+            val telaInteira = v.width >= w * 0.9f && v.height >= h * 0.9f
+            if (!telaInteira && minOf(v.width, v.height) < 32 * dp)
+                achados += "ALVO PEQUENO \"$nome\" com ${(v.width / dp).roundToInt()}x${(v.height / dp).roundToInt()} dp (mínimo 32 dp no lado menor)"
+            else if (!telaInteira && minOf(v.width, v.height) < 48 * dp)
+                achados += "ALVO ABAIXO DE 48 dp \"$nome\" com ${(v.width / dp).roundToInt()}x${(v.height / dp).roundToInt()} dp (só relatório: o botão padrão do app tem 44 dp)"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
                 achados += "FOCÁVEL FORA DA MARGEM SEGURA \"$nome\" em ${caixa(r, dp)}"
         }
@@ -288,10 +296,54 @@ class AuditoriaTelasTest {
         for ((v, r) in focaveis) if (nomeFalado(v).isBlank())
             achados += "SEM NOME PARA O TALKBACK ${v.javaClass.simpleName} em ${caixa(r, dp)} (sem texto nem contentDescription)"
         val medidos = IntArray(1)
+        if (moverFoco) achados += alcanceEOrdem(raiz, focaveis.map { it.first }, dp, w, h)
         if (moverFoco) achados += focoInvisivel(raiz, focaveis.map { it.first }, dp, medidos)
         return JSONObject().put("textos", textos.size).put("focaveis", focaveis.size).put("foco", foco)
             .put("focoMedido", medidos[0]).put("tema", br.paulo.tvlauncher.settings.SystemLook.atual.name)
             .put("tamanhos", JSONArray(tamanhos.toList())).put("achados", JSONArray(achados))
+    }
+
+    /**
+     * Ordem e alcance do foco (04/12/2026, acessibilidade por código). Anda pelo foco como o controle: a partir de quem
+     * tem o foco (ou do primeiro), segue o focusSearch de ↓ ↑ → ← e junta quem encontra.
+     *  - FOCO INALCANÇÁVEL: focável visível que o controle nunca alcança (um botão que só o toque abre).
+     *  - ORDEM DO FOCO: ↓ que sobe mais de 8 dp, ou ↑ que desce mais de 8 dp (o foco pula para onde ninguém espera).
+     * Só no relatório; telas de um focável só (lista desenhada à mão) ficam de fora.
+     */
+    private fun alcanceEOrdem(raiz: View, focaveis: List<View>, dp: Float, w: Int, h: Int): List<String> {
+        val lista = focaveis.filter { it.isFocusable && it.isEnabled && it.visibility == View.VISIBLE }.take(60)
+        if (lista.size < 2) return emptyList()
+        fun nome(v: View) = nomeFalado(v).replace('\n', ' ').take(28).ifBlank { v.javaClass.simpleName }
+        fun topo(v: View) = lugar(v).second / dp
+        val achados = mutableListOf<String>()
+        // Parte do primeiro focável da tela, não de quem tem o foco: o CI (04/12/2026) mostrou o focado devolvendo "nada"
+        // nas quatro setas enquanto o mesmo item, perguntado como item, achava o vizinho (Casas, Cenas, Home segura).
+        val inicio = lista.first()
+        val vistos = LinkedHashSet<View>(); val fila = java.util.ArrayDeque<View>()
+        vistos += inicio; fila += inicio
+        val ordem = LinkedHashSet<String>()
+        while (fila.isNotEmpty() && vistos.size < 120) {
+            val v = fila.removeFirst()
+            for (d in intArrayOf(View.FOCUS_DOWN, View.FOCUS_UP, View.FOCUS_RIGHT, View.FOCUS_LEFT)) {
+                val prox = runCatching { v.focusSearch(d) }.getOrNull() ?: continue
+                if (prox === v || !prox.isFocusable) continue
+                if (d == View.FOCUS_DOWN && topo(prox) + 8 < topo(v)) ordem += "ORDEM DO FOCO ↓ de \"${nome(v)}\" vai para \"${nome(prox)}\", que está ${(topo(v) - topo(prox)).roundToInt()} dp acima"
+                if (d == View.FOCUS_UP && topo(prox) > topo(v) + 8) ordem += "ORDEM DO FOCO ↑ de \"${nome(v)}\" vai para \"${nome(prox)}\", que está ${(topo(prox) - topo(v)).roundToInt()} dp abaixo"
+                if (vistos.add(prox)) fila += prox
+            }
+        }
+        achados += ordem.take(6)
+        for (v in lista) {
+            if (v in vistos) continue
+            val r = Rect(); if (!v.getGlobalVisibleRect(r)) continue
+            if (r.width() >= w * 0.9f && r.height() >= h * 0.9f) continue
+            // Diagnóstico para achar a causa: de onde partiu a busca e o que cada seta devolve dali e do próprio item.
+            fun setas(x: View) = listOf("↓" to View.FOCUS_DOWN, "↑" to View.FOCUS_UP, "→" to View.FOCUS_RIGHT, "←" to View.FOCUS_LEFT)
+                .joinToString(" ") { (n, d) -> n + (runCatching { x.focusSearch(d) }.getOrNull()?.let { if (it === x) "mesmo" else nome(it) } ?: "nada") }
+            achados += "FOCO INALCANÇÁVEL \"${nome(v)}\" em ${caixa(r, dp)}: o controle (↓ ↑ → ←) não chega nele " +
+                "[início \"${nome(inicio)}\" focado=${inicio.isFocused}: ${setas(inicio)}; do item: ${setas(v)}; vistos ${vistos.size} de ${lista.size}]"
+        }
+        return achados
     }
 
     /** O lugar de layout (sem escala nem translação de animação) na janela, descontando a rolagem dos pais. */
@@ -447,7 +499,7 @@ class AuditoriaTelasTest {
         fun alfabetica(c: Char): Boolean = c.isLetter() && Character.UnicodeScript.of(c.code) in
             setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK)
 
-        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ")
+        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ", "ALVO PEQUENO ")
         /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
         private const val MAX_FOCO = 10
         /** Menos pontos que isso mudando com o foco = invisível (2x: 150 pontos são ~37 dp², um risco de 1 dp por 37 dp). */

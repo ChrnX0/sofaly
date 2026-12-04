@@ -5,10 +5,11 @@
 'use strict';
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const [pasta, cenario] = process.argv.slice(2);
-const fonte = fs.readFileSync(path.join(pasta, 'app.js'), 'utf8');
+const fonteApp = fs.readFileSync(path.join(pasta, 'app.js'), 'utf8');
+const fonte = fonteApp;
 
-/** Texto de "function nome(...) {...}" (ou async) no app.js, do começo da linha até a chave que fecha. */
-function funcao(nome) {
+/** Texto de "function nome(...) {...}" (ou async) no app.js (ou em [texto]), do começo da linha até a chave que fecha. */
+function funcao(nome, fonte = fonteApp) {
   const m = new RegExp('(?:^|\\n)((?:async\\s+)?function\\s+' + nome + '\\s*\\()').exec(fonte);
   if (!m) throw new Error('função não encontrada no app.js: ' + nome);
   const ini = m.index + m[0].length - m[1].length;
@@ -23,9 +24,14 @@ function funcao(nome) {
   }
   throw new Error('chave sem fim: ' + nome);
 }
+/** Funções de outro script do painel (extras.js, ideias.js...), pelo nome. Faltando uma, o cenário falha (é o teste). */
+const funcoesDe = (arquivo, ...nomes) => {
+  const texto = fs.readFileSync(path.join(pasta, arquivo), 'utf8');
+  return nomes.map((n) => funcao(n, texto)).join('\n');
+};
 /** As que existirem (uma correção pode trazer funções novas; sem elas o cenário roda o código antigo). */
 const funcoes = (...nomes) => nomes.filter((n) => new RegExp('(?:^|\\n)(?:async\\s+)?function\\s+' + n + '\\s*\\(').test(fonte))
-  .map(funcao).join('\n');
+  .map((n) => funcao(n)).join('\n');
 
 // ---------- relógio de mentira ----------
 let agora = 0, timers = [], proximo = 1;
@@ -237,6 +243,96 @@ cenarios['gravar-config-outra-pagina'] = async () => {
   rodar(ctx, funcoes('erroDeConfig', 'gravarConfig'));
   const ok = await ctx.gravarConfig({ campo: 'parental', valor: true }, 'Controle parental ligado.');
   return { ok, avisos, statusConfig: $('statusConfig').textContent };
+};
+
+// ---------- caça 03/12/2026: a visita não vê a tela da TV, então a página não pede a foto a cada 2 s ----------
+// Antes: GET /api/tela/foto a cada 2 s, sempre recusado, e "seu acesso a esta TV não inclui isto" no lugar da tela.
+for (const papel of ['convidado', 'familia', 'dono']) {
+  cenarios['foto-' + papel] = async () => {
+    const pedidos = [];
+    document.body.dataset.papel = papel;
+    document.visibilityState = 'visible';
+    $('abaControle').hidden = false; $('telaPainel').hidden = false; $('videoControle').hidden = true;
+    const ctx = contexto({
+      fetch: async (url) => { pedidos.push(url); return { ok: true, status: 200, blob: async () => ({}), json: async () => ({}) }; },
+      URL: { createObjectURL: () => 'blob:foto', revokeObjectURL: () => {} },
+      localPainel: () => 'pt-BR', mostrarEntrar: () => {}, erroAmigavel: (s, e) => e || String(s),
+    });
+    rodar(ctx, 'let fotoTimer = null, fotoUrl = null, fotoPedindo = false, fotoRapidaAte = 0;\n' +
+      funcoes('pararFoto', 'veATela', 'atualizarFoto'));
+    await ctx.atualizarFoto();
+    await andar(5000);
+    return { pedidos: pedidos.length, semFoto: $('semFoto').textContent, pendentes: timers.length };
+  };
+}
+
+// ---------- caça 03/12/2026: diário de DNS de outro dia (a TV guarda 7; o painel só pedia o de hoje) ----------
+cenarios['diario-dias'] = async () => {
+  const pedidos = [];
+  const LINHAS = { '2026-12-03': [{ vezes: 3, nome: 'hoje.com', app: 'Navegador' }], '2026-12-02': [{ vezes: 7, nome: 'ontem.com', app: 'Jogo' }] };
+  class PrecisaPin extends Error {}
+  let elevada = false, pins = 0;
+  const ctx = contexto({
+    PrecisaPin, localPainel: () => 'pt-BR',
+    comPin: async (t, x, b, f) => { pins++; elevada = true; return f(); },
+    chamar: async (m, rota) => {
+      pedidos.push(rota);
+      if (!elevada) throw new PrecisaPin('confirme o PIN');
+      const dia = (/[?&]dia=([0-9-]+)/.exec(rota) || [])[1] || '2026-12-03';
+      return { dia, dias: ['2026-11-30', '2026-12-02', '2026-12-03'], erro: '', linhas: LINHAS[dia] || [] };
+    },
+  });
+  rodar(ctx, funcoesDe('extras.js', 'rotuloDiaDiario', 'desenharDiasDiario', 'verDiarioDns'));
+  await ctx.verDiarioDns();
+  const sel = $('diaDiarioDns');
+  const opcoes = sel.filhos.map((o) => o.value);
+  const depoisDeHoje = { valor: sel.value, visivel: !sel.hidden, saida: $('saidaExtras').textContent };
+  await ctx.verDiarioDns('2026-12-02');
+  const ontem = $('saidaExtras').textContent;
+  await ctx.verDiarioDns('2026-11-30');
+  return { opcoes, depoisDeHoje, ontem, vazio: $('saidaExtras').textContent, pedidos, pins, valorFinal: sel.value,
+    rotulo: sel.filhos[0] && sel.filhos[0].textContent };
+};
+
+// ---------- caça 03/12/2026: receitas prontas ("Para quem é esta TV?") no painel ----------
+cenarios['receitas'] = async () => {
+  const chamadas = [], confirmacoes = [];
+  class PrecisaPin extends Error {}
+  const R = (ativa) => ({ ativa, desfazer: ativa ? ['Tela fácil: desligado'] : [], receitas: [
+    { id: 'VO', nome: 'TV da vó', texto: 'Cartões grandes.', muda: ['Tela fácil: ligado', 'Tamanho do texto: 120%'], avisos: ['PRENDE'], pedePin: false },
+    { id: 'CRIANCAS', nome: 'TV das crianças', texto: 'Só infantil.', muda: ['Modo infantil: ligado'], avisos: ['SEM_PIN', 'PLANO'], pedePin: false },
+    { id: 'GAMER', nome: 'TV do gamer', texto: 'Jogos.', muda: [], avisos: [], pedePin: false },
+    { id: 'ALUGUEL', nome: 'TV de aluguel', texto: 'Hóspede.', muda: ['Modo infantil: desligado'], avisos: [], pedePin: true },
+  ] });
+  let falharComPin = false;
+  const ctx = contexto({
+    PrecisaPin,
+    ideias: async (m, rota, corpo) => {
+      chamadas.push([m, rota, corpo || null]);
+      if (falharComPin) throw new PrecisaPin('faça na TV: pede o PIN');
+      return R(m === 'POST' && rota === 'receitas/aplicar' ? corpo.receita : null);
+    },
+    // O quadro do app.js: roda a ação; erro comum fica no quadro (e PrecisaPin pediria o PIN de novo, em laço).
+    confirmar: async (titulo, texto, ok, fazer) => {
+      const c = { titulo, texto, ok };
+      confirmacoes.push(c);
+      try { return await fazer(); } catch (e) { c.erro = e.message; c.pin = e instanceof PrecisaPin; return null; }
+    },
+  });
+  rodar(ctx, funcoesDe('ideias.js', 'el', 'botao', 'textoAvisoReceita', 'semPinNaTv', 'desenharReceitas', 'aplicarReceita', 'desfazerReceita'));
+  ctx.desenharReceitas(R(null));
+  const textos = (e) => (typeof e === 'string' ? [e] : [e.textContent, ...e.filhos.flatMap(textos)]).filter(Boolean);
+  const cartoes = () => $('listaReceitas').filhos;
+  const botaoAplicar = (c) => c.filhos.find((x) => x.tagName === 'BUTTON');
+  const antes = cartoes().map((c) => ({ textos: textos(c), desativado: botaoAplicar(c).disabled }));
+  const desfazerAntes = $('btnDesfazerReceita').hidden;
+  await botaoAplicar(cartoes()[0]).ouvintes.click[0]();
+  const depois = { textos: cartoes().map(textos), desfazerOculto: $('btnDesfazerReceita').hidden, status: $('statusReceitas').textContent };
+  await ctx.desfazerReceita();
+  const desfeito = $('statusReceitas').textContent;
+  falharComPin = true;
+  await botaoAplicar(cartoes()[1]).ouvintes.click[0]();
+  return { antes, desfazerAntes, depois, desfeito, chamadas, confirmacoes };
 };
 
 (async () => {

@@ -11,4 +11,10 @@
     <string name="famc_desligar">Tắt</string>
     <string name="famc_alguem">Gia đình</string>
     <string name="famc_de">Từ %1$s</string>
+    <string name="famc_validade">Thời hạn của liên kết</string>
+    <string name="famc_validade_det">Sau thời gian này liên kết ngừng hoạt động và một liên kết mới được tạo</string>
+    <string name="famc_validade_sempre">Không giới hạn</string>
+    <string name="famc_validade_7">7 ngày</string>
+    <string name="famc_validade_30">30 ngày</string>
+    <string name="famc_silencio">Từ 23 giờ đến 7 giờ, tin nhắn đến không có âm thanh và không bật màn hình.</string>
 </resources>

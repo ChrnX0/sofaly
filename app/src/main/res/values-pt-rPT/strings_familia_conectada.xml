@@ -11,4 +11,10 @@
     <string name="famc_desligar">Desligar</string>
     <string name="famc_alguem">Família</string>
     <string name="famc_de">De %1$s</string>
+    <string name="famc_validade">Validade da ligação</string>
+    <string name="famc_validade_det">Depois deste prazo a ligação deixa de funcionar e é criada uma nova</string>
+    <string name="famc_validade_sempre">Sem limite</string>
+    <string name="famc_validade_7">7 dias</string>
+    <string name="famc_validade_30">30 dias</string>
+    <string name="famc_silencio">Das 23h às 7h, as mensagens chegam sem som e sem acender o ecrã.</string>
 </resources>

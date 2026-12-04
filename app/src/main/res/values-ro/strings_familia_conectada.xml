@@ -11,4 +11,10 @@
     <string name="famc_desligar">Dezactivează</string>
     <string name="famc_alguem">Familie</string>
     <string name="famc_de">De la %1$s</string>
+    <string name="famc_validade">Valabilitatea linkului</string>
+    <string name="famc_validade_det">După acest interval linkul nu mai funcționează și se creează unul nou</string>
+    <string name="famc_validade_sempre">Fără limită</string>
+    <string name="famc_validade_7">7 zile</string>
+    <string name="famc_validade_30">30 de zile</string>
+    <string name="famc_silencio">De la 23:00 la 7:00, mesajele sosesc fără sunet și nu aprind ecranul.</string>
 </resources>

@@ -137,6 +137,8 @@ object PainelWeb {
     }
 
     @Volatile internal var tentativas: ControleTentativas? = null
+    /** Erros de PIN por IP (só dentro de synchronized(travaPin)); o global acima ficou para o ataque espalhado. */
+    internal val tentativasIp = TentativasPorIp({ System.currentTimeMillis() })
 
     /** Entrar com a digital (ideia 99, [ChaveAcesso]): desafios de uso único, para cadastrar e para entrar. */
     internal val desafiosChave = DesafiosChave({ System.currentTimeMillis() })
@@ -198,6 +200,7 @@ object PainelWeb {
         sessoes.encerrarTodas()
         senhasDav.limpar()
         tentativas?.zerar()
+        tentativasIp.zerar()
         ajustar(ctx)
     }
 
@@ -208,7 +211,7 @@ object PainelWeb {
     internal fun pinTrocadoPeloPainel(token: String?) {
         sessoes.encerrarOutras(token)
         senhasDav.limpar()
-        synchronized(travaPin) { tentativas?.zerar() }
+        synchronized(travaPin) { tentativas?.zerar(); tentativasIp.zerar() }
         revogarTodosAparelhos(manter = token)
     }
 
