@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.takeSafe
 import java.io.ByteArrayOutputStream
 import java.io.EOFException
 import java.io.File
@@ -154,7 +155,7 @@ class MtpServico(
                 val n = synchronized(sessoes) { novoNumero().also { sessoes[it] = aberta } }
                 try {
                     val w = Mtp.Escritor().u32(n).cru(ap.guid)
-                    for (ch in ap.nome.take(40)) w.u16(ch.code)
+                    for (ch in ap.nome.takeSafe(40)) w.u16(ch.code)
                     PtpIp.escrever(s, PtpIp.INICIO_COMANDO_OK, w.u16(0).u32(VERSAO).bytes()); s.flush()
                     registro("entrou: $nome ($ip)")
                     sessao.rodar()

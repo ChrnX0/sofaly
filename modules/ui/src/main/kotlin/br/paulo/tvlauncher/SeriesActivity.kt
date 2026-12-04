@@ -494,31 +494,16 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         return listOfNotNull(notas, prox).joinToString("  ·  ")
     }
 
-    private class Card(val capa: ImageView, val nome: TextView, val estrela: TextView, val etiqueta: TextView, val barra: BarraTempo.Barra,
-                       val moldura: View, val selo: TextView)
-
     override val adaptadorGrade = object : BaseAdapter() {
         override fun getCount() = naGrade.size
         override fun getItem(p: Int) = naGrade[p]
         override fun getItemId(p: Int) = p.toLong()
         override fun getView(p: Int, reuso: View?, pai: ViewGroup?): View {
-            val v = reuso ?: novoCard()
-            val c = v.tag as Card
+            val (v, c) = posterCard(reuso)
             val s = naGrade[p]
-            // Card reaproveitado de antes de a grade mudar de tamanho: acerta a altura (só muda quando a medida muda).
-            val alturaCard = dp(medidaGrade.alturaCard)
-            if (v.layoutParams.height != alturaCard) {
-                v.layoutParams.height = alturaCard
-                c.moldura.layoutParams.height = dp(medidaGrade.alturaPoster)
-            }
-            // O nome só aparece enquanto o pôster não chega ou quando ele não existe (CapaCartao.aoTrocar). O "T2E5"
-            // saiu do card (19/11/2026, igual a Filmes): fica na linha do topo, junto da série em foco.
-            c.nome.text = Vod.nomeTela(Idioma.semMarca(s.nome), s.ano)
-            c.selo.visibility = if (soLegendado(s)) View.VISIBLE else View.GONE
-            // Etiqueta: "20 de 62" episódios vistos (sem número de %) ou "Finalizado". Sem conta ainda (ficha nunca aberta
-            // depois desta versão) mas com episódio visto: "Assistido".
-            // 14/11/2026: verde "Concluída"; amarela "Nova temporada" / "3 episódios novos" quando a concluída ganhou
-            // episódio; senão "20 de 62" (episódios concluídos) enquanto está em andamento.
+            // O "T2E5" saiu do card (19/11/2026, igual a Filmes): fica na linha do topo, junto da série em foco.
+            // Etiqueta: verde "Concluída"; amarela "Nova temporada" / "3 episódios novos" quando a concluída ganhou
+            // episódio (14/11/2026); o "20 de 62" saiu do pôster (a barra já mostra o andamento).
             val pct = Series.percentual(s, progresso[s.chave])
             val etq = Series.etiqueta(s, progresso[s.chave])
             val texto = when (etq) {
@@ -547,60 +532,9 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             if (pct != null && pct in 1..99 && prog != null && prog.total > 0) {
                 c.barra.visibility = View.VISIBLE; c.barra.fracao = BarraTempo.fracao(prog.vistos.toLong(), prog.total.toLong())
             } else c.barra.visibility = View.GONE
-            c.estrela.visibility = if (s.chave in interesses) View.VISIBLE else View.GONE
-            // Leitor de tela (03/12/2026, Sala): o nome some quando o pôster chega, e a célula era lida vazia. O card inteiro
-            // diz o nome, o selo LEG e a etiqueta visível ("Concluída", "3 episódios novos"...).
-            v.contentDescription = listOfNotNull(c.nome.text,
-                if (c.selo.visibility == View.VISIBLE) getString(R.string.idioma_legendado) else null,
-                if (c.etiqueta.visibility == View.VISIBLE) c.etiqueta.text else null).joinToString(", ")
-            (c.capa as? CapaCartao)?.semente = Idioma.semMarca(s.nome)   // capa gerada quando não há pôster (ideia 8)
-            PlayerLogos.carregar(this@SeriesActivity, s.capa, c.capa, lado = 360)
-            // Nome do pôster para o leitor de tela: título, legendado e etiqueta. O nome escrito some quando o pôster
-            // chega, e o item da grade ficava sem nome no nó (árvore de acessibilidade da Sala, 03/12/2026).
-            v.contentDescription = PosterName.of(c.nome, c.selo, c.etiqueta)
+            preencherPosterCard(v, c, s.nome, s.ano, soLegendado(s), s.chave in interesses, s.capa)
             return v
         }
-    }
-
-    private fun novoCard(): View {
-        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(4), dp(4), dp(4), dp(6)) }
-        val capa = CapaCartao(this, dp(8).toFloat())   // cinza só enquanto o pôster não chega (CapaCartao.kt)
-        // Capa num FrameLayout para a estrela dos interesses ficar por cima (canto de cima, à direita).
-        val moldura = FrameLayout(this)
-        moldura.addView(capa, FrameLayout.LayoutParams(-1, -1))
-        val estrela = TextView(this).apply {
-            text = "★"; textSize = 18f; setTextColor(ambar); setPaddingRelative(dp(6), dp(1), dp(6), dp(2))
-            background = vidro(Estilo.RAIO_PEQUENO)
-        }
-        moldura.addView(estrela, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
-        val etiqueta = TextView(this).apply {
-            textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel); setPaddingRelative(dp(7), dp(2), dp(7), dp(2))
-            background = vidro(Estilo.RAIO_PEQUENO)
-            maxLines = 1; ellipsize = TextUtils.TruncateAt.END   // selo de uma linha: nunca cobre metade do pôster
-        }
-        moldura.addView(etiqueta, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { setMargins(dp(5), 0, 0, dp(5)) })
-        // 19/11/2026, o mesmo de Filmes: nada de nome em cima do pôster (repetia a arte e gastava espaço). O nome fica
-        // POR CIMA do cinza de espera, centrado, e some quando o pôster chega.
-        val nome = TituloCard(this, Estilo.Leitura.CARD).apply {
-            setTextColor(papel); maxLines = 4; ellipsize = TextUtils.TruncateAt.END; gravity = Gravity.CENTER
-            setPaddingRelative(dp(6), dp(6), dp(6), dp(6))
-        }
-        moldura.addView(nome, 1, FrameLayout.LayoutParams(-1, -2, Gravity.CENTER))
-        capa.aoTrocar = { tem -> nome.visibility = if (tem) View.INVISIBLE else View.VISIBLE }
-        // Selo LEG em cima, à esquerda (a estrela dos interesses fica à direita).
-        val selo = TextView(this).apply {
-            text = getString(R.string.filmes_selo_leg); textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel)
-            setPaddingRelative(dp(6), dp(1), dp(6), dp(2)); visibility = View.GONE
-            background = vidro(Estilo.RAIO_PEQUENO)
-        }
-        moldura.addView(selo, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
-        col.addView(moldura, LinearLayout.LayoutParams(-1, dp(medidaGrade.alturaPoster)))
-        val barra = BarraTempo.Barra(this)
-        col.addView(barra, LinearLayout.LayoutParams(-1, dp(BarraTempo.ESPESSURA_DP)).apply { topMargin = dp(5) })
-        // 4 + pôster + barra (5 + 5) + 6 = PosterGridSize.EXTRA_CARD
-        col.layoutParams = AbsListView.LayoutParams(-1, dp(medidaGrade.alturaCard))
-        col.tag = Card(capa, nome, estrela, etiqueta, barra, moldura, selo)
-        return col
     }
 
     // ---------------------------------------------------------------- ficha da série

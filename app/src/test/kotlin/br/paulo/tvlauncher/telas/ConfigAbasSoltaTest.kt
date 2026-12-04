@@ -49,7 +49,9 @@ class ConfigAbasSoltaTest {
         val a = c.get()
         // abas e mostrarAba são internal do :ui (nome no bytecode com sufixo do módulo): por reflexão.
         val metodos = ConfigLauncherActivity::class.java.declaredMethods
-        val abas = metodos.first { it.name.startsWith("getAbas") && it.parameterCount == 0 }.apply { isAccessible = true }
+        // Nome exato (com ou sem o sufixo do módulo): "getAbas" também é o começo de getAbasAbertas (HashSet), e a ordem
+        // de declaredMethods não é fixa; com prefixo o teste falhava às vezes com ClassCastException (#1454, 04/12/2026).
+        val abas = metodos.first { (it.name == "getAbas" || it.name.startsWith("getAbas$")) && it.parameterCount == 0 }.apply { isAccessible = true }
         val mostrar = metodos.first { it.name.startsWith("mostrarAba") && it.parameterCount == 1 }.apply { isAccessible = true }
         val total = (abas.invoke(a) as List<*>).size
         assertTrue("há abas ($total)", total > 5)

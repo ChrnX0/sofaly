@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.mcp.McpSchema.enumS
 import br.paulo.tvlauncher.mcp.McpSchema.s
@@ -306,7 +307,7 @@ object McpPoder {
     private fun aviso(app: Context, a: JSONObject): String {
         val texto = Recado.limpar(a.optString("texto")) ?: throw McpProtocolo.ErroFerramenta("texto vazio ou com mais de ${Recado.MAX_CARACTERES} caracteres")
         val titulo = Recado.limpar(a.optString("titulo"))?.take(40) ?: app.getString(br.paulo.tvlauncher.resources.R.string.pg_recado)
-        exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_aviso, texto.take(60)))
+        exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_aviso, texto.takeSafe(60)))
         val r = TvNotice.show(app, titulo, texto, a.optInt("segundos", 30).coerceIn(5, 300), a.optBoolean("som"), keepIfScreenOff = true)
         registrar(app, "aviso (MCP)", texto)
         return when (r) {

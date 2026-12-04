@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.takeSafe
 import android.content.Context
 import android.util.Base64
 import br.paulo.tvlauncher.Http
@@ -155,7 +156,7 @@ object TranscricaoNuvem {
 
     /** Pede o resumo da Sofy e as propagandas do texto (uma chamada só, só quando alguém pede). */
     fun resumir(titulo: String, trechos: List<Transcricao.Trecho>, idioma: String): Pair<String, List<LongRange>>? {
-        val corpo = JSONObject().put("title", titulo.take(200)).put("text", textoParaResumo(trechos)).toString().toByteArray()
+        val corpo = JSONObject().put("title", titulo.takeSafe(200)).put("text", textoParaResumo(trechos)).toString().toByteArray()
         return Http.call(Http.Request("$SERVIDOR/v1/summary?lang=$idioma", method = "POST", body = corpo, fixedLength = true,
             contentType = "application/json", connectMs = 10_000, readMs = 60_000,
             signRelay = true)) { r ->   // cota do dia por TV (item 23)

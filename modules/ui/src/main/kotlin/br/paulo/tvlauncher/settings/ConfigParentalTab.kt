@@ -10,6 +10,7 @@ import br.paulo.tvlauncher.ConfigLauncherActivity.Companion.PIN_VALE_MS
 import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
 import br.paulo.tvlauncher.ConfirmacoesTv
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Classificacao
@@ -190,7 +191,11 @@ internal fun ConfigLauncherActivity.pinFamilia() {
 
 /** Ação que exige o PIN quando o controle parental está valendo (ex.: apagar ou cadastrar conta). */
 internal fun ConfigLauncherActivity.exigirPinSeParental(acao: () -> Unit) {
-    if (PlayerArmazem.parental(this).ativo) pedirPinParental(acao = acao) else acao()
+    // O parental.json é lido fora da thread da tela (DiscoNasTelasTest, 04/12/2026). Erro de leitura = pede o PIN.
+    Fundo.rodar("config-parental") {
+        val ativo = runCatching { PlayerArmazem.parental(this).ativo }.getOrDefault(true)
+        runOnUiThread { if (!isDestroyed) { if (ativo) pedirPinParental(acao = acao) else acao() } }
+    }
 }
 
 /**

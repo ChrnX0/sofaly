@@ -18,6 +18,9 @@ import android.widget.GridView
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.CaixaTv
+import br.paulo.tvlauncher.PosterName
+import br.paulo.tvlauncher.home.CapaCartao
+import br.paulo.tvlauncher.home.TituloCard
 import br.paulo.tvlauncher.CalculoTela
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
@@ -440,6 +443,84 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         l.setDrawSelectorOnTop(l is GridView)   // no pôster a moldura vai por cima (a capa cobre o fundo)
         l.cacheColorHint = Color.TRANSPARENT
         if (l is ListView) l.divider = null
+    }
+
+    // ---------------------------------------------------------------- card do pôster (Filmes e Séries)
+
+    /** Peças de um card da grade de pôsteres; o mesmo em Filmes e Séries (04/12/2026, antes copiado nas duas). */
+    protected class PosterCard(val capa: android.widget.ImageView, val nome: TextView, val barra: BarraTempo.Barra,
+                               val etiqueta: TextView, val estrela: TextView, val moldura: View, val selo: TextView)
+
+    /**
+     * Card novo da grade: capa 2:3 com a etiqueta (embaixo, à esquerda), a estrela dos interesses (em cima, à direita), o
+     * selo LEG (em cima, à esquerda) e o nome por cima do cinza de espera; a barra de progresso fica embaixo do pôster.
+     */
+    protected fun novoPosterCard(): View {
+        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(4), dp(4), dp(4), dp(6)) }
+        val capa = CapaCartao(this, dp(8).toFloat())   // cinza só enquanto o pôster não chega (CapaCartao.kt)
+        // Largura da coluna / altura 2:3 (pôster de cinema). A largura real vem do GridView; aqui uma altura fixa basta.
+        val moldura = FrameLayout(this)
+        moldura.addView(capa, FrameLayout.LayoutParams(-1, -1))
+        val etiqueta = TextView(this).apply {
+            textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel); setPaddingRelative(dp(7), dp(2), dp(7), dp(2))
+            background = vidro(Estilo.RAIO_PEQUENO)
+            maxLines = 1; ellipsize = TextUtils.TruncateAt.END   // selo de uma linha: nunca cobre metade do pôster
+        }
+        moldura.addView(etiqueta, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.BOTTOM or android.view.Gravity.START).apply { setMargins(dp(5), 0, 0, dp(5)) })
+        val estrela = TextView(this).apply {
+            text = "★"; textSize = 18f; setTextColor(ambar); setPaddingRelative(dp(6), dp(1), dp(6), dp(2))
+            background = vidro(Estilo.RAIO_PEQUENO)
+        }
+        moldura.addView(estrela, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
+        // 19/11/2026: o nome saiu de cima do pôster (repetia o título da arte e gastava 48 dp por fileira). Fica POR CIMA
+        // do cinza de espera, centrado, e some quando o pôster chega; o título em foco aparece grande no topo.
+        val nome = TituloCard(this, Estilo.Leitura.CARD).apply {
+            setTextColor(papel); maxLines = 4; ellipsize = TextUtils.TruncateAt.END; gravity = android.view.Gravity.CENTER
+            setPaddingRelative(dp(6), dp(6), dp(6), dp(6))
+        }
+        moldura.addView(nome, 1, FrameLayout.LayoutParams(-1, -2, android.view.Gravity.CENTER))
+        capa.aoTrocar = { tem -> nome.visibility = if (tem) View.INVISIBLE else View.VISIBLE }
+        // Selo LEG (em cima, à esquerda; a estrela fica à direita): no lugar do "Leg" que vinha colado no nome.
+        val selo = TextView(this).apply {
+            text = getString(R.string.filmes_selo_leg); textSize = Estilo.Leitura.DICA; typeface = fonteMedia; setTextColor(papel)
+            setPaddingRelative(dp(6), dp(1), dp(6), dp(2)); visibility = View.GONE
+            background = vidro(Estilo.RAIO_PEQUENO)
+        }
+        moldura.addView(selo, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.START).apply { setMargins(dp(5), dp(5), 0, 0) })
+        col.addView(moldura, LinearLayout.LayoutParams(-1, dp(medidaGrade.alturaPoster)))
+        val barra = BarraTempo.Barra(this)
+        col.addView(barra, LinearLayout.LayoutParams(-1, dp(BarraTempo.ESPESSURA_DP)).apply { topMargin = dp(5) })
+        // 4 + pôster + barra (5 + 5) + 6 = PosterGridSize.EXTRA_CARD
+        col.layoutParams = AbsListView.LayoutParams(-1, dp(medidaGrade.alturaCard))
+        col.tag = PosterCard(capa, nome, barra, etiqueta, estrela, moldura, selo)
+        return col
+    }
+
+    /** O card de [reuso] (ou um novo), com a altura acertada se a grade mudou de tamanho depois que ele foi feito. */
+    protected fun posterCard(reuso: View?): Pair<View, PosterCard> {
+        val v = reuso ?: novoPosterCard()
+        val c = v.tag as PosterCard
+        val alturaCard = dp(medidaGrade.alturaCard)
+        if (v.layoutParams.height != alturaCard) {
+            v.layoutParams.height = alturaCard
+            c.moldura.layoutParams.height = dp(medidaGrade.alturaPoster)
+        }
+        return v to c
+    }
+
+    /**
+     * O que é igual nos dois catálogos: nome (só aparece enquanto o pôster não chega, CapaCartao.aoTrocar), selo LEG,
+     * estrela dos interesses e o pôster. A etiqueta e a barra a tela acerta antes, cada uma com a sua regra.
+     */
+    protected fun preencherPosterCard(v: View, c: PosterCard, nome: String, ano: Int?, soLegendado: Boolean, interesse: Boolean, capa: String) {
+        c.nome.text = Vod.nomeTela(Idioma.semMarca(nome), ano)
+        c.selo.visibility = if (soLegendado) View.VISIBLE else View.GONE
+        c.estrela.visibility = if (interesse) View.VISIBLE else View.GONE
+        (c.capa as? CapaCartao)?.semente = Idioma.semMarca(nome)   // capa gerada quando não há pôster (ideia 8)
+        PlayerLogos.carregar(this, capa, c.capa, lado = 360)
+        // Nome do pôster para o leitor de tela: título, legendado e etiqueta. O nome escrito some quando o pôster
+        // chega, e o item da grade ficava sem nome no nó (árvore de acessibilidade da Sala, 03/12/2026).
+        v.contentDescription = PosterName.of(c.nome, c.selo, c.etiqueta)
     }
 
     /** Vidro escuro dos selos do pôster e do aviso de carregando. */

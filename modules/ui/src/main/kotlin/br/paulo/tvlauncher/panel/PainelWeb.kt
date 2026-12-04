@@ -520,6 +520,7 @@ object PainelWeb {
                     } catch (e: Exception) {
                         // Erro nosso no meio de uma rota: responde 500 em vez de fechar a conexão calado.
                         Log.w(TAG, "erro em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}: $e")
+                        br.paulo.tvlauncher.observer.ErrosTratados.anotar("painel ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}", e)
                         erro(500, "erro na TV: ${e.javaClass.simpleName}")
                     }
                 }

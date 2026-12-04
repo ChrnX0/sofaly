@@ -95,7 +95,7 @@ object Avisos {
         if (!ok) return "chaves inválidas"
         val l = inscricoes(ctx).filterNot { it.endpoint == endpoint }
         if (l.size >= MAX_INSCRICOES) return "já há $MAX_INSCRICOES aparelhos; remova um antes"
-        gravar(ctx, l + Inscricao(endpoint, p256, auth, nome.take(40).ifBlank { "celular" }, System.currentTimeMillis()))
+        gravar(ctx, l + Inscricao(endpoint, p256, auth, nome.takeSafe(40).ifBlank { "celular" }, System.currentTimeMillis()))
         null
     }
 
@@ -188,7 +188,7 @@ object Avisos {
     }
 
     private fun enviarCru(app: Context, i: Inscricao, tipoNome: String, titulo: String, texto: String, ttl: Int, urgente: Boolean): Int = try {
-        val corpoClaro = JSONObject().put("titulo", titulo.take(80)).put("texto", texto.take(240)).put("tipo", tipoNome)
+        val corpoClaro = JSONObject().put("titulo", titulo.takeSafe(80)).put("texto", texto.takeSafe(240)).put("tipo", tipoNome)
             .put("tv", DeviceName.of(app) ?: "TV").toString().toByteArray()
         val efemera = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
         val sal = ByteArray(16).also { SecureRandom().nextBytes(it) }

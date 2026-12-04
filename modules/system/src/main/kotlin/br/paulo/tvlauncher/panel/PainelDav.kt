@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.HttpDate
 import android.content.Context
 import android.util.Log
@@ -265,7 +266,7 @@ object PainelDav {
             saida.write("HTTP/1.1 100 Continue\r\n\r\n".toByteArray(Charsets.ISO_8859_1)); saida.flush()
         }
         val fluxo: InputStream = if (req.chunked) DavLogica.LeitorChunked(entrada) else req.fluxoCorpo()
-        val parcial = File.createTempFile(".${alvo.name.take(40)}.", ".parcial", pasta)
+        val parcial = File.createTempFile(".${alvo.name.takeSafe(40)}.", ".parcial", pasta)
         var total = 0L
         var antigoApagado = false
         try {
@@ -292,7 +293,7 @@ object PainelDav {
             }
             amb.avisar(alvo)
             // Arquivo vazio é o "reservar o nome" do Windows e do Finder antes do envio de verdade: não enche o diário.
-            if (total > 0) amb.registrar(ip, "unidade de rede: enviar ${alvo.name.take(80)} (${total / 1024} KB)")
+            if (total > 0) amb.registrar(ip, "unidade de rede: enviar ${alvo.name.takeSafe(80)} (${total / 1024} KB)")
             PainelHttp.escrever(saida, if (existia) 204 else 201, null, ByteArray(0), CABECALHOS)
         } catch (e: Exception) {
             // O antigo já saiu e o novo não ganhou o nome: o .parcial é a única cópia que sobrou (revisor 26/11).
@@ -386,7 +387,7 @@ object PainelDav {
             if (!para.exists() && !para.mkdir()) throw PainelArquivos.Erro(500, "o Android não deixou criar a pasta")
             if (!soAPasta) (de.listFiles() ?: emptyArray()).forEach { copiarTudo(it, File(para, it.name)) }
         } else {
-            val tmp = File.createTempFile(".${para.name.take(40)}.", ".parcial", para.parentFile)
+            val tmp = File.createTempFile(".${para.name.takeSafe(40)}.", ".parcial", para.parentFile)
             try {
                 FileInputStream(de).use { i -> FileOutputStream(tmp).use { o -> i.copyTo(o, 64 * 1024); o.fd.sync() } }
                 tmp.setLastModified(de.lastModified())

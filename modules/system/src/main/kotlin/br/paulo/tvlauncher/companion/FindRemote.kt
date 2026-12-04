@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.companion
 
+import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.os.Build
@@ -31,7 +32,7 @@ object FindRemote {
         if (e.action != KeyEvent.ACTION_DOWN) return
         val d = e.device ?: InputDevice.getDevice(e.deviceId) ?: return
         if (d.isVirtual) return
-        val nome = d.name.take(40)
+        val nome = ShortText.name(d.name, 40)
         val agora = System.currentTimeMillis()
         ultimo[nome] = agora
         if (ClockAge.of(gravado[nome] ?: 0L, agora) > 60_000L) {
@@ -57,7 +58,7 @@ object FindRemote {
             // Um controle pode aparecer com 2 nomes ("X" e "X Consumer Control"): junta pelo fabricante+modelo.
             .groupBy { if (it.vendorId != 0 || it.productId != 0) "${it.vendorId}:${it.productId}" else it.name }
             .values.map { grupo ->
-                val nomes = grupo.map { it.name.take(40) }
+                val nomes = grupo.map { ShortText.name(it.name, 40) }
                 val uso = nomes.mapNotNull { lastUse(ctx, it) }.maxOrNull()
                 Remote(nomes.minBy { it.length }, uso, grupo.any { vibra(it) },
                     grupo.any { (it.sources and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD })
@@ -91,7 +92,7 @@ object FindRemote {
                 runCatching {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) d.vibratorManager.defaultVibrator.vibrate(padrao)
                     else @Suppress("DEPRECATION") d.vibrator.vibrate(padrao)
-                    d.name.take(40)
+                    ShortText.name(d.name, 40)
                 }.getOrNull()
             }.distinct()
         CompanionTv.sofy(ctx, "remote_find", tremeu.isNotEmpty(), "vibrated=${tremeu.size}")

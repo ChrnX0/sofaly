@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.takeSafe
 import java.text.Normalizer
 
 /**
@@ -56,7 +57,7 @@ object VariantesCanal {
 
     /** O nome para a TELA, sem os marcadores: "BR: Globo SP FHD" -> "BR: Globo SP"; "ESPN [4K]" -> "ESPN". */
     fun nomeLimpo(nome: String): String {
-        var s = marcadores.replace(nome.take(NOME_MAX), " ")
+        var s = marcadores.replace(nome.takeSafe(NOME_MAX), " ")
         repeat(2) { s = sobra.replace(s, " ") }
         return espacos.replace(s, " ").trim().ifEmpty { nome.trim() }
     }
@@ -66,7 +67,7 @@ object VariantesCanal {
      * ("SP", "RJ", "+1", "2", "Leste") fica na chave, e por isso não junta.
      */
     fun chave(nome: String): String {
-        val semMarca = marcadores.replace(nome.take(NOME_MAX), " ")
+        val semMarca = marcadores.replace(nome.takeSafe(NOME_MAX), " ")
         val semAcento = acentos.replace(Normalizer.normalize(semMarca, Normalizer.Form.NFD), "")
         return espacos.replace(pontuacao.replace(semAcento.lowercase(), " "), " ").trim()
     }

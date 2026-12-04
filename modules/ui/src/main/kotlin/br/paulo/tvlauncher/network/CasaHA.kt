@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.takeSafe
+import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.DeviceName
@@ -149,7 +151,7 @@ object CasaHA {
             if (dominio !in DOMINIOS && !leitura && dominio != CAMERA) return@mapNotNull null
             val nome = atr?.optString("friendly_name")?.takeIf { it.isNotBlank() } ?: id
             val estado = o.optString("state")
-            Entidade(id, nome.take(60), estado, regulavel(id, atr), brilhoPct(atr), coresDisponiveis(id, atr),
+            Entidade(id, ShortText.name(nome, 60), estado, regulavel(id, atr), brilhoPct(atr), coresDisponiveis(id, atr),
                 classe = if (leitura) classe else null,
                 valor = if (dominio == "sensor" && leitura) valorSensor(estado, atr?.optString("unit_of_measurement")) else null,
                 clima = if (dominio == "climate") lerClima(atr) else null)
@@ -527,7 +529,7 @@ object CasaHA {
     /** Ideia 52: a foto de agora da câmera, por 30 s, por cima do que estiver passando. Bloqueia (rede): fora da tela. */
     fun mostrarCamera(ctx: Context, camera: String, nome: String) {
         val foto = RecadoImagem.decodificar(fotoCamera(ctx, camera)) ?: throw Erro("a câmera não mandou foto")
-        TvNotice.show(ctx, nome.take(60), "", 30, sound = false, keepIfScreenOff = false, image = foto,
+        TvNotice.show(ctx, nome.takeSafe(60), "", 30, sound = false, keepIfScreenOff = false, image = foto,
             priority = NaoPerturbe.Tipo.CAMPAINHA)   // a pessoa pediu para ver a câmera agora
     }
 

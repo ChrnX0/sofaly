@@ -15,7 +15,7 @@ object Novidades {
     fun itens(ctx: Context): List<String> = ctx.resources.getStringArray(R.array.novidades).toList()
 
     fun mostrar(ctx: Context) {
-        val d = Dialog(ctx)
+        val d = br.paulo.tvlauncher.JanelaTv(ctx)
         val ok = Estilo.botao(ctx, ctx.getString(R.string.ver_ok)).apply { setOnClickListener { d.dismiss() } }
         val tela = Estilo.dialogo(ctx, ctx.getString(R.string.ver_novidades_sobre, BuildConfig.VERSION_CODE.toString()),
             ctx.getString(R.string.ver_novidades), itens(ctx).joinToString("\n") { "• $it" }, listOf(ok), larguraDp = 760)
