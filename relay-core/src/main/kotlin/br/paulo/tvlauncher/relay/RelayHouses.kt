@@ -10,17 +10,25 @@ import org.json.JSONObject
  *  1. A TV A pede um código ao servidor (POST /v1/pairing) e mostra na tela. Vale 10 min e uma vez só.
  *  2. A TV B digita o código e manda a [apresentacao] dela (POST /v1/pairing/<código>); o servidor entrega na caixa
  *     de A e devolve a B o id de A.
- *  3. A mostra os 4 números de [conferencia] e pergunta. Quem está nas duas casas confere pelo telefone que os números
- *     são iguais; no OK, A guarda B e manda a apresentação dela para B, que guarda A.
+ *  3. A mostra os números de conferência e pergunta. Quem está nas duas casas confere pelo telefone que os números
+ *     são iguais; no OK, cada TV guarda a outra.
  * Apresentação vai aberta (só chaves públicas): ela é o que permite os envelopes cifrados depois. Os números de
- * conferência saem das duas chaves: se o servidor trocasse uma delas no caminho, as duas TVs mostrariam números
+ * conferência saem das duas apresentações: se o servidor trocasse uma delas no caminho, as duas TVs mostrariam números
  * diferentes.
+ *
+ * Compromisso antes de revelar (04/12/2026, achado da revisão de segurança): com 4 números e a apresentação de B indo
+ * primeiro, quem fica no meio (o servidor) podia gerar chaves à vontade até os números baterem (10 mil tentativas de
+ * graça). Agora a ordem é: B manda só o compromisso ([compromisso], o hash da apresentação dele); A revela a dela; só
+ * então B revela a dele, e A confere que bate com o compromisso. Nenhum lado escolhe a chave depois de ver a do outro,
+ * então o atacante tem uma tentativa só, contra 1 em 1 milhão ([conferenciaV2], 6 números).
  *
  * Depois disso só passa o que é da Sessão junto ([junto]): convite, eventos (play/pausa/posição/reação) e sair.
  */
 object RelayHouses {
     /** Primeiro byte de uma apresentação na caixa postal (envelope cifrado começa com [RelayEnvelope.VERSAO] = 1). */
     const val APRESENTACAO: Byte = 2
+    /** Primeiro byte do compromisso (32 bytes de hash a seguir) que B manda ao usar o código. */
+    const val COMPROMISSO: Byte = 3
     private const val MAX_APRESENTACAO = 2048
 
     /** Alfabeto do servidor (server/api/src/rules.js): A-Z e 2-9. */
@@ -55,7 +63,31 @@ object RelayHouses {
         return p.copy(nome = o.optString("name").replace(Regex("\\p{Cntrl}"), "").trim().take(40).ifEmpty { "TV" })
     }
 
-    /** 4 números que as duas TVs mostram iguais (independe de quem é A ou B). */
+    /** O compromisso de B: o hash da apresentação inteira, que só será revelada depois da de A. */
+    fun compromisso(apresentacao: ByteArray): ByteArray =
+        byteArrayOf(COMPROMISSO) + RelayCrypto.sha256("sofaly-houses-commit-v1".toByteArray() + apresentacao)
+
+    /** Os 32 bytes do compromisso, ou null se não for um. */
+    fun lerCompromisso(dados: ByteArray): ByteArray? =
+        if (dados.size == 33 && dados[0] == COMPROMISSO) dados.copyOfRange(1, 33) else null
+
+    /** A apresentação revelada é a que o compromisso prometeu? */
+    fun confere(compromisso: ByteArray, apresentacao: ByteArray): Boolean =
+        java.security.MessageDigest.isEqual(compromisso, compromisso(apresentacao).copyOfRange(1, 33))
+
+    /**
+     * 6 números das duas apresentações inteiras (ids, as duas chaves e o nome), iguais nas duas TVs e independentes de
+     * quem é A ou B. Troca de qualquer pedaço pelo caminho muda os números.
+     */
+    fun conferenciaV2(a: ByteArray, b: ByteArray): String {
+        val (p, q) = if (RelayCrypto.hex(a) <= RelayCrypto.hex(b)) a to b else b to a
+        fun com4(x: ByteArray) = byteArrayOf((x.size ushr 24).toByte(), (x.size ushr 16).toByte(), (x.size ushr 8).toByte(), x.size.toByte()) + x
+        val h = RelayCrypto.sha256("sofaly-houses-v2".toByteArray() + com4(p) + com4(q))
+        val n = ((h[0].toLong() and 0xFF) shl 24) or ((h[1].toLong() and 0xFF) shl 16) or ((h[2].toLong() and 0xFF) shl 8) or (h[3].toLong() and 0xFF)
+        return (n % 1_000_000).toString().padStart(6, '0')
+    }
+
+    /** 4 números do pareamento antigo (TV que ainda não manda compromisso); as duas TVs mostram iguais. */
     fun conferencia(xA: ByteArray, xB: ByteArray): String {
         val (p, q) = if (RelayCrypto.hex(xA) <= RelayCrypto.hex(xB)) xA to xB else xB to xA
         val h = RelayCrypto.sha256("sofaly-houses-v1".toByteArray() + p + q)

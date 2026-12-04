@@ -34,7 +34,7 @@ object RelayCasas {
      * manda a apresentação daqui); false = lado que digitou (a outra já confirmou; no OK só guarda). Revisão 27/11/2026:
      * os números são conferidos nos DOIS lados, não só em quem mostrou o código.
      */
-    data class Pendente(val pedido: RelayPairing.Pedido, val numeros: String, val devolver: Boolean = true)
+    data class Pendente(val pedido: RelayPairing.Pedido, val numeros: String, val devolver: Boolean = true, val novo: Boolean = false)
     /** Terminou: [nome] da outra casa e os números para conferir; [erro] quando não deu. */
     data class Fim(val nome: String?, val numeros: String?, val erro: Boolean)
 
@@ -42,6 +42,11 @@ object RelayCasas {
     @Volatile private var codigoAte = 0L
     @Volatile private var esperando: String? = null
     @Volatile private var esperandoAte = 0L
+    /** Lado A: B mandou o compromisso e já recebeu a apresentação daqui; falta B revelar a dele. */
+    @Volatile private var ladoA: RelayCompromisso.LadoA? = null
+    @Volatile private var ladoAAte = 0L
+    /** Lado B: guarda a apresentação daqui até a de A chegar (só então é revelada). */
+    @Volatile private var ladoB: RelayCompromisso.LadoB? = null
     @Volatile var pendente: Pendente? = null; private set
     @Volatile var fim: Fim? = null; private set
     /** A tela aberta escuta aqui (chamado fora da thread da tela). */
@@ -49,7 +54,7 @@ object RelayCasas {
 
     fun emAndamento(): Boolean {
         val agora = System.currentTimeMillis()
-        return (codigo != null && agora < codigoAte) || (esperando != null && agora < esperandoAte) || pendente != null
+        return (codigo != null && agora < codigoAte) || (esperando != null && agora < esperandoAte) || (ladoA != null && agora < ladoAAte) || pendente != null
     }
 
     fun casas(ctx: Context): List<RelayTv.Pareado> = RelayTv.pareados(ctx).filter { it.tv }
@@ -61,7 +66,7 @@ object RelayCasas {
 
     private fun avisar() = runCatching { aoMudar?.invoke() }
 
-    fun limpar() { codigo = null; esperando = null; pendente = null; fim = null }
+    fun limpar() { codigo = null; esperando = null; ladoA = null; ladoB = null; pendente = null; fim = null }
 
     /** Lado A: pede um código ao servidor. Bloqueia (rede). Null = não deu (sem internet, servidor fora). */
     fun abrirCodigo(ctx: Context): String? {
@@ -78,12 +83,14 @@ object RelayCasas {
     fun usarCodigo(ctx: Context, digitado: String): Boolean {
         limpar()
         val c = RelayHouses.codigo(digitado) ?: return false
-        val corpo = minha(ctx) ?: return false
-        val r = runCatching { RelayTv.pedir(ctx, "POST", "/v1/pairing/$c", corpo) }.getOrNull() ?: return false
+        val minha = minha(ctx) ?: return false
+        val lado = RelayCompromisso.LadoB(minha)
+        // Só o compromisso vai agora; a apresentação sai depois que a de A chegar (ver RelayHouses).
+        val r = runCatching { RelayTv.pedir(ctx, "POST", "/v1/pairing/$c", lado.compromisso) }.getOrNull() ?: return false
         val tv = if (r.codigo == 200) runCatching { JSONObject(r.corpo).optString("tv") }.getOrNull() else null
         if (tv == null || !RelayCrypto.ID_RE.matches(tv)) { Log.w(TAG, "usar código: HTTP ${r.codigo}"); return false }
         if (tv == RelayTv.identidade(ctx)?.id) return false   // o código desta própria TV
-        esperando = tv; esperandoAte = System.currentTimeMillis() + VALIDADE_MS
+        esperando = tv; esperandoAte = System.currentTimeMillis() + VALIDADE_MS; ladoB = lado.also { it.esperarDe(tv) }
         RelayTv.ajustar(ctx)
         return true
     }
@@ -93,23 +100,35 @@ object RelayCasas {
      * (envelope cifrado: segue o caminho normal do RelayTv).
      */
     fun chegou(ctx: Context, de: String, dados: ByteArray): Boolean {
-        if (dados.isEmpty() || dados[0] != RelayHouses.APRESENTACAO) return false
-        val p = RelayHouses.lerApresentacao(dados, de) ?: return true
+        if (dados.isEmpty() || (dados[0] != RelayHouses.APRESENTACAO && dados[0] != RelayHouses.COMPROMISSO)) return false
         val eu = RelayTv.identidade(ctx) ?: return true
         val agora = System.currentTimeMillis()
-        val numeros = RelayHouses.conferencia(eu.xPub, p.xPub)
+        if (dados[0] == RelayHouses.COMPROMISSO) { compromissoChegou(ctx, de, dados, agora); return true }
+        val p = RelayHouses.lerApresentacao(dados, de) ?: return true
         when {
-            // B: a TV do código confirmou do lado de lá. Aqui também se confere os números antes de guardar.
-            esperando == p.id && agora < esperandoAte && pendente == null -> {
-                esperando = null
-                pendente = Pendente(p, numeros, devolver = false)
+            // B: a apresentação de A chegou; só agora B revela a dele e os dois mostram os mesmos números.
+            esperando == de && agora < esperandoAte && pendente == null && ladoB != null -> {
+                val rev = ladoB!!.aoReceberApresentacao(dados, de) ?: return true
+                esperando = null; ladoB = null
+                val ok = runCatching { RelayTv.pedir(ctx, "POST", "/v1/envelope/$de", rev.revelar).codigo == 201 }.getOrDefault(false)
+                if (!ok) { Log.w(TAG, "revelar: servidor não guardou"); return true }
+                pendente = Pendente(rev.resultado.outra, rev.resultado.numeros, devolver = false, novo = true)
                 avisar()
                 if (aoMudar == null) abrirTela(ctx)
             }
-            // A: alguém digitou o nosso código. Uma vez só (o servidor também apaga o código).
+            // A: B revelou a apresentação dele; tem que ser a do compromisso (senão alguém trocou no caminho).
+            ladoA != null && agora < ladoAAte && pendente == null -> {
+                val r = ladoA!!.aoReceberRevelacao(dados, de)
+                if (r != null) ladoA = null
+                if (r == null) { Log.w(TAG, "apresentação de $de não bate com o compromisso: descartada"); return true }
+                pendente = Pendente(r.outra, r.numeros, devolver = true, novo = true)
+                avisar()
+                if (aoMudar == null) abrirTela(ctx)
+            }
+            // A: TV antiga (sem compromisso) digitou o nosso código. Números antigos, de 4 dígitos. Uma vez só.
             codigo != null && agora < codigoAte && pendente == null -> {
                 codigo = null
-                pendente = Pendente(p, numeros)
+                pendente = Pendente(p, RelayHouses.conferencia(eu.xPub, p.xPub))
                 avisar()
                 if (aoMudar == null) abrirTela(ctx)
             }
@@ -118,11 +137,22 @@ object RelayCasas {
         return true
     }
 
+    /** A: alguém digitou o nosso código e mandou o compromisso. Responde na hora com a apresentação daqui. */
+    private fun compromissoChegou(ctx: Context, de: String, dados: ByteArray, agora: Long) {
+        if (codigo == null || agora >= codigoAte || pendente != null || ladoA != null) { Log.i(TAG, "compromisso de $de fora de hora: ignorado"); return }
+        val a = RelayCompromisso.LadoA(minha(ctx) ?: return)
+        val minha = a.aoReceberCompromisso(dados, de) ?: return
+        codigo = null   // o código é de uso único
+        val ok = runCatching { RelayTv.pedir(ctx, "POST", "/v1/envelope/$de", minha).codigo == 201 }.getOrDefault(false)
+        if (!ok) { Log.w(TAG, "apresentação daqui: servidor não guardou"); return }
+        ladoA = a; ladoAAte = agora + VALIDADE_MS
+    }
+
     /** A: OK na tela. Guarda a outra TV e manda a apresentação daqui. Bloqueia (rede). */
     fun confirmar(ctx: Context): Boolean {
         val p = pendente ?: return false
         pendente = null
-        if (!p.devolver) {   // B: a outra TV já guardou esta; só falta guardar a outra aqui
+        if (!p.devolver || p.novo) {   // compromisso: as duas apresentações já foram trocadas; só falta guardar a outra aqui
             guardar(ctx, p.pedido)
             fim = Fim(p.pedido.nome, p.numeros, erro = false)
             avisar()

@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.relay.RelayEnvelope
 import br.paulo.tvlauncher.relay.RelayHouses
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -59,6 +60,28 @@ class RelayHousesTest {
         assertTrue(Regex("^[0-9]{4}$").matches(n))
         // Servidor trocando a chave de B por outra: o número muda (quem confere pelo telefone percebe).
         assertNotEquals(n, H.conferencia(a.xPub, Tv(3).xPub))
+    }
+
+    @Test fun compromissoEConferenciaV2() {
+        val pa = H.apresentacao(a.id, a.edPub, a.xPub, "A")
+        val pb = H.apresentacao(b.id, b.edPub, b.xPub, "B")
+        val c = H.compromisso(pb)
+        assertEquals(33, c.size)
+        assertEquals(H.COMPROMISSO, c[0])
+        assertTrue(H.confere(H.lerCompromisso(c)!!, pb))
+        // Revelou outra apresentação (chave trocada, nome trocado): não bate com o compromisso.
+        assertFalse(H.confere(H.lerCompromisso(c)!!, H.apresentacao(b.id, b.edPub, Tv(3).xPub, "B")))
+        assertFalse(H.confere(H.lerCompromisso(c)!!, H.apresentacao(b.id, b.edPub, b.xPub, "B2")))
+        // Compromisso mal formado ou apresentação no lugar dele.
+        assertNull(H.lerCompromisso(pb))
+        assertNull(H.lerCompromisso(byteArrayOf(H.COMPROMISSO) + ByteArray(31)))
+        assertNull(H.lerApresentacao(c, b.id))
+        // Seis números, iguais nas duas TVs, e qualquer pedaço trocado muda.
+        val n = H.conferenciaV2(pa, pb)
+        assertTrue(Regex("^[0-9]{6}$").matches(n))
+        assertEquals(n, H.conferenciaV2(pb, pa))
+        assertNotEquals(n, H.conferenciaV2(pa, H.apresentacao(b.id, b.edPub, Tv(3).xPub, "B")))
+        assertNotEquals(n, H.conferenciaV2(pa, H.apresentacao(b.id, b.edPub, b.xPub, "B2")))
     }
 
     @Test fun soAsRotasDaSessaoJunto() {
