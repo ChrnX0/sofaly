@@ -33,9 +33,9 @@ internal fun MainActivity.atualizarAvisos() {
 
 /** Lê o vencimento das listas fora da tela (decifra as contas) e mostra/esconde a pílula. */
 internal fun MainActivity.atualizarPilulaVencimento() {
-    if (!PlayerArmazem.temContas(this)) { pilulaVencimento.visibility = View.GONE; atualizarAvisos(); return }
+    // A conta existe? é um arquivo: perguntado no fundo, como o resto (DiscoNaTelaTest, 04/12/2026; antes, a cada onResume na tela).
     Fundo.rodar {
-        val texto = runCatching { ContaIptv.avisoVencimento(PlayerArmazem.vencimentos(this), System.currentTimeMillis(),
+        val texto = if (!PlayerArmazem.temContas(this)) null else runCatching { ContaIptv.avisoVencimento(PlayerArmazem.vencimentos(this), System.currentTimeMillis(),
             t = ContaIptv.Textos(venceHoje = getString(R.string.cl_ci_vence_hoje), venceuCurto = getString(R.string.ci_venceu),
                 venceAmanha = getString(R.string.ci_vence_amanha), venceEmDias = { d -> getString(R.string.ci_vence_em, d) })) }.getOrNull()
         ui.post {

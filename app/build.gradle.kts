@@ -275,6 +275,9 @@ tasks.withType<Test>().configureEach {
         // 25/11/2026: com -PtelasTodas o TodoBotaoFazAlgoTest abre as 79 telas na mesma JVM e o padrão de 512 MB acabava;
         // o executor morria com "exit value 1" sem relatório. Com 3 GB passa (127 testes); o ubuntu-latest tem 16 GB.
         maxHeapSize = "3g"
+        // 04/12/2026 (DiscoNaTelaTest): o Java 21 só deixa o teste pôr um SecurityManager (que vê cada arquivo aberto e
+        // cada conexão) com esta opção. Sem ela nada muda; nenhum outro teste instala um.
+        jvmArgs("-Djava.security.manager=allow")
     }
     // 27/11/2026: o CicloDeVidaTelaTest falhou uma vez no CI do #537 e o log só dizia "AssertionError at linha 128",
     // sem a lista de telas que deram problema. Com a mensagem inteira no log, a próxima falha já diz qual tela foi.
