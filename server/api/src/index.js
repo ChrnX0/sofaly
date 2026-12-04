@@ -145,7 +145,7 @@ export default {
     }
 
     // Limite por rede ANTES de ler o corpo e de conferir a assinatura (04/12/2026): criar uma chave Ed25519 é de graça, e cada id
-    // novo abria um Durable Object (anti-replay). 300/min por IPv4 (ou /64) sobra para várias casas atrás do mesmo IP (CGNAT);
+    // novo abria um Durable Object (anti-replay). 1200/min por IPv4 (ou /64) sobra para várias casas atrás do mesmo IP (CGNAT);
     // sem o binding (testes, preview) não limita.
     if (env.SIGNED_IP_LIMITER) {
       const { success } = await env.SIGNED_IP_LIMITER.limit({ key: homeNet(ip) });
@@ -179,7 +179,11 @@ export default {
       return mailbox(env, who.id).fetch(new Request('https://mailbox/connect', req));
     }
     if (path === '/v1/inbox/pending' && req.method === 'GET') {
-      return json({ envelopes: await mailbox(env, who.id).pending() });
+      // ?limit=N (1 a 50) pagina: a resposta ganha "more". Sem ele, tudo de uma vez, como antes.
+      const asked = Number(url.searchParams.get('limit'));
+      const limit = Number.isInteger(asked) && asked > 0 ? Math.min(asked, 50) : 0;
+      const page = await mailbox(env, who.id).page(limit);
+      return json(limit ? page : { envelopes: page.envelopes });
     }
     if (path === '/v1/inbox/ack' && req.method === 'POST') {
       const { ids } = parseJson(body);
