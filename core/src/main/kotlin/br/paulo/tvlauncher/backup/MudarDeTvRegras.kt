@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.takeSafe
 import java.security.KeyFactory
 import java.security.KeyPair
 import java.security.KeyPairGenerator
@@ -162,7 +163,7 @@ object MudarDeTvRegras {
     /** O pacote que vai dentro do envelope: o backup completo (trancado por [senha], descartável) e a lista de apps. */
     fun pacote(senha: String, backup: String, apps: List<App>, de: String): ByteArray = JSONObject()
         .put("v", 1).put("senha", senha).put("backup", backup).put("de", de.take(60))
-        .put("apps", JSONArray().apply { apps.take(MAX_APPS).forEach { put(JSONObject().put("p", it.pacote).put("n", it.nome.take(60))) } })
+        .put("apps", JSONArray().apply { apps.take(MAX_APPS).forEach { put(JSONObject().put("p", it.pacote).put("n", it.nome.takeSafe(60))) } })
         .toString().toByteArray(Charsets.UTF_8)
 
     class Pacote(val senha: String, val backup: String, val apps: List<App>, val de: String)

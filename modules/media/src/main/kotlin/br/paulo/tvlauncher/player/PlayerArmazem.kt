@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.takeSafe
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
@@ -307,7 +308,7 @@ object PlayerArmazem {
         val o = runCatching { JSONObject(lerArquivo(ctx, "capas_home.json") ?: "{}") }.getOrDefault(JSONObject())
         val item = JSONObject().put("poster", poster.take(500))
             .put("cenas", org.json.JSONArray().apply { cenas.take(Vod.MAX_CENAS).forEach { put(it.take(500)) } })
-        if (ficha != null) item.put("ficha", JSONObject().put("titulo", ficha.titulo.take(120)).put("ep", ficha.episodio.take(40))
+        if (ficha != null) item.put("ficha", JSONObject().put("titulo", ficha.titulo.takeSafe(120)).put("ep", ficha.episodio.takeSafe(40))
             .put("nota", ficha.nota?.toDouble() ?: JSONObject.NULL).put("ano", ficha.ano ?: 0).put("genero", ficha.genero.take(80))
             .put("dur", ficha.duracaoMin ?: 0).put("sinopse", ficha.sinopse.take(400)).put("chave", ficha.chave.take(120)))
         gravarArquivo(ctx, "capas_home.json", o.put(if (serie) "serie" else "filme", item).toString())
@@ -430,7 +431,7 @@ object PlayerArmazem {
     fun definirUltimoCanal(ctx: Context, c: Canal, programas: List<Programa> = emptyList()) {
         runCatching {
             val ps = org.json.JSONArray()
-            programas.take(4).forEach { ps.put(JSONObject().put("i", it.inicio).put("f", it.fim).put("t", it.titulo.take(80)).put("d", it.descricao.take(240))) }
+            programas.take(4).forEach { ps.put(JSONObject().put("i", it.inicio).put("f", it.fim).put("t", it.titulo.takeSafe(80)).put("d", it.descricao.takeSafe(240))) }
             val tmp = File(pasta(ctx), "ultimo.json.tmp")
             tmp.writeText(JSONObject().put("id", c.id).put("numero", c.numero).put("nome", c.nome).put("g", c.guiaId).put("p", ps).toString())
             tmp.renameTo(File(pasta(ctx), "ultimo.json"))

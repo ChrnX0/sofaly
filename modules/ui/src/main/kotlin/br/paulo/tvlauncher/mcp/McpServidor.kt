@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.Markup
 import br.paulo.tvlauncher.FamiliaVistos
 import android.content.Context
@@ -391,7 +392,7 @@ object McpServidor {
             ctl.registrarSucesso()
         }
         // Confirmações: PIN certo, e ainda pode precisar do OK na TV (instalação nova). Fora da trava do PIN: espera até 60 s.
-        if (!ConfirmacoesTv.permitir(app, Confirmacoes.Acao.MCP_CLIENTE, txt(R.string.cf_conectar, nome.take(60)), "internet"))
+        if (!ConfirmacoesTv.permitir(app, Confirmacoes.Acao.MCP_CLIENTE, txt(R.string.cf_conectar, nome.takeSafe(60)), "internet"))
             return pagina(tx, tx.negado, "<p>${tx.negadoTexto}</p>", null)
         val codigo = autorizacao().criarCodigo(cliente!!, redirect!!, desafio!!)
         PainelArmazem.registrar(app, "internet", "login MCP ($nome)", "ok")
@@ -420,7 +421,7 @@ object McpServidor {
                 // mcp-3: a mesma confirmação do caminho do PIN. Sem ela, quem convencesse alguém da casa a digitar um
                 // código em google.com/device ganhava o acesso sem ninguém ver nada na TV. Roda FORA de qualquer
                 // synchronized (pode esperar até 60 s pela resposta no controle, e não pode travar outros pedidos).
-                if (!ConfirmacoesTv.permitir(app, Confirmacoes.Acao.MCP_CLIENTE, txt(R.string.cf_conectar_conta, nome.take(60), s.email ?: "?"), "internet"))
+                if (!ConfirmacoesTv.permitir(app, Confirmacoes.Acao.MCP_CLIENTE, txt(R.string.cf_conectar_conta, nome.takeSafe(60), s.email ?: "?"), "internet"))
                     return pagina(tx, tx.negado, "<p>${tx.negadoTexto}</p>", null)
                 val codigo = autorizacao().criarCodigo(cliente!!, redirect!!, desafio!!)
                 PainelArmazem.registrar(app, "internet", "login MCP Google ($nome)", s.email ?: "?")

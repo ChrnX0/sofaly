@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.takeSafe
+
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Http
@@ -87,7 +89,7 @@ object UnifiCliente {
             if (visto == null) throw Falha(traduzir(e))
         }
         val cert = visto ?: throw Falha("o roteador não mandou certificado")
-        return Certificado(Unifi.impressao(cert.encoded), cert.subjectX500Principal.name.take(200), cert.notAfter.time)
+        return Certificado(Unifi.impressao(cert.encoded), cert.subjectX500Principal.name.takeSafe(200), cert.notAfter.time)
     }
 
     // ---------------------------------------------------------------- leitura

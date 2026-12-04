@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.takeSafe
 import java.io.ByteArrayOutputStream
 import java.io.EOFException
 import java.io.File
@@ -250,7 +251,7 @@ class MtpLoja(private val fonte: () -> List<MtpArmazem> = { listOf(MtpArmazem.in
      */
     fun receber(p: Pendente, encher: (OutputStream) -> Long): Int {
         val final = File(p.pasta, p.nome)
-        val parcial = try { File.createTempFile(".${p.nome.take(40)}.", ".parcial", p.pasta) } catch (_: IOException) { return Mtp.NEGADO }
+        val parcial = try { File.createTempFile(".${p.nome.takeSafe(40)}.", ".parcial", p.pasta) } catch (_: IOException) { return Mtp.NEGADO }
         try {
             val t0 = System.nanoTime()
             var disco = 0L; var chegou = 0L; var tSync = 0L
