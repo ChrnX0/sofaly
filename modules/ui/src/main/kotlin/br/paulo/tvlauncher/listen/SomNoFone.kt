@@ -244,7 +244,7 @@ object SomNoFone {
         val url = ligar(a) ?: run {
             android.widget.Toast.makeText(a, a.getString(R.string.fone_sem_rede), android.widget.Toast.LENGTH_LONG).show(); return
         }
-        val d = Dialog(a)
+        val d = br.paulo.tvlauncher.JanelaTv(a)
         fun dp(v: Int) = (v * a.resources.displayMetrics.density).toInt()
         val ouvindoTxt = TextView(a).apply { textSize = 20f; setTextColor(Estilo.TEXTO_2); gravity = Gravity.CENTER }
         fun atualizar() { ouvindoTxt.text = a.getString(R.string.fone_ouvindo, ouvindo, SomNoFoneRegras.MAX_CELULARES) }

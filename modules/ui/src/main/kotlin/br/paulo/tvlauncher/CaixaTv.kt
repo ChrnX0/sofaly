@@ -48,7 +48,7 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
     private var janela: Janela? = null
 
     /** O Dialog pronto. getButton(BUTTON_*) devolve a pílula, como no AlertDialog. */
-    class Janela(ctx: Context) : Dialog(ctx) {
+    class Janela(ctx: Context) : JanelaTv(ctx) {
         internal val botoes = HashMap<Int, TextView>()
         fun getButton(qual: Int): TextView? = botoes[qual]
     }

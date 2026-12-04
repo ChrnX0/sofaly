@@ -324,7 +324,7 @@ internal fun SeriesActivity.talvezAnteriormente(s: Serie, f: FichaSerie, ep: Epi
 }
 
 internal fun SeriesActivity.mostrarAnteriormente(s: Serie, ep: Episodio, doComeco: Boolean, titulo: String, resumo: String) {
-    val d = android.app.Dialog(this)
+    val d = br.paulo.tvlauncher.JanelaTv(this)
     val nunca = Estilo.botao(this, getString(R.string.anteriormente_pular_sempre), primario = false)
     val ver = Estilo.botao(this, getString(R.string.anteriormente_assistir, ep.rotulo))
     nunca.setOnClickListener {
@@ -344,7 +344,7 @@ internal fun SeriesActivity.mostrarAnteriormente(s: Serie, ep: Episodio, doComec
  */
 internal fun SeriesActivity.avisarProximo(s: Serie, prox: Episodio, perguntar: Boolean) {
     avisoProximo?.dismiss()
-    val d = android.app.Dialog(this)
+    val d = br.paulo.tvlauncher.JanelaTv(this)
     var resta = Conforto.contagem(this).takeIf { it > 0 } ?: FimDoVideo.CONTAGEM_S
     val parar = Estilo.botao(this, getString(R.string.vod_proximo_cancelar), primario = false)
     val ver = Estilo.botao(this, if (perguntar) getString(R.string.vod_proximo_continuar) else getString(R.string.vod_proximo_agora, resta))
