@@ -80,19 +80,32 @@ object RelayCasas {
     }
 
     /** Lado B: usa o código digitado. Bloqueia. false = código errado/vencido ou sem rede. */
-    fun usarCodigo(ctx: Context, digitado: String): Boolean {
+    /** Como foi o código digitado. Sem rede ou com o servidor fora não é "código errado" (04/12/2026: a tela dizia que era). */
+    enum class Uso { OK, ERRADO, SEM_REDE }
+
+    /**
+     * Pura: [http] = código da resposta (null = nem chegou: sem rede, DNS, tempo esgotado); [tv] = id que voltou;
+     * [minhaId] = o desta TV. 5xx/408/429 = o serviço não pôde agora, não o código.
+     */
+    fun usoDe(http: Int?, tv: String?, minhaId: String?): Uso = when {
+        http == null || http >= 500 || http == 408 || http == 429 -> Uso.SEM_REDE
+        http != 200 || tv == null || !RelayCrypto.ID_RE.matches(tv) || tv == minhaId -> Uso.ERRADO   // minhaId: o código desta própria TV
+        else -> Uso.OK
+    }
+
+    fun usarCodigo(ctx: Context, digitado: String): Uso {
         limpar()
-        val c = RelayHouses.codigo(digitado) ?: return false
-        val minha = minha(ctx) ?: return false
+        val c = RelayHouses.codigo(digitado) ?: return Uso.ERRADO
+        val minha = minha(ctx) ?: return Uso.ERRADO   // identidade ilegível (Keystore): como antes; não é a rede
         val lado = RelayCompromisso.LadoB(minha)
         // Só o compromisso vai agora; a apresentação sai depois que a de A chegar (ver RelayHouses).
-        val r = runCatching { RelayTv.pedir(ctx, "POST", "/v1/pairing/$c", lado.compromisso) }.getOrNull() ?: return false
-        val tv = if (r.codigo == 200) runCatching { JSONObject(r.corpo).optString("tv") }.getOrNull() else null
-        if (tv == null || !RelayCrypto.ID_RE.matches(tv)) { Log.w(TAG, "usar código: HTTP ${r.codigo}"); return false }
-        if (tv == RelayTv.identidade(ctx)?.id) return false   // o código desta própria TV
+        val r = runCatching { RelayTv.pedir(ctx, "POST", "/v1/pairing/$c", lado.compromisso) }.getOrNull()
+        val tv = if (r?.codigo == 200) runCatching { JSONObject(r.corpo).optString("tv") }.getOrNull() else null
+        val uso = usoDe(r?.codigo, tv, RelayTv.identidade(ctx)?.id)
+        if (uso != Uso.OK || tv == null) { Log.w(TAG, "usar código: HTTP ${r?.codigo ?: "sem resposta"}"); return uso }
         esperando = tv; esperandoAte = System.currentTimeMillis() + VALIDADE_MS; ladoB = lado.also { it.esperarDe(tv) }
         RelayTv.ajustar(ctx)
-        return true
+        return Uso.OK
     }
 
     /**

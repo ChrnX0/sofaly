@@ -154,10 +154,14 @@ class CasasActivity : Activity() {
         val app = applicationContext
         estado.text = getString(R.string.casas_conectando); codigoGrande.text = ""
         Fundo.rodar("casas-usar") {
-            val ok = RelayCasas.usarCodigo(app, texto)
+            val uso = RelayCasas.usarCodigo(app, texto)
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
-                if (!ok) estado.text = getString(R.string.casas_codigo_errado) else atualizar()
+                when (uso) {
+                    RelayCasas.Uso.OK -> atualizar()
+                    RelayCasas.Uso.SEM_REDE -> estado.text = getString(R.string.casas_sem_rede)
+                    RelayCasas.Uso.ERRADO -> estado.text = getString(R.string.casas_codigo_errado)
+                }
             }
         }
     }
