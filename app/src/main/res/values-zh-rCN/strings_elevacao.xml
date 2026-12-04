@@ -33,7 +33,6 @@
     <string name="elv_lp_mais_rapido">%1$s 打开快了 %2$s</string>
     <string name="elv_lp_mais_lento">%1$s 打开慢了 %2$s</string>
     <string name="elv_lp_igual">没有可测量的差别</string>
-    <string name="elv_agora">刚刚</string>
     <string name="elv_sem_quedas">%1$d 天内没有崩溃或卡死</string>
     <string name="elv_reserva">%1$s 断了。改为播放 %2$s。</string>
     <string name="elv_zap_solte">松开即可观看</string>

@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Άνοιγμα στην εκκίνηση ✓ (αφαίρεση)</string>
     <string name="rw_detalhes">Λεπτομέρειες</string>
     <string name="rw_min">%1$d λεπ.</string>
-    <string name="rw_ocioso_min">Αδράνεια μετά από</string>
-    <string name="rw_ocioso_opacidade">Αδιαφάνεια αρχικής οθόνης σε αδράνεια</string>
-    <string name="rw_ocioso_hora">Μεγάλο ρολόι σε αδράνεια</string>
     <string name="rw_tocar">Αναπαραγωγή</string>
     <string name="rw_pausar">Παύση</string>
     <string name="rw_proxima">Επόμενο</string>

@@ -120,7 +120,6 @@
     <string name="cl_protetor">โปรแกรมรักษาหน้าจอ</string>
     <string name="cl_protetor_det">เวลาว่างก่อนเริ่มโปรแกรมรักษาหน้าจอ</string>
     <string name="cl_desligar">ปิดเมื่อไม่ได้ใช้งาน</string>
-    <string name="cl_desligar_det">เสียงที่เล่นในแอปใดก็ตามนับเป็นการใช้งาน (สูงสุด 3 ชม. โดยไม่กดปุ่ม) เตือน 60 วินาทีก่อน</string>
     <string name="cl_visita_det">ซ่อนโปรไฟล์ ปฏิทิน และแอปที่คุณเลือก</string>
     <string name="cl_apps_visita">แอปที่ซ่อนในโหมดผู้เยี่ยมชม</string>
     <string name="cl_carregando_apps">กำลังโหลดแอป…</string>

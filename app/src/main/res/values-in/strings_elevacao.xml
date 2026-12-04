@@ -33,7 +33,6 @@
     <string name="elv_lp_mais_rapido">%1$s terbuka %2$s lebih cepat</string>
     <string name="elv_lp_mais_lento">%1$s terbuka %2$s lebih lambat</string>
     <string name="elv_lp_igual">Tidak ada perbedaan yang terukur</string>
-    <string name="elv_agora">baru saja</string>
     <string name="elv_sem_quedas">Tanpa crash atau macet dalam %1$d hari</string>
     <string name="elv_reserva">%1$s mati. Memutar %2$s sebagai gantinya.</string>
     <string name="elv_zap_solte">Lepaskan untuk menonton</string>

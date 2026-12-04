@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">%1$s opens %2$s faster</string>
     <string name="elv_lp_mais_lento">%1$s opens %2$s slower</string>
     <string name="elv_lp_igual">No difference big enough to measure</string>
-    <string name="elv_agora">just now</string>
     <string name="elv_sem_quedas">No crashes or freezes in %1$d days</string>
     <string name="elv_reserva">%1$s dropped. Playing %2$s instead.</string>
     <string name="elv_zap_solte">Release to watch</string>

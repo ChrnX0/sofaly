@@ -32,7 +32,6 @@
     <string name="cruz_tocando">चल रहा है: %1$s</string>
     <string name="cruz_precisa_internet">इंटरनेट चाहिए</string>
     <string name="cruz_ambiente">एम्बिएंट मोड</string>
-    <string name="cruz_ambiente_det">2 मिनट रुकने पर सिर्फ़ चित्र और बड़ी घड़ी रहती है</string>
     <string name="cruz_paralaxe">चलता चित्र</string>
     <string name="cruz_paralaxe_det">चलते समय चित्र थोड़ा खिसकता है</string>
     <string name="cruz_quem">कौन देख रहा है?</string>

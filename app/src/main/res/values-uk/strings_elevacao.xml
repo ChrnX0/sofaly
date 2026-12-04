@@ -38,7 +38,6 @@
     <string name="elv_lp_mais_rapido">%1$s відкривається на %2$s швидше</string>
     <string name="elv_lp_mais_lento">%1$s відкривається на %2$s повільніше</string>
     <string name="elv_lp_igual">Різниця замала, щоб її виміряти</string>
-    <string name="elv_agora">щойно</string>
     <string name="elv_sem_quedas">Жодних збоїв чи зависань за %1$d дн.</string>
     <string name="elv_reserva">%1$s зник. Натомість відтворюється %2$s.</string>
     <string name="elv_zap_solte">Відпустіть, щоб дивитися</string>

@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">起動時に開く ✓（オフにする）</string>
     <string name="rw_detalhes">詳細</string>
     <string name="rw_min">%1$d分</string>
-    <string name="rw_ocioso_min">待機までの時間</string>
-    <string name="rw_ocioso_opacidade">待機中のホームの不透明度</string>
-    <string name="rw_ocioso_hora">待機中は大きな時計</string>
     <string name="rw_tocar">再生</string>
     <string name="rw_pausar">一時停止</string>
     <string name="rw_proxima">次へ</string>

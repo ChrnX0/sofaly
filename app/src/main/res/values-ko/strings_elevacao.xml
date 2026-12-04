@@ -33,7 +33,6 @@
     <string name="elv_lp_mais_rapido">%1$s 앱이 %2$s 더 빨리 열림</string>
     <string name="elv_lp_mais_lento">%1$s 앱이 %2$s 더 느리게 열림</string>
     <string name="elv_lp_igual">측정할 만한 차이 없음</string>
-    <string name="elv_agora">방금</string>
     <string name="elv_sem_quedas">%1$d일 동안 다운이나 멈춤 없음</string>
     <string name="elv_reserva">%1$s 채널이 끊겼습니다. 대신 %2$s 재생 중.</string>
     <string name="elv_zap_solte">놓으면 시청</string>

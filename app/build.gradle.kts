@@ -42,8 +42,15 @@ android {
         // Calculado uma vez só no build.gradle.kts da raiz: o BuildConfig (no :resources) usa o mesmo número.
         versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: rootProject.extra["sofalyVersionCode"] as Int
         versionName = "1.0"
+    }
 
-
+    // resources.arsc menor (04/12/2026): a TV de 32 bits às vezes não consegue mapear o resources.arsc de ~10 MB no
+    // system_server. As bibliotecas (appcompat, material...) traziam textos em ~55 línguas que o app não tem; nelas o
+    // Android já mostrava o app em inglês. Ficam só as línguas que o app traduz (as pastas values-*); nenhuma sai.
+    // Medido: 10,88 MB -> 9,56 MB. Língua nova no app = entra aqui também (LocaleFiltersTest confere).
+    androidResources {
+        localeFilters += listOf("en", "ar", "b+tlh", "cs", "da", "de", "el", "es", "fi", "fr", "hi", "hu", "in", "it", "ja", "ko",
+            "nb", "nl", "pl", "pt", "pt-rPT", "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh-rCN")
     }
 
     // Um APK por arquitetura (12/11/2026, pedido do dono: versões de 32 e 64 bits no GitHub).

@@ -120,7 +120,6 @@
     <string name="cl_protetor">Näytönsäästäjä</string>
     <string name="cl_protetor_det">Toimettomuusaika ennen näytönsäästäjän alkamista</string>
     <string name="cl_desligar">Sammuta, kun toimeton</string>
-    <string name="cl_desligar_det">Missä tahansa sovelluksessa soiva ääni lasketaan käytöksi (enintään 3 h ilman näppäinpainallusta); varoittaa 60 s etukäteen</string>
     <string name="cl_visita_det">Piilottaa profiilin, kalenterin ja valitsemasi sovellukset</string>
     <string name="cl_apps_visita">Vierastilassa piilotetut sovellukset</string>
     <string name="cl_carregando_apps">Ladataan sovelluksia…</string>

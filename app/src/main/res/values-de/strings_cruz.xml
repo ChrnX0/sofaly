@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Läuft: %1$s</string>
     <string name="cruz_precisa_internet">Braucht Internet</string>
     <string name="cruz_ambiente">Ambiente-Modus</string>
-    <string name="cruz_ambiente_det">Nach 2 Min. Ruhe bleiben nur Bild und große Uhr</string>
     <string name="cruz_paralaxe">Bewegtes Bild</string>
     <string name="cruz_paralaxe_det">Das Bild gleitet beim Navigieren leicht mit</string>
     <string name="cruz_quem">Wer schaut zu?</string>

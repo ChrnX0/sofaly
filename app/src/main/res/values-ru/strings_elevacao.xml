@@ -33,7 +33,6 @@
     <string name="elv_lp_mais_rapido">%1$s открывается на %2$s быстрее</string>
     <string name="elv_lp_mais_lento">%1$s открывается на %2$s медленнее</string>
     <string name="elv_lp_igual">Разницы, которую можно измерить, нет</string>
-    <string name="elv_agora">только что</string>
     <string name="elv_sem_quedas">Ни одного сбоя или зависания за %1$d дн.</string>
     <string name="elv_reserva">%1$s не работает. Вместо него — %2$s.</string>
     <string name="elv_zap_solte">Отпустите, чтобы смотреть</string>

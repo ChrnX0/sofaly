@@ -34,7 +34,6 @@
     <string name="elv_lp_mais_rapido">%1$s s\'ouvre %2$s plus vite</string>
     <string name="elv_lp_mais_lento">%1$s s\'ouvre %2$s plus lentement</string>
     <string name="elv_lp_igual">Aucune différence mesurable</string>
-    <string name="elv_agora">à l\'instant</string>
     <string name="elv_sem_quedas">Aucun plantage ni blocage en %1$d jours</string>
     <string name="elv_reserva">%1$s ne marche plus. %2$s à la place.</string>
     <string name="elv_zap_solte">Relâchez pour regarder</string>
