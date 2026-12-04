@@ -19,7 +19,7 @@ object PlanosTv {
     fun pedir(a: Activity, r: Planos.Recurso): Boolean {
         if (Planos.permite(a, r)) return true
         val plano = a.getString(if (Planos.MINIMO[r] == Planos.Plano.ULTRA) R.string.pl_ultra else R.string.pl_pro)
-        val d = Dialog(a)
+        val d = br.paulo.tvlauncher.JanelaTv(a)
         val agoraNao = Estilo.botao(a, a.getString(R.string.plt_agora_nao), primario = false).apply { setOnClickListener { d.dismiss() } }
         val ver = Estilo.botao(a, a.getString(R.string.plt_ver)).apply {
             setOnClickListener { d.dismiss(); a.startActivity(TvScreens.intent(a, TvScreens.MEET_PRO)) }

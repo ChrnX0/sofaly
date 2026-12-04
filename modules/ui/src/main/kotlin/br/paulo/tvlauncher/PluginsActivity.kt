@@ -178,7 +178,7 @@ class PluginsActivity : Activity() {
     private fun oferecer(e: PluginCatalog.Entrada) {
         val temPlay = runCatching { packageManager.getPackageInfo("com.android.vending", 0); true }.getOrDefault(false)
         val acao = PluginCatalog.acao(e, BuildConfig.PLAY, temPlay)
-        val d = android.app.Dialog(this)
+        val d = br.paulo.tvlauncher.JanelaTv(this)
         val botoes = mutableListOf(Estilo.botao(this, getString(R.string.vq_fechar), primario = false).apply { setOnClickListener { d.dismiss() } })
         when (acao) {
             PluginCatalog.Acao.PLAY -> botoes += Estilo.botao(this, getString(R.string.wp_abrir_play)).apply {
