@@ -418,5 +418,13 @@ class PainelSegurancaTest {
         assertEquals("/cena/…", ChecagensPainel.caminhoParaLog("/cena/0123456789abcdef0123456789abcdef"))
         assertEquals("/recado/…", ChecagensPainel.caminhoParaLog("/recado/0123456789abcdef0123456789abcdef"))
         assertEquals("/api/arquivos", ChecagensPainel.caminhoParaLog("/api/arquivos"))
+        // MCP/túnel: link da família e rotas entre TVs (token no caminho); as rotas sem token ficam como são
+        val t = "0123456789abcdef0123456789abcdef"
+        assertEquals("/familia/…", ChecagensPainel.caminhoParaLog("/familia/$t/recado"))
+        assertEquals("/junto/…", ChecagensPainel.caminhoParaLog("/junto/$t/evento"))
+        assertEquals("/sofy/…", ChecagensPainel.caminhoParaLog("/sofy/$t/conferir"))
+        assertEquals("/continuar/…", ChecagensPainel.caminhoParaLog("/continuar/$t/estado"))
+        assertEquals("/junto/convite", ChecagensPainel.caminhoParaLog("/junto/convite"))
+        assertEquals("/sofy/licoes", ChecagensPainel.caminhoParaLog("/sofy/licoes"))
     }
 }

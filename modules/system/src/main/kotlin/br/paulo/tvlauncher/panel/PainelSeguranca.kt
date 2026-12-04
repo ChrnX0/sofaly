@@ -315,6 +315,11 @@ object ChecagensPainel {
     fun caminhoParaLog(caminho: String): String = when {
         caminho.startsWith("/cena/") -> "/cena/…"
         caminho.startsWith("/recado/") -> "/recado/…"
+        // O servidor MCP/túnel (McpServidor): o link da família e as rotas entre TVs também levam o token no caminho.
+        caminho.startsWith("/familia/") -> "/familia/…"
+        caminho.startsWith("/junto/") && caminho != "/junto/convite" -> "/junto/…"
+        caminho.startsWith("/sofy/") && caminho != "/sofy/licoes" -> "/sofy/…"
+        caminho.startsWith("/continuar/") -> "/continuar/…"
         else -> caminho
     }
 
