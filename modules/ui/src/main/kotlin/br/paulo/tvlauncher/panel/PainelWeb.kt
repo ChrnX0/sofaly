@@ -496,7 +496,7 @@ object PainelWeb {
                     } catch (e: StackOverflowError) {
                         // Defesa em profundidade: um leitor recursivo (JSON) que escapou do jsonRaso. É Error, não
                         // Exception: sem este catch subiria até o tratador do Android e fecharia o launcher inteiro.
-                        Log.w(TAG, "pilha estourou em ${req.metodo} ${req.caminho}")
+                        Log.w(TAG, "pilha estourou em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}")
                         erro(400, "pedido inválido")
                     } catch (e: PainelArquivos.Erro) {
                         erro(e.codigo, e.message ?: "erro")
@@ -504,7 +504,7 @@ object PainelWeb {
                         throw e   // a conexão caiu no meio (ex.: envio cancelado): nada a responder
                     } catch (e: Exception) {
                         // Erro nosso no meio de uma rota: responde 500 em vez de fechar a conexão calado.
-                        Log.w(TAG, "erro em ${req.metodo} ${req.caminho}: $e")
+                        Log.w(TAG, "erro em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}: $e")
                         erro(500, "erro na TV: ${e.javaClass.simpleName}")
                     }
                 }
