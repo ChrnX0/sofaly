@@ -18,6 +18,8 @@
     <string name="hos_apps">Apps limpos na saída</string>
     <string name="hos_apps_det">Logins e histórico dos apps marcados são apagados. Os de streaming já vêm marcados.</string>
     <string name="hos_apps_sub">Apps do sistema não podem ser limpos.</string>
+    <string name="hos_app_limpa">limpo na saída</string>
+    <string name="hos_app_fica">fica</string>
     <string name="hos_encerrar">Encerrar estadia agora</string>
     <string name="hos_encerrar_det">Limpa os apps agora e prepara as boas-vindas do próximo hóspede.</string>
     <string name="hos_encerrar_pergunta">Apagar agora os logins e o histórico dos apps do hóspede? Não tem volta.</string>

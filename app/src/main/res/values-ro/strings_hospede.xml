@@ -18,6 +18,8 @@
     <string name="hos_apps">Aplicații de curățat la plecare</string>
     <string name="hos_apps_det">Conectările și istoricul aplicațiilor marcate se șterg. Aplicațiile de streaming vin marcate.</string>
     <string name="hos_apps_sub">Aplicațiile de sistem nu pot fi curățate.</string>
+    <string name="hos_app_limpa">se curăță la plecare</string>
+    <string name="hos_app_fica">rămâne</string>
     <string name="hos_encerrar">Încheie șederea acum</string>
     <string name="hos_encerrar_det">Curăță aplicațiile acum și pregătește bun venitul pentru următorul invitat.</string>
     <string name="hos_encerrar_pergunta">Ștergeți acum conectările și istoricul aplicațiilor invitaților? Acțiunea nu poate fi anulată.</string>

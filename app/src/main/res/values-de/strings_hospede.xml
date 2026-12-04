@@ -18,6 +18,8 @@
     <string name="hos_apps">Beim Check-out geleerte Apps</string>
     <string name="hos_apps_det">Anmeldungen und Verlauf der markierten Apps werden gelöscht. Streaming-Apps sind vorausgewählt.</string>
     <string name="hos_apps_sub">System-Apps lassen sich nicht leeren.</string>
+    <string name="hos_app_limpa">beim Check-out geleert</string>
+    <string name="hos_app_fica">bleibt</string>
     <string name="hos_encerrar">Aufenthalt jetzt beenden</string>
     <string name="hos_encerrar_det">Leert die Apps jetzt und bereitet die Begrüßung für den nächsten Gast vor.</string>
     <string name="hos_encerrar_pergunta">Anmeldungen und Verlauf der Gast-Apps jetzt löschen? Das lässt sich nicht rückgängig machen.</string>

@@ -18,6 +18,8 @@
     <string name="hos_apps">退房时清理的应用</string>
     <string name="hos_apps_det">会清除所选应用的登录和历史。流媒体应用已默认选中。</string>
     <string name="hos_apps_sub">系统应用无法清理。</string>
+    <string name="hos_app_limpa">退房时清理</string>
+    <string name="hos_app_fica">保留</string>
     <string name="hos_encerrar">立即结束入住</string>
     <string name="hos_encerrar_det">立即清理应用，并为下一位房客准备欢迎屏幕。</string>
     <string name="hos_encerrar_pergunta">现在清除房客应用的登录和历史吗？此操作无法撤销。</string>

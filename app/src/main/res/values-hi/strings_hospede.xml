@@ -18,6 +18,8 @@
     <string name="hos_apps">चेक-आउट पर साफ़ होने वाले ऐप</string>
     <string name="hos_apps_det">चुने गए ऐप के लॉगिन और इतिहास मिटते हैं। स्ट्रीमिंग ऐप पहले से चुने रहते हैं।</string>
     <string name="hos_apps_sub">सिस्टम ऐप साफ़ नहीं हो सकते।</string>
+    <string name="hos_app_limpa">चेक-आउट पर साफ़ होगा</string>
+    <string name="hos_app_fica">रहेगा</string>
     <string name="hos_encerrar">ठहराव अभी खत्म करें</string>
     <string name="hos_encerrar_det">अभी ऐप साफ़ करता है और अगले मेहमान का स्वागत तैयार करता है।</string>
     <string name="hos_encerrar_pergunta">मेहमान ऐप के लॉगिन और इतिहास अभी मिटाएँ? यह वापस नहीं होगा।</string>

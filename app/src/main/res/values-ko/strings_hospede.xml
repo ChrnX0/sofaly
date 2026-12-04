@@ -18,6 +18,8 @@
     <string name="hos_apps">체크아웃 때 정리할 앱</string>
     <string name="hos_apps_det">표시한 앱의 로그인과 기록이 지워집니다. 스트리밍 앱은 미리 표시되어 있습니다.</string>
     <string name="hos_apps_sub">시스템 앱은 정리할 수 없습니다.</string>
+    <string name="hos_app_limpa">체크아웃 때 정리</string>
+    <string name="hos_app_fica">유지</string>
     <string name="hos_encerrar">지금 숙박 종료</string>
     <string name="hos_encerrar_det">지금 앱을 정리하고 다음 게스트를 위한 환영 화면을 준비합니다.</string>
     <string name="hos_encerrar_pergunta">게스트 앱의 로그인과 기록을 지금 지울까요? 되돌릴 수 없습니다.</string>

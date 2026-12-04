@@ -18,6 +18,8 @@
     <string name="hos_apps">Apps que se limpian al salir</string>
     <string name="hos_apps_det">Se borran los inicios de sesión y el historial de las apps marcadas. Las de streaming ya vienen marcadas.</string>
     <string name="hos_apps_sub">Las apps del sistema no se pueden limpiar.</string>
+    <string name="hos_app_limpa">se limpia al salir</string>
+    <string name="hos_app_fica">se mantiene</string>
     <string name="hos_encerrar">Terminar la estancia ahora</string>
     <string name="hos_encerrar_det">Limpia las apps ahora y prepara la bienvenida del próximo huésped.</string>
     <string name="hos_encerrar_pergunta">¿Borrar ahora los inicios de sesión y el historial de las apps del huésped? No se puede deshacer.</string>

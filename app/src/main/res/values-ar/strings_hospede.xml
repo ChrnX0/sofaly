@@ -18,6 +18,8 @@
     <string name="hos_apps">التطبيقات التي تُنظَّف عند المغادرة</string>
     <string name="hos_apps_det">تُمسح حسابات وسجل التطبيقات المحددة. تطبيقات البث محددة مسبقًا.</string>
     <string name="hos_apps_sub">لا يمكن تنظيف تطبيقات النظام.</string>
+    <string name="hos_app_limpa">يُنظَّف عند المغادرة</string>
+    <string name="hos_app_fica">يبقى</string>
     <string name="hos_encerrar">إنهاء الإقامة الآن</string>
     <string name="hos_encerrar_det">ينظّف التطبيقات الآن ويجهّز الترحيب للضيف التالي.</string>
     <string name="hos_encerrar_pergunta">مسح حسابات وسجل تطبيقات الضيف الآن؟ لا يمكن التراجع.</string>

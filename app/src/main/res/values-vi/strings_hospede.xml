@@ -18,6 +18,8 @@
     <string name="hos_apps">Ứng dụng cần dọn khi trả phòng</string>
     <string name="hos_apps_det">Thông tin đăng nhập và lịch sử của các ứng dụng được đánh dấu sẽ bị xóa. Ứng dụng xem phim được đánh dấu sẵn.</string>
     <string name="hos_apps_sub">Ứng dụng hệ thống không dọn được.</string>
+    <string name="hos_app_limpa">dọn khi trả phòng</string>
+    <string name="hos_app_fica">giữ lại</string>
     <string name="hos_encerrar">Kết thúc kỳ lưu trú ngay</string>
     <string name="hos_encerrar_det">Dọn ứng dụng ngay và chuẩn bị màn hình chào mừng cho khách tiếp theo.</string>
     <string name="hos_encerrar_pergunta">Xóa thông tin đăng nhập và lịch sử của các ứng dụng khách ngay? Không thể hoàn tác.</string>

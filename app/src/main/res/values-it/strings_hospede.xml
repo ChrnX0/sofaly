@@ -18,6 +18,8 @@
     <string name="hos_apps">App ripulite alla partenza</string>
     <string name="hos_apps_det">Accessi e cronologia delle app selezionate vengono cancellati. Quelle di streaming sono già selezionate.</string>
     <string name="hos_apps_sub">Le app di sistema non si possono ripulire.</string>
+    <string name="hos_app_limpa">ripulita alla partenza</string>
+    <string name="hos_app_fica">resta</string>
     <string name="hos_encerrar">Termina il soggiorno ora</string>
     <string name="hos_encerrar_det">Ripulisce le app ora e prepara il benvenuto per il prossimo ospite.</string>
     <string name="hos_encerrar_pergunta">Cancellare ora accessi e cronologia delle app dell\'ospite? Non si può annullare.</string>

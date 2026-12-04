@@ -18,6 +18,8 @@
     <string name="hos_apps">Apper som skal ryddes ved utsjekking</string>
     <string name="hos_apps_det">Innlogginger og historikk for de merkede appene slettes. Strømmeapper er merket på forhånd.</string>
     <string name="hos_apps_sub">Systemapper kan ikke ryddes.</string>
+    <string name="hos_app_limpa">ryddes ved utsjekking</string>
+    <string name="hos_app_fica">beholdes</string>
     <string name="hos_encerrar">Avslutt oppholdet nå</string>
     <string name="hos_encerrar_det">Rydder appene nå og gjør velkomsten klar for neste gjest.</string>
     <string name="hos_encerrar_pergunta">Slette innlogginger og historikk for gjesteappene nå? Dette kan ikke angres.</string>
