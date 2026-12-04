@@ -152,10 +152,9 @@ class MainActivity : Activity() {
     internal val fonteUi by lazy { Fontes.ui(this, tema) }
 
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
-    @Volatile internal var pontoAtual: Localizacao.Ponto? = null
+    internal val climaEstado = br.paulo.tvlauncher.home.HomeWeatherState()   // ver HomeWeatherState
     internal var ultimoCodigo = -1
     internal var ultimoChovendo = false
-    internal var ultimoChuvaAgora = false   // chuva provável agora: só o ícone (o fundo segue a chuva de verdade)
 
     internal lateinit var txtIcone: TextView   // so para o texto de reserva
     internal lateinit var imgIcone: ImageView   // o icone do clima (imagem de assets/clima/)
@@ -227,9 +226,6 @@ class MainActivity : Activity() {
     internal var capaPedida: String? = null   // o pacote cuja capa a tela espera (se o foco andar, a que chegar atrasada não aparece)
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
     internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
-    internal var iconeClima: String? = null        // icone que o CLIMA mandou na ultima busca (o eclipse so o substitui enquanto dura)
-    internal var ceuCoberto = false                // nuvens ou chuva (codigo > 2): o eclipse nao seria visto, entao fica o icone do clima
-    internal var eclipseAgora: Eclipse.Estado? = null   // null = nao ha eclipse neste minuto
 
     // Tarefas que se repetem enquanto a tela está visível (e param em onPause, para não gastar rede à toa).
     private val tarefaClima = object : Runnable {
@@ -656,7 +652,7 @@ class MainActivity : Activity() {
 
     /** Passa ao fundo vivo a hora, o lugar e o clima de agora (ver Fundos.kt). */
     internal fun atualizarFundo() {
-        val p = pontoAtual
+        val p = climaEstado.pontoAtual
         // Antes da primeira busca, o lugar salvo com o clima (como recalcularDiaNoite): sem ele o fundo calculava o sol
         // em 0°/0° e "Com o tempo" trocava para a Noite numa tarde de sol (revisão do #825).
         val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
@@ -1118,12 +1114,6 @@ class MainActivity : Activity() {
 
     /** Quando a última busca começou (thread da tela). O onAvailable da rede chega logo depois do onResume. */
     internal var ultimaBuscaClimaMs = 0L
-
-    /**
-     * Dia/noite andando com o relógio, sem rede (auditoria 10/11/2026, home-3): antes só mudava numa busca de clima que deu
-     * certo, e sem internet o sol ficava depois do pôr. Chamado pela tarefaEclipse.
-     */
-    internal var ultimoEDia: Boolean? = null
 
     // ---------------------------------------------------------------- utilidades
 
