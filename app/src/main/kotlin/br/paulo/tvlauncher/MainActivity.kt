@@ -1023,58 +1023,9 @@ class MainActivity : Activity() {
         get() = AppShelf.sheetCats
         set(v) { AppShelf.sheetCats = v }
     internal val todosEstado = br.paulo.tvlauncher.home.AllAppsState()   // ver AllAppsState
-    /** O que custa disco/IPC, lido fora da tela a cada abertura: categoria das fichas, apps de sistema e congelados. */
-    internal class DadosTodos(val sistema: Set<String>, val congelados: List<Item>)
     internal val bannersTodos = java.util.concurrent.ConcurrentHashMap<String, Drawable>()
 
-    internal val hostTodos = object : AllAppsScreen.Host {
-        override fun open(card: AllAppsScreen.Card) = when (card.kind) {
-            AllAppsScreen.Kind.LOCK -> liberarEscondidos()
-            AllAppsScreen.Kind.FROZEN -> abrirCongelado(card)
-            AllAppsScreen.Kind.FOLDER -> abrirPasta(card.pkg)
-            AllAppsScreen.Kind.NEW_FOLDER -> novaPasta(null)
-            else -> abrir(card.pkg)
-        }
-
-        override fun hold(card: AllAppsScreen.Card) = when (card.kind) {
-            AllAppsScreen.Kind.LOCK -> liberarEscondidos()
-            AllAppsScreen.Kind.FROZEN -> abrirCongelado(card)
-            AllAppsScreen.Kind.FOLDER -> menuPasta(card.pkg)
-            AllAppsScreen.Kind.NEW_FOLDER -> novaPasta(null)
-            else -> menuTodos(card)
-        }
-
-        override fun filter(f: br.paulo.tvlauncher.home.AllAppsLayout.Filter) {
-            if (f == br.paulo.tvlauncher.home.AllAppsLayout.Filter.HIDDEN && !todosEstado.escondidosLiberados) { todosEstado.filtroTodos = f; liberarEscondidos(); return }
-            todosEstado.filtroTodos = f; todosEstado.pastaAberta = null; montarTodos(null)
-        }
-
-        override fun focused(card: AllAppsScreen.Card) {
-            if (card.kind == AllAppsScreen.Kind.LOCK) {
-                telaTodos?.showInfo(card, AllAppsScreen.Info(card.name, emptyList(), null, ""))
-                return
-            }
-            if (card.kind == AllAppsScreen.Kind.FOLDER || card.kind == AllAppsScreen.Kind.NEW_FOLDER) {
-                val n = br.paulo.tvlauncher.home.AppFolders.all(this@MainActivity).firstOrNull { it.id == card.pkg }?.apps?.size
-                telaTodos?.showInfo(card, AllAppsScreen.Info(card.name, listOfNotNull(n?.let { getString(R.string.cruz_apps_n, it) }), null, ""))
-                return
-            }
-            Fundo.rodar("TodosInfo") {
-                val info = runCatching { infoTodos(card) }.getOrNull() ?: return@rodar
-                ui.post { if (!isDestroyed) telaTodos?.showInfo(card, info) }
-            }
-        }
-
-        override fun loadBanner(card: AllAppsScreen.Card, done: (Drawable?) -> Unit) {
-            bannersTodos[card.pkg]?.let { done(it); return }
-            capas[card.pkg]?.first?.let { b -> android.graphics.drawable.BitmapDrawable(resources, b).also { bannersTodos[card.pkg] = it; done(it) }; return }
-            Fundo.rodar("TodosBanner") {
-                val d = runCatching { bannerTodos(card.pkg) }.getOrNull()
-                if (d != null) bannersTodos[card.pkg] = d
-                ui.post { if (!isDestroyed) done(d) }
-            }
-        }
-    }
+    internal val hostTodos: AllAppsScreen.Host = br.paulo.tvlauncher.home.novoHostTodos(this)   // ver HomeAllApps
 
     /** Teclas da HOME: o ambiente, o "Todos os apps" (Voltar fecha, OK segurado = opções) e ▲ segurado na cruz. */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {

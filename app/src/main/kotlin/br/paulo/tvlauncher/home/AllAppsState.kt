@@ -1,6 +1,6 @@
 package br.paulo.tvlauncher.home
 
-import br.paulo.tvlauncher.MainActivity.DadosTodos
+import br.paulo.tvlauncher.home.HomeAppLoader.Item
 
 /**
  * O estado da tela "Todos os apps": escondidos liberados nesta abertura, pasta aberta, filtro da Biblioteca e os
@@ -17,3 +17,6 @@ internal class AllAppsState {
     var filtroTodos = AllAppsLayout.Filter.ALL
     @Volatile var dadosTodos: DadosTodos? = null
 }
+
+/** O que custa disco/IPC, lido fora da tela a cada abertura: categoria das fichas, apps de sistema e congelados. */
+internal class DadosTodos(val sistema: Set<String>, val congelados: List<Item>)
