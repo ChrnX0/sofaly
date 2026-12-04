@@ -1,5 +1,7 @@
 # Cabeçalhos do sofaly.tv (Workers Static Assets lê este arquivo; ele mesmo não é servido).
 # Sem includeSubDomains no HSTS de propósito: os nomes <id>.lan.sofaly.tv das TVs não podem ficar presos a regras do site.
+# O Cloudflare injeta o Web Analytics (static.cloudflareinsights.com) sem estar no código: a CSP precisa liberar, senão a
+# medição some em silêncio (achado em produção no dia do primeiro deploy da CSP).
 # CSP (04/12/2026): o site tem scripts e estilos inline (145 blocos), então 'unsafe-inline' fica em script e style; o resto é
 # fechado ao próprio site, às fontes do Google e ao api.github.com (versão na página de compatibilidade). Mudou de onde a
 # página carrega algo? Rode `node --test server/api/test/siteHeaders.test.js`: confere que os cabeçalhos estão aqui e que todo endereço de fora usado no site está liberado.
@@ -11,4 +13,4 @@
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com https://cloudflareinsights.com; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'

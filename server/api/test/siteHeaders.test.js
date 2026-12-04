@@ -48,3 +48,8 @@ test('todo endereço de fora que o site usa está liberado na CSP', () => {
   }
   assert.deepEqual([...falhas], []);
 });
+
+test('CSP libera o Web Analytics que a Cloudflare injeta no site (não está no código, só em produção)', () => {
+  assert.ok(csp['script-src'].includes('https://static.cloudflareinsights.com'));
+  assert.ok(csp['connect-src'].includes('https://cloudflareinsights.com'));
+});
