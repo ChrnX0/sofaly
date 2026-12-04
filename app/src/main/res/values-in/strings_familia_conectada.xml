@@ -11,4 +11,10 @@
     <string name="famc_desligar">Matikan</string>
     <string name="famc_alguem">Keluarga</string>
     <string name="famc_de">Dari %1$s</string>
+    <string name="famc_validade">Masa berlaku tautan</string>
+    <string name="famc_validade_det">Setelah waktu ini tautan tidak berfungsi lagi dan tautan baru dibuat</string>
+    <string name="famc_validade_sempre">Tanpa batas</string>
+    <string name="famc_validade_7">7 hari</string>
+    <string name="famc_validade_30">30 hari</string>
+    <string name="famc_silencio">Pukul 23.00–07.00, pesan masuk tanpa suara dan tidak menyalakan layar.</string>
 </resources>

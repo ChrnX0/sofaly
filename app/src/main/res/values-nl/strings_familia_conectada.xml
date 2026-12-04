@@ -11,4 +11,10 @@
     <string name="famc_desligar">Uitzetten</string>
     <string name="famc_alguem">Familie</string>
     <string name="famc_de">Van %1$s</string>
+    <string name="famc_validade">Geldigheid van de link</string>
+    <string name="famc_validade_det">Na deze tijd werkt de link niet meer en wordt een nieuwe gemaakt</string>
+    <string name="famc_validade_sempre">Geen limiet</string>
+    <string name="famc_validade_7">7 dagen</string>
+    <string name="famc_validade_30">30 dagen</string>
+    <string name="famc_silencio">Van 23.00 tot 7.00 uur komen berichten zonder geluid binnen en gaat het scherm niet aan.</string>
 </resources>

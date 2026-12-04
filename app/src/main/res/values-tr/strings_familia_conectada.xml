@@ -11,4 +11,10 @@
     <string name="famc_desligar">Kapat</string>
     <string name="famc_alguem">Aile</string>
     <string name="famc_de">%1$s gönderdi</string>
+    <string name="famc_validade">Bağlantı geçerliliği</string>
+    <string name="famc_validade_det">Bu süreden sonra bağlantı çalışmaz ve yenisi oluşturulur</string>
+    <string name="famc_validade_sempre">Sınırsız</string>
+    <string name="famc_validade_7">7 gün</string>
+    <string name="famc_validade_30">30 gün</string>
+    <string name="famc_silencio">23.00 ile 07.00 arasında mesajlar sessiz gelir ve ekranı açmaz.</string>
 </resources>

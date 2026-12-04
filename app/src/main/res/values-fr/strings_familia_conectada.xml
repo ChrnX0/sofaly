@@ -11,4 +11,10 @@
     <string name="famc_desligar">Désactiver</string>
     <string name="famc_alguem">Famille</string>
     <string name="famc_de">De %1$s</string>
+    <string name="famc_validade">Validité du lien</string>
+    <string name="famc_validade_det">Passé ce délai, le lien cesse de fonctionner et un nouveau est créé</string>
+    <string name="famc_validade_sempre">Sans limite</string>
+    <string name="famc_validade_7">7 jours</string>
+    <string name="famc_validade_30">30 jours</string>
+    <string name="famc_silencio">De 23 h à 7 h, les messages arrivent sans son et sans allumer l\'écran.</string>
 </resources>
