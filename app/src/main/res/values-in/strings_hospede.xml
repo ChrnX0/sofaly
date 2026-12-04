@@ -18,6 +18,8 @@
     <string name="hos_apps">Aplikasi yang dibersihkan saat check-out</string>
     <string name="hos_apps_det">Login dan riwayat aplikasi yang ditandai dihapus. Aplikasi streaming sudah ditandai.</string>
     <string name="hos_apps_sub">Aplikasi sistem tidak bisa dibersihkan.</string>
+    <string name="hos_app_limpa">dibersihkan saat check-out</string>
+    <string name="hos_app_fica">tetap</string>
     <string name="hos_encerrar">Akhiri menginap sekarang</string>
     <string name="hos_encerrar_det">Membersihkan aplikasi sekarang dan menyiapkan sambutan untuk tamu berikutnya.</string>
     <string name="hos_encerrar_pergunta">Hapus login dan riwayat aplikasi tamu sekarang? Ini tidak bisa dibatalkan.</string>

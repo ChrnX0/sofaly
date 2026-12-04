@@ -18,6 +18,8 @@
     <string name="hos_apps">Приложения, очищаемые при выезде</string>
     <string name="hos_apps_det">Входы и история отмеченных приложений стираются. Приложения стриминга уже отмечены.</string>
     <string name="hos_apps_sub">Системные приложения очистить нельзя.</string>
+    <string name="hos_app_limpa">очищается при выезде</string>
+    <string name="hos_app_fica">остаётся</string>
     <string name="hos_encerrar">Завершить проживание сейчас</string>
     <string name="hos_encerrar_det">Очищает приложения сейчас и готовит приветствие следующему гостю.</string>
     <string name="hos_encerrar_pergunta">Стереть сейчас входы и историю приложений гостя? Это нельзя отменить.</string>

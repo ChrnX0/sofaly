@@ -18,6 +18,8 @@
     <string name="hos_apps">Lähdössä siivottavat sovellukset</string>
     <string name="hos_apps_det">Merkittyjen sovellusten kirjautumiset ja historia poistetaan. Suoratoistosovellukset tulevat merkittyinä.</string>
     <string name="hos_apps_sub">Järjestelmäsovelluksia ei voi siivota.</string>
+    <string name="hos_app_limpa">siivotaan lähdössä</string>
+    <string name="hos_app_fica">säilyy</string>
     <string name="hos_encerrar">Päätä vierailu nyt</string>
     <string name="hos_encerrar_det">Siivoaa sovellukset nyt ja valmistelee tervetulon seuraavalle vieraalle.</string>
     <string name="hos_encerrar_pergunta">Poistetaanko vieraiden sovellusten kirjautumiset ja historia nyt? Tätä ei voi kumota.</string>

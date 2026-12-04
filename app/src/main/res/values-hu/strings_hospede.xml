@@ -18,6 +18,8 @@
     <string name="hos_apps">Távozáskor tisztítandó alkalmazások</string>
     <string name="hos_apps_det">A megjelölt alkalmazások bejelentkezései és előzményei törlődnek. A streamingalkalmazások eleve meg vannak jelölve.</string>
     <string name="hos_apps_sub">A rendszeralkalmazások nem tisztíthatók.</string>
+    <string name="hos_app_limpa">távozáskor törlődik</string>
+    <string name="hos_app_fica">marad</string>
     <string name="hos_encerrar">A tartózkodás befejezése most</string>
     <string name="hos_encerrar_det">Most megtisztítja az alkalmazásokat, és előkészíti az üdvözlést a következő vendégnek.</string>
     <string name="hos_encerrar_pergunta">Most törli a vendégalkalmazások bejelentkezéseit és előzményeit? Ez nem vonható vissza.</string>

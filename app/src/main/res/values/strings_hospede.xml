@@ -18,6 +18,8 @@
     <string name="hos_apps">Apps to clean at check-out</string>
     <string name="hos_apps_det">Logins and history of the marked apps are erased. Streaming apps come marked.</string>
     <string name="hos_apps_sub">System apps cannot be cleaned.</string>
+    <string name="hos_app_limpa">cleaned at check-out</string>
+    <string name="hos_app_fica">kept</string>
     <string name="hos_encerrar">End the stay now</string>
     <string name="hos_encerrar_det">Cleans the apps now and gets the welcome ready for the next guest.</string>
     <string name="hos_encerrar_pergunta">Erase logins and history of the guest apps now? This cannot be undone.</string>

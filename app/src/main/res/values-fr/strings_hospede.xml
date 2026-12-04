@@ -18,6 +18,8 @@
     <string name="hos_apps">Applis nettoyées au départ</string>
     <string name="hos_apps_det">Les connexions et l\'historique des applis cochées sont effacés. Les applis de streaming sont déjà cochées.</string>
     <string name="hos_apps_sub">Les applis système ne peuvent pas être nettoyées.</string>
+    <string name="hos_app_limpa">nettoyée au départ</string>
+    <string name="hos_app_fica">conservée</string>
     <string name="hos_encerrar">Terminer le séjour maintenant</string>
     <string name="hos_encerrar_det">Nettoie les applis maintenant et prépare l\'accueil du prochain invité.</string>
     <string name="hos_encerrar_pergunta">Effacer maintenant les connexions et l\'historique des applis de l\'invité ? C\'est irréversible.</string>

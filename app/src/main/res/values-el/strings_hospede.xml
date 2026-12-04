@@ -18,6 +18,8 @@
     <string name="hos_apps">Εφαρμογές για καθαρισμό στην αναχώρηση</string>
     <string name="hos_apps_det">Οι συνδέσεις και το ιστορικό των σημειωμένων εφαρμογών σβήνονται. Οι εφαρμογές streaming έρχονται σημειωμένες.</string>
     <string name="hos_apps_sub">Οι εφαρμογές συστήματος δεν καθαρίζονται.</string>
+    <string name="hos_app_limpa">καθαρίζεται στην αναχώρηση</string>
+    <string name="hos_app_fica">μένει</string>
     <string name="hos_encerrar">Τέλος διαμονής τώρα</string>
     <string name="hos_encerrar_det">Καθαρίζει τις εφαρμογές τώρα και ετοιμάζει την υποδοχή για τον επόμενο επισκέπτη.</string>
     <string name="hos_encerrar_pergunta">Διαγραφή συνδέσεων και ιστορικού των εφαρμογών επισκεπτών τώρα; Δεν αναιρείται.</string>

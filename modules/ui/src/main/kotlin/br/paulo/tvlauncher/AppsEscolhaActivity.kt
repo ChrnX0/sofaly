@@ -99,6 +99,8 @@ class AppsEscolhaActivity : Activity() {
                 "$nome: " + getString(when {
                     modo == MODO_JOGOS -> if (marcado(pacote)) R.string.jogos_no_card else R.string.jogos_na_linha
                     modo == MODO_VISITA -> if (marcado(pacote)) R.string.cfg2_some_visita else R.string.cfg2_fica_visita
+                    // Modo hóspede (Revisão 04/12/2026, item 174): caía nos rótulos de esconder ("Netflix: escondido").
+                    modo == MODO_HOSPEDE -> if (marcado(pacote)) R.string.hos_app_limpa else R.string.hos_app_fica
                     marcado(pacote) -> R.string.oc_oculto
                     else -> R.string.oc_aparece
                 })

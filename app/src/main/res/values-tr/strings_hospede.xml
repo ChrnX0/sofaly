@@ -18,6 +18,8 @@
     <string name="hos_apps">Çıkışta temizlenen uygulamalar</string>
     <string name="hos_apps_det">İşaretli uygulamaların oturumları ve geçmişi silinir. Yayın uygulamaları zaten işaretli.</string>
     <string name="hos_apps_sub">Sistem uygulamaları temizlenemez.</string>
+    <string name="hos_app_limpa">çıkışta temizlenir</string>
+    <string name="hos_app_fica">kalır</string>
     <string name="hos_encerrar">Konaklamayı şimdi bitir</string>
     <string name="hos_encerrar_det">Uygulamaları şimdi temizler ve sonraki misafir için karşılamayı hazırlar.</string>
     <string name="hos_encerrar_pergunta">Misafir uygulamalarının oturumları ve geçmişi şimdi silinsin mi? Geri alınamaz.</string>

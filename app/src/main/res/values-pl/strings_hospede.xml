@@ -18,6 +18,8 @@
     <string name="hos_apps">Aplikacje czyszczone przy wymeldowaniu</string>
     <string name="hos_apps_det">Logowania i historia zaznaczonych aplikacji są usuwane. Aplikacje streamingowe są już zaznaczone.</string>
     <string name="hos_apps_sub">Aplikacji systemowych nie można wyczyścić.</string>
+    <string name="hos_app_limpa">czyszczona przy wymeldowaniu</string>
+    <string name="hos_app_fica">zostaje</string>
     <string name="hos_encerrar">Zakończ pobyt teraz</string>
     <string name="hos_encerrar_det">Czyści aplikacje teraz i przygotowuje powitanie dla następnego gościa.</string>
     <string name="hos_encerrar_pergunta">Usunąć teraz logowania i historię aplikacji gościa? Tego nie można cofnąć.</string>

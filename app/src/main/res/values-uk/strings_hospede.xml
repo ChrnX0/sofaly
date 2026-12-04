@@ -18,6 +18,8 @@
     <string name="hos_apps">Застосунки для очищення під час виселення</string>
     <string name="hos_apps_det">Входи й історія позначених застосунків стираються. Застосунки стримінгу позначено заздалегідь.</string>
     <string name="hos_apps_sub">Системні застосунки очистити не можна.</string>
+    <string name="hos_app_limpa">очищується під час виселення</string>
+    <string name="hos_app_fica">залишається</string>
     <string name="hos_encerrar">Завершити перебування зараз</string>
     <string name="hos_encerrar_det">Очищає застосунки зараз і готує привітання для наступного гостя.</string>
     <string name="hos_encerrar_pergunta">Стерти зараз входи й історію гостьових застосунків? Це не можна скасувати.</string>

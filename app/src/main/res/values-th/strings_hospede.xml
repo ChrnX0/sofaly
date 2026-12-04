@@ -18,6 +18,8 @@
     <string name="hos_apps">แอปที่จะล้างเมื่อเช็กเอาต์</string>
     <string name="hos_apps_det">การเข้าสู่ระบบและประวัติของแอปที่ทำเครื่องหมายไว้จะถูกลบ แอปสตรีมมิงทำเครื่องหมายไว้แล้ว</string>
     <string name="hos_apps_sub">แอประบบล้างไม่ได้</string>
+    <string name="hos_app_limpa">ล้างเมื่อเช็กเอาต์</string>
+    <string name="hos_app_fica">เก็บไว้</string>
     <string name="hos_encerrar">สิ้นสุดการเข้าพักตอนนี้</string>
     <string name="hos_encerrar_det">ล้างแอปตอนนี้และเตรียมหน้าต้อนรับสำหรับผู้เข้าพักคนถัดไป</string>
     <string name="hos_encerrar_pergunta">ลบการเข้าสู่ระบบและประวัติของแอปผู้เข้าพักตอนนี้ไหม ย้อนกลับไม่ได้</string>

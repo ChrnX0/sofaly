@@ -18,6 +18,8 @@
     <string name="hos_apps">チェックアウト時に消去するアプリ</string>
     <string name="hos_apps_det">チェックしたアプリのログインと履歴を消去します。動画アプリは最初からチェック済み。</string>
     <string name="hos_apps_sub">システムアプリは消去できません。</string>
+    <string name="hos_app_limpa">チェックアウト時に消去</string>
+    <string name="hos_app_fica">残す</string>
     <string name="hos_encerrar">今すぐ滞在を終了</string>
     <string name="hos_encerrar_det">今すぐアプリを消去し、次のゲストのようこそ画面を準備します。</string>
     <string name="hos_encerrar_pergunta">ゲストのアプリのログインと履歴を今すぐ消去しますか？元に戻せません。</string>

@@ -18,6 +18,8 @@
     <string name="hos_apps">Aplikace k vyčištění při odjezdu</string>
     <string name="hos_apps_det">Přihlášení a historie označených aplikací se vymažou. Streamovací aplikace jsou označené předem.</string>
     <string name="hos_apps_sub">Systémové aplikace nelze vyčistit.</string>
+    <string name="hos_app_limpa">vyčistí se při odjezdu</string>
+    <string name="hos_app_fica">zůstane</string>
     <string name="hos_encerrar">Ukončit pobyt nyní</string>
     <string name="hos_encerrar_det">Vyčistí aplikace hned a připraví uvítání pro dalšího hosta.</string>
     <string name="hos_encerrar_pergunta">Vymazat přihlášení a historii aplikací hostů hned? Nelze to vrátit.</string>

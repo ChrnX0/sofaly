@@ -18,6 +18,8 @@
     <string name="hos_apps">Apps om op te schonen bij vertrek</string>
     <string name="hos_apps_det">Logins en geschiedenis van de gemarkeerde apps worden gewist. Streaming-apps zijn al gemarkeerd.</string>
     <string name="hos_apps_sub">Systeemapps kunnen niet worden opgeschoond.</string>
+    <string name="hos_app_limpa">opgeschoond bij vertrek</string>
+    <string name="hos_app_fica">blijft</string>
     <string name="hos_encerrar">Het verblijf nu beëindigen</string>
     <string name="hos_encerrar_det">Schoont de apps nu op en maakt het welkom klaar voor de volgende gast.</string>
     <string name="hos_encerrar_pergunta">Logins en geschiedenis van de gast-apps nu wissen? Dit kan niet ongedaan worden gemaakt.</string>
