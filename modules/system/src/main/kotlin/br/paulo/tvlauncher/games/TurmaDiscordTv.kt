@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.games
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.DeviceName
 import android.content.Context
 import br.paulo.tvlauncher.Http
@@ -58,7 +59,7 @@ object TurmaDiscordTv {
     fun buscar(ctx: Context): Estado {
         val id = servidor(ctx)
         if (id.isEmpty()) return Estado.SemServidor
-        ultimo?.let { (quando, e) -> if (System.currentTimeMillis() - quando < INTERVALO_MS) return e }
+        ultimo?.let { (quando, e) -> if (ClockAge.of(quando) < INTERVALO_MS) return e }
         val e = try {
             Http.call(Http.Request(TurmaDiscord.urlWidget(id), headers = mapOf("Accept" to "application/json"),
                 connectMs = 6000, readMs = 8000)) { r ->

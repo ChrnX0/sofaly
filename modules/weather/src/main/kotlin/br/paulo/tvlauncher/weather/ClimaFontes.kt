@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.DicasClima
@@ -52,7 +53,7 @@ object ClimaFontes {
         // o METAR deu timeout e o modelo mostrou 24 C e "chovendo agora" com o aeroporto em 31 C, CAVOK.
         val nova = medidaAeroporto(ponto) ?: medidaAeroporto(ponto)   // uma segunda tentativa
         if (nova != null) { ultimaMedida = nova; ultimaMedidaMs = System.currentTimeMillis() }
-        val medida = nova ?: ultimaMedida?.takeIf { System.currentTimeMillis() - ultimaMedidaMs < 60 * 60_000L }
+        val medida = nova ?: ultimaMedida?.takeIf { ClockAge.of(ultimaMedidaMs) < 60 * 60_000L }
         // O teste de fontes (CSV a cada 30 min, 01/11) já decidiu o consenso de modelos (#434); some o arquivo que ficou.
         if (!limpouComparacao) { limpouComparacao = true; runCatching { java.io.File(ctx.getExternalFilesDir(null), "comparacao_clima.csv").delete() } }
         // Umidade: a do aeroporto (calculada da temperatura e do ponto de orvalho medidos); sem ela, a do modelo.

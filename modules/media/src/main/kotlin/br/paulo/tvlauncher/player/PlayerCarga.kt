@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -95,7 +96,7 @@ object PlayerCarga {
 
     fun canaisDaFonte(ctx: Context, fonte: FonteTv, forcar: Boolean = false): List<Canal> {
         val cache = arquivoCanais(ctx, fonte)
-        val fresco = cache.exists() && System.currentTimeMillis() - cache.lastModified() < VALIDADE_LISTA
+        val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
         if (fresco && !forcar) PlayerDados.canaisDeJson(cache.readText(), fonte).takeIf { it.isNotEmpty() }?.let { return it }
         val baixados = runCatching { baixarCanais(ctx, fonte) }
             // Só o tipo: a mensagem do okhttp ("Invalid URL: ... for <url>") traz o endereço com usuário e senha.
@@ -255,7 +256,7 @@ object PlayerCarga {
         val cache = arquivoFilmes(ctx, fonte.id)
         // soCache: quem chama não pode baixar (ex.: a HOME montando a lista de categorias infantis)
         if (soCache) return@flatMap lerGuardado(cache) { Vod.filmesDeJson(it, fonte.id) }
-        val fresco = cache.exists() && System.currentTimeMillis() - cache.lastModified() < VALIDADE_LISTA
+        val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
         if (fresco && !forcar) lerGuardado(cache) { Vod.filmesDeJson(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
         val baixados = runCatching {
             val cats = categoriasOuFalha(Vod.urlCategoriasFilmes(conta))   // falhou: fica a guardada
@@ -321,7 +322,7 @@ object PlayerCarga {
         val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).series
         val cache = arquivoSeries(ctx, fonte.id)
         if (soCache) return@flatMap lerGuardado(cache) { Series.seriesDeJson(it, fonte.id) }
-        val fresco = cache.exists() && System.currentTimeMillis() - cache.lastModified() < VALIDADE_LISTA
+        val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
         if (fresco && !forcar) lerGuardado(cache) { Series.seriesDeJson(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
         val baixadas = runCatching {
             val cats = categoriasOuFalha(Series.urlCategorias(conta))   // falhou: fica a guardada

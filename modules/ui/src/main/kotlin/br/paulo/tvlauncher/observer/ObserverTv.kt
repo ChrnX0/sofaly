@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.TvOwner
 import android.app.ActivityManager
@@ -403,7 +404,7 @@ object ObserverTv {
             m[ObserverTrial.Check.CAST] = cast && pkgOk(ctx, "com.google.android.tungsten.setupwraith") != false
         }
         val net = ObserverStore.blackBox.snapshot()[ObserverCore.Signal.INTERNET]
-        if (net != null && System.currentTimeMillis() - net.at <= ObserverCore.STALE_MS) m[ObserverTrial.Check.INTERNET] = net.value == 1L
+        if (net != null && ClockAge.of(net.at) <= ObserverCore.STALE_MS) m[ObserverTrial.Check.INTERNET] = net.value == 1L
         return m
     }
 

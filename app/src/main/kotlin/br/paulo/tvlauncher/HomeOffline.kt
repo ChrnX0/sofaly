@@ -21,7 +21,7 @@ internal fun MainActivity.vigiarRedeParaClima() {
         override fun onAvailable(rede: android.net.Network) {
             // Clima fresco (< 2 min)? Entao nao precisa; senao, busca agora, fora da fila dos 5 min.
             val em = br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@vigiarRedeParaClima)
-            if (System.currentTimeMillis() - em > 2 * 60_000L) ui.post { buscarClima() }
+            if (ClockAge.of(em) > 2 * 60_000L) ui.post { buscarClima() }
             ui.post { avaliarSemInternet() }
         }
         // Ideia 88: a internet caiu ou voltou (validação do Android) -> a pílula "Sem internet" aparece ou some.

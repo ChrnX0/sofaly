@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.relay
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
@@ -298,7 +299,7 @@ object RelayTv {
                             // Revisor 26/11: depois de a internet cair e voltar (NAT novo) o socket fica "ligado" sem
                             // receber nada por até meia hora, e os comandos vencem na caixa. Sem nem o pong do último
                             // ping (~90 s em silêncio), fecha e reconecta.
-                            if (System.currentTimeMillis() - ws.ultimoQuadro > 90_000L) { Log.w(TAG, "escuta sem resposta: reconectando"); break }
+                            if (ClockAge.of(ws.ultimoQuadro) > 90_000L) { Log.w(TAG, "escuta sem resposta: reconectando"); break }
                             ws.ping(); continue
                         } ?: break
                         processar(app, eu, msg)?.let { id -> ws.enviar(JSONObject().put("ack", JSONArray().put(id)).toString()) }
