@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Diputar: %1$s</string>
     <string name="cruz_precisa_internet">Perlu internet</string>
     <string name="cruz_ambiente">Mode ambien</string>
-    <string name="cruz_ambiente_det">Setelah diam 2 menit, hanya gambar dan jam besar yang tersisa</string>
     <string name="cruz_paralaxe">Gambar bergerak</string>
     <string name="cruz_paralaxe_det">Gambar bergeser sedikit saat berpindah</string>
     <string name="cruz_quem">Siapa yang menonton?</string>

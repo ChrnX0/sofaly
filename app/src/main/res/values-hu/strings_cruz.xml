@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Lejátszás: %1$s</string>
     <string name="cruz_precisa_internet">Internet kell hozzá</string>
     <string name="cruz_ambiente">Környezeti mód</string>
-    <string name="cruz_ambiente_det">2 perc tétlenség után csak a kép és egy nagy óra marad</string>
     <string name="cruz_paralaxe">Mozgó kép</string>
     <string name="cruz_paralaxe_det">A kép kissé elcsúszik, ahogy mozog</string>
     <string name="cruz_quem">Ki néz?</string>

@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">Το %1$s ανοίγει %2$s πιο γρήγορα</string>
     <string name="elv_lp_mais_lento">Το %1$s ανοίγει %2$s πιο αργά</string>
     <string name="elv_lp_igual">Καμία διαφορά αρκετά μεγάλη για μέτρηση</string>
-    <string name="elv_agora">μόλις τώρα</string>
     <string name="elv_sem_quedas">Καμία κατάρρευση ή πάγωμα σε %1$d ημέρες</string>
     <string name="elv_reserva">Το %1$s έπεσε. Παίζει το %2$s αντί γι’ αυτό.</string>
     <string name="elv_zap_solte">Αφήστε για προβολή</string>

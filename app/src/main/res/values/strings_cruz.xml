@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Playing: %1$s</string>
     <string name="cruz_precisa_internet">Needs the internet</string>
     <string name="cruz_ambiente">Ambient mode</string>
-    <string name="cruz_ambiente_det">Idle for 2 min, only the art and a big clock stay</string>
     <string name="cruz_paralaxe">Moving art</string>
     <string name="cruz_paralaxe_det">The art glides a little as you move</string>
     <string name="cruz_quem">Who’s watching?</string>

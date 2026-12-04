@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">%1$s åpner %2$s raskere</string>
     <string name="elv_lp_mais_lento">%1$s åpner %2$s tregere</string>
     <string name="elv_lp_igual">Ingen forskjell stor nok til å måle</string>
-    <string name="elv_agora">akkurat nå</string>
     <string name="elv_sem_quedas">Ingen krasj eller frysinger på %1$d dager</string>
     <string name="elv_reserva">%1$s falt ut. Spiller %2$s i stedet.</string>
     <string name="elv_zap_solte">Slipp for å se</string>

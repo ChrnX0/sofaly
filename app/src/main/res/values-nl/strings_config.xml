@@ -120,7 +120,6 @@
     <string name="cl_protetor">Schermbeveiliging</string>
     <string name="cl_protetor_det">Tijd zonder gebruik voordat de schermbeveiliging start</string>
     <string name="cl_desligar">Uitzetten bij geen gebruik</string>
-    <string name="cl_desligar_det">Geluid dat in een willekeurige app speelt telt als gebruik (tot 3 u zonder toetsdruk); waarschuwt 60 s ervoor</string>
     <string name="cl_visita_det">Verbergt het profiel, de agenda en de apps die je kiest</string>
     <string name="cl_apps_visita">Apps verborgen in gastmodus</string>
     <string name="cl_carregando_apps">Apps laden…</string>

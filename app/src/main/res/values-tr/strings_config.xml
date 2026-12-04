@@ -120,7 +120,6 @@
     <string name="cl_protetor">Ekran koruyucu</string>
     <string name="cl_protetor_det">Ekran koruyucu başlamadan önceki boşta kalma süresi</string>
     <string name="cl_desligar">Boştayken kapat</string>
-    <string name="cl_desligar_det">Herhangi bir uygulamada çalan ses kullanım sayılır (tuşa basılmadan en fazla 3 sa); 60 sn önce uyarır</string>
     <string name="cl_visita_det">Profili, takvimi ve seçtiğiniz uygulamaları gizler</string>
     <string name="cl_apps_visita">Misafir modunda gizlenen uygulamalar</string>
     <string name="cl_carregando_apps">Uygulamalar yükleniyor…</string>

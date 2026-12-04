@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Mở khi bật máy ✓ (bỏ)</string>
     <string name="rw_detalhes">Chi tiết</string>
     <string name="rw_min">%1$d phút</string>
-    <string name="rw_ocioso_min">Nghỉ sau</string>
-    <string name="rw_ocioso_opacidade">Độ mờ đục màn hình chính khi nghỉ</string>
-    <string name="rw_ocioso_hora">Đồng hồ lớn khi nghỉ</string>
     <string name="rw_tocar">Phát</string>
     <string name="rw_pausar">Tạm dừng</string>
     <string name="rw_proxima">Tiếp theo</string>

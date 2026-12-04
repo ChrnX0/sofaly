@@ -120,7 +120,6 @@
     <string name="cl_protetor">Protector de pantalla</string>
     <string name="cl_protetor_det">Tiempo inactiva antes de que empiece el protector</string>
     <string name="cl_desligar">Apagar sin uso</string>
-    <string name="cl_desligar_det">El sonido reproduciéndose en cualquier app cuenta como uso (hasta 3 h sin pulsar una tecla); avisa 60 s antes</string>
     <string name="cl_visita_det">Oculta el perfil, el calendario y las apps que elijas</string>
     <string name="cl_apps_visita">Apps ocultas en modo invitado</string>
     <string name="cl_carregando_apps">Cargando apps…</string>

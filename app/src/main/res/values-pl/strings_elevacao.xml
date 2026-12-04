@@ -33,7 +33,6 @@
     <string name="elv_lp_mais_rapido">%1$s otwiera się %2$s szybciej</string>
     <string name="elv_lp_mais_lento">%1$s otwiera się %2$s wolniej</string>
     <string name="elv_lp_igual">Brak mierzalnej różnicy</string>
-    <string name="elv_agora">przed chwilą</string>
     <string name="elv_sem_quedas">Żadnej awarii ani zawieszenia w %1$d dni</string>
     <string name="elv_reserva">%1$s nie działa. Zamiast tego %2$s.</string>
     <string name="elv_zap_solte">Puść, aby oglądać</string>

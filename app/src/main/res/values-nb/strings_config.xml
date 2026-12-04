@@ -120,7 +120,6 @@
     <string name="cl_protetor">Skjermsparer</string>
     <string name="cl_protetor_det">Uvirksom tid før skjermspareren starter</string>
     <string name="cl_desligar">Slå av ved inaktivitet</string>
-    <string name="cl_desligar_det">Lyd som spilles i en hvilken som helst app teller som bruk (opptil 3 t uten tastetrykk); varsler 60 s før</string>
     <string name="cl_visita_det">Skjuler profilen, kalenderen og appene du velger</string>
     <string name="cl_apps_visita">Apper skjult i gjestemodus</string>
     <string name="cl_carregando_apps">Laster inn apper…</string>

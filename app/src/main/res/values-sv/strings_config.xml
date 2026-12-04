@@ -120,7 +120,6 @@
     <string name="cl_protetor">Skärmsläckare</string>
     <string name="cl_protetor_det">Inaktiv tid innan skärmsläckaren startar</string>
     <string name="cl_desligar">Stäng av vid inaktivitet</string>
-    <string name="cl_desligar_det">Ljud som spelas i valfri app räknas som användning (upp till 3 h utan knapptryck); varnar 60 s innan</string>
     <string name="cl_visita_det">Döljer profilen, kalendern och apparna du väljer</string>
     <string name="cl_apps_visita">Appar dolda i gästläge</string>
     <string name="cl_carregando_apps">Laddar appar…</string>

@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Abrir al encender ✓ (desactivar)</string>
     <string name="rw_detalhes">Detalles</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Reposo después de</string>
-    <string name="rw_ocioso_opacidade">Opacidad de la pantalla en reposo</string>
-    <string name="rw_ocioso_hora">Reloj grande en reposo</string>
     <string name="rw_tocar">Reproducir</string>
     <string name="rw_pausar">Pausar</string>
     <string name="rw_proxima">Siguiente</string>

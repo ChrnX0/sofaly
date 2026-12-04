@@ -120,7 +120,6 @@
     <string name="cl_protetor">Trình bảo vệ màn hình</string>
     <string name="cl_protetor_det">Thời gian chờ trước khi bật trình bảo vệ màn hình</string>
     <string name="cl_desligar">Tắt khi không dùng</string>
-    <string name="cl_desligar_det">Âm thanh phát trong bất kỳ ứng dụng nào cũng được tính là đang dùng (tối đa 3 giờ không nhấn phím); báo trước 60 giây</string>
     <string name="cl_visita_det">Ẩn hồ sơ, lịch và các ứng dụng bạn chọn</string>
     <string name="cl_apps_visita">Ứng dụng ẩn ở chế độ khách</string>
     <string name="cl_carregando_apps">Đang tải ứng dụng…</string>

@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Đang phát: %1$s</string>
     <string name="cruz_precisa_internet">Cần internet</string>
     <string name="cruz_ambiente">Chế độ chờ</string>
-    <string name="cruz_ambiente_det">Không dùng 2 phút, chỉ còn ảnh và đồng hồ lớn</string>
     <string name="cruz_paralaxe">Ảnh chuyển động</string>
     <string name="cruz_paralaxe_det">Ảnh trượt nhẹ khi bạn di chuyển</string>
     <string name="cruz_quem">Ai đang xem?</string>

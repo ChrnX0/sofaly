@@ -120,7 +120,6 @@
     <string name="cl_protetor">Προφύλαξη οθόνης</string>
     <string name="cl_protetor_det">Χρόνος αδράνειας πριν ξεκινήσει η προφύλαξη οθόνης</string>
     <string name="cl_desligar">Κλείσιμο σε αδράνεια</string>
-    <string name="cl_desligar_det">Ο ήχος που παίζει σε οποιαδήποτε εφαρμογή μετρά ως χρήση (έως 3 ώρες χωρίς πάτημα πλήκτρου)· προειδοποιεί 60 δ. πριν</string>
     <string name="cl_visita_det">Κρύβει το προφίλ, το ημερολόγιο και τις εφαρμογές που επιλέγετε</string>
     <string name="cl_apps_visita">Εφαρμογές κρυφές στη λειτουργία επισκέπτη</string>
     <string name="cl_carregando_apps">Φόρτωση εφαρμογών…</string>

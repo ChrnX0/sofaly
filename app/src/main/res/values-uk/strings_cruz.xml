@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Відтворюється: %1$s</string>
     <string name="cruz_precisa_internet">Потрібен інтернет</string>
     <string name="cruz_ambiente">Фоновий режим</string>
-    <string name="cruz_ambiente_det">Після 2 хв простою лишаються тільки зображення й великий годинник</string>
     <string name="cruz_paralaxe">Рухоме зображення</string>
     <string name="cruz_paralaxe_det">Зображення трохи зсувається, коли ви переміщуєтеся</string>
     <string name="cruz_quem">Хто дивиться?</string>

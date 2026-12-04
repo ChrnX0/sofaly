@@ -120,7 +120,6 @@
     <string name="cl_protetor">Spořič obrazovky</string>
     <string name="cl_protetor_det">Doba nečinnosti před spuštěním spořiče</string>
     <string name="cl_desligar">Vypnout při nečinnosti</string>
-    <string name="cl_desligar_det">Přehrávaný zvuk v jakékoli aplikaci se počítá jako použití (až 3 h bez stisku tlačítka); varuje 60 s předem</string>
     <string name="cl_visita_det">Skryje profil, kalendář a aplikace, které vyberete</string>
     <string name="cl_apps_visita">Aplikace skryté v režimu pro hosty</string>
     <string name="cl_carregando_apps">Načítají se aplikace…</string>

@@ -32,7 +32,6 @@
     <string name="cruz_tocando">재생 중: %1$s</string>
     <string name="cruz_precisa_internet">인터넷이 필요합니다</string>
     <string name="cruz_ambiente">앰비언트 모드</string>
-    <string name="cruz_ambiente_det">2분간 조작이 없으면 아트와 큰 시계만 남습니다</string>
     <string name="cruz_paralaxe">움직이는 아트</string>
     <string name="cruz_paralaxe_det">이동할 때 아트가 살짝 미끄러집니다</string>
     <string name="cruz_quem">누가 보고 있나요?</string>

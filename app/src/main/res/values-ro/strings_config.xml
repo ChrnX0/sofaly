@@ -120,7 +120,6 @@
     <string name="cl_protetor">Screensaver</string>
     <string name="cl_protetor_det">Timp de inactivitate înainte de screensaver</string>
     <string name="cl_desligar">Oprire la inactivitate</string>
-    <string name="cl_desligar_det">Sunetul redat în orice aplicație contează ca utilizare (până la 3 h fără apăsarea unei taste); avertizează cu 60 s înainte</string>
     <string name="cl_visita_det">Ascunde profilul, calendarul și aplicațiile pe care le alegeți</string>
     <string name="cl_apps_visita">Aplicații ascunse în modul invitat</string>
     <string name="cl_carregando_apps">Se încarcă aplicațiile…</string>

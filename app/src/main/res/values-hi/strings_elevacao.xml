@@ -33,7 +33,6 @@
     <string name="elv_lp_mais_rapido">%1$s %2$s तेज़ी से खुलता है</string>
     <string name="elv_lp_mais_lento">%1$s %2$s धीमे खुलता है</string>
     <string name="elv_lp_igual">मापने लायक कोई फ़र्क नहीं</string>
-    <string name="elv_agora">अभी-अभी</string>
     <string name="elv_sem_quedas">%1$d दिनों में कोई क्रैश या अटकना नहीं</string>
     <string name="elv_reserva">%1$s बंद हो गया। उसकी जगह %2$s चल रहा है।</string>
     <string name="elv_zap_solte">देखने के लिए छोड़ें</string>
