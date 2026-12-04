@@ -60,6 +60,15 @@ class LauncherApp : Application() {
         }
     }
 
+    /**
+     * StrictMode no APK de depuração (DebugStrictMode.kt): o mais cedo possível em cada processo, antes até dos
+     * ContentProviders (que sobem entre este ponto e o onCreate). No release não faz nada.
+     */
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(base)
+        DebugStrictMode.install()
+    }
+
     override fun onCreate() {
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_onCreate")   // abertura a frio em etapas (EXTRAS abertura)
         super.onCreate()
@@ -95,7 +104,8 @@ class LauncherApp : Application() {
         br.paulo.tvlauncher.observer.ScreenTrail.instalar(this)   // as últimas telas vão junto no arquivo de cada queda
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) PackageMigration.retomarSeParou(this)
         // Atualização vigiada: anota a versão que abriu (versão nova = começa a vigiar) e liga o modo seguro, que não
-        // deixa abrir a tela que derrubou uma versão ruim. Logo depois do RegistroErros: uma queda já conta.
+        // deixa abrir a tela que derrubou uma versão ruim. Logo depois do RegistroErros: uma queda já conta (o aoIniciar
+        // grava em Fundo; o aoCair aplica as mesmas regras de abertura se ele ainda não gravou).
         VigiaAtualizacao.aoIniciar(this)
         VigiaAtualizacao.vigiarTelas(this)
         // Saídas anormais do ":player" que o Android guardou (queda nativa, lmkd, travada) vão para o registro de erros
@@ -109,6 +119,8 @@ class LauncherApp : Application() {
             override fun onActivityStarted(a: android.app.Activity) {
                 telasAbertas++   // onTrimMemory: os fundos só soltam sem tela nossa visível
                 Estilo.tirarCorDaJanelaSeCoberta(a)   // Estilo.kt
+                // A foto do fundo da próxima tela, lida no fundo (o Estilo.fundoTela dela não decodifica na thread da tela).
+                br.paulo.tvlauncher.home.GlassBackground.aquecer(a)
             }
             // Ideia 47 (TamanhoTexto.kt): o tamanho do texto escolhido, antes do onCreate de cada tela (Android 10+).
             override fun onActivityPreCreated(a: android.app.Activity, salvo: android.os.Bundle?) {

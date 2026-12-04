@@ -51,22 +51,48 @@ object FotosRede {
         if (o.conta.isEmpty() || o.tipo !in TIPOS_ACEITOS) null else o to j.optLong("ultima", 0L)
     }.getOrNull()
 
-    fun origem(ctx: Context): Origem? = deJson(runCatching { arquivoOrigem(ctx).readText() }.getOrNull())?.first
+    fun origem(ctx: Context): Origem? {
+        aCaminho.get()?.let { return it.origem }
+        return deJson(runCatching { arquivoOrigem(ctx).readText() }.getOrNull())?.first
+    }
 
     private fun ultima(ctx: Context): Long = deJson(runCatching { arquivoOrigem(ctx).readText() }.getOrNull())?.second ?: 0L
+
+    /** Uma escolha deste processo que ainda está indo para o disco (null = parar de usar). */
+    private class Escolha(val origem: Origem?)
+    private val aCaminho = java.util.concurrent.atomic.AtomicReference<Escolha?>(null)
+
+    /**
+     * Gravar a escolha tem fsync (caça 03/12/2026: travava a tela Na rede no OK). Sai da thread da tela por uma fila de
+     * uma thread só, que mantém a ordem: "usar" seguido de "parar" não pode chegar ao disco ao contrário. Até gravar,
+     * [origem] responde com [aCaminho], então a linha redesenhada logo depois já mostra a escolha nova.
+     */
+    private val fila by lazy {
+        java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "fotos-rede-origem").apply { isDaemon = true } }
+    }
 
     /** Escolhe a pasta (e copia as fotos na hora, fora da tela) ou, com null, para de usar e apaga as cópias. */
     fun escolher(ctx: Context, o: Origem?) {
         val app = ctx.applicationContext
-        if (o == null) {
-            arquivoOrigem(app).delete()
-            Fundo.rodar { synchronized(this) { listOf(pasta(app), interno(app)).forEach { d -> d.listFiles()?.forEach { it.delete() } } } }
-            return
+        val e = Escolha(o)
+        aCaminho.set(e)
+        fila.execute {
+            try {
+                if (o == null) {
+                    arquivoOrigem(app).delete()
+                    Fundo.rodar { synchronized(this) { listOf(pasta(app), interno(app)).forEach { d -> d.listFiles()?.forEach { it.delete() } } } }
+                } else {
+                    // Troca atômica (caça 02/12/2026): writeText direto deixava o arquivo vazio com o disco cheio ou o
+                    // processo morto no meio (a pasta escolhida sumia).
+                    br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arquivoOrigem(app), paraJson(o))
+                    Fundo.rodar { sincronizar(app) }
+                }
+            } catch (ex: Exception) {
+                Log.w(TAG, "escolher: ${ex.javaClass.simpleName}")
+            } finally {
+                aCaminho.compareAndSet(e, null)
+            }
         }
-        // Troca atômica (caça 02/12/2026): writeText direto deixava o arquivo vazio com o disco cheio ou o processo
-        // morto no meio (a pasta escolhida sumia) e, aqui na thread da tela, a IOException derrubava o :player.
-        br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arquivoOrigem(app), paraJson(o))
-        Fundo.rodar { sincronizar(app) }
     }
 
     /** O protetor abriu: se a cópia estiver velha, renova em segundo plano (as fotos novas entram no próximo protetor). */

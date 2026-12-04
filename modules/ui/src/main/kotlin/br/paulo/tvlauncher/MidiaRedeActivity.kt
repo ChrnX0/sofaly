@@ -170,10 +170,15 @@ class MidiaRedeActivity : Activity() {
         pilha += Nivel(getString(R.string.rede_titulo), null, emptyList())
         desenharRaiz()
         procurar()
+        // As contas vêm do disco cifrado (arquivo + Keystore): lidas na fila de leitura, a busca entra depois, na tela.
         intent.getStringExtra(EXTRA_BUSCA)?.trim()?.takeIf { it.length >= 2 }?.let { q ->
-            val c = runCatching { MidiaArmazem.contas(this) }.getOrDefault(emptyList()).firstOrNull { it.ehJellyOuEmby || it.tipo == ContaMidia.PLEX }
-            if (c != null) entrar(if (c.tipo == ContaMidia.PLEX) Origem.PlexO(c) else Origem.Jelly(c),
-                (if (c.tipo == ContaMidia.PLEX) Plex.BUSCA else Jellyfin.BUSCA) + q, "“$q”")
+            leituraContas.execute {
+                val c = runCatching { MidiaArmazem.contas(this) }.getOrDefault(emptyList()).firstOrNull { it.ehJellyOuEmby || it.tipo == ContaMidia.PLEX }
+                if (c != null) tela.post {
+                    if (!isDestroyed) entrar(if (c.tipo == ContaMidia.PLEX) Origem.PlexO(c) else Origem.Jelly(c),
+                        (if (c.tipo == ContaMidia.PLEX) Plex.BUSCA else Jellyfin.BUSCA) + q, "“$q”")
+                }
+            }
         }
     }
 
@@ -182,14 +187,39 @@ class MidiaRedeActivity : Activity() {
 
     override fun onDestroy() {
         cancelarPlex?.set(true)
-        tela.removeCallbacksAndMessages(null); rede.shutdownNow(); capas.shutdownNow(); super.onDestroy()
+        tela.removeCallbacksAndMessages(null); rede.shutdownNow(); capas.shutdownNow(); leituraContas.shutdownNow(); super.onDestroy()
     }
 
     // ---------------------------------------------------------------- raiz: contas + achados + adicionar
 
-    /** Refaz o 1º nível. Lê o disco (um arquivo pequeno). [texto] null = o resumo padrão; [focarConta] = id da conta a focar. */
+    /**
+     * Refaz o 1º nível. [texto] null = o resumo padrão; [focarConta] = id da conta a focar. Desenha na hora com as contas
+     * já lidas e relê o disco na [leituraContas] (03/12/2026: o midia.json cifrado era lido e decifrado pelo Keystore na
+     * thread da tela, ao abrir e depois de cada conta salva). Só a leitura mais nova redesenha, e só se as contas mudaram:
+     * a fila é uma thread só, então ela é também a que leu por último (depois de um salvar, já vê a conta nova).
+     */
     internal fun desenharRaiz(texto: String? = null, focarConta: String? = null) {
-        val contas = runCatching { MidiaArmazem.contas(this) }.getOrDefault(emptyList())
+        montarRaiz(contasLidas.orEmpty(), texto, focarConta)
+        val pedido = ++leiturasPedidas
+        try {
+            leituraContas.execute {
+                val lidas = runCatching { MidiaArmazem.contas(this) }.getOrDefault(emptyList())
+                tela.post {
+                    if (isDestroyed || pedido != leiturasPedidas || lidas == contasLidas) return@post
+                    contasLidas = lidas
+                    montarRaiz(lidas, texto, focarConta)
+                }
+            }
+        } catch (_: java.util.concurrent.RejectedExecutionException) { /* a tela já fechou */ }
+    }
+
+    /** As contas da última leitura do disco (null = ainda não lidas). Só lido/escrito na thread da tela. */
+    private var contasLidas: List<ContaMidia>? = null
+    private var leiturasPedidas = 0
+    /** Uma thread só: as leituras do midia.json terminam na ordem em que foram pedidas. */
+    private val leituraContas = Executors.newSingleThreadExecutor()
+
+    private fun montarRaiz(contas: List<ContaMidia>, texto: String?, focarConta: String?) {
         val itens = ArrayList<Any>()
         val volumes = volumesUsb()
         if (volumes.isNotEmpty()) {

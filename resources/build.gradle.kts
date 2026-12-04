@@ -89,17 +89,25 @@ abstract class GerarBuildConfig : DefaultTask() {
         f.writeText(texto.get())
     }
 }
-val gerarBuildConfig = tasks.register<GerarBuildConfig>("generateSofalyBuildConfig") {
-    texto.set(buildString {
-        append("// Gerado por resources/build.gradle.kts (não editar).\npackage br.paulo.tvlauncher;\n\n")
-        append("public final class BuildConfig {\n    private BuildConfig() {}\n")
-        for ((nome, tv) in campos) append("    public static final ${tv.first} $nome = ${tv.second};\n")
-        append("}\n")
-    })
-    saida.set(layout.buildDirectory.dir("generated/sofalyBuildConfig"))
+// DEBUG (03/12/2026): o único campo que muda com o tipo de build, então cada variante gera o seu arquivo (debug = true,
+// release = false). Liga o StrictMode só no APK de depuração (DebugStrictMode.kt); no release a constante é false, o
+// Kotlin a copia no código e o R8 corta o bloco inteiro (DebugStrictModeGateTest).
+fun textoBuildConfig(debug: Boolean) = buildString {
+    append("// Gerado por resources/build.gradle.kts (não editar).\npackage br.paulo.tvlauncher;\n\n")
+    append("public final class BuildConfig {\n    private BuildConfig() {}\n")
+    append("    public static final boolean DEBUG = $debug;\n")
+    for ((nome, tv) in campos) append("    public static final ${tv.first} $nome = ${tv.second};\n")
+    append("}\n")
 }
 androidComponents {
-    onVariants { v -> v.sources.java?.addGeneratedSourceDirectory(gerarBuildConfig, GerarBuildConfig::saida) }
+    onVariants { v ->
+        val debug = v.buildType == "debug"
+        val gerar = tasks.register<GerarBuildConfig>("generate${v.name.replaceFirstChar { it.uppercase() }}SofalyBuildConfig") {
+            texto.set(textoBuildConfig(debug))
+            saida.set(layout.buildDirectory.dir("generated/sofalyBuildConfig/${v.name}"))
+        }
+        v.sources.java?.addGeneratedSourceDirectory(gerar, GerarBuildConfig::saida)
+    }
 }
 
 android {

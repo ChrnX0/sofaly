@@ -631,7 +631,8 @@ class AlarmesActivity : Activity() {
 
         fun ouvir(som: Int) {
             pararPrevia()
-            previa = SomAlarme.criar(this@AlarmesActivity, som)?.also { it.start() }
+            // Preparado fora da thread da tela (caça 03/12/2026); toca se ainda for a prévia da vez quando ficar pronto.
+            previa = SomAlarme.criarSemEsperar(this@AlarmesActivity, som) { mp -> if (mp != null && mp === previa && !isDestroyed) mp.start() }
             // Um só "parar daqui a 4 s" por vez: o de uma prévia anterior cortaria a nova no meio.
             ui.postDelayed(fimPrevia, PREVIA_MS)
         }

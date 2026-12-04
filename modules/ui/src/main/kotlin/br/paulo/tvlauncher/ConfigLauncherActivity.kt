@@ -199,6 +199,11 @@ class ConfigLauncherActivity : Activity() {
     // Elevação 12.2: busca nos ajustes. [indexando] = a aba sendo montada só para o índice (-1 = montagem de verdade).
     internal var indexando = -1
     internal var indice: List<BuscaAjustes.Entrada>? = null
+    /**
+     * A linha que a busca pediu ([irPara]) e que ainda não estava na aba: as linhas da limpeza (aba Avançado) chegam do
+     * fundo depois da montagem, e quem chega procura o alvo aqui (revisão da caça 03/12/2026).
+     */
+    internal var alvoAdiado: String? = null
     internal var itemBusca: TextView? = null
     internal var campoBusca: android.widget.EditText? = null
     internal val prefsBusca by lazy { getSharedPreferences("config_busca", MODE_PRIVATE) }

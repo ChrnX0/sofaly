@@ -117,8 +117,16 @@ class AddonsActivity : Activity() {
     override fun onResume() {
         super.onResume()
         semSpoiler = Conforto.semSpoiler(this)
-        posicoes = PlayerArmazem.posicoes(this)
-        adaptador.notifyDataSetChanged()
+        recarregarPosicoes()
+    }
+
+    /** As posições (arquivo do perfil, cresce com o histórico) lidas fora da thread da tela (caça 03/12/2026). */
+    private fun recarregarPosicoes() {
+        val app = applicationContext
+        Fundo.rodar("addons-posicoes") {
+            val p = PlayerArmazem.posicoes(app)
+            tela.post { if (!isDestroyed) { posicoes = p; adaptador.notifyDataSetChanged() } }
+        }
     }
 
     override fun onStop() { super.onStop(); pararContagem() }
@@ -284,8 +292,7 @@ class AddonsActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != CODIGO_TOCAR) return
-        posicoes = PlayerArmazem.posicoes(this)
-        adaptador.notifyDataSetChanged()
+        recarregarPosicoes()
         val f = tocandoFicha; val v = tocandoVideo
         if (f == null || v == null) return
         val terminou = resultCode == RESULT_OK && data?.getBooleanExtra(VodActivity.RESULTADO_TERMINOU, false) == true

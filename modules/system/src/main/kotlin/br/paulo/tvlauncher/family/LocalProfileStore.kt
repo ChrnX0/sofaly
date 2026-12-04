@@ -44,8 +44,9 @@ object LocalProfileStore {
     /**
      * Cria um perfil local para [nome] e devolve o id (null = não cabe mais um, [LocalProfiles.canCreate], ou não achou
      * um id livre). O id evita a chave de toda conta Google da TV e dos locais que já existem; o nome vai para
-     * "perfil_nomes" como se viesse do painel (manual: o login Google nunca o troca). Grava com commit: quem chama
-     * (adb, painel rápido) lê a lista logo em seguida.
+     * "perfil_nomes" como se viesse do painel (manual: o login Google nunca o troca). Grava com apply: quem chama
+     * (adb, painel rápido) lê a lista logo em seguida, e a memória das preferências já muda na hora; o commit() fazia o
+     * fsync na thread da tela, no OK do diálogo (caça 03/12/2026).
      */
     @Synchronized
     fun add(ctx: Context, nome: String?, agora: Long = System.currentTimeMillis()): String? {
@@ -55,7 +56,7 @@ object LocalProfileStore {
         val ocupadas = google.map { PerfilDados.sanitizar(it) }.toSet() + atuais.map { it.id }
         val id = LocalProfiles.newId(nome, ocupadas) ?: return null
         val texto = LocalProfiles.encode(atuais + LocalProfiles.Entry(id, agora))
-        if (!prefs(ctx).edit().putString(CHAVE, texto).commit()) return null
+        prefs(ctx).edit().putString(CHAVE, texto).apply()
         textoLido = null   // a próxima leitura decodifica o texto novo
         Perfil.definirNome(ctx, id, nome, manual = true)
         Log.i(TAG, "perfil local criado")
@@ -64,7 +65,8 @@ object LocalProfileStore {
 
     /**
      * Tira [id] do registro (apagar pela TV, PR 6). Só a linha do registro: o resto (nome, favoritos, capas...) quem
-     * apaga é o plano [LocalProfiles.cleanupPlan]. Devolve true se o id estava lá. Commit: a HOME relê logo depois.
+     * apaga é o plano [LocalProfiles.cleanupPlan]. Devolve true se o id estava lá. A HOME relê logo depois: apply()
+     * já muda a memória (o commit() fazia o fsync na thread da tela, no OK do diálogo).
      */
     @Synchronized
     fun remove(ctx: Context, id: String): Boolean {
@@ -73,7 +75,7 @@ object LocalProfileStore {
         val texto = LocalProfiles.encode(atuais.filter { it.id != id })
         val p = prefs(ctx).edit()
         if (texto.isEmpty()) p.remove(CHAVE) else p.putString(CHAVE, texto)
-        if (!p.commit()) return false
+        p.apply()
         textoLido = null
         Log.i(TAG, "perfil local apagado")
         return true

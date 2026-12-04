@@ -81,9 +81,11 @@ object PackageMigration {
     private fun dpm(ctx: Context) = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
     private fun admin(pacote: String) = ComponentName(pacote, ADMIN_CLASS)
 
-    private fun mark(ctx: Context, step: Step, msg: String) {
+    /** [agora] false = apply() (grava em segundo plano): só para quem roda na thread principal e não vê o processo cair logo. */
+    private fun mark(ctx: Context, step: Step, msg: String, agora: Boolean = true) {
         Log.i(TAG, "$step: $msg")
-        prefs(ctx).edit().putString(STEP, step.name).putString(MESSAGE, msg).putLong(AT, System.currentTimeMillis()).commit()
+        val e = prefs(ctx).edit().putString(STEP, step.name).putString(MESSAGE, msg).putLong(AT, System.currentTimeMillis())
+        if (agora) e.commit() else e.apply()
     }
 
     /** Só o texto (a etapa fica): o resultado de um comando do adb, para o "migration" mostrar. */
@@ -317,9 +319,12 @@ object PackageMigration {
         Log.i(TAG, "device owner received from $de")
         val outro = otherPackage(app) ?: return
         swapAccessibility(app, de = outro)
+        // Thread principal (receiver do dono, ou o retomarSeParou): apply() em vez de commit() (03/12/2026). O recomeço do
+        // processo vem RESTART_AFTER_MS depois, tempo de sobra para a gravação; se a energia cair antes, a etapa fica em
+        // IMPORTED/TRANSFERRED e o retomarSeParou termina na próxima subida.
         when (role(app)) {
-            Role.TARGET -> mark(app, Step.DONE, "device owner received from $de; $outro hidden")
-            Role.SOURCE -> { prefs(app).edit().putBoolean(PAUSED, true).commit(); mark(app, Step.ROLLED_BACK, "device owner back from $de; $outro hidden") }
+            Role.TARGET -> mark(app, Step.DONE, "device owner received from $de; $outro hidden", agora = false)
+            Role.SOURCE -> { prefs(app).edit().putBoolean(PAUSED, true).apply(); mark(app, Step.ROLLED_BACK, "device owner back from $de; $outro hidden", agora = false) }
             Role.NONE -> {}
         }
         PrivilegioDO.aplicar(app)   // HOME persistente, permissões fixas, otimizações

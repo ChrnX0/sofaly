@@ -177,6 +177,9 @@ class DiagnosticoActivity : Activity() {
             val apps = Diagnostico.appsDaTv(this)
             val ocorr = Diagnostico.ocorrencias(this, apps.map { it.first })
             val podeLer = Diagnostico.podeLerCrashes(this)
+            // Os erros do próprio launcher (arquivos) também aqui, fora da thread da tela (caça 03/12/2026).
+            val vitais = VitaisTv.item(this)
+            val erros = RegistroErros.listar(this)
             ui.post {
                 if (isDestroyed || g != geracao) return@post
                 lista.removeView(carregando)
@@ -198,7 +201,7 @@ class DiagnosticoActivity : Activity() {
                 }
                 for ((pacote, nome) in apps) if (pacote !in ocorr)
                     adicionar(linha(nome, getString(R.string.diag_nada), 0) { mostrarDetalhe(nome, pacote, emptyList()) })
-                mostrarErrosDoLauncher()
+                mostrarErrosDoLauncher(vitais, erros)
             }
         }
     }
@@ -273,10 +276,9 @@ class DiagnosticoActivity : Activity() {
      * Seção do registro local de erros (RegistroErros.kt): os crashes do PRÓPRIO launcher, gravados por ele mesmo.
      * Fica por último, depois dos apps, porque a lista dos apps chega depois (lida numa thread).
      */
-    private fun mostrarErrosDoLauncher() {
+    private fun mostrarErrosDoLauncher(vitais: Diagnostico.Item, erros: List<RegistroErros.Entrada>) {
         secao(getString(R.string.diag_erros))
-        VitaisTv.item(this).let { adicionar(info(it.titulo, it.detalhe, it.nivel)) }   // degrau 2: quedas e travadas dos últimos 7 dias (VitaisLocais.kt)
-        val erros = RegistroErros.listar(this)
+        vitais.let { adicionar(info(it.titulo, it.detalhe, it.nivel)) }   // degrau 2: quedas e travadas dos últimos 7 dias (VitaisLocais.kt)
         if (erros.isEmpty()) { adicionar(info(getString(R.string.diag_sem_erros), getString(R.string.diag_sem_erros_det, RegistroErros.MAXIMO), 0)); return }
         for (e in erros) {
             val quando = DateUtils.getRelativeTimeSpanString(e.quando, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
@@ -285,8 +287,8 @@ class DiagnosticoActivity : Activity() {
             adicionar(linha(e.resumo.substringBefore(':').trim().ifEmpty { e.resumo }, quando.toString(), 2) { mostrarTexto(getString(R.string.diag_erro), e.arquivo.name, e.texto) })
         }
         adicionar(linha(getString(R.string.diag_apagar), getString(R.string.diag_apagar_det), -1) {
-            RegistroErros.apagarTodos(this)
-            verificar()
+            val app = applicationContext
+            trabalho.execute { RegistroErros.apagarTodos(app); ui.post { if (!isDestroyed) verificar() } }
         })
     }
 

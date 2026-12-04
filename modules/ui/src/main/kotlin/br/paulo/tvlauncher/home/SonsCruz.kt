@@ -48,7 +48,9 @@ object SonsCruz {
         val app = ctx.applicationContext
         val am = app.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         if (am?.isMusicActive == true) return
-        val p = pool ?: preparar(app) ?: return
+        // Sem o SoundPool ainda: prepara no fundo (escreve os WAV no cache e carrega; caça 03/12/2026) e este toque
+        // não sai. Antes também não saía: o load do SoundPool é assíncrono e o som só toca depois de pronto.
+        val p = pool ?: run { prepararNoFundo(app); return }
         val id = ids[som] ?: return
         val v = volume(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY))
         if (id in prontos) p.play(id, v, v, 1, 0, tom(som, categoria))
@@ -73,18 +75,43 @@ object SonsCruz {
 
     /** Fora da HOME (ou sons desligados): solta o SoundPool. */
     fun soltar() {
+        rodada++
         pool?.release(); pool = null; ids.clear(); prontos.clear()
     }
 
-    private fun preparar(app: Context): SoundPool? {
+    private val principal by lazy { android.os.Handler(android.os.Looper.getMainLooper()) }   // lazy: o teste puro (SonsCruzTest) não tem Looper
+    /** Muda a cada [soltar]: um preparo que volta depois disso é jogado fora. */
+    private var rodada = 0
+    private var preparando = false
+
+    /** Cria o SoundPool fora da thread da tela; ele entra em [pool] na thread da tela, se ninguém soltou nesse meio-tempo. */
+    private fun prepararNoFundo(app: Context) {
+        if (preparando) return
+        preparando = true
+        val minha = rodada
+        br.paulo.tvlauncher.Fundo.rodar("sons-cruz") {
+            val novo = preparar(app)
+            principal.post {
+                preparando = false
+                if (novo == null) return@post
+                if (minha != rodada || pool != null || !ligado(app)) { novo.first.release(); return@post }
+                pool = novo.first; ids.putAll(novo.second)
+            }
+        }
+    }
+
+    /** O SoundPool e o id de cada som; não mexe no estado ([pool], [ids]): quem instala é o [prepararNoFundo]. */
+    private fun preparar(app: Context): Pair<SoundPool, Map<Som, Int>>? {
         var criado: SoundPool? = null
+        val ids = HashMap<Som, Int>()
         return runCatching {
         val p = SoundPool.Builder().setMaxStreams(3).setAudioAttributes(
             AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
         ).build()
         criado = p
-        p.setOnLoadCompleteListener { _, id, status -> if (status == 0) prontos += id }
+        // Sem Looper nesta linha, o SoundPool avisa na thread da tela: [prontos] só é mexido lá.
+        p.setOnLoadCompleteListener { _, id, status -> if (status == 0) principal.post { prontos += id } }
         val pasta = File(app.cacheDir, "sons-cruz").apply { mkdirs() }
         for (s in Som.entries) {
             val f = File(pasta, "${s.name.lowercase()}-v1.wav")
@@ -97,11 +124,10 @@ object SonsCruz {
             }
             ids[s] = p.load(f.path, 1)
         }
-        pool = p
-        p
+        Pair(p, ids)
     }.onFailure {
         // sem isto, cada tecla da cruz criava outro SoundPool (pool seguia null) e o velho só saía no finalizador
-        criado?.release(); ids.clear(); prontos.clear()
+        criado?.release()
     }.getOrNull()
     }
 

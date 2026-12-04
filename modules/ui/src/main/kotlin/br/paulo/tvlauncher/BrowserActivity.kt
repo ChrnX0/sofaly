@@ -125,8 +125,12 @@ class BrowserActivity : Activity() {
         }
 
         uaPadrao = web.settings.userAgentString
-        infantil = PlayerArmazem.parental(this).infantil
-        sitesLiberados = PlayerArmazem.kidsSites(this)
+        // Uma leitura aqui, antes da primeira página (ela não pode abrir sem saber do modo infantil); depois, a cópia
+        // [infantilDisco]/[sitesDisco] é mantida fora da thread da tela (vigia da pasta, onResume, cada navegação).
+        lerModoInfantilDoDisco()
+        infantil = infantilDisco
+        sitesLiberados = sitesDisco
+        lerChaveDados()
         // Tela recriada (o Android matou o :browser com o vídeo no player, ou mudou a tela): volta às abas e ao histórico
         // guardados em onSaveInstanceState (achado F4); senão abre o endereço pedido.
         val salvas = savedInstanceState?.let { BrowserTabs.fromJson(it.getString(ESTADO_ABAS)) }
@@ -250,7 +254,7 @@ class BrowserActivity : Activity() {
         if (!::web.isInitialized || isDestroyed) return false
         val antes = infantil
         infantil = infantilNoArquivo()
-        sitesLiberados = PlayerArmazem.kidsSites(this)
+        sitesLiberados = sitesDisco
         val mudou = BrowserKids.change(antes, infantil)
         if (mudou == BrowserKids.Change.OFF) return false
         val atual = web.url.orEmpty()
@@ -271,8 +275,29 @@ class BrowserActivity : Activity() {
         return false
     }
 
-    /** O modo infantil como está no arquivo agora (lido do disco a cada vez: o processo principal é quem grava). */
-    private fun infantilNoArquivo(): Boolean = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(infantil)
+    /**
+     * O modo infantil e a lista de sites como estão no arquivo (o processo principal é quem grava). Era lido do disco a cada
+     * navegação, na thread da tela (caça 03/12/2026); agora uma cópia, relida fora dela: pelo vigia da pasta (que já roda
+     * numa linha própria), no onResume e a cada navegação ([ligouSemATelaVer]).
+     */
+    @Volatile private var infantilDisco = false
+    @Volatile private var sitesDisco: Set<String> = emptySet()
+
+    /** Lê o arquivo (disco): fora da thread da tela, salvo a leitura do onCreate. */
+    private fun lerModoInfantilDoDisco() {
+        infantilDisco = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(infantilDisco)
+        sitesDisco = runCatching { PlayerArmazem.kidsSites(this) }.getOrDefault(sitesDisco)
+    }
+
+    /** Relê no fundo e aplica na tela ([atualizarModoInfantil]) quando volta. */
+    private fun releModoInfantil(destino: String? = null) {
+        Fundo.rodar("navegador-infantil") {
+            lerModoInfantilDoDisco()
+            runOnUiThread { atualizarModoInfantil(destino) }
+        }
+    }
+
+    private fun infantilNoArquivo(): Boolean = infantilDisco
 
     /**
      * Nos retornos de navegação do WebView (revisão 02/12/2026, achado F1): o modo infantil ligou e a tela ainda não viu?
@@ -280,7 +305,16 @@ class BrowserActivity : Activity() {
      * cancela esta navegação.
      */
     private fun ligouSemATelaVer(destino: String): Boolean {
-        if (infantil || !infantilNoArquivo()) return false
+        if (infantil) return false
+        if (!infantilNoArquivo()) {
+            // A cópia diz desligado: confere o disco no fundo. Ligou e o vigia não avisou? A página que passou é parada já
+            // (atualizarModoInfantil troca o WebView e só abre o destino se estiver liberado).
+            Fundo.rodar("navegador-infantil") {
+                lerModoInfantilDoDisco()
+                if (infantilDisco) runOnUiThread { if (!infantil) atualizarModoInfantil(destino) }
+            }
+            return false
+        }
         raiz.post { atualizarModoInfantil(destino) }
         return true
     }
@@ -299,6 +333,7 @@ class BrowserActivity : Activity() {
         vigiaParental = object : android.os.FileObserver(pasta, mascara) {
             override fun onEvent(event: Int, path: String?) {
                 if (!BrowserKids.isRulesFile(path)) return
+                lerModoInfantilDoDisco()   // já numa linha própria do vigia, fora da tela
                 runOnUiThread { atualizarModoInfantil() }
             }
         }.also { runCatching { it.startWatching() } }
@@ -313,6 +348,7 @@ class BrowserActivity : Activity() {
                     // Parte do disco, não da cópia desta tela: um site tirado nas Configurações não volta junto.
                     sitesLiberados = BrowserKids.add(PlayerArmazem.kidsSites(this), url)
                     PlayerArmazem.setKidsSites(this, sitesLiberados)
+                    sitesDisco = sitesLiberados
                     irPara(url)
                 }
             }
@@ -331,15 +367,33 @@ class BrowserActivity : Activity() {
     /** Relatório para o adb (`browser_estado`): cada evento da página entra aqui e a linha vai para o cacheDir. */
     private val relatorio = br.paulo.tvlauncher.web.BrowserReport()
     private var avisouMemoria = false
+    /** Uma medida por vez: os eventos que chegam enquanto ela roda saem juntos na linha dela (escrita com o estado de então). */
+    private val relatorioPendente = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val filaRelatorio = Fundo.Fila("navegador-relatorio")
+
+    /**
+     * A memória (Debug.getMemoryInfo percorre o smaps do processo do WebView: dezenas de ms) e a escrita no cacheDir vão
+     * para o fundo (caça 03/12/2026: eram feitas a cada começo e fim de página, na thread da tela). O relatório em si é da
+     * thread da tela: a linha é montada nela quando a medida volta, e as escritas saem em fila, na ordem.
+     */
     private fun gravarRelatorio() {
-        val pss = runCatching { android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }.totalPss.toLong() }.getOrDefault(-1L)
         relatorio.tabs(abas.tabs.size)
-        // Lição da Sofy (#993): só a aba ativa vive; o processo passando do teto é aba morta segurando memória.
-        if (!avisouMemoria && pss > br.paulo.tvlauncher.observer.SofyLessons.BROWSER_PSS_MB * 1024L) {
-            avisouMemoria = true
-            br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_memory_high", ok = false)
+        if (!relatorioPendente.compareAndSet(false, true)) return
+        val cache = cacheDir
+        Fundo.rodar("navegador-memoria") {
+            val pss = runCatching { android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }.totalPss.toLong() }.getOrDefault(-1L)
+            runOnUiThread {
+                relatorioPendente.set(false)
+                relatorio.tabs(abas.tabs.size)
+                // Lição da Sofy (#993): só a aba ativa vive; o processo passando do teto é aba morta segurando memória.
+                if (!avisouMemoria && pss > br.paulo.tvlauncher.observer.SofyLessons.BROWSER_PSS_MB * 1024L) {
+                    avisouMemoria = true
+                    br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_memory_high", ok = false)
+                }
+                val linha = relatorio.line(System.currentTimeMillis(), pss)
+                filaRelatorio.rodar { runCatching { java.io.File(cache, br.paulo.tvlauncher.web.BrowserReport.ARQUIVO).writeText(linha) } }
+            }
         }
-        runCatching { java.io.File(cacheDir, br.paulo.tvlauncher.web.BrowserReport.ARQUIVO).writeText(relatorio.line(System.currentTimeMillis(), pss)) }
     }
 
     private fun clienteDaPagina() = object : WebViewClient() {
@@ -565,7 +619,7 @@ class BrowserActivity : Activity() {
 
     // De cada perfil (mesma chave dos favoritos); um valor por site (BrowserZoom).
     private fun prefsZoom() = getSharedPreferences("browser_zoom", MODE_PRIVATE)
-    private fun chaveZoom() = "zoom:" + Perfil.chaveDados(this)
+    private fun chaveZoom() = "zoom:" + chaveDados()
     private fun zoomSalvo(): Map<String, Int> = BrowserZoom.parse(prefsZoom().getString(chaveZoom(), ""))
     private fun zoomDe(url: String): Int = BrowserZoom.para(zoomSalvo(), url)
 
@@ -593,13 +647,21 @@ class BrowserActivity : Activity() {
 
     // De cada perfil (Perfil.chaveDados: "" = compartilhado), como os favoritos de TV e filmes.
     private fun prefsFav() = getSharedPreferences("browser_favs", MODE_PRIVATE)
-    private fun chaveFav() = "favs:" + Perfil.chaveDados(this)
+    private fun chaveFav() = "favs:" + chaveDados()
     private fun favoritos(): List<BrowserFavorites.Fav> = BrowserFavorites.parse(prefsFav().getString(chaveFav(), ""))
     private fun guardarFavoritos(l: List<BrowserFavorites.Fav>) { prefsFav().edit().putString(chaveFav(), BrowserFavorites.toJson(l)).apply() }
 
     // Histórico do perfil (BrowserHistory): mesma chave de perfil dos favoritos, outro arquivo de preferências.
     private fun prefsHist() = getSharedPreferences("browser_hist", MODE_PRIVATE)
-    private fun chaveHist() = "hist:" + Perfil.chaveDados(this)
+    private fun chaveHist() = "hist:" + chaveDados()
+
+    /**
+     * A chave do perfil ativo (Perfil.chaveDados lê um arquivo): lida no fundo ao abrir e a cada volta à tela, em vez de a
+     * cada página que termina (caça 03/12/2026). Antes de a primeira leitura voltar, lê na hora (uma vez).
+     */
+    @Volatile private var chaveDadosLida: String? = null
+    private fun chaveDados(): String = chaveDadosLida ?: Perfil.chaveDados(this).also { chaveDadosLida = it }
+    private fun lerChaveDados() { Fundo.rodar("navegador-perfil") { chaveDadosLida = Perfil.chaveDados(this) } }
     private fun historico(): List<BrowserHistory.Item> = BrowserHistory.parse(prefsHist().getString(chaveHist(), ""))
     private fun guardarNoHistorico(url: String, titulo: String) {
         if (url == "about:blank") return
@@ -982,6 +1044,8 @@ class BrowserActivity : Activity() {
         if (!::web.isInitialized) return
         web.onResume()
         atualizarModoInfantil()   // achado F1: os pais podem ter ligado o modo infantil com a tela atrás da HOME ou do player
+        releModoInfantil()   // e confere o disco no fundo (a cópia vem do vigia da pasta); o perfil também pode ter mudado
+        lerChaveDados()
     }
 
     /**

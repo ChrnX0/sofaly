@@ -71,9 +71,12 @@ object FamiliaConectada {
     fun token(ctx: Context): String? = prefs(ctx).getString("token", null)?.takeIf { Regras.tokenValido(it) }
     fun ligado(ctx: Context) = token(ctx) != null
 
-    /** Liga (ou troca) o link: um token novo; o antigo deixa de valer na hora. */
-    fun novoLink(ctx: Context): String = Cenas.gerarToken().also { prefs(ctx).edit().putString("token", it).commit(); ajustarServidor(ctx) }
-    fun desligar(ctx: Context) { prefs(ctx).edit().remove("token").commit(); ajustarServidor(ctx) }
+    /**
+     * Liga (ou troca) o link: um token novo; o antigo deixa de valer na hora (o apply muda a memória já, e é dela que o
+     * servidor lê; o disco vem logo depois, fora da thread da tela: caça 03/12/2026).
+     */
+    fun novoLink(ctx: Context): String = Cenas.gerarToken().also { prefs(ctx).edit().putString("token", it).apply(); ajustarServidor(ctx) }
+    fun desligar(ctx: Context) { prefs(ctx).edit().remove("token").apply(); ajustarServidor(ctx) }
 
     /** O servidor e o túnel sobem também só pelo link (McpServidor.precisaServidor), sem ligar o acesso do Claude. */
     private fun ajustarServidor(ctx: Context) = Fundo.rodar("familia-tunel") { McpServidor.ajustar(ctx); TunelTailscale.ajustar(ctx) }
