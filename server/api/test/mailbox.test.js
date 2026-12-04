@@ -166,3 +166,24 @@ test('1B: alarme não apaga caixa com dono, mesmo vazia', async () => {
   assert.ok(new Mailbox(s.ctx, {}).isOwned());
   assert.ok((await new Mailbox(s.ctx, {}).deliver(B, ENV())).id);
 });
+
+test('page(limit): devolve os mais antigos, more avisa que sobrou, ack libera a próxima página', async () => {
+  const s = storage();
+  const box = new Mailbox(s.ctx, {});
+  box.claim();
+  const ids = [];
+  for (let i = 0; i < 5; i++) ids.push((await box.deliver('b'.repeat(20), new Uint8Array([i]).buffer)).id);
+  const p1 = box.page(2);
+  assert.equal(p1.envelopes.length, 2);
+  assert.equal(p1.more, true);
+  box.ack(p1.envelopes.map((e) => e.id));
+  const p2 = box.page(2);
+  assert.equal(p2.envelopes.length, 2);
+  assert.equal(p2.more, true);
+  box.ack(p2.envelopes.map((e) => e.id));
+  const p3 = box.page(2);
+  assert.equal(p3.envelopes.length, 1);
+  assert.equal(p3.more, false);
+  assert.equal(box.page(0).envelopes.length, 1);   // sem limite = tudo (cliente antigo)
+  assert.equal(box.pending().length, 1);
+});
