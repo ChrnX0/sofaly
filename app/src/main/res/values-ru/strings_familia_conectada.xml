@@ -11,4 +11,10 @@
     <string name="famc_desligar">Выключить</string>
     <string name="famc_alguem">Семья</string>
     <string name="famc_de">От: %1$s</string>
+    <string name="famc_validade">Срок действия ссылки</string>
+    <string name="famc_validade_det">После этого срока ссылка перестанет работать, и будет создана новая</string>
+    <string name="famc_validade_sempre">Без ограничения</string>
+    <string name="famc_validade_7">7 дней</string>
+    <string name="famc_validade_30">30 дней</string>
+    <string name="famc_silencio">С 23:00 до 7:00 сообщения приходят без звука и не включают экран.</string>
 </resources>

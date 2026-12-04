@@ -41,6 +41,22 @@ object FamiliaConectada {
 
         fun tokenValido(t: String?) = t != null && TOKEN.matches(t)
 
+        /**
+         * Horário de silêncio (revisão de segurança 04/12/2026): de 23h às 7h o recado chega SEM som e SEM acender a tela
+         * (quem tiver o link, ou o link vazado, não acorda a casa de madrugada). O texto continua no mural do painel
+         * rápido e a foto entra nas do protetor; só o aviso de tela cheia fica de fora.
+         */
+        const val SILENCIO_DE = 23
+        const val SILENCIO_ATE = 7
+        fun silencioso(hora: Int) = hora >= SILENCIO_DE || hora < SILENCIO_ATE
+
+        /** Validades que o dono escolhe, em dias (0 = sem limite, o padrão de sempre). */
+        val VALIDADES = listOf(0, 7, 30)
+        fun proximaValidade(dias: Int): Int = VALIDADES[(VALIDADES.indexOf(dias).coerceAtLeast(0) + 1) % VALIDADES.size]
+
+        /** O link criado em [criadoMs] já passou da validade? Sem validade ou sem data de criação (link antigo), nunca. */
+        fun venceu(criadoMs: Long, dias: Int, agora: Long) = dias > 0 && criadoMs > 0 && agora - criadoMs >= dias * 86_400_000L
+
         /** O token pedido bate com o guardado? Tempo constante; sem link ligado, nunca. */
         fun confere(pedido: String?, guardado: String?): Boolean =
             tokenValido(pedido) && tokenValido(guardado) && MessageDigest.isEqual(pedido!!.toByteArray(), guardado!!.toByteArray())
@@ -68,14 +84,28 @@ object FamiliaConectada {
     }
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-    fun token(ctx: Context): String? = prefs(ctx).getString("token", null)?.takeIf { Regras.tokenValido(it) }
+    /** O token do link, ou null se não há link ou ele passou da validade que o dono escolheu (aí vale como desligado). */
+    fun token(ctx: Context): String? {
+        val p = prefs(ctx)
+        val t = p.getString("token", null)?.takeIf { Regras.tokenValido(it) } ?: return null
+        return t.takeUnless { Regras.venceu(p.getLong("criado", 0L), p.getInt("validade_dias", 0), System.currentTimeMillis()) }
+    }
+    fun validadeDias(ctx: Context): Int = prefs(ctx).getInt("validade_dias", 0)
+    /** Escolhe a validade. Link antigo, feito antes desta opção, começa a contar a partir de agora. */
+    fun definirValidade(ctx: Context, dias: Int) {
+        val e = prefs(ctx).edit().putInt("validade_dias", dias)
+        if (dias > 0 && prefs(ctx).getLong("criado", 0L) == 0L) e.putLong("criado", System.currentTimeMillis())
+        e.apply()
+    }
     fun ligado(ctx: Context) = token(ctx) != null
 
     /**
      * Liga (ou troca) o link: um token novo; o antigo deixa de valer na hora (o apply muda a memória já, e é dela que o
      * servidor lê; o disco vem logo depois, fora da thread da tela: caça 03/12/2026).
      */
-    fun novoLink(ctx: Context): String = Cenas.gerarToken().also { prefs(ctx).edit().putString("token", it).apply(); ajustarServidor(ctx) }
+    fun novoLink(ctx: Context): String = Cenas.gerarToken().also {
+        prefs(ctx).edit().putString("token", it).putLong("criado", System.currentTimeMillis()).apply(); ajustarServidor(ctx)
+    }
     fun desligar(ctx: Context) { prefs(ctx).edit().remove("token").apply(); ajustarServidor(ctx) }
 
     /** O servidor e o túnel sobem também só pelo link (McpServidor.precisaServidor), sem ligar o acesso do Claude. */
@@ -106,6 +136,7 @@ object FamiliaConectada {
         if (foto != null && (foto.size > MAX_FOTO || RecadoImagem.tipo(foto) == null)) return "foto"
         if (!podeMandar(app)) return "limite"
         val titulo = app.getString(R.string.famc_de, quem)
+        val calado = Regras.silencioso(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY))
         val vistoId = FamiliaVistos.registrar(app, rid, quem, t, foto != null)   // "❤ Vi": OK no aviso avisa quem mandou
         if (foto != null) {
             val bmp = RecadoImagem.decodificar(foto) ?: return "foto"
@@ -113,9 +144,9 @@ object FamiliaConectada {
             val nome = "familia-" + java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date()) +
                 when (RecadoImagem.tipo(foto)) { RecadoImagem.Tipo.PNG -> ".png"; RecadoImagem.Tipo.WEBP -> ".webp"; else -> ".jpg" }
             FotosProtetor.receber(app, nome, foto.size.toLong(), foto.inputStream())
-            TvNotice.show(app, titulo, t ?: "📷", 60, sound = true, keepIfScreenOff = true, image = bmp, seenId = vistoId)
+            TvNotice.show(app, titulo, t ?: "📷", 60, sound = !calado, keepIfScreenOff = !calado, image = bmp, seenId = vistoId)
         } else {
-            TvNotice.show(app, titulo, t!!, 60, sound = true, keepIfScreenOff = true, seenId = vistoId)
+            TvNotice.show(app, titulo, t!!, 60, sound = !calado, keepIfScreenOff = !calado, seenId = vistoId)
         }
         Gatilhos.disparar(app, Gatilhos.Evento.RECADO_CHEGOU)   // elevação 10.6
         if (t != null) Mural.editar(app) { Mural.adicionar(it, Mural.Lista.RECADOS, "$quem: $t") }

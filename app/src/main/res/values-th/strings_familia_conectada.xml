@@ -11,4 +11,10 @@
     <string name="famc_desligar">ปิด</string>
     <string name="famc_alguem">ครอบครัว</string>
     <string name="famc_de">จาก %1$s</string>
+    <string name="famc_validade">อายุของลิงก์</string>
+    <string name="famc_validade_det">เมื่อพ้นเวลานี้ ลิงก์จะใช้ไม่ได้และระบบจะสร้างลิงก์ใหม่</string>
+    <string name="famc_validade_sempre">ไม่จำกัด</string>
+    <string name="famc_validade_7">7 วัน</string>
+    <string name="famc_validade_30">30 วัน</string>
+    <string name="famc_silencio">ตั้งแต่ 23:00 ถึง 07:00 ข้อความจะมาแบบไม่มีเสียงและไม่เปิดหน้าจอ</string>
 </resources>

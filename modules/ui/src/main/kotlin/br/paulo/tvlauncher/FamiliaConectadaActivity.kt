@@ -33,6 +33,9 @@ class FamiliaConectadaActivity : Activity() {
         col.addView(Estilo.tituloTela(this, getString(R.string.famc_titulo)))
         col.addView(Estilo.texto(this, Estilo.Papel.CORPO, getString(if (link != null) R.string.famc_texto else R.string.famc_sem_tunel)).apply { textSize = 20f },
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+        // Horário de silêncio (FamiliaConectada.Regras.silencioso): dito na tela para quem manda o link saber o que esperar.
+        col.addView(Estilo.texto(this, Estilo.Papel.CORPO, getString(R.string.famc_silencio)),
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         val pronto = Estilo.linhaOpcao(this, getString(R.string.fp_fechar)).apply { setOnClickListener { finish() } }   // era "Começar"
         col.addView(pronto, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
         // Degrau 4: recado em vídeo. Opt-in de quem mora aqui (desligado de fábrica) e a lista dos que chegaram.
@@ -56,6 +59,14 @@ class FamiliaConectadaActivity : Activity() {
                 // Ligar as TVs da família pede ao menos o Pro (Continuar em outra TV); o convite da sessão junto pede o Ultra.
                 if (!EntreTvs.ligado(a) && !PlanosTv.pedir(a, Planos.Recurso.CONTINUAR_OUTRA_TV)) return@setOnClickListener
                 EntreTvs.definir(a, !EntreTvs.ligado(a)); recreateOnce()
+            }
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Validade do link: sem limite (padrão), 7 ou 30 dias. Vencido, o link vale como desligado e a tela faz outro.
+        val dias = FamiliaConectada.validadeDias(this)
+        col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_validade), getString(R.string.famc_validade_det),
+            Estilo.valor(this, getString(when (dias) { 7 -> R.string.famc_validade_7; 30 -> R.string.famc_validade_30; else -> R.string.famc_validade_sempre }), seta = false)).apply {
+            setOnClickListener {
+                FamiliaConectada.definirValidade(this@FamiliaConectadaActivity, FamiliaConectada.Regras.proximaValidade(dias)); recreateOnce()
             }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_trocar), getString(R.string.famc_trocar_det)).apply {

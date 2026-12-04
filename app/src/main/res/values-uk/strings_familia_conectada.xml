@@ -11,4 +11,10 @@
     <string name="famc_desligar">Вимкнути</string>
     <string name="famc_alguem">Сім\'я</string>
     <string name="famc_de">Від %1$s</string>
+    <string name="famc_validade">Строк дії посилання</string>
+    <string name="famc_validade_det">Після цього строку посилання перестане працювати, і буде створено нове</string>
+    <string name="famc_validade_sempre">Без обмеження</string>
+    <string name="famc_validade_7">7 днів</string>
+    <string name="famc_validade_30">30 днів</string>
+    <string name="famc_silencio">З 23:00 до 7:00 повідомлення надходять без звуку й не вмикають екран.</string>
 </resources>
