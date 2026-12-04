@@ -100,4 +100,16 @@ class PresencaFluxoTest {
         // UniFi caiu (null) e a rede diz ninguém (false): vale o que respondeu.
         assertTrue(Presenca.decidirJunto(Presenca.juntar(listOf(null, null, false)), 0L, 15 * min, 99, true).desligar)
     }
+
+    @Test fun comSomTocandoNaoApagaAteOTetoDaMidia() {
+        // Ninguém em casa há 1 h, 60 min sem tecla, filme rodando: não apaga.
+        assertFalse(Presenca.decidirJunto(false, 0L, 60 * min, 60, true, midiaTocando = true).desligar)
+        assertFalse(Presenca.decidir(emptySet(), setOf(celularA), 0L, 60 * min, 179, true, midiaTocando = true).desligar)
+        // Passou do teto (180 min sem tecla): apaga, como a rotina "desligar".
+        assertTrue(Presenca.decidirJunto(false, 0L, 60 * min, 180, true, midiaTocando = true).desligar)
+        // Sem som, continua valendo 15 min.
+        assertTrue(Presenca.decidirJunto(false, 0L, 60 * min, 15, true, midiaTocando = false).desligar)
+        assertEquals(15L, Presenca.semTeclaExigido(false))
+        assertEquals(180L, Presenca.semTeclaExigido(true))
+    }
 }

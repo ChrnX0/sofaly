@@ -13,6 +13,7 @@ import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONArray
 import org.json.JSONObject
 import br.paulo.tvlauncher.Avisos
+import br.paulo.tvlauncher.alarm.AutoDesligarRegra
 import br.paulo.tvlauncher.alarm.Desligamento
 import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.Prefs
@@ -57,13 +58,21 @@ object Presenca {
      * Sem escolhidos, ou roteador sem resposta ([presentes] = null), nunca desliga e zera a contagem.
      */
     fun decidir(presentes: Set<String>?, escolhidos: Set<String>, ausenteDesde: Long?, agora: Long,
-                minutosSemTecla: Long, telaAcesa: Boolean): Decisao {
+                minutosSemTecla: Long, telaAcesa: Boolean, midiaTocando: Boolean = false): Decisao {
         if (escolhidos.isEmpty() || presentes == null) return Decisao(null, false)
         if (escolhidos.any { it in presentes }) return Decisao(null, false)
         val desde = ausenteDesde ?: agora
         val minutosFora = (agora - desde) / 60_000
-        return Decisao(desde, telaAcesa && minutosFora >= AUSENCIA_MIN && minutosSemTecla >= AUSENCIA_MIN)
+        return Decisao(desde, telaAcesa && minutosFora >= AUSENCIA_MIN && minutosSemTecla >= semTeclaExigido(midiaTocando))
     }
+
+    /**
+     * Mesma guarda da rotina "desligar" (Rotinas.podeDesligar, caça 03/12/2026): com som tocando (filme, música, Cast) a TV
+     * só apaga depois do teto do "Desligar sem uso" ([AutoDesligarRegra.TETO_MIDIA_MIN]) sem nenhuma tecla; sem som, 15 min.
+     * Antes a presença apagava a tela no meio do filme quando os celulares saíam da rede.
+     */
+    fun semTeclaExigido(midiaTocando: Boolean): Long =
+        if (midiaTocando) maxOf(AUSENCIA_MIN, AutoDesligarRegra.TETO_MIDIA_MIN.toLong()) else AUSENCIA_MIN
 
     /**
      * Junta as fontes (ideia 40). Cada uma: true = alguém em casa, false = ninguém, null = não respondeu / não usada.
@@ -76,10 +85,11 @@ object Presenca {
     }
 
     /** Mesma regra do [decidir], já com as fontes juntas. [alguem] null = não sei: zera e nunca desliga. */
-    fun decidirJunto(alguem: Boolean?, ausenteDesde: Long?, agora: Long, minutosSemTecla: Long, telaAcesa: Boolean): Decisao {
+    fun decidirJunto(alguem: Boolean?, ausenteDesde: Long?, agora: Long, minutosSemTecla: Long, telaAcesa: Boolean,
+                     midiaTocando: Boolean = false): Decisao {
         if (alguem != false) return Decisao(null, false)
         val desde = ausenteDesde ?: agora
-        return Decisao(desde, telaAcesa && (agora - desde) / 60_000 >= AUSENCIA_MIN && minutosSemTecla >= AUSENCIA_MIN)
+        return Decisao(desde, telaAcesa && (agora - desde) / 60_000 >= AUSENCIA_MIN && minutosSemTecla >= semTeclaExigido(midiaTocando))
     }
 
     /** Entidades do HA que contam: só `person.` e `device_tracker.`, ids válidos, até [MAX_FONTE]. */
@@ -158,7 +168,8 @@ object Presenca {
                 runCatching { br.paulo.tvlauncher.observer.SofyHouseTv.arrived(app) }   // Sofy, ideia 33: deixa o de costume pronto
             }
         }
-        val d = decidirJunto(junto, antes, System.currentTimeMillis(), Rotinas.minutosSemTecla(), acesa)
+        val midia = runCatching { app.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true }.getOrDefault(false)
+        val d = decidirJunto(junto, antes, System.currentTimeMillis(), Rotinas.minutosSemTecla(), acesa, midia)
         p.edit().putLong("ausente_desde", d.ausenteDesde ?: 0L).apply()
         if (d.desligar) {
             Gatilhos.disparar(ctx, Gatilhos.Evento.TODOS_SAIRAM)   // ideia 7: ex.: apagar as luzes junto
