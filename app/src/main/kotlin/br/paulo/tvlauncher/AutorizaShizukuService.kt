@@ -44,6 +44,7 @@ class AutorizaShizukuService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected(); instancia = this
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("a11y_inicio")   // abertura a frio: o serviço religa no mesmo fio da HOME
         // O sistema religa este serviço sempre que o processo do launcher sobe de novo (reinício, restauração de
         // backup, falta de memória), mesmo sem a HOME na frente. Então é daqui que o painel no navegador volta.
         PainelWeb.ajustar(this)
@@ -53,7 +54,7 @@ class AutorizaShizukuService : AccessibilityService() {
         AutoDesligar.iniciar(this)
         AcordarComLg.iniciar(this)   // LG ligada pelo controle dela acorda o Chromecast: volta também quando o processo renasce com a tela apagada
         UnifiCliente.vigiar(this) // aparelho novo no roteador UniFi (a cada 5 min, só com o aviso ligado no painel)
-        FiltroNoturno.iniciar(this)
+        FiltroNoturno.iniciar(this)   // película âmbar à noite (só com a chave ligada em Extras)
         br.paulo.tvlauncher.family.KidsBreakTv.aoConectar(this)   // pausa no modo infantil: o relógio volta com o processo (e semeia a frente)
         TempoTelaTv.aoConectar(this)   // tempo de tela por dia: também volta com o processo, sem esperar janela nova (caça 02/12/2026)
         SaudeAcesso.vigiar(this)   // aviso "acesso remoto parado" (shell próprio / túnel), ver SaudeAcesso.kt
@@ -63,7 +64,8 @@ class AutorizaShizukuService : AccessibilityService() {
         br.paulo.tvlauncher.home.StartupApp.iniciar(this)   // "Ao ligar a TV": abre o app escolhido ao acordar do standby
         TecladoCelular.ajustar(this)   // ideia 57: foco de campo de texto só com o aviso ligado
         JogosTv.iniciarControles(this)   // card Jogos: ligar um controle abre a tela Jogos (só com a chave ligada)
-        CasaHA.iniciar(this)   // Home Assistant: publica o estado da TV e vigia a campainha (só se configurado)   // película âmbar à noite (só com a chave ligada em Extras)
+        CasaHA.iniciar(this)   // Home Assistant: publica o estado da TV e vigia a campainha (só se configurado)
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("a11y_fim")
     }
     override fun onUnbind(intent: android.content.Intent?): Boolean { instancia = null; FiltroNoturno.parar(); JogosTv.pararControles(); return super.onUnbind(intent) }
     override fun onDestroy() { instancia = null; super.onDestroy() }
