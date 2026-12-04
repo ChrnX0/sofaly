@@ -105,7 +105,7 @@ class ContasTvFluxoTest {
 
         // Cancelar não apaga.
         linhaApagar(c.window.decorView, "Lista do Quarto")!!.performClick()
-        ShadowLooper.idleMainLooper(300, TimeUnit.MILLISECONDS)
+        esperar(500)   // o parental.json é lido fora da thread da tela antes da caixa (#1444)
         var caixa = ShadowDialog.getLatestDialog() as CaixaTv.Janela
         assertTrue(caixa.isShowing)
         caixa.getButton(DialogInterface.BUTTON_NEGATIVE)!!.performClick()
@@ -114,7 +114,7 @@ class ContasTvFluxoTest {
 
         // Apagar tira só ela; a lista na tela se refaz sem ela.
         linhaApagar(c.window.decorView, "Lista do Quarto")!!.performClick()
-        ShadowLooper.idleMainLooper(300, TimeUnit.MILLISECONDS)
+        esperar(500)   // o parental.json é lido fora da thread da tela antes da caixa (#1444)
         caixa = ShadowDialog.getLatestDialog() as CaixaTv.Janela
         caixa.getButton(DialogInterface.BUTTON_POSITIVE)!!.performClick()
         esperar(2000)
