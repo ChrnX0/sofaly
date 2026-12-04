@@ -75,9 +75,8 @@ class MainThreadIoSystemGateTest {
     }
 
     @Test fun barramentoDaSofyNaoGravaNaThreadDaTela() {
-        val t = trecho("SofyBusTv.kt", "private fun emitir(", "private fun gravar(")
-        assertTrue(t.contains("if (!agora && naThreadDaTela())"))
-        soDepois("SofyBusTv.emitir", t, "fila.execute", "gravar(f, linha")
+        val t = trecho("SofyBusTv.kt", "fun emit(", "private fun escoar(")
+        assertTrue(t.contains("if (!agora && android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) fila.rodar { escoar(app) }"))
         // O tratador de quedas grava antes de o processo morrer.
         assertTrue(trecho("VigiaAtualizacao.kt", "fun aoCair(", "/** As classes").contains("agora = true"))
     }
@@ -106,9 +105,9 @@ class MainThreadIoSystemGateTest {
     }
 
     @Test fun telasLeemArquivosNoFundo() {
-        soDepois("PlacarActivity", trecho("PlacarActivity.kt", "override fun onCreate(", "private fun nome("), "Fundo.rodar(\"placar\")", "MedidasTv.linhas(")
+        soDepois("PlacarActivity", trecho("PlacarActivity.kt", "override fun onCreate(", "private fun nome("), "Fundo.rodar(\"placar-ler\")", "MedidasTv.linhas(")
         soDepois("JogosActivity", trecho("JogosActivity.kt", "override fun onCreate(", "override fun onResume("), "Fundo.rodar(\"jogos-guardados\")", "RetroLibraryTv.guardada(")
-        soDepois("VigiaAtualizacao.aoIniciar", trecho("VigiaAtualizacao.kt", "fun aoIniciar(", "private fun saidas("), "Fundo.rodar(\"vigia-inicio\")", "mexer(ctx)")
+        soDepois("VigiaAtualizacao.aoIniciar", trecho("VigiaAtualizacao.kt", "fun aoIniciar(", "private fun saidas("), "Fundo.rodar(\"vigia-iniciar\")", "mexer(ctx)")
     }
 
     @Test fun telasDoPlayerNaoRelemPreferenciasNaThreadDaTela() {
