@@ -39,6 +39,6 @@
     <string name="browser_tabs_title">Tabs</string>
     <string name="browser_tabs_new">New tab</string>
     <string name="browser_tabs_close">Close tab</string>
-    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
+    <string name="browser_tabs_max">Maximum %1$d file. Închide una pentru a deschide alta.</string>
     <string name="browser_text_size">Dimensiunea textului %1$d%%</string>
 </resources>

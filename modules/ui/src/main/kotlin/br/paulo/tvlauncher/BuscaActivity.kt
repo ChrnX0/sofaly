@@ -138,8 +138,7 @@ class BuscaActivity : Activity() {
             val todos = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())
             val ocultas = PlayerFiltro.ocultasEfetivas(todos, PlayerArmazem.gruposEscondidos(this), PlayerArmazem.gruposLiberados(this))
             val canais = todos.filter { PlayerFiltro.podeIrParaHome(it, ocultas, parental) }
-            fun <T> semOcultas(l: List<T>, grupo: (T) -> String) = VodFiltro.visiveis(l, VodFiltro.ocultas(l.map(grupo),
-                PlayerArmazem.gruposEscondidos(this), PlayerArmazem.gruposLiberados(this), parental), grupo)
+            fun <T> semOcultas(l: List<T>, grupo: (T) -> String) = VodFiltro.visiveis(l, PlayerArmazem.gruposOcultos(this, l.map(grupo), parental), grupo)
             // Modo infantil com idade máxima: a mesma regra das telas Filmes e Séries (caça 02/12/2026).
             val filmes = runCatching { PlayerCarga.filmes(this, soCache = true) }.getOrDefault(emptyList())
                 .let { l -> IdadesTmdb.filmesVisiveis(this, l) ?: semOcultas(l) { it.grupo } }

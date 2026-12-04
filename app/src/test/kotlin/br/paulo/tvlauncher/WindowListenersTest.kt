@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.LinearLayout
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.home.WindowListeners
+import br.paulo.tvlauncher.home.listenWhileAttached
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -45,17 +46,52 @@ class WindowListenersTest {
         assertEquals("ainda presos no observador da janela", antes, Triple(foco, layout, desenho))
     }
 
-    /** Quem põe ouvinte direto no ViewTreeObserver no :app volta a segurar a HOME velha: só por WindowListeners. */
-    @Test fun appNaoPoeOuvinteDiretoNoObservador() {
-        val diretos = CodeSource.root.walkTopDown().filter { it.isFile && it.extension == "kt" }
-            .filter { f -> f.readLines().any { "viewTreeObserver.addOn" in it } }.map { it.name }.toList()
-        assertEquals("use ouvintesJanela (WindowListeners) ou ponha/tire no attach da view", emptyList<String>(), diretos)
+    /**
+     * Quem põe ouvinte direto num ViewTreeObserver volta a segurar a tela velha (recreate() preserva a janela): no :app só por
+     * WindowListeners; nos módulos por listenWhileAttached, ou uma vez por janela sem a Activity dentro. Linhas permitidas
+     * por arquivo, cada uma com o motivo (caça de 04/12/2026).
+     */
+    private val permitidos = mapOf(
+        "Moldura.kt" to 2,   // legenda Tocando agora (põe no attach, tira no detach) e o pré-desenho de uma vez que se tira sozinho
+        "VozFoco.kt" to 1,   // uma vez por janela (etiqueta voice_focus_listener), com o contexto do app
+        "FontChoice.kt" to 1,   // uma vez por janela (etiqueta font_choice_listener), com o contexto do app
+    )
+
+    @Test fun ninguemPoeOuvinteDiretoNoObservador() {
+        val achados = CodeSource.roots.flatMap { r -> r.walkTopDown().filter { it.isFile && it.extension == "kt" }.toList() }
+            .associate { f -> f.name to f.readLines().count { "viewTreeObserver.addOn" in it } }.filterValues { it > 0 }
+        assertEquals("use ouvintesJanela (WindowListeners) ou View.listenWhileAttached; exceção nova vai na lista com o motivo",
+            permitidos, achados)
+    }
+
+    @Test fun ouvintesDeUmaVezPorJanelaNaoGuardamAActivity() {
+        assertTrue(CodeSource.file("FontChoice.kt").readText().contains("trocar(app, raiz)"))
+        assertTrue(CodeSource.file("VozFoco.kt").readText().contains("Extras.ligado(app, Extras.Chave.LER_FOCO)"))
+    }
+
+    @Test fun listenWhileAttachedTiraAoSairDaJanela() {
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        val a = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val raiz = LinearLayout(a)
+        a.setContentView(raiz)
+        val v = View(a)
+        var layout = 0
+        v.listenWhileAttached(layout = { layout++ })
+        raiz.addView(v)   // entra na janela: passa a ouvir
+        val o = a.window.decorView.viewTreeObserver
+        o.dispatchOnGlobalLayout()
+        assertEquals(1, layout)
+        raiz.removeView(v)   // sai da janela: para de ouvir
+        o.dispatchOnGlobalLayout()
+        assertEquals("ainda preso no observador da janela", 1, layout)
+        raiz.addView(v); o.dispatchOnGlobalLayout()
+        assertEquals("voltou à janela e não ouviu de novo", 2, layout)
     }
 
     @Test fun homeSoltaNoOnDestroyEColunasSoEnquantoNaJanela() {
         val home = CodeSource.file("MainActivity.kt").readText()
         assertTrue(home.contains("ouvintesJanela.soltar()"))
         val colunas = CodeSource.file("ColumnsScreen.kt").readText()
-        assertTrue(colunas.contains("removeOnGlobalFocusChangeListener(ouvinteFoco)") && !colunas.contains("root.viewTreeObserver.addOnGlobalFocusChangeListener { "))
+        assertTrue(colunas.contains("root.listenWhileAttached(focus = ouvinteFoco)"))
     }
 }

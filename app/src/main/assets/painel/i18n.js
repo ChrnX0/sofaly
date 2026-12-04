@@ -100,8 +100,9 @@
     window.traduzirPainel = traduzir;   // para os testes e para o console
   };
 
-  // Carrega a língua já, antes do app.js (que vem logo depois no index.html): o document.write de um <script src>
-  // durante a leitura da página faz o navegador esperar por ele, então o painel não pisca em português.
-  // A CSP aceita, porque o arquivo vem do próprio painel (script-src 'self').
-  document.write('<script src="i18n-' + lingua + '.js"><\/script>');
+  // Carrega a língua antes do app.js sem travar a leitura da página (04/12/2026): os scripts do index.html são
+  // "defer" e este document.write, feito enquanto a página ainda é lida, entra na MESMA fila (na ordem do index.html,
+  // antes do app.js), então o painel continua sem piscar em português e o navegador não espera mais pelo arquivo
+  // (115 a 380 KB) para desenhar. A CSP aceita, porque o arquivo vem do próprio painel (script-src 'self').
+  document.write('<script defer src="i18n-' + lingua + '.js"><\/script>');
 })();
