@@ -236,7 +236,7 @@ object PackageMigration {
         val dados = File(app.applicationInfo.dataDir)
         val externo = app.getExternalFilesDir(null)
         val staging = File(app.noBackupFilesDir.parentFile, "migration-staging").apply { deleteRecursively(); mkdirs() }
-        var arquivos = 0; var total = 0L
+        var arquivos = 0; var total = 0L; var entradas = 0
         try {
             // 1. Tudo vai primeiro para uma pasta à parte: um zip estragado no meio não deixa metade dos dados trocada.
             val pfd = app.contentResolver.openFileDescriptor(Uri.parse("content://${authority(antigo)}/$DATA_FILE"), "r")
@@ -244,6 +244,7 @@ object PackageMigration {
             ZipInputStream(android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).buffered()).use { zip ->
                 while (true) {
                     val e = zip.nextEntry ?: break
+                    if (PackageMigrationRules.entradasDemais(++entradas)) throw IllegalStateException("too many entries")
                     if (e.isDirectory) continue
                     val rel = e.name
                     if (!PackageMigrationRules.shouldCopy(rel)) { Log.w(TAG, "skipped $rel"); continue }
