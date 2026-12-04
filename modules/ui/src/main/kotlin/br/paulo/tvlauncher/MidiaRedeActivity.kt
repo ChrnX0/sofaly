@@ -31,11 +31,8 @@ import br.paulo.tvlauncher.input.SegurarOk
 import br.paulo.tvlauncher.network.Descoberta
 import br.paulo.tvlauncher.network.FilaRede
 import br.paulo.tvlauncher.panel.FotosRede
-import br.paulo.tvlauncher.panel.PainelArquivos
-import br.paulo.tvlauncher.panel.PastaLocal
 import br.paulo.tvlauncher.panel.Pastas
 import br.paulo.tvlauncher.panel.Upnp
-import br.paulo.tvlauncher.panel.WebDav
 import br.paulo.tvlauncher.player.CatalogoPasta
 import br.paulo.tvlauncher.player.ContaMidia
 import br.paulo.tvlauncher.player.Conforto
@@ -45,12 +42,11 @@ import br.paulo.tvlauncher.player.Idioma
 import br.paulo.tvlauncher.player.InfoExternaCache
 import br.paulo.tvlauncher.player.Jellyfin
 import br.paulo.tvlauncher.player.MidiaArmazem
+import br.paulo.tvlauncher.player.NetworkMediaFetch
 import br.paulo.tvlauncher.player.Plex
 import br.paulo.tvlauncher.settings.SettingsHost
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
-import br.paulo.tvlauncher.image.Images
-import br.paulo.tvlauncher.image.SampleSize
 import br.paulo.tvlauncher.player.aparelho
 import br.paulo.tvlauncher.player.formularioArquivos
 import br.paulo.tvlauncher.player.formularioJellyfin
@@ -329,24 +325,11 @@ class MidiaRedeActivity : Activity() {
         aviso.text = getString(R.string.rede_abrindo)
         val pastas = pilha.drop(2).map { it.titulo } + nome   // lido aqui (thread da tela); o resto vai para a rede
         rede.execute {
-            val r = runCatching {
-                when (origem) {
-                    is Origem.Dlna -> Upnp.navegar(origem.s, id)
-                    is Origem.Pasta -> Pastas.listar(origem.c, id)
-                    is Origem.Local -> listarLocal(origem.raiz, id)
-                    is Origem.Jelly -> Jellyfin.listar(origem.c, id, aparelho())
-                    is Origem.PlexO -> Plex.listar(origem.c, id, aparelho())
-                    is Origem.Dav -> WebDav.listar(origem.c, id)
-                    is Origem.Link -> FontesMidia.listarLink(origem.c)
-                }
-            }
+            val r = runCatching { NetworkMediaFetch.list(applicationContext, origem, id) { aparelho() } }
             // Rodada 15: ler os nomes e ordenar FORA da thread da tela (pasta DLNA com milhares de vídeos dava ANR).
-            // Elevação 8.2: vídeos de pasta (não Jellyfin/Plex, que já têm ficha) ganham título, temporada e episódio.
-            val lidos = r.getOrNull()?.takeUnless { origem is Origem.Jelly || origem is Origem.PlexO }
-                ?.filter { !it.pasta && it.tipo == Upnp.Tipo.VIDEO }
-                ?.mapNotNull { e -> LeitorNomes.ler(e.titulo, pastas).takeIf { CatalogoPasta.leuAlgo(e.titulo, it) }?.let { e to it } }?.toMap()
-                ?: emptyMap()
-            val ordem = r.getOrNull()?.let { if (lidos.isEmpty()) it else CatalogoPasta.ordenar(it, { e -> e.pasta }, { e -> lidos[e] }) }
+            val lidosEOrdem = r.getOrNull()?.let { NetworkMediaFetch.readNames(origem, it, pastas) }
+            val lidos = lidosEOrdem?.first ?: emptyMap()
+            val ordem = lidosEOrdem?.second
             tela.post {
                 ocupado = false
                 if (isDestroyed) return@post
@@ -626,20 +609,7 @@ class MidiaRedeActivity : Activity() {
         }
     }
 
-    private fun baixarCapa(origem: Origem?, capa: String): Bitmap? {
-        // Pôster do TMDB (8.2): só o endereço montado por InfoExterna.urlPoster (https, image.tmdb.org).
-        val (url, cabecalhos) = if (capa.startsWith("https://image.tmdb.org/t/p/")) capa to emptyMap<String, String>() else when (origem) {
-            is Origem.Jelly -> origem.c.servidor + capa to mapOf("Authorization" to Jellyfin.cabecalho(aparelho(), origem.c.token))
-            is Origem.PlexO -> origem.c.servidor + capa to Plex.cabecalhos(aparelho(), origem.c.token)
-            is Origem.Dlna -> if (capa.startsWith("http://") || capa.startsWith("https://")) capa to emptyMap<String, String>() else null
-            else -> null
-        } ?: return null
-        val bytes = lerFotoComTeto(Http.Request(url, headers = cabecalhos, connectMs = 4000, readMs = 10000, userAgent = null,
-            redirects = Http.Redirects.None), 5 * 1024 * 1024) ?: return null
-        // Cobre 400x600 (potência de 2) e já sai do decodificador no tamanho exato que cobre 400x600: o cache de 12 MB
-        // guardava pôsteres de até ~2x por lado.
-        return Images.decodeSized("MidiaRedeActivity", bytes, SampleSize.Mode.BOTH_SIDES_HALF, 400, 600, exactTarget = true)
-    }
+    private fun baixarCapa(origem: Origem?, capa: String): Bitmap? = NetworkMediaFetch.cover(origem, capa) { aparelho() }
 
     /** Toca o arquivo da posição [pos] pedindo o resultado: no fim, a pasta emenda o próximo do mesmo tipo. */
     private fun tocar(pos: Int, e: Upnp.Entrada, url: String) {
@@ -929,43 +899,12 @@ class MidiaRedeActivity : Activity() {
         }.getOrDefault(emptyList())
     }
 
-    /** Pasta do pendrive. Na 1ª vez pede ao nosso shell o "acesso a todos os arquivos" (fora da thread da tela). */
-    private fun listarLocal(raiz: java.io.File, caminho: String): List<Upnp.Entrada> {
-        if (!PainelArquivos.garantirAcesso(applicationContext)) throw SecurityException("SEM_ACESSO_ARQUIVOS")
-        require(Pastas.caminhoValido(caminho)) { "caminho inválido" }
-        return PastaLocal(raiz).use { p ->
-            Pastas.entradas(p.listar(caminho), caminho) { sub -> android.net.Uri.fromFile(java.io.File(raiz, sub)).toString() }
-        }
-    }
-
     // ---------------------------------------------------------------- foto
-
-    /**
-     * Lê a foto com teto de 30 MB (o mesmo do SMB) e só se a resposta for 2xx. Antes lia tudo sem limite: um servidor
-     * da rede mandando um arquivo enorme derrubava o launcher por falta de memória (auditoria 10/11/2026, player-10).
-     */
-    private fun lerFotoComTeto(req: Http.Request, max: Int = 30 * 1024 * 1024): ByteArray? =
-        br.paulo.tvlauncher.image.ImageCache.download(req, max)   // o caminho de rede único das imagens
 
     private fun mostrarFoto(origem: Origem?, e: Upnp.Entrada) {
         aviso.text = getString(R.string.rede_abrindo)
         rede.execute {
-            val bmp = runCatching {
-                val bytes = when (origem) {
-                    is Origem.Pasta -> Pastas.lerTudo(origem.c, e.id)
-                    is Origem.Local -> PastaLocal(origem.raiz).use { Pastas.lerTudo(it, e.id) }
-                    is Origem.Jelly -> lerFotoComTeto(Http.Request("${origem.c.servidor}/Items/${e.id}/Images/Primary?maxWidth=1920",
-                        headers = mapOf("Authorization" to Jellyfin.cabecalho(aparelho(), origem.c.token)),
-                        connectMs = 4000, readMs = 15000, userAgent = null))
-                    else -> {
-                        // Plex e WebDAV: o endereço de verdade (com token ou senha no cabeçalho) sai do FontesMidia.
-                        val t = FontesMidia.resolver(this, e.url ?: return@runCatching null) ?: return@runCatching null
-                        lerFotoComTeto(Http.Request(t.url, headers = t.cabecalhos, connectMs = 4000, readMs = 15000, userAgent = null,
-                            redirects = if (t.cabecalhos.isEmpty()) Http.Redirects.Follow else Http.Redirects.None))
-                    }
-                }
-                reduzir(bytes ?: return@runCatching null)
-            }.getOrNull()
+            val bmp = runCatching { NetworkMediaFetch.photo(this, origem, e) { aparelho() } }.getOrNull()
             tela.post {
                 if (isDestroyed) return@post
                 aviso.text = (pilha.lastOrNull()?.itens?.size ?: 0).let { resources.getQuantityString(R.plurals.rede_itens, it, it) }
@@ -973,12 +912,6 @@ class MidiaRedeActivity : Activity() {
                 foto.setImageBitmap(bmp); foto.visibility = View.VISIBLE
             }
         }
-    }
-
-    /** Reduz para caber na tela (1920 px): foto de câmera tem 4000+ px e estouraria a memória do processo. */
-    private fun reduzir(bytes: ByteArray): Bitmap? {
-        // RGB_565 (metade da memória, como no FotosProtetor): foto de 24 MP fica 3000x2000 = 12 MB, não 24 MB, na TV de 32 bits.
-        return Images.decodeSized("MidiaRedeActivity", bytes, SampleSize.Mode.ANY_SIDE_HALF, 1920, 1080, config = Bitmap.Config.RGB_565)
     }
 
     // ---------------------------------------------------------------- lista
