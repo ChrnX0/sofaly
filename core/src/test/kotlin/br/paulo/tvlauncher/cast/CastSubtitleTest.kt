@@ -42,7 +42,7 @@ class CastSubtitleTest {
         assertEquals("f.pt-BR.srt", CastSubtitle.escolher(lista, "pt")!!.nome)
         assertEquals("f.srt", CastSubtitle.escolher(lista, "de")!!.nome)
         assertEquals("f.en.srt", CastSubtitle.escolher(lista.take(1), "de")!!.nome)
-        assertNull(CastSubtitle.escolher(listOf(a("f.ass", "text/x-ssa", null)), "pt"))   // ASS fica de fora
+        assertEquals("f.ass", CastSubtitle.escolher(listOf(a("f.ass", "text/x-ssa", null)), "pt")!!.nome)   // ASS também vale (vira texto)
         assertNull(CastSubtitle.escolher(emptyList(), "pt"))
     }
 
@@ -62,5 +62,33 @@ class CastSubtitleTest {
     @Test fun semLegendaOLoadNaoMudou() {
         val m = JSONObject(CastProtocol.load(2, "tr-1", "http://a/f.mp4", "video/mp4").payload)
         assertFalse(m.has("activeTrackIds")); assertFalse(m.getJSONObject("media").has("tracks"))
+    }
+
+    @Test fun assViraVttSoTextoEmOrdem() {
+        val ass = """
+            [Script Info]
+            Title: x
+
+            [V4+ Styles]
+            Format: Name, Fontname
+            Style: Default,Arial
+
+            [Events]
+            Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+            Comment: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,nota do tradutor
+            Dialogue: 0,0:00:05.50,0:00:07.00,Default,,0,0,0,,{\an8\i1}Segunda{\i0}, com vírgula\Nlinha dois
+            Dialogue: 0,0:00:01.00,0:00:03.50,Default,,0,0,0,,Primeira\hfala
+            Dialogue: 0,0:00:08.00,0:00:09.00,Default,,0,0,0,,{\pos(1,2)}
+        """.trimIndent()
+        val v = CastSubtitle.toVtt(ass)
+        assertTrue(v, v.startsWith("WEBVTT\n\n"))
+        assertTrue(v, v.indexOf("00:00:01.000 --> 00:00:03.500") in 0 until v.indexOf("00:00:05.500 --> 00:00:07.000"))
+        assertTrue(v, "Primeira fala" in v); assertTrue(v, "Segunda, com vírgula\nlinha dois" in v)
+        assertFalse(v, "nota do tradutor" in v); assertFalse(v, "{" in v); assertFalse(v, "00:00:08.000" in v)   // comentário e fala vazia não entram
+    }
+
+    @Test fun assComColunasEmOutraOrdem() {
+        val v = CastSubtitle.fromAss("[Events]\nFormat: Marked, Text, End, Start\nDialogue: Marked=0,Olá,0:00:04.00,0:00:02.00\n")
+        assertTrue(v, "00:00:02.000 --> 00:00:04.000\nOlá" in v)
     }
 }
