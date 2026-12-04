@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Bevorzugter Ton und Untertitel",
       "Original mit Untertiteln oder synchronisiert, einmal gewählt und pro Titel gemerkt. Untertitel aus dem Internet, wenn die Datei keine hat.",
-      "TV und Filme › Ton und Untertitel."
+      "TV und Filme › Bevorzugter Ton."
     ],
     "easy-viewing": [
       "Besser sehen und hören",
@@ -398,7 +398,7 @@
     "lists": [
       "Deine Trakt- und Simkl-Listen",
       "Was du sehen willst und was du gesehen hast, synchron mit deinem Konto und deinen anderen Geräten.",
-      "Anmeldung per QR unter TV und Filme › Dienste."
+      "Anmeldung per QR unter TV und Filme › Film- und Seriendienste."
     ],
     "search": [
       "Eine Suche für alles",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Schaltet ab, wenn niemand schaut",
       "Nach der gewählten Zeit ohne Tastendruck fragt der Fernseher in großer Schrift, ob du noch schaust, und schläft dann ein.",
-      "Bildschirm und Energie › Bei Nichtnutzung aus."
+      "Bildschirm und Energie › Bei Nichtnutzung ausschalten."
     ],
     "recipes": [
       "Fertige Szenen",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Der Fernseher als Netzlaufwerk",
       "Dateien per Ziehen auf den Fernseher kopieren: Unter Windows erscheint er in Dieser PC wie ein Handy; auf Mac, Linux und Handys per sicherem WebDAV.",
-      "Fernzugriff › Als Netzlaufwerk anzeigen."
+      "Fernzugriff › Fernseher als Netzlaufwerk zeigen."
     ],
     "windows": [
       "Verknüpfung unter Windows",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Geschwindigkeitstest",
       "Misst dein Internet mit einem Tastendruck, in klaren Worten. WLAN-Signal und Latenz findest du unter Diagnose.",
-      "Einstellungen › Erweitert › Netzwerk."
+      "Einstellungen › System › Erweitert › Netzwerk."
     ]
   },
   "plans_page": {

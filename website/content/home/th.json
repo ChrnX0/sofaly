@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "หน้าจอหลักบอกในบรรทัดเดียวว่าอะไรยังใช้ได้ระหว่างที่อินเทอร์เน็ตยังไม่กลับมา",
  "Limpeza de apps de fábrica": "ล้างแอปจากโรงงาน",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "เอาแอปที่มากับทีวีแต่คุณไม่ได้ใช้ออกไปให้พ้นทาง ยกเลิกได้ และแสดงผลวัดก่อนและหลัง",
- "Sistema › Limpeza.": "ระบบ › การล้างข้อมูล",
  "PIN para mexer na tela inicial": "PIN สำหรับเปลี่ยนหน้าจอหลัก",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "ไม่มีใครทำหน้าจอของคุณรก: การย้าย ซ่อน หรือสลับต้องใช้ PIN",
  "Já na TV:": "มีบนทีวีแล้ว:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "ฟัง › วิทยุ › เสียงช่วยนอน.",
  "Transmitir para outra TV": "ส่งไปทีวีเครื่องอื่น",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "ช่องสดหรือวิทยุที่กำลังเล่นจะย้ายไปทีวีอีกเครื่องในบ้าน จากมือถือหรือแผงควบคุม จากแผงควบคุมส่งรูปและวิดีโอได้ด้วย",
- "No controle do app do celular ou no painel.": "ที่รีโมตในแอปมือถือ หรือในแผงควบคุม"
+ "No controle do app do celular ou no painel.": "ที่รีโมตในแอปมือถือ หรือในแผงควบคุม",
+ "TV e filmes › Segundo idioma.": "ทีวีและภาพยนตร์ › ภาษาที่สอง",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "ระบบ › ขั้นสูง › ล้างแอปที่ติดตั้งมาล่วงหน้า"
 }

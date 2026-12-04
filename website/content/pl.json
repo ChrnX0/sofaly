@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Ulubiony dźwięk i napisy",
       "Oryginał z napisami albo dubbing, wybrane raz i zapamiętane dla każdego tytułu. Napisy z internetu, gdy plik ich nie ma.",
-      "TV i filmy › Dźwięk i napisy."
+      "TV i filmy › Preferowany dźwięk."
     ],
     "easy-viewing": [
       "Lepiej widać i słychać",
@@ -398,7 +398,7 @@
     "lists": [
       "Twoje listy Trakt i Simkl",
       "Co chcesz obejrzeć i co już obejrzałeś, zsynchronizowane z kontem i innymi urządzeniami.",
-      "Zaloguj się kodem QR w TV i filmy › Usługi."
+      "Zaloguj się kodem QR w TV i filmy › Serwisy filmów i seriali."
     ],
     "search": [
       "Jedno wyszukiwanie do wszystkiego",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel na telefonie i komputerze",
       "Pilot, pisanie z polskimi znakami, podgląd ekranu na żywo, zdjęcia do wygaszacza, tablica i kopie, z przeglądarki każdego urządzenia w domu.",
-      "Dostęp zdalny › Zaloguj się z telefonu (QR)."
+      "Dostęp zdalny › Logowanie z telefonu."
     ],
     "ask-tv": [
       "Poproś telewizor",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Telewizor jako dysk sieciowy",
       "Kopiuj pliki na telewizor przeciąganiem: w Windows pojawia się w Ten komputer jak telefon; na Macu, Linuksie i telefonach przez bezpieczny WebDAV.",
-      "Dostęp zdalny › Pokaż jako dysk sieciowy."
+      "Dostęp zdalny › Pokazuj telewizor jako dysk sieciowy."
     ],
     "windows": [
       "Skrót w Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Zabezpieczona kopia co noc",
       "Gdy telewizor stoi bezczynnie, pełna kopia zabezpieczona Twoim hasłem. Zostaje 7 ostatnich, a co noc telewizor sprawdza, czy dałoby się ją przywrócić.",
-      "System › Automatyczna kopia."
+      "System › Automatyczna kopia zapasowa."
     ],
     "cloud-backup": [
       "Kopia w chmurze",
       "Kopie trafiają też na Dysk Google, OneDrive, Dropbox, Box, NAS lub pendrive. Zabezpieczone: nawet chmura ich nie odczyta.",
-      "System › Automatyczna kopia."
+      "System › Automatyczna kopia zapasowa."
     ],
     "maintenance": [
       "Nocna konserwacja",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Jak się ma ten telewizor",
       "Telewizor sam mierzy swoje liczby (czas otwierania, awarie, budziki na czas) i pokazuje je na jednym ekranie. Nic nie wychodzi z domu.",
-      "System › Jak się ma ten telewizor."
+      "System › Jak radzi sobie ten telewizor."
     ],
     "safe-mode": [
       "Tryb bezpieczny",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Co się zmieniło",
       "Każda wersja wyjaśnia, co się zmieniło, i daje krótką listę do sprawdzenia pilotem.",
-      "System › Co się zmieniło."
+      "System › Co nowego."
     ],
     "report": [
       "Zgłoś problem",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test prędkości",
       "Mierzy prędkość internetu jednym kliknięciem, prostymi słowami. Sygnał Wi-Fi i opóźnienie są w Diagnostyce.",
-      "Ustawienia › Zaawansowane › Sieć."
+      "Ustawienia › System › Zaawansowane › Sieć."
     ]
   },
   "plans_page": {

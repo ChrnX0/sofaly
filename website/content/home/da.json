@@ -59,7 +59,6 @@
  "Família › Cuidar de longe.": "Familie › Omsorg på afstand.",
  "Fale com a TV pelo Claude": "Tal med dit tv via Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Chat med dit tv via Claude: det fortæller, hvad der kører, åbner apps og justerer ting. En QR-kode på skærmen, ingen nøgle og ingen adgangskode.",
- "Acesso remoto › Claude pela internet.": "Fjernadgang › Claude over internettet.",
  "Teclado do celular": "Telefonens tastatur",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Åbnede et tekstfelt på tv'et? Tastaturet dukker op på din telefon.",
  "Liga sozinho com o painel.": "Slår sig selv til med panelet.",
@@ -75,7 +74,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Startskærmen fortæller på én linje, hvad der stadig virker, mens internettet er nede.",
  "Limpeza de apps de fábrica": "Oprydning i fabriksapps",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Flytter de apps, der fulgte med tv'et, og som du ikke bruger, af vejen, med fortryd, og viser det målte før og efter.",
- "Sistema › Limpeza.": "System › Oprydning.",
  "PIN para mexer na tela inicial": "PIN-kode for at ændre startskærmen",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Ingen roder med din skærm: at flytte, skjule eller bytte beder om PIN-koden.",
  "Já na TV:": "Allerede på tv'et:",
@@ -112,5 +110,8 @@
  "Ouvir › Rádio › Sons para dormir.": "Lyt › Radio › Lyde til søvn.",
  "Transmitir para outra TV": "Send til et andet tv",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Live-kanalen eller radioen, der spiller, går til et andet tv i huset, fra telefonen eller panelet. Fra panelet kan også billeder og videoer sendes.",
- "No controle do app do celular ou no painel.": "På fjernbetjeningen i telefon-appen eller i panelet."
+ "No controle do app do celular ou no painel.": "På fjernbetjeningen i telefon-appen eller i panelet.",
+ "TV e filmes › Segundo idioma.": "Tv og film › Andet sprog.",
+ "Acesso remoto › Claude pela internet.": "Fjernadgang › Claude via internettet.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Avanceret › Oprydning i forudinstallerede apps."
 }

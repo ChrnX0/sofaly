@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "The home screen tells you in one line what still works while the internet is down.",
  "Limpeza de apps de fábrica": "Clean up factory apps",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Moves out of the way the apps that came with the TV and you don't use, with undo, and shows the measured before and after.",
- "Sistema › Limpeza.": "System › Cleanup.",
  "PIN para mexer na tela inicial": "PIN to change the home screen",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Nobody messes up your screen: moving, hiding or swapping asks for the PIN.",
  "Já na TV:": "Already on the TV:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Listen › Radio › Sleep sounds.",
  "Transmitir para outra TV": "Cast to another TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "The live channel or the station playing goes to another TV at home, from your phone or the panel. From the panel, photos and videos go too.",
- "No controle do app do celular ou no painel.": "On the remote in the phone app, or in the panel."
+ "No controle do app do celular ou no painel.": "On the remote in the phone app, or in the panel.",
+ "TV e filmes › Segundo idioma.": "TV and movies › Second language.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Advanced › Preinstalled app cleanup."
 }

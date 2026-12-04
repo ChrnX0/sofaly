@@ -308,7 +308,7 @@
     "now-playing": [
       "Sonando ahora",
       "Una isla arriba con la portada y el título de lo que suena. OK pausa o sigue, mantener OK abre la app.",
-      "Actívala en Inicio › Más opciones."
+      "Actívala en Pantalla de inicio › Más opciones."
     ],
     "themes": [
       "Temas y fondos",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Audio y subtítulos preferidos",
       "Original con subtítulos o doblado, elegido una vez y recordado por título. Subtítulos de internet cuando el archivo no trae.",
-      "TV y películas › Audio y subtítulos."
+      "TV y películas › Audio preferido."
     ],
     "easy-viewing": [
       "Ver y oír mejor",
@@ -398,7 +398,7 @@
     "lists": [
       "Tus listas de Trakt y Simkl",
       "Lo que quieres ver y lo que ya viste, sincronizado con tu cuenta y tus otros aparatos.",
-      "Entra con el QR en TV y películas › Servicios."
+      "Entra con el QR en TV y películas › Servicios de películas y series."
     ],
     "search": [
       "Una búsqueda para todo",
@@ -543,7 +543,7 @@
     "rain-alert": [
       "Aviso de lluvia",
       "Un aviso sobre la app cuando la lluvia está por empezar. Hora de recoger la ropa.",
-      "Inicio › Tiempo."
+      "Pantalla de inicio › Clima."
     ],
     "screensaver": [
       "Un salvapantallas que vale la pena",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi de visitas",
       "Escribe la contraseña una vez; la visita lee un QR en la TV y entra.",
-      "Familia › Wi-Fi de visitas."
+      "Familia › Wi-Fi de invitados."
     ],
     "family-board": [
       "Mural de la familia",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel en el móvil y el ordenador",
       "Mando, escribir con acentos, ver la pantalla de la TV, fotos del salvapantallas, mural y copias, desde el navegador de cualquier aparato de casa.",
-      "Acceso remoto › Entrar con el móvil (QR)."
+      "Acceso remoto › Iniciar sesión desde el teléfono."
     ],
     "ask-tv": [
       "Pedirle a la TV",
@@ -638,7 +638,7 @@
     "network-drive": [
       "La TV como unidad de red",
       "Copia archivos a la TV arrastrando: en Windows aparece en Este equipo como un móvil; en Mac, Linux y móviles, por WebDAV seguro.",
-      "Acceso remoto › Mostrar como unidad de red."
+      "Acceso remoto › Mostrar la TV como unidad de red."
     ],
     "windows": [
       "Acceso directo en Windows",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Cómo va esta TV",
       "La TV mide sus propios números (tiempo para abrir, cierres, alarmas a tiempo) y los muestra en una pantalla. Nada sale de tu casa.",
-      "Sistema › Cómo va esta TV."
+      "Sistema › Cómo va este televisor."
     ],
     "safe-mode": [
       "Modo seguro",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Qué cambió",
       "Cada versión explica qué cambió y trae una lista corta para comprobar con el mando.",
-      "Sistema › Qué cambió."
+      "Sistema › Novedades."
     ],
     "report": [
       "Informar de un problema",
@@ -708,7 +708,7 @@
     "text-size": [
       "Tamaño del texto",
       "Normal, Grande o Más grande, en todas las pantallas, probado para que el texto no se corte ni se solape.",
-      "Inicio › Tamaño del texto."
+      "Pantalla de inicio › Tamaño del texto."
     ],
     "simple-mode": [
       "Pantalla fácil",
@@ -718,7 +718,7 @@
     "read-aloud": [
       "Leer en voz alta",
       "La TV dice lo que está en foco, con sonidos de navegación para saber dónde estás.",
-      "Inicio › Más opciones."
+      "Pantalla de inicio › Más opciones."
     ],
     "contrast": [
       "Alto contraste",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test de velocidad",
       "Mide la velocidad de tu internet con un toque, en palabras claras. La señal Wi-Fi y la latencia están en Diagnóstico.",
-      "Ajustes › Avanzado › Red."
+      "Ajustes › Sistema › Avanzado › Red."
     ]
   },
   "plans_page": {

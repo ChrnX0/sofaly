@@ -308,7 +308,7 @@
     "now-playing": [
       "Sedang diputar",
       "Pulau di atas dengan sampul dan judul yang sedang diputar. OK menjeda atau melanjutkan, menahan OK membuka aplikasinya.",
-      "Aktifkan di Layar utama › Opsi lainnya."
+      "Aktifkan di Layar utama › Opsi lain."
     ],
     "themes": [
       "Tema dan latar",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Audio dan subtitel favorit",
       "Asli dengan subtitel atau sulih suara, dipilih sekali dan diingat per judul. Subtitel dari internet jika file tidak punya.",
-      "TV dan film › Audio dan subtitel."
+      "TV dan film › Audio pilihan."
     ],
     "easy-viewing": [
       "Lihat dan dengar lebih baik",
@@ -398,7 +398,7 @@
     "lists": [
       "Daftar Trakt dan Simkl Anda",
       "Yang ingin ditonton dan yang sudah ditonton, tersinkron dengan akun dan perangkat lain.",
-      "Masuk dengan QR di TV dan film › Layanan."
+      "Masuk dengan QR di TV dan film › Layanan film dan serial."
     ],
     "search": [
       "Satu pencarian untuk semua",
@@ -493,7 +493,7 @@
     "idle-off": [
       "Mati jika tak ada yang menonton",
       "Setelah waktu yang Anda pilih tanpa tombol ditekan, TV bertanya dengan huruf besar apakah Anda masih menonton, lalu tidur.",
-      "Layar dan daya › Matikan saat diam."
+      "Layar dan daya › Matikan saat tidak dipakai."
     ],
     "recipes": [
       "Adegan siap pakai",
@@ -518,7 +518,7 @@
     "presence": [
       "Tidur saat semua pergi",
       "Dengan router UniFi, TV tahu ponsel penghuni rumah sudah pergi dan langsung tidur.",
-      "Layar dan daya › Opsi lainnya."
+      "Layar dan daya › Opsi lain."
     ],
     "voice": [
       "Pintasan suara",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filter malam",
       "Pada malam hari layar jadi lebih hangat dan lebih nyaman di mata.",
-      "Layar dan daya › Opsi lainnya."
+      "Layar dan daya › Opsi lain."
     ],
     "recap": [
       "Ringkasan mingguan",
       "Minggu malam, kartu berisi waktu layar per aplikasi, internet yang dipakai, dan putusnya jaringan.",
-      "Layar dan daya › Opsi lainnya."
+      "Layar dan daya › Opsi lain."
     ],
     "profiles": [
       "Profil untuk setiap orang",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Jam tidur",
       "Pada jam yang Anda pilih, hanya aplikasi yang diizinkan yang terbuka dan volume punya batas.",
-      "Keluarga › Opsi lainnya."
+      "Keluarga › Opsi lain."
     ],
     "screen-time": [
       "Waktu layar harian",
       "Batas TV harian untuk siapa pun yang Anda pilih.",
-      "Keluarga › Opsi lainnya."
+      "Keluarga › Opsi lain."
     ],
     "guest": [
       "Mode tamu",
@@ -638,7 +638,7 @@
     "network-drive": [
       "TV sebagai drive jaringan",
       "Salin file ke TV dengan menyeretnya: di Windows muncul di This PC seperti ponsel; di Mac, Linux, dan ponsel lewat WebDAV yang aman.",
-      "Akses jarak jauh › Tampilkan sebagai drive jaringan."
+      "Akses jarak jauh › Tampilkan TV sebagai drive jaringan."
     ],
     "windows": [
       "Pintasan di Windows",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Kondisi TV ini",
       "TV mengukur angkanya sendiri (waktu membuka, crash, alarm tepat waktu) dan menampilkannya di satu layar. Tidak ada yang keluar dari rumah.",
-      "Sistem › Kondisi TV ini."
+      "Sistem › Bagaimana kabar TV ini."
     ],
     "safe-mode": [
       "Mode aman",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Apa yang berubah",
       "Setiap versi menjelaskan apa yang berubah dan memberi daftar singkat untuk dicoba dengan remote.",
-      "Sistem › Apa yang berubah."
+      "Sistem › Yang baru."
     ],
     "report": [
       "Laporkan masalah",
@@ -718,7 +718,7 @@
     "read-aloud": [
       "Bacakan",
       "TV menyebutkan apa yang disorot, dengan suara navigasi agar Anda tahu posisi Anda.",
-      "Layar utama › Opsi lainnya."
+      "Layar utama › Opsi lain."
     ],
     "contrast": [
       "Kontras tinggi",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Tes kecepatan",
       "Mengukur kecepatan internet Anda dengan satu ketukan, dengan kata-kata sederhana. Sinyal Wi-Fi dan latensi ada di Diagnostik.",
-      "Setelan › Lanjutan › Jaringan."
+      "Setelan › Sistem › Lanjutan › Jaringan."
     ]
   },
   "plans_page": {

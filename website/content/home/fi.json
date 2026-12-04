@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Aloitusnäyttö kertoo yhdellä rivillä, mikä toimii yhä internetin ollessa poikki.",
  "Limpeza de apps de fábrica": "Siivoa tehdassovellukset",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Siirtää pois tieltä TV:n mukana tulleet sovellukset, joita et käytä, peruttavasti, ja näyttää mitatun tilanteen ennen ja jälkeen.",
- "Sistema › Limpeza.": "Järjestelmä › Siivous.",
  "PIN para mexer na tela inicial": "PIN aloitusnäytön muuttamiseen",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Kukaan ei sotke näyttöäsi: siirtäminen, piilottaminen tai vaihtaminen kysyy PIN-koodia.",
  "Já na TV:": "Jo TV:ssä:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Kuuntele › Radio › Unen äänet.",
  "Transmitir para outra TV": "Lähetä toiseen televisioon",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Suora kanava tai soiva radio siirtyy toiseen kodin televisioon puhelimesta tai paneelista. Paneelista voi lähettää myös kuvia ja videoita.",
- "No controle do app do celular ou no painel.": "Puhelinsovelluksen kaukosäätimessä tai paneelissa."
+ "No controle do app do celular ou no painel.": "Puhelinsovelluksen kaukosäätimessä tai paneelissa.",
+ "TV e filmes › Segundo idioma.": "TV ja elokuvat › Toinen kieli.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Järjestelmä › Lisäasetukset › Esiasennettujen sovellusten siivous."
 }

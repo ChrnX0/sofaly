@@ -56,7 +56,6 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "适合出租房：房客使用电视，你的东西会被收好，住宿结束后恢复。",
  "Cuidar de longe": "远程照看",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "独居的人长按一个键就能求助，照看者的手机会收到提醒。只有住户在电视上亲自同意后才会开启。",
- "Família › Cuidar de longe.": "家庭 › 远程照看。",
  "Fale com a TV pelo Claude": "通过 Claude 和电视对话",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "通过 Claude 和你的电视聊天：它能回答正在播什么、打开应用、调整设置。屏幕上一个二维码，无需密钥和密码。",
  "Acesso remoto › Claude pela internet.": "远程访问 › 通过互联网使用 Claude。",
@@ -75,7 +74,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "主屏幕用一行字告诉你，在网络恢复前哪些功能还能用。",
  "Limpeza de apps de fábrica": "清理出厂应用",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "把电视自带但你不用的应用挪开，可撤销，并显示实测的前后对比。",
- "Sistema › Limpeza.": "系统 › 清理。",
  "PIN para mexer na tela inicial": "修改主屏幕需要 PIN",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "没人能弄乱你的屏幕：移动、隐藏或替换都需要 PIN。",
  "Já na TV:": "电视上已经有：",
@@ -112,5 +110,8 @@
  "Ouvir › Rádio › Sons para dormir.": "收听 › 电台 › 助眠声音.",
  "Transmitir para outra TV": "投送到另一台电视",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "正在播放的直播频道或电台可以从手机或面板转到家里的另一台电视。从面板还能发送照片和视频。",
- "No controle do app do celular ou no painel.": "在手机应用的遥控器上，或在面板中。"
+ "No controle do app do celular ou no painel.": "在手机应用的遥控器上，或在面板中。",
+ "TV e filmes › Segundo idioma.": "电视和电影 › 第二语言。",
+ "Família › Cuidar de longe.": "家庭 › 远程关照。",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "系统 › 高级 › 预装应用清理。"
 }

@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Preferovaný zvuk a titulky",
       "Originál s titulky nebo dabing, zvoleno jednou a zapamatováno pro každý titul. Titulky z internetu, když je soubor nemá.",
-      "TV a filmy › Zvuk a titulky."
+      "TV a filmy › Preferovaný zvuk."
     ],
     "easy-viewing": [
       "Lépe vidět i slyšet",
@@ -398,7 +398,7 @@
     "lists": [
       "Vaše seznamy z Traktu a Simkl",
       "Co chcete vidět a co jste už viděli, synchronizované s vaším účtem a dalšími zařízeními.",
-      "Přihlaste se QR kódem v TV a filmy › Služby."
+      "Přihlaste se QR kódem v TV a filmy › Filmové a seriálové služby."
     ],
     "search": [
       "Jedno hledání pro všechno",
@@ -638,7 +638,7 @@
     "network-drive": [
       "TV jako síťový disk",
       "Kopírujte soubory do TV přetažením: ve Windows se objeví v Tento počítač jako telefon; na Macu, Linuxu a telefonech přes zabezpečený WebDAV.",
-      "Vzdálený přístup › Zobrazit jako síťový disk."
+      "Vzdálený přístup › Zobrazit televizor jako síťový disk."
     ],
     "windows": [
       "Zkratka ve Windows",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Jak se této TV daří",
       "TV měří vlastní čísla (čas otevření, pády, budíky včas) a ukazuje je na jedné obrazovce. Nic neopouští váš domov.",
-      "Systém › Jak se této TV daří."
+      "Systém › Jak se tomuto televizoru daří."
     ],
     "safe-mode": [
       "Nouzový režim",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Co je nového",
       "Každá verze vysvětlí, co se změnilo, a přinese krátký kontrolní seznam k vyzkoušení ovladačem.",
-      "Systém › Co je nového."
+      "Systém › Co se změnilo."
     ],
     "report": [
       "Nahlásit problém",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test rychlosti internetu",
       "Změří váš internet jedním klepnutím, srozumitelnými slovy. Signál Wi-Fi a latenci najdete v Diagnostice.",
-      "Nastavení › Pokročilé › Síť."
+      "Nastavení › Systém › Pokročilé › Síť."
     ]
   },
   "plans_page": {

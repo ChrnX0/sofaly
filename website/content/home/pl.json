@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Ekran główny mówi w jednej linii, co dalej działa, dopóki internet nie wróci.",
  "Limpeza de apps de fábrica": "Porządki w fabrycznych aplikacjach",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Usuwa z widoku aplikacje dołączone do telewizora, których nie używasz, z cofaniem, i pokazuje zmierzone przed i po.",
- "Sistema › Limpeza.": "System › Porządki.",
  "PIN para mexer na tela inicial": "PIN do zmian na ekranie głównym",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Nikt nie namiesza na Twoim ekranie: przenoszenie, ukrywanie i zamiana wymagają PIN-u.",
  "Já na TV:": "Już na telewizorze:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Słuchaj › Radio › Dźwięki do snu.",
  "Transmitir para outra TV": "Wyślij na inny telewizor",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Kanał na żywo albo grające radio przechodzi na inny telewizor w domu, z telefonu lub panelu. Z panelu także zdjęcia i filmy.",
- "No controle do app do celular ou no painel.": "Na pilocie w aplikacji telefonu albo w panelu."
+ "No controle do app do celular ou no painel.": "Na pilocie w aplikacji telefonu albo w panelu.",
+ "TV e filmes › Segundo idioma.": "TV i filmy › Drugi język.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "System › Zaawansowane › Porządki w preinstalowanych aplikacjach."
 }

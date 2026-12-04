@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "La pantalla de inicio dice en una línea lo que sigue funcionando mientras vuelve internet.",
  "Limpeza de apps de fábrica": "Limpieza de apps de fábrica",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Quita de en medio las apps que venían con la TV y no usas, con deshacer, y muestra el antes y después medido.",
- "Sistema › Limpeza.": "Sistema › Limpieza.",
  "PIN para mexer na tela inicial": "PIN para tocar la pantalla de inicio",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Nadie desordena tu pantalla: mover, ocultar o cambiar pide el PIN.",
  "Já na TV:": "Ya en la TV:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Escuchar › Radio › Sonidos para dormir.",
  "Transmitir para outra TV": "Transmitir a otra TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "El canal en vivo o la radio que suena pasa a otra TV de la casa, desde el móvil o el panel. Desde el panel también van fotos y vídeos.",
- "No controle do app do celular ou no painel.": "En el control de la app del móvil o en el panel."
+ "No controle do app do celular ou no painel.": "En el control de la app del móvil o en el panel.",
+ "TV e filmes › Segundo idioma.": "TV y películas › Segundo idioma.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistema › Avanzado › Limpieza de apps preinstaladas."
 }

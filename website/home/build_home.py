@@ -55,7 +55,7 @@ EXTRA = {
     "listen": [("Sons para dormir", "Ruído branco, rosa ou marrom feito na própria TV, sem internet. Começa baixo e some devagar no fim do timer.", "Ouvir › Rádio › Sons para dormir.", "speaker")],
     "watch": [("Duas legendas ao mesmo tempo", "Por exemplo, português embaixo e a original em cima, para aprender ou para ver junto.", "Menu ▼ do player › Legenda.", "subtitle"),
               ("Diálogo mais alto", "Quando o som 5.1 vira estéreo, a fala fica na frente e as explosões não abafam a voz.", "Menu ▼ do player.", "speaker"),
-              ("Sem spoiler e segundo idioma", "O resumo do episódio que você não viu fica escondido. Sem áudio ou legenda no seu idioma, entra o segundo que você escolheu.", "TV e filmes › Áudio e legendas.", "eye-off")],
+              ("Sem spoiler e segundo idioma", "O resumo do episódio que você não viu fica escondido. Sem áudio ou legenda no seu idioma, entra o segundo que você escolheu.", "TV e filmes › Segundo idioma.", "eye-off")],
     "house": [("Liga junto com a TV", "Ligou a TV pelo controle dela? O aparelho acorda junto, sem tela preta. E o volume da LG pela rede; quando o aparelho dorme sozinho, a LG desliga junto.", "Liga sozinho.", "power"),
               ("Não perturbe", "Nas horas que você escolher, avisos e sons esperam.", "Casa e automações.", "moon"),
               ("“Só se” e feriados", "Automação que só roda em dia útil, com gente em casa ou com chuva, sabendo os feriados do seu país.", "Casa e automações › Automações.", "calendar")],
@@ -71,7 +71,7 @@ EXTRA = {
               ("Avisos no celular", "Despertador, campainha e recados chegam no celular, sem servidor no meio.", "Painel › Avisos no celular.", "bell")],
     "care": [("Wi-Fi que volta sozinho", "Se o Wi-Fi não volta depois de uma queda, a TV reconecta sozinha.", "Liga sozinho.", "wifi"),
              ("Sem internet, sem susto", "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.", "Aparece só quando precisa.", "cloud"),
-             ("Limpeza de apps de fábrica", "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.", "Sistema › Limpeza.", "sparkle")],
+             ("Limpeza de apps de fábrica", "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.", "Sistema › Avançado › Limpeza de apps de fábrica.", "sparkle")],
     "privacy": [("PIN para mexer na tela inicial", "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.", "Tela inicial › Mais opções.", "lock")],
 }
 FIRST = {"care": ("TV nova em 2 minutos", "Comprou outra TV? Leia um QR e tudo passa para ela, cifrado.",

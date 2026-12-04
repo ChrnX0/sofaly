@@ -59,7 +59,6 @@
  "Família › Cuidar de longe.": "परिवार › दूर से देखभाल।",
  "Fale com a TV pelo Claude": "Claude से टीवी से बात करें",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Claude के ज़रिए अपने टीवी से बात करें: वह बताता है क्या चल रहा है, ऐप्स खोलता है और चीज़ें ठीक करता है। स्क्रीन पर एक QR, न कोई की, न पासवर्ड।",
- "Acesso remoto › Claude pela internet.": "रिमोट एक्सेस › इंटरनेट से Claude।",
  "Teclado do celular": "फ़ोन का कीबोर्ड",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "टीवी पर टेक्स्ट बॉक्स खुला? कीबोर्ड आपके फ़ोन पर आ जाता है।",
  "Liga sozinho com o painel.": "पैनल के साथ अपने आप चालू।",
@@ -75,7 +74,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "इंटरनेट लौटने तक क्या-क्या चलता रहेगा, होम स्क्रीन एक लाइन में बता देती है।",
  "Limpeza de apps de fábrica": "फ़ैक्टरी ऐप्स की सफ़ाई",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "टीवी के साथ आए और आपके काम न आने वाले ऐप्स को अनडू के साथ हटा देता है, और मापा हुआ पहले-बाद दिखाता है।",
- "Sistema › Limpeza.": "सिस्टम › सफ़ाई।",
  "PIN para mexer na tela inicial": "होम स्क्रीन बदलने के लिए PIN",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "कोई आपकी स्क्रीन नहीं बिगाड़ सकता: हटाना, छिपाना या बदलना PIN माँगता है।",
  "Já na TV:": "टीवी पर पहले से:",
@@ -112,5 +110,8 @@
  "Ouvir › Rádio › Sons para dormir.": "सुनें › रेडियो › नींद की आवाज़ें.",
  "Transmitir para outra TV": "दूसरे टीवी पर भेजें",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "लाइव चैनल या चल रहा रेडियो घर के दूसरे टीवी पर चला जाता है, फ़ोन से या पैनल से। पैनल से फ़ोटो और वीडियो भी जाते हैं।",
- "No controle do app do celular ou no painel.": "फ़ोन ऐप के रिमोट में या पैनल में।"
+ "No controle do app do celular ou no painel.": "फ़ोन ऐप के रिमोट में या पैनल में।",
+ "TV e filmes › Segundo idioma.": "TV और फ़िल्में › दूसरी भाषा।",
+ "Acesso remoto › Claude pela internet.": "रिमोट एक्सेस › इंटरनेट पर Claude।",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "सिस्टम › उन्नत › पहले से इंस्टॉल ऐप की सफ़ाई।"
 }

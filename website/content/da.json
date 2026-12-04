@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Foretrukken lyd og undertekster",
       "Original med undertekster eller eftersynkroniseret, valgt én gang og husket for hver titel. Undertekster fra internettet, når filen ikke har nogen.",
-      "Tv og film › Lyd og undertekster."
+      "Tv og film › Foretrukken lyd."
     ],
     "easy-viewing": [
       "Se og hør bedre",
@@ -398,7 +398,7 @@
     "lists": [
       "Dine lister fra Trakt og Simkl",
       "Det, du vil se, og det, du har set, synkroniseret med din konto og dine andre enheder.",
-      "Log ind med QR-koden under Tv og film › Tjenester."
+      "Log ind med QR-koden under Tv og film › Film- og serietjenester."
     ],
     "search": [
       "Én søgning til alt",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi til gæster",
       "Skriv adgangskoden én gang; gæster scanner en QR-kode på tv'et og er på.",
-      "Familie › Wi-Fi til gæster."
+      "Familie › Gæste-wifi."
     ],
     "family-board": [
       "Familietavle",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel på din telefon og computer",
       "Fjernbetjening, skrivning med accenter, live visning af tv-skærmen, billeder til pauseskærmen, tavlen og backups, fra browseren på enhver enhed i hjemmet.",
-      "Fjernadgang › Log ind fra telefonen (QR)."
+      "Fjernadgang › Log ind fra din telefon."
     ],
     "ask-tv": [
       "Spørg tv'et",
@@ -638,7 +638,7 @@
     "network-drive": [
       "Tv'et som netværksdrev",
       "Kopiér filer til tv'et ved at trække dem: på Windows vises det under Denne pc som en telefon; på Mac, Linux og telefoner via sikker WebDAV.",
-      "Fjernadgang › Vis som netværksdrev."
+      "Fjernadgang › Vis tv'et som et netværksdrev."
     ],
     "windows": [
       "Genvej på Windows",
@@ -663,12 +663,12 @@
     "backup": [
       "Låst backup, hver nat",
       "Mens tv'et er i ro, en fuld backup låst med din adgangskode. De sidste 7 gemmes, og hver nat tjekker tv'et, at den kan gendannes.",
-      "System › Automatisk backup."
+      "System › Automatisk sikkerhedskopiering."
     ],
     "cloud-backup": [
       "En kopi i skyen",
       "Kopierne sendes også til dit Google Drev, OneDrive, Dropbox, Box, NAS eller USB-drev. Låst: ikke engang skyen kan læse dem.",
-      "System › Automatisk backup."
+      "System › Automatisk sikkerhedskopiering."
     ],
     "maintenance": [
       "Natlig vedligeholdelse",
@@ -693,12 +693,12 @@
     "whats-new": [
       "Hvad er nyt",
       "Hver version forklarer, hvad der er ændret, og har en kort tjekliste at prøve med fjernbetjeningen.",
-      "System › Hvad er nyt."
+      "System › Hvad er ændret."
     ],
     "report": [
       "Rapportér et problem",
       "Fortæl, hvad der skete, med fjernbetjeningen eller fra telefonen; tv'et samler det nødvendige, intet personligt.",
-      "System › Rapportér et problem."
+      "System › Rapporter et problem."
     ],
     "languages": [
       "27 sprog",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test af internethastighed",
       "Måler dit internet med ét tryk, i almindelige ord. Wi-Fi-signal og forsinkelse findes i Diagnose.",
-      "Indstillinger › Avanceret › Netværk."
+      "Indstillinger › System › Avanceret › Netværk."
     ]
   },
   "plans_page": {

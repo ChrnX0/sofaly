@@ -308,7 +308,7 @@
     "now-playing": [
       "Spilles nå",
       "En øy øverst med omslag og tittel på det som spilles. OK setter på pause eller fortsetter, hold OK for å åpne appen.",
-      "Slå det på i Startskjerm › Flere valg."
+      "Slå det på i Startskjerm › Flere alternativer."
     ],
     "themes": [
       "Temaer og bakgrunner",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Foretrukket lyd og undertekster",
       "Original med undertekster eller dubbet, valgt én gang og husket per tittel. Undertekster fra internett når filen ikke har noen.",
-      "TV og filmer › Lyd og undertekster."
+      "TV og filmer › Foretrukket lyd."
     ],
     "easy-viewing": [
       "Se og hør bedre",
@@ -398,7 +398,7 @@
     "lists": [
       "Listene dine fra Trakt og Simkl",
       "Det du vil se og det du har sett, synkronisert med kontoen din og de andre enhetene dine.",
-      "Logg inn med QR-koden i TV og filmer › Tjenester."
+      "Logg inn med QR-koden i TV og filmer › Film- og serietjenester."
     ],
     "search": [
       "Ett søk for alt",
@@ -518,7 +518,7 @@
     "presence": [
       "Går i hvilemodus når alle drar",
       "Med en UniFi-ruter merker TV-en at husstandens telefoner har dratt, og går i hvilemodus.",
-      "Skjerm og strøm › Flere valg."
+      "Skjerm og strøm › Flere alternativer."
     ],
     "voice": [
       "Talesnarveier",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Nattfilter",
       "Om kvelden blir skjermen varmere og mykere for øynene.",
-      "Skjerm og strøm › Flere valg."
+      "Skjerm og strøm › Flere alternativer."
     ],
     "recap": [
       "Ukesoppsummering",
       "Søndag kveld, et kort med skjermtid per app, brukt internett og nettverksbrudd.",
-      "Skjerm og strøm › Flere valg."
+      "Skjerm og strøm › Flere alternativer."
     ],
     "profiles": [
       "En profil for alle",
@@ -588,12 +588,12 @@
     "bedtime": [
       "Leggetid",
       "I tidsrommet du velger, åpnes bare tillatte apper, og volumet har et tak.",
-      "Familie › Flere valg."
+      "Familie › Flere alternativer."
     ],
     "screen-time": [
       "Daglig skjermtid",
       "En daglig TV-grense for hvem du vil.",
-      "Familie › Flere valg."
+      "Familie › Flere alternativer."
     ],
     "guest": [
       "Gjestemodus",
@@ -603,7 +603,7 @@
     "guest-wifi": [
       "Wi-Fi for gjester",
       "Skriv passordet én gang; gjestene skanner en QR-kode på TV-en og er på.",
-      "Familie › Wi-Fi for gjester."
+      "Familie › Gjeste-Wi-Fi."
     ],
     "family-board": [
       "Familietavle",
@@ -638,7 +638,7 @@
     "network-drive": [
       "TV-en som nettverksstasjon",
       "Kopier filer til TV-en ved å dra dem: på Windows dukker den opp i Denne PC-en som en telefon; på Mac, Linux og telefoner via sikker WebDAV.",
-      "Fjerntilgang › Vis som nettverksstasjon."
+      "Fjerntilgang › Vis TV-en som en nettverksstasjon."
     ],
     "windows": [
       "Snarvei på Windows",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Hva er nytt",
       "Hver versjon forklarer hva som er endret, og har en kort sjekkliste du kan prøve med fjernkontrollen.",
-      "System › Hva er nytt."
+      "System › Hva som er endret."
     ],
     "report": [
       "Rapporter et problem",
@@ -718,7 +718,7 @@
     "read-aloud": [
       "Les høyt",
       "TV-en sier hva som er i fokus, med navigasjonslyder så du vet hvor du er.",
-      "Startskjerm › Flere valg."
+      "Startskjerm › Flere alternativer."
     ],
     "contrast": [
       "Høy kontrast",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test av internetthastighet",
       "Måler internetthastigheten din med ett trykk, med vanlige ord. Wi-Fi-signal og forsinkelse finner du i Diagnostikk.",
-      "Innstillinger › Avansert › Nettverk."
+      "Innstillinger › System › Avansert › Nettverk."
     ]
   },
   "plans_page": {

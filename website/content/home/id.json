@@ -56,7 +56,6 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Untuk rumah sewaan: tamu memakai TV, dan milik Anda tetap tersimpan lalu kembali di akhir masa menginap.",
  "Cuidar de longe": "Merawat dari jauh",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Orang yang tinggal sendirian meminta bantuan dengan menahan satu tombol, dan ponsel pengasuh menerima pemberitahuan. Hanya aktif dengan persetujuan penghuni, diberikan di TV itu sendiri.",
- "Família › Cuidar de longe.": "Keluarga › Merawat dari jauh.",
  "Fale com a TV pelo Claude": "Bicara dengan TV lewat Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Ngobrol dengan TV Anda lewat Claude: TV menjawab apa yang sedang diputar, membuka aplikasi, dan mengatur berbagai hal. Satu QR di layar, tanpa kunci dan tanpa kata sandi.",
  "Acesso remoto › Claude pela internet.": "Akses jarak jauh › Claude lewat internet.",
@@ -75,7 +74,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Layar utama memberi tahu dalam satu baris apa yang tetap berfungsi sampai internet kembali.",
  "Limpeza de apps de fábrica": "Bersih-bersih aplikasi bawaan",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Menyingkirkan aplikasi bawaan TV yang tidak Anda pakai, bisa dibatalkan, dan menunjukkan sebelum dan sesudah yang terukur.",
- "Sistema › Limpeza.": "Sistem › Bersih-bersih.",
  "PIN para mexer na tela inicial": "PIN untuk mengubah layar utama",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Tidak ada yang bisa mengacak layar Anda: memindahkan, menyembunyikan, atau menukar meminta PIN.",
  "Já na TV:": "Sudah ada di TV:",
@@ -112,5 +110,8 @@
  "Ouvir › Rádio › Sons para dormir.": "Dengar › Radio › Suara tidur.",
  "Transmitir para outra TV": "Kirim ke TV lain",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Saluran langsung atau radio yang diputar pindah ke TV lain di rumah, dari ponsel atau panel. Dari panel, foto dan video juga bisa dikirim.",
- "No controle do app do celular ou no painel.": "Di remote aplikasi ponsel atau di panel."
+ "No controle do app do celular ou no painel.": "Di remote aplikasi ponsel atau di panel.",
+ "TV e filmes › Segundo idioma.": "TV dan film › Bahasa kedua.",
+ "Família › Cuidar de longe.": "Keluarga › Peduli dari jauh.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistem › Lanjutan › Pembersihan aplikasi bawaan."
 }

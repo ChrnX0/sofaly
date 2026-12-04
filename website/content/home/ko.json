@@ -59,7 +59,6 @@
  "Família › Cuidar de longe.": "가족 › 멀리서 돌보기.",
  "Fale com a TV pelo Claude": "Claude로 TV와 대화",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Claude를 통해 TV와 대화하세요: 지금 무엇이 나오는지 알려 주고, 앱을 열고, 설정도 바꿉니다. 화면의 QR 하나면 끝, 키도 비밀번호도 없습니다.",
- "Acesso remoto › Claude pela internet.": "원격 접속 › 인터넷으로 Claude.",
  "Teclado do celular": "휴대폰 키보드",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "TV에 입력창이 열렸나요? 키보드가 휴대폰에 나타납니다.",
  "Liga sozinho com o painel.": "패널과 함께 저절로 켜집니다.",
@@ -75,7 +74,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "인터넷이 돌아올 때까지 무엇이 계속 되는지 홈 화면이 한 줄로 알려 줍니다.",
  "Limpeza de apps de fábrica": "기본 앱 정리",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "TV에 처음부터 있던, 쓰지 않는 앱을 되돌리기와 함께 치우고, 측정한 전후를 보여 줍니다.",
- "Sistema › Limpeza.": "시스템 › 정리.",
  "PIN para mexer na tela inicial": "홈 화면 변경에 PIN",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "아무도 화면을 어지르지 못합니다: 옮기기, 숨기기, 바꾸기에는 PIN이 필요합니다.",
  "Já na TV:": "이미 TV에서:",
@@ -112,5 +110,8 @@
  "Ouvir › Rádio › Sons para dormir.": "듣기 › 라디오 › 수면 사운드.",
  "Transmitir para outra TV": "다른 TV로 보내기",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "실시간 채널이나 재생 중인 라디오를 휴대폰이나 패널에서 집의 다른 TV로 보내요. 패널에서는 사진과 동영상도 보낼 수 있어요.",
- "No controle do app do celular ou no painel.": "휴대폰 앱의 리모컨 또는 패널에서."
+ "No controle do app do celular ou no painel.": "휴대폰 앱의 리모컨 또는 패널에서.",
+ "TV e filmes › Segundo idioma.": "TV 및 영화 › 두 번째 언어.",
+ "Acesso remoto › Claude pela internet.": "원격 액세스 › 인터넷으로 Claude 사용.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "시스템 › 고급 › 사전 설치 앱 정리."
 }

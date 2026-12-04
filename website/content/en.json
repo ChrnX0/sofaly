@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Preferred audio and subtitles",
       "Original with subtitles or dubbed, chosen once and remembered per title. Subtitles from the internet when the file has none.",
-      "TV and movies › Audio and subtitles."
+      "TV and movies › Preferred audio."
     ],
     "easy-viewing": [
       "See and hear better",
@@ -398,7 +398,7 @@
     "lists": [
       "Your Trakt and Simkl lists",
       "What you want to watch and what you've watched, synced with your account and your other devices.",
-      "Sign in with the QR in TV and movies › Services."
+      "Sign in with the QR in TV and movies › Movie and series services."
     ],
     "search": [
       "One search for everything",
@@ -503,7 +503,7 @@
     "automations": [
       "Automations",
       "At a set time, when a button is pressed or when something happens (the movie paused, everyone left, rain is coming): the TV opens an app, runs a scene or turns off.",
-      "House and automations › Automations."
+      "Home and automations › Automations."
     ],
     "home-assistant": [
       "Home Assistant on the TV",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Panel on your phone and computer",
       "Remote control, typing with accents, a live view of the TV screen, screensaver photos, the board and backups, from the browser of any device at home.",
-      "Remote access › Sign in from the phone (QR)."
+      "Remote access › Sign in from your phone."
     ],
     "ask-tv": [
       "Ask the TV",
@@ -638,7 +638,7 @@
     "network-drive": [
       "The TV as a network drive",
       "Copy files to the TV by dragging them: on Windows it shows up in This PC like a phone; on Mac, Linux and phones, over secure WebDAV.",
-      "Remote access › Show as a network drive."
+      "Remote access › Show the TV as a network drive."
     ],
     "windows": [
       "Shortcut on Windows",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Internet speed test",
       "Measures your internet speed in one tap, in plain words. Wi-Fi signal and latency are in Diagnostics.",
-      "Settings › Advanced › Network."
+      "Settings › System › Advanced › Network."
     ]
   },
   "plans_page": {

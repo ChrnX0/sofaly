@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Voorkeur voor audio en ondertiteling",
       "Origineel met ondertitels of nagesynchroniseerd, één keer gekozen en per titel onthouden. Ondertitels van internet als het bestand er geen heeft.",
-      "Tv en films › Audio en ondertiteling."
+      "Tv en films › Voorkeursaudio."
     ],
     "easy-viewing": [
       "Beter zien en horen",
@@ -398,7 +398,7 @@
     "lists": [
       "Je lijsten van Trakt en Simkl",
       "Wat je wilt kijken en wat je gekeken hebt, gesynchroniseerd met je account en je andere apparaten.",
-      "Log in met de QR in Tv en films › Diensten."
+      "Log in met de QR in Tv en films › Diensten voor films en series."
     ],
     "search": [
       "Eén zoekopdracht voor alles",
@@ -623,7 +623,7 @@
     "web-panel": [
       "Paneel op je telefoon en computer",
       "Afstandsbediening, typen met accenten, een live beeld van het tv-scherm, foto's voor de schermbeveiliging, het prikbord en back-ups, vanuit de browser van elk apparaat in huis.",
-      "Toegang op afstand › Inloggen vanaf de telefoon (QR)."
+      "Toegang op afstand › Inloggen vanaf je telefoon."
     ],
     "ask-tv": [
       "Vraag het de tv",
@@ -638,7 +638,7 @@
     "network-drive": [
       "De tv als netwerkstation",
       "Kopieer bestanden naar de tv door ze te slepen: op Windows verschijnt hij in Deze pc zoals een telefoon; op Mac, Linux en telefoons via beveiligde WebDAV.",
-      "Toegang op afstand › Tonen als netwerkstation."
+      "Toegang op afstand › De tv als netwerkstation tonen."
     ],
     "windows": [
       "Snelkoppeling op Windows",
@@ -693,7 +693,7 @@
     "whats-new": [
       "Wat er veranderd is",
       "Elke versie legt uit wat er veranderd is en brengt een korte checklist mee om met de afstandsbediening te proberen.",
-      "Systeem › Wat er veranderd is."
+      "Systeem › Wat er veranderde."
     ],
     "report": [
       "Een probleem melden",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Snelheidstest van internet",
       "Meet je internetsnelheid met één tik, in gewone woorden. Wifisignaal en vertraging staan in Diagnose.",
-      "Instellingen › Geavanceerd › Netwerk."
+      "Instellingen › Systeem › Geavanceerd › Netwerk."
     ]
   },
   "plans_page": {

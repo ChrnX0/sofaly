@@ -56,7 +56,6 @@
  "Para casa de aluguel: o hóspede usa a TV, e o que é seu fica guardado e volta no fim da estadia.": "Per gli affitti brevi: l'ospite usa la TV, e le tue cose restano custodite e tornano a fine soggiorno.",
  "Cuidar de longe": "Assistere a distanza",
  "Quem mora sozinho pede ajuda segurando uma tecla, e o celular de quem cuida recebe o aviso. Só liga com o sim de quem mora, dado na própria TV.": "Chi vive da solo chiede aiuto tenendo premuto un tasto, e il telefono di chi assiste riceve l'avviso. Si attiva solo col sì di chi abita lì, dato sulla TV stessa.",
- "Família › Cuidar de longe.": "Famiglia › Assistere a distanza.",
  "Fale com a TV pelo Claude": "Parla con la TV tramite Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Conversa con la tua TV tramite Claude: ti dice cosa sta andando, apre app e regola cose. Un QR sullo schermo, senza chiave e senza password.",
  "Acesso remoto › Claude pela internet.": "Accesso remoto › Claude via internet.",
@@ -75,7 +74,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "La schermata iniziale dice in una riga cosa continua a funzionare finché internet non torna.",
  "Limpeza de apps de fábrica": "Pulizia delle app di fabbrica",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Toglie di mezzo le app arrivate con la TV che non usi, con annulla, e mostra il prima e dopo misurato.",
- "Sistema › Limpeza.": "Sistema › Pulizia.",
  "PIN para mexer na tela inicial": "PIN per modificare la schermata iniziale",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Nessuno mette in disordine il tuo schermo: spostare, nascondere o cambiare chiede il PIN.",
  "Já na TV:": "Già sulla TV:",
@@ -112,5 +110,8 @@
  "Ouvir › Rádio › Sons para dormir.": "Ascolta › Radio › Suoni per dormire.",
  "Transmitir para outra TV": "Trasmetti a un'altra TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Il canale in diretta o la radio che suona passa a un'altra TV di casa, dal telefono o dal pannello. Dal pannello anche foto e video.",
- "No controle do app do celular ou no painel.": "Sul telecomando dell'app del telefono o nel pannello."
+ "No controle do app do celular ou no painel.": "Sul telecomando dell'app del telefono o nel pannello.",
+ "TV e filmes › Segundo idioma.": "TV e film › Seconda lingua.",
+ "Família › Cuidar de longe.": "Famiglia › Assistenza a distanza.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Sistema › Avanzate › Pulizia delle app preinstallate."
 }

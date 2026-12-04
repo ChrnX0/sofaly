@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Главный экран в одной строке говорит, что продолжает работать, пока интернет не вернётся.",
  "Limpeza de apps de fábrica": "Чистка заводских приложений",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Убирает с глаз приложения, пришедшие с телевизором, которыми вы не пользуетесь, с отменой, и показывает измеренное «до и после».",
- "Sistema › Limpeza.": "Система › Чистка.",
  "PIN para mexer na tela inicial": "PIN для изменений главного экрана",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Никто не наведёт беспорядок на вашем экране: перемещение, скрытие и замена требуют PIN.",
  "Já na TV:": "Уже на телевизоре:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Слушать › Радио › Звуки для сна.",
  "Transmitir para outra TV": "Отправить на другой телевизор",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Прямой эфир или играющее радио переходит на другой телевизор в доме, с телефона или из панели. Из панели можно отправить и фото с видео.",
- "No controle do app do celular ou no painel.": "На пульте в приложении телефона или в панели."
+ "No controle do app do celular ou no painel.": "На пульте в приложении телефона или в панели.",
+ "TV e filmes › Segundo idioma.": "ТВ и фильмы › Второй язык.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Система › Расширенные › Очистка предустановленных приложений."
 }

@@ -59,7 +59,6 @@
  "Família › Cuidar de longe.": "Famille › Veiller à distance.",
  "Fale com a TV pelo Claude": "Parlez à la TV via Claude",
  "Converse com a sua TV pelo Claude: ela responde o que está passando, abre apps e ajusta coisas. Um QR na tela, sem chave e sem senha.": "Discutez avec votre TV via Claude : elle dit ce qui passe, ouvre des applis et règle des choses. Un QR à l'écran, sans clé ni mot de passe.",
- "Acesso remoto › Claude pela internet.": "Accès à distance › Claude par internet.",
  "Teclado do celular": "Clavier du téléphone",
  "Um campo de texto abriu na TV? O teclado aparece no seu celular.": "Un champ de texte s'est ouvert sur la TV ? Le clavier apparaît sur votre téléphone.",
  "Liga sozinho com o painel.": "S'active tout seul avec le panneau.",
@@ -75,7 +74,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "L'écran d'accueil dit en une ligne ce qui fonctionne encore en attendant le retour d'internet.",
  "Limpeza de apps de fábrica": "Nettoyage des applis d'usine",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Écarte les applis livrées avec la TV que vous n'utilisez pas, avec annulation, et montre l'avant/après mesuré.",
- "Sistema › Limpeza.": "Système › Nettoyage.",
  "PIN para mexer na tela inicial": "PIN pour modifier l'écran d'accueil",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Personne ne dérange votre écran : déplacer, masquer ou changer demande le PIN.",
  "Já na TV:": "Déjà sur la TV :",
@@ -112,5 +110,8 @@
  "Ouvir › Rádio › Sons para dormir.": "Écouter › Radio › Sons pour dormir.",
  "Transmitir para outra TV": "Diffuser sur une autre TV",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "La chaîne en direct ou la radio en cours passe sur une autre TV de la maison, depuis le téléphone ou le panneau. Depuis le panneau, les photos et vidéos aussi.",
- "No controle do app do celular ou no painel.": "Sur la télécommande de l'appli du téléphone, ou dans le panneau."
+ "No controle do app do celular ou no painel.": "Sur la télécommande de l'appli du téléphone, ou dans le panneau.",
+ "TV e filmes › Segundo idioma.": "TV et films › Deuxième langue.",
+ "Acesso remoto › Claude pela internet.": "Accès à distance › Claude via internet.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Système › Avancé › Nettoyage des apps préinstallées."
 }

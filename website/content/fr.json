@@ -308,12 +308,12 @@
     "now-playing": [
       "En cours de lecture",
       "Un îlot en haut avec la pochette et le titre en cours. OK met en pause ou reprend, maintenir OK ouvre l'appli.",
-      "Activez-la dans Accueil › Plus d'options."
+      "Activez-la dans Écran d’accueil › Plus d’options."
     ],
     "themes": [
       "Thèmes et fonds",
       "Sombre, avec l'image de ce qui a le focus. Galerie, avec un tableau du Met chaque jour. Ciel réel, avec satellite et carte. Ou votre propre fond, photo ou vidéo. Accepte aussi les fonds de plugin, comme les images aériennes d’Overflight.",
-      "Réglages › Écran d'accueil."
+      "Paramètres › Écran d’accueil."
     ],
     "icons": [
       "Des icônes à votre goût",
@@ -378,7 +378,7 @@
     "audio-subtitles": [
       "Audio et sous-titres préférés",
       "VO sous-titrée ou VF, choisi une fois et retenu par titre. Sous-titres d'internet quand le fichier n'en a pas.",
-      "TV et films › Audio et sous-titres."
+      "TV et films › Audio préféré."
     ],
     "easy-viewing": [
       "Mieux voir et entendre",
@@ -398,7 +398,7 @@
     "lists": [
       "Vos listes Trakt et Simkl",
       "Ce que vous voulez voir et ce que vous avez vu, synchronisé avec votre compte et vos autres appareils.",
-      "Connexion par QR dans TV et films › Services."
+      "Connexion par QR dans TV et films › Services de films et séries."
     ],
     "search": [
       "Une recherche pour tout",
@@ -493,7 +493,7 @@
     "idle-off": [
       "S'éteint si personne ne regarde",
       "Après le délai choisi sans toucher la télécommande, la TV demande en gros caractères si vous regardez encore, puis s'éteint.",
-      "Écran et énergie › Éteindre si inutilisée."
+      "Écran et alimentation › Éteindre si inutilisée."
     ],
     "recipes": [
       "Scènes toutes prêtes",
@@ -518,7 +518,7 @@
     "presence": [
       "S'endort quand tout le monde part",
       "Avec un routeur UniFi, la TV voit que les téléphones de la maison sont partis et se met en veille.",
-      "Écran et énergie › Plus d'options."
+      "Écran et alimentation › Plus d’options."
     ],
     "voice": [
       "Raccourcis vocaux",
@@ -543,7 +543,7 @@
     "rain-alert": [
       "Alerte pluie",
       "Une alerte par-dessus l'appli quand la pluie va commencer. Il est temps de rentrer le linge.",
-      "Accueil › Météo."
+      "Écran d’accueil › Météo."
     ],
     "screensaver": [
       "Un économiseur d’écran qui vaut le coup",
@@ -568,12 +568,12 @@
     "night-filter": [
       "Filtre de nuit",
       "Le soir, l'écran devient plus chaud et plus doux pour les yeux.",
-      "Écran et énergie › Plus d'options."
+      "Écran et alimentation › Plus d’options."
     ],
     "recap": [
       "Bilan de la semaine",
       "Le dimanche soir, une carte avec le temps d'écran par appli, internet utilisé et coupures réseau.",
-      "Écran et énergie › Plus d'options."
+      "Écran et alimentation › Plus d’options."
     ],
     "profiles": [
       "Un profil pour chacun",
@@ -638,7 +638,7 @@
     "network-drive": [
       "La TV comme lecteur réseau",
       "Copiez des fichiers sur la TV par glisser-déposer : sous Windows elle apparaît dans Ce PC comme un téléphone ; sur Mac, Linux et téléphones, en WebDAV sécurisé.",
-      "Accès à distance › Afficher comme lecteur réseau."
+      "Accès à distance › Afficher la TV comme lecteur réseau."
     ],
     "windows": [
       "Raccourci sous Windows",
@@ -683,7 +683,7 @@
     "scoreboard": [
       "Comment va cette TV",
       "La TV mesure ses propres chiffres (temps d'ouverture, plantages, réveils à l'heure) et les affiche sur un écran. Rien ne sort de chez vous.",
-      "Système › Comment va cette TV."
+      "Système › Comment va ce téléviseur."
     ],
     "safe-mode": [
       "Mode sans échec",
@@ -708,7 +708,7 @@
     "text-size": [
       "Taille du texte",
       "Normal, Grand ou Très grand, sur tous les écrans, testé pour que rien ne soit coupé ni superposé.",
-      "Accueil › Taille du texte."
+      "Écran d’accueil › Taille du texte."
     ],
     "simple-mode": [
       "Écran facile",
@@ -718,7 +718,7 @@
     "read-aloud": [
       "Lecture à voix haute",
       "La TV dit ce qui a le focus, avec des sons de navigation pour savoir où vous êtes.",
-      "Accueil › Plus d'options."
+      "Écran d’accueil › Plus d’options."
     ],
     "contrast": [
       "Contraste élevé",
@@ -768,7 +768,7 @@
     "wifi-check": [
       "Test de débit",
       "Mesure la vitesse de votre internet en un geste, en mots simples. Le signal Wi-Fi et la latence sont dans Diagnostic.",
-      "Paramètres › Avancé › Réseau."
+      "Paramètres › Système › Avancé › Réseau."
     ]
   },
   "plans_page": {

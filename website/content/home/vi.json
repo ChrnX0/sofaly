@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Màn hình chính cho biết trong một dòng những gì vẫn hoạt động trong lúc chưa có internet.",
  "Limpeza de apps de fábrica": "Dọn ứng dụng cài sẵn",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Đưa ra khỏi tầm mắt các ứng dụng đi kèm TV mà bạn không dùng, có hoàn tác, và hiển thị số đo trước và sau.",
- "Sistema › Limpeza.": "Hệ thống › Dọn dẹp.",
  "PIN para mexer na tela inicial": "PIN để thay đổi màn hình chính",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Không ai làm rối màn hình của bạn: di chuyển, ẩn hay hoán đổi đều cần PIN.",
  "Já na TV:": "Đã có trên TV:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Nghe › Radio › Âm thanh ru ngủ.",
  "Transmitir para outra TV": "Truyền sang TV khác",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Kênh trực tiếp hoặc radio đang phát chuyển sang một TV khác trong nhà, từ điện thoại hoặc bảng điều khiển. Từ bảng điều khiển còn gửi được ảnh và video.",
- "No controle do app do celular ou no painel.": "Trên điều khiển trong ứng dụng điện thoại hoặc trong bảng điều khiển."
+ "No controle do app do celular ou no painel.": "Trên điều khiển trong ứng dụng điện thoại hoặc trong bảng điều khiển.",
+ "TV e filmes › Segundo idioma.": "TV và phim › Ngôn ngữ thứ hai.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Hệ thống › Nâng cao › Dọn ứng dụng cài sẵn."
 }

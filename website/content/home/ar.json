@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "تخبرك الشاشة الرئيسية في سطر واحد بما يظل يعمل حتى يعود الإنترنت.",
  "Limpeza de apps de fábrica": "تنظيف تطبيقات المصنع",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "يزيح التطبيقات التي جاءت مع التلفاز ولا تستخدمها، مع إمكانية التراجع، ويعرض ما قبل وما بعد مقيسًا.",
- "Sistema › Limpeza.": "النظام › التنظيف.",
  "PIN para mexer na tela inicial": "رمز PIN لتعديل الشاشة الرئيسية",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "لا أحد يعبث بشاشتك: النقل أو الإخفاء أو الاستبدال يطلب رمز PIN.",
  "Já na TV:": "موجود بالفعل على التلفاز:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "استماع › راديو › أصوات للنوم.",
  "Transmitir para outra TV": "الإرسال إلى تلفاز آخر",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "تنتقل القناة المباشرة أو الإذاعة التي تعمل إلى تلفاز آخر في البيت، من الهاتف أو من اللوحة. ومن اللوحة تُرسل الصور والفيديوهات أيضًا.",
- "No controle do app do celular ou no painel.": "على جهاز التحكم في تطبيق الهاتف أو في اللوحة."
+ "No controle do app do celular ou no painel.": "على جهاز التحكم في تطبيق الهاتف أو في اللوحة.",
+ "TV e filmes › Segundo idioma.": "التلفزيون والأفلام › اللغة الثانية.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "النظام › متقدم › تنظيف التطبيقات المثبتة مسبقًا."
 }

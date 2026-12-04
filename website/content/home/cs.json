@@ -75,7 +75,6 @@
  "A tela inicial diz numa linha o que continua funcionando enquanto a internet não volta.": "Domovská obrazovka jedním řádkem řekne, co funguje i bez internetu.",
  "Limpeza de apps de fábrica": "Úklid továrních aplikací",
  "Tira da frente os apps que vieram com a TV e você não usa, com desfazer, e mostra o antes e depois medido.": "Odklidí z cesty aplikace, které přišly s TV a nepoužíváte je, s možností vrácení, a ukáže naměřený stav před a po.",
- "Sistema › Limpeza.": "Systém › Úklid.",
  "PIN para mexer na tela inicial": "PIN pro změnu domovské obrazovky",
  "Ninguém bagunça a sua tela: mover, esconder ou trocar pede o PIN.": "Nikdo vám obrazovku nerozháže: přesun, skrytí nebo výměna vyžadují PIN.",
  "Já na TV:": "Už na TV:",
@@ -112,5 +111,7 @@
  "Ouvir › Rádio › Sons para dormir.": "Poslouchat › Rádio › Zvuky na spaní.",
  "Transmitir para outra TV": "Poslat do jiné televize",
  "O canal ao vivo ou a rádio que está tocando vai para outra TV da casa, pelo celular ou pelo painel. Pelo painel vão também fotos e vídeos.": "Živý kanál nebo hrající rádio přejde do jiné televize v domě, z telefonu nebo z panelu. Z panelu i fotky a videa.",
- "No controle do app do celular ou no painel.": "Na ovladači v aplikaci telefonu nebo v panelu."
+ "No controle do app do celular ou no painel.": "Na ovladači v aplikaci telefonu nebo v panelu.",
+ "TV e filmes › Segundo idioma.": "TV a filmy › Druhý jazyk.",
+ "Sistema › Avançado › Limpeza de apps de fábrica.": "Systém › Pokročilé › Úklid předinstalovaných aplikací."
 }
