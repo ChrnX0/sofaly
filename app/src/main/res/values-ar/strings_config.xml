@@ -120,7 +120,6 @@
     <string name="cl_protetor">شاشة التوقف</string>
     <string name="cl_protetor_det">مدة الخمول قبل بدء شاشة التوقف</string>
     <string name="cl_desligar">الإطفاء عند عدم الاستخدام</string>
-    <string name="cl_desligar_det">الصوت المُشغَّل في أي تطبيق يُحسب استخدامًا (حتى 3 ساعات دون ضغط زر)؛ ينبّه قبل 60 ث</string>
     <string name="cl_visita_det">يخفي الملف الشخصي والتقويم والتطبيقات التي تختارها</string>
     <string name="cl_apps_visita">التطبيقات المخفية في وضع الضيوف</string>
     <string name="cl_carregando_apps">جارٍ تحميل التطبيقات…</string>

@@ -77,12 +77,21 @@ if [ "$modo" = --ci ]; then
   done
   [ -z "$fim" ] && { echo "merge-gate: o CI não terminou em 45 min"; exit 2; }
   job=$(gh api "repos/$repo/actions/runs/$run/jobs" --jq '.jobs[0].id')
-  linha=$(gh api "repos/$repo/actions/jobs/$job/logs" 2>/dev/null | grep -oE "merge-gate: testado main=[0-9a-f]{40} head=[0-9a-f]{40}" | head -1)
+  # O log do job nem sempre está pronto no segundo em que o run termina (o GitHub dá 502): tenta de novo, até ~2 min.
+  log_do_job() {
+    local t
+    for _ in $(seq 1 8); do
+      t=$(gh api "repos/$repo/actions/jobs/$1/logs" 2>/dev/null) && [ -n "$t" ] && { printf '%s\n' "$t"; return 0; }
+      sleep 15
+    done
+    return 1
+  }
+  linha=$(log_do_job "$job" | grep -oE "merge-gate: testado main=[0-9a-f]{40} head=[0-9a-f]{40}" | head -1)
   testada=$(printf '%s' "$linha" | sed -E 's/.*main=([0-9a-f]+).*/\1/'); cabeca=$(printf '%s' "$linha" | sed -E 's/.*head=([0-9a-f]+)/\1/')
   if [ "$fim" != success ]; then
     # Qual passo falhou: só "Juntar" (conflito) e "Compilar" (não compila) são culpa do PR; o resto é do próprio gate.
     passo=$(gh api "repos/$repo/actions/jobs/$job" --jq '[.steps[] | select(.conclusion=="failure")][0].name // ""')
-    erros=$(gh api "repos/$repo/actions/jobs/$job/logs" 2>/dev/null | grep -v '36;1m' | grep -v '##\[group\]' \
+    erros=$(log_do_job "$job" | grep -v '36;1m' | grep -v '##\[group\]' \
       | grep -E ' e: |##\[error\]|What went wrong' -A2 | cut -c30- | head -30)
     echo "$erros"
     # Compilar sem erro do compilador nem do Gradle no log (ex.: exit 126 do ./gradlew) = falha do gate, não do PR.

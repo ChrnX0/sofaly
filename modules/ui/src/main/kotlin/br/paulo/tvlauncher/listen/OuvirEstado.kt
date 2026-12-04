@@ -4,10 +4,12 @@ import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.alarm.TocandoAgora
 import br.paulo.tvlauncher.player.PlayerArmazem
 import java.io.File
+import java.util.concurrent.atomic.AtomicInteger
 import org.json.JSONObject
 
 /**
@@ -76,19 +78,38 @@ object OuvirEstado {
 
     private fun arquivo(ctx: Context) = File(PlayerArmazem.pasta(ctx), "tocando.json")
 
+    /**
+     * Escritas em ordem, fora de quem chama (caça 03/12/2026: o serviço gravava na thread da tela a cada troca de faixa,
+     * pausa e parada). O aviso aos outros processos sai depois da escrita, na mesma fila.
+     */
+    private val fila = Fundo.Fila("ouvir-estado")
+    private val naFila = AtomicInteger()
+    /** O texto da última escrita ainda na fila: quem lê neste processo vê o que já foi pedido, não o disco atrasado. */
+    @Volatile private var naFilaTexto: String? = null
+
     /** Grava (ou apaga, com null) e avisa os outros processos. Escrita atômica: quem lê nunca vê meio arquivo. */
     fun gravar(ctx: Context, e: Estado?) {
-        val f = arquivo(ctx)
-        runCatching {
-            if (e == null) f.delete()
-            else { val tmp = File(f.parentFile, "tocando.json.tmp"); tmp.writeText(paraJson(e)); tmp.renameTo(f) }
+        val app = ctx.applicationContext ?: ctx
+        val texto = e?.let { paraJson(it) }
+        synchronized(naFila) { naFilaTexto = texto; naFila.incrementAndGet() }
+        fila.rodar {
+            try {
+                val f = arquivo(app)
+                runCatching {
+                    if (texto == null) f.delete()
+                    else { val tmp = File(f.parentFile, "tocando.json.tmp"); tmp.writeText(texto); tmp.renameTo(f) }
+                }
+            } finally { naFila.decrementAndGet() }
+            runCatching { app.sendBroadcast(Intent(ACAO_MUDOU).setPackage(app.packageName)) }
         }
-        runCatching { ctx.sendBroadcast(Intent(ACAO_MUDOU).setPackage(ctx.packageName)) }
     }
 
     /** O que o nosso som está tocando agora, ou null. Qualquer processo; fora da thread da tela não é preciso (é leve). */
     fun ler(ctx: Context): Estado? {
-        val e = deJson(runCatching { arquivo(ctx).takeIf { it.exists() }?.readText() }.getOrNull()) ?: return null
+        val pendente = synchronized(naFila) { if (naFila.get() > 0) Pair(true, naFilaTexto) else Pair(false, null) }
+        val texto = if (pendente.first) pendente.second
+            else runCatching { arquivo(ctx).takeIf { it.exists() }?.readText() }.getOrNull()
+        val e = deJson(texto) ?: return null
         // Só o ":player" conta: depois de reiniciar a TV, outro processo nosso pode ter ganhado o mesmo número.
         val vivos = runCatching {
             ctx.getSystemService(ActivityManager::class.java)?.runningAppProcesses.orEmpty()

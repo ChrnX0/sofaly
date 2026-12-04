@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Megnyitás bekapcsoláskor ✓ (eltávolítás)</string>
     <string name="rw_detalhes">Részletek</string>
     <string name="rw_min">%1$d perc</string>
-    <string name="rw_ocioso_min">Tétlen ennyi idő után</string>
-    <string name="rw_ocioso_opacidade">Kezdőképernyő átlátszatlansága tétlenül</string>
-    <string name="rw_ocioso_hora">Nagy óra tétlenül</string>
     <string name="rw_tocar">Lejátszás</string>
     <string name="rw_pausar">Szünet</string>
     <string name="rw_proxima">Következő</string>

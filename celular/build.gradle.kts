@@ -48,6 +48,8 @@ android {
             signingConfig = signingConfigs.getByName(if (keystoreDoAmbiente != null) "release" else "debug")
         }
     }
+    // BuildConfig.DEBUG (03/12/2026): liga o StrictMode só no APK de depuração (DebugStrictMode.kt).
+    buildFeatures { buildConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

@@ -74,6 +74,9 @@ class PrivacyMatchesCodeTest {
             assertTrue("a política precisa citar o provedor de IA ${p.code}", p.code.replaceFirstChar { it.uppercase() }.replace("Openai", "OpenAI").replace("Openrouter", "OpenRouter") in privacy)
         assertTrue(privacy.contains("the text on screen of the home screen"))
         assertTrue(privacy.contains("o texto na tela da tela inicial"))
+        assertTrue("a política tem de dizer que a IA só lê texto mascarado, como o SofyPrivacy faz",
+            privacy.contains("everything that is not Sofaly's own wording is masked") && privacy.contains("tudo o que não é texto da própria Sofaly é mascarado"))
+        assertTrue(!privacy.contains("can include what those screens show") && !privacy.contains("Esse texto pode incluir o que essas telas mostram"))
         assertTrue(privacy.contains("Sofaly's servers never see it") && privacy.contains("os servidores da Sofaly nunca o veem"))
     }
 }

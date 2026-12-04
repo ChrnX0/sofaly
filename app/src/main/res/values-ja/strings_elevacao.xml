@@ -33,7 +33,6 @@
     <string name="elv_lp_mais_rapido">%1$sの起動が%2$s速くなりました</string>
     <string name="elv_lp_mais_lento">%1$sの起動が%2$s遅くなりました</string>
     <string name="elv_lp_igual">測れるほどの差はありません</string>
-    <string name="elv_agora">たった今</string>
     <string name="elv_sem_quedas">%1$d日間クラッシュ・フリーズなし</string>
     <string name="elv_reserva">%1$sが止まりました。代わりに%2$sを再生中。</string>
     <string name="elv_zap_solte">離すと視聴します</string>

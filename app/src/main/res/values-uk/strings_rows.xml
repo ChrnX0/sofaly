@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Відкривати при ввімкненні ✓ (прибрати)</string>
     <string name="rw_detalhes">Подробиці</string>
     <string name="rw_min">%1$d хв</string>
-    <string name="rw_ocioso_min">Очікування через</string>
-    <string name="rw_ocioso_opacidade">Непрозорість головного екрана в очікуванні</string>
-    <string name="rw_ocioso_hora">Великий годинник в очікуванні</string>
     <string name="rw_tocar">Відтворити</string>
     <string name="rw_pausar">Пауза</string>
     <string name="rw_proxima">Наступна</string>

@@ -332,7 +332,7 @@ class AlarmeTocandoActivity : Activity() {
         desistiuDoCanal = true
         ui.removeCallbacks(canalNaoAbriu)
         canal?.release(); canal = null
-        if (player == null && !isDestroyed) tocarArquivo(0)
+        if (player == null && preparando == null && !isDestroyed) tocarArquivo(0)
     }
 
     private fun armarRampa() {
@@ -346,17 +346,25 @@ class AlarmeTocandoActivity : Activity() {
         }.also { ui.post(it) }
     }
 
+    /** O som do arquivo enquanto o mediaserver o prepara (fora da thread da tela); vira [player] quando fica pronto. */
+    private var preparando: MediaPlayer? = null
+
     private fun tocarArquivo(som: Int) {
-        player = SomAlarme.criar(this, som)
-        if (player != null) {
-            aplicarVolume(volumeRampa())
-            player?.start()
-            armarRampa()
-            return
+        if (preparando != null) return
+        preparando = SomAlarme.criarSemEsperar(this, som) { mp ->
+            preparando = null
+            if (isDestroyed) { mp?.release(); return@criarSemEsperar }
+            if (mp != null) {
+                player = mp
+                aplicarVolume(volumeRampa())
+                mp.start()
+                armarRampa()
+                return@criarSemEsperar
+            }
+            // Último recurso (arquivo não abriu): bipe pelo stream de música, que sai pelo HDMI.
+            Log.i("TvLauncher.Alarme", "som do app falhou: usando bipe")
+            ui.post(bipar)   // o bipar cria o ToneGenerator já no volume da rampa
         }
-        // Último recurso (arquivo não abriu): bipe pelo stream de música, que sai pelo HDMI.
-        Log.i("TvLauncher.Alarme", "som do app falhou: usando bipe")
-        ui.post(bipar)   // o bipar cria o ToneGenerator já no volume da rampa
     }
 
     /**
@@ -378,6 +386,8 @@ class AlarmeTocandoActivity : Activity() {
     }
 
     private fun pararSom() {
+        preparando?.release()
+        preparando = null
         player?.release()
         player = null
         ui.removeCallbacks(canalNaoAbriu)

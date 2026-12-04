@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Lancer au démarrage ✓ (désactiver)</string>
     <string name="rw_detalhes">Détails</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Veille après</string>
-    <string name="rw_ocioso_opacidade">Opacité de l\'accueil en veille</string>
-    <string name="rw_ocioso_hora">Grande horloge en veille</string>
     <string name="rw_tocar">Lire</string>
     <string name="rw_pausar">Pause</string>
     <string name="rw_proxima">Suivant</string>

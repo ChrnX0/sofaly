@@ -23,6 +23,8 @@ import br.paulo.tvlauncher.privilege.LendRequestCard
  */
 class PedidoDhizukuActivity : Activity() {
     private var respondido = false
+    /** A autorização está sendo gravada em Fundo: a resposta vem de lá. */
+    private var autorizando = false
     private var ouvinte: IDhizukuRequestPermissionListener? = null
 
 
@@ -43,13 +45,19 @@ class PedidoDhizukuActivity : Activity() {
         // Só o OK de um controle de verdade confirma (lending-F1, 02/12/2026): um app com o shell emprestado injeta teclas.
         fun permitir(total: Boolean) = PinNaTela.pedir(this,
             getString(if (total) R.string.emd_pin_total else R.string.emp_pin_titulo), soControle = true) {
-            if (respondido) return@pedir
-            DonoEmprestado.autorizar(this, pacote, uid, total)
-            responder(true)
+            if (respondido || autorizando) return@pedir
+            // Gravar a autorização (prefs com commit, que tem de estar no disco antes da resposta) e o log: em Fundo
+            // (03/12/2026, era na thread da tela). Enquanto grava, voltar ou fechar não responde "negado" por cima.
+            autorizando = true
+            val app = applicationContext
+            Fundo.rodar("dono-autorizar") {
+                val ok = runCatching { DonoEmprestado.autorizar(app, pacote, uid, total) }.isSuccess
+                runOnUiThread { autorizando = false; responder(ok) }
+            }
         }
         LendRequestCard.mostrar(this, ai, getString(R.string.emd_pedido_titulo, ai.loadLabel(packageManager).toString()),
             getString(R.string.emd_pedido_texto),
-            listOf(getString(R.string.emp_negar) to { responder(false) }, getString(R.string.emp_permitir) to { permitir(false) },
+            listOf(getString(R.string.emp_negar) to { if (!autorizando) responder(false) }, getString(R.string.emp_permitir) to { permitir(false) },
                 getString(R.string.emd_total) to { permitir(true) }),
             largura = 700, folgaBotao = 24, entreBotoes = 12)
     }
@@ -65,11 +73,11 @@ class PedidoDhizukuActivity : Activity() {
     }
 
     @Deprecated("API antiga, mas é a que existe em Activity (sem AndroidX)")
-    override fun onBackPressed() = responder(false)
+    override fun onBackPressed() { if (!autorizando) responder(false) }
 
     // Mesma regra do PedidoShizukuActivity: o protetor de tela chama onStop sem ninguém escolher; só negar ao destruir.
     override fun onDestroy() {
         super.onDestroy()
-        if (!respondido && isFinishing) responder(false)
+        if (!respondido && !autorizando && isFinishing) responder(false)
     }
 }

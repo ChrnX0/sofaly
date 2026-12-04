@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">%1$s avautuu %2$s nopeammin</string>
     <string name="elv_lp_mais_lento">%1$s avautuu %2$s hitaammin</string>
     <string name="elv_lp_igual">Ei tarpeeksi suurta eroa mitattavaksi</string>
-    <string name="elv_agora">juuri nyt</string>
     <string name="elv_sem_quedas">Ei kaatumisia tai jumiutumisia %1$d päivässä</string>
     <string name="elv_reserva">%1$s katkesi. Toistetaan sen sijaan %2$s.</string>
     <string name="elv_zap_solte">Vapauta katsoaksesi</string>

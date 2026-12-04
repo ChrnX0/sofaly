@@ -120,7 +120,6 @@
     <string name="cl_protetor">Заставка</string>
     <string name="cl_protetor_det">Час простою до запуску заставки</string>
     <string name="cl_desligar">Вимикати під час простою</string>
-    <string name="cl_desligar_det">Звук у будь-якому застосунку вважається використанням (до 3 год без натискання клавіш); попереджає за 60 с</string>
     <string name="cl_visita_det">Приховує профіль, календар і застосунки, які ви оберете</string>
     <string name="cl_apps_visita">Застосунки, приховані в гостьовому режимі</string>
     <string name="cl_carregando_apps">Завантаження застосунків…</string>

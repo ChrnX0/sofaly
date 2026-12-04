@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">%1$s abre %2$s mais rápido</string>
     <string name="elv_lp_mais_lento">%1$s abre %2$s mais devagar</string>
     <string name="elv_lp_igual">Sem diferença que dê para medir</string>
-    <string name="elv_agora">agora mesmo</string>
     <string name="elv_sem_quedas">Nenhuma queda ou travada em %1$d dias</string>
     <string name="elv_reserva">%1$s caiu. Tocando %2$s no lugar.</string>
     <string name="elv_zap_solte">Solte para assistir</string>

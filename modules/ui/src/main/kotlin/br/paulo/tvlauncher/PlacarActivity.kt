@@ -35,15 +35,17 @@ class PlacarActivity : Activity() {
         // tudo de uma vez sem rolar. Antes: uma coluna de linhas esticada nos 960 dp.
         tela = CardsScreen(this, getString(R.string.elv_placar_titulo), getString(R.string.elv_placar_sub))
         setContentView(tela.root)
-        // Sete arquivos de poucos centésimos de KB: ler na hora custa menos que um quadro e a tela já abre completa.
-        val linhas = runCatching { MedidasTv.linhas(this) }.getOrElse { Placar.linhas(Placar.Entradas()) }
-        val quedas = runCatching { VitaisTv.resumo30(this) }.getOrNull()
-        // Elevação 2.3: o que precisa de atenção vem antes dos pilares. Sem rede primeiro (abre na hora); depois, com a
-        // hora da internet (relógio errado), redesenha se mudou.
-        val falhas = runCatching { FalhasTv.atuais(this, comRede = false) }.getOrDefault(emptyList())
-        desenhar(linhas, quedas, falhas)
-        Fundo.rodar("placar-falhas") {
-            val comRede = runCatching { FalhasTv.atuais(this, comRede = true) }.getOrNull() ?: return@rodar
+        // Sete arquivos pequenos, mais as quedas e as falhas: lidos no fundo (caça 03/12/2026: eram lidos na thread da
+        // tela, e o pendrive/disco lento travava a abertura); a tela aparece com eles numa vez só.
+        val app = applicationContext
+        Fundo.rodar("placar-ler") {
+            val linhas = runCatching { MedidasTv.linhas(app) }.getOrElse { Placar.linhas(Placar.Entradas()) }
+            val quedas = runCatching { VitaisTv.resumo30(app) }.getOrNull()
+            // Elevação 2.3: o que precisa de atenção vem antes dos pilares. Sem rede primeiro (abre na hora); depois, com a
+            // hora da internet (relógio errado), redesenha se mudou.
+            val falhas = runCatching { FalhasTv.atuais(app, comRede = false) }.getOrDefault(emptyList())
+            runOnUiThread { if (!isDestroyed) desenhar(linhas, quedas, falhas) }
+            val comRede = runCatching { FalhasTv.atuais(app, comRede = true) }.getOrNull() ?: return@rodar
             if (comRede != falhas) runOnUiThread { if (!isDestroyed) desenhar(linhas, quedas, comRede) }
         }
     }

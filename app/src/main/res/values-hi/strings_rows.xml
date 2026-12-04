@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">चालू होने पर खोलें ✓ (बंद करें)</string>
     <string name="rw_detalhes">विवरण</string>
     <string name="rw_min">%1$d मिनट</string>
-    <string name="rw_ocioso_min">इतनी देर बाद निष्क्रिय</string>
-    <string name="rw_ocioso_opacidade">निष्क्रिय होने पर होम की अपारदर्शिता</string>
-    <string name="rw_ocioso_hora">निष्क्रिय होने पर बड़ी घड़ी</string>
     <string name="rw_tocar">चलाएँ</string>
     <string name="rw_pausar">रोकें</string>
     <string name="rw_proxima">अगला</string>

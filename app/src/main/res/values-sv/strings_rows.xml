@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Öppna vid start ✓ (ta bort)</string>
     <string name="rw_detalhes">Detaljer</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Vila efter</string>
-    <string name="rw_ocioso_opacidade">Startskärmens opacitet i vila</string>
-    <string name="rw_ocioso_hora">Stor klocka i vila</string>
     <string name="rw_tocar">Spela</string>
     <string name="rw_pausar">Pausa</string>
     <string name="rw_proxima">Nästa</string>

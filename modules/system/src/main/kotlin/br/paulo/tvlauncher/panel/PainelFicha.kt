@@ -48,6 +48,13 @@ object PainelFicha {
         } catch (e: Exception) { emptyMap() }.also { tabela = it }
     }
 
+    /**
+     * Lê a tabela agora (a 1ª leitura abre o JSON do APK e o da comunidade e junta os dois), para quem chama de uma
+     * thread de fundo. A HOME chama na filaApps (03/12/2026): o segurar OK num app da cruz pergunta o risco (menu
+     * "Congelar sob demanda") na thread da tela e pagava essa leitura no primeiro menu depois de abrir o launcher.
+     */
+    fun aquecer(ctx: Context) { tabela(ctx) }
+
     /** "Overlay": um pacote sem código, só com ajustes de aparência e de configuração de outro app ou do sistema. */
     private fun overlay(ai: ApplicationInfo): Boolean = (ai.sourceDir ?: "").contains("/overlay/")
 

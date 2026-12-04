@@ -37,7 +37,6 @@
     <string name="elv_lp_mais_rapido">%1$s se otevírá o %2$s rychleji</string>
     <string name="elv_lp_mais_lento">%1$s se otevírá o %2$s pomaleji</string>
     <string name="elv_lp_igual">Žádný dost velký rozdíl k měření</string>
-    <string name="elv_agora">právě teď</string>
     <string name="elv_sem_quedas">Žádné pády ani zamrznutí za %1$d dní</string>
     <string name="elv_reserva">%1$s vypadl. Místo toho se přehrává %2$s.</string>
     <string name="elv_zap_solte">Uvolněte pro sledování</string>

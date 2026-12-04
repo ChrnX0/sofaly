@@ -13,7 +13,15 @@ import br.paulo.tvlauncher.panel.QrCodigo
 class RelatarProblemaActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        val d = RelatarProblema.dados(this)
+        // Os dados do relato leem arquivos (erros, vitais, versões): no fundo; a tela se monta quando chegam (caça 03/12/2026).
+        val app = applicationContext
+        Fundo.rodar("relatar-dados") {
+            val d = RelatarProblema.dados(app)
+            runOnUiThread { if (!isFinishing && !isDestroyed) montar(d) }
+        }
+    }
+
+    private fun montar(d: RelatarProblema.Dados) {
         val r = RelatarProblema.rotulos(this)
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL

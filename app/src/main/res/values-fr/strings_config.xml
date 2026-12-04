@@ -120,7 +120,6 @@
     <string name="cl_protetor">Économiseur d’écran</string>
     <string name="cl_protetor_det">Temps d’inactivité avant l’économiseur</string>
     <string name="cl_desligar">Éteindre si inutilisée</string>
-    <string name="cl_desligar_det">Du son en lecture dans n’importe quelle app compte comme utilisation (jusqu’à 3 h sans appui sur une touche) ; prévient 60 s avant</string>
     <string name="cl_visita_det">Masque le profil, l’agenda et les apps que vous choisissez</string>
     <string name="cl_apps_visita">Apps masquées en mode invité</string>
     <string name="cl_carregando_apps">Chargement des apps…</string>

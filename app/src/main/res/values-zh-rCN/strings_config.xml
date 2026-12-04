@@ -120,7 +120,6 @@
     <string name="cl_protetor">屏保</string>
     <string name="cl_protetor_det">屏保启动前的空闲时间</string>
     <string name="cl_desligar">空闲时关机</string>
-    <string name="cl_desligar_det">任何应用正在播放的声音都算作使用（最多 3 小时无按键）；关机前 60 秒提醒</string>
     <string name="cl_visita_det">隐藏个人资料、日历和你选择的应用</string>
     <string name="cl_apps_visita">访客模式下隐藏的应用</string>
     <string name="cl_carregando_apps">正在加载应用…</string>
