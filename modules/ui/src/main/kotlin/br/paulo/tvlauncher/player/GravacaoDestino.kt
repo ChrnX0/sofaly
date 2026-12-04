@@ -21,7 +21,7 @@ import java.io.OutputStream
  * Onde a gravação vai parar (14/11/2026, decisão do dono): o pendrive ou disco no hub USB; sem ele ligado, uma pasta
  * da rede que o dono escolheu. 20/11/2026: a pessoa escolhe o lugar na hora de gravar ([opcoes]), entre os pendrives e
  * todas as pastas do "Na rede" que aceitam gravação (SMB, FTP/FTPS, SFTP). A memória da TV nunca (1,8 GB livres; uma hora de canal ocupa até 3,6 GB).
- * Tudo dentro da pasta "OneTV-gravacoes".
+ * Tudo dentro da pasta "Sofaly-gravacoes"; as gravações antigas da pasta "OneTV-gravacoes" continuam aparecendo e tocando (só se lê dela).
  */
 object GravacaoDestino {
     private const val PREFS = "gravacao"
@@ -177,17 +177,27 @@ object GravacaoDestino {
         ?: interna()?.let { ctx.getString(R.string.grv_memoria_tv) }
 
     private class Local(override val nome: String, private val dir: File, override val id: String) : Destino {
+        /** A pasta de antes (OneTV-gravacoes), irmã da nova: só leitura. */
+        private val legado = File(dir.parentFile, GravacaoRegras.PASTA_LEGADA)
+        private fun valido(n: String) = require(n.isNotEmpty() && '/' !in n && n != "." && n != "..") { "nome inválido" }
+        /** Onde se grava: sempre a pasta nova. */
+        private fun novo(n: String): File { valido(n); return File(dir, n) }
+        /** Onde se lê/apaga: a pasta nova; se o arquivo só existe na antiga, a antiga. */
         private fun arquivo(n: String): File {
-            require(n.isNotEmpty() && '/' !in n && n != "." && n != "..") { "nome inválido" }
-            return File(dir, n)
+            val f = novo(n)
+            if (f.exists()) return f
+            return File(legado, n).takeIf { it.isFile } ?: f
         }
         override fun livre(): Long = (if (dir.exists()) dir else dir.parentFile ?: dir).usableSpace
         override fun abrir(arquivo: String): OutputStream {
             if (!dir.isDirectory && !dir.mkdirs()) throw IOException("não criei a pasta no pendrive")
-            return FileOutputStream(arquivo(arquivo)).buffered(256 * 1024)
+            return FileOutputStream(novo(arquivo)).buffered(256 * 1024)
         }
-        override fun listar(): List<Item> = dir.listFiles()?.filter { it.isFile && it.name.endsWith(GravacaoRegras.EXTENSAO) }
-            ?.map { Item(it.name, it.length(), it.lastModified()) }.orEmpty()
+        override fun listar(): List<Item> {
+            fun de(d: File) = d.listFiles()?.filter { it.isFile && it.name.endsWith(GravacaoRegras.EXTENSAO) }
+                ?.map { Item(it.name, it.length(), it.lastModified()) }.orEmpty()
+            return GravacaoRegras.mesclarPastas(de(dir), de(legado)) { it.nome }
+        }
         override fun apagar(arquivo: String) { arquivo(arquivo).delete() }
         override fun uri(arquivo: String): String = Uri.fromFile(arquivo(arquivo)).toString()
         override fun ler(arquivo: String): java.io.InputStream = java.io.FileInputStream(arquivo(arquivo))
@@ -195,16 +205,20 @@ object GravacaoDestino {
         override fun close() {}
     }
 
-    /** Uma pasta do "Na rede" (SMB, FTP/FTPS ou SFTP), tudo dentro de "OneTV-gravacoes". */
+    /** Uma pasta do "Na rede" (SMB, FTP/FTPS ou SFTP), tudo dentro de "Sofaly-gravacoes" (e leitura da "OneTV-gravacoes" de antes). */
     private class Rede(private val c: ContaMidia) : Destino {
         private val p = Pastas.abrir(c)
         private val g = p as? PastaGravavel ?: run { runCatching { p.close() }; throw IOException("não grava em ${c.tipo}") }
         private val base = MidiaContas.juntar(Pastas.inicio(c), GravacaoRegras.PASTA)
+        private val baseLegada = MidiaContas.juntar(Pastas.inicio(c), GravacaoRegras.PASTA_LEGADA)
         private var pastaCriada = false
-        private fun caminho(n: String): String {
-            require(n.isNotEmpty() && '/' !in n && '\\' !in n && n != "." && n != "..") { "nome inválido" }
-            return MidiaContas.juntar(base, n)
-        }
+        /** Nomes que só existem na pasta antiga (preenchido por [listar]); o resto vive na nova. */
+        private val soNoLegado = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+        private fun valido(n: String) = require(n.isNotEmpty() && '/' !in n && '\\' !in n && n != "." && n != "..") { "nome inválido" }
+        /** Onde se grava: sempre a pasta nova. */
+        private fun caminho(n: String): String { valido(n); return MidiaContas.juntar(base, n) }
+        /** Onde se lê/apaga: a antiga só se [listar] viu o arquivo só lá. */
+        private fun leitura(n: String): String { valido(n); return MidiaContas.juntar(if (n in soNoLegado) baseLegada else base, n) }
         override val nome get() = c.nome
         override val id get() = CONTA + c.id
         override fun livre(): Long = runCatching { g.livre(base) }.getOrDefault(Long.MAX_VALUE)
@@ -212,13 +226,20 @@ object GravacaoDestino {
             if (!pastaCriada) { g.criarPastas(base); pastaCriada = true }
             return g.escrever(caminho(arquivo))
         }
-        override fun listar(): List<Item> = runCatching {
-            p.listar(base).filter { !it.pasta && it.nome.endsWith(GravacaoRegras.EXTENSAO) }.map { Item(it.nome, it.tamanho, 0L) }
-        }.getOrDefault(emptyList())
-        override fun apagar(arquivo: String) { runCatching { g.apagar(caminho(arquivo)) } }
-        override fun uri(arquivo: String): String = Pastas.uri(c, caminho(arquivo))
-        override fun ler(arquivo: String): java.io.InputStream = p.ler(caminho(arquivo), 0)
-        override fun tamanho(arquivo: String): Long = p.tamanho(caminho(arquivo))
+        override fun listar(): List<Item> {
+            fun de(b: String) = runCatching {
+                p.listar(b).filter { !it.pasta && it.nome.endsWith(GravacaoRegras.EXTENSAO) }.map { Item(it.nome, it.tamanho, 0L) }
+            }.getOrDefault(emptyList())
+            val novas = de(base)
+            val antigas = de(baseLegada)
+            val nomesNovos = novas.map { it.nome }.toSet()
+            soNoLegado.clear(); soNoLegado.addAll(antigas.map { it.nome }.filter { it !in nomesNovos })
+            return GravacaoRegras.mesclarPastas(novas, antigas) { it.nome }
+        }
+        override fun apagar(arquivo: String) { runCatching { g.apagar(leitura(arquivo)) } }
+        override fun uri(arquivo: String): String = Pastas.uri(c, leitura(arquivo))
+        override fun ler(arquivo: String): java.io.InputStream = p.ler(leitura(arquivo), 0)
+        override fun tamanho(arquivo: String): Long = p.tamanho(leitura(arquivo))
         override fun close() = p.close()
     }
 }

@@ -30,7 +30,7 @@ object CloudCopyRules {
     /** Box: abaixo disso não há envio em partes (o próprio Box recusa); vai num envio só. */
     const val BOX_MINIMO_PARTES = 20L * 1024 * 1024
     const val MAX_TENTATIVAS = 5
-    const val PASTA = "OneTV-gravacoes"
+    const val PASTA = GravacaoRegras.PASTA   // só se escreve na pasta nova; as cópias antigas ficam onde estão
 
     /** Os pedaços de um arquivo de [total] bytes: (início, fim inclusive). */
     fun pedacos(total: Long, tamanho: Long = PEDACO): List<LongRange> {
@@ -87,7 +87,7 @@ object CloudCopyRules {
 /**
  * Copiar a gravação para a nuvem ao terminar (pedido do dono, 20/11/2026): Google Drive (a conta do backup, com
  * drive.file), OneDrive (pasta do app, em Aplicativos), Dropbox e Box (contas do "Na rede"; Dropbox e Box só escrevem
- * se o app do dono tem a permissão de escrita marcada). Pasta "OneTV-gravacoes". Envio em pedaços de 10 MiB, cada um
+ * se o app do dono tem a permissão de escrita marcada). Pasta "Sofaly-gravacoes". Envio em pedaços de 10 MiB, cada um
  * com até 3 tentativas; a parte inteira volta para a fila se cair, até 5 vezes. "Apagar daqui depois" só apaga a
  * cópia local quando a da nuvem terminou.
  *
@@ -273,7 +273,7 @@ object RecordingCloudCopy {
         }
     }
 
-    // ---------------------------------------------------------------- Dropbox (/OneTV-gravacoes)
+    // ---------------------------------------------------------------- Dropbox (/Sofaly-gravacoes)
 
     private const val DBX = "https://content.dropboxapi.com/2/files/upload_session"
 
@@ -296,7 +296,7 @@ object RecordingCloudCopy {
         if (fim.codigo !in 200..299) falha(fim, "Dropbox")
     }
 
-    // ---------------------------------------------------------------- Box (pasta OneTV-gravacoes na raiz)
+    // ---------------------------------------------------------------- Box (pasta Sofaly-gravacoes na raiz)
 
     private const val BOX_UP = "https://upload.box.com/api/2.0/files"
 
@@ -361,7 +361,7 @@ object RecordingCloudCopy {
 
     private fun drive(ctx: Context, nome: String, total: Long, e: InputStream) {
         val token = DriveBackup.acesso(ctx)
-        val pasta = DriveBackup.pasta(ctx, token, CloudCopyRules.PASTA, "drive_pasta_gravacoes")
+        val pasta = DriveBackup.pasta(ctx, token, CloudCopyRules.PASTA, "drive_pasta_gravacoes_sofaly")   // chave nova: a antiga guarda o id da pasta OneTV-gravacoes
         val ini = http("${DriveRegras.UPLOAD}?uploadType=resumable", "POST", mapOf("Authorization" to "Bearer $token",
             "Content-Type" to "application/json; charset=UTF-8", "X-Upload-Content-Type" to "video/mp2t",
             "X-Upload-Content-Length" to total.toString()),
