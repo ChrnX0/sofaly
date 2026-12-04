@@ -114,6 +114,16 @@ object Extras {
     val CHAVES_FAMILIA: Set<Chave> = setOf(Chave.HORA_DORMIR, Chave.MODO_SIMPLES, Chave.TEMPO_TELA)
 
     /**
+     * Chaves que só agem com o Device Owner e não têm outro caminho: a janela de atualização (setSystemUpdatePolicy) e o
+     * diário de DNS (setNetworkLoggingEnabled). Sem dono o ExtrasDO.aplicar volta cedo; a TV e o painel dizem isso ao
+     * lado da chave (caça 03/12/2026). Travar críticos fica fora: sem dono vai pelo shell próprio (TravaSemDono).
+     */
+    val OWNER_ONLY: Set<Chave> = setOf(Chave.JANELA_OTA, Chave.DIARIO_DNS)
+
+    /** A chave [c] precisa do aviso "precisa do Device Owner"? Só quando o launcher não é o dono ([owner] = false). */
+    fun needsOwnerNote(c: Chave, owner: Boolean): Boolean = !owner && c in OWNER_ONLY
+
+    /**
      * A tela da TV deve pedir o PIN para mudar [c]? Só se houver PIN no painel ([temPin]; sem PIN não há o que pedir).
      * Exceção: as [CHAVES_FAMILIA] (hora de dormir, modo simples, tempo de tela) só pedem ao DESLIGAR ([ligadoAgora] = true); ligar é a direção segura.
      */

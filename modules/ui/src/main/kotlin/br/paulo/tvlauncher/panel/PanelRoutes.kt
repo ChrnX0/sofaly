@@ -396,7 +396,7 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         }
         // QR do endereço público do MCP (aba "Conectar uma IA"): abrir no celular e colar no app da IA.
         "/api/mcp/qr-endereco" -> if (req.metodo == "GET") {
-            val nome = TunelTailscale.nome(app) ?: return erro(404, "o endereço ainda não existe (ligue o acesso na aba Claude)")
+            val nome = TunelTailscale.nome(app) ?: return erro(404, "o endereço ainda não existe (ligue em Acesso remoto › Claude pela internet (MCP))")
             return Resposta(200, "image/png", QrCodigo.png("https://$nome/mcp"))
         }
         // Foto da bolinha do perfil (FotoPerfil.kt, 13/11/2026). O perfil tem de ser um dos perfis desta TV (contas

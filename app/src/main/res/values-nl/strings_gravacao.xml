@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">\"%1$s\" verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
     <string name="grv_reserva_secao">Zonder usb-stick</string>
     <string name="grv_reserva">Netwerkmap</string>
-    <string name="grv_reserva_explica">Waar opnemen als er geen usb-stick is aangesloten (een Windows- of NAS-map uit “Op het netwerk”)</string>
+    <string name="grv_reserva_explica">Waar opnemen als er geen usb-stick is aangesloten (een Windows- of NAS-map uit “Netwerk”)</string>
     <string name="grv_nenhuma">Geen</string>
     <string name="grv_onde_pergunta">Waar opnemen?</string>
-    <string name="grv_sem_smb">Voeg eerst een netwerkmap toe (Windows/NAS, FTP of SFTP) in Op het netwerk.</string>
+    <string name="grv_sem_smb">Voeg eerst een netwerkmap toe (Windows/NAS, FTP of SFTP) in Netwerk.</string>
     <string name="grv_amanha">Morgen</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">kijken</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">%1$d wachten</string>
     <string name="grv_apagar_depois">Hier verwijderen na het kopiëren</string>
     <string name="grv_apagar_depois_explica">Maakt de usb-stick of map vrij zodra de kopie in de cloud compleet is</string>
-    <string name="grv_sem_nuvem">Log in bij OneDrive, Dropbox of Box in Op het netwerk, of verbind Google Drive in Automatische back-up.</string>
+    <string name="grv_sem_nuvem">Log in bij OneDrive, Dropbox of Box in Netwerk, of verbind Google Drive in Automatische back-up.</string>
     <string name="grv_memoria_tv">Tv-opslag</string>
 </resources>

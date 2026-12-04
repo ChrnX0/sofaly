@@ -166,6 +166,7 @@ object DesempenhoTv {
                 parcial.quadro(ms)
                 if (abriu != 0L) {
                     abriuEm = 0L
+                    StartupTrace.primeiroQuadro()   // a abertura a frio em etapas termina aqui (só a primeira conta)
                     val abertura = (SystemClock.uptimeMillis() - abriu).toInt()
                     parcial.abertura(abertura)
                     // Experimento noturno da Sofy (ideia 36): cada abertura da HOME mede a noite que passou.

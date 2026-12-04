@@ -32,7 +32,6 @@
     <string name="cruz_tocando">再生中: %1$s</string>
     <string name="cruz_precisa_internet">インターネットが必要です</string>
     <string name="cruz_ambiente">スクリーンセーバー</string>
-    <string name="cruz_ambiente_det">2分操作がないとアートと大きな時計だけになります</string>
     <string name="cruz_paralaxe">アートの動き</string>
     <string name="cruz_paralaxe_det">移動するとアートが少しスライドします</string>
     <string name="cruz_quem">誰が見ていますか？</string>

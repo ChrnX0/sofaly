@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">เปิดเมื่อเปิดเครื่อง ✓ (เอาออก)</string>
     <string name="rw_detalhes">รายละเอียด</string>
     <string name="rw_min">%1$d นาที</string>
-    <string name="rw_ocioso_min">พักหลังจาก</string>
-    <string name="rw_ocioso_opacidade">ความทึบของหน้าหลักขณะพัก</string>
-    <string name="rw_ocioso_hora">นาฬิกาใหญ่ขณะพัก</string>
     <string name="rw_tocar">เล่น</string>
     <string name="rw_pausar">หยุดชั่วคราว</string>
     <string name="rw_proxima">ถัดไป</string>

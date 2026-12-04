@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">Ștergeți \"%1$s\"? Acțiunea nu poate fi anulată.</string>
     <string name="grv_reserva_secao">Fără stick USB</string>
     <string name="grv_reserva">Folder din rețea</string>
-    <string name="grv_reserva_explica">Unde să se înregistreze când nu e introdus niciun stick USB (un folder Windows sau NAS din „În rețea”)</string>
+    <string name="grv_reserva_explica">Unde să se înregistreze când nu e introdus niciun stick USB (un folder Windows sau NAS din „Rețea”)</string>
     <string name="grv_nenhuma">Niciunul</string>
     <string name="grv_onde_pergunta">Unde să se înregistreze?</string>
-    <string name="grv_sem_smb">Adăugați mai întâi un folder din rețea (Windows/NAS, FTP sau SFTP) în În rețea.</string>
+    <string name="grv_sem_smb">Adăugați mai întâi un folder din rețea (Windows/NAS, FTP sau SFTP) în „Rețea”.</string>
     <string name="grv_amanha">Mâine</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">vizionează</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">%1$d în așteptare</string>
     <string name="grv_apagar_depois">Șterge aici după copiere</string>
     <string name="grv_apagar_depois_explica">Eliberează stickul USB sau folderul după ce copia în cloud e completă</string>
-    <string name="grv_sem_nuvem">Conectați-vă la OneDrive, Dropbox sau Box în În rețea, sau conectați Google Drive în Copie de siguranță automată.</string>
+    <string name="grv_sem_nuvem">Conectați-vă la OneDrive, Dropbox sau Box în „Rețea”, sau conectați Google Drive în Copie de siguranță automată.</string>
     <string name="grv_memoria_tv">Stocarea TV-ului</string>
 </resources>

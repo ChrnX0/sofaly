@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Sonando: %1$s</string>
     <string name="cruz_precisa_internet">Necesita internet</string>
     <string name="cruz_ambiente">Salvapantallas</string>
-    <string name="cruz_ambiente_det">Tras 2 min quieta, solo quedan el arte y la hora grande</string>
     <string name="cruz_paralaxe">Arte en movimiento</string>
     <string name="cruz_paralaxe_det">El arte se desliza un poco al moverte</string>
     <string name="cruz_quem">¿Quién está viendo?</string>

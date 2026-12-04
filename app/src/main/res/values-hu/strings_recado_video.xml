@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Videó tőle: %1$s</string>
     <string name="vid_mural">videót küldött</string>
-    <string name="vid_onde">Megtekintés: Beállítások › Család › Családi videók.</string>
+    <string name="vid_onde">Megtekintés: %1$s.</string>
     <string name="vid_depois">Később</string>
     <string name="vid_assistir">Megtekintés</string>
     <string name="vid_lista">Családi videók</string>

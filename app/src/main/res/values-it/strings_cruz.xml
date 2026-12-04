@@ -32,7 +32,6 @@
     <string name="cruz_tocando">In riproduzione: %1$s</string>
     <string name="cruz_precisa_internet">Serve internet</string>
     <string name="cruz_ambiente">Salvaschermo</string>
-    <string name="cruz_ambiente_det">Dopo 2 min ferma restano solo l’immagine e l’ora grande</string>
     <string name="cruz_paralaxe">Immagine in movimento</string>
     <string name="cruz_paralaxe_det">L’immagine scorre un po’ mentre ti muovi</string>
     <string name="cruz_quem">Chi sta guardando?</string>

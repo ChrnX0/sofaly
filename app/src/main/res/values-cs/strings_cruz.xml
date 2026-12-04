@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Přehrává se: %1$s</string>
     <string name="cruz_precisa_internet">Vyžaduje internet</string>
     <string name="cruz_ambiente">Spořič obrazovky</string>
-    <string name="cruz_ambiente_det">Po 2 min nečinnosti zůstane jen obrázek a velké hodiny</string>
     <string name="cruz_paralaxe">Pohyblivý obrázek</string>
     <string name="cruz_paralaxe_det">Obrázek se při pohybu mírně posouvá</string>
     <string name="cruz_quem">Kdo se dívá?</string>

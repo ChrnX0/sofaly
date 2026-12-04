@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Deschide la pornire ✓ (elimină)</string>
     <string name="rw_detalhes">Detalii</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Inactiv după</string>
-    <string name="rw_ocioso_opacidade">Opacitatea ecranului principal în inactivitate</string>
-    <string name="rw_ocioso_hora">Ceas mare în inactivitate</string>
     <string name="rw_tocar">Redă</string>
     <string name="rw_pausar">Pauză</string>
     <string name="rw_proxima">Următoarea</string>

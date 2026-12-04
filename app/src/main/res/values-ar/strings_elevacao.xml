@@ -33,7 +33,6 @@
     <string name="elv_lp_mais_rapido">%1$s يُفتح أسرع بـ %2$s</string>
     <string name="elv_lp_mais_lento">%1$s يُفتح أبطأ بـ %2$s</string>
     <string name="elv_lp_igual">لا فرق يمكن قياسه</string>
-    <string name="elv_agora">الآن</string>
     <string name="elv_sem_quedas">لا أعطال ولا تجمّد خلال %1$d يومًا</string>
     <string name="elv_reserva">توقفت %1$s. يتم تشغيل %2$s بدلًا منها.</string>
     <string name="elv_zap_solte">اترك الزر للمشاهدة</string>

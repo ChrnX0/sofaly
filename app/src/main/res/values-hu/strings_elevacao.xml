@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">%1$s %2$s-mal gyorsabban nyílik meg</string>
     <string name="elv_lp_mais_lento">%1$s %2$s-mal lassabban nyílik meg</string>
     <string name="elv_lp_igual">Nincs mérhetően nagy különbség</string>
-    <string name="elv_agora">az imént</string>
     <string name="elv_sem_quedas">Nem volt összeomlás vagy lefagyás %1$d nap alatt</string>
     <string name="elv_reserva">%1$s kiesett. Helyette ez megy: %2$s.</string>
     <string name="elv_zap_solte">Engedje el a megtekintéshez</string>

@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">Pokazuj streszczenia „Poprzednio”</string>
     <string name="idade_titulo">Maksymalny wiek w trybie dziecięcym</string>
     <string name="idade_det">Filmy i seriale z kategorią wiekową do tego wieku pojawiają się z każdej kategorii (klasyfikacja TMDB). Bez klasyfikacji tylko w kategoriach dziecięcych.</string>
+    <string name="idade_det_trakt">Filmy i seriale z kategorią wiekową do tego wieku pojawiają się z każdej kategorii (amerykańska klasyfikacja z Trakt). Bez klasyfikacji tylko w kategoriach dziecięcych.</string>
+    <string name="idade_det_sem_fonte">Ta wersja nie może sprawdzić wieku (brak usługi klasyfikacji): widać tylko tytuły z kategorii dziecięcych.</string>
     <string name="idade_so_categorias">Tylko kategorie dziecięce</string>
     <string name="idade_livre">Bez ograniczeń</string>
     <string name="idade_anos">Do %1$d lat</string>

@@ -79,8 +79,9 @@ object Perfil {
     }
 
     fun definirAtiva(contexto: Context, conta: String) {
-        // commit (e não apply): o aviso e a HOME leem logo em seguida, e o arquivo dos dados vem junto.
-        contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(CHAVE_ATIVO, conta).commit()
+        // O aviso e a HOME leem logo em seguida: apply() já muda a memória na hora (só este processo lê estas
+        // preferências), sem o fsync do commit() na thread da tela (caça 03/12/2026). O arquivo dos dados vem junto.
+        contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(CHAVE_ATIVO, conta).apply()
         sincronizarDados(contexto, conta)
     }
 
@@ -89,7 +90,7 @@ object Perfil {
      * primeiro da lista (ou a nenhum) e os dados voltam ao compartilhado.
      */
     fun limparAtiva(contexto: Context) {
-        contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(CHAVE_ATIVO).commit()
+        contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(CHAVE_ATIVO).apply()
         sincronizarDados(contexto, null)
     }
 
@@ -105,26 +106,65 @@ object Perfil {
      */
     fun chaveDados(contexto: Context): String = PerfilDados.chaveAtiva(contexto)
 
-    @Volatile private var chaveGravada: String? = null
+    /**
+     * A última chave mandada para a fila ([sincronizarDados]); null = conferir o arquivo de novo. Não é a chave já
+     * gravada: com a gravação em segundo plano, "A -> B -> A" depressa comparava A com a gravada (ainda A), não mandava
+     * nada e o arquivo terminava em B com o perfil A ativo (revisão da caça 03/12/2026).
+     */
+    private var chavePedida: String? = null
+    private val travaPedida = Any()
+
+    /**
+     * Grava o arquivo dos dados fora da thread de quem chama (a troca vem de cliques e da HOME; caça 03/12/2026), numa
+     * fila de uma thread só: duas trocas seguidas chegam ao arquivo na ordem. Enquanto isso, [PerfilDados.chaveAtiva]
+     * deste processo já responde a chave nova ([PerfilDados.indoGravar]).
+     */
+    private val filaDados by lazy {
+        java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "perfil-dados").apply { isDaemon = true } }
+    }
 
     /**
      * Grava a chave do perfil dos dados se mudou: a da [conta], ou "" em modo visita / sem conta. Escrita atômica
-     * (temporário + troca de nome). Chamada pela troca de perfil, pelo modo visita e por [ativa].
+     * (temporário + troca de nome), em segundo plano. Chamada pela troca de perfil, pelo modo visita e por [ativa].
      */
     fun sincronizarDados(contexto: Context, conta: String?) {
         val chave = PerfilDados.chaveDoPerfil(conta, ModoVisita.ativo(contexto))
-        if (chave == chaveGravada) return
-        runCatching {
-            val pasta = contexto.filesDir
-            if (chave == chaveDados(contexto)) { chaveGravada = chave; return }
-            val tmp = File(pasta, PerfilDados.ARQUIVO_ATIVO + ".tmp")
-            tmp.writeText(chave)
-            if (tmp.renameTo(File(pasta, PerfilDados.ARQUIVO_ATIVO))) chaveGravada = chave
-            Log.i(TAG, "perfil dos dados: " + chave.ifEmpty { "(compartilhado)" })
-            // O tema do sistema é por perfil: quem entra vê o seu (e o foco do tema, se ninguém escolheu outro).
-            br.paulo.tvlauncher.settings.FocusStyle.ler(contexto)
-        }.onFailure { Log.w(TAG, "não gravou o perfil dos dados: ${it.javaClass.simpleName}") }
+        val app = contexto.applicationContext ?: contexto
+        // Na trava: duas trocas seguidas (HOME e agenda) entram na fila na mesma ordem em que marcam a chave pendente.
+        synchronized(travaPedida) {
+            if (chave == chavePedida) return
+            chavePedida = chave
+            val marca = PerfilDados.indoGravar(app, chave)
+            try {
+                filaDados.execute {
+                    var ok = false
+                    try { ok = gravarDados(app, chave) } finally {
+                        // Não gravou: a próxima chamada tenta de novo (como antes, quando só a gravada contava).
+                        if (!ok) synchronized(travaPedida) { if (chavePedida == chave) chavePedida = null }
+                        PerfilDados.gravou(marca)
+                    }
+                }
+            } catch (e: Exception) {
+                chavePedida = null; PerfilDados.gravou(marca)
+                Log.w(TAG, "não gravou o perfil dos dados: ${e.javaClass.simpleName}"); return
+            }
+        }
+        // O tema do sistema é por perfil: quem entra vê o seu (e o foco do tema, se ninguém escolheu outro). Sem disco: a
+        // chave vem da memória ([PerfilDados.indoGravar]) e o resto das preferências.
+        runCatching { br.paulo.tvlauncher.settings.FocusStyle.ler(app) }
     }
+
+    /** Grava [chave] no arquivo dos dados (só na [filaDados]). true = o arquivo tem a chave. */
+    private fun gravarDados(app: Context, chave: String): Boolean = runCatching {
+        val pasta = app.filesDir
+        val arquivo = File(pasta, PerfilDados.ARQUIVO_ATIVO)
+        if (chave == PerfilDados.lerChave(runCatching { arquivo.readText() }.getOrNull())) return@runCatching true
+        val tmp = File(pasta, PerfilDados.ARQUIVO_ATIVO + ".tmp")
+        tmp.writeText(chave)
+        val ok = tmp.renameTo(arquivo)
+        Log.i(TAG, "perfil dos dados: " + chave.ifEmpty { "(compartilhado)" })
+        ok
+    }.onFailure { Log.w(TAG, "não gravou o perfil dos dados: ${it.javaClass.simpleName}") }.getOrDefault(false)
 
     /** "fulano@gmail.com" -> "fulano". */
     fun usuario(conta: String): String = conta.substringBefore('@')

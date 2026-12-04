@@ -9,9 +9,6 @@
     <string name="rw_ao_ligar_tirar">Abrir ao ligar a TV ✓ (desligar)</string>
     <string name="rw_detalhes">Detalhes do app</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Ocioso depois de</string>
-    <string name="rw_ocioso_opacidade">Opacidade da tela inicial ociosa</string>
-    <string name="rw_ocioso_hora">Hora grande no modo ocioso</string>
     <string name="rw_tocar">Tocar</string>
     <string name="rw_pausar">Pausar</string>
     <string name="rw_proxima">Próxima</string>

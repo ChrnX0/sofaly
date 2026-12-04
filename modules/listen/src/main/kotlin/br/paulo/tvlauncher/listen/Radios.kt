@@ -29,7 +29,7 @@ object Radios {
     const val LIMITE = 60
     const val RAIO_PERTO_M = 100_000
     /** Reserva se a lista de espelhos não vier. Nomes, não IPs: o certificado é do nome. */
-    val RESERVA = listOf("de1.api.radio-browser.info", "de2.api.radio-browser.info", "fi1.api.radio-browser.info")
+    val RESERVA = listOf("de1.api.radio-browser.info", "de2.api.radio-browser.info")
     /** Gêneros mais comuns no catálogo (tags), na ordem em que aparecem na tela. */
     val GENEROS = listOf("sertanejo", "mpb", "gospel", "news", "talk", "pop", "rock", "jazz", "classical", "samba", "pagode",
         "forro", "funk", "electronic", "80s", "oldies", "country", "latin", "reggae", "sports", "kids")

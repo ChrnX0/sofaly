@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Åbn ved opstart ✓ (fjern)</string>
     <string name="rw_detalhes">Detaljer</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Inaktiv efter</string>
-    <string name="rw_ocioso_opacidade">Startskærmens uigennemsigtighed ved inaktivitet</string>
-    <string name="rw_ocioso_hora">Stort ur ved inaktivitet</string>
     <string name="rw_tocar">Afspil</string>
     <string name="rw_pausar">Pause</string>
     <string name="rw_proxima">Næste</string>

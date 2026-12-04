@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Açılışta başlat ✓ (kapat)</string>
     <string name="rw_detalhes">Ayrıntılar</string>
     <string name="rw_min">%1$d dk</string>
-    <string name="rw_ocioso_min">Boşta kalma süresi</string>
-    <string name="rw_ocioso_opacidade">Boştayken ana ekran opaklığı</string>
-    <string name="rw_ocioso_hora">Boştayken büyük saat</string>
     <string name="rw_tocar">Oynat</string>
     <string name="rw_pausar">Duraklat</string>
     <string name="rw_proxima">Sonraki</string>

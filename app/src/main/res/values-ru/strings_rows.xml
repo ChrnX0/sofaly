@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Запускать при включении ✓ (выключить)</string>
     <string name="rw_detalhes">Подробнее</string>
     <string name="rw_min">%1$d мин</string>
-    <string name="rw_ocioso_min">Покой через</string>
-    <string name="rw_ocioso_opacidade">Прозрачность главного экрана в покое</string>
-    <string name="rw_ocioso_hora">Большие часы в покое</string>
     <string name="rw_tocar">Воспроизвести</string>
     <string name="rw_pausar">Пауза</string>
     <string name="rw_proxima">Следующий</string>

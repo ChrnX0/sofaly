@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Vidéo de %1$s</string>
     <string name="vid_mural">a envoyé une vidéo</string>
-    <string name="vid_onde">Pour regarder : Réglages › Famille › Vidéos de la famille.</string>
+    <string name="vid_onde">Pour regarder : %1$s.</string>
     <string name="vid_depois">Plus tard</string>
     <string name="vid_assistir">Regarder</string>
     <string name="vid_lista">Vidéos de la famille</string>

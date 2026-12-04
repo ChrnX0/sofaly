@@ -151,6 +151,26 @@
     "highlights_title": "Feita para a casa inteira",
     "highlights": [
       [
+        "bell",
+        "Uma ilha que sabe das coisas",
+        "No topo do ecrã, a hora transforma-se numa ilha: o que está a tocar, o próximo alarme, a campainha e o lembrete do dia aparecem ali, e depois ela volta a ser só a hora."
+      ],
+      [
+        "moon",
+        "Um descanso que dá gosto",
+        "Com a TV parada, o ecrã inicial desaparece e fica a imagem de fundo com a ilha: a hora, o tempo e o que importa agora. Depois escurece devagar até a TV adormecer."
+      ],
+      [
+        "speaker",
+        "Sons para adormecer",
+        "Ruído branco, rosa ou castanho gerado na própria TV, sem internet. Começa baixo e desaparece devagar no fim do temporizador."
+      ],
+      [
+        "cast",
+        "Transmitir para outra TV",
+        "O canal em direto ou a rádio que está a tocar passa para outra TV da casa, pelo telemóvel ou pelo painel. Pelo painel vão também fotos e vídeos."
+      ],
+      [
         "access",
         "Para os avós também",
         "Letra grande, um ecrã fácil que fala o nome da app, alto contraste e leitor de ecrã. Em 27 línguas."
@@ -159,26 +179,6 @@
         "alarm",
         "Acorda consigo",
         "O despertador liga a TV sozinho, sobe o volume devagar e abre o Bom dia: hora, clima e agenda."
-      ],
-      [
-        "house",
-        "Cuida da casa",
-        "Luzes, cenas e a campainha do Home Assistant na TV. Desliga sozinha quando todos saem."
-      ],
-      [
-        "phone",
-        "Fala com o telemóvel",
-        "Comando, introduza e mande recados pelo telemóvel ou computador da casa, protegidos por PIN."
-      ],
-      [
-        "sun",
-        "Clima de verdade",
-        "O tempo de agora vem do aeroporto mais perto: medido, não chutado. Previsão de 9 dias com um OK."
-      ],
-      [
-        "lock",
-        "Se cuida sozinha",
-        "Backup trancado todas as noites, manutenção de madrugada e um diagnóstico que explica o que deu errado."
       ]
     ],
     "chapters_title": "Tudo o que ela faz, organizado como ela",
@@ -200,7 +200,7 @@
       ],
       [
         "Preciso de computador para instalar?",
-        "Não. Instale pela Google Play na própria TV e siga o passo a passo com o comando."
+        "Não. Na própria TV, abra a app Downloader, introduza o código 6566820 e siga os passos com o comando."
       ],
       [
         "As minhas apps continuam?",
@@ -546,9 +546,9 @@
       "Ecrã inicial › Clima."
     ],
     "screensaver": [
-      "Um protetor que vale a pena",
-      "Uma fotografia, ou os seus próprios vídeos, ocupa o ecrã com a hora grande e, por baixo, a data, o tempo e a probabilidade de chuva. Ao lado da hora, um cartão mostra o que importa agora, como a ilha do ecrã inicial: a campainha, o próximo alarme, um lembrete, a música a tocar ou um aniversário. O ecrã escurece devagar até a TV adormecer.",
-      "Ecrã e energia › Protetor de ecrã."
+      "Um descanso de ecrã que vale a pena",
+      "Com a TV parada, o ecrã inicial desaparece e fica a imagem de fundo com a ilha: a hora, o tempo e o que importa agora. Depois escurece devagar até a TV adormecer. Qualquer tecla volta.",
+      "Ecrã e energia › Descanso de ecrã."
     ],
     "photos": [
       "Suas fotos no protetor",
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Rádio e podcasts",
-        "Rádios do mundo inteiro e os seus podcasts, com leitor em ecrã inteiro.",
+        "Rádios do mundo inteiro, os seus podcasts e sons para adormecer, com leitor em ecrã inteiro.",
         [
           "A tocar agora",
           "Rádio em direto",

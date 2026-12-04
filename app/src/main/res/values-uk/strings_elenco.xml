@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Максимальний вік у дитячому режимі</string>
     <string name="idade_det">Фільми й серіали з рейтингом до цього віку з\'являються з будь-якої категорії (рейтинг TMDB). Без рейтингу — лише в дитячих категоріях.</string>
+    <string name="idade_det_trakt">Фільми й серіали з рейтингом до цього віку з\'являються з будь-якої категорії (американський рейтинг із Trakt). Без рейтингу — лише в дитячих категоріях.</string>
+    <string name="idade_det_sem_fonte">Ця версія не може перевірити вік (немає сервісу рейтингів): видно лише назви з дитячих категорій.</string>
     <string name="idade_so_categorias">Лише дитячі категорії</string>
     <string name="idade_livre">Будь-який вік</string>
     <string name="idade_anos">До %1$d років</string>

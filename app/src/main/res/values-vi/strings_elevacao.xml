@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">%1$s mở nhanh hơn %2$s</string>
     <string name="elv_lp_mais_lento">%1$s mở chậm hơn %2$s</string>
     <string name="elv_lp_igual">Không có khác biệt đủ lớn để đo</string>
-    <string name="elv_agora">vừa xong</string>
     <string name="elv_sem_quedas">Không có lỗi hay treo trong %1$d ngày</string>
     <string name="elv_reserva">%1$s bị ngắt. Đang phát %2$s thay thế.</string>
     <string name="elv_zap_solte">Thả ra để xem</string>

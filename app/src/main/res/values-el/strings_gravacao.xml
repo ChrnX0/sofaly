@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">Διαγραφή του \"%1$s\"; Δεν αναιρείται.</string>
     <string name="grv_reserva_secao">Χωρίς USB στικ</string>
     <string name="grv_reserva">Φάκελος δικτύου</string>
-    <string name="grv_reserva_explica">Πού γίνεται εγγραφή όταν δεν είναι συνδεδεμένο USB στικ (φάκελος Windows ή NAS από το «Στο δίκτυο»)</string>
+    <string name="grv_reserva_explica">Πού γίνεται εγγραφή όταν δεν είναι συνδεδεμένο USB στικ (φάκελος Windows ή NAS από το «Δίκτυο»)</string>
     <string name="grv_nenhuma">Κανένας</string>
     <string name="grv_onde_pergunta">Πού να γίνει εγγραφή;</string>
-    <string name="grv_sem_smb">Προσθέστε πρώτα φάκελο δικτύου (Windows/NAS, FTP ή SFTP) στο «Στο δίκτυο».</string>
+    <string name="grv_sem_smb">Προσθέστε πρώτα φάκελο δικτύου (Windows/NAS, FTP ή SFTP) στο «Δίκτυο».</string>
     <string name="grv_amanha">Αύριο</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">προβολή</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">%1$d σε αναμονή</string>
     <string name="grv_apagar_depois">Διαγραφή εδώ μετά την αντιγραφή</string>
     <string name="grv_apagar_depois_explica">Ελευθερώνει το USB στικ ή τον φάκελο μόλις ολοκληρωθεί το αντίγραφο στο cloud</string>
-    <string name="grv_sem_nuvem">Συνδεθείτε σε OneDrive, Dropbox ή Box στο «Στο δίκτυο», ή συνδέστε το Google Drive στο Αυτόματο αντίγραφο ασφαλείας.</string>
+    <string name="grv_sem_nuvem">Συνδεθείτε σε OneDrive, Dropbox ή Box στο «Δίκτυο», ή συνδέστε το Google Drive στο Αυτόματο αντίγραφο ασφαλείας.</string>
     <string name="grv_memoria_tv">Αποθήκευση TV</string>
 </resources>

@@ -151,6 +151,26 @@
     "highlights_title": "Gemaakt voor het hele huis",
     "highlights": [
       [
+        "bell",
+        "Een eiland dat dingen weet",
+        "Boven in beeld wordt de klok een eiland: wat er speelt, de volgende wekker, de deurbel en de herinnering van vandaag verschijnen daar, daarna is het weer gewoon de tijd."
+      ],
+      [
+        "moon",
+        "Een rustscherm om van te genieten",
+        "Staat de tv stil, dan verdwijnt het startscherm en blijft de achtergrond met het eiland: de tijd, het weer en wat er nu toe doet. Daarna wordt het langzaam donkerder tot de tv slaapt."
+      ],
+      [
+        "speaker",
+        "Slaapgeluiden",
+        "Witte, roze of bruine ruis, gemaakt op de tv zelf, zonder internet. Begint zacht en sterft langzaam weg als de timer afloopt."
+      ],
+      [
+        "cast",
+        "Naar een andere tv sturen",
+        "De live zender of de radio die speelt gaat naar een andere tv in huis, via de telefoon of het paneel. Via het paneel ook foto's en video's."
+      ],
+      [
         "access",
         "Ook voor opa en oma",
         "Grote tekst, een eenvoudig scherm dat de naam van de app uitspreekt, hoog contrast en de schermlezer. In 27 talen."
@@ -159,26 +179,6 @@
         "alarm",
         "Wordt samen met jou wakker",
         "De wekker zet de tv zelf aan, zet het volume langzaam hoger en opent Goedemorgen: tijd, weer en agenda."
-      ],
-      [
-        "house",
-        "Let op het huis",
-        "Lampen, scènes en deurbel van Home Assistant op de tv. Gaat slapen als iedereen de deur uit is."
-      ],
-      [
-        "phone",
-        "Praat met je telefoon",
-        "Bedienen, typen en berichten sturen vanaf elke telefoon of computer in huis, beschermd met een pincode."
-      ],
-      [
-        "sun",
-        "Weer dat klopt",
-        "Het huidige weer komt van het dichtstbijzijnde vliegveld: gemeten, niet geraden. Een verwachting voor 9 dagen met één OK."
-      ],
-      [
-        "lock",
-        "Zorgt voor zichzelf",
-        "Elke nacht een vergrendelde back-up, onderhoud terwijl je slaapt en een diagnose die uitlegt wat er misging."
       ]
     ],
     "chapters_title": "Alles wat het doet, geordend zoals het is",
@@ -200,7 +200,7 @@
       ],
       [
         "Heb ik een computer nodig om het te installeren?",
-        "Nee. Installeer het via Google Play op de tv zelf en volg de stappen met de afstandsbediening."
+        "Nee. Open op de tv zelf de app Downloader, voer de code 6566820 in en volg de stappen met de afstandsbediening."
       ],
       [
         "Blijven mijn apps?",
@@ -546,8 +546,8 @@
       "Startscherm › Weer."
     ],
     "screensaver": [
-      "Een schermbeveiliging die je graag laat aanstaan",
-      "Een foto, of je eigen video's, vult het scherm met een grote klok en daaronder de datum, het weer en de kans op regen. Naast de klok toont een kaart wat er nu toe doet, zoals het eiland op het startscherm: de deurbel, de volgende wekker, een herinnering, het nummer dat speelt of een verjaardag. Het scherm dimt langzaam tot de tv slaapt.",
+      "Een schermbeveiliging die de moeite waard is",
+      "Staat de tv stil, dan verdwijnt het startscherm en blijft de achtergrond met het eiland: de tijd, het weer en wat er nu toe doet. Daarna wordt het langzaam donkerder tot de tv slaapt. Elke toets brengt het terug.",
       "Scherm en stroom › Schermbeveiliging."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio & podcasts",
-        "Zenders van de hele wereld en je podcasts, met een speler op volledig scherm.",
+        "Radiozenders van over de hele wereld, je podcasts en slaapgeluiden, met een speler op volledig scherm.",
         [
           "Speelt nu",
           "Live radio",

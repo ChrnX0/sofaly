@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">%1$s åbner %2$s hurtigere</string>
     <string name="elv_lp_mais_lento">%1$s åbner %2$s langsommere</string>
     <string name="elv_lp_igual">Ingen forskel stor nok til at måle</string>
-    <string name="elv_agora">lige nu</string>
     <string name="elv_sem_quedas">Ingen nedbrud eller frysninger på %1$d dage</string>
     <string name="elv_reserva">%1$s faldt ud. Afspiller %2$s i stedet.</string>
     <string name="elv_zap_solte">Slip for at se</string>

@@ -41,8 +41,13 @@ object RelayTv {
 
     @Volatile private var cache: Identidade? = null
 
-    /** A identidade desta TV (cria na primeira vez). Null só se o Keystore falhar. */
-    @Synchronized fun identidade(ctx: Context): Identidade? {
+    /**
+     * A identidade desta TV (cria na primeira vez). Null só se o Keystore falhar. Já guardada, volta sem tomar a trava:
+     * o player chama daqui na thread da tela (Continuar em outra TV).
+     */
+    fun identidade(ctx: Context): Identidade? = cache ?: synchronized(this) { criarOuLer(ctx) }
+
+    private fun criarOuLer(ctx: Context): Identidade? {
         cache?.let { return it }
         val p = prefs(ctx)
         val cif = p.getString("chaves", null); val iv = p.getString("chaves_iv", null)
@@ -187,10 +192,19 @@ object RelayTv {
     @Volatile private var vistosCarregados = false
 
     /**
+     * Trava da caixa postal (vistos e tratar), separada da trava do objeto. Ela fica presa durante a rede do api.sofaly.tv
+     * (até 8 s + 15 s por pedido) e durante a tecla de fora (fila do adb, LG); a do objeto é tomada pela thread da tela
+     * (MainActivity.onCreate, BootReceiver, remover uma casa) e por isso só cobre trabalho curto.
+     */
+    private val caixa = Any()
+
+    /**
      * Busca e processa a caixa postal. [tratar] recebe cada mensagem nova (aberta, de um pareado, não repetida).
      * Devolve quantas foram tratadas, ou -1 se não falou com o servidor.
      */
-    @Synchronized fun receber(ctx: Context, tratar: (RelayEnvelope.Aberto, Long) -> Unit): Int {
+    fun receber(ctx: Context, tratar: (RelayEnvelope.Aberto, Long) -> Unit): Int = synchronized(caixa) { receberJa(ctx, tratar) }
+
+    private fun receberJa(ctx: Context, tratar: (RelayEnvelope.Aberto, Long) -> Unit): Int {
         val eu = identidade(ctx) ?: return -1
         if (!vistosCarregados) { vistos.carregar(prefs(ctx).getString("vistos", null)); vistosCarregados = true }
         val r = runCatching { pedir(ctx, "GET", "/v1/inbox/pending") }.getOrNull() ?: return -1
@@ -302,7 +316,7 @@ object RelayTv {
     /** Uma mensagem do WebSocket ({id, from, created, data}). Devolve o id para o ack (sempre, até lixo), ou null. */
     private fun processar(app: Context, eu: Identidade, msg: String): String? {
         val r = RelayEnvelope.lerPendentes("{\"envelopes\":[$msg]}").firstOrNull() ?: return null
-        synchronized(this) {
+        synchronized(caixa) {
             if (!vistosCarregados) { vistos.carregar(prefs(app).getString("vistos", null)); vistosCarregados = true }
             if (RelayCasas.chegou(app, r.de, r.dados)) return r.caixaId
             if (!RelayEnvelope.remetenteConfere(r)) return r.caixaId

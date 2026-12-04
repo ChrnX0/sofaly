@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Spelas: %1$s</string>
     <string name="cruz_precisa_internet">Kräver internet</string>
     <string name="cruz_ambiente">Skärmsläckare</string>
-    <string name="cruz_ambiente_det">Efter 2 min utan aktivitet stannar bara bilden och en stor klocka</string>
     <string name="cruz_paralaxe">Rörlig bild</string>
     <string name="cruz_paralaxe_det">Bilden glider lite när du flyttar</string>
     <string name="cruz_quem">Vem tittar?</string>

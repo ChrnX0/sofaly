@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Video từ %1$s</string>
     <string name="vid_mural">đã gửi một video</string>
-    <string name="vid_onde">Để xem: Cài đặt › Gia đình › Video gia đình.</string>
+    <string name="vid_onde">Để xem: %1$s.</string>
     <string name="vid_depois">Để sau</string>
     <string name="vid_assistir">Xem</string>
     <string name="vid_lista">Video gia đình</string>

@@ -33,7 +33,6 @@
     <string name="elv_lp_mais_rapido">%1$s %2$s daha hızlı açılıyor</string>
     <string name="elv_lp_mais_lento">%1$s %2$s daha yavaş açılıyor</string>
     <string name="elv_lp_igual">Ölçülebilir bir fark yok</string>
-    <string name="elv_agora">az önce</string>
     <string name="elv_sem_quedas">%1$d günde hiç çökme veya donma yok</string>
     <string name="elv_reserva">%1$s çalışmıyor. Yerine %2$s oynatılıyor.</string>
     <string name="elv_zap_solte">İzlemek için bırakın</string>

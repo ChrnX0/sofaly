@@ -95,7 +95,7 @@ class ConectarClaudeActivity : Activity() {
         }
     }
 
-    /** Em que passo estamos. Também usado pelo painel (aba Claude) e pelas Configurações. */
+    /** Em que passo estamos. Também usado pelo painel (página Acesso remoto) e pelas Configurações. */
     class Passo(val id: String, val titulo: String, val texto: String, val qr: String?) {
         companion object {
             fun agora(ctx: android.content.Context): Passo {

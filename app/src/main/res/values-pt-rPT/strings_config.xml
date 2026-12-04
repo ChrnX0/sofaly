@@ -120,7 +120,6 @@
     <string name="cl_protetor">Protetor de ecrã</string>
     <string name="cl_protetor_det">Tempo parado até o protetor aparecer</string>
     <string name="cl_desligar">Desligar a TV sem uso</string>
-    <string name="cl_desligar_det">Som a tocar em qualquer app conta como uso (até 3 h sem tecla); avisa 60 s antes</string>
     <string name="cl_visita_det">Esconde o perfil, a agenda e os apps que escolher</string>
     <string name="cl_apps_visita">Apps escondidos no modo visita</string>
     <string name="cl_carregando_apps">A carregar os apps…</string>

@@ -34,7 +34,6 @@
     <string name="elv_lp_mais_rapido">%1$s si apre %2$s più velocemente</string>
     <string name="elv_lp_mais_lento">%1$s si apre %2$s più lentamente</string>
     <string name="elv_lp_igual">Nessuna differenza misurabile</string>
-    <string name="elv_agora">proprio ora</string>
     <string name="elv_sem_quedas">Nessun arresto o blocco in %1$d giorni</string>
     <string name="elv_reserva">%1$s non va. Al suo posto %2$s.</string>
     <string name="elv_zap_solte">Rilascia per guardare</string>

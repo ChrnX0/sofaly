@@ -17,6 +17,19 @@ object SofyRulesTv {
     private const val KEY = "ai_rules"
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    /** Os textos do próprio app, na língua da TV: o que a IA pode ler como está ([SofyPrivacy]). Montado uma vez por língua. */
+    @Volatile private var vocabulario: Pair<String, SofyPrivacy.Vocabulary>? = null
+    private fun vocabulary(ctx: Context): SofyPrivacy.Vocabulary {
+        val lang = ctx.resources.configuration.locales[0].toLanguageTag()
+        vocabulario?.let { if (it.first == lang) return it.second }
+        val todas = runCatching {
+            br.paulo.tvlauncher.resources.R.string::class.java.fields.mapNotNull { f ->
+                runCatching { ctx.getString(f.getInt(null)) }.getOrNull()
+            }
+        }.getOrDefault(emptyList())
+        return SofyPrivacy.Vocabulary(todas).also { vocabulario = lang to it }
+    }
     fun rules(ctx: Context) = SofyRules.fromJson(prefs(ctx).getString(KEY, null))
 
     /** "O que a Sofy sabe" (Brainstorm item 28): as regras que ela descobriu e ainda valem (ou estão à prova), e Esquecer. */
@@ -32,7 +45,7 @@ object SofyRulesTv {
             val why = "regra ${r.id} (${r.kind.name.lowercase()} ${r.pattern}) em $screen: \"${v.take(60)}\""
             Log.w(TAG, why)
             ObserverStore.logShadow(app, "self_defect", why)   // a tarefa diária abre a issue a partir daqui
-            SofyRepairTv.signal(app, SofyRepair.Type.SCREEN_BROKEN, "rule:${r.id}", v.take(80))
+            SofyRepairTv.signal(app, SofyRepair.Type.SCREEN_BROKEN, "rule:${r.id}", SofyPrivacy.line(v, vocabulary(app)).take(80))   // a ficha vai à IA: sem título nem nome
         }
         for (r in after) rules.firstOrNull { it.id == r.id }?.let { old ->
             if (old.state != r.state) ObserverStore.logShadow(app, "ai_rule_${r.state.name.lowercase()}", "${r.pattern} ($screen)" +
@@ -40,9 +53,11 @@ object SofyRulesTv {
         }
         rules = after
         if (SofyAi.configured(app) && texts.isNotEmpty()) {
-            val answer = SofyAi.ask(app, SofyRules.SYSTEM, SofyRules.prompt(screen, texts, rules,
+            // Só o que é do app sai (04/12/2026): títulos da agenda, nomes de pessoas e de contatos viram "${SofyPrivacy.MASK}" antes do provedor.
+            val seen = SofyPrivacy.mask(texts, vocabulary(app))
+            val answer = SofyAi.ask(app, SofyRules.SYSTEM, SofyRules.prompt(screen, seen, rules,
                 java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).format(java.util.Date())))
-            val review = SofyRules.parse(answer, screen, texts, rules, System.currentTimeMillis())
+            val review = SofyRules.parse(answer, screen, seen, rules, System.currentTimeMillis())
             for (d in review.defects) {
                 Log.w(TAG, "IA em $screen: $d")
                 ObserverStore.logShadow(app, "self_defect", "IA viu em $screen: $d")
@@ -50,7 +65,7 @@ object SofyRulesTv {
             }
             // Segunda opinião: só entra na sombra a regra com que OUTRA IA concorda (Paulo, 25/11/2026).
             val aceitas = if (review.rules.isEmpty()) emptyList()
-                else SofyRules.agreed(SofyAi.second(app, SofyRules.SECOND_SYSTEM, SofyRules.secondPrompt(screen, texts, review.rules)), review.rules)
+                else SofyRules.agreed(SofyAi.second(app, SofyRules.SECOND_SYSTEM, SofyRules.secondPrompt(screen, seen, review.rules)), review.rules)
             for (r in review.rules - aceitas.toSet()) ObserverStore.logShadow(app, "ai_rule_rejected", "${r.kind.name} ${r.pattern} ($screen): a segunda IA não concordou")
             for (r in aceitas) ObserverStore.logShadow(app, "ai_rule_new", "${r.kind.name} ${r.pattern} ($screen): ${r.why}")
             rules = SofyRules.merge(rules, aceitas)

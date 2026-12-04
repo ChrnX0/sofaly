@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Video van %1$s</string>
     <string name="vid_mural">stuurde een video</string>
-    <string name="vid_onde">Om te kijken: Instellingen › Gezin › Familievideo\'s.</string>
+    <string name="vid_onde">Om te kijken: %1$s.</string>
     <string name="vid_depois">Later</string>
     <string name="vid_assistir">Kijken</string>
     <string name="vid_lista">Familievideo\'s</string>

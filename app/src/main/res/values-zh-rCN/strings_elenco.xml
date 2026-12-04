@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">显示“前情提要”</string>
     <string name="idade_titulo">儿童模式年龄上限</string>
     <string name="idade_det">分级不超过此年龄的电影和剧集会在任何类别中显示（TMDB 分级）。无分级的只出现在儿童类别中。</string>
+    <string name="idade_det_trakt">分级不超过此年龄的电影和剧集会在任何类别中显示（来自 Trakt 的美国分级）。无分级的只出现在儿童类别中。</string>
+    <string name="idade_det_sem_fonte">此版本无法核对年龄（没有分级服务）：只显示儿童类别中的作品。</string>
     <string name="idade_so_categorias">仅儿童类别</string>
     <string name="idade_livre">所有年龄</string>
     <string name="idade_anos">最高 %1$d 岁</string>

@@ -151,6 +151,26 @@
     "highlights_title": "Laget for hele hjemmet",
     "highlights": [
       [
+        "bell",
+        "En øy som vet ting",
+        "Øverst på skjermen blir klokken en øy: det som spilles, neste alarm, dørklokken og dagens påminnelse vises der, og så blir den bare klokken igjen."
+      ],
+      [
+        "moon",
+        "En hvile som er fin å se på",
+        "Når TV-en står i ro, forsvinner startskjermen, og bakgrunnsbildet blir igjen med øyen: tiden, været og det som betyr noe nå. Så blir det sakte mørkere til TV-en sovner."
+      ],
+      [
+        "speaker",
+        "Lyder for søvn",
+        "Hvit, rosa eller brun støy laget på selve TV-en, uten internett. Den starter lavt og toner sakte ut når tidtakeren er ferdig."
+      ],
+      [
+        "cast",
+        "Send til en annen TV",
+        "Direktekanalen eller radioen som spilles går til en annen TV i huset, fra mobilen eller panelet. Fra panelet kan også bilder og videoer sendes."
+      ],
+      [
         "access",
         "Besteforeldre også",
         "Stor tekst, en enkel skjerm som sier navnet på appen, høy kontrast og skjermleser. På 27 språk."
@@ -159,26 +179,6 @@
         "alarm",
         "Våkner med deg",
         "Vekkerklokken slår på TV-en av seg selv, skrur sakte opp volumet og åpner God morgen: klokkeslett, vær og kalender."
-      ],
-      [
-        "house",
-        "Passer på hjemmet",
-        "Lys, scener og ringeklokke fra Home Assistant på TV-en. Går i hvilemodus når alle har dratt."
-      ],
-      [
-        "phone",
-        "Snakker med telefonen din",
-        "Styr den, skriv og send meldinger fra hvilken som helst telefon eller datamaskin hjemme, beskyttet med PIN-kode."
-      ],
-      [
-        "sun",
-        "Vær som stemmer",
-        "Været nå kommer fra nærmeste flyplass: målt, ikke gjettet. Værmelding for 9 dager med ett OK."
-      ],
-      [
-        "lock",
-        "Passer på seg selv",
-        "En låst sikkerhetskopi hver natt, vedlikehold mens du sover og en diagnose som forklarer hva som gikk galt."
       ]
     ],
     "chapters_title": "Alt den gjør, ordnet slik den selv er",
@@ -200,7 +200,7 @@
       ],
       [
         "Trenger jeg en datamaskin for å installere den?",
-        "Nei. Installer den fra Google Play på selve TV-en og følg trinnene med fjernkontrollen."
+        "Nei. Åpne appen Downloader på selve TV-en, skriv inn koden 6566820 og følg stegene med fjernkontrollen."
       ],
       [
         "Blir appene mine værende?",
@@ -546,8 +546,8 @@
       "Startskjerm › Vær."
     ],
     "screensaver": [
-      "En skjermsparer det er verdt å la stå på",
-      "Et bilde, eller dine egne videoer, fyller skjermen med en stor klokke og under den datoen, været og sjansen for regn. Ved siden av klokken viser et kort det som betyr noe akkurat nå, som øya på startskjermen: dørklokken, neste alarm, en påminnelse, sangen som spilles eller en bursdag. Skjermen dempes sakte til TV-en sover.",
+      "En skjermsparer som er verdt det",
+      "Når TV-en står i ro, forsvinner startskjermen, og bakgrunnsbildet blir igjen med øyen: tiden, været og det som betyr noe nå. Så blir det sakte mørkere til TV-en sovner. Hvilken som helst knapp henter den tilbake.",
       "Skjerm og strøm › Skjermsparer."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio og podkaster",
-        "Stasjoner fra hele verden og podkastene dine, med en fullskjermspiller.",
+        "Radiostasjoner fra hele verden, podkastene dine og lyder for søvn, med avspiller i fullskjerm.",
         [
           "Spilles nå",
           "Direkte radio",

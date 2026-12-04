@@ -65,6 +65,8 @@ class JogosActivity : Activity() {
     private var turma: TurmaDiscordTv.Estado? = null
     /** Jogos do pen drive (biblioteca retrô) e a última vez de cada um. Vazio = nenhuma prateleira de console. */
     private var retro: List<RetroLibrary.Jogo> = emptyList()
+    /** A leitura nova (shell) já chegou: a guardada, que lê depois, não a cobre. */
+    private var retroRelido = false
     private var retroUltima: Map<String, Long> = emptyMap()
     private var esperandoPc = false
     private var focoPacote: String? = null   // voltou de mudar o grupo: o foco volta no mesmo jogo
@@ -118,8 +120,18 @@ class JogosActivity : Activity() {
         })
         getSystemService(InputManager::class.java)?.registerInputDeviceListener(ouvinteControles, ui)
         turma = TurmaDiscordTv.guardado(this)
-        retro = RetroLibraryTv.guardada(this); retroUltima = RetroLibraryTv.ultimaVez(this)   // a leitura de antes, já
+        retroUltima = RetroLibraryTv.ultimaVez(this)
         montar()
+        // A leitura de antes (cresce com os jogos do pen drive: centenas de linhas para separar) vem fora da thread da
+        // tela (caça 03/12/2026) e entra assim que chega, se a leitura nova pelo shell ainda não chegou.
+        val app = applicationContext
+        Fundo.rodar("jogos-guardados") {
+            val guardada = RetroLibraryTv.guardada(app)
+            if (guardada.isNotEmpty()) runOnUiThread {
+                if (isDestroyed || retroRelido) return@runOnUiThread
+                retro = guardada; montar()
+            }
+        }
         cruz.requestFocus()
         testarRede()
     }
@@ -178,7 +190,7 @@ class JogosActivity : Activity() {
             val ultima = RetroLibraryTv.ultimaVez(ctx)
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
-                retroUltima = ultima
+                retroUltima = ultima; retroRelido = true
                 if (lidos.map { it.caminho } != retro.map { it.caminho }) { retro = lidos; montar() } else retro = lidos
             }
         }

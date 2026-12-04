@@ -120,7 +120,6 @@
     <string name="cl_protetor">Pauseskærm</string>
     <string name="cl_protetor_det">Inaktiv tid, før pauseskærmen starter</string>
     <string name="cl_desligar">Sluk ved inaktivitet</string>
-    <string name="cl_desligar_det">Lyd, der afspilles i en app, tæller som brug (op til 3 timer uden tastetryk); advarer 60 s før</string>
     <string name="cl_visita_det">Skjuler profilen, kalenderen og de apps, du vælger</string>
     <string name="cl_apps_visita">Apps skjult i gæstetilstand</string>
     <string name="cl_carregando_apps">Indlæser apps…</string>

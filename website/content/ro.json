@@ -151,6 +151,26 @@
     "highlights_title": "Făcut pentru toată casa",
     "highlights": [
       [
+        "bell",
+        "O insulă care știe lucruri",
+        "Sus pe ecran, ora devine o insulă: ce se aude, următoarea alarmă, soneria și mementoul zilei apar acolo, apoi redevine doar ora."
+      ],
+      [
+        "moon",
+        "Un repaus plăcut de privit",
+        "Când televizorul stă nefolosit, ecranul de pornire dispare și rămâne imaginea de fundal cu insula: ora, vremea și ce contează acum. Apoi se întunecă încet până când televizorul adoarme."
+      ],
+      [
+        "speaker",
+        "Sunete pentru somn",
+        "Zgomot alb, roz sau maro generat chiar de televizor, fără internet. Începe încet și se stinge lent la sfârșitul temporizatorului."
+      ],
+      [
+        "cast",
+        "Trimite pe alt televizor",
+        "Canalul live sau radioul care cântă trece pe alt televizor din casă, de pe telefon sau din panou. Din panou merg și poze și videoclipuri."
+      ],
+      [
         "access",
         "Și pentru bunici",
         "Text mare, un ecran simplu care rostește numele aplicației, contrast ridicat și cititor de ecran. În 27 de limbi."
@@ -159,26 +179,6 @@
         "alarm",
         "Se trezește odată cu tine",
         "Alarma pornește singură televizorul, crește volumul încet și deschide Bună dimineața: ora, vremea și agenda."
-      ],
-      [
-        "house",
-        "Are grijă de casă",
-        "Luminile, scenele și soneria din Home Assistant pe televizor. Intră în repaus când pleacă toată lumea."
-      ],
-      [
-        "phone",
-        "Vorbește cu telefonul tău",
-        "Controlează, scrie și trimite mesaje de pe orice telefon sau computer din casă, cu protecție prin PIN."
-      ],
-      [
-        "sun",
-        "Vremea corectă",
-        "Vremea actuală vine de la cel mai apropiat aeroport: măsurată, nu ghicită. Prognoză pe 9 zile cu un singur OK."
-      ],
-      [
-        "lock",
-        "Are grijă de el însuși",
-        "Un backup încuiat în fiecare noapte, întreținere cât dormi și un diagnostic care explică ce n-a mers."
       ]
     ],
     "chapters_title": "Tot ce face, organizat ca el însuși",
@@ -200,7 +200,7 @@
       ],
       [
         "Am nevoie de un computer ca să-l instalez?",
-        "Nu. Instalează-l din Google Play direct pe televizor și urmează pașii cu telecomanda."
+        "Nu. Pe televizor, deschide aplicația Downloader, introdu codul 6566820 și urmează pașii cu telecomanda."
       ],
       [
         "Aplicațiile mele rămân?",
@@ -546,9 +546,9 @@
       "Ecran principal › Vreme."
     ],
     "screensaver": [
-      "Un screensaver pe care merită să-l lași pornit",
-      "O fotografie sau propriile tale videoclipuri umplu ecranul cu un ceas mare și, dedesubt, data, vremea și șansa de ploaie. Lângă ceas, un card arată ce contează acum, ca insula de pe ecranul principal: soneria, următoarea alarmă, un memento, melodia care rulează sau o zi de naștere. Ecranul se întunecă încet până când televizorul adoarme.",
-      "Ecran și energie › Screensaver."
+      "Un economizor de ecran care merită",
+      "Când televizorul stă nefolosit, ecranul de pornire dispare și rămâne imaginea de fundal cu insula: ora, vremea și ce contează acum. Apoi se întunecă încet până când televizorul adoarme. Orice tastă îl aduce înapoi.",
+      "Ecran și alimentare › Economizor de ecran."
     ],
     "photos": [
       "Fotografiile tale pe screensaver",
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio și podcasturi",
-        "Posturi din toată lumea și podcasturile tale, cu player pe tot ecranul.",
+        "Posturi de radio din toată lumea, podcasturile tale și sunete pentru somn, cu player pe tot ecranul.",
         [
           "Se redă acum",
           "Radio live",

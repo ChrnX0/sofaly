@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Avaa käynnistettäessä ✓ (poista)</string>
     <string name="rw_detalhes">Tiedot</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Lepotila kun on kulunut</string>
-    <string name="rw_ocioso_opacidade">Aloitusnäytön peittävyys lepotilassa</string>
-    <string name="rw_ocioso_hora">Iso kello lepotilassa</string>
     <string name="rw_tocar">Toista</string>
     <string name="rw_pausar">Tauko</string>
     <string name="rw_proxima">Seuraava</string>

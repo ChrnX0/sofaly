@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">Smazat \"%1$s\"? Nelze to vrátit.</string>
     <string name="grv_reserva_secao">Bez USB disku</string>
     <string name="grv_reserva">Síťová složka</string>
-    <string name="grv_reserva_explica">Kam nahrávat, když není připojen USB disk (složka Windows nebo NAS z „V síti“)</string>
+    <string name="grv_reserva_explica">Kam nahrávat, když není připojen USB disk (složka Windows nebo NAS z „Síť“)</string>
     <string name="grv_nenhuma">Žádná</string>
     <string name="grv_onde_pergunta">Kam nahrávat?</string>
-    <string name="grv_sem_smb">Nejprve přidejte síťovou složku (Windows/NAS, FTP nebo SFTP) v části V síti.</string>
+    <string name="grv_sem_smb">Nejprve přidejte síťovou složku (Windows/NAS, FTP nebo SFTP) v části Síť.</string>
     <string name="grv_amanha">Zítra</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">sledovat</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">čeká: %1$d</string>
     <string name="grv_apagar_depois">Po zkopírování zde smazat</string>
     <string name="grv_apagar_depois_explica">Uvolní USB disk nebo složku, jakmile je kopie v cloudu hotová</string>
-    <string name="grv_sem_nuvem">Přihlaste se k OneDrive, Dropbox nebo Box v části V síti, nebo připojte Google Drive v Automatické záloze.</string>
+    <string name="grv_sem_nuvem">Přihlaste se k OneDrive, Dropbox nebo Box v části Síť, nebo připojte Google Drive v Automatické záloze.</string>
     <string name="grv_memoria_tv">Úložiště televizoru</string>
 </resources>

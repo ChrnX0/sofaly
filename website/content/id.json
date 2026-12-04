@@ -151,6 +151,26 @@
     "highlights_title": "Dibuat untuk seisi rumah",
     "highlights": [
       [
+        "bell",
+        "Pulau yang tahu banyak hal",
+        "Di atas layar, jam berubah menjadi pulau: yang sedang diputar, alarm berikutnya, bel pintu, dan pengingat hari ini muncul di sana, lalu kembali jadi jam saja."
+      ],
+      [
+        "moon",
+        "Layar istirahat yang enak dilihat",
+        "Saat TV dibiarkan diam, layar utama menghilang dan tinggal wallpaper dengan pulau: jam, cuaca, dan yang penting sekarang. Lalu meredup perlahan sampai TV tidur."
+      ],
+      [
+        "speaker",
+        "Suara tidur",
+        "Derau putih, merah muda, atau cokelat yang dibuat di TV itu sendiri, tanpa internet. Mulai pelan dan memudar perlahan saat timer selesai."
+      ],
+      [
+        "cast",
+        "Kirim ke TV lain",
+        "Saluran langsung atau radio yang diputar pindah ke TV lain di rumah, dari ponsel atau panel. Dari panel, foto dan video juga bisa dikirim."
+      ],
+      [
         "access",
         "Kakek-nenek juga bisa",
         "Huruf besar, layar mudah yang menyebut nama aplikasi, kontras tinggi, dan pembaca layar. Dalam 27 bahasa."
@@ -159,26 +179,6 @@
         "alarm",
         "Bangun bersama Anda",
         "Alarm menyalakan TV sendiri, menaikkan volume perlahan, dan membuka Selamat pagi: jam, cuaca, dan agenda."
-      ],
-      [
-        "house",
-        "Menjaga rumah",
-        "Lampu, adegan, dan bel pintu Home Assistant di TV. Tidur saat semua orang pergi."
-      ],
-      [
-        "phone",
-        "Berbicara dengan ponsel",
-        "Kendalikan, ketik, dan kirim pesan dari ponsel atau komputer mana pun di rumah, dilindungi PIN."
-      ],
-      [
-        "sun",
-        "Cuaca yang tepat",
-        "Cuaca saat ini berasal dari bandara terdekat: diukur, bukan ditebak. Prakiraan 9 hari dengan satu OK."
-      ],
-      [
-        "lock",
-        "Merawat dirinya sendiri",
-        "Cadangan terkunci setiap malam, perawatan saat Anda tidur, dan diagnosis yang menjelaskan apa yang salah."
       ]
     ],
     "chapters_title": "Semua yang bisa dilakukan, tertata seperti dirinya",
@@ -200,7 +200,7 @@
       ],
       [
         "Perlu komputer untuk memasang?",
-        "Tidak. Pasang dari Google Play langsung di TV dan ikuti langkahnya dengan remote."
+        "Tidak. Di TV itu sendiri, buka aplikasi Downloader, masukkan kode 6566820, dan ikuti langkahnya dengan remote."
       ],
       [
         "Apakah aplikasi saya tetap ada?",
@@ -547,7 +547,7 @@
     ],
     "screensaver": [
       "Screensaver yang layak dibiarkan menyala",
-      "Sebuah foto, atau video Anda sendiri, memenuhi layar dengan jam besar dan di bawahnya tanggal, cuaca, serta peluang hujan. Di samping jam, sebuah kartu menampilkan hal yang penting saat ini, seperti pulau di layar utama: bel pintu, alarm berikutnya, pengingat, lagu yang diputar, atau ulang tahun. Layar meredup perlahan sampai TV tidur.",
+      "Saat TV dibiarkan diam, layar utama menghilang dan tinggal wallpaper dengan pulau: jam, cuaca, dan yang penting sekarang. Lalu meredup perlahan sampai TV tidur. Tombol apa pun mengembalikannya.",
       "Layar dan daya › Screensaver."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio & podcast",
-        "Stasiun dari seluruh dunia dan podcast-mu, dengan pemutar layar penuh.",
+        "Radio dari seluruh dunia, podcast Anda, dan suara tidur, dengan pemutar layar penuh.",
         [
           "Sedang diputar",
           "Radio langsung",

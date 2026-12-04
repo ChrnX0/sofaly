@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">%1$s opent %2$s sneller</string>
     <string name="elv_lp_mais_lento">%1$s opent %2$s trager</string>
     <string name="elv_lp_igual">Geen verschil groot genoeg om te meten</string>
-    <string name="elv_agora">zojuist</string>
     <string name="elv_sem_quedas">Geen crashes of bevriezingen in %1$d dagen</string>
     <string name="elv_reserva">%1$s viel weg. In plaats daarvan speelt %2$s.</string>
     <string name="elv_zap_solte">Loslaten om te kijken</string>

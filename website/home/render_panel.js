@@ -27,7 +27,8 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
       await p.route("http://tv.local:8080/**", async (r) => {
         let f = new URL(r.request().url()).pathname;
         if (f.startsWith("/api/")) {   // example data only: a TV called by its room, showing the home screen
-          const body = f === "/api/estado" ? { logado: true, aparelho: ROOM[l][0], naTela: ROOM[l][1], papel: "dono" } : {};
+          const body = f === "/api/estado" ? { logado: true, aparelho: ROOM[l][0], naTela: ROOM[l][1], papel: "dono" }
+            : f === "/api/primeira/poderes" ? { teclas: true, shell: true, dono: true } : {};   // a TV fully set up, no warning
           return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
         }
         if (f === "/") f = "/index.html";

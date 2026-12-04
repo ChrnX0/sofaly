@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">‘지난 이야기’ 요약 표시</string>
     <string name="idade_titulo">어린이 모드 최대 연령</string>
     <string name="idade_det">이 연령까지 등급이 매겨진 영화와 시리즈는 모든 카테고리에서 표시됩니다(TMDB 등급). 등급이 없는 작품은 어린이 카테고리에만 표시됩니다.</string>
+    <string name="idade_det_trakt">이 연령까지 등급이 매겨진 영화와 시리즈는 모든 카테고리에서 표시됩니다(Trakt의 미국 등급). 등급이 없는 작품은 어린이 카테고리에만 표시됩니다.</string>
+    <string name="idade_det_sem_fonte">이 버전은 연령을 확인할 수 없습니다(등급 서비스 없음). 어린이 카테고리의 작품만 표시됩니다.</string>
     <string name="idade_so_categorias">어린이 카테고리만</string>
     <string name="idade_livre">전체 관람가</string>
     <string name="idade_anos">%1$d세까지</string>

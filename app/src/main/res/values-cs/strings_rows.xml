@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Otevřít po zapnutí ✓ (odebrat)</string>
     <string name="rw_detalhes">Podrobnosti</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Nečinnost po</string>
-    <string name="rw_ocioso_opacidade">Neprůhlednost domovské obrazovky při nečinnosti</string>
-    <string name="rw_ocioso_hora">Velké hodiny při nečinnosti</string>
     <string name="rw_tocar">Přehrát</string>
     <string name="rw_pausar">Pozastavit</string>
     <string name="rw_proxima">Další</string>

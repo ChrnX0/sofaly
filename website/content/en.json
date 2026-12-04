@@ -151,6 +151,26 @@
     "highlights_title": "Made for the whole house",
     "highlights": [
       [
+        "bell",
+        "An island that knows things",
+        "At the top of the screen, the clock becomes an island: what's playing, the next alarm, the doorbell and today's reminder show up there, then it goes back to being just the time."
+      ],
+      [
+        "moon",
+        "A rest screen worth seeing",
+        "When the TV sits idle, the home screen fades away and the wallpaper stays with the island: the time, the weather and what matters now. Then it dims slowly until the TV sleeps."
+      ],
+      [
+        "speaker",
+        "Sleep sounds",
+        "White, pink or brown noise made on the TV itself, no internet needed. It starts quiet and fades out slowly when the timer ends."
+      ],
+      [
+        "cast",
+        "Cast to another TV",
+        "The live channel or the station playing goes to another TV at home, from your phone or the panel. From the panel, photos and videos go too."
+      ],
+      [
         "access",
         "Grandparents too",
         "Large text, an easy screen that says the app's name, high contrast and the screen reader. In 27 languages."
@@ -159,26 +179,6 @@
         "alarm",
         "Wakes up with you",
         "The alarm turns the TV on by itself, raises the volume slowly and opens Good morning: time, weather and agenda."
-      ],
-      [
-        "house",
-        "Looks after the house",
-        "Home Assistant lights, scenes and doorbell on the TV. Goes to sleep when everyone has left."
-      ],
-      [
-        "phone",
-        "Talks to your phone",
-        "Control it, type and send messages from any phone or computer at home, protected by a PIN."
-      ],
-      [
-        "sun",
-        "Weather that's right",
-        "Current weather comes from the nearest airport: measured, not guessed. A 9-day forecast with one OK."
-      ],
-      [
-        "lock",
-        "Takes care of itself",
-        "A locked backup every night, maintenance while you sleep and a diagnosis that explains what went wrong."
       ]
     ],
     "chapters_title": "Everything it does, organized like it is",
@@ -200,7 +200,7 @@
       ],
       [
         "Do I need a computer to install it?",
-        "No. Install it from Google Play on the TV itself and follow the steps with the remote."
+        "No. On the TV itself, open the Downloader app, enter the code 6566820 and follow the steps with the remote."
       ],
       [
         "Do my apps stay?",
@@ -546,8 +546,8 @@
       "Home screen › Weather."
     ],
     "screensaver": [
-      "A screensaver worth leaving on",
-      "A photo, or your own videos, fills the screen with a big clock and, below it, the date, the weather and the chance of rain. Beside the clock, a card shows what matters right now, like the island on the home screen: the doorbell, the next alarm, a reminder, the song playing or a birthday. The screen dims slowly until the TV sleeps.",
+      "A rest screen worth leaving on",
+      "When the TV sits idle, the home screen fades away and the wallpaper stays with the island: the time, the weather and what matters now. Then it dims slowly until the TV sleeps. Any key brings it back.",
       "Screen and power › Screensaver."
     ],
     "photos": [
@@ -905,7 +905,7 @@
       ],
       "radio": [
         "Radio & podcasts",
-        "Stations from the whole world and your podcasts, with a full-screen player.",
+        "Stations from the whole world, your podcasts and sleep sounds, with a full-screen player.",
         [
           "Now playing",
           "Live radio",
