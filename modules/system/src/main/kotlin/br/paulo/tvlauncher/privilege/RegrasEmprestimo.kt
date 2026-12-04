@@ -62,11 +62,12 @@ object RegrasEmprestimo {
     /**
      * Comandos EXTRAS que mexem no dono ou fazem pelo adb o que na tela pede o PIN: recusados com o shell emprestado.
      * Revisão 02/12/2026 (2ª leva): receitas (aplicar/desfazer mudam apps e ajustes de uma vez), a lista de apps da hora
-     * de dormir, devolver a HOME ao Google, restaurar a TV de fábrica (baseline), testar o modo de segurança.
+     * de dormir, devolver a HOME ao Google, restaurar a TV de fábrica (baseline), testar o modo de segurança. 04/12/2026:
+     * o retrato da memória (heap dump com senhas e chaves, que o shell emprestado poderia ler em Android/data).
      */
     val EXTRAS_SO_DO_DONO = setOf("migration_start", "migration_rollback", "migration_remove_legacy", "migration_auto",
         "hospede_desligar", "receitas_aplicar", "receitas_desfazer", "dormir_apps", "home_devolver", "baseline_restore",
-        "modo_seguro_testar")
+        "modo_seguro_testar", "retrato")
 
     /**
      * O EXTRAS [comando] (com os extras que decidem: [chave] e [ligado] do "chave", [canal] do "canal") só vale para o

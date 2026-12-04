@@ -67,7 +67,7 @@ class RegrasEmprestimoTest {
 
     @Test fun extrasDoDonoSoSemEmprestimo() {
         for (o in listOf("migration_rollback", "migration_remove_legacy", "migration_start", "migration_auto", "hospede_desligar",
-                "receitas_aplicar", "receitas_desfazer", "dormir_apps", "home_devolver", "baseline_restore", "modo_seguro_testar")) {
+                "receitas_aplicar", "receitas_desfazer", "dormir_apps", "home_devolver", "baseline_restore", "modo_seguro_testar", "retrato")) {
             assertFalse(o, RegrasEmprestimo.extraPermitido(o, adbSoDoDono = false))
             assertTrue(o, RegrasEmprestimo.extraPermitido(o, adbSoDoDono = true))
         }
