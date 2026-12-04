@@ -166,14 +166,32 @@ internal fun ConfigLauncherActivity.irPara(aba: Int, titulo: String) {
     mostrarAba(aba)
     itensMenu.forEachIndexed { j, t -> pintarItemMenu(t, foco = false, escolhido = j == abaAtual) }
     itemBusca?.let { pintarItemMenu(it, foco = false, escolhido = false) }
+    alvoAdiado = null
     conteudo.post {
-        val alvo = focaveis(conteudo).firstOrNull { temTexto(it, titulo) } ?: primeiroFocavel(conteudo)
-        alvo?.requestFocus()
-        alvo?.let { v -> rolagem.post {
-            val r = android.graphics.Rect(); v.getDrawingRect(r); conteudo.offsetDescendantRectToMyCoords(v, r)
-            rolagem.smoothScrollTo(0, (r.top - dp(80)).coerceAtLeast(0))
-        } }
+        val achado = focaveis(conteudo).firstOrNull { temTexto(it, titulo) }
+        // Linha que ainda vem do fundo (limpeza do Avançado): o foco vai para ela quando chegar ([focarAlvoAdiado]).
+        alvoAdiado = if (achado == null && abaMontada == aba) titulo else null
+        focarLinhaDaBusca(achado ?: primeiroFocavel(conteudo))
     }
+}
+
+/** Foco em [v] (uma linha do [conteudo]) e rola até ela. */
+internal fun ConfigLauncherActivity.focarLinhaDaBusca(v: View?) {
+    v?.requestFocus()
+    v?.let { rolagem.post {
+        if (!it.isAttachedToWindow) return@post
+        val r = android.graphics.Rect(); it.getDrawingRect(r); conteudo.offsetDescendantRectToMyCoords(it, r)
+        rolagem.smoothScrollTo(0, (r.top - dp(80)).coerceAtLeast(0))
+    } }
+}
+
+/** Linhas que chegaram do fundo em [lugar]: se a busca pediu uma delas e ela ainda não estava lá, o foco vai agora. */
+internal fun ConfigLauncherActivity.focarAlvoAdiado(lugar: View) {
+    val t = alvoAdiado ?: return
+    if (!lugar.isAttachedToWindow) return
+    val v = focaveis(lugar).firstOrNull { temTexto(it, t) } ?: return
+    alvoAdiado = null
+    focarLinhaDaBusca(v)
 }
 
 internal fun ConfigLauncherActivity.temTexto(v: View, t: String): Boolean = when (v) {

@@ -84,24 +84,44 @@ object MtpNaRede {
     /** Os nomes dos computadores que já foram aceitos na TV. */
     fun permitidos(ctx: Context): List<String> = prefs(ctx).all.values.map { it.toString() }.sorted()
 
+    /**
+     * Abrir a porta lê o ícone, os volumes e o pacote (caça 03/12/2026: travava a tela das Configurações no clique).
+     * Ligar e religar vão para esta fila de uma thread só, na ordem pedida; desligar segue na hora (só fecha portas) e
+     * cada tarefa da fila confere [querLigado] na trava, então "liga, desliga" depressa não termina ligado.
+     */
+    private val fila by lazy {
+        java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "Mtp-chave").apply { isDaemon = true } }
+    }
+
+    private fun naFila(tarefa: () -> Unit) {
+        fila.execute { try { tarefa() } catch (e: Exception) { Log.w(TAG, "chave: $e") } }
+    }
+
     /** Esquece todos e derruba quem está ligado: cada computador pergunta de novo na próxima vez. */
     fun esquecerTodos(ctx: Context) {
+        val app = ctx.applicationContext
         geracao.incrementAndGet()
-        prefs(ctx).edit().clear().apply()
+        prefs(app).edit().clear().apply()
         castigo.limpar()
-        val religou = synchronized(this) {
-            val ligado = servico != null
-            desligarJa()
-            if (ligado && querLigado) ligarJa(ctx)
-            ligado && querLigado
-        }
-        if (religou) {
-            // o anúncio recomeça junto: é ele que manda o Windows largar a conexão que acabamos de derrubar
-            AnuncioUpnp.desligar(); AnuncioUpnp.ligar(ctx)
+        naFila {
+            val religou = synchronized(this) {
+                val ligado = servico != null
+                desligarJa()
+                if (ligado && querLigado) ligarJa(app)
+                ligado && querLigado
+            }
+            if (religou) {
+                // o anúncio recomeça junto: é ele que manda o Windows largar a conexão que acabamos de derrubar
+                AnuncioUpnp.desligar(); AnuncioUpnp.ligar(app)
+            }
         }
     }
 
-    @Synchronized fun ligar(ctx: Context) { querLigado = true; ligarJa(ctx) }
+    fun ligar(ctx: Context) {
+        val app = ctx.applicationContext
+        synchronized(this) { querLigado = true; if (servico != null) return }
+        naFila { synchronized(this) { if (querLigado) ligarJa(app) } }
+    }
 
     @Synchronized private fun ligarJa(ctx: Context) {
         if (servico != null) return
@@ -174,7 +194,11 @@ object MtpNaRede {
     /** Há algum computador conectado agora? */
     fun temSessao(): Boolean = servico?.temConexao() == true
 
-    @Synchronized fun desligar() { querLigado = false; desligarJa() }
+    /**
+     * Desliga e tira o MTP do anúncio. O PainelDav já tira antes de chamar aqui, mas um ligar que ainda estava na [fila]
+     * pode ter rodado no meio e posto de volta: sem servidor, o Windows mostraria a TV em "Este Computador" sem abrir.
+     */
+    @Synchronized fun desligar() { querLigado = false; desligarJa(); AnuncioUpnp.mostrarMtp(false) }
 
     @Synchronized private fun desligarJa() {
         servico?.parar()

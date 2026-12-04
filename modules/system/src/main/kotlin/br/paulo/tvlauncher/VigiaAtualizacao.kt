@@ -97,11 +97,20 @@ object VigiaAtualizacao {
         nome == null || nome == ctx.packageName
     } catch (_: Exception) { true }
 
-    /** O processo abriu. Rápido (um arquivo pequeno): roda antes da HOME, para uma queda logo em seguida já contar. */
+    /**
+     * O processo abriu. Fora da thread da tela (caça 03/12/2026: a trava de arquivo, a leitura e a gravação rodavam no
+     * Application.onCreate, e a trava pode estar com o :player). Uma queda logo em seguida conta do mesmo jeito: o
+     * [aoCair] aplica o VigiaRegras.aoIniciar antes de contar a queda.
+     */
     fun aoIniciar(ctx: Context) {
         // Só no processo principal: o :player gravaria o registro do painel (SharedPreferences) de outro processo, e o
         // cache das prefs do principal apagaria a linha; e lá o AvisoTv nunca tem a acessibilidade.
         if (!processoPrincipal(ctx)) return
+        val app = ctx.applicationContext ?: ctx
+        Fundo.rodar("vigia-inicio") { anotarInicio(app) }
+    }
+
+    private fun anotarInicio(ctx: Context) {
         val saidas = saidas(ctx)
         val e = mexer(ctx) {
             val n = VigiaRegras.aoIniciar(it, versao(), System.currentTimeMillis())

@@ -51,9 +51,16 @@ enum class FocusStyle {
         /** Puro: o número do perfil se ele tem um (escolha ou [DO_TEMA]), senão o de todos ([global]); depois [deNumero]. */
         fun escolher(global: Int, doPerfil: Int, tema: SystemLook): FocusStyle = deNumero(if (doPerfil != -1) doPerfil else global, tema)
 
-        fun ler(ctx: Context): FocusStyle {
-            val tema = SystemLook.ler(ctx)
-            val perfil = br.paulo.tvlauncher.family.PerfilDados.chaveAtiva(ctx)
+        fun ler(ctx: Context): FocusStyle = ler(ctx, br.paulo.tvlauncher.family.PerfilDados.chaveAtiva(ctx))
+
+        /**
+         * O mesmo [ler], para quem pinta o foco a cada tecla (Estilo.focoAtual): o perfil vem de
+         * [br.paulo.tvlauncher.family.PerfilDados.chaveAtivaRecente], sem abrir o arquivo do perfil a cada toque.
+         */
+        fun lerNoFoco(ctx: Context): FocusStyle = ler(ctx, br.paulo.tvlauncher.family.PerfilDados.chaveAtivaRecente(ctx))
+
+        private fun ler(ctx: Context, perfil: String): FocusStyle {
+            val tema = SystemLook.ler(ctx, perfil)
             val doPerfil = if (perfil.isEmpty()) -1 else Extras.numero(ctx, chaveDoPerfil(perfil), -1)
             return escolher(Extras.numero(ctx, KEY, -1), doPerfil, tema).also { atual = it }
         }
