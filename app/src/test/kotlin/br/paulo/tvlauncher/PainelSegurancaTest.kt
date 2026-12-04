@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.panel.CodigoEntrada
 import br.paulo.tvlauncher.panel.ControleTentativas
 import br.paulo.tvlauncher.panel.PinSeguro
 import br.paulo.tvlauncher.panel.Sessoes
+import br.paulo.tvlauncher.panel.TentativasPorIp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -426,5 +427,55 @@ class PainelSegurancaTest {
         assertEquals("/continuar/…", ChecagensPainel.caminhoParaLog("/continuar/$t/estado"))
         assertEquals("/junto/convite", ChecagensPainel.caminhoParaLog("/junto/convite"))
         assertEquals("/sofy/licoes", ChecagensPainel.caminhoParaLog("/sofy/licoes"))
+    }
+
+    // ---------------------------------------------------------------- PIN por IP (revisão 04/12/2026)
+
+    @Test fun errosDeUmIpNaoTravamOutroIp() {
+        var agora = 1_000_000L
+        val c = TentativasPorIp({ agora })
+        repeat(5) { c.registrarFalha("10.0.0.9") }
+        assertEquals(60_000L, c.esperaMs("10.0.0.9"))   // o convidado travou a si mesmo
+        assertEquals(0L, c.esperaMs("10.0.0.2"))        // o dono segue livre
+        agora += 60_000
+        assertEquals(0L, c.esperaMs("10.0.0.9"))
+    }
+
+    @Test fun rodadasDobramEVinteErrosBloqueiamOIpPorUmDiaSemDesligar() {
+        var agora = 0L
+        val c = TentativasPorIp({ agora })
+        var ultimo: TentativasPorIp.Falha? = null
+        repeat(10) { ultimo = c.registrarFalha("a") }
+        assertEquals(ControleTentativas.Resultado.Bloqueou(120_000), ultimo!!.resultado)
+        repeat(10) { ultimo = c.registrarFalha("a") }
+        assertEquals(ControleTentativas.Resultado.Bloqueou(TentativasPorIp.BLOQUEIO_DIA_MS), ultimo!!.resultado)
+        assertEquals(TentativasPorIp.BLOQUEIO_DIA_MS, c.esperaMs("a"))
+    }
+
+    @Test fun soAPrimeiraFalhaDeUmIpContaComoNovaParaOGlobal() {
+        val c = TentativasPorIp({ 0L })
+        assertTrue(c.registrarFalha("a").novo)
+        assertFalse(c.registrarFalha("a").novo)
+        assertTrue(c.registrarFalha("b").novo)
+    }
+
+    @Test fun acertarZeraSoEsteIp() {
+        val c = TentativasPorIp({ 0L })
+        repeat(5) { c.registrarFalha("a"); c.registrarFalha("b") }
+        c.registrarSucesso("a")
+        assertEquals(0L, c.esperaMs("a"))
+        assertTrue(c.esperaMs("b") > 0)
+        c.zerar()
+        assertEquals(0L, c.esperaMs("b"))
+    }
+
+    @Test fun memoriaFicaLimitadaEEntradaParadaEEsquecida() {
+        var agora = 0L
+        val c = TentativasPorIp({ agora }, maxIps = 4)
+        repeat(10) { c.registrarFalha("ip$it") }
+        assertEquals(4, c.total())
+        agora += TentativasPorIp.OCIOSO_MS + 1
+        c.registrarFalha("novo")
+        assertEquals(1, c.total())
     }
 }
