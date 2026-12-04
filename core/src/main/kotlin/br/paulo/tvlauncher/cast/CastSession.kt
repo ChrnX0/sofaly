@@ -13,7 +13,12 @@ class CastSession(private val job: Job) {
     data class Job(
         val url: String, val contentType: String, val live: Boolean = false,
         val title: String? = null, val imageUrl: String? = null, val startSeconds: Double? = null,
+        /** Legenda externa já em WebVTT, servida pela TV ([CastSubtitle]); null = sem legenda. */
+        val subtitle: Subtitle? = null,
     )
+
+    /** [url] aponta para WebVTT com CORS (o receptor lê por XHR); [language] em BCP-47 ("pt-BR") ou null; [name] é o nome mostrado. */
+    data class Subtitle(val url: String, val language: String? = null, val name: String? = null)
 
     sealed class State {
         object Idle : State() { override fun toString() = "Idle" }
@@ -102,7 +107,7 @@ class CastSession(private val job: Job) {
             return listOf(
                 CastProtocol.connect(r.transportId),
                 CastProtocol.load(loadId, r.transportId, job.url, job.contentType, job.live, job.title,
-                    job.imageUrl, job.startSeconds),
+                    job.imageUrl, job.startSeconds, subtitle = job.subtitle),
             )
         }
         // Outro app tomou o aparelho no meio da transmissão (alguém usou o celular): acabou para nós.

@@ -40,6 +40,7 @@ object CastProtocol {
         id: Int, transport: String, url: String, contentType: String,
         live: Boolean = false, title: String? = null, imageUrl: String? = null,
         startSeconds: Double? = null, autoplay: Boolean = true,
+        subtitle: CastSession.Subtitle? = null,
     ): CastMessage {
         val info = JSONObject().put("contentId", url).put("contentType", contentType)
             .put("streamType", if (live) "LIVE" else "BUFFERED")
@@ -49,7 +50,16 @@ object CastProtocol {
             if (imageUrl != null) md.put("images", org.json.JSONArray().put(JSONObject().put("url", imageUrl)))
             info.put("metadata", md)
         }
+        // Legenda externa: uma faixa de texto WebVTT, já ligada (activeTrackIds), para quem mandou o arquivo não ter de ligar na outra TV.
+        if (subtitle != null) {
+            val t = JSONObject().put("trackId", 1).put("type", "TEXT").put("subtype", "SUBTITLES")
+                .put("trackContentId", subtitle.url).put("trackContentType", "text/vtt")
+            t.put("name", subtitle.name ?: "Legenda")
+            subtitle.language?.let { t.put("language", it) }
+            info.put("tracks", org.json.JSONArray().put(t))
+        }
         val m = JSONObject().put("type", "LOAD").put("media", info).put("autoplay", autoplay).put("requestId", id)
+        if (subtitle != null) m.put("activeTrackIds", org.json.JSONArray().put(1))
         if (startSeconds != null) m.put("currentTime", startSeconds)
         return msg(transport, NS_MEDIA, m)
     }

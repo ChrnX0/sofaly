@@ -5,6 +5,8 @@ import br.paulo.tvlauncher.cast.CastFileServer
 import br.paulo.tvlauncher.cast.CastRelay
 import br.paulo.tvlauncher.cast.CastPlan
 import br.paulo.tvlauncher.cast.CastSession
+import br.paulo.tvlauncher.cast.CastSubtitle
+import br.paulo.tvlauncher.player.LegendaAoLado
 import java.io.File
 import java.io.InputStream
 
@@ -37,9 +39,29 @@ object CastFiles {
         return (CastPlan.of(url, live = false, title = titulo ?: nome) as? CastPlan.Result.Ok)?.job
     }
 
-    /** Atalho para arquivo comum (pendrive, pasta local). */
-    fun paraJob(f: File, titulo: String? = null): CastSession.Job? =
-        paraJob(f.name, f.length(), titulo) { s -> java.io.RandomAccessFile(f, "r").let { r -> r.seek(s); java.nio.channels.Channels.newInputStream(r.channel) } }
+    /**
+     * Atalho para arquivo comum (pendrive, pasta local). Vídeo com legenda ao lado ("Filme.mp4" + "Filme.pt-BR.srt") leva a
+     * legenda junto, convertida para WebVTT e servida como a própria mídia ([CastSubtitle]).
+     */
+    fun paraJob(f: File, titulo: String? = null): CastSession.Job? {
+        val job = paraJob(f.name, f.length(), titulo) { s -> java.io.RandomAccessFile(f, "r").let { r -> r.seek(s); java.nio.channels.Channels.newInputStream(r.channel) } }
+            ?: return null
+        return job.copy(subtitle = legendaAoLado(f))
+    }
+
+    /** A legenda ao lado de [f] já publicada, ou null (não é vídeo, não há, é grande demais, ilegível, ASS/SSA ou sem rede). */
+    private fun legendaAoLado(f: File): CastSession.Subtitle? = runCatching {
+        if (!CastPlan.contentTypeFor(CastPlan.extensionOf("x:/${f.name}"), live = false).startsWith("video/")) return@runCatching null
+        val achada = CastSubtitle.escolher(LegendaAoLado.achar(f.name, f.parentFile?.list()?.toList().orEmpty()), java.util.Locale.getDefault().language)
+            ?: return@runCatching null
+        val arq = File(f.parentFile, achada.nome)
+        if (!arq.isFile || arq.length() > CastSubtitle.MAX_BYTES) return@runCatching null
+        val bytes = CastSubtitle.toVtt(CastSubtitle.decode(arq.readBytes())).toByteArray(Charsets.UTF_8)
+        val url = server.publish(achada.nome.substringBeforeLast('.') + ".vtt", "text/vtt", bytes.size.toLong()) { s ->
+            java.io.ByteArrayInputStream(bytes).also { it.skip(s) }
+        } ?: return@runCatching null
+        CastSession.Subtitle(url, achada.idioma, achada.idioma ?: arq.name)
+    }.getOrNull()
 
     /**
      * O mesmo [job] sem credencial no endereço: se o endereço leva usuário e senha de lista ([CastRelay.needsRelay]), o Chromecast
