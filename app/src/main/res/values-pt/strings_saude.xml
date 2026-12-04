@@ -14,6 +14,6 @@
     <string name="mnt_falhou">Não consegui:</string>
     <string name="mnt_acesso">acesso remoto</string>
     <string name="mnt_permissoes">permissões</string>
-    <string name="mnt_agendamentos">despertador e rotinas</string>
+    <string name="mnt_agendamentos">despertadores e rotinas</string>
     <string name="mnt_espaco">espaço livre</string>
 </resources>
