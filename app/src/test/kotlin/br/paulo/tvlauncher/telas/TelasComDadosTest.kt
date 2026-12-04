@@ -195,6 +195,8 @@ class TelasComDadosTest {
 
         caso("fones-e-caixas", ::fonesECaixas)
         caso("perfis-locais", ::perfisLocais)
+        caso("lembrete-de-programa", ::lembreteDePrograma)
+        caso("lembrete-troca-sozinha", ::lembreteTroca)
 
         relatorio.append("\n## Fora desta lista\n")
         FORA.forEach { relatorio.append("- ").append(it).append('\n') }
@@ -479,6 +481,20 @@ class TelasComDadosTest {
         esperar(); foto(a, "guardar-dados")
         ShadowDialog.getLatestDialog()?.dismiss()
     }
+
+    /** Lembrete de programa do guia (checklist 50): o aviso "começa às" e o "troque sozinho na hora" (contagem de 10 s). */
+    private fun lembrete(troca: Boolean): Activity {
+        val app = RuntimeEnvironment.getApplication()
+        val i = Intent(app, br.paulo.tvlauncher.LembreteActivity::class.java)
+            .putExtra("canal", "canal-teste").putExtra("nome", t("Canal Esporte", "Sports Channel"))
+            .putExtra("titulo", t("Final do campeonato estadual", "State championship final"))
+            .putExtra("inicio", System.currentTimeMillis() + 5 * 60_000L).putExtra("trocar", troca)
+        return abrir(br.paulo.tvlauncher.LembreteActivity::class.java, i)
+    }
+
+    private fun lembreteDePrograma() { val a = lembrete(false); esperar(); foto(a, "lembrete-de-programa"); a.finish() }
+
+    private fun lembreteTroca() { val a = lembrete(true); esperar(); foto(a, "lembrete-troca-sozinha"); a.finish() }
 
     private fun avisoDeSaude() {
         val app = RuntimeEnvironment.getApplication()

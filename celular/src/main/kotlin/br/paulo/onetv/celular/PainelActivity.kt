@@ -195,7 +195,7 @@ class PainelActivity : Activity() {
         // Só endereços da própria TV ficam no app; o resto (ajuda, sites) abre no navegador.
         override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
             if (daTv(req.url)) return false
-            try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, req.url)) } catch (_: Exception) {}
+            if (Pareamento.abreFora(req.url.scheme)) try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, req.url)) } catch (_: Exception) {}
             return true
         }
 

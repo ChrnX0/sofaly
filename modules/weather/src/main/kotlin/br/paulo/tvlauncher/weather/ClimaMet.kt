@@ -39,6 +39,17 @@ object ClimaMet {
     /** Só para o teste de telas: a Previsão medida sem a resposta que a HOME deixou na memória. */
     fun esquecerCache() { guardado = null }
 
+    /**
+     * O ponto da grade de 0,1° (~11 km) que a TV manda ao api.sofaly.tv (revisão de privacidade 04/12/2026). O servidor
+     * já arredondava assim ANTES de falar com o fornecedor (server/api/src/weather.js, snap), então a resposta é a mesma;
+     * a diferença é que a coordenada de 4 casas (~11 m) não sai mais da TV, como a Segurança dos dados declara. A conta é
+     * a do servidor: Math.round do JavaScript (meio vai para cima) e o zero negativo vira "0.0". Pura.
+     */
+    fun grade(v: Double): String {
+        val g = Math.floor(v / 0.1 + 0.5) * 0.1
+        return String.format(Locale.US, "%.1f", if (g == 0.0) 0.0 else g)
+    }
+
     /** 4 casas (~11 m), o máximo que os termos aceitam; mais que isso eles recusam ou contam como pedidos diferentes. */
     fun coord(v: Double): String = String.format(Locale.US, "%.4f", v).trimEnd('0').trimEnd('.')
 
