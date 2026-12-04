@@ -920,11 +920,19 @@
         <!-- Empréstimo do Device Owner (servidor do Dhizuku, 15/11/2026; DonoEmprestado.kt). A authority é onde a
              Dhizuku-API procura quando o dono da TV não é o app Dhizuku oficial. Exportados sem permissão: qualquer app
              chega, mas só os autorizados com o PIN fazem algo, e cada chamada passa pelo filtro (RegrasDono/FiltroDpm). -->
+        <!-- O intent-filter não abre nada (provider não recebe intent): ele só nos deixa VISÍVEIS aos clientes. A
+             Dhizuku-API declara <queries><intent><action com.rosan.dhizuku.server.provider/></intent></queries>; sem um
+             componente nosso com essa ação, um app com targetSdk 30+ não enxerga o launcher e o Dhizuku.init() dá false
+             mesmo com o empréstimo ligado (achado da Revisão na Sala, 04/12/2026). -->
         <provider
             android:name=".ProvedorDhizuku"
             android:authorities="${applicationId}.dhizuku_server.provider"
             android:exported="true"
-            android:multiprocess="false" />
+            android:multiprocess="false">
+            <intent-filter>
+                <action android:name="com.rosan.dhizuku.server.provider" />
+            </intent-filter>
+        </provider>
         <activity
             android:name=".PedidoDhizukuActivity"
             android:exported="true"
