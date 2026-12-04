@@ -21,8 +21,12 @@ import java.util.Calendar
 object HoraDormirTv {
     @Volatile private var ultimoAviso = 0L
     @Volatile private var vigiaLg = false
+    /** A última pergunta da vigia à LG (elapsedRealtime; 0 = nenhuma), se ela respondeu e se uma está em andamento. */
+    @Volatile private var ultimaPergunta = 0L
+    @Volatile private var lgRespondeu = false
+    private val perguntando = java.util.concurrent.atomic.AtomicBoolean(false)
     private val principal by lazy { android.os.Handler(android.os.Looper.getMainLooper()) }
-    private const val VIGIA_LG_MS = 30_000L
+    private const val VIGIA_LG_MS = LgNetcast.VIGIA_TETO_MS
 
     private fun agoraMin(): Int = Calendar.getInstance().let { it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE) }
     private fun diaHoje(): Int = Calendar.getInstance().get(Calendar.DAY_OF_WEEK) - 1   // 0 = domingo
@@ -108,7 +112,17 @@ object HoraDormirTv {
                 if (!algumTeto(app) || !VolumeLg.configurado(app)) { vigiaLg = false; return }
                 val t = if (Extras.ligado(app, Extras.Chave.HORA_DORMIR) && noHorario(app)) teto(app)
                     else br.paulo.tvlauncher.observer.SofyHabitsTv.ceilingNow(app, agoraMin())
-                if (t != null) Fundo.rodar("HoraDormir-lg") { VolumeLg.baixarAte(app, LgNetcast.nivelDaPorcentagem(t)) }
+                val agora = SystemClock.elapsedRealtime()
+                val acesa = app.getSystemService(android.os.PowerManager::class.java)?.isInteractive != false
+                // Tela apagada e LG desligada: pergunta só de 5 em 5 min (LgNetcast.perguntarTetoAgora). Uma pergunta
+                // por vez: com a LG fora do ar cada uma espera o tempo esgotar, e elas não podem se empilhar.
+                if (t != null && LgNetcast.perguntarTetoAgora(acesa, lgRespondeu, if (ultimaPergunta == 0L) Long.MAX_VALUE else agora - ultimaPergunta) &&
+                    perguntando.compareAndSet(false, true)) {
+                    ultimaPergunta = agora
+                    Fundo.rodar("HoraDormir-lg") {
+                        try { lgRespondeu = VolumeLg.baixarAte(app, LgNetcast.nivelDaPorcentagem(t)) != null } finally { perguntando.set(false) }
+                    }
+                }
                 principal.postDelayed(this, VIGIA_LG_MS)
             }
         })
