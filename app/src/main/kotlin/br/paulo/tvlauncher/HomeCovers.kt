@@ -89,14 +89,16 @@ internal fun MainActivity.preencherContinuar() {
         fichaSerie = serie?.ficha
         posicoesHome = if (temVod) PlayerArmazem.posicoes(this) else emptyMap()
         if (cruz != null) lerContinuarCruz()
-        ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo) }
+        // Data do ultimo.json lida aqui, fora da tela (DiscoNaTelaTest, 04/12/2026): antes era lida no desenhar.
+        val ultimoEm = runCatching { java.io.File(java.io.File(filesDir, "player"), "ultimo.json").lastModified() }.getOrDefault(0L)
+        ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo, ultimoEm) }
         // Plugins (degrau 3, PluginsTv): desenha já com os cartões da última leitura e só redesenha se mudaram. Sem
         // plugin permitido, cartoes() volta na hora; com plugin, cada um tem 2 s de prazo (aqui, fora da tela).
         val novos = PluginsTv.cartoes(this)
         if (novos != cartoesPlugin) {
             // Imagens dos cartões v2: lidas aqui, fora da tela, antes de trocar a lista (a HOME só desenha o que já tem).
             imagensPlugin = novos.mapNotNull { c -> c.imagem?.let { u -> (imagensPlugin[c.pacote + "|" + u] ?: PluginsTv.imagem(this, c))?.let { c.pacote + "|" + u to it } } }.toMap()
-            cartoesPlugin = novos; ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo) }
+            cartoesPlugin = novos; ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo, ultimoEm) }
         }
         carregarArte(IconeApp.Tipo.FILMES, filme)
         carregarArte(IconeApp.Tipo.SERIES, serie)
@@ -213,9 +215,9 @@ internal fun MainActivity.ultimoLiberado(u: PlayerArmazem.Ultimo): Boolean {
 }
 
 /** O que preencherContinuar leu (TV, Séries/Filmes, último canal) chega à cruz, na thread da tela. */
-internal fun MainActivity.desenharContinuar(temTv: Boolean, temVod: Boolean, ultimo: PlayerArmazem.Ultimo?) {
+internal fun MainActivity.desenharContinuar(temTv: Boolean, temVod: Boolean, ultimo: PlayerArmazem.Ultimo?, ultimoEm: Long) {
     ultimoTv = ultimo; cruzTemTv = temTv; cruzTemVod = temVod; cruzContinuarLido = true
     // Quando a TV foi vista por último (o player regrava o ultimo.json a cada troca de canal): ordena o Continuar de Assistir.
-    ultimoTvEm = runCatching { java.io.File(java.io.File(filesDir, "player"), "ultimo.json").lastModified() }.getOrDefault(0L)
+    ultimoTvEm = ultimoEm
     atualizarCruz()
 }

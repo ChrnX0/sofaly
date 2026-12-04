@@ -243,6 +243,9 @@ object VigiaAtualizacao {
             override fun onActivityCreated(a: Activity, salvo: Bundle?) {
                 val classe = a.javaClass.name.removePrefix("${AppIdentity.NAMESPACE}.")
                 if (classe.contains('.')) return   // tela de biblioteca, não nossa
+                // A HOME e as outras que nunca fecham não pagam a trava + leitura do arquivo na thread da tela (era o 1º
+                // onCreate da HOME, logo ao ligar; DiscoNaTelaTest, 04/12/2026).
+                if (classe in VigiaRegras.NUNCA_BLOQUEAR) return
                 if (!VigiaRegras.telaBloqueada(lerRapido(app), versao(), classe)) return
                 Log.w(TAG, "modo seguro: $classe não abre nesta versão")
                 fechadas += a
