@@ -63,6 +63,15 @@ class PainelNoNavegadorFluxoTest {
         ChaveiroDeTeste.instalar(); AppContext.app = app
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         SplashOverlay.setEnabled(app, false)
+        // O servidor do painel é estático e vive entre as classes de teste da mesma JVM: uma tela de primeira configuração
+        // (QR) de outro teste deixa modoPrimeira ligado e, sem PIN, a porta aberta. No CI isso fez os testes que esperam
+        // a porta fechada falharem (#1370, 04/12/2026). Começa sempre com tudo desligado.
+        PainelWeb::class.java.getDeclaredField("modoPrimeira").apply { isAccessible = true }.setBoolean(PainelWeb, false)
+        PainelArmazem.definirLigado(app, false)
+        PainelWeb.ajustar(app)
+        val ate = System.currentTimeMillis() + 5_000
+        while (PainelWeb.ligado() && System.currentTimeMillis() < ate) esperar(100)
+        assertFalse("a porta do painel começa fechada", PainelWeb.ligado())
     }
 
     @After fun fecharPorta() {
