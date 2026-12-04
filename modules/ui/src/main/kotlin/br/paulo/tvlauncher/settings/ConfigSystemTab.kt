@@ -294,7 +294,11 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
         val app = applicationContext
         Fundo.rodar("limpeza-aba") {
             val d = dadosDaLimpeza(app)
-            runOnUiThread { if (!isDestroyed) linhasDaLimpeza(lugar, d) }
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                linhasDaLimpeza(lugar, d)
+                focarAlvoAdiado(lugar)   // a busca levou a uma destas linhas antes de elas chegarem
+            }
         }
     }
     if (Debloat.ocultosPorAqui(this).isNotEmpty()) {

@@ -194,7 +194,11 @@ object MtpNaRede {
     /** Há algum computador conectado agora? */
     fun temSessao(): Boolean = servico?.temConexao() == true
 
-    @Synchronized fun desligar() { querLigado = false; desligarJa() }
+    /**
+     * Desliga e tira o MTP do anúncio. O PainelDav já tira antes de chamar aqui, mas um ligar que ainda estava na [fila]
+     * pode ter rodado no meio e posto de volta: sem servidor, o Windows mostraria a TV em "Este Computador" sem abrir.
+     */
+    @Synchronized fun desligar() { querLigado = false; desligarJa(); AnuncioUpnp.mostrarMtp(false) }
 
     @Synchronized private fun desligarJa() {
         servico?.parar()
