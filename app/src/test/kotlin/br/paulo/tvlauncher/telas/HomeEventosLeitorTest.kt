@@ -226,10 +226,10 @@ class HomeEventosLeitorTest {
 
         // 3) parado 65 s com o foco na cruz: atravessa a virada do minuto (relógio da Ilha, tique da cruz, a volta de 60 s
         //    do "Sem internet")
-        val horaAntes = a.ilhaHora?.text?.toString()
+        val horaAntes = a.ilha.hora?.text?.toString()
         ini = SystemClock.uptimeMillis() - t0
         passar(65_000)
-        val horaDepois = a.ilhaHora?.text?.toString()
+        val horaDepois = a.ilha.hora?.text?.toString()
         fases += Fase("parado 65s (hora $horaAntes -> $horaDepois)", ini, SystemClock.uptimeMillis() - t0, "parado")
 
         // 4) o estado do item que não cabe "anda" (StripLayer.andarTexto): texto longo forçado e 12 s parado. As condições

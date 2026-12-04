@@ -52,13 +52,13 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
     raiz.addView(veu, raiz.indexOfChild(topo).coerceAtLeast(0), FrameLayout.LayoutParams(MATCH, dp(TOPO_PALCO + ALTURA_TOPO + 90)))
-    ilhaVeu = veu
+    ilha.veu = veu
 
     val sombra = 0x99000000.toInt()
     val canto = ilhaNoCanto()
     // Ponto calmo em branco apagado (crítica de design 19/11/2026): laranja só no foco; âmbar/vermelho seguem como semáforo.
     val ponto = View(this).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(ILHA_PONTO_CALMO) } }
-    ilhaPontoView = ponto
+    ilha.pontoView = ponto
     val hora = RelogioTela(this, data = false).apply {
         format12Hour = "HH:mm"; format24Hour = "HH:mm"
         // No canto (barra única, 28/11/2026): a hora grande e fina das Fileiras.
@@ -67,7 +67,7 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         typeface = if (canto) br.paulo.tvlauncher.settings.Fontes.nunito(this@montarIlha, 300) else Typeface.create(fonteUi, Typeface.BOLD)
         includeFontPadding = false
     }
-    ilhaHora = hora
+    ilha.hora = hora
     val temp = texto(18f, textoClaro, fonteUi).apply { includeFontPadding = false; maxLines = 1 }
     // Trilho de estado (como os ícones de estado da Apple TV): gravando, não perturbe, visita, fone. Sem texto.
     val trilho = LinearLayout(this).apply {
@@ -76,14 +76,14 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         visibility = View.GONE
         setPaddingRelative(dp(10), 0, 0, 0)
     }
-    ilhaTrilho = trilho
+    ilha.trilho = trilho
     val contador = texto(Estilo.Leitura.DICA, textoClaro, fonteUi).apply {
         includeFontPadding = false; visibility = View.GONE
         background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setStroke(dp(1), 0x40FFFFFF) }
         setPaddingRelative(dp(7), dp(2), dp(7), dp(2))
     }
-    ilhaContador = contador
-    fun copiarTemp() { temp.text = txtTemp.text.toString().takeIf { it.isNotBlank() && it != "…" }.orEmpty(); temp.visibility = if (temp.text.isEmpty() || ilhaEvento != null || ilhaNoCanto()) View.GONE else View.VISIBLE }   // a mesma regra de aplicarIlha: a ilha no canto não mostra a temperatura (30/11/2026)
+    ilha.contador = contador
+    fun copiarTemp() { temp.text = txtTemp.text.toString().takeIf { it.isNotBlank() && it != "…" }.orEmpty(); temp.visibility = if (temp.text.isEmpty() || ilha.evento != null || ilhaNoCanto()) View.GONE else View.VISIBLE }   // a mesma regra de aplicarIlha: a ilha no canto não mostra a temperatura (30/11/2026)
     txtTemp.addTextChangedListener(espelho { copiarTemp() })
     val icone = ImageView(this).apply { visibility = View.GONE }
     val barras = BarrasSom(this).apply { visibility = View.GONE }
@@ -128,15 +128,15 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
                 addView(trilho)
                 addView(View(this@montarIlha).apply { setBackgroundColor(0x33FFFFFF) },
                     LinearLayout.LayoutParams(dp(1), dp(20)).apply { marginStart = dp(12); marginEnd = dp(12) })
-            }.also { ilhaEventoGrupo = it }, LinearLayout.LayoutParams(WRAP, WRAP))
+            }.also { ilha.eventoGrupo = it }, LinearLayout.LayoutParams(WRAP, WRAP))
             addView(hora)
             // Com o foco na faixa de cima, a Ilha explica o item em foco ao lado da hora (como a Dynamic Island que cresce).
-            addView(View(this@montarIlha).apply { setBackgroundColor(0x33FFFFFF); visibility = View.GONE }.also { ilhaFocoFio = it },
+            addView(View(this@montarIlha).apply { setBackgroundColor(0x33FFFFFF); visibility = View.GONE }.also { ilha.focoFio = it },
                 LinearLayout.LayoutParams(dp(1), dp(20)).apply { marginStart = dp(14); marginEnd = dp(14) })
             addView(texto(20f, Estilo.TEXTO, fonteUi).apply {
                 includeFontPadding = false; isSingleLine = true; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(ILHA_FOCO_MAX)
                 visibility = View.GONE
-            }.also { ilhaFocoTexto = it })
+            }.also { ilha.focoTexto = it })
         } else {
             addView(ponto, LinearLayout.LayoutParams(dp(8), dp(8)).apply { marginEnd = dp(10) })
             addView(hora)
@@ -152,7 +152,7 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     // (ReaderQuiet), então o tique do minuto não vira aviso. Com fila: "fila. 14:50"; vazia: só a hora. Instalado já na
     // montagem (caça r31, 03/12/2026: só entrava quando chegava o primeiro evento, e a HOME que nascia sem fila deixava a
     // pílula muda) e lido da fila atual, que também muda só no texto (o timer contando, a música seguinte).
-    falaNaHora(pilula) { BarraIlha.falaDaPilula(ilhaFila, android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date())) }
+    falaNaHora(pilula) { BarraIlha.falaDaPilula(ilha.fila, android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date())) }
     // Pílula SEMPRE no centro (Paulo, 22/11/2026: "dinâmica" = se adapta ao que aparece nela). Mora numa faixa da
     // largura da tela só dela: a troca de tamanho anima nessa faixa (cresce/encolhe para os dois lados igual, como a
     // Dynamic Island) sem animar mais nada da HOME.
@@ -174,8 +174,8 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     raiz.addView(dica, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply {
         topMargin = dp(TOPO_PALCO + (ALTURA_TOPO - 40) / 2 + 46)
     })
-    ilhaDica = dica
-    ilhaPilula = pilula; ilhaExtra = extra; ilhaIcone = icone; ilhaBarras = barras; ilhaTexto = txt; ilhaTemp = temp
+    ilha.dica = dica
+    ilha.pilula = pilula; ilha.extra = extra; ilha.icone = icone; ilha.barras = barras; ilha.texto = txt; ilha.temp = temp
     copiarTemp()
     // As pílulas da barra mudam por todo lado (timer a cada segundo, rádio, rede): a Ilha lê o estado delas a cada
     // arrumação da tela. Barato: monta um Estado pequeno e só mexe na pílula quando o evento muda.
@@ -226,8 +226,8 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
         val naGaveta = novo != null && naGaveta(novo)
         val naFaixa = naGaveta || (novo != null && novo !== topo && generateSequence(novo.parent) { it.parent }.any { it === topo })
         val texto = if (naFaixa && !naGaveta) detalheDoFoco(novo!!) else ""
-        val fio = ilhaFocoFio ?: return@focus
-        val txt = ilhaFocoTexto ?: return@focus
+        val fio = ilha.focoFio ?: return@focus
+        val txt = ilha.focoTexto ?: return@focus
         // Sem espaço dos dois lados (asa da esquerda cheia: alarme, timer, chuva): o texto do foco não aparece, a ilha
         // fica só com a hora, no centro, sem cobrir a asa (Revisão, 01/12/2026).
         val largura = if (texto.isNotEmpty()) larguraDoFoco(pilula, esquerda, direita, txt) else 0
@@ -249,7 +249,7 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
         txt.isSelected = mostrar
         txt.visibility = if (mostrar) View.VISIBLE else View.GONE
         fio.visibility = txt.visibility
-        ilhaNaFaixa = naFaixa
+        ilha.naFaixa = naFaixa
         mostrarGrupoDoEvento()
         refazerIlhaDepois(pilula)
     }
@@ -371,7 +371,7 @@ private fun MainActivity.montarGaveta(pilula: View) {
         topMargin = ((palco.layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin ?: 0) + dp(46)
         marginStart = dp(GAVETA_MARGEM); marginEnd = dp(GAVETA_MARGEM)
     })
-    ilhaGaveta = gaveta
+    ilha.gaveta = gaveta
     pilula.setOnFocusChangeListener { _, tem -> if (tem) abrirGaveta(null) }
     // O foco saiu da gaveta (para a asa, para os cards): ela sobe e a ilha volta a ser só hora e evento.
     ouvintesJanela.focus { _, novo ->
@@ -450,7 +450,7 @@ private fun gavetaFechada(g: View): Boolean =
     g.visibility != View.VISIBLE || (g as? ViewGroup)?.descendantFocusability == ViewGroup.FOCUS_BLOCK_DESCENDANTS
 
 internal fun MainActivity.naGaveta(v: View): Boolean {
-    val g = ilhaGaveta ?: return false
+    val g = ilha.gaveta ?: return false
     return generateSequence(v) { it.parent as? View }.any { it === g }
 }
 
@@ -469,11 +469,11 @@ internal fun chipsVivos(g: ViewGroup): List<View> {
 
 /** Abre a gaveta e põe o foco em [alvo] (um chip dela) ou no primeiro chip. */
 internal fun MainActivity.abrirGaveta(alvo: View?) {
-    val g = ilhaGaveta ?: return
+    val g = ilha.gaveta ?: return
     val chips = chipsVivos(g)
     if (chips.isEmpty()) { atualizarFocoDaIlha(); return }
     if (gavetaFechada(g)) {
-        ui.removeCallbacks(tarefaIlhaEncolhe); ilhaDica?.animate()?.cancel(); ilhaDica?.alpha = 0f
+        ui.removeCallbacks(tarefaIlhaEncolhe); ilha.dica?.animate()?.cancel(); ilha.dica?.alpha = 0f
         g.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
         g.visibility = View.VISIBLE
         g.animate().cancel()
@@ -491,12 +491,12 @@ internal fun MainActivity.abrirGaveta(alvo: View?) {
         // Aberta, a ilha não é mais um destino (▲ num chip não volta para ela). Só DEPOIS de o chip ter o foco: tirar o
         // focável da pílula ainda focada faz o Android limpar o foco e mandá-lo para a 1ª view focável da tela, e a
         // gaveta fechava na hora (Revisão do #829: vindo da asa com ◀ ▶ a gaveta piscava e fechava).
-        if (destino.hasFocus()) ilhaPilula?.isFocusable = false
+        if (destino.hasFocus()) ilha.pilula?.isFocusable = false
     }
 }
 
 internal fun MainActivity.fecharGaveta() {
-    val g = ilhaGaveta ?: return
+    val g = ilha.gaveta ?: return
     if (gavetaFechada(g)) return
     g.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
     restaurarChips(g)
@@ -509,8 +509,8 @@ internal fun MainActivity.fecharGaveta() {
 
 /** A ilha pega foco só fechada e com algum item vivo; aberta sem item (o timer acabou), ela fecha. */
 internal fun MainActivity.atualizarFocoDaIlha() {
-    val g = ilhaGaveta ?: return
-    val p = ilhaPilula ?: return
+    val g = ilha.gaveta ?: return
+    val p = ilha.pilula ?: return
     // A pílula com o foco não perde o focável aqui (o Android jogaria o foco longe); [abrirGaveta] tira depois.
     if (p.hasFocus()) return
     val tem = chipsVivos(g).isNotEmpty()
@@ -521,7 +521,7 @@ internal fun MainActivity.atualizarFocoDaIlha() {
 
 /** ▲ saindo da cruz com um evento na ilha: o chip dele (a gaveta abre antes, senão o chip não aceita o foco). */
 internal fun MainActivity.focarBotaoDaIlha(b: View) {
-    if (ilhaGaveta != null && naGaveta(b)) abrirGaveta(b) else b.requestFocus()
+    if (ilha.gaveta != null && naGaveta(b)) abrirGaveta(b) else b.requestFocus()
 }
 
 /** Gaveta da ilha: o vidro da ilha mais fechado (ela está em foco), sem contorno. */
@@ -624,7 +624,7 @@ private fun MainActivity.larguraDoFoco(pilula: View, esquerda: View, direita: Vi
     fun x(v: View) = IntArray(2).also { v.getLocationOnScreen(it) }[0] - v.translationX.toInt()
     val inicio = x(esquerda) + esquerda.width + dp(12)
     val fim = x(direita) - dp(12)
-    val grupo = ilhaEventoGrupo?.takeIf { it.visibility == View.VISIBLE }?.width ?: 0
+    val grupo = ilha.eventoGrupo?.takeIf { it.visibility == View.VISIBLE }?.width ?: 0
     val foco = if (txt.visibility == View.VISIBLE) txt.width + dp(29) else 0
     val resto = pilula.width - grupo - foco + dp(29)   // hora + folgas da ilha + o fio que entra
     val centroTela = x(palco) + palco.width / 2
@@ -651,38 +651,38 @@ private const val ILHA_VIDRO = 0x8C282828.toInt()
 internal fun MainActivity.lerFontesIlha() {
     val agora = System.currentTimeMillis()
     val hm = android.text.format.DateFormat.getTimeFormat(this)
-    ilhaLembrete = runCatching {
+    ilha.lembrete = runCatching {
         LembretesTv.listar(this).filter { it.inicio + BarraIlha.LEMBRETE_ATRASO_MS > agora }.minByOrNull { it.inicio }
             ?.let { "${it.titulo} · ${hm.format(java.util.Date(it.inicio))}" to it.inicio }
     }.getOrNull()
     val visita = runCatching { ModoVisita.ativo(this) }.getOrDefault(false)
-    ilhaAgenda = if (visita) null else runCatching {
+    ilha.agenda = if (visita) null else runCatching {
         Agenda.eventosDaTv(this, agora - BarraIlha.AGENDA_ATRASO_MS, agora + BarraIlha.AGENDA_JANELA_MS)
             .filter { !it.diaInteiro && it.inicio + BarraIlha.AGENDA_ATRASO_MS > agora }.minByOrNull { it.inicio }
             ?.let { "${it.titulo} · ${hm.format(java.util.Date(it.inicio))}" to it.inicio }
     }.getOrNull()
     // Céu da noite: só evento de verdade, visível daqui, com céu limpo; a pílula entra 3 h antes e sai no fim.
-    ilhaCeu = runCatching {
+    ilha.ceu = runCatching {
         br.paulo.tvlauncher.weather.NightSkyTv.semEsperar(this, agora)?.takeIf { br.paulo.tvlauncher.weather.NightSky.naIlha(it, agora) }
             ?.let { br.paulo.tvlauncher.weather.NightSkyTv.textoIlha(this, it) to it.kind }
     }.getOrNull()
     // A Sofy (24/11/2026): o recado dela para a home e, de manhã, o que ela viu e fez de madrugada.
-    ilhaSofy = runCatching { br.paulo.tvlauncher.observer.SofyTv.islandLine(this) }.getOrNull()
-    ilhaSofyManha = runCatching { br.paulo.tvlauncher.observer.SofyTv.morningLine(this) }.getOrNull()
+    ilha.sofy = runCatching { br.paulo.tvlauncher.observer.SofyTv.islandLine(this) }.getOrNull()
+    ilha.sofyManha = runCatching { br.paulo.tvlauncher.observer.SofyTv.morningLine(this) }.getOrNull()
     // Recado da família não lido (Brainstorm item 10): fica na Ilha até alguém marcar como lido no painel rápido.
-    ilhaRecado = runCatching {
+    ilha.recado = runCatching {
         br.paulo.tvlauncher.family.Mural.linhaIlha(br.paulo.tvlauncher.family.Mural.visiveis(this),
             { getString(R.string.mur_ilha_um, it) }, { n, u -> getString(R.string.mur_ilha_varios, n, u) })
     }.getOrNull()
     // Retrospectiva da semana (caça 03/12/2026): a mesma linha do descanso, fora da thread da tela. "Sua TV no ano" fica
     // só no descanso (idle), não na HOME ativa; no modo visita, nada (SleepingIsland.resumo).
-    ilhaResumo = runCatching { br.paulo.tvlauncher.screensaver.SleepingIsland.resumo(this, agora) }.getOrNull()
+    ilha.resumo = runCatching { br.paulo.tvlauncher.screensaver.SleepingIsland.resumo(this, agora) }.getOrNull()
     val ind = HashSet<BarraIlha.Indicador>()
     if (runCatching { Gravacoes.resumoParaHome(this) }.getOrNull() != null) ind += BarraIlha.Indicador.GRAVANDO   // grava no ":player"
     if (runCatching { NaoPerturbeTv.motivoAgora(this) }.getOrNull() != null) ind += BarraIlha.Indicador.NAO_PERTURBE
     if (visita) ind += BarraIlha.Indicador.VISITA
     if (foneLigado()) ind += BarraIlha.Indicador.FONE
-    ilhaIndicadores = ind
+    ilha.indicadores = ind
 }
 
 /** Fone com fio, Bluetooth (A2DP/BLE) ou aparelho auditivo como saída de som agora. */
@@ -710,9 +710,9 @@ internal fun MainActivity.botaoDoEvento(e: BarraIlha.Evento?): View? = when (e?.
 }
 
 internal fun MainActivity.pintarTrilho(t: BarraIlha.Trilho) {
-    val box = ilhaTrilho ?: return
-    if (t == ilhaTrilhoMostrado) return
-    ilhaTrilhoMostrado = t
+    val box = ilha.trilho ?: return
+    if (t == ilha.trilhoMostrado) return
+    ilha.trilhoMostrado = t
     box.removeAllViews()
     for (i in t.mostrar) {
         val ic: Drawable = when (i) {
@@ -729,7 +729,7 @@ internal fun MainActivity.pintarTrilho(t: BarraIlha.Trilho) {
 }
 
 internal fun MainActivity.atualizarIlha() {
-    val pilula = ilhaPilula ?: return
+    val pilula = ilha.pilula ?: return
     fun TextView.se(p: View) = text?.toString()?.takeIf { p.visibility == View.VISIBLE || p in cortadas }
     val agora = System.currentTimeMillis()
     val fila = BarraIlha.fila(BarraIlha.Estado(
@@ -740,37 +740,37 @@ internal fun MainActivity.atualizarIlha() {
         timer = txtTimer.se(pilulaTimer),
         alarme = txtAlarme.se(pilulaAlarme),
         alarmeFaltaMs = alarmeEm?.let { it - agora },
-        lembrete = ilhaLembrete?.first,
-        lembreteFaltaMs = ilhaLembrete?.let { it.second - agora },
+        lembrete = ilha.lembrete?.first,
+        lembreteFaltaMs = ilha.lembrete?.let { it.second - agora },
         tocandoTitulo = txtTocandoTitulo.se(capsulaTocando),
         tocando = barrasTocando.tocando,
-        agenda = ilhaAgenda?.first,
-        agendaFaltaMs = ilhaAgenda?.let { it.second - agora },
+        agenda = ilha.agenda?.first,
+        agendaFaltaMs = ilha.agenda?.let { it.second - agora },
         aniversario = txtAniversario.se(pilulaAniversario),
         jogo = txtJogo.se(pilulaJogo),
         vencimento = txtVencimento.se(pilulaVencimento),
         servicoFora = txtServico.se(pilulaServico),
         lembreteCasa = txtLembreteCasa.se(pilulaLembreteCasa),
         contagem = txtContagem.se(pilulaContagem),
-        ceu = ilhaCeu?.first,
+        ceu = ilha.ceu?.first,
         // O clima renova a cada 15 min; um aviso de mais de 90 min (TV sem rede) já não vale.
-        sofy = ilhaSofy?.text,
-        recado = ilhaRecado,
-        sol = ilhaUv?.takeIf { ClockAge.of(it.second, agora) < 90 * 60_000L }?.let { getString(R.string.ilha_uv, it.first) },
-        resumo = ilhaResumo,
+        sofy = ilha.sofy?.text,
+        recado = ilha.recado,
+        sol = ilha.uv?.takeIf { ClockAge.of(it.second, agora) < 90 * 60_000L }?.let { getString(R.string.ilha_uv, it.first) },
+        resumo = ilha.resumo,
         amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(this, agora) }.getOrNull(),
     ))
-    pintarTrilho(BarraIlha.trilho(ilhaIndicadores))
+    pintarTrilho(BarraIlha.trilho(ilha.indicadores))
     atualizarFocoDaIlha()
-    if (fila != ilhaFila && BarraIlha.mesmaEstrutura(ilhaFila, fila)) {
+    if (fila != ilha.fila && BarraIlha.mesmaEstrutura(ilha.fila, fila)) {
         // Só o texto mudou (o timer conta a cada segundo): não reinicia o rodízio nem repete o anúncio do TalkBack.
-        ilhaFila = fila
+        ilha.fila = fila
         BarraIlha.agora = BarraIlha.paraMcp(fila)
-    } else if (fila != ilhaFila) {
-        val novo = BarraIlha.chegou(ilhaFila, fila)
-        ilhaPasso = BarraIlha.passoDepois(novo ?: ilhaEvento, fila)   // o que chegou vai para a tela na hora
+    } else if (fila != ilha.fila) {
+        val novo = BarraIlha.chegou(ilha.fila, fila)
+        ilha.passo = BarraIlha.passoDepois(novo ?: ilha.evento, fila)   // o que chegou vai para a tela na hora
         if (novo != null) crescerIlha(novo)
-        ilhaFila = fila
+        ilha.fila = fila
         // Sem a hora quando há fila: a descrição só muda quando a fila muda, e a hora nela ficava velha (visto na Sala,
         // v464530: "11 : 17" às 11:20). O leitor de tela anuncia a fila; a hora ele lê quando a fila está vazia.
         // A hora: o texto da ilha é "14 : 50" (com espaços, o leitor podia ler pela metade, Revisão 02/12/2026). Fila vazia
@@ -780,7 +780,7 @@ internal fun MainActivity.atualizarIlha() {
         anunciarIlha(pilula, desc)
         // O que o leitor lê na hora (a fila atual e a hora) vem de falaNaHora, instalado em montarIlha.
         BarraIlha.agora = BarraIlha.paraMcp(fila)
-        (ilhaPontoView?.background as? GradientDrawable)?.setColor(when (BarraIlha.ponto(fila)) {
+        (ilha.pontoView?.background as? GradientDrawable)?.setColor(when (BarraIlha.ponto(fila)) {
             BarraIlha.Ponto.ALERTA -> ILHA_VERMELHO
             BarraIlha.Ponto.ATENCAO -> Estilo.ATENCAO
             BarraIlha.Ponto.CALMO -> ILHA_PONTO_CALMO
@@ -805,13 +805,13 @@ internal fun MainActivity.crescerIlha(e: BarraIlha.Evento) {
  * antes de a pílula trocar de texto, por isso não dá para olhar o layout. Sem a pílula, conta como cortado.
  */
 private fun MainActivity.ilhaCortada(texto: String): Boolean {
-    val t = ilhaTexto ?: return true
+    val t = ilha.texto ?: return true
     val max = t.maxWidth.takeIf { it in 1 until Int.MAX_VALUE } ?: return true
     return t.paint.measureText(texto) > max - t.totalPaddingLeft - t.totalPaddingRight
 }
 
 internal fun MainActivity.crescerIlhaTexto(texto: String, atencao: Boolean) {
-    val d = ilhaDica ?: return
+    val d = ilha.dica ?: return
     if (!homeNaFrente || !barraRecolhida) return
     d.tag = null
     d.text = texto
@@ -828,10 +828,10 @@ internal fun MainActivity.crescerIlhaTexto(texto: String, atencao: Boolean) {
  * tela. Fila vazia não anuncia (antes, a região viva lia a hora a cada minuto). Caça TalkBack lento, 02/12/2026.
  */
 private fun MainActivity.anunciarIlha(pilula: View, desc: String?) {
-    if (desc == null) { ilhaAnunciada = null; return }
+    if (desc == null) { ilha.anunciada = null; return }
     // Com outro app na frente não diz nada e não marca como dito: a fila fica pendente para a volta ([anunciarIlhaPendente]).
-    if (desc == ilhaAnunciada || !homeNaFrente) return
-    ilhaAnunciada = desc
+    if (desc == ilha.anunciada || !homeNaFrente) return
+    ilha.anunciada = desc
     pilula.announceForAccessibility(desc)
 }
 
@@ -840,34 +840,34 @@ private fun MainActivity.anunciarIlha(pilula: View, desc: String?) {
  * ela não é a última dita.
  */
 internal fun MainActivity.anunciarIlhaPendente() {
-    val pilula = ilhaPilula ?: return
+    val pilula = ilha.pilula ?: return
     anunciarIlha(pilula, pilula.contentDescription?.toString())
 }
 
 /** Mostra o evento da vez (rodízio) na pílula; só mexe nas views quando ele muda. */
 internal fun MainActivity.aplicarIlha() {
-    val pilula = ilhaPilula ?: return
-    val fila = ilhaFila
-    val e = BarraIlha.naVez(fila, ilhaPasso)
-    ilhaContador?.let { c ->
-        val t = BarraIlha.contador(fila, ilhaPasso)
+    val pilula = ilha.pilula ?: return
+    val fila = ilha.fila
+    val e = BarraIlha.naVez(fila, ilha.passo)
+    ilha.contador?.let { c ->
+        val t = BarraIlha.contador(fila, ilha.passo)
         if (c.text.toString() != t) c.text = t
         c.visibility = if (t.isEmpty()) View.GONE else View.VISIBLE
     }
     // Sem evento e sem alerta, o ponto cinza e o fio sobravam sozinhos ("• | 16:32", pente fino na Sala 30/11/2026):
     // a ilha fica só com a hora.
     // Os indicadores (gravando, não perturbe, visita, fone) moram no mesmo grupo: com algum ligado, o grupo fica.
-    if (ilhaNoCanto()) { ilhaSemEvento = e == null && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO && ilhaIndicadores.isEmpty(); mostrarGrupoDoEvento() }
-    if (e == ilhaEvento) return
-    val mudouTipo = e?.tipo != ilhaEvento?.tipo
+    if (ilhaNoCanto()) { ilha.semEvento = e == null && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO && ilha.indicadores.isEmpty(); mostrarGrupoDoEvento() }
+    if (e == ilha.evento) return
+    val mudouTipo = e?.tipo != ilha.evento?.tipo
     if (mudouTipo && capaPronta && !semAnimacoes()) {
         transicaoNaIlha(pilula.parent as? ViewGroup ?: pilula, android.transition.AutoTransition())
     }
-    ilhaEvento = e
-    val extra = ilhaExtra ?: return
+    ilha.evento = e
+    val extra = ilha.extra ?: return
     if (e == null) {
         extra.visibility = View.GONE
-        ilhaBarras?.tocando = false
+        ilha.barras?.tocando = false
     } else {
         if (ilhaNoCanto()) {
             // título em negrito (âmbar se pede atenção) e o detalhe fino e mais apagado
@@ -880,10 +880,10 @@ internal fun MainActivity.aplicarIlha() {
                 sb.append("  ").append(detalhe)
                 sb.setSpan(android.text.style.ForegroundColorSpan(0xBFFFF3E6.toInt()), ini, sb.length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
-            ilhaTexto?.text = sb
+            ilha.texto?.text = sb
         } else {
-            ilhaTexto?.text = e.texto
-            ilhaTexto?.setTextColor(if (e.atencao) Estilo.ATENCAO else Estilo.TEXTO)
+            ilha.texto?.text = e.texto
+            ilha.texto?.setTextColor(if (e.atencao) Estilo.ATENCAO else Estilo.TEXTO)
         }
         val ic: Drawable? = when (e.tipo) {
             BarraIlha.Tipo.SEM_INTERNET -> IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO)
@@ -896,21 +896,21 @@ internal fun MainActivity.aplicarIlha() {
             BarraIlha.Tipo.CONTAGEM -> IconeLinha(IconeLinha.Tipo.CALENDARIO)
             BarraIlha.Tipo.SOL -> IconeLinha(IconeLinha.Tipo.SOL)
             // A Sofy fala com o próprio rosto (a cara do recado), parado na pose final: na Ilha nada se mexe sozinho.
-            BarraIlha.Tipo.SOFY -> br.paulo.tvlauncher.observer.SofyDrawable(this, ilhaSofy?.expression ?: br.paulo.tvlauncher.observer.SofyPolicy.Expression.ATTENTIVE)
+            BarraIlha.Tipo.SOFY -> br.paulo.tvlauncher.observer.SofyDrawable(this, ilha.sofy?.expression ?: br.paulo.tvlauncher.observer.SofyPolicy.Expression.ATTENTIVE)
             // Ícones provisórios: a arte do céu da noite é da thread Design.
             // Céu da noite: os 4 ícones de traço do estudo (24/11/2026), mesmo branco dos outros ícones da Ilha.
-            BarraIlha.Tipo.CEU -> NightSkyGlyph(ilhaCeu?.second ?: br.paulo.tvlauncher.weather.NightSky.Kind.METEORS, android.graphics.Color.WHITE)
+            BarraIlha.Tipo.CEU -> NightSkyGlyph(ilha.ceu?.second ?: br.paulo.tvlauncher.weather.NightSky.Kind.METEORS, android.graphics.Color.WHITE)
             else -> null
         }
-        if (mudouTipo) { ilhaIcone?.setImageDrawable(ic); ilhaIcone?.visibility = if (ic != null) View.VISIBLE else View.GONE }
-        ilhaBarras?.visibility = if (e.tipo == BarraIlha.Tipo.TOCANDO) View.VISIBLE else View.GONE
-        ilhaBarras?.tocando = e.tipo == BarraIlha.Tipo.TOCANDO && e.tocando
+        if (mudouTipo) { ilha.icone?.setImageDrawable(ic); ilha.icone?.visibility = if (ic != null) View.VISIBLE else View.GONE }
+        ilha.barras?.visibility = if (e.tipo == BarraIlha.Tipo.TOCANDO) View.VISIBLE else View.GONE
+        ilha.barras?.tocando = e.tipo == BarraIlha.Tipo.TOCANDO && e.tocando
         extra.visibility = View.VISIBLE
     }
-    ilhaTemp?.visibility = if (e != null || ilhaTemp?.text.isNullOrEmpty() || ilhaNoCanto()) View.GONE else View.VISIBLE
+    ilha.temp?.visibility = if (e != null || ilha.temp?.text.isNullOrEmpty() || ilhaNoCanto()) View.GONE else View.VISIBLE
     // No canto o ponto toma a cor do evento da vez (os de atenção seguem o semáforo, pintado em atualizarIlha)
     // Só pinta se a cor mudou: setColor redesenha sempre, e isto roda a cada leitura da ilha (03/12/2026).
-    if (ilhaNoCanto() && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO) (ilhaPontoView?.background as? GradientDrawable)?.let { g ->
+    if (ilhaNoCanto() && BarraIlha.ponto(fila) == BarraIlha.Ponto.CALMO) (ilha.pontoView?.background as? GradientDrawable)?.let { g ->
         val cor = e?.let { BarraIlha.corDoPonto(it.tipo) }?.let { br.paulo.tvlauncher.settings.IconPalette.cor(it) } ?: ILHA_PONTO_CALMO
         if (g.color?.defaultColor != cor) g.setColor(cor)
     }
@@ -918,10 +918,10 @@ internal fun MainActivity.aplicarIlha() {
 
 /** Ponto + evento + fio da ilha no canto: some com o foco na faixa de cima (a ilha mostra o detalhe) ou sem nada a dizer. */
 private fun MainActivity.mostrarGrupoDoEvento() {
-    val v = if (ilhaNaFaixa || ilhaSemEvento) View.GONE else View.VISIBLE
-    val g = ilhaEventoGrupo?.takeIf { it.visibility != v } ?: return
+    val v = if (ilha.naFaixa || ilha.semEvento) View.GONE else View.VISIBLE
+    val g = ilha.eventoGrupo?.takeIf { it.visibility != v } ?: return
     g.visibility = v
-    ilhaPilula?.let { refazerIlhaDepois(it) }
+    ilha.pilula?.let { refazerIlhaDepois(it) }
 }
 
 /**
@@ -949,7 +949,7 @@ private fun MainActivity.refazerIlhaDepois(pilula: View) {
 
 /** Ao acordar a TV (Ilha): a barra fica aberta por 4 s, para quem chega ver tudo, e recolhe se o foco está na cruz. */
 internal fun MainActivity.abrirIlhaAoAcordar() {
-    if (ilhaPilula == null || !homeNaFrente) return
+    if (ilha.pilula == null || !homeNaFrente) return
     // Barra única: a pílula do canto já mostra o evento, a hora e o status; abrir a barra de cima punha as duas uma sobre a
     // outra ao acordar (Sala, 29/11/2026). A leitura nova das fontes segue valendo.
     if (ilhaNoCanto()) { filaApps.execute { runCatching { lerFontesIlha() }; ui.post { atualizarIlha() } }; return }
