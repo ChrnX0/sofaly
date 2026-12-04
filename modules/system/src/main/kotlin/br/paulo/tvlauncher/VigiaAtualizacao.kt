@@ -98,19 +98,21 @@ object VigiaAtualizacao {
     } catch (_: Exception) { true }
 
     /**
-     * O processo abriu. Fora da thread da tela (caça 03/12/2026: a trava de arquivo, a leitura e a gravação rodavam no
-     * Application.onCreate, e a trava pode estar com o :player). Uma queda logo em seguida conta do mesmo jeito: o
-     * [aoCair] aplica o VigiaRegras.aoIniciar antes de contar a queda.
+     * O processo abriu: anota a versão e as saídas que o Android guardou. 03/12/2026: roda em [Fundo] (era na thread
+     * principal do Application.onCreate, antes da HOME: trava de arquivo, leitura, gravação e a consulta das saídas ao
+     * sistema). Uma queda logo em seguida continua contando: o [aoCair] aplica as mesmas regras de abertura
+     * (VigiaRegras.aoCair chama VigiaRegras.aoIniciar) sob a mesma trava; as saídas não lidas ficam para a próxima abertura
+     * (saidasAte só anda quando são lidas). O modo seguro das telas não depende disto: as saídas nunca marcam tela.
      */
     fun aoIniciar(ctx: Context) {
         // Só no processo principal: o :player gravaria o registro do painel (SharedPreferences) de outro processo, e o
         // cache das prefs do principal apagaria a linha; e lá o AvisoTv nunca tem a acessibilidade.
         if (!processoPrincipal(ctx)) return
         val app = ctx.applicationContext ?: ctx
-        Fundo.rodar("vigia-inicio") { anotarInicio(app) }
+        Fundo.rodar("vigia-iniciar") { anotarAbertura(app) }
     }
 
-    private fun anotarInicio(ctx: Context) {
+    private fun anotarAbertura(ctx: Context) {
         val saidas = saidas(ctx)
         val e = mexer(ctx) {
             val n = VigiaRegras.aoIniciar(it, versao(), System.currentTimeMillis())

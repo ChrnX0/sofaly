@@ -31,9 +31,22 @@ object ServidorShizuku {
         return if (m != null) "${m.groupValues[1]} (${m.groupValues[2].length} caracteres)" else cmd.take(200)
     }
 
-    @Synchronized
+    /**
+     * Uma linha no logcat (na hora) e no shell_proprio.log (na [escritaLog]). 03/12/2026: o arquivo era escrito na thread de
+     * quem chamava, e muitos chamam da principal (receivers do adb, onCreate da HOME, Configurações, pedidos com PIN,
+     * janela de pareamento): getExternalFilesDir, stat, rename e append a cada linha. Uma thread só mantém a ordem.
+     */
     fun anotar(ctx: Context, linha: String) {
         Log.i(TAG, linha)
+        val app = ctx.applicationContext ?: ctx
+        try { escritaLog.execute { gravarNoArquivo(app, linha) } } catch (_: java.util.concurrent.RejectedExecutionException) {}
+    }
+
+    private val escritaLog by lazy {
+        java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "shell-log").apply { isDaemon = true } }
+    }
+
+    private fun gravarNoArquivo(ctx: Context, linha: String) {
         try {
             val f = File(ctx.getExternalFilesDir(null), "shell_proprio.log")
             // Rotação (revisão de 04/11/2026): o log crescia sem limite — o guardião escreve a cada boot e a cada 10 min.

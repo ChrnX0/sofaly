@@ -513,6 +513,9 @@ class MainActivity : Activity() {
                 fichasHome = runCatching { FrasesApps.ler(json ?: "{}") }.getOrDefault(emptyMap())
                 catsFicha = AppShelf.sheetCategories(json)   // AppShelf (20/11/2026): categoria da Play pela ficha
             }
+            // O menu do segurar OK (HomeAllApps.menuAppCruz) pergunta o risco do app na thread da tela: a tabela das
+            // fichas (disco + JSON, uma vez por processo) já fica lida aqui.
+            runCatching { br.paulo.tvlauncher.panel.PainelFicha.aquecer(this) }
             ComunidadeApps.talvezAtualizar(this)   // ideia 70: no máximo 1x por semana, numa thread
         }
         BackupAutomatico.talvezGravar(this)   // cópia diária das configurações (numa thread; no máximo 1x por dia)

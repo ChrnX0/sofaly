@@ -93,7 +93,8 @@ class LauncherApp : Application() {
         br.paulo.tvlauncher.observer.ScreenTrail.instalar(this)   // as últimas telas vão junto no arquivo de cada queda
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) PackageMigration.retomarSeParou(this)
         // Atualização vigiada: anota a versão que abriu (versão nova = começa a vigiar) e liga o modo seguro, que não
-        // deixa abrir a tela que derrubou uma versão ruim. Logo depois do RegistroErros: uma queda já conta.
+        // deixa abrir a tela que derrubou uma versão ruim. Logo depois do RegistroErros: uma queda já conta (o aoIniciar
+        // grava em Fundo; o aoCair aplica as mesmas regras de abertura se ele ainda não gravou).
         VigiaAtualizacao.aoIniciar(this)
         VigiaAtualizacao.vigiarTelas(this)
         // Saídas anormais do ":player" que o Android guardou (queda nativa, lmkd, travada) vão para o registro de erros
