@@ -43,27 +43,27 @@ object Images {
      *
      * [exactTarget]: além da potência de 2, o próprio decodificador encolhe até o alvo exato (inDensity/inTargetDensity,
      * ver [SampleSize.exactScale]). A potência de 2 deixa até quase 2x por lado (até ~4x a memória); assim o bitmap que
-     * fica guardado tem o tamanho que a tela usa. Sempre ARGB_8888 (sem RGB_565 aqui) e a densidade do bitmap volta à
+     * fica guardado tem o tamanho que a tela usa. Em ARGB_8888 ([config] fica null), salvo JPEG com [jpeg565] (RGB_565) e a densidade do bitmap volta à
      * padrão, para desenhar igual a um bitmap decodificado sem escala. Só para quem tem um alvo fixo conhecido.
      */
     fun decodeSized(origin: String, data: ByteArray, mode: SampleSize.Mode, targetW: Int, targetH: Int = targetW,
                     maxLongSide: Int = Int.MAX_VALUE, exactTarget: Boolean = false, config: Bitmap.Config? = null,
-                    accept: (Int, Int) -> Boolean = { _, _ -> true }): Bitmap? =
-        sized(origin, mode, targetW, targetH, maxLongSide, exactTarget, config, accept) { o -> BitmapFactory.decodeByteArray(data, 0, data.size, o) }
+                    jpeg565: Boolean = false, accept: (Int, Int) -> Boolean = { _, _ -> true }): Bitmap? =
+        sized(origin, mode, targetW, targetH, maxLongSide, exactTarget, config, jpeg565, accept) { o -> BitmapFactory.decodeByteArray(data, 0, data.size, o) }
 
     fun decodeSized(origin: String, path: String, mode: SampleSize.Mode, targetW: Int, targetH: Int = targetW,
                     maxLongSide: Int = Int.MAX_VALUE, exactTarget: Boolean = false, config: Bitmap.Config? = null,
-                    accept: (Int, Int) -> Boolean = { _, _ -> true }): Bitmap? =
-        sized(origin, mode, targetW, targetH, maxLongSide, exactTarget, config, accept) { o -> BitmapFactory.decodeFile(path, o) }
+                    jpeg565: Boolean = false, accept: (Int, Int) -> Boolean = { _, _ -> true }): Bitmap? =
+        sized(origin, mode, targetW, targetH, maxLongSide, exactTarget, config, jpeg565, accept) { o -> BitmapFactory.decodeFile(path, o) }
 
     /** De um fluxo que se abre duas vezes ([open], fechado aqui): uma para o tamanho, outra para a imagem. Null = não abriu. */
     fun decodeSized(origin: String, open: () -> InputStream?, mode: SampleSize.Mode, targetW: Int, targetH: Int = targetW,
                     maxLongSide: Int = Int.MAX_VALUE, exactTarget: Boolean = false, config: Bitmap.Config? = null,
-                    accept: (Int, Int) -> Boolean = { _, _ -> true }): Bitmap? =
-        sized(origin, mode, targetW, targetH, maxLongSide, exactTarget, config, accept) { o -> open()?.use { BitmapFactory.decodeStream(it, null, o) } }
+                    jpeg565: Boolean = false, accept: (Int, Int) -> Boolean = { _, _ -> true }): Bitmap? =
+        sized(origin, mode, targetW, targetH, maxLongSide, exactTarget, config, jpeg565, accept) { o -> open()?.use { BitmapFactory.decodeStream(it, null, o) } }
 
     private inline fun sized(origin: String, mode: SampleSize.Mode, targetW: Int, targetH: Int, maxLongSide: Int, exactTarget: Boolean,
-                             config: Bitmap.Config?, accept: (Int, Int) -> Boolean, decode: (BitmapFactory.Options) -> Bitmap?): Bitmap? {
+                             config: Bitmap.Config?, jpeg565: Boolean, accept: (Int, Int) -> Boolean, decode: (BitmapFactory.Options) -> Bitmap?): Bitmap? {
         require(!exactTarget || config == null) { "exactTarget fica em ARGB_8888" }
         val limites = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         t(origin, decode(limites))
@@ -71,9 +71,11 @@ object Images {
         if (!accept(w, h)) return null
         val amostra = SampleSize.of(w, h, targetW, targetH, mode, maxLongSide)
         val escala = if (exactTarget) SampleSize.exactScale(w, h, targetW, targetH, mode, amostra) else null
+        // JPEG não tem transparência: com [jpeg565], RGB_565 gasta metade da memória (PNG/WebP podem ter, seguem em ARGB).
+        val cfg = if (jpeg565 && limites.outMimeType == "image/jpeg") Bitmap.Config.RGB_565 else config
         val b = decode(BitmapFactory.Options().apply {
             inSampleSize = amostra
-            if (config != null) inPreferredConfig = config
+            if (cfg != null) inPreferredConfig = cfg
             if (escala != null) { inScaled = true; inDensity = escala.first; inTargetDensity = escala.second }
         }) ?: return null
         // inTargetDensity vira a densidade do bitmap e mudaria o tamanho ao desenhar: volta à padrão (a de qualquer bitmap novo).
