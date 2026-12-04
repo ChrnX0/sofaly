@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Descanso de ecrã</string>
     <string name="cruz_paralaxe">Movimento da arte</string>
     <string name="cruz_paralaxe_det">A arte desliza um pouco ao navegar</string>
+    <string name="cruz_paralaxe_so_tema">Só com o fundo “%1$s”</string>
+    <string name="cruz_paralaxe_so_tema_det">A arte só aparece com esse fundo. Escolha em %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Quem está a ver?</string>
     <string name="cruz_quem_det">Pergunta o perfil ao ligar a TV (com 2 ou mais)</string>
     <string name="cruz_quem_titulo">Quem está a ver?</string>

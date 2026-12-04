@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Salvapantallas</string>
     <string name="cruz_paralaxe">Arte en movimiento</string>
     <string name="cruz_paralaxe_det">El arte se desliza un poco al moverte</string>
+    <string name="cruz_paralaxe_so_tema">Solo con el fondo «%1$s»</string>
+    <string name="cruz_paralaxe_so_tema_det">La imagen solo aparece con ese fondo. Elígelo en %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">¿Quién está viendo?</string>
     <string name="cruz_quem_det">Pregunta el perfil al encender la TV (con 2 o más)</string>
     <string name="cruz_quem_titulo">¿Quién está viendo?</string>

@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Képernyővédő</string>
     <string name="cruz_paralaxe">Mozgó kép</string>
     <string name="cruz_paralaxe_det">A kép kissé elcsúszik, ahogy mozog</string>
+    <string name="cruz_paralaxe_so_tema">Csak „%1$s” háttérrel</string>
+    <string name="cruz_paralaxe_so_tema_det">A kép csak ezzel a háttérrel jelenik meg. Itt választhatod ki: %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Ki néz?</string>
     <string name="cruz_quem_det">A TV bekapcsolásakor rákérdez a profilra (2 vagy több esetén)</string>
     <string name="cruz_quem_titulo">Ki néz?</string>

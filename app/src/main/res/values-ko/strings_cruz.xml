@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">화면 보호기</string>
     <string name="cruz_paralaxe">움직이는 아트</string>
     <string name="cruz_paralaxe_det">이동할 때 아트가 살짝 미끄러집니다</string>
+    <string name="cruz_paralaxe_so_tema">배경이 ‘%1$s’일 때만</string>
+    <string name="cruz_paralaxe_so_tema_det">아트는 이 배경에서만 보입니다. %1$s › %2$s › %3$s에서 고르세요.</string>
     <string name="cruz_quem">누가 보고 있나요?</string>
     <string name="cruz_quem_det">TV를 켤 때 프로필을 묻습니다(2개 이상)</string>
     <string name="cruz_quem_titulo">누가 보고 있나요?</string>

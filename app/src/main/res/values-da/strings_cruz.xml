@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Pauseskærm</string>
     <string name="cruz_paralaxe">Bevægeligt billede</string>
     <string name="cruz_paralaxe_det">Billedet glider lidt, når du bevæger dig</string>
+    <string name="cruz_paralaxe_so_tema">Kun med baggrunden “%1$s”</string>
+    <string name="cruz_paralaxe_so_tema_det">Billedet vises kun med denne baggrund. Vælg den under %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Hvem ser med?</string>
     <string name="cruz_quem_det">Spørger efter profilen, når tv\'et tændes (2 eller flere)</string>
     <string name="cruz_quem_titulo">Hvem ser med?</string>

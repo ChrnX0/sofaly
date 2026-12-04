@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Salvaschermo</string>
     <string name="cruz_paralaxe">Immagine in movimento</string>
     <string name="cruz_paralaxe_det">L’immagine scorre un po’ mentre ti muovi</string>
+    <string name="cruz_paralaxe_so_tema">Solo con lo sfondo «%1$s»</string>
+    <string name="cruz_paralaxe_so_tema_det">L’immagine appare solo con questo sfondo. Sceglilo in %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Chi sta guardando?</string>
     <string name="cruz_quem_det">Chiede il profilo all’accensione della TV (con 2 o più)</string>
     <string name="cruz_quem_titulo">Chi sta guardando?</string>

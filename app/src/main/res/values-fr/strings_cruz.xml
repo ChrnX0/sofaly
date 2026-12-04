@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Économiseur d’écran</string>
     <string name="cruz_paralaxe">Image en mouvement</string>
     <string name="cruz_paralaxe_det">L’image glisse un peu quand vous bougez</string>
+    <string name="cruz_paralaxe_so_tema">Seulement avec le fond « %1$s »</string>
+    <string name="cruz_paralaxe_so_tema_det">L’image n’apparaît qu’avec ce fond. Choisissez-le dans %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Qui regarde ?</string>
     <string name="cruz_quem_det">Demande le profil à l’allumage (2 profils ou plus)</string>
     <string name="cruz_quem_titulo">Qui regarde ?</string>

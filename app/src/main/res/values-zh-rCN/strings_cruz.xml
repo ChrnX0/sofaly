@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">屏幕保护</string>
     <string name="cruz_paralaxe">图片随动</string>
     <string name="cruz_paralaxe_det">移动时图片会轻轻滑动</string>
+    <string name="cruz_paralaxe_so_tema">仅限“%1$s”背景</string>
+    <string name="cruz_paralaxe_so_tema_det">图片只在这个背景下显示。请在 %1$s › %2$s › %3$s 中选择。</string>
     <string name="cruz_quem">谁在看？</string>
     <string name="cruz_quem_det">打开电视时询问资料（2 个或以上）</string>
     <string name="cruz_quem_titulo">谁在看？</string>

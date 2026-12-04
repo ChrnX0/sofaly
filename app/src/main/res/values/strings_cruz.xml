@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Screensaver</string>
     <string name="cruz_paralaxe">Moving art</string>
     <string name="cruz_paralaxe_det">The art glides a little as you move</string>
+    <string name="cruz_paralaxe_so_tema">Only with the “%1$s” background</string>
+    <string name="cruz_paralaxe_so_tema_det">The art only shows with this background. Pick it in %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Who’s watching?</string>
     <string name="cruz_quem_det">Asks for the profile when the TV turns on (2 or more)</string>
     <string name="cruz_quem_titulo">Who’s watching?</string>

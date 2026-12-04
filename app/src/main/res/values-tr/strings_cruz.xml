@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Ekran koruyucu</string>
     <string name="cruz_paralaxe">Hareketli görsel</string>
     <string name="cruz_paralaxe_det">Gezinirken görsel hafifçe kayar</string>
+    <string name="cruz_paralaxe_so_tema">Yalnızca “%1$s” arka planıyla</string>
+    <string name="cruz_paralaxe_so_tema_det">Görsel yalnızca bu arka planla görünür. %1$s › %2$s › %3$s bölümünden seçin.</string>
     <string name="cruz_quem">Kim izliyor?</string>
     <string name="cruz_quem_det">TV açılınca profili sorar (2 veya daha fazla)</string>
     <string name="cruz_quem_titulo">Kim izliyor?</string>
