@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">Yayın durduruldu.</string>
     <string name="cel_cast_sem_sinal">TV’nize ulaşılamadı. Yalnızca evdeki Wi-Fi ağında çalışır.</string>
     <string name="cel_cast_de_novo">Yeniden ara</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">Birlikte izle için iki TV bağlayın</string>
+    <string name="cel_juntar_ligar">Bağla</string>
+    <string name="cel_juntar_duas">Tam olarak iki TV seçin.</string>
+    <string name="cel_juntar_pronto">%1$s ve %2$s bağlandı. Birlikte izle artık her evde diğer TV’yi gösteriyor.</string>
+    <string name="cel_juntar_falhou">%1$s ve %2$s bağlanamadı. İnterneti kontrol edip tekrar deneyin.</string>
 </resources>

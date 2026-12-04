@@ -100,4 +100,10 @@
     <string name="cel_cast_parada">Transmissão parada.</string>
     <string name="cel_cast_sem_sinal">Não foi possível contactar a sua TV. Só funciona na rede Wi-Fi de casa.</string>
     <string name="cel_cast_de_novo">Procurar novamente</string>
+    <string name="cel_nome">Sofaly</string>
+    <string name="cel_juntar_tvs">Ligar duas TVs para Ver juntos</string>
+    <string name="cel_juntar_ligar">Ligar</string>
+    <string name="cel_juntar_duas">Escolha exatamente duas TVs.</string>
+    <string name="cel_juntar_pronto">%1$s e %2$s estão ligadas. O Ver juntos já mostra a outra TV em cada casa.</string>
+    <string name="cel_juntar_falhou">Não foi possível ligar %1$s e %2$s. Verifique a internet e tente de novo.</string>
 </resources>
