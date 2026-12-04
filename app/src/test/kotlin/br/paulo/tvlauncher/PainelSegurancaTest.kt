@@ -478,4 +478,39 @@ class PainelSegurancaTest {
         c.registrarFalha("novo")
         assertEquals(1, c.total())
     }
+
+    // ---------------------------------------------------------------- cookie separado no https (04/12/2026)
+
+    @Test fun cookieDoHttpsTemNomeProprioESecure() {
+        assertEquals("painel_sessao", ChecagensPainel.nomeCookie(false))
+        assertEquals("__Secure-painel_sessao", ChecagensPainel.nomeCookie(true))
+        val http = "painel_sessao=abc; Path=/; HttpOnly; SameSite=Strict"
+        // Por http o cookie sai como sempre (sem Secure: o http não o aceitaria).
+        assertEquals(http, ChecagensPainel.cookieDaConexao(http, false))
+        // Por https: outro nome e Secure, o resto igual.
+        assertEquals("__Secure-painel_sessao=abc; Path=/; HttpOnly; SameSite=Strict; Secure", ChecagensPainel.cookieDaConexao(http, true))
+        // Apagar também troca de nome (senão o do https nunca sairia).
+        val apagar = "painel_sessao=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0"
+        assertEquals("__Secure-painel_sessao=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0; Secure", ChecagensPainel.cookieDaConexao(apagar, true))
+        // Outro cabeçalho não é mexido.
+        assertEquals("x=1", ChecagensPainel.cookieDaConexao("x=1", true))
+    }
+
+    @Test fun cookieDeUmaConexaoNaoValeNaOutra() {
+        val cab = "painel_sessao=daqui; __Secure-painel_sessao=dali"
+        assertEquals("daqui", br.paulo.tvlauncher.panel.PainelHttp.cookie(cab, ChecagensPainel.nomeCookie(false)))
+        assertEquals("dali", br.paulo.tvlauncher.panel.PainelHttp.cookie(cab, ChecagensPainel.nomeCookie(true)))
+        // Só o cookie do http (injetado por quem está na Wi-Fi) não passa por sessão do https.
+        assertEquals(null, br.paulo.tvlauncher.panel.PainelHttp.cookie("painel_sessao=x", ChecagensPainel.nomeCookie(true)))
+        assertEquals(null, br.paulo.tvlauncher.panel.PainelHttp.cookie("__Secure-painel_sessao=x", ChecagensPainel.nomeCookie(false)))
+    }
+
+    @Test fun conexaoSeguraVemDaPortaHttpsOuDoNomeDoTailscale() {
+        val ts = setOf("tv.exemplo.ts.net")
+        assertTrue(ChecagensPainel.conexaoSegura(true, "192.168.1.5:8444", emptySet()))        // socket TLS (porta de casa)
+        assertTrue(ChecagensPainel.conexaoSegura(false, "tv.exemplo.ts.net:8443", ts))         // túnel decifra e repassa em http
+        assertFalse(ChecagensPainel.conexaoSegura(false, "tv.exemplo.ts.net:8080", ts))        // o mesmo nome por http
+        assertFalse(ChecagensPainel.conexaoSegura(false, "192.168.1.5:8080", ts))
+        assertFalse(ChecagensPainel.conexaoSegura(false, null, ts))
+    }
 }

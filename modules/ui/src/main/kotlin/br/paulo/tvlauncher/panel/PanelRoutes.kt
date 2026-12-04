@@ -83,7 +83,7 @@ internal fun PainelWeb.antesDoCorpo(req: Requisicao, https: Boolean): Resposta? 
         }
     }
     if (req.tamanho > LIMITE_CORPO &&
-        !sessoes.existe(PainelHttp.cookie(req.cabecalho("cookie"), COOKIE))) return erro(401, "entre com o PIN")
+        !sessoes.existe(tokenDe(req, https))) return erro(401, "entre com o PIN")
     return null
 }
 
@@ -137,7 +137,7 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         "/api/certificado" -> return json(200, PainelTls.estado(app, ipsDaRede(), ligadoTls()))
     }
 
-    val token = PainelHttp.cookie(req.cabecalho("cookie"), COOKIE)
+    val token = tokenDe(req, https)
     when (req.caminho) {
         "/api/estado" -> return estado(token)
         "/api/eventos" -> if (req.metodo == "GET") return eventos(token)
