@@ -44,7 +44,7 @@ jobs:
             echo "::error::o PR #$PR tem conflito com a main atual"; exit 1
           fi
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'

@@ -9,13 +9,13 @@ jobs:
   testes:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
         with: { node-version: '22' }
       - name: API (regras puras)
         working-directory: server/api
         run: node --test
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with: { go-version-file: server/dns/go.mod, cache-dependency-path: server/dns/go.sum }
       - name: DNS
         working-directory: server/dns
