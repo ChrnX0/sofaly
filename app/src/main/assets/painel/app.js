@@ -43,6 +43,12 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
     // O navegador só diz "Failed to fetch"/"Load failed": a porta está fechada ou a TV saiu da rede.
     throw new Error('Não consegui falar com a TV. Confira se ela está ligada e se o painel está ligado na TV, em Configurações › Casa e acesso remoto › Acesso remoto.');
   }
+  // Uma página HTML no lugar do JSON (roteador ou portal no meio do caminho, caça 04/12/2026): vira o mesmo aviso de
+  // resposta inesperada, no status da página, em vez de seguir com {} e quebrar mais adiante.
+  if (resp.ok && /text\/html/i.test(resp.headers.get('Content-Type') || '')) {
+    fim();
+    throw new Error(MSG_RESPOSTA_INESPERADA);
+  }
   const dados = await resp.json().catch(() => ({}));
   fim();
   // 401 em /api/entrar e /api/confirmar é "PIN errado" (a sessão continua), e em /api/convite/entrar é convite
@@ -135,11 +141,33 @@ function textoErro(e) {
     return 'Não consegui falar com a TV. Confira se ela está ligada e na mesma rede.';
   if (e instanceof TypeError || e instanceof ReferenceError || e instanceof SyntaxError || e instanceof RangeError) {
     console.warn('painel:', e);
-    return 'A TV respondeu de um jeito que esta tela não esperava. Recarregue a página; se continuar, '
-      + 'o launcher da TV e o painel podem estar em versões diferentes.';
+    return MSG_RESPOSTA_INESPERADA;
   }
   return e.message || String(e);
 }
+
+const MSG_RESPOSTA_INESPERADA = 'A TV respondeu de um jeito que esta tela não esperava. Recarregue a página; se continuar, '
+  + 'o launcher da TV e o painel podem estar em versões diferentes.';
+
+/**
+ * Erro de script sem dono (caça 04/12/2026): a resposta da TV veio sem um campo que a página usa (TV de outra versão, ou
+ * o painel guardado no celular mais velho que o launcher) e a carga parou no meio, sem aviso nenhum. Agora aparece a
+ * mesma frase do textoErro numa faixa no alto. Só para erro de programa: falha de rede já tem a faixa "A TV não respondeu".
+ */
+function avisarErroSemDono(e) {
+  if (!(e instanceof TypeError || e instanceof ReferenceError || e instanceof RangeError || e instanceof SyntaxError)) return;
+  if (e instanceof TypeError && /fetch|load failed|network/i.test(e.message || '')) return;
+  const f = $('faixaErroTela');
+  if (!f) return;
+  $('faixaErroTexto').textContent = textoErro(e);
+  f.hidden = false;
+}
+window.addEventListener('unhandledrejection', (ev) => avisarErroSemDono(ev.reason));
+window.addEventListener('error', (ev) => avisarErroSemDono(ev.error));
+document.addEventListener('DOMContentLoaded', () => {
+  const b = $('btnErroTelaFechar');
+  if (b) b.addEventListener('click', () => { $('faixaErroTela').hidden = true; });
+});
 
 function mostrar(el, texto) { el.textContent = texto; el.hidden = !texto; }
 
@@ -1179,6 +1207,7 @@ async function carregarCopias() {
   let r;
   try { r = await chamar('GET', '/api/backup/automaticos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar(status, textoErro(e)); } return; }
   if (!atual()) return;   // outra carga começou depois desta: a dela vale (item 379, linhas dobradas)
+  r.copias = Array.isArray(r.copias) ? r.copias : [];   // TV de outra versão ou resposta vazia: lista vazia, não erro
   mostrar(status, '');
   const linhas = [];
   if (!r.copias.length) mostrar(status, 'Nenhuma cópia ainda: a primeira sai quando a HOME abrir.');
@@ -2076,6 +2105,7 @@ async function carregarFotos() {
   let r;
   try { r = await chamar('GET', '/api/fotos'); } catch (e) { if (atual()) { grade.replaceChildren(); mostrar($('statusFotos'), textoErro(e)); } return; }
   if (!atual()) return;
+  r.fotos = Array.isArray(r.fotos) ? r.fotos : [];   // TV de outra versão ou resposta vazia: lista vazia, não erro
   grade.replaceChildren();
   avisarModoEscurece(r);
   if (!r.fotos.length) { mostrar($('statusFotos'), 'Nenhuma foto ainda.'); return; }
@@ -2205,6 +2235,7 @@ async function carregarVideos() {
   let r;
   try { r = await chamar('GET', '/api/videos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar($('statusVideos'), textoErro(e)); } return; }
   if (!atual()) return;
+  r.videos = Array.isArray(r.videos) ? r.videos : [];   // TV de outra versão ou resposta vazia: lista vazia, não erro
   lista.replaceChildren();
   avisarModoEscurece(r);
   if (!r.videos.length) { mostrar($('statusVideos'), 'Nenhum vídeo ainda.'); return; }
