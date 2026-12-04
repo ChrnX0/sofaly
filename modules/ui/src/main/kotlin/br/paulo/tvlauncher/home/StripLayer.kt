@@ -112,6 +112,18 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         var temBanner = false
     }
     private val cards = ArrayList<Card>()
+
+    /**
+     * Os cards de um mundo que saiu da tela, guardados para a volta (04/12/2026). Antes cada ▲▼ jogava fora os cards do mundo
+     * e criava todos de novo (5 views, um fundo e um bitmap 8x8 por card): no Robolectric, 120 trocas de mundo alocavam
+     * 14 ms e 783 KB por troca num mundo de 14 cards no Robolectric; guardados, 1,4 ms e 63 KB (StripWorldCacheTest). Só volta
+     * o conjunto feito com o mesmo conteúdo ([mesmoCard]: id, nome, o mesmo ícone, progresso e etiqueta), as mesmas opções e o
+     * mesmo tema; qualquer diferença refaz como antes. Desligar para comparar: `EXTRAS --es o home_pecas --es desligar guardar_cards`.
+     */
+    private class Conjunto(val itens: List<HomeCruz.Item>, val o: StripHome.Options, val look: br.paulo.tvlauncher.settings.SystemLook?,
+                           val cards: List<Card>, val barras: HashMap<String, View>)
+    private val guardados = HashMap<CruzLogica.Categoria, Conjunto>()
+    private var catDosCards: CruzLogica.Categoria? = null
     private var mundoDesenhado = -1
     /** As opções com que os cards do mundo atual foram feitos (o jeito do mundo pode ser outro que o geral). */
     private var opcoesDesenhadas: StripHome.Options? = null
@@ -304,7 +316,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         val grade = fmt.grade
         // O tema do sistema também refaz os cards: trocado em Ajustes, vale na volta para a home (o tema vale em TODO o sistema).
         val look = br.paulo.tvlauncher.settings.SystemLook.atual
-        if (mundoNovo || o != opcoesDesenhadas || look != lookDesenhado) { refazerCards(c, o); opcoesDesenhadas = o; lookDesenhado = look }
+        if (mundoNovo || o != opcoesDesenhadas || look != lookDesenhado) { refazerCards(c, o, look); opcoesDesenhadas = o; lookDesenhado = look }
         // Trilha (#714, 30/11/2026): o mundo na tela entra no contexto do SLOW_HOME e no arquivo de queda.
         if (mundoNovo) br.paulo.tvlauncher.observer.ScreenTrail.marcar("mundo_" + c.cat.id, "Home")
         mundoDesenhado = cat; idsDesenhados = ids; formatoDesenhado = fmt
@@ -556,7 +568,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private fun fracaoDaBarra(p: Float?): Float? = ProgressRules.shown(p)
 
     /** id do item -> o preenchimento laranja da barra dele (o pai é o trilho), para a barra andar sem refazer o card. */
-    private val barras = HashMap<String, View>()
+    private var barras = HashMap<String, View>()
 
     // O card em foco: a descrição fala dele (Paulo, 24/11/2026: "o que aparece deveria ser relacionado a cada card").
     private var selDesc = 0
@@ -686,10 +698,28 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         return o.cardW + k.nomeFoco.paint.measureText(k.item.nome) / dm.density + folga
     }
 
-    private fun refazerCards(c: HomeCruz.Categoria, o: StripHome.Options) {
+    private fun refazerCards(c: HomeCruz.Categoria, o: StripHome.Options, look: br.paulo.tvlauncher.settings.SystemLook?) {
         for (k in cards) { (k.icone.drawable as? IconeCruz)?.animar(false); k.raiz.animate().cancel(); removeView(k.raiz); k.fora?.let { it.animate().cancel(); removeView(it) } }
+        val guardar = "guardar_cards" !in HomeDrawDebug.desligadas
+        // O que sai fica guardado com os itens com que foi feito (o card guarda o item dele; o mesmo mundo com outra lista não volta).
+        val saiu = catDosCards
+        if (guardar && saiu != null && cards.isNotEmpty() && opcoesDesenhadas != null)
+            guardados[saiu] = Conjunto(cards.map { it.item }, opcoesDesenhadas!!, lookDesenhado, ArrayList(cards), barras)
+        if (!guardar) guardados.clear()
         cards.clear()
-        barras.clear()
+        barras = HashMap()
+        catDosCards = c.cat
+        val volta = guardados.remove(c.cat)
+        if (volta != null && volta.o == o && volta.look == look && volta.itens.size == c.itens.size &&
+            volta.itens.indices.all { mesmoCard(volta.itens[it], c.itens[it]) }) {
+            for (k in volta.cards) {
+                addView(k.raiz, indexOfChild(anel), k.raiz.layoutParams)
+                k.fora?.let { addView(it, indexOfChild(anel), it.layoutParams) }
+                cards += k
+            }
+            barras = volta.barras
+            return
+        }
         val fmt = o.format
         for (item in c.itens) {
             val raiz = FrameLayout(context)
@@ -800,12 +830,21 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         }
     }
 
+    /**
+     * O card feito para [a] serve para [b]: o que o card mostra é igual (o mesmo ícone, o mesmo objeto). A HOME troca os
+     * itens por objetos novos a cada atualização (HomeCruz.definir); com o mesmo conteúdo, o card guardado vale.
+     */
+    private fun mesmoCard(a: HomeCruz.Item, b: HomeCruz.Item) = a === b ||
+        (a.id == b.id && a.nome == b.nome && a.icone === b.icone && a.progresso == b.progresso && a.situacao == b.situacao)
+
     private fun pedirBanner(k: Card, o: StripHome.Options) {
         if (k.pediu || !o.format.banner || !ehApp(k.item.id)) return
         k.pediu = true
         val f = bannerDe ?: return
         f(k.item) { d ->
-            if (d == null || !cards.contains(k)) return@f
+            if (d == null) return@f
+            // O card saiu da tela (está guardado com o mundo dele): pede de novo quando ele voltar.
+            if (!cards.contains(k)) { k.pediu = false; return@f }
             k.banner.setImageDrawable(d)
             k.temBanner = true
             // "Só o escolhido": o banner só aparece no card em foco (o próximo passo arruma; aqui não mexe nos outros)

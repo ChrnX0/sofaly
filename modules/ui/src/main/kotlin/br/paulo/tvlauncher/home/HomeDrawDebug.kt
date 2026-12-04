@@ -27,9 +27,11 @@ object HomeDrawDebug {
      * - sombra_texto: o setShadowLayer dos textos;
      * - recorte: os cantos arredondados (clipToOutline);
      * - textos: os textos;
-     * - cards: tudo o que tem elevation.
+     * - cards: tudo o que tem elevation;
+     * - guardar_cards: os cards de cada mundo guardados para a volta (StripLayer, 04/12/2026); desligada, cada ▲▼ refaz
+     *   todos os cards, o jeito antigo. Não é peça do desenho: [aplicar] não percorre nada por ela.
      */
-    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards")
+    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards")
 
     /**
      * As reduções candidatas (03/12/2026), achadas lendo o código da HOME:
@@ -71,7 +73,7 @@ object HomeDrawDebug {
      * as listas vazias não percorre nada.
      */
     fun aplicar(raiz: View) {
-        val p = desligadas; val r = reducoes
+        val p = desligadas - "guardar_cards"; val r = reducoes
         if (p.isEmpty() && r.isEmpty()) return
         val d = raiz.resources.displayMetrics.density
         percorrer(raiz) { v ->
