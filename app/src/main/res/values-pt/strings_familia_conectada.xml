@@ -11,4 +11,10 @@
     <string name="famc_desligar">Desligar</string>
     <string name="famc_alguem">Família</string>
     <string name="famc_de">De %1$s</string>
+    <string name="famc_validade">Validade do link</string>
+    <string name="famc_validade_det">Depois deste prazo o link para de funcionar e um novo é criado</string>
+    <string name="famc_validade_sempre">Sem limite</string>
+    <string name="famc_validade_7">7 dias</string>
+    <string name="famc_validade_30">30 dias</string>
+    <string name="famc_silencio">Das 23h às 7h, os recados chegam sem som e sem acender a tela.</string>
 </resources>
