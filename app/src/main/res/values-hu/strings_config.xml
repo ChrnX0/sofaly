@@ -120,7 +120,6 @@
     <string name="cl_protetor">Képernyővédő</string>
     <string name="cl_protetor_det">Tétlenségi idő a képernyővédő indulása előtt</string>
     <string name="cl_desligar">Kikapcsolás tétlenség esetén</string>
-    <string name="cl_desligar_det">Bármely alkalmazásban szóló hang használatnak számít (gombnyomás nélkül legfeljebb 3 óráig); 60 mp-cel előtte figyelmeztet</string>
     <string name="cl_visita_det">Elrejti a profilt, a naptárat és az Ön által kiválasztott alkalmazásokat</string>
     <string name="cl_apps_visita">Vendég módban rejtett alkalmazások</string>
     <string name="cl_carregando_apps">Alkalmazások betöltése…</string>

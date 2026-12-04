@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">التشغيل عند بدء التلفاز ✓ (إيقاف)</string>
     <string name="rw_detalhes">التفاصيل</string>
     <string name="rw_min">%1$d د</string>
-    <string name="rw_ocioso_min">الخمول بعد</string>
-    <string name="rw_ocioso_opacidade">عتامة الشاشة الرئيسية في الخمول</string>
-    <string name="rw_ocioso_hora">ساعة كبيرة في الخمول</string>
     <string name="rw_tocar">تشغيل</string>
     <string name="rw_pausar">إيقاف مؤقت</string>
     <string name="rw_proxima">التالي</string>

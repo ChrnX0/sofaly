@@ -60,10 +60,10 @@
     <string name="grv_apagar_pergunta">Xóa \"%1$s\"? Không thể hoàn tác.</string>
     <string name="grv_reserva_secao">Không có ổ USB</string>
     <string name="grv_reserva">Thư mục mạng</string>
-    <string name="grv_reserva_explica">Nơi ghi khi không cắm ổ USB (thư mục Windows hoặc NAS từ “Trong mạng”)</string>
+    <string name="grv_reserva_explica">Nơi ghi khi không cắm ổ USB (thư mục Windows hoặc NAS từ “Mạng”)</string>
     <string name="grv_nenhuma">Không có</string>
     <string name="grv_onde_pergunta">Ghi vào đâu?</string>
-    <string name="grv_sem_smb">Hãy thêm thư mục mạng (Windows/NAS, FTP hoặc SFTP) trong Trong mạng trước.</string>
+    <string name="grv_sem_smb">Hãy thêm thư mục mạng (Windows/NAS, FTP hoặc SFTP) trong “Mạng” trước.</string>
     <string name="grv_amanha">Ngày mai</string>
     <string name="grv_dica_ok">OK</string>
     <string name="grv_dica_assistir">xem</string>
@@ -86,6 +86,6 @@
     <string name="grv_na_fila">%1$d đang chờ</string>
     <string name="grv_apagar_depois">Xóa ở đây sau khi sao chép</string>
     <string name="grv_apagar_depois_explica">Giải phóng ổ USB hoặc thư mục khi bản sao trên đám mây đã xong</string>
-    <string name="grv_sem_nuvem">Đăng nhập OneDrive, Dropbox hoặc Box trong Trong mạng, hoặc kết nối Google Drive trong Sao lưu tự động.</string>
+    <string name="grv_sem_nuvem">Đăng nhập OneDrive, Dropbox hoặc Box trong “Mạng”, hoặc kết nối Google Drive trong Sao lưu tự động.</string>
     <string name="grv_memoria_tv">Bộ nhớ TV</string>
 </resources>

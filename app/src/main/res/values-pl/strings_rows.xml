@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Uruchom przy włączeniu ✓ (wyłącz)</string>
     <string name="rw_detalhes">Szczegóły</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Bezczynność po</string>
-    <string name="rw_ocioso_opacidade">Krycie ekranu głównego w bezczynności</string>
-    <string name="rw_ocioso_hora">Duży zegar w bezczynności</string>
     <string name="rw_tocar">Odtwórz</string>
     <string name="rw_pausar">Pauza</string>
     <string name="rw_proxima">Następny</string>

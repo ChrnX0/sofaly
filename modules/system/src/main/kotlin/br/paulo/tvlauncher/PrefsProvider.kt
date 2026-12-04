@@ -20,7 +20,16 @@ class PrefsProvider : ContentProvider() {
     /** Ouvintes que avisam o `:player` quando o processo principal grava. Referência forte: o Android guarda fraca. */
     private val ouvindo = ConcurrentHashMap<String, SharedPreferences.OnSharedPreferenceChangeListener>()
 
-    override fun onCreate(): Boolean = true
+    /**
+     * O processo principal (re)começou: os ouvintes de [ouvir] nasceram vazios, então uma gravação daqui não avisaria o
+     * `:player` até ele pedir de novo. Um aviso na raiz chega a toda cópia (o observador de cada arquivo ouve também os
+     * avisos dos caminhos acima dele), que é jogada fora e buscada na próxima leitura, já com o ouvinte de volta. É o que o
+     * CrossProcessPrefs.refresh garantia ao jogar fora as cópias a cada tela (revisão da caça 03/12/2026).
+     */
+    override fun onCreate(): Boolean {
+        context?.let { ctx -> runCatching { ctx.contentResolver.notifyChange(android.net.Uri.parse("content://${CrossProcessPrefs.authority(ctx)}"), null) } }
+        return true
+    }
 
     private fun ouvir(ctx: Context, name: String, p: SharedPreferences) {
         ouvindo.getOrPut(name) {

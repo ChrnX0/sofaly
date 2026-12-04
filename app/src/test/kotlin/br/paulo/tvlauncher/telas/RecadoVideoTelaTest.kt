@@ -42,6 +42,12 @@ class RecadoVideoTelaTest {
             val i = Intent(app, RecadoVideoActivity::class.java)
             if (arquivo != null) i.putExtra(RecadoVideoActivity.EXTRA_ARQUIVO, arquivo)
             val a = Robolectric.buildActivity(RecadoVideoActivity::class.java, i).setup().get()
+            // A lista é lida no fundo (caça 03/12/2026): espera a tela se montar (o foco chega com ela).
+            for (volta in 0 until 30) {
+                org.robolectric.shadows.ShadowLooper.idleMainLooper()
+                if (a.window.decorView.findFocus() != null) break
+                Thread.sleep(100)
+            }
             org.robolectric.shadows.ShadowLooper.idleMainLooper()
             problemas += MedirTela.medir(a, "$idioma/$nomeTela", "video-$idioma-$nomeTela", if (arquivo != null) 16f else 0f, cartao = arquivo != null)
             a.finish()

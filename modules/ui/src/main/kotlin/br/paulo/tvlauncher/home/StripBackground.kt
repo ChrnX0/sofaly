@@ -371,9 +371,9 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
         val cc = Canvas(b)
         cc.scale(pw / width.toFloat(), ph / height.toFloat())
         desenharDireto(cc)
-        // Redução candidata (EXTRAS home_pecas --es reduzir fundo_opaco): o desenho começa com a cor da noite cheia, então a
-        // imagem é opaca; marcada assim, a placa de vídeo pode copiar sem misturar com o que está atrás.
-        if ("fundo_opaco" in HomeDrawDebug.reducoes) b.setHasAlpha(false)
+        // O desenho começa com a cor da noite cheia, então a imagem é opaca; marcada assim, a placa de vídeo copia a tela
+        // cheia sem misturar com o que está atrás (04/12/2026, mesma cara: PhotoBackgroundBakedTest.fundoOpacoMesmaCara).
+        b.setHasAlpha(false)
         pronta = b; prontaDe = img
         return b
     }
@@ -458,6 +458,20 @@ object GlassBackground {
             }.getOrNull()?.let { borrar(it) }?.also { cache[escolha] = it }
         } ?: return null
         return GlassDrawable(bmp)
+    }
+
+    /**
+     * Deixa pronta, no fundo, a foto que a próxima tela vai pedir (caça 03/12/2026). Sem isto a primeira tela do processo,
+     * a primeira depois de um aperto de memória ([soltar]) ou de uma troca de cena do "Com o tempo" lia o JPEG do asset
+     * (e borrava, no Vidro) no onCreate, na thread da tela. Chamado a cada tela nossa que começa (LauncherApp): com a foto
+     * já guardada custa só a escolha e a busca no mapa.
+     */
+    fun aquecer(ctx: Context) {
+        val app = ctx.applicationContext
+        br.paulo.tvlauncher.Fundo.rodar("fundo-aquecer") {
+            nitida(app)
+            if (ScreenStyle.of(app) == ScreenStyle.GLASS) of(app)
+        }
     }
 
     /**

@@ -48,7 +48,11 @@ class BootReceiver : BroadcastReceiver() {
         Timer.reagendar(context)   // idem para o timer da cozinha (Timer.kt)
         Desligamento.reagendar(context)   // e o timer de sono ("desligar em 60 min"): antes ficava só a contagem na HOME
         LembretesTv.agendar(context)   // lembretes da grade (12/11/2026)
-        Gravacoes.armar(context)   // gravações agendadas (14/11/2026); se a TV religou no meio de uma, retoma
+        // Gravações agendadas (14/11/2026); se a TV religou no meio de uma, retoma. Lê e grava a lista no disco: no fundo,
+        // segurando o broadcast até acabar (caça 03/12/2026).
+        val pendenteGravacoes = goAsync()
+        val appGravacoes = context.applicationContext
+        Fundo.rodar("gravacoes-armar") { try { Gravacoes.armar(appGravacoes) } finally { pendenteGravacoes.finish() } }
         ManutencaoNoturna.agendar(context)   // idem para a manutenção de madrugada (ManutencaoNoturna.kt)
         // Shell próprio: reconecta sozinho (espera o Wi-Fi e a depuração sem fio) se faltar algo, e fica vigiando.
         TvShell.watch(context)

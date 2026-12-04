@@ -22,6 +22,7 @@ import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import org.json.JSONObject
 import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.TvScreens
@@ -124,8 +125,16 @@ object Gravacoes {
         if (!iniciar(ctx, i)) { pedidos.remove(c.id); avisarQueNaoComecou(c.id, txt(R.string.grv_nao_comecou)) }
     }
 
+    /**
+     * O aviso de parar vale já (o Gravador confere a cada leitura); fechar o fluxo vai para o fundo. Fechar um HTTP que não
+     * foi lido até o fim faz o okhttp do Android ler o resto do socket: na thread principal isso era
+     * NetworkOnMainThreadException engolida e a conexão ficava aberta (caça 03/12/2026).
+     */
     fun parar(ctx: Context) {
-        atual?.let { it.parar.set(true); runCatching { it.canal?.close() } }
+        val s = atual ?: return
+        s.parar.set(true)
+        val canal = s.canal ?: return
+        Fundo.rodar("gravacao-parar") { runCatching { canal.close() } }
     }
 
     private fun iniciar(ctx: Context, i: Intent): Boolean = try {
@@ -207,11 +216,15 @@ object Gravacoes {
 
     // ---------------------------------------------------------------- estado para a HOME (outro processo)
 
+    /** Grava no fundo, em fila (a ordem vale: o "nada grava" do fim não pode ser ultrapassado por um esticar antigo). */
     fun escreverEstado(ctx: Context, s: Sessao?) {
         val f = File(ctx.applicationContext.filesDir, ESTADO)
-        if (s == null) { f.delete(); return }
-        runCatching { PlayerCarga.gravarAtomico(f, JSONObject().put("canal", s.canalNome).put("fim", s.fim).toString()) }
+        val texto = s?.let { JSONObject().put("canal", it.canalNome).put("fim", it.fim).toString() }
+        filaEstado.rodar {
+            if (texto == null) f.delete() else runCatching { PlayerCarga.gravarAtomico(f, texto) }
+        }
     }
+    private val filaEstado = Fundo.Fila("gravacao-estado")
 
     /** Para a HOME: "Globo até 22:05", ou null se nada grava. Lê disco: fora da thread da tela. */
     fun resumoParaHome(ctx: Context): String? {

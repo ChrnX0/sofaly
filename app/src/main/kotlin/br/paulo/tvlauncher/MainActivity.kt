@@ -327,6 +327,7 @@ class MainActivity : Activity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_onCreate")
         super.onCreate(savedInstanceState)
         retomarSeAbertoPeloIcone(intent)
         // Modo de segurança (degrau 2): a HOME caiu 3 vezes seguidas nesta versão -> HOME mínima no lugar desta.
@@ -340,7 +341,9 @@ class MainActivity : Activity() {
         idiomaMontado = idiomaAtual()
         assinaturaLayout = assinaturaDoLayout()
         br.paulo.tvlauncher.settings.Extras.ouvir(this, ouvinteAjuste)   // prévia ao vivo do Ajuste fino (FineTuneActivity)
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_antes_da_tela")
         setContentView(montarTela())
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_tela_montada")
         // Logo Sofaly ao ligar (18/11/2026): no boot, uma vez por processo, por cima da HOME já montada (SplashRules).
         if (!splashBootDecidido) {
             splashBootDecidido = true
@@ -374,6 +377,7 @@ class MainActivity : Activity() {
         GuardiaoShizuku.garantir(this, "launcher abriu")
         BoasVindasActivity.talvezMostrar(this)   // 1ª abertura sem Device Owner: assistente (nunca na TV com DO)
         VindoDoProjectivyActivity.talvezMostrar(this)   // Projectivy no aparelho: migração guiada, uma vez
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_onCreate_fim")
     }
 
     override fun onConfigurationChanged(novo: android.content.res.Configuration) {
@@ -396,6 +400,7 @@ class MainActivity : Activity() {
         br.paulo.tvlauncher.home.StripHome.options(this).signature() + "|" + br.paulo.tvlauncher.home.StripBackground.choice(this)   // ajuste fino (21/11/2026); Continuar e só ícone (23/11)
 
     override fun onResume() {
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_onResume")
         super.onResume()
         parada = false
         // "Descansar a tela" (sons para dormir) com a HOME ainda fechada: o pedido chega no onCreate, não no
@@ -513,6 +518,9 @@ class MainActivity : Activity() {
                 fichasHome = runCatching { FrasesApps.ler(json ?: "{}") }.getOrDefault(emptyMap())
                 catsFicha = AppShelf.sheetCategories(json)   // AppShelf (20/11/2026): categoria da Play pela ficha
             }
+            // O menu do segurar OK (HomeAllApps.menuAppCruz) pergunta o risco do app na thread da tela: a tabela das
+            // fichas (disco + JSON, uma vez por processo) já fica lida aqui.
+            runCatching { br.paulo.tvlauncher.panel.PainelFicha.aquecer(this) }
             ComunidadeApps.talvezAtualizar(this)   // ideia 70: no máximo 1x por semana, numa thread
         }
         BackupAutomatico.talvezGravar(this)   // cópia diária das configurações (numa thread; no máximo 1x por dia)

@@ -60,7 +60,7 @@
     <string name="grv_apagar_pergunta">«%1$s» silinsin mi? Bu geri alınamaz.</string>
     <string name="grv_reserva_secao">USB bellek olmadan</string>
     <string name="grv_reserva">Ağ klasörü</string>
-    <string name="grv_reserva_explica">USB bellek takılı değilken nereye kaydedilecek (“Ağda” bölümünden bir Windows veya NAS klasörü)</string>
+    <string name="grv_reserva_explica">USB bellek takılı değilken nereye kaydedilecek (“Ağ” bölümünden bir Windows veya NAS klasörü)</string>
     <string name="grv_nenhuma">Yok</string>
     <string name="grv_onde_pergunta">Nereye kaydedilsin?</string>
     <string name="grv_sem_smb">Önce Ağ bölümüne bir ağ klasörü (Windows/NAS, FTP veya SFTP) ekleyin.</string>

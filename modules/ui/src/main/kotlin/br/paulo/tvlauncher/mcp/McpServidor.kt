@@ -14,6 +14,7 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.RecadoVideo
 import br.paulo.tvlauncher.player.SessaoJunto
 import br.paulo.tvlauncher.network.EntreTvs
+import br.paulo.tvlauncher.panel.ChecagensPainel
 import br.paulo.tvlauncher.panel.ControleTentativas
 import br.paulo.tvlauncher.panel.ErroHttp
 import br.paulo.tvlauncher.panel.PainelArmazem
@@ -199,11 +200,11 @@ object McpServidor {
                 if (req.metodo == "POST" && req.caminho in ROTAS_JSON && !JsonSeguro.valido(req.corpoTexto()))
                     json(400, JSONObject().put("erro", "JSON inválido"))
                 else try { rotear(req, entrada) } catch (e: Exception) {
-                    Log.w(TAG, "erro em ${req.metodo} ${req.caminho}: ${e.javaClass.simpleName}")
+                    Log.w(TAG, "erro em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}: ${e.javaClass.simpleName}")
                     json(500, JSONObject().put("erro", "erro na TV"))
                 } catch (e: StackOverflowError) {
                     // Defesa extra: StackOverflowError é Error, não Exception; solto, ele derrubaria o processo inteiro.
-                    Log.w(TAG, "pilha estourou em ${req.metodo} ${req.caminho}")
+                    Log.w(TAG, "pilha estourou em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}")
                     json(400, JSONObject().put("erro", "JSON inválido"))
                 }
             } catch (e: ErroHttp) { json(e.codigo, JSONObject().put("erro", e.message ?: "pedido inválido")) }

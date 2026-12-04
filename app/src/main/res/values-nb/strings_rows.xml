@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Åpne ved oppstart ✓ (fjern)</string>
     <string name="rw_detalhes">Detaljer</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Hvile etter</string>
-    <string name="rw_ocioso_opacidade">Startskjermens dekkevne i hvile</string>
-    <string name="rw_ocioso_hora">Stor klokke i hvile</string>
     <string name="rw_tocar">Spill av</string>
     <string name="rw_pausar">Pause</string>
     <string name="rw_proxima">Neste</string>

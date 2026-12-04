@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Avvia all\'accensione ✓ (disattiva)</string>
     <string name="rw_detalhes">Dettagli</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Riposo dopo</string>
-    <string name="rw_ocioso_opacidade">Opacità della home a riposo</string>
-    <string name="rw_ocioso_hora">Orologio grande a riposo</string>
     <string name="rw_tocar">Riproduci</string>
     <string name="rw_pausar">Pausa</string>
     <string name="rw_proxima">Successivo</string>

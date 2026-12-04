@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Beim Einschalten starten ✓ (ausschalten)</string>
     <string name="rw_detalhes">Details</string>
     <string name="rw_min">%1$d Min.</string>
-    <string name="rw_ocioso_min">Ruhe nach</string>
-    <string name="rw_ocioso_opacidade">Deckkraft des Startbildschirms im Ruhemodus</string>
-    <string name="rw_ocioso_hora">Große Uhr im Ruhemodus</string>
     <string name="rw_tocar">Abspielen</string>
     <string name="rw_pausar">Pause</string>
     <string name="rw_proxima">Weiter</string>

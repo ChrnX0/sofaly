@@ -120,7 +120,6 @@
     <string name="cl_protetor">Заставка</string>
     <string name="cl_protetor_det">Время бездействия до заставки</string>
     <string name="cl_desligar">Выключать при бездействии</string>
-    <string name="cl_desligar_det">Звук в любом приложении считается использованием (до 3 ч без нажатия клавиш); предупреждает за 60 с</string>
     <string name="cl_visita_det">Скрывает профиль, календарь и приложения, которые вы выберете</string>
     <string name="cl_apps_visita">Приложения, скрытые в гостевом режиме</string>
     <string name="cl_carregando_apps">Загрузка приложений…</string>

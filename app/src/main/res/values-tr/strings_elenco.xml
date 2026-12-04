@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">«Önceki bölümlerde» özetlerini göster</string>
     <string name="idade_titulo">Çocuk modunda en yüksek yaş</string>
     <string name="idade_det">Bu yaşa kadar sınıflandırılan filmler ve diziler her kategoriden görünür (TMDB sınıflandırması). Sınıflandırmasızlar yalnızca çocuk kategorilerinde.</string>
+    <string name="idade_det_trakt">Bu yaşa kadar sınıflandırılan filmler ve diziler her kategoriden görünür (Trakt\'tan ABD sınıflandırması). Sınıflandırmasızlar yalnızca çocuk kategorilerinde.</string>
+    <string name="idade_det_sem_fonte">Bu sürüm yaşı denetleyemez (sınıflandırma hizmeti yok): yalnızca çocuk kategorilerindeki yapımlar görünür.</string>
     <string name="idade_so_categorias">Yalnızca çocuk kategorileri</string>
     <string name="idade_livre">Genel izleyici</string>
     <string name="idade_anos">%1$d yaşa kadar</string>

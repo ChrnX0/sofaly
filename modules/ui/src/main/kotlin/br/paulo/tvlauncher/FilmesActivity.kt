@@ -427,12 +427,20 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         if (Vod.finalizado(pos)) opcoes += getString(R.string.coluna_menu_nao_assistido) to {
             mudarPosicoes(f, { Vod.esquecer(it, f.chave) }, R.string.coluna_marcado_nao_assistido)
         }
-        // Destaque da HOME é este filme: dá para tirar (aberto por engano, ou não quer que apareça para as visitas).
-        if (PlayerArmazem.capaHome(this, serie = false).ficha?.chave == f.chave) opcoes += getString(R.string.coluna_menu_tirar_home) to {
-            Fundo.rodar { PlayerArmazem.tirarCapaHome(this, serie = false, chave = f.chave) }
-            avisoBreve(getString(R.string.coluna_tirado_home, Vod.nomeLimpo(f.nome)))
+        // Destaque da HOME é este filme: dá para tirar (aberto por engano, ou não quer que apareça para as visitas). O
+        // destaque mora num arquivo: lido fora da thread da tela, e o menu abre quando ele volta (caça 03/12/2026).
+        val app = applicationContext
+        Fundo.rodar("filmes-menu") {
+            val naHome = runCatching { PlayerArmazem.capaHome(app, serie = false).ficha?.chave == f.chave }.getOrDefault(false)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (naHome) opcoes += getString(R.string.coluna_menu_tirar_home) to {
+                    Fundo.rodar { PlayerArmazem.tirarCapaHome(app, serie = false, chave = f.chave) }
+                    avisoBreve(getString(R.string.coluna_tirado_home, Vod.nomeLimpo(f.nome)))
+                }
+                Estilo.lista(this, Vod.nomeLimpo(f.nome), opcoes.map { it.first }) { i -> opcoes[i].second() }
+            }
         }
-        Estilo.lista(this, Vod.nomeLimpo(f.nome), opcoes.map { it.first }) { i -> opcoes[i].second() }
     }
 
     /** Muda a posição salva (no disco, fora da tela) e refaz Continuar/Assistidos e as etiquetas sem perder o lugar. */

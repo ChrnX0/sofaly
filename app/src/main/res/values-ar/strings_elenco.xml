@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">إظهار ملخصات “في الحلقات السابقة”</string>
     <string name="idade_titulo">العمر الأقصى في وضع الأطفال</string>
     <string name="idade_det">الأفلام والمسلسلات المصنّفة حتى هذا العمر تظهر من أي فئة (تصنيف TMDB). وغير المصنّفة فقط في فئات الأطفال.</string>
+    <string name="idade_det_trakt">الأفلام والمسلسلات المصنّفة حتى هذا العمر تظهر من أي فئة (التصنيف الأمريكي من Trakt). وغير المصنّفة فقط في فئات الأطفال.</string>
+    <string name="idade_det_sem_fonte">لا يمكن لهذا الإصدار التحقق من الأعمار (لا توجد خدمة تصنيف): تظهر فقط عناوين فئات الأطفال.</string>
     <string name="idade_so_categorias">فئات الأطفال فقط</string>
     <string name="idade_livre">كل الأعمار</string>
     <string name="idade_anos">حتى %1$d سنة</string>

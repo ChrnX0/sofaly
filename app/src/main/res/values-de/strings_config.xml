@@ -120,7 +120,6 @@
     <string name="cl_protetor">Bildschirmschoner</string>
     <string name="cl_protetor_det">Leerlaufzeit, bevor der Bildschirmschoner startet</string>
     <string name="cl_desligar">Bei Nichtnutzung ausschalten</string>
-    <string name="cl_desligar_det">Ton, der in einer App läuft, zählt als Nutzung (bis zu 3 Std. ohne Tastendruck); warnt 60 s vorher</string>
     <string name="cl_visita_det">Blendet Profil, Kalender und die Apps aus, die du auswählst</string>
     <string name="cl_apps_visita">Im Gastmodus ausgeblendete Apps</string>
     <string name="cl_carregando_apps">Apps werden geladen …</string>

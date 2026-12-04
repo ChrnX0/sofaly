@@ -142,7 +142,8 @@ class ExtrasActivity : Activity() {
         linha({ getString(R.string.extras_acordar_pc) }, { AcordarPc.macGuardado(this).ifEmpty { null } }) {
             acordarPc()
         }
-        linha({ getString(R.string.extras_diario_ver) }, { DiarioDns.erro(this).ifEmpty { null } }) {
+        // Sem dono o diário nunca enche (DiarioDns.ajustar só roda com ele): a linha diz o porquê (caça 03/12/2026).
+        linha({ getString(R.string.extras_diario_ver) }, { if (!TvOwner.isOwner(this)) getString(R.string.cl_vpn_precisa_dono) else DiarioDns.erro(this).ifEmpty { null } }) {
             verDiario()
         }
         linha({ getString(R.string.extras_diario_apagar) }) {
@@ -150,10 +151,17 @@ class ExtrasActivity : Activity() {
             aviso(getString(R.string.extras_diario_apagado))
         }
         // OK confere de novo e diz o resultado (25/11/2026, TodoBotaoFazAlgoTest: a linha focava e o OK não fazia nada).
-        linha({ if (ExtrasDO.atualizacaoPendente(this) != null) getString(R.string.extras_ota_pendente) else getString(R.string.extras_ota_nenhuma) }) {
-            aviso(if (ExtrasDO.atualizacaoPendente(this) != null) getString(R.string.extras_ota_pendente) else getString(R.string.extras_ota_nenhuma))
+        // Sem dono não dá para saber se há atualização nem segurá-la para a madrugada: "nenhuma pendente" enganava
+        // (caça 03/12/2026). A linha mostra a janela e que ela precisa do dono.
+        linha({ otaSemDono()?.first ?: if (ExtrasDO.atualizacaoPendente(this) != null) getString(R.string.extras_ota_pendente) else getString(R.string.extras_ota_nenhuma) },
+            { otaSemDono()?.second }) {
+            aviso(otaSemDono()?.second ?: if (ExtrasDO.atualizacaoPendente(this) != null) getString(R.string.extras_ota_pendente) else getString(R.string.extras_ota_nenhuma))
         }
     }
+
+    /** Sem o Device Owner: o título da janela de atualização e o aviso de que ela precisa do dono; com ele, null. */
+    private fun otaSemDono(): Pair<String, String>? = if (TvOwner.isOwner(this)) null
+        else Extras.titleAndDetail(Extras.label(this, Extras.Chave.JANELA_OTA)).first to getString(R.string.cl_vpn_precisa_dono)
 
 
     /** Rótulo de seção do sistema de design (o mesmo das Configurações). */

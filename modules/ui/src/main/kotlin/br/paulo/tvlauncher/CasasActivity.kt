@@ -184,7 +184,11 @@ class CasasActivity : Activity() {
 
     private fun remover(c: RelayTv.Pareado) {
         Estilo.lista(this, getString(R.string.casas_remover_titulo, c.nome), listOf(getString(R.string.casas_remover), getString(android.R.string.cancel))) { i ->
-            if (i == 0) { RelayCasas.remover(this, c.id); montar() }
+            // No fundo (caça 03/12/2026): o remover espera a trava do relay, que a busca da caixa segura durante o HTTP.
+            if (i == 0) {
+                val app = applicationContext
+                Fundo.rodar("casas-remover") { RelayCasas.remover(app, c.id); runOnUiThread { if (!isDestroyed) montar() } }
+            }
         }
     }
 

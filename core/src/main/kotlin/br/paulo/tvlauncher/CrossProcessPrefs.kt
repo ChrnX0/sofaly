@@ -54,10 +54,14 @@ object CrossProcessPrefs {
     /** Contexto cujo getSharedPreferences passa por [prefs]. Fora do `:player` devolve o próprio [base]. */
     fun wrap(base: Context, here: Boolean = inPlayer): Context = if (!here) base else Wrapped(base)
 
-    /** Antes de cada tela do `:player`: joga fora as cópias (o processo principal pode ter reiniciado e perdido os avisos). */
+    /**
+     * Antes de cada tela do `:player`: busca as cópias de novo (o processo principal pode ter reiniciado e perdido os
+     * avisos). Em segundo plano, na fila das gravações ([RemotePrefs.refrescar]): antes jogava fora e a tela relia cada
+     * arquivo na thread principal, esperando a fila (até 2 s) e a chamada ao dono (caça 03/12/2026).
+     */
     fun refresh(here: Boolean = inPlayer) {
         if (!here) return
-        for (p in remotos.values) (p as? RemotePrefs)?.invalidate()
+        for (p in remotos.values) (p as? RemotePrefs)?.refrescar()
     }
 
     /** Só para testes: esquece as instâncias remotas. */
@@ -142,7 +146,38 @@ class RemotePrefs(private val ctx: Context, private val name: String, private va
         runCatching { ctx.contentResolver.registerContentObserver(CrossProcessPrefs.uri(ctx, name), false, observador) }
     }
 
-    fun invalidate() { synchronized(lock) { cache = null } }
+    /** Sobe a cada mudança da cópia feita aqui (gravação ou descarte): a busca de [refrescar] não cobre o que mudou no meio. */
+    private var versao = 0
+
+    fun invalidate() { synchronized(lock) { cache = null; versao++ } }
+
+    /**
+     * Busca a cópia de novo sem jogar fora a de agora: quem lê no meio tempo usa a cópia que os avisos do dono já mantêm
+     * em dia, e o que mudou avisa os ouvintes quando a nova chega. Roda na [fila], então vem depois das gravações deste
+     * processo que ainda estão a caminho. Sem cópia (ou arquivo grande), nada a fazer: a 1ª leitura busca, como sempre.
+     */
+    fun refrescar() {
+        if (big != null || cache == null) return
+        // Fora de [pendentes]: quem lê não precisa esperar esta busca (só as gravações), e a ordem já vem da fila.
+        try { fila.execute { buscarDeNovo() } } catch (e: java.util.concurrent.RejectedExecutionException) { invalidate() }
+    }
+
+    private fun buscarDeNovo() {
+        val v0 = synchronized(lock) { versao }
+        val r = runCatching { chamar(CrossProcessPrefs.CALL_ALL, null) }.getOrNull()
+        // Dono sem resposta ou arquivo que virou grande: joga fora, e a próxima leitura decide como sempre decidiu.
+        if (r == null || r.getBoolean(CrossProcessPrefs.KEY_BIG)) { invalidate(); return }
+        val novo = HashMap(CrossProcessPrefs.fromBundle(r))
+        val antes = synchronized(lock) {
+            // Gravou ou descartou aqui no meio: a cópia de agora já tem isso; o aviso do dono traz o resto depois.
+            if (versao != v0) return
+            cache.also { cache = novo }
+        } ?: return
+        val ls = synchronized(ouvintes) { ouvintes.keys.toList() }
+        if (ls.isEmpty()) return
+        val mudou = (antes.keys + novo.keys).filter { antes[it] != novo[it] }
+        if (mudou.isNotEmpty()) principal.post { for (k in mudou) for (l in ls) l.onSharedPreferenceChanged(this, k) }
+    }
 
     private fun chamar(metodo: String, extras: Bundle?): Bundle? =
         ctx.contentResolver.call(Uri.parse("content://${CrossProcessPrefs.authority(ctx)}"), metodo, name, extras)
@@ -174,7 +209,7 @@ class RemotePrefs(private val ctx: Context, private val name: String, private va
     }
 
     private fun aoMudarNoDono() {
-        val antes = synchronized(lock) { cache.also { cache = null } } ?: return
+        val antes = synchronized(lock) { cache.also { cache = null; versao++ } } ?: return
         val ls = synchronized(ouvintes) { ouvintes.keys.toList() }
         if (ls.isEmpty()) return
         val depois = dados()
@@ -234,6 +269,7 @@ class RemotePrefs(private val ctx: Context, private val name: String, private va
         private fun aplicarNaCopia(): List<String> {
             val mudou = ArrayList<String>()
             synchronized(lock) {
+                versao++
                 val c = cache ?: return@synchronized
                 if (clear) { mudou += c.keys; c.clear() }
                 for (k in removes) if (c.remove(k) != null) mudou += k

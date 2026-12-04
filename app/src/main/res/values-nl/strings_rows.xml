@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Starten bij aanzetten ✓ (uitzetten)</string>
     <string name="rw_detalhes">Details</string>
     <string name="rw_min">%1$d min</string>
-    <string name="rw_ocioso_min">Rust na</string>
-    <string name="rw_ocioso_opacidade">Dekking van het startscherm in rust</string>
-    <string name="rw_ocioso_hora">Grote klok in rust</string>
     <string name="rw_tocar">Afspelen</string>
     <string name="rw_pausar">Pauzeren</string>
     <string name="rw_proxima">Volgende</string>

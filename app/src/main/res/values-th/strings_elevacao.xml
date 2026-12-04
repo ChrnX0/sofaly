@@ -36,7 +36,6 @@
     <string name="elv_lp_mais_rapido">%1$s เปิดเร็วขึ้น %2$s</string>
     <string name="elv_lp_mais_lento">%1$s เปิดช้าลง %2$s</string>
     <string name="elv_lp_igual">ไม่มีความแตกต่างมากพอที่จะวัดได้</string>
-    <string name="elv_agora">เมื่อสักครู่</string>
     <string name="elv_sem_quedas">ไม่มีการขัดข้องหรือค้างใน %1$d วัน</string>
     <string name="elv_reserva">%1$s หลุด กำลังเล่น %2$s แทน</string>
     <string name="elv_zap_solte">ปล่อยเพื่อดู</string>

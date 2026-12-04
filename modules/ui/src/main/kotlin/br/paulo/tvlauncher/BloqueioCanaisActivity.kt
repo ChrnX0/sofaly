@@ -144,7 +144,7 @@ class BloqueioCanaisActivity : Activity() {
         val g = categoriasInf.getOrNull(pos)?.nome ?: return
         val novas = ControleParental.alternarInfantil(regras, g)
         if (novas == regras) { subtitulo.text = getString(R.string.infantil_limite); return }
-        if (!PlayerArmazem.definirParental(this, novas)) { subtitulo.text = getString(R.string.bc_nao_gravou); return }
+        gravarRegras(novas)
         regras = novas
         atualizarSubtitulo()
         adaptadorCats.notifyDataSetChanged()
@@ -181,9 +181,30 @@ class BloqueioCanaisActivity : Activity() {
         adaptadorCanais.notifyDataSetChanged()
     }
 
+    private val filaRegras = Fundo.Fila("bloqueio-gravar")
+
+    /**
+     * Grava no fundo, em fila (caça 03/12/2026: cada toque gravava e relia o arquivo na thread da tela). A tela já mostra
+     * [novas]; cada toque leva o conjunto inteiro, então o último a gravar vence. Falhou: volta ao que está no disco e avisa.
+     */
+    private fun gravarRegras(novas: ControleParental.Regras) {
+        val app = applicationContext
+        filaRegras.rodar {
+            if (PlayerArmazem.definirParental(app, novas)) return@rodar
+            val r = PlayerArmazem.parental(app)
+            tela.post {
+                if (isDestroyed) return@post
+                regras = r
+                adaptadorCats.notifyDataSetChanged()
+                adaptadorCanais.notifyDataSetChanged()
+                subtitulo.text = getString(R.string.bc_nao_gravou)
+            }
+        }
+    }
+
     private fun mudar(novas: ControleParental.Regras) {
         if (novas == regras) { subtitulo.text = getString(R.string.bc_limite); return }
-        if (!PlayerArmazem.definirParental(this, novas)) { subtitulo.text = getString(R.string.bc_nao_gravou); return }
+        gravarRegras(novas)
         regras = novas
         atualizarSubtitulo()
         adaptadorCats.notifyDataSetChanged()

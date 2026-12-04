@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">فيديو من %1$s</string>
     <string name="vid_mural">أرسل فيديو</string>
-    <string name="vid_onde">للمشاهدة: الإعدادات › العائلة › فيديوهات العائلة.</string>
+    <string name="vid_onde">للمشاهدة: %1$s.</string>
     <string name="vid_depois">لاحقًا</string>
     <string name="vid_assistir">شاهد</string>
     <string name="vid_lista">فيديوهات العائلة</string>

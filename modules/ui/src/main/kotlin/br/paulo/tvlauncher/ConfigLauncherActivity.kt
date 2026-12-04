@@ -199,6 +199,11 @@ class ConfigLauncherActivity : Activity() {
     // Elevação 12.2: busca nos ajustes. [indexando] = a aba sendo montada só para o índice (-1 = montagem de verdade).
     internal var indexando = -1
     internal var indice: List<BuscaAjustes.Entrada>? = null
+    /**
+     * A linha que a busca pediu ([irPara]) e que ainda não estava na aba: as linhas da limpeza (aba Avançado) chegam do
+     * fundo depois da montagem, e quem chega procura o alvo aqui (revisão da caça 03/12/2026).
+     */
+    internal var alvoAdiado: String? = null
     internal var itemBusca: TextView? = null
     internal var campoBusca: android.widget.EditText? = null
     internal val prefsBusca by lazy { getSharedPreferences("config_busca", MODE_PRIVATE) }
@@ -632,8 +637,15 @@ class ConfigLauncherActivity : Activity() {
             val (tituloK, detalheK0) = Extras.titleAndDetail(Extras.label(this, k))
             // Hora de dormir e tempo de tela travam o relógio só com o Device Owner (TravaRelogio): sem ele, avisa que
             // mudar a data ou a hora da TV ainda dá a volta (revisão de 02/12/2026).
-            val detalheK = if ((k == Extras.Chave.HORA_DORMIR || k == Extras.Chave.TEMPO_TELA) && !TvOwner.isOwner(this))
-                listOf(detalheK0, getString(R.string.tela_relogio_sem_dono)).filter { it.isNotBlank() }.joinToString("\n")   // o aviso na linha de baixo, sem ". " colado
+            // Janela de atualização e diário de DNS só agem com o dono (Extras.OWNER_ONLY): sem ele, a chave diz isso em
+            // vez de parecer ligada e funcionando (caça 03/12/2026).
+            val avisoDono = when {
+                (k == Extras.Chave.HORA_DORMIR || k == Extras.Chave.TEMPO_TELA) && !TvOwner.isOwner(this) -> getString(R.string.tela_relogio_sem_dono)
+                Extras.needsOwnerNote(k, TvOwner.isOwner(this)) -> getString(R.string.cl_vpn_precisa_dono)
+                else -> null
+            }
+            val detalheK = if (avisoDono != null)
+                listOf(detalheK0, avisoDono).filter { it.isNotBlank() }.joinToString("\n")   // o aviso na linha de baixo, sem ". " colado
             else detalheK0
             l = linha(tituloK, detalheK, chave = Extras.ligado(this, k)) {
                 val mudar = { Extras.alternar(this, k); l.ligado(Extras.ligado(this, k)) }

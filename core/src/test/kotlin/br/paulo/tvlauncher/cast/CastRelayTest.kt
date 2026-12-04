@@ -70,6 +70,15 @@ class CastRelayTest {
         assertFalse(CastRelay.allowedTarget("ftp://h.com/x"))
     }
 
+    // Revisão de segurança 03/12/2026: o repasse não pode ser levado ao próprio painel da TV por um IPv4 escrito de outro jeito.
+    @Test fun loopbackEscritoDeOutroJeitoTambemSaiDaLista() {
+        for (h in listOf("0x7f.0.0.1", "0177.0.0.1", "127.1", "127.0.1", "0x7f000001", "017700000001", "2130706433", "0.0.0.0", "[::ffff:127.0.0.1]", "[::1]"))
+            assertFalse(h, CastRelay.allowedTarget("http://$h:8080/x"))
+        // endereços da rede de casa e da internet continuam valendo (a TV repassa de um NAS)
+        for (h in listOf("192.168.1.20", "10.0.0.5", "8.8.8.8", "cdn.exemplo.com", "1.2.3", "300.1.1.1"))
+            assertTrue(h, CastRelay.allowedTarget("http://$h/x"))
+    }
+
     @Test fun reconheceLista() {
         assertTrue(CastRelay.isPlaylist("application/vnd.apple.mpegurl", "http://h/x"))
         assertTrue(CastRelay.isPlaylist("audio/x-mpegurl", "http://h/x"))

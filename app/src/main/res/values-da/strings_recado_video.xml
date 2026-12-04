@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Video fra %1$s</string>
     <string name="vid_mural">sendte en video</string>
-    <string name="vid_onde">For at se: Indstillinger › Familie › Familievideoer.</string>
+    <string name="vid_onde">For at se: %1$s.</string>
     <string name="vid_depois">Senere</string>
     <string name="vid_assistir">Se</string>
     <string name="vid_lista">Familievideoer</string>

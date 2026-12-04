@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Độ tuổi tối đa ở chế độ trẻ em</string>
     <string name="idade_det">Phim và phim bộ được xếp hạng đến độ tuổi này sẽ hiện từ mọi danh mục (xếp hạng TMDB). Tựa chưa xếp hạng chỉ có trong danh mục trẻ em.</string>
+    <string name="idade_det_trakt">Phim và phim bộ được xếp hạng đến độ tuổi này sẽ hiện từ mọi danh mục (xếp hạng Mỹ từ Trakt). Tựa chưa xếp hạng chỉ có trong danh mục trẻ em.</string>
+    <string name="idade_det_sem_fonte">Phiên bản này không kiểm tra được độ tuổi (không có dịch vụ xếp hạng): chỉ hiện tựa trong danh mục trẻ em.</string>
     <string name="idade_so_categorias">Chỉ danh mục trẻ em</string>
     <string name="idade_livre">Mọi lứa tuổi</string>
     <string name="idade_anos">Đến %1$d tuổi</string>

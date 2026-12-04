@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Video von %1$s</string>
     <string name="vid_mural">hat ein Video geschickt</string>
-    <string name="vid_onde">Ansehen: Einstellungen › Familie › Familienvideos.</string>
+    <string name="vid_onde">Ansehen: %1$s.</string>
     <string name="vid_depois">Später</string>
     <string name="vid_assistir">Ansehen</string>
     <string name="vid_lista">Familienvideos</string>

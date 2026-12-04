@@ -120,7 +120,6 @@
     <string name="cl_protetor">Salvaschermo</string>
     <string name="cl_protetor_det">Tempo di inattività prima del salvaschermo</string>
     <string name="cl_desligar">Spegni se inattiva</string>
-    <string name="cl_desligar_det">Un suono in riproduzione in qualsiasi app conta come uso (fino a 3 h senza premere un tasto); avvisa 60 s prima</string>
     <string name="cl_visita_det">Nasconde il profilo, il calendario e le app che scegli</string>
     <string name="cl_apps_visita">App nascoste in modalità ospiti</string>
     <string name="cl_carregando_apps">Caricamento delle app…</string>

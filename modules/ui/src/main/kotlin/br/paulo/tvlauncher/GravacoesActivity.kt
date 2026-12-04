@@ -54,6 +54,9 @@ class GravacoesActivity : Activity() {
     override fun onDestroy() { Gravacoes.esquecer(mudou); super.onDestroy() }
 
     private var nomeNuvem: String? = null
+    /** O porquê de não haver pendrive e o nome da pasta da rede, lidos no fundo pelo [carregar]. */
+    private var problemaPendrive: String? = null
+    private var nomeReserva: String? = null
     private var copiasNaFila = 0
 
     private class Gravada(val partes: List<String>, val inicio: Long?, val titulo: String, val bytes: Long, val destino: String, val onde: String)
@@ -89,14 +92,25 @@ class GravacoesActivity : Activity() {
             if (!variosLugares) gravadas = gravadas.map { Gravada(it.partes, it.inicio, it.titulo, it.bytes, it.destino, "") }
             val nuvem = runCatching { RecordingCloudCopy.nomeDoAlvo(app, RecordingCloudCopy.alvo(app)) }.getOrNull()
             val naFila = runCatching { RecordingCloudCopy.fila(app).size }.getOrDefault(0)
-            runOnUiThread { if (!isDestroyed) { uris = mapa; nomeNuvem = nuvem; copiasNaFila = naFila; montar(ag, gravadas, nomeDestino, livre) } }
+            // O porquê do pendrive (volumes montados) e o nome da pasta da rede (contas cifradas) também saem daqui, não da
+            // thread da tela (caça 03/12/2026).
+            val problema = if (nomeDestino == null) runCatching { GravacaoDestino.problemaPendrive(app) }.getOrNull() else null
+            val reserva = runCatching {
+                GravacaoDestino.pastaRede(app).takeIf { it.isNotEmpty() }?.let { id -> MidiaArmazem.conta(app, id)?.nome }
+            }.getOrNull()
+            runOnUiThread {
+                if (!isDestroyed) {
+                    uris = mapa; nomeNuvem = nuvem; copiasNaFila = naFila; problemaPendrive = problema; nomeReserva = reserva
+                    montar(ag, gravadas, nomeDestino, livre)
+                }
+            }
         }
     }
 
     private fun montar(agendadas: List<GravacaoRegras.Agendada>, gravadas: List<Gravada>, destino: String?, livre: Long) {
         val focoAntes = coluna.focusedChild?.tag
         coluna.removeAllViews()
-        subtitulo.text = if (destino == null) (GravacaoDestino.problemaPendrive(this) ?: getString(R.string.grv_sem_destino))
+        subtitulo.text = if (destino == null) (problemaPendrive ?: getString(R.string.grv_sem_destino))
             // Long.MAX_VALUE = a pasta da rede não disse o espaço (o gravador segue gravando); não mostrar "9223372036 GB".
             else if (livre < 0 || livre == Long.MAX_VALUE) getString(R.string.grv_onde_sem_livre, destino)
             else getString(R.string.grv_onde, destino, gb(livre), GravacaoRegras.horasQueCabem(livre))
@@ -126,7 +140,7 @@ class GravacoesActivity : Activity() {
                 segurar = { confirmar(getString(R.string.grv_apagar_pergunta, g.titulo), getString(R.string.grv_apagar)) { apagar(g) } })
         }
         coluna.addView(Estilo.secao(this, getString(R.string.grv_reserva_secao)))
-        val reserva = GravacaoDestino.pastaRede(this).takeIf { it.isNotEmpty() }?.let { id -> MidiaArmazem.conta(this, id)?.nome }
+        val reserva = nomeReserva
         linha("reserva", getString(R.string.grv_reserva), getString(R.string.grv_reserva_explica), reserva ?: getString(R.string.grv_nenhuma),
             ok = { escolherReserva() }, segurar = null)
         // 20/11/2026: cópia para a nuvem ao terminar (Drive, OneDrive, Dropbox, Box).
@@ -175,14 +189,20 @@ class GravacoesActivity : Activity() {
 
     /** Pasta da rede para quando não há pendrive: as contas do "Na rede" que aceitam gravação (SMB, FTP, SFTP). */
     private fun escolherReserva() {
-        val contas = MidiaArmazem.contas(this).filter { Pastas.gravavel(it) }
-        if (contas.isEmpty()) { AvisoTv.rapido(this, getString(R.string.grv_reserva), getString(R.string.grv_sem_smb), 8); return }
-        val atual = GravacaoDestino.pastaRede(this)
-        val itens = listOf(getString(R.string.grv_nenhuma)) + contas.map { it.nome }
-        val marcada = contas.indexOfFirst { it.id == atual }.let { if (it < 0) 0 else it + 1 }
-        Estilo.lista(this, getString(R.string.grv_reserva), itens, listOf(marcada)) { i ->
-            GravacaoDestino.escolherPastaRede(this, if (i == 0) "" else contas[i - 1].id)
-            carregar()
+        val app = applicationContext
+        Fundo.rodar("gravacoes") {   // as contas são cifradas (Keystore): lidas fora da thread da tela (caça 03/12/2026)
+            val contas = runCatching { MidiaArmazem.contas(app) }.getOrDefault(emptyList()).filter { Pastas.gravavel(it) }
+            val atual = GravacaoDestino.pastaRede(app)
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                if (contas.isEmpty()) { AvisoTv.rapido(this, getString(R.string.grv_reserva), getString(R.string.grv_sem_smb), 8); return@runOnUiThread }
+                val itens = listOf(getString(R.string.grv_nenhuma)) + contas.map { it.nome }
+                val marcada = contas.indexOfFirst { it.id == atual }.let { if (it < 0) 0 else it + 1 }
+                Estilo.lista(this, getString(R.string.grv_reserva), itens, listOf(marcada)) { i ->
+                    GravacaoDestino.escolherPastaRede(this, if (i == 0) "" else contas[i - 1].id)
+                    carregar()
+                }
+            }
         }
     }
 

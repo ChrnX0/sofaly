@@ -119,7 +119,7 @@ object McpPoder2 {
 
     private fun liberadoLer(app: Context) {
         if (!elementosSempre && !Extras.ligado(app, Extras.Chave.VER_TELA))
-            erro("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações > Sistema > Extras)")
+            erro("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações › Casa e acesso remoto › Acesso remoto)")
         if (!TvAccessibility.on) erro("o serviço de acessibilidade do launcher está desligado")
     }
 

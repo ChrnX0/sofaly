@@ -1368,7 +1368,7 @@ $('btnNoturnoAgora').addEventListener('click', async () => {
 // ---------- conta do Google Drive (DriveBackup.kt): o mesmo login por código da tela da TV ----------
 
 function desenharDriveConta(r) {
-  $('driveConta').textContent = r.drive || (r.google ? 'não conectada' : 'falta o login Google (aba Claude)');
+  $('driveConta').textContent = r.drive || (r.google ? 'não conectada' : 'falta o login Google da TV (Acesso remoto › Login pela conta Google)');
   $('btnDriveConectar').hidden = !!r.drive || !r.google;
   $('btnDriveDesconectar').hidden = !r.drive;
   $('cartaoDriveRestaurar').hidden = !r.drive;

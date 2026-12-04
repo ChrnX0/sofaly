@@ -12,10 +12,16 @@ on:
   # Em todo PR e em todo push na main, sem filtro de caminho (01/12/2026): com a lista de arquivos, a quebra do #874
   # (Ilha em Rádio/Podcasts/Jogos) passou verde, porque a tela mudou num arquivo fora da lista. A refatoração G move
   # arquivos o tempo todo e nenhuma lista acompanha. A economia do rascunho continua no "if" do job.
+  # Exceção única (04/12/2026): paths-ignore só de server/**. O GitHub só pula quando TODOS os arquivos do PR casam com a
+  # lista; um PR que mexe em server/ e em qualquer arquivo do app roda as telas como sempre. A API (Worker em JS) não
+  # desenha tela, e o job "Servidor" (server.yml) já testa o server/. O #1304 (só server/api) estourou o teto de 28 min
+  # do passo duas vezes numa CI cheia, sem relação com o diff.
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths-ignore: ['server/**']
   push:
     branches: [main]
+    paths-ignore: ['server/**']
   workflow_dispatch:
     inputs:
       loja:
@@ -54,7 +60,7 @@ jobs:
       # crie um branch em cada commit entre a última verde e a vermelha e rode este workflow à mão nele (workflow_dispatch).
       queue: single
     runs-on: ubuntu-latest
-    timeout-minutes: 35   # 02/12/2026: + telas do celular
+    timeout-minutes: 35   # 04/12/2026: o celular e as telas com dados saíram para jobs próprios (o passo único passava de 28 min)
     steps:
       - uses: actions/checkout@v7
         with:
@@ -102,7 +108,7 @@ jobs:
           set +e
           # gradle-retry: só repete (com --refresh-dependencies) quando a falha é plugin/dependência não resolvida (02/12/2026,
           # Kotlin 2.4.21 "was not found" em ~8 s em parte das execuções); teste vermelho sai na hora, como antes.
-          scripts/gradle-retry.sh :app:testReleaseUnitTest :celular:testReleaseUnitTest -Ptelas -Pauditoria -PcomDados ${{ inputs.loja && '-PlojaPlay' || '' }} --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
+          scripts/gradle-retry.sh :app:testReleaseUnitTest -Ptelas -PtelasSem=TelasComDadosTest -Pauditoria -PcomDados ${{ inputs.loja && '-PlojaPlay' || '' }} --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
           rc=$?
           kill "$vigia" 2>/dev/null; pkill -P "$vigia" 2>/dev/null
           [ -s app/build/telas/pilha-travada.txt ] || rm -f app/build/telas/pilha-travada.txt
@@ -125,7 +131,174 @@ jobs:
         if: always()
         with:
           name: telas
-          path: |
-            app/build/telas/
-            celular/build/telas/
+          path: app/build/telas/
+          retention-days: 14
+
+  telas-dados:
+    # Repo PÚBLICO (Actions grátis): roda tudo, sem trava (Paulo, 25/11/2026). A trava do rascunho só liga sozinha
+    # quando o repo fica privado (Actions cobrado).
+    # Mesmo commit duas vezes = minutos jogados fora (02/12/2026, ~900 min em 2 dias só aqui): "ready_for_review" e
+    # "labeled" não trazem código novo. Público: o rascunho já rodou em cada push, então os dois são pulados. Privado:
+    # "ready_for_review" só roda se o rascunho NÃO tinha run-ci (senão já rodou); "labeled" só com run-ci. Execução
+    # pulada não gasta minuto e conta como verde no PR.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (!github.event.repository.private &&
+        github.event.action != 'ready_for_review' && github.event.action != 'labeled') ||
+      (github.event.repository.private &&
+        (github.event.action != 'labeled' || github.event.label.name == 'run-ci') &&
+        (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')) &&
+        (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci')))
+    # No job (não no workflow): execução pulada não entra no grupo, então não cancela uma de verdade.
+    concurrency:
+      group: telas-dados-${{ github.ref }}
+      # Push novo no mesmo PR: a execução antiga não vale mais. Na main a que está rodando termina (senão, com merges a
+      # cada poucos minutos, nenhuma chegaria ao fim).
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      # Só UMA pendente por grupo (queue: single, o padrão do GitHub): um merge novo na main substitui a que esperava.
+      # Antes era "max" (uma foto por merge) e a fila passou de 50 execuções, com o resultado da main chegando ~5 h
+      # depois do merge (02/12/2026, decisão do coordenador). Cada PR já roda as telas antes do merge; se a main falhar,
+      # crie um branch em cada commit entre a última verde e a vermelha e rode este workflow à mão nele (workflow_dispatch).
+      queue: single
+    runs-on: ubuntu-latest
+    timeout-minutes: 35   # 04/12/2026: só o TelasComDadosTest (fotos com dados falsos), à parte do resto das telas
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Componentes do Android SDK
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0"   # 37: app (hiddenapibypass 6.2)
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # O Android que o Robolectric desenha (android-all-instrumented) vem do Maven para ~/.m2: guardar evita baixar
+      # ~150 MB a cada execução.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('app/build.gradle.kts') }}
+          restore-keys: robolectric-
+
+      - name: Desenhar e conferir as telas com dados
+        # 02/12/2026: dois runs travaram calados até os 25 min do job e o log não dizia em qual teste. Este passo para aos
+        # 28 min (sobra tempo para os passos "always" abaixo; era 21, e as passadas de alemão e árabe da auditoria,
+        # 02/12/2026, levaram a rodada normal a ~20 min) e, aos 24 min, um vigia grava a pilha das threads dos
+        # executores de teste (jstack) em app/build/telas/pilha-travada.txt, que vai para o log e para o artefato.
+        timeout-minutes: 28
+        run: |
+          chmod +x gradlew scripts/gradle-retry.sh
+          mkdir -p app/build/telas
+          # 5 amostras a 4 s (caça 02/12/2026, #975): uma só caiu dentro do Robolectric e não mostrou qual código nosso gira.
+          ( sleep 1440
+            for vez in 1 2 3 4 5; do
+              for p in $(jps -l | awk '/GradleWorkerMain|worker.org.gradle.process/ {print $1}'); do
+                echo "=== jstack $p amostra $vez ($(date -u +%H:%M:%S))"; jstack "$p"
+              done
+              sleep 4
+            done ) > app/build/telas/pilha-travada.txt 2>&1 &
+          vigia=$!
+          set +e
+          # gradle-retry: só repete (com --refresh-dependencies) quando a falha é plugin/dependência não resolvida (02/12/2026,
+          # Kotlin 2.4.21 "was not found" em ~8 s em parte das execuções); teste vermelho sai na hora, como antes.
+          scripts/gradle-retry.sh :app:testReleaseUnitTest -Ptelas -PtelasSo=TelasComDadosTest -Pauditoria -PcomDados ${{ inputs.loja && '-PlojaPlay' || '' }} --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
+          rc=$?
+          kill "$vigia" 2>/dev/null; pkill -P "$vigia" 2>/dev/null
+          [ -s app/build/telas/pilha-travada.txt ] || rm -f app/build/telas/pilha-travada.txt
+          exit $rc
+
+      - name: Pilha dos testes (se travou)
+        if: always()
+        run: |
+          f=app/build/telas/pilha-travada.txt
+          if [ -s "$f" ]; then
+            # O teste que travou (o "Main Thread" do Robolectric que está RUNNABLE) e, de cada amostra, as linhas do nosso código.
+            grep -n -A60 'Main Thread.*runnable' "$f" | grep -E 'amostra|Main Thread|br\.paulo|android\.(os|view|widget)\.' | head -300
+          else echo "Sem pilha: o teste não passou de 17 min."; fi
+
+      - name: Resumo
+        if: always()
+        run: cat app/build/telas/relatorio-*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "Sem relatório (o teste não chegou a rodar)." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: telas-dados
+          path: app/build/telas/
+          retention-days: 14
+
+  telas-celular:
+    # Repo PÚBLICO (Actions grátis): roda tudo, sem trava (Paulo, 25/11/2026). A trava do rascunho só liga sozinha
+    # quando o repo fica privado (Actions cobrado).
+    # Mesmo commit duas vezes = minutos jogados fora (02/12/2026, ~900 min em 2 dias só aqui): "ready_for_review" e
+    # "labeled" não trazem código novo. Público: o rascunho já rodou em cada push, então os dois são pulados. Privado:
+    # "ready_for_review" só roda se o rascunho NÃO tinha run-ci (senão já rodou); "labeled" só com run-ci. Execução
+    # pulada não gasta minuto e conta como verde no PR.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (!github.event.repository.private &&
+        github.event.action != 'ready_for_review' && github.event.action != 'labeled') ||
+      (github.event.repository.private &&
+        (github.event.action != 'labeled' || github.event.label.name == 'run-ci') &&
+        (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')) &&
+        (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci')))
+    # No job (não no workflow): execução pulada não entra no grupo, então não cancela uma de verdade.
+    concurrency:
+      group: telas-celular-${{ github.ref }}
+      # Push novo no mesmo PR: a execução antiga não vale mais. Na main a que está rodando termina (senão, com merges a
+      # cada poucos minutos, nenhuma chegaria ao fim).
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      # Só UMA pendente por grupo (queue: single, o padrão do GitHub): um merge novo na main substitui a que esperava.
+      # Antes era "max" (uma foto por merge) e a fila passou de 50 execuções, com o resultado da main chegando ~5 h
+      # depois do merge (02/12/2026, decisão do coordenador). Cada PR já roda as telas antes do merge; se a main falhar,
+      # crie um branch em cada commit entre a última verde e a vermelha e rode este workflow à mão nele (workflow_dispatch).
+      queue: single
+    runs-on: ubuntu-latest
+    timeout-minutes: 20   # 04/12/2026: as telas do celular rodam à parte do app (antes o passo único estourava 28 min)
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Componentes do Android SDK
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0"   # 37: app (hiddenapibypass 6.2)
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # O Android que o Robolectric desenha (android-all-instrumented) vem do Maven para ~/.m2: guardar evita baixar
+      # ~150 MB a cada execução.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('app/build.gradle.kts') }}
+          restore-keys: robolectric-
+
+      - name: Desenhar e conferir as telas do celular
+        timeout-minutes: 14
+        run: |
+          chmod +x gradlew scripts/gradle-retry.sh
+          mkdir -p celular/build/telas
+          scripts/gradle-retry.sh :celular:testReleaseUnitTest -Ptelas -Pauditoria -PcomDados --no-daemon
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: telas-celular
+          path: celular/build/telas/
           retention-days: 14

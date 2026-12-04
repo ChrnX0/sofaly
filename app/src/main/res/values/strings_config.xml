@@ -120,7 +120,6 @@
     <string name="cl_protetor">Screensaver</string>
     <string name="cl_protetor_det">Idle time before the screensaver starts</string>
     <string name="cl_desligar">Turn off when idle</string>
-    <string name="cl_desligar_det">Sound playing in any app counts as use (up to 3 h without a key press); warns 60 s before</string>
     <string name="cl_visita_det">Hides the profile, calendar and the apps you choose</string>
     <string name="cl_apps_visita">Apps hidden in guest mode</string>
     <string name="cl_carregando_apps">Loading apps…</string>

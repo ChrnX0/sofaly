@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">Mostrar los resúmenes “Anteriormente”</string>
     <string name="idade_titulo">Edad máxima en modo infantil</string>
     <string name="idade_det">Las películas y series clasificadas hasta esta edad aparecen desde cualquier categoría (clasificación de TMDB). Las sin clasificación, solo en categorías infantiles.</string>
+    <string name="idade_det_trakt">Las películas y series clasificadas hasta esta edad aparecen desde cualquier categoría (clasificación estadounidense, de Trakt). Las sin clasificación, solo en categorías infantiles.</string>
+    <string name="idade_det_sem_fonte">Esta versión no puede comprobar la edad (sin servicio de clasificación): solo aparecen títulos de categorías infantiles.</string>
     <string name="idade_so_categorias">Solo categorías infantiles</string>
     <string name="idade_livre">Todo público</string>
     <string name="idade_anos">Hasta %1$d años</string>

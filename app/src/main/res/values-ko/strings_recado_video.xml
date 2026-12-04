@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">%1$s님이 보낸 동영상</string>
     <string name="vid_mural">동영상을 보냈어요</string>
-    <string name="vid_onde">보려면: 설정 › 가족 › 가족 동영상.</string>
+    <string name="vid_onde">보려면: %1$s.</string>
     <string name="vid_depois">나중에</string>
     <string name="vid_assistir">보기</string>
     <string name="vid_lista">가족 동영상</string>

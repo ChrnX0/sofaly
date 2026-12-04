@@ -70,8 +70,10 @@ enum class SystemLook(
         fun escolher(global: Int, doPerfil: Int): SystemLook = deNumero(if (doPerfil >= 0) doPerfil else global)
 
         /** Lê o tema do perfil ativo (PerfilDados.chaveAtiva) e guarda em [atual]. A troca de perfil chama isto de novo. */
-        fun ler(ctx: Context): SystemLook {
-            val perfil = PerfilDados.chaveAtiva(ctx)
+        fun ler(ctx: Context): SystemLook = ler(ctx, PerfilDados.chaveAtiva(ctx))
+
+        /** [ler] com o perfil já lido (o FocusStyle lê uma vez só para os dois). */
+        fun ler(ctx: Context, perfil: String): SystemLook {
             val doPerfil = if (perfil.isEmpty()) -1 else Extras.numero(ctx, chaveDoPerfil(perfil), -1)
             return escolher(Extras.numero(ctx, KEY, -1), doPerfil).also { atual = it }
         }

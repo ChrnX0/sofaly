@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Vârsta maximă în modul copii</string>
     <string name="idade_det">Filmele și serialele clasificate până la această vârstă apar din orice categorie (clasificare TMDB). Cele neclasificate doar în categoriile pentru copii.</string>
+    <string name="idade_det_trakt">Filmele și serialele clasificate până la această vârstă apar din orice categorie (clasificarea americană, de la Trakt). Cele neclasificate doar în categoriile pentru copii.</string>
+    <string name="idade_det_sem_fonte">Această versiune nu poate verifica vârsta (niciun serviciu de clasificare): apar doar titlurile din categoriile pentru copii.</string>
     <string name="idade_so_categorias">Doar categoriile pentru copii</string>
     <string name="idade_livre">Toate vârstele</string>
     <string name="idade_anos">Până la %1$d ani</string>

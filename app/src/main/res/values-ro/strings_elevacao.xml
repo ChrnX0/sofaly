@@ -37,7 +37,6 @@
     <string name="elv_lp_mais_rapido">%1$s se deschide cu %2$s mai repede</string>
     <string name="elv_lp_mais_lento">%1$s se deschide cu %2$s mai încet</string>
     <string name="elv_lp_igual">Nicio diferență suficient de mare pentru a fi măsurată</string>
-    <string name="elv_agora">chiar acum</string>
     <string name="elv_sem_quedas">Nicio blocare sau înghețare în %1$d zile</string>
     <string name="elv_reserva">%1$s a căzut. Se redă %2$s în loc.</string>
     <string name="elv_zap_solte">Eliberați pentru a viziona</string>

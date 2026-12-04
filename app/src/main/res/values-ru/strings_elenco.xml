@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">Показывать «Ранее в сериале»</string>
     <string name="idade_titulo">Максимальный возраст в детском режиме</string>
     <string name="idade_det">Фильмы и сериалы с рейтингом до этого возраста видны из любой категории (рейтинг TMDB). Без рейтинга — только в детских категориях.</string>
+    <string name="idade_det_trakt">Фильмы и сериалы с рейтингом до этого возраста видны из любой категории (американский рейтинг из Trakt). Без рейтинга — только в детских категориях.</string>
+    <string name="idade_det_sem_fonte">Эта версия не может проверить возраст (нет сервиса рейтингов): видны только названия из детских категорий.</string>
     <string name="idade_so_categorias">Только детские категории</string>
     <string name="idade_livre">Для всех возрастов</string>
     <string name="idade_anos">До %1$d лет</string>

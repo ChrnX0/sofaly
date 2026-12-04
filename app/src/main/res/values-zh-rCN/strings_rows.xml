@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">开机时打开 ✓（关闭）</string>
     <string name="rw_detalhes">详情</string>
     <string name="rw_min">%1$d 分钟</string>
-    <string name="rw_ocioso_min">多久后闲置</string>
-    <string name="rw_ocioso_opacidade">闲置时主屏幕的不透明度</string>
-    <string name="rw_ocioso_hora">闲置时显示大时钟</string>
     <string name="rw_tocar">播放</string>
     <string name="rw_pausar">暂停</string>
     <string name="rw_proxima">下一个</string>

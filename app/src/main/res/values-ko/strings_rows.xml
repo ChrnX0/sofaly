@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">켤 때 열기 ✓(끄기)</string>
     <string name="rw_detalhes">자세히</string>
     <string name="rw_min">%1$d분</string>
-    <string name="rw_ocioso_min">대기까지 시간</string>
-    <string name="rw_ocioso_opacidade">대기 중 홈 화면 불투명도</string>
-    <string name="rw_ocioso_hora">대기 중 큰 시계</string>
     <string name="rw_tocar">재생</string>
     <string name="rw_pausar">일시정지</string>
     <string name="rw_proxima">다음</string>

@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">Rückblicke „Was bisher geschah“ zeigen</string>
     <string name="idade_titulo">Höchstalter im Kindermodus</string>
     <string name="idade_det">Filme und Serien mit Freigabe bis zu diesem Alter erscheinen aus jeder Kategorie (TMDB-Freigabe). Titel ohne Freigabe nur in Kinderkategorien.</string>
+    <string name="idade_det_trakt">Filme und Serien mit Freigabe bis zu diesem Alter erscheinen aus jeder Kategorie (US-Freigabe von Trakt). Titel ohne Freigabe nur in Kinderkategorien.</string>
+    <string name="idade_det_sem_fonte">Diese Version kann das Alter nicht prüfen (kein Freigabedienst): Es erscheinen nur Titel aus Kinderkategorien.</string>
     <string name="idade_so_categorias">Nur Kinderkategorien</string>
     <string name="idade_livre">Alle Altersstufen</string>
     <string name="idade_anos">Bis %1$d Jahre</string>

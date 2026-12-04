@@ -8,9 +8,6 @@
     <string name="rw_ao_ligar_tirar">Buka saat menyala ✓ (hapus)</string>
     <string name="rw_detalhes">Detail</string>
     <string name="rw_min">%1$d mnt</string>
-    <string name="rw_ocioso_min">Diam setelah</string>
-    <string name="rw_ocioso_opacidade">Opasitas beranda saat diam</string>
-    <string name="rw_ocioso_hora">Jam besar saat diam</string>
     <string name="rw_tocar">Putar</string>
     <string name="rw_pausar">Jeda</string>
     <string name="rw_proxima">Berikutnya</string>

@@ -32,7 +32,6 @@
     <string name="cruz_tocando">Toistetaan: %1$s</string>
     <string name="cruz_precisa_internet">Vaatii internetin</string>
     <string name="cruz_ambiente">Tunnelmatila</string>
-    <string name="cruz_ambiente_det">2 min toimettomana, vain kuva ja iso kello jäävät</string>
     <string name="cruz_paralaxe">Liikkuva kuva</string>
     <string name="cruz_paralaxe_det">Kuva liukuu hieman liikkuessasi</string>
     <string name="cruz_quem">Kuka katsoo?</string>
