@@ -239,6 +239,25 @@ class IdeiasDozeTest {
         assertEquals(d.timeInMillis + 7 * 24 * h, Retrospectiva.proximoDomingo(d.timeInMillis, Calendar.getInstance(TimeZone.getTimeZone("America/Sao_Paulo"))))
     }
 
+    @Test fun cartaoDaSemanaSoDeDomingoASegunda() {
+        val tz = TimeZone.getTimeZone("America/Sao_Paulo")
+        fun em(dia: Int, hora: Int) = Calendar.getInstance(tz).apply { clear(); set(2026, Calendar.DECEMBER, dia, hora, 0, 0) }.timeInMillis
+        val domingo = em(6, 20)   // domingo 6/12/2026, 20h: o alarme monta a semana
+        assertEquals(domingo, Retrospectiva.ultimoDomingo(em(7, 9), Calendar.getInstance(tz)))
+        assertEquals(domingo, Retrospectiva.ultimoDomingo(domingo, Calendar.getInstance(tz)))
+        assertEquals(domingo - 7 * 24 * h, Retrospectiva.ultimoDomingo(domingo - 1, Calendar.getInstance(tz)))
+        // Montada no domingo: vale as 40 h de sempre (até terça ao meio-dia).
+        assertTrue(Retrospectiva.cartaoVale(em(6, 21), domingo, Calendar.getInstance(tz)))
+        assertTrue(Retrospectiva.cartaoVale(em(8, 11), domingo, Calendar.getInstance(tz)))
+        assertFalse(Retrospectiva.cartaoVale(em(8, 13), domingo, Calendar.getInstance(tz)))
+        // Refeita pelo painel/MCP na quinta (Sala, 03/12/2026): não aparece na quinta nem na sexta.
+        val quinta = em(3, 23)
+        assertFalse(Retrospectiva.cartaoVale(quinta + h, quinta, Calendar.getInstance(tz)))
+        assertFalse(Retrospectiva.cartaoVale(em(4, 10), quinta, Calendar.getInstance(tz)))
+        // Uma semana velha (de antes deste domingo) também não.
+        assertFalse(Retrospectiva.cartaoVale(em(7, 9), domingo - 7 * 24 * h, Calendar.getInstance(tz)))
+    }
+
     @Test fun resumoDaSemanaSemOLauncher() {
         val r = Retrospectiva.resumir(0, 1, mapOf("eu" to 50 * h, "yt" to 5 * h, "nf" to 3 * h, "x" to 30_000L, "g" to 60 * 60_000L),
             { it.uppercase() }, "eu", null, 1, 3)

@@ -31,7 +31,7 @@ object Retrospectiva {
     private const val TAG = "TvLauncher.Retro"
     private const val PREFS = "retrospectiva"
     const val HORA = 20
-    /** Até quando o cartão fica no protetor depois de pronto: segunda ao meio-dia (~40 h depois de domingo 20h). */
+    /** Quanto o cartão fica no protetor depois do domingo 20h: 40 h (até terça ao meio-dia). */
     const val VALIDADE_CARTAO_MS = 40 * 3_600_000L
 
     data class App(val nome: String, val minutos: Long)
@@ -43,6 +43,25 @@ object Retrospectiva {
         cal.set(Calendar.HOUR_OF_DAY, HORA); cal.set(Calendar.MINUTE, 0); cal.set(Calendar.SECOND, 0); cal.set(Calendar.MILLISECOND, 0)
         while (cal.get(Calendar.DAY_OF_WEEK) != Calendar.SUNDAY || cal.timeInMillis <= agora) cal.add(Calendar.DAY_OF_MONTH, 1)
         return cal.timeInMillis
+    }
+
+    /** Regra pura: o último domingo às [HORA]h até [agora], inclusive (no fuso do [cal]). */
+    fun ultimoDomingo(agora: Long, cal: Calendar = Calendar.getInstance()): Long {
+        cal.timeInMillis = agora
+        cal.set(Calendar.HOUR_OF_DAY, HORA); cal.set(Calendar.MINUTE, 0); cal.set(Calendar.SECOND, 0); cal.set(Calendar.MILLISECOND, 0)
+        while (cal.get(Calendar.DAY_OF_WEEK) != Calendar.SUNDAY || cal.timeInMillis > agora) cal.add(Calendar.DAY_OF_MONTH, -1)
+        return cal.timeInMillis
+    }
+
+    /**
+     * Regra pura: o cartão da semana vale [VALIDADE_CARTAO_MS] a partir do domingo às [HORA]h, e só com o resumo montado nesse
+     * domingo ([ate] a partir dele; 1 h de folga para o alarme). Antes valia 40 h depois de QUALQUER [montar]: o painel
+     * ("montar agora") ou o MCP refaziam a semana numa quinta e o descanso mostrava "Sua semana na TV" até sábado, tapando
+     * "Sua TV no ano" (Design 2, 04/12/2026: a Sala mostrava a semana na quinta à noite).
+     */
+    fun cartaoVale(agora: Long, ate: Long, cal: Calendar = Calendar.getInstance()): Boolean {
+        val domingo = ultimoDomingo(agora, cal)
+        return agora - domingo in 0..VALIDADE_CARTAO_MS && ate >= domingo - 3_600_000L
     }
 
     /** Chave do tempo do próprio player no mapa de uso (não é pacote; [montar] dá o nome). */
@@ -164,7 +183,7 @@ object Retrospectiva {
     fun cartao(ctx: Context, agora: Long = System.currentTimeMillis()): Triple<String, String, String>? {
         if (!Extras.ligado(ctx, Extras.Chave.RETROSPECTIVA)) return null
         val r = ultima(ctx) ?: return null
-        if (agora - r.ate !in 0..VALIDADE_CARTAO_MS) return null
+        if (!cartaoVale(agora, r.ate)) return null
         if (r.minutosTv < 1) return null   // sem uso medido (ou sem permissão): "0 min de TV" só confunde
         val (a, b) = linhas(r, Frases(deTv = { ctx.getString(R.string.rt_de_tv, it) }, internet = { ctx.getString(R.string.rt_internet, it) },
             semQueda = ctx.getString(R.string.rt_sem_queda), quedas = { ctx.resources.getQuantityString(R.plurals.rt_quedas, it, it) }))
