@@ -102,3 +102,34 @@ test('o contador da rede tem nome com hash, nunca o IP', async () => {
   assert.ok(n.startsWith('net:') && !n.includes('192'));
   assert.equal(await keyName('id:abc'), 'id:abc');
 });
+
+// Anti-repetição de pedido assinado (03/12/2026): o mesmo pedido gravado e repetido é recusado; o formato assinado não mudou.
+function envSigs() {
+  const vistas = new Map();
+  return {
+    vistas,
+    QUOTA: {
+      idFromName: (k) => k,
+      get: (k) => ({ once: async (h, ate, agora) => { const c = `${k}|${h}`; if ((vistas.get(c) ?? -1) >= agora) return false; vistas.set(c, ate); return true; } }),
+    },
+  };
+}
+
+test('firstUse: a mesma assinatura só vale uma vez', async () => {
+  const { firstUse } = await import('../src/quota.js');
+  const env = envSigs(); const agora = 1_000;
+  assert.equal(await firstUse(env, 'tv1', 'sigA', 'POST', agora), true);
+  assert.equal(await firstUse(env, 'tv1', 'sigA', 'POST', agora + 5), false);   // repetido
+  assert.equal(await firstUse(env, 'tv1', 'sigB', 'POST', agora + 5), true);    // outro pedido
+  assert.equal(await firstUse(env, 'tv2', 'sigA', 'POST', agora + 5), true);    // outro aparelho
+});
+
+test('firstUse: leitura (GET) e ambiente sem Durable Object deixam passar; Durable Object fora do ar não derruba', async () => {
+  const { firstUse } = await import('../src/quota.js');
+  const env = envSigs();
+  assert.equal(await firstUse(env, 'tv1', 'sigA', 'GET', 1), true);
+  assert.equal(await firstUse(env, 'tv1', 'sigA', 'GET', 2), true);
+  assert.equal(await firstUse({}, 'tv1', 'sigA', 'POST', 1), true);
+  const quebrado = { QUOTA: { idFromName: (k) => k, get: () => ({ once: async () => { throw new Error('fora'); } }) } };
+  assert.equal(await firstUse(quebrado, 'tv1', 'sigA', 'POST', 1), true);
+});
