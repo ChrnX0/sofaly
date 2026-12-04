@@ -1,8 +1,14 @@
 # Cabeçalhos do sofaly.tv (Workers Static Assets lê este arquivo; ele mesmo não é servido).
 # Sem includeSubDomains no HSTS de propósito: os nomes <id>.lan.sofaly.tv das TVs não podem ficar presos a regras do site.
+# CSP (04/12/2026): o site tem scripts e estilos inline (145 blocos), então 'unsafe-inline' fica em script e style; o resto é
+# fechado ao próprio site, às fontes do Google e ao api.github.com (versão na página de compatibilidade). Mudou de onde a
+# página carrega algo? Rode `node --test server/api/test/siteHeaders.test.js`: confere que os cabeçalhos estão aqui e que todo endereço de fora usado no site está liberado.
 # SAMEORIGIN e não DENY: as telas de exemplo da página inicial são iframes do próprio site.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
