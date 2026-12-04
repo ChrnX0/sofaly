@@ -38,7 +38,7 @@ class CalibracaoActivity : Activity() {
     private val vigia = object : Runnable {
         override fun run() {
             val p = CompanionTv.phonePattern
-            if (p == null || System.currentTimeMillis() - CompanionTv.phoneAt > CompanionTv.PHONE_IDLE_MS) {
+            if (p == null || ClockAge.of(CompanionTv.phoneAt) > CompanionTv.PHONE_IDLE_MS) {
                 if (ouvinte != null) { soltarOuvinte(); CompanionTv.stopPattern(); finish() }
                 return
             }

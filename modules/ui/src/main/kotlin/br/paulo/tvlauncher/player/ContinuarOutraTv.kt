@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
@@ -109,7 +110,7 @@ object ContinuarOutraTv {
     }
 
     /** O pedido vale 30 min (depois disso o cartão não abre mais). */
-    fun pendente(): JuntoRegras.Continuar? = pendente?.takeIf { System.currentTimeMillis() - it.second < 30 * 60_000L }?.first
+    fun pendente(): JuntoRegras.Continuar? = pendente?.takeIf { ClockAge.of(it.second) < 30 * 60_000L }?.first
     fun esquecer() { pendente = null }
     @androidx.annotation.VisibleForTesting
     fun paraTeste(c: JuntoRegras.Continuar?) { pendente = c?.let { it to System.currentTimeMillis() } }

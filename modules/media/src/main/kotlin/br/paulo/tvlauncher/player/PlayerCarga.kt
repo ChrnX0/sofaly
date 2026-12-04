@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -95,7 +96,7 @@ object PlayerCarga {
 
     fun canaisDaFonte(ctx: Context, fonte: FonteTv, forcar: Boolean = false): List<Canal> {
         val cache = arquivoCanais(ctx, fonte)
-        val fresco = cache.exists() && System.currentTimeMillis() - cache.lastModified() < VALIDADE_LISTA
+        val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
         if (fresco && !forcar) PlayerDados.canaisDeJson(cache.readText(), fonte).takeIf { it.isNotEmpty() }?.let { return it }
         val baixados = runCatching { baixarCanais(ctx, fonte) }
             // Só o tipo: a mensagem do okhttp ("Invalid URL: ... for <url>") traz o endereço com usuário e senha.
@@ -118,7 +119,7 @@ object PlayerCarga {
     private fun baixarCanais(ctx: Context, fonte: FonteTv): List<Canal> {
         // Lista M3U lida linha a linha direto da rede: o texto inteiro (até 30 MB, o dobro na memória) nunca é montado.
         val principal: Xtream.Conta = fonte.xtream
-            ?: return abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { M3u.ler(it.lineSequence()) }
+            ?: return abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { M3u.ler(M3u.linhas(it)) }
         // Servidor reserva (11/11/2026): o principal primeiro; se ele não responder como Xtream, os reservas, em ordem.
         // O 1º que responde vira o principal (PlayerArmazem.promoverServidor). Conta recusada NÃO troca de servidor:
         // é a mesma conta em todos, e a recusa é dela.
@@ -255,7 +256,7 @@ object PlayerCarga {
         val cache = arquivoFilmes(ctx, fonte.id)
         // soCache: quem chama não pode baixar (ex.: a HOME montando a lista de categorias infantis)
         if (soCache) return@flatMap lerGuardado(cache) { Vod.filmesDeJson(it, fonte.id) }
-        val fresco = cache.exists() && System.currentTimeMillis() - cache.lastModified() < VALIDADE_LISTA
+        val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
         if (fresco && !forcar) lerGuardado(cache) { Vod.filmesDeJson(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
         val baixados = runCatching {
             val cats = categoriasOuFalha(Vod.urlCategoriasFilmes(conta))   // falhou: fica a guardada
@@ -321,7 +322,7 @@ object PlayerCarga {
         val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).series
         val cache = arquivoSeries(ctx, fonte.id)
         if (soCache) return@flatMap lerGuardado(cache) { Series.seriesDeJson(it, fonte.id) }
-        val fresco = cache.exists() && System.currentTimeMillis() - cache.lastModified() < VALIDADE_LISTA
+        val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
         if (fresco && !forcar) lerGuardado(cache) { Series.seriesDeJson(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
         val baixadas = runCatching {
             val cats = categoriasOuFalha(Series.urlCategorias(conta))   // falhou: fica a guardada
@@ -353,7 +354,7 @@ object PlayerCarga {
         fonte.xtream?.let { return Xtream.urlGuiaXmltv(it) }
         // O link do guia está só na 1ª linha da lista: lê essa linha e fecha (antes baixava a lista inteira para isso).
         return runCatching {
-            abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { it.readLine() }?.let { M3u.guiaDaLista(it) }
+            abrir(fonte.endereco, MAX_LISTA).bufferedReader(Charsets.UTF_8).use { M3u.linhas(it).firstOrNull() }?.let { M3u.guiaDaLista(it) }
         }.getOrNull()
     }
 

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
@@ -278,7 +279,7 @@ object CuidarDeLongeTv {
     fun fotoAjuda(ctx: Context): File? {
         val f = arquivoFoto(ctx)
         val em = prefs(ctx).getLong("ajuda_em", 0L)
-        if (System.currentTimeMillis() - em > FOTO_VALE_MS) { f.delete(); return null }
+        if (ClockAge.of(em) > FOTO_VALE_MS) { f.delete(); return null }
         return f.takeIf { it.isFile }
     }
 

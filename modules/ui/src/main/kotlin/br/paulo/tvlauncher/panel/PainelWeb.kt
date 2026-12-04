@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.Fundo
@@ -425,7 +426,7 @@ object PainelWeb {
             while (!fim) {
                 try { Thread.sleep(2_000) } catch (e: InterruptedException) { break }
                 val desde = escrevendoDesde
-                if (desde != 0L && System.currentTimeMillis() - desde > PRAZO_MS) { fechar(c); break }
+                if (desde != 0L && ClockAge.of(desde) > PRAZO_MS) { fechar(c); break }
             }
         }, "painel-vigia-escrita").apply { isDaemon = true; start() }
 

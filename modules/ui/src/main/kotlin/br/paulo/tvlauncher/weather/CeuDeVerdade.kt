@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -144,7 +145,7 @@ object NuvensSatelite {
         val arq = File(ctx.cacheDir, "ceu-nuvens.png")
         val chave = File(ctx.cacheDir, "ceu-nuvens.txt")
         val pedido = camada + "|" + caixa.joinToString(",") { String.format(Locale.US, "%.2f", it) }
-        if (arq.exists() && System.currentTimeMillis() - arq.lastModified() < VALIDADE_MS &&
+        if (arq.exists() && ClockAge.of(arq.lastModified()) < VALIDADE_MS &&
             runCatching { chave.readText() }.getOrNull() == pedido) {
             Images.decodeFile("weather/CeuDeVerdade", arq.path)?.let { return it }
         }
@@ -159,7 +160,7 @@ object NuvensSatelite {
         } catch (e: Exception) { Log.w(TAG, "GIBS: ${e.javaClass.simpleName}"); null }
             // Sem rede: a última que tinha, se for DESTA caixa e de até 6 h (antes: nuvens de outro lugar ou de dias atrás
             // apareciam como "agora").
-            ?: return if (arq.exists() && System.currentTimeMillis() - arq.lastModified() < 6 * 3_600_000L &&
+            ?: return if (arq.exists() && ClockAge.of(arq.lastModified()) < 6 * 3_600_000L &&
                 runCatching { chave.readText() }.getOrNull() == pedido) Images.decodeFile("weather/CeuDeVerdade", arq.path) else null
         val bw = bruta.width; val bh = bruta.height
         val px = IntArray(bw * bh)
@@ -279,7 +280,7 @@ class FundoCeu(ctx: Context, private val emSegundoPlano: (() -> Unit) -> Unit) :
 
     override fun atualizar(e: EstadoCeu) {
         val chave = "${e.lat},${e.lon},${e.codigo},${e.chovendo}"
-        if (trabalhando || (chave == feitaPara && System.currentTimeMillis() - feitaEm < 15 * 60_000L && imagem != null)) return
+        if (trabalhando || (chave == feitaPara && ClockAge.of(feitaEm) < 15 * 60_000L && imagem != null)) return
         trabalhando = true
         emSegundoPlano {
             val nova = try { DesenhoCeu.imagem(context, 960, 540, e) } catch (ex: Throwable) { Log.w("TvLauncher.Ceu", "desenho: $ex"); null }

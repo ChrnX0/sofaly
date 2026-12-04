@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Http
@@ -131,7 +132,7 @@ object AddonsTv {
     /** Pergunta ao servidor no máximo 1 vez por dia (fora da thread da tela). Falhou: fica a lista que já havia. */
     fun atualizarSugeridos(ctx: Context) {
         val p = prefs(ctx)
-        if (System.currentTimeMillis() - p.getLong(REC_QUANDO, 0) < RecommendedAddons.REFRESH_MS) return
+        if (ClockAge.of(p.getLong(REC_QUANDO, 0)) < RecommendedAddons.REFRESH_MS) return
         p.edit().putLong(REC_QUANDO, System.currentTimeMillis()).apply()
         val texto = baixar(RecommendedAddons.URL) ?: return
         if (RecommendedAddons.parse(texto) != null) p.edit().putString(REC_JSON, texto).apply()

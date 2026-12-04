@@ -136,7 +136,7 @@ object Atualizador {
         VigiaAtualizacao.avisarSePendente(app)
         // Build da Play: quem atualiza é a própria loja (a política proíbe app que se atualiza por fora). Ver AtualizacaoPlay.kt.
         if (BuildConfig.PLAY || !Config.ATUALIZACAO_AUTOMATICA || android.os.Build.VERSION.SDK_INT < 28) return
-        if (System.currentTimeMillis() - prefs(app).getLong(ULTIMA, 0) < INTERVALO_MS) return
+        if (ClockAge.of(prefs(app).getLong(ULTIMA, 0)) < INTERVALO_MS) return
         if (telaAcesa(app)) return   // espera a tela apagar: instalar reinicia o launcher
         // Uma noite só (Sofy, ideia 2): na janela de manutenção + backup, a atualização espera (reiniciaria o launcher no meio).
         val agoraCal = java.util.Calendar.getInstance()
