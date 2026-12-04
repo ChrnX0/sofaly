@@ -10,7 +10,7 @@
 //   PUT    /v1/dns/txt             (TV) {"value": "..."} desafio DNS-01 do certificado dela
 //   DELETE /v1/dns/txt             (TV) apaga os desafios
 //   GET    /v1/dns/txt/<id>        pública: as máquinas de DNS leem o desafio daqui
-//   GET    /v1/health              pública; ?deep=1 diz qual serviço está sem chave/binding (src/health.js)
+//   GET    /v1/health              pública; ?deep=1 diz qual serviço está sem chave/binding, só com Bearer HEALTH_TOKEN ou pedido assinado (src/health.js)
 //   GET    /v1/addons/recommended  pública: lista curada de add-ons (src/addons.js)
 //   GET    /v1/plugins/recommended pública: vitrine de plugins (src/plugins.js)
 //   GET    /v1/addons/public-domain/...  pública: nosso add-on de filmes de domínio público (src/publicdomain.js)
@@ -42,7 +42,7 @@ import { handleCommunity } from './community.js';
 import { handleFleetPost, handleFleetSummary } from './fleet.js';
 import { handleRecipes, nightly } from './recipes.js';
 import { handleHold } from './updates.js';
-import { healthBody } from './health.js';
+import { healthBody, deepAllowed } from './health.js';
 import { identify, quotaFor, firstUse } from './quota.js';
 import { handleReportPost, handleReportList } from './reports.js';
 import { handleWebhook, handleAnnounce, weeklyPolls, WEEKLY_CRON } from './telegram.js';
@@ -74,7 +74,11 @@ export default {
     const path = url.pathname;
     // Chave de desligar tudo (variável DISABLED=1 no painel da Cloudflare): o app segue funcionando em casa.
     if (env.DISABLED === '1') return json({ error: 'api disabled' }, 503);
-    if (path === '/v1/health') return json(healthBody(env, url.searchParams.get('deep') === '1'));
+    if (path === '/v1/health') {
+      const deep = url.searchParams.get('deep') === '1'
+        && await deepAllowed(req, env, Math.floor(Date.now() / 1000), verifySignature);
+      return json(healthBody(env, deep));
+    }
     if (path === '/v1/updates/hold' && req.method === 'GET') return handleHold(env);
     if (path === '/v1/addons/recommended' && req.method === 'GET') {
       // Igual para todos e muda raramente: a borda da Cloudflare pode guardar 1 h.
@@ -149,7 +153,7 @@ export default {
     if (who.error) return json({ error: who.error }, 401);
     // Mesmo pedido assinado repetido (alguém que gravou o tráfego): recusa. A janela de 5 min do relógio continua a mesma
     // (TV com relógio torto segue funcionando) e o formato assinado não mudou, então as TVs já instaladas não precisam de nada.
-    if (!(await firstUse(env, who.id, req.headers.get('x-sofaly-signature'), req.method, Math.floor(Date.now() / 1000)))) {
+    if (!(await firstUse(env, who.id, req.headers.get('x-sofaly-signature'), req.method, Math.floor(Date.now() / 1000), path))) {
       return json({ error: 'replayed request' }, 409);
     }
 
