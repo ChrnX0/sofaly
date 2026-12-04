@@ -13,7 +13,7 @@ import android.widget.TextView
  *
  * Este comando faz o mesmo na HOME:
  * - desligar: `EXTRAS --es o home_pecas --es desligar sombra,recorte` (a HOME se refaz já sem as peças);
- * - reduzir: `EXTRAS --es o home_pecas --es reduzir fundo_opaco` liga uma redução candidata, que deixa a HOME com a mesma
+ * - reduzir: `EXTRAS --es o home_pecas --es reduzir sombra_foco` liga uma redução candidata, que deixa a HOME com a mesma
  *   cara (ou quase) e custa menos se a peça pesar. A que baixar o tempo do quadro na Sala vira o padrão;
  * - voltar tudo: o mesmo comando com as duas listas vazias.
  * Fica só na memória do processo principal (a HOME roda nele): um REINICIAR também volta tudo.
@@ -33,14 +33,12 @@ object HomeDrawDebug {
 
     /**
      * As reduções candidatas (03/12/2026), achadas lendo o código da HOME:
-     * - fundo_opaco: a imagem pronta do fundo marcada como opaca (ela já é: começa com a cor da noite cheia), para a placa
-     *   de vídeo não misturar a tela cheia com o que está atrás. Mesma cara;
      * - sombra_texto_leve: a sombra dos textos sobre a foto com desfoque de 3 dp em vez de 10 (nome do mundo e descrição);
      * - recorte_banner: o recorte dos cantos só nos cards com banner à mostra (sem banner, a placa redonda já desenha os
      *   cantos e nada passa da borda). Mesma cara;
      * - sombra_foco: sombra (elevation) só no card em foco e no anel, não nos outros cards de 4 dp.
      */
-    val REDUCOES = listOf("fundo_opaco", "sombra_texto_leve", "recorte_banner", "sombra_foco")
+    val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco")   // fundo_opaco virou padrão (04/12/2026)
 
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
@@ -70,7 +68,7 @@ object HomeDrawDebug {
     /**
      * Aplica nas views da HOME. É chamado antes de cada quadro enquanto houver algo ligado, porque os cards são refeitos e
      * o foco troca a sombra deles depois. Só mexe no que está diferente (mexer de novo pediria outro quadro, sem fim). Com
-     * as listas vazias não percorre nada. O fundo_opaco não passa aqui: vale na hora de assar a imagem do fundo.
+     * as listas vazias não percorre nada.
      */
     fun aplicar(raiz: View) {
         val p = desligadas; val r = reducoes

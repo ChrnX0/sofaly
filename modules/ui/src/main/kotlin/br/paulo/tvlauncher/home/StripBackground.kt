@@ -371,9 +371,9 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
         val cc = Canvas(b)
         cc.scale(pw / width.toFloat(), ph / height.toFloat())
         desenharDireto(cc)
-        // Redução candidata (EXTRAS home_pecas --es reduzir fundo_opaco): o desenho começa com a cor da noite cheia, então a
-        // imagem é opaca; marcada assim, a placa de vídeo pode copiar sem misturar com o que está atrás.
-        if ("fundo_opaco" in HomeDrawDebug.reducoes) b.setHasAlpha(false)
+        // O desenho começa com a cor da noite cheia, então a imagem é opaca; marcada assim, a placa de vídeo copia a tela
+        // cheia sem misturar com o que está atrás (04/12/2026, mesma cara: PhotoBackgroundBakedTest.fundoOpacoMesmaCara).
+        b.setHasAlpha(false)
         pronta = b; prontaDe = img
         return b
     }
