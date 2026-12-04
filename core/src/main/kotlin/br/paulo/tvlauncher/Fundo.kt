@@ -47,6 +47,16 @@ object Fundo {
         Unit
     }
 
+    /**
+     * Fila serial (caça 03/12/2026, disco fora da thread principal): as tarefas de uma mesma fila rodam uma de cada vez,
+     * na ordem em que entraram, fora da thread de quem chama. Para escrita que não pode ser ultrapassada pela seguinte
+     * (estado que se grava a cada mudança, linha de log): um `rodar` solto poderia gravar o velho por cima do novo.
+     */
+    class Fila(private val nome: String) {
+        private val serial = Dispatchers.IO.limitedParallelism(1, nome)
+        fun rodar(tarefa: () -> Unit): Job = escopo.launch(serial + CoroutineName(nome)) { protegido(nome, tarefa) }
+    }
+
     private fun protegido(nome: String, tarefa: () -> Unit) {
         val t = Thread.currentThread()
         val antes = t.name

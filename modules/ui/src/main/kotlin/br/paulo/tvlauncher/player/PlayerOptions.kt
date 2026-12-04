@@ -146,7 +146,12 @@ internal fun PlayerActivity.gravar(c: Canal, programa: String, fim: Long) {
     GravacaoDestino.perguntar(this) { onde ->
         if (onde == null) {
             // Diz o motivo de verdade: pendrive em NTFS ou cheio, em vez de só "sem lugar" (15/11/2026)
-            mostrarAvisoBreve(GravacaoDestino.problemaPendrive(this) ?: getString(R.string.grv_sem_destino), 10_000)
+            // O porquê lê os volumes montados: no fundo, o aviso volta na tela (caça 03/12/2026).
+            val app = applicationContext
+            br.paulo.tvlauncher.Fundo.rodar("gravar-porque") {
+                val porque = runCatching { GravacaoDestino.problemaPendrive(app) }.getOrNull()
+                runOnUiThread { if (!isDestroyed) mostrarAvisoBreve(porque ?: getString(R.string.grv_sem_destino), 10_000) }
+            }
         } else if (!isDestroyed) gravarEm(c, programa, fim, onde.id)
     }
 }

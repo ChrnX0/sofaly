@@ -78,7 +78,7 @@ object CuidarDeLongeTv {
         val novo = f(antes)
         // Os lembretes moram à parte, nas prefs "extras" (vão no backup); a configuração (com o consentimento) não vai.
         gravarLembretes(ctx, novo.lembretes)
-        prefs(ctx).edit().putString("config", CuidarDeLonge.paraJson(novo.copy(lembretes = emptyList())).toString()).commit()
+        prefs(ctx).edit().putString("config", CuidarDeLonge.paraJson(novo.copy(lembretes = emptyList())).toString()).apply()
         ajudaLigada = Planos.permite(ctx, Planos.Recurso.CUIDAR_DE_LONGE) && CuidarDeLonge.ativo(novo, CuidarDeLonge.Aviso.AJUDA)
         teclaAjuda = novo.tecla.codigo
         agendar(ctx)
@@ -112,8 +112,13 @@ object CuidarDeLongeTv {
         return novo
     }
 
+    /*
+     * apply(), não commit() (caça 03/12/2026): estas gravações vêm dos cliques do Cuidar de longe e do Aceito/Feito da TV,
+     * na thread da tela. O apply() muda a memória na hora (as leituras logo depois já veem) e grava no disco em segundo
+     * plano, e o Android termina a gravação antes de a tela parar.
+     */
     private fun gravarLembretes(ctx: Context, lista: List<CuidarDeLonge.Lembrete>) =
-        Extras.prefs(ctx).edit().putString(CHAVE_LEMBRETES, CuidarDeLonge.lembretesParaJson(lista).toString()).commit()
+        Extras.prefs(ctx).edit().putString(CHAVE_LEMBRETES, CuidarDeLonge.lembretesParaJson(lista).toString()).apply()
 
     /**
      * Junta as listas antigas na única e as esvazia. Roda toda vez que se lê (barato: duas leituras de prefs) porque um
@@ -131,8 +136,8 @@ object CuidarDeLongeTv {
         val atual = CuidarDeLonge.lembretesDeJson(runCatching { JSONArray(Extras.texto(ctx, CHAVE_LEMBRETES, "[]")) }.getOrNull())
         val novos = CuidarDeLonge.lembretesDeJson(doCuidar) + HomeCards.lembretesDeJson(casaTexto).map { CuidarDeLonge.daCasa(it) }
         gravarLembretes(ctx, CuidarDeLonge.juntar(atual, novos))
-        if (temCasa) Extras.prefs(ctx).edit().putString(HomeCardsTv.CHAVE_LEMBRETES, "[]").commit()
-        if (temCuidar) prefs(ctx).edit().putString("config", JSONObject(cfgTexto!!).put("lembretes", JSONArray()).toString()).commit()
+        if (temCasa) Extras.prefs(ctx).edit().putString(HomeCardsTv.CHAVE_LEMBRETES, "[]").apply()
+        if (temCuidar) prefs(ctx).edit().putString("config", JSONObject(cfgTexto!!).put("lembretes", JSONArray()).toString()).apply()
         Log.i(TAG, "lembretes: listas antigas juntadas na única (${novos.size})")
     }
 
@@ -147,7 +152,7 @@ object CuidarDeLongeTv {
 
     private fun mudarEstado(ctx: Context, f: (CuidarDeLonge.Estado) -> CuidarDeLonge.Estado): CuidarDeLonge.Estado {
         val novo = CuidarDeLonge.podar(f(estado(ctx)), System.currentTimeMillis(), fuso)
-        prefs(ctx).edit().putString("estado", CuidarDeLonge.estadoParaJson(novo).toString()).commit()
+        prefs(ctx).edit().putString("estado", CuidarDeLonge.estadoParaJson(novo).toString()).apply()
         return novo
     }
 

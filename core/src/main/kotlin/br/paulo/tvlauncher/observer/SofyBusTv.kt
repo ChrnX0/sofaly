@@ -10,7 +10,8 @@ import java.io.RandomAccessFile
 /**
  * A parte do Android do barramento ([SofyBus]). Um arquivo de texto em filesDir, com trava de arquivo: o player roda
  * em outro processo (":player") e o tratador de quedas escreve com o processo morrendo, então nada de memória
- * compartilhada nem de thread nova. [emit] custa uma escrita de uma linha (bem menos de 1 ms) e nunca lança erro.
+ * compartilhada. [emit] custa uma escrita de uma linha (bem menos de 1 ms; na thread da tela, vai para uma fila) e nunca
+ * lança erro.
  *
  * Fica fora do backup (é a história DESTA TV, como o registro "observer"): o que a Sofy aprende com os eventos vai
  * para "sofy_learning", que viaja.
@@ -37,7 +38,18 @@ object SofyBusTv {
      */
     private val processLock = Any()
 
-    fun emit(ctx: Context, source: SofyBus.Source, kind: String, ok: Boolean = true, detail: String = "", minGapMs: Long = 0L) {
+    /** Linhas que a thread da tela pediu e ainda não foram para o arquivo (a [fila] grava; quem lê grava antes). */
+    private val pendentes = java.util.concurrent.ConcurrentLinkedQueue<String>()
+    private val fila = br.paulo.tvlauncher.Fundo.Fila("sofy-bus")
+
+    /**
+     * [agora] = grava nesta thread mesmo sendo a da tela: o tratador de quedas (o processo morre logo em seguida e a fila
+     * não chegaria a rodar). Fora isso, pedido na thread da tela vai para a [fila] (caça 03/12/2026: a trava entre
+     * processos e a reescrita do arquivo seguravam a tela do alarme, do navegador e da atualização); de outra thread grava
+     * já, como sempre. A ordem fica: as linhas da tela esperam em [pendentes] e toda escrita esvazia a fila antes.
+     */
+    fun emit(ctx: Context, source: SofyBus.Source, kind: String, ok: Boolean = true, detail: String = "", minGapMs: Long = 0L,
+             agora: Boolean = false) {
         try {
             val now = System.currentTimeMillis()
             if (minGapMs > 0) synchronized(lastByKey) {
@@ -46,25 +58,40 @@ object SofyBusTv {
                 if (antes != null && now - antes in 0 until minGapMs) return
                 lastByKey[k] = now
             }
-            val linha = SofyBus.line(SofyBus.Event(now, source, kind, ok, detail)) + "\n"
-            synchronized(processLock) { RandomAccessFile(file(ctx), "rw").use { raf ->
-                raf.channel.lock().use {
-                    if (raf.length() > TRIM_AT_BYTES) {
-                        raf.seek(0)
-                        val todas = ByteArray(raf.length().toInt()).also { raf.readFully(it) }.toString(Charsets.UTF_8).lines()
-                        val fica = SofyBus.trim(todas.filter { it.isNotBlank() }, now).joinToString("\n", postfix = "\n")
-                        raf.setLength(0)
-                        raf.write(fica.toByteArray(Charsets.UTF_8))
-                    }
-                    raf.seek(raf.length())
-                    raf.write(linha.toByteArray(Charsets.UTF_8))
-                }
-            } }
+            pendentes.add(SofyBus.line(SofyBus.Event(now, source, kind, ok, detail)) + "\n")
+            val app = ctx.applicationContext ?: ctx
+            if (!agora && android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) fila.rodar { escoar(app) }
+            else escoar(app)
         } catch (t: Throwable) { Log.w(TAG, "emit $source/$kind: ${t.javaClass.simpleName}") }
+    }
+
+    /** Grava o que está em [pendentes], na ordem, numa só abertura do arquivo. */
+    private fun escoar(ctx: Context) {
+        try {
+            synchronized(processLock) {
+                if (pendentes.isEmpty()) return
+                RandomAccessFile(file(ctx), "rw").use { raf ->
+                    raf.channel.lock().use {
+                        val linhas = StringBuilder()
+                        while (true) linhas.append(pendentes.poll() ?: break)
+                        if (raf.length() > TRIM_AT_BYTES) {
+                            raf.seek(0)
+                            val todas = ByteArray(raf.length().toInt()).also { raf.readFully(it) }.toString(Charsets.UTF_8).lines()
+                            val fica = SofyBus.trim(todas.filter { it.isNotBlank() }, System.currentTimeMillis()).joinToString("\n", postfix = "\n")
+                            raf.setLength(0)
+                            raf.write(fica.toByteArray(Charsets.UTF_8))
+                        }
+                        raf.seek(raf.length())
+                        raf.write(linhas.toString().toByteArray(Charsets.UTF_8))
+                    }
+                }
+            }
+        } catch (t: Throwable) { Log.w(TAG, "gravar: ${t.javaClass.simpleName}") }
     }
 
     /** Os eventos guardados (até 7 dias), do mais velho ao mais novo. */
     fun events(ctx: Context): List<SofyBus.Event> = try {
+        escoar(ctx)   // o que a thread da tela pediu e a fila ainda não gravou
         val f = file(ctx)
         if (!f.exists()) emptyList() else synchronized(processLock) { RandomAccessFile(f, "rw").use { raf ->
             raf.channel.lock().use {

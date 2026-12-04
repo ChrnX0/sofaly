@@ -41,8 +41,19 @@ object RelayTv {
 
     @Volatile private var cache: Identidade? = null
 
+    /**
+     * Trava só da identidade (caça 03/12/2026). Era a do objeto inteiro, que o [receber] e o [processar] seguram durante
+     * pedidos HTTP e teclas pelo adb: quem pedia a identidade (já guardada) esperava tudo isso, às vezes na thread da tela.
+     */
+    private val travaIdentidade = Any()
+
     /** A identidade desta TV (cria na primeira vez). Null só se o Keystore falhar. */
-    @Synchronized fun identidade(ctx: Context): Identidade? {
+    fun identidade(ctx: Context): Identidade? {
+        cache?.let { return it }   // já guardada: sem trava nenhuma
+        return synchronized(travaIdentidade) { identidadeTravada(ctx) }
+    }
+
+    private fun identidadeTravada(ctx: Context): Identidade? {
         cache?.let { return it }
         val p = prefs(ctx)
         val cif = p.getString("chaves", null); val iv = p.getString("chaves_iv", null)
@@ -73,7 +84,7 @@ object RelayTv {
      */
     fun paraMigracao(ctx: Context): String? = identidade(ctx)?.let { RelayCrypto.b64(it.ed + it.x) }
 
-    @Synchronized fun deMigracao(ctx: Context, b64: String): Boolean {
+    fun deMigracao(ctx: Context, b64: String): Boolean = synchronized(travaIdentidade) {
         val b = runCatching { RelayCrypto.deB64(b64) }.getOrNull()?.takeIf { it.size == 64 } ?: return false
         val s = KeystoreAes.cifrar(APELIDO, b)
         val ok = prefs(ctx).edit().putString("chaves", RelayCrypto.b64(s.dados)).putString("chaves_iv", RelayCrypto.b64(s.iv)).commit()
