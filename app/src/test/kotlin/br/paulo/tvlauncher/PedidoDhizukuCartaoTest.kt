@@ -21,6 +21,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -51,7 +52,15 @@ class PedidoDhizukuCartaoTest {
         override fun onRequestPermission(grantResult: Int) { respostas += grantResult }
     }
 
+    /** O mapa de apps autorizados fica em memória (cache estático): sem zerar, a autorização de um teste vaza para o seguinte. */
+    private fun zerarCache() {
+        val f = DonoEmprestado::class.java.getDeclaredField("cache")
+        f.isAccessible = true
+        f.set(if (java.lang.reflect.Modifier.isStatic(f.modifiers)) null else DonoEmprestado, null)
+    }
+
     @Before fun preparar() {
+        zerarCache()
         val info = PackageInfo().apply {
             packageName = pacote
             applicationInfo = ApplicationInfo().apply { packageName = pacote; uid = this@PedidoDhizukuCartaoTest.uid }
@@ -62,6 +71,8 @@ class PedidoDhizukuCartaoTest {
         DonoEmprestado.definirLigado(app, true)
         assertEquals("a conta do teste: empréstimo rodando", br.paulo.tvlauncher.privilege.RegrasDono.Parado.NAO, DonoEmprestado.parado(app))
     }
+
+    @After fun limpar() = zerarCache()
 
     private fun abrir(o: Ouvinte): Activity {
         val extras = Bundle().apply {
