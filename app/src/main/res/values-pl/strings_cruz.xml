@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Wygaszacz ekranu</string>
     <string name="cruz_paralaxe">Ruchomy obraz</string>
     <string name="cruz_paralaxe_det">Obraz lekko przesuwa się podczas nawigacji</string>
+    <string name="cruz_paralaxe_so_tema">Tylko z tłem „%1$s”</string>
+    <string name="cruz_paralaxe_so_tema_det">Obraz pojawia się tylko z tym tłem. Wybierz je w %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Kto ogląda?</string>
     <string name="cruz_quem_det">Pyta o profil po włączeniu TV (przy 2 lub więcej)</string>
     <string name="cruz_quem_titulo">Kto ogląda?</string>

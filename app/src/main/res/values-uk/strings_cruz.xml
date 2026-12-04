@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Заставка</string>
     <string name="cruz_paralaxe">Рухоме зображення</string>
     <string name="cruz_paralaxe_det">Зображення трохи зсувається, коли ви переміщуєтеся</string>
+    <string name="cruz_paralaxe_so_tema">Лише з тлом «%1$s»</string>
+    <string name="cruz_paralaxe_so_tema_det">Зображення видно лише з цим тлом. Виберіть його в %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Хто дивиться?</string>
     <string name="cruz_quem_det">Запитує профіль під час увімкнення телевізора (2 або більше)</string>
     <string name="cruz_quem_titulo">Хто дивиться?</string>

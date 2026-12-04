@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Προφύλαξη οθόνης</string>
     <string name="cruz_paralaxe">Κινούμενη εικόνα</string>
     <string name="cruz_paralaxe_det">Η εικόνα γλιστρά λίγο καθώς κινείστε</string>
+    <string name="cruz_paralaxe_so_tema">Μόνο με φόντο «%1$s»</string>
+    <string name="cruz_paralaxe_so_tema_det">Η εικόνα εμφανίζεται μόνο με αυτό το φόντο. Επιλέξτε το στο %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Ποιος βλέπει;</string>
     <string name="cruz_quem_det">Ρωτά για το προφίλ όταν ανοίγει η τηλεόραση (2 ή περισσότερα)</string>
     <string name="cruz_quem_titulo">Ποιος βλέπει;</string>

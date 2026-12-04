@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">स्क्रीनसेवर</string>
     <string name="cruz_paralaxe">चलता चित्र</string>
     <string name="cruz_paralaxe_det">चलते समय चित्र थोड़ा खिसकता है</string>
+    <string name="cruz_paralaxe_so_tema">सिर्फ़ “%1$s” पृष्ठभूमि के साथ</string>
+    <string name="cruz_paralaxe_so_tema_det">चित्र सिर्फ़ इसी पृष्ठभूमि के साथ दिखता है। इसे %1$s › %2$s › %3$s में चुनें।</string>
     <string name="cruz_quem">कौन देख रहा है?</string>
     <string name="cruz_quem_det">टीवी चालू होने पर प्रोफ़ाइल पूछता है (2 या ज़्यादा)</string>
     <string name="cruz_quem_titulo">कौन देख रहा है?</string>

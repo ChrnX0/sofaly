@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Spořič obrazovky</string>
     <string name="cruz_paralaxe">Pohyblivý obrázek</string>
     <string name="cruz_paralaxe_det">Obrázek se při pohybu mírně posouvá</string>
+    <string name="cruz_paralaxe_so_tema">Jen s pozadím „%1$s“</string>
+    <string name="cruz_paralaxe_so_tema_det">Obrázek se zobrazí jen s tímto pozadím. Vyberte ho v %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Kdo se dívá?</string>
     <string name="cruz_quem_det">Při zapnutí televizoru se zeptá na profil (2 a více)</string>
     <string name="cruz_quem_titulo">Kdo se dívá?</string>

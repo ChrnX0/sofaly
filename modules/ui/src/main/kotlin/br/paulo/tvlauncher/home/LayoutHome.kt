@@ -4,6 +4,7 @@ import android.content.Context
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
+import br.paulo.tvlauncher.settings.Tema
 
 /**
  * Ajustes da tela inicial em cruz (HomeCruz), a ÚNICA HOME desde 21/11/2026: o PR que apagou a antiga (fileira/grade,
@@ -62,4 +63,14 @@ object LayoutHome {
     const val CHAVE_ARTE = "cruz_arte"
     fun arteCruz(ctx: Context) = Extras.numero(ctx, CHAVE_ARTE, 1) != 0
     fun definirArteCruz(ctx: Context, sim: Boolean) = Extras.definirNumero(ctx, CHAVE_ARTE, if (sim) 1 else 0)
+
+    /**
+     * A arte do card em foco (CapaFoco) existe na HOME? Só com o fundo "Do tema" da barra única (com a foto Vale, Serra,
+     * Noite ou "Com o tempo", a foto é o fundo), num tema que não é ele mesmo a obra (Galeria, Meu fundo, plugin) e com a
+     * arte ligada. Fonte única da HOME ([br.paulo.tvlauncher.MainActivity], montarTela) e da linha "Movimento da arte"
+     * das Configurações, que sem a arte não tem o que mover (achado de 04/12/2026: de fábrica a linha não fazia nada).
+     */
+    fun temArte(ctx: Context, tema: Tema = Tema.atual(ctx)): Boolean =
+        tema != Tema.GALERIA && tema != Tema.MEU && tema != Tema.PLUGIN &&
+            StripBackground.choice(ctx) == StripBackground.Choice.THEME && arteCruz(ctx)
 }

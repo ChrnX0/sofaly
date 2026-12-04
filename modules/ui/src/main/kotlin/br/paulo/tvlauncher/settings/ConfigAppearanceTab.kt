@@ -192,7 +192,15 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
     val simNao = listOf(getString(R.string.st_sem), getString(R.string.st_com))
     // "Ocioso depois de" foi para Tela e energia › Descanso de tela, junto do "Desligar a TV sem uso" (03/12/2026).
     linhaCiclo(R.string.rw_voltar2, simNao, CruzOnda3.CHAVE_VOLTAR2, 0)
-    linhaOnda3(R.string.cruz_paralaxe, R.string.cruz_paralaxe_det, CruzOnda3.CHAVE_PARALAXE)
+    // "Movimento da arte" mexe a arte do card em foco; sem ela (a foto da barra única, de fábrica) não há o que mover.
+    // A linha fica, sem ligar nem desligar, dizendo de que fundo precisa: OK explica onde escolher (04/12/2026).
+    // Continua focável: na TV uma linha desabilitada não recebe o foco e a pessoa não conseguiria ler o porquê.
+    if (LayoutHome.temArte(this) && !Estilo.altoContraste) linhaOnda3(R.string.cruz_paralaxe, R.string.cruz_paralaxe_det, CruzOnda3.CHAVE_PARALAXE)
+    else c.addView(linha(getString(R.string.cruz_paralaxe), getString(R.string.cruz_paralaxe_det),
+        valor = getString(R.string.cruz_paralaxe_so_tema, getString(R.string.st_fundo_tema))) {
+        aviso(getString(R.string.cruz_paralaxe_so_tema_det, getString(R.string.ft_titulo), getString(R.string.st_fundo),
+            getString(R.string.st_fundo_tema)))
+    }, lp())
     linhaOnda3(R.string.cruz_quem, R.string.cruz_quem_det, CruzOnda3.CHAVE_QUEM)
     // "Dormir em 30 min à noite" saiu daqui (teste 100%, 24/11/2026): o Dormir fica o dia todo em Ferramentas.
     // Pacote de ícones (degrau 1, 15/11/2026): desligado de fábrica; cada OK passa ao próximo instalado e volta a "Nenhum".

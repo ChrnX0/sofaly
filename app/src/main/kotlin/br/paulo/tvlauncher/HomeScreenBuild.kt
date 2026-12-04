@@ -391,7 +391,7 @@ internal fun MainActivity.montarTela(): View {
     br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = { (fundo as? FundoVivo)?.proximo() ?: false }
     // Sem fundo preto aqui (nem na janela, ver onCreate): o fundo vivo já cobre a tela inteira e é opaco. Cada camada
     // de tela cheia a mais é a GPU pintando 1920x1080 de novo A CADA QUADRO (medido: 3 camadas, 22 ms por quadro).
-    capa = CapaFoco(this).apply { desligada = tema == Tema.GALERIA || tema == Tema.MEU || tema == Tema.PLUGIN || fotoDaBarra != null || !LayoutHome.arteCruz(this@montarTela) }   // Galeria: a obra é o fundo, sem brilho por cima
+    capa = CapaFoco(this).apply { desligada = !LayoutHome.temArte(this@montarTela, tema) }   // Galeria ou a foto da barra: a obra é o fundo, sem brilho por cima
     montarCruz(raiz)
     conteudo = raiz
     // A raiz só deixa subir ao leitor de tela o aviso de mudança que ele enxerga (ReaderQuiet; caça TalkBack lento,

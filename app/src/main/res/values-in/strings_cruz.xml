@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Screensaver</string>
     <string name="cruz_paralaxe">Gambar bergerak</string>
     <string name="cruz_paralaxe_det">Gambar bergeser sedikit saat berpindah</string>
+    <string name="cruz_paralaxe_so_tema">Hanya dengan latar “%1$s”</string>
+    <string name="cruz_paralaxe_so_tema_det">Gambar hanya muncul dengan latar ini. Pilih di %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Siapa yang menonton?</string>
     <string name="cruz_quem_det">Menanyakan profil saat TV dinyalakan (2 atau lebih)</string>
     <string name="cruz_quem_titulo">Siapa yang menonton?</string>

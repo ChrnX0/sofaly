@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Schermbeveiliging</string>
     <string name="cruz_paralaxe">Bewegende afbeelding</string>
     <string name="cruz_paralaxe_det">De afbeelding schuift een beetje mee als je beweegt</string>
+    <string name="cruz_paralaxe_so_tema">Alleen met achtergrond ‘%1$s’</string>
+    <string name="cruz_paralaxe_so_tema_det">De afbeelding verschijnt alleen met deze achtergrond. Kies hem bij %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Wie kijkt er?</string>
     <string name="cruz_quem_det">Vraagt om het profiel als de tv aangaat (2 of meer)</string>
     <string name="cruz_quem_titulo">Wie kijkt er?</string>

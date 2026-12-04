@@ -1,6 +1,13 @@
 package br.paulo.tvlauncher.telas
 
+import android.content.Intent
 import android.provider.Settings
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import br.paulo.tvlauncher.ConfigLauncherActivity
+import br.paulo.tvlauncher.home.LayoutHome
+import br.paulo.tvlauncher.resources.R
 import android.view.KeyEvent
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.MainActivity
@@ -22,6 +29,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
+import org.robolectric.shadows.ShadowToast
 import java.util.concurrent.TimeUnit
 
 /**
@@ -30,7 +38,8 @@ import java.util.concurrent.TimeUnit
  * arte fica parada.
  *
  * Achado ao escrever este teste: a arte (CapaFoco) só existe com o fundo "Do tema" da barra única. Com a foto de fábrica
- * (Vale), Serra, Noite ou "Com o tempo", a capa fica desligada e o ajuste não faz nada ([comAFotoDeFabricaNaoHaArte]).
+ * (Vale), Serra, Noite ou "Com o tempo", a capa fica desligada e o ajuste não fazia nada. Agora a linha das Configurações
+ * diz "Só com o fundo “Do tema”" e o OK explica onde escolher ([linhaSemArteDizDeQueFundoPrecisa]).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -98,10 +107,51 @@ class MovimentoDaArteTest {
         assertEquals(0f to 0f, passo(a))
     }
 
-    /** O jeito de fábrica (foto Vale atrás da barra): sem arte, o ajuste ligado não move nada. Fixa o achado de 04/12. */
+    /** O jeito de fábrica (foto Vale atrás da barra): não há arte, então não há o que mover. */
     @Test fun comAFotoDeFabricaNaoHaArte() {
         val a = home()
         assertTrue("foto Vale: capa desligada", a.capa.desligada)
+        assertFalse(LayoutHome.temArte(app))
         assertEquals(0f to 0f, passo(a))
+    }
+
+    /** Os textos da linha "Movimento da arte" na aba Tela inicial das Configurações (null = a linha não existe). */
+    private fun linhaDaArte(): Pair<View, List<String>>? {
+        val intent = Intent(app, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_ABA, 0)
+        val c = Robolectric.buildActivity(ConfigLauncherActivity::class.java, intent).setup().get()
+        ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS)
+        fun textos(v: View): List<String> = when (v) {
+            is TextView -> listOf(v.text.toString())
+            is ViewGroup -> (0 until v.childCount).flatMap { textos(v.getChildAt(it)) }
+            else -> emptyList()
+        }
+        fun achar(v: View): View? {
+            if (v.javaClass.simpleName == "LinhaCfg" && textos(v).firstOrNull() == app.getString(R.string.cruz_paralaxe)) return v
+            return (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { achar(g.getChildAt(it)) } }
+        }
+        val l = achar(c.window.decorView) ?: return null
+        return l to textos(l)
+    }
+
+    @Test fun linhaSemArteDizDeQueFundoPrecisa() {
+        val (linha, t) = linhaDaArte() ?: throw AssertionError("linha Movimento da arte na aba Tela inicial")
+        val nota = app.getString(R.string.cruz_paralaxe_so_tema, app.getString(R.string.st_fundo_tema))
+        assertEquals("Só com o fundo “Do tema”", nota)
+        assertTrue("a linha diz de que fundo precisa: $t", nota in t)
+        assertTrue("continua focável (na TV, sem foco não dá para ler o porquê)", linha.isFocusable)
+        val antes = CruzOnda3.ligado(app, CruzOnda3.CHAVE_PARALAXE)
+        linha.performClick()
+        ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
+        assertEquals("OK não liga nem desliga", antes, CruzOnda3.ligado(app, CruzOnda3.CHAVE_PARALAXE))
+        val aviso = ShadowToast.getTextOfLatestToast()?.toString().orEmpty()
+        assertTrue("OK explica onde escolher: $aviso", "Ajuste fino › Fundo › Do tema" in aviso)
+    }
+
+    @Test fun comOFundoDoTemaALinhaLigaEDesliga() {
+        fundoDoTema()
+        val (linha, t) = linhaDaArte() ?: throw AssertionError("linha Movimento da arte na aba Tela inicial")
+        assertTrue("mostra Ligado: $t", app.getString(R.string.al_ligado) in t)
+        linha.performClick()
+        assertFalse(CruzOnda3.ligado(app, CruzOnda3.CHAVE_PARALAXE))
     }
 }

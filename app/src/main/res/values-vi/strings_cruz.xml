@@ -34,6 +34,8 @@
     <string name="cruz_ambiente">Trình bảo vệ màn hình</string>
     <string name="cruz_paralaxe">Ảnh chuyển động</string>
     <string name="cruz_paralaxe_det">Ảnh trượt nhẹ khi bạn di chuyển</string>
+    <string name="cruz_paralaxe_so_tema">Chỉ với hình nền “%1$s”</string>
+    <string name="cruz_paralaxe_so_tema_det">Ảnh chỉ hiện với hình nền này. Chọn trong %1$s › %2$s › %3$s.</string>
     <string name="cruz_quem">Ai đang xem?</string>
     <string name="cruz_quem_det">Hỏi hồ sơ khi bật TV (từ 2 hồ sơ trở lên)</string>
     <string name="cruz_quem_titulo">Ai đang xem?</string>
