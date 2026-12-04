@@ -178,4 +178,8 @@ if (avisos.size) linhas.push('### Avisos (dado faltando na TV de mentira, não r
 const relatorio = linhas.join('\n');
 console.log(relatorio);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, relatorio + '\n');
-process.exit(falhas.length ? 1 : 0);
+// Medidas (Sofy, 04/12/2026, ~30 s): contraste, foco invisível com Tab e alvo < 24 px no celular reprovam também.
+import { spawnSync } from 'node:child_process';
+const medidas = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/painel-medidas.mjs'), '--reprova', '--saida', path.join(RAIZ, 'app/build/painel-medidas')], { encoding: 'utf8' });
+if (medidas.status) console.error(medidas.stderr || medidas.stdout);
+process.exit(falhas.length || medidas.status ? 1 : 0);
