@@ -34,23 +34,25 @@ class VindoDoProjectivyFluxoTest {
 
     @Test fun semProjectivyNaoAbreENaoGastaAVez() {
         assertFalse(VindoDoProjectivyActivity.instalado(app))
-        VindoDoProjectivyActivity.talvezMostrar(app)
-        assertNull(shadowOf(app).nextStartedActivity)
+        val home = Robolectric.buildActivity(android.app.Activity::class.java).create().get()
+        VindoDoProjectivyActivity.talvezMostrar(home)
+        assertNull(shadowOf(home).nextStartedActivity)
         // a chave de "visto" fica marcada: se o Projectivy chegar depois, a tela de boas-vindas dele não reaparece sozinha
         instalarProjectivy()
-        VindoDoProjectivyActivity.talvezMostrar(app)
-        assertNull("já foi marcada como vista", shadowOf(app).nextStartedActivity)
+        VindoDoProjectivyActivity.talvezMostrar(home)
+        assertNull("já foi marcada como vista", shadowOf(home).nextStartedActivity)
     }
 
     @Test fun comProjectivyAbreUmaVezSo() {
         instalarProjectivy()
         assertTrue(VindoDoProjectivyActivity.instalado(app))
-        VindoDoProjectivyActivity.talvezMostrar(app)
-        val i = shadowOf(app).nextStartedActivity
+        val home = Robolectric.buildActivity(android.app.Activity::class.java).create().get()   // a HOME chama com a própria Activity
+        VindoDoProjectivyActivity.talvezMostrar(home)
+        val i = shadowOf(home).nextStartedActivity
         assertNotNull(i)
         assertEquals(VindoDoProjectivyActivity::class.java.name, i.component!!.className)
-        VindoDoProjectivyActivity.talvezMostrar(app)
-        assertNull("na 2ª volta à HOME não abre de novo", shadowOf(app).nextStartedActivity)
+        VindoDoProjectivyActivity.talvezMostrar(home)
+        assertNull("na 2ª volta à HOME não abre de novo", shadowOf(home).nextStartedActivity)
     }
 
     @Test fun passoDaAcessibilidadeAbreOAvisoEProntoFecha() {
