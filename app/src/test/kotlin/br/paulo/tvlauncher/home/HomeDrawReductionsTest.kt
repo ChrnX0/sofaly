@@ -82,4 +82,41 @@ class HomeDrawReductionsTest {
         assertEquals(1f * d, nome.shadowDy, 0.01f)
         assertEquals("texto sem sombra continua sem", 0f, semSombra.shadowRadius, 0.01f)
     }
+
+    /** Uma barra com 6 cards (3 do Sofaly, que se mexem, e 3 de app), mundo 0, card 0 em foco. */
+    private fun barra(): StripLayer {
+        val strip = StripLayer(tela)
+        tela.setContentView(strip, android.view.ViewGroup.LayoutParams(1920, 1080))
+        val itens = (0 until 6).map { i ->
+            if (i % 2 == 0) HomeCruz.Item("sofaly:$i", "Item $i", "", IconeCruz(IconeCruz.Tipo.TV, IconeCruz.Estilo.LINHA), abrir = {})
+            else HomeCruz.Item("app:x.$i", "App $i", "", android.graphics.drawable.ColorDrawable(0xFF336699.toInt()), abrir = {})
+        }
+        val cat = HomeCruz.Categoria(CruzLogica.Categoria.entries.first(), "Assistir", android.graphics.drawable.ColorDrawable(0), itens)
+        strip.mostrar(listOf(cat), 0, 0, focada = true, animar = false, direcao = 0)
+        return strip
+    }
+
+    @Test fun camadaNosCardsMenosNoFoco() {
+        val antes = barra().cardsVisiveis()
+        assertTrue("sem a redução, nenhum card tem camada", antes.all { it.layerType == View.LAYER_TYPE_NONE })
+        HomeDrawDebug.comando(null, "camada_cards")
+        val cards = barra().cardsVisiveis()
+        assertTrue("há cards à vista", cards.size > 1)
+        assertEquals("o card em foco fica sem camada", View.LAYER_TYPE_NONE, cards[0].layerType)
+        assertTrue("os outros ganham camada de hardware", cards.drop(1).all { it.layerType == View.LAYER_TYPE_HARDWARE })
+    }
+
+    @Test fun iconesParados() {
+        HomeDrawDebug.comando(null, "icones_parados")
+        val strip = barra()
+        fun icones(v: View): List<IconeCruz> = when {
+            v is ImageView -> listOfNotNull(v.drawable as? IconeCruz)
+            v is android.view.ViewGroup -> (0 until v.childCount).flatMap { icones(v.getChildAt(it)) }
+            else -> emptyList()
+        }
+        assertFalse("o ícone do mundo não é o animado", (strip.linhaDoMundo() as android.view.ViewGroup).let { l ->
+            (0 until l.childCount).any { ((l.getChildAt(it) as? ImageView)?.drawable is WorldMotion) } })
+        assertTrue("os ícones dos cards existem", icones(strip).isNotEmpty())
+        assertTrue("nenhum ícone de card anima", icones(strip).none { it.animando })
+    }
 }

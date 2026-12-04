@@ -287,7 +287,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         if (trocouMundo || trocouAnim) {
             // Ícone vivo (24/11/2026; estilos de 25/11 no Ajuste fino): anima sem parar; sem movimento permitido, o parado.
             (icone.drawable as? WorldMotion)?.stop()
-            icone.setImageDrawable(if (WorldMotion.permitido(context)) WorldMotion(c.cat, DesignTokens.CREAM, anim = o.worldAnim).also { if (isShown) it.start() }
+            icone.setImageDrawable(if (WorldMotion.permitido(context) && "icones_parados" !in HomeDrawDebug.reducoes) WorldMotion(c.cat, DesignTokens.CREAM, anim = o.worldAnim).also { if (isShown) it.start() }
                 else WorldGlyph(c.cat, DesignTokens.CREAM))
             nome.text = c.nome
         }
@@ -352,6 +352,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             val escala = (if (fmt == StripHome.Format.ONLY) soEscolhido(k, escolhido) else 1f) * cresce
             tingir(k, escolhido, focada)
             moverIconeDoCard(k, escolhido, focada && semMenu && visivel, kotlin.math.abs(col - sCol), o)
+            camadaDoCard(k, escolhido && focada)
             val sobe = if (escolhido && focada) StripHome.SUBIR_FOCO else 0f
             val ty = dp(yDe(i) - sobe)
             val alfa = if (visivel) 1f else 0f
@@ -518,8 +519,15 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
      * Liga a animação do ícone (a mesma que a cruz tocava): o escolhido, com a linha em foco; no "Brilho da cor" os
      * outros visíveis respiram devagar, um depois do outro. O nível de movimento da HOME manda (PARADO = nenhum).
      */
+    /** Redução candidata camada_cards (HomeDrawDebug): o card parado numa camada de hardware; o em foco fora. */
+    private fun camadaDoCard(k: Card, emFoco: Boolean) {
+        val quer = if ("camada_cards" in HomeDrawDebug.reducoes && !emFoco) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE
+        if (k.raiz.layerType != quer) k.raiz.setLayerType(quer, null)
+    }
+
     private fun moverIconeDoCard(k: Card, escolhido: Boolean, ativa: Boolean, distancia: Int, o: StripHome.Options) {
         val ic = k.icone.drawable as? IconeCruz ?: return
+        if ("icones_parados" in HomeDrawDebug.reducoes) { ic.animar(false); return }
         val descEsc = MovimentoAdaptativo.descansoEscolhido(nivel)
         val descCat = MovimentoAdaptativo.descansoCategoria(nivel)
         when {

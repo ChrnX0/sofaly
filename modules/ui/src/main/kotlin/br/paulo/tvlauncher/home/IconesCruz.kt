@@ -58,6 +58,8 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
     // ou girar, mas algo único de cada um"). Toca [DURACAO_MS] e descansa; parada, o desenho é exatamente o estático.
     /** Em ciclo agora (a HomeCruz liga no item escolhido e, devagar, nas categorias dos lados). */
     private var vivo = false
+    /** O ciclo está ligado (testes das reduções da HOME). */
+    val animando get() = vivo
     private var descansoMs = DESCANSO_ESCOLHIDO_MS
     private var desdeMs = 0L
     /** Fase da passada de desenho atual: 0..1 tocando, -1 parado (desenho estático). */

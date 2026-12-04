@@ -39,9 +39,18 @@ object HomeDrawDebug {
      * - recorte_banner: o recorte dos cantos só nos cards com banner à mostra (sem banner, a placa redonda já desenha os
      *   cantos e nada passa da borda). Mesma cara;
      * - sombra_foco: sombra (elevation) só no card em foco e no anel, não nos outros cards de 4 dp.
+     *
+     * Sala, 04/12/2026: nenhuma das três baixou o quadro (p90 25-31 ms), nem desligar fundo, sombra ou capa; o que domina é
+     * "Slow issue draw commands", a RenderThread emitindo comandos. Por isso as de 04/12 cortam COMANDOS, não pixels:
+     * - camada_cards: cada card parado vira uma camada de hardware (StripLayer). A cada quadro a RenderThread cola uma
+     *   textura por card em vez de refazer placa, recorte, ícone e texto; nas setas os cards só andam, a camada não é
+     *   refeita. O card em foco fica fora (o ícone dele se mexe e refaria a camada a cada quadro). Mesma cara;
+     * - icones_parados: o ícone do mundo e o do card em foco param de se mexer (sem isto a HOME pede quadro sem parar,
+     *   mesmo sem tecla). Muda a cara: só para medir quanto o movimento contínuo custa.
      */
-    val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco")   // fundo_opaco virou padrão (04/12/2026)
+    val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados")   // fundo_opaco virou padrão (04/12/2026)
 
+    private val SO_NO_STRIP = setOf("camada_cards", "icones_parados")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
 
@@ -73,7 +82,8 @@ object HomeDrawDebug {
      * as listas vazias não percorre nada.
      */
     fun aplicar(raiz: View) {
-        val p = desligadas - "guardar_cards"; val r = reducoes
+        // guardar_cards, camada_cards e icones_parados o StripLayer aplica ao desenhar: aqui não percorrem nada.
+        val p = desligadas - "guardar_cards"; val r = reducoes - SO_NO_STRIP
         if (p.isEmpty() && r.isEmpty()) return
         val d = raiz.resources.displayMetrics.density
         percorrer(raiz) { v ->
