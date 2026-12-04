@@ -22,7 +22,7 @@ import br.paulo.tvlauncher.listen.PodcastBusca
 import br.paulo.tvlauncher.listen.PodcastFeed
 import br.paulo.tvlauncher.listen.PodcastStarter
 import br.paulo.tvlauncher.listen.Podcasts
-import br.paulo.tvlauncher.listen.Radios
+import br.paulo.tvlauncher.listen.EpisodeText
 import br.paulo.tvlauncher.player.BarraTempo
 import br.paulo.tvlauncher.player.Episodio
 import br.paulo.tvlauncher.player.Posicao
@@ -445,8 +445,7 @@ class PodcastsActivity : Activity() {
             val app = applicationContext
             // O endereço vem do feed (de fora): para a própria TV ou a rede da casa, não abre (como no áudio).
             Fundo.rodar("podcast-video") {
-                val ips = runCatching { java.net.InetAddress.getAllByName(java.net.URL(ep.url).host).toList() }.getOrNull()
-                val ok = !ips.isNullOrEmpty() && ips.none { Radios.destinoDeFeedProibido(it) }
+                val ok = !EpisodeText.blockedTarget(ep.url)
                 runOnUiThread {
                     if (isDestroyed) return@runOnUiThread
                     if (ok) VodActivity.abrirUrl(this, ep.url, ep.titulo)

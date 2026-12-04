@@ -31,6 +31,7 @@ import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.listen.AjustesPodcast
 import br.paulo.tvlauncher.listen.AtrasoRadio
 import br.paulo.tvlauncher.listen.Capitulos
+import br.paulo.tvlauncher.listen.EpisodeText
 import br.paulo.tvlauncher.listen.OuvirEstado
 import br.paulo.tvlauncher.listen.PodcastFeed
 import br.paulo.tvlauncher.listen.Podcasts
@@ -344,8 +345,7 @@ class OuvirServico : Service() {
         largarAtual()
         val app = applicationContext
         Fundo.rodar("podcast") {
-            val ips = runCatching { java.net.InetAddress.getAllByName(java.net.URL(e.ep.url).host).toList() }.getOrNull()
-            val proibido = ips.isNullOrEmpty() || ips.any { Radios.destinoDeFeedProibido(it) }
+            val proibido = EpisodeText.blockedTarget(e.ep.url)
             Podcasts.naFila {
                 val inicio = if (inicioMs >= 0) inicioMs else Podcasts.retomarEm(Podcasts.posicoes(app)[Podcasts.chave(e.feed, e.ep.guid)])
                 ui.post {
@@ -392,10 +392,8 @@ class OuvirServico : Service() {
         if (!Capitulos.precisaBaixar(campo)) return
         val guid = e.ep.guid
         Fundo.rodar("capitulos") {
-            // O endereço vem do feed (de fora): apontando para a própria rede da casa, não baixa.
-            val ips = runCatching { java.net.InetAddress.getAllByName(java.net.URL(campo).host).toList() }.getOrNull()
-            if (ips.isNullOrEmpty() || ips.any { Radios.destinoDeFeedProibido(it) }) return@rodar
-            val c = Capitulos.doJson(runCatching { Http.getText(campo, maxBytes = 512 * 1024, followRedirects = false) }.getOrNull())
+            // O endereço vem do feed (de fora): apontando para a própria rede da casa, não baixa (EpisodeText).
+            val c = EpisodeText.chapters(campo)
             ui.post { if (episodio?.ep?.guid == guid && c.isNotEmpty()) { capitulos = c; publicar() } }
         }
     }
@@ -422,9 +420,7 @@ class OuvirServico : Service() {
         val guid = e.ep.guid
         textoCarregando = true
         Fundo.rodar("transcricao") {
-            val ips = runCatching { java.net.InetAddress.getAllByName(java.net.URL(tr.url).host).toList() }.getOrNull()
-            val l = if (ips.isNullOrEmpty() || ips.any { Radios.destinoDeFeedProibido(it) }) emptyList()
-                else Transcricao.ler(runCatching { Http.getText(tr.url, readMs = 15_000, maxBytes = 3 * 1024 * 1024, followRedirects = false) }.getOrNull(), tr.tipo)
+            val l = EpisodeText.transcript(tr)
             ui.post { if (episodio?.ep?.guid == guid) { texto = l; textoCarregando = false; publicar() } }
         }
     }
@@ -469,33 +465,8 @@ class OuvirServico : Service() {
         Fundo.rodar("transcricao-nuvem") {
             var erro = ""
             try {
-                var g = TranscricaoNuvem.carregar(app, e.feed, guid)
-                // Servidor do podcast que não responde lançava aqui e "gerando" ficava para sempre (revisor 26/11).
-                val total = g?.total?.takeIf { it > 0 } ?: runCatching { TranscricaoNuvem.tamanho(e.ep.url) }.getOrDefault(-1L)
-                if (total <= 0 || dur <= 0) erro = "falhou"
-                else {
-                    var feitos = g?.feitos.orEmpty()
-                    var trechos = g?.trechos.orEmpty()
-                    for (i in TranscricaoNuvem.ordem(total, TranscricaoNuvem.byteDe(pos, total, dur))) {
-                        if (episodio?.ep?.guid != guid) break
-                        if (i in feitos) continue
-                        val de = i * TranscricaoNuvem.PEDACO
-                        val ate = minOf(total - 1, de + TranscricaoNuvem.PEDACO - 1)
-                        val bytes = runCatching { TranscricaoNuvem.baixar(e.ep.url, de, ate) }.getOrNull()
-                        if (bytes == null) { erro = "falhou"; break }
-                        val ini = TranscricaoNuvem.msDe(de, total, dur)
-                        val seg = (TranscricaoNuvem.msDe(ate + 1, total, dur) - ini) / 1000f
-                        val resp = try { TranscricaoNuvem.transcrever(app, bytes, seg, idioma) }
-                            catch (x: TranscricaoNuvem.SemCota) { erro = "cota"; break }
-                            catch (x: Exception) { null }
-                        if (resp == null) { erro = "falhou"; break }
-                        trechos = Transcricao.unir(trechos, TranscricaoNuvem.ler(resp, ini))
-                        feitos = feitos + i
-                        g = TranscricaoNuvem.Guardado(trechos, feitos, total)
-                        TranscricaoNuvem.gravar(app, e.feed, guid, g)
-                        val agora = trechos
-                        ui.post { if (episodio?.ep?.guid == guid) { texto = agora; textoGerado = true; publicar() } }
-                    }
+                erro = EpisodeText.generate(app, e.feed, guid, e.ep.url, dur, pos, idioma, current = { episodio?.ep?.guid == guid }) { agora ->
+                    ui.post { if (episodio?.ep?.guid == guid) { texto = agora; textoGerado = true; publicar() } }
                 }
             } finally {
                 val fim = erro
