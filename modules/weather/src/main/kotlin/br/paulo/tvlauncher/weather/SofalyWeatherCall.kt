@@ -36,11 +36,11 @@ class SofalyWeatherCall(private val urlBase: String, private val tag: String) {
     @Synchronized
     fun buscar(lat: Double, lon: Double): String? {
         if (emPausa()) return null
-        val chave = ClimaMet.coord(lat) + "," + ClimaMet.coord(lon)
+        val chave = ClimaMet.grade(lat) + "," + ClimaMet.grade(lon)   // só o ponto da grade sai da TV (ClimaMet.grade)
         val agora = System.currentTimeMillis()
         guardado?.takeIf { it.chave == chave && agora - it.em < GUARDA_MS }?.let { return it.corpo }
         return try {
-            Http.call(Http.Request("$urlBase?lat=${ClimaMet.coord(lat)}&lon=${ClimaMet.coord(lon)}",
+            Http.call(Http.Request("$urlBase?lat=${ClimaMet.grade(lat)}&lon=${ClimaMet.grade(lon)}",
                 connectMs = 8000, readMs = 8000, userAgent = ClimaMet.AGENTE,
                 signRelay = true)) { r ->   // cota do dia por TV (item 23)
                 if (r.code == 200) {
