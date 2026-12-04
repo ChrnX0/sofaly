@@ -179,6 +179,14 @@ internal const val ICONE_ECLIPSE = "eclipse"  // no lugar de um emoji: sol cober
  * menos arquivos, e fica fácil de ler de cima para baixo.
  */
 class MainActivity : Activity() {
+    // Abertura a frio (04/12/2026): a Sala mostrou 1,9 s entre app_pronto e home_onCreate. Estas marcas dividem o trecho:
+    // carregar a classe + os campos (construtor), attach (janela e tema) e os ganchos do app antes do onCreate.
+    init { br.paulo.tvlauncher.observer.StartupTrace.marcar("home_construtor") }
+
+    override fun attachBaseContext(base: android.content.Context) {
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_attach")
+        super.attachBaseContext(base)
+    }
 
     /** Um app instalado: pacote (identificador), nome e o ícone redondo. */
 

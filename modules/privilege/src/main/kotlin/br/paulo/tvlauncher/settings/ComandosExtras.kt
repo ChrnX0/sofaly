@@ -404,6 +404,10 @@ object ComandosExtras {
         } ?: "falta --es pacote"   // Observador: sinais, o que está fora do normal, recados e registro
         "abertura" -> br.paulo.tvlauncher.observer.StartupTrace.relatorio()   // abertura a frio em etapas (StartupTrace.kt)
         "vazamentos" -> LeakWatch.relatorio()   // telas fechadas que continuam na memória (LeakWatch.kt)
+        // Retrato da memória (heap dump comprimido em Android/data/<pacote>/files/diag): quem segura a tela presa. Tem dados
+        // privados: um adb pull e depois retrato_apagar. Só com a TV parada (trava o processo alguns segundos).
+        "retrato" -> LeakWatch.retrato(ctx)
+        "retrato_apagar" -> LeakWatch.apagarRetrato(ctx)
         "vitais" -> VitaisTv.textoAdb(ctx)   // degrau 2: quedas e travadas do launcher por dia (VitaisLocais.kt)
         // Elevação, onda 0: placar dos 7 pilares (JSON + séries cruas); a tela "Como esta TV está indo"; antes e depois da limpeza.
         "placar" -> MedidasTv.textoAdb(ctx)

@@ -154,7 +154,7 @@ It is off by default and needs the resident's consent on the TV: never turn it o
 it asks on screen and only a PHYSICAL remote OK confirms (02/12/2026). While shell lending can run (mode on with plan,
 or the server still up; `RegrasEmprestimo.adbSoDoDono`), a lent app reaches this receiver as adb, so these are refused:
 `PAINEL_PIN`, `OCULTAR`, `EXTRAS` `migration_*`, `hospede_desligar`, `receitas_aplicar`/`receitas_desfazer`, `dormir_apps`,
-`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `canal` with `--es canal` (reading is fine) and `chave` on a
+`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `retrato`, `canal` with `--es canal` (reading is fine) and `chave` on a
 PIN-protected key (`Extras.CHAVES_COM_PIN`; family keys only when turning off). Turn lending off first.
 
 ## Web panel, MCP and tunnel
@@ -235,6 +235,8 @@ which references shaped the result.
 - `uiautomator dump` disconnects accessibility services while it runs: navigate by screenshot.
 - In Developer options, "Revoke authorizations", turning debugging off, etc. drop the adb connection.
 - `pm dump` / `resolve-activity` don't show the Device Owner's persistent preferred activity.
+- `am dumpheap` refuses the launcher (not debuggable). `EXTRAS --es o retrato` dumps the heap from inside the process
+  (gzip in `/sdcard/Android/data/tv.sofaly.launcher/files/diag/`; holds secrets: one `adb pull`, then `retrato_apagar`).
 
 ## Known bugs fixed (don't repeat)
 

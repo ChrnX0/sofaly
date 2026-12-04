@@ -124,6 +124,7 @@ class LauncherApp : Application() {
             }
             // Ideia 47 (TamanhoTexto.kt): o tamanho do texto escolhido, antes do onCreate de cada tela (Android 10+).
             override fun onActivityPreCreated(a: android.app.Activity, salvo: android.os.Bundle?) {
+                if (a is MainActivity) br.paulo.tvlauncher.observer.StartupTrace.marcar("home_ganchos")   // abertura a frio
                 CrossProcessPrefs.refresh()   // no :player, antes de ler qualquer ajuste: busca de novo no dono (CrossProcessPrefs.kt)
                 TamanhoTexto.aplicar(a)
                 AltoContraste.aplicar(a)   // elevação 16.3
