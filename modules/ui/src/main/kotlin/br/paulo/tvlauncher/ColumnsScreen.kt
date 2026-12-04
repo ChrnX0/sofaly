@@ -156,7 +156,7 @@ class ColumnsScreen(private val a: Activity, titulo: String, subtitulo: String? 
                 s.rail.nextFocusRightId = f.id
             }
         }
-        root.viewTreeObserver.addOnGlobalFocusChangeListener { _, now -> onFocus(now) }
+        ouvirFoco()
         val alvo = focus?.let { f -> sections.firstOrNull { isInside(f, it.rows) } }
         show(alvo ?: sections.firstOrNull())
         val first = focus ?: if (single) sections.firstOrNull()?.let { firstRow(it) } else sections.firstOrNull()?.rail
@@ -178,6 +178,25 @@ class ColumnsScreen(private val a: Activity, titulo: String, subtitulo: String? 
 
     /** Refaz o texto da coluna da direita (depois de mudar um valor). */
     fun refresh() = onFocus(a.currentFocus)
+
+    /**
+     * O ouvinte de foco vai no observador da janela só enquanto a tela está nela. recreate() (o Desfazer, a troca de tema)
+     * preserva a janela, e um ouvinte posto direto nela segurava a tela velha para sempre (retrato da Sala, 04/12/2026:
+     * WindowListeners). Uma vez só, mesmo com start() chamado de novo.
+     */
+    private val ouvinteFoco = android.view.ViewTreeObserver.OnGlobalFocusChangeListener { _, now -> onFocus(now) }
+    private var ouvindoFoco = false
+    private fun ouvirFoco() {
+        if (ouvindoFoco) return
+        ouvindoFoco = true
+        root.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) { v.viewTreeObserver.addOnGlobalFocusChangeListener(ouvinteFoco) }
+            override fun onViewDetachedFromWindow(v: View) {
+                v.viewTreeObserver.takeIf { it.isAlive }?.removeOnGlobalFocusChangeListener(ouvinteFoco)
+            }
+        })
+        if (root.isAttachedToWindow) root.viewTreeObserver.addOnGlobalFocusChangeListener(ouvinteFoco)
+    }
 
     private fun onFocus(now: View?) {
         if (now == null) return
