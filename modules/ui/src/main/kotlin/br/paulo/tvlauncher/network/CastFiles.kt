@@ -6,7 +6,10 @@ import br.paulo.tvlauncher.cast.CastRelay
 import br.paulo.tvlauncher.cast.CastPlan
 import br.paulo.tvlauncher.cast.CastSession
 import br.paulo.tvlauncher.cast.CastSubtitle
+import br.paulo.tvlauncher.panel.Pastas
 import br.paulo.tvlauncher.player.LegendaAoLado
+import br.paulo.tvlauncher.player.MidiaArmazem
+import br.paulo.tvlauncher.player.MidiaContas
 import java.io.File
 import java.io.InputStream
 
@@ -51,19 +54,61 @@ object CastFiles {
         return job.copy(subtitle = legendaAoLado(f))
     }
 
-    /** A legenda ao lado de [f] já publicada, ou null (não é vídeo, não há, é grande demais, ilegível, ASS/SSA ou sem rede). */
+    /** A legenda ao lado de [f] já publicada, ou null (não é vídeo, não há, é grande demais, ilegível ou sem rede). */
     private fun legendaAoLado(f: File): CastSession.Subtitle? = runCatching {
-        if (!CastPlan.contentTypeFor(CastPlan.extensionOf("x:/${f.name}"), live = false).startsWith("video/")) return@runCatching null
+        if (!ehVideo(f.name)) return@runCatching null
         val achada = CastSubtitle.escolher(LegendaAoLado.achar(f.name, f.parentFile?.list()?.toList().orEmpty()), java.util.Locale.getDefault().language)
             ?: return@runCatching null
         val arq = File(f.parentFile, achada.nome)
         if (!arq.isFile || arq.length() > CastSubtitle.MAX_BYTES) return@runCatching null
-        val bytes = CastSubtitle.toVtt(CastSubtitle.decode(arq.readBytes())).toByteArray(Charsets.UTF_8)
-        val url = server.publish(achada.nome.substringBeforeLast('.') + ".vtt", "text/vtt", bytes.size.toLong()) { s ->
-            java.io.ByteArrayInputStream(bytes).also { it.skip(s) }
-        } ?: return@runCatching null
-        CastSession.Subtitle(url, achada.idioma, achada.idioma ?: arq.name)
+        publicarLegenda(achada, arq.readBytes())
     }.getOrNull()
+
+    private fun ehVideo(nome: String) = CastPlan.contentTypeFor(CastPlan.extensionOf("x:/$nome"), live = false).startsWith("video/")
+
+    /** Converte para WebVTT e publica como uma ficha (mesmo servidor, com CORS). Null sem rede. */
+    private fun publicarLegenda(achada: LegendaAoLado.Achada, bytes: ByteArray): CastSession.Subtitle? {
+        val vtt = CastSubtitle.toVtt(CastSubtitle.decode(bytes)).toByteArray(Charsets.UTF_8)
+        val url = server.publish(achada.nome.substringBeforeLast('.') + ".vtt", "text/vtt", vtt.size.toLong()) { s ->
+            java.io.ByteArrayInputStream(vtt).also { it.skip(s) }
+        } ?: return null
+        return CastSession.Subtitle(url, achada.idioma, achada.idioma ?: achada.nome)
+    }
+
+    /**
+     * Arquivo de uma conta de pasta (SMB, FTP, SFTP, NFS, nuvem) ou do aparelho, pelo mesmo endereço que o VOD toca (`arq://`, `smb://`,
+     * `file://`). Bloqueia (lista a pasta, lê a legenda): chamar fora da thread da tela. A pasta é aberta de novo a CADA pedido do
+     * Chromecast (ele faz vários, com faixa de bytes, ao mesmo tempo) e fechada ao fim dele. Null = não dá (formato, sem rede, sem conta).
+     */
+    fun paraJobEndereco(ctx: android.content.Context, endereco: String, titulo: String?): CastSession.Job? {
+        Pastas.lerUri(endereco)?.let { (id, caminho) ->
+            val conta = MidiaArmazem.conta(ctx, id) ?: return null
+            val nome = caminho.substringAfterLast('/'); val pasta = caminho.substringBeforeLast('/', "")
+            if (!CastPlan.localFileOk(nome)) return null
+            val tamanho = Pastas.abrir(conta).use { it.tamanho(caminho) }
+            val job = paraJob(nome, tamanho, titulo) { s ->
+                val p = Pastas.abrir(conta)
+                val i = try { p.ler(caminho, s) } catch (e: Exception) { p.close(); throw e }
+                object : java.io.FilterInputStream(i) { override fun close() { try { super.close() } finally { p.close() } } }
+            } ?: return null
+            val legenda = runCatching {
+                if (!ehVideo(nome)) return@runCatching null
+                Pastas.abrir(conta).use { p ->
+                    val achada = CastSubtitle.escolher(LegendaAoLado.achar(nome, p.listar(pasta).filter { !it.pasta }.map { it.nome }), java.util.Locale.getDefault().language)
+                        ?: return@use null
+                    val cam = MidiaContas.juntar(pasta, achada.nome)
+                    if (p.tamanho(cam) > CastSubtitle.MAX_BYTES) return@use null
+                    publicarLegenda(achada, p.ler(cam, 0).use { it.readBytes() })
+                }
+            }.getOrNull()
+            return job.copy(subtitle = legenda)
+        }
+        if (Pastas.arquivoLocalPermitido(endereco)) {
+            val f = File(android.net.Uri.parse(endereco).path ?: return null)
+            return paraJob(f, titulo)
+        }
+        return null
+    }
 
     /**
      * O mesmo [job] sem credencial no endereço: se o endereço leva usuário e senha de lista ([CastRelay.needsRelay]), o Chromecast
