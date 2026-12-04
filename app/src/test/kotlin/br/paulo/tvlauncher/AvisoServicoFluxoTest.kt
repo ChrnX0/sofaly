@@ -6,9 +6,8 @@ import android.net.NetworkCapabilities
 import br.paulo.tvlauncher.home.HomeCards
 import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.settings.Extras
-import com.sun.net.httpserver.HttpServer
 import java.net.InetAddress
-import java.net.InetSocketAddress
+import java.net.ServerSocket
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -35,15 +34,29 @@ import org.robolectric.shadows.ShadowNetworkCapabilities
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class AvisoServicoFluxoTest {
     private val ctx get() = RuntimeEnvironment.getApplication()
-    private lateinit var firme: HttpServer
-    private lateinit var instavel: HttpServer
+    private lateinit var firme: Servidor
+    private lateinit var instavel: Servidor
     @Volatile private var statusInstavel = 200
 
-    private fun servidor(status: () -> Int): HttpServer = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0).apply {
-        createContext("/") { ex -> ex.sendResponseHeaders(status(), -1); ex.close() }
-        start()
+    /** Servidor HTTP mínimo: lê o pedido e devolve só o código de status (o que o teste de serviço usa). */
+    private class Servidor(private val status: () -> Int) {
+        private val socket = ServerSocket(0, 50, InetAddress.getLoopbackAddress())
+        val porta get() = socket.localPort
+        private val fio = Thread {
+            while (!socket.isClosed) {
+                try {
+                    socket.accept().use { c ->
+                        val r = c.getInputStream().bufferedReader()
+                        while (true) { val l = r.readLine() ?: break; if (l.isEmpty()) break }
+                        c.getOutputStream().write("HTTP/1.1 ${status()} X\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                    }
+                } catch (_: Exception) { }
+            }
+        }.apply { isDaemon = true; start() }
+        fun stop(@Suppress("UNUSED_PARAMETER") x: Int = 0) { socket.close() }
     }
-    private fun url(s: HttpServer) = "http://127.0.0.1:${s.address.port}"
+    private fun servidor(status: () -> Int) = Servidor(status)
+    private fun url(s: Servidor) = "http://127.0.0.1:${s.porta}"
 
     private fun redeValidada(valida: Boolean) {
         val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
