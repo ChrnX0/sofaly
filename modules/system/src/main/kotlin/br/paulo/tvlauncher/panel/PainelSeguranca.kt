@@ -410,6 +410,26 @@ object ChecagensPainel {
         return o == "http://$h" || ((h.endsWith(":$PORTA_HTTPS") || h.endsWith(":$PORTA_HTTPS_CASA")) && o == "https://$h")
     }
 
+    /** Cookie da sessão por http (8080). */
+    const val COOKIE_HTTP = "painel_sessao"
+    /** Cookie da sessão por https: outro nome, com o prefixo __Secure- (o navegador só aceita com Secure e por https). */
+    const val COOKIE_HTTPS = "__Secure-painel_sessao"
+
+    /**
+     * Nome do cookie da sessão desta conexão. Cookie não separa portas: o do https 8444 iria também em texto puro para
+     * o http 8080 (qualquer um na Wi-Fi força esse pedido). Com nomes diferentes, o do https é Secure e nunca sai por
+     * http, e um não sobrescreve o outro (04/12/2026, revisão de segurança do painel).
+     */
+    fun nomeCookie(seguro: Boolean): String = if (seguro) COOKIE_HTTPS else COOKIE_HTTP
+
+    /** A conexão chegou cifrada? A porta https de casa, ou o Host do Tailscale (o túnel decifra e repassa em http). */
+    fun conexaoSegura(socketHttps: Boolean, host: String?, nomesHttps: Set<String>): Boolean =
+        socketHttps || viaHttps(host, nomesHttps)
+
+    /** Ajusta um Set-Cookie do painel para a conexão: no https vai com o nome __Secure- e o atributo Secure. */
+    fun cookieDaConexao(setCookie: String, seguro: Boolean): String =
+        if (!seguro || !setCookie.startsWith("$COOKIE_HTTP=")) setCookie else "__Secure-$setCookie; Secure"
+
     /** Porta em que o túnel (tunel/main.go, opção "rede Tailscale") atende o painel com HTTPS de verdade. */
     const val PORTA_HTTPS = 8443
 

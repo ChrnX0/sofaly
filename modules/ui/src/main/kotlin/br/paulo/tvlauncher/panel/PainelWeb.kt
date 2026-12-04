@@ -75,7 +75,7 @@ import org.json.JSONObject
  */
 object PainelWeb {
     internal const val TAG = "TvLauncher.Painel"
-    const val COOKIE = "painel_sessao"
+    const val COOKIE = ChecagensPainel.COOKIE_HTTP
     internal const val LIMITE_CORPO = 4 * 1024   // login e ações: corpo pequeno
     private const val TEMPO_LEITURA_MS = 15_000
     private const val PRAZO_TLS_MS = 10_000L
@@ -443,12 +443,23 @@ object PainelWeb {
 
     // ---------------------------------------------------------------- atender uma requisição
 
+    /** O token da sessão deste pedido: o cookie do http ou o do https, conforme a conexão (um não vale no outro). */
+    internal fun tokenDe(req: Requisicao, https: Boolean): String? = PainelHttp.cookie(req.cabecalho("cookie"),
+        ChecagensPainel.nomeCookie(ChecagensPainel.conexaoSegura(https, req.cabecalho("host"), nomesHttps())))
+
     /** [arquivo] != null: o corpo é esse arquivo, mandado aos pedaços (download da aba Arquivos). */
     internal class Resposta(val codigo: Int, val tipo: String?, val corpo: ByteArray, val extras: Map<String, String> = emptyMap(),
                            val arquivo: File? = null, val fluxo: ((java.io.OutputStream) -> Unit)? = null,
                            val range: String? = null,   // cabeçalho Range do pedido, para arquivo (vídeo pula para o meio)
                            /** Fluxo que também LÊ (WebSocket do celular, PanelStream): fica parado este tempo sem dado = fim. 0 = sem prazo. */
-                           val leituraMs: Int = 0)
+                           val leituraMs: Int = 0) {
+        /** Na conexão cifrada, o Set-Cookie da sessão sai com o nome __Secure- e Secure. */
+        fun paraConexao(seguro: Boolean): Resposta {
+            val c = extras["Set-Cookie"] ?: return this
+            if (!seguro) return this
+            return Resposta(codigo, tipo, corpo, extras + ("Set-Cookie" to ChecagensPainel.cookieDaConexao(c, true)), arquivo, fluxo, range, leituraMs)
+        }
+    }
 
     /** Rotas que recebem o corpo como fluxo, direto para o disco (arquivo de vários GB não cabe na memória). */
     private val ROTAS_FLUXO = setOf("/api/arquivos/enviar", "/api/apps/instalar", "/api/fotos/enviar", "/api/videos/enviar", "/api/perfil/foto")
@@ -491,8 +502,8 @@ object PainelWeb {
                         !ChecagensPainel.jsonRaso(req.corpoTexto()) -> erro(400, "JSON inválido")
                     else -> try {
                         // Sofy (lição do #931): rota que já pediu o PIN não pode dar certo depois sem ele. Só observa.
-                        val elevada = sessoes.elevada(PainelHttp.cookie(req.cabecalho("cookie"), COOKIE))
-                        rotear(req, ip, https).also { r ->
+                        val elevada = sessoes.elevada(tokenDe(req, https))
+                        rotear(req, ip, https).paraConexao(ChecagensPainel.conexaoSegura(https, req.cabecalho("host"), nomesHttps())).also { r ->
                             runCatching { br.paulo.tvlauncher.observer.SofyLessonsTv.panelSaw(app, req.metodo, req.caminho, r.codigo, r.corpo, elevada) {
                                 if (req.caminho in ROTAS_FLUXO) null else req.corpoTexto() } }
                         }
@@ -661,8 +672,9 @@ object PainelWeb {
 
     // ---------------------------------------------------------------- login
 
-    // Sem "Secure" mesmo no HTTPS do Tailscale: o nome .ts.net também abre em http :8080, e um cookie Secure do mesmo
-    // nome faria o navegador descartar o login por http (laço de PIN). Os dois caminhos já vão cifrados pelo Tailscale.
+    // Os dois helpers abaixo fazem o cookie do http (nome simples). Na conexão cifrada o [paraConexao] troca para o nome
+    // __Secure- com Secure (ChecagensPainel.cookieDaConexao): outro nome, então um não sobrescreve o outro e o login por
+    // http continua funcionando mesmo com sessão aberta no https (o laço de PIN que o "Secure" de nome único causava).
     internal fun cookieSessao(token: String) = mapOf("Set-Cookie" to "$COOKIE=$token; Path=/; HttpOnly; SameSite=Strict")
     internal fun cookieApagado() = mapOf("Set-Cookie" to "$COOKIE=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0")
 
