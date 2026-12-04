@@ -8,9 +8,9 @@
     <string name="bkn_senha">Heslo zálohy</string>
     <string name="bkn_senha_ok">nastaveno</string>
     <string name="bkn_senha_falta">nenastaveno</string>
-    <string name="bkn_senha_nova">Heslo zálohy (8 nebo více znaků)</string>
+    <string name="bkn_senha_nova">Heslo zálohy (12 nebo více znaků)</string>
     <string name="bkn_senha_repetir">Zadejte heslo znovu</string>
-    <string name="bkn_senha_curta">Heslo musí mít 8 až 128 znaků.</string>
+    <string name="bkn_senha_curta">Heslo musí mít 12 až 128 znaků.</string>
     <string name="bkn_senha_diferente">Hesla se neshodovala.</string>
     <string name="bkn_senha_gravada">Heslo uloženo. Uschovejte ho na bezpečném místě.</string>
     <string name="bkn_senha_erro">Heslo se nepodařilo uložit.</string>

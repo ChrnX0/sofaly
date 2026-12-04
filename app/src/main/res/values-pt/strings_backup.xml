@@ -9,9 +9,9 @@
     <string name="bkn_senha">Senha do backup</string>
     <string name="bkn_senha_ok">definida</string>
     <string name="bkn_senha_falta">não definida</string>
-    <string name="bkn_senha_nova">Senha do backup (8 ou mais caracteres)</string>
+    <string name="bkn_senha_nova">Senha do backup (12 ou mais caracteres)</string>
     <string name="bkn_senha_repetir">Digite a senha de novo</string>
-    <string name="bkn_senha_curta">A senha precisa ter de 8 a 128 caracteres.</string>
+    <string name="bkn_senha_curta">A senha precisa ter de 12 a 128 caracteres.</string>
     <string name="bkn_senha_diferente">As duas senhas não bateram.</string>
     <string name="bkn_senha_gravada">Senha gravada. Anote em lugar seguro.</string>
     <string name="bkn_senha_erro">Não consegui gravar a senha.</string>

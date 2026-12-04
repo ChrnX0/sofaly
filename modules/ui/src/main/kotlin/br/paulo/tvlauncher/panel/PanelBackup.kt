@@ -30,7 +30,7 @@ internal fun PainelWeb.restaurar(req: Requisicao, token: String?, ip: String): R
 internal fun PainelWeb.backupCompleto(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val senha = corpoJson(req)?.optString("senha") ?: return erro(400, "JSON inválido")
-    if (!CofreBackup.senhaValida(senha)) return erro(400, "a senha do backup precisa ter de 8 a 128 caracteres")
+    if (!CofreBackup.senhaNovaValida(senha)) return erro(400, "a senha nova do backup precisa ter de 12 a 128 caracteres")
     val texto = try { BackupCompleto.exportar(app, senha) } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, "baixar backup completo", "falhou: ${e.javaClass.simpleName}")
         return erro(500, "não consegui montar o backup (${e.javaClass.simpleName})")
@@ -140,8 +140,8 @@ internal fun PainelWeb.backupNoturnoConfig(req: Requisicao, token: String?, ip: 
             }
         }
     } else null
-    val senha = if (o.has("senha")) o.optString("senha").takeIf { CofreBackup.senhaValida(it) }
-        ?: return erro(400, "a senha do backup precisa ter de 8 a 128 caracteres") else null
+    val senha = if (o.has("senha")) o.optString("senha").takeIf { CofreBackup.senhaNovaValida(it) }
+        ?: return erro(400, "a senha nova do backup precisa ter de 12 a 128 caracteres") else null
     if (senha != null) {
         if (!BackupNoturno.definirSenha(app, senha)) return erro(500, "não consegui guardar a senha na TV")
         PainelArmazem.registrar(app, ip, "backup noturno: senha nova", "ok")   // nunca a senha no registro

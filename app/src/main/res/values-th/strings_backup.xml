@@ -8,9 +8,9 @@
     <string name="bkn_senha">รหัสผ่านสำรองข้อมูล</string>
     <string name="bkn_senha_ok">ตั้งแล้ว</string>
     <string name="bkn_senha_falta">ยังไม่ได้ตั้ง</string>
-    <string name="bkn_senha_nova">รหัสผ่านสำรองข้อมูล (8 ตัวอักษรขึ้นไป)</string>
+    <string name="bkn_senha_nova">รหัสผ่านสำรองข้อมูล (12 ตัวอักษรขึ้นไป)</string>
     <string name="bkn_senha_repetir">พิมพ์รหัสผ่านอีกครั้ง</string>
-    <string name="bkn_senha_curta">รหัสผ่านต้องมี 8 ถึง 128 ตัวอักษร</string>
+    <string name="bkn_senha_curta">รหัสผ่านต้องมี 12 ถึง 128 ตัวอักษร</string>
     <string name="bkn_senha_diferente">รหัสผ่านทั้งสองไม่ตรงกัน</string>
     <string name="bkn_senha_gravada">บันทึกรหัสผ่านแล้ว เก็บไว้ในที่ปลอดภัย</string>
     <string name="bkn_senha_erro">บันทึกรหัสผ่านไม่ได้</string>

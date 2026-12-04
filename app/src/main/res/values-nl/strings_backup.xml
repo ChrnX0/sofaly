@@ -8,9 +8,9 @@
     <string name="bkn_senha">Back-upwachtwoord</string>
     <string name="bkn_senha_ok">ingesteld</string>
     <string name="bkn_senha_falta">niet ingesteld</string>
-    <string name="bkn_senha_nova">Back-upwachtwoord (8 of meer tekens)</string>
+    <string name="bkn_senha_nova">Back-upwachtwoord (12 of meer tekens)</string>
     <string name="bkn_senha_repetir">Typ het wachtwoord nog eens</string>
-    <string name="bkn_senha_curta">Het wachtwoord moet 8 tot 128 tekens hebben.</string>
+    <string name="bkn_senha_curta">Het wachtwoord moet 12 tot 128 tekens hebben.</string>
     <string name="bkn_senha_diferente">De twee wachtwoorden kwamen niet overeen.</string>
     <string name="bkn_senha_gravada">Wachtwoord opgeslagen. Bewaar het op een veilige plek.</string>
     <string name="bkn_senha_erro">Kon het wachtwoord niet opslaan.</string>

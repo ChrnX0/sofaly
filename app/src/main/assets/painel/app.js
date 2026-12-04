@@ -1136,7 +1136,7 @@ $('btnEnviarMudarTv').addEventListener('click', async () => {
 $('btnBaixarCompleto').addEventListener('click', async () => {
   const status = $('statusBaixarCompleto');
   const senha = $('senhaBackupCompleto').value;
-  if (senha.length < 8) { mostrar(status, 'Escolha uma senha com 8 ou mais caracteres.'); return; }
+  if (senha.length < 12) { mostrar(status, 'Escolha uma senha com 12 ou mais caracteres.'); return; }
   mostrar(status, '');
   // Leva segredos: a TV pede o PIN de novo. O pedido é POST (a senha vai no corpo, nunca no endereço).
   const r = await confirmar('Baixar backup completo?',
@@ -1342,7 +1342,7 @@ $('destinoNoturno').addEventListener('change', async () => {
 $('btnSenhaNoturno').addEventListener('click', async () => {
   const status = $('statusNoturno');
   const senha = $('senhaNoturno').value;
-  if (senha.length < 8) { mostrar(status, 'Escolha uma senha com 8 ou mais caracteres.'); return; }
+  if (senha.length < 12) { mostrar(status, 'Escolha uma senha com 12 ou mais caracteres.'); return; }
   mostrar(status, '');
   const r = await confirmar('Guardar a senha do backup noturno?',
     'As próximas cópias saem trancadas com esta senha. Anote-a: sem ela não dá para restaurar.',

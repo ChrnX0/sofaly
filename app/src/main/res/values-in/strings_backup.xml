@@ -9,9 +9,9 @@
     <string name="bkn_senha">Kata sandi cadangan</string>
     <string name="bkn_senha_ok">diatur</string>
     <string name="bkn_senha_falta">belum diatur</string>
-    <string name="bkn_senha_nova">Kata sandi cadangan (8 karakter atau lebih)</string>
+    <string name="bkn_senha_nova">Kata sandi cadangan (12 karakter atau lebih)</string>
     <string name="bkn_senha_repetir">Ketik kata sandi lagi</string>
-    <string name="bkn_senha_curta">Kata sandi harus 8 sampai 128 karakter.</string>
+    <string name="bkn_senha_curta">Kata sandi harus 12 sampai 128 karakter.</string>
     <string name="bkn_senha_diferente">Kedua kata sandi tidak cocok.</string>
     <string name="bkn_senha_gravada">Kata sandi disimpan. Simpan di tempat aman.</string>
     <string name="bkn_senha_erro">Tidak bisa menyimpan kata sandi.</string>

@@ -9,9 +9,9 @@
     <string name="bkn_senha">备份密码</string>
     <string name="bkn_senha_ok">已设置</string>
     <string name="bkn_senha_falta">未设置</string>
-    <string name="bkn_senha_nova">备份密码（8 个字符或以上）</string>
+    <string name="bkn_senha_nova">备份密码（12 个字符或以上）</string>
     <string name="bkn_senha_repetir">再次输入密码</string>
-    <string name="bkn_senha_curta">密码需要 8 到 128 个字符。</string>
+    <string name="bkn_senha_curta">密码需要 12 到 128 个字符。</string>
     <string name="bkn_senha_diferente">两次输入的密码不一致。</string>
     <string name="bkn_senha_gravada">密码已保存。请妥善保管。</string>
     <string name="bkn_senha_erro">无法保存密码。</string>

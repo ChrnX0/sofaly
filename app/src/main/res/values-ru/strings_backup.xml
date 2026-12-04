@@ -9,9 +9,9 @@
     <string name="bkn_senha">Пароль копии</string>
     <string name="bkn_senha_ok">задан</string>
     <string name="bkn_senha_falta">не задан</string>
-    <string name="bkn_senha_nova">Пароль копии (8 символов или больше)</string>
+    <string name="bkn_senha_nova">Пароль копии (12 символов или больше)</string>
     <string name="bkn_senha_repetir">Введите пароль ещё раз</string>
-    <string name="bkn_senha_curta">Пароль должен содержать от 8 до 128 символов.</string>
+    <string name="bkn_senha_curta">Пароль должен содержать от 12 до 128 символов.</string>
     <string name="bkn_senha_diferente">Пароли не совпадают.</string>
     <string name="bkn_senha_gravada">Пароль сохранён. Храните его в надёжном месте.</string>
     <string name="bkn_senha_erro">Не удалось сохранить пароль.</string>

@@ -9,9 +9,9 @@
     <string name="bkn_senha">كلمة مرور النسخة الاحتياطية</string>
     <string name="bkn_senha_ok">معيّنة</string>
     <string name="bkn_senha_falta">غير معيّنة</string>
-    <string name="bkn_senha_nova">كلمة مرور النسخة الاحتياطية (8 أحرف أو أكثر)</string>
+    <string name="bkn_senha_nova">كلمة مرور النسخة الاحتياطية (12 حرفًا أو أكثر)</string>
     <string name="bkn_senha_repetir">اكتب كلمة المرور مجددًا</string>
-    <string name="bkn_senha_curta">يجب أن تكون كلمة المرور من 8 إلى 128 حرفًا.</string>
+    <string name="bkn_senha_curta">يجب أن تكون كلمة المرور من 12 إلى 128 حرفًا.</string>
     <string name="bkn_senha_diferente">كلمتا المرور غير متطابقتين.</string>
     <string name="bkn_senha_gravada">تم حفظ كلمة المرور. احتفظ بها في مكان آمن.</string>
     <string name="bkn_senha_erro">تعذّر حفظ كلمة المرور.</string>
