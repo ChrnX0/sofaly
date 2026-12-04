@@ -230,6 +230,9 @@ dependencies {
     // Testes que rodam no computador (gradlew testReleaseUnitTest), sem TV: a parte do painel no navegador que não
     // usa o Android (PainelHttp, PainelSeguranca). Não entra no APK.
     testImplementation("junit:junit:4.13.2")
+    // Shark (LeakCanary, Apache 2.0), só nos testes: diz quem segura uma tela fechada (HomeRecriadaSoltaTest) e lê o
+    // retrato da TV (RetratoVazamentosTest, -Pretrato=<arquivo>). Não entra no APK.
+    testImplementation("com.squareup.leakcanary:shark-android:2.14")
     // O org.json do android.jar é só casca nos testes do computador ("Stub!"): a IA (ComandosIa) precisa do de verdade.
     // É o org.json do próprio Android (libcore, Apache-2.0), não o da Maven: os dois diferem ("[1,]", "/" escapado,
     // optString de null), e o teste tem de ver o que a TV roda (refatoração G, 02/12/2026).
@@ -279,7 +282,8 @@ tasks.withType<Test>().configureEach {
     systemProperty("telas.submenus.so", (project.findProperty("submenusSo") ?: "").toString())
     systemProperty("telas.comdados", project.hasProperty("comDados").toString())   // telas que só abrem com dados (TelasComDadosTest)
     systemProperty("telas.loja", project.hasProperty("lojaPlay").toString())   // capturas da Play Store com hora real (PlayStoreShotsTest, 03/12/2026)
-    systemProperty("telas.recriar", project.hasProperty("recriar").toString())   // com -PcomDados: refaz cada tela do estado guardado e solta memória (caça 02/12/2026)
+    systemProperty("telas.recriar", project.hasProperty("recriar").toString())
+    systemProperty("retrato", (project.findProperty("retrato") ?: "").toString())   // heap dump da TV (EXTRAS --es o retrato) para o RetratoVazamentosTest   // com -PcomDados: refaz cada tela do estado guardado e solta memória (caça 02/12/2026)
     // Perfil de abertura (04/12/2026, StartupProfileTest): com -Ptelas -PstartupProfile o teste lista as classes que a HOME
     // carregou (log de carga da JVM, -Xlog) e regrava app/src/main/baselineProfiles/.
     systemProperty("perfil.inicio", project.hasProperty("startupProfile").toString())
