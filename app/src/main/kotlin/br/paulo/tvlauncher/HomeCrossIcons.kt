@@ -58,13 +58,16 @@ internal fun MainActivity.icApp(item: Item) = iconesAppCruz.getOrPut(item) {
         ?: item.icone.constantState?.newDrawable(resources) ?: item.icone
 }
 
+/** O ícone da cruz de [item] ainda falta no estilo escolhido (e há cruz). */
+internal fun MainActivity.precisaIconeCruz(item: Item) = cruz != null && iconeCruzApp[item.pacote]?.first != estiloAppCruz
+
 /**
  * Faz o ícone de [item] no estilo escolhido (roda na fila dos apps). Banner: a arte de TV em 16:9 com cantos
  * arredondados, ou o ícone sobre a cor dele quando o app não tem banner. Redondo: o ícone num círculo. Solto: o
  * traço do ícone sem fundo (sem traço legível, o redondo). Tamanho: o do ícone grande da cruz, em pixels da TV.
  */
 internal fun MainActivity.prepararIconeCruz(item: Item) {
-    if (cruz == null || iconeCruzApp[item.pacote]?.first == estiloAppCruz) return
+    if (!precisaIconeCruz(item)) return
     // Ícone de pacote (ou trocado à mão): só o banner usa (vence a arte do app); HomeAppArt desenha (HOME passo 2).
     val doPacote = if (estiloAppCruz == LayoutHome.IconeAppCruz.BANNER && item.pacote in MainActivity.iconeDePacote)
         CustomIcons.icone(this, item.pacote, null) else null

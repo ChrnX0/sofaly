@@ -61,13 +61,28 @@ internal fun MainActivity.lerCapa(pacote: String, icone: Drawable?): Pair<Bitmap
 
 internal fun MainActivity.mostrarCapaDoApp(pacote: String, icone: Drawable?) {
     capaPedida = pacote
+    synchronized(capasRecentes) { br.paulo.tvlauncher.home.CoverKeep.touch(capasRecentes, pacote) }
     val pronta = capas[pacote]
     if (pronta != null) { capa.mostrar(pronta.first, if (pronta.first == null) pronta.second else null); return }
-    // Ainda não lida (app novo, ou a leitura antecipada não chegou nele): lê fora e mostra se o foco ainda for dele.
+    // Ainda não lida (app novo, a leitura antecipada não chegou nele, ou a capa saiu por apararCapas): lê fora e mostra
+    // se o foco ainda for dele.
     filaApps.execute {
         val (img, cores) = lerCapa(pacote, icone)
         ui.post { if (!isDestroyed && capaPedida == pacote) capa.mostrar(img, if (img == null) cores else null) }
+        apararCapas()
     }
+}
+
+/**
+ * Solta as capas com imagem que não ficam (04/12/2026, CoverKeep: as últimas em foco, as mais usadas e a do jogo do
+ * card Jogos). Só a imagem pesa: capa sem banner (só as cores) fica. Roda na fila dos apps, depois dos ícones da cruz,
+ * que desenham o banner a partir da capa (preencherApps lê de novo as que faltam antes de fazê-los).
+ */
+internal fun MainActivity.apararCapas() {
+    val manter = synchronized(capasRecentes) {
+        br.paulo.tvlauncher.home.CoverKeep.keep(capasRecentes.toList(), capasPorUso, ultimoJogo?.first)
+    }
+    for ((p, c) in capas) if (c.first != null && p !in manter) capas.remove(p)
 }
 
 internal fun MainActivity.preencherContinuar() {
