@@ -205,6 +205,9 @@ class MainActivity : Activity() {
     internal lateinit var conteudo: FrameLayout          // tudo menos o fundo e a capa: sobe quando o foco vai para o Continuar
     // Banner (ou cor) por pacote, lido uma vez e FORA da thread da tela (06/11: ler na hora do foco engasgava a HOME).
     internal val capas = java.util.concurrent.ConcurrentHashMap<String, Pair<Bitmap?, IntArray>>()
+    /** Últimos apps com a capa em foco e os apps por uso (o mais usado primeiro): quais capas ficam (CoverKeep, apararCapas). */
+    internal val capasRecentes = ArrayList<String>()
+    @Volatile internal var capasPorUso: List<String> = emptyList()
     // Arte do último filme e da última série no fundo (12/11/2026): endereço -> imagem, para não baixar/decodificar de novo
     // a cada volta à HOME. E a ficha curta deles, para o destaque (lidas em preencherContinuar, fora da tela).
     internal val arteAtalho = java.util.concurrent.ConcurrentHashMap<IconeApp.Tipo, Pair<String, Bitmap>>()
