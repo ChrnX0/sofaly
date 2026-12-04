@@ -12,12 +12,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.ConscryptMode
 
 /**
  * "Mudanças recentes" dizia só "Configurações, Ajuste" (Revisão, 04/12/2026): o passo agora leva o nome da linha com o
  * foco ("Configurações › Tema"), e a lista abre com o foco na mudança mais nova, não na rolagem sem nome.
  */
 @RunWith(RobolectricTestRunner::class)
+@ConscryptMode(ConscryptMode.Mode.OFF)
 class MudancasComNomeTest {
     @Test fun nomeEhOPrimeiroTextoVisivelDaLinha() {
         val a = Robolectric.buildActivity(Activity::class.java).setup().get()
