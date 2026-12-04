@@ -1,0 +1,56 @@
+# Teto de textos copiados do inglês, por língua (TraducoesFaltandoTest.nenhumaLinguaCopiaMaisDoIngles). Só pode baixar.
+# Conta <string> com o mesmo texto do inglês e 3+ letras seguidas. Muitos são legítimos (marcas, siglas, cognatos:
+# 'Menu', 'Chromecast', 'Hotspot'); o teto só impede que cópias novas entrem sem tradução. Contado em 04/12/2026.
+# Uma linha em branco entre as línguas: assim PRs de línguas vizinhas não entram em conflito.
+
+values-ar=30
+
+values-cs=70
+
+values-da=139
+
+values-de=125
+
+values-el=44
+
+values-es=79
+
+values-fi=55
+
+values-fr=109
+
+values-hi=32
+
+values-hu=47
+
+values-in=101
+
+values-it=95
+
+values-ja=23
+
+values-ko=24
+
+values-nb=113
+
+values-nl=147
+
+values-pl=65
+
+values-pt-rPT=62
+
+values-ro=96
+
+values-ru=24
+
+values-sv=100
+
+values-th=36
+
+values-tr=45
+
+values-uk=27
+
+values-vi=48
+
+values-zh-rCN=22
