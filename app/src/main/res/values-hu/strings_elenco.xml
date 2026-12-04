@@ -21,6 +21,8 @@
     <!-- Ideia 91: idade máxima no modo infantil (Classificacao) -->
     <string name="idade_titulo">Maximális életkor gyerekmódban</string>
     <string name="idade_det">Az eddig az életkorig besorolt filmek és sorozatok bármely kategóriából megjelennek (TMDB-besorolás). A besorolás nélküliek csak a gyerekkategóriákban.</string>
+    <string name="idade_det_trakt">Az eddig az életkorig besorolt filmek és sorozatok bármely kategóriából megjelennek (amerikai besorolás a Trakttól). A besorolás nélküliek csak a gyerekkategóriákban.</string>
+    <string name="idade_det_sem_fonte">Ez a verzió nem tudja ellenőrizni a korhatárt (nincs besorolási szolgáltatás): csak a gyerekkategóriák címei jelennek meg.</string>
     <string name="idade_so_categorias">Csak gyerekkategóriák</string>
     <string name="idade_livre">Minden korosztály</string>
     <string name="idade_anos">%1$d éves korig</string>

@@ -662,7 +662,7 @@
     <string name="fp_pedindo">Pidiendo un código a Google…</string>
     <string name="fp_passos">1. En tu teléfono, abre %1$s (o apunta la cámara al código de la derecha).\n2. Inicia sesión con una cuenta de Google que esté en esta TV y escribe:\n\n%2$s\n\nEsta pantalla sigue sola. Este inicio de sesión solo se usa para traer la foto.</string>
     <string name="fp_ok">Listo: la foto de %1$s ya está en el botón del perfil.</string>
-    <string name="fp_sem_foto">Sesión iniciada como %1$s, pero no se pudo guardar la foto. Inténtalo de nuevo o envía una foto desde el panel web (pestaña Fotos del protector).</string>
+    <string name="fp_sem_foto">Sesión iniciada como %1$s, pero no se pudo guardar la foto. Inténtalo de nuevo o elige una imagen aquí: Panel web › Ajustes › TV y películas › Perfiles de la TV.</string>
     <string name="fp_falha">No funcionó: %1$s</string>
     <string name="fp_sem_google">El inicio de sesión de Google aún no está configurado en esta TV.\n\nDos formas de poner una foto en el botón del perfil:\n• Panel web › Ajustes › TV y películas › Perfiles de la TV: elige cualquier imagen de tu teléfono.\n• Configura el inicio de sesión de Google (panel web › Ajustes › Acceso remoto › Inicio de sesión con cuenta de Google) y vuelve aquí para traer la foto de la cuenta.</string>
     <string name="vod_capitulo_n">Capítulo %1$d</string>

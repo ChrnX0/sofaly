@@ -19,6 +19,8 @@
     <string name="anteriormente_ligar">“पिछली बार” सार दिखाएँ</string>
     <string name="idade_titulo">बच्चों के मोड में अधिकतम उम्र</string>
     <string name="idade_det">इस उम्र तक रेटेड फ़िल्में और सीरीज़ किसी भी श्रेणी से दिखती हैं (TMDB रेटिंग)। बिना रेटिंग वाली सिर्फ़ बच्चों की श्रेणियों में।</string>
+    <string name="idade_det_trakt">इस उम्र तक रेटेड फ़िल्में और सीरीज़ किसी भी श्रेणी से दिखती हैं (Trakt से अमेरिकी रेटिंग)। बिना रेटिंग वाली सिर्फ़ बच्चों की श्रेणियों में।</string>
+    <string name="idade_det_sem_fonte">यह संस्करण उम्र नहीं जाँच सकता (कोई रेटिंग सेवा नहीं): सिर्फ़ बच्चों की श्रेणियों के शीर्षक दिखते हैं।</string>
     <string name="idade_so_categorias">सिर्फ़ बच्चों की श्रेणियाँ</string>
     <string name="idade_livre">सभी उम्र</string>
     <string name="idade_anos">%1$d वर्ष तक</string>

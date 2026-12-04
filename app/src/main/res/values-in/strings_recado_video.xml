@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Video dari %1$s</string>
     <string name="vid_mural">mengirim video</string>
-    <string name="vid_onde">Untuk menonton: Setelan › Keluarga › Video keluarga.</string>
+    <string name="vid_onde">Untuk menonton: %1$s.</string>
     <string name="vid_depois">Nanti</string>
     <string name="vid_assistir">Tonton</string>
     <string name="vid_lista">Video keluarga</string>

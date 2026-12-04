@@ -179,7 +179,7 @@ internal fun PainelWeb.backupNoturnoAgora(ip: String): Resposta {
  */
 internal fun PainelWeb.driveConectar(token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
-    if (!LoginGoogle.configurado(app)) return erro(400, "falta o login Google da TV (id e segredo do cliente OAuth, aba Claude)")
+    if (!LoginGoogle.configurado(app)) return erro(400, "falta o login Google da TV (Acesso remoto › Login pela conta Google)")
     loginDrive?.let { if (it.estado == LoginGoogle.Estado.ESPERANDO) it.estado = LoginGoogle.Estado.ERRO }
     val s = try { LoginGoogle.iniciar(app, emptyMap(), LoginGoogle.Finalidade.DRIVE) } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, "Google Drive: conectar", "falhou: ${e.javaClass.simpleName}")

@@ -60,7 +60,7 @@
     <string name="grv_apagar_pergunta">حذف \"%1$s\"؟ لا يمكن التراجع.</string>
     <string name="grv_reserva_secao">بدون ذاكرة USB</string>
     <string name="grv_reserva">مجلد الشبكة</string>
-    <string name="grv_reserva_explica">مكان التسجيل عند عدم توصيل ذاكرة USB (مجلد Windows/NAS من على الشبكة)</string>
+    <string name="grv_reserva_explica">مكان التسجيل عند عدم توصيل ذاكرة USB (مجلد Windows/NAS من شاشة «الشبكة»)</string>
     <string name="grv_nenhuma">لا شيء</string>
     <string name="grv_onde_pergunta">أين يتم التسجيل؟</string>
     <string name="grv_sem_smb">أضف أولاً مجلد شبكة (Windows/NAS أو FTP أو SFTP) في الشبكة.</string>

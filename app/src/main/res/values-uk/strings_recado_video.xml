@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">Відео від %1$s</string>
     <string name="vid_mural">надсилає відео</string>
-    <string name="vid_onde">Щоб переглянути: Налаштування › Родина › Відео родини.</string>
+    <string name="vid_onde">Щоб переглянути: %1$s.</string>
     <string name="vid_depois">Пізніше</string>
     <string name="vid_assistir">Дивитися</string>
     <string name="vid_lista">Відео родини</string>

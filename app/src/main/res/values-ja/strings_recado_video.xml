@@ -3,7 +3,7 @@
 <resources>
     <string name="vid_de">%1$sさんからの動画</string>
     <string name="vid_mural">動画を送りました</string>
-    <string name="vid_onde">見るには：設定 › 家族 › 家族の動画。</string>
+    <string name="vid_onde">見るには：%1$s。</string>
     <string name="vid_depois">あとで</string>
     <string name="vid_assistir">見る</string>
     <string name="vid_lista">家族の動画</string>

@@ -7,7 +7,7 @@
     <string name="drv_nao_conectada">chưa kết nối</string>
     <string name="drv_passos">1. Trên điện thoại, mở %1$s (hoặc hướng camera vào mã bên phải).\n2. Đăng nhập bằng tài khoản Google có trên TV này và nhập:\n\n%2$s\n\n3. Cho phép truy cập Google Drive. TV chỉ thấy các tệp nó tự tạo (thư mục OneTV-backup), không bao giờ thấy phần còn lại của Drive.\n\nMàn hình này sẽ tự tiếp tục.</string>
     <string name="drv_ok">Xong: %1$s đã kết nối. Chọn \"Google Drive\" ở dòng Bản sao thêm để bản sao lưu hằng đêm cũng được gửi đến đó.</string>
-    <string name="drv_sem_google">Đăng nhập Google chưa được thiết lập trên TV này.\n\nHãy thiết lập trong bảng điều khiển web > thẻ Claude (OAuth client của riêng bạn, loại \"TVs and Limited Input devices\"), bật Google Drive API trong cùng dự án Google Cloud rồi quay lại đây.</string>
+    <string name="drv_sem_google">Đăng nhập Google chưa được thiết lập trên TV này.\n\nHãy thiết lập tại đây: bảng điều khiển web › Cài đặt › Truy cập từ xa › Đăng nhập bằng tài khoản Google (OAuth client của riêng bạn, loại \"TVs and Limited Input devices\"), bật Google Drive API trong cùng dự án Google Cloud rồi quay lại đây.</string>
     <string name="drv_desconectar_pergunta">Ngắt kết nối %1$s? Các bản sao đã có trong Google Drive vẫn ở đó; TV ngừng gửi bản mới.</string>
     <string name="drv_desconectar">Ngắt kết nối</string>
     <string name="drv_restaurar">Khôi phục từ Google Drive</string>

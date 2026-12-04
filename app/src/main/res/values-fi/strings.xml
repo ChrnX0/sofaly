@@ -741,7 +741,7 @@
     <string name="fp_pedindo">Pyydetään Googlelta koodia…</string>
     <string name="fp_passos">1. Avaa puhelimella %1$s (tai osoita kameralla oikealla olevaa koodia).\n2. Kirjaudu Google-tilillä, joka on tässä TV:ssä, ja kirjoita:\n\n%2$s\n\nTämä näyttö jatkaa itsestään. Kirjautumista käytetään vain kuvan hakemiseen.</string>
     <string name="fp_ok">Valmis: tilin %1$s kuva on nyt profiilipainikkeessa.</string>
-    <string name="fp_sem_foto">Kirjauduttu tilillä %1$s, mutta kuvaa ei voitu tallentaa. Yritä uudelleen tai lähetä kuva verkkopaneelista (välilehti Näytönsäästäjän kuvat).</string>
+    <string name="fp_sem_foto">Kirjauduttu tilillä %1$s, mutta kuvaa ei voitu tallentaa. Yritä uudelleen tai valitse kuva täältä: Verkkopaneeli › Asetukset › TV ja elokuvat › Television profiilit.</string>
     <string name="fp_falha">Se ei onnistunut: %1$s</string>
     <string name="fp_sem_google">Google-kirjautumista ei ole vielä määritetty tähän TV:hen.\n\nKaksi tapaa laittaa kuva profiilipainikkeeseen:\n• Verkkopaneeli › Asetukset › TV ja elokuvat › Television profiilit: valitse mikä tahansa kuva puhelimestasi.\n• Määritä Google-kirjautuminen (verkkopaneeli › Asetukset › Etäkäyttö › Kirjautuminen Google-tilillä) ja palaa tänne hakemaan tilin kuva.</string>
     <!-- Player sem NextLib (15/11/2026): ideias 2 a 8 -->

@@ -662,7 +662,7 @@
     <string name="fp_pedindo">Pobieranie kodu z Google…</string>
     <string name="fp_passos">1. Na telefonie otwórz %1$s (lub skieruj aparat na kod po prawej).\n2. Zaloguj się kontem Google, które jest na tym telewizorze, i wpisz:\n\n%2$s\n\nTen ekran sam przejdzie dalej. To logowanie służy tylko do pobrania zdjęcia.</string>
     <string name="fp_ok">Gotowe: zdjęcie %1$s jest już na przycisku profilu.</string>
-    <string name="fp_sem_foto">Zalogowano jako %1$s, ale nie udało się zapisać zdjęcia. Spróbuj ponownie lub wyślij zdjęcie z panelu WWW (zakładka Zdjęcia wygaszacza).</string>
+    <string name="fp_sem_foto">Zalogowano jako %1$s, ale nie udało się zapisać zdjęcia. Spróbuj ponownie lub wybierz obraz tutaj: Panel WWW › Ustawienia › TV i filmy › Profile telewizora.</string>
     <string name="fp_falha">Nie zadziałało: %1$s</string>
     <string name="fp_sem_google">Logowanie Google nie jest jeszcze skonfigurowane na tym telewizorze.\n\nDwa sposoby na zdjęcie na przycisku profilu:\n• Panel WWW › Ustawienia › TV i filmy › Profile telewizora: wybierz dowolne zdjęcie z telefonu.\n• Skonfiguruj logowanie Google (panel WWW › Ustawienia › Dostęp zdalny › Logowanie kontem Google) i wróć tu, by pobrać zdjęcie konta.</string>
     <string name="vod_capitulo_n">Rozdział %1$d</string>
