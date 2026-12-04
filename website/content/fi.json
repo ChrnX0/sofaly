@@ -189,8 +189,8 @@
     "dev_title": "Onko sinulla sovellus? Tuo se aloitusnäytölle.",
     "dev_text": "Sofalyssa on jo valmiita kortteja (kuu, kurssit, lähtölaskenta, muistutus). Laajennus on oma Android TV -sovelluksesi, joka lähettää aloitusnäytölle yhden kortin lisää: tilauksen toimitus, tuleva bussi, taloyhtiön tiedote. Ei SDK:ta, ei maksua, ja sovellus pysyy sinun.",
     "dev_link": "Tutustu kehittäjäpakettiin",
-    "plans_title": "Aloita ilmaiseksi. Kasva, kun haluat.",
-    "plans_text": "Basicissa on jo koko aloitusnäyttö, soitin, Kuuntele, Pelaa, herätyskello ja näytönsäästäjä. Pro ja Ultra tuovat lisäksi puhelimen, kodin ja perheen.",
+    "plans_title": "Kaikki on toistaiseksi ilmaista.",
+    "plans_text": "Ei tiliä, ei mainoksia eikä mitään maksettavaa: kaikki toiminnot ovat käytössä.",
     "plans_link": "Vertaile tilauksia",
     "faq_title": "Nopeat kysymykset",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Onko mainoksia?",
-        "Ei, ei edes ilmaisessa tilauksessa. Sofaly ei myy mainoksia eikä seuraa, mitä katsot."
+        "Ei. Sofaly ei myy mainoksia eikä seuraa, mitä katsot."
       ],
       [
         "Tuleeko sen mukana kanavia tai elokuvia?",
@@ -313,7 +313,7 @@
     "themes": [
       "Teemat ja taustat",
       "Tumma, kohdistetun sisällön kuvalla. Galleria, joka päivä uudella The Metin maalauksella. Oikea taivas, satelliittikuvalla ja kartalla. Tai oma tausta, kuva tai video. Laajennustaustat toimivat myös, kuten Overflightin ilmakuvat.",
-      "Tumma, Galleria, Oikea taivas ja Oma taustani Basicissa; muut Prossa."
+      "Asetukset › Aloitusnäyttö."
     ],
     "icons": [
       "Kuvakkeet, joista pidät",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Ei mainoksia lainkaan",
-      "Ei ilmaisessa tilauksessa, ei yhtään sponsoroitua nostoa. Näyttö on sinun.",
+      "Ei sponsoroituja nostoja. Näyttö on sinun.",
       "Aina."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Et koskaan piirrä aloitusnäytölle: lähetät tekstin ja värin, Sofaly piirtää.",
       "Sofaly ei koskaan lähetä sinulle mitään henkilön sovelluksista, tileistä tai siitä, mitä hän katsoo.",
-      "Laajennukset kuuluvat Pro-tilaukseen, ja henkilö valitsee, mitkä näkyvät."
+      "Käyttäjä valitsee, mitkä laajennukset näkyvät televisiossa."
     ],
     "soon_title": "Tulossa pian",
     "soon_text": "Taustalaajennukset ja laajennusesittely suoraan TV:ssä.",

@@ -149,7 +149,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Quick panel.** Wi-Fi, Bluetooth, sleep timer, sound output, alarm, profiles, notifications and the shopping list, from any app. <sub>Hold BACK.</sub>
 - **Your remote, your rules.** HOME always comes back to Sofaly. Holding BACK opens the quick panel, holding HOME opens the House, and holding OK on an app opens its menu. <sub>A key tester shows every button the TV receives.</sub>
 - **Now playing.** An island at the top with the cover and title of what's playing. OK pauses or resumes, holding OK opens the app. <sub>Turn it on in Home screen › More options.</sub>
-- **Themes and backgrounds.** Dark, with the art of what's in focus. Gallery, with a painting from The Met every day. Real sky, with satellite and map. Or a background of your own, photo or video. Plugin backgrounds work too, like the aerial footage from Overflight. <sub>Dark, Gallery, Real sky and My background in Basic; the others in Pro.</sub>
+- **Themes and backgrounds.** Dark, with the art of what's in focus. Gallery, with a painting from The Met every day. Real sky, with satellite and map. Or a background of your own, photo or video. Plugin backgrounds work too, like the aerial footage from Overflight. <sub>Settings › Home screen.</sub>
 - **Icons you like.** Use an icon pack from Play or change a single app's icon, one by one. <sub>Hold OK on the app › Change icon.</sub>
 - **Animations that fit your TV.** Strong TVs animate everything; simpler ones animate only what you picked and slow down by themselves when frames drop. <sub>Settings › Screen and power.</sub>
 - **Moon phase.** Tonight's moon and how much of it is lit, worked out on the TV itself, with no internet. <sub>In the forecast, on the screensaver and on the weather icon at night. Settings › Home screen.</sub>
@@ -321,7 +321,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>Privacy</b> · No ads, no tracking, and a PIN where it matters. (6)</summary>
 
-- **No ads at all.** Not on the free plan, not one sponsored pick. The screen is yours. <sub>Always.</sub>
+- **No ads at all.** No sponsored picks. The screen is yours. <sub>Always.</sub>
 - **No tracking.** No account, no usage analytics and no crash report leaving without you sending it. <sub>Always.</sub>
 - **A PIN where it matters.** Anything that changes the TV asks for a PIN, and actions that delete something ask again. Too many wrong tries? The wait grows each time. <sub>Remote access › PIN.</sub>
 - **Private DNS.** Pick a secure DNS (DNS over TLS); if it doesn't answer, the TV goes back to the previous one by itself. <sub>Advanced › Network.</sub>

@@ -189,8 +189,8 @@
     "dev_title": "Du hast eine App? Bring sie auf den Startbildschirm.",
     "dev_text": "Sofaly bringt schon fertige Karten mit (Mond, Kurse, Countdown, Erinnerung). Ein Plugin ist Ihre eigene Android-TV-App, die eine weitere Karte an den Startbildschirm schickt: die Lieferung, der Bus, der gleich kommt, der Hinweis der Hausverwaltung. Kein SDK, keine Gebühr, und die App bleibt Ihre.",
     "dev_link": "Entwickler-Kit ansehen",
-    "plans_title": "Kostenlos starten. Wachsen, wann du willst.",
-    "plans_text": "Basis hat schon den vollen Startbildschirm, den Player, Hören, Spielen, den Wecker und den Bildschirmschoner. Pro und Ultra bringen Handy, Zuhause und Familie dazu.",
+    "plans_title": "Im Moment ist alles kostenlos.",
+    "plans_text": "Kein Konto, keine Werbung und nichts zu bezahlen: alle Funktionen sind freigeschaltet.",
     "plans_link": "Tarife vergleichen",
     "faq_title": "Kurze Fragen",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Gibt es Werbung?",
-        "Nein, nicht einmal im kostenlosen Tarif. Sofaly verkauft keine Werbung und verfolgt nicht, was du schaust."
+        "Nein. Sofaly verkauft keine Werbung und verfolgt nicht, was du schaust."
       ],
       [
         "Sind Sender oder Filme dabei?",
@@ -313,7 +313,7 @@
     "themes": [
       "Designs und Hintergründe",
       "Dunkel, mit dem Bild des Fokus. Galerie, mit einem Gemälde aus dem Met pro Tag. Echter Himmel, mit Satellit und Karte. Oder dein eigener Hintergrund, Foto oder Video. Auch Plugin-Hintergründe gehen, etwa die Luftaufnahmen von Overflight.",
-      "Dunkel, Galerie, Echter Himmel und Mein Hintergrund in Basis; die übrigen in Pro."
+      "Einstellungen › Startbildschirm."
     ],
     "icons": [
       "Symbole nach Wunsch",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Keinerlei Werbung",
-      "Nicht im Gratis-Tarif, kein einziger gesponserter Tipp. Der Bildschirm gehört dir.",
+      "Keine gesponserten Tipps. Der Bildschirm gehört dir.",
       "Immer."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Du zeichnest nie auf dem Startbildschirm: Du schickst Text und Farbe, Sofaly zeichnet.",
       "Sofaly schickt dir nie etwas über Apps, Konten oder das, was jemand schaut.",
-      "Plugins gehören zum Pro-Tarif, und die Person wählt, welche erscheinen."
+      "Die Person wählt, welche Plugins auf dem Fernseher erscheinen."
     ],
     "soon_title": "Bald",
     "soon_text": "Hintergrund-Plugins und ein Plugin-Schaufenster direkt auf dem Fernseher.",

@@ -75,7 +75,7 @@ EXTRA = {
 FIRST = {"care": ("TV nova em 2 minutos", "Comprou outra TV? Leia um QR e tudo passa para ela, cifrado.",
                   "Sistema › Backup › Levar para uma TV nova.", "tv")}
 # "watch" had tela-*-home (the old cross home screen): it waits for the final Rows screen (Paulo 27/11/2026).
-SHOT = {"home": "configuracoes", "listen": "radio", "play": "jogos", "house": "despertador",
+SHOT = {"home": "home", "watch": "filmes", "listen": "radio", "play": "jogos", "house": "despertador", "sky": "clima",
         "family": "boas-vindas", "phone": "entrar-celular", "care": "mudar-tv", "everyone": "ajuda"}
 LS = 'stroke="#C7C7C7" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"'
 LO = 'stroke="#FF8A55"'
@@ -90,11 +90,12 @@ ILL = {
                f'<circle cx="256" cy="196" r="3" {LO}/><rect x="170" y="125" width="34" height="34" rx="4"/><rect x="276" y="125" width="34" height="34" rx="4"/>'
                f'<path d="M228 140 v-10 a12 12 0 0 1 24 0 v10" {LO}/><rect x="222" y="138" width="36" height="22" rx="5" {LO}/></g></svg>',
 }
-SHOWL = [("forecast", "#6FB7FF", "sun"), ("screensaver", "#E2B866", "image"), ("player", "#FF8A55", "film"),
-         ("radio", "#3CC6B4", "radio"), ("alarm", "#F5C04A", "alarm"), ("cards", "#FFB547", "star"),
-         ("games", "#8FA2FF", "gamepad"), ("phone", "#8FD07A", "phone"), ("windows", "#4FA3FF", "folder"),
-         ("kids", "#5FD3E8", "moon")]
-PLAN = {"basic": "", "pro": "Pro", "ultra": "Ultra"}
+# Hero menu (03/12/2026): only screens with a real capture of the current app (make_images.py HERO). Screensaver,
+# home cards, phone and Windows come back when there is a real picture of them (screensaver: from the Sala TV).
+SHOWL = [("forecast", "#6FB7FF", "sun"), ("player", "#FF8A55", "film"), ("radio", "#3CC6B4", "radio"),
+         ("alarm", "#F5C04A", "alarm"), ("games", "#8FA2FF", "gamepad"), ("kids", "#5FD3E8", "moon")]
+# Sem selo de plano (03/12/2026): os planos não estão decididos; o site fica neutro como o app ("Tudo é grátis por enquanto").
+PLAN = {"basic": "", "pro": "", "ultra": ""}
 
 
 def ico(n, c="currentColor", cls="ico"):
@@ -194,7 +195,7 @@ def page_home(L):
  {grade}
  <div class="mw"><nav class="side" id="side">{''.join(nav)}</nav><div class="worlds">{''.join(secs)}</div></div>
 </div></section>
-{dev}<section class="sec" id="planos"><div class="wrap duo"><h2><small>Planos</small>{e(h['plans_title'])}</h2><div><p>{e(h['plans_text'])}</p><p class="mini">Os preços saem quando o app chegar à Google Play.</p></div></div></section>
+{dev}<section class="sec" id="planos"><div class="wrap duo"><h2><small>Planos</small>{e(h['plans_title'])}</h2><div><p>{e(h['plans_text'])}</p></div></div></section>
 <section class="sec" id="duvidas"><div class="wrap duo"><h2><small>Dúvidas</small>Perguntas de sofá</h2><div class="faq">{faq}</div></div></section>
 <section class="sec fim" id="instalar"><div class="wrap"><h2>{e(h['final_title'])}</h2><p>{e(h['final_text'])}</p><div class="ctabox">{B.LOGO.replace('class="logo-mark"', 'class="logo-mark espera"').replace('var(--logo-screen)', '#1E1E1E')}<span class="cta">{e(C['ui']['cta_get'])}</span></div>
 <div class="dl rv"><p><span>No app Downloader da TV, digite o código</span> <b class="code">6566820</b></p><p class="ou"><span>Ou baixe o APK em</span> <a href="https://sofaly.tv/download">sofaly.tv/download</a></p></div></div></section>
@@ -232,23 +233,13 @@ def page_home(L):
 
     s = '<div class="fig rv">'.join(parts)
 
-    # Hero menu: the ten screens of the old showcase, which run inside the TV (iframe, 1280x720 scaled). The cross replica
-    # left on 27/11/2026 (the TV ships with Rows); a Rows replica comes when Paulo finishes improving that layout.
-    scr = "".join(f'<div class="scr scr-{k}" data-k="{k}" style="--k:{c}">{B.SCREENS[k](D["show"]["screens"][k][2], D["home"]["mock"])}</div>'
-                  for k, c, _ in B.SHOW)
-    doc = (f'<!doctype html><html lang="{e(D["lang"])}"{" dir=rtl" if D.get("dir") == "rtl" else ""}><head><meta charset="utf-8">'
-           f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap">'
-           f'<link rel="stylesheet" href="{pre}assets/site.css"><style>html,body{{margin:0;background:#121212;overflow:hidden}}'
-           f'.screen{{width:100vw;height:100vh;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}}.scr:not(.on){{display:none!important}}</style></head>'
-           f'<body><div class="screen">{scr}</div><script>window.mostrar=function(k){{document.querySelectorAll(".scr").forEach(function(s){{s.classList.toggle("on",s.dataset.k===k)}})}};mostrar("forecast");</script></body></html>')
-    ifr = f'<iframe class="shot on" id="velha" title="Sofaly" tabindex="-1" aria-hidden="true" srcdoc="{e(doc, quote=True)}"></iframe>'
+    # Hero: real captures of the app (CI "telas" artifact, make_images.py), one per menu key; base.html's own script
+    # fades them (shotsEl). Replaced the HTML replica of the old showcase on 03/12/2026.
+    shots = "".join(f'<img class="shot{" on" if n == 0 else ""}" data-k="{k}" alt="" loading="{"eager" if n == 0 else "lazy"}" '
+                    f'width="1280" height="720" src="{pre}assets/home/hero-{sl}-{k}.webp">' for n, (k, _, _) in enumerate(SHOWL))
     s = re.sub(r'<img class="shot"[^>]*>', "", s)
     assert s.count('<div class="screen" id="screen">\n') == 1
-    s = s.replace('<div class="screen" id="screen">\n', '<div class="screen" id="screen">\n    ' + ifr + '\n', 1)
-    s = s.replace(".shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}",
-                  ".shot{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;opacity:0;pointer-events:none;transform-origin:0 0;transform:scale(calc(100cqw / 1280px));transition:opacity .45s ease;background:#121212}")
-    s = s.replace(" const scr=document.getElementById('screen');\n",
-                  " const scr=document.getElementById('screen');\n new ResizeObserver(()=>{const v=document.getElementById('velha');if(v&&!CSS.supports('width','1cqw'))v.style.transform='scale('+scr.clientWidth/1280+')'}).observe(scr);\n", 1)
+    s = s.replace('<div class="screen" id="screen">\n', '<div class="screen" id="screen">\n    ' + shots + '\n', 1)
     SH = C["show"]["screens"]
     itens = [(k, SH[k][0], SH[k][1], i, c) for k, c, i in SHOWL]
     menu = ('<ol class="menu" id="menu">' + "".join(
@@ -256,7 +247,7 @@ def page_home(L):
         f'<span class="bar"></span></button></li>' for k, t, d, i, c in itens) + '</ol><p class="cap" id="cap" aria-live="polite"></p>')
     s = re.sub(r'<ol class="menu" id="menu">.*?</ol>', lambda m: menu, s, count=1, flags=re.S)
     s = s.replace("shotsEl.forEach(im=>im.classList.toggle('on',im.dataset.k===k));",
-                  "const fr=document.getElementById('velha');try{fr.contentWindow.mostrar(k)}catch(_){}"
+                  "shotsEl.forEach(im=>im.classList.toggle('on',im.dataset.k===k));"
                   "const cp=document.getElementById('cap');cp.textContent=lis[mi].querySelector('.d').textContent;cp.style.setProperty('--w',lis[mi].style.getPropertyValue('--w'));")
     s = s.replace("const dur=6000;", "const dur=7000;")
     s = s.replace(".menu li.on .n{color:var(--orange)}", ".menu li.on .n{filter:brightness(1.2)}")

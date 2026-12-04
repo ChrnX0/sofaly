@@ -189,8 +189,8 @@
     "dev_title": "Tem uma app? Ponha-a no ecrã inicial.",
     "dev_text": "A Sofaly já traz cartões prontos (lua, câmbio, contagem, lembrete). Um plugin é a sua própria app de Android TV a mandar mais um cartão para o ecrã inicial: a encomenda, o autocarro que está a chegar, o aviso do condomínio. Sem SDK, sem custo, e a app continua a ser sua.",
     "dev_link": "Conhecer o kit de desenvolvedor",
-    "plans_title": "Comece de graça. Cresça quando quiser.",
-    "plans_text": "O Básico já tem o ecrã inicial completa, o player, o Ouvir, o Jogar, o despertador e o protetor. O Pro e o Ultra somam o telemóvel, a casa e a família.",
+    "plans_title": "Tudo é grátis por agora.",
+    "plans_text": "Sem conta, sem publicidade e nada para pagar: todas as funções estão disponíveis.",
     "plans_link": "Comparar os planos",
     "faq_title": "Perguntas rápidas",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Tem publicidade?",
-        "Não, nem no plano grátis. A Sofaly não vende anúncio e não rastreia o que assiste."
+        "Não. A Sofaly não vende anúncios e não rastreia o que vê."
       ],
       [
         "Vem com canais ou filmes?",
@@ -313,7 +313,7 @@
     "themes": [
       "Temas e fundos",
       "Escuro, com a arte do que está em foco. Galeria, com um quadro do Met por dia. Céu de verdade, com satélite e mapa. Ou um fundo seu, foto ou vídeo. Aceita também fundos de plugin, como as imagens aéreas do Overflight.",
-      "Escuro, Galeria, Céu de verdade e Meu fundo no Básico; os outros no Pro."
+      "Definições › Ecrã inicial."
     ],
     "icons": [
       "Ícones do seu gosto",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Nenhuma publicidade",
-      "Nem no plano grátis, nem um destaque patrocinado. O ecrã é sua.",
+      "Nenhum destaque patrocinado. O ecrã é seu.",
       "Sempre."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Nunca desenha no ecrã inicial: manda texto e cor, a Sofaly desenha.",
       "A Sofaly nunca lhe manda nada sobre as apps, as contas ou o que a pessoa assiste.",
-      "Plugins são do plano Pro, e a pessoa escolhe quais aparecem."
+      "A pessoa escolhe que plugins aparecem na TV."
     ],
     "soon_title": "Em breve",
     "soon_text": "Plugins de fundo de ecrã e vitrine de plugins na própria TV.",

@@ -639,7 +639,7 @@ def page_home(L):
     return build_home.page_home(L)
 
 
-BUILDERS = {"index": page_home, "features": lambda L: redirect(L, "mundos"), "plans": page_plans,
+BUILDERS = {"index": page_home, "features": lambda L: redirect(L, "mundos"), "plans": lambda L: redirect(L, "planos"),   # neutro até os planos serem decididos (03/12/2026)
             "developers": lambda L: redirect(L, "dev")}
 
 

@@ -189,8 +189,8 @@
     "dev_title": "Van egy alkalmazása? Tegye a kezdőképernyőre.",
     "dev_text": "A Sofaly már kész kártyákkal érkezik (Hold, árfolyamok, visszaszámlálás, emlékeztető). A bővítmény az Ön saját Android TV-alkalmazása, amely még egy kártyát küld a kezdőképernyőre: a kiszállítás alatt álló rendelés, az érkező busz, a társasház közleménye. Nincs SDK, nincs díj, és az alkalmazás az Öné marad.",
     "dev_link": "Ismerje meg a fejlesztői készletet",
-    "plans_title": "Kezdje ingyen. Bővítsen, amikor akar.",
-    "plans_text": "A Basic már tartalmazza a teljes kezdőképernyőt, a lejátszót, a Hallgatni és a Játszani részt, az ébresztőórát és a képernyővédőt. A Pro és az Ultra hozzáadja a telefont, az otthont és a családot.",
+    "plans_title": "Egyelőre minden ingyenes.",
+    "plans_text": "Nincs fiók, nincs reklám és nincs mit fizetni: minden funkció elérhető.",
     "plans_link": "Hasonlítsa össze a csomagokat",
     "faq_title": "Gyors kérdések",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Vannak reklámok?",
-        "Nincsenek, még az ingyenes csomagban sem. A Sofaly nem árul reklámot, és nem követi, mit néz."
+        "Nem. A Sofaly nem árul reklámot, és nem követi, mit nézel."
       ],
       [
         "Csatornákkal vagy filmekkel érkezik?",
@@ -313,7 +313,7 @@
     "themes": [
       "Témák és hátterek",
       "Sötét, a kijelölt elem képével. Galéria, minden nap egy festménnyel a The Metből. Égbolt, műholdképpel és térképpel. Vagy saját háttér, fotó vagy videó. A bővítményes hátterek is működnek, például az Overflight légi felvételei.",
-      "Sötét, Galéria és Égbolt a Basicben; a többi a Próban."
+      "Beállítások › Kezdőképernyő."
     ],
     "icons": [
       "Ikonok, amelyek tetszenek",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Semmi reklám",
-      "Az ingyenes csomagban sem, egyetlen szponzorált ajánlás sem. A képernyő az Öné.",
+      "Nincs szponzorált ajánlat. A képernyő a tiéd.",
       "Mindig."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Soha nem Ön rajzol a kezdőképernyőre: szöveget és színt küld, a Sofaly rajzol.",
       "A Sofaly soha nem küld Önnek semmit a felhasználó alkalmazásairól, fiókjairól vagy arról, mit néz.",
-      "A bővítmények a Pro csomag részei, és a felhasználó választja ki, melyek jelenjenek meg."
+      "A felhasználó választja ki, mely bővítmények jelenjenek meg a tévén."
     ],
     "soon_title": "Hamarosan",
     "soon_text": "Háttérbővítmények és bővítménykirakat közvetlenül a TV-n.",

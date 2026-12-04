@@ -189,8 +189,8 @@
     "dev_title": "Có ứng dụng? Đưa nó lên màn hình chính.",
     "dev_text": "Sofaly đã có sẵn các thẻ (mặt trăng, tỷ giá, đếm ngược, lời nhắc). Plugin là ứng dụng Android TV của chính bạn gửi thêm một thẻ lên màn hình chính: đơn giao hàng, chuyến xe buýt sắp đến, thông báo của tòa nhà. Không SDK, không phí, và ứng dụng vẫn là của bạn.",
     "dev_link": "Tìm hiểu bộ công cụ cho nhà phát triển",
-    "plans_title": "Bắt đầu miễn phí. Nâng cấp khi bạn muốn.",
-    "plans_text": "Basic đã có đầy đủ màn hình chính, trình phát, Nghe, Chơi, báo thức và trình bảo vệ màn hình. Pro và Ultra thêm điện thoại, ngôi nhà và gia đình.",
+    "plans_title": "Hiện tại mọi thứ đều miễn phí.",
+    "plans_text": "Không tài khoản, không quảng cáo, không phải trả gì: mọi tính năng đều được mở.",
     "plans_link": "So sánh các gói",
     "faq_title": "Câu hỏi nhanh",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Có quảng cáo không?",
-        "Không, kể cả ở gói miễn phí. Sofaly không bán quảng cáo và không theo dõi những gì bạn xem."
+        "Không. Sofaly không bán quảng cáo và không theo dõi những gì bạn xem."
       ],
       [
         "Có kèm kênh hay phim không?",
@@ -313,7 +313,7 @@
     "themes": [
       "Giao diện và hình nền",
       "Tối, với ảnh của mục đang chọn. Thư viện ảnh, với một bức tranh của The Met mỗi ngày. Bầu trời thật, với vệ tinh và bản đồ. Hoặc hình nền của riêng bạn, ảnh hay video. Hình nền từ plugin cũng dùng được, như cảnh quay trên không của Overflight.",
-      "Tối, Thư viện ảnh, Bầu trời thật và Hình nền của tôi trong Basic; các giao diện khác trong Pro."
+      "Cài đặt › Màn hình chính."
     ],
     "icons": [
       "Biểu tượng bạn thích",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Hoàn toàn không quảng cáo",
-      "Kể cả ở gói miễn phí, không một đề xuất được tài trợ nào. Màn hình là của bạn.",
+      "Không có đề xuất được tài trợ. Màn hình là của bạn.",
       "Luôn luôn."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Bạn không bao giờ vẽ lên màn hình chính: bạn gửi văn bản và màu, Sofaly sẽ vẽ.",
       "Sofaly không bao giờ gửi cho bạn bất cứ điều gì về ứng dụng, tài khoản hay những gì người dùng xem.",
-      "Plugin thuộc gói Pro, và người dùng chọn plugin nào được hiện."
+      "Người dùng chọn plugin nào hiện trên TV."
     ],
     "soon_title": "Sắp ra mắt",
     "soon_text": "Plugin hình nền và kho giới thiệu plugin ngay trên TV.",

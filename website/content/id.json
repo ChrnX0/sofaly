@@ -189,8 +189,8 @@
     "dev_title": "Punya aplikasi? Taruh di layar utama.",
     "dev_text": "Sofaly sudah punya kartu siap pakai (bulan, kurs, hitung mundur, pengingat). Plugin adalah aplikasi Android TV Anda sendiri yang mengirim satu kartu lagi ke layar utama: pesanan yang diantar, bus yang akan tiba, pengumuman pengelola gedung. Tanpa SDK, tanpa biaya, dan aplikasinya tetap milik Anda.",
     "dev_link": "Kenali kit developer",
-    "plans_title": "Mulai gratis. Kembangkan kapan pun Anda mau.",
-    "plans_text": "Basic sudah berisi layar utama lengkap, pemutar, Dengar, Main, alarm, dan screensaver. Pro dan Ultra menambahkan ponsel, rumah, dan keluarga.",
+    "plans_title": "Semuanya gratis untuk saat ini.",
+    "plans_text": "Tanpa akun, tanpa iklan, dan tidak ada yang perlu dibayar: semua fitur terbuka.",
     "plans_link": "Bandingkan paket",
     "faq_title": "Pertanyaan singkat",
     "faq": [
@@ -208,7 +208,7 @@
       ],
       [
         "Ada iklan?",
-        "Tidak, bahkan di paket gratis. Sofaly tidak menjual iklan dan tidak melacak tontonan Anda."
+        "Tidak. Sofaly tidak menjual iklan dan tidak melacak apa yang Anda tonton."
       ],
       [
         "Apakah ada saluran atau film?",
@@ -313,7 +313,7 @@
     "themes": [
       "Tema dan latar",
       "Gelap, dengan gambar dari yang sedang disorot. Galeri, dengan lukisan dari The Met setiap hari. Langit asli, dengan satelit dan peta. Atau latar Anda sendiri, foto atau video. Latar dari plugin juga bisa, seperti rekaman udara dari Overflight.",
-      "Gelap, Galeri, Langit asli, dan Latar saya di Basic; lainnya di Pro."
+      "Setelan › Layar utama."
     ],
     "icons": [
       "Ikon yang Anda suka",
@@ -727,7 +727,7 @@
     ],
     "no-ads": [
       "Tanpa iklan sama sekali",
-      "Bahkan di paket gratis, tak ada satu pun rekomendasi bersponsor. Layar ini milik Anda.",
+      "Tidak ada rekomendasi bersponsor. Layarnya milik Anda.",
       "Selalu."
     ],
     "no-tracking": [
@@ -847,7 +847,7 @@
     "rules": [
       "Anda tidak pernah menggambar di layar utama: Anda mengirim teks dan warna, Sofaly yang menggambar.",
       "Sofaly tidak pernah mengirimi Anda apa pun tentang aplikasi, akun, atau tontonan orang tersebut.",
-      "Plugin adalah bagian dari paket Pro, dan orang itu sendiri yang memilih mana yang tampil."
+      "Orangnya sendiri yang memilih plugin mana yang muncul di TV."
     ],
     "soon_title": "Segera hadir",
     "soon_text": "Plugin latar dan etalase plugin langsung di TV.",
