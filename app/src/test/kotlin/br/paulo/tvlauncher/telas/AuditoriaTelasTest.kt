@@ -257,6 +257,12 @@ class AuditoriaTelasTest {
         for ((v, r) in focaveis) {
             val nome = (v.contentDescription ?: (v as? TextView)?.text ?: v.javaClass.simpleName).toString().take(30)
             if (r.height() < 32 * dp) achados += "FOCO PEQUENO \"$nome\" com ${(r.height() / dp).roundToInt()} dp de altura (mínimo 32 dp)"
+            // Alvo (04/12/2026, acessibilidade por código): o lado menor do focável. Só no relatório por enquanto; tela inteira
+            // (lista desenhada à mão num focável só) não é um alvo.
+            val telaInteira = r.width() >= w * 0.9f && r.height() >= h * 0.9f
+            val menor = minOf(r.width(), r.height()) / dp
+            if (!telaInteira && menor < 48f && r.height() >= 32 * dp)
+                achados += "ALVO PEQUENO \"$nome\" com ${(r.width() / dp).roundToInt()}x${(r.height() / dp).roundToInt()} dp (recomendado 48 dp no lado menor)"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
                 achados += "FOCÁVEL FORA DA MARGEM SEGURA \"$nome\" em ${caixa(r, dp)}"
         }
@@ -288,10 +294,48 @@ class AuditoriaTelasTest {
         for ((v, r) in focaveis) if (nomeFalado(v).isBlank())
             achados += "SEM NOME PARA O TALKBACK ${v.javaClass.simpleName} em ${caixa(r, dp)} (sem texto nem contentDescription)"
         val medidos = IntArray(1)
+        if (moverFoco) achados += alcanceEOrdem(raiz, focaveis.map { it.first }, dp, w, h)
         if (moverFoco) achados += focoInvisivel(raiz, focaveis.map { it.first }, dp, medidos)
         return JSONObject().put("textos", textos.size).put("focaveis", focaveis.size).put("foco", foco)
             .put("focoMedido", medidos[0]).put("tema", br.paulo.tvlauncher.settings.SystemLook.atual.name)
             .put("tamanhos", JSONArray(tamanhos.toList())).put("achados", JSONArray(achados))
+    }
+
+    /**
+     * Ordem e alcance do foco (04/12/2026, acessibilidade por código). Anda pelo foco como o controle: a partir de quem
+     * tem o foco (ou do primeiro), segue o focusSearch de ↓ ↑ → ← e junta quem encontra.
+     *  - FOCO INALCANÇÁVEL: focável visível que o controle nunca alcança (um botão que só o toque abre).
+     *  - ORDEM DO FOCO: ↓ que sobe mais de 8 dp, ou ↑ que desce mais de 8 dp (o foco pula para onde ninguém espera).
+     * Só no relatório; telas de um focável só (lista desenhada à mão) ficam de fora.
+     */
+    private fun alcanceEOrdem(raiz: View, focaveis: List<View>, dp: Float, w: Int, h: Int): List<String> {
+        val lista = focaveis.filter { it.isFocusable && it.isEnabled && it.visibility == View.VISIBLE }.take(80)
+        if (lista.size < 2) return emptyList()
+        fun nome(v: View) = nomeFalado(v).replace('\n', ' ').take(28).ifBlank { v.javaClass.simpleName }
+        fun topo(v: View) = lugar(v).second / dp
+        val achados = mutableListOf<String>()
+        val inicio = raiz.findFocus() ?: lista.first()
+        val vistos = LinkedHashSet<View>(); val fila = java.util.ArrayDeque<View>()
+        vistos += inicio; fila += inicio
+        val ordem = LinkedHashSet<String>()
+        while (fila.isNotEmpty() && vistos.size < 250) {
+            val v = fila.removeFirst()
+            for (d in intArrayOf(View.FOCUS_DOWN, View.FOCUS_UP, View.FOCUS_RIGHT, View.FOCUS_LEFT)) {
+                val prox = runCatching { v.focusSearch(d) }.getOrNull() ?: continue
+                if (prox === v || !prox.isFocusable) continue
+                if (d == View.FOCUS_DOWN && topo(prox) + 8 < topo(v)) ordem += "ORDEM DO FOCO ↓ de \"${nome(v)}\" vai para \"${nome(prox)}\", que está ${(topo(v) - topo(prox)).roundToInt()} dp acima"
+                if (d == View.FOCUS_UP && topo(prox) > topo(v) + 8) ordem += "ORDEM DO FOCO ↑ de \"${nome(v)}\" vai para \"${nome(prox)}\", que está ${(topo(prox) - topo(v)).roundToInt()} dp abaixo"
+                if (vistos.add(prox)) fila += prox
+            }
+        }
+        achados += ordem.take(6)
+        for (v in lista) {
+            if (v in vistos) continue
+            val r = Rect(); if (!v.getGlobalVisibleRect(r)) continue
+            if (r.width() >= w * 0.9f && r.height() >= h * 0.9f) continue
+            achados += "FOCO INALCANÇÁVEL \"${nome(v)}\" em ${caixa(r, dp)}: o controle (↓ ↑ → ←) não chega nele"
+        }
+        return achados
     }
 
     /** O lugar de layout (sem escala nem translação de animação) na janela, descontando a rolagem dos pais. */
