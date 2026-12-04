@@ -196,7 +196,7 @@ internal fun MainActivity.atualizarCruz() {
     val blocoLongo = programa != null && programa.fim - programa.inicio > CruzLogica.PROGRAMA_LONGO_MS
     val noAr = programa?.takeIf { it.fim > it.inicio && !blocoLongo }?.let { ProgressRules.fraction(agora - it.inicio, it.fim - it.inicio) }
     // Sem internet: Séries, Filmes, Rádio e Podcasts avisam antes do OK (Na rede, TV gravada e pendrive seguem normais).
-    val precisa = if (semInternetCruz) getString(R.string.cruz_precisa_internet) else null
+    val precisa = if (semRede.semInternetCruz) getString(R.string.cruz_precisa_internet) else null
     // A situação de cada item (1ª linha do canto de baixo à direita), sempre "rótulo + o quê · % · quanto falta" (Paulo, 18/11/2026 14:15
     // local: "mais inteligente, coerente e lógico"). Gravando vence No ar; Tocando vence Parou em.
     fun situacaoTv(oQue: String?, tira: String?): CruzLogica.Situacao? =

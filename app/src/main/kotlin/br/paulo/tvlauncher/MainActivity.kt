@@ -252,17 +252,12 @@ class MainActivity : Activity() {
         }
     }
 
-    // Portao de rede: no boot, a TV demora a conectar e o primeiro buscarClima() falha calado -> o widget ficaria
-    // ate 5 min mostrando nada/velho. Este observador dispara uma busca ASSIM QUE a rede sobe, se o clima estiver velho.
-    internal var vigiaRede: android.net.ConnectivityManager.NetworkCallback? = null
+    internal val semRede = br.paulo.tvlauncher.home.HomeOfflineState()   // ver HomeOfflineState
 
     // ---- Ideia 88 (14/11/2026): sem internet, a HOME diz em uma linha o que continua funcionando (SemInternet.kt).
     internal lateinit var pilulaSemInternet: LinearLayout
     internal val semInternetPronta get() = ::pilulaSemInternet.isInitialized
     internal lateinit var txtSemInternet: TextView
-    internal var semInternetDesde = 0L
-    /** Sem internet confirmada (a pílula está à vista): na cruz, o que depende dela diz "Precisa de internet". */
-    internal var semInternetCruz = false
     internal val tarefaSemInternet = Runnable { avaliarSemInternet() }
 
     /** Uma pílula do topo vai sumir com o foco nela: o foco vai para a cruz (não pode ficar num texto invisível). */
