@@ -136,8 +136,10 @@ class LauncherApp : Application() {
             override fun onActivityCreated(a: android.app.Activity, salvo: android.os.Bundle?) {
                 if (salvo == null) UsoLocal.contarTela(a)   // ideia 67
                 br.paulo.tvlauncher.settings.FontChoice.aplicarNaTela(a)   // fonte escolhida também nos textos que só herdam a do tema
+                ScreenLanguage.aoCriar(a)   // idioma em que a tela foi montada (ScreenLanguage.kt)
             }
             override fun onActivityResumed(a: android.app.Activity) {
+                ScreenLanguage.aoVoltar(a)   // a TV mudou de idioma com esta tela aberta: refaz (ScreenLanguage.kt)
                 VozFoco.aoRetomar(a)   // ideia 48 (VozFoco.kt)
                 // ideia 44 (SugestoesTv.kt): no máximo 1 vez por dia; aceita a troca de perfil, a HOME se refaz.
                 if (a is MainActivity) SugestoesTv.aoRetomarHome(a) { a.atualizarFotoPerfil(); a.reorganizar(); a.preencherContinuar() }
