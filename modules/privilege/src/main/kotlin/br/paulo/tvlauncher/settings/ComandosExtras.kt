@@ -243,6 +243,9 @@ object ComandosExtras {
         // Medição da HOME (03/12/2026): desliga peças do desenho (fundo, sombra, recorte...) ou liga reduções candidatas
         // (--es reduzir sombra_texto_leve,sombra_foco...) para medir uma por vez; as duas listas vazias = volta tudo.
         "home_pecas" -> br.paulo.tvlauncher.home.HomeDrawDebug.comando(i.getStringExtra("desligar"), i.getStringExtra("reduzir"))
+        // Vazamento da HOME recriada (04/12/2026): liga correções candidatas uma por vez (--es ligar media_session,video,imagens);
+        // recrie a HOME algumas vezes e confira com "vazamentos". Lista vazia = todas desligadas (HomeLeakFixes.kt).
+        "home_leak" -> br.paulo.tvlauncher.home.HomeLeakFixes.comando(i.getStringExtra("ligar"))
         // Jeito da HOME (26/11/2026): cross, bar, strip, rows (Fileiras, clone do Projectivy). Aperte HOME depois.
         // Medição das telas de entrada (30/11/2026, #714): o mesmo para a CruzOuvir (Rádio, Podcasts, Jogos); reabra a tela.
         // Jeito dos cards da barra única (24/11/2026): wide, classic, square, logo, grid, round, only (aperte HOME).
