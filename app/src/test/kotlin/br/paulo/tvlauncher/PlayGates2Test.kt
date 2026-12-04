@@ -23,7 +23,8 @@ class PlayGates2Test {
     private fun emTodas(chave: String): Map<String, String> =
         res.listFiles { d -> d.isDirectory && d.name.startsWith("values") && d.name != "values-b+tlh" && File(d, "strings.xml").isFile }!!
             .associate { d ->
-                d.name to d.listFiles { a -> a.name.endsWith(".xml") }!!.firstNotNullOfOrNull { a ->
+                // + o corpo da Ajuda, que mora em assets/help/<pasta>.xml (HelpText, 04/12/2026)
+                d.name to (d.listFiles { a -> a.name.endsWith(".xml") }!!.toList() + File(res.parentFile, "assets/help/${d.name}.xml")).filter { it.isFile }.firstNotNullOfOrNull { a ->
                     Regex("""<string name="${Regex.escape(chave)}">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(a.readText())?.groupValues?.get(1)
                 }.orEmpty()
             }

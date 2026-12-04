@@ -7,7 +7,7 @@ import br.paulo.tvlauncher.PlayPolicy
  * aprendendo (primeiro o controle e a tela inicial, por último o que é de manutenção). Objeto puro, testado na JVM
  * (ManualTest): cada assunto precisa de aj_<id>_titulo, aj_<id>_resumo e aj_<id>_texto em values/ e values-pt/.
  *
- * O texto mora nos recursos (res/values(-pt)/strings_ajuda.xml), não aqui, para seguir o idioma da TV como o resto do app.
+ * O texto mora nos recursos (título e resumo em res/values(-pt)/strings_ajuda.xml; o corpo em assets/help/, ver HelpText), não aqui, para seguir o idioma da TV como o resto do app.
  * Regra do conteúdo: só o que existe na main. Mudou um caminho de menu ou uma tecla, mude o texto junto.
  */
 object Manual {
