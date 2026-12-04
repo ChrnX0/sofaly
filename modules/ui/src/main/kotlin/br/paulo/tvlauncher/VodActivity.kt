@@ -45,6 +45,7 @@ import br.paulo.tvlauncher.player.CortinaVideo
 import br.paulo.tvlauncher.player.EpisodeSegments
 import br.paulo.tvlauncher.player.Filme
 import br.paulo.tvlauncher.player.FimDoVideo
+import br.paulo.tvlauncher.player.VodSettings
 import br.paulo.tvlauncher.player.FontesMidia
 import br.paulo.tvlauncher.player.FontesPlayer
 import br.paulo.tvlauncher.player.Idioma
@@ -511,7 +512,7 @@ class VodActivity : Activity() {
             val leg = LegendaBaixar.guardada(this, chave)
             val trad = leg != null && LegendaTraduzida.ehTraducao(this, chave)
             val aoLado = direto?.let { runCatching { acharAoLado(it) }.getOrNull() }.orEmpty()
-            var atraso = getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).getLong("atraso:$chave", 0L)
+            var atraso = VodSettings.subtitleDelay(this, chave)
             // Rastro (29/11/2026): o que o player achou ao abrir (legenda guardada, tradução pela metade, atraso).
             android.util.Log.i("TvLauncher.Legenda", "abrindo: guardada=${leg != null} pelaMetade=$metade traduzida=$trad atrasoMs=$atraso")
             val mem = if (serie) MemoriaSerieTv.ler(this, chaveIdioma) else null
@@ -520,15 +521,14 @@ class VodActivity : Activity() {
             if (leg != null && atraso == 0L) mem?.atrasoLegendaMs?.takeIf { it != 0L }?.let { ms ->
                 LegendaBaixar.ajustar(this, chave, ms)?.let { f ->
                     legFinal = f; atraso = ms
-                    getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).edit().putLong("atraso:$chave", ms).apply()
+                    VodSettings.setSubtitleDelay(this, chave, ms)
                 }
             }
             // Ideia 21: tamanho da legenda escolhido no ▼ (vale para todos os vídeos).
-            val tamLeg = FimDoVideo.tamanhoLegenda(getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).getInt("legenda_sp", FimDoVideo.LEGENDA_PADRAO))
+            val tamLeg = VodSettings.subtitleSizeSp(this)
             val pos = intent.getLongExtra("inicio_ms", -1L).takeIf { it >= 0 }
                 ?: if (intent.getBooleanExtra(TvScreens.VOD_EXTRA_FROM_START, false)) 0L else Vod.inicio(PlayerArmazem.posicoes(this)[chave], episodio = tipo == TIPO_EPISODIO)
-            val ab = if (serie) AberturaSerie.deTexto(getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE)
-                .getString(AberturaSerie.chave(chaveIdioma), null)) else null
+            val ab = if (serie) VodSettings.intro(this, chaveIdioma) else null
             tela.post {
                 if (isDestroyed) return@post
                 if (endereco == null) { mostrarAviso(getString(R.string.vod_sem_conta)); return@post }
