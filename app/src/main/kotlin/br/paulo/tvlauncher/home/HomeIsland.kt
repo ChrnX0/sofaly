@@ -179,7 +179,7 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     copiarTemp()
     // As pílulas da barra mudam por todo lado (timer a cada segundo, rádio, rede): a Ilha lê o estado delas a cada
     // arrumação da tela. Barato: monta um Estado pequeno e só mexe na pílula quando o evento muda.
-    topo.viewTreeObserver.addOnGlobalLayoutListener { atualizarIlha() }
+    ouvintesJanela.layout { atualizarIlha() }
     if (canto) montarAsas(topo, pilula)
     atualizarIlha()
     ui.post(tarefaIlhaTique)
@@ -222,17 +222,17 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
     pilula.addOnLayoutChangeListener { _, l, _, r, _, ol, _, or_, _ -> if (r - l != or_ - ol) esquerda.requestLayout() }
     asasSoIcones(esquerda, direita)
     // O detalhe do item em foco vai para a Ilha; o evento da vez volta quando o foco sai da faixa de cima.
-    topo.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
+    ouvintesJanela.focus { _, novo ->
         val naGaveta = novo != null && naGaveta(novo)
         val naFaixa = naGaveta || (novo != null && novo !== topo && generateSequence(novo.parent) { it.parent }.any { it === topo })
         val texto = if (naFaixa && !naGaveta) detalheDoFoco(novo!!) else ""
-        val fio = ilhaFocoFio ?: return@addOnGlobalFocusChangeListener
-        val txt = ilhaFocoTexto ?: return@addOnGlobalFocusChangeListener
+        val fio = ilhaFocoFio ?: return@focus
+        val txt = ilhaFocoTexto ?: return@focus
         // Sem espaço dos dois lados (asa da esquerda cheia: alarme, timer, chuva): o texto do foco não aparece, a ilha
         // fica só com a hora, no centro, sem cobrir a asa (Revisão, 01/12/2026).
         val largura = if (texto.isNotEmpty()) larguraDoFoco(pilula, esquerda, direita, txt) else 0
         val mostrar = texto.isNotEmpty() && largura > 0
-        if (txt.text.toString() == texto && (txt.visibility == View.VISIBLE) == mostrar) return@addOnGlobalFocusChangeListener
+        if (txt.text.toString() == texto && (txt.visibility == View.VISIBLE) == mostrar) return@focus
         if (capaPronta && !semAnimacoes()) (pilula.parent as? ViewGroup)?.let { transicaoNaIlha(it, android.transition.ChangeBounds()) }
         // A ilha não pode passar por cima das asas (Sala v480203: "Chuva 53% em 7 h" cobria o "53%" da asa do clima).
         // Ela fica SEMPRE no centro da tela (Paulo, 01/12/2026; antes ia para o centro do vão e andava ~150 px para a
@@ -374,7 +374,7 @@ private fun MainActivity.montarGaveta(pilula: View) {
     ilhaGaveta = gaveta
     pilula.setOnFocusChangeListener { _, tem -> if (tem) abrirGaveta(null) }
     // O foco saiu da gaveta (para a asa, para os cards): ela sobe e a ilha volta a ser só hora e evento.
-    raiz.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
+    ouvintesJanela.focus { _, novo ->
         if (novo != null && novo !== pilula && !naGaveta(novo)) fecharGaveta()
         else if (novo != null && naGaveta(novo)) recolherChips(gaveta, novo)
     }

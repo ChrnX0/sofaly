@@ -304,13 +304,13 @@ class MainActivity : Activity() {
             splashBootDecidido = true
             if (SplashRules.onBoot(SplashOverlay.enabled(this), android.os.SystemClock.elapsedRealtime())) SplashOverlay.show(this)
         }
-        window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo ->
+        ouvintesJanela.focus { _, novo ->
             if (novo != null && novo !== bolinhaPerfil) voltarAoPerfil = false
         }
         // Medição da HOME (EXTRAS home_pecas, 03/12/2026): desliga peças do desenho ou liga reduções para medir uma por vez
         // na Sala. Antes de cada quadro, porque o foco troca a sombra dos cards sem novo layout. Com as listas vazias (o
         // normal) o aplicar volta na hora, sem percorrer nada.
-        window.decorView.viewTreeObserver.addOnPreDrawListener { br.paulo.tvlauncher.home.HomeDrawDebug.aplicar(window.decorView); true }
+        ouvintesJanela.preDraw { br.paulo.tvlauncher.home.HomeDrawDebug.aplicar(window.decorView); true }
         val eu = java.lang.ref.WeakReference(this)   // fraca: a HOME recriada põe a dela, a velha não fica presa aqui
         br.paulo.tvlauncher.home.HomeDrawDebug.aoMudar = { eu.get()?.let { a -> a.runOnUiThread { a.recriar("home_pecas") } } }
         TesteHome.aplicar = aplicarTesteHome
@@ -595,6 +595,9 @@ class MainActivity : Activity() {
         if (!isChangingConfigurations) br.paulo.tvlauncher.home.GpuTrim.soltar(Memoria.GPU_HOME_ESCONDIDA, "home parada")
     }
 
+    /** Ouvintes do observador da janela, soltos no onDestroy: a janela sobrevive ao recreate() (WindowListeners). */
+    internal val ouvintesJanela = br.paulo.tvlauncher.home.WindowListeners { window?.decorView }
+
     /** O gancho do adb (TesteHome). Guardado para soltar no onDestroy: senão segura a HOME destruída na memória (#560). */
     private val aplicarTesteHome: () -> Unit = { ui.post { if (!isDestroyed) aplicarTeste() } }
 
@@ -607,6 +610,8 @@ class MainActivity : Activity() {
         vigiaTela?.let { runCatching { unregisterReceiver(it) } }; vigiaTela = null
         rede.shutdownNow()
         ui.removeCallbacks(tarefaTocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
+        // recreate() preserva a janela: os ouvintes do observador dela seguravam cada HOME velha (WindowListeners).
+        ouvintesJanela.soltar()
         // Candidatas do vazamento da HOME recriada, atrás de chave até o retrato da Sala confirmar (HomeLeakFixes).
         if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("media_session")) vigiaTocando.soltar()
         if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("imagens")) br.paulo.tvlauncher.home.HomeLeakFixes.soltarImagens(window.decorView)

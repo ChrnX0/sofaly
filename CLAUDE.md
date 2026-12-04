@@ -236,7 +236,7 @@ which references shaped the result.
 - In Developer options, "Revoke authorizations", turning debugging off, etc. drop the adb connection.
 - `pm dump` / `resolve-activity` don't show the Device Owner's persistent preferred activity.
 - `am dumpheap` refuses the launcher (not debuggable). `EXTRAS --es o retrato` dumps the heap from inside the process
-  (gzip in `/sdcard/Android/data/tv.sofaly.launcher/files/diag/`; holds secrets: one `adb pull`, then `retrato_apagar`).
+  (gzip in `/sdcard/Android/data/tv.sofaly.launcher/files/diag/`; holds secrets: one `adb pull`, then `retrato_apagar`); read it with `python3 -I scripts/hprof_leaks.py <file>`, which prints only class/field names.
 
 ## Known bugs fixed (don't repeat)
 
@@ -244,6 +244,10 @@ which references shaped the result.
 - `dumpsys package` repeats `runtime permissions:` per Android user: deduplicate, keep user 0.
 - Filenames with spaces from `ls -la`: the name is fields 8+ joined, not the last token.
 - A CSS class with `display` beats the UA `[hidden]` rule: keep `[hidden] { display: none !important; }`.
+- `recreate()` keeps the WINDOW (DecorView, ViewRootImpl, its ViewTreeObserver) since Android 7: a listener put on any
+  `viewTreeObserver` of the HOME held every old HOME forever (Sala heap dump, 04/12/2026: 6 HOMEs, 5 focus listeners each).
+  In `:app` they go through `ouvintesJanela` (`WindowListeners`, removed in onDestroy) or are added/removed on the view's
+  attach (`WindowListenersTest` pins it).
 - TalkBack slow on the HOME (02/12/2026): Android sends TYPE_WINDOW_CONTENT_CHANGED for every change of any view, even
   ones hidden by a NO_HIDE_DESCENDANTS ancestor or under a GONE one, and a non-important ViewGroup hands its notice to
   the nearest important ancestor. No `accessibilityLiveRegion` on a container with ticking children (announce real

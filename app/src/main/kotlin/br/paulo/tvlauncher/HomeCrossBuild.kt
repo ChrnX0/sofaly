@@ -104,8 +104,8 @@ internal fun MainActivity.montarBarraCruz(raiz: FrameLayout, c: HomeCruz) {
     descer(topo)
     BarraIlha.agora = null   // a tela refeita: o MCP não fica com a fila velha
     montarIlha(raiz, topo)
-    window.decorView.viewTreeObserver.addOnGlobalFocusChangeListener { velho, novo ->
-        if (novo == null || todosAbertos) return@addOnGlobalFocusChangeListener
+    ouvintesJanela.focus { velho, novo ->
+        if (novo == null || todosAbertos) return@focus
         // Ilha (19/11/2026): ▲ saindo da cruz vai direto ao botão do evento que a pílula mostrava (pausar, cancelar o
         // timer, Diagnóstico), como a Central da Apple TV abre na aba do que está ativo.
         if (velho === c && novo !== c) {

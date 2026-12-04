@@ -137,7 +137,7 @@ internal fun MainActivity.montarTela(): View {
         addView(txtTemp)
         addView(linhaChuva)
         setOnClickListener { abrirPrevisao() }
-        viewTreeObserver.addOnGlobalFocusChangeListener { _, _ ->
+        ouvintesJanela.focus { _, _ ->
             val foco = hasFocus()
             if (txtChuva.isSelected != foco) {
                 txtChuva.ellipsize = if (foco) TextUtils.TruncateAt.MARQUEE else TextUtils.TruncateAt.END
