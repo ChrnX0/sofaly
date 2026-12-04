@@ -37,6 +37,8 @@ object CastFiles {
 
     /** [open] abre o arquivo a partir de um byte (a faixa que o Chromecast pede). Null se não há rede ou o tipo não vale. */
     fun paraJob(nome: String, tamanho: Long, titulo: String? = null, open: (Long) -> InputStream): CastSession.Job? {
+        // Formato que o Chromecast não toca (mkv, avi...): recusa ANTES de publicar, senão a porta e a ficha ficavam abertas sem transmissão.
+        if (!CastPlan.localFileOk(nome)) return null
         val tipo = CastPlan.contentTypeFor(CastPlan.extensionOf("x:/$nome"), live = false)
         val url = server.publish(nome, tipo, tamanho, open) ?: return null
         return (CastPlan.of(url, live = false, title = titulo ?: nome) as? CastPlan.Result.Ok)?.job
