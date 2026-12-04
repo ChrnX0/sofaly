@@ -147,7 +147,10 @@ class LauncherApp : Application() {
             override fun onActivityPaused(a: android.app.Activity) {}
             override fun onActivityStopped(a: android.app.Activity) { if (telasAbertas > 0) telasAbertas-- }
             override fun onActivitySaveInstanceState(a: android.app.Activity, s: android.os.Bundle) {}
-            override fun onActivityDestroyed(a: android.app.Activity) = LeakWatch.aoDestruir(a)   // adb: EXTRAS --es o vazamentos
+            override fun onActivityDestroyed(a: android.app.Activity) {
+                br.paulo.tvlauncher.home.HomeLeakFixes.aoDestruir(a)   // chave "imagens" do EXTRAS home_leak (04/12/2026)
+                LeakWatch.aoDestruir(a)   // adb: EXTRAS --es o vazamentos
+            }
         })
         // A IA na nuvem saiu em 05/11/2026: apaga a chave cifrada que ela tenha deixado (fora da thread da tela).
         Fundo.rodar("limpa-ia") { PedidoIa.apagarRestosDaNuvem(this) }

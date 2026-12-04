@@ -39,7 +39,7 @@ class ModoSimplesActivity : Activity() {
         grade = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
         coluna.addView(grade, LinearLayout.LayoutParams(-1, -2))
         setContentView(raiz)
-        voz = TextToSpeech(this) { s ->
+        voz = TextToSpeech(br.paulo.tvlauncher.home.HomeLeakFixes.contextoDaVoz(this)) { s ->
             if (s != TextToSpeech.SUCCESS) return@TextToSpeech
             val r = voz?.setLanguage(Locale.getDefault()) ?: TextToSpeech.LANG_NOT_SUPPORTED
             vozPronta = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED

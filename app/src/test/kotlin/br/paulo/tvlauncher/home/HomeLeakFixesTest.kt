@@ -37,7 +37,7 @@ class HomeLeakFixesTest {
     @After fun limpar() { HomeLeakFixes.comando(null) }
 
     @Test fun leSoChavesConhecidas() {
-        assertEquals(setOf("media_session", "imagens"), HomeLeakFixes.ler(" Media_Session, nada ,imagens,"))
+        assertEquals(setOf("media_session", "imagens", "tts"), HomeLeakFixes.ler(" Media_Session, nada ,imagens,TTS"))
         assertEquals(emptySet<String>(), HomeLeakFixes.ler(null))
         assertTrue(HomeLeakFixes.comando("video").startsWith("ligadas=video"))
         assertTrue(HomeLeakFixes.ligada("video"))
@@ -56,6 +56,33 @@ class HomeLeakFixesTest {
         assertNull(icone.drawable)
         assertNull(fundo.background)
         assertNotNull("fundo de cor não é imagem: fica", cor.background)
+    }
+
+    /** "imagens" vale para toda tela que fecha (Configurações, Rádio...): o LauncherApp chama aoDestruir no onDestroy. */
+    @Test fun qualquerTelaFechadaSoltaAsImagensSoComAChave() {
+        fun telaComIcone(): Pair<org.robolectric.android.controller.ActivityController<android.app.Activity>, ImageView> {
+            val c = org.robolectric.Robolectric.buildActivity(android.app.Activity::class.java).setup()
+            val bmp = Images.create("teste/HomeLeakFixesTest", 4, 4, android.graphics.Bitmap.Config.ARGB_8888)
+            val icone = ImageView(c.get()).apply { setImageDrawable(BitmapDrawable(app.resources, bmp)) }
+            c.get().setContentView(FrameLayout(c.get()).apply { addView(icone) })
+            return c to icone
+        }
+        val (sem, iconeSem) = telaComIcone()
+        sem.pause().stop().destroy()
+        assertNotNull("sem a chave, nada muda", iconeSem.drawable)
+
+        HomeLeakFixes.comando("imagens")
+        val (com, iconeCom) = telaComIcone()
+        com.pause().stop().destroy()
+        assertNull("com a chave, a tela fechada larga o bitmap (LauncherApp -> aoDestruir)", iconeCom.drawable)
+    }
+
+    @Test fun vozComAChaveUsaOContextDaAplicacao() {
+        val tela = org.robolectric.Robolectric.buildActivity(android.app.Activity::class.java).setup().get()
+        assertTrue("sem a chave, o jeito antigo", HomeLeakFixes.contextoDaVoz(tela) === tela)
+        HomeLeakFixes.comando("tts")
+        assertTrue(HomeLeakFixes.contextoDaVoz(tela) === tela.applicationContext)
+        tela.finish()
     }
 
     @Test fun vigiaSoltoNaoAvisaENemFicaNoReceiver() {

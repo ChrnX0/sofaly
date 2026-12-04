@@ -147,7 +147,7 @@ class PrevisaoActivity : Activity() {
         bomDia = intent.getBooleanExtra(EXTRA_BOM_DIA, false) || intent.component?.className?.endsWith(".BomDia") == true
         if (bomDia) Fundo.rodar { agendaHoje = try { Agenda.resumoHoje(this) } catch (e: Exception) { null } }
         if (intent.action == Intent.ACTION_MAIN || bomDia) {
-            voz = TextToSpeech(this) { status ->
+            voz = TextToSpeech(br.paulo.tvlauncher.home.HomeLeakFixes.contextoDaVoz(this)) { status ->
                 if (status != TextToSpeech.SUCCESS) return@TextToSpeech
                 val r = voz?.setLanguage(Locale.getDefault()) ?: TextToSpeech.LANG_NOT_SUPPORTED
                 vozPronta = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
