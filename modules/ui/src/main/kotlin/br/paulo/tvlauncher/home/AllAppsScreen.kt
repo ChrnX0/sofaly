@@ -309,6 +309,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
                 background = GradientDrawable().apply { cornerRadius = dp(99).toFloat(); setColor(0xCC000000.toInt()) }
             }, LayoutParams(WRAP, WRAP).apply { gravity = Gravity.TOP or Gravity.END; topMargin = dp(6); marginEnd = dp(6) })
         }
+        nomeEAcoesParaOLeitor(moldura, c)
         val anel = GradientDrawable().apply { cornerRadius = raio; setStroke(dp(3), DesignTokens.FOCUS); setColor(0) }
         moldura.setOnFocusChangeListener { v, tem ->
             val f = if (tem) 1.08f else 1f
@@ -328,6 +329,31 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             }
         }
         return moldura
+    }
+
+    /**
+     * O cartão diz o nome no PRÓPRIO nó e aceita o clique de acessibilidade (Revisão na Sala, 04/12/2026: o foco que o
+     * leitor de tela via vinha vazio e o clique em "Nova pasta" era recusado). Vazio porque, com o banner carregado, o nome
+     * (TextView) fica GONE e a imagem não tem texto; recusado porque o cartão só é focável: quem abre é [key] (OK curto) e
+     * [Host.hold] (OK segurado), ouvidos na tela, e nenhum deles é um OnClickListener que o Android anuncie como ação.
+     * Por isso as ações entram por um delegate, sem OnClickListener: um clique de verdade faria o OK abrir duas vezes.
+     */
+    private fun nomeEAcoesParaOLeitor(v: View, c: Card) {
+        v.contentDescription = nomeParaOLeitor(c.name, selo(c)?.takeIf { c.kind != Kind.LOCK })
+        val tela = host
+        v.accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.addAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)
+                info.addAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK)
+                info.isClickable = true; info.isLongClickable = true
+            }
+            override fun performAccessibilityAction(host: View, action: Int, args: android.os.Bundle?): Boolean = when (action) {
+                android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK -> { tela.open(c); true }
+                android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK -> { tela.hold(c); true }
+                else -> super.performAccessibilityAction(host, action, args)
+            }
+        }
     }
 
     /**
@@ -351,6 +377,8 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
     }
 
     companion object {
+        /** "Nome, Escondido": o nome e, se o cartão tem selo de estado, o selo. */
+        fun nomeParaOLeitor(nome: String, selo: String?) = if (selo.isNullOrBlank()) nome else "$nome, $selo"
         const val PAINEL = 270        // largura do painel do app em foco (dp)
         const val TRILHO = 220        // Biblioteca: largura do trilho de filtros mais o vão (dp)
         const val CARTAO_L = 168      // 16:9, ~1,3x o cartão da grade antiga; 3 por fileira à vista
