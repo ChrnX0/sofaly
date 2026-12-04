@@ -111,6 +111,77 @@ class ControleTentativas(
 }
 
 /**
+ * Contador de PIN errado POR ENDEREÇO (revisão de segurança 04/12/2026). O contador global de [ControleTentativas] deixava
+ * qualquer aparelho da rede travar o dono: 5 erros de um convidado bloqueavam o login de todos, e 20 desligavam o painel.
+ * Agora cada IP (o do socket, nunca um cabeçalho) tem a sua conta: mesmas rodadas (5 erros = 1 min, depois 2, 4...), e aos
+ * [LIMITE_DIA] erros o IP fica bloqueado por [BLOQUEIO_DIA_MS], sem desligar o painel. Quem erra só trava a si mesmo.
+ *
+ * O global continua existindo para o ataque espalhado (muitos IPs): [registrarFalha] diz em `novo` quando o IP errou pela
+ * primeira vez na janela, e só esse erro é somado ao global. Um IP sozinho nunca chega ao global; 5 IPs diferentes
+ * errando dão o bloqueio de 1 min geral, 20 desligam o painel como antes.
+ *
+ * Memória limitada a [maxIps]: passando disso sai o IP mais antigo que não está bloqueado. Entrada parada há mais de
+ * [OCIOSO_MS] é esquecida.
+ */
+class TentativasPorIp(private val relogio: () -> Long, private val maxIps: Int = 256) {
+    companion object {
+        const val LIMITE_DIA = 20
+        const val BLOQUEIO_DIA_MS = 24 * 3600_000L
+        const val OCIOSO_MS = 24 * 3600_000L
+    }
+
+    private class Estado(var falhas: Int = 0, var bloqueadoAte: Long = 0L, var ultimo: Long = 0L)
+
+    class Falha(val resultado: ControleTentativas.Resultado, val novo: Boolean)
+
+    private val ips = LinkedHashMap<String, Estado>()
+
+    private fun limpar(agora: Long) {
+        ips.entries.removeAll { agora - it.value.ultimo > OCIOSO_MS && it.value.bloqueadoAte <= agora }
+    }
+
+    /** Quanto falta para este IP poder tentar de novo, em ms (0 = pode). */
+    @Synchronized fun esperaMs(ip: String): Long {
+        val e = ips[ip] ?: return 0L
+        return (e.bloqueadoAte - relogio()).coerceAtLeast(0L)
+    }
+
+    @Synchronized fun registrarFalha(ip: String): Falha {
+        val agora = relogio()
+        limpar(agora)
+        val existia = ips.containsKey(ip)
+        val e = ips.getOrPut(ip) { Estado() }
+        e.ultimo = agora
+        e.falhas++
+        ips.remove(ip); ips[ip] = e   // mais recente por último
+        while (ips.size > maxIps) {
+            val saida = ips.entries.firstOrNull { it.value.bloqueadoAte <= agora && it.key != ip } ?: break
+            ips.remove(saida.key)
+        }
+        val novo = !existia
+        if (e.falhas % LIMITE_DIA == 0) {
+            e.bloqueadoAte = agora + BLOQUEIO_DIA_MS
+            return Falha(ControleTentativas.Resultado.Bloqueou(BLOQUEIO_DIA_MS), novo)
+        }
+        if (e.falhas % ControleTentativas.POR_RODADA == 0) {
+            val rodada = (e.falhas / ControleTentativas.POR_RODADA).coerceAtMost(10)   // 1, 2, 3...
+            val ms = ControleTentativas.BLOQUEIO_BASE_MS shl (rodada - 1)
+            e.bloqueadoAte = agora + ms
+            return Falha(ControleTentativas.Resultado.Bloqueou(ms), novo)
+        }
+        return Falha(ControleTentativas.Resultado.Errou(ControleTentativas.POR_RODADA - e.falhas % ControleTentativas.POR_RODADA), novo)
+    }
+
+    /** Acertou o PIN: só este IP volta ao zero. */
+    @Synchronized fun registrarSucesso(ip: String) { ips.remove(ip) }
+
+    /** PIN trocado ou painel religado nas Configurações: todos voltam ao zero. */
+    @Synchronized fun zerar() = ips.clear()
+
+    @Synchronized fun total(): Int = ips.size
+}
+
+/**
  * Sessões de quem entrou com o PIN. O navegador guarda só um token aleatório de 128 bits (cookie HttpOnly); aqui
  * guardamos o SHA-256 dele (se um dia este mapa vazar num log, o token em si não vaza). Só na memória: reiniciar o
  * launcher derruba todo mundo, de propósito.
