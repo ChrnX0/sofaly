@@ -291,7 +291,7 @@ object Moldura {
             caberNaLinha(linha, nome, desc)
         }
         // post: roda depois dos outros ouvintes de foco (o rótulo da fileira da Barra já trocou de texto).
-        conteudo.viewTreeObserver.addOnGlobalFocusChangeListener { _, novo -> conteudo.post { linhaDoFoco(novo) } }
+        conteudo.listenWhileAttached(focus = { _, novo -> conteudo.post { linhaDoFoco(novo) } })   // não prende a tela recriada
     }
 
     /**

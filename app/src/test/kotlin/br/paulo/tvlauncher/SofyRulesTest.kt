@@ -178,4 +178,21 @@ class SofyRulesSecondTest {
             ",{\"id\":\"r2\",\"kind\":\"TIPO_NOVO\",\"pattern\":\"x\"},{\"kind\":\"RANGE\"}]"
         assertEquals(listOf(boa), SofyRules.fromJson(texto))
     }
+
+    /**
+     * Issue #1442: a IA viu a máscara de privacidade ("▢", SofyPrivacy) nas telas previsao e sobre e acusou glifo
+     * ausente. O pedido explica a caixa; o defeito sobre ela cai e regra com ela não entra. Outro defeito na mesma
+     * linha mascarada ("▢ 130%") fica.
+     */
+    @Test fun mascaraDePrivacidadeNaoViraDefeito() {
+        val m = br.paulo.tvlauncher.observer.SofyPrivacy.MASK
+        assertTrue(SofyRules.SYSTEM.contains(m))
+        val tela = listOf("$m 31°", "Umidade 130%", m)
+        val answer = """{"defects":["Tofu placeholder glyph $m shows instead of icons in several forecast texts",""" +
+            """"Linha só com $m: caractere ausente","Umidade 130% acima de 100 em $m 130%"],""" +
+            """"rules":[{"kind":"FORBIDDEN","screen":"*","pattern":"$m","why":"glifo"}]}"""
+        val rev = SofyRules.parse(answer, "previsao", tela, emptyList(), 0)
+        assertEquals(listOf("Umidade 130% acima de 100 em $m 130%"), rev.defects)
+        assertTrue(rev.rules.isEmpty())
+    }
 }

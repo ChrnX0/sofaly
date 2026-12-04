@@ -39,8 +39,11 @@ object VozFoco {
         if (!ligado) { soltar(); return }
         val raiz = a.window?.decorView ?: return
         if (raiz.getTag(R.id.voice_focus_listener) != null) return
+        // Com o contexto do app, não a Activity: recreate() preserva a janela (e esta etiqueta), e o ouvinte com a 1ª
+        // Activity dentro a segurava para sempre (retrato da Sala, 04/12/2026, WindowListeners).
+        val app = a.applicationContext
         val ouvinte = ViewTreeObserver.OnGlobalFocusChangeListener { _, novo ->
-            if (novo == null || !Extras.ligado(a, Extras.Chave.LER_FOCO)) return@OnGlobalFocusChangeListener
+            if (novo == null || !Extras.ligado(app, Extras.Chave.LER_FOCO)) return@OnGlobalFocusChangeListener
             pendente?.get()?.let { raiz.removeCallbacks(it) }
             val r = Runnable { if (novo.isFocused) falar(textoDe(novo)) }
             pendente = WeakReference(r)

@@ -42,11 +42,18 @@ internal fun MainActivity.preencherApps() {
         val uso = if (Config.ORDENAR_POR_USO_RECENTE) Uso.ultimoUso(this) else emptyMap()
         // Card Jogos em foco (esboço A, 14/11/2026): o fundo é o banner oficial do jogo usado por último.
         ultimoJogo = Jogos.ultimoUsado(doJogos.map { it.pacote }, uso)?.let { p -> p to doJogos.first { it.pacote == p }.nome }
-        // Os retângulos mostram o banner de cada app: lê os que faltam ANTES de desenhar (só na 1ª vez do processo).
-        for (app in todos) if (!capas.containsKey(app.pacote)) runCatching { lerCapa(app.pacote, app.icone) }
+        // Lê ANTES de desenhar as capas que faltam: as que ficam à mão (CoverKeep: mais usados, últimos em foco, jogo do
+        // card Jogos) e as de quem ainda não tem o ícone da cruz neste estilo, que desenha o banner a partir dela.
+        // As outras (04/12/2026) não são lidas a cada volta à HOME: a do app em foco vem por mostrarCapaDoApp.
+        capasPorUso = todos.sortedByDescending { uso[it.pacote] ?: 0L }.map { it.pacote }
+        val aMao = synchronized(capasRecentes) { br.paulo.tvlauncher.home.CoverKeep.keep(capasRecentes.toList(), capasPorUso, ultimoJogo?.first) }
+        for (app in todos) if (!capas.containsKey(app.pacote) && (app.pacote in aMao || precisaIconeCruz(app)))
+            runCatching { lerCapa(app.pacote, app.icone) }
         // Ícones da cruz no estilo escolhido (banner, redondo, solto): feitos aqui, fora da tela, uma vez por app.
         for (app in todos) prepararIconeCruz(app)
         iconeCruzApp.keys.retainAll(todos.map { it.pacote }.toSet())
+        // As capas já serviram aos ícones da cruz: ficam só as mais à mão (memória da HOME, 04/12/2026).
+        apararCapas()
         val t1 = android.os.SystemClock.elapsedRealtime()
         // Depois do desenho, na mesma fila. Se a HOME já foi destruída (recriar() no meio da carga), a fila está
         // fechada e execute() jogaria RejectedExecutionException nesta thread, derrubando o processo: grava aqui mesmo.

@@ -50,7 +50,9 @@ object SofyRules {
         "for rules that hold everywhere. Answer ONLY with JSON {\"defects\":[\"short sentence\"],\"rules\":[...]} (at most 3 rules, " +
         "empty arrays are fine). A text ending in \"[cut]\" was shortened by us, not by the app: never report it as cut. " +
         "Every screen shows the CURRENT TIME in the top bar (given as \"Clock now\"): a time equal to it is that clock, not a " +
-        "countdown or an alarm, never report it. No other text."
+        "countdown or an alarm, never report it. The box \"${SofyPrivacy.MASK}\" stands for words WE hid for privacy (names, " +
+        "titles): it is not on the TV, never report it as a missing glyph, icon or text, and never write a rule about it. " +
+        "No other text."
 
     fun prompt(screen: String, texts: List<String>, rules: List<Rule>, clock: String = ""): String = buildString {
         append("Screen: ").append(screen).append('\n')
@@ -122,11 +124,21 @@ object SofyRules {
         return out to broken
     }
 
+    /**
+     * O "defeito" é a própria máscara de privacidade ([SofyPrivacy.MASK])? Issue #1442 (04/12/2026): a IA viu "▢" nas
+     * telas previsao e sobre e acusou "glifo de caractere ausente"; era o nome da cidade/condição e os créditos que nós
+     * escondemos antes de mandar. Cai o defeito que cita a caixa E fala de glifo/ícone/caractere/placeholder; um defeito
+     * que só cita uma linha mascarada por outro motivo ("▢ 130%") fica.
+     */
+    private val SOBRE_MASCARA = Regex("tofu|glyph|glifo|placeholder|box|caixa|icon|ícone|character|caractere|symbol|símbolo|missing|ausente|hidden|masked|mascar", RegexOption.IGNORE_CASE)
+    internal fun aboutMask(defect: String) = SofyPrivacy.MASK in defect && SOBRE_MASCARA.containsMatchIn(defect)
+
     /** Lê a resposta da IA. Regra que já casa com a tela de agora (e não é defeito apontado) nem entra. */
     fun parse(answer: String?, screen: String, texts: List<String>, existing: List<Rule>, now: Long): Review {
         val o = answer?.let { a -> val i = a.indexOf('{'); val j = a.lastIndexOf('}')
             if (i < 0 || j <= i) null else runCatching { JSONObject(a.substring(i, j + 1)) }.getOrNull() } ?: return Review(emptyList(), emptyList())
-        val defects = o.optJSONArray("defects")?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).trim().take(160).ifEmpty { null } } }.orEmpty().take(5)
+        val defects = o.optJSONArray("defects")?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).trim().take(160).ifEmpty { null } } }
+            .orEmpty().filterNot { aboutMask(it) }.take(5)
         val known = existing.map { it.pattern }.toSet()
         val rules = ArrayList<Rule>()
         val arr = o.optJSONArray("rules") ?: JSONArray()
@@ -135,6 +147,7 @@ object SofyRules {
             val r = arr.optJSONObject(k) ?: continue
             val kind = runCatching { Kind.valueOf(r.optString("kind")) }.getOrNull() ?: continue
             val pattern = r.optString("pattern")
+            if (SofyPrivacy.MASK in pattern) continue   // a máscara é nossa: não existe na tela de verdade
             val re = safe(pattern) ?: continue
             if (pattern in known || rules.any { it.pattern == pattern }) continue
             if (kind == Kind.RANGE && (re.toPattern().matcher("").groupCount() < 1 || !r.has("min") || !r.has("max") || r.optDouble("min") > r.optDouble("max"))) continue

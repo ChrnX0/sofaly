@@ -189,20 +189,13 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     }
 
     /** Categorias ocultas deste catálogo (lê arquivos: chamar fora da thread da tela). */
-    private fun lerOcultas(lista: List<Filme>) = VodFiltro.ocultas(lista.map { it.grupo },
-        PlayerArmazem.gruposEscondidos(this), PlayerArmazem.gruposLiberados(this), PlayerArmazem.parental(this))
+    private fun lerOcultas(lista: List<Filme>) = PlayerArmazem.gruposOcultos(this, lista.map { it.grupo })
 
     private fun carregar() {
         val t0 = android.os.SystemClock.elapsedRealtime()
         Fundo.rodar {
-            // Abre pelo cache na hora; se ele venceu, baixa em segundo plano para a próxima vez (sem trocar a grade na mão
-            // de quem já está navegando). Sem cache nenhum, espera o download como antes.
-            val cache = PlayerCarga.filmes(this, soCache = true)
-            val f = cache.ifEmpty { PlayerCarga.filmes(this) }
-            if (cache.isNotEmpty() && PlayerCarga.catalogoVelho(this, series = false))
-                Fundo.rodar("filmes-atualizar") { runCatching { PlayerCarga.filmes(this) } }
-            // A outra tela do catálogo (Filmes/Séries) vai para a memória agora: trocar de uma para a outra abre sem espera.
-            Fundo.rodar("catalogo-aquecer") { PlayerCarga.aquecer(applicationContext) }
+            // Pelo cache na hora (vencido: atualiza em segundo plano) e a tela de Séries vai para a memória junto.
+            val f = PlayerCarga.filmesParaTela(this)
             val p = PlayerArmazem.posicoes(this)
             val i = PlayerArmazem.interesses(this, series = false)
             val oc = lerOcultas(f)
