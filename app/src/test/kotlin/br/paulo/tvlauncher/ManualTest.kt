@@ -9,16 +9,18 @@ import org.junit.Test
 
 /**
  * Ajuda e manual (14/11/2026): cada assunto de [Manual.TOPICOS] tem título, resumo e texto em inglês (values/) e em
- * português (values-pt/), sem sobra de um lado só; e o texto cita caminhos de menu que existem.
+ * português (values-pt/; o texto em assets/help/ desde 04/12/2026), sem sobra de um lado só; e o texto cita caminhos de menu que existem.
  */
 class ManualTest {
     // Os testes de unidade rodam com a pasta do módulo (app/) como diretório atual.
     private fun arquivo(rel: String): File = listOf("src/main/$rel", "app/src/main/$rel").map(::File).first { it.isFile }
 
+    /** Títulos e resumos (res/<pasta>/strings_ajuda.xml) mais os corpos (assets/help/<pasta>.xml, HelpText), crus. */
     private fun strings(pasta: String): Map<String, String> =
-        Regex("""<string name="(aj_[^"]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
-            .findAll(arquivo("res/$pasta/strings_ajuda.xml").readText())
-            .associate { it.groupValues[1] to it.groupValues[2] }
+        listOf("res/$pasta/strings_ajuda.xml", "assets/help/$pasta.xml").flatMap { rel ->
+            Regex("""<string name="(aj_[^"]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
+                .findAll(arquivo(rel).readText()).map { it.groupValues[1] to it.groupValues[2] }.toList()
+        }.toMap()
 
     @Test fun cadaAssuntoTemAsTresPartesNosDoisIdiomas() {
         for (pasta in listOf("values", "values-pt")) {
