@@ -7,7 +7,7 @@
 //     pelo mesmo IP (CGNAT das operadoras). TV antiga, sem assinatura, conta só aqui, com o mesmo teto.
 // Só gasta o que custa: no clima e nos podcasts, só o pedido que passou do cache e vai ao fornecedor.
 // Contadores num Durable Object por chave (quotaStore.js, SQLite), um dia UTC por linha; somem depois de 2 dias.
-import { verifySignature } from './rules.js';
+import { verifySignature, LIMITS } from './rules.js';
 import { homeNet } from './community.js';
 
 // Teto por dia, por aparelho. A rede (IP) ganha [NET_FACTOR] vezes isso.
@@ -78,4 +78,20 @@ export function quotaFor(env, id, ip, now = () => Date.now()) {
     }
     return true;
   };
+}
+
+/**
+ * Pedido assinado repetido (replay): true = é a primeira vez e pode seguir; false = a mesma assinatura já foi usada dentro da
+ * janela de relógio. Sem o binding QUOTA (testes, preview) ou com o Durable Object fora do ar, deixa passar: disponibilidade
+ * antes de proteção extra (a janela e a assinatura continuam valendo). Só para método que muda algo: leitura repetida não
+ * faz estrago, e a TV reconecta o WebSocket no mesmo segundo.
+ */
+export async function firstUse(env, who, signature, method, nowSec) {
+  if (!env.QUOTA || method === 'GET' || !signature) return true;
+  try {
+    const stub = env.QUOTA.get(env.QUOTA.idFromName(`sig:${who}`));
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(signature));
+    const h = [...new Uint8Array(d)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
+    return await stub.once(h, nowSec + 2 * LIMITS.clockSkewSec + 60, nowSec);
+  } catch { return true; }
 }

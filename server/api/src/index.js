@@ -43,7 +43,7 @@ import { handleFleetPost, handleFleetSummary } from './fleet.js';
 import { handleRecipes, nightly } from './recipes.js';
 import { handleHold } from './updates.js';
 import { healthBody } from './health.js';
-import { identify, quotaFor } from './quota.js';
+import { identify, quotaFor, firstUse } from './quota.js';
 import { handleReportPost, handleReportList } from './reports.js';
 import { handleWebhook, handleAnnounce, weeklyPolls, WEEKLY_CRON } from './telegram.js';
 import { BASE_PATH as PD_BASE, handlePublicDomain } from './publicdomain.js';
@@ -147,6 +147,11 @@ export default {
       method: req.method, path, headers: req.headers, body, nowSec: Math.floor(Date.now() / 1000),
     });
     if (who.error) return json({ error: who.error }, 401);
+    // Mesmo pedido assinado repetido (alguém que gravou o tráfego): recusa. A janela de 5 min do relógio continua a mesma
+    // (TV com relógio torto segue funcionando) e o formato assinado não mudou, então as TVs já instaladas não precisam de nada.
+    if (!(await firstUse(env, who.id, req.headers.get('x-sofaly-signature'), req.method, Math.floor(Date.now() / 1000)))) {
+      return json({ error: 'replayed request' }, 409);
+    }
 
     if (path === '/v1/report' && req.method === 'POST') {
       return handleReportPost(body, env, who.id, quotaFor(env, who.id, ip));
