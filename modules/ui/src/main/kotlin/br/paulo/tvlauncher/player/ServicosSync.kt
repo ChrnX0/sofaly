@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
@@ -400,7 +401,7 @@ object ServicosSync {
         val agoraMs = System.currentTimeMillis()
         val ultima = est.optLong("rede_${s.id}", 0)
         val espera = if (forcar) 60_000L else SincronizarFilmes.INTERVALO_MS
-        if (ultima in 1..agoraMs && agoraMs - ultima < espera && lerBibliotecaSimkl(ctx) != null) return
+        if (ultima in 1..agoraMs && ClockAge.of(ultima, agoraMs) < espera && lerBibliotecaSimkl(ctx) != null) return
         val antes = est.optJSONObject("ativ_${s.id}")?.let { mapa(it) }?.takeIf { it.isNotEmpty() }
         val r = chamar(ctx, s, "/sync/activities")
         if (!ok(r)) error("activities ${r.codigo}")

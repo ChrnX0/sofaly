@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Limites que se ajustam (24/11/2026, ideia 35). Por quê: os limites da ficha dos apps (2,5 s para "abre devagar", 35%
  * para "hora firme") foram escolhidos por chute, para errar do lado de não mexer; cada casa é uma. Para quê: com o
@@ -26,7 +28,7 @@ object SofyLimits {
     data class Change(val at: Long, val name: String, val from: Double, val to: Double, val why: String)
 
     fun adjust(l: Limit, current: Double, records: List<SofyScore.Record>, lastChangeAt: Long, now: Long): Change? {
-        if (now - lastChangeAt < GAP_MS) return null
+        if (ClockAge.of(lastChangeAt, now) < GAP_MS) return null
         val t = SofyScore.tally(records.filter { it.action == l.action }, lastChangeAt)[l.action] ?: return null
         if (t.total < MIN_OUTCOMES) return null
         val rate = t.rate ?: return null

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.ClockAge
 import java.time.Instant
 import org.json.JSONArray
 import org.json.JSONObject
@@ -526,7 +527,7 @@ object SincronizarFilmes {
 
     /** Sincronizar agora? No máximo a cada 20 min (a doc do Simkl pede 15 a 30), salvo quando o dono manda. */
     fun deveSincronizar(ultimaMs: Long, agoraMs: Long, forcar: Boolean): Boolean =
-        forcar || ultimaMs <= 0 || agoraMs < ultimaMs || agoraMs - ultimaMs >= INTERVALO_MS
+        forcar || ultimaMs <= 0 || agoraMs < ultimaMs || ClockAge.of(ultimaMs, agoraMs) >= INTERVALO_MS
 
     const val INTERVALO_MS = 20 * 60_000L
 

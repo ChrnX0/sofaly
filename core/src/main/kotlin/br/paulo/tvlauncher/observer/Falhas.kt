@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Toda falha em uma frase e um botão (elevação 2.3, onda 1, 17/11/2026): o catálogo, puro (FalhasTest). A parte que
  * olha a TV e mostra é o FalhasTv.
@@ -55,7 +57,7 @@ object Falhas {
         if (s.livreMb != null && s.livreMb < DISCO_MINIMO_MB) add(Tipo.DISCO_CHEIO)
         if (s.shellOk == false) add(Tipo.SHELL_PARADO)
         if (s.tunelFaltaLogin) add(Tipo.TUNEL_SEM_LOGIN)
-        if (s.backupLigado && s.agora - maxOf(s.ultimoBackupOk, s.backupDesde) > BACKUP_ATRASO_MS) add(Tipo.BACKUP_FALHOU)
+        if (s.backupLigado && ClockAge.of(maxOf(s.ultimoBackupOk, s.backupDesde), s.agora) > BACKUP_ATRASO_MS) add(Tipo.BACKUP_FALHOU)
     }.sortedBy { it.ordinal }
 
     fun relogioErrado(s: Sinais): Boolean =

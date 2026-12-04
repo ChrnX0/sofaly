@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.util.Log
@@ -24,7 +25,7 @@ object SofyHouseTv {
     /** Já contou isto há menos de [gap]? Senão, marca agora e deixa contar. */
     private fun once(ctx: Context, key: String, gap: Long, now: Long): Boolean {
         val p = prefs(ctx)
-        if (now - p.getLong(key, 0L) < gap) return false
+        if (ClockAge.of(p.getLong(key, 0L), now) < gap) return false
         p.edit().putLong(key, now).apply()
         return true
     }
@@ -73,7 +74,7 @@ object SofyHouseTv {
         val dbm = ObserverStore.blackBox.snapshot()[ObserverCore.Signal.WIFI_DBM]?.value
         val weakNow = dbm != null && dbm in -126L..-76L
         val drops = SofyHouse.wifiNeedsHelp(events, if (weakNow) SofyHouse.WIFI_WEAK else 0, now) ?: return
-        if (now - prefs(app).getLong("house_wifi_told_at", 0L) < SofyHouse.WIFI_GAP_MS) return
+        if (ClockAge.of(prefs(app).getLong("house_wifi_told_at", 0L), now) < SofyHouse.WIFI_GAP_MS) return
         val dicas = if (UnifiArmazem.endereco(app) != null) runCatching { UnifiCliente.wifiDaTv(app).dicas }.getOrDefault(emptyList())
             else emptyList()
         val android = wifiAndroid(app)

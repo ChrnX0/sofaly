@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 
 /**
@@ -25,7 +26,7 @@ object ExtensionHealth {
     /** Placar novo depois de um pedido. Pura. */
     fun contar(p: Placar, ok: Boolean, ms: Long, agora: Long): Placar = when {
         ok && ms <= LENTO_MS -> Placar()
-        p.falhas == 0 || agora - p.desde > JANELA_MS -> Placar(1, agora)
+        p.falhas == 0 || ClockAge.of(p.desde, agora) > JANELA_MS -> Placar(1, agora)
         else -> Placar(p.falhas + 1, p.desde)
     }
 

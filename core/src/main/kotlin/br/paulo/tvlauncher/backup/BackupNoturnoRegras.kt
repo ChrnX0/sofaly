@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.ClockAge
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -68,7 +69,7 @@ object BackupNoturnoRegras {
                       ultimoAlarme: Long = 0L): Long {
         val noite = proximaVez(agora, minutoDoDia, fuso)
         val adiantado = agora + 15 * 60_000L
-        val podeAdiantar = ultimoAlarme <= 0L || agora - ultimoAlarme >= INTERVALO_ADIANTAR_MS
+        val podeAdiantar = ultimoAlarme <= 0L || ClockAge.of(ultimoAlarme, agora) >= INTERVALO_ADIANTAR_MS
         return if (podeAdiantar && atrasado(ultimoOk, ligadoDesde, agora) && adiantado < noite) adiantado else noite
     }
 
@@ -81,7 +82,7 @@ object BackupNoturnoRegras {
      */
     fun atrasado(ultimoOk: Long, ligadoDesde: Long, agora: Long): Boolean {
         val referencia = maxOf(ultimoOk, ligadoDesde)
-        return referencia > 0 && agora - referencia > ATRASO_MS
+        return referencia > 0 && ClockAge.of(referencia, agora) > ATRASO_MS
     }
 
     /**

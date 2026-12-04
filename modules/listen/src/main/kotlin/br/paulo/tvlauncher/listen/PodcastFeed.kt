@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.player.Episodio
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -208,7 +209,7 @@ object PodcastFeed {
         private fun conferir() {
             val agora = relogio()
             if (inicio < 0) inicio = agora
-            if (agora - inicio > prazoMs) { estourou = true; throw java.io.IOException("prazo do feed estourou") }
+            if (ClockAge.of(inicio, agora) > prazoMs) { estourou = true; throw java.io.IOException("prazo do feed estourou") }
             if (recusou) throw java.io.IOException("feed com entidades no DTD")
         }
 

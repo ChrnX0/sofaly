@@ -444,7 +444,7 @@ object CuidarDeLongeTv {
             .put("amostras", e.ligadas.keys.count { it < hoje })
             .put("ligouHoje", e.ligadas[hoje] ?: JSONObject.NULL)
             .put("lembretesHoje", lembretesHoje)
-            .put("ajuda", if (agora - emAjuda <= FOTO_VALE_MS) JSONObject().put("em", emAjuda).put("foto", fotoAjuda(app) != null) else JSONObject.NULL)
+            .put("ajuda", if (ClockAge.of(emAjuda, agora) <= FOTO_VALE_MS) JSONObject().put("em", emAjuda).put("foto", fotoAjuda(app) != null) else JSONObject.NULL)
     }
 
     /** Para o adb (`EXTRAS --es o cuidar`). */

@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Volume de verdade nas LG NetCast 4.0 (2013, ex.: 42LN5700), ideia 49 de 13/11/2026. Regras puras, testadas em
  * LgNetcastTest; quem fala com a TV é o [VolumeLg].
@@ -126,7 +128,7 @@ object LgNetcast {
     fun inicioRampaApp(inicioMs: Long, lgProntaMs: Long?, agoraMs: Long): Long = when {
         lgProntaMs == null -> inicioMs
         lgProntaMs > 0 -> maxOf(inicioMs, lgProntaMs)
-        agoraMs - inicioMs >= ESPERA_LG_APP_MS -> inicioMs + ESPERA_LG_APP_MS
+        ClockAge.elapsed(inicioMs, agoraMs) >= ESPERA_LG_APP_MS -> inicioMs + ESPERA_LG_APP_MS
         else -> agoraMs   // ainda esperando: x = 0, som no mínimo
     }
     const val ESPERA_LG_APP_MS = 130_000L   // um pouco mais que a espera da LG em VolumeLg.subirAlarme (120 s)
@@ -191,7 +193,7 @@ object LgNetcast {
      * Não se nós mesmos a desligamos há menos de [JA_DESLIGOU_MS] (timer/sem uso já fizeram, e uma 2ª tecla de energia
      * numa LG ainda desligando não deve ir). [ultimaMs] = 0 nunca desligou.
      */
-    fun desligarAoApagar(agoraMs: Long, ultimaMs: Long): Boolean = ultimaMs <= 0 || agoraMs - ultimaMs >= JA_DESLIGOU_MS
+    fun desligarAoApagar(agoraMs: Long, ultimaMs: Long): Boolean = ultimaMs <= 0 || ClockAge.elapsed(ultimaMs, agoraMs) >= JA_DESLIGOU_MS
     const val JA_DESLIGOU_MS = 60_000L
 
     /**

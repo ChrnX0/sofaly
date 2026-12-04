@@ -27,7 +27,7 @@ object SofyShareTv {
         val app = ctx.applicationContext
         if (!EntreTvs.ligado(app)) return
         val p = prefs(app)
-        if (now - p.getLong("share_sent_at", 0L) < SEND_GAP_MS) return
+        if (ClockAge.of(p.getLong("share_sent_at", 0L), now) < SEND_GAP_MS) return
         val others = EntreTvs.outras(app).filter { it.online }
         val me = EntreTvs.meuHost(app) ?: return
         if (others.isEmpty()) return
@@ -35,7 +35,7 @@ object SofyShareTv {
         val lessons = SofyShare.lessons(AppProfileTv.allCards(app), now)
         if (lessons.isEmpty()) return
         val nonce = ByteArray(16).also { SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }
-        synchronized(sent) { sent.entries.removeAll { now - it.value > NONCE_MS }; sent[nonce] = now }
+        synchronized(sent) { sent.entries.removeAll { ClockAge.of(it.value, now) > NONCE_MS }; sent[nonce] = now }
         val body = SofyShare.toJson(SofyShare.Packet(me, nonce, now, lessons))
         var ok = 0
         for (tv in others) if (EntreTvs.chamar(app, tv.host, "/sofy/licoes", body).codigo == 200) ok++
@@ -61,7 +61,7 @@ object SofyShareTv {
         // A cota conta só pacote bem formado de uma TV da conta (revisor, 25/11/2026): lixo vindo da internet pelo túnel
         // gastava a cota e calava as lições da casa por 1 h. Ela ainda limita as conferências de volta (rede).
         synchronized(received) {
-            received.removeAll { now - it > 3_600_000L }
+            received.removeAll { ClockAge.of(it, now) > 3_600_000L }
             if (received.size >= MAX_RECEIVED_HOUR) return 429 to JSONObject().put("erro", "limite")
             received += now
         }
@@ -76,7 +76,7 @@ object SofyShareTv {
         val installed = p.lessons.mapNotNull { l -> runCatching { l.pkg to pm.getPackageInfo(l.pkg, 0).longVersionCode }.getOrNull() }.toMap()
         val pr = prefs(app)
         val told = runCatching { JSONObject(pr.getString("share_told", null) ?: "{}") }.getOrDefault(JSONObject())
-        told.keys().asSequence().toList().forEach { if (now - told.optLong(it) > SofyShare.LESSON_TTL_MS) told.remove(it) }
+        told.keys().asSequence().toList().forEach { if (ClockAge.of(told.optLong(it), now) > SofyShare.LESSON_TTL_MS) told.remove(it) }
         // Como no "Ajudar outras casas": o que a Sofy daqui já viu não vira um segundo recado vindo da outra TV.
         val mine = runCatching { AppProfileTv.toldHere(app, now) }.getOrDefault(emptySet())
         val news = SofyShare.relevant(p.lessons, installed, told.keys().asSequence().toSet() + mine)

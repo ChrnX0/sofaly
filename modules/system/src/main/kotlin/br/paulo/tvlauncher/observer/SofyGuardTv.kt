@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.content.Intent
@@ -30,13 +31,13 @@ object SofyGuardTv {
     fun key(ctx: Context, e: KeyEvent) {
         if (e.action != KeyEvent.ACTION_DOWN) return
         val now = SystemClock.elapsedRealtime()
-        if (e.repeatCount == 0 && lost.key(e.keyCode, now) && now - lostAt > LOST_GAP_MS) {
+        if (e.repeatCount == 0 && lost.key(e.keyCode, now) && ClockAge.of(lostAt, now) > LOST_GAP_MS) {
             lostAt = now
             lostHelp(ctx.applicationContext)
         }
         if (SofyGuard.stuck(e.keyCode, e.repeatCount)) {
             val last = synchronized(stuckAt) { stuckAt[e.keyCode] ?: 0L }
-            if (now - last > STUCK_GAP_MS) {
+            if (ClockAge.of(last, now) > STUCK_GAP_MS) {
                 synchronized(stuckAt) { stuckAt[e.keyCode] = now }
                 stuckKey(ctx.applicationContext, e.keyCode)
             }
@@ -70,7 +71,7 @@ object SofyGuardTv {
         val now = System.currentTimeMillis()
         val n = SofyGuard.pinAlarm(SofyBusTv.events(app), now) ?: return
         val p = prefs(app)
-        if (now - p.getLong("guard_pin_told_at", 0L) < PIN_GAP_MS) return
+        if (ClockAge.of(p.getLong("guard_pin_told_at", 0L), now) < PIN_GAP_MS) return
         p.edit().putLong("guard_pin_told_at", now).apply()
         ObserverStore.logShadow(app, "panel_pin_wrong", "$n PINs errados no painel em 1 h")
         runCatching { Diario.anotar(app, "tv", "Sofy: PIN errado no painel", "$n tentativas erradas na última hora") }
@@ -81,7 +82,7 @@ object SofyGuardTv {
     fun daily(ctx: Context, now: Long) {
         val app = ctx.applicationContext
         val p = prefs(app)
-        if (now - p.getLong("guard_daily_at", 0L) < 20 * 3_600_000L) return
+        if (ClockAge.of(p.getLong("guard_daily_at", 0L), now) < 20 * 3_600_000L) return
         p.edit().putLong("guard_daily_at", now).apply()
         runCatching { newApps(app, now) }.onFailure { Log.w(TAG, "apps novos: $it") }
         runCatching { systemChecks(app, now) }.onFailure { Log.w(TAG, "checagens: $it") }

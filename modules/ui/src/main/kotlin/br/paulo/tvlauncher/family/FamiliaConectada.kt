@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
 import android.content.Context
@@ -55,7 +56,7 @@ object FamiliaConectada {
         fun proximaValidade(dias: Int): Int = VALIDADES[(VALIDADES.indexOf(dias).coerceAtLeast(0) + 1) % VALIDADES.size]
 
         /** O link criado em [criadoMs] já passou da validade? Sem validade ou sem data de criação (link antigo), nunca. */
-        fun venceu(criadoMs: Long, dias: Int, agora: Long) = dias > 0 && criadoMs > 0 && agora - criadoMs >= dias * 86_400_000L
+        fun venceu(criadoMs: Long, dias: Int, agora: Long) = dias > 0 && criadoMs > 0 && ClockAge.of(criadoMs, agora) >= dias * 86_400_000L
 
         /** O token pedido bate com o guardado? Tempo constante; sem link ligado, nunca. */
         fun confere(pedido: String?, guardado: String?): Boolean =

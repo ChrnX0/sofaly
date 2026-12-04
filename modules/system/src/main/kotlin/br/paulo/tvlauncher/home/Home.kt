@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import android.accessibilityservice.AccessibilityService
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
@@ -204,7 +205,7 @@ object Home {
      */
     private fun desviar(ctx: Context) {
         val agora = SystemClock.elapsedRealtime()
-        while (desvios.isNotEmpty() && agora - desvios.first() > HomeDesvio.JANELA_LACO_MS) desvios.removeFirst()
+        while (desvios.isNotEmpty() && ClockAge.of(desvios.first(), agora) > HomeDesvio.JANELA_LACO_MS) desvios.removeFirst()
         when (val d = HomeDesvio.decidir(agora, desvios.lastOrNull(), desvios.size)) {
             HomeDesvio.Desvio.Agora -> {
                 desvios.addLast(agora)
@@ -231,7 +232,7 @@ object Home {
             if (agora < tocarCasaAte) principal.postDelayed({ tocarTileCasa(0) }, 300)
             return
         }
-        if (agora - ultimoDesvioPainel < 1500) return   // trava contra laço
+        if (ClockAge.of(ultimoDesvioPainel, agora) < 1500) return   // trava contra laço
         ultimoDesvioPainel = agora
         Log.i(TAG, "o painel do Google apareceu: trocando pelo nosso")
         TvAccessibility.service?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
@@ -258,7 +259,7 @@ object HomeDesvio {
      */
     fun decidir(agora: Long, ultimo: Long?, naJanela: Int): Desvio = when {
         naJanela >= MAX_DESVIOS_NA_JANELA -> Desvio.Desiste
-        ultimo != null && agora - ultimo < INTERVALO_MIN_MS -> Desvio.Depois(INTERVALO_MIN_MS - (agora - ultimo))
+        ultimo != null && ClockAge.of(ultimo, agora) < INTERVALO_MIN_MS -> Desvio.Depois(INTERVALO_MIN_MS - (agora - ultimo))
         else -> Desvio.Agora
     }
 

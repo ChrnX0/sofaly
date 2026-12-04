@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -201,7 +202,7 @@ object InternetEmUmaFrase {
             return r(tx.t("lenta", porque, complemento), Causa.LENTA, 1)
         }
         if (queda != null) {
-            val recente = m.historico.isNotEmpty() && quedas(h, m.agora).lastOrNull()?.let { m.agora - it.fim < 3_600_000L } == true
+            val recente = m.historico.isNotEmpty() && quedas(h, m.agora).lastOrNull()?.let { ClockAge.of(it.fim, m.agora) < 3_600_000L } == true
             return r(tx.t("queda_recente", queda), Causa.QUEDA_RECENTE, if (recente) 1 else 0)
         }
         // "Sem quedas nas últimas 24 h" só com o dia quase todo medido; senão, só o que foi registrado.
@@ -231,7 +232,7 @@ object InternetEmUmaFrase {
      */
     fun inicioDaFalha(h: List<ResumoRede.Amostra>, agora: Long, falha: (ResumoRede.Amostra) -> Boolean): Long? {
         val ultima = h.lastOrNull() ?: return null
-        if (agora - ultima.t > ResumoRede.BURACO_MS || !falha(ultima)) return null
+        if (ClockAge.of(ultima.t, agora) > ResumoRede.BURACO_MS || !falha(ultima)) return null
         var i = h.size - 1
         while (i > 0 && falha(h[i - 1]) && h[i].t - h[i - 1].t <= ResumoRede.BURACO_MS) i--
         return h[i].t

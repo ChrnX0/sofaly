@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.input
 
+import br.paulo.tvlauncher.ClockAge
 import java.text.Normalizer
 
 /**
@@ -64,5 +65,5 @@ object TextoNaTv {
 
     /** Avisa o celular se o campo é editável e não é o mesmo app avisado há menos de [ESPERA_AVISO_MS]. */
     fun deveAvisarCelular(editavel: Boolean, pacote: String, ultimoPacote: String, ultimo: Long, agora: Long): Boolean =
-        editavel && pacote.isNotEmpty() && (pacote != ultimoPacote || agora - ultimo >= ESPERA_AVISO_MS)
+        editavel && pacote.isNotEmpty() && (pacote != ultimoPacote || ClockAge.of(ultimo, agora) >= ESPERA_AVISO_MS)
 }

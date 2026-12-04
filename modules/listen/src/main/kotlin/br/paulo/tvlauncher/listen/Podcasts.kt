@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
@@ -376,7 +377,7 @@ object Podcasts {
         var mudaram = 0
         val agora = System.currentTimeMillis()
         for (a in assinaturas(ctx)) {
-            if (agora - a.verificadoEm < intervaloMs && arqFeed(ctx, a.url).exists() && !semAssuntos(ctx, a.url)) continue
+            if (ClockAge.of(a.verificadoEm, agora) < intervaloMs && arqFeed(ctx, a.url).exists() && !semAssuntos(ctx, a.url)) continue
             val condicional = arqFeed(ctx, a.url).exists() && !semAssuntos(ctx, a.url)
             val r = baixar(a.url, if (condicional) a.etag else "", if (condicional) a.modificado else "")
             when (r) {

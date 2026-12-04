@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.mostrarChance
 import android.graphics.Color
 import android.graphics.Typeface
@@ -755,7 +756,7 @@ internal fun MainActivity.atualizarIlha() {
         // O clima renova a cada 15 min; um aviso de mais de 90 min (TV sem rede) já não vale.
         sofy = ilhaSofy?.text,
         recado = ilhaRecado,
-        sol = ilhaUv?.takeIf { agora - it.second < 90 * 60_000L }?.let { getString(R.string.ilha_uv, it.first) },
+        sol = ilhaUv?.takeIf { ClockAge.of(it.second, agora) < 90 * 60_000L }?.let { getString(R.string.ilha_uv, it.first) },
         resumo = ilhaResumo,
         amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(this, agora) }.getOrNull(),
     ))

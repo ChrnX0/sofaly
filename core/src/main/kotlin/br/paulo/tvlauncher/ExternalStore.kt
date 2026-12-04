@@ -105,7 +105,7 @@ object ExternalStore {
 
     private fun raiz(ctx: Context, arquivos: Boolean): File? {
         val agora = SystemClock.elapsedRealtime()
-        (if (arquivos) cacheFiles else cache)?.let { (em, f) -> if (agora - em < ExternalStoreRules.VALIDADE_MS) return f }
+        (if (arquivos) cacheFiles else cache)?.let { (em, f) -> if (ClockAge.of(em, agora) < ExternalStoreRules.VALIDADE_MS) return f }
         val dirs = runCatching {
             (if (arquivos) ctx.getExternalFilesDirs(null) else ctx.externalCacheDirs).filterNotNull()
         }.getOrDefault(emptyList())

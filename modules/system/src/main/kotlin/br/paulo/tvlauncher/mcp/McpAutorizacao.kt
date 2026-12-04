@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.ClockAge
 import java.net.URI
 import java.security.MessageDigest
 import java.security.SecureRandom
@@ -139,7 +140,7 @@ class McpAutorizacao(
 
     @Synchronized fun registrar(pedido: JSONObject): JSONObject {
         val agora = relogio()
-        while (registrosRecentes.isNotEmpty() && agora - registrosRecentes.first() > 60_000L) registrosRecentes.removeFirst()
+        while (registrosRecentes.isNotEmpty() && ClockAge.of(registrosRecentes.first(), agora) > 60_000L) registrosRecentes.removeFirst()
         if (registrosRecentes.size >= MAX_REGISTROS_MIN) throw Erro("temporarily_unavailable", "registros demais; tente em 1 minuto")
         val lista = pedido.optJSONArray("redirect_uris") ?: throw Erro("invalid_redirect_uri", "faltam redirect_uris")
         val redirects = (0 until lista.length()).map { lista.optString(it) }
@@ -152,7 +153,7 @@ class McpAutorizacao(
         while (clientes.size >= MAX_CLIENTES) {
             val comLogin = tokens.values.map { it.clienteId }.toSet()
             // Sem login e mais velho que 10 min sai primeiro; quem acabou de registrar (está digitando o PIN) fica.
-            val sai = clientes.values.firstOrNull { it.id !in comLogin && agora - it.criado > PROTEGE_NOVO_MS }?.id
+            val sai = clientes.values.firstOrNull { it.id !in comLogin && ClockAge.of(it.criado, agora) > PROTEGE_NOVO_MS }?.id
                 ?: clientes.keys.firstOrNull { it !in comLogin } ?: clientes.keys.first()
             clientes.remove(sai)
         }

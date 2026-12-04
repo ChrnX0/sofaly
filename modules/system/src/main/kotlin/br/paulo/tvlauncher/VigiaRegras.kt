@@ -56,7 +56,7 @@ object VigiaRegras {
         if (agora < RELOGIO_MINIMO_MS) return e
         var s = e
         // Vigia vencida (passou o prazo, ou o relógio voltou) ou de outra versão: acabou, a versão ficou aprovada.
-        if (s.vigiando != 0L && (s.vigiando != versao || agora - s.vigiaDesde > DURACAO_VIGIA_MS || agora < s.vigiaDesde))
+        if (s.vigiando != 0L && (s.vigiando != versao || ClockAge.of(s.vigiaDesde, agora) > DURACAO_VIGIA_MS || agora < s.vigiaDesde))
             s = s.copy(vigiando = 0L, vigiaDesde = 0L, quedas = emptyList())
         // Versão maior que a última vista = acabou de atualizar: vigia. (Primeira vez de todas, versaoVista = 0: não há
         // "antes" para comparar, então não vigia.)

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.PlanosTv
 import android.app.Activity
@@ -123,7 +124,7 @@ object SomNoFone {
         for (o in ouvintes) {
             while (!o.fila.offerLast(p)) o.fila.pollFirst()
             val desde = o.escrevendoDesde
-            if (desde > 0 && agora - desde > ESCRITA_PRESA_MS && !o.fechando) {
+            if (desde > 0 && ClockAge.of(desde, agora) > ESCRITA_PRESA_MS && !o.fechando) {
                 o.fechando = true
                 val c = o.conexao
                 Fundo.rodar("Fone-fechar") { runCatching { c?.close() } }   // o write() preso lança e a TV volta a ter som

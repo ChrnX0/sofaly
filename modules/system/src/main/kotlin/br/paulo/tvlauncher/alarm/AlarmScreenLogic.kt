@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.ClockAge
+
 
 /**
  * As contas da tela do despertador (AlarmesActivity) sem Android, para testar na JVM (redesenho no jeito da cruz,
@@ -28,7 +30,7 @@ object AlarmScreenLogic {
 
     /** Aceita a tecla? O 1º aperto sempre; as repetições de quem segura, só a cada [RITMO_SEGURANDO_MS]. */
     fun passaRepeticao(repeticao: Int, ultimaMs: Long, agoraMs: Long): Boolean =
-        repeticao == 0 || agoraMs - ultimaMs >= RITMO_SEGURANDO_MS
+        repeticao == 0 || ClockAge.of(ultimaMs, agoraMs) >= RITMO_SEGURANDO_MS
 
     /** Índice em [PRONTOS] dos dias marcados, ou -1 quando é uma escolha à mão (ex.: só terça e quinta). */
     fun pronto(dias: Int): Int = PRONTOS.indexOf(dias and 0b1111111)

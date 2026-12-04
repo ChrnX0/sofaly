@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.os.storage.StorageManager
@@ -118,7 +119,7 @@ object AppStorage {
      */
     fun ausentes(ctx: Context): List<String> {
         val agora = System.currentTimeMillis()
-        if (agora - ultimaConferencia < 60_000) return emptyList()
+        if (ClockAge.of(ultimaConferencia, agora) < 60_000) return emptyList()
         ultimaConferencia = agora
         val movidos = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getStringSet(CHAVE_MOVIDOS, emptySet()).orEmpty()
         val faltam = movidos.filter { info(ctx, it) == null }.toSet()

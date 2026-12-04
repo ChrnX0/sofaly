@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.BuildConfig
 import android.app.ActivityManager
 import android.content.BroadcastReceiver
@@ -83,7 +84,7 @@ object CompatibilidadeTv {
         }.getOrDefault(false)
         val googleTv = runCatching { pm.getPackageInfo(br.paulo.tvlauncher.observer.GoogleHomeTrim.PACKAGE, 0); true }.getOrDefault(false)
         val agora = System.currentTimeMillis()
-        val quedas = runCatching { RegistroErros.listar(ctx).count { agora - it.quando < 24 * 3_600_000L && it.queda && it.daVersao(BuildConfig.VERSION_CODE.toLong()) } }.getOrDefault(0)
+        val quedas = runCatching { RegistroErros.listar(ctx).count { ClockAge.of(it.quando, agora) < 24 * 3_600_000L && it.queda && it.daVersao(BuildConfig.VERSION_CODE.toLong()) } }.getOrDefault(0)
         return Compatibilidade.Fatos(
             fabricante = Build.MANUFACTURER ?: "?",
             modelo = Build.MODEL ?: "?",

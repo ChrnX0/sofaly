@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Pilha do controle (24/11/2026, ideia 25). Por quê: o controle morre no meio do filme, sem aviso, e quem tem pilha em
  * casa só descobre na hora. Para quê: com uma semana de folga, a Sofy avisa uma vez na Ilha que a pilha está no fim.
@@ -21,7 +23,7 @@ object ControllerBattery {
         readings.filter { r ->
             if (r.level.isNaN() || r.level > LOW || r.level < 0f) return@filter false
             val w = warned[r.id] ?: return@filter true
-            now - w.at >= AGAIN_MS
+            ClockAge.of(w.at, now) >= AGAIN_MS
         }
 
     /** Depois de uma leitura: quem foi recarregado sai da lista de avisados (pode ser avisado de novo quando cair). */

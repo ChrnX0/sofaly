@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
 import android.util.Log
@@ -143,7 +144,7 @@ object HomeCardsTv {
         if (lista.isEmpty()) return false
         val p = prefs(ctx)
         val agora = System.currentTimeMillis()
-        if (!forcar && agora - p.getLong("servicos_em", 0) < TESTE_SERVICOS_MS) return false
+        if (!forcar && ClockAge.of(p.getLong("servicos_em", 0), agora) < TESTE_SERVICOS_MS) return false
         p.edit().putLong("servicos_em", agora).apply()
         val antes = HomeCards.foraDoAr(lista, falhasDe(ctx))
         val oks = lista.map { HomeCards.respondeu(codigoHttp(it.url)) }
@@ -196,7 +197,7 @@ object HomeCardsTv {
         if (!ligado(ctx, Extras.Chave.CARTAO_COTACAO)) return false
         val p = prefs(ctx)
         val agora = System.currentTimeMillis()
-        if (agora - p.getLong(CHAVE_COTACOES_EM, 0) < HomeCards.VALIDADE_COTACAO_MS) return false
+        if (ClockAge.of(p.getLong(CHAVE_COTACOES_EM, 0), agora) < HomeCards.VALIDADE_COTACAO_MS) return false
         p.edit().putLong(CHAVE_COTACOES_EM, agora).apply()   // falhou também espera: nada de martelar a fonte sem rede
         val casa = moedaDaCasa()
         val json = runCatching {

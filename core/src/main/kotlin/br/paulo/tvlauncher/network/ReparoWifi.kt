@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * Wi-Fi que não volta sozinho (15/11/2026): o Chromecast da Sala ficou 3h40 ligado e SEM Wi-Fi (sem sinal nenhum,
  * de 02:57 a 06:37 locais) e só voltou quando reiniciou. Nesse tempo o MCP, o painel e o backup ficaram fora.
@@ -34,14 +36,14 @@ object ReparoWifi {
      */
     fun decidir(agora: Long, semWifiDesde: Long?, religadas: Int, ultimaAcao: Long, ultimoReinicio: Long,
                 somTocando: Boolean, telaAcesa: Boolean = false, semTeclaMs: Long = Long.MAX_VALUE): Acao {
-        if (semWifiDesde == null || agora - semWifiDesde < ESPERA_MS) return Acao.NADA
-        if (ultimaAcao > 0 && agora - ultimaAcao < ENTRE_ACOES_MS) return Acao.NADA
+        if (semWifiDesde == null || ClockAge.elapsed(semWifiDesde, agora) < ESPERA_MS) return Acao.NADA
+        if (ultimaAcao > 0 && ClockAge.elapsed(ultimaAcao, agora) < ENTRE_ACOES_MS) return Acao.NADA
         if (religadas < MAX_RELIGAR) return Acao.RELIGAR_WIFI
         if (somTocando) return Acao.NADA
         if (telaAcesa && semTeclaMs < PARADA_COM_TELA_MS) return Acao.NADA   // alguém está usando: só religar o Wi-Fi
         // Diferença NEGATIVA também conta como "recente": depois de reiniciar sem Wi-Fi (sem NTP) o relógio do
         // Chromecast volta para trás, e com `in 0 until` a trava deixava de valer (reinício a cada ~15 min a noite toda).
-        if (ultimoReinicio > 0 && agora - ultimoReinicio < INTERVALO_REINICIO_MS) return Acao.NADA
+        if (ultimoReinicio > 0 && ClockAge.elapsed(ultimoReinicio, agora) < INTERVALO_REINICIO_MS) return Acao.NADA
         return Acao.REINICIAR
     }
 }

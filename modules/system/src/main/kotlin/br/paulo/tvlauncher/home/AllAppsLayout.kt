@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.settings.Extras
 
@@ -34,5 +35,5 @@ object AllAppsLayout {
     /** "Novos" = instalados nos últimos [NEW_DAYS] dias, do mais novo para o mais velho. Pura (teste na JVM). */
     const val NEW_DAYS = 30
     fun newest(installed: Map<String, Long>, now: Long): List<String> =
-        installed.filter { now - it.value <= NEW_DAYS * 86_400_000L }.entries.sortedByDescending { it.value }.map { it.key }
+        installed.filter { ClockAge.of(it.value, now) <= NEW_DAYS * 86_400_000L }.entries.sortedByDescending { it.value }.map { it.key }
 }

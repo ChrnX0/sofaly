@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * A Sofy percebe e corrige sozinha (25/11/2026, pedido do Paulo: "uma IA que de fato percebe o que for de problema e
  * age para corrigir o que quer que seja, da maneira mais autônoma e automática possível", sem explicar na tela).
@@ -100,14 +102,14 @@ object SofyRepair {
      */
     fun banMs(c: Case) = LOOP_BAN_MS / urgency(c.type)
 
-    fun banned(c: Case, now: Long): Set<Tool> = c.banned.filterValues { now - it < banMs(c) }.keys
+    fun banned(c: Case, now: Long): Set<Tool> = c.banned.filterValues { ClockAge.elapsed(it, now) < banMs(c) }.keys
 
     /** Versão nova do app = estratégia nova: as proibições por laço caem (o motivo do laço pode ter sido consertado). */
     fun unban(cases: List<Case>) = cases.map { if (it.banned.isEmpty()) it else it.copy(banned = emptyMap()) }
 
     /** A ferramenta em laço neste caso, se houver. */
     fun looping(c: Case, now: Long): Tool? = c.tried
-        .filter { now - it.at < HOUR && it.tool != Tool.REPORT && it.tool != Tool.ASK_AI && (it.result == Result.NOT_FIXED || it.result == Result.FAILED) }
+        .filter { ClockAge.elapsed(it.at, now) < HOUR && it.tool != Tool.REPORT && it.tool != Tool.ASK_AI && (it.result == Result.NOT_FIXED || it.result == Result.FAILED) }
         .groupingBy { it.tool }.eachCount().filter { (t, n) -> n >= LOOP_REPEAT && t !in banned(c, now) }.keys.firstOrNull()
 
     fun onLoop(c: Case, t: Tool, now: Long): Case = c.copy(
@@ -149,7 +151,7 @@ object SofyRepair {
 
     /** Limpeza: casos parados há [STALE_MS] saem (inclusive os desistidos: se voltar, começa de novo). */
     fun prune(cases: List<Case>, now: Long) = cases.filter {
-        now - it.lastAt < (if (isTest(it)) TEST_STALE_MS else STALE_MS) && !nowNotDefect(it) && !phantom(it)
+        ClockAge.elapsed(it.lastAt, now) < (if (isTest(it)) TEST_STALE_MS else STALE_MS) && !nowNotDefect(it) && !phantom(it)
     }
 
     /** Caso de teste ([TEST_MARK]) vive pouco: serve para ver o caminho rodar, não para ficar noites gastando a IA. */
@@ -335,7 +337,7 @@ object SofyRepair {
         val reported = c.tried.any { it.tool == Tool.REPORT }
         // Depois de um laço, a IA pode ser consultada de novo (o caso mudou: uma estratégia caiu).
         val ultimoLaco = c.banned.values.maxOrNull() ?: 0L
-        val askedRecently = c.tried.any { it.tool == Tool.ASK_AI && e.now - it.at < DAY && it.at >= ultimoLaco }
+        val askedRecently = c.tried.any { it.tool == Tool.ASK_AI && ClockAge.elapsed(it.at, e.now) < DAY && it.at >= ultimoLaco }
         val fora = banned(c, e.now)
         var cedo: Step.Wait? = null   // a ferramenta que volta primeiro, se todas estiverem no recuo
         for (t in ordered(c, l)) {
@@ -353,9 +355,9 @@ object SofyRepair {
             }
             // Um soluço só não dispara ferramenta pesada (uma queda de app isolada não limpa cache nem reinicia nada).
             if (t.heavy && c.count < 2) continue
-            if (t == Tool.RESTART_LAUNCHER && e.now - e.lastLauncherRestart < RESTART_LAUNCHER_GAP_MS) continue
-            if (t == Tool.REBOOT && e.now - e.lastReboot < REBOOT_GAP_MS) continue
-            if (t == Tool.RESTART_TUNNEL && e.now - e.lastTunnelRestart < RESTART_TUNNEL_GAP_MS) continue
+            if (t == Tool.RESTART_LAUNCHER && ClockAge.elapsed(e.lastLauncherRestart, e.now) < RESTART_LAUNCHER_GAP_MS) continue
+            if (t == Tool.REBOOT && ClockAge.elapsed(e.lastReboot, e.now) < REBOOT_GAP_MS) continue
+            if (t == Tool.RESTART_TUNNEL && ClockAge.elapsed(e.lastTunnelRestart, e.now) < RESTART_TUNNEL_GAP_MS) continue
             // Recuo próprio desta ferramenta neste caso.
             val fails = failsSinceFix(c, t)
             if (fails > 0) {
@@ -401,7 +403,7 @@ object SofyRepair {
     }
 
     /** Já dá para conferir a última tentativa? */
-    fun dueToVerify(c: Case, now: Long) = c.tried.lastOrNull()?.let { it.result == Result.PENDING && now - it.at >= VERIFY_AFTER_MS } == true
+    fun dueToVerify(c: Case, now: Long) = c.tried.lastOrNull()?.let { it.result == Result.PENDING && ClockAge.elapsed(it.at, now) >= VERIFY_AFTER_MS } == true
 
     // ---------------------------------------------------------------- o barramento como fonte de sinais
 

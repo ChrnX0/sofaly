@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.companion
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.os.Build
 import android.os.VibrationEffect
@@ -33,7 +34,7 @@ object FindRemote {
         val nome = d.name.take(40)
         val agora = System.currentTimeMillis()
         ultimo[nome] = agora
-        if (agora - (gravado[nome] ?: 0L) > 60_000L) {
+        if (ClockAge.of(gravado[nome] ?: 0L, agora) > 60_000L) {
             gravado[nome] = agora
             runCatching { CompanionTv.prefs(ctx).edit().putLong(CHAVE + nome, agora).apply() }
         }
@@ -68,7 +69,7 @@ object FindRemote {
         val guardados = runCatching { CompanionTv.prefs(ctx).all }.getOrDefault(emptyMap<String, Any?>())
             .filterKeys { it.startsWith(CHAVE) }
             .mapNotNull { (k, v) -> val nome = k.removePrefix(CHAVE); (v as? Long)?.let { nome to it } }
-            .filter { (nome, t) -> nome !in vistos && ligados.none { nome.startsWith(it.name) } && agora - t < 30L * 86_400_000L &&
+            .filter { (nome, t) -> nome !in vistos && ligados.none { nome.startsWith(it.name) } && ClockAge.of(t, agora) < 30L * 86_400_000L &&
                 CompanionRules.isHandRemote(nome, null) }
             .map { (nome, t) -> Remote(nome, t, canVibrate = false, gamepad = false, connected = false) }
         return ligados + guardados

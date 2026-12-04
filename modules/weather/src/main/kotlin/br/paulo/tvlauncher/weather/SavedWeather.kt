@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.Prefs
 
@@ -86,7 +87,7 @@ object SavedWeather {
     /** O clima guardado se tem até [maxIdadeMs], com linha e código; senão null. */
     fun recent(ctx: Context, idioma: String, maxIdadeMs: Long, agora: Long = System.currentTimeMillis()): Snapshot? {
         val c = prefs(ctx)
-        if (!c.contains("linha") || agora - c.getLong("em", 0) > maxIdadeMs) return null
+        if (!c.contains("linha") || ClockAge.of(c.getLong("em", 0), agora) > maxIdadeMs) return null
         val codigo = c.getInt("codigo", -1).takeIf { it >= 0 } ?: return null
         val temp = c.getInt("temp", 0)
         val (lat, lon) = place(ctx)

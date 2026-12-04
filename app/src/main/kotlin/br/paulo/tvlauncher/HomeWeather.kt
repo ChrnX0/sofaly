@@ -20,7 +20,7 @@ internal fun MainActivity.buscarClima() {
     // Uma busca só por volta à HOME (auditoria 10/11/2026, home-2): o onResume e o onAvailable imediato da rede
     // pediam duas buscas completas seguidas.
     val agora = System.currentTimeMillis()
-    if (agora - ultimaBuscaClimaMs < 2 * 60_000L) return
+    if (ClockAge.of(ultimaBuscaClimaMs, agora) < 2 * 60_000L) return
     ultimaBuscaClimaMs = agora
     rede.execute {
         try {

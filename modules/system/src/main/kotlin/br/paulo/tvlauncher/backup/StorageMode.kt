@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvShell
 import android.app.usage.StorageStatsManager
 import android.content.Context
@@ -185,7 +186,7 @@ object StorageMode {
     fun sugestao(ctx: Context): Pair<String, Long>? {
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val agora = System.currentTimeMillis()
-        if (agora - p.getLong(CHAVE_SUGESTAO, 0L) < 24 * 3600_000L) return null
+        if (ClockAge.of(p.getLong(CHAVE_SUGESTAO, 0L), agora) < 24 * 3600_000L) return null
         val livre = statfs(Environment.getDataDirectory().absolutePath)?.second ?: return null
         if (livre >= 1024L * 1024 * 1024) return null
         if (ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("adopted_uuid", null) == null) return null

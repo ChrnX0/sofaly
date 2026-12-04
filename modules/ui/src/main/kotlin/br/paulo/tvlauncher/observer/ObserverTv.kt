@@ -99,7 +99,7 @@ object ObserverTv {
         val a = app ?: return
         ObserverStore.blackBox.put(signal, value, System.currentTimeMillis())
         val agora = SystemClock.elapsedRealtime()
-        if (agora - lastJudge < MIN_JUDGE_GAP_MS || !judging.compareAndSet(false, true)) return
+        if (ClockAge.of(lastJudge, agora) < MIN_JUDGE_GAP_MS || !judging.compareAndSet(false, true)) return
         lastJudge = agora
         Fundo.rodar("observer-judge") {
             try { judgeNow(a) } catch (e: Throwable) { Log.w(TAG, "juiz: $e") } finally { judging.set(false) }
@@ -169,7 +169,7 @@ object ObserverTv {
         for (f in change.appeared) {
             // Pico em sombra (fase 2): a nota de "vale avisar?" vai ao registro; quem decide ainda é a regra (severidade ≥ WARNING).
             val vezes = ObserverCore.readLog(log, agora).let { a ->
-                (0 until a.length()).count { i -> a.getJSONObject(i).let { it.optString("event") == "appeared" && it.optString("kind") == f.kind.name && agora - it.optLong("at") < 86_400_000L } }
+                (0 until a.length()).count { i -> a.getJSONObject(i).let { it.optString("event") == "appeared" && it.optString("kind") == f.kind.name && ClockAge.of(it.optLong("at"), agora) < 86_400_000L } }
             }
             val x = ObserverCore.tellingFeatures(f, snap, base, hw, hd, use, 0.0, vezes)
             val nota = pico.score(ObserverPico.Task.WORTH_TELLING, x)
@@ -215,13 +215,13 @@ object ObserverTv {
         var learned = false
         for (s in ObserverBaseline.LEARNED) {
             val r = snap[s] ?: continue
-            if (agora - r.at > ObserverCore.STALE_MS || r.at - (lastLearned[s] ?: 0L) < LEARN_GAP_MS) continue
+            if (ClockAge.of(r.at, agora) > ObserverCore.STALE_MS || r.at - (lastLearned[s] ?: 0L) < LEARN_GAP_MS) continue
             if (s == ObserverCore.Signal.WIFI_DBM && r.value !in -126L..-1L) continue   // sem Wi-Fi (cabo): não é um sinal
             b.learn(s, r.value, hw, hd)
             lastLearned[s] = r.at
             learned = true
         }
-        if (learned && agora - lastBaseSave > BASE_SAVE_GAP_MS) {
+        if (learned && ClockAge.of(lastBaseSave, agora) > BASE_SAVE_GAP_MS) {
             lastBaseSave = agora
             p.edit().putString("baseline", b.toJson().toString()).apply()
         }
@@ -305,13 +305,13 @@ object ObserverTv {
 
     /** Em uso = tela acesa e controle tocado há menos de 1 h (TV esquecida ligada na madrugada não conta como hábito). */
     @Synchronized private fun learnHabit(ctx: Context, agora: Long) {
-        if (agora - lastHabitAt < LEARN_GAP_MS) return
+        if (ClockAge.of(lastHabitAt, agora) < LEARN_GAP_MS) return
         lastHabitAt = agora
         val inUse = ctx.getSystemService(android.os.PowerManager::class.java)?.isInteractive == true && Rotinas.minutosSemTecla() < 60
         val h = ObserverStore.habit(ctx)
         h.learn(ObserverStore.hours(agora).second, inUse)
         runCatching { SofyHabitsTv.sampleVolume(ctx, inUse, ObserverStore.hours(agora).second) }   // ideia 16: o volume de cada hora, por pessoa
-        if (agora - lastHabitSave > BASE_SAVE_GAP_MS) {
+        if (ClockAge.of(lastHabitSave, agora) > BASE_SAVE_GAP_MS) {
             lastHabitSave = agora
             ObserverStore.learning(ctx).edit().putString("habit", h.toJson().toString()).apply()
         }
@@ -332,7 +332,7 @@ object ObserverTv {
             ObserverStore.blackBox.put(ObserverCore.Signal.MEMORY_AVAILABLE_MB, mi.availMem / 1_048_576, agora)
         }
         runCatching { ObserverStore.blackBox.put(ObserverCore.Signal.DISK_FREE_MB, app.filesDir.usableSpace / 1_048_576, agora) }
-        val snap = ObserverStore.blackBox.snapshot().filterValues { agora - it.at <= ObserverCore.STALE_MS }
+        val snap = ObserverStore.blackBox.snapshot().filterValues { ClockAge.of(it.at, agora) <= ObserverCore.STALE_MS }
         val usable = ObserverMorning.usableNight(snap)
         synchronized(this) {
             val why = "${ObserverStore.quietStart(app)}h" + if (usable) "" else "; sem internet: fora da comparação"
@@ -431,7 +431,7 @@ object ObserverTv {
         val restantes = ArrayList<ObserverTrial.Trial>()
         var avisarSofy = false
         for (t in lista) {
-            if (agora - t.at > ObserverTrial.EXPIRE_MS) continue
+            if (ClockAge.of(t.at, agora) > ObserverTrial.EXPIRE_MS) continue
             // Alguém já descongelou à mão: a prova acabou.
             if (pkgOk(ctx, t.pkg) != false) continue
             when (val v = ObserverTrial.decide(t, agora, agoraChecks)) {
@@ -486,7 +486,7 @@ object ObserverTv {
     private fun trackDrop(ctx: Context, internet: Boolean, dbm: Int, now: Long) {
         val (open, closed) = DropCause.step(drop, internet, dbm, now)
         drop = open
-        if (closed == null || now - closed.start < DropCause.MIN_DROP_MS) return
+        if (closed == null || ClockAge.of(closed.start, now) < DropCause.MIN_DROP_MS) return
         val app = ctx.applicationContext
         Fundo.rodar("drop-cause") {
             val ups = runCatching { br.paulo.tvlauncher.network.UnifiCliente.tempoLigado(app) }.getOrDefault(emptyList())
@@ -553,7 +553,7 @@ object ObserverTv {
 
     /** A parte do autoexame que mexe no estado do ObserverTv. false = ainda não era hora. */
     @Synchronized private fun selfCheckLocked(ctx: Context, now: Long): Boolean {
-        if (now - lastSelfCheck < SELF_CHECK_GAP_MS) return false
+        if (ClockAge.of(lastSelfCheck, now) < SELF_CHECK_GAP_MS) return false
         lastSelfCheck = now
         val app = ctx.applicationContext
         val p = app.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)

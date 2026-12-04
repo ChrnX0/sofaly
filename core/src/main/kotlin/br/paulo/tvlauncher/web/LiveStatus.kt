@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.web
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
@@ -24,7 +25,7 @@ object LiveStatus {
 
     /** O que já se sabe e ainda vale (menos de [LiveCheck.CACHE_MS]); null = precisa buscar. */
     fun cached(c: LiveChannels.Channel, now: Long = System.currentTimeMillis()): LiveCheck.State? =
-        cache[c.id]?.takeIf { now - it.at < LiveCheck.CACHE_MS }?.state
+        cache[c.id]?.takeIf { ClockAge.of(it.at, now) < LiveCheck.CACHE_MS }?.state
 
     fun check(c: LiveChannels.Channel, now: Long = System.currentTimeMillis(), fetch: (String) -> String? = ::defaultFetch): LiveCheck.State {
         cached(c, now)?.let { return it }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Fundo
@@ -47,7 +48,7 @@ object Diario {
         if (origem !in origensWebhook(app)) return
         val agora = System.currentTimeMillis()
         synchronized(chamadas) {
-            while (chamadas.isNotEmpty() && agora - chamadas.first() > 60_000L) chamadas.removeFirst()
+            while (chamadas.isNotEmpty() && ClockAge.of(chamadas.first(), agora) > 60_000L) chamadas.removeFirst()
             if (!DiarioRegras.podeChamar(chamadas.toList(), agora)) return
             chamadas.addLast(agora)
         }

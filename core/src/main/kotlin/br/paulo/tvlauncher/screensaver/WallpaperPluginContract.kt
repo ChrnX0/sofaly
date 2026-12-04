@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.ClockAge
+
 
 /**
  * Plugins de FUNDO compatíveis com o ecossistema que já existe para TV (18/11/2026, thread "Plugins visuais").
@@ -178,7 +180,7 @@ object WallpaperPluginContract {
     }
 
     /** Venceu? (relógio que voltou para trás também conta como vencido) */
-    fun vencido(buscadoEm: Long, agora: Long, cacheMs: Long) = agora < buscadoEm || agora - buscadoEm >= cacheMs
+    fun vencido(buscadoEm: Long, agora: Long, cacheMs: Long) = agora < buscadoEm || ClockAge.of(buscadoEm, agora) >= cacheMs
 
     /** Próximo fundo a mostrar: outro que não o atual (sorteado por [sorteio] em 0 until n-1). -1 = lista vazia. */
     fun proximo(n: Int, atual: Int, sorteio: (Int) -> Int): Int = when {
