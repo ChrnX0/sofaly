@@ -68,10 +68,7 @@ object CastCompat {
             val a = runCatching { java.net.InetAddress.getByName(host.substringBefore('%')) }.getOrNull() ?: return false
             return a.isLoopbackAddress || a.isAnyLocalAddress
         }
-        if (host.all { it.isDigit() || it == '.' } && host.count { it == '.' } == 3) {   // IPv4 pontuado
-            val a = runCatching { java.net.InetAddress.getByName(host) }.getOrNull() ?: return false
-            return a.isLoopbackAddress || a.isAnyLocalAddress
-        }
+        // IPv4 pontuado, em qualquer grafia: o Java leria "0177.0.0.1" como decimal (177.0.0.1), a conexão de verdade como octal (127.0.0.1)
         return ipv4Antigo(host)?.let { (it ushr 24) == 127L || (it ushr 24) == 0L } ?: false
     }
 
