@@ -16,5 +16,5 @@
     <string name="rw_travar_sem_acesso">Bloqueada en la pantalla de inicio. Para bloquearla también desde la búsqueda y otros lugares, activa el servicio de accesibilidad de Sofaly.</string>
     <string name="rw_destravar">Desbloquear</string>
     <string name="rw_travado">Esta app está bloqueada</string>
-    <string name="rw_voltar2">Pulsa ATRÁS dos veces para el salvapantallas</string>
+    <string name="rw_voltar2">Pulsa ATRÁS dos veces para el protector de pantalla</string>
 </resources>

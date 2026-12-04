@@ -6,7 +6,7 @@
     <string name="cl_aba_conta_det_play">影视服务、音频和字幕</string>
     <string name="cl_aba_parental">家长控制</string>
     <string name="cl_aba_energia">屏幕和电源</string>
-    <string name="cl_aba_energia_det">屏保和自动关机</string>
+    <string name="cl_aba_energia_det">屏幕保护程序和自动关机</string>
     <string name="cl_aba_rede">网络</string>
     <string name="cl_aba_remoto">远程访问</string>
     <string name="cl_aba_remoto_det">浏览器面板、PIN 和通过互联网使用 Claude</string>
@@ -117,8 +117,8 @@
     <string name="cl_nao_deu">失败：%1$s</string>
     <string name="cl_aviso_chuva">降雨提醒</string>
     <string name="cl_aviso_chuva_det">未来 %2$d 小时降雨概率超过 %1$d%% 时，在任何应用上方显示</string>
-    <string name="cl_protetor">屏保</string>
-    <string name="cl_protetor_det">屏保启动前的空闲时间</string>
+    <string name="cl_protetor">屏幕保护程序</string>
+    <string name="cl_protetor_det">屏幕保护程序启动前的空闲时间</string>
     <string name="cl_desligar">空闲时关机</string>
     <string name="cl_visita_det">隐藏个人资料、日历和你选择的应用</string>
     <string name="cl_apps_visita">访客模式下隐藏的应用</string>
@@ -189,7 +189,7 @@
     <string name="fb_desfazer">撤销恢复</string>
     <string name="fb_desfazer_det">再次隐藏这些应用，并恢复之前的 DNS</string>
     <string name="cl_mostrar_todos">全部重新显示</string>
-    <string name="cl_mostrar_todos_det">撤销清理（Google 屏保仍保持隐藏）</string>
+    <string name="cl_mostrar_todos_det">撤销清理（Google 屏幕保护程序仍保持隐藏）</string>
     <string name="cl_apps_de_volta">已恢复 %1$d 个应用</string>
     <string name="cl_sobre">关于</string>
     <string name="cl_novo_pin">新 PIN（%1$d 到 %2$d 位数字）</string>

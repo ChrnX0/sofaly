@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
 <resources>
-    <string name="sh_ilha_clima">สภาพอากาศเปลี่ยนในภาพพักหน้าจอ</string>
+    <string name="sh_ilha_clima">สภาพอากาศเปลี่ยนในโปรแกรมรักษาหน้าจอ</string>
     <string name="sh_ilha_clima_det">บอกว่าฝนจะเริ่มหรือหยุดเมื่อไรใน 3 ชั่วโมงข้างหน้า</string>
-    <string name="sh_ilha_contagem">นับถอยหลังในภาพพักหน้าจอ</string>
+    <string name="sh_ilha_contagem">นับถอยหลังในโปรแกรมรักษาหน้าจอ</string>
     <string name="sh_ilha_contagem_det">ในชั่วโมงสุดท้ายก่อนนัดหมายหรือรายการที่ทำเครื่องหมายไว้ จะแสดงเวลาที่เหลือ: “อีก 25 นาที”</string>
-    <string name="sh_ilha_amanha">นัดหมายพรุ่งนี้ในภาพพักหน้าจอ</string>
+    <string name="sh_ilha_amanha">นัดหมายพรุ่งนี้ในโปรแกรมรักษาหน้าจอ</string>
     <string name="sh_ilha_amanha_det">ตอนกลางคืน ตั้งแต่ 18:00 น. จะแสดงนัดหมายแรกในปฏิทินของพรุ่งนี้</string>
     <string name="sh_em_min">อีก %1$d นาที</string>
     <string name="sh_chuva_as">ฝนตกราว %1$s</string>

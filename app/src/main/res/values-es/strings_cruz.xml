@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Quitar de arriba</string>
     <string name="cruz_tocando">Sonando: %1$s</string>
     <string name="cruz_precisa_internet">Necesita internet</string>
-    <string name="cruz_ambiente">Salvapantallas</string>
+    <string name="cruz_ambiente">Protector de pantalla</string>
     <string name="cruz_paralaxe">Arte en movimiento</string>
     <string name="cruz_paralaxe_det">El arte se desliza un poco al moverte</string>
     <string name="cruz_paralaxe_so_tema">Solo con el fondo «%1$s»</string>

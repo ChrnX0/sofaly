@@ -2,7 +2,7 @@
 <!-- Tradução (hi) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">और विकल्प</string>
-    <string name="qrd_fotos">फ़ोन से स्क्रीन सेवर फ़ोटो</string>
+    <string name="qrd_fotos">फ़ोन से स्क्रीनसेवर फ़ोटो</string>
     <string name="qrd_fotos_det">कोड दिखाता है: फ़ोन पैनल सीधे फ़ोटो पेज पर खोलता है</string>
     <string name="qrd_mural">फ़ोन से परिवार बोर्ड</string>
     <string name="qrd_mural_det">ख़रीदारी सूची और लगे नोट</string>

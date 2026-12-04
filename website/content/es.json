@@ -255,8 +255,8 @@
       "Despertador, temporizadores, automatizaciones y la casa conectada."
     ],
     "sky": [
-      "Tiempo y salvapantallas",
-      "El tiempo correcto y un salvapantallas que vale la pena dejar puesto."
+      "Tiempo y protector de pantalla",
+      "El tiempo correcto y un protector de pantalla que vale la pena dejar puesto."
     ],
     "family": [
       "Familia",
@@ -323,7 +323,7 @@
     "card-moon": [
       "Fase lunar",
       "La luna de hoy y cuánto está iluminada, calculada en la propia TV, sin internet.",
-      "En el pronóstico, en el salvapantallas y en el icono del clima de noche. Ajustes › Pantalla de inicio."
+      "En el pronóstico, en el protector de pantalla y en el icono del clima de noche. Ajustes › Pantalla de inicio."
     ],
     "card-countdown": [
       "Cuenta regresiva",
@@ -452,7 +452,7 @@
     ],
     "game-mode": [
       "Modo juego",
-      "Con un juego abierto, el salvapantallas, el filtro nocturno y los avisos esperan a que acabe la partida.",
+      "Con un juego abierto, el protector de pantalla, el filtro nocturno y los avisos esperan a que acabe la partida.",
       "Se activa solo."
     ],
     "crew": [
@@ -546,12 +546,12 @@
       "Pantalla de inicio › Clima."
     ],
     "screensaver": [
-      "Un salvapantallas que vale la pena",
+      "Un protector de pantalla que vale la pena",
       "Con la TV quieta, la pantalla de inicio desaparece y queda el fondo con la isla: la hora, el tiempo y lo que importa ahora. Después se oscurece despacio hasta que la TV se duerme. Cualquier tecla vuelve.",
-      "Pantalla y energía › Salvapantallas."
+      "Pantalla y energía › Protector de pantalla."
     ],
     "photos": [
-      "Tus fotos en el salvapantallas",
+      "Tus fotos en el protector de pantalla",
       "Manda fotos desde el móvil o elige una carpeta de la red. Quedan en una carpeta solo de la TV.",
       "Un QR abre el panel en la página justa."
     ],
@@ -607,7 +607,7 @@
     ],
     "family-board": [
       "Mural de la familia",
-      "Lista de la compra, notas fijas y cumpleaños del día, en el panel rápido y en el salvapantallas.",
+      "Lista de la compra, notas fijas y cumpleaños del día, en el panel rápido y en el protector de pantalla.",
       "Edita desde el móvil; OK tacha un elemento."
     ],
     "family-link": [
@@ -622,7 +622,7 @@
     ],
     "web-panel": [
       "Panel en el móvil y el ordenador",
-      "Mando, escribir con acentos, ver la pantalla de la TV, fotos del salvapantallas, mural y copias, desde el navegador de cualquier aparato de casa.",
+      "Mando, escribir con acentos, ver la pantalla de la TV, fotos del protector de pantalla, mural y copias, desde el navegador de cualquier aparato de casa.",
       "Acceso remoto › Iniciar sesión desde el teléfono."
     ],
     "ask-tv": [
@@ -780,7 +780,7 @@
     "basic_who": "Para quien está en el sofá",
     "pro_who": "Para quien cuida la TV",
     "ultra_who": "Para la casa y la familia",
-    "basic_text": "La pantalla de inicio, el reproductor, Escuchar, Jugar, el despertador, el salvapantallas y toda la accesibilidad.",
+    "basic_text": "La pantalla de inicio, el reproductor, Escuchar, Jugar, el despertador, el protector de pantalla y toda la accesibilidad.",
     "pro_text": "Todo lo de Básico, más el móvil, las automatizaciones, la casa conectada, los mensajes desde lejos, las tarjetas listas de la pantalla de inicio y la personalización completa.",
     "ultra_text": "Todo el Pro, más el tiempo en tres modelos, fichas completas, subtítulos automáticos, varias casas y ver juntos.",
     "includes": "Incluye",
@@ -884,7 +884,7 @@
         ]
       ],
       "screensaver": [
-        "Salvapantallas",
+        "Protector de pantalla",
         "Reloj grande, fecha y tiempo sobre una foto, con una tarjeta de lo que importa ahora. Una TV que da gusto dejar encendida.",
         [
           "Próxima alarma",

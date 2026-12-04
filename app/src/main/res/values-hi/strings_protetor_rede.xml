@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (hi) de values/strings_protetor_rede.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="rede_fotos_usar">इन फ़ोटो को स्क्रीन सेवर में इस्तेमाल करें</string>
-    <string name="rede_fotos_parar">इन फ़ोटो को स्क्रीन सेवर में इस्तेमाल करना बंद करें</string>
-    <string name="rede_fotos_usando">फ़ोटो कॉपी हो रही हैं। स्क्रीन सेवर अगली बार शुरू होने पर दिखेंगी।</string>
-    <string name="rede_fotos_paradas">स्क्रीन सेवर अब इस फ़ोल्डर को इस्तेमाल नहीं करता।</string>
+    <string name="rede_fotos_usar">इन फ़ोटो को स्क्रीनसेवर में इस्तेमाल करें</string>
+    <string name="rede_fotos_parar">इन फ़ोटो को स्क्रीनसेवर में इस्तेमाल करना बंद करें</string>
+    <string name="rede_fotos_usando">फ़ोटो कॉपी हो रही हैं। स्क्रीनसेवर अगली बार शुरू होने पर दिखेंगी।</string>
+    <string name="rede_fotos_paradas">स्क्रीनसेवर अब इस फ़ोल्डर को इस्तेमाल नहीं करता।</string>
     <string name="rede_continuar">देखना जारी रखें</string>
     <string name="rede_recentes">हाल ही में जोड़े गए</string>
     <string name="rede_buscar">खोजें</string>

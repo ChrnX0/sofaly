@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Bloco "Descanso de tela" em Tela e energia (03/12/2026): os dois tempos juntos. -->
 <resources>
-    <string name="ds_secao">Descanso de ecrã</string>
+    <string name="ds_secao">Protetor de ecrã</string>
     <string name="ds_comecar">Começar depois de</string>
-    <string name="ds_comecar_det">Sem ninguém tocar no comando durante esse tempo, tudo desaparece do ecrã inicial, menos a imagem de fundo, e entra o descanso.</string>
+    <string name="ds_comecar_det">Sem ninguém tocar no comando durante esse tempo, tudo desaparece do ecrã inicial, menos a imagem de fundo, e entra o protetor de ecrã.</string>
     <string name="ds_desligar_det">A partir daí a imagem de fundo vai escurecendo até a TV desligar nesse tempo. Som a tocar conta como uso (até 3 h); avisa 60 s antes.</string>
 </resources>

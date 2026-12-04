@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A ilha do descanso mais útil (SleepingIsland, 03/12/2026). -->
 <resources>
-    <string name="sh_ilha_clima">Mudança do tempo no descanso</string>
+    <string name="sh_ilha_clima">Mudança do tempo no protetor de tela</string>
     <string name="sh_ilha_clima_det">Avisa quando a chuva deve começar ou parar nas próximas 3 horas.</string>
-    <string name="sh_ilha_contagem">Quanto falta no descanso</string>
+    <string name="sh_ilha_contagem">Quanto falta no protetor de tela</string>
     <string name="sh_ilha_contagem_det">Na última hora antes de um compromisso ou de um programa marcado, mostra quanto falta: “em 25 min”.</string>
-    <string name="sh_ilha_amanha">Compromisso de amanhã no descanso</string>
+    <string name="sh_ilha_amanha">Compromisso de amanhã no protetor de tela</string>
     <string name="sh_ilha_amanha_det">À noite, a partir das 18h, mostra o primeiro compromisso da agenda de amanhã.</string>
     <string name="sh_em_min">em %1$d min</string>
     <string name="sh_chuva_as">Chuva por volta das %1$s</string>

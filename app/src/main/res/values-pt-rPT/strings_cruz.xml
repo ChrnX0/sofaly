@@ -5,7 +5,7 @@
     <string name="cruz_assistir">Ver</string>
     <string name="cruz_ouvir">Ouvir</string>
     <string name="cruz_jogar">Jogar</string>
-    <string name="cruz_aplicativos">Aplicações</string>
+    <string name="cruz_aplicativos">Apps</string>
     <string name="cruz_todos_apps">Todas as apps</string>
     <string name="cruz_todos_apps_sub">Ver, mover e esconder as apps</string>
     <string name="cruz_radio">Rádio</string>
@@ -31,7 +31,7 @@
     <string name="cruz_soltar">Tirar do topo</string>
     <string name="cruz_tocando">A tocar: %1$s</string>
     <string name="cruz_precisa_internet">Precisa de internet</string>
-    <string name="cruz_ambiente">Descanso de ecrã</string>
+    <string name="cruz_ambiente">Protetor de ecrã</string>
     <string name="cruz_paralaxe">Movimento da arte</string>
     <string name="cruz_paralaxe_det">A arte desliza um pouco ao navegar</string>
     <string name="cruz_paralaxe_so_tema">Só com o fundo “%1$s”</string>

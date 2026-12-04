@@ -32,7 +32,7 @@
     <string name="sofy_help_remote_stuck">Uma tecla ficou presa hoje. Veja se o controle não está apertado embaixo de algo.</string>
     <string name="sofy_help_remote_battery">A pilha do controle está fraca. Troque as pilhas.</string>
     <string name="sofy_help_remote_lag">O controle atrasou hoje. Ligue o modo Jogo da TV e afaste o controle de outros aparelhos.</string>
-    <string name="sofy_help_remote_none">Não vi problema no controle hoje. Troque as pilhas; se não resolver, pareie de novo em Ajustes > Controles e acessórios.</string>
+    <string name="sofy_help_remote_none">Não vi problema no controle hoje. Troque as pilhas; se não resolver, pareie de novo em Configurações > Controles e acessórios.</string>
     <string name="sofy_today_title">O que a Sofy fez hoje</string>
     <string name="sofy_today_none">Dia tranquilo: nada a contar.</string>
     <string name="sofy_today_prepared">Deixei apps prontos: %1$d</string>

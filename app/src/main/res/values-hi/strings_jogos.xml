@@ -2,7 +2,7 @@
 <!-- Tradução (hi) de values/strings_jogos.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="extras_CARD_JOGOS">होम स्क्रीन पर खेलें श्रेणी (बंद होने पर गेम ऐप्स में रहते हैं)</string>
-    <string name="extras_MODO_JOGO">गेम मोड: गेम खुला रहने तक स्क्रीन सेवर, नाइट फ़िल्टर और सूचनाएँ इंतज़ार करते हैं</string>
+    <string name="extras_MODO_JOGO">गेम मोड: गेम खुला रहने तक स्क्रीनसेवर, नाइट फ़िल्टर और सूचनाएँ इंतज़ार करते हैं</string>
     <string name="extras_CONTROLE_ABRE_JOGOS">गेम कंट्रोलर चालू करने पर गेम स्क्रीन खुलती है</string>
     <string name="jogos_titulo">गेम</string>
     <string name="jogos_medindo">नेटवर्क जाँचा जा रहा है…</string>
