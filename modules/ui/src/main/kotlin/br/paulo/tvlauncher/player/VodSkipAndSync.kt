@@ -58,12 +58,8 @@ internal fun VodActivity.apagarAbertura() {
 }
 
 internal fun VodActivity.gravarAbertura(m: AberturaSerie.Marca?) {
-    val k = AberturaSerie.chave(chaveIdioma)
-    Fundo.rodar {
-        val e = getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).edit()
-        if (m == null) e.remove(k) else e.putString(k, AberturaSerie.paraTexto(m))
-        e.apply()
-    }
+    val serie = chaveIdioma
+    Fundo.rodar { VodSettings.setIntro(this, serie, m) }
 }
 
 /**
@@ -277,7 +273,7 @@ internal fun VodActivity.baixarLegenda(c: LegendaExterna.Candidata) {
         // tradução grava, antes de gravar esta (29/11/2026; antes a tradução podia gravar por cima logo depois).
         val r = LegendaBaixar.baixar(this, k, c) { pararTraducao.set(true); LegendaTraduzida.esquecer(this, k) }
         // O atraso só zera quando a legenda nova chegou (revisor 26/11: um 429 apagava o atraso da que continua tocando).
-        if (r.isSuccess) getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).edit().remove("atraso:$k").apply()
+        if (r.isSuccess) VodSettings.clearSubtitleDelay(this, k)
         tela.post {
             if (isDestroyed) return@post
             r.onFailure { avisoBreve((it as? LegendaBaixar.Falha)?.message ?: getString(R.string.legenda_erro)) }
@@ -302,7 +298,7 @@ internal fun VodActivity.escolherAtraso(voltar: (() -> Unit)? = null) {
         atrasoManual = true   // a pessoa escolheu: o acerto automático não mexe mais neste vídeo
         Fundo.rodar {
             val f = LegendaBaixar.ajustar(this, k, ms)
-            getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).edit().putLong("atraso:$k", ms).apply()
+            VodSettings.setSubtitleDelay(this, k, ms)
             tela.post { lembrarSerie { it.copy(atrasoLegendaMs = ms) } }
             tela.post { if (!isDestroyed && f != null) { legendaArquivo = f; atrasoLegenda = ms; recarregarComLegenda() } }
         }
@@ -365,7 +361,7 @@ internal fun VodActivity.escolherTamanhoLegenda(voltar: (() -> Unit)? = null) {
     Estilo.lista(this, getString(R.string.vod_legenda_tamanho_titulo), resources.getStringArray(R.array.vod_legenda_tamanhos).toList(),
         listOf(atual), aoVoltar = voltar) { i ->
         tamLegendaSp = t[i]; legenda.textSize = t[i].toFloat(); legenda2.textSize = t[i].toFloat(); assAjustes.escala(FimDoVideo.escalaAss(t[i]))
-        getSharedPreferences(Prefs.PLAYER, android.content.Context.MODE_PRIVATE).edit().putInt("legenda_sp", t[i]).apply()
+        VodSettings.setSubtitleSizeSp(this, t[i])
     }
 }
 
