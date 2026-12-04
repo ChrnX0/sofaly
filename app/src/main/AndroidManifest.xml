@@ -141,6 +141,7 @@
         android:name=".LauncherApp"
         android:supportsRtl="true"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/extracao"
         android:networkSecurityConfig="@xml/rede"
         android:icon="@mipmap/ic_onetv"
         android:banner="@drawable/banner_onetv"

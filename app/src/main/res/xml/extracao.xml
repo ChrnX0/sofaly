@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nada do launcher sai pelo backup do Android (04/12/2026, varredura de segurança). allowBackup="false" só desliga o backup
+     na nuvem; a partir do Android 12 a cópia de aparelho para aparelho ainda é decidida por estas regras (o app do celular já
+     tinha o mesmo arquivo). O que o dono quer levar de uma TV para outra vai pelo backup completo cifrado (BackupCompleto.kt),
+     com senha, não por aqui: as chaves do Keystore não vão junto e os dados chegariam quebrados de qualquer jeito. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>
