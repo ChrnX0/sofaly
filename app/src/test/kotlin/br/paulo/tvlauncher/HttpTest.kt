@@ -108,7 +108,7 @@ class HttpTest {
 
     @Test fun saltoHttpVaiDireitoAoIpConferidoComOHostOriginal() {
         val aceitos = mutableListOf<InetAddress>()
-        val r = Http.Redirects.Checked(2, { true }, { _, ip -> aceitos += ip; true })
+        val r = Http.Redirects.Checked(2) { true }.comEndereco { _, ip -> aceitos += ip; true }
         // /pelonome manda para http://localhost:<porta>/host: o nome é resolvido uma vez e a conexão vai ao IP. O Host original
         // só chega inteiro no HttpURLConnection do Android (o do JDK ignora "Host" nesta máquina de teste): aqui só a porta confere.
         val host = Http.call(Http.Request("$base/pelonome", redirects = r)) { it.text() }
@@ -117,7 +117,7 @@ class HttpTest {
     }
 
     @Test fun saltoParaEnderecoRecusadoNaoConecta() {
-        val r = Http.Redirects.Checked(2, { true }, { _, _ -> false })
+        val r = Http.Redirects.Checked(2) { true }.comEndereco { _, _ -> false }
         val e = runCatching { Http.call(Http.Request("$base/pelonome", redirects = r)) { it.code } }.exceptionOrNull()
         assertEquals(true, e is Http.RedirectRefused)
     }

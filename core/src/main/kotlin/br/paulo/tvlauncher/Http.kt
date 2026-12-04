@@ -83,17 +83,19 @@ object Http {
          * Segue à mão até [hops] saltos, e cada destino (absoluto) passa por [accept] antes de ser pedido; recusado vira
          * [RedirectRefused]. Mais saltos que [hops] vira IOException. Era o laço copiado em PlayerLogos, WallpaperLink etc.
          */
-        class Checked(
-            val hops: Int,
-            val accept: (String) -> Boolean,
+        class Checked(val hops: Int, val accept: (String) -> Boolean) : Redirects() {
             /**
              * Confere o ENDEREÇO IP de cada salto http (não o nome): [from] é o endereço do salto anterior. O nome é resolvido
              * uma vez aqui e a conexão vai direto a esse IP (com o cabeçalho Host), então um nome público que passa a
              * apontar para 192.168.x (nip.io, DNS do atacante, rebinding) não chega ao roteador. Em https o certificado já
              * barra (o aparelho da rede de casa não tem certificado do nome), então só o http é fixado. null = não confere.
+             * Fica fora do construtor para quem já escreve `Checked(n) { ... }` não passar a ter o lambda trocado de lugar.
              */
-            val acceptAddress: ((from: String, addr: java.net.InetAddress) -> Boolean)? = null,
-        ) : Redirects()
+            var acceptAddress: ((from: String, addr: java.net.InetAddress) -> Boolean)? = null
+                private set
+
+            fun comEndereco(guarda: (from: String, addr: java.net.InetAddress) -> Boolean): Checked = apply { acceptAddress = guarda }
+        }
     }
 
     class RedirectRefused(val target: String) : IOException("redirecionamento recusado")
