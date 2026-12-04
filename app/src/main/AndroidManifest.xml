@@ -1144,6 +1144,8 @@
         <receiver android:name=".OuvirComandoReceiver" android:exported="false" android:process=":player" />
         <!-- Transmitir o que toca para outra TV, pedido pelo painel (processo principal): CastComandoReceiver.kt, CastAgora.kt. -->
         <receiver android:name=".CastComandoReceiver" android:exported="false" android:process=":player" />
+        <!-- O :player avisa o processo principal para parar a transmissão do painel quando começa outra: CastPrincipalReceiver.kt, CastOutroProcesso.kt. -->
+        <receiver android:name=".CastPrincipalReceiver" android:exported="false" />
         <service android:name=".CastServico" android:exported="false" android:process=":player"
             android:foregroundServiceType="mediaPlayback" />
         <!-- Ouvir parte 2 (17/11/2026): podcasts (prévia, aberta pela tela de Rádios). Junto do serviço que toca. -->

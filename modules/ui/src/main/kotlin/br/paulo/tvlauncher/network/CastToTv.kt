@@ -68,6 +68,7 @@ object CastToTv {
     /** Para a anterior (se houver), conecta e envia. [aoMudar] roda em thread de fundo a cada estado novo. */
     fun enviar(ctx: Context, d: CastDevice, enviado: CastSession.Job, aoMudar: (CastSession.State, identidadeMudou: Boolean) -> Unit) {
         pararEnvio()   // não fecha CastFiles: o arquivo deste envio já foi publicado antes de chamar
+        CastOutroProcesso.pararOutro(ctx)   // a transmissão do outro processo (painel x "que toca agora") também para: uma só por vez
         // Usuário e senha da lista nunca vão ao aparelho de destino (ele grava a URL no log): a TV repassa por um endereço curto.
         val job = CastFiles.semCredencial(enviado) ?: run { aoMudar(CastSession.State.Failed("SEM_REDE_DA_CASA"), false); return }
         app = ctx.applicationContext
