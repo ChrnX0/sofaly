@@ -39,6 +39,6 @@
     <string name="browser_tabs_title">Tabs</string>
     <string name="browser_tabs_new">New tab</string>
     <string name="browser_tabs_close">Close tab</string>
-    <string name="browser_tabs_max">Up to %1$d tabs. Close one to open another.</string>
+    <string name="browser_tabs_max">Nejvýše %1$d karet. Zavřete jednu a otevřete další.</string>
     <string name="browser_text_size">Velikost písma %1$d %%</string>
 </resources>
