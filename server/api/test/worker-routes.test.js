@@ -1,0 +1,141 @@
+// Roda com: cd server/api && node --test
+// O Worker de ponta a ponta (src/index.js, a rota de verdade): o que os testes de quota.test.js e pairing.test.js provam por
+// peça, aqui é provado pela porta da frente, com pedido assinado de verdade. Contadores e caixas são de mentira (Map),
+// o Pairing é a classe real. Prova: pedido assinado repetido volta 409; leitura da caixa vale uma vez; o 21º pareamento
+// do mesmo aparelho volta 429; o código é de uso único; envelope grande demais NÃO gasta o código.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { register } from 'node:module';
+import { signedText, idFromKey, LIMITS } from '../src/rules.js';
+
+const fake = 'data:text/javascript,' + encodeURIComponent(
+  'export class DurableObject { constructor(ctx, env) { this.ctx = ctx; this.env = env; } }');
+register('data:text/javascript,' + encodeURIComponent(
+  `export async function resolve(s, c, next) { return s === 'cloudflare:workers' ? { url: ${JSON.stringify(fake)}, shortCircuit: true } : next(s, c); }`));
+const { default: worker } = await import('../src/index.js');
+const { Pairing } = await import('../src/pairing.js');
+
+const b64u = (bytes) => Buffer.from(bytes).toString('base64url');
+
+async function aparelho() {
+  const par = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+  const publica = new Uint8Array(await crypto.subtle.exportKey('raw', par.publicKey));
+  const id = await idFromKey(publica);
+  // Assina com o relógio de agora; `body` entra na assinatura, então mudar o corpo muda a assinatura.
+  async function pedir(env, method, path, body = new Uint8Array(0), ip = '1.2.3.4') {
+    const time = Math.floor(Date.now() / 1000);
+    const texto = await signedText(method, path, time, body);
+    const sig = new Uint8Array(await crypto.subtle.sign({ name: 'Ed25519' }, par.privateKey, texto));
+    const headers = { 'x-sofaly-key': b64u(publica), 'x-sofaly-time': String(time), 'x-sofaly-signature': b64u(sig), 'cf-connecting-ip': ip };
+    const req = new Request('https://api.sofaly.tv' + path, { method, headers, body: method === 'GET' ? undefined : body });
+    return worker.fetch(req, env, {});
+  }
+  return { id, pedir };
+}
+
+function memoriaDoDO() {
+  const m = new Map(); let alarme = null;
+  return { storage: {
+    get: async (k) => (Array.isArray(k) ? new Map(k.map((x) => [x, m.get(x)])) : m.get(k)),
+    put: async (o) => { for (const [k, v] of Object.entries(o)) m.set(k, v); },
+    deleteAll: async () => { m.clear(); alarme = null; },
+    setAlarm: async (t) => { alarme = t; },
+  } };
+}
+
+function ambiente() {
+  const contadores = new Map(); const vistas = new Map(); const pares = new Map(); const caixas = new Map();
+  const entregas = []; const registro = { usosDeCodigo: 0 };
+  const caixa = (nome) => caixas.get(nome) ?? caixas.set(nome, {
+    claim: async () => ({}), allow: async () => ({}), pending: async () => [], ack: async () => ({}),
+    deliver: async (de, buf) => { entregas.push({ de, nome, n: buf.byteLength }); return {}; },
+  }).get(nome);
+  return {
+    entregas, registro,
+    QUOTA: { idFromName: (k) => k, get: (k) => ({
+      take: async (bucket, limit, day) => { const c = `${k}|${bucket}|${day}`; const n = contadores.get(c) ?? 0; if (n >= limit) return false; contadores.set(c, n + 1); return true; },
+      once: async (h, ate, agora) => { const c = `${k}|${h}`; if ((vistas.get(c) ?? -1) >= agora) return false; vistas.set(c, ate); return true; },
+    }) },
+    MAILBOX: { idFromName: (k) => k, get: (k) => caixa(k) },
+    PAIRING: { idFromName: (k) => k, get: (k) => {
+      if (!pares.has(k)) pares.set(k, new Pairing({ storage: memoriaDoDO().storage }, {}));
+      const p = pares.get(k);
+      return { open: (tv) => p.open(tv), use: () => { registro.usosDeCodigo++; return p.use(); } };
+    } },
+  };
+}
+
+const enc = (s) => new TextEncoder().encode(s);
+
+test('o mesmo pedido assinado repetido volta 409, e um corpo diferente passa', async () => {
+  const env = ambiente(); const tv = await aparelho();
+  const corpo = enc('{"ids":[]}');
+  // Dois pedidos idênticos dentro do mesmo segundo: assinatura igual (Ed25519 é determinística). Se o segundo mudar,
+  // o teste ainda vale: repete até cair no mesmo segundo.
+  let a, b;
+  for (let i = 0; i < 5; i++) {
+    const t0 = Math.floor(Date.now() / 1000);
+    a = await tv.pedir(env, 'POST', '/v1/inbox/ack', corpo);
+    b = await tv.pedir(env, 'POST', '/v1/inbox/ack', corpo);
+    if (Math.floor(Date.now() / 1000) === t0) break;
+    env.QUOTA = ambiente().QUOTA;
+  }
+  assert.equal(a.status, 200);
+  assert.equal(b.status, 409);
+  assert.deepEqual(await b.json(), { error: 'replayed request' });
+  const c = await tv.pedir(env, 'POST', '/v1/inbox/ack', enc('{"ids":["x"]}'));
+  assert.equal(c.status, 200, 'outro corpo = outra assinatura');
+});
+
+test('GET /v1/inbox/pending vale uma vez no mesmo segundo; sem assinatura volta 401', async () => {
+  const env = ambiente(); const tv = await aparelho();
+  let a, b;
+  for (let i = 0; i < 5; i++) {
+    const t0 = Math.floor(Date.now() / 1000);
+    a = await tv.pedir(env, 'GET', '/v1/inbox/pending');
+    b = await tv.pedir(env, 'GET', '/v1/inbox/pending');
+    if (Math.floor(Date.now() / 1000) === t0) break;
+    env.QUOTA = ambiente().QUOTA;
+  }
+  assert.equal(a.status, 200);
+  assert.equal(b.status, 409);
+  const sem = await worker.fetch(new Request('https://api.sofaly.tv/v1/inbox/pending'), env, {});
+  assert.equal(sem.status, 401);
+});
+
+test('pareamento: o 21º pedido do mesmo aparelho volta 429 e outro aparelho não é afetado', async () => {
+  const env = ambiente(); const tv = await aparelho(); const outro = await aparelho();
+  for (let i = 0; i < 20; i++) {
+    const r = await tv.pedir(env, 'POST', '/v1/pairing', enc(`n${i}`));
+    assert.equal(r.status, 201, `pedido ${i + 1}`);
+    assert.match((await r.json()).code, /^[A-Z2-9]{8}$/);
+  }
+  const estourou = await tv.pedir(env, 'POST', '/v1/pairing', enc('n20'));
+  assert.equal(estourou.status, 429);
+  assert.deepEqual(await estourou.json(), { error: 'daily limit' });
+  const livre = await outro.pedir(env, 'POST', '/v1/pairing', enc('n0'), '5.6.7.8');
+  assert.equal(livre.status, 201, 'outro aparelho, outra rede');
+});
+
+test('o código de pareamento é de uso único e entrega o envelope na caixa da TV', async () => {
+  const env = ambiente(); const tv = await aparelho(); const celular = await aparelho();
+  const { code } = await (await tv.pedir(env, 'POST', '/v1/pairing')).json();
+  const ok = await celular.pedir(env, 'POST', `/v1/pairing/${code}`, enc('apresentacao'), '9.9.9.9');
+  assert.equal(ok.status, 200);
+  assert.deepEqual(await ok.json(), { tv: tv.id });
+  assert.deepEqual(env.entregas.map((e) => [e.de, e.nome]), [[celular.id, tv.id]]);
+  const segunda = await celular.pedir(env, 'POST', `/v1/pairing/${code}`, enc('apresentacao 2'), '9.9.9.9');
+  assert.equal(segunda.status, 404, 'segunda vez: código já gasto');
+  assert.equal(env.entregas.length, 1, 'nada foi entregue na segunda');
+});
+
+test('envelope grande demais volta 413 SEM gastar o código', async () => {
+  const env = ambiente(); const tv = await aparelho(); const celular = await aparelho();
+  const { code } = await (await tv.pedir(env, 'POST', '/v1/pairing')).json();
+  const grande = new Uint8Array(LIMITS.envelopeBytes + 1);
+  const r = await celular.pedir(env, 'POST', `/v1/pairing/${code}`, grande, '9.9.9.9');
+  assert.equal(r.status, 413);
+  assert.equal(env.registro.usosDeCodigo, 0, 'o Durable Object do código nem foi chamado');
+  const bom = await celular.pedir(env, 'POST', `/v1/pairing/${code}`, enc('ok'), '9.9.9.9');
+  assert.equal(bom.status, 200, 'o código ainda vale depois do 413');
+});
