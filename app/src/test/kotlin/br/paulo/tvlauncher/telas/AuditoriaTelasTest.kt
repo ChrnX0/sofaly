@@ -146,7 +146,7 @@ class AuditoriaTelasTest {
         for (n in naoAbriu) md.append("- ").append(n).append('\n')
         File(saida, "auditoria-$idioma.json").writeText(tudo.toString(1))
         File(saida, "auditoria-$idioma.md").writeText(md.toString())
-        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, texto cortado, foco invisível ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
+        org.junit.Assert.assertTrue("Fora do padrão visual (contraste WCAG AA, letra < 14 sp, texto cortado, foco invisível, alvo menor que 32 dp ou sem nome para o TalkBack). Corrija a tela ou, se for de " +
             "propósito, ponha uma regex com o motivo em app/src/test/telas/padrao-excecoes.txt:\n" + reprovados.joinToString("\n"),
             reprovados.isEmpty())
     }
@@ -261,8 +261,10 @@ class AuditoriaTelasTest {
             // quando o item está meio fora da lista que rola, e aí 5 dp seria engano). Só no relatório por enquanto; tela
             // inteira (lista desenhada à mão num focável só) não é um alvo.
             val telaInteira = v.width >= w * 0.9f && v.height >= h * 0.9f
-            if (!telaInteira && minOf(v.width, v.height) < 48 * dp)
-                achados += "ALVO PEQUENO \"$nome\" com ${(v.width / dp).roundToInt()}x${(v.height / dp).roundToInt()} dp (recomendado 48 dp no lado menor)"
+            if (!telaInteira && minOf(v.width, v.height) < 32 * dp)
+                achados += "ALVO PEQUENO \"$nome\" com ${(v.width / dp).roundToInt()}x${(v.height / dp).roundToInt()} dp (mínimo 32 dp no lado menor)"
+            else if (!telaInteira && minOf(v.width, v.height) < 48 * dp)
+                achados += "ALVO ABAIXO DE 48 dp \"$nome\" com ${(v.width / dp).roundToInt()}x${(v.height / dp).roundToInt()} dp (só relatório: o botão padrão do app tem 44 dp)"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
                 achados += "FOCÁVEL FORA DA MARGEM SEGURA \"$nome\" em ${caixa(r, dp)}"
         }
@@ -333,7 +335,11 @@ class AuditoriaTelasTest {
             if (v in vistos) continue
             val r = Rect(); if (!v.getGlobalVisibleRect(r)) continue
             if (r.width() >= w * 0.9f && r.height() >= h * 0.9f) continue
-            achados += "FOCO INALCANÇÁVEL \"${nome(v)}\" em ${caixa(r, dp)}: o controle (↓ ↑ → ←) não chega nele"
+            // Diagnóstico para achar a causa: de onde partiu a busca e o que cada seta devolve dali e do próprio item.
+            fun setas(x: View) = listOf("↓" to View.FOCUS_DOWN, "↑" to View.FOCUS_UP, "→" to View.FOCUS_RIGHT, "←" to View.FOCUS_LEFT)
+                .joinToString(" ") { (n, d) -> n + (runCatching { x.focusSearch(d) }.getOrNull()?.let { if (it === x) "mesmo" else nome(it) } ?: "nada") }
+            achados += "FOCO INALCANÇÁVEL \"${nome(v)}\" em ${caixa(r, dp)}: o controle (↓ ↑ → ←) não chega nele " +
+                "[início \"${nome(inicio)}\" focado=${inicio.isFocused}: ${setas(inicio)}; do item: ${setas(v)}; vistos ${vistos.size} de ${lista.size}]"
         }
         return achados
     }
@@ -491,7 +497,7 @@ class AuditoriaTelasTest {
         fun alfabetica(c: Char): Boolean = c.isLetter() && Character.UnicodeScript.of(c.code) in
             setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK)
 
-        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ")
+        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ", "ALVO PEQUENO ")
         /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
         private const val MAX_FOCO = 10
         /** Menos pontos que isso mudando com o foco = invisível (2x: 150 pontos são ~37 dp², um risco de 1 dp por 37 dp). */
