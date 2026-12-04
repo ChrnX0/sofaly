@@ -20,7 +20,6 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.player.Vod
-import br.paulo.tvlauncher.player.VodFiltro
 import br.paulo.tvlauncher.search.BuscaUnica
 
 /**
@@ -83,8 +82,7 @@ class ElencoActivity : Activity() {
     private fun montarCatalogo(): List<ElencoTmdb.NaLista> {
         val filmes = PlayerCarga.filmes(this, soCache = true)
         val series = PlayerCarga.series(this, soCache = true)
-        val ocultas = VodFiltro.ocultas(filmes.map { it.grupo } + series.map { it.grupo }, PlayerArmazem.gruposEscondidos(this),
-            PlayerArmazem.gruposLiberados(this), PlayerArmazem.parental(this))
+        val ocultas = PlayerArmazem.gruposOcultos(this, filmes.map { it.grupo } + series.map { it.grupo })
         val r = ArrayList<ElencoTmdb.NaLista>()
         // Também os sem id do TMDB (a maioria): o encontro é pelo nome+ano (ElencoTmdb.naLista).
         for (f in filmes) if (f.grupo.trim() !in ocultas) r += ElencoTmdb.NaLista(false, f.tmdb ?: InfoExternaCache.guardado(this, f.chave)?.tmdb, Vod.nomeLimpo(f.nome), f.ano)

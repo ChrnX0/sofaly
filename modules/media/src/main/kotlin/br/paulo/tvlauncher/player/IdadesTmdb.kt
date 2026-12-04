@@ -44,7 +44,7 @@ object IdadesTmdb {
     fun filtro(ctx: Context, grupos: Collection<String>, serie: Boolean): Filtro? {
         val r = PlayerArmazem.parental(ctx)
         if (!r.infantil || r.idadeMax == Classificacao.DESLIGADA) return null
-        val duras = VodFiltro.ocultas(grupos, PlayerArmazem.gruposEscondidos(ctx), PlayerArmazem.gruposLiberados(ctx), r.copy(infantil = false))
+        val duras = PlayerArmazem.gruposOcultos(ctx, grupos, r.copy(infantil = false))
         return Filtro(r.idadeMax, r.infantis, duras, idades(ctx, serie))
     }
 
