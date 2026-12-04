@@ -180,7 +180,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **One search for everything.** Finds movies, series, stations and apps at once, and carries the same search to YouTube, Netflix or Prime Video. <sub>In the top bar, or by voice.</sub>
 - **Two subtitles at once.** For example, your language at the bottom and the original on top, to learn or to watch together. <sub>Player ▼ menu › Subtitles.</sub>
 - **Louder dialogue.** When 5.1 sound becomes stereo, speech stays in front and explosions don't drown out voices. <sub>Player ▼ menu.</sub>
-- **No spoilers and a second language.** The summary of an episode you haven't seen stays hidden. No audio or subtitles in your language? The second one you chose comes in.
+- **No spoilers and a second language.** The summary of an episode you haven't seen stays hidden. No audio or subtitles in your language? The second one you chose comes in. <sub>TV and movies › Second language.</sub>
 
 </details>
 
