@@ -9,6 +9,7 @@ import android.util.Log
 import br.paulo.tvlauncher.AntesDepois
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.privilege.Debloat
+import br.paulo.tvlauncher.privilege.JanelaNaFrente
 
 /**
  * Antes e depois da limpeza (elevação 14.3, onda 0, 17/11/2026), a parte que mede na TV. As regras e a frase moram em
@@ -53,16 +54,19 @@ object LimpezaMedida {
         return ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }.availMem / 1_048_576
     }
 
-    /** Mede agora (bloqueia por até ~40 s: chamar fora da thread da tela). */
-    fun medirAgora(ctx: Context): AntesDepois.Medida {
+    /** Espera entre voltar às Configurações e conferir a frente (o teste troca por nada). */
+    @Volatile var esperar: (Long) -> Unit = { Thread.sleep(it) }
+
+    /** Mede agora (bloqueia por até ~50 s: chamar fora da thread da tela). [apps]: os mais usados, a não ser no teste. */
+    fun medirAgora(ctx: Context, apps: List<String> = maisUsados(ctx.applicationContext)): AntesDepois.Medida {
         val app = ctx.applicationContext
         val livre = memoriaLivreMb(app)
         val tempos = LinkedHashMap<String, Long>()
-        var abriuAlgum = false
-        for (p in maisUsados(app)) {
+        val abertos = ArrayList<String>()
+        for (p in apps) {
             val comp = componente(app, p) ?: continue
             // force-stop: o tempo "a frio" é o que a limpeza muda (app quente abre da memória, igual antes e depois).
-            abriuAlgum = true
+            abertos += p
             val saida = TvShell.run(app, "am force-stop $p; am start -W -n $comp", 15_000)
             AntesDepois.tempoDoAmStart(saida)?.let { tempos[p] = it }
             if (saida == null) break   // sem shell ou o app não avisou que abriu: não adianta tentar os outros
@@ -70,9 +74,43 @@ object LimpezaMedida {
         // Devolve a tela a quem pediu (as Configurações), por cima do último app aberto. Antes só voltava quando algum
         // tempo foi medido: na Sala (27/11/2026) o PS Remote Play abriu, o "am start -W" passou dos 15 s sem resposta e a
         // TV ficou parada no app. Agora volta sempre que algum app foi aberto, e sem shell abre a tela pelo próprio app.
-        if (abriuAlgum) voltarParaConfig(app)
+        if (abertos.isNotEmpty()) {
+            // Sala 04/12/2026 (checklist 236): a volta rodou, mas o PS Remote Play abriu outra tela DEPOIS (o "am start -W"
+            // responde quando a 1ª tela do app desenha; a abertura dele seguia). Os apps medidos param de novo (estavam
+            // parados antes, para a medida "a frio") e a volta confere quem ficou na frente e se repete.
+            TvShell.run(app, abertos.joinToString("; ") { "am force-stop $it" }, 5_000)
+            if (!voltarEConferir(app.packageName, { voltarParaConfig(app) }, { pacoteNaFrente(app) }, esperar))
+                Log.w(TAG, "as Configurações não ficaram na frente depois de medir")
+        }
         return AntesDepois.Medida(livre, tempos, System.currentTimeMillis())
     }
+
+    /**
+     * Volta às Configurações e confere, depois de [esperaMs], que o nosso app ficou na frente; senão volta de novo, até
+     * [tentativas] vezes. Sem como saber quem está na frente (null), confia na volta.
+     */
+    fun voltarEConferir(
+        nossoPacote: String, voltar: () -> Unit, naFrente: () -> String?, esperar: (Long) -> Unit,
+        tentativas: Int = 3, esperaMs: Long = 2_500,
+    ): Boolean {
+        repeat(tentativas) { i ->
+            voltar()
+            esperar(esperaMs)
+            val p = naFrente() ?: return true
+            if (p == nossoPacote) return true
+            Log.i(TAG, "volta ${i + 1} de $tentativas: na frente ainda está $p")
+        }
+        return false
+    }
+
+    /** O pacote da tela da frente: pelo shell (topResumedActivity) ou, sem ele, pelo serviço de acessibilidade. */
+    private fun pacoteNaFrente(app: Context): String? =
+        pacoteDoTopo(TvShell.run(app, "dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'", 5_000))
+            ?: JanelaNaFrente.pacote
+
+    /** "topResumedActivity=ActivityRecord{3c1b2e5 u0 com.app/.Tela t12}" -> "com.app"; null se não achar. */
+    fun pacoteDoTopo(saida: String?): String? =
+        saida?.let { Regex("""\bu\d+\s+([A-Za-z0-9_.]+)/""").find(it)?.groupValues?.get(1) }
 
     private fun voltarParaConfig(app: Context) {
         val comp = "${app.packageName}/${TvScreens.className(TvScreens.CONFIG)}"
