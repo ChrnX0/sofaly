@@ -3,7 +3,7 @@
  "topicos": {
   "backup": {
    "resumo": "Backup trancado com senha, toda noite",
-   "texto": "Configurações › Sistema › Backup automático.\n\n• Defina a senha do backup (8 caracteres ou mais) e anote em lugar seguro: sem ela, ninguém abre a cópia, nem você.\n• Toda noite, com a TV parada, a TV guarda um backup completo trancado com essa senha. Ficam os 7 últimos, e toda noite ela confere se a cópia restauraria.\n• Fazer agora: um backup na hora.\n• Cópia extra: aperte OK em “Cópia extra” para escolher mais um lugar: uma pasta de NAS, um pendrive, o Google Drive (conecte a conta antes em “Google Drive”; as cópias vão para a pasta OneTV-backup, visível no seu Drive) ou uma conta OneDrive, Dropbox ou Box adicionada em Rede.\n• Restaurar do Google Drive: escolha a cópia e digite a senha; o launcher reinicia sozinho.\n\nPelo painel web também dá para baixar e restaurar um backup.",
+   "texto": "Configurações › Sistema › Backup automático.\n\n• Defina a senha do backup (8 caracteres ou mais) e anote em lugar seguro: sem ela, ninguém abre a cópia, nem você.\n• Toda noite, com a TV parada, a TV guarda um backup completo trancado com essa senha. Ficam os 7 últimos, e toda noite ela confere se a cópia restauraria.\n• Fazer agora: um backup na hora.\n• Cópia extra: aperte OK em “Cópia extra” para escolher mais um lugar: uma pasta de NAS, um pendrive, o Google Drive (conecte a conta antes em “Google Drive”; as cópias vão para a pasta Sofaly-backup, visível no seu Drive) ou uma conta OneDrive, Dropbox ou Box adicionada em Rede.\n• Restaurar do Google Drive: escolha a cópia e digite a senha; o launcher reinicia sozinho.\n\nPelo painel web também dá para baixar e restaurar um backup.",
    "titulo": "Backup e restauração"
   },
   "casa": {

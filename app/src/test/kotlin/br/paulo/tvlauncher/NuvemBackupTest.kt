@@ -10,11 +10,11 @@ import org.junit.Test
 class NuvemBackupTest {
     @Test fun oneDriveVaiParaAPastaDoApp() {
         assertEquals("https://graph.microsoft.com/v1.0/me/drive/special/approot:/Sofaly-backup/sofaly-backup-20261114.json:",
-            NuvemBackup.oneDriveArquivo("onetv-backup-20261114.json"))
+            NuvemBackup.oneDriveArquivo("sofaly-backup-20261114.json"))
     }
 
     @Test fun dropboxSubstituiODoMesmoDia() {
-        val o = JSONObject(NuvemBackup.argDropbox("onetv-backup-20261114.json"))
+        val o = JSONObject(NuvemBackup.argDropbox("sofaly-backup-20261114.json"))
         assertEquals("/Sofaly-backup/sofaly-backup-20261114.json", o.getString("path"))
         assertEquals("overwrite", o.getString("mode"))
     }
