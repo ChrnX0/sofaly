@@ -7,6 +7,7 @@ import android.util.Log
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.family.TravaRelogio
 import br.paulo.tvlauncher.backup.BackupNoturno
+import br.paulo.tvlauncher.family.AgendaPerfisTv
 import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.observer.ManutencaoNoturna
 
@@ -30,6 +31,10 @@ class HoraMudouReceiver : BroadcastReceiver() {
         Timer.reagendar(app)   // o fim do timer não muda; só arma de novo (ou limpa se já passou)
         LembretesTv.agendar(app)   // lembretes da grade (12/11/2026)
         ManutencaoNoturna.agendar(app)   // "4h" no fuso novo
+        // Também em hora de parede (caça de 04/12/2026: faltavam aqui). Agenda da família: "14:00 -> perfil do Pedro" tocava
+        // na hora do fuso velho até o próximo alarme; Retrospectiva: "domingo 20h".
+        runCatching { AgendaPerfisTv.agendar(app) }
+        runCatching { Retrospectiva.agendar(app) }
         // Hora de dormir: confere a trava do relógio e, se o pulo caiu dentro do horário, fecha já o app proibido.
         TravaRelogio.aoMudarHora(app)
         Fundo.rodar { BackupNoturno.agendar(app) }   // "3:30" no fuso novo (lê as prefs do disco: fora da thread da tela)
