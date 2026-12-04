@@ -144,11 +144,13 @@ object TocandoAgoraTv {
      * Sem acesso às sessões (ouvinte desligado), não faz nada. [exigeChave] false: vale sem a chave da pílula da HOME
      * (a linha do descanso, que tem a opção dela e antes perguntava a cada 20 s).
      */
-    class Vigia(private val ctx: Context, private val exigeChave: Boolean = true, private val aoMudar: () -> Unit) {
+    class Vigia(private val ctx: Context, private val exigeChave: Boolean = true, aoMudar: () -> Unit) {
+        /** Solto em [soltar]: um binder nosso que o sistema ainda guarde não segura mais quem pediu o aviso. */
+        @Volatile private var aoMudar: (() -> Unit)? = aoMudar
         private val ui = android.os.Handler(android.os.Looper.getMainLooper())
         private var vigiados: List<MediaController> = emptyList()
-        private val avisar = Runnable { aoMudar() }
-        private val prazo = Runnable { aoMudar() }
+        private val avisar = Runnable { this.aoMudar?.invoke() }
+        private val prazo = Runnable { this.aoMudar?.invoke() }
         private fun pedir() { ui.removeCallbacks(avisar); ui.postDelayed(avisar, 250) }   // junta rajadas de eventos
         private val cb = object : MediaController.Callback() {
             override fun onPlaybackStateChanged(state: PlaybackState?) {
@@ -184,13 +186,13 @@ object TocandoAgoraTv {
                 else ctx.registerReceiver(nossoMudou, f)
                 nossoLigado = true
             }
-            if (exigeChave && !Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) { aoMudar(); return }
+            if (exigeChave && !Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) { aoMudar?.invoke(); return }
             try {
                 val m = ctx.getSystemService(MediaSessionManager::class.java) ?: return
                 m.addOnActiveSessionsChangedListener(sessoes, componente(ctx), ui)
                 trocar(m.getActiveSessions(componente(ctx)).orEmpty())
             } catch (e: SecurityException) { }
-            aoMudar()
+            aoMudar?.invoke()
         }
 
         fun desligar() {
@@ -199,6 +201,9 @@ object TocandoAgoraTv {
             runCatching { ctx.getSystemService(MediaSessionManager::class.java)?.removeOnActiveSessionsChangedListener(sessoes) }
             trocar(emptyList())
         }
+
+        /** Para sempre: desliga e esquece o aviso (onDestroy de quem criou; HomeLeakFixes "media_session"). */
+        fun soltar() { desligar(); aoMudar = null }
     }
 
     fun texto(ctx: Context): String = json(ctx).let {
