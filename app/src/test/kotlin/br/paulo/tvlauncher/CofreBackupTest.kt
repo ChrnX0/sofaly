@@ -32,6 +32,21 @@ class CofreBackupTest {
         CofreBackup.abrir(JSONObject(CofreBackup.trancar(texto, "senha-boa-123")).put("voltas", 2_000_000_000).toString(), "senha-boa-123")
     }
 
+    @Test fun backupNovoGuardaAsVoltasDeHojeEOAntigoDe150milAindaAbre() {
+        assertEquals(CofreBackup.VOLTAS, JSONObject(CofreBackup.trancar(texto, "senha-boa-123")).getInt("voltas"))
+        // Um cofre da versão 1 feito com 150 mil voltas (como os de antes), montado aqui à mão.
+        val b64 = java.util.Base64.getEncoder()
+        val sal = ByteArray(16) { it.toByte() }; val iv = ByteArray(12) { (it + 1).toByte() }
+        val chave = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+            .generateSecret(javax.crypto.spec.PBEKeySpec("senha-boa-123".toCharArray(), sal, 150_000, 256)).encoded
+        val c = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(javax.crypto.Cipher.ENCRYPT_MODE, javax.crypto.spec.SecretKeySpec(chave, "AES"), javax.crypto.spec.GCMParameterSpec(128, iv))
+        val antigo = JSONObject().put("tipo", CofreBackup.TIPO).put("versao", 1).put("voltas", 150_000)
+            .put("sal", b64.encodeToString(sal)).put("iv", b64.encodeToString(iv))
+            .put("dados", b64.encodeToString(c.doFinal(texto.toByteArray(Charsets.UTF_8)))).toString()
+        assertEquals(texto, CofreBackup.abrir(antigo, "senha-boa-123"))
+    }
+
     @Test fun cadaBackupTemSalNovo() {
         assertNotEquals(CofreBackup.trancar(texto, "senha-boa-123"), CofreBackup.trancar(texto, "senha-boa-123"))
         assertFalse(CofreBackup.senhaValida("curta"))
