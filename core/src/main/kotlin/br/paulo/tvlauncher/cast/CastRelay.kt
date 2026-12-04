@@ -100,6 +100,19 @@ class CastRelay(
         }
 
         /**
+         * O mesmo, pelo ENDEREÇO IP que o nome do salto resolveu (Http.Redirects.Checked.acceptAddress): loopback, "este aparelho",
+         * link-local e multicast nunca; rede de casa (10/8, 172.16/12, 192.168/16, fc00::/7, 100.64/10) só quando [from] já é de casa.
+         */
+        fun allowedAddress(from: String, to: java.net.InetAddress): Boolean {
+            if (to.isLoopbackAddress || to.isAnyLocalAddress || to.isLinkLocalAddress || to.isMulticastAddress) return false
+            val b = to.address
+            val ula = b.size == 16 && (b[0].toInt() and 0xFE) == 0xFC
+            val cgnat = b.size == 4 && (b[0].toInt() and 255) == 100 && (b[1].toInt() and 0xC0) == 64
+            val privado = to.isSiteLocalAddress || ula || cgnat
+            return !privado || CastCompat.isPrivateHost(from.trim().lowercase())
+        }
+
+        /**
          * Vale seguir de [from] (endereço que estamos buscando) para [to] (segmento da lista ou salto de redirecionamento)?
          * Regra (04/12/2026): [allowedTarget] sempre; e endereço de rede de casa só quando [from] já é de casa. O endereço que
          * o usuário cadastrou segue livre (Plex, IPTV local); uma lista pública não alcança roteador, câmera nem painel.
