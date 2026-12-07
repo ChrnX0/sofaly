@@ -29,18 +29,18 @@ internal fun MainActivity.buscarClima() {
             val r = ClimaFontes.buscar(this) ?: run { ui.post { ultimaBuscaClimaMs = 0L }; return@execute }
             ui.post {
                 if (isDestroyed) return@post   // busca que terminou depois de um recriar(): a Activity nova busca a sua
-                pontoAtual = r.ponto
+                climaEstado.pontoAtual = r.ponto
                 ultimoCodigo = r.codigo
                 ultimoChovendo = r.chovendo
-                ultimoChuvaAgora = r.chuvaAgora
-                ultimoEDia = r.eDia
-                iconeClima = r.icone
-                ceuCoberto = r.codigo > 2 || r.chovendo
+                climaEstado.ultimoChuvaAgora = r.chuvaAgora
+                climaEstado.ultimoEDia = r.eDia
+                climaEstado.iconeClima = r.icone
+                climaEstado.ceuCoberto = r.codigo > 2 || r.chovendo
                 // Item Clima da cruz copia a temperatura na montagem: refaz quando ela muda (teste 100%, 23/11/2026: 28° × 33°).
                 val mudou = txtTemp.text.toString() != "${r.temp}°"
                 txtTemp.text = "${r.temp}°"
                 ultimaTemp = r.temp
-                ilhaUv = r.uvAviso?.let { it to System.currentTimeMillis() }
+                ilha.uv = r.uvAviso?.let { it to System.currentTimeMillis() }
                 if (mudou) atualizarCruz()
                 // Guarda o que o topo mostra: a previsão aberta por voz ("Boletim do Tempo") e o protetor de tela
                 // (ProtetorTela.kt, sem rede própria) não passam por aqui e leem isto.
@@ -72,10 +72,10 @@ internal fun MainActivity.mostrarClimaSalvo() {
     val eDia = Astronomia.eDia(System.currentTimeMillis(), c.lat, c.lon, c.eDia)
     ultimoCodigo = c.codigo
     ultimoChovendo = c.chovendo
-    ultimoChuvaAgora = c.chuvaAgora
-    ultimoEDia = eDia
-    ceuCoberto = c.codigo > 2 || c.chovendo
-    iconeClima = ClimaFontes.iconeDoClima(c.codigo, eDia, c.chovendo || ultimoChuvaAgora, c.lat)
+    climaEstado.ultimoChuvaAgora = c.chuvaAgora
+    climaEstado.ultimoEDia = eDia
+    climaEstado.ceuCoberto = c.codigo > 2 || c.chovendo
+    climaEstado.iconeClima = ClimaFontes.iconeDoClima(c.codigo, eDia, c.chovendo || climaEstado.ultimoChuvaAgora, c.lat)
     txtTemp.text = "${c.temp}°"
     ultimaTemp = c.temp
     txtMax.text = "↑ ${c.max}°"
@@ -105,17 +105,17 @@ internal fun MainActivity.idiomaAtual(): String = resources.configuration.locale
 
 internal fun MainActivity.recalcularDiaNoite() {
     if (ultimoCodigo < 0) return
-    val p = pontoAtual
+    val p = climaEstado.pontoAtual
     val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
-    val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, ultimoEDia ?: true)
-    if (eDia == ultimoEDia) {
+    val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, climaEstado.ultimoEDia ?: true)
+    if (eDia == climaEstado.ultimoEDia) {
         // Mesma hora do dia, mas a chave "Fase da lua" pode ter mudado (ou a fase virou à meia-noite): o ícone da noite
         // acompanha no próximo tique, sem esperar a próxima busca do clima (caça 03/12/2026). O atualizarEclipse aplica.
-        if (!eDia) iconeClima = ClimaFontes.iconeDoClima(ultimoCodigo, eDia, ultimoChovendo || ultimoChuvaAgora, lat)
+        if (!eDia) climaEstado.iconeClima = ClimaFontes.iconeDoClima(ultimoCodigo, eDia, ultimoChovendo || climaEstado.ultimoChuvaAgora, lat)
         return
     }
-    ultimoEDia = eDia
-    iconeClima = ClimaFontes.iconeDoClima(ultimoCodigo, eDia, ultimoChovendo || ultimoChuvaAgora, lat)
+    climaEstado.ultimoEDia = eDia
+    climaEstado.iconeClima = ClimaFontes.iconeDoClima(ultimoCodigo, eDia, ultimoChovendo || climaEstado.ultimoChuvaAgora, lat)
     br.paulo.tvlauncher.weather.SavedWeather.rememberDay(this, eDia)   // o protetor e a previsão leem daqui
 }
 
@@ -126,13 +126,13 @@ internal fun MainActivity.recalcularDiaNoite() {
  */
 internal fun MainActivity.atualizarEclipse() {
     val e = Eclipse.estado(System.currentTimeMillis())
-    eclipseAgora = e
-    if (e != null) Log.i("TvLauncher.Eclipse", "lua x=${e.luaX} y=${e.luaY} coberto=${"%.1f".format(e.coberto * 100)}% ceuCoberto=$ceuCoberto")
-    if (e != null && !ceuCoberto) {
+    climaEstado.eclipseAgora = e
+    if (e != null) Log.i("TvLauncher.Eclipse", "lua x=${e.luaX} y=${e.luaY} coberto=${"%.1f".format(e.coberto * 100)}% climaEstado.ceuCoberto=$climaEstado.ceuCoberto")
+    if (e != null && !climaEstado.ceuCoberto) {
         iconeEclipse.definir(e.luaX, e.luaY, e.raioLua)
         mostrarIcone(ICONE_ECLIPSE)
     } else {
-        iconeClima?.let { mostrarIcone(it) }
+        climaEstado.iconeClima?.let { mostrarIcone(it) }
     }
 }
 

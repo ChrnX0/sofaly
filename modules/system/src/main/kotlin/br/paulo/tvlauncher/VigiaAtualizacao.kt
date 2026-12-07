@@ -72,7 +72,9 @@ object VigiaAtualizacao {
         val data = arq.lastModified()   // 0 = não existe
         if (data == 0L) return VigiaRegras.Estado()
         cache?.let { (d, e) -> if (d == data) return e }
-        val e = ler(ctx)
+        // Sem a trava (DiscoNaTelaTest, 04/12/2026: era a trava + leitura na thread da tela de toda 1ª tela do processo).
+        // Quem grava troca o arquivo inteiro (temporário + rename), então esta leitura nunca pega um arquivo pela metade.
+        val e = runCatching { VigiaRegras.deTexto(arq.readText()) }.getOrElse { ler(ctx) }
         cache = data to e
         return e
     }
@@ -193,7 +195,7 @@ object VigiaAtualizacao {
 
     /** Texto para as Configurações / estado do Atualizador, ou null se não há pausa nem modo seguro. */
     fun textoPausa(ctx: Context): String? {
-        val e = ler(ctx)
+        val e = lerRapido(ctx)   // a aba Sistema chama na thread da tela: a cópia em memória, sem a trava
         if (!e.pausada && e.seguroVersao != versao()) return null
         val v = if (e.pausada) e.pausaPor else e.seguroVersao
         val tela = if (e.seguroVersao == versao() && e.telaSuspeita.isNotEmpty()) nomeDaTela(ctx, e.telaSuspeita) else null
@@ -239,6 +241,8 @@ object VigiaAtualizacao {
      * precisa do [fechada] logo depois do super.onCreate (todas as do launcher têm, menos as que nunca bloqueiam).
      */
     fun vigiarTelas(app: Application) {
+        // A 1ª tela do processo já acha a cópia em memória: na thread da tela fica só a data do arquivo.
+        Fundo.rodar("vigia-aquecer") { runCatching { lerRapido(app) } }
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityCreated(a: Activity, salvo: Bundle?) {
                 val classe = a.javaClass.name.removePrefix("${AppIdentity.NAMESPACE}.")

@@ -67,7 +67,7 @@ DiagnosticoActivity.kt letra 1
 DnsActivity.kt letra 1
 EscolherAppActivity.kt titulo 1
 FamiliaConectadaActivity.kt letra 1
-FilmesActivity.kt letra 2
+FilmesActivity.kt letra 1
 Forecast.kt cor 6
 ForecastViews.kt cor 6
 FotoPerfilActivity.kt letra 1
@@ -143,7 +143,7 @@ RelatarProblemaActivity.kt letra 2
 RotinaAcordarActivity.kt titulo 1
 RotinasActivity.kt letra 1
 SaudeAvisoActivity.kt titulo 1
-SeriesActivity.kt letra 2
+SeriesActivity.kt letra 1
 ServicosFilmesActivity.kt cor 1
 SessaoJuntoActivity.kt titulo 1
 SleepingHome.kt letra 2
@@ -168,6 +168,7 @@ ColunaCategorias.kt caixa 1
 ConfigDoors.kt caixa 2
 CrossColumn.kt caixa 1
 CatalogActivity.kt caixa 1
+CatalogActivity.kt letra 1
 HomeCruz.kt caixa 3
 HomeIsland.kt caixa 3
 HomeProfile.kt caixa 2

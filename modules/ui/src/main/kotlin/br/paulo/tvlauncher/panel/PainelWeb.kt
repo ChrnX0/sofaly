@@ -473,13 +473,16 @@ object PainelWeb {
 
     /** [https]: chegou pela porta https (a conversa TLS acontece aqui, no primeiro read, não na thread do accept). */
     private fun atender(c: Socket, https: Boolean) {
-        val ip = c.inetAddress.hostAddress ?: "?"
+        var ip = c.inetAddress.hostAddress ?: "?"
         try {
             c.soTimeout = TEMPO_LEITURA_MS
             if (c is javax.net.ssl.SSLSocket) apertoDeMao(c)
             val entrada = c.getInputStream().buffered(8192)
             val saida = c.getOutputStream().buffered(16 * 1024)
             val resposta = try {
+                // Quem veio pelo túnel Tailscale: o túnel escreve a origem (PROXY v1) e só vale se a conexão é da própria
+                // TV. O PIN passa a ser contado por aparelho Tailscale (OrigemTunel). Só na porta http.
+                if (!https) OrigemTunel.ler(entrada, ip in ipsDaRede())?.let { ip = it }
                 val req = PainelHttp.lerCabecalhos(entrada, chunkedEm = { https && DavLogica.ehDav(it) && PainelDav.ligado(app) })
                 // A TV como unidade de rede (WebDAV, PainelDav.kt): só na porta https e com a chave ligada. Responde
                 // ela mesma (métodos e corpos próprios do WebDAV) e a conexão fecha no finally.
@@ -520,6 +523,7 @@ object PainelWeb {
                     } catch (e: Exception) {
                         // Erro nosso no meio de uma rota: responde 500 em vez de fechar a conexão calado.
                         Log.w(TAG, "erro em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}: $e")
+                        br.paulo.tvlauncher.observer.ErrosTratados.anotar("painel ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}", e)
                         erro(500, "erro na TV: ${e.javaClass.simpleName}")
                     }
                 }

@@ -23,9 +23,9 @@ import java.io.InputStream
  */
 object CastFiles {
     /** O repasse busca pelo cliente único ([Http.call]); salto de redirecionamento só para alvo permitido (nunca loopback). */
-    private val server = CastFileServer({ HomeLan.fromHome(it) }, hostFor = { HomeLan.ips().minOrNull() }, fetch = { url, headers, use ->
+    private val server = CastFileServer({ HomeLan.fromHome(it) }, hostFor = { HomeLan.ips().minOrNull() }, fetch = { url, headers, parent, use ->
         Http.call(Http.Request(url, headers = headers, userAgent = null, connectMs = 8_000, readMs = 20_000, useCaches = false,
-            redirects = Http.Redirects.Checked(4) { CastRelay.allowedHop(url, it) })) { r ->
+            redirects = Http.Redirects.Checked(4) { CastRelay.allowedHop(url, it) }.comEndereco { de, ip -> CastRelay.allowedAddress(de, ip) }.comOrigem(parent))) { r ->
             use(object : CastRelay.Upstream {
                 override val code = r.code
                 override val url = r.url

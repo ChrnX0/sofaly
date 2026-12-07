@@ -168,7 +168,7 @@ object FichaAcoes {
 
     /** "Sinopse inteira": o texto todo num cartão por cima, letra grande; OK ou VOLTAR fecha. */
     fun mostrarSinopse(ctx: Context, titulo: String, texto: String) {
-        val d = Dialog(ctx)
+        val d = br.paulo.tvlauncher.JanelaTv(ctx)
         val fechar = Estilo.botao(ctx, ctx.getString(R.string.fechar))
         fechar.setOnClickListener { d.dismiss() }
         Estilo.vestir(d, Estilo.dialogo(ctx, null, titulo, null, listOf(fechar), larguraDp = 820).also { tela ->

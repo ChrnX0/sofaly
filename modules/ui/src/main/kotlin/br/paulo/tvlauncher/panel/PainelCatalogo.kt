@@ -109,7 +109,7 @@ class PainelCatalogo(private val act: Activity) {
          * cai no 1º título depois dela. [aoEscolher] recebe a letra ('#' = números e símbolos).
          */
         fun escolherLetra(act: Activity, aoEscolher: (Char) -> Unit) {
-            val d = android.app.Dialog(act)
+            val d = br.paulo.tvlauncher.JanelaTv(act)
             fun dp(v: Int) = (v * act.resources.displayMetrics.density + 0.5f).toInt()
             val grade = android.widget.GridLayout(act).apply { columnCount = COLUNAS_LETRAS; useDefaultMargins = false }
             val celulas = ColunaRegras.LETRAS.map { letra ->

@@ -2,15 +2,15 @@
 <resources>
     <string name="hoh_title_short">Ajudar outras casas</string>
     <string name="hoh_question">Vamos ajudar outras casas?</string>
-    <string name="hoh_line">Quando eu conserto algo aqui, conto como foi para os outros Sofalys. Sem dizer quem é.</string>
+    <string name="hoh_line">Quando eu conserto algo aqui, conto como foi para as outras Sofalys. Sem dizer quem é.</string>
     <string name="hoh_yes">Sim, quero ajudar</string>
     <string name="hoh_not_now">Agora não</string>
     <string name="hoh_how">Como funciona?</string>
     <string name="hoh_how_title">Como funciona</string>
-    <string name="hoh_how_line">Se a mesma coisa quebrar em outra casa, o Sofaly de lá já sabe o que fazer.</string>
+    <string name="hoh_how_line">Se a mesma coisa quebrar em outra casa, a Sofaly de lá já sabe o que fazer.</string>
     <string name="hoh_goes">O que vai</string>
     <string-array name="hoh_goes_list">
-        <item>O modelo da TV e a versão do Sofaly</item>
+        <item>O modelo da TV e a versão da Sofaly</item>
         <item>O que quebrou, em categorias</item>
         <item>Nome e versão das apps que bloquearam ou ficaram lentas</item>
         <item>O que consertou e se deu certo</item>
@@ -23,12 +23,12 @@
         <item>A lista das suas apps e o que escreve</item>
         <item>Fotos, voz e endereço (o IP não fica guardado)</item>
     </string-array>
-    <string name="hoh_back_here">O que os outros Sofalys aprendem volta para cá. Pode mudar quando quiser em Definições, O que a Sofy sabe.</string>
-    <string name="hoh_thanks">Obrigado! O seu Sofaly agora ajuda outras casas.</string>
+    <string name="hoh_back_here">O que as outras Sofalys aprendem volta para cá. Pode mudar quando quiser em Definições, O que a Sofy sabe.</string>
+    <string name="hoh_thanks">Obrigado! A sua Sofaly agora ajuda outras casas.</string>
     <string name="hoh_state_on">Ligado: uma vez por dia esta TV partilha como correram as reparações</string>
     <string name="hoh_state_off">Desligado: nada desta TV é partilhado</string>
     <string name="hoh_state_lessons">Ligado pelo painel: só as apps que bloquearam ou ficaram lentas e as regras de verificar ecrãs</string>
-    <string name="hoh_line_changed">O que partilho com os outros Sofalys mudou desde o seu Sim. Até responder de novo, nada sai daqui.</string>
+    <string name="hoh_line_changed">O que partilho com as outras Sofalys mudou desde o seu Sim. Até responder de novo, nada sai daqui.</string>
     <string name="hoh_today_off">Não vai: desligado nesta TV</string>
     <string name="hoh_stop">Parar de ajudar</string>
     <string name="hoh_stop_det">Esta TV deixa de partilhar. Continua a receber o que as outras casas aprenderam.</string>

@@ -43,6 +43,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httputil"
+	"net/netip"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -304,20 +305,43 @@ func abrirPainel(s *tsnet.Server, alvo string) error {
 	if err != nil {
 		return err
 	}
-	go repassar(ln, alvo)
+	go repassar(ln, alvo, true)
 	// O mesmo painel com cadeado (10/11/2026): https://<nome>.ts.net:8443, certificado de verdade do Tailscale
 	// (Let's Encrypt), também só na rede Tailscale. O túnel decifra aqui e repassa em http, como o :8080.
 	// Falhar aqui não derruba o :8080 (HTTPS desligado na conta, por exemplo): só avisa.
 	if lnTLS, err := s.ListenTLS("tcp", ":8443"); err != nil {
 		fmt.Println("ERRO painel com HTTPS:", err)
 	} else {
-		go repassar(lnTLS, alvo)
+		go repassar(lnTLS, alvo, true)
 	}
 	return nil
 }
 
-// Aceita conexões de ln e repassa cada uma, byte a byte, para alvo (o painel no IP de casa da TV).
-func repassar(ln net.Listener, alvo string) {
+// Linha do protocolo PROXY v1 com o IP Tailscale de quem conectou, para o painel contar o PIN por aparelho (e não pelo
+// IP da TV, que é o que ele vê). "" se a origem não é um IP (nunca escreve nada incerto).
+func linhaOrigem(c net.Conn, alvo string) string {
+	ap, err := netip.ParseAddrPort(c.RemoteAddr().String())
+	if err != nil {
+		return ""
+	}
+	h, _, err := net.SplitHostPort(alvo)
+	destino, err2 := netip.ParseAddr(h)
+	if err != nil || err2 != nil {
+		return ""
+	}
+	a := ap.Addr().Unmap()
+	if a.Is4() && destino.Is4() {
+		return fmt.Sprintf("PROXY TCP4 %s %s %d 8080\r\n", a, destino, ap.Port())
+	}
+	if a.Is6() {
+		return fmt.Sprintf("PROXY TCP6 %s %s %d 8080\r\n", a, destino, ap.Port())
+	}
+	return ""
+}
+
+// Aceita conexões de ln e repassa cada uma, byte a byte, para alvo (o painel no IP de casa da TV). Com [comOrigem],
+// antes dos bytes do cliente vai a linha PROXY com o IP do aparelho Tailscale.
+func repassar(ln net.Listener, alvo string, comOrigem bool) {
 	for {
 		c, err := ln.Accept()
 		if err != nil {
@@ -331,6 +355,15 @@ func repassar(ln net.Listener, alvo string) {
 				return
 			}
 			defer t.Close()
+			if comOrigem {
+				l := linhaOrigem(c, alvo)
+				if l == "" {
+					return // origem desconhecida: não repassa sem poder contar o PIN por aparelho
+				}
+				if _, err := t.Write([]byte(l)); err != nil {
+					return
+				}
+			}
 			go func() { _, _ = io.Copy(t, c); t.Close() }()
 			_, _ = io.Copy(c, t)
 		}()

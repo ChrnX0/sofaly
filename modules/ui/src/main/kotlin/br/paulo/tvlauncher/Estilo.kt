@@ -1171,7 +1171,7 @@ object Estilo {
               focoInicial: Int? = null, entrar: Boolean = true, separarUltimo: Boolean = false,
               aoVoltar: (() -> Unit)? = null, valores: List<CharSequence?> = emptyList(),
               aoEscolher: (Int) -> Unit): android.app.Dialog {
-        val d = android.app.Dialog(ctx)
+        val d = br.paulo.tvlauncher.JanelaTv(ctx)
         val rtl = ctx.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
         val forte = fonte(800)
         val media = fonte(500)

@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import android.os.Process
 import android.util.Log
+import br.paulo.tvlauncher.observer.ErrosTratados
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +22,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * - [juntos]: várias buscas em paralelo esperando todas acabarem (antes: N Threads + join à mão);
  * - [Job] de volta, para cancelar o que não importa mais (ex.: a tela fechou).
  * O que continua igual: prioridade de segundo plano, o [nome] na thread enquanto roda (aparece no log e no ANR) e
- * erro comum (Exception) vira linha no log em vez de derrubar o processo da HOME.
+ * erro comum (Exception) vira linha no log e em [ErrosTratados] em vez de derrubar o processo da HOME.
  *
  * Tarefas que vivem para sempre (servidores no accept(), leitores de processo) continuam com thread própria e NÃO
  * vêm para cá: prenderiam uma thread do Dispatchers.IO para sempre.
@@ -42,7 +43,8 @@ object Fundo {
      * tarefa não atrapalha as outras. Antes: N `Thread { }` + `join(ms)` à mão em cada lugar.
      */
     fun juntos(limiteMs: Long, vararg tarefas: () -> Unit) = runBlocking {
-        val jobs = tarefas.map { t -> escopo.launch { runCatching(t) } }
+        // O erro de uma não atrapalha as outras, mas fica anotado (antes: runCatching mudo, nem no log).
+        val jobs = tarefas.map { t -> escopo.launch { runCatching(t).onFailure { ErrosTratados.anotar("juntos", it) } } }
         withTimeoutOrNull(limiteMs) { jobs.joinAll() }
         Unit
     }
@@ -66,6 +68,7 @@ object Fundo {
             tarefa()
         } catch (e: Exception) {
             Log.w(TAG, "$nome: ${e.javaClass.simpleName}: ${e.message?.take(120)}")
+            ErrosTratados.anotar(nome, e)   // o logcat ninguém lê na TV: fica para o erros_recentes (caça 04/12/2026)
         } finally {
             t.name = antes
         }

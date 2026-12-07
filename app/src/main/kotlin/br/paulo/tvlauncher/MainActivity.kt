@@ -32,6 +32,7 @@ import br.paulo.tvlauncher.home.AllAppsScreen
 import br.paulo.tvlauncher.home.AppShelf
 import br.paulo.tvlauncher.home.AppStorage
 import br.paulo.tvlauncher.home.BarraIlha
+import br.paulo.tvlauncher.home.IslandState
 import br.paulo.tvlauncher.home.CapaFoco
 import br.paulo.tvlauncher.home.CategoriaApps
 import br.paulo.tvlauncher.home.CruzLogica
@@ -151,10 +152,9 @@ class MainActivity : Activity() {
     internal val fonteUi by lazy { Fontes.ui(this, tema) }
 
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
-    @Volatile internal var pontoAtual: Localizacao.Ponto? = null
+    internal val climaEstado = br.paulo.tvlauncher.home.HomeWeatherState()   // ver HomeWeatherState
     internal var ultimoCodigo = -1
     internal var ultimoChovendo = false
-    internal var ultimoChuvaAgora = false   // chuva provável agora: só o ícone (o fundo segue a chuva de verdade)
 
     internal lateinit var txtIcone: TextView   // so para o texto de reserva
     internal lateinit var imgIcone: ImageView   // o icone do clima (imagem de assets/clima/)
@@ -226,9 +226,6 @@ class MainActivity : Activity() {
     internal var capaPedida: String? = null   // o pacote cuja capa a tela espera (se o foco andar, a que chegar atrasada não aparece)
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
     internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
-    internal var iconeClima: String? = null        // icone que o CLIMA mandou na ultima busca (o eclipse so o substitui enquanto dura)
-    internal var ceuCoberto = false                // nuvens ou chuva (codigo > 2): o eclipse nao seria visto, entao fica o icone do clima
-    internal var eclipseAgora: Eclipse.Estado? = null   // null = nao ha eclipse neste minuto
 
     // Tarefas que se repetem enquanto a tela está visível (e param em onPause, para não gastar rede à toa).
     private val tarefaClima = object : Runnable {
@@ -401,10 +398,10 @@ class MainActivity : Activity() {
         SonsCruz.naFrente = true
         conferirDormirNaCruz()   // o timer de sono pode ter mudado no painel rápido
         // A campainha entra na Ilha na hora e, se pedido no Ajuste fino, a câmera dela vira o fundo por 2 min.
-        CasaHA.aoTocarCampainha = { ui.post { if (ilhaPilula != null) atualizarIlha(); fundoDaCampainha() } }
-        if (ilhaPilula != null) {
+        CasaHA.aoTocarCampainha = { ui.post { if (ilha.pilula != null) atualizarIlha(); fundoDaCampainha() } }
+        if (ilha.pilula != null) {
             ui.removeCallbacks(tarefaIlhaTique); ui.post(tarefaIlhaTique)
-            ui.removeCallbacks(tarefaIlhaGira); if (ilhaFila.size > 1) ui.postDelayed(tarefaIlhaGira, BarraIlha.RODIZIO_MS)
+            ui.removeCallbacks(tarefaIlhaGira); if (ilha.fila.size > 1) ui.postDelayed(tarefaIlhaGira, BarraIlha.RODIZIO_MS)
         }
         // A tela acendeu com a HOME ainda pausada (o Android retoma a HOME logo depois do SCREEN_ON): a logo entra agora.
         if (splashPendenteAte > 0L) {
@@ -655,7 +652,7 @@ class MainActivity : Activity() {
 
     /** Passa ao fundo vivo a hora, o lugar e o clima de agora (ver Fundos.kt). */
     internal fun atualizarFundo() {
-        val p = pontoAtual
+        val p = climaEstado.pontoAtual
         // Antes da primeira busca, o lugar salvo com o clima (como recalcularDiaNoite): sem ele o fundo calculava o sol
         // em 0°/0° e "Com o tempo" trocava para a Noite numa tarde de sol (revisão do #825).
         val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
@@ -696,9 +693,6 @@ class MainActivity : Activity() {
 
     internal var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
 
-    /** ▲ que saiu da cruz para a barra (Ilha); se ele for SEGURADO, abre a Central em vez de ficar na barra. */
-    internal var ilhaCimaDaCruz = false
-    internal var ilhaCentralAberta = false
 
     // ---------------------------------------------------------------- apps, pilhas e ocultos
 
@@ -919,53 +913,14 @@ class MainActivity : Activity() {
 
     // ------------------------------------------------------------------ barra Ilha (A+B+D, 18/11/2026; ver BarraIlha)
 
-    internal var ilhaPilula: LinearLayout? = null
-    internal var ilhaExtra: LinearLayout? = null
-    internal var ilhaIcone: ImageView? = null
-    internal var ilhaBarras: BarrasSom? = null
-    internal var ilhaTexto: TextView? = null
-    internal var ilhaTemp: TextView? = null
-    internal var ilhaVeu: View? = null
-    internal var ilhaEvento: BarraIlha.Evento? = null
-    internal var ilhaFila: List<BarraIlha.Evento> = emptyList()
-    /** A última fila da Ilha dita ao leitor de tela ([anunciarIlha]); null = fila vazia. */
-    internal var ilhaAnunciada: String? = null
-    internal var ilhaPasso = 0
-    internal var ilhaPontoView: View? = null
-    // Ilha com as asas só de ícones (barra única, 30/11/2026): o grupo do evento e o detalhe do item em foco.
-    internal var ilhaEventoGrupo: View? = null
-    internal var ilhaNaFaixa = false        // foco na faixa de cima: a ilha mostra o detalhe do foco
-    internal var ilhaSemEvento = false      // nada a dizer (sem evento, ponto calmo): a ilha fica só com a hora
-    internal var ilhaFocoFio: View? = null
-    internal var ilhaFocoTexto: TextView? = null
-    internal var ilhaTrilho: LinearLayout? = null
-    internal var ilhaContador: TextView? = null
-    internal var ilhaHora: TextView? = null
-    /** Lidos a cada minuto fora da thread da tela ([tarefaIlhaTique]): (texto, quando começa). */
-    @Volatile internal var ilhaLembrete: Pair<String, Long>? = null
-    @Volatile internal var ilhaAgenda: Pair<String, Long>? = null
-    /** UV muito alto agora (SunAlert) e quando o clima o mediu; a Ilha ignora depois de 90 min. */
-    @Volatile internal var ilhaUv: Pair<Int, Long>? = null
-    @Volatile internal var ilhaCeu: Pair<String, br.paulo.tvlauncher.weather.NightSky.Kind>? = null
-    /** Recado da Sofy na Ilha e o resumo da manhã dela (lidos fora da tela em [lerFontesIlha]). */
-    @Volatile internal var ilhaSofy: br.paulo.tvlauncher.observer.SofyTv.IslandLine? = null
-    /** Recado não lido do mural para a Ilha (Brainstorm item 10). */
-    @Volatile internal var ilhaRecado: String? = null
-    /** Retrospectiva da semana para a Ilha (SleepingIsland.resumo, lido em [lerFontesIlha]; o ano só no descanso). */
-    @Volatile internal var ilhaResumo: String? = null
-    @Volatile internal var ilhaSofyManha: br.paulo.tvlauncher.observer.SofyTv.IslandLine? = null
-    @Volatile internal var ilhaIndicadores: Set<BarraIlha.Indicador> = emptySet()
-    internal var ilhaTrilhoMostrado: BarraIlha.Trilho? = null
-    /** Ilha que cresce: a faixa de baixo com o evento que chegou (sem dica de teclas); some em [BarraIlha.CRESCER_MS]. */
-    internal var ilhaDica: TextView? = null
-    /** Gaveta da ilha selecionável (HomeIsland.montarGaveta): data + os itens vivos, aberta com o foco na ilha. */
-    internal var ilhaGaveta: LinearLayout? = null
-    internal val tarefaIlhaEncolhe = Runnable { ilhaDica?.animate()?.alpha(0f)?.translationY(-dp(6).toFloat())?.setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST)?.start() }
+    /** O estado da Ilha (vistas, fila e o que é lido fora da tela), usado pela HomeIsland. Ver [IslandState]. */
+    internal val ilha = IslandState()
+    internal val tarefaIlhaEncolhe = Runnable { ilha.dica?.animate()?.alpha(0f)?.translationY(-dp(6).toFloat())?.setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST)?.start() }
     /** Rodízio da fila: troca o evento da vez a cada [BarraIlha.RODIZIO_MS], só com a barra recolhida e a HOME na frente. */
     internal val tarefaIlhaGira = object : Runnable {
         override fun run() {
-            if (ilhaFila.size < 2 || !homeNaFrente) return
-            if (barraRecolhida) { ilhaPasso++; aplicarIlha() }
+            if (ilha.fila.size < 2 || !homeNaFrente) return
+            if (barraRecolhida) { ilha.passo++; aplicarIlha() }
             ui.postDelayed(this, BarraIlha.RODIZIO_MS)
         }
     }
@@ -988,7 +943,7 @@ class MainActivity : Activity() {
     /** A cada minuto: lembrete do guia, agenda de hoje e o trilho de estado (nada disso muda a arrumação da tela sozinho). */
     internal val tarefaIlhaTique = object : Runnable {
         override fun run() {
-            if (!homeNaFrente || ilhaPilula == null) return
+            if (!homeNaFrente || ilha.pilula == null) return
             conferirDormirNaCruz()
             // Virada do dia com a HOME na frente: o "amanhã 15:00" do jogo e o "hoje/amanhã" do despertador mudam à
             // meia-noite, e as pílulas só eram relidas no onResume (a Ilha lê o jogo da pílula).
@@ -1014,12 +969,12 @@ class MainActivity : Activity() {
         if (cruz?.hasFocus() != true) return@Runnable
         recolherBarra(true)
         // Manhã: o resumo da Sofy ("enquanto você dormia") vem antes do resumo de chegada; mostrado = visto.
-        val manha = ilhaSofyManha
+        val manha = ilha.sofyManha
         if (manha != null) {
-            ilhaSofyManha = null
+            ilha.sofyManha = null
             crescerIlhaTexto(manha.text, false)
             Fundo.rodar("sofy-manha") { runCatching { br.paulo.tvlauncher.observer.SofyTv.shown(this@MainActivity, manha) } }
-        } else BarraIlha.resumoChegada(ilhaFila)?.let { crescerIlhaTexto(it, ilhaFila.any { e -> e.atencao }) }   // resumo de chegada
+        } else BarraIlha.resumoChegada(ilha.fila)?.let { crescerIlhaTexto(it, ilha.fila.any { e -> e.atencao }) }   // resumo de chegada
     }
 
     // ------------------------------------------------------------------ movimento dos ícones (MovimentoAdaptativo)
@@ -1159,12 +1114,6 @@ class MainActivity : Activity() {
 
     /** Quando a última busca começou (thread da tela). O onAvailable da rede chega logo depois do onResume. */
     internal var ultimaBuscaClimaMs = 0L
-
-    /**
-     * Dia/noite andando com o relógio, sem rede (auditoria 10/11/2026, home-3): antes só mudava numa busca de clima que deu
-     * certo, e sem internet o sol ficava depois do pôr. Chamado pela tarefaEclipse.
-     */
-    internal var ultimoEDia: Boolean? = null
 
     // ---------------------------------------------------------------- utilidades
 

@@ -382,7 +382,7 @@ class PainelRapidoActivity : Activity() {
             scaleType = ImageView.ScaleType.CENTER_CROP
             clipToOutline = true
             outlineProvider = circulo()
-            setImageBitmap(PerfilAvatar.avatar(this@PainelRapidoActivity, dp(BOTAO_DP), conta = if (visita) null else Perfil.ativa(this@PainelRapidoActivity)))
+            avatarNoFundo(this, dp(BOTAO_DP), if (visita) null else Perfil.ativa(this@PainelRapidoActivity), visita)
         }
         val perfil = botaoRedondo(fotoPerfil, getString(R.string.pr_perfis)) {
             linhaPerfis.visibility = if (linhaPerfis.visibility == View.VISIBLE) View.GONE else View.VISIBLE
@@ -460,6 +460,20 @@ class PainelRapidoActivity : Activity() {
      * edita (renomear, apagar) pelo OK longo na bolinha ou pela linha "Editar perfil" embaixo, que fica à vista porque o
      * controle do Chromecast não tem tecla Menu.
      */
+    /**
+     * A foto do perfil vem do disco (procura o arquivo e decodifica na 1ª vez): fora da thread da tela, como na HOME
+     * (atualizarFotoPerfil). DiscoNasTelasTest, 04/12/2026. [semConta] = boneco genérico (modo visita).
+     */
+    private fun avatarNoFundo(v: ImageView, lado: Int, conta: String?, semConta: Boolean = false, todas: List<String>? = null) {
+        Fundo.rodar("painel-avatar") {
+            val foto = runCatching {
+                if (semConta || conta == null) PerfilAvatar.avatar(this, lado, conta = null)
+                else PerfilAvatar.avatar(this, lado, conta, todas)
+            }.getOrNull() ?: return@rodar
+            runOnUiThread { if (!isDestroyed) v.setImageBitmap(foto) }
+        }
+    }
+
     private fun perfis(): View {
         val contas = Perfil.perfis(this)
         val ativa = Perfil.ativa(this, contas)
@@ -468,7 +482,7 @@ class PainelRapidoActivity : Activity() {
         for (conta in contas) {
             val eAtiva = conta == ativa
             val foto = ImageView(this).apply {
-                setImageBitmap(PerfilAvatar.avatar(this@PainelRapidoActivity, dp(48), conta, contas))
+                avatarNoFundo(this, dp(48), conta, todas = contas)
                 scaleType = ImageView.ScaleType.CENTER_CROP
                 clipToOutline = true
                 outlineProvider = circulo()
@@ -577,7 +591,7 @@ class PainelRapidoActivity : Activity() {
         linhaPerfis = perfis()
         pai.addView(linhaPerfis, i, lp)
         val ativa = Perfil.ativa(this)
-        fotoPerfil.setImageBitmap(PerfilAvatar.avatar(this, dp(BOTAO_DP), conta = if (visita) null else ativa))
+        avatarNoFundo(fotoPerfil, dp(BOTAO_DP), if (visita) null else ativa, visita)
         val alvo = linhaPerfis.findViewWithTag<View>(focar ?: ativa) ?: linhaPerfis.findViewWithTag<View>(TAG_MAIS)
         alvo?.requestFocus()
     }

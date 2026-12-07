@@ -172,7 +172,7 @@ class CasasActivity : Activity() {
         if (conferir?.isShowing == true) return
         val cancelar = Estilo.botao(this, getString(android.R.string.cancel), primario = false)
         val conectar = Estilo.botao(this, getString(R.string.casas_conectar))
-        val d = android.app.Dialog(this)
+        val d = br.paulo.tvlauncher.JanelaTv(this)
         Estilo.vestir(d, Estilo.dialogo(this, null, getString(R.string.casas_conferir_titulo, p.pedido.nome),
             getString(R.string.casas_conferir_texto, p.numeros), listOf(cancelar, conectar)))
         cancelar.setOnClickListener { d.dismiss(); RelayCasas.recusar(); estado.text = ""; codigoGrande.text = "" }

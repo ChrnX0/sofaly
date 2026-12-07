@@ -135,7 +135,7 @@ internal fun ConfigLauncherActivity.pedirEndereco(aoConfirmar: (String, String) 
 /** O QR do "Compartilhar visual": cartão por cima, com o link curto embaixo para quem não tem leitor de QR. */
 internal fun ConfigLauncherActivity.mostrarQrVisual() {
     val link = VisualCodigoTv.link(this)
-    val d = android.app.Dialog(this)
+    val d = br.paulo.tvlauncher.JanelaTv(this)
     val fechar = Estilo.botao(this, getString(R.string.vq_fechar)).apply { setOnClickListener { d.dismiss() } }
     val qr = android.widget.ImageView(this).apply {
         setImageBitmap(runCatching { QrCodigo.bitmap(link, dp(280)) }.getOrNull())
