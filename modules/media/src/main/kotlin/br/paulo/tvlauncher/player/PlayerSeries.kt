@@ -228,6 +228,14 @@ object Series {
     }
 
     /**
+     * O "Continuar" de uma série vista só fora (Trakt/Simkl, 07/12/2026): o último episódio, na ordem T×N, que o serviço diz
+     * ter sido visto. Sem hora no serviço, [agora] é a hora de abrir a ficha. null = nenhum visto nesta ficha.
+     */
+    fun ultimoVisto(f: FichaSerie, visto: (temporada: Int, numero: Int) -> Boolean, agora: Long): UltimoEpisodio? =
+        emOrdem(f).lastOrNull { visto(it.temporada, it.numero) }
+            ?.let { UltimoEpisodio(it.id, it.temporada, it.numero, it.titulo, it.extensao, agora) }
+
+    /**
      * O que o botão principal da ficha oferece: o último episódio aberto, se não terminou; se terminou, o seguinte;
      * sem nada salvo, o primeiro. `retomar` = true quando é "Continuar" (tem posição no meio).
      */

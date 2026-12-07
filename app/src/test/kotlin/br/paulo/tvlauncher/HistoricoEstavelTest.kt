@@ -157,6 +157,17 @@ class HistoricoEstavelTest {
         assertTrue(livro.todas().isEmpty())
     }
 
+    @Test fun continuarDeUmaSerieVistaSoNoTrakt() {
+        val f = ficha(ep("1", 1, 1), ep("2", 1, 2), ep("3", 2, 1), ep("4", 2, 2))
+        val vistos = setOf(1 to 1, 1 to 2, 2 to 1)
+        val u = Series.ultimoVisto(f, { t, n -> (t to n) in vistos }, 99L)!!
+        assertEquals("3", u.episodioId); assertEquals(2, u.temporada); assertEquals(1, u.numero); assertEquals(99L, u.quando)
+        assertNull(Series.ultimoVisto(f, { _, _ -> false }, 99L))
+        // Com o último visto, o botão da ficha oferece o seguinte (o visto some do "no meio").
+        val s = Series.sugestao(f, "B", u, mapOf("B:e3" to Posicao(40 * min, 40 * min, 5L)))!!
+        assertEquals("4", s.first.id)
+    }
+
     @Test fun jsonVoltaIgual() {
         val livro = Livro()
         HistoricoEstavel.filmes(livro, listOf(filme("A", "1", "Filme X", 2020, tmdb = 5)), mapOf("A:f1" to Posicao(50 * min, 100 * min, 3L)))

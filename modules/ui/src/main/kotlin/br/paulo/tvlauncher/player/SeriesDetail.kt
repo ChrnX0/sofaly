@@ -53,6 +53,13 @@ internal fun SeriesActivity.trazerEpisodiosVistos(s: Serie, f: FichaSerie, tmdb:
         tela.post {
             if (isDestroyed || aberta !== s) return@post
             val agora = System.currentTimeMillis()
+            // Série vista só no Trakt/Simkl: o último episódio visto lá vira o "Continuar" daqui (sem pedido extra: a ficha
+            // já está aberta e o que foi visto fora já está guardado). Quem já tem Continuar aqui não muda.
+            if (s.chave !in ultimos) Series.ultimoVisto(f, { t, n -> SincronizarFilmes.Ep(t, n) in fora }, agora)?.let { u ->
+                ultimos = ultimos + (s.chave to u)
+                val copia = ultimos
+                Fundo.rodar { PlayerArmazem.definirUltimosEpisodios(this, copia) }
+            }
             val novas = HashMap(posicoes)
             var mudou = false
             for ((t, eps) in f.temporadas) for (ep in eps) {
