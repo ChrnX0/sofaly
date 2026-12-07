@@ -16,11 +16,10 @@ package br.paulo.tvlauncher.web
 object LiveChannels {
     /**
      * Um canal: [id] é o nome curto (extra da tela), [youtubeId] o canal do YouTube (UC...), [handle] o @nome da página
-     * (null = só o id do canal), [hls] o fluxo oficial quando o próprio órgão publica um e a licença deixa tocar direto
-     * (TV Câmara, CC BY 4.0): então toca no nosso player em vez do player do YouTube. [embeds] = false quando o dono bloqueia o player embutido
+     * (null = só o id do canal), [embeds] = false quando o dono bloqueia o player embutido
      * (erro 150 conferido na Sala em 02/12: CNN Brasil, SBT News, Jovem Pan News, Sky News, NASA): o canal abre direto no app do YouTube, sem passar pelo erro.
      */
-    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val hls: String? = null, val embeds: Boolean = true,
+    data class Channel(val id: String, val name: String, val youtubeId: String, val handle: String?, val embeds: Boolean = true,
                        /** País da emissora (ISO 3166-1 alfa-2, minúsculas); null = internacional (Euronews, Africanews: redação de vários países). */
                        val country: String?,
                        /** Língua da transmissão (ISO 639-1): quem não tem canal do próprio país vê primeiro os na sua língua. */
@@ -68,10 +67,6 @@ object LiveChannels {
         Channel("tv5monde", "TV5MONDE", "UCJsZHPR1jqKu-soDmKNMBFg", "tv5monde", country = "fr", lang = "fr"),
         Channel("africanews", "Africanews", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews", country = null, lang = "en"),
         Channel("nasa", "NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", "nasa", embeds = false, country = "us", lang = "en"),
-        // TV Câmara: a Câmara dos Deputados libera a retransmissão ao vivo do sinal dela sob CC BY 4.0 (camara.leg.br/tv/562840-t),
-        // com a marca d'água dela, que vai gravada no vídeo (canto superior direito) e NÃO pode ser coberta, cortada nem retirada.
-        // O fluxo é o do próprio portal (HLS 1080p, conferido em 02/12/2026).
-        Channel("tv-camara", "TV Câmara", "UC-ZkSRh-7UEuwXJQ9UMCFJA", null, hls = "https://stream3.camara.gov.br/tv1/manifest.m3u8", country = "br", lang = "pt"),
     )
 
     fun byId(id: String?): Channel? = ALL.firstOrNull { it.id == id?.trim() }

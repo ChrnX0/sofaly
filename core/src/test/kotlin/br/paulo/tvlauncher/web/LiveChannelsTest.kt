@@ -49,13 +49,14 @@ class LiveChannelsTest {
         assertFalse(LiveChannels.fallsBack(2)); assertFalse(LiveChannels.fallsBack(5)); assertFalse(LiveChannels.fallsBack(100))
     }
 
-    @Test fun tvCamaraTocaPeloFluxoOficialEOsOutrosPeloYoutube() {
-        val c = LiveChannels.byId("tv-camara")!!
-        assertEquals("https://stream3.camara.gov.br/tv1/manifest.m3u8", c.hls)
-        assertEquals("channel/UC-ZkSRh-7UEuwXJQ9UMCFJA", c.youtubePath)
-        assertEquals("vnd.youtube://www.youtube.com/channel/UC-ZkSRh-7UEuwXJQ9UMCFJA/live?feature=applinks", LiveChannels.youtubeAppUri(c))
-        assertEquals(listOf("tv-camara"), LiveChannels.ALL.filter { it.hls != null }.map { it.id })
-        assertTrue(LiveChannels.ALL.filter { it.hls != null }.all { it.hls!!.startsWith("https://") })
+    /** Paulo tirou a TV Câmara do catálogo (07/12/2026): todo canal toca pelo YouTube, nenhum tem fluxo próprio. */
+    @Test fun semTvCamaraETodoCanalVemDoYoutube() {
+        assertNull(LiveChannels.byId("tv-camara"))
+        assertTrue(LiveChannels.ALL.none { it.name.contains("Câmara", ignoreCase = true) })
+        assertTrue(LiveChannels.ALL.all { it.youtubeId.startsWith("UC") })
+        val c = LiveChannels.byId("record-news")!!
+        assertEquals("@recordnews", c.youtubePath)
+        assertEquals("vnd.youtube://www.youtube.com/@recordnews/live?feature=applinks", LiveChannels.youtubeAppUri(c))
     }
 
     @Test fun estadosDoPlayerTemNome() {
@@ -65,7 +66,6 @@ class LiveChannelsTest {
 
     @Test fun soOsSeisComErro150NaSalaAbremDiretoNoApp() {
         assertEquals(listOf("cnn-brasil", "sbt-news", "jovem-pan-news", "sky-news", "nasa"), LiveChannels.ALL.filter { !it.embeds }.map { it.id })
-        assertTrue(LiveChannels.ALL.filter { it.hls != null }.all { it.embeds })
     }
 
     @Test fun todoCanalTemPaisELinguaBemFormados() {
