@@ -30,7 +30,7 @@
     <string name="rede_volta_porta">TV’deki %1$d portu meşgul. Diğer uygulamaları kapatın ve yeniden deneyin.</string>
     <string name="rede_gd_explica">Bir kez, bir bilgisayarda, Google Cloud projenizde (console.cloud.google.com): APIs &amp; Services › Library › «Google Drive API»yi açın. Google Auth Platform › Data Access’te …/auth/drive.readonly kapsamını ekleyin. Clients › Create client › Web application’da Authorized redirect URIs altına %1$s koyun. Client ID ve Client secret’ı buraya kopyalayın.</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">İstemci gizli anahtarı</string>
     <string name="rede_gd_erro">İkisini de istemci sayfasından kopyalayın: ID .apps.googleusercontent.com ile biter ve gizli anahtar genellikle GOCSPX- ile başlar.</string>
     <string name="rede_gd_aviso">Google uygulamanın doğrulanmadığını söylerse Gelişmiş › Git’e dokunun (kendi uygulamanız).</string>
 </resources>

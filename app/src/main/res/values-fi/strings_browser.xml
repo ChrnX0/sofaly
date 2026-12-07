@@ -38,7 +38,7 @@
     <string name="browser_tabs">Tabs (%1$d)</string>
     <string name="browser_tabs_title">Tabs</string>
     <string name="browser_tabs_new">New tab</string>
-    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_close">Sulje välilehti</string>
     <string name="browser_tabs_max">Enintään %1$d välilehteä. Sulje yksi avataksesi toisen.</string>
     <string name="browser_text_size">Tekstin koko %1$d %%</string>
 </resources>
