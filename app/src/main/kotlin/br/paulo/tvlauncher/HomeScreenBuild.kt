@@ -147,9 +147,9 @@ internal fun MainActivity.montarTela(): View {
     }
 
     // Pílula do despertador: o próximo toque ("⏰ amanhã 6:30"). Some se não houver alarme (ver atualizarPilulaAlarme).
-    txtAlarme = texto(Estilo.Leitura.DICA, textoClaro).apply { includeFontPadding = false }
-    pilulaAlarme = pilula(IconeLinha(IconeLinha.Tipo.DESPERTADOR), vidro = false).apply {
-        addView(txtAlarme)
+    pilulas.txtAlarme = texto(Estilo.Leitura.DICA, textoClaro).apply { includeFontPadding = false }
+    pilulas.alarme = pilula(IconeLinha(IconeLinha.Tipo.DESPERTADOR), vidro = false).apply {
+        addView(pilulas.txtAlarme)
         setOnClickListener { startActivity(Intent(this@montarTela, AlarmesActivity::class.java)) }
     }
 
@@ -186,17 +186,17 @@ internal fun MainActivity.montarTela(): View {
         addView(voz, LinearLayout.LayoutParams(alturaPilula, alturaPilula))
     }
     // Cotação do dia (HomeCards, 18/11/2026): na mesma cápsula do clima, depois dele. OK mostra todas as escolhidas.
-    txtCotacao = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false; maxLines = 1 }
-    pilulaCotacao = pilula(vidro = false).apply {
+    pilulas.txtCotacao = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false; maxLines = 1 }
+    pilulas.cotacao = pilula(vidro = false).apply {
         visibility = View.GONE
-        addView(txtCotacao)
+        addView(pilulas.txtCotacao)
         setOnClickListener {
             Fundo.rodar { val t = HomeCardsTv.textoCotacoesCompleto(this@montarTela); ui.post { AvisoTv.rapido(this@montarTela, getString(R.string.hc_cotacao_rotulo), t, 10) } }
         }
     }
     val capsulaClima = capsula().apply {
         addView(blocoClima, LinearLayout.LayoutParams(WRAP, alturaPilula))
-        addView(pilulaCotacao, LinearLayout.LayoutParams(WRAP, alturaPilula))
+        addView(pilulas.cotacao, LinearLayout.LayoutParams(WRAP, alturaPilula))
     }
     // Ideia 75 (14/11/2026): "Tocando agora", cápsula própria depois do clima (chave Tocando agora, em Extras). Capa do
     // que toca (ou o ícone do app), barrinhas que mexem só tocando, título e artista/app. OK pausa ou continua; segurar
@@ -241,7 +241,7 @@ internal fun MainActivity.montarTela(): View {
         addView(tocando.pilula, LinearLayout.LayoutParams(WRAP, alturaPilula))
     }
     // Avisos: despertador, timer e lista vencendo. A cápsula some quando os três somem (ver atualizarAvisos).
-    avisos = capsula().apply { addView(pilulaAlarme, lpPilula()) }
+    pilulas.avisos = capsula().apply { addView(pilulas.alarme, lpPilula()) }
     val esquerda = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
@@ -250,7 +250,7 @@ internal fun MainActivity.montarTela(): View {
         addView(busca, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)))
         addView(capsulaClima, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
         addView(tocando.capsula, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
-        addView(avisos, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
+        addView(pilulas.avisos, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
     }
     topo.addView(esquerda, FrameLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply {
         marginStart = dp(Grade.MARGEM + ALTURA_TOPO - 4 + 12)
@@ -282,18 +282,18 @@ internal fun MainActivity.montarTela(): View {
             // mostra (contagem, lembrete), por último a cotação, que só existe aqui (visto na Sala 19/11: com
             // despertador + feriado a cotação sumia). Cortado só daqui: a Ilha continua vendo o texto.
             // Na barra única a cotação mora na asa da direita (HomeIsland.montarAsas): falta de espaço aqui não a corta.
-            if (livre < dp(80)) listOfNotNull(pilulaContagem, pilulaLembreteCasa, pilulaCotacao.takeUnless { ilhaNoCanto() })
+            if (livre < dp(80)) listOfNotNull(pilulas.contagem, pilulas.lembreteCasa, pilulas.cotacao.takeUnless { ilhaNoCanto() })
                 .firstOrNull { it.visibility == View.VISIBLE }
-                ?.let { p -> p.post { if (p.hasFocus()) focoPadrao(); cortadas += p; p.visibility = View.GONE } }
+                ?.let { p -> p.post { if (p.hasFocus()) focoPadrao(); pilulas.cortadas += p; p.visibility = View.GONE } }
         }
     }
 
     // Timer (05/11/2026): mais uma pílula na mesma linha, depois do despertador. OK nela cancela. Some sem timer
     // (ver tarefaTimer).
-    txtTimer = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulaTimer = pilula(IconeApp(IconeApp.Tipo.TIMER), vidro = false).apply {
+    pilulas.txtTimer = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
+    pilulas.timer = pilula(IconeApp(IconeApp.Tipo.TIMER), vidro = false).apply {
         visibility = View.GONE
-        addView(txtTimer)
+        addView(pilulas.txtTimer)
         setOnClickListener {
             // Ideia 31: OK cancela o timer que acaba primeiro; sem timer, para o cronômetro e mostra quanto marcou.
             if (Timer.cancelarProximo(this@montarTela)) AvisoTv.rapido(this@montarTela, getString(R.string.tm_titulo_timer), getString(R.string.tm_timer_cancelado), 4)
@@ -301,52 +301,52 @@ internal fun MainActivity.montarTela(): View {
             ui.removeCallbacks(tarefaTimer); ui.post(tarefaTimer)
         }
     }
-    avisos.addView(pilulaTimer, lpPilula())
+    pilulas.avisos.addView(pilulas.timer, lpPilula())
 
     // Lista de TV perto de vencer (11/11/2026, visto no 1 Play): "Playon vence em 3 dias". OK abre a área Conta.
     // Some quando nenhuma lista vence nos próximos 7 dias (ver atualizarPilulaVencimento).
-    txtVencimento = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
-    pilulaVencimento = pilula(vidro = false).apply {
+    pilulas.txtVencimento = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
+    pilulas.vencimento = pilula(vidro = false).apply {
         visibility = View.GONE
-        addView(txtVencimento)
+        addView(pilulas.txtVencimento)
         setOnClickListener { startActivity(Intent(this@montarTela, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_ABA, ConfigLauncherActivity.ABA_CONTA)) }
     }
-    avisos.addView(pilulaVencimento, lpPilula())
+    pilulas.avisos.addView(pilulas.vencimento, lpPilula())
     // Ideia 12: o próximo jogo do "Meu time" (24 h) na mesma cápsula, sem fileira nova. OK abre a busca ("Hoje na TV").
-    txtJogo = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulaJogo = pilula(IconeApp(IconeApp.Tipo.TV), vidro = false).apply {
+    pilulas.txtJogo = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
+    pilulas.jogo = pilula(IconeApp(IconeApp.Tipo.TV), vidro = false).apply {
         visibility = View.GONE
-        addView(txtJogo)
+        addView(pilulas.txtJogo)
         setOnClickListener { abrirBusca() }
     }
-    avisos.addView(pilulaJogo, lpPilula())
+    pilulas.avisos.addView(pilulas.jogo, lpPilula())
     // Ideia 93: "🎂 Hoje é aniversário de tia Rosa · 80 anos" (véspera e dia, lista do painel). OK mostra todos num aviso.
-    txtAniversario = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulaAniversario = pilula(vidro = false).apply {
+    pilulas.txtAniversario = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
+    pilulas.aniversario = pilula(vidro = false).apply {
         visibility = View.GONE
-        addView(txtAniversario)
+        addView(pilulas.txtAniversario)
         setOnClickListener {
             val todos = Aniversarios.textos(this@montarTela)
             if (todos.isNotEmpty()) AvisoTv.rapido(this@montarTela, getString(R.string.an_rotulo), todos.joinToString("\n"), 8)
         }
     }
-    avisos.addView(pilulaAniversario, lpPilula())
+    pilulas.avisos.addView(pilulas.aniversario, lpPilula())
     // Cartões próprios (HomeCards, 18/11/2026): lembrete da casa no dia e contagem regressiva na última semana.
-    txtLembreteCasa = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulaLembreteCasa = pilula(IconeLinha(IconeLinha.Tipo.RECADO), vidro = false).apply {
+    pilulas.txtLembreteCasa = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
+    pilulas.lembreteCasa = pilula(IconeLinha(IconeLinha.Tipo.RECADO), vidro = false).apply {
         visibility = View.GONE
-        addView(txtLembreteCasa)
+        addView(pilulas.txtLembreteCasa)
         setOnClickListener {
             Fundo.rodar { val t = HomeCardsTv.textosLembretes(this@montarTela); ui.post { if (t.isNotEmpty()) AvisoTv.rapido(this@montarTela, getString(R.string.hc_lembrete_rotulo), t.joinToString("\n"), 8) } }
         }
     }
-    avisos.addView(pilulaLembreteCasa, lpPilula())
-    txtContagem = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulaContagem = pilula(IconeLinha(IconeLinha.Tipo.CALENDARIO), vidro = false).apply {
+    pilulas.avisos.addView(pilulas.lembreteCasa, lpPilula())
+    pilulas.txtContagem = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
+    pilulas.contagem = pilula(IconeLinha(IconeLinha.Tipo.CALENDARIO), vidro = false).apply {
         visibility = View.GONE
-        addView(txtContagem)
+        addView(pilulas.txtContagem)
     }
-    avisos.addView(pilulaContagem, lpPilula())
+    pilulas.avisos.addView(pilulas.contagem, lpPilula())
     // Ideia 88: "Sem internet · Funcionam: pendrive, Na rede, Gravações". Primeira da cápsula (é o que mais importa
     // quando aparece). OK abre o Diagnóstico, que explica a queda em uma frase. Ver avaliarSemInternet.
     txtSemInternet = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
@@ -355,12 +355,12 @@ internal fun MainActivity.montarTela(): View {
         addView(txtSemInternet)
         setOnClickListener { startActivity(Intent(this@montarTela, DiagnosticoActivity::class.java)) }
     }
-    avisos.addView(pilulaSemInternet, 0, lpPilula())
+    pilulas.avisos.addView(pilulaSemInternet, 0, lpPilula())
     // Status do seu serviço (HomeCards): só aparece quando um endereço cadastrado para de responder. OK mostra todos.
-    txtServico = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
-    pilulaServico = pilula(IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO), vidro = false).apply {
+    pilulas.txtServico = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
+    pilulas.servico = pilula(IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO), vidro = false).apply {
         visibility = View.GONE
-        addView(txtServico)
+        addView(pilulas.txtServico)
         setOnClickListener {
             Fundo.rodar {
                 HomeCardsTv.testarServicos(this@montarTela, forcar = true)
@@ -373,7 +373,7 @@ internal fun MainActivity.montarTela(): View {
             }
         }
     }
-    avisos.addView(pilulaServico, 1, lpPilula())
+    pilulas.avisos.addView(pilulas.servico, 1, lpPilula())
     atualizarAvisos()
 
     raiz.addView(topo, FrameLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(MainActivity.TOPO_PALCO) })

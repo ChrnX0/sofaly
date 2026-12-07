@@ -27,8 +27,8 @@ internal fun MainActivity.pilula(icone: android.graphics.drawable.Drawable? = nu
 
 /** A cápsula dos avisos só aparece com pelo menos um deles (vazia, sobrava uma bolha de vidro sem nada). */
 internal fun MainActivity.atualizarAvisos() {
-    val algum = (0 until avisos.childCount).any { avisos.getChildAt(it).visibility == View.VISIBLE }
-    avisos.visibility = if (algum) View.VISIBLE else View.GONE
+    val algum = (0 until pilulas.avisos.childCount).any { pilulas.avisos.getChildAt(it).visibility == View.VISIBLE }
+    pilulas.avisos.visibility = if (algum) View.VISIBLE else View.GONE
 }
 
 /** Lê o vencimento das listas fora da tela (decifra as contas) e mostra/esconde a pílula. */
@@ -40,8 +40,8 @@ internal fun MainActivity.atualizarPilulaVencimento() {
                 venceAmanha = getString(R.string.ci_vence_amanha), venceEmDias = { d -> getString(R.string.ci_vence_em, d) })) }.getOrNull()
         ui.post {
             if (isDestroyed) return@post
-            if (texto == null) { if (pilulaVencimento.hasFocus()) focoPadrao(); pilulaVencimento.visibility = View.GONE }
-            else { txtVencimento.text = texto; pilulaVencimento.visibility = View.VISIBLE }
+            if (texto == null) { if (pilulas.vencimento.hasFocus()) focoPadrao(); pilulas.vencimento.visibility = View.GONE }
+            else { pilulas.txtVencimento.text = texto; pilulas.vencimento.visibility = View.VISIBLE }
             atualizarAvisos()
         }
     }
@@ -66,15 +66,15 @@ internal fun MainActivity.atualizarPilulasCartoes(buscar: Boolean = false) {
         val jogo = runCatching { if (Extras.ligado(this, Extras.Chave.CARTAO_PLACAR)) LembretesTv.proximoJogo(this) else null }.getOrNull()
         ui.post {
             if (isDestroyed) return@post
-            cortadas.clear()   // de novo com todos; o ajuste da barra (esquerda) corta o que não couber
+            pilulas.cortadas.clear()   // de novo com todos; o ajuste da barra (esquerda) corta o que não couber
             fun mostrar(p: LinearLayout, t: TextView, texto: String?) {
                 if (texto == null) { if (p.hasFocus()) focoPadrao(); p.visibility = View.GONE }
                 else { t.text = texto; p.visibility = View.VISIBLE }
             }
-            mostrar(pilulaCotacao, txtCotacao, cotacao)
-            mostrar(pilulaLembreteCasa, txtLembreteCasa, lembretes.firstOrNull()?.let { it + if (lembretes.size > 1) "  +${lembretes.size - 1}" else "" })
-            mostrar(pilulaContagem, txtContagem, contagem)
-            mostrar(pilulaServico, txtServico, servico)
+            mostrar(pilulas.cotacao, pilulas.txtCotacao, cotacao)
+            mostrar(pilulas.lembreteCasa, pilulas.txtLembreteCasa, lembretes.firstOrNull()?.let { it + if (lembretes.size > 1) "  +${lembretes.size - 1}" else "" })
+            mostrar(pilulas.contagem, pilulas.txtContagem, contagem)
+            mostrar(pilulas.servico, pilulas.txtServico, servico)
             atualizarAvisos()
             atualizarIlha()
             if (jogo != jogoCruz) { jogoCruz = jogo; atualizarCruz() }
@@ -120,10 +120,10 @@ internal fun MainActivity.atualizarPilulaAniversario() {
         val textos = runCatching { Aniversarios.textos(this) }.getOrDefault(emptyList())
         ui.post {
             if (isDestroyed) return@post
-            if (textos.isEmpty()) { if (pilulaAniversario.hasFocus()) focoPadrao(); pilulaAniversario.visibility = View.GONE }
+            if (textos.isEmpty()) { if (pilulas.aniversario.hasFocus()) focoPadrao(); pilulas.aniversario.visibility = View.GONE }
             else {
-                txtAniversario.text = "\uD83C\uDF82 " + textos.first() + if (textos.size > 1) "  +${textos.size - 1}" else ""
-                pilulaAniversario.visibility = View.VISIBLE
+                pilulas.txtAniversario.text = "\uD83C\uDF82 " + textos.first() + if (textos.size > 1) "  +${textos.size - 1}" else ""
+                pilulas.aniversario.visibility = View.VISIBLE
             }
             atualizarAvisos()
         }
@@ -136,8 +136,8 @@ internal fun MainActivity.atualizarPilulaJogo() {
         val texto = runCatching { LembretesTv.proximoJogo(this) }.getOrNull()
         ui.post {
             if (isDestroyed) return@post
-            if (texto == null) { if (pilulaJogo.hasFocus()) focoPadrao(); pilulaJogo.visibility = View.GONE }
-            else { txtJogo.text = texto; pilulaJogo.visibility = View.VISIBLE }
+            if (texto == null) { if (pilulas.jogo.hasFocus()) focoPadrao(); pilulas.jogo.visibility = View.GONE }
+            else { pilulas.txtJogo.text = texto; pilulas.jogo.visibility = View.VISIBLE }
             atualizarAvisos()
         }
     }
@@ -146,7 +146,7 @@ internal fun MainActivity.atualizarPilulaJogo() {
 /** O próximo despertador na pílula: "hoje 18:30", "amanhã 6:30" ou "sáb 7:00". Sem alarme, a pílula some. */
 internal fun MainActivity.atualizarPilulaAlarme() {
     val prox = runCatching { Despertador.proximo(this) }.getOrNull()
-    if (prox == null) { alarmeEm = null; if (pilulaAlarme.hasFocus()) focoPadrao(); pilulaAlarme.visibility = View.GONE; atualizarAvisos(); return }
+    if (prox == null) { alarmeEm = null; if (pilulas.alarme.hasFocus()) focoPadrao(); pilulas.alarme.visibility = View.GONE; atualizarAvisos(); return }
     val quando = java.util.Calendar.getInstance().apply { timeInMillis = prox.second }
     val hoje = java.util.Calendar.getInstance()
     val dias = ((java.time.LocalDate.of(quando.get(java.util.Calendar.YEAR), quando.get(java.util.Calendar.MONTH) + 1, quando.get(java.util.Calendar.DAY_OF_MONTH)).toEpochDay()) -
@@ -158,7 +158,7 @@ internal fun MainActivity.atualizarPilulaAlarme() {
         else -> java.text.SimpleDateFormat("EEE", java.util.Locale.getDefault()).format(java.util.Date(prox.second)).trimEnd('.')
     }
     alarmeEm = prox.second
-    txtAlarme.text = "$dia $hora"
-    pilulaAlarme.visibility = View.VISIBLE
+    pilulas.txtAlarme.text = "$dia $hora"
+    pilulas.alarme.visibility = View.VISIBLE
     atualizarAvisos()
 }
