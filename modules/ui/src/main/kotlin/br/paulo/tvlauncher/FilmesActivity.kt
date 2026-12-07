@@ -969,9 +969,10 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             }
             return super.onKeyDown(keyCode, event)
         }
-        if (keyCode == KeyEvent.KEYCODE_BACK && !coluna.temFoco() && itens.isNotEmpty()) {
+        if (keyCode == KeyEvent.KEYCODE_BACK &&
+            ColunaRegras.voltarVaiParaColuna(telaDeTras.hasFocus() && !coluna.temFoco(), coluna.temFoco(), itens.isNotEmpty())) {
             // Só segura o VOLTAR se a coluna pegou mesmo o foco (caça de D-pad, 04/12/2026): sem categoria focável (catálogo
-            // ainda vazio na coluna) cada VOLTAR era engolido e a tela não tinha saída.
+            // ainda vazio na coluna) cada VOLTAR era engolido e a tela não tinha saída. Foco perdido = fecha (07/12/2026).
             coluna.focar(); if (coluna.temFoco()) return true
         }
         return super.onKeyDown(keyCode, event)
