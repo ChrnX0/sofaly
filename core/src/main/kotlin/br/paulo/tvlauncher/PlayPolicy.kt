@@ -76,8 +76,21 @@ object PlayPolicy {
         DEVICE_OWNER_TRICK,
     }
 
-    /** O poder existe nesta versão? Fora da Play, todos. */
-    fun allowed(power: Power, play: Boolean): Boolean = !play
+    /**
+     * Poderes que a versão da Play COMPLETA mantém (07/12/2026, Paulo: "a versão da play é a completa, nada é excluído";
+     * estudo com política e fonte por item em play-loja/riscos-play-completo.md). Entram um a um, em PRs separados, cada
+     * um com o aviso e a declaração que a política pede:
+     *  - READ_PAIRING_CODE: ler o código das Configurações pela acessibilidade, só durante o pareamento, sob o aviso
+     *    "Concordo" da acessibilidade (AcessibilidadeAvisoActivity); o teclado da janela continua como saída;
+     *  - DEVICE_OWNER_TRICK: virar dono pela TV mantém o truque do Google Play Services, mas só depois da janela de
+     *    confirmação (VirarDono.perguntar) que lista o que será feito: a regra "Abuso de dispositivo" proíbe interferir
+     *    de forma NÃO autorizada (answer/9888379) e aqui a pessoa autoriza antes. Risco que resta: lerem a checagem de
+     *    contas como contornar proteção do sistema (sem caso achado).
+     */
+    val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK)
+
+    /** O poder existe nesta versão? Fora da Play, todos; na Play, só os de [KEPT_ON_PLAY]. */
+    fun allowed(power: Power, play: Boolean): Boolean = !play || power in KEPT_ON_PLAY
 
     /** A IA pode agir pela acessibilidade (tecla global, texto no campo de outro app)? Na Play, nunca. */
     fun aiMayUseAccessibility(play: Boolean): Boolean = !play

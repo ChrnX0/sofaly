@@ -30,10 +30,14 @@ class PlayPolicyTest {
     }
 
     @Test fun poderesSoForaDaPlay() {
+        // Play completa (07/12/2026): só os poderes de KEPT_ON_PLAY existem na Play; a Sala e o site seguem com todos.
         for (p in PlayPolicy.Power.values()) {
-            assertFalse(p.name, PlayPolicy.allowed(p, play = true))
+            assertTrue(p.name, PlayPolicy.allowed(p, play = true) == (p in PlayPolicy.KEPT_ON_PLAY))
             assertTrue(p.name, PlayPolicy.allowed(p, play = false))
         }
+        assertTrue(PlayPolicy.allowed(PlayPolicy.Power.READ_PAIRING_CODE, play = true))
+        assertTrue(PlayPolicy.allowed(PlayPolicy.Power.DEVICE_OWNER_TRICK, play = true))
+        assertFalse(PlayPolicy.allowed(PlayPolicy.Power.LEND_POWERS, play = true))
     }
 
     @Test fun asFerramentasTiradasExistemDeVerdade() {
