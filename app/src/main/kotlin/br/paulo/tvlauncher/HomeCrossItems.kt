@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.resources.R
 import android.content.Intent
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.games.JogosTv
+import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.AppShelf
 import br.paulo.tvlauncher.home.CategoriaApps
 import br.paulo.tvlauncher.home.CruzLogica
@@ -193,4 +194,16 @@ internal fun MainActivity.moverAppCruz(pacote: String) {
         getSharedPreferences(MainActivity.PREFS_CRUZ, android.content.Context.MODE_PRIVATE).edit().putString(k.id, "app:$pacote").apply()   // a coluna nova abre nele
         atualizarAposMudanca(null)
     }
+}
+
+/** Linha de baixo do item "Sofá": a turma do Discord (última vista na tela Jogos) ou os controles ligados. */
+internal fun MainActivity.resumoSofa(): String {
+    val t = (TurmaDiscordTv.guardado(this) as? TurmaDiscordTv.Estado.Pronta)?.turma
+    if (t != null) {
+        val sala = t.salas.firstOrNull()
+        return if (sala != null) getString(R.string.cruz_sofa_voz, sala.membros.size, sala.nome)
+            else listOf(t.servidor, getString(R.string.turma_online, t.online)).filter { it.isNotEmpty() }.joinToString(" · ")
+    }
+    val controles = runCatching { JogosTv.controles().size }.getOrDefault(0)
+    return if (controles > 0) resources.getQuantityString(R.plurals.jogos_controles, controles, controles) else getString(R.string.cruz_sofa_sub)
 }
