@@ -29,7 +29,6 @@ import br.paulo.tvlauncher.MainActivity.Companion.COR_ESCONDIDOS
 import br.paulo.tvlauncher.MainActivity.Companion.DIAS_PARADO
 import br.paulo.tvlauncher.MainActivity.Companion.PREFS_CRUZ_APPS
 import br.paulo.tvlauncher.MainActivity.Companion.fichasHome
-import br.paulo.tvlauncher.MainActivity.DadosTodos
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.MainActivity.Opcao
 import br.paulo.tvlauncher.panel.AppFailureReason
@@ -54,24 +53,24 @@ import br.paulo.tvlauncher.preencherApps
 internal fun MainActivity.abrirTodos() {
     val c = cruz ?: return
     todosAbertos = true
-    escondidosLiberados = false
+    todosEstado.escondidosLiberados = false
     c.visibility = View.GONE
-    pastaAberta = null
-    filtroTodos = AllAppsLayout.Filter.ALL
+    todosEstado.pastaAberta = null
+    todosEstado.filtroTodos = AllAppsLayout.Filter.ALL
     val tela = telaTodos ?: AllAppsScreen(this, hostTodos, AllAppsLayout.mode(this)).also { t ->
         telaTodos = t
         (raizCruz ?: c.parent as? FrameLayout)?.addView(t, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
     }
     tela.visibility = View.VISIBLE
     tela.bringToFront()
-    if (dadosTodos != null) montarTodos(null)   // mostra já com o que sabia; os dados novos redesenham em seguida
+    if (todosEstado.dadosTodos != null) montarTodos(null)   // mostra já com o que sabia; os dados novos redesenham em seguida
     lerDadosTodos(null)
 }
 
 internal fun MainActivity.fecharTodos() {
     val c = cruz ?: return
     todosAbertos = false
-    escondidosLiberados = false
+    todosEstado.escondidosLiberados = false
     telaTodos?.visibility = View.GONE
     c.visibility = View.VISIBLE
     c.requestFocus()
@@ -82,8 +81,8 @@ internal fun MainActivity.fecharTodos() {
  * depois de abrir um app ou a tela apagar (caça 02/12/2026). Quem chama: onStop da HOME e a tela apagando, como o TravaCartaoTv.
  */
 internal fun MainActivity.trancarEscondidos() {
-    if (!escondidosLiberados) return
-    escondidosLiberados = false
+    if (!todosEstado.escondidosLiberados) return
+    todosEstado.escondidosLiberados = false
     if (todosAbertos) montarTodos(null)
 }
 
@@ -95,7 +94,7 @@ internal fun MainActivity.lerDadosTodos(foco: String?) {
         val congelados = runCatching { appsCongelados(pm) }.getOrDefault(emptyList())
         ui.post {
             if (isDestroyed) return@post
-            dadosTodos = DadosTodos(sistema, congelados)
+            todosEstado.dadosTodos = DadosTodos(sistema, congelados)
             if (todosAbertos) montarTodos(foco ?: (currentFocus?.tag as? AllAppsScreen.Card)?.pkg)
         }
     }
@@ -119,7 +118,7 @@ internal fun MainActivity.appsCongelados(pm: android.content.pm.PackageManager):
 /** Monta as prateleiras com o que está na memória (rápido, na thread da tela). */
 internal fun MainActivity.montarTodos(foco: String?) {
     val tela = telaTodos ?: return
-    val dados = dadosTodos ?: DadosTodos(emptySet(), emptyList())
+    val dados = todosEstado.dadosTodos ?: DadosTodos(emptySet(), emptyList())
     val visita = ModoVisita.ativo(this)
     val daVisita = if (visita) ModoVisita.apps(this) else emptySet()
     val ocultos = Organizacao.ocultos(this)
@@ -143,7 +142,7 @@ internal fun MainActivity.montarTodos(foco: String?) {
         AllAppsScreen.Card("+", getString(R.string.aa_nova_pasta), AllAppsScreen.Kind.NEW_FOLDER, null)
     val favoritos = fixadosCruz().filter { it in presentes }
     // Uma pasta aberta (B ou C): só os apps dela, na ordem em que foram postos.
-    pastaAberta?.let { id -> pastas.firstOrNull { it.id == id } }?.let { pasta ->
+    todosEstado.pastaAberta?.let { id -> pastas.firstOrNull { it.id == id } }?.let { pasta ->
         tela.show(pasta.name, listOf(AllAppsScreen.Section(null, DesignTokens.WORLD_APPS,
             pasta.apps.filter { it in presentes }.mapNotNull { card(it, AllAppsScreen.Kind.APP) })), foco)
         return
@@ -155,10 +154,10 @@ internal fun MainActivity.montarTodos(foco: String?) {
             AllAppsLayout.Filter.HIDDEN -> escondidos.isNotEmpty()
             else -> true
         } }
-        if (filtroTodos !in filtros) filtroTodos = AllAppsLayout.Filter.ALL
-        tela.showRail(filtros.map { it to nomeFiltro(it) }, filtroTodos)
+        if (todosEstado.filtroTodos !in filtros) todosEstado.filtroTodos = AllAppsLayout.Filter.ALL
+        tela.showRail(filtros.map { it to nomeFiltro(it) }, todosEstado.filtroTodos)
         val agora = System.currentTimeMillis()
-        val cards = when (filtroTodos) {
+        val cards = when (todosEstado.filtroTodos) {
             AllAppsLayout.Filter.ALL -> arrumar(entradas.sortedByDescending { it.use }.map { it.pkg }).mapNotNull { card(it, AllAppsScreen.Kind.APP) }
             AllAppsLayout.Filter.FAVORITES -> favoritos.mapNotNull { card(it, AllAppsScreen.Kind.APP) }
             AllAppsLayout.Filter.FOLDERS -> pastaCards()
@@ -166,7 +165,7 @@ internal fun MainActivity.montarTodos(foco: String?) {
             AllAppsLayout.Filter.NEW -> AllAppsLayout.newest(presentes.associateWith { p ->
                 runCatching { packageManager.getPackageInfo(p, 0).firstInstallTime }.getOrDefault(0L) }, agora).mapNotNull { card(it, AllAppsScreen.Kind.APP) }
             AllAppsLayout.Filter.FROZEN -> dados.congelados.map { AllAppsScreen.Card(it.pacote, it.nome, AllAppsScreen.Kind.FROZEN, it.icone) }
-            AllAppsLayout.Filter.HIDDEN -> if (escondidosLiberados) escondidos.sortedBy { it.nome.lowercase() }.map { AllAppsScreen.Card(it.pacote, it.nome, AllAppsScreen.Kind.HIDDEN, it.icone) }
+            AllAppsLayout.Filter.HIDDEN -> if (todosEstado.escondidosLiberados) escondidos.sortedBy { it.nome.lowercase() }.map { AllAppsScreen.Card(it.pacote, it.nome, AllAppsScreen.Kind.HIDDEN, it.icone) }
                 else listOf(AllAppsScreen.Card(CARTAO_TRANCA, getString(R.string.aa_lock, escondidos.size), AllAppsScreen.Kind.LOCK, null))
         }
         tela.show(getString(R.string.cruz_apps_n, visiveis.size), listOf(AllAppsScreen.Section(null, DesignTokens.WORLD_APPS, cards)), foco)
@@ -183,7 +182,7 @@ internal fun MainActivity.montarTodos(foco: String?) {
     if (dados.congelados.isNotEmpty() && !visita) secoes += AllAppsScreen.Section(getString(R.string.aa_frozen), COR_CONGELADOS,
         dados.congelados.map { AllAppsScreen.Card(it.pacote, it.nome, AllAppsScreen.Kind.FROZEN, it.icone) })
     if (escondidos.isNotEmpty()) secoes += AllAppsScreen.Section(getString(R.string.aa_hidden), COR_ESCONDIDOS,
-        if (escondidosLiberados) escondidos.sortedBy { it.nome.lowercase() }.map { AllAppsScreen.Card(it.pacote, it.nome, AllAppsScreen.Kind.HIDDEN, it.icone) }
+        if (todosEstado.escondidosLiberados) escondidos.sortedBy { it.nome.lowercase() }.map { AllAppsScreen.Card(it.pacote, it.nome, AllAppsScreen.Kind.HIDDEN, it.icone) }
         else listOf(AllAppsScreen.Card(CARTAO_TRANCA, getString(R.string.aa_lock, escondidos.size), AllAppsScreen.Kind.LOCK, null)))
     val conta = buildString {
         append(getString(R.string.cruz_apps_n, visiveis.size))
@@ -287,7 +286,7 @@ internal fun MainActivity.comPinDoDono(titulo: String, acao: () -> Unit) {
 }
 
 internal fun MainActivity.liberarEscondidos() = comPinDoDono(getString(R.string.aa_pin_title)) {
-    escondidosLiberados = true
+    todosEstado.escondidosLiberados = true
     val primeiro = Organizacao.ocultos(this).mapNotNull { p -> instalados.firstOrNull { it.pacote == p } }.minByOrNull { it.nome.lowercase() }
     montarTodos(primeiro?.pacote)
 }
@@ -307,7 +306,7 @@ internal fun MainActivity.menuTodos(card: AllAppsScreen.Card) {
         }
     }
     if (card.kind == AllAppsScreen.Kind.APP) opcoes += Opcao(getString(R.string.aa_por_na_pasta)) { porNaPasta(p) }
-    pastaAberta?.let { id -> opcoes += Opcao(getString(R.string.aa_tirar_da_pasta)) {
+    todosEstado.pastaAberta?.let { id -> opcoes += Opcao(getString(R.string.aa_tirar_da_pasta)) {
         AppFolders.change(this) { AppFolders.Rules.toggle(it, id, p) }; montarTodos(null)
     } }
     opcoes += Opcao(getString(R.string.aa_ordenar)) { ordenarTodos() }
@@ -319,7 +318,7 @@ internal fun MainActivity.menuTodos(card: AllAppsScreen.Card) {
 
 /** "Mover para…" nas prateleiras: grava a prateleira e leva o mundo da cruz junto (um lugar só decide). */
 internal fun MainActivity.moverPrateleira(p: String) {
-    val dados = dadosTodos ?: DadosTodos(emptySet(), emptyList())
+    val dados = todosEstado.dadosTodos ?: DadosTodos(emptySet(), emptyList())
     val atual = prateleira(p, dados)
     val manual = prateleirasManuais()[p]
     val destinos = AppShelf.Shelf.entries.filter { it != AppShelf.Shelf.GAMES || JogosTv.cardLigado(this) || JogosTv.ehJogo(this, p) }
@@ -540,7 +539,7 @@ internal fun MainActivity.nomeFiltro(f: AllAppsLayout.Filter): String = getStrin
     AllAppsLayout.Filter.HIDDEN -> R.string.aa_hidden
 })
 
-internal fun MainActivity.abrirPasta(id: String) { pastaAberta = id; montarTodos(null) }
+internal fun MainActivity.abrirPasta(id: String) { todosEstado.pastaAberta = id; montarTodos(null) }
 
 /** Pergunta o nome e cria a pasta; com [app], o app já entra nela. */
 internal fun MainActivity.novaPasta(app: String?) {
@@ -592,4 +591,57 @@ internal fun MainActivity.ordenarTodos() {
 }
 
 /** Abre "Todos os apps" já dentro de uma pasta (item da pasta na cruz). */
-internal fun MainActivity.abrirTodosNaPasta(id: String) { abrirTodos(); pastaAberta = id; montarTodos(null) }
+internal fun MainActivity.abrirTodosNaPasta(id: String) { abrirTodos(); todosEstado.pastaAberta = id; montarTodos(null) }
+
+/**
+ * O que a tela "Todos os apps" pede à HOME: abrir, segurar, filtrar, mostrar a ficha e o banner de cada card.
+ * Refatoração G (04/12/2026): era um object dentro da MainActivity; criado no mesmo momento (campo hostTodos).
+ */
+internal fun novoHostTodos(a: MainActivity): AllAppsScreen.Host = with(a) { object : AllAppsScreen.Host {
+    override fun open(card: AllAppsScreen.Card) = when (card.kind) {
+        AllAppsScreen.Kind.LOCK -> liberarEscondidos()
+        AllAppsScreen.Kind.FROZEN -> abrirCongelado(card)
+        AllAppsScreen.Kind.FOLDER -> abrirPasta(card.pkg)
+        AllAppsScreen.Kind.NEW_FOLDER -> novaPasta(null)
+        else -> abrir(card.pkg)
+    }
+
+    override fun hold(card: AllAppsScreen.Card) = when (card.kind) {
+        AllAppsScreen.Kind.LOCK -> liberarEscondidos()
+        AllAppsScreen.Kind.FROZEN -> abrirCongelado(card)
+        AllAppsScreen.Kind.FOLDER -> menuPasta(card.pkg)
+        AllAppsScreen.Kind.NEW_FOLDER -> novaPasta(null)
+        else -> menuTodos(card)
+    }
+
+    override fun filter(f: br.paulo.tvlauncher.home.AllAppsLayout.Filter) {
+        if (f == br.paulo.tvlauncher.home.AllAppsLayout.Filter.HIDDEN && !todosEstado.escondidosLiberados) { todosEstado.filtroTodos = f; liberarEscondidos(); return }
+        todosEstado.filtroTodos = f; todosEstado.pastaAberta = null; montarTodos(null)
+    }
+
+    override fun focused(card: AllAppsScreen.Card) {
+        if (card.kind == AllAppsScreen.Kind.LOCK) {
+            telaTodos?.showInfo(card, AllAppsScreen.Info(card.name, emptyList(), null, ""))
+            return
+        }
+        if (card.kind == AllAppsScreen.Kind.FOLDER || card.kind == AllAppsScreen.Kind.NEW_FOLDER) {
+            val n = br.paulo.tvlauncher.home.AppFolders.all(a).firstOrNull { it.id == card.pkg }?.apps?.size
+            telaTodos?.showInfo(card, AllAppsScreen.Info(card.name, listOfNotNull(n?.let { getString(R.string.cruz_apps_n, it) }), null, ""))
+            return
+        }
+        Fundo.rodar("TodosInfo") {
+            val info = runCatching { infoTodos(card) }.getOrNull() ?: return@rodar
+            ui.post { if (!isDestroyed) telaTodos?.showInfo(card, info) }
+        }
+    }
+
+    override fun loadBanner(card: AllAppsScreen.Card, done: (Drawable?) -> Unit) {
+        bannersTodos[card.pkg]?.let { done(it); return }
+        capas[card.pkg]?.first?.let { b -> android.graphics.drawable.BitmapDrawable(resources, b).also { bannersTodos[card.pkg] = it; done(it) }; return }
+        Fundo.rodar("TodosBanner") {
+            val d = runCatching { bannerTodos(card.pkg) }.getOrNull()
+            if (d != null) bannersTodos[card.pkg] = d
+            ui.post { if (!isDestroyed) done(d) }
+        }
+    }
+} }
