@@ -611,6 +611,31 @@ class MidiaRedeActivity : Activity() {
 
     private fun baixarCapa(origem: Origem?, capa: String): Bitmap? = NetworkMediaFetch.cover(origem, capa) { aparelho() }
 
+    /**
+     * Antes de tocar: se o servidor tem mais de uma versão do arquivo (4K e 1080p), pergunta qual. Plex já traz a lista;
+     * Jellyfin/Emby é pedida aqui (um pedido pequeno, só do item), e qualquer falha toca a versão de sempre.
+     */
+    private fun tocarComVersao(pos: Int, e: Upnp.Entrada, url: String) {
+        val v = e.versoes
+        if (v.size >= 2) { perguntarVersao(pos, e, v); return }
+        val c = (pilha.lastOrNull()?.origem as? Origem.Jelly)?.c
+        if (c != null && e.tipo == Upnp.Tipo.VIDEO && url.startsWith("jellyfin://") && !url.contains("?s=")) {
+            Fundo.rodar("versoes-jelly") {
+                val l = runCatching { Jellyfin.versoes(c, e.id, aparelho()) }.getOrDefault(emptyList())
+                runOnUiThread {
+                    if (isDestroyed) return@runOnUiThread
+                    if (l.size >= 2) perguntarVersao(pos, e, l) else tocar(pos, e, url)
+                }
+            }
+            return
+        }
+        tocar(pos, e, url)
+    }
+
+    private fun perguntarVersao(pos: Int, e: Upnp.Entrada, l: List<br.paulo.tvlauncher.player.VersoesArquivo.Versao>) {
+        Estilo.lista(this, getString(R.string.ver_titulo), l.map { it.rotulo }) { i -> tocar(pos, e, l[i].url) }
+    }
+
     /** Toca o arquivo da posição [pos] pedindo o resultado: no fim, a pasta emenda o próximo do mesmo tipo. */
     private fun tocar(pos: Int, e: Upnp.Entrada, url: String) {
         pararContagem()
@@ -693,7 +718,7 @@ class MidiaRedeActivity : Activity() {
             is Upnp.Entrada -> when {
                 e.pasta -> entrar(nivel.origem ?: return, e.id, tituloEntrada(e))
                 e.tipo == Upnp.Tipo.FOTO -> mostrarFoto(nivel.origem, e)
-                e.url != null -> tocar(pos, e, e.url!!)   // url é val de Upnp.Entrada (módulo :media): checado na linha
+                e.url != null -> tocarComVersao(pos, e, e.url!!)   // url é val de Upnp.Entrada (módulo :media): checado na linha
             }
         }
     }

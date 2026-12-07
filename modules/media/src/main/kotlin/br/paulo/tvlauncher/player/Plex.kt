@@ -212,7 +212,7 @@ object Plex {
                     "photo" -> Upnp.Tipo.FOTO
                     else -> Upnp.Tipo.VIDEO
                 }
-                lista += Upnp.Entrada(rk, nome, false, uri(c.id, rk, parte), tipo, capa, sinopse)
+                lista += Upnp.Entrada(rk, nome, false, uri(c.id, rk, parte), tipo, capa, sinopse, versoesDe(o, c.id, rk))
             } else {
                 val chave = o.key.orEmpty()
                 if (caminhoValido(chave)) lista += Upnp.Entrada(chave, nome, true, null, Upnp.Tipo.PASTA, capa, sinopse)
@@ -225,6 +225,22 @@ object Plex {
         }
         val recebidos = mc.metadata.orEmpty().size + mc.directories.orEmpty().size
         return MediaPaging.Page(lista.filter { it.pasta } + lista.filter { !it.pasta }, recebidos, mc.totalSize)
+    }
+
+    /**
+     * As versões do mesmo item (vários "Media": 4K e 1080p, por exemplo), cada uma com o primeiro arquivo dela. Vazio com
+     * menos de duas versões tocáveis (VersoesArquivo.perguntar). Só vídeo: música e foto têm um "Media" só.
+     */
+    fun versoesDe(o: PlexMetadata, conta: String, rk: String): List<VersoesArquivo.Versao> {
+        val medias = o.media.orEmpty().filterNotNull()
+        if (medias.size < 2 || o.type == "track" || o.type == "photo") return emptyList()
+        val l = medias.mapNotNull { m ->
+            val parte = m.parts?.firstOrNull()?.key.orEmpty().takeIf { parteValida(it) } ?: return@mapNotNull null
+            val res = VersoesArquivo.resolucao(m.height) ?: VersoesArquivo.resolucaoPlex(m.videoResolution)
+            val kbps = m.bitrate?.toLong()?.takeIf { it > 0 }?.times(1000)
+            VersoesArquivo.Versao(VersoesArquivo.rotulo(res, m.videoCodec, m.container, VersoesArquivo.taxa(kbps), null, "?"), uri(conta, rk, parte))
+        }
+        return if (VersoesArquivo.perguntar(l)) VersoesArquivo.distintas(l) else emptyList()
     }
 
     /** "T2E5 · Episódio" (com a série na frente no Continuar), "Filme (2021)", "Álbum" etc. */
