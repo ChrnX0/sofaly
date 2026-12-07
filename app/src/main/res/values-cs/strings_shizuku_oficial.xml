@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
+<resources>
+    <string name="osh_titulo">Spustit Shizuku (oficiální aplikace)</string>
+    <string name="osh_titulo_det">Spustí aplikaci Shizuku přes vlastní ladění této televize, aby ostatní aplikace mohly žádat o přístup přes Shizuku. Nejprve jednou otevřete aplikaci Shizuku. Vyžádá PIN.</string>
+    <string name="osh_sem_app">Aplikace Shizuku není nainstalovaná. Stáhněte ji z Obchodu Play.</string>
+    <string name="osh_sem_script">Jednou otevřete aplikaci Shizuku a zkuste to znovu.</string>
+    <string name="osh_sem_shell">Zatím není ladicí připojení. Nejprve spárujte televizi.</string>
+    <string name="osh_iniciado">Shizuku spuštěno. Povolte aplikace v aplikaci Shizuku.</string>
+</resources>

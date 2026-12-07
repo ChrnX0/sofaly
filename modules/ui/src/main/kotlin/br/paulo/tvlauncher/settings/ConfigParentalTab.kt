@@ -255,6 +255,26 @@ internal fun ConfigLauncherActivity.confirmacoes(c: LinearLayout) {
  * o PIN (liberar mais); desligar não. Cada app ainda pede na TV, com PIN, na primeira vez.
  */
 internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
+    // Play completa (07/12/2026): ligar o app Shizuku OFICIAL pelo nosso shell, depois do PIN (OfficialShizuku). Quem
+    // autoriza cada app é o Shizuku; aqui só se dá a partida. Fica de fora do LEND_POWERS logo abaixo.
+    if (PlayPolicy.allowed(PlayPolicy.Power.OFFICIAL_SHIZUKU_START, BuildConfig.PLAY)) {
+        c.addView(linha(getString(R.string.osh_titulo), getString(R.string.osh_titulo_det)) {
+            pedirPinParental(getString(R.string.cl_pin_liberar)) {
+                val app = applicationContext
+                Fundo.rodar("shizuku-oficial") {
+                    val r = br.paulo.tvlauncher.privilege.OfficialShizuku.iniciar(app)
+                    runOnUiThread {
+                        if (!isDestroyed) android.widget.Toast.makeText(this, getString(when (r) {
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.SEM_APP -> R.string.osh_sem_app
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.SEM_SCRIPT -> R.string.osh_sem_script
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.SEM_SHELL -> R.string.osh_sem_shell
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.INICIADO -> R.string.osh_iniciado
+                        }), android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }, lp())
+    }
     // Versão da Play enxuta (PlayPolicy.Power.LEND_POWERS): emprestar o shell e o dono não existe lá; sem as linhas, a
     // tela não oferece (nem vende como plano pago) o que os servidores parados nunca vão fazer.
     if (!PlayPolicy.allowed(PlayPolicy.Power.LEND_POWERS, BuildConfig.PLAY)) return

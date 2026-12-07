@@ -74,6 +74,8 @@ object PlayPolicy {
          * quer o Device Owner usa o PC (`dpm set-device-owner`, docs/device-owner.md). Fora da Play nada muda.
          */
         DEVICE_OWNER_TRICK,
+        /** Ligar o app Shizuku OFICIAL pelo nosso shell (OfficialShizuku): sem servidor nosso, só a partida, depois do PIN. */
+        OFFICIAL_SHIZUKU_START,
     }
 
     /**
@@ -85,9 +87,11 @@ object PlayPolicy {
      *  - DEVICE_OWNER_TRICK: virar dono pela TV mantém o truque do Google Play Services, mas só depois da janela de
      *    confirmação (VirarDono.perguntar) que lista o que será feito: a regra "Abuso de dispositivo" proíbe interferir
      *    de forma NÃO autorizada (answer/9888379) e aqui a pessoa autoriza antes. Risco que resta: lerem a checagem de
-     *    contas como contornar proteção do sistema (sem caso achado).
+     *    contas como contornar proteção do sistema (sem caso achado);
+     *  - OFFICIAL_SHIZUKU_START: o Sofaly liga o app Shizuku oficial (da Play) pelo adb próprio, depois do PIN; quem
+     *    autoriza cada app é o Shizuku, e o servidor embutido (LEND_POWERS) continua fora da Play.
      */
-    val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK)
+    val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.OFFICIAL_SHIZUKU_START)
 
     /** O poder existe nesta versão? Fora da Play, todos; na Play, só os de [KEPT_ON_PLAY]. */
     fun allowed(power: Power, play: Boolean): Boolean = !play || power in KEPT_ON_PLAY

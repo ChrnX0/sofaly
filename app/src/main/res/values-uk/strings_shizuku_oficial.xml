@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
+<resources>
+    <string name="osh_titulo">Запустити Shizuku (офіційний застосунок)</string>
+    <string name="osh_titulo_det">Запускає застосунок Shizuku через власне налагодження цього телевізора, щоб інші застосунки могли просити доступ через Shizuku. Спершу один раз відкрийте застосунок Shizuku. Запросить PIN-код.</string>
+    <string name="osh_sem_app">Застосунок Shizuku не встановлено. Завантажте його з Play Маркету.</string>
+    <string name="osh_sem_script">Один раз відкрийте застосунок Shizuku і повторіть.</string>
+    <string name="osh_sem_shell">Підключення для налагодження ще немає. Спершу з\'єднайте телевізор.</string>
+    <string name="osh_iniciado">Shizuku запущено. Дозволяйте застосунки всередині застосунку Shizuku.</string>
+</resources>
