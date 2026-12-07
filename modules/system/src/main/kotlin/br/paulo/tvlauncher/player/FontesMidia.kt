@@ -45,7 +45,7 @@ object FontesMidia {
     fun resolver(ctx: Context, u: String): Tocavel? {
         Jellyfin.lerUri(u)?.let { a ->
             val c = MidiaArmazem.conta(ctx, a.conta) ?: return null
-            return Tocavel(Jellyfin.urlTocar(c, a.item, a.audio), relato = Relato.Jelly(c, a.item))
+            return Tocavel(Jellyfin.urlTocar(c, a.item, a.audio, a.fonte), relato = Relato.Jelly(c, a.item))
         }
         Plex.lerUri(u)?.let { a ->
             val c = MidiaArmazem.conta(ctx, a.conta) ?: return null
