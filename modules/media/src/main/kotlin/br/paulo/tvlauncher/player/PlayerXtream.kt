@@ -28,7 +28,12 @@ object Xtream {
         val criadaEm: Long? = null,  // segundos desde 1970 (created_at)
         val teste: Boolean = false,  // is_trial = 1: conta de teste
         val mensagem: String = "",   // recado do vendedor, quando ele manda um
+        val formatos: List<String> = emptyList(),   // allowed_output_formats ("m3u8", "ts"...); vazio = não informado
     )
+
+    /** O login lista formatos e `ts` não está entre eles, mas `m3u8` está: o canal ao vivo tem de ser HLS. Pura. */
+    fun soHls(formatos: List<String>): Boolean =
+        formatos.isNotEmpty() && formatos.none { it.equals("ts", true) } && formatos.any { it.equals("m3u8", true) }
 
     data class Categoria(val id: String, val nome: String)
 
@@ -125,6 +130,7 @@ object Xtream {
             criadaEm = numero("created_at")?.let(::segundosDeData),
             teste = u.optString("is_trial", "0").trim() == "1",
             mensagem = u.optString("message", "").let { if (it == "null") "" else it.trim() }.take(200),
+            formatos = u.optJSONArray("allowed_output_formats")?.let { a -> (0 until a.length()).map { a.optString(it, "").trim() }.filter { it.isNotEmpty() } }.orEmpty(),
         )
     }
 

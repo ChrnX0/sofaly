@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.os.Handler
@@ -170,6 +171,7 @@ object PlayerCarga {
     /** Situação da conta dona de um canal (pelo endereço do vídeo). Fora da thread da tela; null = sem resposta. */
     fun situacaoDaConta(conta: Xtream.Conta): Xtream.Situacao? =
         runCatching { Xtream.lerSituacao(baixarTexto(Xtream.urlApi(conta), 1024 * 1024)) }.getOrNull()
+            ?.also { if (Xtream.soHls(it.formatos)) runCatching { FormatoAoVivo.lembrarHls(AppContext.app, conta.servidor + "/") } }
 
     /**
      * Guia curto do próprio servidor (get_short_epg), reserva para canal que o XMLTV não cobre (18/11/2026). Fora da
