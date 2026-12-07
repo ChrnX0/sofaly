@@ -30,7 +30,7 @@
     <string name="rede_volta_porta">TV のポート %1$d が使用中です。他のアプリを閉じて、もう一度お試しください。</string>
     <string name="rede_gd_explica">一度だけ、パソコンで、Google Cloud プロジェクト（console.cloud.google.com）にて: APIs &amp; Services › Library ›「Google Drive API」をオンにします。Google Auth Platform › Data Access で …/auth/drive.readonly スコープを追加します。Clients › Create client › Web application の Authorized redirect URIs に %1$s を入れます。Client ID と Client secret をここにコピーしてください。</string>
     <string name="rede_gd_id">Client ID（…apps.googleusercontent.com）</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">クライアントシークレット</string>
     <string name="rede_gd_erro">両方をクライアントのページからコピーしてください: ID は .apps.googleusercontent.com で終わり、シークレットは通常 GOCSPX- で始まります。</string>
     <string name="rede_gd_aviso">Google がアプリは未確認だと表示したら、詳細 › 移動 をタップしてください（あなた自身のアプリです）。</string>
 </resources>

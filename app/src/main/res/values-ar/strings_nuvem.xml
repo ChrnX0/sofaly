@@ -30,7 +30,7 @@
     <string name="rede_volta_porta">المنفذ %1$d على التلفزيون مشغول. أغلق التطبيقات الأخرى وحاول مجددًا.</string>
     <string name="rede_gd_explica">مرة واحدة، على كمبيوتر، في مشروع Google Cloud الخاص بك (console.cloud.google.com): APIs &amp; Services › Library › فعّل “Google Drive API”. في Google Auth Platform › Data Access، أضف النطاق …/auth/drive.readonly. في Clients › Create client › Web application، ضع في Authorized redirect URIs %1$s. انسخ Client ID وClient secret إلى هنا.</string>
     <string name="rede_gd_id">Client ID (…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">سر العميل</string>
     <string name="rede_gd_erro">انسخهما من صفحة العميل: المعرّف ينتهي بـ.apps.googleusercontent.com والسر يبدأ عادةً بـGOCSPX-.</string>
     <string name="rede_gd_aviso">إذا قالت Google إن التطبيق غير موثّق، انقر Advanced › Go to (إنه تطبيقك).</string>
 </resources>

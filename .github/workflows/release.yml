@@ -280,14 +280,12 @@ jobs:
           NOME=sofaly-launcher
           # App de celular (pacote tv.sofaly.phone): sofaly-phone.apk (27/11/2026, Paulo: nada de "one-tv" no que o
           # público vê). Nome que NÃO começa com sofaly-launcher: o Atualizador da TV nunca o pega por engano.
-          # TRANSIÇÃO: o painel das TVs já instaladas (até a v475825) liga para .../latest/download/one-tv-celular.apk;
-          # a mesma cópia sai também com esse nome até essas TVs se atualizarem (ReleaseNamesTest só aceita este nome velho).
+          # A cópia com o nome antigo do app (painéis até a v475825) saiu em 07/12/2026: o Release estável
+          # v476385 já traz o painel novo e toda TV que se atualiza passa por ele.
           CEL=celular/build/outputs/apk/release/celular-release.apk
           if [ -f "$CEL" ]; then
             cp "$CEL" publicar/sofaly-phone.apk
             (cd publicar && sha256sum sofaly-phone.apk | cut -d' ' -f1 > sofaly-phone.apk.sha256)
-            cp publicar/sofaly-phone.apk publicar/one-tv-celular.apk
-            cp publicar/sofaly-phone.apk.sha256 publicar/one-tv-celular.apk.sha256
           fi
           AAPT=$(ls "$ANDROID_HOME"/build-tools/36.0.0/aapt2)
           CODIGO=$("$AAPT" dump badging publicar/$NOME.apk | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
@@ -320,7 +318,6 @@ jobs:
             VC=$("$AAPT" dump badging publicar/sofaly-phone.apk | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
             if [ "$PKG" != "tv.sofaly.phone" ]; then echo "::error::sofaly-phone.apk é $PKG, esperado tv.sofaly.phone"; exit 1; fi
             if [ "$VC" != "$CODIGO" ]; then echo "::error::sofaly-phone.apk versionCode $VC, esperado $CODIGO"; exit 1; fi
-            cmp -s publicar/sofaly-phone.apk publicar/one-tv-celular.apk || { echo "::error::one-tv-celular.apk difere de sofaly-phone.apk"; exit 1; }
           fi
           echo "codigo=$CODIGO" >> "$GITHUB_OUTPUT"
           echo "nome=$NOME" >> "$GITHUB_OUTPUT"
@@ -371,8 +368,6 @@ jobs:
           # O commit só existe no repo do código: no repo público a tag nasce no main dele (o número vem da tag).
           if [ "$DESTINO" = "$GITHUB_REPOSITORY" ]; then ALVO_TAG="--target $COMMIT"; else ALVO_TAG=""; fi
           EXTRA=""; [ -f sofaly-phone.apk ] && EXTRA="sofaly-phone.apk sofaly-phone.apk.sha256"
-          # Transição (ver "Versão e SHA-256"): o mesmo app do celular com o nome que os painéis antigos ainda pedem.
-          [ -f one-tv-celular.apk ] && EXTRA="$EXTRA one-tv-celular.apk one-tv-celular.apk.sha256"
           # Ponte (só com bridge=true): as TVs ainda em br.paulo.tvlauncher instalam a ponte e passam para o app novo.
           [ -f one-tv-launcher.apk ] && EXTRA="$EXTRA one-tv-launcher.apk one-tv-launcher.apk.sha256 one-tv-launcher-arm64.apk one-tv-launcher-arm64.apk.sha256"
           [ -f leveza.json ] && EXTRA="$EXTRA leveza.json"
