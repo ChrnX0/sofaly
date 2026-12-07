@@ -231,9 +231,23 @@ object Series {
      * O "Continuar" de uma série vista só fora (Trakt/Simkl, 07/12/2026): o último episódio, na ordem T×N, que o serviço diz
      * ter sido visto. Sem hora no serviço, [agora] é a hora de abrir a ficha. null = nenhum visto nesta ficha.
      */
-    fun ultimoVisto(f: FichaSerie, visto: (temporada: Int, numero: Int) -> Boolean, agora: Long): UltimoEpisodio? =
+    fun ultimoVisto(f: FichaSerie, visto: (temporada: Int, numero: Int) -> Boolean, agora: Long, tirado: Pair<Int, Int>? = null): UltimoEpisodio? =
         emOrdem(f).lastOrNull { visto(it.temporada, it.numero) }
+            // Tirada do Continuar à mão: só volta se o serviço mostra episódio visto DEPOIS do que era o último naquela hora.
+            ?.takeIf { tirado == null || it.temporada > tirado.first || (it.temporada == tirado.first && it.numero > tirado.second) }
             ?.let { UltimoEpisodio(it.id, it.temporada, it.numero, it.titulo, it.extensao, agora) }
+
+    /** "Tirada do Continuar" por série: o (temporada, número) do último episódio daquela hora. Guarda até 200. */
+    fun tiradasParaJson(t: Map<String, Pair<Int, Int>>): String = JSONObject().apply {
+        t.entries.toList().takeLast(200).forEach { (k, v) -> put(k, JSONArray().put(v.first).put(v.second)) }
+    }.toString()
+
+    fun tiradasDeJson(texto: String?): Map<String, Pair<Int, Int>> {
+        val o = runCatching { JSONObject(texto ?: return emptyMap()) }.getOrNull() ?: return emptyMap()
+        val saida = LinkedHashMap<String, Pair<Int, Int>>()
+        for (k in o.keys()) o.optJSONArray(k)?.takeIf { it.length() >= 2 }?.let { saida[k] = it.optInt(0) to it.optInt(1) }
+        return saida
+    }
 
     /**
      * O que o botão principal da ficha oferece: o último episódio aberto, se não terminou; se terminou, o seguinte;

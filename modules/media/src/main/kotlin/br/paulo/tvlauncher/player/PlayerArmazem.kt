@@ -327,6 +327,12 @@ object PlayerArmazem {
         return true
     }
 
+    /** Séries que a pessoa tirou do Continuar à mão, com o último episódio daquela hora (o Trakt só as traz de volta se for além). */
+    fun seriesTiradas(ctx: Context): Map<String, Pair<Int, Int>> = Series.tiradasDeJson(lerDoPerfil(ctx, "series_tirados.json"))
+    @Synchronized
+    fun lembrarTirada(ctx: Context, serieChave: String, ultimo: UltimoEpisodio) =
+        gravarNoPerfil(ctx, "series_tirados.json", Series.tiradasParaJson((seriesTiradas(ctx) - serieChave) + (serieChave to (ultimo.temporada to ultimo.numero))))
+
     /** O histórico por título (HistoricoEstavel), por perfil: sobrevive à troca de conta IPTV. */
     fun historicoEstavel(ctx: Context): List<HistoricoEstavel.Entrada> = HistoricoEstavel.deJson(lerDoPerfil(ctx, "historico_estavel.json"))
     fun definirHistoricoEstavel(ctx: Context, l: List<HistoricoEstavel.Entrada>) = gravarNoPerfil(ctx, "historico_estavel.json", HistoricoEstavel.paraJson(l))

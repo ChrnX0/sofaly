@@ -168,6 +168,29 @@ class HistoricoEstavelTest {
         assertEquals("4", s.first.id)
     }
 
+    @Test fun tiradaDoContinuarSoVoltaComEpisodioNovoNoTrakt() {
+        val f = ficha(ep("1", 1, 1), ep("2", 1, 2), ep("3", 2, 1), ep("4", 2, 2))
+        val vistos = setOf(1 to 1, 1 to 2, 2 to 1)
+        val visto = { t: Int, n: Int -> (t to n) in vistos }
+        // Tirou do Continuar quando o último era T2E1: o Trakt mostra o mesmo T2E1, não volta.
+        assertNull(Series.ultimoVisto(f, visto, 9L, tirado = 2 to 1))
+        // Tirou quando o último era T1E2 e o Trakt já mostra T2E1 (visto depois): volta.
+        assertEquals("3", Series.ultimoVisto(f, visto, 9L, tirado = 1 to 2)!!.episodioId)
+        // Depois de ver T2E2 no Trakt, volta também para quem tirou em T2E1.
+        val mais = { t: Int, n: Int -> visto(t, n) || (t == 2 && n == 2) }
+        assertEquals("4", Series.ultimoVisto(f, mais, 9L, tirado = 2 to 1)!!.episodioId)
+        // Nunca tirou: como antes.
+        assertEquals("3", Series.ultimoVisto(f, visto, 9L)!!.episodioId)
+    }
+
+    @Test fun tiradasVoltamDoJsonEFicamNoTeto() {
+        val m = (1..250).associate { "A:s$it" to (it to it + 1) }
+        val volta = Series.tiradasDeJson(Series.tiradasParaJson(m))
+        assertEquals(200, volta.size)
+        assertEquals(250 to 251, volta["A:s250"])
+        assertTrue(Series.tiradasDeJson("lixo").isEmpty())
+    }
+
     @Test fun jsonVoltaIgual() {
         val livro = Livro()
         HistoricoEstavel.filmes(livro, listOf(filme("A", "1", "Filme X", 2020, tmdb = 5)), mapOf("A:f1" to Posicao(50 * min, 100 * min, 3L)))

@@ -50,12 +50,13 @@ internal fun SeriesActivity.trazerEpisodiosVistos(s: Serie, f: FichaSerie, tmdb:
     Fundo.rodar {
         val fora = ServicosSync.episodiosVistosFora(this, tmdb)
         if (fora.isEmpty()) return@rodar
+        val tirada = PlayerArmazem.seriesTiradas(this)[s.chave]
         tela.post {
             if (isDestroyed || aberta !== s) return@post
             val agora = System.currentTimeMillis()
             // Série vista só no Trakt/Simkl: o último episódio visto lá vira o "Continuar" daqui (sem pedido extra: a ficha
             // já está aberta e o que foi visto fora já está guardado). Quem já tem Continuar aqui não muda.
-            if (s.chave !in ultimos) Series.ultimoVisto(f, { t, n -> SincronizarFilmes.Ep(t, n) in fora }, agora)?.let { u ->
+            if (s.chave !in ultimos) Series.ultimoVisto(f, { t, n -> SincronizarFilmes.Ep(t, n) in fora }, agora, tirada)?.let { u ->
                 ultimos = ultimos + (s.chave to u)
                 val copia = ultimos
                 Fundo.rodar { PlayerArmazem.definirUltimosEpisodios(this, copia) }
@@ -98,9 +99,13 @@ internal fun SeriesActivity.menuPoster(s: Serie) {
     val opcoes = ArrayList<Pair<String, () -> Unit>>()
     opcoes += getString(if (s.chave in interesses) R.string.coluna_menu_tirar_interesse else R.string.coluna_menu_por_interesse) to { alternarInteresse(s) }
     if (s.chave in ultimos) opcoes += getString(R.string.coluna_menu_tirar_continuar) to {
+        val tirado = ultimos[s.chave]
         ultimos = ultimos - s.chave
         val copia = ultimos
-        Fundo.rodar { PlayerArmazem.definirUltimosEpisodios(this, copia) }
+        Fundo.rodar {
+            tirado?.let { PlayerArmazem.lembrarTirada(this, s.chave, it) }   // o Trakt só a traz de volta se for além
+            PlayerArmazem.definirUltimosEpisodios(this, copia)
+        }
         adaptadorGrade.notifyDataSetChanged(); recalcular(ModoGrade.MANTER_LUGAR)
         avisoBreve(getString(R.string.coluna_tirado_continuar, Vod.nomeLimpo(s.nome)))
     }
