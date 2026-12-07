@@ -95,18 +95,9 @@ open class StrokeGlyph(formas: List<Forma>, private val cor: Int, private val tr
     }
     private val tintaCheia = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = cor }
 
-    /** Parado sempre: desenhado uma vez numa imagem e colado a cada quadro (StaticVectorCache, 07/12/2026). */
-    val guardado = StaticVectorCache("home/StrokeGlyph")
-
     override fun draw(c: Canvas) {
         val b = bounds
         if (b.isEmpty) return
-        val estado = 31 * (31 * tinta.alpha + System.identityHashCode(tinta.colorFilter)) + cor
-        if (guardado.draw(c, b, estado) { tracos(it, b) }) return
-        tracos(c, b)
-    }
-
-    private fun tracos(c: Canvas, b: android.graphics.Rect) {
         val s = minOf(b.width(), b.height()) / 32f
         val n = c.save()
         c.translate(b.left + (b.width() - 32f * s) / 2f, b.top + (b.height() - 32f * s) / 2f)

@@ -104,37 +104,9 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
     private val r = RectF()
     private var corTraco = 0   // cor do símbolo nesta passada (o Duotom desenha duas: o halo na cor do grupo e o traço claro)
 
-    /**
-     * Parado (sem passada tocando), o ícone é colado de uma imagem pronta em vez de refazer os traços na placa de vídeo a
-     * cada quadro (StaticVectorCache, 07/12/2026). A arte pronta (Vintage, Joia...) já é imagem: fica de fora.
-     */
-    val guardado = StaticVectorCache("home/IconeCruz")
-
-    /** Tudo o que muda a cara do ícone parado: outro valor refaz a imagem guardada. */
-    private fun estadoParado(): Int {
-        var h = estilo.ordinal
-        h = 31 * h + tipo.ordinal
-        h = 31 * h + (if (aceso) 1 else 0)
-        h = 31 * h + (corFixa ?: 1)
-        h = 31 * h + (corAzulejo ?: 2)
-        h = 31 * h + cheio.alpha
-        h = 31 * h + System.identityHashCode(cheio.colorFilter)
-        return h
-    }
-
     override fun draw(c: Canvas) {
         val b = bounds
         if (b.isEmpty) return
-        val arte = estilo.pasta != null && IconSetArt.camada(estilo.pasta, tipo, false) != null
-        if (!arte && faseFixa == null && faseAgora() < 0f && guardado.draw(c, b, estadoParado()) { desenhar(it) }) {
-            agendar()   // tocando com descanso: acorda quando a próxima passada começa
-            return
-        }
-        desenhar(c)
-    }
-
-    private fun desenhar(c: Canvas) {
-        val b = bounds
         c.save()
         c.translate(b.left.toFloat(), b.top.toFloat())
         if (estilo == Estilo.AZULEJO) {
