@@ -44,9 +44,21 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName(if (keystoreDoAmbiente != null) "release" else "debug")
         }
+    }
+    // Tamanho do APK (07/12/2026; antes 854.315 bytes): só os idiomas do app (o zxing/androidx traziam ~80 locales de
+    // textos que nenhuma tela usa), recursos sem uso fora (shrinkResources abaixo) e arquivos de dados que o código
+    // nunca lê (mensagens do validador X.509 do bcprov e os .kotlin_builtins da reflexão, que o app não usa).
+    androidResources {
+        localeFilters += listOf("en", "pt", "pt-rPT", "ar", "cs", "da", "de", "el", "es", "fi", "fr", "hi", "hu", "in", "it", "ja",
+            "ko", "nb", "nl", "pl", "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh-rCN")
+    }
+    packaging {
+        resources.excludes += listOf("org/bouncycastle/x509/CertPathReviewerMessages*.properties", "kotlin/**/*.kotlin_builtins",
+            "META-INF/versions/**", "META-INF/*.version", "DebugProbesKt.bin", "kotlin-tooling-metadata.json")
     }
     // BuildConfig.DEBUG (03/12/2026): liga o StrictMode só no APK de depuração (DebugStrictMode.kt).
     buildFeatures { buildConfig = true }
