@@ -35,6 +35,15 @@ data class FonteTv(
 }
 
 object PlayerDados {
+    /**
+     * A conta que serve de verdade os filmes e séries de [f] (07/12/2026): se o servidor de [f] está fora do ar ([fora] = ids
+     * das contas com aviso) e há outra conta Xtream com o MESMO usuário e senha que não está fora (o provedor mudou de
+     * endereço e a pessoa cadastrou a nova), é essa. O id do filme/série é o do provedor, o mesmo nas duas. Senão, a própria. Pura.
+     */
+    fun contaEfetiva(f: FonteTv, todas: List<FonteTv>, fora: Set<String>): FonteTv =
+        if (f.tipo != FonteTv.TIPO_XTREAM || f.id !in fora) f
+        else todas.firstOrNull { it.id != f.id && it.id !in fora && it.tipo == FonteTv.TIPO_XTREAM && it.usuario == f.usuario && it.senha == f.senha } ?: f
+
     /** Valida e monta uma fonte nova. Devolve o erro em texto para o usuário, ou a fonte pronta. */
     /** Até 3 servidores reserva, separados por vírgula, espaço ou linha. Algum inválido = erro (melhor que sumir calado). */
     fun lerReservas(texto: String, principal: String): Result<List<String>> {
