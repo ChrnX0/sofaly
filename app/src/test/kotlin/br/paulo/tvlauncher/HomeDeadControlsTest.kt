@@ -69,7 +69,7 @@ class HomeDeadControlsTest {
         val src = CodeSource.file("HomeCrossIcons.kt").readText()
         val corpo = src.substringAfter("fun MainActivity.bannerDaFaixa(").substringAfter("{").trimStart()
         assertTrue("a 1ª coisa do bannerDaFaixa é conferir o estilo: ${corpo.take(120)}",
-            corpo.startsWith("if (estiloAppCruz != LayoutHome.IconeAppCruz.BANNER) return pronto(null)"))
+            corpo.startsWith("if (iconesDaCruz.estiloApp != LayoutHome.IconeAppCruz.BANNER) return pronto(null)"))
     }
 
     // ---- 3: "Espaçamento da tela inicial" mexia só no ritmo da cruz que saiu (e nas telas de Ouvir): sai do Ajuste fino

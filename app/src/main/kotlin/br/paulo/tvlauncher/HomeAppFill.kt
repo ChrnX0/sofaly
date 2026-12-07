@@ -32,7 +32,7 @@ internal fun MainActivity.preencherApps() {
         val todos = carga.apps
         // APK novo: a capa e o ícone da cruz guardados podem ser a arte antiga (home-6); app desinstalado sai também.
         // O banner da grade Todos os apps também (caça 02/12/2026): o loadBanner dela lê bannersTodos antes das capas.
-        for (p in carga.staleArt) { capas.remove(p); iconeCruzApp.remove(p); bannersTodos.remove(p) }
+        for (p in carga.staleArt) { capas.remove(p); iconesDaCruz.bitmapApp.remove(p); bannersTodos.remove(p) }
         val pacotes = todos.map { it.pacote }.toSet()
         capas.keys.retainAll(pacotes)
         bannersTodos.keys.retainAll(pacotes)
@@ -50,7 +50,7 @@ internal fun MainActivity.preencherApps() {
             runCatching { lerCapa(app.pacote, app.icone) }
         // Ícones da cruz no estilo escolhido (banner, redondo, solto): feitos aqui, fora da tela, uma vez por app.
         for (app in todos) prepararIconeCruz(app)
-        iconeCruzApp.keys.retainAll(todos.map { it.pacote }.toSet())
+        iconesDaCruz.bitmapApp.keys.retainAll(todos.map { it.pacote }.toSet())
         // As capas já serviram aos ícones da cruz: ficam só as mais à mão (memória da HOME, 04/12/2026).
         apararCapas()
         val t1 = android.os.SystemClock.elapsedRealtime()
@@ -92,13 +92,13 @@ internal fun MainActivity.preencherApps() {
 internal fun MainActivity.desenharDoDisco(t0: Long) {
     val (estilo, lidos) = AppsEmDisco.ler(this) ?: return
     if (lidos.isEmpty()) return
-    val mesmoEstilo = estilo == estiloAppCruz.name
+    val mesmoEstilo = estilo == iconesDaCruz.estiloApp.name
     val itens = lidos.map { l ->
         val r = l.registro
         HomeAppLoader.rememberCategory(r.pacote, r.categoria)
         if (!r.pacote.startsWith("entrada:")) JogosTv.primar(this, r.pacote, r.categoria)
         if (r.doPacote) MainActivity.iconeDePacote += r.pacote
-        if (mesmoEstilo && l.cruz != null) iconeCruzApp[r.pacote] = estiloAppCruz to l.cruz!!
+        if (mesmoEstilo && l.cruz != null) iconesDaCruz.bitmapApp[r.pacote] = iconesDaCruz.estiloApp to l.cruz!!
         Item(r.pacote, r.nome, android.graphics.drawable.BitmapDrawable(resources, l.icone)).also { MainActivity.cacheApps[r.pacote] = r.chave to it }
     }
     val uso = lidos.filter { it.registro.uso > 0 }.associate { it.registro.pacote to it.registro.uso }
@@ -117,12 +117,12 @@ internal fun MainActivity.guardarNoDisco(todos: List<Item>, uso: Map<String, Lon
     val regs = todos.mapNotNull { item ->
         val chave = MainActivity.cacheApps[item.pacote]?.first ?: return@mapNotNull null
         Triple(AppsEmDisco.Registro(item.pacote, item.nome, chave, HomeAppLoader.knownCategory(item.pacote) ?: -1, item.pacote in MainActivity.iconeDePacote,
-            uso[item.pacote] ?: 0L), item.icone, iconeCruzApp[item.pacote]?.takeIf { it.first == estiloAppCruz }?.second)
+            uso[item.pacote] ?: 0L), item.icone, iconesDaCruz.bitmapApp[item.pacote]?.takeIf { it.first == iconesDaCruz.estiloApp }?.second)
     }
-    val ass = AppsEmDisco.assinatura(regs.map { it.first }, estiloAppCruz.name, regs.filter { it.third != null }.map { it.first.pacote }.toSet())
+    val ass = AppsEmDisco.assinatura(regs.map { it.first }, iconesDaCruz.estiloApp.name, regs.filter { it.third != null }.map { it.first.pacote }.toSet())
     if (ass == assinaturaDisco) return
     // Só marca como gravado se gravou (disco cheio, por exemplo): senão a próxima volta à HOME tenta de novo.
-    if (AppsEmDisco.gravar(this, estiloAppCruz.name, regs)) assinaturaDisco = ass
+    if (AppsEmDisco.gravar(this, iconesDaCruz.estiloApp.name, regs)) assinaturaDisco = ass
 }
 
 /** Só reorganiza (ordem, ocultos) com os apps já carregados: síncrono, quem chama lê [visiveis] em seguida. */

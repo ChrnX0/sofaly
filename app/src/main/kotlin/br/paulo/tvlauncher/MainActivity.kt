@@ -191,7 +191,7 @@ class MainActivity : Activity() {
     // segura. O livro guarda esta tela numa referência fraca e as medidas não a capturam (usam o parâmetro): não prende a tela.
     private fun mapasNaRegua() {
         ImageLedger.registerCache("MainActivity.capas", this) { a -> ImageLedger.sizeOf(a.capas.values) }
-        ImageLedger.registerCache("MainActivity.iconeCruzApp", this) { a -> ImageLedger.sizeOf(a.iconeCruzApp.values) }
+        ImageLedger.registerCache("MainActivity.iconeCruzApp", this) { a -> ImageLedger.sizeOf(a.iconesDaCruz.bitmapApp.values) }
         ImageLedger.registerCache("MainActivity.bannersTodos", this) { a -> ImageLedger.sizeOf(a.bannersTodos.values) }
         ImageLedger.registerCache("MainActivity.arteAtalho", this) { a -> ImageLedger.sizeOf(a.arteAtalho.values) }
         ImageLedger.registerCache("MainActivity.imagensPlugin", this) { a -> ImageLedger.sizeOf(a.imagensPlugin.values) }
@@ -507,7 +507,7 @@ class MainActivity : Activity() {
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         // Banners da lista de apps e ícones prontos também soltam (caça 02/12): só cresciam, um por app já visto.
-        if (Memoria.soltarCapasDaHome(level, hasWindowFocus())) { capas.clear(); arteAtalho.clear(); bannersTodos.clear(); iconeCruzApp.clear() }
+        if (Memoria.soltarCapasDaHome(level, hasWindowFocus())) { capas.clear(); arteAtalho.clear(); bannersTodos.clear(); iconesDaCruz.bitmapApp.clear() }
     }
 
     /**
@@ -804,19 +804,8 @@ class MainActivity : Activity() {
     @Volatile internal var cruzInfantil = false
     /** A 1ª leitura do player chegou (sem ela a cruz montaria sem a TV e pularia de lugar logo depois). */
     internal var cruzContinuarLido = false
-    internal val estiloCruz by lazy { LayoutHome.iconesCruz(this) }
-    /** Um desenho por lugar (id): a mesma instância volta a cada atualização (HomeCruz só troca o que mudou). */
-    internal val iconesCruz = HashMap<String, android.graphics.drawable.Drawable>()
-    /** Cópia do ícone de um app para a cruz: um Drawable não pode estar em duas views (o card da grade usa o original). */
-    internal val iconesAppCruz = java.util.WeakHashMap<Item, android.graphics.drawable.Drawable>()
-
-    /** Os tipos com desenho trocado à mão (Trocar ícone): vencem o conjunto de Aparência. */
-    internal val iconesTrocados by lazy { LayoutHome.iconesTrocados(this) }
-
-    /** Como os apps aparecem na cruz (LayoutHome.IconeAppCruz), lido uma vez por abertura da HOME. */
-    internal val estiloAppCruz by lazy { LayoutHome.iconeAppCruz(this) }
-    /** Ícone de cada app no estilo da cruz, feito na fila dos apps (fora da tela): pacote -> (estilo, bitmap). */
-    internal val iconeCruzApp = java.util.concurrent.ConcurrentHashMap<String, Pair<LayoutHome.IconeAppCruz, Bitmap>>()
+    /** Os ícones da cruz já feitos (conjunto, por lugar, por app). Ver [br.paulo.tvlauncher.home.HomeCrossIconCache]. */
+    internal val iconesDaCruz = br.paulo.tvlauncher.home.HomeCrossIconCache(this)
 
     // ------------------------------------------------------------------ barra de cima e arte do item, na cruz
 

@@ -20,7 +20,7 @@ import br.paulo.tvlauncher.settings.Planos
  * banner de cada item da faixa. Extensões da MainActivity no mesmo pacote.
  */
 
-internal fun MainActivity.icCruz(lugar: String, tipo: IconeCruz.Tipo) = iconesCruz.getOrPut(lugar) { IconeCruz(tipo, iconesTrocados[tipo] ?: estiloCruz) }
+internal fun MainActivity.icCruz(lugar: String, tipo: IconeCruz.Tipo) = iconesDaCruz.porLugar.getOrPut(lugar) { IconeCruz(tipo, iconesDaCruz.trocados[tipo] ?: iconesDaCruz.estilo) }
 
 /**
  * "Trocar ícone" de um item do Sofaly (21/11/2026): o desenho, com a prévia de cada conjunto na própria linha. "Seguir o
@@ -53,13 +53,13 @@ internal fun MainActivity.trocarIconeSofaly(tipo: IconeCruz.Tipo, nome: String, 
     escolherDesenho(tipo, nome)
 }
 
-internal fun MainActivity.icApp(item: Item) = iconesAppCruz.getOrPut(item) {
-    iconeCruzApp[item.pacote]?.takeIf { it.first == estiloAppCruz }?.second?.let { android.graphics.drawable.BitmapDrawable(resources, it) }
+internal fun MainActivity.icApp(item: Item) = iconesDaCruz.porApp.getOrPut(item) {
+    iconesDaCruz.bitmapApp[item.pacote]?.takeIf { it.first == iconesDaCruz.estiloApp }?.second?.let { android.graphics.drawable.BitmapDrawable(resources, it) }
         ?: item.icone.constantState?.newDrawable(resources) ?: item.icone
 }
 
 /** O ícone da cruz de [item] ainda falta no estilo escolhido (e há cruz). */
-internal fun MainActivity.precisaIconeCruz(item: Item) = cruz != null && iconeCruzApp[item.pacote]?.first != estiloAppCruz
+internal fun MainActivity.precisaIconeCruz(item: Item) = cruz != null && iconesDaCruz.bitmapApp[item.pacote]?.first != iconesDaCruz.estiloApp
 
 /**
  * Faz o ícone de [item] no estilo escolhido (roda na fila dos apps). Banner: a arte de TV em 16:9 com cantos
@@ -69,15 +69,15 @@ internal fun MainActivity.precisaIconeCruz(item: Item) = cruz != null && iconeCr
 internal fun MainActivity.prepararIconeCruz(item: Item) {
     if (!precisaIconeCruz(item)) return
     // Ícone de pacote (ou trocado à mão): só o banner usa (vence a arte do app); HomeAppArt desenha (HOME passo 2).
-    val doPacote = if (estiloAppCruz == LayoutHome.IconeAppCruz.BANNER && item.pacote in MainActivity.iconeDePacote)
+    val doPacote = if (iconesDaCruz.estiloApp == LayoutHome.IconeAppCruz.BANNER && item.pacote in MainActivity.iconeDePacote)
         CustomIcons.icone(this, item.pacote, null) else null
-    val bmp = HomeAppArt.crossIcon(this, item, estiloAppCruz, capas[item.pacote], doPacote)
-    if (bmp != null) iconeCruzApp[item.pacote] = estiloAppCruz to bmp
+    val bmp = HomeAppArt.crossIcon(this, item, iconesDaCruz.estiloApp, capas[item.pacote], doPacote)
+    if (bmp != null) iconesDaCruz.bitmapApp[item.pacote] = iconesDaCruz.estiloApp to bmp
 }
 
 /** Banner de TV de um item da barra única (mesmo cache de "Todos os apps"); null para os atalhos nossos. */
 internal fun MainActivity.bannerDaFaixa(item: br.paulo.tvlauncher.home.HomeCruz.Item, pronto: (Drawable?) -> Unit) {
-    if (estiloAppCruz != LayoutHome.IconeAppCruz.BANNER) return pronto(null)   // Redondo/Só o símbolo: o card fica com o ícone do item (prepararIconeCruz), não com o banner de TV (varredura de 03/12/2026)
+    if (iconesDaCruz.estiloApp != LayoutHome.IconeAppCruz.BANNER) return pronto(null)   // Redondo/Só o símbolo: o card fica com o ícone do item (prepararIconeCruz), não com o banner de TV (varredura de 03/12/2026)
     val p = pacoteDoItem(item.id) ?: return pronto(null)
     // 24/11/2026 (extensões, proposta B): ícone trocado à mão ou de um pacote de ícones vence o banner do app, como
     // no resto da HOME. Ícone largo (pacotes feitos para TV, 16:9) vira o banner do card; quadrado fica no card com
