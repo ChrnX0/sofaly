@@ -38,7 +38,7 @@
     <string name="browser_tabs">Tabs (%1$d)</string>
     <string name="browser_tabs_title">Tabs</string>
     <string name="browser_tabs_new">New tab</string>
-    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_close">Chiudi scheda</string>
     <string name="browser_tabs_max">Fino a %1$d schede. Chiudine una per aprirne un’altra.</string>
     <string name="browser_text_size">Dimensione del testo %1$d%%</string>
 </resources>

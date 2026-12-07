@@ -3,54 +3,54 @@
 # 'Menu', 'Chromecast', 'Hotspot'); o teto só impede que cópias novas entrem sem tradução. Contado em 04/12/2026.
 # Uma linha em branco entre as línguas: assim PRs de línguas vizinhas não entram em conflito.
 
-values-ar=30
+values-ar=28
 
-values-cs=70
+values-cs=68
 
-values-da=139
+values-da=137
 
-values-de=125
+values-de=123
 
-values-el=44
+values-el=42
 
-values-es=79
+values-es=78
 
-values-fi=55
+values-fi=53
 
-values-fr=109
+values-fr=107
 
-values-hi=32
+values-hi=30
 
-values-hu=47
+values-hu=45
 
-values-in=101
+values-in=98
 
-values-it=95
+values-it=93
 
-values-ja=23
+values-ja=21
 
-values-ko=24
+values-ko=22
 
-values-nb=113
+values-nb=111
 
-values-nl=147
+values-nl=145
 
-values-pl=65
+values-pl=63
 
 values-pt-rPT=62
 
-values-ro=96
+values-ro=94
 
-values-ru=24
+values-ru=22
 
-values-sv=100
+values-sv=98
 
-values-th=36
+values-th=34
 
-values-tr=45
+values-tr=43
 
-values-uk=27
+values-uk=25
 
-values-vi=48
+values-vi=46
 
-values-zh-rCN=22
+values-zh-rCN=20

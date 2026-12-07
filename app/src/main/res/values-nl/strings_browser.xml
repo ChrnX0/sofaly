@@ -38,7 +38,7 @@
     <string name="browser_tabs">Tabs (%1$d)</string>
     <string name="browser_tabs_title">Tabs</string>
     <string name="browser_tabs_new">New tab</string>
-    <string name="browser_tabs_close">Close tab</string>
+    <string name="browser_tabs_close">Tabblad sluiten</string>
     <string name="browser_tabs_max">Maximaal %1$d tabbladen. Sluit er een om een ander te openen.</string>
     <string name="browser_text_size">Tekstgrootte %1$d%%</string>
 </resources>

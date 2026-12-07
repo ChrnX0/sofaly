@@ -30,7 +30,7 @@
     <string name="rede_volta_porta">TV의 포트 %1$d이(가) 사용 중입니다. 다른 앱을 닫고 다시 시도하세요.</string>
     <string name="rede_gd_explica">컴퓨터에서 한 번만, Google Cloud 프로젝트(console.cloud.google.com)에서: APIs &amp; Services › Library › ‘Google Drive API’ 켜기. Google Auth Platform › Data Access에서 …/auth/drive.readonly 범위를 추가하세요. Clients › Create client › Web application의 Authorized redirect URIs에 %1$s을(를) 넣으세요. Client ID와 Client secret을 여기에 복사하세요.</string>
     <string name="rede_gd_id">Client ID(…apps.googleusercontent.com)</string>
-    <string name="rede_gd_segredo">Client secret</string>
+    <string name="rede_gd_segredo">클라이언트 보안 비밀</string>
     <string name="rede_gd_erro">클라이언트 페이지에서 둘 다 복사하세요: ID는 .apps.googleusercontent.com으로 끝나고, secret은 보통 GOCSPX-로 시작합니다.</string>
     <string name="rede_gd_aviso">Google이 앱이 확인되지 않았다고 하면 고급 › 이동(내 앱입니다)을 누르세요.</string>
 </resources>
