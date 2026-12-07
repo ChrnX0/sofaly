@@ -1,5 +1,14 @@
 # One TV Launcher — notes for AI coding sessions
 
+## Standing authorizations (Paulo, <data>)
+Paulo authorizes these actions in every session of this project without asking again, as long as the conditions hold:
+- Merging a PR into main by squash after its CI is green and scripts/merge-gate.sh exits 0, including PRs that change .github/workflows/.
+- Dispatching the "Build e Release" workflow on main with canal=teste.
+- Installing a test build (canal teste prerelease of this repo) on the Sala TV with the One_TV_Launcher tools
+  atualizar_launcher or instalar_apk, after checking the TV is idle (nobody watching).
+Still always needs Paulo in writing: desinstalar_app on the launcher, clearing its data, publishing to everyone
+(canal=todos or "Promover para todos"), anything on Google Play, spending money.
+
 Custom home screen (launcher) for Google TV / Android TV, in Kotlin with plain Views (no XML layouts, no Compose).
 Code comments and identifiers are in Brazilian Portuguese (the Android app); **new public or technical names are in English**
 (domains, services, Workers, API routes and fields, new folders and files; Paulo's rule, 18/11/2026), e.g. `server/api` at
