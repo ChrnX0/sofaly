@@ -246,12 +246,12 @@ object PlayerCarga {
     private val guardados = java.util.concurrent.ConcurrentHashMap<String, Guardado>()
 
     @Suppress("UNCHECKED_CAST")
-    private fun <T : Any> lerGuardado(arq: File, ler: (String) -> List<T>): List<T> {
+    private fun <T : Any> lerGuardado(arq: File, ler: (File) -> List<T>): List<T> {
         if (!arq.exists()) return emptyList()
         val data = arq.lastModified(); val tamanho = arq.length()
         guardados[arq.path]?.takeIf { it.data == data && it.tamanho == tamanho }?.lista?.get()?.let { return it as List<T> }
         val t0 = android.os.SystemClock.elapsedRealtime()
-        val lista = ler(arq.readText())
+        val lista = ler(arq)
         Log.i(TAG, "catálogo ${arq.name}: ${lista.size} itens lidos do disco em ${android.os.SystemClock.elapsedRealtime() - t0} ms")
         if (lista.isNotEmpty()) guardados[arq.path] = Guardado(data, tamanho, java.lang.ref.SoftReference(lista))
         return lista
@@ -291,18 +291,18 @@ object PlayerCarga {
         val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).filmes
         val cache = arquivoFilmes(ctx, fonte.id)
         // soCache: quem chama não pode baixar (ex.: a HOME montando a lista de categorias infantis)
-        if (soCache) return@flatMap lerGuardado(cache) { Vod.filmesDeJson(it, fonte.id) }
+        if (soCache) return@flatMap lerGuardado(cache) { Vod.filmesDeArquivo(it, fonte.id) }
         val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
-        if (fresco && !forcar) lerGuardado(cache) { Vod.filmesDeJson(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
+        if (fresco && !forcar) lerGuardado(cache) { Vod.filmesDeArquivo(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
         val baixados = runCatching {
             val cats = categoriasOuFalha(Vod.urlCategoriasFilmes(conta))   // falhou: fica a guardada
             abrir(Vod.urlFilmes(conta), MAX_FLUXO).use { Vod.lerFilmes(JsonEmFluxo.objetos(it.reader()), fonte.id, cats) }
         }.onFailure { Log.w(TAG, "filmes de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}"); ServidorSaude.falhou(ctx, fonte.id, it) }.getOrNull()
         if (!baixados.isNullOrEmpty()) {
             ServidorSaude.deuCerto(ctx, fonte.id)
-            gravarAtomico(cache, Vod.filmesParaJson(baixados))
+            gravarAtomicoEscrevendo(cache) { Vod.escreverFilmes(baixados, it) }
             baixados
-        } else if (cache.exists()) Vod.filmesDeJson(cache.readText(), fonte.id) else emptyList()
+        } else if (cache.exists()) Vod.filmesDeArquivo(cache, fonte.id) else emptyList()
     }
 
     /**
@@ -361,18 +361,18 @@ object PlayerCarga {
     private fun seriesDasContas(ctx: Context, forcar: Boolean, soCache: Boolean): List<Serie> = PlayerArmazem.fontes(ctx).flatMap { fonte ->
         val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).series
         val cache = arquivoSeries(ctx, fonte.id)
-        if (soCache) return@flatMap lerGuardado(cache) { Series.seriesDeJson(it, fonte.id) }
+        if (soCache) return@flatMap lerGuardado(cache) { Series.seriesDeArquivo(it, fonte.id) }
         val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
-        if (fresco && !forcar) lerGuardado(cache) { Series.seriesDeJson(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
+        if (fresco && !forcar) lerGuardado(cache) { Series.seriesDeArquivo(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
         val baixadas = runCatching {
             val cats = categoriasOuFalha(Series.urlCategorias(conta))   // falhou: fica a guardada
             abrir(Series.urlSeries(conta), MAX_FLUXO).use { Series.lerSeries(JsonEmFluxo.objetos(it.reader()), fonte.id, cats) }
         }.onFailure { Log.w(TAG, "séries de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}"); ServidorSaude.falhou(ctx, fonte.id, it) }.getOrNull()
         if (!baixadas.isNullOrEmpty()) {
             ServidorSaude.deuCerto(ctx, fonte.id)
-            gravarAtomico(cache, Series.seriesParaJson(baixadas))
+            gravarAtomicoEscrevendo(cache) { Series.escreverSeries(baixadas, it) }
             baixadas
-        } else if (cache.exists()) Series.seriesDeJson(cache.readText(), fonte.id) else emptyList()
+        } else if (cache.exists()) Series.seriesDeArquivo(cache, fonte.id) else emptyList()
     }
 
     /** Ficha e episódios de uma série. Rede primeiro (episódio novo aparece na hora); sem rede, a do disco (ideia 22). */
@@ -612,6 +612,18 @@ object PlayerCarga {
         val tmp = File(arquivo.path + ".tmp-" + java.util.UUID.randomUUID().toString().take(8))
         return runCatching {
             java.io.FileOutputStream(tmp).use { o -> o.write(texto.toByteArray(Charsets.UTF_8)); o.fd.sync() }
+            tmp.renameTo(arquivo).also { if (!it) tmp.delete() }
+        }.onFailure { tmp.delete() }.getOrDefault(false)
+    }
+
+    /** Como [gravarAtomico], mas o texto é escrito aos poucos (catálogo grande: sem montar um texto de vários MB na memória). */
+    fun gravarAtomicoEscrevendo(arquivo: File, escrever: (java.io.Writer) -> Unit): Boolean {
+        val tmp = File(arquivo.path + ".tmp-" + java.util.UUID.randomUUID().toString().take(8))
+        return runCatching {
+            java.io.FileOutputStream(tmp).use { o ->
+                java.io.BufferedWriter(java.io.OutputStreamWriter(o, Charsets.UTF_8), 64 * 1024).also { w -> escrever(w); w.flush() }
+                o.fd.sync()
+            }
             tmp.renameTo(arquivo).also { if (!it) tmp.delete() }
         }.onFailure { tmp.delete() }.getOrDefault(false)
     }
