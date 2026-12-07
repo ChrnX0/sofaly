@@ -53,7 +53,15 @@ internal fun ConfigLauncherActivity.contasTv(c: LinearLayout) {
     c.addView(topo, LinearLayout.LayoutParams(MATCH, WRAP))
     leitura.execute {
         val fontes = PlayerArmazem.fontes(this)
-        ui.post { if (!isDestroyed) contasNoTopo(topo, fontes) }
+        ui.post {
+            if (isDestroyed) return@post
+            contasNoTopo(topo, fontes)
+            // O aviso "servidor fora do ar" chega aqui já pedindo a troca de endereço daquela conta (uma vez só).
+            intent.getStringExtra(br.paulo.tvlauncher.TvScreens.CONFIG_EXTRA_TROCAR_CONTA)?.let { id ->
+                intent.removeExtra(br.paulo.tvlauncher.TvScreens.CONFIG_EXTRA_TROCAR_CONTA)
+                fontes.firstOrNull { it.id == id }?.let { f -> exigirPinSeParental { trocarEnderecoTv(f) } }
+            }
+        }
     }
     // Gerenciar: cadastrar, apagar, testar (o que antes era a seção "TV ao vivo").
     secao(c, getString(R.string.cl_gerenciar_contas))
@@ -308,6 +316,10 @@ internal fun ConfigLauncherActivity.montarContasTv(caixa: LinearLayout, contas: 
                     .show()
             }
         })
+        // O provedor mudou de endereço: troca só o endereço e mantém favoritos, Continuar e a ordem (apagar e recriar perdia).
+        adicionar(linha(getString(R.string.cl_trocar_endereco), getString(R.string.cl_trocar_endereco_det), seta = true) {
+            exigirPinSeParental { trocarEnderecoTv(f) }
+        })
     }
     if (contas.size < 8) {
         adicionar(linha(getString(R.string.cl_cad_xtream), getString(R.string.cl_cad_xtream_det), seta = true) {
@@ -386,4 +398,39 @@ internal fun ConfigLauncherActivity.pedirContaTv(tipo: String, antes: List<Strin
         .setNegativeButton(getString(R.string.cl_cancelar), null)
         .show()
     endereco.requestFocus()
+}
+
+/** A caixa de novo endereço de uma conta: só o endereço muda (PlayerArmazem.trocarEndereco). */
+internal fun ConfigLauncherActivity.trocarEnderecoTv(f: FonteTv, digitado: String? = null, erro: String? = null) {
+    val campo = android.widget.EditText(this).apply {
+        inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+        filters = arrayOf(android.text.InputFilter.LengthFilter(2000))
+        setText(digitado ?: f.endereco); setSingleLine(); setSelection(text.length)
+    }
+    val caixa = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPaddingRelative(48, 16, 48, 0)
+        if (erro != null) addView(Estilo.texto(this@trocarEnderecoTv, Estilo.Papel.LEGENDA, erro).apply { setTextColor(coral) })
+        addView(Estilo.texto(this@trocarEnderecoTv, Estilo.Papel.LEGENDA, getString(R.string.cl_trocar_endereco_det)))
+        addView(campo)
+    }
+    CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert)
+        .setTitle(getString(R.string.cl_trocar_endereco_titulo, f.nome))
+        .setView(caixa)
+        .setPositiveButton(getString(R.string.cl_trocar_endereco_ok)) { _, _ ->
+            val novo = campo.text.toString()
+            // Grava no cofre (Keystore): fora da thread da tela.
+            trabalho.execute {
+                val r = PlayerArmazem.trocarEndereco(this, f.id, novo)
+                ui.post {
+                    if (isDestroyed) return@post
+                    r.onSuccess { recarregarAba() }.onFailure {
+                        trocarEnderecoTv(f, novo, getString(R.string.cl_trocar_endereco_erro, it.message.toString()))
+                    }
+                }
+            }
+        }
+        .setNegativeButton(getString(R.string.cl_cancelar), null)
+        .show()
+    campo.requestFocus()
 }

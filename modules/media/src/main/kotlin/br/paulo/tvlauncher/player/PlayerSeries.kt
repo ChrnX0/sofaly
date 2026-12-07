@@ -228,13 +228,38 @@ object Series {
     }
 
     /**
+     * O "Continuar" de uma série vista só fora (Trakt/Simkl, 07/12/2026): o último episódio, na ordem T×N, que o serviço diz
+     * ter sido visto. Sem hora no serviço, [agora] é a hora de abrir a ficha. null = nenhum visto nesta ficha.
+     */
+    fun ultimoVisto(f: FichaSerie, visto: (temporada: Int, numero: Int) -> Boolean, agora: Long, tirado: Pair<Int, Int>? = null): UltimoEpisodio? =
+        emOrdem(f).lastOrNull { visto(it.temporada, it.numero) }
+            // Tirada do Continuar à mão: só volta se o serviço mostra episódio visto DEPOIS do que era o último naquela hora.
+            ?.takeIf { tirado == null || it.temporada > tirado.first || (it.temporada == tirado.first && it.numero > tirado.second) }
+            ?.let { UltimoEpisodio(it.id, it.temporada, it.numero, it.titulo, it.extensao, agora) }
+
+    /** "Tirada do Continuar" por série: o (temporada, número) do último episódio daquela hora. Guarda até 200. */
+    fun tiradasParaJson(t: Map<String, Pair<Int, Int>>): String = JSONObject().apply {
+        t.entries.toList().takeLast(200).forEach { (k, v) -> put(k, JSONArray().put(v.first).put(v.second)) }
+    }.toString()
+
+    fun tiradasDeJson(texto: String?): Map<String, Pair<Int, Int>> {
+        val o = runCatching { JSONObject(texto ?: return emptyMap()) }.getOrNull() ?: return emptyMap()
+        val saida = LinkedHashMap<String, Pair<Int, Int>>()
+        for (k in o.keys()) o.optJSONArray(k)?.takeIf { it.length() >= 2 }?.let { saida[k] = it.optInt(0) to it.optInt(1) }
+        return saida
+    }
+
+    /**
      * O que o botão principal da ficha oferece: o último episódio aberto, se não terminou; se terminou, o seguinte;
      * sem nada salvo, o primeiro. `retomar` = true quando é "Continuar" (tem posição no meio).
      */
     fun sugestao(f: FichaSerie, fonteId: String, ultimo: UltimoEpisodio?, posicoes: Map<String, Posicao>): Pair<Episodio, Boolean>? {
         val todos = emOrdem(f)
         if (todos.isEmpty()) return null
-        val ep = ultimo?.let { u -> todos.firstOrNull { it.id == u.episodioId } } ?: return todos.first() to false
+        // O id do episódio é da conta de ONDE o histórico foi feito; numa conta nova (HistoricoEstavel) ele não existe, e
+        // o mesmo T×N diz qual é.
+        val ep = ultimo?.let { u -> todos.firstOrNull { it.id == u.episodioId } ?: todos.firstOrNull { it.temporada == u.temporada && it.numero == u.numero } }
+            ?: return todos.first() to false
         val pos = posicoes[ep.chave(fonteId)]
         if (Vod.deveRetomar(pos, episodio = true)) return ep to true
         val terminou = Vod.finalizado(pos, episodio = true)
@@ -359,7 +384,24 @@ object Series {
         val t = PlayerFiltro.normalizar(termo)
         if (t.isEmpty()) return emptyList()
         val palavras = t.split(' ')
-        return series.filter { s -> val n = PlayerFiltro.normalizar(s.nome); palavras.all { n.contains(it) } }.take(max)
+        val nomes = nomesNormalizados(series)
+        val achadas = ArrayList<Serie>()
+        for (i in series.indices) {
+            if (achadas.size >= max) break
+            val n = nomes[i]
+            if (palavras.all { n.contains(it) }) achadas += series[i]
+        }
+        return achadas
+    }
+
+    /** Como em [Vod.buscar]: os nomes sem acento da lista, uma vez por lista (7 mil séries na conta nova). */
+    private class NomesDeLista(val lista: java.lang.ref.WeakReference<List<Serie>>, val nomes: Array<String>)
+    @Volatile private var nomesDaBusca: NomesDeLista? = null
+    private fun nomesNormalizados(series: List<Serie>): Array<String> {
+        nomesDaBusca?.takeIf { it.lista.get() === series }?.let { return it.nomes }
+        val nomes = Array(series.size) { PlayerFiltro.normalizar(series[it].nome) }
+        nomesDaBusca = NomesDeLista(java.lang.ref.WeakReference(series), nomes)
+        return nomes
     }
 
     fun grupos(series: List<Serie>): List<Pair<String, Int>> {
@@ -377,15 +419,34 @@ object Series {
         }
     }.toString()
 
-    fun seriesDeJson(texto: String?, fonteId: String): List<Serie> {
-        val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("i").ifEmpty { return@mapNotNull null }
-            Serie(id, fonteId, o.optString("n"), o.optString("g"), o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
+    /** Grava o cache aos poucos (ver [Vod.escreverFilmes]); o formato é o de [seriesParaJson]. */
+    fun escreverSeries(series: List<Serie>, w: java.io.Writer) {
+        w.write("[")
+        series.forEachIndexed { i, s ->
+            if (i > 0) w.write(",")
+            w.write("{\"i\":"); w.write(JSONObject.quote(s.id)); w.write(",\"n\":"); w.write(JSONObject.quote(s.nome))
+            w.write(",\"g\":"); w.write(JSONObject.quote(s.grupo)); w.write(",\"c\":"); w.write(JSONObject.quote(s.capa))
+            w.write(",\"r\":"); w.write((s.nota ?: 0f).toString()); w.write(",\"a\":"); w.write((s.ano ?: 0).toString())
+            w.write(",\"m\":"); w.write(s.atualizada.toString()); w.write(",\"t\":"); w.write((s.tmdb ?: 0).toString()); w.write("}")
+        }
+        w.write("]")
+    }
+
+    fun seriesDeJson(texto: String?, fonteId: String): List<Serie> = lerCache(java.io.StringReader(texto ?: return emptyList()), fonteId)
+
+    fun seriesDeArquivo(arquivo: java.io.File, fonteId: String): List<Serie> =
+        runCatching { arquivo.bufferedReader(Charsets.UTF_8).use { lerCache(it, fonteId) } }.getOrDefault(emptyList())
+
+    private fun lerCache(r: java.io.Reader, fonteId: String): List<Serie> = runCatching {
+        val saida = ArrayList<Serie>()
+        val unicos = HashMap<String, String>()   // uma só cópia de cada categoria
+        for (o in JsonEmFluxo.objetos(r)) {
+            val id = o.optString("i").ifEmpty { continue }
+            saida += Serie(id, fonteId, o.optString("n"), o.optString("g").let { unicos.getOrPut(it) { it } }, o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
                 o.optDouble("r", 0.0).toFloat().takeIf { it > 0f }, o.optInt("a").takeIf { it > 0 }, o.optLong("m"), o.optInt("t").takeIf { it > 0 })
         }
-    }
+        saida
+    }.getOrDefault(emptyList())
 
     fun ultimosParaJson(u: Map<String, UltimoEpisodio>): String = JSONObject().apply {
         u.forEach { (k, v) ->

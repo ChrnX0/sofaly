@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Cambiar la dirección del servidor</string>
+    <string name="cl_trocar_endereco_det">Se mantienen favoritos, Continuar y el orden. Usuario y contraseña no cambian.</string>
+    <string name="cl_trocar_endereco_titulo">Nueva dirección de “%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Cambiar</string>
+    <string name="cl_trocar_endereco_erro">No cambié la dirección: %1$s</string>
+</resources>

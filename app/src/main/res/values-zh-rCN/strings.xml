@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (zh-rCN) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">启动器遥控器按键（可重新分配的 Netflix/YouTube 按钮）和无需电脑的配对窗口。</string>
+    <string name="descricao_autoriza_shizuku">遥控器按键（HOME 和可重新分配的按钮）；哪个应用在前台（仅名称），以便让 Sofaly 保持为主屏幕，并使 PIN 锁、就寝时间和儿童限制生效；HOME、返回和锁屏。仅在您或您连接的助手提出请求时：截屏、读取屏幕文字、点按和输入。无电脑配对时读取配对码。</string>
     <string name="cfg_vpn_conectada">已连接</string>
     <string name="cfg_vpn_desconectada">已断开</string>
     <string name="cfg_titulo">设置</string>

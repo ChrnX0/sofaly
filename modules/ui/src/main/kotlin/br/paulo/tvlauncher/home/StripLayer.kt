@@ -763,7 +763,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             val proprio = LinearLayout(context).apply {
                 orientation = if (lado) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL; gravity = Gravity.CENTER
             }
-            val rotulo = if (!fmt.rotuloDentro || soIcone) null else texto(ROTULO_SP, forte, if (claro) DesignTokens.NIGHT else DesignTokens.CREAM).apply {
+            val rotulo = if (!fmt.rotuloDentro || soIcone || o.hideLabels) null else texto(ROTULO_SP, forte, if (claro) DesignTokens.NIGHT else DesignTokens.CREAM).apply {
                 setShadowLayer(0f, 0f, 0f, 0)   // dentro do card não leva a sombra da linha do mundo
                 includeFontPadding = false; gravity = Gravity.CENTER; text = item.nome
                 breakStrategy = android.text.Layout.BREAK_STRATEGY_BALANCED
@@ -828,7 +828,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                 LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END).apply { topMargin = dpi(5f); marginEnd = dpi(5f) }) }
             addView(raiz, indexOfChild(anel), LayoutParams(dpi(o.cardW), dpi(o.cardH)))
             // Redondo: o nome fica embaixo do círculo, sempre à vista (como os apps de um celular).
-            val fora = if (!fmt.nomeEmbaixo) null else texto(12f, media, desc2).apply {
+            val fora = if (!fmt.nomeEmbaixo || o.hideLabels) null else texto(12f, media, desc2).apply {
                 gravity = Gravity.CENTER_HORIZONTAL; text = item.nome; ellipsize = TextUtils.TruncateAt.END
                 alpha = 0f
             }

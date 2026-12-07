@@ -61,7 +61,9 @@ class MediaPagingTest {
 
     @Test fun listarDoJellyfinNaoPedeMaisMediaSources() {
         val fonte = br.paulo.tvlauncher.CodeSource.file("Jellyfin.kt").readText()
-        assertFalse("MediaSources (faixas de cada filme) estourava o teto da resposta", "Fields=MediaSources" in fonte)
+        // Só o pedido de UM item (escolher versão, em fun versoes) pode pedir MediaSources; a listagem nunca.
+        assertEquals("MediaSources (faixas de cada filme) estourava o teto da resposta", 1, Regex("Fields=MediaSources").findAll(fonte).count())
+        assertTrue(fonte.substringAfter("fun versoes(").substringBefore("fun lerVersoes").contains("Fields=MediaSources"))
         assertTrue("StartIndex" in fonte && "MediaPaging.collect" in fonte)
         assertTrue("X-Plex-Container-Size=5000" !in br.paulo.tvlauncher.CodeSource.file("Plex.kt").readText())
     }

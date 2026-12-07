@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (pt-rPT) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Teclas do comando do launcher (botões Netflix/YouTube remapeáveis) e janela de emparelhamento sem PC.</string>
+    <string name="descricao_autoriza_shizuku">Teclas do comando (HOME e botões reconfiguráveis); que app está à frente (só o nome) para manter a Sofaly como ecrã inicial e aplicar bloqueios por PIN, hora de dormir e limites das crianças; HOME, VOLTAR e bloquear o ecrã. Só quando você ou um assistente que ligou pedir: captura do ecrã, texto do ecrã, tocar e escrever. Lê o código de emparelhamento no emparelhamento sem PC.</string>
     <string name="cfg_vpn_conectada">conectada</string>
     <string name="cfg_vpn_desconectada">desconectada</string>
     <string name="cfg_titulo">Definições</string>

@@ -67,10 +67,17 @@ object Falhas {
     /**
      * O canal não tocou nem na reserva. Lista do canal vencida, ou o servidor recusando (401/403 = conta), é a LISTA;
      * o resto (404, 5xx, sem resposta, arquivo ruim) é o CANAL que caiu no provedor.
+     *
+     * [contaEmOrdem] (07/12/2026, Sala: 403 em todos os canais com a conta Ativa, validade em 2027, e o app dizia "sua lista
+     * venceu"): a conta respondeu e está ativa, no prazo e com tela livre. Então o 403 é do provedor recusando ESTE canal
+     * agora (limite de conexões, bloqueio passageiro), não da lista: vira "o canal não está chegando". null = não sei.
      */
-    fun doPlayer(codigoHttp: Int?, listaVencida: Boolean): Tipo =
-        if (listaVencida || codigoHttp == 401 || codigoHttp == 403 || codigoHttp == 458 || codigoHttp == 512) Tipo.LISTA_VENCEU
-        else Tipo.CANAL_CAIU
+    fun doPlayer(codigoHttp: Int?, listaVencida: Boolean, contaEmOrdem: Boolean? = null): Tipo = when {
+        listaVencida -> Tipo.LISTA_VENCEU
+        codigoHttp == 403 && contaEmOrdem == true -> Tipo.CANAL_CAIU
+        codigoHttp == 401 || codigoHttp == 403 || codigoHttp == 458 || codigoHttp == 512 -> Tipo.LISTA_VENCEU
+        else -> Tipo.CANAL_CAIU
+    }
 
     private val CODIGO_CRU = Regex("""\b(?:HTTP|errno|E[A-Z]{3,}|[A-Za-z]+Exception|ERR_[A-Z_]+|0x[0-9a-fA-F]+)\b|\b[45]\d\d\b""")
 

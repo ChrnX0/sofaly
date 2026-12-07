@@ -331,7 +331,28 @@ object Vod {
         val t = PlayerFiltro.normalizar(termo)
         if (t.isEmpty()) return emptyList()
         val palavras = t.split(' ')
-        return filmes.filter { f -> val n = PlayerFiltro.normalizar(f.nome); palavras.all { n.contains(it) } }.take(max)
+        val nomes = nomesNormalizados(filmes)
+        val achados = ArrayList<Filme>()
+        for (i in filmes.indices) {
+            if (achados.size >= max) break
+            val n = nomes[i]
+            if (palavras.all { n.contains(it) }) achados += filmes[i]
+        }
+        return achados
+    }
+
+    /**
+     * Os nomes sem acento da lista, calculados UMA vez por lista (catálogo grande, 07/12/2026: a conta nova tem 22 mil
+     * filmes e cada letra digitada normalizava os 22 mil nomes de novo; com acento, a normalização é a parte cara).
+     * Vale enquanto a tela usa a mesma lista; a lista é referência fraca e a troca dela solta os nomes.
+     */
+    private class NomesDeLista(val lista: java.lang.ref.WeakReference<List<Filme>>, val nomes: Array<String>)
+    @Volatile private var nomesDaBusca: NomesDeLista? = null
+    private fun nomesNormalizados(filmes: List<Filme>): Array<String> {
+        nomesDaBusca?.takeIf { it.lista.get() === filmes }?.let { return it.nomes }
+        val nomes = Array(filmes.size) { PlayerFiltro.normalizar(filmes[it].nome) }
+        nomesDaBusca = NomesDeLista(java.lang.ref.WeakReference(filmes), nomes)
+        return nomes
     }
 
     /** Grupos com a contagem, em ordem alfabética do nome exibido ([ColunaRegras.ordenarAZ]). */
@@ -350,14 +371,45 @@ object Vod {
         }
     }.toString()
 
-    fun filmesDeJson(texto: String?, fonteId: String): List<Filme> {
-        val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("i").ifEmpty { return@mapNotNull null }
-            Filme(id, fonteId, o.optString("n"), o.optString("g"), o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
-                o.optDouble("r", 0.0).toFloat().takeIf { it > 0f }, o.optInt("a").takeIf { it > 0 },
-                extensaoSegura(o.optString("e")), o.optLong("d"), o.optInt("t").takeIf { it > 0 })
+    /**
+     * Grava o cache aos poucos, um filme por vez (catálogo grande, 07/12/2026): montar o JSONArray inteiro e o texto
+     * dele pesava ~30 MB de memória passageira com 22 mil filmes na TV de 32 bits. O formato é o mesmo de [filmesParaJson].
+     */
+    fun escreverFilmes(filmes: List<Filme>, w: java.io.Writer) {
+        w.write("[")
+        filmes.forEachIndexed { i, f ->
+            if (i > 0) w.write(",")
+            w.write("{\"i\":"); w.write(JSONObject.quote(f.id)); w.write(",\"n\":"); w.write(JSONObject.quote(f.nome))
+            w.write(",\"g\":"); w.write(JSONObject.quote(f.grupo)); w.write(",\"c\":"); w.write(JSONObject.quote(f.capa))
+            w.write(",\"r\":"); w.write((f.nota ?: 0f).toString()); w.write(",\"a\":"); w.write((f.ano ?: 0).toString())
+            w.write(",\"e\":"); w.write(JSONObject.quote(f.extensao)); w.write(",\"d\":"); w.write(f.adicionado.toString())
+            w.write(",\"t\":"); w.write((f.tmdb ?: 0).toString()); w.write("}")
         }
+        w.write("]")
+    }
+
+    private fun filmeDoCache(o: JSONObject, fonteId: String, unico: (String) -> String): Filme? {
+        val id = o.optString("i").ifEmpty { return null }
+        return Filme(id, fonteId, o.optString("n"), unico(o.optString("g")), o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
+            o.optDouble("r", 0.0).toFloat().takeIf { it > 0f }, o.optInt("a").takeIf { it > 0 },
+            unico(extensaoSegura(o.optString("e"))), o.optLong("d"), o.optInt("t").takeIf { it > 0 })
+    }
+
+    /** O mesmo vale para o texto e para o arquivo; o arquivo é lido sem montar a árvore JSON inteira. */
+    fun filmesDeJson(texto: String?, fonteId: String): List<Filme> = lerCache(java.io.StringReader(texto ?: return emptyList()), fonteId)
+
+    /** Lê o cache do disco aos poucos (catálogo grande: sem o texto de ~4 MB e a árvore de ~60 MB na memória). */
+    fun filmesDeArquivo(arquivo: java.io.File, fonteId: String): List<Filme> =
+        runCatching { arquivo.bufferedReader(Charsets.UTF_8).use { lerCache(it, fonteId) } }.getOrDefault(emptyList())
+
+    private fun lerCache(r: java.io.Reader, fonteId: String): List<Filme> {
+        // Uma só cópia da categoria e da extensão ("mkv") para todos, e não uma por filme (são dezenas contra milhares).
+        val unicos = HashMap<String, String>()
+        val unico = { t: String -> unicos.getOrPut(t) { t } }
+        return runCatching {
+            val saida = ArrayList<Filme>()
+            for (o in JsonEmFluxo.objetos(r)) filmeDoCache(o, fonteId, unico)?.let { saida += it }
+            saida
+        }.getOrDefault(emptyList())   // cache estragado: vazio, como antes (baixa de novo)
     }
 }

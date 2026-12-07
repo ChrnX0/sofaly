@@ -56,11 +56,42 @@ object JellyfinUserObj : TolerantObject<JellyfinUser>(JellyfinUser.serializer())
     @SerialName("User") @Serializable(with = JellyfinUserObj::class) val user: JellyfinUser? = null,
 )
 
+/** /Users/{u}/Items/{id}?Fields=MediaSources: só as versões do arquivo (VersoesArquivo). */
+@Serializable class JellyfinStream(
+    @SerialName("Type") val type: TmText = null,
+    @SerialName("Height") val height: TmInt = null,
+    @SerialName("Codec") val codec: TmText = null,
+)
+
+@Serializable class JellyfinSource(
+    @SerialName("Id") val id: TmText = null,
+    @SerialName("Name") val name: TmText = null,
+    @SerialName("Container") val container: TmText = null,
+    @SerialName("Size") val size: TmLong = null,
+    @SerialName("Bitrate") val bitrate: TmLong = null,   // bits por segundo
+    @SerialName("MediaStreams") @Serializable(with = JellyfinStreamListSer::class) val streams: List<JellyfinStream?>? = null,
+)
+
+@Serializable class JellyfinSourcesItem(
+    @SerialName("MediaSources") @Serializable(with = JellyfinSourceListSer::class) val sources: List<JellyfinSource?>? = null,
+)
+
+object JellyfinStreamListSer : TolerantList<JellyfinStream>(JellyfinStream.serializer())
+object JellyfinSourceListSer : TolerantList<JellyfinSource>(JellyfinSource.serializer())
+
 // ---------------------------------------------------------------- Plex
 
 @Serializable class PlexPart(val key: TmText = null)
 
-@Serializable class PlexMedia(@SerialName("Part") @Serializable(with = PlexPartListSer::class) val parts: List<PlexPart?>? = null)
+@Serializable class PlexMedia(
+    @SerialName("Part") @Serializable(with = PlexPartListSer::class) val parts: List<PlexPart?>? = null,
+    // Só para o texto da lista "Escolher a versão" (VersoesArquivo); nenhum derruba a leitura.
+    val videoResolution: TmText = null,
+    val height: TmInt = null,
+    val bitrate: TmInt = null,   // kbps
+    val container: TmText = null,
+    val videoCodec: TmText = null,
+)
 
 /** Um item de MediaContainer.Metadata (filme, episódio, série, temporada, álbum, faixa, foto). */
 @Serializable class PlexMetadata(

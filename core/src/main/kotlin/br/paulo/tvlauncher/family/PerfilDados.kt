@@ -20,7 +20,7 @@ object PerfilDados {
 
     /** Arquivos de files/player que passam a ser por perfil (os outros continuam da TV inteira). */
     val ARQUIVOS_POR_PERFIL = setOf("favoritos.json", "posicoes.json", "series_ultimos.json",
-        "interesses_filmes.json", "interesses_series.json")
+        "interesses_filmes.json", "interesses_series.json", "historico_estavel.json", "series_tirados.json")
 
     private val VALIDA = Regex("[a-z0-9._-]{1,$MAX_CHAVE}")
 

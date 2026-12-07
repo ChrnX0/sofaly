@@ -27,7 +27,6 @@ import br.paulo.tvlauncher.backup.MudarDeTv
 import br.paulo.tvlauncher.backup.StorageMode
 import br.paulo.tvlauncher.games.Jogos
 import br.paulo.tvlauncher.games.JogosTv
-import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.AllAppsScreen
 import br.paulo.tvlauncher.home.AppShelf
 import br.paulo.tvlauncher.home.AppStorage
@@ -67,18 +66,15 @@ import br.paulo.tvlauncher.home.atualizarIlha
 import br.paulo.tvlauncher.home.naGaveta
 import br.paulo.tvlauncher.home.bannerTodos
 import br.paulo.tvlauncher.home.crescerIlhaTexto
-import br.paulo.tvlauncher.home.entrarAmbiente
 import br.paulo.tvlauncher.home.fecharTodos
 import br.paulo.tvlauncher.home.infoTodos
 import br.paulo.tvlauncher.home.lerFontesIlha
 import br.paulo.tvlauncher.home.liberarEscondidos
 import br.paulo.tvlauncher.home.ligarMovimento
 import br.paulo.tvlauncher.home.menuTodos
-import br.paulo.tvlauncher.home.reagendarAmbiente
 import br.paulo.tvlauncher.home.recongelarPendentes
-import br.paulo.tvlauncher.home.sairAmbiente
 import br.paulo.tvlauncher.home.talvezPerguntarQuemVe
-import br.paulo.tvlauncher.home.teclaDoAmbiente
+import br.paulo.tvlauncher.home.teclaEngolida
 import br.paulo.tvlauncher.home.voltarDuplo
 import br.paulo.tvlauncher.home.descansarAgora
 import br.paulo.tvlauncher.home.EXTRA_DESCANSAR
@@ -360,6 +356,7 @@ class MainActivity : Activity() {
         recriarPendente?.let { m -> recriarPendente = null; recriar("pendente_$m"); if (recriando) return }
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
         homeNaFrente = true
+        atualizarGuiaNoFundo()   // guia velho ou ausente: baixa fora da tela (no máximo 1 pedido por hora)
         // A fila da Ilha que chegou com outro app na frente: dita na volta, depois que a janela já está à vista (no
         // próprio onResume o ViewRootImpl ainda pode estar parado e descartar o anúncio).
         ui.postDelayed({ if (!isDestroyed && homeNaFrente) anunciarIlhaPendente() }, 600)
@@ -397,9 +394,9 @@ class MainActivity : Activity() {
             ui.removeCallbacks(tarefaIlhaGira); if (ilha.fila.size > 1) ui.postDelayed(tarefaIlhaGira, BarraIlha.RODIZIO_MS)
         }
         // A tela acendeu com a HOME ainda pausada (o Android retoma a HOME logo depois do SCREEN_ON): a logo entra agora.
-        if (splashPendenteAte > 0L) {
-            if (android.os.SystemClock.elapsedRealtime() <= splashPendenteAte) SplashOverlay.show(this)
-            splashPendenteAte = 0L
+        if (telaEstado.splashPendenteAte > 0L) {
+            if (android.os.SystemClock.elapsedRealtime() <= telaEstado.splashPendenteAte) SplashOverlay.show(this)
+            telaEstado.splashPendenteAte = 0L
         }
         if (desviadaParaSegura) return
         ModoSeguro.aoRetomarHome(this)   // 30 s de pé = a HOME firmou (zera a conta de quedas seguidas)
@@ -425,7 +422,6 @@ class MainActivity : Activity() {
         ligarMovimento()
         preencherApps()
         preencherContinuar()
-        reagendarAmbiente()
         talvezPerguntarQuemVe()
         // Foco na barra de cima ao sair: volta nela só se foi um passeio curto (Configurações, perfil). Depois de muito tempo
         // fora (descanso de tela, um filme inteiro) quem volta quer o conteúdo: a cruz (Sala, 18/11/2026: acordou do
@@ -502,8 +498,7 @@ class MainActivity : Activity() {
         ui.removeCallbacks(tarefaIlhaTique); ui.removeCallbacks(tarefaIlhaGira); ui.removeCallbacks(tarefaProgresso)
         CasaHA.aoTocarCampainha = null
         ModoSeguro.aoPausarHome()
-        ui.removeCallbacks(tarefaAmbiente); ui.removeCallbacks(tarefaQuemVe)
-        sairAmbiente(animar = false)
+        ui.removeCallbacks(tarefaQuemVe)
         if (desviadaParaSegura) return
         // Os chips da ilha moram na gaveta (fora da barra de cima), mas contam como topo: a volta depois de muito tempo
         // fora devolve o foco à cruz e a gaveta fecha (Revisão do #829).
@@ -591,7 +586,7 @@ class MainActivity : Activity() {
         desligarPrevia()
         br.paulo.tvlauncher.settings.Extras.parar(this, ouvinteAjuste)
         br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = null
-        vigiaTela?.let { runCatching { unregisterReceiver(it) } }; vigiaTela = null
+        telaEstado.vigiaTela?.let { runCatching { unregisterReceiver(it) } }; telaEstado.vigiaTela = null
         rede.shutdownNow()
         ui.removeCallbacks(tarefaTocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
         // recreate() preserva a janela: os ouvintes do observador dela seguravam cada HOME velha (WindowListeners).
@@ -617,7 +612,6 @@ class MainActivity : Activity() {
         // "Descansar a tela" do ruído para dormir (Rádio, no :player): protetor de tela agora, o som segue.
         if (intent?.getBooleanExtra(EXTRA_DESCANSAR, false) == true) { intent.removeExtra(EXTRA_DESCANSAR); descansarAgora(); return }
         if (intent?.hasCategory(Intent.CATEGORY_HOME) == true) {
-            sairAmbiente(animar = false)
             dimmer.acordarPedido()   // HOME desfaz o "Descansar a tela" pedido (a tecla vem pela acessibilidade)
             focoTopo = null
             voltarAoPerfil = false   // HOME de novo depois de bolinha > Configurações: o foco vai ao 1º app (home-12)
@@ -832,17 +826,6 @@ class MainActivity : Activity() {
     /** pacote e nome do jogo usado por último (UsageStats), ou null. Lido em preencherApps. */
     @Volatile internal var ultimoJogo: Pair<String, String>? = null
 
-    /** Linha de baixo do item "Sofá": a turma do Discord (última vista na tela Jogos) ou os controles ligados. */
-    internal fun resumoSofa(): String {
-        val t = (TurmaDiscordTv.guardado(this) as? TurmaDiscordTv.Estado.Pronta)?.turma
-        if (t != null) {
-            val sala = t.salas.firstOrNull()
-            return if (sala != null) getString(R.string.cruz_sofa_voz, sala.membros.size, sala.nome)
-                else listOf(t.servidor, getString(R.string.turma_online, t.online)).filter { it.isNotEmpty() }.joinToString(" · ")
-        }
-        val controles = runCatching { JogosTv.controles().size }.getOrDefault(0)
-        return if (controles > 0) resources.getQuantityString(R.plurals.jogos_controles, controles, controles) else getString(R.string.cruz_sofa_sub)
-    }
 
     /** true até o 1º desenho do Continuar nesta abertura da HOME (ver desenharContinuar). */
     internal var focoInicialNaTv = true
@@ -972,25 +955,12 @@ class MainActivity : Activity() {
 
     // ---- linhas de informação da cruz (dono, 18/11/2026: "a regra da TV em toda a HOME"; CruzLogica.linhas)
 
-    // ------------------------------------------------------------------ onda 3 (CruzOnda3): ambiente, paralaxe, quem vê
+    // ------------------------------------------------------------------ onda 3 (CruzOnda3): paralaxe, quem vê
 
     internal var raizCruz: FrameLayout? = null
-    internal var ambiente = false
-    internal var relogioAmbiente: View? = null
-    /** Tecla que tirou do modo ambiente: o "soltar" dela também é engolido (senão o OK abriria o item). */
-    internal var engolirTecla = -1
-    internal val tarefaAmbiente = Runnable { entrarAmbiente() }
+    internal val telaEstado = br.paulo.tvlauncher.home.HomeWakeState()   // ver HomeWakeState
 
     // ---- "Quem está vendo?" ao ligar a TV
-    internal var vigiaTela: android.content.BroadcastReceiver? = null
-    /** Quando foi o último Voltar na HOME (Voltar duplo = protetor de tela). */
-    internal var ultimoVoltar = 0L
-    internal var apagouEm = 0L
-    internal var acendeuEm = 0L
-    internal var dormiuMs = 0L
-    internal var perguntouNestaVez = true   // começa true: abrir o launcher não é "ligar a TV"
-    /** Até quando (elapsedRealtime) a logo ainda entra no onResume depois de a tela acender; 0 = nada pendente. */
-    internal var splashPendenteAte = 0L
     internal val tarefaQuemVe = Runnable { talvezPerguntarQuemVe() }
 
     // ---- "Dormir em 30 min" (Continuar, à noite)
@@ -1009,7 +979,7 @@ class MainActivity : Activity() {
 
     internal val hostTodos: AllAppsScreen.Host = br.paulo.tvlauncher.home.novoHostTodos(this)   // ver HomeAllApps
 
-    /** Teclas da HOME: o ambiente, o "Todos os apps" (Voltar fecha, OK segurado = opções) e ▲ segurado na cruz. */
+    /** Teclas da HOME: o "Todos os apps" (Voltar fecha, OK segurado = opções) e ▲ segurado na cruz. */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (dimmer.key(event)) return true   // home escurecida: a 1ª tecla só acorda
         // Tecla durante a abertura com a logo: a logo sai na hora e a tecla segue para a HOME.
@@ -1017,7 +987,7 @@ class MainActivity : Activity() {
         // Quem já apertou uma tecla escolheu onde está: o foco inicial na cruz (1º desenho, que chega depois dos apps)
         // não tira o foco de onde a pessoa foi (25/11/2026, TodoBotaoFazAlgoTest: "Buscar" perdia o foco para a cruz).
         if (event.action == KeyEvent.ACTION_DOWN) focoInicialNaTv = false
-        if (teclaDoAmbiente(event)) return true
+        if (teclaEngolida(event)) return true
         if (voltarDuplo(event)) return true   // Voltar duas vezes = protetor de tela (bloco 7 do clone)
         // Voltar no "Todos os apps" volta para a cruz (na cruz, Voltar não faz nada).
         // Com uma pasta aberta, Voltar fecha só a pasta (as prateleiras voltam com o foco nela).

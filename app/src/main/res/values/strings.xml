@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Launcher remote keys (remappable Netflix/YouTube buttons) and the PC-free pairing window.</string>
+    <string name="descricao_autoriza_shizuku">Remote keys (HOME and remappable buttons); which app is in front (name only) to keep Sofaly as home and apply PIN locks, bedtime and kids’ limits; HOME, BACK and lock screen. Only when you or an assistant you connected ask: screenshot, screen text, tap and type. Reads the pairing code during PC-free pairing.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">connected</string>
     <string name="cfg_vpn_desconectada">disconnected</string>

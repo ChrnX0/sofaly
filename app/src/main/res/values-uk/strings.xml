@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Клавіші пульта для лаунчера (кнопки Netflix/YouTube можна перепризначити) і вікно сполучення без ПК.</string>
+    <string name="descricao_autoriza_shizuku">Кнопки пульта (HOME і кнопки з перепризначенням); який застосунок на передньому плані (лише назва), щоб Sofaly лишався головним екраном і працювали блокування PIN-кодом, час сну та дитячі обмеження; HOME, НАЗАД і блокування екрана. Лише на запит ваш або підключеного помічника: знімок екрана, текст екрана, дотик і введення. Читає код сполучення під час сполучення без ПК.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">підключено</string>
     <string name="cfg_vpn_desconectada">відключено</string>

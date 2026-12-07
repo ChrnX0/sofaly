@@ -3,6 +3,9 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.home.listenWhileAttached
 
 import br.paulo.tvlauncher.player.lembrarRecente
+import br.paulo.tvlauncher.player.LiveLoadPolicy
+import br.paulo.tvlauncher.player.LiveRecusa
+import br.paulo.tvlauncher.player.VodLoadPolicy
 import br.paulo.tvlauncher.player.tocarArquivo
 import br.paulo.tvlauncher.player.voltarAoVivo
 import br.paulo.tvlauncher.cast.CastPlan
@@ -160,7 +163,8 @@ class PlayerActivity : Activity() {
     internal var familias = VariantesCanal.Grupos(emptyList(), emptyMap(), emptyMap())
     internal var tocando: Canal? = null   // o que está tocando: a [atual] com o endereço da variante escolhida
     internal var nivelTocando: VariantesCanal.Nivel? = null
-    private val tentadas = HashSet<String>()   // endereços que já falharam neste canal (erro): pula para outra variante
+    private val tentadas = HashSet<String>()
+    private val recusaTentada = HashSet<String>()   // canais que já tiveram a nova tentativa depois de um 401/403 (LiveRecusa)   // endereços que já falharam neste canal (erro): pula para outra variante
     internal val travadas = QualidadeAuto.Travadas()
     private var jaTocou = false   // o canal já chegou a tocar (só depois disso uma espera conta como travada)
     private var travouEm = 0L     // quando começou a travada de agora (0 = não está travado)
@@ -401,6 +405,7 @@ class PlayerActivity : Activity() {
         arquivo = null; atualizarSelo()   // trocar de canal (ou voltar ao player) é sempre ao vivo
         tentativas = 0
         tentadas.clear(); travadas.zerar()
+        recusaTentada.clear()   // canal novo: a recusa do anterior não conta
         gravarUltimo(c)
         tocar(variante(c))
         mostrarInfo()
@@ -442,7 +447,8 @@ class PlayerActivity : Activity() {
             setMediaMetadata(MediaMetadata.Builder().setTitle(c.nome).setArtist(prog?.titulo).setStation(c.nome).build())
         }.build()
         // FontesPlayer: o mesmo dos filmes (formato que o Media3 não reconhece vai para o libavformat).
-        p.setMediaSource(FontesPlayer.fabrica(dados).createMediaSource(item))
+        p.stop()   // libera a conexão do canal anterior antes de abrir o novo (limite de 1 tela no provedor)
+        p.setMediaSource(FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(LiveLoadPolicy()).createMediaSource(item))
         p.prepare()
         p.playWhenReady = true
     }
@@ -467,7 +473,7 @@ class PlayerActivity : Activity() {
             player?.let { tunel.onState(it, estado) }
             when (estado) {
                 Player.STATE_READY -> {
-                    tentativas = 0; if (android.os.SystemClock.elapsedRealtime() >= avisoReservaAte) esconderAviso()
+                    tentativas = 0; recusaTentada.clear(); if (android.os.SystemClock.elapsedRealtime() >= avisoReservaAte) esconderAviso()
                     tela.removeCallbacks(travadaLonga)
                     jaTocou = true
                     // Por último: se a travada fizer descer de qualidade, o tocar() novo zera o jaTocou de novo.
@@ -516,6 +522,21 @@ class PlayerActivity : Activity() {
                 p.seekToDefaultPosition(); p.prepare(); return
             }
             val c = atual ?: return
+            // O provedor recusou (401/403/512): pedir de novo logo agrava o bloqueio. Para, libera a conexão e tenta UMA vez
+            // depois de 60 s; a segunda recusa encerra com o aviso. Sem variantes nem reserva (é a mesma conta).
+            if (arquivo == null && !deGravacao && LiveRecusa.recusa(VodLoadPolicy.httpStatus(erro))) {
+                p.stop()
+                if (LiveRecusa.tentarDeNovo(c.id, recusaTentada)) {
+                    mostrarAviso(getString(R.string.player_tentando, c.numero))
+                    tela.postDelayed({ if (atual?.id == c.id && arquivo == null) { tentadas.clear(); tocar(variante(c)) } }, LiveRecusa.ESPERA_MS)
+                } else {
+                    cronCanal.cancelar()
+                    mostrarAviso(getString(R.string.player_sem_sinal, c.numero))
+                    avisarFalha(c, erro)
+                    explicarSemSinal(c)
+                }
+                return
+            }
             // Mesmo canal em outra variante: tenta a próxima antes de esperar (o "4K" fora do ar não deixa sem canal).
             if (arquivo == null && !deGravacao) {
                 tocando?.let { tentadas += it.url }

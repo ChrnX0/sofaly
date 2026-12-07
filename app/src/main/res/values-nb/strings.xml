@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Launcherens fjernkontrolltaster (Netflix/YouTube-knapper som kan tilordnes på nytt) og vinduet for paring uten PC.</string>
+    <string name="descricao_autoriza_shizuku">Fjernkontrolltaster (HOME og omprogrammerbare knapper); hvilken app som er foran (bare navnet) for å beholde Sofaly som startskjerm og bruke PIN-låser, leggetid og barnegrenser; HOME, TILBAKE og låse skjermen. Bare når du eller en tilkoblet assistent ber om det: skjermbilde, skjermtekst, trykke og skrive. Leser paringskoden ved paring uten PC.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">tilkoblet</string>
     <string name="cfg_vpn_desconectada">frakoblet</string>

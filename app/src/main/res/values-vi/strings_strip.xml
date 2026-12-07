@@ -26,6 +26,7 @@
     <string name="st_redondos">Tròn</string>
     <string name="st_placa">Tấm kính phía sau</string>
     <string name="st_nome">Tên trên thẻ đang chọn</string>
+    <string name="st_esconder_nomes">Ẩn tên ứng dụng</string>
     <string name="st_sem">Tắt</string>
     <string name="st_com">Bật</string>
     <string name="st_fundo">Hình nền</string>

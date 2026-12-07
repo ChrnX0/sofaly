@@ -8,6 +8,7 @@ import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
 import java.net.SocketTimeoutException
+import java.net.URLDecoder
 import java.net.URLEncoder
 import org.json.JSONObject
 import kotlinx.serialization.json.JsonObject
@@ -208,10 +209,35 @@ object Jellyfin {
     // ---------------------------------------------------------------- 4. tocar
 
     /** jellyfin://<conta>/<item> -> o endereço do arquivo original (sem converter: o Chromecast toca quase tudo). */
-    fun urlTocar(c: ContaMidia, item: String, audio: Boolean): String =
-        "${c.servidor}/${if (audio) "Audio" else "Videos"}/${enc(item)}/stream?static=true&api_key=${enc(c.token)}"
+    fun urlTocar(c: ContaMidia, item: String, audio: Boolean, fonte: String? = null): String =
+        "${c.servidor}/${if (audio) "Audio" else "Videos"}/${enc(item)}/stream?static=true&api_key=${enc(c.token)}" +
+            (if (fonte != null) "&MediaSourceId=${enc(fonte)}" else "")
 
-    data class Alvo(val conta: String, val item: String, val audio: Boolean)
+    /** [fonte] = a versão escolhida do arquivo (MediaSourceId); null = a que o servidor escolher (VersoesArquivo). */
+    data class Alvo(val conta: String, val item: String, val audio: Boolean, val fonte: String? = null)
+
+    /** jellyfin://<conta>/<item>?s=<fonte>: o endereço de uma versão do arquivo. Fonte só com letras, números e "-". */
+    fun uriFonte(conta: String, item: String, fonte: String) = "jellyfin://$conta/$item?s=${enc(fonte)}"
+
+    /** As versões do arquivo de [item] (uma única, ou nenhuma, = lista vazia: toca direto). Pedido pequeno, só na hora de tocar. */
+    fun versoes(c: ContaMidia, item: String, aparelho: String): List<VersoesArquivo.Versao> {
+        if (item.isEmpty() || !item.all { it.isLetterOrDigit() || it == '-' }) return emptyList()
+        val texto = pedir("${c.servidor}/Users/${c.usuarioId}/Items/${enc(item)}?Fields=MediaSources", cabecalho(aparelho, c.token))
+        return lerVersoes(texto, c.id, item)
+    }
+
+    fun lerVersoes(texto: String, conta: String, item: String): List<VersoesArquivo.Versao> {
+        val fontes = TmdbJson.top(texto, JellyfinSourcesItem.serializer())?.sources.orEmpty().filterNotNull()
+        if (fontes.size < 2) return emptyList()
+        val l = fontes.mapNotNull { f ->
+            val id = f.id.orEmpty().takeIf { it.isNotEmpty() && it.all { ch -> ch.isLetterOrDigit() || ch == '-' } } ?: return@mapNotNull null
+            val video = f.streams.orEmpty().filterNotNull().firstOrNull { it.type == "Video" }
+            val rotulo = VersoesArquivo.rotulo(VersoesArquivo.resolucao(video?.height), video?.codec, f.container,
+                VersoesArquivo.taxa(f.bitrate), VersoesArquivo.tamanho(f.size), f.name.orEmpty().ifEmpty { "?" })
+            VersoesArquivo.Versao(rotulo, uriFonte(conta, item, id))
+        }
+        return if (VersoesArquivo.perguntar(l)) VersoesArquivo.distintas(l) else emptyList()
+    }
 
     // ---------------------------------------------------------------- 5. contar ao servidor o que foi assistido
 
@@ -234,13 +260,15 @@ object Jellyfin {
     /** jellyfin://<conta>/<item>[/audio]. Id do item só com letras, números e "-" (o Jellyfin usa hexadecimal). */
     fun lerUri(uri: String): Alvo? {
         if (!uri.startsWith("jellyfin://")) return null
-        val partes = uri.substring(11).split('/')
+        val fonte = uri.substringAfter("?s=", "").takeIf { it.isNotEmpty() }?.let { runCatching { URLDecoder.decode(it, "UTF-8") }.getOrNull() ?: return null }
+        if (fonte != null && !fonte.all { it.isLetterOrDigit() || it == '-' }) return null
+        val partes = uri.substring(11).substringBefore('?').split('/')
         if (partes.size !in 2..3) return null
         val (conta, item) = partes
         val audio = partes.getOrNull(2) == "audio"
         if (partes.size == 3 && !audio) return null
         if (conta.isEmpty() || item.isEmpty() || !item.all { it.isLetterOrDigit() || it == '-' }) return null
-        return Alvo(conta, item, audio)
+        return Alvo(conta, item, audio, fonte)
     }
 
     // ---------------------------------------------------------------- HTTP

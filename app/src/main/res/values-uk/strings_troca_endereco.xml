@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Змінити адресу сервера</string>
+    <string name="cl_trocar_endereco_det">Обране, «Продовжити перегляд» і порядок збережуться. Логін і пароль не змінюються.</string>
+    <string name="cl_trocar_endereco_titulo">Нова адреса для «%1$s»</string>
+    <string name="cl_trocar_endereco_ok">Змінити</string>
+    <string name="cl_trocar_endereco_erro">Адресу не змінено: %1$s</string>
+</resources>

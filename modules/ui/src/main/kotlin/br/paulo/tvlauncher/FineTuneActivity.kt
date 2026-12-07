@@ -238,6 +238,7 @@ class FineTuneActivity : Activity() {
             Ajuste(R.string.st_anim_mundo, { getString(animsMundo[o().worldAnim.ordinal]) }) { p -> getString(animsMundo[gira(S.KEY_WORLD_ANIM, o().worldAnim.ordinal, 3, p)]) },
             Ajuste(R.string.st_placa, { getString(simNao[if (o().glass) 1 else 0]) }) { p -> getString(simNao[gira(S.KEY_GLASS, if (o().glass) 1 else 0, 2, p)]) },
             Ajuste(R.string.st_nome, { getString(simNao[if (o().name) 1 else 0]) }) { p -> getString(simNao[gira(S.KEY_NAME, if (o().name) 1 else 0, 2, p)]) },
+            Ajuste(R.string.st_esconder_nomes, { getString(simNao[if (o().hideLabels) 1 else 0]) }) { p -> getString(simNao[gira(S.KEY_HIDE_LABELS, if (o().hideLabels) 1 else 0, 2, p)]) },
         )
     }
 

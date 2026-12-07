@@ -2,7 +2,7 @@
 <resources>
     <!-- Aparece nas Configurações de acessibilidade da TV. Até 04/11/2026 dizia "Aprova sozinho os pedidos... ao
          Shizuku" (função antiga, removida em 03/11). -->
-    <string name="descricao_autoriza_shizuku">Teclas do controle do launcher (botões Netflix/YouTube remapeáveis) e janela de pareamento sem PC.</string>
+    <string name="descricao_autoriza_shizuku">Teclas do controle (HOME e botões remapeáveis); qual app está na frente (só o nome) para manter a Sofaly como início e aplicar travas por PIN, hora de dormir e limites das crianças; HOME, VOLTAR e bloquear a tela. Só quando você ou um assistente que você conectou pedir: foto da tela, texto da tela, tocar e digitar. Lê o código de pareamento no pareamento sem PC.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">conectada</string>
     <string name="cfg_vpn_desconectada">desconectada</string>

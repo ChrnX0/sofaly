@@ -149,6 +149,26 @@ object PlayerArmazem {
     }
 
     /**
+     * Troca só o endereço (servidor Xtream ou link M3U) de uma conta (07/12/2026: o provedor mudou de endereço; apagar e
+     * recriar perdia favoritos e "Continuar", porque o id da conta mudava). Mantém id, nome, usuário, senha, guias,
+     * reservas (menos o que virou principal) e a ordem. A lista guardada fica para mostrar, mas envelhece para baixar de
+     * novo; o aviso de servidor fora some até falhar de novo.
+     */
+    fun trocarEndereco(ctx: Context, id: String, novo: String): Result<FonteTv> {
+        val r = mudarContas(ctx, Result.failure(IllegalStateException("não consegui ler as contas salvas"))) { atuais ->
+            val f = atuais.firstOrNull { it.id == id } ?: return@mudarContas Result.failure(IllegalArgumentException("a conta não existe mais"))
+            val reservas = f.reservas.filter { it != novo.trim() && Xtream.normalizarServidor(it) != Xtream.normalizarServidor(novo) }
+            val nova = PlayerDados.criar(f.id, f.nome, f.tipo, novo, f.usuario, f.senha, f.guia, reservas.joinToString(","), f.guiaExtra)
+                .getOrElse { return@mudarContas Result.failure(it) }
+            if (nova.endereco == f.endereco) Result.failure(IllegalArgumentException("é o mesmo endereço"))
+            else if (gravar(ctx, atuais.map { if (it.id == id) nova else it })) Result.success(nova)
+            else Result.failure(IllegalStateException("não consegui gravar"))
+        }
+        r.onSuccess { PlayerCarga.envelhecerCache(ctx, id); ServidorSaude.deuCerto(ctx, id) }
+        return r
+    }
+
+    /**
      * Vencimento de cada lista (só nome e data, sem senha nem endereço), gravado a cada login pelo PlayerCarga, para a
      * HOME avisar antes de vencer sem precisar de rede. expiraEm null = a lista não informa: sai do arquivo.
      */
@@ -327,6 +347,22 @@ object PlayerArmazem {
         o.remove(tipo)
         gravarArquivo(ctx, "capas_home.json", o.toString())
         return true
+    }
+
+    /** Séries que a pessoa tirou do Continuar à mão, com o último episódio daquela hora (o Trakt só as traz de volta se for além). */
+    fun seriesTiradas(ctx: Context): Map<String, Pair<Int, Int>> = Series.tiradasDeJson(lerDoPerfil(ctx, "series_tirados.json"))
+    @Synchronized
+    fun lembrarTirada(ctx: Context, serieChave: String, ultimo: UltimoEpisodio) =
+        gravarNoPerfil(ctx, "series_tirados.json", Series.tiradasParaJson((seriesTiradas(ctx) - serieChave) + (serieChave to (ultimo.temporada to ultimo.numero))))
+
+    /** O histórico por título (HistoricoEstavel), por perfil: sobrevive à troca de conta IPTV. */
+    fun historicoEstavel(ctx: Context): List<HistoricoEstavel.Entrada> = HistoricoEstavel.deJson(lerDoPerfil(ctx, "historico_estavel.json"))
+    fun definirHistoricoEstavel(ctx: Context, l: List<HistoricoEstavel.Entrada>) = gravarNoPerfil(ctx, "historico_estavel.json", HistoricoEstavel.paraJson(l))
+    /** Muda quando o arquivo do livro muda (tamanho + data): a passada de [HistoricoEstavel] só roda de novo se algo mudou. */
+    fun assinaturaLivro(ctx: Context): Int {
+        val pasta = pasta(ctx)
+        val f = File(pasta, PerfilDados.nomeLeitura("historico_estavel.json", PerfilDados.chaveAtiva(ctx)) { File(pasta, it).exists() })
+        return (f.length() * 31 + f.lastModified()).hashCode()
     }
 
     /** Quantos episódios de cada série já foram vistos (chave = Serie.chave), para a etiqueta e os "Assistidos". */

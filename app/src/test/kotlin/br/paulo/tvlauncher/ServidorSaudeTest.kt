@@ -161,6 +161,7 @@ class ServidorSaudeTest {
         botao.performClick()
         val aberta = shadowOf(act).nextStartedActivity
         assertEquals(TvScreens.CONFIG_TAB_ACCOUNT, aberta.getIntExtra(TvScreens.CONFIG_EXTRA_TAB, -1))
+        assertEquals("o botão leva à troca de endereço da conta", "id", aberta.getStringExtra(TvScreens.CONFIG_EXTRA_TROCAR_CONTA))
         FaixaServidorFora.mostrar(faixa, emptyList())
         assertEquals(View.GONE, faixa.visibility)
     }

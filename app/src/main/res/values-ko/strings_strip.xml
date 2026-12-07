@@ -26,6 +26,7 @@
     <string name="st_redondos">둥근</string>
     <string name="st_placa">뒤 유리판</string>
     <string name="st_nome">선택한 카드에 이름</string>
+    <string name="st_esconder_nomes">앱 이름 숨기기</string>
     <string name="st_sem">끔</string>
     <string name="st_com">켬</string>
     <string name="st_fundo">배경</string>
