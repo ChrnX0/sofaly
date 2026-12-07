@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Använda Androids tillgänglighetstjänst?</string>
-    <string name="acc_aviso_texto">Sofaly ber tillgänglighetstjänsten om två saker: se knapptrycken på din fjärrkontroll, så att HOME och långa tryck öppnar Sofaly i stället för Googles launcher, och märka vilken app eller skärm som öppnas (bara namnet). Om du ber om det från hemmets webbpanel kan den också ta en bild av tv-skärmen och visa på din telefon. Den läser inte andra appars text och sparar eller skickar inte dina knapptryck. Du kan stänga av den när som helst i tillgänglighetsinställningarna.</string>
+    <string name="acc_aviso_texto">Sofaly ber tillgänglighetstjänsten om detta: att se knapptryck på din fjärrkontroll, så att HOME och långa tryck öppnar Sofaly i stället för Googles launcher; att se vilken app eller skärm som är i förgrunden (bara namnet), så att PIN-lås, läggdags och barngränser fungerar; och att trycka HOME eller TILLBAKA och låsa skärmen åt dig. Bara när du ber om det i webbpanelen, eller en AI-assistent du anslutit ber om det, kan den också ta en bild av skärmen, läsa texten på den och trycka eller skriva åt dig. Vid koppling utan dator läser den kopplingskoden i Inställningar. Den sparar eller skickar inte dina knapptryck och läser i övrigt inte andra appar. Du kan stänga av den när som helst i tillgänglighetsinställningarna.</string>
     <string name="acc_aviso_sim">Jag godkänner</string>
     <string name="acc_aviso_nao">Inte nu</string>
     <string name="acc_aviso_onde">I listan som öppnas: gå ner till ”%1$s” och slå på det.</string>

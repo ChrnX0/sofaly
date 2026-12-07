@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (in) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Tombol remote launcher (tombol Netflix/YouTube bisa diatur ulang) dan jendela pemasangan tanpa PC.</string>
+    <string name="descricao_autoriza_shizuku">Tombol remote (HOME dan tombol yang dapat dipetakan ulang); aplikasi mana yang di depan (hanya nama) agar Sofaly tetap jadi layar utama dan penguncian PIN, waktu tidur, serta batas anak berlaku; HOME, KEMBALI, dan kunci layar. Hanya saat Anda atau asisten yang Anda hubungkan memintanya: tangkapan layar, teks layar, mengetuk dan mengetik. Membaca kode pemasangan saat memasangkan tanpa PC.</string>
     <string name="cfg_vpn_conectada">terhubung</string>
     <string name="cfg_vpn_desconectada">terputus</string>
     <string name="cfg_titulo">Setelan</string>

@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Gunakan layanan Aksesibilitas Android?</string>
-    <string name="acc_aviso_texto">Sofaly meminta layanan Aksesibilitas dua hal: melihat tombol remote yang ditekan, agar HOME dan tombol tekan lama membuka Sofaly, bukan launcher Google, serta mengetahui aplikasi atau layar apa yang terbuka (hanya namanya). Jika Anda memintanya dari panel web rumah, layanan ini juga bisa memotret layar TV untuk ditampilkan di ponsel Anda. Layanan ini tidak membaca teks aplikasi lain dan tidak menyimpan atau mengirim tombol yang Anda tekan. Anda bisa mematikannya kapan saja di pengaturan Aksesibilitas.</string>
+    <string name="acc_aviso_texto">Sofaly meminta layanan Aksesibilitas untuk hal-hal ini: melihat penekanan tombol remote Anda, agar HOME dan tekan lama membuka Sofaly, bukan launcher Google; mengetahui aplikasi atau layar mana yang di depan (hanya namanya), agar penguncian PIN, waktu tidur, dan batas anak berfungsi; serta menekan HOME atau KEMBALI dan mengunci layar untuk Anda. Hanya saat Anda meminta dari panel web, atau asisten AI yang Anda hubungkan meminta, ia juga dapat mengambil gambar layar, membaca teksnya, dan mengetuk atau mengetik untuk Anda. Saat memasangkan tanpa PC, ia membaca kode pemasangan di Pengaturan. Ia tidak menyimpan atau mengirim penekanan tombol Anda dan, selain itu, tidak membaca aplikasi lain. Anda dapat mematikannya kapan saja di pengaturan Aksesibilitas.</string>
     <string name="acc_aviso_sim">Saya setuju</string>
     <string name="acc_aviso_nao">Nanti saja</string>
     <string name="acc_aviso_onde">Di daftar yang terbuka, gulir ke bawah ke “%1$s” lalu aktifkan.</string>

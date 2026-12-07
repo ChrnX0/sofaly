@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Tlačítka ovladače launcheru (přemapovatelná tlačítka Netflix/YouTube) a okno párování bez PC.</string>
+    <string name="descricao_autoriza_shizuku">Tlačítka ovladače (HOME a přiřaditelná tlačítka); která aplikace je v popředí (jen název), aby Sofaly zůstala domovskou obrazovkou a fungovaly zámky PINem, čas spánku a limity pro děti; HOME, ZPĚT a zamčení obrazovky. Jen když o to požádáte vy nebo připojený asistent: snímek obrazovky, text na obrazovce, klepnutí a psaní. Při párování bez počítače čte párovací kód.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">připojeno</string>
     <string name="cfg_vpn_desconectada">odpojeno</string>

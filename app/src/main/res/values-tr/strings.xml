@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (tr) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Launcher kumanda tuşları (yeniden atanabilir Netflix/YouTube tuşları) ve bilgisayarsız eşleştirme penceresi.</string>
+    <string name="descricao_autoriza_shizuku">Kumanda tuşları (HOME ve yeniden atanabilir düğmeler); hangi uygulamanın önde olduğu (yalnızca ad), Sofaly’nin ana ekran kalması ve PIN kilitleri, yatma saati ile çocuk sınırlarının çalışması için; HOME, GERİ ve ekranı kilitleme. Yalnızca siz veya bağladığınız bir asistan isterse: ekran görüntüsü, ekran metni, dokunma ve yazma. PC’siz eşleştirmede eşleştirme kodunu okur.</string>
     <string name="cfg_vpn_conectada">bağlı</string>
     <string name="cfg_vpn_desconectada">bağlı değil</string>
     <string name="cfg_titulo">Ayarlar</string>

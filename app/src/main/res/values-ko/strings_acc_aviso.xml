@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Android 접근성 서비스를 사용할까요?</string>
-    <string name="acc_aviso_texto">Sofaly는 접근성 서비스에 두 가지를 요청합니다. 리모컨 버튼 입력을 보아 HOME과 길게 누르는 버튼이 Google 런처 대신 Sofaly를 열게 하는 것, 그리고 어떤 앱이나 화면이 열렸는지(이름만) 알아차리는 것입니다. 집 웹 패널에서 요청하면 TV 화면을 촬영해 휴대폰에 보여 줄 수도 있습니다. 다른 앱의 글자는 읽지 않으며 누른 버튼을 저장하거나 보내지 않습니다. 접근성 설정에서 언제든 끌 수 있습니다.</string>
+    <string name="acc_aviso_texto">Sofaly는 접근성 서비스에 다음을 요청합니다. 리모컨의 키 입력을 보아 HOME과 길게 누르기가 Google 런처 대신 Sofaly를 열게 하고, 어떤 앱이나 화면이 앞에 있는지(이름만) 알아 PIN 잠금, 취침 시간, 자녀 제한이 작동하게 하며, 대신 HOME이나 뒤로를 누르고 화면을 잠급니다. 웹 패널에서 요청하거나 연결한 AI 어시스턴트가 요청할 때만 화면 사진을 찍고, 화면의 텍스트를 읽고, 대신 탭하거나 입력할 수 있습니다. PC 없는 페어링 중에는 설정에서 페어링 코드를 읽습니다. 키 입력을 저장하거나 보내지 않으며, 이 외에는 다른 앱을 읽지 않습니다. 접근성 설정에서 언제든지 끌 수 있습니다.</string>
     <string name="acc_aviso_sim">동의합니다</string>
     <string name="acc_aviso_nao">나중에</string>
     <string name="acc_aviso_onde">열리는 목록에서 ‘%1$s’까지 내려가서 켜 주세요.</string>

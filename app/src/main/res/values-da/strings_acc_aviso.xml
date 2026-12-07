@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Bruge Androids tilgængelighedstjeneste?</string>
-    <string name="acc_aviso_texto">Sofaly beder tilgængelighedstjenesten om to ting: at se tastetrykkene på din fjernbetjening, så HOME og lange tryk åbner Sofaly i stedet for Googles launcher, og at bemærke hvilken app eller skærm der åbner (kun navnet). Hvis du beder om det fra hjemmets webpanel, kan den også tage et billede af tv-skærmen og vise det på din telefon. Den læser ikke andre apps tekst og gemmer eller sender ikke dine tastetryk. Du kan slå den fra når som helst i tilgængelighedsindstillingerne.</string>
+    <string name="acc_aviso_texto">Sofaly beder tilgængelighedstjenesten om dette: at se tastetrykkene på din fjernbetjening, så HOME og lange tryk åbner Sofaly i stedet for Googles launcher; at bemærke hvilken app eller skærm der er forrest (kun navnet), så PIN-låse, sengetid og børnegrænser virker; og at trykke HOME eller TILBAGE og låse skærmen for dig. Kun når du beder om det i webpanelet, eller en AI-assistent, du har tilsluttet, beder om det, kan den også tage et billede af skærmen, læse teksten og trykke eller skrive for dig. Ved parring uden pc læser den parringskoden i Indstillinger. Den gemmer eller sender ikke dine tastetryk og læser ellers ikke andre apps. Du kan slå den fra når som helst i tilgængelighedsindstillingerne.</string>
     <string name="acc_aviso_sim">Jeg accepterer</string>
     <string name="acc_aviso_nao">Ikke nu</string>
     <string name="acc_aviso_onde">I listen, der åbnes, skal du gå ned til “%1$s” og slå det til.</string>

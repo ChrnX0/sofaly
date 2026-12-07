@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (hi) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">लॉन्चर की रिमोट कुंजियाँ (Netflix/YouTube बटन बदले जा सकते हैं) और बिना PC के पेयरिंग वाली विंडो।</string>
+    <string name="descricao_autoriza_shizuku">रिमोट की कुंजियाँ (HOME और दोबारा सौंपे जा सकने वाले बटन); कौन-सा ऐप सामने है (सिर्फ़ नाम), ताकि Sofaly होम बना रहे और PIN लॉक, सोने का समय और बच्चों की सीमाएँ लागू हों; HOME, वापस और स्क्रीन लॉक। सिर्फ़ तब जब आप या आपका जोड़ा हुआ असिस्टेंट कहे: स्क्रीनशॉट, स्क्रीन का टेक्स्ट, टैप और टाइप। बिना PC जोड़ने पर पेयरिंग कोड पढ़ता है।</string>
     <string name="cfg_vpn_conectada">कनेक्टेड</string>
     <string name="cfg_vpn_desconectada">डिस्कनेक्टेड</string>
     <string name="cfg_titulo">सेटिंग्स</string>

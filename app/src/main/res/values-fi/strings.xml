@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Launcherin kaukosäätimen näppäimet (uudelleen määritettävät Netflix-/YouTube-painikkeet) ja ilman PC:tä tehtävän parituksen ikkuna.</string>
+    <string name="descricao_autoriza_shizuku">Kaukosäätimen näppäimet (HOME ja uudelleenmääritettävät painikkeet); mikä sovellus on edessä (vain nimi), jotta Sofaly pysyy aloitusnäkymänä ja PIN-lukot, nukkumaanmenoaika ja lapsirajat toimivat; HOME, TAKAISIN ja näytön lukitus. Vain kun sinä tai yhdistämäsi avustaja pyytää: kuvakaappaus, näytön teksti, napautus ja kirjoitus. Lukee pariliitoskoodin ilman tietokonetta tehtävässä pariliitoksessa.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">yhdistetty</string>
     <string name="cfg_vpn_desconectada">ei yhteyttä</string>

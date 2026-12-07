@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Launcherns fjärrkontrollknappar (Netflix-/YouTube-knappar som kan ändras) och kopplingsfönstret utan dator.</string>
+    <string name="descricao_autoriza_shizuku">Fjärrkontrollens knappar (HOME och omprogrammerbara knappar); vilken app som är i förgrunden (bara namnet) för att behålla Sofaly som startskärm och tillämpa PIN-lås, läggdags och barngränser; HOME, TILLBAKA och skärmlås. Bara när du eller en ansluten assistent ber om det: skärmdump, skärmtext, trycka och skriva. Läser kopplingskoden vid koppling utan dator.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">ansluten</string>
     <string name="cfg_vpn_desconectada">frånkopplad</string>

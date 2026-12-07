@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Κουμπιά τηλεχειριστηρίου του launcher (κουμπιά Netflix/YouTube με νέα αντιστοίχιση) και το παράθυρο σύζευξης χωρίς υπολογιστή.</string>
+    <string name="descricao_autoriza_shizuku">Πλήκτρα τηλεχειριστηρίου (HOME και κουμπιά που αντιστοιχίζονται); ποια εφαρμογή είναι μπροστά (μόνο το όνομα) για να μένει το Sofaly αρχική οθόνη και να ισχύουν τα κλειδώματα PIN, η ώρα ύπνου και τα όρια για παιδιά; HOME, ΠΙΣΩ και κλείδωμα οθόνης. Μόνο όταν το ζητήσετε εσείς ή βοηθός που συνδέσατε: στιγμιότυπο, κείμενο οθόνης, πάτημα και πληκτρολόγηση. Διαβάζει τον κωδικό σύζευξης στη σύζευξη χωρίς υπολογιστή.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">συνδεδεμένο</string>
     <string name="cfg_vpn_desconectada">αποσυνδεδεμένο</string>

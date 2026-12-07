@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (fr) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Touches de la télécommande du launcher (boutons Netflix/YouTube reprogrammables) et fenêtre d’appairage sans PC.</string>
+    <string name="descricao_autoriza_shizuku">Touches de la télécommande (HOME et boutons reprogrammables) ; quelle appli est au premier plan (nom seulement) pour garder Sofaly comme accueil et appliquer verrous par code PIN, heure du coucher et limites enfants ; HOME, RETOUR et verrouillage de l’écran. Seulement à votre demande ou celle d’un assistant connecté : capture d’écran, texte de l’écran, toucher et saisir. Lit le code d’appairage lors de l’appairage sans PC.</string>
     <string name="cfg_vpn_conectada">connecté</string>
     <string name="cfg_vpn_desconectada">déconnecté</string>
     <string name="cfg_titulo">Paramètres</string>

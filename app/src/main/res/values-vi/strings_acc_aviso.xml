@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Dùng dịch vụ Hỗ trợ tiếp cận của Android?</string>
-    <string name="acc_aviso_texto">Sofaly xin dịch vụ Hỗ trợ tiếp cận hai việc: xem các phím bạn bấm trên điều khiển, để HOME và các phím bấm giữ mở Sofaly thay vì launcher của Google, và nhận biết ứng dụng hay màn hình nào vừa mở (chỉ tên). Nếu bạn yêu cầu từ bảng web của nhà, dịch vụ cũng có thể chụp màn hình TV để hiện trên điện thoại của bạn. Dịch vụ không đọc chữ của ứng dụng khác và không lưu hay gửi các phím bạn bấm. Bạn có thể tắt bất cứ lúc nào trong cài đặt Hỗ trợ tiếp cận.</string>
+    <string name="acc_aviso_texto">Sofaly yêu cầu dịch vụ Hỗ trợ tiếp cận những việc sau: thấy các phím bạn bấm trên điều khiển, để HOME và phím giữ lâu mở Sofaly thay vì launcher của Google; nhận biết ứng dụng hoặc màn hình nào đang ở phía trước (chỉ tên), để khóa PIN, giờ đi ngủ và giới hạn cho trẻ hoạt động; và bấm HOME hoặc QUAY LẠI, khóa màn hình giúp bạn. Chỉ khi bạn yêu cầu từ bảng điều khiển web, hoặc trợ lý AI bạn đã kết nối yêu cầu, dịch vụ mới có thể chụp ảnh màn hình, đọc chữ trên đó, chạm hoặc gõ giúp bạn. Khi ghép nối không cần PC, dịch vụ đọc mã ghép nối trong Cài đặt. Dịch vụ không lưu hay gửi các phím bạn bấm và ngoài ra không đọc ứng dụng khác. Bạn có thể tắt bất cứ lúc nào trong cài đặt Hỗ trợ tiếp cận.</string>
     <string name="acc_aviso_sim">Tôi đồng ý</string>
     <string name="acc_aviso_nao">Để sau</string>
     <string name="acc_aviso_onde">Trong danh sách hiện ra, kéo xuống “%1$s” và bật lên.</string>

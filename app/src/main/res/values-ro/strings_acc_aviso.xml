@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Folosiți serviciul de accesibilitate Android?</string>
-    <string name="acc_aviso_texto">Sofaly cere serviciului de accesibilitate două lucruri: să vadă apăsările de taste ale telecomenzii, astfel încât HOME și tastele apăsate lung să deschidă Sofaly în loc de launcherul Google, și să observe ce aplicație sau ecran se deschide (doar numele). Dacă cereți din panoul web al casei, poate face și o fotografie a ecranului TV pentru a o arăta pe telefon. Nu citește textul altor aplicații și nu salvează și nu trimite apăsările de taste. Îl puteți opri oricând din setările de accesibilitate.</string>
+    <string name="acc_aviso_texto">Sofaly cere serviciului de Accesibilitate aceste lucruri: să vadă apăsările de pe telecomandă, ca HOME și apăsările lungi să deschidă Sofaly în loc de launcherul Google; să observe ce aplicație sau ecran este în față (doar numele), ca blocările cu PIN, ora de culcare și limitele pentru copii să funcționeze; și să apese HOME sau ÎNAPOI și să blocheze ecranul pentru tine. Doar când ceri din panoul web sau cere un asistent AI conectat de tine, poate și să facă o captură a ecranului, să citească textul de pe el și să atingă sau să scrie pentru tine. La asocierea fără PC citește codul de asociere în Setări. Nu stochează și nu trimite apăsările tale și, în afară de asta, nu citește alte aplicații. O poți opri oricând din setările de Accesibilitate.</string>
     <string name="acc_aviso_sim">Sunt de acord</string>
     <string name="acc_aviso_nao">Nu acum</string>
     <string name="acc_aviso_onde">În lista care se deschide, coboară până la „%1$s” și activează.</string>
