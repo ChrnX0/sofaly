@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import android.content.Context
+import br.paulo.tvlauncher.takeSafe
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -245,7 +246,7 @@ object HistoricoEstavel {
             if (e.recebeu.isNotEmpty()) put("r", JSONArray(e.recebeu.toList()))
             e.pos?.let { put("p", JSONArray().put(it.ms).put(it.duracao).put(it.quando)) }
             if (e.tipo == 'e') put("te", e.temporada).put("ne", e.numero)
-            e.ultimo?.let { put("u", JSONArray().put(it.episodioId).put(it.temporada).put(it.numero).put(it.titulo.take(120)).put(it.extensao).put(it.quando)) }
+            e.ultimo?.let { put("u", JSONArray().put(it.episodioId).put(it.temporada).put(it.numero).put(it.titulo.takeSafe(120)).put(it.extensao).put(it.quando)) }
             e.progresso?.let { put("g", JSONArray().put(it.vistos).put(it.total).put(it.atualizada).put(it.concluidaCom).put(it.temporadasConcluida).put(it.temporadas)) }
         })
     }.toString()
