@@ -93,6 +93,8 @@ tasks.withType<Test>().configureEach {
     // O HttpURLConnection do Java descarta em silêncio o cabeçalho Origin (lista de "restritos"); o do Android (OkHttp)
     // manda. Sem isto, os testes de fluxo (fluxos/) não veriam o Origin que o painel da TV exige num POST (03/12/2026).
     systemProperty("sun.net.http.allowRestrictedHeaders", "true")
+    // Pilha inteira de quem falha, sempre: a curta do CI escondia a origem do NPE do FullPanelTest (07/12/2026).
+    testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
     if (!project.hasProperty("telas")) exclude("br/paulo/onetv/celular/telas/**")
     else {
         filter { includeTestsMatching("br.paulo.onetv.celular.telas.*") }

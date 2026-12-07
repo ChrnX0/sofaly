@@ -37,7 +37,7 @@ class TransmitirActivityTest {
     private fun s(id: Int, vararg a: Any) = app.getString(id, *a)
     private var tv: TvFalsa? = null
 
-    @After fun parar() { tv?.parar() }
+    @After fun parar() { TvFalsa.drenar(); tv?.parar() }
 
     private fun textos(v: View): List<TextView> = when (v) {
         is TextView -> listOf(v)

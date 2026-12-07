@@ -17,6 +17,7 @@ import android.webkit.WebView
 import android.widget.TextView
 import br.paulo.onetv.celular.ChaveAparelho
 import br.paulo.onetv.celular.ControleActivity
+import br.paulo.onetv.celular.ForaDeCasa
 import br.paulo.onetv.celular.PainelActivity
 import br.paulo.onetv.celular.Pareamento
 import br.paulo.onetv.celular.R
@@ -59,7 +60,7 @@ class FullPanelTest {
     private val base = "https://127.0.0.1:8444/"
     private val chave = "c3".repeat(32)
 
-    @After fun parar() { tvFalsa?.parar() }
+    @After fun parar() { TvFalsa.drenar(); tvFalsa?.parar() }
 
     // ------------------------------------------------------------------ ajudas
 
@@ -155,6 +156,24 @@ class FullPanelTest {
             Intent(app, ControleActivity::class.java).putExtra(ControleActivity.EXTRA_CHAVE, Pareamento.chave(tv))).setup().get()
         comTexto(c, "Painel completo").performClick()
         assertEquals(PainelActivity::class.java.name, shadowOf(c).nextStartedActivity?.component?.className)
+    }
+
+    /**
+     * O pedido de 2 s da ControleActivity ainda está no ar quando o teste acaba; [TvFalsa.drenar] espera a resposta e
+     * roda o que ela pôs na fila da tela ainda neste teste. Sem isso ela rodava ao montar o teste seguinte, antes de
+     * existir ActivityThread (NPE do reentersWithDeviceKey na main, 07/12/2026).
+     */
+    @Test fun leavesNoTvRequestForTheNextTest() {
+        tvFalsa = TvFalsa().also { it.responder("/api/estado", """{"logado":true}"""); it.atrasoMs = 400 }
+        val tv = salvar("c0c0c00b")
+        val c = Robolectric.buildActivity(ControleActivity::class.java,
+            Intent(app, ControleActivity::class.java).putExtra(ControleActivity.EXTRA_CHAVE, Pareamento.chave(tv))).setup().get()
+        fun noAr() = Thread.getAllStackTraces().keys.count { it.name == "ApiTv" && it.isAlive }
+        assertTrue("o pedido devia estar no ar no fim do teste", noAr() > 0)
+        assertFalse(ForaDeCasa.jaPerguntou(c, tv))
+        TvFalsa.drenar()
+        assertEquals(0, noAr())
+        assertTrue("a resposta devia ter rodado ainda neste teste", ForaDeCasa.jaPerguntou(c, tv))
     }
 
     // ------------------------------------------------------------------ 406: sessão caída e chave de aparelho

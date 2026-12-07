@@ -59,7 +59,7 @@ class ParearPeloQrTest {
     /** PackageManager.ACTION_REQUEST_PERMISSIONS (escondida no SDK): a pergunta de permissão do Android. */
     private val PEDIR_PERMISSAO = "android.content.pm.action.REQUEST_PERMISSIONS"
 
-    @After fun parar() { tvFalsa?.parar() }
+    @After fun parar() { TvFalsa.drenar(); tvFalsa?.parar() }
 
     // ------------------------------------------------------------------ ajudas
 
