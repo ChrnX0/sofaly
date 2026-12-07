@@ -6,7 +6,6 @@
     <string name="live_off">ไม่ได้ออกอากาศตอนนี้</string>
     <string name="live_checking">กำลังตรวจสอบ…</string>
     <string name="live_via_youtube">ถ่ายทอดสดทางการบน YouTube</string>
-    <string name="live_via_direct">สัญญาณทางการ</string>
     <string name="live_via_youtube_app">เปิดในแอป YouTube</string>
     <string name="live_country">ประเทศ</string>
     <string name="live_country_all">ทุกประเทศ</string>

@@ -6,7 +6,6 @@
     <string name="live_off">Сейчас не в эфире</string>
     <string name="live_checking">Проверяем…</string>
     <string name="live_via_youtube">Официальный эфир на YouTube</string>
-    <string name="live_via_direct">Официальный сигнал</string>
     <string name="live_via_youtube_app">Открывается в приложении YouTube</string>
     <string name="live_country">Страна</string>
     <string name="live_country_all">Все страны</string>

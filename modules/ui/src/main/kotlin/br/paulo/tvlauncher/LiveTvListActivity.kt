@@ -44,7 +44,7 @@ class LiveTvListActivity : Activity() {
         val estados = ArrayList<Pair<LiveChannels.Channel, TextView>>()
         val linhas = LinkedHashMap<String, View>()
         for (c in LiveChannels.ordered(local.country, local.language)) {
-            val origem = getString(when { c.hls != null -> R.string.live_via_direct; !c.embeds -> R.string.live_via_youtube_app; else -> R.string.live_via_youtube })
+            val origem = getString(when { !c.embeds -> R.string.live_via_youtube_app; else -> R.string.live_via_youtube })
             val estado = Estilo.texto(this, Estilo.Papel.CORPO, rotulo(LiveStatus.cached(c)))
             linhas[c.id] = Estilo.linhaOpcao(this, c.name, origem, estado).apply {
                 setOnClickListener {
