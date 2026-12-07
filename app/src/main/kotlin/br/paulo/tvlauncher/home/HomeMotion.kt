@@ -183,9 +183,9 @@ internal fun MainActivity.linhasTvCruz(u: PlayerArmazem.Ultimo, agora: Programa?
 /** Refaz a lista da cruz com os dados de agora. Barato: a HomeCruz só recria views quando os ids mudam. */
 internal fun MainActivity.atualizarCruz() {
     val c = cruz ?: return
-    if (!cruzContinuarLido) return
+    if (!continuarCruz.lido) return
     val agora = System.currentTimeMillis()
-    val programa = ultimoTv?.programas?.firstOrNull { it.inicio <= agora && agora < it.fim && it.titulo.isNotBlank() }
+    val programa = continuarCruz.ultimoTv?.programas?.firstOrNull { it.inicio <= agora && agora < it.fim && it.titulo.isNotBlank() }
     fun faltaFilme(f: PlayerArmazem.FichaHome): String? = posicoesHome[f.chave]?.takeIf { it.duracao > 0 && Vod.deveRetomar(it) }
         ?.let { BarraTempo.faltam(this, BarraTempo.duracao(it.duracao - it.ms)) }   // arredonda como a ficha (teste 100%, 23/11/2026: 1 h 35 × 1 h 36)
     // Quanto já foi visto (barra no pé do ícone em Continuar): filme/série pela posição salva; TV, o programa no ar.
@@ -234,7 +234,7 @@ internal fun MainActivity.atualizarCruz() {
     val fixados = fixadosCruz()
     // Barra de progresso real nos apps (Paulo, 30/11/2026: "todos os outros apps também"): onde o app parou, pela sessão
     // de mídia que ele publica (MidiaRecente: YouTube, Netflix, Spotify...). App que não diz a posição fica sem barra.
-    fun progressoDoApp(pacote: String): Float? = midiaCruz.firstOrNull { it.registro.pacote == pacote }?.let { MidiaRecente.progresso(it.registro) }
+    fun progressoDoApp(pacote: String): Float? = continuarCruz.midia.firstOrNull { it.registro.pacote == pacote }?.let { MidiaRecente.progresso(it.registro) }
     fun appsDe(k: CruzLogica.Categoria): List<HomeCruz.Item> =
         arrumar(k, CruzLogica.ordenarApps(porDestino[k].orEmpty(), ultimoUso, frequencia, fixados),
             porDestino[k].orEmpty().associateWith { nomeApp(it, porPacote.getValue(it).nome) }, fixados).map { id -> porPacote.getValue(id).let { app ->
@@ -254,13 +254,13 @@ internal fun MainActivity.atualizarCruz() {
     // o último jogo em Jogar; o último app em Aplicativos. Os itens abaixo são os mesmos de antes, só vão para o mundo certo.
     val doMundo = HashMap<CruzLogica.Categoria, ArrayList<Pair<Long, HomeCruz.Item>>>()
     fun guardar(k: CruzLogica.Categoria, quando: Long, item: HomeCruz.Item) { doMundo.getOrPut(k) { ArrayList() } += quando to item }
-    ultimoTv?.let { u ->
-        guardar(CruzLogica.Categoria.ASSISTIR, ultimoTvEm, HomeCruz.Item("c:tv", getString(R.string.home_card_tv),
+    continuarCruz.ultimoTv?.let { u ->
+        guardar(CruzLogica.Categoria.ASSISTIR, continuarCruz.ultimoTvEm, HomeCruz.Item("c:tv", getString(R.string.home_card_tv),
             CruzLogica.linhas(programa?.titulo, linhasTvCruz(u, programa, agora, comPrograma = false)), icCruz("c:tv", IconeCruz.Tipo.TV), { abrirTv() }, progresso = noAr,
             situacao = situacaoTv(null, linhaAgoraTv(programa, agora, comPrograma = false))))
     }
     val recentes = ArrayList<Pair<Long, HomeCruz.Item>>()
-    if (cruzTemVod) {
+    if (continuarCruz.temVod) {
         fichaSerie?.let { f -> recentes += (posicoesHome[f.chave]?.quando ?: 0L) to HomeCruz.Item("c:serie", getString(R.string.continue_series),
             CruzLogica.linhas(CruzLogica.semMarca(f.titulo), CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), metaFicha(f, serie = true)),
             icCruz("c:serie", IconeCruz.Tipo.SERIES), { abrirCatalogo(SeriesActivity::class.java) }, progresso = visto(f, serie = true),
@@ -271,17 +271,17 @@ internal fun MainActivity.atualizarCruz() {
             icCruz("c:filme", IconeCruz.Tipo.FILMES), { abrirCatalogo(FilmesActivity::class.java) }, progresso = visto(f, serie = false),
             situacao = situacaoParou(null, visto(f, serie = false), faltaFilme(f), faltaFilme(f), "c:filme")) }
     }
-    radioCruz?.let { (r, ouvidaEm) -> recentes += ouvidaEm to HomeCruz.Item("c:radio", getString(R.string.cruz_radio),
+    continuarCruz.radio?.let { (r, ouvidaEm) -> recentes += ouvidaEm to HomeCruz.Item("c:radio", getString(R.string.cruz_radio),
         CruzLogica.linhas(r.nome, quando(ouvidaEm)?.let { getString(R.string.cruz_tocou, it) }),
         icCruz("c:radio", IconeCruz.Tipo.RADIO), { tocarRadioCruz(r) }, situacao = situacaoTocando("radio")?.takeIf { it.texto.contains(r.nome, true) }) }
-    podcastCruz?.let { p -> recentes += p.em to HomeCruz.Item("c:podcast", getString(R.string.continue_podcast),
+    continuarCruz.podcast?.let { p -> recentes += p.em to HomeCruz.Item("c:podcast", getString(R.string.continue_podcast),
         CruzLogica.linhas(p.titulo, p.podcast, faltaPodcast(p), quando(p.em)?.let { getString(R.string.cruz_tocou, it) }),
         icCruz("c:podcast", IconeCruz.Tipo.PODCASTS), { retomarPodcastCruz(p) },
         progresso = fracaoPodcast(p),
         situacao = situacaoTocando("podcast") ?: situacaoParou(null, fracaoPodcast(p), faltaPodcast(p), faltaPodcast(p), "c:podcast")) }
     for ((pacote, item) in jogosRecentes()) recentes += (ultimoUso[pacote] ?: 0L) to HomeCruz.Item("c:jogo:$pacote", getString(R.string.cruz_jogo),
         CruzLogica.linhas(item.nome, quando(ultimoUso[pacote])?.let { getString(R.string.cruz_jogado, it) }), icApp(item), { abrir(pacote) }, opcoes = { menuAppCruz(pacote) })
-    for (m in midiaCruz) {
+    for (m in continuarCruz.midia) {
         val nomeApp = nomeDe(m.registro.pacote)
         recentes += m.registro.quando to HomeCruz.Item("c:midia:${m.registro.pacote}", nomeApp,
             CruzLogica.linhas(m.registro.titulo, m.registro.sub, faltaMidia(m.registro), quando(m.registro.quando)?.let { getString(R.string.cruz_aberto, it) }),
@@ -356,8 +356,8 @@ internal fun MainActivity.atualizarCruz() {
 
     // Assistir: os cards de hoje (TV, Séries, Filmes, Na rede, Addons, plugins), cada um só se o recurso existe.
     val assistir = ArrayList<HomeCruz.Item>()
-    if (cruzTemTv) assistir += HomeCruz.Item("tv", getString(R.string.home_card_tv),
-        (ultimoTv?.let { linhasTvCruz(it, programa, agora, comPrograma = true) } ?: getString(R.string.home_destaque_tv_sub)).split("\n").let { l ->
+    if (continuarCruz.temTv) assistir += HomeCruz.Item("tv", getString(R.string.home_card_tv),
+        (continuarCruz.ultimoTv?.let { linhasTvCruz(it, programa, agora, comPrograma = true) } ?: getString(R.string.home_destaque_tv_sub)).split("\n").let { l ->
             // O jogo do seu time (HomeCards, chave CARTAO_PLACAR) logo depois do canal: as linhas param em 4.
             CruzLogica.linhas(l.first(), jogoCruz?.let { getString(R.string.hc_seu_time, it) }, *l.drop(1).toTypedArray()) },
         icCruz("tv", IconeCruz.Tipo.TV), { abrirTv() }, progresso = noAr,
@@ -366,9 +366,9 @@ internal fun MainActivity.atualizarCruz() {
     // Fora do modo infantil: são emissoras de notícia, fora das categorias marcadas pelos pais (caça 02/12/2026).
     // Fora da versão da Play: o catálogo oficial está desligado lá (PlayPolicy.Power.OFFICIAL_CATALOG; play-test 484734
     // mostrava o card, caça 03/12/2026).
-    if (!cruzInfantil && br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) assistir += HomeCruz.Item("tv-oficial", getString(R.string.live_tv_title), getString(R.string.live_tv_sub),
+    if (!continuarCruz.infantil && br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) assistir += HomeCruz.Item("tv-oficial", getString(R.string.live_tv_title), getString(R.string.live_tv_sub),
         icCruz("tv-oficial", IconeCruz.Tipo.TV), { startActivity(Intent(this, LiveTvListActivity::class.java)) })
-    if (cruzTemVod) {
+    if (continuarCruz.temVod) {
         assistir += HomeCruz.Item("series", getString(R.string.home_card_series),
             precisa ?: fichaSerie?.let { f -> CruzLogica.linhas(f.titulo, CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), metaFicha(f, serie = true), f.genero) }
                 ?: getString(R.string.home_destaque_series),
@@ -399,23 +399,23 @@ internal fun MainActivity.atualizarCruz() {
     val ouvir = listOf(
         HomeCruz.Item("radio", getString(R.string.cruz_radio),
             CruzLogica.linhas(tocando.ouvindoCruz?.takeIf { it.first == "radio" }?.let { getString(R.string.cruz_tocando, it.second) } ?: precisa ?: getString(R.string.cruz_radio_sub),
-                radioCruz?.let { (r, q) -> CruzLogica.juntar(getString(R.string.cruz_por_ultimo, r.nome), quando(q)) }),
+                continuarCruz.radio?.let { (r, q) -> CruzLogica.juntar(getString(R.string.cruz_por_ultimo, r.nome), quando(q)) }),
             icCruz("radio", IconeCruz.Tipo.RADIO), {
             try { startActivity(Intent(this, RadioActivity::class.java)) }
             catch (e: Exception) { Log.w("TvLauncher.Cruz", "rádio não abriu: ${e.javaClass.simpleName}"); cruz?.naoAbriu() }
         }, situacao = situacaoTocando("radio")),
         HomeCruz.Item("podcasts", getString(R.string.pod_titulo),
             CruzLogica.linhas(tocando.ouvindoCruz?.takeIf { it.first == "podcast" }?.let { getString(R.string.cruz_tocando, it.second) } ?: precisa ?: getString(R.string.ra_podcasts_det),
-                podcastCruz?.let { p -> CruzLogica.juntar(p.titulo, faltaPodcast(p)) },
-                assinadosCruz.takeIf { it > 0 }?.let { getString(R.string.cruz_podcasts_n, it) }),
+                continuarCruz.podcast?.let { p -> CruzLogica.juntar(p.titulo, faltaPodcast(p)) },
+                continuarCruz.assinados.takeIf { it > 0 }?.let { getString(R.string.cruz_podcasts_n, it) }),
             icCruz("podcasts", IconeCruz.Tipo.PODCASTS), {
             try { startActivity(Intent(this, PodcastsActivity::class.java)) }
             catch (e: Exception) { Log.w("TvLauncher.Cruz", "podcasts não abriram: ${e.javaClass.simpleName}"); cruz?.naoAbriu() }
         },
             // A barra de progresso embaixo do card, como no "Continuar": a linha dizia "8% · faltam 20 min" e o card não
             // mostrava nada (pente fino na Sala, 30/11/2026).
-            progresso = podcastCruz?.let { fracaoPodcast(it) },
-            situacao = situacaoTocando("podcast") ?: podcastCruz?.let { p ->
+            progresso = continuarCruz.podcast?.let { fracaoPodcast(it) },
+            situacao = situacaoTocando("podcast") ?: continuarCruz.podcast?.let { p ->
             situacaoParou(p.titulo, fracaoPodcast(p), faltaPodcast(p), CruzLogica.juntar(p.titulo, faltaPodcast(p)), "podcasts") })) +
         itensDePlugin(PluginCartao.Mundo.LISTEN) + appsDe(CruzLogica.Categoria.OUVIR)
     categoria(CruzLogica.Categoria.OUVIR, R.string.cruz_ouvir, IconeCruz.Tipo.OUVIR, comContinuar(CruzLogica.Categoria.OUVIR, ouvir))
