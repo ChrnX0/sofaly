@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Käytetäänkö Androidin esteettömyyspalvelua?</string>
-    <string name="acc_aviso_texto">Sofaly pyytää esteettömyyspalvelulta näitä: nähdä kaukosäätimen näppäinpainallukset, jotta HOME ja pitkät painallukset avaavat Sofalyn Googlen launcherin sijaan; huomata, mikä sovellus tai näkymä on edessä (vain nimi), jotta PIN-lukot, nukkumaanmenoaika ja lapsirajat toimivat; ja painaa HOME tai TAKAISIN ja lukita näyttö puolestasi. Vain kun pyydät verkkopaneelista tai yhdistämäsi tekoälyavustaja pyytää, se voi myös ottaa kuvan näytöstä, lukea sen tekstin sekä napauttaa tai kirjoittaa puolestasi. Ilman tietokonetta tehtävässä pariliitoksessa se lukee pariliitoskoodin Asetuksista. Se ei tallenna eikä lähetä näppäinpainalluksiasi eikä muuten lue muita sovelluksia. Voit poistaa sen käytöstä milloin tahansa esteettömyysasetuksista.</string>
+    <string name="acc_aviso_texto">Sofaly pyytää esteettömyyspalvelulta: näkemään kaukosäätimen näppäimet, jotta HOME avaa Sofalyn; näkemään, mikä sovellus on edessä (vain nimi), PIN-lukkoja, nukkumaanmenoaikaa ja lapsirajoja varten; siirtymään aloitusnäyttöön tai takaisin ja lukitsemaan näytön. Vain kun sinä tai yhdistetty avustaja pyytää: kuvakaappaus, tekstin luku, napautus ja kirjoitus. Lukee myös pariliitoskoodin ilman tietokonetta. Ei tallenna eikä lähetä näppäinpainalluksia. Voit poistaa käytöstä milloin tahansa esteettömyysasetuksista.</string>
     <string name="acc_aviso_sim">Hyväksyn</string>
     <string name="acc_aviso_nao">Ei nyt</string>
     <string name="acc_aviso_onde">Siirry avautuvassa luettelossa kohtaan ”%1$s” ja ota se käyttöön.</string>

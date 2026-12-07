@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Android Erişilebilirlik hizmeti kullanılsın mı?</string>
-    <string name="acc_aviso_texto">Sofaly, Erişilebilirlik hizmetinden şunları ister: kumandanızın tuş basışlarını görmek, böylece HOME ve uzun basışlar Google’ın launcher’ı yerine Sofaly’yi açsın; hangi uygulamanın veya ekranın önde olduğunu fark etmek (yalnızca ad), böylece PIN kilitleri, yatma saati ve çocuk sınırları çalışsın; ve sizin için HOME veya GERİ’ye basmak ve ekranı kilitlemek. Yalnızca web panelinden isterseniz veya bağladığınız bir yapay zekâ asistanı isterse ekranın görüntüsünü alabilir, üzerindeki metni okuyabilir, sizin yerinize dokunabilir veya yazabilir. PC’siz eşleştirmede eşleştirme kodunu Ayarlar’da okur. Tuş basışlarınızı saklamaz veya göndermez ve bunun dışında başka uygulamaları okumaz. İstediğiniz zaman Erişilebilirlik ayarlarından kapatabilirsiniz.</string>
+    <string name="acc_aviso_texto">Sofaly, Erişilebilirlik hizmetinden şunları ister: kumanda tuşlarınızı görmek, böylece HOME Sofaly’yi açsın; hangi uygulamanın önde olduğunu görmek (yalnızca ad), PIN kilitleri, yatma saati ve çocuk sınırları için; ana ekrana veya geri gitmek ve ekranı kilitlemek. Yalnızca siz veya bağladığınız asistan isterse: ekran görüntüsü, metin okuma, dokunma ve yazma. PC’siz eşleştirmede eşleştirme kodunu da okur. Tuş basışlarınızı saklamaz veya göndermez. İstediğiniz zaman Erişilebilirlik ayarlarından kapatabilirsiniz.</string>
     <string name="acc_aviso_sim">Kabul ediyorum</string>
     <string name="acc_aviso_nao">Şimdi değil</string>
     <string name="acc_aviso_onde">Açılan listede “%1$s” satırına inin ve açın.</string>

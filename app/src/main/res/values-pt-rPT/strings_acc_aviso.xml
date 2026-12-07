@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">Usar o serviço de Acessibilidade do Android?</string>
-    <string name="acc_aviso_texto">A Sofaly pede ao serviço de Acessibilidade estas coisas: ver as teclas do seu comando, para o HOME e as teclas de manter premido abrirem a Sofaly em vez do launcher da Google; perceber que app ou ecrã está à frente (só o nome), para os bloqueios por PIN, a hora de dormir e os limites das crianças funcionarem; e premir HOME ou VOLTAR e bloquear o ecrã por si. Só quando pedir pelo painel web, ou um assistente de IA que ligou pedir, também pode tirar uma captura do ecrã, ler o texto e tocar ou escrever por si. No emparelhamento sem PC, lê o código de emparelhamento nas Definições. Não guarda nem envia as teclas que prime e, fora isto, não lê outras apps. Pode desligar quando quiser nas definições de Acessibilidade.</string>
+    <string name="acc_aviso_texto">A Sofaly pede ao serviço de Acessibilidade para: ver as teclas do seu comando, para o HOME abrir a Sofaly; ver que app está à frente (só o nome), para bloqueios por PIN, hora de dormir e limites das crianças; ir para o ecrã inicial ou voltar e bloquear o ecrã. Só quando você ou um assistente que ligou pedir: captura do ecrã, ler o texto, tocar e escrever. Também lê o código de emparelhamento no emparelhamento sem PC. Não guarda nem envia as teclas. Pode desligar quando quiser nas definições de Acessibilidade.</string>
     <string name="acc_aviso_sim">Concordo</string>
     <string name="acc_aviso_nao">Agora não</string>
     <string name="acc_aviso_onde">Na lista que vai abrir, desça até “%1$s” e ative.</string>
