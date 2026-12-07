@@ -77,8 +77,8 @@ class TrimCachesTest {
             .findAll(s).map { it.groupValues[1] to it.groupValues[2] }.toList()
         // A medida usa só o parâmetro (a.mapa): sem capturar a Activity, a referência fraca do livro vale.
         assertEquals(listOf("capas", "iconeCruzApp", "bannersTodos", "arteAtalho", "imagensPlugin"), regs.map { it.first })
-        // O mapa dos ícones da cruz mora em HomeCrossIconCache desde 07/12/2026; o nome no livro ficou o mesmo.
-        val ondeMora = mapOf("iconeCruzApp" to "iconesDaCruz.bitmapApp")
+        // Capas, arte e ícones da cruz moram em HomeCoverState / HomeCrossIconCache desde 07/12/2026; o nome no livro ficou o mesmo.
+        val ondeMora = mapOf("capas" to "capasDaHome.porPacote", "iconeCruzApp" to "iconesDaCruz.bitmapApp", "arteAtalho" to "capasDaHome.arteAtalho")
         for ((nome, mapa) in regs) assertEquals(ondeMora[nome] ?: nome, mapa)
         assertTrue("mapasNaRegua() não é chamada no onCreate", Regex("""\n\s+mapasNaRegua\(\)\n""").containsMatchIn(s))
     }

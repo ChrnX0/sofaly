@@ -637,7 +637,7 @@ internal fun novoHostTodos(a: MainActivity): AllAppsScreen.Host = with(a) { obje
 
     override fun loadBanner(card: AllAppsScreen.Card, done: (Drawable?) -> Unit) {
         bannersTodos[card.pkg]?.let { done(it); return }
-        capas[card.pkg]?.first?.let { b -> android.graphics.drawable.BitmapDrawable(resources, b).also { bannersTodos[card.pkg] = it; done(it) }; return }
+        capasDaHome.porPacote[card.pkg]?.first?.let { b -> android.graphics.drawable.BitmapDrawable(resources, b).also { bannersTodos[card.pkg] = it; done(it) }; return }
         Fundo.rodar("TodosBanner") {
             val d = runCatching { bannerTodos(card.pkg) }.getOrNull()
             if (d != null) bannersTodos[card.pkg] = d

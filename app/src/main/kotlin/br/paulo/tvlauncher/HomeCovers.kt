@@ -57,18 +57,18 @@ internal fun MainActivity.subApp(pacote: String, nome: String): String {
 
 /** Lê o banner (ou a cor do ícone) de um app. Roda em qualquer thread; o resultado vai para [capas]. */
 internal fun MainActivity.lerCapa(pacote: String, icone: Drawable?): Pair<Bitmap?, IntArray> =
-    HomeAppArt.cover(this, pacote, icone).also { capas[pacote] = it }   // HomeAppArt (HOME passo 2)
+    HomeAppArt.cover(this, pacote, icone).also { capasDaHome.porPacote[pacote] = it }   // HomeAppArt (HOME passo 2)
 
 internal fun MainActivity.mostrarCapaDoApp(pacote: String, icone: Drawable?) {
-    capaPedida = pacote
-    synchronized(capasRecentes) { br.paulo.tvlauncher.home.CoverKeep.touch(capasRecentes, pacote) }
-    val pronta = capas[pacote]
+    capasDaHome.pedida = pacote
+    synchronized(capasDaHome.recentes) { br.paulo.tvlauncher.home.CoverKeep.touch(capasDaHome.recentes, pacote) }
+    val pronta = capasDaHome.porPacote[pacote]
     if (pronta != null) { capa.mostrar(pronta.first, if (pronta.first == null) pronta.second else null); return }
     // Ainda não lida (app novo, a leitura antecipada não chegou nele, ou a capa saiu por apararCapas): lê fora e mostra
     // se o foco ainda for dele.
     filaApps.execute {
         val (img, cores) = lerCapa(pacote, icone)
-        ui.post { if (!isDestroyed && capaPedida == pacote) capa.mostrar(img, if (img == null) cores else null) }
+        ui.post { if (!isDestroyed && capasDaHome.pedida == pacote) capa.mostrar(img, if (img == null) cores else null) }
         apararCapas()
     }
 }
@@ -79,10 +79,10 @@ internal fun MainActivity.mostrarCapaDoApp(pacote: String, icone: Drawable?) {
  * que desenham o banner a partir da capa (preencherApps lê de novo as que faltam antes de fazê-los).
  */
 internal fun MainActivity.apararCapas() {
-    val manter = synchronized(capasRecentes) {
-        br.paulo.tvlauncher.home.CoverKeep.keep(capasRecentes.toList(), capasPorUso, ultimoJogo?.first)
+    val manter = synchronized(capasDaHome.recentes) {
+        br.paulo.tvlauncher.home.CoverKeep.keep(capasDaHome.recentes.toList(), capasDaHome.porUso, ultimoJogo?.first)
     }
-    for ((p, c) in capas) if (c.first != null && p !in manter) capas.remove(p)
+    for ((p, c) in capasDaHome.porPacote) if (c.first != null && p !in manter) capasDaHome.porPacote.remove(p)
 }
 
 internal fun MainActivity.preencherContinuar() {
@@ -100,9 +100,9 @@ internal fun MainActivity.preencherContinuar() {
         // Ficha e arte do último filme/série (gravadas por FilmesActivity/SeriesActivity ao tocar). Só com catálogo.
         val filme = if (temVod) PlayerArmazem.capaHome(this, serie = false) else null
         val serie = if (temVod) PlayerArmazem.capaHome(this, serie = true) else null
-        fichaFilme = filme?.ficha
-        fichaSerie = serie?.ficha
-        posicoesHome = if (temVod) PlayerArmazem.posicoes(this) else emptyMap()
+        capasDaHome.fichaFilme = filme?.ficha
+        capasDaHome.fichaSerie = serie?.ficha
+        capasDaHome.posicoes = if (temVod) PlayerArmazem.posicoes(this) else emptyMap()
         if (cruz != null) lerContinuarCruz()
         // Data do ultimo.json lida aqui, fora da tela (DiscoNaTelaTest, 04/12/2026): antes era lida no desenhar.
         val ultimoEm = runCatching { java.io.File(java.io.File(filesDir, "player"), "ultimo.json").lastModified() }.getOrDefault(0L)
@@ -168,11 +168,11 @@ internal fun MainActivity.atualizarGuiaNoFundo() {
  */
 internal fun MainActivity.carregarArte(tipo: IconeApp.Tipo, c: PlayerArmazem.CapaHome?) {
     val url = c?.cenas?.firstOrNull() ?: c?.poster.orEmpty()
-    if (url.isEmpty()) { arteAtalho.remove(tipo); return }
-    if (arteAtalho[tipo]?.first == url) return
+    if (url.isEmpty()) { capasDaHome.arteAtalho.remove(tipo); return }
+    if (capasDaHome.arteAtalho[tipo]?.first == url) return
     // 640 px: a capa é desenhada em 300 dp (metade, ampliada 2x) e escurecida; mais que isso só gasta memória.
     val img = PlayerLogos.bitmapAgora(this, url, MainActivity.LARGURA_ARTE, opaco = true) ?: return
-    arteAtalho[tipo] = url to img
+    capasDaHome.arteAtalho[tipo] = url to img
     // Em foco é o item da cruz (a cruz é uma view só): a tag de view que isto lia sumiu com a HOME de fileiras e a arte
     // que chegava depois do foco só aparecia ao sair e voltar (caça r26, home_split-1).
     ui.post { if (!isDestroyed && !capa.desligada && cruz?.itemAtual()?.let { tipoDaCapa(it.id) } == tipo) mostrarCapaAtalho(tipo) }
@@ -193,11 +193,11 @@ internal fun tipoDaCapa(idCruz: String): IconeApp.Tipo? = when (idCruz.removePre
 
 /** Fundo de um card de Assistir: o ícone grande, ou o degradê da cor enquanto ele não fica pronto. Parado, sem zoom. */
 internal fun MainActivity.mostrarCapaAtalho(tipo: IconeApp.Tipo) {
-    capaPedida = null
+    capasDaHome.pedida = null
     // Jogos: o banner (logo oficial) do jogo usado por último, como o de um app em foco. Sem jogo usado, o controle.
-    if (tipo == IconeApp.Tipo.JOGOS) ultimoJogo?.first?.let { p -> capas[p]?.first?.let { capa.mostrar(it, null); return } }
+    if (tipo == IconeApp.Tipo.JOGOS) ultimoJogo?.first?.let { p -> capasDaHome.porPacote[p]?.first?.let { capa.mostrar(it, null); return } }
     // Séries e Filmes: a arte do último título, grande à direita (12/11/2026). Sem arte, o ícone como os outros.
-    arteAtalho[tipo]?.second?.let { capa.mostrar(it, null, arte = true); return }
+    capasDaHome.arteAtalho[tipo]?.second?.let { capa.mostrar(it, null, arte = true); return }
     // Sem arte não vai o ícone gigante esmaecido atrás do foco (crítica de design 19/11/2026: cruzava o eixo
     // e encostava no mundo da direita). Fica o fundo limpo.
     capa.esconder()

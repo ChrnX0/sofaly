@@ -32,9 +32,9 @@ internal fun MainActivity.preencherApps() {
         val todos = carga.apps
         // APK novo: a capa e o ícone da cruz guardados podem ser a arte antiga (home-6); app desinstalado sai também.
         // O banner da grade Todos os apps também (caça 02/12/2026): o loadBanner dela lê bannersTodos antes das capas.
-        for (p in carga.staleArt) { capas.remove(p); iconesDaCruz.bitmapApp.remove(p); bannersTodos.remove(p) }
+        for (p in carga.staleArt) { capasDaHome.porPacote.remove(p); iconesDaCruz.bitmapApp.remove(p); bannersTodos.remove(p) }
         val pacotes = todos.map { it.pacote }.toSet()
-        capas.keys.retainAll(pacotes)
+        capasDaHome.porPacote.keys.retainAll(pacotes)
         bannersTodos.keys.retainAll(pacotes)
         val doJogos = todos.filter { JogosTv.ehJogo(this, it.pacote) }
         // Uso recente também aqui fora (04/11/2026): antes rodava na thread da tela.
@@ -44,9 +44,9 @@ internal fun MainActivity.preencherApps() {
         // Lê ANTES de desenhar as capas que faltam: as que ficam à mão (CoverKeep: mais usados, últimos em foco, jogo do
         // card Jogos) e as de quem ainda não tem o ícone da cruz neste estilo, que desenha o banner a partir dela.
         // As outras (04/12/2026) não são lidas a cada volta à HOME: a do app em foco vem por mostrarCapaDoApp.
-        capasPorUso = todos.sortedByDescending { uso[it.pacote] ?: 0L }.map { it.pacote }
-        val aMao = synchronized(capasRecentes) { br.paulo.tvlauncher.home.CoverKeep.keep(capasRecentes.toList(), capasPorUso, ultimoJogo?.first) }
-        for (app in todos) if (!capas.containsKey(app.pacote) && (app.pacote in aMao || precisaIconeCruz(app)))
+        capasDaHome.porUso = todos.sortedByDescending { uso[it.pacote] ?: 0L }.map { it.pacote }
+        val aMao = synchronized(capasDaHome.recentes) { br.paulo.tvlauncher.home.CoverKeep.keep(capasDaHome.recentes.toList(), capasDaHome.porUso, ultimoJogo?.first) }
+        for (app in todos) if (!capasDaHome.porPacote.containsKey(app.pacote) && (app.pacote in aMao || precisaIconeCruz(app)))
             runCatching { lerCapa(app.pacote, app.icone) }
         // Ícones da cruz no estilo escolhido (banner, redondo, solto): feitos aqui, fora da tela, uma vez por app.
         for (app in todos) prepararIconeCruz(app)
