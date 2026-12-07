@@ -439,6 +439,21 @@ object PlayerCarga {
     }
 
     /**
+     * Atualiza o guia sem ninguém abrir a TV ao vivo (Sala, v490854, 07/12/2026: conta nova com 2.414 canais e "0 títulos
+     * do guia"; "Hoje na TV", "Meu time" e "Próximo jogo" ficam vazios porque só o player baixava o guia). Chamada pela
+     * manutenção da madrugada e pela HOME. Só baixa se o guia está velho ou ausente; [guia] já limita (janela de 15 h,
+     * só os canais da lista, 150 MB de XML lidos em fluxo, 150 mil programas, 1 tentativa por hora). Rede e disco: FORA
+     * da thread da tela. true = tentou baixar.
+     */
+    fun guiaEmSegundoPlano(ctx: Context): Boolean {
+        if (!PlayerArmazem.temContas(ctx) || !guiaVelho(ctx)) return false
+        val canais = canaisDoCache(ctx)
+        if (canais.isEmpty()) return false
+        guia(ctx, canais)
+        return true
+    }
+
+    /**
      * O guia está velho (passou da validade ou nem existe) e já dá para tentar de novo? Barato (só a data do arquivo):
      * a PlayerActivity chama ao voltar para a frente e, se for o caso, recarrega o guia fora da thread da tela.
      */
