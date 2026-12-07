@@ -72,16 +72,27 @@ object RelayCrypto {
     fun b64(b: ByteArray): String = Base64.getEncoder().encodeToString(b)
     fun deB64(t: String): ByteArray = Base64.getDecoder().decode(t)
 
-    /** O texto que o servidor confere: "MÉTODO\ncaminho\nhora\nsha256(corpo) em hex" (rules.js signedText). */
-    fun textoAssinado(metodo: String, caminho: String, horaSeg: Long, corpo: ByteArray): ByteArray =
-        "$metodo\n$caminho\n$horaSeg\n${hex(sha256(corpo))}".toByteArray(Charsets.UTF_8)
+    /**
+     * O texto que o servidor confere: "MÉTODO\ncaminho\nhora\nsha256(corpo) em hex" (rules.js signedText), mais "\nnonce" quando
+     * há nonce. Sem nonce é o texto de sempre (as versões antigas do app e do servidor seguem valendo).
+     */
+    fun textoAssinado(metodo: String, caminho: String, horaSeg: Long, corpo: ByteArray, nonce: String? = null): ByteArray =
+        "$metodo\n$caminho\n$horaSeg\n${hex(sha256(corpo))}${if (nonce.isNullOrEmpty()) "" else "\n$nonce"}".toByteArray(Charsets.UTF_8)
 
-    /** Cabeçalhos X-Sofaly-* de um pedido assinado. */
-    fun cabecalhos(seed: ByteArray, metodo: String, caminho: String, horaSeg: Long, corpo: ByteArray): Map<String, String> = mapOf(
-        "X-Sofaly-Key" to b64url(edPublica(seed)),
-        "X-Sofaly-Time" to horaSeg.toString(),
-        "X-Sofaly-Signature" to b64url(edAssinar(seed, textoAssinado(metodo, caminho, horaSeg, corpo))),
-    )
+    /** 16 letras aleatórias (base64url, cabe no NONCE_RE do servidor): dois pedidos iguais no mesmo segundo assinam diferente. */
+    fun novoNonce(): String = b64url(ByteArray(12).also { java.security.SecureRandom().nextBytes(it) })
+
+    /**
+     * Cabeçalhos X-Sofaly-* de um pedido assinado. Com [nonce] vai também X-Sofaly-Nonce, assinado junto: sem ele, dois
+     * pedidos idênticos no mesmo segundo davam a mesma assinatura e o anti-replay do servidor recusava o segundo (409).
+     * O servidor com suporte a nonce tem que estar no ar ANTES de um app que o manda (um servidor antigo recusaria).
+     */
+    fun cabecalhos(seed: ByteArray, metodo: String, caminho: String, horaSeg: Long, corpo: ByteArray, nonce: String? = null): Map<String, String> = buildMap {
+        put("X-Sofaly-Key", b64url(edPublica(seed)))
+        put("X-Sofaly-Time", horaSeg.toString())
+        put("X-Sofaly-Signature", b64url(edAssinar(seed, textoAssinado(metodo, caminho, horaSeg, corpo, nonce))))
+        if (!nonce.isNullOrEmpty()) put("X-Sofaly-Nonce", nonce)
+    }
 
     // ---------------------------------------------------------------- X25519 + HKDF + AES-GCM (envelopes)
 

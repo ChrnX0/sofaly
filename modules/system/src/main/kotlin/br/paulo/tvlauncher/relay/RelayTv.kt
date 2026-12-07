@@ -176,7 +176,8 @@ object RelayTv {
         val comCorpo = corpo.isNotEmpty()
         return Http.call(Http.Request(SERVIDOR + caminho, method = metodo, body = if (comCorpo) corpo else null, fixedLength = true,
             contentType = if (comCorpo) "application/octet-stream" else null,
-            headers = RelayCrypto.cabecalhos(eu.ed, metodo, caminho.substringBefore('?'), System.currentTimeMillis() / 1000, corpo),   // o servidor assina só o caminho, sem a consulta
+            headers = RelayCrypto.cabecalhos(eu.ed, metodo, caminho.substringBefore('?'), System.currentTimeMillis() / 1000, corpo,
+                nonce = RelayCrypto.novoNonce()),   // o servidor assina só o caminho, sem a consulta; o nonce evita o 409 falso de dois pedidos iguais no mesmo segundo
             connectMs = 8_000, readMs = 15_000, redirects = Http.Redirects.None)) { r ->
             Resposta(r.code, r.bytes(2_000_000, cut = false)?.toString(Charsets.UTF_8) ?: "")
         }
