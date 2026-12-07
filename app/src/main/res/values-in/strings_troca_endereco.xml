@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Ganti alamat server</string>
+    <string name="cl_trocar_endereco_det">Favorit, Lanjutkan menonton, dan urutan tetap ada. Nama pengguna dan kata sandi tidak berubah.</string>
+    <string name="cl_trocar_endereco_titulo">Alamat baru untuk “%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Ganti</string>
+    <string name="cl_trocar_endereco_erro">Alamat tidak diganti: %1$s</string>
+</resources>

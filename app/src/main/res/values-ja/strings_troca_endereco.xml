@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">サーバーのアドレスを変更</string>
+    <string name="cl_trocar_endereco_det">お気に入り、続きから見る、並び順はそのまま残ります。ユーザー名とパスワードも変わりません。</string>
+    <string name="cl_trocar_endereco_titulo">「%1$s」の新しいアドレス</string>
+    <string name="cl_trocar_endereco_ok">変更</string>
+    <string name="cl_trocar_endereco_erro">アドレスを変更できませんでした：%1$s</string>
+</resources>

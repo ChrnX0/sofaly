@@ -152,6 +152,8 @@ object TvScreens {
     /** Extra da tela de Configurações: qual aba abre (ConfigLauncherActivity.EXTRA_ABA aponta para cá). */
     const val CONFIG_EXTRA_TAB = "aba"
     const val CONFIG_TAB_ACCOUNT = 1
+    /** Com a aba das contas: abre direto a troca de endereço da conta com este id (o aviso "servidor fora do ar"). */
+    const val CONFIG_EXTRA_TROCAR_CONTA = "trocar_conta"
     const val CONFIG_TAB_REMOTE = 5
     const val CONFIG_TAB_ADVANCED = 8
 

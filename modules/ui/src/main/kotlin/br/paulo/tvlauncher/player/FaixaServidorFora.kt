@@ -35,9 +35,11 @@ object FaixaServidorFora {
     fun textoDe(ctx: Context, avisos: List<ServidorSaude.Aviso>): String? =
         avisos.firstOrNull()?.let { texto(ctx, it) + if (avisos.size > 1) "  +${avisos.size - 1}" else "" }
 
-    /** Gerenciar contas (aba TV e filmes das Configurações). */
-    fun abrirContas(act: Activity) {
-        act.startActivity(TvScreens.intent(act, TvScreens.CONFIG).putExtra(TvScreens.CONFIG_EXTRA_TAB, TvScreens.CONFIG_TAB_ACCOUNT))
+    /** Contas (aba TV e filmes das Configurações); com [fonteId], já na troca de endereço daquela conta. */
+    fun abrirContas(act: Activity, fonteId: String? = null) {
+        val i = TvScreens.intent(act, TvScreens.CONFIG).putExtra(TvScreens.CONFIG_EXTRA_TAB, TvScreens.CONFIG_TAB_ACCOUNT)
+        if (fonteId != null) i.putExtra(TvScreens.CONFIG_EXTRA_TROCAR_CONTA, fonteId)
+        act.startActivity(i)
     }
 
     /** A faixa vazia e escondida; [mostrar] a preenche. O botão é focável (o controle chega nele), o texto não. */
@@ -50,7 +52,10 @@ object FaixaServidorFora {
         setPaddingRelative(Estilo.dp(act, Estilo.E3), Estilo.dp(act, Estilo.E1), Estilo.dp(act, Estilo.E1), Estilo.dp(act, Estilo.E1))
         val t = Estilo.texto(act, Estilo.Papel.CORPO).apply { setTextColor(Estilo.TEXTO); maxLines = 3; tag = "texto" }
         addView(t, LinearLayout.LayoutParams(0, -2, 1f))
-        val b = Estilo.botao(act, act.getString(R.string.cl_gerenciar_contas), primario = false).apply { setOnClickListener { abrirContas(act) } }
+        val b = Estilo.botao(act, act.getString(R.string.cl_trocar_endereco), primario = false).apply {
+            tag = "botao"
+            setOnClickListener { abrirContas(act, it.getTag(R.id.faixa_conta) as? String) }
+        }
         addView(b, LinearLayout.LayoutParams(-2, -2).apply { marginStart = Estilo.dp(act, Estilo.E2) })
     }
 
@@ -59,6 +64,7 @@ object FaixaServidorFora {
         val texto = textoDe(faixa.context, avisos)
         if (texto == null) { faixa.visibility = View.GONE; return }
         (faixa.findViewWithTag<View>("texto") as? TextView)?.text = texto
+        faixa.findViewWithTag<View>("botao")?.setTag(R.id.faixa_conta, avisos.first().fonteId)   // o botão leva à conta mais antiga fora do ar
         faixa.visibility = View.VISIBLE
     }
 }

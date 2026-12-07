@@ -51,6 +51,15 @@ object PlayerCarga {
     fun partidasAdiante(ctx: Context): List<MeuTimeAdiante.Partida> =
         MeuTimeAdiante.deJson(runCatching { arquivoAdiante(ctx).readText() }.getOrNull())
 
+    /**
+     * A conta mudou de endereço (07/12/2026): a lista guardada continua valendo para mostrar (favoritos e "Continuar" são do
+     * mesmo provedor), mas fica "velha" para a próxima abertura baixar do endereço novo.
+     */
+    fun envelhecerCache(ctx: Context, id: String) {
+        listOf(File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json"), File(PlayerArmazem.pasta(ctx), "$id.m3u-canais.json"),
+            arquivoFilmes(ctx, id), arquivoSeries(ctx, id)).forEach { if (it.exists()) it.setLastModified(1L) }
+    }
+
     fun apagarCache(ctx: Context, id: String) {
         // Os dois lugares do cache de canais (conta Xtream no catálogo; lista M3U no interno: PlayerArmazem.arquivoCanais).
         File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json").delete()
@@ -295,7 +304,7 @@ object PlayerCarga {
      * antes, sem rede, sem ficha).
      */
     fun fichaFilme(ctx: Context, f: Filme): FichaFilme? {
-        val conta = PlayerArmazem.fontes(ctx).firstOrNull { it.id == f.fonteId }?.xtream ?: return null
+        val conta = contaEfetiva(ctx, f.fonteId)?.xtream ?: return null
         return fichaComDisco(ctx, FimDoVideo.nomeFicha(f.fonteId, false, f.id), { Vod.lerFicha(it) }) {
             baixarTexto(Vod.urlFichaFilme(conta, f.id), 2L * 1024 * 1024)
         }
@@ -361,15 +370,22 @@ object PlayerCarga {
     fun fichaSerie(ctx: Context, s: Serie): FichaSerie? {
         val fonte = PlayerArmazem.fontes(ctx).firstOrNull { it.id == s.fonteId } ?: return null
         // Lista M3U (ideia 26): os episódios saem da própria lista; não há sinopse nem elenco.
-        val conta = fonte.xtream ?: return catalogoM3u(ctx, fonte, soCache = false).episodios[s.id]?.let { FichaSerie(temporadas = it) }
+        val conta = (contaEfetiva(ctx, s.fonteId) ?: fonte).xtream ?: return catalogoM3u(ctx, fonte, soCache = false).episodios[s.id]?.let { FichaSerie(temporadas = it) }
         return fichaComDisco(ctx, FimDoVideo.nomeFicha(s.fonteId, true, s.id), { Series.lerFicha(it) }) {
             baixarTexto(Series.urlFicha(conta, s.id), 10L * 1024 * 1024)
         }
     }
 
+    /** A conta que serve a conta [fonteId] agora: outra com o mesmo usuário se o servidor dela está fora (PlayerDados.contaEfetiva). */
+    fun contaEfetiva(ctx: Context, fonteId: String): FonteTv? {
+        val todas = PlayerArmazem.fontes(ctx)
+        val f = todas.firstOrNull { it.id == fonteId } ?: return null
+        return PlayerDados.contaEfetiva(f, todas, ServidorSaude.avisos(ctx).mapTo(HashSet()) { it.fonteId })
+    }
+
     /** O endereço para tocar (com a senha: não guardar, não logar). */
     fun urlFilme(ctx: Context, f: Filme): String? =
-        PlayerArmazem.fontes(ctx).firstOrNull { it.id == f.fonteId }?.xtream?.let { Vod.urlFilme(it, f) } ?: urlM3u(ctx, f.fonteId, f.id)?.first
+        contaEfetiva(ctx, f.fonteId)?.xtream?.let { Vod.urlFilme(it, f) } ?: urlM3u(ctx, f.fonteId, f.id)?.first
 
     /** Link do guia de uma conta: o cadastrado, senão o do Xtream, senão o que a lista anuncia. */
     private fun linkGuia(fonte: FonteTv): String? {
