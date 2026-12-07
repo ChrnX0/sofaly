@@ -128,13 +128,17 @@ class PlayGates2Test {
         assertTrue(cfg.contains("Manual.topicos(BuildConfig.PLAY).indexOf(id)"))
         for (f in listOf("AjudaActivity.kt", "BuscaActivity.kt", "ConfigSystemTab.kt", "ConfigLauncherActivity.kt"))
             assertFalse("$f ainda usa Manual.TOPICOS", fonte(f).contains("Manual.TOPICOS"))
-        // "filmes" na Play: sem a conta de IPTV nem lista M3U, em todas as línguas.
+        // Play completa (07/12/2026): a Play tem o player de listas Xtream/M3U da pessoa (LIVE_TV_LISTS), então a ajuda
+        // de filmes, serviços, família e voz na Play diz o mesmo que a de sempre, em todas as línguas.
         assertEquals("aj_filmes_texto_play", Manual.recurso("filmes", Manual.Parte.TEXTO, play = true))
-        for ((pasta, t) in emTodas("aj_filmes_texto_play")) {
-            assertTrue("$pasta sem aj_filmes_texto_play", t.isNotBlank())
-            assertFalse("$pasta: filmes na Play cita IPTV", t.contains("IPTV"))
-            assertFalse("$pasta: filmes na Play cita M3U", t.contains("M3U"))
+        for (id in listOf("filmes", "servicos", "familia", "voz")) {
+            val normal = emTodas("aj_${id}_texto")
+            for ((pasta, t) in emTodas("aj_${id}_texto_play")) {
+                assertTrue("$pasta sem aj_${id}_texto_play", t.isNotBlank())
+                assertEquals("$pasta: aj_${id}_texto_play difere do texto de sempre", normal[pasta], t)
+            }
         }
+        assertTrue("filmes na Play cita a conta IPTV", emTodas("aj_filmes_texto_play")["values"]!!.contains("IPTV"))
     }
 
     // ---------------------------------------------------------------- 6. explicação da aba Conta
