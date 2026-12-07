@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">L’adresse du serveur de « %1$s » est introuvable sur Internet (sans réponse depuis le %2$s). Demandez la nouvelle adresse à votre fournisseur.</string>
+    <string name="iptv_fora_sem_resposta">Le serveur de « %1$s » ne répond plus depuis le %2$s. Demandez la nouvelle adresse à votre fournisseur.</string>
+    <string name="iptv_fora_reservas_nenhum">Astuce : ajoutez des serveurs de secours au compte et la TV basculera toute seule.</string>
+    <string name="iptv_fora_reservas_sim">Les serveurs de secours ne répondent pas non plus.</string>
+</resources>

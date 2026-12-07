@@ -100,9 +100,10 @@ object PlayerCarga {
         if (fresco && !forcar) PlayerDados.canaisDeJson(cache.readText(), fonte).takeIf { it.isNotEmpty() }?.let { return it }
         val baixados = runCatching { baixarCanais(ctx, fonte) }
             // Só o tipo: a mensagem do okhttp ("Invalid URL: ... for <url>") traz o endereço com usuário e senha.
-            .onFailure { Log.w(TAG, "lista de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}") }
+            .onFailure { Log.w(TAG, "lista de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}"); ServidorSaude.falhou(ctx, fonte.id, it) }
             .getOrNull()
         if (!baixados.isNullOrEmpty()) {
+            ServidorSaude.deuCerto(ctx, fonte.id)
             gravarAtomico(cache, PlayerDados.canaisParaJson(baixados, fonte))
             return baixados
         }
@@ -250,15 +251,16 @@ object PlayerCarga {
      * está navegando). Sem cache nenhum, espera o download. A outra tela do catálogo vai para a memória junto: trocar de
      * uma para a outra abre sem espera. Fora da thread da tela.
      */
-    fun filmesParaTela(ctx: Context): List<Filme> = paraTela(ctx, series = false) { filmes(ctx, soCache = it) }
+    fun filmesParaTela(ctx: Context, depois: () -> Unit = {}): List<Filme> = paraTela(ctx, series = false, depois) { filmes(ctx, soCache = it) }
 
-    fun seriesParaTela(ctx: Context): List<Serie> = paraTela(ctx, series = true) { series(ctx, soCache = it) }
+    fun seriesParaTela(ctx: Context, depois: () -> Unit = {}): List<Serie> = paraTela(ctx, series = true, depois) { series(ctx, soCache = it) }
 
-    private fun <T> paraTela(ctx: Context, series: Boolean, ler: (soCache: Boolean) -> List<T>): List<T> {
+    /** [depois] roda quando a atualização em segundo plano termina (a tela confere de novo se o servidor respondeu). */
+    private fun <T> paraTela(ctx: Context, series: Boolean, depois: () -> Unit, ler: (soCache: Boolean) -> List<T>): List<T> {
         val cache = ler(true)
         val lista = cache.ifEmpty { ler(false) }
         if (cache.isNotEmpty() && catalogoVelho(ctx, series))
-            br.paulo.tvlauncher.Fundo.rodar(if (series) "series-atualizar" else "filmes-atualizar") { runCatching { ler(false) } }
+            br.paulo.tvlauncher.Fundo.rodar(if (series) "series-atualizar" else "filmes-atualizar") { runCatching { ler(false) }; runCatching(depois) }
         br.paulo.tvlauncher.Fundo.rodar("catalogo-aquecer") { aquecer(ctx.applicationContext) }
         return lista
     }
@@ -280,8 +282,9 @@ object PlayerCarga {
         val baixados = runCatching {
             val cats = categoriasOuFalha(Vod.urlCategoriasFilmes(conta))   // falhou: fica a guardada
             abrir(Vod.urlFilmes(conta), MAX_FLUXO).use { Vod.lerFilmes(JsonEmFluxo.objetos(it.reader()), fonte.id, cats) }
-        }.onFailure { Log.w(TAG, "filmes de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}") }.getOrNull()
+        }.onFailure { Log.w(TAG, "filmes de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}"); ServidorSaude.falhou(ctx, fonte.id, it) }.getOrNull()
         if (!baixados.isNullOrEmpty()) {
+            ServidorSaude.deuCerto(ctx, fonte.id)
             gravarAtomico(cache, Vod.filmesParaJson(baixados))
             baixados
         } else if (cache.exists()) Vod.filmesDeJson(cache.readText(), fonte.id) else emptyList()
@@ -346,8 +349,9 @@ object PlayerCarga {
         val baixadas = runCatching {
             val cats = categoriasOuFalha(Series.urlCategorias(conta))   // falhou: fica a guardada
             abrir(Series.urlSeries(conta), MAX_FLUXO).use { Series.lerSeries(JsonEmFluxo.objetos(it.reader()), fonte.id, cats) }
-        }.onFailure { Log.w(TAG, "séries de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}") }.getOrNull()
+        }.onFailure { Log.w(TAG, "séries de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}"); ServidorSaude.falhou(ctx, fonte.id, it) }.getOrNull()
         if (!baixadas.isNullOrEmpty()) {
+            ServidorSaude.deuCerto(ctx, fonte.id)
             gravarAtomico(cache, Series.seriesParaJson(baixadas))
             baixadas
         } else if (cache.exists()) Series.seriesDeJson(cache.readText(), fonte.id) else emptyList()

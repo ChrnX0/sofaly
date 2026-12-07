@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">“%1$s” sunucusunun adresi internette bulunamıyor (%2$s tarihinden beri yanıt yok). Sağlayıcınızdan yeni adresi isteyin.</string>
+    <string name="iptv_fora_sem_resposta">“%1$s” sunucusu %2$s tarihinden beri yanıt vermiyor. Sağlayıcınızdan yeni adresi isteyin.</string>
+    <string name="iptv_fora_reservas_nenhum">İpucu: hesaba yedek sunucular ekleyin, TV kendiliğinden geçsin.</string>
+    <string name="iptv_fora_reservas_sim">Yedek sunucular da yanıt vermiyor.</string>
+</resources>

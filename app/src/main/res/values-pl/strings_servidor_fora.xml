@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Adres serwera „%1$s” nie jest widoczny w internecie (brak odpowiedzi od %2$s). Poproś dostawcę o nowy adres.</string>
+    <string name="iptv_fora_sem_resposta">Serwer „%1$s” nie odpowiada od %2$s. Poproś dostawcę o nowy adres.</string>
+    <string name="iptv_fora_reservas_nenhum">Wskazówka: dodaj do konta serwery zapasowe, a telewizor przełączy się sam.</string>
+    <string name="iptv_fora_reservas_sim">Serwery zapasowe też nie odpowiadają.</string>
+</resources>
