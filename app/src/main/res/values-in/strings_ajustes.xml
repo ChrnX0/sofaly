@@ -100,7 +100,7 @@
     <string name="pl_basico_itens">• Layar utama, screensaver\n• Alarm, layar mudah\n• Pemutar dan radio\n• 1 daftar IPTV\n• 3 tema dan foto Anda sendiri</string>
     <string name="pl_pro_itens">• Semua di Dasar\n• Banyak daftar IPTV, perekaman\n• Panel web lengkap\n• Claude, rutinitas, Home Assistant\n• Semua tema, cadangan cloud</string>
     <string name="pl_ultra_itens">• Semua di Pro\n• Cuaca lebih akurat (3 model)\n• Peduli dari jauh\n• Subtitle otomatis\n• Hingga 3 TV</string>
-    <string name="pl_qr">Pindai dengan ponsel untuk melihat harga dan membeli.</string>
+    <string name="pl_qr">Pindai dengan ponsel untuk info lebih lanjut.</string>
     <string name="pl_assinar">Berlangganan</string>
     <string name="pl_assinar_preco">Berlangganan · %1$s</string>
     <string name="pl_seu_plano">Paket Anda</string>

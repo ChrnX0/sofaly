@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">uden den: ingen DNS-ændring og ingen automatisk genstart af knaptjenesten og trådløs fejlfinding (kun med en computer eller launcherens shell)</string>
     <string name="rec_teclas">Knaptjeneste</string>
     <string name="rec_teclas_sem">uden den: HOME kan åbne Googles launcher, og Netflix-/YouTube-knapperne ændres ikke</string>
-    <string name="rec_tudo">alt slået til</string>
+    <string name="rec_tudo">intet mangler</string>
     <string name="rec_faltam">%1$d af %2$d funktioner mangler</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Velkommen</string>

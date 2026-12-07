@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">इसके बिना: DNS नहीं बदलता और कुंजी सेवा व वायरलेस डीबगिंग अपने-आप फिर शुरू नहीं होते (सिर्फ़ PC या लॉन्चर शेल से)</string>
     <string name="rec_teclas">कुंजी सेवा</string>
     <string name="rec_teclas_sem">इसके बिना: HOME Google लॉन्चर खोल सकता है और Netflix/YouTube कुंजियाँ नहीं बदलतीं</string>
-    <string name="rec_tudo">सब चालू</string>
+    <string name="rec_tudo">कुछ भी कम नहीं</string>
     <string name="rec_faltam">%2$d में से %1$d सुविधाएँ बाकी</string>
     <string name="bv_titulo">स्वागत है</string>
     <string name="bv_texto">होम स्क्रीन, घड़ी, मौसम, अलार्म और स्क्रीनसेवर पहले से काम करते हैं। चाहें तो बाकी यहाँ चालू करें (%1$s)।</string>

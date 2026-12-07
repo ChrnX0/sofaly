@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">fără ea: nu se schimbă DNS-ul și nu se repornesc automat serviciul de taste și depanarea wireless (doar cu un PC sau shellul launcherului)</string>
     <string name="rec_teclas">Serviciul de taste</string>
     <string name="rec_teclas_sem">fără el: HOME poate deschide launcherul Google, iar tastele Netflix/YouTube nu sunt reconfigurate</string>
-    <string name="rec_tudo">totul activat</string>
+    <string name="rec_tudo">nu lipsește nimic</string>
     <string name="rec_faltam">lipsesc %1$d din %2$d funcții</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Bun venit</string>

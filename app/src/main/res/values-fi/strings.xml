@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">ilman sitä: ei DNS-muutosta eikä näppäinpalvelun ja langattoman virheenkorjauksen automaattista uudelleenkäynnistystä (vain PC:llä tai launcherin komentotulkilla)</string>
     <string name="rec_teclas">Näppäinpalvelu</string>
     <string name="rec_teclas_sem">ilman sitä: HOME voi avata Googlen launcherin eikä Netflix-/YouTube-näppäimiä määritetä uudelleen</string>
-    <string name="rec_tudo">kaikki päällä</string>
+    <string name="rec_tudo">mitään ei puutu</string>
     <string name="rec_faltam">%1$d / %2$d ominaisuutta puuttuu</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Tervetuloa</string>

@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">uten den: ingen DNS-endring og ingen automatisk omstart av tastetjenesten og trådløs feilsøking (bare med en PC eller launcherens skall)</string>
     <string name="rec_teclas">Tastetjeneste</string>
     <string name="rec_teclas_sem">uten den: HOME kan åpne Google-launcheren og Netflix/YouTube-tastene tilordnes ikke på nytt</string>
-    <string name="rec_tudo">alt er på</string>
+    <string name="rec_tudo">ingenting mangler</string>
     <string name="rec_faltam">%1$d av %2$d funksjoner mangler</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Velkommen</string>

@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">没有它：无法更改 DNS，也无法自动重启按键服务和无线调试（只能用电脑或启动器 Shell）</string>
     <string name="rec_teclas">按键服务</string>
     <string name="rec_teclas_sem">没有它：按主屏幕键可能打开 Google 启动器，Netflix/YouTube 按键也不会被重新分配</string>
-    <string name="rec_tudo">全部已开启</string>
+    <string name="rec_tudo">一切齐全</string>
     <string name="rec_faltam">%2$d 项功能中有 %1$d 项未开启</string>
     <string name="bv_titulo">欢迎</string>
     <string name="bv_texto">主屏幕、时钟、天气、闹钟和屏幕保护程序已经可以使用。如需其他功能，可在此开启（%1$s）。</string>

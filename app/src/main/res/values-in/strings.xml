@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">tanpa ini: DNS tidak bisa diubah dan layanan tombol serta debugging nirkabel tidak bisa dimulai ulang otomatis (hanya dengan PC atau shell launcher)</string>
     <string name="rec_teclas">Layanan tombol</string>
     <string name="rec_teclas_sem">tanpa ini: HOME bisa membuka launcher Google dan tombol Netflix/YouTube tidak diatur ulang</string>
-    <string name="rec_tudo">semua aktif</string>
+    <string name="rec_tudo">tidak ada yang kurang</string>
     <string name="rec_faltam">%1$d dari %2$d fitur belum aktif</string>
     <string name="bv_titulo">Selamat datang</string>
     <string name="bv_texto">Layar utama, jam, cuaca, alarm, dan screensaver sudah berfungsi. Aktifkan sisanya di sini jika mau (%1$s).</string>

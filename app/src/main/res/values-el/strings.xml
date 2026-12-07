@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">χωρίς αυτό: καμία αλλαγή DNS και καμία αυτόματη επανεκκίνηση της υπηρεσίας κουμπιών και του ασύρματου εντοπισμού σφαλμάτων (μόνο με υπολογιστή ή το shell του launcher)</string>
     <string name="rec_teclas">Υπηρεσία κουμπιών</string>
     <string name="rec_teclas_sem">χωρίς αυτό: η ΑΡΧΙΚΗ μπορεί να ανοίξει τον launcher της Google και τα κουμπιά Netflix/YouTube δεν αντιστοιχίζονται ξανά</string>
-    <string name="rec_tudo">όλα ενεργά</string>
+    <string name="rec_tudo">δεν λείπει τίποτα</string>
     <string name="rec_faltam">λείπουν %1$d από %2$d λειτουργίες</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Καλώς ήρθατε</string>

@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">없으면: DNS 변경 불가, 키 서비스와 무선 디버깅 자동 재시작 불가(PC 또는 런처 셸로만 가능)</string>
     <string name="rec_teclas">키 서비스</string>
     <string name="rec_teclas_sem">없으면: 홈 버튼이 Google 런처를 열 수 있으며 Netflix/YouTube 키가 재지정되지 않음</string>
-    <string name="rec_tudo">모두 켜짐</string>
+    <string name="rec_tudo">빠진 것 없음</string>
     <string name="rec_faltam">기능 %2$d개 중 %1$d개 꺼짐</string>
     <string name="bv_titulo">환영합니다</string>
     <string name="bv_texto">홈 화면, 시계, 날씨, 알람, 화면 보호기는 이미 작동합니다. 원하면 나머지를 여기서 켜세요(%1$s).</string>

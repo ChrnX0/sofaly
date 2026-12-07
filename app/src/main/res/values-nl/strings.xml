@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">zonder dit: geen DNS-wijziging en geen automatische herstart van de toetsenservice en draadloze foutopsporing (alleen met een pc of de launcher-shell)</string>
     <string name="rec_teclas">Toetsenservice</string>
     <string name="rec_teclas_sem">zonder dit: HOME kan de Google-launcher openen en de Netflix-/YouTube-toetsen worden niet omgezet</string>
-    <string name="rec_tudo">alles aan</string>
+    <string name="rec_tudo">niets ontbreekt</string>
     <string name="rec_faltam">%1$d van %2$d functies ontbreken</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Welkom</string>

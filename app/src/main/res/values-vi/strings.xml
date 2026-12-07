@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">thiếu nó: không đổi được DNS và không tự khởi động lại dịch vụ phím và gỡ lỗi không dây (chỉ với PC hoặc shell của launcher)</string>
     <string name="rec_teclas">Dịch vụ phím</string>
     <string name="rec_teclas_sem">thiếu nó: HOME có thể mở launcher của Google và phím Netflix/YouTube không được gán lại</string>
-    <string name="rec_tudo">mọi thứ đều bật</string>
+    <string name="rec_tudo">không thiếu gì</string>
     <string name="rec_faltam">Thiếu %1$d trên %2$d tính năng</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Chào mừng</string>

@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">sin esto: no se cambia el DNS ni se reinician solos el servicio de teclas y la depuración inalámbrica (solo con una PC o el shell del launcher)</string>
     <string name="rec_teclas">Servicio de teclas</string>
     <string name="rec_teclas_sem">sin esto: HOME puede abrir el launcher de Google y las teclas de Netflix/YouTube no se reasignan</string>
-    <string name="rec_tudo">todo activado</string>
+    <string name="rec_tudo">no falta nada</string>
     <string name="rec_faltam">faltan %1$d de %2$d funciones</string>
     <string name="bv_titulo">Bienvenida</string>
     <string name="bv_texto">La pantalla de inicio, el reloj, el clima, la alarma y el protector ya funcionan. Activa el resto aquí si quieres (%1$s).</string>

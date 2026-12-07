@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">ohne das: keine DNS-Änderung und kein automatischer Neustart von Tastendienst und kabellosem Debugging (nur mit PC oder Launcher-Shell)</string>
     <string name="rec_teclas">Tastendienst</string>
     <string name="rec_teclas_sem">ohne das: HOME kann den Google-Launcher öffnen und die Netflix-/YouTube-Tasten werden nicht neu belegt</string>
-    <string name="rec_tudo">alles aktiv</string>
+    <string name="rec_tudo">nichts fehlt</string>
     <string name="rec_faltam">%1$d von %2$d Funktionen fehlen</string>
     <string name="bv_titulo">Willkommen</string>
     <string name="bv_texto">Startbildschirm, Uhr, Wetter, Wecker und Bildschirmschoner funktionieren schon. Den Rest kannst du hier einschalten (%1$s).</string>
