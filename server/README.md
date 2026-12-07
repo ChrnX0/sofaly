@@ -22,6 +22,8 @@ de chaves Ed25519 gerado nele); o app funciona com o servidor fora do ar; `DISAB
 - Id do aparelho = 20 letras base32 do SHA-256 da chave pública Ed25519. O mesmo id é o nome do certificado da TV.
 - Todo pedido assinado leva `X-Sofaly-Key` (chave pública, base64url), `X-Sofaly-Time` (segundos Unix) e
   `X-Sofaly-Signature` sobre `MÉTODO\ncaminho\nhora\nsha256(corpo) em hex`. Relógio pode estar até 5 min fora.
+  Opcional: `X-Sofaly-Nonce` (8 a 32 letras base64url), assinado junto (`...\nnonce` no fim); evita que dois pedidos idênticos no
+  mesmo segundo sejam tomados por repetição (409). Sem ele o texto é o de sempre. O servidor deve estar no ar antes do app que o manda.
 - Reenvio do mesmo pedido dentro dos 5 min entrega o envelope de novo: o aparelho descarta repetidos pelo id que vai
   DENTRO do envelope cifrado (a fazer no app).
 

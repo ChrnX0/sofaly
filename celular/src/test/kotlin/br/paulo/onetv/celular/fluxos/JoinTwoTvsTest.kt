@@ -149,7 +149,7 @@ class JoinTwoTvsTest {
         val hora = p.headers["x-sofaly-time"]!!.toLong()
         assertTrue("hora fora da folga: $hora", kotlin.math.abs(System.currentTimeMillis() / 1000 - hora) <= 60)
         assertTrue("assinatura não confere", RelayCrypto.edConferir(edPub,
-            RelayCrypto.textoAssinado("POST", caminho, hora, p.body), RelayCrypto.deB64url(p.headers["x-sofaly-signature"]!!)))
+            RelayCrypto.textoAssinado("POST", caminho, hora, p.body, p.headers["x-sofaly-nonce"]), RelayCrypto.deB64url(p.headers["x-sofaly-signature"]!!)))
         // A TV abre com a chave dela e a X25519 do celular (que ela guardou ao parear com o PIN).
         val xCelular = RelayCrypto.xPublica(eu.x)
         val aberto = RelayEnvelope.abrir(destino.id, destino.xPriv, p.body, System.currentTimeMillis()) { if (it == eu.id) xCelular else null }

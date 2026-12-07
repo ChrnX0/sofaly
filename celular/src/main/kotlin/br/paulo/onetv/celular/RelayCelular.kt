@@ -118,7 +118,7 @@ object RelayCelular {
             val c = URL(server + caminho).openConnection() as HttpURLConnection
             try {
                 c.requestMethod = "POST"; c.connectTimeout = 8_000; c.readTimeout = 10_000; c.instanceFollowRedirects = false
-                for ((k, v) in RelayCrypto.cabecalhos(e.ed, "POST", caminho, System.currentTimeMillis() / 1000, env)) c.setRequestProperty(k, v)
+                for ((k, v) in RelayCrypto.cabecalhos(e.ed, "POST", caminho, System.currentTimeMillis() / 1000, env, nonce = RelayCrypto.novoNonce())) c.setRequestProperty(k, v)
                 c.setRequestProperty("Content-Type", "application/octet-stream")
                 c.doOutput = true; c.setFixedLengthStreamingMode(env.size)
                 c.outputStream.use { it.write(env) }
