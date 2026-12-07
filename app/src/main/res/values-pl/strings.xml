@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (pl) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Przyciski pilota launchera (przypisywalne przyciski Netflix/YouTube) i okno parowania bez komputera.</string>
+    <string name="descricao_autoriza_shizuku">Przyciski pilota (HOME i przypisywalne przyciski); która aplikacja jest na wierzchu (tylko nazwa), aby Sofaly pozostała ekranem głównym oraz działały blokady PIN-em, pora snu i limity dla dzieci; HOME, WSTECZ i blokada ekranu. Tylko na prośbę Twoją lub podłączonego asystenta: zrzut ekranu, tekst z ekranu, dotknięcie i wpisanie. Odczytuje kod parowania przy parowaniu bez komputera.</string>
     <string name="cfg_vpn_conectada">połączono</string>
     <string name="cfg_vpn_desconectada">rozłączono</string>
     <string name="cfg_titulo">Ustawienia</string>

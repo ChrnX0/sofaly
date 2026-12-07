@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (ja) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">ランチャーのリモコンキー（Netflix/YouTube ボタンの割り当て変更）と PC 不要のペアリング画面。</string>
+    <string name="descricao_autoriza_shizuku">リモコンのキー（HOMEと割り当て変更できるボタン）、どのアプリが手前にあるか（名前のみ。Sofalyをホームに保ち、PINロック・就寝時刻・子ども向け制限を適用するため）、HOME・戻る・画面ロール。ご自身または接続したアシスタントが依頼したときだけ、スクリーンショット、画面の文字、タップと入力。PCなしのペアリング中にペアリングコードを読み取ります。</string>
     <string name="cfg_vpn_conectada">接続済み</string>
     <string name="cfg_vpn_desconectada">切断</string>
     <string name="cfg_titulo">設定</string>

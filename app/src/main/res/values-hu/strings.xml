@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">A launcher távirányító-gombjai (átállítható Netflix/YouTube gombok) és a számítógép nélküli párosítás ablaka.</string>
+    <string name="descricao_autoriza_shizuku">Távirányító gombjai (HOME és átállítható gombok); melyik alkalmazás van elöl (csak a név), hogy a Sofaly maradjon a kezdőképernyő, és működjenek a PIN-zárak, a lefekvési idő és a gyerekkorlátok; HOME, VISSZA és képernyőzár. Csak ha te vagy egy összekapcsolt asszisztens kéri: képernyőkép, képernyőszöveg, koppintás és gépelés. PC nélküli párosításkor kiolvassa a párosítási kódot.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">csatlakoztatva</string>
     <string name="cfg_vpn_desconectada">leválasztva</string>

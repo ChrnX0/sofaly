@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (de) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Fernbedienungstasten des Launchers (Netflix-/YouTube-Tasten neu belegbar) und das Kopplungsfenster ohne PC.</string>
+    <string name="descricao_autoriza_shizuku">Fernbedienungstasten (HOME und umbelegbare Tasten); welche App vorne ist (nur der Name), damit Sofaly der Startbildschirm bleibt und PIN-Sperren, Schlafenszeit und Kinderlimits gelten; HOME, ZURÜCK und Bildschirm sperren. Nur wenn du oder ein verbundener Assistent es verlangt: Screenshot, Bildschirmtext, Tippen und Eingeben. Liest beim Koppeln ohne PC den Kopplungscode.</string>
     <string name="cfg_vpn_conectada">verbunden</string>
     <string name="cfg_vpn_desconectada">getrennt</string>
     <string name="cfg_titulo">Einstellungen</string>

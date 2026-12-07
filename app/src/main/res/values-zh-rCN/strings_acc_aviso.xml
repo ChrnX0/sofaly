@@ -2,7 +2,7 @@
 <!-- Aviso proeminente antes de abrir a Acessibilidade (política da Play): AcessibilidadeAvisoActivity. -->
 <resources>
     <string name="acc_aviso_titulo">使用 Android 无障碍服务？</string>
-    <string name="acc_aviso_texto">Sofaly 向无障碍服务请求两件事：查看遥控器的按键，使 HOME 键和长按键打开 Sofaly 而不是 Google 启动器；以及知道打开了哪个应用或界面（仅名称）。如果你在家庭网页面板中提出要求，它还可以拍下电视屏幕并显示在你的手机上。它不会读取其他应用的文字，也不会保存或发送你按下的按键。你可以随时在无障碍设置中关闭它。</string>
+    <string name="acc_aviso_texto">Sofaly 向无障碍服务请求：查看遥控器按键，让 HOME 打开 Sofaly；查看哪个应用在前台（仅名称），用于 PIN 锁、就寝时间和儿童限制；回到主屏幕或返回并锁屏。仅在您或您连接的助手提出请求时：截屏、读取屏幕文字、点按和输入。无电脑配对时也会读取配对码。不会保存或发送您的按键。可随时在无障碍设置中关闭。</string>
     <string name="acc_aviso_sim">我同意</string>
     <string name="acc_aviso_nao">暂不</string>
     <string name="acc_aviso_onde">在打开的列表中，向下找到“%1$s”并打开。</string>

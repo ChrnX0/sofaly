@@ -2,7 +2,7 @@
 # Desenha as telas principais (HOME, Configurações, Filmes, Séries, Jogos, Ajuda, Previsão, Despertador, Boas-vindas,
 # Entrar pelo celular) no computador, sem emulador (Robolectric, gráficos nativos), em inglês e em português, e compara
 # com a versão anterior (app/src/test/telas/referencia.json): letra que encolheu, texto cortado, texto por cima de
-# outro e foco que sumiu quebram o teste. As fotos ficam no artefato "telas" de cada execução.
+# outro e foco que sumiu quebram o teste. As fotos ficam nos artefatos "telas-<parte>" de cada execução.
 #
 # Roda em todo PR e em todo push na main (01/12/2026; antes só quando o PR mexia em tela). Leva ~4 min (a maior
 # parte é compilar); o Android do Robolectric (~150 MB) fica em cache. O "Build e Release" não roda isto.
@@ -49,8 +49,28 @@ jobs:
         (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')) &&
         (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci')))
     # No job (não no workflow): execução pulada não entra no grupo, então não cancela uma de verdade.
+    # 07/12/2026: seis partes em paralelo, ~3-4 min de teste cada (medido: compilar leva ~6 min em cada uma). Mesmos
+    # testes, mesmas opções. As partes 1-5 listam o que rodam; a 6 roda o RESTO (telasSem de tudo que as outras listam),
+    # então teste novo cai nela sem ninguém lembrar. Rebalancear: ver os tempos no artefato (test-results) de cada parte.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parte: auditoria-1
+            filtro: -PtelasSo=AuditoriaTelasTest.temaAconchego,AuditoriaTelasTest.alemao,AuditoriaTelasTest.arabe
+          - parte: auditoria-2
+            filtro: -PtelasSo=AuditoriaTelasTest.ingles,AuditoriaTelasTest.temaVidro,AuditoriaTelasTest.letraGrande
+          - parte: auditoria-3
+            filtro: -PtelasSo=AuditoriaTelasTest -PtelasSem=AuditoriaTelasTest.temaAconchego,AuditoriaTelasTest.alemao,AuditoriaTelasTest.arabe,AuditoriaTelasTest.ingles,AuditoriaTelasTest.temaVidro,AuditoriaTelasTest.letraGrande
+          - parte: telas-1
+            filtro: -PtelasSo=TelasTest,WorldMenuScreenTest,AppsExtremosTest,ScreenStyleScreenTest
+          - parte: telas-2
+            filtro: -PtelasSo=CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,SleepingIslandTelaTest,StripScreenTest,SobreEComoFuncionaTest,PlacarNoItemTvTest,AllAppsLayoutScreenTest,PainelNoNavegadorFluxoTest
+          - parte: telas-resto
+            filtro: -PtelasSem=TelasComDadosTest,AuditoriaTelasTest,TelasTest,WorldMenuScreenTest,AppsExtremosTest,ScreenStyleScreenTest,CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,SleepingIslandTelaTest,StripScreenTest,SobreEComoFuncionaTest,PlacarNoItemTvTest,AllAppsLayoutScreenTest,PainelNoNavegadorFluxoTest
+    name: telas (${{ matrix.parte }})
     concurrency:
-      group: telas-${{ github.ref }}
+      group: telas-${{ matrix.parte }}-${{ github.ref }}
       # Push novo no mesmo PR: a execução antiga não vale mais. Na main a que está rodando termina (senão, com merges a
       # cada poucos minutos, nenhuma chegaria ao fim).
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -60,7 +80,7 @@ jobs:
       # crie um branch em cada commit entre a última verde e a vermelha e rode este workflow à mão nele (workflow_dispatch).
       queue: single
     runs-on: ubuntu-latest
-    timeout-minutes: 35   # 04/12/2026: o celular e as telas com dados saíram para jobs próprios (o passo único passava de 28 min)
+    timeout-minutes: 35   # 04/12/2026: o celular e as telas com dados saíram para jobs próprios (o passo único passava de 28 min).
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -108,7 +128,7 @@ jobs:
           set +e
           # gradle-retry: só repete (com --refresh-dependencies) quando a falha é plugin/dependência não resolvida (02/12/2026,
           # Kotlin 2.4.21 "was not found" em ~8 s em parte das execuções); teste vermelho sai na hora, como antes.
-          scripts/gradle-retry.sh :app:testReleaseUnitTest -Ptelas -PtelasSem=TelasComDadosTest -Pauditoria -PcomDados ${{ inputs.loja && '-PlojaPlay' || '' }} --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
+          scripts/gradle-retry.sh :app:testReleaseUnitTest -Ptelas ${{ matrix.filtro }} -Pauditoria -PcomDados ${{ inputs.loja && '-PlojaPlay' || '' }} --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
           rc=$?
           kill "$vigia" 2>/dev/null; pkill -P "$vigia" 2>/dev/null
           [ -s app/build/telas/pilha-travada.txt ] || rm -f app/build/telas/pilha-travada.txt
@@ -130,8 +150,10 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
-          name: telas
-          path: app/build/telas/
+          name: telas-${{ matrix.parte }}
+          path: |
+            app/build/telas/
+            app/build/test-results/testReleaseUnitTest/
           retention-days: 14
 
   telas-dados:

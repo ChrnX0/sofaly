@@ -77,7 +77,7 @@ class FamiliaConectadaActivity : Activity() {
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         // Auditoria de telas (27/11/2026): os cartões tinham 300 dp e cortavam o texto ("junto e passar…"), e a coluna
         // passava da altura da tela. Agora ocupam a largura da coluna e a coluna rola.
-        val rolagem = android.widget.ScrollView(this).apply { isVerticalScrollBarEnabled = false; addView(col) }
+        val rolagem = android.widget.ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFocusable = false; addView(col) }   // foco nas linhas, não na rolagem sem destaque (04/12/2026)
         raiz.addView(rolagem, LinearLayout.LayoutParams(0, -1, 1f))
         if (link != null) {
             val lado = (resources.displayMetrics.heightPixels * 0.55f).toInt()

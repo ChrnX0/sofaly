@@ -90,7 +90,9 @@ class CasasActivity : Activity() {
             setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL + 9), dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL))
             // Auditoria de telas (27/11/2026): os cartões tinham 420 dp numa coluna de ~412 dp e a borda direita do
             // focado sumia; agora ocupam a coluna, que rola quando há muitas casas.
-            addView(android.widget.ScrollView(context).apply { isVerticalScrollBarEnabled = false; addView(col) }, LinearLayout.LayoutParams(0, -1, 1f))
+            // A rolagem não pega o foco (caça de D-pad, 04/12/2026): sem altura ainda, ela não achava as linhas e ficava com o
+            // foco ela mesma, sem destaque; o leitor lia a coluna inteira e só a 1ª seta chegava às linhas.
+            addView(android.widget.ScrollView(context).apply { isVerticalScrollBarEnabled = false; isFocusable = false; addView(col) }, LinearLayout.LayoutParams(0, -1, 1f))
             addView(lado, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(40) })
         }
         setContentView(raiz)

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
+<resources>
+    <string name="listas_termos_titulo">添加列表之前</string>
+    <string name="listas_termos_texto">Sofaly 只是一个播放器。它不提供、不包含也不出售频道、电影或剧集，也不隶属于任何内容提供商。请只添加您有权观看的列表和来源，并由您自行负责。如需举报内容，请使用商店中 Sofaly 页面上的支持联系方式。</string>
+    <string name="listas_termos_sim">我同意</string>
+    <string name="listas_termos_nao">暂不</string>
+</resources>

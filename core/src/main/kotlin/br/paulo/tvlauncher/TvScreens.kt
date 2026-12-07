@@ -99,7 +99,7 @@ object TvScreens {
 
     /** Todas as telas acima (para o teste). */
     val ALL = listOf(
-        NOTIFICATION_DISCLOSURE, CONTINUE_SCREEN, VIDEO_MESSAGE,
+        NOTIFICATION_DISCLOSURE, LIST_TERMS, CONTINUE_SCREEN, VIDEO_MESSAGE,
         RECEIVE_TV, SOFY_MEMORY, CONNECT_CLAUDE, CARE_FROM_AFAR, CONNECTED_FAMILY, SCOREBOARD, PANEL_QR, FINE_TUNE,
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
         LIVE_TV_LIST, ACCESSIBILITY_DISCLOSURE,
@@ -140,6 +140,9 @@ object TvScreens {
 
     /** Aviso com "Concordo" antes de ligar o ouvinte de notificações (NotificationConsent). */
     const val NOTIFICATION_DISCLOSURE = "NotificacaoAvisoActivity"
+
+    /** Termos com "Concordo" antes de cadastrar uma lista de canais (ListTerms). */
+    const val LIST_TERMS = "ListasTermosActivity"
 
     /** Serviços do manifesto, pelo mesmo nome de classe. O ouvinte de notificações (TvNotifications.component). */
     const val NOTIFICATION_LISTENER = "OuvinteNotificacoes"

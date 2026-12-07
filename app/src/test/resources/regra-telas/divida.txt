@@ -106,6 +106,7 @@ NetworkMediaAccounts.kt letra 8
 NotificacaoAvisoActivity.kt titulo 1
 LendRequestCard.kt letra 3
 ListWithSheet.kt letra 1
+ListasTermosActivity.kt titulo 1
 ModoSimples.kt cor 2
 ModoSimplesActivity.kt letra 1
 Moldura.kt letra 2

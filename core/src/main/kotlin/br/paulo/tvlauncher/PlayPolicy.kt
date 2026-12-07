@@ -90,8 +90,11 @@ object PlayPolicy {
      *    contas como contornar proteção do sistema (sem caso achado);
      *  - OFFICIAL_SHIZUKU_START: o Sofaly liga o app Shizuku oficial (da Play) pelo adb próprio, depois do PIN; quem
      *    autoriza cada app é o Shizuku, e o servidor embutido (LEND_POWERS) continua fora da Play.
+     *  - LIVE_TV_LISTS: player VAZIO de listas Xtream/M3U da própria pessoa (nenhuma lista nossa), atrás dos termos com
+     *    "Concordo" ([br.paulo.tvlauncher.player.ListTerms], barreira em PlayerArmazem.adicionar), com a ficha dizendo que o
+     *    app não fornece conteúdo e uma versão reserva sem listas pronta se a Play reclamar (riscos-play-completo.md, item 16).
      */
-    val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.OFFICIAL_SHIZUKU_START)
+    val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.LIVE_TV_LISTS, Power.OFFICIAL_SHIZUKU_START)
 
     /** O poder existe nesta versão? Fora da Play, todos; na Play, só os de [KEPT_ON_PLAY]. */
     fun allowed(power: Power, play: Boolean): Boolean = !play || power in KEPT_ON_PLAY

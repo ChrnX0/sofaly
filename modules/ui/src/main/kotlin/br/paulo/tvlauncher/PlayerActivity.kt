@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.home.listenWhileAttached
 
 import br.paulo.tvlauncher.player.lembrarRecente
 import br.paulo.tvlauncher.player.LiveLoadPolicy
+import br.paulo.tvlauncher.player.FormatoAoVivo
 import br.paulo.tvlauncher.player.LiveRecusa
 import br.paulo.tvlauncher.player.VodLoadPolicy
 import br.paulo.tvlauncher.player.tocarArquivo
@@ -164,6 +165,7 @@ class PlayerActivity : Activity() {
     internal var tocando: Canal? = null   // o que está tocando: a [atual] com o endereço da variante escolhida
     internal var nivelTocando: VariantesCanal.Nivel? = null
     private val tentadas = HashSet<String>()
+    private val hlsTentado = HashSet<String>()   // canais que já trocaram de .ts para .m3u8 depois da recusa (FormatoAoVivo)
     private val recusaTentada = HashSet<String>()   // canais que já tiveram a nova tentativa depois de um 401/403 (LiveRecusa)   // endereços que já falharam neste canal (erro): pula para outra variante
     internal val travadas = QualidadeAuto.Travadas()
     private var jaTocou = false   // o canal já chegou a tocar (só depois disso uma espera conta como travada)
@@ -405,7 +407,7 @@ class PlayerActivity : Activity() {
         arquivo = null; atualizarSelo()   // trocar de canal (ou voltar ao player) é sempre ao vivo
         tentativas = 0
         tentadas.clear(); travadas.zerar()
-        recusaTentada.clear()   // canal novo: a recusa do anterior não conta
+        recusaTentada.clear(); hlsTentado.clear()   // canal novo: a recusa do anterior não conta
         gravarUltimo(c)
         tocar(variante(c))
         mostrarInfo()
@@ -437,7 +439,7 @@ class PlayerActivity : Activity() {
         }
         // Algumas listas exigem um User-Agent próprio por canal: por isso a fábrica é montada a cada troca.
         val dados = PlayerEngine.data(this, userAgent = c.agenteUsuario, readTimeoutMs = 15_000)
-        val item = MediaItem.Builder().setUri(if (deGravacao) FonteGravacao.URI else url).apply {
+        val item = MediaItem.Builder().setUri(if (deGravacao) FonteGravacao.URI else FormatoAoVivo.aplicar(this, url)).apply {
             // A gravação é sempre MPEG-TS (o gravador emenda os pedaços do HLS).
             if (deGravacao) setMimeType(MimeTypes.VIDEO_MP2T)
             else if (PlayerEngine.isHls(url)) setMimeType(MimeTypes.APPLICATION_M3U8)
@@ -526,6 +528,14 @@ class PlayerActivity : Activity() {
             // depois de 60 s; a segunda recusa encerra com o aviso. Sem variantes nem reserva (é a mesma conta).
             if (arquivo == null && !deGravacao && LiveRecusa.recusa(VodLoadPolicy.httpStatus(erro))) {
                 p.stop()
+                // Provedor que recusa o .ts (403) mas atende o .m3u8 (Sala, 07/12): troca de formato, uma vez por canal, e
+                // anota o servidor para os outros canais já abrirem em HLS. É outro endereço, não um pedido repetido.
+                val hls = FormatoAoVivo.paraHls(FormatoAoVivo.aplicar(this@PlayerActivity, tocando?.url ?: c.url))
+                if (hls != null && hlsTentado.add(c.id)) {
+                    FormatoAoVivo.lembrarHls(this@PlayerActivity, c.url)
+                    tocar(c, hls)
+                    return
+                }
                 if (LiveRecusa.tentarDeNovo(c.id, recusaTentada)) {
                     mostrarAviso(getString(R.string.player_tentando, c.numero))
                     tela.postDelayed({ if (atual?.id == c.id && arquivo == null) { tentadas.clear(); tocar(variante(c)) } }, LiveRecusa.ESPERA_MS)

@@ -33,8 +33,9 @@ class PlayGates2Test {
 
     @Test fun atalhosDeVozDeFilmesESeriesSaemDaPlay() {
         val m = File("src/play/AndroidManifest.xml").readText()
+        // Play completa (07/12/2026): os atalhos de voz ficam na Play, atrás da regra (listas só depois dos termos).
         for (a in listOf(".VozFilmes", ".VozSeries"))
-            assertTrue(a, Regex("""<activity-alias android:name="${Regex.escape(a)}"\s+tools:node="remove"""").containsMatchIn(m))
+            assertFalse(a, Regex("""<activity-alias android:name="${Regex.escape(a)}"\s+tools:node="remove"""").containsMatchIn(m))
         val voz = fonte("AtalhoVozActivity.kt")
         assertTrue(voz.contains("PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)"))
         assertTrue(voz.contains("AtalhosVoz.Destino.FILMES -> if (temCatalogo())"))
@@ -76,7 +77,7 @@ class PlayGates2Test {
     // ---------------------------------------------------------------- 3. link da Rede: sem lista M3U na Play
 
     @Test fun linkDaRedeNaPlayNaoViraListaM3u() {
-        assertFalse(FontesMidia.listasPermitidas(play = true))
+        assertTrue(FontesMidia.listasPermitidas(play = true))    // Play completa (07/12/2026): listas só depois dos termos
         assertTrue(FontesMidia.listasPermitidas(play = false))   // Sala e site: como sempre
         // A detecção continua a mesma; quem decide é a regra (o formulário recusa e o listarLink não abre a lista).
         val lista = "#EXTM3U\n#EXTINF:-1,Canal 1\nhttp://x/1.ts\n#EXTINF:-1,Canal 2\nhttp://x/2.ts\n"
@@ -110,10 +111,10 @@ class PlayGates2Test {
     @Test fun ajudaDaPlaySemTvAoVivo() {
         assertEquals(Manual.TOPICOS, Manual.topicos(play = false))   // fora da Play: os de sempre, na mesma ordem
         val play = Manual.topicos(play = true)
-        assertFalse("tv" in play)
-        assertEquals(Manual.TOPICOS - "tv", play)
+        assertTrue("tv" in play)                                     // Play completa (07/12/2026): TV ao vivo existe
+        assertEquals(Manual.TOPICOS, play)
         assertEquals("tv", AjudaQr.topicoDaAba(1, play = false))
-        assertEquals("servicos", AjudaQr.topicoDaAba(1, play = true))
+        assertEquals("tv", AjudaQr.topicoDaAba(1, play = true))
         assertTrue(AjudaQr.topicoDaAba(1, play = true) in play)
         for (i in 0 until 9) AjudaQr.topicoDaAba(i, play = true)?.let { assertTrue("aba $i: $it", it in play) }
         assertEquals(0, Manual.vizinho(play.size - 1, 1, play.size))
@@ -151,7 +152,7 @@ class PlayGates2Test {
     @Test fun canalDeOutraTvRecusadoNaPlay() {
         val canal = JuntoRegras.chave(JuntoRegras.Tipo.CANAL, null, nome = "Globo HD")
         assertEquals(JuntoRegras.Tipo.CANAL, JuntoRegras.tipoDaChave(canal))
-        assertFalse(JuntoRegras.chaveNestaVersao(canal, play = true))
+        assertTrue(JuntoRegras.chaveNestaVersao(canal, play = true))   // Play completa (07/12/2026): canal existe lá
         assertTrue(JuntoRegras.chaveNestaVersao(canal, play = false))
         for (outra in listOf("tmdb:filme:603", "tmdb:serie:1399:s1e3", "arquivo:ferias.mp4"))
             assertTrue(outra, JuntoRegras.chaveNestaVersao(outra, play = true))

@@ -126,6 +126,8 @@ object PlayerArmazem {
     fun adicionar(ctx: Context, nome: String, tipo: String, endereco: String, usuario: String = "", senha: String = "", guia: String = "",
                   reservas: String = "", guiaExtra: String = ""): Result<FonteTv> {
         if (!contasExistem()) return Result.failure(IllegalStateException("TV ao vivo por lista não existe nesta versão"))
+        // Play: sem o "Concordo" dos termos nenhuma lista entra, por nenhum caminho (tela, painel web, adb).
+        if (!ListTerms.given(ctx)) return Result.failure(IllegalStateException("aceite os termos das listas na TV antes de cadastrar"))
         val nova = PlayerDados.criar(UUID.randomUUID().toString().take(8), nome, tipo, endereco, usuario, senha, guia, reservas, guiaExtra).getOrElse { return Result.failure(it) }
         return mudarContas(ctx, Result.failure(IllegalStateException("não consegui ler as contas salvas"))) { atuais ->
             if (atuais.size >= 8) Result.failure(IllegalStateException("já há 8 contas; apague uma antes"))
