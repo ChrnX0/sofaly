@@ -138,6 +138,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         painelInfo = PainelCatalogo(this)
         direita.addView(painelInfo.topo)
         direita.addView(painelInfo.faixa, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
+        montarFaixaServidor(direita, direita.childCount)
         painelInfo.alinharCom(coluna.caixaAcoes)
         grade = novaGrade()
         direita.addView(grade, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -175,6 +176,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         // Voltou de "Adicionar lista" (tela vazia): a lista nova só aparece recarregando a tela inteira.
         if (vazioMostrado) { recreateOnce(); return }
         indoAoVideo = false
+        conferirServidor()   // voltou de Gerenciar contas: o endereço pode ter mudado
         // O controle parental pode ter mudado nas Configurações (igual à tela de Filmes): relê as categorias ocultas.
         val lista = catalogo
         if (lista.isNotEmpty()) Fundo.rodar {
@@ -242,7 +244,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     private fun carregar() {
         Fundo.rodar {
             // Pelo cache na hora (vencido: atualiza em segundo plano) e a tela de Filmes vai para a memória junto.
-            val s = PlayerCarga.seriesParaTela(this)
+            val s = PlayerCarga.seriesParaTela(this) { conferirServidor() }
             // Categorias ocultas: a mesma regra do player (adultas, escondidas) + as bloqueadas no controle parental.
             val oc = PlayerArmazem.gruposOcultos(this, s.map { it.grupo })
             val fi = IdadesTmdb.filtro(this, s.map { it.grupo }, serie = true)
@@ -254,6 +256,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             val pi = IdiomaPlayer.prefs(this)
             val marco = prefsPlayer().getLong(chavePref("marco"), 0L)
             val ultima = prefsPlayer().getString(chavePref("ultima"), null)
+            conferirServidor()
             tela.post {
                 if (isDestroyed) return@post
                 catalogo = s; ocultas = oc; porIdade = fi; ultimos = u; posicoes = p; interesses = i; progresso = pr; prefsIdioma = pi; proximos = px

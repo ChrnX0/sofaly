@@ -21,22 +21,22 @@ private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
  */
 
 internal fun MainActivity.ligarPrevia() {
-    if (previaLigada || isFinishing) return
-    previaLigada = true
+    if (aparencia.previaLigada || isFinishing) return
+    aparencia.previaLigada = true
     for (n in PREFS_PREVIA) getSharedPreferences(n, android.content.Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvintePrevia)
     ui.postDelayed(congelar, MainActivity.CONGELAR_APOS_MS)
 }
 
 internal fun MainActivity.desligarPrevia() {
     descongelar()
-    if (!previaLigada) return
-    previaLigada = false
+    if (!aparencia.previaLigada) return
+    aparencia.previaLigada = false
     ui.removeCallbacks(tarefaPrevia)
     for (n in PREFS_PREVIA) getSharedPreferences(n, android.content.Context.MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvintePrevia)
 }
 
 internal fun MainActivity.congelarAtras() {
-    if (!previaLigada || congelada != null || isFinishing || isDestroyed || android.os.Build.VERSION.SDK_INT < 26) return
+    if (!aparencia.previaLigada || aparencia.congelada != null || isFinishing || isDestroyed || android.os.Build.VERSION.SDK_INT < 26) return
     val raiz = findViewById<FrameLayout>(android.R.id.content) ?: return
     val alvo = raiz.getChildAt(0) ?: return
     val w = window.decorView.width; val h = window.decorView.height
@@ -44,13 +44,13 @@ internal fun MainActivity.congelarAtras() {
     val bmp = runCatching { Images.create("HomePreview", w, h, android.graphics.Bitmap.Config.ARGB_8888) }.getOrNull() ?: return
     runCatching {
         android.view.PixelCopy.request(window, bmp, { r ->
-            if (r != android.view.PixelCopy.SUCCESS || !previaLigada || congelada != null || isDestroyed) { bmp.recycle(); return@request }
+            if (r != android.view.PixelCopy.SUCCESS || !aparencia.previaLigada || aparencia.congelada != null || isDestroyed) { bmp.recycle(); return@request }
             val foto = ImageView(this).apply { setImageBitmap(bmp); scaleType = ImageView.ScaleType.FIT_XY; isFocusable = false }
             val xy = IntArray(2); raiz.getLocationInWindow(xy)
             raiz.addView(foto, FrameLayout.LayoutParams(w, h))
             foto.translationX = -xy[0].toFloat(); foto.translationY = -xy[1].toFloat()   // posição exata na janela (a foto é da janela inteira, vale em RTL)
             alvo.visibility = View.INVISIBLE
-            congelada = foto
+            aparencia.congelada = foto
         }, ui)
     }.onFailure { bmp.recycle() }
 }
@@ -60,8 +60,8 @@ internal fun MainActivity.temSurfaceView(v: View): Boolean =
 
 internal fun MainActivity.descongelar() {
     ui.removeCallbacks(congelar)
-    val foto = congelada ?: return
-    congelada = null
+    val foto = aparencia.congelada ?: return
+    aparencia.congelada = null
     val raiz = foto.parent as? FrameLayout
     raiz?.getChildAt(0)?.visibility = View.VISIBLE
     raiz?.removeView(foto)
@@ -69,9 +69,9 @@ internal fun MainActivity.descongelar() {
 }
 
 /** As mesmas perguntas do onResume: algo que a HOME desenhou mudou desde que ela foi montada? */
-internal fun MainActivity.aparenciaMudou(): Boolean = Tema.atual(this) != tema || idiomaAtual() != idiomaMontado ||
-    ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != assinaturaFundo) ||
-    assinaturaDoLayout() != assinaturaLayout
+internal fun MainActivity.aparenciaMudou(): Boolean = Tema.atual(this) != tema || idiomaAtual() != aparencia.idiomaMontado ||
+    ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != aparencia.assinaturaFundo) ||
+    assinaturaDoLayout() != aparencia.assinaturaLayout
 
 /**
  * Campainha com "câmera no fundo" ligada (BackgroundStyle.doorbell): troca o fundo da tela inicial pela câmera da

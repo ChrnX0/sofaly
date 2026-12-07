@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">ไม่พบที่อยู่เซิร์ฟเวอร์ของ “%1$s” บนอินเทอร์เน็ต (ไม่ตอบสนองตั้งแต่ %2$s) โปรดขอที่อยู่ใหม่จากผู้ให้บริการ</string>
+    <string name="iptv_fora_sem_resposta">เซิร์ฟเวอร์ของ “%1$s” ไม่ตอบสนองตั้งแต่ %2$s โปรดขอที่อยู่ใหม่จากผู้ให้บริการ</string>
+    <string name="iptv_fora_reservas_nenhum">เคล็ดลับ: เพิ่มเซิร์ฟเวอร์สำรองในบัญชี แล้วทีวีจะสลับให้เอง</string>
+    <string name="iptv_fora_reservas_sim">เซิร์ฟเวอร์สำรองก็ไม่ตอบสนองเช่นกัน</string>
+</resources>

@@ -15,9 +15,9 @@ import br.paulo.tvlauncher.player.MidiaArmazem
  */
 
 internal fun MainActivity.vigiarRedeParaClima() {
-    if (vigiaRede != null) return
+    if (semRede.vigiaRede != null) return
     val cm = getSystemService(android.net.ConnectivityManager::class.java) ?: return
-    vigiaRede = object : android.net.ConnectivityManager.NetworkCallback() {
+    semRede.vigiaRede = object : android.net.ConnectivityManager.NetworkCallback() {
         override fun onAvailable(rede: android.net.Network) {
             // Clima fresco (< 2 min)? Entao nao precisa; senao, busca agora, fora da fila dos 5 min.
             val em = br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@vigiarRedeParaClima)
@@ -28,7 +28,7 @@ internal fun MainActivity.vigiarRedeParaClima() {
         override fun onLost(rede: android.net.Network) { ui.post { avaliarSemInternet() } }
         override fun onCapabilitiesChanged(rede: android.net.Network, caps: android.net.NetworkCapabilities) { ui.post { avaliarSemInternet() } }
     }
-    try { cm.registerDefaultNetworkCallback(vigiaRede!!) } catch (e: Exception) { vigiaRede = null }
+    try { cm.registerDefaultNetworkCallback(semRede.vigiaRede!!) } catch (e: Exception) { semRede.vigiaRede = null }
 }
 
 /**
@@ -48,8 +48,8 @@ internal fun MainActivity.avaliarSemInternet() {
     if (isDestroyed || !semInternetPronta) return
     val (internet, local) = estadoInternet()
     if (internet) {
-        semInternetDesde = 0L
-        if (semInternetCruz) { semInternetCruz = false; atualizarCruz() }
+        semRede.semInternetDesde = 0L
+        if (semRede.semInternetCruz) { semRede.semInternetCruz = false; atualizarCruz() }
         if (pilulaSemInternet.visibility != View.GONE) {
             if (pilulaSemInternet.hasFocus()) focoPadrao()
             pilulaSemInternet.visibility = View.GONE
@@ -59,8 +59,8 @@ internal fun MainActivity.avaliarSemInternet() {
     }
     // Espera um pouco: no boot e na troca de Wi-Fi o Android leva alguns segundos para validar a internet.
     val agora = android.os.SystemClock.elapsedRealtime()
-    if (semInternetDesde == 0L) semInternetDesde = agora
-    val falta = semInternetDesde + SemInternet.ESPERA_MS - agora
+    if (semRede.semInternetDesde == 0L) semRede.semInternetDesde = agora
+    val falta = semRede.semInternetDesde + SemInternet.ESPERA_MS - agora
     if (falta > 0) { ui.postDelayed(tarefaSemInternet, falta); return }
     val app = applicationContext
     Fundo.rodar {
@@ -82,7 +82,7 @@ internal fun MainActivity.avaliarSemInternet() {
             // A mesma frase de 1 min atrás não é texto novo (cada setText avisa o leitor de tela).
             if (txtSemInternet.text.toString() != frase) txtSemInternet.text = frase
             pilulaSemInternet.visibility = View.VISIBLE
-            if (!semInternetCruz) { semInternetCruz = true; atualizarCruz() }
+            if (!semRede.semInternetCruz) { semRede.semInternetCruz = true; atualizarCruz() }
             atualizarAvisos()
         }
     }
@@ -91,6 +91,6 @@ internal fun MainActivity.avaliarSemInternet() {
 
 internal fun MainActivity.pararVigiaRede() {
     val cm = getSystemService(android.net.ConnectivityManager::class.java)
-    vigiaRede?.let { try { cm?.unregisterNetworkCallback(it) } catch (e: Exception) {} }
-    vigiaRede = null
+    semRede.vigiaRede?.let { try { cm?.unregisterNetworkCallback(it) } catch (e: Exception) {} }
+    semRede.vigiaRede = null
 }

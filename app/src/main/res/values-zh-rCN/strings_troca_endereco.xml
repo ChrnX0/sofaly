@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">更换服务器地址</string>
+    <string name="cl_trocar_endereco_det">收藏、继续观看和顺序都会保留。用户名和密码不变。</string>
+    <string name="cl_trocar_endereco_titulo">“%1$s”的新地址</string>
+    <string name="cl_trocar_endereco_ok">更换</string>
+    <string name="cl_trocar_endereco_erro">未更换地址：%1$s</string>
+</resources>

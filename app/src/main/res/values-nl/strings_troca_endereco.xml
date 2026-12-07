@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Serveradres wijzigen</string>
+    <string name="cl_trocar_endereco_det">Favorieten, Verder kijken en volgorde blijven behouden. Gebruikersnaam en wachtwoord blijven gelijk.</string>
+    <string name="cl_trocar_endereco_titulo">Nieuw adres voor “%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Wijzigen</string>
+    <string name="cl_trocar_endereco_erro">Adres niet gewijzigd: %1$s</string>
+</resources>

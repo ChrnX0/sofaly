@@ -95,6 +95,8 @@ class PlayerListaTela(
         aoParar = { escolherGrupo(it) }, aoOk = { okNaColuna(it) },
         aoSegurar = { k -> if (k.startsWith("g:")) aoOcultarGrupo(k.removePrefix("g:")) }, escala = escala, compacta = true)
     private val listaCanais = lista()
+    /** "O servidor da sua lista não responde" (07/12/2026): fica acima dos canais, escondida até haver aviso. */
+    private val faixaServidor = FaixaServidorFora.nova(act)
     private val tituloMeio = rotulo()
     private lateinit var detLogo: ImageView
     private lateinit var detCanal: TextView
@@ -109,7 +111,9 @@ class PlayerListaTela(
     init {
         val colunas = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; setPaddingRelative(dp(32), dp(26), dp(32), dp(22)) }
         colunas.addView(coluna.raiz, LinearLayout.LayoutParams(dp((Estilo.Leitura.COLUNA_CATEGORIAS * escala).toInt()), -1))
-        colunas.addView(coluna(tituloMeio, listaCanais), LinearLayout.LayoutParams(0, -1, 1f).apply { marginStart = dp(14); marginEnd = dp(18) })
+        val meio = coluna(tituloMeio, listaCanais)
+        meio.addView(faixaServidor, 0, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+        colunas.addView(meio, LinearLayout.LayoutParams(0, -1, 1f).apply { marginStart = dp(14); marginEnd = dp(18) })
         colunas.addView(montarDetalhe(), LinearLayout.LayoutParams(dp(290), -1))
         raiz.addView(colunas, FrameLayout.LayoutParams(-1, -1))
 
@@ -144,6 +148,15 @@ class PlayerListaTela(
         preencherMeio(manterNoAtual = true)
         raiz.visibility = View.VISIBLE
         if (focarCategorias || doMeio.isEmpty()) focarGrupoAtual() else listaCanais.requestFocus()
+        conferirServidor()
+    }
+
+    /** Lê o estado guardado fora da thread da tela e mostra ou esconde a faixa do servidor. */
+    private fun conferirServidor() {
+        br.paulo.tvlauncher.Fundo.rodar {
+            val avisos = runCatching { ServidorSaude.avisos(act) }.getOrDefault(emptyList())
+            tela.post { FaixaServidorFora.mostrar(faixaServidor, avisos) }
+        }
     }
 
     /** Resultado de uma busca: vira a categoria "Busca", já escolhida, com o foco nos canais achados. */

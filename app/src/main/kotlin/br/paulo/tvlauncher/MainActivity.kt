@@ -146,9 +146,7 @@ class MainActivity : Activity() {
     // O visual escolhido no menu do perfil (Tema.kt). Lido no onCreate; trocar de tema recria a tela.
     internal var tema = Tema.ESCURO
     private var desviadaParaSegura = false   // modo de segurança: o onCreate parou cedo (nada foi montado)
-    internal var assinaturaFundo = ""   // "Meu fundo": arquivo|brilho|contraste quando a tela foi montada
-    internal var idiomaMontado = ""     // idioma em que a tela foi montada (locale está em configChanges: não recria sozinha)
-    internal var assinaturaLayout = ""  // ajustes da cruz, alto contraste e letra quando a tela foi montada (assinaturaDoLayout)
+    internal val aparencia = br.paulo.tvlauncher.home.HomeAppearanceState()   // ver HomeAppearanceState
     internal val fonteUi by lazy { Fontes.ui(this, tema) }
 
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
@@ -254,17 +252,12 @@ class MainActivity : Activity() {
         }
     }
 
-    // Portao de rede: no boot, a TV demora a conectar e o primeiro buscarClima() falha calado -> o widget ficaria
-    // ate 5 min mostrando nada/velho. Este observador dispara uma busca ASSIM QUE a rede sobe, se o clima estiver velho.
-    internal var vigiaRede: android.net.ConnectivityManager.NetworkCallback? = null
+    internal val semRede = br.paulo.tvlauncher.home.HomeOfflineState()   // ver HomeOfflineState
 
     // ---- Ideia 88 (14/11/2026): sem internet, a HOME diz em uma linha o que continua funcionando (SemInternet.kt).
     internal lateinit var pilulaSemInternet: LinearLayout
     internal val semInternetPronta get() = ::pilulaSemInternet.isInitialized
     internal lateinit var txtSemInternet: TextView
-    internal var semInternetDesde = 0L
-    /** Sem internet confirmada (a pílula está à vista): na cruz, o que depende dela diz "Precisa de internet". */
-    internal var semInternetCruz = false
     internal val tarefaSemInternet = Runnable { avaliarSemInternet() }
 
     /** Uma pílula do topo vai sumir com o foco nela: o foco vai para a cruz (não pode ficar num texto invisível). */
@@ -292,9 +285,9 @@ class MainActivity : Activity() {
         DesempenhoTv.criou()   // guarda de desempenho (12/11/2026): o 1º quadro depois disto dá o tempo de abertura
         mapasNaRegua()
         tema = Tema.atual(this)
-        assinaturaFundo = FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this)
-        idiomaMontado = idiomaAtual()
-        assinaturaLayout = assinaturaDoLayout()
+        aparencia.assinaturaFundo = FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this)
+        aparencia.idiomaMontado = idiomaAtual()
+        aparencia.assinaturaLayout = assinaturaDoLayout()
         br.paulo.tvlauncher.settings.Extras.ouvir(this, ouvinteAjuste)   // prévia ao vivo do Ajuste fino (FineTuneActivity)
         br.paulo.tvlauncher.observer.StartupTrace.marcar("home_antes_da_tela")
         setContentView(montarTela())
@@ -338,7 +331,7 @@ class MainActivity : Activity() {
     override fun onConfigurationChanged(novo: android.content.res.Configuration) {
         super.onConfigurationChanged(novo)
         // Idioma trocado com a HOME na frente: remonta já, sem esperar a próxima volta.
-        if (idiomaMontado.isNotEmpty() && idiomaAtual() != idiomaMontado) recriar("idioma_config")
+        if (aparencia.idiomaMontado.isNotEmpty() && idiomaAtual() != aparencia.idiomaMontado) recriar("idioma_config")
     }
 
     /** Quando a HOME saiu da frente (para a volta decidir onde pôr o foco). */
@@ -421,9 +414,9 @@ class MainActivity : Activity() {
         // tem como chamar recreate() nesta Activity diretamente — então aqui a gente mesmo percebe a troca ao voltar.
         if (Tema.atual(this) != tema) { recriar("tema"); return }
         // Trocou o idioma (do sistema ou só do launcher): textos já montados (data, destaque) ficavam no antigo.
-        if (idiomaAtual() != idiomaMontado) { recriar("idioma"); return }
-        if ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != assinaturaFundo) { recriar("fundo"); return }   // outro arquivo/brilho/plugin
-        if (assinaturaDoLayout() != assinaturaLayout) { recriar("layout"); return }   // cartões, cruz, alto contraste (16.3) ou letra mudaram
+        if (idiomaAtual() != aparencia.idiomaMontado) { recriar("idioma"); return }
+        if ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != aparencia.assinaturaFundo) { recriar("fundo"); return }   // outro arquivo/brilho/plugin
+        if (assinaturaDoLayout() != aparencia.assinaturaLayout) { recriar("layout"); return }   // cartões, cruz, alto contraste (16.3) ou letra mudaram
         // Modo simples (12/11/2026, ideia 10; desligado por padrão): a HOME vira a tela de cards grandes.
         if (ModoSimples.ligado(this)) {
             try { startActivity(Intent(this, ModoSimplesActivity::class.java)); return } catch (_: Exception) {}
@@ -493,19 +486,10 @@ class MainActivity : Activity() {
      */
     /** As do Desfazer e mais "extras", onde ficam as opções da barra única e os visuais prontos (só para a prévia). */
     internal val PREFS_PREVIA = DesfazerRegras.PREFS_VIGIADAS + "extras"
-    internal var previaLigada = false
-    internal val tarefaPrevia = Runnable { if (previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar("previa") } }
+    internal val tarefaPrevia = Runnable { if (aparencia.previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar("previa") } }
     internal val ouvintePrevia = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         ui.removeCallbacks(tarefaPrevia); ui.postDelayed(tarefaPrevia, PREVIA_ESPERA_MS)
     }
-    /**
-     * HOME congelada atrás do painel (medido na Sala, 25/11/2026: parada, a HOME desenha ~31 quadros/s com as animações;
-     * com o vidro borrado por cima, o sistema refaz o borrão a cada quadro e 96% deles atrasavam). Como: uma foto exata da
-     * janela (PixelCopy, que pega até o vídeo de fundo numa TextureView) fica por cima e a HOME de verdade fica invisível,
-     * então nada se mexe atrás do vidro e o borrão é feito uma vez. A prévia continua: mudar a aparência refaz a HOME, que
-     * mostra a mudança e congela de novo. Com SurfaceView (camada à parte, fora da foto) não congela.
-     */
-    internal var congelada: ImageView? = null
     internal val congelar = Runnable { congelarAtras() }
 
     override fun onPause() {
@@ -580,7 +564,7 @@ class MainActivity : Activity() {
         ui.post { if (!isFinishing && !isDestroyed) recreateOnce() }
     }
 
-    private val refazerAjuste = Runnable { if (!isDestroyed && assinaturaDoLayout() != assinaturaLayout) recriar("ajuste") }
+    private val refazerAjuste = Runnable { if (!isDestroyed && assinaturaDoLayout() != aparencia.assinaturaLayout) recriar("ajuste") }
     private val ouvinteAjuste = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         window?.decorView?.let { it.removeCallbacks(refazerAjuste); it.postDelayed(refazerAjuste, 120) }
     }
@@ -845,8 +829,6 @@ class MainActivity : Activity() {
     /** Imagens dos cartões de plugin (v2), por "pacote|uri". Trocadas junto com [cartoesPlugin]. */
     @Volatile internal var imagensPlugin: Map<String, Drawable> = emptyMap()
 
-    /** Quantos apps de jogo a TV tem (lido em preencherApps, fora da tela). */
-    @Volatile internal var jogosNaTv = 0
     /** pacote e nome do jogo usado por último (UsageStats), ou null. Lido em preencherApps. */
     @Volatile internal var ultimoJogo: Pair<String, String>? = null
 

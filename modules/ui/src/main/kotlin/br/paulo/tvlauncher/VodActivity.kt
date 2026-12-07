@@ -500,7 +500,7 @@ class VodActivity : Activity() {
             // Lista M3U (ideia 26): o endereço vem do cache da lista, pelo id da entrada; com o User-Agent que ela pedir.
             val m3u = if (direto == null && PlayerArmazem.fontes(this).none { it.id == fonte && it.xtream != null })
                 PlayerCarga.urlM3u(this, fonte, id) else null
-            val endereco = tocavel?.url ?: m3u?.first ?: if (direto != null) null else PlayerArmazem.fontes(this).firstOrNull { it.id == fonte }?.xtream?.let { conta ->
+            val endereco = tocavel?.url ?: m3u?.first ?: if (direto != null) null else PlayerCarga.contaEfetiva(this, fonte)?.xtream?.let { conta ->
                 if (tipo == TIPO_EPISODIO) Series.urlEpisodio(conta, id, ext) else Vod.urlFilme(conta, Filme(id, fonte, "", extensao = ext))
             }
             prefAcesso = IdiomaPlayer.prefs(this)

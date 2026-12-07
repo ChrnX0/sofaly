@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Zmień adres serwera</string>
+    <string name="cl_trocar_endereco_det">Ulubione, „Kontynuuj oglądanie” i kolejność zostają. Login i hasło się nie zmieniają.</string>
+    <string name="cl_trocar_endereco_titulo">Nowy adres dla „%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Zmień</string>
+    <string name="cl_trocar_endereco_erro">Nie zmieniono adresu: %1$s</string>
+</resources>

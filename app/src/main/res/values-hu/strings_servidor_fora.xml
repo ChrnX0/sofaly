@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">A(z) „%1$s” szerverének címe nem található az interneten (nincs válasz %2$s óta). Kérd el az új címet a szolgáltatódtól.</string>
+    <string name="iptv_fora_sem_resposta">A(z) „%1$s” szervere %2$s óta nem válaszol. Kérd el az új címet a szolgáltatódtól.</string>
+    <string name="iptv_fora_reservas_nenhum">Tipp: adj a fiókhoz tartalék szervereket, és a TV magától átvált.</string>
+    <string name="iptv_fora_reservas_sim">A tartalék szerverek sem válaszolnak.</string>
+</resources>

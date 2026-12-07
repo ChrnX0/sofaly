@@ -98,7 +98,7 @@ internal fun MainActivity.faltaPodcast(p: Podcasts.Posicao): String =
     if (p.durMs > p.ms) BarraTempo.faltam(this, BarraTempo.duracao(p.durMs - p.ms)) else ""
 
 internal fun MainActivity.tocarRadioCruz(r: Radios.Radio) {
-    if (semInternetCruz) { cruz?.naoAbriu(); return }
+    if (semRede.semInternetCruz) { cruz?.naoAbriu(); return }
     OuvirServico.tocarRadio(this, r)   // toca e fica na HOME; a pílula "Tocando agora" aparece
 }
 

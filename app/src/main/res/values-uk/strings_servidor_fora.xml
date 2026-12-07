@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Адресу сервера «%1$s» не знайдено в інтернеті (немає відповіді з %2$s). Попросіть у провайдера нову адресу.</string>
+    <string name="iptv_fora_sem_resposta">Сервер «%1$s» не відповідає з %2$s. Попросіть у провайдера нову адресу.</string>
+    <string name="iptv_fora_reservas_nenhum">Порада: додайте до облікового запису резервні сервери, і телевізор перемкнеться сам.</string>
+    <string name="iptv_fora_reservas_sim">Резервні сервери також не відповідають.</string>
+</resources>

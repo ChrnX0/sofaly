@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">The server address for “%1$s” can’t be found on the internet (no answer since %2$s). Ask your provider for the new address.</string>
+    <string name="iptv_fora_sem_resposta">The server for “%1$s” hasn’t been answering since %2$s. Ask your provider for the new address.</string>
+    <string name="iptv_fora_reservas_nenhum">Tip: add backup servers to the account and the TV will switch on its own.</string>
+    <string name="iptv_fora_reservas_sim">The backup servers aren’t answering either.</string>
+</resources>

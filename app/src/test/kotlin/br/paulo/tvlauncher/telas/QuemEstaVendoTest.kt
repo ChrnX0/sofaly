@@ -93,6 +93,11 @@ class QuemEstaVendoTest {
         Perfil.definirAtiva(app, ana)
         val a = home()
         dormirEAcordar(Duration.ofMinutes(61))
+        // A pergunta sai 1,5 s depois do SCREEN_ON. Na CI o aviso às vezes chega à HOME já dentro dos 2 s de fila (#1447,
+        // 04/12/2026: agora - acendeu = 1020 ms, todos os freios abertos, a tarefa ainda não tinha rodado): anda a fila
+        // até a janela abrir, com teto de tempo real.
+        val ateMenu = System.currentTimeMillis() + 10_000
+        while (a.menuAberto == null && System.currentTimeMillis() < ateMenu) ShadowLooper.idleMainLooper(250, TimeUnit.MILLISECONDS)
         val d = a.menuAberto
         // A mensagem diz qual freio de talvezPerguntarQuemVe barrou (HOME recriada, fora da frente, perfis...).
         assertNotNull("a pergunta abriu: frente=${a.homeNaFrente} destruida=${a.isDestroyed} dormiu=${a.dormiuMs} acendeu=${a.acendeuEm} agora=${android.os.SystemClock.elapsedRealtime()} perguntou=${a.perguntouNestaVez} perfis=${Perfil.perfis(a).size} quem=${CruzOnda3.ligado(app, CruzOnda3.CHAVE_QUEM)} visita=${br.paulo.tvlauncher.family.ModoVisita.ativo(a)}", d)

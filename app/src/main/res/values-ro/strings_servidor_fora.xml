@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">Adresa serverului pentru „%1$s” nu mai este găsită pe internet (fără răspuns din %2$s). Cere furnizorului adresa nouă.</string>
+    <string name="iptv_fora_sem_resposta">Serverul pentru „%1$s” nu răspunde din %2$s. Cere furnizorului adresa nouă.</string>
+    <string name="iptv_fora_reservas_nenhum">Sfat: adaugă servere de rezervă la cont și TV-ul trece singur pe ele.</string>
+    <string name="iptv_fora_reservas_sim">Nici serverele de rezervă nu răspund.</string>
+</resources>

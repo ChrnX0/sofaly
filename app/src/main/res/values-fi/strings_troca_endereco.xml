@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">Vaihda palvelimen osoite</string>
+    <string name="cl_trocar_endereco_det">Suosikit, Jatka katselua ja järjestys säilyvät. Käyttäjätunnus ja salasana pysyvät samoina.</string>
+    <string name="cl_trocar_endereco_titulo">Uusi osoite tilille ”%1$s”</string>
+    <string name="cl_trocar_endereco_ok">Vaihda</string>
+    <string name="cl_trocar_endereco_erro">Osoitetta ei vaihdettu: %1$s</string>
+</resources>

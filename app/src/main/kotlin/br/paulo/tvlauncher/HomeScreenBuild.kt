@@ -365,7 +365,11 @@ internal fun MainActivity.montarTela(): View {
             Fundo.rodar {
                 HomeCardsTv.testarServicos(this@montarTela, forcar = true)
                 val fora = HomeCardsTv.foraDoArTodos(this@montarTela)
-                ui.post { atualizarPilulasCartoes(); if (fora.isNotEmpty()) AvisoTv.rapido(this@montarTela, getString(R.string.hc_servico_rotulo), fora.joinToString("\n") { getString(R.string.hc_servico_fora, it) }, 8) }
+                // Contas de TV cujo servidor não responde (07/12/2026): a frase inteira, com o que fazer.
+                val listas = runCatching { br.paulo.tvlauncher.player.ServidorSaude.avisos(this@montarTela) }.getOrDefault(emptyList())
+                    .map { br.paulo.tvlauncher.player.FaixaServidorFora.texto(this@montarTela, it) }
+                val linhas = listas + fora.map { getString(R.string.hc_servico_fora, it) }
+                ui.post { atualizarPilulasCartoes(); if (linhas.isNotEmpty()) AvisoTv.rapido(this@montarTela, getString(R.string.hc_servico_rotulo), linhas.joinToString("\n"), 8) }
             }
         }
     }

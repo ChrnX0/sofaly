@@ -32,8 +32,10 @@ object HomeDrawDebug {
      *   todos os cards, o jeito antigo. Não é peça do desenho: [aplicar] não percorre nada por ela.
      * - fundo_gpu: a imagem pronta do fundo só na placa de vídeo (PhotoBackground, 04/12/2026); desligada, ela fica também
      *   na memória do app, o jeito antigo. Também não é peça do desenho.
+     * - icones_cache: os ícones vetoriais parados (trilho dos mundos, ícones dos cards) colados de uma imagem pronta
+     *   (StaticVectorCache, 07/12/2026); desligada, a placa de vídeo refaz os traços em todo quadro, o jeito antigo.
      */
-    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu")
+    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu", StaticVectorCache.PECA)
 
     /**
      * As reduções candidatas (03/12/2026), achadas lendo o código da HOME:
@@ -53,7 +55,7 @@ object HomeDrawDebug {
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados")   // fundo_opaco virou padrão (04/12/2026)
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados")
-    private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu")
+    private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", StaticVectorCache.PECA)
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
 

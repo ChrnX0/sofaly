@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cl_trocar_endereco">تغيير عنوان الخادم</string>
+    <string name="cl_trocar_endereco_det">تبقى المفضلة و«متابعة المشاهدة» والترتيب كما هي. اسم المستخدم وكلمة المرور لا يتغيران.</string>
+    <string name="cl_trocar_endereco_titulo">العنوان الجديد لـ «%1$s»</string>
+    <string name="cl_trocar_endereco_ok">تغيير</string>
+    <string name="cl_trocar_endereco_erro">لم يتغير العنوان: %1$s</string>
+</resources>
