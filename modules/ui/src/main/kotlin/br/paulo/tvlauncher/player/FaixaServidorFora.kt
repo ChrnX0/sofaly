@@ -46,7 +46,7 @@ object FaixaServidorFora {
         gravity = Gravity.CENTER_VERTICAL
         visibility = View.GONE
         tag = TAG
-        background = Estilo.vidro(act)
+        background = Estilo.caixa(act)
         setPaddingRelative(Estilo.dp(act, Estilo.E3), Estilo.dp(act, Estilo.E1), Estilo.dp(act, Estilo.E1), Estilo.dp(act, Estilo.E1))
         val t = Estilo.texto(act, Estilo.Papel.CORPO).apply { setTextColor(Estilo.TEXTO); maxLines = 3; tag = "texto" }
         addView(t, LinearLayout.LayoutParams(0, -2, 1f))
