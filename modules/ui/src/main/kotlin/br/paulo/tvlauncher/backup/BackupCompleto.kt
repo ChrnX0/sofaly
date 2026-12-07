@@ -176,7 +176,7 @@ object BackupCompleto {
     private val CHAVES_DO_KEYSTORE = setOf("chave_cifrada", "chave_iv") + CasaHA.CHAVES_DO_KEYSTORE
     /** Arquivos pequenos do player (files/player). O contas.json fica de fora: vai decifrado em "segredos". */
     val ARQUIVOS_PLAYER = listOf("favoritos.json", "recentes.json", "ocultas.json", "liberadas.json", "posicoes.json",
-        "interesses_series.json", "interesses_filmes.json", "series_ultimos.json", "series_progresso.json",
+        "interesses_series.json", "interesses_filmes.json", "series_ultimos.json", "series_progresso.json", "historico_estavel.json",
         "parental.json", "ultimo.json", "radios.json", "ano_canais.json",
         "podcasts.json", "podcast_posicoes.json",   // rodada 2: rádios favoritas, minutos por canal
         "browser_kids.json")   // sites liberados no navegador do modo infantil (caça 03/12/2026: saíram das prefs "browser_kids")
@@ -217,7 +217,7 @@ object BackupCompleto {
         }
     }
     /** No máximo tantas cópias por perfil vão no backup (8 contas x 5 arquivos já sobra). */
-    const val MAX_COPIAS_PERFIL = 64
+    const val MAX_COPIAS_PERFIL = 72
 
     /**
      * Arquivo de files/player que vai no backup: os fixos e, desde a ideia 11 (perfis de verdade), as cópias de cada

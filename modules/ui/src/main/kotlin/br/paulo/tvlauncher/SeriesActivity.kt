@@ -35,6 +35,7 @@ import br.paulo.tvlauncher.player.Conforto
 import br.paulo.tvlauncher.player.ConfortoRegras
 import br.paulo.tvlauncher.player.ElencoTmdb
 import br.paulo.tvlauncher.player.Episodio
+import br.paulo.tvlauncher.player.HistoricoEstavel
 import br.paulo.tvlauncher.player.EtiquetaSerie
 import br.paulo.tvlauncher.player.FichaSerie
 import br.paulo.tvlauncher.player.FimDoVideo
@@ -564,9 +565,12 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         val externoVem = InfoExternaCache.temFicha()
         Fundo.rodar {
             val f = PlayerCarga.fichaSerie(this, s)
+            // O que outra conta já viu desta série vale aqui (mesma temporada e número); já gravado no disco.
+            val vindas = if (f != null) HistoricoEstavel.episodios(this, s, f) else emptyMap()
             tela.post {
                 if (isDestroyed || aberta !== s) return@post
                 fichaAberta = f
+                if (vindas.isNotEmpty()) posicoes = posicoes + vindas
                 atualizarProgresso(s, f)
                 temporada = ultimos[s.chave]?.temporada?.takeIf { f?.temporadas?.containsKey(it) == true } ?: f?.temporadas?.keys?.firstOrNull() ?: 1
                 // A ficha de fora chega 50-400 ms depois (mais com MDBList/Simkl): espera por ela para desenhar uma vez só.
@@ -716,6 +720,8 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         val s = aberta; val f = fichaAberta; val ep = tocando
         // Posições mudaram: relê e redesenha a ficha (barras e botão principal).
         Fundo.rodar {
+            // O que se viu agora vai para o livro do histórico (HistoricoEstavel) antes de a tela voltar a ler.
+            if (s != null && f != null) HistoricoEstavel.episodios(this, s, f)
             val p = PlayerArmazem.posicoes(this)
             // A troca de versão no player grava a escolha: relê para o próximo episódio já sair na versão escolhida.
             val pi = IdiomaPlayer.prefs(this)

@@ -234,7 +234,10 @@ object Series {
     fun sugestao(f: FichaSerie, fonteId: String, ultimo: UltimoEpisodio?, posicoes: Map<String, Posicao>): Pair<Episodio, Boolean>? {
         val todos = emOrdem(f)
         if (todos.isEmpty()) return null
-        val ep = ultimo?.let { u -> todos.firstOrNull { it.id == u.episodioId } } ?: return todos.first() to false
+        // O id do episódio é da conta de ONDE o histórico foi feito; numa conta nova (HistoricoEstavel) ele não existe, e
+        // o mesmo T×N diz qual é.
+        val ep = ultimo?.let { u -> todos.firstOrNull { it.id == u.episodioId } ?: todos.firstOrNull { it.temporada == u.temporada && it.numero == u.numero } }
+            ?: return todos.first() to false
         val pos = posicoes[ep.chave(fonteId)]
         if (Vod.deveRetomar(pos, episodio = true)) return ep to true
         val terminou = Vod.finalizado(pos, episodio = true)
