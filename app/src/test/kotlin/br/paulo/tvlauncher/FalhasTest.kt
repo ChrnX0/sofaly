@@ -23,6 +23,15 @@ class FalhasTest {
         assertEquals(listOf(Falhas.Tipo.LISTA_VENCEU), d(Falhas.Sinais(agora, listasVencidas = 1)))
     }
 
+    /** Sala, 07/12/2026: 403 em todos os canais com a conta Ativa (validade em 2027) dizia "sua lista venceu". */
+    @Test fun recusaDoProvedorComContaEmOrdemNaoEListaVencida() {
+        assertEquals(Falhas.Tipo.CANAL_CAIU, Falhas.doPlayer(403, false, contaEmOrdem = true))
+        assertEquals(Falhas.Tipo.LISTA_VENCEU, Falhas.doPlayer(403, false, contaEmOrdem = false))
+        assertEquals(Falhas.Tipo.LISTA_VENCEU, Falhas.doPlayer(403, false, contaEmOrdem = null))   // não sei: como antes
+        assertEquals(Falhas.Tipo.LISTA_VENCEU, Falhas.doPlayer(403, true, contaEmOrdem = true))    // vencida pela data vale mais
+        assertEquals(Falhas.Tipo.LISTA_VENCEU, Falhas.doPlayer(401, false, contaEmOrdem = true))   // só o 403 muda
+    }
+
     @Test fun relogio_errado() {
         assertEquals(listOf(Falhas.Tipo.RELOGIO_ERRADO), d(Falhas.Sinais(agora, horaDaInternet = agora + 10 * 60_000)))
         assertTrue(d(Falhas.Sinais(agora, horaDaInternet = agora + 60_000)).isEmpty())          // 1 min: normal
