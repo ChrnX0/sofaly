@@ -206,7 +206,7 @@ internal fun MainActivity.atualizarCruz() {
                 ?.takeIf { it.texto.isNotEmpty() }
     fun situacaoParou(oQue: String?, fracao: Float?, falta: String?, tira: String?, origem: String): CruzLogica.Situacao? =
         falta?.takeIf { it.isNotBlank() }?.let { CruzLogica.Situacao(getString(R.string.cruz_canto_parou), CruzLogica.andamento(oQue, fracao, it), origem, listOfNotNull(tira)) }
-    fun situacaoTocando(tipo: String): CruzLogica.Situacao? = ouvindoCruz?.takeIf { it.first == tipo && it.second.isNotBlank() }
+    fun situacaoTocando(tipo: String): CruzLogica.Situacao? = tocando.ouvindoCruz?.takeIf { it.first == tipo && it.second.isNotBlank() }
         ?.let { CruzLogica.Situacao(getString(R.string.cruz_canto_tocando), it.second, tipo, listOf(getString(R.string.cruz_tocando, it.second))) }
     fun fracaoPodcast(p: Podcasts.Posicao): Float? = ProgressRules.fraction(p.ms, p.durMs)
     val cats = ArrayList<HomeCruz.Categoria>()
@@ -398,14 +398,14 @@ internal fun MainActivity.atualizarCruz() {
     // Ouvir: as rádios (catálogo mundial, sem conta) e os podcasts (plano Básico, Paulo 17/11/2026).
     val ouvir = listOf(
         HomeCruz.Item("radio", getString(R.string.cruz_radio),
-            CruzLogica.linhas(ouvindoCruz?.takeIf { it.first == "radio" }?.let { getString(R.string.cruz_tocando, it.second) } ?: precisa ?: getString(R.string.cruz_radio_sub),
+            CruzLogica.linhas(tocando.ouvindoCruz?.takeIf { it.first == "radio" }?.let { getString(R.string.cruz_tocando, it.second) } ?: precisa ?: getString(R.string.cruz_radio_sub),
                 radioCruz?.let { (r, q) -> CruzLogica.juntar(getString(R.string.cruz_por_ultimo, r.nome), quando(q)) }),
             icCruz("radio", IconeCruz.Tipo.RADIO), {
             try { startActivity(Intent(this, RadioActivity::class.java)) }
             catch (e: Exception) { Log.w("TvLauncher.Cruz", "rádio não abriu: ${e.javaClass.simpleName}"); cruz?.naoAbriu() }
         }, situacao = situacaoTocando("radio")),
         HomeCruz.Item("podcasts", getString(R.string.pod_titulo),
-            CruzLogica.linhas(ouvindoCruz?.takeIf { it.first == "podcast" }?.let { getString(R.string.cruz_tocando, it.second) } ?: precisa ?: getString(R.string.ra_podcasts_det),
+            CruzLogica.linhas(tocando.ouvindoCruz?.takeIf { it.first == "podcast" }?.let { getString(R.string.cruz_tocando, it.second) } ?: precisa ?: getString(R.string.ra_podcasts_det),
                 podcastCruz?.let { p -> CruzLogica.juntar(p.titulo, faltaPodcast(p)) },
                 assinadosCruz.takeIf { it > 0 }?.let { getString(R.string.cruz_podcasts_n, it) }),
             icCruz("podcasts", IconeCruz.Tipo.PODCASTS), {

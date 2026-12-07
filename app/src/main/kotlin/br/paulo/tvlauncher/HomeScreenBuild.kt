@@ -201,44 +201,44 @@ internal fun MainActivity.montarTela(): View {
     // Ideia 75 (14/11/2026): "Tocando agora", cápsula própria depois do clima (chave Tocando agora, em Extras). Capa do
     // que toca (ou o ícone do app), barrinhas que mexem só tocando, título e artista/app. OK pausa ou continua; segurar
     // OK abre o app. Some sem nada tocando e 10 min depois de pausar (ver mostrarTocando).
-    capaTocando = ImageView(this).apply {
+    tocando.capa = ImageView(this).apply {
         scaleType = ImageView.ScaleType.CENTER_CROP
         outlineProvider = object : android.view.ViewOutlineProvider() {
             override fun getOutline(v: View, o: android.graphics.Outline) = o.setRoundRect(0, 0, v.width, v.height, dp(5).toFloat())
         }
         clipToOutline = true
     }
-    barrasTocando = BarrasSom(this)
+    tocando.barras = BarrasSom(this)
     val corSub = 0xB3FFF3E6.toInt()
-    txtTocandoTitulo = texto(Estilo.Leitura.DICA, Estilo.TEXTO, Typeface.create(fonteUi, Typeface.BOLD)).apply {
+    tocando.titulo = texto(Estilo.Leitura.DICA, Estilo.TEXTO, Typeface.create(fonteUi, Typeface.BOLD)).apply {
         includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(220)
     }
-    txtTocandoSub = texto(Estilo.Leitura.DICA, corSub).apply {
+    tocando.sub = texto(Estilo.Leitura.DICA, corSub).apply {
         includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(130)
     }
-    pilulaTocando = pilula(vidro = false).apply {
+    tocando.pilula = pilula(vidro = false).apply {
         setPaddingRelative(dp(6), 0, dp(14), 0)   // a capa encosta mais na borda que um ícone
-        addView(capaTocando, LinearLayout.LayoutParams(dp(22), dp(22)).apply { marginEnd = dp(8) })
-        addView(barrasTocando, LinearLayout.LayoutParams(dp(11), dp(12)).apply { marginEnd = dp(8) })
-        addView(txtTocandoTitulo)
+        addView(tocando.capa, LinearLayout.LayoutParams(dp(22), dp(22)).apply { marginEnd = dp(8) })
+        addView(tocando.barras, LinearLayout.LayoutParams(dp(11), dp(12)).apply { marginEnd = dp(8) })
+        addView(tocando.titulo)
         addView(texto(Estilo.Leitura.DICA, corSub).apply { text = " · "; includeFontPadding = false })
-        addView(txtTocandoSub)
+        addView(tocando.sub)
         setOnClickListener {
-            barrasTocando.tocando = !barrasTocando.tocando   // resposta na hora; o aviso da sessão confirma
+            tocando.barras.tocando = !tocando.barras.tocando   // resposta na hora; o aviso da sessão confirma
             filaApps.execute { runCatching { TocandoAgoraTv.controlar(this@montarTela, "alternar") } }
         }
         setOnLongClickListener {
             // A nossa rádio (Ouvir, 17/11/2026): abrir a tela dela ou parar. Outro app: abre o app, como antes.
-            if (tocandoNosso) Estilo.lista(this@montarTela, txtTocandoTitulo.text, listOf(getString(if (tipoNosso == "podcast") R.string.pod_abrir_tela else R.string.ouv_abrir), getString(R.string.ra_parar))) { i ->
-                if (i == 0) runCatching { startActivity(Intent(this@montarTela, if (tipoNosso == "podcast") PodcastsActivity::class.java else RadioActivity::class.java)) }
+            if (tocando.nosso) Estilo.lista(this@montarTela, tocando.titulo.text, listOf(getString(if (tocando.tipoNosso == "podcast") R.string.pod_abrir_tela else R.string.ouv_abrir), getString(R.string.ra_parar))) { i ->
+                if (i == 0) runCatching { startActivity(Intent(this@montarTela, if (tocando.tipoNosso == "podcast") PodcastsActivity::class.java else RadioActivity::class.java)) }
                 else { OuvirEstado.comandar(this@montarTela, OuvirEstado.PARAR); mostrarTocando(null, null) }
-            } else pacoteTocando?.let { abrir(it) }
+            } else tocando.pacote?.let { abrir(it) }
             true
         }
     }
-    capsulaTocando = capsula().apply {
+    tocando.capsula = capsula().apply {
         visibility = View.GONE
-        addView(pilulaTocando, LinearLayout.LayoutParams(WRAP, alturaPilula))
+        addView(tocando.pilula, LinearLayout.LayoutParams(WRAP, alturaPilula))
     }
     // Avisos: despertador, timer e lista vencendo. A cápsula some quando os três somem (ver atualizarAvisos).
     avisos = capsula().apply { addView(pilulaAlarme, lpPilula()) }
@@ -249,7 +249,7 @@ internal fun MainActivity.montarTela(): View {
         clipToPadding = false
         addView(busca, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)))
         addView(capsulaClima, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
-        addView(capsulaTocando, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
+        addView(tocando.capsula, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
         addView(avisos, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply { marginStart = dp(8) })
     }
     topo.addView(esquerda, FrameLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)).apply {

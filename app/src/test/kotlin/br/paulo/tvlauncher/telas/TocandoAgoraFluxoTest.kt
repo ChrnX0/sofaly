@@ -100,8 +100,8 @@ class TocandoAgoraFluxoTest {
         tocar(PlaybackState.STATE_PLAYING)
         assertNull(TocandoAgoraTv.paraHome(app))
         val a = home()
-        assertTrue(a.capsulaPronta)
-        assertEquals(View.GONE, a.capsulaTocando.visibility)
+        assertTrue(a.tocando.pronta)
+        assertEquals(View.GONE, a.tocando.capsula.visibility)
         assertEquals(app.getString(R.string.ta_desligado, app.getString(R.string.extras_tocando), app.getString(R.string.extras_titulo)),
             TocandoAgoraTv.texto(app))
         a.finish()
@@ -111,11 +111,11 @@ class TocandoAgoraFluxoTest {
         ligarChave()
         tocar(PlaybackState.STATE_PLAYING)
         val a = home()
-        assertEquals("pílula na HOME", View.VISIBLE, a.capsulaTocando.visibility)
-        assertEquals("Aquarela", a.txtTocandoTitulo.text.toString())
-        assertEquals("o artista ao lado", "Toquinho", a.txtTocandoSub.text.toString())
-        assertEquals(spotify, a.pacoteTocando)
-        assertEquals(app.getString(R.string.l75_pilula, "Aquarela", "Toquinho"), a.pilulaTocando.contentDescription)
+        assertEquals("pílula na HOME", View.VISIBLE, a.tocando.capsula.visibility)
+        assertEquals("Aquarela", a.tocando.titulo.text.toString())
+        assertEquals("o artista ao lado", "Toquinho", a.tocando.sub.text.toString())
+        assertEquals(spotify, a.tocando.pacote)
+        assertEquals(app.getString(R.string.l75_pilula, "Aquarela", "Toquinho"), a.tocando.pilula.contentDescription)
         assertEquals("▶ Aquarela — Toquinho (Spotify)", TocandoAgoraTv.texto(app))
         a.finish()
     }
@@ -124,8 +124,8 @@ class TocandoAgoraFluxoTest {
         ligarChave()
         tocar(PlaybackState.STATE_PLAYING, artista = null)
         val a = home()
-        assertEquals(View.VISIBLE, a.capsulaTocando.visibility)
-        assertEquals("Spotify", a.txtTocandoSub.text.toString())
+        assertEquals(View.VISIBLE, a.tocando.capsula.visibility)
+        assertEquals("Spotify", a.tocando.sub.text.toString())
         a.finish()
     }
 
@@ -133,15 +133,15 @@ class TocandoAgoraFluxoTest {
         ligarChave()
         tocar(PlaybackState.STATE_PAUSED, haMs = 60_000L)
         val a = home()
-        assertEquals("pausada há 1 min: fica", View.VISIBLE, a.capsulaTocando.visibility)
-        assertEquals(app.getString(R.string.l75_pilula_paused, "Aquarela", a.txtTocandoSub.text.toString()), a.pilulaTocando.contentDescription)
+        assertEquals("pausada há 1 min: fica", View.VISIBLE, a.tocando.capsula.visibility)
+        assertEquals(app.getString(R.string.l75_pilula_paused, "Aquarela", a.tocando.sub.text.toString()), a.tocando.pilula.contentDescription)
         a.finish()
 
         shadowOf(app.getSystemService(MediaSessionManager::class.java)).clearControllers()
         tocar(PlaybackState.STATE_PAUSED, haMs = TocandoAgora.PAUSADA_MAX_MS + 60_000L)
         assertNull("pausada há mais de 10 min: some", TocandoAgoraTv.paraHome(app))
         val b = home()
-        assertEquals(View.GONE, b.capsulaTocando.visibility)
+        assertEquals(View.GONE, b.tocando.capsula.visibility)
         b.finish()
     }
 }

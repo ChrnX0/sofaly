@@ -87,27 +87,27 @@ internal fun MainActivity.mostrarTocando(p: TocandoAgoraTv.Pilula?, icone: andro
     // Plugin de fundo que pediu "tocando agora" (24/11/2026): título e artista, nada mais (nem o pacote).
     (fundo as? br.paulo.tvlauncher.screensaver.WallpaperPluginView)?.tocando(p?.tocando == true, p?.titulo, p?.subtitulo)
     val ouvindo = p?.takeIf { it.nosso && it.tocando }?.let { it.tipoNosso.ifEmpty { "radio" } to it.titulo }
-    if (ouvindo != ouvindoCruz) { ouvindoCruz = ouvindo; atualizarCruz() }
+    if (ouvindo != tocando.ouvindoCruz) { tocando.ouvindoCruz = ouvindo; atualizarCruz() }
     if (p == null) {
-        if (pilulaTocando.hasFocus()) focoPadrao()   // o foco não pode ficar numa pílula invisível
-        capsulaTocando.visibility = View.GONE
-        barrasTocando.tocando = false
-        pacoteTocando = null; capaTocandoDe = null; capaTocando.setImageDrawable(null); tocandoNosso = false
+        if (tocando.pilula.hasFocus()) focoPadrao()   // o foco não pode ficar numa pílula invisível
+        tocando.capsula.visibility = View.GONE
+        tocando.barras.tocando = false
+        tocando.pacote = null; tocando.capaDe = null; tocando.capa.setImageDrawable(null); tocando.nosso = false
         return
     }
-    pacoteTocando = p.pacote
-    tocandoNosso = p.nosso; tipoNosso = p.tipoNosso
-    txtTocandoTitulo.text = p.titulo
-    txtTocandoSub.text = p.subtitulo
-    barrasTocando.tocando = p.tocando
+    tocando.pacote = p.pacote
+    tocando.nosso = p.nosso; tocando.tipoNosso = p.tipoNosso
+    tocando.titulo.text = p.titulo
+    tocando.sub.text = p.subtitulo
+    tocando.barras.tocando = p.tocando
     val de = p.pacote + "\u0000" + p.titulo + (if (p.capa != null) "" else "\u0000icone")
-    if (de != capaTocandoDe) {
-        capaTocandoDe = de
-        if (p.capa != null) capaTocando.setImageBitmap(p.capa) else capaTocando.setImageDrawable(icone)
+    if (de != tocando.capaDe) {
+        tocando.capaDe = de
+        if (p.capa != null) tocando.capa.setImageBitmap(p.capa) else tocando.capa.setImageDrawable(icone)
     }
     // Pausada, o leitor de tela diz "Pausado", não "Tocando agora" (caça 03/12/2026: as barras paravam, a fala não).
-    pilulaTocando.contentDescription = getString(if (p.tocando) R.string.l75_pilula else R.string.l75_pilula_paused, p.titulo, p.subtitulo)
-    capsulaTocando.visibility = View.VISIBLE
+    tocando.pilula.contentDescription = getString(if (p.tocando) R.string.l75_pilula else R.string.l75_pilula_paused, p.titulo, p.subtitulo)
+    tocando.capsula.visibility = View.VISIBLE
     // Pausada: some sozinha depois do prazo. A nossa rádio: confere também tocando (se o ":player" cair, não há aviso).
     // Só com a HOME na frente: por trás de um app não há pílula para conferir, e o onResume confere de novo.
     if ((!p.tocando || p.nosso) && homeNaFrente) ui.postDelayed(tarefaTocando, 60_000)

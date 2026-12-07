@@ -775,17 +775,7 @@ class MainActivity : Activity() {
     internal lateinit var pilulaJogo: LinearLayout
 
     // ---- Tocando agora (ideia 75)
-    internal val capsulaPronta get() = ::capsulaTocando.isInitialized
-    internal lateinit var capsulaTocando: LinearLayout
-    internal lateinit var pilulaTocando: LinearLayout
-    internal lateinit var capaTocando: ImageView
-    internal lateinit var barrasTocando: BarrasSom
-    internal lateinit var txtTocandoTitulo: TextView
-    internal lateinit var txtTocandoSub: TextView
-    internal var pacoteTocando: String? = null
-    internal var tocandoNosso = false   // a pílula é a nossa rádio (OuvirServico), não outro app
-    internal var tipoNosso = ""          // "radio" ou "podcast"
-    internal var capaTocandoDe: String? = null   // pacote + título da capa na tela (não redesenha a mesma)
+    internal val tocando = br.paulo.tvlauncher.home.HomeNowPlayingState()   // ver HomeNowPlayingState
     // HomeLeakFixes "media_session" (04/12/2026): Context da aplicação, para o binder que o sistema guardar não segurar a HOME.
     private val vigiaTocando by lazy {
         val c: android.content.Context = if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("media_session")) applicationContext else this
@@ -804,8 +794,6 @@ class MainActivity : Activity() {
         }
     }
 
-    /** O que o NOSSO som toca agora (tipo "radio"/"podcast" -> título): a linha de baixo de Rádio/Podcasts na cruz diz. */
-    internal var ouvindoCruz: Pair<String, String>? = null
 
     private fun aplicarTeste() {
         capa.visibility = if (TesteHome.capa) View.VISIBLE else View.GONE
