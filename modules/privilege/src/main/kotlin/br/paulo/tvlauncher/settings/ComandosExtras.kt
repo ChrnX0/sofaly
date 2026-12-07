@@ -206,6 +206,10 @@ object ComandosExtras {
         "saude" -> SaudeAcesso.json(ctx).toString()   // estado do shell próprio e do túnel + última manutenção
         // Roda a manutenção noturna agora. Numa thread própria: pode passar de 90 s (shell + limpeza de cache), mais que o
         // limite de um broadcast; o relatório sai depois por "saude" (campo "manutencao").
+        // Diagnóstico do 403 no stream (07/12/2026): .ts e .m3u8 do canal N, 1 pedido de cada; só código, host e tempo (sem senha).
+        "iptv_teste" -> { val app = ctx.applicationContext; val n = i.getIntExtra("canal", 1)
+            Fundo.rodar("iptv-teste-adb") { br.paulo.tvlauncher.player.IptvTeste.rodar(app, n) }; "testando o canal $n; ver depois com iptv_teste_ver" }
+        "iptv_teste_ver" -> br.paulo.tvlauncher.player.IptvTeste.ultimo
         "manutencao" -> { val app = ctx.applicationContext; Fundo.rodar("Manutencao-adb") { ManutencaoNoturna.rodar(app) }; "iniciado; ver depois com saude" }
         // Modo infantil por idade: quantos títulos já têm classificação; "--ez rodar true" classifica agora (a mesma
         // rotina da madrugada, numa thread própria; o fim sai no log TvLauncher.Idades).

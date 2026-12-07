@@ -1,0 +1,39 @@
+package br.paulo.tvlauncher
+
+import br.paulo.tvlauncher.player.IptvTeste
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Diagnóstico `iptv_teste` (07/12/2026): .ts e .m3u8, só código, host e tempo, nunca usuário, senha nem endereço. */
+class IptvTesteTest {
+    private val url = "http://painel.exemplo.invalid:8080/live/usuarioX/segredoY/4321.ts"
+
+    @Test fun xtreamTestaTsEM3u8UmPedidoDeCada() {
+        val e = IptvTeste.enderecos(url)
+        assertEquals(listOf("ts", "m3u8"), e.map { it.first })
+        assertTrue(e[0].second.endsWith("/4321.ts"))
+        assertTrue(e[1].second.endsWith("/4321.m3u8"))
+    }
+
+    @Test fun listaQueNaoEXtreamTestaSoOEnderecoDoCanal() {
+        val e = IptvTeste.enderecos("http://cdn.exemplo.invalid/canal.m3u8")
+        assertEquals(1, e.size)
+    }
+
+    @Test fun alinhaNaoTemUsuarioSenhaNemEndereco() {
+        val l = IptvTeste.linha(IptvTeste.Resultado("ts", 403, IptvTeste.hostDe(url), 215, null))
+        assertEquals("ts: HTTP 403, host painel.exemplo.invalid, 215 ms", l)
+        for (segredo in listOf("usuarioX", "segredoY", "4321", "http", "/live/")) assertFalse(segredo, l.contains(segredo))
+        val sem = IptvTeste.linha(IptvTeste.Resultado("m3u8", null, "painel.exemplo.invalid", 8001, "SocketTimeoutException"))
+        assertEquals("m3u8: sem resposta (SocketTimeoutException), host painel.exemplo.invalid, 8001 ms", sem)
+    }
+
+    @Test fun oCodigoNaoLeNemLogaOEndereco() {
+        val f = CodeSource.file("IptvTeste.kt").readText()
+        assertFalse("a exceção entra só pelo nome da classe", f.contains("e.message"))
+        assertTrue(f.contains("e.javaClass.simpleName"))
+        assertFalse("o log não leva a URL", Regex("""Log\.[a-z]\(TAG,[^\n]*(\burl\b|\bu\b)""").containsMatchIn(f))
+    }
+}
