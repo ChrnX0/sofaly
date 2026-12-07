@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">ปุ่มรีโมตของ Launcher (ปุ่ม Netflix/YouTube ที่ตั้งใหม่ได้) และหน้าต่างจับคู่โดยไม่ต้องใช้คอมพิวเตอร์</string>
+    <string name="descricao_autoriza_shizuku">ปุ่มรีโมต (HOME และปุ่มที่กำหนดใหม่ได้); แอปใดอยู่ด้านหน้า (เฉพาะชื่อ) เพื่อให้ Sofaly เป็นหน้าหลักและใช้การล็อกด้วย PIN เวลานอน และข้อจำกัดของเด็กได้; HOME, ย้อนกลับ และล็อกหน้าจอ เฉพาะเมื่อคุณหรือผู้ช่วยที่คุณเชื่อมต่อร้องขอ: จับภาพหน้าจอ อ่านข้อความบนหน้าจอ แตะและพิมพ์ อ่านรหัสจับคู่ตอนจับคู่โดยไม่ใช้พีซี</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">เชื่อมต่อแล้ว</string>
     <string name="cfg_vpn_desconectada">ไม่ได้เชื่อมต่อ</string>

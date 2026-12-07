@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (ar) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">أزرار جهاز التحكم في المشغّل (يمكن إعادة تعيين زرّي Netflix وYouTube) ونافذة الإقران بدون كمبيوتر.</string>
+    <string name="descricao_autoriza_shizuku">مفاتيح جهاز التحكم (HOME والأزرار القابلة لإعادة التعيين)؛ أي تطبيق في المقدمة (الاسم فقط) لإبقاء Sofaly شاشة رئيسية وتطبيق أقفال الرمز السري ووقت النوم وحدود الأطفال؛ HOME والرجوع وقفل الشاشة. فقط عندما تطلب أنت أو مساعد ربطته: لقطة شاشة ونص الشاشة والنقر والكتابة. يقرأ رمز الإقران عند الإقران دون كمبيوتر.</string>
     <string name="cfg_vpn_conectada">متصل</string>
     <string name="cfg_vpn_desconectada">غير متصل</string>
     <string name="cfg_titulo">الإعدادات</string>

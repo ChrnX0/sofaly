@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Nút điều khiển của launcher (nút Netflix/YouTube có thể gán lại) và cửa sổ ghép nối không cần máy tính.</string>
+    <string name="descricao_autoriza_shizuku">Phím điều khiển (HOME và nút có thể gán lại); ứng dụng nào đang ở phía trước (chỉ tên) để giữ Sofaly làm màn hình chính và áp dụng khóa PIN, giờ đi ngủ và giới hạn cho trẻ; HOME, QUAY LẠI và khóa màn hình. Chỉ khi bạn hoặc trợ lý bạn đã kết nối yêu cầu: chụp màn hình, đọc chữ trên màn hình, chạm và gõ. Đọc mã ghép nối khi ghép nối không cần PC.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">đã kết nối</string>
     <string name="cfg_vpn_desconectada">đã ngắt kết nối</string>

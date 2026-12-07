@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (ko) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">런처 리모컨 키(Netflix/YouTube 버튼 재지정) 및 PC 없이 페어링하는 창.</string>
+    <string name="descricao_autoriza_shizuku">리모컨 키(HOME 및 재지정 가능한 버튼); 어떤 앱이 앞에 있는지(이름만)를 알아 Sofaly를 홈으로 유지하고 PIN 잠금, 취침 시간, 자녀 제한을 적용합니다. HOME, 뒤로 및 화면 잠금. 본인 또는 연결한 어시스턴트가 요청할 때만: 스크린샷, 화면 텍스트, 탭 및 입력. PC 없는 페어링 중에 페어링 코드를 읽습니다.</string>
     <string name="cfg_vpn_conectada">연결됨</string>
     <string name="cfg_vpn_desconectada">연결 끊김</string>
     <string name="cfg_titulo">설정</string>

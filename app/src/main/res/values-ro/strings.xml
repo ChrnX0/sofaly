@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Butoanele telecomenzii pentru launcher (butoane Netflix/YouTube reconfigurabile) și fereastra de asociere fără PC.</string>
+    <string name="descricao_autoriza_shizuku">Butoanele telecomenzii (HOME și butoane reconfigurabile); ce aplicație este în față (doar numele) pentru a păstra Sofaly ca ecran principal și a aplica blocări cu PIN, ora de culcare și limite pentru copii; HOME, ÎNAPOI și blocarea ecranului. Doar când ceri tu sau un asistent conectat: captură de ecran, textul ecranului, atingere și scriere. Citește codul de asociere la asocierea fără PC.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">conectat</string>
     <string name="cfg_vpn_desconectada">deconectat</string>

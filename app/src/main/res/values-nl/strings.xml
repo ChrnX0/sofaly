@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Shown in the TV's accessibility settings. -->
-    <string name="descricao_autoriza_shizuku">Launcher-afstandsbedieningstoetsen (Netflix-/YouTube-knoppen opnieuw toe te wijzen) en het koppelvenster zonder pc.</string>
+    <string name="descricao_autoriza_shizuku">Afstandsbedieningstoetsen (HOME en herprogrammeerbare knoppen); welke app vooraan staat (alleen de naam) om Sofaly als startscherm te houden en pincodevergrendeling, bedtijd en kinderlimieten toe te passen; HOME, TERUG en scherm vergrendelen. Alleen als jij of een gekoppelde assistent erom vraagt: schermafbeelding, schermtekst, tikken en typen. Leest de koppelcode bij koppelen zonder pc.</string>
     <!-- ConfigLauncherActivity.kt -->
     <string name="cfg_vpn_conectada">verbonden</string>
     <string name="cfg_vpn_desconectada">niet verbonden</string>

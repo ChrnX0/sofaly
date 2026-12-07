@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (ru) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Кнопки пульта для лаунчера (кнопки Netflix/YouTube можно переназначить) и окно сопряжения без ПК.</string>
+    <string name="descricao_autoriza_shizuku">Кнопки пульта (HOME и переназначаемые кнопки); какое приложение на переднем плане (только название), чтобы Sofaly оставался главным экраном и работали блокировки PIN-кодом, время сна и детские ограничения; HOME, НАЗАД и блокировка экрана. Только по запросу вашему или подключённого помощника: снимок экрана, текст экрана, касание и ввод. Читает код сопряжения при сопряжении без ПК.</string>
     <string name="cfg_vpn_conectada">подключена</string>
     <string name="cfg_vpn_desconectada">отключена</string>
     <string name="cfg_titulo">Настройки</string>

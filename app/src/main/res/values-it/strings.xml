@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (it) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Tasti del telecomando del launcher (pulsanti Netflix/YouTube riassegnabili) e finestra di abbinamento senza PC.</string>
+    <string name="descricao_autoriza_shizuku">Tasti del telecomando (HOME e pulsanti riassegnabili); quale app è in primo piano (solo il nome) per mantenere Sofaly come home e applicare blocchi con PIN, ora di dormire e limiti per i bambini; HOME, INDIETRO e blocco dello schermo. Solo quando lo chiedi tu o un assistente che hai collegato: schermata, testo dello schermo, toccare e scrivere. Legge il codice di abbinamento durante l’abbinamento senza PC.</string>
     <string name="cfg_vpn_conectada">connessa</string>
     <string name="cfg_vpn_desconectada">disconnessa</string>
     <string name="cfg_titulo">Impostazioni</string>
