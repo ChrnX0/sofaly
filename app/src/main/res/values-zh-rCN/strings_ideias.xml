@@ -45,6 +45,7 @@
     <string name="extras_diario_ver">查看今天的 DNS 日志</string>
     <string name="extras_diario_apagar">删除 DNS 日志</string>
     <string name="extras_diario_apagado">日志已删除</string>
+    <string name="extras_diario_pausado">只要电视上还有其他用户资料，Android 就会暂停此日志</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">家里的夜晚</string>
     <string name="noite_casa_inicio">夜晚开始</string>

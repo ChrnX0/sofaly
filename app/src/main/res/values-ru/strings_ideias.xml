@@ -45,6 +45,7 @@
     <string name="extras_diario_ver">Показать журнал DNS за сегодня</string>
     <string name="extras_diario_apagar">Удалить журнал DNS</string>
     <string name="extras_diario_apagado">Журнал удалён</string>
+    <string name="extras_diario_pausado">Android приостанавливает этот журнал, пока на телевизоре есть другой профиль пользователя</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Ночь в доме</string>
     <string name="noite_casa_inicio">Ночь начинается</string>

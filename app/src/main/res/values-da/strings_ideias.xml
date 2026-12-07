@@ -44,6 +44,7 @@
     <string name="extras_diario_ver">Vis dagens DNS-dagbog</string>
     <string name="extras_diario_apagar">Slet DNS-dagbogen</string>
     <string name="extras_diario_apagado">Dagbogen slettet</string>
+    <string name="extras_diario_pausado">Android sætter denne dagbog på pause, så længe tv\'et har en anden brugerprofil</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Husets nat</string>
     <string name="noite_casa_inicio">Natten starter</string>

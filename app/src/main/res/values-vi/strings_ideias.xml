@@ -44,6 +44,7 @@
     <string name="extras_diario_ver">Hiện nhật ký DNS hôm nay</string>
     <string name="extras_diario_apagar">Xóa nhật ký DNS</string>
     <string name="extras_diario_apagado">Đã xóa nhật ký</string>
+    <string name="extras_diario_pausado">Android tạm dừng nhật ký này khi TV còn hồ sơ người dùng khác</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Đêm của nhà</string>
     <string name="noite_casa_inicio">Đêm bắt đầu</string>

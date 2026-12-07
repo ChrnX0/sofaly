@@ -44,6 +44,7 @@
     <string name="extras_diario_ver">แสดงบันทึก DNS ของวันนี้</string>
     <string name="extras_diario_apagar">ลบบันทึก DNS</string>
     <string name="extras_diario_apagado">ลบบันทึกแล้ว</string>
+    <string name="extras_diario_pausado">Android หยุดบันทึกนี้ชั่วคราวขณะที่ทีวีมีโปรไฟล์ผู้ใช้อื่น</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">กลางคืนของบ้าน</string>
     <string name="noite_casa_inicio">กลางคืนเริ่ม</string>

@@ -44,6 +44,7 @@
     <string name="extras_diario_ver">A mai DNS-napló megjelenítése</string>
     <string name="extras_diario_apagar">A DNS-napló törlése</string>
     <string name="extras_diario_apagado">Napló törölve</string>
+    <string name="extras_diario_pausado">Az Android szünetelteti ezt a naplót, amíg a tévén van másik felhasználói profil</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Az otthon éjszakája</string>
     <string name="noite_casa_inicio">Az éjszaka kezdete</string>

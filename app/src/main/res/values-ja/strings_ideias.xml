@@ -45,6 +45,7 @@
     <string name="extras_diario_ver">今日の DNS 日誌を表示</string>
     <string name="extras_diario_apagar">DNS 日誌を削除</string>
     <string name="extras_diario_apagado">日誌を削除しました</string>
+    <string name="extras_diario_pausado">テレビに別のユーザープロファイルがある間、Android はこの記録を一時停止します</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">家の夜</string>
     <string name="noite_casa_inicio">夜の開始</string>

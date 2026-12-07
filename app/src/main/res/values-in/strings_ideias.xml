@@ -45,6 +45,7 @@
     <string name="extras_diario_ver">Tampilkan buku harian DNS hari ini</string>
     <string name="extras_diario_apagar">Hapus buku harian DNS</string>
     <string name="extras_diario_apagado">Buku harian dihapus</string>
+    <string name="extras_diario_pausado">Android menjeda catatan ini selama TV memiliki profil pengguna lain</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Malam rumah</string>
     <string name="noite_casa_inicio">Malam mulai</string>

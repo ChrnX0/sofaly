@@ -45,6 +45,7 @@
     <string name="extras_diario_ver">Heutiges DNS-Tagebuch zeigen</string>
     <string name="extras_diario_apagar">DNS-Tagebuch löschen</string>
     <string name="extras_diario_apagado">Tagebuch gelöscht</string>
+    <string name="extras_diario_pausado">Android pausiert dieses Tagebuch, solange der Fernseher ein weiteres Nutzerprofil hat</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Nacht im Haus</string>
     <string name="noite_casa_inicio">Nacht beginnt</string>
