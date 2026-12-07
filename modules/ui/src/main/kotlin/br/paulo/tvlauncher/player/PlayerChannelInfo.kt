@@ -25,6 +25,7 @@ import java.util.Date
 import java.util.Locale
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvDeVolta
 import br.paulo.tvlauncher.PlayerActivity
 import br.paulo.tvlauncher.TimeText
 
@@ -78,7 +79,14 @@ internal fun PlayerActivity.avisarFalha(c: Canal, erro: PlaybackException) {
     Fundo.rodar("falha-canal") {
         val agora = System.currentTimeMillis()
         val v = runCatching { PlayerArmazem.vencimentos(this) }.getOrDefault(emptyList())
-        val tipo = Falhas.doPlayer(codigo, v.isNotEmpty() && v.all { it.second * 1000 < agora })
+        val vencida = v.isNotEmpty() && v.all { it.second * 1000 < agora }
+        // 403 com a conta em ordem (ativa, no prazo, tela livre) é recusa do provedor, não lista vencida (1 pergunta, só no 403).
+        val contaEmOrdem = if (codigo == 403 && !vencida) runCatching {
+            TvDeVolta.origem(emCurso(c).url)?.let { o ->
+                PlayerCarga.situacaoDaConta(o.conta)?.let { s -> Xtream.motivoSemSinal(s, agora / 1000) == null }
+            }
+        }.getOrNull() else null
+        val tipo = Falhas.doPlayer(codigo, vencida, contaEmOrdem)
         tela.post {
             if (isDestroyed || atual?.id != c.id) return@post
             FalhasTv.mostrar(this, tipo) { abrirLista() }
