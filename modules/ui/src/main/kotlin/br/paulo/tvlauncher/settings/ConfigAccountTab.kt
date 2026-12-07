@@ -323,10 +323,10 @@ internal fun ConfigLauncherActivity.montarContasTv(caixa: LinearLayout, contas: 
     }
     if (contas.size < 8) {
         adicionar(linha(getString(R.string.cl_cad_xtream), getString(R.string.cl_cad_xtream_det), seta = true) {
-            exigirPinSeParental { pedirContaTv(FonteTv.TIPO_XTREAM) }
+            exigirPinSeParental { if (br.paulo.tvlauncher.player.ListTerms.given(this)) pedirContaTv(FonteTv.TIPO_XTREAM) else br.paulo.tvlauncher.player.ListTerms.ask(this) }
         })
         adicionar(linha(getString(R.string.cl_cad_m3u), getString(R.string.cl_cad_m3u_det), seta = true) {
-            exigirPinSeParental { pedirContaTv(FonteTv.TIPO_M3U) }
+            exigirPinSeParental { if (br.paulo.tvlauncher.player.ListTerms.given(this)) pedirContaTv(FonteTv.TIPO_M3U) else br.paulo.tvlauncher.player.ListTerms.ask(this) }
         })
     }
     if (contas.isNotEmpty()) {

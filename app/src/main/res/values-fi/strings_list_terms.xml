@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
+<resources>
+    <string name="listas_termos_titulo">Ennen kuin lisäät luettelon</string>
+    <string name="listas_termos_texto">Sofaly on vain soitin. Se ei tarjoa, sisällä tai myy kanavia, elokuvia tai sarjoja, eikä se ole sidoksissa mihinkään sisällöntarjoajaan. Lisää vain luetteloita ja lähteitä, joiden katseluun sinulla on oikeus; olet itse vastuussa niistä. Ilmoita sisällöstä Sofalyn kauppasivun tukiyhteystiedon kautta.</string>
+    <string name="listas_termos_sim">Hyväksyn</string>
+    <string name="listas_termos_nao">Ei nyt</string>
+</resources>

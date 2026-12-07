@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
+<resources>
+    <string name="listas_termos_titulo">Zanim dodasz listę</string>
+    <string name="listas_termos_texto">Sofaly to tylko odtwarzacz. Nie dostarcza, nie zawiera ani nie sprzedaje kanałów, filmów ani seriali i nie jest powiązana z żadnym dostawcą treści. Dodawaj tylko listy i źródła, do których oglądania masz prawo; odpowiadasz za nie sam. Aby zgłosić treść, skorzystaj z kontaktu do wsparcia na stronie Sofaly w sklepie.</string>
+    <string name="listas_termos_sim">Zgadzam się</string>
+    <string name="listas_termos_nao">Nie teraz</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
+<resources>
+    <string name="listas_termos_titulo">Než přidáte seznam</string>
+    <string name="listas_termos_texto">Sofaly je jen přehrávač. Neposkytuje, neobsahuje ani neprodává kanály, filmy či seriály a není spojena s žádným poskytovatelem obsahu. Přidávejte jen seznamy a zdroje, které máte právo sledovat; odpovídáte za ně vy. Obsah nahlásíte přes kontakt na podporu na stránce Sofaly v obchodě.</string>
+    <string name="listas_termos_sim">Souhlasím</string>
+    <string name="listas_termos_nao">Teď ne</string>
+</resources>
