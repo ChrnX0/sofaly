@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.relay.RelayEnvelope
 import org.json.JSONObject
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -37,6 +38,25 @@ class RelayCryptoTest {
         assertTrue(RelayCrypto.edConferir(RelayCrypto.edPublica(seed), texto, RelayCrypto.deB64url(h["X-Sofaly-Signature"]!!)))
         val outro = RelayCrypto.textoAssinado("POST", "/v1/inbox/ack", 1795000000L, "{}".toByteArray())
         assertFalse(RelayCrypto.edConferir(RelayCrypto.edPublica(seed), outro, RelayCrypto.deB64url(h["X-Sofaly-Signature"]!!)))
+    }
+
+    @Test fun nonceEntraNaAssinaturaESemNonceNaoMuda() {
+        val corpo = """{"ids":["a"]}""".toByteArray()
+        // sem nonce: igual ao de antes (TVs e servidores antigos)
+        val antigo = RelayCrypto.cabecalhos(seed, "POST", "/v1/inbox/ack", 1795000000L, corpo)
+        assertFalse(antigo.containsKey("X-Sofaly-Nonce"))
+        assertEquals("YOaxJqesqGX8vxBTQ_i7taZ5yZJNdnGVoIv3ufDL9MpVM59frSSCQujbwRqPcC3XaP43jmdrv8dSMwqKAL8CBQ", antigo["X-Sofaly-Signature"])
+        // com nonce: o texto leva "\nnonce" no fim (rules.js signedText) e duas chamadas no mesmo segundo assinam diferente
+        val a = RelayCrypto.cabecalhos(seed, "POST", "/v1/inbox/ack", 1795000000L, corpo, nonce = RelayCrypto.novoNonce())
+        val b = RelayCrypto.cabecalhos(seed, "POST", "/v1/inbox/ack", 1795000000L, corpo, nonce = RelayCrypto.novoNonce())
+        assertNotEquals(a["X-Sofaly-Signature"], b["X-Sofaly-Signature"])
+        assertTrue(Regex("^[A-Za-z0-9_-]{8,32}$").matches(a["X-Sofaly-Nonce"]!!))   // o NONCE_RE do servidor
+        val texto = RelayCrypto.textoAssinado("POST", "/v1/inbox/ack", 1795000000L, corpo, a["X-Sofaly-Nonce"])
+        assertTrue(String(texto).endsWith("\n" + a["X-Sofaly-Nonce"]))
+        assertTrue(RelayCrypto.edConferir(RelayCrypto.edPublica(seed), texto, RelayCrypto.deB64url(a["X-Sofaly-Signature"]!!)))
+        // a assinatura com nonce NÃO vale sem ele (não dá para rebaixar o pedido)
+        val semNonce = RelayCrypto.textoAssinado("POST", "/v1/inbox/ack", 1795000000L, corpo)
+        assertFalse(RelayCrypto.edConferir(RelayCrypto.edPublica(seed), semNonce, RelayCrypto.deB64url(a["X-Sofaly-Signature"]!!)))
     }
 
     @Test fun x25519IgualAoNode() {

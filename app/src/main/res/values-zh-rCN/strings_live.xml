@@ -6,7 +6,6 @@
     <string name="live_off">当前未播出</string>
     <string name="live_checking">正在检查…</string>
     <string name="live_via_youtube">YouTube 官方直播</string>
-    <string name="live_via_direct">官方信号</string>
     <string name="live_via_youtube_app">在 YouTube 应用中打开</string>
     <string name="live_country">国家/地区</string>
     <string name="live_country_all">所有国家/地区</string>
