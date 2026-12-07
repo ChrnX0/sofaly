@@ -26,6 +26,7 @@
     <string name="st_redondos">Kerek</string>
     <string name="st_placa">Üveglap mögöttük</string>
     <string name="st_nome">Név a kijelölt kártyán</string>
+    <string name="st_esconder_nomes">Alkalmazásnevek elrejtése</string>
     <string name="st_sem">Ki</string>
     <string name="st_com">Be</string>
     <string name="st_fundo">Háttér</string>

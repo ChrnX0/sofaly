@@ -23,6 +23,7 @@ object StripHome {
     const val KEY_CORNERS = "strip_corners"   // 0 retos, 1 suaves, 2 redondos
     const val KEY_GLASS = "strip_glass"       // 0 sem placa, 1 com placa de vidro atrás
     const val KEY_NAME = "strip_name"         // 0 sem nome, 1 nome no card em foco
+    const val KEY_HIDE_LABELS = "strip_hide_labels" // 0 mostra o nome nos cards (padrão), 1 esconde (o nome do foco continua na linha do mundo)
     const val KEY_OWN = "strip_own"           // placa dos cards nossos (TV, Séries...): Own.ordinal
     const val KEY_MOOD = "strip_mood"         // personalidade dos ícones dos cards nossos: Mood.ordinal
     const val KEY_WORLD_ANIM = "strip_world_anim" // animação do ícone grande do mundo: WorldAnim.ordinal
@@ -80,6 +81,8 @@ object StripHome {
         val own: Own = Own.DARK,   // Paulo, 25/11/2026: prefere o vidro escuro
         val mood: Mood = Mood.COLOR,   // 28/11/2026 (pele das Fileiras): o foco é a borda creme; o card não acende na cor
         val worldAnim: WorldAnim = WorldAnim.SCENE,
+        /** Esconde o nome escrito dentro/embaixo dos cards de apps (visual limpo; AT4K 1.4). O nome do app em foco segue na linha do mundo. */
+        val hideLabels: Boolean = false,
     ) {
         /**
          * Pele do Projectivy (o mesmo desenho das Fileiras): no vidro escuro 16:9, o card, o vão, os cantos e o zoom do foco
@@ -119,7 +122,7 @@ object StripHome {
         /** Os "Cantos" mudam esta barra? Na pele os cantos são os das Fileiras e o redondo é sempre círculo; a placa de vidro usa os escolhidos. */
         val cornersApply get() = glass || (!pele && format != Format.ROUND)
         /** Muda o desenho da HOME: entra na assinatura que a refaz. */
-        fun signature() = "${desc.ordinal}${format.ordinal}${size.ordinal}${gap.ordinal}${corners.ordinal}${if (glass) 1 else 0}${if (name) 1 else 0}${own.ordinal}${mood.ordinal}${worldAnim.ordinal}"
+        fun signature() = "${desc.ordinal}${format.ordinal}${size.ordinal}${gap.ordinal}${corners.ordinal}${if (glass) 1 else 0}${if (name) 1 else 0}${own.ordinal}${mood.ordinal}${worldAnim.ordinal}${if (hideLabels) 1 else 0}"
     }
 
     val DEFAULT = Options()
@@ -171,6 +174,7 @@ object StripHome {
             own = ler(KEY_OWN, Own.entries.toTypedArray(), DEFAULT.own),
             mood = ler(KEY_MOOD, Mood.entries.toTypedArray(), DEFAULT.mood),
             worldAnim = ler(KEY_WORLD_ANIM, WorldAnim.entries.toTypedArray(), DEFAULT.worldAnim),
+            hideLabels = Extras.numero(ctx, KEY_HIDE_LABELS, 0) == 1,
         )
     }
 

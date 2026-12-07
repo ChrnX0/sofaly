@@ -26,6 +26,7 @@
     <string name="st_redondos">Bulat</string>
     <string name="st_placa">Pelat kaca di belakang</string>
     <string name="st_nome">Nama di kartu terpilih</string>
+    <string name="st_esconder_nomes">Sembunyikan nama aplikasi</string>
     <string name="st_sem">Tidak</string>
     <string name="st_com">Ya</string>
     <string name="st_fundo">Latar</string>

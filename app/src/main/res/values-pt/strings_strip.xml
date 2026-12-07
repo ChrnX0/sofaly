@@ -26,6 +26,7 @@
     <string name="st_redondos">Redondos</string>
     <string name="st_placa">Placa de vidro atrás</string>
     <string name="st_nome">Nome no card em foco</string>
+    <string name="st_esconder_nomes">Esconder nomes dos apps</string>
     <string name="st_sem">Não</string>
     <string name="st_com">Sim</string>
     <string name="st_fundo">Fundo</string>

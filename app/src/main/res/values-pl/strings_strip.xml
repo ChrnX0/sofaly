@@ -26,6 +26,7 @@
     <string name="st_redondos">Okrągłe</string>
     <string name="st_placa">Szklana płytka z tyłu</string>
     <string name="st_nome">Nazwa na wybranej karcie</string>
+    <string name="st_esconder_nomes">Ukryj nazwy aplikacji</string>
     <string name="st_sem">Nie</string>
     <string name="st_com">Tak</string>
     <string name="st_fundo">Tło</string>
