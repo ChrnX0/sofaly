@@ -44,6 +44,7 @@
     <string name="extras_diario_ver">Arată jurnalul DNS de azi</string>
     <string name="extras_diario_apagar">Șterge jurnalul DNS</string>
     <string name="extras_diario_apagado">Jurnal șters</string>
+    <string name="extras_diario_pausado">Android întrerupe acest jurnal cât timp televizorul are alt profil de utilizator</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Noaptea casei</string>
     <string name="noite_casa_inicio">Noaptea începe</string>

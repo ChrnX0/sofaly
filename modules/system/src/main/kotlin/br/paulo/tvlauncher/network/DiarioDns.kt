@@ -5,6 +5,7 @@ import android.app.admin.DevicePolicyManager
 import android.app.admin.DnsEvent
 import android.content.Context
 import android.util.Log
+import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import java.io.File
 import java.text.SimpleDateFormat
@@ -20,9 +21,13 @@ import org.json.JSONObject
  * (onNetworkLogsAvailable); cada DnsEvent traz o nome consultado, os IPs, o pacote do app e a hora. É preciso buscar o
  * lote logo, porque o sistema apaga os antigos.
  *
- * NÃO VERIFICADO na TV: a página manda ler "Affiliated users". Esta TV tem o usuário 11; se o Android exigir que todo
- * usuário seja "afiliado", setNetworkLoggingEnabled dá SecurityException. Nesse caso [ajustar] guarda o erro, a tela de
- * extras mostra, e nada mais acontece (a chave vem DESLIGADA por padrão).
+ * Usuários não afiliados (07/12/2026, Sala: "sem registros" em 01, 03, 06 e 07/12 com o registro LIGADO). Li no AOSP
+ * android14 (DevicePolicyManagerService): setNetworkLoggingEnabled não recusa, mas maybePauseDeviceWideLoggingLocked
+ * PAUSA o registro de um Device Owner enquanto houver usuário não afiliado (todo usuário fora do sistema sem um
+ * profile owner com o mesmo id de afiliação); pausado, o NetworkLoggingHandler fecha lotes sem avisar o
+ * AdminReceiver, e retrieveNetworkLogs dá SecurityException (checkAllUsersAreAffiliatedWithDevice). A Sala tem o
+ * usuário 11. Antes o diário ficava vazio calado; agora [ajustar] guarda o motivo ([pausadoPorUsuarios]) e a tela de
+ * extras, o painel e o adb mostram.
  *
  * Privacidade (dados da família): fica só na TV, em files/diario_dns/AAAA-MM-DD.json, um arquivo por dia, e os com mais
  * de [DIAS] dias são apagados. Só nome + contagem + último horário; nunca o conteúdo do que foi acessado. Não entra no
@@ -45,13 +50,21 @@ object DiarioDns {
                 dpm(ctx).setNetworkLoggingEnabled(admin(ctx), querer)
                 Log.i(TAG, "registro de rede => $querer")
             }
-            Extras.definirTexto(ctx, CHAVE_ERRO, "")
+            val outros = if (querer) runCatching { dpm(ctx).getSecondaryUsers(admin(ctx)).size }.getOrDefault(0) else 0
+            Extras.definirTexto(ctx, CHAVE_ERRO,
+                if (pausadoPorUsuarios(querer, outros)) ctx.getString(R.string.extras_diario_pausado) + " ($outros)" else "")
         } catch (e: Exception) {
             Log.w(TAG, "registro de rede recusado: $e")
             Extras.definirTexto(ctx, CHAVE_ERRO, e.javaClass.simpleName + ": " + (e.message ?: ""))
         }
         if (!querer) apagarTudo(ctx)
     }
+
+    /**
+     * O Android segura o registro de rede do Device Owner enquanto existir outro usuário (nenhum dos nossos é afiliado:
+     * nunca somos profile owner neles). Puro (DiarioDnsTest).
+     */
+    fun pausadoPorUsuarios(ligado: Boolean, outrosUsuarios: Int): Boolean = ligado && outrosUsuarios > 0
 
     /** Erro da última tentativa de ligar ("" = nenhum). */
     fun erro(ctx: Context): String = Extras.texto(ctx, CHAVE_ERRO)

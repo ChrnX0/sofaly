@@ -45,6 +45,7 @@
     <string name="extras_diario_ver">आज की DNS डायरी दिखाएँ</string>
     <string name="extras_diario_apagar">DNS डायरी हटाएँ</string>
     <string name="extras_diario_apagado">डायरी हटाई गई</string>
+    <string name="extras_diario_pausado">जब तक टीवी पर कोई दूसरी उपयोगकर्ता प्रोफ़ाइल है, Android यह डायरी रोक देता है</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">घर की रात</string>
     <string name="noite_casa_inicio">रात शुरू</string>

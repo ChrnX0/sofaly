@@ -44,6 +44,7 @@
     <string name="extras_diario_ver">Zobrazit dnešní deník DNS</string>
     <string name="extras_diario_apagar">Smazat deník DNS</string>
     <string name="extras_diario_apagado">Deník smazán</string>
+    <string name="extras_diario_pausado">Android tento deník pozastaví, dokud má televize jiný uživatelský profil</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Noc v domě</string>
     <string name="noite_casa_inicio">Noc začíná</string>

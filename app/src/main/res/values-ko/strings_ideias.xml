@@ -45,6 +45,7 @@
     <string name="extras_diario_ver">오늘의 DNS 기록 보기</string>
     <string name="extras_diario_apagar">DNS 기록 삭제</string>
     <string name="extras_diario_apagado">기록이 삭제됨</string>
+    <string name="extras_diario_pausado">TV에 다른 사용자 프로필이 있는 동안 Android가 이 기록을 일시 중지합니다</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">집의 밤</string>
     <string name="noite_casa_inicio">밤 시작</string>

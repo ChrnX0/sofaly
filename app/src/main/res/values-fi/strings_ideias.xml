@@ -44,6 +44,7 @@
     <string name="extras_diario_ver">Näytä tämän päivän DNS-päiväkirja</string>
     <string name="extras_diario_apagar">Poista DNS-päiväkirja</string>
     <string name="extras_diario_apagado">Päiväkirja poistettu</string>
+    <string name="extras_diario_pausado">Android keskeyttää tämän päiväkirjan, kun televisiossa on toinen käyttäjäprofiili</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Kodin yö</string>
     <string name="noite_casa_inicio">Yö alkaa</string>

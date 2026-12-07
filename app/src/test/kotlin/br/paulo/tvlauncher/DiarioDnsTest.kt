@@ -102,4 +102,22 @@ class DiarioDnsTest {
         val noBackup = CodeSource.all().filter { it.name.startsWith("Backup") || it.name.startsWith("CofreBackup") }.any { it.readText().contains("diario_dns") }
         assertFalse("o diário não entra no backup", noBackup)
     }
+
+    @Test fun outroUsuarioNaTvPausaODiario() {
+        // AOSP android14 (DevicePolicyManagerService.maybePauseDeviceWideLoggingLocked): com usuário não afiliado o
+        // registro de rede do Device Owner fica pausado, sem lote e sem erro ao ligar. A Sala tem o usuário 11.
+        assertTrue(DiarioDns.pausadoPorUsuarios(ligado = true, outrosUsuarios = 1))
+        assertFalse(DiarioDns.pausadoPorUsuarios(ligado = true, outrosUsuarios = 0))
+        assertFalse("desligado não é pausa", DiarioDns.pausadoPorUsuarios(ligado = false, outrosUsuarios = 2))
+        val fonte = CodeSource.file("DiarioDns.kt").readText()
+        assertTrue("ajustar precisa olhar os outros usuários", fonte.contains("getSecondaryUsers"))
+        assertTrue("o motivo vai para o erro que a tela, o painel e o adb mostram", fonte.contains("R.string.extras_diario_pausado"))
+    }
+
+    @Test fun oResumoDizPorQueEstaVazio() {
+        val motivo = ctx.getString(br.paulo.tvlauncher.resources.R.string.extras_diario_pausado) + " (1)"
+        Extras.definirTexto(ctx, "diario_dns_erro", motivo)
+        val r = DiarioDns.resumo(ctx, "2026-12-07")
+        assertTrue(r, r.startsWith("sem registros em 2026-12-07") && r.contains(motivo))
+    }
 }

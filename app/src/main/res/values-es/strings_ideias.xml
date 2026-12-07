@@ -45,6 +45,7 @@
     <string name="extras_diario_ver">Ver el diario de DNS de hoy</string>
     <string name="extras_diario_apagar">Borrar el diario de DNS</string>
     <string name="extras_diario_apagado">Diario borrado</string>
+    <string name="extras_diario_pausado">Android pausa este diario mientras la TV tenga otro perfil de usuario</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Noche de la casa</string>
     <string name="noite_casa_inicio">La noche empieza</string>

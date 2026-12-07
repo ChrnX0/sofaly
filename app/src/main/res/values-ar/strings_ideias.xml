@@ -45,6 +45,7 @@
     <string name="extras_diario_ver">عرض يوميات DNS لليوم</string>
     <string name="extras_diario_apagar">حذف يوميات DNS</string>
     <string name="extras_diario_apagado">حُذفت اليوميات</string>
+    <string name="extras_diario_pausado">يوقف Android هذا السجل مؤقتًا ما دام في التلفزيون ملف مستخدم آخر</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">ليل البيت</string>
     <string name="noite_casa_inicio">يبدأ الليل</string>

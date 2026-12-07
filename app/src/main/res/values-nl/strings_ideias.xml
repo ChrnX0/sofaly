@@ -44,6 +44,7 @@
     <string name="extras_diario_ver">Het DNS-dagboek van vandaag tonen</string>
     <string name="extras_diario_apagar">Het DNS-dagboek wissen</string>
     <string name="extras_diario_apagado">Dagboek gewist</string>
+    <string name="extras_diario_pausado">Android pauzeert dit dagboek zolang de tv een ander gebruikersprofiel heeft</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
     <string name="noite_casa_titulo">Nacht in huis</string>
     <string name="noite_casa_inicio">Nacht begint</string>
