@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
+<resources>
+    <string name="osh_titulo">Pornește Shizuku (aplicația oficială)</string>
+    <string name="osh_titulo_det">Pornește aplicația Shizuku prin depanarea proprie a acestui televizor, ca alte aplicații să poată cere acces prin Shizuku. Deschide mai întâi o dată aplicația Shizuku. Cere PIN-ul.</string>
+    <string name="osh_sem_app">Aplicația Shizuku nu este instalată. Descarc-o din Play Store.</string>
+    <string name="osh_sem_script">Deschide o dată aplicația Shizuku și încearcă din nou.</string>
+    <string name="osh_sem_shell">Încă nu există conexiune de depanare. Asociază mai întâi televizorul.</string>
+    <string name="osh_iniciado">Shizuku a pornit. Autorizează aplicațiile în aplicația Shizuku.</string>
+</resources>

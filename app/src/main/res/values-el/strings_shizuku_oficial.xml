@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
+<resources>
+    <string name="osh_titulo">Εκκίνηση Shizuku (επίσημη εφαρμογή)</string>
+    <string name="osh_titulo_det">Ξεκινά την εφαρμογή Shizuku μέσω της δικής του εντοπισμού σφαλμάτων αυτής της τηλεόρασης, ώστε άλλες εφαρμογές να ζητούν πρόσβαση μέσω Shizuku. Ανοίξτε πρώτα μία φορά την εφαρμογή Shizuku. Ζητά το PIN.</string>
+    <string name="osh_sem_app">Η εφαρμογή Shizuku δεν είναι εγκατεστημένη. Κατεβάστε την από το Play Store.</string>
+    <string name="osh_sem_script">Ανοίξτε μία φορά την εφαρμογή Shizuku και δοκιμάστε ξανά.</string>
+    <string name="osh_sem_shell">Δεν υπάρχει ακόμη σύνδεση εντοπισμού σφαλμάτων. Αντιστοιχίστε πρώτα την τηλεόραση.</string>
+    <string name="osh_iniciado">Το Shizuku ξεκίνησε. Εγκρίνετε εφαρμογές μέσα στην εφαρμογή Shizuku.</string>
+</resources>

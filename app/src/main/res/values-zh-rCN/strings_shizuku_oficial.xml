@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
+<resources>
+    <string name="osh_titulo">启动 Shizuku（官方应用）</string>
+    <string name="osh_titulo_det">通过这台电视自带的调试连接启动 Shizuku 应用，让其他应用可以通过 Shizuku 申请权限。请先打开一次 Shizuku 应用。需要输入 PIN。</string>
+    <string name="osh_sem_app">未安装 Shizuku 应用。请从 Play 商店获取。</string>
+    <string name="osh_sem_script">请先打开一次 Shizuku 应用，然后重试。</string>
+    <string name="osh_sem_shell">还没有调试连接。请先配对这台电视。</string>
+    <string name="osh_iniciado">Shizuku 已启动。请在 Shizuku 应用内授权其他应用。</string>
+</resources>

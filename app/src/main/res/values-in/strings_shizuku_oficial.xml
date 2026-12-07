@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
+<resources>
+    <string name="osh_titulo">Mulai Shizuku (aplikasi resmi)</string>
+    <string name="osh_titulo_det">Memulai aplikasi Shizuku lewat debugging milik TV ini, agar aplikasi lain dapat meminta akses lewat Shizuku. Buka aplikasi Shizuku sekali dulu. Meminta PIN.</string>
+    <string name="osh_sem_app">Aplikasi Shizuku belum terpasang. Dapatkan di Play Store.</string>
+    <string name="osh_sem_script">Buka aplikasi Shizuku sekali, lalu coba lagi.</string>
+    <string name="osh_sem_shell">Belum ada koneksi debugging. Pasangkan TV terlebih dahulu.</string>
+    <string name="osh_iniciado">Shizuku dimulai. Izinkan aplikasi di dalam aplikasi Shizuku.</string>
+</resources>

@@ -74,6 +74,7 @@ class PlayPolicyTest {
             PlayPolicy.Power.HOME_VPN to listOf("PrivilegioDO.kt", "ConfigHomeNetworkTab.kt"),
             PlayPolicy.Power.OFFICIAL_CATALOG to listOf("CatalogoOficialConfig.kt"),
             PlayPolicy.Power.DEVICE_OWNER_TRICK to listOf("VirarDono.kt", "BoasVindasActivity.kt", "Recursos.kt"),
+            PlayPolicy.Power.OFFICIAL_SHIZUKU_START to listOf("ConfigParentalTab.kt"),
         )
         assertTrue(usos.keys == PlayPolicy.Power.values().toSet())
         for ((p, arquivos) in usos) for (a in arquivos) assertTrue("$a sem $p", fonte(a).contains("PlayPolicy.Power.${p.name}"))
