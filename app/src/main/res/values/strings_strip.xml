@@ -26,6 +26,7 @@
     <string name="st_redondos">Round</string>
     <string name="st_placa">Glass plate behind</string>
     <string name="st_nome">Name on focused card</string>
+    <string name="st_esconder_nomes">Hide app names</string>
     <string name="st_sem">Off</string>
     <string name="st_com">On</string>
     <string name="st_fundo">Background</string>

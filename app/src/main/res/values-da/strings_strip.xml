@@ -26,6 +26,7 @@
     <string name="st_redondos">Runde</string>
     <string name="st_placa">Glasplade bagved</string>
     <string name="st_nome">Navn på kortet i fokus</string>
+    <string name="st_esconder_nomes">Skjul appnavne</string>
     <string name="st_sem">Fra</string>
     <string name="st_com">Til</string>
     <string name="st_fundo">Baggrund</string>

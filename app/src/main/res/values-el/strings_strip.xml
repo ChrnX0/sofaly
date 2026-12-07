@@ -26,6 +26,7 @@
     <string name="st_redondos">Στρογγυλές</string>
     <string name="st_placa">Γυάλινη πλάκα από πίσω</string>
     <string name="st_nome">Όνομα στην επιλεγμένη κάρτα</string>
+    <string name="st_esconder_nomes">Απόκρυψη ονομάτων εφαρμογών</string>
     <string name="st_sem">Ανενεργό</string>
     <string name="st_com">Ενεργό</string>
     <string name="st_telas">Στυλ οθονών</string>

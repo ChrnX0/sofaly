@@ -26,6 +26,7 @@
     <string name="st_redondos">Redondas</string>
     <string name="st_placa">Placa de vidrio detrás</string>
     <string name="st_nome">Nombre en la tarjeta enfocada</string>
+    <string name="st_esconder_nomes">Ocultar nombres de apps</string>
     <string name="st_sem">No</string>
     <string name="st_com">Sí</string>
     <string name="st_fundo">Fondo</string>

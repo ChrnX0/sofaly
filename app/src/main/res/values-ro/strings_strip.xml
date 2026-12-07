@@ -26,6 +26,7 @@
     <string name="st_redondos">Rotunde</string>
     <string name="st_placa">Placă de sticlă în spate</string>
     <string name="st_nome">Numele pe cardul focalizat</string>
+    <string name="st_esconder_nomes">Ascunde numele aplicațiilor</string>
     <string name="st_sem">Dezactivat</string>
     <string name="st_com">Activat</string>
 

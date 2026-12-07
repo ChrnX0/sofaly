@@ -26,6 +26,7 @@
     <string name="st_redondos">Круглые</string>
     <string name="st_placa">Стеклянная подложка</string>
     <string name="st_nome">Название на выбранной карточке</string>
+    <string name="st_esconder_nomes">Скрыть названия приложений</string>
     <string name="st_sem">Нет</string>
     <string name="st_com">Да</string>
     <string name="st_fundo">Фон</string>

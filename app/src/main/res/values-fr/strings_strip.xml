@@ -26,6 +26,7 @@
     <string name="st_redondos">Arrondis</string>
     <string name="st_placa">Plaque de verre derrière</string>
     <string name="st_nome">Nom sur la carte active</string>
+    <string name="st_esconder_nomes">Masquer les noms des applis</string>
     <string name="st_sem">Non</string>
     <string name="st_com">Oui</string>
     <string name="st_fundo">Fond</string>
