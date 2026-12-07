@@ -33,8 +33,19 @@ object VozFoco {
     // Fraca também: a fala pendente segura a tela (e a Activity) até rodar.
     private var pendente: WeakReference<Runnable>? = null
 
+    // A tela da frente, para a chave fazer efeito na hora (item 266 da Revisão, 04/12/2026): o ouvinte só era posto ao
+    // voltar a uma tela, então ligar a leitura nas Configurações deixava a própria tela muda até sair e voltar.
+    private var atual: WeakReference<Activity>? = null
+    // Forte de propósito: o SharedPreferences guarda os ouvintes num mapa fraco e soltaria este. Só o contexto do app.
+    private var ouvinteChave: android.content.SharedPreferences.OnSharedPreferenceChangeListener? = null
+    private var ouvinteApp: WeakReference<android.content.Context>? = null   // um app por processo; nos testes, um por teste
+    // Frase pedida antes de o motor de voz ficar pronto (a 1ª, logo depois de ligar a chave): fala assim que ele abre.
+    private var naFila: String? = null
+
     fun aoRetomar(a: Activity) {
         if (TvScreens.isScreen(a, TvScreens.SIMPLE_MODE)) return
+        atual = WeakReference(a)
+        vigiarChave(a.applicationContext)
         val ligado = Extras.ligado(a, Extras.Chave.LER_FOCO)
         if (!ligado) { soltar(); return }
         val raiz = a.window?.decorView ?: return
@@ -54,6 +65,21 @@ object VozFoco {
         telas.removeAll { it.get() == null }
         telas += WeakReference(raiz)
         ligar(a)
+    }
+
+    /** Liga ou desliga na tela da frente quando a chave muda, e já diz o item em foco (a própria linha da chave). */
+    private fun vigiarChave(app: android.content.Context) {
+        if (ouvinteChave != null && ouvinteApp?.get() === app) return
+        val o = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, k ->
+            if (k != Extras.Chave.LER_FOCO.name) return@OnSharedPreferenceChangeListener
+            val a = atual?.get()?.takeIf { !it.isFinishing && !it.isDestroyed }
+            if (!Extras.ligado(app, Extras.Chave.LER_FOCO)) { soltar(); return@OnSharedPreferenceChangeListener }
+            if (a == null) return@OnSharedPreferenceChangeListener
+            aoRetomar(a)
+            a.window?.decorView?.findFocus()?.let { falar(textoDe(it)) }
+        }
+        ouvinteChave = o; ouvinteApp = WeakReference(app)
+        Extras.ouvir(app, o)
     }
 
     /**
@@ -97,11 +123,14 @@ object VozFoco {
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()) }
             val r = voz?.setLanguage(Locale.getDefault()) ?: TextToSpeech.LANG_NOT_SUPPORTED
             pronta = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
+            naFila?.let { naFila = null; falar(it) }
         }
     }
 
     private fun falar(frase: String) {
-        if (frase.isEmpty() || !pronta) return
+        if (frase.isEmpty()) return
+        if (!pronta) { if (voz != null) naFila = frase; return }
+        naFila = null
         try { voz?.speak(frase, TextToSpeech.QUEUE_FLUSH, null, "foco") } catch (_: Exception) {}
     }
 
@@ -115,6 +144,7 @@ object VozFoco {
         }
         telas.clear()
         pendente = null
+        naFila = null
         voz?.shutdown(); voz = null; pronta = false
     }
 }

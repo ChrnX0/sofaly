@@ -101,6 +101,9 @@ class DiagnosticoActivity : Activity() {
         raiz.addView(ScrollView(this).apply {
             isVerticalScrollBarEnabled = false
             clipChildren = false
+            // A rolagem não pega o foco (caça de D-pad, 07/12/2026): sem altura ainda, ela ficava com o foco no lugar do
+            // "Verificar de novo", sem destaque, e as linhas que chegam depois não eram alcançadas pelas setas.
+            isFocusable = false
             addView(lista)
         }, LinearLayout.LayoutParams(MATCH, 0, 1f).apply { topMargin = dp(16) })
         return raiz
