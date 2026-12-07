@@ -66,6 +66,7 @@ class JoinTwoTvsTest {
     }
 
     @After fun parar() {
+        TvFalsa.drenar()
         relay.stop()
         RelayCelular.server = "https://api.sofaly.tv"
         RelayCelular.resetCacheForTest()

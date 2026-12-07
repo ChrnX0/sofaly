@@ -77,6 +77,7 @@ class ForgetAndRemoteOutsideTest {
     }
 
     @After fun parar() {
+        TvFalsa.drenar()
         tvFalsa?.parar()
         CookieManager.getInstance().removeAllCookies(null)
     }
