@@ -83,8 +83,8 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
         setPaddingRelative(dp(7), dp(2), dp(7), dp(2))
     }
     ilha.contador = contador
-    fun copiarTemp() { temp.text = txtTemp.text.toString().takeIf { it.isNotBlank() && it != "…" }.orEmpty(); temp.visibility = if (temp.text.isEmpty() || ilha.evento != null || ilhaNoCanto()) View.GONE else View.VISIBLE }   // a mesma regra de aplicarIlha: a ilha no canto não mostra a temperatura (30/11/2026)
-    txtTemp.addTextChangedListener(espelho { copiarTemp() })
+    fun copiarTemp() { temp.text = climaViews.txtTemp.text.toString().takeIf { it.isNotBlank() && it != "…" }.orEmpty(); temp.visibility = if (temp.text.isEmpty() || ilha.evento != null || ilhaNoCanto()) View.GONE else View.VISIBLE }   // a mesma regra de aplicarIlha: a ilha no canto não mostra a temperatura (30/11/2026)
+    climaViews.txtTemp.addTextChangedListener(espelho { copiarTemp() })
     val icone = ImageView(this).apply { visibility = View.GONE }
     val barras = BarrasSom(this).apply { visibility = View.GONE }
     val txt = texto(18f, Estilo.TEXTO, fonteUi).apply {
@@ -209,7 +209,7 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
     direita.addView(pilulas.cotacao, 0, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 16)))
     // O clima vai para a direita, junto da cotação e da data (Paulo, 01/12/2026): a esquerda fica só com perfil, busca e voz.
     // O bloco do clima sai da cápsula de origem (que some, vazia) e entra depois da cotação, com os mesmos textos e cliques.
-    (txtTemp.parent as? ViewGroup)?.let { bloco ->
+    (climaViews.txtTemp.parent as? ViewGroup)?.let { bloco ->
         val origem = bloco.parent as? ViewGroup
         origem?.removeView(bloco)
         origem?.visibility = View.GONE
@@ -264,12 +264,12 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
 private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout) {
     // Clima: fica o ícone, a temperatura e, com chuva prevista, guarda-chuva + "65%" (Paulo, 30/11/2026); a frase
     // inteira ("Chuva 65% em 13 h") vai para a Ilha.
-    chuvaSoCurta = true
-    mostrarChance(ultimaChance)
-    (txtChuva.parent as? ViewGroup)?.contentDescription = null
+    climaEstado.chuvaSoCurta = true
+    mostrarChance(climaEstado.ultimaChance)
+    (climaViews.txtChuva.parent as? ViewGroup)?.contentDescription = null
     // Tocando agora e avisos (despertador, timer): fica a capa/ícone; o título vai para a Ilha.
     // A cápsula do clima fica como está (o ícone dele pode ser um texto: txtIcone).
-    val clima = generateSequence(txtTemp as View) { it.parent as? View }.firstOrNull { it.parent === esquerda }
+    val clima = generateSequence(climaViews.txtTemp as View) { it.parent as? View }.firstOrNull { it.parent === esquerda }
     for (i in 0 until esquerda.childCount) (esquerda.getChildAt(i) as? ViewGroup)?.takeIf { it !== clima }?.let { esconderTextos(it); compactarSoIcone(it) }
     // Cotação: o ícone do câmbio no lugar de "US$ 5,65 · € 6,20".
     pilulas.txtCotacao.visibility = View.GONE
@@ -297,8 +297,8 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
             android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY) }
     }
     // TalkBack: o clima na asa é só "27°"; o leitor diz "Clima: 27° · Chuva 65% em 13 h" (a frase escondida da asa).
-    (txtTemp.parent as? View)?.let { clima -> falaNaHora(clima) {
-        listOf(txtTemp.text, txtChuva.text).map { it?.toString().orEmpty() }.filter { it.isNotBlank() && it != "…" }
+    (climaViews.txtTemp.parent as? View)?.let { clima -> falaNaHora(clima) {
+        listOf(climaViews.txtTemp.text, climaViews.txtChuva.text).map { it?.toString().orEmpty() }.filter { it.isNotBlank() && it != "…" }
             .joinToString(" · ").let { if (it.isEmpty()) getString(R.string.cl_clima) else "${getString(R.string.cl_clima)}: $it" }
     } }
 }
@@ -569,9 +569,9 @@ internal fun MainActivity.detalheDoFoco(v: View): String {
     fun dentro(alvo: View) = generateSequence(alvo as View?) { it.parent as? View }.any { it === v }
     // Pela temperatura, não pela linha da chuva (que já saiu da asa e fez a Ilha mostrar só "23°", Sala v480148).
     // Sem linha de chuva, a Ilha mostra a máxima e a mínima do dia.
-    if (dentro(txtTemp)) return txtChuva.text?.toString()?.takeIf { it.isNotBlank() }
-        ?: listOf(txtMax.text, txtMin.text).map { it?.toString().orEmpty() }.filter { it.any(Char::isDigit) }.joinToString("   ")
-            .ifEmpty { txtTemp.text.toString() }
+    if (dentro(climaViews.txtTemp)) return climaViews.txtChuva.text?.toString()?.takeIf { it.isNotBlank() }
+        ?: listOf(climaViews.txtMax.text, climaViews.txtMin.text).map { it?.toString().orEmpty() }.filter { it.any(Char::isDigit) }.joinToString("   ")
+            .ifEmpty { climaViews.txtTemp.text.toString() }
     // Dia da semana curto ("Seg., 30 de novembro"; Paulo 30/11/2026): por extenso não cabia parado no vão entre as asas.
     if (v.getTag(R.id.tag_asa_data) == true) return android.text.format.DateFormat.format(
         android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEMMMMd"), System.currentTimeMillis()).toString()

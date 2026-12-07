@@ -16,9 +16,9 @@ import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 /** Abre a tela da previsao (ver PrevisaoActivity.kt); leva a temperatura do topo para as duas telas baterem. */
 internal fun MainActivity.abrirPrevisao() {
     startActivity(Intent(this, PrevisaoActivity::class.java)
-        .putExtra(PrevisaoActivity.EXTRA_TEMP, ultimaTemp ?: Int.MIN_VALUE)
-        .putExtra(PrevisaoActivity.EXTRA_CHOVENDO, ultimoChovendo)
-        .putExtra(PrevisaoActivity.EXTRA_CODIGO, ultimoCodigo)
+        .putExtra(PrevisaoActivity.EXTRA_TEMP, climaEstado.ultimaTemp ?: Int.MIN_VALUE)
+        .putExtra(PrevisaoActivity.EXTRA_CHOVENDO, climaEstado.ultimoChovendo)
+        .putExtra(PrevisaoActivity.EXTRA_CODIGO, climaEstado.ultimoCodigo)
         .putExtra(PrevisaoActivity.EXTRA_UMIDADE, br.paulo.tvlauncher.weather.SavedWeather.humidity(this)))
 }
 

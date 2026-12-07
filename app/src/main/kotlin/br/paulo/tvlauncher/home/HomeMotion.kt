@@ -340,7 +340,7 @@ internal fun MainActivity.atualizarCruz() {
             ?: getString(R.string.al_nenhum),
         icCruz("t:despertador", IconeCruz.Tipo.DESPERTADOR), { abrirCatalogo(AlarmesActivity::class.java) })
     ferramentas += HomeCruz.Item("t:clima", getString(R.string.cl_clima),
-        CruzLogica.linhas(txtTemp.text?.toString()?.takeIf { it.isNotBlank() && it != "…" }, getString(R.string.tl_clima_sub)),
+        CruzLogica.linhas(climaViews.txtTemp.text?.toString()?.takeIf { it.isNotBlank() && it != "…" }, getString(R.string.tl_clima_sub)),
         icCruz("t:clima", IconeCruz.Tipo.CLIMA), { abrirPrevisao() })
     if (br.paulo.tvlauncher.network.CasaHA.configurado(this)) ferramentas += HomeCruz.Item("t:casa", getString(R.string.casa_titulo),
         getString(R.string.tl_casa_sub), icCruz("t:casa", IconeCruz.Tipo.CASA), { abrirCatalogo(CasaActivity::class.java) })
