@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher
 
-import android.content.Context
-import androidx.test.core.app.ApplicationProvider
+import org.robolectric.RuntimeEnvironment
 import br.paulo.tvlauncher.player.FormatoAoVivo
 import br.paulo.tvlauncher.player.Xtream
 import org.junit.Assert.assertEquals
@@ -45,7 +44,7 @@ class FormatoAoVivoTest {
     }
 
     @Test fun anotado_oServidorInteiroAbreEmHls_eOutroServidorNao() {
-        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val ctx = RuntimeEnvironment.getApplication()
         assertEquals(ts, FormatoAoVivo.aplicar(ctx, ts))
         FormatoAoVivo.lembrarHls(ctx, ts)
         assertEquals("http://srv.exemplo:8080/live/user/p%40ss/123.m3u8", FormatoAoVivo.aplicar(ctx, ts))
