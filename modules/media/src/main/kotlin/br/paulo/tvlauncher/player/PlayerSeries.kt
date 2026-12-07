@@ -359,7 +359,24 @@ object Series {
         val t = PlayerFiltro.normalizar(termo)
         if (t.isEmpty()) return emptyList()
         val palavras = t.split(' ')
-        return series.filter { s -> val n = PlayerFiltro.normalizar(s.nome); palavras.all { n.contains(it) } }.take(max)
+        val nomes = nomesNormalizados(series)
+        val achadas = ArrayList<Serie>()
+        for (i in series.indices) {
+            if (achadas.size >= max) break
+            val n = nomes[i]
+            if (palavras.all { n.contains(it) }) achadas += series[i]
+        }
+        return achadas
+    }
+
+    /** Como em [Vod.buscar]: os nomes sem acento da lista, uma vez por lista (7 mil séries na conta nova). */
+    private class NomesDeLista(val lista: java.lang.ref.WeakReference<List<Serie>>, val nomes: Array<String>)
+    @Volatile private var nomesDaBusca: NomesDeLista? = null
+    private fun nomesNormalizados(series: List<Serie>): Array<String> {
+        nomesDaBusca?.takeIf { it.lista.get() === series }?.let { return it.nomes }
+        val nomes = Array(series.size) { PlayerFiltro.normalizar(series[it].nome) }
+        nomesDaBusca = NomesDeLista(java.lang.ref.WeakReference(series), nomes)
+        return nomes
     }
 
     fun grupos(series: List<Serie>): List<Pair<String, Int>> {
@@ -377,15 +394,34 @@ object Series {
         }
     }.toString()
 
-    fun seriesDeJson(texto: String?, fonteId: String): List<Serie> {
-        val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
-        return (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("i").ifEmpty { return@mapNotNull null }
-            Serie(id, fonteId, o.optString("n"), o.optString("g"), o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
+    /** Grava o cache aos poucos (ver [Vod.escreverFilmes]); o formato é o de [seriesParaJson]. */
+    fun escreverSeries(series: List<Serie>, w: java.io.Writer) {
+        w.write("[")
+        series.forEachIndexed { i, s ->
+            if (i > 0) w.write(",")
+            w.write("{\"i\":"); w.write(JSONObject.quote(s.id)); w.write(",\"n\":"); w.write(JSONObject.quote(s.nome))
+            w.write(",\"g\":"); w.write(JSONObject.quote(s.grupo)); w.write(",\"c\":"); w.write(JSONObject.quote(s.capa))
+            w.write(",\"r\":"); w.write((s.nota ?: 0f).toString()); w.write(",\"a\":"); w.write((s.ano ?: 0).toString())
+            w.write(",\"m\":"); w.write(s.atualizada.toString()); w.write(",\"t\":"); w.write((s.tmdb ?: 0).toString()); w.write("}")
+        }
+        w.write("]")
+    }
+
+    fun seriesDeJson(texto: String?, fonteId: String): List<Serie> = lerCache(java.io.StringReader(texto ?: return emptyList()), fonteId)
+
+    fun seriesDeArquivo(arquivo: java.io.File, fonteId: String): List<Serie> =
+        runCatching { arquivo.bufferedReader(Charsets.UTF_8).use { lerCache(it, fonteId) } }.getOrDefault(emptyList())
+
+    private fun lerCache(r: java.io.Reader, fonteId: String): List<Serie> = runCatching {
+        val saida = ArrayList<Serie>()
+        val unicos = HashMap<String, String>()   // uma só cópia de cada categoria
+        for (o in JsonEmFluxo.objetos(r)) {
+            val id = o.optString("i").ifEmpty { continue }
+            saida += Serie(id, fonteId, o.optString("n"), o.optString("g").let { unicos.getOrPut(it) { it } }, o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
                 o.optDouble("r", 0.0).toFloat().takeIf { it > 0f }, o.optInt("a").takeIf { it > 0 }, o.optLong("m"), o.optInt("t").takeIf { it > 0 })
         }
-    }
+        saida
+    }.getOrDefault(emptyList())
 
     fun ultimosParaJson(u: Map<String, UltimoEpisodio>): String = JSONObject().apply {
         u.forEach { (k, v) ->
