@@ -91,7 +91,7 @@ class IlhaCompactaTelaTest {
         // Ilha selecionável (Paulo, 01/12/2026): os itens vivos moram na gaveta da ilha, não na asa, e o balão saiu.
         assertTrue("os itens vivos não saem da asa", corpo("private fun MainActivity.montarAsas(").any { "montarGaveta(" in it })
         val gaveta = corpo("private fun MainActivity.montarGaveta(")
-        assertTrue("tocando agora e avisos não vão para a gaveta", gaveta.any { "capsulaTocando" in it && "avisos" in it })
+        assertTrue("tocando agora e avisos não vão para a gaveta", gaveta.any { "tocando.capsula" in it && "avisos" in it })
         assertTrue("fechada, a gaveta deixa os chips pegarem foco", gaveta.any { "FOCUS_BLOCK_DESCENDANTS" in it })
         assertTrue("a gaveta não fica no centro", gaveta.any { "CENTER_HORIZONTAL" in it && "FrameLayout.LayoutParams" in it })
         assertTrue("a ilha pega foco sem item vivo", corpo("internal fun MainActivity.atualizarFocoDaIlha(").any { "tem && " in it })

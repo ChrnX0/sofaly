@@ -328,7 +328,7 @@ private fun MainActivity.montarGaveta(pilula: View) {
     val palco = pilula.parent as? View ?: return
     val raiz = palco.parent as? ViewGroup ?: return
     val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-    for (c in listOf<View>(capsulaTocando, avisos)) {
+    for (c in listOf<View>(tocando.capsula, avisos)) {
         (c.parent as? ViewGroup)?.removeView(c)
         c.background = null
         chips.addView(c, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)))
@@ -699,7 +699,7 @@ internal fun MainActivity.botaoDoEvento(e: BarraIlha.Evento?): View? = when (e?.
     BarraIlha.Tipo.SEM_INTERNET -> pilulaSemInternet
     BarraIlha.Tipo.TIMER -> pilulaTimer
     BarraIlha.Tipo.ALARME -> pilulaAlarme
-    BarraIlha.Tipo.TOCANDO -> pilulaTocando
+    BarraIlha.Tipo.TOCANDO -> tocando.pilula
     BarraIlha.Tipo.ANIVERSARIO -> pilulaAniversario
     BarraIlha.Tipo.JOGO -> pilulaJogo
     BarraIlha.Tipo.VENCIMENTO -> pilulaVencimento
@@ -742,8 +742,8 @@ internal fun MainActivity.atualizarIlha() {
         alarmeFaltaMs = alarmeEm?.let { it - agora },
         lembrete = ilha.lembrete?.first,
         lembreteFaltaMs = ilha.lembrete?.let { it.second - agora },
-        tocandoTitulo = txtTocandoTitulo.se(capsulaTocando),
-        tocando = barrasTocando.tocando,
+        tocandoTitulo = tocando.titulo.se(tocando.capsula),
+        tocando = tocando.barras.tocando,
         agenda = ilha.agenda?.first,
         agendaFaltaMs = ilha.agenda?.let { it.second - agora },
         aniversario = txtAniversario.se(pilulaAniversario),
