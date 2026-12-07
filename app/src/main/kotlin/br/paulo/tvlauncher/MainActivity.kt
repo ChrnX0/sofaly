@@ -360,6 +360,7 @@ class MainActivity : Activity() {
         recriarPendente?.let { m -> recriarPendente = null; recriar("pendente_$m"); if (recriando) return }
         desligarPrevia()   // na frente de novo: o onResume abaixo já confere a aparência
         homeNaFrente = true
+        atualizarGuiaNoFundo()   // guia velho ou ausente: baixa fora da tela (no máximo 1 pedido por hora)
         // A fila da Ilha que chegou com outro app na frente: dita na volta, depois que a janela já está à vista (no
         // próprio onResume o ViewRootImpl ainda pode estar parado e descartar o anúncio).
         ui.postDelayed({ if (!isDestroyed && homeNaFrente) anunciarIlhaPendente() }, 600)

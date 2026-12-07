@@ -182,6 +182,9 @@ object ManutencaoNoturna {
             runCatching { InfoExternaCache.noturnoSimkl(app) }
             // Podcasts seguidos (Ouvir, 17/11/2026): episódios novos de madrugada, com pedido condicional (304 = nada novo).
             runCatching { Podcasts.atualizar(app, intervaloMs = 0) }
+            // Guia de programação das contas de TV (07/12/2026): sem isto só o player o baixava, e com a TV parada na HOME o
+            // "Hoje na TV", o "Meu time" e o "Próximo jogo" ficavam sem nada. Fora do relatório, como as outras redes.
+            runCatching { br.paulo.tvlauncher.player.PlayerCarga.guiaEmSegundoPlano(app) }
         } finally { try { trava?.release() } catch (_: Exception) {} }
         idades(app)
     }
