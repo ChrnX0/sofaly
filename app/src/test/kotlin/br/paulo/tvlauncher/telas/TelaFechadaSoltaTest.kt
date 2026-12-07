@@ -57,10 +57,21 @@ class TelaFechadaSoltaTest {
         )
         val refs = telas.map { it.simpleName to abrirEFechar(it) }
         repeat(30) { esperar(1000); Thread.sleep(500) }   // tarefas em fundo terminam e o que elas postaram roda
+        // Uma busca de rede que demora mais (CI, #1447 de 04/12/2026: o Rádio preso, "não achei caminho" porque quem o
+        // segura é a pilha da thread do Fundo, que a busca por campos não enxerga) ainda segura a tela pelo runOnUiThread:
+        // espera o Fundo esvaziar, com teto, e diz quais tarefas seguiam vivas se ainda assim falhar.
+        val ate = System.currentTimeMillis() + 120_000
+        while (emFundo().isNotEmpty() && System.currentTimeMillis() < ate) { esperar(500); Thread.sleep(500) }
+        esperar(1000)
         repeat(4) { System.gc(); System.runFinalization(); esperar(200); Thread.sleep(100) }
         val presas = refs.mapNotNull { (n, r) -> r.get()?.let { n to it } }
-        assertTrue("Telas fechadas ainda na memória:\n" + presas.joinToString("\n") { (n, a) -> "$n:\n" + caminho(a) }, presas.isEmpty())
+        assertTrue("Telas fechadas ainda na memória (tarefas do Fundo vivas: ${emFundo()}):\n" +
+            presas.joinToString("\n") { (n, a) -> "$n:\n" + caminho(a) }, presas.isEmpty())
     }
+
+    /** As tarefas do [br.paulo.tvlauncher.Fundo] ainda rodando (pelo nome da coroutine). */
+    private fun emFundo(): List<String> = br.paulo.tvlauncher.Fundo.escopo.coroutineContext[kotlinx.coroutines.Job]!!.children
+        .filter { it.isActive }.map { (it as? kotlinx.coroutines.CoroutineScope)?.coroutineContext?.get(kotlinx.coroutines.CoroutineName)?.name ?: "?" }.toList()
 
     /** Busca em largura das raízes estáticas das nossas classes, do Looper e das threads vivas até [alvo]. */
     private fun caminho(alvo: Any): String {

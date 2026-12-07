@@ -50,6 +50,17 @@ object DesfazerRegras {
     val PREFS_AUTOMACAO = setOf("rotinas", "automacoes", "despertador", "agenda_perfis", "manutencao", "timer_regras")
     val PREFS_VIGIADAS = PREFS_AJUSTE + PREFS_AUTOMACAO
 
+    /**
+     * As prefs que uma tela que vigia só [categorias] precisa abrir (null = todas). A HOME vigia só a organização, que
+     * mora toda na "launcher": antes ela abria as 20 a cada onResume (carga do disco na thread da tela na 1ª vez e
+     * cópia de cada uma em toda volta à HOME; DiscoNaTelaTest, 04/12/2026).
+     */
+    fun prefsDe(categorias: Set<Categoria>?): Set<String> = if (categorias == null) PREFS_VIGIADAS else buildSet {
+        if (Categoria.ORGANIZACAO in categorias) add("launcher")
+        if (Categoria.AJUSTE in categorias) addAll(PREFS_AJUSTE)
+        if (Categoria.AUTOMACAO in categorias) addAll(PREFS_AUTOMACAO)
+    }
+
     /** Chaves de "launcher" que são organização da linha de apps (Organizacao.kt). */
     private val CHAVES_ORGANIZACAO = setOf("ordem", "pilhas", "pilhas_auto", "auto_fora", "frentes_auto", "ocultos")
     /** Guardada pelo Debloat: o passo de limpeza vem com a ação reversa, não pela prefs. */
