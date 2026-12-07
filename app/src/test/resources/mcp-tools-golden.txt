@@ -31,7 +31,7 @@ lembretes sala+play 832224c4bc0f8a08
 midia sala+play f41f12bc599650c1
 mural sala+play 8abcad1a974d7dad
 observer sala+play e6cabbad00954ddb
-pedir_acoes sala+play f607acd33a0621f9
+pedir_acoes sala+play 6656611025e490c1
 rotinas sala+play 88cb1817bf481588
 semana_tv sala+play aa4c9d3fc846c2dd
 sistema sala+play ffcca62d6668c78e
