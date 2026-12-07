@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.player.ServidorSaude
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
@@ -128,9 +129,14 @@ object HomeCardsTv {
 
     private fun falhasDe(ctx: Context): Map<String, Int> = servicos(ctx).associate { it.nome to prefs(ctx).getInt("falhas:" + it.nome, 0) }
 
+    /**
+     * A pílula "fora do ar" da Ilha: primeiro as contas de TV cujo servidor não responde (ServidorSaude, 07/12/2026; não
+     * depende da chave dos cartões), depois os serviços cadastrados (esses sim dependem dela).
+     */
     fun textoServicoFora(ctx: Context): String? {
-        if (!ligado(ctx, Extras.Chave.CARTAO_SERVICO)) return null
-        val fora = HomeCards.foraDoAr(servicos(ctx), falhasDe(ctx))
+        val listas = runCatching { ServidorSaude.avisos(ctx) }.getOrDefault(emptyList()).map { it.conta }
+        val servicosFora = if (ligado(ctx, Extras.Chave.CARTAO_SERVICO)) HomeCards.foraDoAr(servicos(ctx), falhasDe(ctx)) else emptyList()
+        val fora = listas + servicosFora
         if (fora.isEmpty()) return null
         return ctx.getString(R.string.hc_servico_fora, fora.first()) + if (fora.size > 1) "  +${fora.size - 1}" else ""
     }

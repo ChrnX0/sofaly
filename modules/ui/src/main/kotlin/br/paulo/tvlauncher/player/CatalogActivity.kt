@@ -61,6 +61,25 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     internal enum class ModoGrade { NOVA, MANTER_LUGAR, IGUAL }
 
     internal val tela = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /** Faixa "o servidor da sua lista não responde" (07/12/2026), na coluna da direita, acima da grade. */
+    private var faixaServidor: LinearLayout? = null
+
+    /** Cria a faixa (escondida) e a põe em [coluna] na posição [indice]. */
+    protected fun montarFaixaServidor(coluna: LinearLayout, indice: Int) {
+        val f = FaixaServidorFora.nova(this)
+        faixaServidor = f
+        coluna.addView(f, indice, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = Estilo.dp(this@CatalogActivity, 10) })
+    }
+
+    /** Lê o estado guardado (fora da thread da tela) e mostra ou esconde a faixa. Seguro de chamar de qualquer thread. */
+    protected fun conferirServidor() {
+        if (faixaServidor == null) return
+        Fundo.rodar {
+            val avisos = runCatching { ServidorSaude.avisos(this) }.getOrDefault(emptyList())
+            tela.post { if (!isDestroyed) faixaServidor?.let { FaixaServidorFora.mostrar(it, avisos) } }
+        }
+    }
     internal val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
     internal val suave = Estilo.TEXTO_2
     internal val apagado = Estilo.TEXTO_3

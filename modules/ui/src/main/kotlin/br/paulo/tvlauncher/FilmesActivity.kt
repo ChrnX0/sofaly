@@ -122,6 +122,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         painel = PainelCatalogo(this)
         direita.addView(painel.topo)
         direita.addView(painel.faixa, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
+        montarFaixaServidor(direita, direita.childCount)
         painel.alinharCom(coluna.caixaAcoes)
         grade = novaGrade()
         direita.addView(grade, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -158,6 +159,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         if (vazioMostrado) { recreateOnce(); return }
         // Voltou da VodActivity: a posição mudou ("continuar" e os botões da ficha).
         indoAoVideo = false
+        conferirServidor()   // voltou de Gerenciar contas: o endereço pode ter mudado
         val lista = catalogo
         if (lista.isNotEmpty()) Fundo.rodar {
             val p = PlayerArmazem.posicoes(this)
@@ -195,7 +197,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         val t0 = android.os.SystemClock.elapsedRealtime()
         Fundo.rodar {
             // Pelo cache na hora (vencido: atualiza em segundo plano) e a tela de Séries vai para a memória junto.
-            val f = PlayerCarga.filmesParaTela(this)
+            val f = PlayerCarga.filmesParaTela(this) { conferirServidor() }
             val p = PlayerArmazem.posicoes(this)
             val i = PlayerArmazem.interesses(this, series = false)
             val oc = lerOcultas(f)
@@ -204,6 +206,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             val pi = IdiomaPlayer.prefs(this)
             val marco = prefsPlayer().getLong(chavePref("marco"), 0L)
             val ultima = prefsPlayer().getString(chavePref("ultima"), null)
+            conferirServidor()
             tela.post {
                 if (isDestroyed) return@post
                 catalogo = f; ocultas = oc; porIdade = fi; posicoes = p; interesses = i; prefsIdioma = pi; marcoNovos = marco

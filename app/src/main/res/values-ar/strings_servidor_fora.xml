@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_fora_dns">تعذّر العثور على عنوان خادم “%1$s” على الإنترنت (لا استجابة منذ %2$s). اطلب العنوان الجديد من مزوّدك.</string>
+    <string name="iptv_fora_sem_resposta">خادم “%1$s” لا يستجيب منذ %2$s. اطلب العنوان الجديد من مزوّدك.</string>
+    <string name="iptv_fora_reservas_nenhum">نصيحة: أضف خوادم احتياطية إلى الحساب ليتبدّل التلفزيون تلقائيًا.</string>
+    <string name="iptv_fora_reservas_sim">الخوادم الاحتياطية لا تستجيب أيضًا.</string>
+</resources>
