@@ -154,11 +154,13 @@ object DesempenhoTv {
     }
 
     fun ligar(a: Activity) {
+        RenderHint.ligar(a)
         if (ouvinte != null) return
         val app = a.applicationContext
         contarDesde = SystemClock.uptimeMillis() + MovimentoAdaptativo.IGNORAR_INICIO_MS
         val o = Window.OnFrameMetricsAvailableListener { _, m, _ ->
             CompatibilidadeTv.quadroDaHome(app)   // relatório de compatibilidade: 1º quadro depois da tela acender
+            RenderHint.quadro(m)   // CPU mais rápida para os quadros da HOME (Android 12+)
             val ms = m.getMetric(FrameMetrics.TOTAL_DURATION) / 1_000_000.0
             val abriu = abriuEm
             julgar(ms, (m.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION) / 1_000).toInt().coerceAtLeast(0), app)
@@ -178,6 +180,7 @@ object DesempenhoTv {
     }
 
     fun desligar(a: Activity) {
+        RenderHint.desligar()   // fora da HOME o sistema não segura a CPU alta por nós
         val o = ouvinte ?: return
         ouvinte = null
         // Quadro de antes da saída (a animação de abrir o app) pode chegar à thread dos quadros DEPOIS do fecharTrechoObs()
