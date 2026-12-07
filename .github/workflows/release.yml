@@ -153,7 +153,7 @@ jobs:
       tem_chave: ${{ steps.chave.outputs.tem_chave }}
       commit: ${{ steps.info.outputs.commit }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false   # o token não fica gravado no .git: os passos do build não precisam dele
           fetch-depth: 0               # republicar: precisa do histórico para conferir que o commit é da main
@@ -171,7 +171,7 @@ jobs:
           git checkout --detach "$ALVO"
           echo "Republicando $(git log -1 --format='%h %s' HEAD)"
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: '21'
@@ -186,12 +186,12 @@ jobs:
           "$SDKM" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0"   # 37: app (hiddenapibypass 6.2)
 
       # Go para o túnel do Tailscale (tunel/, vira libtsnet.so dentro do APK; ver compilarTunel em app/build.gradle.kts).
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: tunel/go.mod
           cache-dependency-path: tunel/go.sum
 
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
 
       - name: Chave de assinatura
         id: chave
@@ -330,7 +330,7 @@ jobs:
           # Num "commit=" anterior a 16/11 o script não existe: publica sem a tabela (o asset leveza.json fica de fora).
           [ -f scripts/numeros-leveza.py ] && python3 scripts/numeros-leveza.py publicar/$NOME.apk publicar/$NOME-arm64.apk "$CODIGO" publicar/leveza.json >> publicar/notas.md
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: tv-launcher-${{ steps.info.outputs.codigo }}
           path: publicar/
@@ -345,7 +345,7 @@ jobs:
     permissions:
       contents: write   # criar o Release
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: tv-launcher-${{ needs.build.outputs.codigo }}
 
@@ -385,7 +385,7 @@ jobs:
       # server/api/src/telegram.js). Só no canal "teste" e só com a variável TESTER_NEWS = 1 (Settings > Variables).
       # Atenção: os testadores instalam pela Play; este aviso serve quando o mesmo build também sobe para o teste
       # fechado. Para avisar depois de subir na Play, use o workflow "Avisar testadores". Falhar aqui não desfaz o Release.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: inputs.canal == 'teste' && vars.TESTER_NEWS == '1'
         continue-on-error: true
         with:
