@@ -48,7 +48,7 @@ class IlhaFalaTest {
         assertTrue("montarIlha instala o que o leitor diz da pílula, antes da primeira fila", i >= 0)
         assertTrue("antes do primeiro atualizarIlha()", i < montar.lastIndexOf("atualizarIlha()"))
         val fala = montar.substring(i).lineSequence().first()
-        assertTrue("lê a fila atual", fala.contains("BarraIlha.falaDaPilula(ilhaFila"))
+        assertTrue("lê a fila atual", fala.contains("BarraIlha.falaDaPilula(ilha.fila"))
         assertFalse("não lê a descrição gravada", fala.contains("contentDescription"))
         assertFalse("só um lugar instala o delegado da pílula", corpo("fun MainActivity.atualizarIlha(").contains("falaNaHora(pilula)"))
     }

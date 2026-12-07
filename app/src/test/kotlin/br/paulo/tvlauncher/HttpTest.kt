@@ -34,6 +34,8 @@ class HttpTest {
                         "/ok" -> "200 OK" to "olá $agente".toByteArray()
                         "/grande" -> "200 OK" to ByteArray(5000) { 'a'.code.toByte() }
                         "/pula" -> "302 Found\r\nLocation: /ok" to ByteArray(0)
+                        "/host" -> "200 OK" to (campo("Host") ?: "").toByteArray()
+                        "/pelonome" -> "302 Found\r\nLocation: http://localhost:${servidor.localPort}/host" to ByteArray(0)
                         else -> "404 Not Found" to ByteArray(0)
                     }
                     c.getOutputStream().apply {
@@ -102,5 +104,48 @@ class HttpTest {
         assertNull(Http.readLimited(ByteArrayInputStream(dez), 9, cut = false))
         assertArrayEquals(dez.copyOf(4), Http.readLimited(ByteArrayInputStream(dez), 4, cut = true))
         assertArrayEquals(ByteArray(0), Http.readLimited(ByteArrayInputStream(ByteArray(0)), 4, cut = false))
+    }
+
+    @Test fun saltoHttpVaiDireitoAoIpConferidoComOHostOriginal() {
+        val aceitos = mutableListOf<InetAddress>()
+        val r = Http.Redirects.Checked(2) { true }.comEndereco { _, ip -> aceitos += ip; true }
+        // /pelonome manda para http://localhost:<porta>/host: o nome é resolvido uma vez e a conexão vai ao IP. O Host original
+        // só chega inteiro no HttpURLConnection do Android (o do JDK ignora "Host" nesta máquina de teste): aqui só a porta confere.
+        val host = Http.call(Http.Request("$base/pelonome", redirects = r)) { it.text() }
+        assertEquals(true, host!!.endsWith(":${servidor.localPort}"))
+        assertEquals(true, aceitos.isNotEmpty() && aceitos.all { it.isLoopbackAddress })
+    }
+
+    @Test fun saltoParaEnderecoRecusadoNaoConecta() {
+        val r = Http.Redirects.Checked(2) { true }.comEndereco { _, _ -> false }
+        val e = runCatching { Http.call(Http.Request("$base/pelonome", redirects = r)) { it.code } }.exceptionOrNull()
+        assertEquals(true, e is Http.RedirectRefused)
+    }
+
+    @Test fun primeiroPedidoSoPassaPeloConferidorQuandoVeioDeUmaLista() {
+        val vistos = mutableListOf<String>()
+        val guarda = { de: String, _: InetAddress -> vistos += de; true }
+        // sem origem (endereço cadastrado pela pessoa): segue livre, o conferidor nem é chamado
+        Http.call(Http.Request("$base/host", redirects = Http.Redirects.Checked(2) { true }.comEndereco(guarda))) { it.code }
+        assertEquals(true, vistos.isEmpty())
+        // com origem (segmento citado por uma lista): é conferido, e quem confere recebe a lista como "de onde veio"
+        Http.call(Http.Request("$base/host", redirects = Http.Redirects.Checked(2) { true }.comEndereco(guarda).comOrigem("http://lista.exemplo/l.m3u8"))) { it.code }
+        assertEquals(listOf("http://lista.exemplo/l.m3u8"), vistos)
+        val recusa = Http.Redirects.Checked(2) { true }.comEndereco { _, _ -> false }.comOrigem("http://lista.exemplo/l.m3u8")
+        assertEquals(true, runCatching { Http.call(Http.Request("$base/host", redirects = recusa)) { it.code } }.exceptionOrNull() is Http.RedirectRefused)
+    }
+
+    @Test fun fixarEnderecoMantemPortaCaminhoEConsultaESoAceitaSeTodosPassam() {
+        val v4 = InetAddress.getByAddress(byteArrayOf(8, 8, 8, 8))
+        val casa = InetAddress.getByAddress(byteArrayOf(192.toByte(), 168.toByte(), 1, 1))
+        val v6 = InetAddress.getByName("2001:db8::1")
+        val (url, host) = Http.fixarEndereco("http://lista.exemplo:8080/a/b.m3u8?x=1", "http://origem.exemplo/", { _, _ -> true }, { listOf(v4) })
+        assertEquals("http://8.8.8.8:8080/a/b.m3u8?x=1", url.toString())
+        assertEquals("lista.exemplo:8080", host)
+        assertEquals("http://[2001:db8:0:0:0:0:0:1]/p", Http.fixarEndereco("http://v6.exemplo/p", "x", { _, _ -> true }, { listOf(v6) }).first.toString())
+        // um nome com UM endereço de casa entre os públicos (rebinding com várias respostas) é recusado inteiro
+        val soPublico = { _: String, ip: InetAddress -> !ip.isSiteLocalAddress }
+        assertEquals(true, runCatching { Http.fixarEndereco("http://x.exemplo/", "x", soPublico, { listOf(v4, casa) }) }.exceptionOrNull() is Http.RedirectRefused)
+        assertEquals(true, runCatching { Http.fixarEndereco("http://x.exemplo/", "x", soPublico, { emptyList() }) }.exceptionOrNull() is Http.RedirectRefused)
     }
 }

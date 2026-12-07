@@ -79,7 +79,7 @@ internal fun MainActivity.montarCruz(raiz: FrameLayout) {
         // Visto na Sala (v464530): o foco só sai da cruz DEPOIS do dispatchKeyEvent, então o aviso vem daqui.
         // E só um ▲ NOVO no 1º item (repetição 0): segurar ▲ para subir a coluna chegava ao topo e abria a Central
         // sem querer (debug 20/11/2026).
-        if (repeticao == 0) ilhaCimaDaCruz = true
+        if (repeticao == 0) ilha.cimaDaCruz = true
         ui.post { bolinhaPerfil?.requestFocus() }   // ▲ no 1º item: o perfil, 1º da barra
         }
     }
@@ -109,7 +109,7 @@ internal fun MainActivity.montarBarraCruz(raiz: FrameLayout, c: HomeCruz) {
         // Ilha (19/11/2026): ▲ saindo da cruz vai direto ao botão do evento que a pílula mostrava (pausar, cancelar o
         // timer, Diagnóstico), como a Central da Apple TV abre na aba do que está ativo.
         if (velho === c && novo !== c) {
-            botaoDoEvento(ilhaEvento)?.takeIf { it !== novo && it.visibility == View.VISIBLE && it.isFocusable }?.let { b -> b.post { focarBotaoDaIlha(b) } }
+            botaoDoEvento(ilha.evento)?.takeIf { it !== novo && it.visibility == View.VISIBLE && it.isFocusable }?.let { b -> b.post { focarBotaoDaIlha(b) } }
         }
         recolherBarra(novo === c)
     }
@@ -139,13 +139,13 @@ internal fun MainActivity.recolherBarra(recolher: Boolean, animar: Boolean = tru
     }
     // Na Ilha o que toca está na pílula do centro: a cápsula "Tocando agora" recolhe com as outras.
     for (i in 0 until topo.childCount) mexer(topo.getChildAt(i))
-    leitor(ilhaPilula, recolher || ilhaNoCanto(), sim = true)   // com asas, a ilha fica sempre à vista
+    leitor(ilha.pilula, recolher || ilhaNoCanto(), sim = true)   // com asas, a ilha fica sempre à vista
     // Ilha: recolhida = só a pílula; aberta = a barra de sempre com o véu atrás (a pílula dá lugar à hora dela).
-    if (!recolher) { ui.removeCallbacks(tarefaIlhaEncolhe); ilhaDica?.animate()?.cancel(); ilhaDica?.alpha = 0f }
+    if (!recolher) { ui.removeCallbacks(tarefaIlhaEncolhe); ilha.dica?.animate()?.cancel(); ilha.dica?.alpha = 0f }
     // Barra única: a ilha não sai do centro nem some; as asas completam a faixa em volta dela.
-    if (ilhaNoCanto()) ilhaPilula?.animate()?.alpha(1f)?.translationY(0f)?.setDuration(d)?.start()
-    else ilhaPilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
-    ilhaVeu?.animate()?.alpha(if (recolher) 0f else 1f)?.setDuration(d)?.start()
+    if (ilhaNoCanto()) ilha.pilula?.animate()?.alpha(1f)?.translationY(0f)?.setDuration(d)?.start()
+    else ilha.pilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
+    ilha.veu?.animate()?.alpha(if (recolher) 0f else 1f)?.setDuration(d)?.start()
     // Os cards moram no pé da tela: descer 34 dp os cortaria (visto na Sala, v478734), então a barra única não desce.
 }
 

@@ -36,6 +36,17 @@ class CastRelayTest {
         assertNull(r.find("0".repeat(32)))
     }
 
+    @Test fun fichaGuardaAListaQueCitouOEndereco() {
+        val r = CastRelay()
+        val solto = r.add("http://h.com/a.ts")
+        val deLista = r.add("http://h.com/a.ts", parent = "http://h.com/l.m3u8")
+        // o mesmo endereço vindo de uma lista é outra ficha: o pai muda como ele é conferido
+        assertTrue(solto != deLista)
+        assertNull(r.find(solto.split('/')[2])!!.parent)
+        assertEquals("http://h.com/l.m3u8", r.find(deLista.split('/')[2])!!.parent)
+        assertEquals(deLista, r.add("http://h.com/a.ts", parent = "http://h.com/l.m3u8"))
+    }
+
     @Test fun fichaVencePorOciosidadeERenovaComUso() {
         var t = 0L
         val r = CastRelay(ttlMs = 1000, clock = { t })
