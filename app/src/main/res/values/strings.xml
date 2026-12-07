@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">without it: no DNS change and no auto-restart of the key service and wireless debugging (only with a PC or the launcher shell)</string>
     <string name="rec_teclas">Key service</string>
     <string name="rec_teclas_sem">without it: HOME may open the Google launcher and the Netflix/YouTube keys are not remapped</string>
-    <string name="rec_tudo">everything on</string>
+    <string name="rec_tudo">nothing missing</string>
     <string name="rec_faltam">%1$d of %2$d features missing</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Welcome</string>

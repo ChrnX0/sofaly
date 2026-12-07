@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">sem ela: não troca o DNS nem religa sozinho o serviço de teclas e a depuração sem fio (só com PC ou o shell do launcher)</string>
     <string name="rec_teclas">Serviço de teclas</string>
     <string name="rec_teclas_sem">sem ele: o botão HOME pode abrir o launcher do Google e as teclas Netflix/YouTube não remapeiam</string>
-    <string name="rec_tudo">tudo ligado</string>
+    <string name="rec_tudo">nada em falta</string>
     <string name="rec_faltam">%1$d de %2$d recursos a faltar</string>
     <string name="bv_titulo">Bem-vindo</string>
     <string name="bv_texto">O ecrã inicial, o relógio, o clima, o despertador e o protetor já funcionam. O resto liga aqui, se quiser (%1$s).</string>

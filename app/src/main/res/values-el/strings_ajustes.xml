@@ -106,7 +106,7 @@
     <string name="pl_basico_itens">• Αρχική οθόνη, προφύλαξη οθόνης\n• Ξυπνητήρι, εύκολη οθόνη\n• Πρόγραμμα αναπαραγωγής και ραδιόφωνα\n• 1 λίστα IPTV\n• 3 θέματα και δική σας φωτογραφία</string>
     <string name="pl_pro_itens">• Όλα του Basic\n• Πολλές λίστες IPTV, εγγραφή\n• Πλήρης πίνακας web\n• Claude, ρουτίνες, Home Assistant\n• Όλα τα θέματα, αντίγραφο στο cloud</string>
     <string name="pl_ultra_itens">• Όλα του Pro\n• Καλύτερος καιρός (3 μοντέλα)\n• Φροντίδα από μακριά\n• Αυτόματοι υπότιτλοι\n• Ως 3 τηλεοράσεις</string>
-    <string name="pl_qr">Σαρώστε με το κινητό για τιμές και αγορά.</string>
+    <string name="pl_qr">Σαρώστε με το κινητό για περισσότερα.</string>
     <string name="pl_assinar">Συνδρομή</string>
     <string name="pl_assinar_preco">Συνδρομή · %1$s</string>
     <string name="pl_seu_plano">Το πακέτο σας</string>

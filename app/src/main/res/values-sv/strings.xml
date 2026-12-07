@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">utan det: ingen DNS-ändring och ingen automatisk omstart av knapptjänsten och trådlös felsökning (bara med en dator eller launcherns skal)</string>
     <string name="rec_teclas">Knapptjänst</string>
     <string name="rec_teclas_sem">utan det: HOME kan öppna Googles launcher och Netflix-/YouTube-knapparna ändras inte</string>
-    <string name="rec_tudo">allt på</string>
+    <string name="rec_tudo">inget saknas</string>
     <string name="rec_faltam">%1$d av %2$d funktioner saknas</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Välkommen</string>

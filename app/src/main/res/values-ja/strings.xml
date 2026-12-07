@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">これがないと: DNS の変更や、キーサービスとワイヤレスデバッグの自動再起動ができません（PC かランチャーのシェルが必要）</string>
     <string name="rec_teclas">キーサービス</string>
     <string name="rec_teclas_sem">これがないと: HOME で Google のランチャーが開くことがあり、Netflix/YouTube キーが割り当て変更されません</string>
-    <string name="rec_tudo">すべてオン</string>
+    <string name="rec_tudo">不足なし</string>
     <string name="rec_faltam">%2$d 個中 %1$d 個の機能がオフです</string>
     <string name="bv_titulo">ようこそ</string>
     <string name="bv_texto">ホーム画面、時計、天気、アラーム、スクリーンセーバーはすでに使えます。必要ならその他の機能をここでオンにしてください（%1$s）。</string>

@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">без него: нет смены DNS и автоперезапуска службы кнопок и отладки по Wi-Fi (только с ПК или оболочкой лаунчера)</string>
     <string name="rec_teclas">Служба кнопок</string>
     <string name="rec_teclas_sem">без него: HOME может открыть лаунчер Google, а кнопки Netflix/YouTube не переназначаются</string>
-    <string name="rec_tudo">всё включено</string>
+    <string name="rec_tudo">всё на месте</string>
     <string name="rec_faltam">не хватает %1$d из %2$d функций</string>
     <string name="bv_titulo">Добро пожаловать</string>
     <string name="bv_texto">Главный экран, часы, погода, будильник и заставка уже работают. Остальное можно включить здесь (%1$s).</string>

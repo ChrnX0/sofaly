@@ -100,7 +100,7 @@
     <string name="pl_basico_itens">• Schermata Home, salvaschermo\n• Sveglia, schermata facile\n• Lettore e radio\n• 1 lista IPTV\n• 3 temi e la tua foto</string>
     <string name="pl_pro_itens">• Tutto di Base\n• Più liste IPTV, registrazione\n• Pannello web completo\n• Claude, routine, Home Assistant\n• Tutti i temi, backup nel cloud</string>
     <string name="pl_ultra_itens">• Tutto di Pro\n• Meteo migliore (3 modelli)\n• Assistenza a distanza\n• Sottotitoli automatici\n• Fino a 3 TV</string>
-    <string name="pl_qr">Scansiona con il telefono per vedere i prezzi e acquistare.</string>
+    <string name="pl_qr">Scansiona con il telefono per saperne di più.</string>
     <string name="pl_assinar">Abbonati</string>
     <string name="pl_assinar_preco">Abbonati · %1$s</string>
     <string name="pl_seu_plano">Il tuo piano</string>

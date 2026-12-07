@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">بدونه: لا تغيير لـDNS ولا إعادة تشغيل تلقائية لخدمة الأزرار وتصحيح الأخطاء اللاسلكي (فقط بكمبيوتر أو صدفة المشغّل)</string>
     <string name="rec_teclas">خدمة الأزرار</string>
     <string name="rec_teclas_sem">بدونها: قد يفتح HOME مشغّل Google ولا يُعاد تعيين زرّي Netflix/YouTube</string>
-    <string name="rec_tudo">كل شيء مفعّل</string>
+    <string name="rec_tudo">لا شيء ناقص</string>
     <string name="rec_faltam">%1$d من %2$d ميزات غير مفعّلة</string>
     <string name="bv_titulo">مرحبًا</string>
     <string name="bv_texto">الشاشة الرئيسية والساعة والطقس والمنبّه وشاشة التوقف تعمل بالفعل. فعّل الباقي هنا إن أردت (%1$s).</string>

@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">sans cela : pas de changement de DNS ni de redémarrage automatique du service des touches et du débogage sans fil (seulement avec un PC ou le shell du launcher)</string>
     <string name="rec_teclas">Service des touches</string>
     <string name="rec_teclas_sem">sans cela : HOME peut ouvrir le launcher de Google et les touches Netflix/YouTube ne sont pas reprogrammées</string>
-    <string name="rec_tudo">tout est activé</string>
+    <string name="rec_tudo">rien ne manque</string>
     <string name="rec_faltam">%1$d fonctions sur %2$d manquantes</string>
     <string name="bv_titulo">Bienvenue</string>
     <string name="bv_texto">L’écran d’accueil, l’horloge, la météo, le réveil et l’économiseur d’écran fonctionnent déjà. Activez le reste ici si vous voulez (%1$s).</string>

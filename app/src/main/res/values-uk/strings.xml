@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">без цього: не можна змінити DNS і немає автоперезапуску служби клавіш і бездротового налагодження (лише з ПК або оболонкою лаунчера)</string>
     <string name="rec_teclas">Служба клавіш</string>
     <string name="rec_teclas_sem">без цього: HOME може відкрити лаунчер Google, а клавіші Netflix/YouTube не перепризначаються</string>
-    <string name="rec_tudo">усе ввімкнено</string>
+    <string name="rec_tudo">нічого не бракує</string>
     <string name="rec_faltam">Бракує %1$d з %2$d функцій</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Ласкаво просимо</string>

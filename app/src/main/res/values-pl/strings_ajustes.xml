@@ -100,7 +100,7 @@
     <string name="pl_basico_itens">• Ekran główny, wygaszacz\n• Budzik, łatwy ekran\n• Odtwarzacz i radio\n• 1 lista IPTV\n• 3 motywy i własne zdjęcie</string>
     <string name="pl_pro_itens">• Wszystko z Podstawowego\n• Wiele list IPTV, nagrywanie\n• Pełny panel WWW\n• Claude, rutyny, Home Assistant\n• Wszystkie motywy, kopia w chmurze</string>
     <string name="pl_ultra_itens">• Wszystko z Pro\n• Lepsza pogoda (3 modele)\n• Opieka na odległość\n• Automatyczne napisy\n• Do 3 telewizorów</string>
-    <string name="pl_qr">Zeskanuj telefonem, aby zobaczyć ceny i kupić.</string>
+    <string name="pl_qr">Zeskanuj telefonem, aby dowiedzieć się więcej.</string>
     <string name="pl_assinar">Subskrybuj</string>
     <string name="pl_assinar_preco">Subskrybuj · %1$s</string>
     <string name="pl_seu_plano">Twój plan</string>

@@ -106,7 +106,7 @@
     <string name="pl_basico_itens">• Головний екран, заставка\n• Будильник, простий екран\n• Плеєр і радіо\n• 1 список IPTV\n• 3 теми і власне фото</string>
     <string name="pl_pro_itens">• Усе з Basic\n• Багато списків IPTV, запис\n• Повна вебпанель\n• Claude, розклади, Home Assistant\n• Усі теми, копія в хмарі</string>
     <string name="pl_ultra_itens">• Усе з Pro\n• Краща погода (3 моделі)\n• Турбота на відстані\n• Автоматичні субтитри\n• До 3 телевізорів</string>
-    <string name="pl_qr">Відскануйте телефоном, щоб побачити ціни й купити.</string>
+    <string name="pl_qr">Відскануйте телефоном, щоб дізнатися більше.</string>
     <string name="pl_assinar">Підписатися</string>
     <string name="pl_assinar_preco">Підписатися · %1$s</string>
     <string name="pl_seu_plano">Ваш план</string>

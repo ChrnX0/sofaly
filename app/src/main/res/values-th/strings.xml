@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">ถ้าไม่มี: เปลี่ยน DNS ไม่ได้ และไม่รีสตาร์ทบริการปุ่มและการแก้ไขข้อบกพร่องแบบไร้สายอัตโนมัติ (ทำได้เฉพาะกับคอมพิวเตอร์หรือเชลล์ของ Launcher)</string>
     <string name="rec_teclas">บริการปุ่ม</string>
     <string name="rec_teclas_sem">ถ้าไม่มี: HOME อาจเปิด Launcher ของ Google และปุ่ม Netflix/YouTube จะไม่ถูกตั้งใหม่</string>
-    <string name="rec_tudo">เปิดครบทุกอย่าง</string>
+    <string name="rec_tudo">ไม่ขาดอะไร</string>
     <string name="rec_faltam">ขาด %1$d จาก %2$d ฟีเจอร์</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">ยินดีต้อนรับ</string>

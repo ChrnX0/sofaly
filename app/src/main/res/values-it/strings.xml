@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">senza: niente cambio di DNS né riavvio automatico del servizio dei tasti e del debug wireless (solo con un PC o la shell del launcher)</string>
     <string name="rec_teclas">Servizio dei tasti</string>
     <string name="rec_teclas_sem">senza: HOME può aprire il launcher di Google e i tasti Netflix/YouTube non vengono riassegnati</string>
-    <string name="rec_tudo">tutto attivo</string>
+    <string name="rec_tudo">non manca nulla</string>
     <string name="rec_faltam">mancano %1$d funzioni su %2$d</string>
     <string name="bv_titulo">Benvenuto</string>
     <string name="bv_texto">La schermata Home, l’orologio, il meteo, la sveglia e il salvaschermo funzionano già. Attiva il resto qui se vuoi (%1$s).</string>

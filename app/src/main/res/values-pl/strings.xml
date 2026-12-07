@@ -63,7 +63,7 @@
     <string name="rec_seguras_sem">bez tego: brak zmiany DNS i automatycznego restartu usługi przycisków oraz debugowania bezprzewodowego (tylko z komputerem lub powłoką launchera)</string>
     <string name="rec_teclas">Usługa przycisków</string>
     <string name="rec_teclas_sem">bez tego: HOME może otworzyć launcher Google, a przyciski Netflix/YouTube nie są przypisane na nowo</string>
-    <string name="rec_tudo">wszystko włączone</string>
+    <string name="rec_tudo">niczego nie brakuje</string>
     <string name="rec_faltam">brakuje %1$d z %2$d funkcji</string>
     <string name="bv_titulo">Witaj</string>
     <string name="bv_texto">Ekran główny, zegar, pogoda, budzik i wygaszacz już działają. Resztę włącz tutaj, jeśli chcesz (%1$s).</string>

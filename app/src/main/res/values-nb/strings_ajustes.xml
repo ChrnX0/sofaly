@@ -106,7 +106,7 @@
     <string name="pl_basico_itens">• Startskjerm, skjermsparer\n• Alarm, enkel skjerm\n• Avspiller og radioer\n• 1 IPTV-liste\n• 3 temaer og ditt eget bilde</string>
     <string name="pl_pro_itens">• Alt i Basic\n• Mange IPTV-lister, opptak\n• Fullstendig nettpanel\n• Claude, rutiner, Home Assistant\n• Alle temaer, skysikkerhetskopi</string>
     <string name="pl_ultra_itens">• Alt i Pro\n• Bedre vær (3 modeller)\n• Omsorg på avstand\n• Automatiske undertekster\n• Opptil 3 TV-er</string>
-    <string name="pl_qr">Skann med telefonen for å se priser og kjøpe.</string>
+    <string name="pl_qr">Skann med telefonen for å lese mer.</string>
     <string name="pl_assinar">Abonner</string>
     <string name="pl_assinar_preco">Abonner · %1$s</string>
     <string name="pl_seu_plano">Abonnementet ditt</string>

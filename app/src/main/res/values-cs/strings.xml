@@ -65,7 +65,7 @@
     <string name="rec_seguras_sem">bez toho: žádná změna DNS a žádný automatický restart služby tlačítek a bezdrátového ladění (jen s PC nebo shellem launcheru)</string>
     <string name="rec_teclas">Služba tlačítek</string>
     <string name="rec_teclas_sem">bez toho: HOME může otevřít launcher Google a tlačítka Netflix/YouTube nejsou přemapována</string>
-    <string name="rec_tudo">vše zapnuto</string>
+    <string name="rec_tudo">nic nechybí</string>
     <string name="rec_faltam">chybí %1$d z %2$d funkcí</string>
     <!-- BoasVindasActivity.kt -->
     <string name="bv_titulo">Vítejte</string>
