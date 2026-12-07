@@ -63,7 +63,7 @@ object PlayerCarga {
     fun apagarCache(ctx: Context, id: String) {
         // O histórico da conta vai para o livro estável ANTES de o catálogo dela sumir: é a última hora em que se sabe o
         // título de cada filme e série que ela viu (HistoricoEstavel; a conta nova do mesmo provedor o recebe).
-        HistoricoEstavel.arquivar(ctx, lerGuardado(arquivoFilmes(ctx, id)) { Vod.filmesDeJson(it, id) }, lerGuardado(arquivoSeries(ctx, id)) { Series.seriesDeJson(it, id) })
+        HistoricoEstavel.arquivar(ctx, lerGuardado(arquivoFilmes(ctx, id)) { Vod.filmesDeArquivo(it, id) }, lerGuardado(arquivoSeries(ctx, id)) { Series.seriesDeArquivo(it, id) })
         // Os dois lugares do cache de canais (conta Xtream no catálogo; lista M3U no interno: PlayerArmazem.arquivoCanais).
         File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json").delete()
         File(PlayerArmazem.pasta(ctx), "$id.m3u-canais.json").delete()
