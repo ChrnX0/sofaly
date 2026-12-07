@@ -85,6 +85,18 @@ class PlayPolicyTest {
             assertTrue(c, Regex("""android:name="${Regex.escape(c)}"\s+tools:node="remove"""").containsMatchIn(m))
     }
 
+    @Test fun listasNaPlaySoDepoisDosTermos() {
+        // Play completa (07/12/2026): lista de canais só entra com o "Concordo"; a barreira fica no ponto único.
+        assertTrue(PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, play = true))
+        assertTrue(fonte("PlayerArmazem.kt").contains("if (!ListTerms.given(ctx)) return Result.failure"))
+        assertTrue(fonte("ConfigAccountTab.kt").contains("ListTerms.given(this)"))
+        val m = File("src/main/AndroidManifest.xml").readText()
+        assertTrue(m.contains("android:name=\".ListasTermosActivity\""))
+        // O manifesto da Play não pode mais tirar a gravação nem os atalhos de voz de Filmes/Séries.
+        val p = File("src/play/AndroidManifest.xml").readText()
+        for (c in listOf(".GravacaoServico", ".VozFilmes", ".VozSeries", "FOREGROUND_SERVICE_DATA_SYNC")) assertFalse(c, p.contains(c + "\" tools:node=\"remove\""))
+    }
+
     @Test fun addonsNaPlaySoCatalogoFichaELegenda() {
         assertTrue("stream" !in AddonsProtocolo.recursosUteis(play = true))
         assertTrue(AddonsProtocolo.recursosUteis(play = true).containsAll(listOf("catalog", "meta", "subtitles")))

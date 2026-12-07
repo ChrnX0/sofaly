@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
+<resources>
+    <string name="listas_termos_titulo">Voordat je een lijst toevoegt</string>
+    <string name="listas_termos_texto">Sofaly is alleen een speler. Ze levert, bevat of verkoopt geen zenders, films of series en is niet verbonden aan een aanbieder van content. Voeg alleen lijsten en bronnen toe die je mag bekijken; jij bent daarvoor verantwoordelijk. Gebruik het supportcontact op de Sofaly-pagina in de winkel om content te melden.</string>
+    <string name="listas_termos_sim">Akkoord</string>
+    <string name="listas_termos_nao">Niet nu</string>
+</resources>
