@@ -184,7 +184,7 @@ object ComandosIa {
                 .put("ligado", JSONObject().put("type", t("BOOLEAN")).put("description", "modo_visita e filtro_noturno: true liga, false desliga"))
                 .put("canal", texto("tocar_canal e o_que_passa: nome ou número do canal, como a pessoa falou (ex.: globo, 5)"))
                 .put("texto", texto("recado: a mensagem na tela (até 200 letras, 3 linhas); mural: o item"))
-                .put("segundos", inteiro("recado: quanto tempo fica na tela, 30, 60 ou 300 (padrão 60)"))
+                .put("segundos", inteiro("recado: quanto tempo fica na tela, em segundos, de 5 a 300 (padrão 60)"))
                 .put("minutos", inteiro("timer: de 1 a $MAX_TIMER_MIN; desligar_em: de 1 a $MAX_DESLIGAR_MIN, 0 cancela"))
                 .put("cena", texto("rodar_cena: o nome da cena, como foi criada no painel"))
                 .put("lista", texto("mural: compras ou recados", listOf("compras", "recados")))

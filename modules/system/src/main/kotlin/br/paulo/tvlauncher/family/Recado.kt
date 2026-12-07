@@ -22,6 +22,13 @@ object Recado {
         return t
     }
 
-    /** Duração pedida, presa às opções do painel (qualquer outro número vira 1 min). */
-    fun duracao(segundos: Int?): Int = if (segundos != null && segundos in DURACOES) segundos else 60
+    const val MIN_SEGUNDOS = 5
+    const val MAX_SEGUNDOS = 300
+
+    /**
+     * Duração pedida, de [MIN_SEGUNDOS] a [MAX_SEGUNDOS] (a mesma regra do link de recado, RecadoLink); sem número, 1 min.
+     * Antes só 30, 60 ou 300 valiam e o resto virava 60 calado: uma cena com recado de 8 s ficava 1 min na tela
+     * (Revisão, 07/12/2026). As opções do painel ([DURACOES]) continuam as mesmas.
+     */
+    fun duracao(segundos: Int?): Int = segundos?.coerceIn(MIN_SEGUNDOS, MAX_SEGUNDOS) ?: 60
 }
