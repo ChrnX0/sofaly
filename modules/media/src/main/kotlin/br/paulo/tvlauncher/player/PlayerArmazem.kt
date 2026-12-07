@@ -347,6 +347,22 @@ object PlayerArmazem {
         return true
     }
 
+    /** Séries que a pessoa tirou do Continuar à mão, com o último episódio daquela hora (o Trakt só as traz de volta se for além). */
+    fun seriesTiradas(ctx: Context): Map<String, Pair<Int, Int>> = Series.tiradasDeJson(lerDoPerfil(ctx, "series_tirados.json"))
+    @Synchronized
+    fun lembrarTirada(ctx: Context, serieChave: String, ultimo: UltimoEpisodio) =
+        gravarNoPerfil(ctx, "series_tirados.json", Series.tiradasParaJson((seriesTiradas(ctx) - serieChave) + (serieChave to (ultimo.temporada to ultimo.numero))))
+
+    /** O histórico por título (HistoricoEstavel), por perfil: sobrevive à troca de conta IPTV. */
+    fun historicoEstavel(ctx: Context): List<HistoricoEstavel.Entrada> = HistoricoEstavel.deJson(lerDoPerfil(ctx, "historico_estavel.json"))
+    fun definirHistoricoEstavel(ctx: Context, l: List<HistoricoEstavel.Entrada>) = gravarNoPerfil(ctx, "historico_estavel.json", HistoricoEstavel.paraJson(l))
+    /** Muda quando o arquivo do livro muda (tamanho + data): a passada de [HistoricoEstavel] só roda de novo se algo mudou. */
+    fun assinaturaLivro(ctx: Context): Int {
+        val pasta = pasta(ctx)
+        val f = File(pasta, PerfilDados.nomeLeitura("historico_estavel.json", PerfilDados.chaveAtiva(ctx)) { File(pasta, it).exists() })
+        return (f.length() * 31 + f.lastModified()).hashCode()
+    }
+
     /** Quantos episódios de cada série já foram vistos (chave = Serie.chave), para a etiqueta e os "Assistidos". */
     fun progressoSeries(ctx: Context): Map<String, ProgressoSerie> = Series.progressoDeJson(lerArquivo(ctx, "series_progresso.json"))
     fun definirProgressoSeries(ctx: Context, p: Map<String, ProgressoSerie>) = gravarArquivo(ctx, "series_progresso.json", Series.progressoParaJson(p))

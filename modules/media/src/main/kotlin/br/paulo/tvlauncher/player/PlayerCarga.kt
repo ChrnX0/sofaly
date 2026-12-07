@@ -61,6 +61,9 @@ object PlayerCarga {
     }
 
     fun apagarCache(ctx: Context, id: String) {
+        // O histórico da conta vai para o livro estável ANTES de o catálogo dela sumir: é a última hora em que se sabe o
+        // título de cada filme e série que ela viu (HistoricoEstavel; a conta nova do mesmo provedor o recebe).
+        HistoricoEstavel.arquivar(ctx, lerGuardado(arquivoFilmes(ctx, id)) { Vod.filmesDeArquivo(it, id) }, lerGuardado(arquivoSeries(ctx, id)) { Series.seriesDeArquivo(it, id) })
         // Os dois lugares do cache de canais (conta Xtream no catálogo; lista M3U no interno: PlayerArmazem.arquivoCanais).
         File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json").delete()
         File(PlayerArmazem.pasta(ctx), "$id.m3u-canais.json").delete()
@@ -281,7 +284,10 @@ object PlayerCarga {
     }
 
     /** Filmes de todas as contas Xtream. Cache de 12 h por conta; sem rede, o cache velho. */
-    fun filmes(ctx: Context, forcar: Boolean = false, soCache: Boolean = false): List<Filme> = PlayerArmazem.fontes(ctx).flatMap { fonte ->
+    fun filmes(ctx: Context, forcar: Boolean = false, soCache: Boolean = false): List<Filme> =
+        filmesDasContas(ctx, forcar, soCache).also { l -> if (l.isNotEmpty()) br.paulo.tvlauncher.Fundo.rodar("historico-filmes") { HistoricoEstavel.reconciliarFilmes(ctx.applicationContext, l) } }
+
+    private fun filmesDasContas(ctx: Context, forcar: Boolean, soCache: Boolean): List<Filme> = PlayerArmazem.fontes(ctx).flatMap { fonte ->
         val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).filmes
         val cache = arquivoFilmes(ctx, fonte.id)
         // soCache: quem chama não pode baixar (ex.: a HOME montando a lista de categorias infantis)
@@ -349,7 +355,10 @@ object PlayerCarga {
     // ---------------------------------------------------------------- séries (só contas Xtream)
 
     /** Séries de todas as contas Xtream. Cache de 12 h por conta; sem rede, o cache velho. */
-    fun series(ctx: Context, forcar: Boolean = false, soCache: Boolean = false): List<Serie> = PlayerArmazem.fontes(ctx).flatMap { fonte ->
+    fun series(ctx: Context, forcar: Boolean = false, soCache: Boolean = false): List<Serie> =
+        seriesDasContas(ctx, forcar, soCache).also { l -> if (l.isNotEmpty()) br.paulo.tvlauncher.Fundo.rodar("historico-series") { HistoricoEstavel.reconciliarSeries(ctx.applicationContext, l) } }
+
+    private fun seriesDasContas(ctx: Context, forcar: Boolean, soCache: Boolean): List<Serie> = PlayerArmazem.fontes(ctx).flatMap { fonte ->
         val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).series
         val cache = arquivoSeries(ctx, fonte.id)
         if (soCache) return@flatMap lerGuardado(cache) { Series.seriesDeArquivo(it, fonte.id) }
