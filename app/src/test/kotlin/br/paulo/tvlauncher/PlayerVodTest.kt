@@ -156,5 +156,15 @@ class PlayerVodTest {
         assertEquals("Duna", Vod.nomeTela("BR: Duna (2021)", 2021))
         assertEquals("Série 2022", Vod.nomeTela("Série 2022", null))
         assertEquals("Blade Runner 2049", Vod.nomeTela("Blade Runner 2049", 2017))
+        // #1597: o card da HOME mostrava "Bass ex Machina 2026" ao lado do ano 2026 (usava nomeLimpo, que só tira ano entre parênteses).
+        assertEquals("Bass ex Machina", Vod.nomeTela("Bass ex Machina 2026", 2026))
+    }
+
+    @Test fun fichasDaHomeEPlayerUsamNomeTela() {
+        for (arq in listOf("SeriesActivity.kt", "FilmesActivity.kt")) {
+            val src = CodeSource.file(arq).readText()
+            for (l in src.lines().filter { "FichaHome(" in it || "comCortina(" in it || "VodActivity.abrir(" in it })
+                assertTrue("$arq ainda usa nomeLimpo no título da ficha/player: $l", "Vod.nomeLimpo(" !in l)
+        }
     }
 }

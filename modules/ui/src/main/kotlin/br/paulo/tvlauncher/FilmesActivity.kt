@@ -233,6 +233,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 // Aberta pelo cartão "Para ver" da HOME (#1583): já entra na lista de interesses.
                 if (intent.getBooleanExtra(br.paulo.tvlauncher.player.ParaVer.EXTRA_INTERESSES, false) && termo.isEmpty()) chave = INTERESSES
                 // A 1ª conta (ocultas, contagens, ordem) também sai da thread da tela; o "Carregando" fica até ela chegar.
+                contagemConfiavel = false   // #1598: sem o índice o número das categorias ainda encolhe; some até ele chegar
                 recalcular(ModoGrade.NOVA, inicialPedido = true) {
                     aviso.visibility = View.GONE; grade.requestFocus()
                     android.util.Log.i("TvLauncher.Filmes", "grade na tela em ${android.os.SystemClock.elapsedRealtime() - t0} ms")
@@ -241,9 +242,9 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 classificarIdades(f)
                 // O índice das versões sai depois da grade na tela (é a parte demorada; a ficha funciona sem ele).
                 Fundo.rodar {
-                    val idx = Idioma.indice(f, { it.nome }, { it.grupo })
+                    val idx = try { Idioma.indice(f, { it.nome }, { it.grupo }) } catch (e: Exception) { emptyMap() }   // falhou: mostra a conta crua em vez de esconder para sempre
                     // Com o índice, a grade junta as versões do mesmo filme; o foco fica onde estava.
-                    tela.post { if (!isDestroyed && catalogo === f) { indiceVersoes = idx; recalcular(ModoGrade.MANTER_LUGAR) } }
+                    tela.post { if (!isDestroyed && catalogo === f) { indiceVersoes = idx; contagemConfiavel = true; recalcular(ModoGrade.MANTER_LUGAR) } }
                 }
             }
         }
@@ -956,16 +957,16 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         val info = fichaInfo?.takeIf { ficha === f }   // o "Assistir" mora na ficha: quase sempre já carregou
         val cenas = info?.cenas.orEmpty()
         // A ficha curta vai junto, para o destaque da HOME (nota, gênero, ano, duração, sinopse; 12/11/2026).
-        val fichaHome = PlayerArmazem.FichaHome(Vod.nomeLimpo(f.nome), nota = notaMostrada(f), ano = f.ano, genero = info?.genero.orEmpty(),
+        val fichaHome = PlayerArmazem.FichaHome(Vod.nomeTela(f.nome, f.ano), nota = notaMostrada(f), ano = f.ano, genero = info?.genero.orEmpty(),
             duracaoMin = info?.duracaoMin, sinopse = info?.sinopse.orEmpty(), chave = f.chave)
         if (paraHome) Fundo.rodar { PlayerArmazem.definirCapaHome(this, serie = false, poster = capa, cenas = cenas, ficha = fichaHome) }
-        VodActivity.abrir(this, VodActivity.TIPO_FILME, f.fonteId, f.id, f.extensao, Vod.nomeLimpo(f.nome), doComeco,
+        VodActivity.abrir(this, VodActivity.TIPO_FILME, f.fonteId, f.id, f.extensao, Vod.nomeTela(f.nome, f.ano), doComeco,
             busca = LegendaExterna.Busca(LegendaExterna.nomeDeBusca(f.nome), f.ano,
                 tmdb = f.tmdb ?: externo?.takeIf { it.first === f }?.second?.tmdb, versao = Idioma.versao(f.nome, f.grupo))) { i ->
             // Zero tela preta: abre sobre a cena do filme (ou o pôster) com o ano e o nome, não sobre o preto.
-            VodActivity.comCortina(i, cenas.firstOrNull() ?: capa.ifEmpty { null }, f.ano?.toString().orEmpty(), Vod.nomeLimpo(f.nome))
+            VodActivity.comCortina(i, cenas.firstOrNull() ?: capa.ifEmpty { null }, f.ano?.toString().orEmpty(), Vod.nomeTela(f.nome, f.ano))
             // A outra versão (dublada/legendada) vai junto: o ▼ do player troca no mesmo ponto (18/11/2026).
-            outraVersao(f)?.let { o -> VodActivity.comOutraVersao(i, o.fonteId, o.id, o.extensao, Vod.nomeLimpo(o.nome), Idioma.versaoComPar(o.nome, o.grupo, f.nome, f.grupo)) } ?: i
+            outraVersao(f)?.let { o -> VodActivity.comOutraVersao(i, o.fonteId, o.id, o.extensao, Vod.nomeTela(o.nome, o.ano), Idioma.versaoComPar(o.nome, o.grupo, f.nome, f.grupo)) } ?: i
         }
     }
 
