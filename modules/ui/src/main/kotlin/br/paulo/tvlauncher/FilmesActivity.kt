@@ -150,13 +150,22 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
 
     /** A tela vazia (sem lista de TV) está à mostra: ao voltar das Configurações, recarrega. */
     private var vazioMostrado = false
+    /** A tela estava vazia quando a pessoa saiu dela (foi a "Adicionar lista"): só então a volta recarrega. Medir no
+     *  onPause, e não no onResume, tira a corrida com o carregar() em segundo plano: se ele termina vazio entre o
+     *  create e o primeiro onResume, a tela recriava à toa e engolia o VOLTAR (VoltarSaiDeTodaTelaTest, 08/12/2026). */
+    private var vazioAoPausar = false
+
+    override fun onPause() {
+        super.onPause()
+        vazioAoPausar = vazioMostrado
+    }
 
     override fun onResume() {
         super.onResume()
         // Perfis de verdade (ideia 11): os interesses na memória são do perfil de antes; gravar com eles misturaria os dois.
         if (Perfil.chaveDados(this) != perfilCarregado) { recreateOnce(); return }
         // Voltou de "Adicionar lista" (tela vazia): a lista nova só aparece recarregando a tela inteira.
-        if (vazioMostrado) { recreateOnce(); return }
+        if (vazioAoPausar) { recreateOnce(); return }
         // Voltou da VodActivity: a posição mudou ("continuar" e os botões da ficha).
         indoAoVideo = false
         conferirServidor()   // voltou de Gerenciar contas: o endereço pode ter mudado
