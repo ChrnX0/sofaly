@@ -637,32 +637,29 @@ class MainActivity : Activity() {
         (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), lat, lon, ultimoCodigo, ultimoChovendo))
     }
 
-    internal lateinit var txtAlarme: TextView          // "⏰ amanhã 6:30" na pílula do despertador
-    internal lateinit var pilulaAlarme: LinearLayout
+    internal val pilulas = br.paulo.tvlauncher.home.HomePillViews()   // as pílulas do topo, ver HomePillViews
     @Volatile internal var gravandoTv: String? = null   // "Globo até 22:05" enquanto grava (Gravacoes.resumoParaHome)
     internal var ultimoTvEm = 0L
     /** Cartões que os outros apps publicam (AppChannels), lidos com o Continuar; e a vitrine da proposta B. */
     @Volatile internal var cartoesApps: List<br.paulo.tvlauncher.home.AppChannels.Card> = emptyList()
     internal var vitrine: br.paulo.tvlauncher.home.AppShowcase? = null
     internal var ultimoTv: PlayerArmazem.Ultimo? = null   // último canal + programas (lido no onResume, em preencherContinuar)
-    internal lateinit var txtTimer: TextView   // "4:32" na pílula do timer enquanto um timer corre (ver Timer.kt)
-    internal lateinit var pilulaTimer: LinearLayout
 
     /** Atualiza o "⏱ 4:32" a cada segundo enquanto a HOME está na frente e há timer; some quando não há. */
     internal val tarefaTimer = object : Runnable {
         override fun run() {
             val t = Timer.pilula(this@MainActivity)   // o próximo timer, "+N" e o cronômetro (ideia 31)
             if (t == null) {
-                if (pilulaTimer.hasFocus()) focoPadrao()   // o foco não pode ficar num texto invisível
-                pilulaTimer.visibility = View.GONE
+                if (pilulas.timer.hasFocus()) focoPadrao()   // o foco não pode ficar num texto invisível
+                pilulas.timer.visibility = View.GONE
                 atualizarAvisos()
                 return
             }
-            txtTimer.text = t
+            pilulas.txtTimer.text = t
             // Com as asas o texto fica escondido (só o ícone): o leitor de tela lê o tempo por aqui (Revisão, v481261:
             // ficava "1:00:00 · teste" parado).
-            pilulaTimer.contentDescription = t
-            pilulaTimer.visibility = View.VISIBLE
+            pilulas.timer.contentDescription = t
+            pilulas.timer.visibility = View.VISIBLE
             atualizarAvisos()
             // Na volta do segundo: o texto anda junto com o relógio, sem pular números.
             ui.postDelayed(this, 1000 - (System.currentTimeMillis() % 1000) + 20)
@@ -750,29 +747,9 @@ class MainActivity : Activity() {
 
     // ---------------------------------------------------------------- HOME recomendada: capa do foco e Continuar
 
-    internal lateinit var pilulaVencimento: LinearLayout
-    internal lateinit var avisos: LinearLayout   // 2ª cápsula do topo: despertador, timer e lista vencendo
-
-    internal lateinit var txtVencimento: TextView
-
-    internal lateinit var txtJogo: TextView
-    // Cartões próprios da tela inicial (HomeCards, 18/11/2026)
-    internal lateinit var pilulaCotacao: LinearLayout
-    internal lateinit var txtCotacao: TextView
-    internal lateinit var pilulaLembreteCasa: LinearLayout
-    internal lateinit var txtLembreteCasa: TextView
-    internal lateinit var pilulaContagem: LinearLayout
-    /** Cartões tirados da barra aberta por falta de espaço (ver o ajuste da esquerda); a Ilha ainda os mostra. */
-    internal val cortadas = mutableSetOf<View>()
-    internal lateinit var txtContagem: TextView
-    internal lateinit var pilulaServico: LinearLayout
-    internal lateinit var txtServico: TextView
     /** Próximo jogo do "Meu time" para a linha do item TV da cruz (HomeCards, chave CARTAO_PLACAR). */
     @Volatile internal var jogoCruz: String? = null
 
-    internal lateinit var pilulaAniversario: LinearLayout
-    internal lateinit var txtAniversario: TextView
-    internal lateinit var pilulaJogo: LinearLayout
 
     // ---- Tocando agora (ideia 75)
     internal val tocando = br.paulo.tvlauncher.home.HomeNowPlayingState()   // ver HomeNowPlayingState

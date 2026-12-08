@@ -205,15 +205,15 @@ private fun MainActivity.montarAsas(topo: ViewGroup, pilula: View) {
     esquerda.setPaddingRelative(dp(6), 0, dp(6), 0)
     // A hora já está na ilha: a asa da direita fica com a cotação (que sai da cápsula do clima) e a data.
     direita.getChildAt(0)?.visibility = View.GONE
-    (pilulaCotacao.parent as? ViewGroup)?.removeView(pilulaCotacao)
-    direita.addView(pilulaCotacao, 0, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 16)))
+    (pilulas.cotacao.parent as? ViewGroup)?.removeView(pilulas.cotacao)
+    direita.addView(pilulas.cotacao, 0, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 16)))
     // O clima vai para a direita, junto da cotação e da data (Paulo, 01/12/2026): a esquerda fica só com perfil, busca e voz.
     // O bloco do clima sai da cápsula de origem (que some, vazia) e entra depois da cotação, com os mesmos textos e cliques.
     (txtTemp.parent as? ViewGroup)?.let { bloco ->
         val origem = bloco.parent as? ViewGroup
         origem?.removeView(bloco)
         origem?.visibility = View.GONE
-        direita.addView(bloco, direita.indexOfChild(pilulaCotacao) + 1, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 16)).apply { marginStart = dp(2) })
+        direita.addView(bloco, direita.indexOfChild(pilulas.cotacao) + 1, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO - 16)).apply { marginStart = dp(2) })
     }
     direita.background = Estilo.caixa(this, ALTURA_TOPO / 2)
     direita.setPaddingRelative(dp(6), 0, dp(10), 0)
@@ -272,13 +272,13 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
     val clima = generateSequence(txtTemp as View) { it.parent as? View }.firstOrNull { it.parent === esquerda }
     for (i in 0 until esquerda.childCount) (esquerda.getChildAt(i) as? ViewGroup)?.takeIf { it !== clima }?.let { esconderTextos(it); compactarSoIcone(it) }
     // Cotação: o ícone do câmbio no lugar de "US$ 5,65 · € 6,20".
-    txtCotacao.visibility = View.GONE
-    pilulaCotacao.addView(ImageView(this).apply {
+    pilulas.txtCotacao.visibility = View.GONE
+    pilulas.cotacao.addView(ImageView(this).apply {
         setImageDrawable(CambioGlyph(corDoIconeDaAsa("cambio")))
         setTag(R.id.tingir_no_foco, true)   // no foco a moeda escurece como os outros ícones (era cinza sobre branco)
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }, 0, LinearLayout.LayoutParams(dp(22), dp(22)))
-    pilulaCotacao.contentDescription = getString(R.string.hc_cotacao_rotulo)
+    pilulas.cotacao.contentDescription = getString(R.string.hc_cotacao_rotulo)
     // Data: o calendário com o número do dia; a data inteira vai para a Ilha.
     (direita.getChildAt(direita.childCount - 1) as? LinearLayout)?.let { data ->
         data.getChildAt(0)?.visibility = View.GONE
@@ -328,13 +328,13 @@ private fun MainActivity.montarGaveta(pilula: View) {
     val palco = pilula.parent as? View ?: return
     val raiz = palco.parent as? ViewGroup ?: return
     val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-    for (c in listOf<View>(tocando.capsula, avisos)) {
+    for (c in listOf<View>(tocando.capsula, pilulas.avisos)) {
         (c.parent as? ViewGroup)?.removeView(c)
         c.background = null
         chips.addView(c, LinearLayout.LayoutParams(WRAP, dp(ALTURA_TOPO)))
     }
     // Texto de aviso longo ("Playon vence em 3 dias", aniversário com nome e idade) não estica o chip sem fim.
-    limitarTextos(avisos, dp(GAVETA_TEXTO_MAX))
+    limitarTextos(pilulas.avisos, dp(GAVETA_TEXTO_MAX))
     // Muitos itens (música, alarme, timer, contagem...) não cabem: a fileira rola, e o chip em foco entra na tela
     // (Revisão do #829: sem isto os últimos chips ficavam com largura 0 e o foco parava num chip invisível).
     val rolo = android.widget.HorizontalScrollView(this).apply {
@@ -576,7 +576,7 @@ internal fun MainActivity.detalheDoFoco(v: View): String {
     if (v.getTag(R.id.tag_asa_data) == true) return android.text.format.DateFormat.format(
         android.text.format.DateFormat.getBestDateTimePattern(resources.configuration.locales[0], "EEEMMMMd"), System.currentTimeMillis()).toString()
             .replaceFirstChar { it.titlecase(resources.configuration.locales[0]) }
-    if (dentro(txtCotacao)) return txtCotacao.text.toString()
+    if (dentro(pilulas.txtCotacao)) return pilulas.txtCotacao.text.toString()
     val textos = mutableListOf<String>()
     fun juntar(f: View) {
         if (f is TextView) f.text?.toString()?.trim()?.takeIf { it.isNotEmpty() && it != "·" && it != "…" }?.let { textos += it }
@@ -697,15 +697,15 @@ internal fun MainActivity.foneLigado(): Boolean = runCatching {
 /** A pílula da barra aberta que responde ao evento (null = o evento não tem botão próprio). */
 internal fun MainActivity.botaoDoEvento(e: BarraIlha.Evento?): View? = when (e?.tipo) {
     BarraIlha.Tipo.SEM_INTERNET -> pilulaSemInternet
-    BarraIlha.Tipo.TIMER -> pilulaTimer
-    BarraIlha.Tipo.ALARME -> pilulaAlarme
+    BarraIlha.Tipo.TIMER -> pilulas.timer
+    BarraIlha.Tipo.ALARME -> pilulas.alarme
     BarraIlha.Tipo.TOCANDO -> tocando.pilula
-    BarraIlha.Tipo.ANIVERSARIO -> pilulaAniversario
-    BarraIlha.Tipo.JOGO -> pilulaJogo
-    BarraIlha.Tipo.VENCIMENTO -> pilulaVencimento
-    BarraIlha.Tipo.SERVICO_FORA -> pilulaServico
-    BarraIlha.Tipo.LEMBRETE_CASA -> pilulaLembreteCasa
-    BarraIlha.Tipo.CONTAGEM -> pilulaContagem
+    BarraIlha.Tipo.ANIVERSARIO -> pilulas.aniversario
+    BarraIlha.Tipo.JOGO -> pilulas.jogo
+    BarraIlha.Tipo.VENCIMENTO -> pilulas.vencimento
+    BarraIlha.Tipo.SERVICO_FORA -> pilulas.servico
+    BarraIlha.Tipo.LEMBRETE_CASA -> pilulas.lembreteCasa
+    BarraIlha.Tipo.CONTAGEM -> pilulas.contagem
     else -> null
 }
 
@@ -730,15 +730,15 @@ internal fun MainActivity.pintarTrilho(t: BarraIlha.Trilho) {
 
 internal fun MainActivity.atualizarIlha() {
     val pilula = ilha.pilula ?: return
-    fun TextView.se(p: View) = text?.toString()?.takeIf { p.visibility == View.VISIBLE || p in cortadas }
+    fun TextView.se(p: View) = text?.toString()?.takeIf { p.visibility == View.VISIBLE || p in pilulas.cortadas }
     val agora = System.currentTimeMillis()
     val fila = BarraIlha.fila(BarraIlha.Estado(
         semInternet = txtSemInternet.se(pilulaSemInternet),
         campainha = CasaHA.campainhaEm.takeIf { it > 0 }?.let {
             "${getString(R.string.casa_campainha)} · ${android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(it))}" },
         campainhaHaMs = CasaHA.campainhaEm.takeIf { it > 0 }?.let { agora - it },
-        timer = txtTimer.se(pilulaTimer),
-        alarme = txtAlarme.se(pilulaAlarme),
+        timer = pilulas.txtTimer.se(pilulas.timer),
+        alarme = pilulas.txtAlarme.se(pilulas.alarme),
         alarmeFaltaMs = alarmeEm?.let { it - agora },
         lembrete = ilha.lembrete?.first,
         lembreteFaltaMs = ilha.lembrete?.let { it.second - agora },
@@ -746,12 +746,12 @@ internal fun MainActivity.atualizarIlha() {
         tocando = tocando.barras.tocando,
         agenda = ilha.agenda?.first,
         agendaFaltaMs = ilha.agenda?.let { it.second - agora },
-        aniversario = txtAniversario.se(pilulaAniversario),
-        jogo = txtJogo.se(pilulaJogo),
-        vencimento = txtVencimento.se(pilulaVencimento),
-        servicoFora = txtServico.se(pilulaServico),
-        lembreteCasa = txtLembreteCasa.se(pilulaLembreteCasa),
-        contagem = txtContagem.se(pilulaContagem),
+        aniversario = pilulas.txtAniversario.se(pilulas.aniversario),
+        jogo = pilulas.txtJogo.se(pilulas.jogo),
+        vencimento = pilulas.txtVencimento.se(pilulas.vencimento),
+        servicoFora = pilulas.txtServico.se(pilulas.servico),
+        lembreteCasa = pilulas.txtLembreteCasa.se(pilulas.lembreteCasa),
+        contagem = pilulas.txtContagem.se(pilulas.contagem),
         ceu = ilha.ceu?.first,
         // O clima renova a cada 15 min; um aviso de mais de 90 min (TV sem rede) já não vale.
         sofy = ilha.sofy?.text,
