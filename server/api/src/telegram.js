@@ -296,5 +296,9 @@ export async function weeklyPolls(env, now = Date.now(), fetcher = fetch) {
   return { ok: sent.length === WEEKLY.length, sent: sent.length };
 }
 
-/** O cron da semana (wrangler.toml): sexta 21:00 UTC = 18:00 em Brasília. */
-export const WEEKLY_CRON = '0 21 * * 5';
+/**
+ * O cron da semana (wrangler.toml): sexta 21:00 UTC = 18:00 em Brasília. Dia pela abreviação, não por número: na
+ * Cloudflare 1 = domingo (não 0), e o "5" de antes disparou na quinta 03/12/2026. Tem que ser igual, letra por letra, ao
+ * de wrangler.toml (event.cron chega com o texto exato).
+ */
+export const WEEKLY_CRON = '0 21 * * FRI';
