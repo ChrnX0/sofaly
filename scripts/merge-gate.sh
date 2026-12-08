@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
-# Confere, logo antes de mesclar um PR, que ele ainda compila em cima da main DE AGORA.
+# Confere, logo antes de mesclar um PR, que ele ainda compila e passa nos testes JVM em cima da main DE AGORA.
 #
 # Por quê (02/12/2026): o CI de um PR testa o PR mesclado na main do momento em que rodou. Com merges a cada poucos
 # minutos, a main anda antes do merge. O #1109 tirou o "import android.content.Context" do PinNaTela.kt; o #1107, mesclado
 # 2 min depois do CI do #1109 rodar, passou a usar Context ali. O git juntou os dois sem conflito, o CI dos dois estava
 # verde e a main parou de compilar (:ui:compileReleaseKotlin). Este script fecha esse buraco: se a main andou desde a base
-# que o CI testou, compila a junção (PR + main atual) antes do merge.
+# que o CI testou, compila a junção (PR + main atual) e roda os testes JVM dela antes do merge.
+# Testes desde 08/12/2026: o #1566 (CI verde sobre uma main sem o #1565) compilou junto com a main, e a suíte JVM da
+# junção ficou vermelha (5 testes); a main quebrou e o build de teste não saiu.
 #
 # Uso: scripts/merge-gate.sh <número do PR> [--ci | --local]
-#   --ci     compila no GitHub Actions (workflow merge-gate.yml) e espera o resultado (~5-8 min). É o padrão quando esta
+#   --ci     compila e testa no GitHub Actions (workflow merge-gate.yml) e espera o resultado (~12-16 min). É o padrão quando esta
 #            máquina não tem Android SDK (ANDROID_HOME). Precisa só de gh (REST) e git.
-#   --local  compila aqui (JDK 21 + Android SDK; ~4-5 min).
-#   Sai 0 = pode mesclar; 1 = não mescle (não compila, conflito, ou a main mexeu nos mesmos arquivos depois do teste:
+#   --local  compila e testa aqui (JDK 21 + Android SDK; ~10-15 min com 4 núcleos).
+#   Sai 0 = pode mesclar; 1 = não mescle (não compila, teste falhou, conflito, ou a main mexeu nos mesmos arquivos depois do teste:
 #   rode de novo); 2 = erro de uso, rede ou CI.
-# Compila código e testes Kotlin de todos os módulos; não roda os testes (o CI do PR já rodou).
+# Compila código e testes Kotlin de todos os módulos e roda testReleaseUnitTest (sem -Ptelas: as fotos ficam no CI do PR).
 set -u
 pr=${1:?"uso: scripts/merge-gate.sh <PR> [--ci | --local]"}
 modo=${2:-}
@@ -89,23 +91,26 @@ if [ "$modo" = --ci ]; then
   linha=$(log_do_job "$job" | grep -oE "merge-gate: testado main=[0-9a-f]{40} head=[0-9a-f]{40}" | head -1)
   testada=$(printf '%s' "$linha" | sed -E 's/.*main=([0-9a-f]+).*/\1/'); cabeca=$(printf '%s' "$linha" | sed -E 's/.*head=([0-9a-f]+)/\1/')
   if [ "$fim" != success ]; then
-    # Qual passo falhou: só "Juntar" (conflito) e "Compilar" (não compila) são culpa do PR; o resto é do próprio gate.
+    # Qual passo falhou: "Juntar" (conflito), "Compilar" (não compila) e "Testar" (teste falhou) são do PR; o resto é do gate.
     passo=$(gh api "repos/$repo/actions/jobs/$job" --jq '[.steps[] | select(.conclusion=="failure")][0].name // ""')
     erros=$(log_do_job "$job" | grep -v '36;1m' | grep -v '##\[group\]' \
-      | grep -E ' e: |##\[error\]|What went wrong' -A2 | cut -c30- | head -30)
+      | grep -E ' e: |##\[error\]|What went wrong| FAILED$' -A2 | cut -c30- | head -30)
     echo "$erros"
     # Compilar sem erro do compilador nem do Gradle no log (ex.: exit 126 do ./gradlew) = falha do gate, não do PR.
     case "$passo" in Compilar*) printf '%s' "$erros" | grep -qE "^e: |What went wrong" || passo="$passo (sem erro de compilação)" ;; esac
+    # Testar sem nenhum teste FAILED no log (ex.: o runner morreu) = falha do gate, não do PR.
+    case "$passo" in Testar*) printf '%s' "$erros" | grep -q " FAILED" || passo="$passo (sem teste falhado)" ;; esac
     case "$passo" in
-      *"sem erro de compilação"*) echo "merge-gate: o próprio gate falhou ($passo), não o PR. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 2 ;;
+      *"sem erro de compilação"*|*"sem teste falhado"*) echo "merge-gate: o próprio gate falhou ($passo), não o PR. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 2 ;;
       Juntar*) echo "merge-gate: o PR #$pr tem conflito com a main atual. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 1 ;;
       Compilar*) echo "merge-gate: a junção do PR #$pr com a main NÃO compila. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 1 ;;
+      Testar*) echo "merge-gate: a junção do PR #$pr com a main compila, mas os testes JVM FALHAM. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 1 ;;
       *) echo "merge-gate: o próprio gate falhou (passo: ${passo:-?}, $fim), não o PR. Detalhes: https://github.com/$repo/actions/runs/$run"; exit 2 ;;
     esac
   fi
   [ -z "$testada" ] && { echo "merge-gate: verde, mas não achei no log o que foi testado"; exit 2; }
   conferir_depois "$testada" "$cabeca" || exit 1
-  echo "merge-gate: a junção do PR #$pr com a main $testada compila; pode mesclar."
+  echo "merge-gate: a junção do PR #$pr com a main $testada compila e passa nos testes JVM; pode mesclar."
   exit 0
 fi
 
@@ -128,7 +133,7 @@ if [ "$testada" = "$main" ]; then
   echo "merge-gate: o CI testou o PR #$pr sobre a main atual ($main); pode mesclar."
   exit 0
 fi
-echo "merge-gate: o CI testou sobre ${testada:-?}, a main agora é $main. Compilando a junção aqui..."
+echo "merge-gate: o CI testou sobre ${testada:-?}, a main agora é $main. Compilando e testando a junção aqui..."
 
 dir=$(mktemp -d)
 trap 'cd "$raiz"; git worktree remove --force "$dir" >/dev/null 2>&1; rm -rf "$dir"' EXIT
@@ -139,13 +144,13 @@ if ! git -c user.name=merge-gate -c user.email=merge-gate@localhost merge -q --n
   echo "merge-gate: o PR #$pr tem conflito com a main atual."
   exit 1
 fi
-if bash ./gradlew compileReleaseKotlin compileReleaseUnitTestKotlin --no-daemon -q --max-workers=2 \
+if bash ./gradlew compileReleaseKotlin compileReleaseUnitTestKotlin testReleaseUnitTest --no-daemon -q --max-workers=2 \
      -Dorg.gradle.jvmargs=-Xmx3g > "$dir.log" 2>&1; then
   rm -f "$dir.log"
   conferir_depois "$main" "$head" || exit 1
-  echo "merge-gate: a junção do PR #$pr com a main $main compila; pode mesclar."
+  echo "merge-gate: a junção do PR #$pr com a main $main compila e passa nos testes JVM; pode mesclar."
   exit 0
 fi
-grep -E "^e: |error:|What went wrong" -A2 "$dir.log" | head -40
-echo "merge-gate: a junção do PR #$pr com a main atual NÃO compila (log: $dir.log)."
+grep -E "^e: |error:|What went wrong| FAILED$" -A2 "$dir.log" | head -40
+echo "merge-gate: a junção do PR #$pr com a main atual NÃO compila ou NÃO passa nos testes JVM (log: $dir.log)."
 exit 1

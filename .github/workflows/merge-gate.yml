@@ -4,7 +4,9 @@
 # antes do merge, e dois PRs verdes podem quebrar a main juntos (o #1109 tirou um import que o #1107, mesclado no meio,
 # passou a usar). scripts/merge-gate.sh dispara este workflow (sessões sem Android SDK) ou compila na própria máquina.
 # Disparo: gh api -X POST repos/<dono>/<repo>/actions/workflows/merge-gate.yml/dispatches -f ref=main -f "inputs[pr]=<N>"
-# Só compila (código e testes Kotlin de todos os módulos); não roda testes, não assina, não publica, não grava nada.
+# Compila (código e testes Kotlin de todos os módulos) e roda os testes JVM; não assina, não publica, não grava nada.
+# Testes desde 08/12/2026: o #1566 (CI verde sobre uma main sem o #1565) compilou junto com a main, mas a suíte JVM da
+# junção ficou vermelha (5 testes). Compilar sozinho não pega isso.
 name: Merge gate
 run-name: "merge-gate #${{ inputs.pr }}"
 
@@ -21,7 +23,7 @@ permissions:
 jobs:
   juncao:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -64,3 +66,9 @@ jobs:
           chmod +x gradlew   # no git o gradlew está sem o bit de execução (100644); o scripts/gradle-retry.sh chama ./gradlew
           gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
           $gradlew compileReleaseKotlin compileReleaseUnitTestKotlin --no-daemon
+
+      # Passo à parte: o scripts/merge-gate.sh separa "não compila" de "não passa nos testes" pelo nome do passo.
+      - name: Testar a junção
+        run: |
+          gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
+          $gradlew testReleaseUnitTest --no-daemon
