@@ -266,7 +266,7 @@ class CasaActivity : Activity() {
         clipChildren = false; clipToPadding = false
         for (i in 0 until COLUNAS) {
             val v = vistas.getOrNull(i) ?: View(this@CasaActivity)
-            addView(v, LinearLayout.LayoutParams(0, dp(ALTURA_DP), 1f).apply { if (i > 0) marginStart = dp(ESPACO_DP) })
+            addView(v, LinearLayout.LayoutParams(0, dp((ALTURA_DP * maxOf(1f, resources.configuration.fontScale)).toInt()), 1f).apply { if (i > 0) marginStart = dp(ESPACO_DP) })
         }
         layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(ESPACO_DP) }
     }
@@ -496,7 +496,7 @@ class CasaActivity : Activity() {
             textSize = 18f; maxLines = 2; ellipsize = TextUtils.TruncateAt.END; includeFontPadding = false
         }
         private val estadoTv = Estilo.texto(this@CasaActivity, Estilo.Papel.LEGENDA, "").apply {
-            textSize = Estilo.Papel.LEGENDA.sp; typeface = Estilo.fonte(500); maxLines = 1; ellipsize = TextUtils.TruncateAt.END; includeFontPadding = false
+            textSize = Estilo.Papel.LEGENDA.sp; typeface = Estilo.fonte(500); maxLines = 2; ellipsize = TextUtils.TruncateAt.END; includeFontPadding = false   // 2 linhas: "23° · ambiente 26,5°" a 130%
         }
         private val barra = BarraBrilho()
         val casca = LinearLayout(this@CasaActivity).apply {
