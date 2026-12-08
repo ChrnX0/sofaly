@@ -284,13 +284,8 @@ class MainActivity : Activity() {
         Fundo.rodar("agenda-perfis") {
             if (AgendaPerfisTv.conferir(applicationContext)) runOnUiThread { if (!isDestroyed) { atualizarFotoPerfil(); reorganizar() } }
         }
-        // O tema agora só troca na tela separada de Configurações do launcher (ConfigLauncherActivity), que não
-        // tem como chamar recreate() nesta Activity diretamente — então aqui a gente mesmo percebe a troca ao voltar.
-        if (Tema.atual(this) != tema) { recriar("tema"); return }
-        // Trocou o idioma (do sistema ou só do launcher): textos já montados (data, destaque) ficavam no antigo.
-        if (idiomaAtual() != aparencia.idiomaMontado) { recriar("idioma"); return }
-        if ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != aparencia.assinaturaFundo) { recriar("fundo"); return }   // outro arquivo/brilho/plugin
-        if (assinaturaDoLayout() != aparencia.assinaturaLayout) { recriar("layout"); return }   // cartões, cruz, alto contraste (16.3) ou letra mudaram
+        // Tema, idioma, fundo ou layout trocados lá fora (Configurações, Ajuste fino): refaz a HOME (HomePreview).
+        motivoDeRecriar()?.let { recriar(it); return }
         // Modo simples (12/11/2026, ideia 10; desligado por padrão): a HOME vira a tela de cards grandes.
         if (ModoSimples.ligado(this)) {
             try { startActivity(Intent(this, ModoSimplesActivity::class.java)); return } catch (_: Exception) {}
