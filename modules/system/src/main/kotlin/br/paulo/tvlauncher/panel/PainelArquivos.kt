@@ -6,6 +6,7 @@ import android.media.MediaScannerConnection
 import android.os.Environment
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.resources.R
@@ -81,7 +82,7 @@ object PainelArquivos {
     fun avisarFalta(ctx: Context) {
         val agora = System.currentTimeMillis()
         synchronized(this) {
-            if (agora - ultimoAviso < INTERVALO_AVISO_MS) return
+            if (ClockAge.of(ultimoAviso, agora) < INTERVALO_AVISO_MS) return
             ultimoAviso = agora
         }
         TvNotice.quick(ctx, ctx.getString(R.string.arq_aviso_titulo), ctx.getString(R.string.arq_falta), 12)
