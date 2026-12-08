@@ -23,5 +23,8 @@ internal class HomeCoverState {
     @Volatile var posicoes: Map<String, Posicao> = emptyMap()
     /** O cartão "Para ver" (ParaVer, #1583): lido em preencherContinuar, fora da tela; null = nada marcado. */
     @Volatile var paraVer: br.paulo.tvlauncher.player.ParaVer.Resumo? = null
+    /** O que continua nos OUTROS apps (Watch Next, WatchNextTv.cartoesContinuar): o primeiro, o nome do app e quantos são. */
+    class OutrosApps(val cartao: WatchNextTv.Cartao, val app: String, val total: Int)
+    @Volatile var outros: OutrosApps? = null
     var pedida: String? = null   // o pacote cuja capa a tela espera (se o foco andar, a que chegar atrasada não aparece)
 }

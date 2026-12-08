@@ -25,7 +25,7 @@ internal fun MainActivity.abrirPasta(id: String) { todosEstado.pastaAberta = id;
 
 /** Pergunta o nome e cria a pasta; com [app], o app já entra nela. */
 internal fun MainActivity.novaPasta(app: String?) {
-    pedirNome(getString(R.string.aa_nova_pasta), "", AppFolders.Rules.MAX_NAME) { nome ->
+    pedirNome(getString(R.string.aa_nova_pasta), "", AppFolders.Rules.MAX_NAME, dica = null) { nome ->
         AppFolders.change(this) { AppFolders.Rules.create(it, nome, listOfNotNull(app)) }
         montarTodos(app)
     }
@@ -49,7 +49,7 @@ internal fun MainActivity.menuPasta(id: String) {
     val naCruz = pasta.pinnedTo != null
     val opcoes = listOf(
         Opcao(getString(R.string.aa_renomear_pasta)) {
-            pedirNome(getString(R.string.aa_renomear_pasta), pasta.name, AppFolders.Rules.MAX_NAME) { nome ->
+            pedirNome(getString(R.string.aa_renomear_pasta), pasta.name, AppFolders.Rules.MAX_NAME, dica = null) { nome ->
                 AppFolders.change(this) { AppFolders.Rules.rename(it, id, nome) }; atualizarAposMudanca(null); montarTodos(id)
             }
         },

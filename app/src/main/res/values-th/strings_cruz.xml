@@ -89,6 +89,6 @@
     <string name="cruz_paraver">รอดู</string>
     <string name="cruz_paraver_n">%1$d เรื่องรอดู</string>
     <string name="cruz_paraver_cfg">การ์ดรายการที่จะดู</string>
-    <string name="cruz_paraver_cfg_det">แสดงชื่อเรื่องล่าสุดที่คุณบันทึกไว้ดูในแถวดู</string>
+    <string name="cruz_paraver_cfg_det">แสดงชื่อเรื่องล่าสุดที่คุณบันทึกไว้ดูในแถวดู และแสดงสิ่งที่ดูค้างไว้ในแอปอื่นด้วย</string>
     <string name="ra_zapear">สถานี: %1$s</string>
 </resources>

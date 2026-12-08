@@ -89,6 +89,6 @@
     <string name="cruz_paraver">देखने के लिए</string>
     <string name="cruz_paraver_n">%1$d देखने के लिए</string>
     <string name="cruz_paraver_cfg">देखने के लिए कार्ड</string>
-    <string name="cruz_paraver_cfg_det">देखें में आपका सहेजा हुआ आखिरी शीर्षक दिखाता है</string>
+    <string name="cruz_paraver_cfg_det">देखें में आपका सहेजा हुआ आखिरी शीर्षक दिखाता है. दूसरे ऐप्स में अधूरा छोड़ा हुआ भी दिखाता है</string>
     <string name="ra_zapear">स्टेशन: %1$s</string>
 </resources>
