@@ -17,6 +17,11 @@ name: Play test
 
 on:
   workflow_dispatch:
+    inputs:
+      reserva:
+        description: 'Versão RESERVA da Play (-PplayReserva: sem as listas de TV do usuário), para conferir antes de precisar dela'
+        type: boolean
+        default: false
   # PR que mexe neste workflow ou no que só a variante Play usa: compila (sem chave, sem publicar) para ver se ela
   # ainda monta. O CI de sempre nunca compila com -Pplay.
   pull_request:
@@ -91,7 +96,8 @@ jobs:
           gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"
           CODIGO=$(( ($(date +%s) * 1000 - 1767225600000) / 60000 ))
           echo "VERSION_CODE=$CODIGO" >> "$GITHUB_ENV"
-          $gradlew :app:assembleRelease -Pplay -PplayTest -PversionCode=$CODIGO --no-daemon --stacktrace
+          RESERVA=""; [ "${{ inputs.reserva }}" = "true" ] && RESERVA="-PplayReserva"
+          $gradlew :app:assembleRelease -Pplay -PplayTest $RESERVA -PversionCode=$CODIGO --no-daemon --stacktrace
           mkdir -p publicar
           cp app/build/outputs/apk/release/app-armeabi-v7a-release.apk publicar/sofaly-play-test.apk
           cp app/build/outputs/apk/release/app-arm64-v8a-release.apk publicar/sofaly-play-test-arm64.apk
@@ -139,8 +145,10 @@ jobs:
           DESTINO: ${{ vars.REPO_PUBLICO || github.repository }}
           V: ${{ needs.build.outputs.codigo }}
           COMMIT: ${{ needs.build.outputs.commit }}
+          RESERVA: ${{ inputs.reserva }}
         run: |
           TAG="play-test-$V"
+          SUFIXO=""; [ "$RESERVA" = "true" ] && SUFIXO=" reserva"
           # Tag nunca "v<número>": essa é a das TVs (Atualizador.kt). Conferido de novo aqui por segurança.
           if printf '%s' "$TAG" | grep -Eq '^v'; then echo "::error::tag $TAG pareceria um Release das TVs"; exit 1; fi
           if [ "$DESTINO" = "$GITHUB_REPOSITORY" ]; then ALVO_TAG="--target $COMMIT"; else ALVO_TAG=""; fi
@@ -148,7 +156,7 @@ jobs:
           gh release create "$TAG" --prerelease --latest=false \
             sofaly-play-test.apk sofaly-play-test.apk.sha256 \
             sofaly-play-test-arm64.apk sofaly-play-test-arm64.apk.sha256 \
-            --repo "$DESTINO" --title "Play test (build $V)" --notes-file notas.md $ALVO_TAG
+            --repo "$DESTINO" --title "Play test$SUFIXO (build $V)" --notes-file notas.md $ALVO_TAG
           # Só as 2 cópias mais novas ficam: o canal de teste das TVs lê só as 15 primeiras da lista de Releases
           # (CanalAtualizacao.POR_PAGINA), e cópias de conferência acumuladas empurrariam os v<número> para fora dela.
           gh api "repos/$DESTINO/releases?per_page=100" --jq '.[] | select(.tag_name | startswith("play-test-")) | .tag_name' \
