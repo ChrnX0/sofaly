@@ -54,6 +54,6 @@ class IslandState {
     var trilhoMostrado: BarraIlha.Trilho? = null
     /** Ilha que cresce: a faixa de baixo com o evento que chegou (sem dica de teclas); some em [BarraIlha.CRESCER_MS]. */
     var dica: TextView? = null
-    /** Gaveta da ilha selecionável (HomeIsland.montarGaveta): data + os itens vivos, aberta com o foco na ilha. */
+    /** Gaveta da ilha selecionável (HomeIslandDrawer.montarGaveta): data + os itens vivos, aberta com o foco na ilha. */
     var gaveta: LinearLayout? = null
 }

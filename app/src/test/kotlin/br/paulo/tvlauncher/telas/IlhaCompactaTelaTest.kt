@@ -80,7 +80,8 @@ class IlhaCompactaTelaTest {
     }
 
     @Test fun mudancasNaIlhaPedemMedidaNova() {
-        val l = CodeSource.file("HomeIsland.kt").readLines()
+        // A gaveta saiu para HomeIslandDrawer.kt (refatoração G, 08/12/2026): as duas partes da Ilha são lidas juntas.
+        val l = CodeSource.file("HomeIsland.kt").readLines() + CodeSource.file("HomeIslandDrawer.kt").readLines()
         fun corpo(inicio: String): List<String> {
             val i = l.indexOfFirst { inicio in it }
             assertTrue("sumiu: $inicio", i >= 0)
@@ -90,7 +91,7 @@ class IlhaCompactaTelaTest {
         assertTrue("o foco da faixa muda a ilha e não pede medida", corpo("private fun MainActivity.montarAsas(").any { "refazerIlhaDepois(" in it })
         // Ilha selecionável (Paulo, 01/12/2026): os itens vivos moram na gaveta da ilha, não na asa, e o balão saiu.
         assertTrue("os itens vivos não saem da asa", corpo("private fun MainActivity.montarAsas(").any { "montarGaveta(" in it })
-        val gaveta = corpo("private fun MainActivity.montarGaveta(")
+        val gaveta = corpo("internal fun MainActivity.montarGaveta(")
         assertTrue("tocando agora e avisos não vão para a gaveta", gaveta.any { "tocando.capsula" in it && "avisos" in it })
         assertTrue("fechada, a gaveta deixa os chips pegarem foco", gaveta.any { "FOCUS_BLOCK_DESCENDANTS" in it })
         assertTrue("a gaveta não fica no centro", gaveta.any { "CENTER_HORIZONTAL" in it && "FrameLayout.LayoutParams" in it })
