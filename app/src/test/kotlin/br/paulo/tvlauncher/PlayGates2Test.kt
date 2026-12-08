@@ -189,7 +189,7 @@ class PlayGates2Test {
         assertTrue(od.contains("if (!available()) return"))
         assertTrue("a regra vem antes de congelar", od.indexOf("if (!available()) return") < od.indexOf("TvOwner.hide("))
         assertTrue(fonte("AppProfileTv.kt").contains("?.takeIf { OnDemandTv.available() }?.let { tip ->"))
-        val home = fonte("HomeAllApps.kt")
+        val home = fonte("HomeAppFreeze.kt")
         assertTrue(home.contains("getString(R.string.aa_unfreeze_refreeze).takeIf { podeCongelar() }"))
         val recongelar = home.substringAfter("fun MainActivity.recongelarPendentes()").substringBefore("\n}")
         assertTrue(recongelar.indexOf("if (!podeCongelar())") in 0 until recongelar.indexOf("PainelApps.ocultar("))
