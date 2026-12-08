@@ -1105,6 +1105,17 @@
                 <action android:name="android.app.action.TRANSFER_OWNERSHIP_COMPLETE" />
             </intent-filter>
         </receiver>
+        <!-- Âncora do boot (OwnerAdminService.kt, 08/12/2026): enquanto somos Device Owner o sistema se liga a este serviço
+             quando o usuário destrava, ~1,6 s antes de abrir a HOME do Google, e o nosso processo nasce primeiro.
+             Só o sistema tem BIND_DEVICE_ADMIN. Sem directBootAware: trancado, o app não lê as preferências. -->
+        <service
+            android:name=".OwnerAdminService"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_SERVICE" />
+            </intent-filter>
+        </service>
         <!-- Troca de pacote (PackageMigration.kt): processo próprio (nada do launcher sobe nele) e permissão de assinatura. -->
         <provider
             android:name=".MigrationProvider"

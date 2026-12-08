@@ -16,8 +16,7 @@ class GuiaSemAbrirOPlayerTest {
     }
 
     @Test fun aHomePedeOGuiaAoVoltarParaAFrente() {
-        val f = CodeSource.file("MainActivity.kt").readText()
-        val onResume = f.substringAfter("override fun onResume()").substringBefore("override fun onPause()")
+        val onResume = CodeSource.file("HomeResumePause.kt").readText().substringAfter("internal fun MainActivity.voltarAFrente()").substringBefore("internal fun MainActivity.sairDaFrente()")   // o corpo do onResume (HomeResumePause)
         assertTrue(onResume.contains("atualizarGuiaNoFundo()"))
     }
 

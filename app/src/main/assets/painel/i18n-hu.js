@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e volt
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 telepítve."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 launcherként fog futni, és olvasni fogja annak adatait."],
 ["^Enviando\\ para\\ (.+?)…$","Küldés ide: $1…"],
+["^Convite vence em (.+)$","A meghívó lejár: $1"],
+["^Última semana: (.+)$","Múlt hét: $1"],
 ]});

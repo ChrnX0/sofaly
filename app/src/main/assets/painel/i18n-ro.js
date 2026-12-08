@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e volt
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 instalat."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 va rula ca launcher și îi va citi datele."],
 ["^Enviando\\ para\\ (.+?)…$","Se trimite către $1…"],
+["^Convite vence em (.+)$","Invitația expiră la $1"],
+["^Última semana: (.+)$","Săptămâna trecută: $1"],
 ]});

@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e volt
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 installerad."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 körs som launchern och läser dess data."],
 ["^Enviando\\ para\\ (.+?)…$","Skickar till $1…"],
+["^Convite vence em (.+)$","Inbjudan går ut $1"],
+["^Última semana: (.+)$","Förra veckan: $1"],
 ]});

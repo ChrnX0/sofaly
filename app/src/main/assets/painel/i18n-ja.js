@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e volt
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 をインストールしました。"],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 はランチャーとして動作し、そのデータを読み取ります。"],
 ["^Enviando\\ para\\ (.+?)…$","$1 に送信中…"],
+["^Convite vence em (.+)$","招待の有効期限: $1"],
+["^Última semana: (.+)$","先週: $1"],
 ]});

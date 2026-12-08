@@ -74,7 +74,7 @@ class PrivilegeGuardsTest {
     @Test fun componentesDoPrivilegioNaoMudam() {
         val nomes = listOf(".AdminReceiver", ".AutorizaShizukuService", ".ControleShizukuAdbReceiver", ".PareamentoReceiver",
             ".ProvedorShizuku", ".PedidoShizukuActivity", ".ProvedorDhizuku", ".PedidoDhizukuActivity",
-            ".ServicoUsuarioDhizuku", ".MigrationProvider")
+            ".ServicoUsuarioDhizuku", ".MigrationProvider", ".OwnerAdminService")
         val atual = buildString {
             for (n in nomes) appendLine(elemento(manifesto, n))
             appendLine("play:")

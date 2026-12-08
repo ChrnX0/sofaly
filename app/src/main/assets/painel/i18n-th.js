@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e volt
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","ติดตั้ง $1 $2 แล้ว"],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 จะทำงานในฐานะ launcher และอ่านข้อมูลของมัน"],
 ["^Enviando\\ para\\ (.+?)…$","กำลังส่งไปยัง $1…"],
+["^Convite vence em (.+)$","คำเชิญหมดอายุ $1"],
+["^Última semana: (.+)$","สัปดาห์ที่แล้ว: $1"],
 ]});
