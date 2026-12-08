@@ -202,7 +202,7 @@ object TocandoAgoraTv {
             trocar(emptyList())
         }
 
-        /** Para sempre: desliga e esquece o aviso (onDestroy de quem criou; HomeLeakFixes "media_session"). */
+        /** Para sempre: desliga e esquece o aviso (onDestroy de quem criou: o binder que o sistema guardar segura só um objeto vazio). */
         fun soltar() { desligar(); aoMudar = null }
     }
 

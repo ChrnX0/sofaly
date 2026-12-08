@@ -38,7 +38,7 @@ class HomeStopDestroyTest {
         emOrdem(fim, listOf("if (TesteHome.aplicar === aplicarTesteHome) TesteHome.aplicar = null", "PluginWidgetsTv.esquecer()",
             "desligarPrevia()", "Extras.parar(this, tarefasPrevia.ouvinteAjuste)", "BackgroundStyle.proximoFundo = null",
             "telaEstado.vigiaTela = null", "rede.shutdownNow()", "ui.removeCallbacks(tarefasPilulas.tocando)", "ouvintesJanela.soltar()",
-            "tarefasPilulas.vigiaTocando.soltar()", "HomeLeakFixes.soltarImagens(window.decorView)", "ui.removeCallbacksAndMessages(null)",
+            "tarefasPilulas.vigiaTocando.soltar()", "ui.removeCallbacksAndMessages(null)",
             "filaApps.shutdown()"))
     }
 }
