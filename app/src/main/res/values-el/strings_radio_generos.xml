@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Ειδήσεις</string>
+    <string name="rg_talk">Ομιλία</string>
+    <string name="rg_classical">Κλασική</string>
+    <string name="rg_electronic">Ηλεκτρονική</string>
+    <string name="rg_80s">Δεκαετία του \'80</string>
+    <string name="rg_oldies">Παλιές επιτυχίες</string>
+    <string name="rg_country">Κάντρι</string>
+    <string name="rg_latin">Λατινική</string>
+    <string name="rg_sports">Αθλητικά</string>
+    <string name="rg_kids">Παιδικά</string>
+    <string name="rg_entertainment">Ψυχαγωγία</string>
+    <string name="rg_journalism">Δημοσιογραφία</string>
+    <string name="rg_relax">Χαλάρωση</string>
+    <string name="rg_hits">Επιτυχίες</string>
+</resources>

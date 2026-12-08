@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Nyheder</string>
+    <string name="rg_talk">Snak</string>
+    <string name="rg_classical">Klassisk</string>
+    <string name="rg_electronic">Elektronisk</string>
+    <string name="rg_80s">80\'erne</string>
+    <string name="rg_sports">Sport</string>
+    <string name="rg_kids">Børn</string>
+    <string name="rg_entertainment">Underholdning</string>
+    <string name="rg_journalism">Journalistik</string>
+    <string name="rg_relax">Afslapning</string>
+</resources>

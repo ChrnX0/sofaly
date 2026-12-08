@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">뉴스</string>
+    <string name="rg_talk">토크</string>
+    <string name="rg_classical">클래식</string>
+    <string name="rg_electronic">일렉트로닉</string>
+    <string name="rg_80s">80년대</string>
+    <string name="rg_oldies">올디스</string>
+    <string name="rg_country">컨트리</string>
+    <string name="rg_latin">라틴</string>
+    <string name="rg_sports">스포츠</string>
+    <string name="rg_kids">어린이</string>
+    <string name="rg_entertainment">엔터테인먼트</string>
+    <string name="rg_journalism">저널리즘</string>
+    <string name="rg_relax">휴식</string>
+    <string name="rg_dance">댄스</string>
+    <string name="rg_hits">히트곡</string>
+</resources>

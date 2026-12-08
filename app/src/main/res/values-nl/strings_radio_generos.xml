@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Nieuws</string>
+    <string name="rg_classical">Klassiek</string>
+    <string name="rg_electronic">Elektronisch</string>
+    <string name="rg_80s">Jaren 80</string>
+    <string name="rg_latin">Latijns</string>
+    <string name="rg_sports">Sport</string>
+    <string name="rg_kids">Kinderen</string>
+    <string name="rg_entertainment">Amusement</string>
+    <string name="rg_journalism">Journalistiek</string>
+    <string name="rg_relax">Ontspanning</string>
+</resources>

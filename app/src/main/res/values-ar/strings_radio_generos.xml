@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">أخبار</string>
+    <string name="rg_talk">حوارات</string>
+    <string name="rg_classical">كلاسيكية</string>
+    <string name="rg_electronic">إلكترونية</string>
+    <string name="rg_80s">الثمانينات</string>
+    <string name="rg_oldies">أغاني قديمة</string>
+    <string name="rg_country">كانتري</string>
+    <string name="rg_latin">لاتينية</string>
+    <string name="rg_sports">رياضة</string>
+    <string name="rg_kids">أطفال</string>
+    <string name="rg_entertainment">ترفيه</string>
+    <string name="rg_journalism">صحافة</string>
+    <string name="rg_relax">استرخاء</string>
+    <string name="rg_dance">رقص</string>
+    <string name="rg_hits">أغاني ناجحة</string>
+</resources>
