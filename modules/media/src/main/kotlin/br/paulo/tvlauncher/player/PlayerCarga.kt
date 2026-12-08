@@ -82,8 +82,18 @@ object PlayerCarga {
      * então o canal do catálogo já tem guia, favorito e bloqueio. A lista de fábrica começa vazia: nada muda até um
      * canal ter os termos conferidos.
      */
-    fun canais(ctx: Context, forcar: Boolean = false): List<Canal> =
-        comCatalogo(ctx, PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { it to canaisDaFonte(ctx, it, forcar) }))
+    fun canais(ctx: Context, forcar: Boolean = false): List<Canal> {
+        // Marcas finas de tempo (#1595, meta: TV ao vivo abrindo em menos de 1 s): onde vai cada fatia da abertura.
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        val porFonte = PlayerArmazem.fontes(ctx).map { it to canaisDaFonte(ctx, it, forcar) }
+        val t1 = android.os.SystemClock.elapsedRealtime()
+        val juntos = PlayerDados.juntar(porFonte)
+        val t2 = android.os.SystemClock.elapsedRealtime()
+        val tudo = comCatalogo(ctx, juntos)
+        val t3 = android.os.SystemClock.elapsedRealtime()
+        Log.i(TAG, "canais: listas ${t1 - t0} ms, juntar ${t2 - t1} ms, catálogo oficial ${t3 - t2} ms")
+        return tudo
+    }
 
     private fun comCatalogo(ctx: Context, doUsuario: List<Canal>): List<Canal> = CanalOficiais.juntar(doUsuario, CatalogoOficialConfig.lista(ctx))
 
