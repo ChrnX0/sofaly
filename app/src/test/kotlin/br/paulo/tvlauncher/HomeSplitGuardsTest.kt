@@ -100,7 +100,7 @@ class HomeSplitGuardsTest {
         assertTrue("o ciclo do clima olha a troca de lugar", tarefa.contains("LocalClima.climaDeAntes(LocalClima.alteradoEm("))
         val espera = tarefa.lineSequence().first { it.contains("ui.postDelayed(this, ciclo - idade)") }
         assertTrue("lugar novo não espera o ciclo: $espera", espera.contains("!lugarNovo"))
-        assertTrue("lugar novo passa pela trava de 2 min", tarefa.contains("if (lugarNovo) ultimaBuscaClimaMs = 0L"))
+        assertTrue("lugar novo passa pela trava de 2 min", tarefa.contains("if (lugarNovo) a.ultimaBuscaClimaMs = 0L"))
     }
 
     // home_split-7: lista de canais ausente não fixa um guiaId vazio para a vida da Activity.
