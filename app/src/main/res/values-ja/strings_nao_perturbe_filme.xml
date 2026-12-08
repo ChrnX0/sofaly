@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Não perturbe só durante filme, ligado de fábrica (08/12/2026). -->
+<resources>
+    <string name="extras_NAO_PERTURBE_FILME">映画の間は通知を控える：通常の通知は待機し、あとでまとめて表示されます（アラーム、ドアベル、防犯アラートは常に表示）</string>
+</resources>

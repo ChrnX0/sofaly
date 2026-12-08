@@ -1,5 +1,5 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{
+traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"观影时勿扰：普通通知会先等待，之后以摘要形式返回（闹钟、门铃和安全警报始终显示）",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"门铃提醒：门铃响起时，在正在播放的内容上方显示摄像头画面（需要 Home Assistant）",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"陌生人提醒：摄像头发现陌生人时，在正在播放的内容上方显示摄像头画面（需要 Home Assistant）",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"家庭警报提醒：警报响起时，在正在播放的内容上方显示通知（需要 Home Assistant）",

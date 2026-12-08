@@ -81,6 +81,9 @@ object Extras {
         // Elevação, onda 1 (17/11/2026)
         /** 11.4 Não perturbe: durante filme, de madrugada ou com visita, os avisos esperam e voltam num resumo. */
         NAO_PERTURBE(false),
+        /** Não perturbe só durante filme: avisos comuns esperam e voltam num resumo; alarme, campainha, segurança e alerta oficial passam.
+         *  Ligada de fábrica (08/12/2026, Paulo: pop-up no meio do filme atrapalha). Madrugada e visita seguem a chave NAO_PERTURBE. */
+        NAO_PERTURBE_FILME(true),
         /** 6.3 Abertura pronta: nos episódios, pergunta ao IntroDB onde fica a abertura (manda o episódio e, como todo
          *  pedido, o IP da casa). Ligada de fábrica; desligada, valem só as aberturas marcadas na TV (18/11/2026). */
         ABERTURA_PRONTA(true),

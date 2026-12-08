@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Não perturbe só durante filme, ligado de fábrica (08/12/2026). -->
+<resources>
+    <string name="extras_NAO_PERTURBE_FILME">Nerušit během filmu: běžná upozornění počkají a vrátí se v souhrnu (budík, zvonek a bezpečnostní upozornění se zobrazí vždy)</string>
+</resources>

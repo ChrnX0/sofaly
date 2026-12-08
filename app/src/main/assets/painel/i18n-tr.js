@@ -1,5 +1,5 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{
+traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Film sırasında rahatsız etme: sıradan bildirimler bekler ve özet olarak geri gelir (alarm, kapı zili ve güvenlik uyarıları her zaman görünür)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Kapı zili uyarısı: zil çaldığında kamerayı oynatılanın üstünde gösterir (Home Assistant gerekir)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Tanımadık kişi uyarısı: kamera bir yabancı gördüğünde kamerayı oynatılanın üstünde gösterir (Home Assistant gerekir)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Ev alarmı uyarısı: alarm çaldığında oynatılanın üstünde bir bildirim gösterir (Home Assistant gerekir)",

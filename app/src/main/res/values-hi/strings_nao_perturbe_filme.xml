@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Não perturbe só durante filme, ligado de fábrica (08/12/2026). -->
+<resources>
+    <string name="extras_NAO_PERTURBE_FILME">फ़िल्म के दौरान परेशान न करें: सामान्य सूचनाएँ रुकी रहती हैं और सारांश में लौटती हैं (अलार्म, डोरबेल और सुरक्षा अलर्ट हमेशा दिखते हैं)</string>
+</resources>

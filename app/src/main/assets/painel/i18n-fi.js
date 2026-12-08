@@ -1,5 +1,5 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{
+traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Älä häiritse elokuvan aikana: tavalliset ilmoitukset odottavat ja palaavat yhteenvetona (herätys, ovikello ja turvahälytykset näkyvät aina)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Ovikellon ilmoitus: näyttää kameran sen päällä, mitä katsot, kun ovikello soi (vaatii Home Assistantin)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Tuntemattoman henkilön ilmoitus: näyttää kameran sen päällä, mitä katsot, kun se huomaa vieraan (vaatii Home Assistantin)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Kodin hälytyksen ilmoitus: näyttää ilmoituksen sen päällä, mitä katsot, kun hälytys laukeaa (vaatii Home Assistantin)",
