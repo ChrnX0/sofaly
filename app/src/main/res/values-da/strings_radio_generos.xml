@@ -5,14 +5,9 @@
     <string name="rg_classical">Klassisk</string>
     <string name="rg_electronic">Elektronisk</string>
     <string name="rg_80s">80\'erne</string>
-    <string name="rg_oldies">Oldies</string>
-    <string name="rg_country">Country</string>
-    <string name="rg_latin">Latin</string>
     <string name="rg_sports">Sport</string>
     <string name="rg_kids">Børn</string>
     <string name="rg_entertainment">Underholdning</string>
     <string name="rg_journalism">Journalistik</string>
     <string name="rg_relax">Afslapning</string>
-    <string name="rg_dance">Dance</string>
-    <string name="rg_hits">Hits</string>
 </resources>

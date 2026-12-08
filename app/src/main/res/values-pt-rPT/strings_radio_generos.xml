@@ -6,13 +6,10 @@
     <string name="rg_electronic">Eletrónica</string>
     <string name="rg_80s">Anos 80</string>
     <string name="rg_oldies">Antigas</string>
-    <string name="rg_country">Country</string>
     <string name="rg_latin">Latina</string>
     <string name="rg_sports">Desporto</string>
     <string name="rg_kids">Infantil</string>
     <string name="rg_entertainment">Entretenimento</string>
     <string name="rg_journalism">Jornalismo</string>
-    <string name="rg_relax">Relax</string>
-    <string name="rg_dance">Dance</string>
     <string name="rg_hits">Êxitos</string>
 </resources>

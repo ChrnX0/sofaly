@@ -14,18 +14,18 @@
     <string name="rg_forro" translatable="false">Forró</string>
     <string name="rg_hiphop" translatable="false">Hip hop</string>
     <string name="rg_news">News</string>
-    <string name="rg_talk">Talk</string>
+    <string name="rg_talk" translatable="false">Talk</string>
     <string name="rg_classical">Classical</string>
     <string name="rg_electronic">Electronic</string>
     <string name="rg_80s">80s</string>
-    <string name="rg_oldies">Oldies</string>
-    <string name="rg_country">Country</string>
-    <string name="rg_latin">Latin</string>
+    <string name="rg_oldies" translatable="false">Oldies</string>
+    <string name="rg_country" translatable="false">Country</string>
+    <string name="rg_latin" translatable="false">Latin</string>
     <string name="rg_sports">Sports</string>
     <string name="rg_kids">Kids</string>
     <string name="rg_entertainment">Entertainment</string>
     <string name="rg_journalism">Journalism</string>
-    <string name="rg_relax">Relax</string>
-    <string name="rg_dance">Dance</string>
-    <string name="rg_hits">Hits</string>
+    <string name="rg_relax" translatable="false">Relax</string>
+    <string name="rg_dance" translatable="false">Dance</string>
+    <string name="rg_hits" translatable="false">Hits</string>
 </resources>

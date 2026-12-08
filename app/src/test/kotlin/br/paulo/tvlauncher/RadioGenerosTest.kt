@@ -25,9 +25,13 @@ class RadioGenerosTest {
     }
 
     @Test fun todaChaveTemTextoNoInglesEnoPortugues() {
-        for (pasta in listOf("values", "values-pt")) {
-            val xml = File(res, "$pasta/strings_radio_generos.xml").readText()
-            for (k in Radios.CHAVES_GENERO) assertTrue("$pasta sem rg_$k", xml.contains("name=\"rg_$k\""))
+        val ing = File(res, "values/strings_radio_generos.xml").readText()
+        val pt = File(res, "values-pt/strings_radio_generos.xml").readText()
+        for (k in Radios.CHAVES_GENERO) {
+            val linha = Regex("<string name=\"rg_$k\"[^>]*>").find(ing)?.value
+            assertTrue("values sem rg_$k", linha != null)
+            // Nome de gênero igual em todo idioma (Pop, Samba...) é translatable="false": só o inglês o define.
+            if (!linha!!.contains("translatable=\"false\"")) assertTrue("values-pt sem rg_$k", pt.contains("name=\"rg_$k\""))
         }
     }
 }

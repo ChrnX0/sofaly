@@ -5,14 +5,11 @@
     <string name="rg_classical">Klasická</string>
     <string name="rg_electronic">Elektronická</string>
     <string name="rg_80s">80. léta</string>
-    <string name="rg_oldies">Oldies</string>
-    <string name="rg_country">Country</string>
     <string name="rg_latin">Latinská</string>
     <string name="rg_sports">Sport</string>
     <string name="rg_kids">Pro děti</string>
     <string name="rg_entertainment">Zábava</string>
     <string name="rg_journalism">Žurnalistika</string>
     <string name="rg_relax">Relaxace</string>
-    <string name="rg_dance">Dance</string>
     <string name="rg_hits">Hity</string>
 </resources>

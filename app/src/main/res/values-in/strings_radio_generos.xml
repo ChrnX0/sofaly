@@ -6,13 +6,9 @@
     <string name="rg_electronic">Elektronik</string>
     <string name="rg_80s">Era 80-an</string>
     <string name="rg_oldies">Lawas</string>
-    <string name="rg_country">Country</string>
-    <string name="rg_latin">Latin</string>
     <string name="rg_sports">Olahraga</string>
     <string name="rg_kids">Anak-anak</string>
     <string name="rg_entertainment">Hiburan</string>
     <string name="rg_journalism">Jurnalisme</string>
     <string name="rg_relax">Santai</string>
-    <string name="rg_dance">Dance</string>
-    <string name="rg_hits">Hits</string>
 </resources>

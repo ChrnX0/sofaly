@@ -6,13 +6,10 @@
     <string name="rg_electronic">Điện tử</string>
     <string name="rg_80s">Thập niên 80</string>
     <string name="rg_oldies">Nhạc xưa</string>
-    <string name="rg_country">Country</string>
-    <string name="rg_latin">Latin</string>
     <string name="rg_sports">Thể thao</string>
     <string name="rg_kids">Thiếu nhi</string>
     <string name="rg_entertainment">Giải trí</string>
     <string name="rg_journalism">Báo chí</string>
     <string name="rg_relax">Thư giãn</string>
-    <string name="rg_dance">Dance</string>
     <string name="rg_hits">Nhạc hit</string>
 </resources>
