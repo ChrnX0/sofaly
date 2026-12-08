@@ -21,19 +21,25 @@ podcast transcripts and Pro weather to their providers (keys stay server-side); 
 
 **2. Shell through Wireless debugging (ADB over TLS, paired on the TV itself)**
 - Why: the TV has no other way to grant `WRITE_SECURE_SETTINGS` (private DNS), `PACKAGE_USAGE_STATS` (sort apps by use),
-  and "Alarms & reminders". Pairing needs the person to open Developer options and type the 6-digit code on Sofaly's
-  own keypad (this build never reads it from the Settings screen); the code never leaves the TV.
+  and "Alarms & reminders". Pairing needs the person to open Developer options; the 6-digit code is typed on Sofaly's
+  own keypad or, after the Accessibility "Agree" notice, read from the Settings screen by the Accessibility service
+  only during pairing (`PlayPolicy.Power.READ_PAIRING_CODE`). The code never leaves the TV.
 - Not in this build: installing APKs (no `REQUEST_INSTALL_PACKAGES`, no `pm install`), self-update (the store updates
   Sofaly), freezing other apps through the shell (`pm disable-user`). Only when Sofaly is the Device Owner can the person
   hide an app with the official `DevicePolicyManager.setApplicationHidden`, reversible from the same menu.
 
 **3. Device Owner (optional, only set by the person through ADB / setup)**
 - Why: kiosk-style "simple mode" for an older relative: hide apps, keep Sofaly as HOME, always-on VPN for parental DNS.
-  Uses only `DevicePolicyManager` APIs. Never wipes, never transfers ownership. This build cannot make itself Device Owner (the
-  on-TV trick that briefly disables Google Play services is removed here, `PlayPolicy.Power.DEVICE_OWNER_TRICK`); it is set from a computer with `dpm set-device-owner`.
+  Uses only `DevicePolicyManager` APIs. Never wipes, never transfers ownership. It can be set from a computer with `dpm set-device-owner`, or by
+  Sofaly itself on the TV (`PlayPolicy.Power.DEVICE_OWNER_TRICK`): that path briefly disables Google Play services so
+  the account check passes, and runs only after a confirmation window that lists what will be done.
 
-**4. No lending of powers** — this build does not share the shell or Device Owner with other apps (no Shizuku- or
-Dhizuku-compatible server components in the manifest).
+**4. Powers shared with other apps** — only with the person's PIN on the TV, off by default. This build does not run the
+embedded Shizuku or Dhizuku servers (`LEND_POWERS` is off). Instead: (a) it can start the official Shizuku app (from
+Google Play) through its own adb after the PIN; Shizuku itself authorizes each app (`OFFICIAL_SHIZUKU_START`); (b) as
+Device Owner it can delegate to one app the person picks, through Android's official delegation, only four app-management
+scopes (app restrictions, block uninstall, enable system app, install existing package); the person can revoke it
+(`DELEGATE_OWNER_SCOPES`).
 
 **5. Notification listener** — in this build, OFF until the person agrees. Turning on "Now playing" (screensaver, screen captions) opens a full-screen notice (`NotificacaoAvisoActivity`) that says what is read (notifications of other apps: app, title, text; and what other apps are playing), what for (screensaver, quick panel, "Now playing"), that it stays only in the TV's memory (never on disk, never sent off the TV) and that it can be turned off in Android's Notification access. Nothing is switched on before "I agree" (`NotificationConsent`). After "I agree" Sofaly opens Android's own "Notification access" screen, where the person switches it on; only if that screen does not exist on the device does it fall back to its own shell.
 
