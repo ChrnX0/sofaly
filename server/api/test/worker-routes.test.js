@@ -197,3 +197,40 @@ test('withSecurityHeaders deixa passar a troca de protocolo do WebSocket e não 
   assert.equal(r.headers.get('x-frame-options'), 'SAMEORIGIN');
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
 });
+
+test('GET público do desafio DNS respeita o limite por rede e não acorda a caixa quando passa do limite', async () => {
+  const env = ambiente();
+  let chamadas = 0;
+  env.MAILBOX = { idFromName: (k) => k, get: () => ({ readTxt: async () => { chamadas++; return ['v']; } }) };
+  env.SIGNED_IP_LIMITER = { limit: async () => ({ success: chamadas < 2 }) };
+  const pedir = () => worker.fetch(new Request('https://api.sofaly.tv/v1/dns/txt/abcdefghijklmnopqrst', { headers: { 'cf-connecting-ip': '7.7.7.7' } }), env, {});
+  assert.equal((await pedir()).status, 200);
+  assert.equal((await pedir()).status, 200);
+  const barrado = await pedir();
+  assert.equal(barrado.status, 429);
+  assert.deepEqual(await barrado.json(), { error: 'slow down' });
+  assert.equal(chamadas, 2, 'o Durable Object não foi chamado no pedido barrado');
+});
+
+test('erro inesperado vira JSON 503 "try again" com os cabeçalhos de segurança, não exceção solta', async () => {
+  const env = ambiente();
+  env.MAILBOX = { idFromName: (k) => k, get: () => ({ readTxt: async () => { throw new Error('do estourou com id secreto'); } }) };
+  const r = await worker.fetch(new Request('https://api.sofaly.tv/v1/dns/txt/abcdefghijklmnopqrst'), env, {});
+  assert.equal(r.status, 503);
+  assert.equal(r.headers.get('content-type'), 'application/json');
+  assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+  const texto = await r.text();
+  assert.equal(texto, '{"error":"try again"}');
+});
+
+test('limites por rede usam o /64 no IPv6: trocar o fim do endereço não renova o limite', async () => {
+  const { handleTranscribe } = await import('../src/transcribe.js');
+  const chaves = [];
+  const env = { AI: {}, TRANSCRIBE_IP_LIMITER: { limit: async ({ key }) => { chaves.push(key); return { success: true }; } } };
+  const pedir = (ip) => handleTranscribe('transcribe', new Request('https://x/v1/transcribe', { method: 'POST', body: '!' }),
+    new URL('https://x/v1/transcribe'), env, { ip });
+  await pedir('2001:db8:1:2:aaaa:bbbb:cccc:1');
+  await pedir('2001:db8:1:2:1111:2222:3333:4444');
+  assert.equal(chaves[0], chaves[1]);
+  assert.equal(chaves[0], 'ip:2001:db8:1:2::/64');
+});

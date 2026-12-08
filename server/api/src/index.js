@@ -140,18 +140,20 @@ const handler = {
     if (path === '/v1/telegram/webhook' && req.method === 'POST') return handleWebhook(req, env);
     if (path === '/v1/telegram/announce' && req.method === 'POST') return handleAnnounce(req, env);
 
+    // Limite por rede ANTES de ler o corpo e de conferir a assinatura (04/12/2026): criar uma chave Ed25519 é de graça, e cada id
+    // novo abria um Durable Object (anti-replay). 1200/min por IPv4 (ou /64) sobra para várias casas atrás do mesmo IP (CGNAT);
+    // sem o binding (testes, preview) não limita. Vale também para a leitura pública do desafio DNS logo abaixo (09/12/2026):
+    // qualquer um escolhe os 20 caracteres do id, e cada id novo acordava um Durable Object.
+    const slowDown = async () => env.SIGNED_IP_LIMITER
+      && !(await env.SIGNED_IP_LIMITER.limit({ key: homeNet(ip) })).success;
+
     const publicTxt = path.match(/^\/v1\/dns\/txt\/([a-z2-7]{20})$/);
     if (publicTxt && req.method === 'GET') {
+      if (await slowDown()) return json({ error: 'slow down' }, 429);
       return json({ values: await mailbox(env, publicTxt[1]).readTxt() });
     }
 
-    // Limite por rede ANTES de ler o corpo e de conferir a assinatura (04/12/2026): criar uma chave Ed25519 é de graça, e cada id
-    // novo abria um Durable Object (anti-replay). 1200/min por IPv4 (ou /64) sobra para várias casas atrás do mesmo IP (CGNAT);
-    // sem o binding (testes, preview) não limita.
-    if (env.SIGNED_IP_LIMITER) {
-      const { success } = await env.SIGNED_IP_LIMITER.limit({ key: homeNet(ip) });
-      if (!success) return json({ error: 'slow down' }, 429);
-    }
+    if (await slowDown()) return json({ error: 'slow down' }, 429);
     // Daqui para baixo, só quem assinou. O corpo é lido inteiro porque entra na assinatura (máx. 64 KiB + folga).
     const body = await readCapped(req, 70 * 1024);
     if (body === null) return json({ error: 'too large' }, 413);
@@ -245,7 +247,15 @@ const handler = {
 // Toda resposta sai com os cabeçalhos de segurança (src/securityHeaders.js); o agendador não tem resposta.
 export default {
   scheduled: handler.scheduled,
-  async fetch(req, env, ctx) { return withSecurityHeaders(await handler.fetch(req, env, ctx)); },
+  async fetch(req, env, ctx) {
+    // Erro inesperado (Durable Object fora do ar, binding apagado): a TV recebe JSON "try again", não a página HTML 1101 da
+    // Cloudflare, que o app lê como resposta quebrada. Só o nome do erro vai para o log (a mensagem pode ter ids).
+    try { return withSecurityHeaders(await handler.fetch(req, env, ctx)); }
+    catch (e) {
+      console.error('unhandled', e?.name ?? 'Error');
+      return withSecurityHeaders(json({ error: 'try again' }, 503));
+    }
+  },
 };
 
 // O id do Durable Object vem do id do aparelho: a mesma caixa sempre, em qualquer lugar do mundo.
