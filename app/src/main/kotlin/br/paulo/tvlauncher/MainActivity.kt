@@ -601,7 +601,7 @@ class MainActivity : Activity() {
     }
 
     internal val pilulas = br.paulo.tvlauncher.home.HomePillViews()   // as pílulas do topo, ver HomePillViews
-    @Volatile internal var gravandoTv: String? = null   // "Globo até 22:05" enquanto grava (Gravacoes.resumoParaHome)
+    internal val extrasCruz = br.paulo.tvlauncher.home.HomeCrossExtras()   // gravando, jogo do time, guia e último jogo, ver HomeCrossExtras
     /** Cartões dos apps, vitrine, widgets e cartões dos plugins (o que outros apps põem na HOME), ver HomeOutsideCards. */
     internal val deFora = br.paulo.tvlauncher.home.HomeOutsideCards()
 
@@ -706,8 +706,6 @@ class MainActivity : Activity() {
 
     // ---------------------------------------------------------------- HOME recomendada: capa do foco e Continuar
 
-    /** Próximo jogo do "Meu time" para a linha do item TV da cruz (HomeCards, chave CARTAO_PLACAR). */
-    @Volatile internal var jogoCruz: String? = null
 
 
     // ---- Tocando agora (ideia 75)
@@ -737,11 +735,6 @@ class MainActivity : Activity() {
         capa.setLayerType(if (TesteHome.capaCamada) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, null)
     }
 
-    @Volatile internal var guiaPedidoEm = 0L
-    @Volatile internal var guiaIdAchado: Pair<String, String>? = null   // canal -> guiaId (só para ultimo.json antigo)
-
-    /** pacote e nome do jogo usado por último (UsageStats), ou null. Lido em preencherApps. */
-    @Volatile internal var ultimoJogo: Pair<String, String>? = null
 
 
     /** true até o 1º desenho do Continuar nesta abertura da HOME (ver desenharContinuar). */

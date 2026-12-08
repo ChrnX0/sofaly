@@ -200,7 +200,7 @@ internal fun MainActivity.atualizarCruz() {
     // A situação de cada item (1ª linha do canto de baixo à direita), sempre "rótulo + o quê · % · quanto falta" (Paulo, 18/11/2026 14:15
     // local: "mais inteligente, coerente e lógico"). Gravando vence No ar; Tocando vence Parou em.
     fun situacaoTv(oQue: String?, tira: String?): CruzLogica.Situacao? =
-        gravandoTv?.let { CruzLogica.Situacao(getString(R.string.cruz_canto_gravando), it, "tv") }
+        extrasCruz.gravando?.let { CruzLogica.Situacao(getString(R.string.cruz_canto_gravando), it, "tv") }
             ?: programa?.let { p -> CruzLogica.Situacao(getString(R.string.cruz_canto_no_ar),
                 CruzLogica.andamento(oQue, noAr, if (blocoLongo) null else linhaAgoraTv(p, agora, comPrograma = false)), "tv", listOfNotNull(tira)) }
                 ?.takeIf { it.texto.isNotEmpty() }
@@ -359,7 +359,7 @@ internal fun MainActivity.atualizarCruz() {
     if (continuarCruz.temTv) assistir += HomeCruz.Item("tv", getString(R.string.home_card_tv),
         (continuarCruz.ultimoTv?.let { linhasTvCruz(it, programa, agora, comPrograma = true) } ?: getString(R.string.home_destaque_tv_sub)).split("\n").let { l ->
             // O jogo do seu time (HomeCards, chave CARTAO_PLACAR) logo depois do canal: as linhas param em 4.
-            CruzLogica.linhas(l.first(), jogoCruz?.let { getString(R.string.hc_seu_time, it) }, *l.drop(1).toTypedArray()) },
+            CruzLogica.linhas(l.first(), extrasCruz.jogo?.let { getString(R.string.hc_seu_time, it) }, *l.drop(1).toTypedArray()) },
         icCruz("tv", IconeCruz.Tipo.TV), { abrirTv() }, progresso = noAr,
         situacao = situacaoTv(programa?.titulo, programa?.let { linhaAgoraTv(it, agora, comPrograma = true) }))
     // TV ao vivo oficial (02/12/2026): a live que a própria emissora publica, com "ao vivo / fora do ar" (LiveTvListActivity).

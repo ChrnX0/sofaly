@@ -40,12 +40,12 @@ internal fun MainActivity.preencherApps() {
         // Uso recente também aqui fora (04/11/2026): antes rodava na thread da tela.
         val uso = if (Config.ORDENAR_POR_USO_RECENTE) Uso.ultimoUso(this) else emptyMap()
         // Card Jogos em foco (esboço A, 14/11/2026): o fundo é o banner oficial do jogo usado por último.
-        ultimoJogo = Jogos.ultimoUsado(doJogos.map { it.pacote }, uso)?.let { p -> p to doJogos.first { it.pacote == p }.nome }
+        extrasCruz.ultimoJogo = Jogos.ultimoUsado(doJogos.map { it.pacote }, uso)?.let { p -> p to doJogos.first { it.pacote == p }.nome }
         // Lê ANTES de desenhar as capas que faltam: as que ficam à mão (CoverKeep: mais usados, últimos em foco, jogo do
         // card Jogos) e as de quem ainda não tem o ícone da cruz neste estilo, que desenha o banner a partir dela.
         // As outras (04/12/2026) não são lidas a cada volta à HOME: a do app em foco vem por mostrarCapaDoApp.
         capasDaHome.porUso = todos.sortedByDescending { uso[it.pacote] ?: 0L }.map { it.pacote }
-        val aMao = synchronized(capasDaHome.recentes) { br.paulo.tvlauncher.home.CoverKeep.keep(capasDaHome.recentes.toList(), capasDaHome.porUso, ultimoJogo?.first) }
+        val aMao = synchronized(capasDaHome.recentes) { br.paulo.tvlauncher.home.CoverKeep.keep(capasDaHome.recentes.toList(), capasDaHome.porUso, extrasCruz.ultimoJogo?.first) }
         for (app in todos) if (!capasDaHome.porPacote.containsKey(app.pacote) && (app.pacote in aMao || precisaIconeCruz(app)))
             runCatching { lerCapa(app.pacote, app.icone) }
         // Ícones da cruz no estilo escolhido (banner, redondo, solto): feitos aqui, fora da tela, uma vez por app.
