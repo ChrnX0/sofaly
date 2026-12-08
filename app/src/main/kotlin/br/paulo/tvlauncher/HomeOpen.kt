@@ -58,8 +58,8 @@ internal fun MainActivity.abrirBusca() {
 }
 
 /** Abre só um catálogo do player (Séries ou Filmes), no processo dele; o VOLTAR de lá cai de novo na HOME. */
-internal fun MainActivity.abrirCatalogo(tela: Class<out Activity>) {
-    try { startActivity(Intent(this, tela)) }
+internal fun MainActivity.abrirCatalogo(tela: Class<out Activity>, paraVer: Boolean = false) {
+    try { startActivity(Intent(this, tela).apply { if (paraVer) putExtra(br.paulo.tvlauncher.player.ParaVer.EXTRA_INTERESSES, true) }) }
     catch (e: Exception) { android.util.Log.w("TvLauncher.Player", "não abriu ${tela.simpleName}: ${e.javaClass.simpleName}") }
 }
 

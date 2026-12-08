@@ -230,6 +230,8 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 }
                 // Aberta pela busca única da HOME (12/11/2026): já entra com o termo buscado.
                 intent.getStringExtra(BuscaUnica.EXTRA_TERMO)?.trim()?.takeIf { it.isNotEmpty() }?.let { t -> termo = t; chave = BUSCA }
+                // Aberta pelo cartão "Para ver" da HOME (#1583): já entra na lista de interesses.
+                if (intent.getBooleanExtra(br.paulo.tvlauncher.player.ParaVer.EXTRA_INTERESSES, false) && termo.isEmpty()) chave = INTERESSES
                 // A 1ª conta (ocultas, contagens, ordem) também sai da thread da tela; o "Carregando" fica até ela chegar.
                 recalcular(ModoGrade.NOVA, inicialPedido = true) {
                     aviso.visibility = View.GONE; grade.requestFocus()
@@ -341,7 +343,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 val todasChaves = (acoes + fixas + rola + botoesListas).mapTo(HashSet()) { it.chave }
                 // Entrada: a última categoria aberta; sem ela, Continuar (se houver) ou Todos.
                 val ch0 = if (inicial && simples) PlayerAcessivel.entradaSimples(listOf(CONTINUAR to cont.size, INTERESSES to ints.size), TODOS)
-                    else if (inicial && chaveS != BUSCA) ColunaRegras.categoriaInicial(ultimaS?.takeIf { it != BUSCA && it != COLECAO },
+                    else if (inicial && chaveS != BUSCA && chaveS != INTERESSES) ColunaRegras.categoriaInicial(ultimaS?.takeIf { it != BUSCA && it != COLECAO },
                     todasChaves, if (cont.isNotEmpty()) CONTINUAR else TODOS) else chaveS
                 val ch = if (ch0 !in todasChaves || ch0 == BUSCAR || ch0 == FILTRO) TODOS else ch0
                 val g = if (modo == ModoGrade.IGUAL && ch == chaveS) null else {

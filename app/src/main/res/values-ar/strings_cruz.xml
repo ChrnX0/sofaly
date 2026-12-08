@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">اتباع المجموعة (%1$s)</string>
     <string name="cruz_icone_de">الأيقونة: %1$s</string>
     <string name="strip_selo_ao_vivo">مباشر</string>
+    <string name="cruz_paraver">للمشاهدة لاحقًا</string>
+    <string name="cruz_paraver_n">%1$d للمشاهدة</string>
 </resources>

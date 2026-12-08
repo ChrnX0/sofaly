@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Dem Satz folgen (%1$s)</string>
     <string name="cruz_icone_de">Symbol: %1$s</string>
     <string name="strip_selo_ao_vivo">LIVE</string>
+    <string name="cruz_paraver">Merkliste</string>
+    <string name="cruz_paraver_n">%1$d vorgemerkt</string>
 </resources>

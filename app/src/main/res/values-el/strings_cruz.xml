@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Ακολουθεί το σετ (%1$s)</string>
     <string name="cruz_icone_de">Εικονίδιο: %1$s</string>
     <string name="strip_selo_ao_vivo">ΖΩΝΤΑΝΑ</string>
+    <string name="cruz_paraver">Για να δω</string>
+    <string name="cruz_paraver_n">%1$d για να δω</string>
 </resources>

@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Setle aynı (%1$s)</string>
     <string name="cruz_icone_de">Simge: %1$s</string>
     <string name="strip_selo_ao_vivo">CANLI</string>
+    <string name="cruz_paraver">İzlenecekler</string>
+    <string name="cruz_paraver_n">%1$d izlenecek</string>
 </resources>

@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Følg sættet (%1$s)</string>
     <string name="cruz_icone_de">Ikon: %1$s</string>
     <string name="strip_selo_ao_vivo">LIVE</string>
+    <string name="cruz_paraver">Vil se</string>
+    <string name="cruz_paraver_n">%1$d at se</string>
 </resources>

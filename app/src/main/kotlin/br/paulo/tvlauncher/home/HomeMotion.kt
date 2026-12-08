@@ -293,6 +293,12 @@ internal fun MainActivity.atualizarCruz() {
             progresso = capasDaHome.fichaFilme?.takeIf { precisa == null }?.let { visto(it, serie = false) },
             situacao = capasDaHome.fichaFilme?.takeIf { precisa == null }?.let { f -> situacaoParou(null, visto(f, serie = false), faltaFilme(f), faltaFilme(f), "filmes") })
     }
+    // "Para ver" (#1583): o último marcado e quantos esperam; OK abre a lista (Interesses) de Filmes ou Séries.
+    capasDaHome.paraVer?.takeIf { continuarCruz.temVod }?.let { pv ->
+        assistir += HomeCruz.Item("paraver", getString(R.string.cruz_paraver),
+            CruzLogica.linhas(pv.titulo, getString(R.string.cruz_paraver_n, pv.total)),
+            icCruz("paraver", IconeCruz.Tipo.SOFA), { abrirCatalogo(if (pv.serie) SeriesActivity::class.java else FilmesActivity::class.java, paraVer = true) })
+    }
     val pendrives = pendrivesCruz()
     assistir += HomeCruz.Item("rede", getString(R.string.home_card_rede),
         CruzLogica.linhas(getString(R.string.home_destaque_rede), *pendrives.map { getString(R.string.cruz_pendrive, it) }.toTypedArray()),

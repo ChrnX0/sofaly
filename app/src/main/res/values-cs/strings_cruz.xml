@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Podle sady (%1$s)</string>
     <string name="cruz_icone_de">Ikona: %1$s</string>
     <string name="strip_selo_ao_vivo">ŽIVĚ</string>
+    <string name="cruz_paraver">K zhlédnutí</string>
+    <string name="cruz_paraver_n">%1$d k zhlédnutí</string>
 </resources>

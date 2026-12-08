@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Ikuti set (%1$s)</string>
     <string name="cruz_icone_de">Ikon: %1$s</string>
     <string name="strip_selo_ao_vivo">LANGSUNG</string>
+    <string name="cruz_paraver">Untuk ditonton</string>
+    <string name="cruz_paraver_n">%1$d untuk ditonton</string>
 </resources>
