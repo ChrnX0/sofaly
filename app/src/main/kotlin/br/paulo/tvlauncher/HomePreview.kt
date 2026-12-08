@@ -23,16 +23,16 @@ private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
 internal fun MainActivity.ligarPrevia() {
     if (aparencia.previaLigada || isFinishing) return
     aparencia.previaLigada = true
-    for (n in PREFS_PREVIA) getSharedPreferences(n, android.content.Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvintePrevia)
-    ui.postDelayed(congelar, MainActivity.CONGELAR_APOS_MS)
+    for (n in tarefasPrevia.prefs) getSharedPreferences(n, android.content.Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasPrevia.ouvinte)
+    ui.postDelayed(tarefasPrevia.congelar, MainActivity.CONGELAR_APOS_MS)
 }
 
 internal fun MainActivity.desligarPrevia() {
     descongelar()
     if (!aparencia.previaLigada) return
     aparencia.previaLigada = false
-    ui.removeCallbacks(tarefaPrevia)
-    for (n in PREFS_PREVIA) getSharedPreferences(n, android.content.Context.MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvintePrevia)
+    ui.removeCallbacks(tarefasPrevia.tarefa)
+    for (n in tarefasPrevia.prefs) getSharedPreferences(n, android.content.Context.MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasPrevia.ouvinte)
 }
 
 internal fun MainActivity.congelarAtras() {
@@ -59,7 +59,7 @@ internal fun MainActivity.temSurfaceView(v: View): Boolean =
     v is android.view.SurfaceView || (v is android.view.ViewGroup && (0 until v.childCount).any { temSurfaceView(v.getChildAt(it)) })
 
 internal fun MainActivity.descongelar() {
-    ui.removeCallbacks(congelar)
+    ui.removeCallbacks(tarefasPrevia.congelar)
     val foto = aparencia.congelada ?: return
     aparencia.congelada = null
     val raiz = foto.parent as? FrameLayout

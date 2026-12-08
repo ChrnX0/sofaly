@@ -195,7 +195,7 @@ class MainActivity : Activity() {
         aparencia.assinaturaFundo = FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this)
         aparencia.idiomaMontado = idiomaAtual()
         aparencia.assinaturaLayout = assinaturaDoLayout()
-        br.paulo.tvlauncher.settings.Extras.ouvir(this, ouvinteAjuste)   // prévia ao vivo do Ajuste fino (FineTuneActivity)
+        br.paulo.tvlauncher.settings.Extras.ouvir(this, tarefasPrevia.ouvinteAjuste)   // prévia ao vivo do Ajuste fino (FineTuneActivity)
         br.paulo.tvlauncher.observer.StartupTrace.marcar("home_antes_da_tela")
         setContentView(montarTela())
         br.paulo.tvlauncher.observer.StartupTrace.marcar("home_tela_montada")
@@ -386,19 +386,8 @@ class MainActivity : Activity() {
     }
 
     // ------------------------------------------------------------ prévia ao vivo (painel ao lado, 25/11/2026)
-    /**
-     * Com as Configurações no painel ao lado (ScreenStyle.PANEL) a HOME fica pausada mas à vista. Porquê: a proposta B
-     * pede que a pessoa veja a HOME mudar enquanto mexe na aparência. Como: entre o onPause e o onStop, a HOME ouve as
-     * mesmas preferências que o Desfazer vigia; se a aparência mudou (as mesmas assinaturas do onResume), ela se refaz
-     * ali mesmo. Atrás de uma tela opaca o onStop chega logo e desliga o ouvinte (nada roda à toa).
-     */
-    /** As do Desfazer e mais "extras", onde ficam as opções da barra única e os visuais prontos (só para a prévia). */
-    internal val PREFS_PREVIA = DesfazerRegras.PREFS_VIGIADAS + "extras"
-    internal val tarefaPrevia = Runnable { if (aparencia.previaLigada && !isFinishing && !isDestroyed && aparenciaMudou()) { descongelar(); recriar("previa") } }
-    internal val ouvintePrevia = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        ui.removeCallbacks(tarefaPrevia); ui.postDelayed(tarefaPrevia, PREVIA_ESPERA_MS)
-    }
-    internal val congelar = Runnable { congelarAtras() }
+    /** As tarefas e ouvintes da prévia ao vivo (painel ao lado e Ajuste fino), ver HomePreviewTasks. */
+    internal val tarefasPrevia = br.paulo.tvlauncher.home.HomePreviewTasks(this)
 
     override fun onPause() {
         super.onPause()
@@ -471,11 +460,6 @@ class MainActivity : Activity() {
         ui.post { if (!isFinishing && !isDestroyed) recreateOnce() }
     }
 
-    private val refazerAjuste = Runnable { if (!isDestroyed && assinaturaDoLayout() != aparencia.assinaturaLayout) recriar("ajuste") }
-    private val ouvinteAjuste = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        window?.decorView?.let { it.removeCallbacks(refazerAjuste); it.postDelayed(refazerAjuste, 120) }
-    }
-
     override fun onStop() {
         super.onStop()
         parada = true
@@ -496,7 +480,7 @@ class MainActivity : Activity() {
         if (TesteHome.aplicar === aplicarTesteHome) TesteHome.aplicar = null
         br.paulo.tvlauncher.home.PluginWidgetsTv.esquecer()
         desligarPrevia()
-        br.paulo.tvlauncher.settings.Extras.parar(this, ouvinteAjuste)
+        br.paulo.tvlauncher.settings.Extras.parar(this, tarefasPrevia.ouvinteAjuste)
         br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = null
         telaEstado.vigiaTela?.let { runCatching { unregisterReceiver(it) } }; telaEstado.vigiaTela = null
         rede.shutdownNow()

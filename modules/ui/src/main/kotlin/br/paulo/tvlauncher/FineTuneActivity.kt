@@ -25,7 +25,7 @@ import br.paulo.tvlauncher.settings.FontChoice
  * Porquê: no Projectivy cada ajuste visual se vê na hora; na Sofaly era mudar em Configurações e voltar para ver.
  * Para quê: ajustar letra, hora, cor de destaque, cantos, brilho, tamanho da cruz e o fundo VENDO a tela inicial.
  * Como: um painel de vidro à direita (janela translúcida) por cima da HOME. Cada linha troca o valor com OK, ▶ ou ◀;
- * a HOME ouve as preferências e se refaz atrás do painel (MainActivity.ouvinteAjuste). Abre a HOME antes, para que a
+ * a HOME ouve as preferências e se refaz atrás do painel (HomePreviewTasks.ouvinteAjuste). Abre a HOME antes, para que a
  * prévia seja dela e não da tela de Configurações. Movimento: painel entra em 400 ms e sai em 350 ms, curva
  * "smooth-out" (0.22, 1, 0.36, 1), os tokens de painel do transitions.dev.
  * Liga com: as mesmas chaves das linhas de Configurações > Aparência (ConfigFineTuneRows.kt).
