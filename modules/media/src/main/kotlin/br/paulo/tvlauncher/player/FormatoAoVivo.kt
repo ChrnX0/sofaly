@@ -39,4 +39,29 @@ object FormatoAoVivo {
     /** O endereço a tocar: o `.m3u8` se o servidor está anotado como só-HLS, senão o próprio [url]. */
     fun aplicar(ctx: Context, url: String): String =
         if (deveUsarHls(ctx, url)) paraHls(url) ?: url else url
+
+    /**
+     * Servidor que responde ao .m3u8 com MPEG-TS direto (Sala, 08/12/2026: "Input does not start with the #EXTM3U header").
+     * Forçar o mime M3U8 nele dá erro; sem o mime de HLS o canal abre como TS. Só o host é guardado.
+     */
+    private fun chaveTs(host: String) = "tsdireto:" + host.lowercase()
+    fun tsDireto(ctx: Context, url: String): Boolean {
+        val h = runCatching { java.net.URL(url).host }.getOrNull() ?: return false
+        return ctx.getSharedPreferences(Prefs.PLAYER, Context.MODE_PRIVATE).getBoolean(chaveTs(h), false)
+    }
+    fun lembrarTsDireto(ctx: Context, url: String) {
+        val h = runCatching { java.net.URL(url).host }.getOrNull() ?: return
+        ctx.getSharedPreferences(Prefs.PLAYER, Context.MODE_PRIVATE).edit().putBoolean(chaveTs(h), true).apply()
+    }
+
+    /** O erro diz que o "m3u8" não começa com #EXTM3U? Olha a corrente de causas. Pura. */
+    fun cabecalhoNaoEHls(erro: Throwable?): Boolean {
+        var e = erro; var n = 0
+        while (e != null && n++ < 8) {
+            val m = e.message.orEmpty()
+            if (m.contains("EXTM3U", ignoreCase = true)) return true
+            e = e.cause
+        }
+        return false
+    }
 }

@@ -16,7 +16,8 @@ object IptvTeste {
     @Volatile var ultimo: String = "ainda não rodou"
         private set
 
-    class Resultado(val formato: String, val codigo: Int?, val host: String?, val ms: Long, val falha: String?)
+    class Resultado(val formato: String, val codigo: Int?, val host: String?, val ms: Long, val falha: String?,
+                    val tipo: String? = null, val inicio: String? = null)
 
     /** Uma linha curta, sem segredo. Pura (IptvTesteTest). */
     fun linha(r: Resultado): String = buildString {
@@ -24,7 +25,25 @@ object IptvTeste {
         if (r.codigo != null) append("HTTP ").append(r.codigo) else append("sem resposta (").append(r.falha ?: "?").append(")")
         r.host?.let { append(", host ").append(it) }
         append(", ").append(r.ms).append(" ms")
+        r.tipo?.let { append(", tipo ").append(it) }
+        r.inicio?.let { append(", início ").append(it) }
     }
+
+    /** O que o corpo parece ser pelos primeiros bytes: playlist (#EXTM3U), MPEG-TS (0x47) ou outro. Pura. */
+    fun inicioDe(b: ByteArray?): String? {
+        if (b == null || b.isEmpty()) return null
+        val txt = b.take(7).map { it.toInt().toChar() }.joinToString("")
+        val hex = b.take(8).joinToString(" ") { "%02x".format(it.toInt() and 0xff) }
+        val quem = when {
+            txt == "#EXTM3U" -> "playlist"
+            (b[0].toInt() and 0xff) == 0x47 -> "mpegts"
+            else -> "outro"
+        }
+        return "$quem ($hex)"
+    }
+
+    /** Só o tipo MIME, sem parâmetros. Pura. */
+    fun tipoDe(h: String?): String? = h?.substringBefore(';')?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
 
     /** Os endereços a testar: .ts e .m3u8 do Xtream, ou o único da lista. Pura. */
     fun enderecos(url: String): List<Pair<String, String>> {
@@ -40,7 +59,8 @@ object IptvTeste {
         fun ms() = (System.nanoTime() - t0) / 1_000_000
         return try {
             Http.call(Http.Request(url, connectMs = 8_000, readMs = 8_000, userAgent = agente, useCaches = false)) { r ->
-                Resultado(formato, r.code, hostDe(r.url), ms(), null)
+                Resultado(formato, r.code, hostDe(r.url), ms(), null, tipoDe(r.header("Content-Type")),
+                    if (r.code in 200..299) inicioDe(runCatching { r.stream()?.use { it.readNBytes(8) } }.getOrNull()) else null)
             }
         } catch (e: Exception) { Resultado(formato, null, hostDe(url), ms(), e.javaClass.simpleName) }
     }

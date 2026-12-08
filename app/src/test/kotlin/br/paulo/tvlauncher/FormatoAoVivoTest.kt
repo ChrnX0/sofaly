@@ -63,4 +63,32 @@ class FormatoAoVivoTest {
         assertTrue("a troca vem antes da espera de 60 s", erro.indexOf("FormatoAoVivo.paraHls(") < erro.indexOf("LiveRecusa.ESPERA_MS"))
         assertTrue("o que toca passa pelo formato anotado", f.contains("FormatoAoVivo.aplicar(this, url)"))
     }
+
+    @Test fun cabecalhoQueNaoEHls_vemNaCorrenteDeCausas() {
+        val causa = androidx.media3.common.ParserException.createForMalformedContainer("Input does not start with the #EXTM3U header.", null)
+        val erro = RuntimeException("Source error", causa)
+        assertTrue(FormatoAoVivo.cabecalhoNaoEHls(erro))
+        assertFalse(FormatoAoVivo.cabecalhoNaoEHls(RuntimeException("Response code: 403")))
+        assertFalse(FormatoAoVivo.cabecalhoNaoEHls(null))
+    }
+
+    @Test fun servidorQueEntregaTsNoM3u8_ficaAnotadoSoPeloHost() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val m = "http://proxy.exemplo:80/live/user/p%40ss/123.m3u8"
+        assertFalse(FormatoAoVivo.tsDireto(ctx, m))
+        FormatoAoVivo.lembrarTsDireto(ctx, m)
+        assertTrue(FormatoAoVivo.tsDireto(ctx, "http://proxy.exemplo:80/live/user/p%40ss/999.m3u8"))
+        assertFalse(FormatoAoVivo.tsDireto(ctx, "http://outro.exemplo/live/u/p/1.m3u8"))
+        val pref = ctx.getSharedPreferences(br.paulo.tvlauncher.Prefs.PLAYER, android.content.Context.MODE_PRIVATE).all.keys
+        assertTrue(pref.none { it.contains("user") || it.contains("p%40ss") })
+    }
+
+    @Test fun aTelaToca_deNovoComoTs_quandoOM3u8NaoTemCabecalho() {
+        val f = CodeSource.file("PlayerActivity.kt").readText()
+        val erro = f.substringAfter("override fun onPlayerError(").substringBefore("// Mesmo canal em outra variante")
+        assertTrue(erro.contains("FormatoAoVivo.cabecalhoNaoEHls(erro)"))
+        assertTrue("antes da regra do 403", erro.indexOf("cabecalhoNaoEHls") < erro.indexOf("LiveRecusa.recusa("))
+        assertTrue("uma vez por servidor", erro.contains("!FormatoAoVivo.tsDireto("))
+        assertTrue("sem mime de HLS: TS", f.contains("if (FormatoAoVivo.tsDireto(this@PlayerActivity, endereco)) setMimeType(MimeTypes.VIDEO_MP2T)"))
+    }
 }
