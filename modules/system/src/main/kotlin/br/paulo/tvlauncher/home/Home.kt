@@ -2,6 +2,8 @@ package br.paulo.tvlauncher.home
 
 import br.paulo.tvlauncher.ClockAge
 import android.accessibilityservice.AccessibilityService
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
 import br.paulo.tvlauncher.TvAccessibility
 import android.content.Context
 import android.content.Intent
@@ -17,6 +19,7 @@ import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
+import br.paulo.tvlauncher.observer.StartupTrace
 
 /**
  * Manter a NOSSA HOME com o launcher do Google (launcherx) ativo (04/11/2026).
@@ -63,10 +66,21 @@ object Home {
 
     /** true = pediu a nossa HOME agora (o serviço adia o resto até ela desenhar). */
     private fun conferirFrente(ctx: Context, tentativa: Int): Boolean {
+        val agora = SystemClock.elapsedRealtime()
+        // Fora do boot e sem marca a resposta é DEIXAR de qualquer jeito: decide antes de perguntar a outro processo.
+        if (!HomeDesvio.confereAoConectar(agora, conferirAoConectarAte)) return false
         if (!segurarHome(ctx)) return false
+        if (tentativa == 0) StartupTrace.marcar("home_segura")
         val servico = TvAccessibility.service
-        val naFrente = servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
-        when (HomeDesvio.aoConectar(SystemClock.elapsedRealtime(), conferirAoConectarAte, servico != null, naFrente, tentativa)) {
+        // Boot da Sala (08/12/2026): entre o serviço ligar e a HOME ser pedida passavam 2,0 s. rootInActiveWindow pergunta
+        // à janela do launcherx, que responde na thread de tela dele, ocupada logo depois de abrir. Os eventos de uso vêm
+        // do system_server: se dizem launcherx, troca sem perguntar à janela; qualquer outra resposta (outro app, nada,
+        // sem permissão de uso) confere pela janela como antes, então só o caso de trocar fica mais rápido.
+        val peloUso = if (servico != null) frentePeloUso(ctx) else null
+        val naFrente = if (peloUso == LAUNCHERX) peloUso
+            else servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
+        if (tentativa == 0) StartupTrace.marcar(if (peloUso == LAUNCHERX) "home_frente_uso" else "home_frente_janela")
+        when (HomeDesvio.aoConectar(agora, conferirAoConectarAte, servico != null, naFrente, tentativa)) {
             HomeDesvio.AposAtualizar.TROCAR -> {
                 Log.i(TAG, "serviço de teclas religou com a HOME do launcherx na frente: trazendo a nossa")
                 irParaHome(ctx)
@@ -77,6 +91,21 @@ object Home {
         }
         return false
     }
+
+    /** Quem está na frente pelos eventos de uso dos últimos minutos (HomeDesvio.frenteDosEventos). null = sem permissão de uso ou sem evento. */
+    private fun frentePeloUso(ctx: Context): String? = try {
+        val agora = System.currentTimeMillis()
+        val ev = ctx.getSystemService(UsageStatsManager::class.java)?.queryEvents(agora - HomeDesvio.USO_JANELA_MS, agora + 1_000)
+        if (ev == null) null else {
+            val e = UsageEvents.Event()
+            val lista = ArrayList<Pair<String, Int>>()
+            while (ev.hasNextEvent()) {
+                ev.getNextEvent(e)
+                if (e.eventType in HomeDesvio.TIPOS_DE_TELA) lista += e.packageName to e.eventType
+            }
+            HomeDesvio.frenteDosEventos(lista)
+        }
+    } catch (_: Exception) { null }
 
     fun launcherxAtivo(ctx: Context): Boolean = try {
         val ai = ctx.packageManager.getApplicationInfo(LAUNCHERX, 0)
@@ -317,8 +346,29 @@ object HomeDesvio {
      * [depoisDeAtualizar]. Fora disso DEIXAR: o processo renascer por falta de memória não tira ninguém de onde está.
      */
     fun aoConectar(agoraMs: Long, conferirAte: Long, servicoLigado: Boolean, naFrente: String?, tentativa: Int): AposAtualizar =
-        if (agoraMs >= JANELA_BOOT_MS && agoraMs >= conferirAte) AposAtualizar.DEIXAR
+        if (!confereAoConectar(agoraMs, conferirAte)) AposAtualizar.DEIXAR
         else depoisDeAtualizar(servicoLigado, naFrente, tentativa)
+
+    /** Dentro do começo do boot ou antes da marca: só aí o religar do serviço olha quem está na frente. */
+    fun confereAoConectar(agoraMs: Long, conferirAte: Long): Boolean = agoraMs < JANELA_BOOT_MS || agoraMs < conferirAte
+
+    /** Quanto para trás os eventos de uso contam (Home.frentePeloUso). Relógio de parede: se ele pular no boot, cai na janela. */
+    const val USO_JANELA_MS = 10 * 60_000L
+    /** Eventos de tela que dizem quem está na frente (os outros tipos ficam fora da lista). */
+    val TIPOS_DE_TELA = setOf(UsageEvents.Event.ACTIVITY_RESUMED, UsageEvents.Event.ACTIVITY_PAUSED, UsageEvents.Event.ACTIVITY_STOPPED)
+
+    /**
+     * Regra pura (VigiaTeclasTest): em ordem de tempo, a última tela retomada que não foi pausada nem parada depois.
+     * null = nenhuma (ou a última retomada já saiu). Só serve para o "launcherx na frente"; o resto confere pela janela.
+     */
+    fun frenteDosEventos(eventos: List<Pair<String, Int>>): String? {
+        var frente: String? = null
+        for ((pacote, tipo) in eventos) when (tipo) {
+            UsageEvents.Event.ACTIVITY_RESUMED -> frente = pacote
+            UsageEvents.Event.ACTIVITY_PAUSED, UsageEvents.Event.ACTIVITY_STOPPED -> if (pacote == frente) frente = null
+        }
+        return frente
+    }
 
     fun depoisDeAtualizar(servicoLigado: Boolean, naFrente: String?, tentativa: Int): AposAtualizar = when {
         servicoLigado && naFrente == Home.LAUNCHERX -> AposAtualizar.TROCAR
