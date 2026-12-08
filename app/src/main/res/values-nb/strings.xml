@@ -672,7 +672,7 @@
     <string name="pr_limpar_tudo">Fjern alle</string>
     <!-- Catch-up TV, aspect ratio and speed (11/11/2026) -->
     <string name="tvv_abrir">Catch-up: tidligere programmer</string>
-    <string name="tvv_titulo">Catch-up · %1$s</string>
+    <string name="tvv_titulo">Se igjen · %1$s</string>
     <string name="tvv_do_inicio">Nå · start på nytt: %1$s</string>
     <string name="tvv_carregando">Henter tidligere programmer…</string>
     <string name="tvv_sem_resposta">Serveren svarte ikke. Prøv igjen om et øyeblikk.</string>

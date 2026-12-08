@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Följ uppsättningen (%1$s)</string>
     <string name="cruz_icone_de">Ikon: %1$s</string>
     <string name="strip_selo_ao_vivo">DIREKT</string>
+    <string name="cruz_paraver">Att se</string>
+    <string name="cruz_paraver_n">%1$d att se</string>
 </resources>

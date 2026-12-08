@@ -675,7 +675,7 @@
     <string name="pr_limpar_tudo">Șterge tot</string>
     <!-- Catch-up TV, aspect ratio and speed (11/11/2026) -->
     <string name="tvv_abrir">Catch-up: programe trecute</string>
-    <string name="tvv_titulo">Catch-up · %1$s</string>
+    <string name="tvv_titulo">Revezi · %1$s</string>
     <string name="tvv_do_inicio">Acum · de la început: %1$s</string>
     <string name="tvv_carregando">Se aduc programele trecute…</string>
     <string name="tvv_sem_resposta">Serverul nu a răspuns. Încercați din nou peste puțin timp.</string>

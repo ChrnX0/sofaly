@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">सेट जैसा (%1$s)</string>
     <string name="cruz_icone_de">आइकन: %1$s</string>
     <string name="strip_selo_ao_vivo">लाइव</string>
+    <string name="cruz_paraver">देखने के लिए</string>
+    <string name="cruz_paraver_n">%1$d देखने के लिए</string>
 </resources>

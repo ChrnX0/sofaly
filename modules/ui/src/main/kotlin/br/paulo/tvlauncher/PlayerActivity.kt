@@ -92,6 +92,7 @@ import br.paulo.tvlauncher.player.digitar
 import br.paulo.tvlauncher.player.emCurso
 import br.paulo.tvlauncher.player.escolherNaLista
 import br.paulo.tvlauncher.player.explicarSemSinal
+import br.paulo.tvlauncher.player.depoisDoSemSinal
 import br.paulo.tvlauncher.player.previa
 import br.paulo.tvlauncher.player.refiltrar
 import br.paulo.tvlauncher.player.travou
@@ -141,6 +142,7 @@ class PlayerActivity : Activity() {
     internal var canais: List<Canal> = emptyList()
     internal var guia = Guia(emptyList())
     internal var atual: Canal? = null
+    internal var ultimoQueToca: Canal? = null   // o último canal que chegou a tocar nesta tela (SemSinalFim: para onde ir quando outro cai)
     private var anterior: Canal? = null
     private var tentativas = 0
     /** Elevação 5.2: ids e endereços que já caíram nesta sequência de reservas (zera quando a pessoa troca de canal). */
@@ -484,6 +486,7 @@ class PlayerActivity : Activity() {
                     tentativas = 0; recusaTentada.clear(); if (android.os.SystemClock.elapsedRealtime() >= avisoReservaAte) esconderAviso()
                     tela.removeCallbacks(travadaLonga)
                     jaTocou = true
+                    if (arquivo == null && !deGravacao) ultimoQueToca = atual
                     // Por último: se a travada fizer descer de qualidade, o tocar() novo zera o jaTocou de novo.
                     if (travouEm > 0) { val dur = android.os.SystemClock.elapsedRealtime() - travouEm; travouEm = 0L; travou(dur) }
                 }
@@ -566,6 +569,7 @@ class PlayerActivity : Activity() {
                     mostrarAviso(getString(R.string.player_sem_sinal, c.numero))
                     avisarFalha(c, erro)
                     explicarSemSinal(c)
+                    depoisDoSemSinal(c)
                 }
                 return
             }
@@ -590,6 +594,7 @@ class PlayerActivity : Activity() {
                 mostrarAviso(getString(R.string.player_sem_sinal, c.numero))
                 avisarFalha(c, erro)
                 explicarSemSinal(c)
+                depoisDoSemSinal(c)
             }
         }
     }
@@ -609,6 +614,7 @@ class PlayerActivity : Activity() {
      * caído -> ver outro), em vez de só "sem sinal". Uma caixa por canal (zapear por canais caídos não empilha caixas).
      */
     internal var falhaAvisadaEm: String? = null
+    internal var caixaFalha: br.paulo.tvlauncher.CaixaTv.Janela? = null   // a caixa "Este canal não está chegando" (SemSinalFim fecha antes de trocar)
 
     private val avisoCarregando = Runnable {
         if (player?.playbackState == Player.STATE_BUFFERING && !lista.aberta && !grade.aberta) mostrarAviso(getString(R.string.player_carregando_canal))

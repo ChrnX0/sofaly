@@ -1,5 +1,11 @@
 # Formulário "Segurança dos dados" (rascunho para o Paulo conferir antes de enviar)
 
+> **Atenção (08/12/2026):** este arquivo descreve a Play ENXUTA (decisão de 18/11, trocada em 07/12 pela versão COMPLETA).
+> O que vale hoje é `core/.../PlayPolicy.kt` (KEPT_ON_PLAY) e, para a ficha e o Data safety completos, os arquivos
+> `play-loja/{ficha-completa-en-pt,data-safety-completo,riscos-play-completo}.md` nos arquivos do projeto.
+> Onde este texto disser que IPTV, add-ons de stream, leitura do código de pareamento, virar dono pela TV, Shizuku oficial,
+> delegação do Device Owner, TV ao vivo oficial ou congelar como dono NÃO existem na Play, está desatualizado.
+
 Base (revisto 24/11/2026): o app **não tem conta nossa nem anúncio**, e a única telemetria nossa é opcional e desligada de fábrica: "Ajudar outras casas" (`SofyFleet.kt` + `SofyCommunityTv.kt`, envio diário a api.sofaly.tv só depois do "Sim" na TV). Ela manda fabricante, modelo, plataforma e ABI da TV, versão do app, casos de conserto em listas fechadas (área, causa, tentativas, resultado), memória e rede em faixas, pacote e versão dos apps que travaram ou ficaram lentos e um código da casa que troca todo dia; nunca nome, rede, o que se assiste, a lista de apps nem texto livre. No formulário isso entra em Registros de falhas, Outros dados de desempenho e Apps instalados (opcionais, análise), e em Diagnóstico e Identificadores do aparelho (já obrigatórios por causa do ML Kit). Uma biblioteca do Google dentro do app (ML Kit, tradução de legenda) manda diagnóstico próprio à Google: ver as linhas "Identificadores do aparelho" e "Diagnóstico / falhas" (achado de 03/12/2026). Quase tudo vai direto da TV ao serviço
 que a pessoa escolheu. O nosso servidor (api.sofaly.tv, Cloudflare Worker) só repassa pedidos a fornecedores cuja chave
 não pode ir no APK: busca de podcasts (termo buscado → Podcast Index), texto e resumo de podcasts (áudio de podcast

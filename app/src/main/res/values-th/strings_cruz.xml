@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">ตามชุด (%1$s)</string>
     <string name="cruz_icone_de">ไอคอน: %1$s</string>
     <string name="strip_selo_ao_vivo">สด</string>
+    <string name="cruz_paraver">รอดู</string>
+    <string name="cruz_paraver_n">%1$d เรื่องรอดู</string>
 </resources>

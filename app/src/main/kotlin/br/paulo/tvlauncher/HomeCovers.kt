@@ -103,6 +103,15 @@ internal fun MainActivity.preencherContinuar() {
         capasDaHome.fichaFilme = filme?.ficha
         capasDaHome.fichaSerie = serie?.ficha
         capasDaHome.posicoes = if (temVod) PlayerArmazem.posicoes(this) else emptyMap()
+        // "Para ver" (#1583): os interesses de filmes e séries do perfil contra o catálogo em cache (soCache: nunca baixa).
+        // Modo infantil não mostra o cartão: a lista vem de fora e não passa pelas categorias dos pais.
+        capasDaHome.paraVer = if (temVod && !continuarCruz.infantil) runCatching {
+            val pf = PlayerArmazem.interesses(this, series = false); val ps = PlayerArmazem.interesses(this, series = true)
+            if (pf.isEmpty() && ps.isEmpty()) null else br.paulo.tvlauncher.player.ParaVer.escolher(
+                if (pf.isEmpty()) emptyList() else PlayerCarga.filmes(this, soCache = true),
+                if (ps.isEmpty()) emptyList() else PlayerCarga.series(this, soCache = true),
+                pf, ps, capasDaHome.posicoes.filterValues { it.ms > 0 }.keys)
+        }.getOrNull() else null
         if (cruz != null) lerContinuarCruz()
         // Data do ultimo.json lida aqui, fora da tela (DiscoNaTelaTest, 04/12/2026): antes era lida no desenhar.
         val ultimoEm = runCatching { java.io.File(java.io.File(filesDir, "player"), "ultimo.json").lastModified() }.getOrDefault(0L)

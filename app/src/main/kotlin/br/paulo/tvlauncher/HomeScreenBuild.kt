@@ -15,7 +15,6 @@ import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
-import br.paulo.tvlauncher.alarm.Aniversarios
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.home.CapaFoco
 import br.paulo.tvlauncher.home.FundoVivo
@@ -28,6 +27,7 @@ import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.home.criarFundo
 import br.paulo.tvlauncher.home.espelho
 import br.paulo.tvlauncher.home.ilhaNoCanto
+import br.paulo.tvlauncher.home.montarPilulasDeAviso
 import br.paulo.tvlauncher.listen.BarrasSom
 import br.paulo.tvlauncher.listen.OuvirEstado
 import br.paulo.tvlauncher.network.CasaHA
@@ -288,92 +288,8 @@ internal fun MainActivity.montarTela(): View {
         }
     }
 
-    // Timer (05/11/2026): mais uma pílula na mesma linha, depois do despertador. OK nela cancela. Some sem timer
-    // (ver HomePillTasks.timer).
-    pilulas.txtTimer = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulas.timer = pilula(IconeApp(IconeApp.Tipo.TIMER), vidro = false).apply {
-        visibility = View.GONE
-        addView(pilulas.txtTimer)
-        setOnClickListener {
-            // Ideia 31: OK cancela o timer que acaba primeiro; sem timer, para o cronômetro e mostra quanto marcou.
-            if (Timer.cancelarProximo(this@montarTela)) AvisoTv.rapido(this@montarTela, getString(R.string.tm_titulo_timer), getString(R.string.tm_timer_cancelado), 4)
-            else Timer.pararCronometro(this@montarTela)?.let { AvisoTv.rapido(this@montarTela, getString(R.string.tm_crono), getString(R.string.tm_crono_marcou, it), 4) }
-            ui.removeCallbacks(tarefasPilulas.timer); ui.post(tarefasPilulas.timer)
-        }
-    }
-    pilulas.avisos.addView(pilulas.timer, lpPilula())
-
-    // Lista de TV perto de vencer (11/11/2026, visto no 1 Play): "Playon vence em 3 dias". OK abre a área Conta.
-    // Some quando nenhuma lista vence nos próximos 7 dias (ver atualizarPilulaVencimento).
-    pilulas.txtVencimento = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
-    pilulas.vencimento = pilula(vidro = false).apply {
-        visibility = View.GONE
-        addView(pilulas.txtVencimento)
-        setOnClickListener { startActivity(Intent(this@montarTela, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_ABA, ConfigLauncherActivity.ABA_CONTA)) }
-    }
-    pilulas.avisos.addView(pilulas.vencimento, lpPilula())
-    // Ideia 12: o próximo jogo do "Meu time" (24 h) na mesma cápsula, sem fileira nova. OK abre a busca ("Hoje na TV").
-    pilulas.txtJogo = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulas.jogo = pilula(IconeApp(IconeApp.Tipo.TV), vidro = false).apply {
-        visibility = View.GONE
-        addView(pilulas.txtJogo)
-        setOnClickListener { abrirBusca() }
-    }
-    pilulas.avisos.addView(pilulas.jogo, lpPilula())
-    // Ideia 93: "🎂 Hoje é aniversário de tia Rosa · 80 anos" (véspera e dia, lista do painel). OK mostra todos num aviso.
-    pilulas.txtAniversario = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulas.aniversario = pilula(vidro = false).apply {
-        visibility = View.GONE
-        addView(pilulas.txtAniversario)
-        setOnClickListener {
-            val todos = Aniversarios.textos(this@montarTela)
-            if (todos.isNotEmpty()) AvisoTv.rapido(this@montarTela, getString(R.string.an_rotulo), todos.joinToString("\n"), 8)
-        }
-    }
-    pilulas.avisos.addView(pilulas.aniversario, lpPilula())
-    // Cartões próprios (HomeCards, 18/11/2026): lembrete da casa no dia e contagem regressiva na última semana.
-    pilulas.txtLembreteCasa = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulas.lembreteCasa = pilula(IconeLinha(IconeLinha.Tipo.RECADO), vidro = false).apply {
-        visibility = View.GONE
-        addView(pilulas.txtLembreteCasa)
-        setOnClickListener {
-            Fundo.rodar { val t = HomeCardsTv.textosLembretes(this@montarTela); ui.post { if (t.isNotEmpty()) AvisoTv.rapido(this@montarTela, getString(R.string.hc_lembrete_rotulo), t.joinToString("\n"), 8) } }
-        }
-    }
-    pilulas.avisos.addView(pilulas.lembreteCasa, lpPilula())
-    pilulas.txtContagem = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
-    pilulas.contagem = pilula(IconeLinha(IconeLinha.Tipo.CALENDARIO), vidro = false).apply {
-        visibility = View.GONE
-        addView(pilulas.txtContagem)
-    }
-    pilulas.avisos.addView(pilulas.contagem, lpPilula())
-    // Ideia 88: "Sem internet · Funcionam: pendrive, Na rede, Gravações". Primeira da cápsula (é o que mais importa
-    // quando aparece). OK abre o Diagnóstico, que explica a queda em uma frase. Ver avaliarSemInternet.
-    semRede.txt = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
-    semRede.pilula = pilula(IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO), vidro = false).apply {
-        visibility = View.GONE
-        addView(semRede.txt)
-        setOnClickListener { startActivity(Intent(this@montarTela, DiagnosticoActivity::class.java)) }
-    }
-    pilulas.avisos.addView(semRede.pilula, 0, lpPilula())
-    // Status do seu serviço (HomeCards): só aparece quando um endereço cadastrado para de responder. OK mostra todos.
-    pilulas.txtServico = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
-    pilulas.servico = pilula(IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO), vidro = false).apply {
-        visibility = View.GONE
-        addView(pilulas.txtServico)
-        setOnClickListener {
-            Fundo.rodar {
-                HomeCardsTv.testarServicos(this@montarTela, forcar = true)
-                val fora = HomeCardsTv.foraDoArTodos(this@montarTela)
-                // Contas de TV cujo servidor não responde (07/12/2026): a frase inteira, com o que fazer.
-                val listas = runCatching { br.paulo.tvlauncher.player.ServidorSaude.avisos(this@montarTela) }.getOrDefault(emptyList())
-                    .map { br.paulo.tvlauncher.player.FaixaServidorFora.texto(this@montarTela, it) }
-                val linhas = listas + fora.map { getString(R.string.hc_servico_fora, it) }
-                ui.post { atualizarPilulasCartoes(); if (linhas.isNotEmpty()) AvisoTv.rapido(this@montarTela, getString(R.string.hc_servico_rotulo), linhas.joinToString("\n"), 8) }
-            }
-        }
-    }
-    pilulas.avisos.addView(pilulas.servico, 1, lpPilula())
+    // As pílulas da cápsula de avisos (timer, vencimento, jogo, aniversário, cartões, sem internet, serviço): HomeAlertPills.kt.
+    montarPilulasDeAviso(::lpPilula)
     atualizarAvisos()
 
     raiz.addView(topo, FrameLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(MainActivity.TOPO_PALCO) })

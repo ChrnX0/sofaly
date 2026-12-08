@@ -672,7 +672,7 @@
     <string name="pr_limpar_tudo">Rensa alla</string>
     <!-- Catch-up TV, aspect ratio and speed (11/11/2026) -->
     <string name="tvv_abrir">Catch-up: tidigare program</string>
-    <string name="tvv_titulo">Catch-up · %1$s</string>
+    <string name="tvv_titulo">Se i efterhand · %1$s</string>
     <string name="tvv_do_inicio">Nu · börja om: %1$s</string>
     <string name="tvv_carregando">Hämtar tidigare program…</string>
     <string name="tvv_sem_resposta">Servern svarade inte. Försök igen om en stund.</string>

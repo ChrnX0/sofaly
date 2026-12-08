@@ -15,7 +15,7 @@ internal class HomeOfflineState {
     var semInternetDesde = 0L
     /** Sem internet confirmada (a pílula está à vista): na cruz, o que depende dela diz "Precisa de internet". */
     var semInternetCruz = false
-    /** A pílula do topo que diz em uma linha o que continua funcionando sem internet (montada em HomeScreenBuild). */
+    /** A pílula do topo que diz em uma linha o que continua funcionando sem internet (montada em HomeAlertPills). */
     lateinit var pilula: android.widget.LinearLayout
     val pronta get() = ::pilula.isInitialized
     lateinit var txt: android.widget.TextView

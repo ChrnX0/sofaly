@@ -91,9 +91,9 @@ object FalhasTv {
     }
 
     /** Caixa com a frase, a causa e o botão (OK conserta, Voltar fecha). */
-    fun mostrar(a: Activity, t: Falhas.Tipo, outroCanal: (() -> Unit)? = null) {
-        if (a.isFinishing) return
-        CaixaTv(a).setTitle(frase(a, t)).setMessage(causa(a, t))
+    fun mostrar(a: Activity, t: Falhas.Tipo, outroCanal: (() -> Unit)? = null): CaixaTv.Janela? {
+        if (a.isFinishing) return null
+        return CaixaTv(a).setTitle(frase(a, t)).setMessage(causa(a, t))
             .setPositiveButton(botao(a, t)) { _, _ -> consertar(a, t, outroCanal) }
             .setNegativeButton(android.R.string.cancel, null)
             .show()

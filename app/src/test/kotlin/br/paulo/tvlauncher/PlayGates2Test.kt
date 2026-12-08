@@ -53,6 +53,13 @@ class PlayGates2Test {
         }
     }
 
+    @Test fun acessoATodosOsArquivosFicaNaPlayDeclarado() {
+        val play = File("src/play/AndroidManifest.xml").readText()
+        val main = File("src/main/AndroidManifest.xml").readText()
+        assertTrue(main.contains("android.permission.MANAGE_EXTERNAL_STORAGE"))
+        assertFalse(Regex("""<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"\s+tools:node="remove"""").containsMatchIn(play))
+    }
+
     @Test fun chaveDoShellPeloClaudeSomeNaPlay() {
         // Na Play a ferramenta executar_shell não existe: a linha das Configurações seria uma chave que não liga nada.
         assertFalse(PlayPolicy.mcpToolAllowed("executar_shell", play = true))
