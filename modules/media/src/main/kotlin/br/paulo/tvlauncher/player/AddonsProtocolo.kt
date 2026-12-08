@@ -241,7 +241,20 @@ object AddonsProtocolo {
      */
     fun urlDeMidiaPermitida(u: String): Boolean {
         if (!(u.startsWith("https://") || u.startsWith("http://"))) return false
-        return !br.paulo.tvlauncher.cast.CastCompat.isPrivateHost(u.lowercase())
+        val minusculo = u.lowercase()
+        return !br.paulo.tvlauncher.cast.CastCompat.isPrivateHost(minusculo) && !emCgnat(minusculo)
+    }
+
+    /**
+     * 100.64.0.0/10 (CGNAT, RFC 6598): é onde moram os endereços do Tailscale, que a própria TV usa no túnel do MCP; um
+     * add-on não pode mandar a TV buscar coisa dos outros aparelhos da tailnet do dono. `CastCompat.isPrivateHost` não
+     * cobre esta faixa (o Cast a trata como internet), por isso a checagem fica aqui. Aceita as formas curtas e em
+     * hexa/octal que `CastCompat.ipv4Valor` entende. Pura.
+     */
+    fun emCgnat(urlMinuscula: String): Boolean {
+        val host = br.paulo.tvlauncher.cast.CastCompat.hostOf(urlMinuscula) ?: return false
+        val n = br.paulo.tvlauncher.cast.CastCompat.ipv4Valor(host) ?: return false
+        return (n ushr 22) == 0x191L   // 100.64.0.0/10 = 0x64400000..0x647FFFFF
     }
 
     /** Cabeçalhos que um addon pode pedir: nunca os que mexem com sessão ou destino (Cookie, Host, Authorization...). */

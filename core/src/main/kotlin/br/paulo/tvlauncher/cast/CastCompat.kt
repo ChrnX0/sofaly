@@ -102,6 +102,9 @@ object CastCompat {
         return ipv4Antigo(host)?.let { (it ushr 16) == 0xA9FEL } ?: false
     }
 
+    /** O IPv4 do host como número de 32 bits (decimal, hexa, octal, 2 ou 3 partes), ou null se não for IPv4. */
+    fun ipv4Valor(host: String): Long? = ipv4Antigo(host)
+
     /**
      * Formas que o navegador e o `inet_aton` aceitam e o teste acima não via: partes em hexa (`0x7f.1`), octal (`0177.0.0.1`)
      * e de 2 ou 3 partes (`127.1`, `127.0.1`). Todas chegam a 127.0.0.1 numa conexão de verdade, então o alvo "local" passava
