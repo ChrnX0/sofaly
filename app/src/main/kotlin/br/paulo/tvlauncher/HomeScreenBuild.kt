@@ -349,13 +349,13 @@ internal fun MainActivity.montarTela(): View {
     pilulas.avisos.addView(pilulas.contagem, lpPilula())
     // Ideia 88: "Sem internet · Funcionam: pendrive, Na rede, Gravações". Primeira da cápsula (é o que mais importa
     // quando aparece). OK abre o Diagnóstico, que explica a queda em uma frase. Ver avaliarSemInternet.
-    txtSemInternet = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
-    pilulaSemInternet = pilula(IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO), vidro = false).apply {
+    semRede.txt = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
+    semRede.pilula = pilula(IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO), vidro = false).apply {
         visibility = View.GONE
-        addView(txtSemInternet)
+        addView(semRede.txt)
         setOnClickListener { startActivity(Intent(this@montarTela, DiagnosticoActivity::class.java)) }
     }
-    pilulas.avisos.addView(pilulaSemInternet, 0, lpPilula())
+    pilulas.avisos.addView(semRede.pilula, 0, lpPilula())
     // Status do seu serviço (HomeCards): só aparece quando um endereço cadastrado para de responder. OK mostra todos.
     pilulas.txtServico = texto(Estilo.Leitura.DICA, Estilo.ATENCAO, fonteUi).apply { includeFontPadding = false }
     pilulas.servico = pilula(IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO), vidro = false).apply {

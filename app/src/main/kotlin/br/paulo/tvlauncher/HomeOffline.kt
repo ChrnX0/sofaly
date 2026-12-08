@@ -45,14 +45,14 @@ internal fun MainActivity.estadoInternet(): Pair<Boolean, Boolean> {
 
 internal fun MainActivity.avaliarSemInternet() {
     ui.removeCallbacks(tarefaSemInternet)
-    if (isDestroyed || !semInternetPronta) return
+    if (isDestroyed || !semRede.pronta) return
     val (internet, local) = estadoInternet()
     if (internet) {
         semRede.semInternetDesde = 0L
         if (semRede.semInternetCruz) { semRede.semInternetCruz = false; atualizarCruz() }
-        if (pilulaSemInternet.visibility != View.GONE) {
-            if (pilulaSemInternet.hasFocus()) focoPadrao()
-            pilulaSemInternet.visibility = View.GONE
+        if (semRede.pilula.visibility != View.GONE) {
+            if (semRede.pilula.hasFocus()) focoPadrao()
+            semRede.pilula.visibility = View.GONE
             atualizarAvisos()
         }
         return
@@ -80,8 +80,8 @@ internal fun MainActivity.avaliarSemInternet() {
         ui.post {
             if (isDestroyed || estadoInternet().first) return@post
             // A mesma frase de 1 min atrás não é texto novo (cada setText avisa o leitor de tela).
-            if (txtSemInternet.text.toString() != frase) txtSemInternet.text = frase
-            pilulaSemInternet.visibility = View.VISIBLE
+            if (semRede.txt.text.toString() != frase) semRede.txt.text = frase
+            semRede.pilula.visibility = View.VISIBLE
             if (!semRede.semInternetCruz) { semRede.semInternetCruz = true; atualizarCruz() }
             atualizarAvisos()
         }
