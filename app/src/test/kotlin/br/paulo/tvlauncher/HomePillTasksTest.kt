@@ -8,7 +8,8 @@ import org.junit.Test
 class HomePillTasksTest {
     private val main get() = CodeSource.file("MainActivity.kt").readText()
     // O par liga/solta do onResume/onPause mora em HomeForegroundTasks (08/12/2026): o ciclo de vida é a soma dos dois.
-    private val home get() = main + "\n" + CodeSource.file("HomeForegroundTasks.kt").readText()
+    // O corpo do onDestroy mora em HomeStopDestroy (08/12/2026).
+    private val home get() = main + "\n" + CodeSource.file("HomeForegroundTasks.kt").readText() + "\n" + CodeSource.file("HomeStopDestroy.kt").readText()
     private val antigos = listOf("tarefaTimer", "vigiaTocando", "tarefaTocando", "ouvinteAlarmes", "ouvinteTimer")
 
     @Test fun aMainActivityNaoDeclaraAsTarefasDasPilulas() {

@@ -25,6 +25,6 @@ class HomePreviewTasksTest {
         assertTrue(previa.contains("ui.removeCallbacks(tarefasPrevia.congelar)"))
         assertTrue(previa.contains("ui.removeCallbacks(tarefasPrevia.tarefa)"))
         assertTrue(home.contains("Extras.ouvir(this, tarefasPrevia.ouvinteAjuste)"))
-        assertTrue(home.contains("Extras.parar(this, tarefasPrevia.ouvinteAjuste)"))
+        assertTrue(CodeSource.file("HomeStopDestroy.kt").readText().contains("Extras.parar(this, tarefasPrevia.ouvinteAjuste)"))   // corpo do onDestroy
     }
 }
