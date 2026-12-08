@@ -21,6 +21,12 @@ import br.paulo.tvlauncher.resources.R
  * foco nem toque (as teclas seguem para quem está embaixo), e sai um pouco depois do 1º quadro da nossa HOME.
  * Thread própria com Looper: a fila principal está cheia no boot e a janela é dela até sair (addView/removeView na
  * mesma thread); a thread termina junto.
+ *
+ * Reboot da v491728 (#1582, 08/12): posta depois das conferências do pedido cedo (dono, prefs, launcherx), a cortina
+ * chegou em 2,34 s e o Google desenhou em 1,64 s: ~0,8 s de Google na tela. Agora ela começa no attachBaseContext do app
+ * (antes dos ContentProviders e do onCreate) e decide sozinha, na thread dela: só a 1ª vez do processo em cada boot
+ * (marca própria, sem disputar a do pedido cedo). As conferências continuam no pedido cedo; se ele desiste (HOME
+ * devolvida ao Google, launcherx desligado, sem dono), chama [cancel] e a cortina sai.
  */
 object BootCurtain {
     private const val TAG = "TvLauncher.Cortina"
@@ -29,18 +35,29 @@ object BootCurtain {
     /** Depois do 1º quadro: a transição de abertura da nossa tarefa (~0,5 s) ainda mostra a de baixo. */
     const val FOLGA_MS = 700L
 
-    @Volatile private var mostrada = false
+    private const val PREFS = "boot_cortina"
+    private const val CHAVE_BOOT = "boot"
 
+    @Volatile private var mostrada = false
+    @Volatile private var cancelada = false
+    @Volatile private var fila: Handler? = null
+
+    /**
+     * Começa a cortina (só pede a thread: o resto roda nela). [ctx] pode ser o contexto base do attachBaseContext, quando
+     * o applicationContext ainda não existe.
+     */
     fun show(ctx: Context) {
-        val app = ctx.applicationContext
-        if (mostrada || !Settings.canDrawOverlays(app)) return
+        if (mostrada) return
         mostrada = true
         val fio = HandlerThread("cortina-boot").apply { start() }
         val h = Handler(fio.looper)
+        fila = h
         h.post {
-            val wm = app.getSystemService(WindowManager::class.java)
-            val v = View(app).apply {
-                setBackgroundColor(app.getColor(R.color.one_fundo))
+            StartupTrace.marcar("cortina_inicio")
+            if (cancelada || !Settings.canDrawOverlays(ctx) || !primeiraNoBoot(ctx)) { fio.quitSafely(); return@post }
+            val wm = ctx.getSystemService(WindowManager::class.java)
+            val v = View(ctx).apply {
+                setBackgroundColor(ctx.getColor(R.color.one_fundo))
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS   // o leitor não fala dela
             }
             try {
@@ -51,14 +68,36 @@ object BootCurtain {
                 fio.quitSafely()
                 return@post
             }
-            AfterFirstFrame.run(TETO_MS) {
-                h.postDelayed({
+            val tirar: () -> Unit = {
+                if (v.isAttachedToWindow) {
                     try { wm.removeView(v) } catch (e: Exception) { Log.w(TAG, "não tirou a cortina: $e") }
-                    StartupTrace.marcar("cortina_tirada")
-                    fio.quitSafely()
-                }, FOLGA_MS)
+                    StartupTrace.marcar(if (cancelada) "cortina_cancelada" else "cortina_tirada")
+                }
+                fio.quitSafely()
             }
+            if (cancelada) { tirar(); return@post }
+            pendente = tirar
+            AfterFirstFrame.run(TETO_MS) { h.postDelayed(tirar, FOLGA_MS) }
         }
+    }
+
+    @Volatile private var pendente: (() -> Unit)? = null
+
+    /** O pedido cedo desistiu (a HOME não vai ser a nossa): a cortina sai já, ou nem entra. */
+    fun cancel() {
+        cancelada = true
+        val h = fila ?: return
+        h.post { pendente?.invoke() }
+    }
+
+    /** Só a 1ª abertura do processo em cada boot (um launcher que renasce no mesmo boot não cobre a tela de ninguém). */
+    private fun primeiraNoBoot(ctx: Context): Boolean {
+        val boot = try { Settings.Global.getInt(ctx.contentResolver, Settings.Global.BOOT_COUNT, -1) } catch (_: Exception) { -1 }
+        if (boot < 0) return false
+        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (p.getInt(CHAVE_BOOT, -1) == boot) return false
+        p.edit().putInt(CHAVE_BOOT, boot).apply()
+        return true
     }
 
     /** A janela: tela cheia, opaca, por cima das telas, sem foco nem toque e sem animação de entrada (BootCurtainTest). */
