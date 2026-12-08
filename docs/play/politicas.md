@@ -1,5 +1,11 @@
 # Versão da Play enxuta (decisão do Paulo, 18/11/2026)
 
+> **Atenção (08/12/2026):** este arquivo descreve a Play ENXUTA (decisão de 18/11, trocada em 07/12 pela versão COMPLETA).
+> O que vale hoje é `core/.../PlayPolicy.kt` (KEPT_ON_PLAY) e, para a ficha e o Data safety completos, os arquivos
+> `play-loja/{ficha-completa-en-pt,data-safety-completo,riscos-play-completo}.md` nos arquivos do projeto.
+> Onde este texto disser que IPTV, add-ons de stream, leitura do código de pareamento, virar dono pela TV, Shizuku oficial,
+> delegação do Device Owner, TV ao vivo oficial ou congelar como dono NÃO existem na Play, está desatualizado.
+
 O que pode derrubar o app na Play não vai no pacote da Play (`-Pplay`). A Sala e o APK do site não mudam: rodam o
 mesmo app com tudo liberado (o "Extras"). Ponto único no código: `PlayPolicy.kt` (testes em `PlayPolicyTest`).
 Estudo com fontes: https://claude.ai/artifact/YZ254JNVm2MVFdguRvj4Jp
