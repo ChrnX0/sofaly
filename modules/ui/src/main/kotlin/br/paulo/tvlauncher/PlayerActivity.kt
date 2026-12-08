@@ -439,10 +439,15 @@ class PlayerActivity : Activity() {
         }
         // Algumas listas exigem um User-Agent próprio por canal: por isso a fábrica é montada a cada troca.
         val dados = PlayerEngine.data(this, userAgent = c.agenteUsuario, readTimeoutMs = 15_000)
-        val item = MediaItem.Builder().setUri(if (deGravacao) FonteGravacao.URI else FormatoAoVivo.aplicar(this, url)).apply {
+        val endereco = if (deGravacao) FonteGravacao.URI else FormatoAoVivo.aplicar(this, url)
+        val item = MediaItem.Builder().setUri(endereco).apply {
             // A gravação é sempre MPEG-TS (o gravador emenda os pedaços do HLS).
             if (deGravacao) setMimeType(MimeTypes.VIDEO_MP2T)
-            else if (PlayerEngine.isHls(url)) setMimeType(MimeTypes.APPLICATION_M3U8)
+            else if (PlayerEngine.isHls(endereco)) {
+                // Servidor que entrega MPEG-TS direto no .m3u8 (FormatoAoVivo.tsDireto): sem HLS forçado, abre como TS.
+                if (FormatoAoVivo.tsDireto(this@PlayerActivity, endereco)) setMimeType(MimeTypes.VIDEO_MP2T)
+                else setMimeType(MimeTypes.APPLICATION_M3U8)
+            }
             // O que a sessão de mídia mostra: o canal e, se o guia souber, o programa de agora.
             val agora = System.currentTimeMillis()
             val prog = c.guiaId.takeIf { it.isNotEmpty() }?.let { guia.proximos(it, agora, 1) }?.firstOrNull()?.takeIf { agora >= it.inicio }
@@ -524,6 +529,14 @@ class PlayerActivity : Activity() {
                 p.seekToDefaultPosition(); p.prepare(); return
             }
             val c = atual ?: return
+            // O .m3u8 chegou mas não é playlist (o proxy manda MPEG-TS direto): lembra o servidor e toca de novo como TS.
+            val aberto = FormatoAoVivo.aplicar(this@PlayerActivity, tocando?.url ?: c.url)
+            if (arquivo == null && !deGravacao && PlayerEngine.isHls(aberto) &&
+                FormatoAoVivo.cabecalhoNaoEHls(erro) && !FormatoAoVivo.tsDireto(this@PlayerActivity, aberto)) {
+                FormatoAoVivo.lembrarTsDireto(this@PlayerActivity, aberto)
+                tocar(c, aberto)
+                return
+            }
             // O provedor recusou (401/403/512): pedir de novo logo agrava o bloqueio. Para, libera a conexão e tenta UMA vez
             // depois de 60 s; a segunda recusa encerra com o aviso. Sem variantes nem reserva (é a mesma conta).
             if (arquivo == null && !deGravacao && LiveRecusa.recusa(VodLoadPolicy.httpStatus(erro))) {

@@ -36,4 +36,14 @@ class IptvTesteTest {
         assertTrue(f.contains("e.javaClass.simpleName"))
         assertFalse("o log não leva a URL", Regex("""Log\.[a-z]\(TAG,[^\n]*(\burl\b|\bu\b)""").containsMatchIn(f))
     }
+
+    @Test fun inicioDoCorpo_dizSePlaylistTsOuOutro_semTextoDoCorpo() {
+        assertEquals("playlist (23 45 58 54 4d 33 55 0a)", IptvTeste.inicioDe("#EXTM3U\nhttp://u:p@x".toByteArray()))
+        assertEquals("mpegts (47 40 11 10)", IptvTeste.inicioDe(byteArrayOf(0x47, 0x40, 0x11, 0x10)))
+        assertTrue(IptvTeste.inicioDe("<html>".toByteArray())!!.startsWith("outro"))
+        assertEquals(null, IptvTeste.inicioDe(ByteArray(0)))
+        assertEquals("application/vnd.apple.mpegurl", IptvTeste.tipoDe("Application/vnd.apple.mpegurl; charset=utf-8"))
+        val l = IptvTeste.linha(IptvTeste.Resultado("m3u8", 200, "h.exemplo", 5, null, "video/mp2t", "mpegts (47 40)"))
+        assertEquals("m3u8: HTTP 200, host h.exemplo, 5 ms, tipo video/mp2t, início mpegts (47 40)", l)
+    }
 }
