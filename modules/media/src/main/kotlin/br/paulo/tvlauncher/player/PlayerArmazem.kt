@@ -85,10 +85,21 @@ object PlayerArmazem {
      */
     fun fontesParaBackup(ctx: Context): List<FonteTv>? = if (!contasExistem()) emptyList() else fontesOuNull(ctx)
 
+    private class ContasLidas(val caminho: String, val data: Long, val tamanho: Long, val fontes: java.lang.ref.SoftReference<List<FonteTv>>)
+    @Volatile private var contasLidas: ContasLidas? = null
+
     /** As contas; null se o arquivo existe mas não deu para ler (Keystore fora, arquivo estragado). */
     private fun fontesOuNull(ctx: Context): List<FonteTv>? {
         val f = arquivoContas(ctx)
         if (!f.exists()) return emptyList()
+        // Decifrar com o Keystore custava ~0,5 s a cada abertura da TV na Sala (#1595): guarda a lista lida enquanto o
+        // arquivo (caminho, data, tamanho) for o mesmo; mudou a conta, o arquivo muda e lê de novo. SoftReference.
+        val data = f.lastModified(); val tamanho = f.length()
+        contasLidas?.takeIf { it.caminho == f.path && it.data == data && it.tamanho == tamanho }?.fontes?.get()?.let { return it }
+        return lerContas(f)?.also { contasLidas = ContasLidas(f.path, data, tamanho, java.lang.ref.SoftReference(it)) }
+    }
+
+    private fun lerContas(f: File): List<FonteTv>? {
         val o = runCatching { JSONObject(f.readText()) }.getOrNull() ?: return null
         val dados = o.optString("dados").ifEmpty { return null }
         val iv = o.optString("iv").ifEmpty { return null }
