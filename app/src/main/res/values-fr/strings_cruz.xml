@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Suivre le jeu (%1$s)</string>
     <string name="cruz_icone_de">Icône : %1$s</string>
     <string name="strip_selo_ao_vivo">EN DIRECT</string>
+    <string name="cruz_paraver">À voir</string>
+    <string name="cruz_paraver_n">%1$d à voir</string>
 </resources>

@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Segui il set (%1$s)</string>
     <string name="cruz_icone_de">Icona: %1$s</string>
     <string name="strip_selo_ao_vivo">IN DIRETTA</string>
+    <string name="cruz_paraver">Da vedere</string>
+    <string name="cruz_paraver_n">%1$d da vedere</string>
 </resources>

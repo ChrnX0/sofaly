@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">За набором (%1$s)</string>
     <string name="cruz_icone_de">Значок: %1$s</string>
     <string name="strip_selo_ao_vivo">НАЖИВО</string>
+    <string name="cruz_paraver">Подивитися пізніше</string>
+    <string name="cruz_paraver_n">%1$d у списку</string>
 </resources>

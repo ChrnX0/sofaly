@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Urmează setul (%1$s)</string>
     <string name="cruz_icone_de">Pictogramă: %1$s</string>
     <string name="strip_selo_ao_vivo">LIVE</string>
+    <string name="cruz_paraver">De văzut</string>
+    <string name="cruz_paraver_n">%1$d de văzut</string>
 </resources>

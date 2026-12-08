@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Het pakket volgen (%1$s)</string>
     <string name="cruz_icone_de">Pictogram: %1$s</string>
     <string name="strip_selo_ao_vivo">LIVE</string>
+    <string name="cruz_paraver">Kijklijst</string>
+    <string name="cruz_paraver_n">%1$d om te kijken</string>
 </resources>

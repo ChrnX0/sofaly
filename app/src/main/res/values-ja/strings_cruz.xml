@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">セットに合わせる（%1$s）</string>
     <string name="cruz_icone_de">アイコン：%1$s</string>
     <string name="strip_selo_ao_vivo">ライブ</string>
+    <string name="cruz_paraver">あとで見る</string>
+    <string name="cruz_paraver_n">%1$d 件</string>
 </resources>

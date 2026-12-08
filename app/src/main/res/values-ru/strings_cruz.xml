@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">Как в наборе (%1$s)</string>
     <string name="cruz_icone_de">Значок: %1$s</string>
     <string name="strip_selo_ao_vivo">ПРЯМОЙ ЭФИР</string>
+    <string name="cruz_paraver">Посмотреть позже</string>
+    <string name="cruz_paraver_n">%1$d в списке</string>
 </resources>

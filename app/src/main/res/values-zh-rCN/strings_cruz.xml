@@ -86,4 +86,6 @@
     <string name="cruz_icone_seguir">跟随图标组（%1$s）</string>
     <string name="cruz_icone_de">图标：%1$s</string>
     <string name="strip_selo_ao_vivo">直播</string>
+    <string name="cruz_paraver">待看</string>
+    <string name="cruz_paraver_n">%1$d 部待看</string>
 </resources>
