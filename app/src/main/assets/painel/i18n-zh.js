@@ -1,5 +1,14 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"门铃提醒：门铃响起时，在正在播放的内容上方显示摄像头画面（需要 Home Assistant）",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"陌生人提醒：摄像头发现陌生人时，在正在播放的内容上方显示摄像头画面（需要 Home Assistant）",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"家庭警报提醒：警报响起时，在正在播放的内容上方显示通知（需要 Home Assistant）",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"陌生人传感器（例如 binary_sensor.door_person）",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"家庭警报（例如 alarm_control_panel.home）",
+"Salvar avisos de segurança":"保存安全提醒",
+"Avisos de segurança":"安全提醒",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"摄像头发现陌生人或警报响起时，在电视上最上层显示吗？",
+"Avisos de segurança salvos.":"安全提醒已保存。",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly 尚无权访问所有文件。请在电视上打开“设置 › U 盘和存储”并允许。",
 "Despertador":"闹钟",
 "Casa":"家",

@@ -1,5 +1,14 @@
 // Painel em id (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Peringatan bel pintu: menampilkan kamera di atas yang sedang diputar saat bel berbunyi (perlu Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Peringatan orang tak dikenal: menampilkan kamera di atas yang sedang diputar saat melihat orang asing (perlu Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Peringatan alarm rumah: menampilkan pemberitahuan di atas yang sedang diputar saat alarm berbunyi (perlu Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Sensor orang tak dikenal (mis. binary_sensor.pintu_orang)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Alarm rumah (mis. alarm_control_panel.rumah)",
+"Salvar avisos de segurança":"Simpan peringatan keamanan",
+"Avisos de segurança":"Peringatan keamanan",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Tampilkan di TV, di atas segalanya, saat kamera melihat orang asing atau alarm berbunyi?",
+"Avisos de segurança salvos.":"Peringatan keamanan disimpan.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly belum memiliki akses ke semua file. Di TV, buka Pengaturan › Drive USB dan penyimpanan lalu izinkan.",
 "Despertador":"Alarm",
 "Casa":"Rumah",

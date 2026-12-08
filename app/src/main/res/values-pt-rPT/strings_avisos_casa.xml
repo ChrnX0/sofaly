@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Aviso da campainha: mostra a câmara por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">Aviso de pessoa desconhecida: mostra a câmara por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)</string>
+    <string name="casa_aviso_pessoa">Pessoa desconhecida</string>
+    <string name="casa_aviso_pessoa_det">A câmara viu alguém que não conhece</string>
+    <string name="casa_aviso_alarme">Alarme disparado</string>
+    <string name="casa_aviso_alarme_det">O alarme da casa disparou</string>
+    <string name="casa_aviso_dlg_titulo">Avisos de segurança por cima das aplicações</string>
+    <string name="casa_aviso_dlg_corpo">Este aviso aparece por cima do que está a ver, até de um filme, e toca um som. Só funciona com o serviço de acessibilidade ligado e um sensor do Home Assistant escolhido no painel web. Pode desligá-lo aqui quando quiser.</string>
+    <string name="casa_aviso_dlg_ligar">Ligar</string>
+</resources>

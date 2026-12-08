@@ -1,5 +1,14 @@
 // Painel em ru (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Оповещение о звонке: показывает камеру поверх того, что идёт на экране, когда звонят в дверь (нужен Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Оповещение о незнакомце: показывает камеру поверх того, что идёт на экране, когда она видит чужого (нужен Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Оповещение о сигнализации: показывает уведомление поверх того, что идёт на экране, когда срабатывает сигнализация (нужен Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Датчик незнакомого человека (напр. binary_sensor.dver_chelovek)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Сигнализация дома (напр. alarm_control_panel.dom)",
+"Salvar avisos de segurança":"Сохранить оповещения безопасности",
+"Avisos de segurança":"Оповещения безопасности",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Показывать на ТВ поверх всего, когда камера видит чужого или срабатывает сигнализация?",
+"Avisos de segurança salvos.":"Оповещения безопасности сохранены.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"У Sofaly пока нет доступа ко всем файлам. На телевизоре откройте Настройки › USB-накопитель и память и разрешите доступ.",
 "Despertador":"Будильник",
 "Casa":"Дом",

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Aviso del timbre: muestra la cámara sobre lo que se esté viendo cuando suena el timbre (necesita Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">Aviso de persona desconocida: muestra la cámara sobre lo que se esté viendo cuando detecta a un extraño (necesita Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">Aviso de la alarma de casa: muestra un aviso sobre lo que se esté viendo cuando suena la alarma (necesita Home Assistant)</string>
+    <string name="casa_aviso_pessoa">Persona desconocida</string>
+    <string name="casa_aviso_pessoa_det">La cámara vio a alguien que no conoce</string>
+    <string name="casa_aviso_alarme">Alarma activada</string>
+    <string name="casa_aviso_alarme_det">Se activó la alarma de la casa</string>
+    <string name="casa_aviso_dlg_titulo">Avisos de seguridad sobre otras apps</string>
+    <string name="casa_aviso_dlg_corpo">Este aviso aparece sobre lo que estés viendo, incluso una película, y suena un sonido. Solo funciona con el servicio de accesibilidad activado y un sensor de Home Assistant elegido en el panel web. Puedes desactivarlo aquí cuando quieras.</string>
+    <string name="casa_aviso_dlg_ligar">Activar</string>
+</resources>

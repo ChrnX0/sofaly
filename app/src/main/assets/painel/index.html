@@ -1032,6 +1032,11 @@
           <input id="casaCamera" type="text" maxlength="120" placeholder="Câmera (ex.: camera.porta)" aria-label="Câmera">
           <button type="submit" class="botao-secundario">Salvar campainha</button>
         </form>
+        <form id="formAvisos" autocomplete="off">
+          <input id="casaPessoa" type="text" maxlength="120" placeholder="Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)" aria-label="Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)">
+          <input id="casaAlarme" type="text" maxlength="120" placeholder="Alarme da casa (ex.: alarm_control_panel.casa)" aria-label="Alarme da casa (ex.: alarm_control_panel.casa)">
+          <button type="submit" class="botao-secundario">Salvar avisos de segurança</button>
+        </form>
         <p id="statusCasa" class="aviso" hidden></p>
       </div>
       <div class="cartao" id="cartaoCenas">

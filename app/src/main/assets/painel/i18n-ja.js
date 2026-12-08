@@ -1,5 +1,14 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"ドアベルの通知: ドアベルが鳴ると、再生中の画面の上にカメラ映像を表示します（Home Assistant が必要）",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"知らない人の通知: カメラが見知らぬ人を見つけると、再生中の画面の上にカメラ映像を表示します（Home Assistant が必要）",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"ホームアラームの通知: アラームが鳴ると、再生中の画面の上にお知らせを表示します（Home Assistant が必要）",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"知らない人のセンサー（例: binary_sensor.genkan_person）",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"ホームアラーム（例: alarm_control_panel.home）",
+"Salvar avisos de segurança":"セキュリティ通知を保存",
+"Avisos de segurança":"セキュリティ通知",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"カメラが見知らぬ人を見つけたときやアラームが鳴ったとき、テレビの最前面に表示しますか？",
+"Avisos de segurança salvos.":"セキュリティ通知を保存しました。",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofalyはまだすべてのファイルにアクセスできません。テレビで［設定］›［USBドライブとストレージ］を開いて許可してください。",
 "Despertador":"アラーム",
 "Casa":"ホーム",

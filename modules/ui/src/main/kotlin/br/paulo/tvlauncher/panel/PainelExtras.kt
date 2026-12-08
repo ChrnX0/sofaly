@@ -31,6 +31,7 @@ import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.PedidoIa
 import br.paulo.tvlauncher.network.AcordarPc
 import br.paulo.tvlauncher.network.CasaHA
+import br.paulo.tvlauncher.network.HouseAlerts
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.ConsumoRedeTv
 import br.paulo.tvlauncher.network.DiarioDns
@@ -358,6 +359,7 @@ object PainelExtras {
             get && rota == "casa" -> {
                 val o = JSONObject().put("configurado", CasaHA.configurado(app)).put("endereco", CasaHA.endereco(app) ?: JSONObject.NULL)
                     .put("campainha", CasaHA.texto(app, CasaHA.CHAVE_CAMPAINHA)).put("camera", CasaHA.texto(app, CasaHA.CHAVE_CAMERA))
+                    .put("pessoa", CasaHA.entidadeDoAviso(app, HouseAlerts.Tipo.PESSOA)).put("alarme", CasaHA.entidadeDoAviso(app, HouseAlerts.Tipo.ALARME))
                 if (CasaHA.configurado(app)) try {
                     o.put("aparelhos", JSONArray().apply { CasaHA.listar(app).forEach { put(it.json()) } })
                 } catch (e: CasaHA.Erro) { o.put("erroCasa", e.message) }
@@ -372,6 +374,15 @@ object PainelExtras {
             post && rota == "casa/campainha" -> {
                 if (!elevada) return pin()
                 CasaHA.configurarCampainha(app, corpo?.optString("sensor")?.trim() ?: "", corpo?.optString("camera")?.trim() ?: "")?.let { return erro(400, it) }
+                ok()
+            }
+            post && rota == "casa/avisos" -> {   // pessoa desconhecida e alarme da casa (HouseAlerts); o interruptor de cada um é uma chave de Extras
+                if (!elevada) return pin()
+                CasaHA.configurarAvisos(app, mapOf(
+                    HouseAlerts.Tipo.PESSOA to (corpo?.optString("pessoa")?.trim() ?: ""),
+                    HouseAlerts.Tipo.ALARME to (corpo?.optString("alarme")?.trim() ?: ""),
+                ))?.let { return erro(400, it) }
+                PainelArmazem.registrar(app, ip, "casa: avisos de segurança", "ok")
                 ok()
             }
             post && rota == "casa/esquecer" -> {

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">ドアベルの通知: ドアベルが鳴ると、再生中の画面の上にカメラ映像を表示します（Home Assistant が必要）</string>
+    <string name="extras_AVISO_PESSOA">知らない人の通知: カメラが見知らぬ人を見つけると、再生中の画面の上にカメラ映像を表示します（Home Assistant が必要）</string>
+    <string name="extras_AVISO_ALARME">ホームアラームの通知: アラームが鳴ると、再生中の画面の上にお知らせを表示します（Home Assistant が必要）</string>
+    <string name="casa_aviso_pessoa">知らない人</string>
+    <string name="casa_aviso_pessoa_det">カメラが知らない人を見つけました</string>
+    <string name="casa_aviso_alarme">アラームが作動しました</string>
+    <string name="casa_aviso_alarme_det">ホームアラームが作動しました</string>
+    <string name="casa_aviso_dlg_titulo">他のアプリの上に表示するセキュリティ通知</string>
+    <string name="casa_aviso_dlg_corpo">この通知は、映画を含め見ているものの上に表示され、音が鳴ります。ユーザー補助サービスがオンで、ウェブパネルで Home Assistant のセンサーを選んでいる場合のみ動作します。ここからいつでもオフにできます。</string>
+    <string name="casa_aviso_dlg_ligar">オンにする</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Csengő-értesítés: a lejátszott tartalom fölött mutatja a kamerát, amikor csöngetnek (Home Assistant kell hozzá)</string>
+    <string name="extras_AVISO_PESSOA">Ismeretlen személy értesítés: a lejátszott tartalom fölött mutatja a kamerát, ha idegent lát (Home Assistant kell hozzá)</string>
+    <string name="extras_AVISO_ALARME">Házriasztó-értesítés: a lejátszott tartalom fölött értesítést mutat, ha megszólal a riasztó (Home Assistant kell hozzá)</string>
+    <string name="casa_aviso_pessoa">Ismeretlen személy</string>
+    <string name="casa_aviso_pessoa_det">A kamera olyat látott, akit nem ismer</string>
+    <string name="casa_aviso_alarme">Riasztás megszólalt</string>
+    <string name="casa_aviso_alarme_det">Megszólalt a ház riasztója</string>
+    <string name="casa_aviso_dlg_titulo">Biztonsági értesítések más alkalmazások fölött</string>
+    <string name="casa_aviso_dlg_corpo">Ez az értesítés megjelenik minden fölött, amit nézel, filmet is, és hangot ad. Csak bekapcsolt kisegítő szolgáltatással és a webes panelen kiválasztott Home Assistant-érzékelővel működik. Itt bármikor kikapcsolhatod.</string>
+    <string name="casa_aviso_dlg_ligar">Bekapcsolás</string>
+</resources>

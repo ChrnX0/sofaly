@@ -16,6 +16,7 @@ import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.NaoPerturbe
+import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.home.IconeCard
 import br.paulo.tvlauncher.privilege.JanelaNaFrente
@@ -420,6 +421,27 @@ object CasaHA {
         return null
     }
 
+    /**
+     * Avisos de segurança (HouseAlerts): o id da entidade de cada tipo ([sensores] = tipo -> id; vazio desliga o tipo).
+     * Tudo ou nada: se um id é inválido nenhum é gravado. A campainha continua em [configurarCampainha].
+     */
+    fun configurarAvisos(ctx: Context, sensores: Map<HouseAlerts.Tipo, String>, camera: String? = null): String? {
+        for ((t, id) in sensores) if (!HouseAlerts.idValido(t, id)) return txt(R.string.casa_err_sensor)
+        if (camera != null && camera.isNotEmpty() && !(idValido(camera) && camera.startsWith("camera."))) return txt(R.string.casa_err_camera)
+        prefs(ctx).edit().apply {
+            sensores.forEach { (t, id) -> putString(t.prefsChave, id) }
+            if (camera != null) putString(CHAVE_CAMERA, camera)
+        }.apply()
+        return null
+    }
+
+    /** A entidade escolhida para o [tipo] (vazio = nenhuma). */
+    fun entidadeDoAviso(ctx: Context, tipo: HouseAlerts.Tipo): String = texto(ctx, tipo.prefsChave)
+
+    /** O [tipo] pode avisar agora: interruptor ligado e entidade escolhida. */
+    fun avisoAtivo(ctx: Context, tipo: HouseAlerts.Tipo): Boolean =
+        HouseAlerts.ativo(tipo, Extras.ligado(ctx, tipo.chave), entidadeDoAviso(ctx, tipo))
+
     fun esquecer(ctx: Context) { prefs(ctx).edit().clear().commit() }
 
     /** Chaves que o Keystore cifrou: não servem em outra instalação (o backup completo leva o token em claro, no cofre). */
@@ -542,7 +564,6 @@ object CasaHA {
     private val ui by lazy { Handler(Looper.getMainLooper()) }
     @Volatile private var rodando = false
     private var ultimoPublicado = ""
-    private val campainha = Campainha()
     private var ultimoEnvio = 0L
     // Uma volta por vez, numa thread só: com o Home Assistant lento (até 15 s por pedido) as voltas não se empilham.
     private val trabalho = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -562,7 +583,7 @@ object CasaHA {
             // só lê as sessões de mídia da própria TV; o POST ao Home Assistant sai só quando algo muda (publicarEstado).
             ui.postDelayed(this, when {
                 !telaAcesa -> 30_000L
-                texto(c, CHAVE_CAMPAINHA).isNotEmpty() -> 3_000L
+                HouseAlerts.Tipo.entries.any { avisoAtivo(c, it) } -> 3_000L
                 configurado(c) -> 5_000L
                 else -> 30_000L
             })
@@ -580,10 +601,29 @@ object CasaHA {
     private fun vigiar(ctx: Context) {
         if (!configurado(ctx)) return
         try { publicarEstado(ctx) } catch (_: Exception) {}
-        val sensor = texto(ctx, CHAVE_CAMPAINHA)
-        if (sensor.isEmpty()) return
-        val estado = try { JSONObject(String(pedir(ctx, "GET", "/api/states/$sensor"))).optString("state") } catch (e: Exception) { return }
-        if (campainha.tocou(estado)) tocouCampainha(ctx)   // o estado já ficou guardado antes de buscar a foto
+        for (tipo in HouseAlerts.Tipo.entries) {
+            // Interruptor desligado: nem pergunta ao Home Assistant, e zera a borda para o próximo "ligar" não disparar por estado velho.
+            if (!avisoAtivo(ctx, tipo)) { bordas[tipo]?.disparou(""); continue }
+            val estado = try { JSONObject(String(pedir(ctx, "GET", "/api/states/${entidadeDoAviso(ctx, tipo)}"))).optString("state") } catch (e: Exception) { continue }
+            val borda = bordas.getOrPut(tipo) { HouseAlerts.Borda(tipo.estadoDisparo) }
+            if (borda.disparou(estado)) {   // o estado já ficou guardado antes de buscar a foto
+                if (tipo == HouseAlerts.Tipo.CAMPAINHA) tocouCampainha(ctx) else dispararSeguranca(ctx, tipo)
+            }
+        }
+    }
+
+    private val bordas = java.util.concurrent.ConcurrentHashMap<HouseAlerts.Tipo, HouseAlerts.Borda>()
+
+    /** Pessoa desconhecida e alarme: foto da câmera (se houver) por cima do que passa, com som e prioridade que atravessa o Não perturbe. */
+    private fun dispararSeguranca(ctx: Context, tipo: HouseAlerts.Tipo) {
+        val camera = texto(ctx, CHAVE_CAMERA)
+        val foto = if (camera.isEmpty()) null else try { fotoCamera(ctx, camera) } catch (e: Exception) { null }
+        val (titulo, texto) = when (tipo) {
+            HouseAlerts.Tipo.PESSOA -> ctx.getString(R.string.casa_aviso_pessoa) to ctx.getString(R.string.casa_aviso_pessoa_det)
+            else -> ctx.getString(R.string.casa_aviso_alarme) to ctx.getString(R.string.casa_aviso_alarme_det)
+        }
+        TvNotice.show(ctx, titulo, texto, 30, sound = true, keepIfScreenOff = false,
+            image = foto?.let { RecadoImagem.decodificar(it) }, priority = NaoPerturbe.Tipo.SEGURANCA)
     }
 
     /** Quando a campainha tocou por último (0 = nunca, desde que o processo subiu): a Ilha da home mostra por alguns minutos. */

@@ -1,5 +1,14 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Upozornění na zvonek: ukáže kameru přes to, co běží, když někdo zazvoní (vyžaduje Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Upozornění na neznámou osobu: ukáže kameru přes to, co běží, když zaznamená cizího člověka (vyžaduje Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Upozornění na alarm domu: ukáže oznámení přes to, co běží, když se spustí alarm (vyžaduje Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Senzor neznámé osoby (např. binary_sensor.dvere_osoba)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Domácí alarm (např. alarm_control_panel.domov)",
+"Salvar avisos de segurança":"Uložit bezpečnostní upozornění",
+"Avisos de segurança":"Bezpečnostní upozornění",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Zobrazit na TV přes všechno, když kamera uvidí cizího člověka nebo se spustí alarm?",
+"Avisos de segurança salvos.":"Bezpečnostní upozornění uložena.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly zatím nemá přístup ke všem souborům. V televizi otevřete Nastavení › USB disk a úložiště a povolte to.",
 "Despertador":"Budík",
 "Casa":"Domov",

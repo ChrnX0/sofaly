@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">초인종 알림: 초인종이 울리면 재생 중인 화면 위에 카메라를 보여 줍니다(Home Assistant 필요)</string>
+    <string name="extras_AVISO_PESSOA">모르는 사람 알림: 카메라가 낯선 사람을 보면 재생 중인 화면 위에 카메라를 보여 줍니다(Home Assistant 필요)</string>
+    <string name="extras_AVISO_ALARME">집 경보 알림: 경보가 울리면 재생 중인 화면 위에 알림을 보여 줍니다(Home Assistant 필요)</string>
+    <string name="casa_aviso_pessoa">모르는 사람</string>
+    <string name="casa_aviso_pessoa_det">카메라가 모르는 사람을 봤어요</string>
+    <string name="casa_aviso_alarme">경보가 울렸어요</string>
+    <string name="casa_aviso_alarme_det">집 경보가 울렸어요</string>
+    <string name="casa_aviso_dlg_titulo">다른 앱 위에 표시되는 보안 알림</string>
+    <string name="casa_aviso_dlg_corpo">이 알림은 영화를 포함해 보고 있는 화면 위에 표시되고 소리가 납니다. 접근성 서비스가 켜져 있고 웹 패널에서 Home Assistant 센서를 골라야 작동합니다. 여기서 언제든 끌 수 있습니다.</string>
+    <string name="casa_aviso_dlg_ligar">켜기</string>
+</resources>

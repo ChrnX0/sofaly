@@ -1,5 +1,14 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"تنبيه الجرس: يعرض الكاميرا فوق ما يُعرض عند رنين الجرس (يحتاج Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"تنبيه شخص غريب: يعرض الكاميرا فوق ما يُعرض عندما ترى الكاميرا غريبًا (يحتاج Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"تنبيه إنذار المنزل: يعرض إشعارًا فوق ما يُعرض عند انطلاق الإنذار (يحتاج Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"حساس الشخص غير المعروف (مثل binary_sensor.door_person)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"إنذار المنزل (مثل alarm_control_panel.home)",
+"Salvar avisos de segurança":"حفظ تنبيهات الأمان",
+"Avisos de segurança":"تنبيهات الأمان",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"عرضها على التلفزيون فوق كل شيء عندما ترى الكاميرا غريبًا أو ينطلق الإنذار؟",
+"Avisos de segurança salvos.":"تم حفظ تنبيهات الأمان.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"ليس لدى Sofaly صلاحية الوصول إلى جميع الملفات بعد. على التلفزيون، افتح الإعدادات › محرك USB والتخزين واسمح بذلك.",
 "Despertador":"المنبّه",
 "Casa":"المنزل",

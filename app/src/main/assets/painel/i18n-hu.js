@@ -1,5 +1,14 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Csengő-értesítés: a lejátszott tartalom fölött mutatja a kamerát, amikor csöngetnek (Home Assistant kell hozzá)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Ismeretlen személy értesítés: a lejátszott tartalom fölött mutatja a kamerát, ha idegent lát (Home Assistant kell hozzá)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Házriasztó-értesítés: a lejátszott tartalom fölött értesítést mutat, ha megszólal a riasztó (Home Assistant kell hozzá)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Ismeretlen személy érzékelője (pl. binary_sensor.ajto_szemely)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Házriasztó (pl. alarm_control_panel.haz)",
+"Salvar avisos de segurança":"Biztonsági értesítések mentése",
+"Avisos de segurança":"Biztonsági értesítések",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Megjelenjen a tévén mindenek fölött, ha a kamera idegent lát vagy megszólal a riasztó?",
+"Avisos de segurança salvos.":"Biztonsági értesítések mentve.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"A Sofaly még nem fér hozzá az összes fájlhoz. A tévén nyisd meg a Beállítások › USB-meghajtó és tárhely részt, és engedélyezd.",
 "Despertador":"Ébresztő",
 "Casa":"Otthon",
