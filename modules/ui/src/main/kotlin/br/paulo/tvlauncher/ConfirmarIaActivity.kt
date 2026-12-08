@@ -17,7 +17,7 @@ import br.paulo.tvlauncher.mcp.PedidoPendente
  * alguém apertar OK aqui, no controle de verdade: o "Executar"/"Sim" só vale quando o clique nasce de um OK de aparelho
  * de entrada real ([TeclaDoControle]). Clique de acessibilidade, `input keyevent` do shell, teclado virtual e aparelho
  * criado depois de a tela abrir são recusados (09/12/2026, Play: a IA nunca confirma a si mesma). Cancelar vale sempre.
- * Vale igual nas builds da Play e de fora: não há ramo por BuildConfig.PLAY.
+ * Vale igual nas builds da Play e de fora: não há ramo por sabor da build.
  *
  * O foco começa em "Cancelar" (o seguro), ◀ ▶ trocam, OK escolhe. Voltar = cancelar. Sem resposta em 3 min, a tela
  * fecha e o pedido vai para as notificações (PedidoPendente). Aberta pela notificação ([PedidoPendente.EXTRA_TARDIO]),
