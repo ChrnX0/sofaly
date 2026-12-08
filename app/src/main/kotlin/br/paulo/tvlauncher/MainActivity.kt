@@ -32,10 +32,8 @@ import br.paulo.tvlauncher.home.FundoVivo
 import br.paulo.tvlauncher.home.HomeCruz
 import br.paulo.tvlauncher.home.HomeAppLoader
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
-import br.paulo.tvlauncher.home.LayoutHome
 import br.paulo.tvlauncher.home.MidiaRecente
 import br.paulo.tvlauncher.home.Organizacao
-import br.paulo.tvlauncher.home.PacoteIcones
 import br.paulo.tvlauncher.home.SplashOverlay
 import br.paulo.tvlauncher.home.SplashRules
 import br.paulo.tvlauncher.home.abrir
@@ -46,10 +44,8 @@ import br.paulo.tvlauncher.home.pedidoDoIntent
 import br.paulo.tvlauncher.network.SemInternet
 import br.paulo.tvlauncher.observer.DesempenhoTv
 import br.paulo.tvlauncher.screensaver.WallpaperPlugins
-import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Fontes
-import br.paulo.tvlauncher.settings.TamanhoTexto
 import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.Eclipse
 import br.paulo.tvlauncher.weather.IconeEclipse
@@ -62,6 +58,7 @@ import br.paulo.tvlauncher.home.sairDaFrente
 import br.paulo.tvlauncher.home.sairDeVista
 import br.paulo.tvlauncher.home.desmontar
 import br.paulo.tvlauncher.home.montarHome
+import br.paulo.tvlauncher.home.recriar
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
@@ -156,16 +153,6 @@ class MainActivity : Activity() {
     /** Quando a HOME saiu da frente (para a volta decidir onde pôr o foco). */
     internal var pausadaEm = 0L
 
-    /** O que, mudando em Configurações, faz a HOME se refazer ao voltar (cartões, cruz, alto contraste 16.3, letra). */
-    internal fun assinaturaDoLayout() = "${LayoutHome.iconesCruz(this)}|${LayoutHome.arteCruz(this)}|" +
-        "${AltoContraste.ligado(this)}|${TamanhoTexto.atual(this)}|${PacoteIcones.versao(this)}|${LayoutHome.iconesTrocados(this)}|" +
-        "${br.paulo.tvlauncher.settings.FontChoice.currentId(this)}|${br.paulo.tvlauncher.settings.ClockStyle.format(this)}|${br.paulo.tvlauncher.settings.ClockStyle.color(this)}|" +
-        "${br.paulo.tvlauncher.settings.CardStyle.assinatura(this)}|${br.paulo.tvlauncher.settings.BackgroundStyle.assinatura(this)}|" +
-        "${br.paulo.tvlauncher.home.AppChannels.mode(this)}|" +   // sem o ritmo da cruz: a barra única não o usa (03/12/2026)
-        "${br.paulo.tvlauncher.home.AllAppsLayout.mode(this)}|${br.paulo.tvlauncher.home.ContinueOption.on(this)}|" +
-        "${br.paulo.tvlauncher.home.WorldOptions.signature(this)}|" +
-        br.paulo.tvlauncher.home.StripHome.options(this).signature() + "|" + br.paulo.tvlauncher.home.StripBackground.choice(this)   // ajuste fino (21/11/2026); Continuar e só ícone (23/11)
-
     override fun onResume() {
         br.paulo.tvlauncher.observer.StartupTrace.marcar("home_onResume")
         super.onResume()
@@ -205,20 +192,6 @@ class MainActivity : Activity() {
      */
     internal var recriarPendente: String? = null
     internal var parada = false
-    internal fun recriar(motivo: String) {
-        if (recriando || isFinishing || isDestroyed) return
-        val acesa = runCatching { getSystemService(android.os.PowerManager::class.java)?.isInteractive }.getOrNull() != false
-        if (!SafeRecreate.homeAgora(parada, acesa)) {
-            if (recriarPendente == null) android.util.Log.i("TvLauncher.Home", "recriar adiado ($motivo): HOME parada ou tela apagada")
-            recriarPendente = motivo
-            return
-        }
-        recriando = true
-        android.util.Log.i("TvLauncher.Home", "recriar: $motivo")
-        br.paulo.tvlauncher.observer.ScreenTrail.marcar("recriar_$motivo", "MainActivity")
-        ui.post { if (!isFinishing && !isDestroyed) recreateOnce() }
-    }
-
     override fun onStop() {
         super.onStop()
         sairDeVista()   // HOME coberta por outra tela (HomeStopDestroy)
