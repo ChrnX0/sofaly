@@ -69,6 +69,7 @@ class NaoPerturbeFluxoTest {
     @Test fun desligadoNuncaSegura() {
         filme()
         Extras.definir(ctx, Extras.Chave.NAO_PERTURBE, false)
+        Extras.definir(ctx, Extras.Chave.NAO_PERTURBE_FILME, false)
         assertFalse(segurar("A"))
     }
 
@@ -126,5 +127,23 @@ class NaoPerturbeFluxoTest {
         JanelaNaFrente.apareceu("com.exemplo.outro")
         NaoPerturbeTv.janela(ctx)
         assertEquals("N5 · N4 · N3 · +2 more", avisos[0].texto)
+    }
+
+    @Test fun deFabricaOFilmeJaSeguraSoOComum() {
+        // sem mexer em nenhuma chave: padrões de fábrica (geral desligada, filme ligado)
+        Extras.definir(ctx, Extras.Chave.NAO_PERTURBE, Extras.Chave.NAO_PERTURBE.padrao)
+        assertTrue(Extras.Chave.NAO_PERTURBE_FILME.padrao)
+        assertFalse(Extras.Chave.NAO_PERTURBE.padrao)
+        filme()
+        assertTrue(segurar("Comum"))
+        assertFalse(segurar("Despertador", NaoPerturbe.Tipo.ALARME))
+        assertFalse(segurar("Campainha", NaoPerturbe.Tipo.CAMPAINHA))
+        assertFalse(segurar("Segurança", NaoPerturbe.Tipo.SEGURANCA))
+        assertFalse(segurar("Oficial", NaoPerturbe.Tipo.ALERTA_OFICIAL))
+    }
+
+    @Test fun deFabricaSemFilmeNadaESegurado() {
+        Extras.definir(ctx, Extras.Chave.NAO_PERTURBE, false)
+        assertFalse(segurar("A"))
     }
 }

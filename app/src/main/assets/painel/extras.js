@@ -25,6 +25,7 @@ const NOMES_CHAVES = {
   RETROSPECTIVA_ANO: 'Sua TV no ano (em dezembro, no protetor)',
   ENTRADAS_TV: 'Entradas HDMI em Aplicativos (só em TV com entrada)',
   NAO_PERTURBE: 'Não perturbe (avisos esperam durante filme, madrugada ou visita)',
+  NAO_PERTURBE_FILME: 'Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)',
   ABERTURA_PRONTA: 'Pular abertura (IntroDB: pergunta onde fica a abertura do episódio)',
   MODO_SIMPLES: 'Tela fácil (cartões grandes e nome falado)',
   TEMPO_TELA: 'Tempo de tela por dia (acabou, só os apps liberados abrem)',

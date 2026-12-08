@@ -8,7 +8,7 @@ import org.json.JSONObject
  * Não perturbe (elevação 11.4, onda 1, 17/11/2026): a regra, pura (NaoPerturbeTest). A parte Android é o
  * NaoPerturbeTv; quem decide se um aviso passa é o AvisoTv.mostrar.
  *
- * Com a chave ligada (Extras.Chave.NAO_PERTURBE, desligada de fábrica), durante um FILME, de MADRUGADA ou com VISITA
+ * Durante um FILME (Extras.Chave.NAO_PERTURBE_FILME, ligada de fábrica) e, com a chave geral (NAO_PERTURBE, desligada de fábrica), de MADRUGADA ou com VISITA
  * os avisos comuns esperam numa fila e voltam num resumo só ("Enquanto você assistia: 3 avisos") quando o motivo
  * acaba. Passam sempre: despertador, campainha, alerta oficial e as regras da casa (hora de dormir, tempo de tela).
  * Confirmação curta do que a própria pessoa pediu (historico = false) também passa: ela está esperando a resposta.
@@ -37,10 +37,12 @@ object NaoPerturbe {
 
     /** Por que segurar agora (null = não segura). Filme primeiro: é o motivo que a pessoa reconhece no resumo. */
     /** [inicio]/[fim] = a noite da casa (NoiteCasa, Brainstorm 26/11 item 12); antes o 23h-7h era fixo. */
+    /** [ligado] = chave geral (madrugada e visita; desligada de fábrica). [filmeLigado] = chave só do filme (ligada de fábrica,
+     *  08/12/2026: pop-up comum no meio do filme atrapalha). Sem informar, o filme segue [ligado], como antes. */
     fun motivo(ligado: Boolean, filme: Boolean, minutoDoDia: Int, visita: Boolean,
-               inicio: Int = MADRUGADA_INICIO_MIN, fim: Int = MADRUGADA_FIM_MIN): Motivo? = when {
+               inicio: Int = MADRUGADA_INICIO_MIN, fim: Int = MADRUGADA_FIM_MIN, filmeLigado: Boolean = ligado): Motivo? = when {
+        filme && filmeLigado -> Motivo.FILME
         !ligado -> null
-        filme -> Motivo.FILME
         visita -> Motivo.VISITA
         inicio != fim && madrugada(minutoDoDia, inicio, fim) -> Motivo.MADRUGADA
         else -> null

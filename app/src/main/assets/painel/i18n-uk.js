@@ -1,5 +1,5 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{
+traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Не турбувати під час фільмів: звичайні сповіщення чекають і повертаються підсумком (будильник, дверний дзвінок і сповіщення безпеки показуються завжди)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Сповіщення про дзвінок: показує камеру поверх того, що йде на екрані, коли дзвонять у двері (потрібен Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Сповіщення про незнайомця: показує камеру поверх того, що йде на екрані, коли вона бачить чужого (потрібен Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Сповіщення про сигналізацію: показує повідомлення поверх того, що йде на екрані, коли спрацьовує сигналізація (потрібен Home Assistant)",
