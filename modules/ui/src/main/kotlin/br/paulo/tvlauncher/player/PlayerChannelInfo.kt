@@ -34,7 +34,9 @@ import br.paulo.tvlauncher.TimeText
 internal fun PlayerActivity.carregar() {
     recarregandoGuia = true   // o guia já vem logo abaixo: a troca de canal não dispara outro download junto
     Fundo.rodar {
+        val t0 = android.os.SystemClock.elapsedRealtime()
         val lidos = PlayerCarga.canais(this)   // "lidos", não "lista": lista é a tela de canais
+        android.util.Log.i("TvLauncher.Player", "carregar: ${lidos.size} canais em ${android.os.SystemClock.elapsedRealtime() - t0} ms")   // #1595: onde vai a espera do "Carregando os canais…"
         PlayerArmazem.migrarIdsAntigos(this, lidos)   // player-8: favoritos com a URL como id viram o id estável
         val perfil = Perfil.chaveDados(this)
         val fav = PlayerArmazem.favoritos(this)

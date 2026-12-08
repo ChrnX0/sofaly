@@ -682,7 +682,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         val capa = s.capa
         val cenas = fichaAberta?.cenas.orEmpty()
         // A ficha curta vai junto, para o destaque da HOME: série, "T1 E4" e a sinopse do episódio (12/11/2026).
-        val fichaHome = PlayerArmazem.FichaHome(Vod.nomeLimpo(s.nome), episodio = "T${ep.temporada} E${ep.numero}", nota = notaMostrada(s),
+        val fichaHome = PlayerArmazem.FichaHome(Vod.nomeTela(s.nome, s.ano), episodio = "T${ep.temporada} E${ep.numero}", nota = notaMostrada(s),
             ano = s.ano, genero = fichaAberta?.genero.orEmpty(), duracaoMin = ep.duracaoMin,
             sinopse = ep.sinopse.ifEmpty { fichaAberta?.sinopse.orEmpty() }, chave = ep.chave(s.fonteId))
         Fundo.rodar {
@@ -691,7 +691,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         }
         // Dublado x legendado: com a outra versão carregada, o ▼ do player troca no mesmo ponto. Se a pessoa já trocou
         // nesta série (a escolha fica guardada na chave dela), os próximos episódios abrem direto na versão escolhida.
-        val titulo = "${Vod.nomeLimpo(s.nome)} · ${ep.rotulo} · ${Series.tituloCurto(s.nome, ep.titulo)}"
+        val titulo = "${Vod.nomeTela(s.nome, s.ano)} · ${ep.rotulo} · ${Series.tituloCurto(s.nome, ep.titulo)}"
         val outra = outraFicha?.takeIf { it.first.chave == outraVersao(s)?.chave }
         val epOutra = outra?.let { Series.mesmoEpisodio(it.second, ep) }
         val vOutra = outra?.let { Idioma.versaoComPar(it.first.nome, it.first.grupo, s.nome, s.grupo) } ?: Idioma.Versao.DESCONHECIDA
@@ -712,7 +712,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             // Item 11: o seguinte vai junto para o player preparar marcas e legenda antes do fim (mesma versão/fonte).
             proximoEp?.let { n -> i.putExtra(VodActivity.EXTRA_PROXIMO_EP, "${n.id}|${n.temporada}|${n.numero}") }
             // Zero tela preta: abre sobre a cena da série com "Série · T1 E2" e o nome do episódio, não sobre o preto.
-            VodActivity.comCortina(i, cenas.firstOrNull() ?: capa, "${Vod.nomeLimpo(s.nome)} · T${ep.temporada} E${ep.numero}",
+            VodActivity.comCortina(i, cenas.firstOrNull() ?: capa, "${Vod.nomeTela(s.nome, s.ano)} · T${ep.temporada} E${ep.numero}",
                 Series.tituloCurto(s.nome, ep.titulo))
             when {
                 epOutra == null -> i

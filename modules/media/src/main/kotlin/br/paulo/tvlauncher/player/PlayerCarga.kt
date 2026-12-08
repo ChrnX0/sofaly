@@ -107,10 +107,31 @@ object PlayerCarga {
         return try { Guia(banco.doCanais(guiaIds)?.values?.flatten().orEmpty()) } finally { banco.fechar() }
     }
 
+    /**
+     * A lista já lida de cada conta, em memória (#1595: reler e converter o JSON inteiro a cada abertura da TV custava 2,6 a
+     * 4,8 s na Sala 32 bits). A chave é a conta + o arquivo (caminho, data e tamanho): baixar de novo ou invalidar o cache
+     * troca a data e a lista é lida outra vez. SoftReference: se faltar memória no processo da HOME, o sistema solta.
+     */
+    private class ListaLida(val fonte: FonteTv, val caminho: String, val data: Long, val tamanho: Long, val canais: java.lang.ref.SoftReference<List<Canal>>)
+    private val listasLidas = HashMap<String, ListaLida>()
+
+    private fun lerDoCache(cache: File, fonte: FonteTv): List<Canal> {
+        val data = cache.lastModified(); val tamanho = cache.length()
+        synchronized(listasLidas) {
+            listasLidas[fonte.id]?.takeIf { it.fonte == fonte && it.caminho == cache.path && it.data == data && it.tamanho == tamanho }
+                ?.canais?.get()?.let { return it }
+        }
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        val lidos = PlayerDados.canaisDeJson(cache.readText(), fonte)
+        Log.i(TAG, "lista lida do arquivo: ${lidos.size} canais em ${android.os.SystemClock.elapsedRealtime() - t0} ms")
+        if (lidos.isNotEmpty()) synchronized(listasLidas) { listasLidas[fonte.id] = ListaLida(fonte, cache.path, data, tamanho, java.lang.ref.SoftReference(lidos)) }
+        return lidos
+    }
+
     fun canaisDaFonte(ctx: Context, fonte: FonteTv, forcar: Boolean = false): List<Canal> {
         val cache = arquivoCanais(ctx, fonte)
         val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
-        if (fresco && !forcar) PlayerDados.canaisDeJson(cache.readText(), fonte).takeIf { it.isNotEmpty() }?.let { return it }
+        if (fresco && !forcar) lerDoCache(cache, fonte).takeIf { it.isNotEmpty() }?.let { return it }
         val baixados = runCatching { baixarCanais(ctx, fonte) }
             // Só o tipo: a mensagem do okhttp ("Invalid URL: ... for <url>") traz o endereço com usuário e senha.
             .onFailure { Log.w(TAG, "lista de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}"); ServidorSaude.falhou(ctx, fonte.id, it) }
