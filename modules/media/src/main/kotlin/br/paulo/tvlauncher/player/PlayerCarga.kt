@@ -85,13 +85,15 @@ object PlayerCarga {
     fun canais(ctx: Context, forcar: Boolean = false, aceitarVencida: Boolean = false): List<Canal> {
         // Marcas finas de tempo (#1595, meta: TV ao vivo abrindo em menos de 1 s): onde vai cada fatia da abertura.
         val t0 = android.os.SystemClock.elapsedRealtime()
-        val porFonte = PlayerArmazem.fontes(ctx).map { it to canaisDaFonte(ctx, it, forcar, aceitarVencida) }
+        val fontes = PlayerArmazem.fontes(ctx)
+        val tFontes = android.os.SystemClock.elapsedRealtime() - t0
+        val porFonte = fontes.map { it to canaisDaFonte(ctx, it, forcar, aceitarVencida) }
         val t1 = android.os.SystemClock.elapsedRealtime()
         val juntos = PlayerDados.juntar(porFonte)
         val t2 = android.os.SystemClock.elapsedRealtime()
         val tudo = comCatalogo(ctx, juntos)
         val t3 = android.os.SystemClock.elapsedRealtime()
-        Log.i(TAG, "canais: listas ${t1 - t0} ms, juntar ${t2 - t1} ms, catálogo oficial ${t3 - t2} ms")
+        Log.i(TAG, "canais: listas ${t1 - t0} ms (contas $tFontes ms), juntar ${t2 - t1} ms, catálogo oficial ${t3 - t2} ms")
         return tudo
     }
 
@@ -149,8 +151,10 @@ object PlayerCarga {
      * atualiza em segundo plano, #1595: o download parava a abertura por 4,6 s). Sem cache, baixa como sempre.
      */
     fun canaisDaFonte(ctx: Context, fonte: FonteTv, forcar: Boolean = false, aceitarVencida: Boolean = false): List<Canal> {
+        val tA = android.os.SystemClock.elapsedRealtime()
         val cache = arquivoCanais(ctx, fonte)
         val fresco = cache.exists() && (aceitarVencida || ClockAge.of(cache.lastModified()) < VALIDADE_LISTA)
+        Log.i(TAG, "pasta e idade da lista: ${android.os.SystemClock.elapsedRealtime() - tA} ms")   // #1595
         if (fresco && !forcar) lerDoCache(cache, fonte).takeIf { it.isNotEmpty() }?.let { return it }
         val baixados = runCatching { baixarCanais(ctx, fonte) }
             // Só o tipo: a mensagem do okhttp ("Invalid URL: ... for <url>") traz o endereço com usuário e senha.
