@@ -15,6 +15,7 @@ import android.provider.Settings
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.network.Dns
@@ -68,6 +69,73 @@ object Privilegio {
             }
         } catch (e: SecurityException) {
             Log.w("TvLauncher.Acessibilidade", "sem WRITE_SECURE_SETTINGS: nao consigo religar o servico de acessibilidade")
+        }
+    }
+
+    /** O que o vigia do serviço de teclas faz (regra pura [acaoVigiaTeclas]). */
+    enum class VigiaTeclas { NADA, ADICIONAR, ALTERNAR }
+    /** Quanto o vigia espera antes de conferir: no boot o serviço liga uns 4 s depois do desbloqueio (Sala, 08/12/2026). */
+    const val ESPERA_VIGIA_TECLAS_MS = 20_000L
+    /** No máximo uma alternada a cada 10 min: se o serviço cai de novo logo depois, não briga com o Android. */
+    const val INTERVALO_ALTERNAR_TECLAS_MS = 10 * 60_000L
+    private const val PAUSA_ALTERNAR_MS = 2_000L
+    private val vigiaTeclas = Any()
+    @Volatile private var ultimaAlternada: Long? = null
+    private val principalTeclas by lazy { Handler(Looper.getMainLooper()) }   // preguiçoso: testes de JVM puros carregam o objeto sem Looper
+
+    /**
+     * Regra pura (VigiaTeclasTest). [listado] = nosso serviço está em ENABLED_ACCESSIBILITY_SERVICES; [conectado] = o
+     * serviço está de pé neste processo. Listado e desligado é o estado "crashed" do Android 14
+     * (AccessibilityUserState.mCrashedServices): o serviço caiu e o sistema não o religa até o pacote ser atualizado ou
+     * alguém desligar e ligar o interruptor. Só tirar da lista e pôr de volta limpa esse estado.
+     */
+    fun acaoVigiaTeclas(listado: Boolean, conectado: Boolean, msDesdeUltimaAlternada: Long?): VigiaTeclas = when {
+        conectado -> VigiaTeclas.NADA
+        !listado -> VigiaTeclas.ADICIONAR
+        msDesdeUltimaAlternada != null && msDesdeUltimaAlternada < INTERVALO_ALTERNAR_TECLAS_MS -> VigiaTeclas.NADA
+        else -> VigiaTeclas.ALTERNAR
+    }
+
+    /**
+     * Confere, [ESPERA_VIGIA_TECLAS_MS] depois, se o serviço de teclas está de pé, e o religa se não estiver (08/12/2026:
+     * depois da v491001 instalar, a Sala ficou sem as teclas do controle e sem o MCP, que sobe com o serviço).
+     * Chamado depois de instalar (AtualizadoReceiver), no boot e quando a HOME aparece; um agendamento só por vez.
+     */
+    fun vigiarServicoTeclas(ctx: Context, motivo: String) {
+        if (!Config.SERVICO_TECLAS_SEMPRE_LIGADO) return
+        val app = ctx.applicationContext
+        principalTeclas.removeCallbacksAndMessages(vigiaTeclas)
+        principalTeclas.postAtTime({ conferirServicoTeclas(app, motivo) }, vigiaTeclas,
+            SystemClock.uptimeMillis() + ESPERA_VIGIA_TECLAS_MS)
+    }
+
+    private fun conferirServicoTeclas(app: Context, motivo: String) {
+        if (!canWriteSecureSettings(app)) return
+        try {
+            val cr = app.contentResolver
+            val meu = ComponentName(app.packageName, TvScreens.className(TvScreens.ACCESSIBILITY_SERVICE))
+            val lista = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
+                .split(':').filter { it.isNotBlank() }
+            val listado = lista.any { ComponentName.unflattenFromString(it) == meu }
+            val agora = SystemClock.elapsedRealtime()
+            when (acaoVigiaTeclas(listado, TvAccessibility.on, ultimaAlternada?.let { agora - it })) {
+                VigiaTeclas.NADA -> Unit
+                VigiaTeclas.ADICIONAR -> {
+                    br.paulo.tvlauncher.home.Home.conferirAoConectarAte = agora + 60_000L
+                    religarAcessibilidade(app)
+                }
+                VigiaTeclas.ALTERNAR -> {
+                    Log.w("TvLauncher.Acessibilidade", "$motivo: serviço de teclas na lista mas desligado; desligo e religo")
+                    ultimaAlternada = agora
+                    br.paulo.tvlauncher.home.Home.conferirAoConectarAte = agora + 60_000L
+                    Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+                        lista.filter { ComponentName.unflattenFromString(it) != meu }.joinToString(":"))
+                    // Duas escritas seguidas podem chegar juntas ao Android e ele nem notar a saída: espera um pouco.
+                    principalTeclas.postDelayed({ religarAcessibilidade(app) }, PAUSA_ALTERNAR_MS)
+                }
+            }
+        } catch (e: SecurityException) {
+            Log.w("TvLauncher.Acessibilidade", "sem WRITE_SECURE_SETTINGS: nao consigo conferir o servico de teclas")
         }
     }
 

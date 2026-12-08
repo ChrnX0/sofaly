@@ -45,6 +45,36 @@ object Home {
     @Volatile private var tocarCasaAte = 0L
     private val principal = Handler(Looper.getMainLooper())
 
+    /**
+     * elapsedRealtime até quando o religar do serviço de teclas confere quem está na frente (08/12/2026). Fora disto só
+     * os 3 primeiros minutos do boot contam (HomeDesvio.aoConectar). Quem marca: AtualizadoReceiver e o vigia do
+     * serviço (Privilegio.vigiarServicoTeclas), que o religa quando o Android o deixou na lista mas desligado.
+     */
+    @Volatile var conferirAoConectarAte = 0L
+
+    /**
+     * O serviço de teclas acabou de ligar (ou o boot chegou): se a HOME do launcherx está na frente, traz a nossa.
+     * Por quê (08/12/2026, Sala): no boot e depois de instalar, a HomeActivity dele abre ANTES de o serviço ligar; o vigia
+     * de janelas (janelaApareceu) só age quando uma janela NOVA aparece, então a TV ficava na tela do Google até alguém
+     * mexer. Confere por até ~8 s (a janela ativa pode demorar a existir) e só no boot ou quando [conferirAoConectarAte]
+     * foi marcado: um religar qualquer (falta de memória) não tira ninguém do Gemini ou da busca.
+     */
+    fun aoConectarServico(ctx: Context) = conferirFrente(ctx.applicationContext, 0)
+
+    private fun conferirFrente(ctx: Context, tentativa: Int) {
+        if (!segurarHome(ctx)) return
+        val servico = TvAccessibility.service
+        val naFrente = servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
+        when (HomeDesvio.aoConectar(SystemClock.elapsedRealtime(), conferirAoConectarAte, servico != null, naFrente, tentativa)) {
+            HomeDesvio.AposAtualizar.TROCAR -> {
+                Log.i(TAG, "serviço de teclas religou com a HOME do launcherx na frente: trazendo a nossa")
+                irParaHome(ctx)
+            }
+            HomeDesvio.AposAtualizar.ESPERAR -> principal.postDelayed({ conferirFrente(ctx, tentativa + 1) }, HomeDesvio.ESPERA_CONFERIR_MS)
+            HomeDesvio.AposAtualizar.DEIXAR -> Unit
+        }
+    }
+
     fun launcherxAtivo(ctx: Context): Boolean = try {
         val ai = ctx.packageManager.getApplicationInfo(LAUNCHERX, 0)
         ai.enabled && ctx.packageManager.getApplicationEnabledSetting(LAUNCHERX) !in
@@ -273,6 +303,20 @@ object HomeDesvio {
      * launcherx na frente = a HOME dele subiu porque a nossa morreu na instalação: troca. Outro app = alguém usando: deixa.
      * Sem serviço ou sem janela ainda: espera, até [TENTATIVAS_APOS_ATUALIZAR].
      */
+    /** Intervalo entre as conferências do AtualizadoReceiver e do religar do serviço (Home.aoConectarServico). */
+    const val ESPERA_CONFERIR_MS = 700L
+    /** Quanto do começo do boot conta para o religar do serviço conferir a frente sem ninguém ter marcado. */
+    const val JANELA_BOOT_MS = 180_000L
+
+    /**
+     * Regra pura (HomeDesvioTest): o serviço de teclas religou (ou o boot chegou) em [agoraMs] (elapsedRealtime). Só
+     * confere a frente nos primeiros [JANELA_BOOT_MS] do boot ou antes de [conferirAte]; aí vale a mesma regra de
+     * [depoisDeAtualizar]. Fora disso DEIXAR: o processo renascer por falta de memória não tira ninguém de onde está.
+     */
+    fun aoConectar(agoraMs: Long, conferirAte: Long, servicoLigado: Boolean, naFrente: String?, tentativa: Int): AposAtualizar =
+        if (agoraMs >= JANELA_BOOT_MS && agoraMs >= conferirAte) AposAtualizar.DEIXAR
+        else depoisDeAtualizar(servicoLigado, naFrente, tentativa)
+
     fun depoisDeAtualizar(servicoLigado: Boolean, naFrente: String?, tentativa: Int): AposAtualizar = when {
         servicoLigado && naFrente == Home.LAUNCHERX -> AposAtualizar.TROCAR
         servicoLigado && naFrente != null -> AposAtualizar.DEIXAR
