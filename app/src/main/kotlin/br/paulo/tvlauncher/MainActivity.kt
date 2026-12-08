@@ -49,7 +49,6 @@ import br.paulo.tvlauncher.home.avisosDoArmazenamento
 import br.paulo.tvlauncher.home.ligarPilulasEClima
 import br.paulo.tvlauncher.home.novaPasta
 import br.paulo.tvlauncher.home.menuPasta
-import br.paulo.tvlauncher.home.montarTodos
 import br.paulo.tvlauncher.home.servicosAoAbrir
 import br.paulo.tvlauncher.home.servicosAoVoltar
 import br.paulo.tvlauncher.home.soltarPilulasEClima
@@ -66,8 +65,7 @@ import br.paulo.tvlauncher.home.ligarMovimento
 import br.paulo.tvlauncher.home.menuTodos
 import br.paulo.tvlauncher.home.recongelarPendentes
 import br.paulo.tvlauncher.home.talvezPerguntarQuemVe
-import br.paulo.tvlauncher.home.teclaEngolida
-import br.paulo.tvlauncher.home.voltarDuplo
+import br.paulo.tvlauncher.home.teclaDaHome
 import br.paulo.tvlauncher.home.descansarAgora
 import br.paulo.tvlauncher.home.EXTRA_DESCANSAR
 import br.paulo.tvlauncher.listen.BarrasSom
@@ -630,31 +628,8 @@ class MainActivity : Activity() {
 
     internal val hostTodos: AllAppsScreen.Host = br.paulo.tvlauncher.home.novoHostTodos(this)   // ver HomeAllApps
 
-    /** Teclas da HOME: o "Todos os apps" (Voltar fecha, OK segurado = opções) e ▲ segurado na cruz. */
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (dimmer.key(event)) return true   // home escurecida: a 1ª tecla só acorda
-        // Tecla durante a abertura com a logo: a logo sai na hora e a tecla segue para a HOME.
-        if (event.action == KeyEvent.ACTION_DOWN && SplashOverlay.showing(this)) SplashOverlay.dismiss(this)
-        // Quem já apertou uma tecla escolheu onde está: o foco inicial na cruz (1º desenho, que chega depois dos apps)
-        // não tira o foco de onde a pessoa foi (25/11/2026, TodoBotaoFazAlgoTest: "Buscar" perdia o foco para a cruz).
-        if (event.action == KeyEvent.ACTION_DOWN) focoInicialNaTv = false
-        if (teclaEngolida(event)) return true
-        if (voltarDuplo(event)) return true   // Voltar duas vezes = protetor de tela (bloco 7 do clone)
-        // Voltar no "Todos os apps" volta para a cruz (na cruz, Voltar não faz nada).
-        // Com uma pasta aberta, Voltar fecha só a pasta (as prateleiras voltam com o foco nela).
-        if (todosAbertos && event.keyCode == KeyEvent.KEYCODE_BACK) {
-            if (event.action == KeyEvent.ACTION_UP) todosEstado.pastaAberta?.let { id -> todosEstado.pastaAberta = null; montarTodos(id) } ?: fecharTodos()
-            return true
-        }
-        if (todosAbertos && telaTodos?.key(event) == true) return true   // OK curto abre, OK segurado = opções
-        if (centralAoSegurarCima(event)) return true
-        // Guiado (molde do Projectivy, 26/11/2026): a tecla MENU do controle abre as Configurações, como no dele.
-        if (event.keyCode == KeyEvent.KEYCODE_MENU && br.paulo.tvlauncher.home.ScreenStyle.guided(this)) {
-            if (event.action == KeyEvent.ACTION_UP) startActivity(Intent(this, ConfigLauncherActivity::class.java))
-            return true
-        }
-        return super.dispatchKeyEvent(event)
-    }
+    /** Teclas da HOME: o "Todos os apps" (Voltar fecha, OK segurado = opções) e ▲ segurado na cruz (HomeKeys). */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean = teclaDaHome(event) || super.dispatchKeyEvent(event)
 
     // ---- Aplicativos da cruz: quantas vezes cada app foi aberto pela HOME (meia-vida de 7 dias) e os fixados no topo.
     // Fica nas preferências "cruz_apps": "f:<pacote>" = "pontos;quando" e "fixados" = pacotes separados por vírgula.
