@@ -16,6 +16,27 @@ class AddonsProtocoloTest {
 
     private fun ok(t: String) = (AddonsProtocolo.lerManifesto(t) as AddonsProtocolo.Leitura.Ok).m
 
+    @Test fun urlDeStreamSoHttpEForaDaRedeDeCasa() {
+        for (ok in listOf("https://cdn.exemplo.invalid/v.mkv", "http://203.0.113.9:8080/v", "https://[2001:db8::1]/v"))
+            assertTrue(ok, AddonsProtocolo.urlDeMidiaPermitida(ok))
+        for (ruim in listOf("file:///sdcard/a.mp4", "content://media/1", "intent://x#Intent;end", "javascript:alert(1)", "ftp://a.b/v",
+            "//a.b/v", "", "HTTP://a.b/v",
+            "http://localhost/v", "http://127.0.0.1:8080/v", "http://0.0.0.0/v", "http://[::1]/v", "http://2130706433/v", "http://0x7f.1/v",
+            "http://192.168.1.1/admin", "http://10.0.0.5/v", "http://172.16.0.2/v", "http://169.254.1.1/v", "http://[fd00::1]/v",
+            "http://roteador/v", "http://tv.local:8080/", "http://nas.lan/v", "http://impressora.home.arpa/"))
+            assertFalse(ruim, AddonsProtocolo.urlDeMidiaPermitida(ruim))
+    }
+
+    @Test fun fontesELegendasDeAddonNaoApontamParaDentroDeCasa() {
+        val fontes = AddonsProtocolo.lerFontes("""{"streams":[
+            {"url":"http://192.168.1.1/admin"},{"url":"file:///etc/passwd"},{"url":"http://localhost:8080/painel"},
+            {"url":"https://cdn.exemplo.invalid/ok.mkv"}]}""")
+        assertEquals(listOf("https://cdn.exemplo.invalid/ok.mkv"), fontes.map { it.url })
+        val leg = AddonsProtocolo.lerLegendas("""{"subtitles":[
+            {"url":"http://10.0.0.9/a.srt","lang":"por","id":"1"},{"url":"https://cdn.exemplo.invalid/a.srt","lang":"por","id":"2"}]}""")
+        assertEquals(listOf("https://cdn.exemplo.invalid/a.srt"), leg.map { it.url })
+    }
+
     @Test fun endereco() {
         assertEquals("https://a.b/c", AddonsProtocolo.base("https://a.b/c/manifest.json"))
         assertEquals("https://a.b/c", AddonsProtocolo.base(" stremio://a.b/c/manifest.json "))
@@ -86,15 +107,15 @@ class AddonsProtocoloTest {
         assertEquals("tt9:2:1", AddonsProtocolo.proximo(ficha.videos, "tt9:1:1")?.id)
         assertNull(AddonsProtocolo.proximo(ficha.videos, "tt9:2:1"))          // não emenda nos especiais
         assertNull(AddonsProtocolo.proximo(ficha.videos, "outro"))
-        val legs = AddonsProtocolo.lerLegendas("""{"subtitles":[{"id":"1","url":"https://s/1.srt","lang":"por"},{"url":"file:///x","lang":"eng"}]}""")
+        val legs = AddonsProtocolo.lerLegendas("""{"subtitles":[{"id":"1","url":"https://s.example.com/1.srt","lang":"por"},{"url":"file:///x","lang":"eng"}]}""")
         assertEquals(listOf("por"), legs.map { it.idioma })
     }
 
     // Proposta 3 (03/12/2026): os add-ons de legenda usam 3 letras ("por", "pob", "eng"); a TV usa 2.
     @Test fun legendaNoIdiomaDaTv() {
-        val l = AddonsProtocolo.lerLegendas("""{"subtitles":[{"id":"1","url":"https://s/1","lang":"eng"},
-            {"id":"2","url":"https://s/2","lang":"pob"},{"id":"3","url":"https://s/3","lang":"por"},{"id":"4","url":"https://s/4","lang":"pt-BR"},
-            {"id":"5","url":"https://s/5","lang":"ger"},{"id":"6","url":"https://s/6","lang":""}]}""")
+        val l = AddonsProtocolo.lerLegendas("""{"subtitles":[{"id":"1","url":"https://s.example.com/1","lang":"eng"},
+            {"id":"2","url":"https://s.example.com/2","lang":"pob"},{"id":"3","url":"https://s.example.com/3","lang":"por"},{"id":"4","url":"https://s.example.com/4","lang":"pt-BR"},
+            {"id":"5","url":"https://s.example.com/5","lang":"ger"},{"id":"6","url":"https://s.example.com/6","lang":""}]}""")
         assertEquals(listOf("2", "3", "4"), AddonsProtocolo.legendasNoIdioma(l, "pt").map { it.id })
         assertEquals(listOf("1"), AddonsProtocolo.legendasNoIdioma(l, "en").map { it.id })
         assertEquals(listOf("5"), AddonsProtocolo.legendasNoIdioma(l, "de").map { it.id })

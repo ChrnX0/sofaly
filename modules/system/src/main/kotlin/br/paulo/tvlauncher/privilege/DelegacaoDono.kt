@@ -19,7 +19,7 @@ object DelegacaoDono {
     /** O pacote de escopos oferecido: gerir os apps da TV, nada além. */
     val ESCOPOS_OFERECIDOS = listOf(
         "delegation-app-restrictions", "delegation-block-uninstall", "delegation-enable-system-app",
-        "delegation-package-access", "delegation-install-existing-package",
+        "delegation-install-existing-package",
     )
 
     /**
@@ -29,8 +29,18 @@ object DelegacaoDono {
      */
     const val PERMISSAO = "delegation-permission-grant"
 
+    /**
+     * Também fora (08/12/2026, segurança): com `delegation-package-access` o app delegado chama setApplicationHidden e
+     * setPackagesSuspended em QUALQUER pacote, inclusive o nosso launcher, e o sistema não deixa o dono impedir (a chamada
+     * não passa por nós). Como não há como proteger o Sofaly, o escopo não se oferece. Escopo legado, tirado na varredura.
+     */
+    const val ACESSO_A_PACOTES = "delegation-package-access"
+
+    /** Escopos que já foram oferecidos e hoje saem na varredura. */
+    val LEGADOS = listOf(PERMISSAO, ACESSO_A_PACOTES)
+
     /** Escopos que NÃO se oferecem: leem tráfego/atividade da TV ou mexem em certificados. */
-    val NUNCA = listOf(PERMISSAO, "delegation-cert-install", "delegation-cert-selection", "delegation-network-logging", "delegation-security-logging")
+    val NUNCA = listOf(PERMISSAO, ACESSO_A_PACOTES, "delegation-cert-install", "delegation-cert-selection", "delegation-network-logging", "delegation-security-logging")
 
     enum class Resultado { FEITO, SEM_DONO, NOSSO_PACOTE, FALHOU }
 
@@ -49,7 +59,7 @@ object DelegacaoDono {
 
     /**
      * Quem fica de pé numa varredura: apps delegados que já não estão instalados perdem a delegação; os instalados que
-     * ainda têm o escopo legado [PERMISSAO] voltam para o pacote atual. Lógica pura (testada).
+     * ainda têm algum escopo legado ([LEGADOS]) voltam para o pacote atual. Lógica pura (testada).
      */
     fun planoDaVarredura(delegados: Collection<String>, instalado: (String) -> Boolean, comLegado: Collection<String>): Pair<List<String>, List<String>> {
         val (presentes, sumidos) = delegados.distinct().partition(instalado)
@@ -62,8 +72,8 @@ object DelegacaoDono {
         val dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
         val admin = AppIdentity.admin(ctx)
         try {
-            val todos = (ESCOPOS_OFERECIDOS + PERMISSAO).flatMap { dpm.getDelegatePackages(admin, it).orEmpty() }.filter { it != ctx.packageName }
-            val legado = dpm.getDelegatePackages(admin, PERMISSAO).orEmpty()
+            val todos = (ESCOPOS_OFERECIDOS + LEGADOS).flatMap { dpm.getDelegatePackages(admin, it).orEmpty() }.filter { it != ctx.packageName }
+            val legado = LEGADOS.flatMap { dpm.getDelegatePackages(admin, it).orEmpty() }
             val (sumidos, trocar) = planoDaVarredura(todos, { instalado(ctx, it) }, legado)
             sumidos.forEach { revogar(ctx, it) }
             trocar.forEach { definir(ctx, it, ESCOPOS_OFERECIDOS) }

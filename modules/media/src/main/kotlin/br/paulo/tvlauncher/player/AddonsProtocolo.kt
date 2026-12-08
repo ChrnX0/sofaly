@@ -220,7 +220,7 @@ object AddonsProtocolo {
             if ("infoHash" in obj || "nzbUrl" in obj) continue   // presente, até null: é torrent/usenet
             val s = AddonJson.objeto(obj, AddonStream.serializer()) ?: continue
             val u = s.url.orEmpty()
-            if (!(u.startsWith("https://") || u.startsWith("http://"))) continue
+            if (!urlDeMidiaPermitida(u)) continue
             val bh = s.behaviorHints
             val req = AddonJson.eObjeto(bh?.proxyHeaders?.request)
             val cab = HashMap<String, String>()
@@ -231,6 +231,17 @@ object AddonsProtocolo {
             if (saida.size >= MAX_FONTES) break
         }
         return saida.distinctBy { it.url }
+    }
+
+    /**
+     * URL de stream ou legenda que um add-on manda tocar (segurança, 08/12/2026): só `http://` e `https://` (nada de
+     * file:, content:, intent:, javascript:) e nunca um host local ou da rede da casa (roteador, câmera, painel de outra
+     * TV, o próprio aparelho): um add-on de fora não pode mandar a TV buscar coisa de dentro de casa. Não resolve nome
+     * (um nome público que aponte para IP de casa não é pego: rebinding de DNS, limite conhecido). Pura.
+     */
+    fun urlDeMidiaPermitida(u: String): Boolean {
+        if (!(u.startsWith("https://") || u.startsWith("http://"))) return false
+        return !br.paulo.tvlauncher.cast.CastCompat.isPrivateHost(u.lowercase())
     }
 
     /** Cabeçalhos que um addon pode pedir: nunca os que mexem com sessão ou destino (Cookie, Host, Authorization...). */
@@ -250,7 +261,7 @@ object AddonsProtocolo {
         val a = TmdbJson.top(texto, AddonSubtitlesReply.serializer())?.subtitles ?: return emptyList()
         return a.mapNotNull { s ->
             s ?: return@mapNotNull null
-            val u = s.url?.takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return@mapNotNull null
+            val u = s.url?.takeIf { urlDeMidiaPermitida(it) } ?: return@mapNotNull null
             Legenda(u, s.lang.orEmpty(), s.id.orEmpty())
         }.distinctBy { it.url }
     }
