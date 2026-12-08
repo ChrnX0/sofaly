@@ -54,6 +54,32 @@ class VigiaTeclasTest {
         assertEquals(HomeDesvio.AposAtualizar.TROCAR, HomeDesvio.aoConectar(tarde, tarde + 60_000, true, lx, 0))
     }
 
+    @Test fun aFrentePelosEventosDeUsoSoVaiAteAUltimaTelaAberta() {
+        val lx = "com.google.android.apps.tv.launcherx"
+        val abriu = android.app.usage.UsageEvents.Event.ACTIVITY_RESUMED
+        val pausou = android.app.usage.UsageEvents.Event.ACTIVITY_PAUSED
+        val parou = android.app.usage.UsageEvents.Event.ACTIVITY_STOPPED
+        assertEquals(null, HomeDesvio.frenteDosEventos(emptyList()))
+        // boot da Sala: só a HOME do Google abriu
+        assertEquals(lx, HomeDesvio.frenteDosEventos(listOf(lx to abriu)))
+        // alguém abriu outro app depois dela: não é mais o launcherx
+        assertEquals("com.netflix.ninja", HomeDesvio.frenteDosEventos(listOf(lx to abriu, lx to pausou, "com.netflix.ninja" to abriu)))
+        // a última tela aberta já saiu: ninguém (confere pela janela)
+        assertEquals(null, HomeDesvio.frenteDosEventos(listOf(lx to abriu, lx to parou)))
+        // pausar outro pacote não apaga quem está na frente
+        assertEquals(lx, HomeDesvio.frenteDosEventos(listOf("com.netflix.ninja" to abriu, lx to abriu, "com.netflix.ninja" to parou)))
+    }
+
+    @Test fun foraDoBootNemPerguntaQuemEstaNaFrente() {
+        assertTrue(HomeDesvio.confereAoConectar(8_000, 0))
+        assertTrue(!HomeDesvio.confereAoConectar(HomeDesvio.JANELA_BOOT_MS, 0))
+        assertTrue(HomeDesvio.confereAoConectar(HomeDesvio.JANELA_BOOT_MS + 1, HomeDesvio.JANELA_BOOT_MS + 60_000))
+        val home = CodeSource.file("Home.kt").readText()
+        val conferir = home.substringAfter("private fun conferirFrente(").substringBefore("s.rootInActiveWindow")
+        assertTrue("a janela confere antes de perguntar a outro processo", conferir.contains("HomeDesvio.confereAoConectar("))
+        assertTrue("o launcherx pelos eventos de uso vem antes da janela", conferir.contains("frentePeloUso(ctx)"))
+    }
+
     @Test fun depoisDeInstalarSobeOAcessoDeForaSemEsperarOServico() {
         val src = CodeSource.file("AtualizadoReceiver.kt").readText()
         val antesDoSegurar = src.substringBefore("if (!Home.segurarHome(ctx)) return")
