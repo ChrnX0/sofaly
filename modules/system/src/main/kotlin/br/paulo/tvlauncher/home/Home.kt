@@ -94,8 +94,8 @@ object Home {
 
     /** Quem está na frente pelos eventos de uso dos últimos minutos (HomeDesvio.frenteDosEventos). null = sem permissão de uso ou sem evento. */
     private fun frentePeloUso(ctx: Context): String? = try {
-        val agora = System.currentTimeMillis()
-        val ev = ctx.getSystemService(UsageStatsManager::class.java)?.queryEvents(agora - HomeDesvio.USO_JANELA_MS, agora + 1_000)
+        val (de, ate) = HomeDesvio.janelaDeUso(System.currentTimeMillis())
+        val ev = ctx.getSystemService(UsageStatsManager::class.java)?.queryEvents(de, ate)
         if (ev == null) null else {
             val e = UsageEvents.Event()
             val lista = ArrayList<Pair<String, Int>>()
@@ -352,8 +352,17 @@ object HomeDesvio {
     /** Dentro do começo do boot ou antes da marca: só aí o religar do serviço olha quem está na frente. */
     fun confereAoConectar(agoraMs: Long, conferirAte: Long): Boolean = agoraMs < JANELA_BOOT_MS || agoraMs < conferirAte
 
-    /** Quanto para trás os eventos de uso contam (Home.frentePeloUso). Relógio de parede: se ele pular no boot, cai na janela. */
+    /** Quanto para trás (e para a frente) os eventos de uso contam (Home.frentePeloUso). */
     const val USO_JANELA_MS = 10 * 60_000L
+
+    /**
+     * Intervalo da consulta de eventos de uso em volta de [agoraMs] (relógio de parede). Vai tanto para a FRENTE quanto
+     * para trás: no boot da Sala (08/12/2026, v491293) o resume do launcherx entrou nos eventos com hora ~4 s à frente do
+     * relógio (usagestats 01:29:00, wm_set_resumed_activity 01:28:55.676; o Chromecast não tem relógio próprio e acerta a
+     * hora durante o boot). Com o fim em agora+1 s o evento ficava de fora, a resposta caía na janela do launcherx e o
+     * pedido da HOME saía 3,6 s depois. Evento "no futuro" não atrapalha: só vale a ordem deles (frenteDosEventos).
+     */
+    fun janelaDeUso(agoraMs: Long): Pair<Long, Long> = (agoraMs - USO_JANELA_MS) to (agoraMs + USO_JANELA_MS)
     /** Eventos de tela que dizem quem está na frente (os outros tipos ficam fora da lista). */
     val TIPOS_DE_TELA = setOf(UsageEvents.Event.ACTIVITY_RESUMED, UsageEvents.Event.ACTIVITY_PAUSED, UsageEvents.Event.ACTIVITY_STOPPED)
 

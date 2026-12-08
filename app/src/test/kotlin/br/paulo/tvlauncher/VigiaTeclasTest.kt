@@ -70,6 +70,17 @@ class VigiaTeclasTest {
         assertEquals(lx, HomeDesvio.frenteDosEventos(listOf("com.netflix.ninja" to abriu, lx to abriu, "com.netflix.ninja" to parou)))
     }
 
+    @Test
+    fun janelaDeUsoAceitaEventoComHoraAFrenteDoRelogio() {
+        // Boot da Sala 08/12: o resume do launcherx ficou ~4 s à frente do relógio. Fim em agora+1 s o deixava de fora.
+        val agora = 1_765_000_000_000L
+        val (de, ate) = HomeDesvio.janelaDeUso(agora)
+        val eventoAdiantado = agora + 8_000
+        assertTrue(eventoAdiantado in de..ate)
+        assertTrue(agora - 5 * 60_000 in de..ate)
+        assertEquals(HomeDesvio.USO_JANELA_MS, agora - de)
+    }
+
     @Test fun foraDoBootNemPerguntaQuemEstaNaFrente() {
         assertTrue(HomeDesvio.confereAoConectar(8_000, 0))
         assertTrue(!HomeDesvio.confereAoConectar(HomeDesvio.JANELA_BOOT_MS, 0))
