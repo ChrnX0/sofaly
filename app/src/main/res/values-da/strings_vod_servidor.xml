@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Din listes server svarer ikke, så der er intet at vise endnu. Skift adressen, eller prøv igen senere.</string>
+</resources>

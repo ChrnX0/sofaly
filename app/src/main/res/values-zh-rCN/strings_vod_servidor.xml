@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">您列表的服务器没有响应，所以暂时没有内容可显示。请更换其地址，或稍后再试。</string>
+</resources>

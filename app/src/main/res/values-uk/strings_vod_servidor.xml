@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Сервер вашого списку не відповідає, тому показувати поки нічого. Змініть його адресу або спробуйте пізніше.</string>
+</resources>

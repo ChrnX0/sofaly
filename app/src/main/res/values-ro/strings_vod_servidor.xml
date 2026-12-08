@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Serverul listei tale nu răspunde, așa că nu există încă nimic de afișat. Schimbă adresa lui sau încearcă din nou mai târziu.</string>
+</resources>
