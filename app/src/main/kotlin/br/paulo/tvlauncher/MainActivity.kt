@@ -47,10 +47,12 @@ import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.home.abrirCongelado
 import br.paulo.tvlauncher.home.abrirPasta
 import br.paulo.tvlauncher.home.avisosDoArmazenamento
+import br.paulo.tvlauncher.home.ligarPilulasEClima
 import br.paulo.tvlauncher.home.novaPasta
 import br.paulo.tvlauncher.home.menuPasta
 import br.paulo.tvlauncher.home.montarTodos
 import br.paulo.tvlauncher.home.servicosAoVoltar
+import br.paulo.tvlauncher.home.soltarPilulasEClima
 import br.paulo.tvlauncher.home.trancarEscondidos
 import br.paulo.tvlauncher.home.conferirDormirNaCruz
 import br.paulo.tvlauncher.home.anunciarIlhaPendente
@@ -329,20 +331,7 @@ class MainActivity : Activity() {
         }
         if (voltarAoPerfil) bolinhaPerfil?.requestFocus()
         else if (focoTopo?.isShown == true) focoTopo?.requestFocus()
-        mostrarClimaSalvo()   // na hora, antes de qualquer rede
-        ui.post(tarefasClima.clima)
-        ui.post(tarefasClima.eclipse)
-        ui.post(tarefasPilulas.timer)
-        tarefasPilulas.vigiaTocando.ligar()   // ideia 75: pílula Tocando agora, por aviso das sessões de mídia
-        atualizarPilulaAlarme()   // o alarme pode ter mudado na tela do despertador
-        atualizarPilulaVencimento()
-        atualizarPilulaJogo()
-        atualizarPilulaAniversario()
-        atualizarPilulasCartoes(buscar = true)
-        getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasClima.ouvinteLocal)
-        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteAlarmes)
-        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteTimer)
-        vigiarRedeParaClima()   // busca o clima assim que a rede subir no boot, sem esperar o ciclo de 5 min
+        ligarPilulasEClima()   // clima, pílulas do topo e seus ouvintes (HomeForegroundTasks; o onPause solta)
         avaliarSemInternet()    // ideia 88
         servicosAoVoltar()   // serviços, agendamentos, fichas, cópia diária e DNS (HomeResumeWork)
     }
@@ -370,16 +359,7 @@ class MainActivity : Activity() {
         DesempenhoTv.aoPesado = null
         DesempenhoTv.desligar(this)
         if (::capa.isInitialized) capa.parar()   // zoom da cena: não fica pedindo quadro com a HOME por trás de um app
-        ui.removeCallbacks(tarefasClima.clima)
-        ui.removeCallbacks(tarefasClima.buscaPorLugar)
-        ui.removeCallbacks(tarefasClima.eclipse)
-        ui.removeCallbacks(tarefasPilulas.timer)
-        ui.removeCallbacks(tarefasPilulas.tocando)
-        tarefasPilulas.vigiaTocando.desligar()
-        getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasClima.ouvinteLocal)
-        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteAlarmes)
-        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteTimer)
-        pararVigiaRede()
+        soltarPilulasEClima()   // o par do ligarPilulasEClima do onResume (HomeForegroundTasks)
         ui.removeCallbacks(tarefaSemInternet)
         menuAberto?.dismiss()
     }
