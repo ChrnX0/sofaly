@@ -334,7 +334,14 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
                     return
                 }
                 val pendente = goAsync()   // alguns comandos fazem rede ou disco: fora da thread principal
-                Fundo.rodar { try { pendente.resultData = ComandosExtras.tratar(ctx, intent) } finally { pendente.finish() } }
+                Fundo.rodar {
+                    try { pendente.resultData = ComandosExtras.tratar(ctx, intent) }
+                    // Antes a falha sumia (o Fundo engole a exceção): o adb via "result=0" sem dado e nada no registro (08/12/2026).
+                    catch (e: Throwable) {
+                        pendente.resultData = "erro em $o: ${e.javaClass.simpleName}"
+                        ServidorShizuku.anotar(ctx, "[controle] EXTRAS $o falhou: ${e.javaClass.simpleName}")
+                    } finally { pendente.finish() }
+                }
             }
         }
     }

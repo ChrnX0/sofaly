@@ -52,6 +52,10 @@ object IptvTeste {
         return listOf("ts" to Xtream.urlCanal(o.conta, o.streamId, "ts"), "m3u8" to Xtream.urlCanal(o.conta, o.streamId, "m3u8"))
     }
 
+    /** Provedor que devolve 200 com corpo vazio ao nosso User-Agent (Sala, 08/12/2026): repete o .m3u8 com o de um player conhecido. Pura. */
+    fun outrosAgentes(base: List<Pair<String, String>>): List<Triple<String, String, String?>> =
+        base.filter { it.first == "m3u8" }.map { Triple("m3u8 com User-Agent VLC", it.second, "VLC/3.0.20 LibVLC/3.0.20") }
+
     /** O host do endereço, e só ele. Pura. */
     fun hostDe(url: String?): String? = url?.let { runCatching { java.net.URL(it).host }.getOrNull() }
 
@@ -79,7 +83,7 @@ object IptvTeste {
     fun rodar(ctx: Context, numero: Int): String {
         val canal = runCatching { PlayerCarga.canaisDoCache(ctx) }.getOrDefault(emptyList()).firstOrNull { it.numero == numero }
         val texto = if (canal == null) "canal $numero não está na lista guardada"
-        else enderecos(canal.url).joinToString("\n") { (f, u) -> linha(pedir(f, u, canal.agenteUsuario.ifEmpty { "TvLauncher-Player/1.0" })) }
+        else (enderecos(canal.url).map { Triple(it.first, it.second, null as String?) } + outrosAgentes(enderecos(canal.url))).joinToString("\n") { (f, u, a) -> linha(pedir(f, u, a ?: canal.agenteUsuario.ifEmpty { "TvLauncher-Player/1.0" })) }
         ultimo = "canal $numero\n$texto"
         Log.i(TAG, ultimo.replace('\n', ' '))
         return ultimo
