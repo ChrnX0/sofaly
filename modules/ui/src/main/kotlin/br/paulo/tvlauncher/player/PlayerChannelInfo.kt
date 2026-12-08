@@ -46,7 +46,10 @@ internal fun PlayerActivity.carregar() {
         val lib = PlayerArmazem.gruposLiberados(this)
         val par = PlayerArmazem.parental(this)
         val ultimo = PlayerArmazem.ultimoCanal(this)   // lido aqui, fora da tela (DiscoNasTelasTest, 04/12/2026)
+        val t1 = android.os.SystemClock.elapsedRealtime()
         tela.post {
+            val t2 = android.os.SystemClock.elapsedRealtime()
+            android.util.Log.i("TvLauncher.Player", "abrir: preparo ${t1 - t0} ms, fila da tela ${t2 - t1} ms")
             if (isDestroyed) return@post
             canais = lidos
             favoritos = fav; perfilCarregado = perfil; recentes = rec
