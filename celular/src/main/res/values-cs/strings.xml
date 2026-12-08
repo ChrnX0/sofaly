@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Odesílání… %1$d%%</string>
     <string name="cel_enviar_pronto">Hotovo. Je to v televizi.</string>
     <string name="cel_enviar_sem_espaco">Televize nemá dost volného místa.</string>
+    <string name="cel_enviar_demorou">Televize odpovídala příliš dlouho. Soubor mohl přesto dorazit: zkontrolujte to na televizi.</string>
     <string name="cel_enviar_tipo">Televize tento soubor neumí otevřít.</string>
     <string name="cel_enviar_de_novo">Zkusit znovu</string>
     <string name="cel_enviar_qr">Pro odesílání fotek a souborů nejdřív načtěte QR kód v televizi.</string>

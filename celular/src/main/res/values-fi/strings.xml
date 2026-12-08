@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Lähetetään… %1$d%%</string>
     <string name="cel_enviar_pronto">Valmis. Se on televisiossa.</string>
     <string name="cel_enviar_sem_espaco">Televisiossa ei ole tarpeeksi vapaata tilaa.</string>
+    <string name="cel_enviar_demorou">Televisio vastasi liian hitaasti. Tiedosto on voinut silti saapua perille: tarkista televisiosta.</string>
     <string name="cel_enviar_tipo">Televisio ei voi avata tätä tiedostoa.</string>
     <string name="cel_enviar_de_novo">Yritä uudelleen</string>
     <string name="cel_enviar_qr">Jos haluat lähettää kuvia ja tiedostoja, lue ensin television QR-koodi.</string>

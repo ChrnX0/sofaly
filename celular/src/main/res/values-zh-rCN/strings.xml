@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">正在发送… %1$d%%</string>
     <string name="cel_enviar_pronto">完成，已在电视上。</string>
     <string name="cel_enviar_sem_espaco">电视的可用空间不足。</string>
+    <string name="cel_enviar_demorou">电视响应时间过长。文件可能已经送达，请在电视上查看。</string>
     <string name="cel_enviar_tipo">电视无法打开此文件。</string>
     <string name="cel_enviar_de_novo">重试</string>
     <string name="cel_enviar_qr">要发送照片和文件，请先扫描电视上的二维码。</string>

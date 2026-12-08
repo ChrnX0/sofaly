@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">Mengirim… %1$d%%</string>
     <string name="cel_enviar_pronto">Selesai. Sudah ada di TV.</string>
     <string name="cel_enviar_sem_espaco">Ruang kosong di TV tidak cukup.</string>
+    <string name="cel_enviar_demorou">TV terlalu lama menjawab. File mungkin tetap sudah sampai: periksa di TV.</string>
     <string name="cel_enviar_tipo">TV tidak bisa membuka file ini.</string>
     <string name="cel_enviar_de_novo">Coba lagi</string>
     <string name="cel_enviar_qr">Untuk mengirim foto dan file, pindai dulu kode QR di TV.</string>

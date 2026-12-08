@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Αποστολή… %1$d%%</string>
     <string name="cel_enviar_pronto">Έτοιμο. Είναι στην τηλεόραση.</string>
     <string name="cel_enviar_sem_espaco">Η τηλεόραση δεν έχει αρκετό ελεύθερο χώρο.</string>
+    <string name="cel_enviar_demorou">Η τηλεόραση άργησε πολύ να απαντήσει. Το αρχείο μπορεί να έφτασε παρ\' όλα αυτά: έλεγξε στην τηλεόραση.</string>
     <string name="cel_enviar_tipo">Η τηλεόραση δεν μπορεί να ανοίξει αυτό το αρχείο.</string>
     <string name="cel_enviar_de_novo">Δοκίμασε ξανά</string>
     <string name="cel_enviar_qr">Για να στείλεις φωτογραφίες και αρχεία, σάρωσε πρώτα το QR code στην τηλεόραση.</string>

@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">Gönderiliyor… %%%1$d</string>
     <string name="cel_enviar_pronto">Tamam. TV\'de.</string>
     <string name="cel_enviar_sem_espaco">TV\'de yeterli boş alan yok.</string>
+    <string name="cel_enviar_demorou">TV yanıt vermekte çok gecikti. Dosya yine de ulaşmış olabilir: TV\'den kontrol et.</string>
     <string name="cel_enviar_tipo">TV bu dosyayı açamıyor.</string>
     <string name="cel_enviar_de_novo">Tekrar dene</string>
     <string name="cel_enviar_qr">Fotoğraf ve dosya göndermek için önce TV\'deki QR kodunu okutun.</string>

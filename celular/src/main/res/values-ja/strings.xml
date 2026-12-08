@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">送信中… %1$d%%</string>
     <string name="cel_enviar_pronto">完了。テレビにあります。</string>
     <string name="cel_enviar_sem_espaco">テレビの空き容量が足りません。</string>
+    <string name="cel_enviar_demorou">テレビの応答に時間がかかりすぎました。ファイルは届いている可能性があります。テレビで確認してください。</string>
     <string name="cel_enviar_tipo">テレビはこのファイルを開けません。</string>
     <string name="cel_enviar_de_novo">もう一度</string>
     <string name="cel_enviar_qr">写真やファイルを送るには、先にテレビの QR コードを読み取ってください。</string>

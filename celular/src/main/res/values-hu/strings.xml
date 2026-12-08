@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Küldés… %1$d%%</string>
     <string name="cel_enviar_pronto">Kész. Ott van a tévén.</string>
     <string name="cel_enviar_sem_espaco">A tévén nincs elég szabad hely.</string>
+    <string name="cel_enviar_demorou">A tévé túl sokáig nem válaszolt. A fájl ettől még megérkezhetett: ellenőrizd a tévén.</string>
     <string name="cel_enviar_tipo">A tévé nem tudja megnyitni ezt a fájlt.</string>
     <string name="cel_enviar_de_novo">Újra</string>
     <string name="cel_enviar_qr">Fotók és fájlok küldéséhez előbb olvassa be a tévén lévő QR-kódot.</string>

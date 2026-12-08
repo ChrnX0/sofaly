@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">A enviar… %1$d%%</string>
     <string name="cel_enviar_pronto">Pronto. Está na TV.</string>
     <string name="cel_enviar_sem_espaco">A TV não tem espaço livre suficiente.</string>
+    <string name="cel_enviar_demorou">A TV demorou demasiado a responder. O ficheiro pode ter chegado na mesma: confirme na TV.</string>
     <string name="cel_enviar_tipo">A TV não abre este ficheiro.</string>
     <string name="cel_enviar_de_novo">Tentar de novo</string>
     <string name="cel_enviar_qr">Para enviar fotos e ficheiros, leia primeiro o código QR da TV.</string>

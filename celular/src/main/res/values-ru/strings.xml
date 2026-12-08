@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">Отправка… %1$d%%</string>
     <string name="cel_enviar_pronto">Готово. Уже на ТВ.</string>
     <string name="cel_enviar_sem_espaco">На ТВ не хватает свободного места.</string>
+    <string name="cel_enviar_demorou">Телевизор слишком долго не отвечал. Файл мог всё же дойти: проверьте на телевизоре.</string>
     <string name="cel_enviar_tipo">ТВ не может открыть этот файл.</string>
     <string name="cel_enviar_de_novo">Повторить</string>
     <string name="cel_enviar_qr">Чтобы отправлять фото и файлы, сначала отсканируйте QR-код на ТВ.</string>
