@@ -255,6 +255,7 @@ object AvisoTv {
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = Estilo.dp(svc, 8) })
             if (imagem != null) addView(android.widget.ImageView(svc).apply {
                 setImageBitmap(imagem); adjustViewBounds = true
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a foto não tem texto; o leitor fala o aviso inteiro pela pílula (abaixo)
                 maxHeight = (svc.resources.displayMetrics.heightPixels * 0.4).toInt()
                 maxWidth = largura
                 clipToOutline = true
@@ -298,6 +299,9 @@ object AvisoTv {
             Log.w(TAG, "não consegui abrir a janela: $e"); return
         }
         janela = pilula
+        // Leitor de tela (08/12/2026): a janela é só overlay e não tem foco, então o TalkBack não fala sozinho. Quem não
+        // vê a tela ficava sem saber do alarme ou da campainha (só o bipe). Fala uma vez, "Título. Texto"; sem leitor ligado não faz nada.
+        pilula.post { pilula.announceForAccessibility("$titulo. $texto") }
         sofy?.start()   // toca o movimento da expressão uma vez (até 2,5 s) e para
         vistoAtual = vistoId
         if (som) bipar()
