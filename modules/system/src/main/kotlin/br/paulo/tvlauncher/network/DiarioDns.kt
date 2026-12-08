@@ -66,8 +66,24 @@ object DiarioDns {
      */
     fun pausadoPorUsuarios(ligado: Boolean, outrosUsuarios: Int): Boolean = ligado && outrosUsuarios > 0
 
-    /** Erro da última tentativa de ligar ("" = nenhum). */
-    fun erro(ctx: Context): String = Extras.texto(ctx, CHAVE_ERRO)
+    /**
+     * Erro do diário ("" = nenhum). A pausa por outro usuário é conferida AGORA, não só no [ajustar]: na Sala (08/12/2026)
+     * o usuário 11 foi removido, o diário voltou a encher, e o próprio Google TV criou outro perfil
+     * (com.android.tv.profile, usuário 10) três minutos depois; o registro pausou de novo e o motivo guardado ainda dizia
+     * "nenhum", porque o [ajustar] só roda na abertura do app ou quando a chave muda.
+     */
+    fun erro(ctx: Context): String {
+        val ligado = Extras.ligado(ctx, Extras.Chave.DIARIO_DNS)
+        val outros = if (ligado) runCatching { dpm(ctx).getSecondaryUsers(admin(ctx)).size }.getOrDefault(0) else 0
+        return erroAtual(Extras.texto(ctx, CHAVE_ERRO), ctx.getString(R.string.extras_diario_pausado), ligado, outros)
+    }
+
+    /** Puro (DiarioDnsTest): a pausa de agora vence o texto guardado; uma pausa guardada que já passou some. */
+    fun erroAtual(guardado: String, textoPausa: String, ligado: Boolean, outrosUsuarios: Int): String = when {
+        pausadoPorUsuarios(ligado, outrosUsuarios) -> "$textoPausa ($outrosUsuarios)"
+        guardado.startsWith(textoPausa) -> ""
+        else -> guardado
+    }
 
     /** Chamado pelo AdminReceiver (fora da thread da tela). */
     fun receberLote(ctx: Context, token: Long) {

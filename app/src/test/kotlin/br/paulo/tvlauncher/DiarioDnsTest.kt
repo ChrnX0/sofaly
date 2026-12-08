@@ -115,9 +115,19 @@ class DiarioDnsTest {
     }
 
     @Test fun oResumoDizPorQueEstaVazio() {
-        val motivo = ctx.getString(br.paulo.tvlauncher.resources.R.string.extras_diario_pausado) + " (1)"
+        val motivo = "SecurityException: sem dono"
         Extras.definirTexto(ctx, "diario_dns_erro", motivo)
         val r = DiarioDns.resumo(ctx, "2026-12-07")
         assertTrue(r, r.startsWith("sem registros em 2026-12-07") && r.contains(motivo))
+    }
+
+    @Test fun aPausaEConferidaNaHoraNaoSoAoLigar() {
+        // Sala, 08/12/2026: removido o usuário 11, o Google TV criou outro perfil (usuário 10) minutos depois e o
+        // registro pausou de novo; o motivo guardado no ajustar dizia "nenhum".
+        val pausa = "O Android pausa este diário"
+        assertEquals("pausa nova aparece mesmo sem nada guardado", "$pausa (1)", DiarioDns.erroAtual("", pausa, ligado = true, outrosUsuarios = 1))
+        assertEquals("pausa que acabou some", "", DiarioDns.erroAtual("$pausa (1)", pausa, ligado = true, outrosUsuarios = 0))
+        assertEquals("desligado não mostra pausa", "", DiarioDns.erroAtual("$pausa (2)", pausa, ligado = false, outrosUsuarios = 2))
+        assertEquals("outro erro guardado continua", "SecurityException: x", DiarioDns.erroAtual("SecurityException: x", pausa, ligado = true, outrosUsuarios = 0))
     }
 }
