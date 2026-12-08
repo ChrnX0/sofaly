@@ -111,7 +111,7 @@ Formato de cada área: **porquê / para quê**, **como** (arquivos-chave), **dad
   única, com a ilha no topo e o fundo vivo que segue o foco.
 - **Como:** `MainActivity` + `HomeScreenBuild`/`HomeCrossBuild`/`HomeCovers` (`app/`); `HomeCruz`, `StripLayer`,
   `StripBackground`, `IconesCruz`, `Fundos`, `Moldura` (`ui/home`); `HomeIsland` (ilha) + `HomeIslandDrawer` (gaveta da ilha) + `HomeIslandUpdate` (o que a ilha mostra a cada leitura), `HomeAllApps` + `HomeCrossApps` (menu, abertura e contagem dos apps da cruz) + `HomeAppFreeze` (congelar e descongelar pela tela) + `HomeAppFolders` (pastas e ordem),
-  `HomeMotion`, `HomeDimmer` (`app/home`); `CruzLogica`, `Home` (manter a nossa HOME com o launcher do Google ativo),
+  `HomeMotion` + `HomeItemInfo` (pacote, vitrine, Continuar e linhas da TV de um item), `HomeDimmer` (`app/home`); `CruzLogica`, `Home` (manter a nossa HOME com o launcher do Google ativo),
   `HomeCards`, `MidiaRecente`, `StartupApp` (`system/home`).
 - **Dados:** prefs `launcher` (ordem, mundos, opções), `cruz`, `cruz_apps`, `custom_icons`, `movimento`, `app_storage`.
 - **Depende de:** settings (39), image (20), family (16), screensaver (13), observer (13), player (12), listen, games.
