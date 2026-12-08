@@ -2854,8 +2854,7 @@ $('formMcp').addEventListener('submit', async (ev) => {
   // Guardar a chave pede o PIN de novo (como instalar e desinstalar).
   const r = await confirmar('Guardar a chave do Tailscale?', 'A TV entra na sua rede Tailscale e publica só o MCP na internet.',
     'Guardar', () => chamar('POST', '/api/mcp/config', { chave }));
-  $('campoChaveMcp').value = '';
-  if (r) { desenharMcp(r); mostrar($('statusMcp'), 'Chave guardada. O túnel sobe em alguns segundos.'); setTimeout(carregarMcp, 8000); }
+  if (r) { $('campoChaveMcp').value = ''; desenharMcp(r); mostrar($('statusMcp'), 'Chave guardada. O túnel sobe em alguns segundos.'); setTimeout(carregarMcp, 8000); }
 });
 $('formGoogle').addEventListener('submit', async (ev) => {
   ev.preventDefault();
@@ -2864,8 +2863,7 @@ $('formGoogle').addEventListener('submit', async (ev) => {
   const r = await confirmar(id ? 'Ligar o login pela conta Google?' : 'Voltar ao login com PIN?',
     id ? 'Os logins atuais são revogados: cada app entra de novo, agora com a conta Google.' : 'O login volta a pedir o PIN do painel.',
     'Salvar', () => chamar('POST', '/api/mcp/config', { google_id: id, google_segredo: segredo }));
-  $('campoGoogleSegredo').value = '';
-  if (r) desenharMcp(r);
+  if (r) { $('campoGoogleSegredo').value = ''; desenharMcp(r); }
 });
 $('btnRevogarMcp').addEventListener('click', () => salvarMcp({ revogar: true }, 'Logins revogados: o Claude pede o PIN de novo.'));
 $('btnEsquecerMcp').addEventListener('click', async () => {
