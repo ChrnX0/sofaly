@@ -32,7 +32,8 @@ class IlhaFalaTest {
         assertEquals("1:10. 14:50", BarraIlha.falaDaPilula(b, "14:50"))
     }
 
-    private val ilha get() = CodeSource.file("HomeIsland.kt").readText()
+    // A montagem fica em HomeIsland.kt e a atualização em HomeIslandUpdate.kt (refatoração G, 08/12/2026): lidas juntas.
+    private val ilha get() = CodeSource.file("HomeIsland.kt").readText() + "\n" + CodeSource.file("HomeIslandUpdate.kt").readText()
 
     /** O corpo de uma função, do cabeçalho até a próxima função de topo. */
     private fun corpo(cabecalho: String): String {

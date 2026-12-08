@@ -868,15 +868,15 @@ HSPLbr/paulo/tvlauncher/home/HomeIslandKt$$ExternalSyntheticLambda16;-><init>(La
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt$$ExternalSyntheticLambda22;->**(**)**
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt$$ExternalSyntheticLambda22;-><init>(I)V
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt$falaNaHora$1;-><init>(Lkotlin/jvm/functions/Function0;)V
-HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->aplicarIlha(Lbr/paulo/tvlauncher/MainActivity;)V
-HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->atualizarIlha$se(Landroid/widget/TextView;Lbr/paulo/tvlauncher/MainActivity;Landroid/view/View;)Ljava/lang/String;
-HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->atualizarIlha(Lbr/paulo/tvlauncher/MainActivity;)V
+HSPLbr/paulo/tvlauncher/home/HomeIslandUpdateKt;->aplicarIlha(Lbr/paulo/tvlauncher/MainActivity;)V
+HSPLbr/paulo/tvlauncher/home/HomeIslandUpdateKt;->atualizarIlha$se(Landroid/widget/TextView;Lbr/paulo/tvlauncher/MainActivity;Landroid/view/View;)Ljava/lang/String;
+HSPLbr/paulo/tvlauncher/home/HomeIslandUpdateKt;->atualizarIlha(Lbr/paulo/tvlauncher/MainActivity;)V
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->compactarSoIcone(Landroid/view/ViewGroup;)V
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->esconderTextos(Landroid/view/ViewGroup;)V
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->ilhaNoCanto(Lbr/paulo/tvlauncher/MainActivity;)Z
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->lerFontesIlha(Lbr/paulo/tvlauncher/MainActivity;)V
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->montarIlha$copiarTemp(Landroid/widget/TextView;Lbr/paulo/tvlauncher/MainActivity;)V
-HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->mostrarGrupoDoEvento(Lbr/paulo/tvlauncher/MainActivity;)V
+HSPLbr/paulo/tvlauncher/home/HomeIslandUpdateKt;->mostrarGrupoDoEvento(Lbr/paulo/tvlauncher/MainActivity;)V
 HSPLbr/paulo/tvlauncher/home/HomeLeakFixes;-><clinit>()V
 HSPLbr/paulo/tvlauncher/home/HomeMotionKt$$ExternalSyntheticLambda34;->**(**)**
 HSPLbr/paulo/tvlauncher/home/HomeMotionKt$$ExternalSyntheticLambda34;-><init>(ILjava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)V
@@ -3159,6 +3159,7 @@ Lbr/paulo/tvlauncher/home/HomeCruz;
 Lbr/paulo/tvlauncher/home/HomeDimmer;
 Lbr/paulo/tvlauncher/home/HomeDrawDebug;
 Lbr/paulo/tvlauncher/home/HomeIslandDrawerKt;
+Lbr/paulo/tvlauncher/home/HomeIslandUpdateKt;
 Lbr/paulo/tvlauncher/home/HomeIslandKt$$ExternalSyntheticLambda14;
 Lbr/paulo/tvlauncher/home/HomeIslandKt$$ExternalSyntheticLambda16;
 Lbr/paulo/tvlauncher/home/HomeIslandKt$$ExternalSyntheticLambda22;

@@ -110,7 +110,7 @@ Formato de cada área: **porquê / para quê**, **como** (arquivos-chave), **dad
 - **Porquê / para quê:** a TV abre aqui; a pessoa escolhe por mundos (TV, filmes, apps, ouvir, jogos) numa barra
   única, com a ilha no topo e o fundo vivo que segue o foco.
 - **Como:** `MainActivity` + `HomeScreenBuild`/`HomeCrossBuild`/`HomeCovers` (`app/`); `HomeCruz`, `StripLayer`,
-  `StripBackground`, `IconesCruz`, `Fundos`, `Moldura` (`ui/home`); `HomeIsland` (ilha) + `HomeIslandDrawer` (gaveta da ilha), `HomeAllApps`,
+  `StripBackground`, `IconesCruz`, `Fundos`, `Moldura` (`ui/home`); `HomeIsland` (ilha) + `HomeIslandDrawer` (gaveta da ilha) + `HomeIslandUpdate` (o que a ilha mostra a cada leitura), `HomeAllApps`,
   `HomeMotion`, `HomeDimmer` (`app/home`); `CruzLogica`, `Home` (manter a nossa HOME com o launcher do Google ativo),
   `HomeCards`, `MidiaRecente`, `StartupApp` (`system/home`).
 - **Dados:** prefs `launcher` (ordem, mundos, opções), `cruz`, `cruz_apps`, `custom_icons`, `movimento`, `app_storage`.
