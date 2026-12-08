@@ -1,5 +1,6 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly chưa có quyền truy cập tất cả tệp. Trên TV, hãy mở Cài đặt › Ổ USB và bộ nhớ rồi cho phép.",
 "Despertador":"Báo thức",
 "Casa":"Nhà",
 "Clima":"Thời tiết",

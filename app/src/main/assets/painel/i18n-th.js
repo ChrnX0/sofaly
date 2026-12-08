@@ -1,5 +1,6 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly ยังไม่มีสิทธิ์เข้าถึงไฟล์ทั้งหมด บนทีวี ให้เปิด การตั้งค่า › ไดรฟ์ USB และพื้นที่เก็บข้อมูล แล้วอนุญาต",
 "Despertador":"นาฬิกาปลุก",
 "Casa":"บ้าน",
 "Clima":"สภาพอากาศ",

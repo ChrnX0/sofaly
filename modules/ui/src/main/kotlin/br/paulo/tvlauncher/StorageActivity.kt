@@ -91,6 +91,12 @@ class StorageActivity : Activity() {
             linha(getString(R.string.st_sem_shell)) { recarregar() }.requestFocus()
             return
         }
+        // Na Play o acesso a todos os arquivos se pede pela tela do sistema (com explicação antes): linha de entrada fixa aqui.
+        if (br.paulo.tvlauncher.panel.PainelArquivos.faltaPedirNaPlay()) {
+            linha(getString(R.string.arq_aviso_titulo)) {
+                startActivity(TvScreens.intent(this, TvScreens.FILES_ACCESS_DISCLOSURE))
+            }
+        }
         linha(getString(R.string.st_tv_livre, tam(e.livreTv), tam(e.totalTv)), null)
         if (e.pens.isEmpty()) {
             linha(getString(R.string.st_sem_pen)) { recarregar() }.requestFocus()
