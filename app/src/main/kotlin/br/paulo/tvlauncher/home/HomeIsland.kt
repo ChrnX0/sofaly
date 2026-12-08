@@ -696,7 +696,7 @@ internal fun MainActivity.foneLigado(): Boolean = runCatching {
 
 /** A pílula da barra aberta que responde ao evento (null = o evento não tem botão próprio). */
 internal fun MainActivity.botaoDoEvento(e: BarraIlha.Evento?): View? = when (e?.tipo) {
-    BarraIlha.Tipo.SEM_INTERNET -> pilulaSemInternet
+    BarraIlha.Tipo.SEM_INTERNET -> semRede.pilula
     BarraIlha.Tipo.TIMER -> pilulas.timer
     BarraIlha.Tipo.ALARME -> pilulas.alarme
     BarraIlha.Tipo.TOCANDO -> tocando.pilula
@@ -733,7 +733,7 @@ internal fun MainActivity.atualizarIlha() {
     fun TextView.se(p: View) = text?.toString()?.takeIf { p.visibility == View.VISIBLE || p in pilulas.cortadas }
     val agora = System.currentTimeMillis()
     val fila = BarraIlha.fila(BarraIlha.Estado(
-        semInternet = txtSemInternet.se(pilulaSemInternet),
+        semInternet = semRede.txt.se(semRede.pilula),
         campainha = CasaHA.campainhaEm.takeIf { it > 0 }?.let {
             "${getString(R.string.casa_campainha)} · ${android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(it))}" },
         campainhaHaMs = CasaHA.campainhaEm.takeIf { it > 0 }?.let { agora - it },

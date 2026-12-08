@@ -17,7 +17,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.alarm.Despertador
@@ -217,9 +216,7 @@ class MainActivity : Activity() {
     internal val semRede = br.paulo.tvlauncher.home.HomeOfflineState()   // ver HomeOfflineState
 
     // ---- Ideia 88 (14/11/2026): sem internet, a HOME diz em uma linha o que continua funcionando (SemInternet.kt).
-    internal lateinit var pilulaSemInternet: LinearLayout
-    internal val semInternetPronta get() = ::pilulaSemInternet.isInitialized
-    internal lateinit var txtSemInternet: TextView
+    // A pílula e o texto moram em semRede (HomeOfflineState); a tarefa que reavalia fica aqui.
     internal val tarefaSemInternet = Runnable { avaliarSemInternet() }
 
     /** Uma pílula do topo vai sumir com o foco nela: o foco vai para a cruz (não pode ficar num texto invisível). */
