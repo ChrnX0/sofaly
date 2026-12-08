@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
+<resources>
+    <string name="dd_titulo">将 Device Owner 权限委派给应用</string>
+    <string name="dd_titulo_det">通过 Android 自带的委派机制，把 Device Owner 的应用管理权限交给你选的应用。需要输入 PIN。</string>
+    <string name="dd_sub">点按应用即可委派或收回其权限。</string>
+    <string name="dd_delegado">已委派</string>
+    <string name="dd_livre">未委派</string>
+    <string name="dd_sem_dono">这台电视上 Sofaly 不是 Device Owner，没有可委派的内容。</string>
+    <string name="dd_falhou">Android 拒绝了这项更改。</string>
+</resources>

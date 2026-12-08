@@ -255,6 +255,16 @@ internal fun ConfigLauncherActivity.confirmacoes(c: LinearLayout) {
  * o PIN (liberar mais); desligar não. Cada app ainda pede na TV, com PIN, na primeira vez.
  */
 internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
+    // Play completa (07/12/2026): delegar escopos do Device Owner a um app, pelo mecanismo oficial (DelegacaoDono), depois do
+    // PIN. Fica de fora do LEND_POWERS (servidor Dhizuku embutido) logo abaixo.
+    if (PlayPolicy.allowed(PlayPolicy.Power.DELEGATE_OWNER_SCOPES, BuildConfig.PLAY)) {
+        c.addView(linha(getString(R.string.dd_titulo), getString(R.string.dd_titulo_det)) {
+            pedirPinParental(getString(R.string.cl_pin_liberar)) {
+                startActivity(Intent(this, br.paulo.tvlauncher.AppsEscolhaActivity::class.java)
+                    .putExtra(br.paulo.tvlauncher.AppsEscolhaActivity.EXTRA_MODO, br.paulo.tvlauncher.AppsEscolhaActivity.MODO_DELEGAR))
+            }
+        }, lp())
+    }
     // Play completa (07/12/2026): ligar o app Shizuku OFICIAL pelo nosso shell, depois do PIN (OfficialShizuku). Quem
     // autoriza cada app é o Shizuku; aqui só se dá a partida. Fica de fora do LEND_POWERS logo abaixo.
     if (PlayPolicy.allowed(PlayPolicy.Power.OFFICIAL_SHIZUKU_START, BuildConfig.PLAY)) {

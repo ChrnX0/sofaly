@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
+<resources>
+    <string name="dd_titulo">Deleguj uprawnienia Device Ownera aplikacji</string>
+    <string name="dd_titulo_det">Przekazuje wybranej aplikacji uprawnienia Device Ownera do zarządzania aplikacjami, przez własną delegację Androida. Prosi o PIN.</string>
+    <string name="dd_sub">Dotknij aplikacji, aby delegować lub odebrać jej uprawnienia.</string>
+    <string name="dd_delegado">delegowano</string>
+    <string name="dd_livre">nie delegowano</string>
+    <string name="dd_sem_dono">Na tym telewizorze Sofaly nie jest Device Ownerem, więc nie ma czego delegować.</string>
+    <string name="dd_falhou">Android odrzucił zmianę.</string>
+</resources>

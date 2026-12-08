@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
+<resources>
+    <string name="dd_titulo">Device Owner yetkilerini bir uygulamaya devret</string>
+    <string name="dd_titulo_det">Seçtiğiniz uygulamaya Device Owner\'ın uygulama yönetimi yetkilerini Android\'in kendi devretme mekanizmasıyla verir. PIN ister.</string>
+    <string name="dd_sub">Yetkilerini devretmek veya geri almak için bir uygulamaya dokunun.</string>
+    <string name="dd_delegado">devredildi</string>
+    <string name="dd_livre">devredilmedi</string>
+    <string name="dd_sem_dono">Bu TV\'de Sofaly Device Owner değil, devredilecek bir şey yok.</string>
+    <string name="dd_falhou">Android değişikliği reddetti.</string>
+</resources>

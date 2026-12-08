@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
+<resources>
+    <string name="dd_titulo">Delegasikan cakupan Device Owner ke aplikasi</string>
+    <string name="dd_titulo_det">Memberi aplikasi pilihan Anda cakupan pengelolaan aplikasi milik Device Owner lewat delegasi bawaan Android. Meminta PIN.</string>
+    <string name="dd_sub">Ketuk aplikasi untuk mendelegasikan atau mencabut cakupannya.</string>
+    <string name="dd_delegado">didelegasikan</string>
+    <string name="dd_livre">tidak didelegasikan</string>
+    <string name="dd_sem_dono">Di TV ini Sofaly bukan Device Owner, jadi tidak ada yang bisa didelegasikan.</string>
+    <string name="dd_falhou">Android menolak perubahan itu.</string>
+</resources>
