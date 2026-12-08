@@ -12,4 +12,7 @@
     <string name="cast_falhou">Nem sikerült elküldeni ide: %1$s. Be van kapcsolva, és ugyanazon a hálózaton van?</string>
     <string name="cast_identidade">A(z) %1$s megváltozott az utolsó alkalom óta. Biztonsági okból semmi sem lett elküldve.</string>
     <string name="cast_nao_da">Ez a csatorna innen nem küldhető át.</string>
+    <string name="cast_sem_rede">Ez a tévé nincs az otthoni hálózaton, ezért nem tud küldeni.</string>
+    <string name="cast_nao_tocou">%1$s nem tudta lejátszani. Próbáld újra, vagy válassz mást.</string>
+    <string name="cast_perdeu">Megszakadt a kapcsolat a(z) %1$s eszközzel.</string>
 </resources>

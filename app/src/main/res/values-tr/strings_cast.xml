@@ -12,4 +12,7 @@
     <string name="cast_falhou">%1$s cihazına gönderilemedi. Açık ve aynı ağda mı?</string>
     <string name="cast_identidade">%1$s en son seferden beri değişti. Güvenlik için hiçbir şey gönderilmedi.</string>
     <string name="cast_nao_da">Bu kanal buradan yayınlanamaz.</string>
+    <string name="cast_sem_rede">Bu TV ev ağında değil, bu yüzden gönderemez.</string>
+    <string name="cast_nao_tocou">%1$s bunu oynatamadı. Tekrar dene veya başka bir şey seç.</string>
+    <string name="cast_perdeu">%1$s ile bağlantı koptu.</string>
 </resources>

@@ -12,4 +12,7 @@
     <string name="cast_falhou">无法发送到%1$s。它是否已开机并在同一网络？</string>
     <string name="cast_identidade">%1$s与上次相比发生了变化。出于安全考虑，未发送任何内容。</string>
     <string name="cast_nao_da">此频道无法从这里投屏。</string>
+    <string name="cast_sem_rede">这台电视没有连接到家庭网络，无法发送。</string>
+    <string name="cast_nao_tocou">%1$s无法播放此内容。请重试或选择其他内容。</string>
+    <string name="cast_perdeu">与%1$s的连接已断开。</string>
 </resources>

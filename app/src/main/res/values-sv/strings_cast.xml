@@ -12,4 +12,7 @@
     <string name="cast_falhou">Kunde inte skicka till %1$s. Är den på och på samma nätverk?</string>
     <string name="cast_identidade">%1$s har ändrats sedan sist. Av säkerhetsskäl skickades inget.</string>
     <string name="cast_nao_da">Den här kanalen kan inte castas härifrån.</string>
+    <string name="cast_sem_rede">Den här tv:n är inte på hemnätverket och kan därför inte skicka.</string>
+    <string name="cast_nao_tocou">%1$s kunde inte spela upp detta. Försök igen eller välj något annat.</string>
+    <string name="cast_perdeu">Anslutningen till %1$s bröts.</string>
 </resources>
