@@ -54,4 +54,19 @@ class BootCurtainTest {
     @Test fun threadComPrioridadeDeDesenho() {
         assertEquals(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY, BootCurtain.PRIORIDADE)
     }
+
+    /**
+     * Reboot da v491867 (08/12): o 1º quadro acelerado da cortina levou 0,55 s (RenderThread e EGL no boot). A vista usa
+     * um contexto sem FLAG_HARDWARE_ACCELERATED, que o WindowManagerGlobal.addView lê para ligar a aceleração; o app segue igual.
+     */
+    @Test fun vistaDesenhaEmSoftwareSemMexerNoApp() {
+        val app = RuntimeEnvironment.getApplication()
+        app.applicationInfo.flags = app.applicationInfo.flags or android.content.pm.ApplicationInfo.FLAG_HARDWARE_ACCELERATED
+        val c = BootCurtain.semAceleracao(app)
+        assertEquals(0, c.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_HARDWARE_ACCELERATED)
+        assertTrue(app.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_HARDWARE_ACCELERATED != 0)
+        assertEquals(app.packageName, c.packageName)
+        // A vista criada com ele enxerga a cópia (é o view.getContext() que o addView consulta).
+        assertEquals(0, android.view.View(c).context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_HARDWARE_ACCELERATED)
+    }
 }
