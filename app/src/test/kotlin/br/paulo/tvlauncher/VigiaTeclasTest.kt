@@ -12,6 +12,18 @@ import org.junit.Test
  * O serviço de teclas pode ficar "na lista mas desligado" (Android 14, crashed) e o MCP só subia com ele ou no boot.
  */
 class VigiaTeclasTest {
+    @Test fun alternarMexeSoNaNossaEntrada() {
+        val nosso = "tv.sofaly.launcher/br.paulo.tvlauncher.AutorizaShizukuService"
+        val eh: (String) -> Boolean = { it == nosso || it == "tv.sofaly.launcher/.X" }
+        // lista relida na hora de gravar: o serviço que outro app ligou nesse meio tempo (b/.B) continua
+        assertEquals("a/.A:b/.B", Privilegio.listaSemNosso("a/.A:$nosso:b/.B", eh))
+        assertEquals("", Privilegio.listaSemNosso(nosso, eh))
+        assertEquals("a/.A:b/.B:$nosso", Privilegio.listaComNosso("a/.A:b/.B", nosso, eh))
+        assertEquals(nosso, Privilegio.listaComNosso("", nosso, eh))
+        // já está (até na forma curta): não regrava nada
+        assertEquals("tv.sofaly.launcher/.X:a/.A", Privilegio.listaComNosso("tv.sofaly.launcher/.X:a/.A", nosso, eh))
+    }
+
     @Test fun ligadoNaoMexe() {
         assertEquals(VigiaTeclas.NADA, Privilegio.acaoVigiaTeclas(listado = true, conectado = true, msDesdeUltimaAlternada = null))
     }
