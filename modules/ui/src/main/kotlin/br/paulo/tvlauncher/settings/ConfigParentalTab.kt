@@ -189,6 +189,16 @@ internal fun ConfigLauncherActivity.pinFamilia() {
     }
 }
 
+/**
+ * PIN em TODA vez (08/12/2026, delegar poderes do Device Owner): não usa os 2 min de [pinValidoAte] e, sem PIN cadastrado,
+ * obriga a criar um antes (definirNovoPin liga o painel junto, como em Configurações). Só segue com [acao] depois de acertar.
+ */
+internal fun ConfigLauncherActivity.pedirPinSempre(titulo: String, acao: () -> Unit) {
+    if (!PainelArmazem.temPin(this)) { definirNovoPin(null) { pinValidoAte = 0L; acao() }; return }
+    pinValidoAte = 0L
+    pedirPinParental(titulo) { pinValidoAte = 0L; acao() }
+}
+
 /** Ação que exige o PIN quando o controle parental está valendo (ex.: apagar ou cadastrar conta). */
 internal fun ConfigLauncherActivity.exigirPinSeParental(acao: () -> Unit) {
     // O parental.json é lido fora da thread da tela (DiscoNasTelasTest, 04/12/2026). Erro de leitura = pede o PIN.
@@ -259,9 +269,10 @@ internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
     // PIN. Fica de fora do LEND_POWERS (servidor Dhizuku embutido) logo abaixo.
     if (PlayPolicy.allowed(PlayPolicy.Power.DELEGATE_OWNER_SCOPES, BuildConfig.PLAY)) {
         c.addView(linha(getString(R.string.dd_titulo), getString(R.string.dd_titulo_det)) {
-            pedirPinParental(getString(R.string.cl_pin_liberar)) {
+            pedirPinSempre(getString(R.string.cl_pin_liberar)) {
                 startActivity(Intent(this, br.paulo.tvlauncher.AppsEscolhaActivity::class.java)
-                    .putExtra(br.paulo.tvlauncher.AppsEscolhaActivity.EXTRA_MODO, br.paulo.tvlauncher.AppsEscolhaActivity.MODO_DELEGAR))
+                    .putExtra(br.paulo.tvlauncher.AppsEscolhaActivity.EXTRA_MODO, br.paulo.tvlauncher.AppsEscolhaActivity.MODO_DELEGAR)
+                    .putExtra(br.paulo.tvlauncher.AppsEscolhaActivity.EXTRA_PIN_ATE, android.os.SystemClock.elapsedRealtime() + br.paulo.tvlauncher.AppsEscolhaActivity.PIN_DELEGAR_MS))
             }
         }, lp())
     }

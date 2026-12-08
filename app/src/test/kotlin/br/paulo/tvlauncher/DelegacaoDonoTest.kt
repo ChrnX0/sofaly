@@ -25,8 +25,38 @@ class DelegacaoDonoTest {
         val ui = CodeSource.file("ConfigParentalTab.kt").readText()
         val corpo = ui.substringAfter("fun ConfigLauncherActivity.emprestimoShell(")
         assertTrue(corpo.indexOf("DELEGATE_OWNER_SCOPES") in 0 until corpo.indexOf("Power.LEND_POWERS"))
-        assertTrue(corpo.substringAfter("DELEGATE_OWNER_SCOPES").substringBefore("OFFICIAL_SHIZUKU_START").contains("pedirPinParental("))
+        assertTrue(corpo.substringAfter("DELEGATE_OWNER_SCOPES").substringBefore("OFFICIAL_SHIZUKU_START").contains("pedirPinSempre("))
         val lista = CodeSource.file("AppsEscolhaActivity.kt").readText()
         assertTrue(lista.contains("MODO_DELEGAR -> br.paulo.tvlauncher.privilege.DelegacaoDono.delegado(this, pacote)"))
+    }
+
+    @Test fun permissaoNaoSeOferece() {
+        assertFalse(DelegacaoDono.PERMISSAO in DelegacaoDono.ESCOPOS_OFERECIDOS)
+        assertTrue(DelegacaoDono.PERMISSAO in DelegacaoDono.NUNCA)
+    }
+
+    @Test fun varreduraLimpaDesinstaladosETiraOLegado() {
+        val (sumidos, trocar) = DelegacaoDono.planoDaVarredura(
+            delegados = listOf("a.instalado", "b.sumiu", "a.instalado", "c.legado"),
+            instalado = { it != "b.sumiu" }, comLegado = listOf("c.legado", "b.sumiu"))
+        assertTrue(sumidos == listOf("b.sumiu"))
+        assertTrue(trocar == listOf("c.legado"))
+    }
+
+    @Test fun pinSempreESemPinCriaUm() {
+        val ui = CodeSource.file("ConfigParentalTab.kt").readText()
+        val corpo = ui.substringAfter("DELEGATE_OWNER_SCOPES").substringBefore("OFFICIAL_SHIZUKU_START")
+        assertTrue("a linha de delegar usa o PIN em toda vez", corpo.contains("pedirPinSempre(") && !corpo.contains("pedirPinParental("))
+        val fn = ui.substringAfter("fun ConfigLauncherActivity.pedirPinSempre(").substringBefore("\n}\n")
+        assertTrue("sem PIN cadastrado obriga a criar", fn.contains("!PainelArmazem.temPin(this)") && fn.contains("definirNovoPin("))
+        assertTrue("não usa a janela de 2 min", fn.contains("pinValidoAte = 0L"))
+        val lista = CodeSource.file("AppsEscolhaActivity.kt").readText()
+        assertTrue("delegar dentro da lista também confere o prazo do PIN", lista.contains("EXTRA_PIN_ATE, 0L"))
+    }
+
+    @Test fun desinstalarLimpaADelegacao() {
+        val d = CodeSource.file("DelegacaoDono.kt").readText()
+        assertTrue(d.contains("ACTION_PACKAGE_FULLY_REMOVED") && d.contains("revogar(app, pacote)"))
+        assertTrue(CodeSource.file("LauncherApp.kt").readText().contains("DelegacaoDono.vigiarRemocoes(this)"))
     }
 }

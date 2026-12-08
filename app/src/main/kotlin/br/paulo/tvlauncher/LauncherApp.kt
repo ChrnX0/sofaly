@@ -82,6 +82,9 @@ class LauncherApp : Application() {
         TimeText.patternSource = { br.paulo.tvlauncher.settings.ClockStyle.shortPattern(this) }
         // Módulos de área: shell, acessibilidade e Device Owner (ganchos do :core) moram no app.
         CoreHooks.connect()
+        // Delegação de escopos do Device Owner (DelegacaoDono): desinstalou o app delegado, a delegação sai; varre ao abrir.
+        br.paulo.tvlauncher.privilege.DelegacaoDono.vigiarRemocoes(this)
+        Fundo.rodar("delegacao-varrer") { br.paulo.tvlauncher.privilege.DelegacaoDono.varrer(this) }
         // Módulo :weather: a fonte pelo plano mora no app.
         br.paulo.tvlauncher.weather.WeatherHost.kind = { c -> br.paulo.tvlauncher.weather.DataSources.weather(c) }
         // Módulo :media: fichas pelo TMDB conforme contrato, plano e chave (DataSources, no app).

@@ -33,6 +33,9 @@ class AppsEscolhaActivity : Activity() {
         const val MODO_HOSPEDE = "hospede"
         /** Play completa (07/12/2026): delegar escopos do Device Owner a um app (DelegacaoDono); entra pelo PIN. */
         const val MODO_DELEGAR = "delegar"
+        /** Até quando (SystemClock.elapsedRealtime) o PIN que abriu a lista de delegação ainda vale; só para DELEGAR (tirar é sempre livre). */
+        const val EXTRA_PIN_ATE = "pin_ate"
+        const val PIN_DELEGAR_MS = 2 * 60_000L
     }
 
     private lateinit var coluna: LinearLayout
@@ -91,6 +94,8 @@ class AppsEscolhaActivity : Activity() {
     private fun alternar(pacote: String) {
         if (modo == MODO_DELEGAR) {
             val d = br.paulo.tvlauncher.privilege.DelegacaoDono
+            // Delegar pede o PIN a cada abertura da lista: passado o prazo, fecha e a pessoa volta ao PIN. Tirar nunca pede.
+            if (!marcado(pacote) && android.os.SystemClock.elapsedRealtime() > intent.getLongExtra(EXTRA_PIN_ATE, 0L)) { finish(); return }
             val r = if (marcado(pacote)) d.revogar(this, pacote) else d.delegar(this, pacote)
             if (r != br.paulo.tvlauncher.privilege.DelegacaoDono.Resultado.FEITO) android.widget.Toast.makeText(this, getString(
                 if (r == br.paulo.tvlauncher.privilege.DelegacaoDono.Resultado.SEM_DONO) R.string.dd_sem_dono else R.string.dd_falhou), android.widget.Toast.LENGTH_LONG).show()
