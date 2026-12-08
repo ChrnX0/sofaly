@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">क्या Sofaly को सभी फ़ाइलें प्रबंधित करने दें?</string>
+    <string name="arq_aviso_texto">Sofaly के फ़ाइल मैनेजर, बैकअप और USB ड्राइव सुविधा को इस टीवी और आपकी USB ड्राइव की सभी फ़ाइलों तक पहुँच चाहिए। Sofaly इसका उपयोग केवल तब करता है जब आप कहते हैं: आपकी चुनी हुई फ़ाइलें दिखाना, खोलना, कॉपी करना, ले जाना या मिटाना, आपके बैकअप सहेजना और रीस्टोर करना (USB पर भी), और स्टोरेज से आपके अपने वीडियो और गेम फ़ाइलें पढ़ना। आप Android की विशेष पहुँच सेटिंग में इसे कभी भी बंद कर सकते हैं।</string>
+    <string name="arq_aviso_onde">अगली स्क्रीन पर Sofaly का स्विच चालू करें।</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Povolit Sofaly spravovat všechny soubory?</string>
+    <string name="arq_aviso_texto">Správce souborů, zálohy a USB disk v Sofaly potřebují přístup ke všem souborům v této televizi a na vašich USB discích. Sofaly ho používá jen na vaši žádost: zobrazit, otevřít, kopírovat, přesunout nebo smazat soubory, které vyberete, ukládat a obnovovat vaše zálohy (i na USB) a číst vaše vlastní videa a herní soubory z úložiště. Kdykoli ho můžete vypnout ve zvláštním přístupu Androidu.</string>
+    <string name="arq_aviso_onde">Na další obrazovce zapněte přepínač u Sofaly.</string>
+</resources>

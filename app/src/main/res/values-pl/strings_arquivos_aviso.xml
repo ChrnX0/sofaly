@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Pozwolić Sofaly zarządzać wszystkimi plikami?</string>
+    <string name="arq_aviso_texto">Menedżer plików, kopie zapasowe i pamięć USB w Sofaly potrzebują dostępu do wszystkich plików na tym telewizorze i na Twoich pamięciach USB. Sofaly korzysta z niego tylko na Twoją prośbę: wyświetlanie, otwieranie, kopiowanie, przenoszenie lub usuwanie wybranych przez Ciebie plików, zapisywanie i przywracanie kopii zapasowych (także na USB) oraz odczyt Twoich własnych filmów i plików gier z pamięci. Możesz to wyłączyć w dowolnej chwili w ustawieniach dostępu specjalnego Androida.</string>
+    <string name="arq_aviso_onde">Na następnym ekranie włącz przełącznik Sofaly.</string>
+</resources>

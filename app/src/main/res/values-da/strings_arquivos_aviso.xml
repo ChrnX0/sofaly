@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Lade Sofaly administrere alle filer?</string>
+    <string name="arq_aviso_texto">Sofalys filhåndtering, sikkerhedskopier og USB-drev skal bruge adgang til alle filer på dette tv og på dine USB-drev. Sofaly bruger den kun, når du beder om det: vise, åbne, kopiere, flytte eller slette de filer, du vælger, gemme og gendanne dine sikkerhedskopier (også på USB) og læse dine egne videoer og spilfiler fra lageret. Slå den fra når som helst i Androids særlige adgang.</string>
+    <string name="arq_aviso_onde">Slå kontakten for Sofaly til på næste skærm.</string>
+</resources>

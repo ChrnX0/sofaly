@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Engedi, hogy a Sofaly kezelje az összes fájlt?</string>
+    <string name="arq_aviso_texto">A Sofaly fájlkezelőjének, mentéseinek és USB-meghajtó funkcióinak hozzáférés kell a tévé és az USB-meghajtóid összes fájljához. A Sofaly csak akkor használja, ha te kéred: a kiválasztott fájlok listázása, megnyitása, másolása, áthelyezése vagy törlése, a mentéseid elmentése és visszaállítása (USB-re is), valamint a saját videóid és játékfájljaid olvasása a tárhelyről. Bármikor kikapcsolhatod az Android különleges hozzáférési beállításaiban.</string>
+    <string name="arq_aviso_onde">A következő képernyőn kapcsold be a Sofaly kapcsolóját.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Izinkan Sofaly mengelola semua file?</string>
+    <string name="arq_aviso_texto">Pengelola file, pencadangan, dan drive USB Sofaly memerlukan akses ke semua file di TV ini dan di drive USB Anda. Sofaly hanya menggunakannya saat Anda memintanya: menampilkan, membuka, menyalin, memindahkan, atau menghapus file yang Anda pilih, menyimpan dan memulihkan cadangan Anda (juga ke USB), dan membaca video serta file game milik Anda dari penyimpanan. Anda bisa mematikannya kapan saja di akses khusus Android.</string>
+    <string name="arq_aviso_onde">Di layar berikutnya, aktifkan sakelar untuk Sofaly.</string>
+</resources>

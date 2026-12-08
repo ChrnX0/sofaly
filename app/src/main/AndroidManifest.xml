@@ -1079,6 +1079,9 @@
         <!-- Aviso com "Concordo" antes de abrir as configurações de Acessibilidade (AcessibilidadeAvisoActivity). -->
         <activity android:name=".AcessibilidadeAvisoActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Aviso com "Concordo" antes da tela do Android "acesso a todos os arquivos", só na Play (ArquivosAvisoActivity). -->
+        <activity android:name=".ArquivosAvisoActivity" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <!-- Aviso com "Concordo" antes de ligar o ouvinte de notificações na versão da Play (NotificacaoAvisoActivity). -->
         <activity android:name=".NotificacaoAvisoActivity" android:exported="false" android:excludeFromRecents="true"
             android:taskAffinity="" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
