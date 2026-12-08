@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">DIREKT</string>
     <string name="cruz_paraver">Att se</string>
     <string name="cruz_paraver_n">%1$d att se</string>
+    <string name="cruz_paraver_cfg">Kortet Att se</string>
+    <string name="cruz_paraver_cfg_det">Visar den senaste titeln du sparat för senare, under Titta</string>
+    <string name="ra_zapear">Station: %1$s</string>
 </resources>

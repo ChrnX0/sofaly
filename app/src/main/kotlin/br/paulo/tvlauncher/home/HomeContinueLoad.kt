@@ -36,7 +36,7 @@ internal fun MainActivity.preencherContinuar() {
         capasDaHome.posicoes = if (temVod) PlayerArmazem.posicoes(this) else emptyMap()
         // "Para ver" (#1583): os interesses de filmes e séries do perfil contra o catálogo em cache (soCache: nunca baixa).
         // Modo infantil não mostra o cartão: a lista vem de fora e não passa pelas categorias dos pais.
-        capasDaHome.paraVer = if (temVod && !continuarCruz.infantil) runCatching {
+        capasDaHome.paraVer = if (temVod && !continuarCruz.infantil && br.paulo.tvlauncher.home.CruzOnda3.ligado(this, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_PARAVER)) runCatching {
             val pf = PlayerArmazem.interesses(this, series = false); val ps = PlayerArmazem.interesses(this, series = true)
             if (pf.isEmpty() && ps.isEmpty()) null else br.paulo.tvlauncher.player.ParaVer.escolher(
                 if (pf.isEmpty()) emptyList() else PlayerCarga.filmes(this, soCache = true),

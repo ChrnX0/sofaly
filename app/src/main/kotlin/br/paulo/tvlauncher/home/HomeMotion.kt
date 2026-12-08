@@ -294,7 +294,7 @@ internal fun MainActivity.atualizarCruz() {
             situacao = capasDaHome.fichaFilme?.takeIf { precisa == null }?.let { f -> situacaoParou(null, visto(f, serie = false), faltaFilme(f), faltaFilme(f), "filmes") })
     }
     // "Para ver" (#1583): o último marcado e quantos esperam; OK abre a lista (Interesses) de Filmes ou Séries.
-    capasDaHome.paraVer?.takeIf { continuarCruz.temVod }?.let { pv ->
+    capasDaHome.paraVer?.takeIf { continuarCruz.temVod && CruzOnda3.ligado(this, CruzOnda3.CHAVE_PARAVER) }?.let { pv ->
         assistir += HomeCruz.Item("paraver", getString(R.string.cruz_paraver),
             CruzLogica.linhas(pv.titulo, getString(R.string.cruz_paraver_n, pv.total)),
             icCruz("paraver", IconeCruz.Tipo.SOFA), { abrirCatalogo(if (pv.serie) SeriesActivity::class.java else FilmesActivity::class.java, paraVer = true) })

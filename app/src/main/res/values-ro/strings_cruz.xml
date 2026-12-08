@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">LIVE</string>
     <string name="cruz_paraver">De văzut</string>
     <string name="cruz_paraver_n">%1$d de văzut</string>
+    <string name="cruz_paraver_cfg">Cardul De văzut</string>
+    <string name="cruz_paraver_cfg_det">Arată ultimul titlu salvat pentru vizionare, în rândul Vizionare</string>
+    <string name="ra_zapear">Stație: %1$s</string>
 </resources>

@@ -1,5 +1,6 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly 尚无权访问所有文件。请在电视上打开“设置 › U 盘和存储”并允许。",
 "Despertador":"闹钟",
 "Casa":"家",
 "Clima":"天气",

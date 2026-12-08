@@ -202,6 +202,7 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
             getString(R.string.st_fundo_tema)))
     }, lp())
     linhaOnda3(R.string.cruz_quem, R.string.cruz_quem_det, CruzOnda3.CHAVE_QUEM)
+    linhaOnda3(R.string.cruz_paraver_cfg, R.string.cruz_paraver_cfg_det, CruzOnda3.CHAVE_PARAVER)
     // "Dormir em 30 min à noite" saiu daqui (teste 100%, 24/11/2026): o Dormir fica o dia todo em Ferramentas.
     // Pacote de ícones (degrau 1, 15/11/2026): desligado de fábrica; cada OK passa ao próximo instalado e volta a "Nenhum".
     val pacotes = PacoteIcones.instalados(this)

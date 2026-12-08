@@ -11,8 +11,7 @@ import org.json.JSONObject
 /** Sem o "acesso a todos os arquivos", tenta se conceder pelo shell; se não der, a resposta de erro pronta. */
 internal fun PainelWeb.semAcesso(): Resposta? =
     if (PainelArquivos.garantirAcesso(app)) null
-    else erro(503, "o launcher ainda não tem acesso à memória interna, e o shell dele não respondeu para conceder. " +
-        "Confira se a depuração sem fio está ligada na TV e tente de novo.")
+    else erro(503, PainelArquivos.mensagemSemAcesso())
 
 internal fun PainelWeb.baixarArquivo(req: Requisicao, ip: String): Resposta {
     semAcesso()?.let { return it }

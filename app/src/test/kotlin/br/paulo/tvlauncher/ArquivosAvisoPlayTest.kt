@@ -75,7 +75,7 @@ class ArquivosAvisoPlayTest {
 
     @Test fun naPlayNaoSeConcedePorShell() {
         val k = CodeSource.file("PainelArquivos.kt").readText()
-        val play = k.indexOf("if (BuildConfig.PLAY) return false")
+        val play = k.indexOf("if (BuildConfig.PLAY) { avisarFalta(ctx); return false }")
         val shell = k.indexOf("appops set --uid")
         assertTrue("garantirAcesso precisa sair antes do appops na Play", play in 1 until shell)
     }
@@ -99,5 +99,37 @@ class ArquivosAvisoPlayTest {
                 assertTrue("${d.name}: $n igual ao inglês", v != re(n).find(en)!!.groupValues[1])
             }
         }
+    }
+
+    @Test fun servicosEmSegundoPlanoAvisamEmVezDeSoDarErro() {
+        val k = CodeSource.file("PainelArquivos.kt").readText()
+        assertTrue("aviso limitado a 1 por hora", k.contains("INTERVALO_AVISO_MS = 60L * 60 * 1000"))
+        assertTrue(k.contains("TvNotice.quick(ctx"))
+        // as mensagens de erro (painel web, MCP) não falam de shell na Play
+        assertTrue(CodeSource.file("PanelFiles.kt").readText().contains("PainelArquivos.mensagemSemAcesso()"))
+        assertTrue(CodeSource.file("McpPoder.kt").readText().contains("PainelArquivos.FALTA_NA_PLAY"))
+        assertTrue(CodeSource.file("McpPoder2.kt").readText().contains("PainelArquivos.FALTA_NA_PLAY"))
+        // a linha em Configurações leva à tela de permissão
+        assertTrue(CodeSource.file("StorageActivity.kt").readText().contains("R.string.arq_aviso_titulo"))
+    }
+
+    @Test fun todasAsLinguasTemOAvisoDeFalta() {
+        val pastas = res.listFiles { d -> d.isDirectory && File(d, "strings_arquivos_falta.xml").isFile }!!
+        assertTrue("poucas línguas: ${pastas.size}", pastas.size >= 28)
+        val re = Regex("""<string name="arq_falta">([^<]+)</string>""")
+        val en = re.find(File(res, "values/strings_arquivos_falta.xml").readText())!!.groupValues[1]
+        for (d in pastas.filter { it.name != "values" }) {
+            val v = re.find(File(d, "strings_arquivos_falta.xml").readText())?.groupValues?.get(1)
+            assertTrue("${d.name} sem texto", v != null && v.length > 20)
+            assertTrue("${d.name} igual ao inglês", v != en)
+        }
+    }
+
+    @Test fun painelTemAFraseDeFaltaEmTodasAsLinguas() {
+        val frase = Regex("""FALTA_NA_PLAY = "([^"]+)"""").find(CodeSource.file("PainelArquivos.kt").readText())!!.groupValues[1]
+        val dir = File(CodeSource.repo, "app/src/main/assets/painel")
+        val arquivos = dir.listFiles { f -> f.name.matches(Regex("i18n-[a-z]+\\.js")) }!!
+        assertTrue(arquivos.size >= 26)
+        for (f in arquivos) assertTrue("${f.name} sem a frase", f.readText().contains("\"$frase\":"))
     }
 }

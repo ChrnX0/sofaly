@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">IN DIRETTA</string>
     <string name="cruz_paraver">Da vedere</string>
     <string name="cruz_paraver_n">%1$d da vedere</string>
+    <string name="cruz_paraver_cfg">Scheda Da vedere</string>
+    <string name="cruz_paraver_cfg_det">Mostra l’ultimo titolo salvato da vedere nella riga Guarda</string>
+    <string name="ra_zapear">Stazione: %1$s</string>
 </resources>

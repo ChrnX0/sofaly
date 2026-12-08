@@ -100,6 +100,7 @@ internal fun PlayerActivity.depoisDoSemSinal(c: Canal) {
         when (d) {
             is SemSinalFim.Destino.Trocar -> {
                 sintonizar(ok ?: return@postDelayed, guardarAnterior = false)
+                avisoReservaAte = android.os.SystemClock.elapsedRealtime() + 5_000   // sem isto o STATE_READY do canal novo apaga o aviso na hora
                 mostrarAvisoBreve(getString(R.string.elv_reserva, c.nome, ok.nome), 5_000)
             }
             SemSinalFim.Destino.Sair -> finish()
