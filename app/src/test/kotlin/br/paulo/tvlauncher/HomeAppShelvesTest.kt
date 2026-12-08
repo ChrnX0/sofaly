@@ -6,7 +6,7 @@ import org.junit.Test
 
 /**
  * As prateleiras da tela "Todos os apps" (em qual cada app mora, as escolhidas à mão, nome, cor do mundo e "Mover
- * para…") moram em HomeAppShelves.kt (refatoração G, 08/12/2026): HomeAllApps.kt fica com a tela e o host.
+ * para…") moram em HomeAppShelves.kt (refatoração G, 08/12/2026): HomeAllApps.kt fica com a tela; o host, em HomeAllAppsHost.kt.
  * Guarda contra as prateleiras voltarem a se espalhar pelos dois arquivos.
  */
 class HomeAppShelvesTest {
