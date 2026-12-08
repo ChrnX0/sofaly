@@ -112,7 +112,8 @@ class TransmitirActivity : Activity() {
     private fun mostrarEstado(e: TransmitirRegras.Estado, semAparelhos: Boolean, nome: String? = null) {
         val destino = e.destino ?: nome ?: ""
         val tocando = e.situacao == TransmitirRegras.Situacao.TOCANDO
-        parar.visibility = if (tocando || e.situacao == TransmitirRegras.Situacao.ENVIANDO) View.VISIBLE else View.GONE
+        val semConfirmacao = TransmitirRegras.semConfirmacao(e.situacao, nome != null)
+        parar.visibility = if (tocando || semConfirmacao || e.situacao == TransmitirRegras.Situacao.ENVIANDO) View.VISIBLE else View.GONE
         situacao.text = when (e.situacao) {
             TransmitirRegras.Situacao.TOCANDO -> getString(R.string.cel_cast_tocando, destino)
             TransmitirRegras.Situacao.ENVIANDO -> getString(R.string.cel_cast_enviando, destino)
@@ -122,7 +123,7 @@ class TransmitirActivity : Activity() {
             TransmitirRegras.Situacao.PERDEU -> getString(R.string.cel_cast_perdeu, destino)
             TransmitirRegras.Situacao.IDENTIDADE -> getString(R.string.cel_cast_identidade)
             TransmitirRegras.Situacao.ACABOU -> getString(R.string.cel_cast_acabou)
-            TransmitirRegras.Situacao.DESCONHECIDA -> if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
+            TransmitirRegras.Situacao.DESCONHECIDA -> if (semConfirmacao) getString(R.string.cel_cast_sem_confirmacao, destino) else if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
             // Logo depois de enviar (nome != null), "parada" é o fim da transmissão; ao abrir a tela, é só "nada transmitindo".
             TransmitirRegras.Situacao.PARADA -> if (nome != null) getString(R.string.cel_cast_parada) else if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
         }

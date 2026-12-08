@@ -98,6 +98,7 @@
     <string name="cel_cast_sem_rede">Bu TV ev ağında değil, bu yüzden gönderemez.</string>
     <string name="cel_cast_nao_tocou">%1$s bunu oynatamadı. Tekrar dene veya başka bir şey seç.</string>
     <string name="cel_cast_perdeu">%1$s ile bağlantı koptu.</string>
+    <string name="cel_cast_sem_confirmacao">%1$s cihazına gönderildi ancak henüz onaylanmadı. TV\'den kontrol et.</string>
     <string name="cel_cast_identidade">Bu TV’nin kimliği değişti. Önce TV’de onaylayın.</string>
     <string name="cel_cast_acabou">Yayın sona erdi.</string>
     <string name="cel_cast_parar">Yayını durdur</string>

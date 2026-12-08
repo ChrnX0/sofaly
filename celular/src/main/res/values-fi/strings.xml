@@ -102,6 +102,7 @@
     <string name="cel_cast_sem_rede">Tämä televisio ei ole kotiverkossa, joten se ei voi lähettää.</string>
     <string name="cel_cast_nao_tocou">%1$s ei pystynyt toistamaan tätä. Yritä uudelleen tai valitse jotain muuta.</string>
     <string name="cel_cast_perdeu">Yhteys laitteeseen %1$s katkesi.</string>
+    <string name="cel_cast_sem_confirmacao">Lähetetty laitteelle %1$s, mutta ei vielä vahvistettu. Tarkista televisiosta.</string>
     <string name="cel_cast_identidade">Tämän television identiteetti on muuttunut. Hyväksy se ensin televisiossa.</string>
     <string name="cel_cast_acabou">Lähetys päättyi.</string>
     <string name="cel_cast_parar">Lopeta lähetys</string>

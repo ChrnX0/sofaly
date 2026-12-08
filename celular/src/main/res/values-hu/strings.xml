@@ -102,6 +102,7 @@
     <string name="cel_cast_sem_rede">Ez a tévé nincs az otthoni hálózaton, ezért nem tud küldeni.</string>
     <string name="cel_cast_nao_tocou">%1$s nem tudta lejátszani. Próbáld újra, vagy válassz mást.</string>
     <string name="cel_cast_perdeu">Megszakadt a kapcsolat a(z) %1$s eszközzel.</string>
+    <string name="cel_cast_sem_confirmacao">Elküldve ide: %1$s, de még nincs visszaigazolva. Ellenőrizd a tévén.</string>
     <string name="cel_cast_identidade">Ez a tévé megváltoztatta az azonosítóját. Először hagyd jóvá magán a tévén.</string>
     <string name="cel_cast_acabou">Az átküldés véget ért.</string>
     <string name="cel_cast_parar">Átküldés leállítása</string>

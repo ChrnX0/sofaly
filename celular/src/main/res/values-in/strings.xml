@@ -98,6 +98,7 @@
     <string name="cel_cast_sem_rede">TV ini tidak terhubung ke jaringan rumah, jadi tidak bisa mengirim.</string>
     <string name="cel_cast_nao_tocou">%1$s tidak dapat memutar ini. Coba lagi atau pilih yang lain.</string>
     <string name="cel_cast_perdeu">Koneksi ke %1$s terputus.</string>
+    <string name="cel_cast_sem_confirmacao">Terkirim ke %1$s, tetapi belum dikonfirmasi. Periksa di TV.</string>
     <string name="cel_cast_identidade">Identitas TV ini berubah. Setujui dulu di TV-nya.</string>
     <string name="cel_cast_acabou">Cast berakhir.</string>
     <string name="cel_cast_parar">Hentikan cast</string>

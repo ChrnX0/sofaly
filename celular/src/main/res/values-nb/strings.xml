@@ -102,6 +102,7 @@
     <string name="cel_cast_sem_rede">Denne TV-en er ikke på hjemmenettverket og kan derfor ikke sende.</string>
     <string name="cel_cast_nao_tocou">%1$s kunne ikke spille dette av. Prøv igjen, eller velg noe annet.</string>
     <string name="cel_cast_perdeu">Forbindelsen til %1$s ble brutt.</string>
+    <string name="cel_cast_sem_confirmacao">Sendt til %1$s, men ikke bekreftet ennå. Sjekk på TV-en.</string>
     <string name="cel_cast_identidade">Denne TV-en har byttet identitet. Godkjenn det først på TV-en.</string>
     <string name="cel_cast_acabou">Castingen er avsluttet.</string>
     <string name="cel_cast_parar">Stopp castingen</string>

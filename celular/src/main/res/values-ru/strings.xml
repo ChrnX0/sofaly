@@ -98,6 +98,7 @@
     <string name="cel_cast_sem_rede">Этот телевизор не подключён к домашней сети и не может отправлять.</string>
     <string name="cel_cast_nao_tocou">%1$s не смог воспроизвести это. Попробуйте ещё раз или выберите другое.</string>
     <string name="cel_cast_perdeu">Соединение с %1$s потеряно.</string>
+    <string name="cel_cast_sem_confirmacao">Отправлено на %1$s, но подтверждения пока нет. Проверьте на телевизоре.</string>
     <string name="cel_cast_identidade">Этот телевизор сменил идентификатор. Сначала подтвердите это на самом телевизоре.</string>
     <string name="cel_cast_acabou">Трансляция завершена.</string>
     <string name="cel_cast_parar">Остановить трансляцию</string>

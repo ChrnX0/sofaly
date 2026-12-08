@@ -98,6 +98,7 @@
     <string name="cel_cast_sem_rede">这台电视没有连接到家庭网络，无法发送。</string>
     <string name="cel_cast_nao_tocou">%1$s无法播放此内容。请重试或选择其他内容。</string>
     <string name="cel_cast_perdeu">与%1$s的连接已断开。</string>
+    <string name="cel_cast_sem_confirmacao">已发送到 %1$s，但尚未确认。请在电视上查看。</string>
     <string name="cel_cast_identidade">这台电视的身份已更改。请先在电视上批准。</string>
     <string name="cel_cast_acabou">投射已结束。</string>
     <string name="cel_cast_parar">停止投射</string>
