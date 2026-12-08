@@ -34,11 +34,11 @@ import java.util.Locale
 internal fun MainActivity.lerContinuarCruz() {
     val l = br.paulo.tvlauncher.home.HomeContinue.load(this, MainActivity.MIDIA_NO_CONTINUAR)
     cartoesApps = l.appCards
-    radioCruz = l.radio
-    midiaPorApp = l.mediaByApp
-    assinadosCruz = l.followedPodcasts
-    podcastCruz = l.podcast
-    midiaCruz = l.media
+    continuarCruz.radio = l.radio
+    continuarCruz.midiaPorApp = l.mediaByApp
+    continuarCruz.assinados = l.followedPodcasts
+    continuarCruz.podcast = l.podcast
+    continuarCruz.midia = l.media
 }
 
 /** Os jogos visíveis na TV (instalados por você ou sempre mostrados), sem os ocultos e os da visita. */
@@ -79,7 +79,7 @@ internal fun MainActivity.faltaMidia(r: MidiaRecente.Registro): String? = r.take
 
 /** Um app na cruz: a frase dele, o que você viu/ouviu por último nele (sessão de mídia) e quando abriu. */
 internal fun MainActivity.linhasApp(pacote: String, nome: String): String = CruzLogica.linhas(subApp(pacote, nome),
-    midiaPorApp[pacote]?.let { r -> getString(R.string.cruz_por_ultimo, CruzLogica.juntar(r.titulo, r.sub) ?: r.titulo) },
+    continuarCruz.midiaPorApp[pacote]?.let { r -> getString(R.string.cruz_por_ultimo, CruzLogica.juntar(r.titulo, r.sub) ?: r.titulo) },
     quando(ultimoUso[pacote])?.let { getString(R.string.cruz_aberto, it) })
 
 /** Central de jogos: a turma do Discord e os controles ligados, cada um na sua linha. */

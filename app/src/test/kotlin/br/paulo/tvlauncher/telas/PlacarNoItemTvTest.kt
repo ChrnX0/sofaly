@@ -58,7 +58,7 @@ class PlacarNoItemTvTest {
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         fun esperar() = repeat(6) { Thread.sleep(100); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }
         esperar()
-        a.cruzTemTv = true
+        a.continuarCruz.temTv = true
         a.atualizarPilulasCartoes()
         repeat(30) { if (a.jogoCruz == null) esperar() }
         a.atualizarCruz(); esperar()
