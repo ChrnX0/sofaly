@@ -672,7 +672,7 @@
     <string name="pr_limpar_tudo">Tyhjennä kaikki</string>
     <!-- Catch-up TV, aspect ratio and speed (11/11/2026) -->
     <string name="tvv_abrir">Catch-up: menneet ohjelmat</string>
-    <string name="tvv_titulo">Catch-up · %1$s</string>
+    <string name="tvv_titulo">Katso jälkikäteen · %1$s</string>
     <string name="tvv_do_inicio">Nyt · alusta: %1$s</string>
     <string name="tvv_carregando">Haetaan menneitä ohjelmia…</string>
     <string name="tvv_sem_resposta">Palvelin ei vastannut. Yritä hetken kuluttua uudelleen.</string>
