@@ -52,7 +52,7 @@ class HomeDeadControlsTest {
     @Test fun telasMostramAsOpcoesDeIconeSoQuandoValem() {
         val cfg = CodeSource.file("ConfigAppearanceTab.kt").readText()
         assertTrue("a linha 'Ícones da tela inicial' depende da pele", Regex("""if \(StripHome\.iconStyleApplies\(this\)\)\s*c\.addView\(linhaIcones""").containsMatchIn(cfg))
-        val menu = CodeSource.file("HomeMotion.kt").readText()
+        val menu = CodeSource.file("HomeCrossTools.kt").readText()
         assertTrue("'Trocar ícone' do item depende das opções do mundo dele", menu.contains(".iconStyleApplies"))
     }
 
