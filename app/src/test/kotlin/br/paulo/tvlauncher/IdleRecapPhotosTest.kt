@@ -139,7 +139,8 @@ class IdleRecapPhotosTest {
         val ler = f.substringAfter("internal fun MainActivity.lerFontesIlha()").substringBefore("\n}")
         assertTrue("a HOME lê o resumo fora da thread da tela", ler.contains("ilha.resumo = ") && ler.contains("SleepingIsland.resumo(this, agora)"))
         assertFalse("a HOME ativa não pede o cartão do ano", ler.contains("idle = true"))
-        val atualizar = f.substringAfter("internal fun MainActivity.atualizarIlha()").substringBefore("\n}")
+        // atualizarIlha saiu para HomeIslandUpdate.kt (refatoração G, 08/12/2026).
+        val atualizar = fonte("HomeIslandUpdate.kt").substringAfter("internal fun MainActivity.atualizarIlha()").substringBefore("\n}")
         assertTrue(atualizar.contains("resumo = ilha.resumo"))
         assertTrue(fonte("SleepingIsland.kt").contains("resumo = runCatching { resumo(ctx, agora, idle) }"))
         assertTrue("o descanso pede o ano", fonte("SleepingHome.kt").contains("SleepingIsland.ler(ctx, idle = true)"))

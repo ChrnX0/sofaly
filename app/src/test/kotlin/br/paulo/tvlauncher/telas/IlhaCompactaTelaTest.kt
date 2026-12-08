@@ -80,8 +80,9 @@ class IlhaCompactaTelaTest {
     }
 
     @Test fun mudancasNaIlhaPedemMedidaNova() {
-        // A gaveta saiu para HomeIslandDrawer.kt (refatoração G, 08/12/2026): as duas partes da Ilha são lidas juntas.
-        val l = CodeSource.file("HomeIsland.kt").readLines() + CodeSource.file("HomeIslandDrawer.kt").readLines()
+        // A gaveta saiu para HomeIslandDrawer.kt e a atualização para HomeIslandUpdate.kt (refatoração G, 08/12/2026): as
+        // partes da Ilha são lidas juntas.
+        val l = listOf("HomeIsland.kt", "HomeIslandDrawer.kt", "HomeIslandUpdate.kt").flatMap { CodeSource.file(it).readLines() }
         fun corpo(inicio: String): List<String> {
             val i = l.indexOfFirst { inicio in it }
             assertTrue("sumiu: $inicio", i >= 0)
