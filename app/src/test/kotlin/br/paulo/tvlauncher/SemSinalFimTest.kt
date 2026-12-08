@@ -28,4 +28,10 @@ class SemSinalFimTest {
         assertEquals("os dois finais de 'sem sinal' agendam a saída", 2, Regex("depoisDoSemSinal\\(c\\)").findAll(src).count())
         assertTrue("só um canal que tocou vira destino", src.contains("if (arquivo == null && !deGravacao) ultimoQueToca = atual"))
     }
+
+    @Test fun aCaixaDeFalhaFechaAntesDeTrocarOuSair() {
+        val f = CodeSource.file("PlayerShortGuide.kt").readText()
+        assertTrue(f.contains("caixaFalha?.dismiss()"))
+        assertTrue(CodeSource.file("PlayerChannelInfo.kt").readText().contains("caixaFalha = FalhasTv.mostrar("))
+    }
 }

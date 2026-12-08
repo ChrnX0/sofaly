@@ -89,7 +89,7 @@ internal fun PlayerActivity.avisarFalha(c: Canal, erro: PlaybackException) {
         val tipo = Falhas.doPlayer(codigo, vencida, contaEmOrdem)
         tela.post {
             if (isDestroyed || atual?.id != c.id) return@post
-            FalhasTv.mostrar(this, tipo) { abrirLista() }
+            caixaFalha = FalhasTv.mostrar(this, tipo) { abrirLista() }
         }
     }
 }
