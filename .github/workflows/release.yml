@@ -217,8 +217,11 @@ jobs:
       - name: Página do GitHub em dia
         run: '[ ! -f scripts/readme.py ] || python3 scripts/readme.py --check'
 
-      # 62a: teste vermelho = não publica. 21.1: também em todo PR (teste vermelho = PR vermelho, sem compilar o APK).
+      # 62a: teste vermelho = não publica. 21.1: também em todo PR (teste vermelho = PR vermelho).
+      # 08/12/2026: em PR e push na main os testes rodam no job "testes", em paralelo (o build levava ~15 min com os três
+      # passos em fila). Aqui só quando publica (à mão): tudo em fila no mesmo job, e teste vermelho segue sem Release.
       - name: Testes JVM
+        if: github.event_name == 'workflow_dispatch'
         run: |
           chmod +x gradlew
           # Plugin/dependência não resolvida tenta de novo com --refresh-dependencies (scripts/gradle-retry.sh, 02/12/2026);
@@ -241,6 +244,7 @@ jobs:
           # Para onde vai o "Relatar um problema" (RelatarProblema.kt). Variável do repo, não secret: o e-mail aparece no QR.
           SUPORTE_EMAIL: ${{ vars.SUPORTE_EMAIL || '' }}
           PONTE: ${{ github.event_name == 'workflow_dispatch' && inputs.bridge || false }}
+          EVENTO: ${{ github.event_name }}
         run: |
           chmod +x gradlew
           gradlew=./gradlew; [ -f scripts/gradle-retry.sh ] && gradlew="bash scripts/gradle-retry.sh"   # ver o passo "Testes JVM"
@@ -265,8 +269,9 @@ jobs:
           # Refatoração G (27/11/2026): o mesmo app como base + partes sob demanda (tradutor e túnel), com o MESMO
           # versionCode, publicado ao lado do APK cheio: part-*.apk + parts.json (scripts/parts-publish.py). Só as TVs
           # no canal de teste atualizam por partes (PartsInstall.enabled); as outras e o site seguem no APK cheio.
-          # Num "commit=" anterior às partes (sem features/), pula.
-          if [ -d features ]; then
+          # Num "commit=" anterior às partes (sem features/), pula. Em PR e push na main as partes saem no job "partes",
+          # em paralelo (08/12/2026); aqui só quando publica.
+          if [ -d features ] && [ "$EVENTO" = workflow_dispatch ]; then
             $gradlew :app:buildPartApks -Psplits -PversionCode=$CODIGO --no-daemon --stacktrace
             python3 scripts/check-parts.py app/build/outputs/parts "$CODIGO"
             python3 scripts/parts-publish.py app/build/outputs/parts "$CODIGO" publicar
@@ -334,6 +339,102 @@ jobs:
         with:
           name: tv-launcher-${{ steps.info.outputs.codigo }}
           path: publicar/
+
+  # 08/12/2026 (meta: nenhum job acima de 10 min, sem pular teste nem subir teto): em PR e push na main, os testes JVM e
+  # as partes sob demanda saem do "build" para estes dois jobs, em paralelo. Mesmos comandos, mesmas opções. O "build"
+  # continua com esse nome e o mesmo checkout (o scripts/merge-gate.sh --local lê dele a base testada). Publicar (à mão)
+  # não usa estes jobs: o build faz tudo em fila, como antes.
+  testes:
+    if: >-
+      github.event_name != 'workflow_dispatch' && (
+        github.event_name != 'pull_request' ||
+        (!github.event.repository.private &&
+          github.event.action != 'ready_for_review' && github.event.action != 'labeled') ||
+        (github.event.repository.private &&
+          (github.event.action != 'labeled' || github.event.label.name == 'run-ci') &&
+          (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')) &&
+          (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci'))))
+    concurrency:
+      group: ci-testes-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Componentes do Android SDK
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0"   # 37: app (hiddenapibypass 6.2)
+
+      # O preBuild compila o túnel (compilarTunel) também para os testes: o mesmo Go do build, com cache.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: tunel/go.mod
+          cache-dependency-path: tunel/go.sum
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+
+      - name: Testes JVM
+        run: |
+          chmod +x gradlew
+          bash scripts/gradle-retry.sh :app:testReleaseUnitTest :core:testReleaseUnitTest --no-daemon --stacktrace   # :core = refatoração G
+
+  partes:
+    if: >-
+      github.event_name != 'workflow_dispatch' && (
+        github.event_name != 'pull_request' ||
+        (!github.event.repository.private &&
+          github.event.action != 'ready_for_review' && github.event.action != 'labeled') ||
+        (github.event.repository.private &&
+          (github.event.action != 'labeled' || github.event.label.name == 'run-ci') &&
+          (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')) &&
+          (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci'))))
+    concurrency:
+      group: ci-partes-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Componentes do Android SDK
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0"   # 37: app (hiddenapibypass 6.2)
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: tunel/go.mod
+          cache-dependency-path: tunel/go.sum
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+
+      # O mesmo passo das partes do "Compilar o release" (base + tradutor e túnel sob demanda), conferido pelos dois scripts.
+      - name: Partes sob demanda
+        run: |
+          chmod +x gradlew
+          CODIGO=$(( ($(date +%s) * 1000 - 1767225600000) / 60000 ))
+          mkdir -p publicar
+          bash scripts/gradle-retry.sh :app:buildPartApks -Psplits -PversionCode=$CODIGO --no-daemon --stacktrace
+          python3 scripts/check-parts.py app/build/outputs/parts "$CODIGO"
+          python3 scripts/parts-publish.py app/build/outputs/parts "$CODIGO" publicar
 
   # Job separado só para ter a permissão de escrita (criar o Release) sem dá-la ao build nem aos PRs.
   publicar:

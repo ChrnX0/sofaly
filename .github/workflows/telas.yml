@@ -50,8 +50,10 @@ jobs:
         (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci')))
     # No job (não no workflow): execução pulada não entra no grupo, então não cancela uma de verdade.
     # 07/12/2026: seis partes em paralelo, ~3-4 min de teste cada (medido: compilar leva ~6 min em cada uma). Mesmos
-    # testes, mesmas opções. As partes 1-5 listam o que rodam; a 6 roda o RESTO (telasSem de tudo que as outras listam),
+    # testes, mesmas opções. As partes listam o que rodam; a última roda o RESTO (telasSem de tudo que as outras listam),
     # então teste novo cai nela sem ninguém lembrar. Rebalancear: ver os tempos no artefato (test-results) de cada parte.
+    # 08/12/2026: telas-2 e telas-resto passavam de 10 min (228 s e 299 s de teste, main 71a3c81); a telas-3 leva parte
+    # das duas (~175 s de teste em cada uma das três).
     strategy:
       fail-fast: false
       matrix:
@@ -65,9 +67,11 @@ jobs:
           - parte: telas-1
             filtro: -PtelasSo=TelasTest,WorldMenuScreenTest,AppsExtremosTest,ScreenStyleScreenTest
           - parte: telas-2
-            filtro: -PtelasSo=CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,SleepingIslandTelaTest,StripScreenTest,SobreEComoFuncionaTest,PlacarNoItemTvTest,AllAppsLayoutScreenTest,PainelNoNavegadorFluxoTest
+            filtro: -PtelasSo=CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,StripScreenTest,SobreEComoFuncionaTest,AllAppsLayoutScreenTest
+          - parte: telas-3
+            filtro: -PtelasSo=SleepingIslandTelaTest,PlacarNoItemTvTest,PainelNoNavegadorFluxoTest,JanelaDevolveFocoTest,TocandoAgoraFluxoTest,TelaFechadaSoltaTest,ConfigAbasSoltaTest
           - parte: telas-resto
-            filtro: -PtelasSem=TelasComDadosTest,AuditoriaTelasTest,TelasTest,WorldMenuScreenTest,AppsExtremosTest,ScreenStyleScreenTest,CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,SleepingIslandTelaTest,StripScreenTest,SobreEComoFuncionaTest,PlacarNoItemTvTest,AllAppsLayoutScreenTest,PainelNoNavegadorFluxoTest
+            filtro: -PtelasSem=TelasComDadosTest,AuditoriaTelasTest,TelasTest,WorldMenuScreenTest,AppsExtremosTest,ScreenStyleScreenTest,CicloDeVidaTelaTest,NodeNamesScreenTest,SleepingHomeTelaTest,StripScreenTest,SobreEComoFuncionaTest,AllAppsLayoutScreenTest,SleepingIslandTelaTest,PlacarNoItemTvTest,PainelNoNavegadorFluxoTest,JanelaDevolveFocoTest,TocandoAgoraFluxoTest,TelaFechadaSoltaTest,ConfigAbasSoltaTest
     name: telas (${{ matrix.parte }})
     concurrency:
       group: telas-${{ matrix.parte }}-${{ github.ref }}
@@ -171,9 +175,21 @@ jobs:
         (github.event.action != 'labeled' || github.event.label.name == 'run-ci') &&
         (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'run-ci')) &&
         (github.event.action != 'ready_for_review' || !contains(github.event.pull_request.labels.*.name, 'run-ci')))
+    # 08/12/2026: duas partes em paralelo (o job único levava ~12 min, ~5,5 de compilar e ~5,5 de teste). Mesmos testes,
+    # mesmas opções. A 1 lista os métodos que roda; a 2 roda o RESTO da classe (telasSem), então método novo cai nela.
+    # Rebalancear: ver os tempos no artefato (test-results) de cada parte.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - parte: dados-1
+            filtro: -PtelasSo=TelasComDadosTest.pt,TelasComDadosTest.letraGrande
+          - parte: dados-2
+            filtro: -PtelasSo=TelasComDadosTest -PtelasSem=TelasComDadosTest.pt,TelasComDadosTest.letraGrande
+    name: telas-dados (${{ matrix.parte }})
     # No job (não no workflow): execução pulada não entra no grupo, então não cancela uma de verdade.
     concurrency:
-      group: telas-dados-${{ github.ref }}
+      group: telas-${{ matrix.parte }}-${{ github.ref }}
       # Push novo no mesmo PR: a execução antiga não vale mais. Na main a que está rodando termina (senão, com merges a
       # cada poucos minutos, nenhuma chegaria ao fim).
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -231,7 +247,7 @@ jobs:
           set +e
           # gradle-retry: só repete (com --refresh-dependencies) quando a falha é plugin/dependência não resolvida (02/12/2026,
           # Kotlin 2.4.21 "was not found" em ~8 s em parte das execuções); teste vermelho sai na hora, como antes.
-          scripts/gradle-retry.sh :app:testReleaseUnitTest -Ptelas -PtelasSo=TelasComDadosTest -Pauditoria -PcomDados ${{ inputs.loja && '-PlojaPlay' || '' }} --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
+          scripts/gradle-retry.sh :app:testReleaseUnitTest -Ptelas ${{ matrix.filtro }} -Pauditoria -PcomDados ${{ inputs.loja && '-PlojaPlay' || '' }} --no-daemon --continue   # -Pauditoria: contraste e letra de TODAS as telas (27/11/2026); -PcomDados: a mesma régua de acessibilidade nas telas com dados falsos (02/12/2026)
           rc=$?
           kill "$vigia" 2>/dev/null; pkill -P "$vigia" 2>/dev/null
           [ -s app/build/telas/pilha-travada.txt ] || rm -f app/build/telas/pilha-travada.txt
@@ -253,8 +269,10 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
-          name: telas-dados
-          path: app/build/telas/
+          name: telas-${{ matrix.parte }}
+          path: |
+            app/build/telas/
+            app/build/test-results/testReleaseUnitTest/
           retention-days: 14
 
   telas-celular:
