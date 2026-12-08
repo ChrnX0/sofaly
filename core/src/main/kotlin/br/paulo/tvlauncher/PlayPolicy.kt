@@ -93,8 +93,12 @@ object PlayPolicy {
      *  - LIVE_TV_LISTS: player VAZIO de listas Xtream/M3U da própria pessoa (nenhuma lista nossa), atrás dos termos com
      *    "Concordo" ([br.paulo.tvlauncher.player.ListTerms], barreira em PlayerArmazem.adicionar), com a ficha dizendo que o
      *    app não fornece conteúdo e uma versão reserva sem listas pronta se a Play reclamar (riscos-play-completo.md, item 16).
+     *  - OFFICIAL_CATALOG: TV ao vivo OFICIAL por país: a live que a própria emissora publica, tocada no player embutido
+     *    do YouTube (IFrame API, nada por cima do vídeo), sem redistribuir sinal; nenhum conteúdo nosso nem de lista de
+     *    terceiro. Paulo, 07/12/2026: Play completa. Sem regra da Play que o proíba achada; não verifiquei com a revisão.
      */
-    val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.LIVE_TV_LISTS, Power.OFFICIAL_SHIZUKU_START)
+    val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.LIVE_TV_LISTS, Power.OFFICIAL_SHIZUKU_START,
+        Power.OFFICIAL_CATALOG)
 
     /** O poder existe nesta versão? Fora da Play, todos; na Play, só os de [KEPT_ON_PLAY]. */
     fun allowed(power: Power, play: Boolean): Boolean = !play || power in KEPT_ON_PLAY
