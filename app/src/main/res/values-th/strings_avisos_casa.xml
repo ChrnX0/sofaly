@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">แจ้งเตือนกริ่งประตู: แสดงภาพกล้องทับสิ่งที่กำลังเล่นเมื่อกริ่งดัง (ต้องใช้ Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">แจ้งเตือนคนแปลกหน้า: แสดงภาพกล้องทับสิ่งที่กำลังเล่นเมื่อเห็นคนแปลกหน้า (ต้องใช้ Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">แจ้งเตือนสัญญาณกันขโมยบ้าน: แสดงข้อความทับสิ่งที่กำลังเล่นเมื่อสัญญาณดัง (ต้องใช้ Home Assistant)</string>
+    <string name="casa_aviso_pessoa">คนแปลกหน้า</string>
+    <string name="casa_aviso_pessoa_det">กล้องเห็นคนที่ไม่รู้จัก</string>
+    <string name="casa_aviso_alarme">สัญญาณเตือนดังขึ้น</string>
+    <string name="casa_aviso_alarme_det">สัญญาณกันขโมยบ้านดังขึ้น</string>
+    <string name="casa_aviso_dlg_titulo">การแจ้งเตือนความปลอดภัยทับแอปอื่น</string>
+    <string name="casa_aviso_dlg_corpo">การแจ้งเตือนนี้แสดงทับสิ่งที่คุณกำลังดู แม้เป็นภาพยนตร์ และมีเสียง ใช้งานได้เมื่อเปิดบริการการเข้าถึงและเลือกเซนเซอร์ Home Assistant ในแผงเว็บเท่านั้น คุณปิดได้ที่นี่ทุกเมื่อ</string>
+    <string name="casa_aviso_dlg_ligar">เปิด</string>
+</resources>

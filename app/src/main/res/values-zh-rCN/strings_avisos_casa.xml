@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">门铃提醒：门铃响起时，在正在播放的内容上方显示摄像头画面（需要 Home Assistant）</string>
+    <string name="extras_AVISO_PESSOA">陌生人提醒：摄像头发现陌生人时，在正在播放的内容上方显示摄像头画面（需要 Home Assistant）</string>
+    <string name="extras_AVISO_ALARME">家庭警报提醒：警报响起时，在正在播放的内容上方显示通知（需要 Home Assistant）</string>
+    <string name="casa_aviso_pessoa">陌生人</string>
+    <string name="casa_aviso_pessoa_det">摄像头发现了一个不认识的人</string>
+    <string name="casa_aviso_alarme">警报已触发</string>
+    <string name="casa_aviso_alarme_det">家庭警报已触发</string>
+    <string name="casa_aviso_dlg_titulo">覆盖在其他应用上的安全提醒</string>
+    <string name="casa_aviso_dlg_corpo">此提醒会显示在你正在观看的内容上方，包括电影，并发出声音。只有在开启无障碍服务并在网页面板中选择了 Home Assistant 传感器时才有效。你可以随时在这里关闭。</string>
+    <string name="casa_aviso_dlg_ligar">开启</string>
+</resources>

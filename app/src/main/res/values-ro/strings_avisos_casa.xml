@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Alertă sonerie: arată camera peste ce rulează când sună soneria (necesită Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">Alertă persoană necunoscută: arată camera peste ce rulează când vede un străin (necesită Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">Alertă alarmă acasă: arată o notificare peste ce rulează când se declanșează alarma (necesită Home Assistant)</string>
+    <string name="casa_aviso_pessoa">Persoană necunoscută</string>
+    <string name="casa_aviso_pessoa_det">Camera a văzut pe cineva pe care nu îl cunoaște</string>
+    <string name="casa_aviso_alarme">Alarmă declanșată</string>
+    <string name="casa_aviso_alarme_det">Alarma casei s-a declanșat</string>
+    <string name="casa_aviso_dlg_titulo">Alerte de securitate peste alte aplicații</string>
+    <string name="casa_aviso_dlg_corpo">Această alertă apare peste ce te uiți, chiar și peste un film, și redă un sunet. Funcționează doar cu serviciul de accesibilitate pornit și un senzor Home Assistant ales în panoul web. O poți opri de aici oricând.</string>
+    <string name="casa_aviso_dlg_ligar">Pornește</string>
+</resources>

@@ -1,5 +1,14 @@
 // Painel em nl (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Deurbelmelding: toont de camera over wat er speelt als de deurbel gaat (vereist Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Melding onbekende persoon: toont de camera over wat er speelt als die een vreemde ziet (vereist Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Melding huisalarm: toont een melding over wat er speelt als het alarm afgaat (vereist Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Sensor onbekende persoon (bijv. binary_sensor.deur_persoon)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Huisalarm (bijv. alarm_control_panel.huis)",
+"Salvar avisos de segurança":"Veiligheidsmeldingen opslaan",
+"Avisos de segurança":"Veiligheidsmeldingen",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Op de tv over alles tonen als de camera een vreemde ziet of het alarm afgaat?",
+"Avisos de segurança salvos.":"Veiligheidsmeldingen opgeslagen.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly heeft nog geen toegang tot alle bestanden. Open op de tv Instellingen › USB-stick en opslag en sta het toe.",
 "Despertador":"Wekker",
 "Casa":"Thuis",

@@ -1,5 +1,14 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Alertă sonerie: arată camera peste ce rulează când sună soneria (necesită Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Alertă persoană necunoscută: arată camera peste ce rulează când vede un străin (necesită Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Alertă alarmă acasă: arată o notificare peste ce rulează când se declanșează alarma (necesită Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Senzor persoană necunoscută (ex. binary_sensor.usa_persoana)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Alarma casei (ex. alarm_control_panel.casa)",
+"Salvar avisos de segurança":"Salvează alertele de securitate",
+"Avisos de segurança":"Alerte de securitate",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Arăți pe TV, peste tot, când camera vede un străin sau se declanșează alarma?",
+"Avisos de segurança salvos.":"Alertele de securitate au fost salvate.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly nu are încă acces la toate fișierele. Pe televizor, deschide Setări › Unitate USB și stocare și permite accesul.",
 "Despertador":"Alarmă",
 "Casa":"Acasă",

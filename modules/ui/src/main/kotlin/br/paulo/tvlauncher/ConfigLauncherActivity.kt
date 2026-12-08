@@ -648,7 +648,10 @@ class ConfigLauncherActivity : Activity() {
                 listOf(detalheK0, avisoDono).filter { it.isNotBlank() }.joinToString("\n")   // o aviso na linha de baixo, sem ". " colado
             else detalheK0
             l = linha(tituloK, detalheK, chave = Extras.ligado(this, k)) {
-                val mudar = { Extras.alternar(this, k); l.ligado(Extras.ligado(this, k)) }
+                val mudar0 = { Extras.alternar(this, k); l.ligado(Extras.ligado(this, k)) }
+                // Aviso de segurança por cima do filme (08/12/2026): na hora de LIGAR, explica que aparece por cima de tudo, toca
+                // som e só funciona com a acessibilidade ligada. Desligar não pergunta nada.
+                val mudar = if (k.avisoPorCima && !Extras.ligado(this, k)) { { avisarAvisoPorCima(mudar0) } } else mudar0
                 val titulo = getString(if (k == Extras.Chave.HORA_DORMIR) R.string.dormir_pin else R.string.player_pin_titulo)
                 when {
                     !Extras.precisaPinNaTv(k, Extras.ligado(this, k), PainelArmazem.temPin(this)) -> mudar()
@@ -661,6 +664,16 @@ class ConfigLauncherActivity : Activity() {
             // Watts e tarifa logo abaixo da Retrospectiva da semana, que transforma as horas em kWh (caça 03/12/2026).
             if (k == Extras.Chave.RETROSPECTIVA) linhasEnergia(c)
         }
+    }
+
+    /** Pessoa desconhecida e alarme da casa: os dois que aparecem por cima do que a pessoa está vendo. */
+    private val Extras.Chave.avisoPorCima get() = this == Extras.Chave.AVISO_PESSOA || this == Extras.Chave.AVISO_ALARME
+
+    /** Caixa de aviso antes de ligar um alerta de segurança por cima dos apps (o texto diz que precisa da acessibilidade e de um sensor). */
+    private fun avisarAvisoPorCima(ligar: () -> Unit) {
+        CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(R.string.casa_aviso_dlg_titulo).setMessage(R.string.casa_aviso_dlg_corpo)
+            .setPositiveButton(R.string.casa_aviso_dlg_ligar) { _, _ -> ligar() }
+            .setNegativeButton(R.string.cl_cancelar, null).show()
     }
 
     // ================================================================ aba: Sistema

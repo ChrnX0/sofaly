@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Peringatan bel pintu: menampilkan kamera di atas yang sedang diputar saat bel berbunyi (perlu Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">Peringatan orang tak dikenal: menampilkan kamera di atas yang sedang diputar saat melihat orang asing (perlu Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">Peringatan alarm rumah: menampilkan pemberitahuan di atas yang sedang diputar saat alarm berbunyi (perlu Home Assistant)</string>
+    <string name="casa_aviso_pessoa">Orang tak dikenal</string>
+    <string name="casa_aviso_pessoa_det">Kamera melihat seseorang yang tidak dikenalnya</string>
+    <string name="casa_aviso_alarme">Alarm berbunyi</string>
+    <string name="casa_aviso_alarme_det">Alarm rumah berbunyi</string>
+    <string name="casa_aviso_dlg_titulo">Peringatan keamanan di atas aplikasi lain</string>
+    <string name="casa_aviso_dlg_corpo">Peringatan ini muncul di atas apa pun yang Anda tonton, bahkan film, dan berbunyi. Hanya berfungsi bila layanan aksesibilitas aktif dan sensor Home Assistant dipilih di panel web. Anda bisa mematikannya di sini kapan saja.</string>
+    <string name="casa_aviso_dlg_ligar">Aktifkan</string>
+</resources>

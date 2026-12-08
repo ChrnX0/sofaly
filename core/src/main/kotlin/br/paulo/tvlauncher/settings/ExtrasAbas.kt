@@ -29,6 +29,8 @@ object ExtrasAbas {
         "RETROSPECTIVA" to Aba.ENERGIA, "RETROSPECTIVA_ANO" to Aba.ENERGIA, "ENTRADAS_TV" to Aba.APARENCIA, "MODO_LEVE" to Aba.ENERGIA, "MODO_JOGO" to Aba.ENERGIA, "NAO_PERTURBE" to Aba.ENERGIA, "ABERTURA_PRONTA" to Aba.SISTEMA,
         // Rede.
         "DIARIO_DNS" to Aba.REDE,
+        // Avisos de segurança da casa (HouseAlerts, lacuna 5): vêm do Home Assistant, na rede de casa.
+        "AVISO_CAMPAINHA" to Aba.REDE, "AVISO_PESSOA" to Aba.REDE, "AVISO_ALARME" to Aba.REDE,
         // Acesso remoto: o que deixa algo de fora agir na TV.
         "RECADO_LINK" to Aba.REMOTO, "VER_TELA" to Aba.REMOTO,
         // Sistema: atualização e proteção do próprio launcher.

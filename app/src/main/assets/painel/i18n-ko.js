@@ -1,5 +1,14 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"초인종 알림: 초인종이 울리면 재생 중인 화면 위에 카메라를 보여 줍니다(Home Assistant 필요)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"모르는 사람 알림: 카메라가 낯선 사람을 보면 재생 중인 화면 위에 카메라를 보여 줍니다(Home Assistant 필요)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"집 경보 알림: 경보가 울리면 재생 중인 화면 위에 알림을 보여 줍니다(Home Assistant 필요)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"모르는 사람 센서(예: binary_sensor.door_person)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"집 경보(예: alarm_control_panel.home)",
+"Salvar avisos de segurança":"보안 알림 저장",
+"Avisos de segurança":"보안 알림",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"카메라가 낯선 사람을 보거나 경보가 울리면 TV에서 가장 위에 보여 줄까요?",
+"Avisos de segurança salvos.":"보안 알림을 저장했습니다.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly가 아직 모든 파일에 접근할 수 없습니다. TV에서 설정 › USB 드라이브 및 저장공간을 열어 허용해 주세요.",
 "Despertador":"알람",
 "Casa":"집",

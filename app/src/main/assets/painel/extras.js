@@ -39,6 +39,9 @@ const NOMES_CHAVES = {
   CARTAO_LEMBRETE_CASA: 'Lembretes da casa no alto da tela inicial',
   CARTAO_SERVICO: 'Aviso quando um serviço seu sai do ar',
   CARTAO_LUA: 'Fase da lua na previsão do tempo',
+  AVISO_CAMPAINHA: 'Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)',
+  AVISO_PESSOA: 'Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)',
+  AVISO_ALARME: 'Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)',
 };
 
 const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
@@ -866,6 +869,8 @@ async function carregarCasa() {
   $('casaEndereco').value = r.endereco || '';
   $('casaSensor').value = r.campainha || '';
   $('casaCamera').value = r.camera || '';
+  $('casaPessoa').value = r.pessoa || '';
+  $('casaAlarme').value = r.alarme || '';
   const lista = $('listaCasa');
   lista.replaceChildren();
   if (r.erroCasa) mostrar($('statusCasa'), r.erroCasa);
@@ -915,6 +920,15 @@ $('formCampainha').addEventListener('submit', async (ev) => {
     if (await comPin('Campainha', 'Mostrar a câmera na TV quando a campainha tocar?', 'Salvar',
       () => chamar('POST', '/api/extras/casa/campainha', { sensor: $('casaSensor').value, camera: $('casaCamera').value })))
       mostrar($('statusCasa'), 'Campainha salva.');
+  } catch (e) { mostrar($('statusCasa'), textoErro(e)); }
+});
+
+$('formAvisos').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  try {
+    if (await comPin('Avisos de segurança', 'Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?', 'Salvar',
+      () => chamar('POST', '/api/extras/casa/avisos', { pessoa: $('casaPessoa').value, alarme: $('casaAlarme').value })))
+      mostrar($('statusCasa'), 'Avisos de segurança salvos.');
   } catch (e) { mostrar($('statusCasa'), textoErro(e)); }
 });
 
