@@ -96,6 +96,18 @@ class VigiaTeclasTest {
         assertEquals(null, HomeDesvio.frentePeloTitulo("Início", "Início", "Início"))
     }
 
+    @Test fun tituloDaFrenteUsaOTopoSoSemJanelaAtiva() {
+        val dele = HomeDesvio.Janela(false, true, "Página inicial")
+        val nossa = HomeDesvio.Janela(false, true, "Sofaly")
+        // Ativa de app: vale ela, mesmo abaixo de outra.
+        assertEquals("Sofaly" to false, HomeDesvio.tituloDaFrente(listOf(dele, nossa.copy(ativa = true))))
+        // Nenhuma ativa (boot com a TV dormindo antes): a de app do topo, marcada como do topo.
+        assertEquals("Página inicial" to true, HomeDesvio.tituloDaFrente(listOf(HomeDesvio.Janela(false, false, "barra"), dele, nossa)))
+        // Algo que não é app está ativo (teclado, diálogo): não chuta.
+        assertEquals(null to false, HomeDesvio.tituloDaFrente(listOf(HomeDesvio.Janela(true, false, "teclado"), dele)))
+        assertEquals(null to true, HomeDesvio.tituloDaFrente(emptyList()))
+    }
+
     @Test fun foraDoBootNemPerguntaQuemEstaNaFrente() {
         assertTrue(HomeDesvio.confereAoConectar(8_000, 0))
         assertTrue(!HomeDesvio.confereAoConectar(HomeDesvio.JANELA_BOOT_MS, 0))

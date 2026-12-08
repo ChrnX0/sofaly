@@ -91,7 +91,7 @@ object Home {
             ?: servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
         if (tentativa == 0) StartupTrace.marcar(when {
             peloUso == LAUNCHERX -> "home_frente_uso"
-            peloTitulo == LAUNCHERX -> "home_frente_titulo"
+            peloTitulo == LAUNCHERX -> if (tituloDoTopo) "home_frente_titulo_topo" else "home_frente_titulo"
             else -> "home_frente_janela"
         })
         when (HomeDesvio.aoConectar(agora, conferirAoConectarAte, servico != null, naFrente, tentativa)) {
@@ -133,10 +133,20 @@ object Home {
         val pm = ctx.packageManager
         val rotulo = rotuloHomeDele ?: pm.getActivityInfo(android.content.ComponentName(LAUNCHERX, HOME_DELE), 0)
             .loadLabel(pm).toString().also { rotuloHomeDele = it }
-        val ativa = servico.windows.firstOrNull { it.isActive && it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION }
+        val janelas = servico.windows.map { w ->
+            HomeDesvio.Janela(w.isActive, w.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION, w.title?.toString())
+        }
+        val (titulo, doTopo) = HomeDesvio.tituloDaFrente(janelas)
         val nosso = ctx.applicationInfo.loadLabel(pm).toString()
-        HomeDesvio.frentePeloTitulo(ativa?.title?.toString(), rotulo, nosso)
+        HomeDesvio.frentePeloTitulo(titulo, rotulo, nosso).also { r ->
+            tituloDoTopo = r != null && doTopo
+            // Reboot da v491429 (TV dormindo antes): o título não acertou e não se sabe por quê; registra o que havia.
+            if (r == null) Log.i(TAG, "frente pelo título: nada; janelas=" + janelas.joinToString { "${if (it.ativa) "A" else "-"}${if (it.app) "app" else "outra"}:${it.titulo}" })
+        }
     } catch (_: Exception) { null }
+
+    /** A última resposta do título veio da janela de app do topo (nenhuma ativa ainda): só para a marca da abertura. */
+    @Volatile private var tituloDoTopo = false
 
     fun launcherxAtivo(ctx: Context): Boolean = try {
         val ai = ctx.packageManager.getApplicationInfo(LAUNCHERX, 0)
@@ -420,6 +430,21 @@ object HomeDesvio {
      * Regra pura (VigiaTeclasTest): o título da janela de app ativa diz launcherx só quando é o rótulo da HomeActivity
      * dele, não vazio e diferente do nosso (se um dia coincidirem, não dá para saber de quem é: confere pela janela).
      */
+    /** Uma janela de getWindows(), só com o que a regra usa. */
+    data class Janela(val ativa: Boolean, val app: Boolean, val titulo: String?)
+
+    /**
+     * Regra pura (VigiaTeclasTest): o título da janela de app ATIVA; sem nenhuma ativa, o da janela de app do topo
+     * (getWindows vem em ordem de camada, a do topo primeiro). Reboot real da v491429 com a TV dormindo antes: o título
+     * não acertou e a conferência caiu no caminho lento (0,56 s). Hipótese não verificada: logo depois de acordar a
+     * janela do launcherx ainda não tem o foco, então nenhuma é "ativa". O segundo do par diz se veio do topo.
+     */
+    fun tituloDaFrente(janelas: List<Janela>): Pair<String?, Boolean> {
+        janelas.firstOrNull { it.ativa && it.app }?.let { return it.titulo to false }
+        if (janelas.any { it.ativa }) return null to false   // outra coisa ativa (teclado, diálogo do sistema): não chuta
+        return janelas.firstOrNull { it.app }?.titulo to true
+    }
+
     fun frentePeloTitulo(tituloAtivo: String?, rotuloHomeDele: String?, rotuloNosso: String?): String? {
         val t = tituloAtivo?.trim().orEmpty()
         val dele = rotuloHomeDele?.trim().orEmpty()

@@ -51,7 +51,7 @@ class AutorizaShizukuService : AccessibilityService() {
         super.onServiceConnected(); instancia = this
         br.paulo.tvlauncher.observer.StartupTrace.marcar("a11y_inicio")   // abertura a frio: o serviço religa no mesmo fio da HOME
         // Boot ou depois de instalar: a HOME do Google abriu antes de nós (08/12/2026). Primeiro de tudo: a nossa HOME só
-        // nasce quando esta fila esvazia, então o resto (1,2 s no boot da Sala) espera o 1º quadro dela, até 3 s.
+        // nasce quando esta fila esvazia, então o resto (1,2 s no boot da Sala) espera o 1º quadro dela, até ESPERA_HOME_MS.
         if (Home.aoConectarServico(this)) {
             br.paulo.tvlauncher.observer.StartupTrace.marcar("a11y_home_pedida")
             br.paulo.tvlauncher.observer.AfterFirstFrame.run(ESPERA_HOME_MS) { if (instancia === this) ligarResto() }
