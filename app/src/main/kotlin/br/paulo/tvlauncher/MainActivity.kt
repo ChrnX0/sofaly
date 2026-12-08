@@ -37,7 +37,6 @@ import br.paulo.tvlauncher.home.EstadoCeu
 import br.paulo.tvlauncher.home.FrasesApps
 import br.paulo.tvlauncher.home.FundoMeuDados
 import br.paulo.tvlauncher.home.FundoVivo
-import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.home.HomeCruz
 import br.paulo.tvlauncher.home.HomeAppLoader
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
@@ -55,17 +54,13 @@ import br.paulo.tvlauncher.home.novaPasta
 import br.paulo.tvlauncher.home.menuPasta
 import br.paulo.tvlauncher.home.montarTodos
 import br.paulo.tvlauncher.home.trancarEscondidos
-import br.paulo.tvlauncher.home.aplicarIlha
-import br.paulo.tvlauncher.home.atualizarCruz
 import br.paulo.tvlauncher.home.conferirDormirNaCruz
 import br.paulo.tvlauncher.home.anunciarIlhaPendente
 import br.paulo.tvlauncher.home.atualizarIlha
 import br.paulo.tvlauncher.home.naGaveta
 import br.paulo.tvlauncher.home.bannerTodos
-import br.paulo.tvlauncher.home.crescerIlhaTexto
 import br.paulo.tvlauncher.home.fecharTodos
 import br.paulo.tvlauncher.home.infoTodos
-import br.paulo.tvlauncher.home.lerFontesIlha
 import br.paulo.tvlauncher.home.liberarEscondidos
 import br.paulo.tvlauncher.home.ligarMovimento
 import br.paulo.tvlauncher.home.menuTodos
@@ -323,7 +318,7 @@ class MainActivity : Activity() {
         // próprio onResume o ViewRootImpl ainda pode estar parado e descartar o anúncio).
         ui.postDelayed({ if (!isDestroyed && homeNaFrente) anunciarIlhaPendente() }, 600)
         dimmer.resume()   // a home que vai escurecendo no lugar do descanso (28/11/2026)
-        ui.removeCallbacks(tarefaProgresso); ui.postDelayed(tarefaProgresso, ateAViradaDoMinuto())
+        ui.removeCallbacks(tarefasIlha.progresso); ui.postDelayed(tarefasIlha.progresso, ateAViradaDoMinuto())
         // A HOME foi recriada (pouca memória) e o pedido de PIN de um app travado veio no Intent do onCreate.
         br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it) }
         // "Abrir ao ligar" do menu do card é a escolha de "Ao ligar a TV" (StartupApp): quem abre é o BootReceiver e, ao
@@ -352,8 +347,8 @@ class MainActivity : Activity() {
         // A campainha entra na Ilha na hora e, se pedido no Ajuste fino, a câmera dela vira o fundo por 2 min.
         CasaHA.aoTocarCampainha = { ui.post { if (ilha.pilula != null) atualizarIlha(); fundoDaCampainha() } }
         if (ilha.pilula != null) {
-            ui.removeCallbacks(tarefaIlhaTique); ui.post(tarefaIlhaTique)
-            ui.removeCallbacks(tarefaIlhaGira); if (ilha.fila.size > 1) ui.postDelayed(tarefaIlhaGira, BarraIlha.RODIZIO_MS)
+            ui.removeCallbacks(tarefasIlha.tique); ui.post(tarefasIlha.tique)
+            ui.removeCallbacks(tarefasIlha.gira); if (ilha.fila.size > 1) ui.postDelayed(tarefasIlha.gira, BarraIlha.RODIZIO_MS)
         }
         // A tela acendeu com a HOME ainda pausada (o Android retoma a HOME logo depois do SCREEN_ON): a logo entra agora.
         if (telaEstado.splashPendenteAte > 0L) {
@@ -458,7 +453,7 @@ class MainActivity : Activity() {
         dimmer.pause()
         br.paulo.tvlauncher.home.PluginWidgetsTv.parar()
         SonsCruz.naFrente = false
-        ui.removeCallbacks(tarefaIlhaTique); ui.removeCallbacks(tarefaIlhaGira); ui.removeCallbacks(tarefaProgresso)
+        ui.removeCallbacks(tarefasIlha.tique); ui.removeCallbacks(tarefasIlha.gira); ui.removeCallbacks(tarefasIlha.progresso)
         CasaHA.aoTocarCampainha = null
         ModoSeguro.aoPausarHome()
         ui.removeCallbacks(tarefaQuemVe)
@@ -775,67 +770,10 @@ class MainActivity : Activity() {
 
     /** O estado da Ilha (vistas, fila e o que é lido fora da tela), usado pela HomeIsland. Ver [IslandState]. */
     internal val ilha = IslandState()
-    internal val tarefaIlhaEncolhe = Runnable { ilha.dica?.animate()?.alpha(0f)?.translationY(-dp(6).toFloat())?.setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST)?.start() }
-    /** Rodízio da fila: troca o evento da vez a cada [BarraIlha.RODIZIO_MS], só com a barra recolhida e a HOME na frente. */
-    internal val tarefaIlhaGira = object : Runnable {
-        override fun run() {
-            if (ilha.fila.size < 2 || !homeNaFrente) return
-            if (barraRecolhida) { ilha.passo++; aplicarIlha() }
-            ui.postDelayed(this, BarraIlha.RODIZIO_MS)
-        }
-    }
-    /**
-     * A barra de progresso anda sozinha (Paulo, 30/11/2026: "a TV tem que ir carregando com o programa ao vivo"): refaz os
-     * dados da cruz a cada minuto. Ids iguais = só atualiza no lugar (barra e textos). Vale na barra única e na cruz.
-     */
-    private val tarefaProgresso = object : Runnable {
-        override fun run() {
-            ui.removeCallbacks(this)
-            if (!homeNaFrente || isDestroyed) return
-            cruz?.silencioso = true
-            try { atualizarCruz() } finally { cruz?.silencioso = false }
-            ui.postDelayed(this, ateAViradaDoMinuto())
-        }
-    }
-
-    /** O dia (epochDay) em que as pílulas de jogo e despertador foram lidas pela última vez no [tarefaIlhaTique]. */
-    private var diaDasPilulas = 0L
-    /** A cada minuto: lembrete do guia, agenda de hoje e o trilho de estado (nada disso muda a arrumação da tela sozinho). */
-    internal val tarefaIlhaTique = object : Runnable {
-        override fun run() {
-            if (!homeNaFrente || ilha.pilula == null) return
-            conferirDormirNaCruz()
-            // Virada do dia com a HOME na frente: o "amanhã 15:00" do jogo e o "hoje/amanhã" do despertador mudam à
-            // meia-noite, e as pílulas só eram relidas no onResume (a Ilha lê o jogo da pílula).
-            val dia = java.time.LocalDate.now().toEpochDay()
-            if (diaDasPilulas != dia) {
-                if (diaDasPilulas != 0L) { atualizarPilulaJogo(); atualizarPilulaAlarme() }
-                diaDasPilulas = dia
-            }
-            filaApps.execute { runCatching { lerFontesIlha() }; ui.post { atualizarIlha() } }
-            // Cartões (visto na Sala 19/11/2026): o serviço só era testado ao voltar à HOME, então com a TV parada na
-            // tela inicial o "fora do ar" nunca aparecia. Aqui ele e a cotação seguem o próprio intervalo (5 min e 3 h).
-            Fundo.rodar("cartoes-tique") {
-                val mudou = runCatching { HomeCardsTv.testarServicos(this@MainActivity) }.getOrDefault(false) or
-                    runCatching { HomeCardsTv.atualizarCotacoes(this@MainActivity) }.getOrDefault(false)
-                if (mudou) ui.post { if (!isDestroyed) atualizarPilulasCartoes() }
-            }
-            ui.postDelayed(this, 60_000L)
-        }
-    }
+    /** As tarefas da Ilha e da barra (encolher, rodízio, tique, progresso, acordou), ver HomeIslandTasks. */
+    internal val tarefasIlha = br.paulo.tvlauncher.home.HomeIslandTasks(this)
     /** Quando toca o próximo despertador (ms), para a pílula só mostrá-lo nas últimas 12 h. */
     internal var alarmeEm: Long? = null
-    internal val tarefaIlhaAcordou = Runnable {
-        if (cruz?.hasFocus() != true) return@Runnable
-        recolherBarra(true)
-        // Manhã: o resumo da Sofy ("enquanto você dormia") vem antes do resumo de chegada; mostrado = visto.
-        val manha = ilha.sofyManha
-        if (manha != null) {
-            ilha.sofyManha = null
-            crescerIlhaTexto(manha.text, false)
-            Fundo.rodar("sofy-manha") { runCatching { br.paulo.tvlauncher.observer.SofyTv.shown(this@MainActivity, manha) } }
-        } else BarraIlha.resumoChegada(ilha.fila)?.let { crescerIlhaTexto(it, ilha.fila.any { e -> e.atencao }) }   // resumo de chegada
-    }
 
     // ------------------------------------------------------------------ movimento dos ícones (MovimentoAdaptativo)
 

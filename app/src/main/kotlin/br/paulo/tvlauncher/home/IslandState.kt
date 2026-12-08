@@ -37,7 +37,7 @@ class IslandState {
     var trilho: LinearLayout? = null
     var contador: TextView? = null
     var hora: TextView? = null
-    /** Lidos a cada minuto fora da thread da tela ([tarefaIlhaTique]): (texto, quando começa). */
+    /** Lidos a cada minuto fora da thread da tela ([HomeIslandTasks.tique]): (texto, quando começa). */
     @Volatile var lembrete: Pair<String, Long>? = null
     @Volatile var agenda: Pair<String, Long>? = null
     /** UV muito alto agora (SunAlert) e quando o clima o mediu; a Ilha ignora depois de 90 min. */
