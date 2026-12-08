@@ -25,4 +25,11 @@ class HomeOfflineStateTest {
         assertEquals("pílula sem internet na MainActivity (vai em HomeOfflineState): $soltas", emptyList<String>(), soltas)
         assertTrue(Regex("""lateinit var pilula\b""").containsMatchIn(estado) && Regex("""lateinit var txt\b""").containsMatchIn(estado))
     }
+
+    // Defeito de 08/12/2026: um post do NetworkCallback que roda depois do onPause rearmava o ciclo de 60 s com a HOME parada.
+    @Test fun avaliarSemInternetNaoRodaComAHomeParada() {
+        val f = CodeSource.file("HomeOffline.kt").readText()
+        val corpo = f.substringAfter("fun MainActivity.avaliarSemInternet()").substringBefore("tarefaSemInternet, ")
+        assertTrue("guarda com homeNaFrente em avaliarSemInternet", Regex("""if \(isDestroyed \|\| !homeNaFrente""").containsMatchIn(corpo))
+    }
 }
