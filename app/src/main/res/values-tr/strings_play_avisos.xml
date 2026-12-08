@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos da Play completa (08/12/2026): DNS (DnsActivity) e o que as IAs conectadas podem fazer (ConectarClaudeActivity, AcessibilidadeAvisoActivity). -->
+<resources>
+    <string name="dns_sobre">Burada yalnızca TV\'nin web sitesi adreslerini hangi sunucuya sorduğunu seçersin. Filtrelemeyi seçtiğin sunucu yapar (örneğin izleyicileri ve zararlı yazılımları filtreleyen AdGuard). Sofaly yalnızca ayarlar ve hangi siteleri gezdiğini görmez. Sunucu yanıt vermeyi bırakırsa TV Otomatik\'e döner.</string>
+    <string name="ia_lista_play">Bağladığın asistanlar kapalı bir eylem kümesiyle çalışır, örneğin: hava durumu, takvim ve ağı görmek; bir ekranı veya uygulamayı açmak; alarm, hatırlatıcı ve uyku zamanlayıcısı kurmak; ev senaryolarını çalıştırmak; kumanda tuşlarına basmak; oynatmayı ve sesi yönetmek. Diğer uygulamaların ekranını okuyamaz ya da dokunamazlar. Her eylem TV\'de bir bildirim gösterir.</string>
+</resources>

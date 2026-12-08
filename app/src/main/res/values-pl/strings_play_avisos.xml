@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos da Play completa (08/12/2026): DNS (DnsActivity) e o que as IAs conectadas podem fazer (ConectarClaudeActivity, AcessibilidadeAvisoActivity). -->
+<resources>
+    <string name="dns_sobre">Tutaj wybierasz tylko, którego serwera telewizor pyta o adresy stron internetowych. Filtruje serwer, który wybierzesz (na przykład AdGuard, który filtruje trackery i złośliwe oprogramowanie). Sofaly tylko to ustawia i nie widzi, jakie strony odwiedzasz. Gdy serwer przestanie odpowiadać, telewizor wraca do trybu Automatycznego.</string>
+    <string name="ia_lista_play">Podłączeni asystenci działają przez zamknięty zestaw akcji, na przykład: sprawdzać pogodę, kalendarz i sieć; otwierać ekran lub aplikację; ustawiać budziki, przypomnienia i wyłącznik czasowy; uruchamiać sceny domowe; naciskać przyciski pilota; sterować odtwarzaniem i głośnością. Nie mogą czytać ani dotykać ekranu innych aplikacji. Każda czynność pokazuje powiadomienie na telewizorze.</string>
+</resources>

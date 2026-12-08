@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos da Play completa (08/12/2026): DNS (DnsActivity) e o que as IAs conectadas podem fazer (ConectarClaudeActivity, AcessibilidadeAvisoActivity). -->
+<resources>
+    <string name="dns_sobre">Itt csak azt választod ki, melyik szervertől kérdezi a tévé a weboldalak címeit. A szűrést a választott szerver végzi (például az AdGuard, amely a követőket és a kártevőket szűri). A Sofaly csak beállítja, és nem látja, milyen oldalakat látogatsz. Ha a szerver nem válaszol többé, a tévé visszavált Automatikusra.</string>
+    <string name="ia_lista_play">A csatlakoztatott asszisztensek zárt műveletkészleten át működnek, például: időjárás, naptár és hálózat megtekintése; képernyő vagy app megnyitása; ébresztők, emlékeztetők és elalvási időzítő beállítása; otthoni jelenetek futtatása; távirányító gombjainak nyomása; lejátszás és hangerő vezérlése. Más appok képernyőjét nem olvashatják és nem érinthetik. Minden művelet értesítést mutat a tévén.</string>
+</resources>
