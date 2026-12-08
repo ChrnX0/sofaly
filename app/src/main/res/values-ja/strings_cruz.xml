@@ -89,6 +89,6 @@
     <string name="cruz_paraver">あとで見る</string>
     <string name="cruz_paraver_n">%1$d 件</string>
     <string name="cruz_paraver_cfg">「あとで見る」カード</string>
-    <string name="cruz_paraver_cfg_det">「見る」に、最後に保存した作品を表示します</string>
+    <string name="cruz_paraver_cfg_det">「見る」に、最後に保存した作品を表示します。他のアプリで途中まで見た作品も表示します</string>
     <string name="ra_zapear">局: %1$s</string>
 </resources>

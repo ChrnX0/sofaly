@@ -89,6 +89,6 @@
     <string name="cruz_paraver">Untuk ditonton</string>
     <string name="cruz_paraver_n">%1$d untuk ditonton</string>
     <string name="cruz_paraver_cfg">Kartu Daftar tonton</string>
-    <string name="cruz_paraver_cfg_det">Menampilkan judul terakhir yang Anda simpan untuk ditonton di baris Tonton</string>
+    <string name="cruz_paraver_cfg_det">Menampilkan judul terakhir yang Anda simpan untuk ditonton di baris Tonton. Juga menampilkan tontonan yang belum selesai di aplikasi lain</string>
     <string name="ra_zapear">Stasiun: %1$s</string>
 </resources>

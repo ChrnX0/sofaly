@@ -18,18 +18,47 @@ object WatchNextTv {
     class Programa(val pacote: String, val titulo: String, val tipo: Int, val posicaoMs: Long, val duracaoMs: Long, val imagem: String?)
 
     fun ler(ctx: Context, max: Int = 20): Result<List<Programa>> = runCatching {
+        ctx.contentResolver.query(TvContract.WatchNextPrograms.CONTENT_URI, null, null, null, null)?.use { deCursor(it, max) } ?: emptyList()
+    }
+
+    /** Lê as linhas do Watch Next de um cursor (separado de [ler] para o teste dar linhas falsas, sem TV). */
+    fun deCursor(c: android.database.Cursor, max: Int = 20): List<Programa> {
         val l = ArrayList<Programa>()
-        ctx.contentResolver.query(TvContract.WatchNextPrograms.CONTENT_URI, null, null, null, null)?.use { c ->
-            fun s(col: String) = c.getColumnIndex(col).takeIf { it >= 0 }?.let { c.getString(it) }
-            fun n(col: String) = c.getColumnIndex(col).takeIf { it >= 0 }?.let { c.getLong(it) } ?: 0L
-            while (c.moveToNext() && l.size < max) {
-                l += Programa(s(TvContract.WatchNextPrograms.COLUMN_PACKAGE_NAME) ?: "?", s(TvContract.WatchNextPrograms.COLUMN_TITLE) ?: "",
-                    n(TvContract.WatchNextPrograms.COLUMN_WATCH_NEXT_TYPE).toInt(),
-                    n(TvContract.WatchNextPrograms.COLUMN_LAST_PLAYBACK_POSITION_MILLIS), n(TvContract.WatchNextPrograms.COLUMN_DURATION_MILLIS),
-                    s(TvContract.WatchNextPrograms.COLUMN_POSTER_ART_URI))
-            }
+        fun s(col: String) = c.getColumnIndex(col).takeIf { it >= 0 }?.let { c.getString(it) }
+        fun n(col: String) = c.getColumnIndex(col).takeIf { it >= 0 }?.let { c.getLong(it) } ?: 0L
+        while (c.moveToNext() && l.size < max) {
+            l += Programa(s(TvContract.WatchNextPrograms.COLUMN_PACKAGE_NAME) ?: "?", s(TvContract.WatchNextPrograms.COLUMN_TITLE) ?: "",
+                n(TvContract.WatchNextPrograms.COLUMN_WATCH_NEXT_TYPE).toInt(),
+                n(TvContract.WatchNextPrograms.COLUMN_LAST_PLAYBACK_POSITION_MILLIS), n(TvContract.WatchNextPrograms.COLUMN_DURATION_MILLIS),
+                s(TvContract.WatchNextPrograms.COLUMN_POSTER_ART_URI))
         }
-        l
+        return l
+    }
+
+    /** Um cartão da fileira "Continuar nos outros apps": o programa e quanto já foi visto (0..100, -1 sem duração). */
+    class Cartao(val programa: Programa, val progresso: Int)
+
+    /**
+     * Porquê: AT4K 1.4 e o "Continue Watching" do LTvLauncher juntam o que se está vendo em vários apps num lugar só.
+     * Para quê: ver tudo que continua sem abrir app por app. Como: só tipo CONTINUE (0, "parou no meio"), nunca o nosso
+     * pacote (o Sofaly já tem o próprio "Continuar"), sem repetir o mesmo título do mesmo app, no máximo [porApp] por app
+     * (um app com 12 séries não toma a fileira) e [max] no total, na ordem em que o Android devolveu.
+     */
+    fun cartoesContinuar(todos: List<Programa>, nossoPacote: String, max: Int = 12, porApp: Int = 4): List<Cartao> {
+        val vistos = HashSet<Pair<String, String>>()
+        val contagem = HashMap<String, Int>()
+        val r = ArrayList<Cartao>()
+        for (p in todos) {
+            if (r.size >= max) break
+            if (p.tipo != TvContract.WatchNextPrograms.WATCH_NEXT_TYPE_CONTINUE) continue
+            if (p.pacote == nossoPacote || p.pacote == "?" || p.titulo.isBlank()) continue
+            if (!vistos.add(p.pacote to p.titulo.trim().lowercase())) continue
+            if ((contagem[p.pacote] ?: 0) >= porApp) continue
+            contagem[p.pacote] = (contagem[p.pacote] ?: 0) + 1
+            val prog = if (p.duracaoMs > 0) (p.posicaoMs * 100 / p.duracaoMs).toInt().coerceIn(0, 100) else -1
+            r += Cartao(p, prog)
+        }
+        return r
     }
 
     /** Canais de prévia (as fileiras que cada app publica): pacote e nome. Mesma regra de permissão do Watch Next. */
