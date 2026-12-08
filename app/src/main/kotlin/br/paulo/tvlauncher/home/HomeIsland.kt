@@ -16,11 +16,11 @@ import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.player.Gravacoes
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Companion.ALTURA_TOPO
-import br.paulo.tvlauncher.MainActivity.Companion.ILHA_PONTO_CALMO
-import br.paulo.tvlauncher.MainActivity.Companion.ILHA_TEXTO_MAX
-import br.paulo.tvlauncher.MainActivity.Companion.ILHA_VERMELHO
-import br.paulo.tvlauncher.MainActivity.Companion.TOPO_PALCO
+import br.paulo.tvlauncher.home.HomeConstants.ALTURA_TOPO
+import br.paulo.tvlauncher.home.HomeConstants.ILHA_PONTO_CALMO
+import br.paulo.tvlauncher.home.HomeConstants.ILHA_TEXTO_MAX
+import br.paulo.tvlauncher.home.HomeConstants.ILHA_VERMELHO
+import br.paulo.tvlauncher.home.HomeConstants.TOPO_PALCO
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.alarm.NaoPerturbeTv

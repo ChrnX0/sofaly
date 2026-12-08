@@ -34,7 +34,7 @@ internal fun MainActivity.vitrineDoItem(item: HomeCruz.Item) {
  * de onde parou). Segurar OK: os outros recentes do mundo e, se o item tinha, as opções dele. null = nada recente.
  */
 internal fun MainActivity.itemContinuar(k: CruzLogica.Categoria, lista: List<Pair<Long, HomeCruz.Item>>): HomeCruz.Item? {
-    val ordem = CruzLogica.recentes(lista, MainActivity.CONTINUAR_MAX)
+    val ordem = CruzLogica.recentes(lista, HomeConstants.CONTINUAR_MAX)
     val r = ordem.firstOrNull() ?: return null
     val outros = ordem.drop(1)
     val menu: (() -> Unit)? = if (outros.isEmpty() && r.opcoes == null) null else ({

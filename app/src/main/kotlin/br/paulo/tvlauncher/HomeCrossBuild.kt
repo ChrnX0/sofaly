@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
@@ -33,17 +34,17 @@ private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
  */
 
 internal fun MainActivity.montarCruz(raiz: FrameLayout) {
-    val prefs = getSharedPreferences(MainActivity.PREFS_CRUZ, android.content.Context.MODE_PRIVATE)
+    val prefs = getSharedPreferences(HomeConstants.PREFS_CRUZ, android.content.Context.MODE_PRIVATE)
     br.paulo.tvlauncher.home.CrossRhythm.atual = br.paulo.tvlauncher.home.CrossRhythm.ler(this)   // espaçamento escolhido
     // Régua de estilo (22/11/2026): sem negrito; o nome do escolhido e o do mundo vão no peso leve (300).
     val c = HomeCruz(this, fonteUi, Fontes.nunito(this, 300))
     c.lembrados = CruzLogica.Categoria.entries.mapNotNull { k -> prefs.getString(k.id, null)?.let { k.id to it } }.toMap()
     // HOME refeita pelo Android (memória para um app grande) até 6 h depois de abrir algo: volta naquele item.
-    c.ultimoAberto = prefs.getString(MainActivity.ULTIMO_ABERTO, null)
-        ?.takeIf { System.currentTimeMillis() - prefs.getLong(MainActivity.ULTIMO_ABERTO_EM, 0L) in 0..MainActivity.ULTIMO_ABERTO_VALE_MS }
+    c.ultimoAberto = prefs.getString(HomeConstants.ULTIMO_ABERTO, null)
+        ?.takeIf { System.currentTimeMillis() - prefs.getLong(HomeConstants.ULTIMO_ABERTO_EM, 0L) in 0..HomeConstants.ULTIMO_ABERTO_VALE_MS }
     c.aoAbrir = { cat, item ->   // cada categoria lembra o último escolhido; e a cruz, o último aberto
-        prefs.edit().putString(cat.id, item).putString(MainActivity.ULTIMO_ABERTO, cat.id + "|" + item)
-            .putLong(MainActivity.ULTIMO_ABERTO_EM, System.currentTimeMillis()).apply()
+        prefs.edit().putString(cat.id, item).putString(HomeConstants.ULTIMO_ABERTO, cat.id + "|" + item)
+            .putLong(HomeConstants.ULTIMO_ABERTO_EM, System.currentTimeMillis()).apply()
     }
     raiz.addView(c, 0, FrameLayout.LayoutParams(MATCH, MATCH))   // atrás da barra de cima (o véu não a escurece)
     // Widgets de outros apps (24/11/2026): vivos, na área livre entre a ilha e o nome do mundo; não pegam o foco. Só na

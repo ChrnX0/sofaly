@@ -7,9 +7,9 @@ import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Companion.CARTAO_TRANCA
-import br.paulo.tvlauncher.MainActivity.Companion.COR_CONGELADOS
-import br.paulo.tvlauncher.MainActivity.Companion.COR_ESCONDIDOS
+import br.paulo.tvlauncher.home.HomeConstants.CARTAO_TRANCA
+import br.paulo.tvlauncher.home.HomeConstants.COR_CONGELADOS
+import br.paulo.tvlauncher.home.HomeConstants.COR_ESCONDIDOS
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.image.Images

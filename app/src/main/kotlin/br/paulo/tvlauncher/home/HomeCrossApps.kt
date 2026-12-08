@@ -13,7 +13,7 @@ import br.paulo.tvlauncher.EntradasTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Companion.PREFS_CRUZ_APPS
+import br.paulo.tvlauncher.home.HomeConstants.PREFS_CRUZ_APPS
 import br.paulo.tvlauncher.MainActivity.Opcao
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.resources.R

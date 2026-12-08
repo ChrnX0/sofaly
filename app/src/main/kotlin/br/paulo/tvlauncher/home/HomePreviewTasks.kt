@@ -20,7 +20,7 @@ internal class HomePreviewTasks(private val a: MainActivity) {
     val prefs = DesfazerRegras.PREFS_VIGIADAS + "extras"
     val tarefa = Runnable { if (a.aparencia.previaLigada && !a.isFinishing && !a.isDestroyed && a.aparenciaMudou()) { a.descongelar(); a.recriar("previa") } }
     val ouvinte = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        a.ui.removeCallbacks(tarefa); a.ui.postDelayed(tarefa, MainActivity.PREVIA_ESPERA_MS)
+        a.ui.removeCallbacks(tarefa); a.ui.postDelayed(tarefa, HomeConstants.PREVIA_ESPERA_MS)
     }
     val congelar = Runnable { a.congelarAtras() }
 

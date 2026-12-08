@@ -43,7 +43,7 @@ object Moldura {
     )
     private const val MARCA = "moldura-relogio"
 
-    // A mesma régua da barra da HOME (MainActivity.TOPO_PALCO e ALTURA_TOPO): a hora não pula na troca de tela.
+    // A mesma régua da barra da HOME (HomeConstants.TOPO_PALCO e ALTURA_TOPO): a hora não pula na troca de tela.
     private const val TOPO = 28
     private const val ALTURA = 48
 

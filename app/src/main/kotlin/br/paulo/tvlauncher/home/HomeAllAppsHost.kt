@@ -11,8 +11,8 @@ import br.paulo.tvlauncher.EntradasTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Companion.DIAS_PARADO
-import br.paulo.tvlauncher.MainActivity.Companion.fichasHome
+import br.paulo.tvlauncher.home.HomeConstants.DIAS_PARADO
+import br.paulo.tvlauncher.home.HomeConstants.fichasHome
 import br.paulo.tvlauncher.MainActivity.Opcao
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.image.Images

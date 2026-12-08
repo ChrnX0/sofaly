@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.home.CruzLogica
 import br.paulo.tvlauncher.home.ProgressRules
 import org.junit.Assert.assertEquals
@@ -41,9 +42,9 @@ class HomeCruzModoTest {
 
 class TiqueDoMinutoTest {
     @Test fun tiqueCaiLogoDepoisDaViradaDoMinuto() {
-        assertEquals(60_200L, MainActivity.ateAViradaDoMinuto(120_000L))
-        assertEquals(200L + 1L, MainActivity.ateAViradaDoMinuto(179_999L))
-        assertEquals(46_200L, MainActivity.ateAViradaDoMinuto(14_000L))
+        assertEquals(60_200L, HomeConstants.ateAViradaDoMinuto(120_000L))
+        assertEquals(200L + 1L, HomeConstants.ateAViradaDoMinuto(179_999L))
+        assertEquals(46_200L, HomeConstants.ateAViradaDoMinuto(14_000L))
     }
 }
 

@@ -29,7 +29,7 @@ class HomeItemInfoTest {
     @Test fun oContinuarAindaRetomaOMaisRecenteDoMundo() {
         val info = CodeSource.file("HomeItemInfo.kt").readText()
         val cont = info.substringAfter("internal fun MainActivity.itemContinuar(").substringBefore("\n}")
-        assertTrue("o Continuar não ordena mais pelos recentes do mundo", "CruzLogica.recentes(lista, MainActivity.CONTINUAR_MAX)" in cont)
+        assertTrue("o Continuar não ordena mais pelos recentes do mundo", "CruzLogica.recentes(lista, HomeConstants.CONTINUAR_MAX)" in cont)
         assertTrue("o Continuar não leva mais a barra e a situação do item", "progresso = r.progresso, situacao = r.situacao" in cont)
     }
 }
