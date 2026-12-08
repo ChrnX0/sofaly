@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">يطلب Sofaly من خدمة إمكانية الوصول: رؤية أزرار جهاز التحكم ليفتح HOME تطبيق Sofaly؛ رؤية أي تطبيق في المقدمة (الاسم فقط) لأقفال الرمز السري ووقت النوم وحدود الأطفال؛ الذهاب إلى الشاشة الرئيسية أو الرجوع وقفل الشاشة. فقط عندما تطلب أنت ذلك: لقطة شاشة وقراءة النص والنقر والكتابة. ويقرأ أيضًا رمز الإقران دون كمبيوتر. لا يخزّن ضغطات الأزرار ولا يرسلها. يمكن إيقافه في أي وقت من إعدادات إمكانية الوصول.</string>
+</resources>

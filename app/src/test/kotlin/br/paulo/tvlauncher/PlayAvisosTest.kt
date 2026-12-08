@@ -6,14 +6,12 @@ import org.junit.Test
 
 /** Os avisos da Play completa (08/12/2026): DNS e o que as IAs conectadas podem fazer, traduzidos em todas as línguas. */
 class PlayAvisosTest {
-    private val chaves = listOf("dns_sobre", "ia_lista_play", "acc_aviso_ia_play")
+    private val chaves = listOf("dns_sobre", "ia_lista_play")
 
     @Test fun telasMostramOsAvisos() {
         assertTrue(CodeSource.file("DnsActivity.kt").readText().contains("R.string.dns_sobre"))
         val ia = CodeSource.file("ConectarClaudeActivity.kt").readText()
         assertTrue(ia.contains("if (BuildConfig.PLAY)") && ia.contains("R.string.ia_lista_play"))
-        val acc = CodeSource.file("AcessibilidadeAvisoActivity.kt").readText()
-        assertTrue(acc.contains("if (BuildConfig.PLAY)") && acc.contains("R.string.acc_aviso_ia_play"))
     }
 
     @Test fun todasAsLinguasTemOsTres() {

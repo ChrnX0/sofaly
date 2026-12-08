@@ -3,5 +3,4 @@
 <resources>
     <string name="dns_sobre">Aquí solo eliges qué servidor consulta la TV para encontrar las direcciones de los sitios web. Quien filtra es el servidor que elijas (por ejemplo AdGuard, que filtra rastreadores y malware). Sofaly solo activa la opción y no ve los sitios que visitas. Si el servidor deja de responder, la TV vuelve a Automático.</string>
     <string name="ia_lista_play">Los asistentes que conectes actúan mediante un conjunto cerrado de acciones, como: ver el tiempo, la agenda y la red; abrir una pantalla o app; crear alarmas, recordatorios y el temporizador de apagado; ejecutar escenas del hogar; pulsar teclas del mando; controlar la reproducción y el volumen. No pueden leer ni tocar la pantalla de otras apps. Cada acción muestra un aviso en la TV.</string>
-    <string name="acc_aviso_ia_play">En esta versión, los asistentes que conectes nunca usan el servicio de Accesibilidad. Solo actúa con tus propias pulsaciones y con las rutinas que creaste.</string>
 </resources>

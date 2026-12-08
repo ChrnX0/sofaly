@@ -3,5 +3,4 @@
 <resources>
     <string name="dns_sobre">Her vælger du kun, hvilken server tv\'et spørger efter adresser på websteder. Det er den valgte server, der filtrerer (for eksempel AdGuard, som filtrerer sporere og malware). Sofaly slår det bare til og ser ikke, hvilke websteder du besøger. Hvis serveren holder op med at svare, går tv\'et tilbage til Automatisk.</string>
     <string name="ia_lista_play">Assistenter, du forbinder, handler gennem et fast sæt handlinger, for eksempel: se vejr, kalender og netværk; åbne en skærm eller app; sætte alarmer, påmindelser og sovetimer; køre hjemmescener; trykke på fjernbetjeningens taster; styre afspilning og lydstyrke. De kan ikke læse eller trykke på andre apps\' skærm. Hver handling viser en besked på tv\'et.</string>
-    <string name="acc_aviso_ia_play">I denne version bruger forbundne assistenter aldrig hjælpemiddeltjenesten. Den reagerer kun på dine egne tastetryk og på rutiner, du har oprettet.</string>
 </resources>

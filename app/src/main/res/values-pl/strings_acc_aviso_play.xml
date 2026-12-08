@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly prosi usługę ułatwień dostępu o: widzenie przycisków pilota, aby HOME otwierał Sofaly; widzenie, jaka aplikacja jest na wierzchu (tylko nazwa), dla blokad PIN-em, pory snu i limitów dla dzieci; przejście do ekranu głównego lub wstecz i blokadę ekranu. Tylko gdy Ty o to poprosisz: zrzut ekranu, odczyt tekstu, dotknięcie i wpisanie. Odczytuje też kod parowania bez komputera. Nie zapisuje ani nie wysyła naciśnięć. Możesz wyłączyć w ustawieniach ułatwień dostępu.</string>
+</resources>

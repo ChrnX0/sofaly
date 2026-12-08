@@ -166,6 +166,7 @@ class PlayerActivity : Activity() {
     internal var nivelTocando: VariantesCanal.Nivel? = null
     private val tentadas = HashSet<String>()
     private val hlsTentado = HashSet<String>()   // canais que já trocaram de .ts para .m3u8 depois da recusa (FormatoAoVivo)
+    private val tsTentado = HashSet<String>()   // canais que já passaram pelo vai-e-volta m3u8 <-> TS (FormatoAoVivo.tsDireto)
     private val recusaTentada = HashSet<String>()   // canais que já tiveram a nova tentativa depois de um 401/403 (LiveRecusa)   // endereços que já falharam neste canal (erro): pula para outra variante
     internal val travadas = QualidadeAuto.Travadas()
     private var jaTocou = false   // o canal já chegou a tocar (só depois disso uma espera conta como travada)
@@ -407,7 +408,7 @@ class PlayerActivity : Activity() {
         arquivo = null; atualizarSelo()   // trocar de canal (ou voltar ao player) é sempre ao vivo
         tentativas = 0
         tentadas.clear(); travadas.zerar()
-        recusaTentada.clear(); hlsTentado.clear()   // canal novo: a recusa do anterior não conta
+        recusaTentada.clear(); hlsTentado.clear(); tsTentado.clear()   // canal novo: a recusa do anterior não conta
         gravarUltimo(c)
         tocar(variante(c))
         mostrarInfo()
@@ -532,8 +533,16 @@ class PlayerActivity : Activity() {
             // O .m3u8 chegou mas não é playlist (o proxy manda MPEG-TS direto): lembra o servidor e toca de novo como TS.
             val aberto = FormatoAoVivo.aplicar(this@PlayerActivity, tocando?.url ?: c.url)
             if (arquivo == null && !deGravacao && PlayerEngine.isHls(aberto) &&
-                FormatoAoVivo.cabecalhoNaoEHls(erro) && !FormatoAoVivo.tsDireto(this@PlayerActivity, aberto)) {
+                FormatoAoVivo.cabecalhoNaoEHls(erro) && !FormatoAoVivo.tsDireto(this@PlayerActivity, aberto) && tsTentado.add(c.id + "|ts")) {
                 FormatoAoVivo.lembrarTsDireto(this@PlayerActivity, aberto)
+                tocar(c, aberto)
+                return
+            }
+            // Aberto como TS e nenhum extrator leu: o servidor entrega playlist (ou lixo), não TS. Desfaz a anotação e volta
+            // ao .m3u8, uma vez por canal (Sala, 08/12/2026: a anotação errada deixava o servidor inteiro sem sinal).
+            if (arquivo == null && !deGravacao && PlayerEngine.isHls(aberto) && FormatoAoVivo.extratorNaoLe(erro) &&
+                FormatoAoVivo.tsDireto(this@PlayerActivity, aberto) && tsTentado.add(c.id + "|hls")) {
+                FormatoAoVivo.esquecerTsDireto(this@PlayerActivity, aberto)
                 tocar(c, aberto)
                 return
             }

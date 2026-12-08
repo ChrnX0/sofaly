@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly просить у служби спеціальних можливостей: бачити кнопки пульта, щоб HOME відкривав Sofaly; бачити, який застосунок на передньому плані (лише назва), для PIN-блокувань, часу сну та дитячих обмежень; переходити на головний екран чи назад і блокувати екран. Лише на ваш запит: знімок екрана, читання тексту, дотик і введення. Також читає код сполучення без ПК. Не зберігає й не надсилає натискання. Можна вимкнути будь-коли в налаштуваннях спеціальних можливостей.</string>
+</resources>

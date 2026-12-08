@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly bittet den Bedienungshilfen-Dienst: deine Fernbedienungstasten zu sehen, damit HOME Sofaly öffnet; zu sehen, welche App vorne ist (nur Name), für PIN-Sperren, Schlafenszeit und Kinderlimits; zum Startbildschirm oder zurück zu gehen und den Bildschirm zu sperren. Nur wenn du es verlangst: Screenshot, Bildschirmtext lesen, tippen und eingeben. Liest auch den Kopplungscode beim Koppeln ohne PC. Tastendrücke werden weder gespeichert noch gesendet. Jederzeit in den Bedienungshilfen abschaltbar.</string>
+</resources>

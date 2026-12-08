@@ -54,6 +54,22 @@ object FormatoAoVivo {
         ctx.getSharedPreferences(Prefs.PLAYER, Context.MODE_PRIVATE).edit().putBoolean(chaveTs(h), true).apply()
     }
 
+    /** Desfaz a anotação: o servidor afinal entrega playlist de verdade (Sala, 08/12/2026: o .m3u8 vazio de um canal marcou o servidor como TS direto). */
+    fun esquecerTsDireto(ctx: Context, url: String) {
+        val h = runCatching { java.net.URL(url).host }.getOrNull() ?: return
+        ctx.getSharedPreferences(Prefs.PLAYER, Context.MODE_PRIVATE).edit().remove(chaveTs(h)).apply()
+    }
+
+    /** Nenhum extrator do Media3 leu o conteúdo (o TS não era TS)? Olha a corrente de causas. Pura. */
+    fun extratorNaoLe(erro: Throwable?): Boolean {
+        var e = erro; var n = 0
+        while (e != null && n++ < 8) {
+            if (e.message.orEmpty().contains("None of the available extractors", ignoreCase = true)) return true
+            e = e.cause
+        }
+        return false
+    }
+
     /** O erro diz que o "m3u8" não começa com #EXTM3U? Olha a corrente de causas. Pura. */
     fun cabecalhoNaoEHls(erro: Throwable?): Boolean {
         var e = erro; var n = 0

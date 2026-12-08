@@ -3,5 +3,4 @@
 <resources>
     <string name="dns_sobre">Di sini Anda hanya memilih server mana yang ditanya TV untuk alamat situs web. Yang menyaring adalah server pilihan Anda (misalnya AdGuard, yang menyaring pelacak dan malware). Sofaly hanya mengaturnya dan tidak melihat situs yang Anda kunjungi. Jika server berhenti menjawab, TV kembali ke Otomatis.</string>
     <string name="ia_lista_play">Asisten yang Anda hubungkan bekerja lewat sekumpulan tindakan tetap, seperti: melihat cuaca, agenda, dan jaringan; membuka layar atau aplikasi; mengatur alarm, pengingat, dan timer tidur; menjalankan skenario rumah; menekan tombol remote; mengontrol pemutaran dan volume. Mereka tidak bisa membaca atau menyentuh layar aplikasi lain. Setiap tindakan menampilkan pemberitahuan di TV.</string>
-    <string name="acc_aviso_ia_play">Pada versi ini, asisten yang terhubung tidak pernah memakai layanan Aksesibilitas. Layanan itu hanya bekerja untuk tombol yang Anda tekan sendiri dan rutinitas yang Anda buat.</string>
 </resources>

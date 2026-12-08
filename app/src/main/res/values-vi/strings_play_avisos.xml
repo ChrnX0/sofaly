@@ -3,5 +3,4 @@
 <resources>
     <string name="dns_sobre">Ở đây bạn chỉ chọn máy chủ mà TV hỏi để tìm địa chỉ trang web. Máy chủ bạn chọn là nơi lọc (ví dụ AdGuard, lọc trình theo dõi và phần mềm độc hại). Sofaly chỉ thiết lập và không thấy các trang bạn truy cập. Nếu máy chủ ngừng trả lời, TV quay về Tự động.</string>
     <string name="ia_lista_play">Trợ lý bạn kết nối hoạt động qua một tập hành động cố định, chẳng hạn: xem thời tiết, lịch và mạng; mở một màn hình hoặc ứng dụng; đặt báo thức, nhắc việc và hẹn giờ ngủ; chạy cảnh trong nhà; bấm phím điều khiển; điều khiển phát và âm lượng. Họ không thể đọc hay chạm vào màn hình của ứng dụng khác. Mỗi hành động hiện một thông báo trên TV.</string>
-    <string name="acc_aviso_ia_play">Ở phiên bản này, trợ lý được kết nối không bao giờ dùng dịch vụ Hỗ trợ tiếp cận. Dịch vụ chỉ hoạt động theo phím bạn tự bấm và các thói quen bạn đã tạo.</string>
 </resources>

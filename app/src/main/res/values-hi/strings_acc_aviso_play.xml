@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly एक्सेसिबिलिटी सेवा से माँगता है: आपके रिमोट की कुंजियाँ देखना, ताकि HOME Sofaly खोले; कौन-सा ऐप सामने है (सिर्फ़ नाम) देखना, PIN लॉक, सोने का समय और बच्चों की सीमाओं के लिए; होम या वापस जाना और स्क्रीन लॉक करना। सिर्फ़ तब जब आप कहें: स्क्रीनशॉट, टेक्स्ट पढ़ना, टैप और टाइप। बिना PC जोड़ने पर पेयरिंग कोड भी पढ़ता है। कुंजियाँ न सहेजता है न भेजता है। एक्सेसिबिलिटी सेटिंग्स में कभी भी बंद करें।</string>
+</resources>
