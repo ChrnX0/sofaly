@@ -1214,13 +1214,13 @@
         <p id="statusMcp" class="aviso" hidden></p>
       </div>
       <div id="cartaoLoginPelaContaGoogle" class="cartao">
-        <h2 id="rotuloLoginGoogle">Login pela conta Google</h2>
+        <h2>Login pela conta Google</h2>
         <p id="estadoGoogle" class="aviso-curto"></p>
         <p class="aviso-curto">Com isto, o login do Claude (e dos outros apps) deixa de aceitar o PIN: só passa uma conta Google
           que esteja em algum perfil desta TV. Crie no Google Cloud um cliente OAuth do tipo "TVs e dispositivos de entrada
           limitada" e cole o id e o segredo aqui. Deixe o id vazio e salve para voltar ao PIN.</p>
         <form id="formGoogle" autocomplete="off">
-          <input id="campoGoogleId" aria-labelledby="rotuloLoginGoogle" type="text" maxlength="200" autocomplete="off" placeholder="....apps.googleusercontent.com">
+          <input id="campoGoogleId" aria-label="Login pela conta Google" type="text" maxlength="200" autocomplete="off" placeholder="....apps.googleusercontent.com">
           <input id="campoGoogleSegredo" aria-label="segredo do cliente" type="password" maxlength="100" autocomplete="off" placeholder="segredo do cliente">
           <button type="submit" class="botao-secundario">Salvar</button>
         </form>
