@@ -12,7 +12,7 @@ class PlayGatesTest {
     private fun src(nome: String) = CodeSource.file(nome).readText()
 
     @Test fun cardDaTvOficialSoComOCatalogo() {
-        val linha = src("HomeMotion.kt").lines().first { "assistir += HomeCruz.Item(\"tv-oficial\"" in it }
+        val linha = src("HomeCrossRefresh.kt").lines().first { "assistir += HomeCruz.Item(\"tv-oficial\"" in it }
         assertTrue(linha, "CatalogoOficialConfig.existe()" in linha)
     }
 
