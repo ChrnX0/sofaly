@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Abra o app Shizuku uma vez e tente de novo.</string>
     <string name="osh_sem_shell">Ainda não há conexão de depuração. Pareie a TV primeiro.</string>
     <string name="osh_iniciado">Shizuku iniciado. Autorize os apps dentro do app Shizuku.</string>
+    <string name="osh_android_antigo">Precisa do Android 11 ou mais novo para iniciar o Shizuku com segurança.</string>
 </resources>

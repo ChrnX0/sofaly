@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Один раз відкрийте застосунок Shizuku і повторіть.</string>
     <string name="osh_sem_shell">Підключення для налагодження ще немає. Спершу з\'єднайте телевізор.</string>
     <string name="osh_iniciado">Shizuku запущено. Дозволяйте застосунки всередині застосунку Shizuku.</string>
+    <string name="osh_android_antigo">Для безпечного запуску Shizuku потрібен Android 11 або новіший.</string>
 </resources>

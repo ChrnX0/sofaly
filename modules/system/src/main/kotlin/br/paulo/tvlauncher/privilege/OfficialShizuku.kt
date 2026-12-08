@@ -18,7 +18,14 @@ import br.paulo.tvlauncher.TvShell
 object OfficialShizuku {
     const val SCRIPT = "/sdcard/Android/data/${RegrasEmprestimo.PACOTE_SHIZUKU_OFICIAL}/start.sh"
 
-    enum class Resultado { SEM_APP, SEM_SCRIPT, SEM_SHELL, INICIADO }
+    enum class Resultado { SEM_APP, SEM_SCRIPT, SEM_SHELL, INICIADO, ANDROID_ANTIGO }
+
+    /**
+     * Só do Android 11 (API 30) em diante: ali a pasta Android/data de um app só é escrita por ele mesmo. No Android 10 um
+     * app qualquer com permissão de armazenamento (modo legado) pode trocar o start.sh, e o nosso shell (uid 2000) o
+     * executaria. Revisão de segurança 08/12/2026. Pura.
+     */
+    fun androidSeguro(sdk: Int): Boolean = sdk >= 30
 
     /** O comando de partida (o mesmo do computador). */
     fun comandoPartida(): String = "sh $SCRIPT"
@@ -40,7 +47,8 @@ object OfficialShizuku {
     } catch (_: PackageManager.NameNotFoundException) { false }
 
     /** Liga o Shizuku oficial. Chamar fora da thread principal (fala com o adb). */
-    fun iniciar(ctx: Context): Resultado {
+    fun iniciar(ctx: Context, sdk: Int = android.os.Build.VERSION.SDK_INT): Resultado {
+        if (!androidSeguro(sdk)) return Resultado.ANDROID_ANTIGO
         val app = ctx.applicationContext
         if (!instalado(app)) return Resultado.SEM_APP
         val tem = TvShell.run(app, comandoTemScript(), 15_000)

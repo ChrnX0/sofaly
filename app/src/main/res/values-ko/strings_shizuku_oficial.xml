@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Shizuku 앱을 한 번 연 다음 다시 시도하세요.</string>
     <string name="osh_sem_shell">아직 디버깅 연결이 없습니다. 먼저 TV를 페어링하세요.</string>
     <string name="osh_iniciado">Shizuku가 시작되었습니다. 앱 허용은 Shizuku 앱에서 하세요.</string>
+    <string name="osh_android_antigo">Shizuku를 안전하게 시작하려면 Android 11 이상이 필요합니다.</string>
 </resources>

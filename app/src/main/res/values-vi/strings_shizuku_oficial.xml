@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Hãy mở ứng dụng Shizuku một lần rồi thử lại.</string>
     <string name="osh_sem_shell">Chưa có kết nối gỡ lỗi. Hãy ghép nối TV trước.</string>
     <string name="osh_iniciado">Đã khởi động Shizuku. Cấp quyền cho ứng dụng trong ứng dụng Shizuku.</string>
+    <string name="osh_android_antigo">Cần Android 11 trở lên để khởi động Shizuku an toàn.</string>
 </resources>

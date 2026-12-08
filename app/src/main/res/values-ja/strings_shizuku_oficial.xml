@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Shizuku アプリを一度開いてから、もう一度お試しください。</string>
     <string name="osh_sem_shell">デバッグ接続がまだありません。先にテレビをペア設定してください。</string>
     <string name="osh_iniciado">Shizuku を起動しました。アプリの許可は Shizuku アプリ内で行ってください。</string>
+    <string name="osh_android_antigo">Shizuku を安全に起動するには Android 11 以降が必要です。</string>
 </resources>

@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Shizuku uygulamasını bir kez açıp tekrar deneyin.</string>
     <string name="osh_sem_shell">Henüz hata ayıklama bağlantısı yok. Önce TV\'yi eşleştirin.</string>
     <string name="osh_iniciado">Shizuku başlatıldı. Uygulamalara Shizuku uygulamasında izin verin.</string>
+    <string name="osh_android_antigo">Shizuku'yu güvenle başlatmak için Android 11 veya daha yenisi gerekir.</string>
 </resources>

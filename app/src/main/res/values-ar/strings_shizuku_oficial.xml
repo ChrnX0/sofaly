@@ -7,4 +7,5 @@
     <string name="osh_sem_script">افتح تطبيق Shizuku مرة واحدة ثم أعد المحاولة.</string>
     <string name="osh_sem_shell">لا يوجد اتصال لتصحيح الأخطاء بعد. اقرن التلفزيون أولاً.</string>
     <string name="osh_iniciado">تم تشغيل Shizuku. اسمح للتطبيقات داخل تطبيق Shizuku.</string>
+    <string name="osh_android_antigo">يتطلب Android 11 أو أحدث لتشغيل Shizuku بأمان.</string>
 </resources>

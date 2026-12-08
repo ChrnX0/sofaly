@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Shizuku ऐप एक बार खोलें, फिर दोबारा कोशिश करें।</string>
     <string name="osh_sem_shell">अभी डीबगिंग कनेक्शन नहीं है। पहले टीवी को पेयर करें।</string>
     <string name="osh_iniciado">Shizuku शुरू हो गया। Shizuku ऐप के भीतर ऐप्स को अनुमति दें।</string>
+    <string name="osh_android_antigo">Shizuku को सुरक्षित रूप से शुरू करने के लिए Android 11 या नया चाहिए।</string>
 </resources>

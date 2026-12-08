@@ -20,6 +20,13 @@ class OfficialShizukuTest {
         assertEquals(Resultado.INICIADO, OfficialShizuku.decidir(true, "sim\n", "info: shizuku_starter exit with 0"))
     }
 
+    @Test fun soDoAndroid11EmDianteLigaOScript() {
+        // No Android 10 outro app com armazenamento legado pode trocar o start.sh que o nosso shell executa.
+        assertTrue(!OfficialShizuku.androidSeguro(29))
+        assertTrue(OfficialShizuku.androidSeguro(30))
+        assertTrue(OfficialShizuku.androidSeguro(34))
+    }
+
     @Test fun naPlayValeEoServidorEmbutidoNao() {
         assertTrue(PlayPolicy.allowed(PlayPolicy.Power.OFFICIAL_SHIZUKU_START, play = true))
         assertTrue(!PlayPolicy.allowed(PlayPolicy.Power.LEND_POWERS, play = true))

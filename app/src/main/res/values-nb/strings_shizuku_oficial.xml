@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Åpne Shizuku-appen én gang og prøv igjen.</string>
     <string name="osh_sem_shell">Ingen feilsøkingstilkobling ennå. Koble sammen TV-en først.</string>
     <string name="osh_iniciado">Shizuku er startet. Gi apper tillatelse i Shizuku-appen.</string>
+    <string name="osh_android_antigo">Krever Android 11 eller nyere for å starte Shizuku trygt.</string>
 </resources>
