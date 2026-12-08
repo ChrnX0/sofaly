@@ -298,7 +298,10 @@ object Xmltv {
         val seg = if (t.length >= 14 && t[12].isDigit() && t[13].isDigit()) t.substring(12, 14).toInt() else 0
         if (mes !in 1..12 || dia !in 1..31 || hora > 23 || min > 59 || seg > 59) return null
         var offsetMin = 0
-        val fuso = t.substringAfter(' ', "").trim()
+        // O fuso vem depois dos dígitos, com ou sem espaço ("... -0300", "...-0300", "... +03:00"): alguns guias não põem
+        // o espaço, e antes o fuso era ignorado (programas 3 h fora do lugar). Sem os segundos ele começa no 12º dígito.
+        val fim = if (t.length >= 14 && t[12].isDigit() && t[13].isDigit()) 14 else 12
+        val fuso = t.substring(minOf(fim, t.length)).trim().replace(":", "")
         if (fuso.length == 5 && (fuso[0] == '+' || fuso[0] == '-') && fuso.substring(1).all { it.isDigit() }) {
             offsetMin = fuso.substring(1, 3).toInt() * 60 + fuso.substring(3, 5).toInt()
             if (fuso[0] == '-') offsetMin = -offsetMin
