@@ -71,7 +71,7 @@ internal fun MainActivity.prepararIconeCruz(item: Item) {
     // Ícone de pacote (ou trocado à mão): só o banner usa (vence a arte do app); HomeAppArt desenha (HOME passo 2).
     val doPacote = if (iconesDaCruz.estiloApp == LayoutHome.IconeAppCruz.BANNER && item.pacote in MainActivity.iconeDePacote)
         CustomIcons.icone(this, item.pacote, null) else null
-    val bmp = HomeAppArt.crossIcon(this, item, iconesDaCruz.estiloApp, capas[item.pacote], doPacote)
+    val bmp = HomeAppArt.crossIcon(this, item, iconesDaCruz.estiloApp, capasDaHome.porPacote[item.pacote], doPacote)
     if (bmp != null) iconesDaCruz.bitmapApp[item.pacote] = iconesDaCruz.estiloApp to bmp
 }
 

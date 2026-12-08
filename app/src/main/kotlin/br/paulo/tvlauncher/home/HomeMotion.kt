@@ -111,7 +111,7 @@ internal fun MainActivity.arteDoItem(item: HomeCruz.Item) {
         id.startsWith("c:jogo:") -> mostrarCapaDoApp(id.removePrefix("c:jogo:"), null)
         id.startsWith("c:midia:") -> mostrarCapaDoApp(id.removePrefix("c:midia:"), null)
         else -> {
-            capaPedida = null
+            capasDaHome.pedida = null
             val cor = when (cruz?.categoriaAtual()?.cat) {
                 // Grafite (as cores de mundo, turquesa e violeta, saíram: 27/11/2026, só a paleta).
                 CruzLogica.Categoria.OUVIR, CruzLogica.Categoria.JOGAR, CruzLogica.Categoria.APLICATIVOS -> Estilo.GRAFITE_QUADRO
@@ -186,10 +186,10 @@ internal fun MainActivity.atualizarCruz() {
     if (!continuarCruz.lido) return
     val agora = System.currentTimeMillis()
     val programa = continuarCruz.ultimoTv?.programas?.firstOrNull { it.inicio <= agora && agora < it.fim && it.titulo.isNotBlank() }
-    fun faltaFilme(f: PlayerArmazem.FichaHome): String? = posicoesHome[f.chave]?.takeIf { it.duracao > 0 && Vod.deveRetomar(it) }
+    fun faltaFilme(f: PlayerArmazem.FichaHome): String? = capasDaHome.posicoes[f.chave]?.takeIf { it.duracao > 0 && Vod.deveRetomar(it) }
         ?.let { BarraTempo.faltam(this, BarraTempo.duracao(it.duracao - it.ms)) }   // arredonda como a ficha (teste 100%, 23/11/2026: 1 h 35 × 1 h 36)
     // Quanto já foi visto (barra no pé do ícone em Continuar): filme/série pela posição salva; TV, o programa no ar.
-    fun visto(f: PlayerArmazem.FichaHome, serie: Boolean): Float? = posicoesHome[f.chave]
+    fun visto(f: PlayerArmazem.FichaHome, serie: Boolean): Float? = capasDaHome.posicoes[f.chave]
         ?.takeIf { serie || Vod.deveRetomar(it) }?.let { ProgressRules.fraction(it.ms, it.duracao) }
     // Bloco de guia com mais de 6 h (o canal sem grade põe um título só para o dia todo; Sala, 25/11/2026: "Ding-Ding Pula ·
     // 42% · faltam 14 h 2 min"): mostra o título, sem % nem quanto falta, que ali não querem dizer nada.
@@ -261,12 +261,12 @@ internal fun MainActivity.atualizarCruz() {
     }
     val recentes = ArrayList<Pair<Long, HomeCruz.Item>>()
     if (continuarCruz.temVod) {
-        fichaSerie?.let { f -> recentes += (posicoesHome[f.chave]?.quando ?: 0L) to HomeCruz.Item("c:serie", getString(R.string.continue_series),
+        capasDaHome.fichaSerie?.let { f -> recentes += (capasDaHome.posicoes[f.chave]?.quando ?: 0L) to HomeCruz.Item("c:serie", getString(R.string.continue_series),
             CruzLogica.linhas(CruzLogica.semMarca(f.titulo), CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), metaFicha(f, serie = true)),
             icCruz("c:serie", IconeCruz.Tipo.SERIES), { abrirCatalogo(SeriesActivity::class.java) }, progresso = visto(f, serie = true),
             situacao = situacaoParou(epLegivel(f.episodio), visto(f, serie = true), faltaSerie(f),
                 CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), "c:serie")) }
-        fichaFilme?.let { f -> recentes += (posicoesHome[f.chave]?.quando ?: 0L) to HomeCruz.Item("c:filme", getString(R.string.cruz_filme),
+        capasDaHome.fichaFilme?.let { f -> recentes += (capasDaHome.posicoes[f.chave]?.quando ?: 0L) to HomeCruz.Item("c:filme", getString(R.string.cruz_filme),
             CruzLogica.linhas(CruzLogica.semMarca(f.titulo), faltaFilme(f), metaFicha(f, serie = false)),
             icCruz("c:filme", IconeCruz.Tipo.FILMES), { abrirCatalogo(FilmesActivity::class.java) }, progresso = visto(f, serie = false),
             situacao = situacaoParou(null, visto(f, serie = false), faltaFilme(f), faltaFilme(f), "c:filme")) }
@@ -370,18 +370,18 @@ internal fun MainActivity.atualizarCruz() {
         icCruz("tv-oficial", IconeCruz.Tipo.TV), { startActivity(Intent(this, LiveTvListActivity::class.java)) })
     if (continuarCruz.temVod) {
         assistir += HomeCruz.Item("series", getString(R.string.home_card_series),
-            precisa ?: fichaSerie?.let { f -> CruzLogica.linhas(f.titulo, CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), metaFicha(f, serie = true), f.genero) }
+            precisa ?: capasDaHome.fichaSerie?.let { f -> CruzLogica.linhas(f.titulo, CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), metaFicha(f, serie = true), f.genero) }
                 ?: getString(R.string.home_destaque_series),
             icCruz("series", IconeCruz.Tipo.SERIES), { abrirCatalogo(SeriesActivity::class.java) },
-            progresso = fichaSerie?.takeIf { precisa == null }?.let { visto(it, serie = true) },
-            situacao = fichaSerie?.takeIf { precisa == null }?.let { f ->
+            progresso = capasDaHome.fichaSerie?.takeIf { precisa == null }?.let { visto(it, serie = true) },
+            situacao = capasDaHome.fichaSerie?.takeIf { precisa == null }?.let { f ->
                 situacaoParou(epLegivel(f.episodio), visto(f, serie = true), faltaSerie(f), CruzLogica.juntar(epLegivel(f.episodio), faltaSerie(f)), "series") })
         assistir += HomeCruz.Item("filmes", getString(R.string.home_card_filmes),
-            precisa ?: fichaFilme?.let { f -> CruzLogica.linhas(f.titulo, metaFicha(f, serie = false), f.genero, faltaFilme(f)) }
+            precisa ?: capasDaHome.fichaFilme?.let { f -> CruzLogica.linhas(f.titulo, metaFicha(f, serie = false), f.genero, faltaFilme(f)) }
                 ?: getString(R.string.home_destaque_filmes),
             icCruz("filmes", IconeCruz.Tipo.FILMES), { abrirCatalogo(FilmesActivity::class.java) },
-            progresso = fichaFilme?.takeIf { precisa == null }?.let { visto(it, serie = false) },
-            situacao = fichaFilme?.takeIf { precisa == null }?.let { f -> situacaoParou(null, visto(f, serie = false), faltaFilme(f), faltaFilme(f), "filmes") })
+            progresso = capasDaHome.fichaFilme?.takeIf { precisa == null }?.let { visto(it, serie = false) },
+            situacao = capasDaHome.fichaFilme?.takeIf { precisa == null }?.let { f -> situacaoParou(null, visto(f, serie = false), faltaFilme(f), faltaFilme(f), "filmes") })
     }
     val pendrives = pendrivesCruz()
     assistir += HomeCruz.Item("rede", getString(R.string.home_card_rede),

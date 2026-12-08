@@ -4,7 +4,6 @@ import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
-import android.graphics.Bitmap
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.os.Bundle
@@ -43,7 +42,6 @@ import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.home.HomeCruz
 import br.paulo.tvlauncher.home.HomeAppLoader
 import br.paulo.tvlauncher.home.HomeAppLoader.Item
-import br.paulo.tvlauncher.home.IconeApp
 import br.paulo.tvlauncher.home.LayoutHome
 import br.paulo.tvlauncher.home.MidiaRecente
 import br.paulo.tvlauncher.home.Organizacao
@@ -86,8 +84,6 @@ import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.network.SemInternet
 import br.paulo.tvlauncher.observer.DesempenhoTv
 import br.paulo.tvlauncher.panel.PainelWeb
-import br.paulo.tvlauncher.player.PlayerArmazem
-import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.Privilegio
 import br.paulo.tvlauncher.privilege.PrivilegioDO
@@ -177,27 +173,17 @@ class MainActivity : Activity() {
     internal val capaPronta get() = ::capa.isInitialized
     internal lateinit var capa: CapaFoco
     internal lateinit var conteudo: FrameLayout          // tudo menos o fundo e a capa: sobe quando o foco vai para o Continuar
-    // Banner (ou cor) por pacote, lido uma vez e FORA da thread da tela (06/11: ler na hora do foco engasgava a HOME).
-    internal val capas = java.util.concurrent.ConcurrentHashMap<String, Pair<Bitmap?, IntArray>>()
-    /** Últimos apps com a capa em foco e os apps por uso (o mais usado primeiro): quais capas ficam (CoverKeep, apararCapas). */
-    internal val capasRecentes = ArrayList<String>()
-    @Volatile internal var capasPorUso: List<String> = emptyList()
-    // Arte do último filme e da última série no fundo (12/11/2026): endereço -> imagem, para não baixar/decodificar de novo
-    // a cada volta à HOME. E a ficha curta deles, para o destaque (lidas em preencherContinuar, fora da tela).
-    internal val arteAtalho = java.util.concurrent.ConcurrentHashMap<IconeApp.Tipo, Pair<String, Bitmap>>()
+    /** As capas, a arte do último filme/série e as fichas deles. Ver [br.paulo.tvlauncher.home.HomeCoverState]. */
+    internal val capasDaHome = br.paulo.tvlauncher.home.HomeCoverState()
     // Régua (`EXTRAS --es o leveza`, imagens.caches; refatoração G etapa 5, 02/12/2026): quanto cada mapa de imagens da HOME
     // segura. O livro guarda esta tela numa referência fraca e as medidas não a capturam (usam o parâmetro): não prende a tela.
     private fun mapasNaRegua() {
-        ImageLedger.registerCache("MainActivity.capas", this) { a -> ImageLedger.sizeOf(a.capas.values) }
+        ImageLedger.registerCache("MainActivity.capas", this) { a -> ImageLedger.sizeOf(a.capasDaHome.porPacote.values) }
         ImageLedger.registerCache("MainActivity.iconeCruzApp", this) { a -> ImageLedger.sizeOf(a.iconesDaCruz.bitmapApp.values) }
         ImageLedger.registerCache("MainActivity.bannersTodos", this) { a -> ImageLedger.sizeOf(a.bannersTodos.values) }
-        ImageLedger.registerCache("MainActivity.arteAtalho", this) { a -> ImageLedger.sizeOf(a.arteAtalho.values) }
+        ImageLedger.registerCache("MainActivity.arteAtalho", this) { a -> ImageLedger.sizeOf(a.capasDaHome.arteAtalho.values) }
         ImageLedger.registerCache("MainActivity.imagensPlugin", this) { a -> ImageLedger.sizeOf(a.imagensPlugin.values) }
     }
-    @Volatile internal var fichaFilme: PlayerArmazem.FichaHome? = null
-    @Volatile internal var fichaSerie: PlayerArmazem.FichaHome? = null
-    @Volatile internal var posicoesHome: Map<String, Posicao> = emptyMap()
-    internal var capaPedida: String? = null   // o pacote cuja capa a tela espera (se o foco andar, a que chegar atrasada não aparece)
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
     internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
 
@@ -506,7 +492,7 @@ class MainActivity : Activity() {
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         // Banners da lista de apps e ícones prontos também soltam (caça 02/12): só cresciam, um por app já visto.
-        if (Memoria.soltarCapasDaHome(level, hasWindowFocus())) { capas.clear(); arteAtalho.clear(); bannersTodos.clear(); iconesDaCruz.bitmapApp.clear() }
+        if (Memoria.soltarCapasDaHome(level, hasWindowFocus())) { capasDaHome.porPacote.clear(); capasDaHome.arteAtalho.clear(); bannersTodos.clear(); iconesDaCruz.bitmapApp.clear() }
     }
 
     /**

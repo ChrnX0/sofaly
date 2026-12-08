@@ -71,7 +71,7 @@ internal fun MainActivity.metaFicha(f: PlayerArmazem.FichaHome, serie: Boolean):
     f.nota?.takeIf { it > 0f }?.let { "★ " + String.format(Locale.getDefault(), "%.1f", it) })
 
 /** Quanto falta do episódio parado no meio. */
-internal fun MainActivity.faltaSerie(f: PlayerArmazem.FichaHome): String? = posicoesHome[f.chave]?.takeIf { it.duracao > 0 && it.ms > 0 && it.ms < it.duracao }
+internal fun MainActivity.faltaSerie(f: PlayerArmazem.FichaHome): String? = capasDaHome.posicoes[f.chave]?.takeIf { it.duracao > 0 && it.ms > 0 && it.ms < it.duracao }
     ?.let { BarraTempo.faltam(this, BarraTempo.duracao(it.duracao - it.ms)) }   // arredonda como a ficha (teste 100%, 23/11/2026: 1 h 35 × 1 h 36)
 
 internal fun MainActivity.faltaMidia(r: MidiaRecente.Registro): String? = r.takeIf { it.durMs > 0 && it.posMs in 1 until it.durMs }
