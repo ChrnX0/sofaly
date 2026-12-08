@@ -157,6 +157,9 @@ class PlayerBaseTest {
         assertEquals(0L, Xmltv.data("19700101000000 +0000"))
         assertEquals(Xmltv.data("20261106010000 +0000"), agora)
         assertEquals(Xmltv.data("20261106010000"), agora)           // sem fuso = UTC
+        assertEquals(Xmltv.data("20261106010000 +0000"), Xmltv.data("20261105220000-0300"))   // fuso sem espaço
+        assertEquals(Xmltv.data("20261106010000 +0000"), Xmltv.data("20261105220000 -03:00"))  // fuso com dois-pontos
+        assertEquals(Xmltv.data("20261106010000 +0000"), Xmltv.data("202611052200 -0300"))     // sem segundos
         assertEquals(951782400000L, Xmltv.data("20000229000000 +0000"))  // ano bissexto
         assertNull(Xmltv.data("2026110522")); assertNull(Xmltv.data("20261305220000")); assertNull(Xmltv.data(null))
     }
