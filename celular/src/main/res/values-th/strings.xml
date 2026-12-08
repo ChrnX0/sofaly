@@ -101,6 +101,7 @@
     <string name="cel_cast_sem_rede">ทีวีเครื่องนี้ไม่ได้อยู่ในเครือข่ายภายในบ้าน จึงส่งไม่ได้</string>
     <string name="cel_cast_nao_tocou">%1$s เล่นสิ่งนี้ไม่ได้ ลองอีกครั้งหรือเลือกอย่างอื่น</string>
     <string name="cel_cast_perdeu">ขาดการเชื่อมต่อกับ %1$s</string>
+    <string name="cel_cast_sem_confirmacao">ส่งไปยัง %1$s แล้ว แต่ยังไม่ได้รับการยืนยัน โปรดตรวจสอบบนทีวี</string>
     <string name="cel_cast_identidade">ทีวีเครื่องนี้เปลี่ยนตัวตน โปรดอนุมัติที่ตัวทีวีก่อน</string>
     <string name="cel_cast_acabou">การแคสต์สิ้นสุดแล้ว</string>
     <string name="cel_cast_parar">หยุดแคสต์</string>

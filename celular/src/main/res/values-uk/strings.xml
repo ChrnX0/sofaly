@@ -101,6 +101,7 @@
     <string name="cel_cast_sem_rede">Цей телевізор не в домашній мережі, тому не може надсилати.</string>
     <string name="cel_cast_nao_tocou">%1$s не зміг відтворити це. Спробуйте ще раз або виберіть інше.</string>
     <string name="cel_cast_perdeu">З’єднання з %1$s втрачено.</string>
+    <string name="cel_cast_sem_confirmacao">Надіслано на %1$s, але підтвердження ще немає. Перевірте на телевізорі.</string>
     <string name="cel_cast_identidade">Цей телевізор змінив ідентифікатор. Спершу підтвердьте це на самому телевізорі.</string>
     <string name="cel_cast_acabou">Трансляцію завершено.</string>
     <string name="cel_cast_parar">Зупинити трансляцію</string>

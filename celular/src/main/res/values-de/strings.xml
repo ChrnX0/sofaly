@@ -97,6 +97,7 @@
     <string name="cel_cast_sem_rede">Dieser Fernseher ist nicht im Heimnetzwerk und kann deshalb nicht senden.</string>
     <string name="cel_cast_nao_tocou">%1$s konnte das nicht abspielen. Versuche es erneut oder wähle etwas anderes.</string>
     <string name="cel_cast_perdeu">Die Verbindung zu %1$s wurde unterbrochen.</string>
+    <string name="cel_cast_sem_confirmacao">An %1$s gesendet, aber noch nicht bestätigt. Prüfe es am Fernseher.</string>
     <string name="cel_cast_identidade">Dieser Fernseher hat seine Identität geändert. Bestätige das zuerst am Fernseher.</string>
     <string name="cel_cast_acabou">Die Übertragung wurde beendet.</string>
     <string name="cel_cast_parar">Übertragung beenden</string>

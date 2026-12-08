@@ -97,6 +97,7 @@
     <string name="cel_cast_sem_rede">Ten telewizor nie jest w sieci domowej, więc nie może nadawać.</string>
     <string name="cel_cast_nao_tocou">%1$s nie mógł tego odtworzyć. Spróbuj ponownie lub wybierz coś innego.</string>
     <string name="cel_cast_perdeu">Utracono połączenie z urządzeniem %1$s.</string>
+    <string name="cel_cast_sem_confirmacao">Wysłano do %1$s, ale jeszcze bez potwierdzenia. Sprawdź na telewizorze.</string>
     <string name="cel_cast_identidade">Ten telewizor zmienił tożsamość. Zatwierdź to najpierw na telewizorze.</string>
     <string name="cel_cast_acabou">Przesyłanie zakończone.</string>
     <string name="cel_cast_parar">Zatrzymaj przesyłanie</string>

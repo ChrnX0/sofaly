@@ -101,6 +101,7 @@
     <string name="cel_cast_sem_rede">Den här tv:n är inte på hemnätverket och kan därför inte skicka.</string>
     <string name="cel_cast_nao_tocou">%1$s kunde inte spela upp detta. Försök igen eller välj något annat.</string>
     <string name="cel_cast_perdeu">Anslutningen till %1$s bröts.</string>
+    <string name="cel_cast_sem_confirmacao">Skickat till %1$s, men ännu inte bekräftat. Kontrollera på TV:n.</string>
     <string name="cel_cast_identidade">Den här TV:n har bytt identitet. Godkänn det först på TV:n.</string>
     <string name="cel_cast_acabou">Castningen avslutades.</string>
     <string name="cel_cast_parar">Sluta casta</string>

@@ -97,6 +97,7 @@
     <string name="cel_cast_sem_rede">Questa TV non è nella rete di casa e non può inviare.</string>
     <string name="cel_cast_nao_tocou">%1$s non è riuscita a riprodurlo. Riprova o scegli altro.</string>
     <string name="cel_cast_perdeu">Connessione con %1$s persa.</string>
+    <string name="cel_cast_sem_confirmacao">Inviato a %1$s, ma non ancora confermato. Controlla sulla TV.</string>
     <string name="cel_cast_identidade">Questa TV ha cambiato identità. Approvalo prima sulla TV.</string>
     <string name="cel_cast_acabou">La trasmissione è terminata.</string>
     <string name="cel_cast_parar">Interrompi la trasmissione</string>

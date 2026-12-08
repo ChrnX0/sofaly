@@ -101,6 +101,7 @@
     <string name="cel_cast_sem_rede">Αυτή η τηλεόραση δεν είναι στο δίκτυο του σπιτιού και δεν μπορεί να στείλει.</string>
     <string name="cel_cast_nao_tocou">Το %1$s δεν μπόρεσε να το αναπαράγει. Δοκίμασε ξανά ή διάλεξε κάτι άλλο.</string>
     <string name="cel_cast_perdeu">Χάθηκε η σύνδεση με το %1$s.</string>
+    <string name="cel_cast_sem_confirmacao">Στάλθηκε στο %1$s, αλλά δεν έχει επιβεβαιωθεί ακόμη. Έλεγξε στην τηλεόραση.</string>
     <string name="cel_cast_identidade">Αυτή η τηλεόραση άλλαξε ταυτότητα. Εγκρίνετέ το πρώτα στην ίδια την τηλεόραση.</string>
     <string name="cel_cast_acabou">Η μετάδοση τελείωσε.</string>
     <string name="cel_cast_parar">Διακοπή μετάδοσης</string>

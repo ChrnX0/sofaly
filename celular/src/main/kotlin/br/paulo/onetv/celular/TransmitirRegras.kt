@@ -78,4 +78,10 @@ object TransmitirRegras {
 
     /** Já acabou de mudar (nada mais a perguntar)? Enviando e desconhecida continuam perguntando. */
     fun definitivo(s: Situacao) = s != Situacao.ENVIANDO && s != Situacao.DESCONHECIDA
+
+    /**
+     * Acabou o prazo de perguntas logo depois de enviar e a TV segue sem dizer o estado: não é falha nem "parada", e a
+     * tela não pode ficar em branco. Ao só abrir a tela (aposEnviar = false), desconhecida continua sendo "nada a mostrar".
+     */
+    fun semConfirmacao(s: Situacao, aposEnviar: Boolean) = aposEnviar && s == Situacao.DESCONHECIDA
 }

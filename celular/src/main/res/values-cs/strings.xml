@@ -101,6 +101,7 @@
     <string name="cel_cast_sem_rede">Tato televize není v domácí síti, a proto nemůže vysílat.</string>
     <string name="cel_cast_nao_tocou">%1$s to nedokázala přehrát. Zkus to znovu nebo vyber něco jiného.</string>
     <string name="cel_cast_perdeu">Spojení s %1$s se přerušilo.</string>
+    <string name="cel_cast_sem_confirmacao">Odesláno do %1$s, ale zatím bez potvrzení. Zkontrolujte to na televizi.</string>
     <string name="cel_cast_identidade">Tato televize změnila identitu. Nejdřív to potvrďte na televizi.</string>
     <string name="cel_cast_acabou">Odesílání skončilo.</string>
     <string name="cel_cast_parar">Zastavit odesílání</string>

@@ -101,6 +101,7 @@
     <string name="cel_cast_sem_rede">TV này không nằm trong mạng gia đình nên không thể gửi.</string>
     <string name="cel_cast_nao_tocou">%1$s không phát được nội dung này. Hãy thử lại hoặc chọn nội dung khác.</string>
     <string name="cel_cast_perdeu">Mất kết nối với %1$s.</string>
+    <string name="cel_cast_sem_confirmacao">Đã gửi tới %1$s nhưng chưa được xác nhận. Hãy kiểm tra trên TV.</string>
     <string name="cel_cast_identidade">TV này đã đổi danh tính. Hãy chấp thuận trước trên chính TV.</string>
     <string name="cel_cast_acabou">Phiên truyền đã kết thúc.</string>
     <string name="cel_cast_parar">Dừng truyền</string>

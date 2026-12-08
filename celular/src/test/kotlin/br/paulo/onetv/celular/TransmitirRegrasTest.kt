@@ -69,4 +69,11 @@ class TransmitirRegrasTest {
         assertTrue(pastas.size >= 15)
         for (p in pastas) { val t = File(p, "strings.xml").readText(); for (c in chaves) assertTrue("${p.name} sem $c", "name=\"$c\"" in t) }
     }
+
+    @Test fun semConfirmacaoSoDepoisDeEnviarEComEstadoDesconhecido() {
+        assertTrue(TransmitirRegras.semConfirmacao(TransmitirRegras.Situacao.DESCONHECIDA, true))
+        assertFalse(TransmitirRegras.semConfirmacao(TransmitirRegras.Situacao.DESCONHECIDA, false))
+        assertFalse(TransmitirRegras.semConfirmacao(TransmitirRegras.Situacao.PARADA, true))
+        assertFalse(TransmitirRegras.semConfirmacao(TransmitirRegras.Situacao.ENVIANDO, true))
+    }
 }

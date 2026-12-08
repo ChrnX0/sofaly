@@ -97,6 +97,7 @@
     <string name="cel_cast_sem_rede">यह टीवी घर के नेटवर्क पर नहीं है, इसलिए भेज नहीं सकता।</string>
     <string name="cel_cast_nao_tocou">%1$s इसे चला नहीं सका। फिर कोशिश करें या कुछ और चुनें।</string>
     <string name="cel_cast_perdeu">%1$s से कनेक्शन टूट गया।</string>
+    <string name="cel_cast_sem_confirmacao">%1$s पर भेजा गया, लेकिन अभी पुष्टि नहीं हुई। टीवी पर जाँचें।</string>
     <string name="cel_cast_identidade">इस टीवी की पहचान बदल गई है। पहले टीवी पर ही इसे मंज़ूर करें।</string>
     <string name="cel_cast_acabou">कास्ट समाप्त हो गया।</string>
     <string name="cel_cast_parar">कास्ट रोकें</string>

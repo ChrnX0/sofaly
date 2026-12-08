@@ -97,6 +97,7 @@
     <string name="cel_cast_sem_rede">هذا التلفزيون غير متصل بشبكة المنزل، لذا لا يمكنه الإرسال.</string>
     <string name="cel_cast_nao_tocou">تعذّر على %1$s تشغيل هذا. حاول مرة أخرى أو اختر شيئًا آخر.</string>
     <string name="cel_cast_perdeu">انقطع الاتصال بـ %1$s.</string>
+    <string name="cel_cast_sem_confirmacao">تم الإرسال إلى %1$s لكن لم يتم التأكيد بعد. تحقق على التلفاز.</string>
     <string name="cel_cast_identidade">غيّر هذا التلفزيون هويته. وافق على ذلك أولاً على التلفزيون نفسه.</string>
     <string name="cel_cast_acabou">انتهى البث.</string>
     <string name="cel_cast_parar">إيقاف البث</string>
