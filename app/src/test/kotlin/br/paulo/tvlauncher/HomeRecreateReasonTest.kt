@@ -10,12 +10,11 @@ import org.junit.Test
  * o onResume recria com o motivo e a prévia (aparenciaMudou) pergunta o mesmo, na mesma ordem.
  */
 class HomeRecreateReasonTest {
-    private val home get() = CodeSource.file("MainActivity.kt").readText()
     private val previa get() = CodeSource.file("HomePreview.kt").readText()
     private val motivo get() = previa.substringAfter("internal fun MainActivity.motivoDeRecriar(): String? {").substringBefore("\n}\n")
 
     @Test fun oOnResumeSoPerguntaUmaVez() {
-        val r = home.substringAfter("override fun onResume()").substringBefore("override fun onPause()")
+        val r = CodeSource.file("HomeResumePause.kt").readText().substringAfter("internal fun MainActivity.voltarAFrente()").substringBefore("internal fun MainActivity.sairDaFrente()")   // o corpo do onResume mora em HomeResumePause (08/12/2026)
         assertTrue(r.contains("motivoDeRecriar()?.let { recriar(it); return }"))
         for (x in listOf("recriar(\"tema\")", "recriar(\"idioma\")", "recriar(\"fundo\")", "recriar(\"layout\")", "aparencia.assinaturaLayout", "aparencia.assinaturaFundo"))
             assertFalse("$x voltou ao onResume (vai em motivoDeRecriar)", r.contains(x))
