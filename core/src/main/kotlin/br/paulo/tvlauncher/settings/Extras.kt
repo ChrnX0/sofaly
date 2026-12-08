@@ -97,6 +97,13 @@ object Extras {
         CARTAO_SERVICO(true),
         /** Fase da lua na Previsão, no protetor e no ícone do clima à noite (já existia; agora dá para desligar). */
         CARTAO_LUA(true),
+        // Avisos de segurança da casa por cima de qualquer app (lacuna 5, 08/12/2026): ver HouseAlerts.kt
+        /** Campainha do Home Assistant: foto da câmera por cima do que passa. Já era assim para quem tinha o sensor. */
+        AVISO_CAMPAINHA(true),
+        /** Câmera detectou uma pessoa desconhecida (sensor do Home Assistant). Desligado de fábrica. */
+        AVISO_PESSOA(false),
+        /** O alarme da casa disparou (alarm_control_panel do Home Assistant). Desligado de fábrica. */
+        AVISO_ALARME(false),
     }
 
     /** O mesmo que [ligado]. No :player o valor já vem do dono, no processo principal (CrossProcessPrefs.kt). */

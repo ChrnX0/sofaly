@@ -1,5 +1,14 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"แจ้งเตือนกริ่งประตู: แสดงภาพกล้องทับสิ่งที่กำลังเล่นเมื่อกริ่งดัง (ต้องใช้ Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"แจ้งเตือนคนแปลกหน้า: แสดงภาพกล้องทับสิ่งที่กำลังเล่นเมื่อเห็นคนแปลกหน้า (ต้องใช้ Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"แจ้งเตือนสัญญาณกันขโมยบ้าน: แสดงข้อความทับสิ่งที่กำลังเล่นเมื่อสัญญาณดัง (ต้องใช้ Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"เซนเซอร์คนแปลกหน้า (เช่น binary_sensor.door_person)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"สัญญาณกันขโมยบ้าน (เช่น alarm_control_panel.home)",
+"Salvar avisos de segurança":"บันทึกการแจ้งเตือนความปลอดภัย",
+"Avisos de segurança":"การแจ้งเตือนความปลอดภัย",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"แสดงบนทีวีทับทุกอย่างเมื่อกล้องเห็นคนแปลกหน้าหรือสัญญาณเตือนดังหรือไม่",
+"Avisos de segurança salvos.":"บันทึกการแจ้งเตือนความปลอดภัยแล้ว",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly ยังไม่มีสิทธิ์เข้าถึงไฟล์ทั้งหมด บนทีวี ให้เปิด การตั้งค่า › ไดรฟ์ USB และพื้นที่เก็บข้อมูล แล้วอนุญาต",
 "Despertador":"นาฬิกาปลุก",
 "Casa":"บ้าน",

@@ -15,7 +15,7 @@ import org.json.JSONObject
  */
 object NaoPerturbe {
     enum class Motivo { FILME, MADRUGADA, VISITA }
-    enum class Tipo { COMUM, ALARME, CAMPAINHA, ALERTA_OFICIAL, REGRA }
+    enum class Tipo { COMUM, ALARME, CAMPAINHA, ALERTA_OFICIAL, REGRA, SEGURANCA }
 
     const val MADRUGADA_INICIO_MIN = 23 * 60
     const val MADRUGADA_FIM_MIN = 7 * 60

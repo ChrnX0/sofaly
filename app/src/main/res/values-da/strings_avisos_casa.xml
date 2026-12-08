@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Dørklokkealarm: viser kameraet over det, der afspilles, når dørklokken ringer (kræver Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">Alarm for ukendt person: viser kameraet over det, der afspilles, når det ser en fremmed (kræver Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">Husalarm: viser en besked over det, der afspilles, når alarmen går (kræver Home Assistant)</string>
+    <string name="casa_aviso_pessoa">Ukendt person</string>
+    <string name="casa_aviso_pessoa_det">Kameraet så en person, det ikke kender</string>
+    <string name="casa_aviso_alarme">Alarmen er udløst</string>
+    <string name="casa_aviso_alarme_det">Husalarmen gik</string>
+    <string name="casa_aviso_dlg_titulo">Sikkerhedsadvarsler over andre apps</string>
+    <string name="casa_aviso_dlg_corpo">Advarslen vises over det, du ser, også en film, og afspiller en lyd. Den virker kun med tilgængelighedstjenesten slået til og en Home Assistant-sensor valgt i webpanelet. Du kan slå den fra her når som helst.</string>
+    <string name="casa_aviso_dlg_ligar">Slå til</string>
+</resources>

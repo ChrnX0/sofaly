@@ -1,5 +1,14 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"दरवाज़े की घंटी का अलर्ट: घंटी बजने पर जो चल रहा हो उसके ऊपर कैमरा दिखाता है (Home Assistant चाहिए)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"अज्ञात व्यक्ति का अलर्ट: किसी अजनबी को देखने पर जो चल रहा हो उसके ऊपर कैमरा दिखाता है (Home Assistant चाहिए)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"घर के अलार्म का अलर्ट: अलार्म बजने पर जो चल रहा हो उसके ऊपर सूचना दिखाता है (Home Assistant चाहिए)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"अज्ञात व्यक्ति का सेंसर (जैसे binary_sensor.darwaza_person)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"घर का अलार्म (जैसे alarm_control_panel.ghar)",
+"Salvar avisos de segurança":"सुरक्षा अलर्ट सहेजें",
+"Avisos de segurança":"सुरक्षा अलर्ट",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"कैमरे को अजनबी दिखने या अलार्म बजने पर टीवी पर सबसे ऊपर दिखाएँ?",
+"Avisos de segurança salvos.":"सुरक्षा अलर्ट सहेजे गए।",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly के पास अभी सभी फ़ाइलों की पहुँच नहीं है। TV पर सेटिंग › USB ड्राइव और स्टोरेज खोलें और अनुमति दें।",
 "Despertador":"अलार्म",
 "Casa":"घर",

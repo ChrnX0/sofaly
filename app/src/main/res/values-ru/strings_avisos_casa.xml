@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Оповещение о звонке: показывает камеру поверх того, что идёт на экране, когда звонят в дверь (нужен Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">Оповещение о незнакомце: показывает камеру поверх того, что идёт на экране, когда она видит чужого (нужен Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">Оповещение о сигнализации: показывает уведомление поверх того, что идёт на экране, когда срабатывает сигнализация (нужен Home Assistant)</string>
+    <string name="casa_aviso_pessoa">Незнакомый человек</string>
+    <string name="casa_aviso_pessoa_det">Камера увидела кого-то, кого не знает</string>
+    <string name="casa_aviso_alarme">Сигнализация сработала</string>
+    <string name="casa_aviso_alarme_det">Сработала сигнализация дома</string>
+    <string name="casa_aviso_dlg_titulo">Оповещения безопасности поверх других приложений</string>
+    <string name="casa_aviso_dlg_corpo">Это оповещение появляется поверх всего, что вы смотрите, даже фильма, и звучит сигнал. Работает только при включённой службе специальных возможностей и датчике Home Assistant, выбранном в веб-панели. Его можно отключить здесь в любой момент.</string>
+    <string name="casa_aviso_dlg_ligar">Включить</string>
+</resources>

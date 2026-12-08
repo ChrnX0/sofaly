@@ -1,5 +1,14 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Cảnh báo chuông cửa: hiện camera lên trên nội dung đang phát khi chuông cửa reo (cần Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Cảnh báo người lạ: hiện camera lên trên nội dung đang phát khi thấy người lạ (cần Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Cảnh báo báo động nhà: hiện thông báo lên trên nội dung đang phát khi báo động kêu (cần Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Cảm biến người lạ (vd. binary_sensor.cua_nguoi)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Báo động nhà (vd. alarm_control_panel.nha)",
+"Salvar avisos de segurança":"Lưu cảnh báo an ninh",
+"Avisos de segurança":"Cảnh báo an ninh",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Hiện trên TV, trên mọi thứ, khi camera thấy người lạ hoặc báo động kêu?",
+"Avisos de segurança salvos.":"Đã lưu cảnh báo an ninh.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly chưa có quyền truy cập tất cả tệp. Trên TV, hãy mở Cài đặt › Ổ USB và bộ nhớ rồi cho phép.",
 "Despertador":"Báo thức",
 "Casa":"Nhà",

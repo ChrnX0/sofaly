@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">दरवाज़े की घंटी का अलर्ट: घंटी बजने पर जो चल रहा हो उसके ऊपर कैमरा दिखाता है (Home Assistant चाहिए)</string>
+    <string name="extras_AVISO_PESSOA">अज्ञात व्यक्ति का अलर्ट: किसी अजनबी को देखने पर जो चल रहा हो उसके ऊपर कैमरा दिखाता है (Home Assistant चाहिए)</string>
+    <string name="extras_AVISO_ALARME">घर के अलार्म का अलर्ट: अलार्म बजने पर जो चल रहा हो उसके ऊपर सूचना दिखाता है (Home Assistant चाहिए)</string>
+    <string name="casa_aviso_pessoa">अज्ञात व्यक्ति</string>
+    <string name="casa_aviso_pessoa_det">कैमरे ने किसी ऐसे व्यक्ति को देखा जिसे वह नहीं जानता</string>
+    <string name="casa_aviso_alarme">अलार्म बजा</string>
+    <string name="casa_aviso_alarme_det">घर का अलार्म बज उठा</string>
+    <string name="casa_aviso_dlg_titulo">दूसरे ऐप्स के ऊपर सुरक्षा अलर्ट</string>
+    <string name="casa_aviso_dlg_corpo">यह अलर्ट आप जो देख रहे हैं, फ़िल्म तक के ऊपर दिखता है और आवाज़ करता है। यह तभी काम करता है जब एक्सेसिबिलिटी सेवा चालू हो और वेब पैनल में Home Assistant सेंसर चुना गया हो। आप इसे यहाँ से कभी भी बंद कर सकते हैं।</string>
+    <string name="casa_aviso_dlg_ligar">चालू करें</string>
+</resources>

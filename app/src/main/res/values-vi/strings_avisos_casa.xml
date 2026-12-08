@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Cảnh báo chuông cửa: hiện camera lên trên nội dung đang phát khi chuông cửa reo (cần Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">Cảnh báo người lạ: hiện camera lên trên nội dung đang phát khi thấy người lạ (cần Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">Cảnh báo báo động nhà: hiện thông báo lên trên nội dung đang phát khi báo động kêu (cần Home Assistant)</string>
+    <string name="casa_aviso_pessoa">Người lạ</string>
+    <string name="casa_aviso_pessoa_det">Camera thấy một người mà nó không quen</string>
+    <string name="casa_aviso_alarme">Báo động đã kêu</string>
+    <string name="casa_aviso_alarme_det">Báo động nhà đã kêu</string>
+    <string name="casa_aviso_dlg_titulo">Cảnh báo an ninh hiện trên các ứng dụng khác</string>
+    <string name="casa_aviso_dlg_corpo">Cảnh báo này hiện lên trên mọi thứ bạn đang xem, kể cả phim, và phát âm thanh. Chỉ hoạt động khi dịch vụ trợ năng bật và đã chọn cảm biến Home Assistant trong bảng điều khiển web. Bạn có thể tắt ngay tại đây bất cứ lúc nào.</string>
+    <string name="casa_aviso_dlg_ligar">Bật</string>
+</resources>

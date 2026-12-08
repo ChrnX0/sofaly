@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Kapı zili uyarısı: zil çaldığında kamerayı oynatılanın üstünde gösterir (Home Assistant gerekir)</string>
+    <string name="extras_AVISO_PESSOA">Tanımadık kişi uyarısı: kamera bir yabancı gördüğünde kamerayı oynatılanın üstünde gösterir (Home Assistant gerekir)</string>
+    <string name="extras_AVISO_ALARME">Ev alarmı uyarısı: alarm çaldığında oynatılanın üstünde bir bildirim gösterir (Home Assistant gerekir)</string>
+    <string name="casa_aviso_pessoa">Tanınmayan kişi</string>
+    <string name="casa_aviso_pessoa_det">Kamera tanımadığı birini gördü</string>
+    <string name="casa_aviso_alarme">Alarm çaldı</string>
+    <string name="casa_aviso_alarme_det">Evin alarmı çaldı</string>
+    <string name="casa_aviso_dlg_titulo">Diğer uygulamaların üstünde güvenlik uyarıları</string>
+    <string name="casa_aviso_dlg_corpo">Bu uyarı, bir film bile olsa izlediğiniz şeyin üstünde görünür ve ses çalar. Yalnızca erişilebilirlik hizmeti açıkken ve web panelinde bir Home Assistant sensörü seçilmişken çalışır. Buradan istediğiniz zaman kapatabilirsiniz.</string>
+    <string name="casa_aviso_dlg_ligar">Aç</string>
+</resources>

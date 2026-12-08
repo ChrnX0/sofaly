@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">Doorbell alert: shows the camera over whatever is playing when the doorbell rings (needs Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">Unknown person alert: shows the camera over whatever is playing when it spots a stranger (needs Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">Home alarm alert: shows a notice over whatever is playing when the alarm goes off (needs Home Assistant)</string>
+    <string name="casa_aviso_pessoa">Unknown person</string>
+    <string name="casa_aviso_pessoa_det">The camera spotted someone it doesn’t know</string>
+    <string name="casa_aviso_alarme">Alarm triggered</string>
+    <string name="casa_aviso_alarme_det">The home alarm went off</string>
+    <string name="casa_aviso_dlg_titulo">Safety alerts over other apps</string>
+    <string name="casa_aviso_dlg_corpo">This alert appears over whatever you are watching, even a movie, and plays a sound. It only works with the accessibility service on and a Home Assistant sensor chosen in the web panel. You can turn it off here at any time.</string>
+    <string name="casa_aviso_dlg_ligar">Turn on</string>
+</resources>

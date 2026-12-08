@@ -1,5 +1,14 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Kapı zili uyarısı: zil çaldığında kamerayı oynatılanın üstünde gösterir (Home Assistant gerekir)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Tanımadık kişi uyarısı: kamera bir yabancı gördüğünde kamerayı oynatılanın üstünde gösterir (Home Assistant gerekir)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Ev alarmı uyarısı: alarm çaldığında oynatılanın üstünde bir bildirim gösterir (Home Assistant gerekir)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Tanınmayan kişi sensörü (ör. binary_sensor.kapi_kisi)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Ev alarmı (ör. alarm_control_panel.ev)",
+"Salvar avisos de segurança":"Güvenlik uyarılarını kaydet",
+"Avisos de segurança":"Güvenlik uyarıları",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Kamera bir yabancı gördüğünde veya alarm çaldığında TV’de her şeyin üstünde gösterilsin mi?",
+"Avisos de segurança salvos.":"Güvenlik uyarıları kaydedildi.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly’nin henüz tüm dosyalara erişimi yok. TV’de Ayarlar › USB sürücü ve depolama bölümünü açıp izin verin.",
 "Despertador":"Çalar saat",
 "Casa":"Ev",

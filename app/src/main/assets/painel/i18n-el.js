@@ -1,5 +1,14 @@
 // Painel em el (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Ειδοποίηση κουδουνιού: δείχνει την κάμερα πάνω από ό,τι παίζει όταν χτυπά το κουδούνι (χρειάζεται Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Ειδοποίηση άγνωστου προσώπου: δείχνει την κάμερα πάνω από ό,τι παίζει όταν δει κάποιον ξένο (χρειάζεται Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Ειδοποίηση συναγερμού σπιτιού: δείχνει μήνυμα πάνω από ό,τι παίζει όταν ενεργοποιηθεί ο συναγερμός (χρειάζεται Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Αισθητήρας αγνώστου προσώπου (π.χ. binary_sensor.porta_person)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Συναγερμός σπιτιού (π.χ. alarm_control_panel.spiti)",
+"Salvar avisos de segurança":"Αποθήκευση ειδοποιήσεων ασφαλείας",
+"Avisos de segurança":"Ειδοποιήσεις ασφαλείας",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Εμφάνιση στην τηλεόραση πάνω από όλα όταν η κάμερα δει ξένο ή ενεργοποιηθεί ο συναγερμός;",
+"Avisos de segurança salvos.":"Οι ειδοποιήσεις ασφαλείας αποθηκεύτηκαν.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Το Sofaly δεν έχει ακόμη πρόσβαση σε όλα τα αρχεία. Στην τηλεόραση ανοίξτε Ρυθμίσεις › Μονάδα USB και αποθήκευση και επιτρέψτε το.",
 "Despertador":"Ξυπνητήρι",
 "Casa":"Σπίτι",

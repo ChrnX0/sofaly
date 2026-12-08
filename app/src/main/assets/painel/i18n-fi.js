@@ -1,5 +1,14 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Ovikellon ilmoitus: näyttää kameran sen päällä, mitä katsot, kun ovikello soi (vaatii Home Assistantin)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Tuntemattoman henkilön ilmoitus: näyttää kameran sen päällä, mitä katsot, kun se huomaa vieraan (vaatii Home Assistantin)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Kodin hälytyksen ilmoitus: näyttää ilmoituksen sen päällä, mitä katsot, kun hälytys laukeaa (vaatii Home Assistantin)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Tuntemattoman henkilön anturi (esim. binary_sensor.ovi_henkilo)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Kodin hälytys (esim. alarm_control_panel.koti)",
+"Salvar avisos de segurança":"Tallenna turvailmoitukset",
+"Avisos de segurança":"Turvailmoitukset",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Näytetäänkö televisiossa kaiken päällä, kun kamera näkee vieraan tai hälytys laukeaa?",
+"Avisos de segurança salvos.":"Turvailmoitukset tallennettu.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofalylla ei ole vielä pääsyä kaikkiin tiedostoihin. Avaa televisiossa Asetukset › USB-asema ja tallennustila ja salli se.",
 "Despertador":"Herätyskello",
 "Casa":"Koti",

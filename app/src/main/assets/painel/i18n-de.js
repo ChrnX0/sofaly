@@ -1,5 +1,14 @@
 // Painel em de (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Türklingel-Hinweis: zeigt die Kamera über dem laufenden Programm, wenn es klingelt (braucht Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Hinweis auf unbekannte Person: zeigt die Kamera über dem laufenden Programm, wenn sie einen Fremden sieht (braucht Home Assistant)",
+"Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Hinweis auf Hausalarm: zeigt eine Meldung über dem laufenden Programm, wenn der Alarm auslöst (braucht Home Assistant)",
+"Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Sensor für unbekannte Person (z. B. binary_sensor.tuer_person)",
+"Alarme da casa (ex.: alarm_control_panel.casa)":"Hausalarm (z. B. alarm_control_panel.haus)",
+"Salvar avisos de segurança":"Sicherheitshinweise speichern",
+"Avisos de segurança":"Sicherheitshinweise",
+"Mostrar na TV, por cima de tudo, quando a câmera vir um desconhecido ou o alarme disparar?":"Auf dem Fernseher über allem anzeigen, wenn die Kamera einen Fremden sieht oder der Alarm auslöst?",
+"Avisos de segurança salvos.":"Sicherheitshinweise gespeichert.",
 "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"Sofaly hat noch keinen Zugriff auf alle Dateien. Öffnen Sie am Fernseher Einstellungen › USB-Stick und Speicher und erlauben Sie es.",
 "Despertador":"Wecker",
 "Casa":"Zuhause",

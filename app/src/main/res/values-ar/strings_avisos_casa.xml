@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos de segurança por cima dos apps (08/12/2026). -->
+<resources>
+    <string name="extras_AVISO_CAMPAINHA">تنبيه الجرس: يعرض الكاميرا فوق ما يُعرض عند رنين الجرس (يحتاج Home Assistant)</string>
+    <string name="extras_AVISO_PESSOA">تنبيه شخص غريب: يعرض الكاميرا فوق ما يُعرض عندما ترى الكاميرا غريبًا (يحتاج Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">تنبيه إنذار المنزل: يعرض إشعارًا فوق ما يُعرض عند انطلاق الإنذار (يحتاج Home Assistant)</string>
+    <string name="casa_aviso_pessoa">شخص غير معروف</string>
+    <string name="casa_aviso_pessoa_det">رصدت الكاميرا شخصًا لا تعرفه</string>
+    <string name="casa_aviso_alarme">انطلق الإنذار</string>
+    <string name="casa_aviso_alarme_det">انطلق إنذار المنزل</string>
+    <string name="casa_aviso_dlg_titulo">تنبيهات الأمان فوق التطبيقات الأخرى</string>
+    <string name="casa_aviso_dlg_corpo">يظهر هذا التنبيه فوق ما تشاهده، حتى الفيلم، ويصدر صوتًا. لا يعمل إلا مع تشغيل خدمة إمكانية الوصول واختيار حساس Home Assistant في لوحة الويب. يمكنك إيقافه من هنا في أي وقت.</string>
+    <string name="casa_aviso_dlg_ligar">تشغيل</string>
+</resources>

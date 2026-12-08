@@ -7,10 +7,10 @@ import org.junit.Test
 
 /** O par liga/solta das pílulas e do clima mora em HomeForegroundTasks (refatoração G, 08/12/2026); onResume e onPause só chamam. */
 class HomeForegroundTasksTest {
-    private val home get() = CodeSource.file("MainActivity.kt").readText()
     private val par get() = CodeSource.file("HomeForegroundTasks.kt").readText()
-    private val onResume get() = home.substringAfter("override fun onResume()").substringBefore("override fun onPause()")
-    private val onPause get() = home.substringAfter("override fun onPause()").substringBefore("override fun onTrimMemory(")
+    // Os corpos do onResume e do onPause moram em HomeResumePause (08/12/2026).
+    private val onResume get() = CodeSource.file("HomeResumePause.kt").readText().substringAfter("internal fun MainActivity.voltarAFrente()").substringBefore("internal fun MainActivity.sairDaFrente()")
+    private val onPause get() = CodeSource.file("HomeResumePause.kt").readText().substringAfter("internal fun MainActivity.sairDaFrente()")
     private val ligar get() = par.substringAfter("internal fun MainActivity.ligarPilulasEClima()").substringBefore("internal fun MainActivity.soltarPilulasEClima()")
     private val soltar get() = par.substringAfter("internal fun MainActivity.soltarPilulasEClima()")
 
