@@ -89,6 +89,8 @@
     <string name="cruz_paraver">Για να δω</string>
     <string name="cruz_paraver_n">%1$d για να δω</string>
     <string name="cruz_paraver_cfg">Κάρτα Για παρακολούθηση</string>
-    <string name="cruz_paraver_cfg_det">Δείχνει τον τελευταίο τίτλο που αποθηκεύσατε για παρακολούθηση στην ενότητα Παρακολούθηση. Δείχνει και ό,τι σταματήσατε στη μέση σε άλλες εφαρμογές</string>
+    <string name="cruz_paraver_cfg_det">Δείχνει τον τελευταίο τίτλο που αποθηκεύσατε για παρακολούθηση στην ενότητα Παρακολούθηση</string>
+    <string name="cruz_outros_cfg">Συνέχεια από άλλες εφαρμογές</string>
+    <string name="cruz_outros_cfg_det">Δείχνει στην ενότητα Παρακολούθηση ό,τι σταματήσατε στη μέση σε άλλες εφαρμογές</string>
     <string name="ra_zapear">Σταθμός: %1$s</string>
 </resources>

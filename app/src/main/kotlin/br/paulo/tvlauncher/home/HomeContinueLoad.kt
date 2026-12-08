@@ -43,9 +43,9 @@ internal fun MainActivity.preencherContinuar() {
                 if (ps.isEmpty()) emptyList() else PlayerCarga.series(this, soCache = true),
                 pf, ps, capasDaHome.posicoes.filterValues { it.ms > 0 }.keys)
         }.getOrNull() else null
-        // "Continuar nos outros apps" (Watch Next): mesma chave do "Para ver" (CHAVE_PARAVER); fora do modo infantil (o conteúdo
+        // "Continuar nos outros apps" (Watch Next): chave própria, desligada de fábrica (CHAVE_OUTROS); fora do modo infantil (o conteúdo
         // vem de outros apps e não passa pelas categorias dos pais). Tabela vazia (Google TV da Sala) = sem cartão.
-        capasDaHome.outros = if (!continuarCruz.infantil && br.paulo.tvlauncher.home.CruzOnda3.ligado(this, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_PARAVER)) runCatching {
+        capasDaHome.outros = if (!continuarCruz.infantil && br.paulo.tvlauncher.home.CruzOnda3.ligado(this, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_OUTROS)) runCatching {
             val c = br.paulo.tvlauncher.home.WatchNextTv.cartoesContinuar(br.paulo.tvlauncher.home.WatchNextTv.ler(this).getOrDefault(emptyList()), packageName)
             c.firstOrNull()?.let { p ->
                 val app = runCatching { packageManager.getApplicationInfo(p.programa.pacote, 0).loadLabel(packageManager).toString() }.getOrDefault(p.programa.pacote)

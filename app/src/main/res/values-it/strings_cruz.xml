@@ -89,6 +89,8 @@
     <string name="cruz_paraver">Da vedere</string>
     <string name="cruz_paraver_n">%1$d da vedere</string>
     <string name="cruz_paraver_cfg">Scheda Da vedere</string>
-    <string name="cruz_paraver_cfg_det">Mostra l’ultimo titolo salvato da vedere nella riga Guarda. Mostra anche ciò che hai lasciato a metà in altre app</string>
+    <string name="cruz_paraver_cfg_det">Mostra l’ultimo titolo salvato da vedere nella riga Guarda</string>
+    <string name="cruz_outros_cfg">Riprendi da altre app</string>
+    <string name="cruz_outros_cfg_det">Mostra nella riga Guarda ciò che hai lasciato a metà in altre app</string>
     <string name="ra_zapear">Stazione: %1$s</string>
 </resources>

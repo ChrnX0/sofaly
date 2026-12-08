@@ -89,6 +89,8 @@
     <string name="cruz_paraver">Katsottavaa</string>
     <string name="cruz_paraver_n">%1$d katsottavaa</string>
     <string name="cruz_paraver_cfg">Katselulistan kortti</string>
-    <string name="cruz_paraver_cfg_det">Näyttää viimeisimmän katselulistalle tallentamasi nimikkeen Katso-osiossa. Näyttää myös muissa sovelluksissa kesken jääneet</string>
+    <string name="cruz_paraver_cfg_det">Näyttää viimeisimmän katselulistalle tallentamasi nimikkeen Katso-osiossa</string>
+    <string name="cruz_outros_cfg">Jatka muista sovelluksista</string>
+    <string name="cruz_outros_cfg_det">Näyttää Katso-osiossa muissa sovelluksissa kesken jääneet</string>
     <string name="ra_zapear">Asema: %1$s</string>
 </resources>

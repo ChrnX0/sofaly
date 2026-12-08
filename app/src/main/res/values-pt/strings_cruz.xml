@@ -89,6 +89,8 @@
     <string name="cruz_paraver">Para ver</string>
     <string name="cruz_paraver_n">%1$d para ver</string>
     <string name="cruz_paraver_cfg">Cartão Para ver</string>
-    <string name="cruz_paraver_cfg_det">Mostra o último título que você guardou para ver, em Assistir. Mostra também o que parou no meio em outros apps</string>
+    <string name="cruz_paraver_cfg_det">Mostra o último título que você guardou para ver, em Assistir</string>
+    <string name="cruz_outros_cfg">Continuar de outros apps</string>
+    <string name="cruz_outros_cfg_det">Mostra em Assistir o que parou no meio em outros apps</string>
     <string name="ra_zapear">Estação: %1$s</string>
 </resources>

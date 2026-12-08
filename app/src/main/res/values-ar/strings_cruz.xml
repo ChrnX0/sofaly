@@ -89,6 +89,8 @@
     <string name="cruz_paraver">للمشاهدة لاحقًا</string>
     <string name="cruz_paraver_n">%1$d للمشاهدة</string>
     <string name="cruz_paraver_cfg">بطاقة للمشاهدة لاحقًا</string>
-    <string name="cruz_paraver_cfg_det">تعرض آخر عنوان حفظته للمشاهدة في قسم المشاهدة ويعرض أيضًا ما توقفت عنده في تطبيقات أخرى</string>
+    <string name="cruz_paraver_cfg_det">تعرض آخر عنوان حفظته للمشاهدة في قسم المشاهدة</string>
+    <string name="cruz_outros_cfg">المتابعة من تطبيقات أخرى</string>
+    <string name="cruz_outros_cfg_det">يعرض ما توقفت عنده في تطبيقات أخرى ضمن قسم المشاهدة</string>
     <string name="ra_zapear">المحطة: %1$s</string>
 </resources>
