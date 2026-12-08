@@ -37,6 +37,9 @@ class LauncherApp : Application() {
         /** O app, para as frases traduzidas de quem não tem Context (Textos.kt). Vale desde o onCreate do processo. */
         lateinit var instancia: LauncherApp
             private set
+
+        /** Teto da espera pelo 1º quadro da HOME para ligar o que não desenha a tela (ligarDepoisDaHome). */
+        const val ADIAR_MS = 3_000L
     }
 
     /**
@@ -159,26 +162,18 @@ class LauncherApp : Application() {
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_telas")   // boot da Sala: app_vigias -> app_pronto levou 1,2 s; estas marcas dizem onde (08/12/2026)
         // A IA na nuvem saiu em 05/11/2026: apaga a chave cifrada que ela tenha deixado (fora da thread da tela).
         Fundo.rodar("limpa-ia") { PedidoIa.apagarRestosDaNuvem(this) }
-        // Celular como parceiro (24/11/2026): a Sofy percebe a troca de saída de som e passa a usar o atraso medido nela.
-        // Só no processo principal: no :player o mesmo aviso sairia em dobro.
+        // Boot da Sala (08/12/2026): enquanto este onCreate roda, o serviço de teclas não conecta e a HOME do Google fica
+        // na tela. O que não é da primeira tela sobe depois do 1º quadro da HOME (teto ADIAR_MS, AfterFirstFrame).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
-            runCatching { br.paulo.tvlauncher.companion.AudioSyncTv.watch(this) }
-        // Fone caiu = o que tocava pausa (HeadphonesRules, ideia do cleanyourtv, 01/12/2026). Só no processo principal.
-        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
-            runCatching { br.paulo.tvlauncher.network.HeadphonesGuard.start(this) }
-        // Vigia do controle Bluetooth travado, em modo sombra: só registra (RemoteWatchRules). Só no processo principal.
-        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
-            runCatching { br.paulo.tvlauncher.observer.RemoteWatch.start(this) { br.paulo.tvlauncher.privilege.SaudeAcesso.shellEsperado(it) } }
+            br.paulo.tvlauncher.observer.AfterFirstFrame.run(ADIAR_MS) { ligarDepoisDaHome() }
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_som_controle")
         // Backup noturno: reagenda a cada processo novo (uma atualização do app apaga os alarmes dele). Só no processo
         // principal (o player roda em ":player") e fora da thread da tela (lê preferências do disco).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
             Fundo.rodar("backup-noturno") { runCatching { BackupNoturno.agendar(this) } }
-            // Versão nova ainda sem AOT: compila quando a tela apagar (CompilarAot.kt). Só registra um receiver.
-            CompilarAot.iniciar(this)
-            CobrancaPlay.atualizar(this)   // build da Play: confere com a loja o plano comprado (no-op no APK do site)
-            ObserverTv.start(this)   // Observador (ObserverCore.kt): só neste processo os sensores publicam
-            CompatibilidadeTv.vigiar(this)   // mede o "acordar" do relatório de compatibilidade (CompatibilidadeTv.kt)
+            // Observador (ObserverCore.kt): só neste processo os sensores publicam. Fica antes da HOME: o FrameSpinWatch
+            // dele precisa ver a 1ª tela retomada.
+            ObserverTv.start(this)
             br.paulo.tvlauncher.observer.StartupTrace.marcar("app_observador")
             // Ideias de 12/11/2026: lembretes reagendados (atualizar o app apaga os alarmes), aviso no celular de versão
             // nova e de erro novo, e a guarda de desempenho (anota a versão para comparar os quadros com a anterior).
@@ -202,5 +197,20 @@ class LauncherApp : Application() {
             }, 120_000L)
         }
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_pronto")
+    }
+
+    /** O que o processo principal liga depois do 1º quadro da HOME (ou do teto [ADIAR_MS]): nada disso desenha a tela. */
+    private fun ligarDepoisDaHome() {
+        // Celular como parceiro (24/11/2026): a Sofy percebe a troca de saída de som e passa a usar o atraso medido nela.
+        runCatching { br.paulo.tvlauncher.companion.AudioSyncTv.watch(this) }
+        // Fone caiu = o que tocava pausa (HeadphonesRules, ideia do cleanyourtv, 01/12/2026).
+        runCatching { br.paulo.tvlauncher.network.HeadphonesGuard.start(this) }
+        // Vigia do controle Bluetooth travado, em modo sombra: só registra (RemoteWatchRules).
+        runCatching { br.paulo.tvlauncher.observer.RemoteWatch.start(this) { br.paulo.tvlauncher.privilege.SaudeAcesso.shellEsperado(it) } }
+        // Versão nova ainda sem AOT: compila quando a tela apagar (CompilarAot.kt). Só registra um receiver.
+        runCatching { CompilarAot.iniciar(this) }
+        runCatching { CobrancaPlay.atualizar(this) }   // build da Play: confere com a loja o plano comprado (no-op no APK do site)
+        runCatching { CompatibilidadeTv.vigiar(this) }   // mede o "acordar" do relatório de compatibilidade (CompatibilidadeTv.kt)
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_depois_da_home")
     }
 }

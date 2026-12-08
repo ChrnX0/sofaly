@@ -111,7 +111,8 @@ class SleepingIslandRegrasTest {
     }
 
     @Test fun relogioForaDaJanelaNaoAcordaATela() {
-        ShadowLooper.idleMainLooper()
+        // O app agenda UMA vez o que sobe depois do 1º quadro da HOME (LauncherApp.ADIAR_MS, sem HOME aqui): passa dele antes de medir.
+        ShadowLooper.idleMainLooper(LauncherApp.ADIAR_MS, TimeUnit.MILLISECONDS)
         // Os que se desenham sozinhos: Anel e Respira a cada 500 ms, FioMinuto a cada 1 s (eram 66/100/250 ms até 03/12/2026).
         val andam = setOf(SleepingLook.Clock.RING, SleepingLook.Clock.SPLIT, SleepingLook.Clock.MINUTE)
         for (estilo in SleepingLook.Clock.entries) {
