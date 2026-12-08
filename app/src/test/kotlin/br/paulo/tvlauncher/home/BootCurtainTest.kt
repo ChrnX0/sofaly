@@ -49,4 +49,9 @@ class BootCurtainTest {
         assertTrue(BootCurtain.TETO_MS in 8_000L..15_000L)
         assertTrue(BootCurtain.FOLGA_MS in 300L..1_500L)
     }
+
+    /** Reboots da Sala (08/12): a thread disputava a CPU do boot e chegou 0,3 s depois do Google numa das 3 vezes. */
+    @Test fun threadComPrioridadeDeDesenho() {
+        assertEquals(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY, BootCurtain.PRIORIDADE)
+    }
 }
