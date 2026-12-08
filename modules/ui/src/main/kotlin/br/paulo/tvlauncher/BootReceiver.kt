@@ -32,18 +32,33 @@ import br.paulo.tvlauncher.observer.ManutencaoNoturna
 class BootReceiver : BroadcastReceiver() {
     companion object {
         const val ACAO_TESTE = "br.paulo.tvlauncher.TESTE_BOOT"
+        /** Teto da espera pelo 1º quadro da HOME (tela apagada: ela não desenha e o resto liga assim mesmo). */
+        const val ESPERA_HOME_MS = 8_000L
         private const val TAG = "TvLauncher.Boot"
     }
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != ACAO_TESTE) return
         Log.i(TAG, "recebido: ${intent.action}")   // prova no log de que o boot chegou (o receiver exige DUMP desde 04/11)
-        Privilegio.religarDepuracaoSemFio(context)
-        Privilegio.vigiarDepuracaoSemFio(context)   // e continua de olho: o Android pode desligá-la logo depois, no boot
         // A TV tem que acordar no Sofaly (08/12/2026): se o serviço de teclas já ligou com a HOME do Google na frente,
         // traz a nossa; se ainda não ligou, ele mesmo confere ao ligar. E o vigia o religa se o Android não o ligar.
         br.paulo.tvlauncher.home.Home.aoConectarServico(context)
         Privilegio.vigiarServicoTeclas(context, "boot")
+        // Gravações agendadas (14/11/2026); se a TV religou no meio de uma, retoma. Lê e grava a lista no disco: no fundo,
+        // segurando o broadcast até acabar (caça 03/12/2026).
+        val pendenteGravacoes = goAsync()
+        val appGravacoes = context.applicationContext
+        Fundo.rodar("gravacoes-armar") { try { Gravacoes.armar(appGravacoes) } finally { pendenteGravacoes.finish() } }
+        // O resto espera o 1º quadro da nossa HOME (teto ESPERA_HOME_MS). Reboot real da v491381 (08/12/2026): este
+        // receiver chegou com a HOME já pedida e montada e ocupou a fila principal 1,5 s antes do 1º quadro dela, com a
+        // HOME do Google na tela esse tempo todo. Nada daqui precisa de segundos: alarmes, rotinas e servidores esperam.
+        val app = context.applicationContext
+        br.paulo.tvlauncher.observer.AfterFirstFrame.run(ESPERA_HOME_MS) { ligarResto(app) }
+    }
+
+    private fun ligarResto(context: Context) {
+        Privilegio.religarDepuracaoSemFio(context)
+        Privilegio.vigiarDepuracaoSemFio(context)   // e continua de olho: o Android pode desligá-la logo depois, no boot
         Rotinas.agendar(context)
         runCatching { CuidarDeLongeTv.agendar(context) }   // Cuidar de longe: o próximo lembrete/aviso   // idem para as rotinas por horário (Rotinas.kt)
         Despertador.agendar(context)   // o Android esquece os alarmes agendados quando reinicia
@@ -52,11 +67,6 @@ class BootReceiver : BroadcastReceiver() {
         Timer.reagendar(context)   // idem para o timer da cozinha (Timer.kt)
         Desligamento.reagendar(context)   // e o timer de sono ("desligar em 60 min"): antes ficava só a contagem na HOME
         LembretesTv.agendar(context)   // lembretes da grade (12/11/2026)
-        // Gravações agendadas (14/11/2026); se a TV religou no meio de uma, retoma. Lê e grava a lista no disco: no fundo,
-        // segurando o broadcast até acabar (caça 03/12/2026).
-        val pendenteGravacoes = goAsync()
-        val appGravacoes = context.applicationContext
-        Fundo.rodar("gravacoes-armar") { try { Gravacoes.armar(appGravacoes) } finally { pendenteGravacoes.finish() } }
         ManutencaoNoturna.agendar(context)   // idem para a manutenção de madrugada (ManutencaoNoturna.kt)
         // Shell próprio: reconecta sozinho (espera o Wi-Fi e a depuração sem fio) se faltar algo, e fica vigiando.
         TvShell.watch(context)
