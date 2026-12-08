@@ -17,7 +17,7 @@ class ListasTermosActivity : Activity() {
             setOnClickListener { ListTerms.remember(this@ListasTermosActivity); finish() }
         }
         val agoraNao = Estilo.botao(this, getString(R.string.listas_termos_nao)).apply { setOnClickListener { finish() } }
-        setContentView(Estilo.dialogo(this, null, getString(R.string.listas_termos_titulo), getString(R.string.listas_termos_texto),
+        setContentView(Estilo.dialogo(this, null, getString(R.string.listas_termos_titulo), getString(R.string.listas_termos_texto) + "\n\n" + getString(R.string.listas_termos_denuncia, BuildConfig.SUPORTE_EMAIL),
             listOf(agoraNao, concordo), larguraDp = 720))
         agoraNao.requestFocus()
     }
