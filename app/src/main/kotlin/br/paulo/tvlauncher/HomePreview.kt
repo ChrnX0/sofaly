@@ -69,9 +69,22 @@ internal fun MainActivity.descongelar() {
 }
 
 /** As mesmas perguntas do onResume: algo que a HOME desenhou mudou desde que ela foi montada? */
-internal fun MainActivity.aparenciaMudou(): Boolean = Tema.atual(this) != tema || idiomaAtual() != aparencia.idiomaMontado ||
-    ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != aparencia.assinaturaFundo) ||
-    assinaturaDoLayout() != aparencia.assinaturaLayout
+internal fun MainActivity.aparenciaMudou(): Boolean = motivoDeRecriar() != null
+
+/**
+ * O que mudou desde que a HOME foi montada, na ordem em que o onResume pergunta, ou null se nada mudou. Uma fonte só
+ * para o onResume (que recria com este motivo) e para a prévia (aparenciaMudou); saiu do onResume na G, 08/12/2026.
+ */
+internal fun MainActivity.motivoDeRecriar(): String? {
+    // O tema agora só troca na tela separada de Configurações do launcher (ConfigLauncherActivity), que não
+    // tem como chamar recreate() nesta Activity diretamente — então aqui a gente mesmo percebe a troca ao voltar.
+    if (Tema.atual(this) != tema) return "tema"
+    // Trocou o idioma (do sistema ou só do launcher): textos já montados (data, destaque) ficavam no antigo.
+    if (idiomaAtual() != aparencia.idiomaMontado) return "idioma"
+    if ((tema == Tema.MEU || tema == Tema.PLUGIN) && FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this) != aparencia.assinaturaFundo) return "fundo"   // outro arquivo/brilho/plugin
+    if (assinaturaDoLayout() != aparencia.assinaturaLayout) return "layout"   // cartões, cruz, alto contraste (16.3) ou letra mudaram
+    return null
+}
 
 /**
  * Campainha com "câmera no fundo" ligada (BackgroundStyle.doorbell): troca o fundo da tela inicial pela câmera da
