@@ -34,7 +34,6 @@ import br.paulo.tvlauncher.alarm.NightVolume
 import br.paulo.tvlauncher.alarm.NoiteCasa
 import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.weather.Localizacao
-import java.util.Locale
 
 /**
  * Tela "Rádio" (ideia 87, 14/11/2026; redesenhada 18/11/2026 no padrão da cruz da HOME, dono: "a tela de rádio está BEM
@@ -111,7 +110,7 @@ class RadioActivity : Activity() {
     private var paises: List<Triple<String, String, Int>>? = null
     private var carregando = true
     private var resultado: Pair<String, List<Radios.Radio>>? = null
-    private val pais: String = Locale.getDefault().country.uppercase().takeIf { it.length == 2 } ?: ""
+    private val pais: String by lazy { CountryNames.locale(this).country.uppercase().takeIf { it.length == 2 } ?: "" }
     private val escurecer = Runnable { if (OuvirServico.instancia?.tocando == true) veuLigado(true) }
 
     /**
@@ -410,20 +409,20 @@ class RadioActivity : Activity() {
                 l += CruzOuvir.Prateleira("perto", getString(R.string.ra_perto), IconeOuvir.Tipo.PERTO, lista.map { itemRadio("perto:", it) })
             }
             val d = doPais.orEmpty()
-            val nomePais = if (pais.isEmpty()) "" else Locale("", pais).getDisplayCountry(Locale.getDefault())
+            val nomePais = if (pais.isEmpty()) "" else CountryNames.nome(pais, CountryNames.locale(this))
             l += CruzOuvir.Prateleira("pais", nomePais.ifEmpty { getString(R.string.ra_mundo) }, IconeOuvir.Tipo.PAIS,
                 if (d.isEmpty()) listOf(aviso("pais:nada", getString(R.string.ra_nada), getString(R.string.ra_sem_catalogo), IconeOuvir.Tipo.PAIS))
                 else d.map { itemRadio("pais:", it) })
         }
         l += CruzOuvir.Prateleira("generos", getString(R.string.ra_generos), IconeOuvir.Tipo.GENEROS, Radios.GENEROS.map { g ->
-            val nome = RadioGeneros.rotulo(this, g) ?: g.replaceFirstChar { it.titlecase(Locale.getDefault()) }
+            val nome = RadioGeneros.rotulo(this, g) ?: g.replaceFirstChar { it.titlecase(CountryNames.locale(this)) }
             // Ícone do gênero e não as iniciais ("SE", "MP"): letras soltas pareciam fora do padrão (passada da Sala 27/11).
             CruzOuvir.Item("gen:$g", nome, "", icone = IconeOuvir.Tipo.GENEROS,
                 abrir = { buscar(nome) { Radios.urlGenero(it, g) } })
         })
         paises?.takeIf { it.isNotEmpty() }?.let { ps ->
             l += CruzOuvir.Prateleira("paises", getString(R.string.ouv_paises), IconeOuvir.Tipo.PAIS, ps.map { (c, n, q) ->
-                val nome = Locale("", c).getDisplayCountry(Locale.getDefault()).ifEmpty { n }
+                val nome = CountryNames.nome(c, CountryNames.locale(this)).ifEmpty { n }
                 CruzOuvir.Item("pa:$c", nome, getString(R.string.ouv_n_radios, q), cor = corDe(c), monograma = CapaOuvir.bandeira(c).ifEmpty { c },
                     abrir = { buscar(nome) { Radios.urlPais(it, c) } })
             })
@@ -463,7 +462,7 @@ class RadioActivity : Activity() {
 
     /** "Brasil": só o país (o "128 kbps" saiu: jargão que não ajuda a escolher a rádio; crítica de design 19/11/2026). */
     private fun detalhe(r: Radios.Radio): String =
-        r.pais.takeIf { it.length == 2 }?.let { Locale("", it).getDisplayCountry(Locale.getDefault()) }.orEmpty()
+        CountryNames.nome(r.pais, CountryNames.locale(this))
 
     private fun itemRadio(prefixo: String, r: Radios.Radio, numero: Int? = null): CruzOuvir.Item {
         val tocandoEsta = tocando?.id == r.id
