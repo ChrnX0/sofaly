@@ -1203,25 +1203,25 @@
       </div>
       <div class="cartao">
         <details>
-          <summary>Prefere usar uma chave do Tailscale?</summary>
+          <summary id="rotuloChaveTailscale">Prefere usar uma chave do Tailscale?</summary>
           <p class="aviso">Console do Tailscale: Settings → Keys → Generate auth key. A chave fica cifrada na TV e é apagada
             depois do primeiro login.</p>
           <form id="formMcp" autocomplete="off">
-            <input id="campoChaveMcp" type="password" maxlength="200" autocomplete="off" placeholder="tskey-auth-...">
+            <input id="campoChaveMcp" aria-labelledby="rotuloChaveTailscale" type="password" maxlength="200" autocomplete="off" placeholder="tskey-auth-...">
             <button type="submit" class="botao-primario">Salvar</button>
           </form>
         </details>
         <p id="statusMcp" class="aviso" hidden></p>
       </div>
       <div id="cartaoLoginPelaContaGoogle" class="cartao">
-        <h2>Login pela conta Google</h2>
+        <h2 id="rotuloLoginGoogle">Login pela conta Google</h2>
         <p id="estadoGoogle" class="aviso-curto"></p>
         <p class="aviso-curto">Com isto, o login do Claude (e dos outros apps) deixa de aceitar o PIN: só passa uma conta Google
           que esteja em algum perfil desta TV. Crie no Google Cloud um cliente OAuth do tipo "TVs e dispositivos de entrada
           limitada" e cole o id e o segredo aqui. Deixe o id vazio e salve para voltar ao PIN.</p>
         <form id="formGoogle" autocomplete="off">
-          <input id="campoGoogleId" type="text" maxlength="200" autocomplete="off" placeholder="....apps.googleusercontent.com">
-          <input id="campoGoogleSegredo" type="password" maxlength="100" autocomplete="off" placeholder="segredo do cliente">
+          <input id="campoGoogleId" aria-labelledby="rotuloLoginGoogle" type="text" maxlength="200" autocomplete="off" placeholder="....apps.googleusercontent.com">
+          <input id="campoGoogleSegredo" aria-label="segredo do cliente" type="password" maxlength="100" autocomplete="off" placeholder="segredo do cliente">
           <button type="submit" class="botao-secundario">Salvar</button>
         </form>
       </div>
@@ -1427,7 +1427,7 @@
           parental, o Tailscale (a TV volta com o mesmo endereço) e os logins do Claude e dos outros apps no conector. Sai
           trancado com a senha abaixo: guarde-a, porque sem ela o arquivo não abre. Contas Google, Wi-Fi e logins de outros
           apps (Netflix, YouTube) o Android não deixa copiar.</p>
-        <input id="senhaBackupCompleto" type="password" minlength="12" maxlength="128" autocomplete="new-password"
+        <input id="senhaBackupCompleto" aria-label="senha do backup (12 ou mais caracteres)" type="password" minlength="12" maxlength="128" autocomplete="new-password"
                placeholder="senha do backup (12 ou mais caracteres)">
         <button type="button" class="botao-primario" id="btnBaixarCompleto">Baixar backup completo</button>
         <p id="statusBaixarCompleto" class="aviso" hidden></p>
@@ -1493,7 +1493,7 @@
           <p class="aviso"><button type="button" class="link" id="btnDriveCancelar">cancelar</button></p>
         </div>
         <label class="linha-valor"><span class="nome">Cópia extra</span><select id="destinoNoturno" aria-label="Cópia extra do backup noturno"></select></label>
-        <input id="senhaNoturno" type="password" minlength="12" maxlength="128" autocomplete="new-password"
+        <input id="senhaNoturno" aria-label="senha nova do backup noturno (12 ou mais caracteres)" type="password" minlength="12" maxlength="128" autocomplete="new-password"
                placeholder="senha nova do backup noturno (12 ou mais caracteres)">
         <div class="barra-acoes">
           <button type="button" class="botao-secundario" id="btnSenhaNoturno">Guardar senha</button>
@@ -1520,7 +1520,7 @@
           <button type="button" class="link" id="btnBaixarAnterior">baixar o de antes da última restauração</button>.</p>
         <label class="botao-secundario" for="arquivoBackup">Escolher arquivo…</label>
         <input type="file" id="arquivoBackup" accept=".json,application/json" hidden>
-        <input id="senhaRestaurar" type="password" maxlength="128" autocomplete="off"
+        <input id="senhaRestaurar" aria-label="senha ou chave de recuperação (só para o backup completo)" type="password" maxlength="128" autocomplete="off"
                placeholder="senha ou chave de recuperação (só para o backup completo)">
         <button type="button" class="botao-secundario" id="btnLerRecuperacao">Ler chave de recuperação (QR)</button>
         <div id="qrRestaurar" class="qr-camera" hidden>
@@ -1708,6 +1708,8 @@
 
   <!-- Avisos curtos ("Pronto", erros de teclas): somem sozinhos. ui.js -->
   <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <!-- Fala o resultado dos botões (status…) para o leitor de tela: app.js, falarResultado -->
+  <div id="falaPainel" class="so-leitor" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Confirmar uma ação sem volta: texto + (se preciso) o PIN de novo -->
   <dialog id="caixaBusca" class="busca" aria-label="Busca rápida">

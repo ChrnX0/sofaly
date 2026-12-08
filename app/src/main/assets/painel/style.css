@@ -1473,3 +1473,6 @@ html[data-look="glass"] .cartao, html[data-look="glass_color"] .cartao { backgro
 /* A estrela de favorito não é ícone de área: não herda a cor exclusiva do tema (no título ficava oliva, fora da cor de foco) */
 html[data-look] .estrela svg.i { color: inherit; }
 html[data-contraste="alto"] svg.i { color: currentColor !important; }
+
+/* Só para o leitor de tela (região viva #falaPainel): fora da vista, mas não display:none. */
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
