@@ -11,6 +11,8 @@ import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.screensaver.WallpaperPlugins
 import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.home.assinaturaDoLayout
+import br.paulo.tvlauncher.home.recriar
 
 private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
 
