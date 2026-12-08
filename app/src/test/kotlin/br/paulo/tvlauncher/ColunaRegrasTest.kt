@@ -27,6 +27,17 @@ class ColunaRegrasTest {
         assertEquals(listOf("Ação" to 1, "Zumbis" to 2), Vod.grupos(fs))
     }
 
+    @Test fun voltarSoVaiParaAColunaVindoDaDireita() {
+        // Da grade (ou das pílulas) com a coluna cheia: o 1º VOLTAR leva à coluna.
+        assertTrue(ColunaRegras.voltarVaiParaColuna(focoNaDireita = true, colunaTemFoco = false, colunaTemItens = true))
+        // Já na coluna: fecha.
+        assertFalse(ColunaRegras.voltarVaiParaColuna(focoNaDireita = false, colunaTemFoco = true, colunaTemItens = true))
+        // Foco perdido (a coluna foi refeita depois do 1º VOLTAR, CI 07/12/2026 "foco em null"): fecha, não engole.
+        assertFalse(ColunaRegras.voltarVaiParaColuna(focoNaDireita = false, colunaTemFoco = false, colunaTemItens = true))
+        // Coluna ainda vazia: fecha (caça de D-pad, 04/12/2026).
+        assertFalse(ColunaRegras.voltarVaiParaColuna(focoNaDireita = true, colunaTemFoco = false, colunaTemItens = false))
+    }
+
     @Test fun esportes() {
         assertTrue(ColunaRegras.ehEsporte("Canais | Esportes", "Qualquer"))
         assertTrue(ColunaRegras.ehEsporte("Jogos de Hoje", "Canal 1"))
