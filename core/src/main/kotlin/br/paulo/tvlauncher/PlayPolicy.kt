@@ -100,8 +100,18 @@ object PlayPolicy {
     val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.LIVE_TV_LISTS, Power.OFFICIAL_SHIZUKU_START,
         Power.OFFICIAL_CATALOG)
 
-    /** O poder existe nesta versão? Fora da Play, todos; na Play, só os de [KEPT_ON_PLAY]. */
-    fun allowed(power: Power, play: Boolean): Boolean = !play || power in KEPT_ON_PLAY
+    /**
+     * Versão RESERVA da Play (07/12/2026, riscos-play-completo.md item 16): o build `-Pplay -PplayReserva` tira as listas
+     * de TV do usuário, para publicar se a Play reclamar do player de listas. Ligada só no `LauncherApp.onCreate` pela
+     * constante do build; nada a liga em tempo de execução nem à distância.
+     */
+    @Volatile var reserve: Boolean = false
+
+    /** O que a versão reserva tira do que a Play completa mantém. */
+    val OFF_IN_RESERVE = setOf(Power.LIVE_TV_LISTS)
+
+    /** O poder existe nesta versão? Fora da Play, todos; na Play, só os de [KEPT_ON_PLAY] (e, na reserva, sem [OFF_IN_RESERVE]). */
+    fun allowed(power: Power, play: Boolean): Boolean = !play || (power in KEPT_ON_PLAY && !(reserve && power in OFF_IN_RESERVE))
 
     /** A IA pode agir pela acessibilidade (tecla global, texto no campo de outro app)? Na Play, nunca. */
     fun aiMayUseAccessibility(play: Boolean): Boolean = !play
