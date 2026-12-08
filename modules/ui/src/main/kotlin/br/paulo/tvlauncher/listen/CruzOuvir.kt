@@ -583,7 +583,8 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         }
         // Letra grande (130%, 08/12/2026): "Sons para dormir" não cabia nem a 15 sp em 2 linhas e saía cortada. Ganha a 3ª linha
         // (a vertical do rótulo tem sobra); só então, se ainda não coube, corta com reticências, não some calado.
-        if (linhas() > tv.maxLines) tv.maxLines = linhas().coerceAtMost(3)
+        // (a medida acima usa a largura cheia; o TextView real é um pouco mais estreito e quebrava em 3 linhas: #1658 não bastou, foto pt-letra130)
+        tv.maxLines = maxOf(tv.maxLines, 3)
         tv.ellipsize = TextUtils.TruncateAt.END
     }
 
