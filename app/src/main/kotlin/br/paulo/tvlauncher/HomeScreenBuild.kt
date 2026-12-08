@@ -4,16 +4,13 @@ import br.paulo.tvlauncher.resources.R
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Outline
-import android.graphics.Typeface
 import android.graphics.drawable.Drawable
-import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.home.CapaFoco
@@ -23,21 +20,17 @@ import br.paulo.tvlauncher.home.HomeCardsTv
 import br.paulo.tvlauncher.home.IconeApp
 import br.paulo.tvlauncher.home.IconeLinha
 import br.paulo.tvlauncher.home.LayoutHome
-import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.home.criarFundo
-import br.paulo.tvlauncher.home.espelho
 import br.paulo.tvlauncher.home.ilhaNoCanto
+import br.paulo.tvlauncher.home.montarPilulaClima
+import br.paulo.tvlauncher.home.montarPilulaTocando
 import br.paulo.tvlauncher.home.montarPilulasDeAviso
-import br.paulo.tvlauncher.listen.BarrasSom
-import br.paulo.tvlauncher.listen.OuvirEstado
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.screensaver.RelogioTela
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Tema
-import br.paulo.tvlauncher.weather.IconeEclipse
 import br.paulo.tvlauncher.MainActivity.Companion.ALTURA_TOPO
 import br.paulo.tvlauncher.MainActivity.Companion.TOPO_PALCO
-import br.paulo.tvlauncher.listen.TocandoAgoraTv
 
 private const val WRAP = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -94,57 +87,8 @@ internal fun MainActivity.montarTela(): View {
         setOnClickListener { if (!ModoVisita.ativo(this@montarTela)) startActivity(Intent(this@montarTela, CalendarioActivity::class.java)) }
     }
 
-    // Pílula do clima: [ícone] 24° · chuva 20% (ou a condição de agora). O ícone pode ser imagem, texto ou o eclipse.
-    climaViews.txtIcone = texto(16f, Color.WHITE).apply { gravity = Gravity.CENTER; includeFontPadding = false }
-    climaViews.imgIcone = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER; visibility = View.GONE }
-    climaViews.iconeEclipse = IconeEclipse(this).apply { visibility = View.GONE }
-    val caixaIcone = FrameLayout(this).apply {
-        addView(climaViews.txtIcone, FrameLayout.LayoutParams(MATCH, MATCH, Gravity.CENTER))
-        addView(climaViews.imgIcone, FrameLayout.LayoutParams(MATCH, MATCH))
-        addView(climaViews.iconeEclipse, FrameLayout.LayoutParams(MATCH, MATCH))
-    }
-    climaViews.txtTemp = texto(15f, Color.WHITE, fonteUi).apply { includeFontPadding = false; text = "…" }
-    // Máxima e mínima não aparecem mais na HOME (estão na tela do clima); os campos ficam para o código que os preenche.
-    climaViews.txtMax = texto(Estilo.Leitura.DICA, textoClaro).apply { visibility = View.GONE }
-    climaViews.txtMin = texto(Estilo.Leitura.DICA, textoClaro).apply { visibility = View.GONE }
-    climaViews.txtChuva = texto(Estilo.Leitura.DICA, textoClaro).apply {
-        includeFontPadding = false
-        // Uma linha de verdade: só com maxLines o Android quebrava na palavra e cortava sem "…" ("Chuva" sozinho na
-        // asa da barra única, Sala 30/11/2026). Com o foco no clima o texto rola (marquee) e se lê inteiro.
-        isSingleLine = true
-        ellipsize = TextUtils.TruncateAt.END
-        marqueeRepeatLimit = -1
-        maxWidth = dp(320)   // 200 cortava "Poucas nuvens - Chuva 51% em 3 h" (Sala, 07/11); encolhe se faltar espaço (abaixo)
-    }
-    climaViews.linhaChuva = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        addView(texto(Estilo.Leitura.DICA, textoClaro).apply { text = " · "; includeFontPadding = false })
-        addView(climaViews.txtChuva)
-        climaViews.iconeChance = ImageView(this@montarTela).apply {
-            setImageDrawable(IconeLinha(IconeLinha.Tipo.CHUVA, corDada = IconeLinha.corDoTema(IconeLinha.Tipo.CHUVA, textoClaro)))
-            visibility = View.GONE
-        }
-        addView(climaViews.iconeChance, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(4) })
-        climaViews.txtChance = texto(Estilo.Leitura.DICA, textoClaro).apply { includeFontPadding = false; visibility = View.GONE }
-        addView(climaViews.txtChance)
-        // Sem texto de chuva, o " · " ficava solto ("… ·" na pílula do clima; crítica de design 19/11/2026).
-        visibility = View.GONE
-    }
-    climaViews.txtChuva.addTextChangedListener(espelho { if (!climaEstado.chuvaSoCurta) climaViews.linhaChuva.visibility = if (climaViews.txtChuva.text.isNullOrBlank()) View.GONE else View.VISIBLE })
-    val blocoClima = pilula(vidro = false).apply {
-        addView(caixaIcone, LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(6) })
-        addView(climaViews.txtTemp)
-        addView(climaViews.linhaChuva)
-        setOnClickListener { abrirPrevisao() }
-        ouvintesJanela.focus { _, _ ->
-            val foco = hasFocus()
-            if (climaViews.txtChuva.isSelected != foco) {
-                climaViews.txtChuva.ellipsize = if (foco) TextUtils.TruncateAt.MARQUEE else TextUtils.TruncateAt.END
-                climaViews.txtChuva.isSelected = foco
-            }
-        }
-    }
+    // A pílula do clima ([ícone] 24° · chuva 20%): HomeTopPills.kt.
+    val blocoClima = montarPilulaClima()
 
     // Pílula do despertador: o próximo toque ("⏰ amanhã 6:30"). Some se não houver alarme (ver atualizarPilulaAlarme).
     pilulas.txtAlarme = texto(Estilo.Leitura.DICA, textoClaro).apply { includeFontPadding = false }
@@ -198,44 +142,8 @@ internal fun MainActivity.montarTela(): View {
         addView(blocoClima, LinearLayout.LayoutParams(WRAP, alturaPilula))
         addView(pilulas.cotacao, LinearLayout.LayoutParams(WRAP, alturaPilula))
     }
-    // Ideia 75 (14/11/2026): "Tocando agora", cápsula própria depois do clima (chave Tocando agora, em Extras). Capa do
-    // que toca (ou o ícone do app), barrinhas que mexem só tocando, título e artista/app. OK pausa ou continua; segurar
-    // OK abre o app. Some sem nada tocando e 10 min depois de pausar (ver mostrarTocando).
-    tocando.capa = ImageView(this).apply {
-        scaleType = ImageView.ScaleType.CENTER_CROP
-        outlineProvider = object : android.view.ViewOutlineProvider() {
-            override fun getOutline(v: View, o: android.graphics.Outline) = o.setRoundRect(0, 0, v.width, v.height, dp(5).toFloat())
-        }
-        clipToOutline = true
-    }
-    tocando.barras = BarrasSom(this)
-    val corSub = 0xB3FFF3E6.toInt()
-    tocando.titulo = texto(Estilo.Leitura.DICA, Estilo.TEXTO, Typeface.create(fonteUi, Typeface.BOLD)).apply {
-        includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(220)
-    }
-    tocando.sub = texto(Estilo.Leitura.DICA, corSub).apply {
-        includeFontPadding = false; maxLines = 1; ellipsize = TextUtils.TruncateAt.END; maxWidth = dp(130)
-    }
-    tocando.pilula = pilula(vidro = false).apply {
-        setPaddingRelative(dp(6), 0, dp(14), 0)   // a capa encosta mais na borda que um ícone
-        addView(tocando.capa, LinearLayout.LayoutParams(dp(22), dp(22)).apply { marginEnd = dp(8) })
-        addView(tocando.barras, LinearLayout.LayoutParams(dp(11), dp(12)).apply { marginEnd = dp(8) })
-        addView(tocando.titulo)
-        addView(texto(Estilo.Leitura.DICA, corSub).apply { text = " · "; includeFontPadding = false })
-        addView(tocando.sub)
-        setOnClickListener {
-            tocando.barras.tocando = !tocando.barras.tocando   // resposta na hora; o aviso da sessão confirma
-            filaApps.execute { runCatching { TocandoAgoraTv.controlar(this@montarTela, "alternar") } }
-        }
-        setOnLongClickListener {
-            // A nossa rádio (Ouvir, 17/11/2026): abrir a tela dela ou parar. Outro app: abre o app, como antes.
-            if (tocando.nosso) Estilo.lista(this@montarTela, tocando.titulo.text, listOf(getString(if (tocando.tipoNosso == "podcast") R.string.pod_abrir_tela else R.string.ouv_abrir), getString(R.string.ra_parar))) { i ->
-                if (i == 0) runCatching { startActivity(Intent(this@montarTela, if (tocando.tipoNosso == "podcast") PodcastsActivity::class.java else RadioActivity::class.java)) }
-                else { OuvirEstado.comandar(this@montarTela, OuvirEstado.PARAR); mostrarTocando(null, null) }
-            } else tocando.pacote?.let { abrir(it) }
-            true
-        }
-    }
+    // A pílula do "Tocando agora" (capa, barrinhas, título e app): HomeTopPills.kt. A cápsula dela fica aqui.
+    montarPilulaTocando()
     tocando.capsula = capsula().apply {
         visibility = View.GONE
         addView(tocando.pilula, LinearLayout.LayoutParams(WRAP, alturaPilula))

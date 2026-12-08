@@ -7,7 +7,7 @@ import br.paulo.tvlauncher.listen.BarrasSom
 
 /**
  * A pílula "Tocando agora" da HOME (ideia 75): as views que a mostram e o que ela mostra agora. Saiu da MainActivity
- * (refatoração G, 07/12/2026); quem monta é HomeScreenBuild e quem preenche é HomePills.mostrarTocando. O vigia da
+ * (refatoração G, 07/12/2026); quem monta é HomeTopPills e quem preenche é HomePills.mostrarTocando. O vigia da
  * sessão de mídia e a tarefa que relê ficam na MainActivity, presos ao ciclo de vida dela.
  */
 internal class HomeNowPlayingState {
