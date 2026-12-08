@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","Đã cài $1 $2."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 sẽ chạy với quyền của launcher và đọc dữ liệu của nó."],
 ["^Enviando\\ para\\ (.+?)…$","Đang gửi tới $1…"],
+["^Convite vence em (.+)$","Lời mời hết hạn lúc $1"],
+["^Última semana: (.+)$","Tuần trước: $1"],
 ]});

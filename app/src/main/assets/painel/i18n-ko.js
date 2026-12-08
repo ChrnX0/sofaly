@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 설치됨."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1은(는) 런처로 실행되어 런처의 데이터를 읽습니다."],
 ["^Enviando\\ para\\ (.+?)…$","$1(으)로 보내는 중…"],
+["^Convite vence em (.+)$","초대 만료: $1"],
+["^Última semana: (.+)$","지난주: $1"],
 ]});

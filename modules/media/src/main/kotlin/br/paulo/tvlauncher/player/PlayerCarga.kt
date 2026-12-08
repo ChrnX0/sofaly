@@ -82,10 +82,10 @@ object PlayerCarga {
      * então o canal do catálogo já tem guia, favorito e bloqueio. A lista de fábrica começa vazia: nada muda até um
      * canal ter os termos conferidos.
      */
-    fun canais(ctx: Context, forcar: Boolean = false): List<Canal> {
+    fun canais(ctx: Context, forcar: Boolean = false, aceitarVencida: Boolean = false): List<Canal> {
         // Marcas finas de tempo (#1595, meta: TV ao vivo abrindo em menos de 1 s): onde vai cada fatia da abertura.
         val t0 = android.os.SystemClock.elapsedRealtime()
-        val porFonte = PlayerArmazem.fontes(ctx).map { it to canaisDaFonte(ctx, it, forcar) }
+        val porFonte = PlayerArmazem.fontes(ctx).map { it to canaisDaFonte(ctx, it, forcar, aceitarVencida) }
         val t1 = android.os.SystemClock.elapsedRealtime()
         val juntos = PlayerDados.juntar(porFonte)
         val t2 = android.os.SystemClock.elapsedRealtime()
@@ -138,9 +138,19 @@ object PlayerCarga {
         return lidos
     }
 
-    fun canaisDaFonte(ctx: Context, fonte: FonteTv, forcar: Boolean = false): List<Canal> {
+    /** Alguma conta com a lista vencida (ou sem cache): quem abriu com [canais] `aceitarVencida` deve atualizar depois. */
+    fun listaVencida(ctx: Context): Boolean = PlayerArmazem.fontes(ctx).any {
+        val c = arquivoCanais(ctx, it)
+        !c.exists() || ClockAge.of(c.lastModified()) >= VALIDADE_LISTA
+    }
+
+    /**
+     * [aceitarVencida]: usa o cache mesmo passado das 12 h, sem baixar (a TV ao vivo abre na hora com a lista de ontem e
+     * atualiza em segundo plano, #1595: o download parava a abertura por 4,6 s). Sem cache, baixa como sempre.
+     */
+    fun canaisDaFonte(ctx: Context, fonte: FonteTv, forcar: Boolean = false, aceitarVencida: Boolean = false): List<Canal> {
         val cache = arquivoCanais(ctx, fonte)
-        val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
+        val fresco = cache.exists() && (aceitarVencida || ClockAge.of(cache.lastModified()) < VALIDADE_LISTA)
         if (fresco && !forcar) lerDoCache(cache, fonte).takeIf { it.isNotEmpty() }?.let { return it }
         val baixados = runCatching { baixarCanais(ctx, fonte) }
             // Só o tipo: a mensagem do okhttp ("Invalid URL: ... for <url>") traz o endereço com usuário e senha.
