@@ -31,4 +31,15 @@ object CastFailure {
         tocouAntes -> Kind.CAIU
         else -> Kind.NAO_ALCANCOU
     }
+
+    /**
+     * A palavra que o painel e o celular recebem em "situacao" para cada grupo. "falhou" segue sendo o nome do grupo
+     * NAO_ALCANCOU: painel/celular antigos só conhecem ele e continuam certos (mostram o texto genérico de falha).
+     */
+    fun situacao(k: Kind): String = when (k) {
+        Kind.SEM_REDE_DA_CASA -> "sem_rede"
+        Kind.NAO_ALCANCOU -> "falhou"
+        Kind.CAIU -> "perdeu"
+        Kind.NAO_TOCOU -> "nao_tocou"
+    }
 }

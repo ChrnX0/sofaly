@@ -94,6 +94,9 @@
     <string name="cel_cast_enviando">A enviar para %1$s…</string>
     <string name="cel_cast_tocando">A reproduzir em %1$s</string>
     <string name="cel_cast_falhou">%1$s não conseguiu reproduzir isto. Tente outro canal ou outra TV.</string>
+    <string name="cel_cast_sem_rede">Esta TV está sem rede de casa e não consegue enviar.</string>
+    <string name="cel_cast_nao_tocou">%1$s não conseguiu reproduzir isto. Tenta de novo ou escolhe outra coisa.</string>
+    <string name="cel_cast_perdeu">Perdeu-se a ligação a %1$s.</string>
     <string name="cel_cast_identidade">Esta TV mudou de identidade. Aprove primeiro na própria TV.</string>
     <string name="cel_cast_acabou">A transmissão terminou.</string>
     <string name="cel_cast_parar">Parar a transmissão</string>

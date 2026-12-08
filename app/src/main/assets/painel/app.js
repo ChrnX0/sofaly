@@ -2116,6 +2116,33 @@ $('arquivoFotos').addEventListener('change', async (ev) => {
 
 // ---------- transmitir foto/vídeo para outra TV (PanelCast.kt, 03/12/2026) ----------
 
+/**
+ * Depois de mandar, a TV conta como foi (GET /api/cast/estado): o envio é assíncrono e antes o painel ficava em "Enviando…"
+ * para sempre, até quando falhava. Pergunta a cada 2 s por até 40 s e mostra o motivo; o texto de cada situação é fixo (sem o
+ * nome da TV) para o painel traduzir. "falhou" é também o que um painel antigo recebe: mostra o texto genérico.
+ */
+const TEXTO_CAST = {
+  tocando: 'Tocando na outra TV.',
+  acabou: 'A transmissão acabou.',
+  falhou: 'Não consegui enviar. A outra TV está ligada e na mesma rede?',
+  nao_tocou: 'A outra TV não conseguiu tocar isto. Tente de novo ou escolha outra coisa.',
+  perdeu: 'A conexão com a outra TV caiu.',
+  sem_rede: 'Esta TV não está na rede da casa, então não consegue enviar.',
+  identidade: 'A outra TV mudou de identidade. Aprove primeiro na própria TV.',
+};
+async function acompanharEnvio(status) {
+  const atual = novoPedido('castEstado');   // um envio novo cancela o acompanhamento do anterior
+  for (let i = 0; i < 20; i++) {
+    await new Promise(ok => setTimeout(ok, 2000));
+    if (!atual()) return;
+    let r;
+    try { r = await chamar('GET', '/api/cast/estado'); } catch (e) { continue; }
+    if (!atual()) return;
+    const t = TEXTO_CAST[r.situacao];
+    if (t) { mostrar(status, t); if (r.situacao !== 'tocando' || i >= 3) return; }
+  }
+}
+
 /** Procura as TVs com Chromecast, mostra uma lista ao lado do item e manda o arquivo. [de] = "foto" ou "video". */
 async function transmitirPara(de, nome, ancora, status) {
   const antiga = ancora.parentElement.querySelector('.cast-escolha');
@@ -2134,6 +2161,7 @@ async function transmitirPara(de, nome, ancora, status) {
       try {
         await chamar('POST', `/api/cast/enviar?de=${de}&nome=${encodeURIComponent(nome)}&aparelho=${encodeURIComponent(a.id)}`);
         mostrar(status, `Enviando para ${a.nome}…`);
+        acompanharEnvio(status);
       } catch (e) { mostrar(status, textoErro(e)); }
     });
     lista.append(' ', b);
@@ -2175,6 +2203,7 @@ $('btnCastAgora').addEventListener('click', async () => {
       try {
         await chamar('POST', `/api/cast/enviar?de=agora&aparelho=${encodeURIComponent(a.id)}`);
         mostrar(status, `Enviando para ${a.nome}…`);
+        acompanharEnvio(status);
       } catch (e) { mostrar(status, textoErro(e)); }
     });
     lista.append(' ', b);

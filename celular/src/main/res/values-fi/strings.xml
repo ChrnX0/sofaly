@@ -98,6 +98,9 @@
     <string name="cel_cast_enviando">Lähetetään kohteeseen %1$s…</string>
     <string name="cel_cast_tocando">Toistuu laitteella %1$s</string>
     <string name="cel_cast_falhou">%1$s ei voinut toistaa tätä. Kokeile toista kanavaa tai televisiota.</string>
+    <string name="cel_cast_sem_rede">Tämä televisio ei ole kotiverkossa, joten se ei voi lähettää.</string>
+    <string name="cel_cast_nao_tocou">%1$s ei pystynyt toistamaan tätä. Yritä uudelleen tai valitse jotain muuta.</string>
+    <string name="cel_cast_perdeu">Yhteys laitteeseen %1$s katkesi.</string>
     <string name="cel_cast_identidade">Tämän television identiteetti on muuttunut. Hyväksy se ensin televisiossa.</string>
     <string name="cel_cast_acabou">Lähetys päättyi.</string>
     <string name="cel_cast_parar">Lopeta lähetys</string>

@@ -105,6 +105,15 @@ class TransmitirActivityTest {
         assertTrue(esperarTexto(a, s(R.string.cel_cast_falhou, "Quarto")))
     }
 
+    @Test fun quedaNoMeioMostraOMotivoEmVezDeFalhaGenerica() {
+        val a = abrir { it.responder("/api/cast/aparelhos", aparelhos); it.responder("/api/cast/estado", """{"transmitindo":false}""")
+            it.responder("/api/cast/enviar", """{"ok":true}""") }
+        assertTrue(esperarTexto(a, "Quarto"))
+        tv!!.responder("/api/cast/estado", """{"situacao":"perdeu","destino":"Quarto"}""")
+        com(a, "Quarto")!!.performClick()
+        assertTrue(esperarTexto(a, s(R.string.cel_cast_perdeu, "Quarto")))
+    }
+
     @Test fun pararAvisaATvEEscondeOBotao() {
         val a = abrir { it.responder("/api/cast/aparelhos", aparelhos); it.responder("/api/cast/estado", """{"situacao":"tocando","destino":"Quarto"}""")
             it.responder("/api/cast/parar", """{"ok":true}""") }

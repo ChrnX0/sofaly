@@ -117,6 +117,9 @@ class TransmitirActivity : Activity() {
             TransmitirRegras.Situacao.TOCANDO -> getString(R.string.cel_cast_tocando, destino)
             TransmitirRegras.Situacao.ENVIANDO -> getString(R.string.cel_cast_enviando, destino)
             TransmitirRegras.Situacao.FALHOU -> getString(R.string.cel_cast_falhou, destino)
+            TransmitirRegras.Situacao.SEM_REDE -> getString(R.string.cel_cast_sem_rede)
+            TransmitirRegras.Situacao.NAO_TOCOU -> getString(R.string.cel_cast_nao_tocou, destino)
+            TransmitirRegras.Situacao.PERDEU -> getString(R.string.cel_cast_perdeu, destino)
             TransmitirRegras.Situacao.IDENTIDADE -> getString(R.string.cel_cast_identidade)
             TransmitirRegras.Situacao.ACABOU -> getString(R.string.cel_cast_acabou)
             TransmitirRegras.Situacao.DESCONHECIDA -> if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""

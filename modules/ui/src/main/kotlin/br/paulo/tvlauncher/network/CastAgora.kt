@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.network
 
 import android.content.Context
 import br.paulo.tvlauncher.cast.CastDevice
+import br.paulo.tvlauncher.cast.CastFailure
 import br.paulo.tvlauncher.cast.CastPlan
 import br.paulo.tvlauncher.cast.CastSession
 import br.paulo.tvlauncher.listen.Radios
@@ -59,7 +60,7 @@ object CastAgora {
         CastToTv.enviar(ctx, d, c.job) { st, identidadeMudou ->
             situacao = when {
                 st is CastSession.State.Playing -> "tocando"
-                st is CastSession.State.Failed -> if (identidadeMudou) "identidade" else "falhou"
+                st is CastSession.State.Failed -> if (identidadeMudou) "identidade" else CastFailure.situacao(CastFailure.of(st.reason, tocou))
                 st == CastSession.State.Ended || st == CastSession.State.Finished -> "acabou"
                 else -> situacao
             }

@@ -98,6 +98,9 @@
     <string name="cel_cast_enviando">กำลังส่งไปที่ %1$s…</string>
     <string name="cel_cast_tocando">กำลังเล่นบน %1$s</string>
     <string name="cel_cast_falhou">%1$s เล่นสิ่งนี้ไม่ได้ ลองช่องหรือทีวีเครื่องอื่น</string>
+    <string name="cel_cast_sem_rede">ทีวีเครื่องนี้ไม่ได้อยู่ในเครือข่ายภายในบ้าน จึงส่งไม่ได้</string>
+    <string name="cel_cast_nao_tocou">%1$s เล่นสิ่งนี้ไม่ได้ ลองอีกครั้งหรือเลือกอย่างอื่น</string>
+    <string name="cel_cast_perdeu">ขาดการเชื่อมต่อกับ %1$s</string>
     <string name="cel_cast_identidade">ทีวีเครื่องนี้เปลี่ยนตัวตน โปรดอนุมัติที่ตัวทีวีก่อน</string>
     <string name="cel_cast_acabou">การแคสต์สิ้นสุดแล้ว</string>
     <string name="cel_cast_parar">หยุดแคสต์</string>

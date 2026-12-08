@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.takeSafe
 import android.content.Context
 import br.paulo.tvlauncher.CastComandoReceiver
 import br.paulo.tvlauncher.cast.CastDevice
+import br.paulo.tvlauncher.cast.CastFailure
 import br.paulo.tvlauncher.cast.CastSession
 import br.paulo.tvlauncher.network.CastFiles
 import br.paulo.tvlauncher.network.CastOutroProcesso
@@ -89,10 +90,12 @@ internal object PanelCast {
         val job = CastFiles.paraJob(arquivo, arquivo.nameWithoutExtension)
             ?: return 409 to JSONObject().put("erro", "a TV está sem rede ou o formato não vale")
         ultimoEstado = "enviando"
+        var tocou = false   // se já tocou antes de falhar: queda no meio × não chegou a tocar (CastFailure)
         CastToTv.enviar(app, destino, job) { st, identidadeMudou ->
+            if (st is CastSession.State.Playing) tocou = true
             ultimoEstado = when {
                 st is CastSession.State.Playing -> "tocando"
-                st is CastSession.State.Failed -> if (identidadeMudou) "identidade" else "falhou"
+                st is CastSession.State.Failed -> if (identidadeMudou) "identidade" else CastFailure.situacao(CastFailure.of(st.reason, tocou))
                 st == CastSession.State.Ended || st == CastSession.State.Finished -> "acabou"
                 else -> ultimoEstado
             }
