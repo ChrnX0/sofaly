@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">SUORA</string>
     <string name="cruz_paraver">Katsottavaa</string>
     <string name="cruz_paraver_n">%1$d katsottavaa</string>
+    <string name="cruz_paraver_cfg">Katselulistan kortti</string>
+    <string name="cruz_paraver_cfg_det">Näyttää viimeisimmän katselulistalle tallentamasi nimikkeen Katso-osiossa</string>
+    <string name="ra_zapear">Asema: %1$s</string>
 </resources>

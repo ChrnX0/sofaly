@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">LIVE</string>
     <string name="cruz_paraver">Kijklijst</string>
     <string name="cruz_paraver_n">%1$d om te kijken</string>
+    <string name="cruz_paraver_cfg">Kaart Om te kijken</string>
+    <string name="cruz_paraver_cfg_det">Toont de laatste titel die je hebt bewaard om te kijken, in de rij Kijken</string>
+    <string name="ra_zapear">Zender: %1$s</string>
 </resources>

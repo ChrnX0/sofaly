@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">LIVE</string>
     <string name="cruz_paraver">Vil se</string>
     <string name="cruz_paraver_n">%1$d at se</string>
+    <string name="cruz_paraver_cfg">Kort Skal ses</string>
+    <string name="cruz_paraver_cfg_det">Viser den sidste titel, du har gemt til senere, under Se</string>
+    <string name="ra_zapear">Station: %1$s</string>
 </resources>

@@ -50,4 +50,7 @@
     <string name="cal_tem_evento">wanI\' tu\'lu\'</string>
     <string name="cruz_paraver">Watchlist</string>
     <string name="cruz_paraver_n">%1$d to watch</string>
+    <string name="cruz_paraver_cfg">Watchlist card</string>
+    <string name="cruz_paraver_cfg_det">Shows the last title you saved to watch on the Watch row</string>
+    <string name="ra_zapear">Station: %1$s</string>
 </resources>

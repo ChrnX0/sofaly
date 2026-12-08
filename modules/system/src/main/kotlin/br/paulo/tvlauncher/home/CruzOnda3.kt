@@ -14,6 +14,7 @@ object CruzOnda3 {
     // ---- chaves (Extras.numero: 1 ligado, 0 desligado)
     const val CHAVE_PARALAXE = "cruz_paralaxe"
     const val CHAVE_QUEM = "cruz_quem"
+    const val CHAVE_PARAVER = "cruz_paraver"   // cartão "Para ver" em Assistir (08/12/2026); ligado de fábrica
 
     fun ligado(ctx: Context, chave: String) = Extras.numero(ctx, chave, 1) != 0
     fun alternar(ctx: Context, chave: String) = Extras.definirNumero(ctx, chave, if (ligado(ctx, chave)) 0 else 1)
