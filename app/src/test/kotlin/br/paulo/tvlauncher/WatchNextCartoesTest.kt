@@ -57,7 +57,7 @@ class WatchNextCartoesTest {
 
     /** A HOME liga a lógica à cruz de Assistir: mesma chave do "Para ver", fora do modo infantil, e o OK abre o app do programa. */
     @Test fun aHomeLigaOCartaoAChaveDoParaVer() {
-        val covers = CodeSource.file("HomeCovers.kt").readText()
+        val covers = CodeSource.file("HomeContinueLoad.kt").readText()
         val motion = CodeSource.file("HomeMotion.kt").readText()
         val bloco = covers.substringAfter("capasDaHome.outros = ").substringBefore("}.getOrNull() else null")
         assertTrue(bloco.contains("!continuarCruz.infantil"))

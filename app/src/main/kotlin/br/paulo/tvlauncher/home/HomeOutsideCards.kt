@@ -6,7 +6,7 @@ import br.paulo.tvlauncher.screensaver.PluginCartao
 /**
  * O que outros apps e plugins põem na HOME: os cartões que os apps publicam (AppChannels) e a vitrine da proposta B,
  * a camada dos widgets e os cartões dos plugins com as imagens deles. Saíram da MainActivity (refatoração G,
- * 08/12/2026) sem mudar nada: HomeCrossItems e HomeCovers gravam (os cartões fora da tela, na fila dos apps),
+ * 08/12/2026) sem mudar nada: HomeCrossItems e HomeContinueLoad gravam (os cartões fora da tela, na fila dos apps),
  * HomeMotion, HomeAllApps e HomeCrossBuild leem. A régua de imagens mede `imagensPlugin` com o nome antigo.
  */
 internal class HomeOutsideCards {

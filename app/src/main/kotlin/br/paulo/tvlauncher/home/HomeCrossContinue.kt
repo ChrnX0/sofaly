@@ -6,7 +6,7 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 
 /**
  * O que o Continuar da cruz leu (TV ao vivo, Séries/Filmes, último canal, rádio, podcast e mídia dos apps). Saiu da
- * MainActivity (refatoração G, 07/12/2026) sem mudar nada: HomeCovers e HomeCrossItems gravam (os @Volatile são lidos
+ * MainActivity (refatoração G, 07/12/2026) sem mudar nada: HomeContinueLoad e HomeCrossItems gravam (os @Volatile são lidos
  * fora da tela, na fila dos apps), HomeMotion monta a cruz com isto.
  */
 internal class HomeCrossContinue {
