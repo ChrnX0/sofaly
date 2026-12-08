@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.CaixaTv
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.PinNaTela
@@ -63,7 +64,7 @@ object AddonInstallDialog {
     /** Termos uma vez por TV (o mesmo aceite do painel, prefs `addons`); depois [seguir]. */
     private fun termos(tela: Activity, seguir: () -> Unit) {
         if (AddonsTv.aceitou(tela)) { seguir(); return }
-        CaixaTv(tela).setTitle(tela.getString(R.string.ad_add_termos_titulo)).setMessage(tela.getString(R.string.ad_add_termos))
+        CaixaTv(tela).setTitle(tela.getString(R.string.ad_add_termos_titulo)).setMessage(tela.getString(R.string.ad_add_termos) + "\n\n" + tela.getString(R.string.listas_termos_denuncia, BuildConfig.SUPORTE_EMAIL))
             .setPositiveButton(tela.getString(R.string.ad_add_aceito)) { _, _ -> AddonsTv.aceitar(tela); seguir() }
             .setNegativeButton(tela.getString(R.string.sv_cancelar), null)
             .show()

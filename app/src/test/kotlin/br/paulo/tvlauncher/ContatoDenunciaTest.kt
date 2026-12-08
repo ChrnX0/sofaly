@@ -11,6 +11,11 @@ class ContatoDenunciaTest {
         assertTrue(a.contains("getString(R.string.listas_termos_denuncia, BuildConfig.SUPORTE_EMAIL)"))
     }
 
+    @Test fun avisoDosAddonsTambemDaOContato() {
+        val a = CodeSource.file("AddonInstallDialog.kt").readText()
+        assertTrue(a.contains("R.string.listas_termos_denuncia, BuildConfig.SUPORTE_EMAIL"))
+    }
+
     @Test fun todasAsLinguasTemOEndereco() {
         val res = listOf(File("src/main/res"), File("app/src/main/res")).first { it.isDirectory }
         val arquivos = res.listFiles { d -> d.isDirectory && File(d, "strings_denuncia.xml").isFile }!!
