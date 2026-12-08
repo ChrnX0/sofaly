@@ -39,7 +39,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         val abrir: () -> Unit, val opcoes: (() -> Unit)? = null, val aoEscolher: (() -> Unit)? = null,
         val progresso: Float? = null, val situacao: CruzLogica.Situacao? = null,
     ) {
-        /** O mesmo item com outro menu do OK segurado (o "Trocar ícone" dos itens do Sofaly, HomeMotion). */
+        /** O mesmo item com outro menu do OK segurado (o "Trocar ícone" dos itens do Sofaly, HomeCrossTools). */
         fun comOpcoes(o: () -> Unit) = Item(id, nome, sub, icone, abrir, o, aoEscolher, progresso, situacao)
     }
     class Categoria(val cat: CruzLogica.Categoria, val nome: String, val icone: Drawable, val itens: List<Item>,

@@ -6,8 +6,8 @@ import org.junit.Test
 
 /**
  * O que um item da cruz diz (o pacote por trás dele, a vitrine do app, o "Continuar" de cada mundo e as linhas do canal
- * de TV) mora em HomeItemInfo.kt (refatoração G, 08/12/2026): HomeMotion.kt fica com o movimento, a arte do item e
- * atualizarCruz. Guarda contra essas funções voltarem a se espalhar pelos dois arquivos.
+ * de TV) mora em HomeItemInfo.kt (refatoração G, 08/12/2026): HomeMotion.kt fica com o movimento e a arte do item, e
+ * HomeCrossRefresh.kt com a atualizarCruz. Guarda contra essas funções voltarem a se espalhar por esses arquivos.
  */
 class HomeItemInfoTest {
     private val funcoes = listOf(
@@ -17,10 +17,12 @@ class HomeItemInfoTest {
 
     @Test fun asFuncoesMoramNumArquivoSo() {
         val motion = CodeSource.file("HomeMotion.kt").readText()
+        val refresh = CodeSource.file("HomeCrossRefresh.kt").readText()
         val info = CodeSource.file("HomeItemInfo.kt").readText()
         funcoes.forEach {
             assertTrue("sumiu de HomeItemInfo.kt: $it", it in info)
             assertFalse("voltou para HomeMotion.kt: $it", it in motion)
+            assertFalse("foi para HomeCrossRefresh.kt: $it", it in refresh)
         }
     }
 

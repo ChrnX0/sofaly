@@ -7,7 +7,7 @@ import br.paulo.tvlauncher.player.Posicao
 /**
  * As capas da HOME e a arte do último filme e da última série, com a ficha curta deles. Saíram da MainActivity
  * (refatoração G, 07/12/2026) sem mudar nada: HomeCovers, HomeContinueLoad e HomeAppFill gravam (fora da tela, na fila dos apps),
- * HomeMotion e HomeCrossIcons leem. A régua de imagens mede `porPacote` e `arteAtalho` com os nomes antigos.
+ * HomeCrossRefresh e HomeCrossIcons leem. A régua de imagens mede `porPacote` e `arteAtalho` com os nomes antigos.
  */
 internal class HomeCoverState {
     // Banner (ou cor) por pacote, lido uma vez e FORA da thread da tela (06/11: ler na hora do foco engasgava a HOME).

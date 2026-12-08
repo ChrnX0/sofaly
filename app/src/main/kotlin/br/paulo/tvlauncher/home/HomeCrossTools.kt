@@ -15,7 +15,7 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.trocarIconeSofaly
 
 /**
- * Duas peças da atualizarCruz (HomeMotion.kt) que não dependem do resto dela: os itens do mundo Ferramentas e o menu de
+ * Duas peças da atualizarCruz (HomeCrossRefresh.kt) que não dependem do resto dela: os itens do mundo Ferramentas e o menu de
  * segurar OK nos itens do Sofaly (trocar o ícone, opções do mundo). Saiu de HomeMotion.kt em 08/12/2026 sem mudar nada.
  */
 
