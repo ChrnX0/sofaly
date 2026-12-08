@@ -38,4 +38,11 @@ class BaixarTest {
         val js = Baixar.jsDoBlob("blob:https://x/1", "a\"b'c.json", null)
         assert("\"a\\\"b'c.json\"" in js)
     }
+
+    @Test fun caminhoDoDownload() {
+        assertEquals(Baixar.Caminho.BLOB, Baixar.caminho("blob:https://x/1", daTv = false, comPonte = true))
+        assertEquals(Baixar.Caminho.NENHUM, Baixar.caminho("blob:https://x/1", daTv = false, comPonte = false))   // TV sem QR: sem ponte
+        assertEquals(Baixar.Caminho.DIRETO, Baixar.caminho("http://192.168.1.5:8080/a.zip", daTv = true, comPonte = false))
+        assertEquals(Baixar.Caminho.NENHUM, Baixar.caminho("https://outro.site/a.zip", daTv = false, comPonte = true))
+    }
 }

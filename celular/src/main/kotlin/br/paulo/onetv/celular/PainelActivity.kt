@@ -83,8 +83,11 @@ class PainelActivity : Activity() {
             if (tv.fp.isNotEmpty()) addJavascriptInterface(Baixar.Ponte(applicationContext) { paginaSegura }, "OneTvBaixar")
             setDownloadListener { url, _, disposicao, mime, _ ->
                 val nome = Baixar.nomeSeguro(URLUtil.guessFileName(url, disposicao, mime))
-                if (url.startsWith("blob:")) evaluateJavascript(Baixar.jsDoBlob(url, nome, mime), null)
-                else if (daTv(Uri.parse(url))) Baixar.direto(this@PainelActivity, tv, url, nome, mime)
+                when (Baixar.caminho(url, daTv(Uri.parse(url)), tv.fp.isNotEmpty())) {
+                    Baixar.Caminho.BLOB -> evaluateJavascript(Baixar.jsDoBlob(url, nome, mime), null)
+                    Baixar.Caminho.DIRETO -> Baixar.direto(this@PainelActivity, tv, url, nome, mime)
+                    Baixar.Caminho.NENHUM -> Baixar.avisarFalha(this@PainelActivity)
+                }
             }
         }
         CookieManager.getInstance().setAcceptCookie(true)
