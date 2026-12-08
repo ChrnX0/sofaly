@@ -313,7 +313,7 @@ object McpPoder2 {
         val nome = a.optString("nome").trim().ifEmpty { McpPoderRegras2.nomeDaUrl(url) ?: "" }
         if (!ChecagensPainel.nomeArquivoValido(nome) || nome.startsWith(".")) erro("nome de arquivo inválido; passe 'nome'")
         val pasta = a.optString("pasta").trim().trim('/').ifEmpty { "Download" }
-        if (!PainelArquivos.garantirAcesso(app)) erro("o launcher não tem acesso aos arquivos (o shell próprio precisa estar pareado)")
+        if (!PainelArquivos.garantirAcesso(app)) erro(if (br.paulo.tvlauncher.BuildConfig.PLAY) PainelArquivos.FALTA_NA_PLAY else "o launcher não tem acesso aos arquivos (o shell próprio precisa estar pareado)")
         exigir(app, Confirmacoes.Acao.MCP_SHELL, txt(R.string.cf_baixar, url.take(120), "$pasta/$nome"))
         val tmp = File.createTempFile("mcp-baixar", ".tmp", app.cacheDir)
         try {

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso (TvNotice e painel web) de que falta o acesso a todos os arquivos na Play; ver PainelArquivos.avisarFalta. -->
+<resources>
+    <string name="arq_falta">Sofaly’nin henüz tüm dosyalara erişimi yok. TV’de Ayarlar › USB sürücü ve depolama bölümünü açıp izin verin.</string>
+</resources>

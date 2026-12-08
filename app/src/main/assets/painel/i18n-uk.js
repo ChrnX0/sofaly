@@ -1,5 +1,6 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{
+"A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita.":"У Sofaly поки немає доступу до всіх файлів. На телевізорі відкрийте Налаштування › USB-накопичувач і пам’ять та дозвольте доступ.",
 "Despertador":"Будильник",
 "Casa":"Дім",
 "Clima":"Погода",

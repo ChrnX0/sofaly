@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso (TvNotice e painel web) de que falta o acesso a todos os arquivos na Play; ver PainelArquivos.avisarFalta. -->
+<resources>
+    <string name="arq_falta">Sofaly non ha ancora accesso a tutti i file. Sulla TV apri Impostazioni › Unità USB e archiviazione e consentilo.</string>
+</resources>

@@ -6,7 +6,9 @@ import android.media.MediaScannerConnection
 import android.os.Environment
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.TvNotice
 import br.paulo.tvlauncher.TvShell
+import br.paulo.tvlauncher.resources.R
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -53,10 +55,36 @@ object PainelArquivos {
         if (temAcesso()) return true
         // Na Play quem concede é a pessoa, na tela do Android, depois do aviso (ArquivosAvisoActivity): nada de appops
         // pelo shell para contornar a Declaração da Google (decidido 08/12/2026).
-        if (BuildConfig.PLAY) return false
+        if (BuildConfig.PLAY) { avisarFalta(ctx); return false }
         val r = TvShell.run(ctx, "appops set --uid ${ctx.packageName} MANAGE_EXTERNAL_STORAGE allow")
         Log.i(TAG, "concedendo acesso a todos os arquivos pelo shell: ${r ?: "sem resposta do shell"}")
         return temAcesso()
+    }
+
+    /** Texto fixo (português, é a chave do painel web, que traduz) para quando a Play ainda não tem o acesso. */
+    const val FALTA_NA_PLAY = "A Sofaly ainda não tem acesso a todos os arquivos. Na TV, abra Configurações › Pendrive e armazenamento e permita."
+
+    /** Mensagem de erro de quem chama sem acesso: na Play diz onde permitir; fora dela, do shell próprio. */
+    fun mensagemSemAcesso(): String =
+        if (BuildConfig.PLAY) FALTA_NA_PLAY
+        else "o launcher ainda não tem acesso à memória interna, e o shell dele não respondeu para conceder. " +
+            "Confira se a depuração sem fio está ligada na TV e tente de novo."
+
+    @Volatile private var ultimoAviso = 0L
+    private const val INTERVALO_AVISO_MS = 60L * 60 * 1000
+
+    /**
+     * Serviço em segundo plano (WebDAV, rede, MCP, gravação) sem acesso na Play: não dá para abrir a tela do Android de
+     * um serviço (o Android 10+ bloqueia a Activity vinda de segundo plano), então mostra um aviso na TV dizendo onde
+     * permitir, no máximo uma vez por hora. A linha em Configurações › Pendrive e armazenamento leva à tela de permissão.
+     */
+    fun avisarFalta(ctx: Context) {
+        val agora = System.currentTimeMillis()
+        synchronized(this) {
+            if (agora - ultimoAviso < INTERVALO_AVISO_MS) return
+            ultimoAviso = agora
+        }
+        TvNotice.quick(ctx, ctx.getString(R.string.arq_aviso_titulo), ctx.getString(R.string.arq_falta), 12)
     }
 
     /** Na Play, falta a pessoa conceder? Então a tela mostra o aviso (ArquivosAvisoActivity) em vez de seguir. */
