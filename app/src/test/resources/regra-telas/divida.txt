@@ -176,8 +176,9 @@ HomeCruz.kt caixa 3
 HomeIsland.kt caixa 3
 HomeProfile.kt caixa 2
 ModoSimplesActivity.kt caixa 1
-PainelRapidoActivity.kt caixa 10
+PainelRapidoActivity.kt caixa 1
 PlayerListaTela.kt caixa 1
+QuickPanelProfiles.kt caixa 2
 RowsLayer.kt caixa 2
 SleepingClock.kt caixa 1
 SleepingHome.kt caixa 2
