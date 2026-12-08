@@ -43,7 +43,7 @@ import br.paulo.tvlauncher.panel.PainelControle
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.preencherApps
 
-/** "Todos os apps" da HOME (AllAppsScreen); o menu, a abertura e a contagem de aberturas dos apps da cruz moram em HomeAppActions.kt. Saiu da MainActivity na refatoração de 21/11/2026: funções de extensão; o estado continua na MainActivity. */
+/** "Todos os apps" da HOME (AllAppsScreen); o menu, a abertura e a contagem de aberturas dos apps da cruz moram em HomeCrossApps.kt. Saiu da MainActivity na refatoração de 21/11/2026: funções de extensão; o estado continua na MainActivity. */
 
 internal fun MainActivity.abrirTodos() {
     val c = cruz ?: return
