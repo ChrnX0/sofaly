@@ -34,6 +34,7 @@ import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.AppFacts
 import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.PlayListing
 import br.paulo.tvlauncher.PlayPolicy
 import br.paulo.tvlauncher.ProtectedApps
 import br.paulo.tvlauncher.ResultadoDesinstalarReceiver
@@ -235,6 +236,29 @@ object PainelApps {
     class Instalado(val pacote: String?, val nome: String?, val versao: String?, val motivo: String?)
 
     /**
+     * Versão da Play: não instala o APK; só lê o pacote dele e abre a ficha na Play Store da TV, para a pessoa instalar
+     * por lá (o app aberto é o da loja, nunca o arquivo enviado). Sem pacote legível ou sem Play Store, a recusa de sempre.
+     */
+    private fun abrirFichaNaPlay(ctx: Context, entrada: java.io.InputStream, tamanho: Long): Instalado {
+        val recusa = Instalado(null, null, null, "nesta versão os apps são instalados pela Play Store")
+        if (ctx.cacheDir.usableSpace < tamanho * 2 + (200L shl 20)) return recusa
+        val tmp = java.io.File.createTempFile("painel-ficha", ".apk", ctx.cacheDir)
+        try {
+            java.io.FileOutputStream(tmp).use { saida -> entrada.copyTo(saida, 64 * 1024) }
+            val info = ctx.packageManager.getPackageArchiveInfo(tmp.path, 0) ?: return recusa
+            val pacote = info.packageName
+            val nome = try { info.applicationInfo?.let { it.sourceDir = tmp.path; it.publicSourceDir = tmp.path; it.loadLabel(ctx.packageManager).toString() } } catch (e: Exception) { null } ?: pacote
+            for (endereco in listOfNotNull(PlayListing.market(pacote), PlayListing.web(pacote))) {
+                try {
+                    ctx.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(endereco)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    return Instalado(pacote, nome, info.versionName ?: "", recusa.motivo)
+                } catch (e: Exception) { Log.w("PainelApps", "ficha $endereco: ${e.javaClass.simpleName}") }
+            }
+            return recusa
+        } finally { tmp.delete() }
+    }
+
+    /**
      * Instala o APK que chega em [entrada] ([tamanho] bytes), em silêncio (Device Owner). Primeiro grava num arquivo
      * temporário para LER o APK antes de instalar: pacote, nome e versão vão para o registro, e o próprio launcher
      * é recusado (atualizar o launcher por aqui mataria o painel no meio; isso fica com o build3.ps1). Depois manda
@@ -243,8 +267,7 @@ object PainelApps {
     fun instalar(ctx: Context, entrada: java.io.InputStream, tamanho: Long): Instalado {
         if (tamanho <= 0 || tamanho > LIMITE_APK) return Instalado(null, null, null, "tamanho de APK inválido")
         // Versão da Play enxuta (18/11/2026, PlayPolicy): instalar APK de fora não existe; apps vêm da Play Store.
-        if (!PlayPolicy.allowed(PlayPolicy.Power.INSTALL_APK, BuildConfig.PLAY))
-            return Instalado(null, null, null, "nesta versão os apps são instalados pela Play Store")
+        if (!PlayPolicy.allowed(PlayPolicy.Power.INSTALL_APK, BuildConfig.PLAY)) return abrirFichaNaPlay(ctx, entrada, tamanho)
         // Build da Play: sem REQUEST_INSTALL_PACKAGES (a loja só aceita para quem instala apps como função principal);
         // instala pelo shell próprio (`pm install`, alternativa aprovada 16/11/2026). Com dono ou sem dono.
         if (!BuildConfig.PLAY && !TvOwner.isOwner(ctx)) return Instalado(null, null, null, "o launcher não é mais o dono do aparelho (Device Owner)")
