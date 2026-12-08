@@ -141,7 +141,21 @@ function textoErro(e) {
   return e.message || String(e);
 }
 
-function mostrar(el, texto) { el.textContent = texto; el.hidden = !texto; }
+function mostrar(el, texto) { el.textContent = texto; el.hidden = !texto; falarResultado(el, texto); }
+
+/**
+ * Leitor de tela (08/12/2026): os 73 "status…" do painel aparecem trocando `hidden` e o texto, e isso o leitor não fala
+ * (uma região viva precisa já existir na página antes do texto entrar). O resultado de uma ação ("Salvo", erro) ia só
+ * para os olhos. Uma região viva única e escondida (#falaPainel) repete o texto, já na língua do painel. Só `status…`
+ * (resposta a um clique): descrições que carregam com a aba não são faladas, e quem já é região viva não fala duas vezes.
+ */
+function falarResultado(el, texto) {
+  const regiao = document.getElementById('falaPainel');
+  if (!regiao || !texto || !/^status/.test(el.id || '') || el.closest('[aria-live],[role="alert"],[role="status"]')) return;
+  const fala = (window.traduzirPainel && window.traduzirPainel(String(texto))) || String(texto);
+  regiao.textContent = '';   // limpa antes: o mesmo texto de novo ("Salvo" duas vezes) também precisa ser falado
+  setTimeout(() => { regiao.textContent = fala; }, 60);
+}
 
 /**
  * Quem pediu por último vence (Sala 03/12/2026, item 379): abrir Sistema duas vezes rápido rodava duas cargas ao mesmo
