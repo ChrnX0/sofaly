@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","Το $1 $2 εγκαταστάθηκε."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","Το $1 θα τρέχει ως launcher και θα διαβάζει τα δεδομένα του."],
 ["^Enviando\\ para\\ (.+?)…$","Αποστολή σε $1…"],
+["^Convite vence em (.+)$","Η πρόσκληση λήγει στις $1"],
+["^Última semana: (.+)$","Την περασμένη εβδομάδα: $1"],
 ]});

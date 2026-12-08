@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 yüklendi."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1, launcher olarak çalışacak ve onun verilerini okuyacak."],
 ["^Enviando\\ para\\ (.+?)…$","$1 cihazına gönderiliyor…"],
+["^Convite vence em (.+)$","Davet şu tarihte bitiyor: $1"],
+["^Última semana: (.+)$","Geçen hafta: $1"],
 ]});

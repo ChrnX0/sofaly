@@ -2690,4 +2690,6 @@ traduzirPainelCom({T:{
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","已安装 $1 $2。"],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 将以启动器身份运行并读取其数据。"],
 ["^Enviando\\ para\\ (.+?)…$","正在发送到 $1…"],
+["^Convite vence em (.+)$","邀请到期时间：$1"],
+["^Última semana: (.+)$","上周：$1"],
 ]});
