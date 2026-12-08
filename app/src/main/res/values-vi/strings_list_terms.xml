@@ -2,7 +2,7 @@
 <!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
 <resources>
     <string name="listas_termos_titulo">Trước khi thêm danh sách</string>
-    <string name="listas_termos_texto">Sofaly chỉ là một trình phát. Sofaly không cung cấp, không bao gồm và không bán kênh, phim hay loạt phim, và không liên kết với bất kỳ nhà cung cấp nội dung nào. Chỉ thêm những danh sách và nguồn mà bạn có quyền xem; bạn chịu trách nhiệm về chúng. Để báo cáo nội dung, hãy dùng liên hệ hỗ trợ trên trang Sofaly trong cửa hàng.</string>
+    <string name="listas_termos_texto">Sofaly chỉ là một trình phát. Sofaly không cung cấp, không bao gồm và không bán kênh, phim hay loạt phim, và không liên kết với bất kỳ nhà cung cấp nội dung nào. Chỉ thêm những danh sách và nguồn mà bạn có quyền xem; bạn chịu trách nhiệm về chúng.</string>
     <string name="listas_termos_sim">Tôi đồng ý</string>
     <string name="listas_termos_nao">Để sau</string>
 </resources>

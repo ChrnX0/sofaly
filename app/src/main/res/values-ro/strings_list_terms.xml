@@ -2,7 +2,7 @@
 <!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
 <resources>
     <string name="listas_termos_titulo">Înainte să adaugi o listă</string>
-    <string name="listas_termos_texto">Sofaly este doar un player. Nu oferă, nu include și nu vinde canale, filme sau seriale și nu este afiliată cu niciun furnizor de conținut. Adaugă doar liste și surse pe care ai dreptul să le urmărești; tu răspunzi pentru ele. Pentru a raporta un conținut, folosește contactul de asistență de pe pagina Sofaly din magazin.</string>
+    <string name="listas_termos_texto">Sofaly este doar un player. Nu oferă, nu include și nu vinde canale, filme sau seriale și nu este afiliată cu niciun furnizor de conținut. Adaugă doar liste și surse pe care ai dreptul să le urmărești; tu răspunzi pentru ele.</string>
     <string name="listas_termos_sim">Sunt de acord</string>
     <string name="listas_termos_nao">Nu acum</string>
 </resources>
