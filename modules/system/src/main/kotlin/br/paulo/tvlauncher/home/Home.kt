@@ -75,7 +75,7 @@ object Home {
      * principal (LauncherApp). Rede de segurança: passado o prazo do pedido, confere a frente uma vez (se a HOME do Google
      * abriu por cima da nossa, troca).
      */
-    fun pedirCedoNoBoot(ctx: Context): Boolean {
+    fun pedirCedoNoBoot(ctx: Context, antesDePedir: () -> Unit = {}): Boolean {
         val app = ctx.applicationContext
         val agora = SystemClock.elapsedRealtime()
         if (agora >= HomeDesvio.JANELA_BOOT_MS || HomeDesvio.pediuHaPouco(agora, homePedidaEm)) return false   // o serviço foi mais rápido
@@ -91,6 +91,9 @@ object Home {
                 segura = { segurarHome(app).also { StartupTrace.marcar("home_cedo_segura") } },
                 dono = { br.paulo.tvlauncher.TvOwner.isOwner(app) })) return false
         StartupTrace.marcar("home_cedo_dono")
+        // Cortina do boot (LauncherApp): cobre a tela ANTES do pedido, que leva ~0,8 s no boot e a nossa HOME mais ~3,4 s
+        // até o 1º quadro (o Android não dá janela inicial à 1ª tela de uma tarefa HOME).
+        try { antesDePedir() } catch (e: Exception) { Log.w(TAG, "cortina do boot: $e") }
         prefs.edit().putInt(HomeDesvio.BOOT_CEDO, boot).apply()
         homePedidaEm = agora
         Log.i(TAG, "boot: pedindo a nossa HOME antes do serviço de teclas ligar")
