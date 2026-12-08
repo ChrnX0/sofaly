@@ -77,7 +77,7 @@ internal fun MainActivity.atualizarPilulasCartoes(buscar: Boolean = false) {
             mostrar(pilulas.servico, pilulas.txtServico, servico)
             atualizarAvisos()
             atualizarIlha()
-            if (jogo != jogoCruz) { jogoCruz = jogo; atualizarCruz() }
+            if (jogo != extrasCruz.jogo) { extrasCruz.jogo = jogo; atualizarCruz() }
         }
     }
 }

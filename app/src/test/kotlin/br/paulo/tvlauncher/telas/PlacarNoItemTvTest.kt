@@ -60,7 +60,7 @@ class PlacarNoItemTvTest {
         esperar()
         a.continuarCruz.temTv = true
         a.atualizarPilulasCartoes()
-        repeat(30) { if (a.jogoCruz == null) esperar() }
+        repeat(30) { if (a.extrasCruz.jogo == null) esperar() }
         a.atualizarCruz(); esperar()
         val item = a.cruz?.categorias()?.flatMap { it.itens }?.firstOrNull { it.id == "tv" }
         assertNotNull("item TV na cruz", item)
@@ -71,7 +71,7 @@ class PlacarNoItemTvTest {
         assertEquals(true, Extras.ligado(app, Extras.Chave.CARTAO_PLACAR))   // ligado de fábrica
         prepararJogo()
         val (a, linha) = linhaDoItemTv()
-        assertEquals("Flamengo × Palmeiras", a.jogoCruz?.substringBefore(" · "))
+        assertEquals("Flamengo × Palmeiras", a.extrasCruz.jogo?.substringBefore(" · "))
         assertTrue("linha do item TV: $linha", linha?.contains("Seu time: Flamengo × Palmeiras · ") == true)
     }
 
@@ -79,7 +79,7 @@ class PlacarNoItemTvTest {
         Extras.prefs(app).edit().putBoolean(Extras.Chave.CARTAO_PLACAR.name, false).commit()
         prepararJogo()
         val (a, linha) = linhaDoItemTv()
-        assertEquals(null, a.jogoCruz)
+        assertEquals(null, a.extrasCruz.jogo)
         assertFalse("linha do item TV: $linha", linha?.contains("Seu time") == true)
     }
 }

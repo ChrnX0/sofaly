@@ -80,7 +80,7 @@ internal fun MainActivity.mostrarCapaDoApp(pacote: String, icone: Drawable?) {
  */
 internal fun MainActivity.apararCapas() {
     val manter = synchronized(capasDaHome.recentes) {
-        br.paulo.tvlauncher.home.CoverKeep.keep(capasDaHome.recentes.toList(), capasDaHome.porUso, ultimoJogo?.first)
+        br.paulo.tvlauncher.home.CoverKeep.keep(capasDaHome.recentes.toList(), capasDaHome.porUso, extrasCruz.ultimoJogo?.first)
     }
     for ((p, c) in capasDaHome.porPacote) if (c.first != null && p !in manter) capasDaHome.porPacote.remove(p)
 }
@@ -92,7 +92,7 @@ internal fun MainActivity.preencherContinuar() {
         // Séries e Filmes: conta Xtream, ou lista M3U que traz filmes/episódios (ideia 26). fontes() decifra: fora da tela.
         val temVod = temTv && PlayerCarga.temVod(this)
         continuarCruz.infantil = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(false)
-        gravandoTv = if (temTv) Gravacoes.resumoParaHome(this) else null
+        extrasCruz.gravando = if (temTv) Gravacoes.resumoParaHome(this) else null
         // Os "apps recentes" saíram desta linha (10/11/2026, dono: "por que esses cards repetem os apps de baixo?").
         // A linha de apps já vem ordenada por uso recente, então os 4 recentes eram sempre os 4 primeiros apps de
         // baixo, em tamanho grande. E o "continuar assistindo" de verdade de Netflix/YouTube não é alcançável: a
@@ -130,12 +130,12 @@ internal fun MainActivity.programasDeAgora(u: PlayerArmazem.Ultimo): PlayerArmaz
     val agora = System.currentTimeMillis()
     if (u.programas.any { it.inicio <= agora && agora < it.fim }) return u   // o gravado ainda vale
     val guiaId = u.guiaId.ifEmpty {
-        guiaIdAchado?.takeIf { it.first == u.id }?.second ?: run {
+        extrasCruz.guiaIdAchado?.takeIf { it.first == u.id }?.second ?: run {
             val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrNull()
             val achado = canais?.firstOrNull { it.id == u.id }?.guiaId.orEmpty()
             // Só guarda o que a lista respondeu de verdade. Lista ainda ausente (pen drive do catálogo não montado no
             // boot, 1º download) não fixa "" até recriar a HOME: tenta de novo na próxima volta (caça r26, home_split-7).
-            if (!canais.isNullOrEmpty()) guiaIdAchado = u.id to achado
+            if (!canais.isNullOrEmpty()) extrasCruz.guiaIdAchado = u.id to achado
             achado
         }
     }
@@ -153,8 +153,8 @@ internal fun MainActivity.programasDeAgora(u: PlayerArmazem.Ultimo): PlayerArmaz
  */
 internal fun MainActivity.atualizarGuiaNoFundo() {
     val agora = System.currentTimeMillis()
-    if (ClockAge.of(guiaPedidoEm, agora) < 3_600_000L) return
-    guiaPedidoEm = agora
+    if (ClockAge.of(extrasCruz.guiaPedidoEm, agora) < 3_600_000L) return
+    extrasCruz.guiaPedidoEm = agora
     Fundo.rodar("guia-home") {
         val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())
         if (canais.isEmpty()) return@rodar
@@ -195,7 +195,7 @@ internal fun tipoDaCapa(idCruz: String): IconeApp.Tipo? = when (idCruz.removePre
 internal fun MainActivity.mostrarCapaAtalho(tipo: IconeApp.Tipo) {
     capasDaHome.pedida = null
     // Jogos: o banner (logo oficial) do jogo usado por último, como o de um app em foco. Sem jogo usado, o controle.
-    if (tipo == IconeApp.Tipo.JOGOS) ultimoJogo?.first?.let { p -> capasDaHome.porPacote[p]?.first?.let { capa.mostrar(it, null); return } }
+    if (tipo == IconeApp.Tipo.JOGOS) extrasCruz.ultimoJogo?.first?.let { p -> capasDaHome.porPacote[p]?.first?.let { capa.mostrar(it, null); return } }
     // Séries e Filmes: a arte do último título, grande à direita (12/11/2026). Sem arte, o ícone como os outros.
     capasDaHome.arteAtalho[tipo]?.second?.let { capa.mostrar(it, null, arte = true); return }
     // Sem arte não vai o ícone gigante esmaecido atrás do foco (crítica de design 19/11/2026: cruzava o eixo
