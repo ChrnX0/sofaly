@@ -49,11 +49,11 @@ internal fun MainActivity.montarCruz(raiz: FrameLayout) {
     // Widgets de outros apps (24/11/2026): vivos, na área livre entre a ilha e o nome do mundo; não pegam o foco. Só na
     // barra única (na cruz e na barra de categorias essa área tem ícones); a base acompanha a linha do mundo (grade de 2
     // linhas sobe a linha).
-    camadaWidgets = null
+    deFora.widgets = null
     run {
         val w = br.paulo.tvlauncher.home.PluginWidgetsTv.Camada(this)
         raiz.addView(w, 1, br.paulo.tvlauncher.home.PluginWidgetsTv.lpCamada(this))
-        camadaWidgets = w
+        deFora.widgets = w
         c.aoMudarBase = { base -> br.paulo.tvlauncher.home.PluginWidgetsTv.baixoDp = base; w.post { w.layoutParams = br.paulo.tvlauncher.home.PluginWidgetsTv.lpCamada(this) } }
     }
     cruz = c
@@ -64,7 +64,7 @@ internal fun MainActivity.montarCruz(raiz: FrameLayout) {
     c.aoMudar = { cat, item -> arteDoItem(item); vitrineDoItem(item) }
     // Proposta B dos cartões dos apps: a vitrine no alto à direita, acima da linha das categorias (AppShowcase).
     if (br.paulo.tvlauncher.home.AppChannels.mode(this) == br.paulo.tvlauncher.home.AppChannels.Mode.SHOWCASE)
-        vitrine = br.paulo.tvlauncher.home.AppShowcase(this, fonteUi, Typeface.create(fonteUi, Typeface.BOLD)).also {
+        deFora.vitrine = br.paulo.tvlauncher.home.AppShowcase(this, fonteUi, Typeface.create(fonteUi, Typeface.BOLD)).also {
             raiz.addView(it, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.END).apply { topMargin = dp(80); marginEnd = dp(Grade.MARGEM) })   // embaixo da ilha; termina antes da linha dos mundos (~206 dp)
         }
     c.aoSom = { som, cat -> if (homeNaFrente) SonsCruz.tocar(this, som, cat) }   // voltando de um app (HOME), sem som

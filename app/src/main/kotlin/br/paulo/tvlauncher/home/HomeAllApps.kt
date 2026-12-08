@@ -266,7 +266,7 @@ internal fun MainActivity.infoTodos(card: AllAppsScreen.Card): AllAppsScreen.Inf
         ClockAge.of(instalado, agora) > DIAS_PARADO * 86_400_000L && parado >= DIAS_PARADO) getString(R.string.aa_tip_idle, parado) else null
     // Pastas e canais (B): o que o app tem agora (os canais de prévia que ele publica: YouTube, Prime, Max...).
     if (telaTodos?.mode == AllAppsLayout.Mode.FOLDERS) {
-        val canais = AppChannels.doApp(cartoesApps, p).take(3)
+        val canais = AppChannels.doApp(deFora.apps, p).take(3)
         if (canais.isNotEmpty()) {
             linhas += getString(R.string.aa_canais, card.name)
             canais.mapNotNull { cd -> listOf(cd.titulo, cd.canal).firstOrNull { it.isNotBlank() } }.forEach { linhas += "· $it" }
@@ -418,7 +418,7 @@ internal fun MainActivity.menuAppCruz(pacote: String) {
         atualizarAposMudanca(null)
     })
     // Cartões que o app publicou (AppChannels): a lista inteira, para abrir um direto (proposta B: "ver tudo do app").
-    val cartoes = AppChannels.doApp(cartoesApps, pacote)
+    val cartoes = AppChannels.doApp(deFora.apps, pacote)
     if (cartoes.isNotEmpty()) opcoes.add(0, Opcao(getString(R.string.ac_ver_tudo)) {
         menuAberto = Estilo.lista(this, nomeDe(pacote), cartoes.map { cd -> listOf(cd.titulo, cd.canal).filter { it.isNotBlank() }.joinToString(" · ") }) { i ->
             if (!AppChannels.abrir(this, cartoes[i])) cruz?.naoAbriu()

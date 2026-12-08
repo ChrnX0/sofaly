@@ -87,7 +87,6 @@ import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.Privilegio
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.ShellProprio
-import br.paulo.tvlauncher.screensaver.PluginCartao
 import br.paulo.tvlauncher.screensaver.WallpaperPlugins
 import br.paulo.tvlauncher.settings.AltoContraste
 import br.paulo.tvlauncher.settings.Extras
@@ -181,7 +180,7 @@ class MainActivity : Activity() {
         ImageLedger.registerCache("MainActivity.iconeCruzApp", this) { a -> ImageLedger.sizeOf(a.iconesDaCruz.bitmapApp.values) }
         ImageLedger.registerCache("MainActivity.bannersTodos", this) { a -> ImageLedger.sizeOf(a.bannersTodos.values) }
         ImageLedger.registerCache("MainActivity.arteAtalho", this) { a -> ImageLedger.sizeOf(a.capasDaHome.arteAtalho.values) }
-        ImageLedger.registerCache("MainActivity.imagensPlugin", this) { a -> ImageLedger.sizeOf(a.imagensPlugin.values) }
+        ImageLedger.registerCache("MainActivity.imagensPlugin", this) { a -> ImageLedger.sizeOf(a.deFora.imagensPlugin.values) }
     }
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
     internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
@@ -334,7 +333,7 @@ class MainActivity : Activity() {
         ui.postDelayed({ if (!isDestroyed && homeNaFrente) HelpOtherHomesActivity.reaskIfChanged(this) }, 2_000)
         // O host guarda UMA view por widget: só depois da tela de edição (que cria as dela) a HOME recria as suas.
         br.paulo.tvlauncher.home.PluginWidgetsTv.ouvir(this)
-        camadaWidgets?.let { if (br.paulo.tvlauncher.home.PluginWidgetsTv.editou) { br.paulo.tvlauncher.home.PluginWidgetsTv.editou = false; it.recriar() } else it.atualizar() }
+        deFora.widgets?.let { if (br.paulo.tvlauncher.home.PluginWidgetsTv.editou) { br.paulo.tvlauncher.home.PluginWidgetsTv.editou = false; it.recriar() } else it.atualizar() }
         recongelarPendentes()   // "congelar de novo ao voltar" (Todos os apps, 20/11/2026)
         // Pen drive com apps foi tirado (AppStorage): diz quais sumiram até ele voltar.
         AppStorage.ausentes(this).takeIf { it.isNotEmpty() }?.let { f ->
@@ -603,9 +602,8 @@ class MainActivity : Activity() {
 
     internal val pilulas = br.paulo.tvlauncher.home.HomePillViews()   // as pílulas do topo, ver HomePillViews
     @Volatile internal var gravandoTv: String? = null   // "Globo até 22:05" enquanto grava (Gravacoes.resumoParaHome)
-    /** Cartões que os outros apps publicam (AppChannels), lidos com o Continuar; e a vitrine da proposta B. */
-    @Volatile internal var cartoesApps: List<br.paulo.tvlauncher.home.AppChannels.Card> = emptyList()
-    internal var vitrine: br.paulo.tvlauncher.home.AppShowcase? = null
+    /** Cartões dos apps, vitrine, widgets e cartões dos plugins (o que outros apps põem na HOME), ver HomeOutsideCards. */
+    internal val deFora = br.paulo.tvlauncher.home.HomeOutsideCards()
 
     /** Atualiza o "⏱ 4:32" a cada segundo enquanto a HOME está na frente e há timer; some quando não há. */
     internal val tarefaTimer = object : Runnable {
@@ -741,13 +739,6 @@ class MainActivity : Activity() {
 
     @Volatile internal var guiaPedidoEm = 0L
     @Volatile internal var guiaIdAchado: Pair<String, String>? = null   // canal -> guiaId (só para ultimo.json antigo)
-
-    /** Cartões dos plugins permitidos (PluginsTv), da última leitura na filaApps. */
-    /** A camada dos widgets de outros apps na HOME (PluginWidgetsTv.Camada). */
-    internal var camadaWidgets: br.paulo.tvlauncher.home.PluginWidgetsTv.Camada? = null
-    @Volatile internal var cartoesPlugin: List<PluginCartao.Cartao> = emptyList()
-    /** Imagens dos cartões de plugin (v2), por "pacote|uri". Trocadas junto com [cartoesPlugin]. */
-    @Volatile internal var imagensPlugin: Map<String, Drawable> = emptyMap()
 
     /** pacote e nome do jogo usado por último (UsageStats), ou null. Lido em preencherApps. */
     @Volatile internal var ultimoJogo: Pair<String, String>? = null
