@@ -9,7 +9,10 @@ import org.junit.Test
 class HomeStartupWorkTest {
     private val home get() = CodeSource.file("MainActivity.kt").readText()
     private val abrir get() = CodeSource.file("HomeStartupWork.kt").readText()
-    private val onCreate get() = home.substringAfter("override fun onCreate(savedInstanceState").substringBefore("override fun onConfigurationChanged(")
+    private val onCreateMain get() = home.substringAfter("override fun onCreate(savedInstanceState").substringBefore("override fun onConfigurationChanged(")
+    /** O corpo do onCreate depois do desvio para o modo seguro mora em HomeCreate (montarHome) desde 08/12/2026. */
+    private val onCreate get() = onCreateMain + CodeSource.file("HomeCreate.kt").readText()
+        .substringAfter("internal fun MainActivity.montarHome()").substringBefore("private fun MainActivity.mapasNaRegua()")
     private val ordem = listOf("Privilegio.religarAcessibilidade(this)", "Privilegio.vigiarDepuracaoSemFio(this)", "PrivilegioDO.aplicar(this)",
         "PainelWeb.ajustar(this)", "RelayTv.ajustar(this)", "HistoricoRede.iniciar(this)", "AutoDesligar.iniciar(this)",
         "AcordarComLg.iniciar(this)", "if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(this)", "GuardiaoShizuku.vigiar(this)",
@@ -26,6 +29,7 @@ class HomeStartupWorkTest {
             .substringBeforeLast("\n").substringAfterLast("\n").trim().substringBefore("   //"))
         // O desvio para o modo seguro sai antes, como sempre: a HOME mínima não liga nada disto.
         assertTrue(c.indexOf("if (ModoSeguro.desviar(this)) { desviadaParaSegura = true; return }") < c.indexOf("servicosAoAbrir()"))
+        assertTrue(onCreateMain.indexOf("if (ModoSeguro.desviar(this)) { desviadaParaSegura = true; return }") < onCreateMain.indexOf("montarHome()"))
     }
 
     @Test fun osServicosGuardamAOrdem() {
