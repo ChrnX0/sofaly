@@ -108,11 +108,15 @@ private fun MainActivity.escolherOrdem(cat: CruzLogica.Categoria, nome: String) 
     }
 }
 
-/** Pergunta um nome com o teclado da TV. Vazio = volta ao original (quem chama decide com AppNames.clean). */
-internal fun MainActivity.pedirNome(titulo: String, atual: String, max: Int, aoSalvar: (String) -> Unit) {
+/** Pergunta um nome com o teclado da TV. Vazio = volta ao original (quem chama decide com AppNames.clean); [dica] null = sem dica. */
+internal fun MainActivity.pedirNome(
+    titulo: String, atual: String, max: Int,
+    dica: String? = getString(R.string.wo_vazio_original),   // pasta não tem "nome original": quem cria/renomeia pasta passa null (#1600)
+    aoSalvar: (String) -> Unit,
+) {
     val campo = EditText(this).apply {
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES; isSingleLine = true; textSize = 22f
-        setText(atual); setSelection(text.length); hint = getString(R.string.wo_vazio_original)
+        setText(atual); setSelection(text.length); hint = dica
         filters = arrayOf(android.text.InputFilter.LengthFilter(max))
     }
     val m = Estilo.dp(this, 20)
