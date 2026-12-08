@@ -59,20 +59,23 @@ object Home {
      * mexer. Confere por até ~8 s (a janela ativa pode demorar a existir) e só no boot ou quando [conferirAoConectarAte]
      * foi marcado: um religar qualquer (falta de memória) não tira ninguém do Gemini ou da busca.
      */
-    fun aoConectarServico(ctx: Context) = conferirFrente(ctx.applicationContext, 0)
+    fun aoConectarServico(ctx: Context): Boolean = conferirFrente(ctx.applicationContext, 0)
 
-    private fun conferirFrente(ctx: Context, tentativa: Int) {
-        if (!segurarHome(ctx)) return
+    /** true = pediu a nossa HOME agora (o serviço adia o resto até ela desenhar). */
+    private fun conferirFrente(ctx: Context, tentativa: Int): Boolean {
+        if (!segurarHome(ctx)) return false
         val servico = TvAccessibility.service
         val naFrente = servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
         when (HomeDesvio.aoConectar(SystemClock.elapsedRealtime(), conferirAoConectarAte, servico != null, naFrente, tentativa)) {
             HomeDesvio.AposAtualizar.TROCAR -> {
                 Log.i(TAG, "serviço de teclas religou com a HOME do launcherx na frente: trazendo a nossa")
                 irParaHome(ctx)
+                return true
             }
             HomeDesvio.AposAtualizar.ESPERAR -> principal.postDelayed({ conferirFrente(ctx, tentativa + 1) }, HomeDesvio.ESPERA_CONFERIR_MS)
             HomeDesvio.AposAtualizar.DEIXAR -> Unit
         }
+        return false
     }
 
     fun launcherxAtivo(ctx: Context): Boolean = try {
