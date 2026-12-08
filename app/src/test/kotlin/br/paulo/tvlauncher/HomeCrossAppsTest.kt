@@ -6,8 +6,8 @@ import org.junit.Test
 
 /**
  * O que se faz com um app da cruz (menu de segurar OK, abrir, congelar sob demanda pelo menu, contagem de aberturas e
- * fixados) mora em HomeCrossApps.kt (refatoração G, 08/12/2026): HomeAllApps.kt fica com a tela "Todos os apps", o
- * congelamento e as pastas. Guarda contra as ações voltarem a se espalhar pelos dois arquivos.
+ * fixados) mora em HomeCrossApps.kt (refatoração G, 08/12/2026): HomeAllApps.kt fica com a tela "Todos os apps"; o
+ * congelamento, as pastas e as prateleiras moram em arquivos próprios. Guarda contra as ações voltarem a se espalhar pelos dois arquivos.
  */
 class HomeCrossAppsTest {
     private val acoes = listOf(

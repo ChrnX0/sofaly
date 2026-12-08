@@ -6,7 +6,7 @@ import org.junit.Test
 
 /**
  * Pastas e ordem da tela "Todos os apps" (nome dos filtros, abrir, criar, pôr na pasta, menu da pasta, ordenar)
- * moram em HomeAppFolders.kt (refatoração G, 08/12/2026): HomeAllApps.kt fica com a tela, as prateleiras e o host.
+ * moram em HomeAppFolders.kt (refatoração G, 08/12/2026): HomeAllApps.kt fica com a tela e o host; as prateleiras, em HomeAppShelves.kt.
  * Guarda contra as pastas voltarem a se espalhar pelos dois arquivos.
  */
 class HomeAppFoldersTest {
