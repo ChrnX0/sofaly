@@ -56,6 +56,13 @@ class PrivacyMatchesCodeTest {
      * Cada promessa nova fica amarrada ao trecho do código que a causa: se o código deixar de fazer ou passar a fazer
      * outra coisa, o teste chama quem muda para ajustar a política.
      */
+    /** O TV fala direto com o servidor de cada add-on (AddonsTv: catálogo, ficha, fontes, legendas): a política tem de dizer isso. */
+    @Test fun politicaDizQueAddonsSaoServidoresDeTerceiros() {
+        assertTrue(CodeSource.file("AddonsTv.kt").readText().contains("AddonsProtocolo.url(a.base, \"subtitles\""))
+        assertTrue(privacy.contains("the TV talks straight to each add-on's own server"))
+        assertTrue(privacy.contains("a TV fala direto com o servidor de cada add-on"))
+    }
+
     @Test fun politicaDizOQueSaiParaTerceirosQueOCodigoFaz() {
         fun fonte(vararg partes: String) = partes.joinToString("\n") { File(repo, it).readText() }
         val codigo = fonte("modules/ui/src/main/kotlin/br/paulo/tvlauncher/home/HomeCardsTv.kt",
