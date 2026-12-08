@@ -259,8 +259,9 @@ class MidiaRedeActivity : Activity() {
         pilha[0] = Nivel(velho.titulo, null, itens, if (novo >= 0) novo else velho.foco)
         val resumo = when {
             procurando -> getString(R.string.rede_procurando)
-            contas.isEmpty() && novos.isEmpty() && volumes.isEmpty() -> getString(R.string.rede_nenhum)
-            else -> (contas.size + novos.size + volumes.size).let { resources.getQuantityString(R.plurals.rede_resumo, it, it) }
+            // O pendrive ligado na TV não é servidor: não entra na conta (aparece na seção "Ligado na TV"). #1594
+            contas.isEmpty() && novos.isEmpty() -> getString(R.string.rede_nenhum)
+            else -> (contas.size + novos.size).let { resources.getQuantityString(R.plurals.rede_resumo, it, it) }
         }
         if (pilha.size == 1) desenhar(texto ?: resumo)
     }
