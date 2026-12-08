@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Apri l\'app Shizuku una volta e riprova.</string>
     <string name="osh_sem_shell">Nessuna connessione di debug. Associa prima la TV.</string>
     <string name="osh_iniciado">Shizuku avviato. Autorizza le app dentro l\'app Shizuku.</string>
+    <string name="osh_android_antigo">Serve Android 11 o successivo per avviare Shizuku in sicurezza.</string>
 </resources>

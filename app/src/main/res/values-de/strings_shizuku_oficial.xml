@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Öffne die Shizuku-App einmal und versuche es erneut.</string>
     <string name="osh_sem_shell">Noch keine Debugging-Verbindung. Koppel zuerst den Fernseher.</string>
     <string name="osh_iniciado">Shizuku gestartet. Erlaube Apps in der Shizuku-App.</string>
+    <string name="osh_android_antigo">Zum sicheren Starten von Shizuku ist Android 11 oder neuer nötig.</string>
 </resources>

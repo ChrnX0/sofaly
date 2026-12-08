@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Jednou otevřete aplikaci Shizuku a zkuste to znovu.</string>
     <string name="osh_sem_shell">Zatím není ladicí připojení. Nejprve spárujte televizi.</string>
     <string name="osh_iniciado">Shizuku spuštěno. Povolte aplikace v aplikaci Shizuku.</string>
+    <string name="osh_android_antigo">Ke bezpečnému spuštění Shizuku je potřeba Android 11 nebo novější.</string>
 </resources>

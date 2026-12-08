@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Avaa Shizuku-sovellus kerran ja yritä uudelleen.</string>
     <string name="osh_sem_shell">Virheenkorjausyhteyttä ei vielä ole. Yhdistä televisio ensin.</string>
     <string name="osh_iniciado">Shizuku käynnistetty. Myönnä sovelluksille oikeudet Shizuku-sovelluksessa.</string>
+    <string name="osh_android_antigo">Shizukun käynnistäminen turvallisesti vaatii Android 11:n tai uudemman.</string>
 </resources>

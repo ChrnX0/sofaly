@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Deschide o dată aplicația Shizuku și încearcă din nou.</string>
     <string name="osh_sem_shell">Încă nu există conexiune de depanare. Asociază mai întâi televizorul.</string>
     <string name="osh_iniciado">Shizuku a pornit. Autorizează aplicațiile în aplicația Shizuku.</string>
+    <string name="osh_android_antigo">Este nevoie de Android 11 sau mai nou pentru a porni Shizuku în siguranță.</string>
 </resources>

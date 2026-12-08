@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Ανοίξτε μία φορά την εφαρμογή Shizuku και δοκιμάστε ξανά.</string>
     <string name="osh_sem_shell">Δεν υπάρχει ακόμη σύνδεση εντοπισμού σφαλμάτων. Αντιστοιχίστε πρώτα την τηλεόραση.</string>
     <string name="osh_iniciado">Το Shizuku ξεκίνησε. Εγκρίνετε εφαρμογές μέσα στην εφαρμογή Shizuku.</string>
+    <string name="osh_android_antigo">Απαιτείται Android 11 ή νεότερο για ασφαλή εκκίνηση του Shizuku.</string>
 </resources>

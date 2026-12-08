@@ -269,6 +269,7 @@ internal fun ConfigLauncherActivity.emprestimoShell(c: LinearLayout) {
                             br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.SEM_SCRIPT -> R.string.osh_sem_script
                             br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.SEM_SHELL -> R.string.osh_sem_shell
                             br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.INICIADO -> R.string.osh_iniciado
+                            br.paulo.tvlauncher.privilege.OfficialShizuku.Resultado.ANDROID_ANTIGO -> R.string.osh_android_antigo
                         }), android.widget.Toast.LENGTH_LONG).show()
                     }
                 }

@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Nyisd meg egyszer a Shizuku alkalmazást, majd próbáld újra.</string>
     <string name="osh_sem_shell">Még nincs hibakeresési kapcsolat. Először párosítsd a tévét.</string>
     <string name="osh_iniciado">A Shizuku elindult. Engedélyezd az alkalmazásokat a Shizuku alkalmazásban.</string>
+    <string name="osh_android_antigo">A Shizuku biztonságos indításához Android 11 vagy újabb kell.</string>
 </resources>

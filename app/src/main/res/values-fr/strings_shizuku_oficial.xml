@@ -7,4 +7,5 @@
     <string name="osh_sem_script">Ouvrez l\'appli Shizuku une fois, puis réessayez.</string>
     <string name="osh_sem_shell">Pas encore de connexion de débogage. Associez d\'abord la TV.</string>
     <string name="osh_iniciado">Shizuku démarré. Autorisez les applis dans l\'appli Shizuku.</string>
+    <string name="osh_android_antigo">Android 11 ou plus récent est nécessaire pour démarrer Shizuku en sécurité.</string>
 </resources>
