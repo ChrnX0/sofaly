@@ -29,11 +29,12 @@ class PlayPolicyTest {
         assertTrue(PlayPolicy.aiMayUseAccessibility(play = false))
     }
 
-    @Test fun versaoReservaTiraSoAsListas() {
+    @Test fun versaoReservaTiraListasEAddonsDeStream() {
         assertTrue(!PlayPolicy.reserve)   // padrão: a Play completa
         try {
             PlayPolicy.reserve = true
             assertTrue(!PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, play = true))
+            assertTrue(!PlayPolicy.allowed(PlayPolicy.Power.ADDON_STREAMS, play = true))
             for (p in PlayPolicy.KEPT_ON_PLAY - PlayPolicy.OFF_IN_RESERVE) assertTrue(p.name, PlayPolicy.allowed(p, play = true))
             assertTrue(PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, play = false))   // Sala e site: nada muda
         } finally { PlayPolicy.reserve = false }
@@ -118,10 +119,12 @@ class PlayPolicyTest {
         for (c in listOf(".GravacaoServico", ".VozFilmes", ".VozSeries", "FOREGROUND_SERVICE_DATA_SYNC")) assertFalse(c, p.contains(c + "\" tools:node=\"remove\""))
     }
 
-    @Test fun addonsNaPlaySoCatalogoFichaELegenda() {
-        assertTrue("stream" !in AddonsProtocolo.recursosUteis(play = true))
-        assertTrue(AddonsProtocolo.recursosUteis(play = true).containsAll(listOf("catalog", "meta", "subtitles")))
+    @Test fun addonsNaPlayTemStreamAtrasDoAceiteESemNenhumSugerido() {
+        // Play completa (08/12/2026): `stream` existe, mas só do add-on que a pessoa instala, depois do aceite; reserva tira.
+        assertTrue(AddonsProtocolo.recursosUteis(play = true).containsAll(listOf("catalog", "meta", "stream", "subtitles")))
         assertTrue("stream" in AddonsProtocolo.recursosUteis(play = false))
+        assertTrue(fonte("AddonsTv.kt").contains("(BuildConfig.PLAY && !aceitou(ctx))"))
+        assertTrue(PlayPolicy.Power.ADDON_STREAMS in PlayPolicy.OFF_IN_RESERVE)
     }
 
     @Test fun painelEscondeATvAoVivoNaPlay() {

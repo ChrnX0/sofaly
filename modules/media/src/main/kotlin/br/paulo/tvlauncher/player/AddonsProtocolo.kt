@@ -28,7 +28,7 @@ object AddonsProtocolo {
     const val MAX_ITENS_CATALOGO = 200
     const val MAX_FONTES = 60
 
-    /** Os recursos que a Sofaly usa. Na versão da Play não entra `stream` (PlayPolicy.Power.ADDON_STREAMS). */
+    /** Os recursos que a Sofaly usa. Na Play `stream` entra (PlayPolicy.Power.ADDON_STREAMS), menos na versão reserva. */
     fun recursosUteis(play: Boolean): List<String> =
         listOf("catalog", "meta", "stream", "subtitles").filter { it != "stream" || PlayPolicy.allowed(PlayPolicy.Power.ADDON_STREAMS, play) }
 
@@ -147,7 +147,7 @@ object AddonsProtocolo {
         val m = Manifesto(id, o.version.orEmpty(), nome, o.description.orEmpty(), o.logo.orEmpty(), tipos, prefixos,
             recursos, catalogos, p2p = false, adulto = false, configuracaoObrigatoria = false)
         // Só eventos (player/library) ou nada que a Sofaly use: não instala.
-        // Na versão da Play (PlayPolicy.Power.ADDON_STREAMS) um add-on só de `stream` também não tem o que fazer.
+        // Na reserva da Play (PlayPolicy.Power.ADDON_STREAMS) um add-on só de `stream` também não tem o que fazer.
         if (recursosUteis(BuildConfig.PLAY).none { m.tem(it) }) return Leitura.Recusado(Motivo.SEM_RECURSO_UTIL)
         return Leitura.Ok(m)
     }

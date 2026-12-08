@@ -95,14 +95,18 @@ object PlayPolicy {
      *  - LIVE_TV_LISTS: player VAZIO de listas Xtream/M3U da própria pessoa (nenhuma lista nossa), atrás dos termos com
      *    "Concordo" ([br.paulo.tvlauncher.player.ListTerms], barreira em PlayerArmazem.adicionar), com a ficha dizendo que o
      *    app não fornece conteúdo e uma versão reserva sem listas pronta se a Play reclamar (riscos-play-completo.md, item 16).
+     *  - ADDON_STREAMS (08/12/2026): o recurso `stream` dos add-ons que a PESSOA instala, atrás do aceite próprio dos add-ons
+     *    ("quem instala responde pelo conteúdo", AddonsTv.aceitou): mesmo modelo do player vazio de listas. O Sofaly não
+     *    sugere nenhum add-on de `stream` na Play (RecommendedAddons.toShow) nem traz um instalado. Na versão reserva sai junto
+     *    com as listas. Risco: o mesmo das listas (denúncia de detentor de direitos); sem regra da Play que o proíba achada.
      *  - OFFICIAL_CATALOG: TV ao vivo OFICIAL por país: a live que a própria emissora publica, tocada no player embutido
      *    do YouTube (IFrame API, nada por cima do vídeo), sem redistribuir sinal; nenhum conteúdo nosso nem de lista de
      *    terceiro. Paulo, 07/12/2026: Play completa. Sem regra da Play que o proíba achada; não verifiquei com a revisão.
      *  - DELEGATE_OWNER_SCOPES: no lugar do servidor Dhizuku (LEND_POWERS, fora da Play), o Device Owner delega a um app
      *    escolhido, pelo mecanismo oficial do Android, só escopos de gestão de apps (DelegacaoDono); a pessoa escolhe e revoga.
      */
-    val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.LIVE_TV_LISTS, Power.OFFICIAL_SHIZUKU_START,
-        Power.OFFICIAL_CATALOG, Power.DELEGATE_OWNER_SCOPES)
+    val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.LIVE_TV_LISTS, Power.ADDON_STREAMS,
+        Power.OFFICIAL_SHIZUKU_START, Power.OFFICIAL_CATALOG, Power.DELEGATE_OWNER_SCOPES)
 
     /**
      * Versão RESERVA da Play (07/12/2026, riscos-play-completo.md item 16): o build `-Pplay -PplayReserva` tira as listas
@@ -111,8 +115,8 @@ object PlayPolicy {
      */
     @Volatile var reserve: Boolean = false
 
-    /** O que a versão reserva tira do que a Play completa mantém. */
-    val OFF_IN_RESERVE = setOf(Power.LIVE_TV_LISTS)
+    /** O que a versão reserva tira do que a Play completa mantém: tudo que toca vídeo de fonte que a pessoa traz. */
+    val OFF_IN_RESERVE = setOf(Power.LIVE_TV_LISTS, Power.ADDON_STREAMS)
 
     /** O poder existe nesta versão? Fora da Play, todos; na Play, só os de [KEPT_ON_PLAY] (e, na reserva, sem [OFF_IN_RESERVE]). */
     fun allowed(power: Power, play: Boolean): Boolean = !play || (power in KEPT_ON_PLAY && !(reserve && power in OFF_IN_RESERVE))
