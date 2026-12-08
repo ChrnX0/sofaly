@@ -55,13 +55,11 @@ object Privilegio {
         try {
             val cr = ctx.contentResolver
             val meu = ComponentName(ctx.packageName, TvScreens.className(TvScreens.ACCESSIBILITY_SERVICE))
-            val atual = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
             // A lista é "pacote/Classe:pacote/Classe". Comparo como ComponentName porque a forma curta (".Classe") também vale.
-            val lista = atual.split(':').filter { it.isNotBlank() }
-            if (lista.none { ComponentName.unflattenFromString(it) == meu }) {
-                Settings.Secure.putString(
-                    cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, (lista + meu.flattenToString()).joinToString(":")
-                )
+            val atual = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
+            val nova = listaComNosso(atual, meu.flattenToString()) { ComponentName.unflattenFromString(it) == meu }
+            if (nova != atual) {
+                Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, nova)
                 Log.i("TvLauncher.Acessibilidade", "servico de acessibilidade estava desligado; religado")
             }
             if (Settings.Secure.getInt(cr, Settings.Secure.ACCESSIBILITY_ENABLED, 0) != 1) {
@@ -70,6 +68,19 @@ object Privilegio {
         } catch (e: SecurityException) {
             Log.w("TvLauncher.Acessibilidade", "sem WRITE_SECURE_SETTINGS: nao consigo religar o servico de acessibilidade")
         }
+    }
+
+    /**
+     * ENABLED_ACCESSIBILITY_SERVICES sem a nossa entrada; as outras ficam como estavam, na mesma ordem e grafia (regra pura,
+     * VigiaTeclasTest). [ehNosso] reconhece a nossa entrada (forma longa ou curta).
+     */
+    fun listaSemNosso(atual: String, ehNosso: (String) -> Boolean): String =
+        atual.split(':').filter { it.isNotBlank() && !ehNosso(it) }.joinToString(":")
+
+    /** ENABLED_ACCESSIBILITY_SERVICES com a nossa entrada no fim, se faltar; sem ela faltar, devolve [atual] intacta. */
+    fun listaComNosso(atual: String, nosso: String, ehNosso: (String) -> Boolean): String {
+        val itens = atual.split(':').filter { it.isNotBlank() }
+        return if (itens.any(ehNosso)) atual else (itens + nosso).joinToString(":")
     }
 
     /** O que o vigia do serviço de teclas faz (regra pura [acaoVigiaTeclas]). */
@@ -128,8 +139,10 @@ object Privilegio {
                     Log.w("TvLauncher.Acessibilidade", "$motivo: serviço de teclas na lista mas desligado; desligo e religo")
                     ultimaAlternada = agora
                     br.paulo.tvlauncher.home.Home.conferirAoConectarAte = agora + 60_000L
+                    // Relê na hora de gravar e tira só a nossa entrada: o que outro serviço mudou desde a leitura fica.
+                    val atual = Settings.Secure.getString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
                     Settings.Secure.putString(cr, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
-                        lista.filter { ComponentName.unflattenFromString(it) != meu }.joinToString(":"))
+                        listaSemNosso(atual) { ComponentName.unflattenFromString(it) == meu })
                     // Duas escritas seguidas podem chegar juntas ao Android e ele nem notar a saída: espera um pouco.
                     principalTeclas.postDelayed({ religarAcessibilidade(app) }, PAUSA_ALTERNAR_MS)
                 }
