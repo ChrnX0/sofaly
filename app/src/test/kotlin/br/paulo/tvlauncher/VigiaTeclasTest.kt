@@ -135,6 +135,9 @@ class VigiaTeclasTest {
         for (x in listOf("PainelWeb.ajustar", "McpServidor.ajustar", "AvisoChuva.vigiar"))
             assertTrue("$x vai para o ligarResto, depois da HOME", !conectar.contains(x))
         assertTrue(conectar.contains("AfterFirstFrame.run(ESPERA_HOME_MS)"))
+        // Abertura a frio (A/B da G, 08/12/2026): sem HOME pedida, ligarResto também espera o quadro (~100 ms fora dele).
+        assertEquals("ligarResto só pelo AfterFirstFrame", 1, Regex("ligarResto\\(\\)").findAll(conectar).count())
+        assertTrue(conectar.contains("AfterFirstFrame.run(ESPERA_HOME_MS) { if (instancia === this) ligarResto() }"))
         assertTrue(CodeSource.file("BootReceiver.kt").readText().contains("Home.aoConectarServico(context)"))
     }
 
