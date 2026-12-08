@@ -20,6 +20,7 @@ import br.paulo.tvlauncher.family.AgendaPerfisTv
 import br.paulo.tvlauncher.backup.BackupNoturno
 import br.paulo.tvlauncher.observer.CompatibilidadeTv
 import br.paulo.tvlauncher.family.ModoHospede
+import br.paulo.tvlauncher.home.preencherContinuar
 
 /**
  * Classe do app (05/11/2026). Roda uma vez em cada processo do launcher, antes de qualquer tela ou receiver.

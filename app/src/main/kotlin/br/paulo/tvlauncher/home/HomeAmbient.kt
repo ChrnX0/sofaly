@@ -12,7 +12,6 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.PerfilCriancaTv
-import br.paulo.tvlauncher.preencherContinuar
 import br.paulo.tvlauncher.reorganizar
 import br.paulo.tvlauncher.atualizarFotoPerfil
 import br.paulo.tvlauncher.icCruz

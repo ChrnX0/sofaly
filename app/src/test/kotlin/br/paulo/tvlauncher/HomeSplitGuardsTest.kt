@@ -107,7 +107,7 @@ class HomeSplitGuardsTest {
     // home_split-7: lista de canais ausente não fixa um guiaId vazio para a vida da Activity.
     @Test
     fun guiaIdSoFicaGuardadoQuandoAListaRespondeu() {
-        val prog = trecho(src("HomeCovers.kt"), "internal fun MainActivity.programasDeAgora(", 20)
+        val prog = trecho(src("HomeContinueLoad.kt"), "internal fun MainActivity.programasDeAgora(", 20)
         val atribui = prog.lineSequence().filter { it.contains("guiaIdAchado = ") }.toList()
         assertEquals(1, atribui.size)
         assertTrue(atribui.single(), atribui.single().contains("if (!canais.isNullOrEmpty())"))
