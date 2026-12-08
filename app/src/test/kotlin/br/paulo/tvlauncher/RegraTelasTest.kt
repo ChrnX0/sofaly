@@ -22,10 +22,16 @@ class RegraTelasTest {
     )
     private val tela = Regex("""class \w+ *(\([^)]*\))? *: *(Activity|ComponentActivity|FragmentActivity|AppCompatActivity)\(""")
 
+    /**
+     * O próprio Estilo fica de fora: é ele que define as cores e letras. StyleList.kt é a lista do Estilo em arquivo
+     * próprio (08/12/2026, Refatoração G), o mesmo código que antes morava dentro de Estilo.kt.
+     */
+    private val doEstilo = setOf("Estilo.kt", "StyleList.kt")
+
     /** O que cada arquivo tem fora da regra agora (mesma conta que gerou a lista). */
     private fun contar(): Map<String, Int> {
         val r = HashMap<String, Int>()
-        CodeSource.all().filter { it.name != "Estilo.kt" }.forEach { f ->
+        CodeSource.all().filter { it.name !in doEstilo }.forEach { f ->
             val s = f.readText()
             padroes.forEach { (tipo, p) -> p.findAll(s).count().takeIf { it > 0 }?.let { r["${f.name} $tipo"] = it } }
             if (tela.containsMatchIn(s)) {
