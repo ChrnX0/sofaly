@@ -1,7 +1,8 @@
 // Bot do grupo de testadores (src/telegram.js). Roda com: cd server/api && node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCommand, plan, lang, handleWebhook, handleAnnounce, newsText, weeklyPolls, statusText, WEEKLY, MIN_TEXT } from '../src/telegram.js';
+import { parseCommand, plan, lang, handleWebhook, handleAnnounce, newsText, weeklyPolls, statusText, WEEKLY, MIN_TEXT, WEEKLY_CRON } from '../src/telegram.js';
+import { readFileSync } from 'node:fs';
 import { handleReportPost } from '../src/reports.js';
 
 const GROUP = '-1001234567890';
@@ -229,4 +230,12 @@ test('resposta só leva message_thread_id em tópico de fórum (reply em supergr
   assert.equal('message_thread_id' in reply.reply({ ok: true, n: 1 }), false);
   const topico = plan({ message: msg({ text: '/relato a tela ficou preta', message_thread_id: 5, is_topic_message: true }) }, { group: GROUP });
   assert.equal(topico.reply({ ok: true, n: 1 }).message_thread_id, 5);
+});
+
+test('cron das enquetes: sexta por abreviação e igual nos dois wrangler.toml (na Cloudflare 5 = quinta)', () => {
+  assert.equal(WEEKLY_CRON, '0 21 * * FRI');
+  for (const f of ['../wrangler.toml', '../../../wrangler.toml']) {
+    const crons = /^crons = \[(.*)\]$/m.exec(readFileSync(new URL(f, import.meta.url), 'utf8'))[1];
+    assert.ok(crons.includes(`"${WEEKLY_CRON}"`), f);
+  }
 });

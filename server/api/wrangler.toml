@@ -24,7 +24,7 @@ OPEN_MODELS_URL = "https://customer-api.open-meteo.com/v1/forecast"
 # A noite da rede de Sofys (src/recipes.js): 06:15 UTC = 03:15 em Brasília, depois do teste de modelos e longe do uso.
 # Sexta 21:00 UTC = 18:00 em Brasília: as 3 enquetes do grupo de testadores (src/telegram.js, só com TESTER_POLLS = "1").
 [triggers]
-crons = ["15 6 * * *", "0 21 * * 5"]
+crons = ["15 6 * * *", "0 21 * * FRI"]
 
 [previews.vars]
 DISABLED = "1"

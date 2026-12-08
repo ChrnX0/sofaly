@@ -4,7 +4,7 @@
   num launcher (decisões da venda, memória "DECISÕES DA PLAY/VENDA"). O resto dos poderes fica e vai declarado ao
   revisor (docs/play/notas-ao-revisor.md).
   - REQUEST_INSTALL_PACKAGES: só para app cuja função principal é instalar apps. O launcher não se atualiza (a loja
-    atualiza) e o painel instala APK pelo shell próprio (`pm install`, PainelApps.instalarPeloShell).
+    atualiza) e na Play o painel não instala APK: só abre a ficha do app na Play Store (PainelApps.abrirFichaNaPlay, #1554).
   - MANAGE_EXTERNAL_STORAGE FICA (08/12/2026, decisão do Paulo: nada de função excluída): vai declarada no Console como
     gerenciador de arquivos e backup/restauração (aba Arquivos, unidade de rede, backup noturno e gravação no pendrive,
     ROMs). Sem contorno por appops em build que não a declare; o #1576 (backup na pasta do app no pendrive) é a reserva
