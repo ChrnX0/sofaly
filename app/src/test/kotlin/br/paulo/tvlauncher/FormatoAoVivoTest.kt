@@ -91,4 +91,18 @@ class FormatoAoVivoTest {
         assertTrue("uma vez por servidor", erro.contains("!FormatoAoVivo.tsDireto("))
         assertTrue("sem mime de HLS: TS", f.contains("if (FormatoAoVivo.tsDireto(this@PlayerActivity, endereco)) setMimeType(MimeTypes.VIDEO_MP2T)"))
     }
+
+    @Test fun tsDiretoAnotadoPorEngano_seDesfaz_eOExtratorQueNaoLeVemDaCorrente() {
+        val c = RuntimeEnvironment.getApplication()
+        val u = "http://glb.exemplo/live/u/s/1.m3u8"
+        FormatoAoVivo.lembrarTsDireto(c, u)
+        assertTrue(FormatoAoVivo.tsDireto(c, u))
+        FormatoAoVivo.esquecerTsDireto(c, u)
+        assertFalse(FormatoAoVivo.tsDireto(c, u))
+        val erro = RuntimeException("x", IllegalStateException("None of the available extractors (a, b) could read the stream."))
+        assertTrue(FormatoAoVivo.extratorNaoLe(erro))
+        assertFalse(FormatoAoVivo.extratorNaoLe(RuntimeException("timeout")))
+        val f = CodeSource.file("PlayerActivity.kt").readText()
+        assertTrue(f.contains("esquecerTsDireto(this@PlayerActivity, aberto)"))
+    }
 }
