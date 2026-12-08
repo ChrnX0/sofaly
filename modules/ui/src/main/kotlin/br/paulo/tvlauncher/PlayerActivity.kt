@@ -614,6 +614,7 @@ class PlayerActivity : Activity() {
      * caído -> ver outro), em vez de só "sem sinal". Uma caixa por canal (zapear por canais caídos não empilha caixas).
      */
     internal var falhaAvisadaEm: String? = null
+    internal var caixaFalha: br.paulo.tvlauncher.CaixaTv.Janela? = null   // a caixa "Este canal não está chegando" (SemSinalFim fecha antes de trocar)
 
     private val avisoCarregando = Runnable {
         if (player?.playbackState == Player.STATE_BUFFERING && !lista.aberta && !grade.aberta) mostrarAviso(getString(R.string.player_carregando_canal))
