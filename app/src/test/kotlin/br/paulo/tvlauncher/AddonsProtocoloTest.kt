@@ -16,6 +16,27 @@ class AddonsProtocoloTest {
 
     private fun ok(t: String) = (AddonsProtocolo.lerManifesto(t) as AddonsProtocolo.Leitura.Ok).m
 
+    @Test fun urlDeStreamSoHttpEForaDaRedeDeCasa() {
+        for (ok in listOf("https://cdn.exemplo.invalid/v.mkv", "http://203.0.113.9:8080/v", "https://[2001:db8::1]/v"))
+            assertTrue(ok, AddonsProtocolo.urlDeMidiaPermitida(ok))
+        for (ruim in listOf("file:///sdcard/a.mp4", "content://media/1", "intent://x#Intent;end", "javascript:alert(1)", "ftp://a.b/v",
+            "//a.b/v", "", "HTTP://a.b/v",
+            "http://localhost/v", "http://127.0.0.1:8080/v", "http://0.0.0.0/v", "http://[::1]/v", "http://2130706433/v", "http://0x7f.1/v",
+            "http://192.168.1.1/admin", "http://10.0.0.5/v", "http://172.16.0.2/v", "http://169.254.1.1/v", "http://[fd00::1]/v",
+            "http://roteador/v", "http://tv.local:8080/", "http://nas.lan/v", "http://impressora.home.arpa/"))
+            assertFalse(ruim, AddonsProtocolo.urlDeMidiaPermitida(ruim))
+    }
+
+    @Test fun fontesELegendasDeAddonNaoApontamParaDentroDeCasa() {
+        val fontes = AddonsProtocolo.lerFontes("""{"streams":[
+            {"url":"http://192.168.1.1/admin"},{"url":"file:///etc/passwd"},{"url":"http://localhost:8080/painel"},
+            {"url":"https://cdn.exemplo.invalid/ok.mkv"}]}""")
+        assertEquals(listOf("https://cdn.exemplo.invalid/ok.mkv"), fontes.map { it.url })
+        val leg = AddonsProtocolo.lerLegendas("""{"subtitles":[
+            {"url":"http://10.0.0.9/a.srt","lang":"por","id":"1"},{"url":"https://cdn.exemplo.invalid/a.srt","lang":"por","id":"2"}]}""")
+        assertEquals(listOf("https://cdn.exemplo.invalid/a.srt"), leg.map { it.url })
+    }
+
     @Test fun endereco() {
         assertEquals("https://a.b/c", AddonsProtocolo.base("https://a.b/c/manifest.json"))
         assertEquals("https://a.b/c", AddonsProtocolo.base(" stremio://a.b/c/manifest.json "))

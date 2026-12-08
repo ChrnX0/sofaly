@@ -35,6 +35,15 @@ class DelegacaoDonoTest {
         assertTrue(DelegacaoDono.PERMISSAO in DelegacaoDono.NUNCA)
     }
 
+    @Test fun acessoAPacotesNaoSeOfereceEESaiDosLegados() {
+        // delegation-package-access esconde/suspende até o nosso launcher e o Device Owner não consegue impedir.
+        assertFalse(DelegacaoDono.ACESSO_A_PACOTES in DelegacaoDono.ESCOPOS_OFERECIDOS)
+        assertTrue(DelegacaoDono.ACESSO_A_PACOTES in DelegacaoDono.NUNCA)
+        assertTrue(DelegacaoDono.LEGADOS.containsAll(listOf(DelegacaoDono.PERMISSAO, DelegacaoDono.ACESSO_A_PACOTES)))
+        assertTrue(CodeSource.file("DelegacaoDono.kt").readText().contains("LEGADOS.flatMap { dpm.getDelegatePackages(admin, it).orEmpty() }"))
+        assertFalse(DelegacaoDono.ESCOPOS_OFERECIDOS.any { it.contains("package-access") })
+    }
+
     @Test fun varreduraLimpaDesinstaladosETiraOLegado() {
         val (sumidos, trocar) = DelegacaoDono.planoDaVarredura(
             delegados = listOf("a.instalado", "b.sumiu", "a.instalado", "c.legado"),
