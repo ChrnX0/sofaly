@@ -141,7 +141,20 @@ class TransmitirActivity : Activity() {
         }
     }
 
-    private fun textoDeFalha(e: TransmitirRegras.Envio) = getString(when (e) {
+    /** Sessão caída (401): o painel abre para o PIN, igual ao controle (ControleActivity.entrarPrimeiro), uma vez por volta à tela. */
+    private var abriuPainel = false
+    override fun onResume() { super.onResume(); abriuPainel = false }
+
+    private fun textoDeFalha(e: TransmitirRegras.Envio): String {
+        if (e == TransmitirRegras.Envio.ENTRAR && !abriuPainel) {
+            abriuPainel = true
+            startActivity(android.content.Intent(this, PainelActivity::class.java)
+                .putExtra(PainelActivity.EXTRA_IP, tv.ip).putExtra(PainelActivity.EXTRA_CHAVE, Pareamento.chave(tv)))
+        }
+        return textoDaFalha(e)
+    }
+
+    private fun textoDaFalha(e: TransmitirRegras.Envio) = getString(when (e) {
         TransmitirRegras.Envio.NADA_TOCANDO -> R.string.cel_cast_nada
         TransmitirRegras.Envio.PROCURE_DE_NOVO -> R.string.cel_cast_nenhuma
         TransmitirRegras.Envio.ENTRAR -> R.string.cel_ctrl_entrar

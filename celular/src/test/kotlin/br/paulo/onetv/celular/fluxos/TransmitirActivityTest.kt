@@ -96,6 +96,16 @@ class TransmitirActivityTest {
         assertEquals(View.GONE, com(a, s(R.string.cel_cast_parar))!!.visibility)
     }
 
+    @Test fun sessaoCaidaAbreOPainelParaOPinEDizParaEntrar() {
+        val a = abrir { it.responder("/api/cast/aparelhos", aparelhos); it.responder("/api/cast/estado", """{"transmitindo":false}""")
+            it.responder("/api/cast/enviar", """{"erro":"login"}""", codigo = 401) }
+        assertTrue(esperarTexto(a, "Quarto"))
+        com(a, "Quarto")!!.performClick()
+        assertTrue(esperarTexto(a, s(R.string.cel_ctrl_entrar)))
+        val aberta = org.robolectric.Shadows.shadowOf(a).nextStartedActivity
+        assertEquals(br.paulo.onetv.celular.PainelActivity::class.java.name, aberta?.component?.className)
+    }
+
     @Test fun falhaDoReceptorAparecePeloNomeDoDestino() {
         val a = abrir { it.responder("/api/cast/aparelhos", aparelhos); it.responder("/api/cast/estado", """{"transmitindo":false}""")
             it.responder("/api/cast/enviar", """{"ok":true}""") }
