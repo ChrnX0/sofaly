@@ -54,7 +54,7 @@ class MainThreadIoGateTest {
         Ponto("GravacoesActivity.kt", "pendrive e pasta da rede lidos no fundo",
             naoTem = listOf(Regex("""problemaPendrive\(this\)"""), Regex("""MidiaArmazem\.(contas|conta)\(this"""))),
         Ponto("PlayerOptions.kt", "o porquê do pendrive é lido no fundo", naoTem = listOf(Regex("""problemaPendrive\(this\)"""))),
-        Ponto("SonsCruz.kt", "o SoundPool é preparado no fundo", tem = listOf("fun prepararNoFundo(")),
+        Ponto("SonsCruz.kt", "os sons são criados e tocados na linha própria", tem = listOf("HandlerThread(\"sons-cruz\"", "mao.post { tocarAqui(")),
     )
 
     @Test fun trabalhoDeDiscoFicaForaDaTela() {
