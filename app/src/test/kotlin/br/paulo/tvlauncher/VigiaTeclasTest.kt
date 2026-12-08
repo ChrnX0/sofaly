@@ -169,7 +169,8 @@ class VigiaTeclasTest {
         assertTrue("só pergunta a outro processo se o resto passou", !perguntou)
         // Ligação: o onCreate do processo principal pede fora da fila; o religar do serviço com a HOME já pedida adia o resto.
         val app = CodeSource.file("LauncherApp.kt").readText()
-        assertTrue(app.contains("Fundo.rodar(\"home-cedo\") { br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) }"))
+        assertTrue(app.contains("if (bootNovo()) br.paulo.tvlauncher.Fundo.rodar(\"home-cedo\") { br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) }"))
+        assertTrue("só no boot: relógio e BOOT_COUNT antes de criar a tarefa", app.contains("Settings.Global.BOOT_COUNT, -1) >= 0"))
         val conferir = CodeSource.file("Home.kt").readText().substringAfter("private fun conferirFrente(").substringBefore("val launcherxLigado")
         assertTrue("HOME já pedida = o serviço espera o 1º quadro dela",
             conferir.substringAfter("HomeDesvio.pediuHaPouco(agora, homePedidaEm)").substringBefore("}").contains("return true"))
