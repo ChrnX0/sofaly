@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Intent
+import android.view.View
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.AvisoTv
 import br.paulo.tvlauncher.ConfigLauncherActivity
