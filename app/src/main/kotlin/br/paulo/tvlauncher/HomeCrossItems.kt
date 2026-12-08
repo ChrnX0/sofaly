@@ -24,6 +24,7 @@ import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.settings.Planos
 import java.util.Locale
+import br.paulo.tvlauncher.home.recriar
 
 /*
  * O que a barra da HOME mostra e faz em cada item (continuar, jogos, mídia, pendrive, podcast, rádio, mover e trocar

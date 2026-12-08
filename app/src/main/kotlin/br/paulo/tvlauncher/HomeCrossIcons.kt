@@ -13,6 +13,7 @@ import br.paulo.tvlauncher.home.StripHome
 import br.paulo.tvlauncher.home.bannerTodos
 import br.paulo.tvlauncher.home.pacoteDoItem
 import br.paulo.tvlauncher.settings.Planos
+import br.paulo.tvlauncher.home.recriar
 
 /*
  * Os ícones e banners da cruz da HOME (refatoração G, frente A passo 5, 03/12/2026: saiu da MainActivity só mudando de

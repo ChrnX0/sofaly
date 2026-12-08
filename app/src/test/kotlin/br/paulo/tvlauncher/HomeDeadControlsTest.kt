@@ -75,8 +75,8 @@ class HomeDeadControlsTest {
     // ---- 3: "Espaçamento da tela inicial" mexia só no ritmo da cruz que saiu (e nas telas de Ouvir): sai do Ajuste fino
     @Test fun semRitmoDaCruzNoAjusteFino() {
         assertFalse(CodeSource.file("FineTuneActivity.kt").readText().contains("ac_ritmo"))
-        assertFalse("o ritmo não refaz a HOME", CodeSource.file("MainActivity.kt").readText()
-            .substringAfter("fun assinaturaDoLayout()").substringBefore("override fun").contains("CrossRhythm"))
+        assertFalse("o ritmo não refaz a HOME", CodeSource.file("HomeRecreate.kt").readText()
+            .substringAfter("fun MainActivity.assinaturaDoLayout()").substringBefore("fun MainActivity.recriar").contains("CrossRhythm"))
     }
 
     // ---- 4: na pele, o vão e os cantos são os das Fileiras (8 dp, escolha do Paulo): as linhas somem
