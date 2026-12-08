@@ -7,6 +7,7 @@ import android.graphics.drawable.Drawable
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.BaseAdapter
 import android.widget.FrameLayout
@@ -52,7 +53,15 @@ class ListWithSheet(private val a: Activity, tituloTela: String, adaptador: Base
     val fichaTitulo: TextView = Estilo.texto(a, Estilo.Papel.CORPO).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(0, dp(Estilo.E1), 0, 0) }
     val fichaTexto: TextView = Estilo.texto(a, Estilo.Papel.LEGENDA).apply { maxLines = 9; ellipsize = TextUtils.TruncateAt.END; setLineSpacing(0f, 1.2f); setPaddingRelative(0, dp(6), 0, 0) }
     /** Painéis por cima (formulários, busca, confirmação), com o fundo escurecido. */
-    val camada = FrameLayout(a).apply { visibility = View.GONE; setBackgroundColor(0xB3000000.toInt()); isClickable = true }
+    val camada: FrameLayout = object : FrameLayout(a) {
+        // Com um painel aberto o D-pad não pode escapar para a coluna escurecida atrás dele (foco "perdido" na lista,
+        // que o painel cobre): enquanto a camada aparece, a coluna não oferece foco; ao fechar, volta ao normal.
+        override fun onVisibilityChanged(changedView: View, visibility: Int) {
+            super.onVisibilityChanged(changedView, visibility)
+            if (changedView === this) coluna.descendantFocusability =
+                if (visibility == View.VISIBLE) ViewGroup.FOCUS_BLOCK_DESCENDANTS else ViewGroup.FOCUS_BEFORE_DESCENDANTS
+        }
+    }.apply { visibility = View.GONE; setBackgroundColor(0xB3000000.toInt()); isClickable = true }
 
     init {
         coluna.addView(trilha); coluna.addView(titulo); coluna.addView(aviso)
