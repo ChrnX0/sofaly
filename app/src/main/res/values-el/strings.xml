@@ -672,7 +672,7 @@
     <string name="pr_limpar_tudo">Καθαρισμός όλων</string>
     <!-- Catch-up TV, aspect ratio and speed (11/11/2026) -->
     <string name="tvv_abrir">Catch-up: προηγούμενα προγράμματα</string>
-    <string name="tvv_titulo">Catch-up · %1$s</string>
+    <string name="tvv_titulo">Επανάληψη · %1$s</string>
     <string name="tvv_do_inicio">Τώρα · από την αρχή: %1$s</string>
     <string name="tvv_carregando">Λήψη προηγούμενων προγραμμάτων…</string>
     <string name="tvv_sem_resposta">Ο διακομιστής δεν απάντησε. Δοκιμάστε ξανά σε λίγο.</string>
