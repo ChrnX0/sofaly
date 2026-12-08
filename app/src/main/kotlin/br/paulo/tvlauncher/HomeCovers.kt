@@ -110,10 +110,10 @@ internal fun MainActivity.preencherContinuar() {
         // Plugins (degrau 3, PluginsTv): desenha já com os cartões da última leitura e só redesenha se mudaram. Sem
         // plugin permitido, cartoes() volta na hora; com plugin, cada um tem 2 s de prazo (aqui, fora da tela).
         val novos = PluginsTv.cartoes(this)
-        if (novos != cartoesPlugin) {
+        if (novos != deFora.plugins) {
             // Imagens dos cartões v2: lidas aqui, fora da tela, antes de trocar a lista (a HOME só desenha o que já tem).
-            imagensPlugin = novos.mapNotNull { c -> c.imagem?.let { u -> (imagensPlugin[c.pacote + "|" + u] ?: PluginsTv.imagem(this, c))?.let { c.pacote + "|" + u to it } } }.toMap()
-            cartoesPlugin = novos; ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo, ultimoEm) }
+            deFora.imagensPlugin = novos.mapNotNull { c -> c.imagem?.let { u -> (deFora.imagensPlugin[c.pacote + "|" + u] ?: PluginsTv.imagem(this, c))?.let { c.pacote + "|" + u to it } } }.toMap()
+            deFora.plugins = novos; ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo, ultimoEm) }
         }
         carregarArte(IconeApp.Tipo.FILMES, filme)
         carregarArte(IconeApp.Tipo.SERIES, serie)

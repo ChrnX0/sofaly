@@ -33,7 +33,7 @@ import java.util.Locale
 /** Lê, na fila dos apps, o que o Continuar da cruz mostra além de TV/série/filme (HomeContinue, HOME passo 5). */
 internal fun MainActivity.lerContinuarCruz() {
     val l = br.paulo.tvlauncher.home.HomeContinue.load(this, MainActivity.MIDIA_NO_CONTINUAR)
-    cartoesApps = l.appCards
+    deFora.apps = l.appCards
     continuarCruz.radio = l.radio
     continuarCruz.midiaPorApp = l.mediaByApp
     continuarCruz.assinados = l.followedPodcasts

@@ -99,7 +99,7 @@ internal fun MainActivity.arteDoItem(item: HomeCruz.Item) {
     // Plugin de fundo que pediu o foco (a arte do item vem dele): nome e pacote do item, nada mais.
     // Cartão de canal de outro app (TvContract): é um PROGRAMA, vai como "programa focado" (com o pôster); o resto, cartão.
     val programa = item.id.removePrefix(PREFIXO_CONTINUAR).takeIf { it.startsWith("card:") }?.removePrefix("card:")?.toLongOrNull()
-        ?.let { n -> cartoesApps.firstOrNull { it.id == n } }
+        ?.let { n -> deFora.apps.firstOrNull { it.id == n } }
     if (programa != null) (fundo as? WallpaperPluginView)?.focarPrograma(programa.titulo, null, programa.poster)
     else (fundo as? WallpaperPluginView)?.focar(item.nome, pacoteDoItem(item.id))
     if (capa.desligada) return
@@ -127,15 +127,15 @@ internal fun MainActivity.pacoteDoItem(id0: String): String? = id0.removePrefix(
     id.startsWith("app:") -> id.removePrefix("app:")
     id.startsWith("c:jogo:") -> id.removePrefix("c:jogo:")
     id.startsWith("c:midia:") -> id.removePrefix("c:midia:")
-    id.startsWith("card:") -> id.removePrefix("card:").toLongOrNull()?.let { n -> cartoesApps.firstOrNull { it.id == n }?.pacote }
+    id.startsWith("card:") -> id.removePrefix("card:").toLongOrNull()?.let { n -> deFora.apps.firstOrNull { it.id == n }?.pacote }
     else -> null
 } }
 
 /** Proposta B (AppShowcase): com um app escolhido que tem cartões, a vitrine dele; qualquer outro item, nada. */
 internal fun MainActivity.vitrineDoItem(item: HomeCruz.Item) {
-    val v = vitrine ?: return
+    val v = deFora.vitrine ?: return
     val p = pacoteDoItem(item.id) ?: return v.esconder()
-    v.mostrar(p, nomeDe(p), AppChannels.doApp(cartoesApps, p).take(AppChannels.MAX_VITRINE), item.icone)
+    v.mostrar(p, nomeDe(p), AppChannels.doApp(deFora.apps, p).take(AppChannels.MAX_VITRINE), item.icone)
 }
 
 
@@ -315,7 +315,7 @@ internal fun MainActivity.atualizarCruz() {
     // Barra única (24/11/2026): os cards de conteúdo (capas de filmes e episódios) entram sempre no fim do mundo do app,
     // como as fileiras do Projectivy; ◀ ▶ chegam neles e OK abre direto o título.
     fun cartoesColuna(k: CruzLogica.Categoria): List<HomeCruz.Item> =
-        AppChannels.intercalar(cartoesApps.filter { cd -> cd.pacote in porPacote &&
+        AppChannels.intercalar(deFora.apps.filter { cd -> cd.pacote in porPacote &&
             CategoriaApps.destino(cd.pacote, this@atualizarCruz.categoria(cd.pacote), false, escolhasCat[cd.pacote], catsFicha?.get(cd.pacote)) == k },
             AppChannels.MAX_NA_BARRA).map { cd ->
             HomeCruz.Item("card:${cd.id}", nomeDe(cd.pacote), CruzLogica.linhas(cd.titulo, cd.detalhe.takeIf { it.isNotBlank() }, cd.canal.takeIf { it.isNotBlank() }),
@@ -494,9 +494,9 @@ internal fun MainActivity.atualizarCruz() {
  * imagem do próprio plugin, ela vira o ícone; sem, o ícone de plugin da Sofaly. Quem desenha é a HOME.
  */
 internal fun MainActivity.itensDePlugin(m: PluginCartao.Mundo): List<HomeCruz.Item> =
-    cartoesPlugin.withIndex().filter { it.value.mundo == m }.map { (i, p) ->
+    deFora.plugins.withIndex().filter { it.value.mundo == m }.map { (i, p) ->
         val id = "plugin:${p.pacote}:$i"
         HomeCruz.Item(id, p.titulo.ifEmpty { p.valor },
             if (p.titulo.isEmpty()) p.detalhe else listOf(p.valor, p.detalhe).filter { it.isNotEmpty() }.joinToString(" · "),
-            p.imagem?.let { imagensPlugin[p.pacote + "|" + it] } ?: icCruz(id, IconeCruz.Tipo.PLUGIN), { PluginsTv.abrir(this, p) })
+            p.imagem?.let { deFora.imagensPlugin[p.pacote + "|" + it] } ?: icCruz(id, IconeCruz.Tipo.PLUGIN), { PluginsTv.abrir(this, p) })
     }
