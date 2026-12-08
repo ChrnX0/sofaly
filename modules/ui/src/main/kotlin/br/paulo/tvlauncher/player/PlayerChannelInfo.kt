@@ -35,7 +35,9 @@ internal fun PlayerActivity.carregar() {
     recarregandoGuia = true   // o guia já vem logo abaixo: a troca de canal não dispara outro download junto
     Fundo.rodar {
         val t0 = android.os.SystemClock.elapsedRealtime()
-        val lidos = PlayerCarga.canais(this)   // "lidos", não "lista": lista é a tela de canais
+        // Abre com a lista do cache mesmo vencida e atualiza depois, em segundo plano (#1595: baixar parava a abertura por segundos).
+        val vencida = PlayerCarga.listaVencida(this)
+        val lidos = PlayerCarga.canais(this, aceitarVencida = true)   // "lidos", não "lista": lista é a tela de canais
         android.util.Log.i("TvLauncher.Player", "carregar: ${lidos.size} canais em ${android.os.SystemClock.elapsedRealtime() - t0} ms")   // #1595: onde vai a espera do "Carregando os canais…"
         PlayerArmazem.migrarIdsAntigos(this, lidos)   // player-8: favoritos com a URL como id viram o id estável
         val perfil = Perfil.chaveDados(this)
@@ -72,6 +74,11 @@ internal fun PlayerActivity.carregar() {
         // O guia vem depois: pode levar alguns segundos (arquivo grande) e o canal já está tocando.
         val g = PlayerCarga.guia(this, lidos)
         tela.post { recarregandoGuia = false; if (!isDestroyed) usarGuia(g) }
+        // Lista vencida: baixa a nova agora que o canal já toca; só troca se algo mudou (mesmos ids na mesma ordem = nada a fazer).
+        if (vencida) {
+            val novos = PlayerCarga.canais(this)
+            if (novos.map { it.id } != lidos.map { it.id }) tela.post { if (!isDestroyed) { canais = novos; refiltrar() } }
+        }
     }
 }
 
