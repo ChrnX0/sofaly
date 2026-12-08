@@ -2,7 +2,7 @@
 <!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
 <resources>
     <string name="listas_termos_titulo">목록을 추가하기 전에</string>
-    <string name="listas_termos_texto">Sofaly는 플레이어일 뿐입니다. 채널, 영화, 시리즈를 제공하거나 포함하거나 판매하지 않으며, 어떤 콘텐츠 제공업체와도 제휴하지 않습니다. 시청할 권리가 있는 목록과 소스만 추가하세요. 그에 대한 책임은 본인에게 있습니다. 콘텐츠를 신고하려면 스토어의 Sofaly 페이지에 있는 지원 연락처를 이용하세요.</string>
+    <string name="listas_termos_texto">Sofaly는 플레이어일 뿐입니다. 채널, 영화, 시리즈를 제공하거나 포함하거나 판매하지 않으며, 어떤 콘텐츠 제공업체와도 제휴하지 않습니다. 시청할 권리가 있는 목록과 소스만 추가하세요. 그에 대한 책임은 본인에게 있습니다.</string>
     <string name="listas_termos_sim">동의합니다</string>
     <string name="listas_termos_nao">나중에</string>
 </resources>

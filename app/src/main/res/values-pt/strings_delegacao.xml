@@ -6,6 +6,6 @@
     <string name="dd_sub">Toque num app para delegar ou tirar os escopos dele.</string>
     <string name="dd_delegado">delegado</string>
     <string name="dd_livre">não delegado</string>
-    <string name="dd_sem_dono">Esta TV não tem o Sofaly como Device Owner, então não há o que delegar.</string>
+    <string name="dd_sem_dono">Esta TV não tem a Sofaly como Device Owner, então não há o que delegar.</string>
     <string name="dd_falhou">O Android recusou a mudança.</string>
 </resources>

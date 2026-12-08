@@ -2,7 +2,7 @@
 <!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
 <resources>
     <string name="listas_termos_titulo">Bevor du eine Liste hinzufügst</string>
-    <string name="listas_termos_texto">Sofaly ist nur ein Player. Sie bietet keine Sender, Filme oder Serien an, enthält und verkauft keine und ist mit keinem Inhalteanbieter verbunden. Füge nur Listen und Quellen hinzu, die du ansehen darfst; du bist dafür verantwortlich. Um Inhalte zu melden, nutze den Support-Kontakt auf der Sofaly-Seite im Store.</string>
+    <string name="listas_termos_texto">Sofaly ist nur ein Player. Sie bietet keine Sender, Filme oder Serien an, enthält und verkauft keine und ist mit keinem Inhalteanbieter verbunden. Füge nur Listen und Quellen hinzu, die du ansehen darfst; du bist dafür verantwortlich.</string>
     <string name="listas_termos_sim">Ich stimme zu</string>
     <string name="listas_termos_nao">Nicht jetzt</string>
 </resources>

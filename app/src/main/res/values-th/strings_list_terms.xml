@@ -2,7 +2,7 @@
 <!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
 <resources>
     <string name="listas_termos_titulo">ก่อนเพิ่มรายการ</string>
-    <string name="listas_termos_texto">Sofaly เป็นเพียงเครื่องเล่น ไม่ได้ให้ รวม หรือขายช่อง ภาพยนตร์ หรือซีรีส์ และไม่ได้เกี่ยวข้องกับผู้ให้บริการเนื้อหารายใด เพิ่มเฉพาะรายการและแหล่งที่คุณมีสิทธิ์รับชมเท่านั้น และคุณเป็นผู้รับผิดชอบ หากต้องการรายงานเนื้อหา ให้ใช้ช่องทางติดต่อฝ่ายสนับสนุนในหน้า Sofaly บนสโตร์</string>
+    <string name="listas_termos_texto">Sofaly เป็นเพียงเครื่องเล่น ไม่ได้ให้ รวม หรือขายช่อง ภาพยนตร์ หรือซีรีส์ และไม่ได้เกี่ยวข้องกับผู้ให้บริการเนื้อหารายใด เพิ่มเฉพาะรายการและแหล่งที่คุณมีสิทธิ์รับชมเท่านั้น และคุณเป็นผู้รับผิดชอบ</string>
     <string name="listas_termos_sim">ฉันยอมรับ</string>
     <string name="listas_termos_nao">ไม่ใช่ตอนนี้</string>
 </resources>

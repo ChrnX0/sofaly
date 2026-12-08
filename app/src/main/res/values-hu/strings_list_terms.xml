@@ -2,7 +2,7 @@
 <!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
 <resources>
     <string name="listas_termos_titulo">Mielőtt listát adnál hozzá</string>
-    <string name="listas_termos_texto">A Sofaly csak egy lejátszó. Nem biztosít, nem tartalmaz és nem árul csatornákat, filmeket vagy sorozatokat, és nem áll kapcsolatban egyetlen tartalomszolgáltatóval sem. Csak olyan listákat és forrásokat adj hozzá, amelyeket jogod van nézni; ezekért te felelsz. Tartalom bejelentéséhez használd a Sofaly áruházi oldalán található támogatási elérhetőséget.</string>
+    <string name="listas_termos_texto">A Sofaly csak egy lejátszó. Nem biztosít, nem tartalmaz és nem árul csatornákat, filmeket vagy sorozatokat, és nem áll kapcsolatban egyetlen tartalomszolgáltatóval sem. Csak olyan listákat és forrásokat adj hozzá, amelyeket jogod van nézni; ezekért te felelsz.</string>
     <string name="listas_termos_sim">Elfogadom</string>
     <string name="listas_termos_nao">Most nem</string>
 </resources>

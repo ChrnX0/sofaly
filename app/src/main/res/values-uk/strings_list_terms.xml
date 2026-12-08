@@ -2,7 +2,7 @@
 <!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
 <resources>
     <string name="listas_termos_titulo">Перш ніж додати список</string>
-    <string name="listas_termos_texto">Sofaly — це лише програвач. Він не надає, не містить і не продає канали, фільми чи серіали та не пов’язаний з жодним постачальником контенту. Додавайте лише списки й джерела, які ви маєте право дивитися; відповідальність за них несете ви. Щоб поскаржитися на контент, скористайтеся контактом підтримки на сторінці Sofaly в магазині.</string>
+    <string name="listas_termos_texto">Sofaly — це лише програвач. Він не надає, не містить і не продає канали, фільми чи серіали та не пов’язаний з жодним постачальником контенту. Додавайте лише списки й джерела, які ви маєте право дивитися; відповідальність за них несете ви.</string>
     <string name="listas_termos_sim">Погоджуюсь</string>
     <string name="listas_termos_nao">Не зараз</string>
 </resources>

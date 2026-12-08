@@ -2,7 +2,7 @@
 <!-- Termos antes de cadastrar uma lista de canais (Play completa, 07/12/2026): ListasTermosActivity. -->
 <resources>
     <string name="listas_termos_titulo">Sebelum menambahkan daftar</string>
-    <string name="listas_termos_texto">Sofaly hanyalah pemutar. Sofaly tidak menyediakan, menyertakan, atau menjual saluran, film, atau serial, dan tidak berafiliasi dengan penyedia konten mana pun. Tambahkan hanya daftar dan sumber yang berhak Anda tonton; Anda bertanggung jawab atasnya. Untuk melaporkan konten, gunakan kontak dukungan di halaman Sofaly di toko.</string>
+    <string name="listas_termos_texto">Sofaly hanyalah pemutar. Sofaly tidak menyediakan, menyertakan, atau menjual saluran, film, atau serial, dan tidak berafiliasi dengan penyedia konten mana pun. Tambahkan hanya daftar dan sumber yang berhak Anda tonton; Anda bertanggung jawab atasnya.</string>
     <string name="listas_termos_sim">Saya setuju</string>
     <string name="listas_termos_nao">Nanti saja</string>
 </resources>
