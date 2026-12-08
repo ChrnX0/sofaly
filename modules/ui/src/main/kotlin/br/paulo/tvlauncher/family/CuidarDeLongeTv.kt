@@ -352,7 +352,7 @@ object CuidarDeLongeTv {
                 mudarEstado(app) { CuidarDeLonge.anotarMostrado(it, a.chave, agora) }
                 principal.post { abrir(app, MODO_ESTOU_BEM, a.chave) }
             }
-            // Build da Play: o "não ligou" automático só sai quando o plugin Extras pede (rodarNaoLigou), nunca sozinho.
+            // Build da Play: o "não ligou" automático não existe (o plugin Extras não vale na Play, ExtrasPlugin.autorizado); só no APK do site.
             is CuidarDeLonge.Acao.AvisarNaoLigou -> if (permitido && (BuildConfig.CUIDAR_FAMILIA || pedidoDoExtras)) {
                 val costume = CuidarDeLonge.horaCostume(c, estado(app).ligadas, a.dia) ?: 0
                 val r = Avisos.enviarPara(app, c.aparelhos, "TV_NAO_LIGOU", app.getString(R.string.cuidar_push_nao_ligou_titulo),
