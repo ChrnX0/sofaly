@@ -24,7 +24,9 @@ podcast transcripts and Pro weather to their providers (keys stay server-side); 
   and "Alarms & reminders". Pairing needs the person to open Developer options; the 6-digit code is typed on Sofaly's
   own keypad or, after the Accessibility "Agree" notice, read from the Settings screen by the Accessibility service
   only during pairing (`PlayPolicy.Power.READ_PAIRING_CODE`). The code never leaves the TV.
-- Not in this build: installing APKs (no `REQUEST_INSTALL_PACKAGES`, no `pm install`), self-update (the store updates
+- Not in this build: installing APKs (no `REQUEST_INSTALL_PACKAGES`, no `pm install`; if someone asks to install a file
+  from the web panel, MCP or the curated store, Sofaly only opens the app's page in the TV's Play Store and the person installs it
+  there, no installer of ours is used), self-update (the store updates
   Sofaly), freezing other apps through the shell (`pm disable-user`). Only when Sofaly is the Device Owner can the person
   hide an app with the official `DevicePolicyManager.setApplicationHidden`, reversible from the same menu.
 
