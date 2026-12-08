@@ -106,7 +106,12 @@ class LauncherApp : Application() {
         if (android.os.Build.VERSION.SDK_INT >= 28 && getProcessName().endsWith(":migration")) return
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_ganchos")
         // Abertura a frio: o que a fila principal faz até o 1º quadro da HOME (só o processo principal desenha a HOME).
-        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) br.paulo.tvlauncher.observer.StartupTrace.vigiarFila()
+        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
+            br.paulo.tvlauncher.observer.StartupTrace.vigiarFila()
+            // Boot: o serviço de teclas lê o marcador da devolução antes de pedir a HOME (Home.conferirFrente). Abrir a prefs
+            // aqui começa a leitura do disco numa thread do sistema enquanto o resto do onCreate roda (não espera nada).
+            getSharedPreferences(br.paulo.tvlauncher.home.HomeHandoverRules.PREFS, MODE_PRIVATE)
+        }
         RegistroErros.instalar(this)
         br.paulo.tvlauncher.home.BottomBar.migrarParaBarraUnica(this)   // HOME só barra única (01/12/2026)
         br.paulo.tvlauncher.home.CardMenu.migrateLegacyBootApp(this)   // "Abrir ao ligar" do card vira "Ao ligar a TV" (03/12/2026)

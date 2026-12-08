@@ -116,6 +116,9 @@ class VigiaTeclasTest {
         val conferir = home.substringAfter("private fun conferirFrente(").substringBefore("s.rootInActiveWindow")
         assertTrue("a janela confere antes de perguntar a outro processo", conferir.contains("HomeDesvio.confereAoConectar("))
         assertTrue("o launcherx pelos eventos de uso vem antes da janela", conferir.contains("frentePeloUso(ctx)"))
+        // Reboot da v491473: o título acertou e o uso não; o uso só roda quando o título não decide.
+        assertTrue("o título vem antes dos eventos de uso",
+            conferir.indexOf("frentePeloTitulo(ctx, servico)") in 0 until conferir.indexOf("frentePeloUso(ctx)"))
     }
 
     @Test fun depoisDeInstalarSobeOAcessoDeForaSemEsperarOServico() {

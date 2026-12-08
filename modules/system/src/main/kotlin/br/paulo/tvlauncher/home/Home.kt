@@ -74,7 +74,10 @@ object Home {
         // Já pedida há pouco (o serviço pediu e agora chega o BOOT_COMPLETED): a nossa janela ainda não desenhou, o título
         // ativo ainda é o do Google e a conferência pediria de novo, tomando a fila principal antes do 1º quadro (v491381: 0,9 s).
         if (HomeDesvio.pediuHaPouco(agora, homePedidaEm)) return false
-        if (!segurarHome(ctx)) return false
+        // Reboot da v491473: daqui até home_segura passavam 690 ms; as duas marcas dizem se é o PackageManager ou a prefs.
+        val launcherxLigado = launcherxAtivo(ctx)
+        if (tentativa == 0) StartupTrace.marcar("home_launcherx_lido")
+        if (!HomeHandoverRules.seguraHome(launcherxLigado, devolvida(ctx))) return false
         if (tentativa == 0) StartupTrace.marcar("home_segura")
         val servico = TvAccessibility.service
         // Boot da Sala (08/12/2026): entre o serviço ligar e a HOME ser pedida passavam 2,0 s. rootInActiveWindow pergunta
@@ -84,14 +87,17 @@ object Home {
         // Reboot real da v491338: no boot os eventos de uso chegam ao system_server 9-13 s depois do resume, então o
         // caminho do uso quase nunca acerta ali. O título da janela ativa (getWindows) também vem do system_server, já
         // existe quando o serviço liga e não pergunta nada ao launcherx: se for o rótulo da HomeActivity dele, troca.
-        val peloUso = if (servico != null) frentePeloUso(ctx) else null
-        val peloTitulo = if (servico != null && peloUso != LAUNCHERX) frentePeloTitulo(ctx, servico) else null
-        val rapido = if (peloUso == LAUNCHERX) peloUso else peloTitulo
+        // Reboot da v491473: o título acertou e os eventos de uso não; o título vem primeiro e o uso (queryEvents lê
+        // arquivos do system_server) só roda quando o título não decide.
+        val peloTitulo = if (servico != null) frentePeloTitulo(ctx, servico) else null
+        if (tentativa == 0 && peloTitulo == null) StartupTrace.marcar("home_titulo_lido")
+        val peloUso = if (servico != null && peloTitulo == null) frentePeloUso(ctx) else null
+        val rapido = peloTitulo ?: peloUso?.takeIf { it == LAUNCHERX }
         val naFrente = rapido
             ?: servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
         if (tentativa == 0) StartupTrace.marcar(when {
-            peloUso == LAUNCHERX -> "home_frente_uso"
             peloTitulo == LAUNCHERX -> if (tituloDoTopo) "home_frente_titulo_topo" else "home_frente_titulo"
+            peloUso == LAUNCHERX -> "home_frente_uso"
             else -> "home_frente_janela"
         })
         when (HomeDesvio.aoConectar(agora, conferirAoConectarAte, servico != null, naFrente, tentativa)) {
