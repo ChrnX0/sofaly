@@ -16,7 +16,11 @@ object CruzOnda3 {
     const val CHAVE_QUEM = "cruz_quem"
     const val CHAVE_PARAVER = "cruz_paraver"   // cartão "Para ver" em Assistir (08/12/2026); ligado de fábrica
 
-    fun ligado(ctx: Context, chave: String) = Extras.numero(ctx, chave, 1) != 0
+    const val CHAVE_OUTROS = "cruz_outros"     // cartão "Continuar" dos outros apps (Watch Next); DESLIGADO de fábrica (Paulo, 22/11/2026)
+
+    /** Padrão de cada chave: todas ligadas de fábrica, menos o "Continuar" dos outros apps. */
+    fun padrao(chave: String) = if (chave == CHAVE_OUTROS) 0 else 1
+    fun ligado(ctx: Context, chave: String) = Extras.numero(ctx, chave, padrao(chave)) != 0
     fun alternar(ctx: Context, chave: String) = Extras.definirNumero(ctx, chave, if (ligado(ctx, chave)) 0 else 1)
 
     // ---- tempo até a home escurecer

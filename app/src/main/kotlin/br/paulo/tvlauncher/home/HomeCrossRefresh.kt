@@ -237,7 +237,7 @@ internal fun MainActivity.atualizarCruz() {
             icCruz("paraver", IconeCruz.Tipo.SOFA), { abrirCatalogo(if (pv.serie) SeriesActivity::class.java else FilmesActivity::class.java, paraVer = true) })
     }
     // "Continuar assistindo" dos outros apps (Watch Next): o primeiro que parou no meio e a barra de quanto já viu; OK abre o app.
-    capasDaHome.outros?.takeIf { CruzOnda3.ligado(this, CruzOnda3.CHAVE_PARAVER) }?.let { o ->
+    capasDaHome.outros?.takeIf { CruzOnda3.ligado(this, CruzOnda3.CHAVE_OUTROS) }?.let { o ->
         assistir += HomeCruz.Item("outros", getString(R.string.rede_continuar),
             CruzLogica.linhas(o.cartao.programa.titulo, o.app), icCruz("outros", IconeCruz.Tipo.ASSISTIR), { abrir(o.cartao.programa.pacote) },
             progresso = o.cartao.progresso.takeIf { it >= 0 }?.let { it / 100f })

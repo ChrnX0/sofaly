@@ -89,6 +89,8 @@
     <string name="cruz_paraver">İzlenecekler</string>
     <string name="cruz_paraver_n">%1$d izlenecek</string>
     <string name="cruz_paraver_cfg">İzlenecekler kartı</string>
-    <string name="cruz_paraver_cfg_det">İzle satırında en son izlemek için kaydettiğiniz yapımı gösterir. Diğer uygulamalarda yarım bıraktığınız yapımları da gösterir</string>
+    <string name="cruz_paraver_cfg_det">İzle satırında en son izlemek için kaydettiğiniz yapımı gösterir</string>
+    <string name="cruz_outros_cfg">Diğer uygulamalardan devam et</string>
+    <string name="cruz_outros_cfg_det">İzle satırında diğer uygulamalarda yarım bıraktığınız yapımları gösterir</string>
     <string name="ra_zapear">İstasyon: %1$s</string>
 </resources>

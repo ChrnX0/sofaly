@@ -89,6 +89,8 @@
     <string name="cruz_paraver">À voir</string>
     <string name="cruz_paraver_n">%1$d à voir</string>
     <string name="cruz_paraver_cfg">Carte À voir</string>
-    <string name="cruz_paraver_cfg_det">Affiche le dernier titre mis de côté à voir, dans la rangée Regarder. Affiche aussi ce que vous avez laissé en cours dans d’autres applis</string>
+    <string name="cruz_paraver_cfg_det">Affiche le dernier titre mis de côté à voir, dans la rangée Regarder</string>
+    <string name="cruz_outros_cfg">Reprendre depuis d’autres applis</string>
+    <string name="cruz_outros_cfg_det">Affiche dans la rangée Regarder ce que vous avez laissé en cours dans d’autres applis</string>
     <string name="ra_zapear">Station : %1$s</string>
 </resources>

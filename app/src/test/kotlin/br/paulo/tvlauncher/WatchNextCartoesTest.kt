@@ -2,8 +2,10 @@ package br.paulo.tvlauncher
 
 import android.database.MatrixCursor
 import android.media.tv.TvContract.WatchNextPrograms as W
+import br.paulo.tvlauncher.home.CruzOnda3
 import br.paulo.tvlauncher.home.WatchNextTv
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,17 +57,19 @@ class WatchNextCartoesTest {
         assertEquals(12, WatchNextTv.cartoesContinuar(todos, "x").size)
     }
 
-    /** A HOME liga a lógica à cruz de Assistir: mesma chave do "Para ver", fora do modo infantil, e o OK abre o app do programa. */
+    /** A HOME liga a lógica à cruz de Assistir: chave própria (desligada de fábrica), fora do modo infantil, e o OK abre o app do programa. */
     @Test fun aHomeLigaOCartaoAChaveDoParaVer() {
         val covers = CodeSource.file("HomeContinueLoad.kt").readText()
         val refresh = CodeSource.file("HomeCrossRefresh.kt").readText()
         val bloco = covers.substringAfter("capasDaHome.outros = ").substringBefore("}.getOrNull() else null")
         assertTrue(bloco.contains("!continuarCruz.infantil"))
-        assertTrue(bloco.contains("CruzOnda3.CHAVE_PARAVER"))
+        assertTrue(bloco.contains("CruzOnda3.CHAVE_OUTROS"))
         assertTrue(bloco.contains("cartoesContinuar("))
         val item = refresh.substringAfter("capasDaHome.outros?.").substringBefore("val pendrives")
-        assertTrue(item.contains("CruzOnda3.CHAVE_PARAVER"))
+        assertTrue(item.contains("CruzOnda3.CHAVE_OUTROS"))
         assertTrue(item.contains("abrir(o.cartao.programa.pacote)"))
         assertTrue(item.contains("assistir +="))
+        assertEquals(0, CruzOnda3.padrao(CruzOnda3.CHAVE_OUTROS))   // 22/11: "Continuar" fica DESLIGADO de fábrica
+        assertTrue(CruzOnda3.padrao(CruzOnda3.CHAVE_PARAVER) != 0)
     }
 }

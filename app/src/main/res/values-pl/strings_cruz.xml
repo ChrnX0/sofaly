@@ -89,6 +89,8 @@
     <string name="cruz_paraver">Do obejrzenia</string>
     <string name="cruz_paraver_n">%1$d do obejrzenia</string>
     <string name="cruz_paraver_cfg">Karta Do obejrzenia</string>
-    <string name="cruz_paraver_cfg_det">Pokazuje ostatni zapisany do obejrzenia tytuł w wierszu Oglądaj. Pokazuje też to, co przerwano w innych aplikacjach</string>
+    <string name="cruz_paraver_cfg_det">Pokazuje ostatni zapisany do obejrzenia tytuł w wierszu Oglądaj</string>
+    <string name="cruz_outros_cfg">Kontynuuj z innych aplikacji</string>
+    <string name="cruz_outros_cfg_det">Pokazuje w wierszu Oglądaj to, co przerwano w innych aplikacjach</string>
     <string name="ra_zapear">Stacja: %1$s</string>
 </resources>

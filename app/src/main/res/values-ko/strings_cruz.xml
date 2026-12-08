@@ -89,6 +89,8 @@
     <string name="cruz_paraver">나중에 볼 것</string>
     <string name="cruz_paraver_n">%1$d개 대기 중</string>
     <string name="cruz_paraver_cfg">나중에 볼 카드</string>
-    <string name="cruz_paraver_cfg_det">시청 줄에 마지막으로 저장한 작품을 표시합니다. 다른 앱에서 보던 작품도 표시합니다</string>
+    <string name="cruz_paraver_cfg_det">시청 줄에 마지막으로 저장한 작품을 표시합니다</string>
+    <string name="cruz_outros_cfg">다른 앱에서 이어보기</string>
+    <string name="cruz_outros_cfg_det">시청 줄에 다른 앱에서 보던 작품을 표시합니다</string>
     <string name="ra_zapear">방송국: %1$s</string>
 </resources>

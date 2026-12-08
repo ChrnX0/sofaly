@@ -89,6 +89,8 @@
     <string name="cruz_paraver">Посмотреть позже</string>
     <string name="cruz_paraver_n">%1$d в списке</string>
     <string name="cruz_paraver_cfg">Карточка «Посмотреть позже»</string>
-    <string name="cruz_paraver_cfg_det">Показывает последнее сохранённое для просмотра название в разделе «Смотреть». Также показывает то, что вы не досмотрели в других приложениях</string>
+    <string name="cruz_paraver_cfg_det">Показывает последнее сохранённое для просмотра название в разделе «Смотреть»</string>
+    <string name="cruz_outros_cfg">Продолжить из других приложений</string>
+    <string name="cruz_outros_cfg_det">Показывает в разделе «Смотреть», что вы не досмотрели в других приложениях</string>
     <string name="ra_zapear">Станция: %1$s</string>
 </resources>
