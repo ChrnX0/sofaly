@@ -72,6 +72,12 @@ class LauncherApp : Application() {
         DebugStrictMode.install()
     }
 
+    /** Processo aberto no boot? Relógio dentro da janela do boot e BOOT_COUNT lido (uma leitura do Settings, ~1 ms). */
+    private fun bootNovo(): Boolean =
+        android.os.SystemClock.elapsedRealtime() < br.paulo.tvlauncher.home.HomeDesvio.JANELA_BOOT_MS &&
+            try { android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1) >= 0 }
+            catch (_: Exception) { false }
+
     override fun onCreate() {
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_onCreate")   // abertura a frio em etapas (EXTRAS abertura)
         super.onCreate()
@@ -109,8 +115,11 @@ class LauncherApp : Application() {
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
             br.paulo.tvlauncher.observer.StartupTrace.vigiarFila()
             // Boot: a nossa HOME já, sem esperar o serviço de teclas ligar (~2 s depois daqui). Fora da fila principal: o
-            // pedido leva 0,4-0,9 s no boot. Os ganchos (TvOwner) já estão ligados aqui.
-            br.paulo.tvlauncher.Fundo.rodar("home-cedo") { br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) }
+            // pedido leva 0,4-0,9 s no boot. Os ganchos (TvOwner) já estão ligados aqui. A tarefa só nasce num processo
+            // aberto no boot (relógio dentro da janela e BOOT_COUNT legível): no caso comum (reinício do launcher) e nos
+            // testes Robolectric (sem BOOT_COUNT) ela nem existe. Criada em todo onCreate, a suíte JVM ficou vermelha
+            // (5 testes que esperam trabalho de fundo venceram o prazo, 08/12).
+            if (bootNovo()) br.paulo.tvlauncher.Fundo.rodar("home-cedo") { br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) }
             // Boot: o serviço de teclas lê o marcador da devolução antes de pedir a HOME (Home.conferirFrente). Abrir a prefs
             // aqui começa a leitura do disco numa thread do sistema enquanto o resto do onCreate roda (não espera nada).
             getSharedPreferences(br.paulo.tvlauncher.home.HomeHandoverRules.PREFS, MODE_PRIVATE)
