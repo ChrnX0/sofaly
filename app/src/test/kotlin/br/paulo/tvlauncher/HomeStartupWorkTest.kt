@@ -1,0 +1,37 @@
+package br.paulo.tvlauncher
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Os serviços que a HOME liga ao ser criada moram em HomeStartupWork (refatoração G, 08/12/2026); o onCreate só chama. */
+class HomeStartupWorkTest {
+    private val home get() = CodeSource.file("MainActivity.kt").readText()
+    private val abrir get() = CodeSource.file("HomeStartupWork.kt").readText()
+    private val onCreate get() = home.substringAfter("override fun onCreate(savedInstanceState").substringBefore("override fun onConfigurationChanged(")
+    private val ordem = listOf("Privilegio.religarAcessibilidade(this)", "Privilegio.vigiarDepuracaoSemFio(this)", "PrivilegioDO.aplicar(this)",
+        "PainelWeb.ajustar(this)", "RelayTv.ajustar(this)", "HistoricoRede.iniciar(this)", "AutoDesligar.iniciar(this)",
+        "AcordarComLg.iniciar(this)", "if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(this)", "GuardiaoShizuku.vigiar(this)",
+        "GuardiaoShizuku.garantir(this, \"launcher abriu\")", "BoasVindasActivity.talvezMostrar(this)", "VindoDoProjectivyActivity.talvezMostrar(this)")
+
+    @Test fun oOnCreateChamaNoMesmoPonto() {
+        val c = onCreate
+        for (x in ordem) assertFalse("$x voltou ao onCreate (vai em HomeStartupWork)", c.contains(x))
+        assertEquals(1, Regex("""servicosAoAbrir\(\)""").findAll(c).count())
+        // Mesmo ponto de antes: depois da tela montada e do fundo da janela, logo antes da última marca do StartupTrace.
+        assertTrue(c.indexOf("setContentView(montarTela())") < c.indexOf("servicosAoAbrir()"))
+        assertTrue(c.indexOf("window.setBackgroundDrawable(null)") < c.indexOf("servicosAoAbrir()"))
+        assertEquals("servicosAoAbrir()", c.substringBefore("StartupTrace.marcar(\"home_onCreate_fim\")").trimEnd()
+            .substringBeforeLast("\n").substringAfterLast("\n").trim().substringBefore("   //"))
+        // O desvio para o modo seguro sai antes, como sempre: a HOME mínima não liga nada disto.
+        assertTrue(c.indexOf("if (ModoSeguro.desviar(this)) { desviadaParaSegura = true; return }") < c.indexOf("servicosAoAbrir()"))
+    }
+
+    @Test fun osServicosGuardamAOrdem() {
+        val a = abrir
+        val pos = ordem.map { a.indexOf(it) }
+        assertTrue("faltou: ${ordem.filterIndexed { i, _ -> pos[i] < 0 }}", pos.all { it >= 0 })
+        assertEquals(pos.sorted(), pos)
+    }
+}
