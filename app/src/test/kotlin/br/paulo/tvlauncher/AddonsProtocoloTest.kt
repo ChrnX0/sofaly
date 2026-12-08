@@ -27,6 +27,17 @@ class AddonsProtocoloTest {
             assertFalse(ruim, AddonsProtocolo.urlDeMidiaPermitida(ruim))
     }
 
+    @Test fun urlDeStreamNaoVaiParaATailnetNemCgnat() {
+        // 100.64.0.0/10 (Tailscale/CGNAT): do primeiro ao último endereço, e nas formas curta, hexa e decimal.
+        for (ruim in listOf("http://100.64.0.1/v", "http://100.100.100.100/v", "http://100.127.255.254:8080/v", "https://100.101.2.3/v",
+            "http://user:pw@100.64.0.1/v", "http://0x64.0x40.1.1/v", "http://1685454081/v"))
+            assertFalse(ruim, AddonsProtocolo.urlDeMidiaPermitida(ruim))
+        // Vizinhas da faixa continuam públicas.
+        for (ok in listOf("http://100.63.255.255/v", "http://100.128.0.1/v", "http://100.0.0.1/v", "https://cdn.exemplo.invalid/v"))
+            assertTrue(ok, AddonsProtocoloUrlOk(ok))
+    }
+    private fun AddonsProtocoloUrlOk(u: String) = AddonsProtocolo.urlDeMidiaPermitida(u)
+
     @Test fun fontesELegendasDeAddonNaoApontamParaDentroDeCasa() {
         val fontes = AddonsProtocolo.lerFontes("""{"streams":[
             {"url":"http://192.168.1.1/admin"},{"url":"file:///etc/passwd"},{"url":"http://localhost:8080/painel"},
