@@ -62,7 +62,9 @@ class AvisoChuvaTest {
     @Test fun duracaoPresaAsOpcoes() {
         assertEquals(30, Recado.duracao(30))
         assertEquals(300, Recado.duracao(300))
-        assertEquals(60, Recado.duracao(9999))
+        assertEquals("cena com recado de 8 s (Revisão 07/12)", 8, Recado.duracao(8))
+        assertEquals(300, Recado.duracao(9999))
+        assertEquals(5, Recado.duracao(1))
         assertEquals(60, Recado.duracao(null))
     }
 }
