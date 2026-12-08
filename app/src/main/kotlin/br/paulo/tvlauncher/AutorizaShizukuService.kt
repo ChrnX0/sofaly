@@ -40,16 +40,27 @@ class AutorizaShizukuService : AccessibilityService() {
     companion object {
         /** O serviço ligado, para quem precisa de uma janela de acessibilidade (ver PareamentoNaTv). null = desligado. */
         @Volatile var instancia: AutorizaShizukuService? = null
+        /** Teto da espera pelo 1º quadro da HOME antes de ligar painel, MCP e vigias (tela apagada: a HOME não desenha). */
+        const val ESPERA_HOME_MS = 3_000L
     }
 
     override fun onServiceConnected() {
         super.onServiceConnected(); instancia = this
         br.paulo.tvlauncher.observer.StartupTrace.marcar("a11y_inicio")   // abertura a frio: o serviço religa no mesmo fio da HOME
+        // Boot ou depois de instalar: a HOME do Google abriu antes de nós (08/12/2026). Primeiro de tudo: a nossa HOME só
+        // nasce quando esta fila esvazia, então o resto (1,2 s no boot da Sala) espera o 1º quadro dela, até 3 s.
+        if (Home.aoConectarServico(this)) {
+            br.paulo.tvlauncher.observer.StartupTrace.marcar("a11y_home_pedida")
+            br.paulo.tvlauncher.observer.AfterFirstFrame.run(ESPERA_HOME_MS) { if (instancia === this) ligarResto() }
+        } else ligarResto()
+    }
+
+    /** O que o serviço liga ao conectar, menos a HOME (ver onServiceConnected). */
+    private fun ligarResto() {
         // O sistema religa este serviço sempre que o processo do launcher sobe de novo (reinício, restauração de
         // backup, falta de memória), mesmo sem a HOME na frente. Então é daqui que o painel no navegador volta.
         PainelWeb.ajustar(this)
         McpServidor.ajustar(this); TunelTailscale.ajustar(this)   // MCP pela internet (se ligado)
-        Home.aoConectarServico(this)   // boot ou depois de instalar: a HOME do Google abriu antes de nós (08/12/2026)
         AvisoChuva.vigiar(this)   // aviso de chuva por cima de qualquer tela (a cada 30 min, só com a tela acesa)
         HistoricoRede.iniciar(this)   // histórico de rede (para o painel) e o "desligar sozinha": também voltam daqui
         AutoDesligar.iniciar(this)

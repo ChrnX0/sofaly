@@ -60,7 +60,14 @@ class VigiaTeclasTest {
         for (x in listOf("McpServidor.ajustar", "TunelTailscale.ajustar", "PainelWeb.ajustar", "RelayTv.ajustar",
                 "Privilegio.vigiarServicoTeclas"))
             assertTrue("$x precisa vir antes do segurarHome", antesDoSegurar.contains(x))
-        assertTrue(CodeSource.file("AutorizaShizukuService.kt").readText().contains("Home.aoConectarServico(this)"))
+        val servico = CodeSource.file("AutorizaShizukuService.kt").readText()
+        assertTrue(servico.contains("Home.aoConectarServico(this)"))
+        // Boot da Sala (08/12/2026): a HOME é pedida antes de painel/MCP/vigias, que esperam o 1º quadro dela.
+        val conectar = servico.substringAfter("override fun onServiceConnected()").substringBefore("private fun ligarResto()")
+        assertTrue("a HOME vem primeiro no onServiceConnected", conectar.contains("Home.aoConectarServico(this)"))
+        for (x in listOf("PainelWeb.ajustar", "McpServidor.ajustar", "AvisoChuva.vigiar"))
+            assertTrue("$x vai para o ligarResto, depois da HOME", !conectar.contains(x))
+        assertTrue(conectar.contains("AfterFirstFrame.run(ESPERA_HOME_MS)"))
         assertTrue(CodeSource.file("BootReceiver.kt").readText().contains("Home.aoConectarServico(context)"))
     }
 }

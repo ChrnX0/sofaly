@@ -30,7 +30,7 @@ object StartupTrace {
     }
 
     /** O 1º quadro da HOME: a última etapa da abertura a frio. */
-    fun primeiroQuadro() { marcar("home_1o_quadro"); fechada = true; pararFila() }
+    fun primeiroQuadro() { marcar("home_1o_quadro"); fechada = true; pararFila(); AfterFirstFrame.release() }
 
     /**
      * Abertura a frio, parte 2 (04/12/2026): entre o fim do onCreate do app e o da HOME havia 1,9 s sem etapa. Esta vigia

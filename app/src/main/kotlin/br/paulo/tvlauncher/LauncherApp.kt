@@ -156,6 +156,7 @@ class LauncherApp : Application() {
                 LeakWatch.aoDestruir(a)   // adb: EXTRAS --es o vazamentos
             }
         })
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_telas")   // boot da Sala: app_vigias -> app_pronto levou 1,2 s; estas marcas dizem onde (08/12/2026)
         // A IA na nuvem saiu em 05/11/2026: apaga a chave cifrada que ela tenha deixado (fora da thread da tela).
         Fundo.rodar("limpa-ia") { PedidoIa.apagarRestosDaNuvem(this) }
         // Celular como parceiro (24/11/2026): a Sofy percebe a troca de saída de som e passa a usar o atraso medido nela.
@@ -168,6 +169,7 @@ class LauncherApp : Application() {
         // Vigia do controle Bluetooth travado, em modo sombra: só registra (RemoteWatchRules). Só no processo principal.
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
             runCatching { br.paulo.tvlauncher.observer.RemoteWatch.start(this) { br.paulo.tvlauncher.privilege.SaudeAcesso.shellEsperado(it) } }
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_som_controle")
         // Backup noturno: reagenda a cada processo novo (uma atualização do app apaga os alarmes dele). Só no processo
         // principal (o player roda em ":player") e fora da thread da tela (lê preferências do disco).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
@@ -177,6 +179,7 @@ class LauncherApp : Application() {
             CobrancaPlay.atualizar(this)   // build da Play: confere com a loja o plano comprado (no-op no APK do site)
             ObserverTv.start(this)   // Observador (ObserverCore.kt): só neste processo os sensores publicam
             CompatibilidadeTv.vigiar(this)   // mede o "acordar" do relatório de compatibilidade (CompatibilidadeTv.kt)
+            br.paulo.tvlauncher.observer.StartupTrace.marcar("app_observador")
             // Ideias de 12/11/2026: lembretes reagendados (atualizar o app apaga os alarmes), aviso no celular de versão
             // nova e de erro novo, e a guarda de desempenho (anota a versão para comparar os quadros com a anterior).
             Fundo.rodar("ideias-12-11") { runCatching { IdeiasInicio.aoIniciar(this) } }
