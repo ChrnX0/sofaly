@@ -29,7 +29,7 @@ class PlayListingTest {
         val barreira = f.indexOf("if (!PlayPolicy.allowed(PlayPolicy.Power.INSTALL_APK, BuildConfig.PLAY)) return abrirFichaNaPlay")
         assertTrue("a Play abre a ficha antes de qualquer instalação", barreira in 0 until f.indexOf("PackageInstaller.SessionParams"))
         // a ficha nunca instala: o corpo dela não toca no instalador
-        val corpo = f.substring(f.indexOf("private fun abrirFichaNaPlay"), f.indexOf("fun instalar(ctx"))
+        val corpo = f.substring(f.indexOf("private fun abrirFichaNaPlay"), f.indexOf("Instala o APK que chega"))
         assertFalse(corpo.contains("PackageInstaller"))
         assertFalse(corpo.contains("pm install"))
     }
