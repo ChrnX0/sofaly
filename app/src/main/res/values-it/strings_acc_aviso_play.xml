@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly chiede al servizio di Accessibilità di: vedere i tasti del telecomando, così HOME apre Sofaly; vedere quale app è in primo piano (solo il nome), per blocchi con PIN, ora di dormire e limiti per i bambini; andare alla home o indietro e bloccare lo schermo. Solo quando lo chiedi tu: schermata, lettura del testo, tocco e scrittura. Legge anche il codice di abbinamento senza PC. Non salva né invia i tasti premuti. Disattivabile in qualsiasi momento nelle impostazioni di Accessibilità.</string>
+</resources>

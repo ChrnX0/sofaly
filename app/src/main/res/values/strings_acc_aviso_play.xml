@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly asks the Accessibility service to: see your remote’s key presses, so HOME opens Sofaly; see which app is in front (name only), for PIN locks, bedtime and kids’ limits; go to the home screen or back and lock the screen. Only when you ask: take a screenshot, read the screen text, tap and type. It also reads the pairing code in PC-free pairing. It does not store or send your key presses. Turn it off any time in Accessibility settings.</string>
+</resources>

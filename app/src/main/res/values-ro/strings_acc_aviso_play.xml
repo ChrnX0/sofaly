@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly cere serviciului de Accesibilitate să: vadă butoanele telecomenzii, ca HOME să deschidă Sofaly; vadă ce aplicație e în față (doar numele), pentru blocări cu PIN, ora de culcare și limite pentru copii; meargă la ecranul principal sau înapoi și să blocheze ecranul. Doar când ceri tu: captură de ecran, citirea textului, atingere și scriere. Citește și codul de asociere fără PC. Nu stochează și nu trimite apăsările. Poate fi oprit oricând în setările de Accesibilitate.</string>
+</resources>
