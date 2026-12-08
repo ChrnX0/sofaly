@@ -32,14 +32,40 @@ object PlayerEngine {
      * FontePastas, smb://, arq:// (Na rede e nuvem) e gravando:// (o canal que está gravando).
      * Com cabeçalhos (senha de addon), não segue redirecionamento para http: a senha iria em claro.
      */
-    fun data(ctx: Context, userAgent: String = USER_AGENT, headers: Map<String, String> = emptyMap(), readTimeoutMs: Int = 20_000): DataSource.Factory {
+    fun data(ctx: Context, userAgent: String = USER_AGENT, headers: Map<String, String> = emptyMap(), readTimeoutMs: Int = 20_000,
+             destinoAceito: ((String) -> Boolean)? = null): DataSource.Factory {
         val http = DefaultHttpDataSource.Factory()
             .setUserAgent(userAgent.ifEmpty { USER_AGENT })
             .setAllowCrossProtocolRedirects(headers.isEmpty())
             .setConnectTimeoutMs(10_000)
             .setReadTimeoutMs(readTimeoutMs)
             .setDefaultRequestProperties(headers)
-        return FontePastas.Fabrica(ctx, DefaultDataSource.Factory(ctx, http))
+        val fabrica = FontePastas.Fabrica(ctx, DefaultDataSource.Factory(ctx, http))
+        return if (destinoAceito == null) fabrica else DataSource.Factory { GuardaDeDestino(fabrica.createDataSource(), destinoAceito) }
+    }
+
+    /**
+     * Stream de add-on (08/12/2026, segurança por diferença): o `DefaultHttpDataSource` segue 3xx sozinho, então uma URL
+     * pública aprovada por `AddonsProtocolo.urlDeMidiaPermitida` podia redirecionar a TV para o roteador, uma câmera ou a
+     * tailnet. Depois do `open` o endereço FINAL ([getUri]) passa pelo mesmo filtro; recusado = fecha e falha, nada é tocado.
+     * Limite: o pedido já saiu para o destino (o corpo não é lido nem tocado); rebinding de DNS segue como limite conhecido.
+     * Só entra no player de add-on: servidor IPTV na rede de casa continua livre.
+     */
+    class GuardaDeDestino(private val upstream: DataSource, private val aceito: (String) -> Boolean) : DataSource {
+        override fun addTransferListener(t: androidx.media3.datasource.TransferListener) = upstream.addTransferListener(t)
+        override fun open(dataSpec: androidx.media3.datasource.DataSpec): Long {
+            val n = upstream.open(dataSpec)
+            val fim = upstream.uri?.toString()
+            if (fim != null && (fim.startsWith("http://", true) || fim.startsWith("https://", true)) && !aceito(fim)) {
+                runCatching { upstream.close() }
+                throw java.io.IOException("destino de redirecionamento recusado")
+            }
+            return n
+        }
+        override fun read(buffer: ByteArray, offset: Int, length: Int) = upstream.read(buffer, offset, length)
+        override fun getUri() = upstream.uri
+        override fun getResponseHeaders() = upstream.responseHeaders
+        override fun close() = upstream.close()
     }
 
     /**

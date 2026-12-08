@@ -140,6 +140,7 @@ class VodActivity : Activity() {
         private const val EXTRA_CABECALHOS = "cabecalhos"   // addons: User-Agent/Referer que o addon pediu
         internal const val EXTRA_ADDON_TIPO = "addon_tipo"  // addons: tipo e id do vídeo, para pedir legenda aos add-ons
         internal const val EXTRA_ADDON_ID = "addon_id"
+        private const val EXTRA_DE_ADDON = "de_addon"   // stream escolhido num add-on: o destino de redirect passa pelo filtro de URL
         // De quem é a escolha de áudio (Idioma): o filme, ou a SÉRIE inteira (o próximo episódio segue a mesma escolha).
         internal const val EXTRA_IDIOMA = "idioma"
         // O que procurar no OpenSubtitles (LegendaExterna): nome limpo, ano, e temporada/episódio nas séries.
@@ -231,7 +232,7 @@ class VodActivity : Activity() {
             act.startActivityForResult(Intent(act, VodActivity::class.java)
                 .putExtra(EXTRA_TIPO, if (episodio) TIPO_EPISODIO else TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo)
                 .putExtra(EXTRA_CHAVE_POS, chavePos).putExtra(EXTRA_CABECALHOS, b)
-                .putExtra(EXTRA_ADDON_TIPO, addonTipo).putExtra(EXTRA_ADDON_ID, addonId), codigo)
+                .putExtra(EXTRA_ADDON_TIPO, addonTipo).putExtra(EXTRA_ADDON_ID, addonId).putExtra(EXTRA_DE_ADDON, true), codigo)
         }
 
         /** "Continuar de onde parou?" vindo de outra TV da casa (degrau 4): o mesmo endereço, a partir de [posMs]. */
@@ -594,7 +595,8 @@ class VodActivity : Activity() {
         if (!reabrir) jaTocou = false
         // Motor único (PlayerEngine): o mesmo da TV ao vivo. Fontes (FontesPlayer): ASS crua para o libass; PGS/VobSub/DVB
         // com o Media3; AVI/WMV/RMVB/FLV antigo pelo libavformat.
-        val dados = PlayerEngine.data(this, headers = cabecalhos)
+        val dados = PlayerEngine.data(this, headers = cabecalhos,
+            destinoAceito = if (intent.getBooleanExtra(EXTRA_DE_ADDON, false)) AddonsProtocolo::urlDeMidiaPermitida else null)
         // 404/410 antes de tocar, 401 e 512 não são pedidos de novo pelo Media3 (VodLoadPolicy): a caixa vem na hora.
         val fontes = FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(VodLoadPolicy { jaTocou })
         val sel = SegundaLegenda.Seletor(this, segunda).also { seletor = it }
