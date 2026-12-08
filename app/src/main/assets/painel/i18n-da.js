@@ -2681,4 +2681,6 @@ traduzirPainelCom({T:{
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 installeret."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 kører som launcheren og læser dens data."],
 ["^Enviando\\ para\\ (.+?)…$","Sender til $1…"],
+["^Convite vence em (.+)$","Invitationen udløber $1"],
+["^Última semana: (.+)$","Sidste uge: $1"],
 ]});

@@ -2681,4 +2681,6 @@ traduzirPainelCom({T:{
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","تم تثبيت $1 $2."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","سيعمل $1 كمشغّل الواجهة ويقرأ بياناته."],
 ["^Enviando\\ para\\ (.+?)…$","جارٍ الإرسال إلى $1…"],
+["^Convite vence em (.+)$","تنتهي صلاحية الدعوة في $1"],
+["^Última semana: (.+)$","الأسبوع الماضي: $1"],
 ]});

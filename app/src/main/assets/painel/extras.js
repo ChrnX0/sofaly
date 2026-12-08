@@ -890,7 +890,7 @@ async function carregarCasa() {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'botao-secundario';
     b.textContent = acao === 'ver' ? 'Ver na TV' : acao === 'ligar' ? 'Rodar' : 'Ligar/desligar';   // ideia 52: câmera
     b.addEventListener('click', async () => {
-      try { await chamar('POST', '/api/extras/casa/acionar', { id: a.id, acao }); carregarCasa(); }
+      try { await chamar('POST', '/api/extras/casa/acionar', { id: a.id, acao }); carregarCasa().catch((e) => mostrar($('statusCasa'), textoErro(e))); }
       catch (e) { mostrar($('statusCasa'), textoErro(e)); }
     });
     linha.append(nome, b);
@@ -904,7 +904,7 @@ $('formCasa').addEventListener('submit', async (ev) => {
   try {
     if (await comPin('Home Assistant', 'Guardar o endereço e o token na TV?', 'Guardar',
       () => chamar('POST', '/api/extras/casa/config', { endereco, token }))) {
-      $('casaToken').value = ''; mostrar($('statusCasa'), 'Guardado.'); carregarCasa();
+      $('casaToken').value = ''; mostrar($('statusCasa'), 'Guardado.'); carregarCasa().catch((e) => mostrar($('statusCasa'), textoErro(e)));
     }
   } catch (e) { mostrar($('statusCasa'), textoErro(e)); }
 });
@@ -921,7 +921,7 @@ $('formCampainha').addEventListener('submit', async (ev) => {
 $('btnCasaEsquecer').addEventListener('click', async () => {
   try {
     if (await comPin('Esquecer', 'Apagar o endereço e o token do Home Assistant da TV?', 'Apagar',
-      () => chamar('POST', '/api/extras/casa/esquecer'))) carregarCasa();
+      () => chamar('POST', '/api/extras/casa/esquecer'))) carregarCasa().catch((e) => mostrar($('statusCasa'), textoErro(e)));
   } catch (e) { mostrar($('statusCasa'), textoErro(e)); }
 });
 

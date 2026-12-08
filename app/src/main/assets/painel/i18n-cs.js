@@ -2681,4 +2681,6 @@ traduzirPainelCom({T:{
 ["^(.+) (\\S*\\d\\S*) instalado\\.$","$1 $2 nainstalováno."],
 ["^(.+) vai rodar como o launcher e ler os dados dele\\.$","$1 poběží jako launcher a bude číst jeho data."],
 ["^Enviando\\ para\\ (.+?)…$","Odesílání na $1…"],
+["^Convite vence em (.+)$","Pozvánka vyprší $1"],
+["^Última semana: (.+)$","Minulý týden: $1"],
 ]});
