@@ -91,6 +91,7 @@ class PlayerGradeView(
         foco = agora
         janela = PlayerGrade.inicioFaixa(agora)
         visibility = VISIBLE
+        esconderDoLeitor(true)
         requestFocus()
         post { anunciar() }
         invalidate()
@@ -179,7 +180,31 @@ class PlayerGradeView(
         }
     }
 
-    fun fechar() { removeCallbacks(relogio); visibility = GONE }
+    fun fechar() { removeCallbacks(relogio); visibility = GONE; esconderDoLeitor(false) }
+
+    /**
+     * #1596: a grade cobre a lista de canais, mas o leitor de tela ainda via a lista inteira atrás (e o "faltam N min" que
+     * muda sozinho gerava aviso de mudança). Com a grade aberta, os irmãos dela saem da árvore do leitor; ao fechar voltam
+     * ao valor que tinham.
+     */
+    private var irmaosAntes: Map<View, Int>? = null
+    private fun esconderDoLeitor(esconder: Boolean) {
+        val pai = parent as? android.view.ViewGroup ?: return
+        if (esconder) {
+            if (irmaosAntes != null) return
+            val antes = HashMap<View, Int>()
+            for (i in 0 until pai.childCount) {
+                val v = pai.getChildAt(i)
+                if (v === this) continue
+                antes[v] = v.importantForAccessibility
+                v.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+            }
+            irmaosAntes = antes
+        } else {
+            irmaosAntes?.forEach { (v, valor) -> v.importantForAccessibility = valor }
+            irmaosAntes = null
+        }
+    }
 
     /** Saiu da janela com a grade aberta (player fechado, tela trocada): o relógio de 30 s para junto e volta ao reentrar. */
     override fun onDetachedFromWindow() { removeCallbacks(relogio); super.onDetachedFromWindow() }
