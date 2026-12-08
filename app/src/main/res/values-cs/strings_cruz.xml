@@ -89,6 +89,6 @@
     <string name="cruz_paraver">K zhlédnutí</string>
     <string name="cruz_paraver_n">%1$d k zhlédnutí</string>
     <string name="cruz_paraver_cfg">Karta K zhlédnutí</string>
-    <string name="cruz_paraver_cfg_det">Ukáže poslední titul, který jste si uložili ke zhlédnutí, v části Sledovat</string>
+    <string name="cruz_paraver_cfg_det">Ukáže poslední titul, který jste si uložili ke zhlédnutí, v části Sledovat. Také ukáže, co jste rozkoukali v jiných aplikacích</string>
     <string name="ra_zapear">Stanice: %1$s</string>
 </resources>

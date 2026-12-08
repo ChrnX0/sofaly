@@ -112,7 +112,12 @@ private fun MainActivity.asasSoIcones(esquerda: ViewGroup, direita: LinearLayout
         setTag(R.id.tingir_no_foco, true)   // no foco a moeda escurece como os outros ícones (era cinza sobre branco)
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }, 0, LinearLayout.LayoutParams(dp(22), dp(22)))
-    pilulas.cotacao.contentDescription = getString(R.string.hc_cotacao_rotulo)
+    // O leitor diz o valor (dólar, euro...) como faz com o clima e a data, não só o rótulo (#1601).
+    falaNaHora(pilulas.cotacao) {
+        pilulas.txtCotacao.text?.toString().orEmpty().trim().let { v ->
+            if (v.isEmpty()) getString(R.string.hc_cotacao_rotulo) else "${getString(R.string.hc_cotacao_rotulo)}: $v"
+        }
+    }
     // Data: o calendário com o número do dia; a data inteira vai para a Ilha.
     (direita.getChildAt(direita.childCount - 1) as? LinearLayout)?.let { data ->
         data.getChildAt(0)?.visibility = View.GONE

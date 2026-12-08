@@ -89,6 +89,6 @@
     <string name="cruz_paraver">Para ver</string>
     <string name="cruz_paraver_n">%1$d por ver</string>
     <string name="cruz_paraver_cfg">Tarjeta Para ver</string>
-    <string name="cruz_paraver_cfg_det">Muestra el último título que guardaste para ver en la fila Ver</string>
+    <string name="cruz_paraver_cfg_det">Muestra el último título que guardaste para ver en la fila Ver. También muestra lo que dejaste a medias en otras apps</string>
     <string name="ra_zapear">Emisora: %1$s</string>
 </resources>

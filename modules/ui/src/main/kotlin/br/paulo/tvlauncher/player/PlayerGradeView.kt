@@ -9,6 +9,7 @@ import android.text.TextPaint
 import android.text.TextUtils
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.player.Gravacoes
@@ -91,6 +92,7 @@ class PlayerGradeView(
         foco = agora
         janela = PlayerGrade.inicioFaixa(agora)
         visibility = VISIBLE
+        esconderIrmaosDoLeitor()
         requestFocus()
         post { anunciar() }
         invalidate()
@@ -179,10 +181,29 @@ class PlayerGradeView(
         }
     }
 
-    fun fechar() { removeCallbacks(relogio); visibility = GONE }
+    fun fechar() { removeCallbacks(relogio); visibility = GONE; devolverIrmaosAoLeitor() }
+
+    /**
+     * A grade é opaca e cobre a lista de canais, mas a lista continuava na árvore de acessibilidade: o leitor chegava
+     * a linhas invisíveis e os "faltam N min" de lá geravam eventos sem parar. Com a grade aberta, os irmãos dela
+     * (lista, detalhes, aviso) ficam fora do leitor; ao fechar voltam ao valor que tinham (#1596).
+     */
+    private val modoDosIrmaos = HashMap<View, Int>()
+    private fun esconderIrmaosDoLeitor() {
+        val pai = parent as? ViewGroup ?: return
+        if (modoDosIrmaos.isNotEmpty()) return
+        for (i in 0 until pai.childCount) pai.getChildAt(i).takeIf { it !== this }?.let {
+            modoDosIrmaos[it] = it.importantForAccessibility
+            it.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        }
+    }
+    private fun devolverIrmaosAoLeitor() {
+        for ((v, modo) in modoDosIrmaos) v.importantForAccessibility = modo
+        modoDosIrmaos.clear()
+    }
 
     /** Saiu da janela com a grade aberta (player fechado, tela trocada): o relógio de 30 s para junto e volta ao reentrar. */
-    override fun onDetachedFromWindow() { removeCallbacks(relogio); super.onDetachedFromWindow() }
+    override fun onDetachedFromWindow() { removeCallbacks(relogio); devolverIrmaosAoLeitor(); super.onDetachedFromWindow() }
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         if (aberta) { removeCallbacks(relogio); postDelayed(relogio, 30_000) }

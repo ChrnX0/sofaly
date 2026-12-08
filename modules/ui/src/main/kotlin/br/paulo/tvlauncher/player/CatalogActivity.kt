@@ -155,8 +155,14 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         val fora: Map<String, Pair<List<String>, Int>>,
     )
 
+    /**
+     * false = os números das categorias ainda não são os finais e ficam escondidos (#1598: em Filmes a grade abre com o
+     * catálogo cru e o índice das versões, que junta dublado e legendado, chega segundos depois; o número mudava sozinho).
+     */
+    @Volatile protected open var contagemConfiavel: Boolean = true
+
     protected fun linha(c: String, n: String, q: Int, i: Any?, nv: Int, d: Boolean, det: String, et: String = "") =
-        ColunaCategorias.Linha(c, n, q, i, nv, d, det, et)
+        ColunaCategorias.Linha(c, n, if (contagemConfiavel) q else -1, i, nv, d, det, et)
 
     /**
      * A coluna comum de Filmes e Séries (refatoração G, 02/12/2026; antes cada tela tinha a sua cópia): Buscar e Filtro
