@@ -198,11 +198,11 @@ class PainelRapidoActivity : Activity() {
     internal lateinit var limpar: TextView
     internal lateinit var fotoPerfil: ImageView
     internal lateinit var linhaPerfis: View
-    private lateinit var cartaoMidia: LinearLayout
-    private lateinit var txtMidiaApp: TextView
-    private lateinit var txtMidiaTitulo: TextView
-    private lateinit var imgMidiaApp: ImageView
-    private lateinit var iconeTocar: IconeCard
+    internal lateinit var cartaoMidia: LinearLayout
+    internal lateinit var txtMidiaApp: TextView
+    internal lateinit var txtMidiaTitulo: TextView
+    internal lateinit var imgMidiaApp: ImageView
+    internal lateinit var iconeTocar: IconeCard
     internal lateinit var linhaSecao: LinearLayout
     internal lateinit var txtSecao: TextView
     internal lateinit var listaAvisos: LinearLayout
@@ -229,7 +229,7 @@ class PainelRapidoActivity : Activity() {
     }
 
     /** A cada 3 s com o painel aberto: rede (fora da tela), mídia e Bluetooth (baratos). */
-    private val medir = object : Runnable {
+    internal val medir = object : Runnable {
         override fun run() {
             fundo.execute {
                 val r = try { Rede.medir(this@PainelRapidoActivity) } catch (_: Exception) { null }
@@ -451,73 +451,6 @@ class PainelRapidoActivity : Activity() {
     internal var alvoCrianca: String? = null
     internal var txtCrianca: TextView? = null
     internal var txtEditar: TextView? = null
-
-    // ---------------------------------------------------------------- tocando agora
-
-    private fun midia(): View {
-        imgMidiaApp = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            clipToOutline = true
-            outlineProvider = object : ViewOutlineProvider() {
-                override fun getOutline(view: View, outline: Outline) =
-                    outline.setRoundRect(0, 0, view.width, view.height, dp(Estilo.RAIO_PEQUENO).toFloat())
-            }
-        }
-        txtMidiaApp = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
-        txtMidiaTitulo = Estilo.texto(this, Estilo.Papel.CORPO).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
-        val textos = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(txtMidiaApp)
-            addView(txtMidiaTitulo)
-        }
-        iconeTocar = IconeCard(this, "pausar")
-        val tocar = botaoRedondo(iconeTocar, getString(R.string.pr_tocar_pausar)) {
-            fundo.execute { TocandoAgoraTv.controlar(applicationContext, "alternar") }
-            ui.removeCallbacks(medir); ui.postDelayed(medir, 400)   // sem tirar o agendado, cada OK criava outro ciclo de 3 s
-        }
-        val proxima = botaoRedondo(IconeCard(this, "proxima"), getString(R.string.pr_proxima)) {
-            fundo.execute { TocandoAgoraTv.controlar(applicationContext, "proxima") }
-            ui.removeCallbacks(medir); ui.postDelayed(medir, 600)   // sem tirar o agendado, cada OK criava outro ciclo de 3 s
-        }
-        cartaoMidia = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            clipChildren = false
-            visibility = View.GONE
-            setPaddingRelative(dp(Estilo.E2 - 4), dp(Estilo.E2 - 4), dp(Estilo.E2 - 4), dp(Estilo.E2 - 4))
-            background = Estilo.superficie(this@PainelRapidoActivity, false)
-            addView(imgMidiaApp, LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(Estilo.E2 - 4) })
-            addView(textos, LinearLayout.LayoutParams(0, -2, 1f))
-            addView(tocar, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)).apply { marginStart = dp(Estilo.E1) })
-            addView(proxima, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)).apply { marginStart = dp(Estilo.E1) })
-        }
-        return cartaoMidia
-    }
-
-    private fun mostrarMidia(m: org.json.JSONObject?) {
-        if (m == null) { if (!cartaoMidia.hasFocus()) cartaoMidia.visibility = View.GONE; return }
-        val tocando = m.optBoolean("tocando")
-        val estadoMidia = getString(if (tocando) R.string.pr_tocando else R.string.pr_pausado)
-        txtMidiaApp.text = m.optString("app") + QuickPanelSpeech.DOT + estadoMidia
-        txtMidiaApp.contentDescription = QuickPanelSpeech.phrase(m.optString("app"), estadoMidia)
-        val artista = m.optString("artista")
-        txtMidiaTitulo.text = if (artista.isNotBlank()) "${m.optString("titulo")} — $artista" else m.optString("titulo")
-        if (imgMidiaApp.tag != m.optString("pacote")) {
-            imgMidiaApp.tag = m.optString("pacote")
-            imgMidiaApp.setImageDrawable(try { Images.systemIcon("PainelRapidoActivity", packageManager, m.optString("pacote")) } catch (_: Exception) { null })
-        }
-        val novo = if (tocando) "pausar" else "tocar"
-        if (iconeTocar.tag != novo) {
-            // O ícone é desenhado pelo tipo: troca a view inteira dentro do botão, mantendo a cor do foco.
-            iconeTocar.tag = novo
-            val pai = iconeTocar.parent as FrameLayout
-            val focado = pai.isFocused
-            pai.removeView(iconeTocar)
-            iconeTocar = IconeCard(this, novo).also { it.tag = novo; it.definirCor(if (focado) Estilo.TEXTO_NO_FOCO else Estilo.TEXTO) }
-            pai.addView(iconeTocar, FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER))
-        }
-        cartaoMidia.visibility = View.VISIBLE
-    }
 
     // ---------------------------------------------------------------- tiles
 
