@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly vraagt de Toegankelijkheidsservice om: de toetsen van je afstandsbediening te zien, zodat HOME Sofaly opent; te zien welke app vooraan staat (alleen de naam), voor pincodevergrendeling, bedtijd en kinderlimieten; naar het startscherm of terug te gaan en het scherm te vergrendelen. Alleen als jij erom vraagt: schermafbeelding, schermtekst lezen, tikken en typen. Leest ook de koppelcode bij koppelen zonder pc. Slaat je toetsaanslagen niet op en verstuurt ze niet. Altijd uit te zetten in de toegankelijkheidsinstellingen.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly žádá službu Usnadnění o: vidění tlačítek ovladače, aby HOME otevřel Sofaly; vidění, která aplikace je v popředí (jen název), pro zámky PINem, čas spánku a limity pro děti; přechod na domovskou obrazovku či zpět a zamčení obrazovky. Jen když o to požádáte vy: snímek obrazovky, čtení textu, klepnutí a psaní. Čte také párovací kód bez počítače. Stisky tlačítek neukládá ani neodesílá. Lze vypnout kdykoli v nastavení Usnadnění.</string>
+</resources>

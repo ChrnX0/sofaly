@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly 向无障碍服务请求：查看遥控器按键，让 HOME 打开 Sofaly；查看哪个应用在前台（仅名称），用于 PIN 锁、就寝时间和儿童限制；回到主屏幕或返回并锁屏。仅在您提出请求时：截屏、读取屏幕文字、点按和输入。无电脑配对时也会读取配对码。不会保存或发送您的按键。可随时在无障碍设置中关闭。</string>
+</resources>

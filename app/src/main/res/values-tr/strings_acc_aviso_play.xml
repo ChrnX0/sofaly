@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly, Erişilebilirlik hizmetinden şunları ister: kumanda tuşlarınızı görmek, böylece HOME Sofaly’yi açsın; hangi uygulamanın önde olduğunu görmek (yalnızca ad), PIN kilitleri, yatma saati ve çocuk sınırları için; ana ekrana veya geri gitmek ve ekranı kilitlemek. Yalnızca siz isterseniz: ekran görüntüsü, metin okuma, dokunma ve yazma. PC’siz eşleştirmede eşleştirme kodunu da okur. Tuş basışlarınızı saklamaz veya göndermez. İstediğiniz zaman Erişilebilirlik ayarlarından kapatabilirsiniz.</string>
+</resources>

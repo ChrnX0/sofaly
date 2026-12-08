@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly pide al servicio de Accesibilidad: ver las teclas de tu control, para que HOME abra Sofaly; ver qué app está al frente (solo el nombre), para bloqueos por PIN, hora de dormir y límites infantiles; ir al inicio o atrás y bloquear la pantalla. Solo cuando lo pidas tú: captura de pantalla, leer su texto, tocar y escribir. También lee el código de emparejamiento al emparejar sin PC. No guarda ni envía tus pulsaciones. Puedes desactivarlo cuando quieras en los ajustes de Accesibilidad.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly ber tillgänglighetstjänsten om att: se fjärrkontrollens knappar, så att HOME öppnar Sofaly; se vilken app som är i förgrunden (bara namnet), för PIN-lås, läggdags och barngränser; gå till startskärmen eller tillbaka och låsa skärmen. Bara när du ber om det: skärmdump, läsa skärmtext, trycka och skriva. Läser också kopplingskoden vid koppling utan dator. Sparar eller skickar inte dina knapptryck. Kan stängas av när som helst i tillgänglighetsinställningarna.</string>
+</resources>

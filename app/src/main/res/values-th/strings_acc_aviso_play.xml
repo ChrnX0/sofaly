@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">Sofaly ขอให้บริการการช่วยเหลือพิเศษ: เห็นปุ่มรีโมตของคุณ เพื่อให้ HOME เปิด Sofaly; เห็นว่าแอปใดอยู่ด้านหน้า (เฉพาะชื่อ) สำหรับการล็อกด้วย PIN เวลานอน และข้อจำกัดของเด็ก; กลับหน้าหลักหรือย้อนกลับ และล็อกหน้าจอ เฉพาะเมื่อคุณร้องขอ: จับภาพหน้าจอ อ่านข้อความ แตะและพิมพ์ และอ่านรหัสจับคู่เมื่อจับคู่โดยไม่ใช้พีซี ไม่เก็บหรือส่งการกดปุ่มของคุณ ปิดได้ทุกเมื่อในการตั้งค่าการช่วยเหลือพิเศษ</string>
+</resources>

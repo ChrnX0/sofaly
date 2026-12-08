@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso da Acessibilidade na Play: só a pessoa pede captura, leitura e toque (a IA conectada não usa o serviço, PlayPolicy.aiMayUseAccessibility). -->
+<resources>
+    <string name="acc_aviso_texto_play">A Sofaly ezt kéri a Kisegítő lehetőségek szolgáltatástól: lássa a távirányító gombjait, hogy a HOME a Sofalyt nyissa; lássa, melyik alkalmazás van elöl (csak a név), PIN-zárakhoz, lefekvési időhöz és gyerekkorlátokhoz; lépjen a kezdőképernyőre vagy vissza, és zárolja a képernyőt. Csak ha te kéred: képernyőkép, szöveg olvasása, koppintás és gépelés. PC nélküli párosításkor a párosítási kódot is olvassa. Nem tárolja és nem küldi a gombnyomásokat. Bármikor kikapcsolható a Kisegítő lehetőségek beállításaiban.</string>
+</resources>
