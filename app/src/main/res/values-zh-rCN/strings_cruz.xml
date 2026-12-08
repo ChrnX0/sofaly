@@ -89,6 +89,6 @@
     <string name="cruz_paraver">待看</string>
     <string name="cruz_paraver_n">%1$d 部待看</string>
     <string name="cruz_paraver_cfg">待看卡片</string>
-    <string name="cruz_paraver_cfg_det">在“观看”一行显示你最近保存的待看片名</string>
+    <string name="cruz_paraver_cfg_det">在“观看”一行显示你最近保存的待看片名。也会显示在其他应用里看到一半的内容</string>
     <string name="ra_zapear">电台：%1$s</string>
 </resources>

@@ -89,6 +89,6 @@
     <string name="cruz_paraver">Xem sau</string>
     <string name="cruz_paraver_n">%1$d để xem</string>
     <string name="cruz_paraver_cfg">Thẻ Xem sau</string>
-    <string name="cruz_paraver_cfg_det">Hiện tựa phim bạn vừa lưu để xem sau ở hàng Xem</string>
+    <string name="cruz_paraver_cfg_det">Hiện tựa phim bạn vừa lưu để xem sau ở hàng Xem. Cũng hiện phần đang xem dở ở các ứng dụng khác</string>
     <string name="ra_zapear">Đài: %1$s</string>
 </resources>
