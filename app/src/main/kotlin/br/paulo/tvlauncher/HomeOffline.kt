@@ -45,7 +45,9 @@ internal fun MainActivity.estadoInternet(): Pair<Boolean, Boolean> {
 
 internal fun MainActivity.avaliarSemInternet() {
     ui.removeCallbacks(tarefaSemInternet)
-    if (isDestroyed || !semRede.pronta) return
+    // HOME parada = não rearma o ciclo de 60 s: o NetworkCallback pode ter deixado um post na fila depois do onPause.
+    // O onResume põe homeNaFrente = true antes de chamar esta função, então a volta continua avaliando.
+    if (isDestroyed || !homeNaFrente || !semRede.pronta) return
     val (internet, local) = estadoInternet()
     if (internet) {
         semRede.semInternetDesde = 0L
