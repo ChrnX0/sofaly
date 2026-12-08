@@ -117,12 +117,13 @@ object RecommendedAddons {
 
     /**
      * O que mostrar: a lista menos o que já está instalado (pelo id do manifesto ou pelo mesmo endereço). Na versão da
-     * Play ([play]) somem os de [Entry.kind] "stream": lá o recurso `stream` não existe (PlayPolicy.Power.ADDON_STREAMS)
-     * e o Paulo decidiu em 19/11/2026 que os canais (Pluto TV via Live Channels) ficam só fora da Play.
+     * Play ([play]) somem os de [Entry.kind] "stream": o recurso `stream` existe lá (PlayPolicy.Power.ADDON_STREAMS), mas
+     * só para o que a pessoa instala por conta própria; o Sofaly não sugere add-on que toca vídeo (o Paulo decidiu em
+     * 19/11/2026 que os canais, Pluto TV via Live Channels, ficam só fora da Play; Play completa, 08/12/2026: player vazio).
      */
     fun toShow(list: List<Entry>, installedIds: Set<String>, installedBases: Set<String>, play: Boolean = false): List<Entry> =
         list.filter { e ->
             e.id !in installedIds && AddonsProtocolo.base(e.url) !in installedBases &&
-                (e.kind != "stream" || PlayPolicy.allowed(PlayPolicy.Power.ADDON_STREAMS, play))
+                (e.kind != "stream" || !play)
         }
 }

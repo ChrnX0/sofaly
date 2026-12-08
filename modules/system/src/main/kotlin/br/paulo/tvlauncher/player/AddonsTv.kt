@@ -223,8 +223,8 @@ object AddonsTv {
 
     /** Fontes HTTP de todos os addons que atendem esse vídeo, com o nome do addon. */
     fun fontes(ctx: Context, tipo: String, videoId: String): List<Pair<AddonsProtocolo.Instalado, AddonsProtocolo.Fonte>> =
-        // Versão da Play enxuta (PlayPolicy.Power.ADDON_STREAMS): add-on não diz de onde tocar; catálogo e ficha ficam.
-        if (!PlayPolicy.allowed(PlayPolicy.Power.ADDON_STREAMS, BuildConfig.PLAY)) emptyList()
+        // Play (PlayPolicy.Power.ADDON_STREAMS): só na versão completa e só depois do aceite dos termos dos add-ons; na reserva, nada.
+        if (!PlayPolicy.allowed(PlayPolicy.Power.ADDON_STREAMS, BuildConfig.PLAY) || (BuildConfig.PLAY && !aceitou(ctx))) emptyList()
         else instalados(ctx).filter { it.m.atende("stream", tipo, videoId) }.flatMap { a ->
             baixar(AddonsProtocolo.url(a.base, "stream", tipo, videoId))?.let { AddonsProtocolo.lerFontes(it) }.orEmpty().map { a to it }
         }
