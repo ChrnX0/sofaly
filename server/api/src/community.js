@@ -116,7 +116,7 @@ export async function handleCommunity(req, env, { ip, take = async () => true })
   }
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
   if (env.COMMUNITY_IP_LIMITER) {
-    const { success } = await env.COMMUNITY_IP_LIMITER.limit({ key: ip || 'none' });
+    const { success } = await env.COMMUNITY_IP_LIMITER.limit({ key: homeNet(ip) });
     if (!success) return json({ error: 'slow down' }, 429);
   }
   // Corpo grande recusado sem ler além do teto (declarado ou chunked).
