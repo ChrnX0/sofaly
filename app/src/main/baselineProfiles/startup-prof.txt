@@ -339,7 +339,7 @@ Lkotlin/comparisons/ComparisonsKt___ComparisonsJvmKt;
 Lbr/paulo/tvlauncher/MainActivity;
 Lbr/paulo/tvlauncher/resources/R$string;
 Lbr/paulo/tvlauncher/settings/Tema;
-Lbr/paulo/tvlauncher/MainActivity$tarefaClima$1;
+Lbr/paulo/tvlauncher/home/HomeWeatherTasks$clima$1;
 Lbr/paulo/tvlauncher/DesfazerRegras;
 Lkotlin/text/Regex;
 Lkotlin/text/RegexOption;

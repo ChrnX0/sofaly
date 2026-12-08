@@ -90,7 +90,6 @@ import br.paulo.tvlauncher.settings.TamanhoTexto
 import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.Eclipse
 import br.paulo.tvlauncher.weather.IconeEclipse
-import br.paulo.tvlauncher.weather.LocalClima
 import br.paulo.tvlauncher.weather.Localizacao
 import java.util.concurrent.Executors
 import br.paulo.tvlauncher.image.ImageLedger
@@ -135,14 +134,8 @@ class MainActivity : Activity() {
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
     internal val climaEstado = br.paulo.tvlauncher.home.HomeWeatherState()   // ver HomeWeatherState
     internal val climaViews = br.paulo.tvlauncher.home.HomeWeatherViews()   // ver HomeWeatherViews
-    // Lugar do clima trocado no painel (LocalClima.kt; o painel roda neste mesmo processo): busca o clima na hora.
-    // Campo (e não lambda solta): o SharedPreferences guarda o ouvinte por referência fraca.
-    private val ouvinteLocal = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, chave ->
-        if (chave == LocalClima.CHAVE_LAT || chave == LocalClima.CHAVE_LON) { ui.removeCallbacks(buscaPorLugar); ui.postDelayed(buscaPorLugar, 300) }
-    }
-    // Busca forçada: a tarefaClima só olha a idade do clima salvo (< 5 min = espera) e o buscarClima tem a trava de
-    // 2 min, e a cidade antiga ficava na tela até 5 min (caça r26, home_split-4). Os 300 ms juntam lat e lon.
-    private val buscaPorLugar = Runnable { if (!isDestroyed) { ultimaBuscaClimaMs = 0L; buscarClima() } }
+    /** As tarefas do clima (busca por lugar, ciclo do clima, eclipse e céu), ver HomeWeatherTasks. */
+    internal val tarefasClima = br.paulo.tvlauncher.home.HomeWeatherTasks(this)
     /**
      * Despertador ou timer criado ou apagado de fora (MCP, painel, celular) com a HOME na tela: a pílula só mudava na
      * próxima volta à HOME (teste na Sala, 15/11/2026: alarme apagado e timer criado pelo MCP não apareciam).
@@ -179,33 +172,6 @@ class MainActivity : Activity() {
     }
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
     internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
-
-    // Tarefas que se repetem enquanto a tela está visível (e param em onPause, para não gastar rede à toa).
-    private val tarefaClima = object : Runnable {
-        override fun run() {
-            // Clima instantâneo (auditoria 10/11/2026): o salvo já está na tela (mostrarClimaSalvo, no onResume). Só busca
-            // se ele tem mais de CLIMA_A_CADA_MIN; senão espera o que falta. Antes buscava a cada volta à HOME.
-            val ciclo = Config.CLIMA_A_CADA_MIN * 60_000L
-            val idade = System.currentTimeMillis() - br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity)
-            // A linha salva vem pronta no idioma da busca: trocou o idioma, busca já (senão ficava no antigo até o ciclo).
-            // Trocou o lugar depois do clima salvo (com a HOME pausada o ouvinteLocal não ouve): busca já, sem a trava de
-            // 2 min (caça r29; a troca com a HOME na frente é o buscaPorLugar).
-            val lugarNovo = LocalClima.climaDeAntes(LocalClima.alteradoEm(this@MainActivity),
-                br.paulo.tvlauncher.weather.SavedWeather.savedAt(this@MainActivity))
-            if (idade in 0 until ciclo && !lugarNovo && br.paulo.tvlauncher.weather.SavedWeather.language(this@MainActivity) == idiomaAtual()) { ui.postDelayed(this, ciclo - idade); return }
-            if (lugarNovo) ultimaBuscaClimaMs = 0L
-            buscarClima()
-            ui.postDelayed(this, ciclo)
-        }
-    }
-    private val tarefaEclipse = object : Runnable {
-        override fun run() {
-            recalcularDiaNoite()
-            atualizarEclipse()
-            atualizarFundo()   // o céu e o mostrador andam com o relógio
-            ui.postDelayed(this, Config.ECLIPSE_A_CADA_SEG * 1000L)
-        }
-    }
 
     internal val semRede = br.paulo.tvlauncher.home.HomeOfflineState()   // ver HomeOfflineState
 
@@ -390,8 +356,8 @@ class MainActivity : Activity() {
         if (voltarAoPerfil) bolinhaPerfil?.requestFocus()
         else if (focoTopo?.isShown == true) focoTopo?.requestFocus()
         mostrarClimaSalvo()   // na hora, antes de qualquer rede
-        ui.post(tarefaClima)
-        ui.post(tarefaEclipse)
+        ui.post(tarefasClima.clima)
+        ui.post(tarefasClima.eclipse)
         ui.post(tarefaTimer)
         vigiaTocando.ligar()   // ideia 75: pílula Tocando agora, por aviso das sessões de mídia
         atualizarPilulaAlarme()   // o alarme pode ter mudado na tela do despertador
@@ -399,7 +365,7 @@ class MainActivity : Activity() {
         atualizarPilulaJogo()
         atualizarPilulaAniversario()
         atualizarPilulasCartoes(buscar = true)
-        getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteLocal)
+        getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasClima.ouvinteLocal)
         getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteAlarmes)
         getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteTimer)
         vigiarRedeParaClima()   // busca o clima assim que a rede subir no boot, sem esperar o ciclo de 5 min
@@ -465,13 +431,13 @@ class MainActivity : Activity() {
         DesempenhoTv.aoPesado = null
         DesempenhoTv.desligar(this)
         if (::capa.isInitialized) capa.parar()   // zoom da cena: não fica pedindo quadro com a HOME por trás de um app
-        ui.removeCallbacks(tarefaClima)
-        ui.removeCallbacks(buscaPorLugar)
-        ui.removeCallbacks(tarefaEclipse)
+        ui.removeCallbacks(tarefasClima.clima)
+        ui.removeCallbacks(tarefasClima.buscaPorLugar)
+        ui.removeCallbacks(tarefasClima.eclipse)
         ui.removeCallbacks(tarefaTimer)
         ui.removeCallbacks(tarefaTocando)
         vigiaTocando.desligar()
-        getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteLocal)
+        getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasClima.ouvinteLocal)
         getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteAlarmes)
         getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteTimer)
         pararVigiaRede()

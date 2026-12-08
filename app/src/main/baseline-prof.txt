@@ -373,10 +373,10 @@ HSPLbr/paulo/tvlauncher/MainActivity$$ExternalSyntheticLambda34;->**(**)**
 HSPLbr/paulo/tvlauncher/MainActivity$$ExternalSyntheticLambda34;-><init>(Lbr/paulo/tvlauncher/MainActivity;)V
 HSPLbr/paulo/tvlauncher/MainActivity$hostTodos$1$$ExternalSyntheticLambda1;->**(**)**
 HSPLbr/paulo/tvlauncher/MainActivity$hostTodos$1$$ExternalSyntheticLambda1;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
-HSPLbr/paulo/tvlauncher/MainActivity$tarefaClima$1;-><init>(Lbr/paulo/tvlauncher/MainActivity;)V
-HSPLbr/paulo/tvlauncher/MainActivity$tarefaClima$1;->run()V
-HSPLbr/paulo/tvlauncher/MainActivity$tarefaEclipse$1;-><init>(ILbr/paulo/tvlauncher/MainActivity;)V
-HSPLbr/paulo/tvlauncher/MainActivity$tarefaEclipse$1;->run()V
+HSPLbr/paulo/tvlauncher/home/HomeWeatherTasks$clima$1;-><init>(Lbr/paulo/tvlauncher/home/HomeWeatherTasks;)V
+HSPLbr/paulo/tvlauncher/home/HomeWeatherTasks$clima$1;->run()V
+HSPLbr/paulo/tvlauncher/home/HomeWeatherTasks$eclipse$1;-><init>(Lbr/paulo/tvlauncher/home/HomeWeatherTasks;)V
+HSPLbr/paulo/tvlauncher/home/HomeWeatherTasks$eclipse$1;->run()V
 HSPLbr/paulo/tvlauncher/MainActivity;-><clinit>()V
 HSPLbr/paulo/tvlauncher/MainActivity;-><init>()V
 HSPLbr/paulo/tvlauncher/MainActivity;->aplicarTeste()V
@@ -2961,8 +2961,8 @@ Lbr/paulo/tvlauncher/MainActivity$$ExternalSyntheticLambda12;
 Lbr/paulo/tvlauncher/MainActivity$$ExternalSyntheticLambda32;
 Lbr/paulo/tvlauncher/MainActivity$$ExternalSyntheticLambda34;
 Lbr/paulo/tvlauncher/MainActivity$hostTodos$1$$ExternalSyntheticLambda1;
-Lbr/paulo/tvlauncher/MainActivity$tarefaClima$1;
-Lbr/paulo/tvlauncher/MainActivity$tarefaEclipse$1;
+Lbr/paulo/tvlauncher/home/HomeWeatherTasks$clima$1;
+Lbr/paulo/tvlauncher/home/HomeWeatherTasks$eclipse$1;
 Lbr/paulo/tvlauncher/MainActivity;
 Lbr/paulo/tvlauncher/ManutencaoReceiver;
 Lbr/paulo/tvlauncher/MidiaRedeActivity$$ExternalSyntheticLambda36;

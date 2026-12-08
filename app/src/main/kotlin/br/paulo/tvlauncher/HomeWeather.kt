@@ -64,7 +64,7 @@ internal fun MainActivity.buscarClima() {
 
 /**
  * Clima instantâneo (auditoria 10/11/2026): ao abrir a HOME, mostra na hora o último clima salvo (até 3 h), sem esperar
- * a rede. Dia/noite é recalculado para agora. A busca de verdade vem depois, pela tarefaClima.
+ * a rede. Dia/noite é recalculado para agora. A busca de verdade vem depois, pelo ciclo do clima (HomeWeatherTasks.clima).
  */
 internal fun MainActivity.mostrarClimaSalvo() {
     if (climaEstado.ultimaTemp != null) return   // a tela já mostra um clima desta Activity
