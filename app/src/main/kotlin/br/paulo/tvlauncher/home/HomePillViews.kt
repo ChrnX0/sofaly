@@ -6,7 +6,7 @@ import android.widget.TextView
 
 /**
  * As pílulas do topo da HOME (2ª cápsula "avisos": despertador, timer, lista vencendo, jogo, aniversário, cartões
- * próprios, serviço) e os textos delas. Saíram da MainActivity (refatoração G, 07/12/2026): HomeScreenBuild monta,
+ * próprios, serviço) e os textos delas. Saíram da MainActivity (refatoração G, 07/12/2026): HomeScreenBuild (e HomeAlertPills) monta,
  * HomePills preenche, HomeIsland leva para a gaveta da ilha. As tarefas que reagendam (timer) ficam na MainActivity.
  */
 internal class HomePillViews {
