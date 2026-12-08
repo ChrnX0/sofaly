@@ -220,6 +220,8 @@ class PlayerActivity : Activity() {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)   // a TV não dorme no meio do jogo
+        // Aquece as contas (Keystore a frio custava ~2 s no 1º pedido deste processo, #1595) enquanto a tela é montada.
+        br.paulo.tvlauncher.Fundo.rodar { PlayerArmazem.fontes(this) }
         // O painel pede "transmitir o que está tocando" (CastAgora, mesmo processo :player): canal ao vivo desta tela.
         CastAgora.canal = canal@{
             val c = atual ?: return@canal null
