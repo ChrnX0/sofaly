@@ -94,9 +94,8 @@ class VideoLayer(ctx: Context) : FrameLayout(ctx) {
         val carga = DefaultLoadControl.Builder()
             .setBufferDurationsMs(2_000, 5_000, 500, 500)
             .build()
-        // HomeLeakFixes "video": o player não guarda a Activity (a thread dele pode passar do release num decodificador lento).
-        val c = if (HomeLeakFixes.ligada("video")) context.applicationContext else context
-        return ExoPlayer.Builder(c).setLoadControl(carga).build().apply {
+        // Context da aplicação: o player não guarda a Activity (a thread dele pode passar do release num decodificador lento).
+        return ExoPlayer.Builder(context.applicationContext).setLoadControl(carga).build().apply {
             repeatMode = Player.REPEAT_MODE_ONE
             volume = 0f
             trackSelectionParameters = trackSelectionParameters.buildUpon()
@@ -131,7 +130,7 @@ class VideoLayer(ctx: Context) : FrameLayout(ctx) {
     /** Solta o decodificador (a camada pode voltar a tocar depois com [tocar]). */
     fun soltar() {
         tocador?.let { p ->
-            if (HomeLeakFixes.ligada("video")) runCatching { p.clearVideoSurfaceView(superficie); p.removeListener(ouvinte) }
+            runCatching { p.clearVideoSurfaceView(superficie); p.removeListener(ouvinte) }
             runCatching { p.release() }
         }
         tocador = null

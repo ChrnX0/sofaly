@@ -31,9 +31,8 @@ internal fun MainActivity.desmontar() {
     ui.removeCallbacks(tarefasPilulas.tocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
     // recreate() preserva a janela: os ouvintes do observador dela seguravam cada HOME velha (WindowListeners).
     ouvintesJanela.soltar()
-    // Candidatas do vazamento da HOME recriada, atrás de chave até o retrato da Sala confirmar (HomeLeakFixes).
-    if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("media_session")) tarefasPilulas.vigiaTocando.soltar()
-    if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("imagens")) br.paulo.tvlauncher.home.HomeLeakFixes.soltarImagens(window.decorView)
+    // O vigia do Tocando agora esquece esta HOME (o sistema e os apps que tocam ainda guardam um binder dele).
+    tarefasPilulas.vigiaTocando.soltar()
     // Cada recriar() deixa uma Activity velha: o que ainda esperava na fila dela (encolher a dica da ilha, prévia do tema,
     // congelar atrás, religar a ilha) não pode rodar nem segurá-la na memória depois de morta.
     ui.removeCallbacksAndMessages(null)

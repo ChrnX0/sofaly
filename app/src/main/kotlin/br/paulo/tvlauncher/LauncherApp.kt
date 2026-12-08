@@ -183,7 +183,6 @@ class LauncherApp : Application() {
             override fun onActivityStopped(a: android.app.Activity) { if (telasAbertas > 0) telasAbertas-- }
             override fun onActivitySaveInstanceState(a: android.app.Activity, s: android.os.Bundle) {}
             override fun onActivityDestroyed(a: android.app.Activity) {
-                br.paulo.tvlauncher.home.HomeLeakFixes.aoDestruir(a)   // chave "imagens" do EXTRAS home_leak (04/12/2026)
                 LeakWatch.aoDestruir(a)   // adb: EXTRAS --es o vazamentos
             }
         })

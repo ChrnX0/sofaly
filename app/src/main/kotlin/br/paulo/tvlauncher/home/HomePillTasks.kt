@@ -49,10 +49,9 @@ internal class HomePillTasks(private val a: MainActivity) {
         a.ui.post { a.ui.removeCallbacks(timer); a.ui.post(timer) }
     }
 
-    // HomeLeakFixes "media_session" (04/12/2026): Context da aplicação, para o binder que o sistema guardar não segurar a HOME.
+    // Context da aplicação (04/12/2026): o binder que o sistema guardar não segura a HOME.
     val vigiaTocando by lazy {
-        val c: android.content.Context = if (HomeLeakFixes.ligada("media_session")) a.applicationContext else a
-        TocandoAgoraTv.Vigia(c) { a.ui.removeCallbacks(tocando); a.ui.post(tocando) }
+        TocandoAgoraTv.Vigia(a.applicationContext) { a.ui.removeCallbacks(tocando); a.ui.post(tocando) }
     }
 
     /** Lê o que toca fora da thread da tela e mostra ou esconde a pílula. Pausada e visível: confere de novo em 1 min. */

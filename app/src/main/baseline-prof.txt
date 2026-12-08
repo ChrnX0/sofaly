@@ -877,7 +877,6 @@ HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->ilhaNoCanto(Lbr/paulo/tvlauncher/Mai
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->lerFontesIlha(Lbr/paulo/tvlauncher/MainActivity;)V
 HSPLbr/paulo/tvlauncher/home/HomeIslandKt;->montarIlha$copiarTemp(Landroid/widget/TextView;Lbr/paulo/tvlauncher/MainActivity;)V
 HSPLbr/paulo/tvlauncher/home/HomeIslandUpdateKt;->mostrarGrupoDoEvento(Lbr/paulo/tvlauncher/MainActivity;)V
-HSPLbr/paulo/tvlauncher/home/HomeLeakFixes;-><clinit>()V
 HSPLbr/paulo/tvlauncher/home/HomeMotionKt$$ExternalSyntheticLambda34;->**(**)**
 HSPLbr/paulo/tvlauncher/home/HomeMotionKt$$ExternalSyntheticLambda34;-><init>(ILjava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)V
 HSPLbr/paulo/tvlauncher/home/HomeMotionKt$$ExternalSyntheticLambda34;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
@@ -3165,7 +3164,6 @@ Lbr/paulo/tvlauncher/home/HomeIslandKt$$ExternalSyntheticLambda16;
 Lbr/paulo/tvlauncher/home/HomeIslandKt$$ExternalSyntheticLambda22;
 Lbr/paulo/tvlauncher/home/HomeIslandKt$falaNaHora$1;
 Lbr/paulo/tvlauncher/home/HomeIslandKt;
-Lbr/paulo/tvlauncher/home/HomeLeakFixes;
 Lbr/paulo/tvlauncher/home/HomeMotionKt$$ExternalSyntheticLambda34;
 Lbr/paulo/tvlauncher/home/HomeMotionKt$$ExternalSyntheticLambda36;
 Lbr/paulo/tvlauncher/home/IconeApp$Tipo;
@@ -4681,7 +4679,6 @@ PLbr/paulo/tvlauncher/home/HomeCruz;->onKeyDown(ILandroid/view/KeyEvent;)Z
 PLbr/paulo/tvlauncher/home/HomeCruz;->onKeyUp(ILandroid/view/KeyEvent;)Z
 PLbr/paulo/tvlauncher/home/HomeCruz;->setSilencioso(Z)V
 PLbr/paulo/tvlauncher/home/HomeDimmer;->conferir()V
-PLbr/paulo/tvlauncher/home/HomeLeakFixes;->ligada(Ljava/lang/String;)Z
 PLbr/paulo/tvlauncher/home/HomeLooks$Look;-><clinit>()V
 PLbr/paulo/tvlauncher/home/HomeLooks$Look;-><init>(Ljava/lang/String;ILjava/util/Map;)V
 PLbr/paulo/tvlauncher/home/IconSetArt;-><clinit>()V
