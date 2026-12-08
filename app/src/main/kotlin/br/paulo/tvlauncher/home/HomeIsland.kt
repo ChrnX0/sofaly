@@ -182,7 +182,7 @@ internal fun MainActivity.montarIlha(raiz: FrameLayout, topo: ViewGroup) {
     ouvintesJanela.layout { atualizarIlha() }
     if (canto) montarAsas(topo, pilula)
     atualizarIlha()
-    ui.post(tarefaIlhaTique)
+    ui.post(tarefasIlha.tique)
 }
 
 /** A Ilha mora no alto à direita, junto com Wi-Fi, engrenagem e hora (barra única; 28/11/2026). */
@@ -473,7 +473,7 @@ internal fun MainActivity.abrirGaveta(alvo: View?) {
     val chips = chipsVivos(g)
     if (chips.isEmpty()) { atualizarFocoDaIlha(); return }
     if (gavetaFechada(g)) {
-        ui.removeCallbacks(tarefaIlhaEncolhe); ilha.dica?.animate()?.cancel(); ilha.dica?.alpha = 0f
+        ui.removeCallbacks(tarefasIlha.encolhe); ilha.dica?.animate()?.cancel(); ilha.dica?.alpha = 0f
         g.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
         g.visibility = View.VISIBLE
         g.animate().cancel()
@@ -785,8 +785,8 @@ internal fun MainActivity.atualizarIlha() {
             BarraIlha.Ponto.ATENCAO -> Estilo.ATENCAO
             BarraIlha.Ponto.CALMO -> ILHA_PONTO_CALMO
         })
-        ui.removeCallbacks(tarefaIlhaGira)
-        if (fila.size > 1 && homeNaFrente) ui.postDelayed(tarefaIlhaGira, BarraIlha.RODIZIO_MS)
+        ui.removeCallbacks(tarefasIlha.gira)
+        if (fila.size > 1 && homeNaFrente) ui.postDelayed(tarefasIlha.gira, BarraIlha.RODIZIO_MS)
     }
     aplicarIlha()
 }
@@ -819,8 +819,8 @@ internal fun MainActivity.crescerIlhaTexto(texto: String, atencao: Boolean) {
     d.animate().cancel()
     if (semAnimacoes()) { d.alpha = 1f; d.translationY = 0f }
     else { d.translationY = -dp(6).toFloat(); d.animate().alpha(1f).translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).setInterpolator(Estilo.curva()).start() }
-    ui.removeCallbacks(tarefaIlhaEncolhe)
-    ui.postDelayed(tarefaIlhaEncolhe, BarraIlha.CRESCER_MS)
+    ui.removeCallbacks(tarefasIlha.encolhe)
+    ui.postDelayed(tarefasIlha.encolhe, BarraIlha.CRESCER_MS)
 }
 
 /**
@@ -956,6 +956,6 @@ internal fun MainActivity.abrirIlhaAoAcordar() {
     recolherBarra(false)
     // Lê de novo agora (a Sofy da manhã só vale na janela das 6h ao meio-dia; a última leitura pode ser da noite).
     filaApps.execute { runCatching { lerFontesIlha() }; ui.post { atualizarIlha() } }
-    ui.removeCallbacks(tarefaIlhaAcordou)
-    ui.postDelayed(tarefaIlhaAcordou, BarraIlha.ACORDAR_ABERTA_MS)
+    ui.removeCallbacks(tarefasIlha.acordou)
+    ui.postDelayed(tarefasIlha.acordou, BarraIlha.ACORDAR_ABERTA_MS)
 }

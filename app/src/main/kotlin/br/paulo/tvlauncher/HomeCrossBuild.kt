@@ -136,7 +136,7 @@ internal fun MainActivity.recolherBarra(recolher: Boolean, animar: Boolean = tru
     for (i in 0 until topo.childCount) mexer(topo.getChildAt(i))
     leitor(ilha.pilula, recolher || ilhaNoCanto(), sim = true)   // com asas, a ilha fica sempre à vista
     // Ilha: recolhida = só a pílula; aberta = a barra de sempre com o véu atrás (a pílula dá lugar à hora dela).
-    if (!recolher) { ui.removeCallbacks(tarefaIlhaEncolhe); ilha.dica?.animate()?.cancel(); ilha.dica?.alpha = 0f }
+    if (!recolher) { ui.removeCallbacks(tarefasIlha.encolhe); ilha.dica?.animate()?.cancel(); ilha.dica?.alpha = 0f }
     // Barra única: a ilha não sai do centro nem some; as asas completam a faixa em volta dela.
     if (ilhaNoCanto()) ilha.pilula?.animate()?.alpha(1f)?.translationY(0f)?.setDuration(d)?.start()
     else ilha.pilula?.animate()?.alpha(if (recolher) 1f else 0f)?.translationY(if (recolher) 0f else -dp(16).toFloat())?.setDuration(d)?.start()
