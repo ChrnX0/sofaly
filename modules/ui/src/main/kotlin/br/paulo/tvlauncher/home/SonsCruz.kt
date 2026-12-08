@@ -2,11 +2,13 @@ package br.paulo.tvlauncher.home
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioFormat
 import android.media.AudioManager
-import android.media.SoundPool
+import android.media.AudioTrack
+import android.os.Handler
+import android.os.HandlerThread
 import br.paulo.tvlauncher.input.SomNavegacaoTv
 import br.paulo.tvlauncher.settings.Extras
-import java.io.File
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.sin
@@ -15,9 +17,14 @@ import kotlin.math.sin
  * Sons da tela inicial em cruz (Paulo, 18/11/2026: "uns sons conforme for trocando"). São NOSSOS: gerados aqui em código
  * (senoides com envelope), nenhum arquivo copiado de outro sistema. Curtos (40-140 ms) e baixos.
  *
- * Como funciona: na 1ª vez cada som vira um WAV pequeno em cacheDir; o SoundPool carrega uma vez e toca com latência
- * baixa. Ligado de fábrica (Extras "cruz_sons"); fica mudo enquanto outro áudio toca (vídeo, rádio, podcast), para não
+ * Como funciona: cada som vira um AudioTrack estático (o PCM gerado aqui, já na memória) numa linha própria
+ * ("sons-cruz"), criado no 1º toque e solto fora da HOME. Ligado de fábrica (Extras "cruz_sons"); fica mudo enquanto outro áudio toca (vídeo, rádio, podcast), para não
  * pingar por cima, e respeita o volume de "sistema" da TV.
+ *
+ * Por que não SoundPool (08/12/2026): o load do SoundPool passa o arquivo pelo MediaExtractor do sistema, e na Sala
+ * (Android 14, 32 bits) isso abortou o processo inteiro do launcher num erro de CFI dentro da libmedia
+ * (`BpMediaExtractorService::makeExtractor`, linha SoundDecoder_1, v491752, 08/12 09:08). Sem launcher, a TV cai na
+ * home do Google. O AudioTrack estático toca o PCM direto, sem extrator, sem arquivo e sem linha de decodificação.
  */
 object SonsCruz {
     enum class Som { ANDAR, GRUPO, ABRIR, BORDA }
@@ -35,9 +42,14 @@ object SonsCruz {
 
     private const val TAXA = 44100
     private const val VOLUME = 0.32f
-    private var pool: SoundPool? = null
-    private val ids = HashMap<Som, Int>()
-    private val prontos = HashSet<Int>()
+
+    /** A linha dos sons: cria, toca e solta os [faixas] (nunca na thread da tela; criar e tocar são IPC com o áudio). */
+    private val maoLazy = lazy {
+        Handler(HandlerThread("sons-cruz", android.os.Process.THREAD_PRIORITY_AUDIO).apply { start() }.looper)
+    }
+    private val mao by maoLazy
+    /** Um AudioTrack estático por som. Só é mexido na linha [mao]. */
+    private val faixas = HashMap<Som, AudioTrack>()
 
     /**
      * Toca [som]. Com [categoria], GRUPO e ABRIR saem na nota dela ([tom]): cada categoria tem a sua, e todas são da mesma
@@ -46,20 +58,54 @@ object SonsCruz {
     fun tocar(ctx: Context, som: Som, categoria: CruzLogica.Categoria? = null) {
         if (!ligado(ctx)) return
         val app = ctx.applicationContext
-        val am = app.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-        if (am?.isMusicActive == true) return
-        // Sem o SoundPool ainda: prepara no fundo (escreve os WAV no cache e carrega; caça 03/12/2026) e este toque
-        // não sai. Antes também não saía: o load do SoundPool é assíncrono e o som só toca depois de pronto.
-        val p = pool ?: run { prepararNoFundo(app); return }
-        val id = ids[som] ?: return
         val v = volume(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY))
-        if (id in prontos) p.play(id, v, v, 1, 0, tom(som, categoria))
+        val t = tom(som, categoria)
+        mao.post { tocarAqui(app, som, v, t) }
+    }
+
+    /** Na linha [mao]: mudo se outro áudio toca; senão recomeça a faixa do som do início, no tom e volume pedidos. */
+    private fun tocarAqui(app: Context, som: Som, volume: Float, tom: Float) {
+        val am = app.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+        if (am?.isMusicActive == true || !ligado(app)) return
+        val f = faixas[som] ?: criar(som)?.also { faixas[som] = it } ?: return
+        try {
+            if (f.playState != AudioTrack.PLAYSTATE_STOPPED) f.stop()
+            f.reloadStaticData()
+            f.playbackRate = (TAXA * tom).toInt()
+            f.setVolume(volume)
+            f.play()
+        } catch (_: Exception) {
+            // faixa morta (o servidor de áudio reiniciou, por exemplo): solta; o próximo toque cria outra
+            faixas.remove(som)
+            runCatching { f.release() }
+        }
+    }
+
+    /** O AudioTrack estático de [som], já com o PCM dentro; null se o sistema recusar. */
+    private fun criar(som: Som): AudioTrack? {
+        val pcm = pcm16(amostras(som))
+        var t: AudioTrack? = null
+        return try {
+            t = AudioTrack.Builder()
+                .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(TAXA)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .setBufferSizeInBytes(pcm.size * 2)
+                .build()
+            if (t.write(pcm, 0, pcm.size) != pcm.size || t.state != AudioTrack.STATE_INITIALIZED) error("faixa recusada")
+            t
+        } catch (_: Exception) {
+            runCatching { t?.release() }
+            null
+        }
     }
 
     /** Escala pentatônica maior (dó, ré, mi, sol, lá): razões da frequência, uma por categoria, na ordem da linha. */
     private val PENTATONICA = floatArrayOf(1f, 9f / 8f, 5f / 4f, 3f / 2f, 5f / 3f)
 
-    /** A velocidade de reprodução do SoundPool muda o tom: 1,5 = uma quinta acima. ANDAR e BORDA ficam no tom de sempre. */
+    /** A taxa de reprodução muda o tom: 1,5 = uma quinta acima. ANDAR e BORDA ficam no tom de sempre. */
     fun tom(som: Som, categoria: CruzLogica.Categoria?): Float =
         if (categoria == null || (som != Som.GRUPO && som != Som.ABRIR)) 1f
         else PENTATONICA[NA_CRUZ.indexOf(categoria).coerceAtLeast(0) % PENTATONICA.size]
@@ -73,62 +119,13 @@ object SonsCruz {
     /** 40% mais baixo das 22 h às 7 h (casa dormindo). */
     fun volume(hora: Int): Float = if (hora >= 22 || hora < 7) VOLUME * 0.6f else VOLUME
 
-    /** Fora da HOME (ou sons desligados): solta o SoundPool. */
+    /** Fora da HOME (ou sons desligados): solta as faixas (na linha delas; se ela nunca existiu, não há o que soltar). */
     fun soltar() {
-        rodada++
-        pool?.release(); pool = null; ids.clear(); prontos.clear()
-    }
-
-    private val principal by lazy { android.os.Handler(android.os.Looper.getMainLooper()) }   // lazy: o teste puro (SonsCruzTest) não tem Looper
-    /** Muda a cada [soltar]: um preparo que volta depois disso é jogado fora. */
-    private var rodada = 0
-    private var preparando = false
-
-    /** Cria o SoundPool fora da thread da tela; ele entra em [pool] na thread da tela, se ninguém soltou nesse meio-tempo. */
-    private fun prepararNoFundo(app: Context) {
-        if (preparando) return
-        preparando = true
-        val minha = rodada
-        br.paulo.tvlauncher.Fundo.rodar("sons-cruz") {
-            val novo = preparar(app)
-            principal.post {
-                preparando = false
-                if (novo == null) return@post
-                if (minha != rodada || pool != null || !ligado(app)) { novo.first.release(); return@post }
-                pool = novo.first; ids.putAll(novo.second)
-            }
+        if (!maoLazy.isInitialized()) return
+        mao.post {
+            for (f in faixas.values) runCatching { f.release() }
+            faixas.clear()
         }
-    }
-
-    /** O SoundPool e o id de cada som; não mexe no estado ([pool], [ids]): quem instala é o [prepararNoFundo]. */
-    private fun preparar(app: Context): Pair<SoundPool, Map<Som, Int>>? {
-        var criado: SoundPool? = null
-        val ids = HashMap<Som, Int>()
-        return runCatching {
-        val p = SoundPool.Builder().setMaxStreams(3).setAudioAttributes(
-            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
-        ).build()
-        criado = p
-        // Sem Looper nesta linha, o SoundPool avisa na thread da tela: [prontos] só é mexido lá.
-        p.setOnLoadCompleteListener { _, id, status -> if (status == 0) principal.post { prontos += id } }
-        val pasta = File(app.cacheDir, "sons-cruz").apply { mkdirs() }
-        for (s in Som.entries) {
-            val f = File(pasta, "${s.name.lowercase()}-v1.wav")
-            // Ao lado e troca de uma vez (caça 02/12/2026, disco cheio): writeBytes direto deixava um WAV pela metade que
-            // o exists() aceitava para sempre (som mudo até limpar o cache).
-            val bytes = wav(amostras(s))
-            if (f.length() != bytes.size.toLong()) {
-                val tmp = File(pasta, f.name + ".tmp")
-                try { tmp.writeBytes(bytes); if (!tmp.renameTo(f)) error("sem troca") } finally { tmp.delete() }
-            }
-            ids[s] = p.load(f.path, 1)
-        }
-        Pair(p, ids)
-    }.onFailure {
-        // sem isto, cada tecla da cruz criava outro SoundPool (pool seguia null) e o velho só saía no finalizador
-        criado?.release()
-    }.getOrNull()
     }
 
     /**
@@ -164,14 +161,6 @@ object SonsCruz {
         }
     }
 
-    /** PCM 16 bits mono num WAV mínimo. */
-    fun wav(a: FloatArray): ByteArray {
-        val dados = a.size * 2
-        val b = java.nio.ByteBuffer.allocate(44 + dados).order(java.nio.ByteOrder.LITTLE_ENDIAN)
-        b.put("RIFF".toByteArray()).putInt(36 + dados).put("WAVE".toByteArray())
-        b.put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1).putInt(TAXA).putInt(TAXA * 2).putShort(2).putShort(16)
-        b.put("data".toByteArray()).putInt(dados)
-        for (x in a) b.putShort((x.coerceIn(-1f, 1f) * 32767).toInt().toShort())
-        return b.array()
-    }
+    /** PCM 16 bits (o que a faixa estática recebe), cortado em -1..1. */
+    fun pcm16(a: FloatArray): ShortArray = ShortArray(a.size) { (a[it].coerceIn(-1f, 1f) * 32767).toInt().toShort() }
 }

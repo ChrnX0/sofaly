@@ -20,18 +20,30 @@ class SonsCruzTest {
         }
     }
 
-    @Test fun wavTemCabecalhoCerto() {
+    @Test fun pcmTemUmaAmostraPorValorECortaNosLimites() {
         val a = SonsCruz.amostras(SonsCruz.Som.ANDAR)
-        val w = SonsCruz.wav(a)
-        assertEquals(44 + a.size * 2, w.size)
-        assertEquals("RIFF", String(w, 0, 4)); assertEquals("WAVE", String(w, 8, 4)); assertEquals("data", String(w, 36, 4))
+        assertEquals(a.size, SonsCruz.pcm16(a).size)
+        val p = SonsCruz.pcm16(floatArrayOf(0f, 1f, -1f, 2f, -2f))
+        assertEquals(listOf<Short>(0, 32767, -32767, 32767, -32767), p.toList())
+    }
+
+    /**
+     * Sem SoundPool (08/12/2026): o load dele passa pelo MediaExtractor do sistema, que abortou o processo do launcher na
+     * Sala (erro de CFI na libmedia, linha SoundDecoder_1). Os sons tocam como AudioTrack estático, numa linha própria.
+     */
+    @Test fun semSoundPoolENaLinhaPropria() {
+        val fonte = br.paulo.tvlauncher.CodeSource.file("SonsCruz.kt").readText()
+        val codigo = fonte.lines().filterNot { it.trimStart().startsWith("*") || it.trimStart().startsWith("//") }.joinToString("\n")
+        assertTrue("SoundPool voltou", "SoundPool" !in codigo)
+        assertTrue("MODE_STATIC", "AudioTrack.MODE_STATIC" in codigo)
+        assertTrue("linha própria", "HandlerThread(\"sons-cruz\"" in codigo)
     }
 
     @Test fun cadaCategoriaTemSuaNotaNoGrupoEAbrir() {
         // os 5 mundos da linha (o Continuar virou item de cada mundo, 21/11/2026)
         val notas = (CruzLogica.Categoria.entries - CruzLogica.Categoria.CONTINUAR).map { SonsCruz.tom(SonsCruz.Som.GRUPO, it) }
         assertEquals("notas distintas", notas.size, notas.toSet().size)
-        assertTrue("dentro do que o SoundPool aceita (0,5 a 2)", notas.all { it in 0.5f..2f })
+        assertTrue("taxa entre metade e o dobro (0,5 a 2)", notas.all { it in 0.5f..2f })
         assertEquals(SonsCruz.tom(SonsCruz.Som.GRUPO, CruzLogica.Categoria.OUVIR), SonsCruz.tom(SonsCruz.Som.ABRIR, CruzLogica.Categoria.OUVIR))
         // andar e bater na borda não mudam de tom; sem categoria também não
         assertEquals(1f, SonsCruz.tom(SonsCruz.Som.ANDAR, CruzLogica.Categoria.JOGAR))
