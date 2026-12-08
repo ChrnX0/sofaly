@@ -108,6 +108,9 @@ class LauncherApp : Application() {
         // Abertura a frio: o que a fila principal faz até o 1º quadro da HOME (só o processo principal desenha a HOME).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
             br.paulo.tvlauncher.observer.StartupTrace.vigiarFila()
+            // Boot: a nossa HOME já, sem esperar o serviço de teclas ligar (~2 s depois daqui). Fora da fila principal: o
+            // pedido leva 0,4-0,9 s no boot. Os ganchos (TvOwner) já estão ligados aqui.
+            br.paulo.tvlauncher.Fundo.rodar("home-cedo") { br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) }
             // Boot: o serviço de teclas lê o marcador da devolução antes de pedir a HOME (Home.conferirFrente). Abrir a prefs
             // aqui começa a leitura do disco numa thread do sistema enquanto o resto do onCreate roda (não espera nada).
             getSharedPreferences(br.paulo.tvlauncher.home.HomeHandoverRules.PREFS, MODE_PRIVATE)

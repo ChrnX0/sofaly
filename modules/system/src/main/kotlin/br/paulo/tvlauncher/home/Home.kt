@@ -66,6 +66,33 @@ object Home {
      */
     fun aoConectarServico(ctx: Context): Boolean = conferirFrente(ctx.applicationContext, 0)
 
+    /**
+     * Boot (08/12/2026): pede a nossa HOME já no onCreate do processo, sem esperar o serviço de teclas ligar. Reboots reais
+     * da Sala: o processo sobe ~0,2 s depois da HOME do launcherx, mas o serviço só liga ~2,3 s depois disso e o pedido saía
+     * a ~3,4 s, com o Google na tela esse tempo todo. Só uma vez por boot (Settings.Global.BOOT_COUNT na prefs da
+     * devolução), só com a HOME segurada e só como Device Owner (o dono pode abrir tela de fundo; sem ele o Android
+     * descartaria o pedido sem avisar e o serviço não conferiria por [HomeDesvio.PEDIDO_VALE_MS]). Roda fora da fila
+     * principal (LauncherApp). Rede de segurança: passado o prazo do pedido, confere a frente uma vez (se a HOME do Google
+     * abriu por cima da nossa, troca).
+     */
+    fun pedirCedoNoBoot(ctx: Context): Boolean {
+        val app = ctx.applicationContext
+        val agora = SystemClock.elapsedRealtime()
+        if (agora >= HomeDesvio.JANELA_BOOT_MS || HomeDesvio.pediuHaPouco(agora, homePedidaEm)) return false   // o serviço foi mais rápido
+        val boot = try { android.provider.Settings.Global.getInt(app.contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1) }
+            catch (_: Exception) { -1 }
+        val prefs = marcador(app)
+        if (!HomeDesvio.pedirCedo(agora, boot, prefs.getInt(HomeDesvio.BOOT_CEDO, -1),
+                segura = { segurarHome(app) }, dono = { br.paulo.tvlauncher.TvOwner.isOwner(app) })) return false
+        prefs.edit().putInt(HomeDesvio.BOOT_CEDO, boot).apply()
+        homePedidaEm = agora
+        Log.i(TAG, "boot: pedindo a nossa HOME antes do serviço de teclas ligar")
+        irParaHome(app)
+        StartupTrace.marcar("home_cedo_pedida")
+        principal.postDelayed({ conferirFrente(app, 1) }, HomeDesvio.PEDIDO_VALE_MS + 500)
+        return true
+    }
+
     /** true = pediu a nossa HOME agora (o serviço adia o resto até ela desenhar). */
     private fun conferirFrente(ctx: Context, tentativa: Int): Boolean {
         val agora = SystemClock.elapsedRealtime()
@@ -73,7 +100,11 @@ object Home {
         if (!HomeDesvio.confereAoConectar(agora, conferirAoConectarAte)) return false
         // Já pedida há pouco (o serviço pediu e agora chega o BOOT_COMPLETED): a nossa janela ainda não desenhou, o título
         // ativo ainda é o do Google e a conferência pediria de novo, tomando a fila principal antes do 1º quadro (v491381: 0,9 s).
-        if (HomeDesvio.pediuHaPouco(agora, homePedidaEm)) return false
+        // true: a HOME está a caminho, então o serviço adia o resto até ela desenhar (pedida cedo no boot ou por ele mesmo).
+        if (HomeDesvio.pediuHaPouco(agora, homePedidaEm)) {
+            if (tentativa == 0) StartupTrace.marcar("home_ja_pedida")
+            return true
+        }
         // Reboot da v491473: daqui até home_segura passavam 690 ms; as duas marcas dizem se é o PackageManager ou a prefs.
         val launcherxLigado = launcherxAtivo(ctx)
         if (tentativa == 0) StartupTrace.marcar("home_launcherx_lido")
@@ -401,6 +432,17 @@ object HomeDesvio {
 
     /** Regra pura (VigiaTeclasTest): a HOME foi pedida há menos de [PEDIDO_VALE_MS]. */
     fun pediuHaPouco(agoraMs: Long, pedidaEm: Long): Boolean = pedidaEm > 0 && agoraMs - pedidaEm in 0 until PEDIDO_VALE_MS
+
+    /** Chave da prefs da devolução (HomeHandoverRules.PREFS): o BOOT_COUNT do último boot em que a HOME foi pedida cedo. */
+    const val BOOT_CEDO = "boot_cedo"
+
+    /**
+     * Regra pura (VigiaTeclasTest): pedir a HOME no onCreate do processo (Home.pedirCedoNoBoot). Só no começo do boot, com
+     * o BOOT_COUNT conhecido e diferente do último atendido (um processo que renasce no mesmo boot não tira ninguém de
+     * onde está), com a HOME segurada e sendo dono. [segura] e [dono] perguntam a outros processos: só rodam se o resto passou.
+     */
+    fun pedirCedo(agoraMs: Long, bootCount: Int, ultimoBoot: Int, segura: () -> Boolean, dono: () -> Boolean): Boolean =
+        agoraMs in 0 until JANELA_BOOT_MS && bootCount >= 0 && bootCount != ultimoBoot && segura() && dono()
 
     /** Dentro do começo do boot ou antes da marca: só aí o religar do serviço olha quem está na frente. */
     fun confereAoConectar(agoraMs: Long, conferirAte: Long): Boolean = agoraMs < JANELA_BOOT_MS || agoraMs < conferirAte
