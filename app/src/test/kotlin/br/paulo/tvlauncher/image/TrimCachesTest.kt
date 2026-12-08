@@ -72,7 +72,7 @@ class TrimCachesTest {
     }
 
     @Test fun mapasDaHomeNaReguaSemPrenderATela() {
-        val s = CodeSource.file("MainActivity.kt").readText()
+        val s = CodeSource.file("HomeCreate.kt").readText()   // régua e onCreate moram em HomeCreate desde 08/12/2026
         val regs = Regex("""ImageLedger\.registerCache\("MainActivity\.(\w+)", this\) \{ a -> ImageLedger\.sizeOf\(a\.([\w.]+)\.values\) \}""")
             .findAll(s).map { it.groupValues[1] to it.groupValues[2] }.toList()
         // A medida usa só o parâmetro (a.mapa): sem capturar a Activity, a referência fraca do livro vale.
@@ -82,6 +82,6 @@ class TrimCachesTest {
         val ondeMora = mapOf("capas" to "capasDaHome.porPacote", "iconeCruzApp" to "iconesDaCruz.bitmapApp", "arteAtalho" to "capasDaHome.arteAtalho",
             "imagensPlugin" to "deFora.imagensPlugin")
         for ((nome, mapa) in regs) assertEquals(ondeMora[nome] ?: nome, mapa)
-        assertTrue("mapasNaRegua() não é chamada no onCreate", Regex("""\n\s+mapasNaRegua\(\)\n""").containsMatchIn(s))
+        assertTrue("mapasNaRegua() não é chamada no onCreate (montarHome)", Regex("""\n\s+mapasNaRegua\(\)\n""").containsMatchIn(s))
     }
 }

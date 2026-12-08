@@ -61,6 +61,7 @@ import br.paulo.tvlauncher.home.voltarAFrente
 import br.paulo.tvlauncher.home.sairDaFrente
 import br.paulo.tvlauncher.home.sairDeVista
 import br.paulo.tvlauncher.home.desmontar
+import br.paulo.tvlauncher.home.montarHome
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
@@ -114,15 +115,6 @@ class MainActivity : Activity() {
     internal lateinit var conteudo: FrameLayout          // tudo menos o fundo e a capa: sobe quando o foco vai para o Continuar
     /** As capas, a arte do último filme/série e as fichas deles. Ver [br.paulo.tvlauncher.home.HomeCoverState]. */
     internal val capasDaHome = br.paulo.tvlauncher.home.HomeCoverState()
-    // Régua (`EXTRAS --es o leveza`, imagens.caches; refatoração G etapa 5, 02/12/2026): quanto cada mapa de imagens da HOME
-    // segura. O livro guarda esta tela numa referência fraca e as medidas não a capturam (usam o parâmetro): não prende a tela.
-    private fun mapasNaRegua() {
-        ImageLedger.registerCache("MainActivity.capas", this) { a -> ImageLedger.sizeOf(a.capasDaHome.porPacote.values) }
-        ImageLedger.registerCache("MainActivity.iconeCruzApp", this) { a -> ImageLedger.sizeOf(a.iconesDaCruz.bitmapApp.values) }
-        ImageLedger.registerCache("MainActivity.bannersTodos", this) { a -> ImageLedger.sizeOf(a.bannersTodos.values) }
-        ImageLedger.registerCache("MainActivity.arteAtalho", this) { a -> ImageLedger.sizeOf(a.capasDaHome.arteAtalho.values) }
-        ImageLedger.registerCache("MainActivity.imagensPlugin", this) { a -> ImageLedger.sizeOf(a.deFora.imagensPlugin.values) }
-    }
     internal var instalados: List<Item> = emptyList()          // todos os apps de TV instalados (inclui os ocultos)
     internal var visiveis: List<Item> = emptyList()            // os que a cruz mostra, em ordem (HomeAppLoader.visible)
 
@@ -152,39 +144,7 @@ class MainActivity : Activity() {
         retomarSeAbertoPeloIcone(intent)
         // Modo de segurança (degrau 2): a HOME caiu 3 vezes seguidas nesta versão -> HOME mínima no lugar desta.
         if (ModoSeguro.desviar(this)) { desviadaParaSegura = true; return }
-        // Elevação 2.11: só a organização (ordem, pilhas, ocultos); o resto que a HOME grava é estado da tela.
-        VigiaDesfazer.ligar(this, getString(R.string.desf_rot_organizar), setOf(DesfazerRegras.Categoria.ORGANIZACAO))
-        DesempenhoTv.criou()   // guarda de desempenho (12/11/2026): o 1º quadro depois disto dá o tempo de abertura
-        mapasNaRegua()
-        tema = Tema.atual(this)
-        aparencia.assinaturaFundo = FundoMeuDados.assinatura(this) + "|" + WallpaperPlugins.escolhidoId(this)
-        aparencia.idiomaMontado = idiomaAtual()
-        aparencia.assinaturaLayout = assinaturaDoLayout()
-        br.paulo.tvlauncher.settings.Extras.ouvir(this, tarefasPrevia.ouvinteAjuste)   // prévia ao vivo do Ajuste fino (FineTuneActivity)
-        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_antes_da_tela")
-        setContentView(montarTela())
-        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_tela_montada")
-        // Logo Sofaly ao ligar (18/11/2026): no boot, uma vez por processo, por cima da HOME já montada (SplashRules).
-        if (!splashBootDecidido) {
-            splashBootDecidido = true
-            if (SplashRules.onBoot(SplashOverlay.enabled(this), android.os.SystemClock.elapsedRealtime())) SplashOverlay.show(this)
-        }
-        ouvintesJanela.focus { _, novo ->
-            if (novo != null && novo !== bolinhaPerfil) voltarAoPerfil = false
-        }
-        // Medição da HOME (EXTRAS home_pecas, 03/12/2026): desliga peças do desenho ou liga reduções para medir uma por vez
-        // na Sala. Antes de cada quadro, porque o foco troca a sombra dos cards sem novo layout. Com as listas vazias (o
-        // normal) o aplicar volta na hora, sem percorrer nada.
-        ouvintesJanela.preDraw { br.paulo.tvlauncher.home.HomeDrawDebug.aplicar(window.decorView); true }
-        val eu = java.lang.ref.WeakReference(this)   // fraca: a HOME recriada põe a dela, a velha não fica presa aqui
-        br.paulo.tvlauncher.home.HomeDrawDebug.aoMudar = { eu.get()?.let { a -> a.runOnUiThread { a.recriar("home_pecas") } } }
-        TesteHome.aplicar = aplicarTesteHome
-        aplicarTeste()
-        // Foco no topo (hora, pílulas, perfil): a capa fica com o último card em foco, para o meio da tela
-        // não ficar vazio (visto na Sala, 06/11); a legenda apaga (ver posicionarDestaque). Só o card "Ocultos" os apaga (ver mostrarCapa).
-        window.setBackgroundDrawable(null)   // a janela não pinta o fundo padrão do tema por baixo de tudo (ver montarTela)
-        servicosAoAbrir()   // acessibilidade, dono, painel, relay, vigias, shell e assistentes (HomeStartupWork)
-        br.paulo.tvlauncher.observer.StartupTrace.marcar("home_onCreate_fim")
+        montarHome()   // tudo o que a HOME liga e desenha ao ser criada (HomeCreate)
     }
 
     override fun onConfigurationChanged(novo: android.content.res.Configuration) {
@@ -390,7 +350,7 @@ class MainActivity : Activity() {
     // ---- Tocando agora (ideia 75)
     internal val tocando = br.paulo.tvlauncher.home.HomeNowPlayingState()   // ver HomeNowPlayingState
 
-    private fun aplicarTeste() {
+    internal fun aplicarTeste() {
         capa.visibility = if (TesteHome.capa) View.VISIBLE else View.GONE
         fundo?.visibility = if (TesteHome.fundo) View.VISIBLE else View.INVISIBLE
         capa.setLayerType(if (TesteHome.capaCamada) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, null)

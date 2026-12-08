@@ -24,7 +24,7 @@ class HomePreviewTasksTest {
         assertTrue(previa.contains("ui.postDelayed(tarefasPrevia.congelar, MainActivity.CONGELAR_APOS_MS)"))
         assertTrue(previa.contains("ui.removeCallbacks(tarefasPrevia.congelar)"))
         assertTrue(previa.contains("ui.removeCallbacks(tarefasPrevia.tarefa)"))
-        assertTrue(home.contains("Extras.ouvir(this, tarefasPrevia.ouvinteAjuste)"))
+        assertTrue(CodeSource.file("HomeCreate.kt").readText().contains("Extras.ouvir(this, tarefasPrevia.ouvinteAjuste)"))   // corpo do onCreate
         assertTrue(CodeSource.file("HomeStopDestroy.kt").readText().contains("Extras.parar(this, tarefasPrevia.ouvinteAjuste)"))   // corpo do onDestroy
     }
 }
