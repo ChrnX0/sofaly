@@ -11,6 +11,7 @@
 // Privacidade: só áudio de podcast público e o texto dele; nada da casa. Workers AI não guarda o pedido (zero retention).
 
 import { readTextCapped } from './body.js';
+import { homeNet } from './community.js';
 
 export const MAX_B64 = 2_800_000;   // ~2 MB de MP3
 export const MAX_TEXT = 24_000;
@@ -75,7 +76,7 @@ const quotaError = (e) => /quota|limit|neuron|429|capacity/i.test(String(e?.mess
 
 export async function handleTranscribe(kind, req, url, env, { ip, take = async () => true }) {
   if (!env.AI) return reply({ error: 'unavailable' }, 503);
-  if (!(await allowed(env.TRANSCRIBE_IP_LIMITER, `ip:${ip}`))) return reply({ error: 'rate limited' }, 429);
+  if (!(await allowed(env.TRANSCRIBE_IP_LIMITER, `ip:${homeNet(ip)}`))) return reply({ error: 'rate limited' }, 429);
   const lang = cleanLang(url.searchParams.get('lang'));
   // A cota do dia (por aparelho e por rede, src/quota.js) só conta pedido válido, logo antes da IA: antes, resumo curto
   // demais, Base64 ruim ou corpo grande gastava 1 dos 40 resumos do dia e ainda voltava 400/413 (caça 02/12/2026).

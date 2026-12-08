@@ -71,6 +71,12 @@ class CaixaTv(private val ctx: Context, @Suppress("UNUSED_PARAMETER") tema: Int 
             cartao.addView(object : ScrollView(ctx) {
                 override fun onMeasure(w: Int, h: Int) =
                     super.onMeasure(w, MeasureSpec.makeMeasureSpec(teto, MeasureSpec.AT_MOST))
+                // Texto maior que o teto: o D-pad precisa alcançar a rolagem (de cima dos botões), senão o fim some.
+                // Texto que cabe não vira parada de foco à toa.
+                override fun onLayout(mudou: Boolean, l: Int, t: Int, r: Int, b: Int) {
+                    super.onLayout(mudou, l, t, r, b)
+                    isFocusable = getChildAt(0).height > height
+                }
             }.apply {
                 isVerticalScrollBarEnabled = false
                 addView(Estilo.texto(ctx, Estilo.Papel.LEGENDA, it).apply { textSize = 18f; setLineSpacing(0f, 1.25f) })
