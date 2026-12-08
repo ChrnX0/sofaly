@@ -47,4 +47,13 @@ class IptvTesteTest {
         val l = IptvTeste.linha(IptvTeste.Resultado("m3u8", 200, "h.exemplo", 5, null, "video/mp2t", "mpegts (47 40)"))
         assertEquals("m3u8: HTTP 200, host h.exemplo, 5 ms, tipo video/mp2t, início mpegts (47 40)", l)
     }
+
+    @Test fun outrosAgentes_repeteSoOM3u8ComUserAgentDeOutroPlayer() {
+        val base = listOf("ts" to "http://h.exemplo/a.ts", "m3u8" to "http://h.exemplo/a.m3u8")
+        val extra = IptvTeste.outrosAgentes(base)
+        assertEquals(1, extra.size)
+        assertEquals("http://h.exemplo/a.m3u8", extra[0].second)
+        assertTrue(extra[0].third!!.startsWith("VLC/"))
+        assertTrue(IptvTeste.outrosAgentes(listOf("ts" to "http://h.exemplo/a.ts")).isEmpty())
+    }
 }
