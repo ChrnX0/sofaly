@@ -40,6 +40,10 @@ class BootReceiver : BroadcastReceiver() {
         Log.i(TAG, "recebido: ${intent.action}")   // prova no log de que o boot chegou (o receiver exige DUMP desde 04/11)
         Privilegio.religarDepuracaoSemFio(context)
         Privilegio.vigiarDepuracaoSemFio(context)   // e continua de olho: o Android pode desligá-la logo depois, no boot
+        // A TV tem que acordar no Sofaly (08/12/2026): se o serviço de teclas já ligou com a HOME do Google na frente,
+        // traz a nossa; se ainda não ligou, ele mesmo confere ao ligar. E o vigia o religa se o Android não o ligar.
+        br.paulo.tvlauncher.home.Home.aoConectarServico(context)
+        Privilegio.vigiarServicoTeclas(context, "boot")
         Rotinas.agendar(context)
         runCatching { CuidarDeLongeTv.agendar(context) }   // Cuidar de longe: o próximo lembrete/aviso   // idem para as rotinas por horário (Rotinas.kt)
         Despertador.agendar(context)   // o Android esquece os alarmes agendados quando reinicia
