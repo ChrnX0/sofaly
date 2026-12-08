@@ -30,5 +30,15 @@ A fluidez ficou dentro do ruído do perfil antigo. Depois que o build com o perf
    `-Psplits`), e conferir que os nomes do dex batem com o APK publicado (`dexdump` dos dois, só descritores e nomes).
 5. `python3 -I scripts/profile-deobfuscate.py app/build/outputs/mapping/release/mapping.txt <perfil da TV> app/src/main/baseline-prof.txt`.
    Métodos que o R8 mudou sem deixar rastro no mapa viram a classe inteira.
+   Depois, pôr de volta no topo as 10 linhas de curinga da HOME (`HomeProfileRulesTest.REGRAS`, classe `L...;` e
+   métodos `HSPL...;->**(**)**`): o teste falha sem elas.
 6. Restaurar a TV: `pm art clear-app-profiles`, `am broadcast -a androidx.profileinstaller.action.INSTALL_PROFILE -n tv.sofaly.launcher/androidx.profileinstaller.ProfileInstallReceiver`,
    `cmd package compile -m speed-profile -f tv.sofaly.launcher` e o REINICIAR.
+
+## HOME inteira compilada (08/12/2026)
+
+A fase 5 da refatoração G tirou o corpo da HOME da MainActivity para arquivos novos (HomeCreate, HomeResumePause,
+HomeCrossRefresh...). O perfil de 04/12 nomeia métodos pela classe antiga, então esse código ficou fora do AOT.
+Abertura a frio na Sala 612 ms (v492210, perfil curinga antigo) contra 715 ms (v492235), 8 aberturas de
+cada, ambas compiladas (a ligação entre as duas coisas se confirma medindo este build). Agora o topo do arquivo compila com curinga MainActivity, `Home*` do pacote raiz, o pacote `home`,
+`LauncherApp` e `observer`, sem depender do arquivo onde o código mora (`HomeProfileRulesTest`).

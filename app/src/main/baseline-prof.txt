@@ -1,3 +1,13 @@
+Lbr/paulo/tvlauncher/MainActivity**;
+HSPLbr/paulo/tvlauncher/MainActivity**;->**(**)**
+Lbr/paulo/tvlauncher/Home**;
+HSPLbr/paulo/tvlauncher/Home**;->**(**)**
+Lbr/paulo/tvlauncher/home/**;
+HSPLbr/paulo/tvlauncher/home/**;->**(**)**
+Lbr/paulo/tvlauncher/LauncherApp**;
+HSPLbr/paulo/tvlauncher/LauncherApp**;->**(**)**
+Lbr/paulo/tvlauncher/observer/**;
+HSPLbr/paulo/tvlauncher/observer/**;->**(**)**
 HPLbr/paulo/tvlauncher/JogosActivity;->montar(Lkotlin/Pair;)V
 HPLbr/paulo/tvlauncher/RetroLibrary;->montar(Ljava/lang/String;)Ljava/util/List;
 HPLbr/paulo/tvlauncher/home/MolaViews$Mola;->andar(JF)Z
