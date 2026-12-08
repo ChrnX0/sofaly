@@ -119,7 +119,9 @@ class LauncherApp : Application() {
             // aberto no boot (relógio dentro da janela e BOOT_COUNT legível): no caso comum (reinício do launcher) e nos
             // testes Robolectric (sem BOOT_COUNT) ela nem existe. Criada em todo onCreate, a suíte JVM ficou vermelha
             // (5 testes que esperam trabalho de fundo venceram o prazo, 08/12).
-            if (bootNovo()) br.paulo.tvlauncher.Fundo.rodar("home-cedo") { br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) }
+            if (bootNovo()) br.paulo.tvlauncher.Fundo.rodar("home-cedo") {
+                br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) { br.paulo.tvlauncher.home.BootCurtain.show(this) }
+            }
             // Boot: o serviço de teclas lê o marcador da devolução antes de pedir a HOME (Home.conferirFrente). Abrir a prefs
             // aqui começa a leitura do disco numa thread do sistema enquanto o resto do onCreate roda (não espera nada).
             getSharedPreferences(br.paulo.tvlauncher.home.HomeHandoverRules.PREFS, MODE_PRIVATE)

@@ -95,7 +95,9 @@ internal fun PlayerActivity.depoisDoSemSinal(c: Canal) {
         val ainda = atual?.id == c.id && arquivo == null && Gravacoes.atual == null && !lista.aberta && !grade.aberta &&
             player?.playbackState != Player.STATE_READY
         val liberado = ok != null && !ControleParental.bloqueado(ok, parental)
-        when (val d = SemSinalFim.decidir(c.id, ok?.id, liberado, ainda)) {
+        val d = SemSinalFim.decidir(c.id, ok?.id, liberado, ainda)
+        if (d != SemSinalFim.Destino.Ficar) { runCatching { caixaFalha?.dismiss() }; caixaFalha = null }   // a caixa de falha não fica por cima do canal novo
+        when (d) {
             is SemSinalFim.Destino.Trocar -> {
                 sintonizar(ok ?: return@postDelayed, guardarAnterior = false)
                 mostrarAvisoBreve(getString(R.string.elv_reserva, c.nome, ok.nome), 5_000)

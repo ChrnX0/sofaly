@@ -270,7 +270,7 @@ object BackupNoturno {
         val destino = destino(app)
         val extra: String? = try {
             when {
-                destino == BackupNoturnoRegras.PENDRIVE -> { enviarPendrive(app, nome, bytes); "pendrive" }
+                destino == BackupNoturnoRegras.PENDRIVE -> enviarPendrive(app, nome, bytes)
                 destino == BackupNoturnoRegras.DRIVE -> { DriveBackup.enviar(app, nome, bytes); "Google Drive" }
                 BackupNoturnoRegras.idSmb(destino) != null -> {
                     val conta = contasSmb(app).firstOrNull { it.id == BackupNoturnoRegras.idSmb(destino) }
@@ -318,13 +318,29 @@ object BackupNoturno {
     // ---------------------------------------------------------------- destinos de fora
 
     /**
-     * Pendrive: o 1º volume removível montado. Escrever direto lá exige o acesso a todos os arquivos
-     * (MANAGE_EXTERNAL_STORAGE), que o launcher se concede pelo shell próprio (ver PainelArquivos).
+     * Pendrive: o 1º volume removível montado.
+     * Porquê: na Play o app não declara MANAGE_EXTERNAL_STORAGE (o Android 11+ não deixa gravar na raiz do pendrive sem ele).
+     * Para quê: a cópia no pendrive funcionar nas duas versões, sem tirar a função da Play.
+     * Como: com o acesso a todos os arquivos (versão do site, concedido pelo shell próprio, ver PainelArquivos) grava em
+     * <pendrive>/Sofaly-backup; sem ele grava na pasta do próprio app no pendrive (Android/data/<pacote>/files/Sofaly-backup),
+     * onde o Android deixa gravar sem permissão nenhuma. Devolve o rótulo para o registro ("pendrive" ou "pendrive (pasta do app)").
      */
-    private fun enviarPendrive(app: Context, nome: String, bytes: ByteArray) {
+    private fun enviarPendrive(app: Context, nome: String, bytes: ByteArray): String {
         val raiz = pastaPendrive(app) ?: throw IllegalStateException("nenhum pendrive conectado")   // < Android 11 = null
-        if (android.os.Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) throw IllegalStateException("sem acesso a arquivos")
-        gravarLocal(File(raiz, BackupNoturnoRegras.PASTA_EXTERNA), nome, bytes)
+        val acessoTotal = android.os.Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager()
+        if (acessoTotal) {
+            gravarLocal(File(raiz, BackupNoturnoRegras.PASTA_EXTERNA), nome, bytes)
+            return "pendrive"
+        }
+        val dono = pastaDoAppNoPendrive(app, raiz) ?: throw IllegalStateException("o Android não abriu a pasta do app no pendrive")
+        gravarLocal(File(dono, BackupNoturnoRegras.PASTA_EXTERNA), nome, bytes)
+        return "pendrive (pasta do app)"
+    }
+
+    /** A pasta do próprio app dentro do volume [raiz] (Android/data/<pacote>/files); null se o Android não a criou. */
+    fun pastaDoAppNoPendrive(app: Context, raiz: File): File? {
+        val prefixo = raiz.path.trimEnd('/') + "/"
+        return app.getExternalFilesDirs(null).filterNotNull().firstOrNull { it.path.startsWith(prefixo) }
     }
 
     fun pastaPendrive(app: Context): File? {
