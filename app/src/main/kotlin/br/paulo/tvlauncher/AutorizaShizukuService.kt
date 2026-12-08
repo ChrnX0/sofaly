@@ -40,8 +40,11 @@ class AutorizaShizukuService : AccessibilityService() {
     companion object {
         /** O serviço ligado, para quem precisa de uma janela de acessibilidade (ver PareamentoNaTv). null = desligado. */
         @Volatile var instancia: AutorizaShizukuService? = null
-        /** Teto da espera pelo 1º quadro da HOME antes de ligar painel, MCP e vigias (tela apagada: a HOME não desenha). */
-        const val ESPERA_HOME_MS = 3_000L
+        /**
+         * Teto da espera pelo 1º quadro da HOME antes de ligar painel, MCP e vigias (tela apagada: a HOME não desenha).
+         * Era 3 s; no reboot real da v491381 o 1º quadro saiu 6,3 s depois do pedido e o resto (214 ms) rodou antes dele.
+         */
+        const val ESPERA_HOME_MS = 8_000L
     }
 
     override fun onServiceConnected() {

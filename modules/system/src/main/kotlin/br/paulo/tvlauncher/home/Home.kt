@@ -54,6 +54,8 @@ object Home {
      * serviço (Privilegio.vigiarServicoTeclas), que o religa quando o Android o deixou na lista mas desligado.
      */
     @Volatile var conferirAoConectarAte = 0L
+    /** elapsedRealtime do último pedido da HOME feito por conferirFrente (0 = nenhum). */
+    @Volatile private var homePedidaEm = 0L
 
     /**
      * O serviço de teclas acabou de ligar (ou o boot chegou): se a HOME do launcherx está na frente, traz a nossa.
@@ -69,6 +71,9 @@ object Home {
         val agora = SystemClock.elapsedRealtime()
         // Fora do boot e sem marca a resposta é DEIXAR de qualquer jeito: decide antes de perguntar a outro processo.
         if (!HomeDesvio.confereAoConectar(agora, conferirAoConectarAte)) return false
+        // Já pedida há pouco (o serviço pediu e agora chega o BOOT_COMPLETED): a nossa janela ainda não desenhou, o título
+        // ativo ainda é o do Google e a conferência pediria de novo, tomando a fila principal antes do 1º quadro (v491381: 0,9 s).
+        if (HomeDesvio.pediuHaPouco(agora, homePedidaEm)) return false
         if (!segurarHome(ctx)) return false
         if (tentativa == 0) StartupTrace.marcar("home_segura")
         val servico = TvAccessibility.service
@@ -92,6 +97,7 @@ object Home {
         when (HomeDesvio.aoConectar(agora, conferirAoConectarAte, servico != null, naFrente, tentativa)) {
             HomeDesvio.AposAtualizar.TROCAR -> {
                 Log.i(TAG, "serviço de teclas religou com a HOME do launcherx na frente: trazendo a nossa")
+                homePedidaEm = agora
                 irParaHome(ctx)
                 return true
             }
@@ -373,6 +379,12 @@ object HomeDesvio {
     fun aoConectar(agoraMs: Long, conferirAte: Long, servicoLigado: Boolean, naFrente: String?, tentativa: Int): AposAtualizar =
         if (!confereAoConectar(agoraMs, conferirAte)) AposAtualizar.DEIXAR
         else depoisDeAtualizar(servicoLigado, naFrente, tentativa)
+
+    /** Quanto tempo um pedido da HOME vale antes de conferir de novo (o 1º quadro no boot leva até ~6 s depois do pedido). */
+    const val PEDIDO_VALE_MS = 15_000L
+
+    /** Regra pura (VigiaTeclasTest): a HOME foi pedida há menos de [PEDIDO_VALE_MS]. */
+    fun pediuHaPouco(agoraMs: Long, pedidaEm: Long): Boolean = pedidaEm > 0 && agoraMs - pedidaEm in 0 until PEDIDO_VALE_MS
 
     /** Dentro do começo do boot ou antes da marca: só aí o religar do serviço olha quem está na frente. */
     fun confereAoConectar(agoraMs: Long, conferirAte: Long): Boolean = agoraMs < JANELA_BOOT_MS || agoraMs < conferirAte

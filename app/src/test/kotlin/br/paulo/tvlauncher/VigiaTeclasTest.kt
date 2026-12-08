@@ -122,4 +122,22 @@ class VigiaTeclasTest {
         assertTrue(conectar.contains("AfterFirstFrame.run(ESPERA_HOME_MS)"))
         assertTrue(CodeSource.file("BootReceiver.kt").readText().contains("Home.aoConectarServico(context)"))
     }
+
+    @Test fun bootReceiverDeixaORestoParaDepoisDaHome() {
+        // Reboot real da v491381 (08/12/2026): o BOOT_COMPLETED tomou 1,5 s da fila principal antes do 1º quadro da HOME.
+        val src = CodeSource.file("BootReceiver.kt").readText()
+        val receber = src.substringAfter("override fun onReceive(").substringBefore("private fun ligarResto(")
+        assertTrue(receber.contains("Home.aoConectarServico(context)"))
+        assertTrue(receber.contains("AfterFirstFrame.run(ESPERA_HOME_MS)"))
+        for (x in listOf("PainelWeb.ajustar", "McpServidor.ajustar", "Rotinas.agendar", "TvShell.ensure", "StartupApp.aoReiniciar",
+                "Despertador.agendar", "religarDepuracaoSemFio"))
+            assertTrue("$x espera o 1º quadro da HOME", !receber.contains(x) && src.contains(x))
+    }
+
+    @Test fun naoPedeAHomeDuasVezesSeguidas() {
+        assertTrue(!HomeDesvio.pediuHaPouco(5_000, 0))
+        assertTrue(HomeDesvio.pediuHaPouco(7_000, 2_600))
+        assertTrue(HomeDesvio.pediuHaPouco(2_600, 2_600))
+        assertTrue(!HomeDesvio.pediuHaPouco(2_600 + HomeDesvio.PEDIDO_VALE_MS, 2_600))
+    }
 }
