@@ -197,7 +197,8 @@ object Series {
         val saida = HashMap(posicoes)
         // No máximo os MAX_VISTOS_ATE mais perto deste, com "quando" decrescente: numa série de 1100 episódios, 1100
         // posições com o mesmo "quando" passavam do teto (Vod.MAX_POSICOES) e o corte apagava o "continuar" dos filmes.
-        val marcar = ordem.take(i + 1).takeLast(MAX_VISTOS_ATE)
+        // "Visto até aqui" num especial marca só ele: os especiais ficam no fim da ordem e levariam a série inteira junto.
+        val marcar = if (ate.temporada == 0) listOf(ordem[i]) else ordem.take(i + 1).takeLast(MAX_VISTOS_ATE)
         marcar.forEachIndexed { k, ep ->
             val d = posicoes[ep.chave(fonteId)]?.duracao?.takeIf { it > 0 } ?: ((ep.duracaoMin ?: 1) * 60_000L)
             saida[ep.chave(fonteId)] = Posicao(d, d, agora - (marcar.size - 1 - k))
@@ -210,8 +211,11 @@ object Series {
     /** "Não visto": apaga a posição deste episódio (volta a começar do zero). */
     fun desmarcar(fonteId: String, ep: Episodio, posicoes: Map<String, Posicao>): Map<String, Posicao> = posicoes - ep.chave(fonteId)
 
-    /** Todos os episódios em ordem (T1E1, T1E2, ..., T2E1...). */
-    fun emOrdem(f: FichaSerie): List<Episodio> = f.temporadas.values.flatten()
+    /**
+     * Todos os episódios em ordem (T1E1, T1E2, ..., T2E1...). A temporada 0 (especiais) vai para o FIM, como no caminho dos
+     * addons: no mapa ela vem primeiro, e a série nova sugeria "Começar" por um especial (T0E1) em vez do T1E1.
+     */
+    fun emOrdem(f: FichaSerie): List<Episodio> = f.temporadas.entries.sortedBy { if (it.key == 0) Int.MAX_VALUE else it.key }.flatMap { it.value }
 
     /**
      * O mesmo episódio (temporada e número) na outra versão da série, dublada ou legendada (18/11/2026): no catálogo
@@ -224,7 +228,9 @@ object Series {
     fun proximo(f: FichaSerie, atual: Episodio): Episodio? {
         val todos = emOrdem(f)
         val i = todos.indexOfFirst { it.id == atual.id }
-        return if (i < 0) null else todos.getOrNull(i + 1)
+        val prox = if (i < 0) null else todos.getOrNull(i + 1)
+        // Do fim da última temporada não pula para os especiais: especial não é "o próximo" (igual ao caminho dos addons).
+        return prox?.takeUnless { it.temporada == 0 && atual.temporada != 0 }
     }
 
     /**
@@ -232,7 +238,8 @@ object Series {
      * ter sido visto. Sem hora no serviço, [agora] é a hora de abrir a ficha. null = nenhum visto nesta ficha.
      */
     fun ultimoVisto(f: FichaSerie, visto: (temporada: Int, numero: Int) -> Boolean, agora: Long, tirado: Pair<Int, Int>? = null): UltimoEpisodio? =
-        emOrdem(f).lastOrNull { visto(it.temporada, it.numero) }
+        // Especial visto não vira o "último": o Continuar segue o último episódio regular (só especiais vistos: ele mesmo).
+        emOrdem(f).let { todos -> todos.lastOrNull { it.temporada != 0 && visto(it.temporada, it.numero) } ?: todos.lastOrNull { visto(it.temporada, it.numero) } }
             // Tirada do Continuar à mão: só volta se o serviço mostra episódio visto DEPOIS do que era o último naquela hora.
             ?.takeIf { tirado == null || it.temporada > tirado.first || (it.temporada == tirado.first && it.numero > tirado.second) }
             ?.let { UltimoEpisodio(it.id, it.temporada, it.numero, it.titulo, it.extensao, agora) }
