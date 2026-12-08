@@ -34,11 +34,15 @@
   function el(tag, txt, cls) { const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; }
 
   async function copiar(texto, botao) {
+    let copiou = true;
     try { await navigator.clipboard.writeText(texto); }
     catch (_) {   // HTTP sem HTTPS: o navegador pode bloquear o clipboard; cai no jeito antigo
       const t = el('textarea'); t.value = texto; document.body.appendChild(t); t.select();
-      try { document.execCommand('copy'); } catch (_) {} t.remove();
+      try { copiou = document.execCommand('copy'); } catch (_) { copiou = false; }
+      t.remove();
     }
+    // Antes o botão dizia "Copiado!" mesmo quando o navegador recusou as duas formas.
+    if (!copiou) { aviso('Não deu para copiar: selecione o link e copie.', 'erro'); return; }
     const antes = botao.textContent; botao.textContent = 'Copiado!'; setTimeout(() => { botao.textContent = antes; }, 1500);
   }
 
