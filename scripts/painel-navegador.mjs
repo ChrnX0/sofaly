@@ -182,4 +182,8 @@ if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_S
 import { spawnSync } from 'node:child_process';
 const medidas = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/painel-medidas.mjs'), '--reprova', '--saida', path.join(RAIZ, 'app/build/painel-medidas')], { encoding: 'utf8' });
 if (medidas.status) console.error(medidas.stderr || medidas.stdout);
-process.exit(falhas.length || medidas.status ? 1 : 0);
+// TV falhando no meio do uso (caça 04/12/2026, ~1 min): nenhuma página pode ficar muda depois de um erro.
+const semTv = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/panel-tv-drops.mjs'), ...(chrome ? ['--chrome', chrome] : [])], { encoding: 'utf8' });
+console.log(semTv.stdout);
+if (semTv.status) console.error(semTv.stderr);
+process.exit(falhas.length || medidas.status || semTv.status ? 1 : 0);

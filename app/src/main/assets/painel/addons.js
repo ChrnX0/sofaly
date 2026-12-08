@@ -36,6 +36,7 @@ async function carregarAddons() {
   mostrar(status, '');
   let r;
   try { r = await chamar('GET', '/api/addons'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  r.addons = Array.isArray(r.addons) ? r.addons : [];   // TV de outra versão ou resposta vazia: lista vazia, não erro
   $('termosAddons').textContent = TERMOS_ADDON;
   $('aceiteAddons').checked = !!r.aceite;
   ultimoAddons = r;
