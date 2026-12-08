@@ -64,6 +64,20 @@ object Radios {
     /** Os gêneros da rádio ("pop,rock, MPB" → pop, rock, mpb), sem os genéricos que não dizem nada. */
     fun tagsDe(r: Radio): List<String> = r.tags.split(',').map { it.trim().lowercase() }
         .filter { it.length in 2..30 && it !in TAGS_VAZIAS }.distinct()
+    /** Chaves de gênero que têm texto traduzido (`rg_<chave>` nas strings; `RadioGeneros` na tela). */
+    val CHAVES_GENERO = listOf("sertanejo", "mpb", "gospel", "news", "talk", "pop", "rock", "jazz", "classical", "samba", "pagode",
+        "forro", "funk", "electronic", "80s", "oldies", "country", "latin", "reggae", "sports", "kids",
+        "entertainment", "journalism", "relax", "dance", "hits", "hiphop")
+    private val SINONIMOS_GENERO: Map<String, String> = CHAVES_GENERO.associateBy { it } + mapOf(
+        "noticias" to "news", "noticia" to "news", "classica" to "classical", "eletronica" to "electronic", "electronica" to "electronic",
+        "edm" to "electronic", "anos80" to "80s", "flashback" to "oldies", "latina" to "latin", "sport" to "sports",
+        "esporte" to "sports", "esportes" to "sports", "children" to "kids", "infantil" to "kids", "criancas" to "kids",
+        "entretenimento" to "entertainment", "jornalismo" to "journalism", "relaxing" to "relax", "relaxamento" to "relax",
+        "rap" to "hiphop", "talkradio" to "talk")
+
+    /** A chave do gênero de uma tag do catálogo ("Forró", "notícias", "hip-hop"), ou null se não a conhecemos. */
+    fun chaveGenero(tag: String): String? = SINONIMOS_GENERO[java.text.Normalizer.normalize(tag.lowercase(), java.text.Normalizer.Form.NFD)
+        .filter { it.isLetterOrDigit() }]
     private val TAGS_VAZIAS = setOf("radio", "fm", "am", "online", "music", "musica", "música", "internet", "web", "live", "stream")
 
     /**

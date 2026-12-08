@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">ข่าว</string>
+    <string name="rg_talk">สนทนา</string>
+    <string name="rg_classical">คลาสสิก</string>
+    <string name="rg_electronic">อิเล็กทรอนิกส์</string>
+    <string name="rg_80s">ยุค 80</string>
+    <string name="rg_oldies">เพลงเก่า</string>
+    <string name="rg_country">คันทรี</string>
+    <string name="rg_latin">ละติน</string>
+    <string name="rg_sports">กีฬา</string>
+    <string name="rg_kids">เด็ก</string>
+    <string name="rg_entertainment">บันเทิง</string>
+    <string name="rg_journalism">วารสารศาสตร์</string>
+    <string name="rg_relax">ผ่อนคลาย</string>
+    <string name="rg_dance">แดนซ์</string>
+    <string name="rg_hits">เพลงฮิต</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Haberler</string>
+    <string name="rg_talk">Sohbet</string>
+    <string name="rg_classical">Klasik</string>
+    <string name="rg_electronic">Elektronik</string>
+    <string name="rg_80s">80\'ler</string>
+    <string name="rg_oldies">Nostalji</string>
+    <string name="rg_country">Country</string>
+    <string name="rg_latin">Latin</string>
+    <string name="rg_sports">Spor</string>
+    <string name="rg_kids">Çocuk</string>
+    <string name="rg_entertainment">Eğlence</string>
+    <string name="rg_journalism">Gazetecilik</string>
+    <string name="rg_relax">Rahatlama</string>
+    <string name="rg_dance">Dans</string>
+    <string name="rg_hits">Hit şarkılar</string>
+</resources>

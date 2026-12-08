@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Uutiset</string>
+    <string name="rg_talk">Keskustelu</string>
+    <string name="rg_classical">Klassinen</string>
+    <string name="rg_electronic">Elektroninen</string>
+    <string name="rg_80s">80-luku</string>
+    <string name="rg_oldies">Oldies</string>
+    <string name="rg_country">Country</string>
+    <string name="rg_latin">Latino</string>
+    <string name="rg_sports">Urheilu</string>
+    <string name="rg_kids">Lapsille</string>
+    <string name="rg_entertainment">Viihde</string>
+    <string name="rg_journalism">Journalismi</string>
+    <string name="rg_relax">Rentoutuminen</string>
+    <string name="rg_dance">Dance</string>
+    <string name="rg_hits">Hitit</string>
+</resources>

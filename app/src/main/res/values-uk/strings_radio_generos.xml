@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Новини</string>
+    <string name="rg_talk">Розмовне</string>
+    <string name="rg_classical">Класика</string>
+    <string name="rg_electronic">Електронна</string>
+    <string name="rg_80s">80-ті</string>
+    <string name="rg_oldies">Ретро</string>
+    <string name="rg_country">Кантрі</string>
+    <string name="rg_latin">Латино</string>
+    <string name="rg_sports">Спорт</string>
+    <string name="rg_kids">Дітям</string>
+    <string name="rg_entertainment">Розваги</string>
+    <string name="rg_journalism">Журналістика</string>
+    <string name="rg_relax">Релакс</string>
+    <string name="rg_dance">Танцювальна</string>
+    <string name="rg_hits">Хіти</string>
+</resources>

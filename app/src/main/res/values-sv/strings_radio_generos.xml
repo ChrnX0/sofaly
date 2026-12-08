@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Nyheter</string>
+    <string name="rg_talk">Prat</string>
+    <string name="rg_classical">Klassisk</string>
+    <string name="rg_electronic">Elektronisk</string>
+    <string name="rg_80s">80-tal</string>
+    <string name="rg_oldies">Oldies</string>
+    <string name="rg_country">Country</string>
+    <string name="rg_latin">Latin</string>
+    <string name="rg_sports">Sport</string>
+    <string name="rg_kids">Barn</string>
+    <string name="rg_entertainment">Underhållning</string>
+    <string name="rg_journalism">Journalistik</string>
+    <string name="rg_relax">Avslappning</string>
+    <string name="rg_dance">Dance</string>
+    <string name="rg_hits">Hits</string>
+</resources>

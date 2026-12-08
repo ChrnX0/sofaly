@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rótulos dos gêneros das rádios (tags do catálogo). Os nomes iguais no mundo todo não se traduzem. -->
+    <string name="rg_pop" translatable="false">Pop</string>
+    <string name="rg_rock" translatable="false">Rock</string>
+    <string name="rg_jazz" translatable="false">Jazz</string>
+    <string name="rg_samba" translatable="false">Samba</string>
+    <string name="rg_pagode" translatable="false">Pagode</string>
+    <string name="rg_funk" translatable="false">Funk</string>
+    <string name="rg_reggae" translatable="false">Reggae</string>
+    <string name="rg_gospel" translatable="false">Gospel</string>
+    <string name="rg_sertanejo" translatable="false">Sertanejo</string>
+    <string name="rg_mpb" translatable="false">MPB</string>
+    <string name="rg_forro" translatable="false">Forró</string>
+    <string name="rg_hiphop" translatable="false">Hip hop</string>
+    <string name="rg_news">News</string>
+    <string name="rg_talk">Talk</string>
+    <string name="rg_classical">Classical</string>
+    <string name="rg_electronic">Electronic</string>
+    <string name="rg_80s">80s</string>
+    <string name="rg_oldies">Oldies</string>
+    <string name="rg_country">Country</string>
+    <string name="rg_latin">Latin</string>
+    <string name="rg_sports">Sports</string>
+    <string name="rg_kids">Kids</string>
+    <string name="rg_entertainment">Entertainment</string>
+    <string name="rg_journalism">Journalism</string>
+    <string name="rg_relax">Relax</string>
+    <string name="rg_dance">Dance</string>
+    <string name="rg_hits">Hits</string>
+</resources>

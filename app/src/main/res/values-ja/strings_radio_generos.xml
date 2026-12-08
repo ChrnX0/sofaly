@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">ニュース</string>
+    <string name="rg_talk">トーク</string>
+    <string name="rg_classical">クラシック</string>
+    <string name="rg_electronic">エレクトロニック</string>
+    <string name="rg_80s">80年代</string>
+    <string name="rg_oldies">オールディーズ</string>
+    <string name="rg_country">カントリー</string>
+    <string name="rg_latin">ラテン</string>
+    <string name="rg_sports">スポーツ</string>
+    <string name="rg_kids">キッズ</string>
+    <string name="rg_entertainment">エンタメ</string>
+    <string name="rg_journalism">ジャーナリズム</string>
+    <string name="rg_relax">リラックス</string>
+    <string name="rg_dance">ダンス</string>
+    <string name="rg_hits">ヒット曲</string>
+</resources>

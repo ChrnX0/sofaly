@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rg_news">Nachrichten</string>
+    <string name="rg_talk">Talk</string>
+    <string name="rg_classical">Klassik</string>
+    <string name="rg_electronic">Elektronik</string>
+    <string name="rg_80s">80er</string>
+    <string name="rg_oldies">Oldies</string>
+    <string name="rg_country">Country</string>
+    <string name="rg_latin">Latin</string>
+    <string name="rg_sports">Sport</string>
+    <string name="rg_kids">Kinder</string>
+    <string name="rg_entertainment">Unterhaltung</string>
+    <string name="rg_journalism">Journalismus</string>
+    <string name="rg_relax">Entspannung</string>
+    <string name="rg_dance">Dance</string>
+    <string name="rg_hits">Hits</string>
+</resources>

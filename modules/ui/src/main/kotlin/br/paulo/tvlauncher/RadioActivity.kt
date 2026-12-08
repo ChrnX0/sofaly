@@ -416,7 +416,7 @@ class RadioActivity : Activity() {
                 else d.map { itemRadio("pais:", it) })
         }
         l += CruzOuvir.Prateleira("generos", getString(R.string.ra_generos), IconeOuvir.Tipo.GENEROS, Radios.GENEROS.map { g ->
-            val nome = g.replaceFirstChar { it.titlecase(Locale.getDefault()) }
+            val nome = RadioGeneros.rotulo(this, g) ?: g.replaceFirstChar { it.titlecase(Locale.getDefault()) }
             // Ícone do gênero e não as iniciais ("SE", "MP"): letras soltas pareciam fora do padrão (passada da Sala 27/11).
             CruzOuvir.Item("gen:$g", nome, "", icone = IconeOuvir.Tipo.GENEROS,
                 abrir = { buscar(nome) { Radios.urlGenero(it, g) } })
@@ -476,7 +476,7 @@ class RadioActivity : Activity() {
             else -> null
         }
         return CruzOuvir.Item(prefixo + r.id, r.nome,
-            CruzLogica.linhas(estado, if (tocandoEsta) s?.musica else null, r.tags.ifEmpty { null }, detalhe(r)),
+            CruzLogica.linhas(estado, if (tocandoEsta) s?.musica else null, RadioGeneros.linha(this, r), detalhe(r)),
             capa = r.logo, cor = corDe(r.id), monograma = CapaOuvir.iniciais(r.nome),
             abrir = { tocar(r) }, opcoes = { favoritar(r) })
     }
@@ -646,7 +646,7 @@ class RadioActivity : Activity() {
             val estado = r?.takeIf { tocando?.id == it.id }?.let {
                 if (OuvirServico.instancia?.pausado == true) getString(R.string.ouv_pausado) else "● " + getString(R.string.ouv_tocando_agora)
             }
-            sub.text = r?.let { CruzLogica.linhas(estado, detalhe(it), it.tags.ifEmpty { null }) }.orEmpty()
+            sub.text = r?.let { CruzLogica.linhas(estado, detalhe(it), RadioGeneros.linha(this, it)) }.orEmpty()
         }
         raiz.addView(v, FrameLayout.LayoutParams(-1, -1))
         val baixo = LinearLayout(this).apply {
