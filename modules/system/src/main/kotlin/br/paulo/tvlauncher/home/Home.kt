@@ -79,11 +79,18 @@ object Home {
         val app = ctx.applicationContext
         val agora = SystemClock.elapsedRealtime()
         if (agora >= HomeDesvio.JANELA_BOOT_MS || HomeDesvio.pediuHaPouco(agora, homePedidaEm)) return false   // o serviço foi mais rápido
+        // Reboot da v491606 (08/12/2026): a tarefa nasce em app_ganchos (~1,8 s) e home_cedo_pedida só saiu em 3,07 s.
+        // As marcas dizem onde foram os 1,2 s: fila do Fundo, prefs lidas do disco, PackageManager (launcherx) ou DPM (dono).
+        StartupTrace.marcar("home_cedo_inicio")
         val boot = try { android.provider.Settings.Global.getInt(app.contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1) }
             catch (_: Exception) { -1 }
         val prefs = marcador(app)
-        if (!HomeDesvio.pedirCedo(agora, boot, prefs.getInt(HomeDesvio.BOOT_CEDO, -1),
-                segura = { segurarHome(app) }, dono = { br.paulo.tvlauncher.TvOwner.isOwner(app) })) return false
+        val ultimo = prefs.getInt(HomeDesvio.BOOT_CEDO, -1)
+        StartupTrace.marcar("home_cedo_prefs")
+        if (!HomeDesvio.pedirCedo(agora, boot, ultimo,
+                segura = { segurarHome(app).also { StartupTrace.marcar("home_cedo_segura") } },
+                dono = { br.paulo.tvlauncher.TvOwner.isOwner(app) })) return false
+        StartupTrace.marcar("home_cedo_dono")
         prefs.edit().putInt(HomeDesvio.BOOT_CEDO, boot).apply()
         homePedidaEm = agora
         Log.i(TAG, "boot: pedindo a nossa HOME antes do serviço de teclas ligar")
