@@ -7,7 +7,7 @@ import br.paulo.tvlauncher.weather.IconeEclipse
 
 /**
  * As views do clima no topo da HOME (ícone, temperatura, máx/mín, linha de chuva, chance e eclipse). Saíram da
- * MainActivity (refatoração G, 07/12/2026): HomeScreenBuild monta, HomeWeather preenche, HomeIsland lê para a ilha.
+ * MainActivity (refatoração G, 07/12/2026): HomeTopPills monta, HomeWeather preenche, HomeIsland lê para a ilha.
  */
 internal class HomeWeatherViews {
     lateinit var txtIcone: TextView   // so para o texto de reserva
