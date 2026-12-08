@@ -6,13 +6,15 @@ import org.junit.Test
 
 /** As tarefas e ouvintes das pílulas do topo (timer, despertador e Tocando agora) moram em HomePillTasks (refatoração G, 08/12/2026). */
 class HomePillTasksTest {
-    private val home get() = CodeSource.file("MainActivity.kt").readText()
+    private val main get() = CodeSource.file("MainActivity.kt").readText()
+    // O par liga/solta do onResume/onPause mora em HomeForegroundTasks (08/12/2026): o ciclo de vida é a soma dos dois.
+    private val home get() = main + "\n" + CodeSource.file("HomeForegroundTasks.kt").readText()
     private val antigos = listOf("tarefaTimer", "vigiaTocando", "tarefaTocando", "ouvinteAlarmes", "ouvinteTimer")
 
     @Test fun aMainActivityNaoDeclaraAsTarefasDasPilulas() {
-        val soltas = antigos.filter { Regex("""\b(?:var|val)\s+$it\b""").containsMatchIn(home) }
+        val soltas = antigos.filter { Regex("""\b(?:var|val)\s+$it\b""").containsMatchIn(main) }
         assertEquals("na MainActivity (vão em HomePillTasks): $soltas", emptyList<String>(), soltas)
-        assertTrue(home.contains("internal val tarefasPilulas = br.paulo.tvlauncher.home.HomePillTasks(this)"))
+        assertTrue(main.contains("internal val tarefasPilulas = br.paulo.tvlauncher.home.HomePillTasks(this)"))
     }
 
     /** onResume liga, onPause solta e onDestroy larga as mesmas tarefas de antes; o vigia segue o mesmo ciclo. */

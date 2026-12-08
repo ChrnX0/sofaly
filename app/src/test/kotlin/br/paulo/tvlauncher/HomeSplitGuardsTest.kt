@@ -82,7 +82,8 @@ class HomeSplitGuardsTest {
         assertTrue(ouvinte.contains("buscaPorLugar") && !Regex("""\bclima\b""").containsMatchIn(ouvinte))
         val busca = trecho(tarefas, "val buscaPorLugar = Runnable", 1)
         assertTrue(busca.contains("ultimaBuscaClimaMs = 0L") && busca.contains("buscarClima()"))
-        assertTrue("onPause solta a busca pendente", trecho(main, "override fun onPause()", 40).contains("ui.removeCallbacks(tarefasClima.buscaPorLugar)"))
+        assertTrue("onPause solta a busca pendente", trecho(main, "override fun onPause()", 40).contains("soltarPilulasEClima()") &&
+            trecho(src("HomeForegroundTasks.kt"), "internal fun MainActivity.soltarPilulasEClima()", 12).contains("ui.removeCallbacks(tarefasClima.buscaPorLugar)"))
     }
 
     // Caça r29 (home-weather-lugar-pausada): o lugar trocado com a HOME pausada (Configurações, painel com um app na frente)
