@@ -115,6 +115,8 @@ class ConectarClaudeActivity : Activity() {
                                 // Com o login Google ligado (LoginGoogle), o PIN não vale mais no login do conector (11/11/2026).
                                 ctx.getString(if (LoginGoogle.configurado(ctx)) R.string.cc_pede_google else R.string.cc_pede_pin) + " " +
                                 ctx.getString(if (ConfirmacoesTv.modo(ctx, Confirmacoes.Acao.MCP_ACOES) == Confirmacoes.Modo.PERGUNTAR) R.string.cc_acoes_ok else R.string.cc_acoes_na_hora) +
+                                // Na Play a IA age por uma lista fechada de ações, sem a acessibilidade (08/12/2026).
+                                (if (BuildConfig.PLAY) "\n\n" + ctx.getString(R.string.ia_lista_play) else "") +
                                 (TunelTailscale.conta(ctx)?.let { "\n" + ctx.getString(R.string.cc_conta_ts, it) } ?: ""), url)
                     }
                     else -> Passo("subindo", ctx.getString(R.string.cc_conectando),

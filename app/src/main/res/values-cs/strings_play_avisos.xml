@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos da Play completa (08/12/2026): DNS (DnsActivity) e o que as IAs conectadas podem fazer (ConectarClaudeActivity, AcessibilidadeAvisoActivity). -->
+<resources>
+    <string name="dns_sobre">Tady jen vybíráte, na který server se televize ptá na adresy webů. Filtruje vybraný server (například AdGuard, který filtruje sledovače a škodlivý software). Sofaly to jen nastaví a nevidí, jaké weby navštěvujete. Pokud server přestane odpovídat, televize se vrátí na Automaticky.</string>
+    <string name="ia_lista_play">Asistenti, které připojíte, jednají přes uzavřenou sadu akcí, například: zobrazit počasí, kalendář a síť; otevřít obrazovku nebo aplikaci; nastavit budíky, připomínky a časovač usnutí; spustit scény domácnosti; stisknout tlačítka ovladače; ovládat přehrávání a hlasitost. Nemohou číst ani klepat na obrazovku jiných aplikací. Každá akce zobrazí oznámení na televizi.</string>
+    <string name="acc_aviso_ia_play">V této verzi připojení asistenti nikdy nepoužívají službu přístupnosti. Jedná jen podle vašich vlastních stisků tlačítek a rutin, které jste vytvořili.</string>
+</resources>

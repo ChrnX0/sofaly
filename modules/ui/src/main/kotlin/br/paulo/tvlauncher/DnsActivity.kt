@@ -74,6 +74,10 @@ class DnsActivity : Activity() {
         raiz.addView(Estilo.tituloTela(this, getString(R.string.cfg_dns)))
         txtStatus = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { setPaddingRelative(0, dp(4), 0, dp(Estilo.E2)); maxLines = 2 }
         raiz.addView(txtStatus)
+        // O que a tela faz e quem filtra (Play completa, 08/12/2026): o Sofaly só escolhe o servidor do DNS privado do sistema.
+        raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA).apply {
+            text = getString(R.string.dns_sobre); setPaddingRelative(0, 0, 0, dp(Estilo.E2))
+        })
 
         lista = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL

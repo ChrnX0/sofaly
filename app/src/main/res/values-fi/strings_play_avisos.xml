@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos da Play completa (08/12/2026): DNS (DnsActivity) e o que as IAs conectadas podem fazer (ConectarClaudeActivity, AcessibilidadeAvisoActivity). -->
+<resources>
+    <string name="dns_sobre">Tässä valitset vain, mitä palvelinta televisio kysyy verkkosivujen osoitteista. Suodatuksen tekee valitsemasi palvelin (esimerkiksi AdGuard, joka suodattaa seuraimia ja haittaohjelmia). Sofaly vain asettaa sen eikä näe, mitä sivuja käyt. Jos palvelin lakkaa vastaamasta, televisio palaa Automaattiseen.</string>
+    <string name="ia_lista_play">Yhdistämäsi avustajat toimivat kiinteän toimintojoukon kautta, esimerkiksi: katsoa sään, kalenterin ja verkon; avata näkymän tai sovelluksen; asettaa herätyksiä, muistutuksia ja uniajastimen; ajaa kotitilanteita; painaa kaukosäätimen näppäimiä; ohjata toistoa ja äänenvoimakkuutta. Ne eivät voi lukea tai napauttaa muiden sovellusten näyttöä. Jokainen toiminto näyttää ilmoituksen televisiossa.</string>
+    <string name="acc_aviso_ia_play">Tässä versiossa yhdistetyt avustajat eivät koskaan käytä esteettömyyspalvelua. Se toimii vain omilla näppäinpainalluksillasi ja luomillasi rutiineilla.</string>
+</resources>

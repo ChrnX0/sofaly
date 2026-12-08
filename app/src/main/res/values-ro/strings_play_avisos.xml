@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos da Play completa (08/12/2026): DNS (DnsActivity) e o que as IAs conectadas podem fazer (ConectarClaudeActivity, AcessibilidadeAvisoActivity). -->
+<resources>
+    <string name="dns_sobre">Aici alegi doar ce server întreabă televizorul pentru adresele site-urilor web. Filtrarea o face serverul ales de tine (de exemplu AdGuard, care filtrează trackere și programe rău intenționate). Sofaly doar îl setează și nu vede ce site-uri vizitezi. Dacă serverul nu mai răspunde, televizorul revine la Automat.</string>
+    <string name="ia_lista_play">Asistenții pe care îi conectezi acționează printr-un set închis de acțiuni, de exemplu: să vadă vremea, agenda și rețeaua; să deschidă un ecran sau o aplicație; să seteze alarme, mementouri și temporizatorul de somn; să pornească scene ale casei; să apese tastele telecomenzii; să controleze redarea și volumul. Nu pot citi și nici atinge ecranul altor aplicații. Fiecare acțiune afișează o notificare pe televizor.</string>
+    <string name="acc_aviso_ia_play">În această versiune, asistenții conectați nu folosesc niciodată serviciul de accesibilitate. Acesta acționează doar la tastele apăsate de tine și la rutinele create de tine.</string>
+</resources>

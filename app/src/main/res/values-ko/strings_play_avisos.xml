@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos da Play completa (08/12/2026): DNS (DnsActivity) e o que as IAs conectadas podem fazer (ConectarClaudeActivity, AcessibilidadeAvisoActivity). -->
+<resources>
+    <string name="dns_sobre">여기서는 TV가 웹사이트 주소를 어느 서버에 물어볼지만 고릅니다. 필터링은 선택한 서버가 합니다(예: 추적기와 악성코드를 걸러 주는 AdGuard). Sofaly는 설정만 할 뿐 방문하는 사이트를 보지 않습니다. 서버가 응답하지 않으면 TV는 자동으로 돌아갑니다.</string>
+    <string name="ia_lista_play">연결한 어시스턴트는 정해진 동작만 수행합니다. 예를 들면 날씨·일정·네트워크 확인, 화면이나 앱 열기, 알람·알림·수면 타이머 설정, 홈 장면 실행, 리모컨 버튼 누르기, 재생과 볼륨 조절. 다른 앱의 화면을 읽거나 누를 수는 없습니다. 모든 동작은 TV에 알림으로 표시됩니다.</string>
+    <string name="acc_aviso_ia_play">이 버전에서 연결된 어시스턴트는 접근성 서비스를 절대 사용하지 않습니다. 접근성 서비스는 직접 누른 버튼과 직접 만든 루틴에만 작동합니다.</string>
+</resources>

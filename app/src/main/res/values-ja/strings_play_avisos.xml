@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avisos da Play completa (08/12/2026): DNS (DnsActivity) e o que as IAs conectadas podem fazer (ConectarClaudeActivity, AcessibilidadeAvisoActivity). -->
+<resources>
+    <string name="dns_sobre">ここで選ぶのは、ウェブサイトのアドレスをテレビがどのサーバーに問い合わせるかだけです。フィルタリングは選んだサーバーが行います（たとえばトラッカーやマルウェアを除外する AdGuard）。Sofaly は設定するだけで、あなたが見るサイトは見えません。サーバーが応答しなくなると、テレビは「自動」に戻ります。</string>
+    <string name="ia_lista_play">接続したアシスタントは、決まった操作の範囲で動きます。たとえば、天気・予定・ネットワークの確認、画面やアプリを開く、アラーム・リマインダー・スリープタイマーの設定、ホームシーンの実行、リモコンのボタン操作、再生と音量の操作。他のアプリの画面を読んだりタップしたりはできません。操作のたびにテレビに通知が表示されます。</string>
+    <string name="acc_aviso_ia_play">このバージョンでは、接続したアシスタントがユーザー補助サービスを使うことはありません。サービスは、あなた自身のボタン操作と、あなたが作成したルーティンにだけ働きます。</string>
+</resources>
