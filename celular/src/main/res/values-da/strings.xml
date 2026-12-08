@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Sender… %1$d%%</string>
     <string name="cel_enviar_pronto">Færdig. Det er på fjernsynet.</string>
     <string name="cel_enviar_sem_espaco">Fjernsynet har ikke nok ledig plads.</string>
+    <string name="cel_enviar_demorou">Fjernsynet svarede for langsomt. Filen kan alligevel være nået frem: tjek på fjernsynet.</string>
     <string name="cel_enviar_tipo">Fjernsynet kan ikke åbne denne fil.</string>
     <string name="cel_enviar_de_novo">Prøv igen</string>
     <string name="cel_enviar_qr">For at sende billeder og filer skal du først scanne QR-koden på fjernsynet.</string>

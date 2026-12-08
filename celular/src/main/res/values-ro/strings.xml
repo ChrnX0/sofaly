@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Se trimite… %1$d%%</string>
     <string name="cel_enviar_pronto">Gata. Este pe televizor.</string>
     <string name="cel_enviar_sem_espaco">Televizorul nu are destul spațiu liber.</string>
+    <string name="cel_enviar_demorou">Televizorul a răspuns prea greu. Fișierul poate fi ajuns totuși: verifică pe televizor.</string>
     <string name="cel_enviar_tipo">Televizorul nu poate deschide acest fișier.</string>
     <string name="cel_enviar_de_novo">Încearcă din nou</string>
     <string name="cel_enviar_qr">Ca să trimiți fotografii și fișiere, scanează mai întâi codul QR de pe televizor.</string>

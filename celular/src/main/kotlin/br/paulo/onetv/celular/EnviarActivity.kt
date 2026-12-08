@@ -30,6 +30,18 @@ import java.io.ByteArrayOutputStream
  */
 class EnviarActivity : Activity() {
     companion object {
+        /** Texto do fim do envio por código de ApiTv. DEMOROU: conectou e a leitura estourou, a TV pode ter guardado o arquivo. */
+        internal fun textoFinal(cod: Int): Int = when (cod) {
+            in 200..299 -> R.string.cel_enviar_pronto
+            401 -> R.string.cel_ctrl_entrar
+            0 -> R.string.cel_ctrl_sem_tv
+            ApiTv.CERTIFICADO_TROCOU -> R.string.cel_ctrl_cert_novo
+            ApiTv.DEMOROU -> R.string.cel_enviar_demorou
+            507 -> R.string.cel_enviar_sem_espaco
+            415 -> R.string.cel_enviar_tipo
+            else -> R.string.cel_ctrl_recusou
+        }
+
         const val EXTRA_CHAVE = "chave"
         const val EXTRA_ARQUIVOS = "arquivos"   // ArrayList<Uri>
     }
@@ -208,15 +220,7 @@ class EnviarActivity : Activity() {
     private fun terminar(cod: Int) {
         barra.visibility = View.GONE
         ocupado = false
-        situacao.text = getString(when (cod) {
-            in 200..299 -> R.string.cel_enviar_pronto
-            401 -> R.string.cel_ctrl_entrar
-            0 -> R.string.cel_ctrl_sem_tv
-            ApiTv.CERTIFICADO_TROCOU -> R.string.cel_ctrl_cert_novo
-            507 -> R.string.cel_enviar_sem_espaco
-            415 -> R.string.cel_enviar_tipo
-            else -> R.string.cel_ctrl_recusou
-        })
+        situacao.text = getString(textoFinal(cod))
         botoes.removeAllViews()
         if (cod == 401) {
             startActivity(Intent(this, PainelActivity::class.java)

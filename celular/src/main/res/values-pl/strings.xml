@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">Wysyłanie… %1$d%%</string>
     <string name="cel_enviar_pronto">Gotowe. Jest na telewizorze.</string>
     <string name="cel_enviar_sem_espaco">Telewizor nie ma dość wolnego miejsca.</string>
+    <string name="cel_enviar_demorou">Telewizor odpowiadał zbyt długo. Plik mógł mimo to dotrzeć: sprawdź na telewizorze.</string>
     <string name="cel_enviar_tipo">Telewizor nie otworzy tego pliku.</string>
     <string name="cel_enviar_de_novo">Spróbuj ponownie</string>
     <string name="cel_enviar_qr">Aby wysyłać zdjęcia i pliki, najpierw zeskanuj kod QR z telewizora.</string>

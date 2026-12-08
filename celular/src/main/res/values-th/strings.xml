@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">กำลังส่ง… %1$d%%</string>
     <string name="cel_enviar_pronto">เสร็จแล้ว อยู่บนทีวีแล้ว</string>
     <string name="cel_enviar_sem_espaco">ทีวีมีพื้นที่ว่างไม่พอ</string>
+    <string name="cel_enviar_demorou">ทีวีตอบกลับช้าเกินไป ไฟล์อาจส่งถึงแล้ว: โปรดตรวจสอบบนทีวี</string>
     <string name="cel_enviar_tipo">ทีวีเปิดไฟล์นี้ไม่ได้</string>
     <string name="cel_enviar_de_novo">ลองอีกครั้ง</string>
     <string name="cel_enviar_qr">หากต้องการส่งรูปภาพและไฟล์ ให้สแกนคิวอาร์โค้ดบนทีวีก่อน</string>

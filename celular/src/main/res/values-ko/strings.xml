@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">보내는 중… %1$d%%</string>
     <string name="cel_enviar_pronto">완료. TV에 있습니다.</string>
     <string name="cel_enviar_sem_espaco">TV에 여유 공간이 부족합니다.</string>
+    <string name="cel_enviar_demorou">TV의 응답이 너무 오래 걸렸습니다. 파일이 이미 도착했을 수 있으니 TV에서 확인하세요.</string>
     <string name="cel_enviar_tipo">TV에서 이 파일을 열 수 없습니다.</string>
     <string name="cel_enviar_de_novo">다시 시도</string>
     <string name="cel_enviar_qr">사진과 파일을 보내려면 먼저 TV의 QR 코드를 스캔하세요.</string>

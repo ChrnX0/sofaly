@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">भेजा जा रहा है… %1$d%%</string>
     <string name="cel_enviar_pronto">हो गया। टीवी पर है।</string>
     <string name="cel_enviar_sem_espaco">टीवी में पर्याप्त खाली जगह नहीं है।</string>
+    <string name="cel_enviar_demorou">टीवी ने जवाब देने में बहुत देर लगाई। फ़ाइल फिर भी पहुँच चुकी हो सकती है: टीवी पर जाँचें।</string>
     <string name="cel_enviar_tipo">टीवी यह फ़ाइल नहीं खोल सकता।</string>
     <string name="cel_enviar_de_novo">फिर कोशिश करें</string>
     <string name="cel_enviar_qr">फ़ोटो और फ़ाइलें भेजने के लिए पहले टीवी का QR कोड स्कैन करें।</string>

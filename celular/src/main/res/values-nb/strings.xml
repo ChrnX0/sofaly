@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Sender … %1$d%%</string>
     <string name="cel_enviar_pronto">Ferdig. Den er på TV-en.</string>
     <string name="cel_enviar_sem_espaco">TV-en har ikke nok ledig plass.</string>
+    <string name="cel_enviar_demorou">TV-en brukte for lang tid på å svare. Filen kan likevel ha kommet fram: sjekk på TV-en.</string>
     <string name="cel_enviar_tipo">TV-en kan ikke åpne denne filen.</string>
     <string name="cel_enviar_de_novo">Prøv igjen</string>
     <string name="cel_enviar_qr">For å sende bilder og filer må du først lese QR-koden på TV-en.</string>

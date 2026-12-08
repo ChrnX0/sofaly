@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Skickar … %1$d%%</string>
     <string name="cel_enviar_pronto">Klart. Den finns på tv:n.</string>
     <string name="cel_enviar_sem_espaco">Tv:n har inte tillräckligt med ledigt utrymme.</string>
+    <string name="cel_enviar_demorou">TV:n svarade för långsamt. Filen kan ändå ha kommit fram: kontrollera på TV:n.</string>
     <string name="cel_enviar_tipo">Tv:n kan inte öppna den här filen.</string>
     <string name="cel_enviar_de_novo">Försök igen</string>
     <string name="cel_enviar_qr">För att skicka foton och filer läser du först QR-koden på tv:n.</string>

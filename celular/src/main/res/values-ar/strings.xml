@@ -53,6 +53,7 @@
     <string name="cel_enviar_mandando">جارٍ الإرسال… %1$d%%</string>
     <string name="cel_enviar_pronto">تم. أصبح على التلفزيون.</string>
     <string name="cel_enviar_sem_espaco">لا توجد مساحة كافية على التلفزيون.</string>
+    <string name="cel_enviar_demorou">تأخر التلفاز كثيرًا في الرد. قد يكون الملف قد وصل رغم ذلك: تحقق على التلفاز.</string>
     <string name="cel_enviar_tipo">لا يستطيع التلفزيون فتح هذا الملف.</string>
     <string name="cel_enviar_de_novo">إعادة المحاولة</string>
     <string name="cel_enviar_qr">لإرسال الصور والملفات، امسح رمز QR على التلفزيون أولاً.</string>

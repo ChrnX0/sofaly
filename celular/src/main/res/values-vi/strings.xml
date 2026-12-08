@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Đang gửi… %1$d%%</string>
     <string name="cel_enviar_pronto">Xong. Tệp đã ở trên TV.</string>
     <string name="cel_enviar_sem_espaco">TV không còn đủ dung lượng trống.</string>
+    <string name="cel_enviar_demorou">TV phản hồi quá lâu. Tệp có thể vẫn đã đến nơi: hãy kiểm tra trên TV.</string>
     <string name="cel_enviar_tipo">TV không mở được tệp này.</string>
     <string name="cel_enviar_de_novo">Thử lại</string>
     <string name="cel_enviar_qr">Để gửi ảnh và tệp, trước tiên hãy quét mã QR trên TV.</string>

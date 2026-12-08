@@ -52,6 +52,7 @@
     <string name="cel_enviar_mandando">Versturen… %1$d%%</string>
     <string name="cel_enviar_pronto">Klaar. Het staat op de tv.</string>
     <string name="cel_enviar_sem_espaco">De tv heeft niet genoeg vrije ruimte.</string>
+    <string name="cel_enviar_demorou">De tv deed er te lang over om te antwoorden. Het bestand kan toch zijn aangekomen: controleer het op de tv.</string>
     <string name="cel_enviar_tipo">De tv kan dit bestand niet openen.</string>
     <string name="cel_enviar_de_novo">Opnieuw proberen</string>
     <string name="cel_enviar_qr">Om foto\'s en bestanden te sturen, scan je eerst de QR-code op de tv.</string>
