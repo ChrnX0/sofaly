@@ -155,4 +155,23 @@ class VigiaTeclasTest {
         assertTrue(HomeDesvio.pediuHaPouco(2_600, 2_600))
         assertTrue(!HomeDesvio.pediuHaPouco(2_600 + HomeDesvio.PEDIDO_VALE_MS, 2_600))
     }
+
+    @Test fun pedeAHomeCedoUmaVezPorBootSoComoDono() {
+        val sim = { true }; val nao = { false }
+        assertTrue(HomeDesvio.pedirCedo(30_000, 7, 6, sim, sim))
+        assertTrue("mesmo boot (processo renasceu): não", !HomeDesvio.pedirCedo(30_000, 7, 7, sim, sim))
+        assertTrue("sem BOOT_COUNT: não", !HomeDesvio.pedirCedo(30_000, -1, 6, sim, sim))
+        assertTrue("fora do começo do boot: não", !HomeDesvio.pedirCedo(HomeDesvio.JANELA_BOOT_MS, 7, 6, sim, sim))
+        assertTrue("HOME devolvida ou launcherx desligado: não", !HomeDesvio.pedirCedo(30_000, 7, 6, nao, sim))
+        assertTrue("sem ser dono o Android descarta o pedido: não", !HomeDesvio.pedirCedo(30_000, 7, 6, sim, nao))
+        var perguntou = false
+        HomeDesvio.pedirCedo(30_000, 7, 7, { perguntou = true; true }, { perguntou = true; true })
+        assertTrue("só pergunta a outro processo se o resto passou", !perguntou)
+        // Ligação: o onCreate do processo principal pede fora da fila; o religar do serviço com a HOME já pedida adia o resto.
+        val app = CodeSource.file("LauncherApp.kt").readText()
+        assertTrue(app.contains("Fundo.rodar(\"home-cedo\") { br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) }"))
+        val conferir = CodeSource.file("Home.kt").readText().substringAfter("private fun conferirFrente(").substringBefore("val launcherxLigado")
+        assertTrue("HOME já pedida = o serviço espera o 1º quadro dela",
+            conferir.substringAfter("HomeDesvio.pediuHaPouco(agora, homePedidaEm)").substringBefore("}").contains("return true"))
+    }
 }
