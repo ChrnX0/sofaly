@@ -62,7 +62,7 @@ internal class HomePillTasks(private val a: MainActivity) {
         if (a.isDestroyed || !a.homeNaFrente) return@Runnable
         a.filaApps.execute {
             val p = runCatching { TocandoAgoraTv.paraHome(a) }.getOrNull()
-            val icone = if (p != null && p.capa == null) runCatching { Images.systemIcon("MainActivity", a.packageManager, p.pacote) }.getOrNull() else null
+            val icone = if (p != null && p.capa == null) runCatching { Images.systemIcon("home/HomePillTasks", a.packageManager, p.pacote) }.getOrNull() else null
             a.ui.post { if (!a.isDestroyed) a.mostrarTocando(p, icone) }
         }
     }
