@@ -34,6 +34,7 @@ import br.paulo.tvlauncher.MainActivity.Opcao
 import br.paulo.tvlauncher.panel.AppFailureReason
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.ModoVisita
@@ -275,7 +276,7 @@ internal fun MainActivity.infoTodos(card: AllAppsScreen.Card): AllAppsScreen.Inf
     return AllAppsScreen.Info(card.name, linhas, dica, "")   // sem linha de teclas (Paulo, 26/11/2026)
 }
 
-internal fun MainActivity.podeCongelar() = PlayPolicy.allowed(PlayPolicy.Power.FREEZE_APPS, BuildConfig.PLAY)
+internal fun MainActivity.podeCongelar() = PlayPolicy.mayFreeze(BuildConfig.PLAY, TvOwner.isOwner(this))
 
 /** PIN do painel quando existe um (o mesmo que administra a TV; o das crianças não vale). Sem PIN, segue direto. */
 internal fun MainActivity.comPinDoDono(titulo: String, acao: () -> Unit) {

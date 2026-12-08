@@ -178,9 +178,13 @@ class PlayGates2Test {
 
     // ---------------------------------------------------------------- 9. congelar sob demanda e "congelar de novo"
 
-    @Test fun congelarSobDemandaSoForaDaPlay() {
-        assertFalse(OnDemandTv.available(play = true))
-        assertTrue(OnDemandTv.available(play = false))
+    @Test fun congelarSobDemandaNaPlaySoComoDono() {
+        // Play completa (08/12/2026): congelar volta só como Device Owner (setApplicationHidden); o shell segue barrado.
+        assertFalse(OnDemandTv.available(play = true, owner = false))
+        assertTrue(OnDemandTv.available(play = true, owner = true))
+        assertTrue(OnDemandTv.available(play = false, owner = false))
+        assertFalse(PlayPolicy.allowed(PlayPolicy.Power.FREEZE_APPS, play = true))
+        assertTrue(fonte("Congelar.kt").contains("if (congelar && !PlayPolicy.allowed(PlayPolicy.Power.FREEZE_APPS, BuildConfig.PLAY)) return false"))
         val od = fonte("OnDemandTv.kt").substringAfter("fun mark(").substringBefore("\n    }")
         assertTrue(od.contains("if (!available()) return"))
         assertTrue("a regra vem antes de congelar", od.indexOf("if (!available()) return") < od.indexOf("TvOwner.hide("))

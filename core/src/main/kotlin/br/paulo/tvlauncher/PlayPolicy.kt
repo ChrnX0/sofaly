@@ -78,6 +78,8 @@ object PlayPolicy {
         OFFICIAL_SHIZUKU_START,
         /** Delegar escopos do Device Owner a um app pelo `setDelegatedScopes` do Android (DelegacaoDono), depois do PIN. */
         DELEGATE_OWNER_SCOPES,
+        /** Congelar/ocultar apps de outros pela API oficial do Device Owner (`setApplicationHidden`), nunca pelo shell. */
+        FREEZE_AS_OWNER,
     }
 
     /**
@@ -102,11 +104,16 @@ object PlayPolicy {
      *  - OFFICIAL_CATALOG: TV ao vivo OFICIAL por país: a live que a própria emissora publica, tocada no player embutido
      *    do YouTube (IFrame API, nada por cima do vídeo), sem redistribuir sinal; nenhum conteúdo nosso nem de lista de
      *    terceiro. Paulo, 07/12/2026: Play completa. Sem regra da Play que o proíba achada; não verifiquei com a revisão.
+     *  - FREEZE_AS_OWNER (08/12/2026, riscos-play-completo.md item 9): congelar apps de outros volta à Play, mas só quando
+     *    SOMOS o Device Owner, pela `setApplicationHidden` (API oficial de gestão, a mesma do controle parental); o
+     *    `pm disable-user` pelo shell continua fora da Play (FREEZE_APPS). Sem dono, nada congela. Não verifiquei se a Play
+     *    aceita; sem regra achada que proíba.
      *  - DELEGATE_OWNER_SCOPES: no lugar do servidor Dhizuku (LEND_POWERS, fora da Play), o Device Owner delega a um app
      *    escolhido, pelo mecanismo oficial do Android, só escopos de gestão de apps (DelegacaoDono); a pessoa escolhe e revoga.
      */
     val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.LIVE_TV_LISTS, Power.ADDON_STREAMS,
-        Power.OFFICIAL_SHIZUKU_START, Power.OFFICIAL_CATALOG, Power.DELEGATE_OWNER_SCOPES)
+        Power.OFFICIAL_SHIZUKU_START, Power.OFFICIAL_CATALOG, Power.DELEGATE_OWNER_SCOPES,
+        Power.FREEZE_AS_OWNER)
 
     /**
      * Versão RESERVA da Play (07/12/2026, riscos-play-completo.md item 16): o build `-Pplay -PplayReserva` tira as listas
@@ -120,6 +127,13 @@ object PlayPolicy {
 
     /** O poder existe nesta versão? Fora da Play, todos; na Play, só os de [KEPT_ON_PLAY] (e, na reserva, sem [OFF_IN_RESERVE]). */
     fun allowed(power: Power, play: Boolean): Boolean = !play || (power in KEPT_ON_PLAY && !(reserve && power in OFF_IN_RESERVE))
+
+    /**
+     * Pode congelar apps de outros? Fora da Play, sempre (shell ou dono). Na Play, só como Device Owner ([owner]): o ponto
+     * único dos menus e das rotinas; o shell em si segue barrado por [Power.FREEZE_APPS] em `Congelar.definir`.
+     */
+    fun mayFreeze(play: Boolean, owner: Boolean): Boolean =
+        allowed(Power.FREEZE_APPS, play) || (owner && allowed(PlayPolicy.Power.FREEZE_AS_OWNER, play))
 
     /** A IA pode agir pela acessibilidade (tecla global, texto no campo de outro app)? Na Play, nunca. */
     fun aiMayUseAccessibility(play: Boolean): Boolean = !play
