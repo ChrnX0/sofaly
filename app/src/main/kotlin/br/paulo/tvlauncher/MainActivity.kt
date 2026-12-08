@@ -58,6 +58,8 @@ import java.util.concurrent.Executors
 import br.paulo.tvlauncher.image.ImageLedger
 import br.paulo.tvlauncher.settings.VigiaDesfazer
 import br.paulo.tvlauncher.home.preencherContinuar
+import br.paulo.tvlauncher.home.voltarAFrente
+import br.paulo.tvlauncher.home.sairDaFrente
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
