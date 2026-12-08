@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Sofaly die Verwaltung aller Dateien erlauben?</string>
+    <string name="arq_aviso_texto">Der Dateimanager, die Backups und der USB-Stick von Sofaly brauchen Zugriff auf alle Dateien dieses Fernsehers und Ihrer USB-Laufwerke. Sofaly nutzt ihn nur, wenn Sie es verlangen: von Ihnen gewählte Dateien auflisten, öffnen, kopieren, verschieben oder löschen, Ihre Backups speichern und wiederherstellen (auch auf USB) und Ihre eigenen Videos und Spieldateien aus dem Speicher lesen. Sie können den Zugriff jederzeit im Spezialzugriff von Android ausschalten.</string>
+    <string name="arq_aviso_onde">Aktivieren Sie auf dem nächsten Bildschirm den Schalter für Sofaly.</string>
+</resources>

@@ -203,6 +203,8 @@ class StorageActivity : Activity() {
         }
         val comum = pen.comum?.let { java.io.File(it) }
         if (comum == null) { avisoApagar(pen, modo); return }
+        // Na Play ninguém se concede por shell: sem o acesso, o aviso explica e leva à tela do Android; depois a pessoa repete.
+        if (br.paulo.tvlauncher.panel.PainelArquivos.faltaPedirNaPlay()) { startActivity(TvScreens.intent(this, TvScreens.FILES_ACCESS_DISCLOSURE)); return }
         val app = applicationContext
         ocupado = true
         Fundo.rodar("Storage") {

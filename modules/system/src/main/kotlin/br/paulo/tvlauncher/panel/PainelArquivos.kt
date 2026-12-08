@@ -5,6 +5,7 @@ import android.content.Context
 import android.media.MediaScannerConnection
 import android.os.Environment
 import android.util.Log
+import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.TvShell
 import java.io.File
 import java.io.FileOutputStream
@@ -50,10 +51,16 @@ object PainelArquivos {
      */
     fun garantirAcesso(ctx: Context): Boolean {
         if (temAcesso()) return true
+        // Na Play quem concede é a pessoa, na tela do Android, depois do aviso (ArquivosAvisoActivity): nada de appops
+        // pelo shell para contornar a Declaração da Google (decidido 08/12/2026).
+        if (BuildConfig.PLAY) return false
         val r = TvShell.run(ctx, "appops set --uid ${ctx.packageName} MANAGE_EXTERNAL_STORAGE allow")
         Log.i(TAG, "concedendo acesso a todos os arquivos pelo shell: ${r ?: "sem resposta do shell"}")
         return temAcesso()
     }
+
+    /** Na Play, falta a pessoa conceder? Então a tela mostra o aviso (ArquivosAvisoActivity) em vez de seguir. */
+    fun faltaPedirNaPlay(): Boolean = BuildConfig.PLAY && android.os.Build.VERSION.SDK_INT >= 30 && !temAcesso()
 
     // ---------------------------------------------------------------- caminhos
 

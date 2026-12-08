@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Consentire a Sofaly di gestire tutti i file?</string>
+    <string name="arq_aviso_texto">Il gestore file, i backup e l’unità USB di Sofaly hanno bisogno dell’accesso a tutti i file di questa TV e delle tue unità USB. Sofaly lo usa solo quando lo chiedi tu: elencare, aprire, copiare, spostare o eliminare i file che scegli, salvare e ripristinare i tuoi backup (anche su USB) e leggere i tuoi video e file di gioco dall’archiviazione. Puoi disattivarlo quando vuoi nell’accesso speciale di Android.</string>
+    <string name="arq_aviso_onde">Nella schermata successiva, attiva l’interruttore di Sofaly.</string>
+</resources>

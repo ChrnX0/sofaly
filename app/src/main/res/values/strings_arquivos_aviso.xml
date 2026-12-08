@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Let Sofaly manage all files?</string>
+    <string name="arq_aviso_texto">Sofaly’s file manager, backups and USB drive features need access to all files on this TV and on your USB drives. Sofaly uses it only when you ask: to list, open, copy, move or delete the files you choose, to save and restore your backups (also to a USB drive), and to read your own videos and game files from storage. Turn it off any time in Android’s special access settings.</string>
+    <string name="arq_aviso_onde">On the next screen, turn on the switch for Sofaly.</string>
+</resources>

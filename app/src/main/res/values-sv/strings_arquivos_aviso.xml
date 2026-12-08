@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Låta Sofaly hantera alla filer?</string>
+    <string name="arq_aviso_texto">Sofalys filhanterare, säkerhetskopior och USB-minne behöver åtkomst till alla filer på den här tv:n och på dina USB-minnen. Sofaly använder det bara när du ber om det: lista, öppna, kopiera, flytta eller radera filer du väljer, spara och återställa dina säkerhetskopior (även på USB) och läsa dina egna videor och spelfiler från lagringen. Stäng av det när som helst i Androids särskilda åtkomst.</string>
+    <string name="arq_aviso_onde">Slå på reglaget för Sofaly på nästa skärm.</string>
+</resources>

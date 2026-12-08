@@ -64,6 +64,8 @@ object TvScreens {
     const val QUICK_PANEL = "PainelRapidoActivity"
     /** O aviso proeminente com "Concordo" que vem ANTES de abrir a Acessibilidade do Android (política da Play). */
     const val ACCESSIBILITY_DISCLOSURE = "AcessibilidadeAvisoActivity"
+    /** O aviso com "Concordo" que vem ANTES da tela do Android "acesso a todos os arquivos" (só na versão da Play). */
+    const val FILES_ACCESS_DISCLOSURE = "ArquivosAvisoActivity"
     /** O aviso "Acesso remoto parado" (SaudeAvisoActivity): o painel rápido abre quando um tile precisava do shell. */
     const val HEALTH_WARNING = "SaudeAvisoActivity"
     /** Extras do [HEALTH_WARNING] (os EXTRA_* da SaudeAvisoActivity apontam para cá). */
@@ -102,7 +104,7 @@ object TvScreens {
         NOTIFICATION_DISCLOSURE, LIST_TERMS, CONTINUE_SCREEN, VIDEO_MESSAGE,
         RECEIVE_TV, SOFY_MEMORY, CONNECT_CLAUDE, CARE_FROM_AFAR, CONNECTED_FAMILY, SCOREBOARD, PANEL_QR, FINE_TUNE,
         MAIN, CONFIG, PLAYER, GUEST_WELCOME, APP_QUEUE, PHONE_CAMERA, WAKE_ROUTINE, CONFIRM_ROUTER, WELCOME, MEET_PRO,
-        LIVE_TV_LIST, ACCESSIBILITY_DISCLOSURE,
+        LIVE_TV_LIST, ACCESSIBILITY_DISCLOSURE, FILES_ACCESS_DISCLOSURE,
         WIDGET_LAYOUT, GAMES, NIGHTLY_BACKUP, ABOUT, BROWSER, SAFE_HOME, SIMPLE_MODE, ALARM_RINGING, ALARMS, HOUSES,
         CARE_SCREEN, REMINDER_SCREEN, MOVIE_SERVICES, FORECAST, CALENDAR, CONFIRM_AI, VOD, LIVE_TV, RADIO, PODCASTS,
         NETWORK_MEDIA, QUICK_PANEL, HEALTH_WARNING,

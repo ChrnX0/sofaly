@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Sofaly가 모든 파일을 관리하도록 허용할까요?</string>
+    <string name="arq_aviso_texto">Sofaly의 파일 관리자, 백업, USB 드라이브 기능에는 이 TV와 USB 드라이브의 모든 파일에 대한 접근 권한이 필요합니다. Sofaly는 사용자가 요청할 때만 사용합니다. 선택한 파일을 나열·열기·복사·이동·삭제하고, 백업을 저장하고 복원하며(USB에도), 저장소에서 사용자 본인의 동영상과 게임 파일을 읽습니다. Android의 특별 접근 설정에서 언제든지 끌 수 있습니다.</string>
+    <string name="arq_aviso_onde">다음 화면에서 Sofaly의 스위치를 켜 주세요.</string>
+</resources>

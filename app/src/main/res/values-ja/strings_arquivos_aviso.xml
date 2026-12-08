@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
+<resources>
+    <string name="arq_aviso_titulo">Sofalyにすべてのファイルの管理を許可しますか？</string>
+    <string name="arq_aviso_texto">Sofalyのファイル管理、バックアップ、USBドライブの機能には、このテレビとUSBドライブのすべてのファイルへのアクセスが必要です。Sofalyは、あなたが操作したときだけ使います。選んだファイルの一覧表示・開く・コピー・移動・削除、バックアップの保存と復元（USBへも）、あなた自身の動画やゲームのファイルをストレージから読み込むことです。Androidの特別なアクセス設定で、いつでもオフにできます。</string>
+    <string name="arq_aviso_onde">次の画面で、Sofalyのスイッチをオンにしてください。</string>
+</resources>
