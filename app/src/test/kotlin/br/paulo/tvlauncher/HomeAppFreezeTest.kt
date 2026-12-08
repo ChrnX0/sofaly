@@ -6,7 +6,7 @@ import org.junit.Test
 
 /**
  * Congelar pela tela "Todos os apps" (quem pode, o PIN do dono, congelar, descongelar e abrir, congelar de novo na volta)
- * mora em HomeAppFreeze.kt (refatoração G, 08/12/2026): HomeAllApps.kt fica com a tela, as prateleiras e as pastas.
+ * mora em HomeAppFreeze.kt (refatoração G, 08/12/2026): HomeAllApps.kt fica com a tela; prateleiras e pastas, em HomeAppShelves.kt e HomeAppFolders.kt.
  * Guarda contra o congelamento voltar a se espalhar pelos dois arquivos.
  */
 class HomeAppFreezeTest {
