@@ -28,6 +28,7 @@ internal fun MainActivity.teclaDaHome(event: KeyEvent): Boolean {
     }
     if (todosAbertos && telaTodos?.key(event) == true) return true   // OK curto abre, OK segurado = opções
     if (centralAoSegurarCima(event)) return true
+    if (zapearRadio(event)) return true
     // Guiado (molde do Projectivy, 26/11/2026): a tecla MENU do controle abre as Configurações, como no dele.
     if (event.keyCode == KeyEvent.KEYCODE_MENU && ScreenStyle.guided(this)) {
         if (event.action == KeyEvent.ACTION_UP) startActivity(Intent(this, ConfigLauncherActivity::class.java))

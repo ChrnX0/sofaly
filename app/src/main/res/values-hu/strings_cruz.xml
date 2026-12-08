@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">ÉLŐ</string>
     <string name="cruz_paraver">Megnézendő</string>
     <string name="cruz_paraver_n">%1$d megnézendő</string>
+    <string name="cruz_paraver_cfg">Megnézendő kártya</string>
+    <string name="cruz_paraver_cfg_det">A Nézés sorban az utoljára megnézésre mentett címet mutatja</string>
+    <string name="ra_zapear">Állomás: %1$s</string>
 </resources>

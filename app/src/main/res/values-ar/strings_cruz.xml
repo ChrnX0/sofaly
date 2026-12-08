@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">مباشر</string>
     <string name="cruz_paraver">للمشاهدة لاحقًا</string>
     <string name="cruz_paraver_n">%1$d للمشاهدة</string>
+    <string name="cruz_paraver_cfg">بطاقة للمشاهدة لاحقًا</string>
+    <string name="cruz_paraver_cfg_det">تعرض آخر عنوان حفظته للمشاهدة في قسم المشاهدة</string>
+    <string name="ra_zapear">المحطة: %1$s</string>
 </resources>

@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">DIREKTE</string>
     <string name="cruz_paraver">Vil se</string>
     <string name="cruz_paraver_n">%1$d å se</string>
+    <string name="cruz_paraver_cfg">Kort for Å se</string>
+    <string name="cruz_paraver_cfg_det">Viser den siste tittelen du har lagret for senere, under Se</string>
+    <string name="ra_zapear">Stasjon: %1$s</string>
 </resources>

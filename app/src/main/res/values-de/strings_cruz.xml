@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">LIVE</string>
     <string name="cruz_paraver">Merkliste</string>
     <string name="cruz_paraver_n">%1$d vorgemerkt</string>
+    <string name="cruz_paraver_cfg">Karte „Merkliste“</string>
+    <string name="cruz_paraver_cfg_det">Zeigt den zuletzt gemerkten Titel im Bereich Ansehen</string>
+    <string name="ra_zapear">Sender: %1$s</string>
 </resources>

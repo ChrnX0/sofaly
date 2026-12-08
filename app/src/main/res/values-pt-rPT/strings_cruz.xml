@@ -88,4 +88,7 @@
     <string name="strip_selo_ao_vivo">EM DIRETO</string>
     <string name="cruz_paraver">Para ver</string>
     <string name="cruz_paraver_n">%1$d para ver</string>
+    <string name="cruz_paraver_cfg">Cartão Para ver</string>
+    <string name="cruz_paraver_cfg_det">Mostra o último título que guardou para ver, em Ver</string>
+    <string name="ra_zapear">Estação: %1$s</string>
 </resources>

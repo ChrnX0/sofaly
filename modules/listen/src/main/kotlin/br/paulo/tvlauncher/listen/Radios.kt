@@ -212,6 +212,19 @@ object Radios {
 
     private fun arquivo(ctx: Context) = File(PlayerArmazem.pasta(ctx), "radios.json")   // em files/player: vai no backup completo
 
+    /**
+     * A favorita ao lado da que toca (passo +1 = próxima, -1 = anterior), dando a volta nas pontas (zapear, como no rádio de
+     * carro). Quem toca não está nas favoritas: +1 vai para a primeira, -1 para a última. Sem favoritas, ou com uma só que
+     * já é a que toca: null (nada muda). A que toca é achada pelo nome, o mesmo texto que a pílula "Tocando agora" mostra.
+     */
+    fun vizinha(favoritas: List<Radio>, tocando: String?, passo: Int): Radio? {
+        if (favoritas.isEmpty() || passo == 0) return null
+        val i = favoritas.indexOfFirst { it.nome.trim().equals(tocando?.trim(), ignoreCase = true) }
+        if (i < 0) return if (passo > 0) favoritas.first() else favoritas.last()
+        if (favoritas.size == 1) return null
+        return favoritas[Math.floorMod(i + (if (passo > 0) 1 else -1), favoritas.size)]
+    }
+
     fun favoritas(ctx: Context): List<Radio> = deJson(runCatching { arquivo(ctx).readText() }.getOrNull())
 
     @Synchronized
