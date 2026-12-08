@@ -89,7 +89,7 @@ class LiveTvListActivity : Activity() {
     private fun nomePais(escolha: String): String = when (escolha) {
         LiveChannels.ALL_COUNTRIES -> getString(R.string.live_country_all)
         LiveChannels.INTERNATIONAL -> getString(R.string.live_country_intl)
-        else -> java.util.Locale("", escolha.uppercase()).getDisplayCountry(java.util.Locale.getDefault()).ifBlank { escolha.uppercase() }
+        else -> CountryNames.nome(escolha, CountryNames.locale(this)).ifBlank { escolha.uppercase() }
     }
 
     /** null = ainda buscando. Evento agendado conta como fora do ar: não há o que assistir agora. */
