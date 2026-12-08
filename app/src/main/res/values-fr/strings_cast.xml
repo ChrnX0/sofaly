@@ -12,4 +12,7 @@
     <string name="cast_falhou">Envoi impossible vers %1$s. Est-elle allumée et sur le même réseau ?</string>
     <string name="cast_identidade">%1$s a changé depuis la dernière fois. Par sécurité, rien n\'a été envoyé.</string>
     <string name="cast_nao_da">Cette chaîne ne peut pas être diffusée d\'ici.</string>
+    <string name="cast_sem_rede">Ce téléviseur n\'est pas sur le réseau de la maison et ne peut pas envoyer.</string>
+    <string name="cast_nao_tocou">%1$s n\'a pas pu lire ceci. Réessaie ou choisis autre chose.</string>
+    <string name="cast_perdeu">La connexion avec %1$s a été perdue.</string>
 </resources>

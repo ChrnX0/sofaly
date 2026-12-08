@@ -12,4 +12,7 @@
     <string name="cast_falhou">Tidak dapat mengirim ke %1$s. Apakah menyala dan di jaringan yang sama?</string>
     <string name="cast_identidade">%1$s telah berubah sejak terakhir kali. Demi keamanan, tidak ada yang dikirim.</string>
     <string name="cast_nao_da">Saluran ini tidak dapat ditransmisikan dari sini.</string>
+    <string name="cast_sem_rede">TV ini tidak terhubung ke jaringan rumah, jadi tidak bisa mengirim.</string>
+    <string name="cast_nao_tocou">%1$s tidak dapat memutar ini. Coba lagi atau pilih yang lain.</string>
+    <string name="cast_perdeu">Koneksi ke %1$s terputus.</string>
 </resources>

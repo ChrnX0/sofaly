@@ -66,7 +66,7 @@ object CastAgora {
             when {
                 st is CastSession.State.Playing && !tocou -> { tocou = true; aviso(ctx.getString(R.string.cast_tocando, d.name)) }
                 st == CastSession.State.Ended || st == CastSession.State.Finished -> { c.voltar(); aviso(ctx.getString(R.string.cast_parou)) }
-                st is CastSession.State.Failed -> { c.voltar(); aviso(ctx.getString(if (identidadeMudou) R.string.cast_identidade else R.string.cast_falhou, d.name)) }
+                st is CastSession.State.Failed -> { c.voltar(); aviso(CastFlow.textoDaFalha(ctx, st, identidadeMudou, tocou, d.name)) }
             }
         }
         return JSONObject().put("ok", true).put("titulo", c.titulo).toString()

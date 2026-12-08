@@ -12,4 +12,7 @@
     <string name="cast_falhou">ส่งไปยัง %1$s ไม่สำเร็จ เปิดอยู่และอยู่ในเครือข่ายเดียวกันหรือไม่</string>
     <string name="cast_identidade">%1$s เปลี่ยนไปจากครั้งก่อน เพื่อความปลอดภัย จึงไม่ได้ส่งอะไรไป</string>
     <string name="cast_nao_da">ช่องนี้แคสต์จากที่นี่ไม่ได้</string>
+    <string name="cast_sem_rede">ทีวีเครื่องนี้ไม่ได้อยู่ในเครือข่ายภายในบ้าน จึงส่งไม่ได้</string>
+    <string name="cast_nao_tocou">%1$s เล่นสิ่งนี้ไม่ได้ ลองอีกครั้งหรือเลือกอย่างอื่น</string>
+    <string name="cast_perdeu">ขาดการเชื่อมต่อกับ %1$s</string>
 </resources>
