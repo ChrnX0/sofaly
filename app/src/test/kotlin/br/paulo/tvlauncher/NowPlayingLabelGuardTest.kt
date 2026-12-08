@@ -30,4 +30,13 @@ class NowPlayingLabelGuardTest {
         assertTrue(linhas.isNotEmpty())
         assertTrue(linhas.joinToString("\n"), linhas.all { "l75_pilula_paused" in it && "p.tocando" in it })
     }
+
+    @Test
+    fun porUltimoDaRadioERelidoQuandoAPilulaMuda() {
+        // Defeito: o "Por último" do cartão Rádio vinha de continuarCruz.radio, lido só ao voltar à HOME; zapear pela pílula
+        // deixava a estação anterior no texto. Quando o "tocando agora" muda, a HOME relê o ultima_radio.json e redesenha.
+        val f = CodeSource.file("HomePills.kt").readText()
+        val corpo = f.substringAfter("fun MainActivity.mostrarTocando(").substringBefore("if (p == null)")
+        assertTrue("mostrarTocando relê o Continuar da cruz", "lerContinuarCruz()" in corpo && "atualizarCruz()" in corpo)
+    }
 }
