@@ -4,10 +4,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** As tarefas das pílulas do topo (timer e Tocando agora) moram em HomePillTasks (refatoração G, 08/12/2026). */
+/** As tarefas e ouvintes das pílulas do topo (timer, despertador e Tocando agora) moram em HomePillTasks (refatoração G, 08/12/2026). */
 class HomePillTasksTest {
     private val home get() = CodeSource.file("MainActivity.kt").readText()
-    private val antigos = listOf("tarefaTimer", "vigiaTocando", "tarefaTocando")
+    private val antigos = listOf("tarefaTimer", "vigiaTocando", "tarefaTocando", "ouvinteAlarmes", "ouvinteTimer")
 
     @Test fun aMainActivityNaoDeclaraAsTarefasDasPilulas() {
         val soltas = antigos.filter { Regex("""\b(?:var|val)\s+$it\b""").containsMatchIn(home) }
@@ -21,7 +21,12 @@ class HomePillTasksTest {
         assertTrue(home.contains("ui.removeCallbacks(tarefasPilulas.timer)"))
         assertEquals("onPause e onDestroy soltam o Tocando agora", 2, Regex("""ui\.removeCallbacks\(tarefasPilulas\.tocando\)""").findAll(home).count())
         for (m in listOf("ligar", "desligar", "soltar")) assertTrue("vigia.$m", home.contains("tarefasPilulas.vigiaTocando.$m()"))
-        // O vigia do timer (prefs de fora) re-arma a mesma tarefa.
-        assertTrue(home.contains("ui.removeCallbacks(tarefasPilulas.timer); ui.post(tarefasPilulas.timer)"))
+        // Os ouvintes do despertador e do timer (mudança de fora) entram no onResume e saem no onPause.
+        for (o in listOf("ouvinteAlarmes", "ouvinteTimer")) {
+            assertTrue("registra $o", home.contains(".registerOnSharedPreferenceChangeListener(tarefasPilulas.$o)"))
+            assertTrue("solta $o", home.contains(".unregisterOnSharedPreferenceChangeListener(tarefasPilulas.$o)"))
+        }
+        val tarefas = CodeSource.file("HomePillTasks.kt").readText()
+        assertTrue("o ouvinte do timer re-arma a mesma tarefa", tarefas.contains("a.ui.post { a.ui.removeCallbacks(timer); a.ui.post(timer) }"))
     }
 }

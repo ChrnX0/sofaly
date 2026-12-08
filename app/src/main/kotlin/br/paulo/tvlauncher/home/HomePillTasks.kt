@@ -4,12 +4,14 @@ import android.view.View
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.atualizarAvisos
+import br.paulo.tvlauncher.atualizarPilulaAlarme
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.mostrarTocando
 
 /**
- * As tarefas que mantêm vivas as pílulas do topo da HOME: o timer que anda a cada segundo e o "Tocando agora" (ideia 75).
+ * As tarefas que mantêm vivas as pílulas do topo da HOME: o timer que anda a cada segundo, o "Tocando agora" (ideia 75)
+ * e os ouvintes que refazem as pílulas do despertador e do timer quando alguém muda de fora.
  * Saíram da MainActivity na refatoração G (08/12/2026) com o mesmo comportamento; a MainActivity liga e solta no ciclo de vida.
  */
 internal class HomePillTasks(private val a: MainActivity) {
@@ -32,6 +34,19 @@ internal class HomePillTasks(private val a: MainActivity) {
             // Na volta do segundo: o texto anda junto com o relógio, sem pular números.
             a.ui.postDelayed(this, 1000 - (System.currentTimeMillis() % 1000) + 20)
         }
+    }
+
+    /**
+     * Despertador ou timer criado ou apagado de fora (MCP, painel, celular) com a HOME na tela: a pílula só mudava na
+     * próxima volta à HOME (teste na Sala, 15/11/2026: alarme apagado e timer criado pelo MCP não apareciam).
+     * A MainActivity registra os dois no onResume e solta no onPause (o SharedPreferences guarda o ouvinte por referência
+     * fraca: quem segura é este objeto, que vive no campo tarefasPilulas).
+     */
+    val ouvinteAlarmes = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+        a.ui.post { runCatching { a.atualizarPilulaAlarme() } }
+    }
+    val ouvinteTimer = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+        a.ui.post { a.ui.removeCallbacks(timer); a.ui.post(timer) }
     }
 
     // HomeLeakFixes "media_session" (04/12/2026): Context da aplicação, para o binder que o sistema guardar não segurar a HOME.

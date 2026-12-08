@@ -134,16 +134,6 @@ class MainActivity : Activity() {
     internal val climaViews = br.paulo.tvlauncher.home.HomeWeatherViews()   // ver HomeWeatherViews
     /** As tarefas do clima (busca por lugar, ciclo do clima, eclipse e céu), ver HomeWeatherTasks. */
     internal val tarefasClima = br.paulo.tvlauncher.home.HomeWeatherTasks(this)
-    /**
-     * Despertador ou timer criado ou apagado de fora (MCP, painel, celular) com a HOME na tela: a pílula só mudava na
-     * próxima volta à HOME (teste na Sala, 15/11/2026: alarme apagado e timer criado pelo MCP não apareciam).
-     */
-    private val ouvinteAlarmes = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        ui.post { runCatching { atualizarPilulaAlarme() } }
-    }
-    private val ouvinteTimer = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        ui.post { ui.removeCallbacks(tarefasPilulas.timer); ui.post(tarefasPilulas.timer) }
-    }
     internal lateinit var fotoPerfil: ImageView        // a bolinha do perfil, no canto superior direito
     internal var bolinhaPerfil: View? = null            // o botão em volta da foto (o que recebe o foco)
     // Abriu o popup do perfil: ao voltar de uma tela aberta por ele (Configurações, Wi-Fi...), o foco volta para a bolinha,
@@ -364,8 +354,8 @@ class MainActivity : Activity() {
         atualizarPilulaAniversario()
         atualizarPilulasCartoes(buscar = true)
         getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasClima.ouvinteLocal)
-        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteAlarmes)
-        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteTimer)
+        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteAlarmes)
+        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteTimer)
         vigiarRedeParaClima()   // busca o clima assim que a rede subir no boot, sem esperar o ciclo de 5 min
         avaliarSemInternet()    // ideia 88
         Privilegio.religarAcessibilidade(this)
@@ -436,8 +426,8 @@ class MainActivity : Activity() {
         ui.removeCallbacks(tarefasPilulas.tocando)
         tarefasPilulas.vigiaTocando.desligar()
         getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasClima.ouvinteLocal)
-        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteAlarmes)
-        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteTimer)
+        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteAlarmes)
+        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteTimer)
         pararVigiaRede()
         ui.removeCallbacks(tarefaSemInternet)
         menuAberto?.dismiss()
@@ -564,7 +554,7 @@ class MainActivity : Activity() {
     /** Cartões dos apps, vitrine, widgets e cartões dos plugins (o que outros apps põem na HOME), ver HomeOutsideCards. */
     internal val deFora = br.paulo.tvlauncher.home.HomeOutsideCards()
 
-    /** As tarefas das pílulas do topo (timer e Tocando agora), ver HomePillTasks. */
+    /** As tarefas e ouvintes das pílulas do topo (timer, despertador e Tocando agora), ver HomePillTasks. */
     internal val tarefasPilulas = br.paulo.tvlauncher.home.HomePillTasks(this)
 
 
