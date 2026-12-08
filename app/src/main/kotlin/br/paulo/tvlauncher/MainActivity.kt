@@ -147,25 +147,7 @@ class MainActivity : Activity() {
 
     internal var fundo: View? = null                 // o fundo vivo do tema (céu, pintura, mostrador)
     internal val climaEstado = br.paulo.tvlauncher.home.HomeWeatherState()   // ver HomeWeatherState
-    internal var ultimoCodigo = -1
-    internal var ultimoChovendo = false
-
-    internal lateinit var txtIcone: TextView   // so para o texto de reserva
-    internal lateinit var imgIcone: ImageView   // o icone do clima (imagem de assets/clima/)
-    internal lateinit var txtTemp: TextView
-    internal lateinit var txtChuva: TextView   // a linha informativa embaixo da temperatura: chuva prevista ou a condicao de agora
-    internal lateinit var linhaChuva: LinearLayout
-    // Chance de chuva curta na linha do clima (Paulo, 30/11/2026: "trocar o Chuva por um ícone de guarda-chuva e a
-    // porcentagem"): guarda-chuva + "61%". A frase inteira ("Chuva 61% em 3 h") segue em txtChuva, escondida, e é o que a
-    // Ilha mostra com o foco no clima (detalheDoFoco) e o que as outras cópias da linha leem.
-    internal lateinit var iconeChance: ImageView
-    internal lateinit var txtChance: TextView
-    /** Asas da barra única: a linha do clima só aparece na forma curta (guarda-chuva + %); a frase fica para a Ilha. */
-    internal var chuvaSoCurta = false
-    internal var ultimaChance = -1   // a última chance passada a mostrarChance
-    internal lateinit var txtMax: TextView   // "↑ 32°" ao lado da temperatura
-    internal lateinit var txtMin: TextView   // "↓ 18°"
-    internal lateinit var iconeEclipse: IconeEclipse   // sol parcialmente coberto pela lua, desenhado em codigo
+    internal val climaViews = br.paulo.tvlauncher.home.HomeWeatherViews()   // ver HomeWeatherViews
     // Lugar do clima trocado no painel (LocalClima.kt; o painel roda neste mesmo processo): busca o clima na hora.
     // Campo (e não lambda solta): o SharedPreferences guarda o ouvinte por referência fraca.
     private val ouvinteLocal = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, chave ->
@@ -634,7 +616,7 @@ class MainActivity : Activity() {
         // Antes da primeira busca, o lugar salvo com o clima (como recalcularDiaNoite): sem ele o fundo calculava o sol
         // em 0°/0° e "Com o tempo" trocava para a Noite numa tarde de sol (revisão do #825).
         val (lat, lon) = if (p != null) p.lat to p.lon else br.paulo.tvlauncher.weather.SavedWeather.place(this)
-        (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), lat, lon, ultimoCodigo, ultimoChovendo))
+        (fundo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), lat, lon, climaEstado.ultimoCodigo, climaEstado.ultimoChovendo))
     }
 
     internal val pilulas = br.paulo.tvlauncher.home.HomePillViews()   // as pílulas do topo, ver HomePillViews
@@ -666,7 +648,6 @@ class MainActivity : Activity() {
         }
     }
 
-    internal var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
 
 
     // ---------------------------------------------------------------- apps, pilhas e ocultos

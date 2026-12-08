@@ -95,19 +95,19 @@ internal fun MainActivity.montarTela(): View {
     }
 
     // Pílula do clima: [ícone] 24° · chuva 20% (ou a condição de agora). O ícone pode ser imagem, texto ou o eclipse.
-    txtIcone = texto(16f, Color.WHITE).apply { gravity = Gravity.CENTER; includeFontPadding = false }
-    imgIcone = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER; visibility = View.GONE }
-    iconeEclipse = IconeEclipse(this).apply { visibility = View.GONE }
+    climaViews.txtIcone = texto(16f, Color.WHITE).apply { gravity = Gravity.CENTER; includeFontPadding = false }
+    climaViews.imgIcone = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER; visibility = View.GONE }
+    climaViews.iconeEclipse = IconeEclipse(this).apply { visibility = View.GONE }
     val caixaIcone = FrameLayout(this).apply {
-        addView(txtIcone, FrameLayout.LayoutParams(MATCH, MATCH, Gravity.CENTER))
-        addView(imgIcone, FrameLayout.LayoutParams(MATCH, MATCH))
-        addView(iconeEclipse, FrameLayout.LayoutParams(MATCH, MATCH))
+        addView(climaViews.txtIcone, FrameLayout.LayoutParams(MATCH, MATCH, Gravity.CENTER))
+        addView(climaViews.imgIcone, FrameLayout.LayoutParams(MATCH, MATCH))
+        addView(climaViews.iconeEclipse, FrameLayout.LayoutParams(MATCH, MATCH))
     }
-    txtTemp = texto(15f, Color.WHITE, fonteUi).apply { includeFontPadding = false; text = "…" }
+    climaViews.txtTemp = texto(15f, Color.WHITE, fonteUi).apply { includeFontPadding = false; text = "…" }
     // Máxima e mínima não aparecem mais na HOME (estão na tela do clima); os campos ficam para o código que os preenche.
-    txtMax = texto(Estilo.Leitura.DICA, textoClaro).apply { visibility = View.GONE }
-    txtMin = texto(Estilo.Leitura.DICA, textoClaro).apply { visibility = View.GONE }
-    txtChuva = texto(Estilo.Leitura.DICA, textoClaro).apply {
+    climaViews.txtMax = texto(Estilo.Leitura.DICA, textoClaro).apply { visibility = View.GONE }
+    climaViews.txtMin = texto(Estilo.Leitura.DICA, textoClaro).apply { visibility = View.GONE }
+    climaViews.txtChuva = texto(Estilo.Leitura.DICA, textoClaro).apply {
         includeFontPadding = false
         // Uma linha de verdade: só com maxLines o Android quebrava na palavra e cortava sem "…" ("Chuva" sozinho na
         // asa da barra única, Sala 30/11/2026). Com o foco no clima o texto rola (marquee) e se lê inteiro.
@@ -116,32 +116,32 @@ internal fun MainActivity.montarTela(): View {
         marqueeRepeatLimit = -1
         maxWidth = dp(320)   // 200 cortava "Poucas nuvens - Chuva 51% em 3 h" (Sala, 07/11); encolhe se faltar espaço (abaixo)
     }
-    linhaChuva = LinearLayout(this).apply {
+    climaViews.linhaChuva = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         addView(texto(Estilo.Leitura.DICA, textoClaro).apply { text = " · "; includeFontPadding = false })
-        addView(txtChuva)
-        iconeChance = ImageView(this@montarTela).apply {
+        addView(climaViews.txtChuva)
+        climaViews.iconeChance = ImageView(this@montarTela).apply {
             setImageDrawable(IconeLinha(IconeLinha.Tipo.CHUVA, corDada = IconeLinha.corDoTema(IconeLinha.Tipo.CHUVA, textoClaro)))
             visibility = View.GONE
         }
-        addView(iconeChance, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(4) })
-        txtChance = texto(Estilo.Leitura.DICA, textoClaro).apply { includeFontPadding = false; visibility = View.GONE }
-        addView(txtChance)
+        addView(climaViews.iconeChance, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(4) })
+        climaViews.txtChance = texto(Estilo.Leitura.DICA, textoClaro).apply { includeFontPadding = false; visibility = View.GONE }
+        addView(climaViews.txtChance)
         // Sem texto de chuva, o " · " ficava solto ("… ·" na pílula do clima; crítica de design 19/11/2026).
         visibility = View.GONE
     }
-    txtChuva.addTextChangedListener(espelho { if (!chuvaSoCurta) linhaChuva.visibility = if (txtChuva.text.isNullOrBlank()) View.GONE else View.VISIBLE })
+    climaViews.txtChuva.addTextChangedListener(espelho { if (!climaEstado.chuvaSoCurta) climaViews.linhaChuva.visibility = if (climaViews.txtChuva.text.isNullOrBlank()) View.GONE else View.VISIBLE })
     val blocoClima = pilula(vidro = false).apply {
         addView(caixaIcone, LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(6) })
-        addView(txtTemp)
-        addView(linhaChuva)
+        addView(climaViews.txtTemp)
+        addView(climaViews.linhaChuva)
         setOnClickListener { abrirPrevisao() }
         ouvintesJanela.focus { _, _ ->
             val foco = hasFocus()
-            if (txtChuva.isSelected != foco) {
-                txtChuva.ellipsize = if (foco) TextUtils.TruncateAt.MARQUEE else TextUtils.TruncateAt.END
-                txtChuva.isSelected = foco
+            if (climaViews.txtChuva.isSelected != foco) {
+                climaViews.txtChuva.ellipsize = if (foco) TextUtils.TruncateAt.MARQUEE else TextUtils.TruncateAt.END
+                climaViews.txtChuva.isSelected = foco
             }
         }
     }
@@ -271,12 +271,12 @@ internal fun MainActivity.montarTela(): View {
     // sem eles, cabe inteiro). Esquerda e direita são independentes no FrameLayout e podiam se sobrepor.
     esquerda.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
         if (direita.width > 0) {
-            val resto = v.width - txtChuva.width                       // tudo da esquerda menos o texto do clima
+            val resto = v.width - climaViews.txtChuva.width                       // tudo da esquerda menos o texto do clima
             // Ilha com asas (barra única, 30/11/2026): a asa da esquerda termina antes da ilha do centro, não da hora.
             val limite = ilha.pilula?.takeIf { ilhaNoCanto() && it.width > 0 }?.let { (it.parent as View).left + it.left } ?: direita.left
             val livre = limite - dp(24) - v.left - resto
             val alvo = livre.coerceIn(dp(80), dp(320))
-            if (txtChuva.maxWidth != alvo) txtChuva.post { txtChuva.maxWidth = alvo }
+            if (climaViews.txtChuva.maxWidth != alvo) climaViews.txtChuva.post { climaViews.txtChuva.maxWidth = alvo }
             // Cartões da tela inicial (19/11/2026, visto na Sala: "Feriado em 1 dia" passava por baixo da hora). Se nem
             // com o clima no mínimo cabe, a barra deixa de mostrar um cartão por vez: primeiro os que a Ilha também
             // mostra (contagem, lembrete), por último a cotação, que só existe aqui (visto na Sala 19/11: com

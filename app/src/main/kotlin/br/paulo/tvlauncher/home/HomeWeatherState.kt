@@ -20,4 +20,11 @@ class HomeWeatherState {
      * certo, e sem internet o sol ficava depois do pôr. Chamado pela tarefaEclipse.
      */
     var ultimoEDia: Boolean? = null
+    // Saíram da MainActivity em 07/12/2026 (refatoração G), com os mesmos valores iniciais.
+    var ultimoCodigo = -1
+    var ultimoChovendo = false
+    /** Asas da barra única: a linha do clima só aparece na forma curta (guarda-chuva + %); a frase fica para a Ilha. */
+    var chuvaSoCurta = false
+    var ultimaChance = -1   // a última chance passada a mostrarChance
+    var ultimaTemp: Int? = null   // a temperatura mostrada no topo (para a linha "Hoje" da previsao bater com ela)
 }
