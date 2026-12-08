@@ -76,10 +76,19 @@ object Home {
         // à janela do launcherx, que responde na thread de tela dele, ocupada logo depois de abrir. Os eventos de uso vêm
         // do system_server: se dizem launcherx, troca sem perguntar à janela; qualquer outra resposta (outro app, nada,
         // sem permissão de uso) confere pela janela como antes, então só o caso de trocar fica mais rápido.
+        // Reboot real da v491338: no boot os eventos de uso chegam ao system_server 9-13 s depois do resume, então o
+        // caminho do uso quase nunca acerta ali. O título da janela ativa (getWindows) também vem do system_server, já
+        // existe quando o serviço liga e não pergunta nada ao launcherx: se for o rótulo da HomeActivity dele, troca.
         val peloUso = if (servico != null) frentePeloUso(ctx) else null
-        val naFrente = if (peloUso == LAUNCHERX) peloUso
-            else servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
-        if (tentativa == 0) StartupTrace.marcar(if (peloUso == LAUNCHERX) "home_frente_uso" else "home_frente_janela")
+        val peloTitulo = if (servico != null && peloUso != LAUNCHERX) frentePeloTitulo(ctx, servico) else null
+        val rapido = if (peloUso == LAUNCHERX) peloUso else peloTitulo
+        val naFrente = rapido
+            ?: servico?.let { s -> try { s.rootInActiveWindow?.packageName?.toString() } catch (_: Exception) { null } }
+        if (tentativa == 0) StartupTrace.marcar(when {
+            peloUso == LAUNCHERX -> "home_frente_uso"
+            peloTitulo == LAUNCHERX -> "home_frente_titulo"
+            else -> "home_frente_janela"
+        })
         when (HomeDesvio.aoConectar(agora, conferirAoConectarAte, servico != null, naFrente, tentativa)) {
             HomeDesvio.AposAtualizar.TROCAR -> {
                 Log.i(TAG, "serviço de teclas religou com a HOME do launcherx na frente: trazendo a nossa")
@@ -105,6 +114,22 @@ object Home {
             }
             HomeDesvio.frenteDosEventos(lista)
         }
+    } catch (_: Exception) { null }
+
+    /** Rótulo da HomeActivity do launcherx na língua da TV (é o título da janela dela). Lido uma vez por processo. */
+    @Volatile private var rotuloHomeDele: String? = null
+
+    /**
+     * LAUNCHERX quando a janela de app ativa tem o título da HomeActivity dele; null em qualquer outro caso (aí confere
+     * pela janela, como antes). Só lê o que o system_server já tem: nada passa pela thread de tela do launcherx.
+     */
+    private fun frentePeloTitulo(ctx: Context, servico: AccessibilityService): String? = try {
+        val pm = ctx.packageManager
+        val rotulo = rotuloHomeDele ?: pm.getActivityInfo(android.content.ComponentName(LAUNCHERX, HOME_DELE), 0)
+            .loadLabel(pm).toString().also { rotuloHomeDele = it }
+        val ativa = servico.windows.firstOrNull { it.isActive && it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION }
+        val nosso = ctx.applicationInfo.loadLabel(pm).toString()
+        HomeDesvio.frentePeloTitulo(ativa?.title?.toString(), rotulo, nosso)
     } catch (_: Exception) { null }
 
     fun launcherxAtivo(ctx: Context): Boolean = try {
@@ -356,11 +381,11 @@ object HomeDesvio {
     const val USO_JANELA_MS = 10 * 60_000L
 
     /**
-     * Intervalo da consulta de eventos de uso em volta de [agoraMs] (relógio de parede). Vai tanto para a FRENTE quanto
-     * para trás: no boot da Sala (08/12/2026, v491293) o resume do launcherx entrou nos eventos com hora ~4 s à frente do
-     * relógio (usagestats 01:29:00, wm_set_resumed_activity 01:28:55.676; o Chromecast não tem relógio próprio e acerta a
-     * hora durante o boot). Com o fim em agora+1 s o evento ficava de fora, a resposta caía na janela do launcherx e o
-     * pedido da HOME saía 3,6 s depois. Evento "no futuro" não atrapalha: só vale a ordem deles (frenteDosEventos).
+     * Intervalo da consulta de eventos de uso em volta de [agoraMs] (relógio de parede), para trás e para a frente.
+     * No boot da Sala (08/12/2026) o resume do launcherx aparece nos eventos com hora 4-13 s depois do wm_set_resumed_activity:
+     * o evento é registrado atrasado, não com relógio adiantado (v491338: usagestats 02:10:26, wm 02:10:13.169). A janela
+     * para a frente não resolve isso (o evento ainda não existe na consulta) e não atrapalha: só vale a ordem (frenteDosEventos).
+     * O sinal rápido do boot é o título da janela (Home.frentePeloTitulo).
      */
     fun janelaDeUso(agoraMs: Long): Pair<Long, Long> = (agoraMs - USO_JANELA_MS) to (agoraMs + USO_JANELA_MS)
     /** Eventos de tela que dizem quem está na frente (os outros tipos ficam fora da lista). */
@@ -377,6 +402,17 @@ object HomeDesvio {
             UsageEvents.Event.ACTIVITY_PAUSED, UsageEvents.Event.ACTIVITY_STOPPED -> if (pacote == frente) frente = null
         }
         return frente
+    }
+
+    /**
+     * Regra pura (VigiaTeclasTest): o título da janela de app ativa diz launcherx só quando é o rótulo da HomeActivity
+     * dele, não vazio e diferente do nosso (se um dia coincidirem, não dá para saber de quem é: confere pela janela).
+     */
+    fun frentePeloTitulo(tituloAtivo: String?, rotuloHomeDele: String?, rotuloNosso: String?): String? {
+        val t = tituloAtivo?.trim().orEmpty()
+        val dele = rotuloHomeDele?.trim().orEmpty()
+        if (t.isEmpty() || dele.isEmpty() || dele == rotuloNosso?.trim()) return null
+        return if (t == dele) Home.LAUNCHERX else null
     }
 
     fun depoisDeAtualizar(servicoLigado: Boolean, naFrente: String?, tentativa: Int): AposAtualizar = when {
