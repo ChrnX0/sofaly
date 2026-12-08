@@ -31,7 +31,8 @@ object IptvTeste {
 
     /** O que o corpo parece ser pelos primeiros bytes: playlist (#EXTM3U), MPEG-TS (0x47) ou outro. Pura. */
     fun inicioDe(b: ByteArray?): String? {
-        if (b == null || b.isEmpty()) return null
+        if (b == null) return "leitura falhou"
+        if (b.isEmpty()) return "vazio"
         val txt = b.take(7).map { it.toInt().toChar() }.joinToString("")
         val hex = b.take(8).joinToString(" ") { "%02x".format(it.toInt() and 0xff) }
         val quem = when {
@@ -54,13 +55,22 @@ object IptvTeste {
     /** O host do endereço, e só ele. Pura. */
     fun hostDe(url: String?): String? = url?.let { runCatching { java.net.URL(it).host }.getOrNull() }
 
+    /** Até 8 bytes do corpo. Leitura em laço: `readNBytes` só existe no Android 13+ e na TV da Sala falhava em silêncio. */
+    private fun primeirosBytes(r: Http.Response): ByteArray? = runCatching {
+        r.stream()?.use { ins ->
+            val b = ByteArray(8); var n = 0
+            while (n < 8) { val k = ins.read(b, n, 8 - n); if (k < 0) break; n += k }
+            b.copyOf(n)
+        }
+    }.getOrNull()
+
     fun pedir(formato: String, url: String, agente: String): Resultado {
         val t0 = System.nanoTime()
         fun ms() = (System.nanoTime() - t0) / 1_000_000
         return try {
             Http.call(Http.Request(url, connectMs = 8_000, readMs = 8_000, userAgent = agente, useCaches = false)) { r ->
                 Resultado(formato, r.code, hostDe(r.url), ms(), null, tipoDe(r.header("Content-Type")),
-                    if (r.code in 200..299) inicioDe(runCatching { r.stream()?.use { it.readNBytes(8) } }.getOrNull()) else null)
+                    if (r.code in 200..299) inicioDe(primeirosBytes(r)) else null)
             }
         } catch (e: Exception) { Resultado(formato, null, hostDe(url), ms(), e.javaClass.simpleName) }
     }
