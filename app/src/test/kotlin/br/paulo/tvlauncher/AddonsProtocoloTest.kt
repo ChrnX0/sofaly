@@ -107,15 +107,15 @@ class AddonsProtocoloTest {
         assertEquals("tt9:2:1", AddonsProtocolo.proximo(ficha.videos, "tt9:1:1")?.id)
         assertNull(AddonsProtocolo.proximo(ficha.videos, "tt9:2:1"))          // não emenda nos especiais
         assertNull(AddonsProtocolo.proximo(ficha.videos, "outro"))
-        val legs = AddonsProtocolo.lerLegendas("""{"subtitles":[{"id":"1","url":"https://s/1.srt","lang":"por"},{"url":"file:///x","lang":"eng"}]}""")
+        val legs = AddonsProtocolo.lerLegendas("""{"subtitles":[{"id":"1","url":"https://s.example.com/1.srt","lang":"por"},{"url":"file:///x","lang":"eng"}]}""")
         assertEquals(listOf("por"), legs.map { it.idioma })
     }
 
     // Proposta 3 (03/12/2026): os add-ons de legenda usam 3 letras ("por", "pob", "eng"); a TV usa 2.
     @Test fun legendaNoIdiomaDaTv() {
-        val l = AddonsProtocolo.lerLegendas("""{"subtitles":[{"id":"1","url":"https://s/1","lang":"eng"},
-            {"id":"2","url":"https://s/2","lang":"pob"},{"id":"3","url":"https://s/3","lang":"por"},{"id":"4","url":"https://s/4","lang":"pt-BR"},
-            {"id":"5","url":"https://s/5","lang":"ger"},{"id":"6","url":"https://s/6","lang":""}]}""")
+        val l = AddonsProtocolo.lerLegendas("""{"subtitles":[{"id":"1","url":"https://s.example.com/1","lang":"eng"},
+            {"id":"2","url":"https://s.example.com/2","lang":"pob"},{"id":"3","url":"https://s.example.com/3","lang":"por"},{"id":"4","url":"https://s.example.com/4","lang":"pt-BR"},
+            {"id":"5","url":"https://s.example.com/5","lang":"ger"},{"id":"6","url":"https://s.example.com/6","lang":""}]}""")
         assertEquals(listOf("2", "3", "4"), AddonsProtocolo.legendasNoIdioma(l, "pt").map { it.id })
         assertEquals(listOf("1"), AddonsProtocolo.legendasNoIdioma(l, "en").map { it.id })
         assertEquals(listOf("5"), AddonsProtocolo.legendasNoIdioma(l, "de").map { it.id })
