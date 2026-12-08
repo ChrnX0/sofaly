@@ -40,6 +40,22 @@ object Baixar {
         return tipos.filterNotNull().distinct().toTypedArray()
     }
 
+    /** Por onde um download do WebView segue. [NENHUM] = não dá para baixar: a pessoa recebe o aviso, nunca silêncio. */
+    enum class Caminho { BLOB, DIRETO, NENHUM }
+
+    /**
+     * Só há ponte para `blob:` com a TV pareada pelo QR ([comPonte]); só o endereço da TV vai pelo download direto.
+     * Antes, TV sem QR ou outro endereço descartavam o toque em "Baixar" sem dizer nada (revisão do celular 08/12/2026).
+     */
+    fun caminho(url: String, daTv: Boolean, comPonte: Boolean): Caminho = when {
+        url.startsWith("blob:") -> if (comPonte) Caminho.BLOB else Caminho.NENHUM
+        daTv -> Caminho.DIRETO
+        else -> Caminho.NENHUM
+    }
+
+    /** Aviso "não consegui baixar" (o mesmo texto de qualquer falha de download). */
+    fun avisarFalha(ctx: Context) { aviso(ctx, false, "") }
+
     /** Nome seguro para Downloads: sem pasta, sem caracteres de controle, nunca vazio. */
     fun nomeSeguro(bruto: String?): String {
         val n = (bruto ?: "").substringAfterLast('/').substringAfterLast('\\')
@@ -130,7 +146,7 @@ OneTvBaixar.fim(id,true);}catch(e){OneTvBaixar.fim(id,false);}})()"""
         private var proximo = 1
 
         @JavascriptInterface @Synchronized fun inicio(nome: String?, mime: String?): Int {
-            if (!permitida()) return -1
+            if (!permitida()) { aviso(ctx, false, ""); return -1 }   // página em http: sem gravar, mas com aviso
             val n = nomeSeguro(nome)
             val d = try { abrir(ctx, n, mime) } catch (_: Exception) { null } ?: run { aviso(ctx, false, n); return -1 }
             val id = proximo++
