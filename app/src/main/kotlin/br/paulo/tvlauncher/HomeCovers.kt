@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.resources.R
 import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
@@ -38,7 +39,7 @@ internal fun MainActivity.duracaoTexto(min: Int): String {
 internal fun MainActivity.subApp(pacote: String, nome: String): String {
     // Ideia 13 (14/11/2026): entre a frase à mão e a categoria, a ficha do painel (FrasesApps decide).
     val c = categoria(pacote)
-    val frase = FrasesApps.escolher(pacote, nome, MainActivity.DESCRICAO_APPS[pacote]?.let { getString(it) }, MainActivity.fichasHome,
+    val frase = FrasesApps.escolher(pacote, nome, HomeConstants.DESCRICAO_APPS[pacote]?.let { getString(it) }, HomeConstants.fichasHome,
         resources.configuration.locales[0].language == "pt",
         if (c >= 0) ApplicationInfo.getCategoryTitle(this, c)?.toString() else null) ?: getString(R.string.home_destaque_app)
     // A mão da Sofy no cartão (ideia 15): pronto para abrir (ela preparou a memória) ou ligando só quando abrir.
@@ -90,7 +91,7 @@ internal fun MainActivity.carregarArte(tipo: IconeApp.Tipo, c: PlayerArmazem.Cap
     if (url.isEmpty()) { capasDaHome.arteAtalho.remove(tipo); return }
     if (capasDaHome.arteAtalho[tipo]?.first == url) return
     // 640 px: a capa é desenhada em 300 dp (metade, ampliada 2x) e escurecida; mais que isso só gasta memória.
-    val img = PlayerLogos.bitmapAgora(this, url, MainActivity.LARGURA_ARTE, opaco = true) ?: return
+    val img = PlayerLogos.bitmapAgora(this, url, HomeConstants.LARGURA_ARTE, opaco = true) ?: return
     capasDaHome.arteAtalho[tipo] = url to img
     // Em foco é o item da cruz (a cruz é uma view só): a tag de view que isto lia sumiu com a HOME de fileiras e a arte
     // que chegava depois do foco só aparecia ao sair e voltar (caça r26, home_split-1).

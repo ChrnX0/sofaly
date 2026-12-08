@@ -21,7 +21,7 @@ class HomePreviewTasksTest {
         assertEquals(2, Regex("""for \(n in tarefasPrevia\.prefs\)""").findAll(previa).count())
         assertTrue(previa.contains("registerOnSharedPreferenceChangeListener(tarefasPrevia.ouvinte)"))
         assertTrue(previa.contains("unregisterOnSharedPreferenceChangeListener(tarefasPrevia.ouvinte)"))
-        assertTrue(previa.contains("ui.postDelayed(tarefasPrevia.congelar, MainActivity.CONGELAR_APOS_MS)"))
+        assertTrue(previa.contains("ui.postDelayed(tarefasPrevia.congelar, HomeConstants.CONGELAR_APOS_MS)"))
         assertTrue(previa.contains("ui.removeCallbacks(tarefasPrevia.congelar)"))
         assertTrue(previa.contains("ui.removeCallbacks(tarefasPrevia.tarefa)"))
         assertTrue(CodeSource.file("HomeCreate.kt").readText().contains("Extras.ouvir(this, tarefasPrevia.ouvinteAjuste)"))   // corpo do onCreate

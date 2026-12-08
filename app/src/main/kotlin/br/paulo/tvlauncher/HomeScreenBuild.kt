@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.resources.R
 import android.content.Intent
 import android.graphics.Color
@@ -29,8 +30,8 @@ import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.screensaver.RelogioTela
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Tema
-import br.paulo.tvlauncher.MainActivity.Companion.ALTURA_TOPO
-import br.paulo.tvlauncher.MainActivity.Companion.TOPO_PALCO
+import br.paulo.tvlauncher.home.HomeConstants.ALTURA_TOPO
+import br.paulo.tvlauncher.home.HomeConstants.TOPO_PALCO
 
 private const val WRAP = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -200,7 +201,7 @@ internal fun MainActivity.montarTela(): View {
     montarPilulasDeAviso(::lpPilula)
     atualizarAvisos()
 
-    raiz.addView(topo, FrameLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(MainActivity.TOPO_PALCO) })
+    raiz.addView(topo, FrameLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(HomeConstants.TOPO_PALCO) })
     topoRaiz = topo
 
     // Sem decoração (arco do sol/lua, etiqueta da obra): o lugar dela é da cruz.

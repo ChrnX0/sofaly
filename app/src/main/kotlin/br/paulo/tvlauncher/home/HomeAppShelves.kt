@@ -5,7 +5,7 @@ import br.paulo.tvlauncher.nomeDe
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Companion.COR_ESCONDIDOS
+import br.paulo.tvlauncher.home.HomeConstants.COR_ESCONDIDOS
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.games.JogosTv
 

@@ -8,8 +8,8 @@ import android.widget.TextView
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Companion.ILHA_PONTO_CALMO
-import br.paulo.tvlauncher.MainActivity.Companion.ILHA_VERMELHO
+import br.paulo.tvlauncher.home.HomeConstants.ILHA_PONTO_CALMO
+import br.paulo.tvlauncher.home.HomeConstants.ILHA_VERMELHO
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.recolherBarra
 import br.paulo.tvlauncher.resources.R

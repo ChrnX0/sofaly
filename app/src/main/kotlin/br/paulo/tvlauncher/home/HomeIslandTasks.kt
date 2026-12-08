@@ -34,7 +34,7 @@ internal class HomeIslandTasks(private val a: MainActivity) {
             if (!a.homeNaFrente || a.isDestroyed) return
             a.cruz?.silencioso = true
             try { a.atualizarCruz() } finally { a.cruz?.silencioso = false }
-            a.ui.postDelayed(this, MainActivity.ateAViradaDoMinuto())
+            a.ui.postDelayed(this, HomeConstants.ateAViradaDoMinuto())
         }
     }
 

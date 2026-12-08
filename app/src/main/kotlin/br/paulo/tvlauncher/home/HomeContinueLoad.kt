@@ -130,11 +130,11 @@ internal fun MainActivity.ultimoLiberado(u: PlayerArmazem.Ultimo): Boolean {
     val chave = u.id + "|" + (arquivos
         .filter { it.isFile && it.name != "ultimo.json" }.sortedBy { it.name }
         .joinToString(",") { "${it.name}:${it.length()}:${it.lastModified()}" })
-    MainActivity.liberadoMemo?.let { (k, v) -> if (k == chave) return v }
+    HomeConstants.liberadoMemo?.let { (k, v) -> if (k == chave) return v }
     val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())
     val ocultas = PlayerFiltro.ocultasEfetivas(canais, PlayerArmazem.gruposEscondidos(this), PlayerArmazem.gruposLiberados(this))
     return PlayerFiltro.ultimoPodeAparecer(u.id, canais.firstOrNull { it.id == u.id }, ocultas, parental)
-        .also { MainActivity.liberadoMemo = chave to it }
+        .also { HomeConstants.liberadoMemo = chave to it }
 }
 
 /** O que preencherContinuar leu (TV, Séries/Filmes, último canal) chega à cruz, na thread da tela. */

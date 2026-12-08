@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.home.AppsEmDisco
 import android.util.Log
 import br.paulo.tvlauncher.family.Uso
@@ -27,7 +28,7 @@ internal fun MainActivity.preencherApps() {
     val t0 = android.os.SystemClock.elapsedRealtime()
     filaApps.execute {
         // Abertura a frio (item 27, Brainstorm 26/11): desenha já com a lista guardada em disco e troca depois.
-        if (MainActivity.cacheApps.isEmpty()) runCatching { desenharDoDisco(t0) }
+        if (HomeConstants.cacheApps.isEmpty()) runCatching { desenharDoDisco(t0) }
         val carga = HomeAppLoader.load(this)   // cacheApps é compartilhado com a fila de uma HOME recriada: ConcurrentHashMap
         val todos = carga.apps
         // APK novo: a capa e o ícone da cruz guardados podem ser a arte antiga (home-6); app desinstalado sai também.
@@ -75,10 +76,10 @@ internal fun MainActivity.preencherApps() {
             // Placar (elevação 2.1, pilar 1): volta à HOME até os apps desenhados; e, na 1ª vez do processo, desde
             // o processo nascer (a TV ligou ou o launcher reiniciou).
             MedidasTv.anotar(this, Placar.Chave.HOME, t1 - t0 + desenhou)
-            val fria = !MainActivity.homeFriaMedida
+            val fria = !HomeConstants.homeFriaMedida
             Fundo.rodar("prehome") { runCatching { br.paulo.tvlauncher.observer.AppProfileTv.homeShown(this, fria) } }
-            if (!MainActivity.homeFriaMedida) {
-                MainActivity.homeFriaMedida = true
+            if (!HomeConstants.homeFriaMedida) {
+                HomeConstants.homeFriaMedida = true
                 MedidasTv.anotar(this, Placar.Chave.HOME_FRIA, android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis())
             }
         }
@@ -97,9 +98,9 @@ internal fun MainActivity.desenharDoDisco(t0: Long) {
         val r = l.registro
         HomeAppLoader.rememberCategory(r.pacote, r.categoria)
         if (!r.pacote.startsWith("entrada:")) JogosTv.primar(this, r.pacote, r.categoria)
-        if (r.doPacote) MainActivity.iconeDePacote += r.pacote
+        if (r.doPacote) HomeConstants.iconeDePacote += r.pacote
         if (mesmoEstilo && l.cruz != null) iconesDaCruz.bitmapApp[r.pacote] = iconesDaCruz.estiloApp to l.cruz!!
-        Item(r.pacote, r.nome, android.graphics.drawable.BitmapDrawable(resources, l.icone)).also { MainActivity.cacheApps[r.pacote] = r.chave to it }
+        Item(r.pacote, r.nome, android.graphics.drawable.BitmapDrawable(resources, l.icone)).also { HomeConstants.cacheApps[r.pacote] = r.chave to it }
     }
     val uso = lidos.filter { it.registro.uso > 0 }.associate { it.registro.pacote to it.registro.uso }
     val t1 = android.os.SystemClock.elapsedRealtime()
@@ -115,8 +116,8 @@ internal fun MainActivity.desenharDoDisco(t0: Long) {
 
 internal fun MainActivity.guardarNoDisco(todos: List<Item>, uso: Map<String, Long>) {
     val regs = todos.mapNotNull { item ->
-        val chave = MainActivity.cacheApps[item.pacote]?.first ?: return@mapNotNull null
-        Triple(AppsEmDisco.Registro(item.pacote, item.nome, chave, HomeAppLoader.knownCategory(item.pacote) ?: -1, item.pacote in MainActivity.iconeDePacote,
+        val chave = HomeConstants.cacheApps[item.pacote]?.first ?: return@mapNotNull null
+        Triple(AppsEmDisco.Registro(item.pacote, item.nome, chave, HomeAppLoader.knownCategory(item.pacote) ?: -1, item.pacote in HomeConstants.iconeDePacote,
             uso[item.pacote] ?: 0L), item.icone, iconesDaCruz.bitmapApp[item.pacote]?.takeIf { it.first == iconesDaCruz.estiloApp }?.second)
     }
     val ass = AppsEmDisco.assinatura(regs.map { it.first }, iconesDaCruz.estiloApp.name, regs.filter { it.third != null }.map { it.first.pacote }.toSet())

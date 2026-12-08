@@ -4,8 +4,8 @@ import android.content.Intent
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.HelpOtherHomesActivity
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Companion.FOCO_TOPO_VALE_MS
-import br.paulo.tvlauncher.MainActivity.Companion.ateAViradaDoMinuto
+import br.paulo.tvlauncher.home.HomeConstants.FOCO_TOPO_VALE_MS
+import br.paulo.tvlauncher.home.HomeConstants.ateAViradaDoMinuto
 import br.paulo.tvlauncher.ModoSeguro
 import br.paulo.tvlauncher.ModoSimples
 import br.paulo.tvlauncher.ModoSimplesActivity

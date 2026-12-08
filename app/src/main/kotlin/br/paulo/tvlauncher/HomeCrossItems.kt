@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.resources.R
 import android.content.Intent
 import br.paulo.tvlauncher.family.ModoVisita
@@ -33,7 +34,7 @@ import br.paulo.tvlauncher.home.recriar
 
 /** Lê, na fila dos apps, o que o Continuar da cruz mostra além de TV/série/filme (HomeContinue, HOME passo 5). */
 internal fun MainActivity.lerContinuarCruz() {
-    val l = br.paulo.tvlauncher.home.HomeContinue.load(this, MainActivity.MIDIA_NO_CONTINUAR)
+    val l = br.paulo.tvlauncher.home.HomeContinue.load(this, HomeConstants.MIDIA_NO_CONTINUAR)
     deFora.apps = l.appCards
     continuarCruz.radio = l.radio
     continuarCruz.midiaPorApp = l.mediaByApp
@@ -52,7 +53,7 @@ internal fun MainActivity.jogosNaCruz(): List<Item> {
 /** Até [JOGOS_NO_CONTINUAR] jogos já abertos, do mais recente. */
 internal fun MainActivity.jogosRecentes(): List<Pair<String, Item>> =
     jogosNaCruz().filter { (ultimoUso[it.pacote] ?: 0L) > 0L }.sortedByDescending { ultimoUso[it.pacote] }
-        .take(MainActivity.JOGOS_NO_CONTINUAR).map { it.pacote to it }
+        .take(HomeConstants.JOGOS_NO_CONTINUAR).map { it.pacote to it }
 
 /** "há 2 horas", "ontem"… no idioma da TV; null sem data ou no futuro. */
 internal fun MainActivity.quando(ms: Long?): String? {
@@ -192,7 +193,7 @@ internal fun MainActivity.moverAppCruz(pacote: String) {
         // A prateleira escolhida à mão em Todos os apps que fica em outro mundo deixa de valer: o mundo novo manda.
         val prat = prateleirasManuais().toMutableMap()
         if (AppShelf.Shelf.of(prat[pacote])?.let { it.world != k } == true) { prat.remove(pacote); prefsApps().edit().putString("shelves", AppShelf.toJson(prat)).apply() }
-        getSharedPreferences(MainActivity.PREFS_CRUZ, android.content.Context.MODE_PRIVATE).edit().putString(k.id, "app:$pacote").apply()   // a coluna nova abre nele
+        getSharedPreferences(HomeConstants.PREFS_CRUZ, android.content.Context.MODE_PRIVATE).edit().putString(k.id, "app:$pacote").apply()   // a coluna nova abre nele
         atualizarAposMudanca(null)
     }
 }

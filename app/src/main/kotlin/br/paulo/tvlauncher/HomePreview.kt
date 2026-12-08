@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.resources.R
 import android.graphics.Bitmap
 import android.view.View
@@ -26,7 +27,7 @@ internal fun MainActivity.ligarPrevia() {
     if (aparencia.previaLigada || isFinishing) return
     aparencia.previaLigada = true
     for (n in tarefasPrevia.prefs) getSharedPreferences(n, android.content.Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasPrevia.ouvinte)
-    ui.postDelayed(tarefasPrevia.congelar, MainActivity.CONGELAR_APOS_MS)
+    ui.postDelayed(tarefasPrevia.congelar, HomeConstants.CONGELAR_APOS_MS)
 }
 
 internal fun MainActivity.desligarPrevia() {
@@ -103,5 +104,5 @@ internal fun MainActivity.fundoDaCampainha() {
     pai.removeViewAt(i)
     pai.addView(novo, i, FrameLayout.LayoutParams(MATCH, MATCH))
     fundo = novo
-    ui.postDelayed({ if (!isDestroyed) recriar("campainha") }, MainActivity.CAMPAINHA_FUNDO_MS)
+    ui.postDelayed({ if (!isDestroyed) recriar("campainha") }, HomeConstants.CAMPAINHA_FUNDO_MS)
 }

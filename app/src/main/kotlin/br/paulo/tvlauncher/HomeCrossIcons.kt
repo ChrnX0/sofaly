@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.HomeConstants
 import br.paulo.tvlauncher.resources.R
 import android.graphics.drawable.Drawable
 import br.paulo.tvlauncher.home.CustomIcons
@@ -70,7 +71,7 @@ internal fun MainActivity.precisaIconeCruz(item: Item) = cruz != null && iconesD
 internal fun MainActivity.prepararIconeCruz(item: Item) {
     if (!precisaIconeCruz(item)) return
     // Ícone de pacote (ou trocado à mão): só o banner usa (vence a arte do app); HomeAppArt desenha (HOME passo 2).
-    val doPacote = if (iconesDaCruz.estiloApp == LayoutHome.IconeAppCruz.BANNER && item.pacote in MainActivity.iconeDePacote)
+    val doPacote = if (iconesDaCruz.estiloApp == LayoutHome.IconeAppCruz.BANNER && item.pacote in HomeConstants.iconeDePacote)
         CustomIcons.icone(this, item.pacote, null) else null
     val bmp = HomeAppArt.crossIcon(this, item, iconesDaCruz.estiloApp, capasDaHome.porPacote[item.pacote], doPacote)
     if (bmp != null) iconesDaCruz.bitmapApp[item.pacote] = iconesDaCruz.estiloApp to bmp

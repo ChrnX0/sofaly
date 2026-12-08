@@ -2,7 +2,7 @@ package br.paulo.tvlauncher.home
 
 import br.paulo.tvlauncher.DesfazerRegras
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Companion.splashBootDecidido
+import br.paulo.tvlauncher.home.HomeConstants.splashBootDecidido
 import br.paulo.tvlauncher.TesteHome
 import br.paulo.tvlauncher.idiomaAtual
 import br.paulo.tvlauncher.image.ImageLedger

@@ -11,7 +11,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.MainActivity
-import br.paulo.tvlauncher.MainActivity.Companion.ALTURA_TOPO
+import br.paulo.tvlauncher.home.HomeConstants.ALTURA_TOPO
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.screensaver.RelogioTela
 

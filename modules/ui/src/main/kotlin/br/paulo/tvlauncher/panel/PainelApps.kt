@@ -114,7 +114,7 @@ object PainelApps {
         val papeis = PainelFicha.papeis(ctx)   // uma vez para a lista inteira (teclado, HOME, VPN...)
         // Prateleira de cada app (AppShelf, 20/11/2026): a mesma da tela Todos os apps da TV, para o painel agrupar igual.
         val fichas = AppShelf.sheetCats ?: runCatching { AppShelf.sheetCategories(ComunidadeApps.fichasJuntas(ctx)) }.getOrDefault(emptyMap())
-        val prefsCruz = ctx.getSharedPreferences("cruz_apps", Context.MODE_PRIVATE)   // MainActivity.PREFS_CRUZ_APPS
+        val prefsCruz = ctx.getSharedPreferences("cruz_apps", Context.MODE_PRIVATE)   // HomeConstants.PREFS_CRUZ_APPS
         val manuais = AppShelf.fromJson(prefsCruz.getString("shelves", null))
         val mundos = CategoriaApps.escolhas(ctx)
         val saida = JSONArray()

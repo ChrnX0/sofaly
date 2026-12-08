@@ -6,7 +6,7 @@ import org.json.JSONObject
  * A frase do destaque de um app na HOME (ideia 13, 14/11/2026: "frase do destaque para todos os apps").
  *
  * Ordem de escolha:
- *  1. a frase escrita à mão (MainActivity.DESCRICAO_APPS, já no idioma da TV);
+ *  1. a frase escrita à mão (HomeConstants.DESCRICAO_APPS, já no idioma da TV);
  *  2. a ficha do app em `assets/fichas-apps.json` (a mesma tabela do painel, PainelFicha.kt). A tabela é em português
  *     ("d"); o inglês é opcional ("en"). TV em inglês sem "en": pula a ficha (nunca mostra português para ela);
  *  3. a categoria que o app declara, no idioma da TV;

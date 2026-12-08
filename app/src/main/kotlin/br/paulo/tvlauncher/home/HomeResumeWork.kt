@@ -45,9 +45,9 @@ internal fun MainActivity.servicosAoVoltar() {
         if (foto != null) ui.post { if (!isDestroyed) fotoPerfil.setImageBitmap(foto) }
         runCatching { Despertador.agendar(this) }   // garante o proximo alarme agendado
         runCatching { Rotinas.agendar(this) }       // idem para as rotinas por horário
-        if (MainActivity.fichasHome == null || catsFicha == null) {   // frase do destaque dos apps (ideia 13): fora da tela
+        if (HomeConstants.fichasHome == null || catsFicha == null) {   // frase do destaque dos apps (ideia 13): fora da tela
             val json = runCatching { ComunidadeApps.fichasJuntas(this) }.getOrNull()   // ideia 70: APK + comunidade
-            MainActivity.fichasHome = runCatching { FrasesApps.ler(json ?: "{}") }.getOrDefault(emptyMap())
+            HomeConstants.fichasHome = runCatching { FrasesApps.ler(json ?: "{}") }.getOrDefault(emptyMap())
             catsFicha = AppShelf.sheetCategories(json)   // AppShelf (20/11/2026): categoria da Play pela ficha
         }
         // O menu do segurar OK (HomeAllApps.menuAppCruz) pergunta o risco do app na thread da tela: a tabela das
