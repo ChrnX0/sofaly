@@ -16,6 +16,7 @@ AllAppsScreen.kt cor 1
 AllAppsScreen.kt letra 1
 AppShowcase.kt cor 1
 AppShowcase.kt letra 2
+ArquivosAvisoActivity.kt titulo 1
 AtalhoVozActivity.kt titulo 1
 AutoDesligar.kt cor 1
 AutoDesligar.kt letra 1
