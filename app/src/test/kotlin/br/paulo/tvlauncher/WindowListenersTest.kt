@@ -89,8 +89,8 @@ class WindowListenersTest {
     }
 
     @Test fun homeSoltaNoOnDestroyEColunasSoEnquantoNaJanela() {
-        val home = CodeSource.file("MainActivity.kt").readText()
-        assertTrue(home.contains("ouvintesJanela.soltar()"))
+        val home = CodeSource.file("HomeStopDestroy.kt").readText()   // o corpo do onDestroy (08/12/2026)
+        assertTrue(home.substringAfter("fun MainActivity.desmontar()").contains("ouvintesJanela.soltar()"))
         val colunas = CodeSource.file("ColumnsScreen.kt").readText()
         assertTrue(colunas.contains("root.listenWhileAttached(focus = ouvinteFoco)"))
     }

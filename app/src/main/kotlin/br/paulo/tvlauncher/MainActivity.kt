@@ -40,7 +40,6 @@ import br.paulo.tvlauncher.home.SplashOverlay
 import br.paulo.tvlauncher.home.SplashRules
 import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.home.servicosAoAbrir
-import br.paulo.tvlauncher.home.trancarEscondidos
 import br.paulo.tvlauncher.home.talvezPerguntarQuemVe
 import br.paulo.tvlauncher.home.teclaDaHome
 import br.paulo.tvlauncher.home.pedidoDoIntent
@@ -60,6 +59,8 @@ import br.paulo.tvlauncher.settings.VigiaDesfazer
 import br.paulo.tvlauncher.home.preencherContinuar
 import br.paulo.tvlauncher.home.voltarAFrente
 import br.paulo.tvlauncher.home.sairDaFrente
+import br.paulo.tvlauncher.home.sairDeVista
+import br.paulo.tvlauncher.home.desmontar
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
@@ -260,40 +261,17 @@ class MainActivity : Activity() {
 
     override fun onStop() {
         super.onStop()
-        parada = true
-        desligarPrevia()   // coberta por uma tela opaca: a prévia não serve, o onResume confere na volta
-        // Escondidos liberados pelo PIN trancam ao sair da HOME (no onStop, não no onPause: a caixa do PIN não tranca) (caça 02/12/2026).
-        trancarEscondidos()
-        // HOME fora da tela: o aviso UI_HIDDEN que o Android nunca manda a este processo (GpuTrim, etapa 4b da G).
-        if (!isChangingConfigurations) br.paulo.tvlauncher.home.GpuTrim.soltar(Memoria.GPU_HOME_ESCONDIDA, "home parada")
+        sairDeVista()   // HOME coberta por outra tela (HomeStopDestroy)
     }
 
     /** Ouvintes do observador da janela, soltos no onDestroy: a janela sobrevive ao recreate() (WindowListeners). */
     internal val ouvintesJanela = br.paulo.tvlauncher.home.WindowListeners { window?.decorView }
 
     /** O gancho do adb (TesteHome). Guardado para soltar no onDestroy: senão segura a HOME destruída na memória (#560). */
-    private val aplicarTesteHome: () -> Unit = { ui.post { if (!isDestroyed) aplicarTeste() } }
+    internal val aplicarTesteHome: () -> Unit = { ui.post { if (!isDestroyed) aplicarTeste() } }
 
     override fun onDestroy() {
-        if (TesteHome.aplicar === aplicarTesteHome) TesteHome.aplicar = null
-        br.paulo.tvlauncher.home.PluginWidgetsTv.esquecer()
-        desligarPrevia()
-        br.paulo.tvlauncher.settings.Extras.parar(this, tarefasPrevia.ouvinteAjuste)
-        br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = null
-        telaEstado.vigiaTela?.let { runCatching { unregisterReceiver(it) } }; telaEstado.vigiaTela = null
-        rede.shutdownNow()
-        ui.removeCallbacks(tarefasPilulas.tocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
-        // recreate() preserva a janela: os ouvintes do observador dela seguravam cada HOME velha (WindowListeners).
-        ouvintesJanela.soltar()
-        // Candidatas do vazamento da HOME recriada, atrás de chave até o retrato da Sala confirmar (HomeLeakFixes).
-        if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("media_session")) tarefasPilulas.vigiaTocando.soltar()
-        if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("imagens")) br.paulo.tvlauncher.home.HomeLeakFixes.soltarImagens(window.decorView)
-        // Cada recriar() deixa uma Activity velha: o que ainda esperava na fila dela (encolher a dica da ilha, prévia do tema,
-        // congelar atrás, religar a ilha) não pode rodar nem segurá-la na memória depois de morta.
-        ui.removeCallbacksAndMessages(null)
-        // Cada recriar() (troca de tema) cria uma Activity nova com a sua própria fila: sem isto a thread "Apps"
-        // da Activity velha ficava viva para sempre. shutdown (não Now): deixa terminar uma carga em curso.
-        filaApps.shutdown()
+        desmontar()   // solta tudo o que a HOME ligou (HomeStopDestroy)
         super.onDestroy()
     }
 

@@ -58,7 +58,7 @@ class HomeSplitGuardsTest {
         val guarda = tarefa.indexOf("if (a.isDestroyed || !a.homeNaFrente) return@Runnable")
         assertTrue("tarefa do Tocando agora sem guarda", guarda >= 0)
         assertTrue("a guarda vem antes do execute (fila fechada no onDestroy)", guarda < tarefa.indexOf("a.filaApps.execute"))
-        val destroy = trecho(main, "override fun onDestroy()", 20)
+        val destroy = trecho(src("HomeStopDestroy.kt"), "internal fun MainActivity.desmontar()", 20)   // o corpo do onDestroy (08/12/2026)
         assertTrue(destroy.contains("ui.removeCallbacks(tarefasPilulas.tocando)"))
         val pilula = trecho(src("HomePills.kt"), "internal fun MainActivity.mostrarTocando(", 40)
         val reArma = pilula.lineSequence().first { it.contains("postDelayed(tarefasPilulas.tocando") }
