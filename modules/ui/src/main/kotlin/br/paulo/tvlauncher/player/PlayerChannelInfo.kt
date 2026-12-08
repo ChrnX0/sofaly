@@ -34,6 +34,10 @@ import br.paulo.tvlauncher.TimeText
 internal fun PlayerActivity.carregar() {
     recarregandoGuia = true   // o guia já vem logo abaixo: a troca de canal não dispara outro download junto
     Fundo.rodar {
+        // Quem espera é a pessoa olhando "Carregando os canais…": o Fundo.rodar põe a thread em prioridade de segundo
+        // plano, e na TV de 4 núcleos fracos ela só roda quando a thread da tela (montando o player) dá folga. #1595:
+        // ~1,3 s da abertura a frio sem dono nos logs. Volta ao normal só nesta tarefa (o Fundo põe de novo a cada uma).
+        runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DEFAULT) }
         val t0 = android.os.SystemClock.elapsedRealtime()
         // Abre com a lista do cache mesmo vencida e atualiza depois, em segundo plano (#1595: baixar parava a abertura por segundos).
         val vencida = PlayerCarga.listaVencida(this)
