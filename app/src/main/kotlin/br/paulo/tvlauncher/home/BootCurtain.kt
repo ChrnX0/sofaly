@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.Process
+import android.view.Choreographer
 import android.provider.Settings
 import android.util.Log
 import android.view.View
@@ -27,6 +29,12 @@ import br.paulo.tvlauncher.resources.R
  * (antes dos ContentProviders e do onCreate) e decide sozinha, na thread dela: só a 1ª vez do processo em cada boot
  * (marca própria, sem disputar a do pedido cedo). As conferências continuam no pedido cedo; se ele desiste (HOME
  * devolvida ao Google, launcherx desligado, sem dono), chama [cancel] e a cortina sai.
+ *
+ * Mais 2 reboots da v491791 (08/12): do início da thread até a janela posta levou 0,63 / 0,95 / 1,09 s, e a folga sobre
+ * a janela do Google oscilou de +1,03 s a -0,30 s (no 3º, a do Google chegou antes). A thread agora tem prioridade de
+ * desenho urgente (no boot o processo inteiro disputa a CPU com o onCreate e os providers), a leitura da prefs começa
+ * antes da conferência da sobreposição (o disco anda enquanto o binder responde) e marcas a cada passo mostram onde o
+ * tempo vai (EXTRAS abertura: cortina_conferida, cortina_posta, cortina_desenhada).
  */
 object BootCurtain {
     private const val TAG = "TvLauncher.Cortina"
@@ -34,6 +42,9 @@ object BootCurtain {
     const val TETO_MS = 12_000L
     /** Depois do 1º quadro: a transição de abertura da nossa tarefa (~0,5 s) ainda mostra a de baixo. */
     const val FOLGA_MS = 700L
+
+    /** Prioridade da thread da cortina: a de quem desenha a tela (BootCurtainTest). */
+    const val PRIORIDADE = Process.THREAD_PRIORITY_URGENT_DISPLAY
 
     private const val PREFS = "boot_cortina"
     private const val CHAVE_BOOT = "boot"
@@ -49,12 +60,15 @@ object BootCurtain {
     fun show(ctx: Context) {
         if (mostrada) return
         mostrada = true
-        val fio = HandlerThread("cortina-boot").apply { start() }
+        val fio = HandlerThread("cortina-boot", PRIORIDADE).apply { start() }
         val h = Handler(fio.looper)
         fila = h
         h.post {
             StartupTrace.marcar("cortina_inicio")
-            if (cancelada || !Settings.canDrawOverlays(ctx) || !primeiraNoBoot(ctx)) { fio.quitSafely(); return@post }
+            // Abrir a prefs já começa a leitura do disco (thread do sistema) enquanto a sobreposição é conferida.
+            val prefs = try { ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE) } catch (_: Exception) { null }
+            if (cancelada || prefs == null || !Settings.canDrawOverlays(ctx) || !primeiraNoBoot(ctx, prefs)) { fio.quitSafely(); return@post }
+            StartupTrace.marcar("cortina_conferida")
             val wm = ctx.getSystemService(WindowManager::class.java)
             val v = View(ctx).apply {
                 setBackgroundColor(ctx.getColor(R.color.one_fundo))
@@ -63,6 +77,10 @@ object BootCurtain {
             try {
                 wm.addView(v, params())
                 StartupTrace.marcar("cortina_posta")
+                // O 1º quadro sai no próximo vsync desta thread; o 2º callback já vem depois dele ter sido entregue.
+                Choreographer.getInstance().postFrameCallback {
+                    Choreographer.getInstance().postFrameCallback { StartupTrace.marcar("cortina_desenhada") }
+                }
             } catch (e: Exception) {
                 Log.w(TAG, "não pôs a cortina: $e")
                 fio.quitSafely()
@@ -91,10 +109,9 @@ object BootCurtain {
     }
 
     /** Só a 1ª abertura do processo em cada boot (um launcher que renasce no mesmo boot não cobre a tela de ninguém). */
-    private fun primeiraNoBoot(ctx: Context): Boolean {
+    private fun primeiraNoBoot(ctx: Context, p: android.content.SharedPreferences): Boolean {
         val boot = try { Settings.Global.getInt(ctx.contentResolver, Settings.Global.BOOT_COUNT, -1) } catch (_: Exception) { -1 }
         if (boot < 0) return false
-        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (p.getInt(CHAVE_BOOT, -1) == boot) return false
         p.edit().putInt(CHAVE_BOOT, boot).apply()
         return true
