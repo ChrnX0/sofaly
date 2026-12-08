@@ -51,6 +51,7 @@ import br.paulo.tvlauncher.player.PosterGridSize
 import br.paulo.tvlauncher.player.SincronizarFilmes
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodFiltro
+import br.paulo.tvlauncher.player.ServidorSaude
 import br.paulo.tvlauncher.player.vazioDoCatalogo
 import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.search.GoogleTvSearch
@@ -216,6 +217,8 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
             val marco = prefsPlayer().getLong(chavePref("marco"), 0L)
             val ultima = prefsPlayer().getString(chavePref("ultima"), null)
             conferirServidor()
+            // Lista vazia: se a conta tem o servidor fora do ar, a tela vazia diz isso (e não "adicione uma lista").
+            val fora = if (f.isEmpty()) runCatching { ServidorSaude.avisos(this) }.getOrDefault(emptyList()) else emptyList()
             tela.post {
                 if (isDestroyed) return@post
                 catalogo = f; ocultas = oc; porIdade = fi; posicoes = p; interesses = i; prefsIdioma = pi; marcoNovos = marco
@@ -223,7 +226,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
                 if (f.isEmpty()) {
                     aviso.visibility = View.GONE
                     vazioMostrado = true
-                    val vazio = vazioDoCatalogo(this, getString(R.string.filmes_vazio))
+                    val vazio = vazioDoCatalogo(this, getString(R.string.filmes_vazio), fora)
                     (aviso.parent as FrameLayout).addView(vazio, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
                     vazio.getFocusables(View.FOCUS_DOWN).firstOrNull()?.requestFocus()   // o botão "Adicionar lista" já vem focado
                     return@post

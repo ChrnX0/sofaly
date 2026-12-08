@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Listasi palvelin ei vastaa, joten näytettävää ei vielä ole. Vaihda sen osoite tai yritä myöhemmin uudelleen.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Listenizin sunucusu yanıt vermiyor, bu yüzden henüz gösterilecek bir şey yok. Adresini değiştirin veya daha sonra tekrar deneyin.</string>
+</resources>

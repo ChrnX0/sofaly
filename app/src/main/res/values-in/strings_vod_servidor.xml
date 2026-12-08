@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vod_vazio_servidor_fora">Server daftar Anda tidak merespons, jadi belum ada yang bisa ditampilkan. Ganti alamatnya atau coba lagi nanti.</string>
+</resources>
