@@ -17,7 +17,7 @@ class HomeWeatherState {
     var eclipseAgora: Eclipse.Estado? = null   // null = nao ha eclipse neste minuto
     /**
      * Dia/noite andando com o relógio, sem rede (auditoria 10/11/2026, home-3): antes só mudava numa busca de clima que deu
-     * certo, e sem internet o sol ficava depois do pôr. Chamado pela tarefaEclipse.
+     * certo, e sem internet o sol ficava depois do pôr. Chamado por HomeWeatherTasks.eclipse.
      */
     var ultimoEDia: Boolean? = null
     // Saíram da MainActivity em 07/12/2026 (refatoração G), com os mesmos valores iniciais.

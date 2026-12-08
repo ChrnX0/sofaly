@@ -77,15 +77,16 @@ class HomeSplitGuardsTest {
     @Test
     fun lugarNovoForcaABusca() {
         val main = src("MainActivity.kt")
-        val ouvinte = trecho(main, "private val ouvinteLocal =", 3)
-        assertTrue(ouvinte.contains("buscaPorLugar") && !ouvinte.contains("tarefaClima"))
-        val busca = trecho(main, "private val buscaPorLugar = Runnable", 1)
+        val tarefas = src("HomeWeatherTasks.kt")
+        val ouvinte = trecho(tarefas, "val ouvinteLocal =", 3)
+        assertTrue(ouvinte.contains("buscaPorLugar") && !Regex("""\bclima\b""").containsMatchIn(ouvinte))
+        val busca = trecho(tarefas, "val buscaPorLugar = Runnable", 1)
         assertTrue(busca.contains("ultimaBuscaClimaMs = 0L") && busca.contains("buscarClima()"))
-        assertTrue("onPause solta a busca pendente", trecho(main, "override fun onPause()", 40).contains("ui.removeCallbacks(buscaPorLugar)"))
+        assertTrue("onPause solta a busca pendente", trecho(main, "override fun onPause()", 40).contains("ui.removeCallbacks(tarefasClima.buscaPorLugar)"))
     }
 
     // Caça r29 (home-weather-lugar-pausada): o lugar trocado com a HOME pausada (Configurações, painel com um app na frente)
-    // não chega ao ouvinteLocal; na volta, a tarefaClima compara a hora da troca com a do clima salvo e busca já.
+    // não chega ao ouvinteLocal; na volta, o ciclo do clima (HomeWeatherTasks.clima) compara a hora da troca com a do clima salvo e busca já.
     @Test
     fun lugarTrocadoComAHomePausadaBuscaNaVolta() {
         // A regra: clima salvo antes da troca é de outra cidade; depois da troca (ou sem troca nenhuma), não.
@@ -95,11 +96,11 @@ class HomeSplitGuardsTest {
         val local = src("LocalClima.kt")
         assertTrue("gravar marca a hora da troca", trecho(local, "fun gravar(", 6).contains("CHAVE_ALTERADO"))
         assertTrue("limpar marca a hora da troca", trecho(local, "fun limpar(", 5).contains("CHAVE_ALTERADO"))
-        val tarefa = trecho(src("MainActivity.kt"), "private val tarefaClima = object : Runnable", 18)
-        assertTrue("a tarefaClima olha a troca de lugar", tarefa.contains("LocalClima.climaDeAntes(LocalClima.alteradoEm("))
+        val tarefa = trecho(src("HomeWeatherTasks.kt"), "val clima = object : Runnable", 18)
+        assertTrue("o ciclo do clima olha a troca de lugar", tarefa.contains("LocalClima.climaDeAntes(LocalClima.alteradoEm("))
         val espera = tarefa.lineSequence().first { it.contains("ui.postDelayed(this, ciclo - idade)") }
         assertTrue("lugar novo não espera o ciclo: $espera", espera.contains("!lugarNovo"))
-        assertTrue("lugar novo passa pela trava de 2 min", tarefa.contains("if (lugarNovo) ultimaBuscaClimaMs = 0L"))
+        assertTrue("lugar novo passa pela trava de 2 min", tarefa.contains("if (lugarNovo) a.ultimaBuscaClimaMs = 0L"))
     }
 
     // home_split-7: lista de canais ausente não fixa um guiaId vazio para a vida da Activity.
