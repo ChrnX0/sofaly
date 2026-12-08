@@ -8,7 +8,7 @@ package br.paulo.tvlauncher.player
  */
 object SemSinalFim {
     /** Quanto o aviso "não respondeu" (ou o motivo da conta) fica legível antes de agir. */
-    const val ESPERA_MS = 12_000L
+    const val ESPERA_MS = 8_000L
 
     sealed class Destino {
         object Ficar : Destino()
