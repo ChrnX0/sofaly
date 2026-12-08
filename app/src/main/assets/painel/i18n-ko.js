@@ -1,5 +1,5 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{
+traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"영화 중 방해 금지: 일반 알림은 기다렸다가 요약으로 다시 표시됩니다(알람, 초인종, 안전 알림은 항상 표시)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"초인종 알림: 초인종이 울리면 재생 중인 화면 위에 카메라를 보여 줍니다(Home Assistant 필요)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"모르는 사람 알림: 카메라가 낯선 사람을 보면 재생 중인 화면 위에 카메라를 보여 줍니다(Home Assistant 필요)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"집 경보 알림: 경보가 울리면 재생 중인 화면 위에 알림을 보여 줍니다(Home Assistant 필요)",

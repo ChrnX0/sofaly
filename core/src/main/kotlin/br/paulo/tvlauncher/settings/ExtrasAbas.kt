@@ -26,7 +26,7 @@ object ExtrasAbas {
         "CARTAO_LEMBRETE_CASA" to Aba.APARENCIA, "CARTAO_SERVICO" to Aba.APARENCIA, "CARTAO_LUA" to Aba.APARENCIA,
         // Tela e energia: noite, protetor e desligar.
         "FILTRO_NOTURNO" to Aba.ENERGIA, "SONO_SUAVE" to Aba.ENERGIA, "PRESENCA" to Aba.ENERGIA,
-        "RETROSPECTIVA" to Aba.ENERGIA, "RETROSPECTIVA_ANO" to Aba.ENERGIA, "ENTRADAS_TV" to Aba.APARENCIA, "MODO_LEVE" to Aba.ENERGIA, "MODO_JOGO" to Aba.ENERGIA, "NAO_PERTURBE" to Aba.ENERGIA, "ABERTURA_PRONTA" to Aba.SISTEMA,
+        "RETROSPECTIVA" to Aba.ENERGIA, "RETROSPECTIVA_ANO" to Aba.ENERGIA, "ENTRADAS_TV" to Aba.APARENCIA, "MODO_LEVE" to Aba.ENERGIA, "MODO_JOGO" to Aba.ENERGIA, "NAO_PERTURBE" to Aba.ENERGIA, "NAO_PERTURBE_FILME" to Aba.ENERGIA, "ABERTURA_PRONTA" to Aba.SISTEMA,
         // Rede.
         "DIARIO_DNS" to Aba.REDE,
         // Avisos de segurança da casa (HouseAlerts, lacuna 5): vêm do Home Assistant, na rede de casa.

@@ -1,5 +1,5 @@
 // Painel em pl (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{
+traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Nie przeszkadzaj podczas filmu: zwykłe powiadomienia czekają i wracają w podsumowaniu (budzik, dzwonek i alerty bezpieczeństwa zawsze się pokazują)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Powiadomienie o dzwonku: pokazuje kamerę nad tym, co leci, gdy ktoś dzwoni (wymaga Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Powiadomienie o nieznanej osobie: pokazuje kamerę nad tym, co leci, gdy zobaczy obcego (wymaga Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Powiadomienie o alarmie domu: pokazuje komunikat nad tym, co leci, gdy włączy się alarm (wymaga Home Assistant)",

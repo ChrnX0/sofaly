@@ -1,5 +1,5 @@
 // Painel em de (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{
+traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Nicht stören bei Filmen: gewöhnliche Hinweise warten und kommen als Zusammenfassung zurück (Wecker, Klingel und Sicherheitsmeldungen erscheinen immer)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Türklingel-Hinweis: zeigt die Kamera über dem laufenden Programm, wenn es klingelt (braucht Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Hinweis auf unbekannte Person: zeigt die Kamera über dem laufenden Programm, wenn sie einen Fremden sieht (braucht Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Hinweis auf Hausalarm: zeigt eine Meldung über dem laufenden Programm, wenn der Alarm auslöst (braucht Home Assistant)",

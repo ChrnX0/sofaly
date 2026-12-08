@@ -1,5 +1,5 @@
 // Painel em nl (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{
+traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Niet storen tijdens films: gewone meldingen wachten en komen terug in een samenvatting (wekker, deurbel en veiligheidsmeldingen verschijnen altijd)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Deurbelmelding: toont de camera over wat er speelt als de deurbel gaat (vereist Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Melding onbekende persoon: toont de camera over wat er speelt als die een vreemde ziet (vereist Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Melding huisalarm: toont een melding over wat er speelt als het alarm afgaat (vereist Home Assistant)",
