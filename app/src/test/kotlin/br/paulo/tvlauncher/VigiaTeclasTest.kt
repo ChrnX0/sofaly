@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.Home
 import br.paulo.tvlauncher.home.HomeDesvio
 import br.paulo.tvlauncher.privilege.Privilegio
 import br.paulo.tvlauncher.privilege.Privilegio.VigiaTeclas
@@ -72,13 +73,27 @@ class VigiaTeclasTest {
 
     @Test
     fun janelaDeUsoAceitaEventoComHoraAFrenteDoRelogio() {
-        // Boot da Sala 08/12: o resume do launcherx ficou ~4 s à frente do relógio. Fim em agora+1 s o deixava de fora.
+        // Boot da Sala 08/12: o resume do launcherx entra nos eventos com hora alguns segundos depois do agora.
         val agora = 1_765_000_000_000L
         val (de, ate) = HomeDesvio.janelaDeUso(agora)
         val eventoAdiantado = agora + 8_000
         assertTrue(eventoAdiantado in de..ate)
         assertTrue(agora - 5 * 60_000 in de..ate)
         assertEquals(HomeDesvio.USO_JANELA_MS, agora - de)
+    }
+
+    @Test
+    fun tituloDaJanelaDizLauncherxSoComORotuloDaHomeDele() {
+        // Sala 08/12: a janela da HomeActivity do launcherx tem título "Página inicial" (rótulo dela); a nossa, "Sofaly".
+        assertEquals(Home.LAUNCHERX, HomeDesvio.frentePeloTitulo("Página inicial", "Página inicial", "Sofaly"))
+        assertEquals(Home.LAUNCHERX, HomeDesvio.frentePeloTitulo(" Página inicial ", "Página inicial", "Sofaly"))
+        assertEquals(null, HomeDesvio.frentePeloTitulo("Sofaly", "Página inicial", "Sofaly"))
+        assertEquals(null, HomeDesvio.frentePeloTitulo("YouTube", "Página inicial", "Sofaly"))
+        assertEquals(null, HomeDesvio.frentePeloTitulo(null, "Página inicial", "Sofaly"))
+        assertEquals(null, HomeDesvio.frentePeloTitulo("", "", "Sofaly"))
+        assertEquals(null, HomeDesvio.frentePeloTitulo("Página inicial", null, "Sofaly"))
+        // Rótulos iguais: não dá para saber de quem é a janela, confere pelo caminho lento.
+        assertEquals(null, HomeDesvio.frentePeloTitulo("Início", "Início", "Início"))
     }
 
     @Test fun foraDoBootNemPerguntaQuemEstaNaFrente() {
