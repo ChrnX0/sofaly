@@ -112,6 +112,8 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     // Ficha aberta
     internal var aberta: Serie? = null
     internal var fichaAberta: FichaSerie? = null
+    /** O servidor não mandou a ficha (rede caiu, sem cópia no disco): a ficha diz isso em vez de ficar em "Carregando" para sempre. */
+    internal var fichaFalhou = false
     // A outra versão da série aberta, com os episódios dela, para o ▼ do player trocar no mesmo ponto (18/11/2026).
     private var outraFicha: Pair<Serie, FichaSerie>? = null
     internal var temporada = 1
@@ -569,7 +571,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
         val s = if (!trocar || ultimos[s0.chave] != null) s0 else outraVersao(s0)
             ?.takeIf { Idioma.versaoComPar(it.nome, it.grupo, s0.nome, s0.grupo) == Idioma.versaoDesejada(prefsIdioma.para(s0.chave)) } ?: s0
         if (aberta !== s) verEpisodios = false
-        aberta = s; fichaAberta = null; outraFicha = null
+        aberta = s; fichaAberta = null; fichaFalhou = false; outraFicha = null
         // A ficha abre já com o foco nela (a grade de trás não mexe mais), mas o "carregando" só aparece se a ficha do
         // servidor demorar: antes eram 3 desenhos seguidos ao abrir (carregando, servidor, TMDB), cada um com quadros
         // de 50-110 ms na TV (medido em 15/11/2026). Agora os que chegam juntos viram um só.
@@ -586,7 +588,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
             val vindas = if (f != null) HistoricoEstavel.episodios(this, s, f) else emptyMap()
             tela.post {
                 if (isDestroyed || aberta !== s) return@post
-                fichaAberta = f
+                fichaAberta = f; fichaFalhou = f == null
                 if (vindas.isNotEmpty()) posicoes = posicoes + vindas
                 atualizarProgresso(s, f)
                 temporada = ultimos[s.chave]?.temporada?.takeIf { f?.temporadas?.containsKey(it) == true } ?: f?.temporadas?.keys?.firstOrNull() ?: 1
