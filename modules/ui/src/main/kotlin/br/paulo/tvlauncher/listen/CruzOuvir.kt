@@ -581,7 +581,10 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         while (sp > 15f && (maior() > dpi(ROTULO_CAT) || linhas() > tv.maxLines)) {
             sp -= 0.5f; tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
         }
-        tv.ellipsize = TextUtils.TruncateAt.END   // nem no menor tamanho coube: corta com reticências, não some calado
+        // Letra grande (130%, 08/12/2026): "Sons para dormir" não cabia nem a 15 sp em 2 linhas e saía cortada. Ganha a 3ª linha
+        // (a vertical do rótulo tem sobra); só então, se ainda não coube, corta com reticências, não some calado.
+        if (linhas() > tv.maxLines) tv.maxLines = linhas().coerceAtMost(3)
+        tv.ellipsize = TextUtils.TruncateAt.END
     }
 
     // Ícone e nome lado a lado, sem se cobrir: a transparência vai em cada desenho, sem camada fora da tela (saveLayer)
