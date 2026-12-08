@@ -19,15 +19,11 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import br.paulo.tvlauncher.alarm.AutoDesligar
-import br.paulo.tvlauncher.alarm.Despertador
-import br.paulo.tvlauncher.backup.BackupAutomatico
 import br.paulo.tvlauncher.backup.MudarDeTv
-import br.paulo.tvlauncher.backup.StorageMode
 import br.paulo.tvlauncher.games.Jogos
 import br.paulo.tvlauncher.games.JogosTv
 import br.paulo.tvlauncher.home.AllAppsScreen
 import br.paulo.tvlauncher.home.AppShelf
-import br.paulo.tvlauncher.home.AppStorage
 import br.paulo.tvlauncher.home.BarraIlha
 import br.paulo.tvlauncher.home.IslandState
 import br.paulo.tvlauncher.home.CapaFoco
@@ -50,9 +46,11 @@ import br.paulo.tvlauncher.home.SplashRules
 import br.paulo.tvlauncher.home.abrir
 import br.paulo.tvlauncher.home.abrirCongelado
 import br.paulo.tvlauncher.home.abrirPasta
+import br.paulo.tvlauncher.home.avisosDoArmazenamento
 import br.paulo.tvlauncher.home.novaPasta
 import br.paulo.tvlauncher.home.menuPasta
 import br.paulo.tvlauncher.home.montarTodos
+import br.paulo.tvlauncher.home.servicosAoVoltar
 import br.paulo.tvlauncher.home.trancarEscondidos
 import br.paulo.tvlauncher.home.conferirDormirNaCruz
 import br.paulo.tvlauncher.home.anunciarIlhaPendente
@@ -73,7 +71,6 @@ import br.paulo.tvlauncher.home.EXTRA_DESCANSAR
 import br.paulo.tvlauncher.listen.BarrasSom
 import br.paulo.tvlauncher.network.AcordarComLg
 import br.paulo.tvlauncher.network.CasaHA
-import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.network.SemInternet
 import br.paulo.tvlauncher.observer.DesempenhoTv
@@ -284,18 +281,7 @@ class MainActivity : Activity() {
         br.paulo.tvlauncher.home.PluginWidgetsTv.ouvir(this)
         deFora.widgets?.let { if (br.paulo.tvlauncher.home.PluginWidgetsTv.editou) { br.paulo.tvlauncher.home.PluginWidgetsTv.editou = false; it.recriar() } else it.atualizar() }
         recongelarPendentes()   // "congelar de novo ao voltar" (Todos os apps, 20/11/2026)
-        // Pen drive com apps foi tirado (AppStorage): diz quais sumiram até ele voltar.
-        AppStorage.ausentes(this).takeIf { it.isNotEmpty() }?.let { f ->
-            mostrarAviso(getString(R.string.st_sumiram, f.joinToString(", ")))
-        }
-        // Memória quase cheia e pen drive como memória da TV: a Sofy sugere o maior app para mover (1x por dia).
-        Fundo.rodar("StorageAdvice") {
-            val s = runCatching { StorageMode.sugestao(applicationContext) }.getOrNull() ?: return@rodar
-            runOnUiThread {
-                if (!isDestroyed) mostrarAviso(getString(R.string.st_sugestao, s.first,
-                    android.text.format.Formatter.formatShortFileSize(this, s.second)))
-            }
-        }
+        avisosDoArmazenamento()   // pen drive tirado e memória quase cheia (HomeResumeWork)
         SonsCruz.naFrente = true
         conferirDormirNaCruz()   // o timer de sono pode ter mudado no painel rápido
         // A campainha entra na Ilha na hora e, se pedido no Ajuste fino, a câmera dela vira o fundo por 2 min.
@@ -358,31 +344,7 @@ class MainActivity : Activity() {
         getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteTimer)
         vigiarRedeParaClima()   // busca o clima assim que a rede subir no boot, sem esperar o ciclo de 5 min
         avaliarSemInternet()    // ideia 88
-        Privilegio.religarAcessibilidade(this)
-        Privilegio.vigiarServicoTeclas(this, "home")   // na lista mas desligado (Android 14 "crashed"): desliga e religa
-        Privilegio.religarDepuracaoSemFio(this)   // o Android pode ter desligado a Depuração sem fio no reinício
-        // Fora da thread da tela (13/11/2026): a foto da conta (AccountManager + arquivos) e os agendamentos do despertador
-        // e das rotinas (AlarmManager, PendingIntent) eram 5 a 7 chamadas ao sistema a cada volta à HOME, na mesma thread
-        // que atende o controle. A filaApps é uma thread só, então os agendamentos continuam um depois do outro.
-        filaApps.execute {
-            val foto = runCatching { avatarDaBolinha() }.getOrNull()   // a conta ativa ou uma foto pode ter mudado
-            if (foto != null) ui.post { if (!isDestroyed) fotoPerfil.setImageBitmap(foto) }
-            runCatching { Despertador.agendar(this) }   // garante o proximo alarme agendado
-            runCatching { Rotinas.agendar(this) }       // idem para as rotinas por horário
-            if (fichasHome == null || catsFicha == null) {   // frase do destaque dos apps (ideia 13): fora da tela
-                val json = runCatching { ComunidadeApps.fichasJuntas(this) }.getOrNull()   // ideia 70: APK + comunidade
-                fichasHome = runCatching { FrasesApps.ler(json ?: "{}") }.getOrDefault(emptyMap())
-                catsFicha = AppShelf.sheetCategories(json)   // AppShelf (20/11/2026): categoria da Play pela ficha
-            }
-            // O menu do segurar OK (HomeAllApps.menuAppCruz) pergunta o risco do app na thread da tela: a tabela das
-            // fichas (disco + JSON, uma vez por processo) já fica lida aqui.
-            runCatching { br.paulo.tvlauncher.panel.PainelFicha.aquecer(this) }
-            ComunidadeApps.talvezAtualizar(this)   // ideia 70: no máximo 1x por semana, numa thread
-        }
-        BackupAutomatico.talvezGravar(this)   // cópia diária das configurações (numa thread; no máximo 1x por dia)
-        // DNS fixo que parou de responder deixa a TV "sem internet": confere ao voltar à HOME (fora da thread; só testa
-        // a rede de verdade se o modo é fixo E a rede perdeu a validação — no caso normal custa quase nada).
-        rede.execute { Dns.voltarAoAutomaticoSeQuebrado(this) }
+        servicosAoVoltar()   // serviços, agendamentos, fichas, cópia diária e DNS (HomeResumeWork)
     }
 
     // ------------------------------------------------------------ prévia ao vivo (painel ao lado, 25/11/2026)

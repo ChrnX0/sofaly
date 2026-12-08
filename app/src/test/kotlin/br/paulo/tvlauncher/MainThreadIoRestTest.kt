@@ -102,8 +102,8 @@ class MainThreadIoRestTest {
     }
 
     @Test fun tabelaDasFichasAquecidaNaFilaDaHome() {
-        val s = fonte("MainActivity.kt")
-        val fila = trecho(s, "filaApps.execute {\n            val foto", "BackupAutomatico.talvezGravar")
+        val s = fonte("HomeResumeWork.kt")   // o fim do onResume mora lá (refatoração G, 08/12/2026)
+        val fila = trecho(s, "filaApps.execute {\n        val foto", "BackupAutomatico.talvezGravar")
         assertTrue("o menu do segurar OK pergunta o risco na thread da tela: a tabela já vem lida", fila.contains("PainelFicha.aquecer(this)"))
     }
 
