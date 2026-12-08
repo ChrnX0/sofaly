@@ -74,6 +74,7 @@ class LauncherApp : Application() {
         super.onCreate()
         instancia = this
         AppContext.app = this   // txt/txtN e os módulos de área (refatoração G)
+        PlayPolicy.reserve = BuildConfig.PLAY_RESERVA   // versão reserva da Play: sem as listas do usuário (só com -PplayReserva)
         // Módulos de área: a assinatura do relay (cota do dia por TV) usa a chave da TV, que mora no app.
         RelaySign.headers = { m, p, b -> br.paulo.tvlauncher.relay.RelayTv.assinatura(m, p, b) }
         // Módulos de área: o aviso na tela (TvNotice, no :core) é desenhado pelo AvisoTv, que mora no app.

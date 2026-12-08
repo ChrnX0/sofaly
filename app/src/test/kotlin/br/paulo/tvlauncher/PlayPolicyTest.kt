@@ -29,6 +29,20 @@ class PlayPolicyTest {
         assertTrue(PlayPolicy.aiMayUseAccessibility(play = false))
     }
 
+    @Test fun versaoReservaTiraSoAsListas() {
+        assertTrue(!PlayPolicy.reserve)   // padrão: a Play completa
+        try {
+            PlayPolicy.reserve = true
+            assertTrue(!PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, play = true))
+            for (p in PlayPolicy.KEPT_ON_PLAY - PlayPolicy.OFF_IN_RESERVE) assertTrue(p.name, PlayPolicy.allowed(p, play = true))
+            assertTrue(PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, play = false))   // Sala e site: nada muda
+        } finally { PlayPolicy.reserve = false }
+        assertTrue(PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, play = true))
+        // Só o build liga a reserva: a constante do build, escrita uma vez no onCreate do app.
+        assertTrue(CodeSource.file("LauncherApp.kt").readText().contains("PlayPolicy.reserve = BuildConfig.PLAY_RESERVA"))
+        assertTrue(File("../resources/build.gradle.kts").readText().contains("(play && project.hasProperty(\"playReserva\"))"))
+    }
+
     @Test fun poderesSoForaDaPlay() {
         // Play completa (07/12/2026): só os poderes de KEPT_ON_PLAY existem na Play; a Sala e o site seguem com todos.
         for (p in PlayPolicy.Power.values()) {
