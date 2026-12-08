@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.pm.ApplicationInfo
 import android.graphics.PixelFormat
 import android.os.Handler
 import android.os.HandlerThread
@@ -35,6 +37,12 @@ import br.paulo.tvlauncher.resources.R
  * desenho urgente (no boot o processo inteiro disputa a CPU com o onCreate e os providers), a leitura da prefs começa
  * antes da conferência da sobreposição (o disco anda enquanto o binder responde) e marcas a cada passo mostram onde o
  * tempo vai (EXTRAS abertura: cortina_conferida, cortina_posta, cortina_desenhada).
+ *
+ * Reboot da v491867 (08/12 11:17): conferida -> posta levou 1,49 s e posta -> desenhada mais 0,55 s; a janela entrou
+ * 0,09 s antes da do Google, mas o 1º quadro saiu ~0,2 s depois da transição dela. Uma janela sem pai herda a aceleração
+ * por hardware do app (WindowManagerGlobal.addView), e o 1º quadro acelerado do processo sobe RenderThread e EGL no
+ * meio do boot. Uma cor lisa não precisa disso: a vista da cortina usa um contexto que esconde a aceleração
+ * ([semAceleracao]) e desenha em software (lockCanvas). Marcas novas (cortina_wm, cortina_vista) separam o addView.
  */
 object BootCurtain {
     private const val TAG = "TvLauncher.Cortina"
@@ -70,10 +78,12 @@ object BootCurtain {
             if (cancelada || prefs == null || !Settings.canDrawOverlays(ctx) || !primeiraNoBoot(ctx, prefs)) { fio.quitSafely(); return@post }
             StartupTrace.marcar("cortina_conferida")
             val wm = ctx.getSystemService(WindowManager::class.java)
-            val v = View(ctx).apply {
+            StartupTrace.marcar("cortina_wm")
+            val v = View(semAceleracao(ctx)).apply {
                 setBackgroundColor(ctx.getColor(R.color.one_fundo))
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS   // o leitor não fala dela
             }
+            StartupTrace.marcar("cortina_vista")
             try {
                 wm.addView(v, params())
                 StartupTrace.marcar("cortina_posta")
@@ -106,6 +116,18 @@ object BootCurtain {
         cancelada = true
         val h = fila ?: return
         h.post { pendente?.invoke() }
+    }
+
+    /**
+     * Contexto da vista da cortina: o mesmo, mas com o ApplicationInfo sem FLAG_HARDWARE_ACCELERATED. O addView de uma
+     * janela sem pai liga a aceleração pelo app da vista; sem ela o ViewRootImpl desenha em software (sem RenderThread
+     * nem EGL no boot). O resto do app segue acelerado: só esta vista vê a cópia.
+     */
+    fun semAceleracao(ctx: Context): Context = object : ContextWrapper(ctx) {
+        private val info = ApplicationInfo(ctx.applicationInfo).apply {
+            flags = flags and ApplicationInfo.FLAG_HARDWARE_ACCELERATED.inv()
+        }
+        override fun getApplicationInfo(): ApplicationInfo = info
     }
 
     /** Só a 1ª abertura do processo em cada boot (um launcher que renasce no mesmo boot não cobre a tela de ninguém). */
