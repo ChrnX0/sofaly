@@ -4,7 +4,7 @@
   num launcher (decisões da venda, memória "DECISÕES DA PLAY/VENDA"). O resto dos poderes fica e vai declarado ao
   revisor (docs/play/notas-ao-revisor.md).
   - REQUEST_INSTALL_PACKAGES: só para app cuja função principal é instalar apps. O launcher não se atualiza (a loja
-    atualiza) e o painel instala APK pelo shell próprio (`pm install`, PainelApps.instalarPeloShell).
+    atualiza) e na Play o painel não instala APK: só abre a ficha do app na Play Store (PainelApps.abrirFichaNaPlay, #1554).
   - MANAGE_EXTERNAL_STORAGE: só para gerenciador de arquivos/backup. A aba Arquivos e a unidade de rede usam o shell.
   - QUERY_ALL_PACKAGES: o <queries> do principal já cobre os apps da TV (LEANBACK_LAUNCHER) e os pacotes citados;
     abaixo entra também LAUNCHER (apps de celular instalados na TV).
