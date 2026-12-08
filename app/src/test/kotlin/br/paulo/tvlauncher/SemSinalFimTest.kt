@@ -34,4 +34,12 @@ class SemSinalFimTest {
         assertTrue(f.contains("caixaFalha?.dismiss()"))
         assertTrue(CodeSource.file("PlayerChannelInfo.kt").readText().contains("caixaFalha = FalhasTv.mostrar("))
     }
+
+    @Test
+    fun oAvisoDaTrocaSobreviveAoCanalNovoComecar() {
+        // Sala 08/12: o aviso "X caiu. Tocando Y no lugar." sumia no STATE_READY; a reserva já protegia com avisoReservaAte.
+        val t = CodeSource.file("PlayerShortGuide.kt").readText()
+        val corpo = t.substringAfter("fun PlayerActivity.depoisDoSemSinal")
+        assertTrue(corpo.contains("avisoReservaAte ="))
+    }
 }
