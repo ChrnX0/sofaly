@@ -93,10 +93,8 @@ import br.paulo.tvlauncher.weather.IconeEclipse
 import br.paulo.tvlauncher.weather.Localizacao
 import java.util.concurrent.Executors
 import br.paulo.tvlauncher.image.ImageLedger
-import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.family.AgendaPerfisTv
 import br.paulo.tvlauncher.family.ModoHospede
-import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.settings.VigiaDesfazer
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
@@ -136,16 +134,6 @@ class MainActivity : Activity() {
     internal val climaViews = br.paulo.tvlauncher.home.HomeWeatherViews()   // ver HomeWeatherViews
     /** As tarefas do clima (busca por lugar, ciclo do clima, eclipse e céu), ver HomeWeatherTasks. */
     internal val tarefasClima = br.paulo.tvlauncher.home.HomeWeatherTasks(this)
-    /**
-     * Despertador ou timer criado ou apagado de fora (MCP, painel, celular) com a HOME na tela: a pílula só mudava na
-     * próxima volta à HOME (teste na Sala, 15/11/2026: alarme apagado e timer criado pelo MCP não apareciam).
-     */
-    private val ouvinteAlarmes = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        ui.post { runCatching { atualizarPilulaAlarme() } }
-    }
-    private val ouvinteTimer = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        ui.post { ui.removeCallbacks(tarefaTimer); ui.post(tarefaTimer) }
-    }
     internal lateinit var fotoPerfil: ImageView        // a bolinha do perfil, no canto superior direito
     internal var bolinhaPerfil: View? = null            // o botão em volta da foto (o que recebe o foco)
     // Abriu o popup do perfil: ao voltar de uma tela aberta por ele (Configurações, Wi-Fi...), o foco volta para a bolinha,
@@ -358,16 +346,16 @@ class MainActivity : Activity() {
         mostrarClimaSalvo()   // na hora, antes de qualquer rede
         ui.post(tarefasClima.clima)
         ui.post(tarefasClima.eclipse)
-        ui.post(tarefaTimer)
-        vigiaTocando.ligar()   // ideia 75: pílula Tocando agora, por aviso das sessões de mídia
+        ui.post(tarefasPilulas.timer)
+        tarefasPilulas.vigiaTocando.ligar()   // ideia 75: pílula Tocando agora, por aviso das sessões de mídia
         atualizarPilulaAlarme()   // o alarme pode ter mudado na tela do despertador
         atualizarPilulaVencimento()
         atualizarPilulaJogo()
         atualizarPilulaAniversario()
         atualizarPilulasCartoes(buscar = true)
         getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasClima.ouvinteLocal)
-        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteAlarmes)
-        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(ouvinteTimer)
+        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteAlarmes)
+        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteTimer)
         vigiarRedeParaClima()   // busca o clima assim que a rede subir no boot, sem esperar o ciclo de 5 min
         avaliarSemInternet()    // ideia 88
         Privilegio.religarAcessibilidade(this)
@@ -434,12 +422,12 @@ class MainActivity : Activity() {
         ui.removeCallbacks(tarefasClima.clima)
         ui.removeCallbacks(tarefasClima.buscaPorLugar)
         ui.removeCallbacks(tarefasClima.eclipse)
-        ui.removeCallbacks(tarefaTimer)
-        ui.removeCallbacks(tarefaTocando)
-        vigiaTocando.desligar()
+        ui.removeCallbacks(tarefasPilulas.timer)
+        ui.removeCallbacks(tarefasPilulas.tocando)
+        tarefasPilulas.vigiaTocando.desligar()
         getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasClima.ouvinteLocal)
-        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteAlarmes)
-        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(ouvinteTimer)
+        getSharedPreferences(Prefs.DESPERTADOR, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteAlarmes)
+        getSharedPreferences(Prefs.TIMER, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(tarefasPilulas.ouvinteTimer)
         pararVigiaRede()
         ui.removeCallbacks(tarefaSemInternet)
         menuAberto?.dismiss()
@@ -512,11 +500,11 @@ class MainActivity : Activity() {
         br.paulo.tvlauncher.settings.BackgroundStyle.proximoFundo = null
         telaEstado.vigiaTela?.let { runCatching { unregisterReceiver(it) } }; telaEstado.vigiaTela = null
         rede.shutdownNow()
-        ui.removeCallbacks(tarefaTocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
+        ui.removeCallbacks(tarefasPilulas.tocando)   // a pílula Tocando agora não confere mais nada numa Activity morta
         // recreate() preserva a janela: os ouvintes do observador dela seguravam cada HOME velha (WindowListeners).
         ouvintesJanela.soltar()
         // Candidatas do vazamento da HOME recriada, atrás de chave até o retrato da Sala confirmar (HomeLeakFixes).
-        if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("media_session")) vigiaTocando.soltar()
+        if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("media_session")) tarefasPilulas.vigiaTocando.soltar()
         if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("imagens")) br.paulo.tvlauncher.home.HomeLeakFixes.soltarImagens(window.decorView)
         // Cada recriar() deixa uma Activity velha: o que ainda esperava na fila dela (encolher a dica da ilha, prévia do tema,
         // congelar atrás, religar a ilha) não pode rodar nem segurá-la na memória depois de morta.
@@ -566,26 +554,8 @@ class MainActivity : Activity() {
     /** Cartões dos apps, vitrine, widgets e cartões dos plugins (o que outros apps põem na HOME), ver HomeOutsideCards. */
     internal val deFora = br.paulo.tvlauncher.home.HomeOutsideCards()
 
-    /** Atualiza o "⏱ 4:32" a cada segundo enquanto a HOME está na frente e há timer; some quando não há. */
-    internal val tarefaTimer = object : Runnable {
-        override fun run() {
-            val t = Timer.pilula(this@MainActivity)   // o próximo timer, "+N" e o cronômetro (ideia 31)
-            if (t == null) {
-                if (pilulas.timer.hasFocus()) focoPadrao()   // o foco não pode ficar num texto invisível
-                pilulas.timer.visibility = View.GONE
-                atualizarAvisos()
-                return
-            }
-            pilulas.txtTimer.text = t
-            // Com as asas o texto fica escondido (só o ícone): o leitor de tela lê o tempo por aqui (Revisão, v481261:
-            // ficava "1:00:00 · teste" parado).
-            pilulas.timer.contentDescription = t
-            pilulas.timer.visibility = View.VISIBLE
-            atualizarAvisos()
-            // Na volta do segundo: o texto anda junto com o relógio, sem pular números.
-            ui.postDelayed(this, 1000 - (System.currentTimeMillis() % 1000) + 20)
-        }
-    }
+    /** As tarefas e ouvintes das pílulas do topo (timer, despertador e Tocando agora), ver HomePillTasks. */
+    internal val tarefasPilulas = br.paulo.tvlauncher.home.HomePillTasks(this)
 
 
 
@@ -671,24 +641,6 @@ class MainActivity : Activity() {
 
     // ---- Tocando agora (ideia 75)
     internal val tocando = br.paulo.tvlauncher.home.HomeNowPlayingState()   // ver HomeNowPlayingState
-    // HomeLeakFixes "media_session" (04/12/2026): Context da aplicação, para o binder que o sistema guardar não segurar a HOME.
-    private val vigiaTocando by lazy {
-        val c: android.content.Context = if (br.paulo.tvlauncher.home.HomeLeakFixes.ligada("media_session")) applicationContext else this
-        TocandoAgoraTv.Vigia(c) { ui.removeCallbacks(tarefaTocando); ui.post(tarefaTocando) }
-    }
-
-    /** Lê o que toca fora da thread da tela e mostra ou esconde a pílula. Pausada e visível: confere de novo em 1 min. */
-    internal val tarefaTocando = Runnable {
-        // Só com a HOME na frente (o vigia religa no onResume): a volta de 1 min seguia com a HOME por trás de um app e,
-        // depois do onDestroy, o execute() na fila fechada derrubava o processo (caça r26, home_split-2).
-        if (isDestroyed || !homeNaFrente) return@Runnable
-        filaApps.execute {
-            val p = runCatching { TocandoAgoraTv.paraHome(this) }.getOrNull()
-            val icone = if (p != null && p.capa == null) runCatching { Images.systemIcon("MainActivity", packageManager, p.pacote) }.getOrNull() else null
-            ui.post { if (!isDestroyed) mostrarTocando(p, icone) }
-        }
-    }
-
 
     private fun aplicarTeste() {
         capa.visibility = if (TesteHome.capa) View.VISIBLE else View.GONE

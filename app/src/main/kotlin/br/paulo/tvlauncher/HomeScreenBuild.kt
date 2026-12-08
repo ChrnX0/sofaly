@@ -289,7 +289,7 @@ internal fun MainActivity.montarTela(): View {
     }
 
     // Timer (05/11/2026): mais uma pílula na mesma linha, depois do despertador. OK nela cancela. Some sem timer
-    // (ver tarefaTimer).
+    // (ver HomePillTasks.timer).
     pilulas.txtTimer = texto(Estilo.Leitura.DICA, Estilo.TEXTO, fonteUi).apply { includeFontPadding = false }
     pilulas.timer = pilula(IconeApp(IconeApp.Tipo.TIMER), vidro = false).apply {
         visibility = View.GONE
@@ -298,7 +298,7 @@ internal fun MainActivity.montarTela(): View {
             // Ideia 31: OK cancela o timer que acaba primeiro; sem timer, para o cronômetro e mostra quanto marcou.
             if (Timer.cancelarProximo(this@montarTela)) AvisoTv.rapido(this@montarTela, getString(R.string.tm_titulo_timer), getString(R.string.tm_timer_cancelado), 4)
             else Timer.pararCronometro(this@montarTela)?.let { AvisoTv.rapido(this@montarTela, getString(R.string.tm_crono), getString(R.string.tm_crono_marcou, it), 4) }
-            ui.removeCallbacks(tarefaTimer); ui.post(tarefaTimer)
+            ui.removeCallbacks(tarefasPilulas.timer); ui.post(tarefasPilulas.timer)
         }
     }
     pilulas.avisos.addView(pilulas.timer, lpPilula())
