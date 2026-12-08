@@ -94,6 +94,9 @@
     <string name="cel_cast_enviando">%1$s に送信中…</string>
     <string name="cel_cast_tocando">%1$s で再生中</string>
     <string name="cel_cast_falhou">%1$s で再生できませんでした。別のチャンネルかテレビを試してください。</string>
+    <string name="cel_cast_sem_rede">このテレビは家庭内ネットワークに接続されていないため、送信できません。</string>
+    <string name="cel_cast_nao_tocou">%1$sで再生できませんでした。もう一度試すか、別のものを選んでください。</string>
+    <string name="cel_cast_perdeu">%1$sとの接続が切れました。</string>
     <string name="cel_cast_identidade">このテレビの識別情報が変わりました。まずテレビ本体で承認してください。</string>
     <string name="cel_cast_acabou">キャストが終了しました。</string>
     <string name="cel_cast_parar">キャストを停止</string>

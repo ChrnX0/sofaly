@@ -98,6 +98,9 @@
     <string name="cel_cast_enviando">Se trimite către %1$s…</string>
     <string name="cel_cast_tocando">Se redă pe %1$s</string>
     <string name="cel_cast_falhou">%1$s nu a putut reda asta. Încearcă alt canal sau alt televizor.</string>
+    <string name="cel_cast_sem_rede">Acest televizor nu este în rețeaua de acasă, deci nu poate trimite.</string>
+    <string name="cel_cast_nao_tocou">%1$s nu a putut reda asta. Încearcă din nou sau alege altceva.</string>
+    <string name="cel_cast_perdeu">S-a pierdut conexiunea cu %1$s.</string>
     <string name="cel_cast_identidade">Acest televizor și-a schimbat identitatea. Aprobă mai întâi pe televizor.</string>
     <string name="cel_cast_acabou">Transmisia s-a încheiat.</string>
     <string name="cel_cast_parar">Oprește transmisia</string>

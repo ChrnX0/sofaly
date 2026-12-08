@@ -50,6 +50,10 @@ class TransmitirRegrasTest {
         assertEquals("Quarto", e("""{"transmitindo":true,"destino":"Quarto","situacao":"tocando"}""").destino)
         assertEquals(TransmitirRegras.Situacao.ENVIANDO, e("""{"transmitindo":false,"destino":null,"situacao":"enviando"}""").situacao)
         assertEquals(TransmitirRegras.Situacao.FALHOU, e("""{"transmitindo":false,"situacao":"falhou"}""").situacao)
+        assertEquals(TransmitirRegras.Situacao.SEM_REDE, e("""{"transmitindo":false,"situacao":"sem_rede"}""").situacao)
+        assertEquals(TransmitirRegras.Situacao.NAO_TOCOU, e("""{"transmitindo":false,"situacao":"nao_tocou"}""").situacao)
+        assertEquals(TransmitirRegras.Situacao.PERDEU, e("""{"transmitindo":false,"situacao":"perdeu"}""").situacao)
+        assertTrue(TransmitirRegras.definitivo(TransmitirRegras.Situacao.PERDEU))
         assertEquals(TransmitirRegras.Situacao.IDENTIDADE, e("""{"situacao":"identidade"}""").situacao)
         assertEquals(TransmitirRegras.Situacao.PARADA, e("""{"transmitindo":false,"destino":null,"situacao":""}""").situacao)
         assertEquals(TransmitirRegras.Situacao.TOCANDO, e("""{"transmitindo":true,"situacao":""}""").situacao)
@@ -58,7 +62,7 @@ class TransmitirRegrasTest {
 
     @Test fun cadaTextoNovoTemTraducaoEmTodasAsLinguasDoApp() {
         val chaves = listOf("cel_cast_botao", "cel_cast_titulo", "cel_cast_procurando", "cel_cast_nenhuma", "cel_cast_so_em_casa",
-            "cel_cast_nada", "cel_cast_enviando", "cel_cast_tocando", "cel_cast_falhou", "cel_cast_identidade", "cel_cast_acabou",
+            "cel_cast_nada", "cel_cast_enviando", "cel_cast_tocando", "cel_cast_falhou", "cel_cast_sem_rede", "cel_cast_nao_tocou", "cel_cast_perdeu", "cel_cast_identidade", "cel_cast_acabou",
             "cel_cast_parar", "cel_cast_parada", "cel_cast_sem_sinal", "cel_cast_de_novo")
         val res = listOf(File("src/main/res"), File("celular/src/main/res")).first { it.isDirectory }
         val pastas = res.listFiles { f -> f.isDirectory && f.name.startsWith("values") && File(f, "strings.xml").isFile }!!

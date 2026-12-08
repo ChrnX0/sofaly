@@ -27,4 +27,11 @@ class CastFailureTest {
     @Test fun erroDoReceptorDepoisDeTocarContaComoNaoTocou() {
         assertEquals(Kind.NAO_TOCOU, CastFailure.of("ERROR", tocouAntes = true))
     }
+
+    @Test fun situacaoParaPainelECelular() {
+        assertEquals("sem_rede", CastFailure.situacao(CastFailure.Kind.SEM_REDE_DA_CASA))
+        assertEquals("falhou", CastFailure.situacao(CastFailure.Kind.NAO_ALCANCOU))
+        assertEquals("perdeu", CastFailure.situacao(CastFailure.Kind.CAIU))
+        assertEquals("nao_tocou", CastFailure.situacao(CastFailure.Kind.NAO_TOCOU))
+    }
 }

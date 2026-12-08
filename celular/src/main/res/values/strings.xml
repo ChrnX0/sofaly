@@ -99,6 +99,9 @@
     <string name="cel_cast_enviando">Sending to %1$s…</string>
     <string name="cel_cast_tocando">Playing on %1$s</string>
     <string name="cel_cast_falhou">%1$s could not play this. Try another channel or TV.</string>
+    <string name="cel_cast_sem_rede">This TV isn\'t on your home network, so it can\'t send.</string>
+    <string name="cel_cast_nao_tocou">%1$s couldn\'t play this. Try again or choose something else.</string>
+    <string name="cel_cast_perdeu">Lost the connection to %1$s.</string>
     <string name="cel_cast_identidade">This TV changed identity. Approve it on the TV first.</string>
     <string name="cel_cast_acabou">The cast ended.</string>
     <string name="cel_cast_parar">Stop casting</string>

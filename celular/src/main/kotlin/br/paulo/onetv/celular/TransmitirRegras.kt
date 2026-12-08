@@ -49,7 +49,7 @@ object TransmitirRegras {
         else -> Envio.RECUSOU
     }
 
-    enum class Situacao { PARADA, ENVIANDO, TOCANDO, FALHOU, IDENTIDADE, ACABOU, DESCONHECIDA }
+    enum class Situacao { PARADA, ENVIANDO, TOCANDO, FALHOU, SEM_REDE, NAO_TOCOU, PERDEU, IDENTIDADE, ACABOU, DESCONHECIDA }
 
     class Estado(val situacao: Situacao, val destino: String?)
 
@@ -66,6 +66,9 @@ object TransmitirRegras {
             "enviando" -> Situacao.ENVIANDO
             "tocando" -> Situacao.TOCANDO
             "falhou" -> Situacao.FALHOU
+            "sem_rede" -> Situacao.SEM_REDE
+            "nao_tocou" -> Situacao.NAO_TOCOU
+            "perdeu" -> Situacao.PERDEU
             "identidade" -> Situacao.IDENTIDADE
             "acabou" -> Situacao.ACABOU
             else -> when (transmitindo) { true -> Situacao.TOCANDO; false -> Situacao.PARADA; null -> Situacao.DESCONHECIDA }
