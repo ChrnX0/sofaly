@@ -54,14 +54,14 @@ class HomeSplitGuardsTest {
     @Test
     fun tarefaTocandoSoRodaComAHomeNaFrente() {
         val main = src("MainActivity.kt")
-        val tarefa = trecho(main, "internal val tarefaTocando = Runnable {", 8)
-        val guarda = tarefa.indexOf("if (isDestroyed || !homeNaFrente) return@Runnable")
-        assertTrue("tarefaTocando sem guarda", guarda >= 0)
-        assertTrue("a guarda vem antes do execute (fila fechada no onDestroy)", guarda < tarefa.indexOf("filaApps.execute"))
+        val tarefa = trecho(src("HomePillTasks.kt"), "val tocando = Runnable {", 8)
+        val guarda = tarefa.indexOf("if (a.isDestroyed || !a.homeNaFrente) return@Runnable")
+        assertTrue("tarefa do Tocando agora sem guarda", guarda >= 0)
+        assertTrue("a guarda vem antes do execute (fila fechada no onDestroy)", guarda < tarefa.indexOf("a.filaApps.execute"))
         val destroy = trecho(main, "override fun onDestroy()", 20)
-        assertTrue(destroy.contains("ui.removeCallbacks(tarefaTocando)"))
+        assertTrue(destroy.contains("ui.removeCallbacks(tarefasPilulas.tocando)"))
         val pilula = trecho(src("HomePills.kt"), "internal fun MainActivity.mostrarTocando(", 40)
-        val reArma = pilula.lineSequence().first { it.contains("postDelayed(tarefaTocando") }
+        val reArma = pilula.lineSequence().first { it.contains("postDelayed(tarefasPilulas.tocando") }
         assertTrue("só re-arma com a HOME na frente: $reArma", reArma.contains("homeNaFrente"))
     }
 

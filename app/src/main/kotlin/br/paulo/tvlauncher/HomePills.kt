@@ -83,7 +83,7 @@ internal fun MainActivity.atualizarPilulasCartoes(buscar: Boolean = false) {
 }
 
 internal fun MainActivity.mostrarTocando(p: TocandoAgoraTv.Pilula?, icone: android.graphics.drawable.Drawable?) {
-    ui.removeCallbacks(tarefaTocando)
+    ui.removeCallbacks(tarefasPilulas.tocando)
     // Plugin de fundo que pediu "tocando agora" (24/11/2026): título e artista, nada mais (nem o pacote).
     (fundo as? br.paulo.tvlauncher.screensaver.WallpaperPluginView)?.tocando(p?.tocando == true, p?.titulo, p?.subtitulo)
     val ouvindo = p?.takeIf { it.nosso && it.tocando }?.let { it.tipoNosso.ifEmpty { "radio" } to it.titulo }
@@ -110,7 +110,7 @@ internal fun MainActivity.mostrarTocando(p: TocandoAgoraTv.Pilula?, icone: andro
     tocando.capsula.visibility = View.VISIBLE
     // Pausada: some sozinha depois do prazo. A nossa rádio: confere também tocando (se o ":player" cair, não há aviso).
     // Só com a HOME na frente: por trás de um app não há pílula para conferir, e o onResume confere de novo.
-    if ((!p.tocando || p.nosso) && homeNaFrente) ui.postDelayed(tarefaTocando, 60_000)
+    if ((!p.tocando || p.nosso) && homeNaFrente) ui.postDelayed(tarefasPilulas.tocando, 60_000)
     atualizarIlha()   // pausar/continuar não muda o tamanho de nada: a Ilha não veria pela arrumação da tela
 }
 

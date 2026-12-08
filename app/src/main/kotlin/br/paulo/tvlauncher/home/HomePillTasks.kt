@@ -1,0 +1,54 @@
+package br.paulo.tvlauncher.home
+
+import android.view.View
+import br.paulo.tvlauncher.MainActivity
+import br.paulo.tvlauncher.Timer
+import br.paulo.tvlauncher.atualizarAvisos
+import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.listen.TocandoAgoraTv
+import br.paulo.tvlauncher.mostrarTocando
+
+/**
+ * As tarefas que mantêm vivas as pílulas do topo da HOME: o timer que anda a cada segundo e o "Tocando agora" (ideia 75).
+ * Saíram da MainActivity na refatoração G (08/12/2026) com o mesmo comportamento; a MainActivity liga e solta no ciclo de vida.
+ */
+internal class HomePillTasks(private val a: MainActivity) {
+    /** Atualiza o "⏱ 4:32" a cada segundo enquanto a HOME está na frente e há timer; some quando não há. */
+    val timer = object : Runnable {
+        override fun run() {
+            val t = Timer.pilula(a)   // o próximo timer, "+N" e o cronômetro (ideia 31)
+            if (t == null) {
+                if (a.pilulas.timer.hasFocus()) a.focoPadrao()   // o foco não pode ficar num texto invisível
+                a.pilulas.timer.visibility = View.GONE
+                a.atualizarAvisos()
+                return
+            }
+            a.pilulas.txtTimer.text = t
+            // Com as asas o texto fica escondido (só o ícone): o leitor de tela lê o tempo por aqui (Revisão, v481261:
+            // ficava "1:00:00 · teste" parado).
+            a.pilulas.timer.contentDescription = t
+            a.pilulas.timer.visibility = View.VISIBLE
+            a.atualizarAvisos()
+            // Na volta do segundo: o texto anda junto com o relógio, sem pular números.
+            a.ui.postDelayed(this, 1000 - (System.currentTimeMillis() % 1000) + 20)
+        }
+    }
+
+    // HomeLeakFixes "media_session" (04/12/2026): Context da aplicação, para o binder que o sistema guardar não segurar a HOME.
+    val vigiaTocando by lazy {
+        val c: android.content.Context = if (HomeLeakFixes.ligada("media_session")) a.applicationContext else a
+        TocandoAgoraTv.Vigia(c) { a.ui.removeCallbacks(tocando); a.ui.post(tocando) }
+    }
+
+    /** Lê o que toca fora da thread da tela e mostra ou esconde a pílula. Pausada e visível: confere de novo em 1 min. */
+    val tocando = Runnable {
+        // Só com a HOME na frente (o vigia religa no onResume): a volta de 1 min seguia com a HOME por trás de um app e,
+        // depois do onDestroy, o execute() na fila fechada derrubava o processo (caça r26, home_split-2).
+        if (a.isDestroyed || !a.homeNaFrente) return@Runnable
+        a.filaApps.execute {
+            val p = runCatching { TocandoAgoraTv.paraHome(a) }.getOrNull()
+            val icone = if (p != null && p.capa == null) runCatching { Images.systemIcon("MainActivity", a.packageManager, p.pacote) }.getOrNull() else null
+            a.ui.post { if (!a.isDestroyed) a.mostrarTocando(p, icone) }
+        }
+    }
+}

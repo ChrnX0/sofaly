@@ -94,7 +94,7 @@ object TimerRegras {
  *
  * A lista fica nas preferências "timer" (JSON em "lista") e UM alarme do Android tipo despertador (setAlarmClock) fica
  * armado para o que acaba primeiro; ao tocar, a tela do alarme (AlarmeTocandoActivity, modo timer) tira os vencidos
- * ([tocou]) e arma o próximo. A HOME mostra o próximo embaixo da data (MainActivity.tarefaTimer); OK ali cancela esse.
+ * ([tocou]) e arma o próximo. A HOME mostra o próximo embaixo da data (HomePillTasks.timer); OK ali cancela esse.
  */
 object Timer {
     private const val TAG = "TvLauncher.Timer"

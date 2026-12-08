@@ -90,7 +90,7 @@ class TocandoAgoraFluxoTest {
     private fun home(): MainActivity {
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         repeat(15) { Thread.sleep(100); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }
-        a.ui.post(a.tarefaTocando)
+        a.ui.post(a.tarefasPilulas.tocando)
         repeat(15) { Thread.sleep(100); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }
         return a
     }
