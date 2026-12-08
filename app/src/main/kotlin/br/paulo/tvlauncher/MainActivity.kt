@@ -58,7 +58,6 @@ import br.paulo.tvlauncher.home.anunciarIlhaPendente
 import br.paulo.tvlauncher.home.atualizarIlha
 import br.paulo.tvlauncher.home.naGaveta
 import br.paulo.tvlauncher.home.bannerTodos
-import br.paulo.tvlauncher.home.fecharTodos
 import br.paulo.tvlauncher.home.infoTodos
 import br.paulo.tvlauncher.home.liberarEscondidos
 import br.paulo.tvlauncher.home.ligarMovimento
@@ -68,6 +67,7 @@ import br.paulo.tvlauncher.home.talvezPerguntarQuemVe
 import br.paulo.tvlauncher.home.teclaDaHome
 import br.paulo.tvlauncher.home.descansarAgora
 import br.paulo.tvlauncher.home.EXTRA_DESCANSAR
+import br.paulo.tvlauncher.home.pedidoDoIntent
 import br.paulo.tvlauncher.listen.BarrasSom
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.SemInternet
@@ -132,7 +132,7 @@ class MainActivity : Activity() {
     // Passada na TV (12/11/2026): voltar da previsão (pílula do clima) ou do calendário (data) jogava o foco no 1º app ou no
     // último. Quem abriu uma tela pelo topo recebe o foco de volta, como a bolinha do perfil já fazia.
     internal var topoRaiz: View? = null
-    private var focoTopo: View? = null
+    internal var focoTopo: View? = null
     // HOME recomendada (06/11/2026): capa de quem está em foco e a linha "Continuar" embaixo dos apps.
     internal val capaPronta get() = ::capa.isInitialized
     internal lateinit var capa: CapaFoco
@@ -423,19 +423,7 @@ class MainActivity : Activity() {
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         retomarSeAbertoPeloIcone(intent)
-        // App travado por PIN aberto por outro caminho (busca, botão do controle, modo simples): pede o PIN aqui.
-        br.paulo.tvlauncher.home.TravaCartaoTv.doIntent(intent)?.let { abrir(it); return }
-        // "Descansar a tela" do ruído para dormir (Rádio, no :player): protetor de tela agora, o som segue.
-        if (intent?.getBooleanExtra(EXTRA_DESCANSAR, false) == true) { intent.removeExtra(EXTRA_DESCANSAR); descansarAgora(); return }
-        if (intent?.hasCategory(Intent.CATEGORY_HOME) == true) {
-            dimmer.acordarPedido()   // HOME desfaz o "Descansar a tela" pedido (a tecla vem pela acessibilidade)
-            focoTopo = null
-            voltarAoPerfil = false   // HOME de novo depois de bolinha > Configurações: o foco vai ao 1º app (home-12)
-            // Cruz: HOME vai para Assistir; HOME de novo, para a TV (CruzLogica). Fecha o "Todos os apps".
-            // Só o 2º passo (Assistir -> TV) com a HOME já na frente. Voltando de um app, o foco vai ao item que o abriu
-            // (HomeCruz.voltarDoApp; dono, 18/11/2026: "deveria voltar no último app aberto").
-            cruz?.let { c -> if (todosAbertos) fecharTodos(); if (homeNaFrente) c.home() else c.voltarDoApp(); c.requestFocus() }
-        }
+        pedidoDoIntent(intent)   // PIN, "Descansar a tela" e HOME de novo (HomeIntents)
     }
 
     // Uma tela inicial não "fecha" com o botão Voltar.
