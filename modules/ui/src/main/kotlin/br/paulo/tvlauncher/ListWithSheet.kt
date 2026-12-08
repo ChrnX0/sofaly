@@ -56,9 +56,10 @@ class ListWithSheet(private val a: Activity, tituloTela: String, adaptador: Base
     val camada: FrameLayout = object : FrameLayout(a) {
         // Com um painel aberto o D-pad não pode escapar para a coluna escurecida atrás dele (foco "perdido" na lista,
         // que o painel cobre): enquanto a camada aparece, a coluna não oferece foco; ao fechar, volta ao normal.
-        override fun onVisibilityChanged(changedView: View, visibility: Int) {
-            super.onVisibilityChanged(changedView, visibility)
-            if (changedView === this) coluna.descendantFocusability =
+        // (setVisibility, não onVisibilityChanged: este só dispara com a view já na janela.)
+        override fun setVisibility(visibility: Int) {
+            super.setVisibility(visibility)
+            coluna.descendantFocusability =
                 if (visibility == View.VISIBLE) ViewGroup.FOCUS_BLOCK_DESCENDANTS else ViewGroup.FOCUS_BEFORE_DESCENDANTS
         }
     }.apply { visibility = View.GONE; setBackgroundColor(0xB3000000.toInt()); isClickable = true }
