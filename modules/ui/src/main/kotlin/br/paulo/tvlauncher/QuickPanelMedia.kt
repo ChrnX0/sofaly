@@ -69,7 +69,7 @@ internal fun PainelRapidoActivity.mostrarMidia(m: org.json.JSONObject?) {
     txtMidiaTitulo.text = if (artista.isNotBlank()) "${m.optString("titulo")} — $artista" else m.optString("titulo")
     if (imgMidiaApp.tag != m.optString("pacote")) {
         imgMidiaApp.tag = m.optString("pacote")
-        imgMidiaApp.setImageDrawable(try { Images.systemIcon("PainelRapidoActivity", packageManager, m.optString("pacote")) } catch (_: Exception) { null })
+        imgMidiaApp.setImageDrawable(try { Images.systemIcon("QuickPanelMedia", packageManager, m.optString("pacote")) } catch (_: Exception) { null })
     }
     val novo = if (tocando) "pausar" else "tocar"
     if (iconeTocar.tag != novo) {
