@@ -7,9 +7,8 @@ import org.junit.Test
 
 /** Avisos do armazenamento e serviços da volta moram em HomeResumeWork (refatoração G, 08/12/2026); o onResume só chama. */
 class HomeResumeWorkTest {
-    private val home get() = CodeSource.file("MainActivity.kt").readText()
     private val volta get() = CodeSource.file("HomeResumeWork.kt").readText()
-    private val onResume get() = home.substringAfter("override fun onResume()").substringBefore("override fun onPause()")
+    private val onResume get() = CodeSource.file("HomeResumePause.kt").readText().substringAfter("internal fun MainActivity.voltarAFrente()").substringBefore("internal fun MainActivity.sairDaFrente()")   // o corpo do onResume (HomeResumePause, 08/12/2026)
 
     @Test fun oOnResumeChamaAsPartesNoMesmoPonto() {
         val r = onResume
@@ -23,7 +22,7 @@ class HomeResumeWorkTest {
         assertTrue(r.indexOf("avisosDoArmazenamento()") < r.indexOf("SonsCruz.naFrente = true"))
         assertTrue(r.indexOf("avaliarSemInternet()") < r.indexOf("servicosAoVoltar()"))
         assertEquals("servicosAoVoltar() é a última linha do onResume", "",
-            r.substringAfter("servicosAoVoltar()").substringBefore("\n    }").substringAfter("\n", "").trim())
+            r.substringAfter("servicosAoVoltar()").substringBefore("\n}").substringAfter("\n", "").trim())
     }
 
     @Test fun asPartesGuardamAOrdemInterna() {

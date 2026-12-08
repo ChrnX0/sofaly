@@ -76,13 +76,12 @@ class HomeSplitGuardsTest {
     // home_split-4: trocar o lugar do clima busca na hora, sem a espera dos 5 min nem a trava de 2 min.
     @Test
     fun lugarNovoForcaABusca() {
-        val main = src("MainActivity.kt")
         val tarefas = src("HomeWeatherTasks.kt")
         val ouvinte = trecho(tarefas, "val ouvinteLocal =", 3)
         assertTrue(ouvinte.contains("buscaPorLugar") && !Regex("""\bclima\b""").containsMatchIn(ouvinte))
         val busca = trecho(tarefas, "val buscaPorLugar = Runnable", 1)
         assertTrue(busca.contains("ultimaBuscaClimaMs = 0L") && busca.contains("buscarClima()"))
-        assertTrue("onPause solta a busca pendente", trecho(main, "override fun onPause()", 40).contains("soltarPilulasEClima()") &&
+        assertTrue("onPause solta a busca pendente", trecho(src("HomeResumePause.kt"), "internal fun MainActivity.sairDaFrente()", 40).contains("soltarPilulasEClima()") &&
             trecho(src("HomeForegroundTasks.kt"), "internal fun MainActivity.soltarPilulasEClima()", 12).contains("ui.removeCallbacks(tarefasClima.buscaPorLugar)"))
     }
 
