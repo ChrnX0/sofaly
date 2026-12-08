@@ -33,12 +33,17 @@ class BootCurtainTest {
         assertEquals(0, p.windowAnimations)
     }
 
-    @Test fun semPermissaoDeSobreposicaoNaoPoeNada() {
+    @Test fun semPermissaoDeSobreposicaoNaoPoeNadaEAThreadTermina() {
         ShadowSettings.setCanDrawOverlays(false)
         BootCurtain.show(RuntimeEnvironment.getApplication())
-        val threads = Thread.getAllStackTraces().keys.map { it.name }
-        assertTrue("não deveria criar a thread da cortina: $threads", "cortina-boot" !in threads)
+        // A decisão roda na thread da cortina (começa no attachBaseContext); sem permissão ela sai sem janela.
+        val fim = System.currentTimeMillis() + 3_000
+        while ("cortina-boot" in nomes() && System.currentTimeMillis() < fim) Thread.sleep(20)
+        assertTrue("a thread da cortina deveria terminar: ${nomes()}", "cortina-boot" !in nomes())
+        BootCurtain.cancel()   // desistência depois do fim: não quebra
     }
+
+    private fun nomes() = Thread.getAllStackTraces().keys.map { it.name }
 
     @Test fun teto() {
         assertTrue(BootCurtain.TETO_MS in 8_000L..15_000L)

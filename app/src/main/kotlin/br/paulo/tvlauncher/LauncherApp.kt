@@ -70,12 +70,20 @@ class LauncherApp : Application() {
     override fun attachBaseContext(base: android.content.Context) {
         super.attachBaseContext(base)
         DebugStrictMode.install()
+        br.paulo.tvlauncher.observer.StartupTrace.marcar("app_attach")
+        // Cortina do boot (BootCurtain): o mais cedo possível, antes dos ContentProviders e do onCreate (v491728: postada
+        // no pedido cedo, chegou 0,7 s depois de o Google desenhar). Só no processo principal aberto no boot; o resto
+        // (permissão, 1ª vez no boot, janela) roda na thread dela.
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 28 && getProcessName() == base.packageName && bootNovo(base))
+                br.paulo.tvlauncher.home.BootCurtain.show(base)
+        } catch (e: Exception) { android.util.Log.w("TvLauncher.Cortina", "cortina do boot: $e") }
     }
 
     /** Processo aberto no boot? Relógio dentro da janela do boot e BOOT_COUNT lido (uma leitura do Settings, ~1 ms). */
-    private fun bootNovo(): Boolean =
+    private fun bootNovo(c: android.content.Context = this): Boolean =
         android.os.SystemClock.elapsedRealtime() < br.paulo.tvlauncher.home.HomeDesvio.JANELA_BOOT_MS &&
-            try { android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1) >= 0 }
+            try { android.provider.Settings.Global.getInt(c.contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1) >= 0 }
             catch (_: Exception) { false }
 
     override fun onCreate() {
@@ -120,7 +128,7 @@ class LauncherApp : Application() {
             // testes Robolectric (sem BOOT_COUNT) ela nem existe. Criada em todo onCreate, a suíte JVM ficou vermelha
             // (5 testes que esperam trabalho de fundo venceram o prazo, 08/12).
             if (bootNovo()) br.paulo.tvlauncher.Fundo.rodar("home-cedo") {
-                br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) { br.paulo.tvlauncher.home.BootCurtain.show(this) }
+                br.paulo.tvlauncher.home.Home.pedirCedoNoBoot(this) { br.paulo.tvlauncher.home.BootCurtain.cancel() }
             }
             // Boot: o serviço de teclas lê o marcador da devolução antes de pedir a HOME (Home.conferirFrente). Abrir a prefs
             // aqui começa a leitura do disco numa thread do sistema enquanto o resto do onCreate roda (não espera nada).
