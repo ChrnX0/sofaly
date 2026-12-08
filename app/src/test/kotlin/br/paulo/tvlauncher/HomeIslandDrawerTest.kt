@@ -25,8 +25,8 @@ class HomeIslandDrawerTest {
     }
 
     @Test fun asAsasAindaMontamAGaveta() {
-        val ilha = CodeSource.file("HomeIsland.kt").readText()
-        val asas = ilha.substringAfter("private fun MainActivity.montarAsas(").substringBefore("\n}")
+        // As asas saíram para HomeIslandWings.kt (refatoração G, 08/12/2026).
+        val asas = CodeSource.file("HomeIslandWings.kt").readText().substringAfter("internal fun MainActivity.montarAsas(").substringBefore("\n}")
         assertTrue("as asas não montam mais a gaveta", "montarGaveta(" in asas)
     }
 }

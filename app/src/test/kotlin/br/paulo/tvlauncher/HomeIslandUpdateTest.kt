@@ -6,7 +6,7 @@ import org.junit.Test
 
 /**
  * O que a Ilha mostra a cada leitura (fila, crescer, anúncio do leitor de tela, evento da vez, transições) mora em
- * HomeIslandUpdate.kt (refatoração G, 08/12/2026): HomeIsland.kt fica com a montagem da pílula e das asas e a leitura das
+ * HomeIslandUpdate.kt (refatoração G, 08/12/2026): HomeIsland.kt fica com a montagem da pílula (as asas em HomeIslandWings.kt) e a leitura das
  * fontes. Guarda contra a atualização voltar a se espalhar pelos dois arquivos.
  */
 class HomeIslandUpdateTest {
