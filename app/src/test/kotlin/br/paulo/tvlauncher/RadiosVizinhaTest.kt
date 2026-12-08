@@ -38,7 +38,7 @@ class RadiosVizinhaTest {
     }
 
     @Test fun teclaSoEhEngolidaParaANossaRadioComFocoNaPilula() {
-        val src = CodeSource.file("HomeKeys.kt")
+        val src = CodeSource.file("HomeKeys.kt").readText()
         assertTrue(src.contains("zapearRadio(event)"))
         assertTrue(src.contains("tipoNosso != \"radio\""))
         assertTrue(src.contains("tocando.pilula.hasFocus()"))
