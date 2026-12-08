@@ -452,6 +452,7 @@ Lbr/paulo/tvlauncher/home/CruzLogica$Tecla;
 Lbr/paulo/tvlauncher/home/BarraIlha;
 Lbr/paulo/tvlauncher/home/BarraIlha$Tipo;
 Lbr/paulo/tvlauncher/home/HomeIslandKt;
+Lbr/paulo/tvlauncher/home/HomeIslandDrawerKt;
 Lbr/paulo/tvlauncher/home/HomeIslandKt$falaNaHora$1;
 Lkotlin/sequences/GeneratorSequence$iterator$1;
 Lbr/paulo/tvlauncher/home/CambioGlyph;
