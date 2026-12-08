@@ -327,7 +327,7 @@ internal fun MainActivity.atualizarCruz() {
     capasDaHome.paraVer?.takeIf { continuarCruz.temVod }?.let { pv ->
         assistir += HomeCruz.Item("paraver", getString(R.string.cruz_paraver),
             CruzLogica.linhas(pv.titulo, getString(R.string.cruz_paraver_n, pv.total)),
-            icCruz("filmes", IconeCruz.Tipo.FILMES), { abrirCatalogo(if (pv.serie) SeriesActivity::class.java else FilmesActivity::class.java, paraVer = true) })
+            icCruz("paraver", IconeCruz.Tipo.SOFA), { abrirCatalogo(if (pv.serie) SeriesActivity::class.java else FilmesActivity::class.java, paraVer = true) })
     }
     val pendrives = pendrivesCruz()
     assistir += HomeCruz.Item("rede", getString(R.string.home_card_rede),
