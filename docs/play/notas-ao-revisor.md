@@ -24,7 +24,8 @@ podcast transcripts and Pro weather to their providers (keys stay server-side); 
   and "Alarms & reminders". Pairing needs the person to open Developer options and type the 6-digit code on Sofaly's
   own keypad (this build never reads it from the Settings screen); the code never leaves the TV.
 - Not in this build: installing APKs (no `REQUEST_INSTALL_PACKAGES`, no `pm install`), self-update (the store updates
-  Sofaly), freezing other apps.
+  Sofaly), freezing other apps through the shell (`pm disable-user`). Only when Sofaly is the Device Owner can the person
+  hide an app with the official `DevicePolicyManager.setApplicationHidden`, reversible from the same menu.
 
 **3. Device Owner (optional, only set by the person through ADB / setup)**
 - Why: kiosk-style "simple mode" for an older relative: hide apps, keep Sofaly as HOME, always-on VPN for parental DNS.
