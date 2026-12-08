@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
+<resources>
+    <string name="dd_titulo">Device Owner 권한을 앱에 위임</string>
+    <string name="dd_titulo_det">선택한 앱에 Android 자체 위임 방식으로 Device Owner의 앱 관리 권한을 넘깁니다. PIN을 요청합니다.</string>
+    <string name="dd_sub">앱을 누르면 권한을 위임하거나 회수합니다.</string>
+    <string name="dd_delegado">위임됨</string>
+    <string name="dd_livre">위임 안 됨</string>
+    <string name="dd_sem_dono">이 TV에서는 Sofaly가 Device Owner가 아니어서 위임할 것이 없습니다.</string>
+    <string name="dd_falhou">Android가 변경을 거부했습니다.</string>
+</resources>

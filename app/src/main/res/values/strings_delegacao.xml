@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
+<resources>
+    <string name="dd_titulo">Delegate Device Owner scopes to an app</string>
+    <string name="dd_titulo_det">Passes app-management scopes of the Device Owner to an app you choose, using Android\'s own delegation. Asks for the PIN.</string>
+    <string name="dd_sub">Tap an app to delegate or take back its scopes.</string>
+    <string name="dd_delegado">delegated</string>
+    <string name="dd_livre">not delegated</string>
+    <string name="dd_sem_dono">This TV does not have Sofaly as Device Owner, so there is nothing to delegate.</string>
+    <string name="dd_falhou">Android refused the change.</string>
+</resources>

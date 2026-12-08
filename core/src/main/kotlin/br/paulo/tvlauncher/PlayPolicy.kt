@@ -76,6 +76,8 @@ object PlayPolicy {
         DEVICE_OWNER_TRICK,
         /** Ligar o app Shizuku OFICIAL pelo nosso shell (OfficialShizuku): sem servidor nosso, só a partida, depois do PIN. */
         OFFICIAL_SHIZUKU_START,
+        /** Delegar escopos do Device Owner a um app pelo `setDelegatedScopes` do Android (DelegacaoDono), depois do PIN. */
+        DELEGATE_OWNER_SCOPES,
     }
 
     /**
@@ -96,9 +98,11 @@ object PlayPolicy {
      *  - OFFICIAL_CATALOG: TV ao vivo OFICIAL por país: a live que a própria emissora publica, tocada no player embutido
      *    do YouTube (IFrame API, nada por cima do vídeo), sem redistribuir sinal; nenhum conteúdo nosso nem de lista de
      *    terceiro. Paulo, 07/12/2026: Play completa. Sem regra da Play que o proíba achada; não verifiquei com a revisão.
+     *  - DELEGATE_OWNER_SCOPES: no lugar do servidor Dhizuku (LEND_POWERS, fora da Play), o Device Owner delega a um app
+     *    escolhido, pelo mecanismo oficial do Android, só escopos de gestão de apps (DelegacaoDono); a pessoa escolhe e revoga.
      */
     val KEPT_ON_PLAY = setOf(Power.READ_PAIRING_CODE, Power.DEVICE_OWNER_TRICK, Power.LIVE_TV_LISTS, Power.OFFICIAL_SHIZUKU_START,
-        Power.OFFICIAL_CATALOG)
+        Power.OFFICIAL_CATALOG, Power.DELEGATE_OWNER_SCOPES)
 
     /**
      * Versão RESERVA da Play (07/12/2026, riscos-play-completo.md item 16): o build `-Pplay -PplayReserva` tira as listas

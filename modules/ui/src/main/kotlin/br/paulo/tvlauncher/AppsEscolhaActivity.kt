@@ -18,6 +18,7 @@ import br.paulo.tvlauncher.settings.VigiaDesfazer
  *  - [MODO_OCULTOS]: o que aparece na tela inicial. Substitui o card "Ocultos (N)" que ficava na HOME (o dono achou
  *    estranho um card escrito "oculto" na tela inicial). Os ocultos vêm primeiro.
  *  - [MODO_VISITA]: os apps que somem no modo visita (antes era uma lista longa aberta dentro das Configurações).
+ *  - [MODO_DELEGAR]: a pessoa passa a um app os escopos de gestão do Device Owner (e tira); só com o Sofaly como dono.
  *  - [MODO_JOGOS]: quais apps moram no card Jogos (14/11/2026): para o app de jogo que o launcher não reconheceu sozinho,
  *    ou para tirar um que não é jogo. Os do card vêm primeiro.
  * A lista de apps (PackageManager) é lida fora da thread da tela.
@@ -30,6 +31,11 @@ class AppsEscolhaActivity : Activity() {
         const val MODO_JOGOS = "jogos"
         /** Modo hóspede (degrau 2): os apps que a limpeza da saída apaga (ModoHospede). */
         const val MODO_HOSPEDE = "hospede"
+        /** Play completa (07/12/2026): delegar escopos do Device Owner a um app (DelegacaoDono); entra pelo PIN. */
+        const val MODO_DELEGAR = "delegar"
+        /** Até quando (SystemClock.elapsedRealtime) o PIN que abriu a lista de delegação ainda vale; só para DELEGAR (tirar é sempre livre). */
+        const val EXTRA_PIN_ATE = "pin_ate"
+        const val PIN_DELEGAR_MS = 2 * 60_000L
     }
 
     private lateinit var coluna: LinearLayout
@@ -46,6 +52,7 @@ class AppsEscolhaActivity : Activity() {
         val (raiz, col) = when (modo) {
             MODO_JOGOS -> Estilo.telaLista(this, getString(R.string.jogos_escolher), getString(R.string.jogos_escolher_sub))
             MODO_HOSPEDE -> Estilo.telaLista(this, getString(R.string.hos_apps), getString(R.string.hos_apps_sub))
+            MODO_DELEGAR -> Estilo.telaLista(this, getString(R.string.dd_titulo), getString(R.string.dd_sub))
             else -> Estilo.telaLista(this, getString(if (visita) R.string.cl_apps_visita else R.string.oc_titulo),
                 getString(if (visita) R.string.cfg2_apps_visita_sub else R.string.oc_subtitulo))
         }
@@ -79,12 +86,21 @@ class AppsEscolhaActivity : Activity() {
     private fun marcado(pacote: String): Boolean = when (modo) {
         MODO_VISITA -> ModoVisita.escondeNaVisita(this, pacote)
         MODO_HOSPEDE -> pacote in hospede
+        MODO_DELEGAR -> br.paulo.tvlauncher.privilege.DelegacaoDono.delegado(this, pacote)
         MODO_JOGOS -> JogosTv.ehJogo(this, pacote)
         else -> pacote in Organizacao.ocultos(this)
     }
 
     private fun alternar(pacote: String) {
-        if (modo == MODO_JOGOS) JogosTv.escolher(this, pacote, if (marcado(pacote)) Jogos.FORA else Jogos.grupo(pacote, emptyMap()).name)
+        if (modo == MODO_DELEGAR) {
+            val d = br.paulo.tvlauncher.privilege.DelegacaoDono
+            // Delegar pede o PIN a cada abertura da lista: passado o prazo, fecha e a pessoa volta ao PIN. Tirar nunca pede.
+            if (!marcado(pacote) && android.os.SystemClock.elapsedRealtime() > intent.getLongExtra(EXTRA_PIN_ATE, 0L)) { finish(); return }
+            val r = if (marcado(pacote)) d.revogar(this, pacote) else d.delegar(this, pacote)
+            if (r != br.paulo.tvlauncher.privilege.DelegacaoDono.Resultado.FEITO) android.widget.Toast.makeText(this, getString(
+                if (r == br.paulo.tvlauncher.privilege.DelegacaoDono.Resultado.SEM_DONO) R.string.dd_sem_dono else R.string.dd_falhou), android.widget.Toast.LENGTH_LONG).show()
+        }
+        else if (modo == MODO_JOGOS) JogosTv.escolher(this, pacote, if (marcado(pacote)) Jogos.FORA else Jogos.grupo(pacote, emptyMap()).name)
         else if (modo == MODO_VISITA) ModoVisita.alternar(this, pacote)
         else if (modo == MODO_HOSPEDE) { if (ModoHospede.alternarApp(this, pacote)) hospede.add(pacote) else hospede.remove(pacote) }
         else if (pacote in Organizacao.ocultos(this)) Organizacao.mostrar(this, pacote) else Organizacao.ocultar(this, pacote)
@@ -93,7 +109,7 @@ class AppsEscolhaActivity : Activity() {
     private fun montar(apps: List<Pair<String, String>>) {
         coluna.removeAllViews()
         // Ocultos primeiro: quem abre esta tela quase sempre quer achar um que sumiu.
-        val ordem = if (modo == MODO_OCULTOS || modo == MODO_JOGOS) apps.sortedByDescending { marcado(it.first) } else apps
+        val ordem = if (modo == MODO_OCULTOS || modo == MODO_JOGOS || modo == MODO_DELEGAR) apps.sortedByDescending { marcado(it.first) } else apps
         for ((pacote, nome) in ordem) {
             val texto = {
                 "$nome: " + getString(when {
@@ -101,6 +117,7 @@ class AppsEscolhaActivity : Activity() {
                     modo == MODO_VISITA -> if (marcado(pacote)) R.string.cfg2_some_visita else R.string.cfg2_fica_visita
                     // Modo hóspede (Revisão 04/12/2026, item 174): caía nos rótulos de esconder ("Netflix: escondido").
                     modo == MODO_HOSPEDE -> if (marcado(pacote)) R.string.hos_app_limpa else R.string.hos_app_fica
+                    modo == MODO_DELEGAR -> if (marcado(pacote)) R.string.dd_delegado else R.string.dd_livre
                     marcado(pacote) -> R.string.oc_oculto
                     else -> R.string.oc_aparece
                 })

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
+<resources>
+    <string name="dd_titulo">Deleagă permisiunile Device Owner unei aplicații</string>
+    <string name="dd_titulo_det">Dă unei aplicații alese de tine permisiuni de gestionare a aplicațiilor ale Device Owner, prin delegarea proprie Android. Cere PIN-ul.</string>
+    <string name="dd_sub">Atinge o aplicație pentru a-i delega sau retrage permisiunile.</string>
+    <string name="dd_delegado">delegat</string>
+    <string name="dd_livre">nedelegat</string>
+    <string name="dd_sem_dono">Pe acest televizor Sofaly nu este Device Owner, deci nu e nimic de delegat.</string>
+    <string name="dd_falhou">Android a refuzat modificarea.</string>
+</resources>

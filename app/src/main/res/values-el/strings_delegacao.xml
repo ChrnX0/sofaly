@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
+<resources>
+    <string name="dd_titulo">Ανάθεση δικαιωμάτων Device Owner σε εφαρμογή</string>
+    <string name="dd_titulo_det">Δίνει σε εφαρμογή της επιλογής σας δικαιώματα διαχείρισης εφαρμογών του Device Owner, μέσω της δικής του ανάθεσης του Android. Ζητά το PIN.</string>
+    <string name="dd_sub">Πατήστε μια εφαρμογή για να αναθέσετε ή να αφαιρέσετε τα δικαιώματά της.</string>
+    <string name="dd_delegado">ανατέθηκε</string>
+    <string name="dd_livre">δεν ανατέθηκε</string>
+    <string name="dd_sem_dono">Σε αυτή την τηλεόραση το Sofaly δεν είναι Device Owner, οπότε δεν υπάρχει τι να ανατεθεί.</string>
+    <string name="dd_falhou">Το Android απέρριψε την αλλαγή.</string>
+</resources>
