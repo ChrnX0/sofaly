@@ -91,7 +91,7 @@ internal fun MainActivity.preencherContinuar() {
         val ultimo = if (temTv) PlayerArmazem.ultimo(this)?.takeIf { ultimoLiberado(it) }?.let { programasDeAgora(it) } else null
         // Séries e Filmes: conta Xtream, ou lista M3U que traz filmes/episódios (ideia 26). fontes() decifra: fora da tela.
         val temVod = temTv && PlayerCarga.temVod(this)
-        cruzInfantil = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(false)
+        continuarCruz.infantil = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(false)
         gravandoTv = if (temTv) Gravacoes.resumoParaHome(this) else null
         // Os "apps recentes" saíram desta linha (10/11/2026, dono: "por que esses cards repetem os apps de baixo?").
         // A linha de apps já vem ordenada por uso recente, então os 4 recentes eram sempre os 4 primeiros apps de
@@ -231,8 +231,8 @@ internal fun MainActivity.ultimoLiberado(u: PlayerArmazem.Ultimo): Boolean {
 
 /** O que preencherContinuar leu (TV, Séries/Filmes, último canal) chega à cruz, na thread da tela. */
 internal fun MainActivity.desenharContinuar(temTv: Boolean, temVod: Boolean, ultimo: PlayerArmazem.Ultimo?, ultimoEm: Long) {
-    ultimoTv = ultimo; cruzTemTv = temTv; cruzTemVod = temVod; cruzContinuarLido = true
+    continuarCruz.ultimoTv = ultimo; continuarCruz.temTv = temTv; continuarCruz.temVod = temVod; continuarCruz.lido = true
     // Quando a TV foi vista por último (o player regrava o ultimo.json a cada troca de canal): ordena o Continuar de Assistir.
-    ultimoTvEm = ultimoEm
+    continuarCruz.ultimoTvEm = ultimoEm
     atualizarCruz()
 }

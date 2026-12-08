@@ -79,8 +79,6 @@ import br.paulo.tvlauncher.home.voltarDuplo
 import br.paulo.tvlauncher.home.descansarAgora
 import br.paulo.tvlauncher.home.EXTRA_DESCANSAR
 import br.paulo.tvlauncher.listen.BarrasSom
-import br.paulo.tvlauncher.listen.Podcasts
-import br.paulo.tvlauncher.listen.Radios
 import br.paulo.tvlauncher.network.AcordarComLg
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Dns
@@ -622,11 +620,9 @@ class MainActivity : Activity() {
 
     internal val pilulas = br.paulo.tvlauncher.home.HomePillViews()   // as pílulas do topo, ver HomePillViews
     @Volatile internal var gravandoTv: String? = null   // "Globo até 22:05" enquanto grava (Gravacoes.resumoParaHome)
-    internal var ultimoTvEm = 0L
     /** Cartões que os outros apps publicam (AppChannels), lidos com o Continuar; e a vitrine da proposta B. */
     @Volatile internal var cartoesApps: List<br.paulo.tvlauncher.home.AppChannels.Card> = emptyList()
     internal var vitrine: br.paulo.tvlauncher.home.AppShowcase? = null
-    internal var ultimoTv: PlayerArmazem.Ultimo? = null   // último canal + programas (lido no onResume, em preencherContinuar)
 
     /** Atualiza o "⏱ 4:32" a cada segundo enquanto a HOME está na frente e há timer; some quando não há. */
     internal val tarefaTimer = object : Runnable {
@@ -799,12 +795,8 @@ class MainActivity : Activity() {
             // O jeito do descanso escolhido (ilha, AC2 de padrão) também na home que escurece, que é o descanso de verdade.
             ilha = { br.paulo.tvlauncher.screensaver.SleepingHome(this).let { s -> s.montarIlhaSobreHome()?.let { it to { s.soltar() } } } })
     }
-    internal var cruzTemTv = false
-    internal var cruzTemVod = false
-    /** Modo infantil (lido fora da tela no preencherContinuar): o card da TV ao vivo oficial some (caça 02/12/2026). */
-    @Volatile internal var cruzInfantil = false
-    /** A 1ª leitura do player chegou (sem ela a cruz montaria sem a TV e pularia de lugar logo depois). */
-    internal var cruzContinuarLido = false
+    /** O que o Continuar da cruz leu (TV, VOD, rádio, podcast, mídia). Ver [br.paulo.tvlauncher.home.HomeCrossContinue]. */
+    internal val continuarCruz = br.paulo.tvlauncher.home.HomeCrossContinue()
     /** Os ícones da cruz já feitos (conjunto, por lugar, por app). Ver [br.paulo.tvlauncher.home.HomeCrossIconCache]. */
     internal val iconesDaCruz = br.paulo.tvlauncher.home.HomeCrossIconCache(this)
 
@@ -882,12 +874,6 @@ class MainActivity : Activity() {
 
     // ------------------------------------------------------------------ Continuar e Jogar da cruz (18/11/2026)
 
-    @Volatile internal var radioCruz: Pair<Radios.Radio, Long>? = null
-    @Volatile internal var podcastCruz: Podcasts.Posicao? = null
-    @Volatile internal var midiaCruz: List<br.paulo.tvlauncher.home.HomeContinue.Media> = emptyList()
-    /** O último título de cada app de mídia (para a linha de baixo do app na cruz) e quantos podcasts você segue. */
-    @Volatile internal var midiaPorApp: Map<String, MidiaRecente.Registro> = emptyMap()
-    @Volatile internal var assinadosCruz = 0
 
     // ---- linhas de informação da cruz (dono, 18/11/2026: "a regra da TV em toda a HOME"; CruzLogica.linhas)
 

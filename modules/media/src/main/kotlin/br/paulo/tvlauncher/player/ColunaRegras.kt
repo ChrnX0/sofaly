@@ -10,6 +10,15 @@ package br.paulo.tvlauncher.player
  */
 object ColunaRegras {
 
+    /**
+     * VOLTAR em Filmes/Séries: só leva o foco à coluna quando ele está no lado direito (grade, pílulas, faixa do servidor);
+     * em qualquer outro caso (foco em lugar nenhum, já na coluna, coluna vazia) a tela fecha. Antes bastava "fora da
+     * coluna": com o foco perdido (a conta que junta as versões refaz a coluna depois do 1º VOLTAR) cada VOLTAR seguinte
+     * mandava o foco de volta à coluna e era engolido (VoltarSaiDeTodaTelaTest, FilmesActivity "foco em null", 07/12/2026).
+     */
+    fun voltarVaiParaColuna(focoNaDireita: Boolean, colunaTemFoco: Boolean, colunaTemItens: Boolean): Boolean =
+        focoNaDireita && !colunaTemFoco && colunaTemItens
+
     /** Ordena (grupo, contagem) pelo nome exibido, sem acento e sem caixa. Grupo sem nome ("Outros") vai por último. */
     fun ordenarAZ(grupos: List<Pair<String, Int>>): List<Pair<String, Int>> {
         val (semNome, comNome) = grupos.partition { it.first.isBlank() }
