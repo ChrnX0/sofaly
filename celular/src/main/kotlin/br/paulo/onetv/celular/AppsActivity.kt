@@ -21,6 +21,8 @@ class AppsActivity : Activity() {
     private lateinit var situacao: TextView
     private lateinit var corpo: LinearLayout
     private var todos: List<AppsRegras.App> = emptyList()
+    /** O que está digitado na busca: a rotação recria a tela, devolve o texto ao campo (pelo id) e a lista tem de respeitá-lo. */
+    private var termo = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,12 +36,13 @@ class AppsActivity : Activity() {
         }
         raiz.addView(Visual.texto(this, getString(R.string.cel_ctrl_apps), 24f, negrito = true))
         val busca = EditText(this).apply {
+            id = R.id.cel_apps_busca
             hint = getString(R.string.cel_apps_buscar); setSingleLine()
             setTextColor(Visual.TEXTO); setHintTextColor(Visual.TEXTO_2); textSize = 18f
             background = Visual.cartao(this@AppsActivity)
             val p = Visual.dp(this@AppsActivity, 14); setPadding(p, p, p, p)
             addTextChangedListener(object : TextWatcher {
-                override fun afterTextChanged(s: Editable?) { mostrar(s?.toString().orEmpty()) }
+                override fun afterTextChanged(s: Editable?) { termo = s?.toString().orEmpty(); mostrar(termo) }
                 override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
                 override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             })
@@ -66,7 +69,7 @@ class AppsActivity : Activity() {
                 r.codigo == 401 -> entrar()
                 else -> getString(R.string.cel_apps_so_em_casa)
             }
-            mostrar("")
+            mostrar(termo)
         }
     }
 
