@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">มอบสิทธิ์ Device Owner ให้แอป</string>
-    <string name="dd_titulo_det">มอบสิทธิ์จัดการแอปของ Device Owner ให้แอปที่คุณเลือก ผ่านการมอบสิทธิ์ของ Android เอง จะขอ PIN</string>
+    <string name="dd_titulo_det">มอบสิทธิ์เจ้าของของทีวีเครื่องนี้บางส่วนสำหรับจัดการแอปให้แอปที่คุณเลือก ตามวิธีที่ Android เองอนุญาต จะขอ PIN</string>
     <string name="dd_sub">แตะแอปเพื่อมอบสิทธิ์หรือเรียกคืนสิทธิ์</string>
     <string name="dd_delegado">มอบสิทธิ์แล้ว</string>
     <string name="dd_livre">ยังไม่ได้มอบสิทธิ์</string>

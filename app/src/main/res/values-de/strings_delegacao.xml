@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Device-Owner-Bereiche an eine App delegieren</string>
-    <string name="dd_titulo_det">Gibt einer von dir gewählten App Bereiche der App-Verwaltung des Device Owners, über die Delegierung von Android selbst. Fragt nach der PIN.</string>
+    <string name="dd_titulo_det">Gibt einer von dir gewählten App einen Teil der Eigentümerrechte dieses Fernsehers für die App-Verwaltung, so wie Android es selbst erlaubt. Fragt nach der PIN.</string>
     <string name="dd_sub">Tippe auf eine App, um ihre Bereiche zu delegieren oder zurückzunehmen.</string>
     <string name="dd_delegado">delegiert</string>
     <string name="dd_livre">nicht delegiert</string>

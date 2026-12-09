@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">경보가 울렸어요</string>
     <string name="casa_aviso_alarme_det">집 경보가 울렸어요</string>
     <string name="casa_aviso_dlg_titulo">다른 앱 위에 표시되는 보안 알림</string>
-    <string name="casa_aviso_dlg_corpo">이 알림은 영화를 포함해 보고 있는 화면 위에 표시되고 소리가 납니다. 접근성 서비스가 켜져 있고 웹 패널에서 Home Assistant 센서를 골라야 작동합니다. 여기서 언제든 끌 수 있습니다.</string>
+    <string name="casa_aviso_dlg_corpo">이 알림은 영화를 포함해 보고 있는 모든 화면 위에 표시되고 소리가 납니다. 접근성 서비스가 켜져 있고 웹 패널에서 Home Assistant 센서를 골라야 합니다. 여기서 언제든 끌 수 있습니다.</string>
     <string name="casa_aviso_dlg_ligar">켜기</string>
 </resources>

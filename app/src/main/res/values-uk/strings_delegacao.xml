@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Делегувати права Device Owner застосунку</string>
-    <string name="dd_titulo_det">Передає вибраному застосунку права Device Owner на керування застосунками через власне делегування Android. Запросить PIN-код.</string>
+    <string name="dd_titulo_det">Дає вибраному вами застосунку частину прав власника цього телевізора для керування застосунками, як це дозволяє сам Android. Запитає PIN-код.</string>
     <string name="dd_sub">Натисніть застосунок, щоб делегувати або забрати його права.</string>
     <string name="dd_delegado">делеговано</string>
     <string name="dd_livre">не делеговано</string>

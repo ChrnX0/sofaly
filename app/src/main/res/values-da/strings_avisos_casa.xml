@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarmen er udløst</string>
     <string name="casa_aviso_alarme_det">Husalarmen gik</string>
     <string name="casa_aviso_dlg_titulo">Sikkerhedsadvarsler over andre apps</string>
-    <string name="casa_aviso_dlg_corpo">Advarslen vises over det, du ser, også en film, og afspiller en lyd. Den virker kun med tilgængelighedstjenesten slået til og en Home Assistant-sensor valgt i webpanelet. Du kan slå den fra her når som helst.</string>
+    <string name="casa_aviso_dlg_corpo">Denne advarsel vises oven på alt, du ser, også en film, og afspiller en lyd. Den kræver, at tilgængelighedstjenesten er slået til, og en Home Assistant-sensor valgt i webpanelet. Du kan slå den fra her når som helst.</string>
     <string name="casa_aviso_dlg_ligar">Slå til</string>
 </resources>

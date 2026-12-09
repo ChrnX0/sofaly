@@ -2,7 +2,7 @@
 <!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
 <resources>
     <string name="osh_titulo">تشغيل Shizuku (التطبيق الرسمي)</string>
-    <string name="osh_titulo_det">يشغّل تطبيق Shizuku عبر تصحيح الأخطاء الخاص بهذا التلفزيون ليتمكن غيره من التطبيقات من طلب الوصول عبر Shizuku. افتح تطبيق Shizuku مرة واحدة أولاً. يطلب رمز PIN.</string>
+    <string name="osh_titulo_det">يشغّل تطبيق Shizuku عبر تصحيح الأخطاء اللاسلكي الخاص بهذا التلفاز، حتى تتمكن تطبيقات أخرى من طلب الوصول منه. افتح تطبيق Shizuku مرة واحدة أولاً. يطلب رمز PIN.</string>
     <string name="osh_sem_app">تطبيق Shizuku غير مثبّت. نزّله من متجر Play.</string>
     <string name="osh_sem_script">افتح تطبيق Shizuku مرة واحدة ثم أعد المحاولة.</string>
     <string name="osh_sem_shell">لا يوجد اتصال لتصحيح الأخطاء بعد. اقرن التلفزيون أولاً.</string>

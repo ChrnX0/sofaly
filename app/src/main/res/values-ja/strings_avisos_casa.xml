@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">アラームが作動しました</string>
     <string name="casa_aviso_alarme_det">ホームアラームが作動しました</string>
     <string name="casa_aviso_dlg_titulo">他のアプリの上に表示するセキュリティ通知</string>
-    <string name="casa_aviso_dlg_corpo">この通知は、映画を含め見ているものの上に表示され、音が鳴ります。ユーザー補助サービスがオンで、ウェブパネルで Home Assistant のセンサーを選んでいる場合のみ動作します。ここからいつでもオフにできます。</string>
+    <string name="casa_aviso_dlg_corpo">この通知は、映画を含め、見ているものの上に表示され、音が鳴ります。アクセシビリティサービスをオンにし、ウェブパネルで Home Assistant のセンサーを選んでおく必要があります。ここでいつでもオフにできます。</string>
     <string name="casa_aviso_dlg_ligar">オンにする</string>
 </resources>

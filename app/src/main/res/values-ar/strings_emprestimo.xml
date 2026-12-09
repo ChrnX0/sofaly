@@ -16,7 +16,7 @@
     <string name="emp_pin_titulo">رمز PIN للوحة للسماح</string>
     <string name="emp_sem_pin">عيّن رمز PIN للوحة أولًا (الإعدادات، لوحة الويب).</string>
     <string name="emd_titulo">إعارة تحكم المالك لتطبيقات أخرى (Dhizuku)</string>
-    <string name="emd_titulo_det">تستخدم التطبيقات المصممة لـ Dhizuku تحكم المالك الخاص بالمشغّل. كل تطبيق يطلب على التلفاز مع رمز PIN. مع «سماح» لا يستطيع أي منها إزالة المشغّل كمالك أو مسح التلفاز؛ ومع «الصلاحية الكاملة» يستطيع.</string>
+    <string name="emd_titulo_det">يتيح للتطبيقات المصممة لـ Dhizuku استخدام صلاحيات المالك في هذا التلفاز. كل تطبيق يطلب على التلفاز مع رمز PIN. مع «سماح» لا يستطيع أي منها إزالة Sofaly كمالك أو مسح التلفاز؛ ومع «صلاحية كاملة» يستطيع.</string>
     <string name="emd_ligado">مفعّل</string>
     <string name="emd_sem_dono">المشغّل ليس مالك (Device Owner) هذا التلفاز، لذا لا يوجد ما يُعار.</string>
     <string name="emd_pedido_titulo">هل تسمح لـ %1$s باستخدام تحكم المالك الخاص بالمشغّل؟</string>

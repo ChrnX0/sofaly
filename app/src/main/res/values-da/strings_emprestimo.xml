@@ -17,7 +17,7 @@
     <string name="emp_sem_pin">Angiv først panelets PIN-kode (Indstillinger, Webpanel).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
     <string name="emd_titulo">Udlån ejerkontrol til andre apps (Dhizuku)</string>
-    <string name="emd_titulo_det">Apps lavet til Dhizuku bruger launcherens ejerkontrol. Hver app spørger på tv\'et, med PIN-koden. Med „Tillad“ kan ingen fjerne launcheren som ejer eller slette tv\'et; med „Fuld magt“ kan den.</string>
+    <string name="emd_titulo_det">Lader apps lavet til Dhizuku bruge dette tv’s ejerrettigheder. Hver app spørger på tv’et med PIN-koden. Med “Tillad” kan ingen fjerne Sofaly som ejer eller slette tv’et; med “Fuld magt” kan den det.</string>
     <string name="emd_ligado">Til</string>
     <string name="emd_sem_dono">Launcheren er ikke ejer (Device Owner) af dette tv, så der er intet at udlåne.</string>
     <string name="emd_pedido_titulo">Tillade %1$s at bruge launcherens ejerkontrol?</string>

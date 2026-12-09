@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">انطلق الإنذار</string>
     <string name="casa_aviso_alarme_det">انطلق إنذار المنزل</string>
     <string name="casa_aviso_dlg_titulo">تنبيهات الأمان فوق التطبيقات الأخرى</string>
-    <string name="casa_aviso_dlg_corpo">يظهر هذا التنبيه فوق ما تشاهده، حتى الفيلم، ويصدر صوتًا. لا يعمل إلا مع تشغيل خدمة إمكانية الوصول واختيار حساس Home Assistant في لوحة الويب. يمكنك إيقافه من هنا في أي وقت.</string>
+    <string name="casa_aviso_dlg_corpo">يظهر هذا التنبيه فوق كل ما تشاهده، حتى الفيلم، ويشغّل صوتاً. يحتاج إلى تشغيل خدمة إمكانية الوصول وإلى مستشعر Home Assistant مختار في لوحة الويب. يمكنك إيقافه هنا في أي وقت.</string>
     <string name="casa_aviso_dlg_ligar">تشغيل</string>
 </resources>

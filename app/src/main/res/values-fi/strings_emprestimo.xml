@@ -17,7 +17,7 @@
     <string name="emp_sem_pin">Aseta ensin paneelin PIN (Asetukset, Verkkopaneeli).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
     <string name="emd_titulo">Lainaa omistajan hallintaa muille sovelluksille (Dhizuku)</string>
-    <string name="emd_titulo_det">Dhizukua varten tehdyt sovellukset käyttävät launcherin omistajan hallintaa. Jokainen sovellus kysyy TV:ssä PIN-koodin kanssa. ”Salli”-valinnalla mikään ei voi poistaa launcheria omistajana eikä tyhjentää TV:tä; ”Täydellä vallalla” voi.</string>
+    <string name="emd_titulo_det">Antaa Dhizukua varten tehtyjen sovellusten käyttää tämän television omistajan oikeuksia. Jokainen sovellus kysyy televisiossa PIN-koodilla. Valinnalla “Salli” mikään ei voi poistaa Sofalyä omistajana tai tyhjentää televisiota; valinnalla “Täydet oikeudet” voi.</string>
     <string name="emd_ligado">Päällä</string>
     <string name="emd_sem_dono">Launcher ei ole tämän TV:n omistaja (Device Owner), joten lainattavaa ei ole.</string>
     <string name="emd_pedido_titulo">Sallitaanko sovelluksen %1$s käyttää launcherin omistajan hallintaa?</string>

@@ -2,7 +2,7 @@
 <!-- Ligar o Shizuku oficial pelo nosso shell (Play completa, 07/12/2026): OfficialShizuku. -->
 <resources>
     <string name="osh_titulo">Démarrer Shizuku (appli officielle)</string>
-    <string name="osh_titulo_det">Démarre l\'appli Shizuku via le débogage propre à cette TV, pour que d\'autres applis puissent demander l\'accès à Shizuku. Ouvrez d\'abord l\'appli Shizuku une fois. Demande le code PIN.</string>
+    <string name="osh_titulo_det">Démarre l’appli Shizuku via le débogage Wi-Fi propre à cette TV, pour que d’autres applis puissent lui demander l’accès. Ouvrez d’abord l’appli Shizuku une fois. Demande le PIN.</string>
     <string name="osh_sem_app">L\'appli Shizuku n\'est pas installée. Téléchargez-la sur le Play Store.</string>
     <string name="osh_sem_script">Ouvrez l\'appli Shizuku une fois, puis réessayez.</string>
     <string name="osh_sem_shell">Pas encore de connexion de débogage. Associez d\'abord la TV.</string>

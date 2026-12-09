@@ -17,7 +17,7 @@
     <string name="emp_sem_pin">ตั้ง PIN ของแผงควบคุมก่อน (การตั้งค่า, แผงควบคุมเว็บ)</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
     <string name="emd_titulo">ให้แอปอื่นยืมสิทธิ์ผู้ดูแลอุปกรณ์ (Dhizuku)</string>
-    <string name="emd_titulo_det">แอปที่สร้างสำหรับ Dhizuku ใช้สิทธิ์ผู้ดูแลอุปกรณ์ของ Launcher แต่ละแอปจะถามบนทีวีพร้อม PIN เมื่อเลือก “อนุญาต” จะไม่มีแอปใดนำ Launcher ออกจากการเป็นผู้ดูแลหรือล้างข้อมูลทีวีได้ เมื่อเลือก “สิทธิ์เต็ม” จะทำได้</string>
+    <string name="emd_titulo_det">ให้แอปที่สร้างสำหรับ Dhizuku ใช้สิทธิ์เจ้าของของทีวีเครื่องนี้ แต่ละแอปจะถามบนทีวีพร้อม PIN ถ้าเลือก “อนุญาต” จะไม่มีแอปไหนถอด Sofaly ออกจากการเป็นเจ้าของหรือล้างทีวีได้ แต่ถ้าเลือก “สิทธิ์เต็ม” ทำได้</string>
     <string name="emd_ligado">เปิด</string>
     <string name="emd_sem_dono">Launcher ไม่ได้เป็นผู้ดูแล (Device Owner) ของทีวีนี้ จึงไม่มีอะไรให้ยืม</string>
     <string name="emd_pedido_titulo">อนุญาตให้ %1$s ใช้สิทธิ์ผู้ดูแลอุปกรณ์ของ Launcher ไหม</string>

@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Device Owner के अधिकार किसी ऐप को सौंपें</string>
-    <string name="dd_titulo_det">आपके चुने ऐप को Device Owner के ऐप-प्रबंधन अधिकार Android की अपनी डेलीगेशन से सौंपता है। PIN माँगता है।</string>
+    <string name="dd_titulo_det">आपके चुने ऐप को ऐप मैनेज करने के लिए इस TV के मालिक वाले अधिकारों का एक हिस्सा देता है, जैसे Android खुद इजाज़त देता है। PIN माँगता है।</string>
     <string name="dd_sub">किसी ऐप को छुएँ ताकि उसके अधिकार सौंपे या वापस लिए जा सकें।</string>
     <string name="dd_delegado">सौंपा गया</string>
     <string name="dd_livre">नहीं सौंपा</string>

@@ -17,7 +17,7 @@
     <string name="emp_sem_pin">Előbb állítsa be a panel PIN-jét (Beállítások, Webpanel).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
     <string name="emd_titulo">Tulajdonosi irányítás kölcsönadása más alkalmazásoknak (Dhizuku)</string>
-    <string name="emd_titulo_det">A Dhizukuhoz készült alkalmazások a launcher tulajdonosi irányítását használják. Minden alkalmazás a TV-n kérdez, PIN-nel. Az „Engedélyezés” mellett egyik sem távolíthatja el a launchert tulajdonosként, és nem törölheti a TV-t; a „Teljes hatalom” mellett igen.</string>
+    <string name="emd_titulo_det">Engedi, hogy a Dhizukuhoz készült appok használják ennek a tévének a tulajdonosi jogait. Minden app a tévén kérdez, a PIN-nel. Az „Engedélyezés” mellett egyik sem veheti el a Sofaly tulajdonosi szerepét, és nem törölheti a tévét; a „Teljes hatalom” mellett igen.</string>
     <string name="emd_ligado">Be</string>
     <string name="emd_sem_dono">A launcher nem tulajdonosa (Device Owner) ennek a TV-nek, így nincs mit kölcsönadni.</string>
     <string name="emd_pedido_titulo">Engedi, hogy %1$s használja a launcher tulajdonosi irányítását?</string>

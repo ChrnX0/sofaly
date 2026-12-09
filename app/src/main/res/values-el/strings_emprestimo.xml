@@ -17,7 +17,7 @@
     <string name="emp_sem_pin">Ορίστε πρώτα το PIN του πίνακα (Ρυθμίσεις, Πίνακας web).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
     <string name="emd_titulo">Δανεισμός ελέγχου κατόχου σε άλλες εφαρμογές (Dhizuku)</string>
-    <string name="emd_titulo_det">Οι εφαρμογές για Dhizuku χρησιμοποιούν τον έλεγχο κατόχου του launcher. Κάθε εφαρμογή ρωτά στην τηλεόραση, με το PIN. Με «Να επιτρέπεται», καμία δεν μπορεί να αφαιρέσει τον launcher ως κάτοχο ή να σβήσει την τηλεόραση· με «Πλήρης δύναμη», μπορεί.</string>
+    <string name="emd_titulo_det">Επιτρέπει σε εφαρμογές φτιαγμένες για το Dhizuku να χρησιμοποιούν τις δυνάμεις ιδιοκτήτη αυτής της τηλεόρασης. Κάθε εφαρμογή ρωτά στην τηλεόραση, με το PIN. Με «Να επιτρέπεται» καμία δεν μπορεί να αφαιρέσει το Sofaly από ιδιοκτήτη ή να σβήσει την τηλεόραση· με «Πλήρης ισχύς» μπορεί.</string>
     <string name="emd_ligado">Ενεργό</string>
     <string name="emd_sem_dono">Ο launcher δεν είναι ο κάτοχος (Device Owner) αυτής της τηλεόρασης, οπότε δεν υπάρχει τίποτα για δανεισμό.</string>
     <string name="emd_pedido_titulo">Να επιτραπεί στο %1$s να χρησιμοποιεί τον έλεγχο κατόχου του launcher;</string>

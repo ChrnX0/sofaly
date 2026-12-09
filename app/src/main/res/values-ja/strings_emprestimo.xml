@@ -16,7 +16,7 @@
     <string name="emp_pin_titulo">許可するためのパネル PIN</string>
     <string name="emp_sem_pin">先にパネル PIN を設定してください (設定、ウェブパネル)。</string>
     <string name="emd_titulo">所有者権限をほかのアプリに貸す (Dhizuku)</string>
-    <string name="emd_titulo_det">Dhizuku 対応アプリがランチャーの所有者権限を使います。各アプリは TV で PIN 付きで確認します。「許可」ではランチャーを所有者から外したり TV を初期化したりはできませんが、「フル権限」ではできます。</string>
+    <string name="emd_titulo_det">Dhizuku 向けに作られたアプリに、この TV の所有者権限を使わせます。各アプリは TV で PIN 付きで確認します。「許可」では Sofaly を所有者から外したり TV を初期化したりできませんが、「フル権限」ではできます。</string>
     <string name="emd_ligado">オン</string>
     <string name="emd_sem_dono">ランチャーはこの TV の所有者 (Device Owner) ではないため、貸せるものはありません。</string>
     <string name="emd_pedido_titulo">%1$s にランチャーの所有者権限の使用を許可しますか?</string>

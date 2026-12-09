@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">สัญญาณเตือนดังขึ้น</string>
     <string name="casa_aviso_alarme_det">สัญญาณกันขโมยบ้านดังขึ้น</string>
     <string name="casa_aviso_dlg_titulo">การแจ้งเตือนความปลอดภัยทับแอปอื่น</string>
-    <string name="casa_aviso_dlg_corpo">การแจ้งเตือนนี้แสดงทับสิ่งที่คุณกำลังดู แม้เป็นภาพยนตร์ และมีเสียง ใช้งานได้เมื่อเปิดบริการการเข้าถึงและเลือกเซนเซอร์ Home Assistant ในแผงเว็บเท่านั้น คุณปิดได้ที่นี่ทุกเมื่อ</string>
+    <string name="casa_aviso_dlg_corpo">การแจ้งเตือนนี้จะขึ้นทับทุกอย่างที่คุณกำลังดู แม้แต่ภาพยนตร์ และมีเสียง ต้องเปิดบริการการเข้าถึงไว้ และเลือกเซนเซอร์ Home Assistant ในแผงเว็บ คุณปิดได้ที่นี่ทุกเมื่อ</string>
     <string name="casa_aviso_dlg_ligar">เปิด</string>
 </resources>

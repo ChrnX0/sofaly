@@ -17,7 +17,7 @@
     <string name="emp_sem_pin">Hãy đặt PIN bảng điều khiển trước (Cài đặt, Bảng điều khiển web).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
     <string name="emd_titulo">Cho ứng dụng khác mượn quyền chủ sở hữu (Dhizuku)</string>
-    <string name="emd_titulo_det">Các ứng dụng làm cho Dhizuku dùng quyền chủ sở hữu của launcher. Mỗi ứng dụng sẽ hỏi trên TV, kèm PIN. Với “Cho phép”, không ứng dụng nào gỡ được launcher khỏi vai trò chủ sở hữu hay xóa sạch TV; với “Toàn quyền” thì có thể.</string>
+    <string name="emd_titulo_det">Cho phép các ứng dụng làm cho Dhizuku dùng quyền chủ sở hữu của TV này. Mỗi ứng dụng hỏi trên TV, kèm PIN. Với “Cho phép”, không ứng dụng nào gỡ được Sofaly khỏi vai trò chủ sở hữu hay xóa TV; với “Toàn quyền”, thì làm được.</string>
     <string name="emd_ligado">Bật</string>
     <string name="emd_sem_dono">Launcher không phải chủ sở hữu (Device Owner) của TV này, nên không có gì để cho mượn.</string>
     <string name="emd_pedido_titulo">Cho phép %1$s dùng quyền chủ sở hữu của launcher?</string>

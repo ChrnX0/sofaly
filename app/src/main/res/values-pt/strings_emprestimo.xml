@@ -17,7 +17,7 @@
     <string name="emp_sem_pin">Defina o PIN do painel primeiro (Configurações, Painel web).</string>
     <!-- Emprestar o Device Owner (servidor do Dhizuku embutido, 15/11/2026; DonoEmprestado.kt). -->
     <string name="emd_titulo">Emprestar o controle de dono a outros apps (Dhizuku)</string>
-    <string name="emd_titulo_det">Apps feitos para o Dhizuku usam o controle de dono do launcher. Cada app pede na TV, com o PIN. Com “Permitir”, nenhum consegue tirar o dono do launcher nem apagar a TV; com “Poder total”, consegue.</string>
+    <string name="emd_titulo_det">Deixa apps feitos para o Dhizuku usarem os poderes de dono desta TV. Cada app pede na TV, com o PIN. Com “Permitir”, nenhum consegue tirar o Sofaly de dono nem apagar a TV; com “Poder total”, consegue.</string>
     <string name="emd_ligado">Ligado</string>
     <string name="emd_sem_dono">O launcher não é o dono (Device Owner) desta TV, então não há o que emprestar.</string>
     <string name="emd_pedido_titulo">Permitir que %1$s use o controle de dono do launcher?</string>
