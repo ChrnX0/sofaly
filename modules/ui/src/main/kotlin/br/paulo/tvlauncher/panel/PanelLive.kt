@@ -14,7 +14,6 @@ import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.mcp.ChaveAcesso
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.player.Idioma
 import br.paulo.tvlauncher.player.IdiomaPlayer
@@ -24,10 +23,9 @@ import br.paulo.tvlauncher.privilege.PrimeiraPoderes
 import br.paulo.tvlauncher.privilege.ShellHealth
 import br.paulo.tvlauncher.txt
 import br.paulo.tvlauncher.weather.LocalClima
-import org.json.JSONArray
 import org.json.JSONObject
 
-/** Painel web: eventos ao vivo, digital do celular e papéis/convites. Saiu do PainelWeb na refatoração de 21/11/2026. */
+/** Painel web: eventos ao vivo, entrada e papéis/convites. Saiu do PainelWeb na refatoração de 21/11/2026; celulares pareados em PanelDevices.kt e digital em PanelPasskeys.kt (fase 5 da G). */
 
 /**
  * Server-Sent Events: a página recebe "o que está na TV" na hora em que muda (abriu um app, a TV dormiu), em vez
@@ -204,95 +202,7 @@ internal fun PainelWeb.entrarPeloQr(req: Requisicao, ip: String): Resposta {
     return json(200, JSONObject().put("ok", true), cookieSessao(token))
 }
 
-// ---------------------------------------------------------------- celulares pareados (item 9, AparelhosPareados)
-
-private const val PREFS_APARELHOS = "painel_aparelhos"   // fora do backup (BackupCompleto): restaurar não reabre acesso
-private val travaAparelhos = Any()
-
-private fun PainelWeb.aparelhos(): List<AparelhosPareados.Aparelho> =
-    AparelhosPareados.ler(app.getSharedPreferences(PREFS_APARELHOS, android.content.Context.MODE_PRIVATE).getString("lista", null))
-
-private fun PainelWeb.guardarAparelhos(l: List<AparelhosPareados.Aparelho>) {
-    app.getSharedPreferences(PREFS_APARELHOS, android.content.Context.MODE_PRIVATE).edit().putString("lista", AparelhosPareados.texto(l)).apply()
-}
-
-/**
- * O app do celular, já dentro, pede a chave dele. Só pelo https (a chave nunca anda em texto aberto) e só com a sessão
- * elevada (revisor 26/11: quem só fotografou o QR da TV não ganha acesso para sempre; o PIN é digitado uma vez).
- */
-internal fun PainelWeb.emitirAparelho(req: Requisicao, ip: String, https: Boolean): Resposta {
-    if (!https) return erro(403, "só pelo https com o certificado da TV")
-    val nome = corpoJson(req)?.optString("nome")
-    val (chave, id, saiu) = synchronized(travaAparelhos) {
-        val antes = aparelhos()
-        val (lista, chave) = AparelhosPareados.emitir(antes, nome, System.currentTimeMillis())
-        guardarAparelhos(lista)
-        Triple(chave, lista.last().id, antes.filter { a -> lista.none { it.id == a.id } })
-    }
-    // Passou de MAX: o mais antigo sai de verdade (sessões e relay também) e fica no Registro (revisor 26/11).
-    for (a in saiu) {
-        sessoes.encerrarAparelho(a.id)
-        br.paulo.tvlauncher.relay.RelayTv.esquecerDoAparelho(app, a.id)
-        PainelArmazem.registrar(app, ip, "acesso revogado: ${a.nome}", "ok")
-    }
-    PainelArmazem.registrar(app, ip, "celular pareado: ${AparelhosPareados.nomeLimpo(nome)}", "ok")
-    return json(200, JSONObject().put("chave", chave).put("id", id))
-}
-
-/** Chave de aparelho (cabeçalho X-Aparelho) -> sessão nova do dono, SEM elevação. Chave errada: 403 (256 bits). */
-internal fun PainelWeb.entrarComAparelho(req: Requisicao, ip: String, https: Boolean): Resposta {
-    if (!https) return erro(403, "só pelo https com o certificado da TV")
-    if (!ligado() || !PainelArmazem.podeLigar(app)) return erro(503, "painel desligado")
-    val a = synchronized(travaAparelhos) {
-        val lista = aparelhos()
-        val a = AparelhosPareados.conferir(lista, req.cabecalho("x-aparelho")) ?: return erro(403, "aparelho sem acesso: leia o QR da TV de novo")
-        guardarAparelhos(AparelhosPareados.usado(lista, a.id, System.currentTimeMillis()))
-        a
-    }
-    val token = sessoes.criar(elevada = false, aparelho = a.id)
-    PainelArmazem.registrar(app, ip, "entrar pelo celular pareado (${a.nome})", "ok")
-    return json(200, JSONObject().put("ok", true), cookieSessao(token))
-}
-
-internal fun PainelWeb.listarAparelhos(): Resposta {
-    val fora = br.paulo.tvlauncher.relay.RelayTv.pareados(app).filterNot { it.tv }.map { AparelhosPareados.DeFora(it.id, it.nome, it.aparelho) }
-    return json(200, JSONObject().put("aparelhos", AparelhosPareados.listaDoPainel(aparelhos(), fora)))
-}
-
-/** O id (em "Celulares com acesso") do celular que mandou a chave de aparelho em X-Aparelho, ou null. Não marca uso. */
-internal fun PainelWeb.aparelhoDoCabecalho(req: Requisicao): String? =
-    AparelhosPareados.conferir(aparelhos(), req.cabecalho("x-aparelho"))?.id
-
-/** PIN novo: nenhum celular pareado continua entrando sem ele (chaves de aparelho e celulares do relay). */
-internal fun PainelWeb.revogarTodosAparelhos(manter: String? = null) {
-    val ids = synchronized(travaAparelhos) { aparelhos().map { it.id }.also { guardarAparelhos(emptyList()) } }
-    ids.forEach { sessoes.encerrarAparelho(it, exceto = manter) }   // quem trocou o PIN não cai da página
-    val relay = br.paulo.tvlauncher.relay.RelayTv
-    relay.pareados(app).filterNot { it.tv }.forEach { relay.esquecer(app, it.id) }
-}
-
-/** Revogar não tem volta para o celular (precisa ler o QR de novo). Pede o PIN (rota em PainelWeb). */
-internal fun PainelWeb.revogarAparelho(req: Requisicao, ip: String): Resposta {
-    val id = corpoJson(req)?.optString("id").orEmpty()
-    // Celular só de fora de casa (linha "relay:<id>"): sai da lista do relay; as teclas dele param de valer na hora.
-    if (id.startsWith(AparelhosPareados.PREFIXO_RELAY)) {
-        val rid = id.removePrefix(AparelhosPareados.PREFIXO_RELAY)
-        val nome = br.paulo.tvlauncher.relay.RelayTv.pareados(app).firstOrNull { it.id == rid && !it.tv }?.nome
-        if (nome == null || !br.paulo.tvlauncher.relay.RelayTv.esquecer(app, rid)) return erro(404, "esse aparelho já não tem acesso")
-        PainelArmazem.registrar(app, ip, "acesso de fora de casa revogado: $nome", "ok")
-        return json(200, JSONObject().put("ok", true))
-    }
-    val nome = synchronized(travaAparelhos) {
-        val lista = aparelhos()
-        val a = lista.firstOrNull { it.id == id } ?: return erro(404, "esse aparelho já não tem acesso")
-        guardarAparelhos(AparelhosPareados.revogar(lista, id))
-        a.nome
-    }
-    sessoes.encerrarAparelho(id)
-    br.paulo.tvlauncher.relay.RelayTv.esquecerDoAparelho(app, id)   // o mesmo celular também perde o acesso de fora
-    PainelArmazem.registrar(app, ip, "acesso revogado: $nome", "ok")
-    return json(200, JSONObject().put("ok", true))
-}
+// Celulares pareados (item 9): PanelDevices.kt.
 
 /**
  * Passo 1 do assistente da primeira configuração ([PrimeiraConfig]): com o código do QR da TV, cria o PIN, liga o
@@ -315,67 +225,7 @@ internal fun PainelWeb.primeiraConfig(req: Requisicao, ip: String): Resposta {
     return json(200, JSONObject().put("ok", true), cookieSessao(token))
 }
 
-/** Só pelo https do Tailscale: é o único endereço com nome de domínio e certificado que o navegador aceita. */
-internal fun PainelWeb.chaveDisponivel(host: String?): Boolean = ChecagensPainel.viaHttps(host, nomesHttps())
-
-internal fun PainelWeb.chavesEstado(host: String?): JSONObject = JSONObject()
-    .put("disponivel", chaveDisponivel(host))
-    .put("endereco", nomesHttps().firstOrNull()?.let { "https://$it:${ChecagensPainel.PORTA_HTTPS}/" } ?: JSONObject.NULL)
-    .put("chaves", JSONArray().apply {
-        for (c in PainelArmazem.chaves(app)) put(JSONObject().put("id", c.id).put("nome", c.nome).put("criada", c.criada).put("usada", c.usadaEm))
-    })
-
-internal fun PainelWeb.cadastrarChave(req: Requisicao, token: String?, host: String?, ip: String): Resposta {
-    if (!chaveDisponivel(host)) return erro(403, "a digital só funciona pelo endereço do Tailscale (https)")
-    if (!sessoes.elevada(token)) return precisaPin()
-    val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val desafio = o.optString("desafio")
-    if (!desafiosChave.usar(desafio)) return erro(403, "o pedido venceu: tente de novo")
-    val nova = try {
-        ChaveAcesso.cadastrar(o.optString("id"), o.optString("chavePublica"), o.optInt("alg"), o.optString("authData"),
-            o.optString("clientData"), desafio, ChaveAcesso.rpId(host!!), ChaveAcesso.origem(host), o.optString("nome"), System.currentTimeMillis())
-    } catch (e: ChaveAcesso.Recusa) {
-        PainelArmazem.registrar(app, ip, "cadastrar digital", "recusado: ${e.message}")
-        return erro(400, "o celular mandou uma chave que a TV não aceita (${e.message})")
-    }
-    val lista = PainelArmazem.chaves(app).filter { it.id != nova.id }
-    if (lista.size >= ChaveAcesso.MAX_CHAVES) return erro(409, "já tem ${ChaveAcesso.MAX_CHAVES} digitais: apague uma antes")
-    PainelArmazem.gravarChaves(app, lista + nova)
-    PainelArmazem.registrar(app, ip, "cadastrar digital \"${nova.nome}\"", "ok")
-    return json(200, chavesEstado(host))
-}
-
-internal fun PainelWeb.apagarChave(req: Requisicao, token: String?, ip: String): Resposta {
-    if (!sessoes.elevada(token)) return precisaPin()
-    val id = corpoJson(req)?.optString("id").orEmpty()
-    val lista = PainelArmazem.chaves(app)
-    val sai = lista.firstOrNull { it.id == id } ?: return erro(404, "essa digital não existe")
-    PainelArmazem.gravarChaves(app, lista - sai)
-    PainelArmazem.registrar(app, ip, "apagar digital \"${sai.nome}\"", "ok")
-    return json(200, chavesEstado(req.cabecalho("host")))
-}
-
-/** Entrar com a digital: sessão SEM elevação, como a do QR (o que não tem volta ainda pede o PIN). */
-internal fun PainelWeb.entrarComChave(req: Requisicao, host: String?, ip: String): Resposta {
-    if (!ligado() || !PainelArmazem.podeLigar(app)) return erro(503, "painel desligado")
-    if (!chaveDisponivel(host)) return erro(403, "a digital só funciona pelo endereço do Tailscale (https)")
-    val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val desafio = o.optString("desafio")
-    if (!desafiosChave.usar(desafio)) return erro(403, "o pedido venceu: tente de novo")
-    val lista = PainelArmazem.chaves(app)
-    val chave = lista.firstOrNull { it.id == o.optString("id") }
-        ?: return erro(403, "esta digital não está cadastrada nesta TV: entre com o PIN e cadastre de novo")
-    val contador = try {
-        ChaveAcesso.conferirEntrada(chave, o.optString("authData"), o.optString("clientData"), o.optString("assinatura"), desafio, ChaveAcesso.rpId(host!!), ChaveAcesso.origem(host))
-    } catch (e: ChaveAcesso.Recusa) {
-        PainelArmazem.registrar(app, ip, "entrar com a digital \"${chave.nome}\"", "recusado: ${e.message}")
-        return erro(403, "a digital não confere: entre com o PIN")
-    }
-    PainelArmazem.gravarChaves(app, lista.map { if (it.id == chave.id) it.copy(contador = contador, usadaEm = System.currentTimeMillis()) else it })
-    val token = sessoes.criar(elevada = false)
-    PainelArmazem.registrar(app, ip, "entrar com a digital \"${chave.nome}\"", "ok")
-    return json(200, JSONObject().put("ok", true), cookieSessao(token))
-}
+// Digital do celular (passkeys): PanelPasskeys.kt.
 
 internal fun PainelWeb.primeiraEstado(): JSONObject {
     val loc = java.util.Locale.getDefault()
