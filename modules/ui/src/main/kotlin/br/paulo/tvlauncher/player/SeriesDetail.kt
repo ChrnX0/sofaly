@@ -219,7 +219,7 @@ internal fun SeriesActivity.desenharFicha(focarEpisodio: Int? = null) {
 
     var lista: ListView? = null
     when {
-        f == null -> col.addView(TextView(this).apply { text = getString(R.string.filmes_ficha_carregando); textSize = Estilo.Leitura.AVISO; setTextColor(apagado); setPaddingRelative(0, dp(14), 0, 0) })
+        f == null -> col.addView(TextView(this).apply { text = getString(if (fichaFalhou) R.string.rede_erro else R.string.filmes_ficha_carregando); textSize = Estilo.Leitura.AVISO; setTextColor(apagado); setPaddingRelative(0, dp(14), 0, 0) })
         !temEps -> col.addView(TextView(this).apply { text = getString(R.string.series_sem_episodios); textSize = Estilo.Leitura.AVISO; setTextColor(suave); setPaddingRelative(0, dp(14), 0, 0) })
         verEpisodios -> {
             // "Temporada 2 · 6 de 13 vistos" e os episódios dela.

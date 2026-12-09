@@ -97,6 +97,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     private var externo: Pair<Filme, InfoExterna.Guardado>? = null
     private var sagaExterna: Pair<Filme, Triple<String, Int, Int>>? = null
     private var ficha: Filme? = null
+    private var fichaFalhou = false   // o servidor não mandou a ficha (sem rede e sem cópia): diz isso em vez de "Carregando" para sempre
     private var fichaInfo: FichaFilme? = null   // a ficha carregada do filme em `ficha` (as cenas vão para a HOME)
     // Ideia 23: filtro combinado (vale para a categoria escolhida), a coleção aberta pela ficha e a da ficha aberta.
     private var filtro = FilmesFiltro.Criterios()
@@ -585,6 +586,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         val f = if (!trocar || Vod.deveRetomar(posicoes[f0.chave])) f0 else outraVersao(f0)
             ?.takeIf { Idioma.versaoComPar(it.nome, it.grupo, f0.nome, f0.grupo) == Idioma.versaoDesejada(prefsIdioma.para(f0.chave)) } ?: f0
         if (ficha !== f) fichaInfo = null   // outro filme: as cenas da ficha antiga não valem
+        fichaFalhou = false   // vai tentar de novo: volta a dizer "Carregando" até a resposta chegar
         ficha = f
         // A mesma ficha reaberta (volta do vídeo ou do Elenco) fica como estava até a ficha nova chegar: sem piscar.
         desenharFicha(f, fichaInfo, manterFoco)
@@ -602,7 +604,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         Fundo.rodar {
             val info = PlayerCarga.fichaFilme(this, f)
             // A ficha de fora chega 50-400 ms depois (mais com MDBList/Simkl): espera por ela para desenhar uma vez só.
-            tela.post { if (!isDestroyed && ficha === f) { fichaInfo = info; pedirDesenho(if (externoVem && externo?.first !== f) ESPERA_EXTERNO_MS else 0) } }
+            tela.post { if (!isDestroyed && ficha === f) { fichaInfo = info; fichaFalhou = info == null; pedirDesenho(if (externoVem && externo?.first !== f) ESPERA_EXTERNO_MS else 0) } }
             buscarExterno(f, info)
         }
     }
@@ -764,7 +766,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         direita.addView(topo)
 
         val corpo = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(0, dp(16), 0, 0) }
-        if (info == null) corpo.addView(TextView(this).apply { text = getString(R.string.filmes_ficha_carregando); textSize = Estilo.Leitura.AVISO; setTextColor(apagado) })
+        if (info == null) corpo.addView(TextView(this).apply { text = getString(if (fichaFalhou) R.string.rede_erro else R.string.filmes_ficha_carregando); textSize = Estilo.Leitura.AVISO; setTextColor(apagado) })
         val txtSinopse = sinopse?.let {
             TextView(this).apply { text = it; textSize = Estilo.Leitura.SINOPSE; setTextColor(papel); setLineSpacing(0f, 1.25f); maxLines = 5; ellipsize = TextUtils.TruncateAt.END }
                 .also { t -> corpo.addView(t) }
