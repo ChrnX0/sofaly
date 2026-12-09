@@ -251,7 +251,7 @@ details summary { cursor: pointer; color: var(--texto-fraco); margin-top: 12px; 
 .passos-primeira { text-align: center; color: var(--texto-fraco); font-size: 17px; margin: 0; }
 .destaque-primeira { font-size: 20px; font-weight: 600; margin: 0; }
 .opcao-primeira { display: flex; align-items: center; gap: 12px; font-size: 17px; min-height: 48px; cursor: pointer; }
-.opcao-primeira input { width: 22px; height: 22px; accent-color: var(--acento); }
+.opcao-primeira input { width: 24px; height: 24px; flex: none; accent-color: var(--acento); }
 .acoes-primeira { display: flex; gap: 12px; }
 .acoes-primeira button { flex: 1; min-height: 48px; }
 .cartao-primeira #cartaoServicos { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }

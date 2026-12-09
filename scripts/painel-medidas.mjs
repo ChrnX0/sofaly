@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { ESTADOS, RESTAURAR_ESTADO } from './painel-estados.mjs';
 
 const require = createRequire(import.meta.url);
 let pw;
@@ -137,8 +138,8 @@ for (const tema of TEMAS) for (const v of VISOES) {
   await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForFunction(() => !document.getElementById('telaPainel').hidden, null, { timeout: 15000 });
   const paginas = await page.evaluate(() => Object.keys(PAGINAS));
-  for (const p of paginas) {
-    await page.evaluate((n) => mudarAba(n, false), p);
+  for (const p of [...paginas, ...Object.keys(ESTADOS)]) {
+    if (ESTADOS[p]) await page.evaluate(ESTADOS[p]); else await page.evaluate((n) => mudarAba(n, false), p);
     await page.waitForTimeout(150);
     const r = await page.evaluate(medirPagina, v.nome === 'celular');
     // Foco visível: Tab até 25 controles e compara contorno/sombra com e sem foco.
@@ -164,7 +165,8 @@ for (const tema of TEMAS) for (const v of VISOES) {
     if (armadilha) r.achados.push(`ARMADILHA DE TECLADO (2.1.2): o Tab não sai de "${armadilha}"`);
     const chave = `${tema}/${v.nome}/${p}`;
     tudo[chave] = r;
-    await page.screenshot({ path: path.join(SAIDA, `${tema}-${v.nome}-${p}.png`), fullPage: true });
+    await page.screenshot({ path: path.join(SAIDA, `${tema}-${v.nome}-${p.replace(':', '-')}.png`), fullPage: true });
+    if (ESTADOS[p]) await page.evaluate(RESTAURAR_ESTADO);
   }
   await ctx.close();
 }
