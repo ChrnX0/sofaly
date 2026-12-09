@@ -111,4 +111,7 @@
     <string name="cel_juntar_duas">TV를 정확히 두 대 선택하세요.</string>
     <string name="cel_juntar_pronto">%1$s와(과) %2$s이(가) 연결되었습니다. 이제 함께 보기에서 각 집의 상대 TV가 보입니다.</string>
     <string name="cel_juntar_falhou">%1$s와(과) %2$s을(를) 연결하지 못했습니다. 인터넷을 확인하고 다시 시도하세요.</string>
+    <string name="cel_busca_falhou">네트워크에서 TV를 검색하지 못했습니다. Wi-Fi가 켜져 있는지 확인하거나 TV 주소를 입력하세요.</string>
+    <string name="cel_digitar_ip">TV 주소 입력</string>
+    <string name="cel_ip_invalido">가정 내 네트워크 주소가 아닙니다 (예: 192.168.1.20).</string>
 </resources>

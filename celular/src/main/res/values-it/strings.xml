@@ -111,4 +111,7 @@
     <string name="cel_juntar_duas">Scegli esattamente due TV.</string>
     <string name="cel_juntar_pronto">%1$s e %2$s sono collegate. Guardare insieme ora mostra l’altra TV in ogni casa.</string>
     <string name="cel_juntar_falhou">Impossibile collegare %1$s e %2$s. Controlla Internet e riprova.</string>
+    <string name="cel_busca_falhou">Impossibile cercare televisori in rete. Controlla che il Wi-Fi sia attivo oppure digita l\'indirizzo del televisore.</string>
+    <string name="cel_digitar_ip">Digita l\'indirizzo del televisore</string>
+    <string name="cel_ip_invalido">Non è un indirizzo di rete domestica (ad esempio 192.168.1.20).</string>
 </resources>

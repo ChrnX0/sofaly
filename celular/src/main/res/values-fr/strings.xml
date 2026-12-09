@@ -111,4 +111,7 @@
     <string name="cel_juntar_duas">Choisissez exactement deux téléviseurs.</string>
     <string name="cel_juntar_pronto">%1$s et %2$s sont associés. Regarder ensemble affiche désormais l’autre téléviseur dans chaque foyer.</string>
     <string name="cel_juntar_falhou">Impossible d’associer %1$s et %2$s. Vérifiez Internet et réessayez.</string>
+    <string name="cel_busca_falhou">Impossible de chercher des téléviseurs sur le réseau. Vérifiez que le Wi-Fi est activé ou saisissez l\'adresse du téléviseur.</string>
+    <string name="cel_digitar_ip">Saisir l\'adresse du téléviseur</string>
+    <string name="cel_ip_invalido">Ce n\'est pas une adresse de réseau domestique (par exemple 192.168.1.20).</string>
 </resources>

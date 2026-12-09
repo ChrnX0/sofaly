@@ -111,4 +111,7 @@
     <string name="cel_juntar_duas">Elige exactamente dos TVs.</string>
     <string name="cel_juntar_pronto">%1$s y %2$s están conectadas. Ver juntos ya muestra la otra TV en cada casa.</string>
     <string name="cel_juntar_falhou">No se pudo conectar %1$s con %2$s. Revisa internet e inténtalo de nuevo.</string>
+    <string name="cel_busca_falhou">No se pudo buscar televisores en la red. Comprueba que el Wi-Fi esté activado o escribe la dirección del televisor.</string>
+    <string name="cel_digitar_ip">Escribir la dirección del televisor</string>
+    <string name="cel_ip_invalido">Esa no es una dirección de red doméstica (por ejemplo 192.168.1.20).</string>
 </resources>

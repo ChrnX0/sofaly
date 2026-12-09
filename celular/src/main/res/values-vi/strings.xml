@@ -109,4 +109,7 @@
     <string name="cel_cast_parada">Đã dừng truyền.</string>
     <string name="cel_cast_sem_sinal">Không kết nối được với TV của bạn. Chỉ hoạt động trên Wi-Fi ở nhà.</string>
     <string name="cel_cast_de_novo">Tìm lại</string>
+    <string name="cel_busca_falhou">Không tìm được TV trong mạng. Hãy kiểm tra Wi-Fi đã bật chưa, hoặc nhập địa chỉ của TV.</string>
+    <string name="cel_digitar_ip">Nhập địa chỉ của TV</string>
+    <string name="cel_ip_invalido">Đây không phải địa chỉ mạng gia đình (ví dụ 192.168.1.20).</string>
 </resources>

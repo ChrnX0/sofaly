@@ -109,4 +109,7 @@
     <string name="cel_cast_parada">Casten gestopt.</string>
     <string name="cel_cast_sem_sinal">Je tv is niet bereikbaar. Werkt alleen op je wifi thuis.</string>
     <string name="cel_cast_de_novo">Opnieuw zoeken</string>
+    <string name="cel_busca_falhou">Zoeken naar tv\'s in het netwerk is mislukt. Controleer of wifi aan staat of typ het adres van de tv.</string>
+    <string name="cel_digitar_ip">Typ het adres van de tv</string>
+    <string name="cel_ip_invalido">Dit is geen adres van een thuisnetwerk (bijvoorbeeld 192.168.1.20).</string>
 </resources>

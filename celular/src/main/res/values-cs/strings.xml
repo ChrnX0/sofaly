@@ -109,4 +109,7 @@
     <string name="cel_cast_parada">Odesílání zastaveno.</string>
     <string name="cel_cast_sem_sinal">S televizí se nepodařilo spojit. Funguje jen ve vaší domácí Wi-Fi.</string>
     <string name="cel_cast_de_novo">Hledat znovu</string>
+    <string name="cel_busca_falhou">Nepodařilo se hledat televizory v síti. Zkontrolujte Wi-Fi nebo zadejte adresu televizoru.</string>
+    <string name="cel_digitar_ip">Zadat adresu televizoru</string>
+    <string name="cel_ip_invalido">To není adresa domácí sítě (například 192.168.1.20).</string>
 </resources>

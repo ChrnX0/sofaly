@@ -111,4 +111,7 @@
     <string name="cel_juntar_duas">Выберите ровно два телевизора.</string>
     <string name="cel_juntar_pronto">%1$s и %2$s соединены. Теперь «Смотреть вместе» показывает другой телевизор в каждом доме.</string>
     <string name="cel_juntar_falhou">Не удалось соединить %1$s и %2$s. Проверьте интернет и повторите попытку.</string>
+    <string name="cel_busca_falhou">Не удалось найти телевизоры в сети. Проверьте, включён ли Wi-Fi, или введите адрес телевизора.</string>
+    <string name="cel_digitar_ip">Ввести адрес телевизора</string>
+    <string name="cel_ip_invalido">Это не адрес домашней сети (например, 192.168.1.20).</string>
 </resources>

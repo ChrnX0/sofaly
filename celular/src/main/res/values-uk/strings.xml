@@ -109,4 +109,7 @@
     <string name="cel_cast_parada">Трансляцію зупинено.</string>
     <string name="cel_cast_sem_sinal">Не вдалося зв’язатися з телевізором. Працює лише в домашній мережі Wi-Fi.</string>
     <string name="cel_cast_de_novo">Шукати знову</string>
+    <string name="cel_busca_falhou">Не вдалося знайти телевізори в мережі. Перевірте, чи ввімкнено Wi-Fi, або введіть адресу телевізора.</string>
+    <string name="cel_digitar_ip">Ввести адресу телевізора</string>
+    <string name="cel_ip_invalido">Це не адреса домашньої мережі (наприклад, 192.168.1.20).</string>
 </resources>

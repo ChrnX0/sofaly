@@ -111,4 +111,7 @@
     <string name="cel_juntar_duas">Pilih tepat dua TV.</string>
     <string name="cel_juntar_pronto">%1$s dan %2$s sudah terhubung. Nonton bareng kini menampilkan TV lainnya di setiap rumah.</string>
     <string name="cel_juntar_falhou">Tidak dapat menghubungkan %1$s dan %2$s. Periksa internet lalu coba lagi.</string>
+    <string name="cel_busca_falhou">Tidak bisa mencari TV di jaringan. Pastikan Wi-Fi menyala, atau ketik alamat TV.</string>
+    <string name="cel_digitar_ip">Ketik alamat TV</string>
+    <string name="cel_ip_invalido">Itu bukan alamat jaringan rumah (contoh: 192.168.1.20).</string>
 </resources>

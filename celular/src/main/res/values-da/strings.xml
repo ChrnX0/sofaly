@@ -109,4 +109,7 @@
     <string name="cel_cast_parada">Casting stoppet.</string>
     <string name="cel_cast_sem_sinal">Kunne ikke nå dit tv. Virker kun på dit Wi-Fi derhjemme.</string>
     <string name="cel_cast_de_novo">Søg igen</string>
+    <string name="cel_busca_falhou">Kunne ikke søge efter tv i netværket. Tjek at Wi-Fi er slået til, eller skriv tv\'ets adresse.</string>
+    <string name="cel_digitar_ip">Skriv tv\'ets adresse</string>
+    <string name="cel_ip_invalido">Det er ikke en adresse på et hjemmenetværk (f.eks. 192.168.1.20).</string>
 </resources>

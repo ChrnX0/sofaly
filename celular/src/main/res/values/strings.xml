@@ -110,4 +110,7 @@
     <string name="cel_cast_parada">Casting stopped.</string>
     <string name="cel_cast_sem_sinal">Could not reach your TV. Only works on your home Wi-Fi.</string>
     <string name="cel_cast_de_novo">Search again</string>
+    <string name="cel_busca_falhou">Couldn\'t search the network for TVs. Check that Wi-Fi is on, or type the TV\'s address.</string>
+    <string name="cel_digitar_ip">Type the TV\'s address</string>
+    <string name="cel_ip_invalido">That isn\'t a home network address (for example 192.168.1.20).</string>
 </resources>
