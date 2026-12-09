@@ -600,6 +600,7 @@ class PrevisaoActivity : Activity() {
         contentDescription = "$rotulo: $valor"
         setOnFocusChangeListener { v, f -> v.background = fundoCartao(f); Estilo.tingirNoFoco(v, f) }
         setOnClickListener { irPara(1, descendo = true) }
+        Estilo.comoBotao(this)
         addView(LinearLayout(this@PrevisaoActivity).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             addView(IconesClima.imagem(this@PrevisaoActivity, IconesClima.PREFIXO + "3d/" + icone), LinearLayout.LayoutParams(dp(30), dp(30)))
