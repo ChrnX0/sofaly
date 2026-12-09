@@ -4,10 +4,6 @@ import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
-import android.text.style.TypefaceSpan
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -43,7 +39,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     var aoMudarBase: ((Float) -> Unit)? = null
     private var baseAvisada = -1f
 
-    private val dm = resources.displayMetrics
+    internal val dm = resources.displayMetrics
     internal fun dp(v: Float) = v * dm.density
     internal fun dpi(v: Float) = (v * dm.density + 0.5f).toInt()
     private val curva = PathInterpolator(0.22f, 1f, 0.36f, 1f)
@@ -54,7 +50,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     internal val media = Fontes.nunito(ctx, 300)
     private val regular = Fontes.nunito(ctx, 400)
     internal val desc2 = 0xB8FFF3E6.toInt()   // creme 72%
-    private val pontoApagado = 0x66FFF3E6    // o " · " entre as partes do estado, creme 40%
+    internal val pontoApagado = 0x66FFF3E6    // o " · " entre as partes do estado, creme 40%
 
     private val trilho = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
     private var trilhoDe: List<CruzLogica.Categoria> = emptyList()
@@ -89,11 +85,11 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     }
     private val linha = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; clipToPadding = false }
     private val icone = ImageView(ctx)
-    private val nome = texto(StripHome.FONTE_NOME, regular, DesignTokens.CREAM)
-    private val barrinha = View(ctx).apply { background = GradientDrawable().apply { cornerRadius = dp(1f); setColor(0x59FFF3E6) } }
+    internal val nome = texto(StripHome.FONTE_NOME, regular, DesignTokens.CREAM)
+    internal val barrinha = View(ctx).apply { background = GradientDrawable().apply { cornerRadius = dp(1f); setColor(0x59FFF3E6) } }
     // O estado não leva "…" (Paulo, 28/11/2026): o que não cabe espera, anda devagar até o fim, espera, some e volta ao
     // começo ([rolar]). O TextView rola o próprio texto (scrollX) e esmaece a borda da direita enquanto tem mais.
-    private val desc = texto(StripHome.FONTE_DESC, media, desc2).apply {
+    internal val desc = texto(StripHome.FONTE_DESC, media, desc2).apply {
         ellipsize = null; setHorizontallyScrolling(true); isHorizontalFadingEdgeEnabled = true; setFadingEdgeLength(dpi(32f))
     }
     private val placa = View(ctx)
@@ -126,7 +122,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     internal var lookDesenhado: br.paulo.tvlauncher.settings.SystemLook? = null
     internal var formatoDesenhado: StripHome.Format = StripHome.DEFAULT.format
     private var idsDesenhados: List<String> = emptyList()
-    private var avisoAte = 0L
+    internal var avisoAte = 0L
     private val linhaAnimando = false   // (25/11/2026) a linha não anda mais inteira: o ícone voa e os textos entram
     /** Quanto movimento a HOME pode ter agora (a [HomeCruz] passa antes de cada desenho; PARADO sem animações). */
     var nivel: MovimentoAdaptativo.Nivel = MovimentoAdaptativo.Nivel.COMPLETO
@@ -218,7 +214,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         setShadowLayer(dp(10f), 0f, dp(1f), 0x8C000000.toInt())
     }
 
-    private fun largura() = if (width > 0) width / dm.density else 960f
+    internal fun largura() = if (width > 0) width / dm.density else 960f
     private fun altura() = if (height > 0) height / dm.density else 540f
 
     // ------------------------------------------------------------------ desenho
@@ -459,103 +455,20 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     internal var barras = HashMap<String, View>()
 
     // O card em foco: a descrição fala dele (Paulo, 24/11/2026: "o que aparece deveria ser relacionado a cada card").
-    private var selDesc = 0
-    private var focadaDesc = false
-
-    private fun escreverDesc(c: HomeCruz.Categoria) {
-        if (System.currentTimeMillis() < avisoAte) return
-        val fixa = fixa(c.cat)
-        val itens = c.itens.map { StripHome.Itens(it.id, it.nome, it.sub, it.situacao) }
-        val viva = if (opcoes.desc != StripHome.Desc.LIVE) null
-            else if (focadaDesc) itens.getOrNull(selDesc)?.let { StripHome.doCard(it) }
-            else StripHome.viva(c.cat, itens) { n -> context.getString(R.string.strip_apps_count, n) }
-        val t = viva ?: fixa
-        val sb = SpannableStringBuilder()
-        for ((p, negrito) in StripHome.partes(t)) {
-            val ini = sb.length
-            sb.append(p)
-            if (negrito) {
-                sb.setSpan(TypefaceSpan(forte), ini, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                sb.setSpan(ForegroundColorSpan(DesignTokens.CREAM), ini, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            } else {
-                // os " · " entre as partes do estado ficam mais apagados que o texto
-                var k = p.indexOf('·')
-                while (k >= 0) { sb.setSpan(ForegroundColorSpan(pontoApagado), ini + k, ini + k + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); k = p.indexOf('·', k + 1) }
-            }
-        }
-        val cabe = (largura() - StripHome.MARGEM * 2 - StripHome.ICONE - 40f - nome.paint.measureText(c.nome) / dm.density)
-            .coerceIn(120f, DESC_MAX)
-        desc.maxWidth = dpi(cabe)
-        if (desc.text.toString() != sb.toString()) { desc.text = sb; rolar() }
-        val vazio = sb.isEmpty()
-        barrinha.visibility = if (vazio) View.GONE else View.VISIBLE
-    }
+    internal var selDesc = 0
+    internal var focadaDesc = false
 
     // ------------------------------------------------------------------ o estado que anda (no lugar do "…")
+    // Escrever e andar a descrição ficam em StripDescription.kt.
 
-    private var rolagem: android.animation.ValueAnimator? = null
-    private val tarefaRolar = Runnable { andarTexto() }
-
-    private fun pararRolagem() {
-        removeCallbacks(tarefaRolar); removeCallbacks(tarefaVoltar)
-        rolagem?.cancel(); rolagem = null
-        // O desaparece/aparece da volta ao começo tem ação final que agenda a próxima rolagem: cancelar também, senão ela
-        // chega depois de uma parada e de um rearme e põe dois animadores a andar o mesmo texto.
-        desc.animate().cancel(); desc.alpha = 1f
-        desc.scrollTo(0, 0)
-    }
-
-    /** Quanto do estado passa da largura dele (px); 0 = cabe. */
-    private fun sobraDoTexto(): Int {
-        val l = desc.layout ?: return 0
-        val visivel = desc.width - desc.totalPaddingLeft - desc.totalPaddingRight
-        return if (visivel <= 0) 0 else (kotlin.math.ceil(l.getLineWidth(0).toDouble()).toInt() - visivel).coerceAtLeast(0)
-    }
-
-    /** Texto novo: volta ao começo e, se não cabe, anda depois de [ROLA_ESPERA]. Sem movimento (PARADO), fica parado. */
-    private fun rolar() {
-        pararRolagem()
-        if (semAnimacao() || nivel == MovimentoAdaptativo.Nivel.PARADO) return
-        postDelayed(tarefaRolar, ROLA_ESPERA)
-    }
-
-    private fun andarTexto() {
-        val sobra = sobraDoTexto()
-        if (sobra <= dpi(2f) || !isShown || semAnimacao() || nivel == MovimentoAdaptativo.Nivel.PARADO) return
-        rolagem?.cancel()
-        val ms = maxOf(1500L, (sobra / dm.density / ROLA_DP_S * 1000f).toLong())
-        rolagem = android.animation.ValueAnimator.ofInt(0, sobra).apply {
-            duration = ms
-            interpolator = android.view.animation.LinearInterpolator()
-            addUpdateListener { desc.scrollTo(it.animatedValue as Int, 0) }
-            addListener(object : android.animation.AnimatorListenerAdapter() {
-                private var cancelada = false
-                override fun onAnimationCancel(a: android.animation.Animator) { cancelada = true }
-                override fun onAnimationEnd(a: android.animation.Animator) {
-                    if (cancelada) return
-                    // parado no fim, some, volta ao começo, aparece, espera e anda de novo
-                    postDelayed(tarefaVoltar, ROLA_ESPERA)
-                }
-            })
-            start()
-        }
-    }
-
-    private val tarefaVoltar = Runnable {
+    internal var rolagem: android.animation.ValueAnimator? = null
+    internal val tarefaRolar = Runnable { andarTexto() }
+    internal val tarefaVoltar = Runnable {
         desc.animate().alpha(0f).setDuration(ROLA_SOME / 2).withEndAction {
             desc.scrollTo(0, 0)
             desc.animate().alpha(1f).setDuration(ROLA_SOME / 2).withEndAction { postDelayed(tarefaRolar, ROLA_PAUSA) }.start()
         }.start()
     }
-
-    private fun fixa(k: CruzLogica.Categoria): String = context.getString(when (k) {
-        CruzLogica.Categoria.ASSISTIR -> R.string.strip_desc_watch
-        CruzLogica.Categoria.OUVIR -> R.string.strip_desc_listen
-        CruzLogica.Categoria.JOGAR -> R.string.strip_desc_play
-        CruzLogica.Categoria.APLICATIVOS -> R.string.strip_desc_apps
-        CruzLogica.Categoria.FERRAMENTAS -> R.string.strip_desc_tools
-        CruzLogica.Categoria.CONTINUAR -> R.string.cruz_continuar
-    })
 
     /** "Não deu para abrir": vira a descrição por uns segundos (o leitor de tela fala pela HomeCruz). */
     fun aviso(texto: String, ms: Long) {
@@ -592,7 +505,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         return (0xFF shl 24) or (c(16) shl 16) or (c(8) shl 8) or c(0)
     }
 
-    private fun semAnimacao() = runCatching {
+    internal fun semAnimacao() = runCatching {
         android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     }.getOrDefault(false)
 
