@@ -101,6 +101,13 @@ class AuditoriaTelasTest {
     @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
     @Test fun arabe() = auditar("ar", so = listOf("TEXTO CORTADO "))
 
+    /**
+     * Russo (09/12/2026): palavras longas em cirílico, o outro texto que mais estoura. Começa só no relatório
+     * (auditoria-ru.md); promove para reprovar TEXTO CORTADO e PALAVRA PARTIDA quando o relatório estiver limpo.
+     */
+    @Config(qualifiers = "ru-w960dp-h540dp-land-television-xhdpi")
+    @Test fun russo() = auditar("ru", so = emptyList())
+
     private fun auditar(idioma0: String, tema: br.paulo.tvlauncher.settings.SystemLook? = null, rotulo: String? = null,
                         so: List<String> = REPROVAM) {
         assumeTrue(System.getProperty("telas.auditoria") == "true")
@@ -249,6 +256,10 @@ class AuditoriaTelasTest {
                 if (e in 1 until tx.length && alfabetica(tx[e - 1]) && alfabetica(tx[e]) && !hifenNoFim(lay, ln, t))
                     achados += "PALAVRA PARTIDA em ${rot(t)}: \"${tx.substring(maxOf(0, e - 12), e)}|${tx.substring(e, minOf(tx.length, e + 12))}\""
             }
+            // Português que sobrou numa tela de outro idioma (09/12/2026): letras que só o português usa (ã, õ, ç) ou
+            // palavras que só ele tem. Só em idiomas que não usam essas letras (en, de, fi, ar, ru); o nome de app ou de
+            // canal que vem de fora também pode aparecer aqui: confira antes de achar que é texto nosso.
+            if (idiomaDaTela(a) in SEM_LETRAS_PT && PORTUGUES.containsMatchIn(t.text)) achados += "PORTUGUÊS NO TEXTO em ${rot(t)}"
             if (tam < 14f) achados += "LETRA PEQUENA ${tam}sp em ${rot(t)} (mínimo 14 sp para ler a 3 m)"
             if (tam !in ESCALA) achados += "FORA DA ESCALA ${tam}sp em ${rot(t)} (escala: ${ESCALA.joinToString()})"
             if (r.left < 48 * dp || r.right > w - 48 * dp || r.top < 27 * dp || r.bottom > h - 27 * dp)
@@ -510,6 +521,10 @@ class AuditoriaTelasTest {
         /** Letra de escrita com espaço entre palavras (latim, cirílico, grego): em chinês, japonês e tailandês partir é normal. */
         fun alfabetica(c: Char): Boolean = c.isLetter() && Character.UnicodeScript.of(c.code) in
             setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK)
+
+        val SEM_LETRAS_PT = setOf("en", "de", "fi", "ar", "ru")
+        val PORTUGUES = Regex("[ãõçÃÕÇ]|\\b(não|você|também|então|nenhum|nenhuma|agora|ligar|desligar|configurações|ajuda)\\b", RegexOption.IGNORE_CASE)
+        fun idiomaDaTela(a: Activity): String = a.resources.configuration.locales[0].language
 
         val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ", "ALVO PEQUENO ",
             "NOME SÓ SÍMBOLO ", "NOME REPETIDO ", "SEM PAPEL ")
