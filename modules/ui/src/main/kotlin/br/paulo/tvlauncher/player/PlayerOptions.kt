@@ -26,6 +26,7 @@ import br.paulo.tvlauncher.player.VariantesCanal
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.PlayerActivity
@@ -202,7 +203,7 @@ internal fun PlayerActivity.escolherImagem() = PlayerImagem.escolher(this, modoI
 
 /** Baixa (fora da tela) os programas guardados do canal e mostra a lista: o mais novo primeiro. */
 internal fun PlayerActivity.abrirTvDeVolta(c: Canal, origem: TvDeVolta.Origem) {
-    if (arquivoCanal == c.id && arquivoLista.isNotEmpty() && System.currentTimeMillis() - arquivoBaixadoEm < 600_000L) { listarArquivo(c); return }
+    if (arquivoCanal == c.id && arquivoLista.isNotEmpty() && ClockAge.elapsed(arquivoBaixadoEm) < 600_000L) { listarArquivo(c); return }
     mostrarAviso(getString(R.string.tvv_carregando))
     Fundo.rodar {
         val r = PlayerCarga.tvDeVolta(origem)
