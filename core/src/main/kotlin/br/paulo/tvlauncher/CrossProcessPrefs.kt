@@ -68,10 +68,23 @@ object CrossProcessPrefs {
     @androidx.annotation.VisibleForTesting
     fun resetForTest() = remotos.clear()
 
+    /**
+     * O contexto do processo por baixo do app (o ContextImpl do Application), para o arquivo local de [Wrapped].
+     * Não o da tela: a cópia remota fica em [remotos] para sempre e segurava a 1ª tela que pediu cada arquivo (heap dump
+     * do `:player` na Sala, 09/12/2026: SeriesActivity destruída presa por ContentObserver -> RemotePrefs -> local ->
+     * Wrapped -> ContextImpl da tela, 1 Activity + 175 Views). Nem o Application em si: o getSharedPreferences dele
+     * passa por [prefs] de novo, e o local tem que ser o arquivo deste processo.
+     */
+    private fun processContext(c: Context): Context {
+        val app = c.applicationContext ?: return c
+        return (app as? ContextWrapper)?.baseContext ?: app
+    }
+
     private class Wrapped(base: Context) : ContextWrapper(base) {
         override fun getSharedPreferences(name: String?, mode: Int): SharedPreferences {
             val n = name ?: "null"
-            return prefs(baseContext, n, { baseContext.getSharedPreferences(name, mode) }, here = true)
+            val processo = processContext(baseContext)
+            return prefs(processo, n, { processo.getSharedPreferences(name, mode) }, here = true)
         }
         override fun getApplicationContext(): Context = baseContext.applicationContext
     }
