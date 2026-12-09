@@ -8,10 +8,8 @@ import android.os.Parcel
 import android.os.SystemClock
 import android.view.Gravity
 import android.view.KeyEvent
-import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.InputMethodManager
 import android.webkit.JsPromptResult
 import android.webkit.JsResult
 import android.webkit.RenderProcessGoneDetail
@@ -60,21 +58,21 @@ class BrowserActivity : Activity() {
     // Roda no :browser: as preferências vão pelo dono, o processo principal (CrossProcessPrefs, revisão 02/12/2026).
     override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
 
-    private lateinit var raiz: FrameLayout
+    internal lateinit var raiz: FrameLayout
     internal lateinit var web: WebView
-    private lateinit var barra: LinearLayout
-    private lateinit var cursor: CursorView
+    internal lateinit var barra: LinearLayout
+    internal lateinit var cursor: CursorView
     private lateinit var titulo: TextView
     private lateinit var botaoVideo: TextView
     private val videos = CopyOnWriteArrayList<String>()
-    private var telaCheia: View? = null
+    internal var telaCheia: View? = null
     private var aoSairDaTelaCheia: WebChromeClient.CustomViewCallback? = null
     // Abas (BrowserTabs): só a página da aba ativa fica viva no WebView; as outras guardam o estado aqui, em memória.
     internal var abas = BrowserTabs.start(BrowserRules.HOME)
     private val estadosDasAbas = HashMap<Int, Bundle>()
     private lateinit var botaoAbas: TextView
-    private var cx = 0f
-    private var cy = 0f
+    internal var cx = 0f
+    internal var cy = 0f
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -692,112 +690,9 @@ class BrowserActivity : Activity() {
     // ---------------------------------------------------------------- digitar na página (achado F5)
 
     /** Modo digitar: o WebView tem o foco, o teclado abre e as teclas vão para o campo da página. */
-    private var digitando = false
-    private val teclado get() = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-
-    /** Depois de um toque na página: o elemento em foco aceita texto? Entra (ou sai) do modo digitar conforme a resposta. */
-    private fun conferirCampo() {
-        val w = web
-        w.evaluateJavascript(BrowserTyping.SCRIPT) { r ->
-            if (w !== web) return@evaluateJavascript
-            if (BrowserTyping.isEditable(r)) entrarNaDigitacao() else sairDaDigitacao(false)
-        }
-    }
-
-    private fun entrarNaDigitacao() {
-        val w = web
-        digitando = true
-        w.isFocusableInTouchMode = true   // também liga o focusable
-        // Sem foco no WebView as teclas iriam para a barra: fica fora do modo digitar (o cursor segue mandando).
-        if (!w.requestFocus()) { digitando = false; w.isFocusable = false; return }
-        // O Chromium pediu o teclado no toque, mas o Android recusou (o WebView não tinha foco): pede de novo, agora com foco.
-        w.post { if (digitando && w === web) teclado.showSoftInput(w, 0) }
-    }
-
-    /** Volta o controle ao cursor: fecha o teclado, solta o foco do WebView (vai para a barra) e, com [blur], tira o foco do campo. */
-    private fun sairDaDigitacao(blur: Boolean) {
-        if (!digitando) return
-        digitando = false
-        if (!::web.isInitialized) return
-        if (blur) runCatching { web.evaluateJavascript(BrowserTyping.BLUR, null) }
-        runCatching { teclado.hideSoftInputFromWindow(web.windowToken, 0) }
-        web.isFocusable = false   // desliga também o focusableInTouchMode; o foco volta para um botão da barra
-    }
-
-    /** Move o cursor; encostado no fundo, ou logo abaixo da barra com a página já rolada, a seta rola a página (o cursor fica). */
-    private fun mexer(e: KeyEvent) {
-        val passo = BrowserRules.cursorStep(e.repeatCount)
-        var dx = 0; var dy = 0
-        when (e.keyCode) {
-            KeyEvent.KEYCODE_DPAD_UP -> dy = -passo
-            KeyEvent.KEYCODE_DPAD_DOWN -> dy = passo
-            KeyEvent.KEYCODE_DPAD_LEFT -> dx = -passo
-            KeyEvent.KEYCODE_DPAD_RIGHT -> dx = passo
-        }
-        val w = raiz.width.toFloat(); val h = raiz.height.toFloat()
-        // Barra de cima (Voltar, Endereço, Início, Favoritos): sem isso o cursor, a 4-6 px por toque, nunca chegava lá.
-        // Seta para cima perto do topo (página sem rolagem) teleporta o cursor para a barra; dentro dela, esquerda/direita
-        // saltam de botão em botão e para baixo volta à página.
-        if (cy < barra.height) {
-            when (e.keyCode) {
-                KeyEvent.KEYCODE_DPAD_DOWN -> { cy = barra.height + 24f; cursor.mover(cx, cy); return }
-                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> { saltarNaBarra(dx > 0); return }
-                else -> return
-            }
-        }
-        if (dy < 0 && cy <= barra.height + passo * 4 && web.scrollY <= 0) {
-            cy = barra.height / 2f; cursor.mover(cx, cy); focarSobOCursor(); return
-        }
-        val borda = Estilo.dp(this, 72).toFloat()   // perto da borda a seta já rola a página (antes só no último pixel)
-        val rolar = (dy < 0 && cy <= barra.height + borda && web.scrollY > 0) ||
-            (dy > 0 && cy >= h - borda) ||
-            (dx < 0 && cx <= passo && web.scrollX > 0) ||
-            (dx > 0 && cx >= w - passo - 1)
-        if (rolar) web.scrollBy(dx * 4, dy * 4)
-        else {
-            cx = (cx + dx).coerceIn(0f, w - 1); cy = (cy + dy).coerceIn(0f, h - 1)
-            cursor.mover(cx, cy)
-        }
-    }
-
-    /** Leva o cursor ao centro do botão seguinte (ou anterior) da barra de cima. */
-    private fun saltarNaBarra(paraDireita: Boolean) {
-        val centros = (0 until barra.childCount).map { barra.getChildAt(it) }
-            .filter { it.visibility == View.VISIBLE && (it.isClickable || it.isFocusable) }
-            .map { v -> val l = IntArray(2); v.getLocationInWindow(l); l[0] + v.width / 2f }
-            .sorted()
-        if (centros.isEmpty()) return
-        val alvo = if (paraDireita) centros.firstOrNull { it > cx + 4f } ?: centros.last()
-                   else centros.lastOrNull { it < cx - 4f } ?: centros.first()
-        cx = alvo; cursor.mover(cx, cy)
-        focarSobOCursor()
-    }
-
-    /** Dentro da barra, o foco (anel) acompanha o botão sob o cursor; sem isso o anel ficava em "Voltar". */
-    private fun focarSobOCursor() {
-        for (i in 0 until barra.childCount) {
-            val v = barra.getChildAt(i)
-            if (v.visibility != View.VISIBLE || !v.isFocusable) continue
-            val l = IntArray(2); v.getLocationInWindow(l)
-            if (cx >= l[0] && cx <= l[0] + v.width) { v.requestFocus(); return }
-        }
-    }
-
-    /** OK = um toque no ponto do cursor (vale para a página e para os botões da barra). */
-    private fun tocar() {
-        val naPagina = cy >= web.top
-        if (!naPagina) sairDaDigitacao(true)   // botão da barra: o cursor volta a mandar
-        val t = SystemClock.uptimeMillis()
-        val baixo = MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, cx, cy, 0)
-        raiz.dispatchTouchEvent(baixo); baixo.recycle()
-        raiz.postDelayed({
-            val agora = SystemClock.uptimeMillis()
-            val cima = MotionEvent.obtain(t, agora, MotionEvent.ACTION_UP, cx, cy, 0)
-            raiz.dispatchTouchEvent(cima); cima.recycle()
-            // Tocou num campo de texto do site? Dá tempo ao Chromium de pôr o foco nele e pergunta (BrowserTyping).
-            if (naPagina) raiz.postDelayed({ if (::web.isInitialized && telaCheia == null) conferirCampo() }, 200)
-        }, 60)
-    }
+    internal var digitando = false
+    /** O WebView já existe? (`::web.isInitialized` só vale dentro da classe; as extensões de BrowserCursor.kt usam isto.) */
+    internal fun webPronto() = ::web.isInitialized
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
