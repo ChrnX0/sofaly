@@ -21,7 +21,8 @@ class JogosControlesForaDaTelaTest {
 
     @Test fun prateleiraNaoLeOSistema() {
         val corpo = fonte.substringAfter("private fun prateleiraSofa()").substringBefore("private fun prateleiraOpcoes()")
-        assertTrue(corpo.contains("controles.take(4)"))
+        assertTrue(corpo.contains("controles ?: return null"))
+        assertTrue("sem leitura a prateleira não aparece (sem piscar Parear)", fonte.contains("listOfNotNull(prateleiraSofa()"))
         assertTrue(!corpo.contains("JogosTv."))
     }
 
