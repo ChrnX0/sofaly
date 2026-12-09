@@ -43,7 +43,7 @@ import br.paulo.tvlauncher.settings.Fontes
 abstract class CatalogActivity<T>(protected val kind: String, protected val isSeries: Boolean) : Activity() {
     /** No :player, ajustes pelo dono do processo principal (CrossProcessPrefs.kt). */
     override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(br.paulo.tvlauncher.CrossProcessPrefs.wrap(base))
-    protected companion object {
+    internal companion object {
         const val MIN_PULAR = 30   // grade menor que isso se anda no controle mesmo
         const val ESPERA_EXTERNO_MS = 400L   // quanto a ficha do servidor espera pela de fora (com MDBList/Simkl ligados ela vem 150-400 ms depois, medido 16/11)
         const val BUSCAR = "*buscar"
@@ -91,10 +91,10 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected var catalogo: List<T> = emptyList()      // o catálogo inteiro, como veio do servidor
     /** Listas de fora escolhidas (Trakt, MDBList) com os itens: viram categorias em LISTAS (fatia 3). */
     @Volatile protected var listasFora: List<Pair<SincronizarFilmes.ListaFora, List<SincronizarFilmes.Item>>> = emptyList()
-    protected var ocultas: Set<String> = emptySet()      // categorias escondidas (adultas, escondidas, controle parental)
+    internal var ocultas: Set<String> = emptySet()      // categorias escondidas (adultas, escondidas, controle parental)
     @Volatile protected var porIdade: IdadesTmdb.Filtro? = null   // ideia 91: modo infantil com idade máxima
     protected var mostrarOcultas = false                 // true só depois do PIN, como no player da TV ao vivo
-    protected var indoAoVideo = false                    // saiu para a VodActivity: o PIN continua valendo na volta
+    internal var indoAoVideo = false                    // saiu para a VodActivity: o PIN continua valendo na volta
     protected val janelas by lazy { PlayerJanelas(this) }
     internal var posicoes: Map<String, Posicao> = emptyMap()
     internal var interesses: Set<String> = emptySet()
@@ -113,7 +113,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     internal var naGrade: List<T> = emptyList()
     // Dublado x legendado (Idioma, 11/11/2026): o mesmo título nas duas versões do catálogo, e o que a pessoa prefere.
     protected var indiceVersoes: Map<String, List<T>> = emptyMap()
-    protected var prefsIdioma = Idioma.Prefs()
+    internal var prefsIdioma = Idioma.Prefs()
 
     protected lateinit var coluna: ColunaCategorias
     /** Modo simples da HOME (ModoSimples): o player segue, com menos linhas, letra maior e entrada no Continuar. */
@@ -211,9 +211,9 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     }
 
     // Desenho da ficha juntado: vários dados chegando em sequência (servidor, fora, coleção) viram um desenho só.
-    protected var desenhoMarcado = false
+    internal var desenhoMarcado = false
     private val desenhoPendente = Runnable { desenhoMarcado = false; if (!isDestroyed) redesenharFicha() }
-    protected fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
+    internal fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
     protected fun cancelarDesenho() { tela.removeCallbacks(desenhoPendente); desenhoMarcado = false }
 
     /** Põe ou tira dos Interesses (OK segurado no pôster); o disco fica fora da thread da tela. */
