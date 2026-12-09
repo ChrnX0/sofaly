@@ -66,6 +66,35 @@ class JanelaDevolveFocoTest {
             it !is androidx.core.widget.NestedScrollView }
     }
 
+    /**
+     * Dentro da janela (rodada de D-pad, 09/12/2026): ela abre com o foco num item que se vê (não numa rolagem, que não
+     * tem destaque), e as 4 setas, com o mesmo FocusFinder do Android, chegam a todo item focável dela. Item que nenhuma
+     * seta alcança numa janela só existe para quem tem toque.
+     */
+    private fun dentroDaJanela(d: Dialog, onde: String): String? {
+        val raiz = d.window?.decorView as? ViewGroup ?: return null
+        val foc = ArrayList<View>(); raiz.addFocusables(foc, View.FOCUS_DOWN)
+        val r = android.graphics.Rect()
+        val todos = foc.filter { it.isShown && it.isEnabled && it.getGlobalVisibleRect(r) && r.width() > 0 && r.height() > 0 }
+        if (todos.isEmpty()) return null
+        val inicio = raiz.findFocus() ?: return "$onde: a janela abre sem foco em nenhum item"
+        if (inicio is android.widget.ScrollView || inicio is androidx.core.widget.NestedScrollView || inicio is android.widget.HorizontalScrollView)
+            return "$onde: a janela abre com o foco na rolagem (${inicio.javaClass.simpleName}), sem item destacado"
+        val vistos = LinkedHashSet<View>(); val fila = ArrayDeque<View>()
+        vistos += inicio; fila += inicio
+        while (fila.isNotEmpty()) {
+            val v = fila.removeFirst()
+            for (s in intArrayOf(View.FOCUS_UP, View.FOCUS_DOWN, View.FOCUS_LEFT, View.FOCUS_RIGHT)) {
+                val p = android.view.FocusFinder.getInstance().findNextFocus(raiz, v, s) ?: continue
+                if (vistos.add(p)) fila += p
+            }
+        }
+        // Quem só segura o foco por cima dos itens (o painel da ficha das Séries, enquanto ela carrega) não é destino de seta.
+        val segura = todos.filter { c -> c is android.view.ViewGroup && todos.any { it !== c && ehDentro(it, c) } }.toSet()
+        val fora = todos.filter { it !in vistos && it !in segura }
+        return if (fora.isEmpty()) null else "$onde: na janela, nenhuma seta chega a " + fora.take(6).joinToString { "\"${nome(it)}\"" } + " (de ${todos.size})"
+    }
+
     private fun tecla(alvo: (KeyEvent) -> Boolean, k: Int) {
         val t = SystemClock.uptimeMillis()
         alvo(KeyEvent(t, t, KeyEvent.ACTION_DOWN, k, 0)); alvo(KeyEvent(t, t + 60, KeyEvent.ACTION_UP, k, 0))
@@ -142,6 +171,7 @@ class JanelaDevolveFocoTest {
                         ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.let { tecla(it::dispatchKeyEvent, KeyEvent.KEYCODE_BACK); esperar(600) }
                     } else {
                         janelas++
+                        dentroDaJanela(d, "$tela › $alvo")?.let { falhas += it }
                         tecla(d::dispatchKeyEvent, KeyEvent.KEYCODE_BACK)
                         esperar(600)
                     }
@@ -175,4 +205,10 @@ class JanelaDevolveFocoTest {
     }
 
     private companion object { const val MAX_POR_TELA = 60; const val ESPERA_REAL_MS = 300L }
+
+    private fun ehDentro(v: View, pai: View): Boolean {
+        var p = v.parent
+        while (p is View) { if (p === pai) return true; p = p.parent }
+        return false
+    }
 }

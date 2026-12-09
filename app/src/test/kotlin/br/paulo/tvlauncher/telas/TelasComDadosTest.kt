@@ -271,7 +271,57 @@ class TelasComDadosTest {
         if (problemas.isEmpty()) relatorio.append("- nada fora das regras da MedirTela\n")
         problemas.forEach { relatorio.append("- ").append(it).append('\n') }
         acessibilidade(a, nome + sufixo, moverFoco = false)
+        alcance(a, nome + sufixo)
         relatorio.append('\n')
+    }
+
+    /**
+     * Rodada de D-pad (09/12/2026): com dados, na tela ou na janela por cima dela, o foco está num item que se vê (não
+     * numa rolagem, sem destaque) e as 4 setas, com o FocusFinder do Android, chegam a todo item focável visível. A
+     * [AlcanceDoControleTest] faz o mesmo só nas telas que abrem vazias; aqui entram listas e janelas com conteúdo.
+     */
+    private fun alcance(a: Activity, nome: String) {
+        if (a.isFinishing) return
+        val d = ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }
+        val raiz = (d?.window?.decorView ?: a.window.decorView) as? android.view.ViewGroup ?: return
+        val foc = ArrayList<View>(); raiz.addFocusables(foc, View.FOCUS_DOWN)
+        val r = android.graphics.Rect()
+        val todos = foc.filter { it.isShown && it.isEnabled && it.getGlobalVisibleRect(r) && r.width() > 0 && r.height() > 0 }
+        if (todos.size < 2) return
+        val achados = ArrayList<String>()
+        val inicio = raiz.findFocus()
+        if (inicio == null) achados += "D-PAD sem foco em nenhum item" + (if (d != null) " (janela)" else "")
+        else if (inicio is android.widget.ScrollView || inicio is androidx.core.widget.NestedScrollView || inicio is android.widget.HorizontalScrollView)
+            achados += "D-PAD foco na rolagem (${inicio.javaClass.simpleName}), sem item destacado"
+        if (inicio != null) {
+            val vistos = LinkedHashSet<View>(); val fila = ArrayDeque<View>()
+            vistos += inicio; fila += inicio
+            while (fila.isNotEmpty()) {
+                val v = fila.removeFirst()
+                for (s in intArrayOf(View.FOCUS_UP, View.FOCUS_DOWN, View.FOCUS_LEFT, View.FOCUS_RIGHT)) {
+                    val p = android.view.FocusFinder.getInstance().findNextFocus(raiz, v, s) ?: continue
+                    if (vistos.add(p)) fila += p
+                }
+            }
+            // Quem só segura o foco por cima dos itens (o painel da ficha das Séries, enquanto ela carrega) não é destino de seta.
+        val segura = todos.filter { c -> c is android.view.ViewGroup && todos.any { it !== c && ehDentro(it, c) } }.toSet()
+        val fora = todos.filter { it !in vistos && it !in segura }
+            if (fora.isNotEmpty()) achados += "D-PAD nenhuma seta chega a " + fora.take(6).joinToString { "\"" + rotuloFoco(it) + "\"" } + " (de ${todos.size})"
+        }
+        val ex = AuditoriaTelasTest.excecoes()
+        for (achado in achados) {
+            relatorio.append("- ").append(achado).append('\n')
+            val linha = "$pasta/$nome: $achado"
+            if (ex.none { it.containsMatchIn(linha) }) reprovados += linha
+        }
+    }
+
+    private fun rotuloFoco(v: View): String {
+        v.contentDescription?.takeIf { it.isNotBlank() }?.let { return it.toString().take(50) }
+        val t = ArrayList<String>()
+        fun andar(x: View) { if (x is android.widget.TextView && x.text.isNotBlank()) t += x.text.toString(); if (x is android.view.ViewGroup) for (k in 0 until x.childCount) andar(x.getChildAt(k)) }
+        andar(v)
+        return t.joinToString(" / ").take(50).ifBlank { v.javaClass.simpleName + "#" + v.id }
     }
 
     /** [PhoneCameraTv] só aceita foto pelo WebSocket do celular: o teste põe o quadro direto nos campos. */
@@ -621,5 +671,11 @@ class TelasComDadosTest {
         esperar(1500); foto(a, "video-vod")
         tecla(a, KeyEvent.KEYCODE_DPAD_CENTER); esperar(800)
         foto(a, "video-vod", "-barra"); a.finish()
+    }
+
+    private fun ehDentro(v: View, pai: View): Boolean {
+        var p = v.parent
+        while (p is View) { if (p === pai) return true; p = p.parent }
+        return false
     }
 }
