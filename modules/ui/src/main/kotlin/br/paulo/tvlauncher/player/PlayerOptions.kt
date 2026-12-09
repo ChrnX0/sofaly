@@ -202,7 +202,7 @@ internal fun PlayerActivity.escolherImagem() = PlayerImagem.escolher(this, modoI
 
 /** Baixa (fora da tela) os programas guardados do canal e mostra a lista: o mais novo primeiro. */
 internal fun PlayerActivity.abrirTvDeVolta(c: Canal, origem: TvDeVolta.Origem) {
-    if (arquivoCanal == c.id && arquivoLista.isNotEmpty()) { listarArquivo(c); return }
+    if (arquivoCanal == c.id && arquivoLista.isNotEmpty() && System.currentTimeMillis() - arquivoBaixadoEm < 600_000L) { listarArquivo(c); return }
     mostrarAviso(getString(R.string.tvv_carregando))
     Fundo.rodar {
         val r = PlayerCarga.tvDeVolta(origem)
@@ -210,7 +210,7 @@ internal fun PlayerActivity.abrirTvDeVolta(c: Canal, origem: TvDeVolta.Origem) {
             if (isDestroyed || atual?.id != c.id) return@post
             esconderAviso()
             if (r == null) { mostrarAvisoBreve(getString(R.string.tvv_sem_resposta)); return@post }
-            arquivoLista = r.first; arquivoFuso = r.second; arquivoCanal = c.id
+            arquivoLista = r.first; arquivoFuso = r.second; arquivoCanal = c.id; arquivoBaixadoEm = System.currentTimeMillis()
             listarArquivo(c)
         }
     }
