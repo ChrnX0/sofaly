@@ -81,11 +81,15 @@ object CastToTv {
         pararEnvio()   // não fecha CastFiles: o arquivo deste envio já foi publicado antes de chamar
         CastOutroProcesso.pararOutro(ctx)   // a transmissão do outro processo (painel x "que toca agora") também para: uma só por vez
         // Usuário e senha da lista nunca vão ao aparelho de destino (ele grava a URL no log): a TV repassa por um endereço curto.
-        val job = CastFiles.semCredencial(enviado) ?: run { aoMudar(CastSession.State.Failed("SEM_REDE_DA_CASA"), false); return }
+        val job = CastFiles.semCredencial(enviado) ?: run {
+            // Sem rede da casa o arquivo já publicado para este envio (porta e ficha) ficava aberto sem transmissão.
+            CastFiles.fechar(); aoMudar(CastSession.State.Failed("SEM_REDE_DA_CASA"), false); return
+        }
         app = ctx.applicationContext
         br.paulo.tvlauncher.CastServico.segurar(ctx.applicationContext, d.name)   // o :player congela sem isto e a sessão cai
         val pins = PrefsPins(ctx)
         lateinit var sender: CastSender
+        try {
         sender = CastSender(job, { onMsg: (CastMessage) -> Unit, onClosed: (String) -> Unit ->
             val c = CastConnection(d.host, d.port, d.id, pins, onMsg, onClosed, requireCastChain = true)
             object : CastSender.Dial {
@@ -101,6 +105,12 @@ object CastToTv {
         })   // a parada pelo menu ou uma transmissão trocada não avisa mais a tela
         ativa = sender; destino = d
         sender.start()
+        } catch (e: Exception) {
+            // Criar ou iniciar o envio falhou: sem isto o serviço de primeiro plano ficava preso e a tela sem resposta nenhuma.
+            android.util.Log.w("TvLauncher.Cast", "enviar: $e")
+            ativa = null; CastFiles.fechar(); soltarServico()
+            aoMudar(CastSession.State.Failed(e.message ?: e.javaClass.simpleName), false)
+        }
     }
 
     /** Esquece a transmissão ANTES de parar: o fim que o stop publica (às vezes na hora, nesta thread) não volta à tela como "acabou lá". */

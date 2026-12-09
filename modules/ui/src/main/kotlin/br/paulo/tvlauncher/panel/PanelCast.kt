@@ -87,7 +87,7 @@ internal object PanelCast {
             "video" -> VideosProtetor.listar(app).firstOrNull { it.name == nome }
             else -> null
         } ?: return 404 to JSONObject().put("erro", "esse arquivo não existe")
-        val job = CastFiles.paraJob(arquivo, arquivo.nameWithoutExtension)
+        val job = runCatching { CastFiles.paraJob(arquivo, arquivo.nameWithoutExtension) }.getOrNull()
             ?: return 409 to JSONObject().put("erro", "a TV está sem rede ou o formato não vale")
         ultimoEstado = "enviando"
         var tocou = false   // se já tocou antes de falhar: queda no meio × não chegou a tocar (CastFailure)
