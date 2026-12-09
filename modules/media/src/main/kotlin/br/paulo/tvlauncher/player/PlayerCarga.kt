@@ -92,7 +92,7 @@ object PlayerCarga {
         // conta tem cache, abre só com elas; a de cache faltando entra pelo `listaVencida` (que vê "sem cache" como vencida)
         // na atualização em segundo plano logo depois. Sem cache em nenhuma, baixa como sempre (não há o que mostrar).
         fun comCache(f: FonteTv) = arquivoCanais(ctx, f).let { it.exists() && it.length() > 0 }
-        val soComCache = aceitarVencida && !forcar && fontes.any { comCache(it) }
+        val soComCache = PlayerDados.abreSoComCache(aceitarVencida, forcar, fontes.map { comCache(it) })
         val porFonte = fontes.map { f ->
             val t = android.os.SystemClock.elapsedRealtime()
             val lista = if (soComCache && !comCache(f)) emptyList() else canaisDaFonte(ctx, f, forcar, aceitarVencida)
