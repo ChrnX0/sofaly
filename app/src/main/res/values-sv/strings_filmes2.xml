@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">osedda</string>
     <string name="filmes_filtro_sem_genero">Ingen kategori i den här listan nämner en genre</string>
     <string name="filmes_filtro_vazio">Ingen film matchar det här filtret i den här kategorin</string>
+    <string name="series_filtro_vazio">Ingen serie matchar det här filtret i den här kategorin</string>
     <string name="filmes_sorteio_vazio">Ingen film att välja härifrån</string>
     <string name="filmes_colecao">Den här filmens samling</string>
     <string name="filmes_colecao_cat">Samling: %1$s</string>

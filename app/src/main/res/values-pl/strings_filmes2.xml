@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">nieobejrzane</string>
     <string name="filmes_filtro_sem_genero">Żadna kategoria tej listy nie nazywa gatunku</string>
     <string name="filmes_filtro_vazio">Żaden film w tej kategorii nie pasuje do filtra</string>
+    <string name="series_filtro_vazio">Żaden serial w tej kategorii nie pasuje do filtra</string>
     <string name="filmes_sorteio_vazio">Nie ma tu filmu do wylosowania</string>
     <string name="filmes_colecao">Kolekcja tego filmu</string>
     <string name="filmes_colecao_cat">Kolekcja: %1$s</string>

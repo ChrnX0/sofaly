@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">непереглянуті</string>
     <string name="filmes_filtro_sem_genero">Жодна категорія цього списку не називає жанр</string>
     <string name="filmes_filtro_vazio">Жоден фільм у цій категорії не відповідає фільтру</string>
+    <string name="series_filtro_vazio">Жоден серіал у цій категорії не відповідає фільтру</string>
     <string name="filmes_sorteio_vazio">Немає фільму, щоб вибрати звідси</string>
     <string name="filmes_colecao">Колекція цього фільму</string>
     <string name="filmes_colecao_cat">Колекція: %1$s</string>

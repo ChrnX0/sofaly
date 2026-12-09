@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">непросмотренные</string>
     <string name="filmes_filtro_sem_genero">Ни одна категория этого списка не указывает жанр</string>
     <string name="filmes_filtro_vazio">В этой категории нет фильмов под этот фильтр</string>
+    <string name="series_filtro_vazio">В этой категории нет сериалов под этот фильтр</string>
     <string name="filmes_sorteio_vazio">Здесь не из чего выбирать</string>
     <string name="filmes_colecao">Коллекция этого фильма</string>
     <string name="filmes_colecao_cat">Коллекция: %1$s</string>

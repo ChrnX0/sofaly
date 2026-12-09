@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">ikke sete</string>
     <string name="filmes_filtro_sem_genero">Ingen kategori på denne liste nævner en genre</string>
     <string name="filmes_filtro_vazio">Ingen film passer til dette filter i denne kategori</string>
+    <string name="series_filtro_vazio">Ingen serie passer til dette filter i denne kategori</string>
     <string name="filmes_sorteio_vazio">Ingen film at vælge herfra</string>
     <string name="filmes_colecao">Denne films samling</string>
     <string name="filmes_colecao_cat">Samling: %1$s</string>
