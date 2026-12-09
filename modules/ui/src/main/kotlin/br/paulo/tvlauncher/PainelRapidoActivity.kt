@@ -34,8 +34,6 @@ import br.paulo.tvlauncher.network.WifiVisita
 import br.paulo.tvlauncher.panel.PainelBlocos
 import br.paulo.tvlauncher.panel.PainelBlocosTv
 import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.weather.Astronomia
-import br.paulo.tvlauncher.weather.IconesClima
 import java.util.Date
 import java.util.concurrent.Executors
 import br.paulo.tvlauncher.alarm.Desligamento
@@ -118,7 +116,7 @@ class PainelRapidoActivity : Activity() {
         /** Raio do painel (o do Google é bem arredondado). */
         private const val RAIO_PAINEL_DP = 24
         /** Hora: informação, não o assunto (o DISPLAY da HOME é 56 sp). */
-        private const val HORA_SP = 28f
+        internal const val HORA_SP = 28f
         /** Tile: altura fixa e tamanhos do nome e do detalhe. */
         // Brainstorm 26/11 (item 3, letras grandes para idosos): uma coluna, nome 18 sp e detalhe 16 sp. Em duas colunas
         // sobravam ~74 dp por nome e a 18 sp "Bluetooth" já não cabia.
@@ -184,11 +182,11 @@ class PainelRapidoActivity : Activity() {
 
     internal val ui = Handler(Looper.getMainLooper())
     internal val fundo = Executors.newSingleThreadExecutor()
-    private lateinit var txtData: TextView
-    private lateinit var txtHora: TextView
-    private lateinit var txtClima: TextView
-    private lateinit var imgClima: ImageView
-    private lateinit var sepClima: TextView
+    internal lateinit var txtData: TextView
+    internal lateinit var txtHora: TextView
+    internal lateinit var txtClima: TextView
+    internal lateinit var imgClima: ImageView
+    internal lateinit var sepClima: TextView
     internal lateinit var limpar: TextView
     internal lateinit var fotoPerfil: ImageView
     internal lateinit var linhaPerfis: View
@@ -329,95 +327,7 @@ class PainelRapidoActivity : Activity() {
 
     // ---------------------------------------------------------------- cabeçalho e perfis
 
-    private fun cabecalho(): View {
-        // Hora num peso só (o desenho forte/fino da HOME fica estranho pequeno). TextClock: atualiza sozinho.
-        txtHora = android.widget.TextClock(this).apply {
-            // O mesmo formato da hora da barra (Aparência > ClockStyle; caça 02/12/2026: era sempre 24 h).
-            val f = br.paulo.tvlauncher.settings.ClockStyle.pattern(this@PainelRapidoActivity)
-            format12Hour = f; format24Hour = f
-            textSize = HORA_SP
-            typeface = Estilo.fonte(600)
-            setTextColor(Estilo.TEXTO)
-            fontFeatureSettings = "tnum"
-            letterSpacing = -0.01f
-            includeFontPadding = false
-        }
-        // Data e clima numa linha, embaixo da hora (dono, 13/11: "hora acima da data", para os 3 botões caberem).
-        txtData = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { maxLines = 1; typeface = Estilo.fonte(500) }
-        // O "·" e o ícone do tempo são só visuais: o leitor de tela lê a data e o tempo, não "ponto" (Revisão, 02/12/2026).
-        sepClima = Estilo.texto(this, Estilo.Papel.LEGENDA, QuickPanelSpeech.DOT).apply {
-            typeface = Estilo.fonte(500); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }
-        imgClima = ImageView(this).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
-        txtClima = Estilo.texto(this, Estilo.Papel.LEGENDA).apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END; typeface = Estilo.fonte(500) }
-        val linhaInfo = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPaddingRelative(dp(6), dp(4), dp(6), 0)
-            addView(txtData)
-            addView(sepClima)
-            addView(imgClima, LinearLayout.LayoutParams(dp(16), dp(16)).apply { marginEnd = dp(4) })
-            addView(txtClima, LinearLayout.LayoutParams(0, -2, 1f))
-        }
-        // Dois botões de configurações ao lado do perfil (12/11/2026, dono): o ícone do launcher abre as nossas
-        // Configurações; a engrenagem abre as do Android (o app de Configurações fica fora da linha de apps).
-        val configLauncher = botaoRedondo(IconeCard(this, "launcher"), getString(R.string.pr_configuracoes)) {
-            abrirEFechar(TvScreens.intent(this, TvScreens.CONFIG))
-        }
-        val configTv = botaoRedondo(IconeCard(this, "sistema"), getString(R.string.pr_config_tv)) {
-            abrirEFechar(Intent(Settings.ACTION_SETTINGS))
-        }
-        fotoPerfil = ImageView(this).apply {
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            clipToOutline = true
-            outlineProvider = circulo()
-            avatarNoFundo(this, dp(BOTAO_DP), if (visita) null else Perfil.ativa(this@PainelRapidoActivity), visita)
-        }
-        val perfil = botaoRedondo(fotoPerfil, getString(R.string.pr_perfis)) {
-            linhaPerfis.visibility = if (linhaPerfis.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-        }
-        val topo = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            clipChildren = false
-            setPaddingRelative(dp(6), 0, dp(4), 0)
-            addView(txtHora, LinearLayout.LayoutParams(0, -2, 1f))
-            // Modo visita: nada de Configurações nem de trocar perfil.
-            if (!visita) {
-                addView(configLauncher, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)).apply { marginEnd = dp(Estilo.E1) })
-                addView(configTv, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)).apply { marginEnd = dp(Estilo.E1) })
-                addView(perfil, LinearLayout.LayoutParams(dp(BOTAO_DP), dp(BOTAO_DP)))
-            }
-        }
-        return LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            clipChildren = false
-            addView(topo)
-            addView(linhaInfo, LinearLayout.LayoutParams(-1, -2))
-        }
-    }
-
-    /** O clima que a HOME guardou (prefs "clima"): ícone, temperatura e condição. Velho (> 3 h) some. */
-    private fun mostrarClima() {
-        val c = br.paulo.tvlauncher.weather.SavedWeather.now(this)
-        val codigo = c?.codigo ?: -1
-        if (c == null || codigo < 0 || ClockAge.of(c.em) > 3 * 3600_000L) {
-            sepClima.visibility = View.GONE; imgClima.visibility = View.GONE; txtClima.visibility = View.GONE; return
-        }
-        val chovendo = c.chovendo
-        val (lat, lon) = br.paulo.tvlauncher.weather.SavedWeather.place(this)
-        val eDia = Astronomia.eDia(System.currentTimeMillis(), lat, lon, c.eDia)
-        val chave = IconesClima.comFaseDaLua(IconesClima.chave(codigo, eDia, chovendo || c.chuvaAgora), lat)   // A+C, 25/11/2026; lua de hoje (item 20)
-        val bmp = IconesClima.bitmap(this, chave)
-        imgClima.visibility = if (bmp != null) View.VISIBLE else View.GONE
-        if (bmp != null) imgClima.setImageBitmap(bmp)
-        val temp = "${c.temp ?: 0}°"
-        txtClima.text = "$temp ${IconesClima.texto(codigo, chovendo)}"
-        txtClima.visibility = View.VISIBLE
-        // Sem "25° Pou...": se a condição não cabe inteira ao lado da data, fica só a temperatura (o ícone já diz o tempo).
-        txtClima.post { if ((txtClima.layout?.getEllipsisCount(0) ?: 0) > 0) txtClima.text = temp }
-        sepClima.visibility = View.VISIBLE
-    }
+    // cabecalho() e mostrarClima(): QuickPanelHeader.kt (Refatoração G, fase 5).
 
     /** Botão redondo do cabeçalho: vidro claro em repouso, branco e cresce com o foco. */
     internal fun botaoRedondo(dentro: View, descricao: String, aoClicar: () -> Unit): FrameLayout = FrameLayout(this).apply {
