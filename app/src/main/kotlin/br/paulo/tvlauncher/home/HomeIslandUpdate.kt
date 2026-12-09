@@ -36,6 +36,7 @@ internal fun MainActivity.atualizarIlha() {
         lembreteFaltaMs = ilha.lembrete?.let { it.second - agora },
         tocandoTitulo = tocando.titulo.se(tocando.capsula),
         tocando = tocando.barras.tocando,
+        pausadoRotulo = getString(R.string.ouv_pausado),
         agenda = ilha.agenda?.first,
         agendaFaltaMs = ilha.agenda?.let { it.second - agora },
         aniversario = pilulas.txtAniversario.se(pilulas.aniversario),

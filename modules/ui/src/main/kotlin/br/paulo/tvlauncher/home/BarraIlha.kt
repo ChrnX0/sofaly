@@ -42,6 +42,8 @@ object BarraIlha {
         val lembreteFaltaMs: Long? = null,
         val tocandoTitulo: String? = null,
         val tocando: Boolean = false,
+        /** Palavra "Pausado" (traduzida): com a mídia pausada, a ilha diz isso em vez de parecer que ainda toca. Null = não marca. */
+        val pausadoRotulo: String? = null,
         /** Próximo compromisso da agenda de hoje ("Dentista · 15:00"); entra dentro de [AGENDA_JANELA_MS]. */
         val agenda: String? = null,
         val agendaFaltaMs: Long? = null,
@@ -116,6 +118,13 @@ object BarraIlha {
     private fun ok(s: String?) = s?.trim()?.takeIf { it.isNotEmpty() && it != "…" }
     private fun dentro(falta: Long?, janela: Long, atraso: Long = 0L) = falta != null && falta in -atraso..janela
 
+    /** "Radio Classique" tocando; "Radio Classique · Pausado" pausada (sem isso a ilha parecia tocar, Revisão 09/12/2026). */
+    fun textoTocando(e: Estado): String? {
+        val t = ok(e.tocandoTitulo) ?: return null
+        val r = ok(e.pausadoRotulo)
+        return if (!e.tocando && r != null) "$t · $r" else t
+    }
+
     /** Tudo o que pode ir para a pílula agora, do mais importante para o menos; no máximo [MAX_FILA]. */
     fun fila(e: Estado): List<Evento> {
         ok(e.semInternet)?.let { return listOf(Evento(Tipo.SEM_INTERNET, it)) }
@@ -126,7 +135,7 @@ object BarraIlha {
         add(Tipo.TIMER, e.timer)
         if (dentro(e.alarmeFaltaMs, ALARME_JANELA_MS)) add(Tipo.ALARME, e.alarme)
         if (dentro(e.lembreteFaltaMs, LEMBRETE_JANELA_MS, LEMBRETE_ATRASO_MS)) add(Tipo.LEMBRETE, e.lembrete)
-        add(Tipo.TOCANDO, e.tocandoTitulo, e.tocando)
+        add(Tipo.TOCANDO, textoTocando(e), e.tocando)
         add(Tipo.SOFY, e.sofy)
         add(Tipo.RECADO, e.recado)
         add(Tipo.LEMBRETE_CASA, e.lembreteCasa)
