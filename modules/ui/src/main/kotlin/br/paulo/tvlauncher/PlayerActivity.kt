@@ -423,7 +423,22 @@ class PlayerActivity : Activity() {
         if (i >= 0) guia.precarregar(listOfNotNull(visiveis.getOrNull(i - 1), visiveis.getOrNull(i + 1)).map { it.guiaId })
     }
 
+    /**
+     * A nova tentativa de um canal que falhou (2, 4, 8 s, ou os 60 s da recusa) é uma só e some quando outro pedido de
+     * vídeo começa. Antes ficava solta no Handler: zapear A -> B -> A dentro da espera deixava a tentativa velha de A
+     * viva, que reiniciava o A que já tocava (e, na recusa, repetia o pedido ao provedor sem esperar).
+     */
+    private var novaTentativa: Runnable? = null
+    private fun agendarNovaTentativa(ms: Long, acao: () -> Unit) {
+        cancelarNovaTentativa()
+        val r = Runnable { novaTentativa = null; acao() }
+        novaTentativa = r
+        tela.postDelayed(r, ms)
+    }
+    private fun cancelarNovaTentativa() { novaTentativa?.let { tela.removeCallbacks(it) }; novaTentativa = null }
+
     internal fun tocar(c: Canal, url: String = c.url) {
+        cancelarNovaTentativa()   // este pedido vale mais que qualquer tentativa que estava esperando
         pausa.descartar(); tela.removeCallbacks(pausaEstourou)   // mídia nova: o que estava pausado na memória vai embora
         jaTocou = false; travouEm = 0L; tela.removeCallbacks(travadaLonga)
         if (!visivel) { cronCanal.cancelar(); return }
@@ -566,7 +581,7 @@ class PlayerActivity : Activity() {
                 }
                 if (LiveRecusa.tentarDeNovo(c.id, recusaTentada)) {
                     mostrarAviso(getString(R.string.player_tentando, c.numero))
-                    tela.postDelayed({ if (atual?.id == c.id && arquivo == null) { tentadas.clear(); tocar(variante(c)) } }, LiveRecusa.ESPERA_MS)
+                    agendarNovaTentativa(LiveRecusa.ESPERA_MS) { if (atual?.id == c.id && arquivo == null) { tentadas.clear(); tocar(variante(c)) } }
                 } else {
                     cronCanal.cancelar()
                     mostrarAviso(getString(R.string.player_sem_sinal, c.numero))
@@ -586,10 +601,10 @@ class PlayerActivity : Activity() {
                 tentativas++
                 mostrarAviso(getString(R.string.player_tentando, c.numero))
                 val prog = arquivo
-                tela.postDelayed({
-                    if (atual?.id != c.id || arquivo !== prog) return@postDelayed
+                agendarNovaTentativa(2_000L shl (tentativas - 1)) {   // 2, 4, 8 s
+                    if (atual?.id != c.id || arquivo !== prog) return@agendarNovaTentativa
                     if (prog != null) tocarArquivo(prog, p.currentPosition) else { tentadas.clear(); tocar(variante(c)) }
-                }, 2_000L shl (tentativas - 1))   // 2, 4, 8 s
+                }
             } else if (trocarPorReserva(c)) {
                 return
             } else {
