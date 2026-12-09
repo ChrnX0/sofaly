@@ -149,12 +149,10 @@ class RemoteAndDownloadFlowTest {
         val ca = abrirControle(a)
         assertEquals(a, br.paulo.onetv.celular.ApiTv.ultima(app))
         assertTrue(todos(ca).contains("Sala"))
-        ca.pause().stop().destroy()
         val cb = abrirControle(b)
         assertEquals(b, br.paulo.onetv.celular.ApiTv.ultima(app))
         assertTrue(todos(cb).contains("Quarto"))
         assertFalse(todos(cb).contains("Sala"))
-        cb.pause().stop().destroy()
     }
 
     // ------------------------------------------------------------------ download direto (aba Arquivos)
