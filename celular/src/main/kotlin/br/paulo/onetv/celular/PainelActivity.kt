@@ -85,7 +85,7 @@ class PainelActivity : Activity() {
                 val nome = Baixar.nomeSeguro(URLUtil.guessFileName(url, disposicao, mime))
                 when (Baixar.caminho(url, daTv(Uri.parse(url)), tv.fp.isNotEmpty())) {
                     Baixar.Caminho.BLOB -> evaluateJavascript(Baixar.jsDoBlob(url, nome, mime), null)
-                    Baixar.Caminho.DIRETO -> Baixar.direto(this@PainelActivity, tv, url, nome, mime)
+                    Baixar.Caminho.DIRETO -> Baixar.direto(this@PainelActivity, tv, url, nome, mime) { if (!isDestroyed) web.reload() }
                     Baixar.Caminho.NENHUM -> Baixar.avisarFalha(this@PainelActivity)
                 }
             }

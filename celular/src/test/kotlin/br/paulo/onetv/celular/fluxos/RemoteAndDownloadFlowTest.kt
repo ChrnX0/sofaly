@@ -162,11 +162,13 @@ class RemoteAndDownloadFlowTest {
         assertTrue("sem o cookie da sessão: ${p.cabecalhos}", p.cabecalhos["cookie"].orEmpty().contains("painel_sessao=abc"))
     }
 
-    @Test fun download401_naoSalvaNadaEAvisa() {
+    @Test fun download401_pedeOPinEChamaOPainelEmVezDeMandarTentarDeNovo() {
         val f = tvNoAr()
         f.responder("/api/arquivos/baixar", """{"erro":"entre com o PIN"}""", 401)
-        baixar(sala(), "/api/arquivos/baixar")
-        assertEquals(s(R.string.cel_baixar_falhou), esperarToast())
+        var caiu = 0
+        Baixar.direto(app, sala(), "https://127.0.0.1:8444/api/arquivos/baixar", "a.bin", null) { caiu++ }
+        assertEquals(s(R.string.cel_ctrl_entrar), esperarToast())
+        assertEquals(1, caiu)
         assertEquals(1, f.pedidos.count { it.caminho.startsWith("/api/arquivos/baixar") })
     }
 
