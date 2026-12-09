@@ -80,27 +80,28 @@ class VozFocoChaveTest {
      * LauncherApp no onResume (o Robolectric usa o app de verdade). Ligar a chave com a tela já aberta é outro caminho
      * (fala na hora, [ligarAChaveNaTelaJaAbertaFalaNaHora]).
      */
-    private fun bootComAChaveLigada(): Triple<Activity, Button, Button> {
+    private fun bootComAChaveLigada(comFoco: Boolean = true): Triple<Activity, Button, Button> {
         ShadowTextToSpeech.addLanguageAvailability(Locale.getDefault())
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         val c = Robolectric.buildActivity(Activity::class.java).create().start()
         val a = c.get().also { abertas += it }
-        val um = Button(a).apply { text = "Rádio"; isFocusable = true }
-        val dois = Button(a).apply { text = "Podcasts"; isFocusable = true }
+        val um = Button(a).apply { text = "Rádio"; isFocusable = comFoco }
+        val dois = Button(a).apply { text = "Podcasts"; isFocusable = comFoco }
         a.setContentView(LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; addView(um); addView(dois) })
-        um.requestFocus()
+        if (comFoco) um.requestFocus()
         Extras.definir(a, Extras.Chave.LER_FOCO, true)
         c.resume().visible()
         return Triple(a, um, dois)
     }
 
     /**
-     * Boot com a chave já ligada (09/12/2026): o motor de voz abre 2 s depois da tela, sem disputar a abertura da HOME,
-     * e aquece a voz sem som (o Google TTS carregava a voz só na 1ª fala: ~8 s de espera na 1ª seta, medido na Sala).
+     * Boot com a chave já ligada (09/12/2026), numa tela que ainda não tem nada em foco: o motor de voz abre 2 s depois,
+     * sem disputar a abertura, e aquece a voz sem som (o Google TTS carregava a voz só na 1ª fala: ~8 s de espera na
+     * 1ª seta, medido na Sala). Quando a tela já volta com algo em foco, essa fala abre o motor na hora.
      */
     @Test fun bootComAChaveLigadaAbreDepoisEAqueceSemSom() {
         val antes = ShadowTextToSpeech.getLastTextToSpeechInstance()
-        bootComAChaveLigada()
+        bootComAChaveLigada(comFoco = false)
         esperar(500)
         assertSame("na abertura da tela o motor ainda não abriu", antes, ShadowTextToSpeech.getLastTextToSpeechInstance())
         esperar(2_000)
