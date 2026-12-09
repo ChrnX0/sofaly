@@ -321,9 +321,14 @@ object PodcastFeed {
     /** Tira HTML, junta espaços, decodifica as entidades comuns e corta em [max]. */
     fun limpar(t: String, max: Int): String {
         val semTag = t.replace(Regex("(?i)<br\\s*/?>|</p>"), " ").replace(Regex("<[^>]{0,500}>"), "")
-        val ent = semTag.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+        // &amp; por ÚLTIMO: antes vinha primeiro e "&amp;lt;" (o texto literal "&lt;") virava "<" (decodificava duas vezes).
+        // Numéricas decimais e hexadecimais (&#x2019; é comum em descrição de feed); surrogate solto fica fora.
+        fun cod(n: Int?) = n?.takeIf { it in 32..0x10FFFF && it !in 0xD800..0xDFFF }?.let { String(Character.toChars(it)) } ?: ""
+        val ent = semTag.replace("&nbsp;", " ").replace("&lt;", "<").replace("&gt;", ">")
             .replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'")
-            .replace(Regex("&#(\\d{1,6});")) { m -> m.groupValues[1].toIntOrNull()?.takeIf { it in 32..0x10FFFF }?.let { String(Character.toChars(it)) } ?: "" }
+            .replace(Regex("&#(\\d{1,7});")) { m -> cod(m.groupValues[1].toIntOrNull()) }
+            .replace(Regex("&#[xX]([0-9a-fA-F]{1,6});")) { m -> cod(m.groupValues[1].toIntOrNull(16)) }
+            .replace("&amp;", "&")
         val j = ent.replace(Regex("\\s+"), " ").trim()
         return if (j.length <= max) j else j.take(max - 1).trimEnd() + "…"
     }
