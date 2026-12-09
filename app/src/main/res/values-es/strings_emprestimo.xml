@@ -11,7 +11,7 @@
     <string name="emp_plano">Parte de los planes de pago.</string>
     <string name="emp_negar">Rechazar</string>
     <string name="emp_permitir">Permitir siempre</string>
-    <string name="emp_pedido_titulo">¿Permitir que %1$s use los poderes del sistema del launcher?</string>
+    <string name="emp_pedido_titulo">¿Permitir que %1$s use los poderes del sistema de Sofaly?</string>
     <string name="emp_pedido_texto">La app podrá hacer lo mismo que adb: instalar y quitar apps, cambiar ajustes del sistema y más. Permite solo apps de confianza. Puedes revocarlo después en el panel web.</string>
     <string name="emp_pin_titulo">PIN del panel para permitir</string>
     <string name="emp_sem_pin">Primero define el PIN del panel (Ajustes, Panel web).</string>
@@ -19,10 +19,10 @@
     <string name="emd_titulo_det">Permite que las apps hechas para Dhizuku usen los poderes de propietario de esta TV. Cada app pregunta en la TV, con el PIN. Con “Permitir”, ninguna puede quitar a Sofaly como propietario ni borrar la TV; con “Poder total”, sí.</string>
     <string name="emd_ligado">Activado</string>
     <string name="emd_sem_dono">Sofaly no es el propietario (Device Owner) de esta TV, así que no hay nada que prestar.</string>
-    <string name="emd_pedido_titulo">¿Permitir que %1$s use el control de propietario del launcher?</string>
-    <string name="emd_pedido_texto">Con “Permitir”, la app puede ocultar y bloquear apps y cambiar los permisos y reglas de la TV, pero nunca quitar al launcher como propietario ni borrar la TV. “Poder total” deja que la app funcione como el launcher y lea sus datos: solo para apps de total confianza. Puedes revocarlo en el panel web. Con “Poder total” la app puede hacer todo lo que hace el launcher, incluso borrar la TV.</string>
+    <string name="emd_pedido_titulo">¿Permitir que %1$s use el control de propietario de Sofaly?</string>
+    <string name="emd_pedido_texto">Con “Permitir”, la app puede ocultar y bloquear apps y cambiar los permisos y reglas de la TV, pero nunca quitar al Sofaly como propietario ni borrar la TV. “Poder total” deja que la app funcione como Sofaly y lea sus datos: solo para apps de total confianza. Puedes revocarlo en el panel web. Con “Poder total” la app puede hacer todo lo que hace Sofaly, incluso borrar la TV.</string>
     <string name="emd_total">Poder total</string>
-    <string name="emd_pin_total">PODER TOTAL: la app puede hacer todo lo que hace el launcher, incluso borrar la TV. PIN del panel</string>
+    <string name="emd_pin_total">PODER TOTAL: la app puede hacer todo lo que hace Sofaly, incluso borrar la TV. PIN del panel</string>
     <string name="emp_so_controle">Solo una tecla del control remoto de la TV puede confirmar esto.</string>
     <string name="emp_adb_pin_titulo">¿Cambiar el PIN del panel?</string>
     <string name="emp_adb_pin_texto">Un comando enviado por adb quiere cambiar el PIN del panel. Permítelo solo si lo enviaste tú.</string>

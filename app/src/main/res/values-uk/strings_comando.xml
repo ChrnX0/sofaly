@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">прогноз</string>
     <string name="cc_tela_agenda">календар</string>
     <string name="cc_tela_despertador">будильники</string>
-    <string name="cc_tela_configuracoes">налаштування лаунчера</string>
+    <string name="cc_tela_configuracoes">налаштування Sofaly</string>
     <string name="cc_tela_inicio">головний екран</string>
     <string name="cc_confirme_na_tv">%1$s: підтвердьте кнопкою OK на телевізорі</string>
     <string name="cc_nao_fiz">%1$s: не виконано (%2$s)</string>

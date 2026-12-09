@@ -11,7 +11,7 @@
     <string name="emp_plano">属于付费方案。</string>
     <string name="emp_negar">拒绝</string>
     <string name="emp_permitir">始终允许</string>
-    <string name="emp_pedido_titulo">允许 %1$s 使用启动器的系统权限吗？</string>
+    <string name="emp_pedido_titulo">允许 %1$s 使用Sofaly的系统权限吗？</string>
     <string name="emp_pedido_texto">该应用将能做 adb 能做的事：安装和删除应用、更改系统设置等。只允许你信任的应用。之后可以在网页面板中撤销。</string>
     <string name="emp_pin_titulo">输入面板 PIN 以允许</string>
     <string name="emp_sem_pin">请先设置面板 PIN（设置，网页面板）。</string>
@@ -19,10 +19,10 @@
     <string name="emd_titulo_det">让为 Dhizuku 开发的应用使用这台电视的所有者权限。每个应用都会在电视上用 PIN 询问。选“允许”时，没有应用能把 Sofaly 移出所有者或清除电视；选“完全权限”时则可以。</string>
     <string name="emd_ligado">开启</string>
     <string name="emd_sem_dono">Sofaly 不是这台电视的所有者 (Device Owner)，所以没有可借出的权限。</string>
-    <string name="emd_pedido_titulo">允许 %1$s 使用启动器的所有者控制权吗？</string>
-    <string name="emd_pedido_texto">选择“允许”后，该应用可以隐藏和屏蔽应用，并更改电视的权限和规则，但绝不能移除启动器的所有者身份或清除电视。“完全权限”让应用以启动器身份运行并读取其数据：只给你完全信任的应用。可以在网页面板中撤销。拥有“完全权限”的应用可以做启动器能做的一切，甚至清除电视。</string>
+    <string name="emd_pedido_titulo">允许 %1$s 使用Sofaly的所有者控制权吗？</string>
+    <string name="emd_pedido_texto">选择“允许”后，该应用可以隐藏和屏蔽应用，并更改电视的权限和规则，但绝不能移除Sofaly的所有者身份或清除电视。“完全权限”让应用以Sofaly身份运行并读取其数据：只给你完全信任的应用。可以在网页面板中撤销。拥有“完全权限”的应用可以做Sofaly能做的一切，甚至清除电视。</string>
     <string name="emd_total">完全权限</string>
-    <string name="emd_pin_total">完全权限：该应用可以做启动器能做的一切，甚至清除电视。面板 PIN</string>
+    <string name="emd_pin_total">完全权限：该应用可以做Sofaly能做的一切，甚至清除电视。面板 PIN</string>
     <string name="emp_so_controle">只有电视遥控器上的按键才能确认此操作。</string>
     <string name="emp_adb_pin_titulo">替换面板 PIN？</string>
     <string name="emp_adb_pin_texto">通过 adb 发送的命令想要替换面板 PIN。只有是你自己发送的才允许。</string>

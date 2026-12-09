@@ -5,7 +5,7 @@
 
 const NOMES_CHAVES = {
   JANELA_OTA: 'Atualização do sistema só de madrugada (3h às 5h)',
-  TRAVAR_CRITICOS: 'Travar "Forçar parada" e "Limpar dados" do launcher e da VPN',
+  TRAVAR_CRITICOS: 'Travar "Forçar parada" e "Limpar dados" do Sofaly e da VPN',
   PIN_HOME: 'Pedir o PIN para mudar a organização da HOME',
   FILTRO_NOTURNO: 'Filtro noturno (tela mais quente no horário abaixo)',
   COR_DO_FUNDO: 'Cor de destaque tirada do fundo (tema Galeria)',

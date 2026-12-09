@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Оболочка Sofaly (ADB по Wi-Fi)</string>
     <string name="cfg_parear">Сопряжение без ПК</string>
     <string name="cfg_parear_det">Открывает экран сопряжения Android с клавиатурой Sofaly поверх</string>
-    <string name="cfg_acess_off">служба специальных возможностей лаунчера выключена</string>
+    <string name="cfg_acess_off">служба специальных возможностей Sofaly выключена</string>
     <string name="cfg_versao">Версия Sofaly</string>
     <string name="cfg_desconhecida">неизвестна</string>
     <string name="cfg_depuracao">Отладка по Wi-Fi</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Поверх других окон</string>
     <string name="rec_sobre_sem">без него: сообщения и сопряжение без ПК не появляются поверх приложений</string>
     <string name="rec_seguras">Защищённые настройки</string>
-    <string name="rec_seguras_sem">без него: нет смены DNS и автоперезапуска службы кнопок и отладки по Wi-Fi (только с ПК или оболочкой лаунчера)</string>
+    <string name="rec_seguras_sem">без него: нет смены DNS и автоперезапуска службы кнопок и отладки по Wi-Fi (только с ПК или оболочкой Sofaly)</string>
     <string name="rec_teclas">Служба кнопок</string>
     <string name="rec_teclas_sem">без него: HOME может открыть лаунчер Google, а кнопки Netflix/YouTube не переназначаются</string>
     <string name="rec_tudo">всё на месте</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Приложения (последние 7 дней)</string>
     <string name="diag_lendo">Чтение истории приложений</string>
     <string name="diag_sem_perm">Нет разрешения читать сбои других приложений</string>
-    <string name="diag_sem_perm_det">Лаунчер выдаёт себе READ_LOGS и DUMP через свою оболочку; подождите несколько минут или перезагрузите ТВ</string>
+    <string name="diag_sem_perm_det">Sofaly выдаёт себе READ_LOGS и DUMP через свою оболочку; подождите несколько минут или перезагрузите ТВ</string>
     <string name="diag_nada">ничего не записано</string>
     <string name="diag_erros">Ошибки Sofaly (записанные самой Sofaly)</string>
     <string name="diag_sem_erros">Ошибок не записано</string>

@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Blendet Profil, Kalender und die Apps aus, die du auswählst</string>
     <string name="cl_apps_visita">Im Gastmodus ausgeblendete Apps</string>
     <string name="cl_carregando_apps">Apps werden geladen …</string>
-    <string name="cl_vpn_nao_fixa">der Launcher legt kein VPN fest</string>
+    <string name="cl_vpn_nao_fixa">Sofaly legt kein VPN fest</string>
     <string name="cl_vpn_sempre_ativa">%1$s, immer aktiv</string>
     <string name="cl_vpn_precisa_dono">benötigt Sofaly als Geräteinhaber des Fernsehers (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">installiere eine VPN-App, die dauerhaft aktiv bleiben kann (z. B. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">gestern abgelaufen</string>
     <string name="cl_ci_venceu_ha">vor %1$d Tagen abgelaufen</string>
     <string name="cl_ci_formato_data">d. MMM yyyy</string>
-    <string name="cl_vd_ja_dono">der Launcher ist bereits Device Owner</string>
-    <string name="cl_vd_sem_shell">die eigene Shell hat nicht geantwortet (koppeln unter Einstellungen › System › Erweitert › Launcher-Shell)</string>
+    <string name="cl_vd_ja_dono">Sofaly ist bereits Device Owner</string>
+    <string name="cl_vd_sem_shell">die eigene Shell hat nicht geantwortet (koppeln unter Einstellungen › System › Erweitert › Sofaly-Shell)</string>
     <string name="cl_vd_usuario">Android hat das Entfernen des Benutzers %1$s nicht erlaubt</string>
     <string name="cl_vd_mudou">Die Nutzer des Fernsehers haben sich nach der Bestätigung geändert (jetzt: %1$s). Nichts wurde entfernt; bitte neu beginnen.</string>
     <string name="cl_vd_google">Android hat nicht erlaubt, Google kurz zu pausieren</string>
     <string name="cl_vd_recusou">Android hat abgelehnt: %1$s</string>
     <string name="cl_vd_sem_resposta">keine Antwort</string>
-    <string name="cl_vd_pronto">fertig: der Launcher ist jetzt Device Owner</string>
+    <string name="cl_vd_pronto">fertig: Sofaly ist jetzt Device Owner</string>
     <string name="cl_vd_google_voltando">" (Google kommt noch zurück; die Selbstreparatur endet innerhalb von 10 Min.)"</string>
     <string name="cl_sono_titulo">Einschlafgeräusch</string>
     <string name="cl_sono_det">Läuft während des Schlaf-Timers, bis der Fernseher ausgeht</string>

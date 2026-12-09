@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Sofaly शेल (Wi-Fi ADB)</string>
     <string name="cfg_parear">बिना PC के पेयर करें</string>
     <string name="cfg_parear_det">Android की पेयरिंग स्क्रीन खोलता है, ऊपर Sofaly का कीपैड रहता है</string>
-    <string name="cfg_acess_off">लॉन्चर की सुलभता सेवा बंद है</string>
+    <string name="cfg_acess_off">Sofaly की सुलभता सेवा बंद है</string>
     <string name="cfg_versao">Sofaly वर्शन</string>
     <string name="cfg_desconhecida">अज्ञात</string>
     <string name="cfg_depuracao">वायरलेस डीबगिंग</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">ऊपर दिखाना</string>
     <string name="rec_sobre_sem">इसके बिना: नोट और बिना PC की पेयरिंग ऐप के ऊपर नहीं दिखते</string>
     <string name="rec_seguras">सुरक्षित सेटिंग्स</string>
-    <string name="rec_seguras_sem">इसके बिना: DNS नहीं बदलता और कुंजी सेवा व वायरलेस डीबगिंग अपने-आप फिर शुरू नहीं होते (सिर्फ़ PC या लॉन्चर शेल से)</string>
+    <string name="rec_seguras_sem">इसके बिना: DNS नहीं बदलता और कुंजी सेवा व वायरलेस डीबगिंग अपने-आप फिर शुरू नहीं होते (सिर्फ़ PC या Sofaly शेल से)</string>
     <string name="rec_teclas">कुंजी सेवा</string>
     <string name="rec_teclas_sem">इसके बिना: HOME Google लॉन्चर खोल सकता है और Netflix/YouTube कुंजियाँ नहीं बदलतीं</string>
     <string name="rec_tudo">कुछ भी कम नहीं</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">ऐप (पिछले 7 दिन)</string>
     <string name="diag_lendo">ऐप इतिहास पढ़ा जा रहा है</string>
     <string name="diag_sem_perm">दूसरे ऐप के क्रैश पढ़ने की अनुमति नहीं</string>
-    <string name="diag_sem_perm_det">लॉन्चर अपने शेल से खुद को READ_LOGS और DUMP देता है; कुछ मिनट रुकें या TV फिर से शुरू करें</string>
+    <string name="diag_sem_perm_det">Sofaly अपने शेल से खुद को READ_LOGS और DUMP देता है; कुछ मिनट रुकें या TV फिर से शुरू करें</string>
     <string name="diag_nada">कुछ दर्ज नहीं</string>
     <string name="diag_erros">Sofaly त्रुटियाँ (इसके द्वारा दर्ज)</string>
     <string name="diag_sem_erros">कोई त्रुटि दर्ज नहीं</string>

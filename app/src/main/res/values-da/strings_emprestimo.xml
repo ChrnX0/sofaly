@@ -11,7 +11,7 @@
     <string name="emp_plano">En del af betalingsabonnementerne.</string>
     <string name="emp_negar">Afvis</string>
     <string name="emp_permitir">Tillad altid</string>
-    <string name="emp_pedido_titulo">Tillade %1$s at bruge launcherens systemkræfter?</string>
+    <string name="emp_pedido_titulo">Tillade %1$s at bruge Sofalys systemkræfter?</string>
     <string name="emp_pedido_texto">Appen vil kunne gøre det, adb gør: installere og fjerne apps, ændre systemindstillinger og mere. Tillad kun apps, du stoler på. Du kan tilbagekalde det senere i webpanelet.</string>
     <string name="emp_pin_titulo">Panelets PIN-kode for at tillade</string>
     <string name="emp_sem_pin">Angiv først panelets PIN-kode (Indstillinger, Webpanel).</string>
@@ -20,10 +20,10 @@
     <string name="emd_titulo_det">Lader apps lavet til Dhizuku bruge dette tv’s ejerrettigheder. Hver app spørger på tv’et med PIN-koden. Med “Tillad” kan ingen fjerne Sofaly som ejer eller slette tv’et; med “Fuld magt” kan den det.</string>
     <string name="emd_ligado">Til</string>
     <string name="emd_sem_dono">Sofaly er ikke ejer (Device Owner) af dette tv, så der er intet at udlåne.</string>
-    <string name="emd_pedido_titulo">Tillade %1$s at bruge launcherens ejerkontrol?</string>
-    <string name="emd_pedido_texto">Med „Tillad“ kan appen skjule og blokere apps og ændre tv\'ets tilladelser og regler, men aldrig fjerne launcheren som ejer eller slette tv\'et. „Fuld magt“ lader appen køre som launcheren og læse dens data: kun for apps, du stoler fuldt på. Du kan tilbagekalde det i webpanelet. Med „Fuld magt“ kan appen alt, hvad launcheren kan, selv slette tv\'et.</string>
+    <string name="emd_pedido_titulo">Tillade %1$s at bruge Sofalys ejerkontrol?</string>
+    <string name="emd_pedido_texto">Med „Tillad“ kan appen skjule og blokere apps og ændre tv\'ets tilladelser og regler, men aldrig fjerne Sofaly som ejer eller slette tv\'et. „Fuld magt“ lader appen køre som Sofaly og læse dens data: kun for apps, du stoler fuldt på. Du kan tilbagekalde det i webpanelet. Med „Fuld magt“ kan appen alt, hvad Sofaly kan, selv slette tv\'et.</string>
     <string name="emd_total">Fuld magt</string>
-    <string name="emd_pin_total">FULD MAGT: appen kan alt, hvad launcheren kan, selv slette tv\'et. Panelets PIN-kode</string>
+    <string name="emd_pin_total">FULD MAGT: appen kan alt, hvad Sofaly kan, selv slette tv\'et. Panelets PIN-kode</string>
     <string name="emp_so_controle">Kun en tast på tv\'ets fjernbetjening kan bekræfte dette.</string>
     <string name="emp_adb_pin_titulo">Erstat panelets PIN-kode?</string>
     <string name="emp_adb_pin_texto">En kommando sendt via adb vil erstatte panelets PIN-kode. Tillad det kun, hvis du selv har sendt den.</string>

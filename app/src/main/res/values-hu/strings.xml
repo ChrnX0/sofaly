@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">Sofaly shell (Wi-Fi ADB)</string>
     <string name="cfg_parear">Párosítás számítógép nélkül</string>
     <string name="cfg_parear_det">Megnyitja az Android párosítási képernyőjét, rajta a Sofaly számbillentyűzetével</string>
-    <string name="cfg_acess_off">a launcher kisegítő szolgáltatása ki van kapcsolva</string>
+    <string name="cfg_acess_off">a Sofaly kisegítő szolgáltatása ki van kapcsolva</string>
     <string name="cfg_versao">Sofaly verziója</string>
     <string name="cfg_desconhecida">ismeretlen</string>
     <string name="cfg_depuracao">Vezeték nélküli hibakeresés</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Rátét</string>
     <string name="rec_sobre_sem">nélküle: a jegyzetek és a számítógép nélküli párosítás nem jelenik meg az alkalmazások fölött</string>
     <string name="rec_seguras">Biztonságos beállítások</string>
-    <string name="rec_seguras_sem">nélküle: nincs DNS-váltás, és a gombszolgáltatás és a vezeték nélküli hibakeresés nem indul újra magától (csak számítógéppel vagy a launcher shelljével)</string>
+    <string name="rec_seguras_sem">nélküle: nincs DNS-váltás, és a gombszolgáltatás és a vezeték nélküli hibakeresés nem indul újra magától (csak számítógéppel vagy a Sofaly shelljével)</string>
     <string name="rec_teclas">Gombszolgáltatás</string>
     <string name="rec_teclas_sem">nélküle: a HOME megnyithatja a Google launcherét, és a Netflix/YouTube gombok nincsenek átállítva</string>
     <string name="rec_tudo">nincs hiány</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Alkalmazások (az elmúlt 7 nap)</string>
     <string name="diag_lendo">Az alkalmazások előzményeinek olvasása</string>
     <string name="diag_sem_perm">Nincs engedély más alkalmazások összeomlásainak olvasására</string>
-    <string name="diag_sem_perm_det">A launcher a saját shelljén át megadja magának a READ_LOGS és DUMP engedélyt; várjon néhány percet, vagy indítsa újra a TV-t</string>
+    <string name="diag_sem_perm_det">A Sofaly a saját shelljén át megadja magának a READ_LOGS és DUMP engedélyt; várjon néhány percet, vagy indítsa újra a TV-t</string>
     <string name="diag_nada">nincs rögzítve semmi</string>
     <string name="diag_erros">Sofaly-hibák (maga a Sofaly rögzítette)</string>
     <string name="diag_sem_erros">Nincs rögzített hiba</string>
@@ -427,7 +427,7 @@
     <string name="vig_aviso_titulo">Frissítés szüneteltetve</string>
     <string name="vig_pausada">a(z) %1$d verzió kétszer összeomlott közvetlenül a telepítés után · az automatikus frissítés a következőre vár</string>
     <string name="vig_pausada_tela">a(z) %1$d verzió kétszer összeomlott közvetlenül a telepítés után · a \"%2$s\" kikapcsolva marad a következőig</string>
-    <string name="vig_tela_bloqueada">Ez a képernyő ki van kapcsolva a következő frissítésig (összeomlasztotta a Sofalyt)</string>
+    <string name="vig_tela_bloqueada">Ez a képernyő ki van kapcsolva a következő frissítésig (összeomlasztotta a Sofaly-t)</string>
     <string name="cfg_vig_liberar">Csökkentett mód</string>
     <!-- Universal player (06/11/2026) -->
     <string name="home_voz_indisponivel">A hangalapú keresés nem nyílt meg ezen a TV-n</string>

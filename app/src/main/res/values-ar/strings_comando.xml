@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">التوقعات</string>
     <string name="cc_tela_agenda">التقويم</string>
     <string name="cc_tela_despertador">المنبّهات</string>
-    <string name="cc_tela_configuracoes">إعدادات المشغّل</string>
+    <string name="cc_tela_configuracoes">إعدادات Sofaly</string>
     <string name="cc_tela_inicio">الشاشة الرئيسية</string>
     <string name="cc_confirme_na_tv">%1$s: أكّد بـOK على التلفزيون</string>
     <string name="cc_nao_fiz">%1$s: لم يُنفَّذ (%2$s)</string>

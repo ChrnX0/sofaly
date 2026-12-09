@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Powłoka Sofaly (ADB przez Wi-Fi)</string>
     <string name="cfg_parear">Paruj bez komputera</string>
     <string name="cfg_parear_det">Otwiera ekran parowania Androida z klawiaturą Sofaly na wierzchu</string>
-    <string name="cfg_acess_off">usługa ułatwień dostępu launchera jest wyłączona</string>
+    <string name="cfg_acess_off">usługa ułatwień dostępu Sofaly jest wyłączona</string>
     <string name="cfg_versao">Wersja Sofaly</string>
     <string name="cfg_desconhecida">nieznana</string>
     <string name="cfg_depuracao">Debugowanie bezprzewodowe</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Nakładka</string>
     <string name="rec_sobre_sem">bez tego: notatki i parowanie bez komputera nie pokazują się nad aplikacjami</string>
     <string name="rec_seguras">Ustawienia zabezpieczone</string>
-    <string name="rec_seguras_sem">bez tego: brak zmiany DNS i automatycznego restartu usługi przycisków oraz debugowania bezprzewodowego (tylko z komputerem lub powłoką launchera)</string>
+    <string name="rec_seguras_sem">bez tego: brak zmiany DNS i automatycznego restartu usługi przycisków oraz debugowania bezprzewodowego (tylko z komputerem lub powłoką Sofaly)</string>
     <string name="rec_teclas">Usługa przycisków</string>
     <string name="rec_teclas_sem">bez tego: HOME może otworzyć launcher Google, a przyciski Netflix/YouTube nie są przypisane na nowo</string>
     <string name="rec_tudo">niczego nie brakuje</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Aplikacje (ostatnie 7 dni)</string>
     <string name="diag_lendo">Odczytywanie historii aplikacji</string>
     <string name="diag_sem_perm">Brak uprawnień do odczytu awarii innych aplikacji</string>
-    <string name="diag_sem_perm_det">Launcher sam przyznaje sobie READ_LOGS i DUMP przez własną powłokę; poczekaj kilka minut lub uruchom telewizor ponownie</string>
+    <string name="diag_sem_perm_det">Sofaly sam przyznaje sobie READ_LOGS i DUMP przez własną powłokę; poczekaj kilka minut lub uruchom telewizor ponownie</string>
     <string name="diag_nada">nic nie zapisano</string>
     <string name="diag_erros">Błędy Sofaly (zapisane przez Sofaly)</string>
     <string name="diag_sem_erros">Brak zapisanych błędów</string>

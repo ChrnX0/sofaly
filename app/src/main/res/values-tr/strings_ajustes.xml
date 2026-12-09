@@ -35,7 +35,7 @@
     <string name="cfg2_sec_visitas">Misafirler</string>
     <string name="cfg2_sec_celular">Telefonunuzdan</string>
     <string name="cfg2_sec_ferramentas">Araçlar</string>
-    <string name="cfg2_sec_ocultos_sistema">Sofaly’nin gizlediği sistem uygulamaları</string>
+    <string name="cfg2_sec_ocultos_sistema">Sofaly uygulamasının gizlediği sistem uygulamaları</string>
     <string name="cfg2_apps_visita_det">Misafir modu açıkken hangi uygulamaların kaybolacağını seçin</string>
     <string name="cfg2_apps_visita_sub">bunlar misafir modu açıkken kaybolur</string>
     <string name="cfg2_some_visita">misafirlerden gizli</string>

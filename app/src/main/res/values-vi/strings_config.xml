@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Ẩn hồ sơ, lịch và các ứng dụng bạn chọn</string>
     <string name="cl_apps_visita">Ứng dụng ẩn ở chế độ khách</string>
     <string name="cl_carregando_apps">Đang tải ứng dụng…</string>
-    <string name="cl_vpn_nao_fixa">launcher không ghim VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly không ghim VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, luôn bật</string>
     <string name="cl_vpn_precisa_dono">cần Sofaly là chủ sở hữu TV (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">hãy cài một ứng dụng VPN có thể luôn bật (ví dụ: WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">đã hết hạn hôm qua</string>
     <string name="cl_ci_venceu_ha">đã hết hạn %1$d ngày trước</string>
     <string name="cl_ci_formato_data">d MMM, yyyy</string>
-    <string name="cl_vd_ja_dono">launcher đã là device owner</string>
-    <string name="cl_vd_sem_shell">shell tích hợp không phản hồi (ghép nối trong Cài đặt › Hệ thống › Nâng cao › Shell của launcher)</string>
+    <string name="cl_vd_ja_dono">Sofaly đã là device owner</string>
+    <string name="cl_vd_sem_shell">shell tích hợp không phản hồi (ghép nối trong Cài đặt › Hệ thống › Nâng cao › Shell của Sofaly)</string>
     <string name="cl_vd_usuario">Android không cho xóa người dùng %1$s</string>
     <string name="cl_vd_mudou">Người dùng trên TV đã thay đổi từ lúc bạn xác nhận (hiện tại: %1$s). Không có gì bị xóa; hãy bắt đầu lại.</string>
     <string name="cl_vd_google">Android không cho tạm dừng Google một lát</string>
     <string name="cl_vd_recusou">Android từ chối: %1$s</string>
     <string name="cl_vd_sem_resposta">không phản hồi</string>
-    <string name="cl_vd_pronto">xong: launcher hiện là device owner</string>
+    <string name="cl_vd_pronto">xong: Sofaly hiện là device owner</string>
     <string name="cl_vd_google_voltando">" (Google vẫn đang khôi phục; tự sửa sẽ xong trong vòng 10 phút)"</string>
     <string name="cl_sono_titulo">Âm thanh để ngủ</string>
     <string name="cl_sono_det">Phát trong lúc hẹn giờ ngủ chạy, cho đến khi TV tắt</string>

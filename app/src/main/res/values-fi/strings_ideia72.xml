@@ -6,7 +6,7 @@
     <string name="l72_tela_previsao">sääennuste</string>
     <string name="l72_tela_agenda">kalenteri</string>
     <string name="l72_tela_despertador">herätyskello</string>
-    <string name="l72_tela_configuracoes">launcherin asetukset</string>
+    <string name="l72_tela_configuracoes">Sofaly-sovelluksen asetukset</string>
     <string name="l72_tela_inicio">aloitusnäyttö</string>
     <string name="l72_despertador">Luo herätys klo %1$s (%2$s)</string>
     <string name="l72_dias_uma">kerran</string>

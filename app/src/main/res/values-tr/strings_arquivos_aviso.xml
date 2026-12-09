@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Aviso antes da tela do Android "acesso a todos os arquivos" (só na Play): ArquivosAvisoActivity. -->
 <resources>
-    <string name="arq_aviso_titulo">Sofaly’nin tüm dosyaları yönetmesine izin verilsin mi?</string>
-    <string name="arq_aviso_texto">Sofaly’nin dosya yöneticisi, yedekleri ve USB sürücü özelliği için bu TV’deki ve USB sürücülerinizdeki tüm dosyalara erişim gerekir. Sofaly bunu yalnızca siz istediğinizde kullanır: seçtiğiniz dosyaları listelemek, açmak, kopyalamak, taşımak veya silmek, yedeklerinizi kaydetmek ve geri yüklemek (USB’ye de) ve kendi videolarınızı ve oyun dosyalarınızı depolama alanından okumak. Android’in özel erişim ayarlarından istediğiniz zaman kapatabilirsiniz.</string>
-    <string name="arq_aviso_onde">Sonraki ekranda Sofaly’nin anahtarını açın.</string>
+    <string name="arq_aviso_titulo">Sofaly uygulamasının tüm dosyaları yönetmesine izin verilsin mi?</string>
+    <string name="arq_aviso_texto">Sofaly uygulamasının dosya yöneticisi, yedekleri ve USB sürücü özelliği için bu TV’deki ve USB sürücülerinizdeki tüm dosyalara erişim gerekir. Sofaly bunu yalnızca siz istediğinizde kullanır: seçtiğiniz dosyaları listelemek, açmak, kopyalamak, taşımak veya silmek, yedeklerinizi kaydetmek ve geri yüklemek (USB’ye de) ve kendi videolarınızı ve oyun dosyalarınızı depolama alanından okumak. Android’in özel erişim ayarlarından istediğiniz zaman kapatabilirsiniz.</string>
+    <string name="arq_aviso_onde">Sonraki ekranda Sofaly uygulamasının anahtarını açın.</string>
 </resources>

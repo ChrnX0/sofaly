@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Sofaly のシェル（Wi-Fi ADB）</string>
     <string name="cfg_parear">PC なしでペアリング</string>
     <string name="cfg_parear_det">Android のペアリング画面を開き、上に Sofaly のキーパッドを表示します</string>
-    <string name="cfg_acess_off">ランチャーのユーザー補助サービスがオフです</string>
+    <string name="cfg_acess_off">Sofalyのユーザー補助サービスがオフです</string>
     <string name="cfg_versao">Sofaly のバージョン</string>
     <string name="cfg_desconhecida">不明</string>
     <string name="cfg_depuracao">ワイヤレスデバッグ</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">他のアプリの上に表示</string>
     <string name="rec_sobre_sem">これがないと: メモや PC なしのペアリングがアプリの上に表示されません</string>
     <string name="rec_seguras">セキュア設定</string>
-    <string name="rec_seguras_sem">これがないと: DNS の変更や、キーサービスとワイヤレスデバッグの自動再起動ができません（PC かランチャーのシェルが必要）</string>
+    <string name="rec_seguras_sem">これがないと: DNS の変更や、キーサービスとワイヤレスデバッグの自動再起動ができません（PC かSofalyのシェルが必要）</string>
     <string name="rec_teclas">キーサービス</string>
     <string name="rec_teclas_sem">これがないと: HOME で Google のランチャーが開くことがあり、Netflix/YouTube キーが割り当て変更されません</string>
     <string name="rec_tudo">不足なし</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">アプリ（過去 7 日間）</string>
     <string name="diag_lendo">アプリの履歴を読み込み中</string>
     <string name="diag_sem_perm">他のアプリのクラッシュを読む権限がありません</string>
-    <string name="diag_sem_perm_det">ランチャーは専用シェルで READ_LOGS と DUMP を自分に付与します。数分待つか、TV を再起動してください</string>
+    <string name="diag_sem_perm_det">Sofalyは専用シェルで READ_LOGS と DUMP を自分に付与します。数分待つか、TV を再起動してください</string>
     <string name="diag_nada">記録なし</string>
     <string name="diag_erros">Sofaly のエラー（Sofaly が記録）</string>
     <string name="diag_sem_erros">記録されたエラーはありません</string>

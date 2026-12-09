@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">prognosen</string>
     <string name="cc_tela_agenda">kalendern</string>
     <string name="cc_tela_despertador">larmen</string>
-    <string name="cc_tela_configuracoes">launcherinställningarna</string>
+    <string name="cc_tela_configuracoes">Sofaly-inställningarna</string>
     <string name="cc_tela_inicio">startskärmen</string>
     <string name="cc_confirme_na_tv">%1$s: bekräfta med OK på tv:n</string>
     <string name="cc_nao_fiz">%1$s: inte utfört (%2$s)</string>

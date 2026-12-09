@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Shell Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Pasangkan tanpa PC</string>
     <string name="cfg_parear_det">Membuka layar pemasangan Android dengan keypad Sofaly di atasnya</string>
-    <string name="cfg_acess_off">layanan aksesibilitas launcher nonaktif</string>
+    <string name="cfg_acess_off">layanan aksesibilitas Sofaly nonaktif</string>
     <string name="cfg_versao">Versi Sofaly</string>
     <string name="cfg_desconhecida">tidak diketahui</string>
     <string name="cfg_depuracao">Debugging nirkabel</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Tampil di atas</string>
     <string name="rec_sobre_sem">tanpa ini: catatan dan pemasangan tanpa PC tidak tampil di atas aplikasi</string>
     <string name="rec_seguras">Setelan aman</string>
-    <string name="rec_seguras_sem">tanpa ini: DNS tidak bisa diubah dan layanan tombol serta debugging nirkabel tidak bisa dimulai ulang otomatis (hanya dengan PC atau shell launcher)</string>
+    <string name="rec_seguras_sem">tanpa ini: DNS tidak bisa diubah dan layanan tombol serta debugging nirkabel tidak bisa dimulai ulang otomatis (hanya dengan PC atau shell Sofaly)</string>
     <string name="rec_teclas">Layanan tombol</string>
     <string name="rec_teclas_sem">tanpa ini: HOME bisa membuka launcher Google dan tombol Netflix/YouTube tidak diatur ulang</string>
     <string name="rec_tudo">tidak ada yang kurang</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Aplikasi (7 hari terakhir)</string>
     <string name="diag_lendo">Membaca riwayat aplikasi</string>
     <string name="diag_sem_perm">Tidak ada izin untuk membaca crash aplikasi lain</string>
-    <string name="diag_sem_perm_det">Launcher memberi dirinya READ_LOGS dan DUMP lewat shell sendiri; tunggu beberapa menit atau mulai ulang TV</string>
+    <string name="diag_sem_perm_det">Sofaly memberi dirinya READ_LOGS dan DUMP lewat shell sendiri; tunggu beberapa menit atau mulai ulang TV</string>
     <string name="diag_nada">tidak ada catatan</string>
     <string name="diag_erros">Galat Sofaly (dicatat oleh Sofaly sendiri)</string>
     <string name="diag_sem_erros">Tidak ada galat tercatat</string>

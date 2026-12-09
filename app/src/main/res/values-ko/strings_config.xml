@@ -123,7 +123,7 @@
     <string name="cl_visita_det">프로필, 캘린더, 선택한 앱을 숨김</string>
     <string name="cl_apps_visita">게스트 모드에서 숨기는 앱</string>
     <string name="cl_carregando_apps">앱 로드 중…</string>
-    <string name="cl_vpn_nao_fixa">런처가 VPN을 고정하지 않음</string>
+    <string name="cl_vpn_nao_fixa">Sofaly가 VPN을 고정하지 않음</string>
     <string name="cl_vpn_sempre_ativa">%1$s, 항상 켜짐</string>
     <string name="cl_vpn_precisa_dono">Sofaly가 TV 소유자(Device Owner)여야 합니다</string>
     <string name="cl_vpn_nenhuma_instalada">항상 켜기를 지원하는 VPN 앱을 설치하세요(예: WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">어제 만료됨</string>
     <string name="cl_ci_venceu_ha">%1$d일 전에 만료됨</string>
     <string name="cl_ci_formato_data">yyyy년 M월 d일</string>
-    <string name="cl_vd_ja_dono">런처가 이미 기기 소유자입니다</string>
-    <string name="cl_vd_sem_shell">내장 셸이 응답하지 않음(설정 › 시스템 › 고급 › 런처 셸에서 페어링하세요)</string>
+    <string name="cl_vd_ja_dono">Sofaly가 이미 기기 소유자입니다</string>
+    <string name="cl_vd_sem_shell">내장 셸이 응답하지 않음(설정 › 시스템 › 고급 › Sofaly 셸에서 페어링하세요)</string>
     <string name="cl_vd_usuario">Android가 사용자 %1$s 삭제를 허용하지 않음</string>
     <string name="cl_vd_mudou">확인 후 TV 사용자가 바뀌었습니다(현재: %1$s). 아무것도 삭제하지 않았습니다. 처음부터 다시 시작하세요.</string>
     <string name="cl_vd_google">Android가 Google 일시 중지를 허용하지 않음</string>
     <string name="cl_vd_recusou">Android가 거부함: %1$s</string>
     <string name="cl_vd_sem_resposta">응답 없음</string>
-    <string name="cl_vd_pronto">완료: 런처가 이제 기기 소유자입니다</string>
+    <string name="cl_vd_pronto">완료: Sofaly가 이제 기기 소유자입니다</string>
     <string name="cl_vd_google_voltando">" (Google이 아직 복구 중이며, 자동 복구가 10분 안에 끝남)"</string>
     <string name="cl_sono_titulo">수면 소리</string>
     <string name="cl_sono_det">수면 타이머가 작동하는 동안 TV가 꺼질 때까지 재생됩니다</string>

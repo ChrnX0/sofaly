@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">Sofalys skal (wifi-ADB)</string>
     <string name="cfg_parear">Koppla utan dator</string>
     <string name="cfg_parear_det">Öppnar Androids kopplingsskärm med en knappsats från Sofaly ovanpå</string>
-    <string name="cfg_acess_off">launcherns tillgänglighetstjänst är av</string>
+    <string name="cfg_acess_off">Sofalys tillgänglighetstjänst är av</string>
     <string name="cfg_versao">Sofaly-version</string>
     <string name="cfg_desconhecida">okänd</string>
     <string name="cfg_depuracao">Trådlös felsökning</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Överlägg</string>
     <string name="rec_sobre_sem">utan det: meddelanden och koppling utan dator visas inte ovanpå appar</string>
     <string name="rec_seguras">Säkra inställningar</string>
-    <string name="rec_seguras_sem">utan det: ingen DNS-ändring och ingen automatisk omstart av knapptjänsten och trådlös felsökning (bara med en dator eller launcherns skal)</string>
+    <string name="rec_seguras_sem">utan det: ingen DNS-ändring och ingen automatisk omstart av knapptjänsten och trådlös felsökning (bara med en dator eller Sofalys skal)</string>
     <string name="rec_teclas">Knapptjänst</string>
     <string name="rec_teclas_sem">utan det: HOME kan öppna Googles launcher och Netflix-/YouTube-knapparna ändras inte</string>
     <string name="rec_tudo">inget saknas</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Appar (senaste 7 dagarna)</string>
     <string name="diag_lendo">Läser apphistoriken</string>
     <string name="diag_sem_perm">Ingen behörighet att läsa andra appars krascher</string>
-    <string name="diag_sem_perm_det">Launchern ger sig själv READ_LOGS och DUMP via sitt eget skal; vänta några minuter eller starta om tv:n</string>
+    <string name="diag_sem_perm_det">Sofaly ger sig själv READ_LOGS och DUMP via sitt eget skal; vänta några minuter eller starta om tv:n</string>
     <string name="diag_nada">inget registrerat</string>
     <string name="diag_erros">Sofaly-fel (som Sofaly själv registrerat)</string>
     <string name="diag_sem_erros">Inga fel registrerade</string>

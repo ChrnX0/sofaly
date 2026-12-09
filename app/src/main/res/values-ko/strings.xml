@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Sofaly 셸(Wi-Fi ADB)</string>
     <string name="cfg_parear">PC 없이 페어링</string>
     <string name="cfg_parear_det">Android 페어링 화면을 열고 그 위에 Sofaly 키패드를 표시</string>
-    <string name="cfg_acess_off">런처 접근성 서비스가 꺼져 있음</string>
+    <string name="cfg_acess_off">Sofaly 접근성 서비스가 꺼져 있음</string>
     <string name="cfg_versao">Sofaly 버전</string>
     <string name="cfg_desconhecida">알 수 없음</string>
     <string name="cfg_depuracao">무선 디버깅</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">다른 앱 위에 표시</string>
     <string name="rec_sobre_sem">없으면: 메모와 PC 없이 페어링이 앱 위에 표시되지 않음</string>
     <string name="rec_seguras">보안 설정</string>
-    <string name="rec_seguras_sem">없으면: DNS 변경 불가, 키 서비스와 무선 디버깅 자동 재시작 불가(PC 또는 런처 셸로만 가능)</string>
+    <string name="rec_seguras_sem">없으면: DNS 변경 불가, 키 서비스와 무선 디버깅 자동 재시작 불가(PC 또는 Sofaly 셸로만 가능)</string>
     <string name="rec_teclas">키 서비스</string>
     <string name="rec_teclas_sem">없으면: 홈 버튼이 Google 런처를 열 수 있으며 Netflix/YouTube 키가 재지정되지 않음</string>
     <string name="rec_tudo">빠진 것 없음</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">앱(최근 7일)</string>
     <string name="diag_lendo">앱 기록을 읽는 중</string>
     <string name="diag_sem_perm">다른 앱의 비정상 종료를 읽을 권한이 없음</string>
-    <string name="diag_sem_perm_det">런처가 자체 셸로 READ_LOGS와 DUMP 권한을 스스로 부여합니다. 몇 분 기다리거나 TV를 다시 시작하세요</string>
+    <string name="diag_sem_perm_det">Sofaly가 자체 셸로 READ_LOGS와 DUMP 권한을 스스로 부여합니다. 몇 분 기다리거나 TV를 다시 시작하세요</string>
     <string name="diag_nada">기록 없음</string>
     <string name="diag_erros">Sofaly 오류(Sofaly가 기록)</string>
     <string name="diag_sem_erros">기록된 오류 없음</string>

@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Piilottaa profiilin, kalenterin ja valitsemasi sovellukset</string>
     <string name="cl_apps_visita">Vierastilassa piilotetut sovellukset</string>
     <string name="cl_carregando_apps">Ladataan sovelluksia…</string>
-    <string name="cl_vpn_nao_fixa">launcher ei kiinnitä VPN:ää</string>
+    <string name="cl_vpn_nao_fixa">Sofaly ei kiinnitä VPN:ää</string>
     <string name="cl_vpn_sempre_ativa">%1$s, aina päällä</string>
     <string name="cl_vpn_precisa_dono">vaatii, että Sofaly on television omistaja (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">asenna VPN-sovellus, joka voi olla aina päällä (esim. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">vanheni eilen</string>
     <string name="cl_ci_venceu_ha">vanheni %1$d päivää sitten</string>
     <string name="cl_ci_formato_data">d.M.yyyy</string>
-    <string name="cl_vd_ja_dono">launcher on jo laitteen omistaja</string>
-    <string name="cl_vd_sem_shell">sisäänrakennettu komentotulkki ei vastannut (parita se kohdassa Asetukset › Järjestelmä › Lisäasetukset › Launcherin komentotulkki)</string>
+    <string name="cl_vd_ja_dono">Sofaly on jo laitteen omistaja</string>
+    <string name="cl_vd_sem_shell">sisäänrakennettu komentotulkki ei vastannut (parita se kohdassa Asetukset › Järjestelmä › Lisäasetukset › Sofaly-komentotulkki)</string>
     <string name="cl_vd_usuario">Android ei sallinut käyttäjän %1$s poistamista</string>
     <string name="cl_vd_mudou">TV:n käyttäjät muuttuivat vahvistuksesi jälkeen (nyt: %1$s). Mitään ei poistettu; aloita alusta.</string>
     <string name="cl_vd_google">Android ei sallinut Googlen keskeyttämistä hetkeksi</string>
     <string name="cl_vd_recusou">Android kieltäytyi: %1$s</string>
     <string name="cl_vd_sem_resposta">ei vastausta</string>
-    <string name="cl_vd_pronto">valmis: launcher on nyt laitteen omistaja</string>
+    <string name="cl_vd_pronto">valmis: Sofaly on nyt laitteen omistaja</string>
     <string name="cl_vd_google_voltando">" (Google palaa yhä; itsekorjaus valmistuu 10 min kuluessa)"</string>
     <string name="cl_sono_titulo">Nukkumisääni</string>
     <string name="cl_sono_det">Soi uniajastimen aikana, kunnes televisio sammuu</string>

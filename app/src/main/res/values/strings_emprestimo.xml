@@ -11,7 +11,7 @@
     <string name="emp_plano">Part of the paid plans.</string>
     <string name="emp_negar">Deny</string>
     <string name="emp_permitir">Allow always</string>
-    <string name="emp_pedido_titulo">Allow %1$s to use the launcher\'s system powers?</string>
+    <string name="emp_pedido_titulo">Allow %1$s to use Sofaly\'s own system powers?</string>
     <string name="emp_pedido_texto">The app will be able to do what adb does: install and remove apps, change system settings and more. Only allow apps you trust. You can revoke it later in the web panel.</string>
     <string name="emp_pin_titulo">Panel PIN to allow</string>
     <string name="emp_sem_pin">Set the panel PIN first (Settings, Web panel).</string>
@@ -20,10 +20,10 @@
     <string name="emd_titulo_det">Lets apps made for Dhizuku use this TV’s owner powers. Each app asks on the TV, with the PIN. With “Allow”, none can remove Sofaly as owner or wipe the TV; with “Full power”, it can.</string>
     <string name="emd_ligado">On</string>
     <string name="emd_sem_dono">Sofaly is not the owner (Device Owner) of this TV, so there is nothing to lend.</string>
-    <string name="emd_pedido_titulo">Allow %1$s to use the launcher\'s owner control?</string>
-    <string name="emd_pedido_texto">With “Allow”, the app can hide and block apps and change the TV\'s permissions and rules, but never remove the launcher as owner or wipe the TV. “Full power” lets the app run as the launcher and read its data: only for apps you fully trust. You can revoke it in the web panel. With “Full power” the app can do anything the launcher can, even wipe the TV.</string>
+    <string name="emd_pedido_titulo">Allow %1$s to use Sofaly\'s own owner control?</string>
+    <string name="emd_pedido_texto">With “Allow”, the app can hide and block apps and change the TV\'s permissions and rules, but never remove Sofaly as owner or wipe the TV. “Full power” lets the app run as Sofaly and read its data: only for apps you fully trust. You can revoke it in the web panel. With “Full power” the app can do anything Sofaly can, even wipe the TV.</string>
     <string name="emd_total">Full power</string>
-    <string name="emd_pin_total">FULL POWER: the app can do anything the launcher can, even wipe the TV. Panel PIN</string>
+    <string name="emd_pin_total">FULL POWER: the app can do anything Sofaly can, even wipe the TV. Panel PIN</string>
     <!-- 02/12/2026 (lending-F1): só tecla física confirma poder emprestado e troca do PIN pelo adb. -->
     <string name="emp_so_controle">Only a key on the TV remote can confirm this.</string>
     <string name="emp_adb_pin_titulo">Replace the panel PIN?</string>

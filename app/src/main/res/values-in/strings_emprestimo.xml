@@ -11,7 +11,7 @@
     <string name="emp_plano">Bagian dari paket berbayar.</string>
     <string name="emp_negar">Tolak</string>
     <string name="emp_permitir">Selalu izinkan</string>
-    <string name="emp_pedido_titulo">Izinkan %1$s memakai hak sistem launcher?</string>
+    <string name="emp_pedido_titulo">Izinkan %1$s memakai hak sistem Sofaly?</string>
     <string name="emp_pedido_texto">Aplikasi akan bisa melakukan apa yang dilakukan adb: memasang dan menghapus aplikasi, mengubah setelan sistem, dan lainnya. Izinkan hanya aplikasi yang Anda percaya. Anda bisa mencabutnya nanti di panel web.</string>
     <string name="emp_pin_titulo">PIN panel untuk mengizinkan</string>
     <string name="emp_sem_pin">Atur dulu PIN panel (Setelan, Panel web).</string>
@@ -19,10 +19,10 @@
     <string name="emd_titulo_det">Mengizinkan aplikasi yang dibuat untuk Dhizuku memakai kuasa pemilik TV ini. Setiap aplikasi bertanya di TV, dengan PIN. Dengan “Izinkan”, tidak ada yang bisa mencopot Sofaly sebagai pemilik atau menghapus TV; dengan “Kuasa penuh”, bisa.</string>
     <string name="emd_ligado">Aktif</string>
     <string name="emd_sem_dono">Sofaly bukan pemilik (Device Owner) TV ini, jadi tidak ada yang bisa dipinjamkan.</string>
-    <string name="emd_pedido_titulo">Izinkan %1$s memakai kendali pemilik launcher?</string>
-    <string name="emd_pedido_texto">Dengan “Izinkan”, aplikasi bisa menyembunyikan dan memblokir aplikasi serta mengubah izin dan aturan TV, tetapi tidak pernah mencopot launcher sebagai pemilik atau menghapus TV. “Kuasa penuh” membuat aplikasi berjalan sebagai launcher dan membaca datanya: hanya untuk aplikasi yang sepenuhnya Anda percaya. Anda bisa mencabutnya di panel web. Dengan “Kuasa penuh” aplikasi bisa melakukan apa pun yang bisa dilakukan launcher, bahkan menghapus TV.</string>
+    <string name="emd_pedido_titulo">Izinkan %1$s memakai kendali pemilik Sofaly?</string>
+    <string name="emd_pedido_texto">Dengan “Izinkan”, aplikasi bisa menyembunyikan dan memblokir aplikasi serta mengubah izin dan aturan TV, tetapi tidak pernah mencopot Sofaly sebagai pemilik atau menghapus TV. “Kuasa penuh” membuat aplikasi berjalan sebagai Sofaly dan membaca datanya: hanya untuk aplikasi yang sepenuhnya Anda percaya. Anda bisa mencabutnya di panel web. Dengan “Kuasa penuh” aplikasi bisa melakukan apa pun yang bisa dilakukan Sofaly, bahkan menghapus TV.</string>
     <string name="emd_total">Kuasa penuh</string>
-    <string name="emd_pin_total">KUASA PENUH: aplikasi bisa melakukan apa pun yang bisa dilakukan launcher, bahkan menghapus TV. PIN panel</string>
+    <string name="emd_pin_total">KUASA PENUH: aplikasi bisa melakukan apa pun yang bisa dilakukan Sofaly, bahkan menghapus TV. PIN panel</string>
     <string name="emp_so_controle">Hanya tombol di remote TV yang bisa mengonfirmasi ini.</string>
     <string name="emp_adb_pin_titulo">Ganti PIN panel?</string>
     <string name="emp_adb_pin_texto">Perintah yang dikirim lewat adb ingin mengganti PIN panel. Izinkan hanya jika Anda sendiri yang mengirimnya.</string>

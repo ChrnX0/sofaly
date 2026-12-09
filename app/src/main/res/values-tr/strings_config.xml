@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Profili, takvimi ve seçtiğiniz uygulamaları gizler</string>
     <string name="cl_apps_visita">Misafir modunda gizlenen uygulamalar</string>
     <string name="cl_carregando_apps">Uygulamalar yükleniyor…</string>
-    <string name="cl_vpn_nao_fixa">launcher VPN sabitlemiyor</string>
+    <string name="cl_vpn_nao_fixa">Sofaly VPN sabitlemiyor</string>
     <string name="cl_vpn_sempre_ativa">%1$s, her zaman açık</string>
     <string name="cl_vpn_precisa_dono">TV\'nin sahibi (Device Owner) olarak Sofaly gerekir</string>
     <string name="cl_vpn_nenhuma_instalada">her zaman açık kalabilen bir VPN uygulaması yükleyin (ör. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">dün bitti</string>
     <string name="cl_ci_venceu_ha">%1$d gün önce bitti</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
-    <string name="cl_vd_ja_dono">launcher zaten cihaz sahibi</string>
-    <string name="cl_vd_sem_shell">yerleşik kabuk yanıt vermedi (Ayarlar › Sistem › Gelişmiş › Launcher kabuğu’nda eşleştirin)</string>
+    <string name="cl_vd_ja_dono">Sofaly zaten cihaz sahibi</string>
+    <string name="cl_vd_sem_shell">yerleşik kabuk yanıt vermedi (Ayarlar › Sistem › Gelişmiş › Sofaly kabuğu’nda eşleştirin)</string>
     <string name="cl_vd_usuario">Android %1$s kullanıcısını kaldırmaya izin vermedi</string>
     <string name="cl_vd_mudou">Onaydan sonra TV kullanıcıları değişti (şimdi: %1$s). Hiçbir şey kaldırılmadı; yeniden başlayın.</string>
     <string name="cl_vd_google">Android Google’ı bir anlığına duraklatmaya izin vermedi</string>
     <string name="cl_vd_recusou">Android reddetti: %1$s</string>
     <string name="cl_vd_sem_resposta">yanıt yok</string>
-    <string name="cl_vd_pronto">tamam: launcher artık cihaz sahibi</string>
+    <string name="cl_vd_pronto">tamam: Sofaly artık cihaz sahibi</string>
     <string name="cl_vd_google_voltando">" (Google hâlâ geri geliyor; kendini onarma 10 dk içinde biter)"</string>
     <string name="cl_sono_titulo">Uyku sesi</string>
     <string name="cl_sono_det">Uyku zamanlayıcısı çalışırken TV kapanana kadar çalar</string>

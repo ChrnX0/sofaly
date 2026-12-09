@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">az előrejelzés</string>
     <string name="cc_tela_agenda">a naptár</string>
     <string name="cc_tela_despertador">az ébresztők</string>
-    <string name="cc_tela_configuracoes">a launcher beállításai</string>
+    <string name="cc_tela_configuracoes">a Sofaly beállításai</string>
     <string name="cc_tela_inicio">a kezdőképernyő</string>
     <string name="cc_confirme_na_tv">%1$s: erősítse meg OK-val a TV-n</string>
     <string name="cc_nao_fiz">%1$s: nem történt meg (%2$s)</string>

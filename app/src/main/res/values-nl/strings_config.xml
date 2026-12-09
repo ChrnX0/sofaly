@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Verbergt het profiel, de agenda en de apps die je kiest</string>
     <string name="cl_apps_visita">Apps verborgen in gastmodus</string>
     <string name="cl_carregando_apps">Apps laden…</string>
-    <string name="cl_vpn_nao_fixa">de launcher zet geen VPN vast</string>
+    <string name="cl_vpn_nao_fixa">Sofaly zet geen VPN vast</string>
     <string name="cl_vpn_sempre_ativa">%1$s, altijd aan</string>
     <string name="cl_vpn_precisa_dono">vereist Sofaly als eigenaar van de tv (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">installeer een vpn-app die altijd aan kan blijven (bijv. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">gisteren verlopen</string>
     <string name="cl_ci_venceu_ha">%1$d dagen geleden verlopen</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
-    <string name="cl_vd_ja_dono">de launcher is al de eigenaar van het apparaat</string>
-    <string name="cl_vd_sem_shell">de ingebouwde shell antwoordde niet (koppel hem in Instellingen › Systeem › Geavanceerd › Launcher-shell)</string>
+    <string name="cl_vd_ja_dono">Sofaly is al de eigenaar van het apparaat</string>
+    <string name="cl_vd_sem_shell">de ingebouwde shell antwoordde niet (koppel hem in Instellingen › Systeem › Geavanceerd › Sofaly-shell)</string>
     <string name="cl_vd_usuario">Android stond niet toe gebruiker %1$s te verwijderen</string>
     <string name="cl_vd_mudou">De gebruikers van de tv zijn veranderd sinds je bevestigde (nu: %1$s). Er is niets verwijderd; begin opnieuw.</string>
     <string name="cl_vd_google">Android stond niet toe Google even te pauzeren</string>
     <string name="cl_vd_recusou">Android weigerde: %1$s</string>
     <string name="cl_vd_sem_resposta">geen antwoord</string>
-    <string name="cl_vd_pronto">klaar: de launcher is nu de eigenaar van het apparaat</string>
+    <string name="cl_vd_pronto">klaar: Sofaly is nu de eigenaar van het apparaat</string>
     <string name="cl_vd_google_voltando">" (Google komt nog terug; het zelfherstel is binnen 10 min klaar)"</string>
     <string name="cl_sono_titulo">Slaapgeluid</string>
     <string name="cl_sono_det">Speelt tijdens de slaaptimer, tot de tv uitgaat</string>

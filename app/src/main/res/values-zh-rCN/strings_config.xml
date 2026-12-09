@@ -123,7 +123,7 @@
     <string name="cl_visita_det">隐藏个人资料、日历和你选择的应用</string>
     <string name="cl_apps_visita">访客模式下隐藏的应用</string>
     <string name="cl_carregando_apps">正在加载应用…</string>
-    <string name="cl_vpn_nao_fixa">启动器不固定 VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly不固定 VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s(始终开启)</string>
     <string name="cl_vpn_precisa_dono">需要 Sofaly 成为电视的设备所有者（Device Owner）</string>
     <string name="cl_vpn_nenhuma_instalada">请安装可始终开启的 VPN 应用（例如 WireGuard）</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">昨天已到期</string>
     <string name="cl_ci_venceu_ha">%1$d 天前已到期</string>
     <string name="cl_ci_formato_data">yyyy年M月d日</string>
-    <string name="cl_vd_ja_dono">启动器已经是设备所有者</string>
-    <string name="cl_vd_sem_shell">内置 Shell 无响应（请在 设置 › 系统 › 高级 › 启动器 Shell 中配对）</string>
+    <string name="cl_vd_ja_dono">Sofaly已经是设备所有者</string>
+    <string name="cl_vd_sem_shell">内置 Shell 无响应（请在 设置 › 系统 › 高级 › Sofaly Shell 中配对）</string>
     <string name="cl_vd_usuario">Android 不允许删除用户 %1$s</string>
     <string name="cl_vd_mudou">确认之后电视的用户发生了变化(现在:%1$s)。没有删除任何内容,请重新开始。</string>
     <string name="cl_vd_google">Android 不允许暂时停用 Google</string>
     <string name="cl_vd_recusou">Android 拒绝：%1$s</string>
     <string name="cl_vd_sem_resposta">无响应</string>
-    <string name="cl_vd_pronto">完成：启动器现在是设备所有者</string>
+    <string name="cl_vd_pronto">完成：Sofaly现在是设备所有者</string>
     <string name="cl_vd_google_voltando">"（Google 仍在恢复中；自动修复将在 10 分钟内完成）"</string>
     <string name="cl_sono_titulo">助眠声音</string>
     <string name="cl_sono_det">睡眠定时器运行期间播放，直到电视关闭</string>

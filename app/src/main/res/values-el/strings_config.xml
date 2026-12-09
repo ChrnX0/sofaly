@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Κρύβει το προφίλ, το ημερολόγιο και τις εφαρμογές που επιλέγετε</string>
     <string name="cl_apps_visita">Εφαρμογές κρυφές στη λειτουργία επισκέπτη</string>
     <string name="cl_carregando_apps">Φόρτωση εφαρμογών…</string>
-    <string name="cl_vpn_nao_fixa">ο launcher δεν κλειδώνει VPN</string>
+    <string name="cl_vpn_nao_fixa">ο Sofaly δεν κλειδώνει VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, πάντα ενεργό</string>
     <string name="cl_vpn_precisa_dono">απαιτεί το Sofaly ως κάτοχο της τηλεόρασης (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">εγκαταστήστε μια εφαρμογή VPN που μπορεί να μένει πάντα ενεργή (π.χ. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">έληξε χθες</string>
     <string name="cl_ci_venceu_ha">έληξε πριν από %1$d ημέρες</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
-    <string name="cl_vd_ja_dono">ο launcher είναι ήδη ο κάτοχος συσκευής</string>
-    <string name="cl_vd_sem_shell">το ενσωματωμένο shell δεν απάντησε (κάντε σύζευξη στις Ρυθμίσεις › Σύστημα › Για προχωρημένους › Shell του launcher)</string>
+    <string name="cl_vd_ja_dono">ο Sofaly είναι ήδη ο κάτοχος συσκευής</string>
+    <string name="cl_vd_sem_shell">το ενσωματωμένο shell δεν απάντησε (κάντε σύζευξη στις Ρυθμίσεις › Σύστημα › Για προχωρημένους › Shell του Sofaly)</string>
     <string name="cl_vd_usuario">Το Android δεν επέτρεψε την αφαίρεση του χρήστη %1$s</string>
     <string name="cl_vd_mudou">Οι χρήστες της τηλεόρασης άλλαξαν από τότε που επιβεβαιώσατε (τώρα: %1$s). Δεν αφαιρέθηκε τίποτα· ξεκινήστε ξανά.</string>
     <string name="cl_vd_google">Το Android δεν επέτρεψε την προσωρινή παύση της Google</string>
     <string name="cl_vd_recusou">Το Android αρνήθηκε: %1$s</string>
     <string name="cl_vd_sem_resposta">καμία απάντηση</string>
-    <string name="cl_vd_pronto">έγινε: ο launcher είναι τώρα ο κάτοχος συσκευής</string>
+    <string name="cl_vd_pronto">έγινε: ο Sofaly είναι τώρα ο κάτοχος συσκευής</string>
     <string name="cl_vd_google_voltando">" (η Google ακόμα επανέρχεται· η αυτοεπιδιόρθωση τελειώνει μέσα σε 10 λεπ.)"</string>
     <string name="cl_sono_titulo">Ήχος ύπνου</string>
     <string name="cl_sono_det">Παίζει όσο τρέχει το χρονόμετρο ύπνου, μέχρι να κλείσει η τηλεόραση</string>

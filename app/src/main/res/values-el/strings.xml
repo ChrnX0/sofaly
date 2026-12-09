@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">Shell του Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">Σύζευξη χωρίς υπολογιστή</string>
     <string name="cfg_parear_det">Ανοίγει την οθόνη σύζευξης του Android με ένα πληκτρολόγιο του Sofaly από πάνω</string>
-    <string name="cfg_acess_off">η υπηρεσία προσβασιμότητας του launcher είναι ανενεργή</string>
+    <string name="cfg_acess_off">η υπηρεσία προσβασιμότητας του Sofaly είναι ανενεργή</string>
     <string name="cfg_versao">Έκδοση της Sofaly</string>
     <string name="cfg_desconhecida">άγνωστη</string>
     <string name="cfg_depuracao">Ασύρματος εντοπισμός σφαλμάτων</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Επικάλυψη</string>
     <string name="rec_sobre_sem">χωρίς αυτό: οι σημειώσεις και η σύζευξη χωρίς υπολογιστή δεν εμφανίζονται πάνω από εφαρμογές</string>
     <string name="rec_seguras">Ασφαλείς ρυθμίσεις</string>
-    <string name="rec_seguras_sem">χωρίς αυτό: καμία αλλαγή DNS και καμία αυτόματη επανεκκίνηση της υπηρεσίας κουμπιών και του ασύρματου εντοπισμού σφαλμάτων (μόνο με υπολογιστή ή το shell του launcher)</string>
+    <string name="rec_seguras_sem">χωρίς αυτό: καμία αλλαγή DNS και καμία αυτόματη επανεκκίνηση της υπηρεσίας κουμπιών και του ασύρματου εντοπισμού σφαλμάτων (μόνο με υπολογιστή ή το shell του Sofaly)</string>
     <string name="rec_teclas">Υπηρεσία κουμπιών</string>
     <string name="rec_teclas_sem">χωρίς αυτό: η ΑΡΧΙΚΗ μπορεί να ανοίξει τον launcher της Google και τα κουμπιά Netflix/YouTube δεν αντιστοιχίζονται ξανά</string>
     <string name="rec_tudo">δεν λείπει τίποτα</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Εφαρμογές (τελευταίες 7 ημέρες)</string>
     <string name="diag_lendo">Ανάγνωση ιστορικού εφαρμογών</string>
     <string name="diag_sem_perm">Χωρίς άδεια ανάγνωσης των καταρρεύσεων άλλων εφαρμογών</string>
-    <string name="diag_sem_perm_det">Ο launcher δίνει στον εαυτό του READ_LOGS και DUMP μέσω του δικού του shell· περιμένετε λίγα λεπτά ή επανεκκινήστε την τηλεόραση</string>
+    <string name="diag_sem_perm_det">Ο Sofaly δίνει στον εαυτό του READ_LOGS και DUMP μέσω του δικού του shell· περιμένετε λίγα λεπτά ή επανεκκινήστε την τηλεόραση</string>
     <string name="diag_nada">τίποτα καταγεγραμμένο</string>
     <string name="diag_erros">Σφάλματα της Sofaly (που κατέγραψε η ίδια)</string>
     <string name="diag_sem_erros">Κανένα καταγεγραμμένο σφάλμα</string>

@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Sofaly-Shell (WLAN-ADB)</string>
     <string name="cfg_parear">Ohne PC koppeln</string>
     <string name="cfg_parear_det">Öffnet den Android-Kopplungsbildschirm mit einer Sofaly-Tastatur darüber</string>
-    <string name="cfg_acess_off">der Bedienungshilfedienst des Launchers ist aus</string>
+    <string name="cfg_acess_off">der Bedienungshilfedienst von Sofaly ist aus</string>
     <string name="cfg_versao">Sofaly-Version</string>
     <string name="cfg_desconhecida">unbekannt</string>
     <string name="cfg_depuracao">Kabelloses Debugging</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Überlagerung</string>
     <string name="rec_sobre_sem">ohne das: Nachrichten und das Koppeln ohne PC erscheinen nicht über Apps</string>
     <string name="rec_seguras">Sichere Einstellungen</string>
-    <string name="rec_seguras_sem">ohne das: keine DNS-Änderung und kein automatischer Neustart von Tastendienst und kabellosem Debugging (nur mit PC oder Launcher-Shell)</string>
+    <string name="rec_seguras_sem">ohne das: keine DNS-Änderung und kein automatischer Neustart von Tastendienst und kabellosem Debugging (nur mit PC oSofaly-Shell)</string>
     <string name="rec_teclas">Tastendienst</string>
     <string name="rec_teclas_sem">ohne das: HOME kann den Google-Launcher öffnen und die Netflix-/YouTube-Tasten werden nicht neu belegt</string>
     <string name="rec_tudo">nichts fehlt</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Apps (letzte 7 Tage)</string>
     <string name="diag_lendo">App-Verlauf wird gelesen</string>
     <string name="diag_sem_perm">Keine Berechtigung, Abstürze anderer Apps zu lesen</string>
-    <string name="diag_sem_perm_det">Der Launcher erteilt sich READ_LOGS und DUMP über die eigene Shell; warte ein paar Minuten oder starte den Fernseher neu</string>
+    <string name="diag_sem_perm_det">Sofaly erteilt sich READ_LOGS und DUMP über die eigene Shell; warte ein paar Minuten oder starte den Fernseher neu</string>
     <string name="diag_nada">nichts aufgezeichnet</string>
     <string name="diag_erros">Sofaly-Fehler (von Sofaly selbst aufgezeichnet)</string>
     <string name="diag_sem_erros">Keine Fehler aufgezeichnet</string>

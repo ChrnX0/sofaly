@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Hides the profile, calendar and the apps you choose</string>
     <string name="cl_apps_visita">Apps hidden in guest mode</string>
     <string name="cl_carregando_apps">Loading apps…</string>
-    <string name="cl_vpn_nao_fixa">the launcher doesn\'t pin a VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly doesn\'t pin a VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, always on</string>
     <string name="cl_vpn_precisa_dono">needs Sofaly as the TV\'s owner (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">install a VPN app that can stay always on (e.g. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">expired yesterday</string>
     <string name="cl_ci_venceu_ha">expired %1$d days ago</string>
     <string name="cl_ci_formato_data">MMM d, yyyy</string>
-    <string name="cl_vd_ja_dono">the launcher is already the device owner</string>
-    <string name="cl_vd_sem_shell">the built-in shell didn\'t answer (pair it in Settings › System › Advanced › Launcher shell)</string>
+    <string name="cl_vd_ja_dono">Sofaly is already the device owner</string>
+    <string name="cl_vd_sem_shell">the built-in shell didn\'t answer (pair it in Settings › System › Advanced › Sofaly shell)</string>
     <string name="cl_vd_usuario">Android didn\'t allow removing user %1$s</string>
     <string name="cl_vd_mudou">The TV\'s users changed since you confirmed (now: %1$s). Nothing was removed; start again.</string>
     <string name="cl_vd_google">Android didn\'t allow pausing Google for a moment</string>
     <string name="cl_vd_recusou">Android refused: %1$s</string>
     <string name="cl_vd_sem_resposta">no answer</string>
-    <string name="cl_vd_pronto">done: the launcher is now the device owner</string>
+    <string name="cl_vd_pronto">done: Sofaly is now the device owner</string>
     <string name="cl_vd_google_voltando">" (Google is still coming back; self-repair finishes within 10 min)"</string>
     <string name="cl_sono_titulo">Sleep sound</string>
     <string name="cl_sono_det">Plays while the sleep timer runs, until the TV turns off</string>

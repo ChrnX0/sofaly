@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Skjuler profilen, kalenderen og de apps, du vælger</string>
     <string name="cl_apps_visita">Apps skjult i gæstetilstand</string>
     <string name="cl_carregando_apps">Indlæser apps…</string>
-    <string name="cl_vpn_nao_fixa">launcheren fastgør ingen VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly fastgør ingen VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, altid til</string>
     <string name="cl_vpn_precisa_dono">kræver, at Sofaly er tv\'ets ejer (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">installer en VPN-app, der kan være altid slået til (f.eks. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">udløb i går</string>
     <string name="cl_ci_venceu_ha">udløb for %1$d dage siden</string>
     <string name="cl_ci_formato_data">d. MMM yyyy</string>
-    <string name="cl_vd_ja_dono">launcheren er allerede enhedens ejer</string>
-    <string name="cl_vd_sem_shell">den indbyggede shell svarede ikke (par den i Indstillinger › System › Avanceret › Launcherens shell)</string>
+    <string name="cl_vd_ja_dono">Sofaly er allerede enhedens ejer</string>
+    <string name="cl_vd_sem_shell">den indbyggede shell svarede ikke (par den i Indstillinger › System › Avanceret › Sofalys shell)</string>
     <string name="cl_vd_usuario">Android tillod ikke at fjerne brugeren %1$s</string>
     <string name="cl_vd_mudou">Tv\'ets brugere er ændret, siden du bekræftede (nu: %1$s). Intet blev fjernet; start forfra.</string>
     <string name="cl_vd_google">Android tillod ikke at sætte Google på pause et øjeblik</string>
     <string name="cl_vd_recusou">Android afviste: %1$s</string>
     <string name="cl_vd_sem_resposta">intet svar</string>
-    <string name="cl_vd_pronto">færdig: launcheren er nu enhedens ejer</string>
+    <string name="cl_vd_pronto">færdig: Sofaly er nu enhedens ejer</string>
     <string name="cl_vd_google_voltando">" (Google er stadig ved at komme tilbage; selvreparationen er færdig inden for 10 min)"</string>
     <string name="cl_sono_titulo">Lyd til søvn</string>
     <string name="cl_sono_det">Spiller, mens søvntimeren kører, indtil tv\'et slukker</string>
