@@ -19,7 +19,7 @@ import br.paulo.tvlauncher.resources.R
 internal fun PodcastPlayerActivity.abrirPalco() {
     val p = palco ?: FrameLayout(this).apply {
         background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xF5121212.toInt(), 0xFA0E0E0D.toInt()))
-        val col = LinearLayout(this@PodcastPlayerActivity).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
+        val col = LinearLayout(this@abrirPalco).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
         val topo = texto(18f, Estilo.TEXTO_2, forte = true).apply { tag = "topo" }
         col.addView(topo, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(26) })
         linhasPalco.clear()
