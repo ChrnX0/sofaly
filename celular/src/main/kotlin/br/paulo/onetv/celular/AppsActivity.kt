@@ -63,6 +63,7 @@ class AppsActivity : Activity() {
             situacao.text = when {
                 r.codigo == 200 && lista.isNotEmpty() -> ""
                 r.codigo == 200 -> getString(R.string.cel_apps_vazio)
+                r.codigo == 401 -> entrar()
                 else -> getString(R.string.cel_apps_so_em_casa)
             }
             mostrar("")
@@ -83,8 +84,24 @@ class AppsActivity : Activity() {
             val r = ApiTv.chamar(tv, "POST", "/api/apps/${app.pacote}/abrir")
             ui.post {
                 if (isDestroyed) return@post
-                if (r.codigo in 200..299) finish() else situacao.text = getString(R.string.cel_ctrl_recusou)
+                when {
+                    r.codigo in 200..299 -> finish()
+                    r.codigo == 401 -> situacao.text = entrar()
+                    else -> situacao.text = getString(R.string.cel_ctrl_recusou)
+                }
             }
         }
+    }
+
+    /** Sessão caída (401): o painel abre para o PIN, igual ao controle, uma vez por volta à tela; o texto diz o que fazer. */
+    private var abriuPainel = false
+    override fun onResume() { super.onResume(); abriuPainel = false }
+    private fun entrar(): String {
+        if (!abriuPainel) {
+            abriuPainel = true
+            startActivity(android.content.Intent(this, PainelActivity::class.java)
+                .putExtra(PainelActivity.EXTRA_IP, tv.ip).putExtra(PainelActivity.EXTRA_CHAVE, Pareamento.chave(tv)))
+        }
+        return getString(R.string.cel_ctrl_entrar)
     }
 }
