@@ -3,6 +3,7 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.home.listenWhileAttached
 
 import br.paulo.tvlauncher.player.lembrarRecente
+import br.paulo.tvlauncher.player.ouvinteDoPlayer
 import br.paulo.tvlauncher.player.LiveLoadPolicy
 import br.paulo.tvlauncher.player.FormatoAoVivo
 import br.paulo.tvlauncher.player.LiveRecusa
