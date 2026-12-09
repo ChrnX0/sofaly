@@ -186,7 +186,7 @@ PlayerListaTela.kt caixa 1
 QuickPanelProfiles.kt caixa 2
 RowsLayer.kt caixa 2
 SleepingClock.kt caixa 1
-SleepingHome.kt caixa 2
+SleepingLayout.kt caixa 2
 StripLayer.kt caixa 2
 StripCards.kt caixa 2
 StripCardLook.kt caixa 1

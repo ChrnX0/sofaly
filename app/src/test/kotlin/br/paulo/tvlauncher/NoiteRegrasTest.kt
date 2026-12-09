@@ -252,7 +252,7 @@ class NoiteRegrasTest {
      * a cada 20 s, com a capa pelo binder. Agora: paraDescanso, pelo Vigia, e a opção liga o ouvinte.
      */
     @Test fun linhaDoDescansoNaoDependeDaPilulaNemPergunta() {
-        val src = CodeSource.file("SleepingHome.kt").readText()
+        val src = CodeSource.file("SleepingHome.kt").readText() + CodeSource.file("SleepingLayout.kt").readText()
         assertTrue(src.contains("TocandoAgoraTv.paraDescanso(ctx)"))
         assertFalse(src.contains("TocandoAgoraTv.paraHome("))
         assertTrue(src.contains("Vigia(ctx, exigeChave = false)"))
