@@ -41,7 +41,8 @@ object CastFlow {
         aviso(act.getString(R.string.cast_buscando))
         CastToTv.procurar(act) { aparelhos ->
             act.runOnUiThread {
-                if (act.isFinishing || act.isDestroyed) return@runOnUiThread
+                // Tela fechada durante a busca: o arquivo publicado para este envio não tem mais quem o busque.
+                if (act.isFinishing || act.isDestroyed) { CastFiles.fechar(); return@runOnUiThread }
                 if (aparelhos.isEmpty()) { CastFiles.fechar(); aviso(act.getString(R.string.cast_nenhuma)); return@runOnUiThread }
                 var escolheu = false
                 Estilo.lista(act, act.getString(R.string.cast_escolha), aparelhos.map { it.name }, aoFechar = {
@@ -57,7 +58,7 @@ object CastFlow {
 
     /** Arquivo desta TV (foto, vídeo, áudio): publica pela rede da casa e segue o mesmo roteiro. Avisa se não há rede. */
     fun transmitirArquivo(act: Activity, f: java.io.File, aviso: (String) -> Unit, pausarAqui: () -> Unit, voltarAqui: () -> Unit) {
-        val job = CastFiles.paraJob(f) ?: run { aviso(act.getString(R.string.cast_nao_da)); return }
+        val job = runCatching { CastFiles.paraJob(f) }.getOrNull() ?: run { aviso(act.getString(R.string.cast_nao_da)); return }
         transmitir(act, job, aviso, { pausarAqui() }, { voltarAqui() })
     }
 
