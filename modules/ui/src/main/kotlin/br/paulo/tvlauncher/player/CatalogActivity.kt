@@ -88,7 +88,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected val corConcluida = (br.paulo.tvlauncher.settings.BackgroundStyle.escurecer(Estilo.ACENTO, 0.7f) and 0x00FFFFFF) or (0xE6 shl 24)
     internal val fonteMedia = Fontes.nunito(500)
 
-    protected var catalogo: List<T> = emptyList()      // o catálogo inteiro, como veio do servidor
+    internal var catalogo: List<T> = emptyList()      // o catálogo inteiro, como veio do servidor
     /** Listas de fora escolhidas (Trakt, MDBList) com os itens: viram categorias em LISTAS (fatia 3). */
     @Volatile protected var listasFora: List<Pair<SincronizarFilmes.ListaFora, List<SincronizarFilmes.Item>>> = emptyList()
     internal var ocultas: Set<String> = emptySet()      // categorias escondidas (adultas, escondidas, controle parental)
@@ -107,7 +107,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected var marcoNovos = 0L
     /** A última categoria aberta (por perfil), lida no carregar: a tela volta nela (acréscimo aprovado, 14/11/2026). */
     protected var ultimaSalva: String? = null
-    protected var chave = TODOS
+    internal var chave = TODOS
     protected var termo = ""
     protected var resultados: List<T> = emptyList()
     internal var naGrade: List<T> = emptyList()
@@ -115,10 +115,10 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected var indiceVersoes: Map<String, List<T>> = emptyMap()
     internal var prefsIdioma = Idioma.Prefs()
 
-    protected lateinit var coluna: ColunaCategorias
+    internal lateinit var coluna: ColunaCategorias
     /** Modo simples da HOME (ModoSimples): o player segue, com menos linhas, letra maior e entrada no Continuar. */
     protected val simples by lazy { ModoSimples.ligado(this) }
-    protected lateinit var grade: GridView
+    internal lateinit var grade: GridView
     protected lateinit var aviso: TextView
     /** A grade e a coluna, atrás da ficha. Escondidas enquanto a ficha está aberta: a ficha cobre a tela toda e,
      *  visíveis, eram desenhadas de novo a cada quadro (fundo, 10 pôsteres, a coluna), o que pesava ao abrir (15/11/2026). */
@@ -214,7 +214,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     internal var desenhoMarcado = false
     private val desenhoPendente = Runnable { desenhoMarcado = false; if (!isDestroyed) redesenharFicha() }
     internal fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
-    protected fun cancelarDesenho() { tela.removeCallbacks(desenhoPendente); desenhoMarcado = false }
+    internal fun cancelarDesenho() { tela.removeCallbacks(desenhoPendente); desenhoMarcado = false }
 
     /** Põe ou tira dos Interesses (OK segurado no pôster); o disco fica fora da thread da tela. */
     internal fun alternarInteresse(t: T) {

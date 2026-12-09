@@ -19,14 +19,20 @@ import br.paulo.tvlauncher.player.InfoExternaCache
 import br.paulo.tvlauncher.player.LegendaExterna
 import br.paulo.tvlauncher.player.OndeAssistir
 import br.paulo.tvlauncher.player.PlayerArmazem
+import br.paulo.tvlauncher.player.PlayerCarga
+import br.paulo.tvlauncher.player.fichaFilme
 import br.paulo.tvlauncher.player.PlayerLista
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.player.Vod
 import java.util.Locale
 import br.paulo.tvlauncher.player.FichaAcoes
+import br.paulo.tvlauncher.FilmesActivity.Companion.COLECAO
+import br.paulo.tvlauncher.player.CatalogActivity.Companion.ESPERA_EXTERNO_MS
+import br.paulo.tvlauncher.player.CatalogActivity.ModoGrade
 
 // Ficha do filme (fase 5 da refatoração G, 09/12/2026): o desenho da ficha e o que ela aciona (assistir, versão, peças
-// de texto), tirados de FilmesActivity.kt sem mudar o comportamento. Os dados e a carga da ficha continuam lá.
+// de texto), tirados de FilmesActivity.kt sem mudar o comportamento. Desde a mesma data também abrir/fechar a ficha, a
+// carga dos dados dela (servidor, coleção, ficha de fora) e a coleção; o estado da ficha continua em FilmesActivity.kt.
 
 /**
  * Ficha no estilo C "Botões grandes" (15/11/2026): à esquerda as ações uma embaixo da outra, em letra grande (▲▼ anda,
@@ -209,4 +215,80 @@ private fun FilmesActivity.rotuloValor(r: String, v: String) = TextView(this).ap
 private fun FilmesActivity.ponto(ms: Long): String {
     val min = (ms / 60_000).coerceAtLeast(1)
     return if (min < 60) "$min min" else String.format(Locale.ROOT, "%d h %02d min", min / 60, min % 60)
+}
+
+// ---------------------------------------------------------------- abrir e fechar a ficha (dados, coleção, ficha de fora)
+
+/**
+ * [trocar]: veio da grade. Se a pessoa prefere a outra versão e ela existe, a ficha já abre nela (com um botão para
+ * voltar). Não troca se este filme já foi começado: quem começou dublado continua de onde parou.
+ */
+internal fun FilmesActivity.abrirFicha(f0: Filme, manterFoco: Boolean = false, trocar: Boolean = false) {
+    val f = if (!trocar || Vod.deveRetomar(posicoes[f0.chave])) f0 else outraVersao(f0)
+        ?.takeIf { Idioma.versaoComPar(it.nome, it.grupo, f0.nome, f0.grupo) == Idioma.versaoDesejada(prefsIdioma.para(f0.chave)) } ?: f0
+    if (ficha !== f) fichaInfo = null   // outro filme: as cenas da ficha antiga não valem
+    fichaFalhou = false   // vai tentar de novo: volta a dizer "Carregando" até a resposta chegar
+    ficha = f
+    // A mesma ficha reaberta (volta do vídeo ou do Elenco) fica como estava até a ficha nova chegar: sem piscar.
+    desenharFicha(f, fichaInfo, manterFoco)
+    // Coleção (ideia 23): o nome-base de cada filme do catálogo visível, fora da tela (dezenas de milhares de nomes).
+    if (colecaoFicha?.first !== f) {
+        colecaoFicha = null
+        val vis = filmes
+        Fundo.rodar {
+            val col = FilmesFiltro.colecao(vis, f)
+            // Com um desenho já marcado, a coleção entra nele (os dados são lidos na hora de desenhar).
+            tela.post { if (!isDestroyed && ficha === f) { colecaoFicha = f to col; if (col.size > 1 && !desenhoMarcado) pedirDesenho() } }
+        }
+    }
+    val externoVem = InfoExternaCache.temFicha()
+    Fundo.rodar {
+        val info = PlayerCarga.fichaFilme(this, f)
+        // A ficha de fora chega 50-400 ms depois (mais com MDBList/Simkl): espera por ela para desenhar uma vez só.
+        tela.post { if (!isDestroyed && ficha === f) { fichaInfo = info; fichaFalhou = info == null; pedirDesenho(if (externoVem && externo?.first !== f) ESPERA_EXTERNO_MS else 0) } }
+        buscarExterno(f, info)
+    }
+}
+
+/**
+ * Ficha de fora (fatia 2, 14/11/2026): TMDB (sinopse no idioma da TV quando a lista não tem, elenco, saga) e as notas
+ * do Trakt (já guardada de madrugada). Roda fora da tela, depois da ficha do servidor; sem chave nenhuma, não faz nada.
+ */
+internal fun FilmesActivity.buscarExterno(f: Filme, info: FichaFilme?) {
+    if (!InfoExternaCache.temFicha()) return
+    val g = InfoExternaCache.resolver(this, f.chave, f.nome, f.ano ?: info?.lancamento?.take(4)?.toIntOrNull(), false, info?.tmdb ?: f.tmdb)
+    val saga = g.detalhe?.colecao?.let { c ->
+        val partes = InfoExternaCache.colecao(c.id).takeIf { it.size > 1 } ?: return@let null
+        val vis = catalogo
+        val ids = vis.mapNotNullTo(HashSet()) { it.tmdb }
+        val nomes = vis.mapTo(HashSet()) { InfoExterna.chaveNomeAno(Vod.nomeLimpo(it.nome), it.ano) }
+        val (tem, total) = InfoExterna.contarNaLista(partes, ids, nomes)
+        Triple(c.nome, tem, total)
+    }
+    tela.post {
+        if (isDestroyed || ficha !== f) return@post
+        // Reaberta (volta do vídeo ou do Elenco): a mesma ficha de fora de antes não muda nada na tela, não redesenha.
+        val mudou = externo?.let { it.first !== f || it.second != g } != false || sagaExterna?.second != saga
+        externo = f to g
+        sagaExterna = saga?.let { f to it }
+        if (mudou || desenhoMarcado) pedirDesenho()
+    }
+}
+
+/** Os dados que chegam juntos (servidor, coleção, TMDB) viram um desenho só da ficha, mantendo o foco (15/11/2026). */
+// Cada desenho refaz a ficha inteira (16-27 ms de tela na TV da Sala, atrace de 16/11/2026): servidor e TMDB chegando
+// 40-50 ms um do outro eram dois desenhos e um tranco a mais. [espera]: adia o desenho; um pedido novo substitui.
+
+internal fun FilmesActivity.fecharFicha() {
+    cancelarDesenho()
+    ficha = null; painelFicha.visibility = View.GONE; painelFicha.removeAllViews()
+    telaDeTras.visibility = View.VISIBLE
+    if (naGrade.isNotEmpty()) grade.requestFocus() else coluna.focar()
+}
+
+internal fun FilmesActivity.abrirColecao(lista: List<Filme>) {
+    colecao = Vod.nomeLimpo(lista.first().nome) to lista
+    chave = COLECAO
+    fecharFicha()
+    recalcular(ModoGrade.NOVA) { if (naGrade.isNotEmpty()) grade.requestFocus() }
 }
