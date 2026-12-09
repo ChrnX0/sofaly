@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Az API-kulcs csak betűket és számokat tartalmaz (16–64)</string>
+    <string name="em_falta_login">Hiányzik a felhasználónév vagy a jelszó</string>
+    <string name="em_max_reservas">Legfeljebb 3 tartalék szerver</string>
+    <string name="em_link_http">A hivatkozásnak http:// vagy https:// kezdetűnek kell lennie</string>
+    <string name="em_servidor_invalido">Ez a szervercím nem érvényes</string>
+    <string name="em_conta_sumiu">Ez a fiók már nem létezik</string>
+    <string name="em_mesmo_endereco">Ez már a jelenlegi cím</string>
+    <string name="em_aceite_termos">Hozzáadás előtt fogadd el a listák feltételeit a tévén</string>
+    <string name="em_limite_contas">Már 8 fiókod van. Előbb törölj egyet</string>
+    <string name="em_cidade_invalida">Írj be egy érvényes városnevet</string>
+    <string name="em_cidade_nao_achada">A város nem található</string>
+    <string name="em_cep_invalido">Érvénytelen CEP: 8 számjegyű</string>
+    <string name="em_numero_invalido">Ez a szám nem érvényes</string>
+    <string name="em_cep_nao_achado">A CEP nem található (vagy nincs internet)</string>
+    <string name="em_endereco_nao_achado">Ez a cím nem található a térképen</string>
+    <string name="pn_adb_ocupado">A kapcsolat foglalt. Próbáld újra</string>
+    <string name="tn_login">Nem sikerült bejelentkezni a Tailscale-be. Ellenőrizd az internetet, és próbáld újra</string>
+    <string name="tn_funnel">Kapcsold be a HTTPS-t és a Funnelt a Tailscale-konzolon, majd próbáld újra</string>
+    <string name="tn_generico">A távoli elérés nem indult el. Próbáld újra egy pillanat múlva</string>
+</resources>

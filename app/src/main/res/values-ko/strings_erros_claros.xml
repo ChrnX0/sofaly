@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">API 키는 영문자와 숫자만 가능합니다(16~64자)</string>
+    <string name="em_falta_login">사용자 이름 또는 비밀번호가 없습니다</string>
+    <string name="em_max_reservas">예비 서버는 최대 3개입니다</string>
+    <string name="em_link_http">링크는 http:// 또는 https://로 시작해야 합니다</string>
+    <string name="em_servidor_invalido">이 서버 주소는 올바르지 않습니다</string>
+    <string name="em_conta_sumiu">이 계정은 더 이상 없습니다</string>
+    <string name="em_mesmo_endereco">이미 현재 주소입니다</string>
+    <string name="em_aceite_termos">추가하기 전에 TV에서 목록 약관에 동의하세요</string>
+    <string name="em_limite_contas">이미 계정이 8개 있습니다. 먼저 하나를 삭제하세요</string>
+    <string name="em_cidade_invalida">올바른 도시 이름을 입력하세요</string>
+    <string name="em_cidade_nao_achada">도시를 찾을 수 없습니다</string>
+    <string name="em_cep_invalido">CEP가 올바르지 않습니다(8자리)</string>
+    <string name="em_numero_invalido">이 번호는 올바르지 않습니다</string>
+    <string name="em_cep_nao_achado">CEP를 찾을 수 없습니다(또는 인터넷 없음)</string>
+    <string name="em_endereco_nao_achado">지도에서 이 주소를 찾지 못했습니다</string>
+    <string name="pn_adb_ocupado">연결이 사용 중입니다. 다시 시도하세요</string>
+    <string name="tn_login">Tailscale에 로그인하지 못했습니다. 인터넷을 확인하고 다시 시도하세요</string>
+    <string name="tn_funnel">Tailscale 콘솔에서 HTTPS와 Funnel을 켜고 다시 시도하세요</string>
+    <string name="tn_generico">원격 접속을 시작하지 못했습니다. 잠시 후 다시 시도하세요</string>
+</resources>

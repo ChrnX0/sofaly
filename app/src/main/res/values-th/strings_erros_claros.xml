@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">คีย์ API มีได้เฉพาะตัวอักษรและตัวเลข (16 ถึง 64 ตัว)</string>
+    <string name="em_falta_login">ไม่มีชื่อผู้ใช้หรือรหัสผ่าน</string>
+    <string name="em_max_reservas">เซิร์ฟเวอร์สำรองได้สูงสุด 3 เครื่อง</string>
+    <string name="em_link_http">ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://</string>
+    <string name="em_servidor_invalido">ที่อยู่เซิร์ฟเวอร์นี้ไม่ถูกต้อง</string>
+    <string name="em_conta_sumiu">บัญชีนี้ไม่มีอยู่แล้ว</string>
+    <string name="em_mesmo_endereco">นี่คือที่อยู่ปัจจุบันอยู่แล้ว</string>
+    <string name="em_aceite_termos">ยอมรับเงื่อนไขของรายการบนทีวีก่อนเพิ่ม</string>
+    <string name="em_limite_contas">คุณมี 8 บัญชีแล้ว ลบสักบัญชีก่อน</string>
+    <string name="em_cidade_invalida">พิมพ์ชื่อเมืองที่ถูกต้อง</string>
+    <string name="em_cidade_nao_achada">ไม่พบเมือง</string>
+    <string name="em_cep_invalido">CEP ไม่ถูกต้อง: ต้องมี 8 หลัก</string>
+    <string name="em_numero_invalido">หมายเลขนี้ไม่ถูกต้อง</string>
+    <string name="em_cep_nao_achado">ไม่พบ CEP (หรือไม่มีอินเทอร์เน็ต)</string>
+    <string name="em_endereco_nao_achado">ไม่พบที่อยู่นี้บนแผนที่</string>
+    <string name="pn_adb_ocupado">การเชื่อมต่อไม่ว่าง ลองอีกครั้ง</string>
+    <string name="tn_login">เข้าสู่ระบบ Tailscale ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
+    <string name="tn_funnel">เปิด HTTPS และ Funnel ในคอนโซล Tailscale แล้วลองอีกครั้ง</string>
+    <string name="tn_generico">เริ่มการเข้าถึงระยะไกลไม่ได้ ลองอีกครั้งในอีกสักครู่</string>
+</resources>

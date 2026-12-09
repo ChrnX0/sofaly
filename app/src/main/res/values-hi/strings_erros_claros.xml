@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">API कुंजी में केवल अक्षर और अंक होते हैं (16 से 64)</string>
+    <string name="em_falta_login">यूज़रनेम या पासवर्ड नहीं है</string>
+    <string name="em_max_reservas">अधिकतम 3 बैकअप सर्वर</string>
+    <string name="em_link_http">लिंक http:// या https:// से शुरू होना चाहिए</string>
+    <string name="em_servidor_invalido">यह सर्वर पता मान्य नहीं है</string>
+    <string name="em_conta_sumiu">यह खाता अब मौजूद नहीं है</string>
+    <string name="em_mesmo_endereco">यही अभी का पता है</string>
+    <string name="em_aceite_termos">जोड़ने से पहले टीवी पर सूचियों की शर्तें स्वीकार करें</string>
+    <string name="em_limite_contas">आपके पास पहले से 8 खाते हैं। पहले एक हटाएँ</string>
+    <string name="em_cidade_invalida">शहर का मान्य नाम लिखें</string>
+    <string name="em_cidade_nao_achada">शहर नहीं मिला</string>
+    <string name="em_cep_invalido">अमान्य CEP: इसमें 8 अंक होते हैं</string>
+    <string name="em_numero_invalido">यह नंबर मान्य नहीं है</string>
+    <string name="em_cep_nao_achado">CEP नहीं मिला (या इंटरनेट नहीं है)</string>
+    <string name="em_endereco_nao_achado">यह पता नक्शे पर नहीं मिला</string>
+    <string name="pn_adb_ocupado">कनेक्शन व्यस्त है। फिर कोशिश करें</string>
+    <string name="tn_login">Tailscale में साइन इन नहीं हो सका। इंटरनेट जाँचें और फिर कोशिश करें</string>
+    <string name="tn_funnel">Tailscale कंसोल में HTTPS और Funnel चालू करें, फिर कोशिश करें</string>
+    <string name="tn_generico">रिमोट एक्सेस शुरू नहीं हो सका। थोड़ी देर बाद फिर कोशिश करें</string>
+</resources>

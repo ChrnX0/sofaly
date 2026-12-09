@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Kunci API hanya berisi huruf dan angka (16 sampai 64)</string>
+    <string name="em_falta_login">Nama pengguna atau kata sandi belum diisi</string>
+    <string name="em_max_reservas">Maksimal 3 server cadangan</string>
+    <string name="em_link_http">Tautan harus diawali http:// atau https://</string>
+    <string name="em_servidor_invalido">Alamat server itu tidak valid</string>
+    <string name="em_conta_sumiu">Akun itu sudah tidak ada</string>
+    <string name="em_mesmo_endereco">Itu sudah menjadi alamat saat ini</string>
+    <string name="em_aceite_termos">Setujui syarat daftar di TV sebelum menambahkan</string>
+    <string name="em_limite_contas">Anda sudah punya 8 akun. Hapus satu dulu</string>
+    <string name="em_cidade_invalida">Ketik nama kota yang valid</string>
+    <string name="em_cidade_nao_achada">Kota tidak ditemukan</string>
+    <string name="em_cep_invalido">CEP tidak valid: terdiri dari 8 angka</string>
+    <string name="em_numero_invalido">Nomor itu tidak valid</string>
+    <string name="em_cep_nao_achado">CEP tidak ditemukan (atau tidak ada internet)</string>
+    <string name="em_endereco_nao_achado">Alamat itu tidak ditemukan di peta</string>
+    <string name="pn_adb_ocupado">Koneksi sedang sibuk. Coba lagi</string>
+    <string name="tn_login">Tidak bisa masuk ke Tailscale. Periksa internet lalu coba lagi</string>
+    <string name="tn_funnel">Aktifkan HTTPS dan Funnel di konsol Tailscale, lalu coba lagi</string>
+    <string name="tn_generico">Akses jarak jauh tidak bisa mulai. Coba lagi sebentar lagi</string>
+</resources>

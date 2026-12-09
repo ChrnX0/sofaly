@@ -245,7 +245,7 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
             linhaEndereco.detalhe(getString(R.string.cl_procurando_end))
             trabalho.execute {
                 val r = LocalClima.definirPorCep(this, cep, numero)
-                ui.post { if (!isDestroyed) linhaEndereco.detalhe(r.fold({ detalheEndereco() }, { getString(R.string.cl_nao_deu, it.message.toString()) })) }
+                ui.post { if (!isDestroyed) linhaEndereco.detalhe(r.fold({ detalheEndereco() }, { getString(R.string.cl_nao_deu, br.paulo.tvlauncher.ErroClaro.mensagem(this, it)) })) }
             }
         }
     }
