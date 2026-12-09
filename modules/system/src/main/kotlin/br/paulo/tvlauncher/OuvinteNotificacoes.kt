@@ -13,8 +13,14 @@ import android.service.notification.NotificationListenerService
 class OuvinteNotificacoes : NotificationListenerService() {
     override fun onListenerConnected() {
         conectado = true; instancia = this
-        try { activeNotifications?.forEach { adiarAvisoDepuracao(it) } } catch (_: Exception) {}
-        releia()
+        // Abertura a frio (09/12/2026, A/B da G na Sala, v492683): o Android liga o ouvinte junto com o processo, e ler e
+        // converter as notificações levava 40-80 ms na fila principal antes do 1º quadro da HOME. Agora espera o quadro
+        // (ou ESPERA_HOME_MS, se a HOME não desenhar: tela apagada); HOME já desenhada = roda na hora, como antes.
+        br.paulo.tvlauncher.observer.AfterFirstFrame.run(ESPERA_HOME_MS) {
+            if (instancia !== this) return@run
+            try { activeNotifications?.forEach { adiarAvisoDepuracao(it) } } catch (_: Exception) {}
+            releiaAgora()
+        }
     }
     override fun onListenerDisconnected() { conectado = false; instancia = null; NotificacoesTv.trocar(emptyList()) }
     override fun onNotificationPosted(sbn: android.service.notification.StatusBarNotification?) {
@@ -24,7 +30,15 @@ class OuvinteNotificacoes : NotificationListenerService() {
     override fun onNotificationRemoved(sbn: android.service.notification.StatusBarNotification?) = releia()
     override fun onNotificationRankingUpdate(rankingMap: RankingMap?) = releia()
 
+    /** Antes do 1º quadro da HOME, as notificações que chegam viram uma só releitura depois dele. */
+    private var releituraMarcada = false
     private fun releia() {
+        if (releituraMarcada) return
+        releituraMarcada = true
+        br.paulo.tvlauncher.observer.AfterFirstFrame.run(ESPERA_HOME_MS) { releituraMarcada = false; if (instancia === this) releiaAgora() }
+    }
+
+    private fun releiaAgora() {
         val lista = try { activeNotifications?.toList().orEmpty() } catch (e: Exception) { emptyList() }
         val ranking = try { currentRanking } catch (e: Exception) { null }
         NotificacoesTv.trocar(lista.mapNotNull { NotificacoesTv.converter(this, it, ranking) })
@@ -50,6 +64,8 @@ class OuvinteNotificacoes : NotificationListenerService() {
         /** O ouvinte ligado agora (o painel rápido abre e dispensa notificações por ele), ou null. */
         @Volatile var instancia: OuvinteNotificacoes? = null
         private const val ADIAR_MS = 24 * 60 * 60 * 1000L
+        /** Teto da espera pelo 1º quadro da HOME (o mesmo do serviço de teclas, AutorizaShizukuService.ESPERA_HOME_MS). */
+        private const val ESPERA_HOME_MS = 8_000L
 
         /**
          * Abre a notificação [chave] como o painel do Google faz: dispara a ação dela (contentIntent) e, se ela pede
