@@ -153,6 +153,8 @@ object PainelArquivos {
 
     // ---------------------------------------------------------------- enviar
 
+    private val travaNomeFinal = Any()
+
     /**
      * Grava [tamanho] bytes de [entrada] como [nome] na pasta [rel]. Grava primeiro num arquivo ".parcial" escondido
      * e só renomeia no fim: se a conexão cair no meio, não fica um arquivo pela metade com o nome certo.
@@ -181,8 +183,14 @@ object PainelArquivos {
                 if (total != tamanho) throw IOException("chegaram $total de $tamanho bytes")
                 saida.fd.sync()   // garante no disco antes de dizer "ok"
             }
-            if (final.exists() && !final.delete()) throw Erro(409, "não consegui substituir \"$nome\"")
-            if (!parcial.renameTo(final)) throw Erro(500, "não consegui dar o nome final ao arquivo recebido")
+            // Dois envios do mesmo nome ao mesmo tempo (duas origens): os dois passam pela checagem do começo e o
+            // segundo rename trocava o arquivo do primeiro sem ninguém ter pedido "substituir". Conferir de novo e
+            // renomear sob a mesma trava deixa só um ganhar; o outro recebe 409 como se tivesse chegado depois.
+            synchronized(travaNomeFinal) {
+                if (final.exists() && !substituir) throw Erro(409, "já existe \"$nome\" nesta pasta")
+                if (final.exists() && !final.delete()) throw Erro(409, "não consegui substituir \"$nome\"")
+                if (!parcial.renameTo(final)) throw Erro(500, "não consegui dar o nome final ao arquivo recebido")
+            }
         } catch (e: Exception) {
             parcial.delete()
             throw e
