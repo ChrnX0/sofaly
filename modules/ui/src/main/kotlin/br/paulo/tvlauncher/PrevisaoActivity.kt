@@ -322,6 +322,7 @@ class PrevisaoActivity : Activity() {
             // Sem rede o "Bom dia" ficava mudo: a saudação e a agenda não dependem da previsão, então fala o que tem.
             if (voz != null) falar(FalaBoletim.frase(bomDia, saudacao(), null, agendaHoje, texto))
             return
+        }
         val q = PrevisaoQuadro(d, tempTopo)
         (fundoVivo as? FundoVivo)?.atualizar(EstadoCeu(System.currentTimeMillis(), d.ponto.lat, d.ponto.lon, d.codigo, chovendo))
         // As três telas do carrossel são montadas em PrevisaoPaginas.kt (refatoração G, fase 5).
