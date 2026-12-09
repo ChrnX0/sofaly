@@ -70,27 +70,23 @@ import br.paulo.tvlauncher.player.JuntoNoPlayer
 import br.paulo.tvlauncher.player.atualizarInfo
 import br.paulo.tvlauncher.player.carregar
 import br.paulo.tvlauncher.player.conflitoGravacao
-import br.paulo.tvlauncher.player.continuarPausa
 import br.paulo.tvlauncher.player.juntoCanal
 import br.paulo.tvlauncher.player.montarInfo
-import br.paulo.tvlauncher.player.opcoes
-import br.paulo.tvlauncher.player.teclaArquivo
-import br.paulo.tvlauncher.player.teclaPausa
 import br.paulo.tvlauncher.player.abrirFiltros
 import br.paulo.tvlauncher.player.abrirGrade
-import br.paulo.tvlauncher.player.abrirLista
 import br.paulo.tvlauncher.player.alternarFavorito
 import br.paulo.tvlauncher.player.alternarOculto
 import br.paulo.tvlauncher.player.buscar
 import br.paulo.tvlauncher.player.confirmarNumero
-import br.paulo.tvlauncher.player.digitar
 import br.paulo.tvlauncher.player.emCurso
 import br.paulo.tvlauncher.player.escolherNaLista
-import br.paulo.tvlauncher.player.previa
 import br.paulo.tvlauncher.player.refiltrar
 import br.paulo.tvlauncher.player.travou
 import br.paulo.tvlauncher.player.variante
 import br.paulo.tvlauncher.player.zapear
+import br.paulo.tvlauncher.player.okDoPlayer
+import br.paulo.tvlauncher.player.teclaApertada
+import br.paulo.tvlauncher.player.teclaSolta
 
 /**
  * Player universal, passo 2 (06/11/2026): a TV ao vivo em tela cheia (esboço F da versão 2: reprodução com mini-guia).
@@ -121,7 +117,7 @@ class PlayerActivity : Activity() {
         internal const val ESCONDER_INFO_MS = 5_000L
         internal const val ESPERA_NUMERO_MS = 1_500L
         private const val AVISO_GRAVACAO_MS = 6_000L   // "Gravando até 22:05." (sem dica de tecla: SemDicaDeTeclaTest)
-        private const val SEGURAR_FAVORITO_MS = 2_000L   // segurar OK este tempo põe/tira dos favoritos
+        internal const val SEGURAR_FAVORITO_MS = 2_000L   // segurar OK este tempo põe/tira dos favoritos
     }
 
     internal val tela = Handler(Looper.getMainLooper())
@@ -135,7 +131,7 @@ class PlayerActivity : Activity() {
     internal var guia = Guia(emptyList())
     internal var atual: Canal? = null
     internal var ultimoQueToca: Canal? = null   // o último canal que chegou a tocar nesta tela (SemSinalFim: para onde ir quando outro cai)
-    private var anterior: Canal? = null
+    internal var anterior: Canal? = null
     internal var tentativas = 0
     /** Elevação 5.2: ids e endereços que já caíram nesta sequência de reservas (zera quando a pessoa troca de canal). */
     internal val reservaTentados = HashSet<String>()
@@ -501,115 +497,19 @@ class PlayerActivity : Activity() {
 
     // ---------------------------------------------------------------- controle
 
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        if (grade.aberta) return super.onKeyDown(keyCode, event)   // a grade trata as dela; o que sobra (volume) segue
-        if (keyCode == KeyEvent.KEYCODE_GUIDE || keyCode == KeyEvent.KEYCODE_TV_DATA_SERVICE) {
-            // Tecla GUIA do controle (quando há): a grade da categoria escolhida, direto do vídeo.
-            val onde = PlayerLista.filtrar(visiveis, categoria, favoritos, recentes).ifEmpty { visiveis }
-            abrirGrade(onde, getString(R.string.player_acao_guia)); return true
-        }
-        if (lista.aberta) {
-            if (lista.tecla(keyCode, event.repeatCount)) return true
-            if (keyCode in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9) lista.fechar()   // número digitado: some a lista e troca
-            else return super.onKeyDown(keyCode, event)
-        }
-        if (arquivo != null && teclaArquivo(keyCode, event)) return true
-        if (arquivo == null && teclaPausa(keyCode)) return true
-        when (keyCode) {
-            // Elevação 5.14: troca ao SOLTAR; segurando, a faixa passa pelos canais sem trocar o vídeo (onKeyUp).
-            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP -> { zapeio.apertou(+1, event.repeatCount, event.eventTime)?.let { previa(it) }; return true }
-            KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> { zapeio.apertou(-1, event.repeatCount, event.eventTime)?.let { previa(it) }; return true }
-            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
-                // Só chega aqui com um número digitado (o resto do OK é tratado em dispatchKeyEvent).
-                if (digitado.isNotEmpty()) confirmarNumero()
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_LAST_CHANNEL -> {
-                // Segurando, a repetição trocava entre os dois canais a cada repetição (caça 02/12/2026).
-                if (event.repeatCount == 0) anterior?.let { sintonizar(it) } ?: mostrarInfo()
-                return true
-            }
-            KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_INFO -> {
-                // 1º ▶ mostra a faixa; com ela na tela, o 2º abre as opções (o controle do Chromecast não tem MENU)
-                if (info.visibility == View.VISIBLE) opcoes() else mostrarInfo()
-                return true
-            }
-            KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_MEDIA_REWIND -> { opcoes(); return true }
-            KeyEvent.KEYCODE_BACK -> {
-                when {
-                    digitado.isNotEmpty() -> { digitado = ""; numero.visibility = View.GONE }
-                    info.visibility == View.VISIBLE -> info.visibility = View.GONE
-                    else -> finish()
-                }
-                return true
-            }
-        }
-        if (keyCode in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9) { digitar((keyCode - KeyEvent.KEYCODE_0).toString()); return true }
-        return super.onKeyDown(keyCode, event)
-    }
+    // Teclas do ao vivo: o corpo de cada uma está em player/PlayerKeys.kt (fase 5 da refatoração G, 09/12/2026).
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean = teclaApertada(keyCode, event) || super.onKeyDown(keyCode, event)
 
-    private fun ehOk(k: Int) = k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER
+    // OK no vídeo ou num canal da lista: toque curto abre a lista / assiste; segurar 2 s põe/tira dos favoritos (PlayerKeys.kt).
+    internal var okAlvo = 0          // 0 = nada; 1 = vídeo; 2 = canal em foco na lista
+    internal var okSegurou = false   // já favoritou nesta apertada: soltar não faz mais nada
 
-    // OK no vídeo ou num canal da lista (pedido do dono, 06/11/2026): toque curto = abrir a lista / assistir;
-    // segurar 2 s = pôr nos favoritos, ou tirar se já for favorito. Tratado aqui, antes da ListView, porque o
-    // "segurar" do Android dispara em ~0,5 s e não dá para mudar esse tempo na ListView.
-    private var okAlvo = 0          // 0 = nada; 1 = vídeo; 2 = canal em foco na lista
-    private var okSegurou = false   // já favoritou nesta apertada: soltar não faz mais nada
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean = teclaSolta(keyCode, event) || super.onKeyUp(keyCode, event)
 
-    /** Soltou ◀ ▶ no passado depois de segurar: o vídeo pula uma vez só, para onde a faixa mostrou. */
-    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        when (keyCode) {
-            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CHANNEL_DOWN -> {
-                // No passado (TV de volta) o ▲▼ também troca de canal ao soltar, que volta ao vivo (caça 02/12/2026: antes
-                // o soltar era ignorado aqui, a faixa mostrava outro canal e nada trocava).
-                if (grade.aberta || lista.aberta) { zapeio.cancelar(); return super.onKeyUp(keyCode, event) }
-                val segurou = zapeio.segurando
-                val p = zapeio.soltou()
-                // O cronômetro da troca (5.1) começa na tecla DESCENDO, não ao soltar: o número do placar é o que a pessoa sente.
-                val desde = android.os.SystemClock.elapsedRealtime() - (android.os.SystemClock.uptimeMillis() - event.downTime)
-                if (p != null) zapear(p, if (segurou) android.os.SystemClock.elapsedRealtime() else desde)
-                else if (segurou) mostrarInfo()   // voltou ao mesmo canal segurando: a faixa volta a ser a dele
-                return true
-            }
-        }
-        if (arquivo != null) when (keyCode) {
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> {
-                val ir = avanco.soltou()
-                if (ir >= 0) { player?.seekTo(ir); mostrarInfo() }
-                return true
-            }
-        }
-        return super.onKeyUp(keyCode, event)
-    }
-
-    override fun dispatchKeyEvent(e: KeyEvent): Boolean {
-        val nosso = ehOk(e.keyCode) && !grade.aberta && digitado.isEmpty() && (!lista.aberta || lista.canaisComFoco())
-        if (!nosso) {
-            if (ehOk(e.keyCode) && e.action == KeyEvent.ACTION_UP && okAlvo != 0) okAlvo = 0
-            return super.dispatchKeyEvent(e)
-        }
-        when (e.action) {
-            KeyEvent.ACTION_DOWN -> {
-                if (e.repeatCount == 0) { okSegurou = false; okAlvo = if (lista.aberta) 2 else 1 }
-                else if (!okSegurou && okAlvo != 0 && e.eventTime - e.downTime >= SEGURAR_FAVORITO_MS) {
-                    okSegurou = true
-                    (if (okAlvo == 2) lista.canalEmFoco() else atual)?.let { alternarFavorito(it) }
-                }
-            }
-            KeyEvent.ACTION_UP -> {
-                val alvo = okAlvo
-                okAlvo = 0
-                if (!okSegurou && !e.isCanceled) when (alvo) {
-                    1 -> if (arquivo != null) opcoes() else if (pausa.pausado) continuarPausa() else abrirLista()
-                    2 -> lista.assistirEmFoco()
-                }
-            }
-        }
-        return true
-    }
+    override fun dispatchKeyEvent(e: KeyEvent): Boolean = okDoPlayer(e) || super.dispatchKeyEvent(e)
 
     /** Elevação 5.14: a faixa mostra o canal [passo] à frente, sem trocar o vídeo. */
-    private val zapeio = Zapeio()
+    internal val zapeio = Zapeio()
 
     internal val confirmarNumeroDepois = Runnable { confirmarNumero() }
 
