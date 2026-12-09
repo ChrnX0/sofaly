@@ -42,7 +42,7 @@ class RadiosEspelhosTest {
     @Test
     fun favoritaSoContaSeGravou() {
         val dir = java.nio.file.Files.createTempDirectory("radios").toFile()
-        val r = Radios.Radio("a", "A", "http://x/a")
+        val r = Radios.Radio("a", "A", "http://radio.example.com/a")
         val ok = java.io.File(dir, "radios.json")
         assertEquals(listOf(r), Radios.gravarLista(ok, emptyList()) { it + r })
         assertEquals(listOf(r), Radios.deJson(ok.readText()))
