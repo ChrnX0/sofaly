@@ -26,7 +26,7 @@ import java.util.Calendar
  * tecla no meio, para na hora e deixa a TV acesa.
  */
 object SofyScreenCheckTv {
-    private const val TAG = "TvLauncher.SofyTelas"
+    internal const val TAG = "TvLauncher.SofyTelas"
     private const val PREFS = "sofy_repair"
     /**
      * As telas, na ordem: uma por noite, em uma semana e meia passa por todas e começa de novo. São telas que só leem
@@ -51,7 +51,7 @@ object SofyScreenCheckTv {
      * A HOME entra em TODA rodada, antes das outras (lição da caça, 02/12/2026: a hora da ilha por cima de "Rede" só foi
      * vista por uma pessoa). O que achar nela fica em sombra ([SofyLessons.Lesson.HOME_SCREEN_DEFECT]), sem caso nem issue.
      */
-    private val HOME: Pair<String, String> = "home" to TvScreens.className(TvScreens.MAIN)   // a HOME fica no :app
+    internal val HOME: Pair<String, String> = "home" to TvScreens.className(TvScreens.MAIN)   // a HOME fica no :app
     /**
      * Proposta 5 (03/12/2026): telas em que o OK no item com foco só navega (troca a página da previsão, abre um dia ou um
      * tópico). Nada que grave, toque som ou mexa em outra coisa: só nelas a conferência aperta OK para achar botão mudo.
@@ -341,67 +341,7 @@ object SofyScreenCheckTv {
         return runCatching { app.root }.getOrNull()
     }
 
-    private fun analisar(app: Context, tela: SofyScreenCheck.Tela) {
-        val nome = tela.nome
-        // Lição da acessibilidade (#1035): focável sem nome para o TalkBack. Só anota, em sombra, com o nome da tela e a conta.
-        SofyLessons.unnamedFocus(nome, tela.semNome)?.let { SofyLessonsTv.note(app, SofyLessons.Lesson.SCREEN_FOCUS_UNNAMED, it) }
-        if (nome == HOME.first) {
-            // Em sombra: só a lição, com os tipos de defeito (sem o texto: a HOME mostra nomes da casa), sem IA e sem caso.
-            val achados = SofyScreenCheck.conferir(tela)
-            if (achados.isEmpty()) { Log.i(TAG, "home: ok (${tela.caixas.size} textos)"); return }
-            Log.w(TAG, SofyScreenCheck.resumo(nome, achados))
-            // Quais peças e onde (#1176), sem o texto: a lição leva o primeiro encavalado; o registro, todos.
-            SofyLessonsTv.note(app, SofyLessons.Lesson.HOME_SCREEN_DEFECT, SofyScreenCheck.detalheHome(achados))
-            ObserverStore.logShadow(app, "home_defect", SofyScreenCheck.lugaresSemTexto(achados))
-            return
-        }
-        // Revisor noturno (plano D, passo 3): regras aprendidas + IA do dono olhando o que a tela DIZ.
-        runCatching { SofyRulesTv.onScreen(app, nome, tela.caixas.map { it.texto }) }.onFailure { Log.w(TAG, "revisor: $it") }
-        // O que a Revisão ensinou (#502): o SENTIDO do que a tela diz (feriado de fora, evento repetido, "498783 h", 140%).
-        runCatching { conteudo(app, tela) }.onFailure { Log.w(TAG, "conteúdo: $it") }
-        val achados = SofyScreenCheck.conferir(tela)
-        if (achados.isEmpty()) { Log.i(TAG, "$nome: ok (${tela.caixas.size} textos)"); return }
-        val resumo = SofyScreenCheck.resumo(nome, achados)
-        Log.w(TAG, resumo)
-        ObserverStore.logShadow(app, "self_defect", resumo)   // a tarefa diária abre a issue a partir daqui
-        SofyRepairTv.signal(app, SofyRepair.Type.SCREEN_BROKEN, "screen:$nome", achados.first().defeito.name)
-    }
-
-    /**
-     * Conferência do conteúdo ([SofyContentCheck]) com o que a TV sabe agora: país, agenda crua e agendas assinadas.
-     * Defeito de dado (velho) vira INCOHERENT (o conserto atualiza os dados); o resto é de código e vai para o relato.
-     * Ainda sem a temperatura e a chuva de agora no retrato (as regras que usam isso ficam caladas aqui).
-     */
-    private fun conteudo(app: Context, tela: SofyScreenCheck.Tela) {
-        val agora = System.currentTimeMillis()
-        val contas = br.paulo.tvlauncher.alarm.Agenda.contas(app)
-        val retrato = SofyContentCheck.Retrato(
-            pais = br.paulo.tvlauncher.alarm.FeriadosTv.pais(),
-            eventos = br.paulo.tvlauncher.alarm.Agenda.eventos(app, contas, agora - 86_400_000L, agora + 14 * 86_400_000L, cru = true),
-            agendas = br.paulo.tvlauncher.alarm.Agenda.agendasAssinadas(app, contas),
-            relogio24h = br.paulo.tvlauncher.settings.ClockStyle.pattern(app).startsWith("HH"),
-        )
-        val todos = SofyContentCheck.conferir(listOf(tela), retrato)
-        // Lições da caça de 02/12 (algarismos misturados, hora fora do formato): só anotam, em sombra, sem o texto.
-        for (d in todos.map { it.defeito }.filter { it in SofyContentCheck.soSombra }.distinct()) {
-            val l = when (d) {
-                SofyContentCheck.Defeito.DIGITOS_MISTURADOS -> SofyLessons.Lesson.SCREEN_DIGITS_MIXED
-                SofyContentCheck.Defeito.HORA_12H_SEM_AMPM -> SofyLessons.Lesson.SCREEN_CLOCK_NO_AMPM
-                SofyContentCheck.Defeito.FRASE_COM_BURACO -> SofyLessons.Lesson.SCREEN_EMPTY_SLOT
-                else -> SofyLessons.Lesson.SCREEN_CLOCK_FORMAT
-            }
-            SofyLessonsTv.note(app, l, tela.nome)
-        }
-        val achados = todos.filter { it.defeito !in SofyContentCheck.soSombra }
-        if (achados.isEmpty()) return
-        val resumo = SofyContentCheck.resumo(achados)
-        Log.w(TAG, "${tela.nome}: $resumo")
-        ObserverStore.logShadow(app, "self_defect", "conteúdo de ${tela.nome}: $resumo")
-        for (a in achados.distinctBy { it.defeito }) {
-            val tipo = if (a.defeito in SofyContentCheck.deDado) SofyRepair.Type.INCOHERENT else SofyRepair.Type.SCREEN_BROKEN
-            SofyRepairTv.signal(app, tipo, "content:${tela.nome}:${a.defeito.name.lowercase()}", a.onde.take(80))
-        }
-    }
+    // O que cada tela lida quer dizer (lição, caso, revisor, conteúdo): SofyScreenVerdict.kt. A leitura da árvore: SofyScreenTree.kt.
 
     /**
      * Abre a tela e espera ela ser a da frente (até [FRENTE_MS]); se outra janela tomou a frente, abre de novo uma vez.
@@ -443,48 +383,5 @@ object SofyScreenCheckTv {
     }
 
     /** O nome curto de uma classe (sem o pacote), para o diário. */
-    private fun curto(classe: String?) = classe?.substringAfterLast('.') ?: "nada"
-
-    /**
-     * Lê a árvore: cada nó com texto vira uma caixa; guarda se existe algo focável. [raiz] já vem relida; cada filho é
-     * relido com o mesmo [walk] (abaixo da API 33), e o que sumiu do app fica de fora com os filhos.
-     */
-    private fun ler(raiz: AccessibilityNodeInfo, nome: String, walk: TvAccessibility.Walk): SofyScreenCheck.Tela {
-        val tudo = Rect().also { raiz.getBoundsInScreen(it) }
-        val caixas = ArrayList<SofyScreenCheck.Caixa>()
-        var foco = false
-        var nos = 0
-        var semNome = 0
-        fun filho(n: AccessibilityNodeInfo, k: Int): AccessibilityNodeInfo? =
-            runCatching { n.getChild(k) }.getOrNull()?.let { TvAccessibility.fresh(it, walk) }
-        // Tem o que o TalkBack leria: texto, descrição, ou um filho (até 6 níveis) que tenha.
-        fun comNome(n: AccessibilityNodeInfo?, nivel: Int): Boolean {
-            if (n == null || nivel > 6) return false
-            if (!(n.text ?: n.contentDescription).isNullOrBlank()) return true
-            for (k in 0 until n.childCount) if (comNome(filho(n, k), nivel + 1)) return true
-            return false
-        }
-        fun andar(n: AccessibilityNodeInfo?, nivel: Int) {
-            if (n == null || nivel > 25) return
-            nos++
-            // Fora da vista (item rolado para fora de uma lista) não conta: a caixa dele vem com tamanho zero e virava
-            // INVISIVEL ("DNS automático" no Diagnóstico, #518). O que a pessoa não vê também não se encavala.
-            if (!n.isVisibleToUser) return
-            if (n.isFocusable) { foco = true; if (!comNome(n, 0)) semNome++ }
-            val t = (n.text ?: n.contentDescription)?.toString()
-            // Só o nó folha: um ViewGroup repete o texto dos filhos e sobreporia tudo.
-            if (!t.isNullOrBlank() && n.childCount == 0) {
-                val r = Rect().also { n.getBoundsInScreen(it) }
-                caixas += SofyScreenCheck.Caixa(t, r.left, r.top, r.right, r.bottom,
-                    peca = curto(n.className?.toString()).takeIf { it != "nada" }.orEmpty(), soDescricao = n.text.isNullOrBlank())
-            }
-            for (k in 0 until n.childCount) andar(filho(n, k), nivel + 1)
-        }
-        andar(raiz, 0)
-        // De onde veio a árvore (#620): a classe da raiz, o título da janela e quantos nós. Um SEM_FOCO numa tela que tem
-        // foco (o Despertador) aponta para a janela errada lida, não para a tela.
-        val titulo = runCatching { raiz.window?.title?.toString() }.getOrNull().orEmpty().substringAfterLast('/').substringAfterLast('.')
-        val janela = listOf(curto(raiz.className?.toString()), titulo).filter { it.isNotEmpty() && it != "nada" }.distinct().joinToString(" ") + " · $nos nós"
-        return SofyScreenCheck.Tela(nome, tudo.width(), tudo.height(), caixas, foco, janela = janela, semNome = semNome)
-    }
+    internal fun curto(classe: String?) = classe?.substringAfterLast('.') ?: "nada"
 }
