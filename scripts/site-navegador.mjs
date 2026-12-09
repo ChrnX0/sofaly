@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { auditarLeitor, controleNegativoLeitor } from './guarda-leitor.mjs';
 
 const require = createRequire(import.meta.url);
 let pw;
@@ -96,6 +97,14 @@ function medir({ letra, ingles, lingua, igual }) {
 const PLANTAR = !!arg('--plantar');
 const chrome = arg('--chrome');
 const navegador = await pw.chromium.launch(chrome ? { executablePath: chrome } : (process.env.CI ? { channel: 'chrome' } : {}));
+// Guarda do leitor de tela (Sofy, 09/12/2026): controle negativo primeiro; o detector TEM de achar os três defeitos plantados.
+{
+  const pc = await navegador.newPage();
+  const c = await controleNegativoLeitor(pc);
+  await pc.close();
+  if (c.falta.length || c.falso.length) { console.log('### Controle da guarda do leitor FALHOU. Não achou: ' + c.falta.join(', ') + '. Falso alarme: ' + c.falso.join(', ')); process.exit(1); }
+  console.log('Controle da guarda do leitor: achou os três defeitos plantados e nenhum falso alarme.');
+}
 async function frasesEn(nomeArq) {
   const ctx = await navegador.newContext({ locale: 'en', viewport: { width: 1280, height: 800 } });
   const p = await ctx.newPage();
@@ -137,6 +146,10 @@ for (const l of LINGUAS) {
       const r = await page.evaluate(medir, { letra: LETRA, ingles, lingua: l, igual: IGUAL_DE_VERDADE });
       conferidas++;
       const onde = `${url}/${v.nome}`;
+      const leitor = await page.evaluate(auditarLeitor);
+      if (leitor.semPapel.length) falhas.push(`${onde}: SEM PAPEL (clica, mas não é botão nem link): ${leitor.semPapel.slice(0, 3).join(' | ')}`);
+      if (leitor.soSimbolo.length) falhas.push(`${onde}: NOME SÓ SÍMBOLO: ${leitor.soSimbolo.slice(0, 3).join(' | ')}`);
+      if (leitor.repetido.length) falhas.push(`${onde}: NOME REPETIDO sem contexto: ${leitor.repetido.slice(0, 3).join(' | ')}`);
       if (r.largura > 1) falhas.push(`${onde}: rolagem para o lado (${r.largura}px a mais): ${r.culpados.join(' | ')}`);
       if (r.semNome.length) falhas.push(`${onde}: sem nome acessível: ${r.semNome.slice(0, 3).join(' | ')}`);
       if (r.semAlt.length) falhas.push(`${onde}: imagem sem alt: ${r.semAlt.slice(0, 3).join(' | ')}`);

@@ -3,7 +3,7 @@
 <resources>
     <string name="extras_AVISO_CAMPAINHA">Doorbell alert: shows the camera over whatever is playing when the doorbell rings (needs Home Assistant)</string>
     <string name="extras_AVISO_PESSOA">Unknown person alert: shows the camera over whatever is playing when it spots someone unknown (needs Home Assistant)</string>
-    <string name="extras_AVISO_ALARME">Home alarm alert: shows a notice over whatever is playing when the alarm goes off (needs Home Assistant)</string>
+    <string name="extras_AVISO_ALARME">Home alarm alert: shows an alert over whatever is playing when the alarm goes off (needs Home Assistant)</string>
     <string name="casa_aviso_pessoa">Unknown person</string>
     <string name="casa_aviso_pessoa_det">The camera spotted someone unknown</string>
     <string name="casa_aviso_alarme">Alarm triggered</string>

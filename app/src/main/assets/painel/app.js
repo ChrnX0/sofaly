@@ -3966,3 +3966,56 @@ document.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem('cartaoAppFora', '1'); } catch (e) { /* tanto faz */ }
   });
 });
+
+// Leitor de tela: controles com o mesmo nome (vários "Adicionar", "Revogar", "Nome"...) viram "Adicionar – Aniversários" etc.
+// O contexto vem do próprio painel (título do cartão ou texto da linha), então não há texto novo para traduzir nas 26 línguas.
+// Roda de novo quando a página muda (linhas criadas depois) e é idempotente: o nome original fica em data-nome-base.
+function desambiguarNomes() {
+  const nomeBase = (el) => el.dataset.nomeBase
+    || el.getAttribute('aria-label')
+    || (el.textContent || '').replace(/\s+/g, ' ').trim()
+    || el.getAttribute('placeholder') || el.getAttribute('title') || '';
+  const contexto = (el) => {
+    const linha = el.closest('li, tr, .linha-registro');
+    // O nome do item da linha (app, aparelho) diz mais que o começo do texto corrido dela.
+    const titulo = linha && linha.querySelector('.nome, strong');
+    const t = linha && ((titulo || linha).textContent || '').replace(/\s+/g, ' ').trim();
+    if (t) return t.slice(0, 40);
+    // Sem linha: o título mais próximo ANTES do controle (um cartão pode ter vários, ex.: "IA da Sofy" e "IA reserva").
+    const cartao = el.closest('.cartao, section, fieldset') || document.body;
+    let h = null;
+    for (const c of cartao.querySelectorAll('h2, h3, h4, legend')) {
+      if (c.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) h = c; else break;
+    }
+    return h ? (h.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  };
+  const grupos = new Map();
+  for (const el of document.querySelectorAll('button, input:not([type=hidden]), select, textarea')) {
+    if (el.hasAttribute('aria-labelledby') || el.hasAttribute('aria-describedby')) continue;
+    const n = nomeBase(el).toLowerCase();
+    if (!n) continue;
+    if (!grupos.has(n)) grupos.set(n, []);
+    grupos.get(n).push(el);
+  }
+  for (const els of grupos.values()) {
+    if (els.length < 2) continue;
+    const ctxs = els.map(contexto);
+    const distintos = new Set(ctxs).size === els.length;
+    els.forEach((el, i) => {
+      const base = nomeBase(el);
+      // Mesmo contexto em todos (dois "Voltar" no mesmo cartão): só o número os separa.
+      const ctx = distintos ? ctxs[i] : (ctxs[i] ? ctxs[i] + ' ' : '') + (i + 1);
+      if (!ctx || ctx.toLowerCase() === base.toLowerCase()) return;
+      el.dataset.nomeBase = base;
+      el.setAttribute('aria-label', base + ' – ' + ctx);
+    });
+  }
+}
+{
+  let agendado = 0;
+  const agendar = () => { clearTimeout(agendado); agendado = setTimeout(desambiguarNomes, 150); };
+  document.addEventListener('DOMContentLoaded', () => {
+    agendar();
+    new MutationObserver(agendar).observe(document.body, { childList: true, subtree: true });
+  });
+}

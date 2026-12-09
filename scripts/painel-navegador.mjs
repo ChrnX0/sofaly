@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { auditarLeitor, controleNegativoLeitor } from './guarda-leitor.mjs';
 
 const require = createRequire(import.meta.url);
 let pw;
@@ -39,7 +40,9 @@ const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
 const RESPOSTAS = {
   '/api/estado': { logado: true, aparelho: 'TV de teste', naTela: 'Tela inicial' },
-  '/api/apps': { apps: [{ pacote: 'com.exemplo.video', nome: 'Vídeo', oculto: false, sistema: false }] },
+  // 12 apps com os três botões por linha: a TV de verdade tem 130+ e repete "Detalhes", "Esconder" e "Desinstalar" em cada um.
+  '/api/apps': { apps: Array.from({ length: 12 }, (_, i) => ({
+    pacote: 'com.exemplo.app' + i, nome: 'App ' + (i + 1), oculto: false, sistema: false, podeOcultar: true, podeDesinstalar: true })) },
   '/api/tvs': { tvs: [] },
   '/api/extras/diario-tv': { itens: [], webhook: '', origens: [], ultimo: '', passos: [] },
   '/api/papeis': { convites: [{ id: 'ab12cd34', papel: 'convidado', criado: 1795000000000, vence: 1795086400000 }, { id: 'ef56ab78', papel: 'familia', criado: 1795000000000, vence: null }] },
@@ -91,6 +94,14 @@ const VISOES = [
 
 const chrome = arg('--chrome');
 const navegador = await pw.chromium.launch(chrome ? { executablePath: chrome } : (process.env.CI ? { channel: 'chrome' } : {}));
+// Guarda do leitor de tela (Sofy, 09/12/2026): controle negativo primeiro; o detector TEM de achar os três defeitos plantados.
+{
+  const pc = await navegador.newPage();
+  const c = await controleNegativoLeitor(pc);
+  await pc.close();
+  if (c.falta.length || c.falso.length) { console.log('### Controle da guarda do leitor FALHOU. Não achou: ' + c.falta.join(', ') + '. Falso alarme: ' + c.falso.join(', ')); process.exit(1); }
+  console.log('Controle da guarda do leitor: achou os três defeitos plantados e nenhum falso alarme.');
+}
 const falhas = [];
 const avisos = new Set();
 let conferidas = 0;
@@ -162,6 +173,12 @@ for (const l of LINGUAS) {
       }, { traduzidas: [...chaves], lingua: l, letra: LETRA });
       conferidas++;
       const onde = `${l}/${v.nome}/${p}`;
+      // O painel acerta os nomes repetidos 150 ms depois de desenhar; aqui força na hora (sem esperar, o CI não estoura o tempo).
+      await page.evaluate(() => (typeof desambiguarNomes === 'function') && desambiguarNomes());
+      const leitor = await page.evaluate(auditarLeitor);
+      if (leitor.semPapel.length) falhas.push(`${onde}: SEM PAPEL (clica, mas não é botão nem link): ${leitor.semPapel.slice(0, 3).join(' | ')}`);
+      if (leitor.soSimbolo.length) falhas.push(`${onde}: NOME SÓ SÍMBOLO: ${leitor.soSimbolo.slice(0, 3).join(' | ')}`);
+      if (leitor.repetido.length) falhas.push(`${onde}: NOME REPETIDO sem contexto: ${leitor.repetido.slice(0, 3).join(' | ')}`);
       if (r.largura > 1) falhas.push(`${onde}: rolagem para o lado (${r.largura}px a mais): ${r.culpados.join(' | ')}`);
       if (r.semNome.length) falhas.push(`${onde}: sem nome acessível: ${r.semNome.slice(0, 3).join(' | ')}`);
       if (r.semAlt.length) falhas.push(`${onde}: imagem sem alt: ${r.semAlt.slice(0, 3).join(' | ')}`);
