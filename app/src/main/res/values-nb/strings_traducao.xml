@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">ingen handling</string>
     <string name="mtv_fila_pronto">Appene dine er tilbake</string>
     <string name="mtv_ir_inicio">Gå til startskjermen</string>
+    <string name="erro_sem_espaco">ingen ledig plass</string>
+    <string name="erro_sem_destino">stasjonen eller mappen er ikke tilgjengelig</string>
+    <string name="erro_sem_permissao">ingen tillatelse til å lagre der</string>
+    <string name="erro_sem_rede">ingen tilkobling</string>
+    <string name="erro_gravacao">skrivefeil</string>
+    <string name="erro_inesperado">uventet feil</string>
+    <string name="bn_parcial">kopi lagret på TV-en; %1$s mislyktes (%2$s)</string>
 </resources>

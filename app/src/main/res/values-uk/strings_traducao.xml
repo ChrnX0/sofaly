@@ -304,4 +304,11 @@
     <string name="aut_nenhuma_acao">без дії</string>
     <string name="mtv_fila_pronto">Ваші застосунки повернулися</string>
     <string name="mtv_ir_inicio">На головний екран</string>
+    <string name="erro_sem_espaco">немає вільного місця</string>
+    <string name="erro_sem_destino">диск або папка недоступні</string>
+    <string name="erro_sem_permissao">немає дозволу на збереження там</string>
+    <string name="erro_sem_rede">немає з’єднання</string>
+    <string name="erro_gravacao">помилка запису</string>
+    <string name="erro_inesperado">непередбачена помилка</string>
+    <string name="bn_parcial">копію збережено на телевізорі; %1$s не вдалося (%2$s)</string>
 </resources>

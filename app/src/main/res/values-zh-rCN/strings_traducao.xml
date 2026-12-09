@@ -283,4 +283,11 @@
     <string name="aut_nenhuma_acao">无操作</string>
     <string name="mtv_fila_pronto">你的应用已恢复</string>
     <string name="mtv_ir_inicio">前往主屏幕</string>
+    <string name="erro_sem_espaco">没有可用空间</string>
+    <string name="erro_sem_destino">驱动器或文件夹不可用</string>
+    <string name="erro_sem_permissao">没有保存到那里的权限</string>
+    <string name="erro_sem_rede">无网络连接</string>
+    <string name="erro_gravacao">写入错误</string>
+    <string name="erro_inesperado">意外错误</string>
+    <string name="bn_parcial">副本已保存到电视；%1$s 失败（%2$s）</string>
 </resources>

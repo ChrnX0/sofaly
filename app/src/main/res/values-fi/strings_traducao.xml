@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">ei toimintoa</string>
     <string name="mtv_fila_pronto">Sovelluksesi ovat palanneet</string>
     <string name="mtv_ir_inicio">Siirry aloitusnäyttöön</string>
+    <string name="erro_sem_espaco">ei vapaata tilaa</string>
+    <string name="erro_sem_destino">asema tai kansio ei ole käytettävissä</string>
+    <string name="erro_sem_permissao">ei lupaa tallentaa sinne</string>
+    <string name="erro_sem_rede">ei yhteyttä</string>
+    <string name="erro_gravacao">kirjoitusvirhe</string>
+    <string name="erro_inesperado">odottamaton virhe</string>
+    <string name="bn_parcial">kopio tallennettu TV:hen; %1$s epäonnistui (%2$s)</string>
 </resources>

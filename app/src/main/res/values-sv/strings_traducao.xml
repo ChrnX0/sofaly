@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">ingen åtgärd</string>
     <string name="mtv_fila_pronto">Dina appar är tillbaka</string>
     <string name="mtv_ir_inicio">Gå till startskärmen</string>
+    <string name="erro_sem_espaco">inget ledigt utrymme</string>
+    <string name="erro_sem_destino">enheten eller mappen är inte tillgänglig</string>
+    <string name="erro_sem_permissao">saknar behörighet att spara där</string>
+    <string name="erro_sem_rede">ingen anslutning</string>
+    <string name="erro_gravacao">skrivfel</string>
+    <string name="erro_inesperado">oväntat fel</string>
+    <string name="bn_parcial">kopia sparad på tv:n; %1$s misslyckades (%2$s)</string>
 </resources>

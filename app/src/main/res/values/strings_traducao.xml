@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">no action</string>
     <string name="mtv_fila_pronto">Your apps are back</string>
     <string name="mtv_ir_inicio">Go to the home screen</string>
+    <string name="erro_sem_espaco">no free space</string>
+    <string name="erro_sem_destino">the drive or folder isn\'t available</string>
+    <string name="erro_sem_permissao">no permission to save there</string>
+    <string name="erro_sem_rede">no connection</string>
+    <string name="erro_gravacao">write error</string>
+    <string name="erro_inesperado">unexpected error</string>
+    <string name="bn_parcial">copy saved on the TV; %1$s failed (%2$s)</string>
 </resources>

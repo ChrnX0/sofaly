@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">geen actie</string>
     <string name="mtv_fila_pronto">Je apps zijn terug</string>
     <string name="mtv_ir_inicio">Naar het startscherm</string>
+    <string name="erro_sem_espaco">geen vrije ruimte</string>
+    <string name="erro_sem_destino">de schijf of map is niet beschikbaar</string>
+    <string name="erro_sem_permissao">geen toestemming om daar op te slaan</string>
+    <string name="erro_sem_rede">geen verbinding</string>
+    <string name="erro_gravacao">schrijffout</string>
+    <string name="erro_inesperado">onverwachte fout</string>
+    <string name="bn_parcial">kopie opgeslagen op de tv; %1$s mislukt (%2$s)</string>
 </resources>

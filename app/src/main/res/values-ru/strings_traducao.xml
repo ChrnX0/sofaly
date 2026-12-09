@@ -304,4 +304,11 @@
     <string name="aut_nenhuma_acao">нет действия</string>
     <string name="mtv_fila_pronto">Ваши приложения вернулись</string>
     <string name="mtv_ir_inicio">На главный экран</string>
+    <string name="erro_sem_espaco">нет свободного места</string>
+    <string name="erro_sem_destino">диск или папка недоступны</string>
+    <string name="erro_sem_permissao">нет разрешения на сохранение там</string>
+    <string name="erro_sem_rede">нет соединения</string>
+    <string name="erro_gravacao">ошибка записи</string>
+    <string name="erro_inesperado">непредвиденная ошибка</string>
+    <string name="bn_parcial">копия сохранена на ТВ; %1$s не удалось (%2$s)</string>
 </resources>

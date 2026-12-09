@@ -297,4 +297,11 @@
     <string name="aut_nenhuma_acao">ninguna acción</string>
     <string name="mtv_fila_pronto">Tus apps volvieron</string>
     <string name="mtv_ir_inicio">Ir a la pantalla de inicio</string>
+    <string name="erro_sem_espaco">sin espacio libre</string>
+    <string name="erro_sem_destino">la unidad o la carpeta no está disponible</string>
+    <string name="erro_sem_permissao">sin permiso para guardar ahí</string>
+    <string name="erro_sem_rede">sin conexión</string>
+    <string name="erro_gravacao">error al guardar</string>
+    <string name="erro_inesperado">error inesperado</string>
+    <string name="bn_parcial">copia guardada en la TV; %1$s falló (%2$s)</string>
 </resources>

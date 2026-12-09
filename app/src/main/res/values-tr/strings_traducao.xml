@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">işlem yok</string>
     <string name="mtv_fila_pronto">Uygulamalarınız geri geldi</string>
     <string name="mtv_ir_inicio">Ana ekrana git</string>
+    <string name="erro_sem_espaco">boş yer yok</string>
+    <string name="erro_sem_destino">sürücü veya klasör kullanılamıyor</string>
+    <string name="erro_sem_permissao">oraya kaydetme izni yok</string>
+    <string name="erro_sem_rede">bağlantı yok</string>
+    <string name="erro_gravacao">yazma hatası</string>
+    <string name="erro_inesperado">beklenmeyen hata</string>
+    <string name="bn_parcial">kopya TV’ye kaydedildi; %1$s başarısız (%2$s)</string>
 </resources>

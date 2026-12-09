@@ -283,4 +283,11 @@
     <string name="aut_nenhuma_acao">何もしない</string>
     <string name="mtv_fila_pronto">アプリが戻りました</string>
     <string name="mtv_ir_inicio">ホーム画面へ</string>
+    <string name="erro_sem_espaco">空き容量がありません</string>
+    <string name="erro_sem_destino">ドライブまたはフォルダを使えません</string>
+    <string name="erro_sem_permissao">そこに保存する権限がありません</string>
+    <string name="erro_sem_rede">接続がありません</string>
+    <string name="erro_gravacao">書き込みエラー</string>
+    <string name="erro_inesperado">予期しないエラー</string>
+    <string name="bn_parcial">コピーは TV に保存しました。%1$s は失敗しました（%2$s）</string>
 </resources>

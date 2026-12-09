@@ -297,4 +297,11 @@
     <string name="aut_nenhuma_acao">žádná akce</string>
     <string name="mtv_fila_pronto">Vaše aplikace jsou zpět</string>
     <string name="mtv_ir_inicio">Přejít na domovskou obrazovku</string>
+    <string name="erro_sem_espaco">není volné místo</string>
+    <string name="erro_sem_destino">disk nebo složka není dostupná</string>
+    <string name="erro_sem_permissao">chybí oprávnění k ukládání tam</string>
+    <string name="erro_sem_rede">bez připojení</string>
+    <string name="erro_gravacao">chyba zápisu</string>
+    <string name="erro_inesperado">neočekávaná chyba</string>
+    <string name="bn_parcial">kopie uložena v televizoru; %1$s selhalo (%2$s)</string>
 </resources>

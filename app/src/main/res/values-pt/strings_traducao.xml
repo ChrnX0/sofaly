@@ -297,4 +297,11 @@
     <string name="aut_nenhuma_acao">nenhuma ação</string>
     <string name="mtv_fila_pronto">Seus apps voltaram</string>
     <string name="mtv_ir_inicio">Ir para a tela inicial</string>
+    <string name="erro_sem_espaco">sem espaço livre</string>
+    <string name="erro_sem_destino">o pendrive ou a pasta não está disponível</string>
+    <string name="erro_sem_permissao">sem permissão para gravar ali</string>
+    <string name="erro_sem_rede">sem conexão</string>
+    <string name="erro_gravacao">erro ao gravar</string>
+    <string name="erro_inesperado">erro inesperado</string>
+    <string name="bn_parcial">cópia salva na TV; %1$s falhou (%2$s)</string>
 </resources>

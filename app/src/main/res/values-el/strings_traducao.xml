@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">καμία ενέργεια</string>
     <string name="mtv_fila_pronto">Οι εφαρμογές σας επέστρεψαν</string>
     <string name="mtv_ir_inicio">Μετάβαση στην αρχική οθόνη</string>
+    <string name="erro_sem_espaco">δεν υπάρχει ελεύθερος χώρος</string>
+    <string name="erro_sem_destino">η μονάδα ή ο φάκελος δεν είναι διαθέσιμος</string>
+    <string name="erro_sem_permissao">δεν υπάρχει άδεια αποθήκευσης εκεί</string>
+    <string name="erro_sem_rede">χωρίς σύνδεση</string>
+    <string name="erro_gravacao">σφάλμα εγγραφής</string>
+    <string name="erro_inesperado">μη αναμενόμενο σφάλμα</string>
+    <string name="bn_parcial">το αντίγραφο αποθηκεύτηκε στην τηλεόραση· %1$s απέτυχε (%2$s)</string>
 </resources>

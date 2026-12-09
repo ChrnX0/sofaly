@@ -297,4 +297,11 @@
     <string name="aut_nenhuma_acao">nicio acțiune</string>
     <string name="mtv_fila_pronto">Aplicațiile dvs. au revenit</string>
     <string name="mtv_ir_inicio">Mergi la ecranul principal</string>
+    <string name="erro_sem_espaco">nu mai este spațiu liber</string>
+    <string name="erro_sem_destino">unitatea sau folderul nu este disponibil</string>
+    <string name="erro_sem_permissao">nu ai permisiunea de a salva acolo</string>
+    <string name="erro_sem_rede">fără conexiune</string>
+    <string name="erro_gravacao">eroare la scriere</string>
+    <string name="erro_inesperado">eroare neașteptată</string>
+    <string name="bn_parcial">copie salvată pe TV; %1$s a eșuat (%2$s)</string>
 </resources>
