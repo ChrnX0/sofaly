@@ -3977,7 +3977,9 @@ function desambiguarNomes() {
     || el.getAttribute('placeholder') || el.getAttribute('title') || '';
   const contexto = (el) => {
     const linha = el.closest('li, tr, .linha-registro');
-    const t = linha && (linha.textContent || '').replace(/\s+/g, ' ').trim();
+    // O nome do item da linha (app, aparelho) diz mais que o começo do texto corrido dela.
+    const titulo = linha && linha.querySelector('.nome, strong');
+    const t = linha && ((titulo || linha).textContent || '').replace(/\s+/g, ' ').trim();
     if (t) return t.slice(0, 40);
     // Sem linha: o título mais próximo ANTES do controle (um cartão pode ter vários, ex.: "IA da Sofy" e "IA reserva").
     const cartao = el.closest('.cartao, section, fieldset') || document.body;
