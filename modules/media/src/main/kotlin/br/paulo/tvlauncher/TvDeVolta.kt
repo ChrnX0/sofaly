@@ -59,7 +59,8 @@ object TvDeVolta {
     fun dias(valor: Any?): Int {
         val n = when (valor) {
             is Number -> valor.toInt()
-            is String -> valor.trim().toIntOrNull() ?: 0
+            // "7.0" e "7,0" aparecem em painéis que guardam o número como texto de decimal
+            is String -> valor.trim().replace(',', '.').let { t -> t.toIntOrNull() ?: t.toDoubleOrNull()?.takeIf { it.isFinite() }?.toInt() } ?: 0
             else -> 0
         }
         return n.coerceIn(0, MAX_DIAS)

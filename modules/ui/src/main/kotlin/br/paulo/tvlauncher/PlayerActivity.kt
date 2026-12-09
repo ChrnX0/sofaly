@@ -192,6 +192,7 @@ class PlayerActivity : Activity() {
     internal var arquivoLista: List<TvDeVolta.Programa> = emptyList()
     internal var arquivoFuso: java.util.TimeZone = java.util.TimeZone.getDefault()
     internal var arquivoCanal: String? = null   // de qual canal é a lista acima
+    internal var arquivoBaixadoEm = 0L          // quando veio a lista: depois de 10 min baixa de novo (programas novos)
     // Pausa curta no ao vivo (ideia 18): só na memória do player; trocar de canal ou sair descarta (PausaAoVivo)
     internal val pausa = PausaCurta()
 
