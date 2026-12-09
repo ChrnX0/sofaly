@@ -145,7 +145,10 @@ class TelasCelularTest {
             val vis = Rect()
             val aparece = v.width > 0 && v.height > 0 && v.getGlobalVisibleRect(vis)
             if (aparece && v is TextView && v.text.isNotBlank()) areaDoTexto(v)?.let { textos += v to it }
-            if (aparece && v.isClickable && v.hasOnClickListeners()) tocaveis += v to vis
+            // Abaixo da dobra de uma tela que rola, o botão alcança-se rolando: vale o tamanho dele, não só o pedaço visível.
+            var rola = false; var p = v.parent
+            while (p is View) { if (p is android.widget.ScrollView) rola = true; p = p.parent }
+            if (aparece && v.isClickable && v.hasOnClickListeners()) tocaveis += v to (if (rola) Rect(0, 0, v.width, v.height) else vis)
             if (v is ViewGroup) for (i in 0 until v.childCount) andar(v.getChildAt(i))
         }
         andar(raiz)
