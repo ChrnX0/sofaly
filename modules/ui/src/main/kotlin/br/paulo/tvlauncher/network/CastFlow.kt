@@ -65,7 +65,8 @@ object CastFlow {
         aviso(act.getString(R.string.cast_enviando, d.name))
         pausarAqui()
         var tocou = false
-        CastToTv.enviar(act, d, job) { st, identidadeMudou ->
+        // Se o envio nem sai (erro ao começar), o som desta TV já foi pausado: volta a tocar aqui e avisa, em vez de ficar mudo e calado.
+        try { CastToTv.enviar(act, d, job) { st, identidadeMudou ->
             act.runOnUiThread {
                 if (act.isFinishing || act.isDestroyed) return@runOnUiThread
                 when {
@@ -79,6 +80,9 @@ object CastFlow {
                     }
                 }
             }
+        } } catch (e: Exception) {
+            android.util.Log.w("TvLauncher.Cast", "enviar: $e")
+            voltarAqui(); aviso(act.getString(R.string.cast_falhou, d.name))
         }
     }
 }
