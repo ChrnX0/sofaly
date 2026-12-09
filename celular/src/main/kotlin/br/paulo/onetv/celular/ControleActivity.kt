@@ -291,9 +291,12 @@ class ControleActivity : Activity() {
 
     /** A linha de situação mostra um erro (sem TV, entrar, recusou...) que a próxima resposta boa da TV deve apagar. */
     private var erroNaLinha = false
+    /** Quando o erro apareceu: só uma pergunta que COMEÇOU depois dele pode apagá-lo (uma já no ar vê o estado de antes). */
+    private var erroEm = 0L
 
     private fun tratar(codigo: Int) {
         erroNaLinha = codigo !in 200..299
+        if (erroNaLinha) erroEm = System.nanoTime()
         when (codigo) {
             202 -> situacao.text = getString(R.string.cel_ctrl_fora)   // foi pelo relay (fora de casa): ApiTv.pelaCaixa
             in 200..299 -> { situacao.text = ""; oferecerFora(codigo) }
@@ -352,6 +355,7 @@ class ControleActivity : Activity() {
         private var pediaAntes = false
         override fun run() {
             val minha = rodada
+            val inicio = System.nanoTime()
             ApiTv.emSegundoPlano {
                 val r = ApiTv.estado(tv)
                 // Sessão caiu: com a chave de aparelho, entra de novo sem PIN antes de abrir o painel.
@@ -365,7 +369,7 @@ class ControleActivity : Activity() {
                     if (!semSessao) oferecerFora(r.codigo)
                     // Caça 09/12/2026: "Entre no painel" / "sem TV" ficava na tela depois de a pessoa entrar (ou a TV voltar)
                     // até a próxima tecla; a pergunta de 2 s já sabe que a TV respondeu e está logada.
-                    if (r.codigo == 200 && !semSessao && erroNaLinha) { situacao.text = ""; erroNaLinha = false }
+                    if (r.codigo == 200 && !semSessao && erroNaLinha && inicio > erroEm) { situacao.text = ""; erroNaLinha = false }
                     val pede = r.json?.optBoolean("pedeTexto") == true
                     if (pede && !pediaAntes) { window.decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); mostrarTeclado(true) }
                     if (!pede && pediaAntes && campo.text.isEmpty()) mostrarTeclado(false)
