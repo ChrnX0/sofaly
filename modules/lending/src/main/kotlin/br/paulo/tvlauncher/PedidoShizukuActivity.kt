@@ -31,7 +31,10 @@ class PedidoShizukuActivity : Activity() {
     private var uid = -1
     private var pid = -1
     private var requestCode = -1
-
+    // Espera do binder (09/12/2026): o ouvinte fica na lista ESTÁTICA do Shizuku e o prazo na fila da tela; os dois
+    // seguravam a tela fechada (voltar, recriar) até os 8 s. Guardados aqui para o onDestroy tirar.
+    @Volatile private var chegou: Shizuku.OnBinderReceivedListener? = null
+    @Volatile private var prazo: Runnable? = null
 
     override fun onCreate(estado: Bundle?) {
         super.onCreate(estado)
@@ -50,17 +53,27 @@ class PedidoShizukuActivity : Activity() {
         // de o launcher (gerente) receber o dele; o pedido chegava, pingBinder dava falso e a tela negava sozinha em
         // 50 ms. Agora espera o binder até 8 s.
         if (Shizuku.pingBinder()) montar(ai) else {
-            val desistir = Runnable { if (!Shizuku.pingBinder()) { Log.w(ServidorShizuku.TAG, "servidor fora do ar; fechando"); finish() } }
-            val chegou = object : Shizuku.OnBinderReceivedListener {
+            val ouvinte = object : Shizuku.OnBinderReceivedListener {
                 override fun onBinderReceived() {
-                    Shizuku.removeBinderReceivedListener(this)
-                    window.decorView.removeCallbacks(desistir)
+                    parar()
                     runOnUiThread { if (!isFinishing && !isDestroyed) montar(ai) }
                 }
             }
-            Shizuku.addBinderReceivedListenerSticky(chegou)
-            window.decorView.postDelayed({ Shizuku.removeBinderReceivedListener(chegou); desistir.run() }, 8_000)
+            val fim = Runnable {
+                parar()
+                if (!Shizuku.pingBinder()) { Log.w(ServidorShizuku.TAG, "servidor fora do ar; fechando"); finish() }
+            }
+            chegou = ouvinte; prazo = fim
+            Shizuku.addBinderReceivedListenerSticky(ouvinte)
+            window.decorView.postDelayed(fim, 8_000)
         }
+    }
+
+    /** Tira o ouvinte do binder e o prazo (chamado de qualquer thread: o ouvinte pode vir na do binder). */
+    private fun parar() {
+        chegou?.let { Shizuku.removeBinderReceivedListener(it) }
+        prazo?.let { window.decorView.removeCallbacks(it) }
+        chegou = null; prazo = null
     }
 
     private fun montar(ai: ApplicationInfo) = LendRequestCard.mostrar(this, ai,
@@ -100,6 +113,7 @@ class PedidoShizukuActivity : Activity() {
     // a TV ela continua lá esperando a resposta.
     override fun onDestroy() {
         super.onDestroy()
+        parar()
         if (!respondido && isFinishing) responder(false)
     }
 }
