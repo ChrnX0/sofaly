@@ -9,7 +9,7 @@ import java.util.UUID
 /**
  * Onde ficam as contas de mídia da rede (SMB e Jellyfin): files/player/midia.json, CIFRADO com a mesma chave do
  * Android Keystore das contas de TV (PlayerArmazem). Senha e token nunca vão para o log, o Intent ou o endereço do vídeo.
- * Fica fora do backup completo; na troca de pacote vai em claro e é trancada de novo no app novo (BackupCompleto.migrationSecrets).
+ * Fica fora do backup completo; na troca de pacote vai em claro e é trancada de novo no app novo (MigrationSecrets.export).
  */
 object MidiaArmazem {
     private const val TAG = "TvLauncher.Midia"

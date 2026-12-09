@@ -24,9 +24,9 @@ class BackupHandoverTest {
 
     /** backup-1: quem cifra com o Keystore (direto ou pelo PlayerArmazem.cifrar) tem de aparecer no que a migração exporta. */
     @Test fun todoSegredoDoKeystorePassaNaTrocaDePacote() {
-        val completo = CodeSource.file("BackupCompleto.kt").readText()
+        val segredos = CodeSource.file("MigrationSecrets.kt").readText()
         val migracao = CodeSource.file("PackageMigration.kt").readText()
-        val exporta = corpo(completo, "fun migrationSecrets", "fun applyMigrationSecrets") + corpo(migracao, "fun exportSecrets", "fun importFromLegacy")
+        val exporta = corpo(segredos, "fun export(", "fun restore(") + corpo(migracao, "fun exportSecrets", "fun importFromLegacy")
         val donos = CodeSource.all().filter { it.name != "KeystoreAes.kt" }
             .map { it.readText() }
             .filter { "KeystoreAes.cifrar(" in it || "PlayerArmazem.cifrar(" in it }
@@ -35,7 +35,7 @@ class BackupHandoverTest {
         assertTrue("achei os donos de segredo", "MidiaArmazem" in donos && "SofyAi" in donos && "LegendaBaixar" in donos)
         val faltam = donos.filter { "$it." !in exporta }
         assertEquals("segredos do Keystore que a troca de pacote não leva em claro", emptyList<String>(), faltam)
-        val aplica = corpo(completo, "fun applyMigrationSecrets", "fun motivoNaTela")
+        val aplica = segredos.substringAfter("fun restore(")
         for (passo in listOf("MidiaArmazem.deMigracao", "LegendaBaixar.definirConta", "SofyAi.restoreKeyFromMigration"))
             assertTrue("o app novo não tranca de novo: $passo", passo in aplica)
     }
