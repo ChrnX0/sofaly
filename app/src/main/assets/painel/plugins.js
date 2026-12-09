@@ -12,7 +12,10 @@ async function carregarPlugins() {
   const status = $('statusPlugins');
   if (!status) return;
   mostrar(status, '');
-  try { ultimoPlugins = await chamar('GET', '/api/plugins'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  let r;
+  try { r = await chamar('GET', '/api/plugins'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  if (faltaLista(r, 'fundos', 'icones', 'cartoes', 'botoes', 'vitrine')) { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
+  ultimoPlugins = r;
   desenharPlugins();
 }
 

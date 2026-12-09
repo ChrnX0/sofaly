@@ -39,7 +39,7 @@ const RESP = {
   '/api/addons': { addons: [], sugeridos: [], grupos: [] },
 };
 RESP['/api/mcp/config'] = RESP['/api/mcp'];
-const modo = { pin: 'ok', sessao: true };   // pin: ok | pedir | errado
+const modo = { pin: 'ok', sessao: true, resp: 'normal' };   // resp: normal | vazio ({}) | nulo (null) | e500 | lento (6 s)   // pin: ok | pedir | errado
 const chamadas = [];
 const servidor = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -53,6 +53,10 @@ const servidor = http.createServer((req, res) => {
       if (!modo.sessao && url.pathname !== '/api/estado') return json(401, { erro: 'sessao' });
       if (url.pathname === '/api/confirmar') return modo.pin === 'errado' ? json(401, { erro: 'PIN errado', restantes: 2 }) : json(200, { ok: true });
       if (req.method === 'POST' && modo.pin !== 'ok') return json(403, { precisaPin: true, erro: 'PIN' });
+      if (modo.resp === 'e500' && url.pathname !== '/api/estado') return json(500, { erro: 'falha interna' });
+      if (modo.resp === 'vazio' && url.pathname !== '/api/estado') return json(200, {});
+      if (modo.resp === 'nulo' && url.pathname !== '/api/estado') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end('null'); return; }
+      if (modo.resp === 'lento' && url.pathname !== '/api/estado') return void setTimeout(() => json(200, RESP[url.pathname] || {}), 6000);
       json(200, RESP[url.pathname] || {});
     });
     return;
@@ -82,6 +86,8 @@ const grave = () => true;   // qualquer erro de script falha: a TV de mentira ma
 const ir = async (p, aba) => { await p.evaluate((a) => mudarAba(a, false), aba); await p.waitForTimeout(250); };
 const aviso = (p) => p.evaluate(() => [...document.querySelectorAll('.aviso-flutuante, #avisos *, [role=status]')].map((e) => e.textContent).join('|'));
 
+const SO_RESPOSTAS = process.argv.includes('--so-respostas');   // só a seção 6 (rápido, para consertar)
+if (!SO_RESPOSTAS) {
 // ---- 1. #1662: PIN cancelado não apaga a chave do MCP ----
 {
   modo.pin = 'pedir'; modo.sessao = true;
@@ -199,6 +205,43 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
   console.log([...new Set(graves.map((g) => g.replace(/http:\/\/127[^/]*\//, '')))].join('\n'));
   ok(graves.length === 0, `4: erros de script ao abrir páginas e clicar botões (${graves.slice(0, 8).join(' || ')})`);
   await ctx.close();
+}
+
+}
+// ---- 6. respostas ruins da TV, página por página: vazia, null, erro 500, lenta ----
+// Nenhuma aba pode quebrar (erro de script) nem ficar presa em "Carregando…"; a lenta só tem de aguentar sem quebrar.
+{
+  const { ctx: c0, p: p0 } = await nova();
+  await p0.goto(BASE); await p0.waitForTimeout(500);
+  const paginas = await p0.evaluate(() => Object.keys(PAGINAS));
+  await c0.close();
+  for (const resp of ['vazio', 'nulo', 'e500', 'lento']) {
+    const problemas = [];
+    for (const pg of paginas) {
+      modo.resp = 'normal'; modo.pin = 'ok'; modo.sessao = true;
+      const { ctx, p, erros } = await nova();
+      await p.goto(BASE); await p.waitForTimeout(400);
+      modo.resp = resp;
+      await ir(p, pg);
+      await p.waitForTimeout(resp === 'lento' ? 800 : 700);
+      const presos = await p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.offsetParent && !e.children.length && /^Carregando(…|\.\.\.)?$/.test(e.textContent.trim())).map((e) => (e.id || e.className || e.tagName) + ''));
+      const graves = erros.filter((e) => !/status of 500|Failed to load resource/.test(e));
+      if (graves.length) problemas.push(`${pg}: erro de script: ${graves[0].slice(0, 110)}`);
+      if (resp !== 'lento' && presos.length) problemas.push(`${pg}: preso em Carregando… (${presos.slice(0, 3).join(', ')})`);
+      await ctx.close();
+    }
+    if (resp === 'vazio') {   // controle negativo: um "Carregando…" plantado TEM de ser achado pelo mesmo critério
+      const { ctx, p } = await nova();
+      await p.goto(BASE); await p.waitForTimeout(400);
+      const achou = await p.evaluate(() => { const e = document.createElement('p'); e.id = 'plantado'; e.textContent = 'Carregando…'; document.body.appendChild(e);
+        return [...document.querySelectorAll('body *')].filter((x) => x.offsetParent && !x.children.length && /^Carregando(…|\.\.\.)?$/.test(x.textContent.trim())).length; });
+      ok(achou === 1, '6: o detector de "Carregando…" preso acha um texto plantado');
+      await ctx.close();
+    }
+    modo.resp = 'normal';
+    for (const m of problemas) console.log(`  [${resp}]`, m);
+    ok(problemas.length === 0, `6: TV com resposta ${resp}: ${problemas.length} problema(s) em ${paginas.length} páginas`);
+  }
 }
 
 await navegador.close();

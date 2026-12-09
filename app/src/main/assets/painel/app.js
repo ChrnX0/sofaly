@@ -43,7 +43,7 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
     // O navegador só diz "Failed to fetch"/"Load failed": a porta está fechada ou a TV saiu da rede.
     throw new Error('Não consegui falar com a TV. Confira se ela está ligada e se o painel está ligado na TV, em Configurações › Casa e acesso remoto › Acesso remoto.');
   }
-  const dados = await resp.json().catch(() => ({}));
+  const dados = (await resp.json().catch(() => null)) || {};   // corpo vazio ou null (TV em outra versão): trata como {}
   fim();
   // 401 em /api/entrar e /api/confirmar é "PIN errado" (a sessão continua), e em /api/convite/entrar é convite
   // inválido ou vencido (ainda não havia sessão); nas outras rotas é sessão expirada.
@@ -128,6 +128,10 @@ function erroAmigavel(status, texto) {
  * programação do painel (TypeError: "Cannot read properties of undefined") vira uma frase com o que fazer,
  * e o detalhe vai para o console de quem quiser investigar.
  */
+/** A TV respondeu, mas sem uma lista que a tela precisa (versão diferente, corpo vazio): a tela mostra o aviso padrão em vez de quebrar. */
+function faltaLista(r, ...campos) { return !r || campos.some((c) => !Array.isArray(r[c])); }
+const RESPOSTA_INCOMPLETA = () => new TypeError('resposta sem os campos esperados');
+
 function textoErro(e) {
   if (!e) return 'Algo deu errado.';
   // fetch() que não chegou à TV também é TypeError ("Failed to fetch", "Load failed", "NetworkError").
@@ -1193,6 +1197,7 @@ async function carregarCopias() {
   let r;
   try { r = await chamar('GET', '/api/backup/automaticos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar(status, textoErro(e)); } return; }
   if (!atual()) return;   // outra carga começou depois desta: a dela vale (item 379, linhas dobradas)
+  if (faltaLista(r, 'copias')) { lista.replaceChildren(); mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   mostrar(status, '');
   const linhas = [];
   if (!r.copias.length) mostrar(status, 'Nenhuma cópia ainda: a primeira sai quando a HOME abrir.');
@@ -2091,6 +2096,7 @@ async function carregarFotos() {
   try { r = await chamar('GET', '/api/fotos'); } catch (e) { if (atual()) { grade.replaceChildren(); mostrar($('statusFotos'), textoErro(e)); } return; }
   if (!atual()) return;
   grade.replaceChildren();
+  if (faltaLista(r, 'fotos')) { mostrar($('statusFotos'), textoErro(RESPOSTA_INCOMPLETA())); return; }
   avisarModoEscurece(r);
   if (!r.fotos.length) { mostrar($('statusFotos'), 'Nenhuma foto ainda.'); return; }
   mostrar($('statusFotos'), `${r.fotos.length} foto(s) na TV.`);
@@ -2249,6 +2255,7 @@ async function carregarVideos() {
   try { r = await chamar('GET', '/api/videos'); } catch (e) { if (atual()) { lista.replaceChildren(); mostrar($('statusVideos'), textoErro(e)); } return; }
   if (!atual()) return;
   lista.replaceChildren();
+  if (faltaLista(r, 'videos')) { mostrar($('statusVideos'), textoErro(RESPOSTA_INCOMPLETA())); return; }
   avisarModoEscurece(r);
   if (!r.videos.length) { mostrar($('statusVideos'), 'Nenhum vídeo ainda.'); return; }
   mostrar($('statusVideos'), `${r.videos.length} vídeo(s) na TV.`);
@@ -2288,6 +2295,7 @@ async function carregarPerfis() {
   let r;
   try { r = await chamar('GET', '/api/perfil'); } catch (e) { mostrar($('statusPerfil'), textoErro(e)); return; }
   lista.replaceChildren();
+  if (faltaLista(r, 'contas')) { mostrar($('statusPerfil'), textoErro(RESPOSTA_INCOMPLETA())); return; }
   $('dicaPerfilGoogle').hidden = !r.google;
   // Adicionar pessoa: some em modo visita e quando a TV já tem o máximo de perfis (LocalProfiles.canCreate).
   $('formPerfilLocal').hidden = !r.podeCriar;
