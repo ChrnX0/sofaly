@@ -39,7 +39,16 @@ const RESP = {
   '/api/addons': { addons: [], sugeridos: [], grupos: [] },
 };
 RESP['/api/mcp/config'] = RESP['/api/mcp'];
-const modo = { pin: 'ok', sessao: true, resp: 'normal' };   // resp: normal | vazio ({}) | nulo (null) | e500 | lento (6 s)   // pin: ok | pedir | errado
+// Seção 8: a TV de mentira com LISTAS CHEIAS, para os botões de cada item existirem (organizar arquivo, transmitir foto, perfis, convites...).
+const RICO = {
+  '/api/arquivos': { caminho: '', livre: 5e9, total: 8e9, cortado: false, itens: [{ nome: 'Fotos', pasta: true }, { nome: 'Filmes', pasta: true }, { nome: 'filme.mp4', pasta: false, tamanho: 1234567 }, { nome: 'nota.txt', pasta: false, tamanho: 120 }, { nome: 'musica.mp3', pasta: false, tamanho: 4000 }, { nome: 'foto.jpg', pasta: false, tamanho: 9000 }] },
+  '/api/fotos': { fotos: [{ nome: 'a.jpg' }, { nome: 'b.jpg' }] },
+  '/api/videos': { videos: [{ nome: 'v.mp4', tamanho: 1000 }] },
+  '/api/perfil': { google: true, podeCriar: true, contas: [{ conta: 'ana@exemplo.com', nome: 'Ana', foto: '', manual: false, local: false }, { conta: 'p-ana-x7k2', nome: '', mostrar: 'Pessoa', foto: '', manual: false, local: true }] },
+  '/api/tvs': { tvs: [{ id: 't1', nome: 'TV do quarto', url: 'http://192.0.2.9:8080' }] },
+  '/api/papeis': { convites: [{ id: 'c1', papel: 'convidado', criado: 1700000000000, vence: 1900000000000 }] },
+};
+const modo = { pin: 'ok', sessao: true, resp: 'normal', rico: false };   // resp: normal | vazio ({}) | nulo (null) | e500 | lento (6 s)   // pin: ok | pedir | errado
 const chamadas = [];
 const servidor = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -56,8 +65,8 @@ const servidor = http.createServer((req, res) => {
       if (modo.resp === 'e500' && url.pathname !== '/api/estado') return json(500, { erro: 'falha interna' });
       if (modo.resp === 'vazio' && url.pathname !== '/api/estado') return json(200, {});
       if (modo.resp === 'nulo' && url.pathname !== '/api/estado') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end('null'); return; }
-      if (modo.resp === 'lento' && url.pathname !== '/api/estado') return void setTimeout(() => json(200, RESP[url.pathname] || {}), 6000);
-      json(200, RESP[url.pathname] || {});
+      if (modo.resp === 'lento' && url.pathname !== '/api/estado') return void setTimeout(() => json(200, (modo.rico && RICO[url.pathname]) || RESP[url.pathname] || {}), 6000);
+      json(200, (modo.rico && RICO[url.pathname]) || RESP[url.pathname] || {});
     });
     return;
   }
@@ -88,6 +97,7 @@ const ir = async (p, aba) => { await p.evaluate((a) => mudarAba(a, false), aba);
 const aviso = (p) => p.evaluate(() => [...document.querySelectorAll('.aviso-flutuante, #avisos *, [role=status]')].map((e) => e.textContent).join('|'));
 
 const SO_7 = process.argv.includes('--so-7');   // só a seção 7
+let varrer;   // definido na seção 7, usado também na 8
 const SO_RESPOSTAS = process.argv.includes('--so-respostas');   // só a seção 6 (rápido, para consertar)
 if (!SO_RESPOSTAS) {
 // ---- 1. #1662: PIN cancelado não apaga a chave do MCP ----
@@ -256,7 +266,7 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
   await c0.close();
   const PRESOS = () => [...document.querySelectorAll('body *')].filter((e) => e.offsetParent && !e.children.length && /^Carregando(…|\.\.\.)?$/.test(e.textContent.trim())).map((e) => (e.id || e.className || e.tagName) + '');
   let cliques = 0;
-  const varrer = async (resp, pg, plantar) => {
+  varrer = async (resp, pg, plantar) => {
     const problemas = [];
     modo.resp = 'normal'; modo.pin = 'ok'; modo.sessao = true;
     const { ctx, p, erros } = await nova();
@@ -307,6 +317,57 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
     for (const m of problemas) console.log(`  [7 ${resp}]`, m);
     ok(problemas.length === 0, `7: TV com resposta ${resp}, depois de clicar: ${problemas.length} problema(s), ${cliques} cliques acumulados em ${paginas.length} páginas`);
   }
+}
+
+// ---- 8. listas cheias e janelas que só abrem com um item escolhido (organizar arquivo, transmitir foto, perfis, convites...) ----
+// Nas seções 6 e 7 as listas da TV de mentira vêm vazias, então o botão de cada item nunca existia. Aqui a TV manda listas cheias.
+{
+  const { ctx: c0, p: p0 } = await nova();
+  await p0.goto(BASE); await p0.waitForTimeout(500);
+  const paginas8 = await p0.evaluate(() => Object.keys(PAGINAS));
+  await c0.close();
+  modo.rico = true;
+  // 8a: a janela "Organizar": abre com a TV boa, entra numa pasta de destino, e SÓ DEPOIS a TV passa a responder mal.
+  const cenarioOrganizar = async (resp) => {
+    const prob = [];
+    modo.resp = 'normal'; modo.pin = 'ok'; modo.sessao = true;
+    const { ctx, p, erros } = await nova();
+    p.on('dialog', (d) => d.dismiss().catch(() => {}));
+    await p.goto(BASE); await p.waitForTimeout(400);
+    await ir(p, 'arquivos');
+    await p.waitForTimeout(300);
+    await p.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.offsetParent && /^Organi[sz]/i.test(b.textContent.trim()))?.click());
+    await p.waitForTimeout(250);
+    if (!await p.evaluate(() => document.getElementById('organizar')?.open === true)) prob.push('arquivos: a janela Organizar não abriu (a lista de teste não mostrou itens?)');
+    await p.evaluate(() => [...document.querySelectorAll('#pastasDestino button')][0]?.click());   // entra em Fotos, com a TV boa
+    await p.waitForTimeout(250);
+    modo.resp = resp;
+    for (const id of ['subirDestino', 'salvarOrganizar']) {
+      await p.evaluate((i) => { const b = document.getElementById(i); if (b && !b.disabled) b.click(); }, id);
+      await p.waitForTimeout(resp === 'lento' ? 60 : 300);
+    }
+    await p.evaluate(() => [...document.querySelectorAll('#pastasDestino button')][0]?.click());
+    await p.waitForTimeout(resp === 'lento' ? 60 : 400);
+    const presos = await p.evaluate(() => [...document.querySelectorAll('#organizar *')].filter((e) => e.offsetParent && !e.children.length && /^Carregando(…|\.\.\.)?$/.test(e.textContent.trim())).length);
+    const graves = erros.filter((e) => !/status of 500|Failed to load resource/.test(e));
+    if (graves.length) prob.push(`Organizar: erro de script: ${graves[0].slice(0, 110)}`);
+    if (resp !== 'lento' && presos) prob.push('Organizar: a lista de pastas ficou em "Carregando…"');
+    await ctx.close(); modo.resp = 'normal';
+    return prob;
+  };
+  for (const resp of ['vazio', 'nulo', 'e500', 'lento']) {
+    const pr = await cenarioOrganizar(resp);
+    for (const m of pr) console.log(`  [8a ${resp}]`, m);
+    ok(pr.length === 0, `8a: janela Organizar com a TV respondendo ${resp}: ${pr.length} problema(s)`);
+  }
+  // 8b: todas as páginas, com listas cheias, nos 4 modos ruins (o mesmo varredor da seção 7).
+  for (const resp of ['vazio', 'nulo', 'e500', 'lento']) {
+    const pr = [];
+    for (const pg of SO_7 ? paginas8.slice(0, 3) : paginas8) pr.push(...await varrer(resp, pg, false));
+    for (const m of pr) console.log(`  [8b ${resp}]`, m);
+    ok(pr.length === 0, `8b: listas cheias, TV com resposta ${resp}, depois de clicar: ${pr.length} problema(s)`);
+  }
+  modo.rico = false;
 }
 
 await navegador.close();
