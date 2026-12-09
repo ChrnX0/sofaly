@@ -171,7 +171,8 @@ for (const l of LINGUAS) {
       }, { traduzidas: [...chaves], lingua: l, letra: LETRA });
       conferidas++;
       const onde = `${l}/${v.nome}/${p}`;
-      await page.waitForTimeout(400); // o painel acerta os nomes repetidos logo depois de desenhar
+      // O painel acerta os nomes repetidos 150 ms depois de desenhar; aqui força na hora (sem esperar, o CI não estoura o tempo).
+      await page.evaluate(() => (typeof desambiguarNomes === 'function') && desambiguarNomes());
       const leitor = await page.evaluate(auditarLeitor);
       if (leitor.semPapel.length) falhas.push(`${onde}: SEM PAPEL (clica, mas não é botão nem link): ${leitor.semPapel.slice(0, 3).join(' | ')}`);
       if (leitor.soSimbolo.length) falhas.push(`${onde}: NOME SÓ SÍMBOLO: ${leitor.soSimbolo.slice(0, 3).join(' | ')}`);
