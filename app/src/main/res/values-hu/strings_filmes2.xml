@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">nem látott</string>
     <string name="filmes_filtro_sem_genero">Ennek a listának egyik kategóriája sem nevez meg műfajt</string>
     <string name="filmes_filtro_vazio">Ebben a kategóriában egy film sem felel meg ennek a szűrőnek</string>
+    <string name="series_filtro_vazio">Ebben a kategóriában egy sorozat sem felel meg ennek a szűrőnek</string>
     <string name="filmes_sorteio_vazio">Innen nincs film, amiből választani lehetne</string>
     <string name="filmes_colecao">A film gyűjteménye</string>
     <string name="filmes_colecao_cat">Gyűjtemény: %1$s</string>

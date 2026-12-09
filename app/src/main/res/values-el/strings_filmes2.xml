@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">μη προβεβλημένη</string>
     <string name="filmes_filtro_sem_genero">Καμία κατηγορία αυτής της λίστας δεν ονομάζει είδος</string>
     <string name="filmes_filtro_vazio">Καμία ταινία δεν ταιριάζει σε αυτό το φίλτρο σε αυτή την κατηγορία</string>
+    <string name="series_filtro_vazio">Καμία σειρά δεν ταιριάζει σε αυτό το φίλτρο σε αυτή την κατηγορία</string>
     <string name="filmes_sorteio_vazio">Καμία ταινία για επιλογή εδώ</string>
     <string name="filmes_colecao">Συλλογή αυτής της ταινίας</string>
     <string name="filmes_colecao_cat">Συλλογή: %1$s</string>

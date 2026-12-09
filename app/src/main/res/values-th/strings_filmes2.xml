@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">ยังไม่ได้ดู</string>
     <string name="filmes_filtro_sem_genero">ไม่มีหมวดหมู่ใดในรายการนี้ที่ระบุประเภท</string>
     <string name="filmes_filtro_vazio">ไม่มีภาพยนตร์ที่ตรงกับตัวกรองนี้ในหมวดหมู่นี้</string>
+    <string name="series_filtro_vazio">ไม่มีซีรีส์ที่ตรงกับตัวกรองนี้ในหมวดหมู่นี้</string>
     <string name="filmes_sorteio_vazio">ไม่มีภาพยนตร์ให้เลือกที่นี่</string>
     <string name="filmes_colecao">คอลเลกชันของภาพยนตร์นี้</string>
     <string name="filmes_colecao_cat">คอลเลกชัน: %1$s</string>

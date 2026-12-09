@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">katsomattomat</string>
     <string name="filmes_filtro_sem_genero">Mikään tämän listan luokka ei nimeä lajia</string>
     <string name="filmes_filtro_vazio">Mikään elokuva ei vastaa tätä suodatinta tässä luokassa</string>
+    <string name="series_filtro_vazio">Mikään sarja ei vastaa tätä suodatinta tässä luokassa</string>
     <string name="filmes_sorteio_vazio">Täältä ei ole elokuvaa valittavaksi</string>
     <string name="filmes_colecao">Tämän elokuvan kokoelma</string>
     <string name="filmes_colecao_cat">Kokoelma: %1$s</string>

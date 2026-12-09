@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">chưa xem</string>
     <string name="filmes_filtro_sem_genero">Không danh mục nào trong danh sách này ghi thể loại</string>
     <string name="filmes_filtro_vazio">Không có phim nào khớp bộ lọc này trong danh mục này</string>
+    <string name="series_filtro_vazio">Không có bộ phim nào khớp bộ lọc này trong danh mục này</string>
     <string name="filmes_sorteio_vazio">Không có phim nào để chọn ở đây</string>
     <string name="filmes_colecao">Bộ sưu tập của phim này</string>
     <string name="filmes_colecao_cat">Bộ sưu tập: %1$s</string>

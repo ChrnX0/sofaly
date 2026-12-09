@@ -16,6 +16,7 @@
     <string name="filmes_filtro_nao_vistos_curto">nevăzute</string>
     <string name="filmes_filtro_sem_genero">Nicio categorie din această listă nu numește un gen</string>
     <string name="filmes_filtro_vazio">Niciun film nu corespunde acestui filtru în această categorie</string>
+    <string name="series_filtro_vazio">Niciun serial nu corespunde acestui filtru în această categorie</string>
     <string name="filmes_sorteio_vazio">Niciun film de ales de aici</string>
     <string name="filmes_colecao">Colecția acestui film</string>
     <string name="filmes_colecao_cat">Colecție: %1$s</string>
