@@ -381,5 +381,6 @@ object ApiTv {
 
     /** Teclas e texto numa fila só (revisor 26/11): uma Thread por tecla deixava "baixo, baixo, direita" chegar trocado. */
     private val fila = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "ApiTv-teclas") }
-    fun emOrdem(bloco: () -> Unit) { fila.execute(bloco) }
+    /** Mesma rede de segurança do [emSegundoPlano]: uma exceção num Runnable do executor mata o processo pelo handler da thread. */
+    fun emOrdem(bloco: () -> Unit) { fila.execute { protegido(bloco) } }
 }
