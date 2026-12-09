@@ -1,7 +1,5 @@
 package br.paulo.tvlauncher.settings
 
-import br.paulo.tvlauncher.observer.beforeFreeze
-import br.paulo.tvlauncher.observer.startTrial
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.BrowserActivity
@@ -21,8 +19,6 @@ import br.paulo.tvlauncher.observer.ManutencaoNoturna
 import br.paulo.tvlauncher.family.ModoHospede
 import br.paulo.tvlauncher.ModoSeguro
 import br.paulo.tvlauncher.PackageMigration
-import br.paulo.tvlauncher.panel.PainelApps
-import br.paulo.tvlauncher.PlacarActivity
 import br.paulo.tvlauncher.family.RecadoVideo
 import br.paulo.tvlauncher.RecadoVideoActivity
 import br.paulo.tvlauncher.ReceitasActivity
@@ -30,7 +26,6 @@ import br.paulo.tvlauncher.settings.ReceitasTv
 import br.paulo.tvlauncher.player.SessaoJunto
 import br.paulo.tvlauncher.TesteTeclasActivity
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
-import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.alarm.HoraDormir
 import br.paulo.tvlauncher.family.LocalProfileStore
 import br.paulo.tvlauncher.family.LocalProfiles
@@ -55,23 +50,13 @@ import br.paulo.tvlauncher.network.EntreTvs
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.observer.Caches
-import br.paulo.tvlauncher.observer.FalhasTv
-import br.paulo.tvlauncher.observer.LeakWatch
-import br.paulo.tvlauncher.observer.LevezaTv
-import br.paulo.tvlauncher.observer.LimpezaMedida
-import br.paulo.tvlauncher.observer.MedidasTv
-import br.paulo.tvlauncher.observer.ObserverStore
-import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.SofyDrawable
 import br.paulo.tvlauncher.observer.SofyPolicy
 import br.paulo.tvlauncher.observer.SofyTv
 import br.paulo.tvlauncher.observer.SofyVoice
-import br.paulo.tvlauncher.observer.VitaisTv
 import br.paulo.tvlauncher.panel.PainelExtras
 import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.InfoExternaCache
-import br.paulo.tvlauncher.player.MatrizAmostrasTv
-import br.paulo.tvlauncher.player.OnDemandTv
 import br.paulo.tvlauncher.privilege.ExtrasDO
 import br.paulo.tvlauncher.privilege.PrivilegioDO
 import br.paulo.tvlauncher.privilege.SaudeAcesso
@@ -339,97 +324,6 @@ object ComandosExtras {
         // Modo de segurança da HOME (degrau 2): ligar à mão para ver a HOME mínima; sair; estado.
         "modo_seguro_testar" -> { ModoSeguro.ligarParaTeste(ctx); "modo de segurança ligado: aperte HOME" }
         "modo_seguro_sair" -> { ModoSeguro.sair(ctx); "modo de segurança desligado" }
-        // Refatoração G: partes sob demanda. "partes" = o que está instalado e o último resultado de cada parte;
-        // "partes_pedir --es parte translate|tunnel" = pede como a função pediria; "partes_local --es pasta <pasta>" =
-        // instala os part-*.apk de uma pasta (aparelho de teste, sem Release).
-        "partes" -> br.paulo.tvlauncher.parts.Parts.probe(ctx).put("ultimo", br.paulo.tvlauncher.parts.PartsInstall.status(ctx))
-            .apply { i.getStringExtra("arquivo")?.let { put("arquivo", br.paulo.tvlauncher.parts.Parts.readApk(ctx, it)) } }.toString()
-        "partes_pedir" -> i.getStringExtra("parte").orEmpty().let { br.paulo.tvlauncher.parts.PartsInstall.request(ctx, it); "pedido: $it (veja em partes)" }
-        "partes_local" -> br.paulo.tvlauncher.parts.PartsInstall.installLocal(ctx, java.io.File(i.getStringExtra("pasta").orEmpty()))
-        // Etapa 4b da G: `gpu` = último pedido de soltar GPU; `gpu_soltar --ei nivel 20|40` pede agora (teste).
-        "gpu" -> br.paulo.tvlauncher.home.GpuTrim.ultimo
-        "gpu_soltar" -> { br.paulo.tvlauncher.home.GpuTrim.soltar(i.getIntExtra("nivel", 20), "adb"); "pedido" }
-        // Pen drive (29/11/2026): quanto o Sofaly ocupa em cada pasta (KB), no interno e no pen drive. Só leitura.
-        "storage_usage" -> br.paulo.tvlauncher.backup.StorageUsage.json(ctx).toString()
-        "leveza" -> LevezaTv.json(ctx).toString()   // degrau 2: memória e tempo da HOME (volte à HOME umas vezes antes)
-        "observer" -> ObserverTv.report(ctx)
-        "observer_notes" -> ObserverStore.notesRaw(ctx)   // diagnóstico só de leitura: a fila de recados como está no disco
-        // Desfazer dos limites que a Sofy ajusta sozinha (ideia 35, 24/11/2026): voltam todos ao de fábrica.
-        "sofy_limits_reset" -> br.paulo.tvlauncher.observer.SofyLearnTv.resetLimits(ctx)
-        // Energia na Retrospectiva (Sofy, ideia 30): watts da TV + Chromecast e a tarifa em centavos por kWh (0 = apaga).
-        // Ideia 41: "Ajudar outras casas" (fichas comunitárias): --ez on true|false; sem --ez, só o estado.
-        // A Sofy conserta sozinha (25/11/2026): `repair` = os casos e o que ela aprendeu; `repair_signal --es type ERROR
-        // --es subject data:teste` injeta um sinal (teste); `repair_tick` roda uma batida agora.
-        "repair" -> br.paulo.tvlauncher.observer.SofyRepairTv.reportJson(ctx).toString()
-        // Lições da caça de defeitos (02/12/2026): o que voltou a acontecer nesta TV e o placar das apostas em sombra.
-        "lessons" -> br.paulo.tvlauncher.observer.SofyLessonsTv.report(ctx)
-        "repair_tick" -> { br.paulo.tvlauncher.observer.SofyRepairBeat.tick(ctx); "batida pedida" }
-        "repair_signal" -> {
-            val t = br.paulo.tvlauncher.observer.SofyRepair.Type.entries.firstOrNull { it.name == i.getStringExtra("type") }
-            val sub = i.getStringExtra("subject")
-            if (t == null || sub.isNullOrBlank()) "use --es type <TIPO> --es subject <assunto>"
-            else { br.paulo.tvlauncher.observer.SofyRepairTv.signal(ctx, t, sub, br.paulo.tvlauncher.observer.SofyRepair.TEST_MARK + " " +
-                (i.getStringExtra("detail")?.take(150) ?: "pelo adb")); "sinal ${t.name} $sub (teste)" }
-        }
-        // A IA do dono: `sofy_ai` = o estado (sem a chave); `sofy_ai --es provider claude|openai|perplexity|gemini|groq|
-        // openrouter|custom [--es base http://192.168.x.x:11434/v1] [--es model nome] [--es key CHAVE]` grava; `sofy_ai_test` testa.
-        "sofy_ai" -> {
-            // --el budget N: teto do mês em tokens (0 = sem teto).
-            if (i.hasExtra("budget")) br.paulo.tvlauncher.observer.SofyAi.setBudget(ctx, i.getLongExtra("budget", br.paulo.tvlauncher.observer.SofyAi.DEFAULT_BUDGET))
-            // --ez backup true: grava a IA RESERVA; --es model_review nome: modelo da revisão das telas.
-            val slot = if (i.getBooleanExtra("backup", false)) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
-            if (i.hasExtra("provider")) br.paulo.tvlauncher.observer.SofyAi.save(ctx, i.getStringExtra("provider"), i.getStringExtra("base"), i.getStringExtra("model"), i.getStringExtra("key"), slot, i.getStringExtra("model_review"))
-            br.paulo.tvlauncher.observer.SofyAi.json(ctx).toString()
-        }
-        // `screen_review [--es telas previsao,agenda]`: confere agora as telas (revisão da IA + segunda opinião), só com a TV parada.
-        "screen_review" -> br.paulo.tvlauncher.observer.SofyScreenCheckTv.agora(ctx,
-            i.getStringExtra("telas").orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() })
-        "sofy_ai_test" -> { val c = ctx.applicationContext; val slot = if (i.getBooleanExtra("backup", false)) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
-            br.paulo.tvlauncher.Fundo.rodar("sofy-ia-teste") { android.util.Log.i("TvLauncher.SofyAi", "teste${if (slot.isEmpty()) "" else " (reserva)"}: " + br.paulo.tvlauncher.observer.SofyAi.test(c, slot)) }; "testando (veja o logcat TvLauncher.SofyAi)" }
-        "community" -> {
-            // --ez fleet true = também o consentimento da rede de Sofys (#541), como o "Sim" da tela do sofáTV.
-            if (i.hasExtra("on")) br.paulo.tvlauncher.observer.SofyCommunityTv.setSharing(ctx, i.getBooleanExtra("on", false), i.getBooleanExtra("fleet", false))
-            "ajudar outras casas=${br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(ctx)} rede de Sofys=${br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(ctx)} perguntar de novo=${br.paulo.tvlauncher.observer.SofyCommunityTv.needsReask(ctx)}"
-        }
-        "energy" -> {
-            val w = i.getIntExtra("watts", -1); val c = i.getIntExtra("centavos", -1)
-            if (Extras.energyWattsOk(w)) Extras.definirNumero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_WATTS, w)
-            if (Extras.energyCentsOk(c)) Extras.definirNumero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_CENTS_KWH, c)
-            "watts=${Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_WATTS, 0)} " +
-                "centavos/kWh=${Extras.numero(ctx, br.paulo.tvlauncher.observer.SofyHouseTv.KEY_CENTS_KWH, 0)}"
-        }
-        // Congelar sob demanda (OnDemandTv) e a prova do Observador: estado; marcar/desmarcar um app; congelar com prova (teste da fase 3).
-        "ondemand" -> OnDemandTv.report(ctx)
-        "ondemand_mark" -> i.getStringExtra("pacote")?.let { OnDemandTv.mark(ctx, it) ?: "ok: $it sob demanda" } ?: "falta --es pacote"
-        "ondemand_unmark" -> i.getStringExtra("pacote")?.let { OnDemandTv.unmark(ctx, it) ?: "ok: $it descongelado" } ?: "falta --es pacote"
-        "freeze_trial" -> i.getStringExtra("pacote")?.let { p ->
-            if (PainelApps.protegido(ctx, p)) "protegido" else {
-                val antes = ObserverTv.beforeFreeze(ctx)
-                if (TvOwner.hide(ctx, p, true)) { ObserverTv.startTrial(ctx, p, antes); "congelado; prova aberta: $antes" } else "não congelou"
-            }
-        } ?: "falta --es pacote"   // Observador: sinais, o que está fora do normal, recados e registro
-        "abertura" -> br.paulo.tvlauncher.observer.StartupTrace.relatorio()   // abertura a frio em etapas (StartupTrace.kt)
-        // telas fechadas que continuam na memória (LeakWatch.kt); --es proc player pergunta ao processo de Filmes e Séries
-        "vazamentos" -> if (i.getStringExtra("proc") == "player") pedirAoPlayer(ctx, "vazamentos") else LeakWatch.relatorio()
-        // Retrato da memória (heap dump comprimido em Android/data/<pacote>/files/diag): quem segura a tela presa. Tem dados
-        // privados: um adb pull e depois retrato_apagar. Só com a TV parada (trava o processo alguns segundos).
-        // --es proc player: o do :player (heap-player.hprof.gz); a trava do empréstimo vale igual (o comando é "retrato").
-        "retrato" -> if (i.getStringExtra("proc") == "player") pedirAoPlayer(ctx, "retrato") else LeakWatch.retrato(ctx)
-        "retrato_apagar" -> LeakWatch.apagarRetrato(ctx)
-        "vitais" -> VitaisTv.textoAdb(ctx)   // degrau 2: quedas e travadas do launcher por dia (VitaisLocais.kt)
-        // Elevação, onda 0: placar dos 7 pilares (JSON + séries cruas); a tela "Como esta TV está indo"; antes e depois da limpeza.
-        "placar" -> MedidasTv.textoAdb(ctx)
-        "falhas" -> FalhasTv.textoAdb(ctx)   // elevação 2.3: estados de falha de agora (frase + botão)
-        "placar_tela" -> abrir(ctx, PlacarActivity::class.java)
-        "limpeza_medir" -> { Fundo.rodar("limpeza-medir") { LimpezaMedida.medirAgora(ctx) }; "medindo (abre os 3 apps mais usados)" }
-        // Bancada da madrugada (elevação 2.2, scripts/bancada.py): só roda em aparelho marcado. NUNCA marcar a Sala.
-        "bancada" -> if (MedidasTv.bancada(ctx)) "sim" else "nao"
-        // Elevação 6.1: matriz "toca tudo" (scripts/amostras.py). Só na bancada; base = a pasta servida pelo PC.
-        "matriz" -> MatrizAmostrasTv.iniciar(ctx, i.getStringExtra("base"))
-        "matriz_resultado" -> MatrizAmostrasTv.resultado(ctx)
-        "bancada_marcar" -> { MedidasTv.marcarBancada(ctx, true); "marcado como bancada" }
-        "bancada_desmarcar" -> { MedidasTv.marcarBancada(ctx, false); "desmarcado" }
-        "modo_seguro" -> if (ModoSeguro.ativo(ctx)) "ligado" else "desligado"
         // Modo hóspede (degrau 2). O adb já é autenticado: desligar aqui não pede o PIN.
         // Degrau 4: receitas prontas (Receitas.kt). receitas_aplicar --es receita VO|CRIANCAS|GAMER|ALUGUEL (adb já é do dono: sem PIN).
         "receitas" -> ReceitasTv.estado(ctx)
@@ -504,21 +398,11 @@ object ComandosExtras {
         "estado" -> Extras.Chave.values().joinToString("\n") { "${it.name}=${Extras.ligado(ctx, it)}" } +
             "\ndiario_dns_erro=${DiarioDns.erro(ctx)}" + "\nrelogio_travado=${TravaRelogio.travado(ctx)}" +
             "\ncanal=${if (Atualizador.canalTeste(ctx)) "teste" else "normal"}"
-        else -> "comando desconhecido; ver ComandosExtras.kt"
+        // Diagnóstico, medidas e a Sofy (partes, gpu, observador, conserto, IA, placar, bancada...): DiagnosticsCommands.kt.
+        else -> DiagnosticsCommands.handle(ctx, i, i.getStringExtra("o")) ?: "comando desconhecido; ver ComandosExtras.kt"
     }
 
     /** "perfis": a lista unida (Perfil.perfis), na ordem do painel rápido. */
-    /**
-     * O :player (Filmes, Séries, player) é outro processo: o LeakWatch dele só se conta lá dentro (09/12/2026, tela presa
-     * no :player depois de fechar Séries). Manda o pedido ao PlayerDiagReceiver (não exportado: só o próprio app chega
-     * nele, então a trava do empréstimo feita aqui vale) e a resposta sai no logcat do :player.
-     */
-    private fun pedirAoPlayer(ctx: Context, o: String): String {
-        ctx.sendBroadcast(Intent().setClassName(ctx.packageName, AppIdentity.className("PlayerDiagReceiver")).putExtra("o", o))
-        return "pedido ao :player; resposta em: logcat -s ${LeakWatch.TAG}" +
-            if (o == "retrato") " (arquivo diag/heap-player.hprof.gz; depois do adb pull: retrato_apagar)" else ""
-    }
-
     private fun perfisJson(ctx: Context): String {
         val todos = Perfil.perfis(ctx)
         val ativa = Perfil.ativa(ctx, todos)
@@ -580,7 +464,7 @@ object ComandosExtras {
         try { "widevine nivel=${d.getPropertyString("securityLevel")} versao=${d.getPropertyString("version")}" } finally { d.release() }
     }.getOrElse { "sem Widevine: ${it.javaClass.simpleName}" }
 
-    private fun abrir(ctx: Context, c: Class<*>): String {
+    internal fun abrir(ctx: Context, c: Class<*>): String {
         ctx.startActivity(Intent(ctx, c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         return "aberto"
     }
