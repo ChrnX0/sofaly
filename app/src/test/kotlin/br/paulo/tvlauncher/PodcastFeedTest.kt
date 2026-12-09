@@ -261,6 +261,16 @@ class PodcastFeedTest {
         assertNotNull(PodcastFeed.limpar("", 10))
     }
 
+    @Test
+    fun limparNaoDecodificaDuasVezes() {
+        // "&amp;lt;" é o texto literal "&lt;", não um "<"
+        assertEquals("a &lt; b", PodcastFeed.limpar("a &amp;lt; b", 100))
+        assertEquals("Tom & Jerry", PodcastFeed.limpar("Tom &amp; Jerry", 100))
+        // hexadecimal (aspas curvas) e surrogate solto descartado
+        assertEquals("It\u2019s", PodcastFeed.limpar("It&#x2019;s", 100))
+        assertEquals("ab", PodcastFeed.limpar("a&#xD800;b", 100))
+    }
+
     @Test fun assuntosDoCanal() {
         val f = PodcastFeed.ler(parser(feed))
         // Do canal, na ordem do feed, com o subassunto junto; os do episódio não entram.
