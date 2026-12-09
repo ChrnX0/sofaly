@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Khóa API chỉ gồm chữ và số (16 đến 64 ký tự)</string>
+    <string name="em_falta_login">Thiếu tên người dùng hoặc mật khẩu</string>
+    <string name="em_max_reservas">Tối đa 3 máy chủ dự phòng</string>
+    <string name="em_link_http">Liên kết phải bắt đầu bằng http:// hoặc https://</string>
+    <string name="em_servidor_invalido">Địa chỉ máy chủ này không hợp lệ</string>
+    <string name="em_conta_sumiu">Tài khoản này không còn tồn tại</string>
+    <string name="em_mesmo_endereco">Đây đã là địa chỉ hiện tại</string>
+    <string name="em_aceite_termos">Hãy chấp nhận điều khoản danh sách trên TV trước khi thêm</string>
+    <string name="em_limite_contas">Bạn đã có 8 tài khoản. Hãy xóa một tài khoản trước</string>
+    <string name="em_cidade_invalida">Nhập tên thành phố hợp lệ</string>
+    <string name="em_cidade_nao_achada">Không tìm thấy thành phố</string>
+    <string name="em_cep_invalido">CEP không hợp lệ: gồm 8 chữ số</string>
+    <string name="em_numero_invalido">Số này không hợp lệ</string>
+    <string name="em_cep_nao_achado">Không tìm thấy CEP (hoặc không có internet)</string>
+    <string name="em_endereco_nao_achado">Không tìm thấy địa chỉ này trên bản đồ</string>
+    <string name="pn_adb_ocupado">Kết nối đang bận. Hãy thử lại</string>
+    <string name="tn_login">Không đăng nhập được Tailscale. Kiểm tra internet rồi thử lại</string>
+    <string name="tn_funnel">Bật HTTPS và Funnel trong bảng điều khiển Tailscale rồi thử lại</string>
+    <string name="tn_generico">Truy cập từ xa không khởi động được. Hãy thử lại sau ít phút</string>
+</resources>

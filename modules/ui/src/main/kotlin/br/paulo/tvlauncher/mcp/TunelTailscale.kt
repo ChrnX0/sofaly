@@ -9,6 +9,7 @@ import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.KeystoreAes
 import br.paulo.tvlauncher.NomeNo
 import br.paulo.tvlauncher.network.EntreTvs
+import br.paulo.tvlauncher.resources.R
 import java.io.File
 import java.net.Inet4Address
 
@@ -181,7 +182,7 @@ object TunelTailscale {
         var espera = 10_000L
         while (querRodando) {
             val inicio = SystemClock.elapsedRealtime()
-            try { rodarUmaVez(app) } catch (e: Exception) { anotarErro(app, "não iniciou: ${br.paulo.tvlauncher.ErroClaro.texto(app, e)}") }
+            try { rodarUmaVez(app) } catch (e: Exception) { anotarErro(app, app.getString(R.string.tn_generico), "não iniciou: ${br.paulo.tvlauncher.ErroClaro.texto(app, e)}") }
             if (!querRodando) break
             // Ficou de pé mais de 10 min: era uma queda, não um erro de configuração. Recomeça a espera curta.
             if (SystemClock.elapsedRealtime() - inicio > 10 * 60_000L) espera = 10_000L
@@ -240,7 +241,7 @@ object TunelTailscale {
                             Log.i(TAG, "túnel no ar: https://$host")
                         }
                     }
-                    "ERRO" -> anotarErro(app, resto.take(200))
+                    "ERRO" -> anotarErro(app, mensagemDoErro(app, resto), resto.take(200))
                     "LOG" -> Log.i(TAG, "tsnet: " + resto.take(400))
                 }
             }
@@ -274,9 +275,17 @@ object TunelTailscale {
             .flatMap { it.inetAddresses.toList() }.firstOrNull { it is Inet4Address && it.isSiteLocalAddress }?.hostAddress
     } catch (e: Exception) { null }
 
-    private fun anotarErro(app: Context, texto: String) {
-        Log.w(TAG, "túnel: $texto")
-        prefs(app).edit().putString("erro", texto).apply()
+    /** O erro cru do programa em Go (português técnico) vira uma frase clara no idioma do app; o texto cru só vai ao log. */
+    internal fun mensagemDoErro(app: Context, cru: String): String = app.getString(
+        when {
+            cru.startsWith("login no Tailscale") || cru.startsWith("sessão do Tailscale expirou") -> R.string.tn_login
+            cru.startsWith("Funnel (ligue") -> R.string.tn_funnel
+            else -> R.string.tn_generico
+        })
+
+    private fun anotarErro(app: Context, mostrar: String, cru: String = mostrar) {
+        Log.w(TAG, "túnel: $cru")
+        prefs(app).edit().putString("erro", mostrar).apply()
     }
 
     /** O DNS da rede ativa (o Android não tem /etc/resolv.conf para o Go ler). Primeiro IPv4, ou null (o túnel usa 1.1.1.1). */

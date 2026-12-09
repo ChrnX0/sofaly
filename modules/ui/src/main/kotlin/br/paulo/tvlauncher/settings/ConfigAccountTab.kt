@@ -213,7 +213,7 @@ internal fun ConfigLauncherActivity.pedirContaLegenda(erro: String? = null, aoGr
                 val tem = LegendaBaixar.temConta(this)
                 ui.post {
                     if (isDestroyed) return@post
-                    r.onSuccess { aoGravar(tem) }.onFailure { pedirContaLegenda(getString(R.string.cl_nao_gravei, it.message.toString()), aoGravar) }
+                    r.onSuccess { aoGravar(tem) }.onFailure { pedirContaLegenda(getString(R.string.cl_nao_gravei, br.paulo.tvlauncher.ErroClaro.mensagem(this, it)), aoGravar) }
                 }
             }
         }
@@ -390,7 +390,7 @@ internal fun ConfigLauncherActivity.pedirContaTv(tipo: String, antes: List<Strin
                     if (isDestroyed) return@post
                     r.onSuccess { recarregarAba() }.onFailure {
                         pedirContaTv(tipo, listOf(campos[0], campos[1], campos[2], campos[4]),
-                            getString(R.string.cl_nao_cadastrei, it.message.toString()))
+                            getString(R.string.cl_nao_cadastrei, br.paulo.tvlauncher.ErroClaro.mensagem(this, it)))
                     }
                 }
             }
@@ -425,7 +425,7 @@ internal fun ConfigLauncherActivity.trocarEnderecoTv(f: FonteTv, digitado: Strin
                 ui.post {
                     if (isDestroyed) return@post
                     r.onSuccess { recarregarAba() }.onFailure {
-                        trocarEnderecoTv(f, novo, getString(R.string.cl_trocar_endereco_erro, it.message.toString()))
+                        trocarEnderecoTv(f, novo, getString(R.string.cl_trocar_endereco_erro, br.paulo.tvlauncher.ErroClaro.mensagem(this, it)))
                     }
                 }
             }

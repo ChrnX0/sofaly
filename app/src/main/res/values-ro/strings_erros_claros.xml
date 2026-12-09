@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Cheia API are doar litere și cifre (16 până la 64)</string>
+    <string name="em_falta_login">Lipsește utilizatorul sau parola</string>
+    <string name="em_max_reservas">Cel mult 3 servere de rezervă</string>
+    <string name="em_link_http">Linkul trebuie să înceapă cu http:// sau https://</string>
+    <string name="em_servidor_invalido">Această adresă de server nu este validă</string>
+    <string name="em_conta_sumiu">Acest cont nu mai există</string>
+    <string name="em_mesmo_endereco">Aceasta este deja adresa curentă</string>
+    <string name="em_aceite_termos">Acceptă termenii listelor pe TV înainte să adaugi</string>
+    <string name="em_limite_contas">Ai deja 8 conturi. Șterge unul mai întâi</string>
+    <string name="em_cidade_invalida">Scrie un nume de oraș valid</string>
+    <string name="em_cidade_nao_achada">Orașul nu a fost găsit</string>
+    <string name="em_cep_invalido">CEP invalid: are 8 cifre</string>
+    <string name="em_numero_invalido">Acest număr nu este valid</string>
+    <string name="em_cep_nao_achado">CEP negăsit (sau fără internet)</string>
+    <string name="em_endereco_nao_achado">Nu am găsit adresa pe hartă</string>
+    <string name="pn_adb_ocupado">Conexiunea este ocupată. Încearcă din nou</string>
+    <string name="tn_login">Nu te-ai putut conecta la Tailscale. Verifică internetul și încearcă din nou</string>
+    <string name="tn_funnel">Activează HTTPS și Funnel în consola Tailscale și încearcă din nou</string>
+    <string name="tn_generico">Accesul de la distanță nu a pornit. Încearcă din nou peste puțin timp</string>
+</resources>

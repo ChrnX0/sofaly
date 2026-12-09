@@ -16,6 +16,7 @@ import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.alarm.Despertador
 import br.paulo.tvlauncher.Rotinas
+import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.network.Dns
 import br.paulo.tvlauncher.observer.Diagnostico
 import br.paulo.tvlauncher.observer.EsperaCrescente
@@ -159,7 +160,7 @@ object GuardiaoShizuku {
         val ok = pistas.rodar(
             pista, prazoMs,
             aoFalhar = { e ->
-                aoFalhar(if (e is java.util.concurrent.TimeoutException) "o adb está ocupado; tente de novo"
+                aoFalhar(if (e is java.util.concurrent.TimeoutException) app.getString(R.string.pn_adb_ocupado)
                          else br.paulo.tvlauncher.ErroClaro.texto(app, e.cause ?: e))
             },
             naRapida = { FilaDuasPistas.Rapida.Feito(parearAgora(app, porta, codigo, aoFalhar)) },

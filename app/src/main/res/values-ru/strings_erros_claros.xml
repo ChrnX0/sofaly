@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Ключ API состоит только из букв и цифр (от 16 до 64)</string>
+    <string name="em_falta_login">Не указан пользователь или пароль</string>
+    <string name="em_max_reservas">Не более 3 резервных серверов</string>
+    <string name="em_link_http">Ссылка должна начинаться с http:// или https://</string>
+    <string name="em_servidor_invalido">Этот адрес сервера недействителен</string>
+    <string name="em_conta_sumiu">Этой учётной записи больше нет</string>
+    <string name="em_mesmo_endereco">Это уже текущий адрес</string>
+    <string name="em_aceite_termos">Перед добавлением примите условия списков на телевизоре</string>
+    <string name="em_limite_contas">У вас уже 8 учётных записей. Сначала удалите одну</string>
+    <string name="em_cidade_invalida">Введите корректное название города</string>
+    <string name="em_cidade_nao_achada">Город не найден</string>
+    <string name="em_cep_invalido">Неверный CEP: в нём 8 цифр</string>
+    <string name="em_numero_invalido">Этот номер недействителен</string>
+    <string name="em_cep_nao_achado">CEP не найден (или нет интернета)</string>
+    <string name="em_endereco_nao_achado">Этот адрес не найден на карте</string>
+    <string name="pn_adb_ocupado">Соединение занято. Повторите попытку</string>
+    <string name="tn_login">Не удалось войти в Tailscale. Проверьте интернет и повторите</string>
+    <string name="tn_funnel">Включите HTTPS и Funnel в консоли Tailscale и повторите</string>
+    <string name="tn_generico">Удалённый доступ не запустился. Повторите через минуту</string>
+</resources>

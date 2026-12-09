@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">API-avaimessa on vain kirjaimia ja numeroita (16–64)</string>
+    <string name="em_falta_login">Käyttäjätunnus tai salasana puuttuu</string>
+    <string name="em_max_reservas">Enintään 3 varapalvelinta</string>
+    <string name="em_link_http">Linkin on alettava http:// tai https://</string>
+    <string name="em_servidor_invalido">Tuo palvelinosoite ei kelpaa</string>
+    <string name="em_conta_sumiu">Tuota tiliä ei enää ole</string>
+    <string name="em_mesmo_endereco">Se on jo nykyinen osoite</string>
+    <string name="em_aceite_termos">Hyväksy listojen ehdot televisiossa ennen lisäämistä</string>
+    <string name="em_limite_contas">Sinulla on jo 8 tiliä. Poista ensin yksi</string>
+    <string name="em_cidade_invalida">Kirjoita kelvollinen kaupungin nimi</string>
+    <string name="em_cidade_nao_achada">Kaupunkia ei löytynyt</string>
+    <string name="em_cep_invalido">Virheellinen CEP: siinä on 8 numeroa</string>
+    <string name="em_numero_invalido">Tuo numero ei kelpaa</string>
+    <string name="em_cep_nao_achado">CEP:iä ei löytynyt (tai ei internetiä)</string>
+    <string name="em_endereco_nao_achado">Osoitetta ei löytynyt kartalta</string>
+    <string name="pn_adb_ocupado">Yhteys on varattu. Yritä uudelleen</string>
+    <string name="tn_login">Tailscaleen ei voitu kirjautua. Tarkista internet ja yritä uudelleen</string>
+    <string name="tn_funnel">Ota HTTPS ja Funnel käyttöön Tailscale-konsolissa ja yritä uudelleen</string>
+    <string name="tn_generico">Etäkäyttö ei käynnistynyt. Yritä hetken kuluttua uudelleen</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">La clave de la API solo lleva letras y números (de 16 a 64)</string>
+    <string name="em_falta_login">Falta el usuario o la contraseña</string>
+    <string name="em_max_reservas">Máximo 3 servidores de reserva</string>
+    <string name="em_link_http">El enlace debe empezar por http:// o https://</string>
+    <string name="em_servidor_invalido">Esa dirección de servidor no es válida</string>
+    <string name="em_conta_sumiu">Esa cuenta ya no existe</string>
+    <string name="em_mesmo_endereco">Esa ya es la dirección actual</string>
+    <string name="em_aceite_termos">Acepta los términos de las listas en la tele antes de añadir</string>
+    <string name="em_limite_contas">Ya tienes 8 cuentas. Borra una antes</string>
+    <string name="em_cidade_invalida">Escribe un nombre de ciudad válido</string>
+    <string name="em_cidade_nao_achada">Ciudad no encontrada</string>
+    <string name="em_cep_invalido">CEP no válido: tiene 8 dígitos</string>
+    <string name="em_numero_invalido">Ese número no es válido</string>
+    <string name="em_cep_nao_achado">CEP no encontrado (o sin internet)</string>
+    <string name="em_endereco_nao_achado">No encontré esa dirección en el mapa</string>
+    <string name="pn_adb_ocupado">La conexión está ocupada. Inténtalo de nuevo</string>
+    <string name="tn_login">No se pudo iniciar sesión en Tailscale. Revisa internet e inténtalo de nuevo</string>
+    <string name="tn_funnel">Activa HTTPS y Funnel en la consola de Tailscale e inténtalo de nuevo</string>
+    <string name="tn_generico">El acceso remoto no pudo iniciarse. Inténtalo de nuevo en un momento</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">The API key must be 16 to 64 letters and numbers only</string>
+    <string name="em_falta_login">Username or password is missing</string>
+    <string name="em_max_reservas">At most 3 backup servers</string>
+    <string name="em_link_http">The link must start with http:// or https://</string>
+    <string name="em_servidor_invalido">That server address isn\'t valid</string>
+    <string name="em_conta_sumiu">That account no longer exists</string>
+    <string name="em_mesmo_endereco">That is already the current address</string>
+    <string name="em_aceite_termos">Accept the list terms on the TV before adding</string>
+    <string name="em_limite_contas">You already have 8 accounts. Remove one first</string>
+    <string name="em_cidade_invalida">Type a valid city name</string>
+    <string name="em_cidade_nao_achada">City not found</string>
+    <string name="em_cep_invalido">Invalid CEP: it has 8 digits</string>
+    <string name="em_numero_invalido">That number isn\'t valid</string>
+    <string name="em_cep_nao_achado">CEP not found (or no internet)</string>
+    <string name="em_endereco_nao_achado">Couldn\'t find that address on the map</string>
+    <string name="pn_adb_ocupado">The connection is busy. Try again</string>
+    <string name="tn_login">Couldn\'t sign in to Tailscale. Check the internet and try again</string>
+    <string name="tn_funnel">Turn on HTTPS and Funnel in the Tailscale console, then try again</string>
+    <string name="tn_generico">Remote access couldn\'t start. Try again in a moment</string>
+</resources>

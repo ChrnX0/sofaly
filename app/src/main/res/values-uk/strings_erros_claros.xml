@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivos de erro em frase simples para a TV (09/12/2026). -->
+<resources>
+    <string name="em_chave_api">Ключ API містить лише літери та цифри (від 16 до 64)</string>
+    <string name="em_falta_login">Не вказано користувача або пароль</string>
+    <string name="em_max_reservas">Не більше 3 резервних серверів</string>
+    <string name="em_link_http">Посилання має починатися з http:// або https://</string>
+    <string name="em_servidor_invalido">Ця адреса сервера недійсна</string>
+    <string name="em_conta_sumiu">Цього облікового запису більше немає</string>
+    <string name="em_mesmo_endereco">Це вже поточна адреса</string>
+    <string name="em_aceite_termos">Перед додаванням прийміть умови списків на телевізорі</string>
+    <string name="em_limite_contas">У вас уже 8 облікових записів. Спершу видаліть один</string>
+    <string name="em_cidade_invalida">Введіть коректну назву міста</string>
+    <string name="em_cidade_nao_achada">Місто не знайдено</string>
+    <string name="em_cep_invalido">Недійсний CEP: він має 8 цифр</string>
+    <string name="em_numero_invalido">Цей номер недійсний</string>
+    <string name="em_cep_nao_achado">CEP не знайдено (або немає інтернету)</string>
+    <string name="em_endereco_nao_achado">Цю адресу не знайдено на карті</string>
+    <string name="pn_adb_ocupado">З\'єднання зайняте. Спробуйте ще раз</string>
+    <string name="tn_login">Не вдалося увійти в Tailscale. Перевірте інтернет і спробуйте ще раз</string>
+    <string name="tn_funnel">Увімкніть HTTPS і Funnel у консолі Tailscale й спробуйте ще раз</string>
+    <string name="tn_generico">Віддалений доступ не запустився. Спробуйте за хвилину</string>
+</resources>
