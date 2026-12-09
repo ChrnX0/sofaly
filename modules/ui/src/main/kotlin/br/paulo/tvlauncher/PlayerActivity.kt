@@ -447,6 +447,7 @@ class PlayerActivity : Activity() {
             tunel.request(novo, allowed = true)   // túnel com volta automática, como nos filmes
             efeitos.aplicar(novo.audioSessionId, EfeitosSom.volumeIgual(this), EfeitosSom.vozClara(this))
             novo.addListener(ouvinte)
+            novo.addAnalyticsListener(etapas)
             player = novo
             sessao.ligar(novo)   // o sistema, o Gemini e o MCP passam a ver o canal (só leitura: SessaoMidia)
         }
@@ -469,10 +470,12 @@ class PlayerActivity : Activity() {
         // FontesPlayer: o mesmo dos filmes (formato que o Media3 não reconhece vai para o libavformat).
         p.stop()   // libera a conexão do canal anterior antes de abrir o novo (limite de 1 tela no provedor)
         p.setMediaSource(FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(LiveLoadPolicy()).createMediaSource(item))
+        etapas.marcar()
         p.prepare()
         p.playWhenReady = true
     }
 
+    private val etapas = br.paulo.tvlauncher.player.EtapasCanal()
     private val ouvinte = ouvinteDoPlayer()
 
     // ---------------------------------------------------------------- qualidade automática (18/11/2026)
