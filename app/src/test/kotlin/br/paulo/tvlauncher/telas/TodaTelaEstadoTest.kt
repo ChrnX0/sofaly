@@ -28,9 +28,9 @@ import java.util.concurrent.TimeUnit
  * 2. recriação (girar, idioma, tema): recreate();
  * 3. processo morto: o estado salvo passa por um Parcel (como o sistema guarda) e volta numa tela NOVA.
  * Em cada passo a tela não pode cair nem fechar sozinha, e o "ponto" (texto da view em foco) deve voltar igual.
- * Ponto perdido entra no relatório e falha só para as telas de [PONTO_OBRIGATORIO] (as que guardam o foco de propósito).
- *
- * A HOME fica de fora (HomeRecriadaSoltaTest). Só roda com -Ptelas.
+ * Queda, tela que fecha sozinha e ponto perdido falham o teste.
+ * As telas que fecham sem um pedido/convite/fila abrem com dados de exemplo ([TodaTelaEstadoDados]); as que não dá para
+ * abrir aqui têm o porquê em [TodaTelaEstadoDados.SEM_TESTE]. A HOME fica de fora (HomeRecriadaSoltaTest). Só roda com -Ptelas.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -92,19 +92,23 @@ class TodaTelaEstadoTest {
         @Suppress("DEPRECATION")
         val telas = app.packageManager.getPackageInfo(app.packageName, PackageManager.GET_ACTIVITIES).activities.orEmpty()
             .map { (it.targetActivity ?: it.name).removePrefix("${AppIdentity.NAMESPACE}.") }
-            .filter { !it.contains('.') && it !in FORA }
+            .filter { !it.contains('.') && it !in FORA && it !in TodaTelaEstadoDados.SEM_TESTE }
             .distinct().sorted()
 
+        TodaTelaEstadoDados.instalarApps(app)
         val quedas = ArrayList<String>()
         val fecharam = ArrayList<String>()
         val pontos = ArrayList<String>()
+        val semDados = ArrayList<String>()
         var testadas = 0
-        for (nome in telas) {
+        for (nome in telas) try {
             val cls = Class.forName("${AppIdentity.NAMESPACE}.$nome").asSubclass(Activity::class.java)
-            val c = try { Robolectric.buildActivity(cls).setup() }
+            // As telas que fecham sem um pedido/convite/fila ganham os dados de exemplo (TodaTelaEstadoDados).
+            val pedido = TodaTelaEstadoDados.preparar(app, nome, cls)
+            val c = try { (if (pedido != null) Robolectric.buildActivity(cls, pedido) else Robolectric.buildActivity(cls)).setup() }
             catch (t: Throwable) { quedas += "$nome (abrir): ${t.javaClass.simpleName}: ${t.message?.take(140)}"; continue }
             esperar(400)
-            if (c.get().isFinishing) { runCatching { c.pause().stop().destroy() }; continue }
+            if (c.get().isFinishing) { semDados += nome; runCatching { c.pause().stop().destroy() }; continue }
             testadas++
             val etapa = { e: String, bloco: () -> Unit ->
                 try { bloco(); esperar(300); true }
@@ -145,21 +149,26 @@ class TodaTelaEstadoTest {
             esperar(400)
             // A lista vem de uma thread de fundo (Fundo.rodar): dá a ela o tempo que teria na TV antes de julgar.
             repeat(10) { if (!c2.get().isFinishing && ponto(c2.get()) == "-") { Thread.sleep(30); esperar(100) } }
-            if (c2.get().isFinishing) fecharam += "$nome: fechou sozinha ao voltar do processo morto"
+            if (c2.get().isFinishing) {
+                if (nome !in TodaTelaEstadoDados.FECHA_COM_O_PROCESSO) fecharam += "$nome: fechou sozinha ao voltar do processo morto"
+            }
             else {
                 val depoisMorte = ponto(c2.get())
                 if (perdeu(antes, depoisMorte)) pontos += "$nome (processo morto): '$antes' → '$depoisMorte'"
             }
             runCatching { c2.pause().stop().destroy() }
             esperar(200)
-        }
+        } finally { TodaTelaEstadoDados.limpar() }
         println("TodaTelaEstado: $testadas de ${telas.size}")
+        println("TodaTelaEstado sem dados: " + semDados.joinToString(", "))
         println("TodaTelaEstado quedas:\n" + quedas.joinToString("\n"))
         println("TodaTelaEstado fecharam:\n" + fecharam.joinToString("\n"))
         println("TodaTelaEstado pontos:\n" + pontos.joinToString("\n"))
         assertTrue("Quedas:\n" + quedas.joinToString("\n"), quedas.isEmpty())
         assertTrue("Telas que fecharam sozinhas:\n" + fecharam.joinToString("\n"), fecharam.isEmpty())
         assertTrue("Telas que perderam o lugar:\n" + pontos.joinToString("\n"), pontos.isEmpty())
-        assertTrue("telas testadas: $testadas", testadas > 60)
+        // Toda tela é testada ou tem o porquê escrito em TodaTelaEstadoDados.SEM_TESTE.
+        assertTrue("Telas que fecharam sem dados de exemplo (pôr em TodaTelaEstadoDados):\n" + semDados.joinToString("\n"), semDados.isEmpty())
+        assertTrue("telas testadas: $testadas", testadas > 80)
     }
 }

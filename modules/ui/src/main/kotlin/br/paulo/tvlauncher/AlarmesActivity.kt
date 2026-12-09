@@ -93,7 +93,9 @@ class AlarmesActivity : Activity() {
         setContentView(conteudo)
         // Só trata o pedido na 1ª criação: recriada (ex.: girar/trocar config), a Activity recebe o MESMO intent e
         // criava o alarme de novo (achado 10 da revisão, 04/11/2026).
-        if (savedInstanceState != null || !tratarPedido(intent)) mostrarLista()
+        val rascunho = savedInstanceState?.getBundle(SALVO_EDITOR)
+        if (rascunho != null) voltarAoEditor(rascunho)
+        else if (savedInstanceState != null || !tratarPedido(intent)) mostrarLista()
         // Recriada ou de volta do processo morto: o mesmo item da coluna e o mesmo atalho (TodaTelaEstadoTest, 09/12/2026).
         savedInstanceState?.let { s -> lista?.run {
             preencher(s.getInt(SALVO_ITEM, coluna.escolhido).coerceIn(0, iVolume))
@@ -105,6 +107,34 @@ class AlarmesActivity : Activity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         lista?.let { outState.putInt(SALVO_ITEM, it.coluna.escolhido); outState.putInt(SALVO_ATALHO, it.noAtalho) }
+        // O editor aberto vira rascunho: a TV com pouca memória mata o processo enquanto a pessoa escolhe o som e,
+        // sem isto, a volta caía na lista e a hora mexida se perdia (09/12/2026).
+        editor?.let { ed -> outState.putBundle(SALVO_EDITOR, Bundle().apply {
+            putInt("orig", ed.orig?.id ?: -1)
+            putIntArray("v", valoresEmInts(ed.v)); putString("vNome", ed.v.nome); putString("vCena", ed.v.cena)
+            putIntArray("ini", valoresEmInts(ed.inicio)); putString("iniNome", ed.inicio.nome); putString("iniCena", ed.inicio.cena)
+            putInt("zona", ed.zona); putInt("item", ed.coluna.escolhido)
+        }) }
+    }
+
+    private fun valoresEmInts(x: AlarmScreenLogic.Valores) =
+        intArrayOf(x.hora, x.minuto, x.dias, if (x.ativo) 1 else 0, x.som, x.rampa, if (x.bomDia) 1 else 0)
+
+    private fun valoresDe(i: IntArray?, nome: String?, cena: String?): AlarmScreenLogic.Valores? {
+        if (i == null || i.size < 7) return null
+        return AlarmScreenLogic.Valores(i[0].coerceIn(0, 23), i[1].coerceIn(0, 59), i[2], nome.orEmpty(), i[3] == 1, i[4], i[5], i[6] == 1, cena.orEmpty())
+    }
+
+    /** Reabre o editor com o rascunho salvo; o alarme que ele editava pode ter sido apagado nesse meio tempo (vira novo). */
+    private fun voltarAoEditor(b: Bundle) {
+        val id = b.getInt("orig", -1)
+        val orig = if (id < 0) null else Despertador.listar(this).firstOrNull { it.id == id }
+        val v = valoresDe(b.getIntArray("v"), b.getString("vNome"), b.getString("vCena"))
+        if (v == null) { mostrarLista(); return }
+        mostrarEditor(orig)
+        editor?.restaurar(v, valoresDe(b.getIntArray("ini"), b.getString("iniNome"), b.getString("iniCena")),
+            b.getInt("zona", 0), b.getInt("item", 0))
+        nomear()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -162,6 +192,7 @@ class AlarmesActivity : Activity() {
     companion object {
         private const val SALVO_ITEM = "alarmes_item"
         private const val SALVO_ATALHO = "alarmes_atalho"
+        private const val SALVO_EDITOR = "alarmes_editor"
         /** Quem cria alarme direto, sem confirmação: o Assistente da TV ("Ok Google, me acorda às 7") e o sistema. */
         private val CONFIAVEIS = setOf("com.google.android.katniss", "com.google.android.googlequicksearchbox", "android")
         /** OK segurado por este tempo = a ação de segurar (o mesmo da cruz). */
@@ -485,7 +516,7 @@ class AlarmesActivity : Activity() {
         var v = AlarmScreenLogic.Valores(
             orig?.hora ?: previa?.first ?: agora.get(Calendar.HOUR_OF_DAY), orig?.minuto ?: previa?.second ?: 0, orig?.dias ?: 0b0111110, orig?.nome.orEmpty(),
             orig?.ativo ?: true, orig?.som ?: 0, orig?.rampa ?: 0, orig?.bomDia ?: true, orig?.cena ?: "")
-        val inicio = v
+        var inicio = v
         val cenas = Cenas.lista(this@AlarmesActivity).map { it.nome }
         val ops = Op.entries.filter {
             when (it) {
@@ -533,6 +564,14 @@ class AlarmesActivity : Activity() {
             preencher(0)
             zona(0)
             if (!MolaViews.semAnimacao(conteudo)) Estilo.entrar(conteudo)
+        }
+
+        fun restaurar(rascunho: AlarmScreenLogic.Valores, ini: AlarmScreenLogic.Valores?, z: Int, item: Int) {
+            v = rascunho
+            if (ini != null && orig == null) inicio = ini   // alarme novo: o "antes" é o do rascunho (a hora de quando abriu)
+            hora.definir(v.hora); minuto.definir(v.minuto)
+            preencher(item.coerceIn(0, (ops.size - 1).coerceAtLeast(0)))
+            zona(z.coerceIn(0, 2))
         }
 
         fun descricao(): String = when (zona) {
