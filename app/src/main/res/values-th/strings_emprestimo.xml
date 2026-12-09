@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">ปิด</string>
     <string name="emp_modo_sob_demanda">เมื่อแอปต้องการ</string>
     <string name="emp_modo_sempre">เปิดตลอดเวลา</string>
-    <string name="emp_oficial">มีแอป Shizuku ติดตั้งอยู่บนทีวีนี้ Launcher จึงไม่เข้าไปยุ่ง ถอนการติดตั้งแอปนั้นเพื่อใช้ของ Launcher</string>
+    <string name="emp_oficial">มีแอป Shizuku ติดตั้งอยู่บนทีวีนี้ Sofaly จึงไม่เข้าไปยุ่ง ถอนการติดตั้งแอปนั้นเพื่อใช้ของ Sofaly</string>
     <string name="emp_plano">เป็นส่วนหนึ่งของแพ็กเกจแบบชำระเงิน</string>
     <string name="emp_negar">ปฏิเสธ</string>
     <string name="emp_permitir">อนุญาตเสมอ</string>
@@ -19,7 +19,7 @@
     <string name="emd_titulo">ให้แอปอื่นยืมสิทธิ์ผู้ดูแลอุปกรณ์ (Dhizuku)</string>
     <string name="emd_titulo_det">ให้แอปที่สร้างสำหรับ Dhizuku ใช้สิทธิ์เจ้าของของทีวีเครื่องนี้ แต่ละแอปจะถามบนทีวีพร้อม PIN ถ้าเลือก “อนุญาต” จะไม่มีแอปไหนถอด Sofaly ออกจากการเป็นเจ้าของหรือล้างทีวีได้ แต่ถ้าเลือก “สิทธิ์เต็ม” ทำได้</string>
     <string name="emd_ligado">เปิด</string>
-    <string name="emd_sem_dono">Launcher ไม่ได้เป็นผู้ดูแล (Device Owner) ของทีวีนี้ จึงไม่มีอะไรให้ยืม</string>
+    <string name="emd_sem_dono">Sofaly ไม่ได้เป็นผู้ดูแล (Device Owner) ของทีวีนี้ จึงไม่มีอะไรให้ยืม</string>
     <string name="emd_pedido_titulo">อนุญาตให้ %1$s ใช้สิทธิ์ผู้ดูแลอุปกรณ์ของ Launcher ไหม</string>
     <string name="emd_pedido_texto">เมื่อเลือก “อนุญาต” แอปจะซ่อนและบล็อกแอป และเปลี่ยนสิทธิ์และกฎของทีวีได้ แต่จะไม่สามารถนำ Launcher ออกจากการเป็นผู้ดูแลหรือล้างข้อมูลทีวี “สิทธิ์เต็ม” ให้แอปทำงานในฐานะ Launcher และอ่านข้อมูลของ Launcher ได้: เฉพาะแอปที่คุณไว้ใจอย่างเต็มที่ คุณเพิกถอนได้ในแผงควบคุมเว็บ เมื่อเลือก “สิทธิ์เต็ม” แอปจะทำได้ทุกอย่างที่ Launcher ทำได้ แม้กระทั่งล้างข้อมูลทีวี</string>
     <string name="emd_total">สิทธิ์เต็ม</string>

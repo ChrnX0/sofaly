@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">متوقف</string>
     <string name="emp_modo_sob_demanda">عندما يحتاجه تطبيق</string>
     <string name="emp_modo_sempre">مفعّل دائمًا</string>
-    <string name="emp_oficial">تطبيق Shizuku مثبّت على هذا التلفاز، لذلك لا يتدخل المشغّل. أزل تثبيته لاستخدام ما في المشغّل.</string>
+    <string name="emp_oficial">تطبيق Shizuku مثبّت على هذا التلفاز، لذلك لا يتدخل Sofaly. أزل تثبيته لاستخدام ما في Sofaly.</string>
     <string name="emp_plano">ضمن الخطط المدفوعة.</string>
     <string name="emp_negar">رفض</string>
     <string name="emp_permitir">السماح دائمًا</string>
@@ -18,7 +18,7 @@
     <string name="emd_titulo">إعارة تحكم المالك لتطبيقات أخرى (Dhizuku)</string>
     <string name="emd_titulo_det">يتيح للتطبيقات المصممة لـ Dhizuku استخدام صلاحيات المالك في هذا التلفاز. كل تطبيق يطلب على التلفاز مع رمز PIN. مع «سماح» لا يستطيع أي منها إزالة Sofaly كمالك أو مسح التلفاز؛ ومع «صلاحية كاملة» يستطيع.</string>
     <string name="emd_ligado">مفعّل</string>
-    <string name="emd_sem_dono">المشغّل ليس مالك (Device Owner) هذا التلفاز، لذا لا يوجد ما يُعار.</string>
+    <string name="emd_sem_dono">Sofaly ليس مالك (Device Owner) هذا التلفاز، لذا لا يوجد ما يُعار.</string>
     <string name="emd_pedido_titulo">هل تسمح لـ %1$s باستخدام تحكم المالك الخاص بالمشغّل؟</string>
     <string name="emd_pedido_texto">مع «سماح» يستطيع التطبيق إخفاء التطبيقات وحظرها وتغيير أذونات التلفاز وقواعده، لكنه لا يستطيع أبدًا إزالة المشغّل كمالك أو مسح التلفاز. «الصلاحية الكاملة» تجعل التطبيق يعمل كالمشغّل ويقرأ بياناته: فقط للتطبيقات التي تثق بها تمامًا. يمكنك إلغاء ذلك من لوحة الويب. مع «الصلاحية الكاملة» يستطيع التطبيق فعل كل ما يفعله المشغّل، حتى مسح التلفاز.</string>
     <string name="emd_total">الصلاحية الكاملة</string>

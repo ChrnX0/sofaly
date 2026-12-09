@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">Aus</string>
     <string name="emp_modo_sob_demanda">Wenn eine App es braucht</string>
     <string name="emp_modo_sempre">Immer an</string>
-    <string name="emp_oficial">Die Shizuku-App ist auf diesem Fernseher installiert, daher hält sich der Launcher heraus. Deinstalliere sie, um die des Launchers zu nutzen.</string>
+    <string name="emp_oficial">Die Shizuku-App ist auf diesem Fernseher installiert, daher hält sich Sofaly heraus. Deinstalliere sie, um die von Sofaly zu nutzen.</string>
     <string name="emp_plano">Teil der kostenpflichtigen Pläne.</string>
     <string name="emp_negar">Ablehnen</string>
     <string name="emp_permitir">Immer erlauben</string>
@@ -18,7 +18,7 @@
     <string name="emd_titulo">Die Eigentümerkontrolle an andere Apps ausleihen (Dhizuku)</string>
     <string name="emd_titulo_det">Erlaubt Apps für Dhizuku, die Eigentümerrechte dieses Fernsehers zu nutzen. Jede App fragt auf dem Fernseher, mit der PIN. Mit „Erlauben“ kann keine Sofaly als Eigentümer entfernen oder den Fernseher löschen; mit „Volle Macht“ schon.</string>
     <string name="emd_ligado">An</string>
-    <string name="emd_sem_dono">Der Launcher ist nicht der Eigentümer (Device Owner) dieses Fernsehers, es gibt also nichts auszuleihen.</string>
+    <string name="emd_sem_dono">Sofaly ist nicht der Eigentümer (Device Owner) dieses Fernsehers, es gibt also nichts auszuleihen.</string>
     <string name="emd_pedido_titulo">%1$s erlauben, die Eigentümerkontrolle des Launchers zu nutzen?</string>
     <string name="emd_pedido_texto">Mit „Erlauben“ kann die App Apps ausblenden und sperren und die Berechtigungen und Regeln des Fernsehers ändern, aber nie den Launcher als Eigentümer entfernen oder den Fernseher löschen. „Volle Macht“ lässt die App als Launcher laufen und seine Daten lesen: nur für Apps, denen du voll vertraust. Du kannst es im Web-Panel widerrufen. Mit „Volle Macht“ kann die App alles, was der Launcher kann, sogar den Fernseher löschen.</string>
     <string name="emd_total">Volle Macht</string>

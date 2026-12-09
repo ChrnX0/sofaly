@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">Desactivado</string>
     <string name="emp_modo_sob_demanda">Cuando una app lo necesite</string>
     <string name="emp_modo_sempre">Siempre activado</string>
-    <string name="emp_oficial">La app Shizuku está instalada en esta TV, así que el launcher no interfiere. Desinstálala para usar la del launcher.</string>
+    <string name="emp_oficial">La app Shizuku está instalada en esta TV, así que Sofaly no interfiere. Desinstálala para usar la de Sofaly.</string>
     <string name="emp_plano">Parte de los planes de pago.</string>
     <string name="emp_negar">Rechazar</string>
     <string name="emp_permitir">Permitir siempre</string>
@@ -18,7 +18,7 @@
     <string name="emd_titulo">Prestar el control de propietario a otras apps (Dhizuku)</string>
     <string name="emd_titulo_det">Permite que las apps hechas para Dhizuku usen los poderes de propietario de esta TV. Cada app pregunta en la TV, con el PIN. Con “Permitir”, ninguna puede quitar a Sofaly como propietario ni borrar la TV; con “Poder total”, sí.</string>
     <string name="emd_ligado">Activado</string>
-    <string name="emd_sem_dono">El launcher no es el propietario (Device Owner) de esta TV, así que no hay nada que prestar.</string>
+    <string name="emd_sem_dono">Sofaly no es el propietario (Device Owner) de esta TV, así que no hay nada que prestar.</string>
     <string name="emd_pedido_titulo">¿Permitir que %1$s use el control de propietario del launcher?</string>
     <string name="emd_pedido_texto">Con “Permitir”, la app puede ocultar y bloquear apps y cambiar los permisos y reglas de la TV, pero nunca quitar al launcher como propietario ni borrar la TV. “Poder total” deja que la app funcione como el launcher y lea sus datos: solo para apps de total confianza. Puedes revocarlo en el panel web. Con “Poder total” la app puede hacer todo lo que hace el launcher, incluso borrar la TV.</string>
     <string name="emd_total">Poder total</string>

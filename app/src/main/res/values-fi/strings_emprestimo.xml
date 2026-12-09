@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">Pois</string>
     <string name="emp_modo_sob_demanda">Kun sovellus tarvitsee sitä</string>
     <string name="emp_modo_sempre">Aina päällä</string>
-    <string name="emp_oficial">Shizuku-sovellus on asennettu tähän TV:hen, joten launcher pysyy sen tieltä. Poista se käyttääksesi launcherin omaa.</string>
+    <string name="emp_oficial">Shizuku-sovellus on asennettu tähän TV:hen, joten Sofaly pysyy sen tieltä. Poista se käyttääksesi Sofaly-sovelluksen omaa.</string>
     <string name="emp_plano">Osa maksullisia tilauksia.</string>
     <string name="emp_negar">Hylkää</string>
     <string name="emp_permitir">Salli aina</string>
@@ -19,7 +19,7 @@
     <string name="emd_titulo">Lainaa omistajan hallintaa muille sovelluksille (Dhizuku)</string>
     <string name="emd_titulo_det">Antaa Dhizukua varten tehtyjen sovellusten käyttää tämän television omistajan oikeuksia. Jokainen sovellus kysyy televisiossa PIN-koodilla. Valinnalla “Salli” mikään ei voi poistaa Sofalyä omistajana tai tyhjentää televisiota; valinnalla “Täydet oikeudet” voi.</string>
     <string name="emd_ligado">Päällä</string>
-    <string name="emd_sem_dono">Launcher ei ole tämän TV:n omistaja (Device Owner), joten lainattavaa ei ole.</string>
+    <string name="emd_sem_dono">Sofaly ei ole tämän TV:n omistaja (Device Owner), joten lainattavaa ei ole.</string>
     <string name="emd_pedido_titulo">Sallitaanko sovelluksen %1$s käyttää launcherin omistajan hallintaa?</string>
     <string name="emd_pedido_texto">”Salli”-valinnalla sovellus voi piilottaa ja estää sovelluksia ja muuttaa TV:n käyttöoikeuksia ja sääntöjä, mutta ei koskaan poistaa launcheria omistajana tai tyhjentää TV:tä. ”Täysi valta” antaa sovelluksen toimia launcherina ja lukea sen tietoja: vain sovelluksille, joihin luotat täysin. Voit perua sen verkkopaneelissa. ”Täydellä vallalla” sovellus voi tehdä kaiken, minkä launcher voi, jopa tyhjentää TV:n.</string>
     <string name="emd_total">Täysi valta</string>

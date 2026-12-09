@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">オフ</string>
     <string name="emp_modo_sob_demanda">アプリが必要なとき</string>
     <string name="emp_modo_sempre">常にオン</string>
-    <string name="emp_oficial">この TV には Shizuku アプリがインストールされているため、ランチャーは干渉しません。ランチャーのものを使うにはアンインストールしてください。</string>
+    <string name="emp_oficial">この TV には Shizuku アプリがインストールされているため、Sofaly は干渉しません。Sofaly のものを使うにはアンインストールしてください。</string>
     <string name="emp_plano">有料プランに含まれます。</string>
     <string name="emp_negar">拒否</string>
     <string name="emp_permitir">常に許可</string>
@@ -18,7 +18,7 @@
     <string name="emd_titulo">所有者権限をほかのアプリに貸す (Dhizuku)</string>
     <string name="emd_titulo_det">Dhizuku 向けに作られたアプリに、この TV の所有者権限を使わせます。各アプリは TV で PIN 付きで確認します。「許可」では Sofaly を所有者から外したり TV を初期化したりできませんが、「フル権限」ではできます。</string>
     <string name="emd_ligado">オン</string>
-    <string name="emd_sem_dono">ランチャーはこの TV の所有者 (Device Owner) ではないため、貸せるものはありません。</string>
+    <string name="emd_sem_dono">Sofaly はこの TV の所有者 (Device Owner) ではないため、貸せるものはありません。</string>
     <string name="emd_pedido_titulo">%1$s にランチャーの所有者権限の使用を許可しますか?</string>
     <string name="emd_pedido_texto">「許可」すると、アプリはアプリの非表示やブロック、TV の権限やルールの変更ができますが、ランチャーを所有者から外したり TV を初期化したりはできません。「フル権限」はアプリをランチャーとして動かし、そのデータを読めるようにします: 完全に信頼できるアプリだけにしてください。ウェブパネルから取り消せます。「フル権限」のアプリはランチャーにできることは何でもでき、TV の初期化もできます。</string>
     <string name="emd_total">フル権限</string>
