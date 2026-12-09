@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.observer.beforeFreeze
+import br.paulo.tvlauncher.observer.startTrial
 import android.content.Context
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.PrivilegioDO
