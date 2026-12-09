@@ -82,13 +82,13 @@ SHOT = {"home": "home", "watch": "filmes", "listen": "radio", "play": "jogos", "
 LS = 'stroke="#C7C7C7" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"'
 LO = 'stroke="#FF8A55"'
 ILL = {
-    "apps": f'<svg viewBox="0 0 480 270"><g {LS}><path d="M90 200 H390"/><path d="M110 200 V90 M370 200 V90 M90 90 H390"/>'
+    "apps": f'<svg viewBox="0 0 480 270" aria-hidden="true" focusable="false"><g {LS}><path d="M90 200 H390"/><path d="M110 200 V90 M370 200 V90 M90 90 H390"/>'
             + "".join(f'<rect x="{130 + i * 48}" y="{110 + (i % 2) * 6}" width="36" height="{70 - (i % 2) * 6}" rx="8"/>' for i in range(5))
             + f'<path d="M290 150 h40 v40 h-40z" {LO}/><path d="M300 140 q10-18 20 0" {LO}/></g></svg>',
-    "sky": f'<svg viewBox="0 0 480 270"><g {LS}><rect x="130" y="40" width="220" height="180" rx="14"/><path d="M240 40 V220 M130 130 H350"/>'
+    "sky": f'<svg viewBox="0 0 480 270" aria-hidden="true" focusable="false"><g {LS}><rect x="130" y="40" width="220" height="180" rx="14"/><path d="M240 40 V220 M130 130 H350"/>'
            f'<path d="M300 70 a22 22 0 1 0 22 34 a18 18 0 0 1-22-34z" {LO}/><path d="M160 186 q0-20 22-20 q8-16 26-10 q20 0 20 20 q14 2 14 12 H160z"/>'
            f'<circle cx="175" cy="70" r="2" {LO}/><circle cx="205" cy="95" r="2" {LO}/><circle cx="275" cy="160" r="2" {LO}/><path d="M110 220 H370"/></g></svg>',
-    "privacy": f'<svg viewBox="0 0 480 270"><g {LS}><path d="M150 230 V110 L240 50 L330 110 V230 Z"/><rect x="215" y="160" width="50" height="70" rx="6"/>'
+    "privacy": f'<svg viewBox="0 0 480 270" aria-hidden="true" focusable="false"><g {LS}><path d="M150 230 V110 L240 50 L330 110 V230 Z"/><rect x="215" y="160" width="50" height="70" rx="6"/>'
                f'<circle cx="256" cy="196" r="3" {LO}/><rect x="170" y="125" width="34" height="34" rx="4"/><rect x="276" y="125" width="34" height="34" rx="4"/>'
                f'<path d="M228 140 v-10 a12 12 0 0 1 24 0 v10" {LO}/><rect x="222" y="138" width="36" height="22" rx="5" {LO}/></g></svg>',
 }
