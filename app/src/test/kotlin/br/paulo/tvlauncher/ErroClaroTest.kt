@@ -67,7 +67,7 @@ class ErroClaroTest {
             f.readLines().withIndex().filter { (_, l) ->
                 "javaClass.simpleName" in l && !Regex("""Log\.|anotar\(|RegistroErros""").containsMatchIn(l)
             }.map { (i, l) -> "${f.name}:${i + 1}: ${l.trim()}" }
-        }
+        }.toList()
         assertEquals("exceção nomeada na resposta do painel:\n" + achados.joinToString("\n"), emptyList<String>(), achados)
     }
 }
