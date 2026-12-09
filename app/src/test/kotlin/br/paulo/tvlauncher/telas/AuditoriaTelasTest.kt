@@ -295,6 +295,18 @@ class AuditoriaTelasTest {
         // TalkBack: o que o leitor de tela fala ao chegar em cada focável.
         for ((v, r) in focaveis) if (nomeFalado(v).isBlank())
             achados += "SEM NOME PARA O TALKBACK ${v.javaClass.simpleName} em ${caixa(r, dp)} (sem texto nem contentDescription)"
+        // Nome só símbolo, nome repetido e papel (Sofy, 09/12/2026; o celular tem a mesma régua no TelasCelularTest): o leitor
+        // fala "triângulo preto" para ▶, não diz qual de dois "Remover" é qual, e só diz "botão" a quem se anuncia como tal.
+        val falados = focaveis.map { (v, r) -> Triple(v, r, nomeFalado(v).replace('\n', ' ').trim()) }.filter { it.third.isNotEmpty() }
+        for ((v, r, n) in falados) if (n.none { it.isLetterOrDigit() })
+            achados += "NOME SÓ SÍMBOLO \"${n.take(20)}\" em ${v.javaClass.simpleName} ${caixa(r, dp)}: o leitor de tela não fala nada útil"
+        falados.groupBy { it.third }.filter { it.value.size > 1 }.forEach { (n, l) ->
+            achados += "NOME REPETIDO \"${n.take(28)}\" em ${l.size} focáveis da mesma tela"
+        }
+        for ((v, r) in focaveis) if (v.isClickable) {
+            val papel = v.createAccessibilityNodeInfo().className?.toString() ?: ""
+            if (papel in PAPEL_GENERICO) achados += "SEM PAPEL \"${nomeFalado(v).take(24)}\" (${papel.substringAfterLast('.')}) em ${caixa(r, dp)}"
+        }
         val medidos = IntArray(1)
         if (moverFoco) achados += alcanceEOrdem(raiz, focaveis.map { it.first }, dp, w, h)
         if (moverFoco) achados += focoInvisivel(raiz, focaveis.map { it.first }, dp, medidos)
@@ -499,7 +511,11 @@ class AuditoriaTelasTest {
         fun alfabetica(c: Char): Boolean = c.isLetter() && Character.UnicodeScript.of(c.code) in
             setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK)
 
-        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ", "ALVO PEQUENO ")
+        val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ", "ALVO PEQUENO ",
+            "NOME SÓ SÍMBOLO ", "NOME REPETIDO ", "SEM PAPEL ")
+        /** Classes que o leitor de tela fala como "nada em especial": um clicável assim não diz que é botão. */
+        val PAPEL_GENERICO = setOf("android.widget.TextView", "android.view.View", "android.widget.LinearLayout",
+            "android.widget.FrameLayout", "android.widget.RelativeLayout", "android.widget.ImageView", "android.view.ViewGroup")
         /** Quantos focáveis de cada tela recebem o foco na medida (o resto da lista usa o mesmo desenho). */
         private const val MAX_FOCO = 10
         /** Menos pontos que isso mudando com o foco = invisível (2x: 150 pontos são ~37 dp², um risco de 1 dp por 37 dp). */
