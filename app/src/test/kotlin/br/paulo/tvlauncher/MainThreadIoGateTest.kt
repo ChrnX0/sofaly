@@ -33,7 +33,7 @@ class MainThreadIoGateTest {
         Ponto("BloqueioCanaisActivity.kt", "as regras são gravadas na fila", tem = listOf("Fundo.Fila(\"bloqueio-gravar\")")),
         Ponto("AddonsActivity.kt", "as posições são relidas no fundo", tem = listOf("fun recarregarPosicoes(")),
         Ponto("LiveTvListActivity.kt", "o modo infantil é lido no fundo", tem = listOf("Fundo.rodar(\"live-parental\")")),
-        Ponto("FilmesActivity.kt", "a capa da HOME é lida no fundo", tem = listOf("Fundo.rodar(\"filmes-menu\")")),
+        Ponto("FilmesPosterMenu.kt", "a capa da HOME é lida no fundo", tem = listOf("Fundo.rodar(\"filmes-menu\")")),
         Ponto("CuidarDeLongeTv.kt", "prefs com apply", naoTem = listOf(Regex("""\.commit\(\)"""))),
         Ponto("FamiliaConectada.kt", "prefs com apply", naoTem = listOf(Regex("""\.commit\(\)"""))),
         Ponto("ModoHospede.kt", "prefs com apply; desligar com PIN no fundo", tem = listOf("Fundo.rodar(\"hospede-desligar\")"),
