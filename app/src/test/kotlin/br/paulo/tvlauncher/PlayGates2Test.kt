@@ -201,6 +201,6 @@ class PlayGates2Test {
         val recongelar = home.substringAfter("fun MainActivity.recongelarPendentes()").substringBefore("\n}")
         assertTrue(recongelar.indexOf("if (!podeCongelar())") in 0 until recongelar.indexOf("PainelApps.ocultar("))
         assertTrue(fonte("HomeCrossApps.kt").contains("OnDemandTv.available() && OnDemandTv.eligible(this, pacote) -> opcoes += Opcao(getString(R.string.home_sob_demanda))"))
-        assertTrue(fonte("JogosActivity.kt").contains("!OnDemandTv.available() || !OnDemandTv.eligible("))
+        assertTrue(fonte("JogosActions.kt").contains("!OnDemandTv.available() || !OnDemandTv.eligible("))
     }
 }
