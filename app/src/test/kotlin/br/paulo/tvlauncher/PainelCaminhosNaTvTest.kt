@@ -53,7 +53,7 @@ class PainelCaminhosNaTvTest {
             "painel desligado. Religue na TV, em ${pt["remoto"]}." to "remoto",
             "PIN errado demais: o painel foi desligado. Religue na TV, em ${pt["remoto"]}." to "remoto",
             "bloqueado na TV (${pt["confirmacoes"]})" to "confirmacoes",
-            "o shell do launcher não está ligado (${pt["shell"]})" to "shell",
+            "o shell do Sofaly não está ligado (${pt["shell"]})" to "shell",
             "Na própria TV, também foi aceito contar como foram os consertos: o modelo da TV, o que quebrou e o que consertou, " +
                 "sem dizer de qual casa. Tudo o que vai hoje aparece na TV, em ${pt["ajudar"]}." to "ajudar",
         )

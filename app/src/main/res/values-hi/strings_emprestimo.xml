@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">बंद</string>
     <string name="emp_modo_sob_demanda">जब किसी ऐप को ज़रूरत हो</string>
     <string name="emp_modo_sempre">हमेशा चालू</string>
-    <string name="emp_oficial">इस टीवी पर Shizuku ऐप इंस्टॉल है, इसलिए लॉन्चर बीच में नहीं आता। लॉन्चर वाला इस्तेमाल करने के लिए उसे अनइंस्टॉल करें।</string>
+    <string name="emp_oficial">इस टीवी पर Shizuku ऐप इंस्टॉल है, इसलिए Sofaly बीच में नहीं आता। Sofaly वाला इस्तेमाल करने के लिए उसे अनइंस्टॉल करें।</string>
     <string name="emp_plano">पेड प्लान का हिस्सा।</string>
     <string name="emp_negar">मना करें</string>
     <string name="emp_permitir">हमेशा अनुमति दें</string>
@@ -18,7 +18,7 @@
     <string name="emd_titulo">दूसरे ऐप्स को मालिक नियंत्रण उधार दें (Dhizuku)</string>
     <string name="emd_titulo_det">Dhizuku के लिए बने ऐप्स को इस TV के मालिक वाले अधिकार इस्तेमाल करने देता है। हर ऐप TV पर PIN के साथ पूछता है। “अनुमति दें” के साथ कोई भी Sofaly को मालिक के रूप में हटा नहीं सकता या TV मिटा नहीं सकता; “पूरी शक्ति” के साथ कर सकता है।</string>
     <string name="emd_ligado">चालू</string>
-    <string name="emd_sem_dono">लॉन्चर इस टीवी का मालिक (Device Owner) नहीं है, इसलिए उधार देने को कुछ नहीं है।</string>
+    <string name="emd_sem_dono">Sofaly इस टीवी का मालिक (Device Owner) नहीं है, इसलिए उधार देने को कुछ नहीं है।</string>
     <string name="emd_pedido_titulo">%1$s को लॉन्चर का मालिक नियंत्रण इस्तेमाल करने दें?</string>
     <string name="emd_pedido_texto">“अनुमति दें” से ऐप दूसरे ऐप छिपा और ब्लॉक कर सकता है और टीवी की अनुमतियां और नियम बदल सकता है, लेकिन लॉन्चर को मालिक से कभी नहीं हटा सकता और टीवी नहीं मिटा सकता। “पूरी शक्ति” से ऐप लॉन्चर की तरह चलता है और उसका डेटा पढ़ता है: सिर्फ़ उन ऐप्स के लिए जिन पर आपको पूरा भरोसा हो। वेब पैनल में इसे वापस ले सकते हैं। “पूरी शक्ति” से ऐप वह सब कर सकता है जो लॉन्चर करता है, टीवी मिटाना भी।</string>
     <string name="emd_total">पूरी शक्ति</string>

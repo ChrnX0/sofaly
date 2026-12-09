@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">Av</string>
     <string name="emp_modo_sob_demanda">Når en app trenger det</string>
     <string name="emp_modo_sempre">Alltid på</string>
-    <string name="emp_oficial">Shizuku-appen er installert på denne TV-en, så launcheren holder seg unna. Avinstaller den for å bruke launcherens.</string>
+    <string name="emp_oficial">Shizuku-appen er installert på denne TV-en, så Sofaly holder seg unna. Avinstaller den for å bruke Sofalys.</string>
     <string name="emp_plano">En del av betalingsabonnementene.</string>
     <string name="emp_negar">Avvis</string>
     <string name="emp_permitir">Tillat alltid</string>
@@ -19,7 +19,7 @@
     <string name="emd_titulo">Lån ut eierkontroll til andre apper (Dhizuku)</string>
     <string name="emd_titulo_det">Lar apper laget for Dhizuku bruke denne TV-ens eierrettigheter. Hver app spør på TV-en, med PIN-koden. Med «Tillat» kan ingen fjerne Sofaly som eier eller slette TV-en; med «Full makt» kan den det.</string>
     <string name="emd_ligado">På</string>
-    <string name="emd_sem_dono">Launcheren er ikke eier (Device Owner) av denne TV-en, så det er ingenting å låne ut.</string>
+    <string name="emd_sem_dono">Sofaly er ikke eier (Device Owner) av denne TV-en, så det er ingenting å låne ut.</string>
     <string name="emd_pedido_titulo">Tillate %1$s å bruke launcherens eierkontroll?</string>
     <string name="emd_pedido_texto">Med «Tillat» kan appen skjule og blokkere apper og endre TV-ens tillatelser og regler, men aldri fjerne launcheren som eier eller slette TV-en. «Full makt» lar appen kjøre som launcheren og lese dataene dens: bare for apper du stoler fullt på. Du kan tilbakekalle det i nettpanelet. Med «Full makt» kan appen gjøre alt launcheren kan, selv slette TV-en.</string>
     <string name="emd_total">Full makt</string>

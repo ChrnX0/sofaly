@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">Uit</string>
     <string name="emp_modo_sob_demanda">Als een app het nodig heeft</string>
     <string name="emp_modo_sempre">Altijd aan</string>
-    <string name="emp_oficial">De Shizuku-app is op deze tv geïnstalleerd, dus de launcher gaat hem uit de weg. Verwijder hem om die van de launcher te gebruiken.</string>
+    <string name="emp_oficial">De Shizuku-app is op deze tv geïnstalleerd, dus Sofaly gaat hem uit de weg. Verwijder hem om die van Sofaly te gebruiken.</string>
     <string name="emp_plano">Onderdeel van de betaalde abonnementen.</string>
     <string name="emp_negar">Weigeren</string>
     <string name="emp_permitir">Altijd toestaan</string>
@@ -19,7 +19,7 @@
     <string name="emd_titulo">Eigenaarsbeheer uitlenen aan andere apps (Dhizuku)</string>
     <string name="emd_titulo_det">Laat apps die voor Dhizuku zijn gemaakt de eigenaarsrechten van deze tv gebruiken. Elke app vraagt het op de tv, met de pincode. Met “Toestaan” kan geen enkele Sofaly als eigenaar verwijderen of de tv wissen; met “Volle macht” wel.</string>
     <string name="emd_ligado">Aan</string>
-    <string name="emd_sem_dono">De launcher is niet de eigenaar (Device Owner) van deze tv, dus er valt niets uit te lenen.</string>
+    <string name="emd_sem_dono">Sofaly is niet de eigenaar (Device Owner) van deze tv, dus er valt niets uit te lenen.</string>
     <string name="emd_pedido_titulo">%1$s toestaan het eigenaarsbeheer van de launcher te gebruiken?</string>
     <string name="emd_pedido_texto">Met “Toestaan” kan de app apps verbergen en blokkeren en de rechten en regels van de tv wijzigen, maar nooit de launcher als eigenaar verwijderen of de tv wissen. “Volledige macht” laat de app draaien als de launcher en zijn gegevens lezen: alleen voor apps die je volledig vertrouwt. Je kunt het intrekken in het webpaneel. Met “Volledige macht” kan de app alles wat de launcher kan, zelfs de tv wissen.</string>
     <string name="emd_total">Volledige macht</string>

@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"لم يعد المشغّل مالك الجهاز (Device Owner)",
 "o serviço não respondeu; tente de novo daqui a pouco":"لم تستجب الخدمة؛ حاول مرة أخرى بعد قليل",
 "o shell caiu no meio da instalação":"انقطعت الصدفة أثناء التثبيت",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"صدفة المشغّل غير مشغّلة (الإعدادات › النظام › متقدم › صدفة المشغّل)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"صدفة Sofaly غير مشغّلة (الإعدادات › النظام › متقدم › صدفة Sofaly)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"لا تُغيَّر صلاحيات وصول هذا التطبيق من اللوحة (النظام أو المشغّل يعتمد عليه)",
 "pedido de fora":"طلب من الخارج",
 "playlist não abriu":"لم تُفتح قائمة التشغيل",

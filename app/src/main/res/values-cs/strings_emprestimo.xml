@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">Vypnuto</string>
     <string name="emp_modo_sob_demanda">Když ho aplikace potřebuje</string>
     <string name="emp_modo_sempre">Vždy zapnuto</string>
-    <string name="emp_oficial">Na tomto televizoru je nainstalovaná aplikace Shizuku, takže launcher jí nepřekáží. Odinstalujte ji, chcete-li použít ten z launcheru.</string>
+    <string name="emp_oficial">Na tomto televizoru je nainstalovaná aplikace Shizuku, takže Sofaly jí nepřekáží. Odinstalujte ji, chcete-li použít ten ze Sofaly.</string>
     <string name="emp_plano">Součást placených tarifů.</string>
     <string name="emp_negar">Zamítnout</string>
     <string name="emp_permitir">Vždy povolit</string>
@@ -19,7 +19,7 @@
     <string name="emd_titulo">Půjčit řízení vlastníka jiným aplikacím (Dhizuku)</string>
     <string name="emd_titulo_det">Dovolí aplikacím vytvořeným pro Dhizuku používat vlastnická oprávnění této televize. Každá aplikace se ptá na televizi, s PINem. Při „Povolit“ žádná nemůže Sofaly odebrat roli vlastníka ani televizi vymazat; při „Plná moc“ ano.</string>
     <string name="emd_ligado">Zapnuto</string>
-    <string name="emd_sem_dono">Launcher není vlastníkem (Device Owner) tohoto televizoru, takže není co půjčit.</string>
+    <string name="emd_sem_dono">Sofaly není vlastníkem (Device Owner) tohoto televizoru, takže není co půjčit.</string>
     <string name="emd_pedido_titulo">Povolit aplikaci %1$s používat řízení vlastníka launcheru?</string>
     <string name="emd_pedido_texto">S „Povolit“ může aplikace skrývat a blokovat aplikace a měnit oprávnění a pravidla televizoru, ale nikdy neodebrat launcher jako vlastníka ani vymazat televizor. „Plná moc“ nechá aplikaci běžet jako launcher a číst jeho data: jen pro aplikace, kterým plně důvěřujete. Můžete to odvolat ve webovém panelu. S „Plnou mocí“ může aplikace dělat vše, co launcher, i vymazat televizor.</string>
     <string name="emd_total">Plná moc</string>

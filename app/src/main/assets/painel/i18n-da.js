@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"launcheren er ikke længere enhedsejer (Device Owner)",
 "o serviço não respondeu; tente de novo daqui a pouco":"tjenesten svarede ikke; prøv igen om lidt",
 "o shell caiu no meio da instalação":"shellen faldt ud midt i installationen",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"launcherens shell er ikke slået til (Indstillinger › System › Avanceret › Launcherens shell)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"Sofalys shell er ikke slået til (Indstillinger › System › Avanceret › Sofalys shell)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"denne apps adgange kan ikke ændres fra panelet (systemet eller launcheren afhænger af den)",
 "pedido de fora":"anmodning udefra",
 "playlist não abriu":"playlisten kunne ikke åbnes",

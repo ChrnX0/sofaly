@@ -7,7 +7,7 @@
     <string name="emp_modo_desligado">Dezactivat</string>
     <string name="emp_modo_sob_demanda">Când o aplicație are nevoie</string>
     <string name="emp_modo_sempre">Mereu activ</string>
-    <string name="emp_oficial">Aplicația Shizuku este instalată pe acest TV, așa că launcherul nu-i stă în cale. Dezinstalați-o pentru a-l folosi pe cel al launcherului.</string>
+    <string name="emp_oficial">Aplicația Shizuku este instalată pe acest TV, așa că Sofaly nu-i stă în cale. Dezinstalați-o pentru a-l folosi pe cel al Sofaly.</string>
     <string name="emp_plano">Parte din planurile plătite.</string>
     <string name="emp_negar">Refuză</string>
     <string name="emp_permitir">Permite mereu</string>
@@ -19,7 +19,7 @@
     <string name="emd_titulo">Împrumută controlul de proprietar altor aplicații (Dhizuku)</string>
     <string name="emd_titulo_det">Lasă aplicațiile făcute pentru Dhizuku să folosească puterile de proprietar ale acestui televizor. Fiecare aplicație întreabă pe televizor, cu PIN-ul. Cu „Permite”, niciuna nu poate scoate Sofaly din rolul de proprietar sau șterge televizorul; cu „Putere totală”, poate.</string>
     <string name="emd_ligado">Activat</string>
-    <string name="emd_sem_dono">Launcherul nu este proprietarul (Device Owner) acestui TV, deci nu are ce împrumuta.</string>
+    <string name="emd_sem_dono">Sofaly nu este proprietarul (Device Owner) acestui TV, deci nu are ce împrumuta.</string>
     <string name="emd_pedido_titulo">Permiteți ca %1$s să folosească controlul de proprietar al launcherului?</string>
     <string name="emd_pedido_texto">Cu „Permite”, aplicația poate ascunde și bloca aplicații și schimba permisiunile și regulile TV-ului, dar niciodată nu poate scoate launcherul din rolul de proprietar sau șterge TV-ul. „Putere totală” lasă aplicația să ruleze ca launcherul și să-i citească datele: doar pentru aplicații în care aveți încredere deplină. Puteți revoca în panoul web. Cu „Putere totală” aplicația poate face orice poate launcherul, chiar și să șteargă TV-ul.</string>
     <string name="emd_total">Putere totală</string>

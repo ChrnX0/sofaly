@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"लॉन्चर अब डिवाइस का मालिक (Device Owner) नहीं है",
 "o serviço não respondeu; tente de novo daqui a pouco":"सेवा ने जवाब नहीं दिया; थोड़ी देर में फिर कोशिश करें",
 "o shell caiu no meio da instalação":"इंस्टॉल के बीच में शेल गिर गया",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"लॉन्चर का शेल चालू नहीं है (सेटिंग्स › सिस्टम › उन्नत › लॉन्चर शेल)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"Sofaly का शेल चालू नहीं है (सेटिंग्स › सिस्टम › उन्नत › Sofaly शेल)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"इस ऐप की पहुँच पैनल से नहीं बदलती (सिस्टम या लॉन्चर इस पर निर्भर है)",
 "pedido de fora":"बाहर से अनुरोध",
 "playlist não abriu":"प्लेलिस्ट नहीं खुली",

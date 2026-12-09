@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"launcherul nu mai este proprietarul dispozitivului (Device Owner)",
 "o serviço não respondeu; tente de novo daqui a pouco":"serviciul nu a răspuns; încercați din nou imediat",
 "o shell caiu no meio da instalação":"shellul a căzut în mijlocul instalării",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"shellul launcherului nu este pornit (Setări › Sistem › Avansat › Shell launcher)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"shellul Sofaly nu este pornit (Setări › Sistem › Avansat › Shell Sofaly)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"accesele acestei aplicații nu pot fi schimbate din panou (sistemul sau launcherul depind de ea)",
 "pedido de fora":"cerere din exterior",
 "playlist não abriu":"playlistul nu s-a deschis",

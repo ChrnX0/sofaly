@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"ランチャーはもう端末の所有者（Device Owner）ではありません",
 "o serviço não respondeu; tente de novo daqui a pouco":"サービスが応答しませんでした。少ししてからもう一度試してください",
 "o shell caiu no meio da instalação":"インストールの途中でシェルが切れました",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"ランチャーのシェルがオンではありません（設定 › システム › 詳細 › ランチャーのシェル）",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"Sofaly のシェルがオンではありません（設定 › システム › 詳細 › Sofaly のシェル）",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"このアプリのアクセスはパネルから変えられません（システムやランチャーが依存しています）",
 "pedido de fora":"外部からの要求",
 "playlist não abriu":"プレイリストを開けませんでした",

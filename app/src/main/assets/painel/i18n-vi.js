@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"launcher không còn là chủ sở hữu thiết bị (Device Owner)",
 "o serviço não respondeu; tente de novo daqui a pouco":"dịch vụ không phản hồi; hãy thử lại sau giây lát",
 "o shell caiu no meio da instalação":"shell bị ngắt giữa lúc cài đặt",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"shell của launcher chưa bật (Cài đặt › Hệ thống › Nâng cao › Shell của launcher)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"shell của Sofaly chưa bật (Cài đặt › Hệ thống › Nâng cao › Shell của Sofaly)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"không thể đổi quyền truy cập của ứng dụng này từ bảng điều khiển (hệ thống hoặc launcher phụ thuộc vào nó)",
 "pedido de fora":"yêu cầu từ bên ngoài",
 "playlist não abriu":"danh sách phát không mở được",

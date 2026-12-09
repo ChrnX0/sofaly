@@ -364,7 +364,7 @@ object PainelApps {
             }
             val total = copias.sumOf { it.second.length() }
             val criada = TvShell.run(ctx, "pm install-create -r -S $total")
-                ?: return "o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)"
+                ?: return "o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)"
             val sessao = Regex("\\[(\\d+)]").find(criada)?.groupValues?.get(1) ?: return "o Android recusou: ${criada.trim().take(120)}"
             for ((i, par) in copias.withIndex()) {
                 val (nomeParte, arq) = par
