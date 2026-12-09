@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">Spol frem</string>
     <string name="cel_ctrl_vol_menos">Lyd −</string>
     <string name="cel_ctrl_vol_mais">Lyd +</string>
+    <string name="cel_ctrl_vol_menos_fala">Lydstyrke ned</string>
+    <string name="cel_ctrl_vol_mais_fala">Lydstyrke op</string>
     <string name="cel_ctrl_mudo">Lydløs</string>
     <string name="cel_ctrl_sem_tv">Fjernsynet svarede ikke. Er det tændt og på samme netværk?</string>
     <string name="cel_ctrl_fora">Sendt via internettet.</string>

@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">Vooruitspoelen</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
+    <string name="cel_ctrl_vol_menos_fala">Volume lager</string>
+    <string name="cel_ctrl_vol_mais_fala">Volume hoger</string>
     <string name="cel_ctrl_mudo">Dempen</string>
     <string name="cel_ctrl_sem_tv">De tv antwoordde niet. Staat hij aan en zit hij op hetzelfde netwerk?</string>
     <string name="cel_ctrl_fora">Verstuurd via internet.</string>

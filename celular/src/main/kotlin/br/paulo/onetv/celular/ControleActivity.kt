@@ -87,11 +87,13 @@ class ControleActivity : Activity() {
                 minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, dp(8), 0)
                 isClickable = true
                 setOnClickListener { startActivity(Intent(this@ControleActivity, AppsActivity::class.java).putExtra(AppsActivity.EXTRA_CHAVE, Pareamento.chave(tv))) }
+                Visual.comoBotao(this)
             })
             addView(Visual.texto(context, getString(R.string.cel_painel_completo), 16f, Visual.TEXTO_2).apply {
                 paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
                 minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
                 isClickable = true; setOnClickListener { abrirPainel() }
+                Visual.comoBotao(this)
             })
         })
         // Sem dica de gesto ("deslize para mover..."): dicas de controle saíram de tudo (Paulo, 26/11/2026). A linha fica
@@ -102,6 +104,7 @@ class ControleActivity : Activity() {
             paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
             minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; visibility = View.GONE
             isClickable = true; setOnClickListener { perguntarFora() }
+            Visual.comoBotao(this)
         }
         addView(fora)
         centro = FrameLayout(context)
@@ -145,9 +148,12 @@ class ControleActivity : Activity() {
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_vol_menos), primario = false) { tecla("volume-") }, lp())
+            // "Vol −" e "Vol +" são curtos para caber; o leitor de tela fala o nome inteiro, traduzido (o sinal − e a sigla "Vol" saíam iguais em todas as línguas).
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_vol_menos), primario = false) { tecla("volume-") }
+                .apply { contentDescription = getString(R.string.cel_ctrl_vol_menos_fala) }, lp())
             addView(Visual.botao(context, getString(R.string.cel_ctrl_mudo), primario = false) { tecla("mudo") }, lp())
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_vol_mais), primario = false) { tecla("volume+") }, LinearLayout.LayoutParams(0, -2, 1f))
+            addView(Visual.botao(context, getString(R.string.cel_ctrl_vol_mais), primario = false) { tecla("volume+") }
+                .apply { contentDescription = getString(R.string.cel_ctrl_vol_mais_fala) }, LinearLayout.LayoutParams(0, -2, 1f))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         // Ligar e dormir a TV (os dois rivais têm) e o botão que troca entre deslizar e setas (ControleModo).
         addView(LinearLayout(context).apply {

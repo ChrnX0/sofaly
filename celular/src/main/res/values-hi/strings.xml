@@ -32,6 +32,8 @@
     <string name="cel_ctrl_avancar">आगे करें</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
+    <string name="cel_ctrl_vol_menos_fala">आवाज़ कम करें</string>
+    <string name="cel_ctrl_vol_mais_fala">आवाज़ बढ़ाएँ</string>
     <string name="cel_ctrl_mudo">म्यूट</string>
     <string name="cel_ctrl_sem_tv">टीवी ने जवाब नहीं दिया। क्या वह चालू है और उसी नेटवर्क पर है?</string>
     <string name="cel_ctrl_fora">इंटरनेट से भेजा गया।</string>

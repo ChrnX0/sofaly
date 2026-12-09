@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">Spol fremover</string>
     <string name="cel_ctrl_vol_menos">Volum −</string>
     <string name="cel_ctrl_vol_mais">Volum +</string>
+    <string name="cel_ctrl_vol_menos_fala">Volum ned</string>
+    <string name="cel_ctrl_vol_mais_fala">Volum opp</string>
     <string name="cel_ctrl_mudo">Demp</string>
     <string name="cel_ctrl_sem_tv">TV-en svarte ikke. Er den på og på samme nettverk?</string>
     <string name="cel_ctrl_fora">Sendt over internett.</string>

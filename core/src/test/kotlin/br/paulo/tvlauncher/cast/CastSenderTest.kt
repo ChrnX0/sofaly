@@ -12,14 +12,14 @@ class CastSenderTest {
     private val job = CastSession.Job("http://cdn.exemplo.com/f.mp4", "video/mp4", title = "Filme")
 
     /** Aparelho de mentira: guarda o que recebeu e deixa o teste "responder" como se fosse o Chromecast. */
-    private class FakeDial(private val failWith: Exception? = null) : CastSender.Dial {
+    private class FakeDial(private val failWith: Exception? = null, private val sendFails: Boolean = false) : CastSender.Dial {
         val sent = CopyOnWriteArrayList<CastMessage>()
         @Volatile var closed = false
         lateinit var deliver: (CastMessage) -> Unit
         lateinit var dropped: (String) -> Unit
         override fun connect() { failWith?.let { throw it } }
         val sentOn = CopyOnWriteArrayList<String>()
-        override fun send(m: CastMessage) { sent += m; sentOn += Thread.currentThread().name }
+        override fun send(m: CastMessage) { if (sendFails) throw IOException("conexão reiniciada pelo aparelho"); sent += m; sentOn += Thread.currentThread().name }
         override fun close() { if (!closed) { closed = true; dropped("fechado") } }
         fun types() = sent.map { JSONObject(it.payload).getString("type") }
     }
@@ -37,6 +37,15 @@ class CastSenderTest {
 
     private fun make(d: FakeDial, states: MutableList<CastSession.State>): CastSender =
         CastSender(job, { onMsg, onClosed -> d.deliver = onMsg; d.dropped = onClosed; d }, { states += it }, tickMs = 10)
+
+    @Test fun conexaoQueCaiLogoDepoisDeConectarFalhaEmVezDeFicarPresa() {
+        // Conectou, mas o primeiro envio já dá erro (o Chromecast largou a conexão): o estado vira falha e a conexão fecha.
+        val d = FakeDial(sendFails = true); val st = CopyOnWriteArrayList<CastSession.State>()
+        val s = make(d, st); s.start()
+        until { s.state is CastSession.State.Failed }
+        until { d.closed }
+        assertTrue("a tela é avisada da falha", st.last() is CastSession.State.Failed)
+    }
 
     @Test fun caminhoFelizAteOFim() {
         val d = FakeDial(); val st = CopyOnWriteArrayList<CastSession.State>()

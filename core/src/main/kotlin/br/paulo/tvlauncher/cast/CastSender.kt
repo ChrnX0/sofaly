@@ -49,7 +49,23 @@ class CastSender(
         Thread({ run() }, "cast-send").apply { isDaemon = true; start() }
     }
 
+    /**
+     * Rede de segurança da thread de envio: o aparelho pode largar a conexão logo depois de conectar (o primeiro envio
+     * levanta IOException) ou a criação da conexão pode falhar. Antes disso matava a thread sem aviso: o estado ficava em
+     * "enviando" para sempre, com o som desta TV já pausado e o app sujeito a cair pelo erro sem tratamento.
+     */
     private fun run() {
+        try {
+            executar()
+        } catch (e: Exception) {
+            if (!over(session.state)) session.fail(e.message ?: e.javaClass.simpleName)
+            runCatching { link?.close() }
+            publish()
+            io.shutdown()
+        }
+    }
+
+    private fun executar() {
         val l = dial({ m -> runner?.onMessage(m, clock()); publish() }, { r -> runner?.connectionLost(r); publish() })
         val rn = CastRunner(session, l)
         link = l; runner = rn

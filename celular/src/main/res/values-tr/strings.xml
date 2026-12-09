@@ -32,6 +32,8 @@
     <string name="cel_ctrl_avancar">İleri sar</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
+    <string name="cel_ctrl_vol_menos_fala">Sesi kıs</string>
+    <string name="cel_ctrl_vol_mais_fala">Sesi aç</string>
     <string name="cel_ctrl_mudo">Sessiz</string>
     <string name="cel_ctrl_sem_tv">TV yanıt vermedi. Açık ve aynı ağda mı?</string>
     <string name="cel_ctrl_fora">İnternet üzerinden gönderildi.</string>
