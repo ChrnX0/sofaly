@@ -517,6 +517,8 @@ HSPLbr/paulo/tvlauncher/Rotinas;->agendar$default(Lbr/paulo/tvlauncher/Rotinas;L
 HSPLbr/paulo/tvlauncher/Rotinas;->listar(Landroid/content/Context;)Ljava/util/List;
 HSPLbr/paulo/tvlauncher/Rotinas;->proxima(Landroid/content/Context;J)Lkotlin/Pair;
 HSPLbr/paulo/tvlauncher/ScreenOn;-><clinit>()V
+Lbr/paulo/tvlauncher/SeriesLoadKt;
+HSPLbr/paulo/tvlauncher/SeriesLoadKt;->**(**)**
 HSPLbr/paulo/tvlauncher/SeriesActivity$$ExternalSyntheticLambda11;->**(**)**
 HSPLbr/paulo/tvlauncher/SeriesActivity$$ExternalSyntheticLambda13;->**(**)**
 HSPLbr/paulo/tvlauncher/SeriesActivity$$ExternalSyntheticLambda14;->**(**)**
