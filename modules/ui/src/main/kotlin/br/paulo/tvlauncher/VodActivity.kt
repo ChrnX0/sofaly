@@ -4,18 +4,14 @@ import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.Gravity
 import android.view.KeyEvent
 import android.view.SurfaceView
 import android.view.View
 import android.view.WindowManager
-import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -59,7 +55,6 @@ import br.paulo.tvlauncher.player.MemoriaSerie
 import br.paulo.tvlauncher.player.MemoriaSerieTv
 import br.paulo.tvlauncher.player.PlayerAcessivel
 import br.paulo.tvlauncher.player.PlayerArmazem
-import br.paulo.tvlauncher.player.PlayerBar
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerEngine
 import br.paulo.tvlauncher.player.PlayerImagem
@@ -77,7 +72,6 @@ import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodLoadPolicy
 import br.paulo.tvlauncher.player.acharAoLado
 import br.paulo.tvlauncher.player.avisar
-import br.paulo.tvlauncher.player.avisoBreve
 import br.paulo.tvlauncher.player.buscaLegenda
 import br.paulo.tvlauncher.player.esconderPilula
 import br.paulo.tvlauncher.player.item
@@ -94,11 +88,7 @@ import java.util.Locale
 import br.paulo.tvlauncher.player.JuntoNoPlayer
 import br.paulo.tvlauncher.player.atualizarBarra
 import br.paulo.tvlauncher.player.buscarAberturaPronta
-import br.paulo.tvlauncher.player.escolherFaixas
 import br.paulo.tvlauncher.player.ligarJunto
-import br.paulo.tvlauncher.player.pedirMiniatura
-import br.paulo.tvlauncher.player.repetirFala
-import br.paulo.tvlauncher.player.rotuloCapitulo
 import br.paulo.tvlauncher.player.sondar
 import br.paulo.tvlauncher.player.vigiarLegenda
 import br.paulo.tvlauncher.player.analiseDoPlayer
@@ -106,6 +96,9 @@ import br.paulo.tvlauncher.player.ouvinteDoPlayer
 import br.paulo.tvlauncher.player.tiqueDoQuadroTecnico
 import br.paulo.tvlauncher.player.contaEfetiva
 import br.paulo.tvlauncher.player.urlM3u
+import br.paulo.tvlauncher.player.montarTela
+import br.paulo.tvlauncher.player.teclaApertada
+import br.paulo.tvlauncher.player.teclaSolta
 
 /**
  * Player universal, filmes e séries (06/11/2026): toca um vídeo sob demanda (filme ou episódio), com pausa, avançar,
@@ -333,7 +326,7 @@ class VodActivity : Activity() {
     internal val segunda = SegundaLegenda()
     internal var seletor: SegundaLegenda.Seletor? = null
     internal lateinit var legenda2: TextView
-    private var podeSondar = false         // a sonda abre o arquivo de novo: só fora do IPTV (lá o limite é 1 conexão)
+    internal var podeSondar = false         // a sonda abre o arquivo de novo: só fora do IPTV (lá o limite é 1 conexão)
     internal var sonda: SondaMidia? = null
     internal var sondaUrl: String? = null
     internal var capitulos: List<Capitulos.Capitulo> = emptyList()
@@ -362,13 +355,13 @@ class VodActivity : Activity() {
     internal var pularPara = -1L                        // OK com a pílula de pular: para onde vai
     internal var avisadoTrecho = -1L                    // fim do trecho cuja pílula já apareceu (não repete a cada 8 s)
     internal var pilulaProximo = false                  // a pílula na tela é "Próximo episódio"
-    private var proximoDispensado = false              // a pessoa mexeu durante os créditos: deixa os créditos correrem
+    internal var proximoDispensado = false              // a pessoa mexeu durante os créditos: deixa os créditos correrem
     internal var proximoResta = -1                      // segundos da contagem na pílula (-1 = sem contagem)
     internal var proximoContagem = -1                   // do intent: -1 = sem próximo episódio
     internal var repetindoAte = -1L                     // "O que ele disse?": até onde a legenda fica ligada
     internal var paramsAntesRepetir: androidx.media3.common.TrackSelectionParameters? = null
 
-    private val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
+    internal val papel = Estilo.TEXTO       // cores do sistema de design (Estilo)
     internal val coral = Estilo.ACENTO   // era 0xFF5A4E, um vermelho-rosado fora da marca (B9, 20/11/2026)
 
     internal lateinit var video: SurfaceView
@@ -382,7 +375,7 @@ class VodActivity : Activity() {
     /** A vista que mostra o vídeo agora (a TextureView quando o vídeo é girado). */
     internal fun areaVideo(): View = textura ?: video
     internal lateinit var barra: LinearLayout
-    private lateinit var titulo: TextView
+    internal lateinit var titulo: TextView
     internal val sessao by lazy { SessaoMidia(this, "vod", soControle = true) }
     internal lateinit var tempo: TextView
     internal lateinit var estadoBarra: TextView
@@ -412,84 +405,7 @@ class VodActivity : Activity() {
         podeSondar = direto != null
         fonteLocal = PlaybackFailure.localSource(direto)
 
-        val raiz = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
-        video = SurfaceView(this)
-        modoImagem = PlayerImagem.modo(this)
-        raiz.addView(video, FrameLayout.LayoutParams(-1, -1, Gravity.CENTER))
-        // Zero tela preta (estudo A, 20/11/2026): até o primeiro quadro, a cena do episódio (ou só o título) em vez do
-        // preto com "Carregando". Fica por baixo da barra e dos avisos; some com um esmaecer curto quando o vídeo aparece.
-        cortina = CortinaVideo.montar(this, intent.getStringExtra(EXTRA_CORTINA_IMAGEM), intent.getStringExtra(EXTRA_CORTINA_LINHA),
-            intent.getStringExtra(EXTRA_CORTINA_TITULO) ?: intent.getStringExtra(EXTRA_TITULO).orEmpty())
-        raiz.addView(cortina, FrameLayout.LayoutParams(-1, -1))
-        raiz.addView(montarBarra(intent.getStringExtra(EXTRA_TITULO).orEmpty()),
-            FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply { setMargins(dp(32), 0, dp(32), dp(26)) })
-        // A Ilha nos vídeos (03/12/2026): hora e avisos da casa no alto, só enquanto a barra está na tela.
-        raiz.addView(br.paulo.tvlauncher.player.PlayerIsland(this).also { it.seguir(barra) }.view,
-            FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = dp(Estilo.MARGEM_VERTICAL) })
-        aviso = TextView(this).apply {
-            textSize = 18f; setTextColor(papel); gravity = Gravity.CENTER; background = vidro(16)
-            setPaddingRelative(dp(24), dp(16), dp(24), dp(16)); text = getString(R.string.vod_carregando)
-            if (cortina != null) visibility = View.GONE   // a cortina já diz que está abrindo
-        }
-        raiz.addView(aviso, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
-        // Zero tela preta (estudo A, 20/11/2026): até o primeiro quadro, a cena do episódio (ou só o título) em vez do
-        // preto com "Carregando". Some com um esmaecer curto quando o vídeo aparece.
-        // Legenda em imagem (14/11/2026): desenhada dentro da área do vídeo, por baixo da barra e dos avisos.
-        legendaImg = LegendaImagem.Vista(this) { areaVideo().let { v -> android.graphics.Rect(v.left, v.top, v.right, v.bottom) } }
-        raiz.addView(legendaImg, 1, FrameLayout.LayoutParams(-1, -1))
-        video.addOnLayoutChangeListener(mudouArea)
-        // Legenda (11/11/2026): sem o media3-ui ninguém desenhava as falas, e a legenda escolhida no ▼ não aparecia.
-        // Texto branco com contorno escuro, embaixo e centrado; acima da barra quando ela aparece.
-        legenda = TextView(this).apply {
-            textSize = FimDoVideo.LEGENDA_PADRAO.toFloat(); setTextColor(Color.WHITE); gravity = Gravity.CENTER; visibility = View.GONE
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            setShadowLayer(8f, 0f, 2f, Color.BLACK)
-            setPaddingRelative(dp(18), dp(6), dp(18), dp(6))
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(0x8C000000.toInt()) }
-        }
-        raiz.addView(legenda, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { setMargins(dp(96), 0, dp(96), dp(56)) })
-        // Música não tem imagem: sem isto a tela ficava toda preta. Aparece só quando o arquivo não tem faixa de vídeo.
-        capaAudio = TextView(this).apply {
-            textSize = 30f; setTextColor(papel); gravity = Gravity.CENTER; visibility = View.GONE
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            text = "♪\n" + intent.getStringExtra(EXTRA_TITULO).orEmpty()
-        }
-        raiz.addView(capaAudio, FrameLayout.LayoutParams(-1, -2, Gravity.CENTER).apply { setMargins(dp(64), 0, dp(64), dp(80)) })
-        // Ideia 24: pílula "Pular abertura · OK", embaixo à direita, acima da barra.
-        pilulaPular = TextView(this).apply {
-            textSize = 18f; setTextColor(papel); visibility = View.GONE; text = getString(R.string.abertura_pular)
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            setPaddingRelative(dp(22), dp(12), dp(22), dp(12))
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO).toFloat(); setColor(0xD9121212.toInt()) }
-        }
-        raiz.addView(pilulaPular, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.END).apply { setMargins(0, 0, dp(48), dp(170)) })
-        // Ideia 6: a segunda legenda fica em cima (a primeira continua embaixo), com o mesmo estilo.
-        legenda2 = TextView(this).apply {
-            textSize = FimDoVideo.LEGENDA_PADRAO.toFloat(); setTextColor(Color.WHITE); gravity = Gravity.CENTER; visibility = View.GONE
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            setShadowLayer(8f, 0f, 2f, Color.BLACK)
-            setPaddingRelative(dp(18), dp(6), dp(18), dp(6))
-            background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(0x8C000000.toInt()) }
-        }
-        raiz.addView(legenda2, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { setMargins(dp(96), dp(40), dp(96), 0) })
-        // Ideia 3: miniatura acima da barra enquanto ◀ ▶ estão segurados (anda junto com o ponto da barra).
-        miniatura = ImageView(this).apply {
-            visibility = View.GONE; scaleType = ImageView.ScaleType.FIT_XY
-            background = GradientDrawable().apply { setColor(Color.BLACK); setStroke(dp(2), coral) }
-            setPaddingRelative(dp(2), dp(2), dp(2), dp(2))
-        }
-        // Em árabe START é a direita: com margem de início e deslocamento sempre positivo, a miniatura saía da tela andando
-        // para a direita (caça 02/12/2026, ângulo idiomas). Agora sem margem lateral; [pedirMiniatura] conta o ponto a partir
-        // da borda esquerda e desconta onde START põe a miniatura em cada direção.
-        raiz.addView(miniatura, FrameLayout.LayoutParams(dp(tamMiniatura.first), dp(tamMiniatura.second), Gravity.BOTTOM or Gravity.START)
-            .apply { setMargins(0, 0, 0, dp(176)) })
-        // Ideia 8: quadro técnico, em cima à esquerda.
-        infoTec = TextView(this).apply {
-            textSize = Estilo.Leitura.DICA; setTextColor(papel); visibility = View.GONE; typeface = Typeface.MONOSPACE
-            setPaddingRelative(dp(14), dp(10), dp(14), dp(10)); background = vidro(12)
-        }
-        raiz.addView(infoTec, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.START).apply { setMargins(dp(32), dp(28), 0, 0) })
-        setContentView(raiz)
+        montarTela()   // as vistas do player (VodViews.kt)
 
         // O endereço (com a senha) e a posição salva saem do disco: fora da thread da tela.
         Fundo.rodar {
@@ -638,20 +554,9 @@ class VodActivity : Activity() {
 
     // ---------------------------------------------------------------- ideias 3, 5 e 6 (player sem NextLib)
 
-    private fun esconderMiniatura() {
+    internal fun esconderMiniatura() {
         miniaturaPedida = Long.MIN_VALUE
         if (::miniatura.isInitialized) { miniatura.visibility = View.GONE; miniatura.setImageDrawable(null) }
-    }
-
-    /** ⏭ ⏮ do controle: próximo capítulo / começo deste (ou o anterior, se acabou de começar). */
-    private fun pularCapitulo(proximo: Boolean): Boolean {
-        val p = player ?: return false
-        if (capitulos.size < 2) return false
-        val ir = if (proximo) Capitulos.proximo(capitulos, p.currentPosition) else Capitulos.anterior(capitulos, p.currentPosition)
-        if (ir < 0) return true
-        p.seekTo(ir); mostrarBarra()
-        avisoBreve(rotuloCapitulo(capitulos.indexOfLast { it.inicioMs <= ir }.coerceAtLeast(0)))
-        return true
     }
 
     private fun mostrarSegunda(cg: CueGroup) {
@@ -712,60 +617,9 @@ class VodActivity : Activity() {
 
     internal val avanco = AvancoSegurado()   // ◀ ▶ segurados: posição escolhida enquanto a tecla está apertada
 
-    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
-        val p = player
-        apertouTecla = true   // ideia 19: alguém está mexendo, então não é hora de perguntar "ainda está assistindo?"
-        // Nos créditos, outra tecla que não o OK = quer ver os créditos: a pílula some e não volta neste trecho.
-        if (pilulaProximo && keyCode != KeyEvent.KEYCODE_DPAD_CENTER && keyCode != KeyEvent.KEYCODE_ENTER && keyCode != KeyEvent.KEYCODE_BACK) {
-            proximoDispensado = true; esconderPilula()
-        }
-        when (keyCode) {
-            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_SPACE -> {
-                // Ideia 24: com a pílula "Pular abertura" na tela, o OK pula a abertura (sem pausar). Fora dela, pausa.
-                val ok = keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER
-                if (ok && ::pilulaPular.isInitialized && pilulaPular.visibility == View.VISIBLE) {
-                    if (event.repeatCount == 0) {
-                        if (pilulaProximo) terminar(proximoJa = true)
-                        else if (pularPara >= 0) { p?.seekTo(pularPara); esconderPilula(); mostrarBarra() }
-                    }
-                    return true
-                }
-                if (event.repeatCount == 0) p?.let { if (it.isPlaying) it.pause() else it.play() }
-                return true
-            }
-            KeyEvent.KEYCODE_MEDIA_PLAY -> { p?.play(); return true }
-            KeyEvent.KEYCODE_MEDIA_PAUSE -> { p?.pause(); return true }
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND -> { pular(p, -10_000L, event); return true }
-            KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { pular(p, +30_000L, event); return true }
-            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_INFO -> { mostrarBarra(); return true }
-            KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_CAPTIONS -> { if (event.repeatCount == 0) escolherFaixas(); return true }
-            KeyEvent.KEYCODE_MEDIA_NEXT -> if (event.repeatCount == 0 && pularCapitulo(true)) return true
-            KeyEvent.KEYCODE_MEDIA_PREVIOUS -> if (event.repeatCount == 0) { if (!pularCapitulo(false)) repetirFala(); return true }
-        }
-        return super.onKeyDown(keyCode, event)
-    }
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean = teclaApertada(keyCode, event) || super.onKeyDown(keyCode, event)
 
-    /** Toque: pula o passo na hora. Segurado: a barra anda acelerando aos poucos e o vídeo pula ao soltar (AvancoSegurado). */
-    private fun pular(p: ExoPlayer?, passo: Long, event: KeyEvent) {
-        p ?: return
-        val dur = p.duration.takeIf { it != C.TIME_UNSET } ?: Long.MAX_VALUE
-        val ir = avanco.apertou(p.currentPosition, dur, passo, event.repeatCount, event.eventTime, event.downTime)
-        if (ir >= 0) p.seekTo(ir)
-        mostrarBarra()
-        pedirMiniatura(avanco.alvo, p.duration.takeIf { it != C.TIME_UNSET } ?: 0L)
-    }
-
-    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
-        when (keyCode) {
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_REWIND, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> {
-                val ir = avanco.soltou()
-                esconderMiniatura()
-                if (ir >= 0) { player?.seekTo(ir); mostrarBarra() }
-                return true
-            }
-        }
-        return super.onKeyUp(keyCode, event)
-    }
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean = teclaSolta(keyCode) || super.onKeyUp(keyCode, event)
 
     /** Desliga a legenda do "O que ele disse?" quando o vídeo passa do ponto em que a pessoa estava. */
     internal val vigiaRepetir: Runnable = object : Runnable {
@@ -845,15 +699,6 @@ class VodActivity : Activity() {
     internal var tamanhoVideo: androidx.media3.common.VideoSize? = null
 
     // ---------------------------------------------------------------- barra de baixo
-
-    private fun montarBarra(t: String): View {
-        // B9: a mesma peça da TV ao vivo (PlayerBar). Título em cima, tempo e "termina às" embaixo dele, PAUSADO à direita.
-        val b = PlayerBar.montar(this, "")
-        barra = b.raiz; titulo = b.titulo; tempo = b.detalhe; estadoBarra = b.estado; progresso = b.progresso
-        titulo.text = t
-        estadoBarra.setTextColor(Estilo.ATENCAO)
-        return barra
-    }
 
     internal val esconderBarra = Runnable { if (player?.isPlaying == true) { barra.visibility = View.GONE; posicionarLegenda() } }
 
