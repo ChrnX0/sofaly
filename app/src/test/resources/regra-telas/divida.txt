@@ -94,8 +94,9 @@ IconObjects.kt cor 123
 IconesCruz.kt cor 15
 IconesLinha.kt cor 1
 JogosActivity.kt cor 19
-JogosActivity.kt letra 3
+JogosActivity.kt letra 1
 JogosActivity.kt titulo 1
+JogosTurma.kt letra 2
 LembreteActivity.kt titulo 1
 HomeAppArt.kt cor 2
 MainActivity.kt cor 1
@@ -105,7 +106,8 @@ HomeCrossBuild.kt letra 2
 HomeScreenBuild.kt letra 2
 HomeScreenBuild.kt caixa 1
 MainActivity.kt titulo 1
-MidiaRedeActivity.kt letra 2
+MidiaRedeActivity.kt letra 1
+MidiaRedeCatalogo.kt letra 1
 NetworkMediaAccounts.kt letra 8
 NetworkMediaPanels.kt letra 1
 NotificacaoAvisoActivity.kt titulo 1
@@ -133,9 +135,9 @@ PlayerActivity.kt titulo 1
 PlayerGradeView.kt letra 1
 PlayerListaTela.kt cor 2
 PluginCartao.kt cor 2
-PodcastPlayerActivity.kt cor 3
 PodcastPlayerActivity.kt letra 2
 PodcastPlayerActivity.kt titulo 1
+PodcastPlayerParts.kt cor 3
 PodcastsActivity.kt cor 6
 PodcastsActivity.kt letra 2
 PodcastsActivity.kt titulo 1

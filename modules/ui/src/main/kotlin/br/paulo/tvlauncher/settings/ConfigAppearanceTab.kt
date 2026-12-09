@@ -206,15 +206,22 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
     linhaOnda3(R.string.cruz_outros_cfg, R.string.cruz_outros_cfg_det, CruzOnda3.CHAVE_OUTROS)
     // "Dormir em 30 min à noite" saiu daqui (teste 100%, 24/11/2026): o Dormir fica o dia todo em Ferramentas.
     // Pacote de ícones (degrau 1, 15/11/2026): desligado de fábrica; cada OK passa ao próximo instalado e volta a "Nenhum".
-    val pacotes = PacoteIcones.instalados(this)
+    // A lista dos pacotes instalados são 6 consultas ao PackageManager (binder): vem pela fila `trabalho`, não segura a
+    // abertura da aba (caça de esperas, 09/12/2026). Um OK antes de ela chegar busca na hora, como antes.
+    var pacotes: List<Pair<String, String>>? = null
     fun rotuloPacote() = PacoteIcones.escolhido(this).let { if (it.isEmpty()) getString(R.string.pi_nenhum) else PacoteIcones.nome(this, it) }
+    fun detalhePacote(l: List<Pair<String, String>>?) = getString(if (l != null && l.isEmpty()) R.string.pi_det_vazio else R.string.pi_det)
     lateinit var linhaPacote: LinhaCfg
-    linhaPacote = linha(getString(R.string.pi_titulo), getString(if (pacotes.isEmpty()) R.string.pi_det_vazio else R.string.pi_det),
-        valor = rotuloPacote()) {
-        PacoteIcones.escolher(this, PacoteIconesRegras.proximo(PacoteIcones.escolhido(this), pacotes.map { it.first }))
+    linhaPacote = linha(getString(R.string.pi_titulo), detalhePacote(null), valor = rotuloPacote()) {
+        val l = pacotes ?: PacoteIcones.instalados(this).also { pacotes = it }
+        PacoteIcones.escolher(this, PacoteIconesRegras.proximo(PacoteIcones.escolhido(this), l.map { it.first }))
         linhaPacote.valor(rotuloPacote())   // a HOME redesenha sozinha ao voltar: o pacote entra na chave do cache
     }
     c.addView(linhaPacote, lp())
+    trabalho.execute {
+        val l = PacoteIcones.instalados(this)
+        ui.post { if (!isDestroyed) { pacotes = l; linhaPacote.detalhe(detalhePacote(l)) } }
+    }
     // Tema por QR (degrau 1, 15/11/2026): mostra o código do visual desta TV num QR; o celular abre a página pública.
     c.addView(linha(getString(R.string.vq_titulo), getString(R.string.vq_det), seta = true) { mostrarQrVisual() }, lp())
     // Apps ocultos (14/11/2026): o card "Ocultos (N)" saiu da HOME; mostrar de volta é aqui.

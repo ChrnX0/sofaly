@@ -27,4 +27,18 @@ class GloboRadiosTest {
         assertEquals(0.0 to 0.0, GloboLogica.centroDoPais(l, "JP"))
         assertEquals(-170.0, GloboLogica.longitude(190.0), 1e-9)
     }
+
+    @Test fun lugarComUmaCoordenadaSoNaoValeNada() {
+        val (a, b) = Radios.lugarOuNaN(10.0, null)
+        assertTrue(a.isNaN() && b.isNaN())
+        val (c, d) = Radios.lugarOuNaN(10.0, 200.0)
+        assertTrue(c.isNaN() && d.isNaN())
+        assertEquals(10.0 to 20.0, Radios.lugarOuNaN(10.0, 20.0))
+    }
+
+    @Test fun radioSemLongitudeNaoEntraNaMira() {
+        val sem = Radios.Radio("x", "x", "http://x/x", "BR", lat = -22.9, lon = Double.NaN)
+        assertNull(GloboLogica.maisPerto(listOf(sem), -22.9, -43.0))
+        assertEquals(0.0 to 0.0, GloboLogica.centroDoPais(listOf(sem), "BR"))
+    }
 }

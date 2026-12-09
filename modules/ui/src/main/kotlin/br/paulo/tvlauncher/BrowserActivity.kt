@@ -5,19 +5,11 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.Parcel
-import android.os.SystemClock
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
-import android.view.ViewGroup
-import android.webkit.JsPromptResult
-import android.webkit.JsResult
-import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
-import android.webkit.WebResourceRequest
-import android.webkit.WebResourceResponse
 import android.webkit.WebView
-import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -28,7 +20,6 @@ import br.paulo.tvlauncher.web.BrowserHistory
 import br.paulo.tvlauncher.web.BrowserStore
 import br.paulo.tvlauncher.web.BrowserKids
 import br.paulo.tvlauncher.web.BrowserTabs
-import br.paulo.tvlauncher.web.BrowserCrash
 import br.paulo.tvlauncher.web.BrowserTyping
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.player.PlayerArmazem
@@ -62,11 +53,11 @@ class BrowserActivity : Activity() {
     internal lateinit var web: WebView
     internal lateinit var barra: LinearLayout
     internal lateinit var cursor: CursorView
-    private lateinit var titulo: TextView
-    private lateinit var botaoVideo: TextView
-    private val videos = CopyOnWriteArrayList<String>()
+    internal lateinit var titulo: TextView
+    internal lateinit var botaoVideo: TextView
+    internal val videos = CopyOnWriteArrayList<String>()
     internal var telaCheia: View? = null
-    private var aoSairDaTelaCheia: WebChromeClient.CustomViewCallback? = null
+    internal var aoSairDaTelaCheia: WebChromeClient.CustomViewCallback? = null
     // Abas (BrowserTabs): só a página da aba ativa fica viva no WebView; as outras guardam o estado aqui, em memória.
     internal var abas = BrowserTabs.start(BrowserRules.HOME)
     private val estadosDasAbas = HashMap<Int, Bundle>()
@@ -180,14 +171,14 @@ class BrowserActivity : Activity() {
     }
 
     /** Tira um WebView da tela e solta o que ele segura (o disco de cache é de todos, fica). */
-    private fun destruirWebView(w: WebView) {
+    internal fun destruirWebView(w: WebView) {
         runCatching { w.stopLoading() }
         raiz.removeView(w)
         runCatching { w.removeAllViews(); w.destroy() }
     }
 
     /** Troca o WebView por um novo e vazio (sem histórico de voltar de outra aba). */
-    private fun trocarWebView() {
+    internal fun trocarWebView() {
         sairDaDigitacao(false)
         fecharTelaCheiaSemPagina()
         destruirWebView(web)
@@ -204,17 +195,17 @@ class BrowserActivity : Activity() {
     }
 
     /** Identificação e letra certas para [url] (a versão de TV de um site pede as dela). */
-    private fun ajustarPara(url: String) {
+    internal fun ajustarPara(url: String) {
         val ua = BrowserRules.userAgentFor(url) ?: uaPadrao
         if (web.settings.userAgentString != ua) web.settings.userAgentString = ua
         web.settings.textZoom = guardado.zoomFor(url)
     }
 
     /** Quedas recentes do renderizador (BrowserCrash): a mesma página caindo sem parar não entra em laço de recarga. */
-    private var quedas: List<Long> = emptyList()
+    internal var quedas: List<Long> = emptyList()
 
     /** Nome do site na barra; página http (sem cadeado) ganha "Não seguro" em vermelho. */
-    private fun mostrarSite(url: String) {
+    internal fun mostrarSite(url: String) {
         val site = BrowserRules.siteName(url)
         if (BrowserRules.semCadeado(url)) {
             titulo.text = getString(R.string.browser_insecure, site); titulo.setTextColor(Estilo.ERRO)
@@ -227,15 +218,15 @@ class BrowserActivity : Activity() {
     // e troca de aba, e quando o arquivo das regras muda com a tela na frente (achado F1, 02/12/2026: o navegador fica vivo
     // atrás da HOME e do player, e a rotina, o painel ou o perfil da criança ligam o modo nesse meio-tempo ou com ele aberto).
     // @Volatile: o shouldInterceptRequest (quadros de outros sites, achado F7) lê os dois em outra thread.
-    @Volatile private var infantil = false
+    @Volatile internal var infantil = false
     // A lista mora num arquivo do player (PlayerArmazem.kidsSites, caça 03/12/2026): as Configurações tiram sites dela.
-    @Volatile private var sitesLiberados: Set<String> = emptySet()
+    @Volatile internal var sitesLiberados: Set<String> = emptySet()
 
     /** No modo infantil, só abre site da lista dos pais; os outros mostram o aviso e os pais liberam com o PIN. */
     /** O último endereço que o modo infantil parou no começo (o onPageFinished dele não é furo). */
-    private var paradoEm = ""
+    internal var paradoEm = ""
 
-    private fun bloqueadoParaCrianca(url: String): Boolean = infantil && !BrowserKids.allows(sitesLiberados, url)
+    internal fun bloqueadoParaCrianca(url: String): Boolean = infantil && !BrowserKids.allows(sitesLiberados, url)
 
     /**
      * Relê o modo infantil e a lista de sites (achado F1). Acabou de ligar: o WebView é trocado por um novo (nada do histórico
@@ -297,7 +288,7 @@ class BrowserActivity : Activity() {
      * A troca do WebView não pode acontecer dentro do retorno dele: fica para logo depois, já com o [destino], e quem chamou
      * cancela esta navegação.
      */
-    private fun ligouSemATelaVer(destino: String): Boolean {
+    internal fun ligouSemATelaVer(destino: String): Boolean {
         if (infantil) return false
         if (!infantilNoArquivo()) {
             // A cópia diz desligado: confere o disco no fundo. Ligou e o vigia não avisou? A página que passou é parada já
@@ -332,7 +323,7 @@ class BrowserActivity : Activity() {
         }.also { runCatching { it.startWatching() } }
     }
 
-    private fun avisarSiteNaoLiberado(url: String) {
+    internal fun avisarSiteNaoLiberado(url: String) {
         val site = BrowserKids.host(url) ?: BrowserRules.siteName(url)
         val d = CaixaTv(this).setTitle(getString(R.string.browser_kids_title))
             .setMessage(getString(R.string.browser_kids_msg, site))
@@ -358,7 +349,7 @@ class BrowserActivity : Activity() {
     }
 
     /** Relatório para o adb (`browser_estado`): cada evento da página entra aqui e a linha vai para o cacheDir. */
-    private val relatorio = br.paulo.tvlauncher.web.BrowserReport()
+    internal val relatorio = br.paulo.tvlauncher.web.BrowserReport()
     private var avisouMemoria = false
     /** Uma medida por vez: os eventos que chegam enquanto ela roda saem juntos na linha dela (escrita com o estado de então). */
     private val relatorioPendente = java.util.concurrent.atomic.AtomicBoolean(false)
@@ -369,7 +360,7 @@ class BrowserActivity : Activity() {
      * para o fundo (caça 03/12/2026: eram feitas a cada começo e fim de página, na thread da tela). O relatório em si é da
      * thread da tela: a linha é montada nela quando a medida volta, e as escritas saem em fila, na ordem.
      */
-    private fun gravarRelatorio() {
+    internal fun gravarRelatorio() {
         relatorio.tabs(abas.tabs.size)
         if (!relatorioPendente.compareAndSet(false, true)) return
         val cache = cacheDir
@@ -389,168 +380,7 @@ class BrowserActivity : Activity() {
         }
     }
 
-    private fun clienteDaPagina() = object : WebViewClient() {
-        // Só http/https navegam: "intent:", "file:", "javascript:" e outros esquemas não abrem nada.
-        // Link para um site com versão de TV (youtube.com) é trocado pela versão de TV; a página original nem chega ao histórico.
-        override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
-            val u = r.url.toString()
-            if (!BrowserRules.allowed(u)) return true
-            // Quadro de dentro de site fora da lista, no modo infantil: não abre, e sem janela (achado F7).
-            if (!r.isForMainFrame) return bloqueadoParaCrianca(u)
-            if (v === web && ligouSemATelaVer(u)) return true   // modo infantil ligado agora: a tela troca e confere o destino
-            if (bloqueadoParaCrianca(u)) { avisarSiteNaoLiberado(u); return true }
-            if (BrowserRules.tvVersion(u) != null) { irPara(u); return true }
-            if (v === web) ajustarPara(u)
-            return false
-        }
-
-        // Roda em outra thread: só anota o endereço que a página pediu se for vídeo (m3u8, mpd, mp4, webm). No modo infantil,
-        // o quadro (iframe) de um site fora da lista recebe uma página vazia (achado F7): nem ele nem os vídeos dele carregam.
-        override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest): WebResourceResponse? {
-            val u = r.url.toString()
-            if (BrowserKids.blocksSubframe(infantil, sitesLiberados, u, r.isForMainFrame, r.requestHeaders)) {
-                return WebResourceResponse("text/html", "utf-8", java.io.ByteArrayInputStream(ByteArray(0)))
-            }
-            if (VideoSniffer.kindOf(u) != null && videos.size < MAX_VIDEOS && !videos.contains(u)) {
-                videos.add(u)
-                runOnUiThread { atualizarBotao() }
-            }
-            return null
-        }
-
-        /**
-         * O renderizador da página morreu (página pesada estourou a memória, ou o sistema o matou). Sem isto o padrão do
-         * WebView derruba o processo :browser inteiro, com todas as abas (achado F2). Aqui o WebView morto sai, entra um novo
-         * (as outras abas e a tela ficam como estão) e a página da aba reabre; caindo de novo logo em seguida
-         * ([BrowserCrash]), vai uma vez à página inicial com o aviso e, se até ela cair, fica em branco com o aviso na barra.
-         * O relatório `browser_estado` registra render_crash/render_killed. Devolver true é obrigatório: diz ao WebView que
-         * a tela cuidou da queda.
-         */
-        override fun onRenderProcessGone(v: WebView, detail: RenderProcessGoneDetail): Boolean {
-            if (v !== web) { destruirWebView(v); return true }
-            quedas = BrowserCrash.record(quedas, SystemClock.elapsedRealtime())
-            val url = abas.active.url
-            relatorio.networkError(-99, if (detail.didCrash()) "render_crash" else "render_killed", true); gravarRelatorio()
-            br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY,
-                "browser_renderer_gone", ok = false)
-            trocarWebView()
-            val destino = BrowserCrash.reopen(quedas, url, BrowserRules.HOME)
-            val aviso = getString(R.string.browser_page_crashed, BrowserRules.siteName(url))
-            if (destino == null) { titulo.text = aviso; titulo.setTextColor(Estilo.ERRO); return true }
-            if (!BrowserCrash.reload(quedas)) {
-                // A página inicial troca o nome na barra: o aviso vai num balão que fica na tela por um tempo.
-                android.widget.Toast.makeText(this@BrowserActivity, aviso, android.widget.Toast.LENGTH_LONG).show()
-            }
-            irPara(destino)
-            return true
-        }
-
-        override fun onPageStarted(v: WebView, url: String, favicon: android.graphics.Bitmap?) {
-            if (v !== web) return   // WebView que já saiu da tela (troca de aba)
-            // POST, voltar/avançar e redirecionamento não passam pelo shouldOverrideUrlLoading: o modo infantil que ligou
-            // agora também é visto aqui (achado F1).
-            if (BrowserRules.allowed(url) && ligouSemATelaVer(url)) { v.stopLoading(); return }
-            // Modo infantil também aqui (revisão 02/12/2026): o shouldOverrideUrlLoading não é chamado para POST (o
-            // formulário de um site liberado que envia para outro site abria sem pergunta). about:blank e outros
-            // esquemas não passam por aqui como site, senão o próprio about:blank de volta entraria em laço.
-            if (BrowserRules.allowed(url) && bloqueadoParaCrianca(url)) {
-                paradoEm = url
-                v.stopLoading()
-                if (v.canGoBack()) v.goBack() else v.loadUrl("about:blank")
-                avisarSiteNaoLiberado(url)
-                return
-            }
-            sairDaDigitacao(false)
-            // Voltar/avançar do histórico não passa pelo shouldOverrideUrlLoading (achado F6): a letra e a identificação
-            // da página chegam aqui. Trocar a identificação no meio do carregamento faz o WebView pedir a página de novo,
-            // já com a certa (uma vez só: na segunda ela já confere).
-            if (BrowserRules.allowed(url)) ajustarPara(url)
-            videos.clear(); atualizarBotao()
-            mostrarSite(url)
-            abas = BrowserTabs.update(abas, url, "")
-            relatorio.pageStarted(url, System.currentTimeMillis()); gravarRelatorio()
-        }
-
-        override fun onReceivedError(v: WebView, r: WebResourceRequest, e: android.webkit.WebResourceError) {
-            relatorio.networkError(e.errorCode, e.description?.toString().orEmpty(), r.isForMainFrame); if (r.isForMainFrame) gravarRelatorio()
-        }
-
-        override fun onReceivedHttpError(v: WebView, r: WebResourceRequest, e: WebResourceResponse) {
-            relatorio.httpError(e.statusCode, r.isForMainFrame); if (r.isForMainFrame) gravarRelatorio()
-        }
-
-        // Certificado inválido: o padrão do WebView é recusar a página; aqui continua recusando (nunca "continuar assim mesmo") e a barra diz o porquê.
-        override fun onReceivedSslError(v: WebView, handler: android.webkit.SslErrorHandler, error: android.net.http.SslError) {
-            handler.cancel()
-            titulo.text = getString(R.string.browser_ssl_error, BrowserRules.siteName(error.url.orEmpty()))
-            titulo.setTextColor(Estilo.ERRO)
-        }
-
-        override fun onPageFinished(v: WebView, url: String) {
-            if (v !== web) return
-            if (BrowserRules.allowed(url) && bloqueadoParaCrianca(url)) {
-                // Sofy (lição do #935): site fora da lista que terminou sem ter sido parado é o filtro furado. Vai pelo
-                // barramento (este é o processo :browser, que não grava o livro da Sofy), sem o endereço.
-                if (url != paradoEm) br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext,
-                    br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "kids_site_loaded", ok = false)
-                return   // a página parada acima não entra no histórico
-            }
-            procurarVideoNaPagina(v); guardarNoHistorico(url, v.title.orEmpty())
-            abas = BrowserTabs.update(abas, url, v.title.orEmpty())
-            relatorio.pageFinished(url, v.title.orEmpty(), System.currentTimeMillis()); relatorio.videos(videos.toList()); gravarRelatorio()
-        }
-    }
-
-    private fun clienteDeTela() = object : WebChromeClient() {
-        override fun onShowCustomView(view: View, cb: CustomViewCallback) {
-            telaCheia = view; aoSairDaTelaCheia = cb
-            raiz.addView(view, ViewGroup.LayoutParams(-1, -1))
-            barra.visibility = View.GONE; cursor.visibility = View.GONE
-            relatorio.fullscreen(true); gravarRelatorio()
-        }
-
-        override fun onHideCustomView() {
-            telaCheia?.let { raiz.removeView(it) }
-            telaCheia = null
-            aoSairDaTelaCheia?.onCustomViewHidden(); aoSairDaTelaCheia = null
-            barra.visibility = View.VISIBLE; cursor.visibility = View.VISIBLE
-            relatorio.fullscreen(false); gravarRelatorio()
-        }
-
-        override fun onProgressChanged(v: WebView, p: Int) { relatorio.progress(p) }
-
-        // Vídeo com proteção (Netflix, Prime...): só esse pedido é aceito, e só de página https; câmera, microfone e o resto
-        // seguem negados. Sem isso o WebView recusa o Widevine em silêncio e o site fica no esqueleto.
-        override fun onPermissionRequest(request: android.webkit.PermissionRequest) {
-            val drm = android.webkit.PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID
-            val https = request.origin.scheme.equals("https", true)
-            val libera = https && request.resources.size == 1 && request.resources[0] == drm
-            if (libera) request.grant(arrayOf(drm)) else request.deny()
-            relatorio.drm(libera); gravarRelatorio()
-        }
-
-        // Janelas "alert/confirm/prompt" da página (golpe e propaganda) são fechadas sem mostrar.
-        override fun onJsAlert(v: WebView, url: String, message: String, result: JsResult): Boolean { result.cancel(); return true }
-        override fun onJsConfirm(v: WebView, url: String, message: String, result: JsResult): Boolean { result.cancel(); return true }
-        override fun onJsPrompt(v: WebView, url: String, message: String, default: String?, result: JsPromptResult): Boolean { result.cancel(); return true }
-    }
-
-    /** Lê os `<video>` da página (o endereço pode estar só no HTML, sem pedido de rede visível). */
-    private fun procurarVideoNaPagina(v: WebView) {
-        val js = "(function(){try{return Array.prototype.map.call(document.querySelectorAll('video,video source')," +
-            "function(e){return e.currentSrc||e.src||''}).join('\\n')}catch(e){return ''}})()"
-        v.evaluateJavascript(js) { r ->
-            val texto = runCatching { org.json.JSONTokener(r).nextValue() as? String }.getOrNull().orEmpty()
-            texto.split('\n').map { it.trim() }.filter { it.isNotEmpty() && VideoSniffer.kindOf(it) != null }.forEach {
-                if (videos.size < MAX_VIDEOS && !videos.contains(it)) videos.add(it)
-            }
-            atualizarBotao()
-        }
-    }
-
-    private fun atualizarBotao() {
-        botaoVideo.visibility = if (VideoSniffer.find(videos.toList()).isEmpty()) View.GONE else View.VISIBLE
-    }
+    // Os clientes do WebView (WebViewClient/WebChromeClient) e a caça de vídeo da página: BrowserClients.kt.
 
     /** Liga/desliga o modo leitura (texto grande sobre fundo grafite); se a página não tem texto, avisa. */
     internal fun alternarLeitura() {
@@ -588,7 +418,7 @@ class BrowserActivity : Activity() {
     private fun chaveDados(): String = chaveDadosLida ?: Perfil.chaveDados(this).also { chaveDadosLida = it }
     private fun lerChaveDados() { Fundo.rodar("navegador-perfil") { chaveDadosLida = Perfil.chaveDados(this) } }
     internal fun historico(): List<BrowserHistory.Item> = guardado.history()
-    private fun guardarNoHistorico(url: String, titulo: String) = guardado.addToHistory(url, titulo)
+    internal fun guardarNoHistorico(url: String, titulo: String) = guardado.addToHistory(url, titulo)
 
     // ---------------------------------------------------------------- abas
 
@@ -771,7 +601,7 @@ class BrowserActivity : Activity() {
         private var vivas = 0
         /** Endereço ou busca para abrir (passa por [BrowserRules.toUrl]). */
         const val EXTRA_URL = "url"
-        private const val MAX_VIDEOS = 20
+        internal const val MAX_VIDEOS = 20
         /** Barra de cima: margem segura de cima (27 dp) + botão (~48) + folga embaixo (8). A página começa logo abaixo. */
         private const val ALTURA_BARRA = Estilo.MARGEM_VERTICAL + 56
         private const val ESTADO_ABAS = "browser_abas"

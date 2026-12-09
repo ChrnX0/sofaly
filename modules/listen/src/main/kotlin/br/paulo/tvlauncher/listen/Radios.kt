@@ -141,12 +141,15 @@ object Radios {
             Radio(o.id.orEmpty().ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, pais,
                 o.tags.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.take(3).joinToString(", "),
                 o.bitrate ?: 0, o.codec.orEmpty(), logoValido(o.favicon),
-                o.geoLat?.takeIf { it in -90.0..90.0 } ?: Double.NaN,
-                o.geoLong?.takeIf { it in -180.0..180.0 } ?: Double.NaN)
+                lugarOuNaN(o.geoLat, o.geoLong).first, lugarOuNaN(o.geoLat, o.geoLong).second)
         }
     }.getOrDefault(emptyList())
 
     /** O logo só serve em https/http com cara de endereço (o catálogo tem "null", caminhos soltos e data:). */
+    /** Lugar da rádio: as duas coordenadas valem, ou nenhuma (só uma = ponto fora do lugar no globo). */
+    fun lugarOuNaN(lat: Double?, lon: Double?): Pair<Double, Double> =
+        if (lat != null && lon != null && lat in -90.0..90.0 && lon in -180.0..180.0) lat to lon else Double.NaN to Double.NaN
+
     fun logoValido(u: String?): String = u?.trim()?.takeIf { enderecoValido(it) }.orEmpty()
 
     /** Países de /json/countries: (código, nome, quantas rádios), dos que têm mais rádios. */
@@ -303,13 +306,24 @@ object Radios {
 
     /** Pede ao primeiro espelho que responder. [montar] recebe o nome do servidor e devolve o endereço. */
     fun pedir(montar: (String) -> String): String? {
+        val falharam = ArrayList<String>()
         for (s in espelhos()) {
             val r = runCatching { httpGet(montar(s)) }.onFailure { Log.w(TAG, "$s: ${it.javaClass.simpleName}") }.getOrNull()
-            if (r != null) return r
+            if (r != null) {
+                // Quem respondeu passa a ser o primeiro e quem falhou vai para o fim: antes, um espelho fora do ar
+                // era tentado primeiro em TODO pedido e custava o prazo inteiro (até 18 s) antes do próximo.
+                if (falharam.isNotEmpty()) espelhos = ordemDepois(espelhos().toList(), s, falharam)
+                return r
+            }
+            falharam += s
         }
         espelhos = null   // todos falharam: na próxima, busca a lista de novo
         return null
     }
+
+    /** A lista de espelhos depois de um pedido: [bom] (o que respondeu) na frente, [falharam] no fim, o resto na ordem. */
+    fun ordemDepois(lista: List<String>, bom: String, falharam: List<String>): List<String> =
+        listOf(bom) + lista.filter { it != bom && it !in falharam } + lista.filter { it in falharam && it != bom }
 
     /** Conta um clique (etiqueta do radio-browser: ajuda a ordenar as mais ouvidas). Rádio colada não conta. */
     fun contarClique(r: Radio) {

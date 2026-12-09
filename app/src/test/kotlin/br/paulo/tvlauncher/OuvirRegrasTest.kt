@@ -30,7 +30,7 @@ class OuvirRegrasTest {
 
     /** listen-7: um laço de texto da fala por episódio (A → B → A não começa o 2º). */
     @Test fun umLacoDeTextoPorEpisodio() {
-        val src = fonte("OuvirServico.kt")
+        val src = fonte("OuvirTexto.kt")
         assertTrue(src.contains("if (!lacosTexto.add(chave)) return"))
         assertTrue(src.contains("lacosTexto.remove(chave)"))
     }

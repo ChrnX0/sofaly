@@ -376,104 +376,30 @@ class OuvirServico : Service() {
 
     /** Os capítulos do episódio tocando ([Capitulos]); vazio = o episódio não tem (ou ainda está baixando). */
     @Volatile var capitulos: List<Capitulos.Capitulo> = emptyList()
-        private set
-
-    /** Capítulos: os do feed (Podlove) na hora; os do JSON (Podcasting 2.0) baixados fora da thread da tela. */
-    private fun carregarCapitulos(e: EpisodioTocando) {
-        val campo = e.ep.capitulos
-        capitulos = Capitulos.doCampo(campo)
-        if (!Capitulos.precisaBaixar(campo)) return
-        val guid = e.ep.guid
-        Fundo.rodar("capitulos") {
-            // O endereço vem do feed (de fora): apontando para a própria rede da casa, não baixa (EpisodeText).
-            val c = EpisodeText.chapters(campo)
-            ui.post { if (episodio?.ep?.guid == guid && c.isNotEmpty()) { capitulos = c; publicar() } }
-        }
-    }
+        internal set
 
     /** O texto da fala do episódio tocando ([Transcricao]); vazio = não tem (ou ainda está baixando). */
     @Volatile var texto: List<Transcricao.Trecho> = emptyList()
-        private set
+        internal set
     /** Ainda baixando o texto da fala (a tela diz "carregando" em vez de "não tem"). */
     @Volatile var textoCarregando = false
-        private set
-
-    /** Baixa a transcrição que o próprio feed oferece (a melhor para sincronizar), fora da thread da tela. */
-    private fun carregarTexto(e: EpisodioTocando) {
-        texto = emptyList(); textoGerado = false
-        val tr = Transcricao.escolher(e.ep.transcricoes) ?: run {
-            // Sem texto no feed: o que já foi gerado na nuvem antes (fica guardado; o mesmo episódio nunca vai de novo).
-            val guid = e.ep.guid
-            Fundo.rodar("transcricao-guardada") {
-                val g = TranscricaoNuvem.carregar(this, e.feed, guid)
-                if (g != null) ui.post { if (episodio?.ep?.guid == guid) { texto = g.trechos; textoGerado = true; publicar() } }
-            }
-            return
-        }
-        val guid = e.ep.guid
-        textoCarregando = true
-        Fundo.rodar("transcricao") {
-            val l = EpisodeText.transcript(tr)
-            ui.post { if (episodio?.ep?.guid == guid) { texto = l; textoCarregando = false; publicar() } }
-        }
-    }
+        internal set
 
     /** O texto veio da nuvem (gerado aqui), não do feed. */
     @Volatile var textoGerado = false
-        private set
+        internal set
     /** Gerando o texto na nuvem agora, e o motivo de ter parado ("" = sem erro; "cota", "falhou"). */
     @Volatile var textoGerando = false
-        private set
+        internal set
     @Volatile var textoErro = ""
-        private set
+        internal set
     /**
      * Episódios (feed + guid) com um laço de [gerarTexto] ainda vivo. Trocar de episódio não interrompe o pedaço que está
      * subindo: voltar ao mesmo episódio e pedir de novo começava um 2º laço, que gastava a cota duas vezes e apagava o
      * texto do outro ao gravar (r27 listen-7). Só na thread da tela.
      */
-    private val lacosTexto = HashSet<String>()
-
-    /** Dá para pedir o texto à nuvem neste episódio (MP3, sem texto no feed)? */
-    fun podeGerarTexto(): Boolean {
-        val e = episodio ?: return false
-        return Transcricao.escolher(e.ep.transcricoes) == null && TranscricaoNuvem.podeGerar(e.ep)
-    }
-
-    /**
-     * Gera o texto da fala na nuvem ([TranscricaoNuvem]), a partir de onde está tocando, pedaço por pedaço: cada pedaço
-     * que volta já aparece na tela. Para sozinho ao trocar de episódio, ao acabar a cota do dia ou num erro.
-     */
-    fun gerarTexto() {
-        val e = episodio ?: return
-        if (textoGerando || !podeGerarTexto()) return
-        textoGerando = true; textoErro = ""; publicar()
-        val app = applicationContext
-        val guid = e.ep.guid
-        val chave = Podcasts.chave(e.feed, guid)
-        // O laço deste episódio ainda roda (A → B → A no meio de um pedaço): ele segue e mostra o texto daqui.
-        if (!lacosTexto.add(chave)) return
-        val dur = duracaoMs.takeIf { it > 0 } ?: (e.ep.duracaoS * 1000L)
-        val pos = posicaoMs
-        val idioma = java.util.Locale.getDefault().language
-        Fundo.rodar("transcricao-nuvem") {
-            var erro = ""
-            try {
-                erro = EpisodeText.generate(app, e.feed, guid, e.ep.url, dur, pos, idioma, current = { episodio?.ep?.guid == guid }) { agora ->
-                    ui.post { if (episodio?.ep?.guid == guid) { texto = agora; textoGerado = true; publicar() } }
-                }
-            } finally {
-                val fim = erro
-                ui.post {
-                    lacosTexto.remove(chave)
-                    if (episodio?.ep?.guid == guid) {
-                        textoGerando = false; textoErro = fim; publicar()
-                        // A falha dizia nada: o palco fechava e o botão voltava a "gerar" (revisor 26/11).
-                        if (fim == "falhou") TvNotice.quick(app, app.getString(R.string.tx_titulo), app.getString(R.string.tx_falhou_det), 6)
-                    }
-                }
-            }
-        }
-    }
+    internal val lacosTexto = HashSet<String>()
+    // Carregar capítulos e texto, gerar o texto na nuvem e pedir o resumo: OuvirTexto.kt.
 
     // ---------------------------------------------------------------- voltar 30 s na rádio (21/11/2026)
     // O estado fica aqui; gravar, ler da fita, voltar e o ao vivo estão em OuvirRadioFita.kt.
@@ -506,31 +432,11 @@ class OuvirServico : Service() {
 
     /** O resumo da Sofy do episódio tocando ("" = ainda não pedido) e as propagandas achadas junto. */
     @Volatile var resumo: String = ""
-        private set
+        internal set
     @Volatile var resumindo = false
-        private set
-    private var propagandas: List<LongRange> = emptyList()
+        internal set
+    internal var propagandas: List<LongRange> = emptyList()
     private val puladas = HashSet<Long>()
-
-    /** Pede o resumo e as propagandas do texto que já existe; [aoTerminar] na thread da tela ("cota" = acabou a de hoje). */
-    fun pedirResumo(aoTerminar: (erro: String) -> Unit) {
-        val e = episodio ?: return
-        if (resumo.isNotEmpty()) { aoTerminar(""); return }
-        if (resumindo || texto.isEmpty()) return
-        resumindo = true
-        val l = texto; val guid = e.ep.guid
-        val idioma = java.util.Locale.getDefault().language
-        Fundo.rodar("resumo-sofy") {
-            var erro = ""
-            val r = try { TranscricaoNuvem.resumir(e.ep.titulo, l, idioma) } catch (x: TranscricaoNuvem.SemCota) { erro = "cota"; null } catch (x: Exception) { null }
-            ui.post {
-                resumindo = false
-                if (episodio?.ep?.guid != guid) return@post
-                if (r != null && r.first.isNotEmpty()) { resumo = r.first; propagandas = r.second } else if (erro.isEmpty()) erro = "falhou"
-                aoTerminar(erro)
-            }
-        }
-    }
 
     /** Vai para o próximo capítulo (+1) ou volta ao começo deste/anterior (-1). Sem capítulos, não faz nada. */
     fun irCapitulo(delta: Int) {

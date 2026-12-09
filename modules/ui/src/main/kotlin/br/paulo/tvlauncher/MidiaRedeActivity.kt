@@ -91,22 +91,22 @@ class MidiaRedeActivity : Activity() {
     /** "Buscar" na raiz de um Jellyfin, Emby ou Plex (ideia 29). */
     private class Buscar(val origem: Origem)
     /** Elevação 8.2: a linha que liga/desliga pôster e sinopse do TMDB para os vídeos das pastas. */
-    private object LigarCatalogo
+    internal object LigarCatalogo
     /** Ficha de um vídeo de pasta achada no TMDB (null no mapa = procurou e não achou). */
-    private class FichaPasta(val titulo: String, val texto: String, val poster: String)
+    internal class FichaPasta(val titulo: String, val texto: String, val poster: String)
 
     /** O que a lista mostra: um nome de grupo (não focável) ou uma linha. */
     private class Secao(val nome: String)
-    private class Linha(val icone: IconeMidia.Tipo, val titulo: String, val sub: String?, val valor: String?, val alvo: Any)
+    internal class Linha(val icone: IconeMidia.Tipo, val titulo: String, val sub: String?, val valor: String?, val alvo: Any)
 
     /** Um nível da navegação: o que está na lista e onde o foco estava (para voltar no mesmo lugar). */
-    private class Nivel(val titulo: String, val origem: Origem?, val itens: List<Any>, var foco: Int = -1,
+    internal class Nivel(val titulo: String, val origem: Origem?, val itens: List<Any>, var foco: Int = -1,
                         /** Elevação 8.2: o que o leitor de nomes entendeu de cada vídeo deste nível. */
                         val lidos: Map<Upnp.Entrada, LeitorNomes.Lido> = emptyMap())
 
     internal val tela = Handler(Looper.getMainLooper())
     internal val rede = Executors.newSingleThreadExecutor()
-    private val pilha = ArrayList<Nivel>()
+    internal val pilha = ArrayList<Nivel>()
     private var ocupado = false
     private var procurando = false
     private var dlna: List<Upnp.Servidor> = emptyList()
@@ -120,24 +120,24 @@ class MidiaRedeActivity : Activity() {
     private lateinit var quadro: ListWithSheet   // lista + ficha + camada dos painéis (ListWithSheet, igual nos Addons)
     private val trilha get() = quadro.trilha
     private val titulo get() = quadro.titulo
-    private val aviso get() = quadro.aviso
+    internal val aviso get() = quadro.aviso
     private val lista get() = quadro.lista
     private val dicas get() = quadro.dicas
     private lateinit var foto: ImageView
     internal val camada get() = quadro.camada   // painéis (formulários, confirmação, código do Plex)
 
     // ---- ideia 29: ficha ao lado da lista (pôster + sinopse) e a pasta que emenda o próximo arquivo
-    private val ficha get() = quadro.ficha
-    private val fichaCapa get() = quadro.fichaCapa
-    private val fichaTitulo get() = quadro.fichaTitulo
-    private val fichaTexto get() = quadro.fichaTexto
-    private val capas = Executors.newSingleThreadExecutor()
+    internal val ficha get() = quadro.ficha
+    internal val fichaCapa get() = quadro.fichaCapa
+    internal val fichaTitulo get() = quadro.fichaTitulo
+    internal val fichaTexto get() = quadro.fichaTexto
+    internal val capas = Executors.newSingleThreadExecutor()
     // Pôsteres na memória única de imagens do processo (ImageCache, medida em bytes; refatoração G 02/12/2026). Antes um
     // cache próprio de 12 MB que se somava aos 20 do PlayerLogos no mesmo processo.
-    private fun capaGuardada(chave: String): Bitmap? = br.paulo.tvlauncher.image.ImageCache.get("network-cover|$chave")
-    private fun guardarCapa(chave: String, bmp: Bitmap) = br.paulo.tvlauncher.image.ImageCache.put("network-cover|$chave", bmp)
-    private var capaPedida: String? = null
-    private val fichasPasta = HashMap<String, FichaPasta?>()
+    internal fun capaGuardada(chave: String): Bitmap? = br.paulo.tvlauncher.image.ImageCache.get("network-cover|$chave")
+    internal fun guardarCapa(chave: String, bmp: Bitmap) = br.paulo.tvlauncher.image.ImageCache.put("network-cover|$chave", bmp)
+    internal var capaPedida: String? = null
+    internal val fichasPasta = HashMap<String, FichaPasta?>()
     /** O que está tocando a partir desta tela: posição na lista do nível e o tipo (vídeo ou música). */
     private var tocandoPos = -1
     private var tocandoTipo: Upnp.Tipo? = null
@@ -402,143 +402,7 @@ class MidiaRedeActivity : Activity() {
         }
     }
 
-    // ---------------------------------------------------------------- elevação 7.1: biblioteca única
-
-    /**
-     * Os vídeos vistos aqui entram no índice da busca única (só na TV): título, ano, qualidade e o endereço do arquivo
-     * quando ele não leva senha nem chave (BibliotecaIndice.enderecoGuardavel). Jellyfin/Plex/Emby entram sem endereço:
-     * a busca abre a procura no servidor.
-     */
-    private fun anotarNaBiblioteca(origem: Origem, entradas: List<Upnp.Entrada>, lidos: Map<Upnp.Entrada, LeitorNomes.Lido>) {
-        val (tipo, onde) = when (origem) {
-            is Origem.Pasta -> (if (origem.c.tipo in setOf(ContaMidia.ONEDRIVE, ContaMidia.DROPBOX, ContaMidia.BOX, ContaMidia.GDRIVE))
-                BibliotecaUnica.Origem.NUVEM else BibliotecaUnica.Origem.PASTA) to origem.c.nome
-            is Origem.Local -> BibliotecaUnica.Origem.PASTA to origem.raiz.name
-            is Origem.Dav -> BibliotecaUnica.Origem.NUVEM to origem.c.nome
-            is Origem.Dlna -> BibliotecaUnica.Origem.SERVIDOR to origem.s.nome
-            is Origem.Jelly -> BibliotecaUnica.Origem.SERVIDOR to origem.c.nome
-            is Origem.PlexO -> BibliotecaUnica.Origem.SERVIDOR to origem.c.nome
-            is Origem.Link -> return
-        }
-        val servidor = origem is Origem.Jelly || origem is Origem.PlexO
-        val app = applicationContext
-        if (capas.isShutdown) return
-        capas.execute {   // a leitura dos nomes que faltam também sai da thread da tela (rodada 15)
-        val fontes = entradas.filter { !it.pasta && it.tipo == Upnp.Tipo.VIDEO }.mapNotNull { e ->
-            val l = lidos[e] ?: LeitorNomes.ler(e.titulo).takeIf { it.nome.isNotBlank() && !it.extra } ?: return@mapNotNull null
-            BibliotecaUnica.Fonte(tipo, onde, l.nome, l.ano, l.serie, qualidade = BibliotecaUnica.qualidadeDoNome(e.titulo),
-                versao = Idioma.versao(e.titulo, ""), abrir = if (servidor || l.serie) "" else e.url.orEmpty())
-        }.distinctBy { listOf(it.titulo, it.serie, it.abrir) }   // série: uma linha por série (cada episódio não vira título)
-        if (fontes.isNotEmpty()) BibliotecaIndice.anotar(app, fontes)
-        }
-    }
-
-    // ---------------------------------------------------------------- elevação 8.2: a pasta vira catálogo
-
-    private fun linhaCatalogo(): Linha = Linha(IconeMidia.Tipo.VIDEO, getString(R.string.elv_cat_titulo), getString(R.string.elv_cat_explica),
-        getString(if (CatalogoPasta.ligado(this)) R.string.elv_cat_ligado else R.string.elv_cat_desligado), LigarCatalogo)
-
-    private fun alternarCatalogo(pos: Int) {
-        CatalogoPasta.definir(this, !CatalogoPasta.ligado(this))
-        val nivel = pilha.lastOrNull() ?: return
-        pilha[pilha.lastIndex] = Nivel(nivel.titulo, nivel.origem, nivel.itens.toMutableList().also { it[pos] = linhaCatalogo() }, pos, nivel.lidos)
-        desenhar(aviso.text.toString())
-    }
-
-    /** "Breaking Bad · T2 E5", "Frieren · Episódio 7", "Duna (2021)". */
-    private fun rotulo(l: LeitorNomes.Lido): String = when {
-        l.temporada != null && l.episodio != null -> getString(R.string.elv_cat_ep, l.nome, l.temporada, l.episodio) +
-            (if (l.episodios.size > 1) "–" + l.episodios.last() else "")
-        l.episodio != null -> getString(R.string.elv_cat_so_ep, l.nome, l.episodio)
-        l.temporada != null -> getString(R.string.elv_cat_temporada, l.nome, l.temporada)
-        l.data != null -> "${l.nome} · ${l.data}"
-        l.ano != null -> getString(R.string.elv_cat_filme_ano, l.nome, l.ano)
-        else -> l.nome
-    }
-
-    /** Ficha de um vídeo de pasta: pôster, sinopse (do episódio, se for série) e temporadas, pelo cache do TMDB. */
-    private fun fichaDaPasta(lido: LeitorNomes.Lido) {
-        val b = CatalogoPasta.busca(lido, CatalogoPasta.nomeCorrigido(this, lido))
-        if (b == null) { ficha.visibility = View.GONE; capaPedida = null; return }
-        val chave = b.chave + (lido.temporada?.let { ":$it" } ?: "") + (lido.episodio?.let { "x$it" } ?: "")
-        ficha.visibility = View.VISIBLE
-        fichaTitulo.text = rotulo(lido)
-        capaPedida = chave
-        if (fichasPasta.containsKey(chave)) { mostrarFichaPasta(fichasPasta[chave]); return }
-        fichaTexto.text = getString(R.string.elv_cat_procurando); fichaTexto.visibility = View.VISIBLE
-        fichaCapa.setImageDrawable(null); fichaCapa.visibility = View.GONE
-        if (capas.isShutdown) return
-        val app = applicationContext
-        capas.execute {
-            if (capaPedida != chave) return@execute   // o foco já andou: não pergunta
-            val f = runCatching {
-                val g = InfoExternaCache.resolver(app, b.chave, b.nome, b.ano, b.serie, null)
-                val d = g.detalhe ?: return@runCatching null
-                val t = lido.temporada; val n = lido.episodio
-                val ep = if (b.serie && t != null && n != null) InfoExternaCache.episodio(d.tmdb, t, n) else null
-                val temporadas = if (d.temporadas > 0) getString(R.string.elv_cat_n_temporadas, d.temporadas) else null
-                val texto = listOfNotNull(ep?.first?.takeIf { it.isNotBlank() }, ep?.second ?: d.sinopse.takeIf { it.isNotBlank() }, temporadas).joinToString("\n\n")
-                FichaPasta(rotulo(lido), texto, d.poster)
-            }.getOrNull()
-            if (f != null && f.poster.isNotEmpty() && capaGuardada(f.poster) == null)
-                runCatching { baixarCapa(null, f.poster) }.getOrNull()?.let { bmp -> tela.post { guardarCapa(f.poster, bmp); if (capaPedida == chave) mostrarFichaPasta(f) } }
-            tela.post {
-                if (isDestroyed) return@post
-                fichasPasta[chave] = f
-                if (capaPedida == chave) mostrarFichaPasta(f)
-            }
-        }
-    }
-
-    private fun mostrarFichaPasta(f: FichaPasta?) {
-        fichaTexto.visibility = View.VISIBLE
-        fichaTexto.text = f?.texto?.ifBlank { null } ?: getString(R.string.elv_cat_nada)
-        val bmp = f?.poster?.takeIf { it.isNotEmpty() }?.let { capaGuardada(it) }
-        fichaCapa.visibility = if (bmp == null) View.GONE else View.VISIBLE
-        if (bmp != null) fichaCapa.setImageBitmap(bmp) else fichaCapa.setImageDrawable(null)
-    }
-
-    /** Segurar OK num vídeo lido: corrigir o casamento ("não é este" ou escrever o nome certo). */
-    private fun corrigirCasamento(pos: Int) {
-        val nivel = pilha.lastOrNull() ?: return
-        val e = (nivel.itens.getOrNull(pos) as? Linha)?.alvo as? Upnp.Entrada ?: return
-        val lido = nivel.lidos[e] ?: return
-        val b = CatalogoPasta.busca(lido, CatalogoPasta.nomeCorrigido(this, lido))
-        fun esquecer() { fichasPasta.keys.removeAll { b != null && it.startsWith(b.chave) } }
-        abrirPainel(600) { p ->
-            p.addView(Estilo.texto(this, Estilo.Papel.TITULO, getString(R.string.elv_cat_corrigir_titulo, rotulo(lido))).apply { textSize = 22f })
-            p.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.elv_cat_corrigir_explica)).apply {
-                setLineSpacing(0f, 1.2f); setPaddingRelative(0, dp(Estilo.E1), 0, dp(Estilo.E3))
-            })
-            val cancelar = Estilo.botao(this, getString(R.string.rede_cancelar), primario = false).apply { setOnClickListener { fecharPainel() } }
-            val escrever = Estilo.botao(this, getString(R.string.elv_cat_escrever), primario = false).apply {
-                setOnClickListener {
-                    val inicial = CatalogoPasta.nomeCorrigido(this@MidiaRedeActivity, lido) ?: listOfNotNull(lido.nome, lido.ano?.toString()).joinToString(" ")
-                    formulario(getString(R.string.elv_cat_corrigir_titulo, rotulo(lido)), getString(R.string.elv_cat_corrigir_explica),
-                        listOf(Campo(getString(R.string.elv_cat_campo), inicial = inicial)), getString(R.string.elv_cat_salvar)) { v, fim ->
-                        esquecer()
-                        CatalogoPasta.corrigirNome(this@MidiaRedeActivity, lido, v[0])
-                        fim(null); atualizarFicha()
-                    }
-                }
-            }
-            val naoE = Estilo.botao(this, getString(R.string.elv_cat_nao_e), primario = true).apply {
-                isEnabled = b != null
-                setOnClickListener {
-                    if (b == null) return@setOnClickListener
-                    val app = applicationContext
-                    capas.execute { InfoExternaCache.recusar(app, b.chave); tela.post { if (!isDestroyed) { esquecer(); fecharPainel(); atualizarFicha() } } }
-                }
-            }
-            p.addView(LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END
-                addView(cancelar)
-                addView(escrever, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-                addView(naoE, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            })
-            (if (b != null) naoE else escrever).requestFocus()
-        }
-    }
+    // Biblioteca única e a pasta que vira catálogo (elevação 7.1 e 8.2): MidiaRedeCatalogo.kt.
 
     private fun linhaEntrada(e: Upnp.Entrada, lido: LeitorNomes.Lido? = null): Linha {
         val icone = when {
@@ -576,7 +440,7 @@ class MidiaRedeActivity : Activity() {
     }
 
     /** Mostra a ficha do item com foco (pôster baixado fora da tela, guardado em memória; sinopse do servidor). */
-    private fun atualizarFicha() {
+    internal fun atualizarFicha() {
         val nivel = pilha.lastOrNull()
         val e = (nivel?.itens?.getOrNull(lista.selectedItemPosition) as? Linha)?.alvo as? Upnp.Entrada
         if (e != null && e.capa == null && e.sinopse == null && lista.hasFocus() && CatalogoPasta.ligado(this)) {
@@ -606,7 +470,7 @@ class MidiaRedeActivity : Activity() {
         }
     }
 
-    private fun baixarCapa(origem: Origem?, capa: String): Bitmap? = NetworkMediaFetch.cover(origem, capa) { aparelho() }
+    internal fun baixarCapa(origem: Origem?, capa: String): Bitmap? = NetworkMediaFetch.cover(origem, capa) { aparelho() }
 
     /**
      * Antes de tocar: se o servidor tem mais de uma versão do arquivo (4K e 1080p), pergunta qual. Plex já traz a lista;
@@ -720,7 +584,7 @@ class MidiaRedeActivity : Activity() {
         }
     }
 
-    private fun desenhar(texto: String) {
+    internal fun desenhar(texto: String) {
         val nivel = pilha.lastOrNull() ?: return
         quadro.cabecalho(nivel.titulo, pilha.dropLast(1).map { it.titulo }, texto)
         adaptador.notifyDataSetChanged()

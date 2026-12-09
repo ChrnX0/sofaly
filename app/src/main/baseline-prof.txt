@@ -10,7 +10,7 @@ Lbr/paulo/tvlauncher/observer/**;
 HSPLbr/paulo/tvlauncher/observer/**;->**(**)**
 Lbr/paulo/tvlauncher/listen/CruzOuvir**;
 HSPLbr/paulo/tvlauncher/listen/CruzOuvir**;->**(**)**
-HPLbr/paulo/tvlauncher/JogosActivity;->montar(Lkotlin/Pair;)V
+HPLbr/paulo/tvlauncher/JogosActivity;->montar$sofaly_ui_release(Lkotlin/Pair;)V
 HPLbr/paulo/tvlauncher/RetroLibrary;->montar(Ljava/lang/String;)Ljava/util/List;
 HPLbr/paulo/tvlauncher/home/MolaViews$Mola;->andar(JF)Z
 HPLbr/paulo/tvlauncher/home/MolaViews;->mover$default(Lbr/paulo/tvlauncher/home/MolaViews;Landroid/view/View;FFFFZJFFILjava/lang/Object;)V
@@ -4454,7 +4454,7 @@ PLbr/paulo/tvlauncher/ExternalStore;->filesMover(Landroid/content/Context;Ljava/
 PLbr/paulo/tvlauncher/FilaComPrazo$$ExternalSyntheticLambda0;-><init>(JLandroidx/media3/session/legacy/MediaSessionCompat;JLkotlin/jvm/functions/Function0;)V
 PLbr/paulo/tvlauncher/FilmesActivity$extRapidas$1;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 PLbr/paulo/tvlauncher/FilmesActivity;->addedOf(Ljava/lang/Object;)J
-PLbr/paulo/tvlauncher/FilmesActivity;->duracaoCurta(I)Ljava/lang/String;
+PLbr/paulo/tvlauncher/FilmesActivity;->duracaoCurta$sofaly_ui_release(I)Ljava/lang/String;
 PLbr/paulo/tvlauncher/FilmesActivity;->groupOf(Ljava/lang/Object;)Ljava/lang/String;
 PLbr/paulo/tvlauncher/FilmesActivity;->nameOf(Ljava/lang/Object;)Ljava/lang/String;
 PLbr/paulo/tvlauncher/FilmesActivity;->onKeyDown(ILandroid/view/KeyEvent;)Z
@@ -4486,7 +4486,7 @@ PLbr/paulo/tvlauncher/JogosActivity$$ExternalSyntheticLambda20;-><init>(Lbr/paul
 PLbr/paulo/tvlauncher/JogosActivity$$ExternalSyntheticLambda21;-><init>(Landroid/content/Context;Lbr/paulo/tvlauncher/JogosActivity;I)V
 PLbr/paulo/tvlauncher/JogosActivity$Visual;-><init>(Landroid/graphics/drawable/Drawable;I)V
 PLbr/paulo/tvlauncher/JogosActivity;-><init>()V
-PLbr/paulo/tvlauncher/JogosActivity;->buscarTurma()V
+PLbr/paulo/tvlauncher/JogosActivity;->buscarTurma$sofaly_ui_release()V
 PLbr/paulo/tvlauncher/JogosActivity;->carregar()V
 PLbr/paulo/tvlauncher/JogosActivity;->dicasDa(Z)V
 PLbr/paulo/tvlauncher/JogosActivity;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
@@ -4538,13 +4538,13 @@ PLbr/paulo/tvlauncher/MidiaRedeActivity$Secao;-><init>(Ljava/lang/String;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity$Volume;-><init>(Ljava/lang/String;Ljava/io/File;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;-><init>()V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->attachBaseContext(Landroid/content/Context;)V
-PLbr/paulo/tvlauncher/MidiaRedeActivity;->atualizarFicha()V
-PLbr/paulo/tvlauncher/MidiaRedeActivity;->desenhar(Ljava/lang/String;)V
+PLbr/paulo/tvlauncher/MidiaRedeActivity;->atualizarFicha$sofaly_ui_release()V
+PLbr/paulo/tvlauncher/MidiaRedeActivity;->desenhar$sofaly_ui_release(Ljava/lang/String;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->desenharRaiz$sofaly_ui_release$default(Lbr/paulo/tvlauncher/MidiaRedeActivity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->desenharRaiz$sofaly_ui_release(Ljava/lang/String;Ljava/lang/String;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->getCamada()Landroid/widget/FrameLayout;
-PLbr/paulo/tvlauncher/MidiaRedeActivity;->getFicha()Landroid/widget/LinearLayout;
+PLbr/paulo/tvlauncher/MidiaRedeActivity;->getFicha$sofaly_ui_release()Landroid/widget/LinearLayout;
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->getLista()Landroid/widget/ListView;
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->montarRaiz(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->onCreate(Landroid/os/Bundle;)V

@@ -243,6 +243,8 @@ class LauncherApp : Application() {
         runCatching { CompatibilidadeTv.vigiar(this) }   // mede o "acordar" do relatório de compatibilidade (CompatibilidadeTv.kt)
         // As outras telas não esperam a 1ª leitura das preferências do disco (PrefsWarmup.kt).
         PrefsWarmup.aquecerNoFundo(this)
+        // Nem a pergunta "tem entrada HDMI?" das Configurações (binder ao system_server, EntradasTv.kt).
+        Fundo.rodar("entradas-aquecer") { EntradasTv.aquecer(this) }
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_depois_da_home")
     }
 }

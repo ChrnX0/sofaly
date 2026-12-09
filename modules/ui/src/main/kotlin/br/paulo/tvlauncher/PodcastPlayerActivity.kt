@@ -5,8 +5,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -33,7 +31,6 @@ import br.paulo.tvlauncher.listen.MenuSom
 import br.paulo.tvlauncher.listen.PodcastPlayerLogic
 import br.paulo.tvlauncher.listen.Transcricao
 import br.paulo.tvlauncher.listen.Podcasts
-import br.paulo.tvlauncher.player.BarraTempo
 import br.paulo.tvlauncher.player.Episodio
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.settings.Fontes
@@ -100,14 +97,14 @@ class PodcastPlayerActivity : Activity() {
     private val mudou: () -> Unit = { ui.post { atualizar() } }
 
     private lateinit var fonte: Typeface
-    private lateinit var fonteForte: Typeface
+    internal lateinit var fonteForte: Typeface
     private lateinit var arte: ImageView
     private lateinit var capa: CapaOuvir
     private lateinit var rotulo: TextView
     private lateinit var podcast: TextView
     private lateinit var titulo: TextView
     private lateinit var info: TextView
-    private lateinit var barra: BarraTempo
+    private lateinit var barra: PodcastTimeBar
     private lateinit var passou: TextView
     private lateinit var termina: TextView
     private lateinit var falta: TextView
@@ -116,7 +113,7 @@ class PodcastPlayerActivity : Activity() {
     private lateinit var dica: TextView
     private lateinit var painel: LinearLayout
     private lateinit var fila: LinearLayout
-    private val vistas = LinkedHashMap<Acao, Botao>()
+    private val vistas = LinkedHashMap<Acao, PodcastButton>()
 
     private var andar = ANDAR_BOTOES
     /** A raiz que guarda o foco; é ela que fala ao leitor de tela (antes do 1º foco também, auditoria 02/12/2026). */
@@ -235,7 +232,7 @@ class PodcastPlayerActivity : Activity() {
         podcast = texto(FONTE_PODCAST, CrossMeasures.COR_SUB, forte = true)
         titulo = texto(FONTE_TITULO, Estilo.TEXTO, forte = true, linhas = 2).apply { setLineSpacing(dp(3f), 1f) }
         info = texto(FONTE_INFO, CrossMeasures.COR_SUB)
-        barra = BarraTempo(this)
+        barra = PodcastTimeBar(this)
         passou = texto(FONTE_TEMPO, Estilo.TEXTO)
         termina = texto(FONTE_TEMPO, CrossMeasures.COR_SUB).apply { gravity = Gravity.CENTER_HORIZONTAL }
         falta = texto(FONTE_TEMPO, Estilo.TEXTO).apply { gravity = Gravity.END }
@@ -247,7 +244,7 @@ class PodcastPlayerActivity : Activity() {
         }
         botoes = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; clipChildren = false; clipToPadding = false }
         for (a in Acao.entries) {
-            val v = Botao(this, if (a == Acao.ALTERNAR) BOTAO_GRANDE else BOTAO, a == Acao.ALTERNAR)
+            val v = PodcastButton(this, if (a == Acao.ALTERNAR) BOTAO_GRANDE else BOTAO, a == Acao.ALTERNAR)
             vistas[a] = v
             botoes.addView(v, LinearLayout.LayoutParams(dpi(v.lado), dpi(v.lado)).apply { if (a != Acao.VOLTAR) marginStart = dpi(ESPACO_BOTOES) })
         }
@@ -647,78 +644,5 @@ class PodcastPlayerActivity : Activity() {
         d.show()
     }
 
-    // ---------------------------------------------------------------- peças
-
-    /** A barra de tempo: trilho largo, parte ouvida na cor da marca e, com foco, um pino e o trilho mais alto. */
-    private inner class BarraTempo(c: Context) : View(c) {
-        var valor = 0f
-            set(v) { if (field != v) { field = v; invalidate() } }
-        var focada = false
-            set(v) { if (field != v) { field = v; invalidate() } }
-        /** Onde começa cada capítulo (0..1): um corte fino no trilho. */
-        var marcas = FloatArray(0)
-            set(v) { if (!field.contentEquals(v)) { field = v; invalidate() } }
-        private val corte = Paint().apply { color = 0xFF121212.toInt() }
-        private val trilho = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x40FFFFFF }
-        private val cheio = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.ACENTO }
-        private val pino = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.TEXTO }
-        private val r = RectF()
-        override fun onDraw(c: Canvas) {
-            val a = dp(if (focada) 10f else 6f)
-            val y = height / 2f
-            r.set(0f, y - a / 2, width.toFloat(), y + a / 2); c.drawRoundRect(r, a / 2, a / 2, trilho)
-            val x = width * valor
-            if (valor > 0f) { r.right = maxOf(a, x); c.drawRoundRect(r, a / 2, a / 2, cheio) }
-            for (m in marcas) if (m > 0.005f && m < 0.995f) { val mx = width * m; c.drawRect(mx - dp(1.5f), y - a, mx + dp(1.5f), y + a, corte) }
-            if (focada) c.drawCircle(x.coerceIn(dp(10f), width - dp(10f)), y, dp(10f), pino)
-        }
-    }
-
-    /** Um botão redondo da fileira: ícone Linha (ou um texto, como "1,2x"); com foco, círculo claro e um pouco maior. */
-    private inner class Botao(c: Context, val lado: Int, val grande: Boolean) : View(c) {
-        private var ic: IconeOuvir? = null
-        private var escrita: String? = null
-        var focado = false
-            set(v) { if (field != v) { field = v; animate().scaleX(if (v) 1.12f else 1f).scaleY(if (v) 1.12f else 1f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).start(); invalidate() } }
-        var ligado = true
-            set(v) { if (field != v) { field = v; invalidate() } }
-        private val fundo = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val letra = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = fonteForte }
-        private val ponto = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Estilo.ACENTO }
-        // O ícone do botão grande vai escuro sobre o laranja (o traço Linha claro sumia nele).
-        private val escuro = android.graphics.PorterDuffColorFilter(0xFF161615.toInt(), android.graphics.PorterDuff.Mode.SRC_IN)
-
-        init { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
-
-        fun icone(t: IconeOuvir.Tipo) { if (ic?.tipo != t) { ic = IconeOuvir(t); escrita = null; invalidate() } }
-        fun escrito(t: String) { if (escrita != t) { escrita = t; ic = null; invalidate() } }
-
-        override fun onDraw(cv: Canvas) {
-            val w = width.toFloat(); val h = height.toFloat(); val raio = minOf(w, h) / 2f
-            fundo.color = when {
-                grande && !focado -> 0x33FFFFFF   // ⏯ maior, mas sem laranja: um só destaque na tela, o foco branco
-                // Pente fino 19/11/2026: o foco era branco 25% (~1,6:1 contra o botão sem foco, abaixo dos 3:1 da WCAG
-                // 1.4.11) e na Sala não dava para saber onde estava. Regra da casa: foco é BRANCO, ícone escuro em cima.
-                focado -> Estilo.FOCO
-                else -> 0x14FFFFFF
-            }
-            cv.drawCircle(w / 2, h / 2, raio, fundo)
-            if (grande && focado) { fundo.color = Estilo.FOCO; fundo.style = Paint.Style.STROKE; fundo.strokeWidth = dp(3f); cv.drawCircle(w / 2, h / 2, raio - dp(1.5f), fundo); fundo.style = Paint.Style.FILL }
-            val m = (raio * if (grande) 0.48f else 0.52f).toInt()
-            ic?.let {
-                it.setBounds(m, m, width - m, height - m)
-                it.alpha = if (ligado || focado || grande) 255 else 140
-                it.colorFilter = if (focado) escuro else null
-                it.draw(cv)
-            }
-            escrita?.let {
-                letra.color = if (focado) 0xFF161615.toInt() else Estilo.TEXTO; letra.textSize = h * 0.3f
-                cv.drawText(it, w / 2, h / 2 - (letra.descent() + letra.ascent()) / 2, letra)
-            }
-            // Ligado (pular silêncios, timer): um ponto laranja embaixo, como o ponto do item escolhido da cruz.
-            if (!grande && ic != null && ligado && (ic?.tipo == IconeOuvir.Tipo.SILENCIO || ic?.tipo == IconeOuvir.Tipo.DORMIR)) {
-                cv.drawCircle(w / 2, h - dp(7f), dp(3.5f), ponto)
-            }
-        }
-    }
+    // As peças desenhadas (barra de tempo e botão redondo): PodcastPlayerParts.kt.
 }

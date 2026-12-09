@@ -131,8 +131,14 @@ object PlayerArmazem {
 
     private fun gravar(ctx: Context, fontes: List<FonteTv>): Boolean = runCatching {
         val (dados, iv) = cifrar(PlayerDados.fontesParaJson(fontes))
-        // Temporário único + fsync + troca de nome: TV desligando no meio deixa o arquivo antigo inteiro.
-        PlayerCarga.gravarAtomico(arquivoContas(ctx), JSONObject().put("dados", dados).put("iv", iv).toString())
+        // Quem grava esquece a lista guardada: (data, tamanho) iguais — duas gravações no mesmo milissegundo, texto do
+        // mesmo tamanho — serviam a lista VELHA (TrocaEnderecoTest vermelho na main, 09/12/2026). Outro processo
+        // continua valendo pela data e pelo tamanho do arquivo.
+        contasLidas = null
+        try {
+            // Temporário único + fsync + troca de nome: TV desligando no meio deixa o arquivo antigo inteiro.
+            PlayerCarga.gravarAtomico(arquivoContas(ctx), JSONObject().put("dados", dados).put("iv", iv).toString())
+        } finally { contasLidas = null }
     }.onFailure { Log.w(TAG, "não gravou as contas: ${it.javaClass.simpleName}") }.getOrDefault(false)
 
     /** Troca TODAS as contas pelas da lista (restauração do backup completo; o Keystore desta instalação cifra de novo). */

@@ -43,10 +43,24 @@ object EntradasTv {
         return runCatching { tim.tvInputList }.getOrDefault(emptyList())
             .filter { it.isPassthroughInput && it.type != TvInputInfo.TYPE_TUNER }
             .filter { runCatching { !it.isHidden(ctx) }.getOrDefault(true) }
+            .also { temFisica = java.lang.ref.WeakReference(ctx.applicationContext) to it.isNotEmpty() }
     }
 
+    /**
+     * Última resposta de [fisicas] neste processo. Porquê: a lista de entradas é uma chamada ao system_server (binder) e
+     * as Configurações perguntavam [existe] na thread da tela a cada aba aberta (caça de esperas, 09/12/2026). As entradas
+     * físicas são do aparelho e não mudam com ele ligado; quem esconde uma nas configurações do Android vê a mudança
+     * no próximo início do launcher ou na próxima carga da HOME ([listar] também atualiza). Vale só para o Application que
+     * perguntou (o mesmo no processo inteiro; nos testes cada um nasce com o seu e não herda a resposta do anterior).
+     */
+    @Volatile private var temFisica: Pair<java.lang.ref.WeakReference<Context>, Boolean>? = null
+
     /** O aparelho tem entrada física? Sem ela (Chromecast, caixinha) a chave nem aparece nas Configurações. */
-    fun existe(ctx: Context) = fisicas(ctx).isNotEmpty()
+    fun existe(ctx: Context): Boolean =
+        temFisica?.takeIf { it.first.get() === ctx.applicationContext }?.second ?: fisicas(ctx).isNotEmpty()
+
+    /** Pergunta ao sistema fora da thread da tela, depois do 1º quadro da HOME, para [existe] já saber a resposta. */
+    fun aquecer(ctx: Context) { fisicas(ctx) }
 
     /** Abre a entrada pela chave "entrada:<id>". false = o aparelho não sabe abrir (a HOME não faz nada). */
     fun abrir(ctx: Context, chave: String): Boolean {
