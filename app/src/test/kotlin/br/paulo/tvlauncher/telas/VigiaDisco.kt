@@ -34,8 +34,18 @@ object VigiaDisco {
         override fun checkRead(file: String) = anota("ler", file)
         override fun checkWrite(file: String) = anota("gravar", file)
         override fun checkDelete(file: String) = anota("apagar", file)
-        override fun checkConnect(host: String, port: Int) = anota("rede", "$host:$port")
-        override fun checkConnect(host: String, port: Int, context: Any?) = anota("rede", "$host:$port")
+        override fun checkConnect(host: String, port: Int) = conexao(host, port)
+        override fun checkConnect(host: String, port: Int, context: Any?) = conexao(host, port)
+
+        /**
+         * Listar as interfaces de rede (NetworkInterface/InterfaceAddress) pede checkConnect(ip, -1) só para ver se pode
+         * mostrar o endereço: não sai nada pela rede (TodaTelaSoltaTest 09/12/2026, HomeLan.networks). Resolver nome
+         * (InetAddress, porta -1) continua anotado.
+         */
+        private fun conexao(host: String, port: Int) {
+            if (port == -1 && Throwable().stackTrace.any { it.className == "java.net.NetworkInterface" || it.className == "java.net.InterfaceAddress" }) return
+            anota("rede", "$host:$port")
+        }
 
         /** commit() pedidos pela thread da tela: classe.método de quem pediu -> arquivo. */
         val commits = ConcurrentHashMap<String, String>()

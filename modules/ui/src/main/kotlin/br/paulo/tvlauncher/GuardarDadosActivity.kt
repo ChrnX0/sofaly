@@ -19,13 +19,22 @@ import android.os.Bundle
  * Exportada porque quem abre é o app de Configurações (outro app); não faz nada além de mostrar o aviso.
  */
 class GuardarDadosActivity : Activity() {
+    /** A caixa aberta: fechada no onDestroy, senão a janela dela fica presa à tela morta (TodaTelaSoltaTest 09/12/2026). */
+    private var caixa: CaixaTv.Janela? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        CaixaTv(this)
+        caixa = CaixaTv(this)
             .setTitle(R.string.guardar_dados_titulo)
             .setMessage(R.string.guardar_dados_texto)
             .setPositiveButton(android.R.string.ok, null)
             .setOnDismissListener { setResult(RESULT_CANCELED); finish() }
             .show()
+    }
+
+    override fun onDestroy() {
+        caixa?.dismiss()
+        caixa = null
+        super.onDestroy()
     }
 }
