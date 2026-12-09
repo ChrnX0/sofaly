@@ -24,7 +24,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
   background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
   overflow:hidden;transition:width .42s var(--voo);max-width:92vw;z-index:5}
 .island .in{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:calc(10*var(--u));padding:0 calc(18*var(--u));white-space:nowrap;
-  font:500 calc(14*var(--u)) Nunito;transition:opacity .16s,transform .16s var(--ease)}
+  font:500 max(14px,calc(14*var(--u))) Nunito;transition:opacity .16s,transform .16s var(--ease)}
 .island .in.out{opacity:0;transform:translateY(calc(-4*var(--u)))}
 .island .dot{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:var(--wc);flex:none}
 .island .sep{width:1px;height:calc(18*var(--u));background:rgba(255,255,255,.28);flex:none}
@@ -38,32 +38,32 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .bp .chev{width:calc(9*var(--u));height:calc(9*var(--u));border-right:2px solid var(--text2);border-bottom:2px solid var(--text2);transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s;flex:none}.bp[aria-expanded=true] .chev{transform:rotate(-135deg)}
 .bpm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}.bp[aria-expanded=true]+.bpm{grid-template-rows:1fr}
 .bpm>div{overflow:hidden;display:flex;flex-direction:column;padding:0 calc(6*var(--u))}.bp[aria-expanded=true]+.bpm>div{padding-bottom:calc(8*var(--u))}
-.bpm a{display:flex;align-items:center;gap:calc(8*var(--u));height:calc(36*var(--u));padding:0 calc(12*var(--u));border-radius:calc(18*var(--u));color:var(--cream);text-decoration:none;font:700 calc(14*var(--u)) Manrope}
+.bpm a{display:flex;align-items:center;gap:calc(8*var(--u));height:calc(36*var(--u));padding:0 calc(12*var(--u));border-radius:calc(18*var(--u));color:var(--cream);text-decoration:none;font:700 max(14px,calc(14*var(--u))) Manrope}
 .bpm a:hover,.bpm a:focus-visible{background:rgba(255,243,230,.12);outline:0}.bpm a:focus-visible{box-shadow:inset 0 0 0 2px var(--cream)}
 .bpm a[aria-current=page]{background:rgba(255,106,43,.18)}.bpm a[aria-current=page]::before{content:"";width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:var(--orange);margin-left:calc(-4*var(--u))}
 .bp:focus-visible{outline:2px solid var(--cream);outline-offset:-2px;border-radius:calc(22*var(--u))}
 .tools{position:absolute;top:calc(22*var(--u));right:calc(18*var(--u));display:flex;gap:calc(8*var(--u));z-index:6}
 .tools button{height:calc(40*var(--u));min-width:calc(40*var(--u));padding:0 calc(14*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);
-  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);font:700 calc(12*var(--u)) Manrope;color:var(--cream);display:flex;align-items:center;gap:calc(8*var(--u));justify-content:center}
-.tools select{height:calc(40*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);color:var(--cream);font:700 calc(13*var(--u)) Manrope;padding:0 calc(12*var(--u));width:calc(112*var(--u));text-overflow:ellipsis}.tools select option{background:#1E1E1E;color:#FFF3E6}.tools select:focus-visible{outline:2px solid var(--cream);outline-offset:2px}.tools button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);font:700 max(14px,calc(12*var(--u))) Manrope;color:var(--cream);display:flex;align-items:center;gap:calc(8*var(--u));justify-content:center}
+.tools select{height:calc(40*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);color:var(--cream);font:700 max(14px,calc(13*var(--u))) Manrope;padding:0 calc(12*var(--u));width:calc(112*var(--u));text-overflow:ellipsis}.tools select option{background:#1E1E1E;color:#FFF3E6}.tools select:focus-visible{outline:2px solid var(--cream);outline-offset:2px}.tools button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 .langw{position:relative;height:calc(40*var(--u));display:flex;align-items:center;gap:calc(8*var(--u));padding:0 calc(14*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px);color:var(--cream);cursor:pointer}
 .langw .gl{width:calc(20*var(--u));height:calc(20*var(--u));flex:none}.langw .fl{font:400 calc(20*var(--u)) "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",Manrope;line-height:1}
 .tools .langw select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}.langw:focus-within{outline:2px solid var(--cream);outline-offset:2px}
 .tools .dot{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:var(--orange)}
 .tools [aria-pressed=false] .dot{background:transparent;box-shadow:inset 0 0 0 2px var(--text2)}
-.hint{position:absolute;left:50%;top:calc(72*var(--u));transform:translateX(-50%);font:500 calc(12*var(--u)) Manrope;color:var(--text2);opacity:.8;transition:opacity .6s;white-space:nowrap;letter-spacing:.02em}
+.hint{position:absolute;left:50%;top:calc(72*var(--u));transform:translateX(-50%);font:500 max(14px,calc(12*var(--u))) Manrope;color:var(--text2);opacity:.8;transition:opacity .6s;white-space:nowrap;letter-spacing:.02em}
 .hint.off{opacity:0}
 
 /* o centro: a explicação do app em foco */
 .center{position:absolute;left:50%;bottom:calc(178*var(--u));transform:translateX(-50%);width:calc(430*var(--u));max-width:92vw;text-align:center}
-.center .ey{font:800 calc(11.5*var(--u)) Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--wc);margin-bottom:calc(10*var(--u))}
+.center .ey{font:800 max(14px,calc(11.5*var(--u))) Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--wc);margin-bottom:calc(10*var(--u))}
 .center h1{font:500 calc(40*var(--u))/1.08 Nunito;letter-spacing:-.01em;margin-bottom:calc(14*var(--u));text-wrap:balance}
 .center .cd{font:400 calc(17*var(--u))/1.45 Nunito;color:var(--text2);text-wrap:pretty}
-.center .cw{margin-top:calc(14*var(--u));font:500 calc(13*var(--u)) Manrope;color:var(--cream);opacity:.85}
+.center .cw{margin-top:calc(14*var(--u));font:500 max(14px,calc(13*var(--u))) Manrope;color:var(--cream);opacity:.85}
 .center .cw:before{content:"";display:inline-block;width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:var(--orange);margin-right:calc(8*var(--u));vertical-align:middle}
-.center .cm{margin-top:calc(12*var(--u));font:500 calc(12*var(--u)) Manrope;color:var(--text2);display:flex;gap:calc(10*var(--u));justify-content:center;align-items:center;flex-wrap:wrap}
+.center .cm{margin-top:calc(12*var(--u));font:500 max(14px,calc(12*var(--u))) Manrope;color:var(--text2);display:flex;gap:calc(10*var(--u));justify-content:center;align-items:center;flex-wrap:wrap}
 .center .pl.ex{background:var(--orange);border-color:var(--orange);color:#1a0f08}.center .fi{color:var(--cream)}
-.center .pl{border:1px solid var(--wc);color:var(--wc);border-radius:99px;padding:calc(2*var(--u)) calc(9*var(--u));font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:calc(10.5*var(--u))}
+.center .pl{border:1px solid var(--wc);color:var(--wc);border-radius:99px;padding:calc(2*var(--u)) calc(9*var(--u));font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:max(14px,calc(10.5*var(--u)))}
 .center.pulse h1{color:#fff}
 
 /* trilho vertical dos mundos + linha do mundo (mesmas medidas do StripHome, em dp) */
@@ -80,14 +80,14 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .segin b{font-weight:500;color:#fff;margin-right:calc(8*var(--u))}
 
 /* a fileira de cards: os apps (funções) do mundo */
-.clip{position:absolute;left:calc((var(--M) - 16)*var(--u));right:0;bottom:calc(10*var(--u));height:calc(80*var(--u));overflow:hidden;
+.clip{position:absolute;left:calc((var(--M) - 16)*var(--u));right:0;bottom:calc(10*var(--u));height:calc(100*var(--u));overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(16*var(--u)));mask-image:linear-gradient(90deg,transparent 0,#000 calc(16*var(--u)))}
-.track{position:absolute;left:calc(16*var(--u));top:calc(10*var(--u));height:calc(60*var(--u));display:flex;gap:calc(10*var(--u));transition:transform .25s var(--ease)}
-.card{flex:none;width:calc(var(--cw)*var(--u));height:calc(60*var(--u));border-radius:calc(18*var(--u));background:rgba(30,30,30,.42);border:1px solid rgba(255,255,255,.26);
+.track{position:absolute;left:calc(16*var(--u));top:calc(10*var(--u));min-height:calc(60*var(--u));display:flex;gap:calc(10*var(--u));transition:transform .25s var(--ease)}
+.card{flex:none;width:calc(var(--cw)*var(--u));min-height:calc(60*var(--u));padding-block:calc(6*var(--u));box-sizing:border-box;border-radius:calc(18*var(--u));background:rgba(30,30,30,.42);border:1px solid rgba(255,255,255,.26);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;gap:calc(9*var(--u));padding:0 calc(12*var(--u));
   transition:transform .25s var(--ease),background .25s var(--ease)}
 .card svg{width:calc(20*var(--u));height:calc(20*var(--u));flex:none;color:var(--c)}
-.card span{font:500 calc(12.5*var(--u))/1.2 Nunito;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+.card span{font:500 max(14px,calc(12.5*var(--u)))/1.2 Nunito;color:#fff;min-width:0;overflow-wrap:anywhere;hyphens:auto;text-align:left}
 .card.f{transform:translateY(calc(-4*var(--u))) scale(1.08);background:rgba(40,40,40,.62)}
 .ring{position:absolute;left:0;top:0;pointer-events:none;border:calc(2*var(--u)) solid var(--cream);border-radius:calc(20*var(--u));
   width:calc(var(--cw)*1.08*var(--u));height:calc(60*1.08*var(--u));transition:transform .25s var(--ease);box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.35)}
@@ -97,12 +97,12 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .sofy.hide{opacity:0}
 .sofy .flip{transition:transform .35s var(--ease);transform-origin:50% 100%}
 .sofy svg{width:100%;overflow:visible;display:block;pointer-events:auto;cursor:pointer}
-.sofy .bubble{position:absolute;bottom:100%;left:50%;width:calc(215*var(--u));max-width:80vw;transform:translate(-50%,6px) scale(.96);opacity:0;pointer-events:none;
-  background:var(--cream);color:var(--night);border-radius:calc(18*var(--u));padding:calc(12*var(--u)) calc(14*var(--u));font:700 calc(13*var(--u))/1.4 Manrope;text-align:left;
-  transition:opacity .4s var(--ease),transform .5s var(--ease);box-shadow:0 14px 34px rgba(0,0,0,.45);margin-bottom:6px}
+.sofy .bubble{position:absolute;bottom:100%;left:50%;width:calc(215*var(--u));max-width:80vw;transform:translate(-50%,6px) scale(.96);opacity:0;visibility:hidden;pointer-events:none;
+  background:var(--cream);color:var(--night);border-radius:calc(18*var(--u));padding:calc(12*var(--u)) calc(14*var(--u));font:700 max(14px,calc(13*var(--u)))/1.4 Manrope;text-align:left;
+  transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .5s;box-shadow:0 14px 34px rgba(0,0,0,.45);margin-bottom:6px}
 .sofy .bubble b{display:block;font:900 calc(15*var(--u)) Nunito;margin-bottom:3px;color:var(--orange-on-light)}
 .sofy .bubble:after{content:"";position:absolute;top:100%;left:var(--tail,50%);margin-left:-8px;border:8px solid transparent;border-top-color:var(--cream)}
-.sofy.say .bubble{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+.sofy.say .bubble{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);pointer-events:auto;transition-delay:0s}
 .sofy .bubble button{position:absolute;top:4px;right:6px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:#555;font:800 16px Manrope}
 .sofy .bubble button:hover{background:rgba(0,0,0,.08)}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
@@ -173,7 +173,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .arow{display:flex;flex-wrap:wrap;gap:calc(14*var(--u));margin-bottom:calc(18*var(--u))}
 .tile{display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--u));width:calc(104*var(--u));padding:calc(14*var(--u)) calc(8*var(--u));text-align:center}
 .tile i{font:800 calc(28*var(--u)) Nunito;width:calc(56*var(--u));height:calc(56*var(--u));border-radius:calc(16*var(--u));display:grid;place-items:center;background:var(--cc);color:#121212;font-style:normal}
-.tile span{font-size:calc(14*var(--u)*var(--tz))}
+.tile span{font-size:max(14px,calc(14*var(--u)*var(--tz)))}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:calc(16*var(--u));width:min(100%,calc(560*var(--u)));font-size:calc(20*var(--u)*var(--tz));min-height:calc(64*var(--u))}
 .adj{display:flex;align-items:center;gap:calc(12*var(--u))}
 .adj b{font:800 calc(26*var(--u)) Nunito;min-width:calc(90*var(--u));text-align:center}
@@ -193,7 +193,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 </head>
 <body>
 __NOSCRIPT__
-<div id="stage">
+<main id="stage">
   <div class="bg" id="bg"></div><div class="tint"></div><div class="veil"></div>
   <div class="island" id="island" role="status" aria-live="polite"><div class="in" id="islandIn"></div></div>
   <div class="brandpill" id="brandpill"><button class="bp" id="bp" aria-expanded="false" aria-controls="bpm" aria-haspopup="true" aria-label="Sofaly"><svg class="lm" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span class="wm">Sofa<b>ly</b></span><i class="chev"></i></button><nav class="bpm" id="bpm"><div><a href="__LINK_HOME__" aria-current="page" id="nv_home"></a><a href="__LINK_FEATURES__" id="nv_features"></a><a href="__LINK_PLANS__" id="nv_plans"></a><a href="__LINK_DEV__" id="nv_developers"></a><a href="__LINK_HELP__" id="nv_help"></a></div></nav></div>
@@ -206,7 +206,7 @@ __NOSCRIPT__
   <div class="screen" id="screen" role="dialog" aria-modal="true" aria-labelledby="scT" tabindex="-1"><div class="shead"><button class="sback" id="sback" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="scT"><i></i><span id="scTx"></span></h2></div><div class="sbody" id="sbody"></div></div>
   <div class="nightf" aria-hidden="true"></div>
 __SOFY__
-</div>
+</main>
 <script src="__P__assets/stage/i18n.js"></script>
 <script>
 const CARDS=__CARDS__;
@@ -226,7 +226,7 @@ let U=1,M=60,RX=32,CW=132;
 const root=document.documentElement.style;
 function metrics(){
   const vw=innerWidth,vh=innerHeight;
-  if(vw<700){U=vw/400;M=24;RX=14;CW=118}else{U=Math.min(vw/960,vh/540);M=60;RX=32;CW=132}
+  if(vw<700){U=vw/400;M=24;RX=14;CW=136}else{U=Math.min(vw/960,vh/540);M=60;RX=32;CW=132}
   root.setProperty('--u',U+'px');root.setProperty('--M',M);root.setProperty('--RX',RX);root.setProperty('--cw',CW);
 }
 /* ---------- sons: as mesmas contas do SonsCruz.kt (senos com envelope), 44100 Hz, volume 0,32 ---------- */
@@ -323,7 +323,8 @@ function buildRow(wi,enter){
   if(enter&&!RM&&t.animate)[...t.querySelectorAll('.card')].forEach(b=>{});
   return {t,r}}
 function ringTo(instant){if(!ring||!cards[sel[cur]])return;const c=cards[sel[cur]];
-  const x=c.offsetLeft-CW*U*.04,y=-(60*U*.04)-4*U;
+  const w=c.offsetWidth,h=c.offsetHeight;ring.style.width=w*1.08+'px';ring.style.height=h*1.08+'px';
+  const x=c.offsetLeft-w*.04,y=-(h*.04)-4*U;
   if(instant){ring.style.transition='none'}
   ring.style.transform='translate('+x+'px,'+y+'px)';
   if(instant){void ring.offsetWidth;ring.style.transition=''}
