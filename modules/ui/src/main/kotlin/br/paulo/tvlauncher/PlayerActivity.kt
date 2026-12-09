@@ -9,6 +9,14 @@ import br.paulo.tvlauncher.player.FormatoAoVivo
 import br.paulo.tvlauncher.player.LiveRecusa
 import br.paulo.tvlauncher.player.tocarArquivo
 import br.paulo.tvlauncher.player.voltarAoVivo
+import br.paulo.tvlauncher.player.atualizarSelo
+import br.paulo.tvlauncher.player.contarCanal
+import br.paulo.tvlauncher.player.gravarUltimo
+import br.paulo.tvlauncher.player.mostrarAviso
+import br.paulo.tvlauncher.player.mostrarAvisoBreve
+import br.paulo.tvlauncher.player.mostrarInfo
+import br.paulo.tvlauncher.player.posicionarAviso
+import br.paulo.tvlauncher.player.esconderAviso
 import br.paulo.tvlauncher.cast.CastPlan
 import br.paulo.tvlauncher.network.CastAgora
 import br.paulo.tvlauncher.resources.R
@@ -36,7 +44,6 @@ import androidx.media3.exoplayer.ExoPlayer
 import br.paulo.tvlauncher.alarm.Cronometros
 import br.paulo.tvlauncher.family.ControleParental
 import br.paulo.tvlauncher.family.Perfil
-import br.paulo.tvlauncher.family.RetrospectivaAno
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.player.BarraTempo
@@ -203,7 +210,7 @@ class PlayerActivity : Activity() {
     internal lateinit var grade: PlayerGradeView
     internal lateinit var numero: TextView
     internal lateinit var aviso: TextView
-    private lateinit var seloGravando: TextView   // "● GRAVANDO até 22:05" fixo no canto enquanto grava este canal
+    internal lateinit var seloGravando: TextView   // "● GRAVANDO até 22:05" fixo no canto enquanto grava este canal
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -514,58 +521,19 @@ class PlayerActivity : Activity() {
     internal val confirmarNumeroDepois = Runnable { confirmarNumero() }
 
     // ---------------------------------------------------------------- faixa de informação (embaixo)
-
-    /** Mostra o selo fixo só no ao vivo do canal que está gravando (no vídeo do passado ou noutro canal, some). */
-    internal fun atualizarSelo() {
-        val g = Gravacoes.atual?.takeIf { arquivo == null && it.canalId == atual?.id && !it.parar.get() }
-        seloGravando.text = g?.let { "● " + getString(R.string.grv_selo, TimeText.clock(it.fim)) }.orEmpty()
-        seloGravando.visibility = if (g != null) View.VISIBLE else View.GONE
-    }
+    // As funções estão em player/PlayerInfoStrip.kt; o estado fica aqui.
 
     internal val esconderInfo = Runnable { info.visibility = View.GONE }
 
-    internal fun mostrarInfo() {
-        // Com a lista ou a grade aberta (ex.: voltou de Filmes e o canal retomou), a faixa do canal ficaria por cima delas.
-        if (lista.aberta || grade.aberta) return
-        atualizarInfo()
-        info.visibility = View.VISIBLE
-        tela.removeCallbacks(esconderInfo)
-        tela.postDelayed(esconderInfo, ESCONDER_INFO_MS)
-    }
-
     // O que já foi gravado no ultimo.json (canal + início do 1º programa): só regrava quando muda.
-    private var gravado = ""
+    internal var gravado = ""
 
-    /** O último canal e os próximos programas dele, para o destaque da HOME (que roda em outro processo). */
     /**
      * Ideia 92 ("Sua TV em 2026"): soma os minutos do canal que estava tocando quando troca de canal ou sai do player.
      * Canal bloqueado ou de categoria oculta não conta (mesma regra do "Continuar" da HOME).
      */
-    private var vendoCanal: Canal? = null
-    private var vendoDesde = 0L
-    private fun contarCanal(novo: Canal?) {
-        val agora = android.os.SystemClock.elapsedRealtime()
-        val antes = vendoCanal
-        if (antes != null && antes.id != novo?.id) {
-            val min = (agora - vendoDesde) / 60_000
-            if (min > 0 && PlayerFiltro.podeIrParaHome(antes, filtro.ocultas, parental)) {
-                val app = applicationContext; val nome = antes.nome
-                gravar { RetrospectivaAno.somarCanal(app, nome, min) }
-            }
-        }
-        if (novo == null || antes?.id != novo.id) { vendoCanal = novo; vendoDesde = agora }
-    }
-
-    internal fun gravarUltimo(c: Canal) {
-        // O "Continuar" da HOME não mostra canal bloqueado nem de categoria oculta (antes só olhava o bloqueado, e um
-        // canal adulto aberto com o PIN ia parar na HOME com nome e programa).
-        if (!PlayerFiltro.podeIrParaHome(c, filtro.ocultas, parental)) return
-        val programas = c.guiaId.takeIf { it.isNotEmpty() }?.let { guia.proximos(it, System.currentTimeMillis(), 4) }.orEmpty()
-        val marca = "${c.id}|${programas.firstOrNull()?.inicio}|${programas.size}"
-        if (marca == gravado) return
-        gravado = marca
-        gravar { PlayerArmazem.definirUltimoCanal(this, c, programas) }
-    }
+    internal var vendoCanal: Canal? = null
+    internal var vendoDesde = 0L
 
     // ---------------------------------------------------------------- opções, gravação, TV de volta e pausa curta
     // O estado fica aqui; os menus e as teclas estão em PlayerOptions.kt.
@@ -617,25 +585,11 @@ class PlayerActivity : Activity() {
 
     // ---------------------------------------------------------------- busca e filtros
 
-    // ---------------------------------------------------------------- avisos
+    // ---------------------------------------------------------------- avisos (funções em player/PlayerInfoStrip.kt)
 
     // Um só "esconder depois" por vez: o de um aviso breve anterior (ex.: "favorito") apagava um aviso novo e importante
     // ("canal bloqueado", "sem sinal") antes da hora. Cada aviso novo cancela o esconder pendente.
-    private val esconderAvisoDepois = Runnable { esconderAviso() }
-    private fun posicionarAviso() {
-        val lp = aviso.layoutParams as? FrameLayout.LayoutParams ?: return
-        val naLista = lista.aberta
-        val gravidade = if (naLista) Gravity.BOTTOM or Gravity.END else Gravity.CENTER
-        if (lp.gravity == gravidade) return
-        lp.gravity = gravidade
-        lp.width = if (naLista) dp(290) else FrameLayout.LayoutParams.WRAP_CONTENT
-        if (naLista) lp.setMargins(0, 0, dp(Estilo.MARGEM_LATERAL), dp(40)) else lp.setMargins(0, 0, 0, 0)
-        aviso.layoutParams = lp
-    }
-
-    internal fun mostrarAviso(t: String) { tela.removeCallbacks(esconderAvisoDepois); aviso.text = t; aviso.visibility = View.VISIBLE }
-    internal fun esconderAviso() { tela.removeCallbacks(avisoCarregando); tela.removeCallbacks(esconderAvisoDepois); aviso.visibility = View.GONE }
-    internal fun mostrarAvisoBreve(t: String, ms: Long = 2_500) { mostrarAviso(t); tela.postDelayed(esconderAvisoDepois, ms) }
+    internal val esconderAvisoDepois = Runnable { esconderAviso() }
 
     // ---------------------------------------------------------------- aparência
 
