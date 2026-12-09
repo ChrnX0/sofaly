@@ -45,7 +45,7 @@ internal class PrevisaoQuadro(val d: ForecastData, tempTopo: Int?) {
 
 internal class PaginaAgora(val pagina: LinearLayout, val primeiraDica: View, val sofy: SofyDrawable, val iconeAgora: String)
 internal class PaginaHoras(val pagina: LinearLayout, val primeiraHora: View?, val dias: View)
-internal class PaginaDetalhes(val pagina: LinearLayout, val detalhes: View, val primeiroDeBaixo: View, val titulo: String)
+internal class PaginaDetalhes(val pagina: LinearLayout, val detalhes: View, val primeiroDeBaixo: View, val titulo: Int)
 
 internal fun PrevisaoActivity.paginaAgora(q: PrevisaoQuadro, chovendo: Boolean, lugar: String): PaginaAgora {
     val d = q.d; val i0 = q.i0; val fim = q.fim; val tempAgora = q.tempAgora; val maxHoje = q.maxHoje; val minHoje = q.minHoje
@@ -288,7 +288,6 @@ internal fun PrevisaoActivity.paginaDetalhes(q: PrevisaoQuadro): PaginaDetalhes 
     trio.addView(sol, LinearLayout.LayoutParams(0, -1, 1.15f).apply { if (comAr) marginStart = dp(Grade.VAO / 2); marginEnd = dp(Grade.VAO / 2) })
     if (comLua) trio.addView(lua, LinearLayout.LayoutParams(0, -1, 1.15f).apply { marginStart = dp(Grade.VAO / 2) })
     p3.addView(trio, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
-    // A seta e o leitor de tela dizem só o que a 3ª tela tem (sem ar, nada de "ar" no nome).
     // A seta e o leitor de tela dizem só o que a 3ª tela tem (sem ar, nada de "ar" no nome).
     return PaginaDetalhes(p3, detalhes, trio.getChildAt(0), ForecastText.detailsPageTitle(comAr, comLua))
 }
