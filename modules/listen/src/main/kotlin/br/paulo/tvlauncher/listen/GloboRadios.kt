@@ -42,9 +42,16 @@ object GloboLogica {
     }
 
     /** A rádio mais perto da mira, até [maxGraus] (longe demais = nenhuma: a mira está no oceano). */
-    fun maisPerto(l: List<Radios.Radio>, lat0: Double, lon0: Double, maxGraus: Double = 6.0): Radios.Radio? =
-        l.filter { !it.lat.isNaN() && !it.lon.isNaN() }.minByOrNull { distancia(it.lat, it.lon, lat0, lon0) }
-            ?.takeIf { distancia(it.lat, it.lon, lat0, lon0) <= maxGraus }
+    fun maisPerto(l: List<Radios.Radio>, lat0: Double, lon0: Double, maxGraus: Double = 6.0): Radios.Radio? {
+        // Laço simples, sem lista nova: roda a cada quadro do giro, com milhares de rádios (filter+minBy alocava e media duas vezes).
+        var melhor: Radios.Radio? = null; var dMelhor = Double.MAX_VALUE
+        for (r in l) {
+            if (r.lat.isNaN() || r.lon.isNaN()) continue
+            val d = distancia(r.lat, r.lon, lat0, lon0)
+            if (d < dMelhor) { dMelhor = d; melhor = r }
+        }
+        return melhor?.takeIf { dMelhor <= maxGraus }
+    }
 
     fun longitude(l: Double): Double { var x = (l + 180) % 360; if (x < 0) x += 360; return x - 180 }
 
@@ -76,6 +83,10 @@ class GloboRadiosView(ctx: Context, private val radios: List<Radios.Radio>, inic
     private val pMira = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt(); style = Paint.Style.STROKE; strokeWidth = 2 * d }
     private val pEsfera = Paint(Paint.ANTI_ALIAS_FLAG)
     private val pts = FloatArray(comLugar.size * 2)
+    // As linhas da bola não mudam: montadas uma vez (antes eram ~1000 pares novos por quadro).
+    private val grade: List<List<Pair<Double, Double>>> =
+        (-60..60 step 30).map { lat -> (0..72).map { lat.toDouble() to it * 5.0 - 180 } } +
+            (-180 until 180 step 30).map { lon -> (0..36).map { it * 5.0 - 90 to lon.toDouble() } }
 
     init { isFocusable = true; isFocusableInTouchMode = true; setBackgroundColor(0xF20C0C0B.toInt()) }
 
@@ -92,8 +103,7 @@ class GloboRadiosView(ctx: Context, private val radios: List<Radios.Radio>, inic
         val r = raio(); val cx = width / 2f; val cy = height / 2f
         c.drawCircle(cx, cy, r, pEsfera)
         // Paralelos e meridianos a cada 30°: dão a forma de bola.
-        for (lat in -60..60 step 30) linha(c, cx, cy, r, (0..72).map { lat.toDouble() to it * 5.0 - 180 })
-        for (lon in -180 until 180 step 30) linha(c, cx, cy, r, (0..36).map { it * 5.0 - 90 to lon.toDouble() })
+        for (g in grade) linha(c, cx, cy, r, g)
         var n = 0
         for (x in comLugar) {
             val p = GloboLogica.projetar(x.lat, x.lon, lat0, lon0)
