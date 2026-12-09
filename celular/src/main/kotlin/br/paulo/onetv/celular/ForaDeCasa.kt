@@ -30,8 +30,8 @@ object ForaDeCasa {
         a.getSharedPreferences("controle", android.content.Context.MODE_PRIVATE).edit().putBoolean("fora_perguntou:" + Pareamento.chave(tv), true).apply()
 
     /** [pronto] roda na thread da tela quando o celular ficou pronto para fora de casa. */
-    fun perguntar(a: Activity, tv: Pareamento.Tv, pronto: () -> Unit) {
-        if (a.isFinishing || a.isDestroyed) return
+    fun perguntar(a: Activity, tv: Pareamento.Tv, pronto: () -> Unit): Dialog? {
+        if (a.isFinishing || a.isDestroyed) return null
         marcarPerguntou(a, tv)
         val ui = Handler(Looper.getMainLooper())
         fun dp(v: Int) = Visual.dp(a, v)
@@ -99,5 +99,6 @@ object ForaDeCasa {
         }
         d.show()
         campo.requestFocus()
+        return d
     }
 }

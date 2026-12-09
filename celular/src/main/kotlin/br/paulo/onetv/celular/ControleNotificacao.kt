@@ -69,8 +69,17 @@ class TeclaRecebedor : BroadcastReceiver() {
         // para o goAsync nunca passar do prazo do Android (60 s) com vários toques seguidos.
         val pedidaEm = android.os.SystemClock.elapsedRealtime()
         ApiTv.emOrdem {
-            try { if (android.os.SystemClock.elapsedRealtime() - pedidaEm <= ESPERA_MAX_MS) ApiTv.tecla(tv, tecla) }
-            finally { fim.finish() }
+            try {
+                if (android.os.SystemClock.elapsedRealtime() - pedidaEm <= ESPERA_MAX_MS) {
+                    // Caça 09/12/2026: sessão caída (401) deixava o botão mudo; agora um aviso diz que é preciso entrar de novo.
+                    if (ApiTv.tecla(tv, tecla).codigo == 401) {
+                        val app = ctx.applicationContext
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            android.widget.Toast.makeText(app, app.getString(R.string.cel_ctrl_entrar), android.widget.Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
+            } finally { fim.finish() }
         }
     }
 

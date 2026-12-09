@@ -317,9 +317,14 @@ class ControleActivity : Activity() {
         if (oferecer && !ForaDeCasa.jaPerguntou(this, tv)) perguntarFora()
     }
 
-    private fun perguntarFora() = ForaDeCasa.perguntar(this, tv) {
-        fora.visibility = View.GONE
-        situacao.text = getString(R.string.cel_fora_pronto)
+    /** A janela do PIN de fora de casa: fechada em onDestroy, senão a recriação (tema claro/escuro) a deixava vazar. */
+    private var janelaFora: android.app.Dialog? = null
+
+    private fun perguntarFora() {
+        janelaFora = ForaDeCasa.perguntar(this, tv) {
+            fora.visibility = View.GONE
+            situacao.text = getString(R.string.cel_fora_pronto)
+        }
     }
 
     /** Sem sessão (nunca entrou ou passou 30 min sem uso): o painel abre para o PIN, e o controle volta a valer. */
@@ -402,5 +407,5 @@ class ControleActivity : Activity() {
         estado.putBoolean(TECLADO_ABERTO, tecladoAberto)
     }
 
-    override fun onDestroy() { ui.removeCallbacksAndMessages(null); super.onDestroy() }
+    override fun onDestroy() { ui.removeCallbacksAndMessages(null); janelaFora?.dismiss(); janelaFora = null; super.onDestroy() }
 }
