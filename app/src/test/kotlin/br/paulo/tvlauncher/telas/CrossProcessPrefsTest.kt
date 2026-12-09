@@ -127,7 +127,11 @@ class CrossProcessPrefsTest {
         assertNull("a cópia remota alcança a tela por: $caminho", caminho)
     }
 
-    /** Procura [alvo] pelos campos de [de], até 6 passos (o vazamento tinha 4). Devolve o caminho, ou null. */
+    /**
+     * Procura [alvo] pelos campos de [de], até 6 passos. Devolve o caminho, ou null. Só entra em objetos nossos: o
+     * Android guarda a tela da frente no contexto do app (ContextImpl.mAutofillClient) e isso não é vazamento nosso.
+     * Achar [alvo] direto num campo nosso basta: no defeito, o Wrapped guardava a tela em mBase.
+     */
     private fun alcanca(de: Any, alvo: Any): String? {
         val vistos = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<Any, Boolean>())
         var nivel = listOf(de to de.javaClass.simpleName)
@@ -135,7 +139,7 @@ class CrossProcessPrefsTest {
             val proximo = ArrayList<Pair<Any, String>>()
             for ((o, rota) in nivel) {
                 if (o === alvo) return rota
-                if (!vistos.add(o)) continue
+                if (!vistos.add(o) || !nosso(o.javaClass.name)) continue
                 var c: Class<*>? = o.javaClass
                 while (c != null && !c.name.startsWith("java.") && !c.name.startsWith("kotlin.")) {
                     for (f in c.declaredFields) {
@@ -152,6 +156,8 @@ class CrossProcessPrefsTest {
         }
         return null
     }
+
+    private fun nosso(classe: String) = classe.startsWith("br.paulo.tvlauncher.")
 
     @Test fun arquivoGrandeFicaLocal() {
         val grande = "x".repeat((CrossProcessPrefs.MAX_BYTES + 10).toInt())
