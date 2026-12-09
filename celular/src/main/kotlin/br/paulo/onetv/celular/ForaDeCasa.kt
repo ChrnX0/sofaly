@@ -49,6 +49,7 @@ object ForaDeCasa {
             textSize = 22f; gravity = Gravity.CENTER
             setTextColor(Visual.TEXTO); setHintTextColor(Visual.TEXTO_2)
             background = Visual.cartao(a); setPadding(dp(16), dp(14), dp(16), dp(14))
+            minHeight = dp(56)   // o campo tinha 41 dp de altura: abaixo dos 48 dp de alvo de toque (teste do leitor de tela, 09/12/2026)
             imeOptions = EditorInfo.IME_ACTION_DONE
         }
         var ocupado = false
@@ -80,7 +81,7 @@ object ForaDeCasa {
         val corpo = LinearLayout(a).apply {
             orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(24), dp(24), dp(20))
             background = GradientDrawable().apply { cornerRadius = dp(DesignTokens.RADIUS_MEDIUM).toFloat(); setColor(Visual.FUNDO) }
-            addView(Visual.texto(a, a.getString(R.string.cel_fora_titulo), 22f, negrito = true))
+            addView(Visual.texto(a, a.getString(R.string.cel_fora_titulo), 22f, negrito = true, cabecalho = true))
             addView(Visual.texto(a, a.getString(R.string.cel_fora_explica), 16f, Visual.TEXTO_2).apply { setPadding(0, dp(8), 0, dp(16)) })
             addView(campo, LinearLayout.LayoutParams(-1, -2))
             addView(situacao)

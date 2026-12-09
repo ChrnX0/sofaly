@@ -90,8 +90,13 @@ object Visual {
 
     fun dp(ctx: Context, v: Int) = (v * ctx.resources.displayMetrics.density + 0.5f).toInt()
 
-    fun texto(ctx: Context, s: String, sp: Float = 17f, cor: Int = TEXTO, negrito: Boolean = false) = TextView(ctx).apply {
+    /**
+     * [cabecalho] marca o texto como título para o TalkBack: quem usa o leitor navega por cabeçalhos e pula direto de uma
+     * seção à outra (título da tela, nome da casa, "Achadas na rede"). Sem isso a tela é uma lista plana (Sofy, 09/12/2026).
+     */
+    fun texto(ctx: Context, s: String, sp: Float = 17f, cor: Int = TEXTO, negrito: Boolean = false, cabecalho: Boolean = false) = TextView(ctx).apply {
         text = s; setTextColor(cor); setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
+        if (cabecalho) isAccessibilityHeading = true
         if (negrito) typeface = fonteTitulo(ctx)
         setLineSpacing(0f, 1.2f)
     }
