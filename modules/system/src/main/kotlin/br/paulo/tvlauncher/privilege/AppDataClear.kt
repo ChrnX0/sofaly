@@ -33,7 +33,7 @@ object AppDataClear {
             ctx.getSystemService(DevicePolicyManager::class.java).clearApplicationUserData(
                 AppIdentity.admin(ctx), pacote, executor
             ) { _, sucesso -> ok = sucesso; pronto.countDown() }
-        } catch (e: Exception) { return "o Android recusou: ${e.javaClass.simpleName}" }
+        } catch (e: Exception) { android.util.Log.w("AppDataClear", "clearApplicationUserData recusado", e); return "o Android recusou" }
         if (!pronto.await(30, TimeUnit.SECONDS)) return "o Android não respondeu em 30 s"
         return if (ok) null else "o Android recusou"
     }

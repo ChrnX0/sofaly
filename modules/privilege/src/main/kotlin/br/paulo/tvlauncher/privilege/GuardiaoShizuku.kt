@@ -160,7 +160,7 @@ object GuardiaoShizuku {
             pista, prazoMs,
             aoFalhar = { e ->
                 aoFalhar(if (e is java.util.concurrent.TimeoutException) "o adb está ocupado; tente de novo"
-                         else "${e.javaClass.simpleName}: ${(e.cause ?: e).message}")
+                         else br.paulo.tvlauncher.ErroClaro.texto(app, e.cause ?: e))
             },
             naRapida = { FilaDuasPistas.Rapida.Feito(parearAgora(app, porta, codigo, aoFalhar)) },
             naLenta = { parearAgora(app, porta, codigo, aoFalhar) },
@@ -176,7 +176,7 @@ object GuardiaoShizuku {
         }
     } catch (e: Throwable) {
         anotar(app, "pair FALHOU: ${e.javaClass.simpleName}: ${e.message}")
-        aoFalhar("${e.javaClass.simpleName}: ${e.message}")
+        aoFalhar(br.paulo.tvlauncher.ErroClaro.texto(app, e))   // o detalhe técnico fica no log (anotar, acima)
         false
     }
 
