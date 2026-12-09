@@ -241,6 +241,8 @@ class LauncherApp : Application() {
         runCatching { CompilarAot.iniciar(this) }
         runCatching { CobrancaPlay.atualizar(this) }   // build da Play: confere com a loja o plano comprado (no-op no APK do site)
         runCatching { CompatibilidadeTv.vigiar(this) }   // mede o "acordar" do relatório de compatibilidade (CompatibilidadeTv.kt)
+        // As outras telas não esperam a 1ª leitura das preferências do disco (PrefsWarmup.kt).
+        PrefsWarmup.aquecerNoFundo(this)
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_depois_da_home")
     }
 }
