@@ -20,6 +20,7 @@ import br.paulo.tvlauncher.player.LegendaExterna
 import br.paulo.tvlauncher.player.OndeAssistir
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
+import br.paulo.tvlauncher.player.fichaFilme
 import br.paulo.tvlauncher.player.PlayerLista
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.player.Vod
