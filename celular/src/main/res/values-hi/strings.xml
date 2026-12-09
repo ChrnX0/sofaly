@@ -114,4 +114,6 @@
     <string name="cel_busca_falhou">नेटवर्क पर टीवी खोजे नहीं जा सके। जाँचें कि Wi-Fi चालू है, या टीवी का पता लिखें।</string>
     <string name="cel_digitar_ip">टीवी का पता लिखें</string>
     <string name="cel_ip_invalido">यह घरेलू नेटवर्क का पता नहीं है (जैसे 192.168.1.20)।</string>
+    <string name="cel_sem_seletor">इस फ़ोन का कोई भी ऐप फ़ाइलें नहीं चुन सकता। फ़ाइल मैनेजर इंस्टॉल करें और फिर कोशिश करें।</string>
+    <string name="cel_link_nao_abre">यह लिंक नहीं खुल सका: इस फ़ोन का कोई भी ऐप इसे नहीं खोल सकता।</string>
 </resources>

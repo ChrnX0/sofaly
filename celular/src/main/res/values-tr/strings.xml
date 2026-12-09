@@ -114,4 +114,6 @@
     <string name="cel_busca_falhou">Ağdaki televizyonlar aranamadı. Wi-Fi\'nin açık olduğunu kontrol edin veya televizyonun adresini yazın.</string>
     <string name="cel_digitar_ip">Televizyonun adresini yazın</string>
     <string name="cel_ip_invalido">Bu bir ev ağı adresi değil (örneğin 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Bu telefondaki hiçbir uygulama dosya seçemiyor. Bir dosya yöneticisi yükleyip tekrar deneyin.</string>
+    <string name="cel_link_nao_abre">Bu bağlantı açılamadı: bu telefondaki hiçbir uygulama onu açamıyor.</string>
 </resources>

@@ -114,4 +114,6 @@
     <string name="cel_busca_falhou">تعذّر البحث عن أجهزة التلفاز في الشبكة. تأكد من تشغيل Wi-Fi أو اكتب عنوان التلفاز.</string>
     <string name="cel_digitar_ip">اكتب عنوان التلفاز</string>
     <string name="cel_ip_invalido">هذا ليس عنوان شبكة منزلية (مثال: 192.168.1.20).</string>
+    <string name="cel_sem_seletor">لا يوجد تطبيق على هذا الهاتف يمكنه اختيار الملفات. ثبّت مدير ملفات وحاول مرة أخرى.</string>
+    <string name="cel_link_nao_abre">تعذّر فتح هذا الرابط: لا يوجد تطبيق على هذا الهاتف يستطيع فتحه.</string>
 </resources>

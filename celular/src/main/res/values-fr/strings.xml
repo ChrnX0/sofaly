@@ -114,4 +114,6 @@
     <string name="cel_busca_falhou">Impossible de chercher des téléviseurs sur le réseau. Vérifiez que le Wi-Fi est activé ou saisissez l\'adresse du téléviseur.</string>
     <string name="cel_digitar_ip">Saisir l\'adresse du téléviseur</string>
     <string name="cel_ip_invalido">Ce n\'est pas une adresse de réseau domestique (par exemple 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Aucune application de ce téléphone ne peut choisir de fichiers. Installez un gestionnaire de fichiers et réessayez.</string>
+    <string name="cel_link_nao_abre">Impossible d\'ouvrir ce lien : aucune application de ce téléphone ne sait l\'ouvrir.</string>
 </resources>

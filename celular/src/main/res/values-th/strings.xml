@@ -112,4 +112,6 @@
     <string name="cel_busca_falhou">ค้นหาทีวีในเครือข่ายไม่สำเร็จ ตรวจสอบว่าเปิด Wi-Fi อยู่ หรือพิมพ์ที่อยู่ของทีวี</string>
     <string name="cel_digitar_ip">พิมพ์ที่อยู่ของทีวี</string>
     <string name="cel_ip_invalido">นี่ไม่ใช่ที่อยู่เครือข่ายในบ้าน (เช่น 192.168.1.20)</string>
+    <string name="cel_sem_seletor">ไม่มีแอปในโทรศัพท์เครื่องนี้ที่เลือกไฟล์ได้ ติดตั้งแอปจัดการไฟล์แล้วลองอีกครั้ง</string>
+    <string name="cel_link_nao_abre">เปิดลิงก์นี้ไม่ได้: ไม่มีแอปในโทรศัพท์เครื่องนี้ที่เปิดลิงก์ได้</string>
 </resources>

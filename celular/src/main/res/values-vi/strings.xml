@@ -112,4 +112,6 @@
     <string name="cel_busca_falhou">Không tìm được TV trong mạng. Hãy kiểm tra Wi-Fi đã bật chưa, hoặc nhập địa chỉ của TV.</string>
     <string name="cel_digitar_ip">Nhập địa chỉ của TV</string>
     <string name="cel_ip_invalido">Đây không phải địa chỉ mạng gia đình (ví dụ 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Không có ứng dụng nào trên điện thoại này chọn được tệp. Hãy cài trình quản lý tệp rồi thử lại.</string>
+    <string name="cel_link_nao_abre">Không mở được liên kết này: không có ứng dụng nào trên điện thoại này mở được.</string>
 </resources>

@@ -112,4 +112,6 @@
     <string name="cel_busca_falhou">Nem sikerült tévéket keresni a hálózaton. Ellenőrizd, hogy be van-e kapcsolva a Wi-Fi, vagy add meg a tévé címét.</string>
     <string name="cel_digitar_ip">A tévé címének megadása</string>
     <string name="cel_ip_invalido">Ez nem otthoni hálózati cím (például 192.168.1.20).</string>
+    <string name="cel_sem_seletor">A telefon egyetlen alkalmazása sem tud fájlt választani. Telepítsen fájlkezelőt, és próbálja újra.</string>
+    <string name="cel_link_nao_abre">A hivatkozást nem sikerült megnyitni: a telefon egyetlen alkalmazása sem tudja megnyitni.</string>
 </resources>

@@ -148,7 +148,12 @@ class PainelActivity : Activity() {
                 putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.mode == FileChooserParams.MODE_OPEN_MULTIPLE)
             }
             return try { @Suppress("DEPRECATION") startActivityForResult(i, pedidoArquivo); true }
-            catch (_: Exception) { escolha = null; cb.onReceiveValue(null); true }
+            catch (_: Exception) {
+                // Sem gerenciador de arquivos o toque no "enviar" da página não fazia nada; agora o app diz por quê.
+                escolha = null; cb.onReceiveValue(null)
+                Toast.makeText(this@PainelActivity, R.string.cel_sem_seletor, Toast.LENGTH_LONG).show()
+                true
+            }
         }
     }
 
@@ -198,7 +203,8 @@ class PainelActivity : Activity() {
         // Só endereços da própria TV ficam no app; o resto (ajuda, sites) abre no navegador.
         override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
             if (daTv(req.url)) return false
-            if (Pareamento.abreFora(req.url.scheme)) try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, req.url)) } catch (_: Exception) {}
+            if (Pareamento.abreFora(req.url.scheme)) try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, req.url)) }
+                catch (_: Exception) { Toast.makeText(this@PainelActivity, R.string.cel_link_nao_abre, Toast.LENGTH_LONG).show() }
             return true
         }
 

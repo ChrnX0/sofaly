@@ -114,4 +114,6 @@
     <string name="cel_busca_falhou">无法在网络中搜索电视。请检查 Wi-Fi 是否已开启，或输入电视的地址。</string>
     <string name="cel_digitar_ip">输入电视地址</string>
     <string name="cel_ip_invalido">这不是家庭网络地址（例如 192.168.1.20）。</string>
+    <string name="cel_sem_seletor">此手机上没有可以选择文件的应用。请安装文件管理器后重试。</string>
+    <string name="cel_link_nao_abre">无法打开此链接：此手机上没有能打开它的应用。</string>
 </resources>

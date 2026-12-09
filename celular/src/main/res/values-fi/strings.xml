@@ -112,4 +112,6 @@
     <string name="cel_busca_falhou">Verkon television haku epäonnistui. Tarkista, että Wi-Fi on päällä, tai kirjoita television osoite.</string>
     <string name="cel_digitar_ip">Kirjoita television osoite</string>
     <string name="cel_ip_invalido">Tämä ei ole kotiverkon osoite (esimerkiksi 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Mikään tämän puhelimen sovellus ei voi valita tiedostoja. Asenna tiedostonhallinta ja yritä uudelleen.</string>
+    <string name="cel_link_nao_abre">Linkkiä ei voitu avata: mikään tämän puhelimen sovellus ei osaa avata sitä.</string>
 </resources>
