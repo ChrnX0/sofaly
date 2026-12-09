@@ -99,7 +99,7 @@ class TelasCelularTest {
         app.getSharedPreferences("controle", Context.MODE_PRIVATE).edit().clear().commit()
         File(saida, "celular-$nome.md").writeText(md.toString())
         assertTrue("Telas do celular fora do padrão (contraste WCAG AA, letra < 12 sp, texto cortado, alvo < 48 dp, sem nome " +
-            "para o TalkBack):\n" + achados.joinToString("\n"), achados.isEmpty())
+            "para o TalkBack, nome só símbolo ou repetido):\n" + achados.joinToString("\n"), achados.isEmpty())
     }
 
     private fun abrirEMedir(tela: String, intent: Intent, nome: String, md: StringBuilder, achados: MutableList<String>) {
@@ -164,6 +164,17 @@ class TelasCelularTest {
             val w = (r.width() / dp).roundToInt(); val h = (r.height() / dp).roundToInt()
             if (w < 48 || h < 48) achados += "ALVO PEQUENO ${rot(nome.ifBlank { v.javaClass.simpleName })} com ${w}x${h} dp (mínimo 48x48)"
             if (nome.isBlank()) achados += "SEM NOME PARA O TALKBACK ${v.javaClass.simpleName} em ${w}x${h} dp"
+            // O leitor só diz "botão" para quem se anuncia como botão; sem isso ele fala o texto e a pessoa não sabe que toca.
+            val papel = v.createAccessibilityNodeInfo().className?.toString()
+            if (papel != android.widget.Button::class.java.name) achados += "SEM PAPEL DE BOTÃO ${rot(nome)} (${papel ?: "sem classe"})"
+        }
+        // Nome que o leitor de tela fala: só símbolo ("⏯", "▲") vira "triângulo preto" ou nada; e dois controles com o mesmo
+        // nome na mesma tela não dizem qual é qual (Sofy, 09/12/2026).
+        val falados = tocaveis.map { (v, _) -> v to nomeFalado(v).trim() }.filter { it.second.isNotEmpty() }
+        for ((v, nome) in falados) if (nome.none { it.isLetterOrDigit() })
+            achados += "NOME SÓ SÍMBOLO ${rot(nome)} em ${v.javaClass.simpleName}: o leitor de tela não fala nada útil"
+        falados.groupBy { it.second }.filter { it.value.size > 1 }.forEach { (nome, lista) ->
+            achados += "NOME REPETIDO ${rot(nome)} em ${lista.size} controles da mesma tela"
         }
         f.recycle(); fundo.recycle()
         return achados
