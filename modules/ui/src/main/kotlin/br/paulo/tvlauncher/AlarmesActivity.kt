@@ -12,24 +12,16 @@ import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.widget.FrameLayout
-import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import br.paulo.tvlauncher.alarm.AlarmScreenLogic
-import br.paulo.tvlauncher.alarm.AlarmeGarantia
 import br.paulo.tvlauncher.alarm.Datas
 import br.paulo.tvlauncher.alarm.Despertador
-import br.paulo.tvlauncher.alarm.VolumeAlarme
 import br.paulo.tvlauncher.home.CrossColumn
-import br.paulo.tvlauncher.home.CrossMeasures
-import br.paulo.tvlauncher.home.MolaViews
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.home.TimeWheel
-import br.paulo.tvlauncher.network.LgNetcast
-import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.settings.Fontes
 import java.util.Calendar
-import br.paulo.tvlauncher.alarm.Desligamento
 
 /**
  * A tela do despertador: abre com OK no relógio do topo. Também é o "app de despertador" do Android: atende
@@ -68,7 +60,7 @@ class AlarmesActivity : Activity() {
     internal fun pararPrevia() { ui.removeCallbacks(fimPrevia); previa?.release(); previa = null }
 
     /** O que está na tela: a lista ou o editor (null = nenhum, ex.: só a confirmação de um pedido). */
-    private var lista: Lista? = null
+    private var lista: AlarmesLista? = null
     private var editor: AlarmesEditor? = null
 
     /** OK segurado: hora em que desceu e se a ação de segurar já rodou (aí o soltar não faz o clique). */
@@ -195,8 +187,8 @@ class AlarmesActivity : Activity() {
         private const val SEGURAR_MS = 500L
         /** A prévia do som toca este tanto. */
         internal const val PREVIA_MS = 4000L
-        private const val ATALHO_ACORDAR = 7
-        private const val ATALHO_DORMIR = 23
+        internal const val ATALHO_ACORDAR = 7
+        internal const val ATALHO_DORMIR = 23
     }
 
     // ---------------------------------------------------------------- teclas
@@ -258,12 +250,12 @@ class AlarmesActivity : Activity() {
      * em laranja, no mesmo estilo do rótulo "PRÓXIMO ALARME": dois rótulos e nenhum título (crítica de design 19/11/2026).
      */
     @Suppress("UNUSED_PARAMETER")
-    private fun cabecalho(nome: String, pos: Int, total: Int): CharSequence = nome
+    internal fun cabecalho(nome: String, pos: Int, total: Int): CharSequence = nome
 
     internal fun novoCabecalho() = texto(Estilo.Papel.TITULO.sp, Estilo.TEXTO, 700)
 
     /** "Repetir   Seg a sex": o nome da opção em branco e o valor no laranja (o acento = "o que está escolhido"). */
-    private fun opcao(nome: String, valor: String): CharSequence {
+    internal fun opcao(nome: String, valor: String): CharSequence {
         val sb = SpannableStringBuilder(nome)
         if (valor.isEmpty()) return sb
         sb.append("   ")
@@ -298,204 +290,15 @@ class AlarmesActivity : Activity() {
         pararPrevia()
         editor = null
         conteudo.removeAllViews()
-        lista = Lista(focarId)
+        lista = AlarmesLista(this, focarId)
         nomear()
     }
 
-    /** A lista dos alarmes, "Novo alarme" e o volume do toque, numa coluna da cruz; à direita, o próximo alarme. */
-    private inner class Lista(focarId: Int?) {
-        val alarmes = Despertador.listar(this@AlarmesActivity).sortedWith(compareBy({ it.hora }, { it.minuto }))
-        val cab = novoCabecalho()
-        val coluna = CrossColumn(this@AlarmesActivity)
-        val proxRotulo = texto(18f, Estilo.TEXTO_3, 600)   // rótulo de seção: cinza, sem espaçar as letras (régua 22/11)
-        val proxHora = texto(72f, Estilo.TEXTO, 700)
-        val proxDia = texto(22f, CrossMeasures.COR_SUB, 600).apply {
-            setLineSpacing(dp(4).toFloat(), 1f)
-        }
-        val lg = VolumeLg.configurado(this@AlarmesActivity) && VolumeLg.alarmeLigado(this@AlarmesActivity)
-        val iNovo = alarmes.size
-        val prox = LinearLayout(this@AlarmesActivity).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(proxRotulo)
-            addView(proxHora, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
-            addView(proxDia, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
-        }
-        val iVolume = alarmes.size + 1
-
-        /** Três atalhos sob o próximo alarme (variante E, Paulo 02/12/2026): cada um faz numa tecla o que levaria um editor. */
-        private inner class Atalho(val rotulo: String, val toque: () -> Unit) {
-            val rot = texto(Estilo.Papel.CORPO.sp, Estilo.TEXTO_2, 600).apply { text = rotulo }
-            val pilula = Estilo.pilula(this@AlarmesActivity, focavel = false).apply { addView(rot) }
-        }
-        val atalhos = listOf(
-            Atalho(getString(R.string.al_atalho_acordar, TimeText.hourMinute(ATALHO_ACORDAR, 0))) { mostrarEditor(null, ATALHO_ACORDAR to 0) },
-            Atalho(getString(R.string.al_atalho_dormir, TimeText.hourMinute(ATALHO_DORMIR, 0))) { dormirAte(ATALHO_DORMIR) },
-            Atalho(getString(R.string.al_atalho_em_30)) { alarmeEm(30) })
-        /** Atalho escolhido (-1 = a foco está na lista da esquerda). */
-        var noAtalho = -1
-        val colunaAtalhos = LinearLayout(this@AlarmesActivity).apply {
-            orientation = LinearLayout.VERTICAL
-            atalhos.forEachIndexed { i, a -> addView(a.pilula, LinearLayout.LayoutParams(-2, -2).apply { if (i > 0) topMargin = dp(8) }) }
-        }
-
-        fun descricaoAtual(): CharSequence? = if (noAtalho >= 0) atalhos[noAtalho].rotulo else coluna.descricao()
-
-        fun pintarAtalhos() {
-            atalhos.forEachIndexed { i, a ->
-                val foco = i == noAtalho
-                a.pilula.background = if (foco) Estilo.fundoFocado(this@AlarmesActivity, Estilo.RAIO, Estilo.caixa(this@AlarmesActivity))
-                    else Estilo.caixa(this@AlarmesActivity)
-                a.rot.setTextColor(if (!foco) Estilo.TEXTO_2 else if (Estilo.focoEscurece(this@AlarmesActivity)) Estilo.TEXTO_NO_FOCO else Estilo.TEXTO)
-            }
-            coluna.alpha = if (noAtalho >= 0) 0.55f else 1f
-        }
-
-        /** A TV desliga na próxima [hora]:00 (hoje, ou amanhã se já passou). */
-        fun dormirAte(hora: Int) {
-            val alvo = Calendar.getInstance().apply {
-                set(Calendar.HOUR_OF_DAY, hora); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-                if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
-            }
-            Desligamento.agendar(this@AlarmesActivity, maxOf(1, ((alvo.timeInMillis - System.currentTimeMillis()) / 60_000L).toInt()))
-            Toast.makeText(this@AlarmesActivity, getString(R.string.al_atalho_dormir_ok, TimeText.hourMinute(hora, 0)), Toast.LENGTH_SHORT).show()
-        }
-
-        /** Alarme de uma vez só daqui a [min] minutos. */
-        fun alarmeEm(min: Int) {
-            val c = Calendar.getInstance().apply { add(Calendar.MINUTE, min) }
-            val novo = Despertador.salvar(this@AlarmesActivity,
-                Despertador.Alarme(0, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), 0, "", true, 0, 0, true, ""))
-            Toast.makeText(this@AlarmesActivity, getString(R.string.al_atalho_em_ok, min), Toast.LENGTH_SHORT).show()
-            mostrarLista(focarId = novo.id)
-        }
-
-        init {
-            conteudo.addView(cab, lp(-2, -2, 48, 36))
-            conteudo.addView(coluna, lp(dp(520), dp(384), 48, 92))
-            coluna.topo = dp(72).toFloat()
-            // O próximo alarme, em pilha (rótulo, hora grande, dia): um embaixo do outro, nunca por cima.
-            conteudo.addView(prox, lp(dp(300), -2, 620, 132))
-            conteudo.addView(colunaAtalhos, lp(-2, -2, 620, 376))
-            pintarAtalhos()
-            conteudo.addView(CrossColumn.dicas(this@AlarmesActivity,
-                getString(R.string.grv_dica_ok) to getString(R.string.al_dica_editar),
-                getString(R.string.grv_dica_segurar) to getString(R.string.al_dica_ligar),
-                getString(R.string.rede_tecla_voltar) to getString(R.string.al_dica_sair)), lp(-2, -2, 48, 490))
-            val i = alarmes.indexOfFirst { it.id == focarId }.takeIf { it >= 0 } ?: if (alarmes.isEmpty()) iNovo else 0
-            preencher(i)
-            if (!MolaViews.semAnimacao(conteudo)) Estilo.entrar(conteudo)
-        }
-
-        fun itemAlarme(a: Despertador.Alarme): CrossColumn.Item {
-            val linhas = ArrayList<String>()
-            val dias = Despertador.diasTexto(this@AlarmesActivity, a.dias)
-            val prox = Despertador.proximaVez(a)
-            linhas += if (prox == null) dias else "$dias · ${getString(R.string.al_info_toca, quando(prox))}"
-            if (a.nome.isNotBlank()) linhas += a.nome
-            // "Desligado" ao lado da hora, não só no detalhe (revisor dos dados reais, 25/11/2026: o detalhe só aparece no
-            // alarme com foco, e o 15:26 sem foco não dizia se tocava).
-            val hora: CharSequence = if (prox != null) Despertador.horaTexto(a) else android.text.SpannableString(
-                Despertador.horaTexto(a) + "  " + getString(R.string.al_desligado)).apply {
-                val i = Despertador.horaTexto(a).length
-                setSpan(android.text.style.RelativeSizeSpan(0.45f), i, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
-            return CrossColumn.Item(hora, linhas.joinToString("\n"), apagado = !a.ativo, fonte = 44f)
-        }
-
-        fun rotuloVolume(pct: Int) = if (pct <= 0 || (lg && pct == LgNetcast.NAO_MEXER)) getString(R.string.al_volume_nao_mexe)
-            else if (lg) "$pct" else "$pct%"
-        fun volumeAtual() = if (lg) AlarmeGarantia.volumeLg(this@AlarmesActivity) else AlarmeGarantia.volumeMinimo(this@AlarmesActivity)
-
-        fun preencher(escolher: Int) {
-            val itens = alarmes.map { itemAlarme(it) } + listOf(
-                CrossColumn.Item(getString(R.string.al_novo_mais), getString(R.string.al_novo_det)),
-                CrossColumn.Item(opcao(getString(R.string.al_volume_rotulo), rotuloVolume(volumeAtual())),
-                    getString(if (lg) R.string.al_volume_lg_det else R.string.al_volume_det)))
-            coluna.definir(itens, escolher)
-            cabecalhoEProximo()
-        }
-
-        fun cabecalhoEProximo() {
-            cab.text = cabecalho(getString(R.string.al_titulo), coluna.escolhido, coluna.tamanho)
-            val prox = Despertador.proximo(this@AlarmesActivity)
-            proxRotulo.text = getString(R.string.al_proximo_rotulo)
-            if (prox == null) {
-                // Sem alarme: a frase fala por si (varredura de melhorias 01/12/2026: o "--:--" a 35% parecia uma hora quebrada).
-                // O tamanho vem do próprio campo da hora (72 sp x 0,45), sem tamanho de letra escrito à mão (RegraTelasTest).
-                proxHora.text = android.text.SpannableString(getString(R.string.al_nenhum)).apply {
-                    setSpan(android.text.style.RelativeSizeSpan(0.45f), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                }
-                proxHora.alpha = 1f; proxDia.visibility = View.GONE
-            } else {
-                val c = Calendar.getInstance().apply { timeInMillis = prox.second }
-                proxDia.visibility = View.VISIBLE
-                proxHora.text = TimeText.hourMinute(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)); proxHora.alpha = 1f
-                val dia = when (Datas.diasAte(prox.second, System.currentTimeMillis())) {
-                    0L -> getString(R.string.al_hoje)
-                    1L -> getString(R.string.al_amanha)
-                    else -> java.text.SimpleDateFormat("EEEE, d", java.util.Locale.getDefault()).format(c.time)
-                }.replaceFirstChar { it.uppercase() }
-                proxDia.text = if (prox.first.nome.isBlank()) dia else dia + "\n" + prox.first.nome
-            }
-        }
-
-        fun seta(k: Int) {
-            val d = when (k) { KeyEvent.KEYCODE_DPAD_UP -> -1; KeyEvent.KEYCODE_DPAD_DOWN -> 1; else -> 0 }
-            if (noAtalho >= 0) {   // na coluna dos atalhos: ▲▼ entre eles, ◀ volta para a lista
-                when {
-                    k == KeyEvent.KEYCODE_DPAD_LEFT -> { noAtalho = -1; pintarAtalhos(); som(SonsCruz.Som.ANDAR) }
-                    d != 0 && noAtalho + d in atalhos.indices -> { noAtalho += d; pintarAtalhos(); som(SonsCruz.Som.ANDAR) }
-                    else -> som(SonsCruz.Som.BORDA)
-                }
-                return
-            }
-            if (k == KeyEvent.KEYCODE_DPAD_RIGHT) { noAtalho = 0; pintarAtalhos(); som(SonsCruz.Som.ANDAR); return }
-            if (d == 0) { som(SonsCruz.Som.BORDA); return }
-            if (coluna.mover(d)) { som(SonsCruz.Som.ANDAR); cab.text = cabecalho(getString(R.string.al_titulo), coluna.escolhido, coluna.tamanho) }
-            else som(SonsCruz.Som.BORDA)
-        }
-
-        fun ok() {
-            val i = coluna.escolhido
-            som(SonsCruz.Som.ABRIR)
-            if (noAtalho >= 0) { atalhos[noAtalho].toque(); return }
-            when {
-                i < alarmes.size -> mostrarEditor(alarmes[i])
-                i == iNovo -> mostrarEditor(null)
-                i == iVolume -> escolherVolume()
-            }
-        }
-
-        /** OK segurado num alarme: liga ou desliga ali mesmo (a coisa mais feita nesta tela, sem abrir o editor). */
-        fun segurar() {
-            if (noAtalho >= 0) { ok(); return }
-            val a = alarmes.getOrNull(coluna.escolhido) ?: run { ok(); return }
-            val novo = Despertador.salvar(this@AlarmesActivity, a.copy(ativo = !a.ativo))
-            som(SonsCruz.Som.ABRIR)
-            Toast.makeText(this@AlarmesActivity, getString(if (novo.ativo) R.string.al_ligou else R.string.al_desligou, Despertador.horaTexto(novo)), Toast.LENGTH_SHORT).show()
-            mostrarLista(focarId = novo.id)
-        }
-
-        /**
-         * Volume mínimo ao tocar (alarme à prova de falha, ver AlarmeGarantia): vale para todos os alarmes. Com LG pareada,
-         * o volume que conta é o da LG (o do Android é fixo no HDMI): a escolha é o volume FINAL da LG; o toque começa
-         * baixo e sobe até ele na rampa de cada alarme. "Não mexer" deixa o volume e o mudo da TV como estiverem.
-         */
-        fun escolherVolume() {
-            val opcoes = if (lg) LgNetcast.OPCOES_ALARME else VolumeAlarme.OPCOES
-            val atual = opcoes.indexOf(volumeAtual())
-            Estilo.lista(this@AlarmesActivity, getString(R.string.al_volume_rotulo), opcoes.map { rotuloVolume(it) },
-                marcadas = if (atual >= 0) listOf(atual) else emptyList(), aoFechar = cobrir(listOf(prox))) { escolha ->
-                if (lg) AlarmeGarantia.definirVolumeLg(this@AlarmesActivity, opcoes[escolha])
-                else AlarmeGarantia.definirVolumeMinimo(this@AlarmesActivity, opcoes[escolha])
-                preencher(coluna.escolhido)
-            }
-        }
-    }
+    // A lista (alarmes, novo, volume e atalhos): AlarmesLista.kt (Refatoração G, fase 5).
 
     // ---------------------------------------------------------------- editor
 
-    private fun mostrarEditor(a: Despertador.Alarme?, previa: Pair<Int, Int>? = null) {
+    internal fun mostrarEditor(a: Despertador.Alarme?, previa: Pair<Int, Int>? = null) {
         pararPrevia()
         lista = null
         conteudo.removeAllViews()

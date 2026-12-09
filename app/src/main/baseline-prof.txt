@@ -5547,6 +5547,8 @@ Lbr/paulo/tvlauncher/player/**;
 HSPLbr/paulo/tvlauncher/player/**;->**(**)**
 Lbr/paulo/tvlauncher/Filmes**;
 HSPLbr/paulo/tvlauncher/Filmes**;->**(**)**
+Lbr/paulo/tvlauncher/Alarmes**;
+HSPLbr/paulo/tvlauncher/Alarmes**;->**(**)**
 Lbr/paulo/tvlauncher/Jogos**;
 HSPLbr/paulo/tvlauncher/Jogos**;->**(**)**
 Lbr/paulo/tvlauncher/Ouvir**;

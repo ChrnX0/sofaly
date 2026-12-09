@@ -42,6 +42,8 @@ class HomeProfileRulesTest {
             // PodcastsDescobrir.kt e PodcastsMenus.kt (fase 5) também saíram de PodcastsActivity.kt.
             "br/paulo/tvlauncher/Podcasts**",
             "br/paulo/tvlauncher/Series**",
+            // AlarmesEditor.kt e AlarmesLista.kt (fase 5) saíram de AlarmesActivity.kt; o perfil nomeava AlarmesActivity$Lista.
+            "br/paulo/tvlauncher/Alarmes**",
         )
     }
 }
