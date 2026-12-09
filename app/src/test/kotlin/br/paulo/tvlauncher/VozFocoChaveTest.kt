@@ -10,6 +10,9 @@ import br.paulo.tvlauncher.settings.Extras
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -64,5 +67,65 @@ class VozFocoChaveTest {
 
         Extras.definir(a, Extras.Chave.LER_FOCO, false); esperar(50)
         assertEquals("desligar solta o motor de voz na hora", true, voz.isShutdown)
+    }
+    private fun telaComDoisBotoes(): Triple<Activity, Button, Button> {
+        ShadowTextToSpeech.addLanguageAvailability(Locale.getDefault())
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        val a = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val um = Button(a).apply { text = "Rádio"; isFocusable = true }
+        val dois = Button(a).apply { text = "Podcasts"; isFocusable = true }
+        a.setContentView(LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; addView(um); addView(dois) })
+        um.requestFocus()
+        return Triple(a, um, dois)
+    }
+
+    /**
+     * Boot com a chave já ligada (09/12/2026): o motor de voz abre 2 s depois da tela, sem disputar a abertura da HOME,
+     * e aquece a voz sem som (o Google TTS carregava a voz só na 1ª fala: ~8 s de espera na 1ª seta, medido na Sala).
+     */
+    @Test fun bootComAChaveLigadaAbreDepoisEAqueceSemSom() {
+        val (a, _, _) = telaComDoisBotoes()
+        Extras.definir(a, Extras.Chave.LER_FOCO, true)
+        val antes = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        VozFoco.aoRetomar(a)
+        esperar(500)
+        assertSame("na abertura da tela o motor ainda não abriu", antes, ShadowTextToSpeech.getLastTextToSpeechInstance())
+        esperar(2_000)
+        val voz = abrirMotor()
+        assertNotSame("2 s depois abre o motor", antes, ShadowTextToSpeech.getLastTextToSpeechInstance())
+        assertEquals("aquece num arquivo, sem tocar nada", "Sofaly", voz.lastSynthesizeToFileText)
+        assertNull("o aquecimento não fala", voz.lastSpokenText)
+    }
+
+    /** Quem anda antes dos 2 s não espera: a 1ª fala abre o motor na hora e é dita quando ele abrir. */
+    @Test fun andarAntesDaAberturaLigaNaHora() {
+        val (a, _, dois) = telaComDoisBotoes()
+        Extras.definir(a, Extras.Chave.LER_FOCO, true)
+        VozFoco.aoRetomar(a)
+        dois.requestFocus(); esperar(500)
+        val voz = abrirMotor()
+        assertEquals("Podcasts", voz.lastSpokenText)
+        assertNull("com fala na fila não precisa aquecer", voz.lastSynthesizeToFileText)
+    }
+
+    /**
+     * O processo do Google TTS morreu (Sala, 09/12/2026: "speak failed: not bound to TTS engine" em toda seta até
+     * reiniciar o launcher). A 1ª fala que falha abre um motor novo e é dita quando ele abrir.
+     */
+    @Test fun motorDeVozMortoReligaNaProximaFala() {
+        val (a, um, dois) = telaComDoisBotoes()
+        Extras.definir(a, Extras.Chave.LER_FOCO, true)
+        VozFoco.aoRetomar(a)
+        esperar(2_100)
+        val velho = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        abrirMotor()
+        velho.shutdown()   // como o motor morto: speak devolve ERROR
+        dois.requestFocus(); esperar(500)
+        val novo = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        assertNotSame("abriu um motor novo", velho, novo)
+        val voz = abrirMotor()
+        assertEquals("a fala que falhou é dita no motor novo", "Podcasts", voz.lastSpokenText)
+        um.requestFocus(); esperar(500)
+        assertEquals("e as seguintes também", "Rádio", voz.lastSpokenText)
     }
 }
