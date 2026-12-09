@@ -129,7 +129,9 @@ class TodaTelaEstadoTest {
             val antes = ponto(c.get())
             if (!etapa("recriar") { c.recreate() }) continue
             if (c.get().isFinishing) { fecharam += "$nome: fechou sozinha depois de recriar"; runCatching { c.pause().stop().destroy() }; continue }
-            repeat(10) { if (!c.get().isFinishing && ponto(c.get()) == "-") { Thread.sleep(30); esperar(100) } }   // lista de fundo
+            // Lista de fundo: espera enquanto não há foco ou o foco ainda não voltou ao ponto (a linha chega de uma thread de
+            // fundo e o FocusMemory a procura por até 3 s; o relógio do teste anda sem esperar a thread: Diagnóstico, 09/12/2026).
+            repeat(10) { if (!c.get().isFinishing && ponto(c.get()).let { it == "-" || perdeu(antes, it) }) { Thread.sleep(30); esperar(100) } }
             val depoisRecriar = ponto(c.get())
             if (perdeu(antes, depoisRecriar)) pontos += "$nome (recriar): '$antes' → '$depoisRecriar'"
             // 3. Segundo plano + processo morto.
@@ -149,7 +151,7 @@ class TodaTelaEstadoTest {
             }
             esperar(400)
             // A lista vem de uma thread de fundo (Fundo.rodar): dá a ela o tempo que teria na TV antes de julgar.
-            repeat(10) { if (!c2.get().isFinishing && ponto(c2.get()) == "-") { Thread.sleep(30); esperar(100) } }
+            repeat(10) { if (!c2.get().isFinishing && ponto(c2.get()).let { it == "-" || perdeu(antes, it) }) { Thread.sleep(30); esperar(100) } }
             if (c2.get().isFinishing) {
                 if (nome !in TodaTelaEstadoDados.FECHA_COM_O_PROCESSO) fecharam += "$nome: fechou sozinha ao voltar do processo morto"
             }
