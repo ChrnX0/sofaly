@@ -417,8 +417,10 @@ object BackupCompleto {
                 val destino = destinos.getValue(caminho)
                 destino.parentFile?.mkdirs()
                 val tmp = File(destino.parentFile, destino.name + ".tmp")
-                tmp.writeBytes(b)
-                if (!tmp.renameTo(destino)) throw IllegalStateException("não consegui gravar $caminho")
+                try {
+                    tmp.writeBytes(b)
+                    if (!tmp.renameTo(destino)) throw IllegalStateException("não consegui gravar $caminho")
+                } catch (e: Exception) { tmp.delete(); throw e }   // disco cheio no meio: não deixa o .tmp pela metade
             }
         } catch (e: Exception) {
             Log.w(TAG, "restaurar falhou no meio, voltando ao retrato de antes: $e")
