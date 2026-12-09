@@ -57,7 +57,8 @@ CorSegura.kt cor 3
 CortinaVideo.kt letra 2
 CrossColumn.kt cor 1
 CrossColumn.kt letra 3
-CruzOuvir.kt letra 12
+CruzOuvir.kt letra 7
+CruzOuvirViews.kt letra 5
 CuidarTelaActivity.kt letra 1
 CuidarTelaActivity.kt titulo 1
 DesenhoHome.kt cor 1

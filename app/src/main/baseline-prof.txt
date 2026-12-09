@@ -8,6 +8,8 @@ Lbr/paulo/tvlauncher/LauncherApp**;
 HSPLbr/paulo/tvlauncher/LauncherApp**;->**(**)**
 Lbr/paulo/tvlauncher/observer/**;
 HSPLbr/paulo/tvlauncher/observer/**;->**(**)**
+Lbr/paulo/tvlauncher/listen/CruzOuvir**;
+HSPLbr/paulo/tvlauncher/listen/CruzOuvir**;->**(**)**
 HPLbr/paulo/tvlauncher/JogosActivity;->montar(Lkotlin/Pair;)V
 HPLbr/paulo/tvlauncher/RetroLibrary;->montar(Ljava/lang/String;)Ljava/util/List;
 HPLbr/paulo/tvlauncher/home/MolaViews$Mola;->andar(JF)Z
