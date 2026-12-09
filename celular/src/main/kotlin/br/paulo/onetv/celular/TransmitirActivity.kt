@@ -143,10 +143,14 @@ class TransmitirActivity : Activity() {
 
     /** Sessão caída (401): o painel abre para o PIN, igual ao controle (ControleActivity.entrarPrimeiro), uma vez por volta à tela. */
     private var abriuPainel = false
-    override fun onResume() { super.onResume(); abriuPainel = false }
+    // Só abre o painel com a tela na frente: a resposta 401 pode chegar depois de a pessoa sair (o pedido leva segundos), e
+    // abrir o PIN por cima de outro app é abrir uma tela que ela não pediu (caça de 09/12/2026, igual ao EnviarActivity).
+    private var ativo = false
+    override fun onResume() { super.onResume(); abriuPainel = false; ativo = true }
+    override fun onPause() { ativo = false; super.onPause() }
 
     private fun textoDeFalha(e: TransmitirRegras.Envio): String {
-        if (e == TransmitirRegras.Envio.ENTRAR && !abriuPainel) {
+        if (e == TransmitirRegras.Envio.ENTRAR && !abriuPainel && ativo && !isFinishing) {
             abriuPainel = true
             startActivity(android.content.Intent(this, PainelActivity::class.java)
                 .putExtra(PainelActivity.EXTRA_IP, tv.ip).putExtra(PainelActivity.EXTRA_CHAVE, Pareamento.chave(tv)))

@@ -98,9 +98,12 @@ class AppsActivity : Activity() {
 
     /** Sessão caída (401): o painel abre para o PIN, igual ao controle, uma vez por volta à tela; o texto diz o que fazer. */
     private var abriuPainel = false
-    override fun onResume() { super.onResume(); abriuPainel = false }
+    // Só com a tela na frente: o 401 pode chegar depois de a pessoa sair, e o PIN abriria por cima de outro app (caça 09/12/2026).
+    private var ativo = false
+    override fun onResume() { super.onResume(); abriuPainel = false; ativo = true }
+    override fun onPause() { ativo = false; super.onPause() }
     private fun entrar(): String {
-        if (!abriuPainel) {
+        if (!abriuPainel && ativo && !isFinishing) {
             abriuPainel = true
             startActivity(android.content.Intent(this, PainelActivity::class.java)
                 .putExtra(PainelActivity.EXTRA_IP, tv.ip).putExtra(PainelActivity.EXTRA_CHAVE, Pareamento.chave(tv)))

@@ -69,6 +69,17 @@ class AppsActivityTest {
         assertEquals(PainelActivity::class.java.name, painelAberto(a)?.component?.className)
     }
 
+    @Test fun sessaoCaidaDepoisDeSairDaTelaNaoAbreOPinPorCimaDeOutroApp() {
+        val a = abrir { it.responder("/api/apps", """{"apps":[{"nome":"Foo","pacote":"com.foo","abrivel":true}]}""")
+            it.responder("/api/apps/com.foo/abrir", """{"erro":"entrar"}""", 401) }
+        assertTrue("a lista não apareceu", esperarTexto(a, "Foo"))
+        com(a, "Foo")!!.performClick()
+        a.finish()   // a pessoa apertou Voltar com o pedido no ar
+        assertTrue("a TV não recebeu o pedido", TvFalsa.esperar(10_000) { tv!!.pedidos.any { it.caminho.startsWith("/api/apps/com.foo/abrir") } })
+        TvFalsa.drenar()
+        assertEquals(null, painelAberto(a))
+    }
+
     @Test fun buscaDigitadaSobreviveARotacaoELimitaAListaRecarregada() {
         val f = TvFalsa().also { tv = it; it.responder("/api/apps", """{"apps":[{"nome":"Alfa","pacote":"com.alfa","abrivel":true},{"nome":"Beta","pacote":"com.beta","abrivel":true}]}""") }
         val t = Pareamento.Tv("TV", "127.0.0.1", f.fp, "", "c6".repeat(32), "").also { Tvs.guardar(app, it) }
