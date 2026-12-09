@@ -88,6 +88,7 @@
     <string name="cel_ctrl_esquerda">Doleva</string>
     <string name="cel_ctrl_direita">Doprava</string>
     <string name="cel_ctrl_selecionar">Vybrat</string>
+    <string name="cel_ctrl_menu">Nabídka</string>
     <string name="cel_ctrl_apps">Aplikace</string>
     <string name="cel_apps_buscar">Hledat aplikace</string>
     <string name="cel_apps_carregando">Načítání…</string>

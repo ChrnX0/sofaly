@@ -88,6 +88,7 @@
     <string name="cel_ctrl_esquerda">Αριστερά</string>
     <string name="cel_ctrl_direita">Δεξιά</string>
     <string name="cel_ctrl_selecionar">Επιλογή</string>
+    <string name="cel_ctrl_menu">Μενού</string>
     <string name="cel_ctrl_apps">Εφαρμογές</string>
     <string name="cel_apps_buscar">Αναζήτηση εφαρμογών</string>
     <string name="cel_apps_carregando">Φόρτωση…</string>

@@ -88,6 +88,7 @@
     <string name="cel_ctrl_esquerda">Trái</string>
     <string name="cel_ctrl_direita">Phải</string>
     <string name="cel_ctrl_selecionar">Chọn</string>
+    <string name="cel_ctrl_menu">Menu</string>
     <string name="cel_ctrl_apps">Ứng dụng</string>
     <string name="cel_apps_buscar">Tìm ứng dụng</string>
     <string name="cel_apps_carregando">Đang tải…</string>
