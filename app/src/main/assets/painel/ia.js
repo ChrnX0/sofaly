@@ -70,7 +70,7 @@
       $('iaCopiar').hidden = !endereco;
       $('iaQr').hidden = !endereco;
       if (endereco) $('iaQr').src = '/api/mcp/qr-endereco?t=' + Date.now();
-    } catch (e) { $('iaEstado').textContent = e.message; }
+    } catch (e) { $('iaEstado').textContent = textoErro(e); }
     desenharClientes();
   }
 
@@ -86,14 +86,14 @@
     }
   }
   async function carregarHosts() {
-    try { hosts = (await chamar('GET', '/api/extras/mcp/hosts')).hosts; desenharHosts(); } catch (e) { mostrar($('iaHostsStatus'), e.message); }
+    try { hosts = (await chamar('GET', '/api/extras/mcp/hosts')).hosts; desenharHosts(); } catch (e) { mostrar($('iaHostsStatus'), textoErro(e)); }
   }
   async function salvarHosts(nova) {
     try {
       const r = await confirmar('Apps de IA liberados', nova.length ? nova.join(', ') : 'Nenhum domínio extra', 'Salvar',
         () => chamar('POST', '/api/extras/mcp/hosts', { hosts: nova }));
       if (r) { hosts = r.hosts; desenharHosts(); mostrar($('iaHostsStatus'), 'Salvo.'); $('iaHostNovo').value = ''; }
-    } catch (e) { mostrar($('iaHostsStatus'), e.message); }
+    } catch (e) { mostrar($('iaHostsStatus'), textoErro(e)); }
   }
 
   function iniciar() {

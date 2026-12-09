@@ -3899,22 +3899,22 @@ async function sofyIa() {
     $('sofyIa2Salvar').addEventListener('click', async () => {
       const corpo = { backup: true, provider: prov2.value, base: $('sofyIa2Base').value, model: $('sofyIa2Modelo').value };
       if ($('sofyIa2Chave').value) corpo.key = $('sofyIa2Chave').value;
-      try { await chamar('POST', '/api/sofy/ai', corpo); $('sofyIa2Chave').value = ''; dizer2('Salvo.'); } catch (e) { dizer2(e.message); }
+      try { await chamar('POST', '/api/sofy/ai', corpo); $('sofyIa2Chave').value = ''; dizer2('Salvo.'); } catch (e) { dizer2(textoErro(e)); }
     });
     $('sofyIa2Testar').addEventListener('click', async () => {
       dizer2('');
       try { const r = await chamar('POST', '/api/sofy/ai', { test: true, backup: true }); dizer2(r.ok ? 'A IA respondeu.' : 'A IA não respondeu. Confira a chave, o endereço e o modelo.'); }
-      catch (e) { dizer2(e.message); }
+      catch (e) { dizer2(textoErro(e)); }
     });
     $('sofyIaSalvar').addEventListener('click', async () => {
       const corpo = { provider: prov.value, base: base.value, model: modelo.value, model_review: $('sofyIaModeloRevisao').value, budget_tokens: Math.max(0, parseInt($('sofyIaTeto').value || '0', 10) || 0) * 1000 };
       if (chave.value) corpo.key = chave.value;
-      try { await chamar('POST', '/api/sofy/ai', corpo); chave.value = ''; dizer('Salvo.'); } catch (e) { dizer(e.message); }
+      try { await chamar('POST', '/api/sofy/ai', corpo); chave.value = ''; dizer('Salvo.'); } catch (e) { dizer(textoErro(e)); }
     });
     $('sofyIaTestar').addEventListener('click', async () => {
       dizer('');
       try { const r = await chamar('POST', '/api/sofy/ai', { test: true }); dizer(r.ok ? 'A IA respondeu.' : 'A IA não respondeu. Confira a chave, o endereço e o modelo.'); }
-      catch (e) { dizer(e.message); }
+      catch (e) { dizer(textoErro(e)); }
     });
   }
   try {
