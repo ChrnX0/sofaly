@@ -11,6 +11,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.widget.TextView
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
@@ -193,7 +194,7 @@ object VozFoco {
     private fun religar(frase: String) {
         val agora = SystemClock.elapsedRealtime()
         val c = app ?: return
-        if (ultimaReligada != 0L && agora - ultimaReligada < RELIGAR_INTERVALO_MS) return
+        if (ultimaReligada != 0L && ClockAge.elapsed(ultimaReligada, agora) < RELIGAR_INTERVALO_MS) return
         ultimaReligada = agora
         runCatching { voz?.shutdown() }
         voz = null; pronta = false

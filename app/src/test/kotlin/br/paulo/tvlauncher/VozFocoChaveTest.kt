@@ -34,7 +34,14 @@ import java.util.concurrent.TimeUnit
 @ConscryptMode(ConscryptMode.Mode.OFF)
 @Config(sdk = [34])
 class VozFocoChaveTest {
-    @After fun desligar() { Extras.definir(InstrumentationRegistry.getInstrumentation().targetContext, Extras.Chave.LER_FOCO, false); esperar(10) }
+    private val abertas = ArrayList<Activity>()
+
+    @After fun desligar() {
+        Extras.definir(InstrumentationRegistry.getInstrumentation().targetContext, Extras.Chave.LER_FOCO, false); esperar(10)
+        // Fecha as telas do teste: o ouvinte da chave guarda a tela da frente, e uma tela viva de um teste anterior
+        // falava (e abria o motor) quando o teste seguinte ligava a chave antes de abrir a própria tela.
+        abertas.forEach { it.finish() }; abertas.clear()
+    }
 
     private fun esperar(ms: Long) = ShadowLooper.idleMainLooper(ms, TimeUnit.MILLISECONDS)
 
@@ -50,7 +57,7 @@ class VozFocoChaveTest {
     @Test fun ligarAChaveNaTelaJaAbertaFalaNaHora() {
         ShadowTextToSpeech.addLanguageAvailability(Locale.getDefault())
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
-        val a = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val a = Robolectric.buildActivity(Activity::class.java).setup().get().also { abertas += it }
         val linha = Button(a).apply { text = "Ler em voz alta o que está em foco"; isFocusable = true }
         val outra = Button(a).apply { text = "Som ao navegar"; isFocusable = true }
         a.setContentView(LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; addView(linha); addView(outra) })
@@ -71,7 +78,7 @@ class VozFocoChaveTest {
     private fun telaComDoisBotoes(): Triple<Activity, Button, Button> {
         ShadowTextToSpeech.addLanguageAvailability(Locale.getDefault())
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
-        val a = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val a = Robolectric.buildActivity(Activity::class.java).setup().get().also { abertas += it }
         val um = Button(a).apply { text = "Rádio"; isFocusable = true }
         val dois = Button(a).apply { text = "Podcasts"; isFocusable = true }
         a.setContentView(LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; addView(um); addView(dois) })
