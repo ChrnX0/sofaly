@@ -95,7 +95,7 @@ object PareamentoNaTv {
         principal.postDelayed(prazo, PRAZO_MS)   // esquecida na tela: fecha sozinha e para o mDNS
         try {
             app.startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (e: Exception) { estado(app.getString(R.string.pn_sem_opcoes, e.javaClass.simpleName)) }
+        } catch (e: Exception) { estado(app.getString(R.string.pn_sem_opcoes, br.paulo.tvlauncher.ErroClaro.texto(app, e))) }
         return true
     }
 
@@ -252,10 +252,10 @@ object PareamentoNaTv {
                 }
             }
             override fun onDiscoveryStopped(t: String) {}
-            override fun onStartDiscoveryFailed(t: String, erro: Int) { estado(app.getString(R.string.pn_mdns_falhou, erro.toString())) }
+            override fun onStartDiscoveryFailed(t: String, erro: Int) { android.util.Log.w("PareamentoNaTv", "mDNS: onStartDiscoveryFailed codigo=$erro"); estado(app.getString(R.string.pn_mdns_falhou, app.getString(R.string.erro_sem_rede))) }
             override fun onStopDiscoveryFailed(t: String, erro: Int) {}
         }
-        try { nsd.discoverServices(SERVICO, NsdManager.PROTOCOL_DNS_SD, o); ouvinte = o } catch (e: Exception) { estado(app.getString(R.string.pn_mdns_falhou, e.javaClass.simpleName)) }
+        try { nsd.discoverServices(SERVICO, NsdManager.PROTOCOL_DNS_SD, o); ouvinte = o } catch (e: Exception) { estado(app.getString(R.string.pn_mdns_falhou, br.paulo.tvlauncher.ErroClaro.texto(app, e))) }
     }
 
     /** Os textos das janelas que NÃO são do launcher (a tela de pareamento das Configurações). */
