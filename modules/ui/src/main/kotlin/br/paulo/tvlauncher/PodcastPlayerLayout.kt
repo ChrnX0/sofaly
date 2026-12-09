@@ -35,11 +35,6 @@ import br.paulo.tvlauncher.listen.CapaOuvir
  * esticada (30/11/2026, otimização geral). Antes eram duas Views de tela cheia com GradientDrawable: no Mali da TV
  * cada degradê de tela cheia custa ~15 ms de placa de vídeo por quadro (Fileiras, #699), e esta tela redesenha 2 a 4
  * vezes por segundo enquanto toca. Uma imagem pronta esticada é o mesmo desenho (degradês lisos) com o custo de uma.
-/**
- * Os dois véus da tela (da esquerda para a direita e de cima para baixo) pintados uma vez numa imagem pequena e
- * esticada (30/11/2026, otimização geral). Antes eram duas Views de tela cheia com GradientDrawable: no Mali da TV
- * cada degradê de tela cheia custa ~15 ms de placa de vídeo por quadro (Fileiras, #699), e esta tela redesenha 2 a 4
- * vezes por segundo enquanto toca. Uma imagem pronta esticada é o mesmo desenho (degradês lisos) com o custo de uma.
  */
 internal fun PodcastPlayerActivity.veusProntos(): android.graphics.drawable.Drawable {
     fun noite(a: Int) = (a shl 24) or (br.paulo.tvlauncher.DesignTokens.NIGHT and 0xFFFFFF)
