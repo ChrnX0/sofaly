@@ -62,13 +62,13 @@ class JogosActivity : Activity() {
     /** Jogado nos últimos 7 dias (ms) e o jogo mais jogado. */
     private class Semana(val ms: Long, val topo: String?)
     private var semana: Semana? = null
-    private var turma: TurmaDiscordTv.Estado? = null
+    internal var turma: TurmaDiscordTv.Estado? = null
     /** Jogos do pen drive (biblioteca retrô) e a última vez de cada um. Vazio = nenhuma prateleira de console. */
     private var retro: List<RetroLibrary.Jogo> = emptyList()
     /** A leitura nova (shell) já chegou: a guardada, que lê depois, não a cobre. */
     private var retroRelido = false
     private var retroUltima: Map<String, Long> = emptyMap()
-    private var esperandoPc = false
+    internal var esperandoPc = false
     private var focoPacote: String? = null   // voltou de mudar o grupo: o foco volta no mesmo jogo
     /** Alguém já apertou uma tecla nesta tela? Antes disso o foco é da tela (ver o 1º carregamento em [carregar]). */
     private var teclou = false
@@ -89,7 +89,7 @@ class JogosActivity : Activity() {
         override fun run() { buscarTurma(); ui.postDelayed(this, 60_000) }
     }
 
-    private fun dp(v: Int) = Estilo.dp(this, v)
+    internal fun dp(v: Int) = Estilo.dp(this, v)
 
     /** Dicas do rodapé conforme a prateleira: "jogar / mudar de grupo" só vale nos jogos; nas outras, OK abre.
      *  Guarda a última para não refazer as views a cada passo do foco. */
@@ -205,7 +205,7 @@ class JogosActivity : Activity() {
     // ================================================================ a cruz
 
     /** Refaz as prateleiras e o cartão (a cruz guarda o item escolhido de cada uma e só redesenha o que mudou). */
-    private fun montar(focar: Pair<String, String?>? = null) {
+    internal fun montar(focar: Pair<String, String?>? = null) {
         if (!::cruz.isInitialized || isDestroyed) return
         val prats = listOf(prateleiraJogos()) + prateleirasRetro() + listOf(prateleiraSofa(), prateleiraTurma(), prateleiraOpcoes())
         val foco = focoPacote?.let { P_JOGOS to it } ?: focar
@@ -402,7 +402,7 @@ class JogosActivity : Activity() {
         if (!JogosTv.abrirPareamento(this)) AvisoTv.rapido(this, getString(R.string.jogos_parear), getString(R.string.jogos_parear_falhou))
     }
 
-    private fun buscarTurma() {
+    internal fun buscarTurma() {
         if (TurmaDiscordTv.servidor(this).isEmpty()) { turma = TurmaDiscordTv.Estado.SemServidor; montar(); return }
         val app = applicationContext
         Fundo.rodar("jogos-turma") {
@@ -509,7 +509,7 @@ class JogosActivity : Activity() {
         abrirOuAvisar(j.pacote)
     }
 
-    private fun abrirOuAvisar(pacote: String) {
+    internal fun abrirOuAvisar(pacote: String) {
         if (!abrir(pacote)) AvisoTv.rapido(this, getString(R.string.jogos_titulo), getString(R.string.jogos_nao_abriu))
     }
 
@@ -551,7 +551,7 @@ class JogosActivity : Activity() {
     }
 
     /** Lista de opções numa caixa: OK numa linha fecha a caixa e faz a ação. */
-    private fun lista(titulo: String, itens: List<Pair<String, () -> Unit>>, mensagem: String? = null) {
+    internal fun lista(titulo: String, itens: List<Pair<String, () -> Unit>>, mensagem: String? = null) {
         val corpo = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         var janela: CaixaTv.Janela? = null
         for ((rotulo, ao) in itens) corpo.addView(Estilo.linhaTexto(this, rotulo).apply {
@@ -563,7 +563,7 @@ class JogosActivity : Activity() {
     }
 
     /** Sugestões que ainda não estão na TV. A Play Store decide se roda neste aparelho (dono: "problema dele"). */
-    private fun mostrarLoja() {
+    internal fun mostrarLoja() {
         val faltam = Jogos.SUGESTOES.filter { !JogosTv.instalado(this, it.pacote) }
         if (faltam.isEmpty()) { AvisoTv.rapido(this, getString(R.string.jogos_baixar), getString(R.string.jogos_loja_tudo)); return }
         lista(getString(R.string.jogos_baixar), faltam.map { s -> (s.nome + "  ·  " + nomeGrupo(s.grupo)) to { abrirNaLoja(s.pacote) } },
@@ -577,107 +577,7 @@ class JogosActivity : Activity() {
         }
     }
 
-    // ================================================================ turma: configurar e chamar
-
-    /**
-     * O ID do servidor se digita aqui (só números; o teclado da TV abre no modo numérico). O webhook do "Chamar a
-     * turma" é comprido demais para o controle: vai pelo painel web ou pelo adb (`EXTRAS --es o turma_webhook`).
-     */
-    private fun configurarTurma() {
-        val campo = EditText(this).apply {
-            inputType = InputType.TYPE_CLASS_NUMBER
-            setSingleLine()
-            hint = getString(R.string.turma_config_dica)
-            setText(TurmaDiscordTv.servidor(this@JogosActivity))
-        }
-        val corpo = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(Estilo.texto(this@JogosActivity, Estilo.Papel.CORPO, getString(R.string.turma_config_texto)).apply { textSize = 18f; setLineSpacing(0f, 1.2f) })
-            addView(campo, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(Estilo.E2) })
-        }
-        val caixa = CaixaTv(this).setTitle(R.string.turma_config_titulo).setView(corpo)
-            .setPositiveButton(R.string.turma_config_guardar) { _, _ -> guardarServidor(campo.text.toString()) }
-            .setNegativeButton(android.R.string.cancel, null)
-        if (TurmaDiscordTv.servidor(this).isNotEmpty()) caixa.setNeutralButton(getString(R.string.turma_config_tirar)) { _, _ -> guardarServidor("") }
-        caixa.show()
-        campo.requestFocus()
-    }
-
-    private fun guardarServidor(id: String) {
-        if (!TurmaDiscordTv.guardarServidor(this, id)) {
-            AvisoTv.rapido(this, getString(R.string.turma_config_titulo), getString(R.string.turma_id_invalido)); return
-        }
-        turma = if (id.isBlank()) TurmaDiscordTv.Estado.SemServidor else null
-        montar()
-        buscarTurma()
-    }
-
-    /** Manda "Bora jogar <jogo>?" no canal do webhook, depois de mostrar o texto e perguntar. */
-    private fun chamarTurma(jogo: String?) {
-        val texto = if (jogo.isNullOrBlank()) getString(R.string.turma_chamado) else getString(R.string.turma_chamado_jogo, jogo)
-        CaixaTv(this).setTitle(R.string.turma_chamar_pergunta).setMessage(texto)
-            .setPositiveButton(R.string.turma_mandar) { _, _ ->
-                val app = applicationContext
-                Fundo.rodar("jogos-chamar") {
-                    val r = TurmaDiscordTv.chamar(app, texto)
-                    runOnUiThread {
-                        if (isDestroyed) return@runOnUiThread
-                        AvisoTv.rapido(this, getString(R.string.turma_chamar), getString(when (r) {
-                            TurmaDiscordTv.Chamado.ENVIADO -> R.string.turma_enviado
-                            TurmaDiscordTv.Chamado.ESPERE -> R.string.turma_espere
-                            TurmaDiscordTv.Chamado.SEM_WEBHOOK, TurmaDiscordTv.Chamado.FALHOU -> R.string.turma_falhou
-                        }))
-                    }
-                }
-            }
-            .setNegativeButton(android.R.string.cancel, null).show()
-    }
-
-    // ================================================================ jogar no PC (ideia 3)
-
-    /** [pacote] = o app de PC em foco ("Ligar o PC e jogar"); null = o botão geral, que escolhe o app. */
-    private fun jogarNoPc(pacote: String?) {
-        if (AcordarPc.macGuardado(this).isEmpty()) {
-            CaixaTv(this).setTitle(R.string.jogos_jogar_pc).setMessage(R.string.jogos_pc_sem_mac)
-                .setPositiveButton(android.R.string.ok, null).show(); return
-        }
-        if (pacote != null) { acordarEAbrir(pacote); return }
-        val instalados = Jogos.APPS_PC.filter { JogosTv.instalado(this, it) }.toSet()
-        val app = Jogos.appDoPc(instalados, JogosTv.appPcEscolhido(this))
-        if (app == null) {
-            CaixaTv(this).setTitle(R.string.jogos_jogar_pc).setMessage(R.string.jogos_pc_sem_app)
-                .setPositiveButton(R.string.jogos_baixar) { _, _ -> mostrarLoja() }
-                .setNegativeButton(android.R.string.cancel, null).show(); return
-        }
-        if (instalados.size > 1 && JogosTv.appPcEscolhido(this) == null) { escolherAppPc(instalados.toList()); return }
-        acordarEAbrir(app)
-    }
-
-    /** Mais de um app de PC instalado: pergunta uma vez qual usar (a escolha fica guardada). */
-    private fun escolherAppPc(apps: List<String>) = lista(getString(R.string.jogos_pc_qual_app), apps.map { p ->
-        val nome = runCatching { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() }.getOrDefault(p)
-        nome to { JogosTv.escolherAppPc(this, p); acordarEAbrir(p) }
-    })
-
-    private fun acordarEAbrir(app: String) {
-        if (esperandoPc) return
-        esperandoPc = true
-        val texto = Estilo.texto(this, Estilo.Papel.CORPO, getString(R.string.jogos_pc_acordando, 0)).apply { textSize = 19f }
-        val janela = CaixaTv(this).setTitle(R.string.jogos_jogar_pc).setView(texto)
-            .setNegativeButton(android.R.string.cancel) { _, _ -> esperandoPc = false }
-            .setOnCancelListener { esperandoPc = false }.show()
-        val app0 = applicationContext
-        Fundo.rodar("jogos-pc") {
-            val ok = JogosTv.acordarEEsperar(app0, { s -> runOnUiThread { texto.text = getString(R.string.jogos_pc_acordando, s) } }, { !esperandoPc })
-            runOnUiThread {
-                if (isDestroyed || !esperandoPc) return@runOnUiThread
-                esperandoPc = false
-                runCatching { janela.dismiss() }
-                if (!ok) AvisoTv.rapido(this, getString(R.string.jogos_jogar_pc), getString(R.string.jogos_pc_nao_respondeu))
-                abrirOuAvisar(app)   // abre mesmo sem resposta: o app de PC mostra o próprio erro e deixa tentar de novo
-            }
-        }
-    }
+    // Turma (configurar e chamar) e jogar no PC: JogosTurma.kt.
 
     /** Hora (ms) de cada sinal do analógico durante o "teste do controle"; null = teste desligado. */
     private var sinaisTeste: ArrayList<Long>? = null
