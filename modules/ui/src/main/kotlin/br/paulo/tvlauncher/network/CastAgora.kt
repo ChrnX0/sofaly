@@ -57,7 +57,7 @@ object CastAgora {
         c.silenciar()
         var tocou = false
         situacao = "enviando"
-        CastToTv.enviar(ctx, d, c.job) { st, identidadeMudou ->
+        try { CastToTv.enviar(ctx, d, c.job) { st, identidadeMudou ->
             situacao = when {
                 st is CastSession.State.Playing -> "tocando"
                 st is CastSession.State.Failed -> if (identidadeMudou) "identidade" else CastFailure.situacao(CastFailure.of(st.reason, tocou))
@@ -69,6 +69,11 @@ object CastAgora {
                 st == CastSession.State.Ended || st == CastSession.State.Finished -> { c.voltar(); aviso(ctx.getString(R.string.cast_parou)) }
                 st is CastSession.State.Failed -> { c.voltar(); aviso(CastFlow.textoDaFalha(ctx, st, identidadeMudou, tocou, d.name)) }
             }
+        } } catch (e: Exception) {
+            // O envio nem saiu: o que tocava aqui já foi silenciado; volta e o painel recebe o erro (antes: sem resposta e rádio muda).
+            android.util.Log.w("TvLauncher.Cast", "enviar: $e")
+            situacao = "falhou"; c.voltar(); aviso(ctx.getString(R.string.cast_falhou, d.name))
+            return JSONObject().put("erro", "falhou").toString()
         }
         return JSONObject().put("ok", true).put("titulo", c.titulo).toString()
     }

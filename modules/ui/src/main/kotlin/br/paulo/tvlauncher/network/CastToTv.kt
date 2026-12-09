@@ -45,11 +45,18 @@ object CastToTv {
         val teste = Extras.numero(app, "cast_propria", 0) == 1
         val proprios = if (teste) emptySet() else meusIps()
         Fundo.rodar("cast-procurar") {
-            val todos = CastFinder.scan(app)
-            android.util.Log.i("TvLauncher.Cast", "achou ${todos.size}: " + todos.joinToString { "${it.name}@${it.host}" } + " | ignorando próprios=$proprios")
-            val lista = todos.filter { it.host !in proprios && it.hasVideoOut }.toMutableList()
-            // O mDNS do Android não devolve o que o próprio aparelho anuncia (Sala, 03/12/2026: achou 0): no teste, a porta 8009 da TV é o destino.
-            if (teste && lista.none { it.host in meusIps() }) lista += propriaPorPorta().take(1)
+            // Erro na busca vira "nenhum aparelho": sem isto o [pronto] nunca rodava e a tela ficava em "Procurando…" para sempre.
+            val lista = try {
+                val todos = CastFinder.scan(app)
+                android.util.Log.i("TvLauncher.Cast", "achou ${todos.size}: " + todos.joinToString { "${it.name}@${it.host}" } + " | ignorando próprios=$proprios")
+                val l = todos.filter { it.host !in proprios && it.hasVideoOut }.toMutableList()
+                // O mDNS do Android não devolve o que o próprio aparelho anuncia (Sala, 03/12/2026: achou 0): no teste, a porta 8009 da TV é o destino.
+                if (teste && l.none { it.host in meusIps() }) l += propriaPorPorta().take(1)
+                l
+            } catch (e: Exception) {
+                android.util.Log.w("TvLauncher.Cast", "procurar: $e")
+                mutableListOf()
+            }
             pronto(lista)
         }
     }
