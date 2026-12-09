@@ -43,14 +43,14 @@ object GloboLogica {
 
     /** A rádio mais perto da mira, até [maxGraus] (longe demais = nenhuma: a mira está no oceano). */
     fun maisPerto(l: List<Radios.Radio>, lat0: Double, lon0: Double, maxGraus: Double = 6.0): Radios.Radio? =
-        l.filter { !it.lat.isNaN() }.minByOrNull { distancia(it.lat, it.lon, lat0, lon0) }
+        l.filter { !it.lat.isNaN() && !it.lon.isNaN() }.minByOrNull { distancia(it.lat, it.lon, lat0, lon0) }
             ?.takeIf { distancia(it.lat, it.lon, lat0, lon0) <= maxGraus }
 
     fun longitude(l: Double): Double { var x = (l + 180) % 360; if (x < 0) x += 360; return x - 180 }
 
     /** Onde começar: o meio das rádios do país da TV (ou o Brasil, ou 0,0). */
     fun centroDoPais(l: List<Radios.Radio>, pais: String): Pair<Double, Double> {
-        val d = l.filter { it.pais.equals(pais, true) && !it.lat.isNaN() }
+        val d = l.filter { it.pais.equals(pais, true) && !it.lat.isNaN() && !it.lon.isNaN() }
         if (d.isEmpty()) return 0.0 to 0.0
         return d.map { it.lat }.sorted()[d.size / 2] to d.map { it.lon }.sorted()[d.size / 2]
     }
@@ -65,7 +65,7 @@ class GloboRadiosView(ctx: Context, private val radios: List<Radios.Radio>, inic
     private var alvoLat = lat0
     private var alvoLon = lon0
     private val d = resources.displayMetrics.density
-    private val comLugar = radios.filter { !it.lat.isNaN() }
+    private val comLugar = radios.filter { !it.lat.isNaN() && !it.lon.isNaN() }
     var mira: Radios.Radio? = null
         private set
     /** Avisado quando a rádio da mira muda (a tela escreve o nome embaixo). */
