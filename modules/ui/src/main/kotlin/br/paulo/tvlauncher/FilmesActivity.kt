@@ -93,7 +93,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     override fun addedOf(t: Filme) = t.adicionado
     override fun lembrarCategoria(k: String) = k != BUSCA && k != COLECAO
 
-    private var filmes: List<Filme> = emptyList()      // o que a tela mostra (sem as categorias ocultas, até o PIN)
+    internal var filmes: List<Filme> = emptyList()      // o que a tela mostra (sem as categorias ocultas, até o PIN)
     // Nota de fora (Trakt, InfoExterna): valem no Filtro (nota mínima) e na ordem "Nota".
     @Volatile private var notasFora: Map<String, Float> = emptyMap()
     // Ficha de fora (TMDB + notas) do filme da ficha aberta, e a contagem da saga na lista: (nome, tem, total).
@@ -103,7 +103,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     private var fichaFalhou = false   // o servidor não mandou a ficha (sem rede e sem cópia): diz isso em vez de "Carregando" para sempre
     private var fichaInfo: FichaFilme? = null   // a ficha carregada do filme em `ficha` (as cenas vão para a HOME)
     // Ideia 23: filtro combinado (vale para a categoria escolhida), a coleção aberta pela ficha e a da ficha aberta.
-    private var filtro = FilmesFiltro.Criterios()
+    internal var filtro = FilmesFiltro.Criterios()
     private var colecao: Pair<String, List<Filme>>? = null          // nome exibido + filmes, do mais antigo ao mais novo
     private var colecaoFicha: Pair<Filme, List<Filme>>? = null      // calculada fora da tela quando a ficha abre
 
@@ -585,7 +585,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
      * [trocar]: veio da grade. Se a pessoa prefere a outra versão e ela existe, a ficha já abre nela (com um botão para
      * voltar). Não troca se este filme já foi começado: quem começou dublado continua de onde parou.
      */
-    private fun abrirFicha(f0: Filme, manterFoco: Boolean = false, trocar: Boolean = false) {
+    internal fun abrirFicha(f0: Filme, manterFoco: Boolean = false, trocar: Boolean = false) {
         val f = if (!trocar || Vod.deveRetomar(posicoes[f0.chave])) f0 else outraVersao(f0)
             ?.takeIf { Idioma.versaoComPar(it.nome, it.grupo, f0.nome, f0.grupo) == Idioma.versaoDesejada(prefsIdioma.para(f0.chave)) } ?: f0
         if (ficha !== f) fichaInfo = null   // outro filme: as cenas da ficha antiga não valem
@@ -799,60 +799,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
         recalcular(ModoGrade.NOVA) { if (naGrade.isNotEmpty()) grade.requestFocus() }
     }
 
-    // ---------------------------------------------------------------- filtro combinado e sorteio (ideia 23)
-
-    private fun nomeGenero(g: FilmesFiltro.Genero) = getString(when (g) {
-        FilmesFiltro.Genero.ACAO -> R.string.genero_acao
-        FilmesFiltro.Genero.AVENTURA -> R.string.genero_aventura
-        FilmesFiltro.Genero.COMEDIA -> R.string.genero_comedia
-        FilmesFiltro.Genero.DRAMA -> R.string.genero_drama
-        FilmesFiltro.Genero.TERROR -> R.string.genero_terror
-        FilmesFiltro.Genero.SUSPENSE -> R.string.genero_suspense
-        FilmesFiltro.Genero.ROMANCE -> R.string.genero_romance
-        FilmesFiltro.Genero.FICCAO -> R.string.genero_ficcao
-        FilmesFiltro.Genero.FANTASIA -> R.string.genero_fantasia
-        FilmesFiltro.Genero.ANIMACAO -> R.string.genero_animacao
-        FilmesFiltro.Genero.INFANTIL -> R.string.genero_infantil
-        FilmesFiltro.Genero.DOCUMENTARIO -> R.string.genero_documentario
-        FilmesFiltro.Genero.CRIME -> R.string.genero_crime
-        FilmesFiltro.Genero.GUERRA -> R.string.genero_guerra
-        FilmesFiltro.Genero.FAROESTE -> R.string.genero_faroeste
-        FilmesFiltro.Genero.MUSICAL -> R.string.genero_musical
-    })
-
-    private fun nomeEpoca(c: FilmesFiltro.Criterios): String? =
-        c.ano?.toString() ?: c.decada?.let { getString(R.string.filmes_filtro_decada, it) }
-
-    private fun nomeNota(n: Int) = "★ " + getString(R.string.filmes_filtro_nota_min, n)
-
-    /** "Ação · Anos 1990 · ★ 7+ · não vistos": o que está filtrando, para o título da coluna. */
-    private fun resumoFiltro(): String = listOfNotNull(
-        nomeListaFiltro(), filtro.genero?.let { nomeGenero(it) }, nomeEpoca(filtro), filtro.notaMin?.let { nomeNota(it) },
-        if (filtro.naoVistos) getString(R.string.filmes_filtro_nao_vistos_curto) else null,
-    ).joinToString(" · ")
-
-    /**
-     * As listas de fora como opção do Filtro: chave da linha da coluna ("x:…") e nome. Só as que têm filme no catálogo
-     * (as mesmas linhas da coluna, já em ordem alfabética): listas de séries escolhidas no MDBList apareciam aqui com 0
-     * filmes (visto na Sala, 19/11/2026).
-     */
-    private fun listasDoFiltro(): List<Pair<String, String>> = itens.filter { it.chave.startsWith("x:") }.map { it.chave to it.nome }
-
-    private fun nomeListaFiltro(): String? = filtro.lista?.let { k -> listasDoFiltro().firstOrNull { it.first == k }?.second ?: getString(R.string.pp_carregando) }
-
-    private fun escolherLista() {
-        val opcoes = listOf<Pair<String, String>?>(null) + listasDoFiltro()
-        val marcada = opcoes.indexOfFirst { it?.first == filtro.lista }.coerceAtLeast(0)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo),
-            opcoes.map { it?.second ?: getString(R.string.filmes_filtro_qualquer) }, listOf(marcada)) { i ->
-            aplicarFiltro(filtro.copy(lista = opcoes[i]?.first)); menuFiltro()
-        }
-    }
-
-    private fun aplicarFiltro(novo: FilmesFiltro.Criterios) {
-        filtro = novo
-        recalcular(ModoGrade.NOVA)   // a cor do "Filtro" na coluna muda junto
-    }
+    // ---------------------------------------------------------------- filtro combinado e sorteio (ideia 23): o menu mora em FilmesFiltroMenu.kt
 
     /**
      * O Filtro único (14/11/2026): junta Ordem, o filtro combinado, Sortear e "Mostrar ocultas" (que antes eram quatro
@@ -871,85 +818,8 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     }
 
     // Gêneros e épocas do catálogo visível: contados uma vez por lista (fora da tela) e reaproveitados no menu.
-    private var opcoesFiltro: Triple<List<Filme>, List<FilmesFiltro.Genero>, Pair<List<Int>, List<Int>>>? = null
+    internal var opcoesFiltro: Triple<List<Filme>, List<FilmesFiltro.Genero>, Pair<List<Int>, List<Int>>>? = null
 
-    /** O menu do filtro (Estilo.lista, como o da Ordem). Cada escolha aplica na hora e volta a este menu. */
-    private fun menuFiltro() {
-        val vis = filmes
-        val pronto = opcoesFiltro?.takeIf { it.first === vis }
-        if (pronto == null) {
-            val ano = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)
-            Fundo.rodar {
-                val o = Triple(vis, FilmesFiltro.generosPresentes(vis), FilmesFiltro.epocasPresentes(vis, ano))
-                tela.post { if (!isDestroyed) { opcoesFiltro = o; menuFiltro() } }
-            }
-            return
-        }
-        val qualquer = getString(R.string.filmes_filtro_qualquer)
-        val linhas = arrayListOf<CharSequence>(
-            getString(R.string.filmes_filtro_genero, filtro.genero?.let { nomeGenero(it) } ?: qualquer),
-            getString(R.string.filmes_filtro_epoca, nomeEpoca(filtro) ?: qualquer),
-            getString(R.string.filmes_filtro_nota, filtro.notaMin?.let { nomeNota(it) } ?: qualquer),
-            getString(R.string.filmes_filtro_nao_vistos, getString(if (filtro.naoVistos) R.string.filmes_filtro_sim else R.string.filmes_filtro_nao)),
-        )
-        // "Lista" (19/11/2026, pedido do Paulo) só aparece com alguma lista de fora escolhida; vai por último antes de Limpar.
-        val temListas = listasDoFiltro().isNotEmpty() || filtro.lista != null
-        if (temListas) linhas += getString(R.string.filmes_filtro_lista, nomeListaFiltro() ?: qualquer)
-        if (filtro.ativo) linhas += getString(R.string.filmes_filtro_limpar)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo), linhas) { i ->
-            when {
-                i == 0 -> escolherGenero(pronto.second)
-                i == 1 -> escolherEpoca(pronto.third)
-                i == 2 -> escolherNota()
-                i == 3 -> { aplicarFiltro(filtro.copy(naoVistos = !filtro.naoVistos)); menuFiltro() }
-                i == 4 && temListas -> escolherLista()
-                else -> aplicarFiltro(FilmesFiltro.Criterios())
-            }
-        }
-    }
-
-    private fun escolherGenero(generos: List<FilmesFiltro.Genero>) {
-        if (generos.isEmpty()) { avisoBreve(getString(R.string.filmes_filtro_sem_genero)); return }
-        val opcoes = listOf<FilmesFiltro.Genero?>(null) + generos
-        val marcada = opcoes.indexOf(filtro.genero).coerceAtLeast(0)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo),
-            opcoes.map { it?.let { g -> nomeGenero(g) } ?: getString(R.string.filmes_filtro_qualquer) }, listOf(marcada)) { i ->
-            aplicarFiltro(filtro.copy(genero = opcoes[i])); menuFiltro()
-        }
-    }
-
-    private fun escolherEpoca(epocas: Pair<List<Int>, List<Int>>) {
-        // null = qualquer; ano positivo (2026); década negativa (-1990), para não confundir com um ano.
-        val opcoes = listOf<Int?>(null) + epocas.first + epocas.second.map { -it }
-        val atual = filtro.ano ?: filtro.decada?.let { -it }
-        val marcada = opcoes.indexOf(atual).coerceAtLeast(0)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo), opcoes.map { o ->
-            when { o == null -> getString(R.string.filmes_filtro_qualquer); o > 0 -> o.toString(); else -> getString(R.string.filmes_filtro_decada, -o) }
-        }, listOf(marcada)) { i ->
-            val o = opcoes[i]
-            aplicarFiltro(filtro.copy(ano = o?.takeIf { it > 0 }, decada = o?.takeIf { it < 0 }?.let { -it })); menuFiltro()
-        }
-    }
-
-    private fun escolherNota() {
-        val opcoes = listOf<Int?>(null) + FilmesFiltro.NOTAS
-        val marcada = opcoes.indexOf(filtro.notaMin).coerceAtLeast(0)
-        Estilo.lista(this, getString(R.string.filmes_filtro_titulo), opcoes.map { n ->
-            n?.let { nomeNota(it) } ?: getString(R.string.filmes_filtro_qualquer)
-        }, listOf(marcada)) { i -> aplicarFiltro(filtro.copy(notaMin = opcoes[i])); menuFiltro() }
-    }
-
-    /** Sorteio: um filme da grade como está (categoria + filtro), preferindo os Interesses; abre a ficha dele. */
-    private fun sortear() {
-        val g = naGrade; val ints = interesses; val pos = posicoes
-        Fundo.rodar {
-            val f = FilmesFiltro.sortear(g, ints, pos)
-            tela.post {
-                if (isDestroyed) return@post
-                if (f == null) avisoBreve(getString(R.string.filmes_sorteio_vazio)) else abrirFicha(f, trocar = true)
-            }
-        }
-    }
 
     private fun rotuloVersao(v: Idioma.Versao): String? = when (v) {
         Idioma.Versao.LEGENDADA -> getString(R.string.idioma_legendado)

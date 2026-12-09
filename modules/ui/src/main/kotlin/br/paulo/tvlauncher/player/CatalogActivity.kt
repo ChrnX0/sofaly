@@ -102,7 +102,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected var perfilCarregado = ""
     protected val segurar = SegurarOk()
     protected var ordem = Vod.Ordem.RECENTES
-    protected var itens: List<ColunaCategorias.Linha> = emptyList()   // as três partes da coluna, juntas (para achar o nome)
+    internal var itens: List<ColunaCategorias.Linha> = emptyList()   // as três partes da coluna, juntas (para achar o nome)
     /** "N novos" por categoria (14/11/2026): o item mais novo que a pessoa já tinha visto no catálogo, da visita anterior. */
     protected var marcoNovos = 0L
     /** A última categoria aberta (por perfil), lida no carregar: a tela volta nela (acréscimo aprovado, 14/11/2026). */
@@ -110,7 +110,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     protected var chave = TODOS
     protected var termo = ""
     protected var resultados: List<T> = emptyList()
-    protected var naGrade: List<T> = emptyList()
+    internal var naGrade: List<T> = emptyList()
     // Dublado x legendado (Idioma, 11/11/2026): o mesmo título nas duas versões do catálogo, e o que a pessoa prefere.
     protected var indiceVersoes: Map<String, List<T>> = emptyMap()
     protected var prefsIdioma = Idioma.Prefs()
