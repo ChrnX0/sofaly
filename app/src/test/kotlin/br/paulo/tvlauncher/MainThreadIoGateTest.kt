@@ -20,7 +20,7 @@ class MainThreadIoGateTest {
         Ponto("RelayTv.kt", "a identidade em cache volta sem trava, e a caixa postal (rede) tem trava própria", tem = listOf("cache ?: synchronized(this)", "synchronized(caixa)")),
         Ponto("ContinuarOutraTv.kt", "identidade, casas e envio no fundo", tem = listOf("Fundo.rodar(\"continuar-enviar\")")),
         Ponto("CasasActivity.kt", "remover a casa no fundo", tem = listOf("Fundo.rodar(\"casas-remover\")")),
-        Ponto("StripBackground.kt", "o fundo de vidro é decodificado antes da tela pedir", tem = listOf("fun aquecer(", "\"fundo-aquecer\"")),
+        Ponto("GlassBackground.kt", "o fundo de vidro é decodificado antes da tela pedir", tem = listOf("fun aquecer(", "\"fundo-aquecer\"")),
         Ponto("LauncherApp.kt", "cada tela que começa aquece o fundo de vidro", tem = listOf("GlassBackground.aquecer(")),
         Ponto("SomAlarme.kt", "o som do alarme prepara sem esperar o mediaserver", tem = listOf("prepareAsync()"),
             naoTem = listOf(Regex("""\.prepare\(\)\s*$""", RegexOption.MULTILINE))),

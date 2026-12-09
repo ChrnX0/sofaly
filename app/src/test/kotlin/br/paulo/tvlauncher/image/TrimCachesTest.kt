@@ -58,7 +58,7 @@ class TrimCachesTest {
 
     @Test fun soltarSoEsqueceAReferenciaNuncaRecicla() {
         val corpos = mapOf(
-            "GlassBackground" to corpoSoltar("StripBackground.kt", "GlassBackground"),
+            "GlassBackground" to corpoSoltar("GlassBackground.kt", "GlassBackground"),
             "FundoEscuroPronto" to corpoSoltar("Fundos.kt", "FundoEscuroPronto"),
             "PerfilAvatar" to corpoSoltar("PerfilAvatar.kt", "PerfilAvatar"),
         )
