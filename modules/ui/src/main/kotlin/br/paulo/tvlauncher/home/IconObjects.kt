@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.home
 
 import android.graphics.Canvas
+import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.LinearGradient
 import android.graphics.Shader
