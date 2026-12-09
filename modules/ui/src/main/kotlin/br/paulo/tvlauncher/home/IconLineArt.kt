@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.home
 
 import android.graphics.Canvas
+import android.graphics.RectF
 import br.paulo.tvlauncher.home.IconeCruz.Companion.ESCALA_TV
 import br.paulo.tvlauncher.home.IconeCruz.Companion.TRACO_FINO
 import br.paulo.tvlauncher.home.IconeCruz.Companion.easeInOut
