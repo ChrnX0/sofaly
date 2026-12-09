@@ -501,9 +501,29 @@ object Estilo {
         linha.accessibilityDelegate = object : View.AccessibilityDelegate() {
             override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
                 super.onInitializeAccessibilityNodeInfo(host, info)
+                papelDeBotao(host, info)
                 if (!host.contentDescription.isNullOrEmpty() || !info.text.isNullOrEmpty()) return
                 val nome = textosAVista(host) ?: return
                 info.contentDescription = nome
+            }
+        }
+    }
+
+    /**
+     * O papel que o leitor de tela fala: um clicável que é TextView ou LinearLayout sai "sem papel" (o TalkBack só lê o texto),
+     * e quem ouve não sabe que dá para apertar. Chama "botão" (Sofy, 09/12/2026; `AuditoriaTelasTest`, "SEM PAPEL"). Interruptor e
+     * caixa de marcar ficam com o papel que já têm.
+     */
+    fun papelDeBotao(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+        if (host.isClickable && !info.isCheckable) info.className = android.widget.Button::class.java.name
+    }
+
+    /** [papelDeBotao] sem mexer no nome: para botões e linhas que já têm texto próprio. Não vale em linha de ListView (ver [nomePelosTextos]). */
+    fun comoBotao(v: View) {
+        v.accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                papelDeBotao(host, info)
             }
         }
     }
@@ -552,6 +572,7 @@ object Estilo {
         gravity = Gravity.CENTER
         setPaddingRelative(dp(ctx, 14), 0, dp(ctx, 14), 0)
         minimumHeight = dp(ctx, 40)
+        comoBotao(this)
         if (icone != null) addView(ImageView(ctx).apply { setImageDrawable(icone) },
             LinearLayout.LayoutParams(dp(ctx, 20), dp(ctx, 20)).apply { marginEnd = dp(ctx, 8) })
         val normal = if (vidro) caixa(ctx) else null
@@ -647,6 +668,7 @@ object Estilo {
             clipChildren = false; clipToPadding = false
             isFocusable = true; isClickable = true
             contentDescription = if (detalhe != null) "$nome. $detalhe" else nome
+            comoBotao(this)
             addView(caixaV, LinearLayout.LayoutParams(-1, dp(ctx, alturaDp)))
             addView(tNome, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(ctx, 10) })
             if (tDet != null) addView(tDet, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(ctx, 2) })
@@ -809,6 +831,7 @@ object Estilo {
         setPaddingRelative(dp(ctx, E3), dp(ctx, 10), dp(ctx, E3), dp(ctx, 10))
         isFocusable = true
         isClickable = true
+        comoBotao(this)
         // Caixa, não pílula (26/11/2026): o primário um tom mais claro que o secundário.
         val normal = if (primario) fundo(ctx, SUPERFICIE_ALTA, RAIO, if (altoContraste) BORDA else 0) else caixa(ctx)
         background = normal
@@ -1010,6 +1033,7 @@ object Estilo {
      */
     fun linhaTexto(ctx: Context, conteudo: CharSequence = ""): TextView = texto(ctx, Papel.CORPO, conteudo).apply {
         isFocusable = true; isClickable = true
+        comoBotao(this)
         setPaddingRelative(dp(ctx, 20), dp(ctx, 14), dp(ctx, 20), dp(ctx, 14))
         // Régua 22/11/2026, como a linha das Configurações: sem caixa, um fio embaixo; o foco segue Ajuste fino > Foco
         // (teste 100%, 23/11/2026: Extras e as telas desta linha ainda tinham a caixa antiga).
