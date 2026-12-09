@@ -148,6 +148,13 @@ class PlayerVodTest {
         assertTrue("ordem por nome levou $ms ms", ms < 600)
     }
 
+    @Test fun fichaDaHomeNaoRepeteOAnoNoTitulo() {
+        val f = br.paulo.tvlauncher.player.PlayerArmazem.FichaHome("Bass ex Machina 2026", ano = 2026)
+        assertEquals("Bass ex Machina", br.paulo.tvlauncher.player.PlayerArmazem.fichaSemAnoNoTitulo(f).titulo)
+        val outro = br.paulo.tvlauncher.player.PlayerArmazem.FichaHome("Mulher-Maravilha 1984", ano = 2020)
+        assertEquals("Mulher-Maravilha 1984", br.paulo.tvlauncher.player.PlayerArmazem.fichaSemAnoNoTitulo(outro).titulo)
+    }
+
     @Test fun nomeTelaTiraSoOAnoDoProprioTitulo() {
         assertEquals("O Senhor dos Anéis: Os Anéis de Poder", Vod.nomeTela("O Senhor dos Anéis: Os Anéis de Poder 2022", 2022))
         assertEquals("Mulher-Maravilha 1984", Vod.nomeTela("Mulher-Maravilha 1984", 2020))
