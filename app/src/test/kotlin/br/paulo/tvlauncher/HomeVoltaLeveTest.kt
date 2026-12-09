@@ -34,7 +34,7 @@ class HomeVoltaLeveTest {
         val ligar = t.substringAfter("fun ligar(").substringBefore("\n        fun ")
         assertTrue("getActiveSessions voltou para a thread da tela", ligar.substringAfter("fila.rodar").contains("getActiveSessions"))
         assertFalse(ligar.substringBefore("fila.rodar").contains("getActiveSessions"))
-        assertTrue("o receiver voltou a ser registrado a cada volta", ligar.substringBefore("registerReceiver").contains("if (!nossoLigado)"))
+        assertTrue("o receiver voltou a ser registrado a cada volta", ligar.substringBefore("ctx.registerReceiver").contains("if (!nossoLigado)"))
     }
 
     @Test fun contasSoDepoisDasRegrasBaratas() {

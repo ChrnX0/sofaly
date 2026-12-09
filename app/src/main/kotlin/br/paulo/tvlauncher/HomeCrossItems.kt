@@ -112,7 +112,7 @@ internal fun MainActivity.pendrivesCruz(): List<String> {
     val c = HomePendrivesCache
     val agora = android.os.SystemClock.elapsedRealtime()
     val lista = c.lista ?: lerPendrives(this).also { c.lista = it; c.lidoEm = agora }
-    if (agora - c.lidoEm > HomePendrivesCache.VALIDADE_MS && c.lendo.compareAndSet(false, true)) {
+    if (ClockAge.elapsed(c.lidoEm, agora) > HomePendrivesCache.VALIDADE_MS && c.lendo.compareAndSet(false, true)) {
         val app = applicationContext
         Fundo.rodar("home-pendrives") {
             try {
