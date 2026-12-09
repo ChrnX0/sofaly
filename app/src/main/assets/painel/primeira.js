@@ -102,7 +102,8 @@ function desenharPoderes(e) {
 async function lerPoderes() {
   try {
     // fetch direto (sem o "ocupado" do chamar): é a consulta de fundo a cada 3 s.
-    const r = await fetch('/api/primeira/poderes', { headers: { 'X-Painel': '1' }, credentials: 'same-origin', cache: 'no-store' });
+    // Prazo menor que o intervalo de 3 s: com a TV travada no meio da resposta, os pedidos não se empilham.
+    const r = await fetch('/api/primeira/poderes', { headers: { 'X-Painel': '1' }, credentials: 'same-origin', cache: 'no-store', signal: prazo(2500) });
     if (r.ok) desenharPoderes(await r.json());
   } catch (e) { /* a TV pode estar reiniciando o serviço: tenta de novo na próxima */ }
 }

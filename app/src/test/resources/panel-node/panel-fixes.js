@@ -262,7 +262,7 @@ for (const papel of ['convidado', 'familia', 'dono']) {
       localPainel: () => 'pt-BR', mostrarEntrar: () => {}, erroAmigavel: (s, e) => e || String(s),
     });
     rodar(ctx, 'let fotoTimer = null, fotoUrl = null, fotoPedindo = false, fotoRapidaAte = 0;\n' +
-      funcoes('pararFoto', 'veATela', 'atualizarFoto'));
+      funcoes('prazo', 'pararFoto', 'veATela', 'atualizarFoto'));
     await ctx.atualizarFoto();
     await andar(5000);
     return { pedidos: pedidos.length, semFoto: $('semFoto').textContent, pendentes: timers.length };

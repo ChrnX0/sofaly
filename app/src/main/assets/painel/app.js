@@ -6,6 +6,19 @@
 const $ = (id) => document.getElementById(id);
 let apps = [];
 
+/**
+ * Sinal que cancela um pedido depois de `ms` (09/12/2026). Sem ele, um pedido de fundo (foto da tela, poderes, a volta
+ * depois do restaurar) ficava pendurado para sempre quando a TV aceitava a conexão e parava de mandar a resposta no
+ * meio: a próxima rodada nunca começava, ou os pedidos se acumulavam e ocupavam as poucas conexões do navegador.
+ */
+function prazo(ms) {
+  if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) return AbortSignal.timeout(ms);
+  if (typeof AbortController === 'undefined') return undefined;   // navegador antigo: segue sem prazo, como antes
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+}
+
 // ---------- chamadas ao launcher ----------
 
 /** Erro que pede o PIN de novo (ação sem volta). */
@@ -32,7 +45,6 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
   opcoes.signal = corte.signal;
   try {
     resp = await fetch(caminho, opcoes);
-    clearTimeout(relogio);
     tvRespondeu();
   } catch (e) {
     clearTimeout(relogio);
@@ -43,7 +55,16 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
     // O navegador só diz "Failed to fetch"/"Load failed": a porta está fechada ou a TV saiu da rede.
     throw new Error('Não consegui falar com a TV. Confira se ela está ligada e se o painel está ligado na TV, em Configurações › Casa e acesso remoto › Acesso remoto.');
   }
-  const dados = (await resp.json().catch(() => null)) || {};   // corpo vazio ou null (TV em outra versão): trata como {}
+  // O prazo também cobre o CORPO (09/12/2026): a TV que manda o cabeçalho e trava no meio deixava a barra de
+  // carregando girando para sempre, porque o relógio era desligado assim que chegava o cabeçalho.
+  let dados;
+  try {
+    dados = (await resp.json()) || {};   // corpo null (TV em outra versão): trata como {}
+  } catch (e) {
+    if (corte.signal.aborted) { fim(); throw new Error('pedido demorou demais'); }
+    dados = {};   // corpo vazio ou que não é JSON
+  }
+  clearTimeout(relogio);
   fim();
   // 401 em /api/entrar e /api/confirmar é "PIN errado" (a sessão continua), e em /api/convite/entrar é convite
   // inválido ou vencido (ainda não havia sessão); nas outras rotas é sessão expirada.
@@ -135,6 +156,8 @@ const RESPOSTA_INCOMPLETA = () => new TypeError('resposta sem os campos esperado
 function textoErro(e) {
   if (!e) return 'Algo deu errado.';
   // fetch() que não chegou à TV também é TypeError ("Failed to fetch", "Load failed", "NetworkError").
+  // Prazo esgotado de um pedido de fundo (prazo()): o navegador diz "signal timed out" em inglês.
+  if (e.name === 'TimeoutError' || e.name === 'AbortError') return 'pedido demorou demais';
   if (e instanceof TypeError && /fetch|load failed|network/i.test(e.message || ''))
     return 'Não consegui falar com a TV. Confira se ela está ligada e na mesma rede.';
   if (e instanceof TypeError || e instanceof ReferenceError || e instanceof SyntaxError || e instanceof RangeError) {
@@ -911,15 +934,17 @@ $('arquivoBackup').addEventListener('change', async (ev) => {
 
 /** Depois de restaurar, o launcher reinicia: espera o painel responder de novo e pede o PIN (as sessões caem). */
 function esperarVoltar(status) {
-  let tentativas = 0;
+  let tentativas = 0, acabou = false;
   const t = setInterval(async () => {
-    tentativas++;
+    if (acabou) return;
+    const minha = ++tentativas;
     try {
-      const r = await fetch('/api/estado', { cache: 'no-store' });
-      if (r.ok) { clearInterval(t); mostrarEntrar('Backup restaurado e launcher reiniciado. Entre de novo com o PIN.'); }
-    } catch (e) {
-      if (tentativas > 30) { clearInterval(t); mostrar(status, 'O launcher não voltou em 1 min. Confira a TV.'); }
-    }
+      // Prazo menor que o intervalo: com a TV meio de pé (aceita a conexão e não responde), os pedidos não se acumulam.
+      const r = await fetch('/api/estado', { cache: 'no-store', signal: prazo(1900) });
+      if (r.ok && !acabou) { acabou = true; clearInterval(t); mostrarEntrar('Backup restaurado e launcher reiniciado. Entre de novo com o PIN.'); return; }
+    } catch (e) { /* ainda reiniciando */ }
+    // Conta também resposta de erro (ex.: 503 enquanto sobe), não só a falta de resposta: senão esperava para sempre.
+    if (minha > 30 && !acabou) { acabou = true; clearInterval(t); mostrar(status, 'O launcher não voltou em 1 min. Confira a TV.'); }
   }, 2000);
 }
 
@@ -3438,7 +3463,8 @@ async function atualizarFoto() {
   if (document.visibilityState === 'visible' && !fotoPedindo) {
     fotoPedindo = true;
     try {
-      const r = await fetch('/api/tela/foto', { credentials: 'same-origin', cache: 'no-store' });
+      // Prazo (09/12/2026): sem ele, uma foto que travou no meio deixava fotoPedindo ligado e a tela parava de atualizar.
+      const r = await fetch('/api/tela/foto', { credentials: 'same-origin', cache: 'no-store', signal: prazo(8000) });
       if (r.status === 401) { mostrarEntrar('Sessão expirada: entre de novo.'); return; }
       if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(erroAmigavel(r.status, d.erro)); }
       const url = URL.createObjectURL(await r.blob());
