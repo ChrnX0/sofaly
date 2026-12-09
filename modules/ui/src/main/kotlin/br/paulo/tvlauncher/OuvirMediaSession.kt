@@ -6,6 +6,9 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.media.MediaMetadata
+import android.os.Process
+import android.os.SystemClock
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.Build
@@ -152,3 +155,56 @@ internal fun OuvirServico.primeiroPlano(titulo: String, texto: String) {
         if (!emPrimeiroPlano) { soltarPlayer(); radio = null; episodio = null; ruido = null; stopSelf() }
     }
 }
+
+// ---------------------------------------------------------------- estado para fora
+
+internal fun OuvirServico.publicar() {
+    ruido?.let { publicarRuido(it); return }
+    val r = radio; val e = episodio
+    if (r == null && e == null) return
+    val agora = tocando
+    // Para fora vai o PEDIDO (tocar/pausado), não o som: reconectando, a pílula mostra "tocando" e o OK pausa, como esperado.
+    val pedido = player?.playWhenReady == true
+    val (tipo, id, titulo, detalhe) = if (r != null) listOf("radio", r.id, r.nome, musica)
+        else listOf("podcast", e!!.feed + "\u0001" + e.ep.guid, e.podcast, e.ep.titulo)
+    OuvirEstado.gravar(this, OuvirEstado.Estado(tipo, id, titulo, detalhe, pedido, Process.myPid(), SystemClock.elapsedRealtime()))
+    sessao?.let { s ->
+        runCatching {
+            s.setPlaybackState(estadoSessao(when {
+                agora -> PlaybackState.STATE_PLAYING
+                pedido -> PlaybackState.STATE_BUFFERING
+                else -> PlaybackState.STATE_PAUSED
+            }))
+            s.setMetadata(MediaMetadata.Builder()
+                .putString(MediaMetadata.METADATA_KEY_TITLE, if (r != null) musica.ifEmpty { r.nome } else e!!.ep.titulo)
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, if (r != null) (if (musica.isEmpty()) getString(R.string.ra_coluna) else r.nome) else e!!.podcast)
+                .putLong(MediaMetadata.METADATA_KEY_DURATION, if (r != null) -1L else duracaoMs)   // -1 = ao vivo
+                .build())
+        }
+    }
+    primeiroPlano(titulo, detalhe)
+    avisar()
+}
+
+/** O ruído para fora: tipo "ruido", o nome da cor e quanto falta ("Fades out in 25 min"). */
+internal fun OuvirServico.publicarRuido(c: SleepNoise.Cor) {
+    val pedido = ruidoPlayer?.pausado == false
+    val nome = nomeRuido(c)
+    val falta = SleepNoise.minutosRestantes(dormirAte, SystemClock.elapsedRealtime())
+    val detalhe = if (falta > 0) getString(R.string.sn_ends_in, falta) else ""
+    OuvirEstado.gravar(this, OuvirEstado.Estado("ruido", c.name, nome, detalhe, pedido, Process.myPid(), SystemClock.elapsedRealtime(), dormirAte))
+    sessao?.let { s ->
+        runCatching {
+            s.setPlaybackState(estadoSessao(if (pedido) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED))
+            s.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, nome)
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.sn_shelf))
+                .putLong(MediaMetadata.METADATA_KEY_DURATION, -1L).build())
+        }
+    }
+    primeiroPlano(nome, detalhe)
+    avisar()
+    ui.removeCallbacks(tiqueRuido)
+    if (falta > 0) ui.postDelayed(tiqueRuido, 60_000L)
+}
+
+internal fun OuvirServico.avisar() = OuvirServico.ouvintes.forEach { f -> ui.post { runCatching { f() } } }

@@ -6,14 +6,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import androidx.media3.common.C
@@ -77,7 +75,7 @@ class OuvirServico : Service() {
         /** O serviço vivo (só no processo ":player"), ou null. */
         @Volatile var instancia: OuvirServico? = null
             private set
-        private val ouvintes = CopyOnWriteArraySet<() -> Unit>()
+        internal val ouvintes = CopyOnWriteArraySet<() -> Unit>()
 
         /** [f] é chamado na thread da tela a cada mudança (tocou, pausou, música nova, parou). Mesmo processo. */
         fun ouvir(f: () -> Unit) { ouvintes.add(f) }
@@ -478,25 +476,16 @@ class OuvirServico : Service() {
     }
 
     // ---------------------------------------------------------------- voltar 30 s na rádio (21/11/2026)
+    // O estado fica aqui; gravar, ler da fita, voltar e o ao vivo estão em OuvirRadioFita.kt.
 
-    private var gravador: AtrasoRadio.Gravador? = null
-    private var leitor: AtrasoRadio.Leitor? = null
-    private var inicioLeitor = 0L        // de que byte da fita o player começou a ler (posição 0 dele)
-    private var usarFita = false         // esta rádio toca pela fita (MP3/AAC e a gravação conseguiu começar)
-    @Volatile private var atrasado = false   // o ouvinte voltou (ou pausou): mostra "−m:ss"
+    internal var gravador: AtrasoRadio.Gravador? = null
+    internal var leitor: AtrasoRadio.Leitor? = null
+    internal var inicioLeitor = 0L        // de que byte da fita o player começou a ler (posição 0 dele)
+    internal var usarFita = false         // esta rádio toca pela fita (MP3/AAC e a gravação conseguiu começar)
+    @Volatile internal var atrasado = false   // o ouvinte voltou (ou pausou): mostra "−m:ss"
 
     /** Dá para voltar agora (gravando, e já há algo gravado)? */
     val podeVoltar: Boolean get() = radio != null && gravador?.let { !it.falhou && it.anel.escrito > 0 } == true
-
-    private fun taxaRadio(): Long = AtrasoRadio.taxa(radio?.bitrate ?: 0, gravador?.medidoBps ?: 0)
-
-    /** O byte da fita que está SAINDO no som agora (o player lê adiantado; a posição dele diz o que já tocou). */
-    private fun tocandoNaFita(): Long {
-        val p = player ?: return 0
-        val tocados = p.currentPosition.coerceAtLeast(0) * taxaRadio() / 1000
-        // Com os saltos da leitura (pausa maior que a fita retoma do mais velho): o leitor sabe onde cada um caiu.
-        return leitor?.naFita(tocados) ?: (inicioLeitor + tocados)
-    }
 
     /** Segundos atrás do ao vivo (0 = ao vivo). */
     val atrasoS: Int get() {
@@ -505,35 +494,8 @@ class OuvirServico : Service() {
         return AtrasoRadio.atrasoS(tocandoNaFita(), g.anel.escrito, taxaRadio()).coerceAtLeast(1)
     }
 
-    private fun direto(r: Radios.Radio) =
-        DefaultMediaSourceFactory(PlayerEngine.data(this, userAgent = Http.USER_AGENT)).createMediaSource(PlayerEngine.item(r.url).build())
-
-    /** Começa a gravação da rádio [r] e põe o player para ler a fita desde o começo (= o ao vivo). */
-    private fun ligarFita(p: ExoPlayer, r: Radios.Radio) {
-        pararGravador()
-        val g = AtrasoRadio.Gravador(r.url, AtrasoRadio.armazem(this, AtrasoRadio.taxa(r.bitrate, 0))) { ui.post { publicar() } }
-        gravador = g; g.comecar()
-        lerDaFita(p, g, 0); atrasado = false
-        ui.removeCallbacks(vigiaTitulo); ui.postDelayed(vigiaTitulo, 2_000)
-    }
-
-    /** Reconecta a rádio que caiu: fita nova (a velha parou de crescer) ou o endereço direto. */
-    private fun reconectar(p: ExoPlayer) {
-        val r = radio ?: return
-        p.stop()
-        if (usarFita) ligarFita(p, r)
-    }
-
-    @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
-    private fun lerDaFita(p: ExoPlayer, g: AtrasoRadio.Gravador, de: Long) {
-        val l = AtrasoRadio.Leitor(g.anel, de)
-        leitor = l; inicioLeitor = de
-        p.setMediaSource(androidx.media3.exoplayer.source.ProgressiveMediaSource.Factory { l }
-            .createMediaSource(androidx.media3.common.MediaItem.fromUri("sofaly://radio-atraso")))
-    }
-
     /** A cada 2 s: o título da música que está saindo no som (anotado na fita pela gravação). */
-    private val vigiaTitulo = object : Runnable {
+    internal val vigiaTitulo = object : Runnable {
         override fun run() {
             val g = gravador ?: return
             g.tituloEm(tocandoNaFita())?.let { novoTitulo(listOf(it)) }
@@ -541,27 +503,6 @@ class OuvirServico : Service() {
             ui.postDelayed(this, 2_000)
         }
     }
-
-    /** Volta [AtrasoRadio.PASSO_S] segundos na fita. */
-    fun voltarRadio() {
-        val g = gravador ?: return; val p = player ?: return
-        if (!podeVoltar) return
-        val de = AtrasoRadio.destino(tocandoNaFita(), AtrasoRadio.PASSO_S, taxaRadio(), g.anel.maisVelho)
-        lerDaFita(p, g, de); atrasado = true
-        p.prepare(); p.playWhenReady = true
-        publicar()
-    }
-
-    /** De volta ao ao vivo: lê da ponta da fita (3 s antes, para o player ter de onde começar). */
-    fun aoVivo() {
-        val g = gravador ?: return; val p = player ?: return
-        if (!atrasado) return
-        lerDaFita(p, g, maxOf(g.anel.maisVelho, g.anel.escrito - 3 * taxaRadio())); atrasado = false
-        p.prepare(); p.playWhenReady = true
-        publicar()
-    }
-
-    private fun pararGravador() { ui.removeCallbacks(vigiaTitulo); gravador?.parar(); gravador = null; leitor = null; atrasado = false }
 
     /** O resumo da Sofy do episódio tocando ("" = ainda não pedido) e as propagandas achadas junto. */
     @Volatile var resumo: String = ""
@@ -922,60 +863,10 @@ class OuvirServico : Service() {
     }
 
     // ---------------------------------------------------------------- estado para fora
+    // publicar() e avisar() estão em OuvirMediaSession.kt.
 
-    private fun publicar() {
-        ruido?.let { publicarRuido(it); return }
-        val r = radio; val e = episodio
-        if (r == null && e == null) return
-        val agora = tocando
-        // Para fora vai o PEDIDO (tocar/pausado), não o som: reconectando, a pílula mostra "tocando" e o OK pausa, como esperado.
-        val pedido = player?.playWhenReady == true
-        val (tipo, id, titulo, detalhe) = if (r != null) listOf("radio", r.id, r.nome, musica)
-            else listOf("podcast", e!!.feed + "\u0001" + e.ep.guid, e.podcast, e.ep.titulo)
-        OuvirEstado.gravar(this, OuvirEstado.Estado(tipo, id, titulo, detalhe, pedido, Process.myPid(), SystemClock.elapsedRealtime()))
-        sessao?.let { s ->
-            runCatching {
-                s.setPlaybackState(estadoSessao(when {
-                    agora -> PlaybackState.STATE_PLAYING
-                    pedido -> PlaybackState.STATE_BUFFERING
-                    else -> PlaybackState.STATE_PAUSED
-                }))
-                s.setMetadata(MediaMetadata.Builder()
-                    .putString(MediaMetadata.METADATA_KEY_TITLE, if (r != null) musica.ifEmpty { r.nome } else e!!.ep.titulo)
-                    .putString(MediaMetadata.METADATA_KEY_ARTIST, if (r != null) (if (musica.isEmpty()) getString(R.string.ra_coluna) else r.nome) else e!!.podcast)
-                    .putLong(MediaMetadata.METADATA_KEY_DURATION, if (r != null) -1L else duracaoMs)   // -1 = ao vivo
-                    .build())
-            }
-        }
-        primeiroPlano(titulo, detalhe)
-        avisar()
-    }
-
-    /** O ruído para fora: tipo "ruido", o nome da cor e quanto falta ("Fades out in 25 min"). */
-    private fun publicarRuido(c: SleepNoise.Cor) {
-        val pedido = ruidoPlayer?.pausado == false
-        val nome = nomeRuido(c)
-        val falta = SleepNoise.minutosRestantes(dormirAte, SystemClock.elapsedRealtime())
-        val detalhe = if (falta > 0) getString(R.string.sn_ends_in, falta) else ""
-        OuvirEstado.gravar(this, OuvirEstado.Estado("ruido", c.name, nome, detalhe, pedido, Process.myPid(), SystemClock.elapsedRealtime(), dormirAte))
-        sessao?.let { s ->
-            runCatching {
-                s.setPlaybackState(estadoSessao(if (pedido) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED))
-                s.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, nome)
-                    .putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.sn_shelf))
-                    .putLong(MediaMetadata.METADATA_KEY_DURATION, -1L).build())
-            }
-        }
-        primeiroPlano(nome, detalhe)
-        avisar()
-        ui.removeCallbacks(tiqueRuido)
-        if (falta > 0) ui.postDelayed(tiqueRuido, 60_000L)
-    }
     /** A cada minuto com timer: o "faltam N min" da pílula, do protetor e da notificação. */
     internal val tiqueRuido = Runnable { if (ruido != null) publicar() }
-
-    private fun avisar() = ouvintes.forEach { f -> ui.post { runCatching { f() } } }
-
 }
 
 /**
