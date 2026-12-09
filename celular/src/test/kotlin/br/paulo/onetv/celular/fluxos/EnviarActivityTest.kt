@@ -141,4 +141,16 @@ class EnviarActivityTest {
                 .putParcelableArrayListExtra(EnviarActivity.EXTRA_ARQUIVOS, arrayListOf(arquivo("a.txt", ByteArray(1))))).setup().get()
         assertTrue(c.isFinishing)
     }
+
+    @Test fun sessaoCaidaDepoisDeSairDaTelaNaoAbreOPainelDoPin() {
+        val a = abrir(listOf(arquivo("x.pdf", ByteArray(10)))) {
+            pasta(it); it.responder("/api/arquivos/enviar", """{"erro":"entrar"}""", codigo = 401)
+        }
+        assertTrue(esperarTexto(a, s(R.string.cel_enviar_guardar)))
+        com(a, s(R.string.cel_enviar_guardar))!!.performClick()
+        a.finish()   // a pessoa apertou Voltar com o envio no ar
+        assertTrue("a TV não recebeu o envio", TvFalsa.esperar(10_000) { tv!!.pedidos.any { it.caminho.startsWith("/api/arquivos/enviar") } })
+        TvFalsa.drenar()
+        assertEquals(null, org.robolectric.Shadows.shadowOf(a).nextStartedActivity)
+    }
 }
