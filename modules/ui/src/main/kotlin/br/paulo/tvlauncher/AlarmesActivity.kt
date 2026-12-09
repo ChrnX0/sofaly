@@ -94,6 +94,17 @@ class AlarmesActivity : Activity() {
         // Só trata o pedido na 1ª criação: recriada (ex.: girar/trocar config), a Activity recebe o MESMO intent e
         // criava o alarme de novo (achado 10 da revisão, 04/11/2026).
         if (savedInstanceState != null || !tratarPedido(intent)) mostrarLista()
+        // Recriada ou de volta do processo morto: o mesmo item da coluna e o mesmo atalho (TodaTelaEstadoTest, 09/12/2026).
+        savedInstanceState?.let { s -> lista?.run {
+            preencher(s.getInt(SALVO_ITEM, coluna.escolhido).coerceIn(0, iVolume))
+            noAtalho = s.getInt(SALVO_ATALHO, -1).takeIf { it in atalhos.indices } ?: -1
+            pintarAtalhos(); nomear()
+        } }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        lista?.let { outState.putInt(SALVO_ITEM, it.coluna.escolhido); outState.putInt(SALVO_ATALHO, it.noAtalho) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -149,6 +160,8 @@ class AlarmesActivity : Activity() {
     }
 
     companion object {
+        private const val SALVO_ITEM = "alarmes_item"
+        private const val SALVO_ATALHO = "alarmes_atalho"
         /** Quem cria alarme direto, sem confirmação: o Assistente da TV ("Ok Google, me acorda às 7") e o sistema. */
         private val CONFIAVEIS = setOf("com.google.android.katniss", "com.google.android.googlequicksearchbox", "android")
         /** OK segurado por este tempo = a ação de segurar (o mesmo da cruz). */

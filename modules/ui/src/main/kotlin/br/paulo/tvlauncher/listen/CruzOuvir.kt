@@ -39,7 +39,7 @@ import br.paulo.tvlauncher.player.PlayerLogos
  * (não mede nem desenha); cada tecla só anima translação, alfa e escala. A posição da música ([tempo]) muda só o texto
  * de largura fixa e a barra do cartão, sem refazer o layout da tela.
  */
-class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteForte: Typeface) : FrameLayout(ctx) {
+class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteForte: Typeface) : FrameLayout(ctx), br.paulo.tvlauncher.input.FocusMemory.RemembersPlace {
 
     /** Um item da coluna. [abrir] roda no OK; [opcoes] no OK segurado (null = segurar é igual a apertar). */
     class Item(
@@ -329,7 +329,8 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
      * Ids diferentes: refaz as views e fica no mesmo item (ou no vizinho, se ele sumiu). [focar]: (prateleira, item?)
      * para onde levar o foco agora (resultado de uma busca, o tocando que começou).
      */
-    fun definir(novas: List<Prateleira>, focar: Pair<String, String?>? = null) {
+    fun definir(novas: List<Prateleira>, pedido: Pair<String, String?>? = null) {
+        val focar = lugarSalvo(novas, pedido)
         val sig = novas.flatMap { p -> listOf("#" + p.id) + p.itens.map { it.id } }
         val antesPrat = prats.getOrNull(cat)?.id
         val antesItem = itemAtual()
@@ -381,6 +382,30 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
         cat = j
         posicionar(animar); avisarMudanca()
         return true
+    }
+
+    // Recriada ou de volta do processo morto, a cruz volta à mesma prateleira e item (FocusMemory.kt, 09/12/2026).
+    // A tela monta a cruz de novo quando os dados chegam (e pede o foco "de abertura"): até a primeira tecla, ou 15 s,
+    // o lugar salvo vence esse pedido; antes disso o rádio voltava sempre para a 1ª prateleira.
+    private var salvo: Pair<String, String?>? = null
+    private var salvoAte = 0L
+
+    private fun lugarSalvo(novas: List<Prateleira>, pedido: Pair<String, String?>?): Pair<String, String?>? {
+        val s = salvo ?: return pedido
+        if (android.os.SystemClock.uptimeMillis() > salvoAte) { salvo = null; return pedido }
+        val p = novas.firstOrNull { it.id == s.first } ?: return pedido
+        val i = s.second?.takeIf { id -> p.itens.any { it.id == id } }
+        val jaLa = prats.getOrNull(cat)?.id == s.first && (i == null || itemAtual()?.id == i)
+        return if (pedido == null && jaLa) null else s.first to i
+    }
+
+    override fun place(): String? = prats.getOrNull(cat)?.let { p -> p.id + "\u0000" + (itemAtual()?.id ?: "") }
+    override fun goTo(place: String): Boolean {
+        val p = place.substringBefore('\u0000'); val i = place.substringAfter('\u0000').ifEmpty { null }
+        salvo = p to i; salvoAte = android.os.SystemClock.uptimeMillis() + 15_000
+        val prat = prats.firstOrNull { it.id == p } ?: return false
+        if (i != null && prat.itens.none { it.id == i }) return false
+        return ir(p, i, animar = false)
     }
 
     fun itemAtual(): Item? = prats.getOrNull(cat)?.let { p -> p.itens.firstOrNull { it.id == sel[p.id] } ?: p.itens.firstOrNull() }
@@ -468,6 +493,7 @@ class CruzOuvir(ctx: Context, private val fonte: Typeface, private val fonteFort
     private var repeticao = 0
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        salvo = null   // a pessoa mexeu: o lugar salvo não manda mais
         repeticao = event.repeatCount
         // Na Barra os eixos trocam: a fileira anda de lado e as prateleiras ficam uma acima da outra (como os mundos da HOME).
         when (keyCode) {

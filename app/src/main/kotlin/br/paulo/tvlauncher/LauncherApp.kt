@@ -172,6 +172,7 @@ class LauncherApp : Application() {
                 if (salvo == null) UsoLocal.contarTela(a)   // ideia 67
                 br.paulo.tvlauncher.settings.FontChoice.aplicarNaTela(a)   // fonte escolhida também nos textos que só herdam a do tema
                 ScreenLanguage.aoCriar(a)   // idioma em que a tela foi montada (ScreenLanguage.kt)
+                if (a !is MainActivity) br.paulo.tvlauncher.input.FocusMemory.restore(a, salvo)   // volta ao mesmo ponto (FocusMemory.kt)
             }
             override fun onActivityResumed(a: android.app.Activity) {
                 ScreenLanguage.aoVoltar(a)   // a TV mudou de idioma com esta tela aberta: refaz (ScreenLanguage.kt)
@@ -181,7 +182,9 @@ class LauncherApp : Application() {
             }
             override fun onActivityPaused(a: android.app.Activity) {}
             override fun onActivityStopped(a: android.app.Activity) { if (telasAbertas > 0) telasAbertas-- }
-            override fun onActivitySaveInstanceState(a: android.app.Activity, s: android.os.Bundle) {}
+            override fun onActivitySaveInstanceState(a: android.app.Activity, s: android.os.Bundle) {
+                if (a !is MainActivity) br.paulo.tvlauncher.input.FocusMemory.save(a, s)   // foco e texto digitado
+            }
             override fun onActivityDestroyed(a: android.app.Activity) {
                 LeakWatch.aoDestruir(a)   // adb: EXTRAS --es o vazamentos
             }
