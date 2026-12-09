@@ -10,7 +10,7 @@ Lbr/paulo/tvlauncher/observer/**;
 HSPLbr/paulo/tvlauncher/observer/**;->**(**)**
 Lbr/paulo/tvlauncher/listen/CruzOuvir**;
 HSPLbr/paulo/tvlauncher/listen/CruzOuvir**;->**(**)**
-HPLbr/paulo/tvlauncher/JogosActivity;->montar(Lkotlin/Pair;)V
+HPLbr/paulo/tvlauncher/JogosActivity;->montar$sofaly_ui_release(Lkotlin/Pair;)V
 HPLbr/paulo/tvlauncher/RetroLibrary;->montar(Ljava/lang/String;)Ljava/util/List;
 HPLbr/paulo/tvlauncher/home/MolaViews$Mola;->andar(JF)Z
 HPLbr/paulo/tvlauncher/home/MolaViews;->mover$default(Lbr/paulo/tvlauncher/home/MolaViews;Landroid/view/View;FFFFZJFFILjava/lang/Object;)V
@@ -4486,7 +4486,7 @@ PLbr/paulo/tvlauncher/JogosActivity$$ExternalSyntheticLambda20;-><init>(Lbr/paul
 PLbr/paulo/tvlauncher/JogosActivity$$ExternalSyntheticLambda21;-><init>(Landroid/content/Context;Lbr/paulo/tvlauncher/JogosActivity;I)V
 PLbr/paulo/tvlauncher/JogosActivity$Visual;-><init>(Landroid/graphics/drawable/Drawable;I)V
 PLbr/paulo/tvlauncher/JogosActivity;-><init>()V
-PLbr/paulo/tvlauncher/JogosActivity;->buscarTurma()V
+PLbr/paulo/tvlauncher/JogosActivity;->buscarTurma$sofaly_ui_release()V
 PLbr/paulo/tvlauncher/JogosActivity;->carregar()V
 PLbr/paulo/tvlauncher/JogosActivity;->dicasDa(Z)V
 PLbr/paulo/tvlauncher/JogosActivity;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
