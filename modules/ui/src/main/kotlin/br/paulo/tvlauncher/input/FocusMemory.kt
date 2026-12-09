@@ -42,7 +42,8 @@ object FocusMemory {
         val b = Bundle()
         raiz.findFocus()?.let { f ->
             caminho(raiz, f)?.let { b.putIntArray("path", it) }
-            b.putString("text", texto(f))
+            // Campo de senha em foco: guarda só o caminho, nunca o que está digitado (o texto iria para o estado salvo do sistema).
+            b.putString("text", if (f is EditText && senha(f)) "" else texto(f))
             (f as? RemembersPlace)?.place()?.let { b.putString("place", it) }
         }
         // Texto digitado em campos sem id fixo (o Android já guarda os que têm). Senha nunca vai para o estado salvo.
