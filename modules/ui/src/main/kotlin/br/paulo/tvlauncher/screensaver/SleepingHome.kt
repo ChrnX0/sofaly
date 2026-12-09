@@ -154,7 +154,7 @@ class SleepingHome(internal val ctx: Context) {
         fun girar(atual: Int, passo: Int, total: Int): Int = if (total <= 0) 0 else ((atual + passo) % total + total) % total
     }
 
-    private val ui = Handler(Looper.getMainLooper())
+    internal val ui = Handler(Looper.getMainLooper())
     private val d = ctx.resources.displayMetrics.density
     internal fun dp(v: Int) = (v * d + 0.5f).toInt()
     internal val suave = Estilo.TEXTO_2
@@ -193,7 +193,8 @@ class SleepingHome(internal val ctx: Context) {
     private var atual = 0
     private var passo = 0
     private var escurecido = false
-    private var solto = false
+    internal var solto = false
+        private set
 
     // ------------------------------------------------------------------ montar
 
@@ -201,7 +202,8 @@ class SleepingHome(internal val ctx: Context) {
      * O fundo desenhado embaixo de tudo, para receber o tempo (plano "Clima", PR 3, 01/12/2026). Antes ninguém chamava o
      * [br.paulo.tvlauncher.home.FundoVivo.atualizar] dele no descanso: o Céu ficava no grafite e a Galeria sem a pintura.
      */
-    private var fundoVivo: View? = null
+    internal var fundoVivo: View? = null
+        private set
 
     /** O último tempo passado ao fundo (para o teste de telas conferir que chegou). */
     var ultimoCeu: br.paulo.tvlauncher.home.EstadoCeu? = null
@@ -716,102 +718,17 @@ class SleepingHome(internal val ctx: Context) {
     }
 
     // ------------------------------------------------- fotos e vídeos passando (painel, pasta da rede, pastas da TV)
-    private var palco: FrameLayout? = null
-    private var midias: List<java.io.File> = emptyList()
-    private var naTela: View? = null
-    private var indiceMidia = -1
-    /**
-     * O vídeo deste descanso já foi contado no barramento (HOUSE `sleep_video`): uma vez por descanso. Antes saía um evento a
-     * cada vídeo que entrava (um por minuto), e horas de descanso só com vídeos enchiam o registro de 500 linhas, empurrando
-     * para fora o `tv_ligou`, o PIN e os alarmes (caça 02/12/2026).
-     */
-    private var videoContado = false
+    /** O palco das fotos e vídeos (SleepingStage.kt): só existe com o fundo "Fotos e vídeos passando". */
+    private var palco: SleepingStage? = null
 
-    private fun montarPalco() {
-        videoContado = false
-        val p = FrameLayout(ctx)
-        raiz.addView(p, 1, FrameLayout.LayoutParams(-1, -1))
-        palco = p
-        Fundo.rodar("descanso-midias") {
-            val todas = (FotosProtetor.listar(ctx) + VideosProtetor.listar(ctx) + br.paulo.tvlauncher.panel.FotosRede.listar(ctx) +
-                br.paulo.tvlauncher.home.FundoMeuDados.candidatos()).let { br.paulo.tvlauncher.home.FundoMeuRegras.semRepetidas(it) }
-            val (clipes, imagens) = todas.partition { br.paulo.tvlauncher.home.FundoMeuRegras.tipo(it.name) == br.paulo.tvlauncher.home.FundoMeuRegras.Tipo.VIDEO }
-            val l = br.paulo.tvlauncher.home.FundoMeuRegras.ordemDoPalco(imagens, clipes)
-            android.util.Log.i("TvLauncher.Descanso", "palco: ${imagens.size} fotos, ${clipes.size} vídeos")
-            runCatching { br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.HOUSE, "sleep_stage", detail = "videos=${clipes.size}") }
-            ui.post { if (!solto && palco != null) { midias = l; ui.post(trocarMidia) } }
-        }
-    }
-
-    /**
-     * Passa para o próximo item (foto, GIF ou vídeo sem som, pelo [FundoMeu]).
-     *  - Foto para foto: a próxima é decodificada POR CIMA da atual (invisível, alpha 0) e só quando está pronta faz a
-     *    fusão direta de 1,5 s, como a Apple TV e a Google TV; nunca fica preto parado esperando a decodificação. A antiga
-     *    é solta logo depois da fusão. São ~8 MB a mais por ~2 s (a foto fica em 1920x1080, sem perder nitidez).
-     *  - Com vídeo na troca (SurfaceView não esmaece por alpha de outra view): a atual esmaece até o preto em 1 s, é solta,
-     *    e SÓ ENTÃO o próximo entra, como antes (preto de cinema, um item por vez na memória).
-     */
-    private val trocarMidia = object : Runnable {
-        override fun run() {
-            val p = palco ?: return
-            if (solto || midias.isEmpty()) return
-            ui.postDelayed(this, FotosProtetor.TROCA_MS)
-            val sai = naTela
-            if (sai == null) { entrarMidia(p, null); return }
-            val proxima = midias[(indiceMidia + 1) % midias.size]
-            val comVideo = (sai as? FundoMeu)?.temVideo == true ||
-                br.paulo.tvlauncher.home.FundoMeuRegras.tipo(proxima.name) == br.paulo.tvlauncher.home.FundoMeuRegras.Tipo.VIDEO
-            if (!comVideo) { entrarMidia(p, sai); return }
-            naTela = null
-            sai.animate().alpha(0f).setDuration(1000).withEndAction {
-                p.removeView(sai); (sai as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()
-                if (!solto && palco === p) entrarMidia(p, null)
-            }.start()
-        }
-    }
-
-    /** [antiga] != null: fusão direta (a nova vem por cima e a antiga sai quando a fusão acaba). */
-    private fun entrarMidia(p: FrameLayout, antiga: View?) {
-        indiceMidia = (indiceMidia + 1) % midias.size
-        val f = midias[indiceMidia]
-        android.util.Log.i("TvLauncher.Descanso", "passa ${f.name}" + if (antiga != null) " (fusão)" else "")
-        val entra = FundoMeu(ctx, { bloco -> Fundo.rodar("descanso-midia") { bloco() } }, f).apply { alpha = 0f }
-        // Conta quando o 1º quadro APARECEU, não ao criar a camada pelo nome do arquivo: um vídeo que o decodificador recusava
-        // contava como tocado e a lição SLEEP_VIDEO_NEVER_PLAYED nunca via o defeito (caça 02/12/2026).
-        if (entra.temVideo) entra.aoVideoTocou = {
-            if (!videoContado && !solto) {
-                videoContado = true
-                Fundo.rodar("descanso-video") {
-                    runCatching { br.paulo.tvlauncher.observer.SofyBusTv.emit(ctx, br.paulo.tvlauncher.observer.SofyBus.Source.HOUSE, "sleep_video") }
-                }
-            }
-        }
-        p.addView(entra, FrameLayout.LayoutParams(-1, -1))
-        naTela = entra
-        var clareou = false
-        fun clarear() {
-            if (clareou || solto || palco !== p) return
-            clareou = true
-            // Vídeo (SurfaceView) não esmaece por alpha do pai: entra inteiro e o próprio VideoLayer clareia do preto.
-            if (entra.temVideo) entra.alpha = 1f
-            else entra.animate().alpha(1f).setDuration(1500).withEndAction {
-                if (antiga != null && palco === p) { p.removeView(antiga); (antiga as? br.paulo.tvlauncher.home.FundoVivo)?.soltar() }
-            }.start()
-            if (entra.temVideo && antiga != null) { p.removeView(antiga); (antiga as? br.paulo.tvlauncher.home.FundoVivo)?.soltar() }
-        }
-        if (entra.temVideo) clarear() else {
-            entra.aoPronto = { clarear() }
-            ui.postDelayed({ clarear() }, 10_000)   // decodificação travada: não deixa a foto de antes parada para sempre
-        }
-        if (indiceMidia == 0 && fundoVivo != null) ui.postDelayed({ soltarFundoDeBaixo() }, 2500)
-    }
+    private fun montarPalco() { palco = SleepingStage(this).also { it.montarPalco() } }
 
     /**
      * A mídia já cobre a tela: o fundo de baixo (foto da barra, tema, céu animado) não aparece mais e só ocupava memória
      * (Sala 02/12/2026: StripBackground 17 MB e gráficos 123 MB no descanso). Tira a camada e solta o que o cache guarda.
      * Sem mídia nenhuma (pasta vazia) o fundo continua, como antes.
      */
-    private fun soltarFundoDeBaixo() {
+    internal fun soltarFundoDeBaixo() {
         if (solto) return
         val f = fundoVivo ?: return
         fundoVivo = null
@@ -826,8 +743,7 @@ class SleepingHome(internal val ctx: Context) {
         solto = true
         ui.removeCallbacksAndMessages(null)
         vigiaTocando?.soltar(); vigiaTocando = null   // soltar: o receiver do nosso som fica registrado até aqui
-        palco?.let { p -> for (i in 0 until p.childCount) (p.getChildAt(i) as? br.paulo.tvlauncher.home.FundoVivo)?.soltar(); p.removeAllViews() }
-        palco = null; naTela = null
+        palco?.soltar(); palco = null
         relogio?.parar()
         sofy?.stop(); ceuMov?.stop()
     }
