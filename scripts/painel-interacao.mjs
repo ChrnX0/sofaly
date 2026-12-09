@@ -3,6 +3,7 @@
 //   1. #1662: PIN cancelado na chave do MCP não apaga a chave que a pessoa colou;
 //   2. #1659: "Copiar" do endereço da IA avisa quando a cópia falha (e quando dá certo);
 //   3. PIN errado: o quadro fica aberto com a mensagem; sessão caída: volta para a tela de entrar;
+//   5. a aba Rede com resposta sem o formato esperado mostra o aviso padrão, sem erro de script;
 //   4. toda página abre sem erro de script e todo botão visível reage (mexe na tela, numa chamada ou no foco).
 // Uso: node scripts/painel-interacao.mjs [--chrome /caminho]   (sai 1 se algo falhou)
 import http from 'node:http';
@@ -146,6 +147,18 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
   ok(vis, 'sessão caída (401): volta para a tela de entrar com o campo de PIN');
   ok(!erros.some((e) => /ReferenceError|SyntaxError/.test(e)), `3: sem erro de script grave (${erros.join('; ')})`);
   modo.sessao = true;
+  await ctx.close();
+}
+
+// ---- 5. TV que responde a rede sem medições no formato esperado ({}), como uma versão diferente faria ----
+{
+  modo.pin = 'ok'; modo.sessao = true;
+  const { ctx, p, erros } = await nova();
+  await p.goto(BASE); await p.waitForTimeout(500);
+  await ir(p, 'rede'); await p.waitForTimeout(400);
+  const msg = await p.evaluate(() => document.getElementById('statusRede')?.textContent || '');
+  ok(!erros.some((e) => /TypeError/.test(e)), `5: rede com resposta incompleta não dá erro de script (${erros.join('; ')})`);
+  ok(/não esperava|did not expect|recarregue|reload/i.test(msg), `5: rede com resposta incompleta mostra o aviso padrão (“${msg.slice(0, 60)}”)`);
   await ctx.close();
 }
 
