@@ -305,13 +305,39 @@ object BackupNoturno {
         return texto
     }
 
-    fun gravarLocal(dir: File, nome: String, bytes: ByteArray) {
+    /**
+     * Grava a cópia [nome] em [dir] e deixa só as 7 mais novas.
+     * Porquê: disco cheio, pendrive tirado no meio ou luz que cai deixavam um "<nome>.tmp" que nada limpava (nem a
+     * rotação, nem a manutenção), e com 7 cópias velhas e o disco cheio nenhuma cópia nova entrava nunca mais.
+     * Como: apaga restos ".tmp" de queda anterior; escreve no .tmp; se a escrita falha, apaga o .tmp (a cópia do dia
+     * que já existia fica) e, no erro de disco, libera a cópia mais velha (sempre sobrando outra) e tenta mais uma vez;
+     * troca pelo destino com renameTo direto e só apaga o antigo se o sistema não substituir.
+     * [escrever] só existe para o teste simular disco cheio.
+     */
+    fun gravarLocal(dir: File, nome: String, bytes: ByteArray, escrever: (File, ByteArray) -> Unit = { f, b -> f.writeBytes(b) }) {
         if (!dir.isDirectory && !dir.mkdirs()) throw IllegalStateException("não criei a pasta ${dir.name}")
+        dir.list()?.filter { it.endsWith(".tmp") && BackupNoturnoRegras.nomeValido(it.removeSuffix(".tmp")) }
+            ?.forEach { File(dir, it).delete() }
         val tmp = File(dir, "$nome.tmp")
-        tmp.writeBytes(bytes)
-        val destino = File(dir, nome)
-        if (destino.exists()) destino.delete()   // 2ª vez no mesmo dia ("Fazer agora"): a nova substitui
-        if (!tmp.renameTo(destino)) { tmp.delete(); throw IllegalStateException("não renomeei $nome") }
+        try {
+            try { escrever(tmp, bytes) } catch (e: java.io.IOException) {
+                tmp.delete()
+                // Sem espaço: a mais velha sai, mas nunca a última outra cópia (sem ela não há como voltar atrás).
+                val outras = (dir.list()?.toList() ?: emptyList()).filter { BackupNoturnoRegras.nomeValido(it) && it != nome }.sorted()
+                if (outras.size < 2) throw e
+                File(dir, outras.first()).delete()
+                escrever(tmp, bytes)
+            }
+            val destino = File(dir, nome)
+            if (!tmp.renameTo(destino)) {
+                // Alguns sistemas de arquivos não substituem: só então tira o do mesmo dia ("Fazer agora" 2ª vez).
+                if (destino.exists()) destino.delete()
+                if (!tmp.renameTo(destino)) throw IllegalStateException("não renomeei $nome")
+            }
+        } catch (e: Throwable) {
+            tmp.delete()
+            throw e
+        }
         for (velho in BackupNoturnoRegras.quaisApagar(dir.list()?.toList() ?: emptyList())) File(dir, velho).delete()
     }
 

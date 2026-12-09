@@ -6,6 +6,7 @@ import java.nio.file.Files
 import java.util.Calendar
 import java.util.TimeZone
 import org.junit.Assert.assertEquals
+import org.junit.Assert.fail
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -132,6 +133,51 @@ class BackupNoturnoTest {
             val restam = dir.list()!!.sorted()
             assertEquals((2..8).map { "onetv-backup-202611%02d.json".format(it) } + "outra.txt", restam)
             assertEquals("de novo", File(dir, "onetv-backup-20261108.json").readText())
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun escritaQueFalhaNaoDeixaTmpNemPerdeACopiaDoDia() {
+        val dir = Files.createTempDirectory("bkn").toFile()
+        try {
+            BackupNoturno.gravarLocal(dir, "onetv-backup-20261108.json", "boa".toByteArray())
+            val cheio: (File, ByteArray) -> Unit = { f, _ -> f.writeText("meio"); throw java.io.IOException("No space left on device") }
+            try { BackupNoturno.gravarLocal(dir, "onetv-backup-20261108.json", "nova".toByteArray(), cheio); fail() } catch (_: java.io.IOException) {}
+            assertEquals(listOf("onetv-backup-20261108.json"), dir.list()!!.sorted())
+            assertEquals("boa", File(dir, "onetv-backup-20261108.json").readText())
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun restoDeTmpDeQuedaAnteriorELimpo() {
+        val dir = Files.createTempDirectory("bkn").toFile()
+        try {
+            File(dir, "onetv-backup-20261101.json.tmp").writeText("lixo")
+            File(dir, "outro.tmp").writeText("de outro programa")
+            BackupNoturno.gravarLocal(dir, "onetv-backup-20261102.json", "ok".toByteArray())
+            assertEquals(listOf("onetv-backup-20261102.json", "outro.tmp"), dir.list()!!.sorted())
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun discoCheioComSeteCopiasLiberaAMaisVelhaETentaDeNovo() {
+        val dir = Files.createTempDirectory("bkn").toFile()
+        try {
+            for (d in 1..7) BackupNoturno.gravarLocal(dir, "onetv-backup-202611%02d.json".format(d), "c$d".toByteArray())
+            var tentativas = 0
+            val umaFalha: (File, ByteArray) -> Unit = { f, b ->
+                if (tentativas++ == 0) throw java.io.IOException("No space left on device") else f.writeBytes(b)
+            }
+            BackupNoturno.gravarLocal(dir, "onetv-backup-20261108.json", "nova".toByteArray(), umaFalha)
+            assertEquals((2..8).map { "onetv-backup-202611%02d.json".format(it) }, dir.list()!!.sorted())
+            assertEquals("nova", File(dir, "onetv-backup-20261108.json").readText())
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun discoCheioSemOutraCopiaNaoApagaNada() {
+        val dir = Files.createTempDirectory("bkn").toFile()
+        try {
+            BackupNoturno.gravarLocal(dir, "onetv-backup-20261101.json", "unica".toByteArray())
+            val cheio: (File, ByteArray) -> Unit = { _, _ -> throw java.io.IOException("No space left on device") }
+            try { BackupNoturno.gravarLocal(dir, "onetv-backup-20261102.json", "n".toByteArray(), cheio); fail() } catch (_: java.io.IOException) {}
+            assertEquals(listOf("onetv-backup-20261101.json"), dir.list()!!.sorted())
         } finally { dir.deleteRecursively() }
     }
 
