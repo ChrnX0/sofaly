@@ -362,12 +362,14 @@ class FindOnNetworkTest {
 
     @Test fun retryStartsANewSearchAndClearsTheNotice() {
         val a = lista()
-        buscas().single().onStartDiscoveryFailed(tipo, 0)
+        val morta = buscas().single()
+        morta.onStartDiscoveryFailed(tipo, 0)
         ShadowLooper.idleMainLooper()
         (comTexto(a, s(R.string.cel_enviar_de_novo))).performClick()
         ShadowLooper.idleMainLooper()
         assertTrue(todos(a).none { it == s(R.string.cel_busca_falhou) })
-        assertEquals("uma busca nova no ar", 1, buscas().size)
+        // A que falhou nunca foi registrada no sistema (não se para): o Robolectric só a deixa na lista. Há uma nova, diferente.
+        assertTrue("sem busca nova: ${buscas().size}", buscas().size == 2 && buscas().last() !== morta)
     }
 
     @Test fun typedHomeAddressOpensThePanelWithThePin() {
