@@ -135,7 +135,7 @@ class SleepingIslandRegrasTest {
     }
 
     @Test fun naIlhaOPreencherParaEAsLinhasDoClassicoSomem() {
-        val home = CodeSource.file("SleepingHome.kt").readText()
+        val home = CodeSource.file("SleepingHome.kt").readText() + CodeSource.file("SleepingFill.kt").readText()
         assertTrue("o preencher para depois do tempo da ilha", "if (ilha != null) return" in home)
         assertTrue("↑/↓ giram a ilha", "il.girar(passoFaixa)" in home)
         assertTrue("a faixa relê na virada do dia", "msAteMeiaNoite(" in home)
