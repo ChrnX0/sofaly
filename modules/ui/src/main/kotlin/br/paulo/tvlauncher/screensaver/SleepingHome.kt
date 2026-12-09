@@ -6,7 +6,6 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Handler
 import android.os.Looper
-import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
@@ -35,7 +34,6 @@ import br.paulo.tvlauncher.observer.SofyDrawable
 import br.paulo.tvlauncher.observer.SofyPolicy
 import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.RainChance
-import br.paulo.tvlauncher.weather.ArcoSol
 import br.paulo.tvlauncher.weather.Astronomia
 import br.paulo.tvlauncher.weather.Forecast
 import br.paulo.tvlauncher.weather.ForecastData
@@ -63,7 +61,7 @@ import kotlin.math.min
  * Referências: modo ambiente do Google TV/Apple TV, resumo em uma frase do Google Weather, dicas do AccuWeather; tempos
  * do transitions.dev (troca da faixa 450 ms, curva suave 0.22,1,0.36,1; escurecer em 6 s).
  */
-class SleepingHome(private val ctx: Context) {
+class SleepingHome(internal val ctx: Context) {
 
     /** O que uma tecla faz no descanso (fora do companion para ser SleepingHome.Acao). */
     enum class Acao { ANTERIOR, PROXIMA, PASSAR, FECHAR }
@@ -158,9 +156,9 @@ class SleepingHome(private val ctx: Context) {
 
     private val ui = Handler(Looper.getMainLooper())
     private val d = ctx.resources.displayMetrics.density
-    private fun dp(v: Int) = (v * d + 0.5f).toInt()
-    private val suave = Estilo.TEXTO_2
-    private val azulChuva = 0xD98EC5FF.toInt()
+    internal fun dp(v: Int) = (v * d + 0.5f).toInt()
+    internal val suave = Estilo.TEXTO_2
+    internal val azulChuva = 0xD98EC5FF.toInt()
     private val curva = PathInterpolator(0.22f, 1f, 0.36f, 1f)
 
     val raiz = FrameLayout(ctx).apply { setBackgroundColor(DesignTokens.NIGHT_DEEP) }
@@ -182,7 +180,7 @@ class SleepingHome(private val ctx: Context) {
     }
     private val faixa = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
     private val janela = FrameLayout(ctx).apply { clipChildren = true; tag = TAG_JANELA }
-    private var sofy: SofyDrawable? = null
+    internal var sofy: SofyDrawable? = null
     /** A hora no jeito escolhido ([SleepingLook.Clock]). */
     private var relogio: SleepingClock? = null
     /** Os pontinhos do cartão vivo (um por linha da faixa; o aceso é a que está na tela). */
@@ -528,101 +526,7 @@ class SleepingHome(private val ctx: Context) {
     /** Lado escolhido -> gravidade horizontal (-1 começo, 0 centro, 1 fim; segue a direção da língua). */
     private fun gravidadeDoLado(lado: Int) = when (lado) { -1 -> Gravity.START; 0 -> Gravity.CENTER_HORIZONTAL; else -> Gravity.END }
 
-    // ------------------------------------------------------------------ linhas
-
-    private fun linhaBase() = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-
-    /**
-     * O selo do tema no começo de cada linha da faixa (Paulo, 28/11/2026: o tema vale também no descanso, "de um jeito
-     * que se perceba"). É o mesmo azulejo dos ícones das Configurações ([Estilo.azulejoDoIcone]): vidro com desenho
-     * creme no Vidro, vidro com o desenho na cor do ícone no Vidro colorido, caixa quente com desenho colorido no
-     * Aconchego e azulejo cheio na cor do ícone, desenho escuro, nos Azulejos.
-     */
-    @androidx.annotation.VisibleForTesting
-    internal fun comSelo(tipo: br.paulo.tvlauncher.home.IconeLinha.Tipo, conteudo: View): View = linhaBase().apply {
-        val (placa, traco) = Estilo.azulejoDoIcone(tipo.name)
-        val tema = br.paulo.tvlauncher.settings.SystemLook.atual
-        addView(ImageView(ctx).apply {
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            background = if (tema.vidro) Estilo.fundo(ctx, placa, 12, br.paulo.tvlauncher.home.CardSkin.VIDRO_FIO)
-                else Estilo.fundo(ctx, placa, 12)
-            setImageDrawable(br.paulo.tvlauncher.home.IconeLinha(tipo, corDada = traco))
-            val m = dp(9); setPaddingRelative(m, m, m, m)
-        }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { marginEnd = dp(18) })
-        addView(conteudo, LinearLayout.LayoutParams(0, -2, 1f))
-    }
-
-    /** Uma célula de 3 andares: rótulo pequeno, valor grande, nota pequena (a nota pode ter cor de alerta/chuva). */
-    private fun celula(rot: String, valor: String, nota: String?, corNota: Int = suave, centro: Boolean = false, gota: Boolean = false) = LinearLayout(ctx).apply {
-        orientation = LinearLayout.VERTICAL; gravity = if (centro) Gravity.CENTER_HORIZONTAL else Gravity.START
-        addView(texto(18f, suave, Estilo.fonte(400)).apply { text = rot; maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
-        addView(texto(24f, Estilo.TEXTO, Estilo.fonte(400)).apply { text = valor; maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
-        if (nota != null) addView(texto(18f, corNota, Estilo.fonte(400)).apply {
-            text = nota; maxLines = 1; ellipsize = TextUtils.TruncateAt.END
-            // A nota das horas e dos dias é a chance de chuva: a gota diz isso (sem ela o "72%" podia ser umidade).
-            if (gota) IconesClima.gotaAntes(this, dp(16), dp(3))
-        })
-    }
-
-    /** O resumo do dia: a Sofy pequena, reagindo ao tempo, e a frase (a mesma da 1ª tela do Clima). */
-    private fun linhaResumo(fraseDia: String, cara: SofyPolicy.Expression): View = linhaBase().apply {
-        val s = SofyDrawable(ctx, cara)
-        addView(ImageView(ctx).apply { setImageDrawable(s); alpha = 0.85f; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO },
-            LinearLayout.LayoutParams(dp(40), dp(37)).apply { marginEnd = dp(16) })
-        addView(texto(23f, Estilo.TEXTO, Estilo.fonte(500)).apply { text = fraseDia; maxLines = 2; ellipsize = TextUtils.TruncateAt.END },
-            LinearLayout.LayoutParams(0, -2, 1f))
-        if (!semMovimento()) s.start()
-        sofy = s
-    }
-
-    /** Cartão vivo e pilha têm ~60% da largura: cada linha mostra menos células para nada sair cortado
-     *  (Sala, 25/11/2026: "Nascer …", "Duração…" com 5 células num cartão de 64%). */
-    private fun compacto() = SleepingLook.card(ctx) != SleepingLook.Card.LINE
-
-    private fun linhaHoras(f: ForecastData, tempAgora: Int): View = linhaBase().apply {
-        val i0 = f.i0
-        for (k in 0 until if (compacto()) 5 else 8) {
-            val i = i0 + k; if (i >= f.hTempo.size) break
-            val rot = if (k == 0) ctx.getString(R.string.pv_agora) else ForecastText.hora(ctx, f.hTempo[i].substring(11, 13).toInt())
-            val t = if (k == 0) tempAgora else Math.round(f.hTemp[i]).toInt()
-            addView(celula(rot, "$t°", RainChance.texto(ctx, f.hChuva[i]), azulChuva, centro = true, gota = true), LinearLayout.LayoutParams(0, -2, 1f))
-        }
-    }
-
-    private fun linhaDias(f: ForecastData, tempAgora: Int): View = linhaBase().apply {
-        val fmt = SimpleDateFormat("EEE", Locale.getDefault()); val ler = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-        for (i in 0 until min(if (compacto()) 4 else 7, f.dData.size)) {
-            val nome = if (i == 0) ctx.getString(R.string.pv_hoje)
-                else fmt.format(ler.parse(f.dData[i]) ?: Date()).trimEnd('.').replaceFirstChar { it.titlecase(Locale.getDefault()) }
-            // Hoje: a máxima/mínima contam a temperatura de agora, como no topo e na tela do Clima (Sala, 25/11/2026: "30°"
-            // agora e "Hoje 27° 22°" na faixa dos dias; o modelo diário ficou abaixo do que já fez).
-            val mx = Math.round(f.dMax[i]).toInt().let { if (i == 0) max(it, tempAgora) else it }
-            val mn = Math.round(f.dMin[i]).toInt().let { if (i == 0) min(it, tempAgora) else it }
-            addView(celula(nome, "$mx° $mn°", RainChance.texto(ctx, f.dChuva[i]), azulChuva, centro = true, gota = true),
-                LinearLayout.LayoutParams(0, -2, 1f))
-        }
-    }
-
-    private fun item(icone: String?, titulo: String, nota: String) = LinearLayout(ctx).apply {
-        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-        // O alpha é do ícone e só existe com ícone: a linha da agenda (linhaItens) passa null, e o getChildAt(0) fora do
-        // if dava NPE que derrubava o launcher inteiro ao abrir o descanso (6 vezes na Sala entre 22 e 23/11/2026).
-        if (icone != null) addView(IconesClima.imagem(ctx, IconesClima.PREFIXO + "3d/" + icone).apply { alpha = 0.9f },
-            LinearLayout.LayoutParams(dp(30), dp(30)).apply { marginEnd = dp(12) })
-        addView(LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(texto(21f, Estilo.TEXTO, Estilo.fonte(500)).apply { text = titulo; maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
-            addView(texto(18f, suave).apply { text = nota; maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-    }
-
-    private fun linhaDicas(e: DicasClima.Entrada): View = linhaBase().apply {
-        listOf(
-            // Sem o guarda-chuva: ele já fica sempre embaixo da data (dicaTopo), e aqui repetia a mesma frase (02/12/2026).
-            Triple("wind_face", R.string.cl_d_varal, DicasClima.varal(e)),
-            Triple("sun", R.string.cl_d_sair, DicasClima.sair(e)),
-        ).forEach { (ic, rot, dica) -> addView(item(ic, ctx.getString(rot), ForecastText.dica(ctx, dica)), LinearLayout.LayoutParams(0, -2, 1f)) }
-    }
+    // ------------------------------------------------------------------ linhas (as outras estão em SleepingRows.kt)
 
     @androidx.annotation.VisibleForTesting
     fun linhaItens(itens: List<Triple<String, String, String>>): View = linhaBase().apply {
@@ -630,70 +534,6 @@ class SleepingHome(private val ctx: Context) {
         itens.forEach { (_, t, q) -> addView(item(null, t, q), LinearLayout.LayoutParams(0, -2, 1f)) }
         repeat(3 - itens.size) { addView(View(ctx), LinearLayout.LayoutParams(0, 1, 1f)) }
     }
-
-    private fun linhaAgora(f: ForecastData, tempAgora: Int): View = linhaBase().apply {
-        val i0 = f.i0
-        val sens = Math.round(f.sensacao + (tempAgora - f.temp)).toInt()
-        val sensTexto = ctx.getString(when { sens > tempAgora + 1 -> R.string.pv_mais_quente; sens < tempAgora - 1 -> R.string.pv_mais_frio; else -> R.string.pv_igual })
-        val uv = f.hUv.getOrElse(i0) { 0.0 }
-        val lp = { LinearLayout.LayoutParams(0, -2, 1f) }
-        addView(celula(ctx.getString(R.string.pv_chuva_hoje), "${f.dChuva[0]}%", "${"%.1f".format(Locale.getDefault(), f.dChuvaMm)} mm", azulChuva), lp())
-        addView(celula(ctx.getString(R.string.pv_sensacao), "$sens°", sensTexto), lp())
-        if (compacto()) return@apply   // chuva e sensação; o resto fica para a faixa inteira
-        addView(celula(ctx.getString(R.string.pt_umidade), "${f.umidade}%",
-            ctx.getString(R.string.sh_orvalho, Math.round(f.orvalho()).toInt())), lp())
-        addView(celula(ctx.getString(R.string.pv_vento), "${Math.round(f.vento).toInt()} km/h", ForecastText.rosa(ctx, f.ventoDir)), lp())
-        addView(celula(ctx.getString(R.string.pv_uv), "${Math.round(uv).toInt()}", ForecastText.uv(ctx, uv),
-            if (ForecastText.uvAlto(uv)) DesignTokens.ORANGE else suave), lp())
-    }
-
-    private fun linhaAr(f: ForecastData): View = linhaBase().apply {
-        // Topo, não centro: só "Qualidade do ar" tem a 3ª linha (a nota), e centrada ela empurrava Pressão e Visibilidade
-        // meia linha para baixo (rótulos fora da mesma altura; varredura de design 02/12/2026, foto descanso-en-7).
-        gravity = Gravity.TOP
-        val lp = { LinearLayout.LayoutParams(0, -2, 1f) }
-        f.aqi?.let { a -> val (rot, cor) = ForecastText.aqi(ctx, a); addView(celula(ctx.getString(R.string.pv_ar), "$a", rot, cor), lp()) }
-        addView(celula(ctx.getString(R.string.pv_pressao), "${Math.round(f.pressao).toInt()} hPa", null), lp())
-        val vis = f.hVisib.getOrElse(f.i0) { 10000.0 } / 1000
-        addView(celula(ctx.getString(R.string.pv_visib), if (vis >= 10) "10+ km" else "${"%.1f".format(Locale.getDefault(), vis)} km", null), lp())
-        if (f.nuvens >= 0 && !compacto()) addView(celula(ctx.getString(R.string.sh_nuvens), "${f.nuvens}%", null), lp())
-    }
-
-    private fun linhaSol(agoraMs: Long, lat: Double, lon: Double): View? {
-        val (nasce, poe) = Astronomia.nascerEPor(agoraMs, lat, lon) ?: return null
-        val hf = android.text.format.DateFormat.getTimeFormat(ctx)
-        val durMin = ((poe - nasce) / 60_000L).toInt()
-        val fracao = ((agoraMs - nasce).toFloat() / (poe - nasce)).coerceIn(-0.05f, 1.05f)
-        return linhaBase().apply {
-            addView(celula(ctx.getString(R.string.sh_nascer), hf.format(Date(nasce)), null), LinearLayout.LayoutParams(0, -2, 1f))
-            addView(ArcoSol(ctx, fracao), LinearLayout.LayoutParams(dp(150), dp(56)).apply { marginEnd = dp(24) })
-            addView(celula(ctx.getString(R.string.sh_por), hf.format(Date(poe)), null), LinearLayout.LayoutParams(0, -2, 1f))
-            if (compacto()) return@apply   // nascer, arco e pôr; duração e hora dourada só na faixa inteira
-            addView(celula(ctx.getString(R.string.sh_duracao), ctx.getString(R.string.sh_horas_min, durMin / 60, durMin % 60), null), LinearLayout.LayoutParams(0, -2, 1f))
-            // Hora dourada: a última hora antes do pôr do sol (luz baixa e quente; regra usual de fotografia).
-            addView(celula(ctx.getString(R.string.sh_dourada), hf.format(Date(poe - 60 * 60_000L)), null), LinearLayout.LayoutParams(0, -2, 1f))
-        }
-    }
-
-    private fun linhaLua(agoraMs: Long, lat: Double): View = linhaBase().apply {
-        // resumo = "🌔  Crescente gibosa  ·  63%  ·  cheia em 5 d"
-        val p = Lua.resumo(agoraMs, lat).split("  ·  ")
-        addView(IconesClima.imagem(ctx, Lua.chaveIcone(agoraMs, lat)), LinearLayout.LayoutParams(dp(54), dp(54)).apply { marginEnd = dp(16) })
-        addView(celula(ctx.getString(R.string.sh_fase), p[0].substringAfter("  ").trim(), ctx.getString(R.string.sh_iluminada, p.getOrElse(1) { "" })),
-            LinearLayout.LayoutParams(0, -2, 1.4f))
-        // Instante verdadeiro do evento (Lua.proxima, Meeus): o ciclo médio pôs a lua nova de 8/12/2026 em 9/12 (Sala, 25/11).
-        fun evento(rot: Int, cheia: Boolean): View {
-            val quando = Lua.proxima(agoraMs, cheia)
-            return celula(ctx.getString(rot), diaMes(quando),
-                ctx.getString(R.string.sh_em_dias, Lua.diasNoCalendario(agoraMs, (quando - agoraMs) / 86_400_000.0)))
-        }
-        addView(evento(R.string.sh_cheia, true), LinearLayout.LayoutParams(0, -2, 1f))
-        if (!compacto()) addView(evento(R.string.sh_nova, false), LinearLayout.LayoutParams(0, -2, 1f))
-    }
-
-    /** "26/11" no formato da língua (dia e mês, sem o ano). */
-    private fun diaMes(ms: Long): String =
-        SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "dM"), Locale.getDefault()).format(Date(ms))
 
     // ------------------------------------------------------------------ nomes, troca e roda
 
@@ -994,7 +834,7 @@ class SleepingHome(private val ctx: Context) {
 
     // ------------------------------------------------------------------ utilidades
 
-    private fun semMovimento(): Boolean {
+    internal fun semMovimento(): Boolean {
         val sistema = runCatching {
             android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         }.getOrDefault(false)
@@ -1005,7 +845,7 @@ class SleepingHome(private val ctx: Context) {
     private fun tamanho(t: TextView, sp: Float) = t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
     private fun sombra(t: TextView) = t.setShadowLayer(10 * d, 0f, 1 * d, 0x59000000)
 
-    private fun texto(sp: Float, cor: Int, fonte: Typeface? = null) = TextView(ctx).apply {
+    internal fun texto(sp: Float, cor: Int, fonte: Typeface? = null) = TextView(ctx).apply {
         tamanho(this, sp); setTextColor(cor); typeface = fonte ?: Estilo.fonte(500); sombra(this)
     }
 }
