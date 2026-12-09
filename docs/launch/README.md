@@ -298,7 +298,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **A copy in the cloud.** Copies also go to your Google Drive, OneDrive, Dropbox, Box, NAS or USB drive. Locked: not even the cloud can read them. <sub>System › Automatic backup.</sub>
 - **Overnight maintenance.** Clears leftovers, repairs permissions and reschedules alarms while you sleep. <sub>Runs by itself.</sub>
 - **TV diagnosis.** Internet, DNS and why an app stopped, all at once and in sentences you can understand. <sub>“Hey Google, open TV diagnosis”.</sub>
-- **Internet speed test.** Measures your internet speed in one tap, in plain words. Wi-Fi signal and latency are in Diagnostics. <sub>Settings › System › Advanced › Network.</sub>
+- **Internet speed test.** Measures your internet speed in one tap, in plain words. Wi-Fi signal and response time are in Diagnostics. <sub>Settings › System › Advanced › Network.</sub>
 - **How this TV is doing.** The TV measures its own numbers (time to open, crashes, alarms on time) and shows them on one screen. Nothing leaves your home. <sub>System › How this TV is doing.</sub>
 - **Safe mode.** If a new version misbehaves right after installing, the TV falls back to a safe mode and shows the way out. <sub>Shows up only when needed.</sub>
 - **What changed.** Each version explains what changed and brings a short checklist to try with the remote. <sub>System › What changed.</sub>
