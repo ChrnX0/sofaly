@@ -1,7 +1,7 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
+traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Cảnh báo chuông cửa: hiện camera lên trên nội dung đang phát khi chuông cửa reo (cần Home Assistant)",
-"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Cảnh báo người lạ: hiện camera lên trên nội dung đang phát khi thấy người lạ (cần Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Cảnh báo người lạ: hiện camera lên trên nội dung đang phát khi thấy người lạ (cần Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Cảnh báo báo động nhà: hiện thông báo lên trên nội dung đang phát khi báo động kêu (cần Home Assistant)",
 "Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Cảm biến người lạ (vd. binary_sensor.cua_nguoi)",
 "Alarme da casa (ex.: alarm_control_panel.casa)":"Báo động nhà (vd. alarm_control_panel.nha)",

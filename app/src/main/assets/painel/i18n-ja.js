@@ -1,7 +1,7 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"映画の間は通知を控える：通常の通知は待機し、あとでまとめて表示されます（アラーム、ドアベル、防犯アラートは常に表示）",
+traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"映画の間は通知を控える：通常の通知は待機し、あとでまとめて表示されます（アラーム、ドアベル、防犯アラートは常に表示）",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"ドアベルの通知: ドアベルが鳴ると、再生中の画面の上にカメラ映像を表示します（Home Assistant が必要）",
-"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"知らない人の通知: カメラが見知らぬ人を見つけると、再生中の画面の上にカメラ映像を表示します（Home Assistant が必要）",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"知らない人の通知: カメラが見知らぬ人を見つけると、再生中の画面の上にカメラ映像を表示します（Home Assistant が必要）",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"ホームアラームの通知: アラームが鳴ると、再生中の画面の上にお知らせを表示します（Home Assistant が必要）",
 "Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"知らない人のセンサー（例: binary_sensor.genkan_person）",
 "Alarme da casa (ex.: alarm_control_panel.casa)":"ホームアラーム（例: alarm_control_panel.home）",

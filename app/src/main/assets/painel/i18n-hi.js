@@ -1,7 +1,7 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"फ़िल्म के दौरान परेशान न करें: सामान्य सूचनाएँ रुकी रहती हैं और सारांश में लौटती हैं (अलार्म, डोरबेल और सुरक्षा अलर्ट हमेशा दिखते हैं)",
+traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"फ़िल्म के दौरान परेशान न करें: सामान्य सूचनाएँ रुकी रहती हैं और सारांश में लौटती हैं (अलार्म, डोरबेल और सुरक्षा अलर्ट हमेशा दिखते हैं)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"दरवाज़े की घंटी का अलर्ट: घंटी बजने पर जो चल रहा हो उसके ऊपर कैमरा दिखाता है (Home Assistant चाहिए)",
-"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"अज्ञात व्यक्ति का अलर्ट: किसी अजनबी को देखने पर जो चल रहा हो उसके ऊपर कैमरा दिखाता है (Home Assistant चाहिए)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"अज्ञात व्यक्ति का अलर्ट: किसी अजनबी को देखने पर जो चल रहा हो उसके ऊपर कैमरा दिखाता है (Home Assistant चाहिए)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"घर के अलार्म का अलर्ट: अलार्म बजने पर जो चल रहा हो उसके ऊपर सूचना दिखाता है (Home Assistant चाहिए)",
 "Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"अज्ञात व्यक्ति का सेंसर (जैसे binary_sensor.darwaza_person)",
 "Alarme da casa (ex.: alarm_control_panel.casa)":"घर का अलार्म (जैसे alarm_control_panel.ghar)",

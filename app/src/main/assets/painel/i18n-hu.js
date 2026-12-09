@@ -1,7 +1,7 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Ne zavarjanak filmnézés közben: a szokásos értesítések várnak, és összefoglalóban térnek vissza (az ébresztő, a csengő és a biztonsági riasztások mindig megjelennek)",
+traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ne zavarjanak filmnézés közben: a szokásos értesítések várnak, és összefoglalóban térnek vissza (az ébresztő, a csengő és a biztonsági riasztások mindig megjelennek)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Csengő-értesítés: a lejátszott tartalom fölött mutatja a kamerát, amikor csöngetnek (Home Assistant kell hozzá)",
-"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Ismeretlen személy értesítés: a lejátszott tartalom fölött mutatja a kamerát, ha idegent lát (Home Assistant kell hozzá)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Ismeretlen személy értesítés: a lejátszott tartalom fölött mutatja a kamerát, ha idegent lát (Home Assistant kell hozzá)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Házriasztó-értesítés: a lejátszott tartalom fölött értesítést mutat, ha megszólal a riasztó (Home Assistant kell hozzá)",
 "Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Ismeretlen személy érzékelője (pl. binary_sensor.ajto_szemely)",
 "Alarme da casa (ex.: alarm_control_panel.casa)":"Házriasztó (pl. alarm_control_panel.haz)",

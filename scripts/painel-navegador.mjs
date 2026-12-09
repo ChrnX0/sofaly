@@ -198,4 +198,11 @@ if (LETRA === 1 && !arg('--linguas')) {
   letraStatus = g.status || 0;
   if (letraStatus) console.error('### Letra a 130%\n' + (g.stdout || g.stderr));
 }
-process.exit(falhas.length || medidas.status || letraStatus ? 1 : 0);
+// Site sofaly.tv (Sofy, 09/12/2026): textos sem tradução, controles sem nome, letra a 130%; o job do painel já roda em site/** e website/**.
+let siteStatus = 0;
+if (LETRA === 1 && !arg('--linguas')) {
+  const g = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/site-navegador.mjs')], { encoding: 'utf8' });
+  siteStatus = g.status || 0;
+  if (siteStatus) console.error('### Site\n' + (g.stdout || g.stderr));
+}
+process.exit(falhas.length || medidas.status || letraStatus || siteStatus ? 1 : 0);

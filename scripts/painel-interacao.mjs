@@ -163,15 +163,16 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
       const info = await p.evaluate((i) => {
         const bs = [...document.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled);
         const b = bs[i]; if (!b) return null;
+        if (b.getAttribute('role') === 'tab' && b.getAttribute('aria-selected') === 'true') return { pular: true };   // aba que já está aberta: clicar nela não muda nada, de propósito (antes passava ou falhava ao acaso, conforme a TV de mentira atualizava a página)
         if (b.type === 'submit' || /sair|desligar|reiniciar|apagar|limpar|esquecer|remover|excluir/i.test(b.textContent)) return { pular: true };
         return { nome: (b.getAttribute('aria-label') || b.textContent || b.id).trim().slice(0, 40), id: b.id };
       }, i);
       if (!info || info.pular) continue;
       const antes = chamadas.length;
-      const html = await p.evaluate(() => [document.body.innerHTML.length, location.hash, document.activeElement?.id, Math.round(scrollY), document.querySelectorAll('dialog[open]').length, document.querySelectorAll('[aria-current],.atual,[aria-expanded=true],[aria-selected=true]').length].join('|'));
+      const html = await p.evaluate(() => [document.body.innerHTML.length, location.hash, document.activeElement?.id, Math.round(scrollY), document.querySelectorAll('dialog[open]').length, [...document.querySelectorAll('[aria-current],.atual,[aria-expanded=true],[aria-selected=true]')].map((e) => e.id || e.dataset.painel || e.textContent.trim().slice(0, 12)).join('+'), [...document.querySelectorAll('[role=tabpanel]')].filter((e) => !e.hidden).map((e) => e.id).join('+')].join('|'));
       await p.evaluate((i) => [...document.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled)[i]?.click(), i);
       await p.waitForTimeout(120);
-      const depois = await p.evaluate(() => [document.body.innerHTML.length, location.hash, document.activeElement?.id, Math.round(scrollY), document.querySelectorAll('dialog[open]').length, document.querySelectorAll('[aria-current],.atual,[aria-expanded=true],[aria-selected=true]').length].join('|'));
+      const depois = await p.evaluate(() => [document.body.innerHTML.length, location.hash, document.activeElement?.id, Math.round(scrollY), document.querySelectorAll('dialog[open]').length, [...document.querySelectorAll('[aria-current],.atual,[aria-expanded=true],[aria-selected=true]')].map((e) => e.id || e.dataset.painel || e.textContent.trim().slice(0, 12)).join('+'), [...document.querySelectorAll('[role=tabpanel]')].filter((e) => !e.hidden).map((e) => e.id).join('+')].join('|'));
       const modal = await p.evaluate(() => [...document.querySelectorAll('.modal')].some((m) => !m.hidden));
       await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
       if (modal) await p.evaluate(() => { document.getElementById('btnCancelarModal')?.click(); document.querySelectorAll('.modal').forEach((m) => { m.hidden = true; }); });
