@@ -5,7 +5,7 @@ import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Rtl
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import android.content.Context
 import android.text.TextUtils
 import android.view.View

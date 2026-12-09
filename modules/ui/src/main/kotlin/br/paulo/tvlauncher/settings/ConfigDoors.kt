@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.recreateOnce
 
 import android.text.TextUtils
@@ -362,7 +363,7 @@ internal fun ConfigLauncherActivity.recolherNoSimples(aba: Int, inicio: Int) {
     val linhas = (inicio until conteudo.childCount).filter { primeiroFocavel(conteudo.getChildAt(it)) != null }
     if (linhas.size <= PortasConfig.LINHAS_SIMPLES) return
     val uso = br.paulo.tvlauncher.family.UsoLocal.vezes(this)
-    val vezes = linhas.map { k -> (conteudo.getChildAt(k) as? ConfigLauncherActivity.LinhaCfg)?.chaveUso?.let { uso[it] } ?: 0 }
+    val vezes = linhas.map { k -> (conteudo.getChildAt(k) as? LinhaCfg)?.chaveUso?.let { uso[it] } ?: 0 }
     val ficam = PortasConfig.noSimples(vezes).map { linhas[it] }.toSet()
     val escondidas = linhas.filter { it !in ficam }
     escondidas.forEach { conteudo.getChildAt(it).visibility = View.GONE }

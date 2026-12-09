@@ -6,7 +6,7 @@ import android.content.Intent
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.AppsEscolhaActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.PainelBlocosActivity
 import br.paulo.tvlauncher.PluginsActivity

@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.settings
 import br.paulo.tvlauncher.*
 import android.content.Intent
 import android.widget.LinearLayout
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.HomeLan

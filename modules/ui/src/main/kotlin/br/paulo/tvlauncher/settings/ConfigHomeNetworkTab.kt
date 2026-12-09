@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.settings
 import br.paulo.tvlauncher.*
 import android.content.Intent
 import android.widget.LinearLayout
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Dns
