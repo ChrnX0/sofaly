@@ -1402,16 +1402,15 @@ HSPLbr/paulo/tvlauncher/panel/PainelWeb$Resposta;->getExtras()Ljava/util/Map;
 HSPLbr/paulo/tvlauncher/panel/PainelWeb$Resposta;->getTipo()Ljava/lang/String;
 HSPLbr/paulo/tvlauncher/panel/PainelWeb$Resposta;->paraConexao(Z)Lbr/paulo/tvlauncher/panel/PainelWeb$Resposta;
 HSPLbr/paulo/tvlauncher/panel/PainelWeb;-><clinit>()V
-HSPLbr/paulo/tvlauncher/panel/PainelWeb;->abrirTls$sofaly_ui_release(ILbr/paulo/tvlauncher/panel/CertificadoX509$Emissao;)V
-HSPLbr/paulo/tvlauncher/panel/PainelWeb;->aceitar(Ljava/net/ServerSocket;Z)V
+HSPLbr/paulo/tvlauncher/panel/PainelWeb;->aceitar$sofaly_ui_release(Ljava/net/ServerSocket;Z)V
 HSPLbr/paulo/tvlauncher/panel/PainelWeb;->ajustar(Landroid/content/Context;)V
 HSPLbr/paulo/tvlauncher/panel/PainelWeb;->estatico$sofaly_ui_release(Ljava/lang/String;)Lbr/paulo/tvlauncher/panel/PainelWeb$Resposta;
 HSPLbr/paulo/tvlauncher/panel/PainelWeb;->getApp$sofaly_ui_release()Landroid/content/Context;
-HSPLbr/paulo/tvlauncher/panel/PainelWeb;->hostOk$sofaly_ui_release(Ljava/lang/String;Z)Z
 HSPLbr/paulo/tvlauncher/panel/PainelWeb;->ligado()Z
 HSPLbr/paulo/tvlauncher/panel/PainelWeb;->limiteCorpo(Ljava/lang/String;)I
 HSPLbr/paulo/tvlauncher/panel/PainelWeb;->nomesHttps$sofaly_ui_release()Ljava/util/Set;
 HSPLbr/paulo/tvlauncher/panel/PainelWeb;->tokenDe$sofaly_ui_release(Lbr/paulo/tvlauncher/panel/Requisicao;Z)Ljava/lang/String;
+HSPLbr/paulo/tvlauncher/panel/PainelWebTlsKt;->**(**)**
 HSPLbr/paulo/tvlauncher/panel/PanelLiveKt;->**(**)**
 HSPLbr/paulo/tvlauncher/panel/PanelLiveKt;-><clinit>()V
 HSPLbr/paulo/tvlauncher/panel/PanelProfiles;->**(**)**
@@ -3417,6 +3416,7 @@ Lbr/paulo/tvlauncher/panel/PainelVizinhos;
 Lbr/paulo/tvlauncher/panel/PainelWeb$$ExternalSyntheticLambda13;
 Lbr/paulo/tvlauncher/panel/PainelWeb$Resposta;
 Lbr/paulo/tvlauncher/panel/PainelWeb;
+Lbr/paulo/tvlauncher/panel/PainelWebTlsKt;
 Lbr/paulo/tvlauncher/panel/PanelLiveKt;
 Lbr/paulo/tvlauncher/panel/PanelProfiles;
 Lbr/paulo/tvlauncher/panel/Pastas$$ExternalSyntheticLambda4;
