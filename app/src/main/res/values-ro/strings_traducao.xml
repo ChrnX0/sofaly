@@ -304,4 +304,5 @@
     <string name="erro_gravacao">eroare la scriere</string>
     <string name="erro_inesperado">eroare neașteptată</string>
     <string name="bn_parcial">copie salvată pe TV; %1$s a eșuat (%2$s)</string>
+    <string name="tm_marcar_q">Setezi un temporizator de %1$s?</string>
 </resources>

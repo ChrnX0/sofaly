@@ -297,4 +297,5 @@
     <string name="erro_gravacao">írási hiba</string>
     <string name="erro_inesperado">váratlan hiba</string>
     <string name="bn_parcial">másolat elmentve a TV-re; %1$s sikertelen (%2$s)</string>
+    <string name="tm_marcar_q">Beállítja az időzítőt %1$s időtartamra?</string>
 </resources>

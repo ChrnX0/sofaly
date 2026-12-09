@@ -311,4 +311,5 @@
     <string name="erro_gravacao">błąd zapisu</string>
     <string name="erro_inesperado">nieoczekiwany błąd</string>
     <string name="bn_parcial">kopia zapisana na telewizorze; %1$s nie powiodło się (%2$s)</string>
+    <string name="tm_marcar_q">Ustawić minutnik na %1$s?</string>
 </resources>

@@ -297,4 +297,5 @@
     <string name="erro_gravacao">yazma hatası</string>
     <string name="erro_inesperado">beklenmeyen hata</string>
     <string name="bn_parcial">kopya TV’ye kaydedildi; %1$s başarısız (%2$s)</string>
+    <string name="tm_marcar_q">%1$s için zamanlayıcı kurulsun mu?</string>
 </resources>

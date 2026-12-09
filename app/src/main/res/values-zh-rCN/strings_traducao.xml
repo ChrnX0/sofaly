@@ -290,4 +290,5 @@
     <string name="erro_gravacao">写入错误</string>
     <string name="erro_inesperado">意外错误</string>
     <string name="bn_parcial">副本已保存到电视；%1$s 失败（%2$s）</string>
+    <string name="tm_marcar_q">要设置 %1$s 的定时器吗？</string>
 </resources>

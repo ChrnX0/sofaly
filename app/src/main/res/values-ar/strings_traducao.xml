@@ -325,4 +325,5 @@
     <string name="erro_gravacao">خطأ في الكتابة</string>
     <string name="erro_inesperado">خطأ غير متوقع</string>
     <string name="bn_parcial">تم حفظ النسخة على التلفزيون؛ فشل %1$s (%2$s)</string>
+    <string name="tm_marcar_q">تعيين مؤقّت لمدة %1$s؟</string>
 </resources>

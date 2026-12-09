@@ -304,4 +304,5 @@
     <string name="erro_gravacao">chyba zápisu</string>
     <string name="erro_inesperado">neočekávaná chyba</string>
     <string name="bn_parcial">kopie uložena v televizoru; %1$s selhalo (%2$s)</string>
+    <string name="tm_marcar_q">Nastavit časovač na %1$s?</string>
 </resources>

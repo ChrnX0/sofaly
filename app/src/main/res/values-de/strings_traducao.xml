@@ -297,4 +297,5 @@
     <string name="erro_gravacao">Schreibfehler</string>
     <string name="erro_inesperado">unerwarteter Fehler</string>
     <string name="bn_parcial">Kopie auf dem Fernseher gespeichert; %1$s fehlgeschlagen (%2$s)</string>
+    <string name="tm_marcar_q">Timer auf %1$s stellen?</string>
 </resources>

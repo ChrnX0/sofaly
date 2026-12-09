@@ -304,4 +304,5 @@
     <string name="erro_gravacao">erreur d’écriture</string>
     <string name="erro_inesperado">erreur inattendue</string>
     <string name="bn_parcial">copie enregistrée sur la TV ; %1$s a échoué (%2$s)</string>
+    <string name="tm_marcar_q">Régler un minuteur de %1$s ?</string>
 </resources>

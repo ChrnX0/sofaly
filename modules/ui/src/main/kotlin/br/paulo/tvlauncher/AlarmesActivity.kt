@@ -189,7 +189,8 @@ class AlarmesActivity : Activity() {
         private const val SALVO_ATALHO = "alarmes_atalho"
         private const val SALVO_EDITOR = "alarmes_editor"
         /** Quem cria alarme direto, sem confirmação: o Assistente da TV ("Ok Google, me acorda às 7") e o sistema. */
-        private val CONFIAVEIS = setOf("com.google.android.katniss", "com.google.android.googlequicksearchbox", "android")
+        /** Quem cria direto, sem confirmação (Assistente e sistema). Também vale para o TimerActivity. */
+        internal val CONFIAVEIS = setOf("com.google.android.katniss", "com.google.android.googlequicksearchbox", "android")
         /** OK segurado por este tempo = a ação de segurar (o mesmo da cruz). */
         private const val SEGURAR_MS = 500L
         /** A prévia do som toca este tanto. */

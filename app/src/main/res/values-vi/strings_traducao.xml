@@ -297,4 +297,5 @@
     <string name="erro_gravacao">lỗi khi ghi</string>
     <string name="erro_inesperado">lỗi không mong muốn</string>
     <string name="bn_parcial">đã lưu bản sao trên TV; %1$s thất bại (%2$s)</string>
+    <string name="tm_marcar_q">Đặt hẹn giờ %1$s?</string>
 </resources>

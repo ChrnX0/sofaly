@@ -311,4 +311,5 @@
     <string name="erro_gravacao">помилка запису</string>
     <string name="erro_inesperado">непередбачена помилка</string>
     <string name="bn_parcial">копію збережено на телевізорі; %1$s не вдалося (%2$s)</string>
+    <string name="tm_marcar_q">Встановити таймер на %1$s?</string>
 </resources>

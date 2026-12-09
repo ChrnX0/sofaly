@@ -297,4 +297,5 @@
     <string name="erro_gravacao">लिखने में त्रुटि</string>
     <string name="erro_inesperado">अनपेक्षित त्रुटि</string>
     <string name="bn_parcial">कॉपी TV पर सेव हो गई; %1$s विफल रहा (%2$s)</string>
+    <string name="tm_marcar_q">%1$s का टाइमर सेट करें?</string>
 </resources>

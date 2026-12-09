@@ -36,7 +36,13 @@ class TimerActivity : Activity() {
         }
         val nome = intent.getStringExtra(AlarmClock.EXTRA_MESSAGE)?.trim() ?: ""
         Log.i("TvLauncher.Timer", "pedido: alias=$alias length=$seg message='$nome'")
-        if (seg in 1..24 * 3600) { marcar(seg, nome); finish(); return }
+        if (seg in 1..24 * 3600) {
+            // Mesma regra do alarme (AlarmesActivity): o Assistente, o sistema e o próprio Sofaly marcam direto; qualquer
+            // outro app (ou chamador que o Android não informa) passa por uma confirmação na tela.
+            val quem = if (android.os.Build.VERSION.SDK_INT >= 34) launchedFromPackage else null
+            if (quem == null || (quem !in AlarmesActivity.CONFIAVEIS && quem != packageName)) { confirmar(seg, nome, quem); return }
+            marcar(seg, nome); finish(); return
+        }
         setContentView(escolha())   // sem duração: escolher no controle
     }
 
@@ -44,6 +50,19 @@ class TimerActivity : Activity() {
         Timer.iniciar(this, seg, nome)
         val titulo = if (nome.isNotEmpty()) " ($nome)" else ""
         TvNotice.quick(this, getString(R.string.tm_titulo_timer), getString(R.string.tm_aviso_em, Timer.duracaoTexto(seg)) + titulo)
+    }
+
+    /** Pedido de app desconhecido: só marca se a pessoa apertar OK em "Marcar". Voltar/Cancelar = não marca nada. */
+    private fun confirmar(seg: Int, nome: String, quem: String?) {
+        val nomeApp = quem?.let { p -> try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(p, 0)).toString() } catch (e: Exception) { p } }
+            ?: getString(R.string.al_um_app)
+        CaixaTv(this)
+            .setTitle(getString(R.string.tm_marcar_q, Timer.duracaoTexto(seg)))
+            .setMessage(getString(R.string.al_pedido, nomeApp))
+            .setPositiveButton(getString(R.string.al_criar)) { _, _ -> marcar(seg, nome); finish() }
+            .setNegativeButton(getString(R.string.comum_cancelar)) { _, _ -> finish() }
+            .setOnCancelListener { finish() }
+            .show()
     }
 
     private fun cancelar() = TvNotice.quick(this, getString(R.string.tm_titulo_timer),

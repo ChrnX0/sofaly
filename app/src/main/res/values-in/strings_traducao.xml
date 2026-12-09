@@ -290,4 +290,5 @@
     <string name="erro_gravacao">kesalahan saat menulis</string>
     <string name="erro_inesperado">kesalahan tak terduga</string>
     <string name="bn_parcial">salinan disimpan di TV; %1$s gagal (%2$s)</string>
+    <string name="tm_marcar_q">Setel timer selama %1$s?</string>
 </resources>
