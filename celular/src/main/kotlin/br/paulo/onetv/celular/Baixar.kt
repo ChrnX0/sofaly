@@ -86,10 +86,15 @@ object Baixar {
     }
 
     /** Arquivo servido pela TV: baixa aqui, em segundo plano. */
-    fun direto(ctx: Context, tv: Pareamento.Tv, url: String, nome: String, mime: String?) {
+    /**
+     * [aoCair] roda na tela quando a TV responde 401 (sessão do painel caída): o painel recarrega e mostra o PIN, como o
+     * controle e o Transmitir já fazem; antes o aviso era "tente de novo", que não resolvia (09/12/2026).
+     */
+    fun direto(ctx: Context, tv: Pareamento.Tv, url: String, nome: String, mime: String?, aoCair: (() -> Unit)? = null) {
         val app = ctx.applicationContext
         Thread({
             var ok = false
+            var caiu = false
             var destino: Pair<Uri, OutputStream>? = null
             try {
                 val u = URL(url)
@@ -111,14 +116,19 @@ object Baixar {
                 CookieManager.getInstance().getCookie(url)?.let { c.setRequestProperty("Cookie", it) }
                 c.connectTimeout = 15_000; c.readTimeout = 60_000
                 try {
-                    if (c.responseCode == 200) {
+                    val codigo = c.responseCode
+                    if (codigo == 401) caiu = true
+                    if (codigo == 200) {
                         destino = abrir(app, nome, mime ?: c.contentType)
                         destino?.let { (_, s) -> c.inputStream.use { it.copyTo(s, 64 * 1024) }; ok = true }
                     }
                 } finally { c.disconnect() }
             } catch (_: Exception) { ok = false }
             destino?.let { (uri, s) -> fechar(app, uri, s, ok) }
-            aviso(app, ok, nome)
+            if (caiu) Handler(Looper.getMainLooper()).post {
+                Toast.makeText(app, app.getString(R.string.cel_ctrl_entrar), Toast.LENGTH_LONG).show()
+                aoCair?.invoke()
+            } else aviso(app, ok, nome)
         }, "Baixar").start()
     }
 
