@@ -2114,9 +2114,10 @@ async function carregarFotos() {
       catch (e) { mostrar($('statusFotos'), textoErro(e)); }
     });
     const nomeFoto = document.createElement('span');
-    nomeFoto.id = 'foto-' + (++contaArquivos); nomeFoto.textContent = f.nome;
+    nomeFoto.id = 'foto-' + r.fotos.indexOf(f); nomeFoto.textContent = f.nome;
     const transmitirFoto = botaoTransmitir('foto', f.nome, $('statusFotos'));
-    nomearComItem(transmitirFoto, nomeFoto); nomearComItem(apagar, nomeFoto);   // leitor de tela: "apagar" de qual foto
+    // Leitor de tela: "apagar" e "transmitir" de qual foto (aria-labelledby = o rótulo do botão + o nome da foto).
+    for (const b of [transmitirFoto, apagar]) { b.id = nomeFoto.id + '-' + (b === apagar ? 'a' : 't'); b.setAttribute('aria-labelledby', b.id + ' ' + nomeFoto.id); }
     legenda.append(nomeFoto, ' · ', transmitirFoto, ' · ', apagar);
     caixa.append(img, legenda);
     grade.appendChild(caixa);
@@ -2273,9 +2274,9 @@ async function carregarVideos() {
       catch (e) { mostrar($('statusVideos'), textoErro(e)); }
     });
     const nomeVideo = document.createElement('span');
-    nomeVideo.id = 'video-' + (++contaArquivos); nomeVideo.textContent = v.nome;
+    nomeVideo.id = 'video-' + r.videos.indexOf(v); nomeVideo.textContent = v.nome;
     const transmitirVideo = botaoTransmitir('video', v.nome, $('statusVideos'));
-    nomearComItem(transmitirVideo, nomeVideo); nomearComItem(apagar, nomeVideo);
+    for (const b of [transmitirVideo, apagar]) { b.id = nomeVideo.id + '-' + (b === apagar ? 'a' : 't'); b.setAttribute('aria-labelledby', b.id + ' ' + nomeVideo.id); }
     linha.append(nomeVideo, ' · ', tamanhoLegivel(v.tamanho), ' · ', transmitirVideo, ' · ', apagar);
     lista.appendChild(linha);
   }
