@@ -141,12 +141,15 @@ object Radios {
             Radio(o.id.orEmpty().ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, pais,
                 o.tags.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.take(3).joinToString(", "),
                 o.bitrate ?: 0, o.codec.orEmpty(), logoValido(o.favicon),
-                o.geoLat?.takeIf { it in -90.0..90.0 } ?: Double.NaN,
-                o.geoLong?.takeIf { it in -180.0..180.0 } ?: Double.NaN)
+                lugarOuNaN(o.geoLat, o.geoLong).first, lugarOuNaN(o.geoLat, o.geoLong).second)
         }
     }.getOrDefault(emptyList())
 
     /** O logo só serve em https/http com cara de endereço (o catálogo tem "null", caminhos soltos e data:). */
+    /** Lugar da rádio: as duas coordenadas valem, ou nenhuma (só uma = ponto fora do lugar no globo). */
+    fun lugarOuNaN(lat: Double?, lon: Double?): Pair<Double, Double> =
+        if (lat != null && lon != null && lat in -90.0..90.0 && lon in -180.0..180.0) lat to lon else Double.NaN to Double.NaN
+
     fun logoValido(u: String?): String = u?.trim()?.takeIf { enderecoValido(it) }.orEmpty()
 
     /** Países de /json/countries: (código, nome, quantas rádios), dos que têm mais rádios. */
