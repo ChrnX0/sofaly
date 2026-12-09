@@ -246,9 +246,16 @@ object Radios {
 
     @Synchronized
     fun editarFavoritas(ctx: Context, mudar: (List<Radio>) -> List<Radio>): List<Radio> {
-        val nova = mudar(favoritas(ctx))
-        runCatching { File(PlayerArmazem.pasta(ctx), "radios.json.tmp").apply { writeText(paraJson(nova).toString()) }.renameTo(arquivo(ctx)) }
-        return nova
+        return gravarLista(arquivo(ctx), favoritas(ctx), mudar)
+    }
+
+    /**
+     * Aplica [mudar] a [antes] e grava em [arq] de forma atômica. Devolve a lista nova SÓ se gravou; se a gravação falhou
+     * (disco cheio, rename recusado), devolve [antes]: a tela não mostra "favoritada" para o que voltaria ao reabrir.
+     */
+    fun gravarLista(arq: File, antes: List<Radio>, mudar: (List<Radio>) -> List<Radio>): List<Radio> {
+        val nova = mudar(antes)
+        return if (br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arq, paraJson(nova).toString())) nova else antes
     }
 
     // A última rádio que tocou ("Continuar" da cruz, 18/11/2026). Arquivo em files/player: o ":player" grava, a HOME lê.
@@ -256,7 +263,7 @@ object Radios {
 
     fun anotarUltima(ctx: Context, r: Radio) = runCatching {
         val o = JSONObject().put("r", paraJson(listOf(r))).put("q", System.currentTimeMillis())
-        File(PlayerArmazem.pasta(ctx), "ultima_radio.json.tmp").apply { writeText(o.toString()) }.renameTo(arqUltima(ctx))
+        br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arqUltima(ctx), o.toString())
     }
 
     // Recentes (redesenho do Ouvir, 18/11/2026): as últimas [MAX_RECENTES] rádios que tocaram, a mais nova primeiro.
@@ -272,7 +279,7 @@ object Radios {
     @Synchronized
     fun anotarRecente(ctx: Context, r: Radio) = runCatching {
         val nova = comRecente(recentes(ctx), r)
-        File(PlayerArmazem.pasta(ctx), "radios_recentes.json.tmp").apply { writeText(paraJson(nova).toString()) }.renameTo(arqRecentes(ctx))
+        br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arqRecentes(ctx), paraJson(nova).toString())
     }
 
     /** A última rádio e quando tocou (ms), ou null. */

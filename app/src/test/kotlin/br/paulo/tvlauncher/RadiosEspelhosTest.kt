@@ -38,4 +38,17 @@ class RadiosEspelhosTest {
         assertTrue(Radios.pareceJson("\n [{\"name\":\"x\"}]"))
         assertTrue(Radios.pareceJson("{\"ok\":true}"))
     }
+
+    @Test
+    fun favoritaSoContaSeGravou() {
+        val dir = java.nio.file.Files.createTempDirectory("radios").toFile()
+        val r = Radios.Radio("a", "A", "http://x/a")
+        val ok = java.io.File(dir, "radios.json")
+        assertEquals(listOf(r), Radios.gravarLista(ok, emptyList()) { it + r })
+        assertEquals(listOf(r), Radios.deJson(ok.readText()))
+        // destino é uma pasta com conteúdo: o rename falha e a lista devolvida é a de antes
+        val ruim = java.io.File(dir, "ruim.json").apply { mkdir(); java.io.File(this, "x").writeText("x") }
+        assertEquals(emptyList<Radios.Radio>(), Radios.gravarLista(ruim, emptyList()) { it + r })
+        dir.deleteRecursively()
+    }
 }
