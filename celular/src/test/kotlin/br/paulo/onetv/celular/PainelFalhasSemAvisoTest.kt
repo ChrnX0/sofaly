@@ -22,7 +22,7 @@ class PainelFalhasSemAvisoTest {
     }
 
     @Test fun linkQueNaoAbreAvisa() {
-        val i = fonte.indexOf("shouldOverrideUrlLoading")
+        val i = fonte.indexOf("override fun shouldOverrideUrlLoading")
         val corpo = fonte.substring(i, fonte.indexOf("return true", i))
         assertTrue(corpo.contains("R.string.cel_link_nao_abre"))
         assertTrue("sem catch vazio", !corpo.contains("catch (_: Exception) {}"))
