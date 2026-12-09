@@ -1,15 +1,21 @@
 package br.paulo.tvlauncher.input
 
 import android.app.Activity
+import android.content.Context
 import android.media.AudioAttributes
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import android.speech.tts.TextToSpeech
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.widget.TextView
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
+import java.io.File
 import java.lang.ref.WeakReference
 import java.util.Locale
 
@@ -23,6 +29,11 @@ import java.util.Locale
  */
 object VozFoco {
     private const val ESPERA_MS = 350L
+    // Abrir o motor de voz espera a tela abrir (no boot é a HOME): o Google TTS sobe um processo e carrega a voz por
+    // ~8 s num núcleo (Sala, 09/12/2026). Se alguém andar antes disso, a 1ª fala liga o motor na hora (ver [falar]).
+    private const val ABRIR_DEPOIS_MS = 2_000L
+    // Religar o motor morto no máximo uma vez nesse intervalo: speak também dá ERROR por outros motivos e não pode virar laço.
+    private const val RELIGAR_INTERVALO_MS = 10_000L
     // Vazamento corrigido (20/11/2026): antes era um WeakHashMap<tela, ouvinte>, mas o ouvinte (o valor) segura a
     // própria tela (a chave), e aí o mapa nunca soltava nenhuma: cada tela aberta com a leitura ligada ficava presa na
     // memória para sempre. Agora o ouvinte mora na própria tela (uma etiqueta da view) e aqui só fica uma referência
@@ -41,6 +52,11 @@ object VozFoco {
     private var ouvinteApp: WeakReference<android.content.Context>? = null   // um app por processo; nos testes, um por teste
     // Frase pedida antes de o motor de voz ficar pronto (a 1ª, logo depois de ligar a chave): fala assim que ele abre.
     private var naFila: String? = null
+    // Contexto do app (não segura tela nenhuma), para ligar ou religar o motor fora de uma Activity.
+    private var app: Context? = null
+    private var abrirAgendado: Runnable? = null
+    private var abrirNo: Handler? = null
+    private var ultimaReligada = 0L
 
     fun aoRetomar(a: Activity) {
         if (TvScreens.isScreen(a, TvScreens.SIMPLE_MODE)) return
@@ -64,7 +80,21 @@ object VozFoco {
         raiz.setTag(R.id.voice_focus_listener, ouvinte)
         telas.removeAll { it.get() == null }
         telas += WeakReference(raiz)
-        ligar(a)
+        this.app = app
+        agendarLigar()
+    }
+
+    private fun cancelarAbertura() {
+        abrirAgendado?.let { abrirNo?.removeCallbacks(it) }
+        abrirAgendado = null; abrirNo = null
+    }
+
+    /** Liga o motor de voz um pouco depois: no boot com a chave já ligada, sem disputar a abertura da HOME. */
+    private fun agendarLigar() {
+        if (voz != null || abrirAgendado != null) return
+        val r = Runnable { abrirAgendado = null; app?.let { ligar(it) } }
+        abrirAgendado = r
+        abrirNo = Handler(Looper.getMainLooper()).also { it.postDelayed(r, ABRIR_DEPOIS_MS) }
     }
 
     /** Liga ou desliga na tela da frente quando a chave muda, e já diz o item em foco (a própria linha da chave). */
@@ -112,26 +142,64 @@ object VozFoco {
         return FalaFoco.frase(partes)
     }
 
-    private fun ligar(a: Activity) {
+    private fun ligar(c: Context) {
         if (voz != null) return
-        val app = a.applicationContext
-        voz = TextToSpeech(app) { s ->
-            if (s != TextToSpeech.SUCCESS) return@TextToSpeech
+        cancelarAbertura()
+        val ctx = c.applicationContext
+        app = ctx
+        lateinit var nova: TextToSpeech
+        nova = TextToSpeech(ctx) { s ->
+            // Um motor trocado (religado ou solto) antes de abrir não mexe no estado do atual.
+            if (s != TextToSpeech.SUCCESS || voz !== nova) return@TextToSpeech
             // Voz de acessibilidade (como a do TalkBack), não música: com o padrão (STREAM_MUSIC) a leitura do foco
             // contava como "outro app tocou" para o OuvirServico, que parava de vez a rádio ou o podcast pausado (r27 listen-3).
-            runCatching { voz?.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+            runCatching { nova.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()) }
-            val r = voz?.setLanguage(Locale.getDefault()) ?: TextToSpeech.LANG_NOT_SUPPORTED
+            val r = runCatching { nova.setLanguage(Locale.getDefault()) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
             pronta = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
-            naFila?.let { naFila = null; falar(it) }
+            val f = naFila
+            if (f != null) { naFila = null; falar(f) } else if (pronta) aquecer(nova, ctx)
         }
+        voz = nova
+    }
+
+    /**
+     * Aquece a voz sem som: o Google TTS só carrega a voz do idioma (~8 s na Sala) na 1ª síntese do processo dele, e
+     * quem depende do leitor esperava esse tempo na 1ª seta. Sintetiza uma palavra num arquivo do cache (nada toca);
+     * uma fala de verdade que chegar no meio passa na frente (QUEUE_FLUSH em [falar]).
+     */
+    private fun aquecer(tts: TextToSpeech, c: Context) {
+        val arquivo = File(c.cacheDir, "voz-aquecer.wav")
+        runCatching { tts.synthesizeToFile("Sofaly", null, arquivo, "aquecer") }
     }
 
     private fun falar(frase: String) {
         if (frase.isEmpty()) return
-        if (!pronta) { if (voz != null) naFila = frase; return }
+        if (!pronta) {
+            naFila = frase
+            // Andou antes da abertura adiada: liga agora, quem está usando não espera os 2 s.
+            if (voz == null) app?.let { ligar(it) }
+            return
+        }
         naFila = null
-        try { voz?.speak(frase, TextToSpeech.QUEUE_FLUSH, null, "foco") } catch (_: Exception) {}
+        val r = try { voz?.speak(frase, TextToSpeech.QUEUE_FLUSH, null, "foco") } catch (_: Exception) { TextToSpeech.ERROR }
+        if (r == TextToSpeech.ERROR) religar(frase)
+    }
+
+    /**
+     * O processo do Google TTS morreu (falta de memória, atualização da Play, congelado pelo sistema): o TextToSpeech
+     * antigo não religa sozinho e toda fala dava "speak failed: not bound to TTS engine" até reiniciar o launcher ou
+     * desligar e ligar a chave (Sala, 09/12/2026). Agora a 1ª fala que falha abre um motor novo e é dita quando ele abrir.
+     */
+    private fun religar(frase: String) {
+        val agora = SystemClock.elapsedRealtime()
+        val c = app ?: return
+        if (ultimaReligada != 0L && ClockAge.elapsed(ultimaReligada, agora) < RELIGAR_INTERVALO_MS) return
+        ultimaReligada = agora
+        runCatching { voz?.shutdown() }
+        voz = null; pronta = false
+        naFila = frase
+        ligar(c)
     }
 
     /** Chave desligada: tira os ouvintes e solta o motor de voz. */
@@ -145,6 +213,8 @@ object VozFoco {
         telas.clear()
         pendente = null
         naFila = null
+        cancelarAbertura()
+        ultimaReligada = 0L
         voz?.shutdown(); voz = null; pronta = false
     }
 }
