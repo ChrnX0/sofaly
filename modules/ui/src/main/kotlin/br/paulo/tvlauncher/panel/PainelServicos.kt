@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
 import android.content.Context
 import br.paulo.tvlauncher.player.ServicosContas
 import br.paulo.tvlauncher.player.ServicosFilmes
@@ -99,7 +101,7 @@ object PainelServicos {
             "entrar" -> {
                 if (s != Servico.TRAKT && s != Servico.SIMKL) return Resultado.Erro(400, "o ${s.nome} não entra por código")
                 runCatching { ServicosContas.entrar(app, s) }.onFailure {
-                    registrar("${s.nome}: entrar", "falhou: ${it.javaClass.simpleName}")
+                    registrar("${s.nome}: entrar", "falhou: ${ErroMotivo.fraseEmPt(it)}")
                     return Resultado.Erro(502, it.message ?: "o ${s.nome} não respondeu")
                 }
                 registrar("${s.nome}: entrar", "código pedido")

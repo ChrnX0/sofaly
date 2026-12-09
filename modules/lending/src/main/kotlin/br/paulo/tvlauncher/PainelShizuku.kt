@@ -40,7 +40,7 @@ object PainelShizuku {
         val uid = try { ctx.packageManager.getApplicationInfo(pacote, 0).uid } catch (_: Exception) { return "app não encontrado" }
         return try {
             if (permitir) AutorizacoesShizuku.permitir(uid) else AutorizacoesShizuku.revogar(uid); null
-        } catch (e: Throwable) { "o servidor recusou: ${e.javaClass.simpleName}" }
+        } catch (e: Throwable) { "o servidor recusou: ${ErroMotivo.fraseEmPt(e)}" }
     }
 }
 

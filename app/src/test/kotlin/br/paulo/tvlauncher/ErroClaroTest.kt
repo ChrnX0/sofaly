@@ -1,6 +1,6 @@
 package br.paulo.tvlauncher
 
-import br.paulo.tvlauncher.ErroClaro.Motivo
+import br.paulo.tvlauncher.ErroMotivo.Motivo
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.net.SocketTimeoutException
@@ -19,10 +19,10 @@ class ErroClaroTest {
     }
 
     @Test fun pendriveOuPastaSumiu() {
-        assertEquals(Motivo.SEM_DESTINO, m(ErroClaro.SemDestino("nenhum pendrive conectado")))
+        assertEquals(Motivo.SEM_DESTINO, m(ErroMotivo.SemDestino("nenhum pendrive conectado")))
         assertEquals(Motivo.SEM_DESTINO, m(FileNotFoundException("/storage/AB12/x.tmp: open failed: ENOENT (No such file or directory)")))
         assertEquals(Motivo.SEM_DESTINO, m(FileNotFoundException("sem mais")))
-        assertEquals(Motivo.SEM_DESTINO, m(RuntimeException("envolveu", ErroClaro.SemDestino("pasta"))))
+        assertEquals(Motivo.SEM_DESTINO, m(RuntimeException("envolveu", ErroMotivo.SemDestino("pasta"))))
     }
 
     @Test fun semPermissaoMesmoQuandoVemComoFileNotFound() {
@@ -46,5 +46,28 @@ class ErroClaroTest {
     @Test fun causaCircularNaoTrava() {
         val a = RuntimeException("a"); val b = RuntimeException("b", a); a.initCause(b)
         assertEquals(Motivo.INESPERADO, m(a))
+    }
+
+    /** O painel escreve em português: as frases de fraseEmPt são as de values-pt, e o i18n do painel as traduz. */
+    @Test fun fraseDoPainelEIgualAoTextoEmPortugues() {
+        val pasta = listOf("src/main/res/values-pt", "app/src/main/res/values-pt").map { java.io.File(it) }.first { it.isDirectory }
+        val xml = java.io.File(pasta, "strings_traducao.xml").readText()
+        fun pt(nome: String) = Regex("""<string name="$nome">([^<]*)</string>""").find(xml)!!.groupValues[1]
+        assertEquals(pt("erro_sem_espaco"), ErroMotivo.fraseEmPt(IOException("ENOSPC")))
+        assertEquals(pt("erro_sem_destino"), ErroMotivo.fraseEmPt(ErroMotivo.SemDestino("x")))
+        assertEquals(pt("erro_sem_permissao"), ErroMotivo.fraseEmPt(SecurityException("x")))
+        assertEquals(pt("erro_sem_rede"), ErroMotivo.fraseEmPt(UnknownHostException("x")))
+        assertEquals(pt("erro_gravacao"), ErroMotivo.fraseEmPt(IOException("x")))
+        assertEquals(pt("erro_inesperado"), ErroMotivo.fraseEmPt(IllegalStateException("x")))
+    }
+
+    /** Nenhuma resposta do painel mostra o nome da exceção ("IOException"): vai o motivo (ErroMotivo.fraseEmPt). */
+    @Test fun painelNaoMostraNomeDeExcecao() {
+        val achados = CodeSource.all().filter { "/panel/" in it.path.replace('\\', '/') || it.name == "PainelShizuku.kt" }.flatMap { f ->
+            f.readLines().withIndex().filter { (_, l) ->
+                "javaClass.simpleName" in l && !Regex("""Log\.|anotar\(|RegistroErros""").containsMatchIn(l)
+            }.map { (i, l) -> "${f.name}:${i + 1}: ${l.trim()}" }
+        }.toList()
+        assertEquals("exceção nomeada na resposta do painel:\n" + achados.joinToString("\n"), emptyList<String>(), achados)
     }
 }
