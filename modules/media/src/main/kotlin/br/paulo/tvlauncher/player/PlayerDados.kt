@@ -36,6 +36,14 @@ data class FonteTv(
 
 object PlayerDados {
     /**
+     * Abertura a frio (#1595): abre só com as contas que já têm lista guardada? Só quando ALGUMA tem, porque aí há canais
+     * para mostrar já e a outra entra pela atualização em segundo plano. Sem lista guardada em nenhuma (1º uso, ou uma
+     * conta só e sem cache) devolve false: baixa na frente, com o "Carregando os canais…" na tela, e nunca abre vazio.
+     */
+    fun abreSoComCache(aceitarVencida: Boolean, forcar: Boolean, contaTemCache: List<Boolean>): Boolean =
+        aceitarVencida && !forcar && contaTemCache.any { it }
+
+    /**
      * A conta que serve de verdade os filmes e séries de [f] (07/12/2026): se o servidor de [f] está fora do ar ([fora] = ids
      * das contas com aviso) e há outra conta Xtream com o MESMO usuário e senha que não está fora (o provedor mudou de
      * endereço e a pessoa cadastrou a nova), é essa. O id do filme/série é o do provedor, o mesmo nas duas. Senão, a própria. Pura.

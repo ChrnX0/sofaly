@@ -87,7 +87,18 @@ object PlayerCarga {
         val t0 = android.os.SystemClock.elapsedRealtime()
         val fontes = PlayerArmazem.fontes(ctx)
         val tFontes = android.os.SystemClock.elapsedRealtime() - t0
-        val porFonte = fontes.map { it to canaisDaFonte(ctx, it, forcar, aceitarVencida) }
+        // Abertura a frio (aceitarVencida): a conta SEM cache não segura a TV. Medido na Sala (09/12/2026, #1595): uma conta
+        // sem lista guardada baixava na frente, 2,9 s, enquanto a outra já tinha 2779 canais lidos em 0,3 s. Se alguma
+        // conta tem cache, abre só com elas; a de cache faltando entra pelo `listaVencida` (que vê "sem cache" como vencida)
+        // na atualização em segundo plano logo depois. Sem cache em nenhuma, baixa como sempre (não há o que mostrar).
+        fun comCache(f: FonteTv) = arquivoCanais(ctx, f).let { it.exists() && it.length() > 0 }
+        val soComCache = PlayerDados.abreSoComCache(aceitarVencida, forcar, fontes.map { comCache(it) })
+        val porFonte = fontes.map { f ->
+            val t = android.os.SystemClock.elapsedRealtime()
+            val lista = if (soComCache && !comCache(f)) emptyList() else canaisDaFonte(ctx, f, forcar, aceitarVencida)
+            Log.i(TAG, "conta ${f.servidorVisivel}: ${lista.size} canais em ${android.os.SystemClock.elapsedRealtime() - t} ms")
+            f to lista
+        }
         val t1 = android.os.SystemClock.elapsedRealtime()
         val juntos = PlayerDados.juntar(porFonte)
         val t2 = android.os.SystemClock.elapsedRealtime()
