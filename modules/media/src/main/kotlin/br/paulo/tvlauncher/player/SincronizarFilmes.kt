@@ -70,7 +70,7 @@ object SincronizarFilmes {
         return Ids(o.tmdb, imdb, o.trakt, o.simkl ?: o.simklId)
     }
 
-    private fun lerItem(o: SyncMedia?, tipo: Tipo): Item? {
+    internal fun lerItem(o: SyncMedia?, tipo: Tipo): Item? {
         if (o == null) return null
         val ids = ids(o.ids)
         if (ids.vazio) return null
@@ -81,7 +81,7 @@ object SincronizarFilmes {
     fun lerData(s: String?): Long? = s?.takeIf { it.isNotBlank() && it != "null" }?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() }
 
     /** Uma data de atividade guardada como veio; vazia, "null" ou ausente = fora. */
-    private fun data(s: String?): String? = s?.takeIf { it.isNotBlank() && it != "null" }
+    internal fun data(s: String?): String? = s?.takeIf { it.isNotBlank() && it != "null" }
 
     // ================================================================ Trakt
 
@@ -199,122 +199,6 @@ object SincronizarFilmes {
     /** Um item de /sync/all-items com o status em que está na lista do Simkl. */
     data class EntradaSimkl(val item: Item, val status: String, val quandoMs: Long)
 
-    /** As três listas de /sync/all-items, com o campo do título e o tipo de cada uma (anime conta como série). */
-    private fun SimklLibrary.grupos() = listOf(Triple(movies, false, Tipo.FILME), Triple(shows, true, Tipo.SERIE), Triple(anime, true, Tipo.SERIE))
-
-    /**
-     * GET /sync/all-items: {"movies":[{"movie":{...},"status":"plantowatch","last_watched_at":...}],
-     * "shows":[{"show":{...},"status":"watching"}], "anime":[{"show":{...},...}]}. Anime conta como série.
-     */
-    fun simklLerTodos(json: String): List<EntradaSimkl>? {
-        // Ilegível ou cortado: null (a sincronização pula; lista vazia apagaria tudo).
-        val o = TmdbJson.top(json, SimklLibrary.serializer()) ?: return null
-        val r = ArrayList<EntradaSimkl>()
-        for ((a, serie, tipo) in o.grupos()) for (e in a ?: continue) {
-            if (e == null) continue
-            val item = lerItem(if (serie) e.show else e.movie, tipo) ?: continue
-            r += EntradaSimkl(item, e.status.orEmpty(), lerData(e.lastWatchedAt) ?: lerData(e.addedToWatchlistAt) ?: 0)
-        }
-        return r
-    }
-
-    /** GET /sync/activities: o "all" (se não mudou, nada mudou: a doc manda parar aí). */
-    fun simklLerAtividades(json: String): Map<String, String> {
-        val o = TmdbJson.top(json, SyncActivities.serializer()) ?: return emptyMap()
-        val m = HashMap<String, String>()
-        data(o.all)?.let { m["all"] = it }
-        for ((g, x) in listOf("movies" to o.movies, "tv_shows" to o.tvShows, "anime" to o.anime)) {
-            if (x == null) continue
-            for ((c, v) in listOf("plantowatch" to x.plantowatch, "completed" to x.completed, "watching" to x.watching,
-                    "playback" to x.playback, "removed_from_list" to x.removedFromList)) data(v)?.let { m["$g.$c"] = it }
-        }
-        return m
-    }
-
-    /**
-     * GET /sync/all-items?extended=simkl_ids_only: só o ids.simkl de cada item da biblioteca (até 60 mil). Serve para
-     * achar o que a pessoa tirou lá fora (o date_from só traz o que entrou ou mudou). null = resposta ilegível.
-     */
-    fun simklLerIds(json: String): Set<Int>? {
-        val o = TmdbJson.top(json, SimklLibrary.serializer()) ?: return null
-        val r = HashSet<Int>()
-        for ((a, serie, _) in o.grupos()) for (e in a ?: continue) {
-            if (e == null) continue
-            // Os ids no título ({movie|show:{ids}}) ou soltos no item.
-            val m = if (serie) e.show else e.movie
-            val ids = (if (m != null) m.ids else e.ids) ?: continue
-            ids.simkl?.let { r += it }
-        }
-        return r
-    }
-
-    /**
-     * Chave de um item na cópia local da biblioteca do Simkl: "s<id simkl>"; um item que nós mesmos mandamos e ainda
-     * não voltou de lá (sem id simkl) fica como "t<tmdb>:<tipo>" até o próximo date_from trazer o id de verdade.
-     */
-    fun simklChave(i: Item): String? = i.ids.simkl?.let { "s$it" } ?: i.ids.tmdb?.let { "t$it:${i.tipo.name}" }
-
-    /** Junta o que veio do Simkl (fase 1 ou date_from) à cópia local: o novo substitui o velho do mesmo título. */
-    fun simklMesclar(cache: Map<String, EntradaSimkl>, novos: List<EntradaSimkl>): Map<String, EntradaSimkl> {
-        val r = LinkedHashMap(cache)
-        for (e in novos) {
-            val k = simklChave(e.item) ?: continue
-            // O provisório ("t…") do mesmo título sai: agora temos o id do Simkl.
-            e.item.ids.tmdb?.let { r.remove("t$it:${e.item.tipo.name}") }
-            r[k] = e
-        }
-        return r
-    }
-
-    /** Tira da cópia local o que não está mais na lista de ids de lá. Provisórios ("t…") ficam: não dá para julgar. */
-    fun simklTirarSumidos(cache: Map<String, EntradaSimkl>, idsLa: Set<Int>): Map<String, EntradaSimkl> =
-        cache.filter { (k, _) -> !k.startsWith("s") || k.drop(1).toIntOrNull()?.let { it in idsLa } == true }
-
-    /**
-     * O que nós mesmos mandamos (pôr na lista, tirar, marcar visto), já na cópia local, para não pedir de volta.
-     * [status] null = tirou da lista. Acha o título pelo id TMDB e tipo.
-     */
-    fun simklMarcar(cache: Map<String, EntradaSimkl>, item: Item, status: String?, quandoMs: Long): Map<String, EntradaSimkl> {
-        val tmdb = item.ids.tmdb ?: return cache
-        val r = LinkedHashMap(cache)
-        val achados = r.filterValues { it.item.tipo == item.tipo && it.item.ids.tmdb == tmdb }.keys
-        if (status == null) { achados.forEach { r.remove(it) }; return r }
-        if (achados.isEmpty()) simklChave(item)?.let { r[it] = EntradaSimkl(item, status, quandoMs) }
-        else achados.forEach { k -> r[k] = r.getValue(k).copy(status = status, quandoMs = quandoMs) }
-        return r
-    }
-
-    fun simklBibliotecaParaJson(cache: Map<String, EntradaSimkl>): JSONArray = JSONArray().apply {
-        for (e in cache.values) put(JSONObject().put("t", if (e.item.tipo == Tipo.FILME) "F" else "S")
-            .put("ids", idsJson(e.item.ids)).put("n", e.item.titulo).put("a", e.item.ano ?: 0).put("s", e.status).put("q", e.quandoMs))
-    }
-
-    /**
-     * Ids do Simkl que a biblioteca da pessoa já traz, por id TMDB (chave de [InfoExterna.chaveTmdb]). A nota noturna
-     * usa isso em vez de perguntar ao /redirect, que é uma busca ao vivo sem cache (Simkl, Ennergizer, 18/11/2026).
-     */
-    fun simklIdsPorTmdb(biblioteca: Collection<EntradaSimkl>): Map<String, Int> {
-        val r = HashMap<String, Int>()
-        for (e in biblioteca) {
-            val tmdb = e.item.ids.tmdb ?: continue; val simkl = e.item.ids.simkl ?: continue
-            r.putIfAbsent(InfoExterna.chaveTmdb(tmdb, e.item.tipo == Tipo.SERIE), simkl)
-        }
-        return r
-    }
-
-    fun simklBibliotecaDeJson(a: JSONArray?): Map<String, EntradaSimkl> {
-        val r = LinkedHashMap<String, EntradaSimkl>()
-        if (a == null) return r
-        for (i in 0 until a.length()) {
-            val o = a.optJSONObject(i) ?: continue
-            val tipo = if (o.optString("t") == "F") Tipo.FILME else Tipo.SERIE
-            val ids = lerIds(o.optJSONObject("ids")).takeIf { !it.vazio } ?: continue
-            val item = Item(tipo, ids, o.optString("n"), o.optInt("a", 0).takeIf { it > 0 })
-            simklChave(item)?.let { r[it] = EntradaSimkl(item, o.optString("s"), o.optLong("q", 0)) }
-        }
-        return r
-    }
-
     /**
      * Quais chamadas fazer, pelo guia /sync do Simkl (api.simkl.org/guides/sync). [antes] = a foto de /sync/activities
      * salva da última vez; [agora] = a de agora.
@@ -326,21 +210,25 @@ object SincronizarFilmes {
      */
     data class PlanoSimkl(val completo: Boolean, val desde: String?, val conferirTirados: Boolean, val pausas: Boolean)
 
-    fun simklPlano(antes: Map<String, String>?, agora: Map<String, String>, temCopia: Boolean, querPausas: Boolean, temPausas: Boolean): PlanoSimkl {
-        val pausas = querPausas && (!temPausas || mudou(antes, agora, "movies.playback", "tv_shows.playback", "anime.playback"))
-        val desde = antes?.get("all")
-        if (!temCopia || desde == null || agora["all"] == null) return PlanoSimkl(true, null, false, pausas)
-        if (desde == agora["all"]) return PlanoSimkl(false, null, false, pausas)
-        return PlanoSimkl(false, desde, mudou(antes, agora, "movies.removed_from_list", "tv_shows.removed_from_list", "anime.removed_from_list"), pausas)
-    }
-
     /**
-     * A foto salva depois que NÓS tiramos algo da lista: só os removed_from_list andam (para não baixar a lista de ids
-     * por causa da nossa própria remoção). O "all" fica o antigo: o próximo date_from traz o que mandamos, já com o id
-     * do Simkl.
+     * Chave de um item na cópia local da biblioteca do Simkl: "s<id simkl>"; um item que nós mesmos mandamos e ainda
+     * não voltou de lá (sem id simkl) fica como "t<tmdb>:<tipo>" até o próximo date_from trazer o id de verdade.
      */
-    fun simklFotoAposTirar(salva: Map<String, String>, nova: Map<String, String>): Map<String, String> =
-        salva + nova.filterKeys { it.endsWith(".removed_from_list") }
+    fun simklChave(i: Item): String? = i.ids.simkl?.let { "s$it" } ?: i.ids.tmdb?.let { "t$it:${i.tipo.name}" }
+
+    // As funções do Simkl ficam em SyncSimkl.kt (fase 5 da refatoração G); estes nomes continuam valendo.
+    fun simklLerTodos(json: String) = SyncSimkl.lerTodos(json)
+    fun simklLerAtividades(json: String) = SyncSimkl.lerAtividades(json)
+    fun simklLerIds(json: String) = SyncSimkl.lerIds(json)
+    fun simklMesclar(cache: Map<String, EntradaSimkl>, novos: List<EntradaSimkl>) = SyncSimkl.mesclar(cache, novos)
+    fun simklTirarSumidos(cache: Map<String, EntradaSimkl>, idsLa: Set<Int>) = SyncSimkl.tirarSumidos(cache, idsLa)
+    fun simklMarcar(cache: Map<String, EntradaSimkl>, item: Item, status: String?, quandoMs: Long) = SyncSimkl.marcar(cache, item, status, quandoMs)
+    fun simklBibliotecaParaJson(cache: Map<String, EntradaSimkl>) = SyncSimkl.bibliotecaParaJson(cache)
+    fun simklIdsPorTmdb(biblioteca: Collection<EntradaSimkl>) = SyncSimkl.idsPorTmdb(biblioteca)
+    fun simklBibliotecaDeJson(a: JSONArray?) = SyncSimkl.bibliotecaDeJson(a)
+    fun simklPlano(antes: Map<String, String>?, agora: Map<String, String>, temCopia: Boolean, querPausas: Boolean, temPausas: Boolean) =
+        SyncSimkl.plano(antes, agora, temCopia, querPausas, temPausas)
+    fun simklFotoAposTirar(salva: Map<String, String>, nova: Map<String, String>) = SyncSimkl.fotoAposTirar(salva, nova)
 
     /** GET /sync/playback: a doc do Simkl usa o mesmo desenho do Trakt (progress, paused_at, movie | show + episode). */
     fun simklLerPausas(json: String): List<Pausa> = traktLerPausas(json)
@@ -374,7 +262,7 @@ object SincronizarFilmes {
 
     // ================================================================ corpos (o que vai para fora)
 
-    private fun idsJson(ids: Ids): JSONObject = JSONObject().apply {
+    internal fun idsJson(ids: Ids): JSONObject = JSONObject().apply {
         ids.trakt?.let { put("trakt", it) }; ids.simkl?.let { put("simkl", it) }
         ids.tmdb?.let { put("tmdb", it) }; ids.imdb?.let { put("imdb", it) }
     }
