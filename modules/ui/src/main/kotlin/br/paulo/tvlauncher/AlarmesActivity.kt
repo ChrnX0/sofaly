@@ -5,14 +5,12 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.provider.AlarmClock
-import android.text.InputType
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
-import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -21,15 +19,12 @@ import br.paulo.tvlauncher.alarm.AlarmScreenLogic
 import br.paulo.tvlauncher.alarm.AlarmeGarantia
 import br.paulo.tvlauncher.alarm.Datas
 import br.paulo.tvlauncher.alarm.Despertador
-import br.paulo.tvlauncher.alarm.SomAlarme
 import br.paulo.tvlauncher.alarm.VolumeAlarme
 import br.paulo.tvlauncher.home.CrossColumn
 import br.paulo.tvlauncher.home.CrossMeasures
 import br.paulo.tvlauncher.home.MolaViews
 import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.home.TimeWheel
-import br.paulo.tvlauncher.alarm.OptionList
-import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.LgNetcast
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.settings.Fontes
@@ -50,10 +45,10 @@ import br.paulo.tvlauncher.alarm.Desligamento
  * As teclas são tratadas aqui ([dispatchKeyEvent]); as colunas não usam o foco do Android.
  */
 class AlarmesActivity : Activity() {
-    private lateinit var conteudo: FrameLayout
+    internal lateinit var conteudo: FrameLayout
     /** A prévia do som (editor). Para ao sair da tela, ao escolher outro e 4 s depois de começar. */
-    private var previa: android.media.MediaPlayer? = null
-    private val ui = android.os.Handler(android.os.Looper.getMainLooper())
+    internal var previa: android.media.MediaPlayer? = null
+    internal val ui = android.os.Handler(android.os.Looper.getMainLooper())
 
     /**
      * Esconde [vistas] enquanto uma [Estilo.lista] está aberta: o véu da lista é translúcido e o que fica à direita da
@@ -61,7 +56,7 @@ class AlarmesActivity : Activity() {
      * Devolve o "ao fechar". A contagem cobre a lista que reabre logo em seguida (dias avulsos): não pisca no meio.
      */
     private var listasAbertas = 0
-    private fun cobrir(vistas: List<View>): () -> Unit {
+    internal fun cobrir(vistas: List<View>): () -> Unit {
         listasAbertas++
         vistas.forEach { it.animate().alpha(0f).setDuration(Estilo.LISTA_FOCO_MS).start() }
         return {
@@ -69,12 +64,12 @@ class AlarmesActivity : Activity() {
             ui.post { if (listasAbertas == 0) vistas.forEach { it.animate().alpha(1f).setDuration(Estilo.LISTA_FOCO_MS).start() } }
         }
     }
-    private val fimPrevia = Runnable { pararPrevia() }
-    private fun pararPrevia() { ui.removeCallbacks(fimPrevia); previa?.release(); previa = null }
+    internal val fimPrevia = Runnable { pararPrevia() }
+    internal fun pararPrevia() { ui.removeCallbacks(fimPrevia); previa?.release(); previa = null }
 
     /** O que está na tela: a lista ou o editor (null = nenhum, ex.: só a confirmação de um pedido). */
     private var lista: Lista? = null
-    private var editor: Editor? = null
+    private var editor: AlarmesEditor? = null
 
     /** OK segurado: hora em que desceu e se a ação de segurar já rodou (aí o soltar não faz o clique). */
     private var okDesceuEm = -1L
@@ -198,7 +193,7 @@ class AlarmesActivity : Activity() {
         /** OK segurado por este tempo = a ação de segurar (o mesmo da cruz). */
         private const val SEGURAR_MS = 500L
         /** A prévia do som toca este tanto. */
-        private const val PREVIA_MS = 4000L
+        internal const val PREVIA_MS = 4000L
         private const val ATALHO_ACORDAR = 7
         private const val ATALHO_DORMIR = 23
     }
@@ -249,11 +244,11 @@ class AlarmesActivity : Activity() {
         @Suppress("DEPRECATION") super.onBackPressed()
     }
 
-    private fun som(s: SonsCruz.Som) = SonsCruz.tocar(this, s)
+    internal fun som(s: SonsCruz.Som) = SonsCruz.tocar(this, s)
 
     // ---------------------------------------------------------------- peças comuns
 
-    private fun texto(sp: Float, cor: Int, peso: Int) = TextView(this).apply {
+    internal fun texto(sp: Float, cor: Int, peso: Int) = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp); setTextColor(cor); typeface = Fontes.nunito(peso); includeFontPadding = false
     }
 
@@ -264,7 +259,7 @@ class AlarmesActivity : Activity() {
     @Suppress("UNUSED_PARAMETER")
     private fun cabecalho(nome: String, pos: Int, total: Int): CharSequence = nome
 
-    private fun novoCabecalho() = texto(Estilo.Papel.TITULO.sp, Estilo.TEXTO, 700)
+    internal fun novoCabecalho() = texto(Estilo.Papel.TITULO.sp, Estilo.TEXTO, 700)
 
     /** "Repetir   Seg a sex": o nome da opção em branco e o valor no laranja (o acento = "o que está escolhido"). */
     private fun opcao(nome: String, valor: String): CharSequence {
@@ -279,7 +274,7 @@ class AlarmesActivity : Activity() {
     }
 
     /** "hoje às 07:00", "amanhã às 07:00" ou "seg., 3 às 07:00". */
-    private fun quando(ms: Long): String {
+    internal fun quando(ms: Long): String {
         val c = Calendar.getInstance().apply { timeInMillis = ms }
         // Conta DATAS (Datas.diasAte), não milissegundos: a conta antiga esquecia os segundos de agora e "amanhã" saía "hoje".
         val dia = when (Datas.diasAte(ms, System.currentTimeMillis())) {
@@ -290,15 +285,15 @@ class AlarmesActivity : Activity() {
         return getString(R.string.al_dia_as, dia, TimeText.hourMinute(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)))
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 
-    private fun lp(larg: Int, alt: Int, x: Int, y: Int) = FrameLayout.LayoutParams(larg, alt, Gravity.TOP or Gravity.START).apply {
+    internal fun lp(larg: Int, alt: Int, x: Int, y: Int) = FrameLayout.LayoutParams(larg, alt, Gravity.TOP or Gravity.START).apply {
         marginStart = dp(x); topMargin = dp(y)
     }
 
     // ---------------------------------------------------------------- lista
 
-    private fun mostrarLista(focarId: Int? = null) {
+    internal fun mostrarLista(focarId: Int? = null) {
         pararPrevia()
         editor = null
         conteudo.removeAllViews()
@@ -503,227 +498,7 @@ class AlarmesActivity : Activity() {
         pararPrevia()
         lista = null
         conteudo.removeAllViews()
-        editor = Editor(a, previa)
+        editor = AlarmesEditor(this, a, previa)
         nomear()
-    }
-
-    /** As opções da coluna da direita do editor, na ordem em que aparecem. */
-    private enum class Op { LIGADO, REPETIR, SOM, RAMPA, BOM_DIA, CENA, NOME, SALVAR, APAGAR, SAIR }
-
-    /** Editor de um alarme ([orig] null = novo). Zona 0 = rolete da hora, 1 = do minuto, 2 = coluna de opções. */
-    private inner class Editor(val orig: Despertador.Alarme?, previa: Pair<Int, Int>? = null) {
-        val agora: Calendar = Calendar.getInstance()
-        var v = AlarmScreenLogic.Valores(
-            orig?.hora ?: previa?.first ?: agora.get(Calendar.HOUR_OF_DAY), orig?.minuto ?: previa?.second ?: 0, orig?.dias ?: 0b0111110, orig?.nome.orEmpty(),
-            orig?.ativo ?: true, orig?.som ?: 0, orig?.rampa ?: 0, orig?.bomDia ?: true, orig?.cena ?: "")
-        var inicio = v
-        val cenas = Cenas.lista(this@AlarmesActivity).map { it.nome }
-        val ops = Op.entries.filter {
-            when (it) {
-                Op.CENA -> cenas.isNotEmpty() || v.cena.isNotEmpty()   // ideia 5: só com alguma cena criada
-                Op.LIGADO, Op.APAGAR -> orig != null
-                else -> true
-            }
-        }
-        var zona = 0
-        val cab = novoCabecalho()
-        // Mistura das propostas A e B (Paulo, 21/11/2026): à esquerda a hora (só o número, com ▲▼), embaixo "Toca hoje às
-        // 7:30" e a explicação da opção em foco; à direita a lista "nome cinza · valor branco", todas as opções à vista.
-        // "Desligado" aparece UMA vez: na linha "Alarme" (antes também no resumo do topo).
-        val resumo = texto(24f, Estilo.TEXTO, 700)
-        val explica = texto(19f, Estilo.TEXTO_2, 600)
-        val hora = TimeWheel(this@AlarmesActivity, 24).apply { soCentro = true }
-        val minuto = TimeWheel(this@AlarmesActivity, 60).apply { soCentro = true }
-        val doisPontos = texto(TimeWheel.FONTE, Estilo.TEXTO, 600)
-        val coluna = OptionList(this@AlarmesActivity)
-
-        init {
-            cab.text = getString(if (orig == null) R.string.al_novo else R.string.al_editar)
-            conteudo.addView(cab, lp(-2, -2, 48, 36))
-            conteudo.addView(hora, lp(dp(150), dp(210), 48, 96))
-            // ":" entre os números, na altura do número
-            conteudo.addView(doisPontos.apply { text = ":"; gravity = Gravity.CENTER; translationY = -dp(6).toFloat() },
-                lp(dp(40), dp(210), 198, 96))
-            conteudo.addView(minuto, lp(dp(150), dp(210), 238, 96))
-            conteudo.addView(resumo, lp(dp(380), -2, 56, 322))
-            conteudo.addView(explica, lp(dp(370), -2, 56, 392))
-            conteudo.addView(coluna, lp(dp(470), -2, 450, 92))
-            coluna.aoMudar = {
-                explica.text = when (zona) {
-                    2 -> it?.info ?: ""
-                    // Sem dica de tecla (Paulo, 26/11/2026: "remove de tudo"): só o nome do campo.
-                    0 -> getString(R.string.al_op_hora)
-                    else -> getString(R.string.al_op_minuto)
-                }
-            }
-            conteudo.addView(CrossColumn.dicas(this@AlarmesActivity,
-                "▲▼" to getString(R.string.al_dica_mudar), "◀▶" to getString(R.string.al_dica_andar),
-                getString(R.string.grv_dica_ok) to getString(R.string.lista_dica_escolher),
-                getString(R.string.rede_tecla_voltar) to getString(R.string.al_dica_salvar)), lp(-2, -2, 48, 490))
-            hora.definir(v.hora); minuto.definir(v.minuto)
-            preencher(0)
-            zona(0)
-            if (!MolaViews.semAnimacao(conteudo)) Estilo.entrar(conteudo)
-        }
-
-        fun restaurar(rascunho: AlarmScreenLogic.Valores, ini: AlarmScreenLogic.Valores?, z: Int, item: Int) {
-            v = rascunho
-            if (ini != null && orig == null) inicio = ini   // alarme novo: o "antes" é o do rascunho (a hora de quando abriu)
-            hora.definir(v.hora); minuto.definir(v.minuto)
-            preencher(item.coerceIn(0, (ops.size - 1).coerceAtLeast(0)))
-            zona(z.coerceIn(0, 2))
-        }
-
-        fun descricao(): String = when (zona) {
-            0 -> getString(R.string.al_op_hora) + " " + hora.contentDescription
-            1 -> getString(R.string.al_op_minuto) + " " + minuto.contentDescription
-            else -> coluna.descricao()
-        } + ". " + resumo.text
-
-        fun zona(z: Int) {
-            zona = z
-            hora.ativo = z == 0; minuto.ativo = z == 1; coluna.ativa = z == 2   // ativa repinta e chama aoMudar
-        }
-
-        fun nomeDia(i: Int): String = java.text.DateFormatSymbols.getInstance().weekdays[i + 1].replaceFirstChar { it.uppercase() }
-
-        fun item(op: Op): OptionList.Item {
-            val sim = getString(R.string.al_sim); val nao = getString(R.string.al_nao)
-            fun o(rot: Int, valor: String, det: Int?) = OptionList.Item(getString(rot), valor, det?.let { getString(it) } ?: "")   // null: sem detalhe (as dicas de tecla saíram, 26/11/2026)
-            fun acao(rot: Int, det: Int) = OptionList.Item("", getString(rot), getString(det))
-            return when (op) {
-                Op.LIGADO -> o(R.string.al_op_alarme, getString(if (v.ativo) R.string.al_ligado else R.string.al_desligado), null)
-                Op.REPETIR -> o(R.string.al_op_repetir, Despertador.diasTexto(this@AlarmesActivity, v.dias), null)
-                Op.SOM -> o(R.string.al_op_som, SomAlarme.NOMES.getOrElse(v.som) { SomAlarme.NOMES[0] }, null)
-                Op.RAMPA -> o(R.string.al_op_rampa, SomAlarme.rampaTexto(v.rampa), R.string.al_op_rampa_det)
-                Op.BOM_DIA -> o(R.string.al_op_bom_dia, if (v.bomDia) sim else nao, R.string.al_op_bom_dia_det)
-                Op.CENA -> o(R.string.al_op_cena, v.cena.ifBlank { getString(R.string.rot_nenhum) }, null)
-                Op.NOME -> o(R.string.al_op_nome, v.nome.ifBlank { getString(R.string.rot_nenhum) }, R.string.al_op_nome_det)
-                Op.SALVAR -> acao(R.string.rot_salvar, R.string.al_op_salvar_det)
-                Op.APAGAR -> acao(R.string.al_op_apagar, R.string.al_op_apagar_det)
-                Op.SAIR -> acao(R.string.al_op_sair, R.string.al_op_sair_det)
-            }
-        }
-
-        fun preencher(escolher: Int = coluna.escolhido) {
-            coluna.definir(ops.map { item(it) }, escolher)
-            atualizarResumo()
-        }
-
-        fun atualizarResumo() {
-            val a = alarme()
-            val prox = Despertador.proximaVez(a)
-            // Desligado: o resumo some e a hora fica apagada; a palavra "Desligado" já está na linha "Alarme".
-            resumo.text = if (prox == null) "" else getString(R.string.al_resumo, quando(prox))
-            val a2 = if (v.ativo) 1f else 0.45f
-            hora.alpha = a2; minuto.alpha = a2; doisPontos.alpha = a2
-        }
-
-        fun alarme() = Despertador.Alarme(orig?.id ?: 0, v.hora, v.minuto, v.dias, v.nome.trim(), v.ativo, v.som, v.rampa, v.bomDia, v.cena)
-
-        fun seta(k: Int, segurando: Boolean) {
-            when (k) {
-                KeyEvent.KEYCODE_DPAD_LEFT -> if (zona > 0) { zona(zona - 1); som(SonsCruz.Som.ANDAR) } else som(SonsCruz.Som.BORDA)
-                KeyEvent.KEYCODE_DPAD_RIGHT -> if (zona < 2) { zona(zona + 1); som(SonsCruz.Som.ANDAR) } else som(SonsCruz.Som.BORDA)
-                KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
-                    val sobe = k == KeyEvent.KEYCODE_DPAD_UP
-                    when (zona) {
-                        0 -> { v = v.copy(hora = AlarmScreenLogic.girarHora(v.hora, if (sobe) 1 else -1)); hora.definir(v.hora, if (sobe) 1 else -1) }
-                        1 -> { v = v.copy(minuto = AlarmScreenLogic.girarMinuto(v.minuto, sobe, segurando)); minuto.definir(v.minuto, if (sobe) 1 else -1) }
-                        else -> { if (coluna.mover(if (sobe) -1 else 1)) som(SonsCruz.Som.ANDAR) else som(SonsCruz.Som.BORDA); return }
-                    }
-                    if (!segurando) som(SonsCruz.Som.ANDAR)
-                    atualizarResumo()
-                }
-            }
-        }
-
-        fun ok() {
-            if (zona < 2) { zona(zona + 1); som(SonsCruz.Som.ANDAR); return }   // OK na hora = "pronto, próximo"
-            som(SonsCruz.Som.ABRIR)
-            when (ops[coluna.escolhido]) {
-                Op.SALVAR -> salvar()
-                Op.REPETIR -> escolherDias(null)
-                Op.SOM -> escolher(getString(R.string.al_op_som), SomAlarme.NOMES, v.som) { v = v.copy(som = it); ouvir(it) }
-                Op.RAMPA -> escolher(getString(R.string.al_op_rampa), SomAlarme.RAMPAS.map { SomAlarme.rampaTexto(it) },
-                    SomAlarme.RAMPAS.indexOf(SomAlarme.rampaReal(v.rampa))) { v = v.copy(rampa = SomAlarme.RAMPAS[it]) }
-                Op.BOM_DIA -> { v = v.copy(bomDia = !v.bomDia); preencher() }
-                Op.CENA -> {
-                    val nomes = listOf(getString(R.string.rot_nenhum)) + cenas
-                    escolher(getString(R.string.al_op_cena), nomes, if (v.cena.isBlank()) 0 else cenas.indexOf(v.cena) + 1) {
-                        v = v.copy(cena = if (it == 0) "" else cenas[it - 1])
-                    }
-                }
-                Op.NOME -> escreverNome()
-                Op.LIGADO -> { v = v.copy(ativo = !v.ativo); preencher() }
-                Op.APAGAR -> confirmarApagar()
-                Op.SAIR -> mostrarLista(focarId = orig?.id)
-            }
-        }
-
-        fun escolher(titulo: String, nomes: List<String>, atual: Int, aoEscolher: (Int) -> Unit) {
-            Estilo.lista(this@AlarmesActivity, titulo, nomes, marcadas = if (atual >= 0) listOf(atual) else emptyList(),
-                aoFechar = cobrir(listOf(coluna))) {
-                aoEscolher(it); preencher()
-            }
-        }
-
-        /** "Repetir": os 4 prontos e, embaixo, os 7 dias por extenso (✓ = marcado). Um dia avulso reabre a lista nele. */
-        fun escolherDias(focar: Int?) {
-            val nomes = listOf(getString(R.string.dia_uma_vez), getString(R.string.dia_todo), getString(R.string.dia_seg_sex),
-                getString(R.string.dia_fim)) + (0..6).map { nomeDia(it) }
-            Estilo.lista(this@AlarmesActivity, getString(R.string.al_op_repetir), nomes, marcadas = AlarmScreenLogic.marcadasRepetir(v.dias),
-                focoInicial = focar, entrar = focar == null, aoFechar = cobrir(listOf(coluna))) { linha ->
-                val (dias, reabrir) = AlarmScreenLogic.escolherRepetir(v.dias, linha)
-                v = v.copy(dias = dias)
-                preencher()
-                if (reabrir) escolherDias(linha)
-            }
-        }
-
-        fun ouvir(som: Int) {
-            pararPrevia()
-            // Preparado fora da thread da tela (caça 03/12/2026); toca se ainda for a prévia da vez quando ficar pronto.
-            previa = SomAlarme.criarSemEsperar(this@AlarmesActivity, som) { mp -> if (mp != null && mp === previa && !isDestroyed) mp.start() }
-            // Um só "parar daqui a 4 s" por vez: o de uma prévia anterior cortaria a nova no meio.
-            ui.postDelayed(fimPrevia, PREVIA_MS)
-        }
-
-        fun escreverNome() {
-            val campo = EditText(this@AlarmesActivity).apply {
-                setText(v.nome); setSelection(text.length)
-                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-                setSingleLine()
-                hint = getString(R.string.al_op_nome_dica)
-            }
-            val d = CaixaTv(this@AlarmesActivity)
-                .setTitle(getString(R.string.al_op_nome))
-                .setView(campo)
-                .setPositiveButton(getString(R.string.rot_salvar)) { _, _ -> v = v.copy(nome = campo.text.toString().trim()); preencher() }
-                .setNegativeButton(getString(R.string.comum_cancelar), null)
-                .show()
-            CampoTv.enterConfirma(campo, d)
-            campo.requestFocus()
-        }
-
-        fun confirmarApagar() {
-            val a = orig ?: return
-            CaixaTv(this@AlarmesActivity)
-                .setTitle(getString(R.string.al_apagar_q, Despertador.horaTexto(alarme())))
-                .setPositiveButton(getString(R.string.al_apagar)) { _, _ -> Despertador.apagar(this@AlarmesActivity, a.id); mostrarLista() }
-                .setNegativeButton(getString(R.string.comum_cancelar), null)
-                .show()
-        }
-
-        fun salvar() {
-            val a = Despertador.salvar(this@AlarmesActivity, alarme())
-            Toast.makeText(this@AlarmesActivity, getString(R.string.al_salvo, Despertador.horaTexto(a)), Toast.LENGTH_SHORT).show()
-            mostrarLista(focarId = a.id)
-        }
-
-        /** VOLTAR salva: alarme existente sempre que mudou; novo só se a pessoa mexeu (abrir "Novo" e sair não cria nada). */
-        fun voltar() {
-            if (AlarmScreenLogic.mudou(inicio, v)) salvar() else mostrarLista(focarId = orig?.id)
-        }
     }
 }
