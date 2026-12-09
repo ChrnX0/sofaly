@@ -154,7 +154,12 @@ class FilaEModoSeguroFluxoTest {
     @Test fun modoSeguroDesligaATelaQueDerrubouEOkReliga() {
         val v = BuildConfig.VERSION_CODE.toLong()
         // A TV estava na versão anterior: esta acabou de chegar e está sob vigia.
-        File(app.filesDir, "vigia-atualizacao.txt").writeText(VigiaRegras.paraTexto(VigiaRegras.Estado(versaoVista = v - 1)))
+        // Antes, espera a abertura do LauncherApp (VigiaAtualizacao.aoIniciar, em segundo plano) gravar o arquivo: ela
+        // lê, muda e troca o arquivo inteiro, e se terminasse depois desta linha apagaria a "versão anterior" (vigiando
+        // = 0) e as quedas abaixo não contariam (falhou assim na CI do #1691, com a fila de fundo mais ocupada).
+        val arqVigia = File(app.filesDir, "vigia-atualizacao.txt")
+        repeat(100) { if (!arqVigia.exists()) Thread.sleep(50) }
+        arqVigia.writeText(VigiaRegras.paraTexto(VigiaRegras.Estado(versaoVista = v - 1)))
         filaDaOutraTv()
         assertNull("sem queda, sem linha", VigiaAtualizacao.textoPausa(app))
 
