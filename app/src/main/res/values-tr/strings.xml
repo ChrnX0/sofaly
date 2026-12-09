@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (tr) de values/strings.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="descricao_autoriza_shizuku">Kumanda tuşları (HOME ve yeniden atanabilir düğmeler); hangi uygulamanın önde olduğu (yalnızca ad), Sofaly’nin ana ekran kalması ve PIN kilitleri, yatma saati ile çocuk sınırlarının çalışması için; HOME, GERİ ve ekranı kilitleme. Yalnızca siz veya bağladığınız bir asistan isterse: ekran görüntüsü, ekran metni, dokunma ve yazma. PC’siz eşleştirmede eşleştirme kodunu okur.</string>
+    <string name="descricao_autoriza_shizuku">Kumanda tuşları (HOME ve yeniden atanabilir düğmeler); hangi uygulamanın önde olduğu (yalnızca ad), Sofaly uygulamasının ana ekran kalması ve PIN kilitleri, yatma saati ile çocuk sınırlarının çalışması için; HOME, GERİ ve ekranı kilitleme. Yalnızca siz veya bağladığınız bir asistan isterse: ekran görüntüsü, ekran metni, dokunma ve yazma. PC’siz eşleştirmede eşleştirme kodunu okur.</string>
     <string name="cfg_vpn_conectada">bağlı</string>
     <string name="cfg_vpn_desconectada">bağlı değil</string>
     <string name="cfg_titulo">Ayarlar</string>
@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Sofaly kabuğu (Wi-Fi ADB)</string>
     <string name="cfg_parear">Bilgisayarsız eşleştir</string>
     <string name="cfg_parear_det">Android eşleştirme ekranını üstünde Sofaly tuş takımıyla açar</string>
-    <string name="cfg_acess_off">launcher erişilebilirlik hizmeti kapalı</string>
+    <string name="cfg_acess_off">Sofaly erişilebilirlik hizmeti kapalı</string>
     <string name="cfg_versao">Sofaly sürümü</string>
     <string name="cfg_desconhecida">bilinmiyor</string>
     <string name="cfg_depuracao">Kablosuz hata ayıklama</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Üstte gösterim</string>
     <string name="rec_sobre_sem">olmadan: notlar ve bilgisayarsız eşleştirme uygulamaların üstünde görünmez</string>
     <string name="rec_seguras">Güvenli ayarlar</string>
-    <string name="rec_seguras_sem">olmadan: DNS değişikliği yok, tuş hizmeti ve kablosuz hata ayıklama kendiliğinden yeniden başlamaz (yalnızca bilgisayarla veya launcher kabuğuyla)</string>
+    <string name="rec_seguras_sem">olmadan: DNS değişikliği yok, tuş hizmeti ve kablosuz hata ayıklama kendiliğinden yeniden başlamaz (yalnızca bilgisayarla veya Sofaly kabuğuyla)</string>
     <string name="rec_teclas">Tuş hizmeti</string>
     <string name="rec_teclas_sem">olmadan: HOME Google launcher’ı açabilir ve Netflix/YouTube tuşları yeniden atanmaz</string>
     <string name="rec_tudo">eksik yok</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Uygulamalar (son 7 gün)</string>
     <string name="diag_lendo">Uygulama geçmişi okunuyor</string>
     <string name="diag_sem_perm">Diğer uygulamaların çökmelerini okuma izni yok</string>
-    <string name="diag_sem_perm_det">Launcher kendi kabuğuyla kendine READ_LOGS ve DUMP verir; birkaç dakika bekleyin veya TV’yi yeniden başlatın</string>
+    <string name="diag_sem_perm_det">Sofaly kendi kabuğuyla kendine READ_LOGS ve DUMP verir; birkaç dakika bekleyin veya TV’yi yeniden başlatın</string>
     <string name="diag_nada">kayıt yok</string>
     <string name="diag_erros">Sofaly hataları (kendi kaydettiği)</string>
     <string name="diag_sem_erros">Kayıtlı hata yok</string>

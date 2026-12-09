@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Skjuler profilen, kalenderen og appene du velger</string>
     <string name="cl_apps_visita">Apper skjult i gjestemodus</string>
     <string name="cl_carregando_apps">Laster inn apper…</string>
-    <string name="cl_vpn_nao_fixa">launcheren fester ingen VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly fester ingen VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, alltid på</string>
     <string name="cl_vpn_precisa_dono">krever at Sofaly er TV-ens eier (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">installer en VPN-app som kan være alltid på (f.eks. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">utløp i går</string>
     <string name="cl_ci_venceu_ha">utløp for %1$d dager siden</string>
     <string name="cl_ci_formato_data">d. MMM yyyy</string>
-    <string name="cl_vd_ja_dono">launcheren er allerede enhetens eier</string>
-    <string name="cl_vd_sem_shell">det innebygde skallet svarte ikke (par det i Innstillinger › System › Avansert › Launcherens skall)</string>
+    <string name="cl_vd_ja_dono">Sofaly er allerede enhetens eier</string>
+    <string name="cl_vd_sem_shell">det innebygde skallet svarte ikke (par det i Innstillinger › System › Avansert › Sofalys skall)</string>
     <string name="cl_vd_usuario">Android tillot ikke å fjerne brukeren %1$s</string>
     <string name="cl_vd_mudou">TV-ens brukere er endret siden du bekreftet (nå: %1$s). Ingenting ble fjernet; start på nytt.</string>
     <string name="cl_vd_google">Android tillot ikke å sette Google på pause et øyeblikk</string>
     <string name="cl_vd_recusou">Android avviste: %1$s</string>
     <string name="cl_vd_sem_resposta">ingen svar</string>
-    <string name="cl_vd_pronto">ferdig: launcheren er nå enhetens eier</string>
+    <string name="cl_vd_pronto">ferdig: Sofaly er nå enhetens eier</string>
     <string name="cl_vd_google_voltando">" (Google er fortsatt på vei tilbake; selvreparasjonen er ferdig innen 10 min)"</string>
     <string name="cl_sono_titulo">Søvnlyd</string>
     <string name="cl_sono_det">Spiller mens søvntimeren går, til TV-en slår seg av</string>

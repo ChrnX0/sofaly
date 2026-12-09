@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">prognoza</string>
     <string name="cc_tela_agenda">calendarul</string>
     <string name="cc_tela_despertador">alarmele</string>
-    <string name="cc_tela_configuracoes">setările launcherului</string>
+    <string name="cc_tela_configuracoes">setările Sofaly</string>
     <string name="cc_tela_inicio">ecranul principal</string>
     <string name="cc_confirme_na_tv">%1$s: confirmați cu OK pe TV</string>
     <string name="cc_nao_fiz">%1$s: nefăcut (%2$s)</string>

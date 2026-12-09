@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Sofaly Shell（Wi-Fi ADB）</string>
     <string name="cfg_parear">无需电脑配对</string>
     <string name="cfg_parear_det">打开 Android 配对界面，并在上方显示 Sofaly 的数字键盘</string>
-    <string name="cfg_acess_off">启动器的无障碍服务已关闭</string>
+    <string name="cfg_acess_off">Sofaly的无障碍服务已关闭</string>
     <string name="cfg_versao">Sofaly 版本</string>
     <string name="cfg_desconhecida">未知</string>
     <string name="cfg_depuracao">无线调试</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">悬浮窗</string>
     <string name="rec_sobre_sem">没有它：便签和无需电脑的配对不会显示在应用上方</string>
     <string name="rec_seguras">安全设置</string>
-    <string name="rec_seguras_sem">没有它：无法更改 DNS，也无法自动重启按键服务和无线调试（只能用电脑或启动器 Shell）</string>
+    <string name="rec_seguras_sem">没有它：无法更改 DNS，也无法自动重启按键服务和无线调试（只能用电脑或Sofaly Shell）</string>
     <string name="rec_teclas">按键服务</string>
     <string name="rec_teclas_sem">没有它：按主屏幕键可能打开 Google 启动器，Netflix/YouTube 按键也不会被重新分配</string>
     <string name="rec_tudo">一切齐全</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">应用（最近 7 天）</string>
     <string name="diag_lendo">正在读取应用历史</string>
     <string name="diag_sem_perm">没有读取其他应用崩溃记录的权限</string>
-    <string name="diag_sem_perm_det">启动器会通过自有 Shell 为自己授予 READ_LOGS 和 DUMP；请等待几分钟或重启电视</string>
+    <string name="diag_sem_perm_det">Sofaly会通过自有 Shell 为自己授予 READ_LOGS 和 DUMP；请等待几分钟或重启电视</string>
     <string name="diag_nada">无记录</string>
     <string name="diag_erros">Sofaly 错误（由 Sofaly 记录）</string>
     <string name="diag_sem_erros">没有记录的错误</string>

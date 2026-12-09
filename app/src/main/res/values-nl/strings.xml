@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">Sofaly-shell (wifi-ADB)</string>
     <string name="cfg_parear">Koppelen zonder pc</string>
     <string name="cfg_parear_det">Opent het Android-koppelscherm met een Sofaly-toetsenblok erboven</string>
-    <string name="cfg_acess_off">de toegankelijkheidsservice van de launcher staat uit</string>
+    <string name="cfg_acess_off">de toegankelijkheidsservice van Sofaly staat uit</string>
     <string name="cfg_versao">Sofaly-versie</string>
     <string name="cfg_desconhecida">onbekend</string>
     <string name="cfg_depuracao">Draadloze foutopsporing</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlay</string>
     <string name="rec_sobre_sem">zonder dit: notities en koppelen zonder pc verschijnen niet boven apps</string>
     <string name="rec_seguras">Beveiligde instellingen</string>
-    <string name="rec_seguras_sem">zonder dit: geen DNS-wijziging en geen automatische herstart van de toetsenservice en draadloze foutopsporing (alleen met een pc of de launcher-shell)</string>
+    <string name="rec_seguras_sem">zonder dit: geen DNS-wijziging en geen automatische herstart van de toetsenservice en draadloze foutopsporing (alleen met een pc of Sofaly-shell)</string>
     <string name="rec_teclas">Toetsenservice</string>
     <string name="rec_teclas_sem">zonder dit: HOME kan de Google-launcher openen en de Netflix-/YouTube-toetsen worden niet omgezet</string>
     <string name="rec_tudo">niets ontbreekt</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Apps (laatste 7 dagen)</string>
     <string name="diag_lendo">De app-geschiedenis lezen</string>
     <string name="diag_sem_perm">Geen toestemming om crashes van andere apps te lezen</string>
-    <string name="diag_sem_perm_det">De launcher geeft zichzelf READ_LOGS en DUMP via zijn eigen shell; wacht een paar minuten of herstart de tv</string>
+    <string name="diag_sem_perm_det">Sofaly geeft zichzelf READ_LOGS en DUMP via zijn eigen shell; wacht een paar minuten of herstart de tv</string>
     <string name="diag_nada">niets geregistreerd</string>
     <string name="diag_erros">Sofaly-fouten (door Sofaly zelf geregistreerd)</string>
     <string name="diag_sem_erros">Geen fouten geregistreerd</string>

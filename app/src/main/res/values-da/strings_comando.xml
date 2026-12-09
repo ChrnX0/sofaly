@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">vejrudsigten</string>
     <string name="cc_tela_agenda">kalenderen</string>
     <string name="cc_tela_despertador">alarmerne</string>
-    <string name="cc_tela_configuracoes">launcherindstillingerne</string>
+    <string name="cc_tela_configuracoes">Sofaly-indstillingerne</string>
     <string name="cc_tela_inicio">startskærmen</string>
     <string name="cc_confirme_na_tv">%1$s: bekræft med OK på tv\'et</string>
     <string name="cc_nao_fiz">%1$s: ikke udført (%2$s)</string>

@@ -43,8 +43,8 @@
     <string name="mo_nao_encontrado">không tìm thấy ứng dụng</string>
     <string name="mo_protegido">hệ thống hoặc Sofaly phụ thuộc vào nó</string>
     <string name="mo_wifi">nó đã tạo mạng Wi-Fi đã lưu của nhà, ẩn nó sẽ xóa mạng</string>
-    <string name="mo_sem_dono">launcher không phải chủ sở hữu TV (Device Owner)</string>
-    <string name="mo_sem_dono_shell">cần Device Owner hoặc shell riêng đã ghép nối của launcher</string>
+    <string name="mo_sem_dono">Sofaly không phải chủ sở hữu TV (Device Owner)</string>
+    <string name="mo_sem_dono_shell">cần Device Owner hoặc shell riêng đã ghép nối của Sofaly</string>
     <string name="mo_sem_resposta">Android không phản hồi</string>
     <string name="mo_recusou">Android từ chối</string>
 </resources>

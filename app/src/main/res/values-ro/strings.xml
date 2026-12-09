@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">Shell Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Asociere fără PC</string>
     <string name="cfg_parear_det">Deschide ecranul de asociere Android cu o tastatură a Sofaly deasupra</string>
-    <string name="cfg_acess_off">serviciul de accesibilitate al launcherului este dezactivat</string>
+    <string name="cfg_acess_off">serviciul de accesibilitate al Sofaly este dezactivat</string>
     <string name="cfg_versao">Versiunea Sofaly</string>
     <string name="cfg_desconhecida">necunoscută</string>
     <string name="cfg_depuracao">Depanare wireless</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Suprapunere</string>
     <string name="rec_sobre_sem">fără ea: notițele și asocierea fără PC nu apar peste aplicații</string>
     <string name="rec_seguras">Setări securizate</string>
-    <string name="rec_seguras_sem">fără ea: nu se schimbă DNS-ul și nu se repornesc automat serviciul de taste și depanarea wireless (doar cu un PC sau shellul launcherului)</string>
+    <string name="rec_seguras_sem">fără ea: nu se schimbă DNS-ul și nu se repornesc automat serviciul de taste și depanarea wireless (doar cu un PC sau shellul Sofaly)</string>
     <string name="rec_teclas">Serviciul de taste</string>
     <string name="rec_teclas_sem">fără el: HOME poate deschide launcherul Google, iar tastele Netflix/YouTube nu sunt reconfigurate</string>
     <string name="rec_tudo">nu lipsește nimic</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Aplicații (ultimele 7 zile)</string>
     <string name="diag_lendo">Se citește istoricul aplicațiilor</string>
     <string name="diag_sem_perm">Nicio permisiune pentru a citi blocările altor aplicații</string>
-    <string name="diag_sem_perm_det">Launcherul își acordă singur READ_LOGS și DUMP prin propriul shell; așteptați câteva minute sau reporniți TV-ul</string>
+    <string name="diag_sem_perm_det">Sofaly își acordă singur READ_LOGS și DUMP prin propriul shell; așteptați câteva minute sau reporniți TV-ul</string>
     <string name="diag_nada">nimic înregistrat</string>
     <string name="diag_erros">Erori ale Sofaly (înregistrate chiar de Sofaly)</string>
     <string name="diag_sem_erros">Nicio eroare înregistrată</string>

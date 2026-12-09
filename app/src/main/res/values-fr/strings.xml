@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Shell de Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Appairer sans PC</string>
     <string name="cfg_parear_det">Ouvre l’écran d’appairage d’Android avec un pavé de Sofaly par-dessus</string>
-    <string name="cfg_acess_off">le service d’accessibilité du launcher est désactivé</string>
+    <string name="cfg_acess_off">le service d’accessibilité de Sofaly est désactivé</string>
     <string name="cfg_versao">Version de Sofaly</string>
     <string name="cfg_desconhecida">inconnue</string>
     <string name="cfg_depuracao">Débogage sans fil</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Superposition</string>
     <string name="rec_sobre_sem">sans cela : les messages et l’appairage sans PC ne s’affichent pas par-dessus les apps</string>
     <string name="rec_seguras">Paramètres sécurisés</string>
-    <string name="rec_seguras_sem">sans cela : pas de changement de DNS ni de redémarrage automatique du service des touches et du débogage sans fil (seulement avec un PC ou le shell du launcher)</string>
+    <string name="rec_seguras_sem">sans cela : pas de changement de DNS ni de redémarrage automatique du service des touches et du débogage sans fil (seulement avec un PC ou le shell de Sofaly)</string>
     <string name="rec_teclas">Service des touches</string>
     <string name="rec_teclas_sem">sans cela : HOME peut ouvrir le launcher de Google et les touches Netflix/YouTube ne sont pas reprogrammées</string>
     <string name="rec_tudo">rien ne manque</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Apps (7 derniers jours)</string>
     <string name="diag_lendo">Lecture de l’historique des apps</string>
     <string name="diag_sem_perm">Pas d’autorisation pour lire les plantages des autres apps</string>
-    <string name="diag_sem_perm_det">Le launcher s’accorde READ_LOGS et DUMP via son propre shell ; attendez quelques minutes ou redémarrez la TV</string>
+    <string name="diag_sem_perm_det">Sofaly s’accorde READ_LOGS et DUMP via son propre shell ; attendez quelques minutes ou redémarrez la TV</string>
     <string name="diag_nada">rien d’enregistré</string>
     <string name="diag_erros">Erreurs de Sofaly (enregistrées par Sofaly lui-même)</string>
     <string name="diag_sem_erros">Aucune erreur enregistrée</string>

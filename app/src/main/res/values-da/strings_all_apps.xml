@@ -43,8 +43,8 @@
     <string name="mo_nao_encontrado">app ikke fundet</string>
     <string name="mo_protegido">systemet eller Sofaly afhænger af den</string>
     <string name="mo_wifi">den oprettede hjemmets gemte wi-fi-netværk, og at skjule den ville slette netværket</string>
-    <string name="mo_sem_dono">launcheren er ikke tv\'ets ejer (Device Owner)</string>
-    <string name="mo_sem_dono_shell">kræver Device Owner eller launcherens egen parrede shell</string>
+    <string name="mo_sem_dono">Sofaly er ikke tv\'ets ejer (Device Owner)</string>
+    <string name="mo_sem_dono_shell">kræver Device Owner eller Sofalys egen parrede shell</string>
     <string name="mo_sem_resposta">Android svarede ikke</string>
     <string name="mo_recusou">Android afviste</string>
 </resources>

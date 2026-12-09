@@ -43,8 +43,8 @@
     <string name="mo_nao_encontrado">aplicația nu a fost găsită</string>
     <string name="mo_protegido">sistemul sau Sofaly depinde de ea</string>
     <string name="mo_wifi">a creat rețeaua Wi-Fi salvată a casei, iar ascunderea ei ar șterge rețeaua</string>
-    <string name="mo_sem_dono">launcherul nu este proprietarul televizorului (Device Owner)</string>
-    <string name="mo_sem_dono_shell">necesită Device Owner sau shellul asociat al launcherului</string>
+    <string name="mo_sem_dono">Sofaly nu este proprietarul televizorului (Device Owner)</string>
+    <string name="mo_sem_dono_shell">necesită Device Owner sau shellul asociat al Sofaly</string>
     <string name="mo_sem_resposta">Android nu a răspuns</string>
     <string name="mo_recusou">Android a refuzat</string>
 </resources>

@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">Sofalys shell (wifi-ADB)</string>
     <string name="cfg_parear">Par uden computer</string>
     <string name="cfg_parear_det">Åbner Androids parringsskærm med et tastatur fra Sofaly ovenpå</string>
-    <string name="cfg_acess_off">launcherens tilgængelighedstjeneste er slået fra</string>
+    <string name="cfg_acess_off">Sofalys tilgængelighedstjeneste er slået fra</string>
     <string name="cfg_versao">Sofaly-version</string>
     <string name="cfg_desconhecida">ukendt</string>
     <string name="cfg_depuracao">Trådløs fejlfinding</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlejring</string>
     <string name="rec_sobre_sem">uden den: beskeder og parring uden computer vises ikke over apps</string>
     <string name="rec_seguras">Sikre indstillinger</string>
-    <string name="rec_seguras_sem">uden den: ingen DNS-ændring og ingen automatisk genstart af knaptjenesten og trådløs fejlfinding (kun med en computer eller launcherens shell)</string>
+    <string name="rec_seguras_sem">uden den: ingen DNS-ændring og ingen automatisk genstart af knaptjenesten og trådløs fejlfinding (kun med en computer eller Sofalys shell)</string>
     <string name="rec_teclas">Knaptjeneste</string>
     <string name="rec_teclas_sem">uden den: HOME kan åbne Googles launcher, og Netflix-/YouTube-knapperne ændres ikke</string>
     <string name="rec_tudo">intet mangler</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Apps (seneste 7 dage)</string>
     <string name="diag_lendo">Læser apphistorikken</string>
     <string name="diag_sem_perm">Ingen tilladelse til at læse andre apps\' nedbrud</string>
-    <string name="diag_sem_perm_det">Launcheren giver sig selv READ_LOGS og DUMP via sin egen shell; vent et par minutter, eller genstart tv\'et</string>
+    <string name="diag_sem_perm_det">Sofaly giver sig selv READ_LOGS og DUMP via sin egen shell; vent et par minutter, eller genstart tv\'et</string>
     <string name="diag_nada">intet registreret</string>
     <string name="diag_erros">Sofaly-fejl (registreret af Sofaly selv)</string>
     <string name="diag_sem_erros">Ingen fejl registreret</string>

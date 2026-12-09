@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Ascunde profilul, calendarul și aplicațiile pe care le alegeți</string>
     <string name="cl_apps_visita">Aplicații ascunse în modul invitat</string>
     <string name="cl_carregando_apps">Se încarcă aplicațiile…</string>
-    <string name="cl_vpn_nao_fixa">launcherul nu fixează un VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly nu fixează un VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, mereu activă</string>
     <string name="cl_vpn_precisa_dono">necesită Sofaly ca proprietar al televizorului (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">instalează o aplicație VPN care poate rămâne mereu activă (de ex. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">a expirat ieri</string>
     <string name="cl_ci_venceu_ha">a expirat acum %1$d zile</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
-    <string name="cl_vd_ja_dono">launcherul este deja proprietarul dispozitivului</string>
-    <string name="cl_vd_sem_shell">shellul propriu nu a răspuns (asociați-l în Setări › Sistem › Avansat › Shellul launcherului)</string>
+    <string name="cl_vd_ja_dono">Sofaly este deja proprietarul dispozitivului</string>
+    <string name="cl_vd_sem_shell">shellul propriu nu a răspuns (asociați-l în Setări › Sistem › Avansat › Shellul Sofaly)</string>
     <string name="cl_vd_usuario">Android nu a permis eliminarea utilizatorului %1$s</string>
     <string name="cl_vd_mudou">Utilizatorii TV-ului s-au schimbat de când ați confirmat (acum: %1$s). Nu s-a eliminat nimic; reluați.</string>
     <string name="cl_vd_google">Android nu a permis întreruperea Google pentru un moment</string>
     <string name="cl_vd_recusou">Android a refuzat: %1$s</string>
     <string name="cl_vd_sem_resposta">niciun răspuns</string>
-    <string name="cl_vd_pronto">gata: launcherul este acum proprietarul dispozitivului</string>
+    <string name="cl_vd_pronto">gata: Sofaly este acum proprietarul dispozitivului</string>
     <string name="cl_vd_google_voltando">" (Google încă revine; autoreparația se termină în 10 min)"</string>
     <string name="cl_sono_titulo">Sunet pentru somn</string>
     <string name="cl_sono_det">Cântă cât rulează temporizatorul de somn, până se oprește televizorul</string>

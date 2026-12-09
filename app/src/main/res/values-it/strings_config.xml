@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Nasconde il profilo, il calendario e le app che scegli</string>
     <string name="cl_apps_visita">App nascoste in modalità ospiti</string>
     <string name="cl_carregando_apps">Caricamento delle app…</string>
-    <string name="cl_vpn_nao_fixa">il launcher non fissa alcuna VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly non fissa alcuna VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, sempre attiva</string>
     <string name="cl_vpn_precisa_dono">richiede Sofaly come proprietario della TV (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">installa un\'app VPN che possa restare sempre attiva (es. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">scaduto ieri</string>
     <string name="cl_ci_venceu_ha">scaduto %1$d giorni fa</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
-    <string name="cl_vd_ja_dono">il launcher è già il proprietario del dispositivo</string>
-    <string name="cl_vd_sem_shell">la shell integrata non ha risposto (abbinala in Impostazioni › Sistema › Avanzate › Shell del launcher)</string>
+    <string name="cl_vd_ja_dono">Sofaly è già il proprietario del dispositivo</string>
+    <string name="cl_vd_sem_shell">la shell integrata non ha risposto (abbinala in Impostazioni › Sistema › Avanzate › Shell di Sofaly)</string>
     <string name="cl_vd_usuario">Android non ha permesso di rimuovere l’utente %1$s</string>
     <string name="cl_vd_mudou">Gli utenti della TV sono cambiati dopo la conferma (ora: %1$s). Non è stato rimosso nulla; ricomincia.</string>
     <string name="cl_vd_google">Android non ha permesso di mettere in pausa Google per un momento</string>
     <string name="cl_vd_recusou">Android ha rifiutato: %1$s</string>
     <string name="cl_vd_sem_resposta">nessuna risposta</string>
-    <string name="cl_vd_pronto">fatto: il launcher ora è il proprietario del dispositivo</string>
+    <string name="cl_vd_pronto">fatto: Sofaly ora è il proprietario del dispositivo</string>
     <string name="cl_vd_google_voltando">" (Google sta ancora tornando; l’autoriparazione finisce entro 10 min)"</string>
     <string name="cl_sono_titulo">Suono per dormire</string>
     <string name="cl_sono_det">Suona mentre il timer di spegnimento è attivo, finché la TV non si spegne</string>

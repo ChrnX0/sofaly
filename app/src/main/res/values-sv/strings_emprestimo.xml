@@ -11,7 +11,7 @@
     <string name="emp_plano">Ingår i betalabonnemangen.</string>
     <string name="emp_negar">Neka</string>
     <string name="emp_permitir">Tillåt alltid</string>
-    <string name="emp_pedido_titulo">Tillåta %1$s att använda launcherns systemkrafter?</string>
+    <string name="emp_pedido_titulo">Tillåta %1$s att använda Sofalys systemkrafter?</string>
     <string name="emp_pedido_texto">Appen kommer att kunna göra det adb gör: installera och ta bort appar, ändra systeminställningar med mera. Tillåt bara appar du litar på. Du kan återkalla det senare i webbpanelen.</string>
     <string name="emp_pin_titulo">Panelens PIN-kod för att tillåta</string>
     <string name="emp_sem_pin">Ange panelens PIN-kod först (Inställningar, Webbpanel).</string>
@@ -20,10 +20,10 @@
     <string name="emd_titulo_det">Låter appar gjorda för Dhizuku använda den här TV:ns ägarbehörighet. Varje app frågar på TV:n, med PIN-koden. Med “Tillåt” kan ingen ta bort Sofaly som ägare eller radera TV:n; med “Full makt” kan den det.</string>
     <string name="emd_ligado">På</string>
     <string name="emd_sem_dono">Sofaly är inte ägare (Device Owner) av den här tv:n, så det finns inget att låna ut.</string>
-    <string name="emd_pedido_titulo">Tillåta %1$s att använda launcherns ägarkontroll?</string>
-    <string name="emd_pedido_texto">Med ”Tillåt” kan appen dölja och blockera appar och ändra tv:ns behörigheter och regler, men aldrig ta bort launchern som ägare eller radera tv:n. ”Full makt” låter appen köras som launchern och läsa dess data: bara för appar du litar helt på. Du kan återkalla det i webbpanelen. Med ”Full makt” kan appen göra allt launchern kan, till och med radera tv:n.</string>
+    <string name="emd_pedido_titulo">Tillåta %1$s att använda Sofalys ägarkontroll?</string>
+    <string name="emd_pedido_texto">Med ”Tillåt” kan appen dölja och blockera appar och ändra tv:ns behörigheter och regler, men aldrig ta bort Sofaly som ägare eller radera tv:n. ”Full makt” låter appen köras som Sofaly och läsa dess data: bara för appar du litar helt på. Du kan återkalla det i webbpanelen. Med ”Full makt” kan appen göra allt Sofaly kan, till och med radera tv:n.</string>
     <string name="emd_total">Full makt</string>
-    <string name="emd_pin_total">FULL MAKT: appen kan göra allt launchern kan, till och med radera tv:n. Panelens PIN-kod</string>
+    <string name="emd_pin_total">FULL MAKT: appen kan göra allt Sofaly kan, till och med radera tv:n. Panelens PIN-kod</string>
     <string name="emp_so_controle">Bara en knapp på tv:ns fjärrkontroll kan bekräfta detta.</string>
     <string name="emp_adb_pin_titulo">Ersätta panelens PIN-kod?</string>
     <string name="emp_adb_pin_texto">Ett kommando som skickats via adb vill ersätta panelens PIN-kod. Tillåt det bara om du skickade det själv.</string>

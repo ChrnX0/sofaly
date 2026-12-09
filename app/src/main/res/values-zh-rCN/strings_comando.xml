@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">天气预报</string>
     <string name="cc_tela_agenda">日历</string>
     <string name="cc_tela_despertador">闹钟</string>
-    <string name="cc_tela_configuracoes">启动器设置</string>
+    <string name="cc_tela_configuracoes">Sofaly设置</string>
     <string name="cc_tela_inicio">主屏幕</string>
     <string name="cc_confirme_na_tv">%1$s：请在电视上按 OK 确认</string>
     <string name="cc_nao_fiz">%1$s：未执行（%2$s）</string>

@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">เชลล์ของ Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">จับคู่โดยไม่ใช้คอมพิวเตอร์</string>
     <string name="cfg_parear_det">เปิดหน้าจับคู่ของ Android พร้อมแป้นตัวเลขของ Sofaly ด้านบน</string>
-    <string name="cfg_acess_off">บริการการช่วยเหลือพิเศษของ Launcher ปิดอยู่</string>
+    <string name="cfg_acess_off">บริการการช่วยเหลือพิเศษของ Sofaly ปิดอยู่</string>
     <string name="cfg_versao">เวอร์ชัน Sofaly</string>
     <string name="cfg_desconhecida">ไม่ทราบ</string>
     <string name="cfg_depuracao">การแก้ไขข้อบกพร่องแบบไร้สาย</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">แสดงทับแอปอื่น</string>
     <string name="rec_sobre_sem">ถ้าไม่มี: โน้ตและการจับคู่โดยไม่ใช้คอมพิวเตอร์จะไม่แสดงทับแอป</string>
     <string name="rec_seguras">การตั้งค่าที่ปลอดภัย</string>
-    <string name="rec_seguras_sem">ถ้าไม่มี: เปลี่ยน DNS ไม่ได้ และไม่รีสตาร์ทบริการปุ่มและการแก้ไขข้อบกพร่องแบบไร้สายอัตโนมัติ (ทำได้เฉพาะกับคอมพิวเตอร์หรือเชลล์ของ Launcher)</string>
+    <string name="rec_seguras_sem">ถ้าไม่มี: เปลี่ยน DNS ไม่ได้ และไม่รีสตาร์ทบริการปุ่มและการแก้ไขข้อบกพร่องแบบไร้สายอัตโนมัติ (ทำได้เฉพาะกับคอมพิวเตอร์หรือเชลล์ของ Sofaly)</string>
     <string name="rec_teclas">บริการปุ่ม</string>
     <string name="rec_teclas_sem">ถ้าไม่มี: HOME อาจเปิด Launcher ของ Google และปุ่ม Netflix/YouTube จะไม่ถูกตั้งใหม่</string>
     <string name="rec_tudo">ไม่ขาดอะไร</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">แอป (7 วันที่ผ่านมา)</string>
     <string name="diag_lendo">กำลังอ่านประวัติแอป</string>
     <string name="diag_sem_perm">ไม่มีสิทธิ์อ่านการขัดข้องของแอปอื่น</string>
-    <string name="diag_sem_perm_det">Launcher ให้สิทธิ์ READ_LOGS และ DUMP แก่ตัวเองผ่านเชลล์ของตัวเอง โปรดรอสักครู่หรือรีสตาร์ททีวี</string>
+    <string name="diag_sem_perm_det">Sofaly ให้สิทธิ์ READ_LOGS และ DUMP แก่ตัวเองผ่านเชลล์ของตัวเอง โปรดรอสักครู่หรือรีสตาร์ททีวี</string>
     <string name="diag_nada">ไม่มีการบันทึก</string>
     <string name="diag_erros">ข้อผิดพลาดของ Sofaly (ที่ Sofaly บันทึกไว้)</string>
     <string name="diag_sem_erros">ไม่มีข้อผิดพลาดที่บันทึกไว้</string>

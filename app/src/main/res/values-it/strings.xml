@@ -37,7 +37,7 @@
     <string name="cfg_sec_shizuku">Shell di Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Abbina senza PC</string>
     <string name="cfg_parear_det">Apre la schermata di abbinamento di Android con un tastierino di Sofaly sopra</string>
-    <string name="cfg_acess_off">il servizio di accessibilità del launcher è disattivato</string>
+    <string name="cfg_acess_off">il servizio di accessibilità di Sofaly è disattivato</string>
     <string name="cfg_versao">Versione di Sofaly</string>
     <string name="cfg_desconhecida">sconosciuta</string>
     <string name="cfg_depuracao">Debug wireless</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Sovrapposizione</string>
     <string name="rec_sobre_sem">senza: messaggi e abbinamento senza PC non appaiono sopra le app</string>
     <string name="rec_seguras">Impostazioni protette</string>
-    <string name="rec_seguras_sem">senza: niente cambio di DNS né riavvio automatico del servizio dei tasti e del debug wireless (solo con un PC o la shell del launcher)</string>
+    <string name="rec_seguras_sem">senza: niente cambio di DNS né riavvio automatico del servizio dei tasti e del debug wireless (solo con un PC o la shell di Sofaly)</string>
     <string name="rec_teclas">Servizio dei tasti</string>
     <string name="rec_teclas_sem">senza: HOME può aprire il launcher di Google e i tasti Netflix/YouTube non vengono riassegnati</string>
     <string name="rec_tudo">non manca nulla</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">App (ultimi 7 giorni)</string>
     <string name="diag_lendo">Lettura della cronologia delle app</string>
     <string name="diag_sem_perm">Nessun permesso per leggere i blocchi delle altre app</string>
-    <string name="diag_sem_perm_det">Il launcher si concede READ_LOGS e DUMP con la propria shell; attendi qualche minuto o riavvia la TV</string>
+    <string name="diag_sem_perm_det">Sofaly si concede READ_LOGS e DUMP con la propria shell; attendi qualche minuto o riavvia la TV</string>
     <string name="diag_nada">nulla registrato</string>
     <string name="diag_erros">Errori di Sofaly (registrati da Sofaly stessa)</string>
     <string name="diag_sem_erros">Nessun errore registrato</string>

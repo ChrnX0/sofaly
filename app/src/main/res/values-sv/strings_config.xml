@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Döljer profilen, kalendern och apparna du väljer</string>
     <string name="cl_apps_visita">Appar dolda i gästläge</string>
     <string name="cl_carregando_apps">Laddar appar…</string>
-    <string name="cl_vpn_nao_fixa">launchern fäster ingen VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly fäster ingen VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, alltid på</string>
     <string name="cl_vpn_precisa_dono">kräver att Sofaly är TV:ns ägare (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">installera en VPN-app som kan vara alltid på (t.ex. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">gick ut i går</string>
     <string name="cl_ci_venceu_ha">gick ut för %1$d dagar sedan</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
-    <string name="cl_vd_ja_dono">launchern är redan enhetens ägare</string>
-    <string name="cl_vd_sem_shell">det inbyggda skalet svarade inte (koppla det i Inställningar › System › Avancerat › Launcherns skal)</string>
+    <string name="cl_vd_ja_dono">Sofaly är redan enhetens ägare</string>
+    <string name="cl_vd_sem_shell">det inbyggda skalet svarade inte (koppla det i Inställningar › System › Avancerat › Sofalys skal)</string>
     <string name="cl_vd_usuario">Android tillät inte att användaren %1$s togs bort</string>
     <string name="cl_vd_mudou">Tv:ns användare har ändrats sedan du bekräftade (nu: %1$s). Inget togs bort; börja om.</string>
     <string name="cl_vd_google">Android tillät inte att Google pausades en stund</string>
     <string name="cl_vd_recusou">Android vägrade: %1$s</string>
     <string name="cl_vd_sem_resposta">inget svar</string>
-    <string name="cl_vd_pronto">klart: launchern är nu enhetens ägare</string>
+    <string name="cl_vd_pronto">klart: Sofaly är nu enhetens ägare</string>
     <string name="cl_vd_google_voltando">" (Google håller fortfarande på att komma tillbaka; självreparationen blir klar inom 10 min)"</string>
     <string name="cl_sono_titulo">Sömnljud</string>
     <string name="cl_sono_det">Spelas medan sovtimern går, tills tv:n stängs av</string>

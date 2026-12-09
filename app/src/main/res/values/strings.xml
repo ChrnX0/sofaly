@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">Sofaly shell (Wi-Fi ADB)</string>
     <string name="cfg_parear">Pair without a PC</string>
     <string name="cfg_parear_det">Opens the Android pairing screen with a Sofaly keypad on top</string>
-    <string name="cfg_acess_off">the launcher accessibility service is off</string>
+    <string name="cfg_acess_off">Sofaly accessibility service is off</string>
     <string name="cfg_versao">Sofaly version</string>
     <string name="cfg_desconhecida">unknown</string>
     <string name="cfg_depuracao">Wireless debugging</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlay</string>
     <string name="rec_sobre_sem">without it: notes and PC-free pairing do not show over apps</string>
     <string name="rec_seguras">Secure settings</string>
-    <string name="rec_seguras_sem">without it: no DNS change and no auto-restart of the key service and wireless debugging (only with a PC or the launcher shell)</string>
+    <string name="rec_seguras_sem">without it: no DNS change and no auto-restart of the key service and wireless debugging (only with a PC or Sofaly shell)</string>
     <string name="rec_teclas">Key service</string>
     <string name="rec_teclas_sem">without it: HOME may open the Google launcher and the Netflix/YouTube keys are not remapped</string>
     <string name="rec_tudo">nothing missing</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Apps (last 7 days)</string>
     <string name="diag_lendo">Reading the app history</string>
     <string name="diag_sem_perm">No permission to read other apps\' crashes</string>
-    <string name="diag_sem_perm_det">The launcher grants itself READ_LOGS and DUMP through its own shell; wait a few minutes or restart the TV</string>
+    <string name="diag_sem_perm_det">Sofaly grants itself READ_LOGS and DUMP through its own shell; wait a few minutes or restart the TV</string>
     <string name="diag_nada">nothing recorded</string>
     <string name="diag_erros">Sofaly errors (recorded by it)</string>
     <string name="diag_sem_erros">No errors recorded</string>

@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Elrejti a profilt, a naptárat és az Ön által kiválasztott alkalmazásokat</string>
     <string name="cl_apps_visita">Vendég módban rejtett alkalmazások</string>
     <string name="cl_carregando_apps">Alkalmazások betöltése…</string>
-    <string name="cl_vpn_nao_fixa">a launcher nem rögzít VPN-t</string>
+    <string name="cl_vpn_nao_fixa">a Sofaly nem rögzít VPN-t</string>
     <string name="cl_vpn_sempre_ativa">%1$s, mindig bekapcsolva</string>
     <string name="cl_vpn_precisa_dono">a Sofaly legyen a tévé tulajdonosa (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">telepíts egy mindig bekapcsolva tartható VPN-alkalmazást (pl. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">tegnap lejárt</string>
     <string name="cl_ci_venceu_ha">%1$d napja lejárt</string>
     <string name="cl_ci_formato_data">yyyy. MMM d.</string>
-    <string name="cl_vd_ja_dono">a launcher már a device owner</string>
-    <string name="cl_vd_sem_shell">a beépített shell nem válaszolt (párosítsa a Beállítások › Rendszer › Haladó › Launcher shell menüben)</string>
+    <string name="cl_vd_ja_dono">a Sofaly már a device owner</string>
+    <string name="cl_vd_sem_shell">a beépített shell nem válaszolt (párosítsa a Beállítások › Rendszer › Haladó › Sofaly shell menüben)</string>
     <string name="cl_vd_usuario">Az Android nem engedte eltávolítani a(z) %1$s felhasználót</string>
     <string name="cl_vd_mudou">A TV felhasználói megváltoztak a megerősítés óta (most: %1$s). Semmi sem lett eltávolítva; kezdje újra.</string>
     <string name="cl_vd_google">Az Android nem engedte egy pillanatra szüneteltetni a Google-t</string>
     <string name="cl_vd_recusou">Az Android elutasította: %1$s</string>
     <string name="cl_vd_sem_resposta">nincs válasz</string>
-    <string name="cl_vd_pronto">kész: a launcher most a device owner</string>
+    <string name="cl_vd_pronto">kész: a Sofaly most a device owner</string>
     <string name="cl_vd_google_voltando">" (a Google még visszajön; az önjavítás 10 percen belül befejeződik)"</string>
     <string name="cl_sono_titulo">Elalvós hang</string>
     <string name="cl_sono_det">Az alvásidőzítő futása alatt szól, amíg a tévé ki nem kapcsol</string>

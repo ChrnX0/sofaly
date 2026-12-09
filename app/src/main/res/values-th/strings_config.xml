@@ -123,7 +123,7 @@
     <string name="cl_visita_det">ซ่อนโปรไฟล์ ปฏิทิน และแอปที่คุณเลือก</string>
     <string name="cl_apps_visita">แอปที่ซ่อนในโหมดผู้เยี่ยมชม</string>
     <string name="cl_carregando_apps">กำลังโหลดแอป…</string>
-    <string name="cl_vpn_nao_fixa">Launcher ไม่ได้ตรึง VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly ไม่ได้ตรึง VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s เปิดตลอดเวลา</string>
     <string name="cl_vpn_precisa_dono">ต้องให้ Sofaly เป็นเจ้าของทีวี (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">ติดตั้งแอป VPN ที่เปิดไว้ตลอดเวลาได้ (เช่น WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">หมดอายุเมื่อวาน</string>
     <string name="cl_ci_venceu_ha">หมดอายุเมื่อ %1$d วันที่แล้ว</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
-    <string name="cl_vd_ja_dono">Launcher เป็น Device Owner อยู่แล้ว</string>
-    <string name="cl_vd_sem_shell">เชลล์ในตัวไม่ตอบสนอง (จับคู่ได้ใน การตั้งค่า › ระบบ › ขั้นสูง › เชลล์ของ Launcher)</string>
+    <string name="cl_vd_ja_dono">Sofaly เป็น Device Owner อยู่แล้ว</string>
+    <string name="cl_vd_sem_shell">เชลล์ในตัวไม่ตอบสนอง (จับคู่ได้ใน การตั้งค่า › ระบบ › ขั้นสูง › เชลล์ของ Sofaly)</string>
     <string name="cl_vd_usuario">Android ไม่อนุญาตให้ลบผู้ใช้ %1$s</string>
     <string name="cl_vd_mudou">ผู้ใช้ของทีวีเปลี่ยนไปตั้งแต่คุณยืนยัน (ตอนนี้: %1$s) ไม่มีอะไรถูกลบ เริ่มใหม่อีกครั้ง</string>
     <string name="cl_vd_google">Android ไม่อนุญาตให้หยุด Google ชั่วคราว</string>
     <string name="cl_vd_recusou">Android ปฏิเสธ: %1$s</string>
     <string name="cl_vd_sem_resposta">ไม่ตอบสนอง</string>
-    <string name="cl_vd_pronto">เรียบร้อย: ตอนนี้ Launcher เป็น Device Owner แล้ว</string>
+    <string name="cl_vd_pronto">เรียบร้อย: ตอนนี้ Sofaly เป็น Device Owner แล้ว</string>
     <string name="cl_vd_google_voltando">" (Google ยังกำลังกลับมา การซ่อมแซมตัวเองจะเสร็จภายใน 10 นาที)"</string>
     <string name="cl_sono_titulo">เสียงสำหรับนอนหลับ</string>
     <string name="cl_sono_det">เล่นขณะตั้งเวลาปิดเครื่องอยู่ จนกว่าทีวีจะปิด</string>

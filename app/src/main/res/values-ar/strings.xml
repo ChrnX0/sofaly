@@ -60,7 +60,7 @@
     <string name="rec_sobre">الظهور فوق التطبيقات</string>
     <string name="rec_sobre_sem">بدونه: الملاحظات والإقران بدون كمبيوتر لا تظهر فوق التطبيقات</string>
     <string name="rec_seguras">الإعدادات الآمنة</string>
-    <string name="rec_seguras_sem">بدونه: لا تغيير لـDNS ولا إعادة تشغيل تلقائية لخدمة الأزرار وتصحيح الأخطاء اللاسلكي (فقط بكمبيوتر أو صدفة المشغّل)</string>
+    <string name="rec_seguras_sem">بدونه: لا تغيير لـDNS ولا إعادة تشغيل تلقائية لخدمة الأزرار وتصحيح الأخطاء اللاسلكي (فقط بكمبيوتر أو صدفة Sofaly)</string>
     <string name="rec_teclas">خدمة الأزرار</string>
     <string name="rec_teclas_sem">بدونها: قد يفتح HOME مشغّل Google ولا يُعاد تعيين زرّي Netflix/YouTube</string>
     <string name="rec_tudo">لا شيء ناقص</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">التطبيقات (آخر 7 أيام)</string>
     <string name="diag_lendo">قراءة سجل التطبيقات</string>
     <string name="diag_sem_perm">لا يوجد إذن لقراءة أعطال التطبيقات الأخرى</string>
-    <string name="diag_sem_perm_det">المشغّل يمنح نفسه READ_LOGS وDUMP عبر صدفته الخاصة؛ انتظر بضع دقائق أو أعد تشغيل التلفزيون</string>
+    <string name="diag_sem_perm_det">Sofaly يمنح نفسه READ_LOGS وDUMP عبر صدفته الخاصة؛ انتظر بضع دقائق أو أعد تشغيل التلفزيون</string>
     <string name="diag_nada">لا شيء مسجّل</string>
     <string name="diag_erros">أخطاء Sofaly (سجّلها بنفسه)</string>
     <string name="diag_sem_erros">لا أخطاء مسجّلة</string>

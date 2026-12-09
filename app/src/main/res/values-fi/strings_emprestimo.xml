@@ -11,7 +11,7 @@
     <string name="emp_plano">Osa maksullisia tilauksia.</string>
     <string name="emp_negar">Hylkää</string>
     <string name="emp_permitir">Salli aina</string>
-    <string name="emp_pedido_titulo">Sallitaanko sovelluksen %1$s käyttää launcherin järjestelmävaltuuksia?</string>
+    <string name="emp_pedido_titulo">Sallitaanko sovelluksen %1$s käyttää Sofaly-sovelluksen järjestelmävaltuuksia?</string>
     <string name="emp_pedido_texto">Sovellus voi tehdä sen, mitä adb tekee: asentaa ja poistaa sovelluksia, muuttaa järjestelmäasetuksia ja muuta. Salli vain sovellukset, joihin luotat. Voit perua sen myöhemmin verkkopaneelissa.</string>
     <string name="emp_pin_titulo">Paneelin PIN sallimiseen</string>
     <string name="emp_sem_pin">Aseta ensin paneelin PIN (Asetukset, Verkkopaneeli).</string>
@@ -20,10 +20,10 @@
     <string name="emd_titulo_det">Antaa Dhizukua varten tehtyjen sovellusten käyttää tämän television omistajan oikeuksia. Jokainen sovellus kysyy televisiossa PIN-koodilla. Valinnalla “Salli” mikään ei voi poistaa Sofalyä omistajana tai tyhjentää televisiota; valinnalla “Täydet oikeudet” voi.</string>
     <string name="emd_ligado">Päällä</string>
     <string name="emd_sem_dono">Sofaly ei ole tämän TV:n omistaja (Device Owner), joten lainattavaa ei ole.</string>
-    <string name="emd_pedido_titulo">Sallitaanko sovelluksen %1$s käyttää launcherin omistajan hallintaa?</string>
-    <string name="emd_pedido_texto">”Salli”-valinnalla sovellus voi piilottaa ja estää sovelluksia ja muuttaa TV:n käyttöoikeuksia ja sääntöjä, mutta ei koskaan poistaa launcheria omistajana tai tyhjentää TV:tä. ”Täysi valta” antaa sovelluksen toimia launcherina ja lukea sen tietoja: vain sovelluksille, joihin luotat täysin. Voit perua sen verkkopaneelissa. ”Täydellä vallalla” sovellus voi tehdä kaiken, minkä launcher voi, jopa tyhjentää TV:n.</string>
+    <string name="emd_pedido_titulo">Sallitaanko sovelluksen %1$s käyttää Sofaly-sovelluksen omistajan hallintaa?</string>
+    <string name="emd_pedido_texto">”Salli”-valinnalla sovellus voi piilottaa ja estää sovelluksia ja muuttaa TV:n käyttöoikeuksia ja sääntöjä, mutta ei koskaan poistaa Sofaly-sovellusta omistajana tai tyhjentää TV:tä. ”Täysi valta” antaa sovelluksen toimia Sofaly-sovelluksena ja lukea sen tietoja: vain sovelluksille, joihin luotat täysin. Voit perua sen verkkopaneelissa. ”Täydellä vallalla” sovellus voi tehdä kaiken, minkä Sofaly voi, jopa tyhjentää TV:n.</string>
     <string name="emd_total">Täysi valta</string>
-    <string name="emd_pin_total">TÄYSI VALTA: sovellus voi tehdä kaiken, minkä launcher voi, jopa tyhjentää TV:n. Paneelin PIN</string>
+    <string name="emd_pin_total">TÄYSI VALTA: sovellus voi tehdä kaiken, minkä Sofaly voi, jopa tyhjentää TV:n. Paneelin PIN</string>
     <string name="emp_so_controle">Vain TV:n kaukosäätimen näppäin voi vahvistaa tämän.</string>
     <string name="emp_adb_pin_titulo">Korvataanko paneelin PIN?</string>
     <string name="emp_adb_pin_texto">adb:n kautta lähetetty komento haluaa korvata paneelin PIN-koodin. Salli vain, jos lähetit sen itse.</string>

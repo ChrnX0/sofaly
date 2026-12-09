@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Oculta el perfil, el calendario y las apps que elijas</string>
     <string name="cl_apps_visita">Apps ocultas en modo invitado</string>
     <string name="cl_carregando_apps">Cargando apps…</string>
-    <string name="cl_vpn_nao_fixa">el launcher no fija ninguna VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly no fija ninguna VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, siempre activa</string>
     <string name="cl_vpn_precisa_dono">necesita a Sofaly como propietario de la TV (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">instala una app de VPN que pueda estar siempre activa (p. ej., WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">venció ayer</string>
     <string name="cl_ci_venceu_ha">venció hace %1$d días</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
-    <string name="cl_vd_ja_dono">el launcher ya es el device owner</string>
-    <string name="cl_vd_sem_shell">el shell propio no respondió (vincúlalo en Ajustes › Sistema › Avanzado › Shell del launcher)</string>
+    <string name="cl_vd_ja_dono">Sofaly ya es el device owner</string>
+    <string name="cl_vd_sem_shell">el shell propio no respondió (vincúlalo en Ajustes › Sistema › Avanzado › Shell de Sofaly)</string>
     <string name="cl_vd_usuario">Android no permitió quitar el usuario %1$s</string>
     <string name="cl_vd_mudou">Los usuarios de la TV cambiaron después de confirmar (ahora: %1$s). No se quitó nada; empieza de nuevo.</string>
     <string name="cl_vd_google">Android no permitió pausar Google un momento</string>
     <string name="cl_vd_recusou">Android se negó: %1$s</string>
     <string name="cl_vd_sem_resposta">sin respuesta</string>
-    <string name="cl_vd_pronto">listo: el launcher ahora es el device owner</string>
+    <string name="cl_vd_pronto">listo: Sofaly ahora es el device owner</string>
     <string name="cl_vd_google_voltando">" (Google aún está volviendo; la autorreparación termina en 10 min)"</string>
     <string name="cl_sono_titulo">Sonido para dormir</string>
     <string name="cl_sono_det">Suena mientras corre el temporizador de sueño, hasta que se apague la TV</string>

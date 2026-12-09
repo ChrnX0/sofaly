@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">Shell của Sofaly (ADB qua Wi-Fi)</string>
     <string name="cfg_parear">Ghép nối không cần PC</string>
     <string name="cfg_parear_det">Mở màn hình ghép nối của Android với bàn phím số của Sofaly ở trên</string>
-    <string name="cfg_acess_off">dịch vụ hỗ trợ tiếp cận của launcher đang tắt</string>
+    <string name="cfg_acess_off">dịch vụ hỗ trợ tiếp cận của Sofaly đang tắt</string>
     <string name="cfg_versao">Phiên bản Sofaly</string>
     <string name="cfg_desconhecida">không rõ</string>
     <string name="cfg_depuracao">Gỡ lỗi không dây</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Hiển thị trên ứng dụng khác</string>
     <string name="rec_sobre_sem">thiếu nó: ghi chú và ghép nối không cần PC không hiện trên ứng dụng</string>
     <string name="rec_seguras">Cài đặt bảo mật</string>
-    <string name="rec_seguras_sem">thiếu nó: không đổi được DNS và không tự khởi động lại dịch vụ phím và gỡ lỗi không dây (chỉ với PC hoặc shell của launcher)</string>
+    <string name="rec_seguras_sem">thiếu nó: không đổi được DNS và không tự khởi động lại dịch vụ phím và gỡ lỗi không dây (chỉ với PC hoặc shell của Sofaly)</string>
     <string name="rec_teclas">Dịch vụ phím</string>
     <string name="rec_teclas_sem">thiếu nó: HOME có thể mở launcher của Google và phím Netflix/YouTube không được gán lại</string>
     <string name="rec_tudo">không thiếu gì</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Ứng dụng (7 ngày qua)</string>
     <string name="diag_lendo">Đang đọc lịch sử ứng dụng</string>
     <string name="diag_sem_perm">Không có quyền đọc lỗi của ứng dụng khác</string>
-    <string name="diag_sem_perm_det">Launcher tự cấp quyền READ_LOGS và DUMP qua shell riêng; hãy đợi vài phút hoặc khởi động lại TV</string>
+    <string name="diag_sem_perm_det">Sofaly tự cấp quyền READ_LOGS và DUMP qua shell riêng; hãy đợi vài phút hoặc khởi động lại TV</string>
     <string name="diag_nada">không có ghi nhận nào</string>
     <string name="diag_erros">Lỗi của Sofaly (do chính Sofaly ghi)</string>
     <string name="diag_sem_erros">Không có lỗi nào được ghi</string>

@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Esconde o perfil, a agenda e os apps que você escolher</string>
     <string name="cl_apps_visita">Apps escondidos no modo visita</string>
     <string name="cl_carregando_apps">Carregando os apps…</string>
-    <string name="cl_vpn_nao_fixa">o launcher não fixa VPN</string>
+    <string name="cl_vpn_nao_fixa">o Sofaly não fixa VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, sempre ativa</string>
     <string name="cl_vpn_precisa_dono">precisa do Sofaly como dono da TV (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">instale um app de VPN que possa ficar sempre ativa (ex.: WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">venceu ontem</string>
     <string name="cl_ci_venceu_ha">venceu há %1$d dias</string>
     <string name="cl_ci_formato_data">dd/MM/yyyy</string>
-    <string name="cl_vd_ja_dono">o launcher já é o dono do aparelho</string>
-    <string name="cl_vd_sem_shell">o shell próprio não respondeu (pareie em Configurações › Sistema › Avançado › Shell do launcher)</string>
+    <string name="cl_vd_ja_dono">o Sofaly já é o dono do aparelho</string>
+    <string name="cl_vd_sem_shell">o shell próprio não respondeu (pareie em Configurações › Sistema › Avançado › Shell do Sofaly)</string>
     <string name="cl_vd_usuario">o Android não deixou remover o usuário %1$s</string>
     <string name="cl_vd_mudou">Os usuários da TV mudaram depois da confirmação (agora: %1$s). Nada foi removido; comece de novo.</string>
     <string name="cl_vd_google">o Android não deixou desativar o Google por um instante</string>
     <string name="cl_vd_recusou">o Android recusou: %1$s</string>
     <string name="cl_vd_sem_resposta">sem resposta</string>
-    <string name="cl_vd_pronto">pronto: o launcher é o dono do aparelho</string>
+    <string name="cl_vd_pronto">pronto: o Sofaly é o dono do aparelho</string>
     <string name="cl_vd_google_voltando">" (o Google ainda está voltando; a autocura termina em até 10 min)"</string>
     <string name="cl_sono_titulo">Som para dormir</string>
     <string name="cl_sono_det">Toca enquanto o timer de sono está rodando, até a TV desligar</string>

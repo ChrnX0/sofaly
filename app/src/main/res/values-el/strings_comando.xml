@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">την πρόγνωση</string>
     <string name="cc_tela_agenda">το ημερολόγιο</string>
     <string name="cc_tela_despertador">τα ξυπνητήρια</string>
-    <string name="cc_tela_configuracoes">τις ρυθμίσεις του launcher</string>
+    <string name="cc_tela_configuracoes">τις ρυθμίσεις του Sofaly</string>
     <string name="cc_tela_inicio">την αρχική οθόνη</string>
     <string name="cc_confirme_na_tv">%1$s: επιβεβαιώστε με OK στην τηλεόραση</string>
     <string name="cc_nao_fiz">%1$s: δεν έγινε (%2$s)</string>

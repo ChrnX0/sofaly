@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Skryje profil, kalendář a aplikace, které vyberete</string>
     <string name="cl_apps_visita">Aplikace skryté v režimu pro hosty</string>
     <string name="cl_carregando_apps">Načítají se aplikace…</string>
-    <string name="cl_vpn_nao_fixa">launcher nepřipíná VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly nepřipíná VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, vždy zapnutá</string>
     <string name="cl_vpn_precisa_dono">vyžaduje Sofaly jako vlastníka televize (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">nainstalujte aplikaci VPN, která může být vždy zapnutá (např. WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">vypršelo včera</string>
     <string name="cl_ci_venceu_ha">vypršelo před %1$d dny</string>
     <string name="cl_ci_formato_data">d. M. yyyy</string>
-    <string name="cl_vd_ja_dono">launcher už je vlastníkem zařízení</string>
-    <string name="cl_vd_sem_shell">vestavěný shell neodpověděl (spárujte ho v Nastavení › Systém › Pokročilé › Shell launcheru)</string>
+    <string name="cl_vd_ja_dono">Sofaly už je vlastníkem zařízení</string>
+    <string name="cl_vd_sem_shell">vestavěný shell neodpověděl (spárujte ho v Nastavení › Systém › Pokročilé › Shell Sofaly)</string>
     <string name="cl_vd_usuario">Android nepovolil odebrat uživatele %1$s</string>
     <string name="cl_vd_mudou">Uživatelé televizoru se od vašeho potvrzení změnili (nyní: %1$s). Nic nebylo odebráno; začněte znovu.</string>
     <string name="cl_vd_google">Android nepovolil na chvíli pozastavit Google</string>
     <string name="cl_vd_recusou">Android odmítl: %1$s</string>
     <string name="cl_vd_sem_resposta">bez odpovědi</string>
-    <string name="cl_vd_pronto">hotovo: launcher je nyní vlastníkem zařízení</string>
+    <string name="cl_vd_pronto">hotovo: Sofaly je nyní vlastníkem zařízení</string>
     <string name="cl_vd_google_voltando">" (Google se ještě vrací; samooprava skončí do 10 min)"</string>
     <string name="cl_sono_titulo">Zvuk na spaní</string>
     <string name="cl_sono_det">Hraje během časovače spánku, dokud se televize nevypne</string>

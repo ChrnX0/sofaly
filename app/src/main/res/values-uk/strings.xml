@@ -38,7 +38,7 @@
     <string name="cfg_sec_shizuku">Оболонка Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">Сполучення без ПК</string>
     <string name="cfg_parear_det">Відкриває екран сполучення Android з клавіатурою Sofaly поверх</string>
-    <string name="cfg_acess_off">службу доступності лаунчера вимкнено</string>
+    <string name="cfg_acess_off">службу доступності Sofaly вимкнено</string>
     <string name="cfg_versao">Версія Sofaly</string>
     <string name="cfg_desconhecida">невідомо</string>
     <string name="cfg_depuracao">Бездротове налагодження</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Накладання</string>
     <string name="rec_sobre_sem">без цього: нотатки й сполучення без ПК не з\'являються поверх застосунків</string>
     <string name="rec_seguras">Захищені налаштування</string>
-    <string name="rec_seguras_sem">без цього: не можна змінити DNS і немає автоперезапуску служби клавіш і бездротового налагодження (лише з ПК або оболонкою лаунчера)</string>
+    <string name="rec_seguras_sem">без цього: не можна змінити DNS і немає автоперезапуску служби клавіш і бездротового налагодження (лише з ПК або оболонкою Sofaly)</string>
     <string name="rec_teclas">Служба клавіш</string>
     <string name="rec_teclas_sem">без цього: HOME може відкрити лаунчер Google, а клавіші Netflix/YouTube не перепризначаються</string>
     <string name="rec_tudo">нічого не бракує</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Застосунки (останні 7 днів)</string>
     <string name="diag_lendo">Читання історії застосунків</string>
     <string name="diag_sem_perm">Немає дозволу читати збої інших застосунків</string>
-    <string name="diag_sem_perm_det">Лаунчер сам надає собі READ_LOGS і DUMP через власну оболонку; зачекайте кілька хвилин або перезапустіть телевізор</string>
+    <string name="diag_sem_perm_det">Sofaly сам надає собі READ_LOGS і DUMP через власну оболонку; зачекайте кілька хвилин або перезапустіть телевізор</string>
     <string name="diag_nada">нічого не записано</string>
     <string name="diag_erros">Помилки Sofaly (записані самою Sofaly)</string>
     <string name="diag_sem_erros">Помилок не записано</string>

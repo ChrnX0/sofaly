@@ -11,7 +11,7 @@
     <string name="emp_plano">유료 요금제에 포함됩니다.</string>
     <string name="emp_negar">거부</string>
     <string name="emp_permitir">항상 허용</string>
-    <string name="emp_pedido_titulo">%1$s에서 런처의 시스템 권한을 사용하도록 허용할까요?</string>
+    <string name="emp_pedido_titulo">%1$s에서 Sofaly의 시스템 권한을 사용하도록 허용할까요?</string>
     <string name="emp_pedido_texto">앱이 adb처럼 앱 설치와 삭제, 시스템 설정 변경 등을 할 수 있게 됩니다. 신뢰하는 앱만 허용하세요. 나중에 웹 패널에서 취소할 수 있습니다.</string>
     <string name="emp_pin_titulo">허용하려면 패널 PIN</string>
     <string name="emp_sem_pin">먼저 패널 PIN을 설정하세요 (설정, 웹 패널).</string>
@@ -19,10 +19,10 @@
     <string name="emd_titulo_det">Dhizuku용으로 만든 앱이 이 TV의 소유자 권한을 쓰게 해 줍니다. 각 앱은 TV에서 PIN으로 확인을 요청합니다. “허용”에서는 어떤 앱도 Sofaly를 소유자에서 빼거나 TV를 초기화할 수 없지만, “전체 권한”에서는 할 수 있습니다.</string>
     <string name="emd_ligado">켬</string>
     <string name="emd_sem_dono">Sofaly가 이 TV의 소유자(Device Owner)가 아니므로 빌려줄 것이 없습니다.</string>
-    <string name="emd_pedido_titulo">%1$s에서 런처의 소유자 권한을 사용하도록 허용할까요?</string>
-    <string name="emd_pedido_texto">“허용”하면 앱이 앱을 숨기거나 차단하고 TV의 권한과 규칙을 바꿀 수 있지만, 런처를 소유자에서 제거하거나 TV를 초기화할 수는 없습니다. “전체 권한”은 앱이 런처로 실행되어 데이터를 읽게 합니다. 완전히 신뢰하는 앱에만 사용하세요. 웹 패널에서 취소할 수 있습니다. “전체 권한” 앱은 런처가 할 수 있는 모든 일을 할 수 있으며 TV 초기화도 가능합니다.</string>
+    <string name="emd_pedido_titulo">%1$s에서 Sofaly의 소유자 권한을 사용하도록 허용할까요?</string>
+    <string name="emd_pedido_texto">“허용”하면 앱이 앱을 숨기거나 차단하고 TV의 권한과 규칙을 바꿀 수 있지만, Sofaly를 소유자에서 제거하거나 TV를 초기화할 수는 없습니다. “전체 권한”은 앱이 Sofaly로 실행되어 데이터를 읽게 합니다. 완전히 신뢰하는 앱에만 사용하세요. 웹 패널에서 취소할 수 있습니다. “전체 권한” 앱은 Sofaly가 할 수 있는 모든 일을 할 수 있으며 TV 초기화도 가능합니다.</string>
     <string name="emd_total">전체 권한</string>
-    <string name="emd_pin_total">전체 권한: 앱이 런처가 할 수 있는 모든 일을 할 수 있으며 TV 초기화도 가능합니다. 패널 PIN</string>
+    <string name="emd_pin_total">전체 권한: 앱이 Sofaly가 할 수 있는 모든 일을 할 수 있으며 TV 초기화도 가능합니다. 패널 PIN</string>
     <string name="emp_so_controle">TV 리모컨의 버튼으로만 확인할 수 있습니다.</string>
     <string name="emp_adb_pin_titulo">패널 PIN을 바꿀까요?</string>
     <string name="emp_adb_pin_texto">adb로 보낸 명령이 패널 PIN을 바꾸려고 합니다. 직접 보낸 경우에만 허용하세요.</string>

@@ -11,7 +11,7 @@
     <string name="emp_plano">Teil der kostenpflichtigen Pläne.</string>
     <string name="emp_negar">Ablehnen</string>
     <string name="emp_permitir">Immer erlauben</string>
-    <string name="emp_pedido_titulo">%1$s erlauben, die Systemrechte des Launchers zu nutzen?</string>
+    <string name="emp_pedido_titulo">%1$s erlauben, die Systemrechte von Sofaly zu nutzen?</string>
     <string name="emp_pedido_texto">Die App kann dann tun, was adb tut: Apps installieren und entfernen, Systemeinstellungen ändern und mehr. Erlaube nur Apps, denen du vertraust. Du kannst es später im Web-Panel widerrufen.</string>
     <string name="emp_pin_titulo">Panel-PIN zum Erlauben</string>
     <string name="emp_sem_pin">Lege zuerst die Panel-PIN fest (Einstellungen, Web-Panel).</string>
@@ -19,10 +19,10 @@
     <string name="emd_titulo_det">Erlaubt Apps für Dhizuku, die Eigentümerrechte dieses Fernsehers zu nutzen. Jede App fragt auf dem Fernseher, mit der PIN. Mit „Erlauben“ kann keine Sofaly als Eigentümer entfernen oder den Fernseher löschen; mit „Volle Macht“ schon.</string>
     <string name="emd_ligado">An</string>
     <string name="emd_sem_dono">Sofaly ist nicht der Eigentümer (Device Owner) dieses Fernsehers, es gibt also nichts auszuleihen.</string>
-    <string name="emd_pedido_titulo">%1$s erlauben, die Eigentümerkontrolle des Launchers zu nutzen?</string>
-    <string name="emd_pedido_texto">Mit „Erlauben“ kann die App Apps ausblenden und sperren und die Berechtigungen und Regeln des Fernsehers ändern, aber nie den Launcher als Eigentümer entfernen oder den Fernseher löschen. „Volle Macht“ lässt die App als Launcher laufen und seine Daten lesen: nur für Apps, denen du voll vertraust. Du kannst es im Web-Panel widerrufen. Mit „Volle Macht“ kann die App alles, was der Launcher kann, sogar den Fernseher löschen.</string>
+    <string name="emd_pedido_titulo">%1$s erlauben, die Eigentümerkontrolle von Sofaly zu nutzen?</string>
+    <string name="emd_pedido_texto">Mit „Erlauben“ kann die App Apps ausblenden und sperren und die Berechtigungen und Regeln des Fernsehers ändern, aber nie den Sofaly als Eigentümer entfernen oder den Fernseher löschen. „Volle Macht“ lässt die App als Sofaly laufen und seine Daten lesen: nur für Apps, denen du voll vertraust. Du kannst es im Web-Panel widerrufen. Mit „Volle Macht“ kann die App alles, was Sofaly kann, sogar den Fernseher löschen.</string>
     <string name="emd_total">Volle Macht</string>
-    <string name="emd_pin_total">VOLLE MACHT: Die App kann alles, was der Launcher kann, sogar den Fernseher löschen. Panel-PIN</string>
+    <string name="emd_pin_total">VOLLE MACHT: Die App kann alles, was Sofaly kann, sogar den Fernseher löschen. Panel-PIN</string>
     <string name="emp_so_controle">Nur eine Taste der Fernbedienung des Fernsehers kann das bestätigen.</string>
     <string name="emp_adb_pin_titulo">Panel-PIN ersetzen?</string>
     <string name="emp_adb_pin_texto">Ein über adb gesendeter Befehl will die Panel-PIN ersetzen. Erlaube es nur, wenn du ihn selbst gesendet hast.</string>

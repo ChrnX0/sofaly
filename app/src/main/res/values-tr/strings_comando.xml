@@ -20,7 +20,7 @@
     <string name="cc_tela_previsao">hava tahmini</string>
     <string name="cc_tela_agenda">takvim</string>
     <string name="cc_tela_despertador">alarmlar</string>
-    <string name="cc_tela_configuracoes">launcher ayarları</string>
+    <string name="cc_tela_configuracoes">Sofaly ayarları</string>
     <string name="cc_tela_inicio">ana ekran</string>
     <string name="cc_confirme_na_tv">%1$s: TV’de OK ile onaylayın</string>
     <string name="cc_nao_fiz">%1$s: yapılmadı (%2$s)</string>

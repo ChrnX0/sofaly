@@ -123,7 +123,7 @@
     <string name="cl_visita_det">Скрывает профиль, календарь и приложения, которые вы выберете</string>
     <string name="cl_apps_visita">Приложения, скрытые в гостевом режиме</string>
     <string name="cl_carregando_apps">Загрузка приложений…</string>
-    <string name="cl_vpn_nao_fixa">лаунчер не закрепляет VPN</string>
+    <string name="cl_vpn_nao_fixa">Sofaly не закрепляет VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, всегда включена</string>
     <string name="cl_vpn_precisa_dono">нужен Sofaly как владелец телевизора (Device Owner)</string>
     <string name="cl_vpn_nenhuma_instalada">установите VPN-приложение, которое может быть всегда включено (например, WireGuard)</string>
@@ -238,14 +238,14 @@
     <string name="cl_ci_venceu_ontem">истёк вчера</string>
     <string name="cl_ci_venceu_ha">истёк %1$d дн. назад</string>
     <string name="cl_ci_formato_data">d MMM yyyy</string>
-    <string name="cl_vd_ja_dono">лаунчер уже владелец устройства</string>
-    <string name="cl_vd_sem_shell">встроенная оболочка не ответила (выполните сопряжение в Настройки › Система › Расширенные › Оболочка лаунчера)</string>
+    <string name="cl_vd_ja_dono">Sofaly уже владелец устройства</string>
+    <string name="cl_vd_sem_shell">встроенная оболочка не ответила (выполните сопряжение в Настройки › Система › Расширенные › Оболочка Sofaly)</string>
     <string name="cl_vd_usuario">Android не позволил удалить пользователя %1$s</string>
     <string name="cl_vd_mudou">Пользователи телевизора изменились после подтверждения (сейчас: %1$s). Ничего не удалено; начните заново.</string>
     <string name="cl_vd_google">Android не позволил ненадолго приостановить Google</string>
     <string name="cl_vd_recusou">Android отказал: %1$s</string>
     <string name="cl_vd_sem_resposta">нет ответа</string>
-    <string name="cl_vd_pronto">готово: лаунчер теперь владелец устройства</string>
+    <string name="cl_vd_pronto">готово: Sofaly теперь владелец устройства</string>
     <string name="cl_vd_google_voltando">" (Google ещё восстанавливается; самовосстановление завершится в течение 10 мин)"</string>
     <string name="cl_sono_titulo">Звук для сна</string>
     <string name="cl_sono_det">Играет, пока работает таймер сна, до выключения телевизора</string>
