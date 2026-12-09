@@ -204,7 +204,7 @@ internal fun VodActivity.talvezLegendaAuto(t: Tracks) {
 /** Proposta 3: legenda de um add-on no idioma da TV. true = achou e vai usar. Bloqueia: chamar fora da thread da tela. */
 internal fun VodActivity.legendaDeAddon(k: String, tipo: String, id: String): Boolean {
     val (nome, texto) = runCatching { AddonsTv.legendaPara(this, tipo, id, idiomaTv) }.getOrNull() ?: return false
-    val f = LegendaBaixar.gravarDeAddon(this, k, texto)
+    val f = runCatching { LegendaBaixar.gravarDeAddon(this, k, texto) }.getOrNull() ?: return false   // disco cheio: sem legenda, sem aviso falso
     tela.post {
         if (isDestroyed || chave != k || legendaArquivo != null) return@post
         legendaArquivo = f; legendaTraduzida = false; atrasoLegenda = 0; atrasoManual = false; acertosAuto = 0
