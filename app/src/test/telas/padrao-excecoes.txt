@@ -3,3 +3,8 @@
 # BluetoothValidationActivity não é nossa: vem de uma biblioteca no manifesto juntado e só mostra o nome do app num
 # título de 14 sp com o tema da biblioteca. Não temos o código dela para mudar a cor.
 /BluetoothValidationActivity: (CONTRASTE|TEXTO CORTADO)
+# PORTUGUÊS NO TEXTO nas telas com dados (TelasComDadosTest, chave da tela em minúsculas, ex. en/filmes): os dados de
+# teste imitam catálogos de provedores brasileiros (títulos de filmes, nomes de rádios e canais), que chegam de fora em
+# português mesmo com a TV em outro idioma; não é texto nosso. As telas do manifesto (AuditoriaTelasTest, nome de classe
+# com maiúscula) continuam sem exceção.
+^[a-z-]+/[a-z0-9_-]+: PORTUGUÊS NO TEXTO
