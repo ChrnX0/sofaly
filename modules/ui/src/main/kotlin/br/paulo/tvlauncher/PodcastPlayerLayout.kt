@@ -38,7 +38,7 @@ import br.paulo.tvlauncher.listen.CapaOuvir
  */
 internal fun PodcastPlayerActivity.veusProntos(): android.graphics.drawable.Drawable {
     fun noite(a: Int) = (a shl 24) or (br.paulo.tvlauncher.DesignTokens.NIGHT and 0xFFFFFF)
-    val b = br.paulo.tvlauncher.image.Images.create("PodcastPlayerActivity", VEU_L, VEU_A, android.graphics.Bitmap.Config.ARGB_8888)
+    val b = br.paulo.tvlauncher.image.Images.create("PodcastPlayerLayout", VEU_L, VEU_A, android.graphics.Bitmap.Config.ARGB_8888)
     val c = Canvas(b)
     GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(noite(0x88), noite(0xCC), noite(0xE6)))
         .apply { setBounds(0, 0, VEU_L, VEU_A) }.draw(c)
