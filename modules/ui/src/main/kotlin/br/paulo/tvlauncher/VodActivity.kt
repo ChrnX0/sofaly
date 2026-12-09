@@ -26,8 +26,6 @@ import br.paulo.tvlauncher.alarm.Cronometros
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.input.SpeechTap
-import br.paulo.tvlauncher.observer.MedidasTv
-import br.paulo.tvlauncher.observer.Placar
 import br.paulo.tvlauncher.player.AberturaProntaTv
 import br.paulo.tvlauncher.player.AberturaSerie
 import br.paulo.tvlauncher.player.AddonsProtocolo
@@ -36,7 +34,6 @@ import br.paulo.tvlauncher.player.Capitulos
 import br.paulo.tvlauncher.player.Conforto
 import br.paulo.tvlauncher.player.ConfortoRegras
 import br.paulo.tvlauncher.player.CortinaVideo
-import br.paulo.tvlauncher.player.EpisodeSegments
 import br.paulo.tvlauncher.player.Filme
 import br.paulo.tvlauncher.player.FimDoVideo
 import br.paulo.tvlauncher.player.VodSettings
@@ -73,18 +70,19 @@ import br.paulo.tvlauncher.player.VodLoadPolicy
 import br.paulo.tvlauncher.player.acharAoLado
 import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.player.buscaLegenda
+import br.paulo.tvlauncher.player.contagemDoProximo
 import br.paulo.tvlauncher.player.esconderPilula
+import br.paulo.tvlauncher.player.medirTrecho
+import br.paulo.tvlauncher.player.mostrarBarra
+import br.paulo.tvlauncher.player.posicionarLegenda
+import br.paulo.tvlauncher.player.vigiaDaAbertura
 import br.paulo.tvlauncher.player.item
-import br.paulo.tvlauncher.player.mostrarProximo
 import br.paulo.tvlauncher.player.pintarLegenda
-import br.paulo.tvlauncher.player.pintarProximo
 import br.paulo.tvlauncher.player.prepararProximo
 import br.paulo.tvlauncher.player.recarregarComLegenda
 import br.paulo.tvlauncher.player.rotuloAtraso
 import br.paulo.tvlauncher.player.salvar
-import br.paulo.tvlauncher.player.terminar
 import br.paulo.tvlauncher.player.vigiarAbertura
-import java.util.Locale
 import br.paulo.tvlauncher.player.JuntoNoPlayer
 import br.paulo.tvlauncher.player.atualizarBarra
 import br.paulo.tvlauncher.player.buscarAberturaPronta
@@ -189,7 +187,7 @@ class VodActivity : Activity() {
         fun comCortina(i: Intent, imagem: String?, linha: String, titulo: String): Intent =
             i.putExtra(EXTRA_CORTINA_IMAGEM, imagem).putExtra(EXTRA_CORTINA_LINHA, linha).putExtra(EXTRA_CORTINA_TITULO, titulo)
         private const val SALVAR_MS = 15_000L
-        private const val ESCONDER_MS = 4_000L
+        internal const val ESCONDER_MS = 4_000L
 
         fun abrir(ctx: Context, tipo: String, fonteId: String, id: String, extensao: String, titulo: String, doComeco: Boolean = false,
                   busca: LegendaExterna.Busca? = null, mexer: (Intent) -> Intent = { it }) {
@@ -301,6 +299,8 @@ class VodActivity : Activity() {
         override fun run() { vigiarLegenda(); tela.postDelayed(this, 5_000) }
     }
     internal lateinit var legenda: TextView
+    /** lateinit só se confere dentro da classe; as extensões (VodPlayback.kt) perguntam aqui. */
+    internal val legendaPronta: Boolean get() = ::legenda.isInitialized
     internal lateinit var legendaImg: LegendaImagem.Vista   // PGS, VobSub, DVB e ASS (libass): legenda que chega como imagem
     // Jellyfin, Emby ou Plex: a quem contar onde parou (é assim que o "Continuar assistindo" deles anda).
     internal var relato: FontesMidia.Relato? = null
@@ -340,7 +340,7 @@ class VodActivity : Activity() {
     internal var perdidos = 0
     // Medidas do player (proposta C, item 14): primeiro quadro, travadas e quadros perdidos (Cronometros.SessaoVod).
     internal val medida = Cronometros.SessaoVod()
-    private var perdidosMedidos = 0
+    internal var perdidosMedidos = 0
     // Ideia 24: abertura marcada na série (AberturaSerie) e a pílula "Pular abertura · OK".
     internal var serie = false              // episódio aberto pela tela de séries (com a chave da série)
     /** Elevação 6.4: o que a pessoa escolheu para esta série (legenda, velocidade, atraso da legenda). */
@@ -637,43 +637,11 @@ class VodActivity : Activity() {
 
     internal var junto: JuntoNoPlayer? = null
 
-    // ---------------------------------------------------------------- ideia 24: pular abertura
+    // ---------------------------------------------------------------- ideia 24: pular abertura (player/VodSkipAndSync.kt)
 
-    internal val vigiaAbertura: Runnable = object : Runnable {
-        override fun run() {
-            val p = player ?: return
-            val pos = p.currentPosition
-            val dur = p.duration.takeIf { it != C.TIME_UNSET } ?: 0L
-            val creditos = if (proximoContagem >= 0 && !desligarAoFim) EpisodeSegments.inicioCreditos(creditosBanco, capitulos, dur) else null
-            if (EpisodeSegments.mostrarProximo(creditos, pos, dur)) {
-                if (!proximoDispensado && !pilulaProximo) mostrarProximo()
-            } else {
-                if (pilulaProximo) esconderPilula()
-                proximoDispensado = false   // saiu dos créditos (voltou no filme): pode oferecer de novo
-                val m = if (serie || aberturaDoArquivo) EpisodeSegments.pularAgora(resumo, abertura, pos) else null
-                if (m == null) { avisouPulo = false; avisadoTrecho = -1L; if (pularPara >= 0) esconderPilula() }
-                else if (avisadoTrecho != m.fim) {
-                    // uma vez por trecho: some depois de 8 s e só volta quando entrar em outro trecho
-                    avisouPulo = true; avisadoTrecho = m.fim; pularPara = m.fim
-                    pilulaPular.text = getString(if (m === resumo) R.string.seg_pular_resumo else R.string.abertura_pular)
-                    pilulaPular.visibility = View.VISIBLE
-                    tela.removeCallbacks(esconderPilulaDepois); tela.postDelayed(esconderPilulaDepois, AberturaSerie.AVISO_MS)
-                }
-            }
-            tela.postDelayed(this, 500)
-        }
-    }
+    internal val vigiaAbertura: Runnable = vigiaDaAbertura()
 
-    internal val contaProximo: Runnable = object : Runnable {
-        override fun run() {
-            if (!pilulaProximo || proximoResta <= 0) return
-            if (player?.isPlaying != true) { tela.postDelayed(this, 1_000); return }   // pausado: a contagem espera
-            proximoResta--
-            if (proximoResta <= 0) { terminar(proximoJa = true); return }
-            pintarProximo()
-            tela.postDelayed(this, 1_000)
-        }
-    }
+    internal val contaProximo: Runnable = contagemDoProximo()
 
     internal val esconderPilulaDepois = Runnable { esconderPilula() }
 
@@ -698,49 +666,12 @@ class VodActivity : Activity() {
     internal var modoImagem = PlayerImagem.Modo.AJUSTAR
     internal var tamanhoVideo: androidx.media3.common.VideoSize? = null
 
-    // ---------------------------------------------------------------- barra de baixo
+    // ---------------------------------------------------------------- barra de baixo (funções em player/VodPlayback.kt)
 
     internal val esconderBarra = Runnable { if (player?.isPlaying == true) { barra.visibility = View.GONE; posicionarLegenda() } }
 
-    /**
-     * A legenda fica a 56 dp do fundo; a barra ocupa ~130 dp. Sem isto, com a barra na tela (pausa, ◀ ▶) a fala ficava
-     * por cima da barra (o comentário do onCreate prometia "acima da barra", mas nada a subia).
-     */
-    internal fun posicionarLegenda() {
-        if (!::legenda.isInitialized) return
-        if (barra.visibility != View.VISIBLE) { legenda.translationY = 0f; return }
-        barra.post {
-            if (barra.visibility != View.VISIBLE) return@post
-            // topo da barra (altura + margem de 26 dp) mais uma folga de 12 dp, menos onde a legenda já está (56 dp)
-            legenda.translationY = -(barra.height + dp(26) + dp(12) - dp(56)).coerceAtLeast(0).toFloat()
-        }
-    }
     internal val tique: Runnable = object : Runnable {
         override fun run() { atualizarBarra(); if (barra.visibility == View.VISIBLE) tela.postDelayed(this, 1_000) }
-    }
-
-    internal fun mostrarBarra(fixa: Boolean = false) {
-        barra.visibility = View.VISIBLE
-        posicionarLegenda()
-        atualizarBarra()
-        tela.removeCallbacks(tique); tela.postDelayed(tique, 1_000)
-        tela.removeCallbacks(esconderBarra)
-        if (!fixa) tela.postDelayed(esconderBarra, ESCONDER_MS)
-    }
-
-    /** Fecha o trecho medido (a tela saiu da frente ou o vídeo acabou) e grava as taxas, se tocou o bastante. */
-    private fun medirTrecho() {
-        val r = medida.fechar(android.os.SystemClock.elapsedRealtime(), perdidos - perdidosMedidos)
-        perdidosMedidos = perdidos
-        r ?: return
-        MedidasTv.anotar(this, Placar.Chave.VOD_TRAVADAS, r.travadasPorHora)
-        MedidasTv.anotar(this, Placar.Chave.VOD_PERDIDOS, r.perdidosPorMin)
-    }
-
-    internal fun relogio(ms: Long): String {
-        val s = (ms / 1000).coerceAtLeast(0)
-        return if (s >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60)
-        else String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60)
     }
 
     // ---------------------------------------------------------------- o vídeo não abre (caça 02/12/2026)
