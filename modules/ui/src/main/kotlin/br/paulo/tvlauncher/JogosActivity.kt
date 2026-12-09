@@ -76,9 +76,24 @@ class JogosActivity : Activity() {
     private val visuais = HashMap<String, Visual>()   // só na thread da tela
 
     private val ouvinteControles = object : InputManager.InputDeviceListener {
-        override fun onInputDeviceAdded(id: Int) = montar()
-        override fun onInputDeviceRemoved(id: Int) = montar()
-        override fun onInputDeviceChanged(id: Int) = montar()
+        override fun onInputDeviceAdded(id: Int) = lerControles()
+        override fun onInputDeviceRemoved(id: Int) = lerControles()
+        override fun onInputDeviceChanged(id: Int) = lerControles()
+    }
+
+    /** Os controles ligados, lidos fora da thread da tela (cada um é uma chamada binder ao sistema de entrada). */
+    private var controles: List<JogosTv.Controle> = emptyList()
+
+    private fun lerControles() {
+        Fundo.rodar("jogos-controles") {
+            val lidos = runCatching { JogosTv.controlesComBateria() }.getOrDefault(emptyList())
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                val igual = lidos.map { it.nome to it.bateria } == controles.map { it.nome to it.bateria }
+                controles = lidos
+                if (!igual) montar()
+            }
+        }
     }
 
     private val repetirTurma = object : Runnable {
@@ -118,6 +133,7 @@ class JogosActivity : Activity() {
         turma = TurmaDiscordTv.guardado(this)
         retroUltima = RetroLibraryTv.ultimaVez(this)
         montar()
+        lerControles()
         // A leitura de antes (cresce com os jogos do pen drive: centenas de linhas para separar) vem fora da thread da
         // tela (caça 03/12/2026) e entra assim que chega, se a leitura nova pelo shell ainda não chegou.
         val app = applicationContext
@@ -297,7 +313,7 @@ class JogosActivity : Activity() {
     /** Um item por controle ligado (número do jogador na cor dele, bateria) e "Parear um controle". */
     private fun prateleiraSofa(): CruzOuvir.Prateleira {
         val itens = ArrayList<CruzOuvir.Item>()
-        val c = runCatching { JogosTv.controlesComBateria() }.getOrDefault(emptyList()).take(4)
+        val c = controles.take(4)
         for ((i, k) in c.withIndex()) {
             val fraca = (k.bateria ?: 100) < 20   // sem leitura = não avisa (a classe mora no :system: sem smart cast)
             val sub = getString(if (fraca) R.string.jogos_controle_carregar else R.string.jogos_controle_pronto) + (k.bateria?.let { " · $it%" } ?: "")
