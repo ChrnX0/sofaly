@@ -1,0 +1,74 @@
+package br.paulo.onetv.celular
+
+import android.content.ContentProvider
+import android.content.ContentValues
+import android.database.Cursor
+import android.net.Uri
+import android.os.ParcelFileDescriptor
+import android.util.Base64
+import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
+
+/**
+ * Caça 09/12/2026: sair do painel com um download `blob:` pela metade deixava o arquivo "pendente" em Downloads e o fluxo
+ * aberto. [Baixar.Ponte.abandonar] (chamado no onDestroy do PainelActivity) fecha e apaga. O MediaStore é de mentira:
+ * um provedor que só anota o que o app pediu.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+@ConscryptMode(ConscryptMode.Mode.OFF)
+class BaixarPonteAbandonadaTest {
+    class MediaFalso : ContentProvider() {
+        companion object {
+            val apagados = CopyOnWriteArrayList<Uri>()
+            val liberados = CopyOnWriteArrayList<Uri>()
+            @Volatile var proximo = 1
+        }
+        override fun onCreate() = true
+        override fun insert(uri: Uri, v: ContentValues?): Uri = Uri.parse("content://media/external/downloads/${proximo++}")
+        override fun openFile(uri: Uri, modo: String): ParcelFileDescriptor =
+            ParcelFileDescriptor.open(File.createTempFile("dl", ".bin"), ParcelFileDescriptor.MODE_READ_WRITE)
+        override fun delete(uri: Uri, s: String?, a: Array<String>?): Int { apagados += uri; return 1 }
+        override fun update(uri: Uri, v: ContentValues?, s: String?, a: Array<String>?): Int { liberados += uri; return 1 }
+        override fun query(uri: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?): Cursor? = null
+        override fun getType(uri: Uri): String? = null
+    }
+
+    @Before fun preparar() {
+        MediaFalso.apagados.clear(); MediaFalso.liberados.clear()
+        Robolectric.setupContentProvider(MediaFalso::class.java, "media")
+    }
+
+    @Test fun sairNoMeioApagaOArquivoPendente() {
+        val ponte = Baixar.Ponte(RuntimeEnvironment.getApplication()) { true }
+        val id = ponte.inicio("backup.zip", "application/zip")
+        assertTrue("a ponte não abriu o arquivo", id > 0)
+        ponte.parte(id, Base64.encodeToString(ByteArray(10), Base64.NO_WRAP))
+        ponte.abandonar()
+        assertEquals("o arquivo pendente tem de ser apagado", 1, MediaFalso.apagados.size)
+        assertTrue("nada pode ser liberado como pronto", MediaFalso.liberados.isEmpty())
+        // Um fim() atrasado da página (já destruída) não pode liberar o que foi apagado.
+        ponte.fim(id, true)
+        assertTrue(MediaFalso.liberados.isEmpty())
+    }
+
+    @Test fun terminadoNaoApagaNada() {
+        val ponte = Baixar.Ponte(RuntimeEnvironment.getApplication()) { true }
+        val id = ponte.inicio("backup.zip", "application/zip")
+        ponte.parte(id, Base64.encodeToString(ByteArray(10), Base64.NO_WRAP))
+        ponte.fim(id, true)
+        ponte.abandonar()
+        assertEquals(1, MediaFalso.liberados.size)
+        assertTrue(MediaFalso.apagados.isEmpty())
+    }
+}

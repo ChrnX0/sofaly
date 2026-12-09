@@ -169,6 +169,15 @@ OneTvBaixar.fim(id,true);}catch(e){OneTvBaixar.fim(id,false);}})()"""
             try { a.second.write(Base64.decode(base64 ?: "", Base64.DEFAULT)) } catch (_: Exception) { fim(id, false) }
         }
 
+        /**
+         * A tela fechou (ou a página foi embora) com um blob pela metade: fecha o fluxo e apaga o arquivo pendente, senão
+         * ele ficava em Downloads como "pendente" e o fluxo aberto vazava (caça 09/12/2026).
+         */
+        @Synchronized fun abandonar() {
+            for ((_, a) in abertos) fechar(ctx, a.first, a.second, false)
+            abertos.clear()
+        }
+
         @JavascriptInterface @Synchronized fun fim(id: Int, ok: Boolean) {
             val a = abertos.remove(id) ?: run { if (id < 0) aviso(ctx, false, ""); return }
             fechar(ctx, a.first, a.second, ok)
