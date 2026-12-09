@@ -16,6 +16,7 @@ import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.VitaisTv
 import br.paulo.tvlauncher.observer.beforeFreeze
+import br.paulo.tvlauncher.observer.report
 import br.paulo.tvlauncher.observer.startTrial
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.player.MatrizAmostrasTv
