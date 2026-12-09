@@ -155,6 +155,12 @@ class PlayerVodTest {
         assertEquals("Mulher-Maravilha 1984", br.paulo.tvlauncher.player.PlayerArmazem.fichaSemAnoNoTitulo(outro).titulo)
     }
 
+    @Test fun nomeTelaTiraOAnoMesmoComEspacoDuroOuInvisivel() {
+        assertEquals("Bass ex Machina", Vod.nomeTela("Bass ex Machina\u00A02026", 2026))
+        assertEquals("Bass ex Machina", Vod.nomeTela("Bass ex Machina 2026\u200B", 2026))
+        assertEquals("Mulher-Maravilha 1984", Vod.nomeTela("Mulher-Maravilha\u00A01984", 2020))
+    }
+
     @Test fun nomeTelaTiraSoOAnoDoProprioTitulo() {
         assertEquals("O Senhor dos Anéis: Os Anéis de Poder", Vod.nomeTela("O Senhor dos Anéis: Os Anéis de Poder 2022", 2022))
         assertEquals("Mulher-Maravilha 1984", Vod.nomeTela("Mulher-Maravilha 1984", 2020))
