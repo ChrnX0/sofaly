@@ -25,8 +25,19 @@ const RESP = {
   '/api/apps': { apps: [{ pacote: 'com.exemplo.video', nome: 'Vídeo', oculto: false, sistema: false }] },
   '/api/tvs': { tvs: [] },
   '/api/papeis': { convites: [] },
-  '/api/mcp': { ligado: true, endereco: 'https://onetv-teste.exemplo.ts.net/mcp' },
+  '/api/mcp': { ligado: true, rede: false, endereco: 'https://onetv-teste.exemplo.ts.net/mcp', atalhos: '', passo: { titulo: 'Pronto', texto: 'Tudo certo.', qr: false } },
+  '/api/mcp/config': null,
+  '/api/sofy': { clips: {}, versao: 1 },
+  '/api/backup/automaticos': { copias: [], proxima: '' },
+  '/api/fotos': { fotos: [] },
+  '/api/videos': { videos: [] },
+  '/api/perfil': { contas: [] },
+  '/api/plugins': { textos: {}, fundos: [], icones: [], cartoes: [], botoes: [], vitrine: [] },
+  '/api/shizuku': { modo: 'DESLIGADO', parado: 'NAO', rodando: false, apps: [] },
+  '/api/dono': { parado: 'NAO', apps: [] },
+  '/api/addons': { addons: [], sugeridos: [], grupos: [] },
 };
+RESP['/api/mcp/config'] = RESP['/api/mcp'];
 const modo = { pin: 'ok', sessao: true };   // pin: ok | pedir | errado
 const chamadas = [];
 const servidor = http.createServer((req, res) => {
@@ -62,12 +73,11 @@ async function nova(extra = {}) {
   const ctx = await navegador.newContext({ viewport: { width: 1280, height: 800 }, ...extra });
   const p = await ctx.newPage();
   const erros = [];
-  p.on('pageerror', (e) => erros.push(`${e.name}: ${e.message}`));
+  p.on('pageerror', (e) => erros.push(`${e.name}: ${e.message} @ ${(e.stack || '').split('\n')[1]?.trim() || ''}`));
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) erros.push(`console: ${m.text()}`); });
   return { ctx, p, erros };
 }
-// TypeError por dado que a TV de mentira não manda (lista ausente) só vai para o relatório, como no painel-navegador.
-const grave = (e) => /^(ReferenceError|SyntaxError)/.test(e);
+const grave = () => true;   // qualquer erro de script falha: a TV de mentira manda dados completos
 const ir = async (p, aba) => { await p.evaluate((a) => mudarAba(a, false), aba); await p.waitForTimeout(250); };
 const aviso = (p) => p.evaluate(() => [...document.querySelectorAll('.aviso-flutuante, #avisos *, [role=status]')].map((e) => e.textContent).join('|'));
 
@@ -158,20 +168,21 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
       }, i);
       if (!info || info.pular) continue;
       const antes = chamadas.length;
-      const html = await p.evaluate(() => document.body.innerHTML.length + '|' + location.hash + '|' + document.activeElement?.id);
+      const html = await p.evaluate(() => [document.body.innerHTML.length, location.hash, document.activeElement?.id, Math.round(scrollY), document.querySelectorAll('dialog[open]').length, document.querySelectorAll('[aria-current],.atual,[aria-expanded=true],[aria-selected=true]').length].join('|'));
       await p.evaluate((i) => [...document.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled)[i]?.click(), i);
       await p.waitForTimeout(120);
-      const depois = await p.evaluate(() => document.body.innerHTML.length + '|' + location.hash + '|' + document.activeElement?.id);
+      const depois = await p.evaluate(() => [document.body.innerHTML.length, location.hash, document.activeElement?.id, Math.round(scrollY), document.querySelectorAll('dialog[open]').length, document.querySelectorAll('[aria-current],.atual,[aria-expanded=true],[aria-selected=true]').length].join('|'));
       const modal = await p.evaluate(() => [...document.querySelectorAll('.modal')].some((m) => !m.hidden));
+      await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
       if (modal) await p.evaluate(() => { document.getElementById('btnCancelarModal')?.click(); document.querySelectorAll('.modal').forEach((m) => { m.hidden = true; }); });
       if (html === depois && chamadas.length === antes && !modal) mudos.push(`${pg}: "${info.nome}" #${info.id}`);
       if ((await p.evaluate(() => !!document.getElementById('campoPin')?.offsetParent))) { await p.goto(BASE); await p.waitForTimeout(400); await ir(p, pg); }
     }
   }
-  console.log('botões sem reação visível (candidatos, podem ser toggles de estado):', mudos.length);
-  for (const m of mudos) console.log('  -', m);
+  for (const m of mudos) console.log('  sem reação:', m);
+  ok(mudos.length === 0, `4: todo botão visível reage (${mudos.length} sem reação)`);
   const graves = erros.filter(grave);
-  console.log('TypeError com dado de mentira (relatório):', new Set(erros.filter((e) => !grave(e))).size);
+  console.log([...new Set(graves.map((g) => g.replace(/http:\/\/127[^/]*\//, '')))].join('\n'));
   ok(graves.length === 0, `4: erros de script ao abrir páginas e clicar botões (${graves.slice(0, 8).join(' || ')})`);
   await ctx.close();
 }
