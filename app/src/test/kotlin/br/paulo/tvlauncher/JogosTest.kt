@@ -76,4 +76,12 @@ class JogosTest {
         assertEquals("c", Jogos.ultimoUsado(listOf("a", "b", "c"), uso))
         assertNull(Jogos.ultimoUsado(listOf("a"), uso))
     }
+
+    @Test fun jogoEscolhidoSegueInstaladoOuVoltaAoPrimeiro() {
+        assertEquals("b", Jogos.reescolher("b", listOf("a", "b", "c")))
+        // desinstalado: não segue escolhido
+        assertEquals("a", Jogos.reescolher("z", listOf("a", "b")))
+        assertEquals("a", Jogos.reescolher(null, listOf("a", "b")))
+        assertNull(Jogos.reescolher("a", emptyList()))
+    }
 }
