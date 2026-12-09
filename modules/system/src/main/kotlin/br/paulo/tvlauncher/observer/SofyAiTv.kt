@@ -33,13 +33,22 @@ object SofyAi {
     fun setBudget(ctx: Context, tokens: Long) { prefs(ctx).edit().putLong("budget_tokens", tokens.coerceAtLeast(0)).apply() }
 
     /** Soma o gasto desta resposta ao mês (zera na virada). */
-    private fun spend(ctx: Context, answer: JSONObject?) {
+    private fun spend(ctx: Context, answer: JSONObject?, model: String = "") {
         val n = answer?.let { SofyAiRules.usage(it) } ?: 0L
         val mes = SofyAiRules.month(System.currentTimeMillis())
         val p = prefs(ctx)
         val antes = if (p.getInt("month", 0) == mes) p.getLong("month_tokens", 0) else 0
         val calls = if (p.getInt("month", 0) == mes) p.getInt("month_calls", 0) else 0
-        p.edit().putInt("month", mes).putLong("month_tokens", antes + n).putInt("month_calls", calls + 1).apply()
+        val e = p.edit().putInt("month", mes).putLong("month_tokens", antes + n).putInt("month_calls", calls + 1)
+        // Por modelo e por classe: entrada e saída custam diferente, e o mesmo milhão de tokens custa ~80x mais no Fable
+        // (escalada, segunda opinião) que no Haiku. Só contagem, para saber o custo de verdade; o teto acima não muda.
+        val u = answer?.optJSONObject("usage")
+        if (u != null && model.isNotEmpty()) {
+            val k = "m${mes}_$model"
+            e.putLong("${k}_in", p.getLong("${k}_in", 0) + u.optLong("input_tokens", u.optLong("prompt_tokens")))
+                .putLong("${k}_out", p.getLong("${k}_out", 0) + u.optLong("output_tokens", u.optLong("completion_tokens")))
+        }
+        e.apply()
     }
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -220,14 +229,14 @@ object SofyAi {
      * Segunda opinião (Paulo, 25/11/2026): OUTRA IA julga as regras novas da revisão. Null = ninguém diferente para
      * perguntar, teto do mês ou falha; quem chama trata como "não concordou" (a regra volta a ser proposta outra noite).
      */
-    fun second(ctx: Context, system: String, user: String): String? {
+    fun second(ctx: Context, system: String, user: String, schema: JSONObject? = null): String? {
         val app = ctx.applicationContext
         fun note(res: String) { Log.i(TAG, "segunda opinião: $res")
             prefs(app).edit().putLong("second_at", System.currentTimeMillis()).putString("second_result", res).apply() }
         val ordem = chain(app, SofyAiRules.Task.SECOND)
         if (ordem.isEmpty()) { note("sem outra IA ou outro modelo para perguntar"); return null }
         if (!SofyAiRules.withinBudget(monthTokens(app), budget(app))) { note("teto do mês"); return null }
-        val r = call(app, ordem) { SofyAiRules.bodyFor(it, system, user) }
+        val r = call(app, ordem) { SofyAiRules.bodyFor(it, system, user, schema) }
         note((if (r.text == null) r.why else "ok") + r.by)
         return r.text
     }
@@ -245,7 +254,7 @@ object SofyAi {
             lastHttp = 0
             var erro: String? = null
             val answer = runCatching { post(s, body(s).toString()) }.onFailure { erro = it.javaClass.simpleName; Log.w(TAG, "pedido: $erro") }.getOrNull()
-            spend(app, answer)
+            spend(app, answer, s.model)
             val txt = answer?.let { runCatching { SofyAiRules.text(s.provider.format, it) }.getOrNull() }
             val quem = "${s.provider.code}/${s.model}"
             if (txt != null) {
@@ -264,7 +273,7 @@ object SofyAi {
         val s = settings(ctx.applicationContext, slot)?.let { SofyAiRules.forRepair(it, available(ctx, slot)) } ?: return false
         val c = SofyRepair.Case("ERROR:test", SofyRepair.Type.ERROR, "test", emptySet(), 0, 0, 2)
         val answer = runCatching { post(s, SofyAiRules.body(s, c).toString()) }.getOrNull()
-        spend(ctx.applicationContext, answer)
+        spend(ctx.applicationContext, answer, s.model)
         val ok = answer != null && SofyAiRules.text(s.provider.format, answer) != null
         // Gravado para o relatório (MCP/painel): dá para saber se a IA do dono funciona sem ver a chave.
         prefs(ctx.applicationContext).edit().putLong(slot + "test_at", System.currentTimeMillis()).putBoolean(slot + "test_ok", ok).putInt(slot + "test_http", lastHttp).apply()

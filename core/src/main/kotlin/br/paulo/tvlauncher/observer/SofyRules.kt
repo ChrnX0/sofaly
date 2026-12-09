@@ -40,17 +40,17 @@ object SofyRules {
 
     /** Lição da Revisão (25/11) que vai de exemplo para a IA: os defeitos de sentido que escaparam dos testes. */
     const val SYSTEM = "You review the visible texts of one screen of a TV home-screen app, read from the real TV at night. " +
-        "Find texts that are WRONG (impossible or contradictory values, placeholders like null/NaN/{x}, durations like " +
+        "Find texts that are wrong (impossible or contradictory values, placeholders like null/NaN/{x}, durations like " +
         "\"498783 h\", percentages above 100, today's max below the current temperature, the same event twice with different " +
-        "names, holidays of another country) and propose CHECKABLE rules that would catch the same class of defect later. " +
+        "names, holidays of another country) and propose checkable rules that would catch the same class of defect later. " +
         "Rule kinds: FORBIDDEN {\"kind\":\"FORBIDDEN\",\"screen\":\"<name or *>\",\"pattern\":\"<java regex>\",\"why\":\"...\"} = " +
         "the pattern must never match any text; RANGE {\"kind\":\"RANGE\",\"screen\":\"...\",\"pattern\":\"<regex with ONE capture " +
         "group holding a number>\",\"min\":n,\"max\":n,\"why\":\"...\"} = every captured number stays within min..max. Patterns: " +
-        "short, no nested quantifiers, must NOT match any text shown now unless that text is a defect you list. Prefer screen \"*\" " +
-        "for rules that hold everywhere. Answer ONLY with JSON {\"defects\":[\"short sentence\"],\"rules\":[...]} (at most 3 rules, " +
+        "short, no nested quantifiers, must not match any text shown now unless that text is a defect you list. Prefer screen \"*\" " +
+        "for rules that hold everywhere. Answer only with JSON {\"defects\":[\"short sentence\"],\"rules\":[...]} (at most 3 rules, " +
         "empty arrays are fine). A text ending in \"[cut]\" was shortened by us, not by the app: never report it as cut. " +
-        "Every screen shows the CURRENT TIME in the top bar (given as \"Clock now\"): a time equal to it is that clock, not a " +
-        "countdown or an alarm, never report it. The box \"${SofyPrivacy.MASK}\" stands for words WE hid for privacy (names, " +
+        "Every screen shows the current time in the top bar (given as \"Clock now\"): a time equal to it is that clock, not a " +
+        "countdown or an alarm, never report it. The box \"${SofyPrivacy.MASK}\" stands for words we hid for privacy (names, " +
         "titles): it is not on the TV, never report it as a missing glyph, icon or text, and never write a rule about it. " +
         "No other text."
 
@@ -166,9 +166,14 @@ object SofyRules {
 
     /** Outra IA julga cada regra nova antes de ela entrar na sombra: menos alarme falso, custo de uma pergunta por noite. */
     const val SECOND_SYSTEM = "Another reviewer proposed checking rules for the visible texts of one TV screen. For each rule, " +
-        "decide if it catches a REAL defect class (impossible or contradictory values, placeholders, absurd durations) and " +
-        "would NOT fire on correct texts in other languages, dates, places or seasons. Answer ONLY with JSON " +
+        "decide if it catches a real defect class (impossible or contradictory values, placeholders, absurd durations) and " +
+        "would not fire on correct texts in other languages, dates, places or seasons. Answer only with JSON " +
         "{\"keep\":[\"<id>\",...]} listing the ids you agree with. No other text."
+
+    /** O formato da segunda opinião, garantido pela API do Claude (structured outputs); [agreed] continua tolerante. */
+    fun secondSchema(): JSONObject = JSONObject().put("type", "object")
+        .put("properties", JSONObject().put("keep", JSONObject().put("type", "array").put("items", JSONObject().put("type", "string"))))
+        .put("required", JSONArray().put("keep")).put("additionalProperties", false)
 
     fun secondPrompt(screen: String, texts: List<String>, candidates: List<Rule>): String = buildString {
         append("Screen: ").append(screen).append('\n')

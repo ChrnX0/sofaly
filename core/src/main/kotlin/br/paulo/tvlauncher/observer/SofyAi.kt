@@ -173,15 +173,32 @@ object SofyAiRules {
         return "Case: ${SofyRepair.brief(c)}\nTools: $tools"
     }
 
-    fun body(s: Settings, c: SofyRepair.Case): JSONObject = bodyFor(s, SYSTEM, prompt(c))
+    fun body(s: Settings, c: SofyRepair.Case): JSONObject = bodyFor(s, SYSTEM, prompt(c), repairSchema())
 
-    /** Qualquer pergunta (conserto, revisor noturno): instrução de sistema + texto do usuário, nos dois formatos. */
-    fun bodyFor(s: Settings, system: String, user: String): JSONObject = when (s.provider.format) {
+    /**
+     * O formato da resposta do conserto, garantido pela API do Claude (structured outputs): só nomes da caixa. O texto
+     * "Answer ONLY with a JSON object" do [SYSTEM] fica para as IAs compatíveis com OpenAI; [plan] continua tolerante.
+     */
+    fun repairSchema(): JSONObject = JSONObject().put("type", "object")
+        .put("properties", JSONObject()
+            .put("tools", JSONObject().put("type", "array").put("items", JSONObject().put("type", "string")
+                .put("enum", JSONArray(SofyRepair.Tool.entries.filter { it != SofyRepair.Tool.ASK_AI }.map { it.name }))))
+            .put("cause", JSONObject().put("type", "string")))
+        .put("required", JSONArray().put("tools").put("cause")).put("additionalProperties", false)
+
+    /**
+     * Qualquer pergunta (conserto, revisor noturno): instrução de sistema + texto do usuário, nos dois formatos.
+     * [schema]: o formato garantido da resposta, só no Claude e só com o modelo de fábrica (um modelo que o dono escreveu
+     * pode não aceitar o campo; numa organização com CMEK o Fable também não aceita).
+     */
+    fun bodyFor(s: Settings, system: String, user: String, schema: JSONObject? = null): JSONObject = when (s.provider.format) {
         // Modelos Claude atuais pensam por padrão (pensamento adaptativo). Com 300 tokens o pensamento gastava tudo e a
         // resposta vinha sem texto (Sala 25/11: "resposta sem texto" num caso real, o teste curto passava). Espaço
         // folgado; sem mexer no esforço (modelos antigos que o dono escolher recusam o campo).
         Format.CLAUDE -> JSONObject().put("model", s.model).put("max_tokens", 4096).put("system", system)
             .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", user)))
+            .also { b -> if (schema != null && !s.ownModel)
+                b.put("output_config", JSONObject().put("format", JSONObject().put("type", "json_schema").put("schema", schema))) }
         Format.OPENAI -> JSONObject().put("model", s.model).put("max_tokens", 2048) // modelos que "pensam" gastam parte disso antes de responder
             .put("messages", JSONArray().put(JSONObject().put("role", "system").put("content", system))
                 .put(JSONObject().put("role", "user").put("content", user)))
@@ -205,7 +222,9 @@ object SofyAiRules {
     /** O esforço do pensamento (low, medium, high...), só no formato do Claude; vazio = o padrão do modelo. */
     fun withEffort(s: Settings, body: JSONObject, effort: String?): JSONObject {
         if (effort.isNullOrBlank() || s.provider.format != Format.CLAUDE) return body
-        return body.put("output_config", JSONObject().put("effort", effort.trim()))
+        // Junta com o que já está em output_config (o formato da resposta), sem apagar.
+        val oc = body.optJSONObject("output_config") ?: JSONObject()
+        return body.put("output_config", oc.put("effort", effort.trim()))
     }
 
     /** O mês corrente como número (202611), para zerar o contador na virada. */
