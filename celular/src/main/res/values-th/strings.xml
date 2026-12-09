@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">กรอไปข้างหน้า</string>
     <string name="cel_ctrl_vol_menos">เสียง −</string>
     <string name="cel_ctrl_vol_mais">เสียง +</string>
+    <string name="cel_ctrl_vol_menos_fala">ลดระดับเสียง</string>
+    <string name="cel_ctrl_vol_mais_fala">เพิ่มระดับเสียง</string>
     <string name="cel_ctrl_mudo">ปิดเสียง</string>
     <string name="cel_ctrl_sem_tv">ทีวีไม่ตอบสนอง เปิดอยู่และอยู่ในเครือข่ายเดียวกันหรือไม่</string>
     <string name="cel_ctrl_fora">ส่งผ่านอินเทอร์เน็ตแล้ว</string>

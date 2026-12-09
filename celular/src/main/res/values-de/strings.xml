@@ -32,6 +32,8 @@
     <string name="cel_ctrl_avancar">Vorspulen</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
+    <string name="cel_ctrl_vol_menos_fala">Leiser</string>
+    <string name="cel_ctrl_vol_mais_fala">Lauter</string>
     <string name="cel_ctrl_mudo">Stumm</string>
     <string name="cel_ctrl_sem_tv">Der Fernseher antwortet nicht. Ist er an und im selben Netz?</string>
     <string name="cel_ctrl_fora">Über das Internet gesendet.</string>

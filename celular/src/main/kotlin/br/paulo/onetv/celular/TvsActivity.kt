@@ -127,6 +127,7 @@ class TvsActivity : Activity() {
         isClickable = true; isFocusable = true
         setOnClickListener { toque() }
         if (segurar != null) setOnLongClickListener { segurar(); true }
+        Visual.comoBotao(this, if (segurar != null) getString(R.string.cel_esquecer) else null)
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) }
     }
 

@@ -32,6 +32,8 @@
     <string name="cel_ctrl_avancar">Przewiń do przodu</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
+    <string name="cel_ctrl_vol_menos_fala">Ścisz</string>
+    <string name="cel_ctrl_vol_mais_fala">Zgłośnij</string>
     <string name="cel_ctrl_mudo">Wycisz</string>
     <string name="cel_ctrl_sem_tv">Telewizor nie odpowiada. Czy jest włączony i w tej samej sieci?</string>
     <string name="cel_ctrl_fora">Wysłano przez internet.</string>

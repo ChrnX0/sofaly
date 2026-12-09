@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">Γρήγορη προώθηση</string>
     <string name="cel_ctrl_vol_menos">Ένταση −</string>
     <string name="cel_ctrl_vol_mais">Ένταση +</string>
+    <string name="cel_ctrl_vol_menos_fala">Μείωση έντασης</string>
+    <string name="cel_ctrl_vol_mais_fala">Αύξηση έντασης</string>
     <string name="cel_ctrl_mudo">Σίγαση</string>
     <string name="cel_ctrl_sem_tv">Η τηλεόραση δεν απάντησε. Είναι ανοιχτή και στο ίδιο δίκτυο;</string>
     <string name="cel_ctrl_fora">Στάλθηκε μέσω διαδικτύου.</string>

@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">Spola framåt</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
+    <string name="cel_ctrl_vol_menos_fala">Sänk volymen</string>
+    <string name="cel_ctrl_vol_mais_fala">Höj volymen</string>
     <string name="cel_ctrl_mudo">Ljud av</string>
     <string name="cel_ctrl_sem_tv">Tv:n svarade inte. Är den på och i samma nätverk?</string>
     <string name="cel_ctrl_fora">Skickat via internet.</string>
