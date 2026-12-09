@@ -22,6 +22,7 @@
     <string name="cel_casa_dica">es.: Casa al mare, Da mamma</string>
     <string name="cel_baixado">Salvato in Download: %1$s</string>
     <string name="cel_baixar_falhou">Impossibile salvare il file. Riprova.</string>
+    <string name="cel_erro_generico">Qualcosa è andato storto. Riprova.</string>
     <string name="cel_painel_completo">Pannello completo</string>
     <string name="cel_ctrl_area">Scorri o tocca qui</string>
     <string name="cel_ctrl_digite">Scrivi qui e invia alla TV</string>

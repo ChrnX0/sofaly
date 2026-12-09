@@ -21,6 +21,7 @@
     <string name="cel_casa_dica">bijv. Vakantiehuis, Bij mama</string>
     <string name="cel_baixado">Opgeslagen in Downloads: %1$s</string>
     <string name="cel_baixar_falhou">Het bestand kon niet worden opgeslagen. Probeer het opnieuw.</string>
+    <string name="cel_erro_generico">Er is iets misgegaan. Probeer het opnieuw.</string>
     <string name="cel_painel_completo">Volledig paneel</string>
     <string name="cel_ctrl_area">Veeg of tik hier</string>
     <string name="cel_ctrl_digite">Typ hier en stuur naar de tv</string>

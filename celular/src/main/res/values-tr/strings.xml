@@ -22,6 +22,7 @@
     <string name="cel_casa_dica">ör. Yazlık, Annemin evi</string>
     <string name="cel_baixado">İndirilenler\'e kaydedildi: %1$s</string>
     <string name="cel_baixar_falhou">Dosya kaydedilemedi. Tekrar deneyin.</string>
+    <string name="cel_erro_generico">Bir şeyler ters gitti. Tekrar deneyin.</string>
     <string name="cel_painel_completo">Tam panel</string>
     <string name="cel_ctrl_area">Burada kaydır veya dokun</string>
     <string name="cel_ctrl_digite">Buraya yaz ve TV\'ye gönder</string>

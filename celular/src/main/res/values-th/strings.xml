@@ -21,6 +21,7 @@
     <string name="cel_casa_dica">เช่น บ้านพักตากอากาศ บ้านแม่</string>
     <string name="cel_baixado">บันทึกไว้ในดาวน์โหลดแล้ว: %1$s</string>
     <string name="cel_baixar_falhou">บันทึกไฟล์ไม่ได้ ลองอีกครั้ง</string>
+    <string name="cel_erro_generico">เกิดข้อผิดพลาด ลองอีกครั้ง</string>
     <string name="cel_painel_completo">แผงควบคุมเต็ม</string>
     <string name="cel_ctrl_area">ปัดหรือแตะที่นี่</string>
     <string name="cel_ctrl_digite">พิมพ์ที่นี่แล้วส่งไปที่ทีวี</string>

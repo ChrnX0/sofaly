@@ -21,6 +21,7 @@
     <string name="cel_casa_dica">ví dụ: Nhà nghỉ, Nhà mẹ</string>
     <string name="cel_baixado">Đã lưu vào Tải xuống: %1$s</string>
     <string name="cel_baixar_falhou">Không lưu được tệp. Hãy thử lại.</string>
+    <string name="cel_erro_generico">Đã xảy ra lỗi. Hãy thử lại.</string>
     <string name="cel_painel_completo">Bảng điều khiển đầy đủ</string>
     <string name="cel_ctrl_area">Vuốt hoặc chạm vào đây</string>
     <string name="cel_ctrl_digite">Nhập ở đây rồi gửi tới TV</string>

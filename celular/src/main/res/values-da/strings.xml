@@ -21,6 +21,7 @@
     <string name="cel_casa_dica">fx Sommerhuset, Hos mor</string>
     <string name="cel_baixado">Gemt i Downloads: %1$s</string>
     <string name="cel_baixar_falhou">Filen kunne ikke gemmes. Prøv igen.</string>
+    <string name="cel_erro_generico">Noget gik galt. Prøv igen.</string>
     <string name="cel_painel_completo">Fuldt panel</string>
     <string name="cel_ctrl_area">Stryg eller tryk her</string>
     <string name="cel_ctrl_digite">Skriv her og send til fjernsynet</string>
