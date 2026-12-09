@@ -142,6 +142,11 @@ object TodaTelaEstadoDados {
                 i
             }
             "HomeSeguraActivity" -> { ModoSeguro.ligarParaTeste(ctx); desfazer += { ModoSeguro.sair(ctx) }; i }
+            // Com previsão (a mesma do ClimaTelaTest): sem ela a tela mostra só o erro e o carrossel de 3 telas fica de fora.
+            "PrevisaoActivity" -> {
+                br.paulo.tvlauncher.PrevisaoActivity.dadosDeTeste = ClimaTelaTest().previsao()
+                desfazer += { br.paulo.tvlauncher.PrevisaoActivity.dadosDeTeste = null }; i
+            }
             "IconPickerActivity" -> i.putExtra(IconPickerActivity.EXTRA_APP, "com.exemplo.videos")
                 .putExtra(IconPickerActivity.EXTRA_PACOTE, "com.exemplo.icones").putExtra(IconPickerActivity.EXTRA_NOME, "Vídeos")
             "LiveTvActivity" -> i.putExtra(LiveTvActivity.EXTRA_CANAL, "sbt")

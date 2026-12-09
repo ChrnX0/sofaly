@@ -65,6 +65,7 @@ import org.json.JSONObject
  */
 class PrevisaoActivity : Activity() {
     companion object {
+        private const val PAGINA_SALVA = "previsao_pagina"
         const val EXTRA_TEMP = "temp"            // a temperatura mostrada no topo (Int.MIN_VALUE = sem medida)
         const val EXTRA_CHOVENDO = "chovendo"    // o topo diz que chove agora
         const val EXTRA_CODIGO = "codigo"        // o código WMO que o topo mostra (-1 = sem medida)
@@ -107,6 +108,8 @@ class PrevisaoActivity : Activity() {
     private var entraDescendo: List<View> = emptyList()
     private var entraSubindo: List<View> = emptyList()
     private var atual = 0
+    /** Tela do carrossel a reabrir depois de recriar ou do processo morto (os dados chegam depois: vale no 1º montar). */
+    private var paginaSalva = 0
     private var animando = false
     /** A tela do carrossel que está à mostra (0 = agora e dicas), para o teste de telas (ClimaTelaTest, no :app). */
     val paginaAtual: Int get() = atual
@@ -115,6 +118,7 @@ class PrevisaoActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        paginaSalva = savedInstanceState?.getInt(PAGINA_SALVA) ?: 0
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
         // Três telas em carrossel vertical (21/11/2026, pedido do Paulo): baixo avança, da última volta à primeira; cima
         // faz o caminho de volta. Cada tela cabe inteira na TV (nada rola), e o relógio, a seta de baixo e os pontinhos
@@ -207,6 +211,11 @@ class PrevisaoActivity : Activity() {
         if (!vozPronta) { falaPendente = frase; return }
         falaPendente = null
         voz?.speak(frase, TextToSpeech.QUEUE_FLUSH, null, "previsao")
+    }
+
+    override fun onSaveInstanceState(out: Bundle) {
+        super.onSaveInstanceState(out)
+        out.putInt(PAGINA_SALVA, if (paginas.isEmpty()) paginaSalva else atual)
     }
 
     override fun onDestroy() {
@@ -571,7 +580,9 @@ class PrevisaoActivity : Activity() {
         // da tela não pegava o foco).
         entraSubindo = listOf(dicas[0], dias, trio.getChildAt(0))
         paginas.forEach { palco.addView(it, FrameLayout.LayoutParams(-1, -1)); it.visibility = View.GONE }
-        mostrar(0, descendo = true, animar = false)
+        // Recriada ou de volta do processo morto: a mesma tela do carrossel; a memória de foco acha o item dentro dela.
+        mostrar(paginaSalva.coerceIn(paginas.indices), descendo = true, animar = false)
+        paginaSalva = 0
         sofy.start()
     }
 

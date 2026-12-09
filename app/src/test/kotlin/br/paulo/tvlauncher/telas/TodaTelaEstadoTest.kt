@@ -129,6 +129,7 @@ class TodaTelaEstadoTest {
             val antes = ponto(c.get())
             if (!etapa("recriar") { c.recreate() }) continue
             if (c.get().isFinishing) { fecharam += "$nome: fechou sozinha depois de recriar"; runCatching { c.pause().stop().destroy() }; continue }
+            repeat(10) { if (!c.get().isFinishing && ponto(c.get()) == "-") { Thread.sleep(30); esperar(100) } }   // lista de fundo
             val depoisRecriar = ponto(c.get())
             if (perdeu(antes, depoisRecriar)) pontos += "$nome (recriar): '$antes' → '$depoisRecriar'"
             // 3. Segundo plano + processo morto.
