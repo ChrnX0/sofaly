@@ -122,6 +122,8 @@ HSPLbr/paulo/tvlauncher/Avisos$Tipo;-><clinit>()V
 HSPLbr/paulo/tvlauncher/Avisos$Tipo;-><init>(Ljava/lang/String;ILjava/lang/String;ZZ)V
 HSPLbr/paulo/tvlauncher/BloqueioCanaisActivity$onCreate$4;-><init>(ILjava/lang/Object;)V
 HSPLbr/paulo/tvlauncher/BloqueioCanaisActivity$onCreate$4;->onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
+Lbr/paulo/tvlauncher/BuscaResultsKt;
+HSPLbr/paulo/tvlauncher/BuscaResultsKt;->**(**)**
 HSPLbr/paulo/tvlauncher/BuscaActivity$$ExternalSyntheticLambda11;->**(**)**
 HSPLbr/paulo/tvlauncher/BuscaActivity$$ExternalSyntheticLambda13;->**(**)**
 HSPLbr/paulo/tvlauncher/BuscaActivity$$ExternalSyntheticLambda4;->**(**)**
