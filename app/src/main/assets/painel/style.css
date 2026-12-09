@@ -720,7 +720,7 @@ input[type=file] { font-size: 17px; }  /* < 16px o iPhone dá zoom ao tocar */
 /* Início: miniatura da tela da TV ao lado de "Agora na TV" (toque abre o Controle) */
 .heroi { flex-wrap: nowrap; }
 .heroi-texto { flex: 1; min-width: 0; }
-.heroi .grande { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; }
+.heroi .grande { display: flex; line-height: 1.3; overflow-wrap: anywhere; }   /* nome da tela da TV: quebra a linha em vez de "…" (letra grande, "Domovská obrazovka"); 1.3 para não cortar o pé das letras */
 .miniatura { flex: none; padding: 0; border: 1px solid var(--borda-forte); border-radius: var(--raio-pequeno); overflow: hidden;
   background: #000; cursor: pointer; line-height: 0; transition: transform var(--t-ms-quick), border-color var(--t-ms-quick); }
 .miniatura:hover { border-color: var(--foco); transform: scale(1.02); }
@@ -935,6 +935,8 @@ textarea { border-radius: var(--raio); border-color: transparent; }
   /* O nome some da vista mas continua para o leitor de tela */
   .aba:not(.ativa) > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .aba.ativa { background: var(--selecao); color: var(--selecao-texto); font-size: 15px; font-weight: 900; flex: 0 1 auto; min-width: 0; }
+  /* Nome da página aberta: com letra grande ou palavra longa ("Fernbedienung") quebra em vez de terminar em "…" */
+  .aba.ativa > span:last-child { white-space: normal; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.15; }
   .aba:hover:not(.ativa) { color: var(--texto); }
   .conteudo { padding-bottom: calc(var(--barra-baixo) + 28px + env(safe-area-inset-bottom)); }
 }

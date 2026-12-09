@@ -16,6 +16,7 @@ import br.paulo.onetv.celular.ControleActivity
 import br.paulo.onetv.celular.EnviarActivity
 import br.paulo.onetv.celular.Pareamento
 import br.paulo.onetv.celular.Tvs
+import br.paulo.onetv.celular.TransmitirActivity
 import br.paulo.onetv.celular.TvsActivity
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -32,7 +33,7 @@ import org.robolectric.shadows.ShadowLooper
 
 /**
  * Teste de telas do celular (02/12/2026, varredura de design: o app do celular nunca tinha sido desenhado no CI).
- * Desenha as telas nativas (lista de TVs vazia e cheia, controle nos 2 modos, apps, enviar arquivo) num celular de 411x891 dp, claro e escuro, em pt e en, salva
+ * Desenha as telas nativas (lista de TVs vazia e cheia, controle nos 2 modos, apps, transmitir para outra TV, enviar arquivo) num celular de 411x891 dp, claro e escuro, em pt e en, salva
  * as fotos em celular/build/telas/ e REPROVA o que foge do padrão de acessibilidade:
  *  - CONTRASTE (WCAG 2.1 AA): letra contra o fundo de verdade atrás dela (segunda foto com as letras transparentes);
  *    letra grande (24 sp, ou 18,7 sp em negrito) pede 3:1, o resto 4,5:1;
@@ -58,6 +59,16 @@ class TelasCelularTest {
     @Config(qualifiers = "pt-w411dp-h891dp-port-night-xxhdpi") @Test fun ptLetraGrande() {
         RuntimeEnvironment.setFontScale(1.3f); conferir("pt-letra-grande")
     }
+    // Letra grande também nas línguas de palavra longa e da direita para a esquerda (Sofy, 09/12/2026): o português sozinho não pega "Fernbedienung".
+    @Config(qualifiers = "de-w411dp-h891dp-port-night-xxhdpi") @Test fun deLetraGrande() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("de-letra-grande")
+    }
+    @Config(qualifiers = "ar-w411dp-h891dp-port-night-xxhdpi") @Test fun arLetraGrande() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("ar-letra-grande")
+    }
+    @Config(qualifiers = "en-w411dp-h891dp-port-night-xxhdpi") @Test fun enLetraGrande() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("en-letra-grande")
+    }
 
     private val tv = Pareamento.Tv("Sala de estar", "127.0.0.1", fp = "AA:BB", id = "tv-teste")
 
@@ -77,6 +88,7 @@ class TelasCelularTest {
             "tvs" to Intent(app, TvsActivity::class.java),
             "controle" to Intent(app, ControleActivity::class.java).putExtra("chave", chave),
             "apps" to Intent(app, AppsActivity::class.java).putExtra("chave", chave),
+            "transmitir" to Intent(app, TransmitirActivity::class.java).putExtra(TransmitirActivity.EXTRA_CHAVE, chave),
             "enviar" to Intent(app, EnviarActivity::class.java).putExtra(EnviarActivity.EXTRA_CHAVE, chave)
                 .putParcelableArrayListExtra(EnviarActivity.EXTRA_ARQUIVOS, arrayListOf(Uri.fromFile(arq))),
         )

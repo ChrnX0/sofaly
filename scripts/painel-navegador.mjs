@@ -30,6 +30,8 @@ const args = process.argv.slice(2);
 const arg = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
 const TODAS = ['pt', 'en', 'es', 'fr', 'de', 'it', 'pl', 'ru', 'tr', 'ar', 'hi', 'id', 'ja', 'ko', 'zh',
   'nl', 'sv', 'da', 'nb', 'fi', 'cs', 'el', 'hu', 'ro', 'uk', 'vi', 'th'];
+// --letra 1.3: letra a 130% (Sofy, 09/12/2026): multiplica o tamanho de cada texto; quem usa letra grande não pode ter texto cortado nem rolagem lateral.
+const LETRA = arg('--letra') ? Number(arg('--letra')) : 1;
 const LINGUAS = arg('--linguas') ? arg('--linguas').split(',') : TODAS;
 
 // ---------- a TV de mentira ----------
@@ -106,7 +108,14 @@ for (const l of LINGUAS) {
     for (const p of paginas) {
       await page.evaluate((n) => mudarAba(n, false), p);
       await page.waitForTimeout(120);
-      const r = await page.evaluate(({ traduzidas, lingua }) => {
+      const r = await page.evaluate(({ traduzidas, lingua, letra }) => {
+        // Letra grande: o painel mede em px, então multiplica o tamanho calculado de cada elemento (pelo CSSOM; o CSP só barra style= no HTML).
+        if (letra !== 1) {
+          // Sempre a partir do tamanho original: ao trocar de aba a página é a mesma, e sem soltar o valor anterior a letra se multiplicaria a cada aba.
+          for (const el of document.querySelectorAll('body *')) el.style.removeProperty('font-size');
+          const base = new Map([...document.querySelectorAll('body *')].map((el) => [el, parseFloat(getComputedStyle(el).fontSize)]));
+          for (const [el, px] of base) el.style.setProperty('font-size', (px * letra) + 'px', 'important');
+        }
         const visivel = (el) => { const s = getComputedStyle(el); const b = el.getBoundingClientRect();
           return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
         const nomeDe = (el) => (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent ||
@@ -145,12 +154,12 @@ for (const l of LINGUAS) {
           const s = getComputedStyle(el);
           if (s.clip !== 'auto' || s.position === 'absolute' && el.getBoundingClientRect().width <= 2) continue;   // só para leitor de tela
           const corta = s.textOverflow === 'ellipsis' || (s.whiteSpace === 'nowrap' && /hidden|clip/.test(s.overflowX));
-          if (corta && el.scrollWidth > el.clientWidth + 1) cortados.push(el.textContent.trim().slice(0, 50));
+          if (corta && el.scrollWidth > el.clientWidth + 1) cortados.push(el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : '') + ' ' + el.textContent.trim().slice(0, 50));
           // Na vertical: caixa que esconde o que passa da altura (altura fixa ou line-clamp) e o texto não cabe.
           else if (/hidden|clip/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 2) cortados.push('↕ ' + el.textContent.trim().slice(0, 48));
         }
         return { semNome, semAlt, largura, culpados, sobra, cortados, lang: document.documentElement.lang, dir: document.documentElement.dir };
-      }, { traduzidas: [...chaves], lingua: l });
+      }, { traduzidas: [...chaves], lingua: l, letra: LETRA });
       conferidas++;
       const onde = `${l}/${v.nome}/${p}`;
       if (r.largura > 1) falhas.push(`${onde}: rolagem para o lado (${r.largura}px a mais): ${r.culpados.join(' | ')}`);
@@ -180,6 +189,13 @@ console.log(relatorio);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, relatorio + '\n');
 // Medidas (Sofy, 04/12/2026, ~30 s): contraste, foco invisível com Tab e alvo < 24 px no celular reprovam também.
 import { spawnSync } from 'node:child_process';
-const medidas = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/painel-medidas.mjs'), '--reprova', '--saida', path.join(RAIZ, 'app/build/painel-medidas')], { encoding: 'utf8' });
+const medidas = LETRA !== 1 ? { status: 0 } : spawnSync(process.execPath, [path.join(RAIZ, 'scripts/painel-medidas.mjs'), '--reprova', '--saida', path.join(RAIZ, 'app/build/painel-medidas')], { encoding: 'utf8' });
 if (medidas.status) console.error(medidas.stderr || medidas.stdout);
-process.exit(falhas.length || medidas.status ? 1 : 0);
+// Letra grande (Sofy, 09/12/2026): a mesma conferência com o texto a 130%, em línguas de palavras longas (de, ru, cs), pt, en e árabe.
+let letraStatus = 0;
+if (LETRA === 1 && !arg('--linguas')) {
+  const g = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--letra', '1.3', '--linguas', 'pt,en,de,ru,cs,ar'], { encoding: 'utf8' });
+  letraStatus = g.status || 0;
+  if (letraStatus) console.error('### Letra a 130%\n' + (g.stdout || g.stderr));
+}
+process.exit(falhas.length || medidas.status || letraStatus ? 1 : 0);
