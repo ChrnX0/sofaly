@@ -404,7 +404,7 @@ class SleepingHome(internal val ctx: Context) {
      * Pergunta ao sistema o que toca (fora da thread da tela) e mostra ou esconde a linha. Pelo [TocandoAgoraTv.paraDescanso]:
      * vale sem a chave da pílula da HOME e não traz a capa.
      */
-    private fun conferirTocando() {
+    internal fun conferirTocando() {
         if (solto) return
         Fundo.rodar("descanso-tocando") {
             val p = runCatching { br.paulo.tvlauncher.listen.TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
