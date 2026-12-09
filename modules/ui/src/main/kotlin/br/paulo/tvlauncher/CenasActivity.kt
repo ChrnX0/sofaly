@@ -90,6 +90,7 @@ class CenasActivity : Activity() {
     private fun linha(titulo: String, detalhe: String, aoClicar: () -> Unit): TextView = TextView(this).apply {
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         background = Estilo.superficie(context, false)
         typeface = Estilo.fonte(500)
         setPaddingRelative(dp(20), dp(12), dp(20), dp(12))

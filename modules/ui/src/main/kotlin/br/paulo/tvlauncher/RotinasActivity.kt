@@ -193,6 +193,7 @@ class RotinasActivity : Activity() {
         titulo(titulo)
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         background = vidro(false)
         setOnClickListener { aoClicar() }
         setOnFocusChangeListener { v, temFoco ->

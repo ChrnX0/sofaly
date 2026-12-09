@@ -134,6 +134,7 @@ internal fun PainelRapidoActivity.perfis(): View {
 private fun PainelRapidoActivity.linhaPerfilCaixa() = Estilo.texto(this, Estilo.Papel.LEGENDA, "").apply {
     isFocusable = true
     isClickable = true
+    Estilo.comoBotao(this)
     maxLines = 1
     ellipsize = TextUtils.TruncateAt.END
     typeface = Estilo.fonte(500)
@@ -182,6 +183,7 @@ private fun PainelRapidoActivity.mostrarCrianca() {
 private fun PainelRapidoActivity.bolinhaPerfil(dentro: View, eAtiva: Boolean, aoClicar: () -> Unit) = FrameLayout(this).apply {
     isFocusable = true
     isClickable = true
+    Estilo.comoBotao(this)
     setPaddingRelative(dp(4), dp(4), dp(4), dp(4))
     background = anelPerfil(false, eAtiva)
     addView(dentro, FrameLayout.LayoutParams(-1, -1))

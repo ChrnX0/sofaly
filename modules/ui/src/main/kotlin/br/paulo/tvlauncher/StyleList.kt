@@ -122,7 +122,7 @@ object StyleList {
                     gravity = Gravity.TOP
                     minimumHeight = dp(ctx, 50)
                     setPaddingRelative(0, dp(ctx, 10), 0, dp(ctx, 10))
-                    isFocusable = true; isClickable = true
+                    isFocusable = true; isClickable = true; Estilo.comoBotao(this)
                     // Falado sem o "·" e sem a seta "›" (Revisão, TalkBack na Sala, 02/12/2026: lia "Imagem e som · >"): "Legenda, Desligada".
                     val falaValor = valorV?.text?.toString()?.replace("›", "")?.trim()?.takeIf { it.isNotEmpty() }
                     contentDescription = rotulo.toString().trim() + (falaValor?.let { ", $it" } ?: "") + if (i in marcadas) " ✓" else ""

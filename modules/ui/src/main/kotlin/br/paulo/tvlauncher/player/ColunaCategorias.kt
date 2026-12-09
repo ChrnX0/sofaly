@@ -234,7 +234,7 @@ class ColunaCategorias(
         val focado = ImageView(act).apply { setImageDrawable(iconeBotao(l, Estilo.ACENTO)); visibility = View.GONE }
         val lado = dp((22 * escala).toInt())
         return FrameLayout(act).apply {
-            isFocusable = true; isClickable = true; contentDescription = l.nome; background = fundoNormal
+            isFocusable = true; isClickable = true; Estilo.comoBotao(this); contentDescription = l.nome; background = fundoNormal
             addView(img, FrameLayout.LayoutParams(lado, lado, Gravity.CENTER))
             addView(focado, FrameLayout.LayoutParams(lado, lado, Gravity.CENTER))
             // Foco = disco branco com o ícone escuro (o mesmo contraste das linhas e das janelas).

@@ -35,6 +35,7 @@ internal fun PainelRapidoActivity.botaoLimpar(): View {
     limpar = Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.pr_limpar_tudo)).apply {
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         typeface = Estilo.fonte(500)
         setPaddingRelative(dp(Estilo.E2 - 4), dp(7), dp(Estilo.E2 - 4), dp(7))
         background = Estilo.caixa(this@botaoLimpar)
@@ -158,6 +159,7 @@ internal fun PainelRapidoActivity.linhaAviso(
         gravity = Gravity.CENTER_VERTICAL
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         setPaddingRelative(dp(Estilo.E2 - 4), dp(Estilo.E1 + 4), dp(Estilo.E2 - 4), dp(Estilo.E1 + 4))
         background = Estilo.superficie(this@linhaAviso, false)
         // Um nome só para o leitor de tela: "YouTube, há 5 min, título, texto", sem o "·" e sem emoji nas pontas.
@@ -203,6 +205,7 @@ internal fun PainelRapidoActivity.linhaRecado(recado: String, lido: Boolean): Vi
         orientation = LinearLayout.VERTICAL
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         setPaddingRelative(dp(Estilo.E2 - 4), dp(Estilo.E1 + 4), dp(Estilo.E2 - 4), dp(Estilo.E1 + 4))
         background = Estilo.superficie(this@linhaRecado, false)
         addView(texto)
@@ -240,6 +243,7 @@ internal fun PainelRapidoActivity.linhaCompra(item: String): View = Estilo.texto
     tag = "c:$item"
     isFocusable = true
     isClickable = true
+    Estilo.comoBotao(this)
     maxLines = 2
     ellipsize = TextUtils.TruncateAt.END
     contentDescription = getString(R.string.mural_riscar, item)

@@ -142,6 +142,8 @@ class DnsActivity : Activity() {
         val marca = texto(20f, if (marcada) destaque else textoSuave).apply {
             text = if (marcada) "●" else "○"
             minWidth = dp(44)
+            // A bolinha é só desenho: o leitor de tela falava "bola preta" e três linhas ficavam com o mesmo nome (Sofy, 09/12/2026).
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         val coluna = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -161,6 +163,8 @@ class DnsActivity : Activity() {
             background = vidro(false)
             addView(marca)
             addView(coluna, LinearLayout.LayoutParams(0, WRAP, 1f))
+            contentDescription = (if (marcada) getString(R.string.dns_em_uso, titulo) else titulo) + ", " + detalhe
+            Estilo.comoBotao(this)
             setOnClickListener { aoClicar() }
             if (aoSegurar != null) setOnLongClickListener { aoSegurar(); true }
             setOnFocusChangeListener { v, temFoco ->

@@ -174,7 +174,7 @@ class ModoSimplesActivity : Activity() {
     }
 
     private fun card(nome: String, pacote: String?, cor: Int, abrir: () -> Unit): View = FrameLayout(this).apply {
-        isFocusable = true; isClickable = true
+        isFocusable = true; isClickable = true; Estilo.comoBotao(this)
         // O leitor de tela lê o nó focado: sem descrição, o cartão chegava com texto vazio (Revisão, checklist 62, 04/12/2026).
         contentDescription = nome
         background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Estilo.matiz(cor, 0.6f), Estilo.matiz(cor, 0.35f)))

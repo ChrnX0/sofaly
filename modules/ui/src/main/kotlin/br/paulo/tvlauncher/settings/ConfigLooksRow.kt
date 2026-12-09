@@ -103,7 +103,7 @@ private fun ConfigLauncherActivity.cartaoVisual(l: HomeLooks.Look?, escolhido: B
     })
     return LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        isFocusable = true; isClickable = true
+        isFocusable = true; isClickable = true; Estilo.comoBotao(this)
         contentDescription = if (escolhido) getString(R.string.hl_em_uso, nome) else nome
         addView(miniatura, LinearLayout.LayoutParams(w, h))
         addView(Estilo.texto(this@cartaoVisual, Estilo.Papel.LEGENDA, nome).apply {
