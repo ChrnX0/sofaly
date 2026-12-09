@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.observer.SofyAiRules
 import br.paulo.tvlauncher.observer.SofyRepair
 import br.paulo.tvlauncher.observer.SofyRepair.Need
 import br.paulo.tvlauncher.observer.SofyRepair.Result
@@ -253,13 +254,13 @@ class SofyAiSpendTest {
     @Test fun modoNormal80Cheio100() {
         val n = R.DEFAULT_BUDGET_CENTS   // US$ 20
         assertEquals(2_000L, n)
-        assertEquals(R.Mode.NORMAL, R.mode(0.0, n))
-        assertEquals(R.Mode.NORMAL, R.mode(15.99, n))
-        assertEquals(R.Mode.CHEAP, R.mode(16.0, n))    // 80%
-        assertEquals(R.Mode.CHEAP, R.mode(19.99, n))
-        assertEquals(R.Mode.STOPPED, R.mode(20.0, n))  // 100%
-        assertEquals(R.Mode.STOPPED, R.mode(500.0, n))
-        assertEquals(R.Mode.NORMAL, R.mode(9_999.0, 0)) // 0 = sem teto
+        assertEquals(SofyAiRules.Mode.NORMAL, R.mode(0.0, n))
+        assertEquals(SofyAiRules.Mode.NORMAL, R.mode(15.99, n))
+        assertEquals(SofyAiRules.Mode.CHEAP, R.mode(16.0, n))    // 80%
+        assertEquals(SofyAiRules.Mode.CHEAP, R.mode(19.99, n))
+        assertEquals(SofyAiRules.Mode.STOPPED, R.mode(20.0, n))  // 100%
+        assertEquals(SofyAiRules.Mode.STOPPED, R.mode(500.0, n))
+        assertEquals(SofyAiRules.Mode.NORMAL, R.mode(9_999.0, 0)) // 0 = sem teto
     }
 
     @Test fun gastoDoMesVemDosContadoresPorModelo() {
@@ -287,18 +288,19 @@ class SofyAiSpendTest {
     }
 
     @Test fun naFaixaDosOitentaSoOModeloBarato() {
-        val s = R.Settings(R.Provider.CLAUDE, R.Provider.CLAUDE.base, "claude-haiku-5-5", "k", ownModel = false)
+        val s = SofyAiRules.Settings(SofyAiRules.Provider.CLAUDE, SofyAiRules.Provider.CLAUDE.base, "claude-haiku-5-5", "k", ownModel = false)
         val all = setOf("claude-haiku-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-opus-5-5")
         // Revisão sem Haiku na chave cairia no Sonnet; barata, volta ao mais barato indicado.
         val semHaiku = setOf("claude-sonnet-5-5", "claude-fable-5-2")
-        assertEquals("claude-sonnet-5-5", R.chain(R.Task.REVIEW, s, null, null, null, semHaiku).first().model)
-        assertEquals("claude-haiku-5-5", R.chain(R.Task.REVIEW, s, null, null, null, all, cheap = true).first().model)
+        assertEquals("claude-sonnet-5-5", R.chain(SofyAiRules.Task.REVIEW, s, null, null, null, semHaiku).first().model)
+        assertEquals("claude-haiku-5-5", R.chain(SofyAiRules.Task.REVIEW, s, null, null, null, all, cheap = true).first().model)
         // Segunda opinião é o Fable/Opus: na faixa barata ninguém pergunta (a regra espera a próxima noite).
-        assertTrue(R.chain(R.Task.SECOND, s, null, null, null, all).isNotEmpty())
-        assertTrue(R.chain(R.Task.SECOND, s, null, null, null, all, cheap = true).isEmpty())
+        assertTrue(R.chain(SofyAiRules.Task.SECOND, s, null, null, null, all).isNotEmpty())
+        assertTrue(R.chain(SofyAiRules.Task.SECOND, s, null, null, null, all, cheap = true).isEmpty())
         // O modelo que o dono escreveu fica (a escolha é dele); aos 100% tudo para de qualquer jeito.
-        val dono = s.copy(model = "claude-fable-5-2", ownModel = true)
-        assertEquals("claude-fable-5-2", R.chain(R.Task.REPAIR, dono, null, null, null, all, cheap = true).first().model)
+        val dono: SofyAiRules.Settings = SofyAiRules.Settings(SofyAiRules.Provider.CLAUDE, SofyAiRules.Provider.CLAUDE.base, "claude-fable-5-2", "k", ownModel = true)
+        val cadeia: List<SofyAiRules.Settings> = R.chain(SofyAiRules.Task.REPAIR, dono, null, null, null, availPrimary = all, cheap = true)
+        assertEquals("claude-fable-5-2", cadeia.first().model)
     }
 
     @Test fun respostaSemTextoDizPorque() {
