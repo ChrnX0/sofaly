@@ -15,10 +15,8 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import androidx.media3.common.C
-import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import br.paulo.tvlauncher.alarm.TocandoAgora
 import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.listen.AjustesPodcast
@@ -34,7 +32,6 @@ import br.paulo.tvlauncher.listen.SleepNoisePlayer
 import br.paulo.tvlauncher.listen.Transcricao
 import br.paulo.tvlauncher.listen.TranscricaoNuvem
 import br.paulo.tvlauncher.player.Episodio
-import br.paulo.tvlauncher.player.PlayerEngine
 import br.paulo.tvlauncher.player.Posicao
 import java.util.concurrent.CopyOnWriteArraySet
 
@@ -68,7 +65,7 @@ class OuvirServico : Service() {
         private const val ACAO_RADIO = "br.paulo.tvlauncher.OUVIR_RADIO"
         private const val EXTRA_RADIO = "radio"
         const val RETENTATIVAS = 2
-        private const val ESPERA_RETENTATIVA_MS = 3_000L
+        internal const val ESPERA_RETENTATIVA_MS = 3_000L
         /** Pausa mais longa que isto: continuar = voltar ao vivo. */
         const val VOLTAR_AO_VIVO_MS = 15_000L
 
@@ -91,12 +88,12 @@ class OuvirServico : Service() {
         const val AVANCAR_MS = 30_000L
         /** Velocidades oferecidas (sem mudar o tom: o ExoPlayer ajusta o tempo, não a afinação). */
         val VELOCIDADES = listOf(0.8f, 1.0f, 1.2f, 1.5f, 1.75f, 2.0f)
-        private const val PREFS = "ouvir"
-        private const val CHAVE_VELOCIDADE = "velocidade"
-        private const val CHAVE_SILENCIO = "pular_silencio"
+        internal const val PREFS = "ouvir"
+        internal const val CHAVE_VELOCIDADE = "velocidade"
+        internal const val CHAVE_SILENCIO = "pular_silencio"
         fun velocidade(ctx: Context) = ctx.getSharedPreferences(PREFS, MODE_PRIVATE).getFloat(CHAVE_VELOCIDADE, 1f).takeIf { it in VELOCIDADES } ?: 1f
         fun pularSilencio(ctx: Context) = ctx.getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(CHAVE_SILENCIO, false)
-        private const val CHAVE_VOZ = "voz_clara"
+        internal const val CHAVE_VOZ = "voz_clara"
         /** Voz clara (equalizador da fala + compressor, o mesmo efeito do vídeo): vale para a rádio e para os podcasts sem ajuste próprio. */
         fun vozClara(ctx: Context) = ctx.getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(CHAVE_VOZ, false)
         /** O ajuste próprio do podcast [feed] ([AjustesPodcast]), ou null (vale o geral). */
@@ -201,23 +198,23 @@ class OuvirServico : Service() {
     private val ativo: Boolean get() = radio != null || episodio != null || ruido != null
     /** A música que a rádio manda (ICY), "" se não manda. */
     var musica: String = ""
-        private set
+        internal set
     /** "Já tocou" de cada rádio desta vez (id → mais nova primeiro). Só na memória: some quando o player fecha. */
-    private val tocadas = HashMap<String, List<Radios.Tocada>>()
+    internal val tocadas = HashMap<String, List<Radios.Tocada>>()
     fun tocadas(radioId: String): List<Radios.Tocada> = tocadas[radioId].orEmpty()
-    private var tentativas = 0
+    internal var tentativas = 0
     internal var emPrimeiroPlano = false
     /** O último pedido de começar: [parar] encerra só até ele (um pedido novo que chegou no meio não é cortado). */
     private var ultimoInicio = 0
     /** Quando pausou (elapsedRealtime), 0 = tocando. */
-    private var pausouEm = 0L
+    internal var pausouEm = 0L
 
     /** Som saindo agora. */
     val tocando: Boolean get() = player?.isPlaying == true || ruidoPlayer?.tocando == true
     /** Pausado pela pessoa (ou pelo Android), com a rádio ainda carregada. */
     val pausado: Boolean get() = player?.playWhenReady == false || ruidoPlayer?.pausado == true
 
-    private val pausaLonga = Runnable { Log.i(TAG, "pausado há muito tempo: parei"); parar() }
+    internal val pausaLonga = Runnable { Log.i(TAG, "pausado há muito tempo: parei"); parar() }
     /** Podcast: grava onde está a cada [SALVAR_MS] tocando (a TV pode ser desligada da tomada a qualquer hora). */
     private val salvarPeriodico = object : Runnable {
         override fun run() { if (tocando) salvarPosicao(); ui.postDelayed(this, SALVAR_MS) }
@@ -455,75 +452,6 @@ class OuvirServico : Service() {
         resumo = ""; resumindo = false; propagandas = emptyList(); puladas.clear()
     }
 
-    private fun novoPlayer(url: String, fala: Boolean): ExoPlayer {
-        val http = PlayerEngine.data(this, userAgent = Http.USER_AGENT)
-        val item = PlayerEngine.item(url).build()
-        // O motor único (PlayerEngine), com o foco de áudio: pausa quando outro app toca, abaixa quando o Assistente fala.
-        return PlayerEngine.build(this, contentType = if (fala) C.AUDIO_CONTENT_TYPE_SPEECH else C.AUDIO_CONTENT_TYPE_MUSIC).also { p ->
-            p.addListener(object : Player.Listener {
-                override fun onMediaMetadataChanged(m: androidx.media3.common.MediaMetadata) {
-                    // ICY "StreamTitle" (Artista - Música) chega como título quando o player lê a rádio direto.
-                    if (gravador == null) novoTitulo(listOfNotNull(m.title?.toString(), m.artist?.toString()))
-                }
-                override fun onIsPlayingChanged(isPlaying: Boolean) {
-                    if (isPlaying) tentativas = 0
-                    publicar()
-                }
-                override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-                    if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS) {
-                        // Outro app pegou o som de vez: parar (rádio ao vivo pausada não tem para onde voltar; o
-                        // episódio grava onde parou). Fora do próprio callback: soltar o player dentro dele é arriscado.
-                        Log.i(TAG, "outro app pegou o som: parei"); ui.post { parar() }; return
-                    }
-                    ui.removeCallbacks(pausaLonga)
-                    pausouEm = if (playWhenReady) 0L else SystemClock.elapsedRealtime()
-                    if (!playWhenReady) { ui.postDelayed(pausaLonga, TocandoAgora.PAUSADA_MAX_MS); if (episodio != null) salvarPosicao() }
-                    publicar()
-                }
-                override fun onPlaybackStateChanged(estado: Int) {
-                    if (estado != Player.STATE_ENDED) return
-                    // Rádio: o servidor fechou a transmissão sem erro (reiniciou); ao vivo não "acaba", é queda.
-                    // Episódio: chegou ao fim = ouvido, e para (nada toca sozinho depois).
-                    if (episodio != null) ui.post { terminouEpisodio() } else caiu(p, "fim da transmissão")
-                }
-                override fun onPlayerError(error: PlaybackException) = caiu(p, error.errorCodeName)
-            })
-            p.setMediaSource(DefaultMediaSourceFactory(http).createMediaSource(item))
-        }
-    }
-
-    /** Texto de espera não vale (Radios.musicaUtil). Mudou: anota em "Já tocou" e mostra. */
-    private fun novoTitulo(partes: List<String>) {
-        val r = radio ?: return
-        val t = partes.filter { Radios.musicaUtil(it, r.nome) }.distinct().joinToString(" · ")
-        if (t != musica) {
-            musica = t
-            tocadas[r.id] = Radios.comTocada(tocadas[r.id].orEmpty(), t, System.currentTimeMillis())
-            publicar()
-        }
-    }
-
-    /** A rádio caiu: com o som pedido, tenta de novo [RETENTATIVAS] vezes; depois avisa e para. Pausada, espera o continuar. */
-    private fun caiu(p: ExoPlayer, motivo: String) {
-        val nome = radio?.nome ?: episodio?.ep?.titulo ?: return
-        Log.w(TAG, "$nome: $motivo (tentativa ${tentativas + 1})")
-        // A gravação nem começou (servidor recusa a 2ª forma de pedir, formato estranho): esta rádio toca direto, sem fita.
-        val g = gravador
-        if (g != null && player === p && g.anel.escrito == 0L && usarFita) {
-            Log.w(TAG, "fita não começou: toca direto"); usarFita = false
-            pararGravador(); radio?.let { p.setMediaSource(direto(it)) }
-        }
-        if (!p.playWhenReady) { publicar(); return }   // pausada: continuar() reconecta; não volta a tocar sozinha
-        if (tentativas < RETENTATIVAS) {
-            tentativas++
-            // Rádio: reconecta no "agora". Episódio: o prepare retoma do ponto em que estava.
-            ui.postDelayed({ if (player === p && p.playWhenReady) { reconectar(p); p.prepare() } }, ESPERA_RETENTATIVA_MS)
-            return
-        }
-        TvNotice.quick(this, nome, getString(if (radio != null) R.string.ra_falhou else R.string.pod_falhou), 6)
-        ui.post { parar() }
-    }
-
     fun alternar() {
         ruidoPlayer?.let { if (it.pausado) continuar() else pausar(); return }
         val p = player ?: return; if (p.playWhenReady) pausar() else continuar()
@@ -563,67 +491,6 @@ class OuvirServico : Service() {
     }
 
     fun irPara(ms: Long) { val p = player ?: return; if (episodio != null) { p.seekTo(ms.coerceAtLeast(0)); publicar() } }
-
-    /**
-     * Velocidade, pular silêncios e voz clara mudados no player: com o podcast tocando que tem ajuste próprio, muda o
-     * ajuste dele; senão, o geral do Ouvir (vale para todos os outros).
-     */
-    fun definirVelocidade(v: Float) {
-        if (v !in VELOCIDADES) return
-        if (!mudarProprio { it.copy(velocidade = v) }) getSharedPreferences(PREFS, MODE_PRIVATE).edit().putFloat(CHAVE_VELOCIDADE, v).apply()
-        if (episodio != null) player?.setPlaybackSpeed(v)
-        publicar()
-    }
-
-    fun definirPularSilencio(sim: Boolean) {
-        if (!mudarProprio { it.copy(pularSilencio = sim) }) getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(CHAVE_SILENCIO, sim).apply()
-        if (episodio != null) player?.skipSilenceEnabled = sim
-        publicar()
-    }
-
-    fun definirVozClara(sim: Boolean) {
-        if (!mudarProprio { it.copy(vozClara = sim) }) getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(CHAVE_VOZ, sim).apply()
-        aplicarEfeito()
-        publicar()
-    }
-
-    /** O podcast tocando tem ajuste próprio: aplica [f] nele e devolve true. Sem ajuste próprio (ou rádio): false. */
-    private fun mudarProprio(f: (AjustesPodcast.Ajuste) -> AjustesPodcast.Ajuste): Boolean {
-        val feed = episodio?.feed ?: return false
-        val a = ajuste(this, feed) ?: return false
-        gravarAjuste(this, feed, f(a)); return true
-    }
-
-    /**
-     * Liga ou desliga o ajuste próprio do podcast tocando. Ligar copia o que vale agora (o geral), para nada mudar de
-     * repente; desligar volta ao geral na hora.
-     */
-    fun definirProprio(sim: Boolean) {
-        val e = episodio ?: return
-        if (sim) {
-            if (ajuste(this, e.feed) != null) return
-            gravarAjuste(this, e.feed, AjustesPodcast.Ajuste(velocidade(this), vozClara(this), pularSilencio(this)))
-        } else gravarAjuste(this, e.feed, null)
-        reaplicar()
-    }
-
-    /** Muda abertura/fim do podcast tocando (cria o ajuste próprio se não houver). */
-    fun definirAberturaFim(aberturaS: Int? = null, fimS: Int? = null) {
-        val e = episodio ?: return
-        val a = ajuste(this, e.feed) ?: AjustesPodcast.Ajuste(velocidade(this), vozClara(this), pularSilencio(this))
-        gravarAjuste(this, e.feed, a.copy(aberturaS = aberturaS ?: a.aberturaS, fimS = fimS ?: a.fimS))
-        reaplicar()
-    }
-
-    /** Aplica de novo no player tudo o que vale para o podcast tocando. */
-    private fun reaplicar() {
-        val e = episodio ?: return
-        val ef = efetivo(this, e.feed)
-        player?.setPlaybackSpeed(ef.velocidade); player?.skipSilenceEnabled = ef.pularSilencio
-        aplicarEfeito()
-        ui.removeCallbacks(vigiaFim); ui.postDelayed(vigiaFim, 1_000)
-        publicar()
-    }
 
     /**
      * Timer para dormir (player de podcast, 18/11/2026): pausa sozinho daqui a [ms] (null ou 0 = desliga). Pausa, não
@@ -693,7 +560,7 @@ class OuvirServico : Service() {
     val duracaoMs: Long get() = player?.duration?.takeIf { it != C.TIME_UNSET && it > 0 } ?: ((episodio?.ep?.duracaoS ?: 0) * 1000L)
 
     /** Grava onde o episódio está (fora da thread da tela: é disco). */
-    private fun salvarPosicao(fim: Boolean = false) {
+    internal fun salvarPosicao(fim: Boolean = false) {
         val e = episodio ?: return
         val dur = duracaoMs
         val ms = if (fim) maxOf(dur, posicaoMs) else posicaoMs
@@ -703,7 +570,7 @@ class OuvirServico : Service() {
     }
 
     /** [pulouFim]: chegou ao trecho do fim que o dono mandou pular ([vigiaFim]); é fim, mesmo antes dos 95%. */
-    private fun terminouEpisodio(pulouFim: Boolean = false) {
+    internal fun terminouEpisodio(pulouFim: Boolean = false) {
         if (episodio == null) return
         // Conexão que cai sem erro (áudio sem tamanho declarado) também chega aqui: antes de 95% da duração conhecida
         // não é fim, é queda. Guarda onde parou (o parar grava) e avisa; não marca como ouvido.
@@ -743,7 +610,7 @@ class OuvirServico : Service() {
     internal fun soltarPlayer() { soltarRuido(); pararGravador(); efeitos.soltar(); ui.removeCallbacks(vigiaFim); player?.let { runCatching { it.release() } }; player = null }
 
     /** Liga ou solta a voz clara no player da vez, conforme o ajuste do podcast (ou o geral, na rádio). */
-    private fun aplicarEfeito() {
+    internal fun aplicarEfeito() {
         val p = player ?: return
         val voz = episodio?.let { efetivo(this, it.feed).vozClara } ?: vozClara(this)
         // Voz clara = equalizador da fala + compressor (como o Voice Boost do Overcast): a fala sobe, o grito não estoura.
@@ -751,7 +618,7 @@ class OuvirServico : Service() {
     }
 
     /** Podcast com "pular o fim": confere a cada segundo se já chegou nele (aí conta como ouvido e para). */
-    private val vigiaFim = object : Runnable {
+    internal val vigiaFim = object : Runnable {
         override fun run() {
             val e = episodio ?: return
             val fim = efetivo(this@OuvirServico, e.feed).fimS
