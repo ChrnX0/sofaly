@@ -21,7 +21,6 @@ import br.paulo.tvlauncher.web.BrowserStore
 import br.paulo.tvlauncher.web.BrowserKids
 import br.paulo.tvlauncher.web.BrowserTabs
 import br.paulo.tvlauncher.web.BrowserTyping
-import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.web.BrowserCleaner
 import br.paulo.tvlauncher.web.BrowserReader
@@ -60,7 +59,7 @@ class BrowserActivity : Activity() {
     internal var aoSairDaTelaCheia: WebChromeClient.CustomViewCallback? = null
     // Abas (BrowserTabs): só a página da aba ativa fica viva no WebView; as outras guardam o estado aqui, em memória.
     internal var abas = BrowserTabs.start(BrowserRules.HOME)
-    private val estadosDasAbas = HashMap<Int, Bundle>()
+    internal val estadosDasAbas = HashMap<Int, Bundle>()
     private lateinit var botaoAbas: TextView
     internal var cx = 0f
     internal var cy = 0f
@@ -226,82 +225,15 @@ class BrowserActivity : Activity() {
     /** O último endereço que o modo infantil parou no começo (o onPageFinished dele não é furo). */
     internal var paradoEm = ""
 
-    internal fun bloqueadoParaCrianca(url: String): Boolean = infantil && !BrowserKids.allows(sitesLiberados, url)
-
-    /**
-     * Relê o modo infantil e a lista de sites (achado F1). Acabou de ligar: o WebView é trocado por um novo (nada do histórico
-     * de voltar dos pais fica para trás), as abas guardadas perdem o histórico e só abre [destino] (a navegação que pedia
-     * agora) ou a página atual se estiver na lista. Já estava ligado: a página atual que saiu da lista é parada na hora
-     * (com [destino], quem chamou confere o destino). Devolve true quando acabou de ligar (o WebView já é outro).
-     */
-    private fun atualizarModoInfantil(destino: String? = null): Boolean {
-        if (!::web.isInitialized || isDestroyed) return false
-        val antes = infantil
-        infantil = infantilNoArquivo()
-        sitesLiberados = sitesDisco
-        val mudou = BrowserKids.change(antes, infantil)
-        if (mudou == BrowserKids.Change.OFF) return false
-        val atual = web.url.orEmpty()
-        if (mudou == BrowserKids.Change.JUST_ON) {
-            estadosDasAbas.clear()
-            trocarWebView()
-            val alvo = destino?.takeIf { BrowserRules.allowed(it) } ?: atual
-            val site = BrowserRules.allowed(alvo)
-            if (site && !bloqueadoParaCrianca(alvo)) irPara(alvo)
-            else { web.loadUrl("about:blank"); if (site) { paradoEm = alvo; avisarSiteNaoLiberado(alvo) } }
-            return true
-        }
-        if (destino == null && BrowserRules.allowed(atual) && atual != paradoEm && bloqueadoParaCrianca(atual)) {
-            paradoEm = atual
-            web.stopLoading(); web.loadUrl("about:blank")
-            avisarSiteNaoLiberado(atual)
-        }
-        return false
-    }
+    // Funções do modo infantil: BrowserKidsMode.kt (Refatoração G, fase 5).
 
     /**
      * O modo infantil e a lista de sites como estão no arquivo (o processo principal é quem grava). Era lido do disco a cada
      * navegação, na thread da tela (caça 03/12/2026); agora uma cópia, relida fora dela: pelo vigia da pasta (que já roda
      * numa linha própria), no onResume e a cada navegação ([ligouSemATelaVer]).
      */
-    @Volatile private var infantilDisco = false
-    @Volatile private var sitesDisco: Set<String> = emptySet()
-
-    /** Lê o arquivo (disco): fora da thread da tela, salvo a leitura do onCreate. */
-    private fun lerModoInfantilDoDisco() {
-        infantilDisco = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(infantilDisco)
-        sitesDisco = runCatching { PlayerArmazem.kidsSites(this) }.getOrDefault(sitesDisco)
-    }
-
-    /** Relê no fundo e aplica na tela ([atualizarModoInfantil]) quando volta. */
-    private fun releModoInfantil(destino: String? = null) {
-        Fundo.rodar("navegador-infantil") {
-            lerModoInfantilDoDisco()
-            runOnUiThread { atualizarModoInfantil(destino) }
-        }
-    }
-
-    private fun infantilNoArquivo(): Boolean = infantilDisco
-
-    /**
-     * Nos retornos de navegação do WebView (revisão 02/12/2026, achado F1): o modo infantil ligou e a tela ainda não viu?
-     * A troca do WebView não pode acontecer dentro do retorno dele: fica para logo depois, já com o [destino], e quem chamou
-     * cancela esta navegação.
-     */
-    internal fun ligouSemATelaVer(destino: String): Boolean {
-        if (infantil) return false
-        if (!infantilNoArquivo()) {
-            // A cópia diz desligado: confere o disco no fundo. Ligou e o vigia não avisou? A página que passou é parada já
-            // (atualizarModoInfantil troca o WebView e só abre o destino se estiver liberado).
-            Fundo.rodar("navegador-infantil") {
-                lerModoInfantilDoDisco()
-                if (infantilDisco) runOnUiThread { if (!infantil) atualizarModoInfantil(destino) }
-            }
-            return false
-        }
-        raiz.post { atualizarModoInfantil(destino) }
-        return true
-    }
+    @Volatile internal var infantilDisco = false
+    @Volatile internal var sitesDisco: Set<String> = emptySet()
 
     /**
      * Vigia da pasta do player (revisão 02/12/2026, achado F1): a rotina, o painel no celular ou o perfil da criança ligam
@@ -309,36 +241,7 @@ class BrowserActivity : Activity() {
      * renomeação, e o inotify do sistema avisa este processo também; o aviso chega numa linha própria e vai para a tela.
      * Guardado num campo: um FileObserver sem referência para de vigiar quando o coletor o recolhe.
      */
-    private var vigiaParental: android.os.FileObserver? = null
-
-    private fun vigiarModoInfantil() {
-        val pasta = runCatching { PlayerArmazem.pasta(this) }.getOrNull() ?: return
-        val mascara = android.os.FileObserver.CLOSE_WRITE or android.os.FileObserver.MOVED_TO or android.os.FileObserver.DELETE
-        vigiaParental = object : android.os.FileObserver(pasta, mascara) {
-            override fun onEvent(event: Int, path: String?) {
-                if (!BrowserKids.isRulesFile(path)) return
-                lerModoInfantilDoDisco()   // já numa linha própria do vigia, fora da tela
-                runOnUiThread { atualizarModoInfantil() }
-            }
-        }.also { runCatching { it.startWatching() } }
-    }
-
-    internal fun avisarSiteNaoLiberado(url: String) {
-        val site = BrowserKids.host(url) ?: BrowserRules.siteName(url)
-        val d = CaixaTv(this).setTitle(getString(R.string.browser_kids_title))
-            .setMessage(getString(R.string.browser_kids_msg, site))
-            .setPositiveButton(getString(R.string.browser_kids_allow)) { _, _ ->
-                PinNaTela.pedir(this, getString(R.string.browser_kids_pin)) {
-                    // Parte do disco, não da cópia desta tela: um site tirado nas Configurações não volta junto.
-                    sitesLiberados = BrowserKids.add(PlayerArmazem.kidsSites(this), url)
-                    PlayerArmazem.setKidsSites(this, sitesLiberados)
-                    sitesDisco = sitesLiberados
-                    irPara(url)
-                }
-            }
-            .setNegativeButton(android.R.string.cancel, null).create()
-        d.show()
-    }
+    internal var vigiaParental: android.os.FileObserver? = null
 
     /** Letra e identificação certas para a página que vai abrir; usa a versão de TV do site quando ele tem uma. */
     internal fun irPara(url: String) {

@@ -20,7 +20,7 @@ object VigiaDisco {
     /** Quem pode, e por quê. Vale se a chave (classe.método) aparece na cadeia do nosso código que pediu o IO. */
     val PERMITIDOS = mapOf(
         "VigiaAtualizacao.lerRapido" to "decide antes de a tela abrir se o modo seguro a fecha; com a cópia aquecida no fundo, é só a data do arquivo",
-        "BrowserActivity.lerModoInfantilDoDisco" to "a 1ª página não pode abrir sem saber do modo infantil (as seguintes releem no fundo)",
+        "BrowserKidsModeKt.lerModoInfantilDoDisco" to "(BrowserKidsMode.kt) a 1ª página não pode abrir sem saber do modo infantil (as seguintes releem no fundo)",
         "ModoSeguro.estado" to "decide ANTES de a HOME desenhar se entra no modo seguro (um exists)",
         "PerfilDados.chaveAtiva" to "chave do perfil, arquivo de poucos bytes que o :player também lê; já com cópia em memória na troca",
     )
