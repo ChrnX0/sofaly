@@ -41,13 +41,15 @@ object LeakWatch {
      * DUMP; recusado com o shell emprestado, RegrasEmprestimo). O retrato tem tudo o que está na memória (inclusive
      * senhas e chaves): fica comprimido na pasta do app em Android/data (que só o adb lê), vale para UM `adb pull` e
      * sai com [apagarRetrato]. Trava o processo por alguns segundos enquanto grava: só com a TV parada.
+     * [nome] separa o retrato de cada processo (09/12/2026: o :player, de Filmes e Séries, tem o seu, "heap-player";
+     * PlayerDiagReceiver.kt).
      */
-    fun retrato(ctx: android.content.Context): String {
+    fun retrato(ctx: android.content.Context, nome: String = "heap"): String {
         val pasta = java.io.File(ctx.getExternalFilesDir(null) ?: return "sem armazenamento externo", PASTA_RETRATO)
         apagarRetrato(ctx)
         pasta.mkdirs()
-        val cru = java.io.File(pasta, "heap.hprof")
-        val gz = java.io.File(pasta, "heap.hprof.gz")
+        val cru = java.io.File(pasta, "$nome.hprof")
+        val gz = java.io.File(pasta, "$nome.hprof.gz")
         val antes = SystemClock.elapsedRealtime()
         repeat(2) { Runtime.getRuntime().gc(); System.runFinalization() }
         try {
@@ -70,4 +72,7 @@ object LeakWatch {
     }
 
     private const val PASTA_RETRATO = "diag"
+
+    /** Tag do logcat em que o :player responde (PlayerDiagReceiver.kt). */
+    const val TAG = "TvLauncher.LeakWatch"
 }

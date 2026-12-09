@@ -1151,6 +1151,8 @@
         <service android:name=".GravacaoServico" android:exported="false" android:process=":player"
             android:foregroundServiceType="dataSync" />
         <receiver android:name=".GravacaoReceiver" android:exported="false" android:process=":player" />
+        <!-- Vazamentos e retrato da memória do :player, pedidos pelo EXTRAS (PlayerDiagReceiver.kt). -->
+        <receiver android:name=".PlayerDiagReceiver" android:exported="false" android:process=":player" />
         <!-- Ideia 87: rádios (catálogo mundial radio-browser.info). No processo do player: o som é dele. -->
         <activity android:name=".RadioActivity" android:exported="false" android:process=":player"
             android:excludeFromRecents="true" android:launchMode="singleTask"

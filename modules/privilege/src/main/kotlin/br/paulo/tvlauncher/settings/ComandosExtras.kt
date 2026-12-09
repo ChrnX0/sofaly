@@ -409,10 +409,12 @@ object ComandosExtras {
             }
         } ?: "falta --es pacote"   // Observador: sinais, o que está fora do normal, recados e registro
         "abertura" -> br.paulo.tvlauncher.observer.StartupTrace.relatorio()   // abertura a frio em etapas (StartupTrace.kt)
-        "vazamentos" -> LeakWatch.relatorio()   // telas fechadas que continuam na memória (LeakWatch.kt)
+        // telas fechadas que continuam na memória (LeakWatch.kt); --es proc player pergunta ao processo de Filmes e Séries
+        "vazamentos" -> if (i.getStringExtra("proc") == "player") pedirAoPlayer(ctx, "vazamentos") else LeakWatch.relatorio()
         // Retrato da memória (heap dump comprimido em Android/data/<pacote>/files/diag): quem segura a tela presa. Tem dados
         // privados: um adb pull e depois retrato_apagar. Só com a TV parada (trava o processo alguns segundos).
-        "retrato" -> LeakWatch.retrato(ctx)
+        // --es proc player: o do :player (heap-player.hprof.gz); a trava do empréstimo vale igual (o comando é "retrato").
+        "retrato" -> if (i.getStringExtra("proc") == "player") pedirAoPlayer(ctx, "retrato") else LeakWatch.retrato(ctx)
         "retrato_apagar" -> LeakWatch.apagarRetrato(ctx)
         "vitais" -> VitaisTv.textoAdb(ctx)   // degrau 2: quedas e travadas do launcher por dia (VitaisLocais.kt)
         // Elevação, onda 0: placar dos 7 pilares (JSON + séries cruas); a tela "Como esta TV está indo"; antes e depois da limpeza.
@@ -506,6 +508,17 @@ object ComandosExtras {
     }
 
     /** "perfis": a lista unida (Perfil.perfis), na ordem do painel rápido. */
+    /**
+     * O :player (Filmes, Séries, player) é outro processo: o LeakWatch dele só se conta lá dentro (09/12/2026, tela presa
+     * no :player depois de fechar Séries). Manda o pedido ao PlayerDiagReceiver (não exportado: só o próprio app chega
+     * nele, então a trava do empréstimo feita aqui vale) e a resposta sai no logcat do :player.
+     */
+    private fun pedirAoPlayer(ctx: Context, o: String): String {
+        ctx.sendBroadcast(Intent().setClassName(ctx.packageName, AppIdentity.className("PlayerDiagReceiver")).putExtra("o", o))
+        return "pedido ao :player; resposta em: logcat -s ${LeakWatch.TAG}" +
+            if (o == "retrato") " (arquivo diag/heap-player.hprof.gz; depois do adb pull: retrato_apagar)" else ""
+    }
+
     private fun perfisJson(ctx: Context): String {
         val todos = Perfil.perfis(ctx)
         val ativa = Perfil.ativa(ctx, todos)
