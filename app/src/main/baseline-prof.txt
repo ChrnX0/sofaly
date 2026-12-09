@@ -4454,7 +4454,7 @@ PLbr/paulo/tvlauncher/ExternalStore;->filesMover(Landroid/content/Context;Ljava/
 PLbr/paulo/tvlauncher/FilaComPrazo$$ExternalSyntheticLambda0;-><init>(JLandroidx/media3/session/legacy/MediaSessionCompat;JLkotlin/jvm/functions/Function0;)V
 PLbr/paulo/tvlauncher/FilmesActivity$extRapidas$1;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 PLbr/paulo/tvlauncher/FilmesActivity;->addedOf(Ljava/lang/Object;)J
-PLbr/paulo/tvlauncher/FilmesActivity;->duracaoCurta(I)Ljava/lang/String;
+PLbr/paulo/tvlauncher/FilmesActivity;->duracaoCurta$sofaly_ui_release(I)Ljava/lang/String;
 PLbr/paulo/tvlauncher/FilmesActivity;->groupOf(Ljava/lang/Object;)Ljava/lang/String;
 PLbr/paulo/tvlauncher/FilmesActivity;->nameOf(Ljava/lang/Object;)Ljava/lang/String;
 PLbr/paulo/tvlauncher/FilmesActivity;->onKeyDown(ILandroid/view/KeyEvent;)Z

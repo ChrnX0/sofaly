@@ -161,7 +161,7 @@ class PlayerVodTest {
     }
 
     @Test fun fichasDaHomeEPlayerUsamNomeTela() {
-        for (arq in listOf("SeriesActivity.kt", "SeriesPlayback.kt", "FilmesActivity.kt")) {
+        for (arq in listOf("SeriesActivity.kt", "SeriesPlayback.kt", "FilmesActivity.kt", "FilmesFicha.kt")) {
             val src = CodeSource.file(arq).readText()
             for (l in src.lines().filter { "FichaHome(" in it || "comCortina(" in it || "VodActivity.abrir(" in it })
                 assertTrue("$arq ainda usa nomeLimpo no título da ficha/player: $l", "Vod.nomeLimpo(" !in l)
