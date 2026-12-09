@@ -446,7 +446,7 @@ class PlayerListaTela(
 
     // ---------------------------------------------------------------- detalhe (direita)
 
-    // montarDetalhe() e mostrarDetalhe(): PlayerListaDetalhe.kt (Refatoração G, fase 5).
+    // montarDetalhe() e mostrarDetalhe(): PlayerListDetail.kt (Refatoração G, fase 5).
 
     // ---------------------------------------------------------------- peças
 
