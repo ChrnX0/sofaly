@@ -14,8 +14,8 @@ class HomeStartupWorkTest {
     private val onCreate get() = onCreateMain + CodeSource.file("HomeCreate.kt").readText()
         .substringAfter("internal fun MainActivity.montarHome()").substringBefore("private fun MainActivity.mapasNaRegua()")
     private val ordem = listOf("Privilegio.religarAcessibilidade(this)", "Privilegio.vigiarDepuracaoSemFio(this)", "PrivilegioDO.aplicar(this)",
-        "PainelWeb.ajustar(this)", "RelayTv.ajustar(this)", "HistoricoRede.iniciar(this)", "AutoDesligar.iniciar(this)",
-        "AcordarComLg.iniciar(this)", "if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(this)", "GuardiaoShizuku.vigiar(this)",
+        "PainelWeb.ajustar(app)", "RelayTv.ajustar(app)", "HistoricoRede.iniciar(app)", "AutoDesligar.iniciar(app)",
+        "AcordarComLg.iniciar(app)", "if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(this)", "GuardiaoShizuku.vigiar(this)",
         "GuardiaoShizuku.garantir(this, \"launcher abriu\")", "BoasVindasActivity.talvezMostrar(this)", "VindoDoProjectivyActivity.talvezMostrar(this)")
 
     @Test fun oOnCreateChamaNoMesmoPonto() {
@@ -37,5 +37,15 @@ class HomeStartupWorkTest {
         val pos = ordem.map { a.indexOf(it) }
         assertTrue("faltou: ${ordem.filterIndexed { i, _ -> pos[i] < 0 }}", pos.all { it >= 0 })
         assertEquals(pos.sorted(), pos)
+    }
+
+    /** Rede e vigias não desenham: ficam no bloco do AfterFirstFrame, fora do caminho do 1º quadro (09/12/2026). */
+    @Test fun redeSobeDepoisDoPrimeiroQuadro() {
+        val bloco = abrir.substringAfter("AfterFirstFrame.run(LauncherApp.ADIAR_MS) {").substringBefore("\n    }")
+        for (x in listOf("PainelWeb.ajustar(app)", "RelayTv.ajustar(app)", "HistoricoRede.iniciar(app)", "AutoDesligar.iniciar(app)",
+            "AcordarComLg.iniciar(app)")) assertTrue("$x saiu do bloco depois do 1º quadro", bloco.contains(x))
+        // Quem mexe em privilégio continua na hora: a acessibilidade e o Device Owner protegem a própria HOME.
+        val antes = abrir.substringBefore("AfterFirstFrame.run(")
+        for (x in listOf("Privilegio.religarAcessibilidade(this)", "PrivilegioDO.aplicar(this)")) assertTrue(antes.contains(x))
     }
 }

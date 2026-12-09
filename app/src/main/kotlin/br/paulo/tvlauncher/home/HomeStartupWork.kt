@@ -2,11 +2,13 @@ package br.paulo.tvlauncher.home
 
 import br.paulo.tvlauncher.BoasVindasActivity
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.LauncherApp
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.VindoDoProjectivyActivity
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.network.AcordarComLg
 import br.paulo.tvlauncher.network.HistoricoRede
+import br.paulo.tvlauncher.observer.AfterFirstFrame
 import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.Privilegio
@@ -23,11 +25,17 @@ internal fun MainActivity.servicosAoAbrir() {
     Privilegio.religarAcessibilidade(this)   // religa o serviço de teclas do controle se o Android o desligou
     Privilegio.vigiarDepuracaoSemFio(this)   // religa a Depuração sem fio sempre que o Android a desligar
     PrivilegioDO.aplicar(this)   // Device Owner: fixa o nosso protetor e oculta apps substituidos (ver PrivilegioDO.kt)
-    PainelWeb.ajustar(this)   // painel no navegador: só abre a porta se estiver ligado e com PIN (ver PainelWeb.kt)
-    br.paulo.tvlauncher.relay.RelayTv.ajustar(this)   // relay: escuta os comandos de fora de casa (só com celular pareado)
-    HistoricoRede.iniciar(this)   // histórico de rede (ver HistoricoRede.kt); idempotente
-    AutoDesligar.iniciar(this)   // desligar sozinha depois de X min sem controle (ver AutoDesligar.kt)
-    AcordarComLg.iniciar(this)   // LG ligou pelo controle dela na entrada do Chromecast: acorda o Chromecast
+    // Rede e vigias não desenham nada: sobem depois do 1º quadro da HOME (teto ADIAR_MS), para as threads deles (porta 8080,
+    // certificado, UPnP, relay) não disputarem CPU com o desenho da abertura (09/12/2026). Contexto da aplicação: o bloco
+    // pode rodar depois de um recreate, e todos são idempotentes (a HOME nova chama de novo e nada muda).
+    val app = applicationContext
+    AfterFirstFrame.run(LauncherApp.ADIAR_MS) {
+        PainelWeb.ajustar(app)   // painel no navegador: só abre a porta se estiver ligado e com PIN (ver PainelWeb.kt)
+        br.paulo.tvlauncher.relay.RelayTv.ajustar(app)   // relay: escuta os comandos de fora de casa (só com celular pareado)
+        HistoricoRede.iniciar(app)   // histórico de rede (ver HistoricoRede.kt); idempotente
+        AutoDesligar.iniciar(app)   // desligar sozinha depois de X min sem controle (ver AutoDesligar.kt)
+        AcordarComLg.iniciar(app)   // LG ligou pelo controle dela na entrada do Chromecast: acorda o Chromecast
+    }
     if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(this)   // MARCO 1 do shell proprio: loga chave + porta adb (ver ShellProprio.kt)
     // Shell próprio: liga o vigia (Wi-Fi, 10 min) e roda a autocura se faltar alguma permissão (GuardiaoShizuku).
     GuardiaoShizuku.vigiar(this)
