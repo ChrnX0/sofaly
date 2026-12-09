@@ -42,6 +42,15 @@ class BinderVigiaPm : ShadowApplicationPackageManager() {
     @Implementation override fun queryIntentActivities(intent: Intent, flags: Int): List<ResolveInfo> {
         BinderVigia.anota("queryIntentActivities"); return super.queryIntentActivities(intent, flags)
     }
+    @Implementation override fun queryIntentServices(intent: Intent, flags: Int): List<ResolveInfo> {
+        BinderVigia.anota("queryIntentServices"); return super.queryIntentServices(intent, flags)
+    }
+    @Implementation override fun queryIntentContentProviders(intent: Intent, flags: Int): List<ResolveInfo> {
+        BinderVigia.anota("queryIntentContentProviders"); return super.queryIntentContentProviders(intent, flags)
+    }
+    @Implementation override fun queryBroadcastReceivers(intent: Intent, flags: Int): List<ResolveInfo> {
+        BinderVigia.anota("queryBroadcastReceivers"); return super.queryBroadcastReceivers(intent, flags)
+    }
     @Implementation override fun resolveActivity(intent: Intent, flags: Int): ResolveInfo? {
         BinderVigia.anota("resolveActivity"); return super.resolveActivity(intent, flags)
     }
