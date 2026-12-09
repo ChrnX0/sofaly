@@ -70,6 +70,17 @@ class TelasCelularTest {
         RuntimeEnvironment.setFontScale(1.3f); conferir("en-letra-grande")
     }
 
+    // Celular pequeno (320x568 dp) com a letra do sistema no máximo do Android (caça 09/12/2026, fontScale 1.3 a 2.0).
+    @Config(qualifiers = "pt-w320dp-h568dp-port-night-xhdpi") @Test fun ptPequenoLetra13() {
+        RuntimeEnvironment.setFontScale(1.3f); conferir("pt-pequeno-13")
+    }
+    @Config(qualifiers = "pt-w320dp-h568dp-port-night-xhdpi") @Test fun ptPequenoLetra20() {
+        RuntimeEnvironment.setFontScale(2.0f); conferir("pt-pequeno-20")
+    }
+    @Config(qualifiers = "en-w360dp-h640dp-port-night-xxhdpi") @Test fun enMedioLetra15() {
+        RuntimeEnvironment.setFontScale(1.5f); conferir("en-medio-15")
+    }
+
     private val tv = Pareamento.Tv("Sala de estar", "127.0.0.1", fp = "AA:BB", id = "tv-teste")
 
     private fun conferir(nome: String) {
