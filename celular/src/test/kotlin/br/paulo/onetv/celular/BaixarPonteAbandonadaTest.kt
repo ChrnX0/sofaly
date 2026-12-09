@@ -49,10 +49,17 @@ class BaixarPonteAbandonadaTest {
         Robolectric.setupContentProvider(MediaFalso::class.java, "media")
     }
 
+    private fun diagnostico(): String = try {
+        val cr = RuntimeEnvironment.getApplication().contentResolver
+        val u = cr.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues())
+        val o = u?.let { cr.openOutputStream(it) }
+        "insert=$u stream=$o"
+    } catch (e: Throwable) { e.toString() + " @ " + e.stackTrace.take(4).joinToString(" | ") }
+
     @Test fun sairNoMeioApagaOArquivoPendente() {
         val ponte = Baixar.Ponte(RuntimeEnvironment.getApplication()) { true }
         val id = ponte.inicio("backup.zip", "application/zip")
-        assertTrue("a ponte não abriu o arquivo", id > 0)
+        assertTrue("a ponte não abriu o arquivo: " + diagnostico(), id > 0)
         ponte.parte(id, Base64.encodeToString(ByteArray(10), Base64.NO_WRAP))
         ponte.abandonar()
         assertEquals("o arquivo pendente tem de ser apagado", 1, MediaFalso.apagados.size)
