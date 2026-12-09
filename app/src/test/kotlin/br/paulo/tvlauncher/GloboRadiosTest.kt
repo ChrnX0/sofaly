@@ -41,4 +41,13 @@ class GloboRadiosTest {
         assertNull(GloboLogica.maisPerto(listOf(sem), -22.9, -43.0))
         assertEquals(0.0 to 0.0, GloboLogica.centroDoPais(listOf(sem), "BR"))
     }
+
+    @Test fun miraPulaRadioSemLugarEBateNoLimite() {
+        val sem = Radios.Radio("x", "x", "http://x/x", "BR", lat = Double.NaN, lon = Double.NaN)
+        val a = r("a", "BR", 0.0, 5.0)   // 5 graus da mira
+        assertEquals("a", GloboLogica.maisPerto(listOf(sem, a), 0.0, 0.0)?.id)
+        assertEquals("a", GloboLogica.maisPerto(listOf(a, sem), 0.0, 0.0, maxGraus = 5.0)?.id)   // no limite ainda vale
+        assertNull(GloboLogica.maisPerto(listOf(a), 0.0, 0.0, maxGraus = 4.9))
+        assertNull(GloboLogica.maisPerto(emptyList(), 0.0, 0.0))
+    }
 }
