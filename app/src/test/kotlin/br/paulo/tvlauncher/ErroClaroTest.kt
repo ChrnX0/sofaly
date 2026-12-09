@@ -50,7 +50,7 @@ class ErroClaroTest {
 
     /** O painel escreve em português: as frases de fraseEmPt são as de values-pt, e o i18n do painel as traduz. */
     @Test fun fraseDoPainelEIgualAoTextoEmPortugues() {
-        val pasta = listOf("src/main/res/values-pt", "app/src/main/res/values-pt").map(java.io.File::new).first { it.isDirectory }
+        val pasta = listOf("src/main/res/values-pt", "app/src/main/res/values-pt").map { java.io.File(it) }.first { it.isDirectory }
         val xml = java.io.File(pasta, "strings_traducao.xml").readText()
         fun pt(nome: String) = Regex("""<string name="$nome">([^<]*)</string>""").find(xml)!!.groupValues[1]
         assertEquals(pt("erro_sem_espaco"), ErroMotivo.fraseEmPt(IOException("ENOSPC")))
