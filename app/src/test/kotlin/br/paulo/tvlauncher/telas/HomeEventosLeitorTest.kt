@@ -244,7 +244,9 @@ class HomeEventosLeitorTest {
         val desc = cruz.descricaoDoMundo()
         val strip = generateSequence(desc.parent) { it.parent }.first { it is br.paulo.tvlauncher.home.StripLayer } as br.paulo.tvlauncher.home.StripLayer
         fun campo(nome: String) = br.paulo.tvlauncher.home.StripLayer::class.java.getDeclaredField(nome).apply { isAccessible = true }
-        fun metodo(nome: String) = br.paulo.tvlauncher.home.StripLayer::class.java.getDeclaredMethod(nome).apply { isAccessible = true }
+        // rolar e sobraDoTexto são extensões em StripDescription.kt (estáticas, com a StripLayer como 1º argumento)
+        fun metodo(nome: String) = Class.forName("br.paulo.tvlauncher.home.StripDescriptionKt")
+            .getDeclaredMethod(nome, br.paulo.tvlauncher.home.StripLayer::class.java).apply { isAccessible = true }
         // Cada passo da rolagem, na hora (o Robolectric pode rodar vários quadros do animador num passo de [passar]).
         var maxScroll = 0
         var animou = false
@@ -279,10 +281,10 @@ class HomeEventosLeitorTest {
             // #1343, #1360, #1386). O aviso dura mais que a fase inteira.
             strip.aviso(forcado, 10 * 60_000L)
             passar(200)   // mede e desenha o texto novo
-            sobra = metodo("sobraDoTexto").invoke(strip) as Int
+            sobra = metodo("sobraDoTexto").invoke(null, strip) as Int
             condicoes = "escala=${android.animation.ValueAnimator.getDurationScale()} nivel=${strip.nivel} sobra=${sobra}px " +
                 "visivel=${strip.isShown && desc.isShown} largura=${desc.width}"
-            metodo("rolar").invoke(strip)
+            metodo("rolar").invoke(null, strip)
             for (i in 0 until 40) { if (maxScroll > 0 || desc.text.toString() != forcado) break; passar(100) }
             if (maxScroll > 0) viaTemporizador = true
             if (maxScroll == 0 && desc.text.toString() != forcado) { reescritas++; tentativas-- }
