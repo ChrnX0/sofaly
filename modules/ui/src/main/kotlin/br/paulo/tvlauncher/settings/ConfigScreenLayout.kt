@@ -10,7 +10,6 @@ import br.paulo.tvlauncher.AbasQueCabem
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.home.SofalyWordmark
-import br.paulo.tvlauncher.resources.R
 
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
