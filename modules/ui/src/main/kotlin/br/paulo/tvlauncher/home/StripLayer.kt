@@ -180,7 +180,14 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         anel.elevation = dp(14f)
         anel.alpha = 0f
         addView(anel, LayoutParams(0, 0))
+        for (v in listOf(nome, barrinha, desc, anel)) fadeLeve(v)
     }
+
+    /**
+     * Esmaecer sem camada fora da tela (peça fade_leve do [HomeDrawDebug], ligada de fábrica): o alpha vai para cada
+     * filho em vez de a view inteira ir para uma camada e ser colada. Ver o porquê em [HomeDrawDebug.PECAS].
+     */
+    internal fun fadeLeve(v: View) { if ("fade_leve" !in HomeDrawDebug.desligadas) v.forceHasOverlappingRendering(false) }
 
     /** A palavra da etiqueta de novidade; "Parou em" não leva (já tem a barra de progresso). */
     internal fun seloDe(sit: CruzLogica.Situacao?): String? {

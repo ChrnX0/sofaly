@@ -34,8 +34,14 @@ object HomeDrawDebug {
      *   na memória do app, o jeito antigo. Também não é peça do desenho.
      * - dica_cpu: a sessão de dica de desempenho da HOME (RenderHint, 07/12/2026); desligada, o governador da CPU decide
      *   sozinho, o jeito antigo. Vale na próxima volta à HOME.
+     * - fade_leve: cards, nome do card, anel do foco e textos da linha do mundo esmaecem SEM camada fora da tela
+     *   (StripLayer.fadeLeve, 09/12/2026). Com o padrão do Android (hasOverlappingRendering = true) cada view com alpha
+     *   entre 0 e 1 é desenhada numa camada à parte e depois colada: na troca de mundo são até ~13 camadas por quadro
+     *   (8 cards entrando + nomes + anel + 3 textos), e a Sala mostrava a troca presa em "Slow issue draw commands".
+     *   Parada a HOME não muda nada (alpha 0 ou 1); só o meio do esmaecimento: cada filho recebe o alpha sozinho em vez
+     *   do card inteiro (a placa aparece um pouco sob a arte durante os ~400 ms). Desligada, o jeito antigo.
      */
-    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu", "dica_cpu")
+    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
 
     /**
      * As reduções candidatas (03/12/2026), achadas lendo o código da HOME:
@@ -55,7 +61,7 @@ object HomeDrawDebug {
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados")   // fundo_opaco virou padrão (04/12/2026)
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados")
-    private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu")
+    private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
 
@@ -87,7 +93,7 @@ object HomeDrawDebug {
      * as listas vazias não percorre nada.
      */
     fun aplicar(raiz: View) {
-        // guardar_cards, camada_cards e icones_parados o StripLayer aplica ao desenhar, fundo_gpu o PhotoBackground: aqui
+        // guardar_cards, fade_leve, camada_cards e icones_parados o StripLayer aplica ao desenhar, fundo_gpu o PhotoBackground: aqui
         // não percorrem nada.
         val p = desligadas - SO_NA_VIEW; val r = reducoes - SO_NO_STRIP
         if (p.isEmpty() && r.isEmpty()) return
