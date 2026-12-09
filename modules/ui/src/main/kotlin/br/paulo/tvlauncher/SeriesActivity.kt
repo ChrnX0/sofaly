@@ -669,7 +669,7 @@ class SeriesActivity : CatalogActivity<Serie>("series", isSeries = true) {
     private fun botao(texto: String, pequeno: Boolean = false, marcado: Boolean = false, aoApertar: () -> Unit) = TextView(this).apply {
         text = texto; textSize = if (pequeno) Estilo.Leitura.BOTAO_PEQUENO else Estilo.Leitura.BOTAO; typeface = fonteMedia
         setPaddingRelative(dp(if (pequeno) 18 else 26), dp(if (pequeno) 8 else 12), dp(if (pequeno) 18 else 26), dp(if (pequeno) 8 else 12))
-        isFocusable = true; isClickable = true
+        isFocusable = true; isClickable = true; Estilo.comoBotao(this)
         background = StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO).toFloat(); setColor(papel) })
             // Sem foco: mais apagado (6% + fio, texto a 70%), para o botão branco com foco saltar aos olhos a 3 m (15/11/2026).

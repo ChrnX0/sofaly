@@ -276,7 +276,7 @@ private fun ConfigLauncherActivity.linhaDaPorta(p: Int): View {
     return LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
         setPaddingRelative(dp(Estilo.E2), dp(12), dp(Estilo.E2), dp(12))
-        isFocusable = true; isClickable = true
+        isFocusable = true; isClickable = true; Estilo.comoBotao(this)
         contentDescription = nome
         val ic = iconeDoMenu(primeira.icone)
         addView(View(context).apply { background = ic }, LinearLayout.LayoutParams(dp(28), dp(28)).apply { marginEnd = dp(16) })

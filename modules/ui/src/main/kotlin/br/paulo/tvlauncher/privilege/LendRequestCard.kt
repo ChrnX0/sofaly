@@ -40,6 +40,7 @@ object LendRequestCard {
                 addState(intArrayOf(), GradientDrawable().apply { cornerRadius = dp(28).toFloat(); setColor(0x1AFFFFFF) })
             }
             setOnClickListener { aoClicar() }
+            Estilo.comoBotao(this)
         }
         val vistos = botoes.map { (rotulo, acao) -> botao(rotulo, acao) }
         val painel = LinearLayout(a).apply {

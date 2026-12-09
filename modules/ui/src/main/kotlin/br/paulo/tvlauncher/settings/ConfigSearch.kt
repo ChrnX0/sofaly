@@ -27,7 +27,7 @@ internal fun ConfigLauncherActivity.itemDaBusca(): TextView = TextView(this).app
     Estilo.aplicar(this, Estilo.Papel.CORPO)
     setPaddingRelative(dp(20), dp(11), dp(20), dp(11))
     maxLines = 1; ellipsize = TextUtils.TruncateAt.END
-    isFocusable = true; isClickable = true
+    isFocusable = true; isClickable = true; Estilo.comoBotao(this)
     pintarItemMenu(this, foco = false, escolhido = false)
     setOnFocusChangeListener { v, temFoco ->
         pintarItemMenu(this, foco = temFoco, escolhido = abaMontada == BUSCA)

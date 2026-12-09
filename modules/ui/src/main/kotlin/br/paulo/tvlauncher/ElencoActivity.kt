@@ -124,6 +124,7 @@ class ElencoActivity : Activity() {
                 }
             }
             card.setOnClickListener { titulos.getChildAt(0)?.takeIf { it.isFocusable }?.requestFocus() }
+            Estilo.comoBotao(card)
             fileira.addView(card, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(10) })
             if (i == 0) card.requestFocus()
         }

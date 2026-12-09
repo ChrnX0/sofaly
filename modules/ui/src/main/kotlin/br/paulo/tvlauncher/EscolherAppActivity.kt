@@ -51,6 +51,7 @@ class EscolherAppActivity : Activity() {
                     LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(16) })
                 addView(nome)
                 Estilo.focoLinha(this, nome to Estilo.Papel.CORPO)
+                Estilo.comoBotao(this)
                 setOnClickListener {
                     BotoesControle.salvar(this@EscolherAppActivity, botao, pacote)
                     BotoesControle.abrirApp(this@EscolherAppActivity, pacote)

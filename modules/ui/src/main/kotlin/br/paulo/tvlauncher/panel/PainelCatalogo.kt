@@ -115,7 +115,7 @@ class PainelCatalogo(private val act: Activity) {
             val celulas = ColunaRegras.LETRAS.map { letra ->
                 TextView(act).apply {
                     text = letra.toString(); textSize = LETRA_SP; typeface = Fontes.nunito(700); gravity = Gravity.CENTER
-                    isFocusable = true; isClickable = true
+                    isFocusable = true; isClickable = true; Estilo.comoBotao(this)
                     val normal = Estilo.caixa(act, Estilo.RAIO_PEQUENO)
                     val foco = Estilo.fundoFocado(act, Estilo.RAIO_PEQUENO, normal)
                     background = normal; setTextColor(Estilo.TEXTO)

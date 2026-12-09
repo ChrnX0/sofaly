@@ -109,7 +109,7 @@ object FichaAcoes {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             minimumHeight = dp(ctx, ALTURA_DP)
             setPaddingRelative(dp(ctx, 16), dp(ctx, 6), dp(ctx, 16), dp(ctx, 6))
-            isFocusable = true; isClickable = true; tag = marca
+            isFocusable = true; isClickable = true; tag = marca; Estilo.comoBotao(this)
             background = StateListDrawable().apply {
                 addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply { cornerRadius = dp(ctx, 24).toFloat(); setColor(Estilo.TEXTO) })
                 addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
