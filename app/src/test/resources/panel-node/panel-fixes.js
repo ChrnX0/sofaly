@@ -104,6 +104,9 @@ function contexto(extra) {
     Uint8Array, atob: (b) => Buffer.from(b, 'base64').toString('binary'),
     mostrar: (e, t) => { e.textContent = t; e.hidden = !t; },
     textoErro: (e) => (e && e.message) || String(e),
+    faltaLista: (r, ...campos) => !r || campos.some((c) => !Array.isArray(r[c])),
+    RESPOSTA_INCOMPLETA: () => new TypeError('resposta sem os campos esperados'),
+    TypeError,
     ...relogio,
     ...extra,
   };
