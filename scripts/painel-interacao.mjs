@@ -78,6 +78,7 @@ async function nova(extra = {}) {
   const ctx = await navegador.newContext({ viewport: { width: 1280, height: 800 }, ...extra });
   const p = await ctx.newPage();
   const erros = [];
+  await p.addInitScript(() => addEventListener('unhandledrejection', (e) => console.error('promessa sem tratamento: ' + ((e.reason && e.reason.message) || e.reason))));   // o Chromium não conta isso como pageerror: um botão que quebra depois de um await passava batido
   p.on('pageerror', (e) => erros.push(`${e.name}: ${e.message} @ ${(e.stack || '').split('\n')[1]?.trim() || ''}`));
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) erros.push(`console: ${m.text()}`); });
   return { ctx, p, erros };
@@ -86,6 +87,7 @@ const grave = () => true;   // qualquer erro de script falha: a TV de mentira ma
 const ir = async (p, aba) => { await p.evaluate((a) => mudarAba(a, false), aba); await p.waitForTimeout(250); };
 const aviso = (p) => p.evaluate(() => [...document.querySelectorAll('.aviso-flutuante, #avisos *, [role=status]')].map((e) => e.textContent).join('|'));
 
+const SO_7 = process.argv.includes('--so-7');   // só a seção 7
 const SO_RESPOSTAS = process.argv.includes('--so-respostas');   // só a seção 6 (rápido, para consertar)
 if (!SO_RESPOSTAS) {
 // ---- 1. #1662: PIN cancelado não apaga a chave do MCP ----
@@ -215,7 +217,7 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
   await p0.goto(BASE); await p0.waitForTimeout(500);
   const paginas = await p0.evaluate(() => Object.keys(PAGINAS));
   await c0.close();
-  for (const resp of ['vazio', 'nulo', 'e500', 'lento']) {
+  for (const resp of SO_7 ? [] : ['vazio', 'nulo', 'e500', 'lento']) {
     const problemas = [];
     for (const pg of paginas) {
       modo.resp = 'normal'; modo.pin = 'ok'; modo.sessao = true;
@@ -241,6 +243,69 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
     modo.resp = 'normal';
     for (const m of problemas) console.log(`  [${resp}]`, m);
     ok(problemas.length === 0, `6: TV com resposta ${resp}: ${problemas.length} problema(s) em ${paginas.length} páginas`);
+  }
+}
+
+// ---- 7. o mesmo, mas DEPOIS de abrir os blocos e clicar nos botões: carregamentos que só começam num clique ou numa janela ----
+// Abre todo <details>, clica em cada botão que não apaga nada (as janelas de confirmação ficam sem confirmar) e confere erro de script
+// e "Carregando…" preso, nos 4 modos ruins. A lenta só vê erro de script.
+{
+  const { ctx: c0, p: p0 } = await nova();
+  await p0.goto(BASE); await p0.waitForTimeout(500);
+  const paginas = await p0.evaluate(() => Object.keys(PAGINAS));
+  await c0.close();
+  const PRESOS = () => [...document.querySelectorAll('body *')].filter((e) => e.offsetParent && !e.children.length && /^Carregando(…|\.\.\.)?$/.test(e.textContent.trim())).map((e) => (e.id || e.className || e.tagName) + '');
+  let cliques = 0;
+  const varrer = async (resp, pg, plantar) => {
+    const problemas = [];
+    modo.resp = 'normal'; modo.pin = 'ok'; modo.sessao = true;
+    const { ctx, p, erros } = await nova();
+    p.on('dialog', (d) => d.dismiss().catch(() => {}));
+    await p.goto(BASE); await p.waitForTimeout(400);
+    await ir(p, pg);
+    modo.resp = resp;
+    if (plantar) await p.evaluate(() => {   // controle negativo: um carregamento de clique SEM guarda, e outro que nunca sai de "Carregando…"
+      const a = document.createElement('button'); a.textContent = 'plantado-quebra';
+      a.onclick = async () => { const r = await chamar('GET', '/api/fotos'); r.fotos.length; };
+      const c = document.createElement('button'); c.textContent = 'plantado-preso';
+      c.onclick = () => { const e = document.createElement('p'); e.textContent = 'Carregando…'; document.body.appendChild(e); };
+      document.body.append(a, c);
+    });
+    await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    let presosPlantados = [];
+    if (plantar) { presosPlantados = await p.evaluate((f) => { document.querySelectorAll('button').forEach((b) => { if (/^plantado/.test(b.textContent)) b.click(); }); return eval(f)(); }, PRESOS.toString()); await p.waitForTimeout(300); }
+    const n = plantar ? 0 : await p.evaluate(() => [...document.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled).length);
+    for (let i = 0; i < n; i++) {
+      const pula = await p.evaluate((i) => {
+        const b = [...document.querySelectorAll('button')].filter((x) => x.offsetParent && !x.disabled)[i];
+        if (!b) return true;
+        return b.type === 'submit' || /sair|desligar|reiniciar|apagar|limpar|esquecer|remover|excluir|desinstalar|confirmar|^ok$/i.test((b.getAttribute('aria-label') || '') + ' ' + b.textContent + ' ' + b.id);
+      }, i);
+      if (pula) continue;
+      await p.evaluate((i) => [...document.querySelectorAll('button')].filter((x) => x.offsetParent && !x.disabled)[i]?.click(), i);
+      cliques++;
+      await p.waitForTimeout(resp === 'lento' ? 40 : 90);
+      await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); document.getElementById('btnCancelarModal')?.click(); });
+      if (await p.evaluate(() => !!document.getElementById('campoPin')?.offsetParent)) { await p.goto(BASE); await p.waitForTimeout(300); await ir(p, pg); modo.resp = resp; }
+    }
+    await p.waitForTimeout(resp === 'lento' ? 300 : 600);
+    const presos = plantar ? presosPlantados : await p.evaluate(PRESOS);
+    const graves = erros.filter((e) => !/status of 500|Failed to load resource/.test(e));
+    if (graves.length) problemas.push(`${pg}: erro de script depois dos cliques: ${graves[0].slice(0, 110)}`);
+    if (resp !== 'lento' && presos.length) problemas.push(`${pg}: preso em Carregando… depois dos cliques (${presos.slice(0, 3).join(', ')})`);
+    await ctx.close();
+    modo.resp = 'normal';
+    return problemas;
+  };
+  {
+    const c = await varrer('vazio', paginas[0], true);
+    ok(c.length === 2, `7: o controle negativo acha o erro de script e o "Carregando…" plantados (${c.length} de 2)`);
+  }
+  for (const resp of ['vazio', 'nulo', 'e500', 'lento']) {
+    const problemas = [];
+    for (const pg of SO_7 ? paginas.slice(0, 2) : paginas) problemas.push(...await varrer(resp, pg, false));
+    for (const m of problemas) console.log(`  [7 ${resp}]`, m);
+    ok(problemas.length === 0, `7: TV com resposta ${resp}, depois de clicar: ${problemas.length} problema(s), ${cliques} cliques acumulados em ${paginas.length} páginas`);
   }
 }
 
