@@ -377,6 +377,7 @@ class DiagnosticoActivity : Activity() {
         if (t.isFocusable) return
         t.isFocusable = true
         t.isClickable = true
+        Estilo.comoBotao(t)
         t.background = Estilo.superficie(this, false)
         t.setOnClickListener { aoClicar() }
         t.setOnFocusChangeListener { v, temFoco ->
