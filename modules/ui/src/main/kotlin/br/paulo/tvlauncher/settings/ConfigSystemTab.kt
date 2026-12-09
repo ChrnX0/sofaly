@@ -13,7 +13,7 @@ import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConferirTvActivity
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.ConfigLauncherActivity
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.settings.Desfazer
 import br.paulo.tvlauncher.DiagnosticoActivity
 import br.paulo.tvlauncher.Estilo

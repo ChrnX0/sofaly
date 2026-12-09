@@ -4,7 +4,7 @@ import br.paulo.tvlauncher.*
 import android.content.Intent
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.network.WifiVisita

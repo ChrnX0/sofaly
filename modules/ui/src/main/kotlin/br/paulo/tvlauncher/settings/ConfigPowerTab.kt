@@ -4,7 +4,7 @@ import br.paulo.tvlauncher.rotuloModo
 import br.paulo.tvlauncher.*
 import android.view.View
 import android.widget.LinearLayout
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.home.CruzOnda3
 import br.paulo.tvlauncher.alarm.SonsDeDormir

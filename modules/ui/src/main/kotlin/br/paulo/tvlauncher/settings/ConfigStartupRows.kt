@@ -4,7 +4,7 @@ import android.content.Intent
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.AutomacoesActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.EntradasTv
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R

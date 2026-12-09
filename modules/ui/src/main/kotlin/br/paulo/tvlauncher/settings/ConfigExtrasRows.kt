@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.settings
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConfigLauncherActivity
-import br.paulo.tvlauncher.ConfigLauncherActivity.LinhaCfg
+import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.EntradasTv
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.family.PinTv
