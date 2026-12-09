@@ -22,7 +22,6 @@ import br.paulo.tvlauncher.input.EfeitosSom
 import br.paulo.tvlauncher.listen.AjustesPodcast
 import br.paulo.tvlauncher.listen.AtrasoRadio
 import br.paulo.tvlauncher.listen.Capitulos
-import br.paulo.tvlauncher.listen.EpisodeText
 import br.paulo.tvlauncher.listen.OuvirEstado
 import br.paulo.tvlauncher.listen.PodcastFeed
 import br.paulo.tvlauncher.listen.Podcasts
@@ -82,7 +81,7 @@ class OuvirServico : Service() {
         private const val EXTRA_EP = "ep"
         /** O episódio é o 1º do "Meu jornal" ([tocarFila]): o serviço que liga agora não limpa a fila que veio junto. */
         private const val EXTRA_DA_FILA = "da_fila"
-        private const val SALVAR_MS = 15_000L
+        internal const val SALVAR_MS = 15_000L
         /** ◀ volta, ▶ avança (podcast). */
         const val VOLTAR_MS = 15_000L
         const val AVANCAR_MS = 30_000L
@@ -216,7 +215,7 @@ class OuvirServico : Service() {
 
     internal val pausaLonga = Runnable { Log.i(TAG, "pausado há muito tempo: parei"); parar() }
     /** Podcast: grava onde está a cada [SALVAR_MS] tocando (a TV pode ser desligada da tomada a qualquer hora). */
-    private val salvarPeriodico = object : Runnable {
+    internal val salvarPeriodico = object : Runnable {
         override fun run() { if (tocando) salvarPosicao(); ui.postDelayed(this, SALVAR_MS) }
     }
 
@@ -316,60 +315,7 @@ class OuvirServico : Service() {
     }
 
     /** Conta os pedidos de episódio: só o último que chegou começa a tocar (escolher A e logo B toca B). */
-    private var pedidoEp = 0
-
-    /**
-     * Toca o episódio [e] a partir de [inicioMs] ([RETOMAR] = de onde parou). O mesmo episódio já carregado continua
-     * (e vai para [inicioMs], se veio um). Antes de tocar, fora da thread da tela:
-     *  - o endereço do áudio vem do feed (de fora): apontando para a própria TV ou a rede da casa, não toca;
-     *  - a posição é lida na fila dos podcasts, DEPOIS da gravação de onde o anterior parou (a ordem é garantida).
-     */
-    fun tocarEp(e: EpisodioTocando, inicioMs: Long, daFila: Boolean = false) {
-        if (!daFila) fila = emptyList()
-        val atual = episodio
-        if (atual != null && atual.feed == e.feed && atual.ep.guid == e.ep.guid && player != null) {
-            if (inicioMs >= 0) player?.seekTo(inicioMs)
-            continuar(); return
-        }
-        val n = ++pedidoEp
-        largarAtual()
-        val app = applicationContext
-        Fundo.rodar("podcast") {
-            val proibido = EpisodeText.blockedTarget(e.ep.url)
-            Podcasts.naFila {
-                val inicio = if (inicioMs >= 0) inicioMs else Podcasts.retomarEm(Podcasts.posicoes(app)[Podcasts.chave(e.feed, e.ep.guid)])
-                ui.post {
-                    if (n != pedidoEp) return@post   // outro pedido chegou depois
-                    if (proibido) {
-                        Log.w(TAG, "endereço do episódio aponta para a própria rede: não toquei")
-                        TvNotice.quick(this, e.ep.titulo, getString(R.string.pod_falhou), 6); parar()
-                    } else comecarEp(e, inicio)
-                }
-            }
-        }
-    }
-
-    private fun comecarEp(e: EpisodioTocando, inicioMs: Long) {
-        episodio = e
-        if (e.ep.video) Log.w(TAG, "episódio em vídeo tocado só como áudio: ${e.ep.titulo}")   // a tela abre o vídeo no player
-        val ef = efetivo(this, e.feed)
-        player = novoPlayer(e.ep.url, fala = true).also { p ->
-            p.setPlaybackSpeed(ef.velocidade)
-            p.skipSilenceEnabled = ef.pularSilencio
-            // Começando do zero, pula a abertura que o dono marcou para este podcast.
-            val inicio = AjustesPodcast.inicio(inicioMs, ef.aberturaS, e.ep.duracaoS * 1000L)
-            if (inicio > 0) p.seekTo(inicio)
-            p.prepare(); p.playWhenReady = true
-        }
-        aplicarEfeito()
-        ui.removeCallbacks(salvarPeriodico); ui.postDelayed(salvarPeriodico, SALVAR_MS)
-        ui.removeCallbacks(vigiaFim); ui.postDelayed(vigiaFim, 1_000)
-        carregarCapitulos(e)
-        carregarTexto(e)
-        garantirSessao()
-        primeiroPlano(e.podcast, e.ep.titulo)
-        publicar()
-    }
+    internal var pedidoEp = 0
 
     /** Os capítulos do episódio tocando ([Capitulos]); vazio = o episódio não tem (ou ainda está baixando). */
     @Volatile var capitulos: List<Capitulos.Capitulo> = emptyList()
@@ -443,7 +389,7 @@ class OuvirServico : Service() {
     }
 
     /** Antes de trocar de rádio/episódio: grava onde o episódio parou e solta o player. */
-    private fun largarAtual() {
+    internal fun largarAtual() {
         if (episodio != null) salvarPosicao()
         ui.removeCallbacks(salvarPeriodico)
         soltarPlayer()
@@ -558,37 +504,6 @@ class OuvirServico : Service() {
     /** Posição e duração do episódio (ms); duração 0 = ainda não sabe. */
     val posicaoMs: Long get() = player?.currentPosition ?: 0L
     val duracaoMs: Long get() = player?.duration?.takeIf { it != C.TIME_UNSET && it > 0 } ?: ((episodio?.ep?.duracaoS ?: 0) * 1000L)
-
-    /** Grava onde o episódio está (fora da thread da tela: é disco). */
-    internal fun salvarPosicao(fim: Boolean = false) {
-        val e = episodio ?: return
-        val dur = duracaoMs
-        val ms = if (fim) maxOf(dur, posicaoMs) else posicaoMs
-        val p = Podcasts.Posicao(e.feed, e.ep.guid, ms, dur, fim, System.currentTimeMillis(), e.ep.titulo, e.podcast)
-        val app = applicationContext
-        Podcasts.naFila { Podcasts.guardarPosicao(app, p) }
-    }
-
-    /** [pulouFim]: chegou ao trecho do fim que o dono mandou pular ([vigiaFim]); é fim, mesmo antes dos 95%. */
-    internal fun terminouEpisodio(pulouFim: Boolean = false) {
-        if (episodio == null) return
-        // Conexão que cai sem erro (áudio sem tamanho declarado) também chega aqui: antes de 95% da duração conhecida
-        // não é fim, é queda. Guarda onde parou (o parar grava) e avisa; não marca como ouvido.
-        val dur = duracaoMs; val pos = posicaoMs
-        // Só com a duração que o PLAYER sabe: a do feed (itunes:duration) costuma vir inflada pela propaganda dinâmica,
-        // e um fim de verdade virava "falhou" e nunca marcava ouvido.
-        val durDoPlayer = player?.duration?.let { it != C.TIME_UNSET && it > 0 } == true
-        if (!Podcasts.fimDeVerdade(pos, dur, durDoPlayer, pulouFim)) {
-            Log.w(TAG, "fim antes da hora ($pos de $dur ms): guardei a posição")
-            TvNotice.quick(this, episodio?.ep?.titulo.orEmpty(), getString(R.string.pod_falhou), 6)
-            parar(); return
-        }
-        salvarPosicao(fim = true)
-        episodio = null   // já gravado como ouvido: o parar() não grava de novo no meio
-        // Meu jornal: acabou um, vem o próximo da fila (do começo).
-        fila.firstOrNull()?.let { prox -> fila = fila.drop(1); tocarEp(prox, 0L, daFila = true); return }
-        parar()
-    }
 
     /** Para de vez: solta o player e a conexão, some da HOME e do protetor, e o serviço acaba. */
     fun parar() {
