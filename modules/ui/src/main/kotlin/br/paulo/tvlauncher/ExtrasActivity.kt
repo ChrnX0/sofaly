@@ -40,7 +40,7 @@ class ExtrasActivity : Activity() {
     companion object {
         /** Título da linha que recebe o foco ao abrir (vem da busca dos ajustes). */
         const val EXTRA_FOCO = "foco"
-        /** Linhas do Extras que a busca dos ajustes acha (ConfigSystemTab as põe no índice; #38 do teste 100%). */
+        /** Linhas do Extras que a busca dos ajustes acha (ConfigAdvancedTab as põe no índice; #38 do teste 100%). */
         val LINHAS_DA_BUSCA = listOf(R.string.pb_filtro, R.string.dormir_titulo, R.string.dormir_teto, R.string.noite_teto_casa, R.string.tela_titulo, R.string.kids_break_title,
             R.string.extras_caches, R.string.extras_consumo, R.string.extras_tocando, R.string.tec_titulo, R.string.extras_teclas,
             R.string.extras_calibracao, R.string.casa_titulo, R.string.extras_acordar_pc, R.string.extras_diario_ver,

@@ -49,7 +49,8 @@ class HomeDevolvidaGuardTest {
     @Test fun botaoNaAbaQueOAvisoEnsina() {
         val f = src("ConfigSystemTab.kt")
         val sistema = f.substring(f.indexOf("fun ConfigLauncherActivity.abaSistema("), f.indexOf("fun ConfigLauncherActivity.abaAjuda("))
-        val avancado = f.substring(f.indexOf("fun ConfigLauncherActivity.abaAvancado("), f.indexOf("fun ConfigLauncherActivity.ligarRecurso("))
+        val a = src("ConfigAdvancedTab.kt")
+        val avancado = a.substring(a.indexOf("fun ConfigLauncherActivity.abaAvancado("), a.indexOf("fun ConfigLauncherActivity.ligarRecurso("))
         assertTrue(sistema.contains("R.string.home_devolver"))
         assertFalse(avancado.contains("R.string.home_devolver"))
         // A aba Avançado some nos usos Simples e Para quem cuida (por isso a linha não podia morar lá).
