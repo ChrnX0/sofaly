@@ -22,6 +22,7 @@
     <string name="cel_casa_dica">ex.: Casa da praia, Casa da mãe</string>
     <string name="cel_baixado">Guardado em Transferências: %1$s</string>
     <string name="cel_baixar_falhou">Não foi possível guardar o ficheiro. Tente de novo.</string>
+    <string name="cel_erro_generico">Algo correu mal. Tente de novo.</string>
     <string name="cel_painel_completo">Painel completo</string>
     <string name="cel_ctrl_area">Deslize ou toque aqui</string>
     <string name="cel_ctrl_digite">Digite aqui e mande para a TV</string>

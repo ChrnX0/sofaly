@@ -21,6 +21,7 @@
     <string name="cel_casa_dica">π.χ. Εξοχικό, Της μαμάς</string>
     <string name="cel_baixado">Αποθηκεύτηκε στις Λήψεις: %1$s</string>
     <string name="cel_baixar_falhou">Δεν ήταν δυνατή η αποθήκευση του αρχείου. Δοκίμασε ξανά.</string>
+    <string name="cel_erro_generico">Κάτι πήγε στραβά. Δοκίμασε ξανά.</string>
     <string name="cel_painel_completo">Πλήρης πίνακας</string>
     <string name="cel_ctrl_area">Σύρε ή πάτα εδώ</string>
     <string name="cel_ctrl_digite">Γράψε εδώ και στείλε στην τηλεόραση</string>
