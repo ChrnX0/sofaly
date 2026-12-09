@@ -56,6 +56,9 @@ class AutorizaShizukuService : AccessibilityService() {
         // Abertura a frio com a nossa HOME já pedida (08/12/2026, medida A/B da G): ligarResto rodava aqui, ~100 ms na fila
         // principal, às vezes antes do 1º quadro da HOME. Agora espera o quadro nos dois caminhos; HOME já desenhada = roda na hora.
         if (Home.aoConectarServico(this)) br.paulo.tvlauncher.observer.StartupTrace.marcar("a11y_home_pedida")
+        // Leitor de foco ligado: o motor de voz abre já (só liga ao serviço do TTS; a voz carrega no processo dele), para
+        // a 1ª fala da HOME não esperar a voz carregar. Depois de pedir a HOME, para não atrasá-la.
+        br.paulo.tvlauncher.input.VozFoco.aoConectarServico(this)
         br.paulo.tvlauncher.observer.AfterFirstFrame.run(ESPERA_HOME_MS) { if (instancia === this) ligarResto() }
     }
 

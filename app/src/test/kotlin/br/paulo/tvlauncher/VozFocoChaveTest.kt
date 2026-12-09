@@ -140,4 +140,26 @@ class VozFocoChaveTest {
         um.requestFocus(); esperar(500)
         assertEquals("e as seguintes também", "Rádio", voz.lastSpokenText)
     }
+
+    /**
+     * Boot com a chave ligada (09/12/2026): o serviço de acessibilidade conecta antes da HOME e já abre e aquece o motor;
+     * a HOME que volta depois com algo em foco usa esse motor, sem abrir outro.
+     */
+    @Test fun servicoConectadoAqueceAntesDaHome() {
+        ShadowTextToSpeech.addLanguageAvailability(Locale.getDefault())
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        Extras.definir(app, Extras.Chave.LER_FOCO, true)
+        val antes = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        VozFoco.aoConectarServico(app)
+        val tts = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        assertNotSame("o serviço conectado abre o motor na hora", antes, tts)
+        val voz = abrirMotor()
+        assertEquals("aquece num arquivo, sem tocar nada", "Sofaly", voz.lastSynthesizeToFileText)
+        assertNull("o aquecimento não fala", voz.lastSpokenText)
+
+        val (_, _, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        assertSame("a HOME usa o motor já aberto", tts, ShadowTextToSpeech.getLastTextToSpeechInstance())
+        assertEquals("e fala na hora, com a voz já quente", "Podcasts", voz.lastSpokenText)
+    }
 }

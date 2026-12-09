@@ -58,6 +58,19 @@ object VozFoco {
     private var abrirNo: Handler? = null
     private var ultimaReligada = 0L
 
+    /**
+     * O serviço de acessibilidade conectou (no boot, antes da nossa HOME). Com a chave ligada, o motor de voz abre já e
+     * aquece a voz, para estar pronto quando a HOME der o 1º foco: no boot a HOME volta com algo em foco, essa fala
+     * abria o motor na hora e esperava a voz carregar (~8 s na Sala, 09/12/2026).
+     */
+    fun aoConectarServico(c: Context) {
+        if (!Extras.ligado(c, Extras.Chave.LER_FOCO)) return
+        val app = c.applicationContext
+        this.app = app
+        vigiarChave(app)
+        if (voz == null) ligar(app)
+    }
+
     fun aoRetomar(a: Activity) {
         if (TvScreens.isScreen(a, TvScreens.SIMPLE_MODE)) return
         atual = WeakReference(a)
