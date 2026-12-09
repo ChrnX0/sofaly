@@ -9,7 +9,7 @@ import org.junit.Test
  * (o pausado do serviço, ou o estado PLAYING de [br.paulo.tvlauncher.listen.EpisodeStatus]) na mesma expressão.
  */
 class NowPlayingLabelGuardTest {
-    private val telas = listOf("PodcastsActivity.kt", "RadioActivity.kt", "PodcastPlayerActivity.kt", "CruzOuvir.kt")
+    private val telas = listOf("PodcastsActivity.kt", "RadioActivity.kt", "RadioSleepNoise.kt", "PodcastPlayerActivity.kt", "CruzOuvir.kt")
 
     @Test
     fun tocandoAgoraSoComAPausaConferida() {
