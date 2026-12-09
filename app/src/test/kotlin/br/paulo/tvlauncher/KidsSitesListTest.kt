@@ -66,7 +66,8 @@ class KidsSitesListTest {
     @Test fun navegadorLeEGravaNoArquivoEAoLiberarParteDoDisco() {
         val f = fonte("BrowserActivity.kt")
         assertFalse("nada de prefs por processo", f.contains("getSharedPreferences(\"browser_kids\""))
-        assertTrue(f.contains("BrowserKids.add(PlayerArmazem.kidsSites(this), url)"))
+        // A liberação com PIN mora em BrowserKidsMode.kt desde a fase 5 da refatoração G.
+        assertTrue(fonte("BrowserKidsMode.kt").contains("BrowserKids.add(PlayerArmazem.kidsSites(this), url)"))
         assertTrue("o backup leva a lista", BrowserKids.SITES_FILE in br.paulo.tvlauncher.backup.BackupCompleto.ARQUIVOS_PLAYER)
     }
 }
