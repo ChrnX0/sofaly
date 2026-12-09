@@ -115,7 +115,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     internal var indiceVersoes: Map<String, List<T>> = emptyMap()
     internal var prefsIdioma = Idioma.Prefs()
 
-    protected lateinit var coluna: ColunaCategorias
+    internal lateinit var coluna: ColunaCategorias
     /** Modo simples da HOME (ModoSimples): o player segue, com menos linhas, letra maior e entrada no Continuar. */
     protected val simples by lazy { ModoSimples.ligado(this) }
     internal lateinit var grade: GridView
@@ -214,7 +214,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     internal var desenhoMarcado = false
     private val desenhoPendente = Runnable { desenhoMarcado = false; if (!isDestroyed) redesenharFicha() }
     internal fun pedirDesenho(espera: Long = 0) { desenhoMarcado = true; tela.removeCallbacks(desenhoPendente); tela.postDelayed(desenhoPendente, espera) }
-    protected fun cancelarDesenho() { tela.removeCallbacks(desenhoPendente); desenhoMarcado = false }
+    internal fun cancelarDesenho() { tela.removeCallbacks(desenhoPendente); desenhoMarcado = false }
 
     /** Põe ou tira dos Interesses (OK segurado no pôster); o disco fica fora da thread da tela. */
     internal fun alternarInteresse(t: T) {

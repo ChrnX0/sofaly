@@ -5543,3 +5543,11 @@ Lbr/paulo/tvlauncher/screensaver/**;
 HSPLbr/paulo/tvlauncher/screensaver/**;->**(**)**
 Lbr/paulo/tvlauncher/player/**;
 HSPLbr/paulo/tvlauncher/player/**;->**(**)**
+Lbr/paulo/tvlauncher/Filmes**;
+HSPLbr/paulo/tvlauncher/Filmes**;->**(**)**
+Lbr/paulo/tvlauncher/Jogos**;
+HSPLbr/paulo/tvlauncher/Jogos**;->**(**)**
+Lbr/paulo/tvlauncher/Ouvir**;
+HSPLbr/paulo/tvlauncher/Ouvir**;->**(**)**
+Lbr/paulo/tvlauncher/Series**;
+HSPLbr/paulo/tvlauncher/Series**;->**(**)**
