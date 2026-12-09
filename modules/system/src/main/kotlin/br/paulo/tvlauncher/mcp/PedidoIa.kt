@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.ErroMotivo
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.content.Intent
@@ -139,7 +140,7 @@ object PedidoIa {
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "pedido ${p.id} falhou: ${e.javaClass.simpleName}")
-                falhar("erro na TV: ${e.javaClass.simpleName}")
+                falhar("erro na TV: ${ErroMotivo.fraseEmPt(e)}")
             }
         }
         return p
@@ -202,7 +203,7 @@ object PedidoIa {
                 if (plano.acoes.isEmpty()) { p.situacao = Situacao.NADA; return@execute }
                 p.situacao = Situacao.ESPERANDO
                 ui.post { responder(app, p.id, true) }
-            } catch (e: Exception) { p.situacao = Situacao.ERRO; p.mensagem = "erro na TV: ${e.javaClass.simpleName}" }
+            } catch (e: Exception) { p.situacao = Situacao.ERRO; p.mensagem = "erro na TV: ${ErroMotivo.fraseEmPt(e)}" }
         }
         return p
     }
@@ -213,7 +214,7 @@ object PedidoIa {
         if (p.situacao != Situacao.ESPERANDO) return
         if (!executar) { p.situacao = Situacao.CANCELADO; return }
         val erros = p.plano?.acoes.orEmpty().mapNotNull { a ->
-            try { executar(ctx.applicationContext, a)?.let { "${a.descricao}: $it" } } catch (e: Exception) { "${a.descricao}: ${e.javaClass.simpleName}" }
+            try { executar(ctx.applicationContext, a)?.let { "${a.descricao}: $it" } } catch (e: Exception) { "${a.descricao}: ${ErroMotivo.fraseEmPt(e)}" }
         }
         p.situacao = if (erros.isEmpty()) Situacao.FEITO else Situacao.ERRO
         if (erros.isNotEmpty()) p.mensagem = erros.joinToString("; ")
@@ -275,7 +276,7 @@ object PedidoIa {
             is ComandosIa.Acao.Casa -> {
                 if (!TvActions.homeReady(app)) return "a casa não está configurada (painel > Extras > Casa)"
                 filaCasa.execute {
-                    val r = try { TvActions.homeAction(app, a.entidade, a.acao); "ok" } catch (e: Exception) { e.message ?: e.javaClass.simpleName }
+                    val r = try { TvActions.homeAction(app, a.entidade, a.acao); "ok" } catch (e: Exception) { e.message ?: ErroMotivo.fraseEmPt(e) }
                     try { PainelArmazem.registrar(app, "cena/ia", "casa: ${a.entidade} ${a.acao}", r) } catch (_: Exception) {}
                 }
             }

@@ -63,7 +63,7 @@ class ErroClaroTest {
 
     /** Nenhuma resposta do painel mostra o nome da exceção ("IOException"): vai o motivo (ErroMotivo.fraseEmPt). */
     @Test fun painelNaoMostraNomeDeExcecao() {
-        val achados = CodeSource.all().filter { "/panel/" in it.path.replace('\\', '/') || it.name == "PainelShizuku.kt" }.flatMap { f ->
+        val achados = CodeSource.all().filter { "/panel/" in it.path.replace('\\', '/') || "/mcp/" in it.path.replace('\\', '/') && it.name != "TunelTailscale.kt" || it.name == "PainelShizuku.kt" }.flatMap { f ->
             f.readLines().withIndex().filter { (_, l) ->
                 "javaClass.simpleName" in l && !Regex("""Log\.|anotar\(|RegistroErros""").containsMatchIn(l)
             }.map { (i, l) -> "${f.name}:${i + 1}: ${l.trim()}" }

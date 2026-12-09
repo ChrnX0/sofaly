@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.ErroMotivo
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.mcp.McpSchema.enumS
@@ -215,7 +216,7 @@ object McpPoder {
         if (pacote != null) i.setPackage(pacote)
         return try { app.startActivity(i); "aberto: ${link.take(100)}" }
         catch (e: android.content.ActivityNotFoundException) { throw McpProtocolo.ErroFerramenta("nenhum app da TV abre este link" + (pacote?.let { " ($it)" } ?: "")) }
-        catch (e: Exception) { throw McpProtocolo.ErroFerramenta("o Android não deixou abrir: ${e.javaClass.simpleName}") }
+        catch (e: Exception) { throw McpProtocolo.ErroFerramenta("o Android não deixou abrir: ${ErroMotivo.fraseEmPt(e)}") }
     }
 
     // ---------------------------------------------------------------- apps
