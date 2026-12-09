@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.observer.reportJson
 import br.paulo.tvlauncher.observer.beforeFreeze
 import br.paulo.tvlauncher.observer.startTrial
 import android.content.Context
