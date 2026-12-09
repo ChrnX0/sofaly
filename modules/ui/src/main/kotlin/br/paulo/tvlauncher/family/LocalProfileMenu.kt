@@ -135,8 +135,17 @@ object LocalProfileMenu {
         return CaixaTv(act).setTitle(act.getString(R.string.pp_apagar_titulo, nome)).setMessage(texto)
             .setNegativeButton(act.getString(R.string.cl_cancelar), null)
             .setPositiveButton(act.getString(R.string.pp_apagar)) { _, _ ->
-                if (LocalProfileCleanup.run(act, id)) avisar(act, act.getString(R.string.pp_apagado, nome))
-                aoFim()
+                // Fora da tela (09/12/2026): a limpeza lê a pasta de fotos, as capas e as preferências do player e
+                // troca o perfil ativo (Keystore do PIN, commit); na thread da tela isso travava o OK.
+                val app = act.applicationContext
+                Fundo.rodar("perfil-apagar-menu") {
+                    val ok = LocalProfileCleanup.run(app, id)
+                    act.runOnUiThread {
+                        if (act.isDestroyed) return@runOnUiThread
+                        if (ok) avisar(act, act.getString(R.string.pp_apagado, nome))
+                        aoFim()
+                    }
+                }
             }.show()
     }
 
