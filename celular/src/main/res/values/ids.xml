@@ -3,6 +3,7 @@
     <!-- Campo de texto do controle (ControleActivity): com id o Android guarda o que foi digitado quando a tela é
          recriada (caça 02/12/2026). -->
     <item name="controle_campo" type="id" />
+    <item name="cel_apps_busca" type="id" />
     <item name="acao_area_cima" type="id" />
     <item name="acao_area_baixo" type="id" />
     <item name="acao_area_esquerda" type="id" />

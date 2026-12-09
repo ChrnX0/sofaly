@@ -68,4 +68,21 @@ class AppsActivityTest {
         assertTrue("não pediu para entrar", esperarTexto(a, s(R.string.cel_ctrl_entrar)))
         assertEquals(PainelActivity::class.java.name, painelAberto(a)?.component?.className)
     }
+
+    @Test fun buscaDigitadaSobreviveARotacaoELimitaAListaRecarregada() {
+        val f = TvFalsa().also { tv = it; it.responder("/api/apps", """{"apps":[{"nome":"Alfa","pacote":"com.alfa","abrivel":true},{"nome":"Beta","pacote":"com.beta","abrivel":true}]}""") }
+        val t = Pareamento.Tv("TV", "127.0.0.1", f.fp, "", "c6".repeat(32), "").also { Tvs.guardar(app, it) }
+        val c = Robolectric.buildActivity(AppsActivity::class.java,
+            Intent(app, AppsActivity::class.java).putExtra(AppsActivity.EXTRA_CHAVE, Pareamento.chave(t))).setup()
+        val a = c.get()
+        assertTrue(esperarTexto(a, "Beta"))
+        a.findViewById<android.widget.EditText>(R.id.cel_apps_busca).setText("alf")
+        assertEquals(null, com(a, "Beta"))
+        val estado = android.os.Bundle()
+        c.saveInstanceState(estado).pause().stop().destroy()
+        val b = Robolectric.buildActivity(AppsActivity::class.java,
+            Intent(app, AppsActivity::class.java).putExtra(AppsActivity.EXTRA_CHAVE, Pareamento.chave(t))).setup(estado).get()
+        assertTrue("Alfa não voltou", esperarTexto(b, "Alfa"))
+        assertEquals("a busca digitada foi ignorada ao recarregar", null, com(b, "Beta"))
+    }
 }
