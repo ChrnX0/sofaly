@@ -69,7 +69,7 @@ class TvsActivity : Activity() {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(dp(20), dp(28), dp(20), dp(20))
         }
-        raiz.addView(Visual.texto(this, getString(if (compartilhado != null) R.string.cel_mandar_para else R.string.cel_titulo), 26f, negrito = true))
+        raiz.addView(Visual.texto(this, getString(if (compartilhado != null) R.string.cel_mandar_para else R.string.cel_titulo), 26f, negrito = true, cabecalho = true))
         lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         raiz.addView(ScrollView(this).apply { addView(lista) }, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = dp(16) })
         raiz.addView(Visual.botao(this, getString(R.string.cel_ler_qr)) { lerQr() }, LinearLayout.LayoutParams(-1, -2))
@@ -108,7 +108,7 @@ class TvsActivity : Activity() {
         // Várias casas (degrau 3): com mais de uma casa, as TVs aparecem agrupadas, com o nome da casa em cima.
         val grupos = Pareamento.porCasa(salvas)
         for ((casa, tvs) in grupos) {
-            if (grupos.size > 1) lista.addView(Visual.texto(this, nomeDaCasa(casa), 15f, Visual.TEXTO_2).apply { setPadding(0, dp(10), 0, dp(6)) })
+            if (grupos.size > 1) lista.addView(Visual.texto(this, nomeDaCasa(casa), 15f, Visual.TEXTO_2, cabecalho = true).apply { setPadding(0, dp(10), 0, dp(6)) })
             for (tv in tvs) lista.addView(linha(tv.nome.ifEmpty { tv.ip },
                 getString(if (tv.fp.isNotEmpty()) R.string.cel_pareada_segura else R.string.cel_pareada_http, tv.ip),
                 { abrir(tv) }, { esquecer(tv) }))
@@ -128,7 +128,7 @@ class TvsActivity : Activity() {
         // Pelo id anunciado, não só pelo IP: o IP de casa se repete entre casas (caça 02/12/2026, Pareamento.jaSalva).
         val novas = achadas.filter { (ip, a) -> !Pareamento.jaSalva(salvas, ip, a.second) }
         if (novas.isNotEmpty()) {
-            lista.addView(Visual.texto(this, getString(R.string.cel_na_rede), 15f, Visual.TEXTO_2).apply { setPadding(0, dp(18), 0, dp(6)) })
+            lista.addView(Visual.texto(this, getString(R.string.cel_na_rede), 15f, Visual.TEXTO_2, cabecalho = true).apply { setPadding(0, dp(18), 0, dp(6)) })
             for ((ip, a) in novas) lista.addView(linha(a.first, getString(R.string.cel_achada, ip), {
                 val nome = a.first
                 // Achada sem parear: abre o painel por http (entra com o PIN). Para o https fixado, ler o QR.

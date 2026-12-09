@@ -103,7 +103,7 @@ class ControleActivity : Activity() {
         // Cabeçalho: o nome da TV (Nunito, como na TV) e o painel completo à direita, como link discreto.
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            addView(Visual.texto(context, tv.nome.ifEmpty { tv.ip }, 24f, negrito = true), LinearLayout.LayoutParams(0, -2, 1f))
+            addView(Visual.texto(context, tv.nome.ifEmpty { tv.ip }, 24f, negrito = true, cabecalho = true), LinearLayout.LayoutParams(0, -2, 1f))
             addView(Visual.texto(context, getString(R.string.cel_ctrl_apps), 16f, Visual.TEXTO_2).apply {
                 paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
                 minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, dp(8), 0)

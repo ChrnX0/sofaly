@@ -80,7 +80,7 @@ object ForaDeCasa {
         val corpo = LinearLayout(a).apply {
             orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(24), dp(24), dp(20))
             background = GradientDrawable().apply { cornerRadius = dp(DesignTokens.RADIUS_MEDIUM).toFloat(); setColor(Visual.FUNDO) }
-            addView(Visual.texto(a, a.getString(R.string.cel_fora_titulo), 22f, negrito = true))
+            addView(Visual.texto(a, a.getString(R.string.cel_fora_titulo), 22f, negrito = true, cabecalho = true))
             addView(Visual.texto(a, a.getString(R.string.cel_fora_explica), 16f, Visual.TEXTO_2).apply { setPadding(0, dp(8), 0, dp(16)) })
             addView(campo, LinearLayout.LayoutParams(-1, -2))
             addView(situacao)

@@ -41,7 +41,7 @@ class TransmitirActivity : Activity() {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(Visual.dp(this@TransmitirActivity, 20), Visual.dp(this@TransmitirActivity, 24), Visual.dp(this@TransmitirActivity, 20), Visual.dp(this@TransmitirActivity, 20))
         }
-        raiz.addView(Visual.texto(this, getString(R.string.cel_cast_titulo), 24f, negrito = true))
+        raiz.addView(Visual.texto(this, getString(R.string.cel_cast_titulo), 24f, negrito = true, cabecalho = true))
         situacao = Visual.texto(this, "", 16f, Visual.TEXTO_2)
             .apply { setPadding(0, Visual.dp(this@TransmitirActivity, 8), 0, Visual.dp(this@TransmitirActivity, 8)) }
         raiz.addView(situacao)

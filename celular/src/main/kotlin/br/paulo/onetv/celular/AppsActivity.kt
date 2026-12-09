@@ -34,7 +34,7 @@ class AppsActivity : Activity() {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(Visual.dp(this@AppsActivity, 20), Visual.dp(this@AppsActivity, 24), Visual.dp(this@AppsActivity, 20), Visual.dp(this@AppsActivity, 20))
         }
-        raiz.addView(Visual.texto(this, getString(R.string.cel_ctrl_apps), 24f, negrito = true))
+        raiz.addView(Visual.texto(this, getString(R.string.cel_ctrl_apps), 24f, negrito = true, cabecalho = true))
         val busca = EditText(this).apply {
             id = R.id.cel_apps_busca
             hint = getString(R.string.cel_apps_buscar); setSingleLine()

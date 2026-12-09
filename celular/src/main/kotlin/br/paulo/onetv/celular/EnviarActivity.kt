@@ -72,7 +72,7 @@ class EnviarActivity : Activity() {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(dp(20), dp(28), dp(20), dp(20))
         }
-        raiz.addView(Visual.texto(this, getString(R.string.cel_enviar_titulo, tv.nome.ifEmpty { tv.ip }), 26f, negrito = true))
+        raiz.addView(Visual.texto(this, getString(R.string.cel_enviar_titulo, tv.nome.ifEmpty { tv.ip }), 26f, negrito = true, cabecalho = true))
         situacao = Visual.texto(this, getString(R.string.cel_enviar_lendo), 18f, Visual.TEXTO_2).apply { setPadding(0, dp(12), 0, dp(12)) }
         raiz.addView(situacao)
         barra = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
