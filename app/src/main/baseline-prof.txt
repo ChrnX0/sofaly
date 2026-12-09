@@ -1184,10 +1184,9 @@ HSPLbr/paulo/tvlauncher/network/CasaHA;->hostDeCasa(Ljava/lang/String;)Z
 HSPLbr/paulo/tvlauncher/network/CasaHA;->pedir$default(Lbr/paulo/tvlauncher/network/CasaHA;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)[B
 HSPLbr/paulo/tvlauncher/network/CasaHA;->pedir(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)[B
 HSPLbr/paulo/tvlauncher/network/CasaHA;->pedirEm(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)[B
-HSPLbr/paulo/tvlauncher/network/CasaHA;->publicarEstado(Landroid/content/Context;)V
 HSPLbr/paulo/tvlauncher/network/CasaHA;->texto(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 HSPLbr/paulo/tvlauncher/network/CasaHA;->token(Landroid/content/Context;)Ljava/lang/String;
-HSPLbr/paulo/tvlauncher/network/CasaHA;->vigiar(Landroid/content/Context;)V
+HSPLbr/paulo/tvlauncher/network/CasaHAVigiaKt;->**(**)**
 HSPLbr/paulo/tvlauncher/network/CastFiles$$ExternalSyntheticLambda0;->**(**)**
 HSPLbr/paulo/tvlauncher/network/CastFiles$$ExternalSyntheticLambda0;-><init>(I)V
 HSPLbr/paulo/tvlauncher/network/CastFinder$scan$listener$1;->**(**)**
@@ -3292,6 +3291,7 @@ Lbr/paulo/tvlauncher/network/CasaHA$Erro;
 Lbr/paulo/tvlauncher/network/CasaHA$SemConexao;
 Lbr/paulo/tvlauncher/network/CasaHA$tique$1;
 Lbr/paulo/tvlauncher/network/CasaHA;
+Lbr/paulo/tvlauncher/network/CasaHAVigiaKt;
 Lbr/paulo/tvlauncher/network/CastFiles$$ExternalSyntheticLambda0;
 Lbr/paulo/tvlauncher/network/Dns$Estado;
 Lbr/paulo/tvlauncher/network/Dns$Modo;
