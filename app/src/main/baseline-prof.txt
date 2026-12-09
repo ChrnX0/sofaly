@@ -1655,6 +1655,8 @@ HSPLbr/paulo/tvlauncher/player/PlayerCarga;->gravarAtomico(Ljava/io/File;Ljava/l
 HSPLbr/paulo/tvlauncher/player/PlayerCarga;->guiaDoCache(Landroid/content/Context;Ljava/util/Set;)Lbr/paulo/tvlauncher/player/Guia;
 HSPLbr/paulo/tvlauncher/player/PlayerCarga;->lerGuardado(Ljava/io/File;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
 HSPLbr/paulo/tvlauncher/player/PlayerCarga;->series$default(Lbr/paulo/tvlauncher/player/PlayerCarga;Landroid/content/Context;ZZILjava/lang/Object;)Ljava/util/List;
+HSPLbr/paulo/tvlauncher/player/PlayerCargaVodKt;->**(**)**
+HSPLbr/paulo/tvlauncher/player/CatalogoGuardado;->**(**)**
 HSPLbr/paulo/tvlauncher/player/PlayerDados;->**(**)**
 HSPLbr/paulo/tvlauncher/player/PlayerDados;->cacheSemSegredo(Lbr/paulo/tvlauncher/player/FonteTv;)Z
 HSPLbr/paulo/tvlauncher/player/PlayerDados;->fontesDeJson(Ljava/lang/String;)Ljava/util/List;
@@ -3510,6 +3512,8 @@ Lbr/paulo/tvlauncher/player/PlayerCarga$$ExternalSyntheticLambda0;
 Lbr/paulo/tvlauncher/player/PlayerCarga$Guardado;
 Lbr/paulo/tvlauncher/player/PlayerCarga$Teto;
 Lbr/paulo/tvlauncher/player/PlayerCarga;
+Lbr/paulo/tvlauncher/player/PlayerCargaVodKt;
+Lbr/paulo/tvlauncher/player/CatalogoGuardado;
 Lbr/paulo/tvlauncher/player/PlayerDados;
 Lbr/paulo/tvlauncher/player/PlayerFiltro$Qualidade;
 Lbr/paulo/tvlauncher/player/PlayerFiltro;

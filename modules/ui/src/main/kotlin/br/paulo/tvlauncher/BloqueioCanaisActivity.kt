@@ -23,6 +23,8 @@ import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.settings.Fontes
+import br.paulo.tvlauncher.player.filmes
+import br.paulo.tvlauncher.player.series
 
 /**
  * Controle parental (07/11/2026): escolher os canais bloqueados. Só abre pelas Configurações do launcher, depois do PIN

@@ -18,6 +18,8 @@ import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONArray
 import org.json.JSONObject
+import br.paulo.tvlauncher.player.filmes
+import br.paulo.tvlauncher.player.series
 
 /**
  * Ferramentas MCP das ideias de 12/11/2026 (arquivo próprio, como o McpExtras): "põe leite na lista da TV", "me lembra

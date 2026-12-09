@@ -21,6 +21,8 @@ import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerLogos
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.search.BuscaUnica
+import br.paulo.tvlauncher.player.filmes
+import br.paulo.tvlauncher.player.series
 
 /**
  * Ideia 84 "Quem é esse ator?" (14/11/2026): o elenco do filme ou da série com foto e personagem (TMDB). Com o foco numa

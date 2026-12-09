@@ -49,6 +49,8 @@ import br.paulo.tvlauncher.search.BuscaUnica
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.Manual
 import br.paulo.tvlauncher.settings.TamanhoTexto
+import br.paulo.tvlauncher.player.filmes
+import br.paulo.tvlauncher.player.series
 
 /**
  * Busca única (12/11/2026, ideia 2), aberta pelo card "Buscar" da HOME. Uma caixa procura em canais, programas do guia,

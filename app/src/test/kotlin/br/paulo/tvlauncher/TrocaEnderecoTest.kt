@@ -19,6 +19,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
+import br.paulo.tvlauncher.player.contaEfetiva
 
 /**
  * Trocar o endereço do servidor de uma conta (07/12/2026): o id, o nome, o usuário, a senha e a ordem ficam (então
