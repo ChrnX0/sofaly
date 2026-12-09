@@ -153,7 +153,7 @@ async function carregarPoderes() {
   if (!linha) return;
   let e;
   try {
-    const r = await fetch('/api/primeira/poderes', { headers: { 'X-Painel': '1' }, credentials: 'same-origin', cache: 'no-store' });
+    const r = await fetch('/api/primeira/poderes', { headers: { 'X-Painel': '1' }, credentials: 'same-origin', cache: 'no-store', signal: prazo(8000) });
     if (!r.ok) throw new Error(String(r.status));
     e = (await r.json()) || {};
   } catch (_) { linha.hidden = true; return; }
@@ -274,7 +274,7 @@ async function miniaturaInicio() {
   if (!img) return;
   if (ultimoEstado && ultimoEstado.naTela === 'em espera') { img.hidden = true; return; }
   try {
-    const r = await fetch('/api/tela/foto', { credentials: 'same-origin', cache: 'no-store' });
+    const r = await fetch('/api/tela/foto', { credentials: 'same-origin', cache: 'no-store', signal: prazo(8000) });
     if (!r.ok) throw new Error(String(r.status));
     const url = URL.createObjectURL(await r.blob());
     img.onload = () => { img.hidden = false; };

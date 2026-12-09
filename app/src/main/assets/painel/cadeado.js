@@ -28,9 +28,14 @@ const cadeado = (() => {
 
   // O estado do https da TV (livre, sem login: o certificado é público).
   async function estado() {
-    const r = await fetch('/api/certificado', { cache: 'no-store' });
-    if (!r.ok) throw new Error('sem estado');
-    return r.json();
+    // Prazo próprio (cadeado.js carrega antes do app.js e também na página do certificado, sem o prazo() de lá).
+    const corte = new AbortController();
+    const t = setTimeout(() => corte.abort(), 8000);
+    try {
+      const r = await fetch('/api/certificado', { cache: 'no-store', signal: corte.signal });
+      if (!r.ok) throw new Error('sem estado');
+      return await r.json();
+    } finally { clearTimeout(t); }
   }
 
   // O primeiro endereço https em que este aparelho confia (nome, depois IP), ou null.
