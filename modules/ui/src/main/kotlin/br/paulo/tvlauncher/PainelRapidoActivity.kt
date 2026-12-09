@@ -2,24 +2,19 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.settings.SettingsHost
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Outline
 import android.graphics.drawable.GradientDrawable
-import android.media.AudioDeviceInfo
-import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.text.TextUtils
 import android.text.format.DateFormat
-import android.text.format.DateUtils
 import android.view.Gravity
-import android.view.InputDevice
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.view.WindowManager
@@ -39,7 +34,6 @@ import br.paulo.tvlauncher.network.WifiVisita
 import br.paulo.tvlauncher.panel.PainelBlocos
 import br.paulo.tvlauncher.panel.PainelBlocosTv
 import br.paulo.tvlauncher.settings.Extras
-import br.paulo.tvlauncher.settings.FiltroNoturno
 import br.paulo.tvlauncher.weather.Astronomia
 import br.paulo.tvlauncher.weather.IconesClima
 import java.util.Date
@@ -206,13 +200,13 @@ class PainelRapidoActivity : Activity() {
     internal lateinit var linhaSecao: LinearLayout
     internal lateinit var txtSecao: TextView
     internal lateinit var listaAvisos: LinearLayout
-    private lateinit var tWifi: Tile
-    private lateinit var tBluetooth: Tile
-    private lateinit var tTimer: Tile
-    private lateinit var tAudio: Tile
-    private lateinit var tDespertador: Tile
+    internal lateinit var tWifi: Tile
+    internal lateinit var tBluetooth: Tile
+    internal lateinit var tTimer: Tile
+    internal lateinit var tAudio: Tile
+    internal lateinit var tDespertador: Tile
     internal lateinit var tVisita: Tile
-    private lateinit var tFiltro: Tile
+    internal lateinit var tFiltro: Tile
     /** Os blocos que entraram na tela, na ordem (ideia 42): o foco começa no 1º. */
     internal val blocosNaTela = ArrayList<View>()
     internal val visita by lazy { ModoVisita.ativo(this) }
@@ -605,141 +599,7 @@ class PainelRapidoActivity : Activity() {
         return t
     }
 
-    private fun mostrarRede(r: Rede.Resultado?) {
-        when {
-            r == null -> {}
-            !r.conectado -> { tWifi.ligado = false; tWifi.nome("Wi-Fi"); tWifi.detalhe(getString(R.string.pp_conectar)) }
-            else -> {
-                tWifi.ligado = true
-                tWifi.nome(r.nome)
-                val sinal = getString(when (r.nivel) { 0 -> R.string.pr_sinal_bom; 1 -> R.string.pr_sinal_medio; else -> R.string.pr_sinal_fraco })
-                tWifi.detalhe(sinal)   // "Sinal bom", não "433 Mbps" (jargão; crítica de design 19/11/2026)
-            }
-        }
-    }
-
-    /**
-     * Bluetooth sem pedir permissão de Bluetooth: o que está conectado aparece como aparelho de entrada (o controle) ou
-     * como saída de som (fone, caixa). Na Sala (dumpsys input, 11/11/2026) só o "Chromecast Remote" (bus 0x0005, Bluetooth)
-     * é externo; os de fábrica (vad_keypad, gpio_keypad, cec_input, input_btrcu) não são. O virtual-remote também é
-     * externo, por isso o filtro pelo nome. Filtrar por fabricante contava 5.
-     */
-    private fun mostrarBluetooth() {
-        val audio = try {
-            getSystemService(AudioManager::class.java)?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)?.firstOrNull {
-                it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET || it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER
-            }?.productName?.toString()
-        } catch (_: Exception) { null }
-        val controles = try {
-            InputDevice.getDeviceIds().toList().mapNotNull { id -> InputDevice.getDevice(id) }
-                .filter { it.isExternal && !it.isVirtual && !it.name.startsWith("virtual", ignoreCase = true) }
-        } catch (_: Exception) { emptyList() }
-        // O controle aparece com o nome de fábrica ("Chromecast Remote"), que não cabe no tile: vira "Controle".
-        val nomes = listOfNotNull(audio) + controles.map {
-            if (it.name.contains("remote", ignoreCase = true)) getString(R.string.pr_bt_controle) else it.name
-        }
-        tBluetooth.ligado = nomes.isNotEmpty()
-        tBluetooth.detalhe(when {
-            nomes.isEmpty() -> ""
-            nomes.size == 1 -> nomes[0]
-            else -> getString(R.string.pr_bt_conectados, nomes.size)
-        })
-    }
-
-    /** Timer de suspensão (Desligamento.kt): cada OK passa para a próxima opção (15, 30, 60, 90, 120 min, desligado). */
-    private fun trocarTimer() {
-        // O que falta (arredondado para cima) só serve de base para um timer marcado antes de guardarmos o escolhido.
-        val faltam = Desligamento.marcado(this)?.let { ((it - System.currentTimeMillis() + 59_999) / 60_000).toInt() }
-        val proximo = proximoTimer(Desligamento.escolhido(this), faltam)
-        if (proximo == null) Desligamento.cancelar(this) else Desligamento.agendar(this, proximo)
-        mostrarTimer()
-    }
-
-    private fun mostrarTimer() {
-        val em = Desligamento.marcado(this)
-        tTimer.ligado = em != null
-        tTimer.detalhe(if (em == null) "" else getString(R.string.pr_timer_as, DateFormat.getTimeFormat(this).format(Date(em))))
-    }
-
-    /** O próximo alarme do despertador: "Amanhã, 6:30", "Hoje, 22:00" ou "qua., 6:30". */
-    private fun mostrarDespertador() {
-        val p = try { Despertador.proximo(this) } catch (_: Exception) { null }
-        tDespertador.ligado = p != null
-        tDespertador.detalhe(p?.let { (_, em) ->
-            val hora = DateFormat.getTimeFormat(this).format(Date(em))
-            val dia = when {
-                DateUtils.isToday(em) -> getString(R.string.pr_hoje)
-                DateUtils.isToday(em - DateUtils.DAY_IN_MILLIS) -> getString(R.string.pr_amanha)
-                else -> DateFormat.format("EEE", Date(em)).toString()
-            }
-            "$dia $hora"
-        } ?: "")
-    }
-
-    /** Filtro noturno (ideia 42): ligado = a chave; o detalhe diz o horário em que ele age. */
-    private fun mostrarFiltro() {
-        val ligado = Extras.ligado(this, Extras.Chave.FILTRO_NOTURNO)
-        tFiltro.ligado = ligado
-        tFiltro.detalhe(if (!ligado) "" else TimeText.minuteOfDay(FiltroNoturno.inicio(this)) +
-            "–" + TimeText.minuteOfDay(FiltroNoturno.fim(this)))
-    }
-
-    private fun mostrarVisita() {
-        val ativo = ModoVisita.ativo(this)
-        tVisita.ligado = ativo
-        tVisita.detalhe(if (ativo) getString(R.string.pr_ligado) else "")
-    }
-
-    /** A saída de som em uso: fone/caixa Bluetooth, receiver pelo HDMI ARC, ou a própria TV pelo HDMI. */
-    private fun mostrarAudio() {
-        val am = getSystemService(AudioManager::class.java) ?: return
-        val saidas = try { am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).toList() } catch (_: Exception) { return }
-        val bt = saidas.firstOrNull { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET ||
-            it.type == AudioDeviceInfo.TYPE_BLE_SPEAKER }
-        // Só diz algo quando o som sai por um lugar diferente do normal (fone ou caixa Bluetooth, receiver pelo ARC).
-        tAudio.ligado = bt != null
-        tAudio.detalhe(when {
-            bt != null -> bt.productName?.toString()?.takeIf { it.isNotBlank() } ?: "Bluetooth"
-            saidas.any { it.type == AudioDeviceInfo.TYPE_HDMI_ARC || it.type == AudioDeviceInfo.TYPE_HDMI_EARC } -> getString(R.string.pr_audio_arc)
-            else -> ""
-        })
-    }
-
-    /**
-     * Liga o protetor de tela agora (o nosso, ProtetorTela). App comum não tem API para isso; o shell próprio tem a
-     * permissão WRITE_DREAM_STATE e chama IDreamManager.dream() direto (`service call dreams 1`: dream() é a 1ª função
-     * da interface do Android 10 ao 14). O `cmd dreams start-dreaming` NÃO serve: exige root (medido na Sala, 11/11/2026,
-     * "Must be root to call Dream shell commands") e o painel fechava sem ligar nada.
-     *
-     * Sem shell, ou se a chamada não respondeu: abre o aviso "Acesso remoto parado" com o botão Parear de novo
-     * (SaudeAvisoActivity). Antes abria Settings.ACTION_DREAM_SETTINGS, que NÃO existe no Google TV ("No activity
-     * found", Sala 25/11/2026): com o shell fora, o clique não fazia nada e não dizia nada.
-     */
-    private fun ligarProtetor() {
-        val app = applicationContext
-        finish()
-        // Com a home que escurece (o padrão), o descanso é o da HOME (ilha + papel de parede escurecendo): vai para ela.
-        if (SettingsHost.homeDims(app)) {
-            runCatching { startActivity(TvScreens.intent(app, TvScreens.MAIN).putExtra(TvScreens.MAIN_EXTRA_REST, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            return
-        }
-        // Ação sem efeito (Sofy, 25/11/2026): em 6 s o protetor tem que estar na tela; se não, ela vai atrás do shell.
-        br.paulo.tvlauncher.observer.SofyRepairTv.expect(app, "tile:screensaver", setOf(br.paulo.tvlauncher.observer.SofyRepair.Need.SHELL), 6_000) { TvScreensaver.isOpen() }
-        Fundo.rodar {
-            val r = shell(app, "service call dreams 1", 10_000)
-            if (!chamadaRespondeu(r)) ui.post { avisarSemShell(app) }
-        }
-    }
-
-    /** Tile que precisa do shell e ele está fora: diz isso e oferece parear de novo, em vez de não fazer nada. */
-    private fun avisarSemShell(app: android.content.Context) {
-        val ctx: android.content.Context = TvAccessibility.service ?: app   // abre tela vindo de segundo plano
-        try {
-            ctx.startActivity(TvScreens.intent(ctx, TvScreens.HEALTH_WARNING).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(TvScreens.HEALTH_WARNING_EXTRA_SHELL, true)
-                .putExtra(TvScreens.HEALTH_WARNING_EXTRA_MINUTES, br.paulo.tvlauncher.privilege.SaudeAcesso.minutosForaShell(app)))
-        } catch (e: Exception) { android.util.Log.w("TvLauncher.Painel", "sem shell e sem aviso: $e") }
-    }
+    // ---------------------------------------------------------------- estado dos tiles e protetor: QuickPanelTiles.kt
 
     // ---------------------------------------------------------------- notificações: QuickPanelNotices.kt
 
