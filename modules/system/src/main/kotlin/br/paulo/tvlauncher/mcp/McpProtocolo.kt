@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.ErroMotivo
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.PlayPolicy
@@ -75,7 +76,7 @@ object McpProtocolo {
                 } catch (e: ErroFerramenta) {
                     ok(id, resultado(e.message ?: "erro", true))
                 } catch (e: Exception) {
-                    ok(id, resultado("erro na TV: ${e.javaClass.simpleName}", true))
+                    ok(id, resultado("erro na TV: ${ErroMotivo.fraseEmPt(e)}", true))
                 }
             }
             "prompts/list" -> ok(id, JSONObject().put("prompts", JSONArray().apply { prompts().forEach { put(it.json()) } }))
@@ -96,7 +97,7 @@ object McpProtocolo {
                 val r = RECURSOS.firstOrNull { it.uri == uri } ?: return erro(id, -32002, "recurso não encontrado")
                 val texto = try { ferramentas.chamar(r.ferramenta, JSONObject(r.argumentos)) } catch (e: ErroFerramenta) {
                     JSONObject().put("erro", e.message).toString()
-                } catch (e: Exception) { return erro(id, -32603, "erro na TV: ${e.javaClass.simpleName}") }
+                } catch (e: Exception) { return erro(id, -32603, "erro na TV: ${ErroMotivo.fraseEmPt(e)}") }
                 ok(id, JSONObject().put("contents", JSONArray().put(JSONObject().put("uri", uri).put("mimeType", "application/json").put("text", texto))))
             }
             else -> erro(id, -32601, "método não suportado: ${metodo.take(40)}")

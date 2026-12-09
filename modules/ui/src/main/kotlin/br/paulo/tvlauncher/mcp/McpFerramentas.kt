@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.mcp
 
+import br.paulo.tvlauncher.ErroMotivo
 import android.content.Context
 import android.media.AudioManager
 import android.os.PowerManager
@@ -117,7 +118,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
 
     private fun aparelhos(): JSONObject {
         val l = try { UnifiCliente.ler(app) } catch (e: Exception) {
-            throw McpProtocolo.ErroFerramenta("roteador não respondeu (ou não está configurado no painel): ${e.javaClass.simpleName}")
+            throw McpProtocolo.ErroFerramenta("roteador não respondeu (ou não está configurado no painel): ${ErroMotivo.fraseEmPt(e)}")
         }
         val lista = JSONArray()
         for (a in l.aparelhos) lista.put(JSONObject().put("nome", a.nome).put("ip", a.ip ?: JSONObject.NULL)
