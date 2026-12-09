@@ -76,9 +76,24 @@ class JogosActivity : Activity() {
     private val visuais = HashMap<String, Visual>()   // só na thread da tela
 
     private val ouvinteControles = object : InputManager.InputDeviceListener {
-        override fun onInputDeviceAdded(id: Int) = montar()
-        override fun onInputDeviceRemoved(id: Int) = montar()
-        override fun onInputDeviceChanged(id: Int) = montar()
+        override fun onInputDeviceAdded(id: Int) = lerControles()
+        override fun onInputDeviceRemoved(id: Int) = lerControles()
+        override fun onInputDeviceChanged(id: Int) = lerControles()
+    }
+
+    /** Os controles ligados, lidos fora da thread da tela (cada um é uma chamada binder ao sistema de entrada). */
+    private var controles: List<JogosTv.Controle>? = ultimosControles   // null = ainda não lido: a prateleira não aparece (sem piscar "Parear")
+
+    private fun lerControles() {
+        Fundo.rodar("jogos-controles") {
+            val lidos = runCatching { JogosTv.controlesComBateria() }.getOrDefault(emptyList())
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                val igual = lidos.map { it.nome to it.bateria } == controles?.map { it.nome to it.bateria }
+                controles = lidos; ultimosControles = lidos
+                if (!igual) montar()
+            }
+        }
     }
 
     private val repetirTurma = object : Runnable {
@@ -118,6 +133,7 @@ class JogosActivity : Activity() {
         turma = TurmaDiscordTv.guardado(this)
         retroUltima = RetroLibraryTv.ultimaVez(this)
         montar()
+        lerControles()
         // A leitura de antes (cresce com os jogos do pen drive: centenas de linhas para separar) vem fora da thread da
         // tela (caça 03/12/2026) e entra assim que chega, se a leitura nova pelo shell ainda não chegou.
         val app = applicationContext
@@ -207,7 +223,7 @@ class JogosActivity : Activity() {
     /** Refaz as prateleiras e o cartão (a cruz guarda o item escolhido de cada uma e só redesenha o que mudou). */
     internal fun montar(focar: Pair<String, String?>? = null) {
         if (!::cruz.isInitialized || isDestroyed) return
-        val prats = listOf(prateleiraJogos()) + prateleirasRetro() + listOf(prateleiraSofa(), prateleiraTurma(), prateleiraOpcoes())
+        val prats = listOf(prateleiraJogos()) + prateleirasRetro() + listOfNotNull(prateleiraSofa(), prateleiraTurma(), prateleiraOpcoes())
         val foco = focoPacote?.let { P_JOGOS to it } ?: focar
         focoPacote = null
         cruz.definir(prats, foco)
@@ -295,9 +311,10 @@ class JogosActivity : Activity() {
     }
 
     /** Um item por controle ligado (número do jogador na cor dele, bateria) e "Parear um controle". */
-    private fun prateleiraSofa(): CruzOuvir.Prateleira {
+    private fun prateleiraSofa(): CruzOuvir.Prateleira? {
+        val lidos = controles ?: return null   // 1ª leitura ainda não chegou
         val itens = ArrayList<CruzOuvir.Item>()
-        val c = runCatching { JogosTv.controlesComBateria() }.getOrDefault(emptyList()).take(4)
+        val c = lidos.take(4)
         for ((i, k) in c.withIndex()) {
             val fraca = (k.bateria ?: 100) < 20   // sem leitura = não avisa (a classe mora no :system: sem smart cast)
             val sub = getString(if (fraca) R.string.jogos_controle_carregar else R.string.jogos_controle_pronto) + (k.bateria?.let { " · $it%" } ?: "")
@@ -449,6 +466,8 @@ class JogosActivity : Activity() {
     }
 
     companion object {
+        /** Última leitura de controles (vale enquanto o processo vive): a tela reaberta já nasce com ela. */
+        @Volatile private var ultimosControles: List<JogosTv.Controle>? = null
         private const val P_JOGOS = "jogos"
         private const val P_SOFA = "sofa"
         internal const val P_TURMA = "turma"
