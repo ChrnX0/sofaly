@@ -49,6 +49,7 @@ object ForaDeCasa {
             textSize = 22f; gravity = Gravity.CENTER
             setTextColor(Visual.TEXTO); setHintTextColor(Visual.TEXTO_2)
             background = Visual.cartao(a); setPadding(dp(16), dp(14), dp(16), dp(14))
+            minHeight = dp(56)   // o campo tinha 41 dp de altura: abaixo dos 48 dp de alvo de toque (teste do leitor de tela, 09/12/2026)
             imeOptions = EditorInfo.IME_ACTION_DONE
         }
         var ocupado = false
