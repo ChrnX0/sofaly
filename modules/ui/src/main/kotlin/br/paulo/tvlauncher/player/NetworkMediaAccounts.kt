@@ -30,6 +30,9 @@ import java.util.concurrent.atomic.AtomicBoolean
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.MidiaRedeActivity
+import br.paulo.tvlauncher.abrirPainel
+import br.paulo.tvlauncher.campoTexto
+import br.paulo.tvlauncher.formulario
 import br.paulo.tvlauncher.panel.entrar
 
 /*
