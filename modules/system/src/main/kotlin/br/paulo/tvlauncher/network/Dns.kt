@@ -202,8 +202,18 @@ object Dns {
         }.getOrDefault(false)
     }
 
-    /** O servidor fixo que falhou e foi trocado pelo automático (null = nenhum). Some quando se escolhe outro DNS. */
-    fun servidorQueCaiu(ctx: Context): String? = prefs(ctx).getString(CHAVE_CAIU, null)
+    /**
+     * O servidor fixo que falhou e foi trocado pelo automático (null = nenhum). Some quando se escolhe outro DNS.
+     * Só vale enquanto o sistema CONTINUA no automático que a queda pôs: se o DNS virou fixo ou desligado por qualquer
+     * caminho (Configurações do Android, AdGuard ligado, linha de base de fábrica), o aviso é velho e sai aqui. Antes a
+     * marca só saía pela tela de DNS e pela pausa do AdGuard, e a tela de Rede da Sala dizia "security.cloudflare-dns.com
+     * não respondeu" muito depois de a casa ter outro DNS (Revisão, 09/12/2026).
+     */
+    fun servidorQueCaiu(ctx: Context): String? {
+        val caiu = prefs(ctx).getString(CHAVE_CAIU, null) ?: return null
+        if (atual(ctx).modo != Modo.AUTOMATICO) { esquecerQueCaiu(ctx); return null }
+        return caiu
+    }
     fun esquecerQueCaiu(ctx: Context) = prefs(ctx).edit().remove(CHAVE_CAIU).apply()
 
     /**
