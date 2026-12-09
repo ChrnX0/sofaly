@@ -139,8 +139,8 @@ PodcastPlayerActivity.kt letra 2
 PodcastPlayerActivity.kt titulo 1
 PodcastPlayerParts.kt cor 3
 PodcastsActivity.kt cor 6
-PodcastsActivity.kt letra 2
 PodcastsActivity.kt titulo 1
+PodcastsDescobrir.kt letra 2
 PrevisaoActivity.kt cor 1
 PrevisaoActivity.kt letra 1
 PrevisaoActivity.kt titulo 1
