@@ -35,20 +35,16 @@ import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.family.TravaRelogio
 import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.LayoutHome
-import br.paulo.tvlauncher.home.MovimentoAdaptativo
 import br.paulo.tvlauncher.home.WatchNextTv
 import br.paulo.tvlauncher.input.TeclaFalsa
 import br.paulo.tvlauncher.input.TesteTeclas
 import br.paulo.tvlauncher.listen.OuvirEstado
-import br.paulo.tvlauncher.network.AcordarComLg
 import br.paulo.tvlauncher.network.AcordarPc
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.ConsumoRedeTv
 import br.paulo.tvlauncher.network.DiarioDns
 import br.paulo.tvlauncher.network.EntreTvs
-import br.paulo.tvlauncher.network.LgNetcast
-import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.observer.Caches
 import br.paulo.tvlauncher.observer.SofyDrawable
 import br.paulo.tvlauncher.observer.SofyPolicy
@@ -229,76 +225,8 @@ object ComandosExtras {
         // Teste do Cast (03/12/2026): uma TV com Google TV se oferece a si mesma na lista de "Transmitir" (a Sala não tem outro receptor).
         "cast_propria" -> { val on = i.getBooleanExtra("ligado", false); Extras.definirNumero(ctx, "cast_propria", if (on) 1 else 0); "cast_propria=$on" }
         "tecla" -> teclaFalsa(i)
-        // O movimento dos ícones (MovimentoAdaptativo).
-        "movimento" -> MovimentoAdaptativo.comando(ctx, i.getStringExtra("nivel"))
-        // Medição da HOME (03/12/2026): desliga peças do desenho (fundo, sombra, recorte...) ou liga reduções candidatas
-        // (--es reduzir sombra_texto_leve,sombra_foco...) para medir uma por vez; as duas listas vazias = volta tudo.
-        "home_pecas" -> br.paulo.tvlauncher.home.HomeDrawDebug.comando(i.getStringExtra("desligar"), i.getStringExtra("reduzir"))
-        // Jeito da HOME (26/11/2026): cross, bar, strip, rows (Fileiras, clone do Projectivy). Aperte HOME depois.
-        // Medição das telas de entrada (30/11/2026, #714): o mesmo para a CruzOuvir (Rádio, Podcasts, Jogos); reabra a tela.
-        // Jeito dos cards da barra única (24/11/2026): wide, classic, square, logo, grid, round, only (aperte HOME).
-        "cards" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val F = br.paulo.tvlauncher.home.StripHome.Format.entries
-            F.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_FORMAT, it.ordinal); "cards=${it.name} (aperte HOME)" }
-                ?: "cards=${br.paulo.tvlauncher.home.StripHome.options(ctx).format}; opções: ${F.joinToString { it.name.lowercase() }}"
-        }
-        // Placa dos cards nossos da barra (25/11/2026): white, glass, dark (aperte HOME).
-        "proprios" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val O = br.paulo.tvlauncher.home.StripHome.Own.entries
-            O.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_OWN, it.ordinal); "proprios=${it.name} (aperte HOME)" }
-                ?: "proprios=${br.paulo.tvlauncher.home.StripHome.options(ctx).own} icones=${br.paulo.tvlauncher.home.LayoutHome.iconesCruz(ctx)}; opções: ${O.joinToString { it.name.lowercase() }}"
-        }
-        // Personalidade dos ícones dos cards nossos (25/11/2026): `--es nome color|glow|tile`.
-        "animacao_mundo" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val M = br.paulo.tvlauncher.home.StripHome.WorldAnim.entries
-            M.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_WORLD_ANIM, it.ordinal); "animacao_mundo=${it.name} (aperte HOME)" }
-                ?: "animacao_mundo=${br.paulo.tvlauncher.home.StripHome.options(ctx).worldAnim}; opções: ${M.joinToString { it.name.lowercase() }}"
-        }
-        // Home que vai escurecendo × descanso de tela (28/11/2026): EXTRAS --es o parada [--es modo dim|saver]
-        "parada" -> {
-            when (i.getStringExtra("modo")?.lowercase()) {
-                // HomeDimmer fica no :app: os mesmos valores (DIM = "dim", SAVER = "saver") pelo SettingsHost.
-                "dim" -> SettingsHost.setHomeDims(ctx, true)
-                "saver" -> SettingsHost.setHomeDims(ctx, false)
-            }
-            "parada modo=" + (if (SettingsHost.homeDims(ctx)) "dim" else "saver") +
-                " ambiente_ms=" + br.paulo.tvlauncher.home.CruzOnda3.ambienteMs(ctx) + " descanso_ms=" + br.paulo.tvlauncher.privilege.PrivilegioDO.tempoDescanso(ctx)
-        }
-        // Jeito dos widgets do descanso: EXTRAS --es o descanso_look [--es hora ring] [--es cartao card] [--es lugar top_end] [--es ilha center]
-        "descanso_look" -> {
-            val L = br.paulo.tvlauncher.screensaver.SleepingLook
-            fun gravar(extra: String, chave: String, nomes: List<String>) = i.getStringExtra(extra)?.let { n ->
-                nomes.firstOrNull { it.equals(n, true) }?.let { L.set(ctx, chave, it) }
-            }
-            gravar("hora", L.KEY_CLOCK, br.paulo.tvlauncher.screensaver.SleepingLook.Clock.entries.map { it.name })
-            gravar("cartao", L.KEY_CARD, br.paulo.tvlauncher.screensaver.SleepingLook.Card.entries.map { it.name })
-            gravar("lugar", L.KEY_PLACE, br.paulo.tvlauncher.screensaver.SleepingLook.Place.entries.map { it.name })
-            gravar("ilha", L.KEY_ISLAND, br.paulo.tvlauncher.screensaver.SleepingLook.Island.entries.map { it.name })
-            "descanso_look hora=${L.clock(ctx)} cartao=${L.card(ctx)} lugar=${L.place(ctx)} ilha=${L.island(ctx)}; " +
-                "ilhas: ${br.paulo.tvlauncher.screensaver.SleepingLook.Island.entries.joinToString { it.name.lowercase() }}; horas: ${br.paulo.tvlauncher.screensaver.SleepingLook.Clock.entries.joinToString { it.name.lowercase() }}; " +
-                "cartões: ${br.paulo.tvlauncher.screensaver.SleepingLook.Card.entries.joinToString { it.name.lowercase() }}; lugares: ${br.paulo.tvlauncher.screensaver.SleepingLook.Place.entries.joinToString { it.name.lowercase() }}"
-        }
-        "personalidade" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val M = br.paulo.tvlauncher.home.StripHome.Mood.entries
-            M.firstOrNull { it.name.equals(n, true) }?.let { Extras.definirNumero(ctx, br.paulo.tvlauncher.home.StripHome.KEY_MOOD, it.ordinal); "personalidade=${it.name} (aperte HOME)" }
-                ?: "personalidade=${br.paulo.tvlauncher.home.StripHome.options(ctx).mood}; opções: ${M.joinToString { it.name.lowercase() }}"
-        }
-        // Jeito das telas (Gaveta/Vidro/Barra) e forma do foco, para fotos e testes na TV: `--es nome drawer|glass|strip`.
-        "telas" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val J = br.paulo.tvlauncher.home.ScreenStyle.entries
-            J.firstOrNull { it.name.equals(n, true) }?.let { br.paulo.tvlauncher.home.ScreenStyle.set(ctx, it); "telas=${it.name}" }
-                ?: "telas=${br.paulo.tvlauncher.home.ScreenStyle.of(ctx)}; opções: ${J.joinToString { it.name.lowercase() }}"
-        }
-        // Tema do sistema (28/11/2026): `EXTRAS --es o visual --es nome cozy|tiles|glass` (ou aconchego|azulejos|vidro).
-        "visual" -> (i.getStringExtra("nome") ?: "").let { n ->
-            SystemLook.deNome(n)?.let { SystemLook.gravar(ctx, it); "visual=${it.name}" }
-                ?: "visual=${SystemLook.ler(ctx)}; opções: ${SystemLook.entries.joinToString { it.name.lowercase() }}"
-        }
-        "foco" -> (i.getStringExtra("nome") ?: "").let { n ->
-            val F = FocusStyle.entries
-            F.firstOrNull { it.name.equals(n, true) }?.let { FocusStyle.gravar(ctx, it); "foco=${it.name}" }
-                ?: "foco=${FocusStyle.ler(ctx)}; opções: ${F.joinToString { it.name.lowercase() }}"
-        }
+        // Movimento e jeito da HOME, das telas e do descanso (movimento, home_pecas, cards, proprios, animacao_mundo, parada,
+        // descanso_look, personalidade, telas, visual, foco): HomeLookCommands.kt.
         // Casa (Home Assistant): sem endereço mostra o atual; com endereço troca só ele (o token fica).
         "casa_procurar" -> CasaHA.procurarNaRede(ctx)   // procura o Home Assistant na rede (HomeAssistantFinder), ~6 s
         "casa_endereco" -> i.getStringExtra("endereco").let { e ->
@@ -348,26 +276,7 @@ object ComandosExtras {
         "visual_link" -> VisualCodigoTv.link(ctx)   // tema por QR (era "visual", que o ramo de cima já pegava: nunca rodava): o link com o código do visual desta TV
         "visual_aplicar" -> VisualCodigoTv.aplicar(ctx, i.getStringExtra("codigo") ?: "")?.joinToString("\n") ?: "código inválido"
         "watchnext" -> WatchNextTv.diagnostico(ctx).toString(2)   // dá para ler o "continuar" dos outros apps aqui?
-        "lg_procurar" -> VolumeLg.procurar(i.getStringExtra("ip") ?: "").joinToString("\n") { (ip, m) -> "$ip ${m.nome} ${m.modelo}" }
-            .ifEmpty { "nenhuma LG respondeu (ligada? mesmo /24?)" }
-        "lg_pedir_codigo" -> VolumeLg.pedirCodigo(i.getStringExtra("ip") ?: "")
-        "lg_parear" -> VolumeLg.parear(ctx, i.getStringExtra("ip") ?: "", i.getStringExtra("codigo") ?: "")
-        "lg_estado" -> VolumeLg.estado(ctx)
-        "lg_alarme" -> if (i.hasExtra("ligado")) { VolumeLg.definirAlarme(ctx, i.getBooleanExtra("ligado", false)); "alarme_lg=${VolumeLg.alarmeLigado(ctx)}" }
-            else "alarme_lg=${VolumeLg.alarmeLigado(ctx)} (mude com --ez ligado true|false)"
-        "lg_desligar" -> if (i.hasExtra("ligado")) { VolumeLg.definirDesligarJunto(ctx, i.getBooleanExtra("ligado", true)); "desligar_lg=${VolumeLg.desligarJunto(ctx)}" }
-            else "desligar_lg=${VolumeLg.desligarJunto(ctx)} (mude com --ez ligado true|false)"
-        "lg_acordar" -> if (i.hasExtra("entrada")) {
-                val e = i.getStringExtra("entrada").orEmpty().trim()
-                if (Regex("HDMI[0-9]", RegexOption.IGNORE_CASE).matches(e)) { VolumeLg.aprenderEntrada(ctx, e.uppercase()); "entrada do Chromecast = ${e.uppercase()}" }
-                else "entrada: HDMI1, HDMI2..."
-            } else if (i.hasExtra("ligado")) { VolumeLg.definirAcordarJunto(ctx, i.getBooleanExtra("ligado", true)); "acordar_com_lg=${VolumeLg.acordarJunto(ctx)}" }
-            else "acordar_com_lg=${VolumeLg.acordarJunto(ctx)}; ${AcordarComLg.estado(ctx)}"
-        "lg_esquecer" -> { VolumeLg.esquecer(ctx); "esquecida" }
-        "lg_tecla" -> when (i.getStringExtra("tecla")) {
-            "subir" -> LgNetcast.TECLA_SUBIR; "descer" -> LgNetcast.TECLA_DESCER; "mudo" -> LgNetcast.TECLA_MUDO; else -> null
-        }?.let { if (VolumeLg.tecla(ctx, it, i.getIntExtra("vezes", 1))) "ok" else "a LG não aceitou (pareada? ligada?)" }
-            ?: "tecla: subir, descer ou mudo"
+        // Volume da LG pela rede (lg_*): LgVolumeCommands.kt.
         // Troca de pacote (19/11/2026, PackageMigration.kt). "migration" = estado. "migration_start" (no antigo) e
         // "migration_rollback" (no novo) rodam em fundo: o resultado aparece no "migration" uns segundos depois.
         // "migration_remove_legacy" (no novo) DESINSTALA o antigo: irreversível, some o caminho de volta.
@@ -399,7 +308,10 @@ object ComandosExtras {
             "\ndiario_dns_erro=${DiarioDns.erro(ctx)}" + "\nrelogio_travado=${TravaRelogio.travado(ctx)}" +
             "\ncanal=${if (Atualizador.canalTeste(ctx)) "teste" else "normal"}"
         // Diagnóstico, medidas e a Sofy (partes, gpu, observador, conserto, IA, placar, bancada...): DiagnosticsCommands.kt.
-        else -> DiagnosticsCommands.handle(ctx, i, i.getStringExtra("o")) ?: "comando desconhecido; ver ComandosExtras.kt"
+        else -> i.getStringExtra("o").let { o ->
+            HomeLookCommands.handle(ctx, i, o) ?: LgVolumeCommands.handle(ctx, i, o) ?: DiagnosticsCommands.handle(ctx, i, o)
+                ?: "comando desconhecido; ver ComandosExtras.kt"
+        }
     }
 
     /** "perfis": a lista unida (Perfil.perfis), na ordem do painel rápido. */
