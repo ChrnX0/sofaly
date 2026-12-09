@@ -88,7 +88,7 @@ object TvOwner {
      * Não passa pelo [owner]: a chamada é do próprio Android, só a pergunta "somos donos?" vem do app.
      */
     fun reboot(ctx: Context): String? {
-        if (!isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
+        if (!isOwner(ctx)) return "o Sofaly não é mais o dono do aparelho (Device Owner)"
         return try {
             ctx.getSystemService(DevicePolicyManager::class.java).reboot(AppIdentity.admin(ctx)); null
         } catch (e: Exception) { Log.w("TvLauncher.PainelCtl", "reboot: $e"); "o Android recusou: ${e.javaClass.simpleName}" }

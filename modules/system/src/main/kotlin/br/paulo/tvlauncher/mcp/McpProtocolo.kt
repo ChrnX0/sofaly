@@ -157,7 +157,7 @@ object McpProtocolo {
     )
 
     /** O texto que o cliente (Claude, ChatGPT...) lê ao conectar. [acoesPedemOk] = Confirmações, linha "Ações pedidas pela IA" em "Perguntar". */
-    fun instrucoes(acoesPedemOk: Boolean, play: Boolean = BuildConfig.PLAY): String = "Ferramentas da TV da sala (Chromecast com Google TV, launcher próprio). " +
+    fun instrucoes(acoesPedemOk: Boolean, play: Boolean = BuildConfig.PLAY): String = "Ferramentas da TV da sala (Chromecast com Google TV, com o Sofaly como tela inicial). " +
         "As de leitura respondem na hora. " +
         (if (acoesPedemOk) "pedir_acoes NÃO executa sozinha: mostra o pedido na TV e só faz depois que alguém aperta OK " +
             "no controle (até ${PedidoIa.WAIT_MINUTES} min; sem resposta, fica nas notificações da TV e ainda pode ser aceito " +

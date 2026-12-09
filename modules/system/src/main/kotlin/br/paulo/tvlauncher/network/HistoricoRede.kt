@@ -235,11 +235,11 @@ object HistoricoRede {
                 val ligou = wm.setWifiEnabled(true)
                 if (ligou) religando = false
                 Log.w(TAG, "sem Wi-Fi há $minFora min: religuei o Wi-Fi ($desligou/$ligou)")
-                evento(app, "sem Wi-Fi há $minFora min: o launcher desligou e religou o Wi-Fi")
+                evento(app, "sem Wi-Fi há $minFora min: o Sofaly desligou e religou o Wi-Fi")
             }
             ReparoWifi.Acao.REINICIAR -> {
                 p.edit().putLong("reinicio", agora).putLong("reinicio_min", minFora).commit()   // antes de reiniciar: nunca em ciclo
-                gravar(app, ResumoRede.linhaEvento(agora, "sem Wi-Fi há $minFora min e religar não bastou: o launcher reiniciou a TV"))
+                gravar(app, ResumoRede.linhaEvento(agora, "sem Wi-Fi há $minFora min e religar não bastou: o Sofaly reiniciou a TV"))
                 Log.w(TAG, "sem Wi-Fi há $minFora min: reiniciando a TV")
                 TvOwner.reboot(app)?.let { evento(app, "reiniciar a TV falhou: $it") }
             }

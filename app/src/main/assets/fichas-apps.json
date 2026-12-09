@@ -26,7 +26,7 @@
 "cat": "tools"
 },
 "br.paulo.tvlauncher": {
-"d": "Este launcher: a tela inicial, o despertador, o protetor de tela e este painel. É o dono do aparelho (Device Owner).",
+"d": "O Sofaly: a tela inicial, o despertador, o protetor de tela e este painel. É o dono do aparelho (Device Owner).",
 "q": "Sem ele a TV perde a tela inicial, o Device Owner e este painel. Desinstalar é irreversível sem reset de fábrica.",
 "r": "essencial",
 "cat": "system"
@@ -96,8 +96,8 @@
 "cat": "system"
 },
 "com.android.dreams.basic": {
-"d": "Protetores de tela básicos do Android (cores). Este launcher usa o protetor próprio.",
-"q": "Nada: o protetor de tela é o do launcher.",
+"d": "Protetores de tela básicos do Android (cores). O Sofaly usa o protetor próprio.",
+"q": "Nada: o protetor de tela é o do Sofaly.",
 "r": "seguro",
 "cat": "system"
 },
@@ -147,12 +147,12 @@
 },
 "com.android.location.fused": {
 "d": "Junta Wi-Fi e rede para saber a localização.",
-"q": "O clima deste launcher pode perder a cidade.",
+"q": "O clima do Sofaly pode perder a cidade.",
 "r": "cuidado",
 "cat": "system"
 },
 "com.android.managedprovisioning": {
-"d": "A configuração de aparelho gerenciado: foi por ela que o launcher virou Device Owner.",
+"d": "A configuração de aparelho gerenciado: foi por ela que o Sofaly virou Device Owner.",
 "q": "No dia a dia nada muda. Ele seria necessário para refazer o Device Owner depois de um reset.",
 "r": "cuidado",
 "cat": "system"
@@ -189,7 +189,7 @@
 "dep": [
 "Calendário do launcher"
 ],
-"q": "O calendário deste launcher fica vazio.",
+"q": "O calendário do Sofaly fica vazio.",
 "r": "cuidado",
 "cat": "system"
 },
@@ -260,8 +260,8 @@
 "cat": "system"
 },
 "com.android.shell": {
-"d": "O shell do Android (adb). O shell próprio do launcher roda com a identidade dele.",
-"q": "O launcher perde o shell próprio, e o adb do PC para de funcionar.",
+"d": "O shell do Android (adb). O shell próprio do Sofaly roda com a identidade dele.",
+"q": "O Sofaly perde o shell próprio, e o adb do PC para de funcionar.",
 "r": "essencial",
 "cat": "system"
 },
@@ -347,7 +347,7 @@
 },
 "com.android.wallpaperbackup": {
 "d": "Backup do papel de parede do sistema.",
-"q": "Nada (o launcher usa os fundos próprios).",
+"q": "Nada (o Sofaly usa os fundos próprios).",
 "r": "seguro",
 "cat": "system"
 },
@@ -384,13 +384,13 @@
 "cat": "system"
 },
 "com.google.android.apps.tv.dreamx": {
-"d": "O Modo ambiente do Google (o protetor de tela dele). Fica oculto pelo launcher, que usa o protetor próprio.",
-"q": "Nada: o launcher o mantém oculto.",
+"d": "O Modo ambiente do Google (o protetor de tela dele). Fica oculto pelo Sofaly, que usa o protetor próprio.",
+"q": "Nada: o Sofaly o mantém oculto.",
 "r": "seguro",
 "cat": "system"
 },
 "com.google.android.apps.tv.launcherx": {
-"d": "O launcher do Google TV. Não é a tela inicial (a tela inicial é este launcher), mas o Gemini, a página de filmes da busca e o painel do Google moram nele.",
+"d": "O launcher do Google TV. Não é a tela inicial (a tela inicial é o Sofaly), mas o Gemini, a página de filmes da busca e o painel do Google moram nele.",
 "dep": [
 "Gemini",
 "Busca de filmes",
@@ -408,7 +408,7 @@
 },
 "com.google.android.backdrop": {
 "d": "As fotos e a arte do Modo ambiente do Google.",
-"q": "Nada, com o protetor do launcher.",
+"q": "Nada, com o protetor do Sofaly.",
 "r": "seguro",
 "cat": "system"
 },
@@ -546,7 +546,7 @@
 "cat": "tools"
 },
 "com.google.android.marvin.talkback": {
-"d": "TalkBack e as demais ferramentas de acessibilidade do Google (leitor de tela). O serviço de teclas deste launcher é outro.",
+"d": "TalkBack e as demais ferramentas de acessibilidade do Google (leitor de tela). O serviço de teclas do Sofaly é outro.",
 "q": "Só faz falta para quem usa leitor de tela.",
 "r": "seguro",
 "cat": "tools"
@@ -663,7 +663,7 @@
 "dep": [
 "Calendário do launcher"
 ],
-"q": "O calendário deste launcher para de receber eventos novos.",
+"q": "O calendário do Sofaly para de receber eventos novos.",
 "r": "cuidado",
 "cat": "system"
 },

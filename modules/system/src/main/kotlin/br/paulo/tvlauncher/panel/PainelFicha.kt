@@ -109,14 +109,14 @@ object PainelFicha {
         val sistema = ai.flags and ApplicationInfo.FLAG_SYSTEM != 0
         val o = JSONObject().put("pacote", pacote).put("risco", risco(ctx, ai, papeis)).put("sistema", sistema)
         when {
-            linha != null -> o.put("descricao", linha.descricao).put("efeito", linha.efeito).put("fonte", "lista do launcher")
+            linha != null -> o.put("descricao", linha.descricao).put("efeito", linha.efeito).put("fonte", "lista do Sofaly")
             overlay(ai) -> o.put("descricao", "Ajuste de aparência ou de configuração de outro app ou do sistema, feito pelo fabricante. Não tem tela nem código próprio.")
                 .put("efeito", "Não economiza nada ocultar, e o que ele ajusta (rede, Wi-Fi, Configurações...) pode voltar ao padrão errado.")
-                .put("fonte", "regra do launcher para overlays")
+                .put("fonte", "regra do Sofaly para overlays")
             !sistema -> o.put("descricao", "App instalado por você.")
                 .put("efeito", "Ocultar ou desinstalar afeta só ele, a não ser que algum app abaixo dependa dele.")
-                .put("fonte", "regra do launcher para apps instalados")
-            else -> o.put("descricao", "App do sistema que a lista do launcher ainda não conhece.")
+                .put("fonte", "regra do Sofaly para apps instalados")
+            else -> o.put("descricao", "App do sistema que a lista do Sofaly ainda não conhece.")
                 .put("efeito", "Sem informação. Na dúvida, não oculte: apps do sistema sem tela costumam servir a outros.")
                 .put("fonte", "sem informação")
         }

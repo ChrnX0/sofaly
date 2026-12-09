@@ -93,7 +93,7 @@ object PainelDav {
             val extras = if (r.codigo == 401) r.extras + ("WWW-Authenticate" to "Basic realm=\"Sofaly\", charset=\"UTF-8\"") else r.extras
             return texto(saida, req, r.codigo, r.texto, extras)
         }
-        if (!amb.acesso()) return texto(saida, req, 503, "o launcher ainda não tem acesso à memória interna")
+        if (!amb.acesso()) return texto(saida, req, 503, "o Sofaly ainda não tem acesso à memória interna")
         if (req.caminho == "/") return raizDoServidor(req, saida)
         val rel = DavLogica.relativo(req.caminho) ?: return texto(saida, req, 400, "caminho inválido")
         try {

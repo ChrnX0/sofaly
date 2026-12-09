@@ -30,7 +30,7 @@ const NOMES_CHAVES = {
   MODO_SIMPLES: 'Tela fácil (cartões grandes e nome falado)',
   TEMPO_TELA: 'Tempo de tela por dia (acabou, só os apps liberados abrem)',
   AGENDA_TODAS: 'Agenda de todas as contas Google da TV juntas',
-  LER_FOCO: 'Ler em voz alta o que está em foco nas telas do launcher',
+  LER_FOCO: 'Ler em voz alta o que está em foco nas telas do Sofaly',
   CARD_JOGOS: 'Categoria Jogar na tela inicial (desligada, os jogos ficam em Aplicativos)',
   MODO_JOGO: 'Modo jogo: com um jogo aberto, protetor, filtro noturno e avisos esperam',
   CONTROLE_ABRE_JOGOS: 'Ligar um controle de videogame abre a tela Jogos',
@@ -101,7 +101,7 @@ function linhaChave(chave, ligado, e) {
   if (e.dono === false && (e.soComDono || []).includes(chave)) {
     const dica = document.createElement('small');
     dica.className = 'dica-chave';
-    dica.textContent = 'Só funciona com o launcher como dono da TV (Device Owner)';
+    dica.textContent = 'Só funciona com o Sofaly como dono da TV (Device Owner)';
     nome.append(dica);
   }
   rotulo.append(nome, estado, caixa);
@@ -743,7 +743,7 @@ async function verTocando() {
   try {
     const t = await chamar('GET', '/api/extras/tocando');
     $('tocandoExtras').textContent = !t.ligado ? 'Ligue a chave "Tocando agora" para ver o que está tocando.'
-      : t.nada ? (t.acesso ? 'Nada tocando.' : 'A TV ainda não deu acesso às sessões de mídia (o shell do launcher precisa estar de pé).')
+      : t.nada ? (t.acesso ? 'Nada tocando.' : 'A TV ainda não deu acesso às sessões de mídia (o shell do Sofaly precisa estar de pé).')
       : `${t.tocando ? '▶' : '⏸'} ${t.titulo || '(sem título)'}${t.artista ? ' — ' + t.artista : ''} · ${t.app}`;
   } catch (e) { $('tocandoExtras').textContent = textoErro(e); }
 }

@@ -163,7 +163,7 @@ function textoErro(e) {
   if (e instanceof TypeError || e instanceof ReferenceError || e instanceof SyntaxError || e instanceof RangeError) {
     console.warn('painel:', e);
     return 'A TV respondeu de um jeito que esta tela não esperava. Recarregue a página; se continuar, '
-      + 'o launcher da TV e o painel podem estar em versões diferentes.';
+      + 'o Sofaly da TV e o painel podem estar em versões diferentes.';
   }
   return e.message || String(e);
 }
@@ -706,7 +706,7 @@ function linhaApp(a) {
   if (a.oculto) selos.appendChild(selo('escondido', 'oculto'));
   if (a.desativado) selos.appendChild(selo('desativado'));
   if (a.sistema) selos.appendChild(selo('sistema'));
-  if (a.ocultoPeloLauncher) selos.appendChild(selo('o launcher esconde sozinho'));
+  if (a.ocultoPeloLauncher) selos.appendChild(selo('o Sofaly esconde sozinho'));
   if (a.risco) selos.appendChild(selo(a.risco, 'risco-' + a.risco.replace(/\s+/g, '-')));
   info.append(nome, pacote, selos);
   linha.appendChild(info);
@@ -915,20 +915,20 @@ $('arquivoBackup').addEventListener('change', async (ev) => {
     if (!senha) { mostrar(status, 'Esse é um backup completo: escreva a senha dele no campo abaixo e escolha o arquivo de novo.'); return; }
     const rc = await confirmar('Restaurar backup completo?',
       `Substitui as configurações, as contas de TV ao vivo, o PIN, o Tailscale e os logins do conector pelos de "${arquivo.name}" ` +
-      'e reinicia o launcher na TV.' + (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
+      'e reinicia o Sofaly na TV.' + (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
       'Restaurar', () => chamar('POST', '/api/backup/completo/restaurar', { senha, arquivo: texto }));
     $('senhaRestaurar').value = '';
     if (!rc) return;
-    mostrar(status, `Restaurado (${rc.chaves} configurações). O launcher está reiniciando…`);
+    mostrar(status, `Restaurado (${rc.chaves} configurações). O Sofaly está reiniciando…`);
     esperarVoltar(status);
     return;
   }
   const r = await confirmar('Restaurar backup?',
-    `Substitui as configurações do launcher pelas de "${arquivo.name}" e reinicia o launcher na TV (a tela pisca).` +
+    `Substitui as configurações do Sofaly pelas de "${arquivo.name}" e reinicia o Sofaly na TV (a tela pisca).` +
     (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
     'Restaurar', () => chamar('POST', '/api/backup/restaurar', undefined, texto));
   if (!r) return;
-  mostrar(status, `Restaurado (${r.chaves} configurações). O launcher está reiniciando…`);
+  mostrar(status, `Restaurado (${r.chaves} configurações). O Sofaly está reiniciando…`);
   esperarVoltar(status);
 });
 
@@ -941,10 +941,10 @@ function esperarVoltar(status) {
     try {
       // Prazo menor que o intervalo: com a TV meio de pé (aceita a conexão e não responde), os pedidos não se acumulam.
       const r = await fetch('/api/estado', { cache: 'no-store', signal: prazo(1900) });
-      if (r.ok && !acabou) { acabou = true; clearInterval(t); mostrarEntrar('Backup restaurado e launcher reiniciado. Entre de novo com o PIN.'); return; }
+      if (r.ok && !acabou) { acabou = true; clearInterval(t); mostrarEntrar('Backup restaurado e Sofaly reiniciado. Entre de novo com o PIN.'); return; }
     } catch (e) { /* ainda reiniciando */ }
     // Conta também resposta de erro (ex.: 503 enquanto sobe), não só a falta de resposta: senão esperava para sempre.
-    if (minha > 30 && !acabou) { acabou = true; clearInterval(t); mostrar(status, 'O launcher não voltou em 1 min. Confira a TV.'); }
+    if (minha > 30 && !acabou) { acabou = true; clearInterval(t); mostrar(status, 'O Sofaly não voltou em 1 min. Confira a TV.'); }
   }, 2000);
 }
 
@@ -1240,11 +1240,11 @@ async function carregarCopias() {
     voltarBtn.addEventListener('click', async () => {
       const emUso = await tvEmUso();
       const ok = await confirmar('Voltar as configurações?',
-        `Substitui as configurações do launcher pelas de ${diaDaCopia(c.nome)} e reinicia o launcher na TV (a tela pisca).` +
+        `Substitui as configurações do Sofaly pelas de ${diaDaCopia(c.nome)} e reinicia o Sofaly na TV (a tela pisca).` +
         (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
         'Voltar', () => chamar('POST', `/api/backup/automatico/restaurar?nome=${encodeURIComponent(c.nome)}`));
       if (!ok) return;
-      mostrar(status, `Restaurado (${ok.chaves} configurações). O launcher está reiniciando…`);
+      mostrar(status, `Restaurado (${ok.chaves} configurações). O Sofaly está reiniciando…`);
       esperarVoltar(status);
     });
     linha.append(dia, ' ', baixarBtn, ' · ', voltarBtn);
@@ -1346,12 +1346,12 @@ async function restaurarCopiaNoturna(c) {
   if (senha.length < 8) { mostrar(status, 'Digite a senha do backup noturno (8 ou mais caracteres).'); campo.focus(); return; }
   const emUso = await tvEmUso();
   const ok = await confirmar('Restaurar uma cópia desta TV?',
-    `Substitui as configurações do launcher pelas da cópia de ${diaDaCopiaNoturna(c.nome)} e reinicia o launcher na TV (a tela pisca).` +
+    `Substitui as configurações do Sofaly pelas da cópia de ${diaDaCopiaNoturna(c.nome)} e reinicia o Sofaly na TV (a tela pisca).` +
     (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
     'Restaurar', () => chamar('POST', '/api/backup/noturno/restaurar', { nome: c.nome, senha }));
   if (!ok) return;
   campo.value = '';
-  mostrar(status, `Restaurado (${ok.chaves} configurações). O launcher está reiniciando…`);
+  mostrar(status, `Restaurado (${ok.chaves} configurações). O Sofaly está reiniciando…`);
   esperarVoltar(status);
 }
 
@@ -1488,12 +1488,12 @@ $('btnDriveListar').addEventListener('click', async () => {
       if (senha.length < 8) { mostrar(status, 'Digite a senha do backup noturno (8 ou mais caracteres).'); $('senhaDrive').focus(); return; }
       const emUso = await tvEmUso();
       const ok = await confirmar('Restaurar do Google Drive?',
-        `Substitui as configurações do launcher pelas da cópia de ${diaDaCopiaNoturna(c.nome)} e reinicia o launcher na TV (a tela pisca).` +
+        `Substitui as configurações do Sofaly pelas da cópia de ${diaDaCopiaNoturna(c.nome)} e reinicia o Sofaly na TV (a tela pisca).` +
         (emUso ? ` Atenção: a TV está em uso agora (${emUso}).` : ''),
         'Restaurar', () => chamar('POST', '/api/backup/drive/restaurar', { id: c.id, senha }));
       if (!ok) return;
       $('senhaDrive').value = '';
-      mostrar(status, `Restaurado (${ok.chaves} configurações). O launcher está reiniciando…`);
+      mostrar(status, `Restaurado (${ok.chaves} configurações). O Sofaly está reiniciando…`);
       esperarVoltar(status);
     });
     linha.append(q, ' ', voltar);
@@ -1671,7 +1671,7 @@ function desenharServicos(r) {
   const caixa = $('cfgServicos');
   caixa.replaceChildren();
   $('cfgServicosTmdb').textContent = r.servicos.some((s) => s.id === 'tmdb') ? r.atribuicaoTmdb : '';
-  if (r.semChaves) { mostrar($('statusServicos'), 'Esta versão do launcher ainda não tem as chaves destes serviços. Eles aparecem depois da próxima atualização.'); return; }
+  if (r.semChaves) { mostrar($('statusServicos'), 'Esta versão do Sofaly ainda não tem as chaves destes serviços. Eles aparecem depois da próxima atualização.'); return; }
   let esperando = false;
   for (const s of r.servicos) {
     const bloco = document.createElement('div');
@@ -1884,7 +1884,7 @@ const RESULTADOS_MANUTENCAO = { ok: 'ok', consertado: 'consertado', falhou: 'fal
 function desenharAcesso(a) {
   const caixa = $('numerosAcesso');
   caixa.replaceChildren();
-  if (!a) { mostrar($('acaoAcesso'), 'Esta versão do launcher ainda não mostra o acesso remoto.'); return; }
+  if (!a) { mostrar($('acaoAcesso'), 'Esta versão do Sofaly ainda não mostra o acesso remoto.'); return; }
   const item = (rotulo, valor, ruim) => {
     const d = document.createElement('div');
     d.className = 'numero' + (ruim ? ' ruim' : '');
@@ -1894,7 +1894,7 @@ function desenharAcesso(a) {
   };
   const estado = (x, desligado) => (x.estado === 'ok' ? 'no ar'
     : x.estado === 'fora' ? `fora há ${duracao((x.foraHaMin || 0) * 60000)}` : desligado);
-  item('shell do launcher', estado(a.shell, 'sem leitura ainda'), a.shell.estado === 'fora');
+  item('shell do Sofaly', estado(a.shell, 'sem leitura ainda'), a.shell.estado === 'fora');
   item('túnel do Claude', a.tunel.faltaLogin ? 'falta entrar no Tailscale' : estado(a.tunel, 'desligado'),
     a.tunel.estado === 'fora' || !!a.tunel.faltaLogin);
   const m = a.manutencao || {};
@@ -1962,7 +1962,7 @@ async function carregarObservador() {
   let o;
   try { o = await chamar('GET', '/api/observer'); } catch (e) {
     caixa.replaceChildren(); lista.replaceChildren();
-    agora.textContent = e && e.status === 404 ? 'Esta versão do launcher ainda não tem o Observador.' : textoErro(e);
+    agora.textContent = e && e.status === 404 ? 'Esta versão do Sofaly ainda não tem o Observador.' : textoErro(e);
     return;
   }
   const atuais = new Set((o.now || []).map((f) => f.kind));
@@ -2065,7 +2065,7 @@ async function carregarSaude() {
     const s = await chamar('GET', '/api/saude');
     desenharNumeros(s);
     lista.replaceChildren();
-    if (s.semShell) { mostrar(status, 'O shell do launcher não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
+    if (s.semShell) { mostrar(status, 'O shell do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
     for (const a of s.apps || []) {
       const linha = document.createElement('div');
       linha.className = 'linha-registro';
@@ -2333,7 +2333,7 @@ async function carregarPerfis() {
   $('dicaPerfilGoogle').hidden = !r.google;
   // Adicionar pessoa: some em modo visita e quando a TV já tem o máximo de perfis (LocalProfiles.canCreate).
   $('formPerfilLocal').hidden = !r.podeCriar;
-  if (!r.contas.length) { mostrar($('statusPerfil'), 'A TV está sem conta Google (ou o launcher está sem a permissão de ver as contas).'); return; }
+  if (!r.contas.length) { mostrar($('statusPerfil'), 'A TV está sem conta Google (ou o Sofaly está sem a permissão de ver as contas).'); return; }
   for (const c of r.contas) {
     const q = `conta=${encodeURIComponent(c.conta)}`;
     const linha = document.createElement('div');
@@ -3091,7 +3091,7 @@ function desenharPermissoes(a, p) {
   const base = '/api/apps/' + encodeURIComponent(a.pacote);
   $('avisoPerm').textContent = p.podeMudar
     ? 'Negar uma permissão fecha o app se ele estiver aberto. "O app pede" devolve a decisão para quem estiver na TV.'
-    : 'Este app é protegido: o sistema ou o launcher dependem dele. As permissões aparecem só para consulta.';
+    : 'Este app é protegido: o sistema ou o Sofaly dependem dele. As permissões aparecem só para consulta.';
 
   const titulo = (t) => { const h = document.createElement('h3'); h.textContent = t; lista.appendChild(h); };
 
@@ -3696,7 +3696,7 @@ async function carregarRede() {
     mostrar($('statusRede'), textoErro(new TypeError('resposta sem amostras'))); return;
   }
   mostrar($('statusRede'), r.amostras.length ? '' :
-    'Ainda sem medições: o launcher mede a cada ' + r.intervaloMin + ' min. Volte daqui a pouco.');
+    'Ainda sem medições: o Sofaly mede a cada ' + r.intervaloMin + ' min. Volte daqui a pouco.');
   const s = r.resumo;
   const cob = Math.max(s.coberturaMs, 1);
   const pct = s.coberturaMs ? Math.max(0, 100 * (1 - s.foraMs / cob)) : null;
