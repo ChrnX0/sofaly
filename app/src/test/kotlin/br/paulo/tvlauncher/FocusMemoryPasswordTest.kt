@@ -12,12 +12,16 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
 
 /**
  * A memória de foco guarda o texto da view em foco e o dos campos digitados, mas senha nunca vai para o estado salvo
  * (o Bundle passa pelo sistema). Antes, o campo de senha em FOCO tinha o texto guardado (09/12/2026).
  */
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "pt")
+@ConscryptMode(ConscryptMode.Mode.OFF)
 class FocusMemoryPasswordTest {
     private fun salvar(tipo: Int): Bundle {
         val a = Robolectric.buildActivity(Activity::class.java).create().get()
