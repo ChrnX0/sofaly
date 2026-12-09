@@ -70,6 +70,7 @@ internal fun StripLayer.refazerCards(c: HomeCruz.Categoria, o: StripHome.Options
         if (own == StripHome.Own.DARK) fundo.setStroke(dpi(1f), android.graphics.Color.argb(26, 255, 255, 255))
         raiz.background = fundo
         raiz.clipToOutline = true
+        fadeLeve(raiz)
         val banner = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP; visibility = View.GONE }
         raiz.addView(banner, LayoutParams(dpi(o.cardW), LayoutParams.MATCH_PARENT))
         // Com a pele do tema, o card nosso é o das Fileiras: só o ícone, maior e no meio, sem o nome (o nome do app em foco
@@ -148,7 +149,7 @@ internal fun StripLayer.refazerCards(c: HomeCruz.Categoria, o: StripHome.Options
             gravity = Gravity.CENTER_HORIZONTAL; text = item.nome; ellipsize = TextUtils.TruncateAt.END
             alpha = 0f
         }
-        fora?.let { addView(it, indexOfChild(anel), LayoutParams(dpi(o.cardW + NOME_FORA_SOBRA), LayoutParams.WRAP_CONTENT)) }
+        fora?.let { fadeLeve(it); addView(it, indexOfChild(anel), LayoutParams(dpi(o.cardW + NOME_FORA_SOBRA), LayoutParams.WRAP_CONTENT)) }
         cards += StripLayer.Card(item, raiz, banner, proprio, ic, nomeFoco, rotulo, fora, fundo, conteudo, own, tema)
         tingir(cards.last(), escolhido = false, focada = false)
     }
