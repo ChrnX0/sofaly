@@ -40,7 +40,6 @@ import br.paulo.tvlauncher.player.Jellyfin
 import br.paulo.tvlauncher.player.MidiaArmazem
 import br.paulo.tvlauncher.player.NetworkMediaFetch
 import br.paulo.tvlauncher.player.Plex
-import br.paulo.tvlauncher.settings.SettingsHost
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import br.paulo.tvlauncher.player.aparelho
@@ -87,7 +86,7 @@ class MidiaRedeActivity : Activity() {
     /** Um pendrive/disco montado agora: aparece sozinho na raiz, sem cadastrar. */
     private class Volume(val nome: String, val raiz: java.io.File)
     /** "Usar estas fotos no protetor" (ideia 27): a pasta aberta agora, de uma conta SMB ou WebDAV. */
-    private class FotosNoProtetor(val origem: FotosRede.Origem, val quantas: Int)
+    internal class FotosNoProtetor(val origem: FotosRede.Origem, val quantas: Int)
     /** "Buscar" na raiz de um Jellyfin, Emby ou Plex (ideia 29). */
     private class Buscar(val origem: Origem)
     /** Elevação 8.2: a linha que liga/desliga pôster e sinopse do TMDB para os vídeos das pastas. */
@@ -121,7 +120,7 @@ class MidiaRedeActivity : Activity() {
     private val trilha get() = quadro.trilha
     private val titulo get() = quadro.titulo
     internal val aviso get() = quadro.aviso
-    private val lista get() = quadro.lista
+    internal val lista get() = quadro.lista
     private val dicas get() = quadro.dicas
     private lateinit var foto: ImageView
     internal val camada get() = quadro.camada   // painéis (formulários, confirmação, código do Plex)
@@ -139,11 +138,11 @@ class MidiaRedeActivity : Activity() {
     internal var capaPedida: String? = null
     internal val fichasPasta = HashMap<String, FichaPasta?>()
     /** O que está tocando a partir desta tela: posição na lista do nível e o tipo (vídeo ou música). */
-    private var tocandoPos = -1
-    private var tocandoTipo: Upnp.Tipo? = null
-    private var tocandoNivel: Nivel? = null
+    internal var tocandoPos = -1
+    internal var tocandoTipo: Upnp.Tipo? = null
+    internal var tocandoNivel: Nivel? = null
     private var seguidos = 0
-    private var contando: Runnable? = null
+    internal var contando: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -344,42 +343,6 @@ class MidiaRedeActivity : Activity() {
     }
 
     /**
-     * Pasta com fotos de um PC/NAS (SMB) ou Nextcloud (WebDAV): a 1ª linha põe essas fotos no protetor de tela, ou tira,
-     * se já for a pasta escolhida. As fotos são copiadas para a TV (FotosRede.kt), então o protetor não depende do PC.
-     */
-    private fun linhaFotos(origem: Origem, id: String, nome: String, entradas: List<Upnp.Entrada>): List<Linha> {
-        val (conta, tipo) = when (origem) {
-            is Origem.Pasta -> if (origem.c.tipo in FotosRede.TIPOS_ACEITOS) origem.c.id to origem.c.tipo else return emptyList()
-            is Origem.Dav -> origem.c.id to ContaMidia.WEBDAV
-            else -> return emptyList()
-        }
-        val n = FotosRede.fotosDa(entradas).size
-        if (n == 0) return emptyList()
-        return listOf(linhaFotos(FotosNoProtetor(FotosRede.Origem(conta, tipo, id, nome), n)))
-    }
-
-    private fun linhaFotos(f: FotosNoProtetor): Linha {
-        val usando = FotosRede.origem(this)?.let { it.conta == f.origem.conta && it.caminho == f.origem.caminho } == true
-        return Linha(IconeMidia.Tipo.FOTO, getString(if (usando) R.string.rede_fotos_parar else R.string.rede_fotos_usar),
-            resources.getQuantityString(R.plurals.rede_fotos_sub, f.quantas, f.quantas), null, f)
-    }
-
-    private fun alternarFotos(pos: Int, f: FotosNoProtetor) {
-        val usando = FotosRede.origem(this)?.let { it.conta == f.origem.conta && it.caminho == f.origem.caminho } == true
-        FotosRede.escolher(this, if (usando) null else f.origem)
-        // "Usar estas fotos no protetor" (teste 100%, 24/11/2026): o protetor só mostra fotos com o Fundo do protetor em
-        // "Fotos e vídeos passando"; sem isto a escolha ficava guardada e a tela continuava igual.
-        if (!usando) br.paulo.tvlauncher.screensaver.SleepingHome.setBackground(this, br.paulo.tvlauncher.screensaver.SleepingHome.BG_PHOTOS)
-        val nivel = pilha.lastOrNull() ?: return
-        pilha[pilha.lastIndex] = Nivel(nivel.titulo, nivel.origem, nivel.itens.toMutableList().also { it[pos] = linhaFotos(f) }, pos, nivel.lidos)
-        // Com a home que só escurece (o padrão) o descanso não abre na HOME e as fotos não apareciam ali, mas a tela dizia
-        // que estavam em uso (caça 03/12/2026; o painel já avisava, PanelScreensaver.homeEscurece). Pergunta se troca o
-        // modo: a escolha é da casa, nada muda sozinho.
-        if (!usando && SettingsHost.homeDims(this)) { perguntarModoDasFotos(); return }
-        desenhar(getString(if (usando) R.string.rede_fotos_paradas else R.string.rede_fotos_usando))
-    }
-
-    /**
      * O OK na linha "Usar estas fotos" de uma pasta aberta, sem passar pela rede: o teste de comportamento da pergunta
      * da home que escurece (IdleRecapPhotosTest, no :app; por isso não é internal) entra por aqui com uma pasta qualquer.
      */
@@ -390,17 +353,7 @@ class MidiaRedeActivity : Activity() {
         alternarFotos(0, f)
     }
 
-    /** As fotos foram escolhidas com a home em "vai escurecendo": trocar para o descanso de tela ou manter (e dizer onde aparecem). */
-    private fun perguntarModoDasFotos() {
-        val modo = getString(R.string.sh_modo); val escurecer = getString(R.string.sh_modo_escurecer); val descanso = getString(R.string.sh_modo_descanso)
-        Estilo.lista(this, getString(R.string.net_photos_dim_title),
-            listOf(getString(R.string.net_photos_dim_switch, descanso), getString(R.string.net_photos_dim_keep, escurecer)),
-            rodape = getString(R.string.net_photos_dim_text, modo, escurecer, descanso),
-            // Manter ou VOLTAR: as fotos ficam escolhidas e a tela diz onde elas aparecem.
-            aoFechar = { if (!isDestroyed && SettingsHost.homeDims(this)) desenhar(getString(R.string.net_photos_dim_kept)) }) { i ->
-            if (i == 0) { SettingsHost.setHomeDims(this, false); desenhar(getString(R.string.rede_fotos_usando)) }
-        }
-    }
+    // Fotos no protetor de tela: MidiaRedeFotos.kt.
 
     // Biblioteca única e a pasta que vira catálogo (elevação 7.1 e 8.2): MidiaRedeCatalogo.kt.
 
@@ -472,39 +425,7 @@ class MidiaRedeActivity : Activity() {
 
     internal fun baixarCapa(origem: Origem?, capa: String): Bitmap? = NetworkMediaFetch.cover(origem, capa) { aparelho() }
 
-    /**
-     * Antes de tocar: se o servidor tem mais de uma versão do arquivo (4K e 1080p), pergunta qual. Plex já traz a lista;
-     * Jellyfin/Emby é pedida aqui (um pedido pequeno, só do item), e qualquer falha toca a versão de sempre.
-     */
-    private fun tocarComVersao(pos: Int, e: Upnp.Entrada, url: String) {
-        val v = e.versoes
-        if (v.size >= 2) { perguntarVersao(pos, e, v); return }
-        val c = (pilha.lastOrNull()?.origem as? Origem.Jelly)?.c
-        if (c != null && e.tipo == Upnp.Tipo.VIDEO && url.startsWith("jellyfin://") && !url.contains("?s=")) {
-            Fundo.rodar("versoes-jelly") {
-                val l = runCatching { Jellyfin.versoes(c, e.id, aparelho()) }.getOrDefault(emptyList())
-                runOnUiThread {
-                    if (isDestroyed) return@runOnUiThread
-                    if (l.size >= 2) perguntarVersao(pos, e, l) else tocar(pos, e, url)
-                }
-            }
-            return
-        }
-        tocar(pos, e, url)
-    }
-
-    private fun perguntarVersao(pos: Int, e: Upnp.Entrada, l: List<br.paulo.tvlauncher.player.VersoesArquivo.Versao>) {
-        Estilo.lista(this, getString(R.string.ver_titulo), l.map { it.rotulo }) { i -> tocar(pos, e, l[i].url) }
-    }
-
-    /** Toca o arquivo da posição [pos] pedindo o resultado: no fim, a pasta emenda o próximo do mesmo tipo. */
-    private fun tocar(pos: Int, e: Upnp.Entrada, url: String) {
-        pararContagem()
-        val nivel = pilha.lastOrNull() ?: return
-        nivel.foco = pos
-        tocandoPos = pos; tocandoTipo = e.tipo; tocandoNivel = nivel
-        VodActivity.abrirUrlComResultado(this, CODIGO_TOCAR, url, e.titulo)
-    }
+    // Antes de tocar (versões), tocar e a contagem do próximo: MidiaRedeFila.kt.
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
@@ -528,21 +449,6 @@ class MidiaRedeActivity : Activity() {
             FilaRede.Passo.PERGUNTAR -> { lista.setSelection(prox); nivel.foco = prox; aviso.text = getString(R.string.rede_ainda_assistindo, e!!.titulo) }
             FilaRede.Passo.NADA -> {}
         }
-    }
-
-    /** "Próximo em N s" (N = Conforto.contagem): o foco já fica no próximo (OK começa agora); qualquer outra tecla cancela. */
-    private fun contar(pos: Int, e: Upnp.Entrada, url: String, resta: Int) {
-        lista.setSelection(pos); lista.requestFocus()
-        aviso.text = getString(R.string.rede_proximo_em, e.titulo, resta)
-        val r = Runnable { if (resta <= 1) tocar(pos, e, url) else contar(pos, e, url, resta - 1) }
-        contando = r
-        tela.postDelayed(r, 1000)
-    }
-
-    private fun pararContagem() {
-        contando?.let { tela.removeCallbacks(it) }
-        if (contando != null) aviso.text = (pilha.lastOrNull()?.itens?.size ?: 0).let { resources.getQuantityString(R.plurals.rede_itens, it, it) }
-        contando = null
     }
 
     private fun abrir(pos: Int) {
@@ -761,7 +667,7 @@ class MidiaRedeActivity : Activity() {
     companion object {
         /** Elevação 3.11: aberta pela busca da HOME; procura este termo no primeiro Jellyfin/Emby/Plex guardado. */
         const val EXTRA_BUSCA = TvScreens.SEARCH_EXTRA
-        private const val CODIGO_TOCAR = 29
+        internal const val CODIGO_TOCAR = 29
         /** ContaMidia.pasta de um LINK que é lista M3U (OK abre a lista em vez de tocar). */
         internal const val LISTA = "lista"
     }
