@@ -183,6 +183,7 @@ async function verAoVivo(alvo = ALVO_EXTRAS) {
   try {
     resp = await fetch('/api/extras/video', { credentials: 'same-origin', cache: 'no-store' });
   } catch (e) { jmuxer.destroy(); mostrar($(alvo.status), 'Não consegui falar com a TV.'); if (alvo.fim) alvo.fim(); return; }
+  if (resp.status === 401) { jmuxer.destroy(); mostrar($(alvo.status), ''); if (alvo.fim) alvo.fim(); mostrarEntrar('Sessão expirada: entre de novo.'); return; }
   if (!resp.ok) { jmuxer.destroy(); mostrar($(alvo.status), `A TV recusou (${resp.status}).`); if (alvo.fim) alvo.fim(); return; }
   const leitor = resp.body.getReader();
   video = { leitor, jmuxer, alvo };
