@@ -22,6 +22,7 @@
     <string name="cel_casa_dica">np. Domek nad morzem, U mamy</string>
     <string name="cel_baixado">Zapisano w Pobranych: %1$s</string>
     <string name="cel_baixar_falhou">Nie udało się zapisać pliku. Spróbuj ponownie.</string>
+    <string name="cel_erro_generico">Coś poszło nie tak. Spróbuj ponownie.</string>
     <string name="cel_painel_completo">Pełny panel</string>
     <string name="cel_ctrl_area">Przesuń lub dotknij tutaj</string>
     <string name="cel_ctrl_digite">Wpisz tutaj i wyślij do telewizora</string>

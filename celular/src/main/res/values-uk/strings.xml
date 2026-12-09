@@ -21,6 +21,7 @@
     <string name="cel_casa_dica">напр. Дача, У мами</string>
     <string name="cel_baixado">Збережено в Завантаженнях: %1$s</string>
     <string name="cel_baixar_falhou">Не вдалося зберегти файл. Спробуйте ще раз.</string>
+    <string name="cel_erro_generico">Щось пішло не так. Спробуйте ще раз.</string>
     <string name="cel_painel_completo">Повна панель</string>
     <string name="cel_ctrl_area">Проведіть пальцем або торкніться тут</string>
     <string name="cel_ctrl_digite">Пишіть тут і надсилайте на телевізор</string>

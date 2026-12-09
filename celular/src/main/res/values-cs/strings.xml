@@ -21,6 +21,7 @@
     <string name="cel_casa_dica">např. Chata, U maminky</string>
     <string name="cel_baixado">Uloženo do Stažených: %1$s</string>
     <string name="cel_baixar_falhou">Soubor se nepodařilo uložit. Zkuste to znovu.</string>
+    <string name="cel_erro_generico">Něco se pokazilo. Zkuste to znovu.</string>
     <string name="cel_painel_completo">Celý panel</string>
     <string name="cel_ctrl_area">Přejeďte nebo klepněte zde</string>
     <string name="cel_ctrl_digite">Pište sem a odešlete do televize</string>

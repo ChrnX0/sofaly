@@ -70,8 +70,13 @@ internal fun MainActivity.vigiarTela() {
 internal fun MainActivity.talvezPerguntarQuemVe() {
     if (telaEstado.perguntouNestaVez || !homeNaFrente || isDestroyed) return
     val desde = android.os.SystemClock.elapsedRealtime() - telaEstado.acendeuEm
-    val contas = Perfil.perfis(this)   // contas Google + perfis locais (01/12/2026)
-    if (!CruzOnda3.perguntaQuemVe(CruzOnda3.ligado(this, CruzOnda3.CHAVE_QUEM), contas.size, telaEstado.dormiuMs, desde, ModoVisita.ativo(this))) {
+    val ligado = CruzOnda3.ligado(this, CruzOnda3.CHAVE_QUEM)
+    val visita = ModoVisita.ativo(this)
+    // As contas (getAccountsAsUser no sistema) só quando o resto já deixa perguntar: a cada volta à HOME fora da janela
+    // do acordar elas eram lidas à toa na thread da tela (atrace da Sala, 09/12/2026). Mesma regra, em dois passos.
+    val semContar = CruzOnda3.perguntaQuemVe(ligado, CruzOnda3.QUEM_MIN_PERFIS, telaEstado.dormiuMs, desde, visita)
+    val contas = if (semContar) Perfil.perfis(this) else emptyList()   // contas Google + perfis locais (01/12/2026)
+    if (!semContar || !CruzOnda3.perguntaQuemVe(ligado, contas.size, telaEstado.dormiuMs, desde, visita)) {
         if (desde > CruzOnda3.QUEM_JANELA_MS) telaEstado.perguntouNestaVez = true
         return
     }

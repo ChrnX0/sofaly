@@ -81,10 +81,15 @@ object MovimentoAdaptativo {
 
     private const val PREFS = "movimento"
 
-    fun doAparelho(ctx: Context): Nivel {
+    /** Memória total, núcleos e "pouca RAM" não mudam com o processo vivo: lidos uma vez só (antes, getMemoryInfo
+     *  no sistema a cada volta à HOME, atrace da Sala, 09/12/2026). */
+    @Volatile private var nivelDoAparelho: Nivel? = null
+
+    fun doAparelho(ctx: Context): Nivel = nivelDoAparelho ?: run {
         val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
         val mi = android.app.ActivityManager.MemoryInfo().also { runCatching { am?.getMemoryInfo(it) } }
-        return peloAparelho(mi.totalMem / (1024 * 1024), Runtime.getRuntime().availableProcessors(), am?.isLowRamDevice == true)
+        peloAparelho(mi.totalMem / (1024 * 1024), Runtime.getRuntime().availableProcessors(), am?.isLowRamDevice == true)
+            .also { if (mi.totalMem > 0) nivelDoAparelho = it }   // leitura que falhou não fica guardada
     }
 
     fun atual(ctx: Context, semAnimacao: Boolean): Nivel {

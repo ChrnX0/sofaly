@@ -21,6 +21,7 @@
     <string name="cel_casa_dica">de ex. Casa de vacanță, La mama</string>
     <string name="cel_baixado">Salvat în Descărcări: %1$s</string>
     <string name="cel_baixar_falhou">Nu s-a putut salva fișierul. Încearcă din nou.</string>
+    <string name="cel_erro_generico">Ceva nu a mers. Încearcă din nou.</string>
     <string name="cel_painel_completo">Panou complet</string>
     <string name="cel_ctrl_area">Glisează sau atinge aici</string>
     <string name="cel_ctrl_digite">Scrie aici și trimite la televizor</string>

@@ -22,6 +22,7 @@
     <string name="cel_casa_dica">mis.: Rumah pantai, Rumah ibu</string>
     <string name="cel_baixado">Disimpan di Unduhan: %1$s</string>
     <string name="cel_baixar_falhou">File tidak dapat disimpan. Coba lagi.</string>
+    <string name="cel_erro_generico">Terjadi kesalahan. Coba lagi.</string>
     <string name="cel_painel_completo">Panel lengkap</string>
     <string name="cel_ctrl_area">Geser atau ketuk di sini</string>
     <string name="cel_ctrl_digite">Ketik di sini dan kirim ke TV</string>

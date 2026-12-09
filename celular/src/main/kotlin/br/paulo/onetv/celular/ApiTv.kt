@@ -359,7 +359,25 @@ object ApiTv {
     fun texto(tv: Pareamento.Tv, t: String): Resposta = chamar(tv, "POST", "/api/tela/texto", JSONObject().put("texto", t))
     fun estado(tv: Pareamento.Tv): Resposta = chamar(tv, "GET", "/api/estado")
 
-    fun emSegundoPlano(bloco: () -> Unit) = Thread(bloco, "ApiTv").start()
+    /**
+     * Roda [bloco] fora da thread da tela. Porquê: uma exceção solta numa Thread derruba o app inteiro, e a tela que esperava
+     * a resposta ficava em "procurando" para sempre. Como: pega tudo, registra e avisa uma vez com o texto genérico; quem chama
+     * continua tratando as falhas conhecidas por [Resposta]. [aviso] só existe para o teste ver o aviso sem Toast.
+     */
+    fun emSegundoPlano(bloco: () -> Unit) = Thread({ protegido(bloco) }, "ApiTv").start()
+
+    internal fun protegido(bloco: () -> Unit, aviso: (Context) -> Unit = ::avisarErro) {
+        try { bloco() } catch (e: Throwable) {
+            android.util.Log.w("ApiTv", "falha no trabalho de fundo: $e")
+            app?.let { c -> runCatching { aviso(c) } }
+        }
+    }
+
+    private fun avisarErro(c: Context) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            runCatching { android.widget.Toast.makeText(c, c.getString(R.string.cel_erro_generico), android.widget.Toast.LENGTH_LONG).show() }
+        }
+    }
 
     /** Teclas e texto numa fila só (revisor 26/11): uma Thread por tecla deixava "baixo, baixo, direita" chegar trocado. */
     private val fila = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "ApiTv-teclas") }
