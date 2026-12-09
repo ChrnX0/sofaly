@@ -107,10 +107,13 @@ object Vod {
     fun nomeTela(nome: String, ano: Int?): String {
         val limpo = nomeLimpo(nome)
         if (ano == null) return limpo
-        val m = reAnoSolto.find(limpo) ?: return limpo
+        // Nome de provedor traz espaço "duro" (NBSP) ou caractere invisível antes/depois do ano: o \s do Java não casa
+        // com eles e o ano ficava no título ao lado do mesmo ano em "2026 · ★ 7,0" (item 619). Troca por espaço comum.
+        val m = reAnoSolto.find(limpo.replace(reEspacoEstranho, " ").trim()) ?: return limpo
         if (m.groupValues[2].toIntOrNull() != ano) return limpo
         return m.groupValues[1].trimEnd(' ', '-', '–', ':', ',').ifEmpty { limpo }
     }
+    private val reEspacoEstranho = Regex("[\\u00A0\\u2007\\u202F\\u3000\\u200B\\u200C\\u200D\\uFEFF]")
     private val reAnoSolto = Regex("""^(.*\S)\s+((?:19|20)\d{2})$""")
 
     // Compiladas uma vez (13/11/2026): antes eram 2 Regex novas a cada chamada, e nomeLimpo roda para cada card desenhado

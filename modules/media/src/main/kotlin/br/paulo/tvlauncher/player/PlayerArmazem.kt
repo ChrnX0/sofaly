@@ -337,6 +337,13 @@ object PlayerArmazem {
         val chave: String = "",
     )
 
+    /**
+     * Tira do título o ano que a HOME já mostra ao lado ("Bass ex Machina 2026" + "2026 · ★ 7,0", visto na Sala, item 619).
+     * Ficha gravada por uma versão antiga ou por outro caminho guarda o título com o ano; a regra vale na leitura, para
+     * cobrir também o que já está no disco. Só tira o ano que é o próprio [FichaHome.ano] (ver [Vod.nomeTela]).
+     */
+    fun fichaSemAnoNoTitulo(f: FichaHome): FichaHome = f.copy(titulo = Vod.nomeTela(f.titulo, f.ano).ifEmpty { f.titulo })
+
     fun capaHome(ctx: Context, serie: Boolean): CapaHome = runCatching {
         val o = JSONObject(lerArquivo(ctx, "capas_home.json") ?: "{}").optJSONObject(if (serie) "serie" else "filme")
             ?: return CapaHome("", emptyList())
@@ -344,7 +351,7 @@ object PlayerArmazem {
         val f = o.optJSONObject("ficha")?.let {
             FichaHome(it.optString("titulo"), it.optString("ep"), Vod.notaDaLista(it.optDouble("nota").takeIf { n -> !n.isNaN() }),   // 10 redondo guardado antes de 24/11 não aparece
                 it.optInt("ano").takeIf { a -> a > 0 }, it.optString("genero"), it.optInt("dur").takeIf { d -> d > 0 },
-                it.optString("sinopse"), it.optString("chave"))
+                it.optString("sinopse"), it.optString("chave")).let(::fichaSemAnoNoTitulo)
         }?.takeIf { it.titulo.isNotEmpty() }
         CapaHome(o.optString("poster"), if (cs == null) emptyList() else (0 until cs.length()).map { cs.optString(it) }.filter { it.isNotEmpty() }, f)
     }.getOrDefault(CapaHome("", emptyList()))
