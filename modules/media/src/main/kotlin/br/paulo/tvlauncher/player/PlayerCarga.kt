@@ -28,8 +28,8 @@ import java.net.URL
  * - O endereço nunca vai para o log (no Xtream ele leva a senha): só o nome do servidor.
  */
 object PlayerCarga {
-    private const val TAG = "TvLauncher.Player"
-    private const val VALIDADE_LISTA = 12 * 3_600_000L
+    internal const val TAG = "TvLauncher.Player"
+    internal const val VALIDADE_LISTA = 12 * 3_600_000L
     private const val VALIDADE_GUIA = 6 * 3_600_000L
     private const val MAX_LISTA = 30L * 1024 * 1024
     /**
@@ -37,11 +37,11 @@ object PlayerCarga {
      * itens; o teto aqui só barra servidor que manda sem fim. (Antes: 30 MB inteiros na memória, 3 cópias, e lista
      * maior que isso dava erro em toda abertura.)
      */
-    private const val MAX_FLUXO = 400L * 1024 * 1024
+    internal const val MAX_FLUXO = 400L * 1024 * 1024
     private const val MAX_GUIA = 150L * 1024 * 1024
     private const val AGENTE = "TvLauncher-Player/1.0"
 
-    private fun arquivoCanais(ctx: Context, fonte: FonteTv) = PlayerArmazem.arquivoCanais(ctx, fonte)
+    internal fun arquivoCanais(ctx: Context, fonte: FonteTv) = PlayerArmazem.arquivoCanais(ctx, fonte)
     /** Desde 10/11/2026 o guia fica num banco SQLite (GuiaBanco). O guia.json antigo é só apagado (migração). */
     private fun arquivoGuia(ctx: Context) = File(PlayerArmazem.pasta(ctx), "guia.db")
     private fun guiaJsonAntigo(ctx: Context) = File(PlayerArmazem.pasta(ctx), "guia.json")
@@ -169,7 +169,7 @@ object PlayerCarga {
     }
 
     /** As categorias do Xtream; resposta que não é uma lista JSON (página de erro com 200) também conta como falha. */
-    private fun categoriasOuFalha(url: String): List<Xtream.Categoria> {
+    internal fun categoriasOuFalha(url: String): List<Xtream.Categoria> {
         val texto = baixarTexto(url, 5L * 1024 * 1024)
         org.json.JSONArray(texto)   // joga JSONException se não for uma lista
         return Xtream.lerCategorias(texto)
@@ -234,214 +234,6 @@ object PlayerCarga {
         val fuso = TvDeVolta.fuso(runCatching { baixarTexto(Xtream.urlApi(o.conta), 1024 * 1024) }.getOrNull())
         TvDeVolta.lerTabela(baixarTexto(TvDeVolta.urlTabela(o), 8L * 1024 * 1024)) to fuso
     }.onFailure { Log.w(TAG, "TV de volta: ${it.javaClass.simpleName}") }.getOrNull()
-
-    // ---------------------------------------------------------------- filmes (só contas Xtream)
-
-    private fun arquivoFilmes(ctx: Context, id: String) = File(PlayerArmazem.pastaCatalogo(ctx), "$id.filmes.json")
-    private fun arquivoSeries(ctx: Context, id: String) = File(PlayerArmazem.pastaCatalogo(ctx), "$id.series.json")
-
-    /**
-     * O catálogo de filmes ou séries no disco precisa ser baixado de novo (algum arquivo falta ou passou da validade)?
-     * Barato (só a data dos arquivos). As telas de Filmes e Séries abrem pelo cache e, se for o caso, atualizam em segundo
-     * plano (12/11/2026: com o cache vencido a tela esperava o download inteiro, ~10 s na Sala).
-     */
-    fun catalogoVelho(ctx: Context, series: Boolean): Boolean {
-        val agora = System.currentTimeMillis()
-        return PlayerArmazem.fontes(ctx).filter { it.xtream != null }.any { f ->
-            val a = if (series) arquivoSeries(ctx, f.id) else arquivoFilmes(ctx, f.id)
-            !a.exists() || ClockAge.of(a.lastModified(), agora) >= VALIDADE_LISTA
-        }
-    }
-
-    /** Há alguma conta Xtream? (só essas têm filmes e séries pelo protocolo.) */
-    fun temVod(ctx: Context): Boolean = PlayerArmazem.fontes(ctx).any { it.xtream != null || vodM3u(ctx, it.id) > 0 }
-
-    // ---------------------------------------------------------------- filmes e séries de lista M3U (ideia 26)
-
-    private const val PREFS_VOD_M3U = "player_vod_m3u"
-    /** Quantos filmes e episódios a lista M3U [fonteId] trazia da última vez que foi lida (barato: a HOME pergunta). */
-    fun vodM3u(ctx: Context, fonteId: String): Int =
-        ctx.getSharedPreferences(PREFS_VOD_M3U, Context.MODE_PRIVATE).getInt(fonteId, 0)
-
-    private fun catalogoM3u(ctx: Context, fonte: FonteTv, soCache: Boolean, forcar: Boolean = false): M3uVod.Catalogo {
-        val canais = if (soCache) {
-            val cache = arquivoCanais(ctx, fonte)
-            if (cache.exists()) runCatching { PlayerDados.canaisDeJson(cache.readText(), fonte) }.getOrDefault(emptyList()) else emptyList()
-        } else canaisDaFonte(ctx, fonte, forcar)
-        return M3uVod.montar(canais, fonte.id).also { cat ->
-            if (canais.isNotEmpty()) ctx.getSharedPreferences(PREFS_VOD_M3U, Context.MODE_PRIVATE).edit()
-                .putInt(fonte.id, cat.filmes.size + cat.episodios.values.sumOf { t -> t.values.sumOf { it.size } }).apply()
-        }
-    }
-
-    /**
-     * Endereço (e User-Agent, se a lista pedir) de um filme ou episódio de lista M3U, pelo id estável da entrada.
-     * Vem do cache da lista (que já guarda os endereços dos canais M3U). Fora da thread da tela.
-     */
-    fun urlM3u(ctx: Context, fonteId: String, id: String): Pair<String, String>? {
-        val fonte = PlayerArmazem.fontes(ctx).firstOrNull { it.id == fonteId && it.xtream == null } ?: return null
-        return canaisDaFonte(ctx, fonte).firstOrNull { it.id == id }?.let { it.url to it.agenteUsuario }
-    }
-
-    /**
-     * Catálogo guardado no disco, lido uma vez por processo (21/11/2026, regra da inteligência global: Filmes ficava
-     * ~2,5 s em "Carregando" a cada abertura, relendo 21 mil filmes do JSON). A cópia na memória vale enquanto o arquivo
-     * não muda (data + tamanho) e é uma SoftReference: se a TV precisar de memória, o Android a solta e a próxima
-     * abertura lê o disco de novo, como antes.
-     */
-    private class Guardado(val data: Long, val tamanho: Long, val lista: java.lang.ref.SoftReference<List<Any>>)
-    private val guardados = java.util.concurrent.ConcurrentHashMap<String, Guardado>()
-
-    @Suppress("UNCHECKED_CAST")
-    private fun <T : Any> lerGuardado(arq: File, ler: (File) -> List<T>): List<T> {
-        if (!arq.exists()) return emptyList()
-        val data = arq.lastModified(); val tamanho = arq.length()
-        guardados[arq.path]?.takeIf { it.data == data && it.tamanho == tamanho }?.lista?.get()?.let { return it as List<T> }
-        val t0 = android.os.SystemClock.elapsedRealtime()
-        val lista = ler(arq)
-        Log.i(TAG, "catálogo ${arq.name}: ${lista.size} itens lidos do disco em ${android.os.SystemClock.elapsedRealtime() - t0} ms")
-        if (lista.isNotEmpty()) guardados[arq.path] = Guardado(data, tamanho, java.lang.ref.SoftReference(lista))
-        return lista
-    }
-
-    /**
-     * O catálogo para abrir a tela de Filmes ou Séries (refatoração G, 04/12/2026; a regra estava copiada nas duas telas):
-     * pelo cache na hora; se ele venceu, baixa em segundo plano para a próxima vez (sem trocar a grade na mão de quem já
-     * está navegando). Sem cache nenhum, espera o download. A outra tela do catálogo vai para a memória junto: trocar de
-     * uma para a outra abre sem espera. Fora da thread da tela.
-     */
-    fun filmesParaTela(ctx: Context, depois: () -> Unit = {}): List<Filme> = paraTela(ctx, series = false, depois) { filmes(ctx, soCache = it) }
-
-    fun seriesParaTela(ctx: Context, depois: () -> Unit = {}): List<Serie> = paraTela(ctx, series = true, depois) { series(ctx, soCache = it) }
-
-    /** [depois] roda quando a atualização em segundo plano termina (a tela confere de novo se o servidor respondeu). */
-    private fun <T> paraTela(ctx: Context, series: Boolean, depois: () -> Unit, ler: (soCache: Boolean) -> List<T>): List<T> {
-        val cache = ler(true)
-        val lista = cache.ifEmpty { ler(false) }
-        if (cache.isNotEmpty() && catalogoVelho(ctx, series))
-            br.paulo.tvlauncher.Fundo.rodar(if (series) "series-atualizar" else "filmes-atualizar") { runCatching { ler(false) }; runCatching(depois) }
-        br.paulo.tvlauncher.Fundo.rodar("catalogo-aquecer") { aquecer(ctx.applicationContext) }
-        return lista
-    }
-
-    /** Lê os catálogos de filmes e séries para a memória (fora da tela), para a outra tela abrir sem espera. */
-    fun aquecer(ctx: Context) {
-        runCatching { filmes(ctx, soCache = true) }
-        runCatching { series(ctx, soCache = true) }
-    }
-
-    /** Filmes de todas as contas Xtream. Cache de 12 h por conta; sem rede, o cache velho. */
-    fun filmes(ctx: Context, forcar: Boolean = false, soCache: Boolean = false): List<Filme> =
-        filmesDasContas(ctx, forcar, soCache).also { l -> if (l.isNotEmpty()) br.paulo.tvlauncher.Fundo.rodar("historico-filmes") { HistoricoEstavel.reconciliarFilmes(ctx.applicationContext, l) } }
-
-    private fun filmesDasContas(ctx: Context, forcar: Boolean, soCache: Boolean): List<Filme> = PlayerArmazem.fontes(ctx).flatMap { fonte ->
-        val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).filmes
-        val cache = arquivoFilmes(ctx, fonte.id)
-        // soCache: quem chama não pode baixar (ex.: a HOME montando a lista de categorias infantis)
-        if (soCache) return@flatMap lerGuardado(cache) { Vod.filmesDeArquivo(it, fonte.id) }
-        val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
-        if (fresco && !forcar) lerGuardado(cache) { Vod.filmesDeArquivo(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
-        val baixados = runCatching {
-            val cats = categoriasOuFalha(Vod.urlCategoriasFilmes(conta))   // falhou: fica a guardada
-            abrir(Vod.urlFilmes(conta), MAX_FLUXO).use { Vod.lerFilmes(JsonEmFluxo.objetos(it.reader()), fonte.id, cats) }
-        }.onFailure { Log.w(TAG, "filmes de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}"); ServidorSaude.falhou(ctx, fonte.id, it) }.getOrNull()
-        if (!baixados.isNullOrEmpty()) {
-            ServidorSaude.deuCerto(ctx, fonte.id)
-            gravarAtomicoEscrevendo(cache) { Vod.escreverFilmes(baixados, it) }
-            baixados
-        } else if (cache.exists()) Vod.filmesDeArquivo(cache, fonte.id) else emptyList()
-    }
-
-    /**
-     * A ficha (sinopse, elenco...) de um filme. Vem da rede; sem rede, a última que deu certo (ideia 22, 14/11/2026:
-     * antes, sem rede, sem ficha).
-     */
-    fun fichaFilme(ctx: Context, f: Filme): FichaFilme? {
-        val conta = contaEfetiva(ctx, f.fonteId)?.xtream ?: return null
-        return fichaComDisco(ctx, FimDoVideo.nomeFicha(f.fonteId, false, f.id), { Vod.lerFicha(it) }) {
-            baixarTexto(Vod.urlFichaFilme(conta, f.id), 2L * 1024 * 1024)
-        }
-    }
-
-    /**
-     * A ficha já guardada no disco, sem ir à rede (a ficha rápida do pôster em foco, 14/11/2026: pedir ao servidor a
-     * cada passo do controle seria uma enxurrada). null = nunca foi aberta.
-     */
-    fun fichaFilmeGuardada(ctx: Context, f: Filme): FichaFilme? = lerGuardada(ctx, FimDoVideo.nomeFicha(f.fonteId, false, f.id)) { Vod.lerFicha(it) }
-    fun fichaSerieGuardada(ctx: Context, s: Serie): FichaSerie? = lerGuardada(ctx, FimDoVideo.nomeFicha(s.fonteId, true, s.id)) { Series.lerFicha(it) }
-
-    /** Fichas de filme/série: cache, vai para o pen drive quando há um (ExternalStore). */
-    private fun pastaFichas(ctx: Context) = br.paulo.tvlauncher.ExternalStore.cache(ctx, "fichas", File(ctx.cacheDir, "fichas"))
-
-    private fun <T> lerGuardada(ctx: Context, nome: String, ler: (String) -> T?): T? {
-        val arq = File(pastaFichas(ctx), nome)
-        return if (arq.exists()) runCatching { ler(arq.readText()) }.getOrNull() else null
-    }
-
-    /**
-     * Rede primeiro (episódio novo aparece na hora); a resposta boa fica em cacheDir/fichas. Se a rede falhar, lê o disco.
-     * cacheDir: o Android pode limpar quando falta espaço, e o backup não leva. No máximo FimDoVideo.FICHAS_MAX arquivos.
-     */
-    private fun <T> fichaComDisco(ctx: Context, nome: String, ler: (String) -> T?, baixar: () -> String): T? {
-        val pasta = pastaFichas(ctx)
-        val arq = File(pasta, nome)
-        val daRede = runCatching { baixar() }.onFailure { Log.w(TAG, "ficha: ${it.javaClass.simpleName}") }.getOrNull()
-        val lida = daRede?.let { t -> runCatching { ler(t) }.getOrNull() }
-        if (lida != null && daRede != null) {
-            runCatching {
-                pasta.mkdirs()
-                gravarAtomico(arq, daRede)
-                val todos = pasta.listFiles().orEmpty().associate { it.name to it.lastModified() }
-                FimDoVideo.podar(todos).forEach { File(pasta, it).delete() }
-            }
-            return lida
-        }
-        return if (arq.exists()) runCatching { ler(arq.readText()) }.getOrNull() else null
-    }
-
-    // ---------------------------------------------------------------- séries (só contas Xtream)
-
-    /** Séries de todas as contas Xtream. Cache de 12 h por conta; sem rede, o cache velho. */
-    fun series(ctx: Context, forcar: Boolean = false, soCache: Boolean = false): List<Serie> =
-        seriesDasContas(ctx, forcar, soCache).also { l -> if (l.isNotEmpty()) br.paulo.tvlauncher.Fundo.rodar("historico-series") { HistoricoEstavel.reconciliarSeries(ctx.applicationContext, l) } }
-
-    private fun seriesDasContas(ctx: Context, forcar: Boolean, soCache: Boolean): List<Serie> = PlayerArmazem.fontes(ctx).flatMap { fonte ->
-        val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).series
-        val cache = arquivoSeries(ctx, fonte.id)
-        if (soCache) return@flatMap lerGuardado(cache) { Series.seriesDeArquivo(it, fonte.id) }
-        val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
-        if (fresco && !forcar) lerGuardado(cache) { Series.seriesDeArquivo(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
-        val baixadas = runCatching {
-            val cats = categoriasOuFalha(Series.urlCategorias(conta))   // falhou: fica a guardada
-            abrir(Series.urlSeries(conta), MAX_FLUXO).use { Series.lerSeries(JsonEmFluxo.objetos(it.reader()), fonte.id, cats) }
-        }.onFailure { Log.w(TAG, "séries de ${fonte.servidorVisivel}: ${it.javaClass.simpleName}"); ServidorSaude.falhou(ctx, fonte.id, it) }.getOrNull()
-        if (!baixadas.isNullOrEmpty()) {
-            ServidorSaude.deuCerto(ctx, fonte.id)
-            gravarAtomicoEscrevendo(cache) { Series.escreverSeries(baixadas, it) }
-            baixadas
-        } else if (cache.exists()) Series.seriesDeArquivo(cache, fonte.id) else emptyList()
-    }
-
-    /** Ficha e episódios de uma série. Rede primeiro (episódio novo aparece na hora); sem rede, a do disco (ideia 22). */
-    fun fichaSerie(ctx: Context, s: Serie): FichaSerie? {
-        val fonte = PlayerArmazem.fontes(ctx).firstOrNull { it.id == s.fonteId } ?: return null
-        // Lista M3U (ideia 26): os episódios saem da própria lista; não há sinopse nem elenco.
-        val conta = (contaEfetiva(ctx, s.fonteId) ?: fonte).xtream ?: return catalogoM3u(ctx, fonte, soCache = false).episodios[s.id]?.let { FichaSerie(temporadas = it) }
-        return fichaComDisco(ctx, FimDoVideo.nomeFicha(s.fonteId, true, s.id), { Series.lerFicha(it) }) {
-            baixarTexto(Series.urlFicha(conta, s.id), 10L * 1024 * 1024)
-        }
-    }
-
-    /** A conta que serve a conta [fonteId] agora: outra com o mesmo usuário se o servidor dela está fora (PlayerDados.contaEfetiva). */
-    fun contaEfetiva(ctx: Context, fonteId: String): FonteTv? {
-        val todas = PlayerArmazem.fontes(ctx)
-        val f = todas.firstOrNull { it.id == fonteId } ?: return null
-        return PlayerDados.contaEfetiva(f, todas, ServidorSaude.avisos(ctx).mapTo(HashSet()) { it.fonteId })
-    }
-
-    /** O endereço para tocar (com a senha: não guardar, não logar). */
-    fun urlFilme(ctx: Context, f: Filme): String? =
-        contaEfetiva(ctx, f.fonteId)?.xtream?.let { Vod.urlFilme(it, f) } ?: urlM3u(ctx, f.fonteId, f.id)?.first
 
     /** Link do guia de uma conta: o cadastrado, senão o do Xtream, senão o que a lista anuncia. */
     private fun linkGuia(fonte: FonteTv): String? {
@@ -692,13 +484,13 @@ object PlayerCarga {
 
     // ---------------------------------------------------------------- rede
 
-    private fun baixarTexto(url: String, max: Long): String = abrir(url, max).use { it.readBytes().toString(Charsets.UTF_8) }
+    internal fun baixarTexto(url: String, max: Long): String = abrir(url, max).use { it.readBytes().toString(Charsets.UTF_8) }
 
     /**
      * Abre o endereço seguindo até 4 redirecionamentos (o HttpURLConnection não segue de http para https sozinho).
      * A verificação de TLS é a padrão do Android: nunca desligada.
      */
-    private fun abrir(endereco: String, max: Long, leitura: Int = 30_000): InputStream {
+    internal fun abrir(endereco: String, max: Long, leitura: Int = 30_000): InputStream {
         var url = endereco
         repeat(5) {
             if (!M3u.urlAceita(url)) throw IOException("endereço recusado")

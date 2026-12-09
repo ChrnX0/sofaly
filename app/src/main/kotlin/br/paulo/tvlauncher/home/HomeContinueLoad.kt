@@ -9,6 +9,9 @@ import br.paulo.tvlauncher.player.Gravacoes
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerFiltro
+import br.paulo.tvlauncher.player.filmes
+import br.paulo.tvlauncher.player.series
+import br.paulo.tvlauncher.player.temVod
 
 /**
  * A carga do Continuar da HOME: o que [preencherContinuar] lê fora da tela (TV, Séries/Filmes, "Para ver", plugins),
