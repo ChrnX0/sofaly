@@ -19,7 +19,7 @@ internal fun PainelRapidoActivity.cabecalho(): View {
     // Hora num peso só (o desenho forte/fino da HOME fica estranho pequeno). TextClock: atualiza sozinho.
     txtHora = android.widget.TextClock(this).apply {
         // O mesmo formato da hora da barra (Aparência > ClockStyle; caça 02/12/2026: era sempre 24 h).
-        val f = br.paulo.tvlauncher.settings.ClockStyle.pattern(this@PainelRapidoActivity)
+        val f = br.paulo.tvlauncher.settings.ClockStyle.pattern(this@cabecalho)
         format12Hour = f; format24Hour = f
         textSize = PainelRapidoActivity.HORA_SP
         typeface = Estilo.fonte(600)
@@ -57,7 +57,7 @@ internal fun PainelRapidoActivity.cabecalho(): View {
         scaleType = ImageView.ScaleType.CENTER_CROP
         clipToOutline = true
         outlineProvider = circulo()
-        avatarNoFundo(this, dp(PainelRapidoActivity.BOTAO_DP), if (visita) null else Perfil.ativa(this@PainelRapidoActivity), visita)
+        avatarNoFundo(this, dp(PainelRapidoActivity.BOTAO_DP), if (visita) null else Perfil.ativa(this@cabecalho), visita)
     }
     val perfil = botaoRedondo(fotoPerfil, getString(R.string.pr_perfis)) {
         linhaPerfis.visibility = if (linhaPerfis.visibility == View.VISIBLE) View.GONE else View.VISIBLE
