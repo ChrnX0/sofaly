@@ -83,7 +83,21 @@ class ControleActivity : Activity() {
 
     private fun dp(v: Int) = Visual.dp(this, v)
 
-    private fun montar(): View = LinearLayout(this).apply {
+    /** Botão de uma linha só: a letra encolhe (de 17 a 12 sp) até caber, em vez de quebrar e cortar a 2ª linha. */
+    private fun TextView.encolherAteCaber() =
+        androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 12, 17, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+
+    /**
+     * Com letra grande do sistema (130% a 200%) a coluna de botões passa da altura de um celular pequeno; antes, o miolo
+     * (deslizar/setas) era o que encolhia e a cruz ficava com botões de 30 dp. Agora a coluna rola e o miolo tem altura
+     * mínima (teste de telas com letra do sistema, 09/12/2026).
+     */
+    private fun montar(): View = android.widget.ScrollView(this).apply {
+        isFillViewport = true; setBackgroundColor(Visual.FUNDO); overScrollMode = View.OVER_SCROLL_NEVER
+        addView(coluna(), android.widget.FrameLayout.LayoutParams(-1, -2))
+    }
+
+    private fun coluna(): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
         setPadding(dp(20), dp(24), dp(20), dp(20))
         // Cabeçalho: o nome da TV (Nunito, como na TV) e o painel completo à direita, como link discreto.
@@ -115,7 +129,7 @@ class ControleActivity : Activity() {
             Visual.comoBotao(this)
         }
         addView(fora)
-        centro = FrameLayout(context)
+        centro = FrameLayout(context).apply { minimumHeight = dp(224) }   // 3 filas de botões de 56 dp + folgas
         addView(centro, LinearLayout.LayoutParams(-1, 0, 1f))
         campo = EditText(context).apply {
             id = R.id.controle_campo   // sem id o texto digitado se perdia ao recriar a tela (caça 02/12/2026)
@@ -134,7 +148,7 @@ class ControleActivity : Activity() {
             fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
             // Quatro botões numa fila: o recuo padrão (20 dp de cada lado) quebrava "Voltar" em duas linhas e cortava a
             // segunda num celular de 411 dp (teste de telas do celular, 02/12/2026). Recuo menor e sempre uma linha só.
-            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1 } // isSingleLine NÃO: ele troca o minHeight de 56 dp por 1 linha
+            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1; encolherAteCaber() } // isSingleLine NÃO: ele troca o minHeight de 56 dp por 1 linha
             addView(Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }.fila(), lp())
             addView(Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }.fila(), lp())
             // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11).
@@ -169,7 +183,7 @@ class ControleActivity : Activity() {
             fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
             // Uma linha e recuo curto, como a fila de 4 (teste de telas em alemão, 02/12/2026: "Einschalten" quebrava em
             // "Einschalt/en" e a 2ª linha saía cortada no pé da tela).
-            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1 }
+            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1; encolherAteCaber() }
             addView(Visual.botao(context, getString(R.string.cel_ctrl_ligar), primario = false) { tecla(ControleTeclas.LIGAR) }.fila(), lp())
             addView(Visual.botao(context, getString(R.string.cel_ctrl_dormir), primario = false) { tecla(ControleTeclas.DORMIR) }.fila(), lp())
             botaoModo = Visual.botao(context, "", primario = false) { trocarModo() }.fila()
@@ -178,7 +192,7 @@ class ControleActivity : Activity() {
         // Transmitir o que toca para outra TV da casa (03/12/2026): uma linha só, igual ao painel web.
         addView(Visual.botao(context, getString(R.string.cel_cast_botao), primario = false) {
             startActivity(Intent(this@ControleActivity, TransmitirActivity::class.java).putExtra(TransmitirActivity.EXTRA_CHAVE, Pareamento.chave(tv)))
-        }.apply { maxLines = 1; setPadding(dp(4), 0, dp(4), 0) }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        }.apply { maxLines = 1; setPadding(dp(4), 0, dp(4), 0); encolherAteCaber() }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         mostrarModo()   // por último: precisa do botaoModo já criado
     }
 
@@ -206,7 +220,7 @@ class ControleActivity : Activity() {
         orientation = LinearLayout.VERTICAL; background = Visual.cartao(context); setPadding(dp(12), dp(12), dp(12), dp(12))
         fun botao(simbolo: String, descricao: Int, nome: String, principal: Boolean = false) =
             Visual.botao(context, simbolo, primario = principal) { tecla(nome) }
-                .apply { contentDescription = getString(descricao); textSize = 28f }
+                .apply { contentDescription = getString(descricao); textSize = 28f; minHeight = dp(56) }
         fun linha(a: View?, b: View?, c: View?) = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             for (v in listOf(a, b, c)) addView(v ?: View(context), LinearLayout.LayoutParams(0, -1, 1f).apply { setMargins(dp(4), dp(4), dp(4), dp(4)) })
@@ -249,7 +263,7 @@ class ControleActivity : Activity() {
         })
         setOnTouchListener { v, e ->
             when (e.actionMasked) {
-                MotionEvent.ACTION_DOWN -> mostrarMarca(e.x, e.y, 0.18f)
+                MotionEvent.ACTION_DOWN -> { v.parent?.requestDisallowInterceptTouchEvent(true); mostrarMarca(e.x, e.y, 0.18f) }
                 MotionEvent.ACTION_MOVE -> { marca.x = e.x - dp(28); marca.y = e.y - dp(28) }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
                     marca.animate().alpha(0f).scaleX(1.4f).scaleY(1.4f).setDuration(220).start()
