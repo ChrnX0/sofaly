@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"دعوة ليوم واحد (زيارة)",
 "QR do convite":"رمز QR للدعوة",
 "Copiar o link":"نسخ الرابط",
+"Copiar":"نسخ",
 "Nenhum convite ativo.":"لا توجد دعوات نشطة.",
 "Visita de um dia":"زيارة يوم واحد",
 "Revogar convite?":"إلغاء الدعوة؟",

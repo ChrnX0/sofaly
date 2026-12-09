@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"Dagsinvitasjon (besøk)",
 "QR do convite":"Invitasjonens QR-kode",
 "Copiar o link":"Kopier lenken",
+"Copiar":"Kopier",
 "Nenhum convite ativo.":"Ingen aktive invitasjoner.",
 "Visita de um dia":"Dagsbesøk",
 "Revogar convite?":"Tilbakekalle invitasjonen?",

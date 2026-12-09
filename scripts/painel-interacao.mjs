@@ -370,6 +370,37 @@ for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com 
   modo.rico = false;
 }
 
+// ---- 9. nome de cada botão para o leitor de tela: dois botões com o MESMO nome, na mesma página, não se distinguem ("Organizar, Organizar, Organizar") ----
+{
+  modo.rico = true; modo.resp = 'normal'; modo.pin = 'ok'; modo.sessao = true;
+  const { ctx, p } = await nova();
+  await p.goto(BASE); await p.waitForTimeout(500);
+  const paginas9 = await p.evaluate(() => Object.keys(PAGINAS));
+  const repetidos = [], avisos = [];
+  for (const pg of paginas9) {
+    await ir(p, pg);
+    await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    await p.waitForTimeout(200);
+    const r = await p.evaluate(() => {
+      // Ordem da especificação: aria-labelledby (cada id: o aria-label dele, se tiver, senão o texto) > aria-label > texto > title.
+      const nome = (e) => {
+        const ids = (e.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean);
+        const viaIds = ids.map((i) => { const x = document.getElementById(i); return x ? (x === e ? (x.getAttribute('aria-label') || x.textContent) : x.textContent) : ''; }).join(' ');
+        return (viaIds || e.getAttribute('aria-label') || e.textContent || e.title || '').trim().replace(/\s+/g, ' ');
+      };
+      const cont = {};
+      for (const e of document.querySelectorAll('button, a[href], [role=button]')) { if (!e.offsetParent) continue; const n = nome(e); if (n) (cont[n] ||= []).push(e.id || e.className || e.tagName); if (/^(cast|delete|Copiar)$/.test(n)) (window.__amostra ||= []).push(e.outerHTML.slice(0, 160)); }
+      return { rep: Object.entries(cont).filter(([, v]) => v.length > 1).map(([n, v]) => `${n} ×${v.length}`), amostra: window.__amostra || [] };
+    });
+    for (const x of r.amostra.slice(0, 3)) console.log('  [9a]', pg, x);
+    for (const x of r.rep) (/^(Organi[sz]e|Download|Show on TV|Pin to Home|Remove from Home|cast|delete|Copy)\s*×/i.test(x) ? repetidos : avisos).push(`${pg}: ${x}`);
+  }
+  for (const m of avisos) console.log('  [9] (aviso, rótulo repetido sob títulos de blocos diferentes)', m);
+  for (const m of repetidos) console.log('  [9]', m);
+  await ctx.close(); modo.rico = false;
+  ok(repetidos.length === 0, `9: botões com o mesmo nome na mesma página: ${repetidos.length}`);
+}
+
 await navegador.close();
 servidor.close();
 console.log(falhas.length ? `\n${falhas.length} falha(s)` : '\ntudo certo');

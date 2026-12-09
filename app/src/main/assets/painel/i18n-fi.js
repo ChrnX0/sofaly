@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"Yhden päivän kutsu (vierailu)",
 "QR do convite":"Kutsun QR-koodi",
 "Copiar o link":"Kopioi linkki",
+"Copiar":"Kopioi",
 "Nenhum convite ativo.":"Ei aktiivisia kutsuja.",
 "Visita de um dia":"Yhden päivän vierailu",
 "Revogar convite?":"Perutaanko kutsu?",

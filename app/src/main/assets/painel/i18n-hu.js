@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"Egynapos meghívó (látogatás)",
 "QR do convite":"Meghívó QR-kódja",
 "Copiar o link":"Link másolása",
+"Copiar":"Másolás",
 "Nenhum convite ativo.":"Nincs aktív meghívó.",
 "Visita de um dia":"Egynapos látogatás",
 "Revogar convite?":"Visszavonja a meghívót?",

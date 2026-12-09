@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"Bir günlük davet (ziyaret)",
 "QR do convite":"Davet QR kodu",
 "Copiar o link":"Bağlantıyı kopyala",
+"Copiar":"Kopyala",
 "Nenhum convite ativo.":"Etkin davet yok.",
 "Visita de um dia":"Bir günlük ziyaret",
 "Revogar convite?":"Davet iptal edilsin mi?",

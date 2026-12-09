@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"Lời mời một ngày (khách)",
 "QR do convite":"QR lời mời",
 "Copiar o link":"Sao chép liên kết",
+"Copiar":"Sao chép",
 "Nenhum convite ativo.":"Không có lời mời nào đang hoạt động.",
 "Visita de um dia":"Khách một ngày",
 "Revogar convite?":"Thu hồi lời mời?",

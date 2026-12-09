@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"Uitnodiging voor een dag (bezoek)",
 "QR do convite":"QR van de uitnodiging",
 "Copiar o link":"Link kopiëren",
+"Copiar":"Kopiëren",
 "Nenhum convite ativo.":"Geen actieve uitnodigingen.",
 "Visita de um dia":"Bezoek van een dag",
 "Revogar convite?":"Uitnodiging intrekken?",

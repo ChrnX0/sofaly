@@ -2113,7 +2113,11 @@ async function carregarFotos() {
       try { await chamar('POST', `/api/fotos/apagar?nome=${encodeURIComponent(f.nome)}`); carregarFotos(); }
       catch (e) { mostrar($('statusFotos'), textoErro(e)); }
     });
-    legenda.append(f.nome, ' · ', botaoTransmitir('foto', f.nome, $('statusFotos')), ' · ', apagar);
+    const nomeFoto = document.createElement('span');
+    nomeFoto.id = 'foto-' + (++contaArquivos); nomeFoto.textContent = f.nome;
+    const transmitirFoto = botaoTransmitir('foto', f.nome, $('statusFotos'));
+    nomearComItem(transmitirFoto, nomeFoto); nomearComItem(apagar, nomeFoto);   // leitor de tela: "apagar" de qual foto
+    legenda.append(nomeFoto, ' · ', transmitirFoto, ' · ', apagar);
     caixa.append(img, legenda);
     grade.appendChild(caixa);
   }
@@ -2268,7 +2272,11 @@ async function carregarVideos() {
       try { await chamar('POST', `/api/videos/apagar?nome=${encodeURIComponent(v.nome)}`); carregarVideos(); }
       catch (e) { mostrar($('statusVideos'), textoErro(e)); }
     });
-    linha.append(v.nome, ' · ', tamanhoLegivel(v.tamanho), ' · ', botaoTransmitir('video', v.nome, $('statusVideos')), ' · ', apagar);
+    const nomeVideo = document.createElement('span');
+    nomeVideo.id = 'video-' + (++contaArquivos); nomeVideo.textContent = v.nome;
+    const transmitirVideo = botaoTransmitir('video', v.nome, $('statusVideos'));
+    nomearComItem(transmitirVideo, nomeVideo); nomearComItem(apagar, nomeVideo);
+    linha.append(nomeVideo, ' · ', tamanhoLegivel(v.tamanho), ' · ', transmitirVideo, ' · ', apagar);
     lista.appendChild(linha);
   }
 }
@@ -3177,6 +3185,7 @@ function desenharArquivos(r) {
     nome.type = 'button';
     nome.className = 'nome nome-arquivo' + (it.pasta ? ' pasta' : '') + (tp ? ' com-previa' : '');
     nome.textContent = it.nome;
+    nome.id = 'arq-' + (++contaArquivos);
     nome.title = it.pasta ? 'Abrir a pasta' : tp ? 'Ver aqui' : 'Baixar';
     nome.addEventListener('click', () => {
       if (it.pasta) abrirPasta(juntar(pastaAtual, it.nome));
@@ -3199,6 +3208,7 @@ function desenharArquivos(r) {
     if (tp === 'video' || tp === 'audio') {
       const ver = document.createElement('button');
       ver.type = 'button'; ver.className = 'botao-secundario'; ver.textContent = 'Ver na TV';
+      nomearComItem(ver, nome);
       ver.addEventListener('click', async () => {
         try { await chamar('POST', '/api/arquivos/tocar', { caminho: juntar(pastaAtual, it.nome) }); aviso('Tocando na TV.', 'ok'); }
         catch (e) { aviso(textoErro(e), 'erro'); }
@@ -3212,17 +3222,27 @@ function desenharArquivos(r) {
       a.textContent = 'Baixar';
       a.href = '/api/arquivos/baixar?caminho=' + encodeURIComponent(juntar(pastaAtual, it.nome));
       a.setAttribute('download', it.nome);
+      nomearComItem(a, nome);
       acoes.appendChild(a);
     }
     const mais = document.createElement('button');
     mais.className = 'botao-secundario';
     mais.textContent = 'Organizar';
     mais.title = 'Renomear, mover ou apagar';
+    nomearComItem(mais, nome);
     mais.addEventListener('click', () => organizarItem(it));   // arquivos.js
     acoes.appendChild(mais);
     linha.append(tipo, info, acoes);
     lista.appendChild(linha);
   }
+}
+
+// Leitor de tela: "Organizar" ou "Baixar" repetido em toda linha não diz de qual arquivo. O nome do botão passa a ser o
+// texto dele (já traduzido) mais o nome do arquivo (aria-labelledby: sem texto novo para traduzir).
+let contaArquivos = 0;
+function nomearComItem(botao, nomeEl) {
+  botao.id = nomeEl.id + '-b' + (++contaArquivos);
+  botao.setAttribute('aria-labelledby', botao.id + ' ' + nomeEl.id);
 }
 
 async function apagarItem(it) {
