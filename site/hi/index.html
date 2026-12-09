@@ -61,7 +61,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--night);overflow:hidden;color:var(--cream);font:400 calc(var(--u)*16) Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button{all:unset;cursor:pointer;box-sizing:border-box}
-:focus-visible{outline:none}
+:focus-visible{outline:none}#bubbleX:focus-visible{box-shadow:0 0 0 2px #FF6A2B;border-radius:50%}
 #stage{position:fixed;inset:0;overflow:hidden}
 
 /* fundo: foto do papel de parede sob véu escuro neutro, mais denso embaixo (como a HOME) */
@@ -178,14 +178,14 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
   <div class="bg" id="bg"></div><div class="tint"></div><div class="veil"></div>
   <div class="island" id="island" role="status" aria-live="polite"><div class="in" id="islandIn"></div></div>
   <div class="brandpill" id="brandpill"><button class="bp" id="bp" aria-expanded="false" aria-controls="bpm" aria-haspopup="true" aria-label="Sofaly"><svg class="lm" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span class="wm">Sofa<b>ly</b></span><i class="chev"></i></button><nav class="bpm" id="bpm"><div><a href="./" aria-current="page" id="nv_home"></a><a href="features.html" id="nv_features"></a><a href="features.html#planos" id="nv_plans"></a><a href="features.html#dev" id="nv_developers"></a><a href="../help.html?l=hi" id="nv_help"></a></div></nav></div>
-  <div class="tools"><label class="langw"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg><span class="fl" id="flag" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label><button id="sofyswitch" aria-pressed="true" aria-label="Sofy tour"><i class="dot"></i><span>Sofy</span></button></div>
+  <div class="tools"><label class="langw"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg><span class="fl" id="flag" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label><button id="sofyswitch" aria-pressed="true" aria-label="Sofaly tour"><i class="dot"></i><span>Sofy</span></button></div>
   <div class="hint" id="hint">◀ ▶ apps · ▲ ▼ worlds · OK opens — or swipe, scroll, click</div>
   <div class="center" id="center" aria-live="polite"><div class="ey" id="cey"></div><h1 id="ct"></h1><p class="cd" id="cd"></p><p class="cw" id="cw"></p><p class="cm" id="cm"></p></div>
   <div id="rail"></div>
   <div class="wline" id="wline"><span class="wname" id="wname"></span><i class="wsep"></i><span class="seg" id="seg"><span class="segin" id="segin"></span></span></div>
   <div class="clip" id="clip"></div>
 <div class="sofy" id="sofy" aria-hidden="false">
-  <div class="bubble" id="bubble" role="note"><button type="button" id="bubbleX" aria-label="Dismiss Sofaly">×</button><b id="bt"></b><span id="bd"></span></div>
+  <div class="bubble" id="bubble" role="note"><button type="button" id="bubbleX" aria-label="Dismiss">×</button><b id="bt"></b><span id="bd"></span></div>
   <div class="flip" id="flip">
     <svg viewBox="-24 -16 168 132" role="img" aria-label="Sofaly, the mascot: a small TV shaped like a sofa">
       <g class="body">
@@ -278,7 +278,7 @@ function setLang(code){const L=I18N[code]||I18N.en;LANG=I18N[code]?code:'en';
     Object.assign(c,{l:o.l,d:o.d,wh:o.wh,wh2:o.wh2,ch:o.ch,rel:o.rel});if(LANG!=='en'&&o.rel)c.rel=o.rel.map(x=>{const g=T2I[x],h=g&&L.f[g];return h?h[0]:x});
     if(LANG!=='en'){c.ch=L.ch[CHK[k]]||o.ch;if(f){c.l=f[0];c.d=f[1];c.wh=f[2]||'';c.wh2=''}else{c.wh2='';const n=NOID[o.l];if(n){c.l=TX(n+'l');c.d=TX(n+'d');c.wh=''}}}});
   const de=document.documentElement;de.lang=LANG;const rtl=L.dir==='rtl';$('center').dir=rtl?'rtl':'ltr';$('wline').dir=rtl?'rtl':'ltr';
-  $('hint').textContent=TX('hint');navLabels();$('flag').textContent=FLAG[LANG]||'🌐';$('lang').setAttribute('aria-label',(L.ui&&L.ui.language)||'Language');}
+  $('hint').textContent=TX('hint');navLabels();$('flag').textContent=FLAG[LANG]||'🌐';$('lang').setAttribute('aria-label',(L.ui&&L.ui.language)||'Language');$('sofyswitch').setAttribute('aria-label',(L.ui&&L.ui.sofy_tour)||'Sofaly tour');$('bubbleX').setAttribute('aria-label',(L.ui&&L.ui.dismiss)||'Dismiss');}
 /* ---------- estado ---------- */
 const SW=['#FF6A2B','#F2B84B','#6FC3B2','#8E92FA','#E8DCCB'];let cmode='worlds',ACC=SW[0];
 try{const q=new URLSearchParams(location.search);if(q.get('cm')==='single')cmode='single';if(q.get('acc'))ACC='#'+q.get('acc')}catch(e){}
@@ -394,6 +394,7 @@ function stepWorld(d,repeat){const ni=cur+d;if(ni<0||ni>=N){if(repeat===0)Snd.pl
   const rapida=repeat>=REPETICAO_RAPIDA;goWorld(ni,!rapida||repeat%SOM_A_CADA===0)}
 addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('.tools,.brandpill'))return;
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('button,a,select'))return;
   Snd.init();hideHint();rep=e.repeat?rep+1:0;
   const k=e.key;
   if(k==='ArrowRight')stepCard(1,rep);else if(k==='ArrowLeft')stepCard(-1,rep);
