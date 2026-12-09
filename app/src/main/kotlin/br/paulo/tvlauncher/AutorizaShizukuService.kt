@@ -18,6 +18,7 @@ import br.paulo.tvlauncher.mcp.McpServidor
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.AcordarComLg
 import br.paulo.tvlauncher.network.CasaHA
+import br.paulo.tvlauncher.network.iniciar
 import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.network.UnifiCliente
 import br.paulo.tvlauncher.panel.PainelWeb

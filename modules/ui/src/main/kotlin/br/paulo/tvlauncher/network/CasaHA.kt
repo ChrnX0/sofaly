@@ -3,24 +3,17 @@ package br.paulo.tvlauncher.network
 import br.paulo.tvlauncher.ErroClaro
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.ShortText
-import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
-import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.KeystoreAes
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
-import android.os.PowerManager
 import android.util.Log
-import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.NaoPerturbe
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.family.RecadoImagem
 import br.paulo.tvlauncher.home.IconeCard
-import br.paulo.tvlauncher.privilege.JanelaNaFrente
 import br.paulo.tvlauncher.txt
 import java.net.URL
 import org.json.JSONArray
@@ -476,7 +469,7 @@ object CasaHA {
     /** Não chegou ao endereço salvo (nem conectou): o Home Assistant pode ter mudado de endereço na rede. */
     private class SemConexao(msg: String) : Exception(msg)
 
-    private fun pedir(ctx: Context, metodo: String, caminho: String, corpo: String? = null, limite: Int = 2 shl 20): ByteArray {
+    internal fun pedir(ctx: Context, metodo: String, caminho: String, corpo: String? = null, limite: Int = 2 shl 20): ByteArray {
         val e = endereco(ctx) ?: throw Erro("o Home Assistant não está configurado")
         val t = token(ctx) ?: throw Erro("o token do Home Assistant sumiu: configure de novo")
         return try { pedirEm(e, t, metodo, caminho, corpo, limite) } catch (ex: SemConexao) {
@@ -560,73 +553,6 @@ object CasaHA {
         JSONObject(String(pedir(ctx, "GET", "/api/states/$id"))).optJSONObject("attributes")?.optString("friendly_name")?.takeIf { it.isNotBlank() }
     } catch (e: Exception) { null }
 
-    // ---------------------------------------------------------------- vigia: estado da TV e campainha
-
-    private val ui by lazy { Handler(Looper.getMainLooper()) }
-    @Volatile private var rodando = false
-    private var ultimoPublicado = ""
-    private var ultimoEnvio = 0L
-    // Uma volta por vez, numa thread só: com o Home Assistant lento (até 15 s por pedido) as voltas não se empilham.
-    private val trabalho = java.util.concurrent.Executors.newSingleThreadExecutor()
-    private val ocupado = java.util.concurrent.atomic.AtomicBoolean(false)
-
-    private val tique = object : Runnable {
-        override fun run() {
-            val c = contexto ?: return
-            if (!rodando) return
-            // Volta anterior ainda rodando: pula esta (a próxima vem no próximo tique).
-            if (ocupado.compareAndSet(false, true)) trabalho.execute {
-                try { vigiar(c) } catch (_: Exception) {} finally { ocupado.set(false) }
-            }
-            // Campainha a cada 3 s só com a tela acesa: apagada, o aviso nem aparece (AvisoTv descarta), basta 30 s.
-            val telaAcesa = c.getSystemService(PowerManager::class.java)?.isInteractive != false
-            // Com a casa configurada e a tela acesa, 5 s: o sensor da TV avisa "pausou" a tempo de a luz acender. Cada volta
-            // só lê as sessões de mídia da própria TV; o POST ao Home Assistant sai só quando algo muda (publicarEstado).
-            ui.postDelayed(this, when {
-                !telaAcesa -> 30_000L
-                HouseAlerts.Tipo.entries.any { avisoAtivo(c, it) } -> 3_000L
-                configurado(c) -> 5_000L
-                else -> 30_000L
-            })
-        }
-    }
-    @Volatile private var contexto: Context? = null
-
-    /** Chamado quando o serviço de acessibilidade conecta (processo vivo o tempo todo). */
-    fun iniciar(ctx: Context) {
-        contexto = ctx.applicationContext
-        if (rodando) return
-        rodando = true; ui.post(tique)
-    }
-
-    private fun vigiar(ctx: Context) {
-        if (!configurado(ctx)) return
-        try { publicarEstado(ctx) } catch (_: Exception) {}
-        for (tipo in HouseAlerts.Tipo.entries) {
-            // Interruptor desligado: nem pergunta ao Home Assistant, e zera a borda para o próximo "ligar" não disparar por estado velho.
-            if (!avisoAtivo(ctx, tipo)) { bordas[tipo]?.disparou(""); continue }
-            val estado = try { JSONObject(String(pedir(ctx, "GET", "/api/states/${entidadeDoAviso(ctx, tipo)}"))).optString("state") } catch (e: Exception) { continue }
-            val borda = bordas.getOrPut(tipo) { HouseAlerts.Borda(tipo.estadoDisparo) }
-            if (borda.disparou(estado)) {   // o estado já ficou guardado antes de buscar a foto
-                if (tipo == HouseAlerts.Tipo.CAMPAINHA) tocouCampainha(ctx) else dispararSeguranca(ctx, tipo)
-            }
-        }
-    }
-
-    private val bordas = java.util.concurrent.ConcurrentHashMap<HouseAlerts.Tipo, HouseAlerts.Borda>()
-
-    /** Pessoa desconhecida e alarme: foto da câmera (se houver) por cima do que passa, com som e prioridade que atravessa o Não perturbe. */
-    private fun dispararSeguranca(ctx: Context, tipo: HouseAlerts.Tipo) {
-        val camera = texto(ctx, CHAVE_CAMERA)
-        val foto = if (camera.isEmpty()) null else try { fotoCamera(ctx, camera) } catch (e: Exception) { null }
-        val (titulo, texto) = when (tipo) {
-            HouseAlerts.Tipo.PESSOA -> ctx.getString(R.string.casa_aviso_pessoa) to ctx.getString(R.string.casa_aviso_pessoa_det)
-            else -> ctx.getString(R.string.casa_aviso_alarme) to ctx.getString(R.string.casa_aviso_alarme_det)
-        }
-        TvNotice.show(ctx, titulo, texto, 30, sound = true, keepIfScreenOff = false,
-            image = foto?.let { RecadoImagem.decodificar(it) }, priority = NaoPerturbe.Tipo.SEGURANCA)
-    }
-
     /** Quando a campainha tocou por último (0 = nunca, desde que o processo subiu): a Ilha da home mostra por alguns minutos. */
     @Volatile var campainhaEm = 0L
         private set
@@ -650,29 +576,4 @@ object CasaHA {
     const val ARQUIVO_CAMPAINHA = "campainha_em"
     /** A home (MainActivity) escuta para a Ilha crescer na hora, sem esperar o tique de 1 min. */
     @Volatile var aoTocarCampainha: (() -> Unit)? = null
-
-    private fun tocouCampainha(ctx: Context) {
-        marcarCampainha(ctx)
-        runCatching { aoTocarCampainha?.invoke() }
-        Gatilhos.disparar(ctx, Gatilhos.Evento.CAMPAINHA)   // elevação 10.6
-        val camera = texto(ctx, CHAVE_CAMERA)
-        val foto = if (camera.isEmpty()) null else try { fotoCamera(ctx, camera) } catch (e: Exception) { null }
-        TvNotice.show(ctx, ctx.getString(R.string.casa_campainha), ctx.getString(R.string.casa_alguem_porta), 30, sound = true, keepIfScreenOff = false,
-            image = foto?.let { RecadoImagem.decodificar(it) }, priority = NaoPerturbe.Tipo.CAMPAINHA)
-    }
-
-    /** Publica sensor.tv_<nome> no Home Assistant quando muda, e de novo a cada 5 min (o HA esquece ao reiniciar). */
-    fun publicarEstado(ctx: Context) {
-        val ligada = ctx.getSystemService(PowerManager::class.java)?.isInteractive ?: true
-        val app = JanelaNaFrente.pacote ?: ""
-        val nome = DeviceName.or(ctx, "Sala")
-        val atributos = JSONObject().put("friendly_name", "TV $nome").put("app", app).put("icon", "mdi:television")
-        // Mídia (11/11/2026): "pausou o filme, acende a luz baixa" e "me avisa quando acabar" viram automações do HA.
-        val midia = try { TocandoAgoraTv.json(ctx) } catch (e: Exception) { JSONObject().put("ligado", false) }
-        atributosMidia(midia, atributos)
-        val corpo = JSONObject().put("state", if (ligada) "ligada" else "dormindo").put("attributes", atributos).toString()
-        if (corpo == ultimoPublicado && ClockAge.of(ultimoEnvio) < 5 * 60_000) return
-        pedir(ctx, "POST", "/api/states/${idDaTv(nome)}", corpo)
-        ultimoPublicado = corpo; ultimoEnvio = System.currentTimeMillis()
-    }
 }
