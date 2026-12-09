@@ -46,14 +46,14 @@ class CasaActivity : Activity() {
     private lateinit var rolagem: ScrollView
     private lateinit var resumo: TextView
     private lateinit var dicas: FrameLayout
-    private val ui = Handler(Looper.getMainLooper())
+    internal val ui = Handler(Looper.getMainLooper())
 
     /** Último resultado mostrado e os cartões de cada aparelho (id -> cartão), para atualizar sem refazer a grade. */
-    private var entidades: List<CasaHA.Entidade> = emptyList()
+    internal var entidades: List<CasaHA.Entidade> = emptyList()
     /** Cômodo de cada aparelho (null = não deu para ler) e quando foi lido (relógio do sistema). */
     private var areas: Map<String, String>? = null
     private var areasEm = 0L
-    private val cartoes = HashMap<String, Cartao>()
+    internal val cartoes = HashMap<String, Cartao>()
     /** Mudança feita aqui e ainda não confirmada: o estado/brilho mostrado e até quando vale (relógio do sistema). */
     private val otimista = HashMap<String, Pendente>()
     private class Pendente(val estado: String, val brilho: Int?, val ate: Long)
@@ -63,10 +63,10 @@ class CasaActivity : Activity() {
     private var aberta = false
 
     /** Ajuste de brilho em andamento (segurou OK numa luz): o cartão e o valor que está na tela. */
-    private var ajuste: Cartao? = null
-    private var ajustePct = 0
+    internal var ajuste: Cartao? = null
+    internal var ajustePct = 0
     /** O OK que abriu o ajuste ainda vai soltar: esse "soltar" não pode fechar o ajuste. */
-    private var ignorarSoltarOk = false
+    internal var ignorarSoltarOk = false
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -203,7 +203,7 @@ class CasaActivity : Activity() {
         else montar(lista)
     }
 
-    private fun escreverResumo() {
+    internal fun escreverResumo() {
         val aparelhos = entidades.filter { !cena(it) && !it.somenteLeitura && !it.camera }
         val ligados = aparelhos.count { CasaHA.ligado(it.dominio, estadoDe(it)) }
         resumo.text = when {
@@ -272,8 +272,8 @@ class CasaActivity : Activity() {
     }
 
     private fun cena(e: CasaHA.Entidade) = e.dominio == "scene" || e.dominio == "script"
-    private fun estadoDe(e: CasaHA.Entidade) = otimista[e.id]?.estado ?: e.estado
-    private fun brilhoDe(e: CasaHA.Entidade) = otimista[e.id]?.let { it.brilho } ?: e.brilho
+    internal fun estadoDe(e: CasaHA.Entidade) = otimista[e.id]?.estado ?: e.estado
+    internal fun brilhoDe(e: CasaHA.Entidade) = otimista[e.id]?.let { it.brilho } ?: e.brilho
 
     private fun cartao(e: CasaHA.Entidade): Cartao {
         val c = Cartao(CasaHA.iconeDe(e.dominio), e.nome)
@@ -307,7 +307,7 @@ class CasaActivity : Activity() {
         return c
     }
 
-    private fun atualizar(c: Cartao, e: CasaHA.Entidade) {
+    internal fun atualizar(c: Cartao, e: CasaHA.Entidade) {
         if (c === ajuste) return   // o cartão em ajuste mostra o valor que a pessoa está escolhendo
         val estado = estadoDe(e)
         val liga = CasaHA.ligado(e.dominio, estado)
@@ -353,36 +353,13 @@ class CasaActivity : Activity() {
     }
 
     // ---------------------------------------------------------------- ajuste de brilho (segurar OK)
-
-    private fun entrarNoAjuste(id: String) {
-        val e = entidades.firstOrNull { it.id == id } ?: return
-        val c = cartoes[id] ?: return
-        val estado = estadoDe(e)
-        if (estado == "unavailable" || estado == "unknown") return
-        val clima = e.clima   // local: o Kotlin não faz smart cast em propriedade de outro módulo (CasaHA mora no :ui)
-        ajusteClima = clima
-        if (clima != null) {   // ideia 51: ◀ ▶ muda a temperatura pedida
-            ajusteTemp = clima.alvo ?: clima.atual?.let { Math.round(it).toDouble() } ?: 24.0
-            ajuste = c; ajusteCores = emptyList(); ajusteCor = -1; ignorarSoltarOk = true
-            c.mostrarTexto(getString(R.string.casa_temp_ajuste, formatarGraus(ajusteTemp)))
-            return
-        }
-        ajustePct = if (CasaHA.ligado(e.dominio, estado)) brilhoDe(e) ?: 100 else 0
-        ajuste = c
-        ajusteCores = e.cores
-        ajusteCor = -1
-        ignorarSoltarOk = true
-        c.mostrarAjuste(ajustePct, ajusteCores.isNotEmpty())
-    }
+    // entrarNoAjuste, passoBrilho, passoCor, sairDoAjuste e os textos do ajuste moram em CasaAjuste.kt.
 
     // Ideia 51: ar-condicionado em ajuste (null = é uma luz) e a temperatura que está na tela.
-    private var ajusteClima: CasaHA.Clima? = null
-    private var ajusteTemp = 24.0
+    internal var ajusteClima: CasaHA.Clima? = null
+    internal var ajusteTemp = 24.0
 
-    private fun formatarGraus(g: Double): String =
-        java.text.NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(g) + "°"   // como no clima: "23°", sem espaço
-
-    private val mandarTemp = Runnable {
+    internal val mandarTemp = Runnable {
         val c = ajuste ?: return@Runnable
         val id = cartoes.entries.firstOrNull { it.value === c }?.key ?: return@Runnable
         val g = ajusteTemp
@@ -390,22 +367,10 @@ class CasaActivity : Activity() {
     }
 
     // Ideia 50: os tons da luz em ajuste e o escolhido (-1 = nenhum ainda).
-    private var ajusteCores: List<CasaHA.CorLuz> = emptyList()
-    private var ajusteCor = -1
+    internal var ajusteCores: List<CasaHA.CorLuz> = emptyList()
+    internal var ajusteCor = -1
 
-    /** ▲ ▼ no ajuste de uma luz com cor: troca o tom na tela na hora e manda 350 ms depois da última tecla. */
-    private fun passoCor(passo: Int) {
-        val c = ajuste ?: return
-        if (ajusteCores.isEmpty()) return
-        ajusteCor = CasaHA.proximaCor(ajusteCores.size, ajusteCor, passo)
-        val tom = ajusteCores[ajusteCor]
-        if (ajustePct == 0) ajustePct = 100   // escolher um tom acende a luz
-        c.mostrarTom(nomeTom(tom), ajustePct)
-        ui.removeCallbacks(mandarCor)
-        ui.postDelayed(mandarCor, 350)
-    }
-
-    private val mandarCor = Runnable {
+    internal val mandarCor = Runnable {
         val c = ajuste ?: return@Runnable
         val tom = ajusteCores.getOrNull(ajusteCor) ?: return@Runnable
         val id = cartoes.entries.firstOrNull { it.value === c }?.key ?: return@Runnable
@@ -413,48 +378,7 @@ class CasaActivity : Activity() {
         enviar(id) { CasaHA.ajustarCor(it, id, tom) }
     }
 
-    private fun nomeTom(t: CasaHA.CorLuz): String = getString(when (t) {
-        CasaHA.CorLuz.QUENTE -> R.string.casa_cor_quente
-        CasaHA.CorLuz.NEUTRA -> R.string.casa_cor_neutra
-        CasaHA.CorLuz.FRIA -> R.string.casa_cor_fria
-        CasaHA.CorLuz.VERMELHO -> R.string.casa_cor_vermelho
-        CasaHA.CorLuz.LARANJA -> R.string.casa_cor_laranja
-        CasaHA.CorLuz.AMARELO -> R.string.casa_cor_amarelo
-        CasaHA.CorLuz.VERDE -> R.string.casa_cor_verde
-        CasaHA.CorLuz.AZUL -> R.string.casa_cor_azul
-        CasaHA.CorLuz.ROXO -> R.string.casa_cor_roxo
-        CasaHA.CorLuz.ROSA -> R.string.casa_cor_rosa
-    })
-
-    private fun sairDoAjuste() {
-        val c = ajuste ?: return
-        ajuste = null
-        ui.removeCallbacks(mandarBrilho)
-        ui.removeCallbacks(mandarCor)
-        ui.removeCallbacks(mandarTemp)
-        ajusteClima = null
-        c.ajustando = false
-        entidades.firstOrNull { cartoes[it.id] === c }?.let { atualizar(c, it) }
-        escreverResumo()
-    }
-
-    /** ◀ ▶ no ajuste: muda na tela na hora e manda ao Home Assistant 350 ms depois da última tecla. */
-    private fun passoBrilho(passo: Int) {
-        val c = ajuste ?: return
-        ajusteClima?.let { clima ->
-            ajusteTemp = CasaHA.proximaTemp(ajusteTemp, passo, clima)
-            c.mostrarTexto(getString(R.string.casa_temp_ajuste, formatarGraus(ajusteTemp)))
-            ui.removeCallbacks(mandarTemp)
-            ui.postDelayed(mandarTemp, 500)
-            return
-        }
-        ajustePct = CasaHA.proximoBrilho(ajustePct, passo)
-        c.mostrarAjuste(ajustePct, ajusteCores.isNotEmpty())
-        ui.removeCallbacks(mandarBrilho)
-        ui.postDelayed(mandarBrilho, 350)
-    }
-
-    private val mandarBrilho = Runnable {
+    internal val mandarBrilho = Runnable {
         val c = ajuste ?: return@Runnable
         val id = cartoes.entries.firstOrNull { it.value === c }?.key ?: return@Runnable
         val pct = ajustePct
@@ -484,7 +408,7 @@ class CasaActivity : Activity() {
      * Cartão da grade: círculo com o ícone no alto, nome (2 linhas no máximo), o estado e, na luz acesa com brilho,
      * uma barra fina. Repouso = superfície do sistema; foco = branco que cresce 5%; ligado = verde-água.
      */
-    private inner class Cartao(tipoIcone: String, nome: String) {
+    internal inner class Cartao(tipoIcone: String, nome: String) {
         var ligado = false
         var indisponivel = false
         var ajustando = false
@@ -596,35 +520,7 @@ class CasaActivity : Activity() {
     }
 
     // ---------------------------------------------------------------- textos e ícones
-
-    private fun rotuloEstado(e: CasaHA.Entidade, estado: String, brilho: Int?): String {
-        val dominio = e.dominio
-        if (estado == "unavailable" || estado == "unknown") return getString(R.string.casa_indisponivel)
-        return when (dominio) {   // ideia 51
-            "sensor" -> e.valor ?: estado.take(20)
-            CasaHA.CAMERA -> getString(R.string.casa_camera_ver)
-            "binary_sensor" -> getString(when (e.classe) {
-                "motion", "occupancy" -> if (estado == "on") R.string.casa_movimento else R.string.casa_sem_movimento
-                "moisture" -> if (estado == "on") R.string.casa_molhado else R.string.casa_seco
-                "smoke" -> if (estado == "on") R.string.casa_fumaca else R.string.casa_sem_fumaca
-                else -> if (estado == "on") R.string.casa_aberta else R.string.casa_fechada
-            })
-            "climate" -> if (estado == "off") getString(R.string.casa_desligado) else {
-                val alvo = e.clima?.alvo?.let { formatarGraus(it) }
-                val ambiente = e.clima?.atual?.let { formatarGraus(it) }
-                listOfNotNull(alvo, ambiente?.let { getString(R.string.casa_ambiente, it) }).joinToString(" · ").ifEmpty { getString(R.string.casa_ligado) }
-            }
-            else -> rotuloEstadoAntigo(dominio, estado, brilho)
-        }
-    }
-
-    private fun rotuloEstadoAntigo(dominio: String, estado: String, brilho: Int?): String = when {
-        dominio == "scene" || dominio == "script" -> ""
-        dominio == "cover" -> getString(if (estado == "closed" || estado == "closing") R.string.casa_fechada else R.string.casa_aberta)
-        estado == "on" && brilho != null -> getString(R.string.casa_ligado_pct, brilho)
-        estado == "on" -> getString(R.string.casa_ligado)
-        else -> getString(R.string.casa_desligado)
-    }
+    // rotuloEstado e rotuloEstadoAntigo moram em CasaAjuste.kt.
 
     /** Ícone de dentro do [Estilo.estadoVazio], que pede um Drawable: o mesmo desenho do IconeCard. */
     private inner class IconeCardDrawable(tipo: String) : android.graphics.drawable.Drawable() {
