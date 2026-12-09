@@ -92,8 +92,8 @@ class PodcastPlayerActivity : Activity() {
 
     private enum class Acao { VOLTAR, ALTERNAR, AVANCAR, TEXTO, VELOCIDADE, SOM, DORMIR }
 
-    private val ui = android.os.Handler(android.os.Looper.getMainLooper())
-    private val relogio = object : Runnable {
+    internal val ui = android.os.Handler(android.os.Looper.getMainLooper())
+    internal val relogio = object : Runnable {
         // Com o texto da fala aberto, 4x por segundo: a frase troca junto com a voz.
         override fun run() { atualizarTempo(); if (palcoAberto) desenharPalco(); ui.postDelayed(this, if (palcoAberto) 250 else 500) }
     }
@@ -120,7 +120,7 @@ class PodcastPlayerActivity : Activity() {
 
     private var andar = ANDAR_BOTOES
     /** A raiz que guarda o foco; é ela que fala ao leitor de tela (antes do 1º foco também, auditoria 02/12/2026). */
-    private var raizFoco: View? = null
+    internal var raizFoco: View? = null
     private var botao = 1
     private var naFila = 0
     private var aSeguir: List<PodcastFeed.Episodio> = emptyList()
@@ -128,7 +128,7 @@ class PodcastPlayerActivity : Activity() {
     /** Onde o episódio parou da última vez: a barra já mostra isso enquanto o som não começa. */
     private var guardadaMs = 0L
     /** O episódio desta tela: o do serviço quando ele já começou, senão o que veio no Intent. */
-    private var ep: OuvirServico.EpisodioTocando? = null
+    internal var ep: OuvirServico.EpisodioTocando? = null
     private var jaTocou = false
     /** O episódio que acabou de ser pedido: até o serviço trocar para ele, o anterior ainda toca e não vale. */
     private var esperado: String? = null
@@ -139,8 +139,8 @@ class PodcastPlayerActivity : Activity() {
     private var capVisto = -2
 
     private val dm by lazy { resources.displayMetrics }
-    private fun dp(v: Float) = v * dm.density
-    private fun dpi(v: Int) = (v * dm.density).toInt()
+    internal fun dp(v: Float) = v * dm.density
+    internal fun dpi(v: Int) = (v * dm.density).toInt()
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -187,7 +187,7 @@ class PodcastPlayerActivity : Activity() {
 
     // ---------------------------------------------------------------- montagem
 
-    private fun texto(sp: Float, cor: Int, forte: Boolean = false, linhas: Int = 1) = TextView(this).apply {
+    internal fun texto(sp: Float, cor: Int, forte: Boolean = false, linhas: Int = 1) = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp); setTextColor(cor); typeface = if (forte) fonteForte else fonte
         includeFontPadding = false; maxLines = linhas
         setShadowLayer(dp(6f), 0f, 0f, 0x99000000.toInt())
@@ -333,7 +333,7 @@ class PodcastPlayerActivity : Activity() {
     }
 
     /** A cada meio segundo: a barra, os tempos e o timer (sem medir de novo a tela: os textos têm largura fixa). */
-    private fun atualizarTempo() {
+    internal fun atualizarTempo() {
         val s = OuvirServico.instancia
         val e = ep ?: return
         val tocando = s?.episodio?.ep?.guid == e.ep.guid
@@ -461,7 +461,7 @@ class PodcastPlayerActivity : Activity() {
 
     // ---------------------------------------------------------------- foco e teclas
 
-    private fun desenharFoco(animar: Boolean) {
+    internal fun desenharFoco(animar: Boolean) {
         val abrir = andar == ANDAR_SEGUIR
         if (abrir != (painel.visibility == View.VISIBLE)) {
             if (abrir) {
@@ -621,126 +621,16 @@ class PodcastPlayerActivity : Activity() {
      * agora em destaque, a anterior apagada em cima e as próximas embaixo. ◀ ▶ vão à frase anterior/seguinte, ▼ busca
      * na fala, OK ou VOLTAR fecham. Só existe quando o feed traz a transcrição ([OuvirServico.texto]).
      */
-    private var palco: FrameLayout? = null
-    private val palcoAberto get() = palco?.visibility == View.VISIBLE
-    private val linhasPalco = ArrayList<TextView>()
-    private var palcoVisto = -2
+    internal var palco: FrameLayout? = null
+    internal val palcoAberto get() = palco?.visibility == View.VISIBLE
+    internal val linhasPalco = ArrayList<TextView>()
+    internal var palcoVisto = -2
     /** Resultado da busca na fala: os trechos achados e em qual deles se está (◀ ▶ andam neles). */
-    private var achados: List<Int> = emptyList()
-    private var noAchado = -1
-
-    private fun abrirPalco() {
-        val p = palco ?: FrameLayout(this).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xF5121212.toInt(), 0xFA0E0E0D.toInt()))
-            val col = LinearLayout(this@PodcastPlayerActivity).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
-            val topo = texto(18f, Estilo.TEXTO_2, forte = true).apply { tag = "topo" }
-            col.addView(topo, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dpi(26) })
-            linhasPalco.clear()
-            // 0 = anterior, 1 = agora, 2 e 3 = próximas.
-            for (i in 0..3) {
-                val tv = texto(if (i == 1) 38f else 26f, if (i == 1) Estilo.TEXTO else CrossMeasures.COR_SUB, forte = i == 1, linhas = if (i == 1) 3 else 2)
-                    .apply { alpha = if (i == 1) 1f else if (i == 0) 0.4f else 0.6f; setLineSpacing(dp(4f), 1f) }
-                linhasPalco += tv
-                col.addView(tv, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(if (i == 1 || i == 2) 22 else 12) })
-            }
-            addView(col, FrameLayout.LayoutParams(dpi(960 - 2 * MARGEM - 60), -1).apply { marginStart = dpi(MARGEM) })
-            val pe = texto(FONTE_INFO, CrossMeasures.COR_SUB).apply { tag = "pe" }
-            addView(pe, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { marginStart = dpi(MARGEM); bottomMargin = dpi(28) })
-            (window.decorView.findViewById<ViewGroup>(android.R.id.content)).addView(this, FrameLayout.LayoutParams(-1, -1))
-            palco = this
-        }
-        achados = emptyList(); noAchado = -1; palcoVisto = -2
-        p.visibility = View.VISIBLE; p.alpha = 0f; p.animate().alpha(1f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST).start()
-        desenharPalco()
-        ui.removeCallbacks(relogio); ui.post(relogio)
-    }
-
-    private fun fecharPalco() {
-        val p = palco ?: return
-        p.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).withEndAction { p.visibility = View.GONE }.start()
-        p.visibility = View.GONE
-        // Fechar o texto sempre fala o botão de novo: com o texto ainda sendo gerado a raiz guardava a fala do botão, e o
-        // desenharFoco (que só fala quando a fala muda) ficava mudo ao fechar.
-        raizFoco?.contentDescription = null
-        desenharFoco(true)
-    }
-
-    private fun desenharPalco() {
-        val p = palco ?: return
-        val s = OuvirServico.instancia ?: return
-        val l = s.texto
-        val pos = s.posicaoMs
-        if (l.isEmpty() && !s.textoGerando) { fecharPalco(); return }
-        // Gerando na nuvem e a parte de agora ainda não chegou (ou o texto todo): "Gerando o texto…" no lugar da frase.
-        val longe = l.isEmpty() || Transcricao.atual(l, pos).let { k -> k < 0 || pos - l[k].fimMs > 15_000 }
-        if (longe && s.textoGerando) {
-            if (palcoVisto != -3) {
-                palcoVisto = -3
-                linhasPalco.forEachIndexed { k, tv -> tv.text = if (k == 1) getString(R.string.tx_gerando_det) else "" }
-                p.findViewWithTag<TextView>("topo")?.text = (getString(R.string.tx_titulo) + " · " + (ep?.podcast ?: ""))
-            }
-            return
-        }
-        if (l.isEmpty()) { fecharPalco(); return }
-        val i = Transcricao.atual(l, pos)
-        p.findViewWithTag<TextView>("topo")?.text = (getString(R.string.tx_titulo) + " · " + (ep?.podcast ?: ""))
-        p.findViewWithTag<TextView>("pe")?.text = if (achados.isNotEmpty()) "${noAchado + 1} / ${achados.size}" else ""   // sem as teclas: Paulo, 26/11/2026: "essas dicas são absolutamente idiotas. remove de tudo" (as teclas ficam em Configurações > Ajuda)
-        if (i == palcoVisto) return
-        palcoVisto = i
-        fun frase(k: Int): String = l.getOrNull(k)?.let { x -> if (x.quem.isNotEmpty() && (k == 0 || l[k - 1].quem != x.quem)) x.quem + ": " + x.texto else x.texto }.orEmpty()
-        linhasPalco.getOrNull(0)?.text = frase(i - 1)
-        linhasPalco.getOrNull(1)?.let { tv -> tv.text = if (i < 0) "…" else frase(i); tv.translationY = dp(10f); tv.animate().translationY(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_QUICK).start() }
-        linhasPalco.getOrNull(2)?.text = frase(i + 1)
-        linhasPalco.getOrNull(3)?.text = frase(i + 2)
-        val raiz = window.decorView.findFocus()
-        raiz?.contentDescription = linhasPalco.getOrNull(1)?.text
-    }
-
-    /** Teclas com o texto da fala aberto. true = tratada. */
-    private fun teclaNoPalco(e: KeyEvent): Boolean {
-        val s = OuvirServico.instancia ?: return false
-        val l = s.texto
-        when (e.keyCode) {
-            KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
-                if (e.repeatCount == 0) fecharPalco(); return true
-            }
-            KeyEvent.KEYCODE_DPAD_UP -> { if (e.repeatCount == 0) mostrarResumo(); return true }
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                val frente = e.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT
-                val alvo = if (achados.isNotEmpty()) {
-                    noAchado = (noAchado + if (frente) 1 else -1).coerceIn(0, achados.size - 1); achados[noAchado]
-                } else (Transcricao.atual(l, s.posicaoMs) + if (frente) 1 else -1).coerceIn(0, maxOf(0, l.size - 1))
-                l.getOrNull(alvo)?.let { s.irPara(it.inicioMs) }
-                palcoVisto = -2; desenharPalco(); atualizarTempo(); return true
-            }
-            KeyEvent.KEYCODE_DPAD_DOWN -> { if (e.repeatCount == 0) buscarNaFala(); return true }
-        }
-        return false
-    }
-
-    /**
-     * ▲ no texto da fala: o resumo da Sofy (3 a 5 frases) do que já há de texto, e de quebra as propagandas, que o player
-     * passa a pular. Uma chamada ao servidor por episódio, só quando alguém pede (cota grátis).
-     */
-    private fun mostrarResumo() {
-        val s = OuvirServico.instancia ?: return
-        if (s.texto.isEmpty()) return
-        if (s.resumo.isEmpty()) AvisoTv.rapido(this, getString(R.string.tx_resumo), getString(R.string.tx_resumindo), 4)
-        s.pedirResumo { erro ->
-            if (isDestroyed) return@pedirResumo
-            val r = OuvirServico.instancia?.resumo.orEmpty()
-            when {
-                r.isNotEmpty() -> CaixaTv(this).setTitle(getString(R.string.tx_resumo_de, ep?.ep?.titulo.orEmpty()))
-                    .setView(texto(24f, Estilo.TEXTO, linhas = 12).apply { text = r; setPaddingRelative(dpi(24), dpi(8), dpi(24), dpi(8)); setLineSpacing(dp(4f), 1f) })
-                    .setPositiveButton(android.R.string.ok, null).create().show()
-                erro == "cota" -> AvisoTv.rapido(this, getString(R.string.tx_resumo), getString(R.string.tx_cota_det), 6)
-                else -> AvisoTv.rapido(this, getString(R.string.tx_resumo), getString(R.string.tx_resumo_falhou), 5)
-            }
-        }
-    }
+    internal var achados: List<Int> = emptyList()
+    internal var noAchado = -1
 
     /** "Onde falaram de…?": acha as frases com todas as palavras e vai à primeira; ◀ ▶ andam entre as achadas. */
-    private fun buscarNaFala() {
+    internal fun buscarNaFala() {
         val campo = android.widget.EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_TEXT; isSingleLine = true; textSize = 20f }
         val moldura = FrameLayout(this).apply { setPaddingRelative(dpi(20), dpi(8), dpi(20), 0); addView(campo) }
         val d = CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(getString(R.string.tx_buscar)).setView(moldura)
