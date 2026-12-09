@@ -1,7 +1,7 @@
 package br.paulo.onetv.celular.telas
 
 import android.app.Application
-import androidx.test.core.app.ApplicationProvider
+import org.robolectric.RuntimeEnvironment
 import br.paulo.onetv.celular.ApiTv
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -24,7 +24,7 @@ import org.robolectric.shadows.ShadowToast
 @Config(sdk = [34])
 class SegundoPlanoTest {
     @Test fun blocoQueLancaNaoDerrubaEAvisa() {
-        val app = ApplicationProvider.getApplicationContext<Application>()
+        val app = RuntimeEnvironment.getApplication()
         ApiTv.iniciar(app)
         val soltas = AtomicInteger()
         val antes = Thread.getDefaultUncaughtExceptionHandler()
@@ -43,7 +43,7 @@ class SegundoPlanoTest {
     }
 
     @Test fun blocoQueFuncionaNaoAvisa() {
-        val app = ApplicationProvider.getApplicationContext<Application>()
+        val app = RuntimeEnvironment.getApplication()
         ApiTv.iniciar(app)
         var avisos = 0
         ApiTv.protegido({ }, { avisos++ })
