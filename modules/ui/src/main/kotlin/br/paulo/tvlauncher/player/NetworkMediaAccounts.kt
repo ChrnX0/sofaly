@@ -32,6 +32,8 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.MidiaRedeActivity
 import br.paulo.tvlauncher.abrirPainel
 import br.paulo.tvlauncher.campoTexto
+import br.paulo.tvlauncher.entrar
+import br.paulo.tvlauncher.erroLegivel
 import br.paulo.tvlauncher.formulario
 import br.paulo.tvlauncher.panel.entrar
 
