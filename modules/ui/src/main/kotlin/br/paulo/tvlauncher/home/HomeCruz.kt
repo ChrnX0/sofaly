@@ -1,10 +1,8 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
-import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
-import android.os.Bundle
 import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
@@ -18,8 +16,8 @@ import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.resources.R
 
 /** Os filhos virtuais da cruz para o leitor de tela (HomeCruz.anunciar). Fora do companion: CrossMeasuresTest compara as medidas dele. */
-private const val ID_A = 1
-private const val ID_B = 2
+internal const val ID_A = 1
+internal const val ID_B = 2
 
 /**
  * A tela inicial (a "barra única", [StripHome]): o estado (mundo e item em foco), as teclas e o TalkBack moram aqui; o
@@ -329,7 +327,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         avisarMudanca()
     }
 
-    private fun aplicar(t: CruzLogica.Tecla) {
+    internal fun aplicar(t: CruzLogica.Tecla) {
         val r = CruzLogica.passo(mapa, estado, t)
         if (r is CruzLogica.Resultado.Abrir) {
             aoSom?.invoke(SonsCruz.Som.ABRIR, categoriaAtual()?.cat)
@@ -434,11 +432,12 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
 
     private val leitor: AccessibilityManager? = ctx.getSystemService(AccessibilityManager::class.java)
     /** O rótulo de cada filho virtual (um evento atrasado do id velho ainda fala o texto dele). Índice = id. */
-    private val rotulos = arrayOfNulls<String>(3)
+    internal val rotulos = arrayOfNulls<String>(3)
     /** O filho que mostra o item de agora. */
-    private var vivo = ID_A
+    internal var vivo = ID_A
+        private set
     /** O filho com o foco de acessibilidade (View.NO_ID = nenhum). */
-    private var focoLeitor = View.NO_ID
+    internal var focoLeitor = View.NO_ID
     /** O rótulo de agora. Nunca na contentDescription do Android: gravar lá manda um TYPE_WINDOW_CONTENT_CHANGED. */
     private var rotuloAtual: String? = null
 
@@ -450,7 +449,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
      * Manda o foco de acessibilidade para o filho [id]. Pelos pais (não pelo AccessibilityManager direto): o ViewRootImpl
      * anota o foco virtual e pede ao [provedor] para soltar o filho anterior (aqui nada, [focoLeitor] já é o novo).
      */
-    private fun focarNoLeitor(id: Int) {
+    internal fun focarNoLeitor(id: Int) {
         val p = parent ?: return
         if (leitor?.isEnabled != true) return
         focoLeitor = id
@@ -463,55 +462,8 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         p.requestSendAccessibilityEvent(this, e)
     }
 
-    /** Os dois filhos virtuais da cruz (A e B): só o [vivo] aparece, com o tamanho da cruz e o rótulo de agora. */
-    private val provedor = object : AccessibilityNodeProvider() {
-        override fun createAccessibilityNodeInfo(id: Int): AccessibilityNodeInfo? {
-            if (id == HOST_VIEW_ID) {   // não chamar this@HomeCruz.createAccessibilityNodeInfo(): ele volta aqui
-                val h = AccessibilityNodeInfo.obtain(this@HomeCruz)
-                onInitializeAccessibilityNodeInfo(h)
-                h.contentDescription = null
-                h.addChild(this@HomeCruz, ID_A)
-                h.addChild(this@HomeCruz, ID_B)
-                return h
-            }
-            if (id != ID_A && id != ID_B) return null
-            val ativo = id == vivo
-            val n = AccessibilityNodeInfo.obtain(this@HomeCruz, id)
-            n.setParent(this@HomeCruz)
-            n.packageName = context.packageName
-            n.className = android.widget.Button::class.java.name
-            n.contentDescription = rotulos[id]
-            n.isEnabled = true
-            n.isVisibleToUser = ativo
-            n.isFocusable = ativo
-            n.isFocused = ativo && isFocused
-            n.isClickable = ativo
-            n.isAccessibilityFocused = id == focoLeitor
-            val r = Rect()
-            if (ativo) { val o = IntArray(2); getLocationOnScreen(o); r.set(o[0], o[1], o[0] + width, o[1] + height) }
-            @Suppress("DEPRECATION") n.setBoundsInParent(if (ativo) Rect(0, 0, width, height) else Rect())
-            n.setBoundsInScreen(r)
-            if (ativo) n.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
-            n.addAction(if (id == focoLeitor) AccessibilityNodeInfo.AccessibilityAction.ACTION_CLEAR_ACCESSIBILITY_FOCUS
-                else AccessibilityNodeInfo.AccessibilityAction.ACTION_ACCESSIBILITY_FOCUS)
-            return n
-        }
-
-        override fun performAction(id: Int, action: Int, args: Bundle?): Boolean = when {
-            id == HOST_VIEW_ID -> performAccessibilityAction(action, args)
-            action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS -> { if (focoLeitor != id) focarNoLeitor(id); true }
-            action == AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS -> if (focoLeitor == id) { focoLeitor = View.NO_ID; true } else false
-            action == AccessibilityNodeInfo.ACTION_CLICK && id == vivo -> { aplicar(CruzLogica.Tecla.OK); true }
-            else -> false
-        }
-
-        // Foco do controle = foco de acessibilidade, como nos Ajustes: o OK do TalkBack da TV compara os dois.
-        override fun findFocus(focus: Int): AccessibilityNodeInfo? = when (focus) {
-            AccessibilityNodeInfo.FOCUS_INPUT -> if (isFocused) createAccessibilityNodeInfo(vivo) else null
-            AccessibilityNodeInfo.FOCUS_ACCESSIBILITY -> if (focoLeitor != View.NO_ID) createAccessibilityNodeInfo(focoLeitor) else null
-            else -> null
-        }
-    }
+    /** Os dois filhos virtuais da cruz (A e B), em [HomeCruzReader]. */
+    private val provedor = HomeCruzReader(this)
 
     override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider = provedor
 
