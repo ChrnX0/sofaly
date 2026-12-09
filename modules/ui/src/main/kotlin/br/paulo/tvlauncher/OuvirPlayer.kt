@@ -56,7 +56,7 @@ internal fun OuvirServico.novoPlayer(url: String, fala: Boolean): ExoPlayer {
 }
 
 /** Texto de espera não vale (Radios.musicaUtil). Mudou: anota em "Já tocou" e mostra. */
-private fun OuvirServico.novoTitulo(partes: List<String>) {
+internal fun OuvirServico.novoTitulo(partes: List<String>) {
     val r = radio ?: return
     val t = partes.filter { Radios.musicaUtil(it, r.nome) }.distinct().joinToString(" · ")
     if (t != musica) {
