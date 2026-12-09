@@ -1,7 +1,7 @@
 // Painel em ru (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Не беспокоить во время фильмов: обычные уведомления ждут и возвращаются сводкой (будильник, дверной звонок и оповещения безопасности показываются всегда)",
+traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не беспокоить во время фильмов: обычные уведомления ждут и возвращаются сводкой (будильник, дверной звонок и оповещения безопасности показываются всегда)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Оповещение о звонке: показывает камеру поверх того, что идёт на экране, когда звонят в дверь (нужен Home Assistant)",
-"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Оповещение о незнакомце: показывает камеру поверх того, что идёт на экране, когда она видит чужого (нужен Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Оповещение о незнакомце: показывает камеру поверх того, что идёт на экране, когда она видит чужого (нужен Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Оповещение о сигнализации: показывает уведомление поверх того, что идёт на экране, когда срабатывает сигнализация (нужен Home Assistant)",
 "Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Датчик незнакомого человека (напр. binary_sensor.dver_chelovek)",
 "Alarme da casa (ex.: alarm_control_panel.casa)":"Сигнализация дома (напр. alarm_control_panel.dom)",

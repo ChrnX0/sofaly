@@ -1,7 +1,7 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"ห้ามรบกวนระหว่างดูหนัง: การแจ้งเตือนทั่วไปจะรอและกลับมาเป็นสรุป (นาฬิกาปลุก กริ่งประตู และการแจ้งเตือนความปลอดภัยจะแสดงเสมอ)",
+traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"ห้ามรบกวนระหว่างดูหนัง: การแจ้งเตือนทั่วไปจะรอและกลับมาเป็นสรุป (นาฬิกาปลุก กริ่งประตู และการแจ้งเตือนความปลอดภัยจะแสดงเสมอ)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"แจ้งเตือนกริ่งประตู: แสดงภาพกล้องทับสิ่งที่กำลังเล่นเมื่อกริ่งดัง (ต้องใช้ Home Assistant)",
-"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"แจ้งเตือนคนแปลกหน้า: แสดงภาพกล้องทับสิ่งที่กำลังเล่นเมื่อเห็นคนแปลกหน้า (ต้องใช้ Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"แจ้งเตือนคนแปลกหน้า: แสดงภาพกล้องทับสิ่งที่กำลังเล่นเมื่อเห็นคนแปลกหน้า (ต้องใช้ Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"แจ้งเตือนสัญญาณกันขโมยบ้าน: แสดงข้อความทับสิ่งที่กำลังเล่นเมื่อสัญญาณดัง (ต้องใช้ Home Assistant)",
 "Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"เซนเซอร์คนแปลกหน้า (เช่น binary_sensor.door_person)",
 "Alarme da casa (ex.: alarm_control_panel.casa)":"สัญญาณกันขโมยบ้าน (เช่น alarm_control_panel.home)",

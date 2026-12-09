@@ -1,7 +1,7 @@
 // Painel em id (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Jangan ganggu saat film: pemberitahuan biasa menunggu dan kembali dalam ringkasan (alarm, bel pintu, dan peringatan keamanan selalu tampil)",
+traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Jangan ganggu saat film: pemberitahuan biasa menunggu dan kembali dalam ringkasan (alarm, bel pintu, dan peringatan keamanan selalu tampil)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Peringatan bel pintu: menampilkan kamera di atas yang sedang diputar saat bel berbunyi (perlu Home Assistant)",
-"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Peringatan orang tak dikenal: menampilkan kamera di atas yang sedang diputar saat melihat orang asing (perlu Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Peringatan orang tak dikenal: menampilkan kamera di atas yang sedang diputar saat melihat orang asing (perlu Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Peringatan alarm rumah: menampilkan pemberitahuan di atas yang sedang diputar saat alarm berbunyi (perlu Home Assistant)",
 "Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Sensor orang tak dikenal (mis. binary_sensor.pintu_orang)",
 "Alarme da casa (ex.: alarm_control_panel.casa)":"Alarm rumah (mis. alarm_control_panel.rumah)",

@@ -1,7 +1,7 @@
 // Painel em fr (gerado; veja i18n.js). Chave = texto em português da tela.
-traduzirPainelCom({T:{"Não perturbe durante filme: avisos comuns esperam e voltam num resumo (alarme, campainha e segurança sempre aparecem)":"Ne pas déranger pendant les films : les avis ordinaires attendent et reviennent dans un résumé (réveil, sonnette et alertes de sécurité s’affichent toujours)",
+traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ne pas déranger pendant les films : les avis ordinaires attendent et reviennent dans un résumé (réveil, sonnette et alertes de sécurité s’affichent toujours)",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Alerte sonnette : affiche la caméra par-dessus ce qui passe quand on sonne (nécessite Home Assistant)",
-"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando ela vê um estranho (precisa do Home Assistant)":"Alerte personne inconnue : affiche la caméra par-dessus ce qui passe quand elle repère un inconnu (nécessite Home Assistant)",
+"Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Alerte personne inconnue : affiche la caméra par-dessus ce qui passe quand elle repère un inconnu (nécessite Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Alerte alarme de la maison : affiche un avis par-dessus ce qui passe quand l’alarme se déclenche (nécessite Home Assistant)",
 "Sensor de pessoa desconhecida (ex.: binary_sensor.porta_pessoa)":"Capteur de personne inconnue (ex. binary_sensor.porte_personne)",
 "Alarme da casa (ex.: alarm_control_panel.casa)":"Alarme de la maison (ex. alarm_control_panel.maison)",
