@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test de débit",
-      "Mesure la vitesse de votre internet en un geste, en mots simples. Le signal Wi-Fi et la latence sont dans Diagnostic.",
+      "Mesure la vitesse de votre internet en un geste, en mots simples. Le signal Wi-Fi et le temps de réponse sont dans Diagnostic.",
       "Paramètres › Système › Avancé › Réseau."
     ]
   },
