@@ -1,5 +1,8 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.explicaAcao
+import br.paulo.tvlauncher.rotuloModo
+import br.paulo.tvlauncher.tituloAcao
 import android.content.Intent
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.BloqueioCanaisActivity
