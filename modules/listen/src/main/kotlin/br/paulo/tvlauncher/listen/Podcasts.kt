@@ -95,7 +95,12 @@ object Podcasts {
 
     // ---------------------------------------------------------------- puro: posições
 
-    fun chave(feed: String, guid: String) = "$feed\u0001$guid"
+    /**
+     * Chave do episódio. O guid entra cortado em 300, o mesmo corte que [posicoesDeJsonOuNull] faz ao ler o arquivo:
+     * sem isso, um guid maior (alguns feeds usam a URL inteira) guardava a posição com um nome e, depois de reabrir,
+     * a busca pelo guid inteiro não achava mais: o episódio ouvido voltava como "novo" e perdia o "Continuar".
+     */
+    fun chave(feed: String, guid: String) = "$feed\u0001${guid.take(300)}"
 
     fun posicoesParaJson(m: Map<String, Posicao>): String = JSONArray().apply {
         m.values.forEach { p -> put(JSONObject().put("feed", p.feed).put("guid", p.guid).put("ms", p.ms).put("dur", p.durMs)
