@@ -33,6 +33,14 @@ class TvsActivity : Activity() {
         private const val TIPO_MDNS = "_tvlauncher._tcp."
         /** O "Compartilhar" que abriu esta tela já foi usado (a tela recriada não manda de novo). */
         private const val USOU_COMPARTILHADO = "usou_compartilhado"
+        /**
+         * Resultado do "Juntar TVs" que terminou sem tela na frente (girou, saiu da tela): a Activity nova mostra no onResume.
+         * Antes o aviso era descartado e a pessoa nunca soube se as TVs foram ligadas (caça 09/12/2026).
+         */
+        @Volatile private var avisoPendente: String? = null
+        @Volatile private var ativa: TvsActivity? = null
+        /** Só para teste: o aviso guardado vive no processo e passaria de um teste para o outro. */
+        internal fun esquecerAvisoPendente() { avisoPendente = null; ativa = null }
     }
 
     private val ui = Handler(Looper.getMainLooper())
@@ -71,12 +79,25 @@ class TvsActivity : Activity() {
         if (compartilhado != null && salvas.size == 1) { abrir(salvas[0]); finish(); return }
     }
 
-    override fun onResume() { super.onResume(); desenhar(); procurar() }
+    /** Diálogos abertos: dispensados no onDestroy, senão a recriação (girar) vaza a janela. */
+    private val abertos = mutableListOf<AlertDialog>()
+    private var naFrente = false
+    private fun AlertDialog.Builder.mostrar(): AlertDialog = show().also { abertos += it }
+
+    override fun onResume() {
+        super.onResume(); naFrente = true; ativa = this; desenhar(); procurar()
+        avisoPendente?.let { avisoPendente = null; avisar(it) }
+    }
+    override fun onDestroy() {
+        abertos.forEach { runCatching { it.dismiss() } }; abertos.clear()
+        if (ativa === this) ativa = null
+        super.onDestroy()
+    }
     override fun onSaveInstanceState(estado: Bundle) {
         super.onSaveInstanceState(estado)
         estado.putBoolean(USOU_COMPARTILHADO, compartilhado == null)
     }
-    override fun onPause() { parar(); super.onPause() }
+    override fun onPause() { naFrente = false; parar(); super.onPause() }
 
     private fun dp(v: Int) = Visual.dp(this, v)
 
@@ -114,7 +135,7 @@ class TvsActivity : Activity() {
                 AlertDialog.Builder(this).setTitle(nome).setMessage(R.string.cel_achada_explica)
                     .setPositiveButton(R.string.cel_ler_qr) { _, _ -> lerQr() }
                     .setNegativeButton(R.string.cel_abrir_pin) { _, _ -> abrir(Pareamento.Tv(nome, ip)) }
-                    .show()
+                    .mostrar()
             }, null))
         }
     }
@@ -147,20 +168,23 @@ class TvsActivity : Activity() {
                     val ra = RelayCelular.tv(app, a); val rb = RelayCelular.tv(app, b)
                     val m = if (ra != null && rb != null) RelayCelular.apresentar(ra, nomeA, rb, nomeB, System.currentTimeMillis()) else null
                     val ok = m != null && RelayCelular.enviar(app, a, m.first) && RelayCelular.enviar(app, b, m.second)
-                    runOnUiThread {
-                        if (!isDestroyed) avisar(getString(if (ok) R.string.cel_juntar_pronto else R.string.cel_juntar_falhou, nomeA, nomeB))
+                    val texto = app.getString(if (ok) R.string.cel_juntar_pronto else R.string.cel_juntar_falhou, nomeA, nomeB)
+                    ui.post {
+                        // A tela que pediu pode ter sido recriada: quem está na frente agora mostra; sem tela, fica para o próximo onResume.
+                        val alvo = ativa
+                        if (alvo != null && alvo.naFrente && !alvo.isDestroyed) alvo.avisar(texto) else avisoPendente = texto
                     }
                 }.start()
             }
-            .setNegativeButton(android.R.string.cancel, null).show()
+            .setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
-    private fun avisar(t: String) = AlertDialog.Builder(this).setMessage(t).setPositiveButton(android.R.string.ok, null).show()
+    private fun avisar(t: String) = AlertDialog.Builder(this).setMessage(t).setPositiveButton(android.R.string.ok, null).mostrar()
 
     private fun esquecer(tv: Pareamento.Tv) {
         AlertDialog.Builder(this).setTitle(tv.nome.ifEmpty { tv.ip }).setMessage(R.string.cel_esquecer_explica)
             .setPositiveButton(R.string.cel_esquecer) { _, _ -> Tvs.esquecer(this, tv); desenhar() }
-            .setNegativeButton(android.R.string.cancel, null).show()
+            .setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
     private fun abrir(tv: Pareamento.Tv, lido: Pareamento.Lido? = null) {
@@ -226,7 +250,7 @@ class TvsActivity : Activity() {
                 startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
             }
         } else d.setMessage(R.string.cel_camera_negada).setPositiveButton(R.string.cel_enviar_de_novo) { _, _ -> lerQr() }
-        d.show()
+        d.mostrar()
     }
 
     private fun abrirLeitor() {
@@ -242,7 +266,7 @@ class TvsActivity : Activity() {
         if (pedido != PEDIDO_QR || resultado != RESULT_OK) return
         val lido = Pareamento.ler(dados?.getStringExtra(Intents.Scan.RESULT))
         if (lido == null) {
-            AlertDialog.Builder(this).setMessage(R.string.cel_qr_invalido).setPositiveButton(android.R.string.ok, null).show()
+            AlertDialog.Builder(this).setMessage(R.string.cel_qr_invalido).setPositiveButton(android.R.string.ok, null).mostrar()
             return
         }
         val salvas = Tvs.lista(this)
@@ -291,8 +315,8 @@ class TvsActivity : Activity() {
                     // cria duas casas com o mesmo título na lista).
                     aoEscolher(Pareamento.casaDigitada(campo.text.toString(), casas, getString(R.string.cel_casa_padrao)))
                 }
-                .setNegativeButton(android.R.string.cancel, null).show()
-        }.setNegativeButton(android.R.string.cancel, null).show()
+                .setNegativeButton(android.R.string.cancel, null).mostrar()
+        }.setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
     /** Sem a busca na rede: o endereço da TV digitado à mão (só de rede doméstica) abre o painel com o PIN, como a TV achada. */
@@ -304,7 +328,7 @@ class TvsActivity : Activity() {
                 val ip = campo.text.toString().trim()
                 if (!Pareamento.privado(ip)) { avisar(getString(R.string.cel_ip_invalido)); return@setPositiveButton }
                 abrir(Pareamento.Tv("TV", ip))
-            }.setNegativeButton(android.R.string.cancel, null).show()
+            }.setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
     // ---------------------------------------------------------------- mDNS

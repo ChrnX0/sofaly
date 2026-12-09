@@ -60,6 +60,7 @@ class JoinTwoTvsTest {
 
     @Before fun preparar() {
         FakeKeystore.install()
+        TvsActivity.esquecerAvisoPendente()
         RelayCelular.resetCacheForTest()
         relay = FakeRelay()
         RelayCelular.server = "http://127.0.0.1:${relay.port}"
@@ -67,6 +68,7 @@ class JoinTwoTvsTest {
 
     @After fun parar() {
         TvFalsa.drenar()
+        TvsActivity.esquecerAvisoPendente()
         relay.stop()
         RelayCelular.server = "https://api.sofaly.tv"
         RelayCelular.resetCacheForTest()
@@ -344,6 +346,38 @@ class JoinTwoTvsTest {
         ShadowLooper.idleMainLooper()
         assertTrue("nenhum aviso numa tela destruída", ShadowAlertDialog.getLatestAlertDialog() === d)
     }
+
+    @Test fun girarATelaComOPedidoNoArNaoPerdeOResultado() {
+        // Caça 09/12/2026: o aviso era dado à Activity antiga (destruída) e descartado; a pessoa nunca sabia se ligou.
+        comRelay("Sala", "192.168.0.10", "aaaa0001")
+        comRelay("Praia", "10.0.0.20", "bbbb0002", casa = "Praia")
+        val segura = CountDownLatch(1)
+        relay.hold = segura
+        val c = abrirLista()
+        val d = abrirEscolha(c.get())
+        marcar(d, "Sala", "Praia")
+        val esperado = pronto(d, "Sala", "Praia")
+        ligar(d)
+        assertTrue(TvFalsa.esperar { relay.requests.isNotEmpty() })
+        c.recreate()
+        ShadowLooper.idleMainLooper()
+        segura.countDown()
+        assertTrue(TvFalsa.esperar(10_000) { relay.requests.size == 2 && relay.answered.get() == 2 })
+        assertTrue("o aviso do resultado não chegou à tela nova", TvFalsa.esperar(10_000) {
+            ShadowLooper.idleMainLooper(); ShadowAlertDialog.getLatestAlertDialog()?.let { it !== d && mensagem(it) == esperado } == true
+        })
+    }
+
+    @Test fun girarATelaFechaOsDialogosAbertosSemVazarJanela() {
+        comRelay("Sala", "192.168.0.10", "aaaa0001")
+        comRelay("Praia", "10.0.0.20", "bbbb0002", casa = "Praia")
+        val c = abrirLista()
+        val d = abrirEscolha(c.get())
+        assertTrue(d.isShowing)
+        c.recreate()
+        ShadowLooper.idleMainLooper()
+        assertFalse("o diálogo da tela antiga ficou aberto", d.isShowing)
+    }
 }
 
 /**
@@ -404,5 +438,4 @@ class FakeRelay {
         answered.incrementAndGet()
     }
 
-    fun stop() { runCatching { socket.close() }; pool.shutdownNow() }
-}
+    fun stop() { runCatching { socket.close() }; pool.shutdownNow() }}
