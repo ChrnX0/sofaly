@@ -271,7 +271,10 @@ class RequestScreensLeakTest {
         c.recreate(); esperar(300)
         r += "${t.simpleName}#3" to WeakReference(c.get())
         c.pause().stop().destroy()
-        esperar(100)
+        // O apagar da barra de rolagem (View.ScrollabilityCache, ~0,3-1,2 s) fica na fila da tela e a segura até rodar;
+        // no CI, junto com as outras telas, ainda estava lá na coleta (09/12/2026). Anda 10 s do relógio da fila: o que
+        // é do sistema e termina sozinho roda; o que segura a tela de verdade (post longo, ouvinte) continua aparecendo.
+        esperar(10_000)
         return r
     }
 }
