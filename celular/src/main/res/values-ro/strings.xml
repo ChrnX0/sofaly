@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">Derulare rapidă înainte</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
+    <string name="cel_ctrl_vol_menos_fala">Scade volumul</string>
+    <string name="cel_ctrl_vol_mais_fala">Crește volumul</string>
     <string name="cel_ctrl_mudo">Fără sunet</string>
     <string name="cel_ctrl_sem_tv">Televizorul nu a răspuns. Este pornit și în aceeași rețea?</string>
     <string name="cel_ctrl_fora">Trimis prin internet.</string>

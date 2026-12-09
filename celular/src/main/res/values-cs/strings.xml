@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">Přetočit vpřed</string>
     <string name="cel_ctrl_vol_menos">Hlas −</string>
     <string name="cel_ctrl_vol_mais">Hlas +</string>
+    <string name="cel_ctrl_vol_menos_fala">Ztišit</string>
+    <string name="cel_ctrl_vol_mais_fala">Zesílit</string>
     <string name="cel_ctrl_mudo">Ztlumit</string>
     <string name="cel_ctrl_sem_tv">Televize neodpověděla. Je zapnutá a ve stejné síti?</string>
     <string name="cel_ctrl_fora">Odesláno přes internet.</string>

@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">Kelaa eteenpäin</string>
     <string name="cel_ctrl_vol_menos">Ääni −</string>
     <string name="cel_ctrl_vol_mais">Ääni +</string>
+    <string name="cel_ctrl_vol_menos_fala">Äänenvoimakkuus alas</string>
+    <string name="cel_ctrl_vol_mais_fala">Äänenvoimakkuus ylös</string>
     <string name="cel_ctrl_mudo">Mykistä</string>
     <string name="cel_ctrl_sem_tv">Televisio ei vastannut. Onko se päällä ja samassa verkossa?</string>
     <string name="cel_ctrl_fora">Lähetetty internetin kautta.</string>

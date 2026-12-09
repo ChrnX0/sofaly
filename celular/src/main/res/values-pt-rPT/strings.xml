@@ -32,6 +32,8 @@
     <string name="cel_ctrl_avancar">Avançar</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
+    <string name="cel_ctrl_vol_menos_fala">Diminuir volume</string>
+    <string name="cel_ctrl_vol_mais_fala">Aumentar volume</string>
     <string name="cel_ctrl_mudo">Mudo</string>
     <string name="cel_ctrl_sem_tv">A TV não respondeu. Ela está ligada e na mesma rede?</string>
     <string name="cel_ctrl_fora">Enviado pela internet.</string>

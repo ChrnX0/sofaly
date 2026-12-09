@@ -32,6 +32,8 @@
     <string name="cel_ctrl_avancar">Fast-forward</string>
     <string name="cel_ctrl_vol_menos">Vol −</string>
     <string name="cel_ctrl_vol_mais">Vol +</string>
+    <string name="cel_ctrl_vol_menos_fala">Volume down</string>
+    <string name="cel_ctrl_vol_mais_fala">Volume up</string>
     <string name="cel_ctrl_mudo">Mute</string>
     <string name="cel_ctrl_sem_tv">The TV didn\'t answer. Is it on and on the same network?</string>
     <string name="cel_ctrl_fora">Sent over the internet.</string>

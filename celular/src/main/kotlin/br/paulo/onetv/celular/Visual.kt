@@ -6,6 +6,9 @@ import android.graphics.drawable.GradientDrawable
 import android.provider.Settings
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.View
+import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.Button
 import android.widget.TextView
 
 /**
@@ -103,6 +106,23 @@ object Visual {
         }
         isClickable = true; isFocusable = true
         setOnClickListener { acao() }
+        comoBotao(this)
+    }
+
+    /**
+     * O TalkBack só diz "botão" para quem se anuncia como botão; um TextView clicável fala só o texto e a pessoa não sabe
+     * que dá para tocar (Sofy, 09/12/2026). [acaoLonga] dá nome ao "segurar" (ex.: "Esquecer"), que sem nome o leitor
+     * anuncia só como "toque duas vezes e segure".
+     */
+    fun comoBotao(v: View, acaoLonga: CharSequence? = null) {
+        v.accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = Button::class.java.name
+                if (acaoLonga != null) info.addAction(
+                    AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, acaoLonga))
+            }
+        }
     }
 
     fun cartao(ctx: Context) = GradientDrawable().apply {

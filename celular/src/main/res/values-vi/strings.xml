@@ -31,6 +31,8 @@
     <string name="cel_ctrl_avancar">Tua nhanh</string>
     <string name="cel_ctrl_vol_menos">Âm lượng −</string>
     <string name="cel_ctrl_vol_mais">Âm lượng +</string>
+    <string name="cel_ctrl_vol_menos_fala">Giảm âm lượng</string>
+    <string name="cel_ctrl_vol_mais_fala">Tăng âm lượng</string>
     <string name="cel_ctrl_mudo">Tắt tiếng</string>
     <string name="cel_ctrl_sem_tv">TV không trả lời. TV đã bật và cùng mạng chưa?</string>
     <string name="cel_ctrl_fora">Đã gửi qua internet.</string>
