@@ -30,6 +30,7 @@ async function carregarStorage() {
   const status = $('statusStorage');
   let r;
   try { r = await chamar('GET', '/api/storage'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  if (!r || typeof r.shell !== 'boolean') { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   if (!r.shell) { mostrar(status, 'Precisa do shell próprio da TV (Configurações > Avançado).'); return; }
   $('storageTv').textContent = `Memória da TV: ${tamanhoLegivel(r.livreTv)} livres de ${tamanhoLegivel(r.totalTv)}`;
   if (r.tarefa) mostrar(status, 'A TV está trabalhando nisso. Pode levar alguns minutos.');

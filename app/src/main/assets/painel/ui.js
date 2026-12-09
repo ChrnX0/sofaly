@@ -155,7 +155,7 @@ async function carregarPoderes() {
   try {
     const r = await fetch('/api/primeira/poderes', { headers: { 'X-Painel': '1' }, credentials: 'same-origin', cache: 'no-store' });
     if (!r.ok) throw new Error(String(r.status));
-    e = await r.json();
+    e = (await r.json()) || {};
   } catch (_) { linha.hidden = true; return; }
   const faltam = PODERES_TV.filter((p) => !e[p.chave]);
   // "Caiu" é acessibilidade ou shell (ligam e caem sozinhos, por atualização ou reinício). Sem dono é escolha da casa:

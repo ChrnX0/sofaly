@@ -17,6 +17,7 @@ async function carregarEmprestimo() {
   mostrar(status, '');
   let r;
   try { r = await chamar('GET', '/api/shizuku'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  if (faltaLista(r, 'apps')) { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   const parado = r.parado !== 'NAO' ? ' ' + (PARADO_EMPRESTIMO[r.parado] || '') : '';
   $('estadoEmprestimo').textContent = `Modo: ${MODOS_EMPRESTIMO[r.modo] || r.modo}. ` +
     (r.rodando ? 'Rodando agora.' : 'Parado agora.') + parado;
@@ -66,6 +67,7 @@ async function carregarDono() {
   mostrar(status, '');
   let r;
   try { r = await chamar('GET', '/api/dono'); } catch (e) { mostrar(status, textoErro(e)); return; }
+  if (faltaLista(r, 'apps')) { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   $('estadoDono').textContent = r.parado === 'NAO' ? 'Ligado.' : (PARADO_DONO[r.parado] || 'Desligado.');
   lista.replaceChildren();
   if (!r.apps.length) {
