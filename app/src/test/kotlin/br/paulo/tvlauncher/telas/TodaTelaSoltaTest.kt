@@ -98,6 +98,7 @@ class TodaTelaSoltaTest {
         QuemSegura.limparGuardasDoRobolectric()
         soltarVigiasDeArquivo()
         esquecerCaixasFechadas()
+        tirarFadesDeRolagem()
         repeat(4) { System.gc(); System.runFinalization(); esperar(200); Thread.sleep(100) }
         val presas = refs.filter { it.second.get() != null }.map { it.first }
         val classesPresas = presas.map { it.substringBefore('#') }.distinct()
@@ -145,5 +146,30 @@ class TodaTelaSoltaTest {
         val sombra = ultima.get(null) ?: return
         val real = sombra.javaClass.getDeclaredField("realDialog").apply { isAccessible = true }.get(sombra) as? android.app.Dialog
         if (real?.isShowing != true) ultima.set(null, null)
+    }
+
+    /**
+     * Ao rolar, a View agenda o esmaecer da barra de rolagem (View.ScrollabilityCache) para "daqui a pouco" no relógio de
+     * animação. Na CI esse relógio do Robolectric ficou à frente do relógio da fila (o mesmo processo já rodou outras
+     * telas), a mensagem nunca venceu e segurou a ScrollView e a tela (AjudaActivity, CalendarioActivity...). No Android a
+     * mensagem roda em ~1 s e solta tudo; aqui ela sai da fila antes da coleta.
+     */
+    private fun tirarFadesDeRolagem() {
+        val fila = android.os.Looper.getMainLooper().queue
+        val cabeca = android.os.MessageQueue::class.java.getDeclaredField("mMessages").apply { isAccessible = true }
+        val prox = android.os.Message::class.java.getDeclaredField("next").apply { isAccessible = true }
+        val alvo = android.os.Message::class.java.getDeclaredField("target").apply { isAccessible = true }
+        val tarefa = android.os.Message::class.java.getDeclaredField("callback").apply { isAccessible = true }
+        val tirar = mutableListOf<Pair<android.os.Handler, Runnable>>()
+        synchronized(fila) {
+            var m = cabeca.get(fila) as android.os.Message?
+            while (m != null) {
+                val r = tarefa.get(m) as Runnable?
+                val h = alvo.get(m) as android.os.Handler?
+                if (r != null && h != null && r.javaClass.name == "android.view.View\$ScrollabilityCache") tirar += h to r
+                m = prox.get(m) as android.os.Message?
+            }
+        }
+        tirar.forEach { (h, r) -> h.removeCallbacks(r) }
     }
 }
