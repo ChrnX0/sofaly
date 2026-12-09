@@ -88,6 +88,7 @@
     <string name="cel_ctrl_esquerda">Venstre</string>
     <string name="cel_ctrl_direita">Højre</string>
     <string name="cel_ctrl_selecionar">Vælg</string>
+    <string name="cel_ctrl_menu">Menu</string>
     <string name="cel_ctrl_apps">Apps</string>
     <string name="cel_apps_buscar">Søg efter apps</string>
     <string name="cel_apps_carregando">Indlæser…</string>

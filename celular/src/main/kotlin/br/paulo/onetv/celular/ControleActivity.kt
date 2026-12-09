@@ -15,8 +15,10 @@ import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
+import android.widget.Button
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -38,6 +40,12 @@ class ControleActivity : Activity() {
         const val EXTRA_CHAVE = "chave"
         private const val PERGUNTAR_MS = 2_000L
         private const val TECLADO_ABERTO = "teclado_aberto"
+        /** As 4 setas da área de deslizar como ações do leitor de tela: id da ação -> (nome falado, tecla). */
+        private val ACOES_DA_AREA: Map<Int, Pair<Int, String>> = mapOf(
+            R.id.acao_area_cima to (R.string.cel_ctrl_cima to "cima"),
+            R.id.acao_area_baixo to (R.string.cel_ctrl_baixo to "baixo"),
+            R.id.acao_area_esquerda to (R.string.cel_ctrl_esquerda to "esquerda"),
+            R.id.acao_area_direita to (R.string.cel_ctrl_direita to "direita"))
     }
 
     private val ui = Handler(Looper.getMainLooper())
@@ -248,6 +256,27 @@ class ControleActivity : Activity() {
             }
             if (e.action == MotionEvent.ACTION_UP) v.performClick()
             gestos.onTouchEvent(e)
+        }
+        // Com o leitor de tela ligado, o TalkBack toma o deslizar e o segurar para ele: a área ficava muda ("Deslize ou
+        // toque aqui" e nada acontecia). Cada gesto vira uma ação do leitor (menu de ações / dois toques), que manda a
+        // mesma tecla do gesto (Sofy, 09/12/2026).
+        accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = Button::class.java.name
+                info.addAction(AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_CLICK, getString(R.string.cel_ctrl_selecionar)))
+                info.addAction(AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, getString(R.string.cel_ctrl_menu)))
+                for ((id, par) in ACOES_DA_AREA) info.addAction(AccessibilityNodeInfo.AccessibilityAction(id, getString(par.first)))
+            }
+            override fun performAccessibilityAction(host: View, action: Int, args: Bundle?): Boolean {
+                val nome = when (action) {
+                    AccessibilityNodeInfo.ACTION_CLICK -> "ok"
+                    AccessibilityNodeInfo.ACTION_LONG_CLICK -> "menu"
+                    else -> ACOES_DA_AREA[action]?.second
+                } ?: return super.performAccessibilityAction(host, action, args)
+                tecla(nome, host)
+                return true
+            }
         }
     }
 

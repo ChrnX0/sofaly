@@ -297,7 +297,8 @@ class TvsActivity : Activity() {
 
     /** Sem a busca na rede: o endereço da TV digitado à mão (só de rede doméstica) abre o painel com o PIN, como a TV achada. */
     private fun digitarIp() {
-        val campo = android.widget.EditText(this).apply { hint = "192.168.1.20"; isSingleLine = true; inputType = android.text.InputType.TYPE_CLASS_PHONE }
+        // O hint é só um exemplo de endereço: sem nome o leitor de tela lia "192.168.1.20" como se fosse o rótulo do campo.
+        val campo = android.widget.EditText(this).apply { hint = "192.168.1.20"; contentDescription = getString(R.string.cel_digitar_ip); isSingleLine = true; inputType = android.text.InputType.TYPE_CLASS_PHONE }
         AlertDialog.Builder(this).setTitle(R.string.cel_digitar_ip).setView(campo)
             .setPositiveButton(R.string.cel_abrir_pin) { _, _ ->
                 val ip = campo.text.toString().trim()

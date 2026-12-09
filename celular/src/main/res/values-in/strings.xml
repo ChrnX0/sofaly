@@ -84,6 +84,7 @@
     <string name="cel_ctrl_esquerda">Kiri</string>
     <string name="cel_ctrl_direita">Kanan</string>
     <string name="cel_ctrl_selecionar">Pilih</string>
+    <string name="cel_ctrl_menu">Menu</string>
     <string name="cel_ctrl_apps">Aplikasi</string>
     <string name="cel_apps_buscar">Cari aplikasi</string>
     <string name="cel_apps_carregando">Memuat…</string>

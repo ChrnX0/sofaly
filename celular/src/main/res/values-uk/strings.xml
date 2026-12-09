@@ -88,6 +88,7 @@
     <string name="cel_ctrl_esquerda">Ліворуч</string>
     <string name="cel_ctrl_direita">Праворуч</string>
     <string name="cel_ctrl_selecionar">Вибрати</string>
+    <string name="cel_ctrl_menu">Меню</string>
     <string name="cel_ctrl_apps">Застосунки</string>
     <string name="cel_apps_buscar">Пошук застосунків</string>
     <string name="cel_apps_carregando">Завантаження…</string>
