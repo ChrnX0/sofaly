@@ -103,8 +103,9 @@ HomeCrossBuild.kt letra 2
 HomeScreenBuild.kt letra 2
 HomeScreenBuild.kt caixa 1
 MainActivity.kt titulo 1
-MidiaRedeActivity.kt letra 3
+MidiaRedeActivity.kt letra 2
 NetworkMediaAccounts.kt letra 8
+NetworkMediaPanels.kt letra 1
 NotificacaoAvisoActivity.kt titulo 1
 LendRequestCard.kt letra 3
 ListWithSheet.kt letra 1
