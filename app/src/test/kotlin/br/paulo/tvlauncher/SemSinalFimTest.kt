@@ -24,7 +24,7 @@ class SemSinalFimTest {
         assertEquals(Destino.Ficar, SemSinalFim.decidir("1", "2", ultimoLiberado = true, aindaSemSinal = false))
 
     @Test fun osDoisFinaisDoErroChamamAEspera() {
-        val src = CodeSource.file("PlayerActivity.kt").readText()
+        val src = CodeSource.file("PlayerLiveEvents.kt").readText()
         assertEquals("os dois finais de 'sem sinal' agendam a saída", 2, Regex("depoisDoSemSinal\\(c\\)").findAll(src).count())
         assertTrue("só um canal que tocou vira destino", src.contains("if (arquivo == null && !deGravacao) ultimoQueToca = atual"))
     }

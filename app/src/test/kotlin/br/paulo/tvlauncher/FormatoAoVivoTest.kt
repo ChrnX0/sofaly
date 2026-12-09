@@ -56,7 +56,7 @@ class FormatoAoVivoTest {
 
     @Test fun aTelaTrocaDeFormatoNoPrimeiro403_umaVezPorCanal_eToca_oFormatoAnotado() {
         val f = CodeSource.file("PlayerActivity.kt").readText()
-        val erro = f.substringAfter("override fun onPlayerError(").substringBefore("// Mesmo canal em outra variante")
+        val erro = CodeSource.file("PlayerLiveEvents.kt").readText().substringAfter("override fun onPlayerError(").substringBefore("// Mesmo canal em outra variante")
         assertTrue(erro.contains("FormatoAoVivo.paraHls("))
         assertTrue("uma vez por canal", erro.contains("hlsTentado.add(c.id)"))
         assertTrue("anota o servidor", erro.contains("FormatoAoVivo.lembrarHls("))
@@ -85,7 +85,7 @@ class FormatoAoVivoTest {
 
     @Test fun aTelaToca_deNovoComoTs_quandoOM3u8NaoTemCabecalho() {
         val f = CodeSource.file("PlayerActivity.kt").readText()
-        val erro = f.substringAfter("override fun onPlayerError(").substringBefore("// Mesmo canal em outra variante")
+        val erro = CodeSource.file("PlayerLiveEvents.kt").readText().substringAfter("override fun onPlayerError(").substringBefore("// Mesmo canal em outra variante")
         assertTrue(erro.contains("FormatoAoVivo.cabecalhoNaoEHls(erro)"))
         assertTrue("antes da regra do 403", erro.indexOf("cabecalhoNaoEHls") < erro.indexOf("LiveRecusa.recusa("))
         assertTrue("uma vez por servidor", erro.contains("!FormatoAoVivo.tsDireto("))
@@ -102,7 +102,7 @@ class FormatoAoVivoTest {
         val erro = RuntimeException("x", IllegalStateException("None of the available extractors (a, b) could read the stream."))
         assertTrue(FormatoAoVivo.extratorNaoLe(erro))
         assertFalse(FormatoAoVivo.extratorNaoLe(RuntimeException("timeout")))
-        val f = CodeSource.file("PlayerActivity.kt").readText()
-        assertTrue(f.contains("esquecerTsDireto(this@PlayerActivity, aberto)"))
+        val f = CodeSource.file("PlayerLiveEvents.kt").readText()
+        assertTrue(f.contains("esquecerTsDireto(this@ouvinteDoPlayer, aberto)"))
     }
 }

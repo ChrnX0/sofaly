@@ -6,7 +6,6 @@ import br.paulo.tvlauncher.player.lembrarRecente
 import br.paulo.tvlauncher.player.LiveLoadPolicy
 import br.paulo.tvlauncher.player.FormatoAoVivo
 import br.paulo.tvlauncher.player.LiveRecusa
-import br.paulo.tvlauncher.player.VodLoadPolicy
 import br.paulo.tvlauncher.player.tocarArquivo
 import br.paulo.tvlauncher.player.voltarAoVivo
 import br.paulo.tvlauncher.cast.CastPlan
@@ -30,7 +29,6 @@ import android.widget.TextView
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.MimeTypes
-import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
@@ -40,8 +38,6 @@ import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.family.RetrospectivaAno
 import br.paulo.tvlauncher.input.AvancoSegurado
 import br.paulo.tvlauncher.input.EfeitosSom
-import br.paulo.tvlauncher.observer.MedidasTv
-import br.paulo.tvlauncher.observer.Placar
 import br.paulo.tvlauncher.player.BarraTempo
 import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.FonteGravacao
@@ -71,11 +67,9 @@ import br.paulo.tvlauncher.settings.Fontes
 import br.paulo.tvlauncher.player.Gravacoes
 import br.paulo.tvlauncher.player.JuntoNoPlayer
 import br.paulo.tvlauncher.player.atualizarInfo
-import br.paulo.tvlauncher.player.avisarFalha
 import br.paulo.tvlauncher.player.carregar
 import br.paulo.tvlauncher.player.conflitoGravacao
 import br.paulo.tvlauncher.player.continuarPausa
-import br.paulo.tvlauncher.player.fimDoArquivo
 import br.paulo.tvlauncher.player.juntoCanal
 import br.paulo.tvlauncher.player.montarInfo
 import br.paulo.tvlauncher.player.opcoes
@@ -91,12 +85,9 @@ import br.paulo.tvlauncher.player.confirmarNumero
 import br.paulo.tvlauncher.player.digitar
 import br.paulo.tvlauncher.player.emCurso
 import br.paulo.tvlauncher.player.escolherNaLista
-import br.paulo.tvlauncher.player.explicarSemSinal
-import br.paulo.tvlauncher.player.depoisDoSemSinal
 import br.paulo.tvlauncher.player.previa
 import br.paulo.tvlauncher.player.refiltrar
 import br.paulo.tvlauncher.player.travou
-import br.paulo.tvlauncher.player.trocarPorReserva
 import br.paulo.tvlauncher.player.variante
 import br.paulo.tvlauncher.player.zapear
 
@@ -123,7 +114,7 @@ class PlayerActivity : Activity() {
     override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(CrossProcessPrefs.wrap(base))
     companion object {
         /** Elevação 20.4: o cronômetro da instalação só é conferido uma vez por processo (o arquivo decide o resto). */
-        @Volatile private var instalacaoConferida = false
+        @Volatile internal var instalacaoConferida = false
         const val EXTRA_CANAL = TvScreens.PLAYER_EXTRA_CHANNEL   // id do canal para abrir (vazio = o último assistido)
         const val EXTRA_CANAL_NOME = "canal_nome"   // nome normalizado (JuntoRegras.normalizarCanal), vindo de outra TV da casa
         internal const val ESCONDER_INFO_MS = 5_000L
@@ -144,7 +135,7 @@ class PlayerActivity : Activity() {
     internal var atual: Canal? = null
     internal var ultimoQueToca: Canal? = null   // o último canal que chegou a tocar nesta tela (SemSinalFim: para onde ir quando outro cai)
     private var anterior: Canal? = null
-    private var tentativas = 0
+    internal var tentativas = 0
     /** Elevação 5.2: ids e endereços que já caíram nesta sequência de reservas (zera quando a pessoa troca de canal). */
     internal val reservaTentados = HashSet<String>()
     internal var trocandoPorReserva = false
@@ -166,13 +157,13 @@ class PlayerActivity : Activity() {
     internal var familias = VariantesCanal.Grupos(emptyList(), emptyMap(), emptyMap())
     internal var tocando: Canal? = null   // o que está tocando: a [atual] com o endereço da variante escolhida
     internal var nivelTocando: VariantesCanal.Nivel? = null
-    private val tentadas = HashSet<String>()
-    private val hlsTentado = HashSet<String>()   // canais que já trocaram de .ts para .m3u8 depois da recusa (FormatoAoVivo)
-    private val tsTentado = HashSet<String>()   // canais que já passaram pelo vai-e-volta m3u8 <-> TS (FormatoAoVivo.tsDireto)
-    private val recusaTentada = HashSet<String>()   // canais que já tiveram a nova tentativa depois de um 401/403 (LiveRecusa)   // endereços que já falharam neste canal (erro): pula para outra variante
+    internal val tentadas = HashSet<String>()
+    internal val hlsTentado = HashSet<String>()   // canais que já trocaram de .ts para .m3u8 depois da recusa (FormatoAoVivo)
+    internal val tsTentado = HashSet<String>()   // canais que já passaram pelo vai-e-volta m3u8 <-> TS (FormatoAoVivo.tsDireto)
+    internal val recusaTentada = HashSet<String>()   // canais que já tiveram a nova tentativa depois de um 401/403 (LiveRecusa)   // endereços que já falharam neste canal (erro): pula para outra variante
     internal val travadas = QualidadeAuto.Travadas()
-    private var jaTocou = false   // o canal já chegou a tocar (só depois disso uma espera conta como travada)
-    private var travouEm = 0L     // quando começou a travada de agora (0 = não está travado)
+    internal var jaTocou = false   // o canal já chegou a tocar (só depois disso uma espera conta como travada)
+    internal var travouEm = 0L     // quando começou a travada de agora (0 = não está travado)
     internal val nivelDaTela by lazy {
         val modos = runCatching { @Suppress("DEPRECATION") windowManager.defaultDisplay.supportedModes }.getOrNull()
         QualidadeAuto.nivelDaTela(modos?.maxOfOrNull { minOf(it.physicalHeight, it.physicalWidth) } ?: 0)
@@ -204,7 +195,7 @@ class PlayerActivity : Activity() {
     internal lateinit var infoNumero: TextView
     internal lateinit var infoLogo: android.widget.ImageView   // elevação 5.1: o logo aparece no instante da tecla
     /** Elevação 5.1 (placar, pilar 2): tecla até o primeiro quadro do canal. */
-    private val cronCanal = Cronometros.TrocaCanal()
+    internal val cronCanal = Cronometros.TrocaCanal()
     internal lateinit var infoTitulo: TextView
     internal lateinit var infoLinha: TextView
     internal lateinit var infoHora: TextView
@@ -214,7 +205,7 @@ class PlayerActivity : Activity() {
     internal lateinit var lista: PlayerListaTela
     internal lateinit var grade: PlayerGradeView
     internal lateinit var numero: TextView
-    private lateinit var aviso: TextView
+    internal lateinit var aviso: TextView
     private lateinit var seloGravando: TextView   // "● GRAVANDO até 22:05" fixo no canto enquanto grava este canal
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -429,7 +420,7 @@ class PlayerActivity : Activity() {
      * viva, que reiniciava o A que já tocava (e, na recusa, repetia o pedido ao provedor sem esperar).
      */
     private var novaTentativa: Runnable? = null
-    private fun agendarNovaTentativa(ms: Long, acao: () -> Unit) {
+    internal fun agendarNovaTentativa(ms: Long, acao: () -> Unit) {
         cancelarNovaTentativa()
         val r = Runnable { novaTentativa = null; acao() }
         novaTentativa = r
@@ -481,145 +472,11 @@ class PlayerActivity : Activity() {
         p.playWhenReady = true
     }
 
-    private val ouvinte = object : Player.Listener {
-        /**
-         * O ExoPlayer parou sozinho: fone caiu (HeadphonesRules) ou outro app tomou o som de vez. Entra na pausa do ao
-         * vivo, como a tecla: o selo aparece, play/pause continua de onde parou e a memória solta no teto (revisão do #770).
-         */
-        override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-            // Programa de volta (arquivo): a pausa comum do ExoPlayer basta, e a retomada dele não passa pela pausa ao
-            // vivo (o pausaEstourou pararia o programa em até 2 min; revisão do #773). Mesmo filtro da tecla (teclaPausa).
-            if (playWhenReady || pausa.pausado || arquivo != null) return
-            if (reason != Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY &&
-                reason != Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS) return
-            val p = player ?: return
-            tela.removeCallbacks(pausaEstourou)
-            tela.postDelayed(pausaEstourou, pausa.pausar(p))
-            mostrarInfo()
-        }
-        override fun onPlaybackStateChanged(estado: Int) {
-            player?.let { tunel.onState(it, estado) }
-            when (estado) {
-                Player.STATE_READY -> {
-                    tentativas = 0; recusaTentada.clear(); if (android.os.SystemClock.elapsedRealtime() >= avisoReservaAte) esconderAviso()
-                    tela.removeCallbacks(travadaLonga)
-                    jaTocou = true
-                    if (arquivo == null && !deGravacao) ultimoQueToca = atual
-                    // Por último: se a travada fizer descer de qualidade, o tocar() novo zera o jaTocou de novo.
-                    if (travouEm > 0) { val dur = android.os.SystemClock.elapsedRealtime() - travouEm; travouEm = 0L; travou(dur) }
-                }
-                Player.STATE_BUFFERING -> {
-                    if (aviso.visibility != View.VISIBLE) tela.postDelayed(avisoCarregando, 1_500)
-                    // Já estava tocando e parou para carregar: é uma travada (conta para baixar a qualidade).
-                    if (jaTocou && travouEm == 0L && !pausa.ativa && arquivo == null && !deGravacao) {
-                        travouEm = android.os.SystemClock.elapsedRealtime()
-                        tela.postDelayed(travadaLonga, QualidadeAuto.TRAVADA_LONGA_MS)
-                    }
-                }
-                Player.STATE_ENDED -> if (arquivo != null) fimDoArquivo()
-                else -> {}
-            }
-        }
-
-        override fun onRenderedFirstFrame() {
-            // Placar (elevação 5.1 e 20.4): só o ao vivo conta (o passado do TV de volta é outra conversa com o servidor).
-            if (arquivo != null) { cronCanal.cancelar(); return }
-            val ms = cronCanal.primeiroQuadro(atual?.id, android.os.SystemClock.elapsedRealtime()) ?: return
-            MedidasTv.anotar(this@PlayerActivity, Placar.Chave.CANAL, ms)
-            if (!instalacaoConferida) { instalacaoConferida = true; MedidasTv.primeiroCanalTocou(this@PlayerActivity) }
-        }
-
-        override fun onVideoSizeChanged(v: androidx.media3.common.VideoSize) {
-            tamanhoVideo = v
-            // A resolução que chegou de verdade: o "4K" do nome pode ser 1080 (ou o "SD", 720). Fica lembrada.
-            val t = tocando
-            if (t != null && arquivo == null && !deGravacao && familias.variantes.containsKey(t.id)) QualidadeAuto.nivelPelaAltura(v.height)?.let { n ->
-                nivelTocando = n
-                val app = applicationContext; val url = t.url
-                gravar { QualidadeTv.definirReal(app, url, n) }
-            }
-            PlayerImagem.aplicar(video, modoImagem, v.width, v.height, v.pixelWidthHeightRatio)
-        }
-
-        override fun onPlayerError(erro: PlaybackException) {
-            val p = player ?: return
-            if (tunel.onError(p, erro.errorCode, erro.errorCodeName)) return   // era o túnel: já seguiu no modo comum
-            // Ficou para trás na janela ao vivo (rede engasgou): pula para o "agora" sem incomodar ninguém.
-            if (erro.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
-                if (!pausa.ativa && arquivo == null && travou(QualidadeAuto.TRAVADA_LONGA_MS)) return   // a rede não acompanha: desceu
-                if (pausa.ativa) { pausa.descartar(); p.playWhenReady = true; mostrarAvisoBreve(getString(R.string.pausa_voltou)) }   // perdeu o atraso
-                p.seekToDefaultPosition(); p.prepare(); return
-            }
-            val c = atual ?: return
-            // O .m3u8 chegou mas não é playlist (o proxy manda MPEG-TS direto): lembra o servidor e toca de novo como TS.
-            val aberto = FormatoAoVivo.aplicar(this@PlayerActivity, tocando?.url ?: c.url)
-            if (arquivo == null && !deGravacao && PlayerEngine.isHls(aberto) &&
-                FormatoAoVivo.cabecalhoNaoEHls(erro) && !FormatoAoVivo.tsDireto(this@PlayerActivity, aberto) && tsTentado.add(c.id + "|ts")) {
-                FormatoAoVivo.lembrarTsDireto(this@PlayerActivity, aberto)
-                tocar(c, aberto)
-                return
-            }
-            // Aberto como TS e nenhum extrator leu: o servidor entrega playlist (ou lixo), não TS. Desfaz a anotação e volta
-            // ao .m3u8, uma vez por canal (Sala, 08/12/2026: a anotação errada deixava o servidor inteiro sem sinal).
-            if (arquivo == null && !deGravacao && PlayerEngine.isHls(aberto) && FormatoAoVivo.extratorNaoLe(erro) &&
-                FormatoAoVivo.tsDireto(this@PlayerActivity, aberto) && tsTentado.add(c.id + "|hls")) {
-                FormatoAoVivo.esquecerTsDireto(this@PlayerActivity, aberto)
-                tocar(c, aberto)
-                return
-            }
-            // O provedor recusou (401/403/512): pedir de novo logo agrava o bloqueio. Para, libera a conexão e tenta UMA vez
-            // depois de 60 s; a segunda recusa encerra com o aviso. Sem variantes nem reserva (é a mesma conta).
-            if (arquivo == null && !deGravacao && LiveRecusa.recusa(VodLoadPolicy.httpStatus(erro))) {
-                p.stop()
-                // Provedor que recusa o .ts (403) mas atende o .m3u8 (Sala, 07/12): troca de formato, uma vez por canal, e
-                // anota o servidor para os outros canais já abrirem em HLS. É outro endereço, não um pedido repetido.
-                val hls = FormatoAoVivo.paraHls(FormatoAoVivo.aplicar(this@PlayerActivity, tocando?.url ?: c.url))
-                if (hls != null && hlsTentado.add(c.id)) {
-                    FormatoAoVivo.lembrarHls(this@PlayerActivity, c.url)
-                    tocar(c, hls)
-                    return
-                }
-                if (LiveRecusa.tentarDeNovo(c.id, recusaTentada)) {
-                    mostrarAviso(getString(R.string.player_tentando, c.numero))
-                    agendarNovaTentativa(LiveRecusa.ESPERA_MS) { if (atual?.id == c.id && arquivo == null) { tentadas.clear(); tocar(variante(c)) } }
-                } else {
-                    cronCanal.cancelar()
-                    mostrarAviso(getString(R.string.player_sem_sinal, c.numero))
-                    avisarFalha(c, erro)
-                    explicarSemSinal(c)
-                    depoisDoSemSinal(c)
-                }
-                return
-            }
-            // Mesmo canal em outra variante: tenta a próxima antes de esperar (o "4K" fora do ar não deixa sem canal).
-            if (arquivo == null && !deGravacao) {
-                tocando?.let { tentadas += it.url }
-                val outra = variante(c, tentadas)
-                if (outra.url !in tentadas) { tocar(outra); return }
-            }
-            if (tentativas < 3) {
-                tentativas++
-                mostrarAviso(getString(R.string.player_tentando, c.numero))
-                val prog = arquivo
-                agendarNovaTentativa(2_000L shl (tentativas - 1)) {   // 2, 4, 8 s
-                    if (atual?.id != c.id || arquivo !== prog) return@agendarNovaTentativa
-                    if (prog != null) tocarArquivo(prog, p.currentPosition) else { tentadas.clear(); tocar(variante(c)) }
-                }
-            } else if (trocarPorReserva(c)) {
-                return
-            } else {
-                cronCanal.cancelar()
-                mostrarAviso(getString(R.string.player_sem_sinal, c.numero))
-                avisarFalha(c, erro)
-                explicarSemSinal(c)
-                depoisDoSemSinal(c)
-            }
-        }
-    }
+    private val ouvinte = ouvinteDoPlayer()
 
     // ---------------------------------------------------------------- qualidade automática (18/11/2026)
 
-    private val travadaLonga = Runnable {
+    internal val travadaLonga = Runnable {
         if (travouEm > 0 && player?.playbackState == Player.STATE_BUFFERING) { travouEm = 0L; travou(QualidadeAuto.TRAVADA_LONGA_MS) }
     }
 
@@ -634,7 +491,7 @@ class PlayerActivity : Activity() {
     internal var falhaAvisadaEm: String? = null
     internal var caixaFalha: br.paulo.tvlauncher.CaixaTv.Janela? = null   // a caixa "Este canal não está chegando" (SemSinalFim fecha antes de trocar)
 
-    private val avisoCarregando = Runnable {
+    internal val avisoCarregando = Runnable {
         if (player?.playbackState == Player.STATE_BUFFERING && !lista.aberta && !grade.aberta) mostrarAviso(getString(R.string.player_carregando_canal))
     }
 
@@ -812,7 +669,7 @@ class PlayerActivity : Activity() {
     internal var tamanhoVideo: androidx.media3.common.VideoSize? = null
     internal var junto: JuntoNoPlayer? = null   // sessão junto (degrau 4)
     internal var juntoPendente: String? = null   // canal pedido pela outra TV antes da lista carregar
-    private var deGravacao = false   // o vídeo de agora vem da gravação (gravando://), não do canal direto
+    internal var deGravacao = false   // o vídeo de agora vem da gravação (gravando://), não do canal direto
     /** Canal cuja gravação esta tela pediu e que ainda não começou nem falhou (aviso de começo ou de falha, uma vez). */
     internal var gravacaoPedida: String? = null
     /** Conta os pedidos de gravação desta tela: a rede de segurança de um pedido velho não mexe num pedido novo. */
