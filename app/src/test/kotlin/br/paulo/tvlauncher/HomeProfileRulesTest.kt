@@ -33,6 +33,13 @@ class HomeProfileRulesTest {
             // A cruz de Ouvir (Rádio, Podcasts): o perfil listava métodos de CruzOuvir pelo nome; a fase 5 levou parte dela
             // para CruzOuvirViews.kt (#1715), e este curinga mantém as duas compiladas.
             "br/paulo/tvlauncher/listen/CruzOuvir**",
+            // Telas que a G partiu em arquivos novos em 09/12 (#1776, #1780, #1783 e antes): FilmesPosterMenu.kt,
+            // FilmesFicha.kt, JogosTurma.kt, Ouvir*.kt viram classes ...Kt que o perfil não conhecia (buscarTurma, por
+            // exemplo, estava no perfil em JogosActivity e saiu dele ao mudar de arquivo).
+            "br/paulo/tvlauncher/Filmes**",
+            "br/paulo/tvlauncher/Jogos**",
+            "br/paulo/tvlauncher/Ouvir**",
+            "br/paulo/tvlauncher/Series**",
         )
     }
 }
