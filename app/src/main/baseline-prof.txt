@@ -5553,3 +5553,5 @@ Lbr/paulo/tvlauncher/Ouvir**;
 HSPLbr/paulo/tvlauncher/Ouvir**;->**(**)**
 Lbr/paulo/tvlauncher/Series**;
 HSPLbr/paulo/tvlauncher/Series**;->**(**)**
+Lbr/paulo/tvlauncher/settings/ConfigAdvancedTabKt**;
+HSPLbr/paulo/tvlauncher/settings/ConfigAdvancedTabKt**;->**(**)**
