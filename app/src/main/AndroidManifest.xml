@@ -54,7 +54,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Atualizador.kt: instalar a versão nova do próprio launcher (Device Owner instala sem perguntar). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <!-- Só declarada: permite que o app abra outro app a partir do receiver de boot (ver BootReceiver) -->
+    <!-- Cortina do boot (BootCurtain), janela flutuante do pareamento sem PC (PareamentoNaTv) e abrir um app a partir do receiver de boot (BootReceiver) -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <!-- DNS privado: o launcher grava Settings.Global (tela de DNS). Liberada uma vez por adb: pm grant ... WRITE_SECURE_SETTINGS -->
@@ -69,9 +69,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <!-- Ouvir (17/11/2026): a rádio segue tocando fora da tela num serviço "mediaPlayback" (OuvirServico). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <!-- Agenda: ler os eventos (dada uma vez por adb: pm grant ... READ_CALENDAR) e ligar a sincronização da agenda Google -->
+    <!-- Agenda: ler os eventos (dada uma vez por adb: pm grant ... READ_CALENDAR) e ligar a sincronização da agenda Google
+         (CalendarioActivity só chama setSyncAutomatically, que pede WRITE_SYNC_SETTINGS; ninguém lê o estado, então
+         READ_SYNC_SETTINGS saiu em 09/12/2026) -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
-    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
 
     <!-- Painel no navegador (PainelWeb.kt, 04/11/2026). REQUEST_DELETE_PACKAGES: exigida pelo PackageInstaller.uninstall;
