@@ -306,13 +306,24 @@ object Radios {
 
     /** Pede ao primeiro espelho que responder. [montar] recebe o nome do servidor e devolve o endereço. */
     fun pedir(montar: (String) -> String): String? {
+        val falharam = ArrayList<String>()
         for (s in espelhos()) {
             val r = runCatching { httpGet(montar(s)) }.onFailure { Log.w(TAG, "$s: ${it.javaClass.simpleName}") }.getOrNull()
-            if (r != null) return r
+            if (r != null) {
+                // Quem respondeu passa a ser o primeiro e quem falhou vai para o fim: antes, um espelho fora do ar
+                // era tentado primeiro em TODO pedido e custava o prazo inteiro (até 18 s) antes do próximo.
+                if (falharam.isNotEmpty()) espelhos = ordemDepois(espelhos().toList(), s, falharam)
+                return r
+            }
+            falharam += s
         }
         espelhos = null   // todos falharam: na próxima, busca a lista de novo
         return null
     }
+
+    /** A lista de espelhos depois de um pedido: [bom] (o que respondeu) na frente, [falharam] no fim, o resto na ordem. */
+    fun ordemDepois(lista: List<String>, bom: String, falharam: List<String>): List<String> =
+        listOf(bom) + lista.filter { it != bom && it !in falharam } + lista.filter { it in falharam && it != bom }
 
     /** Conta um clique (etiqueta do radio-browser: ajuda a ordenar as mais ouvidas). Rádio colada não conta. */
     fun contarClique(r: Radio) {
