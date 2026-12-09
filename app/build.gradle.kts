@@ -1,3 +1,4 @@
+import java.security.MessageDigest
 
 plugins {
     id("com.android.application")
@@ -316,27 +317,43 @@ tasks.withType<Test>().configureEach {
 val pastaTunel = layout.buildDirectory.dir("tunel/jniLibs")
 // Pasta de libs do Android -> GOARCH do Go. GOARM=7 só vale para o arm de 32 bits (o Go ignora no arm64).
 val arquiteturasTunel = mapOf("armeabi-v7a" to "arm", "arm64-v8a" to "arm64")
+// Remendo do netmon (tunel/_patches/netmon/polling.go, 09/12/2026): o túnel é Linux, o monitor de rede do Tailscale cai no
+// sondador de 10 s, e cada rodada tenta netlink e /proc/net/route (negados pelo SELinux na TV: 18 negações por minuto o dia
+// todo). O build copia o fonte para build/tunel/src, faz `go mod vendor` e troca só esse arquivo. Se o Tailscale mudar o
+// arquivo original (hash abaixo), o túnel sai sem o remendo e o build avisa: confira o remendo e atualize o hash.
+val netmonOriginalSha256 = "795da6472af7e93acf8be7aede5e51badb74472d88c1c1d16845e5d915ebe476"
 val compilarTunel = tasks.register("compilarTunel") {
     val fonte = rootProject.file("tunel")
+    val copia = layout.buildDirectory.dir("tunel/src")
     val saidas = arquiteturasTunel.keys.map { pastaTunel.get().file("$it/libtsnet.so").asFile }
     inputs.dir(fonte)
     outputs.files(saidas)
     doLast {
+        // Roda o go na pasta dada; -1 = Go não instalado.
+        fun go(pasta: File, env: Map<String, String>, vararg args: String): Pair<Int, String> = try {
+            val pb = ProcessBuilder(listOf("go") + args).directory(pasta).redirectErrorStream(true)
+            pb.environment().putAll(env)
+            val p = pb.start()
+            val texto = p.inputStream.bufferedReader().readText()
+            p.waitFor() to texto
+        } catch (e: java.io.IOException) { -1 to "" }
+        val src = copia.get().asFile
+        src.deleteRecursively(); src.mkdirs()
+        fonte.listFiles()!!.filter { it.isFile && (it.name.endsWith(".go") || it.name == "go.mod" || it.name == "go.sum") }
+            .forEach { it.copyTo(File(src, it.name)) }
+        val (vend, textoVend) = go(src, emptyMap(), "mod", "vendor")
+        if (vend == -1) { logger.warn("túnel: Go não está instalado; o APK sai SEM o túnel para a internet (MCP)"); return@doLast }
+        if (vend != 0) { logger.warn("túnel: go mod vendor falhou; o APK sai SEM o túnel:\n$textoVend"); saidas.forEach { it.delete() }; return@doLast }
+        val alvo = File(src, "vendor/tailscale.com/net/netmon/polling.go")
+        val hash = MessageDigest.getInstance("SHA-256").digest(alvo.readBytes()).joinToString("") { "%02x".format(it) }
+        if (hash == netmonOriginalSha256) File(fonte, "_patches/netmon/polling.go").copyTo(alvo, overwrite = true)
+        else logger.warn("túnel: o polling.go do Tailscale mudou (sha256 $hash); o túnel sai SEM o remendo do netmon. Confira tunel/_patches/netmon/polling.go e atualize netmonOriginalSha256")
         for ((abi, goarch) in arquiteturasTunel) {
             val saida = pastaTunel.get().file("$abi/libtsnet.so").asFile
             saida.parentFile.mkdirs()
-            val pb = ProcessBuilder("go", "build", "-trimpath", "-ldflags=-s -w", "-o", saida.absolutePath, ".")
-                .directory(fonte).redirectErrorStream(true)
-            pb.environment().putAll(mapOf("CGO_ENABLED" to "0", "GOOS" to "linux", "GOARCH" to goarch, "GOARM" to "7"))
-            val codigo = try {
-                val p = pb.start()
-                val texto = p.inputStream.bufferedReader().readText()
-                p.waitFor().also { if (it != 0) logger.warn("túnel ($abi): go build falhou:\n$texto") }
-            } catch (e: java.io.IOException) {
-                logger.warn("túnel: Go não está instalado; o APK sai SEM o túnel para a internet (MCP)")
-                -1
-            }
-            if (codigo != 0) { saida.delete(); if (codigo == -1) break }
+            val env = mapOf("CGO_ENABLED" to "0", "GOOS" to "linux", "GOARCH" to goarch, "GOARM" to "7")
+            val (codigo, texto) = go(src, env, "build", "-mod=vendor", "-trimpath", "-ldflags=-s -w", "-o", saida.absolutePath, ".")
+            if (codigo != 0) { logger.warn("túnel ($abi): go build falhou:\n$texto"); saida.delete() }
         }
     }
 }
