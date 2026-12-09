@@ -63,7 +63,7 @@ class PanelScriptsNodeTest {
     @Test fun frasesDaPaginaDeAppsSaoTraduzidas() {
         val textos = listOf("Desinstalar Netflix?", "Esconder Netflix?", "Mostrar Netflix?", "Abrir Netflix?", "Parar Netflix?",
             "Netflix desinstalado.", "3 selecionado(s)", "Desinstalar 3 app(s)?", "Esconder 2 app(s): Netflix, YouTube.",
-            "Netflix aberto na TV.", "Netflix 1.2.3 instalado.", "Shizuku vai rodar como o launcher e ler os dados dele.",
+            "Netflix aberto na TV.", "Netflix 1.2.3 instalado.", "Shizuku vai rodar como o Sofaly e ler os dados dele.",
             "Esconder: 2 de 3 feito(s).", "Parar: 1 de 3 feito(s). Falhou: X: erro", "Desinstalar: 2 feito(s) antes de cancelar.")
         for (l in LINGUAS) {
             val r = traduzir(l, textos)
@@ -72,7 +72,7 @@ class PanelScriptsNodeTest {
         }
         assertEquals(listOf("Uninstall Netflix?", "Hide Netflix?", "Show Netflix?", "Open Netflix?", "Stop Netflix?",
             "Netflix uninstalled.", "3 selected", "Uninstall 3 app(s)?", "Hide 2 app(s): Netflix, YouTube.",
-            "Netflix opened on the TV.", "Netflix 1.2.3 installed.", "Shizuku will run as the launcher and read its data.",
+            "Netflix opened on the TV.", "Netflix 1.2.3 installed.", "Shizuku will run as Sofaly and read its data.",
             "Hide: 2 of 3 done.", "Stop: 1 of 3 done. Failed: X: erro", "Uninstall: 2 done before canceling."), traduzir("en", textos))
     }
 
