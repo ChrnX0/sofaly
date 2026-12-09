@@ -12,6 +12,7 @@ import android.graphics.Shader
 import android.view.View
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.settings.Extras
 
 // Saiu de StripBackground.kt na fase 5 da refatoração G (09/12/2026), sem mudar comportamento.
 /** A foto de fundo da barra única, com véus de leitura. Lê o arquivo fora da tela ([emSegundoPlano]). */
