@@ -304,4 +304,5 @@
     <string name="erro_gravacao">errore di scrittura</string>
     <string name="erro_inesperado">errore imprevisto</string>
     <string name="bn_parcial">copia salvata sulla TV; %1$s non riuscito (%2$s)</string>
+    <string name="tm_marcar_q">Impostare un timer di %1$s?</string>
 </resources>

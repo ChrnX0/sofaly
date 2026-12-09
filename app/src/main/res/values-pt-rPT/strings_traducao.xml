@@ -304,4 +304,5 @@
     <string name="erro_gravacao">erro ao gravar</string>
     <string name="erro_inesperado">erro inesperado</string>
     <string name="bn_parcial">cópia guardada na TV; %1$s falhou (%2$s)</string>
+    <string name="tm_marcar_q">Marcar um temporizador de %1$s?</string>
 </resources>

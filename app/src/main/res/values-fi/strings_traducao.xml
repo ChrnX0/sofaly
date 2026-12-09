@@ -297,4 +297,5 @@
     <string name="erro_gravacao">kirjoitusvirhe</string>
     <string name="erro_inesperado">odottamaton virhe</string>
     <string name="bn_parcial">kopio tallennettu TV:hen; %1$s epäonnistui (%2$s)</string>
+    <string name="tm_marcar_q">Asetetaanko ajastin: %1$s?</string>
 </resources>

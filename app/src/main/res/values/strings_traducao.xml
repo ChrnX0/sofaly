@@ -297,4 +297,5 @@
     <string name="erro_gravacao">write error</string>
     <string name="erro_inesperado">unexpected error</string>
     <string name="bn_parcial">copy saved on the TV; %1$s failed (%2$s)</string>
+    <string name="tm_marcar_q">Set a timer for %1$s?</string>
 </resources>

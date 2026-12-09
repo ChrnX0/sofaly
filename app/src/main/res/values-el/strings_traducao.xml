@@ -297,4 +297,5 @@
     <string name="erro_gravacao">σφάλμα εγγραφής</string>
     <string name="erro_inesperado">μη αναμενόμενο σφάλμα</string>
     <string name="bn_parcial">το αντίγραφο αποθηκεύτηκε στην τηλεόραση· %1$s απέτυχε (%2$s)</string>
+    <string name="tm_marcar_q">Ορισμός χρονοδιακόπτη για %1$s;</string>
 </resources>

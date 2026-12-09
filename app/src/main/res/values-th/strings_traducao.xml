@@ -297,4 +297,5 @@
     <string name="erro_gravacao">เขียนข้อมูลผิดพลาด</string>
     <string name="erro_inesperado">ข้อผิดพลาดที่ไม่คาดคิด</string>
     <string name="bn_parcial">บันทึกสำเนาบนทีวีแล้ว; %1$s ล้มเหลว (%2$s)</string>
+    <string name="tm_marcar_q">ตั้งเวลานับถอยหลัง %1$s ไหม</string>
 </resources>

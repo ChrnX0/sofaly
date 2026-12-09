@@ -297,4 +297,5 @@
     <string name="erro_gravacao">skrivefeil</string>
     <string name="erro_inesperado">uventet feil</string>
     <string name="bn_parcial">kopi lagret på TV-en; %1$s mislyktes (%2$s)</string>
+    <string name="tm_marcar_q">Stille inn en timer på %1$s?</string>
 </resources>

@@ -290,4 +290,5 @@
     <string name="erro_gravacao">쓰기 오류</string>
     <string name="erro_inesperado">예기치 않은 오류</string>
     <string name="bn_parcial">사본을 TV에 저장함, %1$s 실패(%2$s)</string>
+    <string name="tm_marcar_q">%1$s 타이머를 설정할까요?</string>
 </resources>

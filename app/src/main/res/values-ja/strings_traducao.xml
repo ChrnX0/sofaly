@@ -290,4 +290,5 @@
     <string name="erro_gravacao">書き込みエラー</string>
     <string name="erro_inesperado">予期しないエラー</string>
     <string name="bn_parcial">コピーは TV に保存しました。%1$s は失敗しました（%2$s）</string>
+    <string name="tm_marcar_q">%1$sのタイマーを設定しますか？</string>
 </resources>
