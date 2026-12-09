@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
  * um item andando de foco em foco a partir de onde a tela começa; um item que nenhuma seta alcança existe só para quem
  * tem toque. Aqui, em cada tela que abre sem dados e em cada aba das Configurações, o grafo das 4 setas (o mesmo
  * FocusFinder que o Android usa, com os nextFocus*Id de cada view) parte do foco inicial; quem ficar de fora reprova.
- * E a tela não pode abrir com o foco numa rolagem (sem destaque). Telas que trocam o foco à mão no onKeyDown (a HOME e as desenhadas à mão) ficam em [MAO], com o motivo. Só roda com -Ptelas.
+ * Também confere a volta: de cada item alcançado, as setas têm que levar a pelo menos metade da tela (sem beco onde o foco fique preso). E a tela não pode abrir com o foco numa rolagem (sem destaque). Telas que trocam o foco à mão no onKeyDown (a HOME e as desenhadas à mão) ficam em [MAO], com o motivo. Só roda com -Ptelas.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -104,6 +104,13 @@ class AlcanceDoControleTest {
                     presos += "$tela: a tela abre com o foco na rolagem (${inicio.javaClass.simpleName}), sem item destacado"
                 val chega = alcancaveis(raiz, inicio)
                 val fora = todos.filter { it !in chega }
+                // Foco preso (09/12/2026): a navegação por setas é geométrica e não simétrica (voltar ao ponto de partida não é
+                // garantido), então o critério é outro: de cada item alcançado as setas têm que levar a pelo menos metade da
+                // tela. Um item cujo alcance é minúsculo é um beco onde o foco fica preso.
+                val minimo = (chega.size + 1) / 2
+                val becos = chega.filter { it !== inicio && alcancaveis(raiz, it).size < minimo }
+                if (becos.isNotEmpty()) presos += "$tela: o foco fica preso (alcança menos de $minimo de ${chega.size} itens) a partir de " +
+                    becos.take(8).joinToString { "\"${nome(it)}\" (${alcancaveis(raiz, it).size})" } + (if (becos.size > 8) " e mais ${becos.size - 8}" else "")
                 telas++; itens += todos.size
                 if (fora.isNotEmpty()) presos += "$tela (começa em \"${nome(inicio)}\"): " + fora.take(8).joinToString { "\"${nome(it)}\"" } +
                     (if (fora.size > 8) " e mais ${fora.size - 8}" else "") + " de ${todos.size}"
