@@ -47,10 +47,20 @@ class FamiliaConectadaActivity : Activity() {
                 RecadoVideo.definirAceita(a, !RecadoVideo.aceita(a)); recreateOnce()
             }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        if (RecadoVideo.lista(this).isNotEmpty()) col.addView(Estilo.linhaOpcao(this, getString(R.string.vid_lista),
-            getString(R.string.vid_quantos, RecadoVideo.lista(this).size)).apply {
-            setOnClickListener { startActivity(android.content.Intent(this@FamiliaConectadaActivity, RecadoVideoActivity::class.java)) }
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // A lista dos vídeos olha a pasta no disco (getExternalFilesDir + um isFile por vídeo): no fundo, e a linha entra
+        // no lugar dela quando a conta chega (caça de ANR, TodaTelaSoltaTest 09/12/2026; antes eram duas leituras no onCreate).
+        val vagaVideos = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        col.addView(vagaVideos, LinearLayout.LayoutParams(-1, -2))
+        val app = applicationContext
+        Fundo.rodar("famc-videos") {
+            val n = RecadoVideo.lista(app).size
+            if (n > 0) runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                vagaVideos.addView(Estilo.linhaOpcao(this, getString(R.string.vid_lista), getString(R.string.vid_quantos, n)).apply {
+                    setOnClickListener { startActivity(android.content.Intent(this@FamiliaConectadaActivity, RecadoVideoActivity::class.java)) }
+                }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+            }
+        }
         // Degrau 4: as TVs da mesma conta conversam (Sessão junto, Continuar em outra TV). Opt-in, desligado de fábrica.
         col.addView(Estilo.linhaOpcao(this, getString(R.string.junto_tvs), getString(R.string.junto_tvs_det),
             Estilo.valor(this, getString(if (EntreTvs.ligado(this)) R.string.rec_ligado else R.string.rec_desligado), seta = false)).apply {

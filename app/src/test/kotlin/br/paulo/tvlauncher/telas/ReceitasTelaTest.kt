@@ -36,7 +36,8 @@ class ReceitasTelaTest {
             val i = Intent(app, ReceitasActivity::class.java)
             if (confirmar != null) i.putExtra(ReceitasActivity.EXTRA_CONFIRMAR, confirmar)
             val a = Robolectric.buildActivity(ReceitasActivity::class.java, i).setup().get()
-            org.robolectric.shadows.ShadowLooper.idleMainLooper()
+            // Os valores de agora vêm do fundo (receitas-ler): espera a leitura voltar à tela antes da foto.
+            repeat(10) { Thread.sleep(50); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
             problemas += MedirTela.medir(a, "$idioma/$nome", "receitas-$idioma-$nome", if (confirmar == null) 0f else 16f, cartao = confirmar != null)
             a.finish()
         }
