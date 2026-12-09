@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"런처가 더 이상 기기 소유자(Device Owner)가 아닙니다",
 "o serviço não respondeu; tente de novo daqui a pouco":"서비스가 응답하지 않았습니다. 잠시 후 다시 시도하세요",
 "o shell caiu no meio da instalação":"설치 도중 셸이 끊겼습니다",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"런처 셸이 켜져 있지 않습니다(설정 › 시스템 › 고급 › 런처 셸)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"Sofaly 셸이 켜져 있지 않습니다(설정 › 시스템 › 고급 › Sofaly 셸)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"이 앱의 접근 권한은 패널에서 바꿀 수 없습니다(시스템이나 런처가 의존합니다)",
 "pedido de fora":"외부 요청",
 "playlist não abriu":"재생목록이 열리지 않았습니다",

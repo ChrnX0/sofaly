@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"launcher ei ole enää laitteen omistaja (Device Owner)",
 "o serviço não respondeu; tente de novo daqui a pouco":"palvelu ei vastannut; yritä hetken päästä uudelleen",
 "o shell caiu no meio da instalação":"shell katkesi kesken asennuksen",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"launcherin shell ei ole päällä (Asetukset › Järjestelmä › Lisäasetukset › Launcherin komentotulkki)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"Sofalyn komentotulkki ei ole päällä (Asetukset › Järjestelmä › Lisäasetukset › Sofaly-komentotulkki)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"tämän sovelluksen pääsyjä ei voi muuttaa paneelista (järjestelmä tai launcher riippuu siitä)",
 "pedido de fora":"pyyntö ulkopuolelta",
 "playlist não abriu":"soittolista ei auennut",

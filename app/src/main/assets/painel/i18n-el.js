@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"ο launcher δεν είναι πλέον ο κάτοχος της συσκευής (Device Owner)",
 "o serviço não respondeu; tente de novo daqui a pouco":"η υπηρεσία δεν απάντησε· δοκιμάστε ξανά σε λίγο",
 "o shell caiu no meio da instalação":"το shell έπεσε στη μέση της εγκατάστασης",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"το shell του launcher δεν είναι ενεργό (Ρυθμίσεις › Σύστημα › Για προχωρημένους › Shell του launcher)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"το shell του Sofaly δεν είναι ενεργό (Ρυθμίσεις › Σύστημα › Για προχωρημένους › Shell του Sofaly)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"οι προσβάσεις αυτής της εφαρμογής δεν αλλάζουν από τον πίνακα (το σύστημα ή ο launcher εξαρτώνται από αυτήν)",
 "pedido de fora":"αίτημα από έξω",
 "playlist não abriu":"η playlist δεν άνοιξε",

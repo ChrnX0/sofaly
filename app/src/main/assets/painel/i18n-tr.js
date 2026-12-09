@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"launcher artık cihazın sahibi değil (Device Owner)",
 "o serviço não respondeu; tente de novo daqui a pouco":"hizmet yanıt vermedi; biraz sonra tekrar deneyin",
 "o shell caiu no meio da instalação":"kurulumun ortasında kabuk düştü",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"launcher kabuğu açık değil (Ayarlar › Sistem › Gelişmiş › Launcher kabuğu)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"Sofaly kabuğu açık değil (Ayarlar › Sistem › Gelişmiş › Sofaly kabuğu)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"bu uygulamanın erişimleri panelden değiştirilemez (sistem veya launcher ona bağlı)",
 "pedido de fora":"dışarıdan istek",
 "playlist não abriu":"çalma listesi açılmadı",

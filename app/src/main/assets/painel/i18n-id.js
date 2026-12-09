@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"launcher bukan lagi pemilik perangkat (Device Owner)",
 "o serviço não respondeu; tente de novo daqui a pouco":"layanan tidak menjawab; coba lagi sebentar lagi",
 "o shell caiu no meio da instalação":"shell putus di tengah instalasi",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"shell launcher tidak aktif (Setelan › Sistem › Lanjutan › Shell launcher)",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"shell Sofaly tidak aktif (Setelan › Sistem › Lanjutan › Shell Sofaly)",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"akses aplikasi ini tidak bisa diubah dari panel (sistem atau launcher bergantung padanya)",
 "pedido de fora":"permintaan dari luar",
 "playlist não abriu":"playlist tidak terbuka",

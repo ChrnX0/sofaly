@@ -2199,7 +2199,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "o launcher não é mais o dono do aparelho (Device Owner)":"启动器不再是设备所有者（Device Owner）",
 "o serviço não respondeu; tente de novo daqui a pouco":"服务未响应；请稍后重试",
 "o shell caiu no meio da instalação":"安装过程中 shell 断开",
-"o shell do launcher não está ligado (Configurações › Sistema › Avançado › Shell do launcher)":"启动器的 shell 未开启（设置 › 系统 › 高级 › 启动器 Shell）",
+"o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)":"Sofaly 的 shell 未开启（设置 › 系统 › 高级 › Sofaly Shell）",
 "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)":"无法从面板更改此应用的访问权限（系统或启动器依赖它）",
 "pedido de fora":"来自外部的请求",
 "playlist não abriu":"播放列表无法打开",
