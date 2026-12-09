@@ -219,6 +219,9 @@ class ConfigLauncherActivity : Activity() {
     internal var pinValidoAte = 0L
     private var liberadoHospede = false   // modo hóspede: o PIN já foi acertado nesta visita às Configurações
 
+    /** O título da tela, pelo Estilo (o esqueleto em settings/ConfigScreenLayout.kt o põe no topo). */
+    internal fun tituloDaTela(): View = Estilo.tituloTela(this, getString(R.string.cfg_titulo))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         guiado = br.paulo.tvlauncher.home.ScreenStyle.guided(this)

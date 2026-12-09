@@ -31,7 +31,7 @@ internal fun ConfigLauncherActivity.montarTela(): View {
         // A pílula com foco cresce 2% e passa um pouco da margem: sem isto a borda esquerda dela saía cortada (TV, 10/11/2026).
         clipChildren = false; clipToPadding = false
     }
-    if (!guiado) raiz.addView(Estilo.tituloTela(this, getString(R.string.cfg_titulo)))   // no guiado o título mora na explicação
+    if (!guiado) raiz.addView(tituloDaTela())   // no guiado o título mora na explicação
 
     colunas = LinearLayout(this).apply { orientation = if (painel) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL; clipChildren = false }
     if (painel) {
