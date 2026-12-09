@@ -6,6 +6,8 @@ Lbr/paulo/tvlauncher/home/**;
 HSPLbr/paulo/tvlauncher/home/**;->**(**)**
 Lbr/paulo/tvlauncher/LauncherApp**;
 HSPLbr/paulo/tvlauncher/LauncherApp**;->**(**)**
+Lbr/paulo/tvlauncher/Previsao**;
+PLbr/paulo/tvlauncher/Previsao**;->**(**)**
 Lbr/paulo/tvlauncher/observer/**;
 HSPLbr/paulo/tvlauncher/observer/**;->**(**)**
 Lbr/paulo/tvlauncher/listen/CruzOuvir**;
