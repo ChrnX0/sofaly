@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Tes kecepatan",
-      "Mengukur kecepatan internet Anda dengan satu ketukan, dengan kata-kata sederhana. Sinyal Wi-Fi dan latensi ada di Diagnostik.",
+      "Mengukur kecepatan internet Anda dengan satu ketukan, dengan kata-kata sederhana. Sinyal Wi-Fi dan waktu respons ada di Diagnostik.",
       "Setelan › Sistem › Lanjutan › Jaringan."
     ]
   },

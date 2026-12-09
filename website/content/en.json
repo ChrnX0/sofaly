@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Internet speed test",
-      "Measures your internet speed in one tap, in plain words. Wi-Fi signal and latency are in Diagnostics.",
+      "Measures your internet speed in one tap, in plain words. Wi-Fi signal and response time are in Diagnostics.",
       "Settings › System › Advanced › Network."
     ]
   },

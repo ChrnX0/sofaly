@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test de velocidad",
-      "Mide la velocidad de tu internet con un toque, en palabras claras. La señal Wi-Fi y la latencia están en Diagnóstico.",
+      "Mide la velocidad de tu internet con un toque, en palabras claras. La señal Wi-Fi y el tiempo de respuesta están en Diagnóstico.",
       "Ajustes › Sistema › Avanzado › Red."
     ]
   },

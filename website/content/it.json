@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test di velocità",
-      "Misura la velocità di internet con un tocco, a parole semplici. Segnale Wi-Fi e latenza sono in Diagnostica.",
+      "Misura la velocità di internet con un tocco, a parole semplici. Segnale Wi-Fi e tempo di risposta sono in Diagnostica.",
       "Impostazioni › Sistema › Avanzate › Rete."
     ]
   },

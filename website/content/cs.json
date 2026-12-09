@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test rychlosti internetu",
-      "Změří váš internet jedním klepnutím, srozumitelnými slovy. Signál Wi-Fi a latenci najdete v Diagnostice.",
+      "Změří váš internet jedním klepnutím, srozumitelnými slovy. Signál Wi-Fi a dobu odezvy najdete v Diagnostice.",
       "Nastavení › Systém › Pokročilé › Síť."
     ]
   },

@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Test de viteză a internetului",
-      "Îți măsoară viteza internetului dintr-o atingere, în cuvinte simple. Semnalul Wi-Fi și latența sunt în Diagnosticare.",
+      "Îți măsoară viteza internetului dintr-o atingere, în cuvinte simple. Semnalul Wi-Fi și timpul de răspuns sunt în Diagnosticare.",
       "Setări › Sistem › Avansat › Rețea."
     ]
   },

@@ -767,7 +767,7 @@
     ],
     "wifi-check": [
       "Geschwindigkeitstest",
-      "Misst dein Internet mit einem Tastendruck, in klaren Worten. WLAN-Signal und Latenz findest du unter Diagnose.",
+      "Misst dein Internet mit einem Tastendruck, in klaren Worten. WLAN-Signal und Antwortzeit findest du unter Diagnose.",
       "Einstellungen › System › Erweitert › Netzwerk."
     ]
   },
