@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.screensaver
 import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
 import android.os.Handler
 import android.os.Looper
 import android.util.TypedValue
@@ -13,7 +12,6 @@ import android.view.View
 import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import android.widget.TextClock
 import android.widget.TextView
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.Estilo
@@ -23,8 +21,6 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.TocandoAgora
 import br.paulo.tvlauncher.home.BarraIlha
 import br.paulo.tvlauncher.home.MovimentoAdaptativo
-import br.paulo.tvlauncher.image.BakedGradient
-import br.paulo.tvlauncher.home.FundoMeu
 import br.paulo.tvlauncher.home.criarFundo
 import br.paulo.tvlauncher.observer.SofyDrawable
 import br.paulo.tvlauncher.settings.Tema
@@ -153,21 +149,21 @@ class SleepingHome(internal val ctx: Context) {
     val raiz = FrameLayout(ctx).apply { setBackgroundColor(DesignTokens.NIGHT_DEEP) }
     /** O que anda contra marcar a tela (o fundo fica parado). */
     val camadaInfo = FrameLayout(ctx)
-    private val escuro = View(ctx).apply { setBackgroundColor(Color.BLACK); alpha = 0f }
+    internal val escuro = View(ctx).apply { setBackgroundColor(Color.BLACK); alpha = 0f }
     internal val topoDireita = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.START }
     /** Roboto Thin/Light do sistema: o traço fino do widget de referência. Onde não houver, o Android cai na padrão. */
-    private val fina: Typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
+    internal val fina: Typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
     internal val leve: Typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
     internal val lugar = TextView(ctx).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f); setTextColor(br.paulo.tvlauncher.home.COR_DICA_DESCANSO); typeface = leve; visibility = View.GONE; maxLines = 1
         setShadowLayer(10 * ctx.resources.displayMetrics.density, 0f, ctx.resources.displayMetrics.density, 0x59000000)
     }
     /** "Tocando agora": mesma letra e sombra da dica sob a data; some (GONE) quando a opção está desligada ou nada toca. */
-    private val tocando = TextView(ctx).apply {
+    internal val tocando = TextView(ctx).apply {
         tamanho(this, 20f); setTextColor(br.paulo.tvlauncher.home.COR_DICA_DESCANSO); typeface = leve; sombra(this)
         visibility = View.GONE; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; maxWidth = (360 * d).toInt()
     }
-    private val faixa = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+    internal val faixa = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
     internal val janela = FrameLayout(ctx).apply { clipChildren = true; tag = TAG_JANELA }
     internal var sofy: SofyDrawable? = null
     /** A hora no jeito escolhido ([SleepingLook.Clock]). */
@@ -192,122 +188,13 @@ class SleepingHome(internal val ctx: Context) {
      * [br.paulo.tvlauncher.home.FundoVivo.atualizar] dele no descanso: o Céu ficava no grafite e a Galeria sem a pintura.
      */
     internal var fundoVivo: View? = null
-        private set
+        internal set
 
     /** O último tempo passado ao fundo (para o teste de telas conferir que chegou). */
     var ultimoCeu: br.paulo.tvlauncher.home.EstadoCeu? = null
         internal set
 
-    fun montar(): View {
-        val noFundo: (() -> Unit) -> Unit = { bloco -> Fundo.rodar("descanso-fundo") { bloco() } }
-        val arquivoProprio = if (background(ctx) == BG_FILE) file(ctx) else null
-        // "Igual à tela inicial" com a barra única: a mesma foto da barra (Vale, Serra, Noite), não o tema por baixo dela
-        // (Paulo, 25/11/2026: "o fundo da home não é igual ao fundo do descanso"). "Do tema" na barra continua no tema.
-        val v = background(ctx)
-        val fotoDaBarra = br.paulo.tvlauncher.home.StripBackground.choice(ctx).takeIf {
-            // Fileiras também (28/11/2026: a home nas Fileiras mostra a foto, o descanso caía no fundo escuro do tema)
-            (v == BG_HOME || v == BG_PHOTOS) &&
-                it != br.paulo.tvlauncher.home.StripBackground.Choice.THEME
-        }
-        val fundo = when {
-            arquivoProprio != null -> FundoMeu(ctx, noFundo, arquivoProprio).apply { setBackgroundColor(Color.BLACK) }
-            fotoDaBarra != null -> br.paulo.tvlauncher.home.PhotoBackground(ctx, fotoDaBarra, noFundo)
-            else -> criarFundo(ctx, backgroundTheme(ctx), decoracao = false, noFundo)
-        }
-        fundoVivo = fundo
-        raiz.addView(fundo, FrameLayout.LayoutParams(-1, -1))
-        // Fotos e vídeos passando: um palco por cima do fundo e por baixo do véu e do texto. Só no descanso de tela: o
-        // SleepingHome só é montado pelo ProtetorTela (o DreamService). A "home que vai escurecendo" não passa por aqui (ela
-        // segura a tela acesa e o descanso não entra), por isso a linha do fundo some das Configurações nesse modo e o
-        // painel avisa como trocar (PanelScreensaver, caça r25).
-        if (v == BG_PHOTOS) montarPalco()
-        // Véu: só luz, não caixa. Escurece um pouco em cima e embaixo, onde mora o texto, para ler em qualquer fundo.
-        raiz.addView(View(ctx).apply {
-            // Fita pronta e esticada (BakedGradient): o descanso fica horas na tela; degradê calculado a cada quadro pesava.
-            background = BakedGradient.of("screensaver/SleepingHome", ctx.resources, GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x73000000, 0x1A000000, 0x1A000000, 0x8C000000.toInt()))
-        }, FrameLayout.LayoutParams(-1, -1))
-
-        val coluna = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(48), dp(30), dp(48), dp(22)) }
-        // Topo: o widget clássico de hora e tempo do Android (referência que o Paulo mandou, 21/11/2026): hora,
-        // data e a dica do guarda-chuva, um fio vertical, e o tempo ao lado (ícone, temperatura, máxima/mínima).
-        // A hora tem 7 jeitos e o conjunto vai para o canto que a pessoa escolher (SleepingLook, 25/11/2026).
-        val lugarEscolhido = SleepingLook.place(ctx)
-        val estiloCartao = SleepingLook.card(ctx)
-        val hora = SleepingClock(ctx, SleepingLook.clock(ctx), fina, leve, !semMovimento()).also { relogio = it }
-        val ladoTopo = gravidadeDoLado(lugarEscolhido.side)
-        val topo = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        topo.addView(LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL; gravity = Gravity.START
-            addView(hora.relogio, LinearLayout.LayoutParams(-2, -2))
-            if (hora.mostraData) addView(TextClock(ctx).apply {
-                format12Hour = ctx.getString(R.string.fmt_data_longa); format24Hour = ctx.getString(R.string.fmt_data_longa)
-                tamanho(this, 20f); setTextColor(Estilo.TEXTO); typeface = leve; sombra(this)
-            }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
-            addView(lugar, LinearLayout.LayoutParams(-2, -2))
-            addView(tocando, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(2) })
-            hora.extra?.let { addView(it, LinearLayout.LayoutParams(hora.larguraExtra(), -2).apply { topMargin = dp(12) }) }
-        }, LinearLayout.LayoutParams(-2, -2))
-        topo.addView(View(ctx).apply { setBackgroundColor(0x8CFFFFFF.toInt()) },
-            LinearLayout.LayoutParams(dp(1), -1).apply { marginStart = dp(22); marginEnd = dp(22); topMargin = dp(6); bottomMargin = dp(6) })
-        topo.addView(topoDireita, LinearLayout.LayoutParams(-2, -2))
-
-        // Embaixo: a faixa de sempre (LINE), o cartão vivo (CARD, vidro com pontinhos) ou a pilha (STACK, vidro que
-        // troca subindo, do lado oposto). Sem fileira de nomes (Paulo, 21/11) e sem o fio laranja (25/11/2026).
-        val larguraTela = ctx.resources.displayMetrics.widthPixels - dp(96)
-        val lpFaixa: LinearLayout.LayoutParams = when (estiloCartao) {
-            SleepingLook.Card.LINE -> {
-                if (glass(ctx)) faixa.background = Estilo.vidro(ctx).also { faixa.setPaddingRelative(dp(20), dp(10), dp(20), dp(6)) }
-                LinearLayout.LayoutParams(-1, -2)
-            }
-            SleepingLook.Card.CARD, SleepingLook.Card.STACK -> {
-                faixa.background = Estilo.vidro(ctx, 22)
-                faixa.setPaddingRelative(dp(22), dp(14), dp(22), dp(10))
-                val fr = if (estiloCartao == SleepingLook.Card.CARD) 0.64f else 0.58f
-                LinearLayout.LayoutParams((larguraTela * fr).toInt(), -2).apply { gravity = gravidadeDoLado(SleepingLook.cardSide(estiloCartao, lugarEscolhido)) }
-            }
-        }
-        faixa.addView(janela, LinearLayout.LayoutParams(-1, dp(92)))   // 3 linhas (nome, valor, detalhe) com folga para a sombra
-        if (estiloCartao == SleepingLook.Card.CARD) faixa.addView(pontos, LinearLayout.LayoutParams(-2, dp(10)).apply { gravity = Gravity.END; topMargin = dp(4) })
-        val lpTopo = LinearLayout.LayoutParams(-2, -2).apply { gravity = ladoTopo }
-        val meio = View(ctx)   // o meio é do fundo
-        if (lugarEscolhido.top) {
-            coluna.addView(topo, lpTopo); coluna.addView(meio, LinearLayout.LayoutParams(-1, 0, 1f)); coluna.addView(faixa, lpFaixa)
-        } else {
-            coluna.addView(faixa, lpFaixa); coluna.addView(meio, LinearLayout.LayoutParams(-1, 0, 1f)); coluna.addView(topo, lpTopo)
-        }
-        // O descanso "igual à ilha" (02/12/2026): um dos cinco jeitos no lugar da hora, do tempo e da faixa de baixo. As peças
-        // do Clássico continuam montadas, mas fora da janela: o preencher para depois do tempo da ilha (não monta faixa, Sofy
-        // nem roda), as teclas ↑/↓ giram a ilha e os desenhos que andam do relógio só correm na janela (caça r26).
-        val estiloIlha = SleepingLook.island(ctx)
-        if (estiloIlha != SleepingLook.Island.CLASSIC) {
-            val il = SleepingIslandLayout(ctx, estiloIlha, fina, leve, !semMovimento()).also { ilha = it }
-            camadaInfo.addView(il.view, FrameLayout.LayoutParams(-1, -1))
-        } else camadaInfo.addView(coluna, FrameLayout.LayoutParams(-1, -1))
-        raiz.addView(camadaInfo, FrameLayout.LayoutParams(-1, -1))
-        raiz.addView(escuro, FrameLayout.LayoutParams(-1, -1))
-
-        // Antes dos dados chegarem: o que a TV sabe sem rede (o topo guardado pela HOME, sol, lua e agenda).
-        preencher(Forecast.recente())
-        Fundo.rodar("descanso-previsao") {
-            val f = Forecast.recenteOuBusca(ctx)
-            val agenda = lerAgenda()
-            val rs = lerResumos()
-            val c = lerCeu()
-            val rc = lerRecados()
-            ui.post { if (!solto) { this.agenda = agenda; resumos = rs; ceu = c; recados = rc; preencher(f) } }
-        }
-        ui.postDelayed(escurecer, ESCURECER_MS)
-        ui.postDelayed(deslocar, DESLOCAR_MS)
-        ui.postDelayed(atualizar, ATUALIZAR_MS)
-        if (ilha != null) { ui.post(lerIlha); ui.postDelayed(girarIlha, BarraIlha.RODIZIO_MS) }
-        else {
-            // Sem perguntar a cada 20 s (cada pergunta trazia a capa inteira pelo binder): o Vigia avisa quando o que toca muda.
-            if (nowPlaying(ctx)) vigiaTocando = br.paulo.tvlauncher.listen.TocandoAgoraTv.Vigia(ctx, exigeChave = false) { conferirTocando() }.also { it.ligar() }
-            ui.postDelayed(virada, msAteMeiaNoite(System.currentTimeMillis()))
-        }
-        if (fundoVivo is br.paulo.tvlauncher.home.FundoVivo) ui.postDelayed(ceuAnda, CEU_ANDA_MS)
-        return raiz
-    }
+    fun montar(): View = montarDescanso()   // a montagem está em SleepingLayout.kt
 
     // ------------------------------------------------------------------ dados
 
@@ -329,7 +216,7 @@ class SleepingHome(internal val ctx: Context) {
      * faixa, como as outras (título, linha 1, linha 2). Fora da thread da tela: o resumo do ano consulta o uso.
      */
     internal var resumos: List<Triple<String, String, String>> = emptyList()
-    private fun lerResumos(): List<Triple<String, String, String>> = listOfNotNull(
+    internal fun lerResumos(): List<Triple<String, String, String>> = listOfNotNull(
         // Modo visita: sem os resumos de uso da casa (apps, horas, canal favorito), como na ilha (SleepingIsland.resumo).
         runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.Retrospectiva.cartao(ctx) }.getOrNull(),
         runCatching { if (br.paulo.tvlauncher.family.ModoVisita.ativo(ctx)) null else br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx) }.getOrNull(),
@@ -375,7 +262,7 @@ class SleepingHome(internal val ctx: Context) {
     }
 
     /** Lado escolhido -> gravidade horizontal (-1 começo, 0 centro, 1 fim; segue a direção da língua). */
-    private fun gravidadeDoLado(lado: Int) = when (lado) { -1 -> Gravity.START; 0 -> Gravity.CENTER_HORIZONTAL; else -> Gravity.END }
+    internal fun gravidadeDoLado(lado: Int) = when (lado) { -1 -> Gravity.START; 0 -> Gravity.CENTER_HORIZONTAL; else -> Gravity.END }
 
     // ------------------------------------------------------------------ linhas (as outras estão em SleepingRows.kt)
 
@@ -436,13 +323,13 @@ class SleepingHome(internal val ctx: Context) {
         if (escurecido) { escurecido = false; escuro.animate().cancel(); escuro.animate().alpha(0f).setDuration(br.paulo.tvlauncher.DesignTokens.MS_SLOW).start() }
     }
 
-    private val escurecer = Runnable {
+    internal val escurecer = Runnable {
         escurecido = true
         // Devagar (6 s) para ninguém perceber o salto: a tela vai ficando pálida.
         escuro.animate().alpha(ESCURO_ALFA).setDuration(if (semMovimento()) 0 else ESCURECER_ANIM_MS).start()
     }
 
-    private val deslocar = object : Runnable {
+    internal val deslocar = object : Runnable {
         override fun run() {
             // Caminho em "oito": 8 posições ao longo de 16 min, até ±10 dp. withLayer: a camada anda como textura
             // (sem isso a GPU guardava cada quadro da sombra da hora; medido na Sala em 12/11/2026).
@@ -479,7 +366,7 @@ class SleepingHome(internal val ctx: Context) {
     val ilhaNaTela: SleepingIslandLayout? get() = ilha
 
     /** Lê a fila da ilha (fora da thread da tela) a cada [ILHA_MS]: campainha, despertador, lembrete, tocando... */
-    private val lerIlha: Runnable = object : Runnable {
+    internal val lerIlha: Runnable = object : Runnable {
         override fun run() {
             if (solto) return
             Fundo.rodar("descanso-ilha") {
@@ -500,7 +387,7 @@ class SleepingHome(internal val ctx: Context) {
      * O rodízio da ilha, no ritmo da HOME. A cada passo confere se a campainha tocou (um campo em memória, sem custo): se
      * tocou, lê a fila na hora em vez de esperar os 20 s da leitura (caça r26).
      */
-    private val girarIlha: Runnable = object : Runnable {
+    internal val girarIlha: Runnable = object : Runnable {
         override fun run() {
             if (solto) return
             val campainha = br.paulo.tvlauncher.network.CasaHA.campainhaEm
@@ -511,13 +398,13 @@ class SleepingHome(internal val ctx: Context) {
     }
 
     /** Avisa quando o que toca muda (sessão nova, play/pausa, outro título). Só existe com a opção ligada. */
-    private var vigiaTocando: br.paulo.tvlauncher.listen.TocandoAgoraTv.Vigia? = null
+    internal var vigiaTocando: br.paulo.tvlauncher.listen.TocandoAgoraTv.Vigia? = null
 
     /**
      * Pergunta ao sistema o que toca (fora da thread da tela) e mostra ou esconde a linha. Pelo [TocandoAgoraTv.paraDescanso]:
      * vale sem a chave da pílula da HOME e não traz a capa.
      */
-    private fun conferirTocando() {
+    internal fun conferirTocando() {
         if (solto) return
         Fundo.rodar("descanso-tocando") {
             val p = runCatching { br.paulo.tvlauncher.listen.TocandoAgoraTv.paraDescanso(ctx) }.getOrNull()
@@ -526,7 +413,7 @@ class SleepingHome(internal val ctx: Context) {
         }
     }
 
-    private val atualizar = object : Runnable {
+    internal val atualizar = object : Runnable {
         override fun run() {
             recarregar()
             ui.postDelayed(this, ATUALIZAR_MS)
@@ -546,7 +433,7 @@ class SleepingHome(internal val ctx: Context) {
     }
 
     /** Na virada do dia o "hoje/amanhã" da faixa (aniversário, agenda) muda: relê na hora, sem esperar o [atualizar]. */
-    private val virada = object : Runnable {
+    internal val virada = object : Runnable {
         override fun run() {
             if (solto) return
             recarregar()
@@ -559,7 +446,7 @@ class SleepingHome(internal val ctx: Context) {
      * com a hora de agora. Sem isso o Céu só mudava a cada 15 min (com o cache dele, até 30) e um tempo que chegava
      * enquanto o primeiro desenho ainda rodava era descartado (o fundo ignora pedidos durante o desenho).
      */
-    private val ceuAnda = object : Runnable {
+    internal val ceuAnda = object : Runnable {
         override fun run() {
             ultimoCeu?.let { e -> (fundoVivo as? br.paulo.tvlauncher.home.FundoVivo)?.atualizar(e.copy(agoraMs = System.currentTimeMillis())) }
             ui.postDelayed(this, CEU_ANDA_MS)
@@ -570,7 +457,7 @@ class SleepingHome(internal val ctx: Context) {
     /** O palco das fotos e vídeos (SleepingStage.kt): só existe com o fundo "Fotos e vídeos passando". */
     private var palco: SleepingStage? = null
 
-    private fun montarPalco() { palco = SleepingStage(this).also { it.montarPalco() } }
+    internal fun montarPalco() { palco = SleepingStage(this).also { it.montarPalco() } }
 
     /**
      * A mídia já cobre a tela: o fundo de baixo (foto da barra, tema, céu animado) não aparece mais e só ocupava memória
@@ -607,8 +494,8 @@ class SleepingHome(internal val ctx: Context) {
         return runCatching { MovimentoAdaptativo.atual(ctx, sistema) == MovimentoAdaptativo.Nivel.PARADO }.getOrDefault(false)
     }
 
-    private fun tamanho(t: TextView, sp: Float) = t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
-    private fun sombra(t: TextView) = t.setShadowLayer(10 * d, 0f, 1 * d, 0x59000000)
+    internal fun tamanho(t: TextView, sp: Float) = t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
+    internal fun sombra(t: TextView) = t.setShadowLayer(10 * d, 0f, 1 * d, 0x59000000)
 
     internal fun texto(sp: Float, cor: Int, fonte: Typeface? = null) = TextView(ctx).apply {
         tamanho(this, sp); setTextColor(cor); typeface = fonte ?: Estilo.fonte(500); sombra(this)
