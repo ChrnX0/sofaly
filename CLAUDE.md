@@ -12,8 +12,8 @@ Still always needs Paulo in writing: desinstalar_app on the launcher, clearing i
 Custom home screen (launcher) for Google TV / Android TV, in Kotlin with plain Views (no XML layouts, no Compose).
 Code comments and identifiers are in Brazilian Portuguese (the Android app); **new public or technical names are in English**
 (domains, services, Workers, API routes and fields, new folders and files; Paulo's rule, 18/11/2026), e.g. `server/api` at
-`api.sofaly.tv` (publish it ONLY with `npm run deploy` inside `server/api`, see `server/README.md`); user-facing strings exist in `values/` (English, the default)
-and `values-pt/` (Portuguese); the app follows the TV's system language. Read `README.md` first for the feature list.
+`api.sofaly.tv` (publish it ONLY with `npm run deploy` inside `server/api`, see `server/README.md`); user-facing strings live in `values/` (English, the default)
+and one `values-<language>/` folder per app language (Portuguese in `values-pt/`); the app follows the TV's system language. Read `docs/launch/README.md` first for the feature list (the root `README.md` is a short notice).
 Code layout (21/11/2026 refactor): sources live in subpackages by area under `br/paulo/tvlauncher/` (home, player,
 listen, panel, mcp, weather, alarm, screensaver, privilege, network, backup, observer, family, games, settings, input,
 search); manifest components, JNI classes and the core (Fundo, Estilo, Prefs, Http...) stay in the root package (Estilo now in `:ui`, same package). Modules (G refactor, 27/11/2026): pure logic
@@ -196,7 +196,8 @@ PIN-protected key (`Extras.CHAVES_COM_PIN`; family keys only when turning off). 
   (`PanelShortcut.file`, cache dir; the IPs come from `HomeLan` in `:system`). A real file with the same name wins.
 - MCP: `McpServidor.kt` on 127.0.0.1:8091, OAuth 2.1 (DCR + PKCE) in `McpAutorizacao.kt`, tools in `McpFerramentas.kt`.
   Reachable from outside only through `tunel/main.go` (Tailscale `tsnet`, userspace, Funnel :443), compiled to
-  `libtsnet.so` by the `compilarTunel` Gradle task when Go is installed. Machine name: `onetv-<device name>`.
+  `libtsnet.so` by the `compilarTunel` Gradle task when Go is installed. Machine name: `sofaly-<device name>` on a new TV;
+  a TV that joined Tailscale before keeps `onetv-<device name>` (`TunelTailscale.kt`).
 - Encrypted full backup: `BackupCompleto.kt` + `CofreBackup.kt` (PBKDF2 150k + AES-GCM).
 
 ## Design tools (AI skills)
@@ -216,7 +217,7 @@ which references shaped the result.
 
 ## Build, test, measure
 
-- JDK 21, Android SDK 36, Gradle wrapper 8.14, AGP 8.11, Kotlin 2.4 (2.4.21, 02/12/2026). `./gradlew assembleRelease`;
+- JDK 21, Android SDK 36, Gradle wrapper 8.14, AGP 8.13, Kotlin 2.4 (2.4.21, 02/12/2026). `./gradlew assembleRelease`;
   JVM tests: `./gradlew testReleaseUnitTest` (the reference; they use Android's own org.json, vendored from AOSP android14 in the
   test-only `test-support/android-json` module, not Maven's, which parses `[1,]`, escapes `/` and handles nulls differently from the TV). `scripts/testes-puros.sh <Test>` compiles one pure
   test with kotlinc and a hand-kept file list per test; 24 of those lists were already stale on 30/11/2026, so a FALHOU there
