@@ -36,19 +36,27 @@ class DiagnosticoFocoTest {
     private fun titulo(a: Activity): String =
         (a.currentFocus as? TextView)?.text?.toString()?.substringBefore('\n')?.trim().orEmpty()
 
-    /** Espera a linha do Wi-Fi virar ação (a TV do teste não tem rede: vira o botão que abre o Wi-Fi). */
+    /**
+     * Espera em tempo REAL (até 20 s) a linha do Wi-Fi virar ação, sem andar o relógio falso: ela vem de uma thread de
+     * fundo, que no CI cheio demora. Andar o relógio enquanto espera gastava as 30 tentativas (3 s falsos) do
+     * FocusMemory antes de a linha chegar, e o foco ficava no "Verificar de novo" (falhou assim no CI do #1740, 09/12).
+     */
     private fun linhaWifi(a: Activity): View? {
-        repeat(50) {
+        val fim = System.nanoTime() + TimeUnit.SECONDS.toNanos(20)
+        while (true) {
+            ShadowLooper.idleMainLooper()   // roda o que a thread de fundo postou, sem adiantar o relógio
             val lista = ArrayList<View>()
             a.window.decorView.findViewsWithText(lista, "Wi-Fi", View.FIND_VIEWS_WITH_TEXT)
             lista.firstOrNull { it.isFocusable }?.let { return it }
-            Thread.sleep(20); esperar(50)
+            if (System.nanoTime() > fim) return null
+            Thread.sleep(10)
         }
-        return null
     }
 
+    /** Com a linha já na tela, anda o relógio em passos do FocusMemory (100 ms) até o foco chegar nela (máx. 2 s falsos). */
     private fun voltarPara(c: org.robolectric.android.controller.ActivityController<DiagnosticoActivity>, linha: String) {
-        repeat(50) { if (titulo(c.get()) != linha) { Thread.sleep(20); esperar(50) } }
+        assertNotNull("a linha do Wi-Fi não chegou", linhaWifi(c.get()))
+        repeat(20) { if (titulo(c.get()) != linha) esperar(100) }
     }
 
     @Test fun recriarDevolveOFocoALinhaQueChegaDepois() {
