@@ -19,7 +19,7 @@ class PrevisaoPaginasTest {
             assertTrue("sumiu de PrevisaoPaginas.kt: $f", f in paginas)
             assertFalse("voltou para PrevisaoActivity.kt: $f", f in tela)
         }
-        for (marca in listOf("tela 1:", "tela 2:", "tela 3:")) assertFalse("$marca voltou para a Activity", marca in tela)
+        for (marca in listOf("= tela 1:", "= tela 2:", "= tela 3:")) assertFalse("$marca voltou para a Activity", marca in tela)   // o cabeçalho "// ==== tela N:" de cada tela
         val montar = tela.substringAfter("private fun montar(").substringBefore("\n    }\n")
         for (f in listOf("paginaAgora(q", "paginaHoras(q, agora.iconeAgora)", "paginaDetalhes(q)", "nomes[2] = detalhes.titulo", "agora.sofy.start()"))
             assertTrue("montar não usa mais $f", f in montar)
