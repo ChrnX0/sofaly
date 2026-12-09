@@ -912,7 +912,7 @@
       <div id="cartaoFotosDoProtetorDeTela" class="cartao">
         <h2>Fotos do protetor de tela</h2>
         <p class="aviso">Com o Fundo do protetor em “Fotos e vídeos passando” (na TV: Configurações › Tela e energia), o protetor mostra estas fotos por trás do relógio.
-          Ficam só na TV, numa pasta do launcher. JPG, PNG ou WebP, até 15 MB cada.</p>
+          Ficam só na TV, numa pasta do Sofaly. JPG, PNG ou WebP, até 15 MB cada.</p>
         <label class="botao-primario" for="arquivoFotos">Enviar fotos…</label>
         <input type="file" id="arquivoFotos" accept="image/jpeg,image/png,image/webp" multiple hidden>
         <p id="statusFotos" class="aviso" hidden></p>
@@ -1368,14 +1368,14 @@
       </div>
       <div id="cartaoAcessoRemoto" class="cartao">
         <h2>Acesso remoto</h2>
-        <p class="aviso">O shell do launcher (teclas do painel, comandos do Claude, autocura) e o túnel do Claude pela
+        <p class="aviso">O shell do Sofaly (teclas do painel, comandos do Claude, autocura) e o túnel do Claude pela
           internet às vezes param sem avisar. Aqui aparece se estão no ar, e o que a TV fez na manutenção da noite.</p>
         <div id="numerosAcesso" class="numeros-saude"></div>
         <p id="acaoAcesso" class="aviso" hidden></p>
         <div id="listaManutencao" class="lista-registro"></div>
       </div>
       <div id="cartaoErrosDoLauncher" class="cartao">
-        <h2>Erros do launcher</h2>
+        <h2>Erros do Sofaly</h2>
         <p id="resumoErros" class="aviso">Lendo…</p>
         <p><button type="button" id="btnRelatarErros" class="botao-secundario" hidden>Enviar para a Sofaly</button></p>
         <p id="statusRelatar" class="aviso" hidden></p>
@@ -1417,7 +1417,7 @@
       <h2 class="titulo-grupo">Backup</h2>
       <div id="cartaoBaixarBackup" class="cartao">
         <h2>Baixar backup</h2>
-        <p class="aviso">Ordem dos apps, tema, alarmes, DNS e as demais configurações do launcher, num arquivo JSON. O PIN não vai junto.</p>
+        <p class="aviso">Ordem dos apps, tema, alarmes, DNS e as demais configurações do Sofaly, num arquivo JSON. O PIN não vai junto.</p>
         <button type="button" class="botao-primario" id="btnBaixar">Baixar agora</button>
         <p id="statusBaixar" class="aviso" hidden></p>
       </div>
@@ -1507,7 +1507,7 @@
       <div class="cartao" id="cartaoDriveRestaurar" hidden>
         <h2>Restaurar do Google Drive</h2>
         <p class="aviso">As cópias noturnas que estão no Drive. Restaurar pede a senha do backup e o PIN, substitui as
-          configurações da TV e reinicia o launcher.</p>
+          configurações da TV e reinicia o Sofaly.</p>
         <input id="senhaDrive" type="password" maxlength="128" autocomplete="off"
                placeholder="senha do backup noturno" aria-label="Senha do backup noturno">
         <button type="button" class="botao-secundario" id="btnDriveListar">Ver cópias do Drive</button>
@@ -1516,7 +1516,7 @@
       </div>
       <div id="cartaoRestaurar" class="cartao">
         <h2>Restaurar</h2>
-        <p class="aviso">Substitui as configurações da TV pelas do arquivo e reinicia o launcher. O estado de antes fica guardado:
+        <p class="aviso">Substitui as configurações da TV pelas do arquivo e reinicia o Sofaly. O estado de antes fica guardado:
           <button type="button" class="link" id="btnBaixarAnterior">baixar o de antes da última restauração</button>.</p>
         <label class="botao-secundario" for="arquivoBackup">Escolher arquivo…</label>
         <input type="file" id="arquivoBackup" accept=".json,application/json" hidden>
@@ -1667,14 +1667,14 @@
       </div>
       <div id="cartaoShellEmprestadoShizuku" class="cartao">
         <h2>Shell emprestado (Shizuku)</h2>
-        <p class="aviso">Apps feitos para o Shizuku usam o shell do launcher sem instalar o Shizuku. Cada app pede na TV, com o PIN.</p>
+        <p class="aviso">Apps feitos para o Shizuku usam o shell do Sofaly sem instalar o Shizuku. Cada app pede na TV, com o PIN.</p>
         <p id="estadoEmprestimo" class="aviso"></p>
         <div id="listaEmprestimo" class="lista-registro"></div>
         <p id="statusEmprestimo" class="aviso" hidden></p>
       </div>
       <div id="cartaoControleDeDonoEmprestadoDhizuku" class="cartao">
         <h2>Controle de dono emprestado (Dhizuku)</h2>
-        <p class="aviso">Apps feitos para o Dhizuku usam o controle de dono do launcher. Cada app pede na TV, com o PIN. Nenhum consegue tirar o dono do launcher nem apagar a TV. Poder total deixa o app rodar como o launcher e ler os dados dele.</p>
+        <p class="aviso">Apps feitos para o Dhizuku usam o controle de dono do Sofaly. Cada app pede na TV, com o PIN. Nenhum consegue tirar o dono do Sofaly nem apagar a TV. Poder total deixa o app rodar como o Sofaly e ler os dados dele.</p>
         <p id="estadoDono" class="aviso"></p>
         <div id="listaDono" class="lista-registro"></div>
         <p id="statusDono" class="aviso" hidden></p>

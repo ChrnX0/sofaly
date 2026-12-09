@@ -120,7 +120,7 @@ object McpPoder2 {
     private fun liberadoLer(app: Context) {
         if (!elementosSempre && !Extras.ligado(app, Extras.Chave.VER_TELA))
             erro("a opção 'Ver a tela pelo Claude' está desligada na TV (Configurações › Casa e acesso remoto › Acesso remoto)")
-        if (!TvAccessibility.on) erro("o serviço de acessibilidade do launcher está desligado")
+        if (!TvAccessibility.on) erro("o serviço de acessibilidade do Sofaly está desligado")
     }
 
     /**
@@ -313,7 +313,7 @@ object McpPoder2 {
         val nome = a.optString("nome").trim().ifEmpty { McpPoderRegras2.nomeDaUrl(url) ?: "" }
         if (!ChecagensPainel.nomeArquivoValido(nome) || nome.startsWith(".")) erro("nome de arquivo inválido; passe 'nome'")
         val pasta = a.optString("pasta").trim().trim('/').ifEmpty { "Download" }
-        if (!PainelArquivos.garantirAcesso(app)) erro(if (br.paulo.tvlauncher.BuildConfig.PLAY) PainelArquivos.FALTA_NA_PLAY else "o launcher não tem acesso aos arquivos (o shell próprio precisa estar pareado)")
+        if (!PainelArquivos.garantirAcesso(app)) erro(if (br.paulo.tvSofaly.BuildConfig.PLAY) PainelArquivos.FALTA_NA_PLAY else "o Sofaly não tem acesso aos arquivos (o shell próprio precisa estar pareado)")
         exigir(app, Confirmacoes.Acao.MCP_SHELL, txt(R.string.cf_baixar, url.take(120), "$pasta/$nome"))
         val tmp = File.createTempFile("mcp-baixar", ".tmp", app.cacheDir)
         try {

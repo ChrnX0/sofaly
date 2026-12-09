@@ -90,7 +90,7 @@ class PanelScriptsNodeTest {
     @Test fun chaveSoComDonoAvisaQuandoNaoEDono() {
         val semDono = JSONObject().put("chaves", JSONObject().put("JANELA_OTA", true).put("DIARIO_DNS", false).put("MODO_LEVE", true))
             .put("comPin", JSONArray()).put("dono", false).put("soComDono", JSONArray(listOf("JANELA_OTA", "DIARIO_DNS")))
-        val aviso = "Só funciona com o launcher como dono da TV (Device Owner)"
+        val aviso = "Só funciona com o Sofaly como dono da TV (Device Owner)"
         assertEquals(listOf(aviso), dicas(linhaChave(semDono, "JANELA_OTA")))
         assertEquals(listOf(aviso), dicas(linhaChave(semDono, "DIARIO_DNS")))
         assertEquals(emptyList<String>(), dicas(linhaChave(semDono, "MODO_LEVE")))

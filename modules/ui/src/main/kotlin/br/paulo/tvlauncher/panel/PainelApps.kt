@@ -181,7 +181,7 @@ object PainelApps {
         val ai = infoApp(ctx, pacote) ?: return "app não encontrado"
         if (oculto) {
             val abrivel = pacote in abriveis(ctx.packageManager)
-            if (!podeOcultar(ctx, ai, abrivel)) return "este app não pode ser ocultado (o sistema ou o launcher dependem dele)"
+            if (!podeOcultar(ctx, ai, abrivel)) return "este app não pode ser ocultado (o sistema ou o Sofaly dependem dele)"
         }
         // Sem Device Owner, o PrivilegioDO congela pelo shell próprio (Congelar.kt); se nem o shell estiver pareado, falha.
         TvOwner.hide(ctx, pacote, oculto)
@@ -206,7 +206,7 @@ object PainelApps {
     fun desinstalar(ctx: Context, pacote: String): String? {
         val ai = infoApp(ctx, pacote) ?: return "app não encontrado"
         if (!podeDesinstalar(ctx, ai)) return "este app não pode ser desinstalado (é do sistema ou protegido)"
-        if (!TvOwner.isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
+        if (!TvOwner.isOwner(ctx)) return "o Sofaly não é mais o dono do aparelho (Device Owner)"
         val id = proximoId.getAndIncrement()
         val espera = Espera()
         esperas[id] = espera
@@ -219,7 +219,7 @@ object PainelApps {
             if (!espera.pronto.await(60, TimeUnit.SECONDS)) return "o Android não respondeu em 60 s"
             return when (espera.status) {
                 PackageInstaller.STATUS_SUCCESS -> null
-                PackageInstaller.STATUS_PENDING_USER_ACTION -> "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)"
+                PackageInstaller.STATUS_PENDING_USER_ACTION -> "o Android pediu confirmação na TV (o Sofaly deixou de ser Device Owner?)"
                 else -> "o Android recusou: ${espera.mensagem ?: "status ${espera.status}"}"
             }
         } catch (e: Exception) {
@@ -272,7 +272,7 @@ object PainelApps {
         if (!PlayPolicy.allowed(PlayPolicy.Power.INSTALL_APK, BuildConfig.PLAY)) return abrirFichaNaPlay(ctx, entrada, tamanho)
         // Build da Play: sem REQUEST_INSTALL_PACKAGES (a loja só aceita para quem instala apps como função principal);
         // instala pelo shell próprio (`pm install`, alternativa aprovada 16/11/2026). Com dono ou sem dono.
-        if (!BuildConfig.PLAY && !TvOwner.isOwner(ctx)) return Instalado(null, null, null, "o launcher não é mais o dono do aparelho (Device Owner)")
+        if (!BuildConfig.PLAY && !TvOwner.isOwner(ctx)) return Instalado(null, null, null, "o Sofaly não é mais o dono do aparelho (Device Owner)")
         if (ctx.cacheDir.usableSpace < tamanho * 2 + (200L shl 20)) return Instalado(null, null, null, "falta espaço na TV para instalar")
         // Nome único: duas instalações ao mesmo tempo (duas abas) não escrevem no mesmo arquivo.
         val tmp = java.io.File.createTempFile("painel-instalar", ".apk", ctx.cacheDir)
@@ -298,7 +298,7 @@ object PainelApps {
             val pacote = info.packageName
             val nome = try { info.applicationInfo?.loadLabel(pm)?.toString() } catch (e: Exception) { null } ?: pacote
             val versao = info.versionName ?: ""
-            if (pacote == ctx.packageName) return Instalado(pacote, nome, versao, "o próprio launcher não se atualiza pelo painel (use o build3.ps1 no PC)")
+            if (pacote == ctx.packageName) return Instalado(pacote, nome, versao, "o próprio Sofaly não se atualiza pelo painel (use o build3.ps1 no PC)")
 
             if (BuildConfig.PLAY) return Instalado(pacote, nome, versao, instalarPeloShell(ctx, partes))
 
@@ -330,7 +330,7 @@ object PainelApps {
                 if (!espera.pronto.await(120, TimeUnit.SECONDS)) return Instalado(pacote, nome, versao, "o Android não respondeu em 2 min")
                 val motivo = when (espera.status) {
                     PackageInstaller.STATUS_SUCCESS -> null
-                    PackageInstaller.STATUS_PENDING_USER_ACTION -> "o Android pediu confirmação na TV (o launcher deixou de ser Device Owner?)"
+                    PackageInstaller.STATUS_PENDING_USER_ACTION -> "o Android pediu confirmação na TV (o Sofaly deixou de ser Device Owner?)"
                     PackageInstaller.STATUS_FAILURE_CONFLICT -> "já existe uma versão deste app com outra assinatura (desinstale a antiga antes)"
                     PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "o APK não é compatível com esta TV (ex.: feito só para 64 bits)"
                     PackageInstaller.STATUS_FAILURE_STORAGE -> "falta espaço na TV"

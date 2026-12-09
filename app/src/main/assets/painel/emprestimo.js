@@ -7,7 +7,7 @@ const MODOS_EMPRESTIMO = { DESLIGADO: 'desligado', SOB_DEMANDA: 'quando um app p
 const PARADO_EMPRESTIMO = {
   DESLIGADO: 'Desligado na TV: Configurações › Sistema › Avançado › Emprestar poderes do sistema.',
   PLANO: 'Faz parte dos planos pagos.',
-  SHIZUKU_OFICIAL: 'O app Shizuku está instalado nesta TV, então o launcher não entra no caminho dele. Desinstale-o para usar o do launcher.',
+  SHIZUKU_OFICIAL: 'O app Shizuku está instalado nesta TV, então o Sofaly não entra no caminho dele. Desinstale-o para usar o do Sofaly.',
 };
 
 document.addEventListener('aba', (ev) => { if (ev.detail === 'extras') carregarEmprestimo(); });
@@ -57,7 +57,7 @@ async function carregarEmprestimo() {
 const PARADO_DONO = {
   DESLIGADO: 'Desligado na TV: Configurações › Sistema › Avançado › Emprestar poderes do sistema.',
   PLANO: 'Faz parte dos planos pagos.',
-  SEM_DONO: 'O launcher não é o dono desta TV: não há o que emprestar.',
+  SEM_DONO: 'O Sofaly não é o dono desta TV: não há o que emprestar.',
 };
 
 document.addEventListener('aba', (ev) => { if (ev.detail === 'extras') carregarDono(); });
@@ -87,7 +87,7 @@ async function carregarDono() {
       b.addEventListener('click', async () => {
         const fazer = () => chamar('POST', '/api/dono/app', { pacote: a.pacote, acao });
         try {
-          const ok = pergunta ? await confirmar(pergunta, `${a.nome} vai rodar como o launcher e ler os dados dele.`, texto, fazer) : await fazer();
+          const ok = pergunta ? await confirmar(pergunta, `${a.nome} vai rodar como o Sofaly e ler os dados dele.`, texto, fazer) : await fazer();
           if (ok) carregarDono();
         } catch (e) { mostrar(status, textoErro(e)); }
       });

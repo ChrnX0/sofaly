@@ -26,7 +26,7 @@ object AppDataClear {
         // o painel continua recusando. ProtectedApps acima segura os essenciais nos dois casos.
         if (!deSistemaTambem && ai.flags and android.content.pm.ApplicationInfo.FLAG_SYSTEM != 0) return "app do sistema: limpe pelas Configurações da TV"
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return "Android antigo demais"
-        if (!TvOwner.isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
+        if (!TvOwner.isOwner(ctx)) return "o Sofaly não é mais o dono do aparelho (Device Owner)"
         val pronto = CountDownLatch(1)
         var ok = false
         try {

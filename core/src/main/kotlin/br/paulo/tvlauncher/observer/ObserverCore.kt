@@ -111,7 +111,7 @@ object ObserverCore {
             if (it < LOW_MEMORY_MB) add(Finding(Kind.LOW_MEMORY, Severity.WARNING, "só $it MB de memória livre (limite $LOW_MEMORY_MB)"))
         }
         v(Signal.MEMORY_PRESSURE)?.let {
-            if (it >= PRESSURE_LEVEL && it < 20) add(Finding(Kind.MEMORY_PRESSURE, Severity.WARNING, "o Android pediu memória com o launcher na frente (nível $it)"))
+            if (it >= PRESSURE_LEVEL && it < 20) add(Finding(Kind.MEMORY_PRESSURE, Severity.WARNING, "o Android pediu memória com o Sofaly na frente (nível $it)"))
         }
         v(Signal.SLOW_FRAMES_PCT)?.let {
             if (it > SLOW_FRAMES_PCT) add(Finding(Kind.SLOW_HOME, Severity.INFO, "$it% dos quadros da HOME saíram lentos"))

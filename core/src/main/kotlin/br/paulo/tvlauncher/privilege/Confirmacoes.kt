@@ -40,7 +40,7 @@ object Confirmacoes {
             "Pelo painel. Tirar permissão nunca pergunta.", Modo.PERGUNTAR),
         ABRIR_FORA("abrir_fora", "Abrir a TV para fora de casa",
             "Ligar o acesso pela internet (MCP) ou a rede Tailscale.", Modo.PERGUNTAR),
-        ATUALIZACAO("atualizacao", "Atualização automática do launcher",
+        ATUALIZACAO("atualizacao", "Atualização automática do Sofaly",
             "Instala a versão nova sozinha com a tela apagada. Bloqueado = só avisa.", Modo.PERMITIR,
             listOf(Modo.PERMITIR, Modo.BLOQUEAR));
         companion object { fun de(chave: String?): Acao? = entries.firstOrNull { it.chave == chave } }

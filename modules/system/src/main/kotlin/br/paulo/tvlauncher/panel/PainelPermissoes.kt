@@ -109,7 +109,7 @@ object PainelPermissoes {
 
     /** Troca uma permissão perigosa. [acao] = conceder | negar | padrao. Devolve null se deu certo, ou o motivo. */
     fun mudar(ctx: Context, pacote: String, permissao: String, acao: String): String? {
-        if (ProtectedApps.isProtected(ctx, pacote)) return "as permissões deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)"
+        if (ProtectedApps.isProtected(ctx, pacote)) return "as permissões deste app não se mexem pelo painel (o sistema ou o Sofaly dependem dele)"
         val p = info(ctx, pacote) ?: return "app não encontrado"
         if (permissao !in (p.requestedPermissions ?: emptyArray())) return "o app não pede essa permissão"
         val pi = try { ctx.packageManager.getPermissionInfo(permissao, 0) } catch (e: PackageManager.NameNotFoundException) { null }
@@ -120,7 +120,7 @@ object PainelPermissoes {
             "padrao" -> DevicePolicyManager.PERMISSION_GRANT_STATE_DEFAULT
             else -> return "ação inválida"
         }
-        if (!TvOwner.isOwner(ctx)) return "o launcher não é mais o dono do aparelho (Device Owner)"
+        if (!TvOwner.isOwner(ctx)) return "o Sofaly não é mais o dono do aparelho (Device Owner)"
         if (!TvOwner.setPermission(ctx, pacote, permissao, estado))
             // Medido em outros aparelhos: o Android 12+ pode recusar conceder câmera/microfone/localização pelo admin.
             return "o Android recusou (algumas, como câmera e microfone, ele só deixa a pessoa conceder na TV)"
@@ -129,7 +129,7 @@ object PainelPermissoes {
 
     /** Troca um acesso especial pelo shell. [acao] = permitir | negar | padrao. Bloqueia até ~40 s. */
     fun mudarEspecial(ctx: Context, pacote: String, op: String, acao: String): String? {
-        if (ProtectedApps.isProtected(ctx, pacote)) return "os acessos deste app não se mexem pelo painel (o sistema ou o launcher dependem dele)"
+        if (ProtectedApps.isProtected(ctx, pacote)) return "os acessos deste app não se mexem pelo painel (o sistema ou o Sofaly dependem dele)"
         if (!ChecagensPainel.pacoteValido(pacote)) return "pacote inválido"
         val e = ESPECIAIS.firstOrNull { it.opShell == op } ?: return "acesso desconhecido"
         val p = info(ctx, pacote) ?: return "app não encontrado"
@@ -137,7 +137,7 @@ object PainelPermissoes {
         val modo = when (acao) { "permitir" -> "allow"; "negar" -> "ignore"; "padrao" -> "default"; else -> return "ação inválida" }
         // Tudo aqui veio de tabela fixa ou foi validado (pacote): o comando não tem nenhum texto livre do navegador.
         TvShell.run(ctx, "appops set --uid $pacote ${e.opShell} $modo")
-            ?: return "o shell do launcher não respondeu (a depuração sem fio está ligada?)"
+            ?: return "o shell do Sofaly não respondeu (a depuração sem fio está ligada?)"
         // Confere lendo de volta, em vez de confiar na saída do comando.
         val o = JSONObject()
         estadoEspecial(ctx, pacote, p.applicationInfo?.uid ?: -1, e, o)

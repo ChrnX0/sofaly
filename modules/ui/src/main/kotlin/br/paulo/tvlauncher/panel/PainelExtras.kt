@@ -126,7 +126,7 @@ object PainelExtras {
         val get = metodo == "GET"; val post = metodo == "POST"
         return when {
             get && rota == "estado" -> ok(estado(app))
-            // Erros do launcher sem dado pessoal (ErrosFiltrados), para o bloco "Erros do launcher" da aba Saúde (11/11/2026).
+            // Erros do Sofaly sem dado pessoal (ErrosFiltrados), para o bloco "Erros do Sofaly" da aba Saúde (11/11/2026).
             get && rota == "erros" -> ok(ErrosFiltrados.json(app, 5))
             // Item 6 (Brainstorm 26/11): o relato vai assinado para o api.sofaly.tv, em particular (antes: issue pública).
             post && rota == "erros/relatar" -> when (br.paulo.tvlauncher.RelatarProblema.enviar(app,
@@ -282,7 +282,7 @@ object PainelExtras {
                 val r = RecadoImagem.mostrar(app, o.optString("texto").ifBlank { null }, bytes,
                     if (o.has("segundos")) o.optInt("segundos") else null) ?: return erro(400, "imagem inválida (JPEG, PNG ou WebP até 4 MB)")
                 PainelArmazem.registrar(app, ip, "recado com foto (${bytes.size / 1024} KB)", r.word)
-                if (r == TvNotice.Result.SHOWN) ok() else erro(409, "a acessibilidade do launcher está desligada, ou a TV está dormindo")
+                if (r == TvNotice.Result.SHOWN) ok() else erro(409, "a acessibilidade do Sofaly está desligada, ou a TV está dormindo")
             }
             // ---- 2ª leva (10/11/2026)
             post && rota == "caches/limpar" -> {

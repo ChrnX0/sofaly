@@ -143,7 +143,7 @@ object FotoPerfil {
     ): String? {
         val nome = nomeArquivo(conta, conhecidos) ?: return "conta inválida"
         if (tamanho > LIMITE_BYTES) return "foto maior que 8 MB"
-        val pasta = ctx.getExternalFilesDir(null) ?: return "a TV está sem a pasta do launcher agora"
+        val pasta = ctx.getExternalFilesDir(null) ?: return "a TV está sem a pasta do Sofaly agora"
         pasta.mkdirs()
         // Temporário começando com "." e com nome único: dois envios juntos não escrevem no mesmo arquivo.
         val tmp = File.createTempFile(".perfil", ".tmp", pasta)
