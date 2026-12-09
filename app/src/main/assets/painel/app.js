@@ -3636,6 +3636,10 @@ async function carregarRede() {
   mostrar($('statusRede'), 'Carregando…');
   let r;
   try { r = await chamar('GET', '/api/rede/historico?horas=' + horasRede); } catch (e) { mostrar($('statusRede'), textoErro(e)); return; }
+  // Resposta sem o formato esperado (TV em versão diferente, corpo vazio): mesma mensagem dos outros erros.
+  if (!r || !Array.isArray(r.amostras) || !r.resumo || !Array.isArray(r.quedas)) {
+    mostrar($('statusRede'), textoErro(new TypeError('resposta sem amostras'))); return;
+  }
   mostrar($('statusRede'), r.amostras.length ? '' :
     'Ainda sem medições: o launcher mede a cada ' + r.intervaloMin + ' min. Volte daqui a pouco.');
   const s = r.resumo;

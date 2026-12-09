@@ -93,6 +93,7 @@ function medir({ letra, ingles, lingua, igual }) {
 }
 
 // Frases (3+ palavras) de cada página em inglês, para achar o que ficou sem traduzir nas outras línguas.
+const PLANTAR = !!arg('--plantar');
 const chrome = arg('--chrome');
 const navegador = await pw.chromium.launch(chrome ? { executablePath: chrome } : (process.env.CI ? { channel: 'chrome' } : {}));
 async function frasesEn(nomeArq) {
@@ -127,6 +128,12 @@ for (const l of LINGUAS) {
       page.on('pageerror', (e) => erros.push(e));
       await page.goto(BASE + url, { waitUntil: 'load' });
       await page.waitForTimeout(150);
+      if (PLANTAR) await page.evaluate(() => {
+        // Controle negativo: dois textos cortados de propósito (reticências e altura fixa). O detector TEM de achar os dois.
+        document.body.insertAdjacentHTML('beforeend',
+          '<p style="width:90px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">texto plantado bem comprido para passar da caixa</p>' +
+          '<div style="width:90px;height:18px;overflow:hidden">outro texto plantado que quebra em varias linhas e perde as de baixo</div>');
+      });
       const r = await page.evaluate(medir, { letra: LETRA, ingles, lingua: l, igual: IGUAL_DE_VERDADE });
       conferidas++;
       const onde = `${url}/${v.nome}`;
@@ -159,4 +166,12 @@ if (LETRA === 1 && !arg('--linguas')) {
   letraStatus = g.status || 0;
   console.log(g.stdout);
 }
-process.exit(falhas.length || letraStatus ? 1 : 0);
+// Controle negativo do detector de texto cortado: com texto plantado o teste TEM de falhar apontando os dois.
+let controleStatus = 0;
+if (LETRA === 1 && !arg('--linguas') && !PLANTAR) {
+  const c = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--plantar', '--linguas', 'en'], { encoding: 'utf8' });
+  const achou = /texto plantado bem comprido/.test(c.stdout) && /outro texto plantado/.test(c.stdout);
+  if (c.status !== 1 || !achou) { controleStatus = 1; console.log('### Controle do detector de texto cortado FALHOU: o texto plantado não foi achado.\n' + c.stdout.slice(0, 600)); }
+  else console.log('Controle do detector de texto cortado: achou os dois textos plantados.');
+}
+process.exit(falhas.length || letraStatus || controleStatus ? 1 : 0);
