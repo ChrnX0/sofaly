@@ -12,6 +12,12 @@ class HomeDrawDebugTest {
         assertEquals(emptySet<String>(), HomeDrawDebug.ler(""))
     }
 
+    /** As partes de "textos" e a camada do texto da troca de mundo (09/12/2026) chegam pelo adb. */
+    @Test fun partesDosTextosECamada() {
+        assertEquals(setOf("textos_linha", "textos_cards", "textos_outros"), HomeDrawDebug.ler("textos_linha,textos_cards,textos_outros"))
+        assertEquals(setOf("texto_camada"), HomeDrawDebug.ler("texto_camada", HomeDrawDebug.REDUCOES))
+    }
+
     @Test fun listaVaziaVoltaTudo() {
         var refez = 0
         HomeDrawDebug.aoMudar = { refez++ }

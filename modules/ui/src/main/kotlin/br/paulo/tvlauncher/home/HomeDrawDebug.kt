@@ -40,8 +40,14 @@ object HomeDrawDebug {
      *   (8 cards entrando + nomes + anel + 3 textos), e a Sala mostrava a troca presa em "Slow issue draw commands".
      *   Parada a HOME não muda nada (alpha 0 ou 1); só o meio do esmaecimento: cada filho recebe o alpha sozinho em vez
      *   do card inteiro (a placa aparece um pouco sob a arte durante os ~400 ms). Desligada, o jeito antigo.
+     * - textos_linha / textos_cards / textos_outros: "textos" em três partes (09/12/2026). Na Sala, a troca de mundo perdia
+     *   7,5-8,3% dos quadros com tudo ligado e 0% com "textos" desligado (2 rodadas), sem ganho em fundo, recorte ou
+     *   cards em camada. As partes dizem qual texto pesa: o nome e a descrição do mundo (linha), os nomes dentro e embaixo
+     *   dos cards (cards) ou o resto da HOME (ilha, relógio...), que se redesenha junto porque cada quadro da troca refaz a
+     *   tela inteira.
      */
-    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
+    val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve",
+        "textos_linha", "textos_cards", "textos_outros")
 
     /**
      * As reduções candidatas (03/12/2026), achadas lendo o código da HOME:
@@ -57,10 +63,14 @@ object HomeDrawDebug {
      *   refeita. O card em foco fica fora (o ícone dele se mexe e refaria a camada a cada quadro). Mesma cara;
      * - icones_parados: o ícone do mundo e o do card em foco param de se mexer (sem isto a HOME pede quadro sem parar,
      *   mesmo sem tecla). Muda a cara: só para medir quanto o movimento contínuo custa.
+     * - texto_camada (09/12/2026): na troca de mundo, o nome e a descrição do mundo entram (alpha + subida) dentro de uma
+     *   camada de hardware (ViewPropertyAnimator.withLayer). Sem ela, cada quadro dos ~300 ms redesenha as letras com a
+     *   sombra de 10 dp de desfoque, e o desfoque de texto vira caminho no atlas (DrawAtlasPathOp no atrace da Sala);
+     *   com ela, letras e sombra são desenhadas uma vez e cada quadro só cola a camada. Mesma cara.
      */
-    val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados")   // fundo_opaco virou padrão (04/12/2026)
+    val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada")   // fundo_opaco virou padrão (04/12/2026)
 
-    private val SO_NO_STRIP = setOf("camada_cards", "icones_parados")
+    private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada")
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
@@ -98,7 +108,7 @@ object HomeDrawDebug {
         val p = desligadas - SO_NA_VIEW; val r = reducoes - SO_NO_STRIP
         if (p.isEmpty() && r.isEmpty()) return
         val d = raiz.resources.displayMetrics.density
-        percorrer(raiz) { v ->
+        percorrer(raiz, null) { v, strip ->
             val nome = v.javaClass.simpleName
             if ("fundo" in p && (nome == "PhotoBackground" || nome == "WallpaperPluginView")) v.visibility = View.INVISIBLE
             if ("capa" in p && nome == "CapaFoco") v.visibility = View.INVISIBLE
@@ -107,7 +117,7 @@ object HomeDrawDebug {
             if ("recorte" in p && v.clipToOutline) v.clipToOutline = false
             if (v is TextView) {
                 if ("sombra_texto" in p && v.shadowRadius > 0f) v.setShadowLayer(0f, 0f, 0f, 0)
-                if ("textos" in p) v.visibility = View.INVISIBLE
+                if ("textos" in p || pedaco(v, strip) in p) v.visibility = View.INVISIBLE
                 val leve = SOMBRA_TEXTO_LEVE_DP * d
                 if ("sombra_texto_leve" in r && v.shadowRadius > leve) v.setShadowLayer(leve, v.shadowDx, v.shadowDy, v.shadowColor)
             }
@@ -128,8 +138,17 @@ object HomeDrawDebug {
         return null
     }
 
-    private fun percorrer(v: View, f: (View) -> Unit) {
-        f(v)
-        if (v is ViewGroup) for (i in 0 until v.childCount) percorrer(v.getChildAt(i), f)
+    /** Qual parte de "textos" é [v]: a linha do mundo, os cards (o resto dentro do StripLayer) ou o resto da HOME. */
+    private fun pedaco(v: TextView, strip: StripLayer?): String = when {
+        strip == null -> "textos_outros"
+        v === strip.nome || v === strip.desc -> "textos_linha"
+        else -> "textos_cards"
+    }
+
+    /** Percorre a árvore dizendo a cada view o StripLayer em que ela está (null = fora dele). */
+    private fun percorrer(v: View, strip: StripLayer?, f: (View, StripLayer?) -> Unit) {
+        f(v, strip)
+        val dentro = v as? StripLayer ?: strip
+        if (v is ViewGroup) for (i in 0 until v.childCount) percorrer(v.getChildAt(i), dentro, f)
     }
 }

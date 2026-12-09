@@ -302,6 +302,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             for (t in listOf(nome, barrinha, desc)) {
                 t.animate().cancel(); t.alpha = 0f; t.translationY = dp(6f * direcao)
                 t.animate().alpha(1f).translationY(0f).setStartDelay(StripHome.MS_TEXTO / 2).setDuration(StripHome.MS_TEXTO / 2 + 80).setInterpolator(curvaVoo)
+                    .apply { if (t !== barrinha && "texto_camada" in HomeDrawDebug.reducoes) withLayer() }   // ver HomeDrawDebug.REDUCOES
                     .withEndAction { t.animate().setStartDelay(0) }.start()
             }
         } else if (!linhaAnimando) {
