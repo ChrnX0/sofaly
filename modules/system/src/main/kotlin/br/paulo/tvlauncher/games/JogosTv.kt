@@ -226,7 +226,7 @@ object JogosTv {
     // ---------------------------------------------------------------- jogar no PC
 
     /** O PC responde? (porta 47989 do Sunshine/GeForce Experience, 27036 do Steam, ou 3389/445 de qualquer Windows) */
-    fun pcResponde(ip: String): Boolean = listOf(47989, 27036, 445, 3389).any { porta ->
+    fun pcResponde(ip: String): Boolean = Jogos.algumaAbre(Jogos.PORTAS_PC, 1200L) { porta ->
         try { Socket().use { it.connect(InetSocketAddress(ip, porta), 800) }; true } catch (_: Exception) { false }
     }
 
