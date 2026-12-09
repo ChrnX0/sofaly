@@ -6,11 +6,80 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import br.paulo.tvlauncher.games.Jogos
 import br.paulo.tvlauncher.games.JogosTv
+import br.paulo.tvlauncher.games.TurmaDiscord
 import br.paulo.tvlauncher.games.TurmaDiscordTv
+import br.paulo.tvlauncher.listen.CruzOuvir
+import br.paulo.tvlauncher.listen.IconeOuvir
+import br.paulo.tvlauncher.JogosActivity.Companion.P_TURMA
 import br.paulo.tvlauncher.network.AcordarPc
 
-// Turma do Discord (configurar e chamar) e "Jogar no PC" (ideia 3) da JogosActivity, separados do arquivo principal
+// Turma do Discord (a prateleira, a busca, configurar e chamar) e "Jogar no PC" (ideia 3) da JogosActivity, separados do arquivo principal
 // (fase 5 da refatoração G). Extensões da tela: mesmo comportamento, só mudou de arquivo.
+
+// ================================================================ turma: a prateleira e a busca
+
+/** A sala de voz (OK = QR grande), quem está online, "Chamar a turma" e a configuração. */
+internal fun JogosActivity.prateleiraTurma(): CruzOuvir.Prateleira {
+    val itens = ArrayList<CruzOuvir.Item>()
+    val config = CruzOuvir.Item("config", getString(R.string.turma_config_titulo), getString(R.string.turma_mostrar_texto),
+        icone = IconeOuvir.Tipo.OPCOES, abrir = { configurarTurma() })
+    when (val e = turma) {
+        null -> itens += CruzOuvir.Item("procurando", getString(R.string.turma_procurando), "", icone = IconeOuvir.Tipo.TURMA)
+        TurmaDiscordTv.Estado.SemServidor -> itens += CruzOuvir.Item("config", getString(R.string.turma_mostrar_titulo),
+            getString(R.string.turma_mostrar_texto), icone = IconeOuvir.Tipo.TURMA, abrir = { configurarTurma() })
+        TurmaDiscordTv.Estado.Desligado -> itens += CruzOuvir.Item("config", getString(R.string.turma_desligado_titulo),
+            getString(R.string.turma_desligado_texto), icone = IconeOuvir.Tipo.TURMA, abrir = { configurarTurma() })
+        TurmaDiscordTv.Estado.SemRede -> { itens += CruzOuvir.Item("semrede", getString(R.string.turma_sem_rede), "",
+            icone = IconeOuvir.Tipo.REDE, abrir = { buscarTurma() }); itens += config }
+        is TurmaDiscordTv.Estado.Pronta -> {
+            val t = e.turma
+            val servidor = TurmaDiscordTv.servidor(this)
+            for (sala in t.salas) {
+                val nomes = sala.membros.map { it.nome }
+                itens += CruzOuvir.Item("sala:" + sala.id, getString(R.string.turma_na_voz) + " · " + sala.nome,
+                    juntar(nomes) + "\n" + getString(R.string.turma_qr_dica), icone = IconeOuvir.Tipo.TURMA,
+                    abrir = { mostrarQrGrande(sala, servidor) })
+            }
+            if (TurmaDiscordTv.temWebhook(this)) itens += CruzOuvir.Item("chamar", getString(R.string.turma_chamar),
+                getString(R.string.turma_chamado), icone = IconeOuvir.Tipo.CONTROLE, abrir = { chamarTurma(escolhido?.nome) })
+            val gente = t.salas.flatMap { it.membros } + t.outros
+            for ((i, m) in gente.withIndex()) itens += CruzOuvir.Item("membro:$i:" + m.nome, m.nome, statusMembro(m), capa = m.avatar.orEmpty(),
+                cobrir = true, cor = Estilo.corCapa(m.nome),
+                monograma = ShortText.first(m.nome).uppercase(), abrir = { m.canalVoz?.let { id -> t.salas.firstOrNull { it.id == id } }?.let { mostrarQrGrande(it, servidor) } })
+            if (gente.isEmpty()) itens += CruzOuvir.Item("ninguem", getString(R.string.turma_ninguem), "", icone = IconeOuvir.Tipo.TURMA)
+            else if (t.online > gente.size) itens += CruzOuvir.Item("mais_online", getString(R.string.turma_mais_online, t.online - gente.size),
+                t.servidor, icone = IconeOuvir.Tipo.TURMA)
+            itens += config
+        }
+    }
+    val nome = (turma as? TurmaDiscordTv.Estado.Pronta)?.turma?.let { t -> getString(R.string.turma_titulo) + "\n" + getString(R.string.turma_online, t.online) /* pente fino 19/11: " · " quebrava e a 2ª linha começava com "·" */ }
+        ?: getString(R.string.turma_titulo)
+    return CruzOuvir.Prateleira(P_TURMA, nome, IconeOuvir.Tipo.TURMA, itens)
+}
+
+/** "online", "Fortnite" ou "ocupado · EA FC": a palavra do status vai junto quando não está só online. */
+private fun JogosActivity.statusMembro(m: TurmaDiscord.Membro): String {
+    val status = getString(when (m.status) {
+        TurmaDiscord.Status.ONLINE -> R.string.turma_status_online
+        TurmaDiscord.Status.AUSENTE -> R.string.turma_ausente
+        TurmaDiscord.Status.OCUPADO -> R.string.turma_ocupado
+    })
+    return when { m.jogo == null -> status; m.status == TurmaDiscord.Status.ONLINE -> m.jogo!!; else -> "$status · ${m.jogo}" }
+}
+
+internal fun JogosActivity.buscarTurma() {
+    if (TurmaDiscordTv.servidor(this).isEmpty()) { turma = TurmaDiscordTv.Estado.SemServidor; montar(); return }
+    val app = applicationContext
+    Fundo.rodar("jogos-turma") {
+        val e = TurmaDiscordTv.buscar(app)
+        runOnUiThread {
+            if (isDestroyed) return@runOnUiThread
+            // A rede caiu por um instante: fica a turma de antes em vez de piscar "sem conexão".
+            if (e is TurmaDiscordTv.Estado.SemRede && turma is TurmaDiscordTv.Estado.Pronta) return@runOnUiThread
+            turma = e; montar()
+        }
+    }
+}
 
 // ================================================================ turma: configurar e chamar
 
