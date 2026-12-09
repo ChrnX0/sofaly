@@ -25,6 +25,7 @@ class ScreenOffTickersTest {
         "Moldura.kt" to "legenda da moldura na tela",
         "CalibracaoActivity.kt" to "Activity que fecha sozinha quando o celular some",
         "MatrizAmostrasTv.kt" to "amostras do player, acaba sozinho",
+        "FocusMemory.kt" to "até 30 tentativas de 100 ms ao reabrir uma tela; acaba sozinho",
     )
 
     private val olhaATela = Regex("""isInteractive|telaAcesa|ACTION_SCREEN_OFF|ScreenOn\.""")

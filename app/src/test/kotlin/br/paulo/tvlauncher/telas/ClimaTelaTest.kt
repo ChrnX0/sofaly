@@ -67,6 +67,47 @@ class ClimaTelaTest {
                 .put("precipitation_sum", arr(9) { 6.2 }))
     }
 
+    /** Espera a previsão "chegar" (Fundo.rodar) e as 3 telas existirem: o foco sai do "Carregando". */
+    private fun esperarMontar(a: PrevisaoActivity) {
+        val carregando = a.getString(br.paulo.tvlauncher.resources.R.string.pv_carregando)
+        fun montando() = (a.window.decorView.findFocus() as? android.widget.TextView)?.text?.toString().let { it == null || it == carregando }
+        repeat(150) { if (montando()) { Thread.sleep(100); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) } }
+        ShadowLooper.idleMainLooper(4, TimeUnit.SECONDS)   // + a memória de foco (até 3 s)
+    }
+
+    /**
+     * Pouca memória (09/12/2026): recriada ou de volta do processo morto, a tela voltava às dicas (1ª) com a pessoa nos
+     * detalhes (3ª): o carrossel não guardava a tela à mostra e o item lembrado ficava numa tela escondida.
+     */
+    @Config(qualifiers = "pt-w960dp-h540dp-land-television-xhdpi")
+    @Test fun voltaNaMesmaTelaDoCarrossel() {
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        PrevisaoActivity.dadosDeTeste = previsao()
+        val c = Robolectric.buildActivity(PrevisaoActivity::class.java).setup()
+        esperarMontar(c.get())
+        repeat(3) {
+            c.get().dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_DOWN))
+            c.get().dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_DOWN))
+            ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        }
+        assertEquals("nos detalhes", 2, c.get().paginaAtual)
+        fun foco(a: PrevisaoActivity) = br.paulo.tvlauncher.input.FocusMemory.texto(a.window.decorView.findFocus() ?: a.window.decorView)
+        val antes = foco(c.get())
+        c.recreate(); esperarMontar(c.get())
+        assertEquals("recriada, ainda nos detalhes", 2, c.get().paginaAtual)
+        assertEquals(antes, foco(c.get()))
+        // Processo morto: o estado passa por um Parcel, como na TV.
+        val salvo = android.os.Bundle()
+        c.pause(); c.saveInstanceState(salvo); c.stop(); c.destroy()
+        val p = android.os.Parcel.obtain()
+        val volta = try { p.writeBundle(salvo); p.setDataPosition(0); p.readBundle(javaClass.classLoader)!! } finally { p.recycle() }
+        val c2 = Robolectric.buildActivity(PrevisaoActivity::class.java).create(volta).start().restoreInstanceState(volta).postCreate(volta).resume().visible()
+        esperarMontar(c2.get())
+        assertEquals("de volta do processo morto, ainda nos detalhes", 2, c2.get().paginaAtual)
+        assertEquals(antes, foco(c2.get()))
+        c2.pause().stop().destroy()
+    }
+
     private fun andar(lingua: String) {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         PrevisaoActivity.dadosDeTeste = previsao()
