@@ -423,6 +423,7 @@ class PainelRapidoActivity : Activity() {
     internal fun botaoRedondo(dentro: View, descricao: String, aoClicar: () -> Unit): FrameLayout = FrameLayout(this).apply {
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         contentDescription = descricao
         background = if (dentro is ImageView) null else anel(false)
         val lado = if (dentro is ImageView) dp(BOTAO_DP - 4) else dp(16)
@@ -582,6 +583,7 @@ class PainelRapidoActivity : Activity() {
             clipChildren = false; clipToPadding = false
             isFocusable = true
             isClickable = true
+            Estilo.comoBotao(this)
             addView(caixa, LinearLayout.LayoutParams(-1, dp(TILE_DP)))
             addView(tit, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
             addView(det, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2) })

@@ -227,6 +227,7 @@ class ColumnsScreen(private val a: Activity, titulo: String, subtitulo: String? 
     /** Item do trilho: uma caixa; o da seção aberta fica com o fundo um tom acima, o focado com o foco do sistema. */
     private fun railItem(name: String): TextView = Estilo.texto(a, Estilo.Papel.CORPO, name).apply {
         isFocusable = true; isClickable = true
+        Estilo.comoBotao(this)
         maxLines = 2
         gravity = Gravity.CENTER_VERTICAL or Gravity.START
         minimumHeight = dp(48)

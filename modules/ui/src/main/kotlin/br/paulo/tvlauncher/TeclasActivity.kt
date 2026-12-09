@@ -175,6 +175,7 @@ class TeclasActivity : Activity() {
         titulo(titulo)
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         background = Estilo.superficie(context, false)
         setOnClickListener { aoClicar() }
         setOnFocusChangeListener { v, temFoco ->

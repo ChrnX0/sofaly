@@ -356,6 +356,7 @@ class DiagnosticoActivity : Activity() {
         montarLinha(titulo, detalhe, nivel)
         isFocusable = true
         isClickable = true
+        Estilo.comoBotao(this)
         background = Estilo.superficie(context, false)
         setOnClickListener { aoClicar() }
         // Foco igual ao das outras telas: pílula branca e texto escuro. As cores do texto vêm de spans, então a linha
