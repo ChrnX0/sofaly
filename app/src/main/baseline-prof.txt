@@ -1881,6 +1881,7 @@ HSPLbr/paulo/tvlauncher/settings/ConfigAppearanceTabKt;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigDoorsKt$$ExternalSyntheticLambda10;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigDoorsKt$$ExternalSyntheticLambda16;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigDoorsKt$$ExternalSyntheticLambda3;->**(**)**
+HSPLbr/paulo/tvlauncher/settings/ConfigExtrasRowsKt;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigFamilyTabKt;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigHomeNetworkTabKt$$ExternalSyntheticLambda8;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigHomeNetworkTabKt;->**(**)**
@@ -1891,6 +1892,7 @@ HSPLbr/paulo/tvlauncher/settings/ConfigParentalTabKt$$ExternalSyntheticLambda35;
 HSPLbr/paulo/tvlauncher/settings/ConfigPowerTabKt;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigRemoteTabKt;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigRemoteTabKt;-><init>(Z)V
+HSPLbr/paulo/tvlauncher/settings/ConfigScreenLayoutKt;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigSearchKt$$ExternalSyntheticLambda5;->**(**)**
 HSPLbr/paulo/tvlauncher/settings/ConfigSearchKt$$ExternalSyntheticLambda5;-><init>(ILjava/lang/Object;Ljava/lang/Object;I)V
 HSPLbr/paulo/tvlauncher/settings/ConfigSearchKt$$ExternalSyntheticLambda5;-><init>(Ljava/lang/Object;ILjava/lang/Object;I)V
@@ -3629,12 +3631,14 @@ Lbr/paulo/tvlauncher/settings/ConfigAccountTabKt$$ExternalSyntheticLambda34;
 Lbr/paulo/tvlauncher/settings/ConfigAccountTabKt$$ExternalSyntheticLambda46;
 Lbr/paulo/tvlauncher/settings/ConfigAccountTabKt;
 Lbr/paulo/tvlauncher/settings/ConfigAppearanceTabKt;
+Lbr/paulo/tvlauncher/settings/ConfigExtrasRowsKt;
 Lbr/paulo/tvlauncher/settings/ConfigFamilyTabKt;
 Lbr/paulo/tvlauncher/settings/ConfigHomeNetworkTabKt;
 Lbr/paulo/tvlauncher/settings/ConfigLooksRowKt$$ExternalSyntheticLambda4;
 Lbr/paulo/tvlauncher/settings/ConfigParentalTabKt$$ExternalSyntheticLambda13;
 Lbr/paulo/tvlauncher/settings/ConfigPowerTabKt;
 Lbr/paulo/tvlauncher/settings/ConfigRemoteTabKt;
+Lbr/paulo/tvlauncher/settings/ConfigScreenLayoutKt;
 Lbr/paulo/tvlauncher/settings/ConfigSearchKt$$ExternalSyntheticLambda5;
 Lbr/paulo/tvlauncher/settings/ConfigSectionsKt$$ExternalSyntheticLambda0;
 Lbr/paulo/tvlauncher/settings/ConfigStartupRowsKt$$ExternalSyntheticLambda4;
@@ -4387,7 +4391,7 @@ PLbr/paulo/tvlauncher/ConfigLauncherActivity;->getDica$sofaly_ui_release()Landro
 PLbr/paulo/tvlauncher/ConfigLauncherActivity;->getGrade$sofaly_ui_release()Landroid/widget/LinearLayout;
 PLbr/paulo/tvlauncher/ConfigLauncherActivity;->getMenu$sofaly_ui_release()Landroid/widget/LinearLayout;
 PLbr/paulo/tvlauncher/ConfigLauncherActivity;->getRolagem$sofaly_ui_release()Landroid/widget/ScrollView;
-PLbr/paulo/tvlauncher/ConfigLauncherActivity;->itemMenu(ILbr/paulo/tvlauncher/ConfigLauncherActivity$Aba;)Landroid/widget/TextView;
+PLbr/paulo/tvlauncher/ConfigLauncherActivity;->itemMenu$sofaly_ui_release(ILbr/paulo/tvlauncher/ConfigLauncherActivity$Aba;)Landroid/widget/TextView;
 PLbr/paulo/tvlauncher/ConfigLauncherActivity;->mostrarAbasDoUso$sofaly_ui_release()V
 PLbr/paulo/tvlauncher/ConfigLauncherActivity;->nomeUso$sofaly_ui_release(Lbr/paulo/tvlauncher/family/UsoTv;)Ljava/lang/String;
 PLbr/paulo/tvlauncher/ConfigLauncherActivity;->onCreate(Landroid/os/Bundle;)V

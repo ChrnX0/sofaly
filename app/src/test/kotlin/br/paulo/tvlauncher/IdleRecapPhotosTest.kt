@@ -219,7 +219,7 @@ class IdleRecapPhotosTest {
     }
 
     @Test fun abaTelaEEnergiaGravaWattsETarifaAoLadoDaRetrospectiva() {
-        val extras = fonte("ConfigLauncherActivity.kt").substringAfter("internal fun extrasDaAba(").substringBefore("\n    }\n")
+        val extras = fonte("ConfigExtrasRows.kt").substringAfter("internal fun ConfigLauncherActivity.extrasDaAba(").substringBefore("\n}\n")
         assertTrue(extras.contains("if (k == Extras.Chave.RETROSPECTIVA) linhasEnergia(c)"))
         val linhas = fonte("ConfigPowerTab.kt").substringAfter("internal fun ConfigLauncherActivity.linhasEnergia(").substringBefore("\n}")
         assertTrue(linhas.contains("Extras.KEY_ENERGY_WATTS") && linhas.contains("Extras.KEY_ENERGY_CENTS_KWH"))

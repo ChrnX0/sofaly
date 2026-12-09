@@ -12,6 +12,7 @@ import br.paulo.tvlauncher.settings.abaRede
 import br.paulo.tvlauncher.settings.abaRemoto
 import br.paulo.tvlauncher.settings.abrirQrPainel
 import br.paulo.tvlauncher.settings.linhaQr
+import br.paulo.tvlauncher.settings.montarTela
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.PlanosTv
@@ -37,10 +38,8 @@ import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.family.CuidarDeLonge
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.PinNaTela
-import br.paulo.tvlauncher.family.PinTv
 import br.paulo.tvlauncher.family.UsoLocal
 import br.paulo.tvlauncher.family.UsoTv
-import br.paulo.tvlauncher.home.SofalyWordmark
 import br.paulo.tvlauncher.home.WrapRow
 import br.paulo.tvlauncher.settings.linhasAoLigar
 import br.paulo.tvlauncher.mcp.McpServidor
@@ -52,7 +51,6 @@ import br.paulo.tvlauncher.network.Velocidade
 import br.paulo.tvlauncher.network.WifiVisita
 import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.panel.MtpNaRede
-import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.panel.PinSeguro
 import br.paulo.tvlauncher.panel.QrCodigo
@@ -221,6 +219,9 @@ class ConfigLauncherActivity : Activity() {
     internal var pinValidoAte = 0L
     private var liberadoHospede = false   // modo hóspede: o PIN já foi acertado nesta visita às Configurações
 
+    /** O título da tela, pelo Estilo (o esqueleto em settings/ConfigScreenLayout.kt o põe no topo). */
+    internal fun tituloDaTela(): View = Estilo.tituloTela(this, getString(R.string.cfg_titulo))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         guiado = br.paulo.tvlauncher.home.ScreenStyle.guided(this)
@@ -357,91 +358,6 @@ class ConfigLauncherActivity : Activity() {
         if (codigo == PEDIDO_RECURSOS) recarregarAba()
     }
 
-    // ================================================================ esqueleto: menu à esquerda, conteúdo à direita
-
-    private fun montarTela(): View {
-        itensMenu.clear()   // a tela pode ser montada de novo (PIN do hóspede ao voltar): o menu antigo sai da lista
-        val raiz = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            background = Estilo.fundoTela(context)   // o grafite da HOME (sistema de design)
-            setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL + 9), dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL - 7))   // a mesma margem da HOME
-            // Painel ao lado: o vidro é o fundo da própria janela (SidePanel); aqui só a margem de dentro dele.
-            if (painel) { background = null; val m = dp(SidePanel.MARGEM_DP); setPaddingRelative(m, m, m, dp(Estilo.E2)) }
-            // Guiado: a lista começa no alto (o foco parado fica a 39% da tela) e encosta na margem da direita.
-            if (guiado) setPaddingRelative(0, dp(Estilo.MARGEM_VERTICAL), dp(Estilo.MARGEM_LATERAL), dp(Estilo.E2))
-            // A pílula com foco cresce 2% e passa um pouco da margem: sem isto a borda esquerda dela saía cortada (TV, 10/11/2026).
-            clipChildren = false; clipToPadding = false
-        }
-        if (!guiado) raiz.addView(Estilo.tituloTela(this, getString(R.string.cfg_titulo)))   // no guiado o título mora na explicação
-
-        colunas = LinearLayout(this).apply { orientation = if (painel) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL; clipChildren = false }
-        if (painel) {
-            // Painel: as abas da porta numa fileira em cima (Ajustes do tvOS); com uma aba só, a fileira some (menuDaPorta).
-            // Sem rolagem para o lado (Sala, 27/11/2026): "Acesso remoto" ficava cortado seco na borda e parecia defeito.
-            // As abas ficam compactas quando cabem; quando não cabem, dividem a largura e o nome quebra em 2 linhas.
-            menu = AbasQueCabem(this).apply { orientation = LinearLayout.HORIZONTAL; clipChildren = false; clipToPadding = false; setPaddingRelative(dp(4), dp(6), dp(4), dp(6)) }
-            menu.addView(itemDaBusca(), LinearLayout.LayoutParams(WRAP, WRAP).apply { marginEnd = dp(Estilo.E1) })
-            abas.forEachIndexed { i, aba -> menu.addView(itemMenu(i, aba), LinearLayout.LayoutParams(WRAP, WRAP).apply { marginEnd = dp(Estilo.E1) }) }
-            caixaMenu = menu
-            colunas.addView(caixaMenu, LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(Estilo.E1) })
-            mostrarAbasDoUso()
-        } else {
-        menu = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false; setPaddingRelative(0, dp(4), 0, dp(4)) }
-        menu.addView(itemDaBusca(), LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(10) })
-        abas.forEachIndexed { i, aba -> menu.addView(itemMenu(i, aba), LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(4) }) }
-        caixaMenu = ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipChildren = false; addView(menu)
-            // Igual ao conteúdo: corta embaixo (a última aba não passa por cima da barra de dicas; achado do teste de tela,
-            // ideia 96) e deixa 16 dp dos lados para a pílula com foco crescer.
-            addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> v.clipBounds = android.graphics.Rect(-dp(16), 0, v.width + dp(16), v.height) } }
-        mostrarAbasDoUso()
-        colunas.addView(caixaMenu, LinearLayout.LayoutParams(dp(270), MATCH))
-        // Sem linha separando menu e conteúdo (nenhuma outra tela tem): o espaço já separa as duas colunas.
-        colunas.addView(View(this), LinearLayout.LayoutParams(dp(Estilo.E3 + 8), MATCH))
-        }
-        conteudo = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            clipChildren = false; clipToPadding = false
-            setPaddingRelative(dp(12), dp(4), dp(24), dp(24))
-            if (painel) setPaddingRelative(dp(4), dp(4), dp(4), dp(Estilo.E3))
-        }
-        // Guiado: foco parado na mesma altura (FixedFocusScrollView), a lista corre por baixo dele.
-        rolagem = (if (guiado) br.paulo.tvlauncher.FixedFocusScrollView(this) else ScrollView(this)).apply {
-            isVerticalScrollBarEnabled = false; clipChildren = false; isSmoothScrollingEnabled = true; addView(conteudo)
-            // Corta em cima e embaixo (o conteúdo não passa por cima do título nem da barra de dicas), mas deixa 16 dp de folga
-            // dos lados para a linha com foco crescer sem ser cortada. A raiz não corta mais na margem (ver acima).
-            addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> v.clipBounds = android.graphics.Rect(-dp(16), 0, v.width + dp(16), v.height) }
-        }
-        colunas.addView(rolagem, if (painel) LinearLayout.LayoutParams(MATCH, 0, 1f) else LinearLayout.LayoutParams(0, MATCH, 1f))
-        raiz.addView(colunas, LinearLayout.LayoutParams(MATCH, 0, 1f).apply { topMargin = dp(if (painel) Estilo.E2 else 18) })
-        // As seis portas (23/11/2026, ConfigDoors.kt): no mesmo lugar do menu + conteúdo, uma tela de cada vez.
-        grade = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false; visibility = View.GONE
-            setPaddingRelative(dp(8), dp(4), dp(8), 0) }
-        raiz.addView(grade, LinearLayout.LayoutParams(MATCH, 0, 1f).apply { topMargin = dp(if (painel) Estilo.E2 else 18) })
-
-        // Dica fixa das teclas (mesmo jeito das dicas do player: 11sp, cor apagada). Muda com o lado em foco.
-        // Barra de dicas do controle (componente padrão do sistema de design). Muda com o lado em foco.
-        dica = FrameLayout(this).apply { setPaddingRelative(0, dp(12), 0, 0) }
-        // Logo Sofaly nas Configurações (18/11/2026, pedido do Paulo): no canto de baixo, na linha das dicas. O canto de
-        // cima é do relógio; aqui ela fica à vista sem disputar com o título.
-        val rodape = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        rodape.addView(dica, LinearLayout.LayoutParams(0, WRAP, 1f))
-        rodape.addView(SofalyWordmark(this, dp(26).toFloat()).apply { setPaddingRelative(0, dp(12), 0, 0) },
-            LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(Estilo.E3) })
-        mostrarDica(noMenu = true)
-        if (!guiado) { raiz.addView(rodape, LinearLayout.LayoutParams(MATCH, WRAP)); guia = null; return raiz }
-        // Guiado: [explicação | lista]. A barra de dicas e a marca descem para a coluna larga (na lista estreita apertavam).
-        val g = br.paulo.tvlauncher.settings.GuidedPane(this)
-        g.rodape.addView(rodape, LinearLayout.LayoutParams(MATCH, WRAP))
-        guia = g
-        return LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            background = Estilo.fundoTela(context)
-            clipChildren = false; clipToPadding = false
-            addView(g, LinearLayout.LayoutParams(0, MATCH, 1f))
-            addView(raiz, LinearLayout.LayoutParams(dp(br.paulo.tvlauncher.settings.GuidedPane.LISTA_DP + Estilo.MARGEM_LATERAL), MATCH))
-        }
-    }
-
     /** Uso "Simples"/"Para quem cuida" (UsoTv, degrau 2): as abas técnicas somem do menu (a aberta agora fica). */
     internal fun mostrarAbasDoUso() {
         // 23/11/2026: dentro de uma porta, o menu mostra só as abas dela (ConfigDoors.kt), já filtradas pelo uso.
@@ -454,7 +370,7 @@ class ConfigLauncherActivity : Activity() {
         UsoTv.CUIDA -> R.string.uso_cuida
     })
 
-    private fun itemMenu(i: Int, aba: Aba): TextView = TextView(this).apply {
+    internal fun itemMenu(i: Int, aba: Aba): TextView = TextView(this).apply {
         text = aba.titulo
         Estilo.aplicar(this, Estilo.Papel.CORPO)
         setPaddingRelative(dp(20), dp(11), dp(20), dp(11))
@@ -616,63 +532,6 @@ class ConfigLauncherActivity : Activity() {
     // ================================================================ aba: Acesso remoto
 
     // ================================================================ QR que abre o painel na página certa (ideia 43)
-
-    // ================================================================ chaves de Extras dentro das abas (ideia 46)
-
-    /**
-     * As chaves de [Extras] que moram em [aba] ([ExtrasAbas]), numa seção "Mais opções" no fim dela. As que o painel
-     * protege pedem o PIN aqui também (o mesmo PIN, com as mesmas tentativas, do controle parental).
-     */
-    internal fun extrasDaAba(c: LinearLayout, aba: ExtrasAbas.Aba, comSecao: Boolean = true) {
-        val porNome = Extras.Chave.values().associateBy { it.name }
-        val chaves = ExtrasAbas.daAba(aba, porNome.keys).mapNotNull { porNome[it] }
-            // "Entradas HDMI" num Chromecast (sem entrada) era uma chave que não faz nada (visto na Sala, 17/11/2026).
-            .filter { it != Extras.Chave.ENTRADAS_TV || EntradasTv.existe(this) }
-        if (chaves.isEmpty()) return
-        if (comSecao) secao(c, getString(R.string.cfg_extras_secao))
-        for (k in chaves) {
-            lateinit var l: LinhaCfg
-            val (tituloK, detalheK0) = Extras.titleAndDetail(Extras.label(this, k))
-            // Hora de dormir e tempo de tela travam o relógio só com o Device Owner (TravaRelogio): sem ele, avisa que
-            // mudar a data ou a hora da TV ainda dá a volta (revisão de 02/12/2026).
-            // Janela de atualização e diário de DNS só agem com o dono (Extras.OWNER_ONLY): sem ele, a chave diz isso em
-            // vez de parecer ligada e funcionando (caça 03/12/2026).
-            val avisoDono = when {
-                (k == Extras.Chave.HORA_DORMIR || k == Extras.Chave.TEMPO_TELA) && !TvOwner.isOwner(this) -> getString(R.string.tela_relogio_sem_dono)
-                Extras.needsOwnerNote(k, TvOwner.isOwner(this)) -> getString(R.string.cl_vpn_precisa_dono)
-                else -> null
-            }
-            val detalheK = if (avisoDono != null)
-                listOf(detalheK0, avisoDono).filter { it.isNotBlank() }.joinToString("\n")   // o aviso na linha de baixo, sem ". " colado
-            else detalheK0
-            l = linha(tituloK, detalheK, chave = Extras.ligado(this, k)) {
-                val mudar0 = { Extras.alternar(this, k); l.ligado(Extras.ligado(this, k)) }
-                // Aviso de segurança por cima do filme (08/12/2026): na hora de LIGAR, explica que aparece por cima de tudo, toca
-                // som e só funciona com a acessibilidade ligada. Desligar não pergunta nada.
-                val mudar = if (k.avisoPorCima && !Extras.ligado(this, k)) { { avisarAvisoPorCima(mudar0) } } else mudar0
-                val titulo = getString(if (k == Extras.Chave.HORA_DORMIR) R.string.dormir_pin else R.string.player_pin_titulo)
-                when {
-                    !Extras.precisaPinNaTv(k, Extras.ligado(this, k), PainelArmazem.temPin(this)) -> mudar()
-                    // Chaves de família (ideia 34): o PIN das crianças também vale, como na tela Extras antes.
-                    k in Extras.CHAVES_FAMILIA -> PinTv.pedir(this, titulo, familia = true) { certo -> if (certo) mudar() }
-                    else -> pedirPinParental(titulo, mudar)
-                }
-            }
-            c.addView(l, lp())
-            // Watts e tarifa logo abaixo da Retrospectiva da semana, que transforma as horas em kWh (caça 03/12/2026).
-            if (k == Extras.Chave.RETROSPECTIVA) linhasEnergia(c)
-        }
-    }
-
-    /** Pessoa desconhecida e alarme da casa: os dois que aparecem por cima do que a pessoa está vendo. */
-    private val Extras.Chave.avisoPorCima get() = this == Extras.Chave.AVISO_PESSOA || this == Extras.Chave.AVISO_ALARME
-
-    /** Caixa de aviso antes de ligar um alerta de segurança por cima dos apps (o texto diz que precisa da acessibilidade e de um sensor). */
-    private fun avisarAvisoPorCima(ligar: () -> Unit) {
-        CaixaTv(this, android.R.style.Theme_Material_Dialog_Alert).setTitle(R.string.casa_aviso_dlg_titulo).setMessage(R.string.casa_aviso_dlg_corpo)
-            .setPositiveButton(R.string.casa_aviso_dlg_ligar) { _, _ -> ligar() }
-            .setNegativeButton(R.string.cl_cancelar, null).show()
-    }
 
     // ================================================================ aba: Sistema
 
