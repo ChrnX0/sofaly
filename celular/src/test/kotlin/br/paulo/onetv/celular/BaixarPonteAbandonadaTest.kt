@@ -37,7 +37,7 @@ class BaixarPonteAbandonadaTest {
         override fun onCreate() = true
         override fun insert(uri: Uri, v: ContentValues?): Uri = Uri.parse("content://media/external/downloads/${proximo++}")
         override fun openFile(uri: Uri, modo: String): ParcelFileDescriptor =
-            ParcelFileDescriptor.open(File.createTempFile("dl", ".bin"), ParcelFileDescriptor.MODE_READ_WRITE)
+            ParcelFileDescriptor.open(File.createTempFile("dlx", ".bin"), ParcelFileDescriptor.MODE_READ_WRITE)
         override fun delete(uri: Uri, s: String?, a: Array<String>?): Int { apagados += uri; return 1 }
         override fun update(uri: Uri, v: ContentValues?, s: String?, a: Array<String>?): Int { liberados += uri; return 1 }
         override fun query(uri: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?): Cursor? = null
