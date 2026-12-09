@@ -23,13 +23,16 @@ class HomeProfileRulesTest {
     }
 
     companion object {
-        /** MainActivity e as classes internas, os arquivos Home*.kt do pacote raiz, o pacote home, o app e o observer. */
+        /** MainActivity e as classes internas, os arquivos Home*.kt do pacote raiz, o pacote home, o app, o observer e a cruz de Ouvir. */
         val REGRAS = listOf(
             "br/paulo/tvlauncher/MainActivity**",
             "br/paulo/tvlauncher/Home**",
             "br/paulo/tvlauncher/home/**",
             "br/paulo/tvlauncher/LauncherApp**",
             "br/paulo/tvlauncher/observer/**",
+            // A cruz de Ouvir (Rádio, Podcasts): o perfil listava métodos de CruzOuvir pelo nome; a fase 5 levou parte dela
+            // para CruzOuvirViews.kt (#1715), e este curinga mantém as duas compiladas.
+            "br/paulo/tvlauncher/listen/CruzOuvir**",
         )
     }
 }
