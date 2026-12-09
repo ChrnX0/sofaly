@@ -8,6 +8,7 @@ on:
     paths:
       - 'app/src/main/assets/painel/**'
       - 'scripts/painel-navegador.mjs'
+      - 'scripts/painel-interacao.mjs'
       - 'scripts/padrao-visual*'
       - 'site/**'
       - 'website/**'
@@ -33,6 +34,10 @@ jobs:
         run: npm install --no-save --no-package-lock playwright-core@1.63.0
       - name: Todas as páginas, 27 línguas, computador e celular
         run: node scripts/painel-navegador.mjs
+      # PIN pedido/cancelado/errado, sessão caída, Copiar da IA e cada botão (TV de mentira que muda de comportamento).
+      - name: Fluxos com PIN, sessão caída e botões
+        if: always()
+        run: node scripts/painel-interacao.mjs
       # Padrão visual (27/11/2026): contraste, letra, fundo azulado e dica de tecla no painel e no site, escuro e claro.
       - name: Padrão visual do painel e do site
         if: always()

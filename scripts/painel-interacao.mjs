@@ -1,0 +1,182 @@
+// Painel web em Chromium contra uma TV de mentira que MUDA de comportamento: PIN pedido, PIN cancelado,
+// PIN errado e sessão caída (401). Confere o que o navegador-estático (painel-navegador.mjs) não vê:
+//   1. #1662: PIN cancelado na chave do MCP não apaga a chave que a pessoa colou;
+//   2. #1659: "Copiar" do endereço da IA avisa quando a cópia falha (e quando dá certo);
+//   3. PIN errado: o quadro fica aberto com a mensagem; sessão caída: volta para a tela de entrar;
+//   4. toda página abre sem erro de script e todo botão visível reage (mexe na tela, numa chamada ou no foco).
+// Uso: node scripts/painel-interacao.mjs [--chrome /caminho]   (sai 1 se algo falhou)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+let pw;
+try { pw = require('playwright'); } catch { pw = require('playwright-core'); }
+const PAINEL = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'app/src/main/assets/painel');
+const args = process.argv.slice(2);
+const chrome = args.includes('--chrome') ? args[args.indexOf('--chrome') + 1] : undefined;
+
+const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
+  '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
+const RESP = {
+  '/api/estado': { logado: true, aparelho: 'TV de teste', naTela: 'Tela inicial' },
+  '/api/apps': { apps: [{ pacote: 'com.exemplo.video', nome: 'Vídeo', oculto: false, sistema: false }] },
+  '/api/tvs': { tvs: [] },
+  '/api/papeis': { convites: [] },
+  '/api/mcp': { ligado: true, endereco: 'https://onetv-teste.exemplo.ts.net/mcp' },
+};
+const modo = { pin: 'ok', sessao: true };   // pin: ok | pedir | errado
+const chamadas = [];
+const servidor = http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://x');
+  if (url.pathname.startsWith('/api/')) {
+    let corpo = '';
+    req.on('data', (d) => { corpo += d; });
+    req.on('end', () => {
+      chamadas.push(`${req.method} ${url.pathname}`);
+      const json = (st, o) => { res.writeHead(st, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
+      if (url.pathname === '/api/eventos') { res.writeHead(204); res.end(); return; }
+      if (!modo.sessao && url.pathname !== '/api/estado') return json(401, { erro: 'sessao' });
+      if (url.pathname === '/api/confirmar') return modo.pin === 'errado' ? json(401, { erro: 'PIN errado', restantes: 2 }) : json(200, { ok: true });
+      if (req.method === 'POST' && modo.pin !== 'ok') return json(403, { precisaPin: true, erro: 'PIN' });
+      json(200, RESP[url.pathname] || {});
+    });
+    return;
+  }
+  const nome = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+  const arq = path.join(PAINEL, path.normalize(nome).replace(/^(\.\.[/\\])+/, ''));
+  if (!arq.startsWith(PAINEL) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arq)] || 'application/octet-stream' });
+  fs.createReadStream(arq).pipe(res);
+});
+await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${servidor.address().port}/`;
+
+const falhas = [];
+const ok = (cond, msg) => { if (!cond) { falhas.push(msg); console.log('FALHOU:', msg); } else console.log('ok:', msg); };
+
+const navegador = await pw.chromium.launch(chrome ? { executablePath: chrome } : (process.env.CI ? { channel: 'chrome' } : {}));
+async function nova(extra = {}) {
+  const ctx = await navegador.newContext({ viewport: { width: 1280, height: 800 }, ...extra });
+  const p = await ctx.newPage();
+  const erros = [];
+  p.on('pageerror', (e) => erros.push(`${e.name}: ${e.message}`));
+  p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) erros.push(`console: ${m.text()}`); });
+  return { ctx, p, erros };
+}
+// TypeError por dado que a TV de mentira não manda (lista ausente) só vai para o relatório, como no painel-navegador.
+const grave = (e) => /^(ReferenceError|SyntaxError)/.test(e);
+const ir = async (p, aba) => { await p.evaluate((a) => mudarAba(a, false), aba); await p.waitForTimeout(250); };
+const aviso = (p) => p.evaluate(() => [...document.querySelectorAll('.aviso-flutuante, #avisos *, [role=status]')].map((e) => e.textContent).join('|'));
+
+// ---- 1. #1662: PIN cancelado não apaga a chave do MCP ----
+{
+  modo.pin = 'pedir'; modo.sessao = true;
+  const { ctx, p, erros } = await nova();
+  await p.goto(BASE); await p.waitForTimeout(500);
+  await ir(p, 'remoto');
+  await p.evaluate(() => { const d = $('campoChaveMcp').closest('details'); if (d) d.open = true; });
+  await p.fill('#campoChaveMcp', 'tskey-auth-teste');
+  const abrir = async () => { await p.click('#formMcp button[type=submit]'); await p.waitForSelector('#modal:not([hidden])'); };
+  const pedePin = async () => { await p.click('#btnOkModal'); await p.waitForSelector('#pinModal:not([hidden])', { timeout: 3000 }); };
+  // PIN cancelado
+  await abrir(); await pedePin();
+  await p.click('#btnCancelarModal'); await p.waitForTimeout(200);
+  ok(!(await p.isVisible('#modal')), 'PIN cancelado: o quadro fecha');
+  ok(await p.inputValue('#campoChaveMcp') === 'tskey-auth-teste', '#1662 PIN cancelado: a chave colada continua no campo');
+  // PIN errado: quadro fica aberto com mensagem
+  modo.pin = 'errado';
+  await abrir(); await pedePin();
+  await p.fill('#pinModal', '111111'); await p.click('#btnOkModal'); await p.waitForTimeout(400);
+  ok(await p.isVisible('#modal') && /PIN/.test(await p.textContent('#erroModal')), 'PIN errado: quadro aberto com a mensagem');
+  ok(await p.inputValue('#campoChaveMcp') === 'tskey-auth-teste', 'PIN errado: a chave continua no campo');
+  await p.click('#btnCancelarModal');
+  // PIN certo
+  modo.pin = 'pedir';
+  await abrir(); await pedePin();
+  modo.pin = 'ok';
+  await p.fill('#pinModal', '000000'); await p.click('#btnOkModal'); await p.waitForTimeout(500);
+  ok(!(await p.isVisible('#modal')) && await p.inputValue('#campoChaveMcp') === '', 'PIN certo: quadro fecha e o campo é limpo');
+  ok(!erros.some(grave), `1: sem erro de script grave (${erros.join('; ')})`);
+  await ctx.close();
+}
+
+// ---- 2. #1659: Copiar da IA ----
+for (const [rotulo, clip] of [['sem clipboard nem execCommand', 'falha'], ['com clipboard', 'ok']]) {
+  modo.pin = 'ok';
+  const { ctx, p, erros } = await nova();
+  await p.addInitScript((c) => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => (c === 'ok' ? Promise.resolve() : Promise.reject(new Error('negado'))) }, configurable: true });
+    if (c === 'falha') document.execCommand = () => false;
+  }, clip);
+  await p.goto(BASE); await p.waitForTimeout(500);
+  await ir(p, 'remoto');
+  if (await p.isVisible('#iaCopiar')) {
+    await p.evaluate(() => { window.__avisos = []; const o = window.aviso; window.aviso = (t, k) => { window.__avisos.push(t + '|' + (k || '')); return o(t, k); }; });
+    await p.click('#iaCopiar'); await p.waitForTimeout(300);
+    const av = await p.evaluate(() => window.__avisos.join(';'));
+    const txt = await p.textContent('#iaCopiar');
+    if (clip === 'falha') ok(/Não deu para copiar/.test(av), `#1659 ${rotulo}: avisa que não copiou (${av})`);
+    else ok(!/Não deu para copiar/.test(av), `#1659 ${rotulo}: não avisa erro (botão: ${txt.trim()})`);
+  } else ok(false, '#iaCopiar não visível na página remoto');
+  ok(!erros.some(grave), `2 ${rotulo}: sem erro de script grave (${erros.join('; ')})`);
+  await ctx.close();
+}
+
+// ---- 3. sessão caída ----
+{
+  modo.pin = 'ok'; modo.sessao = true;
+  const { ctx, p, erros } = await nova();
+  await p.goto(BASE); await p.waitForTimeout(500);
+  modo.sessao = false;
+  await ir(p, 'remoto'); await ir(p, 'apps'); await p.waitForTimeout(500);
+  const vis = await p.evaluate(() => { const e = document.getElementById('campoPin'); return !!(e && e.offsetParent); });
+  ok(vis, 'sessão caída (401): volta para a tela de entrar com o campo de PIN');
+  ok(!erros.some((e) => /ReferenceError|SyntaxError/.test(e)), `3: sem erro de script grave (${erros.join('; ')})`);
+  modo.sessao = true;
+  await ctx.close();
+}
+
+// ---- 4. todas as páginas: erro de script e botão sem reação ----
+{
+  modo.pin = 'ok'; modo.sessao = true;
+  const { ctx, p, erros } = await nova();
+  await p.goto(BASE); await p.waitForTimeout(600);
+  const paginas = await p.evaluate(() => Object.keys(PAGINAS));
+  const mudos = [];
+  for (const pg of paginas) {
+    await ir(p, pg);
+    const n = await p.evaluate(() => [...document.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled).length);
+    for (let i = 0; i < n; i++) {
+      const info = await p.evaluate((i) => {
+        const bs = [...document.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled);
+        const b = bs[i]; if (!b) return null;
+        if (b.type === 'submit' || /sair|desligar|reiniciar|apagar|limpar|esquecer|remover|excluir/i.test(b.textContent)) return { pular: true };
+        return { nome: (b.getAttribute('aria-label') || b.textContent || b.id).trim().slice(0, 40), id: b.id };
+      }, i);
+      if (!info || info.pular) continue;
+      const antes = chamadas.length;
+      const html = await p.evaluate(() => document.body.innerHTML.length + '|' + location.hash + '|' + document.activeElement?.id);
+      await p.evaluate((i) => [...document.querySelectorAll('button')].filter((b) => b.offsetParent && !b.disabled)[i]?.click(), i);
+      await p.waitForTimeout(120);
+      const depois = await p.evaluate(() => document.body.innerHTML.length + '|' + location.hash + '|' + document.activeElement?.id);
+      const modal = await p.evaluate(() => [...document.querySelectorAll('.modal')].some((m) => !m.hidden));
+      if (modal) await p.evaluate(() => { document.getElementById('btnCancelarModal')?.click(); document.querySelectorAll('.modal').forEach((m) => { m.hidden = true; }); });
+      if (html === depois && chamadas.length === antes && !modal) mudos.push(`${pg}: "${info.nome}" #${info.id}`);
+      if ((await p.evaluate(() => !!document.getElementById('campoPin')?.offsetParent))) { await p.goto(BASE); await p.waitForTimeout(400); await ir(p, pg); }
+    }
+  }
+  console.log('botões sem reação visível (candidatos, podem ser toggles de estado):', mudos.length);
+  for (const m of mudos) console.log('  -', m);
+  const graves = erros.filter(grave);
+  console.log('TypeError com dado de mentira (relatório):', new Set(erros.filter((e) => !grave(e))).size);
+  ok(graves.length === 0, `4: erros de script ao abrir páginas e clicar botões (${graves.slice(0, 8).join(' || ')})`);
+  await ctx.close();
+}
+
+await navegador.close();
+servidor.close();
+console.log(falhas.length ? `\n${falhas.length} falha(s)` : '\ntudo certo');
+process.exit(falhas.length ? 1 : 0);
