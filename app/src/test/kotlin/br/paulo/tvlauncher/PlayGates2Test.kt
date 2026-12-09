@@ -70,7 +70,7 @@ class PlayGates2Test {
     }
 
     @Test fun catalogoVazioNaPlayNaoMandaAdicionarLista() {
-        val f = fonte("ColunaCategorias.kt")
+        val f = fonte("CatalogEmptyState.kt")
         val corpo = f.substringAfter("fun vazioDoCatalogo(").substringBefore("\n}")
         val gate = corpo.indexOf("if (!PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY))")
         assertTrue(gate >= 0)
