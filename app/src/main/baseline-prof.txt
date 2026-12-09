@@ -4538,13 +4538,13 @@ PLbr/paulo/tvlauncher/MidiaRedeActivity$Secao;-><init>(Ljava/lang/String;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity$Volume;-><init>(Ljava/lang/String;Ljava/io/File;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;-><init>()V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->attachBaseContext(Landroid/content/Context;)V
-PLbr/paulo/tvlauncher/MidiaRedeActivity;->atualizarFicha()V
-PLbr/paulo/tvlauncher/MidiaRedeActivity;->desenhar(Ljava/lang/String;)V
+PLbr/paulo/tvlauncher/MidiaRedeActivity;->atualizarFicha$sofaly_ui_release()V
+PLbr/paulo/tvlauncher/MidiaRedeActivity;->desenhar$sofaly_ui_release(Ljava/lang/String;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->desenharRaiz$sofaly_ui_release$default(Lbr/paulo/tvlauncher/MidiaRedeActivity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->desenharRaiz$sofaly_ui_release(Ljava/lang/String;Ljava/lang/String;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->getCamada()Landroid/widget/FrameLayout;
-PLbr/paulo/tvlauncher/MidiaRedeActivity;->getFicha()Landroid/widget/LinearLayout;
+PLbr/paulo/tvlauncher/MidiaRedeActivity;->getFicha$sofaly_ui_release()Landroid/widget/LinearLayout;
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->getLista()Landroid/widget/ListView;
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->montarRaiz(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
 PLbr/paulo/tvlauncher/MidiaRedeActivity;->onCreate(Landroid/os/Bundle;)V
