@@ -3,7 +3,6 @@ package br.paulo.tvlauncher.telas
 import android.app.Activity
 import android.content.Intent
 import android.view.KeyEvent
-import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.OuvirServico
 import br.paulo.tvlauncher.listen.PodcastFeed
 import br.paulo.tvlauncher.settings.Extras
@@ -11,7 +10,6 @@ import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -36,42 +34,11 @@ class DiscoNasTelasMidiaTest {
 
     @After fun limpa() { VigiaDisco.desligar(); DadosDeTeste.limpar(); Extras.prefs(app).edit().clear().commit() }
 
-    private fun esperar(ms: Long) = repeat((ms / 200).toInt()) { Thread.sleep(50); ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS) }
-
-    private fun tecla(a: Activity, k: Int) {
-        a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, k)); a.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, k))
-        ShadowLooper.idleMainLooper(300, TimeUnit.MILLISECONDS)
-    }
-
-    private val D = KeyEvent.KEYCODE_DPAD_DOWN; private val U = KeyEvent.KEYCODE_DPAD_UP
-    private val R = KeyEvent.KEYCODE_DPAD_RIGHT; private val L = KeyEvent.KEYCODE_DPAD_LEFT
-    private val OK = KeyEvent.KEYCODE_DPAD_CENTER; private val PLAY = KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
-
-    /** Usa [cls] com o vigia ligado: abre, [teclas] (o que a pessoa faria), pausa e volta. Devolve o que não é permitido. */
     private fun vigiar(cls: Class<out Activity>, dados: Boolean, teclas: List<Int>, extras: (Intent) -> Unit = {},
-                       depois: (Activity) -> Unit = {}): String {
-        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
-        System.setProperty("https.proxyHost", "127.0.0.1"); System.setProperty("https.proxyPort", "9")
-        if (dados) DadosDeTeste.preparar(app, cls.simpleName, "pt")
-        val v = VigiaDisco.ligar()
-        val c = Robolectric.buildActivity(cls, Intent(app, cls).also(extras)).setup()
-        esperar(3000)
-        val abrir = v.colher()
-        val a = c.get()
-        teclas.forEach { if (!a.isFinishing) tecla(a, it) }
-        depois(a)
-        esperar(1500)
-        val usar = v.colher()
-        c.pause(); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS); c.resume(); esperar(1000)
-        val voltar = v.colher()
-        val commits = HashMap(v.commits)
-        VigiaDisco.desligar()
-        runCatching { c.pause().stop().destroy() }
-        esperar(600)
-        return listOf("abrir" to abrir, "usar" to usar, "voltar" to voltar, "commit() de preferências" to commits)
-            .map { (f, m) -> f to VigiaDisco.naoPermitidos(m) }.filter { it.second.isNotEmpty() }
-            .joinToString("\n") { (f, m) -> "${cls.simpleName} $f:\n" + VigiaDisco.relato(m) }
-    }
+                       depois: (Activity) -> Unit = {}) = UsoVigiado.vigiar(cls, dados, teclas, extras, depois)
+    private fun esperar(ms: Long) = UsoVigiado.esperar(ms)
+    private val D = UsoVigiado.D; private val U = UsoVigiado.U; private val R = UsoVigiado.R; private val L = UsoVigiado.L
+    private val OK = UsoVigiado.OK; private val PLAY = UsoVigiado.PLAY
 
     private fun confere(r: String) = assertTrue("Disco/rede na thread da tela:\n$r", r.isEmpty())
 
