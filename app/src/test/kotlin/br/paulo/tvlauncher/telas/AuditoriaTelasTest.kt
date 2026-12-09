@@ -95,18 +95,18 @@ class AuditoriaTelasTest {
      * e PALAVRA PARTIDA reprovam (finlandês desde 03/12/2026: "Nukkumaanmenoaik|a" sem hífen no Extras).
      */
     @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
-    @Test fun alemao() = auditar("de", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA "))
+    @Test fun alemao() = auditar("de", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA ", "PORTUGUÊS NO TEXTO "))
     @Config(qualifiers = "fi-w960dp-h540dp-land-television-xhdpi")
-    @Test fun finlandes() = auditar("fi", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA "))
+    @Test fun finlandes() = auditar("fi", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA ", "PORTUGUÊS NO TEXTO "))
     @Config(qualifiers = "ar-w960dp-h540dp-land-television-xhdpi")
-    @Test fun arabe() = auditar("ar", so = listOf("TEXTO CORTADO "))
+    @Test fun arabe() = auditar("ar", so = listOf("TEXTO CORTADO ", "PORTUGUÊS NO TEXTO "))
 
     /**
-     * Russo (09/12/2026): palavras longas em cirílico, o outro texto que mais estoura. Começa só no relatório
-     * (auditoria-ru.md); promove para reprovar TEXTO CORTADO e PALAVRA PARTIDA quando o relatório estiver limpo.
+     * Russo (09/12/2026): palavras longas em cirílico, o outro texto que mais estoura. Relatório limpo na CI (116 telas, 0
+     * corte, 0 palavra partida, 0 português), então reprova TEXTO CORTADO, PALAVRA PARTIDA e PORTUGUÊS NO TEXTO.
      */
     @Config(qualifiers = "ru-w960dp-h540dp-land-television-xhdpi")
-    @Test fun russo() = auditar("ru", so = emptyList())
+    @Test fun russo() = auditar("ru", so = listOf("TEXTO CORTADO ", "PALAVRA PARTIDA ", "PORTUGUÊS NO TEXTO "))
 
     private fun auditar(idioma0: String, tema: br.paulo.tvlauncher.settings.SystemLook? = null, rotulo: String? = null,
                         so: List<String> = REPROVAM) {
@@ -527,7 +527,7 @@ class AuditoriaTelasTest {
         fun idiomaDaTela(a: Activity): String = a.resources.configuration.locales[0].language
 
         val REPROVAM = listOf("CONTRASTE ", "LETRA PEQUENA ", "FOCO INVISÍVEL ", "SEM NOME PARA O TALKBACK ", "TEXTO CORTADO ", "PALAVRA PARTIDA ", "ALVO PEQUENO ",
-            "NOME SÓ SÍMBOLO ", "NOME REPETIDO ", "SEM PAPEL ")
+            "NOME SÓ SÍMBOLO ", "NOME REPETIDO ", "SEM PAPEL ", "PORTUGUÊS NO TEXTO ")
         /** Classes que o leitor de tela fala como "nada em especial": um clicável assim não diz que é botão. */
         val PAPEL_GENERICO = setOf("android.widget.TextView", "android.view.View", "android.widget.LinearLayout",
             "android.widget.FrameLayout", "android.widget.RelativeLayout", "android.widget.ImageView", "android.view.ViewGroup")
