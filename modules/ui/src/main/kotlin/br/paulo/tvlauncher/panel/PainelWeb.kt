@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvAccessibility
@@ -524,7 +526,7 @@ object PainelWeb {
                         // Erro nosso no meio de uma rota: responde 500 em vez de fechar a conexão calado.
                         Log.w(TAG, "erro em ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}: $e")
                         br.paulo.tvlauncher.observer.ErrosTratados.anotar("painel ${req.metodo} ${ChecagensPainel.caminhoParaLog(req.caminho)}", e)
-                        erro(500, "erro na TV: ${e.javaClass.simpleName}")
+                        erro(500, "erro na TV: ${ErroMotivo.fraseEmPt(e)}")
                     }
                 }
             } catch (e: ErroHttp) {

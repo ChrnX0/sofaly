@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
 import android.content.Context
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.backup.StorageBackup
@@ -34,7 +36,7 @@ object PainelStorage {
             tarefa = nome
         }
         Fundo.rodar("PainelStorage") {
-            val motivo = runCatching { acao() }.getOrElse { it.javaClass.simpleName }
+            val motivo = runCatching { acao() }.getOrElse { ErroMotivo.fraseEmPt(it) }
             ultimo = JSONObject().put("tarefa", nome).put("ok", motivo == null).put("motivo", motivo ?: JSONObject.NULL)
             PainelArmazem.registrar(app, ip, "armazenamento: $nome", if (motivo == null) "ok" else "falhou")
             tarefa = null

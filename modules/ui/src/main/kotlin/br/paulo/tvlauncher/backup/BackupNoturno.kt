@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.backup
 
 import br.paulo.tvlauncher.ErroClaro
+import br.paulo.tvlauncher.ErroMotivo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.backup.folder
 import android.app.AlarmManager
@@ -275,12 +276,12 @@ object BackupNoturno {
                 destino == BackupNoturnoRegras.DRIVE -> { DriveBackup.enviar(app, nome, bytes); "Google Drive" }
                 BackupNoturnoRegras.idSmb(destino) != null -> {
                     val conta = contasSmb(app).firstOrNull { it.id == BackupNoturnoRegras.idSmb(destino) }
-                        ?: throw ErroClaro.SemDestino("a pasta do NAS foi apagada")
+                        ?: throw ErroMotivo.SemDestino("a pasta do NAS foi apagada")
                     enviarSmb(conta, nome, bytes); "NAS (${conta.nome})"
                 }
                 BackupNoturnoRegras.idNuvem(destino) != null -> {
                     val conta = contasNuvem(app).firstOrNull { it.id == BackupNoturnoRegras.idNuvem(destino) }
-                        ?: throw ErroClaro.SemDestino("a conta da nuvem foi apagada")
+                        ?: throw ErroMotivo.SemDestino("a conta da nuvem foi apagada")
                     NuvemBackup.enviar(conta, nome, bytes); nomeNuvem(conta)
                 }
                 else -> null
@@ -316,7 +317,7 @@ object BackupNoturno {
      * [escrever] só existe para o teste simular disco cheio.
      */
     fun gravarLocal(dir: File, nome: String, bytes: ByteArray, escrever: (File, ByteArray) -> Unit = { f, b -> f.writeBytes(b) }) {
-        if (!dir.isDirectory && !dir.mkdirs()) throw ErroClaro.SemDestino("não criei a pasta ${dir.name}")
+        if (!dir.isDirectory && !dir.mkdirs()) throw ErroMotivo.SemDestino("não criei a pasta ${dir.name}")
         dir.list()?.filter { it.endsWith(".tmp") && BackupNoturnoRegras.nomeValido(it.removeSuffix(".tmp")) }
             ?.forEach { File(dir, it).delete() }
         val tmp = File(dir, "$nome.tmp")
@@ -353,13 +354,13 @@ object BackupNoturno {
      * onde o Android deixa gravar sem permissão nenhuma. Devolve o rótulo para o registro ("pendrive" ou "pendrive (pasta do app)").
      */
     private fun enviarPendrive(app: Context, nome: String, bytes: ByteArray): String {
-        val raiz = pastaPendrive(app) ?: throw ErroClaro.SemDestino("nenhum pendrive conectado")   // < Android 11 = null
+        val raiz = pastaPendrive(app) ?: throw ErroMotivo.SemDestino("nenhum pendrive conectado")   // < Android 11 = null
         val acessoTotal = android.os.Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager()
         if (acessoTotal) {
             gravarLocal(File(raiz, BackupNoturnoRegras.PASTA_EXTERNA), nome, bytes)
             return "pendrive"
         }
-        val dono = pastaDoAppNoPendrive(app, raiz) ?: throw ErroClaro.SemDestino("o Android não abriu a pasta do app no pendrive")
+        val dono = pastaDoAppNoPendrive(app, raiz) ?: throw ErroMotivo.SemDestino("o Android não abriu a pasta do app no pendrive")
         gravarLocal(File(dono, BackupNoturnoRegras.PASTA_EXTERNA), nome, bytes)
         return "pendrive (pasta do app)"
     }

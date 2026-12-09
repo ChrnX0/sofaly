@@ -65,4 +65,15 @@ class PainelI18nTest {
         val web = CodeSource.file("PainelWeb.kt").readText()
         for (l in LINGUAS) assertTrue("i18n-$l.js fora da lista TIPOS do PainelWeb.kt", "\"/i18n-$l.js\" to" in web)
     }
+
+    /** Os motivos de erro (ErroMotivo.fraseEmPt) e os padrões que os recebem existem nas 26 línguas. */
+    @Test fun osMotivosDeErroEstaoTraduzidos() {
+        val motivos = listOf("sem espaço livre", "o pendrive ou a pasta não está disponível", "sem permissão para gravar ali",
+            "sem conexão", "erro ao gravar", "erro inesperado")
+        for (l in LINGUAS) {
+            val (t, p) = ler(l)
+            for (m in motivos) assertTrue("i18n-$l.js sem o motivo \"$m\"", "\"$m\"" in t)
+            assertTrue("i18n-$l.js: o padrão de erro com $" + "T1 sumiu", p.count { "\$" + "T1" in it } >= 10)
+        }
+    }
 }

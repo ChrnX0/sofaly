@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
 import br.paulo.tvlauncher.BuildConfig
 import android.app.PendingIntent
 import android.app.usage.UsageEvents
@@ -222,7 +224,7 @@ object PainelApps {
             }
         } catch (e: Exception) {
             Log.w(TAG, "desinstalar $pacote falhou: $e")
-            return "erro: ${e.javaClass.simpleName}"
+            return "erro: ${ErroMotivo.fraseEmPt(e)}"
         } finally {
             esperas.remove(id)
         }
@@ -341,7 +343,7 @@ object PainelApps {
             }
         } catch (e: Exception) {
             Log.w(TAG, "instalar falhou: $e")
-            return Instalado(null, null, null, "erro: ${e.javaClass.simpleName}")
+            return Instalado(null, null, null, "erro: ${ErroMotivo.fraseEmPt(e)}")
         } finally {
             tmp.delete()
             pastaPartes.deleteRecursively()

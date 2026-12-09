@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.ErroMotivo
+
 import br.paulo.tvlauncher.ClockAge
 import android.accessibilityservice.AccessibilityService
 import android.app.usage.StorageStatsManager
@@ -78,7 +80,7 @@ object PainelControle {
                         if (menor !== sw) sw.recycle()
                         jpg = ByteArrayOutputStream().use { menor.compress(Bitmap.CompressFormat.JPEG, 70, it); it.toByteArray() }
                         menor.recycle()
-                    } catch (e: Exception) { erro = "erro ao converter: ${e.javaClass.simpleName}" } finally { pronto.countDown() }
+                    } catch (e: Exception) { erro = "erro ao converter: ${ErroMotivo.fraseEmPt(e)}" } finally { pronto.countDown() }
                 }
                 override fun onFailure(codigo: Int) {
                     // Código 3 = pediu de novo antes de 333 ms; 1 = o serviço não declarou canTakeScreenshot.
@@ -197,7 +199,7 @@ object PainelControle {
             ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(link))
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); null
         } catch (e: android.content.ActivityNotFoundException) { "nenhum app da TV abre este link" }
-        catch (e: Exception) { "o Android não deixou abrir (${e.javaClass.simpleName})" }
+        catch (e: Exception) { "o Android não deixou abrir (${ErroMotivo.fraseEmPt(e)})" }
     }
 
     /**
@@ -212,7 +214,7 @@ object PainelControle {
             ctx.startActivity(android.content.Intent(ctx, br.paulo.tvlauncher.BrowserActivity::class.java)
                 .putExtra(br.paulo.tvlauncher.BrowserActivity.EXTRA_URL, link)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); null
-        } catch (e: Exception) { "o Android não deixou abrir (${e.javaClass.simpleName})" }
+        } catch (e: Exception) { "o Android não deixou abrir (${ErroMotivo.fraseEmPt(e)})" }
     }
 
     // ---------------------------------------------------------------- apps: abrir, parar, limpar dados
@@ -224,7 +226,7 @@ object PainelControle {
         return try {
             // Abrir tela vindo de segundo plano: liberado porque o launcher tem a permissão de sobreposição.
             ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); null
-        } catch (e: Exception) { "o Android não deixou abrir: ${e.javaClass.simpleName}" }
+        } catch (e: Exception) { "o Android não deixou abrir: ${ErroMotivo.fraseEmPt(e)}" }
     }
 
     /** Força a parada (como "Forçar parada" nas Configurações). O app volta a funcionar ao ser aberto de novo. */
