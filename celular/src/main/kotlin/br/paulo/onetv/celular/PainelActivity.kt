@@ -42,6 +42,7 @@ class PainelActivity : Activity() {
     }
 
     private lateinit var web: WebView
+    private var ponte: Baixar.Ponte? = null
     private lateinit var tv: Pareamento.Tv
     private var tentouFora = false
     // A página aberta agora é o https da TV (certificado fixado)? Só então a ponte de downloads grava. Lida pela ponte,
@@ -80,7 +81,7 @@ class PainelActivity : Activity() {
             // Só com a TV pareada pelo QR (certificado fixado): uma "TV" achada pela rede pode ser qualquer aparelho
             // anunciando o nome, e com a ponte gravaria arquivos em Downloads sem a pessoa pedir.
             // E só grava com a página atual em https da TV (caça 01/12): o http da primeira configuração fica sem ponte.
-            if (tv.fp.isNotEmpty()) addJavascriptInterface(Baixar.Ponte(applicationContext) { paginaSegura }, "OneTvBaixar")
+            if (tv.fp.isNotEmpty()) addJavascriptInterface(Baixar.Ponte(applicationContext) { paginaSegura }.also { ponte = it }, "OneTvBaixar")
             setDownloadListener { url, _, disposicao, mime, _ ->
                 val nome = Baixar.nomeSeguro(URLUtil.guessFileName(url, disposicao, mime))
                 when (Baixar.caminho(url, daTv(Uri.parse(url)), tv.fp.isNotEmpty())) {
@@ -188,7 +189,7 @@ class PainelActivity : Activity() {
     @Deprecated("Activity simples, sem AndroidX")
     override fun onBackPressed() { if (web.canGoBack()) web.goBack() else @Suppress("DEPRECATION") super.onBackPressed() }
 
-    override fun onDestroy() { if (::web.isInitialized) web.destroy(); super.onDestroy() }
+    override fun onDestroy() { ponte?.abandonar(); if (::web.isInitialized) web.destroy(); super.onDestroy() }
 
     private inner class Cliente : WebViewClient() {
         override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, erro: SslError) {
