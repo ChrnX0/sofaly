@@ -39,7 +39,7 @@ class HomeProfileRulesTest {
             "br/paulo/tvlauncher/Filmes**",
             "br/paulo/tvlauncher/Jogos**",
             "br/paulo/tvlauncher/Ouvir**",
-            // PodcastsDescobrir.kt e PodcastsMenus.kt (fase 5) também saíram de PodcastsActivity.kt.
+            // PodcastsDescobrir.kt, PodcastsMenus.kt e PodcastsShelves.kt (fase 5) também saíram de PodcastsActivity.kt.
             "br/paulo/tvlauncher/Podcasts**",
             "br/paulo/tvlauncher/Series**",
             // AlarmesEditor.kt e AlarmesLista.kt (fase 5) saíram de AlarmesActivity.kt; o perfil nomeava AlarmesActivity$Lista.
