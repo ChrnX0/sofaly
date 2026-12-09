@@ -89,7 +89,8 @@ IconeEclipse.kt cor 3
 IconeOuvir.kt cor 25
 IconeOuvir.kt letra 1
 IconesApp.kt cor 1
-IconesCruz.kt cor 138
+IconObjects.kt cor 123
+IconesCruz.kt cor 15
 IconesLinha.kt cor 1
 JogosActivity.kt cor 19
 JogosActivity.kt letra 3
