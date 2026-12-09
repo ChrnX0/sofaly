@@ -52,14 +52,39 @@ class PluginsActivity : Activity() {
         return false
     }
 
+    /**
+     * O que a tela mostra vem de perguntas ao system_server (serviços de fundo, provedores de cartão, 6 buscas de pacotes de
+     * ícones, um getApplicationInfo por item da vitrine). Porquê: feitas na thread da tela, a tela travava ao abrir e a
+     * cada volta (caça de esperas de binder, 09/12/2026, BinderNaTelaTest). Como: [montar] pergunta na fila [trabalho] e
+     * desenha com a resposta.
+     */
+    private class Carga(val fundos: List<WallpaperPlugins.Provider>, val pacotes: List<Pair<String, String>>,
+        val cartoes: List<PluginsTv.Instalado>, val botoes: List<PluginsTv.Instalado>, val vitrine: List<Pair<PluginCatalog.Entrada, Boolean>>)
+
     private fun montar() {
+        runCatching {
+            trabalho.execute {
+                val fundos = WallpaperPlugins.instalados(this)
+                val pacotes = PacoteIcones.deFora(this)
+                val instalados = (fundos.map { it.pacote } + pacotes.map { it.first }).toSet()
+                val vitrine = PluginsTv.vitrine(this).map { e ->
+                    val pac = e.pacote ?: e.lojaId?.let { LojaCurada.pacoteGuardado(this, it) }
+                    e to (pac != null && (pac in instalados || instaladoNoSistema(pac)))
+                }
+                val c = Carga(fundos, pacotes, PluginsTv.instalados(this), PluginTilesTv.instalados(this), vitrine)
+                runOnUiThread { if (!isDestroyed) montarCom(c) }
+            }
+        }
+    }
+
+    private fun montarCom(c: Carga) {
         // Molde das telas de ajuste (ColumnsScreen; passada da Sala 27/11/2026: esta ainda era a coluna única esticada,
         // com os títulos de seção no meio da lista). Agora cada tipo de plugin é uma seção do trilho à esquerda.
         val t = ColumnsScreen(this, getString(R.string.plg_titulo), getString(R.string.wp_det))
         var coluna: android.widget.LinearLayout
-        val fundos = WallpaperPlugins.instalados(this)
-        val pacotes = PacoteIcones.deFora(this)
-        val cartoes = PluginsTv.instalados(this)
+        val fundos = c.fundos
+        val pacotes = c.pacotes
+        val cartoes = c.cartoes
 
         // ---- Fundos
         coluna = t.section(getString(R.string.wp_secao_fundos))
@@ -110,7 +135,7 @@ class PluginsActivity : Activity() {
         }
 
         // ---- Botões do painel rápido (PluginTile, 24/11/2026)
-        val botoes = PluginTilesTv.instalados(this)
+        val botoes = c.botoes
         coluna = t.section(getString(R.string.ext_secao_botoes))
         if (botoes.isEmpty()) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.ext_nenhum_botao)))
         for (p in botoes) {
@@ -141,11 +166,7 @@ class PluginsActivity : Activity() {
 
         // ---- Conseguir plugins (vitrine)
         coluna = t.section(getString(R.string.wp_secao_descobrir))
-        val instalados = (fundos.map { it.pacote } + pacotes.map { it.first }).toSet()
-        val vitrine = PluginsTv.vitrine(this)
-        for (e in vitrine) {
-            val pac = e.pacote ?: e.lojaId?.let { LojaCurada.pacoteGuardado(this, it) }
-            val ja = pac != null && (pac in instalados || instaladoNoSistema(pac))
+        for ((e, ja) in c.vitrine) {
             val tipo = getString(if (e.tipo == PluginCatalog.Tipo.FUNDO) R.string.wp_tipo_fundo else R.string.wp_tipo_icones)
             val valor = Estilo.valor(this, if (ja) getString(R.string.wp_instalado) else "", seta = !ja)
             coluna.addView(Estilo.linhaOpcao(this, e.nome, listOf(tipo, PluginsTv.descricao(this, e)).filter { it.isNotEmpty() }.joinToString(" · "), valor).apply {

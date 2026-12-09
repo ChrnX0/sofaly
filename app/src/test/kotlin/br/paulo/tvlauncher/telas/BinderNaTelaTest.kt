@@ -31,9 +31,13 @@ class BinderNaTelaTest {
     @After fun limpa() { BinderVigia.ligado = false; VigiaDisco.desligar(); DadosDeTeste.limpar() }
 
     private val telas: List<Pair<Class<out Activity>, Int?>> = listOf(MainActivity::class.java to null, PainelRapidoActivity::class.java to null,
-        AlarmesActivity::class.java to null) + (0..8).map { ConfigLauncherActivity::class.java to it }
+        AlarmesActivity::class.java to null) + (0..8).map { ConfigLauncherActivity::class.java to it } +
+        listOf("LiveTvActivity", "LiveTvListActivity", "FilmesActivity", "SeriesActivity", "VodActivity", "ServicosFilmesActivity",
+            "StorageActivity", "MidiaRedeActivity", "DocumentPickerActivity", "RadioActivity", "PodcastsActivity", "JogosActivity",
+            "BuscaActivity", "ExtrasActivity", "PrevisaoActivity", "PluginsActivity", "RotinasActivity")
+            .map { @Suppress("UNCHECKED_CAST") (Class.forName("br.paulo.tvlauncher.$it") as Class<out Activity>) to null }
 
-    private val proibidas = listOf("queryIntentActivities", "resolveActivity", "getLaunchIntentForPackage",
+    private val proibidas = listOf("queryIntentActivities", "queryIntentServices", "queryIntentContentProviders", "queryBroadcastReceivers", "resolveActivity", "getLaunchIntentForPackage",
         "getLeanbackLaunchIntentForPackage", "getInstalledPackages", "getInstalledApplications", "getApplicationIcon",
         "getActivityIcon", "ContentResolver.")
 
@@ -41,9 +45,10 @@ class BinderNaTelaTest {
         val sb = StringBuilder(); val ruins = StringBuilder()
         telas.forEach { (cls, aba) ->
             BinderVigia.colher(); BinderVigia.ligado = true
-            UsoVigiado.vigiar(cls, dados = true, listOf(D, D, U), extras = { i -> aba?.let { i.putExtra(ConfigLauncherActivity.EXTRA_ABA, it) } })
-            BinderVigia.ligado = false
             val nome = "${cls.simpleName}${aba?.let { " aba $it" } ?: ""}"
+            runCatching { UsoVigiado.vigiar(cls, dados = true, listOf(D, D, U), extras = { i -> aba?.let { i.putExtra(ConfigLauncherActivity.EXTRA_ABA, it) } }) }
+                .onFailure { sb.append("$nome: NÃO ABRIU ${it.javaClass.simpleName}: ${it.message?.take(120)}\n") }
+            BinderVigia.ligado = false
             BinderVigia.colher().entries.sortedByDescending { it.value }.forEach { (k, n) ->
                 sb.append("$nome: ${n}x $k\n")
                 if (proibidas.any { k.startsWith(it) }) ruins.append("$nome: ${n}x $k\n")

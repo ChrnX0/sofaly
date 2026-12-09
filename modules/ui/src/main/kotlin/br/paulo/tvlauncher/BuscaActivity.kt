@@ -126,6 +126,14 @@ class BuscaActivity : Activity() {
         // Falar e as buscas recentes não dependem dele: aparecem na hora; o "Hoje na TV" chega quando o índice fica pronto.
         desenhar("", inicio())
         Fundo.rodar("busca-dados") { carregar() }
+        // Saber se há reconhecimento de voz é pergunta ao system_server: fica fora da thread da tela (BinderNaTelaTest).
+        // Primeira abertura: o grupo "Falar" aparece assim que a resposta chega, se a caixa ainda estiver vazia.
+        if (voz == null) Fundo.rodar("busca-voz") {
+            voz = vozDisponivel()
+            if (voz == true) ui.post {
+                if (!isDestroyed && campo.text.isNullOrEmpty()) { if (dados != null) buscarJa() else desenhar("", inicio()) }
+            }
+        }
     }
 
     override fun onDestroy() { super.onDestroy(); ui.removeCallbacksAndMessages(null); geracao++ }
@@ -415,7 +423,7 @@ class BuscaActivity : Activity() {
      */
     private fun inicio(): List<Grupo> {
         val grupos = ArrayList<Grupo>()
-        if (vozDisponivel()) grupos += Grupo(getString(R.string.bu_voz_grupo),
+        if (voz == true) grupos += Grupo(getString(R.string.bu_voz_grupo),
             listOf(Item(getString(R.string.bu_falar), getString(R.string.bu_falar_det)) { ouvir() }))
         val recentes = BuscaRecentes.ler(this)
         if (recentes.isNotEmpty()) grupos += Grupo(getString(R.string.bu_recentes), recentes.map { t ->
@@ -576,6 +584,8 @@ class BuscaActivity : Activity() {
 
 
     companion object {
+        /** Resposta de [vozDisponivel], guardada no processo (não muda enquanto o app vive). null = ainda não perguntou. */
+        @Volatile private var voz: Boolean? = null
         private const val PEDIDO_VOZ = 41
         private const val TAG = "TvLauncher.Busca"
         /** Origem dos pedidos que a busca faz (3.11), como "painel" na caixa do celular. */
