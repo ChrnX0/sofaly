@@ -141,6 +141,22 @@ class RemoteAndDownloadFlowTest {
         assertTrue("a tecla não pode chegar a um certificado desconhecido", teclas().isEmpty())
     }
 
+    /** Trocar de TV: o controle de outra TV vira a "última usada" (é a que a notificação e o bloco abrem). */
+    @Test fun trocarDeTv_aUltimaUsadaPassaParaAOutra() {
+        tvNoAr()
+        val a = sala()
+        val b = Pareamento.Tv("Quarto", "192.168.0.20", "f".repeat(64), "", "bbbb0002", "").also { Tvs.guardar(app, it) }
+        val ca = abrirControle(a)
+        assertEquals(a, br.paulo.onetv.celular.ApiTv.ultima(app))
+        assertTrue(todos(ca).contains("Sala"))
+        ca.pause().stop().destroy()
+        val cb = abrirControle(b)
+        assertEquals(b, br.paulo.onetv.celular.ApiTv.ultima(app))
+        assertTrue(todos(cb).contains("Quarto"))
+        assertFalse(todos(cb).contains("Sala"))
+        cb.pause().stop().destroy()
+    }
+
     // ------------------------------------------------------------------ download direto (aba Arquivos)
 
     private fun baixar(tv: Pareamento.Tv, caminho: String, nome: String = "a.bin") {

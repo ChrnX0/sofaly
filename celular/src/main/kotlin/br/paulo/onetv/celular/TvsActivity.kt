@@ -38,6 +38,8 @@ class TvsActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var lista: LinearLayout
     private val achadas = linkedMapOf<String, Pair<String, String>>()   // ip -> (nome anunciado, id; "" = TV sem id)
+    /** Nome do serviço mDNS -> ip em que o achamos: para tirar da lista a TV que saiu da rede ou mudou de IP (09/12/2026). */
+    private val ipDoServico = HashMap<String, String>()
     private var nsd: NsdManager? = null
     private var busca: NsdManager.DiscoveryListener? = null
     private var compartilhado: Intent? = null
@@ -293,11 +295,19 @@ class TvsActivity : Activity() {
             override fun onDiscoveryStopped(t: String) {}
             override fun onStartDiscoveryFailed(t: String, e: Int) {}
             override fun onStopDiscoveryFailed(t: String, e: Int) {}
-            override fun onServiceLost(s: NsdServiceInfo) {}
+            // TV desligada ou fora da rede: sai da lista das achadas (antes ficava até fechar a tela e o toque não levava a nada).
+            override fun onServiceLost(s: NsdServiceInfo) = tirarDasAchadas(s.serviceName)
             override fun onServiceFound(s: NsdServiceInfo) { ui.post { resolverEmFila(m, s) } }
         }
         try { m.discoverServices(TIPO_MDNS, NsdManager.PROTOCOL_DNS_SD, b); busca = b } catch (_: Exception) {}
     }
+
+    private fun tirarDasAchadas(servico: String) { ui.post {
+        filaResolver.removeAll { it.serviceName == servico }
+        val ip = ipDoServico.remove(servico) ?: return@post
+        // Outro serviço do mesmo aparelho (o Android renomeia com "(2)") ainda aponta para o ip: a TV continua aí.
+        if (ipDoServico.values.none { it == ip } && achadas.remove(ip) != null) desenhar()
+    } }
 
     /**
      * Uma resolução por vez (revisor 26/11): até o Android 13 a segunda resolveService ao mesmo tempo falha com
@@ -334,6 +344,9 @@ class TvsActivity : Activity() {
                             Tvs.lista(this@TvsActivity).firstOrNull { id.isNotEmpty() && it.id == id }?.let { Tvs.renomear(this@TvsActivity, it, nome) }
                             // A salva sem certificado que não seguiu o IP novo ainda entra aqui, para abrir com o PIN
                             // (checklist 403, 03/12/2026; o desenhar filtra as já salvas com Pareamento.jaSalva).
+                            // A mesma TV com outro IP (o roteador deu outro endereço): a linha antiga sai, não ficam duas.
+                            ipDoServico.put(s.serviceName, ip)?.let { antigo -> if (antigo != ip && ipDoServico.values.none { it == antigo }) achadas.remove(antigo) }
+                            if (id.isNotEmpty()) achadas.entries.removeAll { it.key != ip && it.value.second == id }
                             if (id.isEmpty() || Tvs.lista(this@TvsActivity).none { it.id == id && (it.ip == ip || it.fp.isNotEmpty()) })
                                 achadas[ip] = nome.ifEmpty { ip } to id
                             desenhar()

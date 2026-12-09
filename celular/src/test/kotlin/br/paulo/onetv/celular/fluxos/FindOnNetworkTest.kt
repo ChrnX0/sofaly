@@ -296,4 +296,54 @@ class FindOnNetworkTest {
         val (_, web) = painel(shadowOf(a).nextStartedActivity ?: error("o painel não abriu"))
         assertEquals("http://192.168.1.60:8080/", shadowOf(web).lastLoadedUrl)
     }
+
+    // ------------------------------------------------------------------ 09/12/2026: TV some da rede, muda de IP, serviço renomeado
+
+    /** A TV achada que desliga some da lista (onServiceLost), sem esperar fechar a tela. */
+    @Test fun foundTvThatLeavesTheNetworkDisappears() {
+        val a = lista()
+        val quarto = servico("Quarto 2b3c4d5e")
+        achar(quarto); resolver(quarto, "192.168.1.60", "Quarto", "2b3c4d5e")
+        comTexto(a, "Quarto")
+        buscas().single().onServiceLost(quarto)
+        ShadowLooper.idleMainLooper()
+        assertTrue("a TV desligada ficou na lista: ${todos(a)}", todos(a).none { it == "Quarto" })
+        comTexto(a, s(R.string.cel_vazio))
+    }
+
+    /** A TV achada que volta com outro IP aparece uma vez só, no IP novo. */
+    @Test fun foundTvThatChangesIpShowsOnce() {
+        val a = lista()
+        val quarto = servico("Quarto 2b3c4d5e")
+        achar(quarto); resolver(quarto, "192.168.1.60", "Quarto", "2b3c4d5e")
+        buscas().single().onServiceLost(quarto)
+        ShadowLooper.idleMainLooper()
+        val volta = servico("Quarto 2b3c4d5e (2)")   // o Android renomeia o serviço que volta
+        achar(volta); resolver(volta, "192.168.1.70", "Quarto", "2b3c4d5e")
+        assertEquals(1, textos(a.window.decorView).count { it.text.toString() == "Quarto" })
+        comTexto(a, s(R.string.cel_achada, "192.168.1.70"))
+        assertTrue(todos(a).none { it == s(R.string.cel_achada, "192.168.1.60") })
+    }
+
+    /** Mesmo sem aviso de "perdeu", a TV com o mesmo id em outro IP troca de linha em vez de duplicar. */
+    @Test fun sameIdOnNewIpReplacesTheLine() {
+        val a = lista()
+        val um = servico("Quarto 2b3c4d5e"); val dois = servico("Quarto 2b3c4d5e (2)")
+        achar(um); resolver(um, "192.168.1.60", "Quarto", "2b3c4d5e")
+        achar(dois); resolver(dois, "192.168.1.70", "Quarto", "2b3c4d5e")
+        assertEquals(1, textos(a.window.decorView).count { it.text.toString() == "Quarto" })
+        comTexto(a, s(R.string.cel_achada, "192.168.1.70"))
+    }
+
+    /** Duas TVs: uma sai, a outra fica. */
+    @Test fun oneOfTwoTvsLeavesTheOtherStays() {
+        val a = lista()
+        val quarto = servico("Quarto 2b3c4d5e"); val sala = servico("Sala 1a2b3c4d")
+        achar(quarto); resolver(quarto, "192.168.1.60", "Quarto", "2b3c4d5e")
+        achar(sala); resolver(sala, "192.168.1.61", "Sala", "1a2b3c4d")
+        buscas().single().onServiceLost(quarto)
+        ShadowLooper.idleMainLooper()
+        comTexto(a, "Sala")
+        assertTrue(todos(a).none { it == "Quarto" })
+    }
 }
