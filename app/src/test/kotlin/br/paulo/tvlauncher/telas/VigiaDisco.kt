@@ -8,7 +8,9 @@ import java.util.concurrent.ConcurrentHashMap
  * Um SecurityManager: o Java o chama a cada arquivo aberto, lido, gravado ou apagado e a cada conexão. Anota só o que a
  * thread da tela pede e só o que o NOSSO código pede direto ao Java (java.io, nio, kotlin.io, net, zip). Precisa de
  * -Djava.security.manager=allow (app/build.gradle.kts, só com -Ptelas). Também anota [Vigia.commits]: commit() de
- * preferências pedido pela thread da tela (grava o arquivo ali mesmo). Não vê a espera da 1ª carga de uma prefs.
+ * preferências pedido pela thread da tela (grava o arquivo ali mesmo). Desde 09/12/2026 também anota a espera da 1ª
+ * carga de uma prefs ([cargaPrefs]): o Android lê o arquivo numa thread própria e a thread da tela fica parada em
+ * awaitLoadedLocked até ele terminar; numa TV lenta isso é um travão igual a ler direto.
  */
 object VigiaDisco {
     /** IO do ambiente de teste ou de inicialização única do sistema (fontes, ICU, classes), não da tela. */
@@ -31,7 +33,7 @@ object VigiaDisco {
         private val dentro = ThreadLocal<Boolean>()
         override fun checkPermission(perm: Permission) {}
         override fun checkPermission(perm: Permission, context: Any?) {}
-        override fun checkRead(file: String) = anota("ler", file)
+        override fun checkRead(file: String) { cargaPrefs(file); anota("ler", file) }
         override fun checkWrite(file: String) = anota("gravar", file)
         override fun checkDelete(file: String) = anota("apagar", file)
         override fun checkConnect(host: String, port: Int) = conexao(host, port)
@@ -74,6 +76,55 @@ object VigiaDisco {
                 achados.putIfAbsent(quem, "$tipo ${alvo.substringAfterLast('/')}: $nossos")
             } finally { dentro.set(false) }
         }
+
+        private val cargasVistas = ConcurrentHashMap.newKeySet<String>()
+        private val pastaDados = org.robolectric.RuntimeEnvironment.getApplication().applicationInfo.dataDir
+
+        /**
+         * A thread "SharedPreferencesImpl-load" vai ler [file]. Seguramos ~60 ms aqui (só no teste) e olhamos a pilha da
+         * thread da tela: se ela está em awaitLoadedLocked, quem a fez esperar foi o nosso código que leu a prefs logo
+         * depois de pedi-la (só arquivo que existe: um que não existe custa um stat). Anota em [achados] como "1ª carga prefs <arquivo>", com a chave classe.método de quem leu.
+         */
+        private fun cargaPrefs(file: String) {
+            if (!ligado || !file.endsWith(".xml") || !Thread.currentThread().name.startsWith("SharedPreferencesImpl-load")) return
+            if (!cargasVistas.add(file)) return
+            // Contexto velho guardado num object por um teste anterior aponta para a pasta daquele teste: na TV há um só
+            // processo e uma só pasta; isso é sobra do Robolectric, não espera de verdade.
+            if (!file.startsWith(pastaDados)) return
+            // Arquivo que não existe custa só um stat (ninguém gravou nada ainda): não é o travão que se caça aqui.
+            if (java.io.File(file).length() == 0L) return
+            repeat(6) {
+                Thread.sleep(10)
+                val pilha = tela.stackTrace
+                if (pilha.any { it.className == "android.app.SharedPreferencesImpl" && it.methodName == "awaitLoadedLocked" } && esperaPor(file)) {
+                    val nossos = pilha.filter { it.className.startsWith("br.paulo.tvlauncher") && !it.className.contains(".telas.") }
+                    val f = nossos.firstOrNull() ?: return
+                    val quem = "${f.className.substringAfterLast('.').substringBefore('$')}.${f.methodName}"
+                    achados.putIfAbsent(quem, "1ª carga prefs ${file.substringAfterLast('/')}: " +
+                        nossos.take(5).joinToString(" <- ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" })
+                    return
+                }
+            }
+        }
+
+        /**
+         * A thread da tela espera justamente [file]? Ela pode estar esperando OUTRO arquivo que carrega ao mesmo tempo:
+         * compara o trinco em que ela está parada com o mLock do SharedPreferencesImpl de [file] (cache do ContextImpl).
+         */
+        private fun esperaPor(file: String): Boolean = runCatching {
+            // java.lang.management por reflexão: o teste compila contra o android.jar, que não o tem (a JVM do teste tem).
+            val mx = Class.forName("java.lang.management.ManagementFactory").getMethod("getThreadMXBean").invoke(null)
+            val info = Class.forName("java.lang.management.ThreadMXBean").getMethod("getThreadInfo", Long::class.javaPrimitiveType).invoke(mx, tela.id) ?: return false
+            val lockInfo = Class.forName("java.lang.management.ThreadInfo").getMethod("getLockInfo").invoke(info) ?: return false
+            val trinco = Class.forName("java.lang.management.LockInfo").getMethod("getIdentityHashCode").invoke(lockInfo) as Int
+            val cache = Class.forName("android.app.ContextImpl").getDeclaredField("sSharedPrefsCache").apply { isAccessible = true }.get(null) as Map<*, *>
+            val impl = Class.forName("android.app.SharedPreferencesImpl")
+            val arquivo = impl.getDeclaredField("mFile").apply { isAccessible = true }
+            val lock = impl.getDeclaredField("mLock").apply { isAccessible = true }
+            cache.values.flatMap { (it as Map<*, *>).values }.filterNotNull().any { p ->
+                (arquivo.get(p) as java.io.File).path == file && System.identityHashCode(lock.get(p)) == trinco
+            }
+        }.getOrDefault(false)
 
         fun colher(): Map<String, String> = HashMap(achados).also { achados.clear() }
     }
