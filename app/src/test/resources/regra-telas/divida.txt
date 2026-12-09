@@ -133,9 +133,9 @@ PlayerActivity.kt titulo 1
 PlayerGradeView.kt letra 1
 PlayerListaTela.kt cor 2
 PluginCartao.kt cor 2
-PodcastPlayerActivity.kt cor 3
 PodcastPlayerActivity.kt letra 2
 PodcastPlayerActivity.kt titulo 1
+PodcastPlayerParts.kt cor 3
 PodcastsActivity.kt cor 6
 PodcastsActivity.kt letra 2
 PodcastsActivity.kt titulo 1
