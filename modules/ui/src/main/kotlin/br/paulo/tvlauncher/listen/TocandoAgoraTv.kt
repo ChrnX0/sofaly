@@ -166,20 +166,32 @@ object TocandoAgoraTv {
         /** O nosso som avisa por broadcast ([OuvirEstado.ACAO_MUDOU]); vale com ou sem o Tocando agora ligado. */
         private val nossoMudou = object : android.content.BroadcastReceiver() {
             override fun onReceive(c: Context, i: android.content.Intent) {
+                if (!ativo) return   // fica registrado entre as voltas à HOME (ver [ligar]); parado = não avisa
                 pedir()
                 // Pausou: confere de novo depois do prazo (a pílula some sozinha, como a dos outros apps).
                 ui.removeCallbacks(prazo); ui.postDelayed(prazo, TocandoAgora.PAUSADA_MAX_MS + 1000)
             }
         }
         private var nossoLigado = false
+        /** Entre [ligar] e [desligar]: o receiver do nosso som fica registrado, mas só avisa enquanto isto vale. */
+        @Volatile private var ativo = false
+        /**
+         * As chamadas às sessões de mídia (addOnActiveSessionsChangedListener, getActiveSessions, registerCallback de cada
+         * uma) iam na thread da tela a cada volta à HOME (atrace da Sala, 09/12/2026). Uma fila por vigia: ligar e
+         * desligar chegam ao sistema na ordem em que foram pedidos.
+         */
+        private val fila = br.paulo.tvlauncher.Fundo.Fila("tocando-vigia")
 
-        private fun trocar(l: List<MediaController>) {
+        @Synchronized private fun trocar(l: List<MediaController>) {
             vigiados.forEach { runCatching { it.unregisterCallback(cb) } }
             vigiados = l
             l.forEach { runCatching { it.registerCallback(cb, ui) } }
         }
 
         fun ligar() {
+            ativo = true
+            // Registrado uma vez e solto só em [soltar]: registerReceiver a cada volta à HOME era outra chamada ao sistema
+            // na thread da tela (atrace da Sala, 09/12/2026).
             if (!nossoLigado) runCatching {
                 val f = android.content.IntentFilter(OuvirEstado.ACAO_MUDOU)
                 if (android.os.Build.VERSION.SDK_INT >= 33) ctx.registerReceiver(nossoMudou, f, Context.RECEIVER_NOT_EXPORTED)
@@ -187,23 +199,32 @@ object TocandoAgoraTv {
                 nossoLigado = true
             }
             if (exigeChave && !Extras.ligado(ctx, Extras.Chave.TOCANDO_AGORA)) { aoMudar?.invoke(); return }
-            try {
-                val m = ctx.getSystemService(MediaSessionManager::class.java) ?: return
-                m.addOnActiveSessionsChangedListener(sessoes, componente(ctx), ui)
-                trocar(m.getActiveSessions(componente(ctx)).orEmpty())
-            } catch (e: SecurityException) { }
-            aoMudar?.invoke()
+            fila.rodar {
+                if (!ativo) return@rodar   // desligou antes de a fila chegar aqui
+                try {
+                    val m = ctx.getSystemService(MediaSessionManager::class.java) ?: return@rodar
+                    m.addOnActiveSessionsChangedListener(sessoes, componente(ctx), ui)
+                    trocar(m.getActiveSessions(componente(ctx)).orEmpty())
+                } catch (e: SecurityException) { }
+                ui.post(avisar)
+            }
         }
 
         fun desligar() {
+            ativo = false
             ui.removeCallbacks(avisar); ui.removeCallbacks(prazo)
-            if (nossoLigado) { runCatching { ctx.unregisterReceiver(nossoMudou) }; nossoLigado = false }
-            runCatching { ctx.getSystemService(MediaSessionManager::class.java)?.removeOnActiveSessionsChangedListener(sessoes) }
-            trocar(emptyList())
+            fila.rodar {
+                runCatching { ctx.getSystemService(MediaSessionManager::class.java)?.removeOnActiveSessionsChangedListener(sessoes) }
+                trocar(emptyList())
+            }
         }
 
         /** Para sempre: desliga e esquece o aviso (onDestroy de quem criou: o binder que o sistema guardar segura só um objeto vazio). */
-        fun soltar() { desligar(); aoMudar = null }
+        fun soltar() {
+            desligar()
+            if (nossoLigado) { runCatching { ctx.unregisterReceiver(nossoMudou) }; nossoLigado = false }
+            aoMudar = null
+        }
     }
 
     fun texto(ctx: Context): String = json(ctx).let {

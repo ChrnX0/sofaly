@@ -825,7 +825,7 @@ class SleepingHome(internal val ctx: Context) {
     fun soltar() {
         solto = true
         ui.removeCallbacksAndMessages(null)
-        vigiaTocando?.desligar(); vigiaTocando = null
+        vigiaTocando?.soltar(); vigiaTocando = null   // soltar: o receiver do nosso som fica registrado até aqui
         palco?.let { p -> for (i in 0 until p.childCount) (p.getChildAt(i) as? br.paulo.tvlauncher.home.FundoVivo)?.soltar(); p.removeAllViews() }
         palco = null; naTela = null
         relogio?.parar()

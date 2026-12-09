@@ -13,6 +13,13 @@ internal class HomeOfflineState {
      */
     var vigiaRede: android.net.ConnectivityManager.NetworkCallback? = null
     var semInternetDesde = 0L
+    /**
+     * Uma fila só para as chamadas de rede ao sistema (registrar, soltar e conferir as redes), fora da thread da tela:
+     * na ordem em que a HOME pediu (atrace da Sala, 09/12/2026).
+     */
+    val fila = br.paulo.tvlauncher.Fundo.Fila("home-rede")
+    /** Conta as avaliações da internet: só a resposta da mais nova mexe na pílula. */
+    @Volatile var vez = 0
     /** Sem internet confirmada (a pílula está à vista): na cruz, o que depende dela diz "Precisa de internet". */
     var semInternetCruz = false
     /** A pílula do topo que diz em uma linha o que continua funcionando sem internet (montada em HomeAlertPills). */

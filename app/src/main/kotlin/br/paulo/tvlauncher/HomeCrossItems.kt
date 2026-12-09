@@ -92,10 +92,38 @@ internal fun MainActivity.linhasCentral(): String {
 }
 
 /** Pendrives/HDs ligados agora (nome do volume). */
-internal fun MainActivity.pendrivesCruz(): List<String> = runCatching {
-    (getSystemService(android.content.Context.STORAGE_SERVICE) as android.os.storage.StorageManager).storageVolumes
-        .filter { it.isRemovable && it.state == android.os.Environment.MEDIA_MOUNTED }.map { it.getDescription(this) }
+private fun lerPendrives(ctx: android.content.Context): List<String> = runCatching {
+    (ctx.getSystemService(android.content.Context.STORAGE_SERVICE) as android.os.storage.StorageManager).storageVolumes
+        .filter { it.isRemovable && it.state == android.os.Environment.MEDIA_MOUNTED }.map { it.getDescription(ctx) }
 }.getOrDefault(emptyList()).take(2)
+
+/** Última lista de pendrives, para todas as HOMEs do processo (nome Home*: fica no curinga do baseline-prof). */
+private object HomePendrivesCache {
+    @Volatile var lista: List<String>? = null
+    @Volatile var lidoEm = 0L
+    val lendo = java.util.concurrent.atomic.AtomicBoolean(false)
+    const val VALIDADE_MS = 5_000L
+}
+
+/** Pendrives/HDs ligados (nome do volume). getVolumeList ia ao sistema na thread da tela a cada volta à HOME (atrace da
+ *  Sala, 09/12/2026): agora só a primeira leitura é na hora; depois vale a última lista, e uma releitura no fundo
+ *  (passados 5 s) redesenha a cruz se um pendrive entrou ou saiu. */
+internal fun MainActivity.pendrivesCruz(): List<String> {
+    val c = HomePendrivesCache
+    val agora = android.os.SystemClock.elapsedRealtime()
+    val lista = c.lista ?: lerPendrives(this).also { c.lista = it; c.lidoEm = agora }
+    if (agora - c.lidoEm > HomePendrivesCache.VALIDADE_MS && c.lendo.compareAndSet(false, true)) {
+        val app = applicationContext
+        Fundo.rodar("home-pendrives") {
+            try {
+                val nova = lerPendrives(app)
+                c.lidoEm = android.os.SystemClock.elapsedRealtime()
+                if (nova != c.lista) { c.lista = nova; ui.post { if (!isDestroyed) atualizarCruz() } }
+            } finally { c.lendo.set(false) }
+        }
+    }
+    return lista
+}
 
 internal fun MainActivity.faltaPodcast(p: Podcasts.Posicao): String =
     if (p.durMs > p.ms) BarraTempo.faltam(this, BarraTempo.duracao(p.durMs - p.ms)) else ""

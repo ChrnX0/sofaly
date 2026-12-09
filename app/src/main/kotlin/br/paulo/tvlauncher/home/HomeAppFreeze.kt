@@ -81,11 +81,13 @@ internal fun MainActivity.abrirCongelado(card: AllAppsScreen.Card) {
 
 /** Volta à HOME: congela de novo o que foi aberto com "congelar de novo ao voltar" (com a prova do Observador). */
 internal fun MainActivity.recongelarPendentes() {
-    // Versão da Play: nada de congelar de novo (também o que ficou marcado antes de virar a versão da Play).
-    if (!podeCongelar()) { prefsApps().edit().remove("recongelar").apply(); return }
+    // Nada marcado (quase sempre): volta antes de perguntar ao sistema se somos o dono (getDeviceOwnerComponent a cada
+    // volta à HOME, atrace da Sala, 09/12/2026).
     val pendentes = prefsApps().getStringSet("recongelar", null).orEmpty()
     if (pendentes.isEmpty()) return
     prefsApps().edit().remove("recongelar").apply()
+    // Versão da Play: nada de congelar de novo (também o que ficou marcado antes de virar a versão da Play).
+    if (!podeCongelar()) return
     Fundo.rodar("Recongelar") {
         for (p in pendentes) {
             val antes = runCatching { ObserverTv.beforeFreeze(this) }.getOrNull()

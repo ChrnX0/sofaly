@@ -61,8 +61,11 @@ object CruzOnda3 {
     /** Ligou a TV e a HOME só apareceu bem depois (estava num app): não pergunta mais. */
     const val QUEM_JANELA_MS = 5 * 60_000L
 
+    /** Com menos perfis que isto não há o que escolher. */
+    const val QUEM_MIN_PERFIS = 2
+
     fun perguntaQuemVe(ligado: Boolean, contas: Int, dormiuMs: Long, desdeQueLigouMs: Long, visita: Boolean) =
-        ligado && !visita && contas >= 2 && dormiuMs >= QUEM_DORMIU_MS && desdeQueLigouMs in 0..QUEM_JANELA_MS
+        ligado && !visita && contas >= QUEM_MIN_PERFIS && dormiuMs >= QUEM_DORMIU_MS && desdeQueLigouMs in 0..QUEM_JANELA_MS
 
     // ---- "Dormir em 30 min"
 
