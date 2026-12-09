@@ -76,6 +76,7 @@ import br.paulo.tvlauncher.player.fichaSerieGuardada
 import br.paulo.tvlauncher.player.seriesParaTela
 import br.paulo.tvlauncher.player.abrirSerie
 import br.paulo.tvlauncher.player.tocar
+import br.paulo.tvlauncher.player.voltarDoVideo
 
 /**
  * Player universal, séries do Xtream (06/11/2026): catálogo de séries (mesma arrumação dos filmes: categorias à esquerda,
