@@ -304,12 +304,19 @@ object Radios {
         return (lista.shuffled() + RESERVA.shuffled()).distinct().also { espelhos = it }
     }
 
+    /**
+     * Resposta que serve: JSON (lista ou objeto). Um espelho que devolve 200 com corpo vazio ou com uma página de erro
+     * em HTML (proxy na frente dele) valia como "respondeu": o pedido parava ali, sem tentar o próximo espelho, e a busca
+     * de rádios aparecia vazia mesmo com os outros no ar.
+     */
+    fun pareceJson(texto: String): Boolean = texto.trimStart().let { it.startsWith("[") || it.startsWith("{") }
+
     /** Pede ao primeiro espelho que responder. [montar] recebe o nome do servidor e devolve o endereço. */
     fun pedir(montar: (String) -> String): String? {
         val falharam = ArrayList<String>()
         for (s in espelhos()) {
             val r = runCatching { httpGet(montar(s)) }.onFailure { Log.w(TAG, "$s: ${it.javaClass.simpleName}") }.getOrNull()
-            if (r != null) {
+            if (r != null && pareceJson(r)) {
                 // Quem respondeu passa a ser o primeiro e quem falhou vai para o fim: antes, um espelho fora do ar
                 // era tentado primeiro em TODO pedido e custava o prazo inteiro (até 18 s) antes do próximo.
                 if (falharam.isNotEmpty()) espelhos = ordemDepois(espelhos().toList(), s, falharam)
