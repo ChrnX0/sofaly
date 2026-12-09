@@ -3335,6 +3335,7 @@ Lbr/paulo/tvlauncher/observer/ObserverStore$$ExternalSyntheticLambda8;
 Lbr/paulo/tvlauncher/observer/ObserverStore;
 Lbr/paulo/tvlauncher/observer/ObserverTv$$ExternalSyntheticLambda21;
 Lbr/paulo/tvlauncher/observer/ObserverTv;
+Lbr/paulo/tvlauncher/observer/ObserverSelfCheckKt;
 Lbr/paulo/tvlauncher/observer/Placar$Ponto;
 Lbr/paulo/tvlauncher/observer/Placar$Serie;
 Lbr/paulo/tvlauncher/observer/PlayerExitRules$Saida;
@@ -4944,6 +4945,7 @@ PLbr/paulo/tvlauncher/observer/ObserverTv;->upSince(J)J
 PLbr/paulo/tvlauncher/observer/ObserverTv;->versionGuard$openOf(Ljava/util/List;J)Lkotlin/Pair;
 PLbr/paulo/tvlauncher/observer/ObserverTv;->versionGuard$stats(Ljava/util/List;JJJLkotlin/Pair;)Lbr/paulo/tvlauncher/observer/SofyVersionGuard$Stats;
 PLbr/paulo/tvlauncher/observer/ObserverTv;->versionGuard(Landroid/content/Context;Landroid/content/SharedPreferences;J)V
+PLbr/paulo/tvlauncher/observer/ObserverSelfCheckKt;->**(**)**
 PLbr/paulo/tvlauncher/observer/QuedasSeguidas$Estado;->equals(Ljava/lang/Object;)Z
 PLbr/paulo/tvlauncher/observer/ScreenTrail$Destruida;-><init>(Ljava/lang/String;JLjava/lang/ref/WeakReference;)V
 PLbr/paulo/tvlauncher/observer/ScreenTrail$instalar$1;->onActivityDestroyed(Landroid/app/Activity;)V
