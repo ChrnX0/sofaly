@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">कोई कार्रवाई नहीं</string>
     <string name="mtv_fila_pronto">आपके ऐप वापस आ गए</string>
     <string name="mtv_ir_inicio">होम स्क्रीन पर जाएँ</string>
+    <string name="erro_sem_espaco">खाली जगह नहीं है</string>
+    <string name="erro_sem_destino">ड्राइव या फ़ोल्डर उपलब्ध नहीं है</string>
+    <string name="erro_sem_permissao">वहाँ सेव करने की अनुमति नहीं है</string>
+    <string name="erro_sem_rede">कनेक्शन नहीं है</string>
+    <string name="erro_gravacao">लिखने में त्रुटि</string>
+    <string name="erro_inesperado">अनपेक्षित त्रुटि</string>
+    <string name="bn_parcial">कॉपी TV पर सेव हो गई; %1$s विफल रहा (%2$s)</string>
 </resources>

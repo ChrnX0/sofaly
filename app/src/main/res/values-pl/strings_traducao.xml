@@ -304,4 +304,11 @@
     <string name="aut_nenhuma_acao">brak akcji</string>
     <string name="mtv_fila_pronto">Twoje aplikacje wróciły</string>
     <string name="mtv_ir_inicio">Przejdź do ekranu głównego</string>
+    <string name="erro_sem_espaco">brak wolnego miejsca</string>
+    <string name="erro_sem_destino">dysk lub folder jest niedostępny</string>
+    <string name="erro_sem_permissao">brak uprawnień do zapisu w tym miejscu</string>
+    <string name="erro_sem_rede">brak połączenia</string>
+    <string name="erro_gravacao">błąd zapisu</string>
+    <string name="erro_inesperado">nieoczekiwany błąd</string>
+    <string name="bn_parcial">kopia zapisana na telewizorze; %1$s nie powiodło się (%2$s)</string>
 </resources>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.ErroClaro
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.ClockAge
@@ -399,7 +400,7 @@ object CasaHA {
             prefs(ctx).edit().putString("endereco", e).remove("ha_uuid")   // outra chave pode ser de outro HA
                 .putString("token_cifrado", s.dadosB64).putString("token_iv", s.ivB64).commit()
             null
-        } catch (ex: Exception) { txt(R.string.casa_err_keystore, ex.javaClass.simpleName) }
+        } catch (ex: Exception) { txt(R.string.casa_err_keystore, ErroClaro.texto(ctx, ex)) }
     }
 
     /**

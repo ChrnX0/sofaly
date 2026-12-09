@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">nincs művelet</string>
     <string name="mtv_fila_pronto">Az alkalmazásai visszajöttek</string>
     <string name="mtv_ir_inicio">Ugrás a kezdőképernyőre</string>
+    <string name="erro_sem_espaco">nincs szabad hely</string>
+    <string name="erro_sem_destino">a meghajtó vagy a mappa nem érhető el</string>
+    <string name="erro_sem_permissao">nincs engedély az ottani mentéshez</string>
+    <string name="erro_sem_rede">nincs kapcsolat</string>
+    <string name="erro_gravacao">írási hiba</string>
+    <string name="erro_inesperado">váratlan hiba</string>
+    <string name="bn_parcial">másolat elmentve a TV-re; %1$s sikertelen (%2$s)</string>
 </resources>

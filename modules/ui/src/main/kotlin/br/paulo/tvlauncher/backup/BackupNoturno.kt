@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.ErroClaro
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.backup.folder
 import android.app.AlarmManager
@@ -223,7 +224,7 @@ object BackupNoturno {
     fun fazerAgora(ctx: Context, fim: (String) -> Unit) {
         val app = ctx.applicationContext
         fila.execute {
-            val r = try { executar(app) } catch (e: Throwable) { "falhou: ${e.javaClass.simpleName}" }
+            val r = try { executar(app) } catch (e: Throwable) { app.getString(R.string.bn_montar, ErroClaro.texto(app, e)) }
             limparAdiamento(app)   // já fez agora: um adiamento desta noite não precisa rodar de novo
             runCatching { agendar(app) }
             fim(r)
@@ -247,14 +248,14 @@ object BackupNoturno {
             BackupCompleto.exportar(app, senha).toByteArray(Charsets.UTF_8)
         } catch (e: Exception) {
             RegistroErros.gravar(app, "backup-noturno", e)   // aparece no Diagnóstico
-            return registrar(app, false, app.getString(R.string.bn_montar, e.javaClass.simpleName))
+            return registrar(app, false, app.getString(R.string.bn_montar, ErroClaro.texto(app, e)))
         }
         // 1. Na TV (sempre). Temporário + renomear: queda de energia no meio não deixa arquivo pela metade com nome válido.
         try {
             gravarLocal(pasta(app), nome, bytes)
         } catch (e: Exception) {
             RegistroErros.gravar(app, "backup-noturno", e)
-            return registrar(app, false, app.getString(R.string.bn_gravar, e.javaClass.simpleName))
+            return registrar(app, false, app.getString(R.string.bn_gravar, ErroClaro.texto(app, e)))
         }
         // 1b. Ensaio da restauração (ideia 64): relê o arquivo DO DISCO, abre com a senha e confere se a restauração o
         // aceitaria, sem aplicar nada. Cópia que não abre não vai para fora (seria só mais uma cópia estragada).
@@ -274,12 +275,12 @@ object BackupNoturno {
                 destino == BackupNoturnoRegras.DRIVE -> { DriveBackup.enviar(app, nome, bytes); "Google Drive" }
                 BackupNoturnoRegras.idSmb(destino) != null -> {
                     val conta = contasSmb(app).firstOrNull { it.id == BackupNoturnoRegras.idSmb(destino) }
-                        ?: throw IllegalStateException("a pasta do NAS foi apagada")
+                        ?: throw ErroClaro.SemDestino("a pasta do NAS foi apagada")
                     enviarSmb(conta, nome, bytes); "NAS (${conta.nome})"
                 }
                 BackupNoturnoRegras.idNuvem(destino) != null -> {
                     val conta = contasNuvem(app).firstOrNull { it.id == BackupNoturnoRegras.idNuvem(destino) }
-                        ?: throw IllegalStateException("a conta da nuvem foi apagada")
+                        ?: throw ErroClaro.SemDestino("a conta da nuvem foi apagada")
                     NuvemBackup.enviar(conta, nome, bytes); nomeNuvem(conta)
                 }
                 else -> null
@@ -287,7 +288,7 @@ object BackupNoturno {
         } catch (e: Exception) {
             Log.w(TAG, "cópia extra falhou: ${e.javaClass.simpleName}")
             prefs(app).edit().putLong("ultimo_ok_em", agora).apply()   // a da TV valeu: não conta como "atrasado"
-            return registrar(app, false, "parcial: TV ok; ${rotuloDestino(app, destino)} falhou (${e.message ?: e.javaClass.simpleName})")
+            return registrar(app, false, app.getString(R.string.bn_parcial, rotuloDestino(app, destino), ErroClaro.texto(app, e)))
         }
         return registrar(app, true, "ok: TV" + (extra?.let { " + $it" } ?: "") + " (${bytes.size / 1024} KB, " +
             app.getString(R.string.l51_ensaio_ok) + ")")
@@ -315,7 +316,7 @@ object BackupNoturno {
      * [escrever] só existe para o teste simular disco cheio.
      */
     fun gravarLocal(dir: File, nome: String, bytes: ByteArray, escrever: (File, ByteArray) -> Unit = { f, b -> f.writeBytes(b) }) {
-        if (!dir.isDirectory && !dir.mkdirs()) throw IllegalStateException("não criei a pasta ${dir.name}")
+        if (!dir.isDirectory && !dir.mkdirs()) throw ErroClaro.SemDestino("não criei a pasta ${dir.name}")
         dir.list()?.filter { it.endsWith(".tmp") && BackupNoturnoRegras.nomeValido(it.removeSuffix(".tmp")) }
             ?.forEach { File(dir, it).delete() }
         val tmp = File(dir, "$nome.tmp")
@@ -332,7 +333,7 @@ object BackupNoturno {
             if (!tmp.renameTo(destino)) {
                 // Alguns sistemas de arquivos não substituem: só então tira o do mesmo dia ("Fazer agora" 2ª vez).
                 if (destino.exists()) destino.delete()
-                if (!tmp.renameTo(destino)) throw IllegalStateException("não renomeei $nome")
+                if (!tmp.renameTo(destino)) throw java.io.IOException("não renomeei $nome")
             }
         } catch (e: Throwable) {
             tmp.delete()
@@ -352,13 +353,13 @@ object BackupNoturno {
      * onde o Android deixa gravar sem permissão nenhuma. Devolve o rótulo para o registro ("pendrive" ou "pendrive (pasta do app)").
      */
     private fun enviarPendrive(app: Context, nome: String, bytes: ByteArray): String {
-        val raiz = pastaPendrive(app) ?: throw IllegalStateException("nenhum pendrive conectado")   // < Android 11 = null
+        val raiz = pastaPendrive(app) ?: throw ErroClaro.SemDestino("nenhum pendrive conectado")   // < Android 11 = null
         val acessoTotal = android.os.Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager()
         if (acessoTotal) {
             gravarLocal(File(raiz, BackupNoturnoRegras.PASTA_EXTERNA), nome, bytes)
             return "pendrive"
         }
-        val dono = pastaDoAppNoPendrive(app, raiz) ?: throw IllegalStateException("o Android não abriu a pasta do app no pendrive")
+        val dono = pastaDoAppNoPendrive(app, raiz) ?: throw ErroClaro.SemDestino("o Android não abriu a pasta do app no pendrive")
         gravarLocal(File(dono, BackupNoturnoRegras.PASTA_EXTERNA), nome, bytes)
         return "pendrive (pasta do app)"
     }

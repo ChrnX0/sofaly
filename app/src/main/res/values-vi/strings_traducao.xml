@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">không có hành động</string>
     <string name="mtv_fila_pronto">Ứng dụng của bạn đã trở lại</string>
     <string name="mtv_ir_inicio">Đi đến màn hình chính</string>
+    <string name="erro_sem_espaco">hết dung lượng trống</string>
+    <string name="erro_sem_destino">ổ đĩa hoặc thư mục không khả dụng</string>
+    <string name="erro_sem_permissao">không có quyền lưu ở đó</string>
+    <string name="erro_sem_rede">không có kết nối</string>
+    <string name="erro_gravacao">lỗi khi ghi</string>
+    <string name="erro_inesperado">lỗi không mong muốn</string>
+    <string name="bn_parcial">đã lưu bản sao trên TV; %1$s thất bại (%2$s)</string>
 </resources>

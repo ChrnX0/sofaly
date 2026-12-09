@@ -149,7 +149,7 @@ class StorageActivity : Activity() {
         ocupado = true
         mostrar(aviso)
         Fundo.rodar("Storage") {
-            val motivo = runCatching { tarefa() }.getOrElse { it.javaClass.simpleName }
+            val motivo = runCatching { tarefa() }.getOrElse { ErroClaro.texto(this, it) }
             runOnUiThread {
                 ocupado = false
                 if (isDestroyed) return@runOnUiThread

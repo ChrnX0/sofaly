@@ -200,7 +200,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     val linhaChave = valor(getString(R.string.cfg_chave), getString(R.string.cfg_calculando))
     cartao.addView(linhaChave)
     trabalho.execute {
-        val fp = try { ShellProprio.impressaoDigital(this) } catch (e: Exception) { getString(R.string.cfg_erro, e.javaClass.simpleName) }
+        val fp = try { ShellProprio.impressaoDigital(this) } catch (e: Exception) { getString(R.string.cfg_erro, br.paulo.tvlauncher.ErroClaro.texto(this, e)) }
         ui.post { if (!isDestroyed) (linhaChave.getChildAt(1) as? TextView)?.text = fp }
     }
     // Sobre a Sofaly (18/11/2026): logo, slogan e versão numa tela própria; e a logo ao ligar a TV (SplashRules).

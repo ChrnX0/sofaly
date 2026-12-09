@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">ไม่มีการทำงาน</string>
     <string name="mtv_fila_pronto">แอปของคุณกลับมาแล้ว</string>
     <string name="mtv_ir_inicio">ไปที่หน้าจอหลัก</string>
+    <string name="erro_sem_espaco">ไม่มีพื้นที่ว่าง</string>
+    <string name="erro_sem_destino">ไดรฟ์หรือโฟลเดอร์ใช้งานไม่ได้</string>
+    <string name="erro_sem_permissao">ไม่มีสิทธิ์บันทึกที่นั่น</string>
+    <string name="erro_sem_rede">ไม่มีการเชื่อมต่อ</string>
+    <string name="erro_gravacao">เขียนข้อมูลผิดพลาด</string>
+    <string name="erro_inesperado">ข้อผิดพลาดที่ไม่คาดคิด</string>
+    <string name="bn_parcial">บันทึกสำเนาบนทีวีแล้ว; %1$s ล้มเหลว (%2$s)</string>
 </resources>

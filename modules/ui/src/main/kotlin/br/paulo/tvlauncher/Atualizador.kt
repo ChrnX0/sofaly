@@ -162,7 +162,7 @@ object Atualizador {
         Fundo.rodar {
             var erro = false
             val r = try { verificarAgora(app, instalar, soComTelaApagada) }
-                catch (e: Throwable) { erro = true; txt(R.string.atu_erro, e.javaClass.simpleName, e.message.orEmpty()) }
+                catch (e: Throwable) { erro = true; txt(R.string.atu_erro, ErroClaro.texto(app, e), "").trim() }
                 finally { ocupado.set(false) }   // finally: um Error (falta de memória) deixava "ocupado" até reiniciar
             // Erro (Wi-Fi caiu, 5xx, limite da API): a próxima tentativa é em 30 min, não em 6 h. Na TV que só fica
             // apagada de madrugada, 6 h perdiam o dia.

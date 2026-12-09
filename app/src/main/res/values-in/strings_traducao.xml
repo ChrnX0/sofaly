@@ -283,4 +283,11 @@
     <string name="aut_nenhuma_acao">tidak ada tindakan</string>
     <string name="mtv_fila_pronto">Aplikasi Anda sudah kembali</string>
     <string name="mtv_ir_inicio">Ke layar utama</string>
+    <string name="erro_sem_espaco">tidak ada ruang kosong</string>
+    <string name="erro_sem_destino">drive atau folder tidak tersedia</string>
+    <string name="erro_sem_permissao">tidak ada izin untuk menyimpan di sana</string>
+    <string name="erro_sem_rede">tidak ada koneksi</string>
+    <string name="erro_gravacao">kesalahan saat menulis</string>
+    <string name="erro_inesperado">kesalahan tak terduga</string>
+    <string name="bn_parcial">salinan disimpan di TV; %1$s gagal (%2$s)</string>
 </resources>

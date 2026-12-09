@@ -290,4 +290,11 @@
     <string name="aut_nenhuma_acao">ingen handling</string>
     <string name="mtv_fila_pronto">Dine apps er tilbage</string>
     <string name="mtv_ir_inicio">Gå til startskærmen</string>
+    <string name="erro_sem_espaco">ingen ledig plads</string>
+    <string name="erro_sem_destino">drevet eller mappen er ikke tilgængelig</string>
+    <string name="erro_sem_permissao">ingen tilladelse til at gemme dér</string>
+    <string name="erro_sem_rede">ingen forbindelse</string>
+    <string name="erro_gravacao">skrivefejl</string>
+    <string name="erro_inesperado">uventet fejl</string>
+    <string name="bn_parcial">kopi gemt på tv\'et; %1$s mislykkedes (%2$s)</string>
 </resources>
