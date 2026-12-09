@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.nomeDebloat
+import br.paulo.tvlauncher.perdeDebloat
 import android.content.Intent
 import android.view.View
 import android.widget.LinearLayout

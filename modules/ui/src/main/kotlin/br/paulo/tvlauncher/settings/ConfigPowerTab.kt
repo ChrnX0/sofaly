@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.rotuloModo
 import br.paulo.tvlauncher.*
 import android.view.View
 import android.widget.LinearLayout
