@@ -136,8 +136,15 @@ internal fun MainActivity.atualizarEclipse() {
     }
 }
 
-/** Troca o icone do clima: o eclipse e desenhado em codigo; os outros sao emojis. */
-internal fun MainActivity.mostrarIcone(icone: String) {
+/**
+ * Troca o icone do clima: o eclipse e desenhado em codigo; os outros sao emojis. Na abertura a frio espera o 1º quadro
+ * da HOME (teto ADIAR_MS): o 1º envio do bitmap do ícone à GPU custava ~34 ms dentro do 1º quadro (trace da Sala,
+ * 09/12/2026). Depois do 1º quadro troca na hora; pedidos enfileirados antes dele rodam na ordem, vale o último.
+ */
+internal fun MainActivity.mostrarIcone(icone: String) =
+    br.paulo.tvlauncher.observer.AfterFirstFrame.run(LauncherApp.ADIAR_MS) { if (!isDestroyed) mostrarIconeJa(icone) }
+
+private fun MainActivity.mostrarIconeJa(icone: String) {
     if (icone == ICONE_ECLIPSE) {
         climaViews.iconeEclipse.visibility = View.VISIBLE
         climaViews.txtIcone.visibility = View.GONE

@@ -2,9 +2,11 @@ package br.paulo.tvlauncher.home
 
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.LauncherApp
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.carregarArte
 import br.paulo.tvlauncher.lerContinuarCruz
+import br.paulo.tvlauncher.observer.AfterFirstFrame
 import br.paulo.tvlauncher.player.Gravacoes
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
@@ -107,10 +109,14 @@ internal fun MainActivity.atualizarGuiaNoFundo() {
     val agora = System.currentTimeMillis()
     if (ClockAge.of(extrasCruz.guiaPedidoEm, agora) < 3_600_000L) return
     extrasCruz.guiaPedidoEm = agora
-    Fundo.rodar("guia-home") {
-        val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())
-        if (canais.isEmpty()) return@rodar
-        if (runCatching { PlayerCarga.guia(this, canais) }.isSuccess) ui.post { if (!isDestroyed) preencherContinuar() }
+    // Ler a lista de canais e o guia custa ~100 ms de CPU: na abertura a frio isso caía no 1º quadro (trace da Sala, 09/12/2026).
+    // Espera o 1º quadro da HOME (teto ADIAR_MS); depois dele o bloco roda na hora.
+    AfterFirstFrame.run(LauncherApp.ADIAR_MS) {
+        if (!isDestroyed) Fundo.rodar("guia-home") {
+            val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())
+            if (canais.isEmpty()) return@rodar
+            if (runCatching { PlayerCarga.guia(this, canais) }.isSuccess) ui.post { if (!isDestroyed) preencherContinuar() }
+        }
     }
 }
 
