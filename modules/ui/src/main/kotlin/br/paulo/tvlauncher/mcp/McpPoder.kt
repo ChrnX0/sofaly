@@ -357,7 +357,7 @@ object McpPoder {
     // ---------------------------------------------------------------- arquivos
 
     private fun arquivos(app: Context, a: JSONObject): String {
-        if (!PainelArquivos.garantirAcesso(app)) throw McpProtocolo.ErroFerramenta(if (br.paulo.tvSofaly.BuildConfig.PLAY) PainelArquivos.FALTA_NA_PLAY else "o Sofaly não tem acesso aos arquivos (o shell próprio precisa estar pareado)")
+        if (!PainelArquivos.garantirAcesso(app)) throw McpProtocolo.ErroFerramenta(if (br.paulo.tvlauncher.BuildConfig.PLAY) PainelArquivos.FALTA_NA_PLAY else "o Sofaly não tem acesso aos arquivos (o shell próprio precisa estar pareado)")
         val caminho = a.optString("caminho").trim()
         try {
             return when (a.optString("acao")) {
