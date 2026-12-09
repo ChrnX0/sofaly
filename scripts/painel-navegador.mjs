@@ -20,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { auditarLeitor, controleNegativoLeitor } from './guarda-leitor.mjs';
-import { ESTADOS, RESTAURAR_ESTADO } from './painel-estados.mjs';
+import { ESTADOS, RESTAURAR_ESTADO, listaDeEstados, abrirTela, fecharTela } from './painel-estados.mjs';
 
 const require = createRequire(import.meta.url);
 let pw;
@@ -117,8 +117,8 @@ for (const l of LINGUAS) {
     await page.goto(BASE, { waitUntil: 'load' });
     await page.waitForFunction(() => !document.getElementById('telaPainel').hidden, null, { timeout: 15000 });
     const paginas = await page.evaluate(() => Object.keys(PAGINAS));
-    for (const p of [...paginas, ...Object.keys(ESTADOS)]) {
-      if (ESTADOS[p]) await page.evaluate(ESTADOS[p]); else await page.evaluate((n) => mudarAba(n, false), p);
+    for (const p of listaDeEstados(paginas, l === 'pt' && v.nome === 'computador')) {
+      await abrirTela(page, p);
       await page.waitForTimeout(120);
       const r = await page.evaluate(({ traduzidas, lingua, letra }) => {
         // Letra grande: o painel mede em px, então multiplica o tamanho calculado de cada elemento (pelo CSSOM; o CSP só barra style= no HTML).
@@ -187,7 +187,7 @@ for (const l of LINGUAS) {
       if (r.sobra.length) falhas.push(`${onde}: ficou em português: ${[...new Set(r.sobra)].slice(0, 3).join(' | ')}`);
       if (l !== 'pt' && r.lang !== l) falhas.push(`${onde}: lang="${r.lang}"`);
       if ((l === 'ar') !== (r.dir === 'rtl')) falhas.push(`${onde}: dir="${r.dir}"`);
-      if (ESTADOS[p]) await page.evaluate(RESTAURAR_ESTADO);
+      await fecharTela(page, p);
     }
     // As três páginas soltas que o painel serve (Sofy, 09/12/2026): certificado, "a TV não respondeu" e arquivos pela rede.
     for (const arq of ['certificado.html', 'offline.html', 'unidade.html']) {
