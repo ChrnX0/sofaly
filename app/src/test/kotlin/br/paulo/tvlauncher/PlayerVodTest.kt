@@ -158,7 +158,7 @@ class PlayerVodTest {
     @Test fun nomeTelaTiraOAnoMesmoComEspacoDuroOuInvisivel() {
         assertEquals("Bass ex Machina", Vod.nomeTela("Bass ex Machina\u00A02026", 2026))
         assertEquals("Bass ex Machina", Vod.nomeTela("Bass ex Machina 2026\u200B", 2026))
-        assertEquals("Mulher-Maravilha 1984", Vod.nomeTela("Mulher-Maravilha\u00A01984", 2020))
+        assertEquals("Mulher-Maravilha\u00A01984", Vod.nomeTela("Mulher-Maravilha\u00A01984", 2020))   // outro ano: fica como veio
     }
 
     @Test fun nomeTelaTiraSoOAnoDoProprioTitulo() {
