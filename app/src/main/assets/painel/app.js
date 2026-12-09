@@ -13,6 +13,7 @@ let apps = [];
  */
 function prazo(ms) {
   if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) return AbortSignal.timeout(ms);
+  if (typeof AbortController === 'undefined') return undefined;   // navegador antigo: segue sem prazo, como antes
   const c = new AbortController();
   setTimeout(() => c.abort(), ms);
   return c.signal;
