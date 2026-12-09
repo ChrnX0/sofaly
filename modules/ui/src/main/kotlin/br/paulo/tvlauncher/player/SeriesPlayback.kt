@@ -7,7 +7,10 @@ import br.paulo.tvlauncher.SeriesActivity.Companion.CODIGO_VIDEO
 import br.paulo.tvlauncher.VodActivity
 import br.paulo.tvlauncher.player.CatalogActivity.Companion.ESPERA_EXTERNO_MS
 import br.paulo.tvlauncher.resources.R
+import android.app.Activity
+import android.content.Intent
 import android.view.View
+import br.paulo.tvlauncher.player.CatalogActivity.ModoGrade
 
 // Abrir a ficha de uma série, trocar de temporada e mandar um episódio ao player, tirados do SeriesActivity.kt sem
 // mudar nada do que fazem.
@@ -134,6 +137,47 @@ internal fun SeriesActivity.tocar(s: Serie, ep: Episodio, doComeco: Boolean) {
             epOutra == null -> i
             naOutra -> VodActivity.comOutraVersao(i, s.fonteId, ep.id, ep.extensao, titulo, vEsta)
             else -> VodActivity.comOutraVersao(i, outra!!.first.fonteId, epOutra.id, epOutra.extensao, titulo, vOutra)
+        }
+    }
+}
+
+/** A volta do player (onActivityResult de um episódio): relê as posições e decide o que vem depois (próximo, pergunta ou nada). */
+internal fun SeriesActivity.voltarDoVideo(resultCode: Int, data: Intent?) {
+    // Zero tela preta, parte 2 (20/11/2026): o próximo episódio já foi escolhido no player. Sem isto a ficha da série
+    // piscava entre um episódio e o outro; agora um véu escuro cobre a tela já no primeiro quadro desta volta, e a
+    // cortina do próximo episódio entra por cima. Sai sozinho quando o player cobre a tela (onStop) ou em 4 s.
+    if (resultCode == Activity.RESULT_OK && data?.getBooleanExtra(VodActivity.RESULTADO_PROXIMO_JA, false) == true) cobrirPonte()
+    val s = aberta; val f = fichaAberta; val ep = tocando
+    // Posições mudaram: relê e redesenha a ficha (barras e botão principal).
+    Fundo.rodar {
+        // O que se viu agora vai para o livro do histórico (HistoricoEstavel) antes de a tela voltar a ler.
+        if (s != null && f != null) HistoricoEstavel.episodios(this, s, f)
+        val p = PlayerArmazem.posicoes(this)
+        // A troca de versão no player grava a escolha: relê para o próximo episódio já sair na versão escolhida.
+        val pi = IdiomaPlayer.prefs(this)
+        tela.post {
+            if (isDestroyed) return@post
+            posicoes = p; prefsIdioma = pi
+            if (s != null && f != null) atualizarProgresso(s, f)
+            val terminou = resultCode == Activity.RESULT_OK && data?.getBooleanExtra(VodActivity.RESULTADO_TERMINOU, false) == true
+            val teclou = data?.getBooleanExtra(VodActivity.RESULTADO_TECLA, true) ?: true
+            val desligou = data?.getBooleanExtra(VodActivity.RESULTADO_DESLIGOU, false) == true
+            seguidos = FimDoVideo.seguidos(seguidos, teclou || !terminou)
+            val prox = if (terminou && s != null && f != null && ep != null) Series.proximo(f, ep) else null
+            // Ideia 19 (14/11/2026): antes o próximo começava na hora. Agora: contagem de 10 s com cancelar; depois de
+            // 3 seguidos sem tecla, pergunta "ainda está assistindo?"; e nada segue se era para desligar ao fim.
+            val contagem = Conforto.contagem(this)
+            val passo = FimDoVideo.depois(terminou, prox != null, desligou, seguidos, contagem)
+            // "Próximo episódio" já escolhido nos créditos (OK ou contagem no player): começa sem contar de novo.
+            val ja = data?.getBooleanExtra(VodActivity.RESULTADO_PROXIMO_JA, false) == true
+            if (prox != null && s != null && ja && passo == FimDoVideo.Passo.PROXIMO_CONTANDO) {
+                temporada = prox.temporada; desenharFicha(); tocar(s, prox, doComeco = true)
+            }
+            else if (prox != null && s != null && passo != FimDoVideo.Passo.NADA && passo != FimDoVideo.Passo.DESLIGAR) {
+                temporada = prox.temporada; desenharFicha()
+                avisarProximo(s, prox, perguntar = passo == FimDoVideo.Passo.PERGUNTAR)
+            }
+            else { adaptadorGrade.notifyDataSetChanged(); recalcular(ModoGrade.IGUAL); if (aberta != null) desenharFicha() }
         }
     }
 }
