@@ -16,6 +16,8 @@ import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.ExtrasAbas
 import br.paulo.tvlauncher.settings.pedirPinParental
+import br.paulo.tvlauncher.panel.enderecoUnidade
+import br.paulo.tvlauncher.panel.unidadeRedeMudou
 
 /** Aba Acesso remoto e os QRs do painel (movido da ConfigLauncherActivity, Refatoração G, 01/12/2026). */
 
