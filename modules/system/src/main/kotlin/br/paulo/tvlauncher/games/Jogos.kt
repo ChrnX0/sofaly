@@ -106,6 +106,12 @@ object Jogos {
         pacotes.withIndex().sortedWith(compareByDescending<IndexedValue<String>> { uso[it.value] ?: 0L }.thenBy { it.index })
             .map { it.value }
 
+    /**
+     * O jogo escolhido depois de a lista ser relida: o mesmo pacote se ainda está instalado, senão o primeiro da lista
+     * (antes o jogo desinstalado seguia escolhido e o "Chamar a turma" e o "Jogar no PC" usavam ele). Null = lista vazia.
+     */
+    fun reescolher(atual: String?, pacotes: List<String>): String? = pacotes.firstOrNull { it == atual } ?: pacotes.firstOrNull()
+
     /** O jogo usado por último entre [pacotes] (o fundo do card Jogos na HOME). Null = nenhum usado. */
     fun ultimoUsado(pacotes: Collection<String>, uso: Map<String, Long>): String? =
         pacotes.filter { (uso[it] ?: 0L) > 0L }.maxByOrNull { uso.getValue(it) }

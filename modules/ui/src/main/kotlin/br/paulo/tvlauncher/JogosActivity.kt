@@ -168,7 +168,7 @@ class JogosActivity : Activity() {
             if (!carregou) runOnUiThread {
                 if (isDestroyed || carregou) return@runOnUiThread
                 uso = u; jogos = ordenada; carregou = true
-                if (escolhido == null) escolhido = ordenada.firstOrNull()
+                escolhido = reescolhido(ordenada)
                 // "Carregando…" não pega foco, então a tela abria com o foco na fileira de baixo ("No sofá") e ficava lá
                 // com a lista já pronta (fotos com dados, 28/11/2026). Ninguém mexeu ainda: o foco volta à 1ª fileira.
                 if (!teclou) montar(P_JOGOS to (ordenada.firstOrNull()?.pacote))
@@ -182,7 +182,7 @@ class JogosActivity : Activity() {
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
                 visuais.putAll(novos); uso = u; jogos = ordenada; semana = sem; carregou = true
-                if (escolhido == null) escolhido = ordenada.firstOrNull()   // a 1ª prateleira abre no jogado por último
+                escolhido = reescolhido(ordenada)   // a 1ª prateleira abre no jogado por último
                 montar()
             }
             // O pen drive pode ter mudado (trocado, jogo novo pelo painel): relê pelo shell (~1 s na Sala com 308 jogos).
@@ -195,6 +195,10 @@ class JogosActivity : Activity() {
             }
         }
     }
+
+    /** O escolhido que continua instalado (com os dados novos dele), ou o 1º da lista nova. */
+    private fun reescolhido(lista: List<JogosTv.App>): JogosTv.App? =
+        Jogos.reescolher(escolhido?.pacote, lista.map { it.pacote })?.let { p -> lista.first { it.pacote == p } }
 
     private fun lerVisual(pacote: String): Visual {
         val icone = runCatching { Images.systemIcon("JogosActivity", packageManager, pacote) }.getOrNull() ?: OnDemandTv.icon(this, pacote)
