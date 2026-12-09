@@ -25,7 +25,7 @@ class MainThreadIoGateTest {
         Ponto("SomAlarme.kt", "o som do alarme prepara sem esperar o mediaserver", tem = listOf("prepareAsync()"),
             naoTem = listOf(Regex("""\.prepare\(\)\s*$""", RegexOption.MULTILINE))),
         Ponto("AlarmeTocandoActivity.kt", "tocar o alarme sem prepare síncrono", tem = listOf("criarSemEsperar(")),
-        Ponto("AlarmesActivity.kt", "ouvir o som do alarme sem prepare síncrono", tem = listOf("criarSemEsperar(")),
+        Ponto("AlarmesEditor.kt", "ouvir o som do alarme sem prepare síncrono", tem = listOf("criarSemEsperar(")),
         Ponto("SofyBusTv.kt", "o evento vai para a fila; o disco fica fora da tela", tem = listOf("Fundo.Fila(\"sofy-bus\")", "fun escoar(")),
         Ponto("VigiaAtualizacao.kt", "a queda grava na hora (o processo morre já)", tem = listOf("agora = true")),
         Ponto("BrowserActivity.kt", "modo infantil, chave dos dados e relatório fora da tela",
