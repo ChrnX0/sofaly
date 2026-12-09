@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.observer.beforeFreeze
+import br.paulo.tvlauncher.observer.startTrial
 import br.paulo.tvlauncher.TvAccessibility
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.BrowserActivity

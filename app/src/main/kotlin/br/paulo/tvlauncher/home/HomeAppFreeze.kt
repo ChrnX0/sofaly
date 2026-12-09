@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.observer.beforeFreeze
+import br.paulo.tvlauncher.observer.startTrial
 import br.paulo.tvlauncher.mostrarAviso
 import br.paulo.tvlauncher.nomeDe
 import android.util.Log
