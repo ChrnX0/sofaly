@@ -101,7 +101,7 @@ class FundoMeuRegrasTest {
     @Test fun fusaoDiretaEntreFotos() {
         assertEquals(1920, FundoMeuRegras.alvo(3840))
         assertEquals(1080, FundoMeuRegras.alvoAlt(2160))
-        val src = CodeSource.file("SleepingHome.kt").readText()
+        val src = CodeSource.file("SleepingStage.kt").readText()
         val pronta = src.indexOf("entra.aoPronto = { clarear() }")
         val fusao = src.indexOf("entra.animate().alpha(1f).setDuration(1500).withEndAction")
         val solta = src.indexOf("p.removeView(antiga); (antiga as? br.paulo.tvlauncher.home.FundoVivo)?.soltar()", fusao)
