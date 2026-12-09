@@ -63,10 +63,21 @@ object SonsCruz {
         mao.post { tocarAqui(app, som, v, t) }
     }
 
+    /**
+     * Toca [som] mesmo com os sons da cruz desligados: é aviso, não enfeite. Hoje só o leitor de foco usa ([VozFoco]):
+     * no boot a voz do Google demora ~35 s para a 1ª fala (Sala, 09/12/2026), e quem não enxerga ficava esse tempo sem
+     * saber se a TV tinha ligado.
+     */
+    fun avisar(ctx: Context, som: Som) {
+        val app = ctx.applicationContext
+        val v = volume(java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY))
+        mao.post { tocarAqui(app, som, v, 1f, aviso = true) }
+    }
+
     /** Na linha [mao]: mudo se outro áudio toca; senão recomeça a faixa do som do início, no tom e volume pedidos. */
-    private fun tocarAqui(app: Context, som: Som, volume: Float, tom: Float) {
+    private fun tocarAqui(app: Context, som: Som, volume: Float, tom: Float, aviso: Boolean = false) {
         val am = app.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-        if (am?.isMusicActive == true || !ligado(app)) return
+        if (am?.isMusicActive == true || (!aviso && !ligado(app))) return
         val f = faixas[som] ?: criar(som)?.also { faixas[som] = it } ?: return
         try {
             if (f.playState != AudioTrack.PLAYSTATE_STOPPED) f.stop()
