@@ -130,7 +130,7 @@ class OuvirServico : Service() {
          * primeiro episódio pode precisar ligar o serviço (ainda não há instância). Escolher outro episódio ou rádio limpa.
          */
         @Volatile var fila: List<EpisodioTocando> = emptyList()
-            private set
+            internal set
 
         /** Toca a lista em sequência, do começo de cada episódio. */
         fun tocarFila(ctx: Context, l: List<EpisodioTocando>) {
