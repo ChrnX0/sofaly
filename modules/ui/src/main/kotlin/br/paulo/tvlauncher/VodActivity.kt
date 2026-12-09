@@ -21,10 +21,8 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.media3.common.C
-import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
-import androidx.media3.common.Tracks
 import androidx.media3.common.text.CueGroup
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
@@ -78,12 +76,9 @@ import br.paulo.tvlauncher.player.TunnelGuard
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.VodLoadPolicy
 import br.paulo.tvlauncher.player.acharAoLado
-import br.paulo.tvlauncher.player.aplicarMemoriaSerie
 import br.paulo.tvlauncher.player.avisar
 import br.paulo.tvlauncher.player.avisoBreve
 import br.paulo.tvlauncher.player.buscaLegenda
-import br.paulo.tvlauncher.player.contarFora
-import br.paulo.tvlauncher.player.continuarDeFora
 import br.paulo.tvlauncher.player.esconderPilula
 import br.paulo.tvlauncher.player.item
 import br.paulo.tvlauncher.player.mostrarProximo
@@ -93,7 +88,6 @@ import br.paulo.tvlauncher.player.prepararProximo
 import br.paulo.tvlauncher.player.recarregarComLegenda
 import br.paulo.tvlauncher.player.rotuloAtraso
 import br.paulo.tvlauncher.player.salvar
-import br.paulo.tvlauncher.player.talvezLegendaAuto
 import br.paulo.tvlauncher.player.terminar
 import br.paulo.tvlauncher.player.vigiarAbertura
 import java.util.Locale
@@ -101,14 +95,15 @@ import br.paulo.tvlauncher.player.JuntoNoPlayer
 import br.paulo.tvlauncher.player.atualizarBarra
 import br.paulo.tvlauncher.player.buscarAberturaPronta
 import br.paulo.tvlauncher.player.escolherFaixas
-import br.paulo.tvlauncher.player.falhou
 import br.paulo.tvlauncher.player.ligarJunto
 import br.paulo.tvlauncher.player.pedirMiniatura
 import br.paulo.tvlauncher.player.repetirFala
 import br.paulo.tvlauncher.player.rotuloCapitulo
 import br.paulo.tvlauncher.player.sondar
-import br.paulo.tvlauncher.player.usarTextura
 import br.paulo.tvlauncher.player.vigiarLegenda
+import br.paulo.tvlauncher.player.analiseDoPlayer
+import br.paulo.tvlauncher.player.ouvinteDoPlayer
+import br.paulo.tvlauncher.player.tiqueDoQuadroTecnico
 
 /**
  * Player universal, filmes e séries (06/11/2026): toca um vídeo sob demanda (filme ou episódio), com pausa, avançar,
@@ -284,13 +279,13 @@ class VodActivity : Activity() {
     internal var retomarEm = 0L
     internal var visivel = false
     internal var legendaDecidida = false
-    private var quadrosDecididos = false   // ideia 86: o modo da tela (24 Hz para filme) já foi pedido para este vídeo
+    internal var quadrosDecididos = false   // ideia 86: o modo da tela (24 Hz para filme) já foi pedido para este vídeo
     // Preferência de áudio deste título (Idioma), lida do disco fora da thread da tela antes de o vídeo começar.
     @Volatile internal var prefIdioma = Idioma.Pref.DUBLADO
     /** 16.2: audiodescrição e legenda para surdos (lidas com a preferência de idioma). */
     @Volatile internal var prefAcesso = Idioma.Prefs()
     /** Segundo idioma de áudio/legenda (Conforto, 16/11/2026), já sem o idioma da TV; null = nenhum. */
-    @Volatile private var segundoIdioma: String? = null
+    @Volatile internal var segundoIdioma: String? = null
     internal var chaveIdioma = ""
     // Ideia 25: idioma do sistema da TV ("pt", "en", "es"): "dublado" e a legenda automática seguem ele.
     internal val idiomaTv by lazy { IdiomaPlayer.idiomaDaTv() }
@@ -311,14 +306,14 @@ class VodActivity : Activity() {
         override fun run() { vigiarLegenda(); tela.postDelayed(this, 5_000) }
     }
     internal lateinit var legenda: TextView
-    private lateinit var legendaImg: LegendaImagem.Vista   // PGS, VobSub, DVB e ASS (libass): legenda que chega como imagem
+    internal lateinit var legendaImg: LegendaImagem.Vista   // PGS, VobSub, DVB e ASS (libass): legenda que chega como imagem
     // Jellyfin, Emby ou Plex: a quem contar onde parou (é assim que o "Continuar assistindo" deles anda).
     internal var relato: FontesMidia.Relato? = null
     internal var avisouInicio = false
     // Cabeçalhos extras do pedido (WebDAV: a senha vai no cabeçalho, nunca no endereço).
     private var cabecalhos: Map<String, String> = emptyMap()
-    private lateinit var capaAudio: TextView
-    private var cortina: View? = null
+    internal lateinit var capaAudio: TextView
+    internal var cortina: View? = null
     // Ideia 19: tecla apertada neste vídeo, e "desligar quando este acabar" (vale só para este vídeo, nada fica salvo).
     internal var apertouTecla = false
     internal var desligarAoFim = false
@@ -345,11 +340,11 @@ class VodActivity : Activity() {
     internal var tamMiniatura = Capitulos.tamanhoMiniatura(0, 0)
     internal var miniaturaPedida = Long.MIN_VALUE
     internal lateinit var infoTec: TextView
-    private var decodVideo: String? = null
-    private var decodAudio: String? = null
-    private var perdidos = 0
+    internal var decodVideo: String? = null
+    internal var decodAudio: String? = null
+    internal var perdidos = 0
     // Medidas do player (proposta C, item 14): primeiro quadro, travadas e quadros perdidos (Cronometros.SessaoVod).
-    private val medida = Cronometros.SessaoVod()
+    internal val medida = Cronometros.SessaoVod()
     private var perdidosMedidos = 0
     // Ideia 24: abertura marcada na série (AberturaSerie) e a pílula "Pular abertura · OK".
     internal var serie = false              // episódio aberto pela tela de séries (com a chave da série)
@@ -679,34 +674,9 @@ class VodActivity : Activity() {
 
     // ---------------------------------------------------------------- ideia 8: quadro técnico
 
-    internal val analise = object : androidx.media3.exoplayer.analytics.AnalyticsListener {
-        override fun onVideoDecoderInitialized(t: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, nome: String, inicio: Long, duracao: Long) { decodVideo = nome }
-        override fun onAudioDecoderInitialized(t: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, nome: String, inicio: Long, duracao: Long) { decodAudio = nome }
-        override fun onDroppedVideoFrames(t: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, n: Int, ms: Long) { perdidos += n }
-        override fun onVideoInputFormatChanged(t: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, f: androidx.media3.common.Format,
-                                               r: androidx.media3.exoplayer.DecoderReuseEvaluation?) {
-            if (f.rotationDegrees != 0) usarTextura()
-        }
-    }
+    internal val analise = analiseDoPlayer()
 
-    internal val tiqueInfo: Runnable = object : Runnable {
-        override fun run() {
-            val p = player
-            if (p == null || !EfeitosSom.ligado(this@VodActivity, InfoTecnica.PREF)) { infoTec.visibility = View.GONE; return }
-            val v = p.videoFormat; val a = p.audioFormat
-            val e = InfoTecnica.Estado(
-                v?.sampleMimeType, v?.codecs, v?.width ?: 0, v?.height ?: 0, v?.frameRate ?: 0f, decodVideo, perdidos,
-                a?.sampleMimeType, a?.codecs, a?.channelCount ?: 0, a?.sampleRate ?: 0, decodAudio,
-                listOfNotNull(v?.bitrate, a?.bitrate).filter { it > 0 }.sum(),
-                (p.bufferedPosition - p.currentPosition).coerceAtLeast(0), FfNativo.versaoFfmpeg,
-                EfeitosSom.atrasoMs(this@VodActivity), EfeitosSom.dialogoAlto(this@VodActivity))
-            infoTec.text = InfoTecnica.linhas(e, rotulosInfo).joinToString("\n")
-            infoTec.visibility = View.VISIBLE
-            // A segunda legenda (em cima) desce para não ficar embaixo do quadro (visto na Sala).
-            legenda2.translationY = (infoTec.height + dp(12)).toFloat()
-            tela.postDelayed(this, 1_000)
-        }
-    }
+    internal val tiqueInfo: Runnable = tiqueDoQuadroTecnico()
 
     internal val rotulosInfo by lazy {
         InfoTecnica.Rotulos(getString(R.string.info_video), getString(R.string.info_audio), getString(R.string.info_perdidos),
@@ -715,97 +685,7 @@ class VodActivity : Activity() {
             getString(R.string.info_mono), getString(R.string.info_estereo))
     }
 
-    internal val ouvinte = object : Player.Listener {
-        override fun onPositionDiscontinuity(velha: Player.PositionInfo, nova: Player.PositionInfo, motivo: Int) {
-            if (motivo == Player.DISCONTINUITY_REASON_SEEK) { medida.pulou(); SpeechTap.proximaPosicao(nova.positionMs); player?.let { junto?.mudou(it.isPlaying || it.playWhenReady, nova.positionMs) } }
-        }
-        override fun onRenderedFirstFrame() {
-            medida.primeiroQuadro(android.os.SystemClock.elapsedRealtime())?.let { MedidasTv.anotar(this@VodActivity, Placar.Chave.VOD, it) }
-            tirarCortina()
-        }
-        override fun onCues(cues: CueGroup) {
-            legendaImg.mostrar(cues.cues)
-            val t = cues.cues.filter { it.bitmap == null }.mapNotNull { it.text }.joinToString("\n")
-            legenda.text = t
-            legenda.visibility = if (t.isBlank()) View.GONE else View.VISIBLE
-        }
-        override fun onPlaybackStateChanged(estado: Int) {
-            player?.let { tunel.onState(it, estado) }
-            when (estado) {
-                Player.STATE_READY -> {
-                    esconderAviso()
-                    medida.pronto()
-                    tentativas = 0
-                    jaTocou = true
-                    if (!avisouInicio) {
-                        avisouInicio = true; avisar(FontesMidia.Momento.COMECOU, player?.currentPosition ?: 0)
-                        continuarDeFora()
-                    }
-                }
-                Player.STATE_BUFFERING -> {
-                    medida.carregando(player?.playWhenReady == true); if (cortina == null) mostrarAviso(getString(R.string.vod_carregando))
-                }
-                Player.STATE_ENDED -> terminar(proximoJa = false)
-                else -> {}
-            }
-            atualizarBarra()
-        }
-        override fun onIsPlayingChanged(tocando: Boolean) {
-            medida.tocando(tocando, android.os.SystemClock.elapsedRealtime())
-            Gatilhos.avisarDoPlayer(this@VodActivity, tocando); atualizarBarra(); if (!tocando) mostrarBarra(fixa = true) else mostrarBarra()
-            player?.let { junto?.mudou(tocando, it.currentPosition) }
-            // Trakt/Simkl: começou ou voltou a tocar = "vendo agora"; pausou no meio = pausa (o fim é tratado no avisar).
-            val p = player ?: return
-            if (avisouInicio && p.playbackState == Player.STATE_READY) contarFora(if (tocando) ServicosSync.Momento.COMECOU else ServicosSync.Momento.PAUSOU, p.currentPosition)
-        }
-        override fun onPlayerError(erro: PlaybackException) {
-            // Ideia 20: erro de rede tenta de novo no mesmo ponto (2, 4 e 8 s), como a TV ao vivo. Arquivo que não existe
-            // (404/410), erro que não é de rede ou a 3ª tentativa: a caixa com a causa, "Sair" e "Tentar de novo"
-            // (PlaybackFailure; antes o 404 insistia uns 30 s e acabava numa linha de texto sem botão, caça 02/12/2026).
-            val p = player ?: return
-            if (tunel.onError(p, erro.errorCode, erro.errorCodeName)) return   // era o túnel: já seguiu no modo comum
-            val http = VodLoadPolicy.httpStatus(erro)
-            val decisao = PlaybackFailure.decide(erro.errorCode, http, tentativas + 1, started = jaTocou)
-            // Sem o endereço no registro: no Xtream ele leva usuário e senha.
-            android.util.Log.w("TvLauncher.Vod", "erro ${erro.errorCodeName} http=$http tocou=$jaTocou tentativa=${tentativas + 1} -> ${decisao.kind}" +
-                (if (decisao.fatal) " (para)" else " (de novo em ${decisao.retryInMs} ms)"))
-            val espera = decisao.retryInMs
-            if (espera == null) { falhou(decisao.kind); return }
-            tentativas++
-            mostrarAviso(getString(R.string.vod_tentando, tentativas, FimDoVideo.TENTATIVAS))
-            val pos = p.currentPosition
-            tela.postDelayed({
-                if (player !== p || !visivel) return@postDelayed
-                SpeechTap.proximaPosicao(pos)
-                p.setMediaItem(item(url ?: return@postDelayed), pos)
-                p.prepare()
-            }, espera)
-        }
-        override fun onVideoSizeChanged(t: androidx.media3.common.VideoSize) {
-            assAjustes.video(t.width, t.height)
-            tamanhoVideo = t
-            PlayerImagem.aplicar(areaVideo(), modoImagem, t.width, t.height, t.pixelWidthHeightRatio)
-        }
-
-        override fun onTracksChanged(faixas: Tracks) {
-            // Ideia 86: a taxa de quadros só se sabe quando a faixa de vídeo chega.
-            if (!quadrosDecididos) player?.videoFormat?.frameRate?.takeIf { it > 0f }?.let { fps ->
-                quadrosDecididos = true
-                TaxaQuadros.aplicar(this@VodActivity, fps)
-            }
-            if (faixas.groups.isNotEmpty()) {
-                val soAudio = faixas.groups.none { it.type == C.TRACK_TYPE_VIDEO }
-                capaAudio.visibility = if (soAudio) View.VISIBLE else View.GONE
-                if (soAudio) tirarCortina()   // música: não vai haver primeiro quadro
-            }
-            if (legendaDecidida || faixas.groups.none { it.type == C.TRACK_TYPE_AUDIO }) return
-            legendaDecidida = true
-            val p = player ?: return
-            IdiomaPlayer.aplicar(faixas, p.trackSelectionParameters, prefIdioma, idiomaTv, segundoIdioma, prefAcesso)?.let { p.trackSelectionParameters = it }
-            aplicarMemoriaSerie(p, faixas)
-            talvezLegendaAuto(faixas)
-        }
-    }
+    internal val ouvinte = ouvinteDoPlayer()
 
     internal val salvarDepois: Runnable = object : Runnable {
         override fun run() { salvar(); prepararProximo(); tela.postDelayed(this, SALVAR_MS) }

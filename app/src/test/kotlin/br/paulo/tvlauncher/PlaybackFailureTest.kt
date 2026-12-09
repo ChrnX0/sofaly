@@ -193,8 +193,10 @@ class PlaybackFailureTest {
     @Test fun o_player_liga_o_ja_tocou_e_zera_as_tentativas() {
         val src = CodeSource.file("VodActivity.kt").readText()
         assertTrue("setLoadErrorHandlingPolicy(VodLoadPolicy { jaTocou })" in src)
-        assertTrue(Regex("Player\\.STATE_READY -> \\{[^}]*jaTocou = true").containsMatchIn(src))
-        assertTrue("started = jaTocou" in src)
+        // os eventos do player moraram no VodActivity.kt até a fase 5 da refatoração G (VodPlayerEvents.kt)
+        val eventos = CodeSource.file("VodPlayerEvents.kt").readText()
+        assertTrue(Regex("Player\\.STATE_READY -> \\{[^}]*jaTocou = true").containsMatchIn(eventos))
+        assertTrue("started = jaTocou" in eventos)
         assertTrue("fonteLocal = PlaybackFailure.localSource(direto)" in src)
         // cada player novo (a volta do onStop) começa com as 3 tentativas inteiras
         val tocar = src.substringAfter("internal fun tocar() {").substringBefore("p.prepare()")
