@@ -56,7 +56,7 @@ class LiveLoadPolicyTest {
 
     @Test fun oPlayerPara_esperaUmMinuto_eNaoTrocaDeVarianteNemReserva() {
         val f = CodeSource.file("PlayerActivity.kt").readText()
-        val erro = f.substringAfter("override fun onPlayerError(").substringBefore("// Mesmo canal em outra variante")
+        val erro = CodeSource.file("PlayerLiveEvents.kt").readText().substringAfter("override fun onPlayerError(").substringBefore("// Mesmo canal em outra variante")
         assertTrue(erro.contains("LiveRecusa.recusa(VodLoadPolicy.httpStatus(erro))"))
         assertTrue("libera a conexão", erro.contains("p.stop()"))
         assertTrue(erro.contains("LiveRecusa.ESPERA_MS"))
