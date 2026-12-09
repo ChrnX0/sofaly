@@ -6,6 +6,7 @@ import android.media.AudioAttributes
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import android.speech.tts.TextToSpeech
 import android.view.View
 import android.view.ViewGroup
@@ -13,6 +14,7 @@ import android.view.ViewTreeObserver
 import android.widget.TextView
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.TvScreens
+import br.paulo.tvlauncher.home.SonsCruz
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Extras
 import java.io.File
@@ -28,6 +30,8 @@ import java.util.Locale
  * O motor de voz (o do Google, já na TV) só liga com a chave ligada e é solto quando ela desliga.
  */
 object VozFoco {
+    // Só marcos de tempo (abrir, responder), nunca o texto falado: medir a 1ª fala no boot pelo logcat.
+    private const val TAG = "TvLauncher.Voz"
     private const val ESPERA_MS = 350L
     // Abrir o motor de voz espera a tela abrir (no boot é a HOME): o Google TTS sobe um processo e carrega a voz por
     // ~8 s num núcleo (Sala, 09/12/2026). Se alguém andar antes disso, a 1ª fala liga o motor na hora (ver [falar]).
@@ -69,6 +73,9 @@ object VozFoco {
         this.app = app
         vigiarChave(app)
         if (voz == null) ligar(app)
+        // A voz do Google ainda leva ~35 s no boot (medido na Sala, 09/12/2026: o processo dele fica ~15 s parado antes
+        // de carregar a voz). Um toque curto agora diz a quem não enxerga que a TV ligou e a HOME já responde.
+        SonsCruz.avisar(app, SonsCruz.Som.ABRIR)
     }
 
     fun aoRetomar(a: Activity) {
@@ -161,7 +168,10 @@ object VozFoco {
         val ctx = c.applicationContext
         app = ctx
         lateinit var nova: TextToSpeech
+        val abriu = SystemClock.elapsedRealtime()
+        Log.i(TAG, "abrindo o motor de voz")
         nova = TextToSpeech(ctx) { s ->
+            Log.i(TAG, "motor de voz respondeu ($s) em ${ClockAge.elapsed(abriu, SystemClock.elapsedRealtime())} ms")
             // Um motor trocado (religado ou solto) antes de abrir não mexe no estado do atual.
             if (s != TextToSpeech.SUCCESS || voz !== nova) return@TextToSpeech
             // Voz de acessibilidade (como a do TalkBack), não música: com o padrão (STREAM_MUSIC) a leitura do foco
