@@ -346,4 +346,59 @@ class FindOnNetworkTest {
         comTexto(a, "Sala")
         assertTrue(todos(a).none { it == "Quarto" })
     }
+
+    // ------------------------------------------------------------------ a busca não começa
+
+    /** Wi-Fi desligado ou serviço do sistema ocupado: o aviso diz o que fazer, em vez de só a lista vazia. */
+    @Test fun searchThatFailsToStartSaysSoAndOffersRetryAndTypingTheAddress() {
+        val a = lista()
+        assertTrue(todos(a).none { it == s(R.string.cel_busca_falhou) })
+        buscas().single().onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        comTexto(a, s(R.string.cel_busca_falhou))
+        comTexto(a, s(R.string.cel_enviar_de_novo))
+        comTexto(a, s(R.string.cel_digitar_ip))
+    }
+
+    @Test fun retryStartsANewSearchAndClearsTheNotice() {
+        val a = lista()
+        val morta = buscas().single()
+        morta.onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        (comTexto(a, s(R.string.cel_enviar_de_novo))).performClick()
+        ShadowLooper.idleMainLooper()
+        assertTrue(todos(a).none { it == s(R.string.cel_busca_falhou) })
+        // A que falhou nunca foi registrada no sistema (não se para): o Robolectric só a deixa na lista. Há uma nova, diferente.
+        assertTrue("sem busca nova: ${buscas().size}", buscas().size == 2 && buscas().last() !== morta)
+    }
+
+    @Test fun typedHomeAddressOpensThePanelWithThePin() {
+        val a = lista()
+        buscas().single().onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        comTexto(a, s(R.string.cel_digitar_ip)).performClick()
+        ShadowLooper.idleMainLooper()
+        val d = ultimoDialogo()
+        val campo = acharNa(d.window!!.decorView, android.widget.EditText::class.java) ?: error("sem campo de endereço")
+        campo.setText(" 192.168.1.77 ")
+        d.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        ShadowLooper.idleMainLooper()
+        val i = shadowOf(a).nextStartedActivity ?: error("o painel não abriu")
+        assertEquals(PainelActivity::class.java.name, i.component?.className)
+        assertEquals("192.168.1.77", i.getStringExtra(PainelActivity.EXTRA_IP))
+    }
+
+    @Test fun typedAddressOutsideTheHomeNetworkIsRefused() {
+        val a = lista()
+        buscas().single().onStartDiscoveryFailed(tipo, 0)
+        ShadowLooper.idleMainLooper()
+        comTexto(a, s(R.string.cel_digitar_ip)).performClick()
+        ShadowLooper.idleMainLooper()
+        val d = ultimoDialogo()
+        acharNa(d.window!!.decorView, android.widget.EditText::class.java)!!.setText("8.8.8.8")
+        d.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        ShadowLooper.idleMainLooper()
+        assertNull("não abre nada", shadowOf(a).nextStartedActivity)
+        assertEquals(s(R.string.cel_ip_invalido), shadowOf(ultimoDialogo()).message.toString())
+    }
 }

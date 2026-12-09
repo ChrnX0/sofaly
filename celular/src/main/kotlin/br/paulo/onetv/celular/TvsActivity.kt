@@ -41,6 +41,8 @@ class TvsActivity : Activity() {
     /** Nome do serviço mDNS -> ip em que o achamos: para tirar da lista a TV que saiu da rede ou mudou de IP (09/12/2026). */
     private val ipDoServico = HashMap<String, String>()
     private var nsd: NsdManager? = null
+    /** A busca mDNS não começou (Wi-Fi desligado, serviço do sistema ocupado): avisa, deixa tentar de novo e digitar o IP (09/12/2026). */
+    private var buscaFalhou = false
     private var busca: NsdManager.DiscoveryListener? = null
     private var compartilhado: Intent? = null
 
@@ -89,6 +91,13 @@ class TvsActivity : Activity() {
             for (tv in tvs) lista.addView(linha(tv.nome.ifEmpty { tv.ip },
                 getString(if (tv.fp.isNotEmpty()) R.string.cel_pareada_segura else R.string.cel_pareada_http, tv.ip),
                 { abrir(tv) }, { esquecer(tv) }))
+        }
+        if (buscaFalhou) {
+            lista.addView(Visual.texto(this, getString(R.string.cel_busca_falhou), 15f, Visual.TEXTO_2).apply { setPadding(0, dp(12), 0, dp(8)) })
+            lista.addView(Visual.botao(this, getString(R.string.cel_enviar_de_novo), primario = false) { parar(); procurar(); desenhar() },
+                LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+            lista.addView(Visual.botao(this, getString(R.string.cel_digitar_ip), primario = false) { digitarIp() },
+                LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
         }
         // Duas TVs (de casas diferentes) que este celular já alcança pela internet: liga uma à outra para o Assistir junto.
         // Uma por id do relay: a mesma TV salva duas vezes não conta como duas (levaria a um "confira a internet" falso).
@@ -285,22 +294,36 @@ class TvsActivity : Activity() {
         }.setNegativeButton(android.R.string.cancel, null).show()
     }
 
+    /** Sem a busca na rede: o endereço da TV digitado à mão (só de rede doméstica) abre o painel com o PIN, como a TV achada. */
+    private fun digitarIp() {
+        val campo = android.widget.EditText(this).apply { hint = "192.168.1.20"; isSingleLine = true; inputType = android.text.InputType.TYPE_CLASS_PHONE }
+        AlertDialog.Builder(this).setTitle(R.string.cel_digitar_ip).setView(campo)
+            .setPositiveButton(R.string.cel_abrir_pin) { _, _ ->
+                val ip = campo.text.toString().trim()
+                if (!Pareamento.privado(ip)) { avisar(getString(R.string.cel_ip_invalido)); return@setPositiveButton }
+                abrir(Pareamento.Tv("TV", ip))
+            }.setNegativeButton(android.R.string.cancel, null).show()
+    }
+
     // ---------------------------------------------------------------- mDNS
 
     private fun procurar() {
+        buscaFalhou = false
         val m = getSystemService(Context.NSD_SERVICE) as? NsdManager ?: return
         nsd = m
         val b = object : NsdManager.DiscoveryListener {
             override fun onDiscoveryStarted(t: String) {}
             override fun onDiscoveryStopped(t: String) {}
-            override fun onStartDiscoveryFailed(t: String, e: Int) {}
+            override fun onStartDiscoveryFailed(t: String, e: Int) { buscaCaiu() }
             override fun onStopDiscoveryFailed(t: String, e: Int) {}
             // TV desligada ou fora da rede: sai da lista das achadas (antes ficava até fechar a tela e o toque não levava a nada).
             override fun onServiceLost(s: NsdServiceInfo) = tirarDasAchadas(s.serviceName)
             override fun onServiceFound(s: NsdServiceInfo) { ui.post { resolverEmFila(m, s) } }
         }
-        try { m.discoverServices(TIPO_MDNS, NsdManager.PROTOCOL_DNS_SD, b); busca = b } catch (_: Exception) {}
+        try { m.discoverServices(TIPO_MDNS, NsdManager.PROTOCOL_DNS_SD, b); busca = b } catch (_: Exception) { buscaCaiu() }
     }
+
+    private fun buscaCaiu() { ui.post { busca = null; if (!buscaFalhou) { buscaFalhou = true; desenhar() } } }
 
     private fun tirarDasAchadas(servico: String) { ui.post {
         filaResolver.removeAll { it.serviceName == servico }

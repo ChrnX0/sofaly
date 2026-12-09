@@ -111,4 +111,7 @@
     <string name="cel_juntar_duas">اختر تلفزيونين بالضبط.</string>
     <string name="cel_juntar_pronto">%1$s و%2$s متصلان. تعرض ميزة المشاهدة معًا الآن التلفزيون الآخر في كل منزل.</string>
     <string name="cel_juntar_falhou">تعذّر ربط %1$s و%2$s. تحقق من الإنترنت وحاول مرة أخرى.</string>
+    <string name="cel_busca_falhou">تعذّر البحث عن أجهزة التلفاز في الشبكة. تأكد من تشغيل Wi-Fi أو اكتب عنوان التلفاز.</string>
+    <string name="cel_digitar_ip">اكتب عنوان التلفاز</string>
+    <string name="cel_ip_invalido">هذا ليس عنوان شبكة منزلية (مثال: 192.168.1.20).</string>
 </resources>

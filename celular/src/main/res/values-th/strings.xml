@@ -109,4 +109,7 @@
     <string name="cel_cast_parada">หยุดแคสต์แล้ว</string>
     <string name="cel_cast_sem_sinal">เชื่อมต่อกับทีวีของคุณไม่ได้ ใช้ได้เฉพาะบน Wi-Fi ที่บ้าน</string>
     <string name="cel_cast_de_novo">ค้นหาอีกครั้ง</string>
+    <string name="cel_busca_falhou">ค้นหาทีวีในเครือข่ายไม่สำเร็จ ตรวจสอบว่าเปิด Wi-Fi อยู่ หรือพิมพ์ที่อยู่ของทีวี</string>
+    <string name="cel_digitar_ip">พิมพ์ที่อยู่ของทีวี</string>
+    <string name="cel_ip_invalido">นี่ไม่ใช่ที่อยู่เครือข่ายในบ้าน (เช่น 192.168.1.20)</string>
 </resources>

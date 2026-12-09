@@ -109,4 +109,7 @@
     <string name="cel_cast_parada">Transmissão parada.</string>
     <string name="cel_cast_sem_sinal">Não deu para falar com a sua TV. Só funciona no Wi-Fi de casa.</string>
     <string name="cel_cast_de_novo">Procurar de novo</string>
+    <string name="cel_busca_falhou">Não deu para procurar TVs na rede. Confira se o Wi-Fi está ligado ou digite o endereço da TV.</string>
+    <string name="cel_digitar_ip">Digitar o endereço da TV</string>
+    <string name="cel_ip_invalido">Esse não é um endereço de rede doméstica (por exemplo 192.168.1.20).</string>
 </resources>

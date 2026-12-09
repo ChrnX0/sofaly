@@ -109,4 +109,7 @@
     <string name="cel_cast_parada">Lähetys pysäytetty.</string>
     <string name="cel_cast_sem_sinal">Televisioon ei saatu yhteyttä. Toimii vain kotisi Wi-Fi-verkossa.</string>
     <string name="cel_cast_de_novo">Etsi uudelleen</string>
+    <string name="cel_busca_falhou">Verkon television haku epäonnistui. Tarkista, että Wi-Fi on päällä, tai kirjoita television osoite.</string>
+    <string name="cel_digitar_ip">Kirjoita television osoite</string>
+    <string name="cel_ip_invalido">Tämä ei ole kotiverkon osoite (esimerkiksi 192.168.1.20).</string>
 </resources>

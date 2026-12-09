@@ -109,4 +109,7 @@
     <string name="cel_cast_parada">Transmisie oprită.</string>
     <string name="cel_cast_sem_sinal">Nu s-a putut contacta televizorul. Funcționează doar în rețeaua Wi-Fi de acasă.</string>
     <string name="cel_cast_de_novo">Caută din nou</string>
+    <string name="cel_busca_falhou">Nu am putut căuta televizoare în rețea. Verifică dacă Wi-Fi este pornit sau scrie adresa televizorului.</string>
+    <string name="cel_digitar_ip">Scrie adresa televizorului</string>
+    <string name="cel_ip_invalido">Aceasta nu este o adresă de rețea de acasă (de exemplu 192.168.1.20).</string>
 </resources>

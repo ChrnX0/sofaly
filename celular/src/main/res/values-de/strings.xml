@@ -111,4 +111,7 @@
     <string name="cel_juntar_duas">Wähle genau zwei Fernseher aus.</string>
     <string name="cel_juntar_pronto">%1$s und %2$s sind verbunden. Gemeinsam schauen zeigt jetzt in jedem Zuhause den anderen Fernseher an.</string>
     <string name="cel_juntar_falhou">%1$s und %2$s konnten nicht verbunden werden. Prüfe das Internet und versuche es erneut.</string>
+    <string name="cel_busca_falhou">Die Suche nach Fernsehern im Netzwerk ist fehlgeschlagen. Prüfe, ob WLAN an ist, oder gib die Adresse des Fernsehers ein.</string>
+    <string name="cel_digitar_ip">Adresse des Fernsehers eingeben</string>
+    <string name="cel_ip_invalido">Das ist keine Adresse eines Heimnetzwerks (zum Beispiel 192.168.1.20).</string>
 </resources>
