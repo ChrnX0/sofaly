@@ -25,6 +25,13 @@ class BarraIlhaTest {
         assertEquals(BarraIlha.Evento(BarraIlha.Tipo.TOCANDO, "Rádio Mar Azul", tocando = true), tocando)
         assertEquals(BarraIlha.Tipo.VENCIMENTO, BarraIlha.escolher(BarraIlha.Estado(vencimento = "Playon vence em 3 dias"))?.tipo)    }
 
+    @Test fun midiaPausadaDizPausadoNaIlha() {
+        val e = BarraIlha.Estado(tocandoTitulo = "Radio Classique", pausadoRotulo = "Pausado")
+        assertEquals("pausada: avisa", "Radio Classique · Pausado", BarraIlha.escolher(e)?.texto)
+        assertEquals("tocando: só o título", "Radio Classique", BarraIlha.escolher(e.copy(tocando = true))?.texto)
+        assertEquals("sem rótulo: como antes", "Radio Classique", BarraIlha.escolher(e.copy(pausadoRotulo = null))?.texto)
+    }
+
     @Test fun cartoesPropriosNaOrdem() {
         val e = BarraIlha.Estado(semInternet = "Sem internet", servicoFora = "Casa fora do ar", lembreteCasa = "Hoje: lixo",
             aniversario = "Tia Rosa", contagem = "Faltam 3 dias para as férias")
