@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "home"))
+sys.path.insert(0, str(ROOT / "stage"))
 OUT = ROOT.parent / "site"
 # SOFALY_PREVIEW=<folder>: build a copy with explicit index.html links (for hosts that don't serve folder indexes).
 PREVIEW = os.environ.get("SOFALY_PREVIEW")
@@ -623,25 +624,32 @@ def page_developers(L):
 """ + footer(L))
 
 
-def redirect(L, anchor):
+def redirect(L, anchor, page="index"):
     """The features and developers pages became parts of the home page (20/11/2026); old links land on the right part."""
-    target = L.url("index") + "#" + anchor
+    target = L.url(page) + "#" + anchor
     return f"""<!doctype html>
 <html lang="{esc(L.d['lang'])}"><head><meta charset="utf-8"><title>Sofaly</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="{L.abs_url('index')}#{anchor}">
+<meta name="robots" content="noindex"><link rel="canonical" href="{L.abs_url(page)}#{anchor}">
 <meta http-equiv="refresh" content="0; url={target}"></head>
 <body><p><a href="{target}">Sofaly</a></p><script>location.replace({json.dumps(target)} + "");</script></body></html>
 """
 
 
 def page_home(L):
+    """The long page (every feature, plans, developers) is features.html since the stage became the home (09/12/2026)."""
     import build_home
     build_home.B = sys.modules[__name__]
-    return build_home.page_home(L)
+    return build_home.page_home(L, "features")
 
 
-BUILDERS = {"index": page_home, "features": lambda L: redirect(L, "mundos"), "plans": lambda L: redirect(L, "planos"),   # neutro até os planos serem decididos (03/12/2026)
-            "developers": lambda L: redirect(L, "dev")}
+def page_stage(L):
+    import build_stage
+    return build_stage.page_stage(L, sys.modules[__name__])
+
+
+BUILDERS = {"index": page_stage, "features": page_home,
+            "plans": lambda L: redirect(L, "planos", "features"),   # neutro até os planos serem decididos (03/12/2026)
+            "developers": lambda L: redirect(L, "dev", "features")}
 
 
 def check(code, data, features):
@@ -672,6 +680,8 @@ def main():
             shutil.copytree(f, assets / f.name, dirs_exist_ok=True)
         else:
             shutil.copy2(f, assets / f.name)
+    import build_stage
+    build_stage.write_assets(OUT)
     for code, data in langs.items():
         L = Lang(code, data, langs)
         folder = OUT if code == DEFAULT else OUT / code

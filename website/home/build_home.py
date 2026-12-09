@@ -110,7 +110,7 @@ def add_css(s, css):
 
 
 # ---------- the page ----------
-def page_home(L):
+def page_home(L, page="index"):
     F = json.loads((WEB / "features.json").read_text())
     C = json.loads((WEB / "content" / "pt.json").read_text())   # structure in pt; translate() swaps to L
     D = L.d
@@ -212,7 +212,7 @@ def page_home(L):
     # Top bar (brand, menu, language) instead of the preview note
     ui = C["ui"]
     brand = f'<a class="brand" href="{L.url("index")}" aria-label="Sofaly">{B.LOGO.replace("var(--logo-screen)", "#1E1E1E")}<span>Sofa<i>ly</i></span></a>'
-    opts = "".join(f'<option value="{L.url("index", c)}"{" selected" if c == L.code else ""} data-code="{c}">{e(L.langs[c]["label"])}</option>'
+    opts = "".join(f'<option value="{L.url(page, c)}"{" selected" if c == L.code else ""} data-code="{c}">{e(L.langs[c]["label"])}</option>'
                    for c in L.langs)
     lang = f'<label class="lang"><span class="sr">Idioma</span>{ico("globe")}<select id="lang">{opts}</select></label>'
     top = (f'<header class="top"><div class="in">{brand}<nav><a href="#mundos">{e(ui["nav_features"])}</a><a href="#planos">{e(ui["nav_plans"])}</a>'
@@ -266,7 +266,7 @@ def page_home(L):
 
     # Head of the real site (title, description, hreflang, canonical, icons) instead of the preview's
     s = re.sub(r"^<title>.*?</title>\s*<meta name=\"claude:viewport-fit-sides\"[^>]*>\s*", "", s, flags=re.S)
-    hd = B.head(L, "index", D["home"]["title"], D["home"]["description"])
+    hd = B.head(L, page, D["home"]["title"], D["home"]["description"])
     hd = re.sub(r'<link rel="stylesheet" href="[^"]*assets/site.css">\n<script src="[^"]*assets/site.js" defer></script>\n', "", hd)
     hd = hd.replace('<meta name="theme-color" content="#141413">', '<meta name="theme-color" content="#171717">')
     hd = hd.replace("</head>\n<body>\n", "")
