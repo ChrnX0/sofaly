@@ -9,7 +9,6 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.SystemClock
-import android.text.TextUtils
 import android.text.format.DateFormat
 import android.util.TypedValue
 import android.view.Gravity
@@ -121,9 +120,9 @@ class PodcastPlayerActivity : Activity() {
     private var botao = 1
     private var naFila = 0
     private var aSeguir: List<PodcastFeed.Episodio> = emptyList()
-    private var filaDe = ""
+    internal var filaDe = ""
     /** Onde o episódio parou da última vez: a barra já mostra isso enquanto o som não começa. */
-    private var guardadaMs = 0L
+    internal var guardadaMs = 0L
     /** O episódio desta tela: o do serviço quando ele já começou, senão o que veio no Intent. */
     internal var ep: OuvirServico.EpisodioTocando? = null
     private var jaTocou = false
@@ -389,23 +388,7 @@ class PodcastPlayerActivity : Activity() {
         }
     }
 
-    /** Lê o feed do podcast (disco, fora da tela) e monta a fila "A seguir". */
-    private fun carregarFila(e: OuvirServico.EpisodioTocando) {
-        val chave = e.feed + "\u0001" + e.ep.guid
-        if (filaDe == chave) return
-        filaDe = chave
-        guardadaMs = 0L
-        val app = applicationContext
-        Podcasts.naFila {
-            val f = Podcasts.feed(app, e.feed)
-            val pos = Podcasts.posicoes(app)
-            val prot = Podcasts.protegido(app)
-            val l = PodcastPlayerLogic.aSeguir(f?.episodios.orEmpty().filter { Podcasts.visivel(it, prot) }, e.ep.guid,
-                { x -> pos[Podcasts.chave(e.feed, x.guid)]?.ouvido == true })
-            val g = pos[Podcasts.chave(e.feed, e.ep.guid)]?.takeIf { !it.ouvido }?.ms ?: 0L
-            runOnUiThread { if (!isDestroyed && filaDe == chave) { guardadaMs = g; mostrarFila(l); atualizarTempo() } }
-        }
-    }
+    // carregarFila(), cartaoSeguir(), dataCurta() e caber(): PodcastQueue.kt (Refatoração G, fase 5).
 
     @androidx.annotation.VisibleForTesting
     fun mostrarFila(l: List<PodcastFeed.Episodio>) {
@@ -417,43 +400,6 @@ class PodcastPlayerActivity : Activity() {
         dica.text = l.firstOrNull()?.let { caber(getString(R.string.pl_a_seguir) + ": " + it.titulo, dica, dpi(960 - 2 * MARGEM), 1) }.orEmpty()
         if (l.isEmpty() && andar == ANDAR_SEGUIR) andar = ANDAR_BOTOES
         desenharFoco(animar = false)
-    }
-
-    private fun cartaoSeguir(x: PodcastFeed.Episodio, e: OuvirServico.EpisodioTocando?): View = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-        setPaddingRelative(dpi(6), dpi(6), dpi(10), dpi(6))
-        val c = CapaOuvir(this@PodcastPlayerActivity, 12f).apply {
-            fonte(fonteForte); cobrir = true; monograma = CapaOuvir.iniciais(e?.podcast.orEmpty())
-            cor = IconeOuvir.cor(IconeOuvir.Tipo.PODCAST); carregar(e?.capaPodcast?.ifEmpty { x.capa } ?: x.capa, 160)
-        }
-        addView(c, LinearLayout.LayoutParams(dpi(SEGUIR_CAPA), dpi(SEGUIR_CAPA)))
-        val t = texto(18f, Estilo.TEXTO, forte = true, linhas = 2)
-        val d = texto(18f, CrossMeasures.COR_SUB)
-        addView(LinearLayout(this@PodcastPlayerActivity).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(t, LinearLayout.LayoutParams(-1, -2))
-            addView(d, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dpi(4) })
-        }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dpi(12) })
-        val larguraTexto = dpi(SEGUIR_L - SEGUIR_CAPA - 6 - 10 - 12)
-        t.text = caber(x.titulo, t, larguraTexto, 2)
-        d.text = caber(listOfNotNull(
-            x.dataMs.takeIf { it > 0 }?.let { dataCurta(it) },
-            x.duracaoS.takeIf { it > 0 }?.let { getString(R.string.pod_minutos, maxOf(1, (it + 59) / 60)) },
-        ).joinToString(" · "), d, larguraTexto, 1)
-        background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO.toFloat()); setColor(0x00000000) }
-    }
-
-    /** "13 de nov." / "Nov 13": dia e mês na ordem da língua, sem o ano. */
-    private fun dataCurta(ms: Long): String =
-        DateFormat.format(DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), "dMMM"), ms).toString()
-
-    /** Corta para caber sem as reticências do layout (a mesma regra da cruz). */
-    private fun caber(texto: String, tv: TextView, largura: Int, linhas: Int): String {
-        if (texto.isEmpty() || largura <= 0) return texto
-        val l = android.text.StaticLayout.Builder.obtain(texto, 0, texto.length, tv.paint, largura).setIncludePad(false).build()
-        if (l.lineCount <= linhas) return texto
-        val inicio = l.getLineStart(linhas - 1)
-        return texto.substring(0, inicio) + TextUtils.ellipsize(texto.substring(inicio), tv.paint, largura.toFloat(), TextUtils.TruncateAt.END)
     }
 
     // ---------------------------------------------------------------- foco e teclas
