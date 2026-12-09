@@ -238,6 +238,11 @@ class PodcastFeedTest {
         assertEquals(1_763_370_000_000L, PodcastFeed.data("2025-11-17T09:00:00Z"))
         assertEquals(0L, PodcastFeed.data("ontem"))
         assertTrue(PodcastFeed.data("Mon, 17 Nov 2025") > 0)
+        // Dia da semana errado no feed (17/11/2025 é segunda): a data vale. Antes dava 0 (09/12/2026).
+        assertEquals(1_763_370_000_000L, PodcastFeed.data("Thu, 17 Nov 2025 09:00:00 GMT"))
+        assertEquals(1_763_370_000_000L, PodcastFeed.data("17 Nov 2025 09:00:00 GMT"))
+        assertEquals(1_763_370_000_000L, PodcastFeed.data("Tue, 17 Nov 2025 06:00:00 -0300"))
+        assertEquals(0L, PodcastFeed.data("Mon, 32 Nov 2025 09:00:00 GMT"))
     }
 
     @Test

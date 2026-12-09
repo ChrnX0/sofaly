@@ -300,16 +300,20 @@ object PodcastFeed {
         return partes.fold(0L) { acc, p -> acc * 60 + p.toLong() }.coerceIn(0L, 48L * 3600).toInt()
     }
 
-    private val FORMATOS = listOf("EEE, dd MMM yyyy HH:mm:ss Z", "EEE, dd MMM yyyy HH:mm:ss zzz", "dd MMM yyyy HH:mm:ss Z",
-        "EEE, dd MMM yyyy HH:mm Z", "EEE, d MMM yyyy HH:mm:ss Z", "yyyy-MM-dd'T'HH:mm:ssXXX", "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
-        "EEE, dd MMM yyyy", "yyyy-MM-dd")
+    // Sem o dia da semana ("EEE"): [data] tira ele antes. SimpleDateFormat sem folga confere o dia da semana com a
+    // data, e feed escrito à mão com "Mon" num dia que é quinta recusava TODOS os formatos (data 0, episódio sem dia,
+    // no fim da lista; caça de defeitos 09/12/2026).
+    private val FORMATOS = listOf("dd MMM yyyy HH:mm:ss Z", "dd MMM yyyy HH:mm:ss zzz", "dd MMM yyyy HH:mm Z",
+        "yyyy-MM-dd'T'HH:mm:ssXXX", "yyyy-MM-dd'T'HH:mm:ss.SSSXXX", "dd MMM yyyy", "yyyy-MM-dd")
+
+    private val DIA_DA_SEMANA = Regex("^[A-Za-z]{3,10},?\\s*(?=\\d)")
 
     // Um jogo por thread (SimpleDateFormat não é seguro entre threads): antes eram 9 criados por item, milhares por feed.
     private val formatos = ThreadLocal.withInitial { FORMATOS.map { SimpleDateFormat(it, Locale.US).apply { isLenient = false } } }
 
     /** pubDate (RFC 822, às vezes ISO 8601 ou sem hora) em ms; 0 se não entender. */
     fun data(t: String?): Long {
-        val s = t?.trim()?.replace(Regex("\\s+"), " ") ?: return 0L
+        val s = t?.trim()?.replace(Regex("\\s+"), " ")?.replace(DIA_DA_SEMANA, "") ?: return 0L
         if (s.isEmpty()) return 0L
         for (fmt in formatos.get()!!) {
             val r = runCatching { fmt.parse(s)?.time }.getOrNull()
