@@ -42,6 +42,21 @@ class SegundoPlanoTest {
         assertEquals(app.getString(br.paulo.onetv.celular.R.string.cel_erro_generico), ShadowToast.getTextOfLatestToast())
     }
 
+    @Test fun filaDeTeclasTambemNaoDerruba() {
+        val app = RuntimeEnvironment.getApplication()
+        ApiTv.iniciar(app)
+        val soltas = AtomicInteger()
+        val antes = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { _, _ -> soltas.incrementAndGet() }
+        try {
+            val fim = CountDownLatch(2)
+            ApiTv.emOrdem { try { throw IllegalStateException("falha de teste") } finally { fim.countDown() } }
+            ApiTv.emOrdem { fim.countDown() }   // a fila segue viva depois da falha
+            assertTrue("a fila parou", fim.await(5, TimeUnit.SECONDS))
+        } finally { Thread.setDefaultUncaughtExceptionHandler(antes) }
+        assertEquals("a exceção escapou da fila", 0, soltas.get())
+    }
+
     @Test fun blocoQueFuncionaNaoAvisa() {
         val app = RuntimeEnvironment.getApplication()
         ApiTv.iniciar(app)
