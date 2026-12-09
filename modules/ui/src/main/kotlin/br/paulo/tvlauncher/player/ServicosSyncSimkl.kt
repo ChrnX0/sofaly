@@ -80,7 +80,7 @@ internal fun ServicosSync.simkl(ctx: Context, tipo: Tipo, catalogo: List<Titulo>
     return Mudou(mi, mp)
 }
 
-private fun ServicosSync.arquivoBibliotecaSimkl(ctx: Context) = File(PlayerArmazem.pasta(ctx), ARQ_SIMKL)
+internal fun ServicosSync.arquivoBibliotecaSimkl(ctx: Context) = File(PlayerArmazem.pasta(ctx), ARQ_SIMKL)
 
 /** A cópia local da biblioteca do Simkl; null = ainda não houve a fase 1. */
 
