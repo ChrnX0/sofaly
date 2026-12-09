@@ -39,6 +39,8 @@ class HomeProfileRulesTest {
             "br/paulo/tvlauncher/Filmes**",
             "br/paulo/tvlauncher/Jogos**",
             "br/paulo/tvlauncher/Ouvir**",
+            // PodcastsDescobrir.kt e PodcastsMenus.kt (fase 5) também saíram de PodcastsActivity.kt.
+            "br/paulo/tvlauncher/Podcasts**",
             "br/paulo/tvlauncher/Series**",
         )
     }

@@ -5551,6 +5551,8 @@ Lbr/paulo/tvlauncher/Jogos**;
 HSPLbr/paulo/tvlauncher/Jogos**;->**(**)**
 Lbr/paulo/tvlauncher/Ouvir**;
 HSPLbr/paulo/tvlauncher/Ouvir**;->**(**)**
+Lbr/paulo/tvlauncher/Podcasts**;
+HSPLbr/paulo/tvlauncher/Podcasts**;->**(**)**
 Lbr/paulo/tvlauncher/Series**;
 HSPLbr/paulo/tvlauncher/Series**;->**(**)**
 Lbr/paulo/tvlauncher/settings/ConfigAdvancedTabKt**;

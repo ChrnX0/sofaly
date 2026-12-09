@@ -55,7 +55,7 @@ class PodcastsActivity : Activity() {
     private lateinit var cruz: CruzOuvir
     internal var assinaturas: List<Podcasts.Assinatura> = emptyList()
     internal var feeds: Map<String, PodcastFeed.Feed> = emptyMap()
-    private var posicoes: Map<String, Podcasts.Posicao> = emptyMap()
+    internal var posicoes: Map<String, Podcasts.Posicao> = emptyMap()
     internal var protegido = false
     private var leu = false
     /** Resultado da busca (título da prateleira, lista), só com a busca ligada ([PodcastBusca]). */
@@ -189,7 +189,7 @@ class PodcastsActivity : Activity() {
 
     // ---------------------------------------------------------------- tela
 
-    private fun nomeDe(feed: String) = assinaturas.firstOrNull { it.url == feed }?.titulo ?: feeds[feed]?.titulo.orEmpty()
+    internal fun nomeDe(feed: String) = assinaturas.firstOrNull { it.url == feed }?.titulo ?: feeds[feed]?.titulo.orEmpty()
     // A capa do PODCAST primeiro (a mesma em toda a lista, já baixada); a do episódio só quando o podcast não tem.
     // Na Sala (18/11/2026) a capa por episódio do Up First não chegava e a lista ficava só com as iniciais.
     private fun capaDe(feed: String, ep: PodcastFeed.Episodio? = null) =
@@ -427,7 +427,7 @@ class PodcastsActivity : Activity() {
         l += CruzOuvir.Prateleira("sobre", getString(R.string.ouv_sobre), IconeOuvir.Tipo.MEUS, sobre)
     }
 
-    private fun abrir(url: String) {
+    internal fun abrir(url: String) {
         aberto = Podcasts.normalizar(url)
         focarDepois = "eps" to null
         montar()
@@ -435,7 +435,7 @@ class PodcastsActivity : Activity() {
 
     // ---------------------------------------------------------------- ações
 
-    private fun tocar(feed: String, ep: PodcastFeed.Episodio, doComeco: Boolean = false) {
+    internal fun tocar(feed: String, ep: PodcastFeed.Episodio, doComeco: Boolean = false) {
         val nome = nomeDe(feed)
         if (ep.video) {
             // Vídeo no feed: o player de vídeo (tela cheia, legenda, velocidade). A posição fica com ele.
@@ -474,53 +474,6 @@ class PodcastsActivity : Activity() {
         val fila = l.map { (feed, ep) -> OuvirServico.EpisodioTocando(feed, nomeDe(feed), capaDe(feed), ep) }
         OuvirServico.tocarFila(this, fila)
         PodcastPlayerActivity.abrir(this, fila.first())
-    }
-
-    private fun menuEpisodio(feed: String, ep: PodcastFeed.Episodio) {
-        val p = posicoes[Podcasts.chave(feed, ep.guid)]
-        val ouvido = p?.ouvido == true
-        val nome = nomeDe(feed)
-        val opcoes = listOf(getString(R.string.pod_do_comeco), getString(if (ouvido) R.string.pod_marcar_nao else R.string.pod_marcar_ouvido)) +
-            (if (aberto == null) listOf(getString(R.string.ouv_ver_podcast)) else emptyList())
-        Estilo.lista(this, ep.titulo, opcoes) { i ->
-            if (i == 0) { tocar(feed, ep, doComeco = true); return@lista }
-            if (i == 2) { abrir(feed); return@lista }
-            val app = applicationContext
-            val dur = ep.duracaoS * 1000L
-            // Desmarcar = começa do zero de novo (sai de "ouvido" e de "Continuar").
-            val nova = Podcasts.Posicao(feed, ep.guid, if (ouvido) 0 else maxOf(dur, 1), dur, !ouvido, System.currentTimeMillis(), ep.titulo, nome)
-            // Marcar o que está tocando: para antes (a gravação do parar entra na fila antes), senão a gravação periódica
-            // de 15 s gravava "ms > 0, não ouvido" por cima e a marca sumia.
-            OuvirServico.instancia?.let { s -> s.episodio?.let { if (it.feed == feed && it.ep.guid == ep.guid) s.parar() } }
-            Podcasts.naFila {
-                // guardar() não tira o "ouvido" sozinho: para desmarcar, grava a posição nova por cima.
-                Podcasts.editarPosicoes(app) { m -> LinkedHashMap(m).apply { this[Podcasts.chave(feed, ep.guid)] = nova } }
-                runOnUiThread { recarregar() }
-            }
-        }
-    }
-
-    private fun menuPodcast(a: Podcasts.Assinatura) {
-        // "Parecidos: Humor" abre a lista daquele assunto (opção C, 21/11/2026): descobrir a partir do que já gosta.
-        val temas = PodcastAssuntos.de(feeds[a.url]?.categorias.orEmpty()).take(2)
-        val opcoes = listOf(getString(R.string.pod_abrir)) + temas.map { getString(R.string.pod_parecidos, nomeAssunto(it)) } +
-            getString(R.string.pod_remover)
-        Estilo.lista(this, a.titulo, opcoes) { i ->
-            when {
-                i == 0 -> abrir(a.url)
-                i <= temas.size -> abrirAssunto(temas[i - 1])
-                else -> remover(a)
-            }
-        }
-    }
-
-    /** Segurar OK num resultado: abrir (ou seguir) e os parecidos pelos assuntos dele. */
-    private fun menuParecidos(titulo: String, temas: List<PodcastAssuntos.Assunto>, seguido: Boolean, url: String) {
-        val t = temas.take(2)
-        Estilo.lista(this, titulo, listOf(getString(if (seguido) R.string.pod_abrir else R.string.pod_adicionar)) +
-            t.map { getString(R.string.pod_parecidos, nomeAssunto(it)) }) { i ->
-            if (i == 0) { if (seguido) abrir(url) else adicionar(url) } else abrirAssunto(t[i - 1])
-        }
     }
 
     // ---------------------------------------------------------------- textos
