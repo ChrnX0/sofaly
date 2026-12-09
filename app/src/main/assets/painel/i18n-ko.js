@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"하루 초대(방문)",
 "QR do convite":"초대 QR",
 "Copiar o link":"링크 복사",
+"Copiar":"복사",
 "Nenhum convite ativo.":"활성 초대가 없습니다.",
 "Visita de um dia":"하루 방문",
 "Revogar convite?":"초대를 취소할까요?",

@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"คำเชิญหนึ่งวัน (แขก)",
 "QR do convite":"QR คำเชิญ",
 "Copiar o link":"คัดลอกลิงก์",
+"Copiar":"คัดลอก",
 "Nenhum convite ativo.":"ไม่มีคำเชิญที่ใช้งานอยู่",
 "Visita de um dia":"แขกหนึ่งวัน",
 "Revogar convite?":"เพิกถอนคำเชิญไหม",

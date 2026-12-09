@@ -97,6 +97,16 @@ function pintarEstrela(b) {
   b.title = b.getAttribute('aria-label');
 }
 
+/** Leitor de tela: "Fixar na Início" repetido 16 vezes não diz o quê. O nome do botão passa a ser o rótulo dele
+ *  (já traduzido) mais o texto do bloco ou da linha onde ele está (aria-labelledby: nenhum texto novo a traduzir). */
+let contaNomes = 0;
+function nomearPor(btn, alvo) {
+  if (!btn.id) btn.id = 'estrela-' + (++contaNomes);
+  if (!alvo.id) alvo.id = 'estrela-alvo-' + (++contaNomes);
+  btn.setAttribute('aria-labelledby', btn.id + ' ' + alvo.id);
+  return btn;
+}
+
 function botaoEstrela(atalho) {
   const b = document.createElement('button');
   b.type = 'button';
@@ -113,10 +123,10 @@ function porEstrelas() {
   for (const h of document.querySelectorAll('.painel-aba:not(#abaInicio):not(#abaTudo):not(#abaSofy) .cartao[id] > h2')) {
     // Só id escrito no index.html: o "bloco-..." que o navigation.js gera muda se a página ganhar um bloco.
     if (h.parentElement.id.startsWith('bloco-') || h.parentElement.parentElement.closest('.cartao') || h.querySelector('.estrela')) continue;
-    h.appendChild(botaoEstrela('bloco:' + h.parentElement.id));
+    h.appendChild(nomearPor(botaoEstrela('bloco:' + h.parentElement.id), h));
   }
   for (const l of document.querySelectorAll('[data-atalho]:not(.estrela)')) {
-    if (!l.querySelector(':scope > .estrela')) l.appendChild(botaoEstrela(l.dataset.atalho));
+    if (!l.querySelector(':scope > .estrela')) l.appendChild(nomearPor(botaoEstrela(l.dataset.atalho), l));
   }
   document.querySelectorAll('.estrela').forEach(pintarEstrela);
 }

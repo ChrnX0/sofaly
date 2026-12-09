@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"Undangan sehari (kunjungan)",
 "QR do convite":"QR undangan",
 "Copiar o link":"Salin tautan",
+"Copiar":"Salin",
 "Nenhum convite ativo.":"Tidak ada undangan aktif.",
 "Visita de um dia":"Kunjungan sehari",
 "Revogar convite?":"Cabut undangan?",

@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"एक दिन का न्योता (मुलाक़ात)",
 "QR do convite":"न्योते का QR",
 "Copiar o link":"लिंक कॉपी करें",
+"Copiar":"कॉपी करें",
 "Nenhum convite ativo.":"कोई सक्रिय न्योता नहीं।",
 "Visita de um dia":"एक दिन की मुलाक़ात",
 "Revogar convite?":"न्योता रद्द करें?",

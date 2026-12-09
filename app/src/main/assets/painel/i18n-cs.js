@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"Jednodenní pozvánka (návštěva)",
 "QR do convite":"QR kód pozvánky",
 "Copiar o link":"Kopírovat odkaz",
+"Copiar":"Kopírovat",
 "Nenhum convite ativo.":"Žádné aktivní pozvánky.",
 "Visita de um dia":"Jednodenní návštěva",
 "Revogar convite?":"Zrušit pozvánku?",

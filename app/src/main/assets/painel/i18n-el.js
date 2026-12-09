@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"Πρόσκληση μίας ημέρας (επίσκεψη)",
 "QR do convite":"QR πρόσκλησης",
 "Copiar o link":"Αντιγραφή συνδέσμου",
+"Copiar":"Αντιγραφή",
 "Nenhum convite ativo.":"Καμία ενεργή πρόσκληση.",
 "Visita de um dia":"Επίσκεψη μίας ημέρας",
 "Revogar convite?":"Ανάκληση πρόσκλησης;",

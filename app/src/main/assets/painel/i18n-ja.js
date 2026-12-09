@@ -179,6 +179,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Convite de um dia (visita)":"1 日だけの招待（来客）",
 "QR do convite":"招待の QR",
 "Copiar o link":"リンクをコピー",
+"Copiar":"コピー",
 "Nenhum convite ativo.":"有効な招待はありません。",
 "Visita de um dia":"1 日だけの来客",
 "Revogar convite?":"招待を取り消しますか？",

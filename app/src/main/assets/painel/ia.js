@@ -49,12 +49,14 @@
   function desenharClientes() {
     const caixa = $('iaClientes'); caixa.textContent = '';
     for (const c of CLIENTES) {
-      const d = el('details'); d.appendChild(el('summary', c.nome));
+      const d = el('details'); const sum = el('summary', c.nome); sum.id = 'ia-cliente-' + CLIENTES.indexOf(c); d.appendChild(sum);
       const ol = el('ol', '', 'aviso-curto'); for (const p of c.passos) ol.appendChild(el('li', p)); d.appendChild(ol);
       if (c.comando) {
         const texto = c.comando(endereco || 'https://<endereço da TV>/mcp');
         d.appendChild(el('pre', texto));
-        const b = el('button', 'Copiar', 'botao-secundario'); b.type = 'button'; b.onclick = () => copiar(texto, b); d.appendChild(b);
+        const b = el('button', 'Copiar', 'botao-secundario'); b.type = 'button'; b.onclick = () => copiar(texto, b);
+        b.id = sum.id + '-copiar'; b.setAttribute('aria-labelledby', b.id + ' ' + sum.id);   // leitor de tela: copiar o comando de qual cliente
+        d.appendChild(b);
       }
       caixa.appendChild(d);
     }
