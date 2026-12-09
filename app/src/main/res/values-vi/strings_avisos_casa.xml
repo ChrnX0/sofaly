@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Báo động đã kêu</string>
     <string name="casa_aviso_alarme_det">Báo động nhà đã kêu</string>
     <string name="casa_aviso_dlg_titulo">Cảnh báo an ninh hiện trên các ứng dụng khác</string>
-    <string name="casa_aviso_dlg_corpo">Cảnh báo này hiện lên trên mọi thứ bạn đang xem, kể cả phim, và phát âm thanh. Chỉ hoạt động khi dịch vụ trợ năng bật và đã chọn cảm biến Home Assistant trong bảng điều khiển web. Bạn có thể tắt ngay tại đây bất cứ lúc nào.</string>
+    <string name="casa_aviso_dlg_corpo">Cảnh báo này hiện đè lên mọi thứ bạn đang xem, kể cả phim, và phát ra âm thanh. Cần bật dịch vụ trợ năng và chọn một cảm biến Home Assistant trong bảng điều khiển web. Bạn có thể tắt nó ở đây bất cứ lúc nào.</string>
     <string name="casa_aviso_dlg_ligar">Bật</string>
 </resources>

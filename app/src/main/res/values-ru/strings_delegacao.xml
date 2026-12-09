@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">Делегировать права Device Owner приложению</string>
-    <string name="dd_titulo_det">Передаёт выбранному приложению права Device Owner на управление приложениями через собственное делегирование Android. Запросит PIN-код.</string>
+    <string name="dd_titulo_det">Дает выбранному вами приложению часть прав владельца этого телевизора для управления приложениями, как это позволяет сам Android. Спросит PIN-код.</string>
     <string name="dd_sub">Нажмите на приложение, чтобы делегировать или забрать его права.</string>
     <string name="dd_delegado">делегировано</string>
     <string name="dd_livre">не делегировано</string>

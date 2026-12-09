@@ -17,7 +17,7 @@
     <string name="emp_sem_pin">Stel eerst de pincode van het paneel in (Instellingen, Webpaneel).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
     <string name="emd_titulo">Eigenaarsbeheer uitlenen aan andere apps (Dhizuku)</string>
-    <string name="emd_titulo_det">Apps gemaakt voor Dhizuku gebruiken het eigenaarsbeheer van de launcher. Elke app vraagt het op de tv, met de pincode. Met “Toestaan” kan geen enkele de launcher als eigenaar verwijderen of de tv wissen; met “Volledige macht” wel.</string>
+    <string name="emd_titulo_det">Laat apps die voor Dhizuku zijn gemaakt de eigenaarsrechten van deze tv gebruiken. Elke app vraagt het op de tv, met de pincode. Met “Toestaan” kan geen enkele Sofaly als eigenaar verwijderen of de tv wissen; met “Volle macht” wel.</string>
     <string name="emd_ligado">Aan</string>
     <string name="emd_sem_dono">De launcher is niet de eigenaar (Device Owner) van deze tv, dus er valt niets uit te lenen.</string>
     <string name="emd_pedido_titulo">%1$s toestaan het eigenaarsbeheer van de launcher te gebruiken?</string>

@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarma activada</string>
     <string name="casa_aviso_alarme_det">Se activó la alarma de la casa</string>
     <string name="casa_aviso_dlg_titulo">Avisos de seguridad sobre otras apps</string>
-    <string name="casa_aviso_dlg_corpo">Este aviso aparece sobre lo que estés viendo, incluso una película, y suena un sonido. Solo funciona con el servicio de accesibilidad activado y un sensor de Home Assistant elegido en el panel web. Puedes desactivarlo aquí cuando quieras.</string>
+    <string name="casa_aviso_dlg_corpo">Este aviso aparece sobre lo que estés viendo, incluso una película, y suena un sonido. Necesita el servicio de accesibilidad activado y un sensor de Home Assistant elegido en el panel web. Puedes desactivarlo aquí cuando quieras.</string>
     <string name="casa_aviso_dlg_ligar">Activar</string>
 </resources>

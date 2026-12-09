@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarm ausgelöst</string>
     <string name="casa_aviso_alarme_det">Der Hausalarm wurde ausgelöst</string>
     <string name="casa_aviso_dlg_titulo">Sicherheitshinweise über anderen Apps</string>
-    <string name="casa_aviso_dlg_corpo">Dieser Hinweis erscheint über allem, was du schaust, auch über einem Film, und spielt einen Ton. Er funktioniert nur mit eingeschaltetem Bedienungshilfen-Dienst und einem im Web-Panel gewählten Home-Assistant-Sensor. Du kannst ihn hier jederzeit ausschalten.</string>
+    <string name="casa_aviso_dlg_corpo">Dieser Hinweis erscheint über allem, was du schaust, auch über einem Film, und spielt einen Ton. Er braucht den eingeschalteten Bedienungshilfen-Dienst und einen im Web-Panel gewählten Home-Assistant-Sensor. Du kannst ihn hier jederzeit ausschalten.</string>
     <string name="casa_aviso_dlg_ligar">Einschalten</string>
 </resources>

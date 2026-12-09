@@ -16,7 +16,7 @@
     <string name="emp_pin_titulo">PIN del pannello per consentire</string>
     <string name="emp_sem_pin">Imposta prima il PIN del pannello (Impostazioni, Pannello web).</string>
     <string name="emd_titulo">Prestare il controllo da proprietario ad altre app (Dhizuku)</string>
-    <string name="emd_titulo_det">Le app fatte per Dhizuku usano il controllo da proprietario del launcher. Ogni app lo chiede sulla TV, con il PIN. Con “Consenti”, nessuna può rimuovere il launcher come proprietario o cancellare la TV; con “Potere totale”, sì.</string>
+    <string name="emd_titulo_det">Permette alle app fatte per Dhizuku di usare i poteri di proprietario di questa TV. Ogni app chiede sulla TV, con il PIN. Con “Consenti” nessuna può togliere Sofaly come proprietario né cancellare la TV; con “Pieni poteri” sì.</string>
     <string name="emd_ligado">Attivo</string>
     <string name="emd_sem_dono">Il launcher non è il proprietario (Device Owner) di questa TV, quindi non c’è nulla da prestare.</string>
     <string name="emd_pedido_titulo">Consentire a %1$s di usare il controllo da proprietario del launcher?</string>

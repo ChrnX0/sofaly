@@ -16,7 +16,7 @@
     <string name="emp_pin_titulo">Panel-PIN zum Erlauben</string>
     <string name="emp_sem_pin">Lege zuerst die Panel-PIN fest (Einstellungen, Web-Panel).</string>
     <string name="emd_titulo">Die Eigentümerkontrolle an andere Apps ausleihen (Dhizuku)</string>
-    <string name="emd_titulo_det">Apps für Dhizuku nutzen die Eigentümerkontrolle des Launchers. Jede App fragt auf dem Fernseher, mit der PIN. Mit „Erlauben“ kann keine den Launcher als Eigentümer entfernen oder den Fernseher löschen; mit „Volle Macht“ schon.</string>
+    <string name="emd_titulo_det">Erlaubt Apps für Dhizuku, die Eigentümerrechte dieses Fernsehers zu nutzen. Jede App fragt auf dem Fernseher, mit der PIN. Mit „Erlauben“ kann keine Sofaly als Eigentümer entfernen oder den Fernseher löschen; mit „Volle Macht“ schon.</string>
     <string name="emd_ligado">An</string>
     <string name="emd_sem_dono">Der Launcher ist nicht der Eigentümer (Device Owner) dieses Fernsehers, es gibt also nichts auszuleihen.</string>
     <string name="emd_pedido_titulo">%1$s erlauben, die Eigentümerkontrolle des Launchers zu nutzen?</string>

@@ -17,7 +17,7 @@
     <string name="emp_sem_pin">Nejprve nastavte PIN panelu (Nastavení, Webový panel).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
     <string name="emd_titulo">Půjčit řízení vlastníka jiným aplikacím (Dhizuku)</string>
-    <string name="emd_titulo_det">Aplikace vytvořené pro Dhizuku používají řízení vlastníka launcheru. Každá aplikace se zeptá na televizoru s PINem. S „Povolit“ žádná nemůže odebrat launcher jako vlastníka ani vymazat televizor; s „Plnou mocí“ může.</string>
+    <string name="emd_titulo_det">Dovolí aplikacím vytvořeným pro Dhizuku používat vlastnická oprávnění této televize. Každá aplikace se ptá na televizi, s PINem. Při „Povolit“ žádná nemůže Sofaly odebrat roli vlastníka ani televizi vymazat; při „Plná moc“ ano.</string>
     <string name="emd_ligado">Zapnuto</string>
     <string name="emd_sem_dono">Launcher není vlastníkem (Device Owner) tohoto televizoru, takže není co půjčit.</string>
     <string name="emd_pedido_titulo">Povolit aplikaci %1$s používat řízení vlastníka launcheru?</string>

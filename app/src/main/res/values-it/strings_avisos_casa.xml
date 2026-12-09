@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Allarme scattato</string>
     <string name="casa_aviso_alarme_det">È scattato l’allarme di casa</string>
     <string name="casa_aviso_dlg_titulo">Avvisi di sicurezza sopra le altre app</string>
-    <string name="casa_aviso_dlg_corpo">Questo avviso compare sopra ciò che stai guardando, anche un film, e emette un suono. Funziona solo con il servizio di accessibilità attivo e un sensore di Home Assistant scelto nel pannello web. Puoi disattivarlo qui quando vuoi.</string>
+    <string name="casa_aviso_dlg_corpo">Questo avviso appare sopra tutto ciò che stai guardando, anche un film, e riproduce un suono. Serve il servizio di accessibilità attivo e un sensore Home Assistant scelto nel pannello web. Puoi disattivarlo qui quando vuoi.</string>
     <string name="casa_aviso_dlg_ligar">Attiva</string>
 </resources>

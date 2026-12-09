@@ -16,7 +16,7 @@
     <string name="emp_pin_titulo">İzin vermek için panel PIN’i</string>
     <string name="emp_sem_pin">Önce panel PIN’ini ayarlayın (Ayarlar, Web paneli).</string>
     <string name="emd_titulo">Sahip denetimini başka uygulamalara ödünç ver (Dhizuku)</string>
-    <string name="emd_titulo_det">Dhizuku için yapılan uygulamalar launcher’ın sahip denetimini kullanır. Her uygulama TV’de PIN ile sorar. “İzin ver” ile hiçbiri launcher’ı sahiplikten çıkaramaz veya TV’yi silemez; “Tam yetki” ile yapabilir.</string>
+    <string name="emd_titulo_det">Dhizuku için yapılmış uygulamaların bu TV’nin sahip yetkilerini kullanmasına izin verir. Her uygulama TV’de PIN ile sorar. “İzin ver” ile hiçbiri Sofaly’yi sahiplikten çıkaramaz veya TV’yi silemez; “Tam yetki” ile yapabilir.</string>
     <string name="emd_ligado">Açık</string>
     <string name="emd_sem_dono">Launcher bu TV’nin sahibi (Device Owner) değil, bu yüzden ödünç verilecek bir şey yok.</string>
     <string name="emd_pedido_titulo">%1$s, launcher’ın sahip denetimini kullansın mı?</string>

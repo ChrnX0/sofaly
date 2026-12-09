@@ -2,7 +2,7 @@
 <!-- Delegar escopos do Device Owner (Play completa, 07/12/2026): DelegacaoDono. -->
 <resources>
     <string name="dd_titulo">تفويض صلاحيات Device Owner إلى تطبيق</string>
-    <string name="dd_titulo_det">يمنح تطبيقاً تختاره صلاحيات إدارة التطبيقات الخاصة بـ Device Owner عبر آلية التفويض في Android نفسه. يطلب رمز PIN.</string>
+    <string name="dd_titulo_det">يمنح تطبيقاً تختاره جزءاً من صلاحيات المالك في هذا التلفاز لإدارة التطبيقات، بالطريقة التي يسمح بها أندرويد نفسه. يطلب رمز PIN.</string>
     <string name="dd_sub">المس تطبيقاً لتفويض صلاحياته أو سحبها.</string>
     <string name="dd_delegado">مفوَّض</string>
     <string name="dd_livre">غير مفوَّض</string>

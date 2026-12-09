@@ -9,6 +9,6 @@
     <string name="casa_aviso_alarme">Alarm berbunyi</string>
     <string name="casa_aviso_alarme_det">Alarm rumah berbunyi</string>
     <string name="casa_aviso_dlg_titulo">Peringatan keamanan di atas aplikasi lain</string>
-    <string name="casa_aviso_dlg_corpo">Peringatan ini muncul di atas apa pun yang Anda tonton, bahkan film, dan berbunyi. Hanya berfungsi bila layanan aksesibilitas aktif dan sensor Home Assistant dipilih di panel web. Anda bisa mematikannya di sini kapan saja.</string>
+    <string name="casa_aviso_dlg_corpo">Peringatan ini muncul di atas apa pun yang kamu tonton, termasuk film, dan memutar suara. Perlu layanan aksesibilitas aktif dan sensor Home Assistant yang dipilih di panel web. Kamu bisa mematikannya di sini kapan saja.</string>
     <string name="casa_aviso_dlg_ligar">Aktifkan</string>
 </resources>
