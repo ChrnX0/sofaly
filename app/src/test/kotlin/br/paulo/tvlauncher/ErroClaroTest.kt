@@ -70,4 +70,14 @@ class ErroClaroTest {
         }.toList()
         assertEquals("exceção nomeada na resposta do painel:\n" + achados.joinToString("\n"), emptyList<String>(), achados)
     }
+
+    /** O painel (JS) mostra erro sempre por textoErro(e): e.message cru deixa passar "Cannot read properties…" de um bug. */
+    @Test fun painelJsNaoMostraMensagemCrua() {
+        val pasta = listOf("src/main/assets/painel", "app/src/main/assets/painel").map { java.io.File(it) }.first { it.isDirectory }
+        val padrao = Regex("""(mostrar\([^;\n]*?,\s*|\bdizer2?\(|\.textContent = )e\.message\s*[);]""")
+        val achados = pasta.listFiles { f -> f.name.endsWith(".js") && !f.name.startsWith("i18n") && !f.name.endsWith(".min.js") }!!.flatMap { f ->
+            f.readLines().withIndex().filter { (_, l) -> padrao.containsMatchIn(l) }.map { (i, l) -> "${f.name}:${i + 1}: ${l.trim()}" }
+        }
+        assertEquals("e.message cru no painel (use textoErro(e)):\n" + achados.joinToString("\n"), emptyList<String>(), achados)
+    }
 }
