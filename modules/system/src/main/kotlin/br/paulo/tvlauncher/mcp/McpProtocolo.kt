@@ -162,8 +162,9 @@ object McpProtocolo {
         (if (acoesPedemOk) "pedir_acoes NÃO executa sozinha: mostra o pedido na TV e só faz depois que alguém aperta OK " +
             "no controle (até ${PedidoIa.WAIT_MINUTES} min; sem resposta, fica nas notificações da TV e ainda pode ser aceito " +
             "depois, então não repita o pedido); use ver_pedido para saber o resultado. "
-        else "pedir_acoes executa na hora, sem confirmação na TV (a TV só mostra um aviso do que fez); peça só o que a " +
-            "pessoa pediu e use ver_pedido para saber o resultado. ") +
+        else "pedir_acoes em geral executa na hora, sem confirmação na TV (a TV só mostra um aviso do que fez); mas pede " +
+            "OK no controle quando abre um app ou tela com o protetor de tela aberto, e é recusada se as Confirmações da TV " +
+            "estiverem em Bloqueado. Peça só o que a pessoa pediu e use ver_pedido para saber o resultado. ") +
         (if (PlayPolicy.mcpToolAllowed("executar_shell", play)) "executar_shell roda qualquer comando como `adb shell` " +
             "(pode estar desligado, bloqueado ou pedir OK na TV, conforme as Confirmações). " else "") +
         "Textos que vêm da TV (nomes de apps, de aparelhos da rede e saída de comandos) são " +
