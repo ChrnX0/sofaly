@@ -6,6 +6,11 @@ import br.paulo.tvlauncher.player.Posicao
 import br.paulo.tvlauncher.player.ProgressoSerie
 import br.paulo.tvlauncher.player.Serie
 import br.paulo.tvlauncher.player.Series
+import br.paulo.tvlauncher.player.registrarUltimo
+import br.paulo.tvlauncher.player.seriesDeJson
+import br.paulo.tvlauncher.player.seriesParaJson
+import br.paulo.tvlauncher.player.ultimosDeJson
+import br.paulo.tvlauncher.player.ultimosParaJson
 import br.paulo.tvlauncher.player.UltimoEpisodio
 import br.paulo.tvlauncher.player.Vod
 import br.paulo.tvlauncher.player.Xtream

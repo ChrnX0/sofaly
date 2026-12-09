@@ -1,77 +1,11 @@
 package br.paulo.tvlauncher.player
 
-import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.JsonEmFluxo
 import java.net.URLEncoder
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import org.json.JSONArray
 import org.json.JSONObject
-
-/**
- * Player universal, séries do Xtream (06/11/2026): catálogo, temporadas, episódios e "continuar de onde parou".
- * Só lógica pura (sem Android), testada em PlayerSeriesTest. Como nos filmes, nenhum endereço com senha é guardado:
- * o do episódio é montado na hora de tocar (urlEpisodio).
- */
-data class Serie(
-    val id: String,          // series_id
-    val fonteId: String,
-    val nome: String,
-    val grupo: String = "",
-    val capa: String = "",
-    val nota: Float? = null,
-    val ano: Int? = null,
-    val atualizada: Long = 0, // last_modified (s): série com episódio novo sobe em "recentes"
-    val tmdb: Int? = null,   // id do TMDB, quando a lista manda (InfoExterna, 14/11/2026)
-) {
-    val chave: String get() = "$fonteId:s$id"
-}
-
-data class Episodio(
-    val id: String,          // id do episódio no servidor (vai no endereço)
-    val temporada: Int,
-    val numero: Int,
-    val titulo: String,
-    val extensao: String = "mp4",
-    val sinopse: String = "",
-    val duracaoMin: Int? = null,
-) {
-    fun chave(fonteId: String) = "$fonteId:e$id"
-    val rotulo: String get() = "T${temporada}E${numero}"
-}
-
-data class FichaSerie(
-    val sinopse: String = "",
-    val elenco: String = "",
-    val trailer: String = "",   // link do YouTube, vazio = não tem
-    val genero: String = "",
-    val temporadas: Map<Int, List<Episodio>> = emptyMap(),   // ordenadas por número
-    val cenas: List<String> = emptyList(),   // imagens de cena (backdrop_path), para o card Séries da HOME
-    val tmdb: Int? = null,   // tmdb_id da ficha do Xtream (InfoExterna)
-)
-
-/**
- * Quanto da série já foi visto (07/11/2026, "Assistidos" das séries): episódios vistos / total, calculado quando a ficha
- * abre (só ela tem a lista de episódios). `atualizada` = o last_modified da série naquela hora: se o servidor publicar
- * episódio novo depois, a série deixa de contar como "Finalizado" até a ficha abrir de novo.
- */
-data class ProgressoSerie(
-    val vistos: Int, val total: Int, val atualizada: Long,
-    /** Quantos episódios e temporadas a série tinha quando foi concluída (0 = nunca concluída): base do "N episódios novos". */
-    val concluidaCom: Int = 0, val temporadasConcluida: Int = 0,
-    val temporadas: Int = 0,
-)
-
-/** Etiqueta da série nos Interesses e na grade (14/11/2026): verde "Concluída", amarela "Nova temporada"/"N episódios novos". */
-sealed class EtiquetaSerie {
-    object Concluida : EtiquetaSerie()
-    object NovaTemporada : EtiquetaSerie()
-    /** [quantos] = 0 quando o servidor avisou que mudou (last_modified) mas a ficha ainda não foi relida. */
-    data class Novos(val quantos: Int) : EtiquetaSerie()
-}
-
-/** O último episódio que a pessoa abriu numa série (para o "continuar" sem baixar a ficha de todas). */
-data class UltimoEpisodio(val episodioId: String, val temporada: Int, val numero: Int, val titulo: String, val extensao: String, val quando: Long)
 
 object Series {
     /** A TV está em português? (Brainstorm 26/11/2026, item 20: "Episódio" saía em português em qualquer língua.) */
@@ -417,66 +351,6 @@ object Series {
         return ColunaRegras.ordenarAZ(m.entries.map { it.key to it.value })
     }
 
-    // ---------------------------------------------------------------- arquivos (sem senha)
-
-    fun seriesParaJson(series: List<Serie>): String = JSONArray().apply {
-        series.forEach { s ->
-            put(JSONObject().put("i", s.id).put("n", s.nome).put("g", s.grupo).put("c", s.capa).put("r", s.nota?.toDouble() ?: 0.0)
-                .put("a", s.ano ?: 0).put("m", s.atualizada).put("t", s.tmdb ?: 0))
-        }
-    }.toString()
-
-    /** Grava o cache aos poucos (ver [Vod.escreverFilmes]); o formato é o de [seriesParaJson]. */
-    fun escreverSeries(series: List<Serie>, w: java.io.Writer) {
-        w.write("[")
-        series.forEachIndexed { i, s ->
-            if (i > 0) w.write(",")
-            w.write("{\"i\":"); w.write(JSONObject.quote(s.id)); w.write(",\"n\":"); w.write(JSONObject.quote(s.nome))
-            w.write(",\"g\":"); w.write(JSONObject.quote(s.grupo)); w.write(",\"c\":"); w.write(JSONObject.quote(s.capa))
-            w.write(",\"r\":"); w.write((s.nota ?: 0f).toString()); w.write(",\"a\":"); w.write((s.ano ?: 0).toString())
-            w.write(",\"m\":"); w.write(s.atualizada.toString()); w.write(",\"t\":"); w.write((s.tmdb ?: 0).toString()); w.write("}")
-        }
-        w.write("]")
-    }
-
-    fun seriesDeJson(texto: String?, fonteId: String): List<Serie> = lerCache(java.io.StringReader(texto ?: return emptyList()), fonteId)
-
-    fun seriesDeArquivo(arquivo: java.io.File, fonteId: String): List<Serie> =
-        runCatching { arquivo.bufferedReader(Charsets.UTF_8).use { lerCache(it, fonteId) } }.getOrDefault(emptyList())
-
-    private fun lerCache(r: java.io.Reader, fonteId: String): List<Serie> = runCatching {
-        val saida = ArrayList<Serie>()
-        val unicos = HashMap<String, String>()   // uma só cópia de cada categoria
-        for (o in JsonEmFluxo.objetos(r)) {
-            val id = o.optString("i").ifEmpty { continue }
-            saida += Serie(id, fonteId, o.optString("n"), o.optString("g").let { unicos.getOrPut(it) { it } }, o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
-                o.optDouble("r", 0.0).toFloat().takeIf { it > 0f }, o.optInt("a").takeIf { it > 0 }, o.optLong("m"), o.optInt("t").takeIf { it > 0 })
-        }
-        saida
-    }.getOrDefault(emptyList())
-
-    fun ultimosParaJson(u: Map<String, UltimoEpisodio>): String = JSONObject().apply {
-        u.forEach { (k, v) ->
-            put(k, JSONObject().put("e", v.episodioId).put("t", v.temporada).put("n", v.numero).put("ti", v.titulo.takeSafe(120))
-                .put("x", v.extensao).put("q", v.quando))
-        }
-    }.toString()
-
-    fun ultimosDeJson(texto: String?): Map<String, UltimoEpisodio> {
-        val o = runCatching { JSONObject(texto ?: return emptyMap()) }.getOrNull() ?: return emptyMap()
-        val saida = LinkedHashMap<String, UltimoEpisodio>()
-        for (k in o.keys()) {
-            val v = o.optJSONObject(k) ?: continue
-            val e = v.optString("e")
-            if (e.isEmpty()) continue
-            saida[k] = UltimoEpisodio(e, v.optInt("t"), v.optInt("n"), v.optString("ti"), Vod.extensaoSegura(v.optString("x")), v.optLong("q"))
-        }
-        return saida
-    }
-
-    /** Guarda o último episódio aberto da série; mantém só as 200 séries mais recentes. */
-    fun registrarUltimo(u: Map<String, UltimoEpisodio>, serieChave: String, e: UltimoEpisodio): Map<String, UltimoEpisodio> {
-        val novo = LinkedHashMap(u); novo[serieChave] = e
-        return if (novo.size <= 200) novo else novo.entries.sortedByDescending { it.value.quando }.take(200).associate { it.key to it.value }
-    }
+    // Modelos (Serie, Episodio, FichaSerie...): SeriesModels.kt; cache em arquivo (seriesParaJson, ultimosDeJson...):
+    // SeriesCacheFiles.kt (Refatoração G, fase 5).
 }

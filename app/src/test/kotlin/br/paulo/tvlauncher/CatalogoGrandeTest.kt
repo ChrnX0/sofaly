@@ -4,6 +4,9 @@ import br.paulo.tvlauncher.player.Filme
 import br.paulo.tvlauncher.player.PlayerFiltro
 import br.paulo.tvlauncher.player.Serie
 import br.paulo.tvlauncher.player.Series
+import br.paulo.tvlauncher.player.escreverSeries
+import br.paulo.tvlauncher.player.seriesDeJson
+import br.paulo.tvlauncher.player.seriesParaJson
 import br.paulo.tvlauncher.player.Vod
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
