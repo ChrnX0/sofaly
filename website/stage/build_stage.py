@@ -61,6 +61,7 @@ def page_stage(L, B):
         "__SOFY__": (HERE / "sofy.html").read_text(),
         "__CARDS__": (HERE / "cards.json").read_text().strip(),
         "__ICONS__": (HERE / "icons.js").read_text(),
+        "__SCREENS__": (HERE / "screens.json").read_text().strip(),
         "__LINK_HOME__": L.url("index"),
         "__LINK_FEATURES__": L.url("features"),
         "__LINK_PLANS__": L.url("features") + "#planos",
