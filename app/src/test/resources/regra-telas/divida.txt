@@ -133,7 +133,7 @@ PlayerActivity.kt letra 3
 PlayerChannelInfo.kt letra 1
 PlayerActivity.kt titulo 1
 PlayerGradeView.kt letra 1
-PlayerListaTela.kt cor 2
+PlayerListRow.kt cor 2
 PluginCartao.kt cor 2
 PodcastPlayerActivity.kt letra 2
 PodcastPlayerActivity.kt titulo 1
