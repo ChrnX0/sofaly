@@ -114,4 +114,6 @@
     <string name="cel_busca_falhou">네트워크에서 TV를 검색하지 못했습니다. Wi-Fi가 켜져 있는지 확인하거나 TV 주소를 입력하세요.</string>
     <string name="cel_digitar_ip">TV 주소 입력</string>
     <string name="cel_ip_invalido">가정 내 네트워크 주소가 아닙니다 (예: 192.168.1.20).</string>
+    <string name="cel_sem_seletor">이 휴대전화에는 파일을 선택할 수 있는 앱이 없습니다. 파일 관리자를 설치한 뒤 다시 시도하세요.</string>
+    <string name="cel_link_nao_abre">이 링크를 열 수 없습니다. 이 휴대전화에는 열 수 있는 앱이 없습니다.</string>
 </resources>

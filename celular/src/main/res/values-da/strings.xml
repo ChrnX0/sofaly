@@ -112,4 +112,6 @@
     <string name="cel_busca_falhou">Kunne ikke søge efter tv i netværket. Tjek at Wi-Fi er slået til, eller skriv tv\'ets adresse.</string>
     <string name="cel_digitar_ip">Skriv tv\'ets adresse</string>
     <string name="cel_ip_invalido">Det er ikke en adresse på et hjemmenetværk (f.eks. 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Ingen app på denne telefon kan vælge filer. Installer en filhåndtering, og prøv igen.</string>
+    <string name="cel_link_nao_abre">Linket kunne ikke åbnes: ingen app på denne telefon kan åbne det.</string>
 </resources>

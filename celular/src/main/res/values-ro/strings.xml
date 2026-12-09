@@ -112,4 +112,6 @@
     <string name="cel_busca_falhou">Nu am putut căuta televizoare în rețea. Verifică dacă Wi-Fi este pornit sau scrie adresa televizorului.</string>
     <string name="cel_digitar_ip">Scrie adresa televizorului</string>
     <string name="cel_ip_invalido">Aceasta nu este o adresă de rețea de acasă (de exemplu 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Nicio aplicație de pe acest telefon nu poate alege fișiere. Instalați un manager de fișiere și încercați din nou.</string>
+    <string name="cel_link_nao_abre">Linkul nu a putut fi deschis: nicio aplicație de pe acest telefon nu îl poate deschide.</string>
 </resources>

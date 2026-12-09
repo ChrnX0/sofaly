@@ -113,4 +113,6 @@
     <string name="cel_busca_falhou">Couldn\'t search the network for TVs. Check that Wi-Fi is on, or type the TV\'s address.</string>
     <string name="cel_digitar_ip">Type the TV\'s address</string>
     <string name="cel_ip_invalido">That isn\'t a home network address (for example 192.168.1.20).</string>
+    <string name="cel_sem_seletor">No app on this phone can pick files. Install a file manager and try again.</string>
+    <string name="cel_link_nao_abre">Could not open this link: no app on this phone can handle it.</string>
 </resources>

@@ -114,4 +114,6 @@
     <string name="cel_busca_falhou">Die Suche nach Fernsehern im Netzwerk ist fehlgeschlagen. Prüfe, ob WLAN an ist, oder gib die Adresse des Fernsehers ein.</string>
     <string name="cel_digitar_ip">Adresse des Fernsehers eingeben</string>
     <string name="cel_ip_invalido">Das ist keine Adresse eines Heimnetzwerks (zum Beispiel 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Keine App auf diesem Telefon kann Dateien auswählen. Installieren Sie einen Dateimanager und versuchen Sie es erneut.</string>
+    <string name="cel_link_nao_abre">Der Link konnte nicht geöffnet werden: Keine App auf diesem Telefon kann ihn öffnen.</string>
 </resources>

@@ -112,4 +112,6 @@
     <string name="cel_busca_falhou">Não deu para procurar TVs na rede. Confira se o Wi-Fi está ligado ou digite o endereço da TV.</string>
     <string name="cel_digitar_ip">Digitar o endereço da TV</string>
     <string name="cel_ip_invalido">Esse não é um endereço de rede doméstica (por exemplo 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Nenhum app deste celular consegue escolher arquivos. Instale um gerenciador de arquivos e tente de novo.</string>
+    <string name="cel_link_nao_abre">Não foi possível abrir este link: nenhum app deste celular sabe abri-lo.</string>
 </resources>

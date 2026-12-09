@@ -114,4 +114,6 @@
     <string name="cel_busca_falhou">Tidak bisa mencari TV di jaringan. Pastikan Wi-Fi menyala, atau ketik alamat TV.</string>
     <string name="cel_digitar_ip">Ketik alamat TV</string>
     <string name="cel_ip_invalido">Itu bukan alamat jaringan rumah (contoh: 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Tidak ada aplikasi di ponsel ini yang bisa memilih berkas. Pasang pengelola berkas lalu coba lagi.</string>
+    <string name="cel_link_nao_abre">Tautan tidak bisa dibuka: tidak ada aplikasi di ponsel ini yang bisa membukanya.</string>
 </resources>

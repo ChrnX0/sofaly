@@ -112,4 +112,6 @@
     <string name="cel_busca_falhou">Zoeken naar tv\'s in het netwerk is mislukt. Controleer of wifi aan staat of typ het adres van de tv.</string>
     <string name="cel_digitar_ip">Typ het adres van de tv</string>
     <string name="cel_ip_invalido">Dit is geen adres van een thuisnetwerk (bijvoorbeeld 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Geen enkele app op deze telefoon kan bestanden kiezen. Installeer een bestandsbeheerder en probeer het opnieuw.</string>
+    <string name="cel_link_nao_abre">Kan deze link niet openen: geen enkele app op deze telefoon kan hem openen.</string>
 </resources>

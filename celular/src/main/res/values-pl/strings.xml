@@ -114,4 +114,6 @@
     <string name="cel_busca_falhou">Nie udało się wyszukać telewizorów w sieci. Sprawdź, czy Wi-Fi jest włączone, lub wpisz adres telewizora.</string>
     <string name="cel_digitar_ip">Wpisz adres telewizora</string>
     <string name="cel_ip_invalido">To nie jest adres sieci domowej (np. 192.168.1.20).</string>
+    <string name="cel_sem_seletor">Żadna aplikacja na tym telefonie nie potrafi wybierać plików. Zainstaluj menedżer plików i spróbuj ponownie.</string>
+    <string name="cel_link_nao_abre">Nie udało się otworzyć linku: żadna aplikacja na tym telefonie nie potrafi go otworzyć.</string>
 </resources>
