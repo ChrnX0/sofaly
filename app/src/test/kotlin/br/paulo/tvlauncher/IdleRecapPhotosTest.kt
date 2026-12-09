@@ -214,7 +214,7 @@ class IdleRecapPhotosTest {
         assertFalse(Extras.energyWattsOk(-1) || Extras.energyWattsOk(2001))
         assertTrue(Extras.energyCentsOk(0) && Extras.energyCentsOk(144_400) && Extras.energyCentsOk(250_000) && Extras.energyCentsOk(10_000_000))
         assertFalse(Extras.energyCentsOk(-1) || Extras.energyCentsOk(10_000_001))
-        val adb = fonte("ComandosExtras.kt").substringAfter("\"energy\" ->").substringBefore("\n        }")
+        val adb = fonte("DiagnosticsCommands.kt").substringAfter("\"energy\" ->").substringBefore("\n        }")
         assertTrue(adb.contains("Extras.energyWattsOk(w)") && adb.contains("Extras.energyCentsOk(c)"))
     }
 
