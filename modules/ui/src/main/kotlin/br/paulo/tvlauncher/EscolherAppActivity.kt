@@ -68,7 +68,8 @@ class EscolherAppActivity : Activity() {
             background = Estilo.fundo(context, 0xF2121212.toInt(), Estilo.RAIO, Estilo.VIDRO_BORDA)
             addView(Estilo.texto(this@EscolherAppActivity, Estilo.Papel.TITULO, getString(R.string.esc_botao, botao.nome)),
                 LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(12) })
-            addView(ScrollView(this@EscolherAppActivity).apply { clipChildren = false; isVerticalScrollBarEnabled = false; addView(lista) })
+            // foco nas linhas, não na rolagem sem destaque (rodada de D-pad, 09/12/2026: abria com o foco na ScrollView)
+            addView(ScrollView(this@EscolherAppActivity).apply { clipChildren = false; isVerticalScrollBarEnabled = false; isFocusable = false; addView(lista) })
         }
 
         setContentView(LinearLayout(this).apply {
