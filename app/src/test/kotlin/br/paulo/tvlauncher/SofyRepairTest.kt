@@ -237,10 +237,68 @@ class SofyAiSpendTest {
         assertEquals(0L, R.usage(org.json.JSONObject("{}")))
     }
 
-    @Test fun tetoParaEZeroESemTeto() {
-        assertTrue(R.withinBudget(299_999, 300_000))
-        assertFalse(R.withinBudget(300_000, 300_000))
-        assertTrue(R.withinBudget(9_000_000, 0))   // o dono tirou o teto
+    // ---- Teto do mês em dólares (09/12/2026, US$ 20 de fábrica) ----
+
+    @Test fun custoPorModeloUsaATabelaDePrecos() {
+        // 1 milhão de entrada + 1 milhão de saída: Haiku 5.5 = 0,10 + 0,50; Fable 5.2 = 8 + 40 (~80x o Haiku).
+        assertEquals(0.60, R.costUsd("claude-haiku-5-5", 1_000_000, 1_000_000), 1e-9)
+        assertEquals(48.0, R.costUsd("claude-fable-5-2", 1_000_000, 1_000_000), 1e-9)
+        assertEquals(24.0, R.costUsd("claude-opus-5-5", 1_000_000, 1_000_000), 1e-9)
+        assertEquals(12.0, R.costUsd("claude-sonnet-5-5-20260101", 1_000_000, 1_000_000), 1e-9) // id com data
+        assertEquals(60.0, R.costUsd("modelo-que-ninguem-conhece", 1_000_000, 1_000_000), 1e-9)   // desconhecido = o mais caro
+        assertTrue(R.isCheap("claude-haiku-5-5")); assertTrue(R.isCheap("claude-haiku-4-5"))
+        assertFalse(R.isCheap("claude-sonnet-5-5")); assertFalse(R.isCheap("claude-fable-5-2")); assertFalse(R.isCheap("x"))
+    }
+
+    @Test fun modoNormal80Cheio100() {
+        val n = R.DEFAULT_BUDGET_CENTS   // US$ 20
+        assertEquals(2_000L, n)
+        assertEquals(R.Mode.NORMAL, R.mode(0.0, n))
+        assertEquals(R.Mode.NORMAL, R.mode(15.99, n))
+        assertEquals(R.Mode.CHEAP, R.mode(16.0, n))    // 80%
+        assertEquals(R.Mode.CHEAP, R.mode(19.99, n))
+        assertEquals(R.Mode.STOPPED, R.mode(20.0, n))  // 100%
+        assertEquals(R.Mode.STOPPED, R.mode(500.0, n))
+        assertEquals(R.Mode.NORMAL, R.mode(9_999.0, 0)) // 0 = sem teto
+    }
+
+    @Test fun gastoDoMesVemDosContadoresPorModelo() {
+        val prefs = mapOf<String, Any?>(
+            "m202612_claude-haiku-5-5_in" to 2_000_000L, "m202612_claude-haiku-5-5_out" to 1_000_000L,
+            "m202612_claude-fable-5-2_in" to 100_000L, "m202612_claude-fable-5-2_out" to 50_000L,
+            "m202611_claude-fable-5-2_in" to 9_000_000L,   // outro mês: não entra
+            "month" to 202612, "month_tokens" to 3_150_000L, "month_calls" to 9,
+        )
+        val por = R.perModel(prefs, 202612)
+        assertEquals(setOf("claude-haiku-5-5", "claude-fable-5-2"), por.keys)
+        assertEquals(2_000_000L to 1_000_000L, por["claude-haiku-5-5"])
+        // Haiku 0,2 + 0,5 = 0,70; Fable 0,8 + 2,0 = 2,80
+        assertEquals(3.50, R.monthCostUsd(por), 1e-9)
+        // Tokens contados antes dos contadores por modelo entram a US$ 5/milhão; negativo não abate.
+        assertEquals(3.50 + 0.5, R.monthCostUsd(por, 100_000), 1e-9)
+        assertEquals(3.50, R.monthCostUsd(por, -5), 1e-9)
+    }
+
+    @Test fun mesNovoZeraOGasto() {
+        // O contador do mês seguinte é outra chave: o gasto de novembro não conta em dezembro.
+        val prefs = mapOf<String, Any?>("m202611_claude-fable-5-2_out" to 9_000_000L)
+        assertTrue(R.perModel(prefs, 202612).isEmpty())
+        assertEquals(0.0, R.monthCostUsd(R.perModel(prefs, 202612)), 0.0)
+    }
+
+    @Test fun naFaixaDosOitentaSoOModeloBarato() {
+        val s = R.Settings(R.Provider.CLAUDE, R.Provider.CLAUDE.base, "claude-haiku-5-5", "k", ownModel = false)
+        val all = setOf("claude-haiku-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-opus-5-5")
+        // Revisão sem Haiku na chave cairia no Sonnet; barata, volta ao mais barato indicado.
+        val semHaiku = setOf("claude-sonnet-5-5", "claude-fable-5-2")
+        assertEquals("claude-sonnet-5-5", R.chain(R.Task.REVIEW, s, null, null, null, semHaiku).first().model)
+        assertEquals("claude-haiku-5-5", R.chain(R.Task.REVIEW, s, null, null, null, all, cheap = true).first().model)
+        // Segunda opinião é o Fable/Opus: na faixa barata ninguém pergunta (a regra espera a próxima noite).
+        assertTrue(R.chain(R.Task.SECOND, s, null, null, null, all).isNotEmpty())
+        assertTrue(R.chain(R.Task.SECOND, s, null, null, null, all, cheap = true).isEmpty())
+        // O modelo que o dono escreveu fica (a escolha é dele); aos 100% tudo para de qualquer jeito.
+        val dono = s.copy(model = "claude-fable-5-2", ownModel = true)
+        assertEquals("claude-fable-5-2", R.chain(R.Task.REPAIR, dono, null, null, null, all, cheap = true).first().model)
     }
 
     @Test fun respostaSemTextoDizPorque() {
