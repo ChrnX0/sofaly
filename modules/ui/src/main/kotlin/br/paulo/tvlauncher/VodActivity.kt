@@ -101,6 +101,9 @@ import br.paulo.tvlauncher.player.repetirFala
 import br.paulo.tvlauncher.player.rotuloCapitulo
 import br.paulo.tvlauncher.player.sondar
 import br.paulo.tvlauncher.player.vigiarLegenda
+import br.paulo.tvlauncher.player.analiseDoPlayer
+import br.paulo.tvlauncher.player.ouvinteDoPlayer
+import br.paulo.tvlauncher.player.tiqueDoQuadroTecnico
 
 /**
  * Player universal, filmes e séries (06/11/2026): toca um vídeo sob demanda (filme ou episódio), com pausa, avançar,
