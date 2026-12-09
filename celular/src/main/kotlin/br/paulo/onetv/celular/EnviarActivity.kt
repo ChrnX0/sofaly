@@ -218,6 +218,8 @@ class EnviarActivity : Activity() {
     // ------------------------------------------------------------ resultado
 
     private fun terminar(cod: Int) {
+        // Caça 09/12/2026: quem saiu da tela durante o envio (Voltar) não quer o painel do PIN abrindo depois, no meio de outro app.
+        if (isFinishing || isDestroyed) return
         barra.visibility = View.GONE
         ocupado = false
         situacao.text = getString(textoFinal(cod))
