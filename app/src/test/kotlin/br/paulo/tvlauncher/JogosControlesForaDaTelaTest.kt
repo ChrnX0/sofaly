@@ -20,7 +20,10 @@ class JogosControlesForaDaTelaTest {
     }
 
     @Test fun prateleiraNaoLeOSistema() {
-        val corpo = fonte.substringAfter("private fun prateleiraSofa()").substringBefore("private fun prateleiraOpcoes()")
+        // As prateleiras moram em JogosShelves.kt desde a fase 5 da refatoração G (09/12/2026).
+        val prateleiras = CodeSource.file("JogosShelves.kt").readText()
+        assertTrue(prateleiras.contains("fun JogosActivity.prateleiraSofa()"))
+        val corpo = prateleiras.substringAfter("fun JogosActivity.prateleiraSofa()").substringBefore("fun JogosActivity.prateleiraOpcoes()")
         assertTrue(corpo.contains("controles ?: return null"))
         assertTrue("sem leitura a prateleira não aparece (sem piscar Parear)", fonte.contains("listOfNotNull(prateleiraSofa()"))
         assertTrue(!corpo.contains("JogosTv."))
