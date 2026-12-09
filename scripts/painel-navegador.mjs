@@ -20,6 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { auditarLeitor, controleNegativoLeitor } from './guarda-leitor.mjs';
+import { ESTADOS, RESTAURAR_ESTADO } from './painel-estados.mjs';
 
 const require = createRequire(import.meta.url);
 let pw;
@@ -116,8 +117,8 @@ for (const l of LINGUAS) {
     await page.goto(BASE, { waitUntil: 'load' });
     await page.waitForFunction(() => !document.getElementById('telaPainel').hidden, null, { timeout: 15000 });
     const paginas = await page.evaluate(() => Object.keys(PAGINAS));
-    for (const p of paginas) {
-      await page.evaluate((n) => mudarAba(n, false), p);
+    for (const p of [...paginas, ...Object.keys(ESTADOS)]) {
+      if (ESTADOS[p]) await page.evaluate(ESTADOS[p]); else await page.evaluate((n) => mudarAba(n, false), p);
       await page.waitForTimeout(120);
       const r = await page.evaluate(({ traduzidas, lingua, letra }) => {
         // Letra grande: o painel mede em px, então multiplica o tamanho calculado de cada elemento (pelo CSSOM; o CSP só barra style= no HTML).
@@ -184,6 +185,36 @@ for (const l of LINGUAS) {
       if (r.semAlt.length) falhas.push(`${onde}: imagem sem alt: ${r.semAlt.slice(0, 3).join(' | ')}`);
       if (r.cortados.length) falhas.push(`${onde}: texto cortado: ${[...new Set(r.cortados)].slice(0, 4).join(' | ')}`);
       if (r.sobra.length) falhas.push(`${onde}: ficou em português: ${[...new Set(r.sobra)].slice(0, 3).join(' | ')}`);
+      if (l !== 'pt' && r.lang !== l) falhas.push(`${onde}: lang="${r.lang}"`);
+      if ((l === 'ar') !== (r.dir === 'rtl')) falhas.push(`${onde}: dir="${r.dir}"`);
+      if (ESTADOS[p]) await page.evaluate(RESTAURAR_ESTADO);
+    }
+    // As três páginas soltas que o painel serve (Sofy, 09/12/2026): certificado, "a TV não respondeu" e arquivos pela rede.
+    for (const arq of ['certificado.html', 'offline.html', 'unidade.html']) {
+      await page.goto(BASE + arq, { waitUntil: 'load' });
+      await page.waitForTimeout(150);
+      const onde = `${l}/${v.nome}/${arq}`;
+      const r = await page.evaluate(() => {
+        const visivel = (el) => { const s = getComputedStyle(el); const b = el.getBoundingClientRect();
+          return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
+        const nome = (el) => (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || '').trim();
+        return {
+          semNome: [...document.querySelectorAll('a[href], button, input, select, textarea, summary')].filter((e) => visivel(e) && !nome(e)).map((e) => e.outerHTML.slice(0, 80)),
+          semAlt: [...document.querySelectorAll('img')].filter((i) => visivel(i) && !i.hasAttribute('alt')).map((i) => i.src.slice(-40)),
+          titulo: document.title.trim(), h1: document.querySelectorAll('h1').length, principal: document.querySelectorAll('main, [role=main], section.entrar').length,
+          largura: document.documentElement.scrollWidth - window.innerWidth, lang: document.documentElement.lang, dir: document.documentElement.dir };
+      });
+      conferidas++;
+      const leitor = await page.evaluate(auditarLeitor);
+      if (leitor.semPapel.length) falhas.push(`${onde}: SEM PAPEL: ${leitor.semPapel.slice(0, 3).join(' | ')}`);
+      if (leitor.soSimbolo.length) falhas.push(`${onde}: NOME SÓ SÍMBOLO: ${leitor.soSimbolo.slice(0, 3).join(' | ')}`);
+      if (leitor.repetido.length) falhas.push(`${onde}: NOME REPETIDO sem contexto: ${leitor.repetido.slice(0, 3).join(' | ')}`);
+      if (r.semNome.length) falhas.push(`${onde}: sem nome acessível: ${r.semNome.slice(0, 3).join(' | ')}`);
+      if (r.semAlt.length) falhas.push(`${onde}: imagem sem alt: ${r.semAlt.slice(0, 3).join(' | ')}`);
+      if (!r.titulo) falhas.push(`${onde}: sem <title>`);
+      if (r.h1 !== 1) falhas.push(`${onde}: ${r.h1} títulos principais (h1), deve ser 1`);
+      if (!r.principal) falhas.push(`${onde}: sem região principal (main)`);
+      if (r.largura > 1) falhas.push(`${onde}: rolagem para o lado (${r.largura}px a mais)`);
       if (l !== 'pt' && r.lang !== l) falhas.push(`${onde}: lang="${r.lang}"`);
       if ((l === 'ar') !== (r.dir === 'rtl')) falhas.push(`${onde}: dir="${r.dir}"`);
     }
