@@ -79,9 +79,9 @@ class RetroLibraryTvTest {
                 cmd.startsWith("[ -f ") -> (existentes.entries.firstOrNull { cmd.contains("'${it.key}'") }?.value ?: -1L).toString()
                 cmd.startsWith("mkdir") -> { copiado = 0; total = tam.entries.first { cmd.contains("'${it.key}'") }.value; perguntas = 0
                     if (falhaIniciarEm != null && cmd.contains(falhaIniciarEm!!)) "" else "ok\n" }
+                cmd.contains("&& kill") -> "ok\n"   // cancelar (começa com "p=" como o estado: o kill vem depois do ehcp)
                 cmd.startsWith("p=") -> { perguntas++; if (!congelado) copiado = minOf(total, copiado + total * 4 / 10)
                     "${if (copiado < total) "run" else "fim"}\n$copiado\n" }
-                cmd.startsWith("kill") -> "ok\n"
                 cmd.startsWith("{ [") -> "ok\n"
                 else -> ""
             }
@@ -150,7 +150,7 @@ class RetroLibraryTvTest {
         val sh = ShellFalso(mapOf("$pen/Snes/A.sfc" to 1000L))
         var n = 0
         assertFalse(comShell(sh) { RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/Snes/A.sfc", "$dest/A.sfc", {}, { ++n > 1 }) })
-        assertTrue(sh.comandos.any { it.startsWith("kill") })
+        assertTrue(sh.comandos.any { it.contains("&& kill") })
         assertTrue(sh.comandos.none { it.startsWith("{ [") })
     }
 
@@ -165,7 +165,7 @@ class RetroLibraryTvTest {
     @Test fun copiaParadaEAbandonada() {
         val sh = ShellFalso(mapOf("$pen/Snes/A.sfc" to 1000L)); sh.congelado = true
         assertFalse(comShell(sh) { RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/Snes/A.sfc", "$dest/A.sfc") })
-        assertTrue(sh.comandos.any { it.startsWith("kill") })
+        assertTrue(sh.comandos.any { it.contains("&& kill") })
     }
 
     /** Arquivo citado pelo cue que não existe: nada é copiado. */

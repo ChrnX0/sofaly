@@ -188,7 +188,7 @@ object RetroLibrary {
     /** Duas linhas: `run` ou `fim` (o `cp` ainda existe?) e os bytes já escritos no temporário. */
     fun comandoEstado(destino: String): String {
         val pid = aspas(ARQ_PID)
-        return "${ehOCp(destino)}p=\$(cat $pid 2>/dev/null); if [ -n \"\$p\" ] && ehcp \"\$p\"; then echo run; else echo fim; fi; " +
+        return "p=\$(cat $pid 2>/dev/null); ${ehOCp(destino)}if [ -n \"\$p\" ] && ehcp \"\$p\"; then echo run; else echo fim; fi; " +
             "stat -c %s ${aspas(destino + SUFIXO_TEMP)} 2>/dev/null || echo 0"
     }
 
@@ -213,7 +213,7 @@ object RetroLibrary {
 
     /** Para o `cp` e apaga o temporário. */
     fun comandoCancelar(destino: String) =
-        "${ehOCp(destino)}p=\$(cat ${aspas(ARQ_PID)} 2>/dev/null); ehcp \"\$p\" && kill \"\$p\" 2>/dev/null; " +
+        "p=\$(cat ${aspas(ARQ_PID)} 2>/dev/null); ${ehOCp(destino)}ehcp \"\$p\" && kill \"\$p\" 2>/dev/null; " +
             "rm -f ${aspas(destino + SUFIXO_TEMP)} ${aspas(ARQ_PID)}; echo ok"
 
     /**
