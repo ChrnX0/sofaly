@@ -321,7 +321,14 @@ val arquiteturasTunel = mapOf("armeabi-v7a" to "arm", "arm64-v8a" to "arm64")
 // sondador de 10 s, e cada rodada tenta netlink e /proc/net/route (negados pelo SELinux na TV: 18 negações por minuto o dia
 // todo). O build copia o fonte para build/tunel/src, faz `go mod vendor` e troca só esse arquivo. Se o Tailscale mudar o
 // arquivo original (hash abaixo), o túnel sai sem o remendo e o build avisa: confira o remendo e atualize o hash.
-val netmonOriginalSha256 = "795da6472af7e93acf8be7aede5e51badb74472d88c1c1d16845e5d915ebe476"
+// Remendo do netcheck (tunel/_patches/netcheck/netcheck.go, 10/12/2026): todo o tráfego do túnel sai pelo proxy CONNECT
+// do app, então o UDP nunca passa e cada netcheck media TODAS as ~20 regiões DERP por HTTPS (85% da CPU do túnel no
+// perfil da Sala, ~2,9 s de CPU por requisição MCP). Com o remendo, a varredura completa roda no máximo a cada 30 min.
+// Remendos: arquivo em vendor/ -> sha256 do original do Tailscale v1.104.6.
+val remendosTunel = mapOf(
+    "net/netmon/polling.go" to "795da6472af7e93acf8be7aede5e51badb74472d88c1c1d16845e5d915ebe476",
+    "net/netcheck/netcheck.go" to "f0f907fde65f477137c67b7dd6841d7feb8bb224c42f8c1606e1e9f2b96fac08",
+)
 val compilarTunel = tasks.register("compilarTunel") {
     val fonte = rootProject.file("tunel")
     val copia = layout.buildDirectory.dir("tunel/src")
@@ -344,10 +351,13 @@ val compilarTunel = tasks.register("compilarTunel") {
         val (vend, textoVend) = go(src, emptyMap(), "mod", "vendor")
         if (vend == -1) { logger.warn("túnel: Go não está instalado; o APK sai SEM o túnel para a internet (MCP)"); return@doLast }
         if (vend != 0) { logger.warn("túnel: go mod vendor falhou; o APK sai SEM o túnel:\n$textoVend"); saidas.forEach { it.delete() }; return@doLast }
-        val alvo = File(src, "vendor/tailscale.com/net/netmon/polling.go")
-        val hash = MessageDigest.getInstance("SHA-256").digest(alvo.readBytes()).joinToString("") { "%02x".format(it) }
-        if (hash == netmonOriginalSha256) File(fonte, "_patches/netmon/polling.go").copyTo(alvo, overwrite = true)
-        else logger.warn("túnel: o polling.go do Tailscale mudou (sha256 $hash); o túnel sai SEM o remendo do netmon. Confira tunel/_patches/netmon/polling.go e atualize netmonOriginalSha256")
+        for ((caminho, original) in remendosTunel) {
+            val alvo = File(src, "vendor/tailscale.com/$caminho")
+            val remendo = File(fonte, "_patches/" + caminho.removePrefix("net/"))
+            val hash = MessageDigest.getInstance("SHA-256").digest(alvo.readBytes()).joinToString("") { "%02x".format(it) }
+            if (hash == original) remendo.copyTo(alvo, overwrite = true)
+            else logger.warn("túnel: o $caminho do Tailscale mudou (sha256 $hash); o túnel sai SEM esse remendo. Confira tunel/_patches e atualize remendosTunel")
+        }
         for ((abi, goarch) in arquiteturasTunel) {
             val saida = pastaTunel.get().file("$abi/libtsnet.so").asFile
             saida.parentFile.mkdirs()
