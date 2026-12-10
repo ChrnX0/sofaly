@@ -121,8 +121,52 @@ object RetroLibrary {
             val con = console(c) ?: return@mapNotNull null
             Jogo(c, con, nomeLimpo(c), regiao(c), imagens[c.substringBeforeLast('.').lowercase()], portugues(c))
         }
-        return jogos.groupBy { it.console to it.nome.lowercase() }.values
-            .map { grupo -> grupo.minWith(compareBy<Jogo> { it.regiao }.thenBy { extensao(it.caminho) != "cue" }.thenBy { it.caminho }) }
+        return agrupar(jogos)
+    }
+
+    /** Repetidos (mesmo console e nome limpo) ficam um só; ordem: console, depois nome. */
+    private fun agrupar(jogos: List<Jogo>): List<Jogo> = jogos.groupBy { it.console to it.nome.lowercase() }.values
+        .map { grupo -> grupo.minWith(compareBy<Jogo> { it.regiao }.thenBy { extensao(it.caminho) != "cue" }.thenBy { it.caminho }) }
+        .sortedWith(compareBy<Jogo> { it.console.ordinal }.thenBy { it.nome.lowercase() })
+
+    // ---------------------------------------------------------------- jogos de pastas da rede ("Na rede")
+
+    /**
+     * Um jogo que mora numa pasta da rede tem o caminho `rede://<id da conta>/<caminho na conta>` (o id, nunca a senha:
+     * quem baixa busca a conta no armazém cifrado). Os que moram no pen drive continuam com o caminho de `/storage`.
+     */
+    const val PREFIXO_REDE = "rede://"
+
+    fun ehRede(caminho: String) = caminho.startsWith(PREFIXO_REDE)
+
+    fun caminhoRede(contaId: String, relativo: String) = PREFIXO_REDE + contaId + "/" + relativo
+
+    class ArquivoRede(val contaId: String, val relativo: String)
+
+    /** Separa um caminho `rede://...` em conta e caminho dentro dela; null se não for desse formato. */
+    fun lerRede(caminho: String): ArquivoRede? {
+        if (!ehRede(caminho)) return null
+        val resto = caminho.removePrefix(PREFIXO_REDE)
+        val i = resto.indexOf('/')
+        if (i <= 0 || i == resto.length - 1) return null
+        return ArquivoRede(resto.substring(0, i), resto.substring(i + 1))
+    }
+
+    /**
+     * Monta os jogos das pastas da rede a partir dos caminhos relativos de cada conta. Console, nome e região vêm do
+     * caminho DENTRO da conta (o id da conta não pode virar "pasta de console"); sem capa (não há imagem ao lado para ler).
+     */
+    fun montarRede(arquivos: List<ArquivoRede>): List<Jogo> = agrupar(arquivos.mapNotNull { a ->
+        if (ignorar("/" + a.relativo) || a.relativo.any { it == '\n' || it == '\r' }) return@mapNotNull null
+        val con = console(a.relativo) ?: return@mapNotNull null
+        Jogo(caminhoRede(a.contaId, a.relativo), con, nomeLimpo(a.relativo), regiao(a.relativo), null, portugues(a.relativo))
+    })
+
+    /** Pen drive e rede numa lista só. O mesmo jogo nos dois lugares fica com a cópia local (abre sem baixar). */
+    fun unir(locais: List<Jogo>, rede: List<Jogo>): List<Jogo> {
+        if (rede.isEmpty()) return locais
+        val tem = locais.mapTo(HashSet()) { it.console to it.nome.lowercase() }
+        return (locais + rede.filter { (it.console to it.nome.lowercase()) !in tem })
             .sortedWith(compareBy<Jogo> { it.console.ordinal }.thenBy { it.nome.lowercase() })
     }
 
@@ -209,6 +253,17 @@ object RetroLibrary {
         fun tam(c: String) = "\$(stat -c %s $c)"
         return "{ [ ${tam(tmp)} = ${tam(aspas(origem))} ] && mv -f $tmp ${aspas(destino)} && rm -f ${aspas(ARQ_PID)} && echo ok; } " +
             "|| { rm -f $tmp ${aspas(ARQ_PID)}; }"
+    }
+
+    /**
+     * Jogo baixado da rede: o app grava em `Android/data/<app>/files` (só ele escreve ali) e o shell, que escreve na
+     * pasta do RetroArch, move o arquivo para lá (rename no mesmo volume; sem rename, copia). Só vira [destino] com o
+     * tamanho conferido; senão apaga o que sobrou. "ok" = pronto.
+     */
+    fun comandoMoverDoApp(origem: String, destino: String, tamanho: Long): String {
+        val o = aspas(origem); val t = aspas(destino + SUFIXO_TEMP); val d = aspas(destino)
+        return "mkdir -p ${aspas(destino.substringBeforeLast('/'))} && rm -f $t && { mv -f $o $t 2>/dev/null || { cp $o $t && rm -f $o; }; } && " +
+            "[ \"\$(stat -c %s $t)\" = $tamanho ] && mv -f $t $d && echo ok || { rm -f $t $o; }"
     }
 
     /** Para o `cp` e apaga o temporário. */

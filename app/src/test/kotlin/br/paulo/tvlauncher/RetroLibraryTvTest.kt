@@ -10,7 +10,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
+import br.paulo.tvlauncher.panel.PastaArquivos
+import java.io.ByteArrayInputStream
 import java.io.File
+import java.io.IOException
+import java.io.InputStream
 
 /**
  * Checklist (Jogos e emuladores, 03/12/2026), sem a TV: o lado Android da biblioteca retrô (`RetroLibraryTv` não tinha
@@ -70,6 +74,8 @@ class RetroLibraryTvTest {
         var congelado = false
         var copiado = 0L; var total = 0L; var perguntas = 0; var existentes = mapOf<String, Long>()
         var saidaBusca = ""
+        val movidos = mutableListOf<String>()
+        var falhaMoverEm: String? = null
         override fun run(ctx: Context, cmd: String, timeoutMs: Long): String? {
             comandos += cmd
             return when {
@@ -77,6 +83,10 @@ class RetroLibraryTvTest {
                 cmd.startsWith("cat ") -> "FILE \"Crash (Track 1).bin\" BINARY\nFILE \"Crash (Track 2).bin\" BINARY\n"
                 cmd.startsWith("stat -c %s '") && !cmd.contains("||") -> tam.entries.filter { cmd.contains("'${it.key}'") }.sortedBy { cmd.indexOf("'${it.key}'") }.joinToString("\n") { it.value.toString() }
                 cmd.startsWith("[ -f ") -> (existentes.entries.firstOrNull { cmd.contains("'${it.key}'") }?.value ?: -1L).toString()
+                cmd.startsWith("mkdir -p") && cmd.contains(" mv -f ") -> {   // entrega do download (comandoMoverDoApp)
+                    val destino = Regex("""mv -f '[^']+' '([^']+)'(?= &&| \|\|)""").findAll(cmd).last().groupValues[1]
+                    movidos += destino
+                    if (falhaMoverEm != null && cmd.contains(falhaMoverEm!!)) "" else "ok\n" }
                 cmd.startsWith("mkdir") -> { copiado = 0; total = tam.entries.first { cmd.contains("'${it.key}'") }.value; perguntas = 0
                     if (falhaIniciarEm != null && cmd.contains(falhaIniciarEm!!)) "" else "ok\n" }
                 cmd.startsWith("p=") -> { perguntas++; if (!congelado) copiado = minOf(total, copiado + total * 4 / 10)
@@ -173,5 +183,97 @@ class RetroLibraryTvTest {
         val sh = ShellFalso(mapOf("$pen/PSX/Crash.cue" to 100L, "$pen/PSX/Crash (Track 1).bin" to 1000L))
         assertFalse(comShell(sh) { RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/PSX/Crash.cue", "$dest/Crash.cue") })
         assertTrue(sh.comandos.none { it.startsWith("mkdir") })
+    }
+
+    // ---------------------------------------------------------------- jogo de pasta da rede (baixa e entrega ao RetroArch)
+
+    /** Conta falsa: `arquivos` (caminho na conta -> conteúdo); `quebraEm` = arquivo cuja leitura cai no meio. */
+    private class ContaFalsa(val arquivos: Map<String, ByteArray>, val quebraEm: String? = null) : PastaArquivos {
+        var lidos = 0
+        override fun listar(caminho: String) = emptyList<PastaArquivos.Item>()
+        override fun tamanho(caminho: String) = (arquivos[caminho]?.size ?: 0).toLong()
+        override fun ler(caminho: String, posicao: Long): InputStream {
+            lidos++
+            val b = arquivos[caminho] ?: throw IOException("não existe")
+            if (caminho == quebraEm) return object : InputStream() {
+                var n = 0
+                override fun read(): Int = if (n++ < 10) 1 else throw IOException("caiu")
+            }
+            return ByteArrayInputStream(b)
+        }
+        override fun close() {}
+    }
+
+    private fun conteudo(n: Int) = ByteArray(n) { (it % 251).toByte() }
+    private fun volume(livre: Long = 10L shl 30, removivel: Boolean = true, raiz: String = pen): RetroLibraryTv.Volume {
+        val dir = File(ctx.cacheDir, "volume-" + System.nanoTime()).apply { mkdirs() }
+        return RetroLibraryTv.Volume(dir, raiz, removivel, livre)
+    }
+    private val destRede = "$pen/Android/data/com.retroarch/files/sofaly"
+
+    @Test fun jogoDaRedeBaixaEEntregaPeloShellComProgresso() {
+        val conta = ContaFalsa(mapOf("Roms/Snes/F-Zero.sfc" to conteudo(300_000)))
+        val v = volume(); val sh = ShellFalso(emptyMap()); val vistos = mutableListOf<Int>()
+        val saida = comShell(sh) { RetroLibraryTv.baixarParaEmulador(ctx, conta, "Roms/Snes/F-Zero.sfc", listOf(v), { vistos += it }) }
+        assertEquals("$destRede/F-Zero.sfc", saida)
+        assertEquals(listOf("$destRede/F-Zero.sfc"), sh.movidos)
+        assertEquals(vistos.sorted(), vistos); assertEquals(100, vistos.last())
+        assertTrue("o temporário do app é apagado no fim", !File(v.pasta, "rede-tmp").exists())
+    }
+
+    @Test fun cueDaRedeBaixaTambemOsArquivosQueCitaRelativosAPastaDele() {
+        val conta = ContaFalsa(mapOf(
+            "Roms/PSX/Crash.cue" to "FILE \"Crash (Track 1).bin\" BINARY\nFILE \"Crash (Track 2).bin\" BINARY\n".toByteArray(),
+            "Roms/PSX/Crash (Track 1).bin" to conteudo(2000), "Roms/PSX/Crash (Track 2).bin" to conteudo(1000)))
+        val sh = ShellFalso(emptyMap())
+        val saida = comShell(sh) { RetroLibraryTv.baixarParaEmulador(ctx, conta, "Roms/PSX/Crash.cue", listOf(volume())) }
+        assertEquals("$destRede/Crash.cue", saida)
+        assertEquals(setOf("$destRede/Crash.cue", "$destRede/Crash (Track 1).bin", "$destRede/Crash (Track 2).bin"), sh.movidos.toSet())
+    }
+
+    @Test fun arquivoCitadoQueFaltaNaContaNaoBaixaNada() {
+        val conta = ContaFalsa(mapOf("PSX/Crash.cue" to "FILE \"Faltando.bin\" BINARY\n".toByteArray()))
+        val sh = ShellFalso(emptyMap())
+        assertEquals(null, comShell(sh) { RetroLibraryTv.baixarParaEmulador(ctx, conta, "PSX/Crash.cue", listOf(volume())) })
+        assertTrue(sh.movidos.isEmpty())
+    }
+
+    @Test fun cancelarNoMeioApagaOTemporarioENaoEntregaNada() {
+        val conta = ContaFalsa(mapOf("Snes/A.sfc" to conteudo(500_000)))
+        val v = volume(); val sh = ShellFalso(emptyMap()); var n = 0
+        assertEquals(null, comShell(sh) { RetroLibraryTv.baixarParaEmulador(ctx, conta, "Snes/A.sfc", listOf(v), {}, { ++n > 2 }) })
+        assertTrue(sh.movidos.isEmpty())
+        assertTrue(!File(v.pasta, "rede-tmp").exists())
+    }
+
+    @Test fun conexaoQueCaiNoMeioFalhaSemEntregarJogoPelaMetade() {
+        val conta = ContaFalsa(mapOf("Snes/A.sfc" to conteudo(500_000)), quebraEm = "Snes/A.sfc")
+        val v = volume(); val sh = ShellFalso(emptyMap())
+        assertEquals(null, comShell(sh) { RetroLibraryTv.baixarParaEmulador(ctx, conta, "Snes/A.sfc", listOf(v)) })
+        assertTrue(sh.movidos.isEmpty()); assertTrue(!File(v.pasta, "rede-tmp").exists())
+    }
+
+    @Test fun shellQueNaoConfirmaAEntregaFalha() {
+        val conta = ContaFalsa(mapOf("Snes/A.sfc" to conteudo(1000)))
+        val v = volume(); val sh = ShellFalso(emptyMap()); sh.falhaMoverEm = "A.sfc"
+        assertEquals(null, comShell(sh) { RetroLibraryTv.baixarParaEmulador(ctx, conta, "Snes/A.sfc", listOf(v)) })
+        assertTrue(!File(v.pasta, "rede-tmp").exists())
+    }
+
+    @Test fun jogoJaEntregueAntesNaoBaixaDeNovo() {
+        val conta = ContaFalsa(mapOf("Snes/A.sfc" to conteudo(1000)))
+        val sh = ShellFalso(emptyMap()); sh.existentes = mapOf("$destRede/A.sfc" to 1000L)
+        assertEquals("$destRede/A.sfc", comShell(sh) { RetroLibraryTv.baixarParaEmulador(ctx, conta, "Snes/A.sfc", listOf(volume())) })
+        assertEquals(0, conta.lidos); assertTrue(sh.movidos.isEmpty())
+    }
+
+    @Test fun semEspacoNoVolumeNaoBaixaEPrefereOPenDriveQuandoCabe() {
+        val conta = ContaFalsa(mapOf("Snes/A.sfc" to conteudo(1000)))
+        val sh = ShellFalso(emptyMap())
+        assertEquals(null, comShell(sh) { RetroLibraryTv.baixarParaEmulador(ctx, conta, "Snes/A.sfc", listOf(volume(livre = 1000))) })   // falta a folga
+        assertEquals(0, conta.lidos)
+        val interno = volume(removivel = false, raiz = "/storage/emulated/0")
+        val saida = comShell(sh) { RetroLibraryTv.baixarParaEmulador(ctx, conta, "Snes/A.sfc", listOf(interno, volume())) }
+        assertEquals("$destRede/A.sfc", saida)   // o pen, mesmo vindo depois na lista
     }
 }

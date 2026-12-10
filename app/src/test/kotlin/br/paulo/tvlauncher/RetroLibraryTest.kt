@@ -145,4 +145,54 @@ class RetroLibraryTest {
         assertNull(RetroLibrary.nucleoInstalado(Console.PS1, sala))                    // nenhum: baixar no RetroArch
         assertNull(RetroLibrary.nucleoInstalado(Console.SNES, listOf("core_snes9x.config.armeabi_v7a")))
     }
+
+    // ---------------------------------------------------------------- jogos de pastas da rede
+
+    @Test fun caminhoDeRedeVaiEVolta() {
+        val c = RetroLibrary.caminhoRede("a1", "Roms/Snes/F-Zero.sfc")
+        assertEquals("rede://a1/Roms/Snes/F-Zero.sfc", c)
+        assertTrue(RetroLibrary.ehRede(c)); assertFalse(RetroLibrary.ehRede("$pen/Roms/Snes/F-Zero.sfc"))
+        val a = RetroLibrary.lerRede(c)!!
+        assertEquals("a1", a.contaId); assertEquals("Roms/Snes/F-Zero.sfc", a.relativo)
+        assertNull(RetroLibrary.lerRede("$pen/x.sfc"))
+        assertNull(RetroLibrary.lerRede("rede://a1"))       // sem caminho
+        assertNull(RetroLibrary.lerRede("rede://a1/"))
+        assertNull(RetroLibrary.lerRede("rede:///x.sfc"))   // sem conta
+    }
+
+    /** O id da conta não pode virar "pasta de console": console e nome vêm do caminho dentro da conta. */
+    @Test fun montarRedeUsaOCaminhoDentroDaContaEIgnoraLixo() {
+        val jogos = RetroLibrary.montarRede(listOf(
+            RetroLibrary.ArquivoRede("psx", "Roms/Snes/F-Zero (USA).sfc"),     // id "psx" não muda o console
+            RetroLibrary.ArquivoRede("psx", "Roms/PSX/Crash.cue"),
+            RetroLibrary.ArquivoRede("psx", "Roms/PSX/Crash.bin"),             // mesmo jogo: fica o .cue
+            RetroLibrary.ArquivoRede("psx", "Filmes/filme.mkv"),
+            RetroLibrary.ArquivoRede("psx", ".lixo/Roms/Snes/X.sfc"),
+            RetroLibrary.ArquivoRede("psx", "Roms/Snes/._F-Zero.sfc"),
+            RetroLibrary.ArquivoRede("psx", "Roms/Snes/Quebra\nLinha.sfc"),
+        ))
+        assertEquals(listOf("F-Zero" to Console.SNES, "Crash" to Console.PS1).sortedBy { it.second.ordinal }, jogos.map { it.nome to it.console })
+        assertEquals("rede://psx/Roms/PSX/Crash.cue", jogos.first { it.nome == "Crash" }.caminho)
+        assertTrue(jogos.all { it.capa == null })
+    }
+
+    @Test fun unirDeixaACopiaLocalVencerEOrdena() {
+        val local = RetroLibrary.montar("$pen/Roms/Snes/F-Zero.sfc")
+        val rede = RetroLibrary.montarRede(listOf(
+            RetroLibrary.ArquivoRede("c", "Roms/Snes/F-Zero.sfc"), RetroLibrary.ArquivoRede("c", "Roms/GBA/Metroid.gba")))
+        val todos = RetroLibrary.unir(local, rede)
+        assertEquals(2, todos.size)
+        assertEquals("$pen/Roms/Snes/F-Zero.sfc", todos.first { it.nome == "F-Zero" }.caminho)   // a local, sem baixar
+        assertEquals("rede://c/Roms/GBA/Metroid.gba", todos.first { it.nome == "Metroid" }.caminho)
+        assertEquals(local, RetroLibrary.unir(local, emptyList()))
+    }
+
+    /** O mover do download: temporário com o nome do jogo só depois do tamanho conferido; falha apaga o que sobrou. */
+    @Test fun comandoMoverConferePeloTamanhoAntesDoNomeFinal() {
+        val c = RetroLibrary.comandoMoverDoApp("/app/files/rede-tmp/A.sfc.sofaly-part", "$pen/x/A.sfc", 1234)
+        assertTrue(c.startsWith("mkdir -p '$pen/x'"))
+        assertTrue(c.contains("[ \"\$(stat -c %s '$pen/x/A.sfc.sofaly-part')\" = 1234 ]"))
+        assertTrue("o nome final vem depois da conferência", c.indexOf("= 1234") < c.indexOf("mv -f '$pen/x/A.sfc.sofaly-part' '$pen/x/A.sfc'"))
+        assertTrue(c.endsWith("|| { rm -f '$pen/x/A.sfc.sofaly-part' '/app/files/rede-tmp/A.sfc.sofaly-part'; }"))
+    }
 }
