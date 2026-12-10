@@ -157,20 +157,29 @@ class ControleActivity : Activity() {
         }
         addView(campo, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         // Fila de baixo: os 3 botões que não cabem num gesto. ⏯ é o principal (o único preenchido), como na TV.
-        addView(LinearLayout(context).apply {
+        // Quatro botões numa fila: o recuo padrão (20 dp de cada lado) quebrava "Voltar" em duas linhas e cortava a
+        // segunda num celular de 411 dp (teste de telas do celular, 02/12/2026). Recuo menor e sempre uma linha só.
+        // Com letra grande ou tela estreita nem a letra mínima cabe em 1/4 da largura ("Voltar" quebrava a 320 dp com
+        // letra 200%): aí são duas filas de dois (caça 10/12/2026).
+        fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1; encolherAteCaber() } // isSingleLine NÃO: ele troca o minHeight de 56 dp por 1 linha
+        val bVoltar = Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }.fila()
+        val bInicio = Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }.fila()
+        // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11).
+        val bPlay = Visual.botao(context, "⏯\uFE0E") { tecla("play") }.fila().apply { contentDescription = getString(R.string.cel_ctrl_play) }
+        val bTeclado = Visual.botao(context, "⌨\uFE0E", primario = false) { mostrarTeclado(!tecladoAberto) }.fila()
+            .apply { contentDescription = getString(R.string.cel_ctrl_digite) }
+        fun filaDe(vararg bs: TextView) = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
-            fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
-            // Quatro botões numa fila: o recuo padrão (20 dp de cada lado) quebrava "Voltar" em duas linhas e cortava a
-            // segunda num celular de 411 dp (teste de telas do celular, 02/12/2026). Recuo menor e sempre uma linha só.
-            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1; encolherAteCaber() } // isSingleLine NÃO: ele troca o minHeight de 56 dp por 1 linha
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }.fila(), lp())
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }.fila(), lp())
-            // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11).
-            addView(Visual.botao(context, "⏯\uFE0E") { tecla("play") }.fila().apply { contentDescription = getString(R.string.cel_ctrl_play) }, lp())
-            addView(Visual.botao(context, "⌨\uFE0E", primario = false) { mostrarTeclado(!tecladoAberto) }.fila()
-                .apply { contentDescription = getString(R.string.cel_ctrl_digite) },
-                LinearLayout.LayoutParams(0, -2, 1f))
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+            bs.forEachIndexed { i, b ->
+                addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i < bs.size - 1) marginEnd = dp(8) })
+            }
+        }
+        if (apertado) {
+            addView(filaDe(bVoltar, bInicio), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+            addView(filaDe(bPlay, bTeclado), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        } else {
+            addView(filaDe(bVoltar, bInicio, bPlay, bTeclado), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        }
         // Voltar e adiantar o vídeo (a TV já aceita; o painel web tem): quem assiste do sofá não acha o controle de verdade.
         // « e », como no painel (passe de design 03/12/2026): ⏪/⏩ viravam emoji laranja, e o laranja é só da marca e da
         // seleção. O \uFE0E pede a forma de texto (traço branco) do ⏯ e do ⌨, que alguns celulares pintam como emoji.
