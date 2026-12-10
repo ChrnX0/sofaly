@@ -79,11 +79,16 @@ async function carregarInicio() {
   carregarPoderes();
   if (typeof desenharAtalhos === 'function') desenharAtalhos();   // PR 4: Seus atalhos (shortcuts.js)
 
-  // Uso de hoje: os 5 apps com mais minutos, com uma barra proporcional ao primeiro.
+  desenharUso('inicioUso');
+}
+
+/** Uso de hoje: os 5 apps com mais minutos, com uma barra proporcional ao primeiro. Serve à Início e à Na TV (v13: mesma lista, mesmo endpoint, zero texto novo). */
+async function desenharUso(id) {
+  const caixa = $(id);
+  if (!caixa) return;
   try {
     const u = (await chamar('GET', '/api/uso')).minutos || {};
     const top = Object.entries(u).filter(([p]) => p !== 'tv.sofaly.launcher' && p !== 'br.paulo.tvlauncher').sort((a, b) => b[1] - a[1]).slice(0, 5);
-    const caixa = $('inicioUso');
     caixa.replaceChildren();
     if (!top.length) { listaVazia(caixa, 'Nenhum app usado hoje.'); return; }
     const maior = top[0][1];
@@ -106,7 +111,7 @@ async function carregarInicio() {
       nomeDe(pacote).then((n) => { nome.textContent = n; });
     }
   } catch (e) {
-    $('inicioUso').replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: textoErro(e) }));
+    caixa.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: textoErro(e) }));
   }
 }
 

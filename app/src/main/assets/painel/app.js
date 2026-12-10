@@ -627,6 +627,7 @@ let estadoNatvEm = 0;
 function carregarEstadoNaTv() {
   if (Date.now() - estadoNatvEm < 30000) return;
   estadoNatvEm = Date.now();
+  desenharUso('natvUso');
   chamar('GET', '/api/apps').then((r) => {
     const sistema = r.apps.filter((a) => a.sistema).length;
     // Mesmo critério da lista de Apps com "mostrar sistema" desligado (visivelNaLista): o primeiro número é o que a lista mostra.
