@@ -1,8 +1,14 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapShader
 import android.graphics.Canvas
+import android.graphics.Matrix
 import android.graphics.Outline
+import android.graphics.Paint
+import android.graphics.Shader
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.view.View
@@ -10,6 +16,7 @@ import android.view.ViewOutlineProvider
 import android.widget.ImageView
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.player.PlayerDrawDebug
 
 /**
  * Pôster de card das grades (Filmes, Séries), com cantos arredondados (13/11/2026).
@@ -23,6 +30,12 @@ import br.paulo.tvlauncher.Estilo
  * sair. Cada pedido subia até a raiz e refazia a grade inteira no quadro seguinte, uma vez por pôster que chegava. O
  * card tem tamanho fixo (a coluna da grade x a altura do pôster) e o CENTER_CROP se ajusta sozinho ao tamanho da View,
  * então a imagem nova só precisa ser redesenhada.
+ *
+ * Cantos sem recorte (10/12/2026): o arredondado vinha de clipToOutline, um recorte por card a cada quadro. Medido na Sala
+ * (v494255, Séries): era o maior gasto da rolagem, "Slow issue draw commands" 24-31 com ele e 6-7 sem ele, p50 16 -> 11 ms.
+ * Agora o pôster é pintado como um retângulo arredondado com um pincel feito da própria foto (BitmapShader), na mesma
+ * posição que o CENTER_CROP daria: um único desenho, sem recorte, e a mesma cara. `EXTRAS --es o player_pecas --es reduzir
+ * capa_recorte_antigo` volta ao recorte para comparar.
  */
 class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
     // Pode ser lido antes do init (se o construtor do ImageView chamar setImageDrawable): por isso é anulável.
@@ -42,9 +55,18 @@ class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
         outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(v: View, o: Outline) { o.setRoundRect(0, 0, v.width, v.height, raioPx) }
         }
-        // A/B da rolagem (PlayerDrawDebug, 10/12/2026): capa_sem_recorte mede o custo dos cantos arredondados.
-        clipToOutline = !br.paulo.tvlauncher.player.PlayerDrawDebug.tem(br.paulo.tvlauncher.player.PlayerDrawDebug.CAPA_SEM_RECORTE)
+        // A/B da rolagem (PlayerDrawDebug): só o recorte antigo usa o contorno; o padrão arredonda no próprio desenho.
+        clipToOutline = recorteAntigo && !semCantos
     }
+
+    // Lidos na hora: o :player relê o arquivo do A/B ao abrir a tela, antes dos cards nascerem.
+    private val semCantos get() = PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_SEM_RECORTE)
+    private val recorteAntigo get() = PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_RECORTE_ANTIGO)
+
+    // O pincel feito da foto atual (refeito só quando a foto troca) e a matriz que a põe onde o CENTER_CROP poria.
+    private val pintaFoto = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private var fotoDoPincel: Bitmap? = null
+    private val matriz = Matrix()
 
     // setImageBitmap e setImageResource passam por aqui. O ImageView já chama invalidate(): o quadro seguinte redesenha.
     override fun setImageDrawable(d: Drawable?) {
@@ -69,7 +91,23 @@ class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
 
     // O cinza de espera é desenhado aqui (e não como fundo) para trocar de estado sem pedir layout.
     override fun onDraw(c: Canvas) {
-        if (drawable != null) { super.onDraw(c); return }
+        val atual = drawable
+        if (atual != null) {
+            val foto = (atual as? BitmapDrawable)?.bitmap
+            // Recorte antigo ligado, sem cantos (A/B) ou algo que não é foto: o desenho normal do ImageView.
+            if (foto == null || foto.isRecycled || clipToOutline || semCantos || atual.intrinsicWidth <= 0 || atual.intrinsicHeight <= 0) {
+                super.onDraw(c); return
+            }
+            if (fotoDoPincel !== foto) { pintaFoto.shader = BitmapShader(foto, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP); fotoDoPincel = foto }
+            // Pixels da foto -> tamanho do drawable (a densidade pode diferir) -> a matriz do CENTER_CROP do ImageView.
+            matriz.setScale(atual.intrinsicWidth / foto.width.toFloat(), atual.intrinsicHeight / foto.height.toFloat())
+            matriz.postConcat(imageMatrix)
+            matriz.postTranslate(paddingLeft.toFloat(), paddingTop.toFloat())
+            pintaFoto.shader.setLocalMatrix(matriz)
+            pintaFoto.alpha = atual.alpha
+            c.drawRoundRect(0f, 0f, width.toFloat(), height.toFloat(), raioPx, raioPx, pintaFoto)
+            return
+        }
         val s = semente
         val d = if (s.isNullOrBlank()) espera else gerada ?: GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
             intArrayOf(corDe(s), DesignTokens.NIGHT)).apply { cornerRadius = raioPx }.also { gerada = it }
