@@ -88,8 +88,9 @@ class ColunaCategorias(
     var escolhida: String = ""
         private set
 
-    internal val alturaAcao = dp(((if (compacta) 36 else 40) * escala).toInt())
-    internal val alturaLinha = dp(((if (compacta) 40 else 46) * escala).toInt())
+    // Linhas com no mínimo 48 dp (10/12/2026, auditoria de alvo): a lista de 1 linha tinha 40 dp.
+    internal val alturaAcao = dp(((if (compacta) 36 else 40) * escala).toInt().coerceAtLeast(48))
+    internal val alturaLinha = dp(((if (compacta) 40 else 46) * escala).toInt().coerceAtLeast(48))
 
     private val listas: Array<ListView> = Array(3) { i -> lista(i) }
     private val acoes get() = listas[0]
