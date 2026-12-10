@@ -84,6 +84,8 @@ class PlayerVodTest {
         assertEquals(112, Vod.duracaoTexto("1h 52min"))
         assertEquals(120, Vod.duracaoTexto("2h"))
         assertEquals(52, Vod.duracaoTexto("52:30"))
+        assertEquals(130, Vod.duracaoTexto("2 horas e 10 min"))   // o "e" entre horas e minutos não pode perder os minutos
+        assertEquals(130, Vod.duracaoTexto("2h, 10min"))
     }
 
     @Test fun assistidosEPercentual() {

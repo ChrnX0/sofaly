@@ -224,7 +224,7 @@ object Vod {
     /** Imagens de cena no máximo (backdrop_path, [XtreamJson.cenas]); a HOME as passa no fundo do card (CapaAtalho). */
     const val MAX_CENAS = 4
 
-    /** "01:52:30", "1:52" (h:mm), "1h 52min" ou "112 min" -> minutos. */
+    /** "01:52:30", "1:52" (h:mm), "1h 52min", "2 horas e 10 min" ou "112 min" -> minutos. */
     fun duracaoTexto(t: String): Int? {
         val partes = t.trim().split(':')
         if (partes.size == 3) return partes[0].trim().toIntOrNull()?.let { h -> (partes[1].trim().toIntOrNull() ?: 0) + h * 60 }
@@ -232,7 +232,7 @@ object Vod {
         if (partes.size == 2) return partes[0].trim().toIntOrNull()?.let { a ->
             if (a <= 9) a * 60 + (partes[1].trim().toIntOrNull() ?: 0) else a
         }
-        Regex("""(\d+)\s*h(?:oras?|rs?)?\s*(\d+)?""", RegexOption.IGNORE_CASE).find(t)?.let { m ->
+        Regex("""(\d+)\s*h(?:oras?|rs?)?(?:\s*(?:e|and|,)?\s*(\d+))?""", RegexOption.IGNORE_CASE).find(t)?.let { m ->
             val h = m.groupValues[1].toIntOrNull() ?: return null
             return h * 60 + (m.groupValues[2].toIntOrNull() ?: 0)
         }

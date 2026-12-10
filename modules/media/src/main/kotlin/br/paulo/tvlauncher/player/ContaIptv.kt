@@ -100,9 +100,18 @@ object ContaIptv {
         return "${nome.takeSafe(24)} $quando"
     }
 
+    /**
+     * Dias que faltam para vencer. Vencimento futuro conta DIAS DE CALENDÁRIO ([Datas.diasAte], a mesma conta da pílula
+     * da HOME): antes a Conta dividia milissegundos por 24 h e, perto da meia-noite, dizia "falta 1 dia" enquanto a
+     * pílula dizia "vence amanhã" (ou o contrário). Já vencida segue em blocos de 24 h (não há texto de "venceu hoje").
+     */
+    private fun diasFaltando(expiraEm: Long, agoraMs: Long, fuso: TimeZone): Long =
+        if (expiraEm * 1000 > agoraMs) Datas.diasAte(expiraEm * 1000, agoraMs, fuso)
+        else Math.floorDiv(expiraEm * 1000 - agoraMs, 86_400_000L)
+
     /** "vence em 12 dias", "vence hoje", "venceu há 3 dias". */
-    fun prazo(expiraEm: Long, agoraMs: Long, t: Textos = PT): String {
-        val dias = Math.floorDiv(expiraEm * 1000 - agoraMs, 86_400_000L)
+    fun prazo(expiraEm: Long, agoraMs: Long, t: Textos = PT, fuso: TimeZone = TimeZone.getDefault()): String {
+        val dias = diasFaltando(expiraEm, agoraMs, fuso)
         return when {
             dias > 1 -> t.faltam(dias)
             dias == 1L -> t.falta1
@@ -133,8 +142,8 @@ object ContaIptv {
         val exp = s.expiraEm
         if (exp == null) l += Linha(t.vence, t.semValidade)
         else {
-            val diasFaltando = Math.floorDiv(exp * 1000 - agoraMs, 86_400_000L)
-            l += Linha(t.vence, "${data(exp, fuso, t)} · ${prazo(exp, agoraMs, t)}", alerta = diasFaltando < DIAS_AVISO)
+            // Amarelo no mesmo limite da pílula da HOME (ela avisa até AVISAR_DIAS inclusive).
+            l += Linha(t.vence, "${data(exp, fuso, t)} · ${prazo(exp, agoraMs, t, fuso)}", alerta = diasFaltando(exp, agoraMs, fuso) <= DIAS_AVISO)
         }
         val telas = when {
             s.telasMax == null -> t.naoInformado
