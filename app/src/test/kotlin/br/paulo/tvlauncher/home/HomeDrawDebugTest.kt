@@ -57,4 +57,12 @@ class HomeDrawDebugTest {
         assertEquals(setOf("subir_cpu"), HomeDrawDebug.ler("subir_cpu", HomeDrawDebug.REDUCOES))
         assertEquals(emptySet<String>(), HomeDrawDebug.ler("subir_cpu"))   // não é peça
     }
+
+    /** O período do home_quadros (10/12/2026): 5 s sem pedido, sempre entre 1 e 30. */
+    @Test fun periodoDoCensoDeQuadros() {
+        assertEquals(5, HomeFrameCensus.segundos(null))
+        assertEquals(1, HomeFrameCensus.segundos(0))
+        assertEquals(30, HomeFrameCensus.segundos(999))
+        assertEquals(8, HomeFrameCensus.segundos(8))
+    }
 }
