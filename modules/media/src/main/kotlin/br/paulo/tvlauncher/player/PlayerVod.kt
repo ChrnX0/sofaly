@@ -94,7 +94,7 @@ object Vod {
         // o prefixo de país exige ":", "|" ou "-", e o espaço repetido exige dois espaços seguidos. Mesmo resultado.
         var s = nome
         if (s.indexOf('(') >= 0 || s.indexOf('[') >= 0) s = s.replace(reAno, "")
-        if (s.indexOf(':') >= 0 || s.indexOf('|') >= 0 || s.indexOf('-') >= 0) s = s.replace(rePrefixoPais, "")
+        if (s.indexOf(':') >= 0 || s.indexOf('|') >= 0 || s.indexOf('-') >= 0) s = tiraPrefixoPais(s)
         if (Idioma.espacosSeguidos(s)) s = s.replace(reEspacos, " ")
         return s.trim().ifEmpty { nome.trim() }
     }
@@ -118,7 +118,23 @@ object Vod {
 
     // Compiladas uma vez (13/11/2026): antes eram 2 Regex novas a cada chamada, e nomeLimpo roda para cada card desenhado
     // e para cada filme na ordem por nome.
-    private val rePrefixoPais = Regex("""^\s*[\[(|]?[A-Z]{2,3}[\])|]?\s*[:|\-]\s*""")
+    private val rePrefixoPais = Regex("""^\s*([\[(|]?)([A-Z]{2,3})([\])|]?)\s*([:|\-])\s*""")
+
+    // Siglas de país/idioma que as listas põem sem enfeite ("BR: Filme", "PT - Filme"). Sem enfeite, só estas saem: "CSI: Miami",
+    // "FBI: Most Wanted" e "IT: Chapter Two" são títulos de verdade e perdiam a primeira palavra (10/12/2026). Com enfeite
+    // ("[EN]", "|PT|", "(US)", "XX | ") qualquer sigla sai, como antes. "IT" fica de fora por ser também o filme.
+    private val siglasDePais = setOf(
+        "BR", "PT", "US", "UK", "GB", "EN", "ES", "FR", "DE", "NL", "PL", "RU", "TR", "AR", "LAT", "MX", "CA", "AU", "IN", "SE", "NO",
+        "DK", "FI", "GR", "RO", "HU", "CZ", "BG", "AL", "PRT", "BRA", "USA", "EUA", "ENG", "POR", "SPA", "FRA", "GER", "ITA",
+        // Etiquetas de qualidade/versão que as listas põem no lugar do país ("UHD- Filme", "DUB: Filme").
+        "LEG", "DUB", "SD", "HD", "FHD", "UHD", "VIP",
+    )
+
+    private fun tiraPrefixoPais(s: String): String {
+        val m = rePrefixoPais.find(s) ?: return s
+        val enfeitado = m.groupValues[1].isNotEmpty() || m.groupValues[3].isNotEmpty() || m.groupValues[4] == "|"
+        return if (enfeitado || m.groupValues[2] in siglasDePais) s.substring(m.range.last + 1) else s
+    }
     private val reEspacos = Regex("""\s{2,}""")
 
     /**
