@@ -276,6 +276,16 @@ class PodcastFeedTest {
         assertEquals("ab", PodcastFeed.limpar("a&#xD800;b", 100))
     }
 
+    @Test
+    fun limparDecodificaNomesHtmlComuns() {
+        // Descrição em CDATA vem de HTML: &rsquo; &hellip; &eacute; apareciam literais na tela
+        assertEquals("It\u2019s\u2026 caf\u00E9 a\u00E7\u00E3o", PodcastFeed.limpar("It&rsquo;s&hellip; caf&eacute; a&ccedil;&atilde;o", 100))
+        assertEquals("\u00C9 \u00D4", PodcastFeed.limpar("&Eacute; &Ocirc;", 100))
+        // nome desconhecido fica como veio; "&amp;rsquo;" é o texto literal "&rsquo;"
+        assertEquals("a &foo; b", PodcastFeed.limpar("a &foo; b", 100))
+        assertEquals("&rsquo;", PodcastFeed.limpar("&amp;rsquo;", 100))
+    }
+
     @Test fun assuntosDoCanal() {
         val f = PodcastFeed.ler(parser(feed))
         // Do canal, na ordem do feed, com o subassunto junto; os do episódio não entram.
