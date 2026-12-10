@@ -55,6 +55,7 @@ class HomeDrawDebugTest {
     /** O recorte antigo de "Todos os apps" (10/12/2026) é uma redução, não uma peça. */
     @Test fun recorteAntigoDosApps() {
         assertEquals(setOf("apps_recorte_antigo"), HomeDrawDebug.ler("apps_recorte_antigo", HomeDrawDebug.REDUCOES))
+        assertEquals(setOf("todos_opaco"), HomeDrawDebug.ler("todos_opaco", HomeDrawDebug.REDUCOES))
         assertEquals(emptySet<String>(), HomeDrawDebug.ler("apps_recorte_antigo"))
     }
 
