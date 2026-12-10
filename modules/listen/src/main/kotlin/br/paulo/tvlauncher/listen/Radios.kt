@@ -127,9 +127,12 @@ object Radios {
     /**
      * As estações de /json/stations/search: só as que funcionam, com endereço http(s), sem repetir nome+país (a mesma
      * rádio cadastrada com 2 endereços aparecia 2 vezes seguidas, visto na Sala 17/11/2026; fica a 1ª, a mais ouvida).
+     * Com estado informado nas duas, mesmo nome no mesmo país mas em estados diferentes são rádios diferentes (a "Nativa"
+     * de RS e a de SP); sem estado em uma delas vale como a mesma, como antes.
      */
     fun estacoes(json: String?): List<Radio> = runCatching {
         val vistos = HashSet<String>()
+        val estadosPorNome = HashMap<String, HashSet<String>>()
         RadioBrowserJson.list<RbStation>(json ?: return emptyList()).mapNotNull { o ->
             if ((o.lastCheckOk ?: 1) != 1) return@mapNotNull null
             val url = o.urlResolved.orEmpty().ifBlank { o.url.orEmpty() }.trim()
@@ -137,13 +140,27 @@ object Radios {
             if (nome.isEmpty() || !enderecoValido(url)) return@mapNotNull null
             val n = nome.lowercase()
             val pais = o.countryCode.orEmpty()
-            if (!vistos.add("$n|$url") or !vistos.add("$n|pais:" + pais.lowercase())) return@mapNotNull null
+            val repetidaPorUrl = !vistos.add("$n|$url")
+            val repetidaPorNome = homonimaDoMesmoLugar(estadosPorNome, "$n|pais:" + pais.lowercase(), o.state.orEmpty())
+            if (repetidaPorUrl || repetidaPorNome) return@mapNotNull null
             Radio(o.id.orEmpty().ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, pais,
                 o.tags.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.take(3).joinToString(", "),
                 o.bitrate ?: 0, o.codec.orEmpty(), logoValido(o.favicon),
                 lugarOuNaN(o.geoLat, o.geoLong).first, lugarOuNaN(o.geoLat, o.geoLong).second)
         }
     }.getOrDefault(emptyList())
+
+    /**
+     * Já passou uma rádio com este nome+país no MESMO estado? Estado vazio (de qualquer um dos dois) conta como o mesmo
+     * lugar. Registra o estado em [vistos] de qualquer jeito. Puro (testado em RadiosTrocaDeArquivoTest).
+     */
+    fun homonimaDoMesmoLugar(vistos: HashMap<String, HashSet<String>>, chave: String, estado: String): Boolean {
+        val e = estado.trim().lowercase()
+        val ja = vistos.getOrPut(chave) { HashSet() }
+        val repetida = e in ja || "" in ja || (e.isEmpty() && ja.isNotEmpty())
+        ja.add(e)
+        return repetida
+    }
 
     /** O logo só serve em https/http com cara de endereço (o catálogo tem "null", caminhos soltos e data:). */
     /** Lugar da rádio: as duas coordenadas valem, ou nenhuma (só uma = ponto fora do lugar no globo). */
@@ -244,9 +261,39 @@ object Radios {
 
     fun favoritas(ctx: Context): List<Radio> = deJson(runCatching { arquivo(ctx).readText() }.getOrNull())
 
-    @Synchronized
-    fun editarFavoritas(ctx: Context, mudar: (List<Radio>) -> List<Radio>): List<Radio> {
-        return gravarLista(arquivo(ctx), favoritas(ctx), mudar)
+    private val trava = Any()
+
+    /**
+     * Uma edição por vez, entre threads E entre processos: o painel roda no processo da HOME e a tela e o serviço de
+     * rádio no ":player". O synchronized vale só dentro do processo; o FileLock (radios.lock) vale entre eles (igual aos
+     * podcasts, Podcasts.comTrava).
+     */
+    private fun <T> comTrava(ctx: Context, bloco: () -> T): T = synchronized(trava) {
+        val lock = runCatching { java.io.RandomAccessFile(File(PlayerArmazem.pasta(ctx), "radios.lock"), "rw") }.getOrNull()
+        try {
+            val f = runCatching { lock?.channel?.lock() }.getOrNull()
+            try { bloco() } finally { runCatching { f?.release() } }
+        } finally { runCatching { lock?.close() } }
+    }
+
+    /**
+     * Lê a lista de [arq] para EDITAR. Sem arquivo = vazia. Arquivo que não abre (E/S) = null: quem edita não grava, senão
+     * apagava as favoritas de verdade. Texto que não é uma lista (estragado) é guardado como .estragado e vale como
+     * vazia: a gravação seguinte não perde o que havia sem deixar cópia. Puro (sem Android).
+     */
+    fun lerParaEditar(arq: File): List<Radio>? {
+        if (!arq.exists()) return emptyList()
+        val t = runCatching { arq.readText() }.getOrNull() ?: return null
+        if (runCatching { JSONArray(t) }.isSuccess) return deJson(t)
+        runCatching { arq.copyTo(File(arq.path + ".estragado"), overwrite = true) }
+        return emptyList()
+    }
+
+    /** Devolve a lista nova se gravou; a de antes (ou vazia, se o arquivo nem abriu) se não. */
+    fun editarFavoritas(ctx: Context, mudar: (List<Radio>) -> List<Radio>): List<Radio> = comTrava(ctx) {
+        val arq = arquivo(ctx)
+        val antes = lerParaEditar(arq) ?: return@comTrava emptyList()
+        gravarLista(arq, antes, mudar)
     }
 
     /**
@@ -276,10 +323,12 @@ object Radios {
 
     fun recentes(ctx: Context): List<Radio> = deJson(runCatching { arqRecentes(ctx).readText() }.getOrNull()).take(MAX_RECENTES)
 
-    @Synchronized
     fun anotarRecente(ctx: Context, r: Radio) = runCatching {
-        val nova = comRecente(recentes(ctx), r)
-        br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arqRecentes(ctx), paraJson(nova).toString())
+        comTrava(ctx) {
+            val arq = arqRecentes(ctx)
+            val antes = lerParaEditar(arq) ?: return@comTrava false
+            br.paulo.tvlauncher.player.PlayerCarga.gravarAtomico(arq, paraJson(comRecente(antes, r)).toString())
+        }
     }
 
     /** A última rádio e quando tocou (ms), ou null. */

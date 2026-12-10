@@ -23,6 +23,8 @@ class RbStation(
     @Serializable(TolerantString::class) val url: String? = null,
     @SerialName("url_resolved") @Serializable(TolerantString::class) val urlResolved: String? = null,
     @SerialName("countrycode") @Serializable(TolerantString::class) val countryCode: String? = null,
+    /** Estado/região da emissora ("Rio Grande do Sul"): separa homônimas do mesmo país (a "Nativa" de RS e a de SP). */
+    @Serializable(TolerantString::class) val state: String? = null,
     @Serializable(TolerantString::class) val tags: String? = null,
     @Serializable(TolerantInt::class) val bitrate: Int? = null,
     @Serializable(TolerantString::class) val codec: String? = null,
