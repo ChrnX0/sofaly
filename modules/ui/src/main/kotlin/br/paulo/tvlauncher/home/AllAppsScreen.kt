@@ -118,9 +118,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
         if (mode == AllAppsLayout.Mode.LIBRARY) addView(trilho, LayoutParams(dp(TRILHO - 24), MATCH).apply {
             topMargin = dp(64); marginStart = margem
         })
-        // apps_meia_altura (só para medir): a rolagem fica com meia tela, metade das fileiras à vista.
-        val altura = if (HomeDrawDebug.APPS_MEIA_ALTURA in HomeDrawDebug.reducoes) resources.displayMetrics.heightPixels / 2 else MATCH
-        addView(rolagem, LayoutParams(MATCH, altura).apply {
+        addView(rolagem, LayoutParams(MATCH, MATCH).apply {
             topMargin = dp(56); marginStart = margem - dp(8) + trilhoL
             marginEnd = if (comPainel) dp(PAINEL + 20) + margem else margem
             bottomMargin = if (comPainel) 0 else dp(56)
@@ -267,19 +265,15 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
 
     private fun cartao(c: Card): View {
         val raio = dp(DesignTokens.RADIUS_SMALL + 2).toFloat()
-        val recorteAntigo = HomeDrawDebug.APPS_RECORTE_ANTIGO in HomeDrawDebug.reducoes
-        val semBanner = HomeDrawDebug.APPS_SEM_BANNER in HomeDrawDebug.reducoes
         val moldura = FrameLayout(context).apply {
             tag = c
             isFocusable = true; isFocusableInTouchMode = true
             background = GradientDrawable().apply { cornerRadius = raio; setColor(0x26FFFFFF) }
             // Cantos do banner sem recorte (10/12/2026): o banner se pinta arredondado (BannerArredondado). O recorte por
-            // cartão custava a cada quadro (medido nos pôsteres de Séries). `EXTRAS --es o home_pecas --es desligar
-            // nenhuma --es reduzir apps_recorte_antigo` volta ao recorte, para medir os dois no mesmo build.
-            clipToOutline = recorteAntigo
+            // cartão custava a cada quadro (medido nos pôsteres de Séries).
             if (c.kind == Kind.HIDDEN || c.kind == Kind.FROZEN) alpha = 0.6f
         }
-        val img = (if (recorteAntigo) ImageView(context) else BannerArredondado(context, raio)).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
+        val img = BannerArredondado(context, raio).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
         val nome = TextView(context).apply {
             text = c.name; setTextColor(Estilo.TEXTO); typeface = forte; sp(this, 16f); gravity = Gravity.CENTER
             maxLines = 2; ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(dp(8), 0, dp(8), 0)
@@ -304,7 +298,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
                 img.setImageDrawable(ic.constantState?.newDrawable(resources)?.mutate() ?: ic)
                 nome.gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM; nome.setPaddingRelative(dp(8), 0, dp(8), dp(8)); nome.maxLines = 1
             }
-            if (!semBanner) host.loadBanner(c) { b ->
+            host.loadBanner(c) { b ->
                 if (b == null) return@loadBanner
                 img.scaleType = ImageView.ScaleType.FIT_XY; img.setPaddingRelative(0, 0, 0, 0); img.setImageDrawable(b)
                 nome.visibility = GONE
