@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Połącz AI",
 "Conectar uma IA à TV":"Połącz AI z telewizorem",
 "Configurações":"Ustawienia",
+"Dia a dia":"Na co dzień",
+"Sistema e avançado":"System i zaawansowane",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Ustawienia › Aplikacje i łączniki › Zaawansowane › włącz Tryb programisty.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Ustawienia › Łączniki › Dodaj własny łącznik.",
 "Confira a impressão antes de confiar.":"Sprawdź odcisk przed zaufaniem.",

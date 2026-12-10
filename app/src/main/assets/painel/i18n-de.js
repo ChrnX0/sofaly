@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Eine KI verbinden",
 "Conectar uma IA à TV":"Eine KI mit dem Fernseher verbinden",
 "Configurações":"Einstellungen",
+"Dia a dia":"Alltag",
+"Sistema e avançado":"System und erweitert",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Einstellungen › Apps und Connectors › Erweitert › Entwicklermodus einschalten.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Einstellungen › Connectors › Eigenen Connector hinzufügen.",
 "Confira a impressão antes de confiar.":"Prüfe den Fingerabdruck, bevor du vertraust.",

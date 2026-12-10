@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Kết nối một AI",
 "Conectar uma IA à TV":"Kết nối một AI với TV",
 "Configurações":"Cài đặt",
+"Dia a dia":"Hằng ngày",
+"Sistema e avançado":"Hệ thống và nâng cao",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Settings › Apps and connectors › Advanced › bật Developer mode.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Settings › Connectors › Add custom connector.",
 "Confira a impressão antes de confiar.":"Kiểm tra dấu vân tay trước khi tin cậy.",

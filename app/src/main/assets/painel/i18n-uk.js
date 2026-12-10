@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Підключити ШІ",
 "Conectar uma IA à TV":"Підключити ШІ до телевізора",
 "Configurações":"Налаштування",
+"Dia a dia":"Щоденне",
+"Sistema e avançado":"Система та додатково",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Settings › Apps and connectors › Advanced › увімкніть Developer mode.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Settings › Connectors › Add custom connector.",
 "Confira a impressão antes de confiar.":"Перевірте відбиток, перш ніж довіряти.",

@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Conectați un AI",
 "Conectar uma IA à TV":"Conectați un AI la TV",
 "Configurações":"Setări",
+"Dia a dia":"Zi de zi",
+"Sistema e avançado":"Sistem și avansat",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Settings › Apps and connectors › Advanced › porniți Developer mode.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Settings › Connectors › Add custom connector.",
 "Confira a impressão antes de confiar.":"Verificați amprenta înainte de a avea încredere.",

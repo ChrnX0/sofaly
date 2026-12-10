@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Yhdistä tekoäly",
 "Conectar uma IA à TV":"Yhdistä tekoäly TV:hen",
 "Configurações":"Asetukset",
+"Dia a dia":"Arki",
+"Sistema e avançado":"Järjestelmä ja lisäasetukset",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Asetukset › Sovellukset ja liittimet › Lisäasetukset › kytke Kehittäjätila päälle.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Asetukset › Liittimet › Lisää mukautettu liitin.",
 "Confira a impressão antes de confiar.":"Tarkista sormenjälki ennen kuin luotat.",

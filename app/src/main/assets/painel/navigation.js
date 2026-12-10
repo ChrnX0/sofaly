@@ -167,19 +167,21 @@ function montarTudo() {
   grupos.className = 'grupos-tudo';
   for (const origem of ['abaNatv', 'abaAjustes']) {
     const de = $(origem);
-    const lista = de?.querySelector('.lista-hub');
-    if (!lista) continue;
-    const titulo = document.createElement('h2');
-    titulo.className = 'titulo-grupo';
-    titulo.textContent = de.querySelector('.titulo-pagina').textContent;
-    const copia = lista.cloneNode(true);
-    for (const linha of copia.querySelectorAll('.linha-hub')) {
-      if (!permitida(linha.dataset.aba)) { linha.remove(); continue; }
-      paginas++;
-      const pagina = $(idDaAba(linha.dataset.aba));
-      if (pagina) blocos += pagina.querySelectorAll('.cartao[id] > h2').length;
+    // Configurações tem 2 listas com título de grupo (Dia a dia / Sistema e avançado); Na TV tem uma só.
+    for (const lista of de?.querySelectorAll('.lista-hub') || []) {
+      const grupo = lista.previousElementSibling?.classList.contains('titulo-grupo') ? lista.previousElementSibling.textContent : '';
+      const titulo = document.createElement('h2');
+      titulo.className = 'titulo-grupo';
+      titulo.textContent = de.querySelector('.titulo-pagina').textContent + (grupo ? ' · ' + grupo : '');
+      const copia = lista.cloneNode(true);
+      for (const linha of copia.querySelectorAll('.linha-hub')) {
+        if (!permitida(linha.dataset.aba)) { linha.remove(); continue; }
+        paginas++;
+        const pagina = $(idDaAba(linha.dataset.aba));
+        if (pagina) blocos += pagina.querySelectorAll('.cartao[id] > h2').length;
+      }
+      if (copia.children.length) grupos.append(titulo, copia);
     }
-    if (copia.children.length) grupos.append(titulo, copia);
   }
   $('contaPaginas').textContent = String(paginas);
   $('contaBlocos').textContent = String(blocos);

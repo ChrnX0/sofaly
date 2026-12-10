@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Σύνδεση μιας AI",
 "Conectar uma IA à TV":"Σύνδεση μιας AI στην τηλεόραση",
 "Configurações":"Ρυθμίσεις",
+"Dia a dia":"Καθημερινά",
+"Sistema e avançado":"Σύστημα και προχωρημένα",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Settings › Apps and connectors › Advanced › ενεργοποιήστε το Developer mode.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Settings › Connectors › Add custom connector.",
 "Confira a impressão antes de confiar.":"Ελέγξτε το αποτύπωμα πριν το εμπιστευτείτε.",
