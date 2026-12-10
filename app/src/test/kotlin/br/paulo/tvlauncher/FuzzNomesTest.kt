@@ -38,7 +38,10 @@ class FuzzNomesTest {
             val c = VariantesCanal.nomeLimpo(n)
             assertEquals("pontas canal: '$n' -> '$c'", c, c.trim())
             VariantesCanal.chave(n)
-            Series.tituloCurto(n)
+            val serie = nome(r)
+            val curto = Series.tituloCurto(serie, n)
+            assertEquals("pontas serie: '$serie' / '$n' -> '$curto'", curto, curto.trim())
+            if (temLetra(n)) assertTrue("curto vazio: '$serie' / '$n'", curto.isNotEmpty())
         }
     }
 
