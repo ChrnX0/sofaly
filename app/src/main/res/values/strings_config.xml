@@ -125,7 +125,7 @@
     <string name="cl_carregando_apps">Loading apps…</string>
     <string name="cl_vpn_nao_fixa">Sofaly doesn\'t pin a VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, always on</string>
-    <string name="cl_vpn_precisa_dono">needs Sofaly as the TV\'s owner (Device Owner)</string>
+    <string name="cl_vpn_precisa_dono">needs Sofaly as the TV\'s owner</string>
     <string name="cl_vpn_nenhuma_instalada">install a VPN app that can stay always on (e.g. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s refused to stay always on</string>
     <string name="cl_painel_navegador">Browser panel</string>

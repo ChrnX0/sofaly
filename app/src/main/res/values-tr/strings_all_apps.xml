@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">uygulama bulunamadı</string>
     <string name="mo_protegido">sistem veya Sofaly buna bağlı</string>
     <string name="mo_wifi">evin kayıtlı Wi-Fi ağını bu uygulama oluşturdu, gizlemek ağı silerdi</string>
-    <string name="mo_sem_dono">Sofaly TV\'nin sahibi değil (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly TV\'nin sahibi değil</string>
     <string name="mo_sem_dono_shell">Device Owner veya Sofaly uygulamasının eşlenmiş kendi kabuğu gerekir</string>
     <string name="mo_sem_resposta">Android yanıt vermedi</string>
     <string name="mo_recusou">Android reddetti</string>

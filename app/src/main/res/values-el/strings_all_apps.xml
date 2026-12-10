@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">η εφαρμογή δεν βρέθηκε</string>
     <string name="mo_protegido">το σύστημα ή η Sofaly εξαρτάται από αυτήν</string>
     <string name="mo_wifi">δημιούργησε το αποθηκευμένο δίκτυο Wi-Fi του σπιτιού, η απόκρυψή της θα διέγραφε το δίκτυο</string>
-    <string name="mo_sem_dono">ο Sofaly δεν είναι ο κάτοχος της τηλεόρασης (Device Owner)</string>
+    <string name="mo_sem_dono">ο Sofaly δεν είναι ο κάτοχος της τηλεόρασης</string>
     <string name="mo_sem_dono_shell">χρειάζεται Device Owner ή το συζευγμένο shell του Sofaly</string>
     <string name="mo_sem_resposta">το Android δεν απάντησε</string>
     <string name="mo_recusou">το Android αρνήθηκε</string>

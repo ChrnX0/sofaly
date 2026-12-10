@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">App nicht gefunden</string>
     <string name="mo_protegido">das System oder Sofaly hängt davon ab</string>
     <string name="mo_wifi">sie hat das gespeicherte WLAN des Hauses angelegt, Ausblenden würde das Netz löschen</string>
-    <string name="mo_sem_dono">Sofaly ist nicht Eigentümer des Fernsehers (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly ist nicht Eigentümer des Fernsehers</string>
     <string name="mo_sem_dono_shell">braucht Device Owner oder die gekoppelte Shell von Sofaly</string>
     <string name="mo_sem_resposta">Android hat nicht geantwortet</string>
     <string name="mo_recusou">Android hat abgelehnt</string>

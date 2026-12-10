@@ -19,7 +19,7 @@
     <string name="emd_titulo">Lainaa omistajan hallintaa muille sovelluksille (Dhizuku)</string>
     <string name="emd_titulo_det">Antaa Dhizukua varten tehtyjen sovellusten käyttää tämän television omistajan oikeuksia. Jokainen sovellus kysyy televisiossa PIN-koodilla. Valinnalla “Salli” mikään ei voi poistaa Sofalyä omistajana tai tyhjentää televisiota; valinnalla “Täydet oikeudet” voi.</string>
     <string name="emd_ligado">Päällä</string>
-    <string name="emd_sem_dono">Sofaly ei ole tämän TV:n omistaja (Device Owner), joten lainattavaa ei ole.</string>
+    <string name="emd_sem_dono">Sofaly ei ole tämän TV:n omistaja, joten lainattavaa ei ole.</string>
     <string name="emd_pedido_titulo">Sallitaanko sovelluksen %1$s käyttää Sofaly-sovelluksen omistajan hallintaa?</string>
     <string name="emd_pedido_texto">”Salli”-valinnalla sovellus voi piilottaa ja estää sovelluksia ja muuttaa TV:n käyttöoikeuksia ja sääntöjä, mutta ei koskaan poistaa Sofaly-sovellusta omistajana tai tyhjentää TV:tä. ”Täysi valta” antaa sovelluksen toimia Sofaly-sovelluksena ja lukea sen tietoja: vain sovelluksille, joihin luotat täysin. Voit perua sen verkkopaneelissa. ”Täydellä vallalla” sovellus voi tehdä kaiken, minkä Sofaly voi, jopa tyhjentää TV:n.</string>
     <string name="emd_total">Täysi valta</string>

@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">app niet gevonden</string>
     <string name="mo_protegido">het systeem of Sofaly is ervan afhankelijk</string>
     <string name="mo_wifi">deze app maakte het opgeslagen wifi-netwerk van het huis, verbergen zou het netwerk wissen</string>
-    <string name="mo_sem_dono">Sofaly is niet de eigenaar van de tv (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly is niet de eigenaar van de tv</string>
     <string name="mo_sem_dono_shell">vereist Device Owner of de gekoppelde shell van Sofaly</string>
     <string name="mo_sem_resposta">Android antwoordde niet</string>
     <string name="mo_recusou">Android weigerde</string>

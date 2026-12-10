@@ -18,7 +18,7 @@
     <string name="emd_titulo">Pinjamkan kendali pemilik ke aplikasi lain (Dhizuku)</string>
     <string name="emd_titulo_det">Mengizinkan aplikasi yang dibuat untuk Dhizuku memakai kuasa pemilik TV ini. Setiap aplikasi bertanya di TV, dengan PIN. Dengan “Izinkan”, tidak ada yang bisa mencopot Sofaly sebagai pemilik atau menghapus TV; dengan “Kuasa penuh”, bisa.</string>
     <string name="emd_ligado">Aktif</string>
-    <string name="emd_sem_dono">Sofaly bukan pemilik (Device Owner) TV ini, jadi tidak ada yang bisa dipinjamkan.</string>
+    <string name="emd_sem_dono">Sofaly bukan pemilik TV ini, jadi tidak ada yang bisa dipinjamkan.</string>
     <string name="emd_pedido_titulo">Izinkan %1$s memakai kendali pemilik Sofaly?</string>
     <string name="emd_pedido_texto">Dengan “Izinkan”, aplikasi bisa menyembunyikan dan memblokir aplikasi serta mengubah izin dan aturan TV, tetapi tidak pernah mencopot Sofaly sebagai pemilik atau menghapus TV. “Kuasa penuh” membuat aplikasi berjalan sebagai Sofaly dan membaca datanya: hanya untuk aplikasi yang sepenuhnya Anda percaya. Anda bisa mencabutnya di panel web. Dengan “Kuasa penuh” aplikasi bisa melakukan apa pun yang bisa dilakukan Sofaly, bahkan menghapus TV.</string>
     <string name="emd_total">Kuasa penuh</string>

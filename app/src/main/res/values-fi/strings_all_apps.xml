@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">sovellusta ei löytynyt</string>
     <string name="mo_protegido">järjestelmä tai Sofaly tarvitsee sitä</string>
     <string name="mo_wifi">se loi kodin tallennetun Wi-Fi-verkon, ja sen piilottaminen poistaisi verkon</string>
-    <string name="mo_sem_dono">Sofaly ei ole television omistaja (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly ei ole television omistaja</string>
     <string name="mo_sem_dono_shell">vaatii Device Ownerin tai Sofaly-sovelluksen oman paritetun shellin</string>
     <string name="mo_sem_resposta">Android ei vastannut</string>
     <string name="mo_recusou">Android kieltäytyi</string>

@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">アプリが見つかりません</string>
     <string name="mo_protegido">システムまたは Sofaly が依存しています</string>
     <string name="mo_wifi">このアプリが家の保存済み Wi-Fi ネットワークを作成したため、非表示にするとネットワークが消えます</string>
-    <string name="mo_sem_dono">Sofalyがテレビの所有者 (Device Owner) ではありません</string>
+    <string name="mo_sem_dono">Sofalyがテレビの所有者 ではありません</string>
     <string name="mo_sem_dono_shell">Device Owner またはSofaly自身のペア設定済みシェルが必要です</string>
     <string name="mo_sem_resposta">Android が応答しませんでした</string>
     <string name="mo_recusou">Android が拒否しました</string>

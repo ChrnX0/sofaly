@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">az alkalmazás nem található</string>
     <string name="mo_protegido">a rendszer vagy a Sofaly függ tőle</string>
     <string name="mo_wifi">ez hozta létre az otthon mentett Wi-Fi-hálózatát, elrejtése törölné a hálózatot</string>
-    <string name="mo_sem_dono">a Sofaly nem a TV tulajdonosa (Device Owner)</string>
+    <string name="mo_sem_dono">a Sofaly nem a TV tulajdonosa</string>
     <string name="mo_sem_dono_shell">Device Owner vagy a Sofaly saját párosított shellje kell hozzá</string>
     <string name="mo_sem_resposta">az Android nem válaszolt</string>
     <string name="mo_recusou">az Android elutasította</string>

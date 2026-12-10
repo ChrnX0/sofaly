@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">nie znaleziono aplikacji</string>
     <string name="mo_protegido">system lub Sofaly zależą od niej</string>
     <string name="mo_wifi">utworzyła zapisaną sieć Wi-Fi domu, ukrycie jej usunęłoby sieć</string>
-    <string name="mo_sem_dono">Sofaly nie jest właścicielem telewizora (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly nie jest właścicielem telewizora</string>
     <string name="mo_sem_dono_shell">wymaga Device Owner lub sparowanej powłoki Sofaly</string>
     <string name="mo_sem_resposta">Android nie odpowiedział</string>
     <string name="mo_recusou">Android odmówił</string>

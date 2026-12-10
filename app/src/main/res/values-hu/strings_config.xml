@@ -125,7 +125,7 @@
     <string name="cl_carregando_apps">Alkalmazások betöltése…</string>
     <string name="cl_vpn_nao_fixa">a Sofaly nem rögzít VPN-t</string>
     <string name="cl_vpn_sempre_ativa">%1$s, mindig bekapcsolva</string>
-    <string name="cl_vpn_precisa_dono">a Sofaly legyen a tévé tulajdonosa (Device Owner)</string>
+    <string name="cl_vpn_precisa_dono">a Sofaly legyen a tévé tulajdonosa</string>
     <string name="cl_vpn_nenhuma_instalada">telepíts egy mindig bekapcsolva tartható VPN-alkalmazást (pl. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s nem vállalta a mindig bekapcsolt módot</string>
     <string name="cl_painel_navegador">Böngészőpanel</string>

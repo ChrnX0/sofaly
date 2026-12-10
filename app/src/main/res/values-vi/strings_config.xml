@@ -125,7 +125,7 @@
     <string name="cl_carregando_apps">Đang tải ứng dụng…</string>
     <string name="cl_vpn_nao_fixa">Sofaly không ghim VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, luôn bật</string>
-    <string name="cl_vpn_precisa_dono">cần Sofaly là chủ sở hữu TV (Device Owner)</string>
+    <string name="cl_vpn_precisa_dono">cần Sofaly là chủ sở hữu TV</string>
     <string name="cl_vpn_nenhuma_instalada">hãy cài một ứng dụng VPN có thể luôn bật (ví dụ: WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s từ chối luôn bật</string>
     <string name="cl_painel_navegador">Bảng điều khiển trình duyệt</string>

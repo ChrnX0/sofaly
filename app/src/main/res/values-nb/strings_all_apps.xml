@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">fant ikke appen</string>
     <string name="mo_protegido">systemet eller Sofaly er avhengig av den</string>
     <string name="mo_wifi">den opprettet hjemmets lagrede wifi-nettverk, og å skjule den ville slette nettverket</string>
-    <string name="mo_sem_dono">Sofaly er ikke TV-ens eier (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly er ikke TV-ens eier</string>
     <string name="mo_sem_dono_shell">krever Device Owner eller Sofalys egen parede shell</string>
     <string name="mo_sem_resposta">Android svarte ikke</string>
     <string name="mo_recusou">Android avslo</string>
