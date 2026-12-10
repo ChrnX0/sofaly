@@ -82,7 +82,7 @@ import java.io.File
  *  - caches                limpa o cache de todos os apps
  *  - consumo [--ei dias N]  internet por app desde a meia-noite (ou N dias)
  *  - tocando · tocando_acao --es acao alternar|proxima|anterior · ouvir_parar (a nossa rádio, Ouvir)
- *  - chave --es nome <CHAVE> --ez ligado true|false   (pelo adb não pede PIN: o adb já é o dono)
+ *  - chave --es nome <CHAVE> [--ez ligado true|false]   (sem "ligado" só lê; pelo adb não pede PIN: o adb já é o dono)
  *  - dormir_apps --es apps "pacote1,pacote2"
  *  - recado_link           cria (ou troca) o link do recado; devolve o token (só aparece agora)
  * Saúde (10/11/2026):
@@ -210,7 +210,9 @@ object ComandosExtras {
         "ouvir_parar" -> if (OuvirEstado.ler(ctx) != null && OuvirEstado.comandar(ctx, OuvirEstado.PARAR)) "ok" else "nada tocando"
         "perfis" -> perfisJson(ctx)
         "perfil_local_criar" -> criarPerfilLocal(ctx, i.getStringExtra("nome"))
+        // Sem --ez ligado só LÊ (10/12/2026: ler sem o extra gravava false e desligou NAO_PERTURBE_FILME na Sala, duas vezes).
         "chave" -> Extras.Chave.values().firstOrNull { it.name == i.getStringExtra("nome") }?.let { c ->
+            if (!i.hasExtra("ligado")) return@let "${c.name}=${Extras.ligado(ctx, c)} (só leitura: para mudar use --ez ligado true|false)"
             Extras.definir(ctx, c, i.getBooleanExtra("ligado", false))
             when (c) {
                 Extras.Chave.FILTRO_NOTURNO -> android.os.Handler(android.os.Looper.getMainLooper()).post { FiltroNoturno.avaliar() }
