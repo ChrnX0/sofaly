@@ -40,6 +40,16 @@ object PortasConfig {
         listOf(6, 7, 8),    // Sistema = Sistema + Ajuda + Avançado
     )
 
+    /**
+     * Onde começa o 2º grupo (10/12/2026, heurísticas de Hick/Miller e Gestalt, espelho do painel web): as portas
+     * 0..4 são "Dia a dia" e a porta 5 (Sistema, com Ajuda e Avançado) é "Sistema e avançado". O painel web agrupa as
+     * mesmas abas do mesmo jeito. Só as portas mudam de lugar na tela por causa disto; a ordem e os nomes não.
+     */
+    const val PRIMEIRA_DO_SISTEMA = 5
+
+    /** Os dois grupos têm porta à vista? Só então os títulos aparecem (um título sozinho seria ruído). */
+    fun doisGrupos(portas: List<Int>): Boolean = portas.any { it < PRIMEIRA_DO_SISTEMA } && portas.any { it >= PRIMEIRA_DO_SISTEMA }
+
     /** A porta que tem a aba [aba]. */
     fun daAba(aba: Int): Int = PORTAS.indexOfFirst { aba in it }.coerceAtLeast(0)
 
@@ -165,8 +175,12 @@ private fun ConfigLauncherActivity.portasEmLista(portas: List<Int>, foco: Int) {
         setPaddingRelative(0, dp(4), 0, dp(4))
     }
     var focar: View? = null
+    val titulos = PortasConfig.doisGrupos(portas)
     portas.forEachIndexed { n, p ->
-        if (n > 0 && !guiado) lista.addView(View(this).apply { setBackgroundColor(Estilo.BORDA) },   // guiado: sem fio, como no Projectivy
+        // Título discreto de grupo (10/12/2026): antes da 1ª porta e da 1ª porta do sistema; sem foco, o foco pula por cima.
+        if (titulos && (n == 0 || p == PortasConfig.PRIMEIRA_DO_SISTEMA)) lista.addView(tituloDeGrupo(p),
+            LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(if (n == 0) 0 else Estilo.E2) })
+        if (n > 0 && !guiado && !(titulos && p == PortasConfig.PRIMEIRA_DO_SISTEMA)) lista.addView(View(this).apply { setBackgroundColor(Estilo.BORDA) },   // guiado: sem fio, como no Projectivy
             LinearLayout.LayoutParams(MATCH, dp(1)).apply { marginStart = dp(Estilo.E2 + 36 + 14); marginEnd = dp(Estilo.E2) })
         val l = linhaDaPorta(p)
         lista.addView(l, LinearLayout.LayoutParams(MATCH, WRAP))
@@ -227,18 +241,35 @@ private fun ConfigLauncherActivity.portasEmCartoes(uso: UsoTv, foco: Int) {
     }
     grade.addView(Estilo.filaDeCartoes(this, atalhos, 6), LinearLayout.LayoutParams(MATCH, WRAP))
 
-    grade.addView(Estilo.cabecaDeFila(this, "sistema", getString(R.string.cfg4_fila_portas)),
-        LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(Estilo.E3 + 4); bottomMargin = dp(Estilo.E2) })
     val portas = PortasConfig.PORTAS.indices.filter { PortasConfig.abasVisiveis(it, uso).isNotEmpty() }
     var focar: View? = null
-    val cartoes = portas.map { p ->
+    val cartoes = portas.associateWith { p ->
         Estilo.cartao(this, ICONES_PORTA[p], nomeDaPorta(p), getString(FRASES[p])) { abrirPorta(p) }.also {
             if (p == foco || focar == null) focar = it
         }
     }
-    grade.addView(Estilo.filaDeCartoes(this, cartoes, 6), LinearLayout.LayoutParams(MATCH, WRAP))
+    // Duas fileiras com título (10/12/2026, espelho do painel web): "Dia a dia" e "Sistema e avançado". As duas usam as
+    // mesmas 6 colunas, então o cartão não muda de tamanho. Com um grupo só, fica a fileira única de antes.
+    if (PortasConfig.doisGrupos(portas)) {
+        val grupos = listOf(R.string.cfg5_grupo_dia to "grade", R.string.cfg5_grupo_sistema to "sistema")
+        grupos.forEachIndexed { g, (nome, icone) ->
+            val doGrupo = portas.filter { (it >= PortasConfig.PRIMEIRA_DO_SISTEMA) == (g == 1) }.map { cartoes.getValue(it) }
+            grade.addView(Estilo.cabecaDeFila(this, icone, getString(nome)),
+                LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(if (g == 0) Estilo.E3 + 4 else Estilo.E2); bottomMargin = dp(Estilo.E2) })
+            grade.addView(Estilo.filaDeCartoes(this, doGrupo, 6), LinearLayout.LayoutParams(MATCH, WRAP))
+        }
+    } else {
+        grade.addView(Estilo.cabecaDeFila(this, "sistema", getString(R.string.cfg4_fila_portas)),
+            LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(Estilo.E3 + 4); bottomMargin = dp(Estilo.E2) })
+        grade.addView(Estilo.filaDeCartoes(this, cartoes.values.toList(), 6), LinearLayout.LayoutParams(MATCH, WRAP))
+    }
     focar?.post { focar?.requestFocus() }
 }
+
+/** Título discreto do grupo da porta [p] na lista das portas (CORPO apagado, sem foco). */
+private fun ConfigLauncherActivity.tituloDeGrupo(p: Int): View =
+    Estilo.texto(this, Estilo.Papel.LEGENDA, getString(if (p >= PortasConfig.PRIMEIRA_DO_SISTEMA) R.string.cfg5_grupo_sistema else R.string.cfg5_grupo_dia))
+        .apply { setPaddingRelative(dp(Estilo.E2), dp(Estilo.E1), dp(Estilo.E2), dp(Estilo.E1)); maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
 
 /** Os ícones das portas nos cartões (mesma ordem de [PortasConfig.PORTAS]). */
 private val ICONES_PORTA = listOf("grade", "tv", "familia", "lua", "casa", "sistema")

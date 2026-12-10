@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Bir yapay zekâ bağla",
 "Conectar uma IA à TV":"TV'ye bir yapay zekâ bağla",
 "Configurações":"Ayarlar",
+"Dia a dia":"Günlük",
+"Sistema e avançado":"Sistem ve gelişmiş",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Ayarlar › Uygulamalar ve bağlayıcılar › Gelişmiş › Geliştirici modunu açın.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Ayarlar › Bağlayıcılar › Özel bağlayıcı ekle.",
 "Confira a impressão antes de confiar.":"Güvenmeden önce parmak izini kontrol edin.",

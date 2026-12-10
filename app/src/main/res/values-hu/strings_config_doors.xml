@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Otthon, telefon és panel</string>
     <string name="cfg3_porta_5_det">Frissítések, mentés és súgó</string>
     <string name="cfg4_fila_portas">Beállítások</string>
+    <string name="cfg5_grupo_dia">Mindennapok</string>
+    <string name="cfg5_grupo_sistema">Rendszer és haladó</string>
 </resources>

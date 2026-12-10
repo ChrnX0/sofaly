@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Připojit AI",
 "Conectar uma IA à TV":"Připojit AI k TV",
 "Configurações":"Nastavení",
+"Dia a dia":"Každodenní",
+"Sistema e avançado":"Systém a pokročilé",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Nastavení › Aplikace a konektory › Pokročilé › zapněte Režim vývojáře.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Nastavení › Konektory › Přidat vlastní konektor.",
 "Confira a impressão antes de confiar.":"Před důvěřováním zkontrolujte otisk.",

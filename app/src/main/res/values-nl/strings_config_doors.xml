@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Huis, telefoon en paneel</string>
     <string name="cfg3_porta_5_det">Updates, back-up en help</string>
     <string name="cfg4_fila_portas">Instellingen</string>
+    <string name="cfg5_grupo_dia">Dagelijks</string>
+    <string name="cfg5_grupo_sistema">Systeem en geavanceerd</string>
 </resources>

@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Home, phone and panel</string>
     <string name="cfg3_porta_5_det">Updates, backup and help</string>
     <string name="cfg4_fila_portas">Settings areas</string>
+    <string name="cfg5_grupo_dia">Everyday</string>
+    <string name="cfg5_grupo_sistema">System and advanced</string>
 </resources>

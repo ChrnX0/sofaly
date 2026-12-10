@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Подключить ИИ",
 "Conectar uma IA à TV":"Подключить ИИ к телевизору",
 "Configurações":"Настройки",
+"Dia a dia":"Повседневное",
+"Sistema e avançado":"Система и дополнительно",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Настройки › Приложения и коннекторы › Дополнительно › включите режим разработчика.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Настройки › Коннекторы › Добавить свой коннектор.",
 "Confira a impressão antes de confiar.":"Проверьте отпечаток, прежде чем доверять.",

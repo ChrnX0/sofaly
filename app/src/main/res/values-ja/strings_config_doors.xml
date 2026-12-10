@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">ホーム、スマホ、パネル</string>
     <string name="cfg3_porta_5_det">更新、バックアップ、ヘルプ</string>
     <string name="cfg4_fila_portas">設定</string>
+    <string name="cfg5_grupo_dia">毎日の設定</string>
+    <string name="cfg5_grupo_sistema">システムと詳細</string>
 </resources>

@@ -26,7 +26,7 @@ const PEDIDOS = {
 
 /** 4 botões no alto das Configurações; o ativo mostra ✓ e o mesmo clique desfaz. Crianças leva à página Família. */
 function desenharObjetivos(r) {
-  const hub = document.querySelector('#abaAjustes .lista-hub');
+  const hub = document.querySelector('#abaAjustes .titulo-grupo');   // a caixa fica antes do 1º grupo
   if (!hub) return;
   let caixa = $('objetivos');
   if (!caixa) {

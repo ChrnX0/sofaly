@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"AI जोड़ें",
 "Conectar uma IA à TV":"TV से AI जोड़ें",
 "Configurações":"सेटिंग्स",
+"Dia a dia":"रोज़मर्रा",
+"Sistema e avançado":"सिस्टम और उन्नत",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"सेटिंग्स › ऐप और कनेक्टर › उन्नत › डेवलपर मोड चालू करें।",
 "Configurações › Conectores › Adicionar conector personalizado.":"सेटिंग्स › कनेक्टर › कस्टम कनेक्टर जोड़ें।",
 "Confira a impressão antes de confiar.":"भरोसा करने से पहले फ़िंगरप्रिंट जाँचें।",

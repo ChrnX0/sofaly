@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Casa, móvil y panel</string>
     <string name="cfg3_porta_5_det">Actualizar, copia y ayuda</string>
     <string name="cfg4_fila_portas">Ajustes</string>
+    <string name="cfg5_grupo_dia">Día a día</string>
+    <string name="cfg5_grupo_sistema">Sistema y avanzado</string>
 </resources>

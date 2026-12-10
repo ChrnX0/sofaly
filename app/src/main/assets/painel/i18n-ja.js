@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"AIを接続",
 "Conectar uma IA à TV":"テレビにAIを接続",
 "Configurações":"設定",
+"Dia a dia":"毎日の設定",
+"Sistema e avançado":"システムと詳細",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"設定 › アプリとコネクタ › 詳細 › 開発者モードをオンにします。",
 "Configurações › Conectores › Adicionar conector personalizado.":"設定 › コネクタ › カスタムコネクタを追加。",
 "Confira a impressão antes de confiar.":"信頼する前にフィンガープリントを確認してください。",
