@@ -100,7 +100,9 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
         clipChildren = true
         // Véu Noite sobre o fundo da casa. Opaco em cima: com 80% a ilha recolhida da barra de cima (hora, "feriado hoje")
         // aparecia por trás do título (visto na Sala, 20/11/2026).
-        background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+        // A/B todos_opaco (HomeDrawDebug): véu cheio, e a HOME por baixo deixa de desenhar a foto (HomeAllApps.kt).
+        background = if (HomeDrawDebug.TODOS_OPACO in HomeDrawDebug.reducoes) android.graphics.drawable.ColorDrawable(0xFF121212.toInt())
+        else GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
             intArrayOf(0xFF121212.toInt(), 0xF0121212.toInt(), 0xF5121212.toInt()))
         val margem = dp(Grade.MARGEM)
         val titulo = TextView(ctx).apply {
