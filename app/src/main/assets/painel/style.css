@@ -1760,3 +1760,30 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   /* Altura: mais baixa que antes, para o vão entre o estado e o título ficar pequeno; o cartão continua alto o bastante para tocar com o controle. */
   #abaSofy .portas-sofy { max-height: 340px; }
 }
+
+/* v11 (10/12/2026) — Na TV: portas baixas com o estado de agora; ícones de apps pulsam até chegar; portas do Sofy mais baixas.
+   Porquê: no painel real (v495021, 1920x1080) as 3 portas de Na TV tinham ~600 px com ~100 px de conteúdo; e a lista de Apps mostrava quadrados vazios por ~2 s porque a TV entrega um ícone por vez (medido: 132 de 133 ícones voltam 200, ~60 ms cada; todos aparecem em 8 s).
+   Para quê: ver o estado sem abrir (apps na TV, espaço livre: Hick) e saber que o ícone está chegando, não que faltou (feedback do sistema, Doherty). Mobbin: incident.io (cartão = ícone + título + descrição, baixo) e Voicenotes/Spellbook (valor atual na própria linha).
+   Como: a porta de Na TV vira grade ícone+seta no alto e texto embaixo (como a do Sofy); a frase de estado reusa os textos já traduzidos; o ícone ganha a classe "carregando" até o onload. Teto das portas do Sofy 340 → 250 px.
+   Relaciona-se com v8/v10 (portas do Sofy) e com as páginas Apps e Arquivos, de onde vêm os mesmos números. */
+#abaNatv .porta-estado { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 0 8px; margin-top: 8px; font-size: 14px; line-height: 1.35; color: var(--texto); }
+#abaNatv .porta-estado:empty { display: none; }
+#abaNatv .porta-estado::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .5em; border-radius: 50%; background: var(--ok); }
+#abaNatv .porta-estado > span { min-width: 0; }
+@media (min-width: 900px) {
+  #abaNatv .linha-hub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 12px 16px; align-items: start;
+    min-height: clamp(190px, 22vh, 240px); padding: 24px 28px; }
+  #abaNatv .linha-hub .ic { grid-column: 1; grid-row: 1; width: 64px; height: 64px; border-radius: 20px; }
+  #abaNatv .linha-hub .ic svg.i { width: 32px; height: 32px; }
+  #abaNatv .linha-hub .seta { position: static; grid-column: 3; grid-row: 1; justify-self: end; }
+  #abaNatv .linha-hub .txt { grid-column: 1 / -1; grid-row: 2; align-self: start; gap: 4px; }
+  #abaNatv .linha-hub .t { font-size: clamp(24px, 1.9vw, 30px); }
+  #abaNatv .linha-hub .s { font-size: clamp(15px, 1.1vw, 18px); }
+  #abaNatv .porta-estado { font-size: 15px; }
+}
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaSofy .portas-sofy { max-height: 250px; }
+}
+.linha-app img.carregando { animation: icone-pulsa 1.1s ease-in-out infinite; }
+@keyframes icone-pulsa { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .linha-app img.carregando { animation: none; } }

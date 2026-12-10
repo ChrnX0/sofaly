@@ -602,6 +602,25 @@ async function carregarApps() {
   }
 }
 
+
+/**
+ * Na TV (v11): o estado de agora em cada porta, com as MESMAS frases que a página de dentro já mostra (e que já estão
+ * nas 26 línguas): a contagem de apps (contagemApps) e o espaço livre (espacoArquivos). Falhou = a linha fica vazia e some.
+ */
+let estadoNatvEm = 0;
+function carregarEstadoNaTv() {
+  if (Date.now() - estadoNatvEm < 30000) return;
+  estadoNatvEm = Date.now();
+  chamar('GET', '/api/apps').then((r) => {
+    const sistema = r.apps.filter((a) => a.sistema).length;
+    estadoDaPorta('estadoNatvApps', [`${r.apps.length} de ${r.apps.length} apps na TV (${r.apps.length - sistema} instalados por você, ${sistema} do sistema)`], 'ok');
+  }).catch(() => {});
+  chamar('GET', '/api/arquivos?caminho=').then((r) => {
+    estadoDaPorta('estadoNatvArquivos', [`Livre na TV: ${tamanhoLegivel(r.livre)} de ${tamanhoLegivel(r.total)}`], 'ok');
+  }).catch(() => {});
+}
+document.addEventListener('aba', () => { if (paginaAtual === 'natv') carregarEstadoNaTv(); });
+
 $('busca').addEventListener('input', desenharApps);
 // "apps do sistema" vem marcado (todos os apps) e o navegador lembra a escolha.
 try { if (localStorage.getItem('mostrarSistema') === '0') $('mostrarSistema').checked = false; } catch (e) { /* sem armazenamento */ }
@@ -699,7 +718,10 @@ function linhaApp(a) {
   const img = document.createElement('img');
   img.loading = 'lazy';
   img.alt = '';
-  img.onerror = () => { img.style.visibility = 'hidden'; };   // sem ícone: quadrado vazio, sem o símbolo de imagem quebrada
+  // A TV entrega um ícone por vez (~60 ms cada): até chegar, o quadrado pulsa em vez de parecer vazio (painel real 10/12/2026).
+  img.classList.add('carregando');
+  img.onload = () => img.classList.remove('carregando');
+  img.onerror = () => { img.classList.remove('carregando'); img.style.visibility = 'hidden'; };   // sem ícone: quadrado vazio, sem o símbolo de imagem quebrada
   img.src = '/api/apps/' + encodeURIComponent(a.pacote) + '/icone';
   linha.appendChild(img);
 
