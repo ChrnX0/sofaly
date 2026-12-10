@@ -45,6 +45,7 @@ class TvsActivity : Activity() {
 
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var lista: LinearLayout
+    private lateinit var titulo: android.widget.TextView
     private val achadas = linkedMapOf<String, Pair<String, String>>()   // ip -> (nome anunciado, id; "" = TV sem id)
     /** Nome do serviço mDNS -> ip em que o achamos: para tirar da lista a TV que saiu da rede ou mudou de IP (09/12/2026). */
     private val ipDoServico = HashMap<String, String>()
@@ -69,7 +70,8 @@ class TvsActivity : Activity() {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(dp(20), dp(28), dp(20), dp(20))
         }
-        raiz.addView(Visual.texto(this, getString(if (compartilhado != null) R.string.cel_mandar_para else R.string.cel_titulo), 26f, negrito = true, cabecalho = true))
+        titulo = Visual.texto(this, getString(if (compartilhado != null) R.string.cel_mandar_para else R.string.cel_titulo), 26f, negrito = true, cabecalho = true)
+        raiz.addView(titulo)
         lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         raiz.addView(ScrollView(this).apply { addView(lista) }, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = dp(16) })
         raiz.addView(Visual.botao(this, getString(R.string.cel_ler_qr)) { lerQr() }, LinearLayout.LayoutParams(-1, -2))
@@ -77,6 +79,20 @@ class TvsActivity : Activity() {
         // Uma TV só e veio um "compartilhar": vai direto, sem perguntar.
         val salvas = Tvs.lista(this)
         if (compartilhado != null && salvas.size == 1) { abrir(salvas[0]); finish(); return }
+    }
+
+    /**
+     * "Compartilhar" com o app já aberto na lista (singleTop): o Android entrega a Intent aqui, não no onCreate. Sem isto
+     * o compartilhamento era descartado e a pessoa via só a lista, sem nada ter ido para a TV (caça 10/12/2026).
+     */
+    override fun onNewIntent(nova: Intent) {
+        super.onNewIntent(nova)
+        setIntent(nova)
+        if (nova.action != Intent.ACTION_SEND && nova.action != Intent.ACTION_SEND_MULTIPLE) return
+        compartilhado = nova
+        titulo.setText(R.string.cel_mandar_para)
+        val salvas = Tvs.lista(this)
+        if (salvas.size == 1) { abrir(salvas[0]); finish() }
     }
 
     /** Diálogos abertos: dispensados no onDestroy, senão a recriação (girar) vaza a janela. */
