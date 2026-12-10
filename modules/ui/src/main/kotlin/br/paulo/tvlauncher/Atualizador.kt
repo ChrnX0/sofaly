@@ -285,13 +285,13 @@ object Atualizador {
 
     /** Conferido: instala agora, ou deixa pendente (verificação sem instalar, ou tela acesa na automática). */
     private fun instalarSeDer(app: Context, arquivos: List<File>, codigo: Long, meu: Long, instalar: Boolean, soComTelaApagada: Boolean,
-                              porPartes: Boolean = false): String {
+                              porPartes: Boolean = false, apagarAntesDoCommit: () -> Unit = { arquivos.forEach { it.delete() } }): String {
         if (!instalar) { prefs(app).edit().putLong(PENDENTE, codigo).apply(); return txt(R.string.atu_disponivel, codigo, meu) }
         // A tela foi conferida só ANTES do download; se alguém ligou a TV nesse meio-tempo, não reinicia o launcher na
         // frente da pessoa: fica pendente (Configurações > Instalar agora, ou a próxima volta com a tela apagada).
         if (soComTelaApagada && telaAcesa(app)) { prefs(app).edit().putLong(PENDENTE, codigo).apply(); return txt(R.string.atu_disponivel, codigo, meu) }
         prefs(app).edit().putLong(INSTALANDO, codigo).putBoolean(POR_PARTES, porPartes).apply()
-        instalarApks(app, arquivos)
+        instalarApks(app, arquivos, apagarAntesDoCommit)
         return txt(R.string.atu_instalando, codigo, meu)
     }
 
@@ -328,7 +328,8 @@ object Atualizador {
             }
             conferir(app, arquivos.first(), codigo)?.let { return it }
             Log.i(TAG, "v$codigo por partes: ${plano.joinToString { it.name }}")
-            return instalarSeDer(app, arquivos, codigo, meu, instalar, soComTelaApagada, porPartes = true)
+            return instalarSeDer(app, arquivos, codigo, meu, instalar, soComTelaApagada, porPartes = true,
+                apagarAntesDoCommit = { pasta.deleteRecursively() })
         } catch (e: java.io.IOException) {
             if (UpdateSpace.isNoSpace(e)) return falhouSemEspaco(app, codigo, total, raiz)
             throw e
@@ -458,7 +459,7 @@ object Atualizador {
     private fun instalarApk(app: Context, arquivo: File) = instalarApks(app, listOf(arquivo))
 
     /** Um APK cheio, ou a base + as partes (uma sessão só: o Android troca tudo junto ou nada). */
-    private fun instalarApks(app: Context, arquivos: List<File>) {
+    private fun instalarApks(app: Context, arquivos: List<File>, apagarAntesDoCommit: () -> Unit = {}) {
         val instalador = app.packageManager.packageInstaller
         // Sessões nossas que sobraram (processo morto no meio da cópia, openSession que lançou): o Android só as expira
         // depois de dias, com os bytes ocupando espaço.
@@ -487,6 +488,12 @@ object Atualizador {
             val aviso = Intent(app, Resultado::class.java).setAction(ACAO_RESULTADO)
             val pi = PendingIntent.getBroadcast(app, id, aviso,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)   // MUTABLE: o sistema preenche o status
+            // Apaga o download ANTES do commit (a sessão já tem os bytes). Sala 10/12/2026: o download estava no pen drive e
+            // o finally o apagava DEPOIS do commit; o installPackageLI matou o processo no meio e ele "recusou morrer" por
+            // 60 s (I/O no pen drive, provável). O Android cancelou o reinício (notificações, MY_PACKAGE_REPLACED) e não
+            // tentou de novo: a TV ficou no launcherx, sem o nosso processo, até alguém abrir a HOME à mão. Depois do
+            // commit, nada de disco: só esperar a troca.
+            runCatching { apagarAntesDoCommit() }
             // Device Owner: o Android instala sem perguntar. Se o processo morrer aqui, é a atualização em si.
             sessao.commit(pi.intentSender)
         }
