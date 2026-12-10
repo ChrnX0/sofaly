@@ -1682,3 +1682,10 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   #abaSofy .porta .t { font-size: clamp(22px, 1.8vw, 28px); }
   #abaSofy .porta .s { font-size: clamp(15px, 1.1vw, 18px); }
 }
+
+/* Painel UX v5 (10/12/2026): estados de erro e de lista vazia com cara de estado, não de linha perdida.
+   Porquê: "Não consegui listar" e "Nenhum app." eram uma linha cinza pequena no topo de uma área vazia, sem saída (Mobbin: Revolut Business "Connection issue" + Try again, Notion "Something went wrong" + Try again).
+   Para quê: dizer o que houve e dar UM caminho (Hick), com alvo de toque ≥ 44 px (Fitts), sem texto novo (reusa "Tentar de novo", já nas 26 línguas).
+   Como: o próprio aviso ganha a classe estado-vazio (centralizado, grande, caixa tracejada) e o botão logo abaixo fica centralizado. */
+.estado-vazio { text-align: center; font-size: 18px; line-height: 1.5; padding: 56px 24px 16px; margin: 16px 0 0; color: var(--texto); }
+#btnAppsTentar:not([hidden]) { display: flex; margin: 0 auto 32px; min-height: 48px; padding: 0 28px; }
