@@ -118,7 +118,9 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
         if (mode == AllAppsLayout.Mode.LIBRARY) addView(trilho, LayoutParams(dp(TRILHO - 24), MATCH).apply {
             topMargin = dp(64); marginStart = margem
         })
-        addView(rolagem, LayoutParams(MATCH, MATCH).apply {
+        // apps_meia_altura (só para medir): a rolagem fica com meia tela, metade das fileiras à vista.
+        val altura = if (HomeDrawDebug.APPS_MEIA_ALTURA in HomeDrawDebug.reducoes) resources.displayMetrics.heightPixels / 2 else MATCH
+        addView(rolagem, LayoutParams(MATCH, altura).apply {
             topMargin = dp(56); marginStart = margem - dp(8) + trilhoL
             marginEnd = if (comPainel) dp(PAINEL + 20) + margem else margem
             bottomMargin = if (comPainel) 0 else dp(56)
@@ -206,11 +208,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
                 if (primeiro == null) primeiro = v
                 if (alvo == null && c.pkg == focus) alvo = v
             }
-            val semEsmaecer = HomeDrawDebug.APPS_SEM_ESMAECER in HomeDrawDebug.reducoes
-            coluna.addView(object : HorizontalScrollView(context) {
-                override fun getLeftFadingEdgeStrength() = if (semEsmaecer) 0f else super.getLeftFadingEdgeStrength()
-                override fun getRightFadingEdgeStrength() = if (semEsmaecer) 0f else super.getRightFadingEdgeStrength()
-            }.apply {
+            coluna.addView(HorizontalScrollView(context).apply {
                 isHorizontalScrollBarEnabled = false; clipChildren = false; clipToPadding = false
                 isHorizontalFadingEdgeEnabled = true; setFadingEdgeLength(dp(32))   // o 5º cartão esmaece antes do painel
                 setPaddingRelative(dp(8), dp(8), dp(8), dp(8))
@@ -269,8 +267,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
     private fun cartao(c: Card): View {
         val raio = dp(DesignTokens.RADIUS_SMALL + 2).toFloat()
         val recorteAntigo = HomeDrawDebug.APPS_RECORTE_ANTIGO in HomeDrawDebug.reducoes
-        val semRecorte = HomeDrawDebug.APPS_SEM_RECORTE in HomeDrawDebug.reducoes
-        val semSombra = HomeDrawDebug.APPS_SEM_SOMBRA in HomeDrawDebug.reducoes
+        val semBanner = HomeDrawDebug.APPS_SEM_BANNER in HomeDrawDebug.reducoes
         val moldura = FrameLayout(context).apply {
             tag = c
             isFocusable = true; isFocusableInTouchMode = true
@@ -281,7 +278,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             clipToOutline = recorteAntigo
             if (c.kind == Kind.HIDDEN || c.kind == Kind.FROZEN) alpha = 0.6f
         }
-        val img = (if (recorteAntigo || semRecorte) ImageView(context) else BannerArredondado(context, raio)).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
+        val img = (if (recorteAntigo) ImageView(context) else BannerArredondado(context, raio)).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
         val nome = TextView(context).apply {
             text = c.name; setTextColor(Estilo.TEXTO); typeface = forte; sp(this, 16f); gravity = Gravity.CENTER
             maxLines = 2; ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(dp(8), 0, dp(8), 0)
@@ -306,7 +303,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
                 img.setImageDrawable(ic.constantState?.newDrawable(resources)?.mutate() ?: ic)
                 nome.gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM; nome.setPaddingRelative(dp(8), 0, dp(8), dp(8)); nome.maxLines = 1
             }
-            host.loadBanner(c) { b ->
+            if (!semBanner) host.loadBanner(c) { b ->
                 if (b == null) return@loadBanner
                 img.scaleType = ImageView.ScaleType.FIT_XY; img.setPaddingRelative(0, 0, 0, 0); img.setImageDrawable(b)
                 nome.visibility = GONE
@@ -325,7 +322,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             val f = if (tem) 1.08f else 1f
             v.animate().scaleX(f).scaleY(f).setDuration(DesignTokens.MS_QUICK).start()
             v.foreground = if (tem) anel else null
-            v.translationZ = if (tem && !semSombra) dp(4).toFloat() else 0f
+            v.translationZ = if (tem) dp(4).toFloat() else 0f
             v.alpha = if (tem) 1f else if (c.kind == Kind.HIDDEN || c.kind == Kind.FROZEN) 0.6f else 1f
             if (tem) {
                 emFoco = c

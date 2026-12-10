@@ -108,10 +108,10 @@ object HomeDrawDebug {
      */
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora",
         "sem_paralaxe", "capa_sem_zoom", "camada_nomes", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_RECORTE, APPS_SEM_SOMBRA, APPS_SEM_ESMAECER)   // fundo_opaco virou padrão (04/12/2026)
+        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_BANNER, APPS_MEIA_ALTURA)   // fundo_opaco virou padrão (04/12/2026)
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_RECORTE, APPS_SEM_SOMBRA, APPS_SEM_ESMAECER)
+        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_BANNER, APPS_MEIA_ALTURA)
 
     /**
      * apps_recorte_antigo (10/12/2026): os cartões de "Todos os apps" voltam ao recorte arredondado (clipToOutline) em vez
@@ -119,21 +119,19 @@ object HomeDrawDebug {
      */
     const val APPS_RECORTE_ANTIGO = "apps_recorte_antigo"
 
-    /**
-     * apps_sem_recorte (10/12/2026): os banners de "Todos os apps" saem com canto reto (ImageView comum, sem pincel
-     * arredondado nem recorte). Mede o teto, como capa_sem_recorte; se ganhar, os banners passam a ser assados com o canto.
-     */
-    const val APPS_SEM_RECORTE = "apps_sem_recorte"
-
-    /** apps_sem_sombra (10/12/2026): o cartão em foco de "Todos os apps" fica sem translationZ (sem a sombra do Android). */
-    const val APPS_SEM_SOMBRA = "apps_sem_sombra"
+    // apps_sem_recorte, apps_sem_sombra e apps_sem_esmaecer (10/12/2026) foram medidos na Sala sem ganho e saíram.
 
     /**
-     * apps_sem_esmaecer (10/12/2026): as fileiras de "Todos os apps" deixam de desenhar a borda que esmaece (força 0; a
-     * folga de rolagem continua). Cada borda visível custa uma camada fora da tela por quadro, e na Mali cada troca de
-     * alvo de desenho esvazia os ladrilhos. Muda a cara (o 5º cartão deixa de esmaecer): só para medir.
+     * apps_sem_banner (10/12/2026): os cartões de "Todos os apps" não carregam o banner (ficam com ícone e nome). Teste de
+     * escala: mede se o custo por quadro vem de desenhar as imagens. Muda a cara: só para medir.
      */
-    const val APPS_SEM_ESMAECER = "apps_sem_esmaecer"
+    const val APPS_SEM_BANNER = "apps_sem_banner"
+
+    /**
+     * apps_meia_altura (10/12/2026): a rolagem de "Todos os apps" ocupa meia tela, então metade das fileiras fica à vista.
+     * Teste de escala: se o custo cair junto com a área desenhada, ele cresce com o número de cartões. Só para medir.
+     */
+    const val APPS_MEIA_ALTURA = "apps_meia_altura"
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
