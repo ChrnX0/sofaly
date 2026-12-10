@@ -62,39 +62,79 @@ class RetroLibraryTvTest {
         assertTrue(RetroLibraryTv.ultimaVez(ctx).isEmpty())
     }
 
-    /** Disco com .cue: o cue é lido e copiado junto com cada arquivo que cita; se um falhar, nada abre. */
-    @Test fun cueCopiaTambemOsArquivosQueCita() {
-        val antes = TvShell.runner
+    /** Shell falso: `tam` = tamanho de cada arquivo da origem; a cópia "cresce" 40% a cada pergunta de estado. */
+    private class ShellFalso(val tam: Map<String, Long>) : TvShell.Runner {
         val comandos = mutableListOf<String>()
-        var falhaEm: String? = null
-        TvShell.runner = object : TvShell.Runner {
-            override fun run(ctx: Context, cmd: String, timeoutMs: Long): String? {
-                comandos += cmd
-                return when {
-                    cmd.startsWith("cat ") -> "FILE \"Crash (Track 1).bin\" BINARY\nFILE \"Crash (Track 2).bin\" BINARY\n"
-                    falhaEm != null && cmd.contains(falhaEm!!) -> ""
-                    else -> "ok\n"
-                }
+        var falhaIniciarEm: String? = null
+        var cancelarNaPergunta = Int.MAX_VALUE
+        var congelado = false
+        var copiado = 0L; var total = 0L; var perguntas = 0; var existentes = mapOf<String, Long>()
+        override fun run(ctx: Context, cmd: String, timeoutMs: Long): String? {
+            comandos += cmd
+            return when {
+                cmd.startsWith("cat ") -> "FILE \"Crash (Track 1).bin\" BINARY\nFILE \"Crash (Track 2).bin\" BINARY\n"
+                cmd.startsWith("stat -c %s '") && !cmd.contains("||") -> tam.entries.filter { cmd.contains("'${it.key}'") }.sortedBy { cmd.indexOf("'${it.key}'") }.joinToString("\n") { it.value.toString() }
+                cmd.startsWith("[ -f ") -> (existentes.entries.firstOrNull { cmd.contains("'${it.key}'") }?.value ?: -1L).toString()
+                cmd.startsWith("mkdir") -> { copiado = 0; total = tam.entries.first { cmd.contains("'${it.key}'") }.value; perguntas = 0
+                    if (falhaIniciarEm != null && cmd.contains(falhaIniciarEm!!)) "" else "ok\n" }
+                cmd.startsWith("p=") -> { perguntas++; if (!congelado) copiado = minOf(total, copiado + total * 4 / 10)
+                    "${if (copiado < total) "run" else "fim"}\n$copiado\n" }
+                cmd.startsWith("kill") -> "ok\n"
+                cmd.startsWith("{ [") -> "ok\n"
+                else -> ""
             }
-            override fun ensure(ctx: Context, reason: String, evenIfFine: Boolean) {}
-            override fun checkAndHeal(ctx: Context, timeoutMs: Long): List<String>? = emptyList()
         }
-        try {
-            val o = "$pen/PSX/Crash.cue"
-            val d = "$pen/Android/data/com.retroarch/files/sofaly/Crash.cue"
-            assertTrue(RetroLibraryTv.copiarComAcompanhantes(ctx, o, d))
-            val copias = comandos.filter { it.startsWith("mkdir") }
-            assertEquals(3, copias.size)
-            assertTrue(copias[1], copias[1].contains("cp '$pen/PSX/Crash (Track 1).bin' '$pen/Android/data/com.retroarch/files/sofaly/Crash (Track 1).bin.sofaly-part'"))
-            assertTrue(copias[2], copias[2].contains("Crash (Track 2).bin"))
+        override fun ensure(ctx: Context, reason: String, evenIfFine: Boolean) {}
+        override fun checkAndHeal(ctx: Context, timeoutMs: Long): List<String>? = emptyList()
+    }
 
-            comandos.clear(); falhaEm = "Track 2"
-            assertFalse(RetroLibraryTv.copiarComAcompanhantes(ctx, o, d))
+    private val dest = "$pen/Android/data/com.retroarch/files/sofaly"
 
-            // Jogo de um arquivo só não lê nada: uma cópia.
-            comandos.clear(); falhaEm = null
-            assertTrue(RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/Snes/A.sfc", "$pen/Android/data/com.retroarch/files/sofaly/A.sfc"))
-            assertEquals(1, comandos.size)
-        } finally { TvShell.runner = antes }
+    private fun <T> comShell(sh: ShellFalso, bloco: () -> T): T {
+        val antes = TvShell.runner; val passo = RetroLibraryTv.passoMs
+        TvShell.runner = sh; RetroLibraryTv.passoMs = 1
+        try { return bloco() } finally { TvShell.runner = antes; RetroLibraryTv.passoMs = passo }
+    }
+
+    /** Disco com .cue: copia cue + cada arquivo citado, com progresso que só cresce e termina em 100. */
+    @Test fun cueCopiaTambemOsArquivosQueCitaComProgresso() {
+        val sh = ShellFalso(mapOf("$pen/PSX/Crash.cue" to 100L, "$pen/PSX/Crash (Track 1).bin" to 1000L, "$pen/PSX/Crash (Track 2).bin" to 900L))
+        val vistos = mutableListOf<Int>()
+        assertTrue(comShell(sh) { RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/PSX/Crash.cue", "$dest/Crash.cue", { vistos += it }) })
+        assertEquals(3, sh.comandos.count { it.startsWith("mkdir") })
+        assertTrue(sh.comandos.any { it.startsWith("mkdir") && it.contains("Crash (Track 2).bin.sofaly-part") })
+        assertEquals(3, sh.comandos.count { it.startsWith("{ [") })   // um "finalizar" por arquivo
+        assertEquals(vistos.sorted(), vistos)
+        assertEquals(100, vistos.last())
+    }
+
+    /** Cancelar no meio: para o cp, apaga o temporário e devolve false sem finalizar nada. */
+    @Test fun cancelarNoMeioParaEApagaOTemporario() {
+        val sh = ShellFalso(mapOf("$pen/Snes/A.sfc" to 1000L))
+        var n = 0
+        assertFalse(comShell(sh) { RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/Snes/A.sfc", "$dest/A.sfc", {}, { ++n > 1 }) })
+        assertTrue(sh.comandos.any { it.startsWith("kill") })
+        assertTrue(sh.comandos.none { it.startsWith("{ [") })
+    }
+
+    /** Jogo já copiado antes (mesmo tamanho): não copia de novo. */
+    @Test fun jogoJaPresenteNaoCopiaDeNovo() {
+        val sh = ShellFalso(mapOf("$pen/Snes/A.sfc" to 1000L)); sh.existentes = mapOf("$dest/A.sfc" to 1000L)
+        assertTrue(comShell(sh) { RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/Snes/A.sfc", "$dest/A.sfc") })
+        assertTrue(sh.comandos.none { it.startsWith("mkdir") })
+    }
+
+    /** Se o cp não escreve mais nada (pen puxado), a cópia é abandonada em vez de esperar para sempre. */
+    @Test fun copiaParadaEAbandonada() {
+        val sh = ShellFalso(mapOf("$pen/Snes/A.sfc" to 1000L)); sh.congelado = true
+        assertFalse(comShell(sh) { RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/Snes/A.sfc", "$dest/A.sfc") })
+        assertTrue(sh.comandos.any { it.startsWith("kill") })
+    }
+
+    /** Arquivo citado pelo cue que não existe: nada é copiado. */
+    @Test fun cueComArquivoFaltandoNaoCopiaNada() {
+        val sh = ShellFalso(mapOf("$pen/PSX/Crash.cue" to 100L, "$pen/PSX/Crash (Track 1).bin" to 1000L))
+        assertFalse(comShell(sh) { RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/PSX/Crash.cue", "$dest/Crash.cue") })
+        assertTrue(sh.comandos.none { it.startsWith("mkdir") })
     }
 }

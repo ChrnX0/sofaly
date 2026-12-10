@@ -4,6 +4,9 @@
     <string name="retro_titulo">เกมของคุณ</string>
     <string name="retro_portugues">ภาษาโปรตุเกส</string>
     <string name="retro_abrindo">กำลังเปิดใน RetroArch…</string>
+    <string name="retro_copiando">กำลังคัดลอก… %1$d%% · กดย้อนกลับเพื่อยกเลิก</string>
+    <string name="retro_cancelado">ยกเลิกการคัดลอกแล้ว</string>
+    <string name="retro_cancelando">กำลังยกเลิก…</string>
     <string name="retro_nao_abriu">RetroArch เปิดเกมนี้ไม่ได้ เปิด RetroArch หนึ่งครั้งแล้วดาวน์โหลดคอร์ %1$s</string>
     <string name="retro_sem_retroarch">ติดตั้ง RetroArch (ฟรีใน Play Store) เพื่อเล่นเกมเหล่านี้</string>
     <string name="retro_aviso_legal">Sofaly ไม่มีเกมมาให้ ใช้เกมที่คุณเป็นเจ้าของ</string>

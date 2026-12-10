@@ -4,6 +4,9 @@
     <string name="retro_titulo">Game kamu</string>
     <string name="retro_portugues">dalam bahasa Portugis</string>
     <string name="retro_abrindo">Membuka di RetroArch…</string>
+    <string name="retro_copiando">Menyalin… %1$d%% · Tekan Kembali untuk batal</string>
+    <string name="retro_cancelado">Penyalinan dibatalkan</string>
+    <string name="retro_cancelando">Membatalkan…</string>
     <string name="retro_nao_abriu">RetroArch tidak membuka game ini. Buka RetroArch sekali dan unduh core %1$s.</string>
     <string name="retro_sem_retroarch">Pasang RetroArch (gratis di Play Store) untuk memainkan game ini.</string>
     <string name="retro_aviso_legal">Sofaly tidak menyertakan game. Gunakan milikmu sendiri.</string>

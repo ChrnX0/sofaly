@@ -4,6 +4,9 @@
     <string name="retro_titulo">Dina spel</string>
     <string name="retro_portugues">på portugisiska</string>
     <string name="retro_abrindo">Öppnar i RetroArch…</string>
+    <string name="retro_copiando">Kopierar… %1$d %% · Bakåt avbryter</string>
+    <string name="retro_cancelado">Kopieringen avbröts</string>
+    <string name="retro_cancelando">Avbryter…</string>
     <string name="retro_nao_abriu">RetroArch öppnade inte det här spelet. Öppna RetroArch en gång och ladda ner kärnan %1$s.</string>
     <string name="retro_sem_retroarch">Installera RetroArch (gratis i Play Butik) för att spela de här spelen.</string>
     <string name="retro_aviso_legal">Sofaly innehåller inga spel. Använd dem du äger.</string>

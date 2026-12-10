@@ -4,6 +4,9 @@
     <string name="retro_titulo">Dine spil</string>
     <string name="retro_portugues">på portugisisk</string>
     <string name="retro_abrindo">Åbner i RetroArch…</string>
+    <string name="retro_copiando">Kopierer… %1$d%% · Tilbage afbryder</string>
+    <string name="retro_cancelado">Kopiering annulleret</string>
+    <string name="retro_cancelando">Annullerer…</string>
     <string name="retro_nao_abriu">RetroArch åbnede ikke dette spil. Åbn RetroArch én gang, og download kernen %1$s.</string>
     <string name="retro_sem_retroarch">Installer RetroArch (gratis i Play Butik) for at spille disse spil.</string>
     <string name="retro_aviso_legal">Sofaly indeholder ikke spil. Brug dem, du ejer.</string>

@@ -4,6 +4,9 @@
     <string name="retro_titulo">ألعابك</string>
     <string name="retro_portugues">بالبرتغالية</string>
     <string name="retro_abrindo">جارٍ الفتح في RetroArch…</string>
+    <string name="retro_copiando">جارٍ النسخ… %1$d%% · اضغط رجوع للإلغاء</string>
+    <string name="retro_cancelado">تم إلغاء النسخ</string>
+    <string name="retro_cancelando">جارٍ الإلغاء…</string>
     <string name="retro_nao_abriu">لم يفتح RetroArch هذه اللعبة. افتح RetroArch مرة واحدة ونزّل نواة %1$s.</string>
     <string name="retro_sem_retroarch">ثبّت RetroArch (مجانًا على متجر Play) لتلعب هذه الألعاب.</string>
     <string name="retro_aviso_legal">لا يتضمن Sofaly أي ألعاب. استخدم ألعابك.</string>
