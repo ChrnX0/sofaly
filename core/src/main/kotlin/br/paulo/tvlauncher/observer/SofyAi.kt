@@ -285,6 +285,12 @@ object SofyAiRules {
     const val CHEAP_OUTPUT_MAX = 5.0
     fun isCheap(model: String) = price(model).output <= CHEAP_OUTPUT_MAX
 
+    /**
+     * Dólares -> centavos do teto, de 0 a US$ 100 mil. Null se não for um número de verdade (NaN, infinito): NaN daria 0
+     * e 0 quer dizer "sem teto", então quem chama mantém o teto de agora em vez de apagá-lo.
+     */
+    fun centsFromUsd(usd: Double): Long? = if (usd.isFinite()) Math.round(usd.coerceIn(0.0, 100_000.0) * 100) else null
+
     /** Teto de fábrica: US$ 20 por mês, em centavos. 0 = sem teto. */
     const val DEFAULT_BUDGET_CENTS = 2_000L
     /** A partir de 80% do teto a Sofy só usa o modelo barato. */

@@ -11,11 +11,24 @@ import br.paulo.tvlauncher.observer.SofyRepair.Tool
 import br.paulo.tvlauncher.observer.SofyRepair.Type
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** O ciclo geral da Sofy: sinal -> caso -> ferramenta -> confere -> aprende, com os freios. */
 class SofyRepairTest {
+    @Test fun tetoIlegivelNaoViraSemTeto() {
+        // NaN daria Math.round(NaN) = 0, e 0 é "sem teto": número ilegível tem de manter o teto de agora (null).
+        assertNull(SofyAiRules.centsFromUsd(Double.NaN))
+        assertNull(SofyAiRules.centsFromUsd(Double.POSITIVE_INFINITY))
+        assertNull(SofyAiRules.centsFromUsd(Double.NEGATIVE_INFINITY))
+        assertEquals(2_000L, SofyAiRules.centsFromUsd(20.0))
+        assertEquals(0L, SofyAiRules.centsFromUsd(0.0))            // 0 escrito de propósito continua "sem teto"
+        assertEquals(0L, SofyAiRules.centsFromUsd(-5.0))
+        assertEquals(10_000_000L, SofyAiRules.centsFromUsd(1e9))   // limite de US$ 100 mil
+        assertEquals(1_234L, SofyAiRules.centsFromUsd(12.34))
+    }
+
     private val t0 = 1_800_000_000_000L
     private val min = 60_000L
     private fun env(now: Long = t0, idle: Boolean = false, night: Boolean = false, ai: Boolean = false, hour: Int = 0) =

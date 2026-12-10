@@ -188,7 +188,7 @@ object RetroLibrary {
     /** Duas linhas: `run` ou `fim` (o `cp` ainda existe?) e os bytes já escritos no temporário. */
     fun comandoEstado(destino: String): String {
         val pid = aspas(ARQ_PID)
-        return "p=\$(cat $pid 2>/dev/null); if [ -n \"\$p\" ] && [ -d /proc/\$p ]; then echo run; else echo fim; fi; " +
+        return "${ehOCp(destino)}p=\$(cat $pid 2>/dev/null); if [ -n \"\$p\" ] && ehcp \"\$p\"; then echo run; else echo fim; fi; " +
             "stat -c %s ${aspas(destino + SUFIXO_TEMP)} 2>/dev/null || echo 0"
     }
 
@@ -213,7 +213,18 @@ object RetroLibrary {
 
     /** Para o `cp` e apaga o temporário. */
     fun comandoCancelar(destino: String) =
-        "kill \$(cat ${aspas(ARQ_PID)} 2>/dev/null) 2>/dev/null; rm -f ${aspas(destino + SUFIXO_TEMP)} ${aspas(ARQ_PID)}; echo ok"
+        "${ehOCp(destino)}p=\$(cat ${aspas(ARQ_PID)} 2>/dev/null); ehcp \"\$p\" && kill \"\$p\" 2>/dev/null; " +
+            "rm -f ${aspas(destino + SUFIXO_TEMP)} ${aspas(ARQ_PID)}; echo ok"
+
+    /**
+     * Define no shell a função `ehcp N`: verdadeira só se o processo N é o nosso `cp` (a linha de comando dele em
+     * /proc/N/cmdline tem o temporário desta cópia como argumento). O número fica num arquivo; se o `cp` já acabou e o
+     * sistema deu o mesmo número a outro processo, nem "ainda roda" nem `kill` podem valer para ele. Número vazio ou
+     * com letra não passa (o `/proc/` + lixo nem é lido).
+     */
+    private fun ehOCp(destino: String) =
+        "ehcp() { case \"\$1\" in ''|*[!0-9]*) return 1;; esac; tr '\\0' '\\n' < /proc/\"\$1\"/cmdline 2>/dev/null | " +
+            "grep -qxF -- ${aspas(destino + SUFIXO_TEMP)}; }; "
 
     fun percentual(copiado: Long, total: Long): Int =
         if (total <= 0) 0 else (copiado.coerceIn(0, total) * 100 / total).toInt()
