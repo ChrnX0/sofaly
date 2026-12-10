@@ -3,13 +3,11 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
-import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.hardware.input.InputManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.text.format.DateUtils
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.InputDevice
@@ -25,9 +23,7 @@ import br.paulo.tvlauncher.games.TurmaDiscordTv
 import br.paulo.tvlauncher.home.CapaFoco
 import br.paulo.tvlauncher.home.CruzLogica
 import br.paulo.tvlauncher.home.SonsCruz
-import br.paulo.tvlauncher.listen.CapaOuvir
 import br.paulo.tvlauncher.listen.CruzOuvir
-import br.paulo.tvlauncher.listen.IconeOuvir
 import br.paulo.tvlauncher.network.Rede
 import br.paulo.tvlauncher.panel.QrCodigo
 import br.paulo.tvlauncher.player.OnDemandTv
@@ -53,17 +49,17 @@ class JogosActivity : Activity() {
     private lateinit var cruz: CruzOuvir
     private val ui = Handler(Looper.getMainLooper())
     internal var rede: JogosTv.Medida? = null
-    private var jogos: List<JogosTv.App> = emptyList()   // já na ordem "jogado por último primeiro"
-    private var uso: Map<String, Long> = emptyMap()
+    internal var jogos: List<JogosTv.App> = emptyList()   // já na ordem "jogado por último primeiro"
+    internal var uso: Map<String, Long> = emptyMap()
     /** Jogado nos últimos 7 dias (ms) e o jogo mais jogado. */
-    private class Semana(val ms: Long, val topo: String?)
-    private var semana: Semana? = null
+    internal class Semana(val ms: Long, val topo: String?)
+    internal var semana: Semana? = null
     internal var turma: TurmaDiscordTv.Estado? = null
     /** Jogos do pen drive (biblioteca retrô) e a última vez de cada um. Vazio = nenhuma prateleira de console. */
-    private var retro: List<RetroLibrary.Jogo> = emptyList()
+    internal var retro: List<RetroLibrary.Jogo> = emptyList()
     /** A leitura nova (shell) já chegou: a guardada, que lê depois, não a cobre. */
     private var retroRelido = false
-    private var retroUltima: Map<String, Long> = emptyMap()
+    internal var retroUltima: Map<String, Long> = emptyMap()
     internal var esperandoPc = false
     internal var focoPacote: String? = null   // voltou de mudar o grupo: o foco volta no mesmo jogo
     /** Alguém já apertou uma tecla nesta tela? Antes disso o foco é da tela (ver o 1º carregamento em [carregar]). */
@@ -72,8 +68,8 @@ class JogosActivity : Activity() {
     internal var escolhido: JogosTv.App? = null
 
     /** O que a tela desenha de cada app: o ícone e a cor dele. */
-    private class Visual(val icone: Drawable?, val cor: Int)
-    private val visuais = HashMap<String, Visual>()   // só na thread da tela
+    internal class Visual(val icone: Drawable?, val cor: Int)
+    internal val visuais = HashMap<String, Visual>()   // só na thread da tela
 
     private val ouvinteControles = object : InputManager.InputDeviceListener {
         override fun onInputDeviceAdded(id: Int) = lerControles()
@@ -82,7 +78,7 @@ class JogosActivity : Activity() {
     }
 
     /** Os controles ligados, lidos fora da thread da tela (cada um é uma chamada binder ao sistema de entrada). */
-    private var controles: List<JogosTv.Controle>? = ultimosControles   // null = ainda não lido: a prateleira não aparece (sem piscar "Parear")
+    internal var controles: List<JogosTv.Controle>? = ultimosControles   // null = ainda não lido: a prateleira não aparece (sem piscar "Parear")
 
     private fun lerControles() {
         Fundo.rodar("jogos-controles") {
@@ -232,141 +228,11 @@ class JogosActivity : Activity() {
 
     /** A lista real já chegou? Antes disso a 1ª prateleira mostra "Carregando…" (estudo global 20/11): montar com a lista
      *  vazia mostrava "Para começar" e trocava para "Jogados por último" na cara da pessoa. */
-    private var carregou = false
+    internal var carregou = false
 
-    private fun prateleiraJogos(): CruzOuvir.Prateleira {
-        val itens = ArrayList<CruzOuvir.Item>()
-        if (!carregou) return CruzOuvir.Prateleira(P_JOGOS, getString(R.string.jogos_recentes), IconeOuvir.Tipo.CONTROLE,
-            listOf(CruzOuvir.Item("carregando", getString(R.string.pp_carregando), "", icone = IconeOuvir.Tipo.CONTROLE, cor = COR_JOGAR)))
-        val pronta = (turma as? TurmaDiscordTv.Estado.Pronta)?.turma
-        for (j in jogos) {
-            val v = visuais[j.pacote]
-            // "Lucas e Mari jogando": quem da turma está neste jogo agora vai na linha de baixo.
-            val daTurma = pronta?.let { TurmaDiscord.noApp(it, j.nome) }.orEmpty()
-            val sub = listOf(subtitulo(j), if (daTurma.isEmpty()) "" else getString(R.string.turma_jogando, juntar(daTurma), j.nome))
-                .filter { it.isNotEmpty() }.joinToString("\n")
-            itens += CruzOuvir.Item(j.pacote, j.nome, sub, imagem = v?.icone, cor = v?.cor ?: COR_JOGAR,
-                monograma = CapaOuvir.iniciais(j.nome), abrir = { abrirJogo(j) }, opcoes = { escolherGrupo(j) })
-        }
-        if (jogos.isEmpty()) {
-            // Sem jogos: as sugestões, que abrem a página na Play Store.
-            for (s in Jogos.SUGESTOES.filter { !JogosTv.instalado(this, it.pacote) }.take(6)) {
-                itens += CruzOuvir.Item("loja:" + s.pacote, s.nome, nomeGrupo(s.grupo),
-                    icone = IconeOuvir.Tipo.CONTROLE, cor = COR_JOGAR, abrir = { abrirNaLoja(s.pacote) })
-            }
-        }
-        itens += CruzOuvir.Item("mais", getString(R.string.jogos_mais_jogos), getString(R.string.jogos_loja_explica),
-            icone = IconeOuvir.Tipo.ADICIONAR, abrir = { mostrarLoja() })
-        // Sem jogos instalados a prateleira é "Para começar" (as sugestões); com jogos, "Jogados por último".
-        val nome = getString(if (jogos.isEmpty()) R.string.jogos_para_comecar else R.string.jogos_recentes)
-        return CruzOuvir.Prateleira(P_JOGOS, nome, IconeOuvir.Tipo.CONTROLE, itens)
-    }
+    // As prateleiras, o cartão "Esta semana" e os textos deles (rede, grupo e tempo jogado): JogosShelves.kt.
 
-    /**
-     * Uma prateleira por console da biblioteca retrô. Capa desenhada pelo Sofaly (cor do console + iniciais): não
-     * baixamos capa de caixa (sem licença). O último item lembra que o Sofaly não traz jogos (Play: "use os seus").
-     */
-    private fun prateleirasRetro(): List<CruzOuvir.Prateleira> {
-        if (retro.isEmpty()) return emptyList()
-        val recentes = RetroLibrary.continuar(retro, retroUltima, max = 5).map { it.caminho }.toSet()
-        return RetroLibrary.porConsole(retro).map { (console, qtd) ->
-            val doConsole = retro.filter { it.console == console }
-            val ordem = doConsole.filter { it.caminho in recentes }.sortedByDescending { retroUltima[it.caminho] } +
-                doConsole.filter { it.caminho !in recentes }
-            val cor = Estilo.corCapa(console.name)   // capa desenhada do console: grafite e laranja
-            val itens = ordem.map { j ->
-                val sub = listOfNotNull(
-                    retroUltima[j.caminho]?.let { quando -> val agora = System.currentTimeMillis()
-                        // Menos de 1 min dava "Há 0 minuto" (teste 100%, 23/11/2026)
-                        if (ClockAge.of(quando, agora) < DateUtils.MINUTE_IN_MILLIS) getString(R.string.pv_agora)
-                        // abreviado como na tela inicial ("há 14 h", não "Há 14 horas"; teste 100%, 24/11/2026)
-                        else DateUtils.getRelativeTimeSpanString(quando, agora, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString() },
-                    getString(R.string.retro_portugues).takeIf { j.portugues },
-                ).joinToString(" · ")
-                CruzOuvir.Item("retro:" + j.caminho, j.nome, sub, cor = cor, monograma = CapaOuvir.iniciais(j.nome),
-                    abrir = { abrirRetro(j) })
-            } + CruzOuvir.Item("retro_aviso:" + console.name, getString(R.string.retro_aviso_legal), "", icone = IconeOuvir.Tipo.OPCOES)
-            CruzOuvir.Prateleira("retro:" + console.name,
-                console.nome + "\n" + resources.getQuantityString(R.plurals.jogos_qtd, qtd, qtd), IconeOuvir.Tipo.CONTROLE, itens)
-        }
-    }
-
-    /** OK num jogo do pen drive: sem RetroArch, a página dele na Play; com, prepara e abre (fora da thread da tela). */
-    private fun abrirRetro(j: RetroLibrary.Jogo) {
-        if (!JogosTv.instalado(this, RetroLibrary.RETROARCH)) {
-            AvisoTv.rapido(this, getString(R.string.retro_titulo), getString(R.string.retro_sem_retroarch))
-            abrirNaLoja(RetroLibrary.RETROARCH); return
-        }
-        AvisoTv.rapido(this, j.nome, getString(R.string.retro_abrindo), segundos = 3)
-        val app = applicationContext
-        Fundo.rodar("jogos-retro") {
-            val r = RetroLibraryTv.abrir(app, j)
-            runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
-                if (r == RetroLibraryTv.Resultado.ABRIU) { retroUltima = RetroLibraryTv.ultimaVez(app); montar() }
-                // Sem núcleo o RetroArch já abriu: o aviso diz o que baixar lá (vai para a frente dele).
-                else AvisoTv.rapido(app, j.nome, getString(R.string.retro_nao_abriu, j.console.nome), segundos = 8)
-            }
-        }
-    }
-
-    /** Um item por controle ligado (número do jogador na cor dele, bateria) e "Parear um controle". */
-    private fun prateleiraSofa(): CruzOuvir.Prateleira? {
-        val lidos = controles ?: return null   // 1ª leitura ainda não chegou
-        val itens = ArrayList<CruzOuvir.Item>()
-        val c = lidos.take(4)
-        for ((i, k) in c.withIndex()) {
-            val fraca = (k.bateria ?: 100) < 20   // sem leitura = não avisa (a classe mora no :system: sem smart cast)
-            val sub = getString(if (fraca) R.string.jogos_controle_carregar else R.string.jogos_controle_pronto) + (k.bateria?.let { " · $it%" } ?: "")
-            itens += CruzOuvir.Item("controle:$i:${k.nome}", k.nome, sub, cor = Estilo.corCapa("jogador${i + 1}"),
-                monograma = "${i + 1}", abrir = { parear() })
-        }
-        itens += CruzOuvir.Item("parear", getString(R.string.jogos_parear_um),
-            if (c.isEmpty()) getString(R.string.jogos_sem_controle) else "", icone = IconeOuvir.Tipo.ADICIONAR, abrir = { parear() })
-        if (c.isNotEmpty()) itens += CruzOuvir.Item("teste-controle", getString(R.string.teste_controle),
-            getString(R.string.teste_controle_sub), icone = IconeOuvir.Tipo.CONTROLE, cor = COR_JOGAR, abrir = { testarControle() })
-        return CruzOuvir.Prateleira(P_SOFA, getString(R.string.jogos_no_sofa), IconeOuvir.Tipo.SOFA, itens)
-    }
-
-    private fun prateleiraOpcoes(): CruzOuvir.Prateleira {
-        val m = rede
-        val itens = listOf(
-            CruzOuvir.Item("rede", getString(R.string.jogos_testar_rede), m?.let { textoRede(it) } ?: getString(R.string.jogos_medindo),
-                icone = IconeOuvir.Tipo.REDE, abrir = { testarRede(avisar = true) }),
-            CruzOuvir.Item("pc", getString(R.string.jogos_jogar_pc), getString(R.string.jogos_desc_pc),
-                icone = IconeOuvir.Tipo.PC, abrir = { jogarNoPc(escolhido?.takeIf { it.grupo == Jogos.Grupo.PC }?.pacote) }),
-            CruzOuvir.Item("baixar", getString(R.string.jogos_baixar), getString(R.string.jogos_loja_explica),
-                icone = IconeOuvir.Tipo.ADICIONAR, abrir = { mostrarLoja() }),
-            CruzOuvir.Item("escolher", getString(R.string.jogos_escolher), getString(R.string.jogos_escolher_sub),
-                icone = IconeOuvir.Tipo.OPCOES, abrir = {
-                    startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_JOGOS))
-                }),
-        )
-        return CruzOuvir.Prateleira(P_OPCOES, getString(R.string.jogos_mais_opcoes), IconeOuvir.Tipo.OPCOES, itens)
-    }
-
-    /** Cartão de cima à direita: ESTA SEMANA, a rede e quanto se jogou (o "—" de antes virou frase). */
-    private fun cartaoSemana(): CruzOuvir.Tocando {
-        val m = rede
-        val titulo = if (m == null) getString(R.string.jogos_chip_medindo) else getString(when (m.rede) {
-            Jogos.Rede.BOA -> R.string.jogos_chip_boa
-            Jogos.Rede.OK -> R.string.jogos_chip_ok
-            Jogos.Rede.FRACA -> R.string.jogos_chip_fraca
-            Jogos.Rede.SEM -> R.string.jogos_chip_sem
-        }) // sem "· 16 ms": número de rede é jargão para quem joga no sofá (crítica de design 19/11/2026)
-        val sem = semana
-        val linhas = listOfNotNull(
-            sem?.ms?.takeIf { it > 0 }?.let { duracao(it) + " · " + getString(R.string.jogos_semana_jogado) },
-            sem?.topo?.takeIf { (sem.ms) > 0 }?.let { getString(R.string.jogos_semana_mais) + ": " + it },
-        ).joinToString("\n")
-        // pausado = true só deixa o rótulo em cinza: é um estado, não algo tocando, e laranja é só marca e seleção
-        // (passada de design das telas raras, 03/12/2026).
-        return CruzOuvir.Tocando(titulo, linhas, "", COR_JOGAR, "", false, null, null, true,
-            // O rótulo diz o que está embaixo: "ESTA SEMANA" só quando há horas jogadas; senão o cartão é só a rede.
-            aoVivo = getString(if (linhas.isNotEmpty()) R.string.jogos_semana else R.string.cfg_sec_rede))
-    }
-
-    private fun parear() {
+    internal fun parear() {
         if (!JogosTv.abrirPareamento(this)) AvisoTv.rapido(this, getString(R.string.jogos_parear), getString(R.string.jogos_parear_falhou))
     }
 
@@ -387,14 +253,7 @@ class JogosActivity : Activity() {
             .setPositiveButton(android.R.string.ok, null).show()
     }
 
-    private fun textoRede(m: JogosTv.Medida): String = getString(when (m.rede) {
-        Jogos.Rede.BOA -> R.string.jogos_rede_boa
-        Jogos.Rede.OK -> R.string.jogos_rede_ok
-        Jogos.Rede.FRACA -> R.string.jogos_rede_fraca
-        Jogos.Rede.SEM -> R.string.jogos_rede_sem
-    }) + (m.ms?.let { " ($it ms)" } ?: "")
-
-    private fun testarRede(avisar: Boolean = false) {
+    internal fun testarRede(avisar: Boolean = false) {
         rede = null
         montar()
         Fundo.rodar("jogos-rede") {
@@ -414,29 +273,11 @@ class JogosActivity : Activity() {
         Jogos.Grupo.TV -> R.string.jogos_grupo_tv
     })
 
-    /** "Na nuvem · hoje". */
-    private fun subtitulo(j: JogosTv.App): String {
-        val quando = uso[j.pacote]?.takeIf { it > 0 }?.let {
-            DateUtils.getRelativeTimeSpanString(it, System.currentTimeMillis(), DateUtils.DAY_IN_MILLIS).toString().lowercase()
-        }
-        return listOfNotNull(nomeGrupo(j.grupo), quando).joinToString(" · ")
-    }
-
     internal fun juntar(nomes: List<String>): String = when (nomes.size) {
         0 -> ""
         1 -> nomes[0]
         2 -> getString(R.string.turma_dois, nomes[0], nomes[1])
         else -> getString(R.string.turma_e_mais, nomes[0], nomes.size - 1)
-    }
-
-    /** "3 h 20 min" / "45 min" / "menos de 1 min". */
-    private fun duracao(ms: Long): String {
-        val min = ms / 60_000
-        return when {
-            min < 1 -> getString(R.string.jogos_menos_de_1_min)
-            min < 60 -> getString(R.string.jogos_min, min)
-            else -> getString(R.string.jogos_h_min, min / 60, min % 60)
-        }
     }
 
     /** Hora (ms) de cada sinal do analógico durante o "teste do controle"; null = teste desligado. */
@@ -468,12 +309,12 @@ class JogosActivity : Activity() {
     companion object {
         /** Última leitura de controles (vale enquanto o processo vive): a tela reaberta já nasce com ela. */
         @Volatile private var ultimosControles: List<JogosTv.Controle>? = null
-        private const val P_JOGOS = "jogos"
-        private const val P_SOFA = "sofa"
+        internal const val P_JOGOS = "jogos"
+        internal const val P_SOFA = "sofa"
         internal const val P_TURMA = "turma"
-        private const val P_OPCOES = "opcoes"
+        internal const val P_OPCOES = "opcoes"
         /** O quadro sem foto (grafite): o violeta do Jogar saiu com o padrão único (27/11/2026, só a paleta). */
-        private const val COR_JOGAR = Estilo.GRAFITE_QUADRO
+        internal const val COR_JOGAR = Estilo.GRAFITE_QUADRO
         // Avatares: tons claros, nenhum rosado (o dono detesta rosa).
     }
 }

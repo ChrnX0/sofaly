@@ -215,6 +215,8 @@ object TunelTailscale {
         }
         // Degrau 4: Sessão junto / Continuar em outra TV precisam só da lista de TVs da conta (sem o painel na rede).
         if (EntreTvs.ligado(app)) env["TUNEL_PARES"] = "1"
+        // Perfil de CPU do túnel sob pedido do adb (tunel/main.go, vigiarPedidoDePerfil): a pasta diag, onde o adb escreve.
+        app.getExternalFilesDir(null)?.let { env["TUNEL_DIAG"] = java.io.File(it, "diag").apply { mkdirs() }.absolutePath }
         val p = pb.start()
         // mcp-10: publica o processo sob a MESMA trava de ajustar/esquecer e confere de novo. Se o MCP foi desligado
         // enquanto o programa subia, o destroy deles pegou "processo" ainda nulo; sem esta conferência o túnel ficava
