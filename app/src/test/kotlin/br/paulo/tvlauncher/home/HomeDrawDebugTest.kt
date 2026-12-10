@@ -44,4 +44,11 @@ class HomeDrawDebugTest {
         assertEquals(setOf("camada_fora"), HomeDrawDebug.ler("camada_fora", HomeDrawDebug.REDUCOES))
         assertEquals(emptySet<String>(), HomeDrawDebug.ler("camada_fora"))
     }
+
+    /** As reduções da rolagem ◀▶ (10/12/2026) são reduções, não peças. */
+    @Test fun reducoesDaRolagem() {
+        assertEquals(setOf("sem_paralaxe", "capa_sem_zoom", "camada_nomes"),
+            HomeDrawDebug.ler("sem_paralaxe,capa_sem_zoom,camada_nomes", HomeDrawDebug.REDUCOES))
+        assertEquals(emptySet<String>(), HomeDrawDebug.ler("camada_nomes"))
+    }
 }

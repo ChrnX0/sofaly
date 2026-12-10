@@ -27,6 +27,7 @@ internal fun MainActivity.teclaEngolida(e: KeyEvent): Boolean {
 /** Paralaxe: a arte anda [CruzOnda3.PARALAXE_DP] para o lado oposto da tecla e volta devagar. */
 internal fun MainActivity.deslizarArte(t: CruzLogica.Tecla) {
     if (!capaPronta || capa.desligada || !CruzOnda3.ligado(this, CruzOnda3.CHAVE_PARALAXE)) return
+    if ("sem_paralaxe" in HomeDrawDebug.reducoes) return   // redução A/B da rolagem ◀▶ (HomeDrawDebug)
     if (android.provider.Settings.Global.getFloat(contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f) return
     val (x, y) = CruzOnda3.paralaxe(t)
     if (x == 0 && y == 0) return

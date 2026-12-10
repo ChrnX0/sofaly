@@ -82,6 +82,7 @@ class CapaFoco(ctx: Context) : View(ctx) {
     }
 
     private fun movimentar(sim: Boolean) {
+        if (sim && "capa_sem_zoom" in HomeDrawDebug.reducoes) return   // redução A/B da rolagem (HomeDrawDebug)
         if (sim == zoom.isStarted) return
         if (sim) { pivotX = width.toFloat(); pivotY = 0f; zoom.start() }
         else { zoom.cancel(); scaleX = escalaBase; scaleY = escalaBase }

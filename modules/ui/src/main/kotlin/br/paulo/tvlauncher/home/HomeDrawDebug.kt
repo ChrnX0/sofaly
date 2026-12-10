@@ -80,10 +80,24 @@ object HomeDrawDebug {
      *   redesenha as letras deles (com a sombra de 8 dp de desfoque) a cada quadro. Na camada, letras e sombra são
      *   desenhadas uma vez (de novo só quando o texto muda: o relógio, uma vez por minuto) e cada quadro só cola a textura.
      *   Mesma cara. Custo: uma textura do tamanho de cada texto.
+     *
+     * Rolagem ◀▶ (10/12/2026; Sala: 10,9% de quadros lentos, p90 24 ms, quase tudo desenho na RenderThread). A cada passo
+     * a capa de tela cheia anda (paralaxe), esmaece e, nos cards de Assistir, cresce sem parar; com ela, cada quadro refaz
+     * a tela inteira, e os textos da linha e dos cards (sombra de 10 dp de desfoque) são redesenhados mesmo parados:
+     * - sem_paralaxe: a capa não anda 8 dp a cada ◀▶ (HomeAmbient.deslizarArte). Muda a cara (sem o leve deslize): só para
+     *   medir quanto os 450 ms de capa andando custam;
+     * - capa_sem_zoom: a cena dos cards de Assistir para de crescer (CapaFoco). Muda a cara: mede o zoom de 14 s, que pede
+     *   quadro sem fim enquanto o card tem o foco;
+     * - camada_nomes: cada texto visível DENTRO do StripLayer (nome e descrição do mundo, nome debaixo de cada card) vira
+     *   camada de hardware, como o camada_fora faz com os de fora. Nos ◀▶ esses nomes só andam e esmaecem: na camada, mover
+     *   e esmaecer não redesenham as letras. Mesma cara. A descrição longa que rola sozinha refaz a camada a cada quadro
+     *   (igual a hoje, mais a cópia da textura).
+     * O esmaecer da capa já tem teste próprio: HOME_TESTE --ez capaAnima false (TesteHome).
      */
-    val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora")   // fundo_opaco virou padrão (04/12/2026)
+    val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora",
+        "sem_paralaxe", "capa_sem_zoom", "camada_nomes")   // fundo_opaco virou padrão (04/12/2026)
 
-    private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada")
+    private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom")
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
@@ -150,7 +164,8 @@ object HomeDrawDebug {
                 if (banner != null) { val quer = banner.visibility == View.VISIBLE; if (v.clipToOutline != quer) v.clipToOutline = quer }
             }
             // camada_fora: só os textos à mostra (um escondido por alpha 0 ou pai oculto não ganha textura à toa)
-            if ("camada_fora" in r && strip == null && v is TextView) {
+            // camada_nomes: o mesmo para os textos de dentro da linha (StripLayer)
+            if (v is TextView && (("camada_fora" in r && strip == null) || ("camada_nomes" in r && strip != null))) {
                 val quer = if (v.isShown && v.alpha > 0f) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE
                 if (v.layerType != quer) v.setLayerType(quer, null)
             }
