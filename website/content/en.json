@@ -56,7 +56,7 @@
       ]
     },
     "mock": {
-      "weather": "77° · Partly cloudy",
+      "weather": "25° · Partly cloudy",
       "day": "Wednesday",
       "date": "November 18",
       "watch_items": [
