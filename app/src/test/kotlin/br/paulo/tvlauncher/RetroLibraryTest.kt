@@ -105,6 +105,20 @@ class RetroLibraryTest {
         assertTrue(c, c.contains("kill") && c.contains("rm -f '/b/x.sfc.sofaly-part'"))
     }
 
+    @Test fun soMataEDizQueRodaSeOProcessoForOCpDestaCopia() {
+        // O número do processo fica num arquivo: se o cp acabou e outro processo ficou com o número, nada vale para ele.
+        val cancelar = RetroLibrary.comandoCancelar("/b/x.sfc")
+        val estado = RetroLibrary.comandoEstado("/b/x.sfc")
+        for (c in listOf(cancelar, estado)) {
+            assertTrue(c, c.contains("/proc/\"\$1\"/cmdline"))
+            assertTrue("compara com o temporário desta cópia", c.contains("grep -qxF -- '/b/x.sfc.sofaly-part'"))
+            assertTrue("número só com dígitos", c.contains("''|*[!0-9]*) return 1"))
+        }
+        assertTrue(cancelar, cancelar.indexOf("ehcp \"\$p\" && kill") > cancelar.indexOf("ehcp() {"))
+        assertFalse("sem kill solto", cancelar.contains("kill \$(cat"))
+        assertFalse("não basta existir /proc/N", estado.contains("-d /proc/"))
+    }
+
     @Test fun lerEstadoETamanhosEPercentual() {
         val e = RetroLibrary.lerEstado("run\r\n1234\r\n")!!
         assertTrue(e.rodando); assertEquals(1234L, e.copiado)

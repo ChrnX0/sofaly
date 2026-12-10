@@ -44,7 +44,9 @@ internal fun PainelWeb.sofyAiMudar(req: Requisicao, ip: String): Resposta {
     val pronto = br.paulo.tvlauncher.observer.SofyAi.save(app, o.optString("provider"), o.optString("base"), o.optString("model"),
         if (o.has("key")) o.optString("key") else null, slot, if (o.has("model_review")) o.optString("model_review") else null)
     // Teto do mês em dólares (0 = sem teto); chega em dólares e vira centavos.
-    if (o.has("budget_usd")) br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(app, Math.round(o.optDouble("budget_usd", 0.0).coerceIn(0.0, 100_000.0) * 100))
+    // Número ilegível (NaN, infinito) não muda nada: NaN viraria 0 = "sem teto" (SofyAiRules.centsFromUsd).
+    if (o.has("budget_usd")) br.paulo.tvlauncher.observer.SofyAiRules.centsFromUsd(o.optDouble("budget_usd", 0.0))
+        ?.let { br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(app, it) }
     PainelArmazem.registrar(app, ip, if (slot.isEmpty()) "IA da Sofy" else "IA reserva da Sofy", o.optString("provider").ifEmpty { "nenhuma" })
     return json(200, JSONObject().put("ok", true).put("ready", pronto))
 }

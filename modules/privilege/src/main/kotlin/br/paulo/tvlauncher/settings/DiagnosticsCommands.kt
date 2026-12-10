@@ -68,7 +68,7 @@ internal object DiagnosticsCommands {
         "sofy_ai" -> {
             // --es budget_usd 20: teto do mês em dólares (0 = sem teto; vazio ou ilegível = o de fábrica, US$ 20).
             if (i.hasExtra("budget_usd")) br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(ctx,
-                i.getStringExtra("budget_usd")?.trim()?.replace(',', '.')?.toDoubleOrNull()?.let { Math.round(it.coerceIn(0.0, 100_000.0) * 100) }
+                i.getStringExtra("budget_usd")?.trim()?.replace(',', '.')?.toDoubleOrNull()?.let { br.paulo.tvlauncher.observer.SofyAiRules.centsFromUsd(it) }
                     ?: br.paulo.tvlauncher.observer.SofyAi.DEFAULT_BUDGET_CENTS)
             // --ez backup true: grava a IA RESERVA; --es model_review nome: modelo da revisão das telas.
             val slot = if (i.getBooleanExtra("backup", false)) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
