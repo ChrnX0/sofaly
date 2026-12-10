@@ -1641,3 +1641,14 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   #abaControle .teclas > button { min-height: 56px; font-size: 16px; }
   #abaControle .tela-tv { margin-bottom: 16px; }
 }
+
+/* Painel UX v5 (10/12/2026): páginas de Configurações em duas colunas no computador largo.
+   Porquê: a 1920 px cada cartão esticava até ~1500 px, com frases de 180 letras (difíceis de ler) e a tela cheia de rolagem.
+   Para quê: ler menos rolando, ver duas áreas lado a lado (Gestalt: proximidade; Miller: blocos curtos).
+   Como: colunas CSS; o cabeçalho ocupa as duas e nenhum cartão se parte no meio. Abaixo de 1500 px nada muda.
+   Relaciona-se com: .cartao e .cabeca-pagina; a ordem do Tab continua a do HTML. */
+@media (min-width: 1500px) {
+  .pagina-ajustes { column-count: 2; column-gap: 24px; }
+  .pagina-ajustes > .cabeca-pagina { column-span: all; }
+  .pagina-ajustes > * { break-inside: avoid; }
+}
