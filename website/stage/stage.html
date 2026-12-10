@@ -276,7 +276,7 @@ const W={
   listen:{n:'Listen',c:'#45C2B1',isl:['Now playing','Radio · by name or country'],bg:['88%','55%',1.3],tint:'rgba(69,194,177,.20)',sofy:{x:.76,t:'Sleep sounds',d:'White, pink or brown noise made on the TV itself, no internet needed. It fades out slowly when the timer ends.'}},
   play:{n:'Play',c:'#8E92FA',isl:['Controller connected','3 cloud games'],bg:['30%','30%',1.45],tint:'rgba(142,146,250,.20)',sofy:{x:.88,t:'Ready to play',d:'3 cloud games · controller connected. No pairing dance.'}},
   apps:{n:'Apps',c:'#9CD27E',isl:['Your 8 favorites','All the others are one click away'],bg:['70%','70%',1.35],tint:'rgba(156,210,126,.18)',sofy:{x:.78,t:'Grandparents too',d:'Large text, an easy screen that says the app’s name, high contrast and the screen reader.'}},
-  rest:{n:'House',c:'#6FC3B2',isl:['Wednesday','77° · Partly cloudy'],bg:['50%','40%',1.1],tint:'rgba(111,195,178,.16)',sofy:{x:.86,t:'A rest screen worth seeing',d:'The wallpaper stays with the island, then dims slowly until the TV sleeps.'}}
+  rest:{n:'House',c:'#6FC3B2',isl:['Wednesday','25° · Partly cloudy'],bg:['50%','40%',1.1],tint:'rgba(111,195,178,.16)',sofy:{x:.86,t:'A rest screen worth seeing',d:'The wallpaper stays with the island, then dims slowly until the TV sleeps.'}}
 };
 const ORDER=Object.keys(W),N=ORDER.length;
 const $=id=>document.getElementById(id);
@@ -414,8 +414,10 @@ function setBg(k){const [x,y,s]=W[k].bg;root.setProperty('--bx',x);root.setPrope
 const isl=$('island'),inn=$('islandIn');
 function clock(){const d=new Date(),p=n=>String(n).padStart(2,'0');return '<span class="clk"><b>'+p(d.getHours())+'</b> : '+p(d.getMinutes())+'</span>'}
 const WK=['home','watch','listen','play','apps','rest'];
+/* °C por padrão; °F só onde o país usa (US, BS, BZ, KY, LR, PW) */
+function temp(){let r='';try{r=((navigator.languages&&navigator.languages[0])||navigator.language||'').split('-')[1]||''}catch(e){}return /^(US|BS|BZ|KY|LR|PW)$/i.test(r)?'77°':'25°'}
 function wday(){try{const s=new Date(2024,0,3).toLocaleDateString(LANG,{weekday:'long'});return s.charAt(0).toUpperCase()+s.slice(1)}catch(e){return 'Wednesday'}}
-function islTxt(k){switch(k){case 'watch':return [TX('cont'),TX('ep')];case 'listen':return [TX('nowp'),TX('radio')];case 'play':return [TX('ctrl'),TX('games')];case 'apps':return [TX('fav'),TX('others')];case 'rest':return [wday(),'77° · '+TX('partly')]}return null}
+function islTxt(k){switch(k){case 'watch':return [TX('cont'),TX('ep')];case 'listen':return [TX('nowp'),TX('radio')];case 'play':return [TX('ctrl'),TX('games')];case 'apps':return [TX('fav'),TX('others')];case 'rest':return [wday(),temp()+' · '+TX('partly')]}return null}
 function islandHTML(k){const w=W[k],it=islTxt(k);
   if(!it)return '<i class="dot"></i><span>'+TX('slogan')+'</span><i class="sep"></i>'+clock();
   return '<i class="dot"></i><span>'+it[0]+'</span><i class="sep"></i><span class="d">'+it[1]+'</span><i class="sep"></i>'+clock()}
