@@ -1264,7 +1264,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Parear com a TV":"Par med tv'et",
 "Na TV, ligue \"Depuração sem fio\" e entre em \"Parear dispositivo com código\". A TV lê o código sozinha.":"Slå „Trådløs fejlretning“ til på tv'et, og åbn „Par enhed med parringskode“. Tv'et læser selv koden.",
 "Dono do aparelho (opcional)":"Enhedsejer (valgfrit)",
-"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Vælg „Gør launcheren til enhedsejer“ på tv'et, og bekræft. Google-kontoen bliver.",
+"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Vælg „Gør Sofaly til enhedens ejer“ på tv'et, og bekræft. Google-kontoen bliver.",
 "Abriu na TV. Use o controle.":"Åbnet på tv'et. Brug fjernbetjeningen.",
 "passo desconhecido":"ukendt trin",
 "ligue antes as teclas do controle (passo 1)":"slå fjernbetjeningens taster til først (trin 1)",
