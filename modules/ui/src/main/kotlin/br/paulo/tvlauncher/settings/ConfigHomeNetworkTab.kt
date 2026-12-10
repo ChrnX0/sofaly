@@ -48,7 +48,7 @@ internal fun ConfigLauncherActivity.vpnAtiva(): Boolean = try {
 internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
     secao(c, getString(R.string.cl_aba_rede))
     // Se o DNS fixo caiu e o launcher voltou para o automático (Dns.voltarAoAutomaticoSeQuebrado), avisa aqui.
-    val caiu = Dns.servidorQueCaiu(this)
+    val caiu = Dns.nomeDoServidorQueCaiu(this)
     c.addView(linha(getString(R.string.cfg_dns), Dns.rotulo(this) + (if (caiu != null) getString(R.string.cfg_dns_caiu, caiu) else ""), seta = true) {
         startActivity(Intent(this, DnsActivity::class.java))
     }, lp())
