@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">تعذّر التغيير (Device Owner غير نشط؟)</string>
     <string name="cfg_sec_ligado">ما هو مفعّل — %1$s</string>
     <string name="cfg_ligado">مفعّل</string>
-    <string name="cfg_so_pc">" · فقط بكمبيوتر (adb)"</string>
+    <string name="cfg_so_pc">" · فقط بكمبيوتر"</string>
     <string name="cfg_perm_fixas">أذونات ثابتة ممنوحة</string>
     <string name="cfg_shell_estado">الصدفة الخاصة</string>
     <string name="cfg_shell_pareado">مقترن: Sofaly يعيد الاتصال وحده عبر تصحيح الأخطاء اللاسلكي</string>
@@ -865,7 +865,7 @@
     <string name="ver_nao">لا</string>
     <string name="ver_respondido_sim">الإجابة «نعم»</string>
     <string name="ver_respondido_nao">الإجابة «لا»</string>
-    <string name="atu_migracao_disponivel">الإصدار %1$d: جاهز لنقل هذا التلفاز إلى التطبيق الجديد (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">الإصدار %1$d: جاهز لنقل هذا التلفاز إلى التطبيق الجديد</string>
     <string name="atu_migracao_instalando">جارٍ تثبيت التطبيق الجديد (%1$d)؛ ثم يتولى هذا التلفاز بكل الإعدادات</string>
     <string name="dns_nota_familia">العائلة، يحظر مواقع البالغين</string>
     <string name="dns_nota_malware">يحظر البرامج الضارة</string>

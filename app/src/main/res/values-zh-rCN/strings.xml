@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">无法更改（设备所有者未启用？）</string>
     <string name="cfg_sec_ligado">已开启的功能 — %1$s</string>
     <string name="cfg_ligado">开</string>
-    <string name="cfg_so_pc">" · 仅能用电脑（adb）"</string>
+    <string name="cfg_so_pc">" · 仅能用电脑"</string>
     <string name="cfg_perm_fixas">已授予固定权限</string>
     <string name="cfg_shell_estado">自有 Shell</string>
     <string name="cfg_shell_pareado">已配对：Sofaly 会通过无线调试自动重新连接</string>
@@ -850,7 +850,7 @@
     <string name="ver_nao">否</string>
     <string name="ver_respondido_sim">已回答“是”</string>
     <string name="ver_respondido_nao">已回答“否”</string>
-    <string name="atu_migracao_disponivel">版本 %1$d：可以将这台电视迁移到新应用 (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">版本 %1$d：可以将这台电视迁移到新应用</string>
     <string name="atu_migracao_instalando">正在安装新应用 (%1$d)；之后它将带着所有设置接管这台电视</string>
     <string name="dns_nota_familia">家庭，拦截成人网站</string>
     <string name="dns_nota_malware">拦截恶意软件</string>

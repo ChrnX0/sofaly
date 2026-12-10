@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">não consegui mudar (Device Owner inativo?)</string>
     <string name="cfg_sec_ligado">O que está ligado — %1$s</string>
     <string name="cfg_ligado">ligado</string>
-    <string name="cfg_so_pc">" · só com computador (adb)"</string>
+    <string name="cfg_so_pc">" · só com computador"</string>
     <string name="cfg_perm_fixas">Permissões fixas concedidas</string>
     <string name="cfg_shell_estado">Shell próprio</string>
     <string name="cfg_shell_pareado">já pareado: o Sofaly se reconecta sozinho pela Depuração sem fio</string>
@@ -926,6 +926,6 @@
     <string name="lg_ritmo">demasiados inícios de sessão seguidos; aguarde um minuto</string>
     <string name="lg_recusou">o Google recusou (%1$s): confira o id e o segredo do cliente</string>
     <string name="lg_erro_google">erro ao falar com o Google</string>
-    <string name="atu_migracao_disponivel">versão %1$d: pronta para passar esta TV para a nova app (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versão %1$d: pronta para passar esta TV para a nova app</string>
     <string name="atu_migracao_instalando">a instalar a nova app (%1$d); depois ela assume esta TV com todas as definições</string>
 </resources>

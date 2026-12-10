@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">не вдалося змінити (Device Owner неактивний?)</string>
     <string name="cfg_sec_ligado">Що ввімкнено — %1$s</string>
     <string name="cfg_ligado">увімк.</string>
-    <string name="cfg_so_pc">" · лише з комп\'ютера (adb)"</string>
+    <string name="cfg_so_pc">" · лише з комп\'ютера"</string>
     <string name="cfg_perm_fixas">Надано постійні дозволи</string>
     <string name="cfg_shell_estado">Власна оболонка</string>
     <string name="cfg_shell_pareado">сполучено: Sofaly сам перепідключається через бездротове налагодження</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: інший пакет (%2$s)</string>
     <string name="atu_versao">Release %1$d: версія APK (%2$d) не збігається з тегом</string>
     <string name="atu_chave">На GitHub є версія %1$d, але її підписано іншим ключем, який цей телевізор не приймає: цей телевізор оновлюється з ПК</string>
-    <string name="atu_migracao_disponivel">версія %1$d: готово перевести цей телевізор на новий застосунок (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">версія %1$d: готово перевести цей телевізор на новий застосунок</string>
     <string name="atu_migracao_instalando">встановлюється новий застосунок (%1$d); потім він бере цей телевізор з усіма налаштуваннями</string>
     <string name="atu_disponivel">версія %1$d готова до встановлення (встановлено %2$d)</string>
     <string name="atu_trocou">версія змінилася після останньої перевірки</string>

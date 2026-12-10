@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">nepodařilo se změnit (Device Owner neaktivní?)</string>
     <string name="cfg_sec_ligado">Co běží — %1$s</string>
     <string name="cfg_ligado">zapnuto</string>
-    <string name="cfg_so_pc">" · jen s počítačem (adb)"</string>
+    <string name="cfg_so_pc">" · jen s počítačem"</string>
     <string name="cfg_perm_fixas">Pevná oprávnění udělena</string>
     <string name="cfg_shell_estado">Vlastní shell</string>
     <string name="cfg_shell_pareado">spárováno: Sofaly se sám znovu připojuje přes Bezdrátové ladění</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: jiný balíček (%2$s)</string>
     <string name="atu_versao">Release %1$d: verze APK (%2$d) neodpovídá značce</string>
     <string name="atu_chave">GitHub má verzi %1$d, ale je podepsána jiným klíčem, který tento televizor nepřijímá: tento televizor se aktualizuje z PC</string>
-    <string name="atu_migracao_disponivel">verze %1$d: připraveno přesunout tento televizor do nové aplikace (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">verze %1$d: připraveno přesunout tento televizor do nové aplikace</string>
     <string name="atu_migracao_instalando">instaluje se nová aplikace (%1$d); pak převezme tento televizor se všemi nastaveními</string>
     <string name="atu_disponivel">verze %1$d připravena k instalaci (nainstalováno %2$d)</string>
     <string name="atu_trocou">verze se od poslední kontroly změnila</string>

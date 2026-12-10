@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">बदला नहीं जा सका (डिवाइस ओनर निष्क्रिय?)</string>
     <string name="cfg_sec_ligado">क्या चालू है — %1$s</string>
     <string name="cfg_ligado">चालू</string>
-    <string name="cfg_so_pc">" · सिर्फ़ कंप्यूटर (adb) से"</string>
+    <string name="cfg_so_pc">" · सिर्फ़ कंप्यूटर से"</string>
     <string name="cfg_perm_fixas">स्थायी अनुमतियाँ दी गईं</string>
     <string name="cfg_shell_estado">अपना शेल</string>
     <string name="cfg_shell_pareado">पेयर किया हुआ: Sofaly वायरलेस डीबगिंग से अपने-आप फिर जुड़ता है</string>
@@ -853,7 +853,7 @@
     <string name="ver_nao">नहीं</string>
     <string name="ver_respondido_sim">जवाब “हाँ”</string>
     <string name="ver_respondido_nao">जवाब “नहीं”</string>
-    <string name="atu_migracao_disponivel">संस्करण %1$d: इस टीवी को नए ऐप (tv.sofaly.launcher) पर ले जाने के लिए तैयार</string>
+    <string name="atu_migracao_disponivel">संस्करण %1$d: इस टीवी को नए ऐप पर ले जाने के लिए तैयार</string>
     <string name="atu_migracao_instalando">नया ऐप इंस्टॉल हो रहा है (%1$d); फिर यह सभी सेटिंग्स के साथ इस टीवी को संभालेगा</string>
     <string name="dns_nota_familia">परिवार, वयस्क साइटें रोकता है</string>
     <string name="dns_nota_malware">मैलवेयर रोकता है</string>

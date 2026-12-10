@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">ei voitu muuttaa (Device Owner ei aktiivinen?)</string>
     <string name="cfg_sec_ligado">Mitä on päällä – %1$s</string>
     <string name="cfg_ligado">päällä</string>
-    <string name="cfg_so_pc">" · vain tietokoneella (adb)"</string>
+    <string name="cfg_so_pc">" · vain tietokoneella"</string>
     <string name="cfg_perm_fixas">Kiinteät käyttöoikeudet myönnetty</string>
     <string name="cfg_shell_estado">Oma komentotulkki</string>
     <string name="cfg_shell_pareado">paritettu: Sofaly yhdistää itse uudelleen langattoman virheenkorjauksen kautta</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: eri paketti (%2$s)</string>
     <string name="atu_versao">Release %1$d: APK:n versio (%2$d) ei vastaa tagia</string>
     <string name="atu_chave">GitHubissa on versio %1$d, mutta se on allekirjoitettu toisella avaimella, jota tämä TV ei hyväksy: tämä TV päivitetään PC:ltä</string>
-    <string name="atu_migracao_disponivel">versio %1$d: valmis siirtämään tämän TV:n uuteen sovellukseen (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versio %1$d: valmis siirtämään tämän TV:n uuteen sovellukseen</string>
     <string name="atu_migracao_instalando">asennetaan uusi sovellus (%1$d); se ottaa sitten tämän TV:n hallintaansa kaikkine asetuksineen</string>
     <string name="atu_disponivel">versio %1$d valmis asennettavaksi (asennettu %2$d)</string>
     <string name="atu_trocou">versio muuttui viime tarkistuksen jälkeen</string>

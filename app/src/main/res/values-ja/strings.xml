@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">変更できませんでした（デバイスオーナーが無効？）</string>
     <string name="cfg_sec_ligado">オンになっている機能 — %1$s</string>
     <string name="cfg_ligado">オン</string>
-    <string name="cfg_so_pc">" · パソコン（adb）が必要"</string>
+    <string name="cfg_so_pc">" · パソコンが必要"</string>
     <string name="cfg_perm_fixas">固定権限を付与済み</string>
     <string name="cfg_shell_estado">専用シェル</string>
     <string name="cfg_shell_pareado">ペアリング済み: Sofaly がワイヤレスデバッグで自動的に再接続します</string>
@@ -850,7 +850,7 @@
     <string name="ver_nao">いいえ</string>
     <string name="ver_respondido_sim">「はい」と回答</string>
     <string name="ver_respondido_nao">「いいえ」と回答</string>
-    <string name="atu_migracao_disponivel">バージョン %1$d: このテレビを新しいアプリ (tv.sofaly.launcher) に移行する準備ができました</string>
+    <string name="atu_migracao_disponivel">バージョン %1$d: このテレビを新しいアプリに移行する準備ができました</string>
     <string name="atu_migracao_instalando">新しいアプリをインストール中 (%1$d)。その後、すべての設定とともにこのテレビを引き継ぎます</string>
     <string name="dns_nota_familia">ファミリー、成人向けサイトをブロック</string>
     <string name="dns_nota_malware">マルウェアをブロック</string>

@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">konnte nicht ändern (Device Owner inaktiv?)</string>
     <string name="cfg_sec_ligado">Was aktiv ist – %1$s</string>
     <string name="cfg_ligado">an</string>
-    <string name="cfg_so_pc">" · nur mit einem Computer (adb)"</string>
+    <string name="cfg_so_pc">" · nur mit einem Computer"</string>
     <string name="cfg_perm_fixas">Feste Berechtigungen erteilt</string>
     <string name="cfg_shell_estado">Eigene Shell</string>
     <string name="cfg_shell_pareado">gekoppelt: Sofaly verbindet sich über kabelloses Debugging von selbst neu</string>
@@ -853,7 +853,7 @@
     <string name="ver_nao">Nein</string>
     <string name="ver_respondido_sim">mit „Ja“ beantwortet</string>
     <string name="ver_respondido_nao">mit „Nein“ beantwortet</string>
-    <string name="atu_migracao_disponivel">Version %1$d: bereit, diesen Fernseher auf die neue App umzustellen (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">Version %1$d: bereit, diesen Fernseher auf die neue App umzustellen</string>
     <string name="atu_migracao_instalando">neue App wird installiert (%1$d); danach übernimmt sie diesen Fernseher mit allen Einstellungen</string>
     <string name="dns_nota_familia">Familie, sperrt Erwachsenenseiten</string>
     <string name="dns_nota_malware">sperrt Schadsoftware</string>
