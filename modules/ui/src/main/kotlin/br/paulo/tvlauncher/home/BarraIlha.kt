@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.takeSafe
+
 /**
  * Barra de cima "Ilha" (Paulo, 18/11/2026: a mistura A+B+D do estudo da barra). Navegando na cruz ela recolhe, e sobram:
  * no centro, a pílula com o ponto laranja e a hora, que se estica com o que está acontecendo no SISTEMA ([fila]).
