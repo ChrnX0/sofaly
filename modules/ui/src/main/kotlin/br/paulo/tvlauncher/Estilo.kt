@@ -838,6 +838,7 @@ object Estilo {
     fun botao(ctx: Context, rotulo: String, primario: Boolean = true): TextView = texto(ctx, Papel.CORPO, rotulo).apply {
         gravity = Gravity.CENTER
         setPaddingRelative(dp(ctx, E3), dp(ctx, 10), dp(ctx, E3), dp(ctx, 10))
+        minimumHeight = dp(ctx, 48) // alvo mínimo de 48 dp (10/12/2026): com letra normal o botão tinha 44 dp
         isFocusable = true
         isClickable = true
         comoBotao(this)
