@@ -63,7 +63,7 @@ async function carregarStorage() {
         // Misto e memória da TV: a TV mede a velocidade antes e recusa pendrive lento (PEN_LENTO no resultado).
         const ok = await confirmar('Apagar o pendrive?', modo === 'COMUM'
           ? 'Tudo o que está nele será apagado. Como memória da TV, ele só funciona nesta TV. Se ele já tem apps, eles voltam para a TV antes.'
-          : 'Tudo o que está nele será apagado. Como memória da TV, ele só funciona nesta TV e precisa ficar sempre ligado: se falhar ou for tirado, a TV pode não ligar até você desconectá-lo. Se ele já tem apps, eles voltam para a TV antes.',
+          : 'Tudo o que está nele será apagado. Como memória da TV, ele só funciona nesta TV e precisa ficar sempre ligado: se falhar ou for tirado, a TV pode não ligar até você desconectá-lo.',
           'Apagar e formatar', () => chamar('POST', '/api/storage/formatar', { disco: p.disco, modo, comum }));
         if (ok) carregarStorage();
       } catch (e) { mostrar(status, textoErro(e)); }
