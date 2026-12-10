@@ -79,7 +79,7 @@ internal fun MainActivity.atualizarIlha() {
             BarraIlha.Ponto.CALMO -> ILHA_PONTO_CALMO
         })
         ui.removeCallbacks(tarefasIlha.gira)
-        if (fila.size > 1 && homeNaFrente) ui.postDelayed(tarefasIlha.gira, BarraIlha.RODIZIO_MS)
+        if (ilha.passo != 0 && homeNaFrente) ui.postDelayed(tarefasIlha.gira, BarraIlha.CRESCER_MS)
     }
     aplicarIlha()
 }
@@ -137,13 +137,13 @@ internal fun MainActivity.anunciarIlhaPendente() {
     anunciarIlha(pilula, pilula.contentDescription?.toString())
 }
 
-/** Mostra o evento da vez (rodízio) na pílula; só mexe nas views quando ele muda. */
+/** Mostra o evento da vez (o mais importante, ou o que acabou de chegar) na pílula; só mexe nas views quando ele muda. */
 internal fun MainActivity.aplicarIlha() {
     val pilula = ilha.pilula ?: return
     val fila = ilha.fila
     val e = BarraIlha.naVez(fila, ilha.passo)
     ilha.contador?.let { c ->
-        val t = BarraIlha.contador(fila, ilha.passo)
+        val t = BarraIlha.mais(fila)
         if (c.text.toString() != t) c.text = t
         c.visibility = if (t.isEmpty()) View.GONE else View.VISIBLE
     }

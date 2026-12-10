@@ -105,6 +105,9 @@ class BarraIlhaTest {
         assertNull(BarraIlha.naVez(emptyList(), 5))
         assertEquals("2/3", BarraIlha.contador(f, 4))
         assertEquals("", BarraIlha.contador(f.take(1), 0))
+        // HOME sem rodízio (10/12/2026): "+N" diz quantos outros esperam; um só = nada.
+        assertEquals("+2", BarraIlha.mais(f))
+        assertEquals("", BarraIlha.mais(f.take(1)))
     }
 
     @Test fun filaMudandoNaoPulaOQueEstaNaTela() {

@@ -15,12 +15,17 @@ import br.paulo.tvlauncher.recolherBarra
 internal class HomeIslandTasks(private val a: MainActivity) {
     val encolhe = Runnable { a.ilha.dica?.animate()?.alpha(0f)?.translationY(-a.dp(6).toFloat())?.setDuration(br.paulo.tvlauncher.DesignTokens.MS_FAST)?.start() }
 
-    /** Rodízio da fila: troca o evento da vez a cada [BarraIlha.RODIZIO_MS], só com a barra recolhida e a HOME na frente. */
-    val gira = object : Runnable {
+    /**
+     * Volta ao mais importante. A HOME não gira mais a fila sozinha (estudo de vieses, Paulo 10/12/2026: o texto que trocava
+     * a cada 6 s no topo puxava o olho sem ninguém pedir). O que chega aparece na hora e cresce por [BarraIlha.CRESCER_MS];
+     * depois disso a pílula volta ao primeiro da fila. O descanso de tela segue girando (lá é ambiente, ninguém está usando).
+     */
+    val gira: Runnable = object : Runnable {
         override fun run() {
-            if (a.ilha.fila.size < 2 || !a.homeNaFrente) return
-            if (a.barraRecolhida) { a.ilha.passo++; a.aplicarIlha() }
-            a.ui.postDelayed(this, BarraIlha.RODIZIO_MS)
+            if (!a.homeNaFrente || a.ilha.passo == 0) return
+            // Barra aberta (o foco está no botão do evento): não troca debaixo do foco; tenta de novo depois.
+            if (!a.barraRecolhida) { a.ui.postDelayed(this, BarraIlha.CRESCER_MS); return }
+            a.ilha.passo = 0; a.aplicarIlha()
         }
     }
 

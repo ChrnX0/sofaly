@@ -64,7 +64,7 @@ internal fun MainActivity.voltarAFrente() {
     CasaHA.aoTocarCampainha = { ui.post { if (ilha.pilula != null) atualizarIlha(); fundoDaCampainha() } }
     if (ilha.pilula != null) {
         ui.removeCallbacks(tarefasIlha.tique); ui.post(tarefasIlha.tique)
-        ui.removeCallbacks(tarefasIlha.gira); if (ilha.fila.size > 1) ui.postDelayed(tarefasIlha.gira, BarraIlha.RODIZIO_MS)
+        ui.removeCallbacks(tarefasIlha.gira); if (ilha.passo != 0) ui.postDelayed(tarefasIlha.gira, BarraIlha.CRESCER_MS)
     }
     // A tela acendeu com a HOME ainda pausada (o Android retoma a HOME logo depois do SCREEN_ON): a logo entra agora.
     if (telaEstado.splashPendenteAte > 0L) {

@@ -99,7 +99,7 @@
     <string name="vq_texto">Skannaa se puhelimellasi säilyttääksesi sen tai lähettääksesi sen jollekulle, jolla on Sofaly.</string>
     <string name="vq_fechar">Sulje</string>
     <string name="pl_titulo">Tilaukset</string>
-    <string name="pl_texto">Kaikki on toistaiseksi ilmaista.</string>
+    <string name="pl_texto">Mikä on ilmaista, pysyy ilmaisena.</string>
     <string name="pl_basico">Basic</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>

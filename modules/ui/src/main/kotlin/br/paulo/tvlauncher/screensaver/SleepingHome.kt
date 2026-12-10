@@ -112,7 +112,12 @@ class SleepingHome(internal val ctx: Context) {
         fun setGlass(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean(KEY_GLASS, v).apply()
         fun nowPlaying(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_NOW_PLAYING, false)
         fun setNowPlaying(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean(KEY_NOW_PLAYING, v).apply()
-        fun islandOption(ctx: Context, key: String): Boolean = prefs(ctx).getBoolean(key, false)
+        /**
+         * As 3 linhas da ilha útil (tempo mudando, quanto falta, compromisso de amanhã) vêm LIGADAS (estudo de vieses, Paulo
+         * 10/12/2026: o efeito padrão decide o que quase todo mundo vê, e isto é a "TV que conhece a casa"). Quem desligou
+         * em Tela e energia segue desligado: a chave gravada vale.
+         */
+        fun islandOption(ctx: Context, key: String): Boolean = prefs(ctx).getBoolean(key, true)
         fun setIslandOption(ctx: Context, key: String, v: Boolean) = prefs(ctx).edit().putBoolean(key, v).apply()
         private fun prefs(ctx: Context) = ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE)
 
