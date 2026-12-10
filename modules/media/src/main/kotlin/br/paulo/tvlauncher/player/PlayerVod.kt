@@ -125,7 +125,9 @@ object Vod {
     // ("[EN]", "|PT|", "(US)", "XX | ") qualquer sigla sai, como antes. "IT" fica de fora por ser também o filme.
     private val siglasDePais = setOf(
         "BR", "PT", "US", "UK", "GB", "EN", "ES", "FR", "DE", "NL", "PL", "RU", "TR", "AR", "LAT", "MX", "CA", "AU", "IN", "SE", "NO",
-        "DK", "FI", "GR", "RO", "HU", "CZ", "BG", "AL", "PRT", "BRA", "USA", "ENG", "POR", "SPA", "FRA", "GER", "ITA",
+        "DK", "FI", "GR", "RO", "HU", "CZ", "BG", "AL", "PRT", "BRA", "USA", "EUA", "ENG", "POR", "SPA", "FRA", "GER", "ITA",
+        // Etiquetas de qualidade/versão que as listas põem no lugar do país ("UHD- Filme", "DUB: Filme").
+        "LEG", "DUB", "SD", "HD", "FHD", "UHD", "VIP",
     )
 
     private fun tiraPrefixoPais(s: String): String {

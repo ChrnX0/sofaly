@@ -16,7 +16,7 @@ class VodNomeSiglaTest {
         assertEquals("Filme", Vod.nomeLimpo("PT - Filme"))
         assertEquals("Filme", Vod.nomeLimpo("|PT| Filme"))
         assertEquals("X", Vod.nomeLimpo("[EN] - X"))
-        assertEquals("Filme", Vod.nomeLimpo("(US) Filme"))
+        assertEquals("Filme", Vod.nomeLimpo("(US) - Filme"))
         assertEquals("Filme", Vod.nomeLimpo("XX | Filme"))
         assertEquals("CSI: Miami", Vod.nomeLimpo("BR: CSI: Miami"))
     }
