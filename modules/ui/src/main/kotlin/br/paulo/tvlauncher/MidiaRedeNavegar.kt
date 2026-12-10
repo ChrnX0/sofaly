@@ -207,7 +207,7 @@ internal fun MidiaRedeActivity.mostrarFoto(origem: Origem?, e: Upnp.Entrada) {
             if (isDestroyed) return@post
             aviso.text = (pilha.lastOrNull()?.itens?.size ?: 0).let { resources.getQuantityString(R.plurals.rede_itens, it, it) }
             if (bmp == null) { aviso.text = getString(R.string.rede_erro); return@post }
-            foto.setImageBitmap(bmp); foto.visibility = View.VISIBLE
+            foto.setImageBitmap(bmp); foto.contentDescription = e.titulo; foto.visibility = View.VISIBLE // leitor de tela diz qual foto abriu
         }
     }
 }
