@@ -5,14 +5,18 @@ import android.speech.tts.TextToSpeech
 import android.widget.Button
 import android.widget.LinearLayout
 import androidx.test.platform.app.InstrumentationRegistry
+import br.paulo.tvlauncher.input.SpokenPhraseCache
 import br.paulo.tvlauncher.input.VozFoco
 import br.paulo.tvlauncher.settings.Extras
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -21,6 +25,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import org.robolectric.shadows.ShadowLooper
+import org.robolectric.shadows.ShadowMediaPlayer
+import org.robolectric.shadows.util.DataSource
 import org.robolectric.shadows.ShadowTextToSpeech
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -119,7 +125,7 @@ class VozFocoChaveTest {
         assertNotSame("a fala abriu o motor antes dos 2 s", antes, ShadowTextToSpeech.getLastTextToSpeechInstance())
         val voz = abrirMotor()
         assertEquals("Podcasts", voz.lastSpokenText)
-        assertNull("com fala na fila não precisa aquecer", voz.lastSynthesizeToFileText)
+        assertEquals("com fala na fila não aquece: só grava a frase dita", "Podcasts", voz.lastSynthesizeToFileText)
     }
 
     /**
@@ -161,5 +167,67 @@ class VozFocoChaveTest {
         dois.requestFocus(); esperar(500)
         assertSame("a HOME usa o motor já aberto", tts, ShadowTextToSpeech.getLastTextToSpeechInstance())
         assertEquals("e fala na hora, com a voz já quente", "Podcasts", voz.lastSpokenText)
+    }
+
+    /**
+     * 1ª fala no boot (10/12/2026): o motor do Google levava ~30 s para carregar a voz (Sala: fala em +38,7 s do nosso
+     * processo). A frase dita uma vez fica gravada; no boot seguinte, com o motor ainda abrindo, a gravação toca na hora
+     * e a mesma frase não é repetida quando o motor abre.
+     */
+    @Test fun fraseJaDitaTocaGravadaNoBootSemEsperarOMotor() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        val (_, _, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        // O motor do Robolectric só avisa o fim da gravação (onDone) quando o teste pede.
+        shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).simulateSynthesizeToFileResult(TextToSpeech.SUCCESS)
+        val voz = abrirMotor()
+        assertEquals("Podcasts", voz.lastSpokenText)
+        assertNotNull("a frase dita ficou gravada",
+            SpokenPhraseCache.find(app, SpokenPhraseCache.keyFor(app, "Podcasts")))
+        assertFalse(VozFoco.tocandoGuardada)
+        // O MediaPlayer do Robolectric só "toca" arquivos que conhece.
+        val gravada = SpokenPhraseCache.find(app, SpokenPhraseCache.keyFor(app, "Podcasts"))!!
+        ShadowMediaPlayer.addMediaInfo(DataSource.toDataSource(gravada.path), ShadowMediaPlayer.MediaInfo())
+
+        // "Reboot": a chave desliga e solta o motor; a próxima tela volta com o motor fechado.
+        Extras.definir(app, Extras.Chave.LER_FOCO, false); esperar(10)
+        abertas.forEach { it.finish() }; abertas.clear()
+        val (_, um2, dois2) = bootComAChaveLigada()
+        um2.requestFocus(); esperar(10)
+        dois2.requestFocus(); esperar(500)
+        assertTrue("a gravação toca sem esperar o motor", VozFoco.tocandoGuardada)
+        val novo = abrirMotor()
+        assertNull("o motor que abre depois não repete a frase", novo.lastSpokenText)
+        assertEquals("e aquece a voz", "Sofaly", novo.lastSynthesizeToFileText)
+
+        um2.requestFocus(); esperar(500)
+        assertEquals("com o motor pronto, fala pelo motor", "Rádio", novo.lastSpokenText)
+        assertFalse("e a gravação para", VozFoco.tocandoGuardada)
+    }
+
+    /** Frase sem gravação, com o motor abrindo: espera o motor, como antes (nada toca). */
+    @Test fun fraseNovaNoBootEsperaOMotor() {
+        val (_, _, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        assertFalse(VozFoco.tocandoGuardada)
+        assertEquals("Podcasts", abrirMotor().lastSpokenText)
+    }
+
+    @Test fun chaveDaGravacaoMudaComVozEVelocidade() {
+        val a = SpokenPhraseCache.key("Rádio", "pt-BR", "com.google.android.tts", "100", "100")
+        assertEquals(a, SpokenPhraseCache.key("Rádio", "pt-BR", "com.google.android.tts", "100", "100"))
+        assertNotEquals(a, SpokenPhraseCache.key("Rádio", "en-US", "com.google.android.tts", "100", "100"))
+        assertNotEquals(a, SpokenPhraseCache.key("Rádio", "pt-BR", "com.google.android.tts", "150", "100"))
+        assertNotEquals(a, SpokenPhraseCache.key("Podcasts", "pt-BR", "com.google.android.tts", "100", "100"))
+    }
+
+    @Test fun podaGuardaAsMaisRecentes() {
+        val d = java.nio.file.Files.createTempDirectory("voz").toFile()
+        for (i in 0 until 5) java.io.File(d, "$i.wav").apply { writeBytes(ByteArray(100)); setLastModified(1_000_000L + i * 1000) }
+        SpokenPhraseCache.prune(d, maxFiles = 3, maxBytes = 10_000)
+        assertEquals(setOf("2.wav", "3.wav", "4.wav"), d.list()!!.toSet())
+        SpokenPhraseCache.prune(d, maxFiles = 10, maxBytes = 150)
+        assertEquals(setOf("4.wav"), d.list()!!.toSet())
+        d.deleteRecursively()
     }
 }
