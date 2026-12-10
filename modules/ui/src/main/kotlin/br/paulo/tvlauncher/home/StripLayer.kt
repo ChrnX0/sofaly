@@ -54,10 +54,27 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
 
     private val trilho = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
     private var trilhoDe: List<CruzLogica.Categoria> = emptyList()
+    // Faixa de mundos A (Paulo, 10/12/2026, 09:25Z): o nome de cada mundo SEMPRE ao lado do ícone dele no trilho. Os nomes ficam
+    // numa coluna própria ao lado dos ícones, e os dois andam juntos dentro da [faixa] (uma só animação de translationY, como o
+    // trilho andava sozinho). Os ícones, o vão do escolhido, o voo e o andar do trilho não mudaram; o conteúdo (linha do mundo
+    // e cards) começa depois dos nomes ([margem]) em vez de MARGEM. Desligar para comparar: `home_pecas --es desligar nomes_trilho`.
+    private val nomesTrilho = FrameLayout(ctx).apply { clipChildren = false; clipToPadding = false }
+    private val faixa = FrameLayout(ctx).apply { clipChildren = false; clipToPadding = false }
+    private var nomesDe: List<String> = emptyList()
+    private var larguraNomes = 0f
+    /** Onde começam a linha do mundo e os cards (dp): depois dos nomes do trilho; sem eles, StripHome.MARGEM como antes. */
+    internal var margem = StripHome.MARGEM
+        private set
     companion object {
         // 10/12/2026 (Paulo, proposta B só nos tamanhos): ícone 16→24 dp (visível 12→18 com TRILHO_OUTROS); passo continua 22 dp (24 - 2),
         // então o trilho ocupa a mesma altura e o vão do escolhido segue na linha. Cores, alfa, voo e andar não mudaram.
         const val TRILHO_ICONE = 24f; const val TRILHO_VAO = -2f; const val TRILHO_OUTROS = 0.75f
+        /** Nome do mundo no trilho: 18 sp (o menor da régua da TV), creme a 70% (o A pedia 78%; o ícone segue a 38%). */
+        const val NOME_TRILHO_SP = 18f; const val NOME_TRILHO_ALFA = 0.7f
+        /** Começo do nome dentro da faixa: meio do ícone + metade do ícone visível (24 x 0,75) + 8 dp de vão. */
+        const val NOME_TRILHO_X = TRILHO_ICONE / 2f + TRILHO_ICONE * TRILHO_OUTROS / 2f + 8f
+        const val NOME_TRILHO_MAX = 170f   // nome trocado pela pessoa muito comprido: corta aqui (dp)
+        const val NOME_TRILHO_FOLGA = 28f  // do fim do nome mais largo até o conteúdo (dp)
         const val ROTULO_SP = 11f          // nome dentro do card
         const val ICONE_SO = 0.5f          // card nosso com a pele do tema: só o ícone, como o das Fileiras (RowsLayer: cardH * 0.5)
         const val ICONE_LADO = 0.34f       // card nosso: ícone ao lado do nome (fração da altura; 0.42 até a pele de 28/11/2026)
@@ -168,7 +185,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         clipChildren = false; clipToPadding = false
         trilho.clipChildren = false; trilho.clipToPadding = false
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-        addView(trilho, LayoutParams(dpi(TRILHO_ICONE), LayoutParams.WRAP_CONTENT))
+        faixa.addView(trilho, LayoutParams(dpi(TRILHO_ICONE), LayoutParams.WRAP_CONTENT))
+        faixa.addView(nomesTrilho, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { leftMargin = dpi(NOME_TRILHO_X) })
+        addView(faixa, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
         linha.addView(icone, LinearLayout.LayoutParams(dpi(StripHome.ICONE), dpi(StripHome.ICONE)))
         linha.addView(nome, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dpi(12f) })
         linha.addView(barrinha, LinearLayout.LayoutParams(dpi(1.5f).coerceAtLeast(2), dpi(20f)).apply { marginStart = dpi(14f); marginEnd = dpi(14f) })
@@ -246,10 +265,32 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             for ((i, k) in cats.withIndex()) trilho.addView(ImageView(context).apply { setImageDrawable(WorldGlyph(k.cat, DesignTokens.CREAM, 2.4f)) },
                 LinearLayout.LayoutParams(dpi(TRILHO_ICONE), dpi(TRILHO_ICONE)).apply { topMargin = if (i > 0) dpi(TRILHO_VAO) else 0 })
         }
+        if (nomesTrilho.childCount != cats.size || nomesDe != cats.map { it.nome }) {
+            nomesTrilho.removeAllViews()
+            nomesDe = cats.map { it.nome }
+            var maior = 0f
+            for ((i, k) in cats.withIndex()) {
+                // Sombra de 6 dp (a das outras letras é 10): o nome lê sobre a foto sem pesar no desenho quando o trilho anda.
+                val t = texto(NOME_TRILHO_SP, regular, DesignTokens.CREAM).apply {
+                    text = k.nome; maxWidth = dpi(NOME_TRILHO_MAX); ellipsize = android.text.TextUtils.TruncateAt.END
+                    setShadowLayer(dp(6f), 0f, dp(1f), 0x8C000000.toInt()); fadeLeve(this)
+                }
+                // Centro do nome = centro do ícone i (o passo do trilho é TRILHO_ICONE + TRILHO_VAO); a altura é a da fonte.
+                val fm = t.paint.fontMetricsInt
+                val topo = dp(i * (TRILHO_ICONE + TRILHO_VAO) + TRILHO_ICONE / 2f) - (fm.descent - fm.ascent) / 2f
+                nomesTrilho.addView(t, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply { topMargin = kotlin.math.round(topo).toInt() })
+                maior = maxOf(maior, t.paint.measureText(k.nome) / dm.density)
+            }
+            larguraNomes = maior.coerceAtMost(NOME_TRILHO_MAX)
+        }
+        val comNomes = cats.size > 1 && "nomes_trilho" !in HomeDrawDebug.desligadas
+        nomesTrilho.visibility = if (comNomes) View.VISIBLE else View.GONE
+        margem = if (comNomes) maxOf(StripHome.MARGEM, StripHome.TRILHO_X + 2f - TRILHO_ICONE / 2f + NOME_TRILHO_X + larguraNomes + NOME_TRILHO_FOLGA)
+            else StripHome.MARGEM
         // O mundo escolhido SAI do trilho (Paulo, 25/11/2026: o ícone ficava duplicado, no trilho e grande na linha):
         // no trilho fica o vão dele, e o ícone grande da linha "voa" desse vão para o lugar dele (zoom para a direita).
         // O que deixou de ser o escolhido volta voando para o vão dele.
-        val voo = dp((StripHome.TRILHO_X + 2f) - (StripHome.MARGEM + StripHome.ICONE / 2f))   // do lugar grande até o vão (negativo)
+        val voo = dp((StripHome.TRILHO_X + 2f) - (margem + StripHome.ICONE / 2f))   // do lugar grande até o vão (negativo)
         val zoom = StripHome.ICONE / TRILHO_ICONE
         val antigo = mundoDesenhado
         for (i in 0 until trilho.childCount) trilho.getChildAt(i).let { v ->
@@ -263,6 +304,13 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
                     .setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
             } else { v.translationX = 0f; v.scaleX = TRILHO_OUTROS; v.scaleY = TRILHO_OUTROS; v.alpha = 0.38f }
         }
+        // O nome do escolhido some junto com o ícone dele (o nome grande está na linha); o do que deixou de ser volta no tempo do voo.
+        for (i in 0 until nomesTrilho.childCount) nomesTrilho.getChildAt(i).let { v ->
+            val alvo = if (i == cat) 0f else NOME_TRILHO_ALFA
+            v.animate().cancel()
+            if (anima && antigo >= 0 && antigo != cat && (i == antigo || i == cat)) v.animate().alpha(alvo).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
+            else v.alpha = alvo
+        }
         // Cards grandes (ou com placa, ou a grade de 2 linhas) não encostam no pé da tela nem na linha do mundo: sobem o que
         // precisar. [topo] = alto do bloco de cards (o card em foco sobe mais 4 dp).
         val folgaPlaca = if (o.glass) StripHome.PLACA else 0f
@@ -273,12 +321,12 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         if (height > 0 && altura() - topoLinha != baseAvisada) { baseAvisada = altura() - topoLinha; aoMudarBase?.invoke(baseAvisada) }
         // o trilho anda para que o vão do mundo escolhido fique sempre na altura da linha do mundo (sobe e desce nas setas)
         val trilhoY = dp(topoLinha + StripHome.LINHA_A / 2f - (cat * (TRILHO_ICONE + TRILHO_VAO) + TRILHO_ICONE / 2f))
-        trilho.translationX = dp(StripHome.TRILHO_X + 2f - TRILHO_ICONE / 2f)
-        trilho.animate().cancel()
-        if (anima && antigo >= 0 && antigo != cat) trilho.animate().translationY(trilhoY).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
-        else trilho.translationY = trilhoY
-        trilho.visibility = if (cats.size > 1) View.VISIBLE else View.INVISIBLE
-        linha.translationX = dp(StripHome.MARGEM)
+        faixa.translationX = dp(StripHome.TRILHO_X + 2f - TRILHO_ICONE / 2f)
+        faixa.animate().cancel()
+        if (anima && antigo >= 0 && antigo != cat) faixa.animate().translationY(trilhoY).setDuration(StripHome.MS_VOO).setInterpolator(curvaVoo).start()
+        else faixa.translationY = trilhoY
+        faixa.visibility = if (cats.size > 1) View.VISIBLE else View.INVISIBLE
+        linha.translationX = dp(margem)
 
         // linha do mundo
         val ids = c.itens.map { it.id }
@@ -332,14 +380,14 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
         // O card em foco cresce (zoom das Fileiras) e abre espaço: os vizinhos se afastam metade do que ele cresceu.
         val zoomCard = if (focada && semMenu && fmt != StripHome.Format.ONLY && !grade) o.zoomFoco else 1f
         val abre = larguras.getOrElse(sCol) { o.cardW } * (zoomCard - 1f) / 2f
-        val (ini, vis) = StripHome.janela(sCol, larguras, vao, largura() - 2 * StripHome.MARGEM - 2 * abre)
+        val (ini, vis) = StripHome.janela(sCol, larguras, vao, largura() - margem - StripHome.MARGEM - 2 * abre)
         // x de cada coluna: a 1ª visível começa na margem; as de antes ficam à esquerda, fora (a linha desliza)
         val xs = FloatArray(nCols)
         // O crescido fica centrado no lugar dele + metade do que cresceu; os de depois andam o crescimento inteiro (Sala, 29/11:
         // com tudo deslocado, o vão depois do foco dobrava e o de antes sumia, encostando no vizinho).
-        var x = StripHome.MARGEM
+        var x = margem
         for (i in ini until nCols) { xs[i] = x + (if (i == sCol) abre else if (i > sCol) 2 * abre else 0f); x += larguras[i] + vao }
-        x = StripHome.MARGEM
+        x = margem
         for (i in ini - 1 downTo 0) { x -= larguras[i] + vao; xs[i] = x }
         fun yDe(i: Int) = topo + StripHome.linhaDaGrade(i, grade) * (o.cardH + StripHome.VAO_GRADE)
         for ((i, k) in cards.withIndex()) {
@@ -413,7 +461,7 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
             val pw = dpi(total + 2 * p); val ph = dpi(o.blocoH + 2 * p)
             if (lp.width != pw || lp.height != ph) { lp.width = pw; lp.height = ph; placa.layoutParams = lp }
             (placa.background as GradientDrawable).cornerRadius = dp(o.corners.dp + p)
-            placa.translationX = dp(StripHome.MARGEM - p); placa.translationY = dp(topo - p)
+            placa.translationX = dp(margem - p); placa.translationY = dp(topo - p)
             placa.visibility = View.VISIBLE
         } else placa.visibility = View.GONE
     }

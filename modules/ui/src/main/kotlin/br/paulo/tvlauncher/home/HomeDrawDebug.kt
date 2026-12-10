@@ -52,9 +52,11 @@ object HomeDrawDebug {
      *   (ordem da árvore da HOME). Na Sala, "textos_outros" desligado levou a troca de mundo de 7-9% de quadros perdidos a
      *   0-0,3%, e "textos_linha"/"textos_cards" não mudaram nada: o peso está num texto fora da linha (ilha, relógio, barra
      *   de cima...), e só desligando um por vez dá para saber qual. Ex.: `--es desligar fora_0,fora_1`.
+     * - nomes_trilho (10/12/2026): a faixa de mundos A (nome de cada mundo ao lado do ícone no trilho). Desligada, o trilho
+     *   volta a ser só ícones e o conteúdo volta a começar em StripHome.MARGEM, para medir a troca de mundo com e sem nomes.
      */
     val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve",
-        "textos_linha", "textos_cards", "textos_outros")
+        "textos_linha", "textos_cards", "textos_outros", "nomes_trilho")
 
     /**
      * As reduções candidatas (03/12/2026), achadas lendo o código da HOME:
