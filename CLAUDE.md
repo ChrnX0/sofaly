@@ -163,7 +163,7 @@ It is off by default and needs the resident's consent on the TV: never turn it o
 it asks on screen and only a PHYSICAL remote OK confirms (02/12/2026). While shell lending can run (mode on with plan,
 or the server still up; `RegrasEmprestimo.adbSoDoDono`), a lent app reaches this receiver as adb, so these are refused:
 `PAINEL_PIN`, `OCULTAR`, `EXTRAS` `migration_*`, `hospede_desligar`, `receitas_aplicar`/`receitas_desfazer`, `dormir_apps`,
-`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `retrato`, `canal` with `--es canal` (reading is fine) and `chave` on a
+`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `retrato`, `sofy_ai`, `sofy_ai_test`, `screen_review`, `sofy_bench`/`_stop`/`_dump`/`_clear`, `canal` with `--es canal` (reading is fine) and `chave` on a
 PIN-protected key (`Extras.CHAVES_COM_PIN`; family keys only when turning off). Turn lending off first.
 
 ## Web panel, MCP and tunnel

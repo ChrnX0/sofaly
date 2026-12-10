@@ -64,10 +64,14 @@ object RegrasEmprestimo {
      * Revisão 02/12/2026 (2ª leva): receitas (aplicar/desfazer mudam apps e ajustes de uma vez), a lista de apps da hora
      * de dormir, devolver a HOME ao Google, restaurar a TV de fábrica (baseline), testar o modo de segurança. 04/12/2026:
      * o retrato da memória (heap dump com senhas e chaves, que o shell emprestado poderia ler em Android/data).
+     * 10/12/2026: a IA do dono, que gasta o dinheiro dele e guarda a chave: trocar provedor/chave/teto (sofy_ai), a
+     * chamada de teste (sofy_ai_test), a revisão das telas (screen_review) e o banco de prova (sofy_bench, _stop,
+     * _dump com texto de telas, _clear; só o _status, que lê, fica livre).
      */
     val EXTRAS_SO_DO_DONO = setOf("migration_start", "migration_rollback", "migration_remove_legacy", "migration_auto",
         "hospede_desligar", "receitas_aplicar", "receitas_desfazer", "dormir_apps", "home_devolver", "baseline_restore",
-        "modo_seguro_testar", "retrato")
+        "modo_seguro_testar", "retrato", "sofy_ai", "sofy_ai_test", "screen_review", "sofy_bench", "sofy_bench_stop",
+        "sofy_bench_dump", "sofy_bench_clear")
 
     /**
      * O EXTRAS [comando] (com os extras que decidem: [chave] e [ligado] do "chave", [canal] do "canal") só vale para o
