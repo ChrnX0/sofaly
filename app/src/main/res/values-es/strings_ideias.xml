@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">Actualización del sistema esperando su horario</string>
     <string name="extras_ota_nenhuma">No hay actualizaciones del sistema pendientes</string>
     <string name="guardar_dados_titulo">Datos de Sofaly protegidos</string>
-    <string name="guardar_dados_texto">Borrar los datos eliminaría los ajustes, las alarmas y la vinculación de Sofaly con la TV. No se borró nada. Para empezar de cero, usa la copia del panel o una computadora (adb).</string>
+    <string name="guardar_dados_texto">Borrar los datos eliminaría los ajustes, las alarmas y la vinculación de Sofaly con la TV. No se borró nada. Para empezar de cero, usa la copia del panel o una computadora.</string>
     <string name="dono_titulo">Hacer de Sofaly el device owner</string>
     <string name="dono_texto">Esto desactiva Google unos segundos (la cuenta se mantiene y vuelve sola) y hace de Sofaly el device owner: ocultar apps, fijar HOME y bloquear detener o borrar. Hazlo sin nadie usando la TV.</string>
     <string name="dono_usuarios">Los usuarios extra de la TV también se QUITARÁN, con sus datos: %s.</string>

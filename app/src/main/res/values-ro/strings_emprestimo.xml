@@ -12,7 +12,7 @@
     <string name="emp_negar">Refuză</string>
     <string name="emp_permitir">Permite mereu</string>
     <string name="emp_pedido_titulo">Permiteți ca %1$s să folosească puterile de sistem ale Sofaly?</string>
-    <string name="emp_pedido_texto">Aplicația va putea face ce face adb: să instaleze și să elimine aplicații, să schimbe setări de sistem și altele. Permiteți doar aplicații în care aveți încredere. Puteți revoca mai târziu în panoul web.</string>
+    <string name="emp_pedido_texto">Aplicația va putea controla TV-ul ca un computer conectat la el: să instaleze și să elimine aplicații, să schimbe setări de sistem și altele. Permiteți doar aplicații în care aveți încredere. Puteți revoca mai târziu în panoul web.</string>
     <string name="emp_pin_titulo">PIN-ul panoului pentru a permite</string>
     <string name="emp_sem_pin">Setați mai întâi PIN-ul panoului (Setări, Panou web).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
@@ -26,5 +26,5 @@
     <string name="emd_pin_total">PUTERE TOTALĂ: aplicația poate face orice poate Sofaly, chiar și să șteargă TV-ul. PIN-ul panoului</string>
     <string name="emp_so_controle">Doar o tastă a telecomenzii TV-ului poate confirma asta.</string>
     <string name="emp_adb_pin_titulo">Înlocuiți PIN-ul panoului?</string>
-    <string name="emp_adb_pin_texto">O comandă trimisă prin adb vrea să înlocuiască PIN-ul panoului. Permiteți doar dacă ați trimis-o chiar dumneavoastră.</string>
+    <string name="emp_adb_pin_texto">O comandă trimisă de pe un computer vrea să înlocuiască PIN-ul panoului. Permiteți doar dacă ați trimis-o chiar dumneavoastră.</string>
 </resources>

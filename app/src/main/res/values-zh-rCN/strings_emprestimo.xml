@@ -12,7 +12,7 @@
     <string name="emp_negar">拒绝</string>
     <string name="emp_permitir">始终允许</string>
     <string name="emp_pedido_titulo">允许 %1$s 使用Sofaly的系统权限吗？</string>
-    <string name="emp_pedido_texto">该应用将能做 adb 能做的事：安装和删除应用、更改系统设置等。只允许你信任的应用。之后可以在网页面板中撤销。</string>
+    <string name="emp_pedido_texto">该应用将能像连接到电视的电脑一样控制电视：安装和删除应用、更改系统设置等。只允许你信任的应用。之后可以在网页面板中撤销。</string>
     <string name="emp_pin_titulo">输入面板 PIN 以允许</string>
     <string name="emp_sem_pin">请先设置面板 PIN（设置，网页面板）。</string>
     <string name="emd_titulo">把所有者控制权借给其他应用 (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">完全权限：该应用可以做Sofaly能做的一切，甚至清除电视。面板 PIN</string>
     <string name="emp_so_controle">只有电视遥控器上的按键才能确认此操作。</string>
     <string name="emp_adb_pin_titulo">替换面板 PIN？</string>
-    <string name="emp_adb_pin_texto">通过 adb 发送的命令想要替换面板 PIN。只有是你自己发送的才允许。</string>
+    <string name="emp_adb_pin_texto">从电脑发送的命令想要替换面板 PIN。只有是你自己发送的才允许。</string>
 </resources>

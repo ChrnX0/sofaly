@@ -12,7 +12,7 @@
     <string name="emp_negar">Avvis</string>
     <string name="emp_permitir">Tillat alltid</string>
     <string name="emp_pedido_titulo">Tillate %1$s å bruke Sofalys systemkrefter?</string>
-    <string name="emp_pedido_texto">Appen vil kunne gjøre det adb gjør: installere og fjerne apper, endre systeminnstillinger og mer. Tillat bare apper du stoler på. Du kan tilbakekalle det senere i nettpanelet.</string>
+    <string name="emp_pedido_texto">Appen vil kunne styre TV-en som en tilkoblet datamaskin: installere og fjerne apper, endre systeminnstillinger og mer. Tillat bare apper du stoler på. Du kan tilbakekalle det senere i nettpanelet.</string>
     <string name="emp_pin_titulo">Panelets PIN-kode for å tillate</string>
     <string name="emp_sem_pin">Angi panelets PIN-kode først (Innstillinger, Nettpanel).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
@@ -26,5 +26,5 @@
     <string name="emd_pin_total">FULL MAKT: appen kan gjøre alt Sofaly kan, selv slette TV-en. Panelets PIN-kode</string>
     <string name="emp_so_controle">Bare en tast på TV-ens fjernkontroll kan bekrefte dette.</string>
     <string name="emp_adb_pin_titulo">Erstatte panelets PIN-kode?</string>
-    <string name="emp_adb_pin_texto">En kommando sendt via adb vil erstatte panelets PIN-kode. Tillat det bare hvis du sendte den selv.</string>
+    <string name="emp_adb_pin_texto">En kommando sendt fra en datamaskin vil erstatte panelets PIN-kode. Tillat det bare hvis du sendte den selv.</string>
 </resources>

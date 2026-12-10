@@ -12,7 +12,7 @@
     <string name="emp_negar">Ablehnen</string>
     <string name="emp_permitir">Immer erlauben</string>
     <string name="emp_pedido_titulo">%1$s erlauben, die Systemrechte von Sofaly zu nutzen?</string>
-    <string name="emp_pedido_texto">Die App kann dann tun, was adb tut: Apps installieren und entfernen, Systemeinstellungen ändern und mehr. Erlaube nur Apps, denen du vertraust. Du kannst es später im Web-Panel widerrufen.</string>
+    <string name="emp_pedido_texto">Die App kann dann den Fernseher wie ein angeschlossener Computer steuern: Apps installieren und entfernen, Systemeinstellungen ändern und mehr. Erlaube nur Apps, denen du vertraust. Du kannst es später im Web-Panel widerrufen.</string>
     <string name="emp_pin_titulo">Panel-PIN zum Erlauben</string>
     <string name="emp_sem_pin">Lege zuerst die Panel-PIN fest (Einstellungen, Web-Panel).</string>
     <string name="emd_titulo">Die Eigentümerkontrolle an andere Apps ausleihen (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">VOLLE MACHT: Die App kann alles, was Sofaly kann, sogar den Fernseher löschen. Panel-PIN</string>
     <string name="emp_so_controle">Nur eine Taste der Fernbedienung des Fernsehers kann das bestätigen.</string>
     <string name="emp_adb_pin_titulo">Panel-PIN ersetzen?</string>
-    <string name="emp_adb_pin_texto">Ein über adb gesendeter Befehl will die Panel-PIN ersetzen. Erlaube es nur, wenn du ihn selbst gesendet hast.</string>
+    <string name="emp_adb_pin_texto">Ein von einem Computer gesendeter Befehl will die Panel-PIN ersetzen. Erlaube es nur, wenn du ihn selbst gesendet hast.</string>
 </resources>

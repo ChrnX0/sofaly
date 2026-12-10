@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">सिस्टम अपडेट समय-खिड़की का इंतज़ार कर रहा है</string>
     <string name="extras_ota_nenhuma">कोई सिस्टम अपडेट बाकी नहीं</string>
     <string name="guardar_dados_titulo">Sofaly डेटा सुरक्षित</string>
-    <string name="guardar_dados_texto">डेटा साफ़ करने से सेटिंग्स, अलार्म और TV के साथ Sofaly की पेयरिंग मिट जाती। कुछ नहीं हटाया गया। नए सिरे से शुरू करने के लिए पैनल बैकअप या कंप्यूटर (adb) इस्तेमाल करें।</string>
+    <string name="guardar_dados_texto">डेटा साफ़ करने से सेटिंग्स, अलार्म और TV के साथ Sofaly की पेयरिंग मिट जाती। कुछ नहीं हटाया गया। नए सिरे से शुरू करने के लिए पैनल बैकअप या कंप्यूटर इस्तेमाल करें।</string>
     <string name="dono_titulo">Sofaly को डिवाइस ओनर बनाएँ</string>
     <string name="dono_texto">यह कुछ सेकंड के लिए Google बंद करता है (खाता बना रहता है और अपने-आप लौटता है) और Sofaly को डिवाइस ओनर बनाता है: ऐप छिपाना, HOME स्थिर करना और रोकना या साफ़ करना ब्लॉक करना। तब करें जब कोई TV इस्तेमाल न कर रहा हो।</string>
     <string name="dono_usuarios">TV के अतिरिक्त उपयोगकर्ता भी उनके डेटा के साथ हटा दिए जाएँगे: %s।</string>

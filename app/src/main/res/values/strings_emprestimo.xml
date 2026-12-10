@@ -12,7 +12,7 @@
     <string name="emp_negar">Deny</string>
     <string name="emp_permitir">Allow always</string>
     <string name="emp_pedido_titulo">Allow %1$s to use Sofaly\'s own system powers?</string>
-    <string name="emp_pedido_texto">The app will be able to do what adb does: install and remove apps, change system settings and more. Only allow apps you trust. You can revoke it later in the web panel.</string>
+    <string name="emp_pedido_texto">The app will be able to control the TV like a computer connected to it: install and remove apps, change system settings and more. Only allow apps you trust. You can revoke it later in the web panel.</string>
     <string name="emp_pin_titulo">Panel PIN to allow</string>
     <string name="emp_sem_pin">Set the panel PIN first (Settings, Web panel).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
@@ -27,5 +27,5 @@
     <!-- 02/12/2026 (lending-F1): só tecla física confirma poder emprestado e troca do PIN pelo adb. -->
     <string name="emp_so_controle">Only a key on the TV remote can confirm this.</string>
     <string name="emp_adb_pin_titulo">Replace the panel PIN?</string>
-    <string name="emp_adb_pin_texto">A command sent over adb wants to replace the panel PIN. Allow it only if you sent it yourself.</string>
+    <string name="emp_adb_pin_texto">A command sent from a computer wants to replace the panel PIN. Allow it only if you sent it yourself.</string>
 </resources>

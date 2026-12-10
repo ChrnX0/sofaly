@@ -12,7 +12,7 @@
     <string name="emp_negar">ปฏิเสธ</string>
     <string name="emp_permitir">อนุญาตเสมอ</string>
     <string name="emp_pedido_titulo">อนุญาตให้ %1$s ใช้สิทธิ์ระบบของ Sofaly ไหม</string>
-    <string name="emp_pedido_texto">แอปจะทำสิ่งที่ adb ทำได้: ติดตั้งและนำแอปออก เปลี่ยนการตั้งค่าระบบ และอื่นๆ อนุญาตเฉพาะแอปที่คุณไว้ใจ คุณเพิกถอนได้ภายหลังในแผงควบคุมเว็บ</string>
+    <string name="emp_pedido_texto">แอปจะควบคุมทีวีได้เหมือนคอมพิวเตอร์ที่เชื่อมต่ออยู่: ติดตั้งและนำแอปออก เปลี่ยนการตั้งค่าระบบ และอื่นๆ อนุญาตเฉพาะแอปที่คุณไว้ใจ คุณเพิกถอนได้ภายหลังในแผงควบคุมเว็บ</string>
     <string name="emp_pin_titulo">PIN ของแผงควบคุมเพื่ออนุญาต</string>
     <string name="emp_sem_pin">ตั้ง PIN ของแผงควบคุมก่อน (การตั้งค่า, แผงควบคุมเว็บ)</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
@@ -26,5 +26,5 @@
     <string name="emd_pin_total">สิทธิ์เต็ม: แอปจะทำได้ทุกอย่างที่ Sofaly ทำได้ แม้กระทั่งล้างข้อมูลทีวี PIN ของแผงควบคุม</string>
     <string name="emp_so_controle">ยืนยันได้ด้วยปุ่มบนรีโมตทีวีเท่านั้น</string>
     <string name="emp_adb_pin_titulo">เปลี่ยน PIN ของแผงควบคุมไหม</string>
-    <string name="emp_adb_pin_texto">คำสั่งที่ส่งผ่าน adb ต้องการเปลี่ยน PIN ของแผงควบคุม อนุญาตเฉพาะเมื่อคุณส่งคำสั่งนั้นเอง</string>
+    <string name="emp_adb_pin_texto">คำสั่งที่ส่งจากคอมพิวเตอร์ต้องการเปลี่ยน PIN ของแผงควบคุม อนุญาตเฉพาะเมื่อคุณส่งคำสั่งนั้นเอง</string>
 </resources>

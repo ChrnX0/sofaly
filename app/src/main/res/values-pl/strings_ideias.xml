@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">Aktualizacja systemu czeka na okno</string>
     <string name="extras_ota_nenhuma">Brak oczekującej aktualizacji systemu</string>
     <string name="guardar_dados_titulo">Dane Sofaly chronione</string>
-    <string name="guardar_dados_texto">Wyczyszczenie danych usunęłoby ustawienia, budziki i parowanie Sofaly z telewizorem. Nic nie zostało usunięte. Aby zacząć od zera, użyj kopii zapasowej z panelu lub komputera (adb).</string>
+    <string name="guardar_dados_texto">Wyczyszczenie danych usunęłoby ustawienia, budziki i parowanie Sofaly z telewizorem. Nic nie zostało usunięte. Aby zacząć od zera, użyj kopii zapasowej z panelu lub komputera.</string>
     <string name="dono_titulo">Uczyń Sofaly właścicielem urządzenia</string>
     <string name="dono_texto">Wyłącza to Google na kilka sekund (konto zostaje i samo wraca) i czyni Sofaly właścicielem urządzenia: ukrywanie aplikacji, przypięcie HOME i blokada zatrzymania lub czyszczenia. Zrób to, gdy nikt nie używa telewizora.</string>
     <string name="dono_usuarios">Dodatkowi użytkownicy telewizora również zostaną USUNIĘCI wraz z danymi: %s.</string>

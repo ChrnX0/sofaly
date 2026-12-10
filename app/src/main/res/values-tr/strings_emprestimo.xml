@@ -12,7 +12,7 @@
     <string name="emp_negar">Reddet</string>
     <string name="emp_permitir">Her zaman izin ver</string>
     <string name="emp_pedido_titulo">%1$s, Sofaly uygulamasının sistem yetkilerini kullansın mı?</string>
-    <string name="emp_pedido_texto">Uygulama adb’nin yaptıklarını yapabilecek: uygulama yükleyip kaldırma, sistem ayarlarını değiştirme ve dahası. Yalnızca güvendiğiniz uygulamalara izin verin. Daha sonra web panelinden geri alabilirsiniz.</string>
+    <string name="emp_pedido_texto">Uygulama, TV’ye bağlı bir bilgisayar gibi TV’yi kontrol edebilecek: uygulama yükleyip kaldırma, sistem ayarlarını değiştirme ve dahası. Yalnızca güvendiğiniz uygulamalara izin verin. Daha sonra web panelinden geri alabilirsiniz.</string>
     <string name="emp_pin_titulo">İzin vermek için panel PIN’i</string>
     <string name="emp_sem_pin">Önce panel PIN’ini ayarlayın (Ayarlar, Web paneli).</string>
     <string name="emd_titulo">Sahip denetimini başka uygulamalara ödünç ver (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">TAM YETKİ: uygulama Sofaly uygulamasının yapabildiği her şeyi yapabilir, TV’yi silmek dahil. Panel PIN’i</string>
     <string name="emp_so_controle">Bunu yalnızca TV kumandasındaki bir tuş onaylayabilir.</string>
     <string name="emp_adb_pin_titulo">Panel PIN’i değiştirilsin mi?</string>
-    <string name="emp_adb_pin_texto">adb üzerinden gönderilen bir komut panel PIN’ini değiştirmek istiyor. Yalnızca komutu siz gönderdiyseniz izin verin.</string>
+    <string name="emp_adb_pin_texto">Bir bilgisayardan gönderilen komut panel PIN’ini değiştirmek istiyor. Yalnızca komutu siz gönderdiyseniz izin verin.</string>
 </resources>

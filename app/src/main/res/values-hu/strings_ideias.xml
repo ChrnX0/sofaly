@@ -27,7 +27,7 @@
     <string name="extras_ota_pendente">A rendszerfrissítés az időablakra vár</string>
     <string name="extras_ota_nenhuma">Nincs függőben lévő rendszerfrissítés</string>
     <string name="guardar_dados_titulo">A Sofaly adatai védettek</string>
-    <string name="guardar_dados_texto">Az adatok törlése kitörölné a beállításokat, az ébresztőket és a Sofaly párosítását a TV-vel. Semmi sem lett törölve. A nulláról kezdéshez használja a panel mentését vagy egy számítógépet (adb).</string>
+    <string name="guardar_dados_texto">Az adatok törlése kitörölné a beállításokat, az ébresztőket és a Sofaly párosítását a TV-vel. Semmi sem lett törölve. A nulláról kezdéshez használja a panel mentését vagy egy számítógépet.</string>
     <string name="dono_titulo">A Sofaly legyen a device owner</string>
     <string name="dono_texto">Ez néhány másodpercre kikapcsolja a Google-t (a fiók megmarad és magától visszajön), és a Sofaly-t teszi device ownerré: alkalmazások elrejtése, a HOME rögzítése, a leállítás vagy törlés letiltása. Akkor tegye, amikor senki sem használja a TV-t.</string>
     <string name="dono_usuarios">A TV további felhasználói is ELTÁVOLÍTÁSRA kerülnek az adataikkal együtt: %s.</string>

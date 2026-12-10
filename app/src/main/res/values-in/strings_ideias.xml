@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">Pembaruan sistem menunggu jendela waktunya</string>
     <string name="extras_ota_nenhuma">Tidak ada pembaruan sistem tertunda</string>
     <string name="guardar_dados_titulo">Data Sofaly dilindungi</string>
-    <string name="guardar_dados_texto">Menghapus data akan menghapus setelan, alarm, dan pemasangan Sofaly dengan TV. Tidak ada yang dihapus. Untuk mulai dari awal, gunakan cadangan panel atau komputer (adb).</string>
+    <string name="guardar_dados_texto">Menghapus data akan menghapus setelan, alarm, dan pemasangan Sofaly dengan TV. Tidak ada yang dihapus. Untuk mulai dari awal, gunakan cadangan panel atau komputer.</string>
     <string name="dono_titulo">Jadikan Sofaly device owner</string>
     <string name="dono_texto">Ini mematikan Google selama beberapa detik (akun tetap ada dan kembali sendiri) dan menjadikan Sofaly device owner: menyembunyikan aplikasi, mengunci HOME, dan memblokir hentikan atau hapus data. Lakukan saat tidak ada yang memakai TV.</string>
     <string name="dono_usuarios">Pengguna tambahan di TV juga akan DIHAPUS, beserta datanya: %s.</string>

@@ -12,7 +12,7 @@
     <string name="emp_negar">Từ chối</string>
     <string name="emp_permitir">Luôn cho phép</string>
     <string name="emp_pedido_titulo">Cho phép %1$s dùng quyền hệ thống của Sofaly?</string>
-    <string name="emp_pedido_texto">Ứng dụng sẽ làm được những gì adb làm: cài và gỡ ứng dụng, đổi cài đặt hệ thống và hơn thế. Chỉ cho phép ứng dụng bạn tin tưởng. Bạn có thể thu hồi sau trong bảng điều khiển web.</string>
+    <string name="emp_pedido_texto">Ứng dụng sẽ điều khiển được TV như một máy tính được kết nối: cài và gỡ ứng dụng, đổi cài đặt hệ thống và hơn thế. Chỉ cho phép ứng dụng bạn tin tưởng. Bạn có thể thu hồi sau trong bảng điều khiển web.</string>
     <string name="emp_pin_titulo">PIN bảng điều khiển để cho phép</string>
     <string name="emp_sem_pin">Hãy đặt PIN bảng điều khiển trước (Cài đặt, Bảng điều khiển web).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
@@ -26,5 +26,5 @@
     <string name="emd_pin_total">TOÀN QUYỀN: ứng dụng làm được mọi điều Sofaly làm được, kể cả xóa sạch TV. PIN bảng điều khiển</string>
     <string name="emp_so_controle">Chỉ một phím trên điều khiển TV mới xác nhận được việc này.</string>
     <string name="emp_adb_pin_titulo">Thay PIN bảng điều khiển?</string>
-    <string name="emp_adb_pin_texto">Một lệnh gửi qua adb muốn thay PIN bảng điều khiển. Chỉ cho phép nếu chính bạn đã gửi lệnh đó.</string>
+    <string name="emp_adb_pin_texto">Một lệnh gửi từ máy tính muốn thay PIN bảng điều khiển. Chỉ cho phép nếu chính bạn đã gửi lệnh đó.</string>
 </resources>

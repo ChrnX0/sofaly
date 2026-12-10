@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">시스템 업데이트가 시간대를 기다리는 중</string>
     <string name="extras_ota_nenhuma">대기 중인 시스템 업데이트 없음</string>
     <string name="guardar_dados_titulo">Sofaly 데이터 보호됨</string>
-    <string name="guardar_dados_texto">데이터를 지우면 설정, 알람, Sofaly와 TV의 페어링이 삭제됩니다. 아무것도 삭제되지 않았습니다. 처음부터 시작하려면 패널 백업이나 컴퓨터(adb)를 사용하세요.</string>
+    <string name="guardar_dados_texto">데이터를 지우면 설정, 알람, Sofaly와 TV의 페어링이 삭제됩니다. 아무것도 삭제되지 않았습니다. 처음부터 시작하려면 패널 백업이나 컴퓨터를 사용하세요.</string>
     <string name="dono_titulo">Sofaly를 기기 소유자로 설정</string>
     <string name="dono_texto">몇 초 동안 Google을 끄고(계정은 유지되며 자동으로 돌아옴) Sofaly를 기기 소유자로 만듭니다: 앱 숨기기, 홈 화면 고정, 중지 또는 삭제 차단. 아무도 TV를 사용하지 않을 때 하세요.</string>
     <string name="dono_usuarios">TV의 추가 사용자도 데이터와 함께 삭제됩니다: %s.</string>

@@ -12,7 +12,7 @@
     <string name="emp_negar">Weigeren</string>
     <string name="emp_permitir">Altijd toestaan</string>
     <string name="emp_pedido_titulo">%1$s toestaan de systeemkrachten van Sofaly te gebruiken?</string>
-    <string name="emp_pedido_texto">De app kan dan doen wat adb doet: apps installeren en verwijderen, systeeminstellingen wijzigen en meer. Sta het alleen toe aan apps die je vertrouwt. Je kunt het later intrekken in het webpaneel.</string>
+    <string name="emp_pedido_texto">De app kan dan de tv bedienen als een aangesloten computer: apps installeren en verwijderen, systeeminstellingen wijzigen en meer. Sta het alleen toe aan apps die je vertrouwt. Je kunt het later intrekken in het webpaneel.</string>
     <string name="emp_pin_titulo">Pincode van het paneel om toe te staan</string>
     <string name="emp_sem_pin">Stel eerst de pincode van het paneel in (Instellingen, Webpaneel).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
@@ -26,5 +26,5 @@
     <string name="emd_pin_total">VOLLEDIGE MACHT: de app kan alles wat Sofaly kan, zelfs de tv wissen. Pincode van het paneel</string>
     <string name="emp_so_controle">Alleen een toets op de afstandsbediening van de tv kan dit bevestigen.</string>
     <string name="emp_adb_pin_titulo">Pincode van het paneel vervangen?</string>
-    <string name="emp_adb_pin_texto">Een opdracht via adb wil de pincode van het paneel vervangen. Sta het alleen toe als je die zelf hebt gestuurd.</string>
+    <string name="emp_adb_pin_texto">Een opdracht vanaf een computer wil de pincode van het paneel vervangen. Sta het alleen toe als je die zelf hebt gestuurd.</string>
 </resources>

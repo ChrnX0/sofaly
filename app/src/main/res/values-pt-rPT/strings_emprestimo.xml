@@ -12,7 +12,7 @@
     <string name="emp_negar">Negar</string>
     <string name="emp_permitir">Permitir sempre</string>
     <string name="emp_pedido_titulo">Permitir que %1$s use os poderes de sistema do Sofaly?</string>
-    <string name="emp_pedido_texto">O app vai conseguir fazer o que o adb faz: instalar e remover apps, mudar definições do sistema e mais. Só permita apps em que confia. Dá para revogar depois no painel web.</string>
+    <string name="emp_pedido_texto">O app vai conseguir controlar a TV como um computador ligado a ela: instalar e remover apps, mudar definições do sistema e mais. Só permita apps em que confia. Dá para revogar depois no painel web.</string>
     <string name="emp_pin_titulo">PIN do painel para permitir</string>
     <string name="emp_sem_pin">Defina o PIN do painel primeiro (Definições, Painel web).</string>
     <string name="emd_titulo">Emprestar o comando de dono a outros apps (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">PODER TOTAL: o app pode fazer tudo o que o Sofaly faz, até apagar a TV. PIN do painel</string>
     <string name="emp_so_controle">Só uma tecla do comando da TV confirma isto.</string>
     <string name="emp_adb_pin_titulo">Substituir o PIN do painel?</string>
-    <string name="emp_adb_pin_texto">Um comando enviado pelo adb quer substituir o PIN do painel. Permita apenas se foi o próprio a enviá-lo.</string>
+    <string name="emp_adb_pin_texto">Um comando enviado a partir de um computador quer substituir o PIN do painel. Permita apenas se foi o próprio a enviá-lo.</string>
 </resources>

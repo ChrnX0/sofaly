@@ -12,7 +12,7 @@
     <string name="emp_negar">Megtagadás</string>
     <string name="emp_permitir">Mindig engedélyez</string>
     <string name="emp_pedido_titulo">Engedi, hogy %1$s használja a Sofaly rendszerképességeit?</string>
-    <string name="emp_pedido_texto">Az alkalmazás azt teheti, amit az adb: alkalmazásokat telepíthet és távolíthat el, rendszerbeállításokat módosíthat és még többet. Csak megbízható alkalmazásoknak engedélyezze. Később a webpanelen visszavonhatja.</string>
+    <string name="emp_pedido_texto">Az alkalmazás úgy vezérelheti a TV-t, mint egy hozzá csatlakoztatott számítógép: alkalmazásokat telepíthet és távolíthat el, rendszerbeállításokat módosíthat és még többet. Csak megbízható alkalmazásoknak engedélyezze. Később a webpanelen visszavonhatja.</string>
     <string name="emp_pin_titulo">Panel-PIN az engedélyezéshez</string>
     <string name="emp_sem_pin">Előbb állítsa be a panel PIN-jét (Beállítások, Webpanel).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
@@ -26,5 +26,5 @@
     <string name="emd_pin_total">TELJES HATALOM: az alkalmazás bármit megtehet, amit a Sofaly, akár a TV-t is törölheti. Panel-PIN</string>
     <string name="emp_so_controle">Ezt csak a TV távirányítójának egy gombja erősítheti meg.</string>
     <string name="emp_adb_pin_titulo">Lecseréli a panel PIN-kódját?</string>
-    <string name="emp_adb_pin_texto">Egy adb-n küldött parancs le akarja cserélni a panel PIN-kódját. Csak akkor engedélyezze, ha Ön küldte.</string>
+    <string name="emp_adb_pin_texto">Egy számítógépről küldött parancs le akarja cserélni a panel PIN-kódját. Csak akkor engedélyezze, ha Ön küldte.</string>
 </resources>

@@ -27,7 +27,7 @@
     <string name="extras_ota_pendente">Aktualizace systému čeká na okno</string>
     <string name="extras_ota_nenhuma">Žádná čekající aktualizace systému</string>
     <string name="guardar_dados_titulo">Data Sofaly chráněna</string>
-    <string name="guardar_dados_texto">Vymazání dat by smazalo nastavení, budíky a spárování Sofaly s televizorem. Nic nebylo smazáno. Chcete-li začít od začátku, použijte zálohu z panelu nebo počítač (adb).</string>
+    <string name="guardar_dados_texto">Vymazání dat by smazalo nastavení, budíky a spárování Sofaly s televizorem. Nic nebylo smazáno. Chcete-li začít od začátku, použijte zálohu z panelu nebo počítač.</string>
     <string name="dono_titulo">Udělat z Sofaly vlastníka zařízení</string>
     <string name="dono_texto">Tím se na pár sekund vypne Google (účet zůstane a sám se vrátí) a Sofaly se stane vlastníkem zařízení: skrývání aplikací, připnutí HOME a blokování zastavení nebo vymazání. Proveďte to, když nikdo televizor nepoužívá.</string>
     <string name="dono_usuarios">Další uživatelé na televizoru budou také ODEBRÁNI, i s jejich daty: %s.</string>
