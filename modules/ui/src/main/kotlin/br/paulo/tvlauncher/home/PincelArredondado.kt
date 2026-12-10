@@ -49,7 +49,7 @@ class PincelArredondado {
 
     companion object {
         /**
-         * Assa a capa FORA da tela (A/B capa_assada, 10/12/2026): devolve um bitmap [w]x[h] com a [foto] em CENTER_CROP
+         * Assa a capa FORA da tela (padrão desde 10/12/2026; capa_pincel desliga): devolve um bitmap [w]x[h] com a [foto] em CENTER_CROP
          * e os cantos com [raioPx] já transparentes, para o card só copiar a cada quadro (sem pincel nem recorte).
          * Por quê: assando na thread da tela (1ª versão, #1920) a Sala mediu 40-43% de quadros lentos em Séries, com 26
          * lentos só na thread da tela: cada card reaproveitado na rolagem assava de novo ali. Aqui roda na fila de fundo

@@ -56,7 +56,7 @@ class CapaCartao(ctx: Context, val raioPx: Float) : ImageView(ctx) {
     // Lidos na hora: o :player relê o arquivo do A/B ao abrir a tela, antes dos cards nascerem.
     private val semCantos get() = PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_SEM_RECORTE)
     private val recorteAntigo get() = PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_RECORTE_ANTIGO)
-    private val assada get() = PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_ASSADA)
+    private val assada get() = PlayerDrawDebug.capaAssada
 
     // Pinta a foto arredondada onde o CENTER_CROP a poria (PincelArredondado, também usado em "Todos os apps").
     private val pincel = PincelArredondado()
@@ -87,7 +87,7 @@ class CapaCartao(ctx: Context, val raioPx: Float) : ImageView(ctx) {
         val atual = drawable
         if (atual != null) {
             // Recorte antigo ligado ou sem cantos (A/B): o desenho normal do ImageView. Algo que não é foto também.
-            // capa_assada: o pôster já veio assado no tamanho do card (PlayerLogos, fila de fundo), com os cantos
+            // Capa assada (padrão): o pôster já veio assado no tamanho do card (PlayerLogos, fila de fundo), com os cantos
             // transparentes: o desenho normal do ImageView é uma cópia 1:1, sem pincel nem recorte.
             if (clipToOutline || semCantos || (assada && jaAssada(atual)) || !pincel.desenhar(this, c, raioPx)) super.onDraw(c)
             return

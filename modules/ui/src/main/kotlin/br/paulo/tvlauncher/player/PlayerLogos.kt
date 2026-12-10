@@ -72,9 +72,9 @@ object PlayerLogos {
         alvo.tag = url
         alvo.setImageDrawable(null)
         if (url.isEmpty() || !M3u.urlAceita(url) || pular(url)) return
-        // A/B capa_assada (10/12/2026): o pôster vem assado no tamanho do card, com os cantos (CapaCartao), e fica no
+        // Capa assada (padrão desde 10/12/2026; capa_pincel volta ao pincel): o pôster vem assado no tamanho do card, com os cantos (CapaCartao), e fica no
         // cache com esse tamanho na chave.
-        val assar = if (lado > LADO_PX && alvo is CapaCartao && PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_ASSADA))
+        val assar = if (lado > LADO_PX && alvo is CapaCartao && PlayerDrawDebug.capaAssada)
             CapaCartao.tamanhoParaAssar(alvo)?.let { Triple(it.first, it.second, alvo.raioPx) } else null
         val k = chave(lado, url) + (assar?.let { "|assada|${it.first}x${it.second}|${it.third}" } ?: "")
         ImageCache.get(k)?.let { alvo.setImageBitmap(it); return }

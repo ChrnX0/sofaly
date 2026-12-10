@@ -20,6 +20,11 @@ import java.io.File
  *   (PincelArredondado). Medido no mesmo dia (v494333, Séries): pincel 22% de quadros lentos, sem cantos 13%, recorte
  *   antigo 27%. Mesma cara; se chegar perto do "sem cantos", vira o padrão. 1ª versão (#1920) assava na thread da tela
  *   a cada card reaproveitado: 40-43% lentos (v494425). Agora assa na fila de fundo que baixa o pôster (PlayerLogos).
+ *   Medido na Sala (v494497, Séries, 2 rodadas): pincel 21/14% lentos, assada 12/11% (p99 25), sem cantos 8/5%. Chegou
+ *   perto: desde então a capa assada é o PADRÃO, e a chave virou o contrário:
+ * - capa_pincel: volta ao pincel arredondado desenhado a cada quadro (o padrão anterior), para medir contra a assada.
+ *   Custo da assada: o pôster fica em ARGB no tamanho do card (antes RGB_565 no lado 360), ~2x memória por pôster no
+ *   cache de imagens (20 MB). Os primeiros cards da primeira abertura, sem tamanho conhecido, usam o pincel.
  *
  * Por que um arquivo e não a memória (como [br.paulo.tvlauncher.home.HomeDrawDebug]): Filmes e Séries rodam no processo
  * `:player`, e o comando EXTRAS roda no principal. O comando grava o arquivo; o `:player` relê ao abrir cada tela de
@@ -31,8 +36,8 @@ object PlayerDrawDebug {
     const val CAPA_SEM_RECORTE = "capa_sem_recorte"
     const val CAPA_NA_PLACA = "capa_na_placa"
     const val CAPA_RECORTE_ANTIGO = "capa_recorte_antigo"
-    const val CAPA_ASSADA = "capa_assada"
-    val REDUCOES = setOf(CAPA_SEM_RECORTE, CAPA_NA_PLACA, CAPA_RECORTE_ANTIGO, CAPA_ASSADA)
+    const val CAPA_PINCEL = "capa_pincel"
+    val REDUCOES = setOf(CAPA_SEM_RECORTE, CAPA_NA_PLACA, CAPA_RECORTE_ANTIGO, CAPA_PINCEL)
     // Arquivo simples, não SharedPreferences: fica fora do backup de propósito (vale só para a medição desta TV).
     private const val NOME_DO_ARQUIVO = "player_pecas"
 
@@ -41,6 +46,12 @@ object PlayerDrawDebug {
         private set
 
     fun tem(r: String) = r in reducoes
+
+    /** A capa vem assada (padrão desde 10/12/2026), salvo quando uma chave pede outro jeito de desenhar os cantos. */
+    val capaAssada get() = assadaCom(reducoes)
+
+    /** Puro, testado: só pincel, recorte antigo ou sem cantos tiram a capa assada. */
+    fun assadaCom(r: Set<String>) = CAPA_PINCEL !in r && CAPA_RECORTE_ANTIGO !in r && CAPA_SEM_RECORTE !in r
 
     /** Texto do comando -> reduções conhecidas. "nenhuma", vazio ou nulo = nenhuma. Puro, testado. */
     fun ler(texto: String?): Set<String> =
