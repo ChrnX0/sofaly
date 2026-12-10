@@ -142,9 +142,9 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>The home screen</b> · A tidy screen anyone understands, arranged the way you like. (19)</summary>
 
-- **One bar of apps.** Your apps in a single bar, with the category above it (Tools, Watch, Listen, Play and Apps). ◀ ▶ pick the app, ▲ ▼ switch category. The rest of the screen is left for your wallpaper, in large text. <sub>It's the home screen: it shows up when you press HOME.</sub>
+- **One bar of apps.** Your apps in a single bar, with the category above it (Tools, Watch, Listen, Play and Apps). The rest of the screen is left for your wallpaper, in large text. <sub>It's the home screen: it shows up when you press HOME.</sub>
 - **Continue.** One place to get back to what you were doing: the episode, the station, the podcast or the last app. <sub>Off by default: turn it on in Tools › Fine-tune.</sub>
-- **Top bar.** Search, voice, the weather in one line and the clock, always in the same place. It folds away while you browse so the screen can breathe. <sub>Go up to it with ▲.</sub>
+- **Top bar.** Search, voice, the weather in one line and the clock, always in the same place. It folds away while you browse so the screen can breathe. <sub>Go up to it.</sub>
 - **Google keeps working.** The Google Assistant, Gemini, search and your Google account work as before. Sofaly changes the home screen, not your TV. <sub>Use the microphone button as always.</sub>
 - **Quick panel.** Wi-Fi, Bluetooth, sleep timer, sound output, alarm, profiles, notifications and the shopping list, from any app. <sub>Hold BACK.</sub>
 - **Your remote, your rules.** HOME always comes back to Sofaly. Holding BACK opens the quick panel, holding HOME opens the House, and holding OK on an app opens its menu. <sub>A key tester shows every button the TV receives.</sub>
@@ -168,18 +168,18 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <summary><b>Watch</b> · Your movies, your series and a home-theater player. (14)</summary>
 
 - **From the network.** Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP and USB drives. <sub>Servers that are on and USB drives show up by themselves; the rest go in Add.</sub>
-- **A player that plays everything.** Dolby (AC3, E-AC3), DTS and TrueHD sound, and Blu-ray, DVD and anime subtitles, without installing Kodi or VLC. <sub>Press ▼ during a video for audio, subtitles and subtitle size.</sub>
+- **A player that plays everything.** Dolby (AC3, E-AC3), DTS and TrueHD sound, and Blu-ray, DVD and anime subtitles, without installing Kodi or VLC. <sub>During a video, the player menu has audio, subtitles and subtitle size.</sub>
 - **Picks up where you stopped.** Movies and episodes come back at the right spot. The next episode starts after 10 seconds, and after 3 in a row the TV asks if you're still watching. <sub>Works by itself.</sub>
 - **Skip intro.** When a series' intro is known, “Skip intro · OK” shows up. You can also mark the intro once and the TV remembers. <sub>On out of the box.</sub>
 - **Preferred audio and subtitles.** Original with subtitles or dubbed, chosen once and remembered per title. Subtitles from the internet when the file has none. <sub>TV and movies › Preferred audio.</sub>
 - **Movies without judder.** The TV switches to 24 Hz while a movie plays, so camera pans stay smooth. <sub>Turns on with the movie; the screen blinks black for a second.</sub>
-- **See and hear better.** Subtitles on a black box or in yellow, “Clearer voice” that brings out speech, and “Even volume” that tames loud movies and lifts quiet ones. <sub>In the player's ▼ menu.</sub>
+- **See and hear better.** Subtitles on a black box or in yellow, “Clearer voice” that brings out speech, and “Even volume” that tames loud movies and lifts quiet ones. <sub>In the player's menu.</sub>
 - **Automatic subtitles.** When the movie's audio isn't in your language, the TV looks for a subtitle online by itself. <sub>Automatic: no need to pick it. Settings › TV and movies.</sub>
 - **Full movie pages.** Poster, rating, cast, trailer, age rating and the movie's collection on a beautiful page, in large text. With “Who is that actor?”: photo, character and other work. <sub>OK on a movie or series.</sub>
 - **Your Trakt and Simkl lists.** What you want to watch and what you've watched, synced with your account and your other devices. <sub>Sign in with the QR in TV and movies › Movie and series services.</sub>
 - **One search for everything.** Finds movies, series, stations and apps at once, and carries the same search to YouTube, Netflix or Prime Video. <sub>In the top bar, or by voice.</sub>
-- **Two subtitles at once.** For example, your language at the bottom and the original on top, to learn or to watch together. <sub>Player ▼ menu › Subtitles.</sub>
-- **Louder dialogue.** When 5.1 sound becomes stereo, speech stays in front and explosions don't drown out voices. <sub>Player ▼ menu.</sub>
+- **Two subtitles at once.** For example, your language at the bottom and the original on top, to learn or to watch together. <sub>Player menu › Subtitles.</sub>
+- **Louder dialogue.** When 5.1 sound becomes stereo, speech stays in front and explosions don't drown out voices. <sub>Player menu.</sub>
 - **No spoilers and a second language.** The summary of an episode you haven't seen stays hidden. No audio or subtitles in your language? The second one you chose comes in. <sub>TV and movies › Second language.</sub>
 
 </details>
