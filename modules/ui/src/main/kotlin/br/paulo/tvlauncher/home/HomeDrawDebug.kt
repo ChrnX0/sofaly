@@ -74,8 +74,14 @@ object HomeDrawDebug {
      *   camada de hardware (ViewPropertyAnimator.withLayer). Sem ela, cada quadro dos ~300 ms redesenha as letras com a
      *   sombra de 10 dp de desfoque, e o desfoque de texto vira caminho no atlas (DrawAtlasPathOp no atrace da Sala);
      *   com ela, letras e sombra são desenhadas uma vez e cada quadro só cola a camada. Mesma cara.
+     * - camada_fora (10/12/2026): cada texto visível de FORA do StripLayer (ilha, relógio, barra de cima...) vira uma camada
+     *   de hardware. Na Sala, "textos_outros" desligado levou a troca de mundo de 7-9% de quadros perdidos a 0-0,3%: esses
+     *   textos não mudam na troca, mas a arte de tela cheia muda e cada quadro refaz a tela inteira, então a RenderThread
+     *   redesenha as letras deles (com a sombra de 8 dp de desfoque) a cada quadro. Na camada, letras e sombra são
+     *   desenhadas uma vez (de novo só quando o texto muda: o relógio, uma vez por minuto) e cada quadro só cola a textura.
+     *   Mesma cara. Custo: uma textura do tamanho de cada texto.
      */
-    val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada")   // fundo_opaco virou padrão (04/12/2026)
+    val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora")   // fundo_opaco virou padrão (04/12/2026)
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada")
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
@@ -142,6 +148,11 @@ object HomeDrawDebug {
             if ("recorte_banner" in r && v is ViewGroup) {
                 val banner = bannerDe(v)
                 if (banner != null) { val quer = banner.visibility == View.VISIBLE; if (v.clipToOutline != quer) v.clipToOutline = quer }
+            }
+            // camada_fora: só os textos à mostra (um escondido por alpha 0 ou pai oculto não ganha textura à toa)
+            if ("camada_fora" in r && strip == null && v is TextView) {
+                val quer = if (v.isShown && v.alpha > 0f) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE
+                if (v.layerType != quer) v.setLayerType(quer, null)
             }
         }
     }

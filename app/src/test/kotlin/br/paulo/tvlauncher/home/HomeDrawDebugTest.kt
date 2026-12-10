@@ -38,4 +38,10 @@ class HomeDrawDebugTest {
             assertEquals("a HOME se refaz a cada troca", 3, refez)
         } finally { HomeDrawDebug.aoMudar = null; HomeDrawDebug.comando(null) }
     }
+
+    /** A camada dos textos de fora da linha (10/12/2026) é uma redução, não uma peça. */
+    @Test fun camadaDosTextosDeFora() {
+        assertEquals(setOf("camada_fora"), HomeDrawDebug.ler("camada_fora", HomeDrawDebug.REDUCOES))
+        assertEquals(emptySet<String>(), HomeDrawDebug.ler("camada_fora"))
+    }
 }
