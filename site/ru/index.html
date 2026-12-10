@@ -642,10 +642,24 @@ addEventListener('keydown',e=>{
 addEventListener('pointerdown',()=>{Snd.init();hideHint()},{capture:true});
 let wl=0;addEventListener('wheel',e=>{if(scr||sh)return;hideHint();const dx=Math.abs(e.deltaX),dy=Math.abs(e.deltaY);if(Math.max(dx,dy)<20||Date.now()-wl<(dx>dy?140:420))return;wl=Date.now();Snd.init();
   if(dx>dy)stepCard(e.deltaX>0?1:-1,0);else stepWorld(e.deltaY>0?1:-1,0);e.preventDefault()},{passive:false});
-let t0=null;addEventListener('touchstart',e=>{t0=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
-addEventListener('touchend',e=>{if(!t0||scr||sh)return;const dx=e.changedTouches[0].clientX-t0[0],dy=e.changedTouches[0].clientY-t0[1];t0=null;
-  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){Snd.init();hideHint();stepCard(dx<0?1:-1,0)}
-  else if(Math.abs(dy)>50){Snd.init();hideHint();stepWorld(dy<0?1:-1,0)}},{passive:true});
+/* deslize no celular: a fileira segue o dedo (horizontal) e, ao soltar, anda quantos cards a distância e a velocidade pedirem; vertical troca de mundo */
+let t0=null,tm=null,drag=false,vx=0;
+const cardStep=()=>(CW+10)*U,baseX=()=>-Math.max(0,sel[cur]-3)*cardStep();
+addEventListener('touchstart',e=>{t0=[e.touches[0].clientX,e.touches[0].clientY];tm=[t0[0],performance.now()];drag=false;vx=0},{passive:true});
+addEventListener('touchmove',e=>{if(!t0||scr||sh||!track)return;const x=e.touches[0].clientX,dx=x-t0[0],dy=e.touches[0].clientY-t0[1],now=performance.now();
+  if(!drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){drag=true;track.style.transition='none';hideHint()}else return}
+  if(now>tm[1]){vx=(x-tm[0])/(now-tm[1])*.6+vx*.4;tm=[x,now]}
+  const atEnd=(dx>0&&sel[cur]===0)||(dx<0&&sel[cur]===cards.length-1);
+  track.style.transform='translateX('+(baseX()+(atEnd?dx*.35:dx))+'px)'},{passive:true});
+addEventListener('touchend',e=>{if(!t0)return;const dx=e.changedTouches[0].clientX-t0[0],dy=e.changedTouches[0].clientY-t0[1],was=drag;t0=null;drag=false;
+  if(was&&track){track.style.transition='';
+    /* distância + inércia (150 ms de velocidade); no mínimo 1 card se passou de 40 px */
+    const proj=dx+vx*150;let n=Math.round(-proj/cardStep());if(n===0&&Math.abs(dx)>40)n=dx<0?1:-1;
+    const ni=Math.max(0,Math.min(cards.length-1,sel[cur]+n));
+    if(ni===sel[cur]){if(n!==0)Snd.play('BORDA',cur);ringTo(false)}else{Snd.init();Snd.play('ANDAR',cur);select(ni,ni>sel[cur]?1:-1)}return}
+  if(scr||sh)return;
+  if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)){Snd.init();hideHint();stepWorld(dy<0?1:-1,0)}},{passive:true});
+addEventListener('touchcancel',()=>{if(drag&&track){track.style.transition='';ringTo(false)}t0=null;drag=false},{passive:true});
 addEventListener('resize',()=>{metrics();fitCenter();railLayout();ringTo(true);setIsland(ORDER[cur],true);if(tour)place(ORDER[cur],true)});
 addEventListener('hashchange',()=>{const i=ORDER.indexOf(location.hash.slice(1));if(i>=0&&i!==cur)goWorld(i,false)});
 /* ---------- folhas de vidro: Funções, Planos, Desenvolvedores, Ajuda ---------- */
