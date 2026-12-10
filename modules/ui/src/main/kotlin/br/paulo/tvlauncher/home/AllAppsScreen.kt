@@ -206,7 +206,11 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
                 if (primeiro == null) primeiro = v
                 if (alvo == null && c.pkg == focus) alvo = v
             }
-            coluna.addView(HorizontalScrollView(context).apply {
+            val semEsmaecer = HomeDrawDebug.APPS_SEM_ESMAECER in HomeDrawDebug.reducoes
+            coluna.addView(object : HorizontalScrollView(context) {
+                override fun getLeftFadingEdgeStrength() = if (semEsmaecer) 0f else super.getLeftFadingEdgeStrength()
+                override fun getRightFadingEdgeStrength() = if (semEsmaecer) 0f else super.getRightFadingEdgeStrength()
+            }.apply {
                 isHorizontalScrollBarEnabled = false; clipChildren = false; clipToPadding = false
                 isHorizontalFadingEdgeEnabled = true; setFadingEdgeLength(dp(32))   // o 5º cartão esmaece antes do painel
                 setPaddingRelative(dp(8), dp(8), dp(8), dp(8))

@@ -108,10 +108,10 @@ object HomeDrawDebug {
      */
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora",
         "sem_paralaxe", "capa_sem_zoom", "camada_nomes", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_RECORTE, APPS_SEM_SOMBRA)   // fundo_opaco virou padrão (04/12/2026)
+        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_RECORTE, APPS_SEM_SOMBRA, APPS_SEM_ESMAECER)   // fundo_opaco virou padrão (04/12/2026)
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_RECORTE, APPS_SEM_SOMBRA)
+        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_RECORTE, APPS_SEM_SOMBRA, APPS_SEM_ESMAECER)
 
     /**
      * apps_recorte_antigo (10/12/2026): os cartões de "Todos os apps" voltam ao recorte arredondado (clipToOutline) em vez
@@ -127,6 +127,13 @@ object HomeDrawDebug {
 
     /** apps_sem_sombra (10/12/2026): o cartão em foco de "Todos os apps" fica sem translationZ (sem a sombra do Android). */
     const val APPS_SEM_SOMBRA = "apps_sem_sombra"
+
+    /**
+     * apps_sem_esmaecer (10/12/2026): as fileiras de "Todos os apps" deixam de desenhar a borda que esmaece (força 0; a
+     * folga de rolagem continua). Cada borda visível custa uma camada fora da tela por quadro, e na Mali cada troca de
+     * alvo de desenho esvazia os ladrilhos. Muda a cara (o 5º cartão deixa de esmaecer): só para medir.
+     */
+    const val APPS_SEM_ESMAECER = "apps_sem_esmaecer"
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
