@@ -43,6 +43,21 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
 <style>
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../assets/stage/fonts/nunito-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(../assets/stage/fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(../assets/stage/fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../assets/stage/fonts/nunito-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(../assets/stage/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(../assets/stage/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(../assets/stage/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(../assets/stage/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(../assets/stage/fonts/manrope-latin-800-normal.woff2) format('woff2')}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+
+<style>
 :root{
   --bg:#171717; --bg2:#121212; --fg:#FFF3E6; --mut:#C9C9C9; --line:#333333;
   --orange:#FF6A2B; --screen:#1E1E1E; --card:#212121;
@@ -351,10 +366,6 @@ html{scroll-behavior:smooth}
 .dl a{color:#FF8A55;font-weight:700;direction:ltr;unicode-bidi:isolate}
 @media (prefers-reduced-motion:reduce){.ant{animation:none}}
 </style>
-</head>
-<body>
-<a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
-
 
 <header class="top"><div class="in"><a class="brand" href="./" aria-label="Sofaly"><svg class="logo-mark" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span>Sofa<i>ly</i></span></a><nav><a href="#mundos">ฟีเจอร์</a><a href="#planos">แพ็กเกจ</a><a href="#dev">นักพัฒนา</a><a href="../help.html?l=th">ความช่วยเหลือ</a></nav><label class="lang"><span class="sr">ภาษา</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><select id="lang"><option value="../features.html" data-code="en">English</option><option value="../ar/features.html" data-code="ar">العربية</option><option value="../cs/features.html" data-code="cs">Čeština</option><option value="../da/features.html" data-code="da">Dansk</option><option value="../de/features.html" data-code="de">Deutsch</option><option value="../el/features.html" data-code="el">Ελληνικά</option><option value="../es/features.html" data-code="es">Español</option><option value="../fi/features.html" data-code="fi">Suomi</option><option value="../fr/features.html" data-code="fr">Français</option><option value="../hi/features.html" data-code="hi">हिन्दी</option><option value="../hu/features.html" data-code="hu">Magyar</option><option value="../id/features.html" data-code="id">Bahasa Indonesia</option><option value="../it/features.html" data-code="it">Italiano</option><option value="../ja/features.html" data-code="ja">日本語</option><option value="../ko/features.html" data-code="ko">한국어</option><option value="../nb/features.html" data-code="nb">Norsk bokmål</option><option value="../nl/features.html" data-code="nl">Nederlands</option><option value="../pl/features.html" data-code="pl">Polski</option><option value="../pt-PT/features.html" data-code="pt-PT">Português (Portugal)</option><option value="../pt/features.html" data-code="pt">Português</option><option value="../ro/features.html" data-code="ro">Română</option><option value="../ru/features.html" data-code="ru">Русский</option><option value="../sv/features.html" data-code="sv">Svenska</option><option value="features.html" selected data-code="th">ไทย</option><option value="../tr/features.html" data-code="tr">Türkçe</option><option value="../uk/features.html" data-code="uk">Українська</option><option value="../vi/features.html" data-code="vi">Tiếng Việt</option><option value="../zh/features.html" data-code="zh">中文（简体）</option></select></label></div></header>
 <main id="main">

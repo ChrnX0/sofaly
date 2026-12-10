@@ -270,7 +270,11 @@ def page_home(L, page="index"):
     hd = re.sub(r'<link rel="stylesheet" href="[^"]*assets/site.css">\n<script src="[^"]*assets/site.js" defer></script>\n', "", hd)
     hd = hd.replace('<meta name="theme-color" content="#141413">', '<meta name="theme-color" content="#171717">')
     hd = hd.replace("</head>\n<body>\n", "")
-    s = hd + s.replace("<style>", "<style>", 1)
+    # Own fonts (no request to Google; a weight without a file uses the nearest one): this page has no site.css
+    ff = lambda fam, w, f: f"@font-face{{font-family:{fam};font-weight:{w};font-display:swap;src:url({pre}assets/stage/fonts/{fam.lower()}-latin-{f}-normal.woff2) format('woff2')}}\n"
+    fonts = "<style>\n" + "".join(ff(*a) for a in [("Nunito", 400, 400), ("Nunito", 600, 700), ("Nunito", 700, 700), ("Nunito", 800, 900),
+                                                   ("Manrope", 400, 500), ("Manrope", 500, 500), ("Manrope", 600, 700), ("Manrope", 700, 700), ("Manrope", 800, 800)]) + "</style>\n"
+    s = hd + fonts + s.replace("<style>", "<style>", 1)
     s = s.replace("<style>", "</head>\n<body>\n" if False else "<style>", 1)
     i = s.index("</style>") + len("</style>")
     s = s[:i] + "\n</head>\n<body>\n" + s[i:]
