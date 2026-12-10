@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.alarm
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.AppIdentity
 import br.paulo.tvlauncher.family.Recado
 import br.paulo.tvlauncher.family.Uso
@@ -172,7 +173,7 @@ object TocandoAgora {
 
     /** Título de uma linha, sem quebras, cortado com "…" (o TextView também corta pela largura; isto evita texto enorme). */
     fun tituloPilula(t: String): String = t.replace(Regex("""\s+"""), " ").trim().let {
-        if (it.length > MAX_TITULO_PILULA) it.take(MAX_TITULO_PILULA - 1).trimEnd() + "…" else it
+        if (it.length > MAX_TITULO_PILULA) it.takeSafe(MAX_TITULO_PILULA - 1).trimEnd() + "…" else it
     }
 }
 

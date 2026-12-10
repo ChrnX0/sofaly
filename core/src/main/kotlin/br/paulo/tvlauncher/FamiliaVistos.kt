@@ -29,7 +29,7 @@ object FamiliaVistos {
             val t = (texto ?: "").replace(Regex("\\s+"), " ").trim()
             return when {
                 t.isEmpty() && temFoto -> "📷"
-                t.length > 40 -> t.take(39).trimEnd() + "…"
+                t.length > 40 -> t.takeSafe(39).trimEnd() + "…"
                 else -> t
             }
         }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.Prefs
 import java.text.Normalizer
 import org.json.JSONObject
@@ -301,7 +302,7 @@ object Idioma {
     fun tituloCurto(nome: String, max: Int = 34): String {
         if (nome.length <= max) return nome
         val corte = nome.lastIndexOf(' ', max - 1).takeIf { it >= max / 2 } ?: (max - 1)
-        return nome.substring(0, corte).trimEnd(' ', '-', ':', '·', ',', '–') + "…"
+        return nome.takeSafe(corte).trimEnd(' ', '-', ':', '·', ',', '–') + "…"
     }
 
     /** O título sem marca, ano, acento nem pontuação: "Duna: Parte 2 (2024) [L]" e "Duna - Parte 2 (2024)" dão o mesmo. */

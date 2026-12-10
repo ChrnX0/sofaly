@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.takeSafe
+
 /**
  * Barra de cima "Ilha" (Paulo, 18/11/2026: a mistura A+B+D do estudo da barra). Navegando na cruz ela recolhe, e sobram:
  * no centro, a pílula com o ponto laranja e a hora, que se estica com o que está acontecendo no SISTEMA ([fila]).
@@ -220,7 +222,7 @@ object BarraIlha {
         val a = org.json.JSONArray()
         for (e in fila) {
             val t = e.texto.replace(Regex("[\\p{Cntrl}\\u2028\\u2029]+"), " ").replace(Regex("\\s+"), " ").trim()
-            a.put(org.json.JSONObject().put("tipo", e.tipo.name.lowercase()).put("texto", if (t.length > MCP_MAX) t.take(MCP_MAX - 1) + "…" else t))
+            a.put(org.json.JSONObject().put("tipo", e.tipo.name.lowercase()).put("texto", if (t.length > MCP_MAX) t.takeSafe(MCP_MAX - 1) + "…" else t))
         }
         return a
     }

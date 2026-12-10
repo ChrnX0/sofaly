@@ -55,7 +55,7 @@ internal fun PodcastsActivity.itemEp(prefixo: String, feed: String, ep: PodcastF
 internal fun PodcastsActivity.resumo(t: String): String? {
     val limpo = t.replace(Regex("\\s+"), " ").trim()
     if (limpo.isEmpty()) return null
-    return if (limpo.length <= 110) limpo else limpo.take(110).substringBeforeLast(' ') + "…"
+    return if (limpo.length <= 110) limpo else limpo.takeSafe(110).substringBeforeLast(' ') + "…"
 }
 
 internal fun PodcastsActivity.montarPrincipal(l: MutableList<CruzOuvir.Prateleira>) {
