@@ -106,7 +106,7 @@ object Series {
                     id, temporada, num, XtreamJson.txt(ep.title).take(300).ifEmpty { episodioSemNome(num) },
                     Vod.extensaoSegura(XtreamJson.txt(ep.containerExtension)),
                     XtreamJson.txt(inf?.plot).take(800),
-                    (seg?.let { (it / 60).toInt() } ?: Vod.duracaoTexto(XtreamJson.txt(inf?.duration)))?.takeIf { it in 1..600 },
+                    Vod.minutosDaFicha(seg, XtreamJson.txt(inf?.duration))?.takeIf { it in 1..600 },
                 )
             }
         }

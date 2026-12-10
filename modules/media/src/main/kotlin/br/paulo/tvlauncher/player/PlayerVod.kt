@@ -206,7 +206,7 @@ object Vod {
         fun txt(v: String?) = XtreamJson.txt(v)
         val cenas = XtreamJson.cenas(info.backdropPath)
         val fundo = cenas.firstOrNull().orEmpty()
-        val minutos = info.durationSecs?.let { (it / 60).toInt() } ?: duracaoTexto(txt(info.duration))
+        val minutos = minutosDaFicha(info.durationSecs, txt(info.duration))
         return FichaFilme(
             sinopse = (txt(info.plot).ifEmpty { txt(info.description) }).take(1500),
             elenco = txt(info.cast).ifEmpty { txt(info.actors) }.take(300),
@@ -225,6 +225,13 @@ object Vod {
     const val MAX_CENAS = 4
 
     /** "01:52:30", "1:52" (h:mm), "1h 52min", "2 horas e 10 min" ou "112 min" -> minutos. */
+    /**
+     * Minutos da ficha: os segundos do painel valem só se derem 1 min ou mais. Painel que manda `duration_secs: 0`
+     * (ou menos de 60) junto com `duration: "00:45:00"` caía em 0 e o texto nunca era lido (ficha sem duração).
+     */
+    fun minutosDaFicha(segundos: Double?, texto: String): Int? =
+        segundos?.let { (it / 60).toInt() }?.takeIf { it > 0 } ?: duracaoTexto(texto)
+
     fun duracaoTexto(t: String): Int? {
         val partes = t.trim().split(':')
         if (partes.size == 3) return partes[0].trim().toIntOrNull()?.let { h -> (partes[1].trim().toIntOrNull() ?: 0) + h * 60 }
