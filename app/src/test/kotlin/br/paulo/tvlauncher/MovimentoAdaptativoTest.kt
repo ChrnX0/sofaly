@@ -55,6 +55,8 @@ class MovimentoAdaptativoTest {
         assertEquals(IconeCruz.DESCANSO_CATEGORIA_MS, MovimentoAdaptativo.descansoCategoria(Nivel.COMPLETO))
         assertEquals(MovimentoAdaptativo.UMA_VEZ_MS, MovimentoAdaptativo.descansoCategoria(Nivel.EQUILIBRADO))   // uma vez ao chegar
         assertEquals(MovimentoAdaptativo.UMA_VEZ_MS, MovimentoAdaptativo.descansoEscolhido(Nivel.ECONOMICO))
+        // equilibrado: o escolhido toca e descansa 30 s, como os ícones de mundo (HOME parada sem quadro sem fim, 10/12/2026)
+        assertEquals(30_000L, MovimentoAdaptativo.descansoEscolhido(Nivel.EQUILIBRADO))
         assertNull(MovimentoAdaptativo.descansoCategoria(Nivel.ECONOMICO))
         assertNull(MovimentoAdaptativo.descansoEscolhido(Nivel.PARADO))
         // uma passada e depois o "descanso" de um dia: parada o resto do tempo
