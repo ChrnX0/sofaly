@@ -3,11 +3,13 @@ package br.paulo.tvlauncher.input
 import android.app.Activity
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
@@ -61,6 +63,15 @@ object VozFoco {
     private var abrirAgendado: Runnable? = null
     private var abrirNo: Handler? = null
     private var ultimaReligada = 0L
+    // Gravação de uma frase já dita, tocando enquanto o motor de voz abre (boot): ver [SpokenPhraseCache].
+    private var clipe: MediaPlayer? = null
+    // Cada pedido de tocar ganha um número; parar ou pedir outra frase invalida o que ainda está abrindo na fila.
+    private var geracao = 0
+    private var clipePedido = false
+    private const val GUARDAR = "guardar:"
+
+    /** Para os testes: uma frase guardada foi pedida e ainda não parou. */
+    val tocandoGuardada: Boolean get() = clipePedido
 
     /**
      * O serviço de acessibilidade conectou (no boot, antes da nossa HOME). Com a chave ligada, o motor de voz abre já e
@@ -71,6 +82,7 @@ object VozFoco {
         if (!Extras.ligado(c, Extras.Chave.LER_FOCO)) return
         val app = c.applicationContext
         this.app = app
+        SpokenPhraseCache.aquecer(app)
         vigiarChave(app)
         if (voz == null) ligar(app)
         // A voz do Google ainda leva ~35 s no boot (medido na Sala, 09/12/2026: o processo dele fica ~15 s parado antes
@@ -101,6 +113,7 @@ object VozFoco {
         telas.removeAll { it.get() == null }
         telas += WeakReference(raiz)
         this.app = app
+        SpokenPhraseCache.aquecer(app)
         agendarLigar()
     }
 
@@ -180,6 +193,7 @@ object VozFoco {
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()) }
             val r = runCatching { nova.setLanguage(Locale.getDefault()) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
             pronta = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
+            runCatching { nova.setOnUtteranceProgressListener(Gravador(ctx)) }
             val f = naFila
             if (f != null) { naFila = null; falar(f) } else if (pronta) aquecer(nova, ctx)
         }
@@ -198,15 +212,86 @@ object VozFoco {
 
     private fun falar(frase: String) {
         if (frase.isEmpty()) return
+        val c = app
         if (!pronta) {
-            naFila = frase
+            // Motor ainda abrindo (no boot, ~30 s): a mesma frase já dita antes toca da gravação, sem esperar por ele.
+            val guardada = c?.let { SpokenPhraseCache.find(it, SpokenPhraseCache.keyFor(it, frase)) }
+            if (guardada != null) { tocarGuardada(guardada); naFila = null }
+            else { pararClipe(); naFila = frase }
             // Andou antes da abertura adiada: liga agora, quem está usando não espera os 2 s.
-            if (voz == null) app?.let { ligar(it) }
+            if (voz == null) c?.let { ligar(it) }
             return
         }
         naFila = null
-        val r = try { voz?.speak(frase, TextToSpeech.QUEUE_FLUSH, null, "foco") } catch (_: Exception) { TextToSpeech.ERROR }
-        if (r == TextToSpeech.ERROR) religar(frase)
+        pararClipe()
+        val tts = voz
+        val r = try { tts?.speak(frase, TextToSpeech.QUEUE_FLUSH, null, "foco") } catch (_: Exception) { TextToSpeech.ERROR }
+        if (r == TextToSpeech.ERROR) { religar(frase); return }
+        if (tts != null && c != null) guardar(tts, c, frase)
+    }
+
+    /**
+     * Grava a frase que acabou de ser dita, se ainda não tem gravação: entra na fila do motor DEPOIS da fala (não
+     * atrasa nada) e uma fala nova com QUEUE_FLUSH a cancela (onStop apaga o provisório). Só vira gravação em onDone.
+     */
+    private fun guardar(tts: TextToSpeech, c: Context, frase: String) {
+        if (frase.length > SpokenPhraseCache.MAX_CHARS) return
+        val chave = SpokenPhraseCache.keyFor(c, frase)
+        if (SpokenPhraseCache.find(c, chave) != null) return
+        // Na fila: criar a pasta e abrir o arquivo (o motor recebe um descritor aberto aqui) é disco.
+        SpokenPhraseCache.fila.rodar {
+            runCatching { tts.synthesizeToFile(frase, null, SpokenPhraseCache.temp(c, chave), GUARDAR + chave) }
+        }
+    }
+
+    /** Ouve o fim das gravações (roda numa thread do motor de voz): só arquivo inteiro vira gravação. */
+    private class Gravador(val c: Context) : UtteranceProgressListener() {
+        override fun onStart(id: String?) {}
+        override fun onDone(id: String?) { chave(id)?.let { runCatching { SpokenPhraseCache.commit(c, it) } } }
+        @Deprecated("Deprecated in Java")
+        override fun onError(id: String?) { chave(id)?.let { SpokenPhraseCache.discard(c, it) } }
+        override fun onError(id: String?, code: Int) { chave(id)?.let { SpokenPhraseCache.discard(c, it) } }
+        override fun onStop(id: String?, interrupted: Boolean) { chave(id)?.let { SpokenPhraseCache.discard(c, it) } }
+        private fun chave(id: String?) = id?.takeIf { it.startsWith(GUARDAR) }?.removePrefix(GUARDAR)
+    }
+
+    /** Abre a gravação na fila (abrir o arquivo é disco) e toca na thread da tela, se ninguém pediu outra coisa antes. */
+    private fun tocarGuardada(f: File) {
+        pararClipe()
+        val g = ++geracao
+        clipePedido = true
+        val tela = Handler(Looper.getMainLooper())
+        SpokenPhraseCache.fila.rodar {
+            val mp = MediaPlayer()
+            try {
+                // Mesmo uso da voz do motor (acessibilidade), para não parar a rádio pausada nem fugir do volume do leitor.
+                mp.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                mp.setDataSource(f.path)
+                mp.prepare()
+            } catch (_: Exception) {
+                runCatching { mp.release() }
+                tela.post { if (g == geracao) clipePedido = false }
+                return@rodar
+            }
+            tela.post {
+                if (g != geracao) { runCatching { mp.release() }; return@post }
+                clipe = mp
+                mp.setOnCompletionListener { if (clipe === it) pararClipe() }
+                mp.setOnErrorListener { p, _, _ -> if (clipe === p) pararClipe(); true }
+                runCatching { mp.start() }.onFailure { pararClipe() }
+                Log.i(TAG, "fala guardada tocando (motor de voz ainda abrindo)")
+            }
+        }
+    }
+
+    private fun pararClipe() {
+        geracao++
+        clipePedido = false
+        val mp = clipe ?: return
+        clipe = null
+        runCatching { mp.stop() }
+        runCatching { mp.release() }
     }
 
     /**
@@ -238,6 +323,7 @@ object VozFoco {
         naFila = null
         cancelarAbertura()
         ultimaReligada = 0L
+        pararClipe()
         voz?.shutdown(); voz = null; pronta = false
     }
 }
