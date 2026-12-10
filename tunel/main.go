@@ -22,6 +22,7 @@
 //	               e a lista desses aparelhos sai na linha PARES.
 //	TUNEL_ATALHOS  opcional (idem): "8096=nas:8096,..." abre 127.0.0.1:8096 NA TV e repassa, pela rede Tailscale, para
 //	               a porta 8096 do aparelho "nas" da conta (app de mídia alcançando um servidor que está em outro lugar).
+//	TUNEL_DIAG     opcional: pasta onde o adb pede um perfil de CPU do túnel (vigiarPedidoDePerfil, no fim do arquivo).
 //
 // Linhas que o launcher lê na saída (uma por linha, sempre com prefixo):
 //
@@ -47,6 +48,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime/pprof"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -166,6 +168,9 @@ func main() {
 	}
 	fmt.Println("NOME", host)
 	go vigiarSessao(lc)
+	if diag := os.Getenv("TUNEL_DIAG"); diag != "" {
+		go vigiarPedidoDePerfil(diag)
+	}
 
 	if painel := os.Getenv("TUNEL_PAINEL"); painel != "" {
 		if err := abrirPainel(s, painel); err != nil {
@@ -209,6 +214,10 @@ func main() {
 				limite = 20<<20 + 64<<10
 				prazo = 240 * time.Second
 			}
+			pedidos.Add(1)
+			if r.TLS != nil && r.TLS.DidResume {
+				retomadas.Add(1)
+			}
 			_ = http.NewResponseController(w).SetReadDeadline(time.Now().Add(prazo))
 			r.Body = http.MaxBytesReader(w, r.Body, limite)
 			proxy.ServeHTTP(w, r)
@@ -219,6 +228,12 @@ func main() {
 		// do GuardiaoShizuku. Com 60 s, a resposta de um comando longo se perdia no túnel (o comando já tinha rodado).
 		WriteTimeout:   210 * time.Second,
 		MaxHeaderBytes: 8 << 10,
+		// Contagem para o perfil (vigiarPedidoDePerfil): conexão nova pelo Funnel = um aperto de mão TLS inteiro.
+		ConnState: func(_ net.Conn, st http.ConnState) {
+			if st == http.StateNew {
+				conexoes.Add(1)
+			}
+		},
 	}
 	if err := srv.Serve(ln); err != nil {
 		fmt.Println("ERRO servidor:", err)
@@ -458,4 +473,49 @@ func dnsPelaPonte(ctx context.Context, ponte *url.URL) (net.Conn, error) {
 	}
 	_ = c.SetDeadline(time.Time{})
 	return c, nil
+}
+
+// Contadores do Funnel, lidos pelo perfil: conexões aceitas, pedidos HTTP e pedidos numa sessão TLS retomada.
+var conexoes, pedidos, retomadas atomic.Int64
+
+// Perfil de CPU sob pedido (diagnóstico, 09/12/2026: ~2,9 s de CPU por chamada do MCP na Sala). TUNEL_DIAG é a pasta
+// diag do launcher em /sdcard/Android/data/<pacote>/files, onde o adb escreve. Pedir pelo adb:
+//
+//	echo 60 > .../files/diag/tunel-perfil.pedir
+//
+// Em até 15 s o túnel apaga o pedido, grava o perfil de CPU dos N segundos (5 a 300) em tunel-perfil.pb.gz e os
+// contadores do Funnel do mesmo intervalo em tunel-perfil.txt. Sem o arquivo de pedido, só um stat a cada 15 s.
+// O perfil tem só nomes de funções e tempos (nada de dados); ler com `go tool pprof -top <arquivo>`.
+func vigiarPedidoDePerfil(pasta string) {
+	pedido := filepath.Join(pasta, "tunel-perfil.pedir")
+	for {
+		time.Sleep(15 * time.Second)
+		b, err := os.ReadFile(pedido)
+		if err != nil {
+			continue
+		}
+		_ = os.Remove(pedido)
+		seg, _ := strconv.Atoi(strings.TrimSpace(string(b)))
+		if seg < 5 || seg > 300 {
+			seg = 60
+		}
+		destino := filepath.Join(pasta, "tunel-perfil.pb.gz")
+		f, err := os.Create(destino + ".tmp")
+		if err != nil {
+			continue
+		}
+		c0, p0, r0 := conexoes.Load(), pedidos.Load(), retomadas.Load()
+		inicio := time.Now()
+		if err := pprof.StartCPUProfile(f); err != nil {
+			f.Close()
+			continue
+		}
+		time.Sleep(time.Duration(seg) * time.Second)
+		pprof.StopCPUProfile()
+		f.Close()
+		_ = os.Rename(destino+".tmp", destino)
+		resumo := fmt.Sprintf("inicio=%s segundos=%d conexoes=%d pedidos=%d retomadas=%d\n",
+			inicio.UTC().Format(time.RFC3339), seg, conexoes.Load()-c0, pedidos.Load()-p0, retomadas.Load()-r0)
+		_ = os.WriteFile(filepath.Join(pasta, "tunel-perfil.txt"), []byte(resumo), 0o660)
+	}
 }
