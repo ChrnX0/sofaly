@@ -47,6 +47,8 @@ class VozFocoChaveTest {
         // Fecha as telas do teste: o ouvinte da chave guarda a tela da frente, e uma tela viva de um teste anterior
         // falava (e abria o motor) quando o teste seguinte ligava a chave antes de abrir a própria tela.
         abertas.forEach { it.finish() }; abertas.clear()
+        // A lista de gravações é do processo e o Robolectric o reaproveita entre testes; a pasta de cache não.
+        SpokenPhraseCache.esquecer()
     }
 
     private fun esperar(ms: Long) = ShadowLooper.idleMainLooper(ms, TimeUnit.MILLISECONDS)
@@ -125,6 +127,9 @@ class VozFocoChaveTest {
         assertNotSame("a fala abriu o motor antes dos 2 s", antes, ShadowTextToSpeech.getLastTextToSpeechInstance())
         val voz = abrirMotor()
         assertEquals("Podcasts", voz.lastSpokenText)
+        // A gravação é pedida na fila de fundo (abrir o arquivo é disco): espera até 5 s.
+        val limite = System.currentTimeMillis() + 5_000
+        while (voz.lastSynthesizeToFileText == null && System.currentTimeMillis() < limite) Thread.sleep(20)
         assertEquals("com fala na fila não aquece: só grava a frase dita", "Podcasts", voz.lastSynthesizeToFileText)
     }
 
@@ -182,11 +187,14 @@ class VozFocoChaveTest {
         shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).simulateSynthesizeToFileResult(TextToSpeech.SUCCESS)
         val voz = abrirMotor()
         assertEquals("Podcasts", voz.lastSpokenText)
-        assertNotNull("a frase dita ficou gravada",
-            SpokenPhraseCache.find(app, SpokenPhraseCache.keyFor(app, "Podcasts")))
+        // A gravação roda na fila de fundo: espera ela terminar (até 5 s).
+        val chave = SpokenPhraseCache.keyFor(app, "Podcasts")
+        val gravada = java.io.File(SpokenPhraseCache.dir(app), "$chave.wav")
+        val limite = System.currentTimeMillis() + 5_000
+        while (SpokenPhraseCache.find(app, chave) == null && System.currentTimeMillis() < limite) Thread.sleep(20)
+        assertTrue("a frase dita ficou gravada", gravada.isFile)
         assertFalse(VozFoco.tocandoGuardada)
         // O MediaPlayer do Robolectric só "toca" arquivos que conhece.
-        val gravada = SpokenPhraseCache.find(app, SpokenPhraseCache.keyFor(app, "Podcasts"))!!
         ShadowMediaPlayer.addMediaInfo(DataSource.toDataSource(gravada.path), ShadowMediaPlayer.MediaInfo())
 
         // "Reboot": a chave desliga e solta o motor; a próxima tela volta com o motor fechado.

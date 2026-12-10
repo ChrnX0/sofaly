@@ -2,9 +2,11 @@ package br.paulo.tvlauncher.input
 
 import android.content.Context
 import android.provider.Settings
+import br.paulo.tvlauncher.Fundo
 import java.io.File
 import java.security.MessageDigest
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Frases já faladas pela leitura do foco, guardadas em áudio (10/12/2026). No boot o motor de voz do Google leva ~30 s
@@ -15,6 +17,9 @@ import java.util.Locale
  * A chave junta a frase com o que muda o som dela (idioma, motor, velocidade e tom escolhidos no sistema): trocar
  * qualquer um faz a gravação velha não servir mais, e ela some pela poda. Fica no cache (o sistema pode apagar; aí a
  * 1ª fala volta a esperar o motor, como antes).
+ *
+ * Disco nunca na thread da tela (DiscoNasTelasCasaTest): a lista de gravações fica em memória ([aquecer] lê a pasta
+ * na [fila]) e marcar uso, gravar e podar também rodam na fila. Antes de a lista carregar, toda frase conta como nova.
  */
 object SpokenPhraseCache {
     const val DIR = "voz-frases"
@@ -24,6 +29,11 @@ object SpokenPhraseCache {
     const val MAX_CHARS = 160
     private const val EXT = ".wav"
     private const val TMP = ".tmp"
+
+    val fila = Fundo.Fila("voz-frases")
+    private val conhecidas = ConcurrentHashMap.newKeySet<String>()
+    @Volatile private var carregada = false
+    @Volatile private var carregando = false
 
     /** Chave pura (testável sem Android): a frase e tudo que muda como ela soa. */
     fun key(phrase: String, locale: String, engine: String?, rate: String?, pitch: String?): String {
@@ -39,11 +49,28 @@ object SpokenPhraseCache {
 
     fun dir(c: Context) = File(c.cacheDir, DIR)
 
-    /** A gravação desta chave, se existe (e marca o uso, para a poda guardar as mais usadas). */
+    /** Para os testes: cada teste tem pasta de cache nova, então a lista em memória também recomeça. */
+    fun esquecer() { conhecidas.clear(); carregada = false; carregando = false }
+
+    /** Lê a pasta na fila (uma vez por processo). */
+    fun aquecer(c: Context) {
+        if (carregada || carregando) return
+        carregando = true
+        val app = c.applicationContext
+        fila.rodar {
+            val d = dir(app).apply { mkdirs() }
+            d.listFiles()?.forEach { f ->
+                if (f.name.endsWith(EXT)) conhecidas += f.name.removeSuffix(EXT) else if (f.name.endsWith(TMP)) f.delete()
+            }
+            carregada = true; carregando = false
+        }
+    }
+
+    /** A gravação desta chave, se a lista em memória a conhece (sem tocar no disco); marca o uso na fila. */
     fun find(c: Context, key: String): File? {
+        if (key !in conhecidas) { aquecer(c); return null }
         val f = File(dir(c), key + EXT)
-        if (!f.isFile || f.length() == 0L) return null
-        f.setLastModified(System.currentTimeMillis())
+        fila.rodar { f.setLastModified(System.currentTimeMillis()) }
         return f
     }
 
@@ -53,7 +80,7 @@ object SpokenPhraseCache {
     fun commit(c: Context, key: String) {
         val t = File(dir(c), key + TMP)
         if (!t.isFile || t.length() == 0L) { t.delete(); return }
-        t.renameTo(File(dir(c), key + EXT))
+        if (t.renameTo(File(dir(c), key + EXT))) conhecidas += key
         prune(dir(c), MAX_FILES, MAX_BYTES)
     }
 
@@ -64,7 +91,8 @@ object SpokenPhraseCache {
         val todas = d.listFiles { f -> f.name.endsWith(EXT) }?.sortedByDescending { it.lastModified() } ?: return
         var n = 0; var bytes = 0L
         for (f in todas) {
-            if (n < maxFiles && bytes + f.length() <= maxBytes) { n++; bytes += f.length() } else f.delete()
+            if (n < maxFiles && bytes + f.length() <= maxBytes) { n++; bytes += f.length() }
+            else if (f.delete()) conhecidas -= f.name.removeSuffix(EXT)
         }
     }
 }
