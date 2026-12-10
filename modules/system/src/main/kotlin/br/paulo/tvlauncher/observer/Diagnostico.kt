@@ -79,7 +79,7 @@ object Diagnostico {
         val e = Dns.atual(ctx)
         val tls = Dns.situacaoDaRede(ctx)
         val ms = Dns.testarResolucao(ctx)
-        val caiu = Dns.servidorQueCaiu(ctx)
+        val caiu = Dns.nomeDoServidorQueCaiu(ctx)
         val partes = mutableListOf(rotulo)
         if (e.modo == Dns.Modo.HOST) partes += if (tls.tlsAtivo) txt(R.string.diag_cripto) else txt(R.string.diag_sem_cripto)
         partes += if (ms != null) txt(R.string.diag_resolve, ms) else txt(R.string.diag_nao_resolve)
