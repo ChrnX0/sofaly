@@ -309,6 +309,30 @@ object SofyAi {
         return ok
     }
 
+    /** Uma chamada do banco de prova: o texto e as medidas (nunca a chave nem o pedido). */
+    class BenchCall(val text: String?, val http: Int, val ms: Long, val inTok: Long, val outTok: Long, val cacheRead: Long, val stop: String)
+
+    /**
+     * Uma pergunta do banco de prova ([SofyBenchTv]) a [model], com a IA do dono. Soma no gasto do mês (por modelo, entra no
+     * teto em dólares) e só recusa aos 100% do teto; aos 80% NÃO força o modelo barato, porque o banco existe para comparar modelos.
+     */
+    fun bench(ctx: Context, model: String, system: String, user: String, effort: String?): BenchCall? {
+        val app = ctx.applicationContext
+        val s = settings(app)?.copy(model = model) ?: return null
+        if (stopped(app)) return null
+        val body = SofyAiRules.withEffort(s, SofyAiRules.bodyFor(s, system, user), effort)
+        lastHttp = 0
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        val answer = runCatching { post(s, body.toString()) }.onFailure { Log.w(TAG, "banco: ${it.javaClass.simpleName}") }.getOrNull()
+        val ms = android.os.SystemClock.elapsedRealtime() - t0
+        spend(app, answer, model)
+        val u = answer?.optJSONObject("usage")
+        val txt = answer?.let { runCatching { SofyAiRules.text(s.provider.format, it) }.getOrNull() }
+        return BenchCall(txt, lastHttp, ms,
+            u?.optLong("input_tokens", u.optLong("prompt_tokens")) ?: 0, u?.optLong("output_tokens", u.optLong("completion_tokens")) ?: 0,
+            u?.optLong("cache_read_input_tokens") ?: 0, answer?.optString("stop_reason").orEmpty())
+    }
+
     @Volatile private var lastHttp = 0
 
     private fun post(s: SofyAiRules.Settings, body: String): JSONObject? =
