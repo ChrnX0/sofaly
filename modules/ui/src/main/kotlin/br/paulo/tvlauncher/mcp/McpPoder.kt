@@ -84,8 +84,10 @@ object McpPoder {
         ferramenta("desinstalar_app", "Desinstala um app que o usuário instalou (apps do sistema e o Sofaly são recusados).",
             JSONObject().put("pacote", s("pacote do app")), listOf("pacote"), destrutiva = true),
         ferramenta("atualizar_launcher", "Procura a versão nova do Sofaly nos Releases do GitHub. Com instalar=true, instala " +
-            "(o Sofaly reinicia e o MCP fica fora ~1 min).",
-            JSONObject().put("instalar", JSONObject().put("type", "boolean"))),
+            "(o Sofaly reinicia e o MCP fica fora ~1 min). Com vídeo ou música tocando, recusa (cortaria quem está vendo), " +
+            "salvo forcar=true.",
+            JSONObject().put("instalar", JSONObject().put("type", "boolean"))
+                .put("forcar", JSONObject().put("type", "boolean").put("description", "instala mesmo com a TV em uso"))),
         ferramenta("aviso_na_tv", "Mostra um aviso por cima de qualquer tela da TV (ex.: \"O jantar está pronto!\").",
             JSONObject().put("texto", s("até ${Recado.MAX_CARACTERES} caracteres, até 3 linhas")).put("titulo", s("opcional"))
                 .put("segundos", JSONObject().put("type", "integer").put("minimum", 5).put("maximum", 300))
@@ -288,6 +290,11 @@ object McpPoder {
     private fun atualizar(app: Context, a: JSONObject): String {
         val instalar = a.optBoolean("instalar")
         if (instalar) {
+            val juiz = br.paulo.tvlauncher.observer.SofyJudgeTv.mayRun(app, br.paulo.tvlauncher.observer.SofyJudge.Task.UPDATE)
+            McpPoderRegras.recusaAtualizarEmUso(a.optBoolean("forcar"), juiz.go, juiz.why)?.let {
+                registrar(app, "atualizar Sofaly (MCP)", "recusado: ${juiz.why}")
+                return it
+            }
             exigir(app, Confirmacoes.Acao.MCP_ACOES, txt(R.string.cf_atualizar))
             registrar(app, "atualizar Sofaly (MCP)", "pedido")
             Atualizador.verificar(app, instalar = true)
