@@ -19,6 +19,9 @@ internal object HomeLookCommands {
         "home_pecas" -> br.paulo.tvlauncher.home.HomeDrawDebug.comando(i.getStringExtra("desligar"), i.getStringExtra("reduzir"))
         // Os textos de fora da linha do mundo, numerados para `home_pecas --es desligar fora_<n>` (10/12/2026).
         "home_textos" -> br.paulo.tvlauncher.home.HomeDrawDebug.inventario()
+        // Quem faz a HOME parada desenhar (10/12/2026): conta por --ei seg (padrão 5) e mostra com home_quadros_ver.
+        "home_quadros" -> br.paulo.tvlauncher.home.HomeFrameCensus.comecar(if (i.hasExtra("seg")) i.getIntExtra("seg", 5) else null)
+        "home_quadros_ver" -> br.paulo.tvlauncher.home.HomeFrameCensus.ver()
         // Jeito da HOME (26/11/2026): cross, bar, strip, rows (Fileiras, clone do Projectivy). Aperte HOME depois.
         // Medição das telas de entrada (30/11/2026, #714): o mesmo para a CruzOuvir (Rádio, Podcasts, Jogos); reabra a tela.
         // Jeito dos cards da barra única (24/11/2026): wide, classic, square, logo, grid, round, only (aperte HOME).

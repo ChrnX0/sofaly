@@ -145,6 +145,7 @@ object HomeDrawDebug {
      */
     fun aplicar(raiz: View) {
         if (ultimaRaiz?.get() !== raiz) ultimaRaiz = java.lang.ref.WeakReference(raiz)
+        HomeFrameCensus.quadro(raiz)   // EXTRAS home_quadros: quem faz a HOME parada desenhar (só lê)
         // guardar_cards, fade_leve, camada_cards e icones_parados o StripLayer aplica ao desenhar, fundo_gpu o PhotoBackground: aqui
         // não percorrem nada.
         val p = desligadas - SO_NA_VIEW; val r = reducoes - SO_NO_STRIP
