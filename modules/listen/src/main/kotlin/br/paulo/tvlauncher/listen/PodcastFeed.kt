@@ -322,6 +322,20 @@ object PodcastFeed {
         return 0L
     }
 
+    private val ENTIDADES: Map<String, String> = mapOf(
+        "rsquo" to "\u2019", "lsquo" to "\u2018", "rdquo" to "\u201D", "ldquo" to "\u201C", "hellip" to "\u2026",
+        "mdash" to "\u2014", "ndash" to "\u2013", "bull" to "\u2022", "middot" to "\u00B7", "copy" to "\u00A9",
+        "reg" to "\u00AE", "trade" to "\u2122", "laquo" to "\u00AB", "raquo" to "\u00BB", "euro" to "\u20AC",
+        "ordm" to "\u00BA", "ordf" to "\u00AA", "ccedil" to "\u00E7", "Ccedil" to "\u00C7", "ntilde" to "\u00F1", "Ntilde" to "\u00D1",
+    ) + "aeiou".flatMap { v ->
+        listOf("acute" to "\u0301", "grave" to "\u0300", "circ" to "\u0302", "tilde" to "\u0303", "uml" to "\u0308")
+            .mapNotNull { (n, marca) ->
+                // só as combinações que existem em Latin-1 (á à â ã ä, é è ê ë...): normaliza a letra + marca em um caractere
+                val c = java.text.Normalizer.normalize("$v$marca", java.text.Normalizer.Form.NFC)
+                if (c.length == 1) listOf("$v$n" to c, "${v.uppercaseChar()}$n" to c.uppercase()) else emptyList()
+            }.flatten()
+    }.toMap()
+
     /** Tira HTML, junta espaços, decodifica as entidades comuns e corta em [max]. */
     fun limpar(t: String, max: Int): String {
         val semTag = t.replace(Regex("(?i)<br\\s*/?>|</p>"), " ").replace(Regex("<[^>]{0,500}>"), "")
@@ -332,6 +346,9 @@ object PodcastFeed {
             .replace("&quot;", "\"").replace("&#39;", "'").replace("&apos;", "'")
             .replace(Regex("&#(\\d{1,7});")) { m -> cod(m.groupValues[1].toIntOrNull()) }
             .replace(Regex("&#[xX]([0-9a-fA-F]{1,6});")) { m -> cod(m.groupValues[1].toIntOrNull(16)) }
+            // Nomes HTML além dos seis acima: descrição em CDATA vem de HTML e traz &rsquo;, &hellip;, &eacute;...
+            // Nome desconhecido fica como veio. Antes do &amp;, pelo mesmo motivo de não decodificar duas vezes.
+            .replace(Regex("&([a-zA-Z]{2,8});")) { m -> ENTIDADES[m.groupValues[1]] ?: m.value }
             .replace("&amp;", "&")
         val j = ent.replace(Regex("\\s+"), " ").trim()
         return if (j.length <= max) j else j.take(max - 1).trimEnd() + "…"
