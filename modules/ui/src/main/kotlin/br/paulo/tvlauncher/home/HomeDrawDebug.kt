@@ -93,11 +93,18 @@ object HomeDrawDebug {
      *   e esmaecer não redesenham as letras. Mesma cara. A descrição longa que rola sozinha refaz a camada a cada quadro
      *   (igual a hoje, mais a cópia da textura).
      * O esmaecer da capa já tem teste próprio: HOME_TESTE --ez capaAnima false (TesteHome).
+     *
+     * - subir_cpu (10/12/2026): a cada passo da cruz (▲▼ troca de mundo, ◀▶) a sessão de dica da HOME ([RenderHint])
+     *   conta um quadro atrasado (o dobro do alvo) antes do 1º quadro do passo, e o sistema sobe a frequência já.
+     *   Porquê: na Sala, desligar o fora_11 (contador vazio da ilha) zerou os quadros lentos da troca de mundo, mas foi a
+     *   própria ferramenta que criou um laço (ela punha INVISIBLE, a ilha devolvia GONE: um layout por quadro, sem fim).
+     *   Com quadros sem parar a CPU não desce de frequência entre as trocas, e o trace de 07/12 já mostrava a RenderThread
+     *   61% do tempo em 1 GHz ou menos. Mesma cara; mede se a frequência é o que falta.
      */
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora",
-        "sem_paralaxe", "capa_sem_zoom", "camada_nomes")   // fundo_opaco virou padrão (04/12/2026)
+        "sem_paralaxe", "capa_sem_zoom", "camada_nomes", "subir_cpu")   // fundo_opaco virou padrão (04/12/2026)
 
-    private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom")
+    private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom", "subir_cpu")
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
@@ -144,17 +151,20 @@ object HomeDrawDebug {
         if (p.isEmpty() && r.isEmpty()) return
         val d = raiz.resources.displayMetrics.density
         var fora = 0
+        // Esconder só o que está VISIBLE: uma view GONE que a HOME devolve a GONE a cada layout (o contador da ilha) brigava
+        // com o INVISIBLE daqui e virava um layout por quadro, sem fim, que enganou a medida da troca de mundo (10/12/2026).
+        fun esconder(v: View) { if (v.visibility == View.VISIBLE) v.visibility = View.INVISIBLE }
         percorrer(raiz, null) { v, strip ->
             val nome = v.javaClass.simpleName
-            if ("fundo" in p && (nome == "PhotoBackground" || nome == "WallpaperPluginView")) v.visibility = View.INVISIBLE
-            if ("capa" in p && nome == "CapaFoco") v.visibility = View.INVISIBLE
-            if ("cards" in p && v.elevation > 0f) v.visibility = View.INVISIBLE
+            if ("fundo" in p && (nome == "PhotoBackground" || nome == "WallpaperPluginView")) esconder(v)
+            if ("capa" in p && nome == "CapaFoco") esconder(v)
+            if ("cards" in p && v.elevation > 0f) esconder(v)
             if ("sombra" in p && v.elevation != 0f) v.elevation = 0f
             if ("recorte" in p && v.clipToOutline) v.clipToOutline = false
             if (v is TextView) {
                 if ("sombra_texto" in p && v.shadowRadius > 0f) v.setShadowLayer(0f, 0f, 0f, 0)
                 val n = if (strip == null) fora++ else -1
-                if ("textos" in p || pedaco(v, strip) in p || (n >= 0 && "fora_$n" in p)) v.visibility = View.INVISIBLE
+                if ("textos" in p || pedaco(v, strip) in p || (n >= 0 && "fora_$n" in p)) esconder(v)
                 val leve = SOMBRA_TEXTO_LEVE_DP * d
                 if ("sombra_texto_leve" in r && v.shadowRadius > leve) v.setShadowLayer(leve, v.shadowDx, v.shadowDy, v.shadowColor)
             }
