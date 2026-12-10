@@ -30,6 +30,9 @@ import br.paulo.tvlauncher.relay.RelayTv
  *    o túnel e o painel só subiam pelo boot ou pelo serviço de teclas; agora sobem aqui também, e o vigia do serviço
  *    (Privilegio.vigiarServicoTeclas) o religa se o Android o deixou na lista mas desligado. Mora em :ui (era :system)
  *    para alcançar o McpServidor e o PainelWeb; o nome da classe no manifesto não mudou.
+ *  - 10/12/2026 (v495212 na Sala, tela acesa): o Google ficou ~10 s na tela; a nossa só voltou ~3,5 s depois de o
+ *    processo subir, esperando a acessibilidade. Se a instalação saiu com a nossa HOME na frente (Home.anotarAntesDeInstalar),
+ *    pede a nossa na hora (Home.trazerDepoisDeInstalar); sem a marca, segue a conferência de antes.
  */
 class AtualizadoReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
@@ -47,6 +50,8 @@ class AtualizadoReceiver : BroadcastReceiver() {
         val acesa = app.getSystemService(PowerManager::class.java)?.isInteractive ?: true
         Log.i(TAG, "versão nova instalada (tela ${if (acesa) "acesa: confere quem está na frente" else "apagada: nossa HOME de volta ao topo"})")
         if (!acesa) { Home.irParaHome(app); return }
+        // A instalação saiu com a nossa HOME na frente (marca do Atualizador): pede já, sem os ~3,5 s de esperar o serviço.
+        if (Home.trazerDepoisDeInstalar(app, acesa)) return
         val fim = goAsync()   // segura o receiver enquanto a acessibilidade religa (bem menos que os 10 s do limite)
         conferir(app, 0) { fim.finish() }
     }

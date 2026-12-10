@@ -176,11 +176,14 @@ class LauncherApp : Application() {
             }
             override fun onActivityResumed(a: android.app.Activity) {
                 ScreenLanguage.aoVoltar(a)   // a TV mudou de idioma com esta tela aberta: refaz (ScreenLanguage.kt)
+                if (a is MainActivity) br.paulo.tvlauncher.home.Home.nossaHomeRetomada = true   // Home.anotarAntesDeInstalar
                 VozFoco.aoRetomar(a)   // ideia 48 (VozFoco.kt)
                 // ideia 44 (SugestoesTv.kt): no máximo 1 vez por dia; aceita a troca de perfil, a HOME se refaz.
                 if (a is MainActivity) SugestoesTv.aoRetomarHome(a) { a.atualizarFotoPerfil(); a.reorganizar(); a.preencherContinuar() }
             }
-            override fun onActivityPaused(a: android.app.Activity) {}
+            override fun onActivityPaused(a: android.app.Activity) {
+                if (a is MainActivity) br.paulo.tvlauncher.home.Home.nossaHomeRetomada = false
+            }
             override fun onActivityStopped(a: android.app.Activity) { if (telasAbertas > 0) telasAbertas-- }
             override fun onActivitySaveInstanceState(a: android.app.Activity, s: android.os.Bundle) {
                 if (a !is MainActivity) br.paulo.tvlauncher.input.FocusMemory.save(a, s)   // foco e texto digitado

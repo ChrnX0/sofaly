@@ -52,6 +52,21 @@ object HomeDesvio {
         if (!confereAoConectar(agoraMs, conferirAte)) AposAtualizar.DEIXAR
         else depoisDeAtualizar(servicoLigado, naFrente, tentativa)
 
+    /** Chave (prefs da devolução) com o elapsedRealtime do commit de uma instalação feita com a NOSSA HOME na frente. */
+    const val HOME_ANTES_DE_INSTALAR = "home_antes_de_instalar"
+    /** Até quanto depois do commit a marca vale: na Sala o MY_PACKAGE_REPLACED chegou ~7 s depois (10/12/2026). */
+    const val MARCA_INSTALAR_VALE_MS = 30_000L
+
+    /**
+     * Regra pura (HomeDesvioTest): o AtualizadoReceiver pode pedir a nossa HOME na hora, sem esperar a acessibilidade
+     * religar? Só com a tela acesa e se a instalação foi disparada com a nossa HOME na frente há no máximo
+     * [MARCA_INSTALAR_VALE_MS] ([marcaMs] = elapsedRealtime do commit; 0 = sem marca). Quem estava na nossa HOME viu a do
+     * Google subir porque a instalação matou o processo, não porque escolheu outro app. Marca do futuro (reboot no meio,
+     * o relógio do boot recomeça) não vale.
+     */
+    fun trazerJaDepoisDeInstalar(agoraMs: Long, marcaMs: Long, acesa: Boolean): Boolean =
+        acesa && marcaMs > 0 && agoraMs - marcaMs in 0..MARCA_INSTALAR_VALE_MS
+
     /** Quanto tempo um pedido da HOME vale antes de conferir de novo (o 1º quadro no boot leva até ~6 s depois do pedido). */
     const val PEDIDO_VALE_MS = 15_000L
 

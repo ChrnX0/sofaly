@@ -493,6 +493,8 @@ object Atualizador {
             // tentou de novo: a TV ficou no launcherx, sem o nosso processo, até alguém abrir a HOME à mão. Depois do
             // commit, nada de disco: só esperar a troca.
             runCatching { apagarAntesDoCommit() }
+            // A nossa HOME na frente agora? O AtualizadoReceiver a traz de volta sem esperar a acessibilidade (Home.kt).
+            runCatching { br.paulo.tvlauncher.home.Home.anotarAntesDeInstalar(app, telaAcesa(app)) }
             // Device Owner: o Android instala sem perguntar. Se o processo morrer aqui, é a atualização em si.
             sessao.commit(pi.intentSender)
         }
