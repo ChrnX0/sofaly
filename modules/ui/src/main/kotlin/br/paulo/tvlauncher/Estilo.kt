@@ -178,7 +178,7 @@ object Estilo {
      *  tem que parecer instantâneo) e entrar/sair 250 ms, sempre com a curva smooth-out (começa rápido, pousa macio). */
     const val FOCO_MS = DesignTokens.MS_QUICK
     const val TRANSICAO_MS = DesignTokens.MS_FAST
-    private val desacelera = DesignTokens.EASE_OUT.let { PathInterpolator(it[0], it[1], it[2], it[3]) }
+    internal val desacelera = DesignTokens.EASE_OUT.let { PathInterpolator(it[0], it[1], it[2], it[3]) }
     /** A curva única do padrão (design/tokens.json motion.easeOut): todo abrir, fechar e deslizar. Nova a cada chamada (ValueAnimator guarda estado). */
     fun curva(): android.view.animation.Interpolator = DesignTokens.EASE_OUT.let { PathInterpolator(it[0], it[1], it[2], it[3]) }
 
@@ -209,54 +209,16 @@ object Estilo {
      * O traço do foco [FocusStyle.LINE] (Paulo, 22/11/2026): laranja, VERTICAL (horizontal parecia barra de progresso),
      * curto (30% da altura, entre 10 e 14 dp; 22/11 00:30 "um tiquinho menor e mais gordinho": 4 dp de largura) e de pontas redondas, encostado à esquerda do item.
      */
-    fun traco(ctx: Context, cor: Int = ACENTO): Drawable = Traco(dp(ctx, 4).toFloat(), dp(ctx, 6).toFloat(), dp(ctx, 10).toFloat(), dp(ctx, 14).toFloat(), cor)
-
-    private class Traco(val larg: Float, val margem: Float, val minA: Float, val maxA: Float, cor: Int) : Drawable() {
-        private val tinta = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = cor }
-        private val r = android.graphics.RectF()
-        override fun draw(c: android.graphics.Canvas) {
-            val b = bounds
-            val a = (b.height() * 0.3f).coerceIn(minA, maxA)
-            val x = b.left + margem
-            r.set(x, b.exactCenterY() - a / 2f, x + larg, b.exactCenterY() + a / 2f)
-            c.drawRoundRect(r, larg / 2f, larg / 2f, tinta)
-        }
-        override fun setAlpha(alpha: Int) { tinta.alpha = alpha }
-        override fun setColorFilter(cf: android.graphics.ColorFilter?) {}
-        @Deprecated("Deprecated in Java")
-        override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
-    }
+    fun traco(ctx: Context, cor: Int = ACENTO): Drawable = StyleFocus.traco(ctx, cor)
 
     /** Fio de 1 dp embaixo da linha de lista, com recuo dos lados (régua: opção sem caixa, separada por fio). */
-    fun fioBaixo(ctx: Context): Drawable = FioBaixo(dp(ctx, 1).toFloat(), dp(ctx, E2).toFloat())
-
-    private class FioBaixo(val esp: Float, val recuo: Float) : Drawable() {
-        private val tinta = android.graphics.Paint().apply { color = FIO }
-        override fun draw(c: android.graphics.Canvas) {
-            val b = bounds
-            c.drawRect(b.left + recuo, b.bottom - esp, b.right - recuo, b.bottom.toFloat(), tinta)
-        }
-        override fun setAlpha(alpha: Int) {}
-        override fun setColorFilter(cf: android.graphics.ColorFilter?) {}
-        @Deprecated("Deprecated in Java")
-        override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
-    }
+    fun fioBaixo(ctx: Context): Drawable = StyleFocus.fioBaixo(ctx)
 
     /**
      * O fundo de um item focado, no jeito escolhido. [base] = o fundo que o item tem sem foco (no Fio ele fica, com o
      * traço por cima; no Véu e no Quadro o foco o substitui).
      */
-    fun fundoFocado(ctx: Context, raioDp: Int, base: Drawable? = null): Drawable = when (focoAtual(ctx)) {
-        br.paulo.tvlauncher.settings.FocusStyle.BOX -> fundo(ctx, FOCO, raioDp)
-        br.paulo.tvlauncher.settings.FocusStyle.VEIL -> fundo(ctx, VEU_TINTA, raioDp, VEU_BORDA, VEU_BORDA_DP)
-        br.paulo.tvlauncher.settings.FocusStyle.LINE ->
-            if (base == null) traco(ctx) else android.graphics.drawable.LayerDrawable(arrayOf(base, traco(ctx)))
-        // Anel laranja de 3 dp, como o da barra da HOME, sobre um véu laranja bem leve (o texto continua claro).
-        // Padrão do protótipo aprovado (Paulo, 26/11/2026): vidro claro com o anel laranja FINO; o véu laranja virava marrom.
-        // Padrão das Fileiras (prévia aprovada 26/11/2026): caixa mais clara com borda creme de 3 dp; o ícone fica laranja
-        // ([corIconeNoFoco]). Era vidro claro com anel laranja fino.
-        br.paulo.tvlauncher.settings.FocusStyle.RING -> fundo(ctx, FOCO_CARTAO, raioDp, TEXTO, ANEL_DP)
-    }
+    fun fundoFocado(ctx: Context, raioDp: Int, base: Drawable? = null): Drawable = StyleFocus.fundoFocado(ctx, raioDp, base)
 
     /**
      * A cor do ícone de linha no item em foco: laranja no padrão das Fileiras (Paulo, 26/11/2026) e no Fio, senão a do
@@ -314,7 +276,7 @@ object Estilo {
      * Cor do texto focado. No Fio, o texto ganha uma sombra difusa (6 dp, preto a 45%): some no fundo escuro e segura a
      * leitura quando o fundo atrás é claro, o ponto fraco do Fio (coordenador, 22/11/2026).
      */
-    private fun pintarFocado(t: TextView, foco: Boolean, escura: Int) {
+    internal fun pintarFocado(t: TextView, foco: Boolean, escura: Int) {
         val ctx = t.context
         if (focoEscurece(ctx)) { if (foco) t.setTextColor(escura); return }
         if (foco) t.setTextColor(TEXTO)
@@ -406,49 +368,13 @@ object Estilo {
      * Foco de CARD: cresce 8%, ganha anel branco de 3 dp e sobe (sombra). [anel] desenha por cima do card, então serve
      * para card com imagem (banner de app). Chame uma vez por card.
      */
-    fun focoCard(v: View) {
-        val ctx = v.context
-        v.setOnFocusChangeListener { view, foco ->
-            val jeito = focoAtual(ctx)
-            view.foreground = if (!foco) null else when (jeito) {
-                br.paulo.tvlauncher.settings.FocusStyle.BOX -> fundo(ctx, 0, RAIO + 3, FOCO, 3)
-                // Cartão com o vidro fosco: só o fio creme por cima (o vidro claro sobre o cartão deixava o laranja do
-                // texto com 3,8:1, Placar, 01/12/2026); o cartão cresce como nos outros jeitos.
-                br.paulo.tvlauncher.settings.FocusStyle.VEIL -> fundo(ctx, 0, RAIO + 1, VEU_BORDA, VEU_BORDA_DP)
-                br.paulo.tvlauncher.settings.FocusStyle.LINE -> traco(ctx)
-                br.paulo.tvlauncher.settings.FocusStyle.RING -> fundo(ctx, 0, RAIO + ANEL_DP, TEXTO, ANEL_DP)
-            }
-            view.animate().scaleX(if (foco) ESCALA_CARD else 1f).scaleY(if (foco) ESCALA_CARD else 1f)
-                .translationZ(if (foco && jeito == br.paulo.tvlauncher.settings.FocusStyle.BOX) dp(ctx, 8).toFloat() else 0f)
-                .setDuration(FOCO_MS).setInterpolator(desacelera).start()
-        }
-    }
+    fun focoCard(v: View) = StyleFocus.focoCard(v)
 
     /**
      * Foco de LINHA de lista: a linha vira pílula branca e os textos dela escurecem. [textos] = os TextViews da linha
      * com o papel de cada um, para a cor voltar certa quando o foco sai.
      */
-    fun focoLinha(v: View, vararg textos: Pair<TextView, Papel>) {
-        val ctx = v.context
-        // 26/11/2026 (Paulo): cada opção é uma caixa cheia, como no painel web (era só um fio embaixo, régua de 22/11).
-        val normal = caixa(ctx)
-        v.background = normal
-        v.setOnFocusChangeListener { view, foco ->
-            view.background = if (foco) fundoFocado(ctx, RAIO, normal) else normal
-            for ((t, papel) in textos) {
-                if (!foco) t.setTextColor(t.getTag(R.id.estilo_cor_normal) as? Int ?: papel.cor)
-                pintarFocado(t, foco, when {
-                    papel == Papel.LEGENDA || papel == Papel.SECAO -> TEXTO_NO_FOCO_2
-                    t.getTag(R.id.estilo_cor_normal) == ACENTO -> ACENTO_NO_FOCO
-                    else -> TEXTO_NO_FOCO
-                })
-                // Legenda e explicação continuam um tom abaixo do título no Fio e no Véu (só o título acende).
-                if (foco && !focoEscurece(ctx) && (papel == Papel.LEGENDA || papel == Papel.SECAO)) t.setTextColor(TEXTO_2)
-            }
-            view.animate().scaleX(if (foco) ESCALA_LINHA else 1f).scaleY(if (foco) ESCALA_LINHA else 1f)
-                .setDuration(FOCO_MS).setInterpolator(desacelera).start()
-        }
-    }
+    fun focoLinha(v: View, vararg textos: Pair<TextView, Papel>) = StyleFocus.focoLinha(v, *textos)
 
     // ------------------------------------------------------------------ componentes
 
@@ -506,59 +432,24 @@ object Estilo {
      * quando a linha passa pela pilha de sobras (notifyDataSetChanged, rolagem). Lá, o getView escreve
      * `contentDescription = textosAVista(linha)` depois de preencher (PlayerListaTela, ListWithSheet.preencher).
      */
-    fun nomePelosTextos(linha: View) {
-        linha.accessibilityDelegate = object : View.AccessibilityDelegate() {
-            override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
-                super.onInitializeAccessibilityNodeInfo(host, info)
-                papelDeBotao(host, info)
-                if (!host.contentDescription.isNullOrEmpty() || !info.text.isNullOrEmpty()) return
-                val nome = textosAVista(host) ?: return
-                info.contentDescription = nome
-            }
-        }
-    }
+    fun nomePelosTextos(linha: View) = StyleReader.nomePelosTextos(linha)
 
     /**
      * O papel que o leitor de tela fala: um clicável que é TextView ou LinearLayout sai "sem papel" (o TalkBack só lê o texto),
      * e quem ouve não sabe que dá para apertar. Chama "botão" (Sofy, 09/12/2026; `AuditoriaTelasTest`, "SEM PAPEL"). Interruptor e
      * caixa de marcar ficam com o papel que já têm.
      */
-    fun papelDeBotao(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
-        if (host.isClickable && !info.isCheckable) info.className = android.widget.Button::class.java.name
-    }
+    fun papelDeBotao(host: View, info: android.view.accessibility.AccessibilityNodeInfo) = StyleReader.papelDeBotao(host, info)
 
     /** [papelDeBotao] sem mexer no nome: para botões e linhas que já têm texto próprio. Não vale em linha de ListView (ver [nomePelosTextos]). */
-    fun comoBotao(v: View) {
-        v.accessibilityDelegate = object : View.AccessibilityDelegate() {
-            override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {
-                super.onInitializeAccessibilityNodeInfo(host, info)
-                papelDeBotao(host, info)
-            }
-        }
-    }
+    fun comoBotao(v: View) = StyleReader.comoBotao(v)
 
     /**
      * Os textos à vista dentro de [v], separados por vírgula; null se há um interruptor dentro ou nenhum texto. Pura o bastante para teste.
      * Texto marcado como fora da leitura (IMPORTANT_FOR_ACCESSIBILITY_NO, um "—" decorativo) não entra; texto com descrição
      * própria entra pela descrição (o "✓  Dentro do alvo" do Placar é lido "Dentro do alvo", sem o símbolo; caça de 03/12/2026).
      */
-    fun textosAVista(v: View): String? {
-        val partes = ArrayList<String>()
-        fun andar(x: View): Boolean {
-            if (x.visibility != View.VISIBLE) return true
-            if (x is android.widget.Checkable) return false
-            if (x !== v && (x.importantForAccessibility == View.IMPORTANT_FOR_ACCESSIBILITY_NO ||
-                    x.importantForAccessibility == View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS)) return true
-            if (x is TextView) {
-                (x.contentDescription?.takeIf { it.isNotBlank() } ?: x.text)?.toString()?.replace("›", "")?.trim()?.takeIf { it.isNotEmpty() }?.let { partes += it }
-                return true
-            }
-            if (x is ViewGroup) for (i in 0 until x.childCount) if (!andar(x.getChildAt(i))) return false
-            return true
-        }
-        if (!andar(v) || partes.isEmpty()) return null
-        return partes.joinToString(", ")
-    }
+    fun textosAVista(v: View): String? = StyleReader.textosAVista(v)
 
     /**
      * O valor à direita de uma linha ("Escuro ›"), em branco suave. Era laranja; a crítica de design (19/11/2026) deixou
@@ -575,29 +466,7 @@ object Estilo {
      * [icone] opcional, 20 dp. Os textos vão em [addView] depois, como num LinearLayout comum.
      */
     /** [vidro] = false: sem fundo próprio (pílula dentro de uma cápsula de vidro, como no topo da HOME); o foco é o mesmo. */
-    fun pilula(ctx: Context, icone: Drawable? = null, focavel: Boolean = true, vidro: Boolean = true): LinearLayout = LinearLayout(ctx).apply {
-        orientation = LinearLayout.HORIZONTAL
-        // Caixa compacta com o conteúdo no centro (Paulo, 26/11/2026: as pílulas esticadas "dão uma sensação ruim").
-        gravity = Gravity.CENTER
-        setPaddingRelative(dp(ctx, 14), 0, dp(ctx, 14), 0)
-        minimumHeight = dp(ctx, 40)
-        comoBotao(this)
-        if (icone != null) addView(ImageView(ctx).apply { setImageDrawable(icone) },
-            LinearLayout.LayoutParams(dp(ctx, 20), dp(ctx, 20)).apply { marginEnd = dp(ctx, 8) })
-        val normal = if (vidro) caixa(ctx) else null
-        background = normal
-        if (focavel) {
-            isFocusable = true
-            isClickable = true
-            setOnFocusChangeListener { v, foco ->
-                v.background = if (foco) fundoFocado(ctx, RAIO, normal) else normal
-                tingir(v as ViewGroup, if (foco) (if (focoEscurece(ctx)) TEXTO_NO_FOCO else TEXTO) else null,
-                    if (foco) corIconeNoFoco(ctx) else null)
-                v.animate().scaleX(if (foco) ESCALA_LINHA else 1f).scaleY(if (foco) ESCALA_LINHA else 1f)
-                    .setDuration(FOCO_MS).setInterpolator(desacelera).start()
-            }
-        }
-    }
+    fun pilula(ctx: Context, icone: Drawable? = null, focavel: Boolean = true, vidro: Boolean = true): LinearLayout = StyleCard.pilula(ctx, icone, focavel, vidro)
 
     /**
      * Nome que não parte palavra no meio (auditoria com dados, 27/11/2026: "Caça-palavra/s", "Quebra-ca/beça", "Siste/ma").
@@ -612,42 +481,9 @@ object Estilo {
      * BreakIterator de linha segue as mesmas regras do sistema (espaço, depois do hífen, entre ideogramas, dicionário
      * do tailandês).
      */
-    fun pedacosSemQuebra(t: String, local: java.util.Locale): List<String> {
-        val bi = java.text.BreakIterator.getLineInstance(local).apply { setText(t) }
-        val out = ArrayList<String>()
-        var ini = bi.first()
-        var fim = bi.next()
-        while (fim != java.text.BreakIterator.DONE) {
-            val pedaco = t.substring(ini, fim).trim().removeSuffix("\u200B").removeSuffix("-")
-            if (pedaco.isNotEmpty()) out += pedaco
-            ini = fim; fim = bi.next()
-        }
-        return out
-    }
+    fun pedacosSemQuebra(t: String, local: java.util.Locale): List<String> = StyleCard.pedacosSemQuebra(t, local)
 
-    fun semPartirPalavra(tv: TextView, minFator: Float = 0.8f) {
-        val base = tv.textSize
-        var ajustando = false
-        fun ajustar() {
-            if (ajustando) return
-            val w = tv.width - tv.compoundPaddingLeft - tv.compoundPaddingRight
-            if (w <= 0) return
-            ajustando = true
-            val t = tv.text?.toString().orEmpty()
-            if (t.contains('-') && !t.contains('\u200B')) tv.text = t.replace("-", "-\u200B")
-            val p = android.text.TextPaint(tv.paint).apply { textSize = base }
-            val maior = pedacosSemQuebra(t, tv.textLocale).maxOfOrNull { p.measureText(it + "-") } ?: 0f
-            val alvo = if (maior > w) (base * w / maior).coerceAtLeast(base * minFator) else base
-            if (kotlin.math.abs(tv.textSize - alvo) > 0.5f) tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, alvo)
-            ajustando = false
-        }
-        tv.addOnLayoutChangeListener { _, l, _, r, _, ol, _, or_, _ -> if (r - l != or_ - ol) tv.post { ajustar() } }
-        tv.addTextChangedListener(object : android.text.TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
-            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
-            override fun afterTextChanged(s: android.text.Editable?) { if (!ajustando) tv.post { ajustar() } }
-        })
-    }
+    fun semPartirPalavra(tv: TextView, minFator: Float = 0.8f) = StyleCard.semPartirPalavra(tv, minFator)
 
     /**
      * Cartão (Paulo aprovou a prévia "Arte com véu", 26/11/2026): a peça das Fileiras fora da HOME. Uma caixa de vidro
@@ -656,54 +492,14 @@ object Estilo {
      * [icone] = um tipo do [br.paulo.tvlauncher.home.IconeCard] ("wifi", "buscar", "grade"...).
      */
     fun cartao(ctx: Context, icone: String, nome: CharSequence, detalhe: CharSequence? = null, alturaDp: Int = CARTAO_ALTURA,
-               aoClicar: (() -> Unit)? = null): LinearLayout {
-        val desenho = br.paulo.tvlauncher.home.IconeCard(ctx, icone).apply { definirCor(corDoIcone(icone)) }
-        val caixaV = FrameLayout(ctx).apply {
-            background = caixaDoCartao(ctx)
-            if (br.paulo.tvlauncher.settings.SystemLook.atual.iconeEmAzulejo) {
-                // Azulejos: o desenho escuro dentro de um quadrado cheio na cor exclusiva do ícone.
-                val azulejo = FrameLayout(ctx).apply {
-                    background = fundo(ctx, br.paulo.tvlauncher.settings.IconPalette.cor(icone), 12)
-                    addView(desenho, FrameLayout.LayoutParams(dp(ctx, 26), dp(ctx, 26), Gravity.CENTER))
-                }
-                addView(azulejo, FrameLayout.LayoutParams(dp(ctx, 44), dp(ctx, 44), Gravity.CENTER))
-            } else addView(desenho, FrameLayout.LayoutParams(dp(ctx, 28), dp(ctx, 28), Gravity.CENTER))
-        }
-        val tNome = texto(ctx, Papel.CORPO, nome).apply { maxLines = 3; ellipsize = TextUtils.TruncateAt.END; setTextColor(TEXTO_2) }   // até 3 linhas (6 por fileira): "Casa e acesso remoto" não cabe em 2 (teste de telas, 27/11/2026)
-        semPartirPalavra(tNome)
-        val tDet = detalhe?.let { texto(ctx, Papel.LEGENDA, it).apply { maxLines = 4; ellipsize = TextUtils.TruncateAt.END; visibility = View.INVISIBLE } }
-        return LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            clipChildren = false; clipToPadding = false
-            isFocusable = true; isClickable = true
-            contentDescription = if (detalhe != null) "$nome. $detalhe" else nome
-            comoBotao(this)
-            addView(caixaV, LinearLayout.LayoutParams(-1, dp(ctx, alturaDp)))
-            addView(tNome, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(ctx, 10) })
-            if (tDet != null) addView(tDet, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(ctx, 2) })
-            if (aoClicar != null) setOnClickListener { aoClicar() }
-            setOnFocusChangeListener { _, foco ->
-                focarCartao(caixaV, tNome, foco)
-                // Aconchego e Azulejos: o ícone fica sempre na cor dele (o foco é o fio ou o anel); no Vidro segue o foco.
-                val proprio = br.paulo.tvlauncher.settings.SystemLook.atual.let { it.iconeColorido || it.iconeEmAzulejo }
-                desenho.definirCor(if (foco && !proprio) corIconeNoFoco(ctx) else corDoIcone(icone))
-                tDet?.visibility = if (foco) View.VISIBLE else View.INVISIBLE
-            }
-        }
-    }
+               aoClicar: (() -> Unit)? = null): LinearLayout = StyleCard.cartao(ctx, icone, nome, detalhe, alturaDp, aoClicar)
 
     /**
      * O foco do [cartao] para quem monta a própria caixa (capa de rádio, de podcast, ícone de jogo): o MESMO desenho,
      * num lugar só. Caixa mais clara com borda creme, nome em creme cheio e a caixa cresce um pouco; o ícone, quem
      * chama pinta com [corIconeNoFoco].
      */
-    fun focarCartao(caixaV: View, nome: TextView?, foco: Boolean) {
-        val ctx = caixaV.context
-        caixaV.background = if (foco) fundoFocado(ctx, RAIO, caixaDoCartao(ctx)) else caixaDoCartao(ctx)
-        nome?.setTextColor(if (foco) TEXTO else TEXTO_2)
-        caixaV.animate().scaleX(if (foco) ESCALA_CARD else 1f).scaleY(if (foco) ESCALA_CARD else 1f)
-            .setDuration(FOCO_MS).setInterpolator(desacelera).start()
-    }
+    fun focarCartao(caixaV: View, nome: TextView?, foco: Boolean) = StyleCard.focarCartao(caixaV, nome, foco)
 
     /**
      * A cor do desenho de um ícone no tema atual (28/11/2026): no Aconchego, a cor exclusiva do ícone (IconPalette);
@@ -714,67 +510,27 @@ object Estilo {
      * exclusiva do ícone; Vidro = o creme de sempre (TEXTO_2); alto contraste = TEXTO.
      */
     /** Ícone em repouso de um botão/tile (painel rápido, Casa): no Aconchego e nos Azulejos a cor dele; nos outros, [base]. */
-    fun corEmRepouso(tipo: String, base: Int): Int {
-        val tema = br.paulo.tvlauncher.settings.SystemLook.atual
-        return if (!altoContraste && (tema.iconeColorido || tema.iconeEmAzulejo)) br.paulo.tvlauncher.settings.IconPalette.cor(tipo) else base
-    }
+    fun corEmRepouso(tipo: String, base: Int): Int = StyleCard.corEmRepouso(tipo, base)
 
-    fun corDoIconeSolto(tipo: String): Int {
-        val tema = br.paulo.tvlauncher.settings.SystemLook.atual
-        return when {
-            altoContraste -> TEXTO
-            tema.iconeColorido || tema.iconeEmAzulejo -> br.paulo.tvlauncher.settings.IconPalette.cor(tipo)
-            else -> TEXTO_2
-        }
-    }
+    fun corDoIconeSolto(tipo: String): Int = StyleCard.corDoIconeSolto(tipo)
 
     /**
      * O azulejo grande de um ícone (coluna da esquerda das Configurações, telas guiadas) no tema atual: (fundo, traço).
      * Aconchego = caixa do tema com o traço na cor do ícone; Azulejos = a cor do ícone com traço escuro; Vidro = vidro
      * com traço creme; alto contraste = o laranja com traço escuro (o de antes).
      */
-    fun azulejoDoIcone(tipo: String): Pair<Int, Int> {
-        val tema = br.paulo.tvlauncher.settings.SystemLook.atual
-        val cor = br.paulo.tvlauncher.settings.IconPalette.cor(tipo)
-        return when {
-            altoContraste -> ACENTO to DesignTokens.NIGHT
-            tema.iconeEmAzulejo -> cor to DesignTokens.NIGHT
-            tema.iconeColorido && tema.vidro -> vidroTinta(tema) to cor
-            tema.iconeColorido -> (tema.caixa or (0xFF shl 24)) to cor
-            else -> vidroTinta(tema) to TEXTO
-        }
-    }
+    fun azulejoDoIcone(tipo: String): Pair<Int, Int> = StyleCard.azulejoDoIcone(tipo)
 
-    fun corDoIcone(tipo: String): Int {
-        val tema = br.paulo.tvlauncher.settings.SystemLook.atual
-        return when {
-            altoContraste -> TEXTO
-            tema.iconeEmAzulejo -> DesignTokens.NIGHT
-            tema.iconeColorido -> br.paulo.tvlauncher.settings.IconPalette.cor(tipo)
-            else -> TEXTO_2
-        }
-    }
+    fun corDoIcone(tipo: String): Int = StyleCard.corDoIcone(tipo)
 
     /** Altura da caixa do [cartao] (dp): a dos cartões das Fileiras no tamanho médio. */
     const val CARTAO_ALTURA = 72
 
     /** Uma fileira de [cartao]s do mesmo tamanho, com [E2] entre eles; [colunas] fixa a largura (sobra vazio no fim). */
-    fun filaDeCartoes(ctx: Context, cartoes: List<View>, colunas: Int = cartoes.size): LinearLayout = LinearLayout(ctx).apply {
-        orientation = LinearLayout.HORIZONTAL
-        clipChildren = false; clipToPadding = false
-        for (i in 0 until maxOf(colunas, cartoes.size)) {
-            val v = cartoes.getOrNull(i) ?: View(ctx)
-            addView(v, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i > 0) marginStart = dp(ctx, E2) })
-        }
-    }
+    fun filaDeCartoes(ctx: Context, cartoes: List<View>, colunas: Int = cartoes.size): LinearLayout = StyleCard.filaDeCartoes(ctx, cartoes, colunas)
 
     /** Nome de fileira no padrão das Fileiras: ícone pequeno + nome em CORPO, apagado (o "Configurações", "Ajustes"). */
-    fun cabecaDeFila(ctx: Context, icone: String, nome: CharSequence): LinearLayout = LinearLayout(ctx).apply {
-        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-        addView(br.paulo.tvlauncher.home.IconeCard(ctx, icone).apply { definirCor(TEXTO_2) },
-            LinearLayout.LayoutParams(dp(ctx, 18), dp(ctx, 18)).apply { marginEnd = dp(ctx, 10) })
-        addView(texto(ctx, Papel.CORPO, nome).apply { setTextColor(TEXTO_2) })
-    }
+    fun cabecaDeFila(ctx: Context, icone: String, nome: CharSequence): LinearLayout = StyleCard.cabecaDeFila(ctx, icone, nome)
 
     /** Cor de texto que escurece sozinha com o foco (para botões com fundo StateListDrawable: foco = branco). */
     fun textoFoco(): android.content.res.ColorStateList = android.content.res.ColorStateList(
@@ -790,15 +546,7 @@ object Estilo {
      * Foco de linha para telas que montam a linha do seu jeito: troca o fundo ([superficie]) e escurece TODOS os textos
      * e ícones de linha de dentro dela (guardando a cor de cada um para devolver). Chame no setOnFocusChangeListener.
      */
-    fun focarLinha(v: View, foco: Boolean) {
-        v.background = superficie(v.context, foco)
-        val cor = if (focoEscurece(v.context)) TEXTO_NO_FOCO else TEXTO
-        if (v is ViewGroup) tingir(v, if (foco) cor else null, if (foco) corIconeNoFoco(v.context) else null)
-        else if (v is TextView) {
-            if (v.getTag(R.id.estilo_cor_normal) == null) v.setTag(R.id.estilo_cor_normal, v.currentTextColor)
-            v.setTextColor(if (foco) cor else v.getTag(R.id.estilo_cor_normal) as Int)
-        }
-    }
+    fun focarLinha(v: View, foco: Boolean) = StyleFocus.focarLinha(v, foco)
 
     /**
      * Só a parte do texto de [focarLinha], para telas que trocam o fundo do foco do seu jeito: no foco Quadro (placa
@@ -806,20 +554,10 @@ object Estilo {
      * (o azul da chuva, o creme suave). Sem isto o cartão "Agora" da Previsão ficava branco sobre branco no tema
      * Azulejos (Sala, 30/11/2026). Fora do foco, cada um volta à cor que tinha.
      */
-    fun tingirNoFoco(v: View, foco: Boolean) {
-        val escurece = foco && focoEscurece(v.context)
-        if (v is ViewGroup) {
-            // Só devolve as cores de quem foi tingido (marca no próprio contêiner): nos outros focos nada é tocado.
-            if (escurece) { v.setTag(R.id.tingido_no_foco, true); tingir(v, TEXTO_NO_FOCO, corIconeNoFoco(v.context)) }
-            else if (v.getTag(R.id.tingido_no_foco) == true) { v.setTag(R.id.tingido_no_foco, null); tingir(v, null) }
-        } else if (v is TextView) {
-            if (escurece) { if (v.getTag(R.id.estilo_cor_normal) == null) v.setTag(R.id.estilo_cor_normal, v.currentTextColor); v.setTextColor(TEXTO_NO_FOCO) }
-            else (v.getTag(R.id.estilo_cor_normal) as? Int)?.let { v.setTextColor(it); v.setTag(R.id.estilo_cor_normal, null) }
-        }
-    }
+    fun tingirNoFoco(v: View, foco: Boolean) = StyleFocus.tingirNoFoco(v, foco)
 
     /** Pinta textos e ícones de dentro de [g] com [cor]; null = volta cada um à cor que tinha. */
-    private fun tingir(g: ViewGroup, cor: Int?, icone: Int? = cor) {
+    internal fun tingir(g: ViewGroup, cor: Int?, icone: Int? = cor) {
         for (i in 0 until g.childCount) when (val f = g.getChildAt(i)) {
             is TextView -> {
                 if (f.getTag(R.id.estilo_cor_normal) == null) f.setTag(R.id.estilo_cor_normal, f.currentTextColor)
@@ -863,28 +601,7 @@ object Estilo {
      * as telas de ajustes, a cruz (Rádio, Jogos, Despertador), as listas e o menu usam esta mesma peça, com o mesmo
      * tamanho, cor e espaço. Antes havia 4 desenhos diferentes.
      */
-    fun barraDicas(ctx: Context, vararg dicas: Pair<String, String>): ViewGroup = LinhaQuebravel(ctx, dp(ctx, 20), dp(ctx, 8)).apply {
-        // Estudo global 20/11 (ideia 5): a barra de dicas ocupava a tela para sempre (Paulo já tinha tirado a de Filmes).
-        // Por quê: depois de aprender as teclas, a dica é só ruído. Para quê: a tela fica com o que importa. Como: cada
-        // tela mostra as dicas nas 3 primeiras aberturas e depois some (a ajuda continua em Configurações > Ajuda).
-        // Paulo, 26/11/2026 (protótipo aprovado): "não precisa disso". A linha de teclas não aparece em tela nenhuma; as
-        // teclas continuam em Configurações > Ajuda. A peça fica para não mexer nos chamadores.
-        visibility = View.GONE
-        for ((tecla, acao) in dicas) addView(LinearLayout(ctx).apply {
-            // tecla + ação juntas: numa linha que não cabe, a dupla quebra inteira (nunca a tecla de um lado e a ação do outro)
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            addView(TextView(ctx).apply {
-                // Régua 22/11/2026: a tecla sem moldura e sem negrito; só um tom acima da ação.
-                text = tecla; setTextSize(TypedValue.COMPLEX_UNIT_SP, LISTA_FONTE_DICA); typeface = fonte(400); setTextColor(TEXTO_2)
-                includeFontPadding = false
-            })
-            addView(TextView(ctx).apply {
-                text = acao; setTextSize(TypedValue.COMPLEX_UNIT_SP, LISTA_FONTE_DICA); typeface = fonte(400); setTextColor(TEXTO_3)
-                includeFontPadding = false; setShadowLayer(dp(ctx, 6).toFloat(), 0f, 0f, 0x99000000.toInt())
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(ctx, 8) })
-        }, ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-    }
+    fun barraDicas(ctx: Context, vararg dicas: Pair<String, String>): ViewGroup = StyleScreen.barraDicas(ctx, *dicas)
 
     /**
      * Estado vazio ou de erro: ícone, o que aconteceu, o que fazer e até dois botões. O corpo mora em
@@ -900,14 +617,7 @@ object Estilo {
     /** Marca do título de tela ([tituloTela]): a Moldura o acha para montar o cabeçalho da barra única. */
     const val TAG_TITULO = "estilo-titulo-tela"
 
-    fun tituloTela(ctx: Context, titulo: String): TextView = texto(ctx, Papel.TITULO, titulo).apply {
-        maxLines = 1; ellipsize = TextUtils.TruncateAt.END
-        tag = TAG_TITULO
-        // Título sempre à esquerda, como no inglês: em árabe o texto se alinharia à direita e ficaria por baixo do
-        // relógio do canto (o app não espelha o layout; o manifest não declara supportsRtl, e por isso o Android ignora
-        // textAlignment: só a gravidade ABSOLUTA, LEFT em vez de START, segura o alinhamento).
-        gravity = (gravity and android.view.Gravity.VERTICAL_GRAVITY_MASK) or android.view.Gravity.START
-    }
+    fun tituloTela(ctx: Context, titulo: String): TextView = StyleScreen.tituloTela(ctx, titulo)
 
     /** Entrada suave de uma tela/painel: some → aparece em [TRANSICAO_MS], subindo 12 dp. */
     fun entrar(v: View) {
@@ -921,139 +631,45 @@ object Estilo {
      * Escuro (Fundos.kt, desenharFundoEscuro), em vez da textura pontilhada antiga (drawable fundo.jpg) e dos cinzas
      * soltos de cada tela. Telas de lista ficam em fundo liso mesmo no tema Galeria (decisão 1: vidro só com imagem atrás).
      */
-    fun fundoTela(ctx: Context): Drawable =
-        // Alto contraste (crítica de design 19/11/2026): fundo chapado preto, sem brilho nem degradê atrás do texto.
-        // Com a barra única, a foto da barra borrada (GlassBackground, coerência das telas 24/11/2026); senão o grafite.
-        // Desde 26/11/2026 (Paulo: "a arte com véu escuro era para ser adotada em tudo"): a foto do fundo da HOME, nítida,
-        // sob um véu que escurece até o Noite embaixo, em toda tela e em qualquer HOME. O Vidro (foto borrada) segue para
-        // quem o escolheu no Jeito das telas; sem foto (fundo "do tema"), o grafite.
-        if (altoContraste) android.graphics.drawable.ColorDrawable(0xFF000000.toInt())
-        else (if (br.paulo.tvlauncher.home.ScreenStyle.of(ctx) == br.paulo.tvlauncher.home.ScreenStyle.GLASS) br.paulo.tvlauncher.home.GlassBackground.of(ctx) else null)
-            ?: br.paulo.tvlauncher.home.GlassBackground.veiled(ctx) ?: FundoGrafite(World.of(ctx))
+    fun fundoTela(ctx: Context): Drawable = StyleScreen.fundoTela(ctx)
 
     /**
      * Fundo das telas de ENTRADA (Configurações, Rádio, Podcasts, Jogos): no jeito Barra (ScreenStyle.STRIP) é a foto
      * nítida da HOME escurecendo embaixo, atrás da fileira; nos outros jeitos, o mesmo de [fundoTela].
      */
-    fun fundoEntrada(ctx: Context): Drawable =
-        (if (br.paulo.tvlauncher.home.ScreenStyle.barra(ctx)) br.paulo.tvlauncher.home.GlassBackground.strip(ctx) else null) ?: fundoTela(ctx)
+    fun fundoEntrada(ctx: Context): Drawable = StyleScreen.fundoEntrada(ctx)
 
     /**
      * Tela cuja raiz já pinta o grafite na tela toda: a cor de fundo da janela (tema) por baixo é uma camada de tela
      * cheia a mais em cada quadro, que ninguém vê (13/11/2026, medido na Sala com "mostrar sobreposição"). Tira essa cor.
      * Chamado para toda tela pelo LauncherApp (onActivityStarted); só age quando a raiz é o grafite e ocupa a janela.
      */
-    fun tirarCorDaJanelaSeCoberta(a: android.app.Activity) {
-        val conteudo = a.findViewById<android.view.ViewGroup>(android.R.id.content) ?: return
-        val raiz = conteudo.getChildAt(0) ?: return
-        val lp = raiz.layoutParams ?: return
-        if ((raiz.background !is FundoGrafite && raiz.background !is br.paulo.tvlauncher.home.GlassDrawable) || lp.width != android.view.ViewGroup.LayoutParams.MATCH_PARENT ||
-            lp.height != android.view.ViewGroup.LayoutParams.MATCH_PARENT) return
-        a.window.setBackgroundDrawable(null)
-    }
-
-    private class FundoGrafite(private val mundo: World) : Drawable() {
-        override fun draw(c: android.graphics.Canvas) {
-            c.save(); c.translate(bounds.left.toFloat(), bounds.top.toFloat())
-            FundoEscuroPronto.desenhar(c, bounds.width().toFloat(), bounds.height().toFloat(), mundo)   // uma imagem pronta (Fundos.kt)
-            c.restore()
-        }
-        override fun setAlpha(alpha: Int) {}   // opaco sempre (ninguém usa alfa neste fundo)
-        override fun setColorFilter(cf: android.graphics.ColorFilter?) {}
-        @Deprecated("Deprecated in Java") override fun getOpacity() = android.graphics.PixelFormat.OPAQUE
-    }
+    fun tirarCorDaJanelaSeCoberta(a: android.app.Activity) = StyleScreen.tirarCorDaJanelaSeCoberta(a)
 
     /**
      * Molde de tela de lista (um só para o app inteiro): fundo da HOME, margem da HOME, título no tamanho de título e a
      * coluna onde a tela põe as linhas. Devolve (raiz para o setContentView, coluna).
      */
-    fun telaLista(ctx: Context, titulo: String, subtitulo: String? = null, dicas: Boolean = true): Pair<View, LinearLayout> {
-        // Título e subtítulo fixos; só as linhas rolam (12/11/2026, moldura da HOME): rolando tudo, as linhas passavam por
-        // baixo da hora da moldura (Moldura.kt), que fica parada no alto à direita.
-        val raiz = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            background = fundoTela(ctx)
-            // clipChildren = true: as linhas roladas ficam dentro da rolagem e não passam por cima do título (15/11/2026).
-            clipChildren = true; clipToPadding = false
-            setPaddingRelative(dp(ctx, MARGEM_LATERAL), dp(ctx, MARGEM_VERTICAL + 9), dp(ctx, MARGEM_LATERAL), 0)
-            addView(tituloTela(ctx, titulo))
-            if (subtitulo != null) addView(texto(ctx, Papel.LEGENDA, subtitulo), LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(ctx, 4) })
-        }
-        val coluna = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            clipChildren = false; clipToPadding = false
-            // Folga de cima (E2) dentro da rolagem: a linha focada cresce 2% e não pode ser cortada pela borda dela.
-            setPaddingRelative(0, dp(ctx, E2), 0, dp(ctx, MARGEM_VERTICAL + 16))
-        }
-        raiz.addView(android.widget.ScrollView(ctx).apply {
-            isVerticalScrollBarEnabled = false; clipChildren = false; clipToPadding = false; isFillViewport = true
-            // Sem foco próprio: o foco vai direto na 1ª linha (no teste de telas ele parava na rolagem e nada aparecia focado).
-            isFocusable = false
-            // Esmaecer nas pontas (crítica de design 19/11/2026): quando há mais linhas acima/abaixo, a borda some em
-            // degradê em vez de cortar a linha seca; o Android só desenha o degradê do lado que ainda tem o que rolar.
-            isVerticalFadingEdgeEnabled = true; setFadingEdgeLength(dp(ctx, 48))
-            // Folga E2 dos lados (padding aqui, margem negativa abaixo): as linhas ficam no mesmo lugar, e a focada,
-            // 2% maior, ainda cabe no recorte da raiz.
-            setPaddingRelative(dp(ctx, E2), 0, dp(ctx, E2), 0)
-            addView(coluna)
-        }, LinearLayout.LayoutParams(-1, 0, 1f).apply { marginStart = -dp(ctx, E2); marginEnd = -dp(ctx, E2) })
-        // Regra das telas (23/11/2026): toda lista termina com a mesma barra de dicas do controle, parada embaixo.
-        // Quem tem teclas próprias (teclado, teste de teclas, a home simples) passa dicas = false e põe a sua.
-        if (dicas) raiz.addView(barraDicas(ctx, "▲▼" to ctx.getString(R.string.cl_dica_escolher),
-            "OK" to ctx.getString(R.string.cl_dica_mudar), ctx.getString(R.string.cl_tecla_voltar) to ctx.getString(R.string.cl_dica_sair)),
-            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(ctx, E1); bottomMargin = dp(ctx, MARGEM_VERTICAL) })
-        return raiz to coluna
-    }
+    fun telaLista(ctx: Context, titulo: String, subtitulo: String? = null, dicas: Boolean = true): Pair<View, LinearLayout> = StyleScreen.telaLista(ctx, titulo, subtitulo, dicas)
 
     /**
      * Linha de texto focável, a mesma das Configurações: superfície clara, foco = pílula branca com texto escuro e um
      * leve aumento. Para telas que só têm uma frase por linha (Extras, Casa, Calibração...).
      */
-    fun linhaTexto(ctx: Context, conteudo: CharSequence = ""): TextView = texto(ctx, Papel.CORPO, conteudo).apply {
-        isFocusable = true; isClickable = true
-        comoBotao(this)
-        setPaddingRelative(dp(ctx, 20), dp(ctx, 14), dp(ctx, 20), dp(ctx, 14))
-        // Régua 22/11/2026, como a linha das Configurações: sem caixa, um fio embaixo; o foco segue Ajuste fino > Foco
-        // (teste 100%, 23/11/2026: Extras e as telas desta linha ainda tinham a caixa antiga).
-        background = caixa(ctx)
-        setOnFocusChangeListener { v, foco ->
-            focarLinha(v, foco)
-            v.background = if (foco) fundoFocado(v.context, RAIO, caixa(v.context)) else caixa(v.context)
-            v.animate().scaleX(if (foco) ESCALA_LINHA else 1f).scaleY(if (foco) ESCALA_LINHA else 1f).setDuration(FOCO_MS).start()
-        }
-    }
+    fun linhaTexto(ctx: Context, conteudo: CharSequence = ""): TextView = StyleScreen.linhaTexto(ctx, conteudo)
 
     /**
      * Informação do item em foco num catálogo (Filmes, Séries; coerência visual parte 2, 12/11/2026): EM CIMA da grade,
      * como o destaque da HOME. Nome em 24 sp e, na mesma linha, a estrela da nota em âmbar e o resto em LEGENDA:
      * "Resident Evil   ★ 7,3  ·  2026  ·  Prime Video  ·  você parou em 20%".
      */
-    fun infoFoco(nome: String, nota: Float?, resto: List<String>): CharSequence {
-        val sb = android.text.SpannableStringBuilder(nome)
-        sb.setSpan(android.text.style.AbsoluteSizeSpan(24, true), 0, sb.length, 0)
-        sb.setSpan(android.text.style.ForegroundColorSpan(TEXTO), 0, sb.length, 0)
-        sb.setSpan(android.text.style.TypefaceSpan(fonte(600)), 0, sb.length, 0)
-        val ini = sb.length
-        sb.append("   ")
-        if (nota != null && nota > 0f) {
-            val i = sb.length
-            sb.append("★ " + String.format(java.util.Locale.getDefault(), "%.1f", nota))
-            sb.setSpan(android.text.style.ForegroundColorSpan(ATENCAO), i, sb.length, 0)
-            if (resto.isNotEmpty()) sb.append("  ·  ")
-        }
-        sb.append(resto.joinToString("  ·  "))
-        sb.setSpan(android.text.style.AbsoluteSizeSpan(14, true), ini, sb.length, 0)
-        return sb
-    }
+    fun infoFoco(nome: String, nota: Float?, resto: List<String>): CharSequence = StyleScreen.infoFoco(nome, nota, resto)
 
     /** LayoutParams de uma linha dentro da coluna do [telaLista]: largura toda, 8 dp entre linhas. */
     fun lpLinha(ctx: Context) = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(ctx, E1) }
 
     /** Para quem precisa de um container com o fundo padrão e a margem segura já aplicados. */
-    fun telaBase(ctx: Context): FrameLayout = FrameLayout(ctx).apply {
-        background = fundoTela(ctx)
-        setPaddingRelative(dp(ctx, MARGEM_LATERAL), dp(ctx, MARGEM_VERTICAL), dp(ctx, MARGEM_LATERAL), dp(ctx, MARGEM_VERTICAL))
-    }
+    fun telaBase(ctx: Context): FrameLayout = StyleScreen.telaBase(ctx)
 
     /** Escurecido atrás de um diálogo: a tela de trás fica visível mas não compete. */
     const val VEU = 0xB3000000.toInt()
