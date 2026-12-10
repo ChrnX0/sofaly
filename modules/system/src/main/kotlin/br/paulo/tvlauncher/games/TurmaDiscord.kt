@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.games
 
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.takeSafe
 import org.json.JSONArray
 import org.json.JSONObject
@@ -30,6 +31,40 @@ object TurmaDiscord {
      * as salas de voz com gente (a mais cheia primeiro) e os outros online (quem joga primeiro).
      */
     data class Turma(val servidor: String, val online: Int, val salas: List<Sala>, val outros: List<Membro>)
+
+    /**
+     * Guarda um valor junto do ID do servidor de onde ele veio. Quem lê diz qual servidor quer: se a pessoa trocou o
+     * ID enquanto uma busca ainda estava no ar, a resposta velha chega com o ID velho e nunca é lida como a turma nova.
+     */
+    class PorServidor<T : Any>(private val validadeMs: Long) {
+        private class Entrada<T>(val id: String, val quando: Long, val valor: T)
+        @Volatile private var entrada: Entrada<T>? = null
+
+        /** O valor deste servidor, se ele tem menos de [validadeMs]. */
+        fun recente(id: String, agora: Long): T? =
+            entrada?.takeIf { it.id == id && ClockAge.of(it.quando, agora) < validadeMs }?.valor
+
+        /** O valor deste servidor, de qualquer idade (para a tela abrir já desenhada). */
+        fun qualquer(id: String): T? = entrada?.takeIf { it.id == id }?.valor
+
+        fun guardar(id: String, valor: T, agora: Long) { entrada = Entrada(id, agora, valor) }
+    }
+
+    /**
+     * Um aviso por janela de tempo. [reservar] confere e marca num passo só (sob trava): dois cliques no mesmo instante
+     * não passam os dois. Se o envio falhar, [devolver] solta a vaga para a pessoa tentar de novo.
+     */
+    class UmPorJanela(private val janelaMs: Long) {
+        private var ultimo = 0L
+
+        @Synchronized fun reservar(agora: Long): Boolean {
+            if (ClockAge.of(ultimo, agora) < janelaMs) return false
+            ultimo = agora
+            return true
+        }
+
+        @Synchronized fun devolver(reservaEm: Long) { if (ultimo == reservaEm) ultimo = 0L }
+    }
 
     /** O widget está desligado no servidor (o dono precisa ligar). */
     class WidgetDesligado : Exception("widget desligado")

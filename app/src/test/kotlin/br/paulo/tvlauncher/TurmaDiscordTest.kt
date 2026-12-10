@@ -110,4 +110,53 @@ class TurmaDiscordTest {
         val n = TurmaDiscord.ler("""{"name":"S","presence_count":2,"members":[{"username":"Midjourney Bot","status":"online"},{"username":"Paulo","status":"idle"}]}""")
         assertEquals(1, n.online)
     }
+
+    @Test fun cacheSoServeOServidorQueGuardou() {
+        val c = TurmaDiscord.PorServidor<String>(60_000)
+        c.guardar("111", "turma velha", agora = 1_000)
+        assertEquals("turma velha", c.recente("111", agora = 30_000))
+        // Trocou o ID do servidor: a resposta do ID antigo, mesmo recente, não vale para o novo.
+        assertNull(c.recente("222", agora = 30_000))
+        assertNull(c.qualquer("222"))
+        // Uma busca do ID antigo que chega depois da troca grava com o ID antigo e não aparece para o novo.
+        c.guardar("111", "chegou atrasada", agora = 31_000)
+        assertNull(c.qualquer("222"))
+    }
+
+    @Test fun cacheVenceDepoisDaValidade() {
+        val c = TurmaDiscord.PorServidor<String>(60_000)
+        c.guardar("111", "x", agora = 1_000)
+        assertEquals("x", c.recente("111", agora = 60_999))
+        assertNull(c.recente("111", agora = 61_000))
+        assertEquals("x", c.qualquer("111"))   // para a tela abrir desenhada, qualquer idade
+    }
+
+    @Test fun doisChamadosSeguidosPassamSoUm() {
+        val j = TurmaDiscord.UmPorJanela(60_000)
+        assertTrue(j.reservar(100_000))
+        assertFalse(j.reservar(100_001))
+        assertFalse(j.reservar(159_999))
+        assertTrue(j.reservar(160_000))
+    }
+
+    @Test fun envioQueFalhaSoltaAVaga() {
+        val j = TurmaDiscord.UmPorJanela(60_000)
+        assertTrue(j.reservar(100_000))
+        j.devolver(100_000)
+        assertTrue(j.reservar(100_500))
+        // Devolver uma reserva que já não é a última não apaga a mais nova.
+        j.devolver(100_000)
+        assertFalse(j.reservar(100_600))
+    }
+
+    @Test fun cliquesEmParaleloReservamUmaVez() {
+        val j = TurmaDiscord.UmPorJanela(60_000)
+        val ok = java.util.concurrent.atomic.AtomicInteger()
+        val largada = java.util.concurrent.CountDownLatch(1)
+        val ts = List(8) { Thread { largada.await(); if (j.reservar(500_000)) ok.incrementAndGet() } }
+        ts.forEach { it.start() }
+        largada.countDown()
+        ts.forEach { it.join() }
+        assertEquals(1, ok.get())
+    }
 }
