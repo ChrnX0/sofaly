@@ -101,23 +101,37 @@ class ControleActivity : Activity() {
         orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
         setPadding(dp(20), dp(24), dp(20), dp(20))
         // Cabeçalho: o nome da TV (Nunito, como na TV) e o painel completo à direita, como link discreto.
-        addView(LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            addView(Visual.texto(context, tv.nome.ifEmpty { tv.ip }, 24f, negrito = true, cabecalho = true), LinearLayout.LayoutParams(0, -2, 1f))
-            addView(Visual.texto(context, getString(R.string.cel_ctrl_apps), 16f, Visual.TEXTO_2).apply {
-                paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
-                minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, dp(8), 0)
-                isClickable = true
-                setOnClickListener { startActivity(Intent(this@ControleActivity, AppsActivity::class.java).putExtra(AppsActivity.EXTRA_CHAVE, Pareamento.chave(tv))) }
-                Visual.comoBotao(this)
+        val nome = Visual.texto(context, tv.nome.ifEmpty { tv.ip }, 24f, negrito = true, cabecalho = true)
+        val linkApps = Visual.texto(context, getString(R.string.cel_ctrl_apps), 16f, Visual.TEXTO_2).apply {
+            paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+            minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, dp(8), 0)
+            isClickable = true
+            setOnClickListener { startActivity(Intent(this@ControleActivity, AppsActivity::class.java).putExtra(AppsActivity.EXTRA_CHAVE, Pareamento.chave(tv))) }
+            Visual.comoBotao(this)
+        }
+        val linkPainel = Visual.texto(context, getString(R.string.cel_painel_completo), 16f, Visual.TEXTO_2).apply {
+            paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+            minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
+            isClickable = true; setOnClickListener { abrirPainel() }
+            Visual.comoBotao(this)
+        }
+        // Tela estreita ou letra grande: nome e dois links na mesma linha não cabem (a 320 dp com letra 200% o 2º link saía cortado
+        // e o nome sumia). Aí o nome ocupa a linha e os links vêm abaixo (caça 10/12/2026, telas-celular pt-pequeno-20).
+        val apertado = resources.configuration.fontScale >= 1.4f || resources.configuration.screenWidthDp < 360
+        if (apertado) {
+            addView(nome, LinearLayout.LayoutParams(-1, -2))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+                linkApps.setPadding(0, 0, dp(8), 0)   // alinha com o nome, que agora está acima
+                addView(linkApps); addView(linkPainel)
             })
-            addView(Visual.texto(context, getString(R.string.cel_painel_completo), 16f, Visual.TEXTO_2).apply {
-                paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
-                minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
-                isClickable = true; setOnClickListener { abrirPainel() }
-                Visual.comoBotao(this)
+        } else {
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+                addView(nome, LinearLayout.LayoutParams(0, -2, 1f))
+                addView(linkApps); addView(linkPainel)
             })
-        })
+        }
         // Sem dica de gesto ("deslize para mover..."): dicas de controle saíram de tudo (Paulo, 26/11/2026). A linha fica
         // só para o estado (fora de casa, sem TV, recusou).
         situacao = Visual.texto(context, "", 15f, Visual.TEXTO_2).apply { setPadding(0, dp(4), 0, dp(12)) }
