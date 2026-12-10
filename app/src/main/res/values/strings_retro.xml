@@ -4,7 +4,7 @@
     <string name="retro_titulo">Your games</string>
     <string name="retro_portugues">in Portuguese</string>
     <string name="retro_abrindo">Opening in RetroArch…</string>
-    <string name="retro_copiando">Copying… %1$d%% · press Back to cancel</string>
+    <string name="retro_copiando">Copying… %1$d%%</string>
     <string name="retro_cancelado">Copy cancelled</string>
     <string name="retro_cancelando">Cancelling…</string>
     <string name="retro_nao_abriu">RetroArch did not open this game. Open RetroArch once and download the %1$s core.</string>

@@ -4,7 +4,7 @@
     <string name="retro_titulo">你的游戏</string>
     <string name="retro_portugues">葡萄牙语</string>
     <string name="retro_abrindo">正在用 RetroArch 打开…</string>
-    <string name="retro_copiando">正在复制… %1$d%% · 按返回键取消</string>
+    <string name="retro_copiando">正在复制… %1$d%%</string>
     <string name="retro_cancelado">已取消复制</string>
     <string name="retro_cancelando">正在取消…</string>
     <string name="retro_nao_abriu">RetroArch 没有打开这个游戏。请先打开一次 RetroArch 并下载 %1$s 核心。</string>

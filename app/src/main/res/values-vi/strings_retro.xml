@@ -4,7 +4,7 @@
     <string name="retro_titulo">Trò chơi của bạn</string>
     <string name="retro_portugues">bằng tiếng Bồ Đào Nha</string>
     <string name="retro_abrindo">Đang mở trong RetroArch…</string>
-    <string name="retro_copiando">Đang sao chép… %1$d%% · Nhấn Quay lại để hủy</string>
+    <string name="retro_copiando">Đang sao chép… %1$d%%</string>
     <string name="retro_cancelado">Đã hủy sao chép</string>
     <string name="retro_cancelando">Đang hủy…</string>
     <string name="retro_nao_abriu">RetroArch không mở được trò chơi này. Hãy mở RetroArch một lần và tải core %1$s.</string>

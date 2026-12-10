@@ -4,7 +4,7 @@
     <string name="retro_titulo">Jocurile dvs.</string>
     <string name="retro_portugues">în portugheză</string>
     <string name="retro_abrindo">Se deschide în RetroArch…</string>
-    <string name="retro_copiando">Se copiază… %1$d%% · Înapoi anulează</string>
+    <string name="retro_copiando">Se copiază… %1$d%%</string>
     <string name="retro_cancelado">Copiere anulată</string>
     <string name="retro_cancelando">Se anulează…</string>
     <string name="retro_nao_abriu">RetroArch nu a deschis acest joc. Deschideți RetroArch o dată și descărcați nucleul %1$s.</string>

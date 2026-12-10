@@ -4,7 +4,7 @@
     <string name="retro_titulo">Ваши игры</string>
     <string name="retro_portugues">на португальском</string>
     <string name="retro_abrindo">Открытие в RetroArch…</string>
-    <string name="retro_copiando">Копирование… %1$d%% · «Назад» отменяет</string>
+    <string name="retro_copiando">Копирование… %1$d%%</string>
     <string name="retro_cancelado">Копирование отменено</string>
     <string name="retro_cancelando">Отмена…</string>
     <string name="retro_nao_abriu">RetroArch не открыл эту игру. Откройте RetroArch один раз и загрузите ядро %1$s.</string>

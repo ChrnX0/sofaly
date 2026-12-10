@@ -4,7 +4,7 @@
     <string name="retro_titulo">आपके गेम</string>
     <string name="retro_portugues">पुर्तगाली में</string>
     <string name="retro_abrindo">RetroArch में खुल रहा है…</string>
-    <string name="retro_copiando">कॉपी हो रही है… %1$d%% · रद्द करने के लिए वापस दबाएँ</string>
+    <string name="retro_copiando">कॉपी हो रही है… %1$d%%</string>
     <string name="retro_cancelado">कॉपी रद्द की गई</string>
     <string name="retro_cancelando">रद्द हो रहा है…</string>
     <string name="retro_nao_abriu">RetroArch ने यह गेम नहीं खोला। RetroArch एक बार खोलें और %1$s कोर डाउनलोड करें।</string>

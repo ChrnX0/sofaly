@@ -4,7 +4,7 @@
     <string name="retro_titulo">Os seus jogos</string>
     <string name="retro_portugues">em português</string>
     <string name="retro_abrindo">A abrir no RetroArch…</string>
-    <string name="retro_copiando">A copiar… %1$d%% · Voltar cancela</string>
+    <string name="retro_copiando">A copiar… %1$d%%</string>
     <string name="retro_cancelado">Cópia cancelada</string>
     <string name="retro_cancelando">A cancelar…</string>
     <string name="retro_nao_abriu">O RetroArch não abriu este jogo. Abra o RetroArch uma vez e transfira o núcleo de %1$s.</string>

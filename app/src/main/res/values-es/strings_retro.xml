@@ -4,7 +4,7 @@
     <string name="retro_titulo">Tus juegos</string>
     <string name="retro_portugues">en portugués</string>
     <string name="retro_abrindo">Abriendo en RetroArch…</string>
-    <string name="retro_copiando">Copiando… %1$d%% · Atrás cancela</string>
+    <string name="retro_copiando">Copiando… %1$d%%</string>
     <string name="retro_cancelado">Copia cancelada</string>
     <string name="retro_cancelando">Cancelando…</string>
     <string name="retro_nao_abriu">RetroArch no abrió este juego. Abre RetroArch una vez y descarga el núcleo de %1$s.</string>

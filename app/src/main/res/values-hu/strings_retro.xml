@@ -4,7 +4,7 @@
     <string name="retro_titulo">Az Ön játékai</string>
     <string name="retro_portugues">portugálul</string>
     <string name="retro_abrindo">Megnyitás a RetroArchban…</string>
-    <string name="retro_copiando">Másolás… %1$d%% · A Vissza megszakítja</string>
+    <string name="retro_copiando">Másolás… %1$d%%</string>
     <string name="retro_cancelado">A másolás megszakítva</string>
     <string name="retro_cancelando">Megszakítás…</string>
     <string name="retro_nao_abriu">A RetroArch nem nyitotta meg ezt a játékot. Nyissa meg egyszer a RetroArchot, és töltse le a(z) %1$s magot.</string>

@@ -4,7 +4,7 @@
     <string name="retro_titulo">Twoje gry</string>
     <string name="retro_portugues">po portugalsku</string>
     <string name="retro_abrindo">Otwieranie w RetroArch…</string>
-    <string name="retro_copiando">Kopiowanie… %1$d%% · Wstecz anuluje</string>
+    <string name="retro_copiando">Kopiowanie… %1$d%%</string>
     <string name="retro_cancelado">Kopiowanie anulowane</string>
     <string name="retro_cancelando">Anulowanie…</string>
     <string name="retro_nao_abriu">RetroArch nie otworzył tej gry. Otwórz RetroArch raz i pobierz rdzeń %1$s.</string>
