@@ -60,7 +60,8 @@ class PainelCaminhosNaTvTest {
     }
 
     private val fontes = listOf("app/src/main/assets/painel/index.html", "app/src/main/assets/painel/app.js",
-        "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PanelLive.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/mcp/PedidoIa.kt",
+        "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PanelLive.kt", "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PanelDevices.kt",
+        "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PanelPasskeys.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/mcp/PedidoIa.kt",
         "modules/ui/src/main/kotlin/br/paulo/tvlauncher/panel/PainelApps.kt", "modules/system/src/main/kotlin/br/paulo/tvlauncher/mcp/McpTextos.kt")
 
     @Test fun asFrasesEstaoNoPainelComOCaminhoDaTv() {

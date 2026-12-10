@@ -1421,6 +1421,8 @@ HSPLbr/paulo/tvlauncher/panel/PainelWeb;->tokenDe$sofaly_ui_release(Lbr/paulo/tv
 HSPLbr/paulo/tvlauncher/panel/PainelWebTlsKt;->**(**)**
 HSPLbr/paulo/tvlauncher/panel/PanelLiveKt;->**(**)**
 HSPLbr/paulo/tvlauncher/panel/PanelLiveKt;-><clinit>()V
+HSPLbr/paulo/tvlauncher/panel/PanelDevicesKt;->**(**)**
+HSPLbr/paulo/tvlauncher/panel/PanelPasskeysKt;->**(**)**
 HSPLbr/paulo/tvlauncher/panel/PanelProfiles;->**(**)**
 HSPLbr/paulo/tvlauncher/panel/Pastas$$ExternalSyntheticLambda4;->**(**)**
 HSPLbr/paulo/tvlauncher/panel/Pastas$$ExternalSyntheticLambda4;-><init>(I)V
@@ -3428,6 +3430,8 @@ Lbr/paulo/tvlauncher/panel/PainelWeb$Resposta;
 Lbr/paulo/tvlauncher/panel/PainelWeb;
 Lbr/paulo/tvlauncher/panel/PainelWebTlsKt;
 Lbr/paulo/tvlauncher/panel/PanelLiveKt;
+Lbr/paulo/tvlauncher/panel/PanelDevicesKt;
+Lbr/paulo/tvlauncher/panel/PanelPasskeysKt;
 Lbr/paulo/tvlauncher/panel/PanelProfiles;
 Lbr/paulo/tvlauncher/panel/Pastas$$ExternalSyntheticLambda4;
 Lbr/paulo/tvlauncher/panel/PublicCertRules$Par;
