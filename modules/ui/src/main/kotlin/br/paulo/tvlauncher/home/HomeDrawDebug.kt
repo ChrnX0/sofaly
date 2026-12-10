@@ -108,25 +108,16 @@ object HomeDrawDebug {
      */
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora",
         "sem_paralaxe", "capa_sem_zoom", "camada_nomes", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, TODOS_OPACO)   // fundo_opaco virou padrão (04/12/2026)
+        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO)   // fundo_opaco virou padrão (04/12/2026)
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, TODOS_OPACO)
+        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO)
 
     /**
      * apps_recorte_antigo (10/12/2026): os cartões de "Todos os apps" voltam ao recorte arredondado (clipToOutline) em vez
      * do banner que se pinta arredondado ([BannerArredondado]). Vale ao abrir a tela de novo. Só para medir novo x antigo.
      */
     const val APPS_RECORTE_ANTIGO = "apps_recorte_antigo"
-
-    /**
-     * todos_opaco (10/12/2026): com "Todos os apps" aberto, o véu dela fica opaco (#121212 cheio, antes F0-F5) e a foto do
-     * fundo e a CapaFoco da HOME, inteiras por baixo, deixam de ser desenhadas (INVISIBLE; voltam ao fechar). Medido na Sala
-     * (v494497, framestats da rolagem): UI 0,9 ms, RenderThread 7 ms, GPU 13,8 ms por quadro; a foto de tela cheia + véu
-     * quase opaco por cima são duas camadas de 1920x1080 misturadas a cada quadro. Cara praticamente igual (94-96% -> 100%).
-     * Vale ao abrir a tela de novo. Se a GPU cair, vira o padrão.
-     */
-    const val TODOS_OPACO = "todos_opaco"
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
