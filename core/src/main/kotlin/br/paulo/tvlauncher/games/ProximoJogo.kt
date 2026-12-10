@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.games
 
+import br.paulo.tvlauncher.takeSafe
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -44,7 +45,7 @@ object ProximoJogo {
         var t = bruto.trim().replace(Regex("\\s+"), " ").replace(reVersus, " × ")
         val dois = t.lastIndexOf(": ")
         if (dois > 0 && t.substring(dois + 2).contains(" × ")) t = t.substring(dois + 2).trim()
-        return if (t.length > MAX_TITULO) t.take(MAX_TITULO - 1).trimEnd() + "…" else t
+        return if (t.length > MAX_TITULO) t.takeSafe(MAX_TITULO - 1).trimEnd() + "…" else t
     }
 
     /**
