@@ -2974,6 +2974,8 @@ $('arquivoApk').addEventListener('change', async (ev) => {
         mostrar($('progressoModal'), f < 1 ? `Enviando… ${Math.round(f * 100)}%` : 'Instalando na TV…'));
     });
   if (!r) return;
+  // Caça 10/12/2026: resposta cortada pela rede (200 sem o JSON inteiro) virava "undefined undefined instalado.".
+  if (!r.nome) { mostrar($('statusApps'), textoErro(RESPOSTA_INCOMPLETA())); carregarApps(); return; }
   mostrar($('statusApps'), `${r.nome} ${r.versao} instalado.`);
   carregarApps().then(() => mostrar($('statusApps'), `${r.nome} ${r.versao} instalado.`));
 });
