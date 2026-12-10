@@ -59,6 +59,15 @@ class TurmaDiscordTest {
         assertEquals(emptyList<String>(), TurmaDiscord.noApp(t, ""))
     }
 
+    @Test fun limparNaoPartePar() {
+        // 5 letras + emoji (par substituto) + resto: cortar em 7 cairia no meio do emoji
+        val r = TurmaDiscord.limpar("abcde\uD83C\uDFC6fghij", 7)
+        assertTrue(r.length <= 7)
+        assertTrue(r.endsWith("…"))
+        val soltos = r.indices.count { k -> (r[k].isHighSurrogate() && !(k + 1 < r.length && r[k + 1].isLowSurrogate())) || (r[k].isLowSurrogate() && !(k > 0 && r[k - 1].isHighSurrogate())) }
+        assertEquals(0, soltos)
+    }
+
     @Test fun limparTextoDeOutraPessoa() {
         assertEquals("a b", TurmaDiscord.limpar("a\n\u0000 b ", 10))
         assertEquals("abcd…", TurmaDiscord.limpar("abcdefgh", 5))

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.games
 
+import br.paulo.tvlauncher.takeSafe
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -92,7 +93,7 @@ object TurmaDiscord {
     /** Texto que vem do Discord: sem quebras nem controles, cortado com "…" (é dado de outra pessoa, nunca formatação). */
     fun limpar(s: String, max: Int): String {
         val t = s.filter { !it.isISOControl() }.replace(Regex("\\s+"), " ").trim()
-        return if (t.length > max) t.take(max - 1).trimEnd() + "…" else t
+        return if (t.length > max) t.takeSafe(max - 1).trimEnd() + "…" else t
     }
 
     /**
