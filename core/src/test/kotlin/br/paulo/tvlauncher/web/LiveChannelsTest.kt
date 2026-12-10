@@ -64,8 +64,13 @@ class LiveChannelsTest {
         assertEquals("estado-9", LiveChannels.stateName(9))
     }
 
-    @Test fun soOsSeisComErro150NaSalaAbremDiretoNoApp() {
-        assertEquals(listOf("cnn-brasil", "sbt-news", "jovem-pan-news", "sky-news", "nasa"), LiveChannels.ALL.filter { !it.embeds }.map { it.id })
+    @Test fun canaisQueRecusamIncorporacaoAbremDiretoNoApp() {
+        // Erro 150 (dono bloqueia o player embutido): conferido na Sala em 02/12 (os 5 primeiros) e SBT e Record News em 10/12;
+        // o mesmo sinal (embed/live_stream) apontou também Euronews English, ABC News Live, WION e RTVE.
+        val esperados = setOf("sbt", "record-news", "cnn-brasil", "sbt-news", "jovem-pan-news", "euronews", "sky-news", "abc-news-live", "wion", "rtve-noticias", "nasa")
+        assertEquals(esperados, LiveChannels.ALL.filter { !it.embeds }.map { it.id }.toSet())
+        // Quem não embute nunca deve ter o player montado: a tela vai direto ao app do YouTube.
+        for (id in esperados) assertTrue(LiveChannels.youtubeAppUri(LiveChannels.byId(id)!!).startsWith("vnd.youtube://"))
     }
 
     @Test fun todoCanalTemPaisELinguaBemFormados() {
