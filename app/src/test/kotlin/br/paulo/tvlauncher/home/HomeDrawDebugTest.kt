@@ -43,6 +43,8 @@ class HomeDrawDebugTest {
     @Test fun camadaDosTextosDeFora() {
         assertEquals(setOf("camada_fora"), HomeDrawDebug.ler("camada_fora", HomeDrawDebug.REDUCOES))
         assertEquals(emptySet<String>(), HomeDrawDebug.ler("camada_fora"))
+        assertEquals(setOf("apps_sem_recorte", "apps_sem_sombra"),
+            HomeDrawDebug.ler("apps_sem_recorte,apps_sem_sombra", HomeDrawDebug.REDUCOES))
     }
 
     /** As reduções da rolagem ◀▶ (10/12/2026) são reduções, não peças. */
