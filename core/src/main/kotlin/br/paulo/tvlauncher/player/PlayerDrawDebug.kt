@@ -23,7 +23,8 @@ object PlayerDrawDebug {
     const val CAPA_SEM_RECORTE = "capa_sem_recorte"
     const val CAPA_NA_PLACA = "capa_na_placa"
     val REDUCOES = setOf(CAPA_SEM_RECORTE, CAPA_NA_PLACA)
-    private const val ARQUIVO = "player_pecas"
+    // Arquivo simples, não SharedPreferences: fica fora do backup de propósito (vale só para a medição desta TV).
+    private const val NOME_DO_ARQUIVO = "player_pecas"
 
     /** As reduções ligadas no processo que leu o arquivo por último. Vazio = o normal. */
     @Volatile var reducoes: Set<String> = emptySet()
@@ -39,7 +40,7 @@ object PlayerDrawDebug {
     fun desconhecidas(texto: String?): List<String> =
         texto.orEmpty().split(',', ' ', '\n').map { it.trim().lowercase() }.filter { it.isNotEmpty() && it != "nenhuma" && it !in REDUCOES }
 
-    private fun arquivo(ctx: Context) = File(ctx.noBackupFilesDir, ARQUIVO)
+    private fun arquivo(ctx: Context) = File(ctx.noBackupFilesDir, NOME_DO_ARQUIVO)
 
     /** Processo principal (comando EXTRAS): grava o pedido para o :player e responde o estado. */
     fun comando(ctx: Context, reduzir: String?): String {
