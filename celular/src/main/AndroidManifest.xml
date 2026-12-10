@@ -17,7 +17,10 @@
         android:networkSecurityConfig="@xml/rede"
         android:theme="@style/Tema"
         android:supportsRtl="true">
-        <activity android:name=".TvsActivity" android:exported="true" android:launchMode="singleTop">
+        <!-- Girar não recria a lista (caça 10/12/2026): a pergunta "Em qual casa fica esta TV?" aberta depois de ler o QR era
+             dispensada na recriação e o QR lido se perdia sem aviso. uiMode e fontScale ficam de fora: tema e letra recriam. -->
+        <activity android:name=".TvsActivity" android:exported="true" android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
