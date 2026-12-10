@@ -49,7 +49,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".AppsActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".TransmitirActivity" android:exported="false" />
+        <!-- Girar não recria o Transmitir (caça 10/12/2026): recriar cancelava a pergunta de estado do envio em andamento e a
+             tela ficava em "Enviando…" para sempre. uiMode fica de fora, como no controle. -->
+        <activity android:name=".TransmitirActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <!-- Botões da notificação (ideia 16): não exportado, só o próprio app manda. -->
         <receiver android:name=".TeclaRecebedor" android:exported="false" />
         <!-- Bloco "Controle da TV" nas Configurações rápidas (ideia 16). Exportado só para o sistema (permissão BIND). -->
