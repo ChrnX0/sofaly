@@ -32,7 +32,6 @@ internal fun MainActivity.abrirTodos() {
     }
     tela.visibility = View.VISIBLE
     tela.bringToFront()
-    esconderFundoSobTodos(HomeDrawDebug.TODOS_OPACO in HomeDrawDebug.reducoes)
     if (todosEstado.dadosTodos != null) montarTodos(null)   // mostra já com o que sabia; os dados novos redesenham em seguida
     lerDadosTodos(null)
 }
@@ -42,24 +41,8 @@ internal fun MainActivity.fecharTodos() {
     todosAbertos = false
     todosEstado.escondidosLiberados = false
     telaTodos?.visibility = View.GONE
-    esconderFundoSobTodos(false)
     c.visibility = View.VISIBLE
     c.requestFocus()
-}
-
-// Views da HOME que o A/B todos_opaco escondeu (só estas voltam a VISIBLE ao fechar; nada que outra peça escondeu).
-private val escondidasSobTodos = java.util.WeakHashMap<View, Boolean>()
-
-/** A/B todos_opaco: a foto do fundo e a CapaFoco ficam inteiras atrás do véu opaco; sem desenhá-las, a GPU pinta uma camada a menos. */
-internal fun MainActivity.esconderFundoSobTodos(esconder: Boolean) {
-    if (esconder) {
-        listOfNotNull(fundo, capa).forEach { v ->
-            if (v.visibility == View.VISIBLE) { v.visibility = View.INVISIBLE; escondidasSobTodos[v] = true }
-        }
-    } else {
-        escondidasSobTodos.keys.toList().forEach { it.visibility = View.VISIBLE }
-        escondidasSobTodos.clear()
-    }
 }
 
 /**
