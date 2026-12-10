@@ -1671,3 +1671,14 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   #abaNatv .linha-hub { min-height: 112px; flex: 1; }
   #abaNatv .lista-hub { min-height: clamp(360px, 52vh, 520px); }
 }
+
+/* Painel UX v4 (10/12/2026): aba Sofy sem sobra à direita nem vazio embaixo.
+   Porquê: as 3 portas da Sofy caíam numa grade de 4 colunas (a regra de .portas em tela larga vence a de .portas-sofy), sobrando 1/4 da linha vazio, e a página usava ~35% da altura.
+   Para quê: linha inteira preenchida (Gestalt: proximidade e alinhamento) e alvos grandes (Fitts), sem texto novo (nada a traduzir).
+   Como: só a grade de 3 colunas de volta e altura mínima por vh nas portas, em telas largas. */
+@media (min-width: 900px) {
+  .portas-sofy { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  #abaSofy .porta { min-height: clamp(120px, 20vh, 200px); padding: 22px 26px; align-content: center; row-gap: 6px; }
+  #abaSofy .porta .t { font-size: clamp(22px, 1.8vw, 28px); }
+  #abaSofy .porta .s { font-size: clamp(15px, 1.1vw, 18px); }
+}
