@@ -8,7 +8,7 @@ __FONTS__
   --u:1px;--M:60;--RX:32;--RB:114;--bx:50%;--by:50%;--bs:1.05;--tint:transparent;--wc:#FF7A45;
 }
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--night);overflow:hidden;color:var(--cream);font:400 calc(var(--u)*16) Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--night);overflow:hidden;overscroll-behavior:none;touch-action:manipulation;color:var(--cream);font:400 calc(var(--u)*16) Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button{all:unset;cursor:pointer;box-sizing:border-box}
 :focus-visible{outline:none}#bubbleX:focus-visible{box-shadow:0 0 0 2px #FF6A2B;border-radius:50%}
 #stage{position:fixed;inset:0;overflow:hidden}
@@ -76,6 +76,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
   transition:transform .42s var(--voo),opacity .42s var(--voo);transform-origin:50% 50%;will-change:transform}
 .wi svg{width:100%;height:100%;display:block}
 .wi::after{content:'';position:absolute;left:50%;top:50%;width:calc(44px/var(--sc,1));height:calc(24px/var(--sc,1));transform:translate(-50%,-50%)}
+@media (max-width:699px){.wi::after{height:calc(44px/var(--sc,1))}}
 .wi.cur{cursor:default}
 .wi:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:6px}
 .wline{position:absolute;left:calc((var(--M) + 42)*var(--u));right:calc(40*var(--u));bottom:calc(134*var(--u));min-height:calc(32*var(--u));display:flex;align-items:flex-end;gap:0}
@@ -348,6 +349,8 @@ const icons=ORDER.map((k,i)=>{const e=document.createElement('button');e.classNa
   e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[k]+'</svg>';e.addEventListener('click',()=>{if(i!==cur)goWorld(i,true)});rail.appendChild(e);return e});
 function railLayout(){icons.forEach((e,i)=>{
   if(i===cur){e.style.transform='translate('+((M+15-RX)*U)+'px,'+((RB-150)*U)+'px) scale(1.875)';e.style.opacity=1;e.tabIndex=-1}
+  else if(RB>=140){/* celular: ícones dos outros mundos numa fileira à direita do nome, passo de 44 px (alvo de toque), longe da borda onde o sistema captura gestos */
+    const sc=Math.max(1,24/(16*U)),n=icons.length-1,j=i<cur?i:i-1,x=innerWidth-16-22-(n-1-j)*44;e.style.setProperty('--sc',sc);e.style.transform='translate('+(x-RX*U)+'px,'+((RB-150)*U)+'px) scale('+sc+')';e.style.opacity=.7;e.tabIndex=0}
   else{const sc=Math.max(1,24/(16*U)),gap=Math.max(20*U,24);e.style.setProperty('--sc',sc);e.style.transform='translate(0,'+((i-cur)*gap)+'px) scale('+sc+')';e.style.opacity=.55;e.tabIndex=0}})}
 function anim(el,from,dur,delay,ease){if(RM||!el.animate)return;el.animate(from,{duration:dur,delay:delay||0,easing:ease||'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}
 const SHORT=d=>{let s=d.split(/(?<=[.!?])\s/)[0];return s.length>96?s.slice(0,94).replace(/\s+\S*$/,'')+'…':s};
