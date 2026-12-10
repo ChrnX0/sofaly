@@ -1264,7 +1264,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Parear com a TV":"Emparejar con la TV",
 "Na TV, ligue \"Depuração sem fio\" e entre em \"Parear dispositivo com código\". A TV lê o código sozinha.":"En la TV, activa «Depuración inalámbrica» y abre «Vincular dispositivo con código». La TV lee el código sola.",
 "Dono do aparelho (opcional)":"Propietario del dispositivo (opcional)",
-"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"En la TV, elige «Hacer del launcher el propietario del dispositivo» y confirma. La cuenta de Google se mantiene.",
+"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"En la TV, elige «Hacer de Sofaly el device owner» y confirma. La cuenta de Google se mantiene.",
 "Abriu na TV. Use o controle.":"Abierto en la TV. Usa el mando.",
 "passo desconhecido":"paso desconocido",
 "ligue antes as teclas do controle (passo 1)":"activa primero las teclas del mando (paso 1)",

@@ -1264,7 +1264,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Parear com a TV":"Sparuj z telewizorem",
 "Na TV, ligue \"Depuração sem fio\" e entre em \"Parear dispositivo com código\". A TV lê o código sozinha.":"Na telewizorze włącz „Debugowanie bezprzewodowe” i otwórz „Sparuj urządzenie za pomocą kodu”. Telewizor sam odczyta kod.",
 "Dono do aparelho (opcional)":"Właściciel urządzenia (opcjonalnie)",
-"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Na telewizorze wybierz „Ustaw launcher jako właściciela urządzenia” i potwierdź. Konto Google zostaje.",
+"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Na telewizorze wybierz „Uczyń Sofaly właścicielem urządzenia” i potwierdź. Konto Google zostaje.",
 "Abriu na TV. Use o controle.":"Otwarto na telewizorze. Użyj pilota.",
 "passo desconhecido":"nieznany krok",
 "ligue antes as teclas do controle (passo 1)":"najpierw włącz klawisze pilota (krok 1)",

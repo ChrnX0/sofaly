@@ -1264,7 +1264,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Parear com a TV":"Koppelen met de tv",
 "Na TV, ligue \"Depuração sem fio\" e entre em \"Parear dispositivo com código\". A TV lê o código sozinha.":"Zet op de tv \"Draadloze foutopsporing\" aan en open \"Apparaat koppelen met koppelingscode\". De tv leest de code zelf.",
 "Dono do aparelho (opcional)":"Apparaateigenaar (optioneel)",
-"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Kies op de tv \"De launcher apparaateigenaar maken\" en bevestig. Het Google-account blijft.",
+"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Kies op de tv \"Sofaly eigenaar van het apparaat maken\" en bevestig. Het Google-account blijft.",
 "Abriu na TV. Use o controle.":"Geopend op de tv. Gebruik de afstandsbediening.",
 "passo desconhecido":"onbekende stap",
 "ligue antes as teclas do controle (passo 1)":"zet eerst de afstandsbedieningsknoppen aan (stap 1)",

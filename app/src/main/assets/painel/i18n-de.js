@@ -1264,7 +1264,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Parear com a TV":"Mit dem Fernseher koppeln",
 "Na TV, ligue \"Depuração sem fio\" e entre em \"Parear dispositivo com código\". A TV lê o código sozinha.":"Schalte am Fernseher „Kabelloses Debugging“ ein und öffne „Gerät über Kopplungscode koppeln“. Der Fernseher liest den Code selbst.",
 "Dono do aparelho (opcional)":"Geräteinhaber (optional)",
-"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Wähle am Fernseher „Launcher zum Geräteinhaber machen“ und bestätige. Das Google-Konto bleibt.",
+"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Wähle am Fernseher „Sofaly zum Device Owner machen“ und bestätige. Das Google-Konto bleibt.",
 "Abriu na TV. Use o controle.":"Auf dem Fernseher geöffnet. Nutze die Fernbedienung.",
 "passo desconhecido":"unbekannter Schritt",
 "ligue antes as teclas do controle (passo 1)":"schalte zuerst die Tasten der Fernbedienung ein (Schritt 1)",
