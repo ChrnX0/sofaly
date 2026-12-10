@@ -132,6 +132,14 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
     // (28-29/11/2026), e no Azulejo (Serra) são a peça das Configurações; a linha mudava o valor e a barra ficava igual
     // (varredura de 03/12/2026). Fica com todos os desenhos, inclusive o Símbolo: o conjunto vale também no painel.
     if (StripHome.iconStyleApplies(this)) c.addView(linhaIcones, lp())
+    // Cores dos ícones (10/12/2026): "Cores do Sofaly" (cada mundo com a sua) ou um tom só. Vale em qualquer pele.
+    fun rotuloCor() = getString(LayoutHome.corIcones(this).nome)
+    lateinit var linhaCor: LinhaCfg
+    linhaCor = linha(getString(R.string.cruz_cores), getString(R.string.cruz_cores_det), valor = rotuloCor()) {
+        LayoutHome.proximaCorIcones(this)
+        linhaCor.valor(rotuloCor())
+    }
+    c.addView(linhaCor, lp())
     // Como os apps aparecem na cruz (18/11/2026): banner de TV, redondo ou solto.
     fun rotuloApps() = getString(when (LayoutHome.iconeAppCruz(this)) {
         LayoutHome.IconeAppCruz.BANNER -> R.string.cruz_app_banner

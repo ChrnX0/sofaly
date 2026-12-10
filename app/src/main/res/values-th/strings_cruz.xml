@@ -16,6 +16,14 @@
     <string name="cruz_jogo">เกม</string>
     <string name="cruz_icones">ไอคอนหน้าจอหลัก</string>
     <string name="cruz_icones_det">รูปแบบการวาดไอคอนของหมวดหมู่และรายการ</string>
+    <string name="cruz_cores">สีของไอคอน</string>
+    <string name="cruz_cores_det">แต่ละโลกมีสีของตัวเอง หรือใช้สีเดียวทั้งหมด</string>
+    <string name="cruz_cores_sofaly">สีของ Sofaly</string>
+    <string name="cruz_cor_ambar">อำพัน</string>
+    <string name="cruz_cor_turquesa">เทอร์ควอยซ์</string>
+    <string name="cruz_cor_violeta">ม่วง</string>
+    <string name="cruz_cor_verde">เขียว</string>
+    <string name="cruz_cor_gelo">น้ำแข็ง</string>
     <string name="cruz_objeto">วัตถุ</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duotone</string>

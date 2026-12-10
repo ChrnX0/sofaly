@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Game</string>
     <string name="cruz_icones">Pictogrammen van het startscherm</string>
     <string name="cruz_icones_det">Tekenstijl van de pictogrammen van categorieën en items</string>
+    <string name="cruz_cores">Pictogramkleuren</string>
+    <string name="cruz_cores_det">Elke wereld in een eigen kleur, of één kleur voor alles</string>
+    <string name="cruz_cores_sofaly">Sofaly-kleuren</string>
+    <string name="cruz_cor_ambar">Amber</string>
+    <string name="cruz_cor_turquesa">Turquoise</string>
+    <string name="cruz_cor_violeta">Violet</string>
+    <string name="cruz_cor_verde">Groen</string>
+    <string name="cruz_cor_gelo">IJs</string>
     <string name="cruz_objeto">Object</string>
     <string name="cruz_simbolo">Symbool</string>
     <string name="cruz_duotom">Duotoon</string>

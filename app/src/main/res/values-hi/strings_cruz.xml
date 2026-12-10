@@ -16,6 +16,14 @@
     <string name="cruz_jogo">गेम</string>
     <string name="cruz_icones">होम स्क्रीन के आइकन</string>
     <string name="cruz_icones_det">श्रेणियों और आइटम के आइकन का चित्र</string>
+    <string name="cruz_cores">आइकन के रंग</string>
+    <string name="cruz_cores_det">हर दुनिया का अपना रंग, या सबके लिए एक रंग</string>
+    <string name="cruz_cores_sofaly">Sofaly के रंग</string>
+    <string name="cruz_cor_ambar">एम्बर</string>
+    <string name="cruz_cor_turquesa">फ़िरोज़ी</string>
+    <string name="cruz_cor_violeta">बैंगनी</string>
+    <string name="cruz_cor_verde">हरा</string>
+    <string name="cruz_cor_gelo">बर्फ़</string>
     <string name="cruz_objeto">वस्तु</string>
     <string name="cruz_simbolo">चिह्न</string>
     <string name="cruz_duotom">दो रंग</string>

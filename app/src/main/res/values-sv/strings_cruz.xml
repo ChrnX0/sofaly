@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Spel</string>
     <string name="cruz_icones">Startskärmens ikoner</string>
     <string name="cruz_icones_det">Ritstil för kategori- och objektikonerna</string>
+    <string name="cruz_cores">Ikonfärger</string>
+    <string name="cruz_cores_det">Varje värld i sin egen färg, eller en färg för allt</string>
+    <string name="cruz_cores_sofaly">Sofaly-färger</string>
+    <string name="cruz_cor_ambar">Bärnsten</string>
+    <string name="cruz_cor_turquesa">Turkos</string>
+    <string name="cruz_cor_violeta">Violett</string>
+    <string name="cruz_cor_verde">Grön</string>
+    <string name="cruz_cor_gelo">Is</string>
     <string name="cruz_objeto">Objekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Duoton</string>

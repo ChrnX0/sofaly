@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Game</string>
     <string name="cruz_icones">Ikon layar utama</string>
     <string name="cruz_icones_det">Gaya gambar ikon kategori dan item</string>
+    <string name="cruz_cores">Warna ikon</string>
+    <string name="cruz_cores_det">Setiap dunia dengan warnanya sendiri, atau satu warna untuk semua</string>
+    <string name="cruz_cores_sofaly">Warna Sofaly</string>
+    <string name="cruz_cor_ambar">Amber</string>
+    <string name="cruz_cor_turquesa">Pirus</string>
+    <string name="cruz_cor_violeta">Violet</string>
+    <string name="cruz_cor_verde">Hijau</string>
+    <string name="cruz_cor_gelo">Es</string>
     <string name="cruz_objeto">Objek</string>
     <string name="cruz_simbolo">Simbol</string>
     <string name="cruz_duotom">Dua warna</string>

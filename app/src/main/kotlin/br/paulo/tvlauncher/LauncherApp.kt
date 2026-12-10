@@ -165,6 +165,7 @@ class LauncherApp : Application() {
                 CrossProcessPrefs.refresh()   // no :player, antes de ler qualquer ajuste: busca de novo no dono (CrossProcessPrefs.kt)
                 TamanhoTexto.aplicar(a)
                 AltoContraste.aplicar(a)   // elevação 16.3
+                br.paulo.tvlauncher.home.LayoutHome.aplicarCorIcones(a)   // "Cor única" dos ícones (Aparência > Início)
                 br.paulo.tvlauncher.settings.CardStyle.aplicar(a)   // cor de destaque e cantos (Ajuste fino)
                 br.paulo.tvlauncher.settings.FocusStyle.ler(a)   // forma do foco: as cores "no foco" do Estilo dependem dela
             }
