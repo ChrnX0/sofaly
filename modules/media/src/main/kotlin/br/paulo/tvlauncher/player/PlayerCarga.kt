@@ -182,7 +182,7 @@ object PlayerCarga {
      * Lê a lista guardada; arquivo que não abre (apagado no meio, pasta no lugar, disco com erro) vale como lista vazia.
      * Antes o `readText` jogava IOException e derrubava a abertura da TV ao vivo (JSON ruim já voltava vazio).
      */
-    internal fun canaisDoArquivo(cache: File, fonte: FonteTv): List<Canal> =
+    fun canaisDoArquivo(cache: File, fonte: FonteTv): List<Canal> =
         runCatching { PlayerDados.canaisDeJson(cache.readText(), fonte) }.getOrDefault(emptyList())
 
     /** As categorias do Xtream; resposta que não é uma lista JSON (página de erro com 200) também conta como falha. */
