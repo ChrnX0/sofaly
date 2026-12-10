@@ -51,4 +51,10 @@ class HomeDrawDebugTest {
             HomeDrawDebug.ler("sem_paralaxe,capa_sem_zoom,camada_nomes", HomeDrawDebug.REDUCOES))
         assertEquals(emptySet<String>(), HomeDrawDebug.ler("camada_nomes"))
     }
+
+    @Test fun subirCpuEReducao() {
+        assertEquals(br.paulo.tvlauncher.observer.RenderHint.SUBIR, "subir_cpu")
+        assertEquals(setOf("subir_cpu"), HomeDrawDebug.ler("subir_cpu", HomeDrawDebug.REDUCOES))
+        assertEquals(emptySet<String>(), HomeDrawDebug.ler("subir_cpu"))   // não é peça
+    }
 }

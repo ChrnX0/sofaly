@@ -79,7 +79,7 @@ internal fun MainActivity.montarCruz(raiz: FrameLayout) {
         ui.post { bolinhaPerfil?.requestFocus() }   // ▲ no 1º item: o perfil, 1º da barra
         }
     }
-    c.aoPasso = { t -> deslizarArte(t) }
+    c.aoPasso = { t -> br.paulo.tvlauncher.observer.RenderHint.subir(); deslizarArte(t) }
     raizCruz = raiz
     vigiarTela()
     montarBarraCruz(raiz, c)

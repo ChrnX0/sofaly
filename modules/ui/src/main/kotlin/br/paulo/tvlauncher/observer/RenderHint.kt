@@ -59,6 +59,19 @@ object RenderHint {
         if (ns > 0) runCatching { (s as PerformanceHintManager.Session).reportActualWorkDuration(ns) }
     }
 
+    /** Redução A/B do [HomeDrawDebug]: avisar a subida de trabalho a cada passo da cruz ([subir]). */
+    const val SUBIR = "subir_cpu"
+
+    /**
+     * Um passo da cruz vai começar (troca de mundo ▲▼, ◀▶): pede a CPU alta já, antes do 1º quadro, em vez de esperar o
+     * governador notar pelos quadros lentos. Só com a redução "subir_cpu" ligada pelo adb, até o A/B na Sala dizer se vale.
+     */
+    fun subir() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || SUBIR !in HomeDrawDebug.reducoes) return
+        val s = sessao ?: return
+        runCatching { (s as PerformanceHintManager.Session).sendHint(PerformanceHintManager.Session.CPU_LOAD_UP) }
+    }
+
     fun desligar() {
         pedido = null
         val s = sessao ?: return
