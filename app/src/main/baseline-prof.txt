@@ -3466,6 +3466,10 @@ Lbr/paulo/tvlauncher/player/ColunaCategorias$Pecas;
 Lbr/paulo/tvlauncher/player/ColunaCategorias$adaptador$1;
 Lbr/paulo/tvlauncher/player/ColunaCategorias$lista$1$2;
 Lbr/paulo/tvlauncher/player/ColunaCategorias;
+Lbr/paulo/tvlauncher/player/ColunaCategoriasRowsKt;
+Lbr/paulo/tvlauncher/player/ColunaCategoriasRowsKt$adaptador$1;
+HSPLbr/paulo/tvlauncher/player/ColunaCategoriasRowsKt;->**(**)**
+HSPLbr/paulo/tvlauncher/player/ColunaCategoriasRowsKt$adaptador$1;->**(**)**
 Lbr/paulo/tvlauncher/player/ColunaRegras;
 Lbr/paulo/tvlauncher/player/ContaIptv$Textos;
 Lbr/paulo/tvlauncher/player/ContaIptv;
