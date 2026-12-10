@@ -186,11 +186,14 @@ object M3u {
         val attrs = HashMap<String, String>()
         var i = 0
         var dentroAspas = false
+        var simples = false   // dentro de um valor 'entre aspas simples' (só abre logo depois do "=")
         var virgula = -1
         // 1ª volta: acha a vírgula que separa atributos do nome (a primeira fora de aspas)
         while (i < corpo.length) {
             val c = corpo[i]
-            if (c == '"') dentroAspas = !dentroAspas
+            if (simples) { if (c == '\'') simples = false }
+            else if (c == '"') dentroAspas = !dentroAspas
+            else if (c == '\'' && !dentroAspas && i > 0 && corpo[i - 1] == '=') simples = true
             else if (c == ',' && !dentroAspas) { virgula = i; break }
             i++
         }
@@ -198,17 +201,18 @@ object M3u {
         val nome = if (virgula >= 0) corpo.substring(virgula + 1).trim() else ""
         // 2ª volta: chave="valor" (aspas duplas). Regex simples basta aqui porque o valor não tem aspas dentro.
         ATRIBUTO.findAll(parteAttrs).forEach {
-            attrs[it.groupValues[1].lowercase()] = it.groupValues[2].trim()
+            val g = it.groupValues
+            attrs[g[1].lowercase()] = (g[2].ifEmpty { g[3].ifEmpty { g[4] } }).trim()
         }
         return attrs to nome
     }
 
     /**
-     * chave="valor". O "(?<!...)" só deixa a chave começar no INÍCIO de uma palavra, e o "++" não volta atrás: assim a
+     * chave="valor" (também 'valor' e valor sem aspas, que algumas listas usam; caça de 10/12/2026). O "(?<!...)" só deixa a chave começar no INÍCIO de uma palavra, e o "++" não volta atrás: assim a
      * busca é linear. Antes (fuzz de 10/11/2026), uma linha #EXTINF com 300 mil letras sem "=" fazia a expressão tentar
      * de novo a partir de cada letra (tempo quadrático: a carga da lista travava por minutos).
      */
-    private val ATRIBUTO = Regex("""(?<![A-Za-z0-9_-])([A-Za-z0-9_-]++)\s*+=\s*+"([^"]*+)"""")
+    private val ATRIBUTO = Regex("""(?<![A-Za-z0-9_-])([A-Za-z0-9_-]++)\s*+=\s*+(?:"([^"]*+)"|'([^']*+)'|([^\s"',=]++))""")
 
     fun desduplicarIds(canais: List<Canal>): List<Canal> {
         // Id pelo nome + categoria repetido (HD/SD, reserva): desempata pelo resumo da URL sem segredo, não pela posição,
