@@ -157,6 +157,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             typeface = medio; sp(this, 20f); maxLines = 1; ellipsize = TextUtils.TruncateAt.END
             setPaddingRelative(dp(18), dp(10), dp(8), dp(10))
             val marcado = f == current
+            isSelected = marcado // o leitor de tela anuncia "selecionado" no filtro ativo (a cor sozinha não diz)
             setTextColor(if (marcado) Estilo.TEXTO else CrossMeasures.COR_SUB)
             val fio = GradientDrawable().apply { cornerRadius = dp(2).toFloat(); setColor(DesignTokens.FOCUS) }
             fun pintar(foco: Boolean) {

@@ -12,6 +12,7 @@ import android.view.Gravity
 import android.view.KeyEvent
 import android.view.InputDevice
 import android.view.MotionEvent
+import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -267,6 +268,7 @@ class JogosActivity : Activity() {
             gravity = Gravity.CENTER_HORIZONTAL
             addView(ImageView(this@JogosActivity).apply {
                 setImageBitmap(QrCodigo.bitmap(TurmaDiscord.linkSala(servidor, sala.id), dp(240)))
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO // o QR é para a câmera; o texto abaixo explica
                 background = Estilo.fundo(this@JogosActivity, 0xFFFFFFFF.toInt(), 12)
                 setPaddingRelative(dp(10), dp(10), dp(10), dp(10))
             }, LinearLayout.LayoutParams(dp(240), dp(240)))
