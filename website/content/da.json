@@ -32,7 +32,7 @@
     "lead": "Sofaly erstatter dit tvs startskærm med et overskueligt kors: Se, Lyt, Spil og Apps, med stor tekst og uden reklamer. Den holder også øje med hjemmet, vækker dig og taler med din telefon.",
     "hero_note": "Ingen konto, ingen reklamer, ingen sporing af det, du ser.",
     "cross_title": "Én skærm, fire veje",
-    "cross_lead": "◀ ▶ vælg en verden. ▲ ▼ gå gennem det, der er i den. Det er det hele, og alle i hjemmet lærer det på et minut.",
+    "cross_lead": "Vælg en verden og gå gennem det, der er i den. Det er det hele, og alle i hjemmet lærer det på et minut.",
     "worlds": {
       "continue": [
         "Fortsæt",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Én bjælke med apps",
-      "Dine apps i én bjælke, med kategorien lige over (Værktøjer, Se, Lyt, Spil og Apps). ◀ ▶ vælger app, ▲ ▼ skifter kategori. Resten af skærmen er fri til din baggrund, med stor tekst.",
+      "Dine apps i én bjælke, med kategorien lige over (Værktøjer, Se, Lyt, Spil og Apps). Resten af skærmen er fri til din baggrund, med stor tekst.",
       "Det er startskærmen: den kommer frem, når du trykker på HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Topbjælke",
       "Søgning, stemme, vejret på én linje og klokken, altid samme sted. Den foldes sammen, mens du bladrer, så skærmen kan ånde.",
-      "Gå op til den med ▲."
+      "Gå op til den."
     ],
     "quick-panel": [
       "Hurtigpanel",
@@ -363,7 +363,7 @@
     "player": [
       "En afspiller, der afspiller alt",
       "Dolby- (AC3, E-AC3), DTS- og TrueHD-lyd samt undertekster fra Blu-ray, dvd og anime, uden at installere Kodi eller VLC.",
-      "Tryk på ▼ under en video for lyd, undertekster og undertekststørrelse."
+      "Under en video finder du lyd, undertekster og undertekststørrelse i afspillerens menu."
     ],
     "resume": [
       "Fortsætter, hvor du slap",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Se og hør bedre",
       "Undertekster på sort baggrund eller i gult, „Tydeligere stemme“, der fremhæver tale, og „Jævn lydstyrke“, der tæmmer høje film og løfter stille.",
-      "I afspillerens ▼-menu."
+      "I afspillerens menu."
     ],
     "auto-subtitles": [
       "Automatiske undertekster",

@@ -32,7 +32,7 @@
     "lead": "Sofaly nahradí domovskou obrazovku vaší TV přehledným křížem: Sledovat, Poslouchat, Hrát a Aplikace, velkým písmem a bez reklam. Navíc se stará o domácnost, budí vás a mluví s vaším telefonem.",
     "hero_note": "Žádný účet, žádné reklamy, žádné sledování toho, na co se díváte.",
     "cross_title": "Jedna obrazovka, čtyři směry",
-    "cross_lead": "◀ ▶ vyberte svět. ▲ ▼ procházejte jeho obsah. To je vše a naučí se to každý doma za minutu.",
+    "cross_lead": "Vyberte svět a procházejte jeho obsah. To je vše a naučí se to každý doma za minutu.",
     "worlds": {
       "continue": [
         "Pokračovat",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Jeden pruh aplikací",
-      "Vaše aplikace v jednom pruhu, kategorie hned nad ním (Nástroje, Sledovat, Poslouchat, Hrát a Aplikace). ◀ ▶ vybírají aplikaci, ▲ ▼ mění kategorii. Zbytek obrazovky zůstává volný pro vaše pozadí, s velkým písmem.",
+      "Vaše aplikace v jednom pruhu, kategorie hned nad ním (Nástroje, Sledovat, Poslouchat, Hrát a Aplikace). Zbytek obrazovky zůstává volný pro vaše pozadí, s velkým písmem.",
       "Je to domovská obrazovka: objeví se po stisknutí HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Horní lišta",
       "Hledání, hlas, počasí na jednom řádku a hodiny, vždy na stejném místě. Při procházení se složí, aby obrazovka mohla dýchat.",
-      "Dostanete se k ní pomocí ▲."
+      "Přejděte k ní nahoru."
     ],
     "quick-panel": [
       "Rychlý panel",
@@ -363,7 +363,7 @@
     "player": [
       "Přehrávač, který přehraje všechno",
       "Zvuk Dolby (AC3, E-AC3), DTS a TrueHD a titulky z Blu-ray, DVD a anime, bez instalace Kodi nebo VLC.",
-      "Během videa stiskněte ▼: zvuk, titulky a velikost titulků."
+      "Během videa najdete v nabídce přehrávače zvuk, titulky a velikost titulků."
     ],
     "resume": [
       "Pokračuje, kde jste skončili",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Lépe vidět i slyšet",
       "Titulky na černém podkladu nebo žluté, „Čistší hlas“, který zvýrazní řeč, a „Vyrovnaná hlasitost“, která zkrotí hlasité filmy a zesílí tiché.",
-      "V nabídce ▼ přehrávače."
+      "V nabídce přehrávače."
     ],
     "auto-subtitles": [
       "Automatické titulky",

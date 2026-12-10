@@ -32,7 +32,7 @@
     "lead": "Sofaly înlocuiește ecranul principal al televizorului cu o cruce ordonată: Vizionare, Ascultare, Joc și Aplicații, cu text mare și fără reclame. În plus, are grijă de casă, te trezește dimineața și vorbește cu telefonul tău.",
     "hero_note": "Fără cont, fără reclame, fără urmărirea a ceea ce vizionezi.",
     "cross_title": "Un singur ecran, patru direcții",
-    "cross_lead": "◀ ▶ alegi o lume. ▲ ▼ treci prin ce e în ea. Atât, și oricine din casă învață într-un minut.",
+    "cross_lead": "Alege o lume și treci prin ce e în ea. Atât, și oricine din casă învață într-un minut.",
     "worlds": {
       "continue": [
         "Continuă",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "O bară de aplicații",
-      "Aplicațiile dvs. într-o singură bară, cu categoria chiar deasupra (Instrumente, Vizionare, Ascultare, Joc și Aplicații). ◀ ▶ aleg aplicația, ▲ ▼ schimbă categoria. Restul ecranului rămâne liber pentru fundalul dvs., cu litere mari.",
+      "Aplicațiile dvs. într-o singură bară, cu categoria chiar deasupra (Instrumente, Vizionare, Ascultare, Joc și Aplicații). Restul ecranului rămâne liber pentru fundalul dvs., cu litere mari.",
       "Este ecranul principal: apare când apeși HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Bara de sus",
       "Căutare, voce, vremea pe un rând și ceasul, mereu în același loc. Se strânge cât navighezi, ca ecranul să respire.",
-      "Urci la ea cu ▲."
+      "Urci la ea."
     ],
     "quick-panel": [
       "Panou rapid",
@@ -363,7 +363,7 @@
     "player": [
       "Un player care redă orice",
       "Sunet Dolby (AC3, E-AC3), DTS și TrueHD, plus subtitrări Blu-ray, DVD și anime, fără să instalezi Kodi sau VLC.",
-      "Apasă ▼ în timpul unui video pentru audio, subtitrări și mărimea subtitrărilor."
+      "În timpul unui video, meniul playerului are audio, subtitrări și mărimea subtitrărilor."
     ],
     "resume": [
       "Reia de unde ai rămas",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Vezi și auzi mai bine",
       "Subtitrări pe fundal negru sau în galben, „Voce mai clară”, care scoate în evidență vorbirea, și „Volum uniform”, care domolește filmele zgomotoase și le ridică pe cele încete.",
-      "În meniul ▼ al playerului."
+      "În meniul playerului."
     ],
     "auto-subtitles": [
       "Subtitrări automate",

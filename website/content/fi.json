@@ -32,7 +32,7 @@
     "lead": "Sofaly korvaa TV:si aloitusnäytön siistillä ristillä: Katso, Kuuntele, Pelaa ja Sovellukset, isolla tekstillä ja ilman mainoksia. Se myös pitää huolta kodista, herättää sinut ja puhuu puhelimesi kanssa.",
     "hero_note": "Ei tiliä, ei mainoksia, ei katselusi seurantaa.",
     "cross_title": "Yksi näyttö, neljä suuntaa",
-    "cross_lead": "◀ ▶ valitse maailma. ▲ ▼ selaa sen sisältöä. Siinä kaikki, ja kuka tahansa kotona oppii sen minuutissa.",
+    "cross_lead": "Valitse maailma ja selaa sen sisältöä. Siinä kaikki, ja kuka tahansa kotona oppii sen minuutissa.",
     "worlds": {
       "continue": [
         "Jatka",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Yksi sovelluspalkki",
-      "Sovelluksesi yhdessä palkissa, luokka heti yläpuolella (Työkalut, Katso, Kuuntele, Pelaa ja Sovellukset). ◀ ▶ valitsevat sovelluksen, ▲ ▼ vaihtavat luokkaa. Muu näyttö jää taustallesi, isolla tekstillä.",
+      "Sovelluksesi yhdessä palkissa, luokka heti yläpuolella (Työkalut, Katso, Kuuntele, Pelaa ja Sovellukset). Muu näyttö jää taustallesi, isolla tekstillä.",
       "Se on aloitusnäyttö: se tulee esiin, kun painat HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Yläpalkki",
       "Haku, ääni, sää yhdellä rivillä ja kello, aina samassa paikassa. Se taittuu pois selatessa, jotta näyttö saa hengittää.",
-      "Nouse sinne ▲:lla."
+      "Nouse sinne."
     ],
     "quick-panel": [
       "Pikapaneeli",
@@ -363,7 +363,7 @@
     "player": [
       "Soitin, joka toistaa kaiken",
       "Dolby- (AC3, E-AC3), DTS- ja TrueHD-ääni sekä Blu-ray-, DVD- ja anime-tekstitykset ilman Kodin tai VLC:n asentamista.",
-      "Paina ▼ videon aikana: ääni, tekstitykset ja tekstityksen koko."
+      "Videon aikana soittimen valikossa on ääni, tekstitykset ja tekstityksen koko."
     ],
     "resume": [
       "Jatkaa siitä, mihin jäit",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Näe ja kuule paremmin",
       "Tekstitykset mustalla taustalla tai keltaisena, “Selkeämpi puhe”, joka nostaa puheen esiin, ja “Tasainen äänenvoimakkuus”, joka hillitsee kovaäänisiä elokuvia ja nostaa hiljaisia.",
-      "Soittimen ▼-valikossa."
+      "Soittimen valikossa."
     ],
     "auto-subtitles": [
       "Automaattiset tekstitykset",

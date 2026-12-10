@@ -32,7 +32,7 @@
     "lead": "A Sofaly egy rendezett keresztre cseréli a TV kezdőképernyőjét: Nézni, Hallgatni, Játszani és Alkalmazások, nagy betűkkel és reklámok nélkül. Emellett vigyáz az otthonra, felébreszti Önt, és beszél a telefonjával.",
     "hero_note": "Nincs fiók, nincs reklám, és senki nem követi, mit néz.",
     "cross_title": "Egy képernyő, négy irány",
-    "cross_lead": "◀ ▶ válasszon egy világot. ▲ ▼ lapozzon végig a tartalmán. Ennyi az egész, és otthon bárki megtanulja egy perc alatt.",
+    "cross_lead": "Válasszon egy világot, és lapozzon végig a tartalmán. Ennyi az egész, és otthon bárki megtanulja egy perc alatt.",
     "worlds": {
       "continue": [
         "Folytatás",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Egyetlen alkalmazássáv",
-      "Az alkalmazásaid egyetlen sávban, felette a kategória (Eszközök, Nézni, Hallgatni, Játszani és Alkalmazások). ◀ ▶ választ alkalmazást, ▲ ▼ kategóriát vált. A képernyő többi része a hátterednek marad, nagy betűkkel.",
+      "Az alkalmazásaid egyetlen sávban, felette a kategória (Eszközök, Nézni, Hallgatni, Játszani és Alkalmazások). A képernyő többi része a hátterednek marad, nagy betűkkel.",
       "Ez a kezdőképernyő: a HOME megnyomására jelenik meg."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Felső sáv",
       "Keresés, hang, egysoros időjárás és az óra, mindig ugyanott. Böngészés közben összecsukódik, hogy a képernyő levegőhöz jusson.",
-      "A ▲ gombbal jut el hozzá."
+      "Menjen fel hozzá."
     ],
     "quick-panel": [
       "Gyorspanel",
@@ -363,7 +363,7 @@
     "player": [
       "Lejátszó, amely mindent lejátszik",
       "Dolby (AC3, E-AC3), DTS és TrueHD hang, valamint Blu-ray-, DVD- és animefeliratok, Kodi vagy VLC telepítése nélkül.",
-      "Videó közben nyomja meg a ▼ gombot a hanghoz, a feliratokhoz és a feliratmérethez."
+      "Videó közben a lejátszó menüjében megtalálja a hangot, a feliratokat és a feliratméretet."
     ],
     "resume": [
       "Ott folytatja, ahol abbahagyta",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Jobb látás és hallás",
       "Feliratok fekete dobozban vagy sárgán, „Tisztább hang”, amely kiemeli a beszédet, és „Kiegyenlített hangerő”, amely megszelídíti a hangos filmeket, és felerősíti a halkakat.",
-      "A lejátszó ▼ menüjében."
+      "A lejátszó menüjében."
     ],
     "auto-subtitles": [
       "Automatikus feliratok",
@@ -428,7 +428,7 @@
     "phone-sound": [
       "Hang a fejhallgatójában",
       "A film hangja a telefonja fejhallgatójába megy, szinkronban, hogy éjjel is nézhessen anélkül, hogy bárkit felébresztene.",
-      "A lejátszó ▼ menüje › Hang a telefonon."
+      "A lejátszó menüje › Hang a telefonon."
     ],
     "games-hub": [
       "Minden játéka egy helyen",

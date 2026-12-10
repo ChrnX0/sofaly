@@ -32,7 +32,7 @@
     "lead": "Sofaly thay màn hình chính của TV bằng một hình chữ thập gọn gàng: Xem, Nghe, Chơi và Ứng dụng, chữ lớn và không quảng cáo. Nó còn trông nhà, đánh thức bạn và nói chuyện với điện thoại của bạn.",
     "hero_note": "Không cần tài khoản, không quảng cáo, không theo dõi những gì bạn xem.",
     "cross_title": "Một màn hình, bốn hướng đi",
-    "cross_lead": "◀ ▶ chọn một thế giới. ▲ ▼ duyệt những gì bên trong. Chỉ vậy thôi, và ai trong nhà cũng học được trong một phút.",
+    "cross_lead": "Chọn một thế giới và duyệt những gì bên trong. Chỉ vậy thôi, và ai trong nhà cũng học được trong một phút.",
     "worlds": {
       "continue": [
         "Xem tiếp",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Một thanh ứng dụng",
-      "Các ứng dụng của bạn trong một thanh duy nhất, danh mục nằm ngay phía trên (Công cụ, Xem, Nghe, Chơi và Ứng dụng). ◀ ▶ chọn ứng dụng, ▲ ▼ đổi danh mục. Phần còn lại của màn hình để dành cho hình nền, với chữ lớn.",
+      "Các ứng dụng của bạn trong một thanh duy nhất, danh mục nằm ngay phía trên (Công cụ, Xem, Nghe, Chơi và Ứng dụng). Phần còn lại của màn hình để dành cho hình nền, với chữ lớn.",
       "Đây chính là màn hình chính: hiện ra khi bạn bấm HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Thanh trên cùng",
       "Tìm kiếm, giọng nói, thời tiết trong một dòng và đồng hồ, luôn ở cùng một chỗ. Nó thu gọn khi bạn duyệt để màn hình thoáng hơn.",
-      "Đi lên bằng ▲."
+      "Đi lên đó."
     ],
     "quick-panel": [
       "Bảng nhanh",
@@ -363,7 +363,7 @@
     "player": [
       "Trình phát phát được mọi thứ",
       "Âm thanh Dolby (AC3, E-AC3), DTS và TrueHD, cùng phụ đề Blu-ray, DVD và anime, không cần cài Kodi hay VLC.",
-      "Nhấn ▼ khi đang xem video để chọn âm thanh, phụ đề và cỡ phụ đề."
+      "Khi đang xem video, menu của trình phát có âm thanh, phụ đề và cỡ phụ đề."
     ],
     "resume": [
       "Xem tiếp từ chỗ bạn dừng",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Nhìn và nghe rõ hơn",
       "Phụ đề trên nền đen hoặc màu vàng, “Giọng rõ hơn” làm nổi lời thoại, và “Âm lượng đều” giảm phim quá ồn và tăng phim quá nhỏ.",
-      "Trong menu ▼ của trình phát."
+      "Trong menu của trình phát."
     ],
     "auto-subtitles": [
       "Phụ đề tự động",

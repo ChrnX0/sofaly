@@ -32,7 +32,7 @@
     "lead": "Sofaly cambia la pantalla de inicio de tu TV por una cruz ordenada: Ver, Escuchar, Jugar y Aplicaciones, con letra grande y sin anuncios. Además cuida la casa, te despierta y habla con tu móvil.",
     "hero_note": "Sin cuenta, sin anuncios, sin rastrear lo que ves.",
     "cross_title": "Una pantalla, cuatro caminos",
-    "cross_lead": "◀ ▶ eligen el mundo. ▲ ▼ bajan por lo que hay dentro. Eso es todo, y cualquiera en casa lo aprende en un minuto.",
+    "cross_lead": "Elige un mundo y baja por lo que hay dentro. Eso es todo, y cualquiera en casa lo aprende en un minuto.",
     "worlds": {
       "continue": [
         "Continuar",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Una barra de apps",
-      "Tus apps en una sola barra, con la categoría justo encima (Herramientas, Ver, Escuchar, Jugar y Aplicaciones). ◀ ▶ eligen la app, ▲ ▼ cambian de categoría. El resto de la pantalla queda libre para tu fondo, con letra grande.",
+      "Tus apps en una sola barra, con la categoría justo encima (Herramientas, Ver, Escuchar, Jugar y Aplicaciones). El resto de la pantalla queda libre para tu fondo, con letra grande.",
       "Es la pantalla de inicio: aparece al pulsar HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Barra superior",
       "Búsqueda, voz, el tiempo en una línea y la hora, siempre en el mismo sitio. Se recoge mientras navegas para que la pantalla respire.",
-      "Sube hasta ella con ▲."
+      "Sube hasta ella."
     ],
     "quick-panel": [
       "Panel rápido",
@@ -363,7 +363,7 @@
     "player": [
       "Un reproductor que lo reproduce todo",
       "Sonido Dolby (AC3, E-AC3), DTS y TrueHD, y subtítulos de Blu-ray, DVD y anime, sin instalar Kodi ni VLC.",
-      "Pulsa ▼ durante el video para audio, subtítulos y su tamaño."
+      "Durante el video, el menú del reproductor tiene audio, subtítulos y su tamaño."
     ],
     "resume": [
       "Sigue donde lo dejaste",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Ver y oír mejor",
       "Subtítulos con fondo negro o amarillos, «Voz más clara» que realza el diálogo y «Volumen parejo» que frena lo alto y sube lo bajo.",
-      "En el menú ▼ del reproductor."
+      "En el menú del reproductor."
     ],
     "auto-subtitles": [
       "Subtítulos automáticos",
