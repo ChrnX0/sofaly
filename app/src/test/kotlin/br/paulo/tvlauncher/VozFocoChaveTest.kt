@@ -200,10 +200,19 @@ class VozFocoChaveTest {
         // "Reboot": a chave desliga e solta o motor; a próxima tela volta com o motor fechado.
         Extras.definir(app, Extras.Chave.LER_FOCO, false); esperar(10)
         abertas.forEach { it.finish() }; abertas.clear()
+        // Processo novo: a lista em memória recomeça. Como na Sala (10/12/2026), a 1ª fala chega antes de a lista
+        // terminar de ler a pasta: a fila fica presa até a fala ter sido pedida.
+        SpokenPhraseCache.esquecer()
+        val solta = java.util.concurrent.CountDownLatch(1)
+        SpokenPhraseCache.fila.rodar { solta.await(5, java.util.concurrent.TimeUnit.SECONDS) }
         val (_, um2, dois2) = bootComAChaveLigada()
         um2.requestFocus(); esperar(10)
         dois2.requestFocus(); esperar(500)
-        assertTrue("a gravação toca sem esperar o motor", VozFoco.tocandoGuardada)
+        assertFalse("lista ainda lendo: nada toca ainda", VozFoco.tocandoGuardada)
+        solta.countDown()
+        val ate = System.currentTimeMillis() + 5_000
+        while (!VozFoco.tocandoGuardada && System.currentTimeMillis() < ate) esperar(20)
+        assertTrue("a lista terminou: a frase que esperava toca da gravação, sem esperar o motor", VozFoco.tocandoGuardada)
         val novo = abrirMotor()
         assertNull("o motor que abre depois não repete a frase", novo.lastSpokenText)
         assertEquals("e aquece a voz", "Sofaly", novo.lastSynthesizeToFileText)

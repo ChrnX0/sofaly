@@ -82,6 +82,7 @@ object VozFoco {
         if (!Extras.ligado(c, Extras.Chave.LER_FOCO)) return
         val app = c.applicationContext
         this.app = app
+        esperarLista()
         SpokenPhraseCache.aquecer(app)
         vigiarChave(app)
         if (voz == null) ligar(app)
@@ -113,6 +114,7 @@ object VozFoco {
         telas.removeAll { it.get() == null }
         telas += WeakReference(raiz)
         this.app = app
+        esperarLista()
         SpokenPhraseCache.aquecer(app)
         agendarLigar()
     }
@@ -210,6 +212,25 @@ object VozFoco {
         runCatching { tts.synthesizeToFile("Sofaly", null, arquivo, "aquecer") }
     }
 
+    /**
+     * No boot (Sala, 10/12/2026) a 1ª fala da HOME chegou antes de a lista de gravações terminar de ler a pasta, contou
+     * como frase nova e esperou o motor do mesmo jeito. Quando a lista termina, a frase que ficou esperando o motor
+     * ganha outra chance de tocar da gravação.
+     */
+    private fun esperarLista() {
+        if (SpokenPhraseCache.aoCarregar != null) return
+        val tela = Handler(Looper.getMainLooper())
+        SpokenPhraseCache.aoCarregar = {
+            tela.post {
+                val f = naFila
+                val c = app
+                if (!pronta && f != null && c != null) {
+                    SpokenPhraseCache.find(c, SpokenPhraseCache.keyFor(c, f))?.let { tocarGuardada(it); naFila = null }
+                }
+            }
+        }
+    }
+
     private fun falar(frase: String) {
         if (frase.isEmpty()) return
         val c = app
@@ -217,7 +238,10 @@ object VozFoco {
             // Motor ainda abrindo (no boot, ~30 s): a mesma frase já dita antes toca da gravação, sem esperar por ele.
             val guardada = c?.let { SpokenPhraseCache.find(it, SpokenPhraseCache.keyFor(it, frase)) }
             if (guardada != null) { tocarGuardada(guardada); naFila = null }
-            else { pararClipe(); naFila = frase }
+            else {
+                pararClipe(); naFila = frase
+                Log.i(TAG, "frase sem gravação (lista ${if (SpokenPhraseCache.pronta) "lida, ${SpokenPhraseCache.total}" else "ainda lendo"})")
+            }
             // Andou antes da abertura adiada: liga agora, quem está usando não espera os 2 s.
             if (voz == null) c?.let { ligar(it) }
             return
