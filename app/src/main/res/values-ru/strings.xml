@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">не удалось изменить (Device Owner не активен?)</string>
     <string name="cfg_sec_ligado">Что включено — %1$s</string>
     <string name="cfg_ligado">включено</string>
-    <string name="cfg_so_pc">" · только с компьютера (adb)"</string>
+    <string name="cfg_so_pc">" · только с компьютера"</string>
     <string name="cfg_perm_fixas">Выданы постоянные разрешения</string>
     <string name="cfg_shell_estado">Встроенная оболочка</string>
     <string name="cfg_shell_pareado">сопряжена: Sofaly сам переподключается через отладку по Wi-Fi</string>
@@ -859,7 +859,7 @@
     <string name="ver_nao">Нет</string>
     <string name="ver_respondido_sim">ответ «да»</string>
     <string name="ver_respondido_nao">ответ «нет»</string>
-    <string name="atu_migracao_disponivel">версия %1$d: можно перевести этот телевизор на новое приложение (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">версия %1$d: можно перевести этот телевизор на новое приложение</string>
     <string name="atu_migracao_instalando">устанавливается новое приложение (%1$d); затем оно возьмёт этот телевизор со всеми настройками</string>
     <string name="dns_nota_familia">семья, блокирует сайты для взрослых</string>
     <string name="dns_nota_malware">блокирует вредоносные сайты</string>

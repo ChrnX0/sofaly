@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">could not change (Device Owner inactive?)</string>
     <string name="cfg_sec_ligado">What is on — %1$s</string>
     <string name="cfg_ligado">on</string>
-    <string name="cfg_so_pc">" · only with a computer (adb)"</string>
+    <string name="cfg_so_pc">" · only with a computer"</string>
     <string name="cfg_perm_fixas">Fixed permissions granted</string>
     <string name="cfg_shell_estado">Own shell</string>
     <string name="cfg_shell_pareado">paired: Sofaly reconnects by itself over Wireless debugging</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: different package (%2$s)</string>
     <string name="atu_versao">Release %1$d: APK version (%2$d) does not match the tag</string>
     <string name="atu_chave">GitHub has version %1$d, but it is signed with another key this TV does not accept: this TV is updated from a PC</string>
-    <string name="atu_migracao_disponivel">version %1$d: ready to move this TV to the new app (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">version %1$d: ready to move this TV to the new app</string>
     <string name="atu_migracao_instalando">installing the new app (%1$d); it then takes over this TV with all settings</string>
     <string name="atu_disponivel">version %1$d ready to install (installed %2$d)</string>
     <string name="atu_trocou">the version changed since the last check</string>

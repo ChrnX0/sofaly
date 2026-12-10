@@ -31,7 +31,7 @@
     <string name="cfg_nao_mudou_do">não consegui mudar (Device Owner inativo?)</string>
     <string name="cfg_sec_ligado">O que está ligado — %1$s</string>
     <string name="cfg_ligado">ligado</string>
-    <string name="cfg_so_pc">" · só com computador (adb)"</string>
+    <string name="cfg_so_pc">" · só com computador"</string>
     <string name="cfg_perm_fixas">Permissões fixas concedidas</string>
     <string name="cfg_shell_estado">Shell próprio</string>
     <string name="cfg_shell_pareado">já pareado: o Sofaly se reconecta sozinho pela Depuração sem fio</string>
@@ -416,7 +416,7 @@
     <string name="atu_pacote">Release %1$d: pacote diferente (%2$s)</string>
     <string name="atu_versao">Release %1$d: versão do APK (%2$d) não bate com a tag</string>
     <string name="atu_chave">o GitHub tem a versão %1$d, mas ela é assinada com outra chave e esta TV não aceita: esta TV se atualiza pelo PC</string>
-    <string name="atu_migracao_disponivel">versão %1$d: pronta para passar esta TV para o app novo (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versão %1$d: pronta para passar esta TV para o app novo</string>
     <string name="atu_migracao_instalando">instalando o app novo (%1$d); depois ele assume esta TV com todas as configurações</string>
     <string name="atu_disponivel">versão %1$d pronta para instalar (instalada %2$d)</string>
     <string name="atu_trocou">a versão mudou desde a última procura</string>

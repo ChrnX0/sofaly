@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">kon niet wijzigen (Device Owner niet actief?)</string>
     <string name="cfg_sec_ligado">Wat er aan staat — %1$s</string>
     <string name="cfg_ligado">aan</string>
-    <string name="cfg_so_pc">" · alleen met een computer (adb)"</string>
+    <string name="cfg_so_pc">" · alleen met een computer"</string>
     <string name="cfg_perm_fixas">Vaste rechten verleend</string>
     <string name="cfg_shell_estado">Eigen shell</string>
     <string name="cfg_shell_pareado">gekoppeld: Sofaly maakt zelf opnieuw verbinding via draadloze foutopsporing</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: ander pakket (%2$s)</string>
     <string name="atu_versao">Release %1$d: APK-versie (%2$d) komt niet overeen met de tag</string>
     <string name="atu_chave">GitHub heeft versie %1$d, maar die is ondertekend met een andere sleutel die deze tv niet accepteert: deze tv wordt via een pc bijgewerkt</string>
-    <string name="atu_migracao_disponivel">versie %1$d: klaar om deze tv naar de nieuwe app te verhuizen (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versie %1$d: klaar om deze tv naar de nieuwe app te verhuizen</string>
     <string name="atu_migracao_instalando">de nieuwe app (%1$d) wordt geïnstalleerd; daarna neemt hij deze tv over met alle instellingen</string>
     <string name="atu_disponivel">versie %1$d klaar om te installeren (geïnstalleerd %2$d)</string>
     <string name="atu_trocou">de versie is veranderd sinds de laatste controle</string>

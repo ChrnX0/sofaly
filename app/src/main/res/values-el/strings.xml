@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">δεν άλλαξε (ο Device Owner ανενεργός;)</string>
     <string name="cfg_sec_ligado">Τι είναι ενεργό — %1$s</string>
     <string name="cfg_ligado">ενεργό</string>
-    <string name="cfg_so_pc">" · μόνο με υπολογιστή (adb)"</string>
+    <string name="cfg_so_pc">" · μόνο με υπολογιστή"</string>
     <string name="cfg_perm_fixas">Μόνιμες άδειες δόθηκαν</string>
     <string name="cfg_shell_estado">Δικό του shell</string>
     <string name="cfg_shell_pareado">σε σύζευξη: ο Sofaly επανασυνδέεται μόνος του μέσω Ασύρματου εντοπισμού σφαλμάτων</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: διαφορετικό πακέτο (%2$s)</string>
     <string name="atu_versao">Release %1$d: η έκδοση του APK (%2$d) δεν ταιριάζει με την ετικέτα</string>
     <string name="atu_chave">Το GitHub έχει την έκδοση %1$d, αλλά είναι υπογεγραμμένη με άλλο κλειδί που αυτή η τηλεόραση δεν δέχεται: αυτή η τηλεόραση ενημερώνεται από υπολογιστή</string>
-    <string name="atu_migracao_disponivel">έκδοση %1$d: έτοιμη να μεταφέρει αυτή την τηλεόραση στη νέα εφαρμογή (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">έκδοση %1$d: έτοιμη να μεταφέρει αυτή την τηλεόραση στη νέα εφαρμογή</string>
     <string name="atu_migracao_instalando">εγκατάσταση της νέας εφαρμογής (%1$d)· μετά αναλαμβάνει αυτή την τηλεόραση με όλες τις ρυθμίσεις</string>
     <string name="atu_disponivel">η έκδοση %1$d είναι έτοιμη για εγκατάσταση (εγκατεστημένη %2$d)</string>
     <string name="atu_trocou">η έκδοση άλλαξε από τον τελευταίο έλεγχο</string>

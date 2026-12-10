@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">nu s-a putut schimba (Device Owner inactiv?)</string>
     <string name="cfg_sec_ligado">Ce este activat — %1$s</string>
     <string name="cfg_ligado">activat</string>
-    <string name="cfg_so_pc">" · doar cu un computer (adb)"</string>
+    <string name="cfg_so_pc">" · doar cu un computer"</string>
     <string name="cfg_perm_fixas">Permisiuni fixe acordate</string>
     <string name="cfg_shell_estado">Shell propriu</string>
     <string name="cfg_shell_pareado">asociat: Sofaly se reconectează singur prin Depanarea wireless</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: pachet diferit (%2$s)</string>
     <string name="atu_versao">Release %1$d: versiunea APK (%2$d) nu se potrivește cu eticheta</string>
     <string name="atu_chave">GitHub are versiunea %1$d, dar e semnată cu altă cheie pe care acest TV nu o acceptă: acest TV se actualizează de pe un PC</string>
-    <string name="atu_migracao_disponivel">versiunea %1$d: gata să mute acest TV în noua aplicație (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versiunea %1$d: gata să mute acest TV în noua aplicație</string>
     <string name="atu_migracao_instalando">se instalează noua aplicație (%1$d); apoi preia acest TV cu toate setările</string>
     <string name="atu_disponivel">versiunea %1$d e gata de instalare (instalată %2$d)</string>
     <string name="atu_trocou">versiunea s-a schimbat de la ultima verificare</string>

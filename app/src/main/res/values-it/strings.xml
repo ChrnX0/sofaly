@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">impossibile cambiare (Device Owner non attivo?)</string>
     <string name="cfg_sec_ligado">Cosa è attivo — %1$s</string>
     <string name="cfg_ligado">attivo</string>
-    <string name="cfg_so_pc">" · solo con un computer (adb)"</string>
+    <string name="cfg_so_pc">" · solo con un computer"</string>
     <string name="cfg_perm_fixas">Permessi fissi concessi</string>
     <string name="cfg_shell_estado">Shell integrata</string>
     <string name="cfg_shell_pareado">abbinata: Sofaly si riconnette da solo tramite il debug wireless</string>
@@ -856,7 +856,7 @@
     <string name="ver_nao">No</string>
     <string name="ver_respondido_sim">risposto «sì»</string>
     <string name="ver_respondido_nao">risposto «no»</string>
-    <string name="atu_migracao_disponivel">versione %1$d: pronta a spostare questa TV sulla nuova app (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versione %1$d: pronta a spostare questa TV sulla nuova app</string>
     <string name="atu_migracao_instalando">installazione della nuova app (%1$d); poi prende in carico questa TV con tutte le impostazioni</string>
     <string name="dns_nota_familia">famiglia, blocca siti per adulti</string>
     <string name="dns_nota_malware">blocca malware</string>

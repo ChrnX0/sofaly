@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">tidak bisa diubah (Device Owner tidak aktif?)</string>
     <string name="cfg_sec_ligado">Yang aktif — %1$s</string>
     <string name="cfg_ligado">aktif</string>
-    <string name="cfg_so_pc">" · hanya dengan komputer (adb)"</string>
+    <string name="cfg_so_pc">" · hanya dengan komputer"</string>
     <string name="cfg_perm_fixas">Izin tetap diberikan</string>
     <string name="cfg_shell_estado">Shell sendiri</string>
     <string name="cfg_shell_pareado">dipasangkan: Sofaly tersambung lagi sendiri lewat Debugging nirkabel</string>
@@ -850,7 +850,7 @@
     <string name="ver_nao">Tidak</string>
     <string name="ver_respondido_sim">dijawab “ya”</string>
     <string name="ver_respondido_nao">dijawab “tidak”</string>
-    <string name="atu_migracao_disponivel">versi %1$d: siap memindahkan TV ini ke aplikasi baru (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">versi %1$d: siap memindahkan TV ini ke aplikasi baru</string>
     <string name="atu_migracao_instalando">memasang aplikasi baru (%1$d); lalu aplikasi itu mengambil alih TV ini dengan semua pengaturan</string>
     <string name="dns_nota_familia">keluarga, memblokir situs dewasa</string>
     <string name="dns_nota_malware">memblokir malware</string>
