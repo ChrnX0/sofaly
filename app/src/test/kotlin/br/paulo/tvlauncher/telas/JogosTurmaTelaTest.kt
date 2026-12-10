@@ -60,7 +60,7 @@ class JogosTurmaTelaTest {
         val app = RuntimeEnvironment.getApplication()
         TurmaDiscordTv.guardarServidor(app, "81384788765712384")
         TurmaDiscordTv.guardarWebhook(app, "https://discord.com/api/webhooks/123456789012345678/abcDEF_123-xyzabcDEF_123-xyz")
-        TurmaDiscordTv.lembrar(TurmaDiscordTv.Estado.Pronta(TurmaDiscord.ler(widget)))
+        TurmaDiscordTv.lembrar("81384788765712384", TurmaDiscordTv.Estado.Pronta(TurmaDiscord.ler(widget)))
         val a = Robolectric.buildActivity(JogosActivity::class.java).setup().get()
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
         val problemas = mutableListOf<String>()
