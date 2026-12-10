@@ -1731,3 +1731,11 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   #abaSofy .porta-seta { align-self: flex-end; width: 44px; height: 44px; border-radius: 50%; background: var(--superficie2); }
   #abaSofy .porta-seta svg.i { width: 24px; height: 24px; }
 }
+
+/* Painel UX v9 (10/12/2026): o link "passo a passo" (Acesso remoto) tem alvo de toque de 23 px no celular.
+   Porquê: auditoria das 18 abas a 390 px achou só este alvo abaixo de 44 px (link solto dentro de uma frase).
+   Para quê: acertar com o dedo sem errar para a linha ao lado (Fitts); regra de alvo ≥ 44 px. Sem texto novo.
+   Como: no celular o link vira bloco em linha com altura mínima de 44 px, sem mudar o texto. Relaciona-se com as regras de toque da v3. */
+@media (max-width: 699px) {
+  #abaRemoto a[href="/certificado"] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+}
