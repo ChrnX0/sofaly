@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">Mise à jour système en attente du créneau</string>
     <string name="extras_ota_nenhuma">Aucune mise à jour système en attente</string>
     <string name="guardar_dados_titulo">Données de Sofaly protégées</string>
-    <string name="guardar_dados_texto">Effacer les données supprimerait les paramètres, les réveils et l’appairage de Sofaly avec la TV. Rien n’a été supprimé. Pour repartir de zéro, utilisez la sauvegarde du panneau ou un ordinateur (adb).</string>
+    <string name="guardar_dados_texto">Effacer les données supprimerait les paramètres, les réveils et l’appairage de Sofaly avec la TV. Rien n’a été supprimé. Pour repartir de zéro, utilisez la sauvegarde du panneau ou un ordinateur.</string>
     <string name="dono_titulo">Faire de Sofaly le device owner</string>
     <string name="dono_texto">Cela désactive Google quelques secondes (le compte est conservé et revient tout seul) et fait de Sofaly le device owner : masquer des apps, fixer HOME et bloquer l’arrêt ou l’effacement. Faites-le quand personne n’utilise la TV.</string>
     <string name="dono_usuarios">Les utilisateurs supplémentaires de la TV seront aussi SUPPRIMÉS, avec leurs données : %s.</string>

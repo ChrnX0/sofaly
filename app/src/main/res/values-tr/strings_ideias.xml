@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">Sistem güncellemesi zaman aralığını bekliyor</string>
     <string name="extras_ota_nenhuma">Bekleyen sistem güncellemesi yok</string>
     <string name="guardar_dados_titulo">Sofaly verileri korundu</string>
-    <string name="guardar_dados_texto">Verileri temizlemek ayarları, alarmları ve Sofaly uygulamasının TV ile eşleşmesini silerdi. Hiçbir şey silinmedi. Sıfırdan başlamak için panel yedeğini veya bir bilgisayarı (adb) kullanın.</string>
+    <string name="guardar_dados_texto">Verileri temizlemek ayarları, alarmları ve Sofaly uygulamasının TV ile eşleşmesini silerdi. Hiçbir şey silinmedi. Sıfırdan başlamak için panel yedeğini veya bir bilgisayarı kullanın.</string>
     <string name="dono_titulo">Sofaly uygulamasını cihaz sahibi yap</string>
     <string name="dono_texto">Bu, Google’ı birkaç saniyeliğine kapatır (hesap korunur ve kendiliğinden geri gelir) ve Sofaly uygulamasını cihaz sahibi yapar: uygulama gizleme, HOME sabitleme ve durdurma veya temizlemeyi engelleme. TV’yi kimse kullanmıyorken yapın.</string>
     <string name="dono_usuarios">TV’deki ek kullanıcılar da verileriyle birlikte KALDIRILACAK: %s.</string>

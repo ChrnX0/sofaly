@@ -27,7 +27,7 @@
     <string name="extras_ota_pendente">Järjestelmäpäivitys odottaa ikkunaa</string>
     <string name="extras_ota_nenhuma">Ei odottavaa järjestelmäpäivitystä</string>
     <string name="guardar_dados_titulo">Sofaly-sovelluksen tiedot suojattu</string>
-    <string name="guardar_dados_texto">Tietojen tyhjentäminen poistaisi asetukset, herätykset ja Sofaly-sovelluksen parituksen TV:n kanssa. Mitään ei poistettu. Aloittaaksesi alusta käytä paneelin varmuuskopiota tai tietokonetta (adb).</string>
+    <string name="guardar_dados_texto">Tietojen tyhjentäminen poistaisi asetukset, herätykset ja Sofaly-sovelluksen parituksen TV:n kanssa. Mitään ei poistettu. Aloittaaksesi alusta käytä paneelin varmuuskopiota tai tietokonetta.</string>
     <string name="dono_titulo">Tee Sofaly-sovelluksesta laitteen omistaja</string>
     <string name="dono_texto">Tämä kytkee Googlen pois muutamaksi sekunniksi (tili säilyy ja palaa itsestään) ja tekee Sofaly-sovelluksesta laitteen omistajan: piilota sovelluksia, kiinnitä HOME ja estä pysäyttäminen tai tyhjentäminen. Tee se, kun kukaan ei käytä TV:tä.</string>
     <string name="dono_usuarios">TV:n ylimääräiset käyttäjät myös POISTETAAN tietoineen: %s.</string>

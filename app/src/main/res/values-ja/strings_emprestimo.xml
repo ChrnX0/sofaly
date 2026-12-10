@@ -12,7 +12,7 @@
     <string name="emp_negar">拒否</string>
     <string name="emp_permitir">常に許可</string>
     <string name="emp_pedido_titulo">%1$s にSofalyのシステム権限の使用を許可しますか?</string>
-    <string name="emp_pedido_texto">このアプリは adb と同じことができるようになります: アプリのインストールと削除、システム設定の変更など。信頼できるアプリだけを許可してください。あとでウェブパネルから取り消せます。</string>
+    <string name="emp_pedido_texto">このアプリは、TVにつないだパソコンのようにTVを操作できるようになります: アプリのインストールと削除、システム設定の変更など。信頼できるアプリだけを許可してください。あとでウェブパネルから取り消せます。</string>
     <string name="emp_pin_titulo">許可するためのパネル PIN</string>
     <string name="emp_sem_pin">先にパネル PIN を設定してください (設定、ウェブパネル)。</string>
     <string name="emd_titulo">所有者権限をほかのアプリに貸す (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">フル権限: アプリはSofalyにできることは何でもでき、TV の初期化もできます。パネル PIN</string>
     <string name="emp_so_controle">これを確定できるのは TV のリモコンのボタンだけです。</string>
     <string name="emp_adb_pin_titulo">パネル PIN を置き換えますか？</string>
-    <string name="emp_adb_pin_texto">adb から送られたコマンドがパネル PIN を置き換えようとしています。自分で送った場合のみ許可してください。</string>
+    <string name="emp_adb_pin_texto">パソコンから送られたコマンドがパネル PIN を置き換えようとしています。自分で送った場合のみ許可してください。</string>
 </resources>

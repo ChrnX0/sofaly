@@ -27,7 +27,7 @@
     <string name="extras_ota_pendente">Actualizarea de sistem așteaptă intervalul</string>
     <string name="extras_ota_nenhuma">Nicio actualizare de sistem în așteptare</string>
     <string name="guardar_dados_titulo">Datele Sofaly sunt protejate</string>
-    <string name="guardar_dados_texto">Ștergerea datelor ar șterge setările, alarmele și asocierea Sofaly cu TV-ul. Nu s-a șters nimic. Pentru a începe de la zero, folosiți copia de siguranță din panou sau un computer (adb).</string>
+    <string name="guardar_dados_texto">Ștergerea datelor ar șterge setările, alarmele și asocierea Sofaly cu TV-ul. Nu s-a șters nimic. Pentru a începe de la zero, folosiți copia de siguranță din panou sau un computer.</string>
     <string name="dono_titulo">Faceți Sofaly proprietarul dispozitivului</string>
     <string name="dono_texto">Aceasta oprește Google câteva secunde (contul este păstrat și revine singur) și face Sofaly proprietarul dispozitivului: ascunde aplicații, fixează HOME și blochează oprirea sau ștergerea. Faceți-o când nimeni nu folosește TV-ul.</string>
     <string name="dono_usuarios">Utilizatorii suplimentari de pe TV vor fi și ei ELIMINAȚI, cu datele lor: %s.</string>

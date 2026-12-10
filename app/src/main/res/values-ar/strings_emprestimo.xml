@@ -12,7 +12,7 @@
     <string name="emp_negar">رفض</string>
     <string name="emp_permitir">السماح دائمًا</string>
     <string name="emp_pedido_titulo">هل تسمح لـ %1$s باستخدام صلاحيات النظام الخاصة بSofaly؟</string>
-    <string name="emp_pedido_texto">سيتمكن التطبيق من فعل ما يفعله adb: تثبيت التطبيقات وإزالتها وتغيير إعدادات النظام وغير ذلك. اسمح فقط للتطبيقات التي تثق بها. يمكنك إلغاء ذلك لاحقًا من لوحة الويب.</string>
+    <string name="emp_pedido_texto">سيتمكن التطبيق من التحكم في التلفزيون كما يفعل كمبيوتر متصل به: تثبيت التطبيقات وإزالتها وتغيير إعدادات النظام وغير ذلك. اسمح فقط للتطبيقات التي تثق بها. يمكنك إلغاء ذلك لاحقًا من لوحة الويب.</string>
     <string name="emp_pin_titulo">رمز PIN للوحة للسماح</string>
     <string name="emp_sem_pin">عيّن رمز PIN للوحة أولًا (الإعدادات، لوحة الويب).</string>
     <string name="emd_titulo">إعارة تحكم المالك لتطبيقات أخرى (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">الصلاحية الكاملة: يستطيع التطبيق فعل كل ما يفعله Sofaly، حتى مسح التلفاز. رمز PIN للوحة</string>
     <string name="emp_so_controle">لا يمكن تأكيد هذا إلا بزر في جهاز التحكم بالتلفاز.</string>
     <string name="emp_adb_pin_titulo">استبدال رمز PIN للوحة؟</string>
-    <string name="emp_adb_pin_texto">أمر مُرسل عبر adb يريد استبدال رمز PIN للوحة. اسمح بذلك فقط إذا كنت أنت من أرسله.</string>
+    <string name="emp_adb_pin_texto">أمر مُرسل من كمبيوتر يريد استبدال رمز PIN للوحة. اسمح بذلك فقط إذا كنت أنت من أرسله.</string>
 </resources>

@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">Atualização do sistema a esperar a janela</string>
     <string name="extras_ota_nenhuma">Nenhuma atualização do sistema pendente</string>
     <string name="guardar_dados_titulo">Dados do Sofaly protegidos</string>
-    <string name="guardar_dados_texto">Limpar os dados apagaria as definições, os alarmes e o emparelhamento do Sofaly com a TV. Nada foi apagado. Para recomeçar do zero, use o backup do painel ou o computador (adb).</string>
+    <string name="guardar_dados_texto">Limpar os dados apagaria as definições, os alarmes e o emparelhamento do Sofaly com a TV. Nada foi apagado. Para recomeçar do zero, use o backup do painel ou o computador.</string>
     <string name="dono_titulo">Tornar o Sofaly dono do aparelho</string>
     <string name="dono_texto">Isto desliga o Google por uns segundos (a conta fica guardada e volta sozinha) e torna o Sofaly dono do aparelho: esconde apps, fixa a HOME e trava parar ou limpar. Faça com ninguém a usar a TV.</string>
     <string name="dono_usuarios">Também serão REMOVIDOS os utilizadores extras da TV, com os dados deles: %s.</string>

@@ -12,7 +12,7 @@
     <string name="emp_negar">Zamítnout</string>
     <string name="emp_permitir">Vždy povolit</string>
     <string name="emp_pedido_titulo">Povolit aplikaci %1$s používat systémová oprávnění Sofaly?</string>
-    <string name="emp_pedido_texto">Aplikace bude moci dělat to, co adb: instalovat a odebírat aplikace, měnit systémová nastavení a další. Povolujte jen aplikace, kterým důvěřujete. Později to můžete odvolat ve webovém panelu.</string>
+    <string name="emp_pedido_texto">Aplikace bude moci ovládat televizor jako připojený počítač: instalovat a odebírat aplikace, měnit systémová nastavení a další. Povolujte jen aplikace, kterým důvěřujete. Později to můžete odvolat ve webovém panelu.</string>
     <string name="emp_pin_titulo">PIN panelu pro povolení</string>
     <string name="emp_sem_pin">Nejprve nastavte PIN panelu (Nastavení, Webový panel).</string>
     <!-- Lend the Device Owner (built-in Dhizuku server, 15/11/2026; DonoEmprestado.kt). -->
@@ -26,5 +26,5 @@
     <string name="emd_pin_total">PLNÁ MOC: aplikace může dělat vše, co Sofaly, i vymazat televizor. PIN panelu</string>
     <string name="emp_so_controle">Potvrdit to může jen tlačítko ovladače televizoru.</string>
     <string name="emp_adb_pin_titulo">Nahradit PIN panelu?</string>
-    <string name="emp_adb_pin_texto">Příkaz odeslaný přes adb chce nahradit PIN panelu. Povolte to jen v případě, že jste ho odeslali sami.</string>
+    <string name="emp_adb_pin_texto">Příkaz odeslaný z počítače chce nahradit PIN panelu. Povolte to jen v případě, že jste ho odeslali sami.</string>
 </resources>

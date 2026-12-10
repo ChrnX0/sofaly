@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">Systemupdate wartet auf das Zeitfenster</string>
     <string name="extras_ota_nenhuma">Kein ausstehendes Systemupdate</string>
     <string name="guardar_dados_titulo">Sofaly-Daten geschützt</string>
-    <string name="guardar_dados_texto">Das Löschen der Daten würde Einstellungen, Wecker und die Kopplung von Sofaly mit dem Fernseher entfernen. Nichts wurde gelöscht. Für einen Neuanfang nutze das Backup im Panel oder einen Computer (adb).</string>
+    <string name="guardar_dados_texto">Das Löschen der Daten würde Einstellungen, Wecker und die Kopplung von Sofaly mit dem Fernseher entfernen. Nichts wurde gelöscht. Für einen Neuanfang nutze das Backup im Panel oder einen Computer.</string>
     <string name="dono_titulo">Sofaly zum Device Owner machen</string>
     <string name="dono_texto">Das schaltet Google für ein paar Sekunden aus (das Konto bleibt und kommt von selbst zurück) und macht den Sofaly zum Device Owner: Apps ausblenden, HOME festlegen und Beenden oder Löschen sperren. Mach es, wenn niemand den Fernseher nutzt.</string>
     <string name="dono_usuarios">Die zusätzlichen Benutzer des Fernsehers werden ebenfalls ENTFERNT, mit ihren Daten: %s.</string>

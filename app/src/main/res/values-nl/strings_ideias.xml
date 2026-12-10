@@ -27,7 +27,7 @@
     <string name="extras_ota_pendente">Systeemupdate wacht op het venster</string>
     <string name="extras_ota_nenhuma">Geen openstaande systeemupdate</string>
     <string name="guardar_dados_titulo">Gegevens van Sofaly beschermd</string>
-    <string name="guardar_dados_texto">Het wissen van de gegevens zou de instellingen, de wekkers en de koppeling van Sofaly met de tv wissen. Er is niets verwijderd. Om opnieuw te beginnen, gebruik je de back-up van het paneel of een computer (adb).</string>
+    <string name="guardar_dados_texto">Het wissen van de gegevens zou de instellingen, de wekkers en de koppeling van Sofaly met de tv wissen. Er is niets verwijderd. Om opnieuw te beginnen, gebruik je de back-up van het paneel of een computer.</string>
     <string name="dono_titulo">Sofaly eigenaar van het apparaat maken</string>
     <string name="dono_texto">Dit zet Google een paar seconden uit (het account blijft en komt vanzelf terug) en maakt Sofaly eigenaar van het apparaat: apps verbergen, HOME vastzetten en stoppen of wissen blokkeren. Doe het als niemand de tv gebruikt.</string>
     <string name="dono_usuarios">De extra gebruikers op de tv worden ook VERWIJDERD, met hun gegevens: %s.</string>

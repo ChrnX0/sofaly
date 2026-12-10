@@ -12,7 +12,7 @@
     <string name="emp_negar">Nega</string>
     <string name="emp_permitir">Consenti sempre</string>
     <string name="emp_pedido_titulo">Consentire a %1$s di usare i poteri di sistema di Sofaly?</string>
-    <string name="emp_pedido_texto">L’app potrà fare ciò che fa adb: installare e rimuovere app, cambiare le impostazioni di sistema e altro. Consenti solo app di cui ti fidi. Puoi revocarlo in seguito nel pannello web.</string>
+    <string name="emp_pedido_texto">L’app potrà controllare la TV come un computer collegato: installare e rimuovere app, cambiare le impostazioni di sistema e altro. Consenti solo app di cui ti fidi. Puoi revocarlo in seguito nel pannello web.</string>
     <string name="emp_pin_titulo">PIN del pannello per consentire</string>
     <string name="emp_sem_pin">Imposta prima il PIN del pannello (Impostazioni, Pannello web).</string>
     <string name="emd_titulo">Prestare il controllo da proprietario ad altre app (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">POTERE TOTALE: l’app può fare tutto ciò che fa Sofaly, persino cancellare la TV. PIN del pannello</string>
     <string name="emp_so_controle">Solo un tasto del telecomando della TV può confermarlo.</string>
     <string name="emp_adb_pin_titulo">Sostituire il PIN del pannello?</string>
-    <string name="emp_adb_pin_texto">Un comando inviato tramite adb vuole sostituire il PIN del pannello. Consenti solo se l’hai inviato tu.</string>
+    <string name="emp_adb_pin_texto">Un comando inviato da un computer vuole sostituire il PIN del pannello. Consenti solo se l’hai inviato tu.</string>
 </resources>

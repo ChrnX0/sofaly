@@ -12,7 +12,7 @@
     <string name="emp_negar">거부</string>
     <string name="emp_permitir">항상 허용</string>
     <string name="emp_pedido_titulo">%1$s에서 Sofaly의 시스템 권한을 사용하도록 허용할까요?</string>
-    <string name="emp_pedido_texto">앱이 adb처럼 앱 설치와 삭제, 시스템 설정 변경 등을 할 수 있게 됩니다. 신뢰하는 앱만 허용하세요. 나중에 웹 패널에서 취소할 수 있습니다.</string>
+    <string name="emp_pedido_texto">앱이 TV에 연결된 컴퓨터처럼 TV를 제어해 앱 설치와 삭제, 시스템 설정 변경 등을 할 수 있게 됩니다. 신뢰하는 앱만 허용하세요. 나중에 웹 패널에서 취소할 수 있습니다.</string>
     <string name="emp_pin_titulo">허용하려면 패널 PIN</string>
     <string name="emp_sem_pin">먼저 패널 PIN을 설정하세요 (설정, 웹 패널).</string>
     <string name="emd_titulo">다른 앱에 소유자 권한 빌려주기 (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">전체 권한: 앱이 Sofaly가 할 수 있는 모든 일을 할 수 있으며 TV 초기화도 가능합니다. 패널 PIN</string>
     <string name="emp_so_controle">TV 리모컨의 버튼으로만 확인할 수 있습니다.</string>
     <string name="emp_adb_pin_titulo">패널 PIN을 바꿀까요?</string>
-    <string name="emp_adb_pin_texto">adb로 보낸 명령이 패널 PIN을 바꾸려고 합니다. 직접 보낸 경우에만 허용하세요.</string>
+    <string name="emp_adb_pin_texto">컴퓨터에서 보낸 명령이 패널 PIN을 바꾸려고 합니다. 직접 보낸 경우에만 허용하세요.</string>
 </resources>

@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">系统更新正在等待时间窗口</string>
     <string name="extras_ota_nenhuma">没有待处理的系统更新</string>
     <string name="guardar_dados_titulo">Sofaly数据已受保护</string>
-    <string name="guardar_dados_texto">清除数据会删除设置、闹钟以及Sofaly与电视的配对。没有删除任何内容。如需从头开始，请使用面板备份或电脑（adb）。</string>
+    <string name="guardar_dados_texto">清除数据会删除设置、闹钟以及Sofaly与电视的配对。没有删除任何内容。如需从头开始，请使用面板备份或电脑。</string>
     <string name="dono_titulo">将Sofaly设为设备所有者</string>
     <string name="dono_texto">这会让 Google 关闭几秒钟（账号会保留并自动恢复），并将Sofaly设为设备所有者：隐藏应用、固定主屏幕以及阻止停止或清除。请在没人使用电视时操作。</string>
     <string name="dono_usuarios">电视上的其他用户及其数据也将被删除：%s。</string>

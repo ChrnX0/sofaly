@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">システムアップデートが時間帯を待っています</string>
     <string name="extras_ota_nenhuma">保留中のシステムアップデートはありません</string>
     <string name="guardar_dados_titulo">Sofalyのデータを保護しました</string>
-    <string name="guardar_dados_texto">データを消去すると、設定、アラーム、Sofalyと TV のペアリングが消えてしまいます。何も削除していません。最初からやり直すには、パネルのバックアップかパソコン（adb）を使ってください。</string>
+    <string name="guardar_dados_texto">データを消去すると、設定、アラーム、Sofalyと TV のペアリングが消えてしまいます。何も削除していません。最初からやり直すには、パネルのバックアップかパソコンを使ってください。</string>
     <string name="dono_titulo">Sofalyをデバイスオーナーにする</string>
     <string name="dono_texto">Google を数秒間オフにし（アカウントは保持され、自動で戻ります）、Sofalyをデバイスオーナーにします: アプリの非表示、HOME の固定、停止や消去のブロック。誰も TV を使っていないときに行ってください。</string>
     <string name="dono_usuarios">TV の追加ユーザーもデータごと削除されます: %s。</string>

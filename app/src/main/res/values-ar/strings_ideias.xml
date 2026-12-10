@@ -28,7 +28,7 @@
     <string name="extras_ota_pendente">تحديث النظام ينتظر النافذة الزمنية</string>
     <string name="extras_ota_nenhuma">لا يوجد تحديث نظام معلّق</string>
     <string name="guardar_dados_titulo">بيانات Sofaly محمية</string>
-    <string name="guardar_dados_texto">مسح البيانات سيمحو الإعدادات والمنبّهات وإقران Sofaly بالتلفزيون. لم يُحذف شيء. للبدء من الصفر، استخدم النسخة الاحتياطية في اللوحة أو كمبيوتر (adb).</string>
+    <string name="guardar_dados_texto">مسح البيانات سيمحو الإعدادات والمنبّهات وإقران Sofaly بالتلفزيون. لم يُحذف شيء. للبدء من الصفر، استخدم النسخة الاحتياطية في اللوحة أو كمبيوتر.</string>
     <string name="dono_titulo">جعل Sofaly مالك الجهاز</string>
     <string name="dono_texto">هذا يوقف Google لبضع ثوانٍ (يبقى الحساب ويعود وحده) ويجعل Sofaly مالك الجهاز: إخفاء التطبيقات، وتثبيت HOME، وحظر الإيقاف أو المسح. افعل ذلك حين لا يستخدم أحد التلفزيون.</string>
     <string name="dono_usuarios">سيُزال أيضًا المستخدمون الإضافيون على التلفزيون، مع بياناتهم: %s.</string>

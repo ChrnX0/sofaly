@@ -12,7 +12,7 @@
     <string name="emp_negar">मना करें</string>
     <string name="emp_permitir">हमेशा अनुमति दें</string>
     <string name="emp_pedido_titulo">%1$s को Sofaly के सिस्टम अधिकार इस्तेमाल करने दें?</string>
-    <string name="emp_pedido_texto">ऐप वह सब कर पाएगा जो adb करता है: ऐप इंस्टॉल करना और हटाना, सिस्टम सेटिंग बदलना और भी बहुत कुछ। सिर्फ़ भरोसेमंद ऐप्स को अनुमति दें। बाद में वेब पैनल में इसे वापस ले सकते हैं।</string>
+    <string name="emp_pedido_texto">ऐप TV से जुड़े कंप्यूटर की तरह उसे नियंत्रित कर पाएगा: ऐप इंस्टॉल करना और हटाना, सिस्टम सेटिंग बदलना और भी बहुत कुछ। सिर्फ़ भरोसेमंद ऐप्स को अनुमति दें। बाद में वेब पैनल में इसे वापस ले सकते हैं।</string>
     <string name="emp_pin_titulo">अनुमति देने के लिए पैनल PIN</string>
     <string name="emp_sem_pin">पहले पैनल PIN सेट करें (सेटिंग्स, वेब पैनल)।</string>
     <string name="emd_titulo">दूसरे ऐप्स को मालिक नियंत्रण उधार दें (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">पूरी शक्ति: ऐप वह सब कर सकता है जो Sofaly करता है, टीवी मिटाना भी। पैनल PIN</string>
     <string name="emp_so_controle">इसकी पुष्टि सिर्फ़ टीवी के रिमोट का कोई बटन कर सकता है।</string>
     <string name="emp_adb_pin_titulo">पैनल PIN बदलें?</string>
-    <string name="emp_adb_pin_texto">adb से भेजा गया एक कमांड पैनल PIN बदलना चाहता है। अनुमति तभी दें जब आपने इसे खुद भेजा हो।</string>
+    <string name="emp_adb_pin_texto">कंप्यूटर से भेजा गया एक कमांड पैनल PIN बदलना चाहता है। अनुमति तभी दें जब आपने इसे खुद भेजा हो।</string>
 </resources>

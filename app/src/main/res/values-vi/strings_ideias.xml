@@ -27,7 +27,7 @@
     <string name="extras_ota_pendente">Cập nhật hệ thống đang chờ đến khung giờ</string>
     <string name="extras_ota_nenhuma">Không có cập nhật hệ thống nào đang chờ</string>
     <string name="guardar_dados_titulo">Dữ liệu Sofaly được bảo vệ</string>
-    <string name="guardar_dados_texto">Xóa dữ liệu sẽ xóa cài đặt, báo thức và việc ghép nối Sofaly với TV. Không có gì bị xóa. Để bắt đầu lại từ đầu, hãy dùng bản sao lưu trên bảng điều khiển hoặc máy tính (adb).</string>
+    <string name="guardar_dados_texto">Xóa dữ liệu sẽ xóa cài đặt, báo thức và việc ghép nối Sofaly với TV. Không có gì bị xóa. Để bắt đầu lại từ đầu, hãy dùng bản sao lưu trên bảng điều khiển hoặc máy tính.</string>
     <string name="dono_titulo">Đặt Sofaly làm device owner</string>
     <string name="dono_texto">Thao tác này tắt Google trong vài giây (tài khoản được giữ lại và tự bật lại) và đặt Sofaly làm device owner: ẩn ứng dụng, ghim HOME và chặn buộc dừng hoặc xóa dữ liệu. Hãy làm khi không ai đang dùng TV.</string>
     <string name="dono_usuarios">Những người dùng phụ trên TV cũng sẽ bị XÓA, kèm dữ liệu của họ: %s.</string>

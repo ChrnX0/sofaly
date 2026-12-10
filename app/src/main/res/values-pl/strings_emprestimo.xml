@@ -12,7 +12,7 @@
     <string name="emp_negar">Odmów</string>
     <string name="emp_permitir">Zawsze zezwalaj</string>
     <string name="emp_pedido_titulo">Zezwolić %1$s na używanie uprawnień systemowych Sofaly?</string>
-    <string name="emp_pedido_texto">Aplikacja będzie mogła robić to, co adb: instalować i usuwać aplikacje, zmieniać ustawienia systemu i więcej. Zezwalaj tylko zaufanym aplikacjom. Możesz to później cofnąć w panelu WWW.</string>
+    <string name="emp_pedido_texto">Aplikacja będzie mogła sterować telewizorem jak podłączony komputer: instalować i usuwać aplikacje, zmieniać ustawienia systemu i więcej. Zezwalaj tylko zaufanym aplikacjom. Możesz to później cofnąć w panelu WWW.</string>
     <string name="emp_pin_titulo">PIN panelu, aby zezwolić</string>
     <string name="emp_sem_pin">Najpierw ustaw PIN panelu (Ustawienia, Panel WWW).</string>
     <string name="emd_titulo">Pożycz kontrolę właściciela innym aplikacjom (Dhizuku)</string>
@@ -25,5 +25,5 @@
     <string name="emd_pin_total">PEŁNA MOC: aplikacja może wszystko, co Sofaly, nawet wyczyścić telewizor. PIN panelu</string>
     <string name="emp_so_controle">Potwierdzić to może tylko przycisk pilota telewizora.</string>
     <string name="emp_adb_pin_titulo">Zastąpić PIN panelu?</string>
-    <string name="emp_adb_pin_texto">Polecenie wysłane przez adb chce zastąpić PIN panelu. Zezwól tylko, jeśli wysłałeś je sam.</string>
+    <string name="emp_adb_pin_texto">Polecenie wysłane z komputera chce zastąpić PIN panelu. Zezwól tylko, jeśli wysłałeś je sam.</string>
 </resources>

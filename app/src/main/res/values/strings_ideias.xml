@@ -27,7 +27,7 @@
     <string name="extras_ota_pendente">System update waiting for the window</string>
     <string name="extras_ota_nenhuma">No pending system update</string>
     <string name="guardar_dados_titulo">Sofaly data protected</string>
-    <string name="guardar_dados_texto">Clearing the data would erase the settings, the alarms and Sofaly pairing with the TV. Nothing was deleted. To start from scratch, use the panel backup or a computer (adb).</string>
+    <string name="guardar_dados_texto">Clearing the data would erase the settings, the alarms and Sofaly pairing with the TV. Nothing was deleted. To start from scratch, use the panel backup or a computer.</string>
     <string name="dono_titulo">Make Sofaly the device owner</string>
     <string name="dono_texto">This turns Google off for a few seconds (the account is kept and comes back on its own) and makes Sofaly the device owner: hide apps, pin HOME and block stop or clear. Do it with nobody using the TV.</string>
     <string name="dono_usuarios">The extra users on the TV will also be REMOVED, with their data: %s.</string>

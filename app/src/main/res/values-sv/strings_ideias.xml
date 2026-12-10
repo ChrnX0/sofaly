@@ -27,7 +27,7 @@
     <string name="extras_ota_pendente">Systemuppdatering väntar på tidsfönstret</string>
     <string name="extras_ota_nenhuma">Ingen väntande systemuppdatering</string>
     <string name="guardar_dados_titulo">Sofalys data skyddade</string>
-    <string name="guardar_dados_texto">Att rensa data skulle radera inställningarna, larmen och Sofalys koppling med tv:n. Inget raderades. För att börja om från början, använd panelens säkerhetskopia eller en dator (adb).</string>
+    <string name="guardar_dados_texto">Att rensa data skulle radera inställningarna, larmen och Sofalys koppling med tv:n. Inget raderades. För att börja om från början, använd panelens säkerhetskopia eller en dator.</string>
     <string name="dono_titulo">Gör Sofaly till enhetens ägare</string>
     <string name="dono_texto">Det här stänger av Google i några sekunder (kontot behålls och kommer tillbaka av sig självt) och gör Sofaly till enhetens ägare: dölja appar, fästa HOME och blockera stopp eller rensning. Gör det när ingen använder tv:n.</string>
     <string name="dono_usuarios">De extra användarna på tv:n kommer också att TAS BORT, med sina data: %s.</string>
