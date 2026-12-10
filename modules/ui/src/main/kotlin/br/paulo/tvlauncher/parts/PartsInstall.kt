@@ -38,8 +38,12 @@ object PartsInstall {
     const val ACTION = "br.paulo.tvlauncher.PARTE_RESULTADO"
     const val EXTRA_PART = "parte"
 
-    /** Atualizar por partes: só no canal de teste até a prova na Sala. Depois, vale para todas as TVs. */
-    fun enabled(testChannel: Boolean): Boolean = testChannel
+    /**
+     * Atualizar por partes vale para todas as TVs desde 10/12/2026 (provado na Sala, canal de teste, desde 29/11). O
+     * site continua entregando o APK cheio na primeira instalação; a primeira atualização já troca para base + partes
+     * em uso. Release sem parts.json ou falha por partes: o Atualizador volta ao APK cheio sozinho.
+     */
+    fun enabled(): Boolean = true
 
     /** Funções que esta TV usa e que moram numa parte: a atualização leva essas mesmo vindo do APK cheio. */
     fun inUse(ctx: Context): Set<String> = buildSet {
