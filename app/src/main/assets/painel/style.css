@@ -1806,3 +1806,11 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   #abaNatv .previa-barra { display: block; margin-top: 20px; height: 10px; border-radius: 6px; background: var(--superficie2); overflow: hidden; }
   #abaNatv .previa-barra > span { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--acento); }
 }
+
+/* v13 — Na TV deixava ~600 px escuros abaixo das 3 portas.
+   Porquê: só 3 destinos não enchem uma tela de 1080 px. Para quê: a pessoa vê o que a TV mais usou hoje (os atalhos que ela já procura), perto de Apps (Hick: menos busca; Gestalt: junto de Apps).
+   Como: o mesmo cartão "Mais usados hoje" da Início (mesmo endpoint, zero texto novo), em colunas quando há largura. */
+.cartao-uso-natv { margin-top: 24px; }
+@media (min-width: 900px) {
+  .cartao-uso-natv .lista-uso { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px 32px; }
+}
