@@ -69,9 +69,11 @@ class RetroLibraryTvTest {
         var cancelarNaPergunta = Int.MAX_VALUE
         var congelado = false
         var copiado = 0L; var total = 0L; var perguntas = 0; var existentes = mapOf<String, Long>()
+        var saidaBusca = ""
         override fun run(ctx: Context, cmd: String, timeoutMs: Long): String? {
             comandos += cmd
             return when {
+                cmd.startsWith("for v in") -> saidaBusca
                 cmd.startsWith("cat ") -> "FILE \"Crash (Track 1).bin\" BINARY\nFILE \"Crash (Track 2).bin\" BINARY\n"
                 cmd.startsWith("stat -c %s '") && !cmd.contains("||") -> tam.entries.filter { cmd.contains("'${it.key}'") }.sortedBy { cmd.indexOf("'${it.key}'") }.joinToString("\n") { it.value.toString() }
                 cmd.startsWith("[ -f ") -> (existentes.entries.firstOrNull { cmd.contains("'${it.key}'") }?.value ?: -1L).toString()
@@ -94,6 +96,41 @@ class RetroLibraryTvTest {
         val antes = TvShell.runner; val passo = RetroLibraryTv.passoMs
         TvShell.runner = sh; RetroLibraryTv.passoMs = 1
         try { return bloco() } finally { TvShell.runner = antes; RetroLibraryTv.passoMs = passo }
+    }
+
+    private val aviso = "${RetroLibraryTv.AVISO_CORTADA}: o comando passou de 40 s]\n"
+
+    /** Busca que estoura o prazo devolve só um pedaço: com leitura guardada, ela fica e o cache não muda. */
+    @Test fun buscaCortadaNaoSubstituiALeituraGuardada() {
+        val guardado = "$pen/Roms/Snes/A.sfc\n$pen/Roms/Snes/B.sfc\n$pen/Roms/GBA/C.gba\n"
+        File(ctx.cacheDir, "retro-library.txt").writeText(guardado)
+        val sh = ShellFalso(emptyMap()); sh.saidaBusca = aviso + "$pen/Roms/Snes/A.sfc\n"
+        assertEquals(null, comShell(sh) { RetroLibraryTv.ler(ctx) })
+        assertEquals(guardado, File(ctx.cacheDir, "retro-library.txt").readText())
+        assertEquals(3, RetroLibraryTv.guardada(ctx).size)
+    }
+
+    /** Sem nada guardado o pedaço serve, sem a última linha (pode estar pela metade) e sem ir para o cache. */
+    @Test fun buscaCortadaSemGuardadaMostraOPedacoSemAUltimaLinhaENaoGrava() {
+        File(ctx.cacheDir, "retro-library.txt").delete()
+        val sh = ShellFalso(emptyMap()); sh.saidaBusca = aviso + "$pen/Roms/Snes/A.sfc\n$pen/Roms/Snes/B.sf"
+        val lidos = comShell(sh) { RetroLibraryTv.ler(ctx) }!!
+        assertEquals(listOf("A"), lidos.map { it.nome })
+        assertFalse(File(ctx.cacheDir, "retro-library.txt").exists())
+    }
+
+    /** Busca inteira continua indo para o cache e para a lista. */
+    @Test fun buscaInteiraGravaNoCache() {
+        File(ctx.cacheDir, "retro-library.txt").delete()
+        val sh = ShellFalso(emptyMap()); sh.saidaBusca = "$pen/Roms/Snes/A.sfc\n$pen/Roms/GBA/C.gba"
+        assertEquals(2, comShell(sh) { RetroLibraryTv.ler(ctx) }!!.size)
+        assertEquals(2, RetroLibraryTv.guardada(ctx).size)
+    }
+
+    /** O aviso do shell (`:adb`) e o texto aqui têm de começar igual, senão a proteção acima deixa de valer. */
+    @Test fun avisoDoShellComecaComOQueAquiSeProcura() {
+        val fonte = CodeSource.file("ServidorShizuku.kt").readText()
+        assertTrue(fonte.contains("\"${RetroLibraryTv.AVISO_CORTADA}: o comando passou de"))
     }
 
     /** Disco com .cue: copia cue + cada arquivo citado, com progresso que só cresce e termina em 100. */
