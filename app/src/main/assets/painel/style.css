@@ -1689,3 +1689,15 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
    Como: o próprio aviso ganha a classe estado-vazio (centralizado, grande, caixa tracejada) e o botão logo abaixo fica centralizado. */
 .estado-vazio { text-align: center; font-size: 18px; line-height: 1.5; padding: 56px 24px 16px; margin: 16px 0 0; color: var(--texto); }
 #btnAppsTentar:not([hidden]) { display: flex; margin: 0 auto 32px; min-height: 48px; padding: 0 28px; }
+
+/* Painel UX v6 (10/12/2026): Na TV, Configurações e Sofy chegam até o pé da tela no painel real.
+   Porquê: conferido no painel real (1920x1080, v494497): Na TV terminava em 55% da altura (agora ~75%: esticar até o pé deixaria cartões vazios por dentro), Sofy em 56% e Configurações em 79%; o teto em px da v3/v4 (460/200) parava cedo.
+   Para quê: a tela inteira vira área de toque (Fitts) e o olho não cai num vazio escuro embaixo (Gestalt: fechamento), sem texto novo (nada a traduzir).
+   Como: só aumenta o teto/altura mínima dos mesmos cartões, por vh; telas baixas (≤ 720 px) rolam como antes. Relaciona-se com v3 e v4, que ficam como base. */
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaNatv .linha-hub { min-height: clamp(240px, 56vh, 620px); }
+  #abaSofy .porta { min-height: clamp(120px, 27vh, 300px); }
+}
+@media (min-width: 1500px) and (min-height: 800px) {
+  #abaAjustes .linha-hub { min-height: clamp(140px, 20vh, 240px); }
+}
