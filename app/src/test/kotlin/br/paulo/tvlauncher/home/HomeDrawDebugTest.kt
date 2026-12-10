@@ -52,6 +52,12 @@ class HomeDrawDebugTest {
         assertEquals(emptySet<String>(), HomeDrawDebug.ler("camada_nomes"))
     }
 
+    /** O recorte antigo de "Todos os apps" (10/12/2026) é uma redução, não uma peça. */
+    @Test fun recorteAntigoDosApps() {
+        assertEquals(setOf("apps_recorte_antigo"), HomeDrawDebug.ler("apps_recorte_antigo", HomeDrawDebug.REDUCOES))
+        assertEquals(emptySet<String>(), HomeDrawDebug.ler("apps_recorte_antigo"))
+    }
+
     @Test fun subirCpuEReducao() {
         assertEquals(br.paulo.tvlauncher.observer.RenderHint.SUBIR, "subir_cpu")
         assertEquals(setOf("subir_cpu"), HomeDrawDebug.ler("subir_cpu", HomeDrawDebug.REDUCOES))
