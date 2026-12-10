@@ -100,7 +100,18 @@ object Podcasts {
      * sem isso, um guid maior (alguns feeds usam a URL inteira) guardava a posição com um nome e, depois de reabrir,
      * a busca pelo guid inteiro não achava mais: o episódio ouvido voltava como "novo" e perdia o "Continuar".
      */
-    fun chave(feed: String, guid: String) = "$feed\u0001${guid.take(300)}"
+    fun chave(feed: String, guid: String) = "$feed\u0001${guid.take(MAX_GUID)}"
+
+    /** O guid guardado no arquivo das posições vai até aqui (o do feed pode ser maior: [chave], [episodioDe]). */
+    const val MAX_GUID = 300
+
+    /**
+     * O episódio de uma posição guardada. O guid da posição volta do arquivo cortado em [MAX_GUID]; comparar com o guid
+     * inteiro do feed não achava o episódio de guid maior (feeds que usam a URL inteira): depois de reabrir, "Continuar"
+     * (tela e cruz da HOME) e "Ouvir no celular" o perdiam. Puro (PodcastsTest).
+     */
+    fun episodioDe(eps: List<PodcastFeed.Episodio>?, guid: String): PodcastFeed.Episodio? =
+        eps?.firstOrNull { it.guid.take(MAX_GUID) == guid.take(MAX_GUID) }
 
     fun posicoesParaJson(m: Map<String, Posicao>): String = JSONArray().apply {
         m.values.forEach { p -> put(JSONObject().put("feed", p.feed).put("guid", p.guid).put("ms", p.ms).put("dur", p.durMs)
@@ -116,7 +127,7 @@ object Podcasts {
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val feed = o.optString("feed"); val guid = o.optString("guid")
             if (feed.isEmpty() || guid.isEmpty()) null
-            else Posicao(feed, guid.take(300), o.optLong("ms").coerceAtLeast(0), o.optLong("dur").coerceAtLeast(0), o.optBoolean("ouvido"),
+            else Posicao(feed, guid.take(MAX_GUID), o.optLong("ms").coerceAtLeast(0), o.optLong("dur").coerceAtLeast(0), o.optBoolean("ouvido"),
                 o.optLong("em"), o.optString("titulo").take(200), o.optString("podcast").take(200))
         }.associateBy { chave(it.feed, it.guid) }
     }.getOrNull()

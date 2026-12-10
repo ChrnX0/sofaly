@@ -138,7 +138,7 @@ internal fun MainActivity.retomarPodcastCruz(p: Podcasts.Posicao) {
     Fundo.rodar("podcast-continuar") {
         val ass = runCatching { Podcasts.assinaturas(this).firstOrNull { it.url == p.feed } }.getOrNull()
         val feed = runCatching { Podcasts.feeds(this)[p.feed] }.getOrNull()
-        val ep = feed?.episodios?.firstOrNull { it.guid == p.guid }
+        val ep = Podcasts.episodioDe(feed?.episodios, p.guid)
         ui.post {
             if (isDestroyed) return@post
             if (ep != null && feed != null) OuvirServico.tocarEpisodio(this, OuvirServico.EpisodioTocando(p.feed,
