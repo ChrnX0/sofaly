@@ -1,14 +1,8 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapShader
 import android.graphics.Canvas
-import android.graphics.Matrix
 import android.graphics.Outline
-import android.graphics.Paint
-import android.graphics.Shader
-import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.view.View
@@ -63,10 +57,8 @@ class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
     private val semCantos get() = PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_SEM_RECORTE)
     private val recorteAntigo get() = PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_RECORTE_ANTIGO)
 
-    // O pincel feito da foto atual (refeito só quando a foto troca) e a matriz que a põe onde o CENTER_CROP poria.
-    private val pintaFoto = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private var fotoDoPincel: Bitmap? = null
-    private val matriz = Matrix()
+    // Pinta a foto arredondada onde o CENTER_CROP a poria (PincelArredondado, também usado em "Todos os apps").
+    private val pincel = PincelArredondado()
 
     // setImageBitmap e setImageResource passam por aqui. O ImageView já chama invalidate(): o quadro seguinte redesenha.
     override fun setImageDrawable(d: Drawable?) {
@@ -93,19 +85,8 @@ class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
     override fun onDraw(c: Canvas) {
         val atual = drawable
         if (atual != null) {
-            val foto = (atual as? BitmapDrawable)?.bitmap
-            // Recorte antigo ligado, sem cantos (A/B) ou algo que não é foto: o desenho normal do ImageView.
-            if (foto == null || foto.isRecycled || clipToOutline || semCantos || atual.intrinsicWidth <= 0 || atual.intrinsicHeight <= 0) {
-                super.onDraw(c); return
-            }
-            if (fotoDoPincel !== foto) { pintaFoto.shader = BitmapShader(foto, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP); fotoDoPincel = foto }
-            // Pixels da foto -> tamanho do drawable (a densidade pode diferir) -> a matriz do CENTER_CROP do ImageView.
-            matriz.setScale(atual.intrinsicWidth / foto.width.toFloat(), atual.intrinsicHeight / foto.height.toFloat())
-            matriz.postConcat(imageMatrix)
-            matriz.postTranslate(paddingLeft.toFloat(), paddingTop.toFloat())
-            pintaFoto.shader.setLocalMatrix(matriz)
-            pintaFoto.alpha = atual.alpha
-            c.drawRoundRect(0f, 0f, width.toFloat(), height.toFloat(), raioPx, raioPx, pintaFoto)
+            // Recorte antigo ligado ou sem cantos (A/B): o desenho normal do ImageView. Algo que não é foto também.
+            if (clipToOutline || semCantos || !pincel.desenhar(this, c, raioPx)) super.onDraw(c)
             return
         }
         val s = semente

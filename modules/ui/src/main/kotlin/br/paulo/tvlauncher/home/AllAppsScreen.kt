@@ -264,14 +264,18 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
 
     private fun cartao(c: Card): View {
         val raio = dp(DesignTokens.RADIUS_SMALL + 2).toFloat()
+        val recorteAntigo = HomeDrawDebug.APPS_RECORTE_ANTIGO in HomeDrawDebug.reducoes
         val moldura = FrameLayout(context).apply {
             tag = c
             isFocusable = true; isFocusableInTouchMode = true
             background = GradientDrawable().apply { cornerRadius = raio; setColor(0x26FFFFFF) }
-            clipToOutline = true
+            // Cantos do banner sem recorte (10/12/2026): o banner se pinta arredondado (BannerArredondado). O recorte por
+            // cartão custava a cada quadro (medido nos pôsteres de Séries). `EXTRAS --es o home_pecas --es desligar
+            // nenhuma --es reduzir apps_recorte_antigo` volta ao recorte, para medir os dois no mesmo build.
+            clipToOutline = recorteAntigo
             if (c.kind == Kind.HIDDEN || c.kind == Kind.FROZEN) alpha = 0.6f
         }
-        val img = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
+        val img = (if (recorteAntigo) ImageView(context) else BannerArredondado(context, raio)).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
         val nome = TextView(context).apply {
             text = c.name; setTextColor(Estilo.TEXTO); typeface = forte; sp(this, 16f); gravity = Gravity.CENTER
             maxLines = 2; ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(dp(8), 0, dp(8), 0)
