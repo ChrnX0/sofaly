@@ -108,30 +108,13 @@ object HomeDrawDebug {
      */
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora",
         "sem_paralaxe", "capa_sem_zoom", "camada_nomes", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_BANNER, APPS_MEIA_ALTURA)   // fundo_opaco virou padrão (04/12/2026)
+        "fundo_metade", "fundo_quarto")   // fundo_opaco virou padrão (04/12/2026)
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_BANNER, APPS_MEIA_ALTURA)
+        "fundo_metade", "fundo_quarto")
 
-    /**
-     * apps_recorte_antigo (10/12/2026): os cartões de "Todos os apps" voltam ao recorte arredondado (clipToOutline) em vez
-     * do banner que se pinta arredondado ([BannerArredondado]). Vale ao abrir a tela de novo. Só para medir novo x antigo.
-     */
-    const val APPS_RECORTE_ANTIGO = "apps_recorte_antigo"
-
-    // apps_sem_recorte, apps_sem_sombra e apps_sem_esmaecer (10/12/2026) foram medidos na Sala sem ganho e saíram.
-
-    /**
-     * apps_sem_banner (10/12/2026): os cartões de "Todos os apps" não carregam o banner (ficam com ícone e nome). Teste de
-     * escala: mede se o custo por quadro vem de desenhar as imagens. Muda a cara: só para medir.
-     */
-    const val APPS_SEM_BANNER = "apps_sem_banner"
-
-    /**
-     * apps_meia_altura (10/12/2026): a rolagem de "Todos os apps" ocupa meia tela, então metade das fileiras fica à vista.
-     * Teste de escala: se o custo cair junto com a área desenhada, ele cresce com o número de cartões. Só para medir.
-     */
-    const val APPS_MEIA_ALTURA = "apps_meia_altura"
+    // As reduções de "Todos os apps" (apps_*, 10/12/2026) saíram: nenhuma mudou o quadro na Sala, nem sem imagens nem com
+    // meia área desenhada (UI ~1 ms, issue ~8, GPU ~11; teto do aparelho).
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14

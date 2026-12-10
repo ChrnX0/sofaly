@@ -43,9 +43,6 @@ class HomeDrawDebugTest {
     @Test fun camadaDosTextosDeFora() {
         assertEquals(setOf("camada_fora"), HomeDrawDebug.ler("camada_fora", HomeDrawDebug.REDUCOES))
         assertEquals(emptySet<String>(), HomeDrawDebug.ler("camada_fora"))
-        assertEquals(setOf("apps_sem_banner", "apps_meia_altura"),
-            HomeDrawDebug.ler("apps_sem_banner,apps_meia_altura", HomeDrawDebug.REDUCOES))
-        assertEquals(emptySet<String>(), HomeDrawDebug.ler("apps_sem_esmaecer", HomeDrawDebug.REDUCOES))
     }
 
     /** As reduções da rolagem ◀▶ (10/12/2026) são reduções, não peças. */
@@ -55,10 +52,10 @@ class HomeDrawDebugTest {
         assertEquals(emptySet<String>(), HomeDrawDebug.ler("camada_nomes"))
     }
 
-    /** O recorte antigo de "Todos os apps" (10/12/2026) é uma redução, não uma peça. */
-    @Test fun recorteAntigoDosApps() {
-        assertEquals(setOf("apps_recorte_antigo"), HomeDrawDebug.ler("apps_recorte_antigo", HomeDrawDebug.REDUCOES))
-        assertEquals(emptySet<String>(), HomeDrawDebug.ler("apps_recorte_antigo"))
+    /** As reduções de "Todos os apps" (apps_*) saíram em 10/12/2026: chave antiga é ignorada. */
+    @Test fun reducoesDosAppsSairam() {
+        assertEquals(emptySet<String>(),
+            HomeDrawDebug.ler("apps_recorte_antigo,apps_sem_banner,apps_meia_altura", HomeDrawDebug.REDUCOES))
     }
 
     @Test fun subirCpuEReducao() {
