@@ -151,7 +151,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
   width:calc(var(--cw)*1.08*var(--u));height:calc(60*1.08*var(--u));transition:transform .25s var(--ease);box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.35)}
 
 /* Sofy: anda pela faixa acima da linha do mundo e mostra o destaque */
-.sofy{position:absolute;z-index:8;bottom:calc(154*var(--u));left:0;width:calc(96*var(--u));pointer-events:none;transition:transform 1.5s var(--ease),opacity .4s;will-change:transform}
+.sofy{position:absolute;z-index:8;bottom:calc(154*var(--u));left:0;width:calc(96*var(--u));pointer-events:none;transition:transform 1.5s var(--ease),opacity .4s,bottom .6s var(--ease);will-change:transform}
 .sofy.hide{opacity:0}
 .sofy .flip{transition:transform .35s var(--ease);transform-origin:50% 100%}
 .sofy svg{width:100%;overflow:visible;display:block;pointer-events:auto;cursor:pointer}
@@ -177,6 +177,37 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .armr{transform-box:fill-box;transform-origin:50% 12%;transition:transform .5s var(--ease)}
 .sofy.say .armr{transform:rotate(-125deg)}.sofy.walk .armr{transform:rotate(18deg)}
 .sofy .arml{transform-box:fill-box;transform-origin:50% 12%}.sofy.walk .arml{animation:armsw .36s ease-in-out infinite}
+/* dica de navegação (10/12, pedido do Paulo): Sofy à esquerda, de frente para os mundos; o braço aponta para o trilho dos mundos, depois para a barra de itens (2,4 s, uma vez) e fica no aceno. Quem anima é a Sofy, sem setas */
+@keyframes ptarm{0%{transform:rotate(0)}8%{transform:rotate(22deg)}20%{transform:rotate(-98deg)}27%{transform:rotate(-80deg)}33%{transform:rotate(-86deg)}42%,48%{transform:rotate(-82deg)}56%{transform:rotate(-14deg)}62%{transform:rotate(-34deg)}68%{transform:rotate(-24deg)}80%{transform:rotate(-27deg)}90%{transform:rotate(-138deg)}100%{transform:rotate(-125deg)}}
+@keyframes ptbody{0%{transform:none}7%{transform:scale(1.07,.88)}17%{transform:translateY(-16px) scale(.93,1.12) rotate(-3deg)}26%{transform:scale(1.1,.88) rotate(-6deg)}33%{transform:scale(.97,1.04) rotate(-5deg)}44%{transform:rotate(-6deg)}50%{transform:scale(1.05,.93)}56%{transform:translateY(-10px) scale(.95,1.08) rotate(3deg)}63%{transform:scale(1.08,.9) rotate(5deg)}72%{transform:rotate(4deg)}84%{transform:rotate(0)}92%{transform:scale(.97,1.05)}100%{transform:none}}
+@keyframes ptantl{0%{transform:rotate(0)}12%{transform:rotate(12deg)}20%{transform:rotate(-18deg)}30%{transform:rotate(10deg)}40%{transform:rotate(-6deg)}52%{transform:rotate(8deg)}62%{transform:rotate(-14deg)}72%{transform:rotate(8deg)}82%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+@keyframes ptantr{0%{transform:rotate(0)}14%{transform:rotate(-12deg)}24%{transform:rotate(16deg)}34%{transform:rotate(-9deg)}44%{transform:rotate(5deg)}56%{transform:rotate(-8deg)}66%{transform:rotate(14deg)}76%{transform:rotate(-7deg)}86%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+@media(min-width:700px){.sofy.navtip{bottom:calc(176*var(--u))}}
+/* celular (pedido do Paulo, 10/12): sem dica de navegação (deslizar já é óbvio); a Sofy vira a logo-menu no canto, se mexe de vez em quando (2,4 s, depois para) e ao tocar abre o menu */
+.mini{display:none;width:calc(42*var(--u));height:auto;flex:none;overflow:visible}
+.mini .body{transform-origin:60px 100px}.mini .arml,.mini .armr{transform-box:fill-box;transform-origin:50% 12%}.mini .mo{display:none}
+@keyframes mwave{0%{transform:rotate(0)}12%{transform:rotate(-140deg)}22%{transform:rotate(-105deg)}32%{transform:rotate(-142deg)}42%{transform:rotate(-105deg)}52%{transform:rotate(-142deg)}66%{transform:rotate(-118deg)}100%{transform:rotate(0)}}
+.mini.act .armr{animation:mwave 2.4s ease-in-out 1}.mini.act .body{animation:ptbody 2.4s ease-in-out 1}
+.mini.act .antl{animation:ptantl 2.4s ease-in-out 1}.mini.act .antr{animation:ptantr 2.4s ease-in-out 1}
+.mini.act .eye{animation:ptblink 2.4s ease-in-out 1}.mini.act .pup{animation:ptpup 2.4s ease-in-out 1}.mini.act .brow{animation:ptbrow 2.4s ease-in-out 1}
+.mini.act .mo{display:inline;animation:ptmouth 2.4s ease-in-out 1}.mini.act .mi{display:none}
+@media(max-width:699px){.bp .lm{display:none}.mini{display:block}.sofy{display:none}}
+@keyframes ptblink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+@keyframes ptpup{0%{transform:none}14%{transform:translate(-3px,0)}22%,46%{transform:translate(-4px,2px)}56%,82%{transform:translate(0,4px)}100%{transform:none}}
+@keyframes ptbrow{0%,100%{transform:none}12%,48%{transform:translateY(-3px)}60%,84%{transform:translateY(-3.5px)}}
+@keyframes ptmouth{0%{transform:scale(1)}10%{transform:scale(.8,.7)}22%{transform:scale(1.18,1.25)}44%{transform:scale(1.05,1.1)}56%{transform:scale(.9,.8)}66%{transform:scale(1.2,1.2)}100%{transform:scale(1)}}
+.eye{transform-box:fill-box;transform-origin:50% 55%}.brow{transform-box:fill-box}#mouth .mo{transform-box:fill-box;transform-origin:50% 0}
+#mouth .mo{display:none}.sofy.say #mouth .mo{display:inline}.sofy.say #mouth .mi{display:none}
+.sofy.say .brow{transform:translateY(-2px)}
+.sofy.point .eye{animation:ptblink 2.5s ease-in-out 1}
+.sofy.point .pup{animation:ptpup 2.5s ease-in-out 1}
+.sofy.point .brow{animation:ptbrow 2.5s ease-in-out 1}
+.sofy.point #mouth .mo{animation:ptmouth 2.5s ease-in-out 1}
+.sofy .pup{transition:transform .25s}
+.sofy.point .armr{animation:ptarm 2.5s ease-in-out 1}
+.sofy.point .body{animation:ptbody 2.5s ease-in-out 1}
+.sofy.point .antl{animation:ptantl 2.5s ease-in-out 1}.sofy.point .antr{animation:ptantr 2.5s ease-in-out 1}
+.sofy.point.say .bubble{transition-delay:.7s}/* primeiro a Sofy age, depois fala */
 /* ---------- telas simuladas (OK abre, Esc volta) ---------- */
 .screen{position:absolute;inset:0;z-index:4;background:rgba(18,18,18,.84);-webkit-backdrop-filter:blur(calc(28*var(--u)));backdrop-filter:blur(calc(28*var(--u)));padding:calc(88*var(--u)) calc(60*var(--u)) calc(40*var(--u));opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility 0s .28s;display:flex;flex-direction:column;gap:calc(22*var(--u));--tz:1;outline:none}
 .screen.on{opacity:1;visibility:visible;transition:opacity .28s var(--ease)}
@@ -315,22 +346,30 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
   <div class="screen" id="screen" role="dialog" aria-modal="true" aria-labelledby="scT" tabindex="-1"><div class="shead"><button class="sback" id="sback" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="scT"><i></i><span id="scTx"></span></h2></div><div class="sbody" id="sbody"></div></div>
   <div class="sheet" id="sheet" data-feat="features.html" data-plug="../plugins.html" data-help="../help.html?l=ro" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1"><div class="sheetp" id="sheetp"><div class="shh"><h2 id="shT"><i></i><span id="shTx"></span></h2><button class="shx" id="shx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="shb" id="shb"></div></div></div>
   <div class="nightf" aria-hidden="true"></div>
-<div class="sofy" id="sofy" aria-hidden="false">
+<div class="sofy navtip" id="sofy" aria-hidden="false">
   <div class="bubble" id="bubble" role="note"><button type="button" id="bubbleX" aria-label="Dismiss">×</button><b id="bt"></b><span id="bd"></span></div>
   <div class="flip" id="flip">
     <svg viewBox="-24 -16 168 132" role="img" aria-label="Sofaly, the mascot: a small TV shaped like a sofa">
       <g class="body">
-        <line x1="60" y1="36" x2="38" y2="6" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/>
-        <line x1="60" y1="36" x2="82" y2="6" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/>
+        <line class="ant antl" x1="60" y1="36" x2="38" y2="6" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/>
+        <line class="ant antr" x1="60" y1="36" x2="82" y2="6" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/>
         <path d="M51 47a9 9 0 0 1 18 0z" fill="#FF6A2B" transform="translate(0,-18)"/>
         <path class="fl" d="M12.5 92h12L17 108.8q-1 2.2-3.4 2.2h-2.2q-2.4 0-2.1-2.4z" fill="#FF6A2B"/>
         <path class="fr" d="M107.5 92h-12l7.5 16.8q1 2.2 3.4 2.2h2.2q2.4 0 2.1-2.4z" fill="#FF6A2B"/>
         <rect x="12" y="86" width="96" height="13.5" rx="5" fill="#FF6A2B"/>
         <rect x="23.75" y="35.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/>
-        <text x="60" y="67" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="22" fill="#FFF3E6" letter-spacing="2" id="eyes">• •</text>
-        <text x="60" y="82" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="12" fill="#FFF3E6" id="mouth">‿</text>
-        <rect class="arml" x="3.5" y="59" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/>
-        <rect class="armr" x="96" y="59" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/>
+        <g id="eyes">
+          <g class="eye eyel"><ellipse cx="46.5" cy="60" rx="8.6" ry="9.8" fill="#FFF8EF"/><g class="pup"><circle cx="46.5" cy="61" r="5.2" fill="#1E1E1E"/><circle cx="48.4" cy="58.4" r="1.9" fill="#fff"/></g></g>
+          <g class="eye eyer"><ellipse cx="73.5" cy="60" rx="8.6" ry="9.8" fill="#FFF8EF"/><g class="pup"><circle cx="73.5" cy="61" r="5.2" fill="#1E1E1E"/><circle cx="75.4" cy="58.4" r="1.9" fill="#fff"/></g></g>
+          <path class="brow browl" d="M38.5 47.5q8-4.2 16 0" fill="none" stroke="#FFF3E6" stroke-width="2.8" stroke-linecap="round"/>
+          <path class="brow browr" d="M65.5 47.5q8-4.2 16 0" fill="none" stroke="#FFF3E6" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+        <g id="mouth">
+          <path class="mi" d="M52 75q8 7 16 0" fill="none" stroke="#FFF3E6" stroke-width="3" stroke-linecap="round"/>
+          <g class="mo"><path d="M48 72.5h24q-.6 12.5-12 12.5t-12-12.5z" fill="#FFF8EF"/><path d="M54.5 82q5.5-4.2 11 0q-5.5 3.2-11 0z" fill="#FF6A2B"/><path d="M48 72.5h24" stroke="#1E1E1E" stroke-width=".8" fill="none"/></g>
+        </g>
+        <g class="arml"><rect x="3.5" y="59" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><circle cx="13.75" cy="100" r="10.5" fill="#FF6A2B"/></g>
+        <g class="armr"><rect x="96" y="59" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><circle cx="106.25" cy="100" r="10.5" fill="#FF6A2B"/></g>
       </g>
     </svg>
   </div>
@@ -503,27 +542,30 @@ function setIsland(k,instant){const apply=()=>{inn.innerHTML=islandHTML(k);isl.s
   if(instant||RM){apply();return}inn.classList.add('out');setTimeout(apply,160)}
 setInterval(()=>{const c=inn.querySelector('.clk');if(c)c.outerHTML=clock()},20000);
 /* ---------- Sofy ---------- */
-const sofy=$('sofy'),flip=$('flip');let sx=null,tour=true,walkT,navDone=false;/* 1ª fala = dica de como navegar (pedido do Paulo, 10/12), depois as falas de cada mundo */
+const sofy=$('sofy'),flip=$('flip');let sx=null,tour=true,walkT,ptT,navDone=false;/* 1ª fala = dica de como navegar (pedido do Paulo, 10/12), depois as falas de cada mundo */
 function place(k,instant){const w=W[k].sofy,vw=innerWidth,wd=sofy.offsetWidth;
-  const x=vw<700?vw-wd-10:Math.min(vw-wd-20,Math.max(vw*.80,w.x*vw-wd/2));
-  const dir=sx==null?1:(x>=sx?1:-1);clearTimeout(walkT);sofy.classList.remove('say');
+  const x=!navDone?(vw<700?8:Math.round(76*U)):vw<700?vw-wd-10:Math.min(vw-wd-20,Math.max(vw*.80,w.x*vw-wd/2));
+  const dir=!navDone?-1:(sx==null?1:(x>=sx?1:-1));clearTimeout(walkT);sofy.classList.remove('say');
   if(!navDone){$('bt').textContent=TX('navt');$('bd').textContent=TX(matchMedia('(hover:none)').matches?'navc':'navp')}else{const i=WK.indexOf(k)+1;$('bt').textContent=TX('s'+i+'t');$('bd').textContent=TX('s'+i+'d')}
   const bw=Math.min(215*U,vw*.8),cx=x+wd/2,left=Math.min(vw-bw/2-10,Math.max(bw/2+10,cx)),off=cx-left;
   const bub=$('bubble');bub.style.setProperty('--tail',(50+off/bw*100)+'%');bub.style.marginLeft=(-off)+'px';
-  if(instant||RM){sofy.style.transform='translateX('+x+'px)';sx=x;speak();return}
+  if(instant||RM){sofy.style.transform='translateX('+x+'px)';flip.style.transform='scaleX('+dir+')';sx=x;speak();return}
   flip.style.transform='scaleX('+dir+')';sofy.classList.add('walk');sofy.style.transform='translateX('+x+'px)';sx=x;
-  walkT=setTimeout(()=>{sofy.classList.remove('walk');flip.style.transform='scaleX(1)';speak()},1250)}
-function speak(){if(!tour||(innerWidth<700&&navDone))return;sofy.classList.add('say');$('eyes').textContent='^ ^';$('mouth').textContent='◡'}
-function quiet(){sofy.classList.remove('say');$('eyes').textContent='• •';$('mouth').textContent='‿'}
+  walkT=setTimeout(()=>{sofy.classList.remove('walk');flip.style.transform='scaleX('+(navDone?1:-1)+')';speak()},1250)}
+function speak(){if(!tour||innerWidth<700)return;clearTimeout(ptT);if(!navDone&&!RM){sofy.classList.remove('point');void sofy.offsetWidth;sofy.classList.add('point')}else sofy.classList.remove('point');sofy.classList.add('say')}
+function quiet(){clearTimeout(ptT);sofy.classList.remove('say','point');}
 $('bubbleX').addEventListener('click',quiet);
-sofy.querySelector('svg').addEventListener('click',()=>{if(sofy.classList.contains('say'))quiet();else{sofy.classList.add('say');$('eyes').textContent='^ ^';$('mouth').textContent='◡'}});
+sofy.querySelector('svg').addEventListener('click',()=>{if(sofy.classList.contains('say'))quiet();else sofy.classList.add('say')});
 
 function recolor(){const k=ORDER[cur];icons.forEach((e,i)=>e.style.setProperty('--c',wcol(ORDER[i])));document.querySelectorAll('.card').forEach(b=>b.style.setProperty('--c',wcol(k)));root.setProperty('--wc',wcol(k));$('center').style.setProperty('--wc',wcol(k))}
 
 $('sofyswitch').addEventListener('click',e=>{tour=!tour;e.currentTarget.setAttribute('aria-pressed',tour);sofy.classList.toggle('hide',!tour);if(tour)place(ORDER[cur],false);else quiet()});
 /* ---------- teclas, roda, toque (mesma lógica de HomeCruz.teclaFaixa/aplicar) ---------- */
 const REPETICAO_RAPIDA=4,SOM_A_CADA=3;
-function hideHint(){navDone=true}
+function hideHint(){navDone=true;sofy.classList.remove('navtip')}
+const mini=flip.querySelector('svg').cloneNode(true);mini.removeAttribute('role');mini.removeAttribute('aria-label');mini.setAttribute('aria-hidden','true');mini.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));mini.setAttribute('class','mini');$('bp').insertBefore(mini,$('bp').firstChild);
+function act(){if(RM||innerWidth>=700)return;mini.classList.remove('act');void mini.getBoundingClientRect();mini.classList.add('act');setTimeout(()=>mini.classList.remove('act'),2500)}
+setTimeout(act,1200);setInterval(act,9000);$('bp').addEventListener('click',act);
 function stepCard(d,repeat){const n=cards.length,ni=sel[cur]+d;
   if(ni<0||ni>=n){if(repeat===0)Snd.play('BORDA',cur);return}
   const rapida=repeat>=REPETICAO_RAPIDA;if(!rapida||repeat%SOM_A_CADA===0)Snd.play('ANDAR',cur);select(ni,d)}
