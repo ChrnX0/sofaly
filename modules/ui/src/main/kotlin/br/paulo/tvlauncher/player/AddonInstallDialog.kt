@@ -40,7 +40,7 @@ object AddonInstallDialog {
         // Endereço do painel: null quando o painel está desligado ou sem rede; aí só sobra digitar.
         HomeLan.panelUrl()?.let { end ->
             val qr = runCatching { QrCodigo.bitmap(end + "#addons", dp(200)) }.getOrNull()
-            if (qr != null) corpo.addView(ImageView(tela).apply { setImageBitmap(qr) },
+            if (qr != null) corpo.addView(ImageView(tela).apply { setImageBitmap(qr); importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO },
                 LinearLayout.LayoutParams(dp(200), dp(200)).apply { topMargin = dp(12) })
             corpo.addView(Estilo.texto(tela, Estilo.Papel.LEGENDA, tela.getString(R.string.ad_add_qr, end.removePrefix("http://").trimEnd('/'))).apply {
                 textSize = Estilo.Leitura.ITEM_DETALHE; gravity = Gravity.CENTER
