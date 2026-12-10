@@ -1701,3 +1701,13 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 @media (min-width: 1500px) and (min-height: 800px) {
   #abaAjustes .linha-hub { min-height: clamp(140px, 20vh, 240px); }
 }
+
+/* Painel UX v7 (10/12/2026): a Sofy enche a altura de verdade, em vez de depender de um número em vh.
+   Porquê: no painel real (v494668, 1920x1080) a v6 deixou a Sofy terminando em 649 px, com ~430 px vazios: com os cartões "Recados"/"O que a Sofy fez hoje" a altura fixa das portas não alcança o pé.
+   Para quê: as 3 portas (Diário, Observador, Confirmações) são o único destino da página; maiores = mais fáceis de acertar (Fitts) e sem vazio morto (Gestalt: fechamento). Sem texto novo (nada a traduzir).
+   Como: a aba vira coluna de altura da tela e a fileira de portas cresce para ocupar o que sobra, com teto de 460 px para não esticar demais. Telas baixas (< 800 px) rolam como antes. Relaciona-se com v4/v6. */
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaSofy:not([hidden]) { display: flex; flex-direction: column; min-height: calc(100vh - 96px); }
+  #abaSofy .portas-sofy { flex: 1 1 auto; max-height: 460px; align-items: stretch; }
+  #abaSofy .porta { min-height: 0; height: 100%; }
+}
