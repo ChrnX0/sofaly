@@ -207,7 +207,7 @@ object BackupNoturno {
                         app.getSystemService(AlarmManager::class.java)?.let { armar(it, app, de, tentativa + 1) }
                         Log.i(TAG, "TV em uso: backup adiado 30 min")
                     } else {
-                        registrar(app, false, app.getString(R.string.bn_em_uso))
+                        registrar(app, false, app.getString(R.string.bn_em_uso), BackupNoturnoRegras.motivoBus("em_uso"))
                         agendar(app)
                     }
                     return@execute
@@ -239,9 +239,9 @@ object BackupNoturno {
             // toda noite com "ligado" na tela. O dono define a senha de novo.
             if (temSenha(app)) {
                 prefs(app).edit().remove("senha_dados").remove("senha_iv").putBoolean("ligado", false).commit()
-                return registrar(app, false, app.getString(R.string.bn_keystore))
+                return registrar(app, false, app.getString(R.string.bn_keystore), BackupNoturnoRegras.motivoBus("keystore"))
             }
-            return registrar(app, false, app.getString(R.string.bn_sem_senha))
+            return registrar(app, false, app.getString(R.string.bn_sem_senha), BackupNoturnoRegras.motivoBus("sem_senha"))
         }
         val agora = System.currentTimeMillis()
         val nome = BackupNoturnoRegras.nomeDoDia(agora)
@@ -249,14 +249,14 @@ object BackupNoturno {
             BackupCompleto.exportar(app, senha).toByteArray(Charsets.UTF_8)
         } catch (e: Exception) {
             RegistroErros.gravar(app, "backup-noturno", e)   // aparece no Diagnóstico
-            return registrar(app, false, app.getString(R.string.bn_montar, ErroClaro.texto(app, e)))
+            return registrar(app, false, app.getString(R.string.bn_montar, ErroClaro.texto(app, e)), BackupNoturnoRegras.motivoBus("montar", erro = e))
         }
         // 1. Na TV (sempre). Temporário + renomear: queda de energia no meio não deixa arquivo pela metade com nome válido.
         try {
             gravarLocal(pasta(app), nome, bytes)
         } catch (e: Exception) {
             RegistroErros.gravar(app, "backup-noturno", e)
-            return registrar(app, false, app.getString(R.string.bn_gravar, ErroClaro.texto(app, e)))
+            return registrar(app, false, app.getString(R.string.bn_gravar, ErroClaro.texto(app, e)), BackupNoturnoRegras.motivoBus("gravar", erro = e))
         }
         // 1b. Ensaio da restauração (ideia 64): relê o arquivo DO DISCO, abre com a senha e confere se a restauração o
         // aceitaria, sem aplicar nada. Cópia que não abre não vai para fora (seria só mais uma cópia estragada).
@@ -266,7 +266,7 @@ object BackupNoturno {
         } catch (e: Exception) { EnsaioRestauracao.Resultado(false, e.javaClass.simpleName) }
         if (!ensaio.ok) {
             RegistroErros.gravar(app, "backup-noturno", IllegalStateException("ensaio: ${ensaio.motivo}"))
-            return registrar(app, false, app.getString(R.string.l51_ensaio_falhou, ensaio.motivo))
+            return registrar(app, false, app.getString(R.string.l51_ensaio_falhou, ensaio.motivo), BackupNoturnoRegras.motivoBus("ensaio", motivo = ensaio.motivo))
         }
         // 2. A cópia extra, se escolhida. Falhar aqui não apaga a da TV: o resultado diz "parcial".
         val destino = destino(app)
@@ -289,20 +289,20 @@ object BackupNoturno {
         } catch (e: Exception) {
             Log.w(TAG, "cópia extra falhou: ${e.javaClass.simpleName}")
             prefs(app).edit().putLong("ultimo_ok_em", agora).apply()   // a da TV valeu: não conta como "atrasado"
-            return registrar(app, false, app.getString(R.string.bn_parcial, rotuloDestino(app, destino), ErroClaro.texto(app, e)))
+            return registrar(app, false, app.getString(R.string.bn_parcial, rotuloDestino(app, destino), ErroClaro.texto(app, e)), BackupNoturnoRegras.motivoBus("parcial", destino, e))
         }
         return registrar(app, true, "ok: TV" + (extra?.let { " + $it" } ?: "") + " (${bytes.size / 1024} KB, " +
             app.getString(R.string.l51_ensaio_ok) + ")")
     }
 
     /** Guarda o resultado para a tela e põe no registro do painel (aba Registro), como as ações de lá. */
-    private fun registrar(app: Context, ok: Boolean, texto: String): String {
+    private fun registrar(app: Context, ok: Boolean, texto: String, motivo: String = ""): String {
         val agora = System.currentTimeMillis()
         val quando = java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.US).format(java.util.Date(agora))
         prefs(app).edit().putString("ultimo_texto", "$quando · $texto").apply { if (ok) putLong("ultimo_ok_em", agora) }.apply()
         runCatching { PainelArmazem.registrar(app, "TV", "backup noturno", texto) }
-        // Só o certo/errado: o texto pode ter o nome da pasta do NAS (dado da casa).
-        br.paulo.tvlauncher.observer.SofyBusTv.emit(app, br.paulo.tvlauncher.observer.SofyBus.Source.BACKUP, "night_backup", ok)
+        // O texto pode ter o nome da pasta do NAS (dado da casa): no barramento vai só o código de [motivo] (#1910).
+        br.paulo.tvlauncher.observer.SofyBusTv.emit(app, br.paulo.tvlauncher.observer.SofyBus.Source.BACKUP, "night_backup", ok, motivo)
         if (ok) Log.i(TAG, texto) else Log.w(TAG, texto)
         return texto
     }

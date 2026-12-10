@@ -137,4 +137,32 @@ object BackupNoturnoRegras {
         val i = opcoes.indexOf(atual)
         return opcoes[(i + 1) % opcoes.size]   // destino que sumiu (conta apagada): i = -1, volta ao começo
     }
+
+    // ---------------------------------------------------------------- motivo para a Sofy (#1910)
+
+    /**
+     * Porquê: o barramento da Sofy recebia só "night_backup falhou", sem detalhe, e o caso de reparo ficava aberto sem
+     * pista (o texto da tela pode ter o nome da pasta do NAS ou da conta, dado da casa, e não vai para o barramento).
+     * Para quê: o Observador e o diagnóstico sabem em que etapa e por que falhou, sem adivinhar.
+     * Como: só códigos fixos: etapa + tipo do destino + motivo de [ErroMotivo] (não o nome da classe, que o R8 troca,
+     * nem a mensagem, que pode ter caminho). Ex.: "parcial:pendrive:sem_destino", "montar:sem_espaco", "sem_senha".
+     */
+    fun motivoBus(etapa: String, destino: String? = null, erro: Throwable? = null, motivo: String? = null): String =
+        listOfNotNull(etapa, destino?.let { tipoDestino(it) },
+            erro?.let { br.paulo.tvlauncher.ErroMotivo.classificar(it).name.lowercase() },
+            motivo?.let { slug(it) }?.ifEmpty { null }).joinToString(":")
+
+    /** O tipo do destino sem o id da conta: "tv", "pendrive", "drive", "smb" ou "nuvem". */
+    fun tipoDestino(destino: String): String = when {
+        destino == PENDRIVE -> "pendrive"
+        destino == DRIVE -> "drive"
+        idSmb(destino) != null -> "smb"
+        idNuvem(destino) != null -> "nuvem"
+        else -> "tv"
+    }
+
+    /** Só a parte antes de ":" do motivo do ensaio ("arquivo estragado: <caminho>" vira "arquivo_estragado"), sem acento. */
+    private fun slug(s: String): String =
+        java.text.Normalizer.normalize(s.substringBefore(':'), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "").lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_').take(40)
 }

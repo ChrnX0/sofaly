@@ -203,4 +203,31 @@ class BackupNoturnoTest {
         assertEquals("nuvem:n1", Rg.proximoDestino("pendrive", ids, idsNuvem = listOf("n1")))
         assertEquals("n1", Rg.idNuvem("nuvem:n1")); assertNull(Rg.idNuvem("smb:n1")); assertNull(Rg.idNuvem("nuvem:"))
     }
+
+    // ---------------------------------------------------------------- motivo para a Sofy (#1910)
+
+    @Test fun motivoBusDizEtapaDestinoEMotivoSemNomeDaCasa() {
+        assertEquals("sem_senha", Rg.motivoBus("sem_senha"))
+        assertEquals("montar:sem_espaco", Rg.motivoBus("montar", erro = java.io.IOException("write failed: ENOSPC (No space left on device)")))
+        assertEquals("parcial:pendrive:sem_destino",
+            Rg.motivoBus("parcial", Rg.PENDRIVE, br.paulo.tvlauncher.ErroMotivo.SemDestino("pendrive ausente")))
+        // A conta do NAS e o nome da pasta nunca entram: só o tipo do destino e o motivo classificado.
+        val nas = Rg.motivoBus("parcial", Rg.destinoSmb("conta-123"), java.net.SocketTimeoutException("\\\\NAS-DA-CASA\\fotos"))
+        assertEquals("parcial:smb:sem_rede", nas)
+        assertFalse(nas.contains("NAS-DA-CASA") || nas.contains("conta-123"))
+        assertEquals("parcial:nuvem:inesperado", Rg.motivoBus("parcial", Rg.destinoNuvem("x"), IllegalStateException("?")))
+        assertEquals("parcial:drive:sem_permissao", Rg.motivoBus("parcial", Rg.DRIVE, SecurityException("negado")))
+        // Ensaio: só o começo do motivo, sem acento nem o caminho de dentro do arquivo.
+        assertEquals("ensaio:arquivo_estragado", Rg.motivoBus("ensaio", motivo = "arquivo estragado: files/x.json"))
+        assertEquals("ensaio:nao_abre_com_a_senha_guardada", Rg.motivoBus("ensaio", motivo = "não abre com a senha guardada"))
+        assertEquals("ensaio", Rg.motivoBus("ensaio", motivo = "   "))
+    }
+
+    @Test fun todaFalhaDoBackupNoturnoMandaMotivoParaASofy() {
+        val fonte = CodeSource.file("BackupNoturno.kt").readText()
+        val falhas = fonte.lines().filter { "registrar(app, false" in it }
+        assertTrue("achou as falhas", falhas.size >= 7)
+        falhas.forEach { assertTrue("sem motivo: ${it.trim()}", "motivoBus(" in it) }
+        assertTrue("o motivo chega ao barramento", Regex("""SofyBus\.Source\.BACKUP, "night_backup", ok, motivo\)""").containsMatchIn(fonte))
+    }
 }
