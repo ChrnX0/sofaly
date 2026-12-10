@@ -580,8 +580,16 @@ const PRATELEIRAS = new Map([
   ['system', 'Sistema'], ['other', 'Outros'],
 ]);
 
+/** Estado vazio/erro da aba Apps: o aviso vira cartão centralizado e aparece o botão "Tentar de novo" (alvo grande, Fitts). */
+function estadoApps(ligado) {
+  $('statusApps').classList.toggle('estado-vazio', ligado);
+  $('btnAppsTentar').hidden = !ligado;
+}
+$('btnAppsTentar').addEventListener('click', () => carregarApps());
+
 let usoHoje = {};
 async function carregarApps() {
+  estadoApps(false);
   mostrar($('statusApps'), 'Carregando…');
   try {
     chamar('GET', '/api/uso').then((u) => { usoHoje = u.minutos || {}; desenharApps(); }).catch(() => {});
@@ -590,6 +598,7 @@ async function carregarApps() {
     desenharApps();
   } catch (e) {
     mostrar($('statusApps'), 'Não consegui listar: ' + textoErro(e));
+    estadoApps(true);   // erro: cartão centralizado com o botão de tentar de novo (em vez de só uma linha cinza)
   }
 }
 
@@ -621,6 +630,7 @@ function desenharApps() {
   const filtrados = apps.filter((a) => visivelNaLista(a) &&
     (!termo || a.nome.toLowerCase().includes(termo) || a.pacote.toLowerCase().includes(termo)));
   mostrar($('statusApps'), filtrados.length ? '' : 'Nenhum app.');
+  estadoApps(!filtrados.length && !apps.length);   // lista vazia de verdade (a TV não devolveu app): mesmo cartão com o botão
   const sistema = apps.filter((a) => a.sistema).length;
   $('contagemApps').textContent = `${filtrados.length} de ${apps.length} apps na TV (${apps.length - sistema} instalados por você, ${sistema} do sistema)`;
   // Estudo do painel (PR 5): como na TV, os escondidos ficam numa prateleira à parte que só abre com o PIN, e os
