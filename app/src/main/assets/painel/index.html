@@ -202,6 +202,16 @@
           <button type="button" class="link" data-ir="sistema.cartaoComoATVEsta">Ver detalhes →</button>
         </div>
       </div>
+      <div class="cartao pedir-tv">
+        <h2>Pedir à TV</h2>
+        <form id="formComando" class="form-pasta" autocomplete="off">
+          <input id="campoComando" type="text" maxlength="200" enterkeyhint="send" placeholder="coloca na Globo, abre o YouTube…" aria-label="O que a TV deve fazer">
+          <button type="submit" class="botao-secundario">Pedir</button>
+        </form>
+        <p class="aviso-curto">Entende pedidos curtos: um canal, um app, um aviso em minutos ou desligar. Dá para ditar pelo microfone do teclado.</p>
+        <p id="statusComando" class="aviso" hidden></p>
+        <ul id="exemplosComando" hidden></ul>
+      </div>
       <div class="cartao heroi">
         <button type="button" class="miniatura" data-aba="controle" aria-label="Abrir o controle e a tela ao vivo"><img id="inicioMiniatura" alt="" hidden></button>
         <div class="heroi-texto">
@@ -225,10 +235,10 @@
       </div>
       <!-- Os mundos da cruz como PORTAS (regra 3): levam à página que já existe, não copiam ajuste. Cor = a do mundo. -->
       <nav class="portas" aria-label="Categorias da tela inicial">
-        <button type="button" class="porta mundo-watch" data-aba="tvfilmes"><span class="ponto" aria-hidden="true"></span><span class="t">Assistir</span><span class="s">TV e filmes</span></button>
-        <button type="button" class="porta mundo-listen" data-ir="tvfilmes.cartaoRadios"><span class="ponto" aria-hidden="true"></span><span class="t">Ouvir</span><span class="s">Rádios e podcasts</span></button>
-        <button type="button" class="porta mundo-play" data-aba="apps"><span class="ponto" aria-hidden="true"></span><span class="t">Jogar</span><span class="s">Jogos</span></button>
-        <button type="button" class="porta mundo-apps" data-aba="apps"><span class="ponto" aria-hidden="true"></span><span class="t">Apps</span><span class="s">Todos os apps</span></button>
+        <button type="button" class="porta mundo-watch" data-aba="tvfilmes"><span class="ponto" aria-hidden="true"></span><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg><span class="t">Assistir</span><span class="s">TV e filmes</span></button>
+        <button type="button" class="porta mundo-listen" data-ir="tvfilmes.cartaoRadios"><span class="ponto" aria-hidden="true"></span><svg class="i" aria-hidden="true"><use href="#i-fotos"/></svg><span class="t">Ouvir</span><span class="s">Rádios e podcasts</span></button>
+        <button type="button" class="porta mundo-play" data-aba="apps"><span class="ponto" aria-hidden="true"></span><svg class="i" aria-hidden="true"><use href="#i-controle"/></svg><span class="t">Jogar</span><span class="s">Jogos</span></button>
+        <button type="button" class="porta mundo-apps" data-aba="apps"><span class="ponto" aria-hidden="true"></span><svg class="i" aria-hidden="true"><use href="#i-apps"/></svg><span class="t">Apps</span><span class="s">Todos os apps</span></button>
       </nav>
       <!-- Seus atalhos (estudo do painel, regra 6): a estrela de qualquer bloco ou chave fixa aqui, com o interruptor. -->
       <div id="cartaoSeusAtalhos" class="cartao atalhos">
@@ -237,17 +247,7 @@
         <p id="vazioAtalhos" class="aviso-curto" hidden>Nenhum atalho fixado.</p>
         <p class="aviso-curto">Toque na estrela de qualquer ajuste para fixar aqui.</p>
       </div>
-      <div class="cartao">
-        <h2>Pedir à TV</h2>
-        <form id="formComando" class="form-pasta" autocomplete="off">
-          <input id="campoComando" type="text" maxlength="200" enterkeyhint="send" placeholder="coloca na Globo, abre o YouTube…" aria-label="O que a TV deve fazer">
-          <button type="submit" class="botao-secundario">Pedir</button>
-        </form>
-        <p class="aviso-curto">Entende pedidos curtos: um canal, um app, um aviso em minutos ou desligar. Dá para ditar pelo microfone do teclado.</p>
-        <p id="statusComando" class="aviso" hidden></p>
-        <ul id="exemplosComando" hidden></ul>
-      </div>
-      <div class="cartao">
+      <div class="cartao usados-hoje">
         <h2>Mais usados hoje</h2>
         <div id="inicioUso" class="lista-uso"><p class="aviso">Lendo…</p></div>
         <button type="button" class="link" data-aba="apps">Todos os apps →</button>
