@@ -59,6 +59,13 @@ class HomeDrawDebugTest {
     }
 
     /** O período do home_quadros (10/12/2026): 5 s sem pedido, sempre entre 1 e 30. */
+    @Test fun fundoMenorEReducao() {
+        assertEquals(setOf("fundo_metade", "fundo_quarto"), HomeDrawDebug.ler("fundo_metade,fundo_quarto", HomeDrawDebug.REDUCOES))
+        assertEquals(1, HomeDrawDebug.divisorDoFundo(emptySet()))
+        assertEquals(2, HomeDrawDebug.divisorDoFundo(setOf("fundo_metade")))
+        assertEquals(4, HomeDrawDebug.divisorDoFundo(setOf("fundo_metade", "fundo_quarto")))
+    }
+
     @Test fun periodoDoCensoDeQuadros() {
         assertEquals(5, HomeFrameCensus.segundos(null))
         assertEquals(1, HomeFrameCensus.segundos(0))

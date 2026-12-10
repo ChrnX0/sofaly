@@ -100,11 +100,18 @@ object HomeDrawDebug {
      *   própria ferramenta que criou um laço (ela punha INVISIBLE, a ilha devolvia GONE: um layout por quadro, sem fim).
      *   Com quadros sem parar a CPU não desce de frequência entre as trocas, e o trace de 07/12 já mostrava a RenderThread
      *   61% do tempo em 1 GHz ou menos. Mesma cara; mede se a frequência é o que falta.
+     *
+     * - fundo_metade / fundo_quarto (10/12/2026): o PhotoBackground lê a foto com inSampleSize 2 (800x450) ou 4 (400x225)
+     *   e faz a pronta (foto + véus) nesse tamanho; a placa estica para a tela. Cada quadro da troca copia a tela cheia
+     *   a partir dessa textura: com 1/4 ou 1/16 dos pixels lidos, mede se a banda de memória da GPU pesa no quadro.
+     *   Muda a cara (foto mais macia, sob o véu escuro); o quarto só para ver a curva.
      */
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora",
-        "sem_paralaxe", "capa_sem_zoom", "camada_nomes", "subir_cpu")   // fundo_opaco virou padrão (04/12/2026)
+        "sem_paralaxe", "capa_sem_zoom", "camada_nomes", "subir_cpu",
+        "fundo_metade", "fundo_quarto")   // fundo_opaco virou padrão (04/12/2026)
 
-    private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom", "subir_cpu")
+    private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom", "subir_cpu",
+        "fundo_metade", "fundo_quarto")
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
@@ -114,6 +121,9 @@ object HomeDrawDebug {
 
     @Volatile var reducoes: Set<String> = emptySet()
         private set
+
+    /** Quanto o PhotoBackground divide a foto ao ler (fundo_metade = 2, fundo_quarto = 4; nenhuma = 1). Puro. */
+    fun divisorDoFundo(r: Set<String> = reducoes): Int = when { "fundo_quarto" in r -> 4; "fundo_metade" in r -> 2; else -> 1 }
 
     /** A HOME aberta se refaz quando a lista muda (MainActivity põe aqui o recriar dela). */
     @Volatile var aoMudar: (() -> Unit)? = null

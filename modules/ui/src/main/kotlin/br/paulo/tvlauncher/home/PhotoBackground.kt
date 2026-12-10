@@ -48,7 +48,10 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
         val pedida = mostrada
         val asset = pedida?.asset ?: return
         emSegundoPlano {
-            val b = runCatching { context.assets.open(asset).use { Images.decodeStream("home/PhotoBackground", it, null, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.RGB_565 }) } }.getOrNull()
+            val b = runCatching { context.assets.open(asset).use { Images.decodeStream("home/PhotoBackground", it, null, BitmapFactory.Options().apply {
+                inPreferredConfig = Bitmap.Config.RGB_565
+                inSampleSize = HomeDrawDebug.divisorDoFundo()   // A/B fundo_metade/fundo_quarto; 1 = foto inteira
+            }) } }.getOrNull()
             post {
                 // Duas leituras podem correr juntas (no descanso o fundo usa várias linhas): uma foto que já não é a
                 // pedida chega e é descartada, senão a de antes podia ficar na tela com [mostrada] dizendo outra.
