@@ -71,7 +71,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 @keyframes drift{from{translate:-1% .4%}to{translate:1% -.6%}}
 @media (prefers-reduced-motion:reduce){.bg{animation:none}}
 .tint{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 100%,var(--tint),transparent 62%);transition:background 1s var(--ease)}
-.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.30),rgba(18,18,18,.18) 38%,rgba(18,18,18,.55) 66%,rgba(18,18,18,.92))}
+.veil{position:absolute;inset:0;background:radial-gradient(ellipse 48% 34% at 50% 38%,rgba(14,14,16,.62),rgba(14,14,16,.34) 55%,transparent 100%),linear-gradient(180deg,rgba(18,18,18,.30),rgba(18,18,18,.18) 38%,rgba(18,18,18,.55) 66%,rgba(18,18,18,.92))}
 
 /* ilha: centrada no alto, cresce igual dos dois lados */
 .island{position:absolute;left:50%;top:calc(22*var(--u));height:calc(40*var(--u));transform:translateX(-50%);border-radius:999px;
