@@ -3929,11 +3929,16 @@ async function sofyIa() {
       $('sofyIaModeloRevisao').value = d.model_review || '';
       const b = d.backup || {};
       $('sofyIa2Provedor').value = b.provider || ''; $('sofyIa2Base').value = b.base || ''; $('sofyIa2Modelo').value = b.model || '';
-      // Gasto do mês na chave do dono (tokens contados pela própria resposta da IA) e o teto que ele escolheu.
-      const mil = (n) => Math.round((n || 0) / 1000);
-      $('sofyIaTeto').value = String(mil(d.budget_tokens));
-      $('sofyIaUso').textContent = mil(d.month_tokens) + ' / ' + (d.budget_tokens ? mil(d.budget_tokens) : '∞');
+      // Gasto do mês na chave do dono (em dólares: tokens da resposta da IA vezes o preço do modelo) e o teto que ele escolheu.
+      const usd = (n) => 'US$ ' + (n || 0).toFixed(2);
+      $('sofyIaTeto').value = String(d.budget_usd == null ? 20 : d.budget_usd);
+      $('sofyIaUso').textContent = usd(d.month_usd) + ' / ' + (d.budget_usd ? usd(d.budget_usd) : '∞');
       $('sofyIaUsoLinha').hidden = !d.provider;
+      // Aos 80% a Sofy usa só o modelo barato; aos 100% ela para até o dia 1.
+      const modo = $('sofyIaModo');
+      modo.textContent = d.mode === 'stopped' ? 'Teto do mês atingido: a Sofy parou de perguntar à IA até o dia 1.'
+        : d.mode === 'cheap' ? 'Já gasto 80% do teto: a Sofy usa só o modelo barato até o dia 1.' : '';
+      modo.hidden = !modo.textContent;
     } catch (e) { $('cartaoSofyIa').hidden = true; return; }
     mostrar();
     prov.addEventListener('change', mostrar);
@@ -3954,7 +3959,10 @@ async function sofyIa() {
       catch (e) { dizer2(textoErro(e)); }
     });
     $('sofyIaSalvar').addEventListener('click', async () => {
-      const corpo = { provider: prov.value, base: base.value, model: modelo.value, model_review: $('sofyIaModeloRevisao').value, budget_tokens: Math.max(0, parseInt($('sofyIaTeto').value || '0', 10) || 0) * 1000 };
+      const corpo = { provider: prov.value, base: base.value, model: modelo.value, model_review: $('sofyIaModeloRevisao').value };
+      // Campo vazio = manter o teto de agora (não vale como "sem teto"; para isso, escreva 0).
+      const teto = $('sofyIaTeto').value.trim().replace(',', '.');
+      if (teto !== '') corpo.budget_usd = Math.max(0, parseFloat(teto) || 0);
       if (chave.value) corpo.key = chave.value;
       try { await chamar('POST', '/api/sofy/ai', corpo); chave.value = ''; dizer('Salvo.'); } catch (e) { dizer(textoErro(e)); }
     });

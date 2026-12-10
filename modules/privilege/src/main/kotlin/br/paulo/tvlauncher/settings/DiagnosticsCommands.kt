@@ -66,8 +66,10 @@ internal object DiagnosticsCommands {
         // A IA do dono: `sofy_ai` = o estado (sem a chave); `sofy_ai --es provider claude|openai|perplexity|gemini|groq|
         // openrouter|custom [--es base http://192.168.x.x:11434/v1] [--es model nome] [--es key CHAVE]` grava; `sofy_ai_test` testa.
         "sofy_ai" -> {
-            // --el budget N: teto do mês em tokens (0 = sem teto).
-            if (i.hasExtra("budget")) br.paulo.tvlauncher.observer.SofyAi.setBudget(ctx, i.getLongExtra("budget", br.paulo.tvlauncher.observer.SofyAi.DEFAULT_BUDGET))
+            // --es budget_usd 20: teto do mês em dólares (0 = sem teto; vazio ou ilegível = o de fábrica, US$ 20).
+            if (i.hasExtra("budget_usd")) br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(ctx,
+                i.getStringExtra("budget_usd")?.trim()?.replace(',', '.')?.toDoubleOrNull()?.let { Math.round(it.coerceIn(0.0, 100_000.0) * 100) }
+                    ?: br.paulo.tvlauncher.observer.SofyAi.DEFAULT_BUDGET_CENTS)
             // --ez backup true: grava a IA RESERVA; --es model_review nome: modelo da revisão das telas.
             val slot = if (i.getBooleanExtra("backup", false)) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
             if (i.hasExtra("provider")) br.paulo.tvlauncher.observer.SofyAi.save(ctx, i.getStringExtra("provider"), i.getStringExtra("base"), i.getStringExtra("model"), i.getStringExtra("key"), slot, i.getStringExtra("model_review"))
