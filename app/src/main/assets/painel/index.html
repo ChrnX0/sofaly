@@ -795,9 +795,7 @@
       </div>
       <div class="cartao" id="cartaoCuidar">
         <h2>Cuidar de longe</h2>
-        <p class="aviso">Avisos no celular de quem cuida de quem mora com esta TV: pedido de ajuda (segurar uma tecla 3 s, com a foto da tela),
-          lembrete não confirmado e TV que não ligou até a hora de costume. Desligado de fábrica: só liga quando quem mora aí aceitar na própria TV,
-          pelo controle. Antes, instale o painel no celular de quem cuida e ligue "Receber avisos aqui" (cartão mais abaixo, nesta aba).</p>
+        <p class="aviso">Avisos no celular de quem cuida de quem mora com esta TV: pedido de ajuda (segurar uma tecla 3 s, com a foto da tela), lembrete não confirmado e TV que não ligou até a hora de costume. Desligado de fábrica: só liga quando quem mora aí aceitar na própria TV, pelo controle.</p>
         <p id="estadoCuidar" class="aviso-curto"></p>
         <div class="barra-acoes">
           <input id="nomeCuidar" type="text" maxlength="30" placeholder="Nome de quem recebe (ex.: Ana)" aria-label="Nome de quem recebe">
@@ -829,8 +827,7 @@
       </div>
       <div id="cartaoAvisosNoCelular" class="cartao">
         <h2>Avisos no celular</h2>
-        <p class="aviso">A TV avisa no celular: lembrete de jogo, alarme perdido, TV ligada de madrugada, erro, pedido de ajuda. Funciona com o
-          painel aberto pelo endereço https (Tailscale, porta 8443) e o Chrome do Android. O aviso sai cifrado da TV.</p>
+        <p class="aviso">A TV avisa no celular: lembrete de jogo, alarme perdido, TV ligada de madrugada, erro, pedido de ajuda. Funciona com o painel aberto pelo endereço https (Tailscale, porta 8443) e o Chrome do Android.</p>
         <div class="barra-acoes">
           <input id="nomeAvisos" type="text" maxlength="40" placeholder="Nome deste celular" aria-label="Nome deste celular">
           <button type="button" class="botao-primario" id="btnAvisosInscrever">Receber avisos aqui</button>
@@ -999,7 +996,7 @@
       </div>
       <div id="cartaoCelularMic" class="cartao">
         <h2>Microfone na TV</h2>
-        <p class="aviso">Sua voz sai no som da TV, por cima do que estiver tocando: para dar um recado, ler em voz alta ou cantar junto. Fale com o celular perto da boca e deixe o volume da TV moderado. Se assobiar ou tiver eco, baixe o Volume da voz.</p>
+        <p class="aviso">Sua voz sai no som da TV, por cima do que estiver tocando: para dar um recado, ler em voz alta ou cantar junto. Fale com o celular perto da boca e deixe o volume da TV moderado.</p>
         <label class="aviso-curto" for="micGanho">Volume da voz</label>
         <input id="micGanho" type="range" min="0.5" max="2.5" step="0.1" value="1.2">
         <div class="barra-acoes">
@@ -1027,8 +1024,7 @@
       </div>
       <div class="cartao" id="cartaoCasa">
         <h2>Casa (Home Assistant)</h2>
-        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui e na TV (Configurações › Casa e acesso remoto) e pelo
-          Claude. Ela também aparece lá como sensor (ligada/dormindo, app aberto). O token fica cifrado na TV. Configurar pede o PIN.</p>
+        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui e na TV (Configurações › Casa e acesso remoto) e pelo Claude. O token fica cifrado na TV. Configurar pede o PIN.</p>
         <div id="listaCasa" class="lista-registro"></div>
         <form id="formCasa" autocomplete="off">
           <input id="casaEndereco" type="text" maxlength="300" placeholder="Endereço (ex.: http://192.168.1.10:8123)" aria-label="Endereço do Home Assistant">
@@ -1081,8 +1077,7 @@
       </div>
       <div class="cartao" id="cartaoTime">
         <h2>Meu time e lembretes</h2>
-        <p class="aviso">Palavras separadas por vírgula ("Flamengo, Fórmula 1"). Todo programa do guia com uma delas no título vira lembrete:
-          a TV avisa 2 min antes. No guia em grade da TV, OK num programa futuro abre o menu: Lembrar, Ligar sozinho ou Gravar.</p>
+        <p class="aviso">Palavras separadas por vírgula ("Flamengo, Fórmula 1"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes.</p>
         <div class="barra-acoes">
           <input id="palavrasMeuTime" type="text" maxlength="400" placeholder="Flamengo, Fórmula 1" aria-label="Palavras do Meu time">
           <button type="button" class="botao-secundario" id="btnPalavrasMeuTime">Salvar</button>
@@ -1134,9 +1129,7 @@
       </div>
       <div id="cartaoOutrasPessoas" class="cartao">
         <h2>Acesso de outras pessoas</h2>
-        <p class="aviso">Mande um convite em vez do PIN. Família: controle remoto, abrir apps, recados e fotos, até você revogar.
-          Visita de um dia: só o controle remoto e abrir apps, e o convite vence em 24 horas. Nenhum dos dois mexe em
-          configurações, backup ou apps instalados.</p>
+        <p class="aviso">Família: controle remoto, abrir apps, recados e fotos, até você revogar. Visita de um dia: só o controle remoto e abrir apps, e o convite vence em 24 horas. Nenhum dos dois mexe em configurações, backup ou apps instalados.</p>
         <div class="barra-acoes">
           <button type="button" class="botao-secundario" id="btnConviteFamilia">Convite para a família</button>
           <button type="button" class="botao-secundario" id="btnConviteVisita">Convite de um dia (visita)</button>
@@ -1185,8 +1178,7 @@
       </div>
       <div id="cartaoClaudePelaInternetMCP" class="cartao">
         <h2>Claude pela internet (MCP)</h2>
-        <p class="aviso">Claude, ChatGPT e outras IAs controlam a TV: controle remoto, abrir apps e links, instalar APK,
-          despertadores, avisos, arquivos e shell. O que pede OK no controle segue as Confirmações. O login é este mesmo PIN, ou a conta Google, se ligada abaixo. O painel não fica na internet: só o MCP.</p>
+        <p class="aviso">Claude, ChatGPT e outras IAs controlam a TV: controle remoto, abrir apps e links, instalar APK, despertadores, avisos, arquivos e shell. O que pede OK no controle segue as Confirmações. O login é este mesmo PIN, ou a conta Google, se ligada abaixo.</p>
         <p id="estadoMcp" class="aviso"></p>
         <label><input id="chkMcpLigado" type="checkbox"> Ligar o acesso pelo Claude</label>
       </div>
@@ -1269,8 +1261,7 @@
       </div>
       <div id="cartaoRecadoPorLink" class="cartao">
         <h2>Recado por link</h2>
-        <p class="aviso">Com a chave ligada, um link secreto recebe recados (POST com JSON) do Home Assistant, dos Atalhos do iPhone ou de
-          apps feitos para o TvOverlay. Gerar um link novo invalida o anterior e pede o PIN. O link só aparece agora: guarde-o.</p>
+        <p class="aviso">Com a chave ligada, um link secreto recebe recados (POST com JSON) do Home Assistant, dos Atalhos do iPhone ou de apps feitos para o TvOverlay. O link só aparece agora: guarde-o.</p>
         <button type="button" class="botao-secundario" id="btnRecadoLink">Gerar link novo</button>
         <pre id="saidaRecadoLink" class="saida-extras" hidden></pre>
       </div>
@@ -1433,10 +1424,7 @@
       </div>
       <div id="cartaoBackupCompletoCifrado" class="cartao">
         <h2>Backup completo (cifrado)</h2>
-        <p class="aviso">Tudo o que o backup acima leva e mais: contas de TV ao vivo, chave do UniFi, PIN do painel, controle
-          parental, o Tailscale (a TV volta com o mesmo endereço) e os logins do Claude e dos outros apps no conector. Sai
-          trancado com a senha abaixo: guarde-a, porque sem ela o arquivo não abre. Contas Google, Wi-Fi e logins de outros
-          apps (Netflix, YouTube) o Android não deixa copiar.</p>
+        <p class="aviso">Tudo o que o backup acima leva e mais: contas de TV ao vivo, chave do UniFi, PIN do painel, controle parental, o Tailscale (a TV volta com o mesmo endereço) e os logins do Claude e dos outros apps no conector. Sai trancado com a senha abaixo: guarde-a, porque sem ela o arquivo não abre.</p>
         <input id="senhaBackupCompleto" aria-label="senha do backup (12 ou mais caracteres)" type="password" minlength="12" maxlength="128" autocomplete="new-password"
                placeholder="senha do backup (12 ou mais caracteres)">
         <button type="button" class="botao-primario" id="btnBaixarCompleto">Baixar backup completo</button>
@@ -1486,9 +1474,7 @@
       </div>
       <div id="cartaoBackupNoturnoCifrado" class="cartao">
         <h2>Backup noturno cifrado</h2>
-        <p class="aviso">Toda noite, com a TV parada, ela guarda um backup completo trancado com a senha abaixo (ficam as 7
-          últimas cópias) e, se quiser, uma cópia extra no pendrive ou numa pasta da rede. Anote a senha: sem ela as cópias
-          não abrem. Trocar a senha ou a cópia extra pede o PIN de novo.</p>
+        <p class="aviso">Toda noite, com a TV parada, ela guarda um backup completo trancado com a senha abaixo (ficam as 7 últimas cópias) e, se quiser, uma cópia extra no pendrive ou numa pasta da rede. Anote a senha: sem ela as cópias não abrem.</p>
         <p id="estadoNoturno" class="aviso-curto"></p>
         <label><input id="chkNoturnoLigado" type="checkbox"> Fazer o backup toda noite</label>
         <p class="aviso">Horário: <input id="horaNoturno" type="time" aria-label="Horário do backup noturno"></p>
