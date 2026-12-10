@@ -55,7 +55,9 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private val trilho = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
     private var trilhoDe: List<CruzLogica.Categoria> = emptyList()
     companion object {
-        const val TRILHO_ICONE = 16f; const val TRILHO_VAO = 6f; const val TRILHO_OUTROS = 0.75f
+        // 10/12/2026 (Paulo, proposta B só nos tamanhos): ícone 16→24 dp (visível 12→18 com TRILHO_OUTROS); passo continua 22 dp (24 - 2),
+        // então o trilho ocupa a mesma altura e o vão do escolhido segue na linha. Cores, alfa, voo e andar não mudaram.
+        const val TRILHO_ICONE = 24f; const val TRILHO_VAO = -2f; const val TRILHO_OUTROS = 0.75f
         const val ROTULO_SP = 11f          // nome dentro do card
         const val ICONE_SO = 0.5f          // card nosso com a pele do tema: só o ícone, como o das Fileiras (RowsLayer: cardH * 0.5)
         const val ICONE_LADO = 0.34f       // card nosso: ícone ao lado do nome (fração da altura; 0.42 até a pele de 28/11/2026)
