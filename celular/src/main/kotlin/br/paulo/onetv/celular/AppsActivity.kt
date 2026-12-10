@@ -100,7 +100,13 @@ class AppsActivity : Activity() {
     private var abriuPainel = false
     // Só com a tela na frente: o 401 pode chegar depois de a pessoa sair, e o PIN abriria por cima de outro app (caça 09/12/2026).
     private var ativo = false
-    override fun onResume() { super.onResume(); abriuPainel = false; ativo = true }
+    override fun onResume() {
+        super.onResume(); abriuPainel = false; ativo = true
+        // Caça 10/12/2026: voltar do PIN (ou de uma TV fora do ar) deixava a lista vazia com "Entre no painel" na tela.
+        if (jaCarregou && todos.isEmpty()) { situacao.text = getString(R.string.cel_apps_carregando); carregar() }
+        jaCarregou = true
+    }
+    private var jaCarregou = false
     override fun onPause() { ativo = false; super.onPause() }
     private fun entrar(): String {
         if (!abriuPainel && ativo && !isFinishing) {

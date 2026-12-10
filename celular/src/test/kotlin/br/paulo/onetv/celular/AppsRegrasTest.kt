@@ -47,4 +47,11 @@ class AppsRegrasTest {
         assertTrue(pastas.size >= 15)
         for (p in pastas) { val t = File(p, "strings.xml").readText(); for (c in chaves) assertTrue("${p.name} sem $c", "name=\"$c\"" in t) }
     }
+
+    @Test fun voltarComListaVaziaCarregaDeNovo() {
+        val raiz = listOf(java.io.File(".."), java.io.File(".")).first { java.io.File(it, "celular/src/main/kotlin").isDirectory }
+        val f = java.io.File(raiz, "celular/src/main/kotlin/br/paulo/onetv/celular/AppsActivity.kt").readText()
+        val r = f.substring(f.indexOf("override fun onResume("), f.indexOf("override fun onPause("))
+        org.junit.Assert.assertTrue(r.contains("todos.isEmpty()") && r.contains("carregar()"))
+    }
 }
