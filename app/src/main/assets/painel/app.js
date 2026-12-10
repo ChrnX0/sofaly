@@ -607,6 +607,22 @@ async function carregarApps() {
  * Na TV (v11): o estado de agora em cada porta, com as MESMAS frases que a página de dentro já mostra (e que já estão
  * nas 26 línguas): a contagem de apps (contagemApps) e o espaço livre (espacoArquivos). Falhou = a linha fica vazia e some.
  */
+/** Prévia visual nas portas da Na TV (v12, só tela alta; zero texto novo): até 8 ícones dos apps que a pessoa instalou e a barra de espaço livre (a mesma conta do texto ao lado). */
+function desenharPreviaApps(lista) {
+  const alvo = $('previaNatvApps');
+  if (!alvo) return;
+  alvo.replaceChildren(...lista.filter((a) => !a.sistema).slice(0, 8).map((a) => {
+    const img = document.createElement('img');
+    img.alt = ''; img.loading = 'lazy'; img.src = '/api/apps/' + encodeURIComponent(a.pacote) + '/icone';
+    img.onerror = () => { img.style.visibility = 'hidden'; };
+    return img;
+  }));
+}
+function desenharPreviaEspaco(livre, total) {
+  const usado = $('previaNatvArquivosUsado');
+  if (!usado || !total) return;
+  usado.style.width = Math.max(2, Math.min(100, Math.round(100 * livre / total))) + '%';
+}
 let estadoNatvEm = 0;
 function carregarEstadoNaTv() {
   if (Date.now() - estadoNatvEm < 30000) return;
@@ -615,9 +631,11 @@ function carregarEstadoNaTv() {
     const sistema = r.apps.filter((a) => a.sistema).length;
     // Mesmo critério da lista de Apps com "mostrar sistema" desligado (visivelNaLista): o primeiro número é o que a lista mostra.
     const mostrados = r.apps.filter((a) => !a.sistema || a.abrivel || a.oculto).length;
+    desenharPreviaApps(r.apps);
     estadoDaPorta('estadoNatvApps', [`${mostrados} de ${r.apps.length} apps na TV (${r.apps.length - sistema} instalados por você, ${sistema} do sistema)`], 'ok');
   }).catch(() => {});
   chamar('GET', '/api/arquivos?caminho=').then((r) => {
+    desenharPreviaEspaco(r.livre, r.total);
     estadoDaPorta('estadoNatvArquivos', [`Livre na TV: ${tamanhoLegivel(r.livre)} de ${tamanhoLegivel(r.total)}`], 'ok');
   }).catch(() => {});
 }

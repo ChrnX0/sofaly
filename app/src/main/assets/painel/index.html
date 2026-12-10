@@ -378,9 +378,9 @@
     <section id="abaNatv" class="painel-aba hub" hidden>
       <h1 class="titulo-pagina">Na TV</h1>
       <div class="lista-hub">
-        <button type="button" class="linha-hub" data-aba="apps"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-apps"/></svg></span><span class="txt"><span class="t">Apps</span><span class="s">Abrir, esconder, parar e desinstalar</span><span class="porta-estado" id="estadoNatvApps" aria-live="polite"></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+        <button type="button" class="linha-hub" data-aba="apps"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-apps"/></svg></span><span class="txt"><span class="t">Apps</span><span class="s">Abrir, esconder, parar e desinstalar</span><span class="porta-estado" id="estadoNatvApps" aria-live="polite"></span><span class="previa-icones" id="previaNatvApps" aria-hidden="true"></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
         <button type="button" class="linha-hub" data-aba="loja"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-loja"/></svg></span><span class="txt"><span class="t">Instalar apps</span><span class="s">APK do computador, loja curada e projetos do GitHub</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
-        <button type="button" class="linha-hub" data-aba="arquivos"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-arquivos"/></svg></span><span class="txt"><span class="t">Arquivos</span><span class="s">Pastas da TV, pendrive, enviar e baixar</span><span class="porta-estado" id="estadoNatvArquivos" aria-live="polite"></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+        <button type="button" class="linha-hub" data-aba="arquivos"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-arquivos"/></svg></span><span class="txt"><span class="t">Arquivos</span><span class="s">Pastas da TV, pendrive, enviar e baixar</span><span class="porta-estado" id="estadoNatvArquivos" aria-live="polite"></span><span class="previa-barra" id="previaNatvArquivos" aria-hidden="true"><span id="previaNatvArquivosUsado"></span></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
       </div>
     </section>
 
@@ -411,6 +411,10 @@
         <button type="button" class="porta neutra" data-ir="sistema.cartaoObservador"><span class="porta-icone" aria-hidden="true"><svg class="i"><use href="#i-saude"/></svg></span><span class="porta-estado" id="estadoPortaObservador" aria-live="polite"></span><span class="t">Observador</span><span class="s">O que ela vigia e o normal da casa</span><span class="porta-seta" aria-hidden="true"><svg class="i"><use href="#i-seguinte"/></svg></span></button>
         <button type="button" class="porta neutra" data-ir="avancado.cartaoConfirmacoes"><span class="porta-icone" aria-hidden="true"><svg class="i"><use href="#i-acessos"/></svg></span><span class="porta-estado" id="estadoPortaConfirmacoes" aria-live="polite"></span><span class="t">Confirmações</span><span class="s">O que ela faz sem perguntar</span><span class="porta-seta" aria-hidden="true"><svg class="i"><use href="#i-seguinte"/></svg></span></button>
       </nav>
+      <div id="cartaoDiarioRecente" class="cartao" hidden>
+        <h2><button type="button" class="titulo-link" data-ir="sistema.cartaoDiarioDaTV">Diário da TV<svg class="i" aria-hidden="true"><use href="#i-seguinte"/></svg></button></h2>
+        <ul id="listaDiarioRecente" class="lista-diario"></ul>
+      </div>
     </section>
 
     <section id="abaApps" class="painel-aba" hidden>

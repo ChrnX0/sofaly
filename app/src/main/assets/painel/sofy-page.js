@@ -168,6 +168,7 @@ async function carregarEstadoDasPortas(observador) {
   try {
     const d = await chamar('GET', '/api/extras/diario-tv');
     const itens = (d.itens || []).slice().sort((a, b) => new Date(b.quando) - new Date(a.quando));
+    desenharDiarioRecente(itens);
     if (!itens.length) estadoDaPorta('estadoPortaDiario', ['Nada no diário ainda.'], '');
     else {
       const quando = new Date(itens[0].quando).toLocaleString(localPainel(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -185,6 +186,22 @@ async function carregarEstadoDasPortas(observador) {
       estadoDaPorta('estadoPortaConfirmacoes', usados, usados.length === 1 && c.acoes[0].modo === 'perguntar' ? 'ok' : '');
     }
   } catch (e) { estadoDaPorta('estadoPortaConfirmacoes', [], ''); }
+}
+
+/** As últimas entradas do diário, logo abaixo das portas (v12): a tela alta tinha ~400 px vazios; aqui a pessoa vê o que a
+ *  TV fez por último sem abrir o diário. Mesma fonte e mesmos textos da porta; sem entrada, o cartão some. */
+function desenharDiarioRecente(itens) {
+  const cartao = $('cartaoDiarioRecente');
+  if (!cartao) return;
+  cartao.hidden = !itens.length;
+  $('listaDiarioRecente').replaceChildren(...itens.slice(0, 6).map((i) => {
+    const li = document.createElement('li');
+    const q = document.createElement('time');
+    q.textContent = new Date(i.quando).toLocaleString(localPainel(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const a = document.createElement('span'); a.textContent = i.acao;
+    li.append(q, a);
+    return li;
+  }));
 }
 
 /** O número ao lado de "Sofy" na barra: quantos recados há agora (some quando não há). */
