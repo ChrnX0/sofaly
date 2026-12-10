@@ -222,6 +222,45 @@ class VozFocoChaveTest {
         assertFalse("e a gravação para", VozFoco.tocandoGuardada)
     }
 
+    /**
+     * Boot da Sala (10/12/2026, 2º reboot): o motor respondeu (onInit) em ~6 s, antes da 1ª fala, mas o Google só
+     * disse a frase ~21 s depois, carregando a voz. Com o motor aberto e a voz fria, a frase gravada toca da gravação;
+     * depois que a voz esquenta (1ª síntese até o fim), tudo volta a sair pelo motor.
+     */
+    @Test fun motorAbertoComVozFriaTocaAGravacao() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        val (_, um, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).simulateSynthesizeToFileResult(TextToSpeech.SUCCESS)
+        abrirMotor()
+        um.requestFocus(); esperar(500)
+        // As duas frases ficam gravadas (a fila de fundo termina em até 5 s).
+        val arquivos = listOf("Rádio", "Podcasts").map { f ->
+            val chave = SpokenPhraseCache.keyFor(app, f)
+            val limite = System.currentTimeMillis() + 5_000
+            while (SpokenPhraseCache.find(app, chave) == null && System.currentTimeMillis() < limite) Thread.sleep(20)
+            java.io.File(SpokenPhraseCache.dir(app), "$chave.wav").also { assertTrue("\"$f\" ficou gravada", it.isFile) }
+        }
+        arquivos.forEach { ShadowMediaPlayer.addMediaInfo(DataSource.toDataSource(it.path), ShadowMediaPlayer.MediaInfo()) }
+
+        // "Reboot" com a lista já lida. O motor novo abre e não termina nenhuma síntese: a voz está fria.
+        Extras.definir(app, Extras.Chave.LER_FOCO, false); esperar(10)
+        abertas.forEach { it.finish() }; abertas.clear()
+        val (_, um2, dois2) = bootComAChaveLigada()
+        esperar(2_500)
+        val frio = abrirMotor()
+        assertEquals("o motor aberto aquece a voz", "Sofaly", frio.lastSynthesizeToFileText)
+        dois2.requestFocus(); esperar(500)
+        assertTrue("voz fria: a frase gravada toca da gravação", VozFoco.tocandoGuardada)
+        assertNull("e não entra na fila do motor frio", frio.lastSpokenText)
+
+        // A voz esquentou (o aquecimento terminou): a frase seguinte sai pelo motor e a gravação para.
+        frio.utteranceProgressListener.onDone("aquecer")
+        um2.requestFocus(); esperar(500)
+        assertEquals("voz quente: fala pelo motor", "Rádio", frio.lastSpokenText)
+        assertFalse("e a gravação para", VozFoco.tocandoGuardada)
+    }
+
     /** Frase sem gravação, com o motor abrindo: espera o motor, como antes (nada toca). */
     @Test fun fraseNovaNoBootEsperaOMotor() {
         val (_, _, dois) = bootComAChaveLigada()
