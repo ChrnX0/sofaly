@@ -59,7 +59,12 @@ class JogosActivity : Activity() {
     internal var retro: List<RetroLibrary.Jogo> = emptyList()
     /** A leitura nova (shell) já chegou: a guardada, que lê depois, não a cobre. */
     private var retroRelido = false
+    private var retroRedeRelida = false
     internal var retroUltima: Map<String, Long> = emptyMap()
+    /** Jogos das pastas da rede (SMB, FTP, NFS...): sem capa e baixados só ao abrir. Vêm de varredura própria, mais lenta que o pen. */
+    internal var retroRede: List<RetroLibrary.Jogo> = emptyList()
+    /** Pen drive + rede numa lista só (cópia local vence a da rede). */
+    internal fun retroTodos(): List<RetroLibrary.Jogo> = RetroLibrary.unir(retro, retroRede)
     /** Cópia de jogo em andamento (Voltar cancela): `retroCopiando` liga ao começar, `retroCancelar` pede o fim. */
     @Volatile internal var retroCopiando = false
     @Volatile internal var retroCancelar = false
@@ -141,6 +146,22 @@ class JogosActivity : Activity() {
             if (guardada.isNotEmpty()) runOnUiThread {
                 if (isDestroyed || retroRelido) return@runOnUiThread
                 retro = guardada; montar()
+            }
+            // Lista da rede de antes: aparece já, sem tocar na rede (a varredura nova vem abaixo e troca).
+            val daRede = RetroLibraryRede.guardada(app)
+            if (daRede.isNotEmpty()) runOnUiThread {
+                if (isDestroyed || retroRedeRelida) return@runOnUiThread
+                retroRede = daRede; montar()
+            }
+        }
+        // Varredura das contas "Na rede": separada da leitura do pen para uma conta lenta não atrasar o pen. Só troca a
+        // lista (e remonta a tela) se mudou; conta fora do ar mantém a lista guardada (ver RetroLibraryRede.ler).
+        Fundo.rodar("jogos-rede") {
+            val lidos = RetroLibraryRede.ler(app)
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                retroRedeRelida = true
+                if (lidos.map { it.caminho } != retroRede.map { it.caminho }) { retroRede = lidos; montar() }
             }
         }
         cruz.requestFocus()

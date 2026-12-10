@@ -52,10 +52,11 @@ internal fun JogosActivity.prateleiraJogos(): CruzOuvir.Prateleira {
  * baixamos capa de caixa (sem licença). O último item lembra que o Sofaly não traz jogos (Play: "use os seus").
  */
 internal fun JogosActivity.prateleirasRetro(): List<CruzOuvir.Prateleira> {
-    if (retro.isEmpty()) return emptyList()
-    val recentes = RetroLibrary.continuar(retro, retroUltima, max = 5).map { it.caminho }.toSet()
-    return RetroLibrary.porConsole(retro).map { (console, qtd) ->
-        val doConsole = retro.filter { it.console == console }
+    val todos = retroTodos()
+    if (todos.isEmpty()) return emptyList()
+    val recentes = RetroLibrary.continuar(todos, retroUltima, max = 5).map { it.caminho }.toSet()
+    return RetroLibrary.porConsole(todos).map { (console, qtd) ->
+        val doConsole = todos.filter { it.console == console }
         val ordem = doConsole.filter { it.caminho in recentes }.sortedByDescending { retroUltima[it.caminho] } +
             doConsole.filter { it.caminho !in recentes }
         val cor = Estilo.corCapa(console.name)   // capa desenhada do console: grafite e laranja
