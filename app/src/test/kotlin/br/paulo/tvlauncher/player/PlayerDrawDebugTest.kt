@@ -11,7 +11,8 @@ class PlayerDrawDebugTest {
         assertEquals(setOf("capa_na_placa", "capa_sem_recorte"), PlayerDrawDebug.ler(" Capa_sem_recorte , capa_na_placa,xyz"))
         assertEquals(listOf("xyz"), PlayerDrawDebug.desconhecidas("capa_sem_recorte,xyz"))
         assertEquals(setOf("capa_recorte_antigo"), PlayerDrawDebug.ler("capa_recorte_antigo"))
-        assertEquals(setOf("capa_assada"), PlayerDrawDebug.ler("capa_assada"))
+        assertEquals(setOf("capa_pincel"), PlayerDrawDebug.ler("capa_pincel"))
+        assertEquals(listOf("capa_assada"), PlayerDrawDebug.desconhecidas("capa_assada"))
     }
 
     @Test fun vazioENenhumaDesligamTudo() {
@@ -24,5 +25,12 @@ class PlayerDrawDebugTest {
     @Test fun desligadoPorPadrao() {
         // Sem ter lido arquivo nenhum, o processo desenha do jeito normal.
         assertTrue(PlayerDrawDebug.reducoes.isEmpty())
+        assertTrue(PlayerDrawDebug.capaAssada)
+    }
+
+    @Test fun capaAssadaSaiSoComChaveDeCantos() {
+        assertTrue(PlayerDrawDebug.assadaCom(setOf("capa_na_placa")))
+        for (k in listOf("capa_pincel", "capa_recorte_antigo", "capa_sem_recorte"))
+            assertEquals(k, false, PlayerDrawDebug.assadaCom(setOf(k)))
     }
 }
