@@ -65,8 +65,11 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 #stage{position:fixed;inset:0;overflow:hidden}
 
 /* fundo: foto do papel de parede sob véu escuro neutro, mais denso embaixo (como a HOME) */
-.bg{position:absolute;inset:-3%;background:#000 url(assets/stage/wallpaper-night.jpg) var(--bx) var(--by)/cover no-repeat;transform:scale(var(--bs));filter:saturate(.95);
-  transition:background-position 1.1s var(--ease),transform 1.4s var(--ease)}
+.bg{position:absolute;inset:-3%;background:#000 url(assets/stage/wallpaper-sky.jpg) var(--bx) var(--by)/cover no-repeat;transform:scale(var(--bs));filter:saturate(1.05);
+  transition:background-position 1.1s var(--ease),transform 1.4s var(--ease);animation:drift 46s ease-in-out infinite alternate}
+/* o céu respira devagar: deriva de 1% (propriedade translate, separada do zoom por mundo) */
+@keyframes drift{from{translate:-1% .4%}to{translate:1% -.6%}}
+@media (prefers-reduced-motion:reduce){.bg{animation:none}}
 .tint{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 100%,var(--tint),transparent 62%);transition:background 1s var(--ease)}
 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.30),rgba(18,18,18,.18) 38%,rgba(18,18,18,.55) 66%,rgba(18,18,18,.92))}
 
