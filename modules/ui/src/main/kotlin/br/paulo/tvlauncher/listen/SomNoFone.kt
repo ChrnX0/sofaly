@@ -255,7 +255,8 @@ object SomNoFone {
             addView(TextView(a).apply { text = a.getString(R.string.fone_titulo); textSize = 30f; setTextColor(Estilo.TEXTO); typeface = Fontes.nunito(700); gravity = Gravity.CENTER })
             addView(TextView(a).apply { text = a.getString(R.string.fone_texto, SomNoFoneRegras.MAX_CELULARES); textSize = 20f; setTextColor(Estilo.TEXTO_2); gravity = Gravity.CENTER },
                 LinearLayout.LayoutParams(dp(560), -2).apply { topMargin = dp(12) })
-            addView(ImageView(a).apply { setImageBitmap(QrCodigo.bitmap(url, 480)) }, LinearLayout.LayoutParams(dp(220), dp(220)).apply { topMargin = dp(20) })
+            addView(ImageView(a).apply { setImageBitmap(QrCodigo.bitmap(url, 480)); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO },   // QR é para a câmera; o endereço em texto vem logo abaixo
+                LinearLayout.LayoutParams(dp(220), dp(220)).apply { topMargin = dp(20) })
             addView(TextView(a).apply { text = url.substringBefore("/fone/") + "/fone/…"; textSize = 18f; setTextColor(Estilo.TEXTO_2); gravity = Gravity.CENTER },
                 LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(10) })
             addView(ouvindoTxt, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(10) })

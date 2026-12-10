@@ -91,7 +91,8 @@ class FamiliaConectadaActivity : Activity() {
         raiz.addView(rolagem, LinearLayout.LayoutParams(0, -1, 1f))
         if (link != null) {
             val lado = (resources.displayMetrics.heightPixels * 0.55f).toInt()
-            raiz.addView(ImageView(this).apply { setImageBitmap(QrCodigo.bitmap(link, lado)) },
+            // QR só se lê com a câmera do celular: o leitor de tela não tem o que falar dele (o texto ao lado já explica), então fica fora da leitura.
+            raiz.addView(ImageView(this).apply { setImageBitmap(QrCodigo.bitmap(link, lado)); importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO },
                 LinearLayout.LayoutParams(lado, lado).apply { marginStart = dp(40) })
         }
         setContentView(raiz)
