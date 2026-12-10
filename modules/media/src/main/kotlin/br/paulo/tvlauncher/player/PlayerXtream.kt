@@ -37,6 +37,8 @@ object Xtream {
 
     data class Categoria(val id: String, val nome: String)
 
+    private val ARQUIVO_DA_API = Regex("/(player_api|get)\\.php$", RegexOption.IGNORE_CASE)
+
     /**
      * Arruma o servidor digitado pelo usuário: põe http:// se faltar, tira "/" e "player_api.php" do fim.
      * Devolve null se não der um endereço http/https usável.
@@ -47,7 +49,8 @@ object Xtream {
         if (!s.contains("://")) s = "http://$s"
         val minusculo = s.lowercase()
         if (!minusculo.startsWith("http://") && !minusculo.startsWith("https://")) return null
-        s = s.substringBefore('?').removeSuffix("/").removeSuffix("/player_api.php").removeSuffix("/get.php").removeSuffix("/")
+        // Sem diferenciar maiúscula: o endereço colado pode trazer "Player_Api.php" ou "GET.PHP"; o arquivo da API sai do endereço do servidor em qualquer caixa.
+        s = s.substringBefore('?').removeSuffix("/").replace(ARQUIVO_DA_API, "").removeSuffix("/")
         // "http://" sozinho vira "http:" depois de tirar as barras: sem "://" não tem servidor nenhum
         val host = s.substringAfter("://", "").substringBefore('/').substringBefore(':')
         return if (host.isEmpty()) null else s
