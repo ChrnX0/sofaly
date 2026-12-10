@@ -166,8 +166,11 @@ class TvsActivity : Activity() {
                 val app = applicationContext
                 Thread {
                     val ra = RelayCelular.tv(app, a); val rb = RelayCelular.tv(app, b)
-                    val m = if (ra != null && rb != null) RelayCelular.apresentar(ra, nomeA, rb, nomeB, System.currentTimeMillis()) else null
-                    val ok = m != null && RelayCelular.enviar(app, a, m.first) && RelayCelular.enviar(app, b, m.second)
+                    // Caça 10/12/2026: uma exceção aqui (cifrar, Keystore) matava o app em vez de mostrar "falhou".
+                    val ok = runCatching {
+                        val m = if (ra != null && rb != null) RelayCelular.apresentar(ra, nomeA, rb, nomeB, System.currentTimeMillis()) else null
+                        m != null && RelayCelular.enviar(app, a, m.first) && RelayCelular.enviar(app, b, m.second)
+                    }.getOrDefault(false)
                     val texto = app.getString(if (ok) R.string.cel_juntar_pronto else R.string.cel_juntar_falhou, nomeA, nomeB)
                     ui.post {
                         // A tela que pediu pode ter sido recriada: quem está na frente agora mostra; sem tela, fica para o próximo onResume.
