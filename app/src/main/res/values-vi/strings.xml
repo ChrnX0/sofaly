@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">không thay đổi được (Device Owner không hoạt động?)</string>
     <string name="cfg_sec_ligado">Những gì đang bật — %1$s</string>
     <string name="cfg_ligado">bật</string>
-    <string name="cfg_so_pc">" · chỉ với máy tính (adb)"</string>
+    <string name="cfg_so_pc">" · chỉ với máy tính"</string>
     <string name="cfg_perm_fixas">Đã cấp quyền cố định</string>
     <string name="cfg_shell_estado">Shell riêng</string>
     <string name="cfg_shell_pareado">đã ghép nối: Sofaly tự kết nối lại qua Gỡ lỗi không dây</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: gói khác (%2$s)</string>
     <string name="atu_versao">Release %1$d: phiên bản APK (%2$d) không khớp với tag</string>
     <string name="atu_chave">GitHub có phiên bản %1$d, nhưng được ký bằng khóa khác mà TV này không chấp nhận: TV này được cập nhật từ PC</string>
-    <string name="atu_migracao_disponivel">phiên bản %1$d: sẵn sàng chuyển TV này sang ứng dụng mới (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">phiên bản %1$d: sẵn sàng chuyển TV này sang ứng dụng mới</string>
     <string name="atu_migracao_instalando">đang cài ứng dụng mới (%1$d); sau đó nó sẽ tiếp quản TV này với mọi cài đặt</string>
     <string name="atu_disponivel">phiên bản %1$d sẵn sàng để cài (đã cài %2$d)</string>
     <string name="atu_trocou">phiên bản đã thay đổi từ lần kiểm tra trước</string>

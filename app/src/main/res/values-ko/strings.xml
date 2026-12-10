@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">변경할 수 없음(기기 소유자가 비활성 상태?)</string>
     <string name="cfg_sec_ligado">켜져 있는 항목 — %1$s</string>
     <string name="cfg_ligado">켜짐</string>
-    <string name="cfg_so_pc">" · 컴퓨터(adb)로만 가능"</string>
+    <string name="cfg_so_pc">" · 컴퓨터로만 가능"</string>
     <string name="cfg_perm_fixas">고정 권한 부여됨</string>
     <string name="cfg_shell_estado">자체 셸</string>
     <string name="cfg_shell_pareado">페어링됨: Sofaly가 무선 디버깅으로 자동 재연결</string>
@@ -850,7 +850,7 @@
     <string name="ver_nao">아니요</string>
     <string name="ver_respondido_sim">‘예’로 답함</string>
     <string name="ver_respondido_nao">‘아니요’로 답함</string>
-    <string name="atu_migracao_disponivel">버전 %1$d: 이 TV를 새 앱(tv.sofaly.launcher)으로 옮길 준비가 되었습니다</string>
+    <string name="atu_migracao_disponivel">버전 %1$d: 이 TV를 새 앱으로 옮길 준비가 되었습니다</string>
     <string name="atu_migracao_instalando">새 앱 설치 중(%1$d). 이후 모든 설정과 함께 이 TV를 맡습니다</string>
     <string name="dns_nota_familia">가족, 성인 사이트 차단</string>
     <string name="dns_nota_malware">악성코드 차단</string>

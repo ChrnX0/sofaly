@@ -29,7 +29,7 @@
     <string name="cfg_nao_mudou_do">değiştirilemedi (Device Owner etkin değil mi?)</string>
     <string name="cfg_sec_ligado">Neler açık — %1$s</string>
     <string name="cfg_ligado">açık</string>
-    <string name="cfg_so_pc">" · yalnızca bilgisayarla (adb)"</string>
+    <string name="cfg_so_pc">" · yalnızca bilgisayarla"</string>
     <string name="cfg_perm_fixas">Verilen sabit izinler</string>
     <string name="cfg_shell_estado">Kendi kabuğu</string>
     <string name="cfg_shell_pareado">eşleştirildi: Sofaly Kablosuz hata ayıklama üzerinden kendiliğinden yeniden bağlanır</string>
@@ -853,7 +853,7 @@
     <string name="ver_nao">Hayır</string>
     <string name="ver_respondido_sim">“evet” yanıtlandı</string>
     <string name="ver_respondido_nao">“hayır” yanıtlandı</string>
-    <string name="atu_migracao_disponivel">sürüm %1$d: bu TV yeni uygulamaya (tv.sofaly.launcher) geçmeye hazır</string>
+    <string name="atu_migracao_disponivel">sürüm %1$d: bu TV yeni uygulamaya geçmeye hazır</string>
     <string name="atu_migracao_instalando">yeni uygulama yükleniyor (%1$d); ardından tüm ayarlarla bu TV\'yi devralacak</string>
     <string name="dns_nota_familia">aile, yetişkin sitelerini engeller</string>
     <string name="dns_nota_malware">kötü amaçlı yazılımı engeller</string>

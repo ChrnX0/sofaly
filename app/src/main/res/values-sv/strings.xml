@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">kunde inte ändra (Device Owner inaktiv?)</string>
     <string name="cfg_sec_ligado">Vad som är på — %1$s</string>
     <string name="cfg_ligado">på</string>
-    <string name="cfg_so_pc">" · bara med en dator (adb)"</string>
+    <string name="cfg_so_pc">" · bara med en dator"</string>
     <string name="cfg_perm_fixas">Fasta behörigheter beviljade</string>
     <string name="cfg_shell_estado">Eget skal</string>
     <string name="cfg_shell_pareado">kopplad: Sofaly återansluter själv via trådlös felsökning</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: annat paket (%2$s)</string>
     <string name="atu_versao">Release %1$d: APK-versionen (%2$d) stämmer inte med taggen</string>
     <string name="atu_chave">GitHub har version %1$d, men den är signerad med en annan nyckel som den här tv:n inte godtar: den här tv:n uppdateras från en dator</string>
-    <string name="atu_migracao_disponivel">version %1$d: redo att flytta den här tv:n till den nya appen (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">version %1$d: redo att flytta den här tv:n till den nya appen</string>
     <string name="atu_migracao_instalando">installerar den nya appen (%1$d); den tar sedan över den här tv:n med alla inställningar</string>
     <string name="atu_disponivel">version %1$d redo att installera (installerad %2$d)</string>
     <string name="atu_trocou">versionen har ändrats sedan senaste kontrollen</string>

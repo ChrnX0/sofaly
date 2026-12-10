@@ -30,7 +30,7 @@
     <string name="cfg_nao_mudou_do">เปลี่ยนไม่ได้ (Device Owner ไม่ทำงาน?)</string>
     <string name="cfg_sec_ligado">สิ่งที่เปิดอยู่ — %1$s</string>
     <string name="cfg_ligado">เปิด</string>
-    <string name="cfg_so_pc">" · ต้องใช้คอมพิวเตอร์เท่านั้น (adb)"</string>
+    <string name="cfg_so_pc">" · ต้องใช้คอมพิวเตอร์เท่านั้น"</string>
     <string name="cfg_perm_fixas">ให้สิทธิ์ถาวรแล้ว</string>
     <string name="cfg_shell_estado">เชลล์ของตัวเอง</string>
     <string name="cfg_shell_pareado">จับคู่แล้ว: Sofaly จะเชื่อมต่อใหม่เองผ่านการแก้ไขข้อบกพร่องแบบไร้สาย</string>
@@ -414,7 +414,7 @@
     <string name="atu_pacote">Release %1$d: แพ็กเกจไม่ตรงกัน (%2$s)</string>
     <string name="atu_versao">Release %1$d: เวอร์ชัน APK (%2$d) ไม่ตรงกับแท็ก</string>
     <string name="atu_chave">GitHub มีเวอร์ชัน %1$d แต่เซ็นด้วยคีย์อื่นที่ทีวีนี้ไม่ยอมรับ: ต้องอัปเดตทีวีนี้จากคอมพิวเตอร์</string>
-    <string name="atu_migracao_disponivel">เวอร์ชัน %1$d: พร้อมย้ายทีวีนี้ไปยังแอปใหม่ (tv.sofaly.launcher)</string>
+    <string name="atu_migracao_disponivel">เวอร์ชัน %1$d: พร้อมย้ายทีวีนี้ไปยังแอปใหม่</string>
     <string name="atu_migracao_instalando">กำลังติดตั้งแอปใหม่ (%1$d) จากนั้นแอปใหม่จะดูแลทีวีนี้พร้อมการตั้งค่าทั้งหมด</string>
     <string name="atu_disponivel">เวอร์ชัน %1$d พร้อมติดตั้ง (ติดตั้งอยู่ %2$d)</string>
     <string name="atu_trocou">เวอร์ชันเปลี่ยนไปตั้งแต่ตรวจครั้งล่าสุด</string>
