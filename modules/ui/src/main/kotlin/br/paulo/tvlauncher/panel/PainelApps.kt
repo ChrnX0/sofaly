@@ -267,7 +267,7 @@ object PainelApps {
      * para o PackageInstaller e espera o resultado de verdade, como no [desinstalar]. Bloqueia: fora da tela.
      */
     fun instalar(ctx: Context, entrada: java.io.InputStream, tamanho: Long): Instalado {
-        if (tamanho <= 0 || tamanho > LIMITE_APK) return Instalado(null, null, null, "tamanho de APK inválido")
+        if (tamanho <= 0 || tamanho > LIMITE_APK) return Instalado(null, null, null, "tamanho do arquivo inválido")
         // Versão da Play enxuta (18/11/2026, PlayPolicy): instalar APK de fora não existe; apps vêm da Play Store.
         if (!PlayPolicy.allowed(PlayPolicy.Power.INSTALL_APK, BuildConfig.PLAY)) return abrirFichaNaPlay(ctx, entrada, tamanho)
         // Build da Play: sem REQUEST_INSTALL_PACKAGES (a loja só aceita para quem instala apps como função principal);
@@ -286,7 +286,7 @@ object PainelApps {
             var partes: List<Pair<String, java.io.File>> = listOf("base.apk" to tmp)
             if (info == null) {
                 val d = abrirDividido(ctx, tmp, pastaPartes) ?: return Instalado(null, null, null,
-                    "não é um APK nem um pacote dividido (.apks/.xapk) que esta TV rode")
+                    "não é um app (nem pacote .apks/.xapk) que esta TV rode")
                 if (d.second.isNotEmpty()) return Instalado(null, null, null, d.second)
                 partes = d.first
                 val nomeBase = PacoteDividido.escolherBase(partes.map { it.first })
@@ -332,7 +332,7 @@ object PainelApps {
                     PackageInstaller.STATUS_SUCCESS -> null
                     PackageInstaller.STATUS_PENDING_USER_ACTION -> "o Android pediu confirmação na TV (o Sofaly deixou de ser Device Owner?)"
                     PackageInstaller.STATUS_FAILURE_CONFLICT -> "já existe uma versão deste app com outra assinatura (desinstale a antiga antes)"
-                    PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "o APK não é compatível com esta TV (ex.: feito só para 64 bits)"
+                    PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "o app não é compatível com esta TV (ex.: feito só para 64 bits)"
                     PackageInstaller.STATUS_FAILURE_STORAGE -> "falta espaço na TV"
                     else -> "o Android recusou: ${espera.mensagem ?: "status ${espera.status}"}"
                 }
@@ -379,7 +379,7 @@ object PainelApps {
             return when {
                 fim.contains("Success") -> null
                 fim.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") -> "já existe uma versão deste app com outra assinatura (desinstale a antiga antes)"
-                fim.contains("INSTALL_FAILED_NO_MATCHING_ABIS") -> "o APK não é compatível com esta TV (ex.: feito só para 64 bits)"
+                fim.contains("INSTALL_FAILED_NO_MATCHING_ABIS") -> "o app não é compatível com esta TV (ex.: feito só para 64 bits)"
                 fim.contains("INSTALL_FAILED_INSUFFICIENT_STORAGE") -> "falta espaço na TV"
                 else -> "o Android recusou: ${fim.trim().take(120)}"
             }
