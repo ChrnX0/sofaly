@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.player.Episodio
 import java.text.SimpleDateFormat
@@ -351,6 +352,6 @@ object PodcastFeed {
             .replace(Regex("&([a-zA-Z]{2,8});")) { m -> ENTIDADES[m.groupValues[1]] ?: m.value }
             .replace("&amp;", "&")
         val j = ent.replace(Regex("\\s+"), " ").trim()
-        return if (j.length <= max) j else j.take(max - 1).trimEnd() + "…"
+        return if (j.length <= max) j else j.takeSafe(max - 1).trimEnd() + "…"
     }
 }
