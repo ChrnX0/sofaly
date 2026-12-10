@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">aplikasi tidak ditemukan</string>
     <string name="mo_protegido">sistem atau Sofaly bergantung padanya</string>
     <string name="mo_wifi">aplikasi ini membuat jaringan Wi-Fi tersimpan di rumah, menyembunyikannya akan menghapus jaringan itu</string>
-    <string name="mo_sem_dono">Sofaly bukan pemilik TV (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly bukan pemilik TV</string>
     <string name="mo_sem_dono_shell">perlu Device Owner atau shell milik Sofaly yang sudah dipasangkan</string>
     <string name="mo_sem_resposta">Android tidak menjawab</string>
     <string name="mo_recusou">Android menolak</string>

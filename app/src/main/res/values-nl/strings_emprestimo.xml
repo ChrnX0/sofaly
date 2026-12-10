@@ -19,7 +19,7 @@
     <string name="emd_titulo">Eigenaarsbeheer uitlenen aan andere apps (Dhizuku)</string>
     <string name="emd_titulo_det">Laat apps die voor Dhizuku zijn gemaakt de eigenaarsrechten van deze tv gebruiken. Elke app vraagt het op de tv, met de pincode. Met “Toestaan” kan geen enkele Sofaly als eigenaar verwijderen of de tv wissen; met “Volle macht” wel.</string>
     <string name="emd_ligado">Aan</string>
-    <string name="emd_sem_dono">Sofaly is niet de eigenaar (Device Owner) van deze tv, dus er valt niets uit te lenen.</string>
+    <string name="emd_sem_dono">Sofaly is niet de eigenaar van deze tv, dus er valt niets uit te lenen.</string>
     <string name="emd_pedido_titulo">%1$s toestaan het eigenaarsbeheer van Sofaly te gebruiken?</string>
     <string name="emd_pedido_texto">Met “Toestaan” kan de app apps verbergen en blokkeren en de rechten en regels van de tv wijzigen, maar nooit Sofaly als eigenaar verwijderen of de tv wissen. “Volledige macht” laat de app draaien als Sofaly en zijn gegevens lezen: alleen voor apps die je volledig vertrouwt. Je kunt het intrekken in het webpaneel. Met “Volledige macht” kan de app alles wat Sofaly kan, zelfs de tv wissen.</string>
     <string name="emd_total">Volledige macht</string>

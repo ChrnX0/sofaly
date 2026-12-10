@@ -19,7 +19,7 @@
     <string name="emd_titulo">Cho ứng dụng khác mượn quyền chủ sở hữu (Dhizuku)</string>
     <string name="emd_titulo_det">Cho phép các ứng dụng làm cho Dhizuku dùng quyền chủ sở hữu của TV này. Mỗi ứng dụng hỏi trên TV, kèm PIN. Với “Cho phép”, không ứng dụng nào gỡ được Sofaly khỏi vai trò chủ sở hữu hay xóa TV; với “Toàn quyền”, thì làm được.</string>
     <string name="emd_ligado">Bật</string>
-    <string name="emd_sem_dono">Sofaly không phải chủ sở hữu (Device Owner) của TV này, nên không có gì để cho mượn.</string>
+    <string name="emd_sem_dono">Sofaly không phải chủ sở hữu của TV này, nên không có gì để cho mượn.</string>
     <string name="emd_pedido_titulo">Cho phép %1$s dùng quyền chủ sở hữu của Sofaly?</string>
     <string name="emd_pedido_texto">Với “Cho phép”, ứng dụng có thể ẩn và chặn ứng dụng, đổi quyền và quy tắc của TV, nhưng không bao giờ gỡ Sofaly khỏi vai trò chủ sở hữu hay xóa sạch TV. “Toàn quyền” cho ứng dụng chạy như Sofaly và đọc dữ liệu của nó: chỉ dành cho ứng dụng bạn hoàn toàn tin tưởng. Bạn có thể thu hồi trong bảng điều khiển web. Với “Toàn quyền”, ứng dụng làm được mọi điều Sofaly làm được, kể cả xóa sạch TV.</string>
     <string name="emd_total">Toàn quyền</string>

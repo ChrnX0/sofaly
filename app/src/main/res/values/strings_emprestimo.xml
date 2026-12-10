@@ -19,7 +19,7 @@
     <string name="emd_titulo">Lend owner control to other apps (Dhizuku)</string>
     <string name="emd_titulo_det">Lets apps made for Dhizuku use this TV’s owner powers. Each app asks on the TV, with the PIN. With “Allow”, none can remove Sofaly as owner or wipe the TV; with “Full power”, it can.</string>
     <string name="emd_ligado">On</string>
-    <string name="emd_sem_dono">Sofaly is not the owner (Device Owner) of this TV, so there is nothing to lend.</string>
+    <string name="emd_sem_dono">Sofaly is not the owner of this TV, so there is nothing to lend.</string>
     <string name="emd_pedido_titulo">Allow %1$s to use Sofaly\'s own owner control?</string>
     <string name="emd_pedido_texto">With “Allow”, the app can hide and block apps and change the TV\'s permissions and rules, but never remove Sofaly as owner or wipe the TV. “Full power” lets the app run as Sofaly and read its data: only for apps you fully trust. You can revoke it in the web panel. With “Full power” the app can do anything Sofaly can, even wipe the TV.</string>
     <string name="emd_total">Full power</string>

@@ -125,7 +125,7 @@
     <string name="cl_carregando_apps">กำลังโหลดแอป…</string>
     <string name="cl_vpn_nao_fixa">Sofaly ไม่ได้ตรึง VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s เปิดตลอดเวลา</string>
-    <string name="cl_vpn_precisa_dono">ต้องให้ Sofaly เป็นเจ้าของทีวี (Device Owner)</string>
+    <string name="cl_vpn_precisa_dono">ต้องให้ Sofaly เป็นเจ้าของทีวี</string>
     <string name="cl_vpn_nenhuma_instalada">ติดตั้งแอป VPN ที่เปิดไว้ตลอดเวลาได้ (เช่น WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s ปฏิเสธการเปิดตลอดเวลา</string>
     <string name="cl_painel_navegador">แผงควบคุมในเบราว์เซอร์</string>

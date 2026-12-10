@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">застосунок не знайдено</string>
     <string name="mo_protegido">від нього залежить система або Sofaly</string>
     <string name="mo_wifi">він створив збережену мережу Wi-Fi дому, і приховування видалило б мережу</string>
-    <string name="mo_sem_dono">Sofaly не є власником телевізора (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly не є власником телевізора</string>
     <string name="mo_sem_dono_shell">потрібен Device Owner або власна спарена оболонка Sofaly</string>
     <string name="mo_sem_resposta">Android не відповів</string>
     <string name="mo_recusou">Android відмовив</string>

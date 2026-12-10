@@ -18,7 +18,7 @@
     <string name="emd_titulo">Prestar el control de propietario a otras apps (Dhizuku)</string>
     <string name="emd_titulo_det">Permite que las apps hechas para Dhizuku usen los poderes de propietario de esta TV. Cada app pregunta en la TV, con el PIN. Con “Permitir”, ninguna puede quitar a Sofaly como propietario ni borrar la TV; con “Poder total”, sí.</string>
     <string name="emd_ligado">Activado</string>
-    <string name="emd_sem_dono">Sofaly no es el propietario (Device Owner) de esta TV, así que no hay nada que prestar.</string>
+    <string name="emd_sem_dono">Sofaly no es el propietario de esta TV, así que no hay nada que prestar.</string>
     <string name="emd_pedido_titulo">¿Permitir que %1$s use el control de propietario de Sofaly?</string>
     <string name="emd_pedido_texto">Con “Permitir”, la app puede ocultar y bloquear apps y cambiar los permisos y reglas de la TV, pero nunca quitar al Sofaly como propietario ni borrar la TV. “Poder total” deja que la app funcione como Sofaly y lea sus datos: solo para apps de total confianza. Puedes revocarlo en el panel web. Con “Poder total” la app puede hacer todo lo que hace Sofaly, incluso borrar la TV.</string>
     <string name="emd_total">Poder total</string>

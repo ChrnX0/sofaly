@@ -18,7 +18,7 @@
     <string name="emd_titulo">所有者権限をほかのアプリに貸す (Dhizuku)</string>
     <string name="emd_titulo_det">Dhizuku 向けに作られたアプリに、この TV の所有者権限を使わせます。各アプリは TV で PIN 付きで確認します。「許可」では Sofaly を所有者から外したり TV を初期化したりできませんが、「フル権限」ではできます。</string>
     <string name="emd_ligado">オン</string>
-    <string name="emd_sem_dono">Sofaly はこの TV の所有者 (Device Owner) ではないため、貸せるものはありません。</string>
+    <string name="emd_sem_dono">Sofaly はこの TV の所有者 ではないため、貸せるものはありません。</string>
     <string name="emd_pedido_titulo">%1$s にSofalyの所有者権限の使用を許可しますか?</string>
     <string name="emd_pedido_texto">「許可」すると、アプリはアプリの非表示やブロック、TV の権限やルールの変更ができますが、Sofalyを所有者から外したり TV を初期化したりはできません。「フル権限」はアプリをSofalyとして動かし、そのデータを読めるようにします: 完全に信頼できるアプリだけにしてください。ウェブパネルから取り消せます。「フル権限」のアプリはSofalyにできることは何でもでき、TV の初期化もできます。</string>
     <string name="emd_total">フル権限</string>

@@ -18,7 +18,7 @@
     <string name="emd_titulo">Pożycz kontrolę właściciela innym aplikacjom (Dhizuku)</string>
     <string name="emd_titulo_det">Pozwala aplikacjom stworzonym dla Dhizuku używać uprawnień właściciela tego telewizora. Każda aplikacja pyta na telewizorze, z PIN-em. Przy „Zezwól” żadna nie może odebrać Sofaly roli właściciela ani wyczyścić telewizora; przy „Pełna moc” może.</string>
     <string name="emd_ligado">Włączone</string>
-    <string name="emd_sem_dono">Sofaly nie jest właścicielem (Device Owner) tego telewizora, więc nie ma czego pożyczać.</string>
+    <string name="emd_sem_dono">Sofaly nie jest właścicielem tego telewizora, więc nie ma czego pożyczać.</string>
     <string name="emd_pedido_titulo">Zezwolić %1$s na używanie kontroli właściciela Sofaly?</string>
     <string name="emd_pedido_texto">Z „Zezwól” aplikacja może ukrywać i blokować aplikacje oraz zmieniać uprawnienia i reguły telewizora, ale nigdy nie odbierze aplikacji Sofaly roli właściciela ani nie wyczyści telewizora. „Pełna moc” pozwala aplikacji działać jako Sofaly i czytać jego dane: tylko dla aplikacji, którym w pełni ufasz. Możesz to cofnąć w panelu WWW. Z „Pełną mocą” aplikacja może wszystko, co Sofaly, nawet wyczyścić telewizor.</string>
     <string name="emd_total">Pełna moc</string>

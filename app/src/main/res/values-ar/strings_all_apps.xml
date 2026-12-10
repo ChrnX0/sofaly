@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">لم يُعثر على التطبيق</string>
     <string name="mo_protegido">يعتمد عليه النظام أو Sofaly</string>
     <string name="mo_wifi">أنشأ شبكة Wi-Fi المحفوظة في المنزل، وإخفاؤه سيحذف الشبكة</string>
-    <string name="mo_sem_dono">Sofaly ليس مالك التلفزيون (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly ليس مالك التلفزيون</string>
     <string name="mo_sem_dono_shell">يحتاج إلى Device Owner أو الصدفة المقترنة الخاصة بSofaly</string>
     <string name="mo_sem_resposta">لم يستجب Android</string>
     <string name="mo_recusou">رفض Android</string>

@@ -18,7 +18,7 @@
     <string name="emd_titulo">Sahip denetimini başka uygulamalara ödünç ver (Dhizuku)</string>
     <string name="emd_titulo_det">Dhizuku için yapılmış uygulamaların bu TV’nin sahip yetkilerini kullanmasına izin verir. Her uygulama TV’de PIN ile sorar. “İzin ver” ile hiçbiri Sofaly’yi sahiplikten çıkaramaz veya TV’yi silemez; “Tam yetki” ile yapabilir.</string>
     <string name="emd_ligado">Açık</string>
-    <string name="emd_sem_dono">Sofaly bu TV’nin sahibi (Device Owner) değil, bu yüzden ödünç verilecek bir şey yok.</string>
+    <string name="emd_sem_dono">Sofaly bu TV’nin sahibi değil, bu yüzden ödünç verilecek bir şey yok.</string>
     <string name="emd_pedido_titulo">%1$s, Sofaly uygulamasının sahip denetimini kullansın mı?</string>
     <string name="emd_pedido_texto">“İzin ver” ile uygulama uygulamaları gizleyip engelleyebilir ve TV’nin izinlerini ve kurallarını değiştirebilir, ama Sofaly uygulamasını asla sahiplikten çıkaramaz veya TV’yi silemez. “Tam yetki” uygulamanın Sofaly gibi çalışmasına ve verilerini okumasına izin verir: yalnızca tamamen güvendiğiniz uygulamalar için. Web panelinden geri alabilirsiniz. “Tam yetki” ile uygulama Sofaly uygulamasının yapabildiği her şeyi yapabilir, TV’yi silmek dahil.</string>
     <string name="emd_total">Tam yetki</string>

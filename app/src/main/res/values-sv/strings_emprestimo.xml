@@ -19,7 +19,7 @@
     <string name="emd_titulo">Låna ut ägarkontrollen till andra appar (Dhizuku)</string>
     <string name="emd_titulo_det">Låter appar gjorda för Dhizuku använda den här TV:ns ägarbehörighet. Varje app frågar på TV:n, med PIN-koden. Med “Tillåt” kan ingen ta bort Sofaly som ägare eller radera TV:n; med “Full makt” kan den det.</string>
     <string name="emd_ligado">På</string>
-    <string name="emd_sem_dono">Sofaly är inte ägare (Device Owner) av den här tv:n, så det finns inget att låna ut.</string>
+    <string name="emd_sem_dono">Sofaly är inte ägare av den här tv:n, så det finns inget att låna ut.</string>
     <string name="emd_pedido_titulo">Tillåta %1$s att använda Sofalys ägarkontroll?</string>
     <string name="emd_pedido_texto">Med ”Tillåt” kan appen dölja och blockera appar och ändra tv:ns behörigheter och regler, men aldrig ta bort Sofaly som ägare eller radera tv:n. ”Full makt” låter appen köras som Sofaly och läsa dess data: bara för appar du litar helt på. Du kan återkalla det i webbpanelen. Med ”Full makt” kan appen göra allt Sofaly kan, till och med radera tv:n.</string>
     <string name="emd_total">Full makt</string>

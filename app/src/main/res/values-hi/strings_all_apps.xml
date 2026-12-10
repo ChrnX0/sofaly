@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">ऐप नहीं मिला</string>
     <string name="mo_protegido">सिस्टम या Sofaly इस पर निर्भर है</string>
     <string name="mo_wifi">इसने घर का सहेजा गया वाई-फ़ाई नेटवर्क बनाया था, इसे छिपाने से नेटवर्क मिट जाएगा</string>
-    <string name="mo_sem_dono">Sofaly टीवी का मालिक (Device Owner) नहीं है</string>
+    <string name="mo_sem_dono">Sofaly टीवी का मालिक नहीं है</string>
     <string name="mo_sem_dono_shell">Device Owner या Sofaly का अपना जोड़ा गया शेल चाहिए</string>
     <string name="mo_sem_resposta">Android ने जवाब नहीं दिया</string>
     <string name="mo_recusou">Android ने मना कर दिया</string>

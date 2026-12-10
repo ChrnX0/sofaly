@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">aplicação não encontrada</string>
     <string name="mo_protegido">o sistema ou a Sofaly depende dele</string>
     <string name="mo_wifi">criou a rede Wi-Fi guardada da casa, e ocultá-la apagaria a rede</string>
-    <string name="mo_sem_dono">o Sofaly não é o dono da TV (Device Owner)</string>
+    <string name="mo_sem_dono">o Sofaly não é o dono da TV</string>
     <string name="mo_sem_dono_shell">precisa do Device Owner ou do shell próprio do Sofaly emparelhado</string>
     <string name="mo_sem_resposta">o Android não respondeu</string>
     <string name="mo_recusou">o Android recusou</string>

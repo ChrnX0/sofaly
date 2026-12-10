@@ -43,7 +43,7 @@
     <string name="mo_nao_encontrado">aplikace nenalezena</string>
     <string name="mo_protegido">systém nebo Sofaly na ní závisí</string>
     <string name="mo_wifi">vytvořila uloženou Wi-Fi síť domácnosti, skrytí by síť smazalo</string>
-    <string name="mo_sem_dono">Sofaly není vlastníkem televize (Device Owner)</string>
+    <string name="mo_sem_dono">Sofaly není vlastníkem televize</string>
     <string name="mo_sem_dono_shell">vyžaduje Device Owner nebo spárovaný shell Sofaly</string>
     <string name="mo_sem_resposta">Android neodpověděl</string>
     <string name="mo_recusou">Android odmítl</string>

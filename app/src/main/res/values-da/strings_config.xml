@@ -125,7 +125,7 @@
     <string name="cl_carregando_apps">Indlæser apps…</string>
     <string name="cl_vpn_nao_fixa">Sofaly fastgør ingen VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s, altid til</string>
-    <string name="cl_vpn_precisa_dono">kræver, at Sofaly er tv\'ets ejer (Device Owner)</string>
+    <string name="cl_vpn_precisa_dono">kræver, at Sofaly er tv\'ets ejer</string>
     <string name="cl_vpn_nenhuma_instalada">installer en VPN-app, der kan være altid slået til (f.eks. WireGuard)</string>
     <string name="cl_vpn_recusou">%1$s afviste at være altid tændt</string>
     <string name="cl_painel_navegador">Browserpanel</string>

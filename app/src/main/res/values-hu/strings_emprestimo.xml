@@ -19,7 +19,7 @@
     <string name="emd_titulo">Tulajdonosi irányítás kölcsönadása más alkalmazásoknak (Dhizuku)</string>
     <string name="emd_titulo_det">Engedi, hogy a Dhizukuhoz készült appok használják ennek a tévének a tulajdonosi jogait. Minden app a tévén kérdez, a PIN-nel. Az „Engedélyezés” mellett egyik sem veheti el a Sofaly tulajdonosi szerepét, és nem törölheti a tévét; a „Teljes hatalom” mellett igen.</string>
     <string name="emd_ligado">Be</string>
-    <string name="emd_sem_dono">A Sofaly nem tulajdonosa (Device Owner) ennek a TV-nek, így nincs mit kölcsönadni.</string>
+    <string name="emd_sem_dono">A Sofaly nem tulajdonosa ennek a TV-nek, így nincs mit kölcsönadni.</string>
     <string name="emd_pedido_titulo">Engedi, hogy %1$s használja a Sofaly tulajdonosi irányítását?</string>
     <string name="emd_pedido_texto">Az „Engedélyezés” mellett az alkalmazás elrejthet és letilthat alkalmazásokat, és módosíthatja a TV engedélyeit és szabályait, de soha nem távolíthatja el a Sofaly-t tulajdonosként, és nem törölheti a TV-t. A „Teljes hatalom” lehetővé teszi, hogy az alkalmazás a Sofaly-ként fusson és olvassa az adatait: csak teljesen megbízható alkalmazásoknak. A webpanelen visszavonhatja. „Teljes hatalom” mellett az alkalmazás bármit megtehet, amit a Sofaly, akár a TV-t is törölheti.</string>
     <string name="emd_total">Teljes hatalom</string>

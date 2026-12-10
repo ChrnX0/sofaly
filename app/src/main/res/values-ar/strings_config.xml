@@ -125,7 +125,7 @@
     <string name="cl_carregando_apps">جارٍ تحميل التطبيقات…</string>
     <string name="cl_vpn_nao_fixa">Sofaly لا يثبّت أي VPN</string>
     <string name="cl_vpn_sempre_ativa">%1$s، تعمل دائمًا</string>
-    <string name="cl_vpn_precisa_dono">يتطلب أن يكون Sofaly مالك التلفزيون (Device Owner)</string>
+    <string name="cl_vpn_precisa_dono">يتطلب أن يكون Sofaly مالك التلفزيون</string>
     <string name="cl_vpn_nenhuma_instalada">ثبّت تطبيق VPN يمكنه البقاء قيد التشغيل دائمًا (مثل WireGuard)</string>
     <string name="cl_vpn_recusou">رفض %1$s البقاء قيد التشغيل دائمًا</string>
     <string name="cl_painel_navegador">لوحة المتصفح</string>
