@@ -35,7 +35,7 @@ internal fun StripLayer.escreverDesc(c: HomeCruz.Categoria) {
             while (k >= 0) { sb.setSpan(ForegroundColorSpan(pontoApagado), ini + k, ini + k + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); k = p.indexOf('·', k + 1) }
         }
     }
-    val cabe = (largura() - StripHome.MARGEM * 2 - StripHome.ICONE - 40f - nome.paint.measureText(c.nome) / dm.density)
+    val cabe = (largura() - margem - StripHome.MARGEM - StripHome.ICONE - 40f - nome.paint.measureText(c.nome) / dm.density)
         .coerceIn(120f, DESC_MAX)
     desc.maxWidth = dpi(cabe)
     if (desc.text.toString() != sb.toString()) { desc.text = sb; rolar() }
