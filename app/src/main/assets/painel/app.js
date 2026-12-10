@@ -2926,7 +2926,16 @@ function enviarComProgresso(url, arquivo, aoProgresso) {
     x.open('POST', url);
     x.setRequestHeader('X-Painel', '1');
     x.setRequestHeader('Content-Type', 'application/octet-stream');
-    x.upload.onprogress = (ev) => { if (ev.lengthComputable && aoProgresso) aoProgresso(ev.loaded / ev.total); };
+    // Caça 10/12/2026: rede que trava sem cair deixava o envio em "Enviando…" até o navegador desistir (minutos).
+    // Sem nenhum byte novo por 60 s, aborta com a mesma mensagem da conexão caída. Para quando o envio termina:
+    // dali em diante quem demora é a TV (instalando, gravando), e isso não é rede parada.
+    const CAIU = 'A conexão com a TV caiu no meio do envio (rede, ou a TV recusou o arquivo).';
+    let parado = null;
+    const vigiar = () => { clearTimeout(parado); parado = setTimeout(() => { x.abort(); reject(new Error(CAIU)); }, 60000); };
+    x.upload.onprogress = (ev) => { vigiar(); if (ev.lengthComputable && aoProgresso) aoProgresso(ev.loaded / ev.total); };
+    x.upload.onload = () => clearTimeout(parado);
+    x.onloadend = () => clearTimeout(parado);
+    vigiar();
     x.onload = () => {
       let dados = {};
       try { dados = JSON.parse(x.responseText); } catch (e) { /* sem corpo */ }
@@ -2936,7 +2945,7 @@ function enviarComProgresso(url, arquivo, aoProgresso) {
       resolve(dados);
     };
     // A TV fecha a conexão quando recusa no meio (sem espaço, nome repetido) ou quando a rede cai.
-    x.onerror = () => reject(new Error('A conexão com a TV caiu no meio do envio (rede, ou a TV recusou o arquivo).'));
+    x.onerror = () => reject(new Error(CAIU));
     x.send(arquivo);
   });
 }
