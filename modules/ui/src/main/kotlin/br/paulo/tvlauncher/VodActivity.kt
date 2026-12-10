@@ -124,11 +124,11 @@ class VodActivity : Activity() {
         const val EXTRA_TITULO = TvScreens.VOD_EXTRA_TITLE
         internal const val EXTRA_TIPO = TvScreens.VOD_EXTRA_TYPE
         internal const val EXTRA_URL = "url"
-        private const val EXTRA_CHAVE_POS = "chave_pos"     // addons: a posição guardada por esta chave, não pelo endereço
-        private const val EXTRA_CABECALHOS = "cabecalhos"   // addons: User-Agent/Referer que o addon pediu
+        internal const val EXTRA_CHAVE_POS = "chave_pos"     // addons: a posição guardada por esta chave, não pelo endereço
+        internal const val EXTRA_CABECALHOS = "cabecalhos"   // addons: User-Agent/Referer que o addon pediu
         internal const val EXTRA_ADDON_TIPO = "addon_tipo"  // addons: tipo e id do vídeo, para pedir legenda aos add-ons
         internal const val EXTRA_ADDON_ID = "addon_id"
-        private const val EXTRA_DE_ADDON = "de_addon"   // stream escolhido num add-on: o destino de redirect passa pelo filtro de URL
+        internal const val EXTRA_DE_ADDON = "de_addon"   // stream escolhido num add-on: o destino de redirect passa pelo filtro de URL
         // De quem é a escolha de áudio (Idioma): o filme, ou a SÉRIE inteira (o próximo episódio segue a mesma escolha).
         internal const val EXTRA_IDIOMA = "idioma"
         // O que procurar no OpenSubtitles (LegendaExterna): nome limpo, ano, e temporada/episódio nas séries.
@@ -154,14 +154,10 @@ class VodActivity : Activity() {
          * AAC estéreo; "Sem Deixar Vestígios LEG": inglês). O dublado e o legendado são arquivos diferentes. Com isto o ▼
          * do player oferece a outra versão e troca na hora, no mesmo ponto do filme.
          */
-        fun comOutraVersao(i: Intent, fonteId: String, id: String, extensao: String, titulo: String, versao: Idioma.Versao): Intent =
-            i.putExtra(EXTRA_ALT_FONTE, fonteId).putExtra(EXTRA_ALT_ID, id).putExtra(EXTRA_ALT_EXT, extensao)
-                .putExtra(EXTRA_ALT_TITULO, titulo).putExtra(EXTRA_ALT_VERSAO, versao.name)
+        fun comOutraVersao(i: Intent, fonteId: String, id: String, extensao: String, titulo: String, versao: Idioma.Versao): Intent = VodLaunch.comOutraVersao(i, fonteId, id, extensao, titulo, versao)
 
         /** Põe no Intent o que a busca de legenda precisa (sem nada, a busca usa o título da tela). */
-        fun comBusca(i: Intent, b: LegendaExterna.Busca?): Intent = if (b == null) i else i.putExtra(EXTRA_LEG_NOME, b.nome)
-            .putExtra(EXTRA_LEG_ANO, b.ano ?: 0).putExtra(EXTRA_LEG_TEMP, b.temporada ?: 0).putExtra(EXTRA_LEG_EP, b.episodio ?: 0).putExtra(EXTRA_TMDB, b.tmdb ?: 0)
-            .putExtra(EXTRA_LEG_VERSAO, b.versao.name)
+        fun comBusca(i: Intent, b: LegendaExterna.Busca?): Intent = VodLaunch.comBusca(i, b)
         const val TIPO_FILME = Vod.TYPE_MOVIE   // o valor mora no :media (Vod), para o catálogo da IA (:system) usar
         const val TIPO_EPISODIO = Vod.TYPE_EPISODE
         const val RESULTADO_TERMINOU = "terminou"
@@ -184,29 +180,18 @@ class VodActivity : Activity() {
         const val EXTRA_CORTINA_TITULO = "cortina_titulo"
 
         /** Põe a cortina de abertura no pedido (imagem pode faltar: aí só o título sobre o fundo). */
-        fun comCortina(i: Intent, imagem: String?, linha: String, titulo: String): Intent =
-            i.putExtra(EXTRA_CORTINA_IMAGEM, imagem).putExtra(EXTRA_CORTINA_LINHA, linha).putExtra(EXTRA_CORTINA_TITULO, titulo)
+        fun comCortina(i: Intent, imagem: String?, linha: String, titulo: String): Intent = VodLaunch.comCortina(i, imagem, linha, titulo)
         private const val SALVAR_MS = 15_000L
         internal const val ESCONDER_MS = 4_000L
 
         fun abrir(ctx: Context, tipo: String, fonteId: String, id: String, extensao: String, titulo: String, doComeco: Boolean = false,
-                  busca: LegendaExterna.Busca? = null, mexer: (Intent) -> Intent = { it }) {
-            ctx.startActivity(mexer(comBusca(intent(ctx, tipo, fonteId, id, extensao, titulo, doComeco), busca)))
-        }
+                  busca: LegendaExterna.Busca? = null, mexer: (Intent) -> Intent = { it }) = VodLaunch.abrir(ctx, tipo, fonteId, id, extensao, titulo, doComeco, busca, mexer)
 
         /** Mídia da rede (07/11/2026): toca um endereço da rede (http do DLNA, smb://, jellyfin://, plex://, webdav://; ver FontesMidia). */
-        fun abrirUrl(ctx: Context, url: String, titulo: String) {
-            ctx.startActivity(Intent(ctx, VodActivity::class.java)
-                .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo))
-        }
+        fun abrirUrl(ctx: Context, url: String, titulo: String) = VodLaunch.abrirUrl(ctx, url, titulo)
 
         /** Vídeo achado no navegador (01/12/2026): leva o Referer e o User-Agent da página, que muitos servidores exigem. */
-        fun abrirUrlComCabecalhos(ctx: Context, url: String, titulo: String, cabecalhos: Map<String, String>) {
-            val b = android.os.Bundle()
-            cabecalhos.filterKeys { AddonsProtocolo.cabecalhoPermitido(it) }.forEach { (k, v) -> b.putString(k, v) }
-            ctx.startActivity(Intent(ctx, VodActivity::class.java)
-                .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo).putExtra(EXTRA_CABECALHOS, b))
-        }
+        fun abrirUrlComCabecalhos(ctx: Context, url: String, titulo: String, cabecalhos: Map<String, String>) = VodLaunch.abrirUrlComCabecalhos(ctx, url, titulo, cabecalhos)
 
         /**
          * Fonte de um addon (16/11/2026, AddonsActivity): endereço http(s) direto, a posição guardada pelo id do vídeo no
@@ -214,52 +199,26 @@ class VodActivity : Activity() {
          * (só os de [AddonsProtocolo.cabecalhoPermitido]). Com resultado: o fim do episódio decide o próximo.
          */
         fun abrirAddon(act: Activity, codigo: Int, url: String, titulo: String, chavePos: String, episodio: Boolean,
-                       cabecalhos: Map<String, String>, addonTipo: String? = null, addonId: String? = null) {
-            val b = android.os.Bundle()
-            cabecalhos.filterKeys { AddonsProtocolo.cabecalhoPermitido(it) }.forEach { (k, v) -> b.putString(k, v) }
-            act.startActivityForResult(Intent(act, VodActivity::class.java)
-                .putExtra(EXTRA_TIPO, if (episodio) TIPO_EPISODIO else TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo)
-                .putExtra(EXTRA_CHAVE_POS, chavePos).putExtra(EXTRA_CABECALHOS, b)
-                .putExtra(EXTRA_ADDON_TIPO, addonTipo).putExtra(EXTRA_ADDON_ID, addonId).putExtra(EXTRA_DE_ADDON, true), codigo)
-        }
+                       cabecalhos: Map<String, String>, addonTipo: String? = null, addonId: String? = null) = VodLaunch.abrirAddon(act, codigo, url, titulo, chavePos, episodio, cabecalhos, addonTipo, addonId)
 
         /** "Continuar de onde parou?" vindo de outra TV da casa (degrau 4): o mesmo endereço, a partir de [posMs]. */
-        fun abrirUrlEm(ctx: Context, url: String, titulo: String, posMs: Long) {
-            ctx.startActivity(Intent(ctx, VodActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo).putExtra("inicio_ms", posMs))
-        }
+        fun abrirUrlEm(ctx: Context, url: String, titulo: String, posMs: Long) = VodLaunch.abrirUrlEm(ctx, url, titulo, posMs)
 
         /** Endereço da rede com resultado (ideia 29: a pasta do "Na rede" emenda o próximo arquivo). */
-        fun abrirUrlComResultado(act: Activity, codigo: Int, url: String, titulo: String) {
-            act.startActivityForResult(Intent(act, VodActivity::class.java)
-                .putExtra(EXTRA_TIPO, TIPO_FILME).putExtra(EXTRA_URL, url).putExtra(EXTRA_TITULO, titulo), codigo)
-        }
+        fun abrirUrlComResultado(act: Activity, codigo: Int, url: String, titulo: String) = VodLaunch.abrirUrlComResultado(act, codigo, url, titulo)
 
         /** Para quem quer saber se o vídeo foi até o fim (séries: próximo episódio). */
         fun abrirComResultado(act: Activity, codigo: Int, tipo: String, fonteId: String, id: String, extensao: String, titulo: String,
                               doComeco: Boolean = false, chaveIdioma: String = "", busca: LegendaExterna.Busca? = null,
-                              extra: (Intent) -> Intent = { it }) {
-            act.startActivityForResult(extra(comBusca(intent(act, tipo, fonteId, id, extensao, titulo, doComeco).putExtra(EXTRA_IDIOMA, chaveIdioma), busca)), codigo)
-        }
+                              extra: (Intent) -> Intent = { it }) = VodLaunch.abrirComResultado(act, codigo, tipo, fonteId, id, extensao, titulo, doComeco, chaveIdioma, busca, extra)
 
-        /** Um construtor só para o pedido do título (TvScreens.vodIntent): o VodTv, no :system, abre pelo mesmo. */
-        private fun intent(ctx: Context, tipo: String, fonteId: String, id: String, extensao: String, titulo: String, doComeco: Boolean) =
-            TvScreens.vodIntent(ctx, tipo, fonteId, id, extensao, titulo, doComeco)
 
         /**
          * Trailer no app do YouTube (11/11/2026; 18/11/2026: TrailerTv). Aceita qualquer forma de link do YouTube
          * (TrailerLink.codigo). Antes de abrir, avisa o processo principal (VigiaTrailer): VOLTAR ou o fim do trailer
          * fecham o YouTube e devolvem esta ficha. Sem o app do YouTube para TV, o Android escolhe quem abre o link.
          */
-        fun abrirTrailer(ctx: Context, link: String) {
-            val codigo = TrailerLink.codigo(link) ?: return
-            val i = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(TrailerLink.link(codigo))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            val noApp = Intent(i).setPackage(TrailerLink.YOUTUBE_TV)
-            val temApp = runCatching { ctx.packageManager.getPackageInfo(TrailerLink.YOUTUBE_TV, 0) }.isSuccess
-            if (temApp) TrailerReceiver.avisar(ctx, (ctx as? Activity)?.javaClass?.name)
-            runCatching { ctx.startActivity(if (temApp) noApp else i) }.recoverCatching { ctx.startActivity(i) }
-                .onFailure { android.widget.Toast.makeText(ctx, R.string.trailer_sem_app, android.widget.Toast.LENGTH_SHORT).show() }
-        }
+        fun abrirTrailer(ctx: Context, link: String) = VodLaunch.abrirTrailer(ctx, link)
 
         /** Chave da posição salva (a mesma que Filme.chave / Episodio.chave usam). */
         fun chave(tipo: String, fonteId: String, id: String) = if (tipo == TIPO_EPISODIO) "$fonteId:e$id" else "$fonteId:f$id"
