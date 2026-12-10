@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.input
 
 import android.content.Context
 import android.provider.Settings
+import android.util.Log
 import br.paulo.tvlauncher.Fundo
 import java.io.File
 import java.security.MessageDigest
@@ -22,6 +23,7 @@ import java.util.concurrent.ConcurrentHashMap
  * na [fila]) e marcar uso, gravar e podar também rodam na fila. Antes de a lista carregar, toda frase conta como nova.
  */
 object SpokenPhraseCache {
+    private const val TAG = "TvLauncher.Voz"
     const val DIR = "voz-frases"
     const val MAX_FILES = 40
     const val MAX_BYTES = 6L * 1024 * 1024
@@ -34,6 +36,13 @@ object SpokenPhraseCache {
     private val conhecidas = ConcurrentHashMap.newKeySet<String>()
     @Volatile private var carregada = false
     @Volatile private var carregando = false
+
+    /** Quem espera a lista: chamado na fila quando ela termina de carregar (a 1ª fala do boot pode chegar antes). */
+    @Volatile var aoCarregar: (() -> Unit)? = null
+
+    /** Para o log: a lista já leu a pasta, e quantas gravações conhece. */
+    val pronta: Boolean get() = carregada
+    val total: Int get() = conhecidas.size
 
     /** Chave pura (testável sem Android): a frase e tudo que muda como ela soa. */
     fun key(phrase: String, locale: String, engine: String?, rate: String?, pitch: String?): String {
@@ -63,6 +72,8 @@ object SpokenPhraseCache {
                 if (f.name.endsWith(EXT)) conhecidas += f.name.removeSuffix(EXT) else if (f.name.endsWith(TMP)) f.delete()
             }
             carregada = true; carregando = false
+            Log.i(TAG, "gravações conhecidas: ${conhecidas.size}")
+            runCatching { aoCarregar?.invoke() }
         }
     }
 
@@ -80,7 +91,7 @@ object SpokenPhraseCache {
     fun commit(c: Context, key: String) {
         val t = File(dir(c), key + TMP)
         if (!t.isFile || t.length() == 0L) { t.delete(); return }
-        if (t.renameTo(File(dir(c), key + EXT))) conhecidas += key
+        if (t.renameTo(File(dir(c), key + EXT))) { conhecidas += key; Log.i(TAG, "frase gravada (${conhecidas.size})") }
         prune(dir(c), MAX_FILES, MAX_BYTES)
     }
 
