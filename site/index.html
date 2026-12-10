@@ -306,7 +306,6 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
   <div class="island" id="island" role="status" aria-live="polite"><div class="in" id="islandIn"></div></div>
   <div class="brandpill" id="brandpill"><button class="bp" id="bp" aria-expanded="false" aria-controls="bpm" aria-haspopup="true" aria-label="Sofaly"><svg class="lm" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span class="wm">Sofa<b>ly</b></span><i class="chev"></i></button><nav class="bpm" id="bpm"><div><a href="./" aria-current="page" id="nv_home"></a><a href="./#features" id="nv_features"></a><a href="./#plans" id="nv_plans"></a><a href="./#developers" id="nv_developers"></a><a href="./#help" id="nv_help"></a></div></nav></div>
   <div class="tools"><label class="langw"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg><span class="fl" id="flag" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label><button id="sofyswitch" aria-pressed="true" aria-label="Sofaly tour"><i class="dot"></i><span>Sofy</span></button></div>
-  <div class="hint" id="hint">◀ ▶ apps · ▲ ▼ worlds · OK opens — or swipe, scroll, click</div>
   <div class="center" id="center" aria-live="polite"><div class="ey" id="cey"></div><h1 id="ct"></h1><p class="cd" id="cd"></p><p class="cw" id="cw"></p><p class="cm" id="cm"></p></div>
   <div id="rail"></div>
   <div class="wline" id="wline"><span class="wname" id="wname"></span><i class="wsep"></i><span class="seg" id="seg"><span class="segin" id="segin"></span></span></div>
@@ -413,7 +412,7 @@ function setLang(code){const L=I18N[code]||I18N.en;LANG=I18N[code]?code:'en';
     Object.assign(c,{l:o.l,d:o.d,wh:o.wh,wh2:o.wh2,ch:o.ch,rel:o.rel});if(LANG!=='en'&&o.rel)c.rel=o.rel.map(x=>{const g=T2I[x],h=g&&L.f[g];return h?h[0]:x});
     if(LANG!=='en'){c.ch=L.ch[CHK[k]]||o.ch;if(f){c.l=f[0];c.d=f[1];c.wh=f[2]||'';c.wh2=''}else{c.wh2='';const n=NOID[o.l];if(n){c.l=TX(n+'l');c.d=TX(n+'d');c.wh=''}}}});
   const de=document.documentElement;de.lang=LANG;const rtl=L.dir==='rtl';$('center').dir=rtl?'rtl':'ltr';$('wline').dir=rtl?'rtl':'ltr';
-  $('hint').textContent=TX('hint');navLabels();$('flag').textContent=FLAG[LANG]||'🌐';$('lang').setAttribute('aria-label',(L.ui&&L.ui.language)||'Language');$('sofyswitch').setAttribute('aria-label',(L.ui&&L.ui.sofy_tour)||'Sofaly tour');$('bubbleX').setAttribute('aria-label',(L.ui&&L.ui.dismiss)||'Dismiss');
+  navLabels();$('flag').textContent=FLAG[LANG]||'🌐';$('lang').setAttribute('aria-label',(L.ui&&L.ui.language)||'Language');$('sofyswitch').setAttribute('aria-label',(L.ui&&L.ui.sofy_tour)||'Sofaly tour');$('bubbleX').setAttribute('aria-label',(L.ui&&L.ui.dismiss)||'Dismiss');
   $('screen').dir=rtl?'rtl':'ltr';$('sback').setAttribute('aria-label',SX('back'));
   $('sheet').dir=rtl?'rtl':'ltr';$('shx').setAttribute('aria-label',(L.ui&&L.ui.dismiss)||'Close');
   if(scr){$('scTx').textContent=SX(scr.t);if(scr.render)scr.render()}if(sh)renderSheet(false)}
@@ -522,7 +521,7 @@ function recolor(){const k=ORDER[cur];icons.forEach((e,i)=>e.style.setProperty('
 $('sofyswitch').addEventListener('click',e=>{tour=!tour;e.currentTarget.setAttribute('aria-pressed',tour);sofy.classList.toggle('hide',!tour);if(tour)place(ORDER[cur],false);else quiet()});
 /* ---------- teclas, roda, toque (mesma lógica de HomeCruz.teclaFaixa/aplicar) ---------- */
 const REPETICAO_RAPIDA=4,SOM_A_CADA=3;
-function hideHint(){$('hint').classList.add('off')}
+function hideHint(){}
 function stepCard(d,repeat){const n=cards.length,ni=sel[cur]+d;
   if(ni<0||ni>=n){if(repeat===0)Snd.play('BORDA',cur);return}
   const rapida=repeat>=REPETICAO_RAPIDA;if(!rapida||repeat%SOM_A_CADA===0)Snd.play('ANDAR',cur);select(ni,d)}
