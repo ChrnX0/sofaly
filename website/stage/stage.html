@@ -347,7 +347,7 @@ const rail=$('rail'),clip=$('clip');
 const icons=ORDER.map((k,i)=>{const e=document.createElement('button');e.className='wi';e.style.setProperty('--c',wcol(k));e.setAttribute('aria-label',W[k].n);
   e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[k]+'</svg>';e.addEventListener('click',()=>{if(i!==cur)goWorld(i,true)});rail.appendChild(e);return e});
 function railLayout(){icons.forEach((e,i)=>{
-  if(i===cur){e.style.transform='translate('+((M+15-RX)*U)+'px,'+(-16*U)+'px) scale(1.875)';e.style.opacity=1;e.tabIndex=-1}
+  if(i===cur){e.style.transform='translate('+((M+15-RX)*U)+'px,'+(-36*U)+'px) scale(1.875)';e.style.opacity=1;e.tabIndex=-1}
   else{const sc=Math.min(1,Math.max(.75,24/(16*U)));e.style.setProperty('--sc',sc);e.style.transform='translate(0,'+((i-cur)*20*U)+'px) scale('+sc+')';e.style.opacity=.38;e.tabIndex=0}})}
 function anim(el,from,dur,delay,ease){if(RM||!el.animate)return;el.animate(from,{duration:dur,delay:delay||0,easing:ease||'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}
 const SHORT=d=>{let s=d.split(/(?<=[.!?])\s/)[0];return s.length>96?s.slice(0,94).replace(/\s+\S*$/,'')+'…':s};
