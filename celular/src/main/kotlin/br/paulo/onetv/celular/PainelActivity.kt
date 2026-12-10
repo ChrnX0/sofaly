@@ -189,7 +189,11 @@ class PainelActivity : Activity() {
     @Deprecated("Activity simples, sem AndroidX")
     override fun onBackPressed() { if (web.canGoBack()) web.goBack() else @Suppress("DEPRECATION") super.onBackPressed() }
 
-    override fun onDestroy() { ponte?.abandonar(); if (::web.isInitialized) web.destroy(); super.onDestroy() }
+    override fun onDestroy() {
+        // Caça 10/12/2026: tela fechada com o seletor de arquivos aberto deixava o callback do WebView sem resposta.
+        escolha?.onReceiveValue(null); escolha = null
+        ponte?.abandonar(); if (::web.isInitialized) web.destroy(); super.onDestroy()
+    }
 
     private inner class Cliente : WebViewClient() {
         override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, erro: SslError) {

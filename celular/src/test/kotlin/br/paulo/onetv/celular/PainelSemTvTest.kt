@@ -36,4 +36,11 @@ class PainelSemTvTest {
         assertTrue("tentar de novo volta a tentar o Tailscale", tentar.contains("tentouFora = false"))
         assertTrue("e esconde o aviso", tentar.contains("semTv.visibility = View.GONE"))
     }
+
+    @Test fun fecharATelaRespondeOSeletorPendente() {
+        val i = fonte.indexOf("override fun onDestroy(")
+        assertTrue(i >= 0)
+        val destroy = fonte.substring(i, fonte.indexOf("private inner class Cliente"))
+        assertTrue("callback do seletor pendente recebe null", destroy.contains("escolha?.onReceiveValue(null)"))
+    }
 }
