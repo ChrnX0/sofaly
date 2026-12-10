@@ -265,6 +265,8 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
     private fun cartao(c: Card): View {
         val raio = dp(DesignTokens.RADIUS_SMALL + 2).toFloat()
         val recorteAntigo = HomeDrawDebug.APPS_RECORTE_ANTIGO in HomeDrawDebug.reducoes
+        val semRecorte = HomeDrawDebug.APPS_SEM_RECORTE in HomeDrawDebug.reducoes
+        val semSombra = HomeDrawDebug.APPS_SEM_SOMBRA in HomeDrawDebug.reducoes
         val moldura = FrameLayout(context).apply {
             tag = c
             isFocusable = true; isFocusableInTouchMode = true
@@ -275,7 +277,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             clipToOutline = recorteAntigo
             if (c.kind == Kind.HIDDEN || c.kind == Kind.FROZEN) alpha = 0.6f
         }
-        val img = (if (recorteAntigo) ImageView(context) else BannerArredondado(context, raio)).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
+        val img = (if (recorteAntigo || semRecorte) ImageView(context) else BannerArredondado(context, raio)).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
         val nome = TextView(context).apply {
             text = c.name; setTextColor(Estilo.TEXTO); typeface = forte; sp(this, 16f); gravity = Gravity.CENTER
             maxLines = 2; ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(dp(8), 0, dp(8), 0)
@@ -319,7 +321,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
             val f = if (tem) 1.08f else 1f
             v.animate().scaleX(f).scaleY(f).setDuration(DesignTokens.MS_QUICK).start()
             v.foreground = if (tem) anel else null
-            v.translationZ = if (tem) dp(4).toFloat() else 0f
+            v.translationZ = if (tem && !semSombra) dp(4).toFloat() else 0f
             v.alpha = if (tem) 1f else if (c.kind == Kind.HIDDEN || c.kind == Kind.FROZEN) 0.6f else 1f
             if (tem) {
                 emFoco = c

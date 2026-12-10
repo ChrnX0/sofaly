@@ -108,16 +108,25 @@ object HomeDrawDebug {
      */
     val REDUCOES = listOf("sombra_texto_leve", "recorte_banner", "sombra_foco", "camada_cards", "icones_parados", "texto_camada", "camada_fora",
         "sem_paralaxe", "capa_sem_zoom", "camada_nomes", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO)   // fundo_opaco virou padrão (04/12/2026)
+        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_RECORTE, APPS_SEM_SOMBRA)   // fundo_opaco virou padrão (04/12/2026)
 
     private val SO_NO_STRIP = setOf("camada_cards", "icones_parados", "texto_camada", "sem_paralaxe", "capa_sem_zoom", "subir_cpu",
-        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO)
+        "fundo_metade", "fundo_quarto", APPS_RECORTE_ANTIGO, APPS_SEM_RECORTE, APPS_SEM_SOMBRA)
 
     /**
      * apps_recorte_antigo (10/12/2026): os cartões de "Todos os apps" voltam ao recorte arredondado (clipToOutline) em vez
      * do banner que se pinta arredondado ([BannerArredondado]). Vale ao abrir a tela de novo. Só para medir novo x antigo.
      */
     const val APPS_RECORTE_ANTIGO = "apps_recorte_antigo"
+
+    /**
+     * apps_sem_recorte (10/12/2026): os banners de "Todos os apps" saem com canto reto (ImageView comum, sem pincel
+     * arredondado nem recorte). Mede o teto, como capa_sem_recorte; se ganhar, os banners passam a ser assados com o canto.
+     */
+    const val APPS_SEM_RECORTE = "apps_sem_recorte"
+
+    /** apps_sem_sombra (10/12/2026): o cartão em foco de "Todos os apps" fica sem translationZ (sem a sombra do Android). */
+    const val APPS_SEM_SOMBRA = "apps_sem_sombra"
     private val SO_NA_VIEW = setOf("guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve")
     private const val SOMBRA_TEXTO_LEVE_DP = 3f
     private const val SOMBRA_CARD_PARADO_DP = 5f   // os cards fora de foco têm 4 dp; o em foco 10 e o anel 14
