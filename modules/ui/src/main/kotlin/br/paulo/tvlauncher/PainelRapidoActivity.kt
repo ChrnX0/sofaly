@@ -116,6 +116,9 @@ class PainelRapidoActivity : Activity() {
         internal const val DETALHE_SP = 16f
         /** Botões redondos do cabeçalho e do Tocando agora. */
         internal const val BOTAO_DP = 34
+        /** Área de toque e de foco dos botões redondos (48 dp); o círculo continua com [BOTAO_DP] e a folga fica transparente. */
+        internal const val ALVO_DP = 48
+        internal const val FOLGA_ANEL_DP = (ALVO_DP - BOTAO_DP) / 2
         /** A tag da bolinha "+" (um id de perfil nunca é "+"): o foco volta para ela depois de apagar o último perfil. */
         internal const val TAG_MAIS = "+"
         /** Fundo do painel: azul-ardósia escuro e opaco, como o do Google (e próximo do FUNDO do launcher). */
@@ -320,23 +323,26 @@ class PainelRapidoActivity : Activity() {
     // cabecalho() e mostrarClima(): QuickPanelHeader.kt (Refatoração G, fase 5).
 
     /** Botão redondo do cabeçalho: vidro claro em repouso, branco e cresce com o foco. */
-    internal fun botaoRedondo(dentro: View, descricao: String, aoClicar: () -> Unit): FrameLayout = FrameLayout(this).apply {
+    internal fun botaoRedondo(dentro: View, descricao: String, folgaAnel: Int = 0, aoClicar: () -> Unit): FrameLayout = FrameLayout(this).apply {
         isFocusable = true
         isClickable = true
         Estilo.comoBotao(this)
         contentDescription = descricao
-        background = if (dentro is ImageView) null else anel(false)
+        background = if (dentro is ImageView) null else anel(false, folgaAnel)
         val lado = if (dentro is ImageView) dp(BOTAO_DP - 4) else dp(16)
         addView(dentro, FrameLayout.LayoutParams(lado, lado, Gravity.CENTER))
         setOnClickListener { aoClicar() }
         setOnFocusChangeListener { v, foco ->
-            v.background = if (dentro is ImageView && !foco) null else anel(foco)
+            v.background = if (dentro is ImageView && !foco) null else anel(foco, folgaAnel)
             (dentro as? IconeCard)?.let { it.definirCor(if (foco) Estilo.corIconeNoFoco(this@PainelRapidoActivity) else Estilo.corEmRepouso(it.tipo, Estilo.TEXTO)) }
             v.animate().scaleX(if (foco) 1.1f else 1f).scaleY(if (foco) 1.1f else 1f).setDuration(Estilo.FOCO_MS).start()
         }
     }
 
-    private fun anel(foco: Boolean) = GradientDrawable().apply {
+    /** O círculo; com [folga] > 0 ele fica encolhido dentro da área maior (a folga não desenha nem muda o visual). */
+    private fun anel(foco: Boolean, folga: Int = 0): android.graphics.drawable.Drawable = android.graphics.drawable.InsetDrawable(circulo(foco), dp(folga))
+
+    private fun circulo(foco: Boolean) = GradientDrawable().apply {
         shape = GradientDrawable.OVAL
         // o foco de todo o sistema (26/11/2026): círculo mais claro com a borda creme; parado, a caixa sem contorno
         setColor(if (foco) Estilo.FOCO_CARTAO else Estilo.CAIXA)

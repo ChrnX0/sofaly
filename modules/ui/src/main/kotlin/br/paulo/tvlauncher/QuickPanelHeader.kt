@@ -47,10 +47,10 @@ internal fun PainelRapidoActivity.cabecalho(): View {
     }
     // Dois botões de configurações ao lado do perfil (12/11/2026, dono): o ícone do launcher abre as nossas
     // Configurações; a engrenagem abre as do Android (o app de Configurações fica fora da linha de apps).
-    val configLauncher = botaoRedondo(IconeCard(this, "launcher"), getString(R.string.pr_configuracoes)) {
+    val configLauncher = botaoRedondo(IconeCard(this, "launcher"), getString(R.string.pr_configuracoes), PainelRapidoActivity.FOLGA_ANEL_DP) {
         abrirEFechar(TvScreens.intent(this, TvScreens.CONFIG))
     }
-    val configTv = botaoRedondo(IconeCard(this, "sistema"), getString(R.string.pr_config_tv)) {
+    val configTv = botaoRedondo(IconeCard(this, "sistema"), getString(R.string.pr_config_tv), PainelRapidoActivity.FOLGA_ANEL_DP) {
         abrirEFechar(Intent(Settings.ACTION_SETTINGS))
     }
     fotoPerfil = ImageView(this).apply {
@@ -59,7 +59,7 @@ internal fun PainelRapidoActivity.cabecalho(): View {
         outlineProvider = circulo()
         avatarNoFundo(this, dp(PainelRapidoActivity.BOTAO_DP), if (visita) null else Perfil.ativa(this@cabecalho), visita)
     }
-    val perfil = botaoRedondo(fotoPerfil, getString(R.string.pr_perfis)) {
+    val perfil = botaoRedondo(fotoPerfil, getString(R.string.pr_perfis), PainelRapidoActivity.FOLGA_ANEL_DP) {
         linhaPerfis.visibility = if (linhaPerfis.visibility == View.VISIBLE) View.GONE else View.VISIBLE
     }
     val topo = LinearLayout(this).apply {
@@ -70,9 +70,12 @@ internal fun PainelRapidoActivity.cabecalho(): View {
         addView(txtHora, LinearLayout.LayoutParams(0, -2, 1f))
         // Modo visita: nada de Configurações nem de trocar perfil.
         if (!visita) {
-            addView(configLauncher, LinearLayout.LayoutParams(dp(PainelRapidoActivity.BOTAO_DP), dp(PainelRapidoActivity.BOTAO_DP)).apply { marginEnd = dp(Estilo.E1) })
-            addView(configTv, LinearLayout.LayoutParams(dp(PainelRapidoActivity.BOTAO_DP), dp(PainelRapidoActivity.BOTAO_DP)).apply { marginEnd = dp(Estilo.E1) })
-            addView(perfil, LinearLayout.LayoutParams(dp(PainelRapidoActivity.BOTAO_DP), dp(PainelRapidoActivity.BOTAO_DP)))
+            // Área de 48 dp com o círculo de 34 dp no meio: a folga de 7 dp de cada lado entra na conta do espaço entre eles.
+            val alvo = dp(PainelRapidoActivity.ALVO_DP)
+            val folga = dp(PainelRapidoActivity.FOLGA_ANEL_DP)
+            addView(configLauncher, LinearLayout.LayoutParams(alvo, alvo).apply { marginEnd = dp(Estilo.E1) - 2 * folga })
+            addView(configTv, LinearLayout.LayoutParams(alvo, alvo).apply { marginEnd = dp(Estilo.E1) - 2 * folga })
+            addView(perfil, LinearLayout.LayoutParams(alvo, alvo).apply { marginEnd = -folga })
         }
     }
     return LinearLayout(this).apply {
