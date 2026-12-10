@@ -15,7 +15,7 @@ import br.paulo.tvlauncher.Estilo.Papel
  * chamando `Estilo.<função>`: no Estilo cada uma só repassa para cá, com os mesmos padrões.
  */
 object StyleFocus {
-    fun traco(ctx: Context, cor: Int = ACENTO): Drawable = with(Estilo) {
+    fun traco(ctx: Context, cor: Int = Estilo.ACENTO): Drawable = with(Estilo) {
             Traco(dp(ctx, 4).toFloat(), dp(ctx, 6).toFloat(), dp(ctx, 10).toFloat(), dp(ctx, 14).toFloat(), cor)
     }
 

@@ -87,7 +87,7 @@ object StyleCard {
         }
     }
 
-    fun cartao(ctx: Context, icone: String, nome: CharSequence, detalhe: CharSequence? = null, alturaDp: Int = CARTAO_ALTURA,
+    fun cartao(ctx: Context, icone: String, nome: CharSequence, detalhe: CharSequence? = null, alturaDp: Int = Estilo.CARTAO_ALTURA,
                aoClicar: (() -> Unit)? = null): LinearLayout {
         with(Estilo) {
             val desenho = br.paulo.tvlauncher.home.IconeCard(ctx, icone).apply { definirCor(corDoIcone(icone)) }
