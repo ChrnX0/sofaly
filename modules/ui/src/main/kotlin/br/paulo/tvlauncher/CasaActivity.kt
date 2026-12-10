@@ -14,6 +14,8 @@ import android.widget.ScrollView
 import android.widget.TextView
 import br.paulo.tvlauncher.home.Home
 import br.paulo.tvlauncher.network.CasaHA
+import br.paulo.tvlauncher.network.HomeAssistantLight
+import br.paulo.tvlauncher.network.HomeAssistantRooms
 
 /**
  * Tela "Casa" (ideia grande 1): os aparelhos do Home Assistant com o controle. OK liga/desliga (cena e script: roda).
@@ -27,7 +29,7 @@ import br.paulo.tvlauncher.network.CasaHA
  *  - luz com brilho: SEGURAR OK entra no ajuste, ◀ ▶ muda de 10 em 10 %, OK ou VOLTAR sai (◀ ▶ soltos continuam
  *    andando entre os cartões, que é o que a pessoa espera numa grade);
  *  - luz com cor ou temperatura (ideia 50, 14/11/2026): no mesmo ajuste, ▲ ▼ trocam o tom (quente, neutra, fria e,
- *    na luz colorida, 7 cores; ver [CasaHA.CorLuz]);
+ *    na luz colorida, 7 cores; ver [HomeAssistantLight.Tone]);
  *  - ao vivo: com a tela aberta, relê o Home Assistant a cada [VIVO_MS] e atualiza só os cartões (sem refazer a grade,
  *    para o foco não pular); uma luz apagada pelo celular aparece apagada aqui;
  *  - sem configuração: estado vazio com a explicação, nunca uma tela só com o título.
@@ -232,7 +234,7 @@ class CasaActivity : Activity() {
         fun cartoesDe(l: List<CasaHA.Entidade>) = l.map { e -> cartao(e).casca.also { if (e.id == focoAntes) alvo = it } }
         val a = areas
         if (a != null && lista.any { it.id in a }) {
-            for ((comodo, l) in CasaHA.agruparPorComodo(lista, a)) grupo(comodo ?: getString(R.string.casa_sem_comodo), cartoesDe(l))
+            for ((comodo, l) in HomeAssistantRooms.group(lista, a) { it.id }) grupo(comodo ?: getString(R.string.casa_sem_comodo), cartoesDe(l))
         } else {
             // Sem cômodos: aparelhos primeiro (luz e tomada são o uso do dia a dia; cena é de vez em quando).
             grupo(getString(R.string.casa_secao_aparelhos), cartoesDe(lista.filter { !cena(it) }))
@@ -362,7 +364,7 @@ class CasaActivity : Activity() {
     }
 
     // Ideia 50: os tons da luz em ajuste e o escolhido (-1 = nenhum ainda).
-    internal var ajusteCores: List<CasaHA.CorLuz> = emptyList()
+    internal var ajusteCores: List<HomeAssistantLight.Tone> = emptyList()
     internal var ajusteCor = -1
 
     internal val mandarCor = Runnable {
