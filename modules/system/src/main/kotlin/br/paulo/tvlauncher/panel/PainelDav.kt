@@ -1,17 +1,12 @@
 package br.paulo.tvlauncher.panel
 
-import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.HttpDate
 import android.content.Context
-import android.util.Log
 import java.io.File
 import java.io.FileInputStream
-import java.io.FileOutputStream
-import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.nio.file.Files
-import java.util.UUID
 
 /**
  * A TV como UNIDADE DE REDE (14/11/2026, pedido do dono: "aparecer no explorador de arquivos do Windows como uma
@@ -32,17 +27,17 @@ import java.util.UUID
 object PainelDav {
     private const val LIMITE_XML = 64 * 1024   // PROPFIND, PROPPATCH e LOCK mandam XML pequeno
     /** PROPPATCH e LOCK: as regex do DavLogica são quadráticas no pior caso (64 KB de "<a><a>..." = 6 s no PC). */
-    private const val LIMITE_XML_REGEX = 8 * 1024
+    internal const val LIMITE_XML_REGEX = 8 * 1024
     /** Prazo total do corpo XML chunked (o Content-Length já tem o dele no PainelHttp). */
     private const val PRAZO_XML_MS = 30_000L
-    private const val LOCK_SEGUNDOS = 3600
+    internal const val LOCK_SEGUNDOS = 3600
 
     /**
      * A resposta nunca roda nada no endereço do painel: "sandbox" põe o que for aberto no navegador numa origem à parte,
      * sem cookie nem script (um .html enviado para a TV não consegue mexer no painel).
      */
     private const val CSP = "sandbox; default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'"
-    private val CABECALHOS = mapOf("Content-Security-Policy" to CSP, "DAV" to "1, 2", "MS-Author-Via" to "DAV")
+    internal val CABECALHOS = mapOf("Content-Security-Policy" to CSP, "DAV" to "1, 2", "MS-Author-Via" to "DAV")
 
     /** A chave está ligada (e o painel no ar, que é de onde vem a porta e o PIN)? */
     fun ligado(ctx: Context): Boolean = PainelArmazem.unidadeRede(ctx) && PainelArmazem.podeLigar(ctx)
@@ -117,16 +112,16 @@ object PainelDav {
 
     // ---------------------------------------------------------------- respostas
 
-    private fun texto(saida: OutputStream, req: Requisicao, codigo: Int, msg: String, extras: Map<String, String> = emptyMap()) {
+    internal fun texto(saida: OutputStream, req: Requisicao, codigo: Int, msg: String, extras: Map<String, String> = emptyMap()) {
         val corpo = if (req.metodo == "HEAD") ByteArray(0) else (msg + "\n").toByteArray()
         PainelHttp.escrever(saida, codigo, "text/plain; charset=utf-8", corpo, CABECALHOS + extras)
     }
 
-    private fun xml(saida: OutputStream, codigo: Int, xml: String, extras: Map<String, String> = emptyMap()) =
+    internal fun xml(saida: OutputStream, codigo: Int, xml: String, extras: Map<String, String> = emptyMap()) =
         PainelHttp.escrever(saida, codigo, "application/xml; charset=utf-8", xml.toByteArray(Charsets.UTF_8), CABECALHOS + extras)
 
     /** O XML pequeno do pedido (PROPFIND, LOCK, PROPPATCH), com Content-Length ou chunked. */
-    private fun corpoXml(req: Requisicao, entrada: InputStream, limite: Int = LIMITE_XML): String {
+    internal fun corpoXml(req: Requisicao, entrada: InputStream, limite: Int = LIMITE_XML): String {
         val b = if (req.chunked) {
             val r = DavLogica.LeitorChunked(entrada)
             val buf = java.io.ByteArrayOutputStream()
@@ -236,234 +231,5 @@ object PainelDav {
         }
     }
 
-    // ---------------------------------------------------------------- gravar
-
-    private fun pai(rel: String) = rel.substringBeforeLast('/', "")
-
-    /** A pasta onde [rel] vai ficar; sem ela, 409 (a RFC manda assim: "crie a pasta antes"). */
-    private fun pastaPai(rel: String): File {
-        val p = try { PainelArquivos.resolver(pai(rel)) } catch (e: PainelArquivos.Erro) { throw PainelArquivos.Erro(409, "a pasta de destino não existe") }
-        if (!p.isDirectory) throw PainelArquivos.Erro(409, "o destino não é uma pasta")
-        return p
-    }
-
-    /**
-     * PUT: grava o arquivo. Como no envio pela aba Arquivos, vai primeiro para um ".parcial" escondido e só ganha o
-     * nome no fim (conexão caiu no meio = nada pela metade com o nome certo). Vai direto para o disco, aos pedaços:
-     * um filme de 4 GB não passa pela memória. Antes de receber, confere o espaço livre (sempre sobram 200 MB).
-     */
-    private fun enviar(amb: Ambiente, req: Requisicao, entrada: InputStream, saida: OutputStream, rel: String, ip: String) {
-        if (rel.isEmpty()) return texto(saida, req, 405, "a raiz não é um arquivo")
-        val pasta = pastaPai(rel)
-        val alvo = PainelArquivos.resolver(rel, deveExistir = false)
-        if (alvo.isDirectory) return texto(saida, req, 405, "já existe uma pasta com esse nome")
-        // O Finder manda "chunked" (tamanho desconhecido) e avisa o total em X-Expected-Entity-Length.
-        val esperado = if (req.chunked) req.cabecalho("x-expected-entity-length")?.toLongOrNull() ?: -1L else req.tamanho
-        val livre = PainelArquivos.livre()
-        if (esperado > livre) return texto(saida, req, 507, "não cabe: faltam ${(esperado - livre) shr 20} MB na TV")
-        // "Expect: 100-continue": o cliente espera o nosso "pode mandar" antes do corpo (senha e espaço já conferidos).
-        if (req.cabecalho("expect")?.contains("100-continue", ignoreCase = true) == true) {
-            saida.write("HTTP/1.1 100 Continue\r\n\r\n".toByteArray(Charsets.ISO_8859_1)); saida.flush()
-        }
-        val fluxo: InputStream = if (req.chunked) DavLogica.LeitorChunked(entrada) else req.fluxoCorpo()
-        val parcial = File.createTempFile(".${alvo.name.takeSafe(40)}.", ".parcial", pasta)
-        var total = 0L
-        var antigoApagado = false
-        try {
-            FileOutputStream(parcial).use { out ->
-                val buf = ByteArray(64 * 1024)
-                while (true) {
-                    val n = fluxo.read(buf)
-                    if (n < 0) break
-                    total += n
-                    if (total > livre) throw PainelArquivos.Erro(507, "a memória da TV encheu durante o envio")
-                    // Relê o espaço a cada ~16 MB: dois envios em paralelo mediam o mesmo "livre" e juntos comiam a folga.
-                    if ((total - n) shr 24 != total shr 24 && PainelArquivos.livre() <= 0) throw PainelArquivos.Erro(507, "a memória da TV encheu durante o envio")
-                    out.write(buf, 0, n)
-                }
-                if (!req.chunked && total != req.tamanho) throw IOException("chegaram $total de ${req.tamanho} bytes")
-                out.fd.sync()
-            }
-            val existia = alvo.exists()
-            // rename() já substitui de uma vez; apagar antes perdia o antigo se o rename falhasse.
-            if (!parcial.renameTo(alvo)) {
-                if (existia && !alvo.delete()) throw PainelArquivos.Erro(409, "não consegui substituir o arquivo")
-                antigoApagado = existia
-                if (!parcial.renameTo(alvo)) throw PainelArquivos.Erro(500, "não consegui dar o nome final ao arquivo")
-            }
-            amb.avisar(alvo)
-            // Arquivo vazio é o "reservar o nome" do Windows e do Finder antes do envio de verdade: não enche o diário.
-            if (total > 0) amb.registrar(ip, "unidade de rede: enviar ${alvo.name.takeSafe(80)} (${total / 1024} KB)")
-            PainelHttp.escrever(saida, if (existia) 204 else 201, null, ByteArray(0), CABECALHOS)
-        } catch (e: Exception) {
-            // O antigo já saiu e o novo não ganhou o nome: o .parcial é a única cópia que sobrou (revisor 26/11).
-            if (!antigoApagado) parcial.delete()
-            if (e is PainelArquivos.Erro) throw e
-            throw if (e is IOException) e else IOException(e)
-        }
-    }
-
-    private fun apagar(amb: Ambiente, req: Requisicao, saida: OutputStream, rel: String, ip: String) {
-        if (rel.isEmpty()) return texto(saida, req, 403, "a raiz não se apaga")
-        val n = try { PainelArquivos.apagar(rel, amb::avisar) } catch (e: PainelArquivos.Erro) {
-            throw if (e.codigo == 400) PainelArquivos.Erro(403, e.message ?: "não pode") else e
-        }
-        amb.registrar(ip, "unidade de rede: apagar ${rel.take(80)} ($n item(ns))")
-        PainelHttp.escrever(saida, 204, null, ByteArray(0), CABECALHOS)
-    }
-
-    private fun criarPasta(req: Requisicao, entrada: InputStream, saida: OutputStream, rel: String) {
-        if (req.tamanho > 0 || req.chunked) { corpoXml(req, entrada); return texto(saida, req, 415, "MKCOL sem corpo") }
-        if (rel.isEmpty()) return texto(saida, req, 405, "a raiz já existe")
-        pastaPai(rel)
-        val nova = PainelArquivos.resolver(rel, deveExistir = false)
-        if (nova.exists()) return texto(saida, req, 405, "já existe")
-        if (!nova.mkdir()) return texto(saida, req, 500, "o Android não deixou criar a pasta")
-        PainelHttp.escrever(saida, 201, null, ByteArray(0), CABECALHOS)
-    }
-
-    /** Destino de MOVE/COPY já conferido: o caminho e se havia algo lá (apagado antes, com Overwrite: T). */
-    private class Destino(val rel: String, val existia: Boolean)
-
-    /** null = já existe e o cliente pediu para não sobrescrever (412). */
-    private fun prepararDestino(amb: Ambiente, req: Requisicao, origem: File, rel: String, movendo: Boolean): Destino? {
-        val dest = DavLogica.destino(req.cabecalho("destination"), req.cabecalho("host")) ?: throw PainelArquivos.Erro(400, "destino inválido")
-        if (dest.isEmpty() || dest == rel) throw PainelArquivos.Erro(403, "destino igual à origem")
-        pastaPai(dest)
-        val alvo = PainelArquivos.resolver(dest, deveExistir = false)
-        if (origem.isDirectory && ChecagensPainel.dentroDe(alvo.canonicalPath, origem.canonicalPath))
-            throw PainelArquivos.Erro(403, "não dá para pôr uma pasta dentro dela mesma")
-        // Destino que CONTÉM a origem (MOVE Fotos/2024/a.jpg -> Fotos): com Overwrite: T apagava Fotos inteira, origem
-        // junto, e só então o mover dava 404. Sem lixeira: perda definitiva.
-        if (alvo.exists() && ChecagensPainel.dentroDe(origem.canonicalPath, alvo.canonicalPath))
-            throw PainelArquivos.Erro(403, "o destino contém a origem")
-        // Mesmo arquivo com outra caixa ("foto.JPG" -> "foto.jpg"). Só o mesmo arquivo de verdade (isSameFile): num disco
-        // que diferencia caixa, "foto.jpg" é OUTRO arquivo e vale o Overwrite.
-        val mesmo = alvo.exists() && runCatching { Files.isSameFile(alvo.toPath(), origem.toPath()) }.getOrDefault(false)
-        // COPY de um arquivo para ele mesmo abria a leitura e depois a escrita do mesmo arquivo: zerava.
-        if (mesmo && !movendo) throw PainelArquivos.Erro(403, "destino igual à origem")
-        val existia = alvo.exists() && !mesmo
-        if (existia) {
-            if (!DavLogica.sobrescrever(req.cabecalho("overwrite"))) return null
-            // MOVE de pasta do sistema seria recusado pelo mover() DEPOIS de apagar o destino: confere antes.
-            if (movendo && !rel.contains('/') && origem.isDirectory && ChecagensPainel.pastaPadraoTopo(rel))
-                throw PainelArquivos.Erro(403, "a pasta \"$rel\" é do sistema e fica onde está")
-            // Arquivo sobre arquivo na cópia: não apaga antes; a cópia grava num temporário e o rename substitui no fim
-            // (revisor 26/11: disco cheio no meio deixava o destino apagado e um arquivo truncado com o nome certo).
-            if (movendo || origem.isDirectory || alvo.isDirectory) PainelArquivos.apagar(dest, amb::avisar)
-        }
-        return Destino(dest, existia)
-    }
-
-    private fun mover(amb: Ambiente, req: Requisicao, saida: OutputStream, rel: String, ip: String) {
-        if (rel.isEmpty()) return texto(saida, req, 403, "a raiz não se move")
-        val origem = PainelArquivos.resolver(rel)
-        val d = prepararDestino(amb, req, origem, rel, movendo = true) ?: return texto(saida, req, 412, "já existe no destino")
-        PainelArquivos.mover(rel, pai(d.rel), d.rel.substringAfterLast('/'), amb::avisar)
-        amb.registrar(ip, "unidade de rede: mover ${rel.take(60)} → ${d.rel.take(60)}")
-        PainelHttp.escrever(saida, if (d.existia) 204 else 201, null, ByteArray(0), CABECALHOS)
-    }
-
-    private fun copiar(amb: Ambiente, req: Requisicao, saida: OutputStream, rel: String, ip: String) {
-        val origem = PainelArquivos.resolver(rel)
-        if (tamanhoTotal(origem) > PainelArquivos.livre()) return texto(saida, req, 507, "não cabe na TV")
-        val d = prepararDestino(amb, req, origem, rel, movendo = false) ?: return texto(saida, req, 412, "já existe no destino")
-        val alvo = PainelArquivos.resolver(d.rel, deveExistir = false)
-        copiarTudo(origem, alvo, soAPasta = req.cabecalho("depth")?.trim() == "0")
-        amb.avisar(alvo)
-        amb.registrar(ip, "unidade de rede: copiar ${rel.take(60)} → ${d.rel.take(60)}")
-        PainelHttp.escrever(saida, if (d.existia) 204 else 201, null, ByteArray(0), CABECALHOS)
-    }
-
-    /** Bytes de um arquivo ou de uma pasta inteira (links simbólicos não contam nem são seguidos). */
-    private fun tamanhoTotal(f: File): Long =
-        if (Files.isSymbolicLink(f.toPath())) 0L
-        else if (f.isDirectory) (f.listFiles() ?: emptyArray()).sumOf { tamanhoTotal(it) } else f.length()
-
-    /** Copia sem seguir links simbólicos (um link poderia apontar para fora da memória interna). */
-    private fun copiarTudo(de: File, para: File, soAPasta: Boolean = false) {
-        if (Files.isSymbolicLink(de.toPath())) return
-        if (de.isDirectory) {
-            if (!para.exists() && !para.mkdir()) throw PainelArquivos.Erro(500, "o Android não deixou criar a pasta")
-            if (!soAPasta) (de.listFiles() ?: emptyArray()).forEach { copiarTudo(it, File(para, it.name)) }
-        } else {
-            val tmp = File.createTempFile(".${para.name.takeSafe(40)}.", ".parcial", para.parentFile)
-            try {
-                FileInputStream(de).use { i -> FileOutputStream(tmp).use { o -> i.copyTo(o, 64 * 1024); o.fd.sync() } }
-                tmp.setLastModified(de.lastModified())
-                if (!tmp.renameTo(para)) throw PainelArquivos.Erro(500, "não consegui dar o nome final ao arquivo")
-            } catch (e: Exception) { tmp.delete(); throw e }
-        }
-    }
-
-    // ---------------------------------------------------------------- travas e propriedades (de mentira)
-
-    private fun travar(req: Requisicao, entrada: InputStream, saida: OutputStream, rel: String) {
-        val corpo = if (req.tamanho > 0 || req.chunked) corpoXml(req, entrada, LIMITE_XML_REGEX) else ""
-        var f = PainelArquivos.resolver(rel, deveExistir = false)
-        var codigo = 200
-        if (!f.exists()) {
-            // LOCK num nome que não existe cria um arquivo vazio (RFC 4918, 9.10.4): é como o Windows reserva o nome.
-            pastaPai(rel)
-            if (!f.createNewFile()) return texto(saida, req, 409, "não consegui criar o arquivo")
-            f = PainelArquivos.resolver(rel)
-            codigo = 201
-        }
-        // Renovação (sem corpo, com If: (<token>)): devolve o mesmo token.
-        val token = Regex("<(opaquelocktoken:[^>]+)>").find(req.cabecalho("if") ?: "")?.groupValues?.get(1)
-            ?: "opaquelocktoken:${UUID.randomUUID()}"
-        xml(saida, codigo, DavLogica.lockXml(token, rel, f.isDirectory, DavLogica.donoDoLock(corpo), LOCK_SEGUNDOS),
-            mapOf("Lock-Token" to "<$token>"))
-    }
-
-    /** PROPPATCH: dizemos "ok" a tudo; só a data de modificação (que o Windows manda após copiar) vale de verdade. */
-    private fun proppatch(req: Requisicao, entrada: InputStream, saida: OutputStream, rel: String) {
-        val f = PainelArquivos.resolver(rel)
-        val props = DavLogica.propsDoProppatch(corpoXml(req, entrada, LIMITE_XML_REGEX))
-        DavLogica.dataPedida(props)?.let { f.setLastModified(it) }   // se o Android não deixar, fica a data da cópia
-        xml(saida, 207, DavLogica.proppatchXml(rel, f.isDirectory, props))
-    }
-}
-
-/**
- * Anúncio da unidade de rede por mDNS/DNS-SD (o mesmo mecanismo do PainelVizinhos): `_webdavs._tcp` com path=/dav/.
- * Apps e gerenciadores de arquivos que procuram servidores WebDAV na rede encontram a TV sem digitar o endereço. O
- * Windows não lista WebDAV em "Rede" (ver docs/unidade-de-rede.md): lá se mapeia pelo endereço. Só anunciado com a
- * porta https aberta e a chave ligada.
- */
-object AnuncioDav {
-    private const val TAG = "TvLauncher.Dav"
-    const val TIPO = "_webdavs._tcp."
-    private var nsd: android.net.nsd.NsdManager? = null
-    private var registro: android.net.nsd.NsdManager.RegistrationListener? = null
-
-    @Synchronized fun ligar(ctx: Context) {
-        if (registro != null) return
-        val app = ctx.applicationContext
-        val m = app.getSystemService(android.net.nsd.NsdManager::class.java) ?: return
-        nsd = m
-        val info = android.net.nsd.NsdServiceInfo().apply {
-            serviceName = PainelVizinhos.nomeDaTv(app).take(60)
-            serviceType = TIPO
-            port = PainelTls.PORTA
-            setAttribute("path", "${DavLogica.PREFIXO}/")
-        }
-        val r = object : android.net.nsd.NsdManager.RegistrationListener {
-            override fun onServiceRegistered(i: android.net.nsd.NsdServiceInfo) { Log.i(TAG, "unidade de rede anunciada: ${i.serviceName}") }
-            override fun onRegistrationFailed(i: android.net.nsd.NsdServiceInfo, e: Int) { Log.w(TAG, "anúncio falhou: $e") }
-            override fun onServiceUnregistered(i: android.net.nsd.NsdServiceInfo) {}
-            override fun onUnregistrationFailed(i: android.net.nsd.NsdServiceInfo, e: Int) {}
-        }
-        try { m.registerService(info, android.net.nsd.NsdManager.PROTOCOL_DNS_SD, r); registro = r }
-        catch (e: Exception) { Log.w(TAG, "mDNS indisponível: $e") }
-        MtpNaRede.ligar(app)     // e em "Este Computador", como um celular (MTP pela rede); anuncia o SSDP se a porta abriu
-    }
-
-    @Synchronized fun desligar() {
-        AnuncioUpnp.mostrarMtp(false)   // o atalho "· painel" em Rede continua (é do painel, não da unidade)
-        MtpNaRede.desligar()
-        val m = nsd ?: return
-        try { registro?.let { m.unregisterService(it) } } catch (_: Exception) {}
-        registro = null
-    }
+    // Gravar (PUT, DELETE, MKCOL, MOVE, COPY) e travas/propriedades (LOCK, PROPPATCH): PanelDavWrite.kt.
 }
