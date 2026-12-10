@@ -1264,7 +1264,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Parear com a TV":"Ghép nối với TV",
 "Na TV, ligue \"Depuração sem fio\" e entre em \"Parear dispositivo com código\". A TV lê o código sozinha.":"Trên TV, bật \"Gỡ lỗi không dây\" và mở \"Ghép nối thiết bị bằng mã ghép nối\". TV tự đọc mã.",
 "Dono do aparelho (opcional)":"Chủ sở hữu thiết bị (tùy chọn)",
-"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Trên TV, chọn \"Đặt launcher làm chủ sở hữu thiết bị\" và xác nhận. Tài khoản Google vẫn giữ nguyên.",
+"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"Trên TV, chọn \"Đặt Sofaly làm chủ sở hữu thiết bị\" và xác nhận. Tài khoản Google vẫn giữ nguyên.",
 "Abriu na TV. Use o controle.":"Đã mở trên TV. Hãy dùng điều khiển.",
 "passo desconhecido":"bước không xác định",
 "ligue antes as teclas do controle (passo 1)":"hãy bật phím điều khiển trước (bước 1)",

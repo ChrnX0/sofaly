@@ -1264,7 +1264,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Parear com a TV":"จับคู่กับทีวี",
 "Na TV, ligue \"Depuração sem fio\" e entre em \"Parear dispositivo com código\". A TV lê o código sozinha.":"บนทีวี เปิด \"การแก้ไขข้อบกพร่องแบบไร้สาย\" และเปิด \"จับคู่อุปกรณ์ด้วยรหัสการจับคู่\" ทีวีจะอ่านรหัสเอง",
 "Dono do aparelho (opcional)":"เจ้าของอุปกรณ์ (ไม่บังคับ)",
-"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"บนทีวี เลือก \"ให้ Launcher เป็นเจ้าของอุปกรณ์\" แล้วยืนยัน บัญชี Google ยังอยู่",
+"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"บนทีวี เลือก \"ให้ Sofaly เป็นเจ้าของอุปกรณ์\" แล้วยืนยัน บัญชี Google ยังอยู่",
 "Abriu na TV. Use o controle.":"เปิดบนทีวีแล้ว ใช้รีโมต",
 "passo desconhecido":"ขั้นตอนที่ไม่รู้จัก",
 "ligue antes as teclas do controle (passo 1)":"เปิดปุ่มรีโมตก่อน (ขั้นตอนที่ 1)",
