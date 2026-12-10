@@ -36,11 +36,11 @@ internal fun PainelRapidoActivity.midia(): View {
         addView(txtMidiaTitulo)
     }
     iconeTocar = IconeCard(this, "pausar")
-    val tocar = botaoRedondo(iconeTocar, getString(R.string.pr_tocar_pausar)) {
+    val tocar = botaoRedondo(iconeTocar, getString(R.string.pr_tocar_pausar), PainelRapidoActivity.FOLGA_ANEL_DP) {
         fundo.execute { TocandoAgoraTv.controlar(applicationContext, "alternar") }
         ui.removeCallbacks(medir); ui.postDelayed(medir, 400)   // sem tirar o agendado, cada OK criava outro ciclo de 3 s
     }
-    val proxima = botaoRedondo(IconeCard(this, "proxima"), getString(R.string.pr_proxima)) {
+    val proxima = botaoRedondo(IconeCard(this, "proxima"), getString(R.string.pr_proxima), PainelRapidoActivity.FOLGA_ANEL_DP) {
         fundo.execute { TocandoAgoraTv.controlar(applicationContext, "proxima") }
         ui.removeCallbacks(medir); ui.postDelayed(medir, 600)   // sem tirar o agendado, cada OK criava outro ciclo de 3 s
     }
@@ -53,8 +53,11 @@ internal fun PainelRapidoActivity.midia(): View {
         background = Estilo.superficie(this@midia, false)
         addView(imgMidiaApp, LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(Estilo.E2 - 4) })
         addView(textos, LinearLayout.LayoutParams(0, -2, 1f))
-        addView(tocar, LinearLayout.LayoutParams(dp(PainelRapidoActivity.BOTAO_DP), dp(PainelRapidoActivity.BOTAO_DP)).apply { marginStart = dp(Estilo.E1) })
-        addView(proxima, LinearLayout.LayoutParams(dp(PainelRapidoActivity.BOTAO_DP), dp(PainelRapidoActivity.BOTAO_DP)).apply { marginStart = dp(Estilo.E1) })
+        // Área de 48 dp com o círculo de 34 dp no meio; o espaço visual entre os círculos fica como era (8 dp).
+        val alvo = dp(PainelRapidoActivity.ALVO_DP)
+        val folga = dp(PainelRapidoActivity.FOLGA_ANEL_DP)
+        addView(tocar, LinearLayout.LayoutParams(alvo, alvo).apply { marginStart = dp(Estilo.E1) - folga })
+        addView(proxima, LinearLayout.LayoutParams(alvo, alvo).apply { marginStart = dp(Estilo.E1) - 2 * folga; marginEnd = -folga })
     }
     return cartaoMidia
 }
