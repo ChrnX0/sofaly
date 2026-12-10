@@ -53,7 +53,7 @@ internal fun MidiaRedeActivity.loginPlex() {
         estado = Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.rede_plex_pedindo))
         esquerda.addView(estado)
         corpo.addView(esquerda, LinearLayout.LayoutParams(0, -2, 1f))
-        qr = ImageView(this).apply { visibility = View.INVISIBLE; background = Estilo.fundo(this@loginPlex, Color.WHITE, Estilo.RAIO_PEQUENO) ; setPaddingRelative(dp(6), dp(6), dp(6), dp(6)) }
+        qr = ImageView(this).apply { visibility = View.INVISIBLE; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO; background = Estilo.fundo(this@loginPlex, Color.WHITE, Estilo.RAIO_PEQUENO) ; setPaddingRelative(dp(6), dp(6), dp(6), dp(6)) }
         corpo.addView(qr, LinearLayout.LayoutParams(dp(168), dp(168)).apply { marginStart = dp(Estilo.E3) })
         p.addView(corpo)
         deNovo = Estilo.botao(this, getString(R.string.rede_plex_outro), primario = true).apply { visibility = View.GONE; setOnClickListener { loginPlex() } }
@@ -155,7 +155,7 @@ internal fun MidiaRedeActivity.codigoOneDrive(appId: String) {
         esquerda.addView(estado)
         corpo.addView(esquerda, LinearLayout.LayoutParams(0, -2, 1f))
         runCatching { QrCodigo.bitmap(Nuvem.MS_PAGINA, dp(156)) }.getOrNull()?.let { bmp ->
-            corpo.addView(ImageView(this).apply { setImageBitmap(bmp); background = Estilo.fundo(this@codigoOneDrive, Color.WHITE, Estilo.RAIO_PEQUENO); setPaddingRelative(dp(6), dp(6), dp(6), dp(6)) },
+            corpo.addView(ImageView(this).apply { setImageBitmap(bmp); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO; background = Estilo.fundo(this@codigoOneDrive, Color.WHITE, Estilo.RAIO_PEQUENO); setPaddingRelative(dp(6), dp(6), dp(6), dp(6)) },
                 LinearLayout.LayoutParams(dp(168), dp(168)).apply { marginStart = dp(Estilo.E3) })
         }
         p.addView(corpo)
@@ -230,7 +230,7 @@ internal fun MidiaRedeActivity.codigoDropbox(chave: String) {
         esquerda.addView(estado)
         corpo.addView(esquerda, LinearLayout.LayoutParams(0, -2, 1f))
         runCatching { QrCodigo.bitmap(pagina, dp(156)) }.getOrNull()?.let { bmp ->
-            corpo.addView(ImageView(this).apply { setImageBitmap(bmp); background = Estilo.fundo(this@codigoDropbox, Color.WHITE, Estilo.RAIO_PEQUENO); setPaddingRelative(dp(6), dp(6), dp(6), dp(6)) },
+            corpo.addView(ImageView(this).apply { setImageBitmap(bmp); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO; background = Estilo.fundo(this@codigoDropbox, Color.WHITE, Estilo.RAIO_PEQUENO); setPaddingRelative(dp(6), dp(6), dp(6), dp(6)) },
                 LinearLayout.LayoutParams(dp(168), dp(168)).apply { marginStart = dp(Estilo.E3) })
         }
         p.addView(corpo)
@@ -332,7 +332,7 @@ internal fun MidiaRedeActivity.codigoVolta(servico: String, pagina: String, nume
         esquerda.addView(estado)
         corpo.addView(esquerda, LinearLayout.LayoutParams(0, -2, 1f))
         runCatching { QrCodigo.bitmap(pagina, dp(156)) }.getOrNull()?.let { bmp ->
-            corpo.addView(ImageView(this).apply { setImageBitmap(bmp); background = Estilo.fundo(this@codigoVolta, Color.WHITE, Estilo.RAIO_PEQUENO); setPaddingRelative(dp(6), dp(6), dp(6), dp(6)) },
+            corpo.addView(ImageView(this).apply { setImageBitmap(bmp); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO; background = Estilo.fundo(this@codigoVolta, Color.WHITE, Estilo.RAIO_PEQUENO); setPaddingRelative(dp(6), dp(6), dp(6), dp(6)) },
                 LinearLayout.LayoutParams(dp(168), dp(168)).apply { marginStart = dp(Estilo.E3) })
         }
         p.addView(corpo)
