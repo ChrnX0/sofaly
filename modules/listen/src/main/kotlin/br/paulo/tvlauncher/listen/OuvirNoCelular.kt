@@ -34,7 +34,7 @@ object OuvirNoCelular {
         val radio = Radios.ultima(ctx)
         val pos = Podcasts.posicoes(ctx).values.maxByOrNull { it.em }
         val feed = pos?.let { Podcasts.feed(ctx, it.feed) }
-        val ep = feed?.episodios?.firstOrNull { it.guid == pos.guid }?.takeIf { Podcasts.visivel(it, Podcasts.protegido(ctx)) }
+        val ep = Podcasts.episodioDe(feed?.episodios, pos.guid)?.takeIf { Podcasts.visivel(it, Podcasts.protegido(ctx)) }
         return escolher(radio, pos, ep, feed?.capa.orEmpty())
     }
 }

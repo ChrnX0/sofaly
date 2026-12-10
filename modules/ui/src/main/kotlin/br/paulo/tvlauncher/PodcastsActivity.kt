@@ -190,7 +190,7 @@ class PodcastsActivity : Activity() {
             ?: ep?.capa.orEmpty()
 
     internal fun continuarLista() = Podcasts.continuar(posicoes, assinaturas.map { it.url }.toSet())
-        .mapNotNull { p -> feeds[p.feed]?.episodios?.firstOrNull { it.guid == p.guid }?.let { Triple(p.feed, it, p) } }
+        .mapNotNull { p -> Podcasts.episodioDe(feeds[p.feed]?.episodios, p.guid)?.let { Triple(p.feed, it, p) } }
         .filter { Podcasts.visivel(it.second, protegido) }
 
     internal fun sugestoesVisiveis() = PodcastStarter.paraMostrar(sugestoes, assinaturas.map { it.url }.toSet(), protegido)
