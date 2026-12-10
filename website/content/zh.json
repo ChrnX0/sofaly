@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "来自网络",
-      "来自 Plex、Jellyfin、Emby、电脑或 NAS 文件夹（SMB、WebDAV、FTP、SFTP、NFS）、OneDrive、Dropbox、Box、Google 云端硬盘、UPnP 和 U 盘的视频、音乐和照片。",
+      "来自 Plex、Jellyfin、Emby、电脑或 NAS 文件夹、OneDrive、Dropbox、Box、Google 云端硬盘、UPnP 和 U 盘的视频、音乐和照片。",
       "已开启的服务器和 U 盘会自动出现；其他在添加中设置。"
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "私人 DNS",
-      "选择安全的 DNS（DNS over TLS）；如果它没有响应，电视会自动切回之前的设置。",
+      "选择安全的 DNS；如果它没有响应，电视会自动切回之前的设置。",
       "高级 › 网络。"
     ],
     "usage": [

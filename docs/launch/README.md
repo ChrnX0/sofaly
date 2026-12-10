@@ -167,7 +167,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>Watch</b> · Your movies, your series and a home-theater player. (14)</summary>
 
-- **From the network.** Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP and USB drives. <sub>Servers that are on and USB drives show up by themselves; the rest go in Add.</sub>
+- **From the network.** Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders, OneDrive, Dropbox, Box, Google Drive, UPnP and USB drives. <sub>Servers that are on and USB drives show up by themselves; the rest go in Add.</sub>
 - **A player that plays everything.** Dolby (AC3, E-AC3), DTS and TrueHD sound, and Blu-ray, DVD and anime subtitles, without installing Kodi or VLC. <sub>During a video, the player menu has audio, subtitles and subtitle size.</sub>
 - **Picks up where you stopped.** Movies and episodes come back at the right spot. The next episode starts after 10 seconds, and after 3 in a row the TV asks if you're still watching. <sub>Works by itself.</sub>
 - **Skip intro.** When a series' intro is known, “Skip intro · OK” shows up. You can also mark the intro once and the TV remembers. <sub>On out of the box.</sub>
@@ -326,7 +326,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **No ads at all.** No sponsored picks. The screen is yours. <sub>Always.</sub>
 - **No tracking.** No account, no usage analytics and no crash report leaving without you sending it. <sub>Always.</sub>
 - **A PIN where it matters.** Anything that changes the TV asks for a PIN, and actions that delete something ask again. Too many wrong tries? The wait grows each time. <sub>Remote access › PIN.</sub>
-- **Private DNS.** Pick a secure DNS (DNS over TLS); if it doesn't answer, the TV goes back to the previous one by itself. <sub>Advanced › Network.</sub>
+- **Private DNS.** Pick a secure DNS; if it doesn't answer, the TV goes back to the previous one by itself. <sub>Advanced › Network.</sub>
 - **Internet per app.** How much internet each app used and who it talked to, kept on the TV for 7 days. <sub>Advanced › Extras › Tools.</sub>
 - **PIN to change the home screen.** Nobody messes up your screen: moving, hiding or swapping asks for the PIN.
 

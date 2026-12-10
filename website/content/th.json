@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "จากเครือข่าย",
-      "วิดีโอ เพลง และรูปภาพจาก Plex, Jellyfin, Emby โฟลเดอร์บน PC หรือ NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP และไดรฟ์ USB",
+      "วิดีโอ เพลง และรูปภาพจาก Plex, Jellyfin, Emby โฟลเดอร์บน PC หรือ NAS, OneDrive, Dropbox, Box, Google Drive, UPnP และไดรฟ์ USB",
       "เซิร์ฟเวอร์ที่เปิดอยู่และไดรฟ์ USB จะแสดงเอง ที่เหลือเพิ่มได้ในเพิ่ม"
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS ส่วนตัว",
-      "เลือก DNS ที่ปลอดภัย (DNS over TLS) หากไม่ตอบ ทีวีจะกลับไปใช้ตัวก่อนหน้าเอง",
+      "เลือก DNS ที่ปลอดภัย หากไม่ตอบ ทีวีจะกลับไปใช้ตัวก่อนหน้าเอง",
       "ขั้นสูง › เครือข่าย"
     ],
     "usage": [

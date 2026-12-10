@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "ネットワークから",
-      "Plex、Jellyfin、Emby、PC や NAS のフォルダ（SMB、WebDAV、FTP、SFTP、NFS）、OneDrive、Dropbox、Box、Google ドライブ、UPnP、USB メモリの動画・音楽・写真。",
+      "Plex、Jellyfin、Emby、PC や NAS のフォルダ、OneDrive、Dropbox、Box、Google ドライブ、UPnP、USB メモリの動画・音楽・写真。",
       "起動中のサーバーと USB メモリは自動で表示。ほかは「追加」から。"
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "プライベート DNS",
-      "安全な DNS（DNS over TLS）を選択。応答がなければ、テレビが自動で前の設定に戻します。",
+      "安全な DNS を選択。応答がなければ、テレビが自動で前の設定に戻します。",
       "詳細 › ネットワーク。"
     ],
     "usage": [

@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "네트워크에서",
-      "Plex, Jellyfin, Emby, PC나 NAS 폴더(SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google 드라이브, UPnP, USB 메모리의 동영상, 음악, 사진.",
+      "Plex, Jellyfin, Emby, PC나 NAS 폴더, OneDrive, Dropbox, Box, Google 드라이브, UPnP, USB 메모리의 동영상, 음악, 사진.",
       "켜져 있는 서버와 USB 메모리는 저절로 나타나고, 나머지는 추가에서."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "개인 DNS",
-      "안전한 DNS(DNS over TLS)를 고르세요. 응답하지 않으면 TV가 스스로 이전 설정으로 돌아갑니다.",
+      "안전한 DNS를 고르세요. 응답하지 않으면 TV가 스스로 이전 설정으로 돌아갑니다.",
       "고급 › 네트워크."
     ],
     "usage": [

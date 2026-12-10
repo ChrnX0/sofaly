@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Från nätverket",
-      "Videor, musik och foton från Plex, Jellyfin, Emby, mappar på dator eller NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP och USB-minnen.",
+      "Videor, musik och foton från Plex, Jellyfin, Emby, mappar på dator eller NAS, OneDrive, Dropbox, Box, Google Drive, UPnP och USB-minnen.",
       "Servrar som är på och USB-minnen visas själva; resten lägger du till under Lägg till."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Privat DNS",
-      "Välj en säker DNS (DNS över TLS); om den inte svarar går tv:n tillbaka till den förra av sig själv.",
+      "Välj en säker DNS; om den inte svarar går tv:n tillbaka till den förra av sig själv.",
       "Avancerat › Nätverk."
     ],
     "usage": [

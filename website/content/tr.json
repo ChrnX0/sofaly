@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Ağdan",
-      "Plex, Jellyfin, Emby, PC veya NAS klasörleri (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP ve USB belleklerden video, müzik ve fotoğraf.",
+      "Plex, Jellyfin, Emby, PC veya NAS klasörleri, OneDrive, Dropbox, Box, Google Drive, UPnP ve USB belleklerden video, müzik ve fotoğraf.",
       "Açık sunucular ve USB bellekler kendiliğinden görünür; gerisi Ekle'den."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Özel DNS",
-      "Güvenli bir DNS seçin (TLS üzerinden DNS); yanıt vermezse televizyon kendiliğinden öncekine döner.",
+      "Güvenli bir DNS seçin; yanıt vermezse televizyon kendiliğinden öncekine döner.",
       "Gelişmiş › Ağ."
     ],
     "usage": [

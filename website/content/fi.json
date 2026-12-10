@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Verkosta",
-      "Videot, musiikki ja kuvat Plexistä, Jellyfinistä, Embystä, PC:n tai NAS:n kansioista (SMB, WebDAV, FTP, SFTP, NFS), OneDrivesta, Dropboxista, Boxista, Google Drivesta, UPnP:stä ja USB-asemilta.",
+      "Videot, musiikki ja kuvat Plexistä, Jellyfinistä, Embystä, PC:n tai NAS:n kansioista, OneDrivesta, Dropboxista, Boxista, Google Drivesta, UPnP:stä ja USB-asemilta.",
       "Päällä olevat palvelimet ja USB-asemat näkyvät itsestään; muut lisätään kohdassa Lisää."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Yksityinen DNS",
-      "Valitse turvallinen DNS (DNS over TLS); jos se ei vastaa, TV palaa edelliseen itsestään.",
+      "Valitse turvallinen DNS; jos se ei vastaa, TV palaa edelliseen itsestään.",
       "Lisäasetukset › Verkko."
     ],
     "usage": [

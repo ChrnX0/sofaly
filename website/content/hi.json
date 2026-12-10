@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "नेटवर्क से",
-      "Plex, Jellyfin, Emby, पीसी या NAS फ़ोल्डर (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP और USB ड्राइव से वीडियो, संगीत और फ़ोटो।",
+      "Plex, Jellyfin, Emby, पीसी या NAS फ़ोल्डर, OneDrive, Dropbox, Box, Google Drive, UPnP और USB ड्राइव से वीडियो, संगीत और फ़ोटो।",
       "चालू सर्वर और USB ड्राइव खुद दिखते हैं; बाकी जोड़ें में।"
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "निजी DNS",
-      "सुरक्षित DNS (DNS over TLS) चुनें; अगर वह जवाब न दे, तो टीवी खुद पिछले पर लौट जाता है।",
+      "सुरक्षित DNS चुनें; अगर वह जवाब न दे, तो टीवी खुद पिछले पर लौट जाता है।",
       "उन्नत › नेटवर्क।"
     ],
     "usage": [

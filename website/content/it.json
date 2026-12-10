@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Dalla rete",
-      "Video, musica e foto da Plex, Jellyfin, Emby, cartelle del PC o del NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP e chiavette USB.",
+      "Video, musica e foto da Plex, Jellyfin, Emby, cartelle del PC o del NAS, OneDrive, Dropbox, Box, Google Drive, UPnP e chiavette USB.",
       "I server accesi e le chiavette appaiono da soli; il resto va in Aggiungi."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS privato",
-      "Scegli un DNS sicuro (DNS over TLS); se non risponde, la TV torna da sola a quello precedente.",
+      "Scegli un DNS sicuro; se non risponde, la TV torna da sola a quello precedente.",
       "Avanzate › Rete."
     ],
     "usage": [

@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Ze sítě",
-      "Videa, hudba a fotky z Plexu, Jellyfinu, Emby, složek na PC nebo NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropboxu, Boxu, Google Drive, UPnP a USB disků.",
+      "Videa, hudba a fotky z Plexu, Jellyfinu, Emby, složek na PC nebo NAS, OneDrive, Dropboxu, Boxu, Google Drive, UPnP a USB disků.",
       "Zapnuté servery a USB disky se objeví samy; ostatní přidáte v Přidat."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Soukromé DNS",
-      "Zvolte bezpečné DNS (DNS over TLS); pokud neodpovídá, TV se sama vrátí k předchozímu.",
+      "Zvolte bezpečné DNS; pokud neodpovídá, TV se sama vrátí k předchozímu.",
       "Pokročilé › Síť."
     ],
     "usage": [

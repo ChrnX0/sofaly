@@ -358,7 +358,7 @@
     ],
     "network-library": [
       "من الشبكة",
-      "فيديو وموسيقى وصور من Plex وJellyfin وEmby ومجلدات الحاسوب أو NAS (SMB وWebDAV وFTP وSFTP وNFS) وOneDrive وDropbox وBox وGoogle Drive وUPnP وذاكرات USB.",
+      "فيديو وموسيقى وصور من Plex وJellyfin وEmby ومجلدات الحاسوب أو NAS وOneDrive وDropbox وBox وGoogle Drive وUPnP وذاكرات USB.",
       "تظهر الخوادم المشغّلة وذاكرات USB وحدها؛ والباقي من إضافة."
     ],
     "player": [
@@ -743,7 +743,7 @@
     ],
     "private-dns": [
       "DNS خاص",
-      "اختر DNS آمنًا (DNS عبر TLS)؛ وإن لم يستجب، يعود التلفاز وحده إلى السابق.",
+      "اختر DNS آمنًا؛ وإن لم يستجب، يعود التلفاز وحده إلى السابق.",
       "متقدم › الشبكة."
     ],
     "usage": [
