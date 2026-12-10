@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"Ziua din jurnalul DNS",
 "Ver os nomes que cada app consultou neste dia?":"Vedeți numele căutate de fiecare aplicație în această zi?",
 "Nada registrado neste dia.":"Nimic înregistrat în această zi.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Funcționează doar cu Sofaly ca proprietar al televizorului (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Funcționează doar cu Sofaly ca proprietar al televizorului",
 "Protetor de tela":"Economizor de ecran",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Când nimeni nu atinge telecomanda, de pe ecranul principal dispare totul în afară de fundal și pornește economizorul. Apoi fundalul se întunecă până se oprește televizorul (timpul de la „Se oprește singur”, mai jos).",
 "Quando a TV fica parada na home":"Când televizorul stă pe ecranul principal",

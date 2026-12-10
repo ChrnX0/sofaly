@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"DNS डायरी का दिन",
 "Ver os nomes que cada app consultou neste dia?":"उस दिन हर ऐप ने जिन नामों को खोजा, वे देखें?",
 "Nada registrado neste dia.":"उस दिन कुछ दर्ज नहीं हुआ।",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"केवल तभी काम करता है जब Sofaly टीवी का स्वामी (Device Owner) हो",
+"Só funciona com o Sofaly como dono da TV":"केवल तभी काम करता है जब Sofaly टीवी का स्वामी हो",
 "Protetor de tela":"स्क्रीनसेवर",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"जब कोई रिमोट नहीं छूता, तो होम से वॉलपेपर के सिवा सब हट जाता है और स्क्रीनसेवर आता है। फिर वॉलपेपर धीरे-धीरे धुंधला होता है जब तक TV बंद न हो (नीचे “अपने आप बंद हो” का समय)।",
 "Quando a TV fica parada na home":"जब TV होम पर रुका रहे",

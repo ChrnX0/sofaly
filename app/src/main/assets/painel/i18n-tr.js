@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"DNS günlüğü günü",
 "Ver os nomes que cada app consultou neste dia?":"Her uygulamanın o gün sorguladığı adları görmek ister misiniz?",
 "Nada registrado neste dia.":"O gün kayıt yok.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Yalnızca başlatıcı TV'nin sahibi olduğunda çalışır (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Yalnızca Sofaly TV'nin sahibi olduğunda çalışır",
 "Protetor de tela":"Ekran koruyucu",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Kumandaya kimse dokunmazsa ana ekrandan duvar kâğıdı dışında her şey kaybolur ve ekran koruyucu gelir. Sonra duvar kâğıdı TV kapanana kadar kararır (hemen aşağıdaki “Kendiliğinden kapan” süresi).",
 "Quando a TV fica parada na home":"TV ana ekranda beklerken",

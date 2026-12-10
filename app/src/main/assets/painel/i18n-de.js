@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"Tag im DNS-Tagebuch",
 "Ver os nomes que cada app consultou neste dia?":"Die Namen sehen, die jede App an diesem Tag abgefragt hat?",
 "Nada registrado neste dia.":"An diesem Tag nichts aufgezeichnet.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Funktioniert nur, wenn Sofaly Geräteinhaber des Fernsehers ist (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Funktioniert nur, wenn Sofaly Geräteinhaber des Fernsehers ist",
 "Protetor de tela":"Bildschirmschoner",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Wenn niemand die Fernbedienung benutzt, verschwindet alles vom Startbildschirm außer dem Hintergrund, und der Bildschirmschoner erscheint. Danach wird der Hintergrund dunkler, bis sich der Fernseher ausschaltet (die Zeit von „Selbst ausschalten“, gleich darunter).",
 "Quando a TV fica parada na home":"Wenn der Fernseher auf dem Startbildschirm bleibt",

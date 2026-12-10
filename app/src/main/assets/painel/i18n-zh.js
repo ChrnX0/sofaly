@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"DNS 日志日期",
 "Ver os nomes que cada app consultou neste dia?":"查看每个应用这一天查询的名称?",
 "Nada registrado neste dia.":"这一天没有记录。",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"仅在 Sofaly 是电视的设备所有者（Device Owner）时有效",
+"Só funciona com o Sofaly como dono da TV":"仅在 Sofaly 是电视的设备所有者时有效",
 "Protetor de tela":"屏保",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"没人碰遥控器时，主屏幕上除壁纸外的内容都会消失，进入屏保。之后壁纸逐渐变暗，直到电视关闭（即下方“自动关机”的时间）。",
 "Quando a TV fica parada na home":"电视停在主屏幕时",

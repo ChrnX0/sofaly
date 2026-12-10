@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"يوم يوميات DNS",
 "Ver os nomes que cada app consultou neste dia?":"عرض الأسماء التي بحث عنها كل تطبيق في هذا اليوم؟",
 "Nada registrado neste dia.":"لم يُسجَّل شيء في هذا اليوم.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"يعمل فقط عندما يكون Sofaly مالك التلفزيون (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"يعمل فقط عندما يكون Sofaly مالك التلفزيون",
 "Protetor de tela":"شاشة التوقف",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"عندما لا يلمس أحد جهاز التحكم، يختفي كل شيء من الشاشة الرئيسية إلا الخلفية، وتظهر شاشة التوقف. ثم تخفت الخلفية حتى يُطفأ التلفاز (مدة «إطفاء تلقائي» أدناه).",
 "Quando a TV fica parada na home":"عندما يبقى التلفاز على الشاشة الرئيسية",

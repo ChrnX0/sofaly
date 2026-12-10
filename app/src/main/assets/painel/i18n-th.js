@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"วันของบันทึก DNS",
 "Ver os nomes que cada app consultou neste dia?":"ดูชื่อที่แต่ละแอปค้นหาในวันนี้ไหม",
 "Nada registrado neste dia.":"วันนี้ไม่มีอะไรบันทึกไว้",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"ใช้ได้เฉพาะเมื่อตัวเรียกใช้งานเป็นเจ้าของทีวี (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"ใช้ได้เฉพาะเมื่อSofaly เป็นเจ้าของทีวี",
 "Protetor de tela":"ภาพพักหน้าจอ",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"เมื่อไม่มีใครแตะรีโมต ทุกอย่างจะหายจากหน้าหลักยกเว้นวอลเปเปอร์ แล้วภาพพักหน้าจอจะขึ้นมา จากนั้นวอลเปเปอร์จะมืดลงจนทีวีปิด (ตามเวลา “ปิดเอง” ด้านล่าง)",
 "Quando a TV fica parada na home":"เมื่อทีวีค้างอยู่ที่หน้าหลัก",

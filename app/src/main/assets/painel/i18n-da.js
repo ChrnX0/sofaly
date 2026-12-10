@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"Dag i DNS-dagbogen",
 "Ver os nomes que cada app consultou neste dia?":"Se de navne, hver app slog op denne dag?",
 "Nada registrado neste dia.":"Intet registreret denne dag.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Virker kun, når Sofaly er tv'ets ejer (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Virker kun, når Sofaly er tv'ets ejer",
 "Protetor de tela":"Pauseskærm",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Når ingen rører fjernbetjeningen, forsvinder alt fra startskærmen undtagen baggrunden, og pauseskærmen kommer. Derefter mørkner baggrunden, til tv’et slukker (tiden i “Sluk selv”, lige nedenfor).",
 "Quando a TV fica parada na home":"Når tv’et står på startskærmen",

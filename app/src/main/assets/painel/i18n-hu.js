@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"A DNS-napló napja",
 "Ver os nomes que cada app consultou neste dia?":"Megnézi, milyen neveket kerestek ezen a napon az egyes alkalmazások?",
 "Nada registrado neste dia.":"Ezen a napon nem lett semmi rögzítve.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Csak akkor működik, ha a Sofaly a tévé tulajdonosa (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Csak akkor működik, ha a Sofaly a tévé tulajdonosa",
 "Protetor de tela":"Képernyővédő",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Ha senki nem nyúl a távirányítóhoz, a kezdőképernyőről a háttérkép kivételével minden eltűnik, és bejön a képernyővédő. Ezután a háttérkép sötétedik, amíg a tévé ki nem kapcsol (a lent lévő „Magától kikapcsol” ideje).",
 "Quando a TV fica parada na home":"Amikor a tévé a kezdőképernyőn áll",

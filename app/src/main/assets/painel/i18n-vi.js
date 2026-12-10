@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"Ngày của nhật ký DNS",
 "Ver os nomes que cada app consultou neste dia?":"Xem các tên mà từng ứng dụng đã tra trong ngày này?",
 "Nada registrado neste dia.":"Ngày này chưa ghi lại gì.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Chỉ hoạt động khi trình khởi chạy là chủ sở hữu TV (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Chỉ hoạt động khi Sofaly là chủ sở hữu TV",
 "Protetor de tela":"Màn hình chờ",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Khi không ai chạm vào điều khiển, mọi thứ biến khỏi màn hình chính trừ hình nền, rồi màn hình chờ xuất hiện. Sau đó hình nền tối dần cho đến khi TV tắt (thời gian “Tự tắt” ngay bên dưới).",
 "Quando a TV fica parada na home":"Khi TV đứng yên ở màn hình chính",
