@@ -1478,3 +1478,127 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 
 /* Só para o leitor de tela (região viva #falaPainel): fora da vista, mas não display:none. */
 .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Painel v2 (10/12/2026): mesma identidade, melhor uso da tela no computador (>=900px). A ordem do HTML = ordem visual (teclado e leitor de tela). */
+@media (min-width: 900px) {
+  :root { --topo: 56px; --lateral: 232px; --gap: 16px; }
+  .topo { padding: 0 20px; }
+  /* ---- Menu lateral: compacto, cabe tudo; o item ativo com barra laranja (Jakob: como Cloudflare/Vercel) ---- */
+  .abas { padding: 12px 12px 16px; gap: 0; }
+  .aba, .aba.sub { min-height: 40px; padding: 0 12px; font-size: 16px; gap: 12px; border-radius: 10px; position: relative; }
+  .aba > span:last-child { padding: 3px 0; }
+  .aba.sub { min-height: 34px; font-size: 14px; margin-left: 22px; padding-left: 14px; }
+  .aba:not(.sub) ~ .aba:not(.sub) { margin-top: 8px; }
+  .aba[aria-selected="true"]::before, .aba.ativa::before, .aba.ativo::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--acento); }
+
+  /* ---- Conteúdo ---- */
+  .painel-aba { max-width: min(1600px, 100%); padding: 24px 32px 40px; margin: 0; }
+  .titulo-pagina { font-size: 32px; margin-bottom: 10px; letter-spacing: -.01em; }
+  .painel-aba > .explica-pagina { margin: 0 2px 18px; max-width: 78ch; }
+  .cartao { padding: 20px 24px; border-radius: 16px; margin-bottom: 0; }
+  .cartao > h2 { font-size: 17px; letter-spacing: 0; margin: 0 0 12px; }
+
+  /* ================= INÍCIO ================= */
+  #abaInicio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+  #abaInicio > * { grid-column: 1 / -1; }
+  #abaInicio > .heroi { grid-column: 1 / span 8; grid-row: span 2; align-self: stretch; min-height: 340px; }
+  #abaInicio > #cartaoSeusAtalhos, #abaInicio > #bloco-inicio-2 { grid-column: 9 / -1; align-self: stretch; }
+  #abaInicio > * { margin: 0; min-width: 0; }
+
+  /* Aviso de poderes: UMA linha fina (Von Restorff: é o único alerta); detalhe quebra embaixo, 15 px */
+  .linha-poderes { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 2px; align-items: center;
+    padding: 12px 18px 12px 20px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--atencao) 38%, transparent);
+    background: color-mix(in srgb, var(--atencao) 9%, var(--superficie)); box-shadow: none; }
+  .linha-poderes .poderes-titulo { grid-column: 1; margin: 0; font-size: 17px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .linha-poderes .poderes-quais { font-size: 15px; }
+  .linha-poderes #poderesExplica { grid-column: 1; margin: 0; font-size: 15px; }
+  .linha-poderes .botoes-linha { grid-column: 2; grid-row: 1 / span 2; margin: 0; display: flex; gap: 8px; align-items: center; }
+  .linha-poderes .botao-primario { background: var(--superficie2); color: var(--texto); border: 0; min-height: 40px; }
+  .linha-poderes .botao-primario:hover { background: var(--superficie-hover); }
+
+  /* Pedir à TV = a barra de comando (Plane/Vercel: a ação principal fica no topo, larga e inconfundível) */
+  #bloco-inicio-1 { padding: 18px 24px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--acento) 7%, var(--superficie)), var(--superficie)); }
+  #bloco-inicio-1 > h2 { grid-column: 1; grid-row: 1; margin: 0; font-size: 20px; white-space: nowrap; }
+  #bloco-inicio-1 > #formComando { grid-column: 2; grid-row: 1; margin: 0; display: flex; gap: 10px; }
+  #bloco-inicio-1 > .aviso-curto { grid-column: 2; grid-row: 2; margin: 8px 0 0; font-size: 14px; }
+  #bloco-inicio-1 > #statusComando, #bloco-inicio-1 > #exemplosComando { grid-column: 1 / -1; }
+  #formComando input { flex: 1; min-height: 52px; font-size: 18px; border-radius: 999px; padding: 0 22px; background: var(--fundo); border: 1px solid var(--borda-forte); }
+  #formComando input:focus { border-color: var(--acento); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 28%, transparent); }
+  #formComando button { min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--acento); color: #1a0d05; font-weight: 800; font-size: 17px; border: 0; }
+  #formComando button:hover { filter: brightness(1.08); }
+
+  /* Agora na TV: foto grande à esquerda, estado + controles à direita (Cloudflare/Fireflies: um cartão forte com visual) */
+  .heroi { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 16px 28px; padding: 22px; align-items: stretch; }
+  .heroi::after { display: none; }
+  .heroi > .miniatura { grid-column: 1; grid-row: 1 / span 3; display: block; position: relative; aspect-ratio: 16 / 9; align-self: start; width: 100%;
+    border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: #0b0b0b; box-shadow: 0 0 0 1px var(--borda-forte); cursor: pointer; }
+  .heroi > .miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .heroi > .miniatura:has(img[hidden]) { display: block; background: radial-gradient(120% 120% at 20% 10%, #2a2420, #0b0b0b); }
+  .heroi > .miniatura::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55)); pointer-events: none; }
+  .heroi > .miniatura:hover { box-shadow: 0 0 0 2px var(--acento); }
+  .heroi-texto { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 6px; }
+  .heroi .rotulo { font-size: 13px; letter-spacing: .08em; color: var(--texto-fraco); margin: 0; }
+  .heroi .grande { font-size: 30px; line-height: 1.2; margin: 0; }
+  .heroi-texto .botoes-linha { margin-top: 10px; display: flex; gap: 10px; }
+  .heroi-texto .botoes-linha > button { flex: 1; min-height: 46px; }
+  .heroi .rapido { grid-column: 2; grid-row: 2; margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-self: end; }
+  .heroi .rapido button { min-height: 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; border-radius: 14px; }
+  .heroi .rapido button span { font-size: 14px; }
+  .heroi > .link { grid-column: 2; grid-row: 3; justify-self: start; font-size: 16px; }
+
+  /* Atalhos / Mais usados: cartões com cabeçalho, preenchem a altura sem buraco */
+  #cartaoSeusAtalhos, #bloco-inicio-2 { display: flex; flex-direction: column; }
+  #cartaoSeusAtalhos > .aviso-curto:last-child { margin-top: auto; padding-top: 12px; }
+  #bloco-inicio-2 > .link { margin-top: auto; padding-top: 12px; align-self: flex-start; }
+
+  /* Portas: 4 blocos grandes com ícone, cor só no ícone e no foco (Gestalt: mesma forma = mesma função) */
+  .portas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  .porta { min-height: 92px; padding: 18px 22px; border-radius: 16px; grid-template-columns: 14px minmax(0, 1fr); gap: 2px 16px; background: var(--superficie); }
+  .porta .ponto { width: 14px; height: 14px; }
+  .porta .t { font-size: 20px; }
+  .porta:hover { background: var(--superficie2); }
+  .porta:hover .ponto, .porta:focus-visible .ponto { box-shadow: 0 0 0 6px color-mix(in srgb, var(--cor) 30%, transparent); }
+
+  /* ================= Listas de páginas (Configurações, Na TV) ================= */
+  .lista-hub { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+  .linha-hub { min-height: 0; padding: 16px 18px; border-radius: 14px; }
+
+  /* ================= Controle ================= */
+  #abaControle { gap: 14px 28px; }
+  #abaControle > .titulo-pagina { grid-column: 1; margin: 0; align-self: end; }
+  #abaControle > #dicaArrastar { grid-column: 2; margin: 0; align-self: end; font-size: 15px; text-align: right; }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  #bloco-inicio-1 { grid-template-columns: minmax(0, 1fr); }
+  #bloco-inicio-1 > #formComando, #bloco-inicio-1 > .aviso-curto { grid-column: 1; }
+  #bloco-inicio-1 > h2 { grid-row: 1; }
+  #bloco-inicio-1 > #formComando { grid-row: 2; margin-top: 10px; }
+  #bloco-inicio-1 > .aviso-curto { grid-row: 3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .porta .ponto, .heroi > .miniatura, #formComando input { transition: background-color .15s ease-out, box-shadow .15s ease-out, color .15s ease-out; }
+}
+
+/* v2.1: correções vistas nas capturas */
+@media (min-width: 900px) {
+  #bloco-inicio-1 > #formComando { width: 100%; max-width: none; }
+  #formComando input { width: auto; max-width: none; min-width: 0; }
+  #bloco-inicio-1 > .aviso-curto { grid-column: 2; }
+  /* ocupa a altura da janela: o herói cresce, sem buraco embaixo */
+  
+  .heroi > .miniatura { aspect-ratio: auto; align-self: stretch; min-height: 260px; height: 100%; }
+  .heroi { grid-template-rows: auto 1fr auto; }
+}
+
+/* Painel v2: Apps em duas colunas quando a tela é larga (mais apps visíveis sem rolar; os títulos de grupo ocupam a linha toda) */
+@media (min-width: 1500px) {
+  .lista-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; }
+  .lista-apps > .titulo-prateleira { grid-column: 1 / -1; }
+  .lista-apps > .linha-app { border-right: 1px solid var(--borda-forte); }
+  .lista-apps > .linha-app:nth-of-type(even) { border-right: 0; }
+}
+/* a barra laranja marca só a página principal; o item filho já tem o seu destaque */
+@media (min-width: 900px) {
+  .aba.sub[aria-selected="true"]::before, .aba.sub.ativa::before, .aba.sub.ativo::before { display: none; }
+}
