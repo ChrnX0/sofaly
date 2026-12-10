@@ -43,18 +43,24 @@ class LiveTvListActivity : Activity() {
         val local = java.util.Locale.getDefault()
         val estados = ArrayList<Pair<LiveChannels.Channel, TextView>>()
         val linhas = LinkedHashMap<String, View>()
+        // Filtro de país (03/12/2026) e recusas lembradas do player embutido (10/12/2026): prefs do player, já lidas aqui.
+        val prefs = getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE)
+        fun embutido(c: LiveChannels.Channel) = LiveChannels.opensEmbedded(c, prefs.getLong(LiveChannels.refusalKey(c), 0L), System.currentTimeMillis())
         for (c in LiveChannels.ordered(local.country, local.language)) {
-            val origem = getString(when { !c.embeds -> R.string.live_via_youtube_app; else -> R.string.live_via_youtube })
+            val origem = getString(if (embutido(c)) R.string.live_via_youtube else R.string.live_via_youtube_app)
             val estado = Estilo.texto(this, Estilo.Papel.CORPO, rotulo(LiveStatus.cached(c)))
             linhas[c.id] = Estilo.linhaOpcao(this, c.name, origem, estado).apply {
                 setOnClickListener {
-                    startActivity(Intent(this@LiveTvListActivity, LiveTvActivity::class.java).putExtra(LiveTvActivity.EXTRA_CANAL, c.id))
+                    // Canal que não deixa embutir vai direto ao app do YouTube: sem subir o processo :browser e o WebView
+                    // só para ouvir o erro 150 (~4 s de tela preta, Sala 10/12/2026). Sem o app, tenta pelo player.
+                    val direto = !embutido(c) && runCatching {
+                        startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(LiveChannels.youtubeAppUri(c))))
+                    }.isSuccess
+                    if (!direto) startActivity(Intent(this@LiveTvListActivity, LiveTvActivity::class.java).putExtra(LiveTvActivity.EXTRA_CANAL, c.id))
                 }
             }
             estados += c to estado
         }
-        // Filtro de país (03/12/2026): a 1ª linha; a escolha fica guardada (prefs do player, vai no backup).
-        val prefs = getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE)
         val escolhas = listOf(LiveChannels.ALL_COUNTRIES) + LiveChannels.countryChoices(local.country, local.language)
         var escolha = prefs.getString(CHAVE_PAIS, LiveChannels.ALL_COUNTRIES).orEmpty().let { if (it in escolhas) it else LiveChannels.ALL_COUNTRIES }
         val valorPais = Estilo.texto(this, Estilo.Papel.CORPO, nomePais(escolha))

@@ -166,6 +166,12 @@ class LiveTvActivity : Activity() {
         @JavascriptInterface fun erro(codigo: Int) {
             anotarEstado("erro-$codigo")
             if (!LiveChannels.fallsBack(codigo)) return
+            // Recusa do dono (101/150): a lista lembra e abre direto no app da próxima vez (LiveChannels.opensEmbedded).
+            // Thread do JavaScript, não a da tela: commit espera o dono das prefs (CrossProcessPrefs) antes de o processo terminar.
+            val c = canal
+            if (c != null && LiveChannels.ownerRefuses(codigo)) runCatching {
+                getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).edit().putLong(LiveChannels.refusalKey(c), System.currentTimeMillis()).commit()
+            }
             runOnUiThread { abrirNoYoutube() }
         }
     }
