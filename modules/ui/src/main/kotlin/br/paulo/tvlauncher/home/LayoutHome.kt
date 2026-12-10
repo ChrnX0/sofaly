@@ -73,7 +73,7 @@ object LayoutHome {
         TURQUESA(DesignTokens.WORLD_LISTEN, R.string.cruz_cor_turquesa),
         VIOLETA(DesignTokens.WORLD_PLAY, R.string.cruz_cor_violeta),
         VERDE(DesignTokens.WORLD_APPS, R.string.cruz_cor_verde),
-        GELO(0xFFE6E2DC.toInt(), R.string.cruz_cor_gelo),
+        GELO(DesignTokens.PAPER, R.string.cruz_cor_gelo),
     }
     const val CHAVE_COR_ICONES = "cruz_cor_icones"
     fun corIcones(ctx: Context) = corIcones(Extras.numero(ctx, CHAVE_COR_ICONES, CorIcones.SOFALY.ordinal))
