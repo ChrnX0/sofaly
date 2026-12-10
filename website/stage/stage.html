@@ -440,7 +440,12 @@ function place(k,instant){const w=W[k].sofy,vw=innerWidth,wd=sofy.offsetWidth;
 function speak(){if(!tour||innerWidth<700)return;clearTimeout(ptT);if(!navDone&&!RM){sofy.classList.remove('point');void sofy.offsetWidth;sofy.classList.add('point')}else sofy.classList.remove('point');sofy.classList.add('say')}
 function quiet(){clearTimeout(ptT);sofy.classList.remove('say','point');}
 $('bubbleX').addEventListener('click',quiet);
-sofy.querySelector('.art').addEventListener('click',()=>{if(sofy.classList.contains('say'))quiet();else sofy.classList.add('say')});
+const sofyArt=sofy.querySelector('.art');
+const sofyTap=()=>{if(sofy.classList.contains('say'))quiet();else sofy.classList.add('say')};
+/* a Sofy clicável é um botão de verdade: teclado (Enter/Espaço) e leitor de tela */
+sofyArt.setAttribute('role','button');sofyArt.setAttribute('tabindex','0');sofyArt.setAttribute('aria-label',sofyArt.getAttribute('alt')||'Sofaly');
+sofyArt.addEventListener('click',sofyTap);
+sofyArt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sofyTap()}});
 
 function recolor(){const k=ORDER[cur];icons.forEach((e,i)=>e.style.setProperty('--c',wcol(ORDER[i])));document.querySelectorAll('.card').forEach(b=>b.style.setProperty('--c',wcol(k)));root.setProperty('--wc',wcol(k));$('center').style.setProperty('--wc',wcol(k))}
 
@@ -448,7 +453,7 @@ $('sofyswitch').addEventListener('click',e=>{tour=!tour;e.currentTarget.setAttri
 /* ---------- teclas, roda, toque (mesma lógica de HomeCruz.teclaFaixa/aplicar) ---------- */
 const REPETICAO_RAPIDA=4,SOM_A_CADA=3;
 function hideHint(){navDone=true;sofy.classList.remove('navtip')}
-const mini=flip.querySelector('.art').cloneNode(true);mini.setAttribute('alt','');mini.setAttribute('aria-hidden','true');mini.setAttribute('class','mini');$('bp').insertBefore(mini,$('bp').firstChild);
+const mini=flip.querySelector('.art').cloneNode(true);mini.setAttribute('alt','');mini.setAttribute('aria-hidden','true');mini.removeAttribute('role');mini.removeAttribute('tabindex');mini.removeAttribute('aria-label');mini.setAttribute('class','mini');$('bp').insertBefore(mini,$('bp').firstChild);
 function act(){if(RM||innerWidth>=700)return;mini.classList.remove('act');void mini.getBoundingClientRect();mini.classList.add('act');setTimeout(()=>mini.classList.remove('act'),2500)}
 setTimeout(act,1200);setInterval(act,9000);$('bp').addEventListener('click',act);
 function stepCard(d,repeat){const n=cards.length,ni=sel[cur]+d;
