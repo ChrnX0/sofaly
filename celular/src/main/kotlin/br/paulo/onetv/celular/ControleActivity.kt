@@ -101,23 +101,37 @@ class ControleActivity : Activity() {
         orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
         setPadding(dp(20), dp(24), dp(20), dp(20))
         // Cabeçalho: o nome da TV (Nunito, como na TV) e o painel completo à direita, como link discreto.
-        addView(LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            addView(Visual.texto(context, tv.nome.ifEmpty { tv.ip }, 24f, negrito = true, cabecalho = true), LinearLayout.LayoutParams(0, -2, 1f))
-            addView(Visual.texto(context, getString(R.string.cel_ctrl_apps), 16f, Visual.TEXTO_2).apply {
-                paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
-                minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, dp(8), 0)
-                isClickable = true
-                setOnClickListener { startActivity(Intent(this@ControleActivity, AppsActivity::class.java).putExtra(AppsActivity.EXTRA_CHAVE, Pareamento.chave(tv))) }
-                Visual.comoBotao(this)
+        val nome = Visual.texto(context, tv.nome.ifEmpty { tv.ip }, 24f, negrito = true, cabecalho = true)
+        val linkApps = Visual.texto(context, getString(R.string.cel_ctrl_apps), 16f, Visual.TEXTO_2).apply {
+            paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+            minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, dp(8), 0)
+            isClickable = true
+            setOnClickListener { startActivity(Intent(this@ControleActivity, AppsActivity::class.java).putExtra(AppsActivity.EXTRA_CHAVE, Pareamento.chave(tv))) }
+            Visual.comoBotao(this)
+        }
+        val linkPainel = Visual.texto(context, getString(R.string.cel_painel_completo), 16f, Visual.TEXTO_2).apply {
+            paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+            minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
+            isClickable = true; setOnClickListener { abrirPainel() }
+            Visual.comoBotao(this)
+        }
+        // Tela estreita ou letra grande: nome e dois links na mesma linha não cabem (a 320 dp com letra 200% o 2º link saía cortado
+        // e o nome sumia). Aí o nome ocupa a linha e os links vêm abaixo (caça 10/12/2026, telas-celular pt-pequeno-20).
+        val apertado = resources.configuration.fontScale >= 1.4f || resources.configuration.screenWidthDp < 360
+        if (apertado) {
+            addView(nome, LinearLayout.LayoutParams(-1, -2))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+                linkApps.setPadding(0, 0, dp(8), 0)   // alinha com o nome, que agora está acima
+                addView(linkApps); addView(linkPainel)
             })
-            addView(Visual.texto(context, getString(R.string.cel_painel_completo), 16f, Visual.TEXTO_2).apply {
-                paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
-                minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
-                isClickable = true; setOnClickListener { abrirPainel() }
-                Visual.comoBotao(this)
+        } else {
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+                addView(nome, LinearLayout.LayoutParams(0, -2, 1f))
+                addView(linkApps); addView(linkPainel)
             })
-        })
+        }
         // Sem dica de gesto ("deslize para mover..."): dicas de controle saíram de tudo (Paulo, 26/11/2026). A linha fica
         // só para o estado (fora de casa, sem TV, recusou).
         situacao = Visual.texto(context, "", 15f, Visual.TEXTO_2).apply { setPadding(0, dp(4), 0, dp(12)) }
@@ -143,20 +157,29 @@ class ControleActivity : Activity() {
         }
         addView(campo, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         // Fila de baixo: os 3 botões que não cabem num gesto. ⏯ é o principal (o único preenchido), como na TV.
-        addView(LinearLayout(context).apply {
+        // Quatro botões numa fila: o recuo padrão (20 dp de cada lado) quebrava "Voltar" em duas linhas e cortava a
+        // segunda num celular de 411 dp (teste de telas do celular, 02/12/2026). Recuo menor e sempre uma linha só.
+        // Com letra grande ou tela estreita nem a letra mínima cabe em 1/4 da largura ("Voltar" quebrava a 320 dp com
+        // letra 200%): aí são duas filas de dois (caça 10/12/2026).
+        fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1; encolherAteCaber() } // isSingleLine NÃO: ele troca o minHeight de 56 dp por 1 linha
+        val bVoltar = Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }.fila()
+        val bInicio = Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }.fila()
+        // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11).
+        val bPlay = Visual.botao(context, "⏯\uFE0E") { tecla("play") }.fila().apply { contentDescription = getString(R.string.cel_ctrl_play) }
+        val bTeclado = Visual.botao(context, "⌨\uFE0E", primario = false) { mostrarTeclado(!tecladoAberto) }.fila()
+            .apply { contentDescription = getString(R.string.cel_ctrl_digite) }
+        fun filaDe(vararg bs: TextView) = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
-            fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
-            // Quatro botões numa fila: o recuo padrão (20 dp de cada lado) quebrava "Voltar" em duas linhas e cortava a
-            // segunda num celular de 411 dp (teste de telas do celular, 02/12/2026). Recuo menor e sempre uma linha só.
-            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1; encolherAteCaber() } // isSingleLine NÃO: ele troca o minHeight de 56 dp por 1 linha
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }.fila(), lp())
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }.fila(), lp())
-            // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11).
-            addView(Visual.botao(context, "⏯\uFE0E") { tecla("play") }.fila().apply { contentDescription = getString(R.string.cel_ctrl_play) }, lp())
-            addView(Visual.botao(context, "⌨\uFE0E", primario = false) { mostrarTeclado(!tecladoAberto) }.fila()
-                .apply { contentDescription = getString(R.string.cel_ctrl_digite) },
-                LinearLayout.LayoutParams(0, -2, 1f))
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+            bs.forEachIndexed { i, b ->
+                addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i < bs.size - 1) marginEnd = dp(8) })
+            }
+        }
+        if (apertado) {
+            addView(filaDe(bVoltar, bInicio), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+            addView(filaDe(bPlay, bTeclado), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        } else {
+            addView(filaDe(bVoltar, bInicio, bPlay, bTeclado), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        }
         // Voltar e adiantar o vídeo (a TV já aceita; o painel web tem): quem assiste do sofá não acha o controle de verdade.
         // « e », como no painel (passe de design 03/12/2026): ⏪/⏩ viravam emoji laranja, e o laranja é só da marca e da
         // seleção. O \uFE0E pede a forma de texto (traço branco) do ⏯ e do ⌨, que alguns celulares pintam como emoji.
