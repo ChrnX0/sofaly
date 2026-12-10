@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.graphics.Shader
 import android.graphics.drawable.BitmapDrawable
 import android.widget.ImageView
+import br.paulo.tvlauncher.image.Images
 
 /**
  * Pinta a foto de um ImageView como um retângulo arredondado, sem recorte (10/12/2026).
@@ -23,11 +24,22 @@ class PincelArredondado {
     private var fotoDoPincel: Bitmap? = null   // o pincel só é refeito quando a foto troca
     private val matriz = Matrix()
 
+    // Modo "assado" (A/B, 10/12/2026): a foto arredondada é pintada UMA vez num bitmap do tamanho da view e depois só
+    // copiada a cada quadro. Por quê: na Sala (Séries, v494333, mesmo dia) o pincel ficou no meio: 22% de quadros
+    // lentos contra 13% sem cantos e 27% com o recorte antigo. Se o custo que sobra é o retângulo arredondado com
+    // pincel (borda suavizada + amostragem da foto em outra escala a cada quadro), o assado deve chegar perto do "sem
+    // cantos". Custa um bitmap por card visível (~220x330 px, ~290 KB; 20-30 cards na grade = 6-9 MB no :player).
+    private var assada: Bitmap? = null
+    private var fotoDaAssada: Bitmap? = null
+    private val matrizDaAssada = Matrix()
+    private var raioDaAssada = -1f
+    private val copia = Paint(Paint.FILTER_BITMAP_FLAG)
+
     /**
      * Desenha a foto de [v] arredondada com [raioPx] e devolve true. Devolve false (sem desenhar nada) quando o drawable
      * não é uma foto (ícone vetorial, degradê) ou não tem tamanho: aí quem chama usa o desenho normal do ImageView.
      */
-    fun desenhar(v: ImageView, c: Canvas, raioPx: Float): Boolean {
+    fun desenhar(v: ImageView, c: Canvas, raioPx: Float, assar: Boolean = false): Boolean {
         val d = v.drawable as? BitmapDrawable ?: return false
         val foto = d.bitmap ?: return false
         if (foto.isRecycled || foto.width <= 0 || foto.height <= 0) return false
@@ -41,9 +53,30 @@ class PincelArredondado {
         matriz.postConcat(v.imageMatrix)
         matriz.postTranslate(v.paddingLeft.toFloat(), v.paddingTop.toFloat())
         pinta.shader.setLocalMatrix(matriz)
+        if (assar && v.width > 0 && v.height > 0) {
+            val pronta = assada?.takeIf {
+                it.width == v.width && it.height == v.height && fotoDaAssada === foto && raioDaAssada == raioPx && matrizDaAssada == matriz
+            } ?: assarAgora(v.width, v.height, raioPx, foto)
+            copia.alpha = d.alpha
+            c.drawBitmap(pronta, 0f, 0f, copia)
+            return true
+        }
         pinta.alpha = d.alpha
         c.drawRoundRect(0f, 0f, v.width.toFloat(), v.height.toFloat(), raioPx, raioPx, pinta)
         return true
+    }
+
+    // Pinta a foto arredondada no bitmap do tamanho da view (reaproveita o bitmap se o tamanho não mudou). Não recicla o
+    // anterior: o quadro em voo ainda pode estar desenhando com ele; o coletor solta.
+    private fun assarAgora(w: Int, h: Int, raioPx: Float, foto: Bitmap): Bitmap {
+        val alvo = assada?.takeIf { it.width == w && it.height == h && it.isMutable }
+            ?: Images.create("home/PincelArredondado", w, h, Bitmap.Config.ARGB_8888)
+        alvo.eraseColor(0)
+        pinta.alpha = 255
+        Canvas(alvo).drawRoundRect(0f, 0f, w.toFloat(), h.toFloat(), raioPx, raioPx, pinta)
+        alvo.prepareToDraw()
+        assada = alvo; fotoDaAssada = foto; raioDaAssada = raioPx; matrizDaAssada.set(matriz)
+        return alvo
     }
 }
 

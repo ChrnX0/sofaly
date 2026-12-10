@@ -16,6 +16,9 @@ import java.io.File
  *   na Sala (v494255, Séries, 2 rodadas) mostrou que o recorte era o gasto: "Slow issue draw commands" 24-31 com ele e
  *   6-7 sem ele, p50 16 -> 11 ms. Agora o padrão é a capa pintada já arredondada (CapaCartao: pincel com a foto +
  *   retângulo arredondado, sem recorte), com a mesma cara. Esta chave existe só para medir o novo contra o antigo.
+ * - capa_assada (10/12/2026): a capa arredondada é pintada uma vez num bitmap do tamanho do card e depois só copiada
+ *   (PincelArredondado). Medido no mesmo dia (v494333, Séries): pincel 22% de quadros lentos, sem cantos 13%, recorte
+ *   antigo 27%. Mesma cara; se chegar perto do "sem cantos", vira o padrão.
  *
  * Por que um arquivo e não a memória (como [br.paulo.tvlauncher.home.HomeDrawDebug]): Filmes e Séries rodam no processo
  * `:player`, e o comando EXTRAS roda no principal. O comando grava o arquivo; o `:player` relê ao abrir cada tela de
@@ -27,7 +30,8 @@ object PlayerDrawDebug {
     const val CAPA_SEM_RECORTE = "capa_sem_recorte"
     const val CAPA_NA_PLACA = "capa_na_placa"
     const val CAPA_RECORTE_ANTIGO = "capa_recorte_antigo"
-    val REDUCOES = setOf(CAPA_SEM_RECORTE, CAPA_NA_PLACA, CAPA_RECORTE_ANTIGO)
+    const val CAPA_ASSADA = "capa_assada"
+    val REDUCOES = setOf(CAPA_SEM_RECORTE, CAPA_NA_PLACA, CAPA_RECORTE_ANTIGO, CAPA_ASSADA)
     // Arquivo simples, não SharedPreferences: fica fora do backup de propósito (vale só para a medição desta TV).
     private const val NOME_DO_ARQUIVO = "player_pecas"
 

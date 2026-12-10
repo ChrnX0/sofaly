@@ -11,6 +11,7 @@ class PlayerDrawDebugTest {
         assertEquals(setOf("capa_na_placa", "capa_sem_recorte"), PlayerDrawDebug.ler(" Capa_sem_recorte , capa_na_placa,xyz"))
         assertEquals(listOf("xyz"), PlayerDrawDebug.desconhecidas("capa_sem_recorte,xyz"))
         assertEquals(setOf("capa_recorte_antigo"), PlayerDrawDebug.ler("capa_recorte_antigo"))
+        assertEquals(setOf("capa_assada"), PlayerDrawDebug.ler("capa_assada"))
     }
 
     @Test fun vazioENenhumaDesligamTudo() {
