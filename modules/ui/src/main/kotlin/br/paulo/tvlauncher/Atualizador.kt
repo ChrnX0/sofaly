@@ -218,10 +218,9 @@ object Atualizador {
         }
         // Mapa nome do arquivo -> link de download, para escolher o primeiro nome que tiver o APK e o .sha256 juntos.
         val links = links(json)
-        // Partes sob demanda (refatoração G, 27/11/2026): base + só as partes em uso, em vez do APK cheio. Por enquanto
-        // só no canal de teste (a prova na Sala vem antes das outras TVs). Release sem parts.json, índice estranho ou
-        // plano incompleto: segue o APK cheio, como sempre.
-        if (app.packageName != AppIdentity.LEGACY_PACKAGE && PartsInstall.enabled(canalTeste(app))) {
+        // Partes sob demanda (refatoração G, 27/11/2026): base + só as partes em uso, em vez do APK cheio, em todas as TVs
+        // desde 10/12/2026. Release sem parts.json, índice estranho ou plano incompleto: segue o APK cheio, como sempre.
+        if (app.packageName != AppIdentity.LEGACY_PACKAGE && PartsInstall.enabled()) {
             atualizarPorPartes(app, links, codigo, meu, instalar, soComTelaApagada)?.let { return it }
         }
         val nomeApk = nomes.firstOrNull { links[it] != null && links["$it.sha256"] != null }
