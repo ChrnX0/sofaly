@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">홈, 휴대폰, 패널</string>
     <string name="cfg3_porta_5_det">업데이트, 백업, 도움말</string>
     <string name="cfg4_fila_portas">설정</string>
+    <string name="cfg5_grupo_dia">일상</string>
+    <string name="cfg5_grupo_sistema">시스템 및 고급</string>
 </resources>

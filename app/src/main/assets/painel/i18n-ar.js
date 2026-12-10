@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"ربط ذكاء اصطناعي",
 "Conectar uma IA à TV":"ربط ذكاء اصطناعي بالتلفزيون",
 "Configurações":"الإعدادات",
+"Dia a dia":"الاستخدام اليومي",
+"Sistema e avançado":"النظام والمتقدم",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"الإعدادات › التطبيقات والموصلات › متقدم › فعّل وضع المطور.",
 "Configurações › Conectores › Adicionar conector personalizado.":"الإعدادات › الموصلات › إضافة موصل مخصص.",
 "Confira a impressão antes de confiar.":"تحقق من البصمة قبل الوثوق.",

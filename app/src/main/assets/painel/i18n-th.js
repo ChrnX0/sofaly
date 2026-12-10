@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"เชื่อมต่อ AI",
 "Conectar uma IA à TV":"เชื่อมต่อ AI กับทีวี",
 "Configurações":"การตั้งค่า",
+"Dia a dia":"ใช้ทุกวัน",
+"Sistema e avançado":"ระบบและขั้นสูง",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Settings › Apps and connectors › Advanced › เปิด Developer mode",
 "Configurações › Conectores › Adicionar conector personalizado.":"Settings › Connectors › Add custom connector",
 "Confira a impressão antes de confiar.":"ตรวจลายนิ้วมือก่อนเชื่อถือ",

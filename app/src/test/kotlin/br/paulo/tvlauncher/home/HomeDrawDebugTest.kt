@@ -18,6 +18,12 @@ class HomeDrawDebugTest {
         assertEquals(setOf("texto_camada"), HomeDrawDebug.ler("texto_camada", HomeDrawDebug.REDUCOES))
     }
 
+    /** Um texto de fora da linha por número (`fora_<n>`, 10/12/2026); só nas peças, não nas reduções. */
+    @Test fun textoDeForaPorNumero() {
+        assertEquals(setOf("fora_0", "fora_12"), HomeDrawDebug.ler("fora_0, FORA_12, fora_, fora_x, fora_1234"))
+        assertEquals(emptySet<String>(), HomeDrawDebug.ler("fora_0", HomeDrawDebug.REDUCOES))
+    }
+
     @Test fun listaVaziaVoltaTudo() {
         var refez = 0
         HomeDrawDebug.aoMudar = { refez++ }

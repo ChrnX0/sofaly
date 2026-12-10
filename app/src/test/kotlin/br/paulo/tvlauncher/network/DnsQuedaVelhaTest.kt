@@ -35,6 +35,13 @@ class DnsQuedaVelhaTest {
         assertEquals("security.cloudflare-dns.com", Dns.servidorQueCaiu(ctx))
     }
 
+    @Test fun telaMostraONomeAmigavelEnaoOEndereco() {
+        sistema("opportunistic", null)
+        marcarQueda("security.cloudflare-dns.com")
+        assertEquals("Cloudflare", Dns.nomeDoServidorQueCaiu(ctx))
+        assertEquals("meu.dns.exemplo", Dns.nomeAmigavel("meu.dns.exemplo"))
+    }
+
     @Test fun dnsFixoPostoPorForaApagaOAvisoVelho() {
         marcarQueda("security.cloudflare-dns.com")
         sistema("hostname", "abc123.d.adguard-dns.com")

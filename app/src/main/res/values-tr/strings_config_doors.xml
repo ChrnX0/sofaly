@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Ev, telefon ve panel</string>
     <string name="cfg3_porta_5_det">Güncelleme, yedek ve yardım</string>
     <string name="cfg4_fila_portas">Ayarlar</string>
+    <string name="cfg5_grupo_dia">Günlük</string>
+    <string name="cfg5_grupo_sistema">Sistem ve gelişmiş</string>
 </resources>

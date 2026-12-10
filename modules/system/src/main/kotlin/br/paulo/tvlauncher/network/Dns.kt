@@ -214,6 +214,10 @@ object Dns {
         if (atual(ctx).modo != Modo.AUTOMATICO) { esquecerQueCaiu(ctx); return null }
         return caiu
     }
+    /** Nome que a pessoa reconhece ("Cloudflare"), não o endereço técnico; host desconhecido (DNS digitado à mão) fica como está. */
+    fun nomeAmigavel(host: String): String = PRESETS.firstOrNull { it.host == host }?.nome ?: host
+    /** Como [servidorQueCaiu], mas já com o nome para mostrar na tela. */
+    fun nomeDoServidorQueCaiu(ctx: Context): String? = servidorQueCaiu(ctx)?.let(::nomeAmigavel)
     fun esquecerQueCaiu(ctx: Context) = prefs(ctx).edit().remove(CHAVE_CAIU).apply()
 
     /**

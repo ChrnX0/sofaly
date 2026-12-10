@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Een AI verbinden",
 "Conectar uma IA à TV":"Een AI met de tv verbinden",
 "Configurações":"Instellingen",
+"Dia a dia":"Dagelijks",
+"Sistema e avançado":"Systeem en geavanceerd",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Instellingen › Apps en connectors › Geavanceerd › zet Ontwikkelaarsmodus aan.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Instellingen › Connectors › Aangepaste connector toevoegen.",
 "Confira a impressão antes de confiar.":"Controleer de vingerafdruk voordat je vertrouwt.",

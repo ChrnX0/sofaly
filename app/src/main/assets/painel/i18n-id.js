@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"Hubungkan AI",
 "Conectar uma IA à TV":"Hubungkan AI ke TV",
 "Configurações":"Setelan",
+"Dia a dia":"Sehari-hari",
+"Sistema e avançado":"Sistem dan lanjutan",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Setelan › Aplikasi dan konektor › Lanjutan › aktifkan Mode developer.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Setelan › Konektor › Tambah konektor kustom.",
 "Confira a impressão antes de confiar.":"Periksa sidik jari sebelum memercayai.",

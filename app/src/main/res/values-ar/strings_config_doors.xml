@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">المنزل والهاتف واللوحة</string>
     <string name="cfg3_porta_5_det">التحديث والنسخ والمساعدة</string>
     <string name="cfg4_fila_portas">الإعدادات</string>
+    <string name="cfg5_grupo_dia">الاستخدام اليومي</string>
+    <string name="cfg5_grupo_sistema">النظام والمتقدم</string>
 </resources>

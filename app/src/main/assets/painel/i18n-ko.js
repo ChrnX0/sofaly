@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"AI 연결",
 "Conectar uma IA à TV":"TV에 AI 연결",
 "Configurações":"설정",
+"Dia a dia":"일상",
+"Sistema e avançado":"시스템 및 고급",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"설정 › 앱 및 커넥터 › 고급 › 개발자 모드를 켭니다.",
 "Configurações › Conectores › Adicionar conector personalizado.":"설정 › 커넥터 › 사용자 지정 커넥터 추가.",
 "Confira a impressão antes de confiar.":"신뢰하기 전에 지문을 확인하세요.",

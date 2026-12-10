@@ -227,7 +227,7 @@ object ComandosExtras {
         // Teste do Cast (03/12/2026): uma TV com Google TV se oferece a si mesma na lista de "Transmitir" (a Sala não tem outro receptor).
         "cast_propria" -> { val on = i.getBooleanExtra("ligado", false); Extras.definirNumero(ctx, "cast_propria", if (on) 1 else 0); "cast_propria=$on" }
         "tecla" -> teclaFalsa(i)
-        // Movimento e jeito da HOME, das telas e do descanso (movimento, home_pecas, cards, proprios, animacao_mundo, parada,
+        // Movimento e jeito da HOME, das telas e do descanso (movimento, home_pecas, home_textos, cards, proprios, animacao_mundo, parada,
         // descanso_look, personalidade, telas, visual, foco): HomeLookCommands.kt.
         // Casa (Home Assistant): sem endereço mostra o atual; com endereço troca só ele (o token fica).
         "casa_procurar" -> CasaHA.procurarNaRede(ctx)   // procura o Home Assistant na rede (HomeAssistantFinder), ~6 s

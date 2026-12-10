@@ -1,5 +1,8 @@
 package br.paulo.tvlauncher.home
 
+import android.os.Handler
+import android.os.Looper
+import android.text.TextUtils
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -45,6 +48,10 @@ object HomeDrawDebug {
      *   cards em camada. As partes dizem qual texto pesa: o nome e a descrição do mundo (linha), os nomes dentro e embaixo
      *   dos cards (cards) ou o resto da HOME (ilha, relógio...), que se redesenha junto porque cada quadro da troca refaz a
      *   tela inteira.
+     * - fora_<n> (10/12/2026): um só TextView de fora do StripLayer, pelo número que `EXTRAS --es o home_textos` mostra
+     *   (ordem da árvore da HOME). Na Sala, "textos_outros" desligado levou a troca de mundo de 7-9% de quadros perdidos a
+     *   0-0,3%, e "textos_linha"/"textos_cards" não mudaram nada: o peso está num texto fora da linha (ilha, relógio, barra
+     *   de cima...), e só desligando um por vez dá para saber qual. Ex.: `--es desligar fora_0,fora_1`.
      */
     val PECAS = listOf("fundo", "capa", "sombra", "sombra_texto", "recorte", "textos", "cards", "guardar_cards", "fundo_gpu", "dica_cpu", "fade_leve",
         "textos_linha", "textos_cards", "textos_outros")
@@ -86,7 +93,14 @@ object HomeDrawDebug {
 
     /** Nomes conhecidos da lista do adb (separados por vírgula); o resto fica de fora. Puro (HomeDrawDebugTest). */
     fun ler(lista: String?, conhecidos: List<String> = PECAS): Set<String> =
-        lista.orEmpty().split(',').map { it.trim().lowercase() }.filter { it in conhecidos }.toSet()
+        lista.orEmpty().split(',').map { it.trim().lowercase() }
+            .filter { it in conhecidos || (conhecidos === PECAS && FORA.matches(it)) }.toSet()
+
+    /** Um TextView de fora do StripLayer pelo número do inventário (`fora_3`). */
+    private val FORA = Regex("fora_\\d{1,3}")
+
+    /** A raiz da última HOME desenhada, para o inventário (fraca: não segura a HOME depois do onDestroy). */
+    @Volatile private var ultimaRaiz: java.lang.ref.WeakReference<View>? = null
 
     fun comando(desligar: String?, reduzir: String? = null): String {
         desligadas = ler(desligar)
@@ -94,7 +108,7 @@ object HomeDrawDebug {
         aoMudar?.invoke()
         return "desligadas=${desligadas.joinToString(",").ifEmpty { "nenhuma" }}; " +
             "reducoes=${reducoes.joinToString(",").ifEmpty { "nenhuma" }}; " +
-            "peças: ${PECAS.joinToString(",")}; reduções: ${REDUCOES.joinToString(",")}"
+            "peças: ${PECAS.joinToString(",")},fora_<n> (ver home_textos); reduções: ${REDUCOES.joinToString(",")}"
     }
 
     /**
@@ -103,11 +117,13 @@ object HomeDrawDebug {
      * as listas vazias não percorre nada.
      */
     fun aplicar(raiz: View) {
+        if (ultimaRaiz?.get() !== raiz) ultimaRaiz = java.lang.ref.WeakReference(raiz)
         // guardar_cards, fade_leve, camada_cards e icones_parados o StripLayer aplica ao desenhar, fundo_gpu o PhotoBackground: aqui
         // não percorrem nada.
         val p = desligadas - SO_NA_VIEW; val r = reducoes - SO_NO_STRIP
         if (p.isEmpty() && r.isEmpty()) return
         val d = raiz.resources.displayMetrics.density
+        var fora = 0
         percorrer(raiz, null) { v, strip ->
             val nome = v.javaClass.simpleName
             if ("fundo" in p && (nome == "PhotoBackground" || nome == "WallpaperPluginView")) v.visibility = View.INVISIBLE
@@ -117,7 +133,8 @@ object HomeDrawDebug {
             if ("recorte" in p && v.clipToOutline) v.clipToOutline = false
             if (v is TextView) {
                 if ("sombra_texto" in p && v.shadowRadius > 0f) v.setShadowLayer(0f, 0f, 0f, 0)
-                if ("textos" in p || pedaco(v, strip) in p) v.visibility = View.INVISIBLE
+                val n = if (strip == null) fora++ else -1
+                if ("textos" in p || pedaco(v, strip) in p || (n >= 0 && "fora_$n" in p)) v.visibility = View.INVISIBLE
                 val leve = SOMBRA_TEXTO_LEVE_DP * d
                 if ("sombra_texto_leve" in r && v.shadowRadius > leve) v.setShadowLayer(leve, v.shadowDx, v.shadowDy, v.shadowColor)
             }
@@ -127,6 +144,43 @@ object HomeDrawDebug {
                 if (banner != null) { val quer = banner.visibility == View.VISIBLE; if (v.clipToOutline != quer) v.clipToOutline = quer }
             }
         }
+    }
+
+    /**
+     * `EXTRAS --es o home_textos`: cada TextView de fora do StripLayer, com o número que `fora_<n>` desliga, a classe
+     * dele e a do pai, posição e tamanho na tela, visibilidade, e o que costuma pedir quadro sozinho (letreiro correndo,
+     * camada, alpha, sombra). O texto vai cortado em 16 letras, só para reconhecer (relógio, nome da ilha...).
+     */
+    fun inventario(): String {
+        val raiz = ultimaRaiz?.get() ?: return "home_textos: nenhuma HOME desenhada ainda (abra a HOME e repita)"
+        if (Looper.myLooper() == Looper.getMainLooper()) return inventarioJa(raiz)
+        var r = "home_textos: a thread da tela não respondeu em 2 s"
+        val pronto = java.util.concurrent.CountDownLatch(1)
+        Handler(Looper.getMainLooper()).post { r = inventarioJa(raiz); pronto.countDown() }
+        pronto.await(2, java.util.concurrent.TimeUnit.SECONDS)
+        return r
+    }
+
+    private fun inventarioJa(raiz: View): String {
+        val linhas = mutableListOf<String>()
+        val xy = IntArray(2)
+        var fora = 0
+        percorrer(raiz, null) { v, strip ->
+            if (v !is TextView || strip != null) return@percorrer
+            v.getLocationOnScreen(xy)
+            val vis = when (v.visibility) { View.VISIBLE -> if (v.isShown) "vis" else "oculto_pai"; View.INVISIBLE -> "invis"; else -> "gone" }
+            val extras = buildList {
+                if (v.ellipsize == TextUtils.TruncateAt.MARQUEE && v.isSelected) add("letreiro")
+                if (v.layerType != View.LAYER_TYPE_NONE) add("camada")
+                if (v.alpha < 1f) add("alpha=${"%.2f".format(v.alpha)}")
+                if (v.shadowRadius > 0f) add("sombra=${v.shadowRadius.toInt()}")
+                if (v.animation != null) add("animacao")
+            }
+            val pai = (v.parent as? View)?.javaClass?.simpleName ?: "-"
+            linhas += "fora_${fora++} ${v.javaClass.simpleName}<$pai ${xy[0]},${xy[1]} ${v.width}x${v.height} $vis" +
+                (if (extras.isEmpty()) "" else " " + extras.joinToString(" ")) + " \"${v.text.toString().take(16).replace('\n', ' ')}\""
+        }
+        return "home_textos: ${linhas.size} fora do StripLayer\n" + linhas.joinToString("\n")
     }
 
     /** O banner do card do StripLayer: a ImageView de corte central filha direta da raiz do card. */

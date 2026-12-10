@@ -1,3 +1,13 @@
+/* Own fonts (no request to Google; weights without a file use the nearest one) */
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(stage/fonts/nunito-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(stage/fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(stage/fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(stage/fonts/nunito-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(stage/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(stage/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(stage/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(stage/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(stage/fonts/manrope-latin-800-normal.woff2) format('woff2')}
 /* Auditoria 27/11/2026: cartões e textos secundários eram azul-marinho/lavanda; agora grafite neutro como a TV.
    Sofaly website. Brand: Noite #121212, Creme #FFF3E6, orange #FF6A2B (dark) / #CE3D00 (light).
    Nunito for headings (the logo's font), Manrope for text (the app's font). Dark first, like the TV. */

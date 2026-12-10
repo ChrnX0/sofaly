@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"连接 AI",
 "Conectar uma IA à TV":"将 AI 连接到电视",
 "Configurações":"设置",
+"Dia a dia":"日常",
+"Sistema e avançado":"系统与高级",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"设置 › 应用和连接器 › 高级 › 打开开发者模式。",
 "Configurações › Conectores › Adicionar conector personalizado.":"设置 › 连接器 › 添加自定义连接器。",
 "Confira a impressão antes de confiar.":"信任之前请核对指纹。",

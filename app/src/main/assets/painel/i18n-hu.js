@@ -529,6 +529,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Conectar uma IA":"AI csatlakoztatása",
 "Conectar uma IA à TV":"AI csatlakoztatása a TV-hez",
 "Configurações":"Beállítások",
+"Dia a dia":"Mindennapok",
+"Sistema e avançado":"Rendszer és haladó",
 "Configurações › Aplicativos e conectores › Avançado › ligue o Modo desenvolvedor.":"Settings › Apps and connectors › Advanced › kapcsolja be a Developer mode-ot.",
 "Configurações › Conectores › Adicionar conector personalizado.":"Settings › Connectors › Add custom connector.",
 "Confira a impressão antes de confiar.":"Ellenőrizze az ujjlenyomatot, mielőtt megbízna benne.",

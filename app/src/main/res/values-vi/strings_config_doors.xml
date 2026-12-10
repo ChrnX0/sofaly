@@ -12,4 +12,6 @@
     <string name="cfg3_porta_4_det">Nhà, điện thoại và bảng điều khiển</string>
     <string name="cfg3_porta_5_det">Cập nhật, sao lưu và trợ giúp</string>
     <string name="cfg4_fila_portas">Cài đặt</string>
+    <string name="cfg5_grupo_dia">Hằng ngày</string>
+    <string name="cfg5_grupo_sistema">Hệ thống và nâng cao</string>
 </resources>
