@@ -37,13 +37,16 @@ def write_assets(out):
         row["sh"] = {
             "fp": c["features_page"]["title"],
             "chd": {k: v[1] for k, v in c["chapters"].items()},
-            "pl": [h["plans_title"], h["plans_text"]],
+            "pl": [FREE_TEST[code], h["plans_text"]],
             "dv": {k: dv[k] for k in ("h1", "lead", "cta_spec", "why_title", "why", "can_title", "can")},
         }
     fj = json.loads((HERE.parent / "features.json").read_text())["chapters"]
     feats = [{"id": c["id"], "c": c["color"], "f": [f[0] for f in c["features"]]} for c in fj]
     (dest / "i18n.js").write_text("window.SOFALY_I18N=" + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
                                   + ";window.SOFALY_FEATS=" + json.dumps(feats, separators=(",", ":")) + ";")
+
+
+FREE_TEST = {'en': 'Free during the testing period', 'pt': 'Grátis durante o período de testes', 'pt-PT': 'Grátis durante o período de testes', 'es': 'Gratis durante el período de pruebas', 'fr': 'Gratuit pendant la période de test', 'de': 'Kostenlos während der Testphase', 'it': 'Gratis durante il periodo di prova', 'nl': 'Gratis tijdens de testperiode', 'sv': 'Gratis under testperioden', 'da': 'Gratis i testperioden', 'nb': 'Gratis i testperioden', 'fi': 'Ilmainen testijakson ajan', 'pl': 'Za darmo w okresie testowym', 'cs': 'Zdarma po dobu testovacího období', 'hu': 'Ingyenes a tesztidőszak alatt', 'ro': 'Gratuit în perioada de testare', 'el': 'Δωρεάν κατά την περίοδο δοκιμής', 'tr': 'Test döneminde ücretsiz', 'ru': 'Бесплатно на время тестирования', 'uk': 'Безкоштовно на час тестування', 'ar': 'مجاني خلال فترة الاختبار', 'hi': 'परीक्षण अवधि के दौरान निःशुल्क', 'id': 'Gratis selama masa uji coba', 'vi': 'Miễn phí trong thời gian thử nghiệm', 'th': 'ฟรีตลอดช่วงทดลองใช้', 'ja': 'テスト期間中は無料', 'ko': '테스트 기간 동안 무료', 'zh': '测试期间免费'}
 
 
 def page_stage(L, B):
