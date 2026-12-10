@@ -1264,7 +1264,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Parear com a TV":"TV से जोड़ें",
 "Na TV, ligue \"Depuração sem fio\" e entre em \"Parear dispositivo com código\". A TV lê o código sozinha.":"TV पर \"वायरलेस डीबगिंग\" चालू करें और \"पेयरिंग कोड से डिवाइस जोड़ें\" खोलें। TV कोड खुद पढ़ लेता है।",
 "Dono do aparelho (opcional)":"डिवाइस का मालिक (वैकल्पिक)",
-"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"TV पर \"लॉन्चर को डिवाइस का मालिक बनाएँ\" चुनें और पुष्टि करें। Google खाता बना रहता है।",
+"Na TV, escolha \"Tornar o Sofaly dono do aparelho\" e confirme. A conta Google fica.":"TV पर \"Sofaly को डिवाइस का मालिक बनाएँ\" चुनें और पुष्टि करें। Google खाता बना रहता है।",
 "Abriu na TV. Use o controle.":"TV पर खुला। रिमोट इस्तेमाल करें।",
 "passo desconhecido":"अज्ञात चरण",
 "ligue antes as teclas do controle (passo 1)":"पहले रिमोट के बटन चालू करें (चरण 1)",
