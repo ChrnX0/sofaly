@@ -201,7 +201,8 @@ class ColunaCategorias(
 
     private fun filaDe(parada: Int) = if (parada == PARADA_TITULO) botoes else botoesListas
 
-    private val ladoBotao = dp((44 * escala).toInt())
+    // Alvo mínimo de 48 dp (10/12/2026, auditoria): os botões Buscar/Filtrar/Todos/Guia tinham 44 dp.
+    private val ladoBotao = dp((44 * escala).toInt().coerceAtLeast(48))
 
     // Drawable próprio (fora do cache das linhas): a ImageView muda os limites dele, e um Drawable dividido com
     // as linhas sairia do tamanho certo lá.

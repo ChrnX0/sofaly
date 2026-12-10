@@ -372,6 +372,7 @@ class ConfigLauncherActivity : Activity() {
         text = aba.titulo
         Estilo.aplicar(this, Estilo.Papel.CORPO)
         setPaddingRelative(dp(20), dp(11), dp(20), dp(11))
+        minimumHeight = dp(48); gravity = android.view.Gravity.CENTER_VERTICAL   // alvo mínimo de 48 dp (10/12/2026): tinha 41 dp
         // 2 linhas (23/11/2026): com o azulejo antes do nome, "Home and automations" não cabia numa linha em inglês.
         // 3 linhas (02/12/2026): na fileira dividida em indonésio, "Akses jarak jauh" saía "Akses / jarak ja…" (TelasTest).
         maxLines = 3; ellipsize = TextUtils.TruncateAt.END
