@@ -103,6 +103,7 @@ async function carregarSofy() {
   let r;
   try { r = await chamar('GET', '/api/observer?lang=' + encodeURIComponent(document.documentElement.lang || 'pt')); }
   catch (e) { lista.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: textoErro(e) })); return; }
+  carregarEstadoDasPortas(r);   // em paralelo: não segura os recados
   const agora = Date.now();
   const notas = (r.notes || []).filter((n) => n.title && (!n.expiresAt || n.expiresAt > agora)).sort((a, b) => b.at - a.at);
   contarRecados(notas.length);
@@ -141,6 +142,49 @@ async function carregarSofy() {
     for (const a of (typeof apps !== 'undefined' ? apps : [])) nomes[a.pacote] = a.nome;
     $('listaProvas').replaceChildren(...provas.map((t) => linhaProva(t, nomes)));
   }
+}
+
+/** O estado de agora de cada porta (v10): lê o que a TV já tem e escreve com os textos que o painel já traduz.
+ *  Por quê: a porta só dizia para onde ia; agora diz o que há lá dentro, e a pessoa decide se vale abrir (Hick, Von Restorff).
+ *  Cada parte vai num nó próprio: o i18n traduz texto inteiro de um nó, então rótulo e separador não se misturam.
+ *  Sem resposta da TV a porta fica sem estado (some pelo :empty), nunca com texto de erro. */
+function estadoDaPorta(id, partes, nivel) {
+  const el = $(id);
+  if (!el) return;
+  el.className = 'porta-estado' + (nivel ? ' ' + nivel : '');
+  el.replaceChildren();
+  partes.forEach((t, i) => {
+    if (i) el.append(' · ');
+    const n = document.createElement('span'); n.textContent = t; el.append(n);
+  });
+}
+
+async function carregarEstadoDasPortas(observador) {
+  // Observador: os achados de agora (os mesmos nomes do cartão dele); sem achado, "Tudo normal agora.".
+  const achados = (observador && observador.now) || [];
+  const nomes = typeof ACHADOS_OBSERVADOR !== 'undefined' ? ACHADOS_OBSERVADOR : {};
+  if (observador) estadoDaPorta('estadoPortaObservador', achados.length ? achados.map((f) => nomes[f.kind] || f.kind) : ['Tudo normal agora.'], achados.length ? 'atencao' : 'ok');
+  // Diário: a última coisa que mexeu na TV (hora + ação, como o diário mostra).
+  try {
+    const d = await chamar('GET', '/api/extras/diario-tv');
+    const itens = (d.itens || []).slice().sort((a, b) => new Date(b.quando) - new Date(a.quando));
+    if (!itens.length) estadoDaPorta('estadoPortaDiario', ['Nada no diário ainda.'], '');
+    else {
+      const quando = new Date(itens[0].quando).toLocaleString(localPainel(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      estadoDaPorta('estadoPortaDiario', [quando, itens[0].acao], 'ok');
+    }
+  } catch (e) { estadoDaPorta('estadoPortaDiario', [], ''); }
+  // Confirmações: "Liberar tudo" ligado, ou os jeitos que as ações têm hoje (sem repetir).
+  try {
+    const c = (await chamar('GET', '/api/config')).confirmacoes;
+    if (c.liberarTudo) estadoDaPorta('estadoPortaConfirmacoes', ['Liberar tudo ligado.'], 'atencao');
+    else {
+      const nomeDoModo = {};
+      for (const a of c.acoes) for (const m of a.modos) nomeDoModo[m.valor] = m.nome;
+      const usados = [...new Set(c.acoes.map((a) => a.modo))].map((v) => nomeDoModo[v]).filter(Boolean);
+      estadoDaPorta('estadoPortaConfirmacoes', usados, usados.length === 1 && c.acoes[0].modo === 'perguntar' ? 'ok' : '');
+    }
+  } catch (e) { estadoDaPorta('estadoPortaConfirmacoes', [], ''); }
 }
 
 /** O número ao lado de "Sofy" na barra: quantos recados há agora (some quando não há). */

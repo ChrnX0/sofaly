@@ -1739,3 +1739,24 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 @media (max-width: 699px) {
   #abaRemoto a[href="/certificado"] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
 }
+
+/* v10 (10/12/2026) — estado ao vivo em cada porta do Sofy, e o cartão alto sem vão.
+   Porquê: a porta alta tinha ícone no topo, título embaixo e um buraco no meio; a pessoa não sabia o que havia atrás dela.
+   Para quê: ver o estado de agora (tudo normal, última mudança, como a TV pergunta) sem abrir a página (Hick; Von Restorff para o que pede atenção).
+   Como: o estado fica na linha do ícone (desktop) ou abaixo da descrição (celular); vem do JS com textos que o painel já traduz.
+   Relaciona-se com o Observador, o Diário da TV e as Confirmações, que são as páginas para onde cada porta leva. */
+#abaSofy .porta-estado { grid-column: 2; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--texto); }
+#abaSofy .porta-estado:empty { display: none; }
+#abaSofy .porta-estado::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--texto-fraco); }
+#abaSofy .porta-estado.ok::before { background: var(--ok); }
+#abaSofy .porta-estado.atencao::before { background: var(--atencao); }
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaSofy .porta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto auto; column-gap: 16px; row-gap: 8px; align-items: start; }
+  #abaSofy .porta-icone { grid-column: 1; grid-row: 1; margin: 0; }
+  #abaSofy .porta-estado { grid-column: 2 / span 2; grid-row: 1; justify-self: end; align-self: center; margin: 0; padding: 8px 14px; border-radius: 999px; background: var(--superficie2); font-size: 15px; text-align: right; }
+  #abaSofy .porta .t { grid-column: 1 / span 2; grid-row: 3; align-self: end; }
+  #abaSofy .porta .s { grid-column: 1 / span 2; grid-row: 4; }
+  #abaSofy .porta-seta { grid-column: 3; grid-row: 3 / span 2; align-self: end; justify-self: end; }
+  /* Altura: mais baixa que antes, para o vão entre o estado e o título ficar pequeno; o cartão continua alto o bastante para tocar com o controle. */
+  #abaSofy .portas-sofy { max-height: 340px; }
+}
