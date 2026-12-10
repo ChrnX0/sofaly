@@ -16,6 +16,8 @@ import br.paulo.tvlauncher.image.ImageCache
 import br.paulo.tvlauncher.image.ImageDisk
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.image.SampleSize
+import br.paulo.tvlauncher.home.CapaCartao
+import br.paulo.tvlauncher.home.PincelArredondado
 
 /**
  * Player universal, lista completa (06/11/2026): os logotipos dos canais (tvg-logo / stream_icon).
@@ -70,7 +72,11 @@ object PlayerLogos {
         alvo.tag = url
         alvo.setImageDrawable(null)
         if (url.isEmpty() || !M3u.urlAceita(url) || pular(url)) return
-        val k = chave(lado, url)
+        // A/B capa_assada (10/12/2026): o pôster vem assado no tamanho do card, com os cantos (CapaCartao), e fica no
+        // cache com esse tamanho na chave.
+        val assar = if (lado > LADO_PX && alvo is CapaCartao && PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_ASSADA))
+            CapaCartao.tamanhoParaAssar(alvo)?.let { Triple(it.first, it.second, alvo.raioPx) } else null
+        val k = chave(lado, url) + (assar?.let { "|assada|${it.first}x${it.second}|${it.third}" } ?: "")
         ImageCache.get(k)?.let { alvo.setImageBitmap(it); return }
         pedidoDaView[alvo] = k
         querem.merge(k, 1, Int::plus)
@@ -81,7 +87,11 @@ object PlayerLogos {
             // Ninguém mais quer (rolou para longe antes da vez dela): não baixa. Quem voltar a precisar pede de novo.
             // Lido UMA vez: lendo de novo, uma View que voltou a pedir no meio virava "falhou" sem ter baixado (5 min em branco).
             val pulou = (querem[k] ?: 0) <= 0
-            val lido = if (pulou) null else runCatching { obter(dir, url, lado) }.getOrNull()
+            val cru = if (pulou) null else runCatching { obter(dir, url, lado) }.getOrNull()
+            val lido = if (cru != null && assar != null)
+                runCatching { PincelArredondado.assarCentroCortado("player/PlayerLogos", cru, assar.first, assar.second, assar.third) }
+                    .getOrNull()?.also { cru.recycle() } ?: cru
+            else cru
             // A/B capa_na_placa (PlayerDrawDebug, 10/12/2026): só pôster (lado > LADO_PX). A cópia HARDWARE sobe para a placa
             // de vídeo aqui, na fila de fundo, e não na RenderThread no 1º quadro em que o pôster aparece na rolagem.
             // O pôster só é desenhado pelo ImageView (canvas da placa); ninguém lê os pixels dele.
