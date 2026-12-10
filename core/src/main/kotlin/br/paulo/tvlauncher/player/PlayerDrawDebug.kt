@@ -54,8 +54,14 @@ object PlayerDrawDebug {
             "; vale ao abrir Filmes ou Séries de novo. Existem: ${REDUCOES.sorted().joinToString(",")}"
     }
 
-    /** :player, ao abrir uma tela de catálogo: relê o arquivo (um arquivo pequeno; sem ele, nada ligado). */
+    /**
+     * :player, ao abrir uma tela de catálogo: relê o arquivo (sem ele, nada ligado). Fora da thread da tela (disco). O
+     * catálogo leva bem mais que isso para carregar, então os pôsteres já nascem com a escolha nova.
+     */
     fun carregar(ctx: Context) {
-        reducoes = runCatching { arquivo(ctx).takeIf { it.exists() }?.readText() }.getOrNull().let(::ler)
+        val app = ctx.applicationContext ?: ctx
+        br.paulo.tvlauncher.Fundo.rodar("player-pecas") {
+            reducoes = runCatching { arquivo(app).takeIf { it.exists() }?.readText() }.getOrNull().let(::ler)
+        }
     }
 }
