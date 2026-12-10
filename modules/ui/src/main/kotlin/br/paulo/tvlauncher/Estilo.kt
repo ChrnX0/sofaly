@@ -278,6 +278,16 @@ object Estilo {
     fun caixa(ctx: Context, raioDp: Int = RAIO): GradientDrawable = fundo(ctx, CAIXA, raioDp, if (altoContraste) BORDA else 0)
 
     /**
+     * Caixa do CARTÃO das Fileiras (Revisão, 10/12/2026: nas Configurações o cartão era 1,06:1 do fundo, quase sumia).
+     * Nos temas de vidro a caixa é grafite a 34%, que sobre um fundo já escuro mal se vê; o cartão ganha branco a 10%
+     * (cinza neutro, nunca azulado), ainda abaixo do foco (branco a 16% + fio creme), que continua sendo o mais claro.
+     * Nos outros temas a caixa já é quase opaca e fica como era.
+     */
+    fun caixaDoCartao(ctx: Context, raioDp: Int = RAIO): GradientDrawable =
+        if (br.paulo.tvlauncher.settings.SystemLook.atual.vidro && !altoContraste) fundo(ctx, CARTAO_VIDRO, raioDp) else caixa(ctx, raioDp)
+    const val CARTAO_VIDRO = 0x1AFFFFFF
+
+    /**
      * A cor da capa de quem não tem foto (filme, rádio, gênero, assunto, pessoa): grafite neutro com um toque do laranja,
      * mais ou menos forte conforme a [semente] (o mesmo nome dá sempre o mesmo tom). Só a paleta, nunca roxo, verde ou
      * rosa (Paulo, 27/11/2026: as capas coloridas por título destoavam do padrão). Puro.
@@ -649,7 +659,7 @@ object Estilo {
                aoClicar: (() -> Unit)? = null): LinearLayout {
         val desenho = br.paulo.tvlauncher.home.IconeCard(ctx, icone).apply { definirCor(corDoIcone(icone)) }
         val caixaV = FrameLayout(ctx).apply {
-            background = caixa(ctx)
+            background = caixaDoCartao(ctx)
             if (br.paulo.tvlauncher.settings.SystemLook.atual.iconeEmAzulejo) {
                 // Azulejos: o desenho escuro dentro de um quadrado cheio na cor exclusiva do ícone.
                 val azulejo = FrameLayout(ctx).apply {
@@ -689,7 +699,7 @@ object Estilo {
      */
     fun focarCartao(caixaV: View, nome: TextView?, foco: Boolean) {
         val ctx = caixaV.context
-        caixaV.background = if (foco) fundoFocado(ctx, RAIO, caixa(ctx)) else caixa(ctx)
+        caixaV.background = if (foco) fundoFocado(ctx, RAIO, caixaDoCartao(ctx)) else caixaDoCartao(ctx)
         nome?.setTextColor(if (foco) TEXTO else TEXTO_2)
         caixaV.animate().scaleX(if (foco) ESCALA_CARD else 1f).scaleY(if (foco) ESCALA_CARD else 1f)
             .setDuration(FOCO_MS).setInterpolator(desacelera).start()
