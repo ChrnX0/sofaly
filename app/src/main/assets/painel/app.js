@@ -613,7 +613,9 @@ function carregarEstadoNaTv() {
   estadoNatvEm = Date.now();
   chamar('GET', '/api/apps').then((r) => {
     const sistema = r.apps.filter((a) => a.sistema).length;
-    estadoDaPorta('estadoNatvApps', [`${r.apps.length} de ${r.apps.length} apps na TV (${r.apps.length - sistema} instalados por você, ${sistema} do sistema)`], 'ok');
+    // Mesmo critério da lista de Apps com "mostrar sistema" desligado (visivelNaLista): o primeiro número é o que a lista mostra.
+    const mostrados = r.apps.filter((a) => !a.sistema || a.abrivel || a.oculto).length;
+    estadoDaPorta('estadoNatvApps', [`${mostrados} de ${r.apps.length} apps na TV (${r.apps.length - sistema} instalados por você, ${sistema} do sistema)`], 'ok');
   }).catch(() => {});
   chamar('GET', '/api/arquivos?caminho=').then((r) => {
     estadoDaPorta('estadoNatvArquivos', [`Livre na TV: ${tamanhoLegivel(r.livre)} de ${tamanhoLegivel(r.total)}`], 'ok');
