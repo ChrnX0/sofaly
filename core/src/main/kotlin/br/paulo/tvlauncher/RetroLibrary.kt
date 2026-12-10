@@ -43,6 +43,12 @@ object RetroLibrary {
     /** Extensões que só contam com a pasta do console (sozinhas não dizem nada). */
     val GENERICAS = setOf("bin", "iso", "zip", "7z", "chd", "cue", "img")
 
+    /**
+     * Extensões exclusivas de um console que também são de outro formato comum: ".md" é Markdown (LEIAME.md, README.md).
+     * Só viram jogo com a pasta do console (Mega Drive), senão todo texto .md do pen drive aparecia como jogo.
+     */
+    private val SO_COM_PASTA = setOf("md")
+
     /** [portugues] = tradução ou versão brasileira marcada no nome ("(PT-BR)", "(BR)"): vira um selo na tela. */
     class Jogo(val caminho: String, val console: Console, val nome: String, val regiao: Int, val capa: String?,
                val portugues: Boolean = false)
@@ -57,9 +63,10 @@ object RetroLibrary {
         val ext = extensao(caminho)
         val pastas = caminho.split('/').dropLast(1).map(::normal).reversed()
         val pelaPasta = pastas.firstNotNullOfOrNull { p -> Console.values().firstOrNull { p in it.pastas } }
-        val pelaExtensao = Console.values().firstOrNull { ext in it.extensoes }
+        val pelaExtensao = Console.values().firstOrNull { ext in it.extensoes && ext !in SO_COM_PASTA }
         return when {
             pelaExtensao != null -> pelaExtensao   // .sfc é SNES mesmo numa pasta "Jogos"
+            ext in SO_COM_PASTA -> Console.values().firstOrNull { ext in it.extensoes && pelaPasta == it }
             ext in GENERICAS -> pelaPasta
             else -> null
         }

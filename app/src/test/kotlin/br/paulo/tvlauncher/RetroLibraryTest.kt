@@ -19,6 +19,14 @@ class RetroLibraryTest {
         assertNull(RetroLibrary.console("$pen/Filmes/filme.mkv"))
     }
 
+    @Test fun markdownNaoViraJogoDeMegaDrive() {
+        assertNull(RetroLibrary.console("$pen/Docs/LEIAME.md"))
+        assertNull(RetroLibrary.console("$pen/Roms/Snes/README.md"))
+        assertEquals(Console.MD, RetroLibrary.console("$pen/Roms/Mega_Drive/Sonic.md"))
+        assertEquals(Console.MD, RetroLibrary.console("$pen/Roms/Genesis/Sonic.gen"))
+        assertTrue(RetroLibrary.montar("$pen/Docs/README.md\n").isEmpty())
+    }
+
     @Test fun nomeLimpo() {
         assertEquals("Super Mario World", RetroLibrary.nomeLimpo("/x/Super Mario World (USA) [!].sfc"))
         assertEquals("The Legend of Zelda - A Link to the Past",
