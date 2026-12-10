@@ -3,6 +3,8 @@ package br.paulo.tvlauncher
 import br.paulo.tvlauncher.home.HomeDesvio
 import br.paulo.tvlauncher.home.HomeDesvio.Desvio
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Trava contra laço da troca da HOME do launcherx pela nossa (bug de 14/11/2026: 2ª aparição ignorada). */
@@ -39,5 +41,18 @@ class HomeDesvioTest {
         assertEquals(HomeDesvio.AposAtualizar.ESPERAR, HomeDesvio.depoisDeAtualizar(true, null, 2))
         assertEquals(HomeDesvio.AposAtualizar.DEIXAR,
             HomeDesvio.depoisDeAtualizar(false, null, HomeDesvio.TENTATIVAS_APOS_ATUALIZAR - 1))
+    }
+
+    // Sala 10/12/2026 (v495212): instalada com a tela acesa e a nossa HOME na frente; o Google ficou ~10 s na tela.
+    @Test fun instalouComANossaNaFrente_trazJaDentroDaJanela() {
+        assertTrue(HomeDesvio.trazerJaDepoisDeInstalar(107_000, 100_000, acesa = true))
+        assertTrue(HomeDesvio.trazerJaDepoisDeInstalar(100_000 + HomeDesvio.MARCA_INSTALAR_VALE_MS, 100_000, acesa = true))
+    }
+
+    @Test fun instalouSemMarcaApagadaVelhaOuDoFuturo_naoTrazJa() {
+        assertFalse(HomeDesvio.trazerJaDepoisDeInstalar(107_000, 0, acesa = true))   // outro app na frente: sem marca
+        assertFalse(HomeDesvio.trazerJaDepoisDeInstalar(107_000, 100_000, acesa = false))   // apagada: o receiver já cuida
+        assertFalse(HomeDesvio.trazerJaDepoisDeInstalar(100_001 + HomeDesvio.MARCA_INSTALAR_VALE_MS, 100_000, acesa = true))
+        assertFalse(HomeDesvio.trazerJaDepoisDeInstalar(5_000, 100_000, acesa = true))   // reboot no meio: relógio recomeçou
     }
 }

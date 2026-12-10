@@ -58,6 +58,44 @@ object Home {
     @Volatile private var homePedidaEm = 0L
 
     /**
+     * A nossa HOME (MainActivity) está retomada neste processo: marcado pelo LauncherApp (onResume/onPause). Lido pelo
+     * Atualizador logo antes do commit da instalação ([anotarAntesDeInstalar]).
+     */
+    @Volatile var nossaHomeRetomada = false
+
+    /**
+     * Logo antes do commit de uma versão nova (Atualizador.instalarApks, fora da thread da tela): se a nossa HOME está na
+     * frente com a tela acesa, grava a hora. Por quê (Sala 10/12/2026, v495212 às 18:52): a instalação mata o processo, a
+     * HOME do Google sobe, e o AtualizadoReceiver esperava a acessibilidade religar para ver quem estava na frente; o
+     * Google ficou ~10 s na tela (7 s de instalação + 3,5 s até a nossa voltar). Com a marca ele pede a nossa na hora.
+     * commit() e não apply(): o processo morre em seguida.
+     */
+    fun anotarAntesDeInstalar(ctx: Context, acesa: Boolean) {
+        val prefs = marcador(ctx.applicationContext)
+        if (acesa && nossaHomeRetomada && segurarHome(ctx))
+            prefs.edit().putLong(HomeDesvio.HOME_ANTES_DE_INSTALAR, SystemClock.elapsedRealtime()).commit()
+        else if (prefs.contains(HomeDesvio.HOME_ANTES_DE_INSTALAR))
+            prefs.edit().remove(HomeDesvio.HOME_ANTES_DE_INSTALAR).commit()
+    }
+
+    /**
+     * MY_PACKAGE_REPLACED com a tela acesa: se a marca de [anotarAntesDeInstalar] é recente, pede a nossa HOME já e conta
+     * como pedido (o religar do serviço não pede de novo por [HomeDesvio.PEDIDO_VALE_MS]). A marca é apagada de qualquer
+     * jeito: vale para uma instalação só. true = pediu.
+     */
+    fun trazerDepoisDeInstalar(ctx: Context, acesa: Boolean): Boolean {
+        val prefs = marcador(ctx.applicationContext)
+        val marca = prefs.getLong(HomeDesvio.HOME_ANTES_DE_INSTALAR, 0L)
+        if (marca != 0L) prefs.edit().remove(HomeDesvio.HOME_ANTES_DE_INSTALAR).apply()
+        val agora = SystemClock.elapsedRealtime()
+        if (!HomeDesvio.trazerJaDepoisDeInstalar(agora, marca, acesa)) return false
+        Log.i(TAG, "versão nova instalada com a nossa HOME na frente ${agora - marca} ms atrás: trazendo a nossa sem esperar o serviço")
+        homePedidaEm = agora
+        irParaHome(ctx.applicationContext)
+        return true
+    }
+
+    /**
      * O serviço de teclas acabou de ligar (ou o boot chegou): se a HOME do launcherx está na frente, traz a nossa.
      * Por quê (08/12/2026, Sala): no boot e depois de instalar, a HomeActivity dele abre ANTES de o serviço ligar; o vigia
      * de janelas (janelaApareceu) só age quando uma janela NOVA aparece, então a TV ficava na tela do Google até alguém
