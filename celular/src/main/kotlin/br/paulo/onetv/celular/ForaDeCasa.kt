@@ -64,7 +64,10 @@ object ForaDeCasa {
                 val r = ApiTv.ativarForaDeCasa(a.applicationContext, tv, pin) { espera = it }
                 ui.post {
                     ocupado = false; ativar.alpha = 1f
-                    if (a.isFinishing || a.isDestroyed || !d.isShowing) return@post
+                    if (a.isFinishing || a.isDestroyed) return@post
+                    // Diálogo fechado com "Agora não" durante a conferência: se a ativação deu certo, o fluxo segue
+                    // (o celular já ficou pronto); os outros resultados não têm onde ser mostrados.
+                    if (!d.isShowing) { if (r == ApiTv.Fora.ATIVADO) pronto(); return@post }
                     when (r) {
                         ApiTv.Fora.ATIVADO -> { d.dismiss(); pronto() }
                         ApiTv.Fora.PIN_ERRADO -> { situacao.text = a.getString(R.string.cel_fora_pin_errado); campo.setText("") }
