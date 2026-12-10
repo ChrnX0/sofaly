@@ -144,7 +144,7 @@ object PlayerCarga {
                 ?.canais?.get()?.let { return it }
         }
         val t0 = android.os.SystemClock.elapsedRealtime()
-        val lidos = PlayerDados.canaisDeJson(cache.readText(), fonte)
+        val lidos = canaisDoArquivo(cache, fonte)
         Log.i(TAG, "lista lida do arquivo: ${lidos.size} canais em ${android.os.SystemClock.elapsedRealtime() - t0} ms")
         if (lidos.isNotEmpty()) synchronized(listasLidas) { listasLidas[fonte.id] = ListaLida(fonte, cache.path, data, tamanho, java.lang.ref.SoftReference(lidos)) }
         return lidos
@@ -175,8 +175,15 @@ object PlayerCarga {
             gravarAtomico(cache, PlayerDados.canaisParaJson(baixados, fonte))
             return baixados
         }
-        return if (cache.exists()) PlayerDados.canaisDeJson(cache.readText(), fonte) else emptyList()
+        return if (cache.exists()) canaisDoArquivo(cache, fonte) else emptyList()
     }
+
+    /**
+     * Lê a lista guardada; arquivo que não abre (apagado no meio, pasta no lugar, disco com erro) vale como lista vazia.
+     * Antes o `readText` jogava IOException e derrubava a abertura da TV ao vivo (JSON ruim já voltava vazio).
+     */
+    internal fun canaisDoArquivo(cache: File, fonte: FonteTv): List<Canal> =
+        runCatching { PlayerDados.canaisDeJson(cache.readText(), fonte) }.getOrDefault(emptyList())
 
     /** As categorias do Xtream; resposta que não é uma lista JSON (página de erro com 200) também conta como falha. */
     internal fun categoriasOuFalha(url: String): List<Xtream.Categoria> {
