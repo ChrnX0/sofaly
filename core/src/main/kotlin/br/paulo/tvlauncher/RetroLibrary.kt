@@ -110,7 +110,8 @@ object RetroLibrary {
 
     /**
      * Monta a biblioteca a partir da saída de `find <raiz> -type f` (uma linha por arquivo; `\r` do adb ignorado).
-     * Repetidos (mesmo console e mesmo nome limpo) ficam um só, o da região preferida. Ordem: console, depois nome.
+     * Repetidos (mesmo console e mesmo nome limpo) ficam um só, o da região preferida; entre formatos do mesmo jogo
+     * o `.cue` vence (é ele que diz ao núcleo quais arquivos formam o disco; [arquivosDoCue] lista os que vão junto). Ordem: console, depois nome.
      */
     fun montar(saidaFind: String): List<Jogo> {
         val linhas = saidaFind.split(Regex("""\r?\n""")).map { it.trim() }.filter { it.startsWith('/') && !ignorar(it) }
@@ -121,7 +122,7 @@ object RetroLibrary {
             Jogo(c, con, nomeLimpo(c), regiao(c), imagens[c.substringBeforeLast('.').lowercase()], portugues(c))
         }
         return jogos.groupBy { it.console to it.nome.lowercase() }.values
-            .map { grupo -> grupo.minWith(compareBy<Jogo> { it.regiao }.thenBy { it.caminho }) }
+            .map { grupo -> grupo.minWith(compareBy<Jogo> { it.regiao }.thenBy { extensao(it.caminho) != "cue" }.thenBy { it.caminho }) }
             .sortedWith(compareBy<Jogo> { it.console.ordinal }.thenBy { it.nome.lowercase() })
     }
 
@@ -155,13 +156,37 @@ object RetroLibrary {
         return "$raiz/Android/data/$pacote/files/sofaly/${caminho.substringAfterLast('/')}"
     }
 
-    private fun aspas(s: String) = "'" + s.replace("'", "'\\''") + "'"
+    fun aspas(s: String) = "'" + s.replace("'", "'\\''") + "'"
 
-    /** Comando do shell que copia o jogo para [destino] (só se ainda não estiver lá com o mesmo tamanho). */
+    /** Sufixo do arquivo temporário da cópia: o `find` da biblioteca não o reconhece como jogo. */
+    const val SUFIXO_TEMP = ".sofaly-part"
+
+    /**
+     * Comando do shell que copia o jogo para [destino] (só se ainda não estiver lá com o mesmo tamanho). A cópia vai
+     * para `destino.sofaly-part` e só vira o destino quando o tamanho confere (`mv` no mesmo volume é atômico): um
+     * corte no meio (prazo do shell, pen puxado, TV desligada) nunca deixa um jogo pela metade com o nome certo.
+     */
     fun comandoCopiar(origem: String, destino: String): String {
         val dir = destino.substringBeforeLast('/')
-        return "mkdir -p ${aspas(dir)} && { [ -f ${aspas(destino)} ] && [ \$(stat -c %s ${aspas(destino)}) = \$(stat -c %s ${aspas(origem)}) ] || cp ${aspas(origem)} ${aspas(destino)}; } && echo ok"
+        val tmp = destino + SUFIXO_TEMP
+        fun tam(c: String) = "\$(stat -c %s ${aspas(c)})"
+        return "mkdir -p ${aspas(dir)} && { [ -f ${aspas(destino)} ] && [ ${tam(destino)} = ${tam(origem)} ] || " +
+            "{ rm -f ${aspas(tmp)}; cp ${aspas(origem)} ${aspas(tmp)} && [ ${tam(tmp)} = ${tam(origem)} ] && " +
+            "mv -f ${aspas(tmp)} ${aspas(destino)}; }; } && echo ok"
     }
+
+    /**
+     * Arquivos que um `.cue` cita (linhas `FILE "Jogo (Track 1).bin" BINARY`), como caminhos relativos à pasta do cue:
+     * sem repetir, sem o próprio cue, e sem nada que saia da pasta (`..` ou caminho absoluto). Copiar só o `.cue`
+     * deixaria o núcleo sem os dados do disco.
+     */
+    fun arquivosDoCue(texto: String): List<String> =
+        Regex("""^\s*FILE\s+(?:"([^"]+)"|(\S+))""", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
+            .findAll(texto.removePrefix("\uFEFF"))
+            .map { (it.groupValues[1].ifEmpty { it.groupValues[2] }).trim().replace('\\', '/') }
+            .filter { it.isNotEmpty() && !it.startsWith('/') && it.split('/').none { p -> p == ".." } }
+            .filter { extensao(it) != "cue" }
+            .distinct().toList()
 
     /**
      * Extras do Intent que abre [rom] direto no RetroArch (ROM e núcleo), no formato que outros frontends usam

@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.RetroLibrary.Console
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -78,8 +79,34 @@ class RetroLibraryTest {
 
     @Test fun comandoCopiarProtegeAspas() {
         val c = RetroLibrary.comandoCopiar("/a/Jogo's (USA).sfc", "/b/Jogo's (USA).sfc")
-        assertTrue(c, c.contains("cp '/a/Jogo'\\''s (USA).sfc' '/b/Jogo'\\''s (USA).sfc'"))
+        assertTrue(c, c.contains("cp '/a/Jogo'\\''s (USA).sfc' '/b/Jogo'\\''s (USA).sfc.sofaly-part'"))
         assertTrue(c.startsWith("mkdir -p '/b'"))
+    }
+
+    /** Cópia cortada no meio nunca vira o jogo: vai para o temporário e só o `mv` final (tamanho conferido) dá o nome certo. */
+    @Test fun copiaPassaPeloTemporarioEsoRenomeiaComOTamanhoCerto() {
+        val c = RetroLibrary.comandoCopiar("/a/x.sfc", "/b/x.sfc")
+        val cp = c.indexOf("cp '/a/x.sfc' '/b/x.sfc.sofaly-part'")
+        val confere = c.indexOf("[ \$(stat -c %s '/b/x.sfc.sofaly-part') = \$(stat -c %s '/a/x.sfc') ]")
+        val mv = c.indexOf("mv -f '/b/x.sfc.sofaly-part' '/b/x.sfc'")
+        assertTrue(c, cp in 0 until confere && confere < mv)
+        assertTrue("limpa o resto de uma cópia anterior cortada", c.contains("rm -f '/b/x.sfc.sofaly-part'"))
+        assertFalse("o cp nunca escreve direto no nome final", c.contains("cp '/a/x.sfc' '/b/x.sfc'"))
+        // O temporário não pode aparecer na biblioteca como se fosse jogo.
+        assertTrue(RetroLibrary.montar("$pen/Snes/x.sfc.sofaly-part").isEmpty())
+    }
+
+    @Test fun cueVenceOutroFormatoDoMesmoJogo() {
+        val j = RetroLibrary.montar("$pen/PSX/Crash.iso\n$pen/PSX/Crash.cue\n$pen/PSX/Crash.bin")
+        assertEquals(listOf("$pen/PSX/Crash.cue"), j.map { it.caminho })
+    }
+
+    @Test fun arquivosDoCueSoDentroDaPasta() {
+        val cue = "\uFEFFFILE \"Crash (Track 1).bin\" BINARY\r\n  TRACK 01 MODE2/2352\r\n    INDEX 01 00:00:00\r\n" +
+            "FILE \"Crash (Track 2).bin\" BINARY\r\nfile Audio/t3.bin BINARY\r\nFILE \"Crash (Track 1).bin\" BINARY\r\n" +
+            "FILE \"../fora.bin\" BINARY\r\nFILE \"/etc/passwd\" BINARY\r\nFILE \"Sub\\t4.bin\" BINARY\r\n"
+        assertEquals(listOf("Crash (Track 1).bin", "Crash (Track 2).bin", "Audio/t3.bin", "Sub/t4.bin"), RetroLibrary.arquivosDoCue(cue))
+        assertTrue(RetroLibrary.arquivosDoCue("REM só comentário").isEmpty())
     }
 
     @Test fun extrasDoRetroArch() {

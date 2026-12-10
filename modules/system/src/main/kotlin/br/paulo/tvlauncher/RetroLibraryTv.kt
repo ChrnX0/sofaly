@@ -57,6 +57,22 @@ object RetroLibraryTv {
     enum class Resultado { ABRIU, SEM_NUCLEO, FALHOU }
 
     /**
+     * Copia [origem] para [destino] e, se for um `.cue`, também cada arquivo que ele cita (na mesma pasta relativa).
+     * Cada cópia passa por arquivo temporário e só vira o nome final com o tamanho certo ([RetroLibrary.comandoCopiar]).
+     * False se qualquer parte falhar: abrir um disco sem os dados dele só faria o núcleo reclamar.
+     */
+    fun copiarComAcompanhantes(ctx: Context, origem: String, destino: String): Boolean {
+        val extras = if (origem.endsWith(".cue", ignoreCase = true)) {
+            val texto = TvShell.run(ctx, "cat ${RetroLibrary.aspas(origem)}", 10_000) ?: return false
+            RetroLibrary.arquivosDoCue(texto).also { if (it.isEmpty()) return false }   // cue sem FILE não é disco
+        } else emptyList()
+        val pastaOrigem = origem.substringBeforeLast('/')
+        val pastaDestino = destino.substringBeforeLast('/')
+        val pares = listOf(origem to destino) + extras.map { "$pastaOrigem/$it" to "$pastaDestino/$it" }
+        return pares.all { (o, d) -> TvShell.run(ctx, RetroLibrary.comandoCopiar(o, d), 40_000)?.contains("ok") == true }
+    }
+
+    /**
      * Abre [jogo] no RetroArch. Caminho 2 (escolha do dono): copia o jogo para a pasta do próprio RetroArch NO MESMO
      * pen drive (o RetroArch da Play só lê a pasta dele) e abre com ROM + o primeiro núcleo do console que ele tem
      * instalado. Sem núcleo nenhum: abre o RetroArch para a pessoa baixar (o download é dele, pela Play).
@@ -76,8 +92,7 @@ object RetroLibraryTv {
             try { i?.let { ctx.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } catch (_: Exception) {}
             return Resultado.SEM_NUCLEO
         }
-        val r = TvShell.run(ctx, RetroLibrary.comandoCopiar(jogo.caminho, destino), 40_000)
-        if (r?.contains("ok") != true) return Resultado.FALHOU
+        if (!copiarComAcompanhantes(ctx, jogo.caminho, destino)) return Resultado.FALHOU
         val i = Intent(Intent.ACTION_MAIN).apply {
             component = ComponentName(RetroLibrary.RETROARCH, RetroLibrary.RETROARCH_ATIVIDADE)
             for ((k, v) in RetroLibrary.extrasRetroArch(destino, nucleo, info.nativeLibraryDir)) putExtra(k, v)
