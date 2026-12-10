@@ -32,7 +32,7 @@
     "lead": "Sofaly vervangt het startscherm van je tv door een overzichtelijk kruis: Kijken, Luisteren, Spelen en Apps, in grote tekst en zonder advertenties. Het let ook op het huis, maakt je wakker en praat met je telefoon.",
     "hero_note": "Geen account, geen advertenties, niemand die bijhoudt wat je kijkt.",
     "cross_title": "Eén scherm, vier richtingen",
-    "cross_lead": "◀ ▶ kies een wereld. ▲ ▼ loop door wat erin zit. Meer is het niet, en iedereen in huis leert het in een minuut.",
+    "cross_lead": "Kies een wereld en loop door wat erin zit. Meer is het niet, en iedereen in huis leert het in een minuut.",
     "worlds": {
       "continue": [
         "Verder kijken",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Eén balk met apps",
-      "Je apps in één balk, met de categorie er direct boven (Gereedschap, Kijken, Luisteren, Spelen en Apps). ◀ ▶ kiezen de app, ▲ ▼ wisselen van categorie. De rest van het scherm blijft vrij voor je achtergrond, in grote letters.",
+      "Je apps in één balk, met de categorie er direct boven (Gereedschap, Kijken, Luisteren, Spelen en Apps). De rest van het scherm blijft vrij voor je achtergrond, in grote letters.",
       "Het is het startscherm: het verschijnt als je op HOME drukt."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Bovenste balk",
       "Zoeken, spraak, het weer op één regel en de klok, altijd op dezelfde plek. Hij klapt in terwijl je bladert, zodat het scherm ruimte heeft.",
-      "Ga ernaartoe met ▲."
+      "Ga naar boven."
     ],
     "quick-panel": [
       "Snelpaneel",
@@ -363,7 +363,7 @@
     "player": [
       "Een speler die alles afspeelt",
       "Dolby-geluid (AC3, E-AC3), DTS en TrueHD, en ondertitels van Blu-ray, dvd en anime, zonder Kodi of VLC te installeren.",
-      "Druk tijdens een video op ▼ voor audio, ondertiteling en grootte van de ondertitels."
+      "Tijdens een video staan audio, ondertiteling en de grootte van de ondertitels in het menu van de speler."
     ],
     "resume": [
       "Gaat verder waar je stopte",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Beter zien en horen",
       "Ondertitels op een zwart vlak of in geel, “Duidelijkere stem” die spraak naar voren haalt, en “Gelijk volume” dat harde films temt en zachte optilt.",
-      "In het ▼-menu van de speler."
+      "In het menu van de speler."
     ],
     "auto-subtitles": [
       "Automatische ondertitels",

@@ -32,7 +32,7 @@
     "lead": "Sofaly mengganti layar utama TV Anda dengan salib yang rapi: Tonton, Dengar, Main, dan Aplikasi, dengan huruf besar dan tanpa iklan. Ia juga menjaga rumah, membangunkan Anda, dan berbicara dengan ponsel Anda.",
     "hero_note": "Tanpa akun, tanpa iklan, tanpa pelacakan tontonan Anda.",
     "cross_title": "Satu layar, empat arah",
-    "cross_lead": "◀ ▶ pilih dunia. ▲ ▼ telusuri isinya. Itu saja, dan siapa pun di rumah bisa belajar dalam satu menit.",
+    "cross_lead": "Pilih dunia lalu telusuri isinya. Itu saja, dan siapa pun di rumah bisa belajar dalam satu menit.",
     "worlds": {
       "continue": [
         "Lanjutkan",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Satu bilah aplikasi",
-      "Aplikasi Anda dalam satu bilah, dengan kategori tepat di atasnya (Alat, Tonton, Dengar, Main, dan Aplikasi). ◀ ▶ memilih aplikasi, ▲ ▼ berganti kategori. Sisa layar dibiarkan untuk latar Anda, dengan huruf besar.",
+      "Aplikasi Anda dalam satu bilah, dengan kategori tepat di atasnya (Alat, Tonton, Dengar, Main, dan Aplikasi). Sisa layar dibiarkan untuk latar Anda, dengan huruf besar.",
       "Ini layar utamanya: muncul saat Anda menekan HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Bilah atas",
       "Pencarian, suara, cuaca dalam satu baris, dan jam, selalu di tempat yang sama. Bilah ini melipat saat Anda menjelajah agar layar lega.",
-      "Naik ke sana dengan ▲."
+      "Naik ke sana."
     ],
     "quick-panel": [
       "Panel cepat",
@@ -363,7 +363,7 @@
     "player": [
       "Pemutar yang memutar apa saja",
       "Suara Dolby (AC3, E-AC3), DTS, dan TrueHD, serta subtitel Blu-ray, DVD, dan anime, tanpa memasang Kodi atau VLC.",
-      "Tekan ▼ saat video untuk audio, subtitel, dan ukuran subtitel."
+      "Saat video diputar, menu pemutar berisi audio, subtitel, dan ukuran subtitel."
     ],
     "resume": [
       "Lanjut dari tempat Anda berhenti",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Lihat dan dengar lebih baik",
       "Subtitel di kotak hitam atau kuning, “Suara lebih jelas” yang menonjolkan percakapan, dan “Volume rata” yang meredam film keras dan menaikkan yang pelan.",
-      "Di menu ▼ pemutar."
+      "Di menu pemutar."
     ],
     "auto-subtitles": [
       "Subtitel otomatis",

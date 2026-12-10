@@ -32,7 +32,7 @@
     "lead": "Sofaly replaces your TV's home screen with a tidy cross: Watch, Listen, Play and Apps, in large text and with no ads. It also looks after the house, wakes you up and talks to your phone.",
     "hero_note": "No account, no ads, no tracking of what you watch.",
     "cross_title": "One screen, four ways to go",
-    "cross_lead": "◀ ▶ pick a world. ▲ ▼ go through what's inside. That's it, and anyone at home learns it in a minute.",
+    "cross_lead": "Pick a world and go through what's inside. That's it, and anyone at home learns it in a minute.",
     "worlds": {
       "continue": [
         "Continue",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "One bar of apps",
-      "Your apps in a single bar, with the category above it (Tools, Watch, Listen, Play and Apps). ◀ ▶ pick the app, ▲ ▼ switch category. The rest of the screen is left for your wallpaper, in large text.",
+      "Your apps in a single bar, with the category above it (Tools, Watch, Listen, Play and Apps). The rest of the screen is left for your wallpaper, in large text.",
       "It's the home screen: it shows up when you press HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Top bar",
       "Search, voice, the weather in one line and the clock, always in the same place. It folds away while you browse so the screen can breathe.",
-      "Go up to it with ▲."
+      "Go up to it."
     ],
     "quick-panel": [
       "Quick panel",
@@ -363,7 +363,7 @@
     "player": [
       "A player that plays everything",
       "Dolby (AC3, E-AC3), DTS and TrueHD sound, and Blu-ray, DVD and anime subtitles, without installing Kodi or VLC.",
-      "Press ▼ during a video for audio, subtitles and subtitle size."
+      "During a video, the player menu has audio, subtitles and subtitle size."
     ],
     "resume": [
       "Picks up where you stopped",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "See and hear better",
       "Subtitles on a black box or in yellow, “Clearer voice” that brings out speech, and “Even volume” that tames loud movies and lifts quiet ones.",
-      "In the player's ▼ menu."
+      "In the player's menu."
     ],
     "auto-subtitles": [
       "Automatic subtitles",

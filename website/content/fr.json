@@ -32,7 +32,7 @@
     "lead": "Sofaly remplace l'écran d'accueil de votre TV par une croix bien rangée : Regarder, Écouter, Jouer et Applications, en gros caractères et sans publicité. Elle veille aussi sur la maison, vous réveille et parle avec votre téléphone.",
     "hero_note": "Sans compte, sans publicité, sans suivre ce que vous regardez.",
     "cross_title": "Un écran, quatre chemins",
-    "cross_lead": "◀ ▶ choisissent le monde. ▲ ▼ descendent dans ce qu'il contient. C'est tout, et chacun à la maison l'apprend en une minute.",
+    "cross_lead": "Choisissez un monde et descendez dans ce qu'il contient. C'est tout, et chacun à la maison l'apprend en une minute.",
     "worlds": {
       "continue": [
         "Reprendre",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Une barre d’applis",
-      "Vos applis dans une seule barre, avec la catégorie juste au-dessus (Outils, Regarder, Écouter, Jouer et Applications). ◀ ▶ choisissent l’appli, ▲ ▼ changent de catégorie. Le reste de l’écran est libre pour votre fond, en grandes lettres.",
+      "Vos applis dans une seule barre, avec la catégorie juste au-dessus (Outils, Regarder, Écouter, Jouer et Applications). Le reste de l’écran est libre pour votre fond, en grandes lettres.",
       "C'est l'écran d'accueil : il apparaît quand vous appuyez sur HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Barre du haut",
       "Recherche, voix, la météo en une ligne et l'heure, toujours au même endroit. Elle se replie pendant la navigation pour laisser respirer l'écran.",
-      "Montez-y avec ▲."
+      "Montez-y."
     ],
     "quick-panel": [
       "Panneau rapide",
@@ -363,7 +363,7 @@
     "player": [
       "Un lecteur qui lit tout",
       "Son Dolby (AC3, E-AC3), DTS et TrueHD, sous-titres Blu-ray, DVD et anime, sans installer Kodi ni VLC.",
-      "Appuyez sur ▼ pendant la vidéo pour l'audio, les sous-titres et leur taille."
+      "Pendant la vidéo, le menu du lecteur propose l'audio, les sous-titres et leur taille."
     ],
     "resume": [
       "Reprend là où vous étiez",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Mieux voir et entendre",
       "Sous-titres sur fond noir ou en jaune, « Voix plus claire » qui fait ressortir les dialogues et « Volume égal » qui calme le fort et relève le faible.",
-      "Dans le menu ▼ du lecteur."
+      "Dans le menu du lecteur."
     ],
     "auto-subtitles": [
       "Sous-titres automatiques",

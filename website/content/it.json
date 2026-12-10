@@ -32,7 +32,7 @@
     "lead": "Sofaly sostituisce la home della TV con una croce ordinata: Guarda, Ascolta, Gioca e App, con testo grande e senza pubblicità. E in più si prende cura della casa, ti sveglia e parla con il telefono.",
     "hero_note": "Nessun account, nessuna pubblicità, nessun tracciamento di ciò che guardi.",
     "cross_title": "Una schermata, quattro strade",
-    "cross_lead": "◀ ▶ scegli un mondo. ▲ ▼ scorri quello che contiene. Tutto qui, e chiunque in casa lo impara in un minuto.",
+    "cross_lead": "Scegli un mondo e scorri quello che contiene. Tutto qui, e chiunque in casa lo impara in un minuto.",
     "worlds": {
       "continue": [
         "Continua",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Una barra di app",
-      "Le tue app in un’unica barra, con la categoria subito sopra (Strumenti, Guarda, Ascolta, Gioca e App). ◀ ▶ scelgono l’app, ▲ ▼ cambiano categoria. Il resto dello schermo resta libero per il tuo sfondo, con caratteri grandi.",
+      "Le tue app in un’unica barra, con la categoria subito sopra (Strumenti, Guarda, Ascolta, Gioca e App). Il resto dello schermo resta libero per il tuo sfondo, con caratteri grandi.",
       "È la schermata home: compare quando premi HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Barra in alto",
       "Ricerca, voce, il meteo in una riga e l'ora, sempre nello stesso posto. Si ritira mentre navighi per lasciare respirare lo schermo.",
-      "Ci arrivi con ▲."
+      "Ci arrivi salendo."
     ],
     "quick-panel": [
       "Pannello rapido",
@@ -363,7 +363,7 @@
     "player": [
       "Un player che riproduce tutto",
       "Audio Dolby (AC3, E-AC3), DTS e TrueHD, e sottotitoli di Blu-ray, DVD e anime, senza installare Kodi o VLC.",
-      "Premi ▼ durante il video per audio, sottotitoli e dimensione dei sottotitoli."
+      "Durante il video, il menu del player offre audio, sottotitoli e dimensione dei sottotitoli."
     ],
     "resume": [
       "Riprende da dove eri",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Vedere e sentire meglio",
       "Sottotitoli su riquadro nero o in giallo, “Voce più chiara” che mette in risalto il parlato e “Volume uniforme” che doma i film rumorosi e alza quelli bassi.",
-      "Nel menu ▼ del player."
+      "Nel menu del player."
     ],
     "auto-subtitles": [
       "Sottotitoli automatici",

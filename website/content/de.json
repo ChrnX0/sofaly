@@ -32,7 +32,7 @@
     "lead": "Sofaly ersetzt den Startbildschirm deines Fernsehers durch ein aufgeräumtes Kreuz: Ansehen, Hören, Spielen und Apps, in großer Schrift und ohne Werbung. Dazu kümmert sie sich ums Zuhause, weckt dich und spricht mit deinem Handy.",
     "hero_note": "Kein Konto, keine Werbung, kein Tracking dessen, was du schaust.",
     "cross_title": "Ein Bildschirm, vier Wege",
-    "cross_lead": "◀ ▶ wählen die Welt. ▲ ▼ gehen durch ihren Inhalt. Mehr ist es nicht, und jeder im Haus lernt es in einer Minute.",
+    "cross_lead": "Wählen Sie eine Welt und gehen Sie durch ihren Inhalt. Mehr ist es nicht, und jeder im Haus lernt es in einer Minute.",
     "worlds": {
       "continue": [
         "Weiter",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Eine Leiste für Apps",
-      "Ihre Apps in einer einzigen Leiste, mit der Kategorie direkt darüber (Werkzeuge, Ansehen, Hören, Spielen und Apps). ◀ ▶ wählen die App, ▲ ▼ wechseln die Kategorie. Der Rest des Bildschirms bleibt frei für Ihren Hintergrund, in großer Schrift.",
+      "Ihre Apps in einer einzigen Leiste, mit der Kategorie direkt darüber (Werkzeuge, Ansehen, Hören, Spielen und Apps). Der Rest des Bildschirms bleibt frei für Ihren Hintergrund, in großer Schrift.",
       "Das ist der Startbildschirm: Er erscheint, wenn Sie HOME drücken."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Obere Leiste",
       "Suche, Sprache, das Wetter in einer Zeile und die Uhrzeit, immer am selben Platz. Beim Navigieren klappt sie ein, damit der Bildschirm atmen kann.",
-      "Mit ▲ hinauf."
+      "Nach oben gehen."
     ],
     "quick-panel": [
       "Schnellmenü",
@@ -363,7 +363,7 @@
     "player": [
       "Ein Player, der alles spielt",
       "Dolby (AC3, E-AC3), DTS und TrueHD sowie Untertitel von Blu-ray, DVD und Anime, ohne Kodi oder VLC.",
-      "▼ während des Videos für Ton, Untertitel und deren Größe."
+      "Während des Videos finden Sie im Player-Menü Ton, Untertitel und deren Größe."
     ],
     "resume": [
       "Weiter, wo du warst",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Besser sehen und hören",
       "Untertitel auf schwarzem Grund oder gelb, „Klarere Stimme“ für Dialoge und „Gleichmäßige Lautstärke“, die Lautes bremst und Leises anhebt.",
-      "Im ▼-Menü des Players."
+      "Im Menü des Players."
     ],
     "auto-subtitles": [
       "Automatische Untertitel",

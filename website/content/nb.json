@@ -32,7 +32,7 @@
     "lead": "Sofaly erstatter TV-ens startskjerm med et ryddig kors: Se, Lytt, Spill og Apper, med stor tekst og uten reklame. Den passer også på hjemmet, vekker deg og snakker med telefonen din.",
     "hero_note": "Ingen konto, ingen reklame, ingen sporing av hva du ser.",
     "cross_title": "Én skjerm, fire veier",
-    "cross_lead": "◀ ▶ velg en verden. ▲ ▼ gå gjennom det som er der. Det er alt, og alle hjemme lærer det på et minutt.",
+    "cross_lead": "Velg en verden og gå gjennom det som er der. Det er alt, og alle hjemme lærer det på et minutt.",
     "worlds": {
       "continue": [
         "Fortsett",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Én stripe med apper",
-      "Appene dine i én stripe, med kategorien rett over (Verktøy, Se, Lytt, Spill og Apper). ◀ ▶ velger app, ▲ ▼ bytter kategori. Resten av skjermen er fri for bakgrunnen din, med stor tekst.",
+      "Appene dine i én stripe, med kategorien rett over (Verktøy, Se, Lytt, Spill og Apper). Resten av skjermen er fri for bakgrunnen din, med stor tekst.",
       "Det er startskjermen: den kommer fram når du trykker på HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Topplinje",
       "Søk, tale, været på én linje og klokken, alltid på samme sted. Den foldes sammen mens du blar, så skjermen får puste.",
-      "Gå opp til den med ▲."
+      "Gå opp til den."
     ],
     "quick-panel": [
       "Hurtigpanel",
@@ -363,7 +363,7 @@
     "player": [
       "En spiller som spiller alt",
       "Dolby- (AC3, E-AC3), DTS- og TrueHD-lyd, og undertekster fra Blu-ray, DVD og anime, uten å installere Kodi eller VLC.",
-      "Trykk ▼ under en video for lyd, undertekster og tekststørrelse."
+      "Under en video finner du lyd, undertekster og tekststørrelse i spillerens meny."
     ],
     "resume": [
       "Fortsetter der du slapp",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Se og hør bedre",
       "Undertekster på svart bakgrunn eller i gult, «Tydeligere stemme» som løfter fram tale, og «Jevnt volum» som demper høylytte filmer og løfter stille.",
-      "I spillerens ▼-meny."
+      "I spillerens meny."
     ],
     "auto-subtitles": [
       "Automatiske undertekster",

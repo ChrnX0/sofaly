@@ -32,7 +32,7 @@
     "lead": "A Sofaly troca a tela inicial da sua TV por uma cruz organizada: Assistir, Ouvir, Jogar e Apps, com letra grande e nenhuma propaganda. E ainda cuida da casa, acorda você e conversa com o seu celular.",
     "hero_note": "Sem conta, sem propaganda, sem rastrear o que você assiste.",
     "cross_title": "Uma tela, quatro caminhos",
-    "cross_lead": "◀ ▶ escolhem o mundo. ▲ ▼ descem pelo que tem dentro. É só isso, e qualquer pessoa da casa aprende em um minuto.",
+    "cross_lead": "Escolha um mundo e desça pelo que tem dentro. É só isso, e qualquer pessoa da casa aprende em um minuto.",
     "worlds": {
       "continue": [
         "Continuar",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Uma barra de apps",
-      "Seus apps numa barra única, com a categoria logo acima (Ferramentas, Assistir, Ouvir, Jogar e Apps). ◀ ▶ escolhem o app, ▲ ▼ trocam de categoria. O resto da tela fica livre para o seu fundo, com letra grande.",
+      "Seus apps numa barra única, com a categoria logo acima (Ferramentas, Assistir, Ouvir, Jogar e Apps). O resto da tela fica livre para o seu fundo, com letra grande.",
       "É a tela inicial: aparece ao apertar HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Barra do topo",
       "Busca, voz, o clima numa linha e a hora, sempre no mesmo lugar. Ela se recolhe enquanto você navega para a tela respirar.",
-      "Suba até ela com ▲."
+      "Suba até ela."
     ],
     "quick-panel": [
       "Painel rápido",
@@ -363,7 +363,7 @@
     "player": [
       "Um player que toca de tudo",
       "Som Dolby (AC3, E-AC3), DTS e TrueHD, e legendas de Blu-ray, DVD e de anime, sem instalar Kodi nem VLC.",
-      "Aperte ▼ durante o vídeo para áudio, legenda e tamanho da legenda."
+      "Durante o vídeo, o menu do player tem áudio, legenda e tamanho da legenda."
     ],
     "resume": [
       "Continua de onde parou",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Ver e ouvir melhor",
       "Legenda com fundo preto ou amarela, “Voz mais clara” que realça a fala e “Volume parecido” que segura o filme alto e sobe o baixo.",
-      "No menu ▼ do player."
+      "No menu do player."
     ],
     "auto-subtitles": [
       "Legenda automática",

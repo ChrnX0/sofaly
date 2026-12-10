@@ -32,7 +32,7 @@
     "lead": "Sofaly, televizyonunuzun ana ekranını düzenli bir haçla değiştirir: İzle, Dinle, Oyna ve Uygulamalar, büyük yazıyla ve reklamsız. Üstelik evi gözetir, sizi uyandırır ve telefonunuzla konuşur.",
     "hero_note": "Hesap yok, reklam yok, ne izlediğinizin takibi yok.",
     "cross_title": "Tek ekran, dört yol",
-    "cross_lead": "◀ ▶ bir dünya seçin. ▲ ▼ içindekileri gezin. Bu kadar; evdeki herkes bir dakikada öğrenir.",
+    "cross_lead": "Bir dünya seçin ve içindekileri gezin. Bu kadar; evdeki herkes bir dakikada öğrenir.",
     "worlds": {
       "continue": [
         "Devam et",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Tek bir uygulama çubuğu",
-      "Uygulamalarınız tek bir çubukta, kategori hemen üstünde (Araçlar, İzle, Dinle, Oyna ve Uygulamalar). ◀ ▶ uygulamayı seçer, ▲ ▼ kategoriyi değiştirir. Ekranın geri kalanı arka planınız için boş kalır, büyük yazıyla.",
+      "Uygulamalarınız tek bir çubukta, kategori hemen üstünde (Araçlar, İzle, Dinle, Oyna ve Uygulamalar). Ekranın geri kalanı arka planınız için boş kalır, büyük yazıyla.",
       "Ana ekranın kendisi: HOME tuşuna basınca açılır."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Üst çubuk",
       "Arama, ses, tek satırda hava durumu ve saat, hep aynı yerde. Siz gezinirken ekran nefes alsın diye toplanır.",
-      "▲ ile ona çıkın."
+      "Yukarı çıkın."
     ],
     "quick-panel": [
       "Hızlı panel",
@@ -363,7 +363,7 @@
     "player": [
       "Her şeyi oynatan bir oynatıcı",
       "Dolby (AC3, E-AC3), DTS ve TrueHD ses, Blu-ray, DVD ve anime altyazıları, Kodi veya VLC kurmadan.",
-      "Video sırasında ses, altyazı ve altyazı boyutu için ▼'ye basın."
+      "Video sırasında oynatıcı menüsünde ses, altyazı ve altyazı boyutu bulunur."
     ],
     "resume": [
       "Kaldığınız yerden devam eder",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Daha iyi gör ve duy",
       "Siyah kutuda veya sarı altyazılar, konuşmayı öne çıkaran “Daha net ses” ve gürültülü filmleri yumuşatıp sessizleri yükselten “Dengeli ses”.",
-      "Oynatıcının ▼ menüsünde."
+      "Oynatıcının menüsünde."
     ],
     "auto-subtitles": [
       "Otomatik altyazı",

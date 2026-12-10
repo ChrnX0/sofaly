@@ -32,7 +32,7 @@
     "lead": "Sofaly ersätter tv:ns startskärm med ett städat kors: Titta, Lyssna, Spela och Appar, i stor text och utan annonser. Den håller också koll på hemmet, väcker dig och pratar med din mobil.",
     "hero_note": "Inget konto, inga annonser, ingen spårning av vad du tittar på.",
     "cross_title": "En skärm, fyra vägar",
-    "cross_lead": "◀ ▶ välj en värld. ▲ ▼ bläddra i det som finns där. Det är allt, och alla hemma lär sig det på en minut.",
+    "cross_lead": "Välj en värld och bläddra i det som finns där. Det är allt, och alla hemma lär sig det på en minut.",
     "worlds": {
       "continue": [
         "Fortsätt",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Ett fält med appar",
-      "Dina appar i ett enda fält, med kategorin precis ovanför (Verktyg, Titta, Lyssna, Spela och Appar). ◀ ▶ väljer app, ▲ ▼ byter kategori. Resten av skärmen lämnas fri för din bakgrund, med stor text.",
+      "Dina appar i ett enda fält, med kategorin precis ovanför (Verktyg, Titta, Lyssna, Spela och Appar). Resten av skärmen lämnas fri för din bakgrund, med stor text.",
       "Det är startskärmen: den visas när du trycker på HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Övre listen",
       "Sökning, röst, vädret på en rad och klockan, alltid på samma ställe. Den fälls ihop medan du bläddrar så att skärmen får andas.",
-      "Gå upp dit med ▲."
+      "Gå upp dit."
     ],
     "quick-panel": [
       "Snabbpanel",
@@ -363,7 +363,7 @@
     "player": [
       "En spelare som spelar allt",
       "Ljud i Dolby (AC3, E-AC3), DTS och TrueHD, och undertexter från Blu-ray, dvd och anime, utan att installera Kodi eller VLC.",
-      "Tryck på ▼ under en video för ljud, undertexter och undertextstorlek."
+      "Under en video finns ljud, undertexter och undertextstorlek i spelarens meny."
     ],
     "resume": [
       "Fortsätter där du slutade",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Se och hör bättre",
       "Undertexter på svart platta eller i gult, “Tydligare röst” som lyfter fram tal, och “Jämn volym” som tämjer högljudda filmer och lyfter tysta.",
-      "I spelarens ▼-meny."
+      "I spelarens meny."
     ],
     "auto-subtitles": [
       "Automatiska undertexter",

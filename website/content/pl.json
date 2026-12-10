@@ -32,7 +32,7 @@
     "lead": "Sofaly zastępuje ekran główny telewizora uporządkowanym krzyżem: Oglądaj, Słuchaj, Graj i Aplikacje, dużymi literami i bez reklam. A do tego dba o dom, budzi Cię i rozmawia z telefonem.",
     "hero_note": "Bez konta, bez reklam, bez śledzenia tego, co oglądasz.",
     "cross_title": "Jeden ekran, cztery drogi",
-    "cross_lead": "◀ ▶ wybierz świat. ▲ ▼ przeglądaj, co w nim jest. To wszystko, i każdy w domu nauczy się tego w minutę.",
+    "cross_lead": "Wybierz świat i przeglądaj, co w nim jest. To wszystko, i każdy w domu nauczy się tego w minutę.",
     "worlds": {
       "continue": [
         "Kontynuuj",
@@ -282,7 +282,7 @@
   "features": {
     "cross": [
       "Jeden pasek aplikacji",
-      "Twoje aplikacje w jednym pasku, z kategorią tuż nad nim (Narzędzia, Oglądaj, Słuchaj, Graj i Aplikacje). ◀ ▶ wybierają aplikację, ▲ ▼ zmieniają kategorię. Reszta ekranu zostaje wolna dla Twojego tła, z dużą czcionką.",
+      "Twoje aplikacje w jednym pasku, z kategorią tuż nad nim (Narzędzia, Oglądaj, Słuchaj, Graj i Aplikacje). Reszta ekranu zostaje wolna dla Twojego tła, z dużą czcionką.",
       "To ekran główny: pojawia się po naciśnięciu HOME."
     ],
     "continue": [
@@ -293,7 +293,7 @@
     "topbar": [
       "Górny pasek",
       "Wyszukiwanie, głos, pogoda w jednej linii i zegar, zawsze w tym samym miejscu. Chowa się podczas przeglądania, żeby ekran oddychał.",
-      "Wejdź do niego przyciskiem ▲."
+      "Przejdź do niego w górę."
     ],
     "quick-panel": [
       "Szybki panel",
@@ -363,7 +363,7 @@
     "player": [
       "Odtwarzacz, który odtwarza wszystko",
       "Dźwięk Dolby (AC3, E-AC3), DTS i TrueHD oraz napisy z Blu-ray, DVD i anime, bez instalowania Kodi czy VLC.",
-      "Naciśnij ▼ podczas filmu, by wybrać dźwięk, napisy i ich rozmiar."
+      "Podczas filmu w menu odtwarzacza wybierzesz dźwięk, napisy i ich rozmiar."
     ],
     "resume": [
       "Wznawia tam, gdzie skończyłeś",
@@ -383,7 +383,7 @@
     "easy-viewing": [
       "Lepiej widać i słychać",
       "Napisy na czarnym tle lub żółte, „Wyraźniejszy głos”, który wydobywa mowę, i „Równa głośność”, która ucisza głośne filmy i podnosi ciche.",
-      "W menu ▼ odtwarzacza."
+      "W menu odtwarzacza."
     ],
     "auto-subtitles": [
       "Automatyczne napisy",
