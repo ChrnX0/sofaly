@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Van het netwerk",
-      "Video's, muziek en foto's uit Plex, Jellyfin, Emby, mappen op pc of NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP en USB-sticks.",
+      "Video's, muziek en foto's uit Plex, Jellyfin, Emby, mappen op pc of NAS, OneDrive, Dropbox, Box, Google Drive, UPnP en USB-sticks.",
       "Servers die aanstaan en USB-sticks verschijnen vanzelf; de rest voeg je toe met Toevoegen."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Privé-DNS",
-      "Kies een veilige DNS (DNS over TLS); als die niet antwoordt, gaat de tv vanzelf terug naar de vorige.",
+      "Kies een veilige DNS; als die niet antwoordt, gaat de tv vanzelf terug naar de vorige.",
       "Geavanceerd › Netwerk."
     ],
     "usage": [

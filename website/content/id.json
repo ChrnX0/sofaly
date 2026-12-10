@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Dari jaringan",
-      "Video, musik, dan foto dari Plex, Jellyfin, Emby, folder PC atau NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP, dan flashdisk.",
+      "Video, musik, dan foto dari Plex, Jellyfin, Emby, folder PC atau NAS, OneDrive, Dropbox, Box, Google Drive, UPnP, dan flashdisk.",
       "Server yang menyala dan flashdisk muncul sendiri; sisanya lewat Tambah."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS pribadi",
-      "Pilih DNS aman (DNS over TLS); jika tidak menjawab, TV kembali sendiri ke yang sebelumnya.",
+      "Pilih DNS aman; jika tidak menjawab, TV kembali sendiri ke yang sebelumnya.",
       "Lanjutan › Jaringan."
     ],
     "usage": [

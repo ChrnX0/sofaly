@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Từ mạng",
-      "Video, nhạc và ảnh từ Plex, Jellyfin, Emby, thư mục trên PC hoặc NAS (SMB, WebDAV, FTP, SFTP, NFS), OneDrive, Dropbox, Box, Google Drive, UPnP và ổ USB.",
+      "Video, nhạc và ảnh từ Plex, Jellyfin, Emby, thư mục trên PC hoặc NAS, OneDrive, Dropbox, Box, Google Drive, UPnP và ổ USB.",
       "Máy chủ đang bật và ổ USB tự hiện ra; những nguồn khác thêm trong mục Thêm."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "DNS riêng tư",
-      "Chọn một DNS bảo mật (DNS over TLS); nếu nó không phản hồi, TV tự quay lại DNS trước đó.",
+      "Chọn một DNS bảo mật; nếu nó không phản hồi, TV tự quay lại DNS trước đó.",
       "Nâng cao › Mạng."
     ],
     "usage": [

@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "A számítógépről",
-      "Videók, zene és fotók a Plexből, Jellyfinből, Embyből, PC- vagy NAS-mappákból (SMB, WebDAV, FTP, SFTP, NFS), a OneDrive-ról, Dropboxról, Boxról, Google Drive-ról, UPnP-ről és USB-meghajtókról.",
+      "Videók, zene és fotók a Plexből, Jellyfinből, Embyből, PC- vagy NAS-mappákból, a OneDrive-ról, Dropboxról, Boxról, Google Drive-ról, UPnP-ről és USB-meghajtókról.",
       "A bekapcsolt szerverek és az USB-meghajtók maguktól megjelennek; a többi a Hozzáadás alá kerül."
     ],
     "player": [
@@ -742,7 +742,7 @@
     ],
     "private-dns": [
       "Privát DNS",
-      "Válasszon biztonságos DNS-t (DNS over TLS); ha nem válaszol, a TV magától visszatér az előzőhöz.",
+      "Válasszon biztonságos DNS-t; ha nem válaszol, a TV magától visszatér az előzőhöz.",
       "Haladó › Hálózat."
     ],
     "usage": [
