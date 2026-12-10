@@ -99,6 +99,9 @@ object Visual {
         if (cabecalho) isAccessibilityHeading = true
         if (negrito) typeface = fonteTitulo(ctx)
         setLineSpacing(0f, 1.2f)
+        // Em árabe/hebraico o nome da TV ("Quarto") ficava colado à esquerda e a linha de baixo à direita: o sentido do
+        // parágrafo vinha da 1ª letra. Pelo idioma do aparelho, todo texto da tela alinha do mesmo lado (caça 10/12/2026, captura ar).
+        textDirection = android.view.View.TEXT_DIRECTION_LOCALE
     }
 
     fun botao(ctx: Context, s: String, primario: Boolean = true, acao: () -> Unit) = TextView(ctx).apply {
