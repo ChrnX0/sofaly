@@ -95,7 +95,7 @@ object HomeDrawDebug {
      * O esmaecer da capa já tem teste próprio: HOME_TESTE --ez capaAnima false (TesteHome).
      *
      * - subir_cpu (10/12/2026): a cada passo da cruz (▲▼ troca de mundo, ◀▶) a sessão de dica da HOME ([RenderHint])
-     *   avisa o sistema de que o trabalho vai subir de repente (CPU_LOAD_UP, Android 13+), antes do 1º quadro do passo.
+     *   conta um quadro atrasado (o dobro do alvo) antes do 1º quadro do passo, e o sistema sobe a frequência já.
      *   Porquê: na Sala, desligar o fora_11 (contador vazio da ilha) zerou os quadros lentos da troca de mundo, mas foi a
      *   própria ferramenta que criou um laço (ela punha INVISIBLE, a ilha devolvia GONE: um layout por quadro, sem fim).
      *   Com quadros sem parar a CPU não desce de frequência entre as trocas, e o trace de 07/12 já mostrava a RenderThread

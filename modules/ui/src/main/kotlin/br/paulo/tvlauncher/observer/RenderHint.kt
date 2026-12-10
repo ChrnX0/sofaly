@@ -56,7 +56,7 @@ object RenderHint {
             m.getMetric(FrameMetrics.LAYOUT_MEASURE_DURATION), m.getMetric(FrameMetrics.DRAW_DURATION),
             m.getMetric(FrameMetrics.SYNC_DURATION), m.getMetric(FrameMetrics.COMMAND_ISSUE_DURATION),
             m.getMetric(FrameMetrics.SWAP_BUFFERS_DURATION))
-        if (ns > 0) runCatching { (s as PerformanceHintManager.Session).reportActualWorkDuration(ns) }
+        if (ns > 0) synchronized(s) { runCatching { (s as PerformanceHintManager.Session).reportActualWorkDuration(ns) } }
     }
 
     /** Redução A/B do [HomeDrawDebug]: avisar a subida de trabalho a cada passo da cruz ([subir]). */
@@ -65,12 +65,18 @@ object RenderHint {
     /**
      * Um passo da cruz vai começar (troca de mundo ▲▼, ◀▶): pede a CPU alta já, antes do 1º quadro, em vez de esperar o
      * governador notar pelos quadros lentos. Só com a redução "subir_cpu" ligada pelo adb, até o A/B na Sala dizer se vale.
+     * O sendHint(CPU_LOAD_UP) do Android não é API pública (a CI não compila); o caminho público é contar um quadro que
+     * passou do alvo ([SUBIR_NS], uma batida inteira de 60 Hz): o sistema sobe a frequência para trazer o próximo ao alvo.
      */
     fun subir() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || SUBIR !in HomeDrawDebug.reducoes) return
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || SUBIR !in HomeDrawDebug.reducoes) return
         val s = sessao ?: return
-        runCatching { (s as PerformanceHintManager.Session).sendHint(PerformanceHintManager.Session.CPU_LOAD_UP) }
+        // A sessão não é segura entre threads (doc do Android): quadro() vem da thread dos quadros, subir() da tela.
+        synchronized(s) { runCatching { (s as PerformanceHintManager.Session).reportActualWorkDuration(SUBIR_NS) } }
     }
+
+    /** O "quadro atrasado" que [subir] conta: o dobro do alvo, uma batida inteira de 60 Hz. */
+    const val SUBIR_NS = 2 * ALVO_NS
 
     fun desligar() {
         pedido = null
