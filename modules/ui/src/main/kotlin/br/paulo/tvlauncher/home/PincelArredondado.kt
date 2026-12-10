@@ -53,7 +53,8 @@ class PincelArredondado {
         matriz.postConcat(v.imageMatrix)
         matriz.postTranslate(v.paddingLeft.toFloat(), v.paddingTop.toFloat())
         pinta.shader.setLocalMatrix(matriz)
-        if (assar && v.width > 0 && v.height > 0) {
+        // Foto já na placa (Bitmap HARDWARE, chave capa_na_placa) não pode ser pintada num Canvas de software: aí fica o pincel.
+        if (assar && v.width > 0 && v.height > 0 && foto.config != Bitmap.Config.HARDWARE) {
             val pronta = assada?.takeIf {
                 it.width == v.width && it.height == v.height && fotoDaAssada === foto && raioDaAssada == raioPx && matrizDaAssada == matriz
             } ?: assarAgora(v.width, v.height, raioPx, foto)
