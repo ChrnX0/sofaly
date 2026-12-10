@@ -1814,3 +1814,11 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 @media (min-width: 900px) {
   .cartao-uso-natv .lista-uso { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px 32px; }
 }
+
+/* ---------------------------------------------------------------- Rodada v14: coluna lateral enxuta (viés #14, Hick/Miller)
+   Porquê: a coluna mostrava 16 itens de uma vez (4 seções + 3 de Na TV + 9 de Configurações), acima dos ~7 que cabem de relance.
+   Para quê: de relance são 5 (Início, Controle, Sofy, Na TV, Configurações); as páginas da seção aparecem quando se entra nela
+   (as portas da própria página de Na TV/Configurações já levam a elas). Os 9 grupos de Configurações ficam em 3 blocos de 3
+   (proximidade, Gestalt). Como: o app.js põe .recolhida nas páginas de outra seção; zero texto novo. */
+.aba.sub.recolhida { display: none !important; }
+@media (min-width: 900px) { .aba.sub.corte { margin-top: 10px; } }
