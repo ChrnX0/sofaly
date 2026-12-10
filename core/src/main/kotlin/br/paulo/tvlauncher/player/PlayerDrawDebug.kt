@@ -18,7 +18,8 @@ import java.io.File
  *   retângulo arredondado, sem recorte), com a mesma cara. Esta chave existe só para medir o novo contra o antigo.
  * - capa_assada (10/12/2026): a capa arredondada é pintada uma vez num bitmap do tamanho do card e depois só copiada
  *   (PincelArredondado). Medido no mesmo dia (v494333, Séries): pincel 22% de quadros lentos, sem cantos 13%, recorte
- *   antigo 27%. Mesma cara; se chegar perto do "sem cantos", vira o padrão.
+ *   antigo 27%. Mesma cara; se chegar perto do "sem cantos", vira o padrão. 1ª versão (#1920) assava na thread da tela
+ *   a cada card reaproveitado: 40-43% lentos (v494425). Agora assa na fila de fundo que baixa o pôster (PlayerLogos).
  *
  * Por que um arquivo e não a memória (como [br.paulo.tvlauncher.home.HomeDrawDebug]): Filmes e Séries rodam no processo
  * `:player`, e o comando EXTRAS roda no principal. O comando grava o arquivo; o `:player` relê ao abrir cada tela de

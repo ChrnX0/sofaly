@@ -31,7 +31,7 @@ import br.paulo.tvlauncher.player.PlayerDrawDebug
  * posição que o CENTER_CROP daria: um único desenho, sem recorte, e a mesma cara. `EXTRAS --es o player_pecas --es reduzir
  * capa_recorte_antigo` volta ao recorte para comparar.
  */
-class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
+class CapaCartao(ctx: Context, val raioPx: Float) : ImageView(ctx) {
     // Pode ser lido antes do init (se o construtor do ImageView chamar setImageDrawable): por isso é anulável.
     private var espera: GradientDrawable? = GradientDrawable().apply { cornerRadius = raioPx; setColor(Estilo.BORDA) }
 
@@ -87,7 +87,9 @@ class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
         val atual = drawable
         if (atual != null) {
             // Recorte antigo ligado ou sem cantos (A/B): o desenho normal do ImageView. Algo que não é foto também.
-            if (clipToOutline || semCantos || !pincel.desenhar(this, c, raioPx, assada)) super.onDraw(c)
+            // capa_assada: o pôster já veio assado no tamanho do card (PlayerLogos, fila de fundo), com os cantos
+            // transparentes: o desenho normal do ImageView é uma cópia 1:1, sem pincel nem recorte.
+            if (clipToOutline || semCantos || (assada && jaAssada(atual)) || !pincel.desenhar(this, c, raioPx)) super.onDraw(c)
             return
         }
         val s = semente
@@ -96,7 +98,27 @@ class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
         d?.let { it.setBounds(0, 0, width, height); it.draw(c) }
     }
 
+    private fun jaAssada(d: Drawable): Boolean {
+        val b = (d as? android.graphics.drawable.BitmapDrawable)?.bitmap ?: return false
+        return b.width == width && b.height == height
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (w > 0 && h > 0) ultimoTamanho = w to h
+    }
+
     companion object {
+        /**
+         * Tamanho do último card medido (todos os pôsteres de uma grade têm o mesmo). Para assar a capa de um card que
+         * ainda não passou pelo layout (1º preenchimento da grade); se não bater, o card desenha com o pincel.
+         */
+        @Volatile var ultimoTamanho: Pair<Int, Int>? = null
+
+        /** Tamanho para assar a capa de [v]: o dele, ou o do último card medido. */
+        fun tamanhoParaAssar(v: CapaCartao): Pair<Int, Int>? =
+            if (v.width > 0 && v.height > 0) v.width to v.height else ultimoTamanho
+
         /** A cor do título: grafite com um toque de laranja, sempre a mesma para o mesmo nome ([Estilo.corCapa]). */
         fun corDe(titulo: String): Int = Estilo.corCapa(titulo)
     }
