@@ -1711,3 +1711,23 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   #abaSofy .portas-sofy { flex: 1 1 auto; max-height: 460px; align-items: stretch; }
   #abaSofy .porta { min-height: 0; height: 100%; }
 }
+
+/* Painel UX v8 (10/12/2026): as portas da Sofy ganham ícone e seta em vez de um ponto solto.
+   Porquê: no painel real (v494750, 1920x1080) as 3 portas ocupam 460 px de altura, mas só têm um ponto, um título e uma linha no meio: sobra vazio dentro de cada uma (a Revisão e o coordenador chamaram de feio).
+   Para quê: cada porta diz de relance o que é (ícone: Diário = TV, Observador = saúde/vigia, Confirmações = acessos) e onde clicar (seta embaixo à direita), então a altura vira área de toque com hierarquia: ícone > título > descrição > ação (Gestalt, Fitts). Sem texto novo, nada a traduzir.
+   Como: ícones e seta já existem no sprite do painel (i-tv, i-saude, i-acessos, i-seguinte); em telas altas a porta vira coluna (ícone no topo, texto, seta no pé); no celular continua uma linha compacta com ícone à esquerda e seta à direita. Relaciona-se com v4/v7 (altura) e com os ícones do menu. */
+#abaSofy .porta { grid-template-columns: auto minmax(0, 1fr) auto; }
+#abaSofy .porta-icone { grid-column: 1; grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  background: color-mix(in srgb, var(--acento) 16%, transparent); color: var(--acento); }
+#abaSofy .porta-icone svg.i { width: 24px; height: 24px; }
+#abaSofy .porta .t { grid-column: 2; grid-row: 1; }
+#abaSofy .porta .s { grid-column: 2; grid-row: 2; }
+#abaSofy .porta-seta { grid-column: 3; grid-row: 1 / span 2; display: grid; place-items: center; color: var(--texto-fraco); }
+#abaSofy .porta:hover .porta-seta, #abaSofy .porta:focus-visible .porta-seta { color: var(--texto); }
+@media (min-width: 900px) and (min-height: 800px) {
+  #abaSofy .porta { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; padding: 28px 30px; text-align: left; }
+  #abaSofy .porta-icone { width: 72px; height: 72px; border-radius: 20px; margin-bottom: auto; }
+  #abaSofy .porta-icone svg.i { width: 38px; height: 38px; }
+  #abaSofy .porta-seta { align-self: flex-end; width: 44px; height: 44px; border-radius: 50%; background: var(--superficie2); }
+  #abaSofy .porta-seta svg.i { width: 24px; height: 24px; }
+}
