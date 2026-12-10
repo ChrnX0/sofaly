@@ -80,7 +80,7 @@ class LiveChannelsTest {
         assertFalse(LiveChannels.opensEmbedded(c, agora - 1_000, agora))                       // recusou há 1 s
         assertFalse(LiveChannels.opensEmbedded(c, agora - LiveChannels.REFUSAL_TTL_MS + 1, agora))
         assertTrue(LiveChannels.opensEmbedded(c, agora - LiveChannels.REFUSAL_TTL_MS, agora))  // venceu: tenta de novo
-        assertTrue(LiveChannels.opensEmbedded(c, agora + 60_000, agora))                       // relógio voltou atrás
+        assertTrue(LiveChannels.opensEmbedded(c, agora + 3_600_000, agora))                    // relógio voltou atrás (ClockAge)
         assertFalse(LiveChannels.opensEmbedded(LiveChannels.byId("nasa")!!, 0L, agora))        // lista fixa manda
         assertEquals("live_recusa_al-jazeera", LiveChannels.refusalKey(c))
         // Só a recusa do dono fica lembrada; o 153 (Referer, defeito nosso) não.

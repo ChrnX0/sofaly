@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher.web
 
+import br.paulo.tvlauncher.ClockAge
+
 /**
  * TV ao vivo oficial (02/12/2026): o catálogo e as regras puras da tela que toca a live que a PRÓPRIA emissora publica
  * no YouTube.
@@ -143,7 +145,7 @@ object LiveChannels {
 
     /** true = abre no player embutido; false = direto no app do YouTube. Relógio que voltou atrás conta como sem recusa. */
     fun opensEmbedded(c: Channel, refusedAt: Long, now: Long): Boolean =
-        c.embeds && !(refusedAt > 0 && now >= refusedAt && now - refusedAt < REFUSAL_TTL_MS)
+        c.embeds && !(refusedAt > 0 && ClockAge.of(refusedAt, now) < REFUSAL_TTL_MS)
 
     /**
      * A página que a tela carrega com `loadDataWithBaseURL(ORIGIN, html, ...)`. Preta, o player ocupa tudo e NADA fica por
