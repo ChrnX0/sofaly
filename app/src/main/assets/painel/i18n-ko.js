@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"DNS 기록 날짜",
 "Ver os nomes que cada app consultou neste dia?":"이날 각 앱이 조회한 이름을 볼까요?",
 "Nada registrado neste dia.":"이날은 기록된 것이 없습니다.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Sofaly가 TV 소유자(Device Owner)일 때만 작동합니다",
+"Só funciona com o Sofaly como dono da TV":"Sofaly가 TV 소유자일 때만 작동합니다",
 "Protetor de tela":"화면 보호기",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"아무도 리모컨을 만지지 않으면 홈에서 배경화면만 남고 모두 사라지며 화면 보호기가 나옵니다. 그다음 TV가 꺼질 때까지 배경화면이 어두워집니다(바로 아래 “자동으로 끄기” 시간).",
 "Quando a TV fica parada na home":"TV가 홈에 머물러 있을 때",

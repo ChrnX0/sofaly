@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"Den deníku DNS",
 "Ver os nomes que cada app consultou neste dia?":"Zobrazit názvy, které v tento den jednotlivé aplikace vyhledávaly?",
 "Nada registrado neste dia.":"V tento den nic nezaznamenáno.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Funguje jen tehdy, když je Sofaly vlastníkem televize (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Funguje jen tehdy, když je Sofaly vlastníkem televize",
 "Protetor de tela":"Spořič obrazovky",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Když nikdo nesahá na ovladač, z domovské obrazovky zmizí vše kromě tapety a spustí se spořič. Pak tapeta tmavne, dokud se TV nevypne (čas z „Vypnout se sama“, hned níže).",
 "Quando a TV fica parada na home":"Když TV zůstane na domovské obrazovce",

@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"Dzień dziennika DNS",
 "Ver os nomes que cada app consultou neste dia?":"Zobaczyć nazwy, które każda aplikacja sprawdzała tego dnia?",
 "Nada registrado neste dia.":"Tego dnia nic nie zapisano.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Działa tylko wtedy, gdy Sofaly jest właścicielem telewizora (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Działa tylko wtedy, gdy Sofaly jest właścicielem telewizora",
 "Protetor de tela":"Wygaszacz",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Gdy nikt nie używa pilota, z ekranu głównego znika wszystko oprócz tapety i włącza się wygaszacz. Potem tapeta ciemnieje, aż telewizor się wyłączy (czas z „Wyłącz sam”, poniżej).",
 "Quando a TV fica parada na home":"Gdy telewizor stoi na ekranie głównym",

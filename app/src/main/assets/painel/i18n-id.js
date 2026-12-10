@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"Hari catatan DNS",
 "Ver os nomes que cada app consultou neste dia?":"Lihat nama yang dicari setiap aplikasi pada hari ini?",
 "Nada registrado neste dia.":"Tidak ada yang tercatat pada hari ini.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Hanya berfungsi jika Sofaly menjadi pemilik TV (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Hanya berfungsi jika Sofaly menjadi pemilik TV",
 "Protetor de tela":"Screensaver",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Jika tidak ada yang menyentuh remote, semua hilang dari layar utama kecuali wallpaper, lalu screensaver muncul. Kemudian wallpaper meredup sampai TV mati (waktu “Mati sendiri”, tepat di bawah).",
 "Quando a TV fica parada na home":"Saat TV diam di layar utama",

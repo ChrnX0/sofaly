@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"Ημέρα του ημερολογίου DNS",
 "Ver os nomes que cada app consultou neste dia?":"Να εμφανιστούν τα ονόματα που αναζήτησε κάθε εφαρμογή αυτή την ημέρα;",
 "Nada registrado neste dia.":"Τίποτα καταγεγραμμένο αυτή την ημέρα.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Λειτουργεί μόνο όταν το Sofaly είναι κάτοχος της τηλεόρασης (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Λειτουργεί μόνο όταν το Sofaly είναι κάτοχος της τηλεόρασης",
 "Protetor de tela":"Προφύλαξη οθόνης",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Όταν κανείς δεν αγγίζει το τηλεχειριστήριο, όλα φεύγουν από την αρχική εκτός από την ταπετσαρία και εμφανίζεται η προφύλαξη. Μετά η ταπετσαρία σκουραίνει μέχρι να κλείσει η TV (ο χρόνος του «Αυτόματο κλείσιμο», ακριβώς από κάτω).",
 "Quando a TV fica parada na home":"Όταν η TV μένει στην αρχική",

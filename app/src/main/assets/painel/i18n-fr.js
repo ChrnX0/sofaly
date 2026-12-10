@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"Jour du journal DNS",
 "Ver os nomes que cada app consultou neste dia?":"Voir les noms que chaque app a consultés ce jour-là ?",
 "Nada registrado neste dia.":"Rien d'enregistré ce jour-là.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Ne fonctionne que si Sofaly est propriétaire de la TV (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Ne fonctionne que si Sofaly est propriétaire de la TV",
 "Protetor de tela":"Écran de veille",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Quand personne ne touche la télécommande, tout disparaît de l’accueil sauf le fond d’écran, et l’écran de veille arrive. Ensuite le fond s’assombrit jusqu’à ce que la TV s’éteigne (le délai « S’éteindre seule », juste en dessous).",
 "Quando a TV fica parada na home":"Quand la TV reste sur l’accueil",

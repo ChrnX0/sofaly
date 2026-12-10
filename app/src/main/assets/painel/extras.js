@@ -101,7 +101,7 @@ function linhaChave(chave, ligado, e) {
   if (e.dono === false && (e.soComDono || []).includes(chave)) {
     const dica = document.createElement('small');
     dica.className = 'dica-chave';
-    dica.textContent = 'Só funciona com o Sofaly como dono da TV (Device Owner)';
+    dica.textContent = 'Só funciona com o Sofaly como dono da TV';
     nome.append(dica);
   }
   rotulo.append(nome, estado, caixa);

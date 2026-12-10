@@ -2435,7 +2435,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Dia do diário de DNS":"DNS-päiväkirjan päivä",
 "Ver os nomes que cada app consultou neste dia?":"Näytetäänkö nimet, joita kukin sovellus haki tänä päivänä?",
 "Nada registrado neste dia.":"Tänä päivänä ei kirjattu mitään.",
-"Só funciona com o Sofaly como dono da TV (Device Owner)":"Toimii vain, kun käynnistin on television omistaja (Device Owner)",
+"Só funciona com o Sofaly como dono da TV":"Toimii vain, kun Sofaly on television omistaja",
 "Protetor de tela":"Näytönsäästäjä",
 "Sem ninguém mexer no controle, tudo some da home, menos o papel de parede, e entra o descanso. Depois o papel de parede vai escurecendo até a TV desligar (o tempo de “Desligar sozinha”, logo abaixo).":"Kun kukaan ei koske kaukosäätimeen, aloitusnäytöltä katoaa kaikki paitsi taustakuva ja näytönsäästäjä alkaa. Sitten taustakuva himmenee, kunnes TV sammuu (alla olevan ”Sammu itsestään” -ajan mukaan).",
 "Quando a TV fica parada na home":"Kun TV jää aloitusnäytölle",
