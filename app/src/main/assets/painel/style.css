@@ -1652,3 +1652,22 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   .pagina-ajustes > .cabeca-pagina { column-span: all; }
   .pagina-ajustes > * { break-inside: avoid; }
 }
+
+/* Painel UX v3 (10/12/2026): preencher a altura de Na TV e Configurações.
+   Porquê: no painel real (1920x1080) Na TV usava 1/3 da altura e Configurações deixava ~40% vazia; no celular a lista de Na TV acabava no meio da tela.
+   Para quê: alvos maiores (Fitts) e a tela inteira aproveitada, sem texto novo (nada a traduzir).
+   Como: só altura e respiro dos cartões existentes, por vh, com teto; nada muda abaixo de 900 px de largura, exceto as linhas do celular. */
+@media (min-width: 900px) {
+  #abaNatv .linha-hub { min-height: clamp(240px, 44vh, 460px); }
+  #abaNatv .linha-hub .t { font-size: clamp(28px, 2.4vw, 36px); }
+  #abaNatv .linha-hub .s { font-size: clamp(16px, 1.2vw, 20px); }
+}
+@media (min-width: 1500px) {
+  #abaAjustes .lista-hub { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  #abaAjustes .linha-hub { min-height: clamp(140px, 17vh, 200px); padding: 22px 24px; }
+  #abaAjustes .linha-hub .s { font-size: 16px; }
+}
+@media (max-width: 899px) {
+  #abaNatv .linha-hub { min-height: 112px; flex: 1; }
+  #abaNatv .lista-hub { min-height: clamp(360px, 52vh, 520px); }
+}
