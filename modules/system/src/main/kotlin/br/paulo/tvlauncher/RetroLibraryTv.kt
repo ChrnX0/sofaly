@@ -30,9 +30,25 @@ object RetroLibraryTv {
             "find \"\$v\" -path '*/Android' -prune -o -type f \\( $nomes \\) -print 2>/dev/null; done"
     }
 
-    /** Lê os volumes agora (bloqueia até ~40 s; chamar fora da thread da tela). Null = sem shell. */
+    /**
+     * Começo do aviso que o shell põe na frente da saída quando o comando passa do prazo (`ServidorShizuku.resultado`,
+     * no `:adb`, que este módulo não enxerga: por isso o texto é repetido aqui; `RetroLibraryTvTest` fixa os dois).
+     */
+    const val AVISO_CORTADA = "[saída cortada"
+
+    /**
+     * Lê os volumes agora (bloqueia até ~40 s; chamar fora da thread da tela). Null = sem shell, ou a busca não
+     * terminou no prazo (pen lento ou muito cheio) e já há uma leitura guardada: um pedaço de lista não pode
+     * substituir a lista inteira, os jogos que ficaram para trás sumiriam das prateleiras sem aviso. Sem leitura
+     * guardada, o pedaço serve (melhor alguns jogos que nenhum), sem a última linha, que pode ter vindo pela metade,
+     * e sem gravar no cache (a próxima abertura tenta a lista inteira de novo).
+     */
     fun ler(ctx: Context): List<RetroLibrary.Jogo>? {
         val saida = TvShell.run(ctx, comandoBusca(), 40_000) ?: return null
+        if (saida.startsWith(AVISO_CORTADA)) {
+            if (guardada(ctx).isNotEmpty()) return null
+            return RetroLibrary.montar(saida.trimEnd().substringBeforeLast('\n', ""))
+        }
         try { File(ctx.cacheDir, CACHE).writeText(saida) } catch (_: Exception) {}
         return RetroLibrary.montar(saida)
     }
