@@ -123,12 +123,13 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .wi svg{width:100%;height:100%;display:block}
 .wi.cur{cursor:default}
 .wi:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:6px}
-.wline{position:absolute;left:calc((var(--M) + 42)*var(--u));right:calc(40*var(--u));bottom:calc(98*var(--u));height:calc(32*var(--u));display:flex;align-items:center;white-space:nowrap}
+.wline{position:absolute;left:calc((var(--M) + 42)*var(--u));right:calc(40*var(--u));bottom:calc(118*var(--u));min-height:calc(32*var(--u));display:flex;align-items:flex-end;gap:0}
 .wname{font:400 calc(24*var(--u)) Nunito;color:#fff;flex:none}
-.wsep{width:1px;height:calc(18*var(--u));background:rgba(255,255,255,.35);margin:0 calc(12*var(--u));flex:none}
-.seg{flex:0 1 auto;min-width:0;overflow:hidden;font:300 calc(18*var(--u)) Nunito;color:var(--text2)}
-.segin{display:inline-block;will-change:transform}
-.segin b{font-weight:500;color:#fff;margin-right:calc(8*var(--u))}
+.wsep{width:1px;align-self:stretch;background:rgba(255,255,255,.35);margin:calc(4*var(--u)) calc(14*var(--u));flex:none}
+.seg{flex:0 1 auto;min-width:0;font:300 max(14px,calc(18*var(--u)))/1.3 Nunito;color:var(--text2);max-width:calc(560*var(--u));text-wrap:pretty}
+.segin{display:block}
+.wsep,.seg{display:none}/* o centro já explica o item: a linha só nomeia o mundo (sem repetir texto, menos carga) */
+.segin b{display:block;font-weight:600;color:#fff;font-size:max(14px,calc(20*var(--u)));line-height:1.2;margin-bottom:calc(2*var(--u))}
 
 /* a fileira de cards: os apps (funções) do mundo */
 .clip{position:absolute;left:calc((var(--M) - 16)*var(--u));right:0;bottom:calc(10*var(--u));height:calc(100*var(--u));overflow:hidden;
@@ -370,15 +371,9 @@ function railLayout(){icons.forEach((e,i)=>{
   if(i===cur){e.style.transform='translate('+((M+15-RX)*U)+'px,0) scale(1.875)';e.style.opacity=1;e.tabIndex=-1}
   else{e.style.transform='translate(0,'+((i-cur)*20*U)+'px) scale(.75)';e.style.opacity=.38;e.tabIndex=0}})}
 function anim(el,from,dur,delay,ease){if(RM||!el.animate)return;el.animate(from,{duration:dur,delay:delay||0,easing:ease||'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}
-const SHORT=d=>{let s=d.split(/(?<=[.!?])\s/)[0];return s.length>110?s.slice(0,108).replace(/\s+\S*$/,''):s};
+const SHORT=d=>{let s=d.split(/(?<=[.!?])\s/)[0];return s.length>96?s.slice(0,94).replace(/\s+\S*$/,'')+'…':s};
 let segTimer=0;
-function marquee(){/* texto longo: espera 1,8 s, rola a 40 dp/s, pausa, esmaece e volta (HOME) */
-  clearTimeout(segTimer);const seg=$('seg'),inn=$('segin');inn.style.transform='';inn.style.opacity=1;
-  const run=()=>{const over=inn.scrollWidth-seg.clientWidth;if(over<=4||RM)return;
-    const ms=over/(40*U)*1000;inn.style.transition='transform '+ms+'ms linear';inn.style.transform='translateX('+(($('wline').dir==='rtl'?1:-1)*over)+'px)';
-    segTimer=setTimeout(()=>{inn.style.transition='opacity .25s';inn.style.opacity=0;segTimer=setTimeout(()=>{inn.style.transition='none';inn.style.transform='';
-      requestAnimationFrame(()=>{inn.style.transition='opacity .25s';inn.style.opacity=1;segTimer=setTimeout(run,1800)})},280)},ms+1000)};
-  segTimer=setTimeout(run,1800)}
+function marquee(){clearTimeout(segTimer)}
 function setLine(wchanged,dir){
   const k=ORDER[cur],c=CARDS[k][sel[cur]];
   if(wchanged){$('wname').textContent=W[k].n;
