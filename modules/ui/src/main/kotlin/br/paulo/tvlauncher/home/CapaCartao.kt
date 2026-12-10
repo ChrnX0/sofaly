@@ -42,7 +42,8 @@ class CapaCartao(ctx: Context, private val raioPx: Float) : ImageView(ctx) {
         outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(v: View, o: Outline) { o.setRoundRect(0, 0, v.width, v.height, raioPx) }
         }
-        clipToOutline = true
+        // A/B da rolagem (PlayerDrawDebug, 10/12/2026): capa_sem_recorte mede o custo dos cantos arredondados.
+        clipToOutline = !br.paulo.tvlauncher.player.PlayerDrawDebug.tem(br.paulo.tvlauncher.player.PlayerDrawDebug.CAPA_SEM_RECORTE)
     }
 
     // setImageBitmap e setImageResource passam por aqui. O ImageView já chama invalidate(): o quadro seguinte redesenha.

@@ -81,7 +81,13 @@ object PlayerLogos {
             // Ninguém mais quer (rolou para longe antes da vez dela): não baixa. Quem voltar a precisar pede de novo.
             // Lido UMA vez: lendo de novo, uma View que voltou a pedir no meio virava "falhou" sem ter baixado (5 min em branco).
             val pulou = (querem[k] ?: 0) <= 0
-            val bmp = if (pulou) null else runCatching { obter(dir, url, lado) }.getOrNull()
+            val lido = if (pulou) null else runCatching { obter(dir, url, lado) }.getOrNull()
+            // A/B capa_na_placa (PlayerDrawDebug, 10/12/2026): só pôster (lado > LADO_PX). A cópia HARDWARE sobe para a placa
+            // de vídeo aqui, na fila de fundo, e não na RenderThread no 1º quadro em que o pôster aparece na rolagem.
+            // O pôster só é desenhado pelo ImageView (canvas da placa); ninguém lê os pixels dele.
+            val bmp = if (lido != null && lado > LADO_PX && PlayerDrawDebug.tem(PlayerDrawDebug.CAPA_NA_PLACA))
+                runCatching { Images.copy("player/PlayerLogos", lido, Bitmap.Config.HARDWARE, false) }.getOrNull()?.also { lido.recycle() } ?: lido
+            else lido
             val desistiu = pulou
             tela.post {
                 val alvos = esperando.remove(k).orEmpty()
