@@ -87,12 +87,12 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .island .logo{font:900 calc(17*var(--u)) Nunito}.island .logo i{color:var(--orange);font-style:normal}
 .brandpill{position:absolute;top:calc(22*var(--u));left:calc(18*var(--u));z-index:7;width:calc(150*var(--u));border-radius:calc(22*var(--u));background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px);overflow:hidden;transition:background .2s}
 .brandpill:has(.bp[aria-expanded=true]){background:rgba(18,18,18,.82)}
-.bp{display:flex;align-items:center;gap:calc(8*var(--u));width:100%;height:calc(40*var(--u));padding:0 calc(14*var(--u)) 0 calc(10*var(--u));background:none;border:0;color:var(--cream);cursor:pointer;font:800 calc(19*var(--u)) Nunito}
+.bp{display:flex;align-items:center;gap:calc(8*var(--u));width:100%;height:calc(40*var(--u));min-height:44px;padding:0 calc(14*var(--u)) 0 calc(10*var(--u));background:none;border:0;color:var(--cream);cursor:pointer;font:800 calc(19*var(--u)) Nunito}
 .bp .lm{width:calc(26*var(--u));height:auto;flex:none}.bp b{color:var(--orange);font-weight:800}.bp .wm{letter-spacing:-.02em;color:#fff;flex:1;text-align:left}
 .bp .chev{width:calc(9*var(--u));height:calc(9*var(--u));border-right:2px solid var(--text2);border-bottom:2px solid var(--text2);transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s;flex:none}.bp[aria-expanded=true] .chev{transform:rotate(-135deg)}
 .bpm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}.bp[aria-expanded=true]+.bpm{grid-template-rows:1fr}
 .bpm>div{overflow:hidden;display:flex;flex-direction:column;padding:0 calc(6*var(--u))}.bp[aria-expanded=true]+.bpm>div{padding-bottom:calc(8*var(--u))}
-.bpm a{display:flex;align-items:center;gap:calc(8*var(--u));height:calc(36*var(--u));padding:0 calc(12*var(--u));border-radius:calc(18*var(--u));color:var(--cream);text-decoration:none;font:700 max(14px,calc(14*var(--u))) Manrope}
+.bpm a{display:flex;align-items:center;gap:calc(8*var(--u));height:calc(36*var(--u));min-height:44px;padding:0 calc(12*var(--u));border-radius:calc(18*var(--u));color:var(--cream);text-decoration:none;font:700 max(14px,calc(14*var(--u))) Manrope}
 .bpm a:hover,.bpm a:focus-visible{background:rgba(255,243,230,.12);outline:0}.bpm a:focus-visible{box-shadow:inset 0 0 0 2px var(--cream)}
 .bpm a[aria-current=page]{background:rgba(255,106,43,.18)}.bpm a[aria-current=page]::before{content:"";width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:var(--orange);margin-left:calc(-4*var(--u))}
 .bp:focus-visible{outline:2px solid var(--cream);outline-offset:-2px;border-radius:calc(22*var(--u))}
@@ -163,6 +163,8 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .sofy.say .bubble{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);pointer-events:auto;transition-delay:0s}
 .sofy .bubble button{position:absolute;top:4px;right:6px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:#555;font:800 16px Manrope}
 .sofy .bubble button:hover{background:rgba(0,0,0,.08)}
+.sofy .bubble button::after{content:'';position:absolute;inset:-10px}/* área de toque 44px sem mudar o desenho */
+#sofyswitch{position:relative}#sofyswitch::after{content:'';position:absolute;inset:-6px -2px}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes stepL{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
 @keyframes stepR{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
