@@ -70,6 +70,10 @@ object HomeFrameCensus {
         fun conta(v: View, i: Int) { contas.getOrPut(v) { IntArray(3) }[i]++; achou = true }
         // Devolve se algo no ramo está sujo, para marcar só a view mais funda.
         fun percorrer(v: View): Boolean {
+            // Só o que está na tela (10/12/2026). Uma view GONE/INVISIBLE nunca é medida nem desenhada, então o pedido de
+            // layout e o "sujo" que ela tinha ao sair de cena ficam marcados para sempre: eram contados em TODO quadro
+            // (Sala, v494184: layout=86 em 86 quadros nos nomes dos apps escondidos pelo descanso) e escondiam o dono real.
+            if (v.visibility != View.VISIBLE) return false
             var filhoSujo = false
             if (v is ViewGroup) for (k in 0 until v.childCount) if (percorrer(v.getChildAt(k))) filhoSujo = true
             if (v.isDirty && !filhoSujo) conta(v, 0)
