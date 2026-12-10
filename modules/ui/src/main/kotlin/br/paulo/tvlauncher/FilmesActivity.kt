@@ -112,6 +112,7 @@ class FilmesActivity : CatalogActivity<Filme>("filmes", isSeries = false) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
+        br.paulo.tvlauncher.player.PlayerDrawDebug.carregar(this)   // A/B da rolagem pedido pelo EXTRAS player_pecas (PlayerDrawDebug.kt)
         perfilCarregado = Perfil.chaveDados(this)
         ordem = runCatching { Vod.Ordem.valueOf(getSharedPreferences(Prefs.PLAYER, MODE_PRIVATE).getString("ordem_filmes", "")!!) }.getOrDefault(Vod.Ordem.RECENTES)
         // Coerência visual parte 2 (12/11/2026): o grafite e a margem da HOME (eram FUNDO liso e 32/26 dp).

@@ -1,0 +1,26 @@
+package br.paulo.tvlauncher.player
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** O A/B da rolagem de Filmes e Séries (PlayerDrawDebug): o texto do comando vira só reduções conhecidas. */
+class PlayerDrawDebugTest {
+    @Test fun leSoAsConhecidas() {
+        assertEquals(setOf("capa_na_placa"), PlayerDrawDebug.ler("capa_na_placa"))
+        assertEquals(setOf("capa_na_placa", "capa_sem_recorte"), PlayerDrawDebug.ler(" Capa_sem_recorte , capa_na_placa,xyz"))
+        assertEquals(listOf("xyz"), PlayerDrawDebug.desconhecidas("capa_sem_recorte,xyz"))
+    }
+
+    @Test fun vazioENenhumaDesligamTudo() {
+        assertTrue(PlayerDrawDebug.ler(null).isEmpty())
+        assertTrue(PlayerDrawDebug.ler("").isEmpty())
+        assertTrue(PlayerDrawDebug.ler("nenhuma").isEmpty())
+        assertTrue(PlayerDrawDebug.desconhecidas("nenhuma").isEmpty())
+    }
+
+    @Test fun desligadoPorPadrao() {
+        // Sem ter lido arquivo nenhum, o processo desenha do jeito normal.
+        assertTrue(PlayerDrawDebug.reducoes.isEmpty())
+    }
+}

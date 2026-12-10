@@ -17,6 +17,8 @@ internal object HomeLookCommands {
         // Medição da HOME (03/12/2026): desliga peças do desenho (fundo, sombra, recorte...) ou liga reduções candidatas
         // (--es reduzir sombra_texto_leve,sombra_foco...) para medir uma por vez; as duas listas vazias = volta tudo.
         "home_pecas" -> br.paulo.tvlauncher.home.HomeDrawDebug.comando(i.getStringExtra("desligar"), i.getStringExtra("reduzir"))
+        // A/B da rolagem de Filmes e Séries no :player (PlayerDrawDebug.kt): grava o pedido; vale ao abrir o catálogo de novo.
+        "player_pecas" -> br.paulo.tvlauncher.player.PlayerDrawDebug.comando(ctx, i.getStringExtra("reduzir"))
         // Os textos de fora da linha do mundo, numerados para `home_pecas --es desligar fora_<n>` (10/12/2026).
         "home_textos" -> br.paulo.tvlauncher.home.HomeDrawDebug.inventario()
         // Quem faz a HOME parada desenhar (10/12/2026): conta por --ei seg (padrão 5) e mostra com home_quadros_ver.
