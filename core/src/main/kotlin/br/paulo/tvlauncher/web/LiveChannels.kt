@@ -30,8 +30,9 @@ object LiveChannels {
 
     /** Só canais conferidos (02/12/2026) com live no ar naquele dia. TV Brasil, TV Senado, Canção Nova e RedeTV só tinham evento agendado: ficam de fora até terem live contínua. */
     val ALL = listOf(
-        Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt", country = "br", lang = "pt"),
-        Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews", country = "br", lang = "pt"),
+        // SBT e Record News passaram a recusar o player embutido (erro 150 nas duas, Sala, 10/12/2026): direto no app.
+        Channel("sbt", "SBT", "UCR3TOnFWDeAlT-Ho6LueDmg", "sbt", embeds = false, country = "br", lang = "pt"),
+        Channel("record-news", "Record News", "UCuiLR4p6wQ3xLEm15pEn1Xw", "recordnews", embeds = false, country = "br", lang = "pt"),
         Channel("cnn-brasil", "CNN Brasil", "UCvdwhh_fDyWccR42-rReZLw", "CNNbrasil", embeds = false, country = "br", lang = "pt"),
         Channel("sbt-news", "SBT News", "UC376n347Ob5Lwzq2WGzF1AA", "SBTNews", embeds = false, country = "br", lang = "pt"),
         Channel("jovem-pan-news", "Jovem Pan News", "UCP391YRAjSOdM_bwievgaZA", "jovempannews", embeds = false, country = "br", lang = "pt"),
@@ -123,6 +124,25 @@ object LiveChannels {
     }
 
     fun fallsBack(code: Int): Boolean = code == 101 || code == 150 || code == 153
+
+    /**
+     * Recusa lembrada (10/12/2026). Porquê: a lista fixa de [Channel.embeds] envelhece (SBT e Record News passaram a dar
+     * 150), e cada OK num canal que recusa custava ~4 s de tela preta: o processo `:browser` nascendo, o WebView subindo
+     * e o YouTube respondendo "não pode embutir" ~2,4 s depois. Para quê: da 2ª vez em diante o canal abre direto no app
+     * do YouTube, da própria lista, sem nem subir o `:browser`. Como: a tela do player grava o instante da recusa
+     * ([refusalKey], prefs do player); a lista lê e decide com [opensEmbedded]. Só 101 e 150 (decisão do dono do canal);
+     * o 153 é defeito nosso (Referer) e não pode ficar escondido. Passados [REFUSAL_TTL_MS], tenta embutido de novo: o
+     * dono pode voltar a liberar.
+     */
+    fun ownerRefuses(code: Int): Boolean = code == 101 || code == 150
+
+    const val REFUSAL_TTL_MS = 7L * 24 * 60 * 60 * 1000
+
+    fun refusalKey(c: Channel): String = "live_recusa_${c.id}"
+
+    /** true = abre no player embutido; false = direto no app do YouTube. Relógio que voltou atrás conta como sem recusa. */
+    fun opensEmbedded(c: Channel, refusedAt: Long, now: Long): Boolean =
+        c.embeds && !(refusedAt > 0 && now >= refusedAt && now - refusedAt < REFUSAL_TTL_MS)
 
     /**
      * A página que a tela carrega com `loadDataWithBaseURL(ORIGIN, html, ...)`. Preta, o player ocupa tudo e NADA fica por
