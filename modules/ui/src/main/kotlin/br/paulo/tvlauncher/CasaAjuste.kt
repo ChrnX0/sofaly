@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.network.CasaHA
+import br.paulo.tvlauncher.network.HomeAssistantLight
 import br.paulo.tvlauncher.resources.R
 
 // Saiu de CasaActivity.kt (fase 5 da refatoração G) sem mudar comportamento: os campos e os Runnable que mandam ao
@@ -34,7 +35,7 @@ internal fun CasaActivity.formatarGraus(g: Double): String =
 internal fun CasaActivity.passoCor(passo: Int) {
     val c = ajuste ?: return
     if (ajusteCores.isEmpty()) return
-    ajusteCor = CasaHA.proximaCor(ajusteCores.size, ajusteCor, passo)
+    ajusteCor = HomeAssistantLight.nextTone(ajusteCores.size, ajusteCor, passo)
     val tom = ajusteCores[ajusteCor]
     if (ajustePct == 0) ajustePct = 100   // escolher um tom acende a luz
     c.mostrarTom(nomeTom(tom), ajustePct)
@@ -42,17 +43,17 @@ internal fun CasaActivity.passoCor(passo: Int) {
     ui.postDelayed(mandarCor, 350)
 }
 
-internal fun CasaActivity.nomeTom(t: CasaHA.CorLuz): String = getString(when (t) {
-    CasaHA.CorLuz.QUENTE -> R.string.casa_cor_quente
-    CasaHA.CorLuz.NEUTRA -> R.string.casa_cor_neutra
-    CasaHA.CorLuz.FRIA -> R.string.casa_cor_fria
-    CasaHA.CorLuz.VERMELHO -> R.string.casa_cor_vermelho
-    CasaHA.CorLuz.LARANJA -> R.string.casa_cor_laranja
-    CasaHA.CorLuz.AMARELO -> R.string.casa_cor_amarelo
-    CasaHA.CorLuz.VERDE -> R.string.casa_cor_verde
-    CasaHA.CorLuz.AZUL -> R.string.casa_cor_azul
-    CasaHA.CorLuz.ROXO -> R.string.casa_cor_roxo
-    CasaHA.CorLuz.ROSA -> R.string.casa_cor_rosa
+internal fun CasaActivity.nomeTom(t: HomeAssistantLight.Tone): String = getString(when (t) {
+    HomeAssistantLight.Tone.QUENTE -> R.string.casa_cor_quente
+    HomeAssistantLight.Tone.NEUTRA -> R.string.casa_cor_neutra
+    HomeAssistantLight.Tone.FRIA -> R.string.casa_cor_fria
+    HomeAssistantLight.Tone.VERMELHO -> R.string.casa_cor_vermelho
+    HomeAssistantLight.Tone.LARANJA -> R.string.casa_cor_laranja
+    HomeAssistantLight.Tone.AMARELO -> R.string.casa_cor_amarelo
+    HomeAssistantLight.Tone.VERDE -> R.string.casa_cor_verde
+    HomeAssistantLight.Tone.AZUL -> R.string.casa_cor_azul
+    HomeAssistantLight.Tone.ROXO -> R.string.casa_cor_roxo
+    HomeAssistantLight.Tone.ROSA -> R.string.casa_cor_rosa
 })
 
 internal fun CasaActivity.sairDoAjuste() {
@@ -77,7 +78,7 @@ internal fun CasaActivity.passoBrilho(passo: Int) {
         ui.postDelayed(mandarTemp, 500)
         return
     }
-    ajustePct = CasaHA.proximoBrilho(ajustePct, passo)
+    ajustePct = HomeAssistantLight.nextBrightness(ajustePct, passo)
     c.mostrarAjuste(ajustePct, ajusteCores.isNotEmpty())
     ui.removeCallbacks(mandarBrilho)
     ui.postDelayed(mandarBrilho, 350)
