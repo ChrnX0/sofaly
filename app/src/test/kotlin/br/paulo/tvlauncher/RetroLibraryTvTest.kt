@@ -61,4 +61,40 @@ class RetroLibraryTvTest {
         assertEquals(RetroLibraryTv.Resultado.FALHOU, RetroLibraryTv.abrir(ctx, jogo))
         assertTrue(RetroLibraryTv.ultimaVez(ctx).isEmpty())
     }
+
+    /** Disco com .cue: o cue é lido e copiado junto com cada arquivo que cita; se um falhar, nada abre. */
+    @Test fun cueCopiaTambemOsArquivosQueCita() {
+        val antes = TvShell.runner
+        val comandos = mutableListOf<String>()
+        var falhaEm: String? = null
+        TvShell.runner = object : TvShell.Runner {
+            override fun run(ctx: Context, cmd: String, timeoutMs: Long): String? {
+                comandos += cmd
+                return when {
+                    cmd.startsWith("cat ") -> "FILE \"Crash (Track 1).bin\" BINARY\nFILE \"Crash (Track 2).bin\" BINARY\n"
+                    falhaEm != null && cmd.contains(falhaEm!!) -> ""
+                    else -> "ok\n"
+                }
+            }
+            override fun ensure(ctx: Context, reason: String, evenIfFine: Boolean) {}
+            override fun checkAndHeal(ctx: Context, timeoutMs: Long): List<String>? = emptyList()
+        }
+        try {
+            val o = "$pen/PSX/Crash.cue"
+            val d = "$pen/Android/data/com.retroarch/files/sofaly/Crash.cue"
+            assertTrue(RetroLibraryTv.copiarComAcompanhantes(ctx, o, d))
+            val copias = comandos.filter { it.startsWith("mkdir") }
+            assertEquals(3, copias.size)
+            assertTrue(copias[1], copias[1].contains("cp '$pen/PSX/Crash (Track 1).bin' '$pen/Android/data/com.retroarch/files/sofaly/Crash (Track 1).bin.sofaly-part'"))
+            assertTrue(copias[2], copias[2].contains("Crash (Track 2).bin"))
+
+            comandos.clear(); falhaEm = "Track 2"
+            assertFalse(RetroLibraryTv.copiarComAcompanhantes(ctx, o, d))
+
+            // Jogo de um arquivo só não lê nada: uma cópia.
+            comandos.clear(); falhaEm = null
+            assertTrue(RetroLibraryTv.copiarComAcompanhantes(ctx, "$pen/Snes/A.sfc", "$pen/Android/data/com.retroarch/files/sofaly/A.sfc"))
+            assertEquals(1, comandos.size)
+        } finally { TvShell.runner = antes }
+    }
 }
