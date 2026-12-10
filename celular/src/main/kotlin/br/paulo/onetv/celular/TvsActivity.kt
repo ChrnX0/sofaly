@@ -79,6 +79,11 @@ class TvsActivity : Activity() {
         // Uma TV só e veio um "compartilhar": vai direto, sem perguntar.
         val salvas = Tvs.lista(this)
         if (compartilhado != null && salvas.size == 1) { abrir(salvas[0]); finish(); return }
+        // Viés #22 (estudo de vieses 10/12/2026): com uma TV só, aberto pelo ícone, o uso mais comum é o controle; a lista
+        // no meio era um toque sempre igual. Vai direto, e a lista fica atrás (voltar) para juntar outra TV ou ler um QR.
+        // Só na 1ª abertura: girar ou voltar do controle não repete (savedInstanceState / onResume não chamam isto).
+        if (savedInstanceState == null && compartilhado == null && intent?.action == Intent.ACTION_MAIN
+            && salvas.size == 1 && ApiTv.podeUsar(salvas[0])) abrir(salvas[0])
     }
 
     /**
