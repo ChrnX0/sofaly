@@ -4,6 +4,9 @@
     <string name="retro_titulo">내 게임</string>
     <string name="retro_portugues">포르투갈어</string>
     <string name="retro_abrindo">RetroArch에서 여는 중…</string>
+    <string name="retro_copiando">복사 중… %1$d%%</string>
+    <string name="retro_cancelado">복사가 취소되었습니다</string>
+    <string name="retro_cancelando">취소 중…</string>
     <string name="retro_nao_abriu">RetroArch가 이 게임을 열지 못했습니다. RetroArch를 한 번 열고 %1$s 코어를 다운로드하세요.</string>
     <string name="retro_sem_retroarch">이 게임을 하려면 RetroArch(Play 스토어 무료)를 설치하세요.</string>
     <string name="retro_aviso_legal">Sofaly에는 게임이 포함되어 있지 않습니다. 본인 게임을 사용하세요.</string>

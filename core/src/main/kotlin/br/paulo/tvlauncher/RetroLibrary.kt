@@ -161,19 +161,62 @@ object RetroLibrary {
     /** Sufixo do arquivo temporário da cópia: o `find` da biblioteca não o reconhece como jogo. */
     const val SUFIXO_TEMP = ".sofaly-part"
 
+    /** Onde o `cp` em segundo plano guarda o próprio número de processo (o shell uid 2000 escreve aqui). */
+    const val ARQ_PID = "/data/local/tmp/sofaly-retro.pid"
+
     /**
-     * Comando do shell que copia o jogo para [destino] (só se ainda não estiver lá com o mesmo tamanho). A cópia vai
-     * para `destino.sofaly-part` e só vira o destino quando o tamanho confere (`mv` no mesmo volume é atômico): um
-     * corte no meio (prazo do shell, pen puxado, TV desligada) nunca deixa um jogo pela metade com o nome certo.
+     * A cópia de um jogo grande não cabe no prazo de um comando do shell (o adb corta e a fila única trava). Por isso
+     * ela roda em segundo plano (`cp` com `exec`, o número do processo vai para [ARQ_PID]) e a TV pergunta a cada
+     * segundo, com comandos curtos, quanto já foi ([comandoEstado]). O `cp` escreve em `destino.sofaly-part`; só
+     * [comandoFinalizar] (tamanho conferido, `mv` no mesmo volume) dá o nome certo: corte no meio, cancelamento ou pen
+     * puxado nunca deixam um jogo pela metade com o nome do jogo.
      */
-    fun comandoCopiar(origem: String, destino: String): String {
-        val dir = destino.substringBeforeLast('/')
-        val tmp = destino + SUFIXO_TEMP
-        fun tam(c: String) = "\$(stat -c %s ${aspas(c)})"
-        return "mkdir -p ${aspas(dir)} && { [ -f ${aspas(destino)} ] && [ ${tam(destino)} = ${tam(origem)} ] || " +
-            "{ rm -f ${aspas(tmp)}; cp ${aspas(origem)} ${aspas(tmp)} && [ ${tam(tmp)} = ${tam(origem)} ] && " +
-            "mv -f ${aspas(tmp)} ${aspas(destino)}; }; } && echo ok"
+    fun comandoTamanhos(arquivos: List<String>) = "stat -c %s " + arquivos.joinToString(" ") { aspas(it) } + " 2>/dev/null"
+
+    /** Tamanho de [destino] se já estiver lá, ou -1. */
+    fun comandoExistente(destino: String) = "[ -f ${aspas(destino)} ] && stat -c %s ${aspas(destino)} || echo -1"
+
+    /** Cria a pasta, limpa o resto de uma cópia anterior e solta o `cp` em segundo plano; "ok" quando o processo já existe. */
+    fun comandoIniciar(origem: String, destino: String): String {
+        val tmp = aspas(destino + SUFIXO_TEMP); val pid = aspas(ARQ_PID)
+        val interno = aspas("echo \$\$ > $pid; exec cp ${aspas(origem)} $tmp")
+        return "mkdir -p ${aspas(destino.substringBeforeLast('/'))} && rm -f $tmp $pid && { " +
+            "nohup sh -c $interno >/dev/null 2>&1 & i=0; " +
+            "while [ ! -s $pid ] && [ \$i -lt 30 ]; do sleep 0.1; i=\$((i+1)); done; [ -s $pid ] && echo ok; }"
     }
+
+    /** Duas linhas: `run` ou `fim` (o `cp` ainda existe?) e os bytes já escritos no temporário. */
+    fun comandoEstado(destino: String): String {
+        val pid = aspas(ARQ_PID)
+        return "p=\$(cat $pid 2>/dev/null); if [ -n \"\$p\" ] && [ -d /proc/\$p ]; then echo run; else echo fim; fi; " +
+            "stat -c %s ${aspas(destino + SUFIXO_TEMP)} 2>/dev/null || echo 0"
+    }
+
+    class Estado(val rodando: Boolean, val copiado: Long)
+
+    fun lerEstado(saida: String?): Estado? {
+        val l = saida?.split(Regex("""\r?\n"""))?.map { it.trim() }?.filter { it.isNotEmpty() } ?: return null
+        if (l.size < 2 || (l[0] != "run" && l[0] != "fim")) return null
+        return Estado(l[0] == "run", l[1].toLongOrNull() ?: return null)
+    }
+
+    fun lerTamanhos(saida: String?): List<Long> =
+        saida?.split(Regex("""\r?\n"""))?.mapNotNull { it.trim().toLongOrNull() }.orEmpty()
+
+    /** Só vira [destino] se o temporário tem o tamanho da origem; senão apaga o temporário. "ok" = copiado. */
+    fun comandoFinalizar(origem: String, destino: String): String {
+        val tmp = aspas(destino + SUFIXO_TEMP)
+        fun tam(c: String) = "\$(stat -c %s $c)"
+        return "{ [ ${tam(tmp)} = ${tam(aspas(origem))} ] && mv -f $tmp ${aspas(destino)} && rm -f ${aspas(ARQ_PID)} && echo ok; } " +
+            "|| { rm -f $tmp ${aspas(ARQ_PID)}; }"
+    }
+
+    /** Para o `cp` e apaga o temporário. */
+    fun comandoCancelar(destino: String) =
+        "kill \$(cat ${aspas(ARQ_PID)} 2>/dev/null) 2>/dev/null; rm -f ${aspas(destino + SUFIXO_TEMP)} ${aspas(ARQ_PID)}; echo ok"
+
+    fun percentual(copiado: Long, total: Long): Int =
+        if (total <= 0) 0 else (copiado.coerceIn(0, total) * 100 / total).toInt()
 
     /**
      * Arquivos que um `.cue` cita (linhas `FILE "Jogo (Track 1).bin" BINARY`), como caminhos relativos à pasta do cue:

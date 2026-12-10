@@ -82,15 +82,29 @@ internal fun JogosActivity.abrirRetro(j: RetroLibrary.Jogo) {
         AvisoTv.rapido(this, getString(R.string.retro_titulo), getString(R.string.retro_sem_retroarch))
         abrirNaLoja(RetroLibrary.RETROARCH); return
     }
+    if (retroCopiando) return   // uma cópia por vez
     AvisoTv.rapido(this, j.nome, getString(R.string.retro_abrindo), segundos = 3)
     val app = applicationContext
+    retroCopiando = true; retroCancelar = false
     Fundo.rodar("jogos-retro") {
-        val r = RetroLibraryTv.abrir(app, j)
+        var ultimo = -1
+        val r = try {
+            RetroLibraryTv.abrir(app, j, progresso = { p ->
+                // Só avisa quando o número muda de 10 em 10 (o aviso é uma janela: sem enxurrada de redesenho).
+                if (p / 10 != ultimo / 10) {
+                    ultimo = p
+                    runOnUiThread { if (!isDestroyed) AvisoTv.rapido(app, j.nome, getString(R.string.retro_copiando, p), segundos = 4) }
+                }
+            }, cancelado = { retroCancelar })
+        } finally { retroCopiando = false }
         runOnUiThread {
             if (isDestroyed) return@runOnUiThread
-            if (r == RetroLibraryTv.Resultado.ABRIU) { retroUltima = RetroLibraryTv.ultimaVez(app); montar() }
-            // Sem núcleo o RetroArch já abriu: o aviso diz o que baixar lá (vai para a frente dele).
-            else AvisoTv.rapido(app, j.nome, getString(R.string.retro_nao_abriu, j.console.nome), segundos = 8)
+            when (r) {
+                RetroLibraryTv.Resultado.ABRIU -> { retroUltima = RetroLibraryTv.ultimaVez(app); montar() }
+                RetroLibraryTv.Resultado.CANCELADO -> AvisoTv.rapido(app, j.nome, getString(R.string.retro_cancelado), segundos = 4)
+                // Sem núcleo o RetroArch já abriu: o aviso diz o que baixar lá (vai para a frente dele).
+                else -> AvisoTv.rapido(app, j.nome, getString(R.string.retro_nao_abriu, j.console.nome), segundos = 8)
+            }
         }
     }
 }

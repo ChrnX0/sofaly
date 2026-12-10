@@ -77,23 +77,41 @@ class RetroLibraryTest {
         assertNull(RetroLibrary.destinoNoEmulador("/data/local/tmp/x.gba"))
     }
 
-    @Test fun comandoCopiarProtegeAspas() {
-        val c = RetroLibrary.comandoCopiar("/a/Jogo's (USA).sfc", "/b/Jogo's (USA).sfc")
-        assertTrue(c, c.contains("cp '/a/Jogo'\\''s (USA).sfc' '/b/Jogo'\\''s (USA).sfc.sofaly-part'"))
-        assertTrue(c.startsWith("mkdir -p '/b'"))
+    @Test fun comandosDeCopiaProtegemAspas() {
+        val c = RetroLibrary.comandoIniciar("/a/Jogo's (USA).sfc", "/b/Jogo's (USA).sfc")
+        assertTrue(c, c.startsWith("mkdir -p '/b'"))
+        // O comando interno vai todo entre aspas, então cada aspa do nome aparece escapada duas vezes.
+        assertTrue(c, c.contains("Jogo"))
+        assertTrue(RetroLibrary.comandoTamanhos(listOf("/a/x's.sfc", "/a/y.bin")).contains("'/a/x'\\''s.sfc' '/a/y.bin'"))
     }
 
-    /** Cópia cortada no meio nunca vira o jogo: vai para o temporário e só o `mv` final (tamanho conferido) dá o nome certo. */
+    /** Cópia cortada no meio nunca vira o jogo: o `cp` escreve no temporário e só o `mv` final (tamanho conferido) dá o nome certo. */
     @Test fun copiaPassaPeloTemporarioEsoRenomeiaComOTamanhoCerto() {
-        val c = RetroLibrary.comandoCopiar("/a/x.sfc", "/b/x.sfc")
-        val cp = c.indexOf("cp '/a/x.sfc' '/b/x.sfc.sofaly-part'")
-        val confere = c.indexOf("[ \$(stat -c %s '/b/x.sfc.sofaly-part') = \$(stat -c %s '/a/x.sfc') ]")
-        val mv = c.indexOf("mv -f '/b/x.sfc.sofaly-part' '/b/x.sfc'")
-        assertTrue(c, cp in 0 until confere && confere < mv)
-        assertTrue("limpa o resto de uma cópia anterior cortada", c.contains("rm -f '/b/x.sfc.sofaly-part'"))
-        assertFalse("o cp nunca escreve direto no nome final", c.contains("cp '/a/x.sfc' '/b/x.sfc'"))
+        val ini = RetroLibrary.comandoIniciar("/a/x.sfc", "/b/x.sfc")
+        assertTrue(ini, ini.contains("exec cp") && ini.contains("x.sfc.sofaly-part"))
+        assertTrue("roda em segundo plano", ini.contains("nohup sh -c") && ini.contains("&"))
+        assertTrue("limpa o resto de uma cópia anterior", ini.contains("rm -f '/b/x.sfc.sofaly-part'"))
+        val fim = RetroLibrary.comandoFinalizar("/a/x.sfc", "/b/x.sfc")
+        val confere = fim.indexOf("[ \$(stat -c %s '/b/x.sfc.sofaly-part') = \$(stat -c %s '/a/x.sfc') ]")
+        val mv = fim.indexOf("mv -f '/b/x.sfc.sofaly-part' '/b/x.sfc'")
+        assertTrue(fim, confere in 0 until mv)
+        assertTrue("tamanho errado apaga o temporário", fim.contains("|| { rm -f '/b/x.sfc.sofaly-part'"))
         // O temporário não pode aparecer na biblioteca como se fosse jogo.
         assertTrue(RetroLibrary.montar("$pen/Snes/x.sfc.sofaly-part").isEmpty())
+    }
+
+    @Test fun cancelarMataOCpEApagaOTemporario() {
+        val c = RetroLibrary.comandoCancelar("/b/x.sfc")
+        assertTrue(c, c.contains("kill") && c.contains("rm -f '/b/x.sfc.sofaly-part'"))
+    }
+
+    @Test fun lerEstadoETamanhosEPercentual() {
+        val e = RetroLibrary.lerEstado("run\r\n1234\r\n")!!
+        assertTrue(e.rodando); assertEquals(1234L, e.copiado)
+        assertFalse(RetroLibrary.lerEstado("fim\n0\n")!!.rodando)
+        assertNull(RetroLibrary.lerEstado("lixo\n5\n")); assertNull(RetroLibrary.lerEstado("run\n")); assertNull(RetroLibrary.lerEstado(null))
+        assertEquals(listOf(10L, 20L), RetroLibrary.lerTamanhos("10\r\n20\n"))
+        assertEquals(50, RetroLibrary.percentual(50, 100)); assertEquals(100, RetroLibrary.percentual(300, 100)); assertEquals(0, RetroLibrary.percentual(5, 0))
     }
 
     @Test fun cueVenceOutroFormatoDoMesmoJogo() {

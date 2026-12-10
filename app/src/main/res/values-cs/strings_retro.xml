@@ -4,6 +4,9 @@
     <string name="retro_titulo">Vaše hry</string>
     <string name="retro_portugues">v portugalštině</string>
     <string name="retro_abrindo">Otevírá se v RetroArch…</string>
+    <string name="retro_copiando">Kopírování… %1$d %%</string>
+    <string name="retro_cancelado">Kopírování zrušeno</string>
+    <string name="retro_cancelando">Ruším…</string>
     <string name="retro_nao_abriu">RetroArch tuto hru neotevřel. Jednou otevřete RetroArch a stáhněte jádro %1$s.</string>
     <string name="retro_sem_retroarch">Pro hraní těchto her nainstalujte RetroArch (zdarma v Obchodě Play).</string>
     <string name="retro_aviso_legal">Sofaly neobsahuje hry. Použijte ty, které vlastníte.</string>

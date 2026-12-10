@@ -60,6 +60,9 @@ class JogosActivity : Activity() {
     /** A leitura nova (shell) já chegou: a guardada, que lê depois, não a cobre. */
     private var retroRelido = false
     internal var retroUltima: Map<String, Long> = emptyMap()
+    /** Cópia de jogo em andamento (Voltar cancela): `retroCopiando` liga ao começar, `retroCancelar` pede o fim. */
+    @Volatile internal var retroCopiando = false
+    @Volatile internal var retroCancelar = false
     internal var esperandoPc = false
     internal var focoPacote: String? = null   // voltou de mudar o grupo: o foco volta no mesmo jogo
     /** Alguém já apertou uma tecla nesta tela? Antes disso o foco é da tela (ver o 1º carregamento em [carregar]). */
@@ -298,6 +301,11 @@ class JogosActivity : Activity() {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.action == KeyEvent.ACTION_DOWN) teclou = true
+        // Voltar durante a cópia de um jogo cancela a cópia (e fica na tela); só o 2º Voltar sai.
+        if (retroCopiando && event.keyCode == KeyEvent.KEYCODE_BACK) {
+            if (event.action == KeyEvent.ACTION_UP) { retroCancelar = true; AvisoTv.rapido(this, getString(R.string.retro_titulo), getString(R.string.retro_cancelando), segundos = 3) }
+            return true
+        }
         // Botão Y/△ do controle de videogame em cima de um jogo = o mesmo que segurar OK (escolher o grupo).
         if (event.keyCode == KeyEvent.KEYCODE_BUTTON_Y && event.action == KeyEvent.ACTION_UP) {
             val p = cruz.itemAtual()?.id
