@@ -597,7 +597,7 @@ function openSheet(id,o){o=o||{};if(!SA[id]&&!['features','plans','developers','
   const was=sh;sh=id;if(was!==id)shChap=0;
   if(!was){shFrom=o.from||document.activeElement;sheetEl.style.setProperty('--wc',wcol(ORDER[cur]));['rail','clip','center'].forEach(i=>{$(i).inert=true});stageEl.classList.add('shx2')}
   renderSheet(!o.quiet);sheetEl.classList.add('on');menuCurrent();
-  if(!o.quiet){if(!was){Snd.play('ABRIR',cur);anim($('sheetp'),[{opacity:0,transform:'translateY('+(16*U)+'px) scale(.985)'},{opacity:1,transform:'none'}],240)}else Snd.play('GRUPO',cur);sheetEl.focus({preventScroll:true})}
+  if(!o.quiet){if(!was){Snd.play('ABRIR',cur);anim($('sheetp'),[{opacity:0,transform:'translateY('+(16*U)+'px) scale(.985)'},{opacity:1,transform:'none'}],240)}else Snd.play('GRUPO',cur);{const t=sheetEl.querySelector('[role=tab][aria-selected=true]');(t||sheetEl).focus({preventScroll:true})}}
   const u=location.pathname+location.search+'#'+id;
   if(o.hist==='push'){try{history.pushState(null,'',u);shPush=true}catch(e){}}else if(o.hist==='replace'){try{history.replaceState(null,'',u)}catch(e){}}}
 function closeSheet(o){o=o||{};if(!sh)return;sh=null;sheetEl.classList.remove('on');stageEl.classList.remove('shx2');['rail','clip','center'].forEach(i=>{$(i).inert=false});
