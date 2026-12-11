@@ -35,12 +35,9 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     private var mistura = 1f
 
     /** Larga a foto e a anterior (a view já saiu da tela): 8 MB que o descanso não precisa segurar atrás da mídia. */
-    override fun soltar() { foto = null; anterior = null; pronta = null; mistura = 1f }
+    override fun soltar() { foto = null; anterior = null; pronta = null; prontaPrevia = false; mistura = 1f }
     private val pinta = Paint(Paint.FILTER_BITMAP_FLAG)
     private val pintaNova = Paint(Paint.FILTER_BITMAP_FLAG)
-    private val veu = Paint()
-    private val origem = Rect()
-    private val destino = RectF()
 
     init { carregar() }
 
@@ -52,16 +49,31 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
                 inPreferredConfig = Bitmap.Config.RGB_565
                 inSampleSize = HomeDrawDebug.divisorDoFundo()   // A/B fundo_metade/fundo_quarto; 1 = foto inteira
             }) } }.getOrNull()
+            // A imagem pronta já aqui, fora da thread da tela (11/12/2026, abertura a frio): feita no onDraw ela custava
+            // ~30-50 ms dentro do 1º quadro da HOME (amostras da pilha, #2023). Antes do layout a view ainda não tem tamanho:
+            // vale o da tela, e o onDraw confere a proporção antes de usá-la (senão refaz da foto, como antes).
+            val previa = b?.let { img ->
+                val pw = width; val ph = height
+                val dm = context.resources.displayMetrics
+                val w = if (pw > 0 && ph > 0) pw else dm.widthPixels
+                val h = if (pw > 0 && ph > 0) ph else dm.heightPixels
+                runCatching { fazerPronta(img, w, h) }.getOrNull()?.let { Triple(it, w, h) }
+            }
             post {
                 // Duas leituras podem correr juntas (no descanso o fundo usa várias linhas): uma foto que já não é a
                 // pedida chega e é descartada, senão a de antes podia ficar na tela com [mostrada] dizendo outra.
                 if (pedida != mostrada) return@post
                 recarregando = false
-                if (b == null) { foto = null; pronta = null; anterior = null; mistura = 1f; invalidate(); return@post }
+                if (b == null) { foto = null; pronta = null; prontaPrevia = false; anterior = null; mistura = 1f; invalidate(); return@post }
                 // a primeira entra direto; as outras esmaecem por cima da de antes (600 ms)
                 val antes = pronta
-                if (antes == null) { foto = b; invalidate(); return@post }
-                anterior = antes; pronta = null; foto = b; mistura = 0f
+                // A foto fica até o 1º desenho: se a proporção da prévia não servir, a pronta sai dela ali, como antes.
+                if (previa != null) {
+                    pronta = previa.first; prontaW = previa.second; prontaH = previa.third; prontaPrevia = true
+                    br.paulo.tvlauncher.observer.StartupTrace.marcar("home_fundo_pronto")   // abertura a frio: antes do 1º quadro?
+                }
+                if (antes == null) { foto = b; if (previa == null) pronta = null; invalidate(); return@post }
+                anterior = antes; if (previa == null) pronta = null; foto = b; mistura = 0f
                 android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
                     duration = TROCA_MS
                     addUpdateListener { mistura = it.animatedValue as Float; invalidate() }
@@ -101,7 +113,7 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
         val escala = maxOf(w / img.width, h / img.height)
         val vw = (w / escala).toInt(); val vh = (h / escala).toInt()
         val x0 = (img.width - vw) / 2; val y0 = (img.height - vh) / 2
-        origem.set(x0, y0, x0 + vw, y0 + vh); destino.set(0f, 0f, w, h)
+        val origem = Rect(x0, y0, x0 + vw, y0 + vh); val destino = RectF(0f, 0f, w, h)
         c.drawBitmap(img, origem, destino, p)
     }
 
@@ -122,10 +134,16 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     private var prontaH = 0
     private var refeitas = 0
     private var recarregando = false
+    /** A [pronta] veio feita do fundo e ainda não passou pela conferência de proporção do 1º desenho. */
+    private var prontaPrevia = false
     private val destinoPronta = RectF()
 
     override fun onDraw(c: Canvas) {
-        foto?.let { img -> fazerPronta(img)?.let { pronta = it; foto = null; levarParaPlaca(it) } }
+        foto?.let { img ->
+            val previa = pronta
+            if (prontaPrevia && previa != null && !outraProporcao()) { foto = null; prontaPrevia = false; levarParaPlaca(previa) }
+            else fazerPronta(img, width, height)?.let { pronta = it; prontaW = width; prontaH = height; foto = null; prontaPrevia = false; levarParaPlaca(it) }
+        }
         val b = pronta
         if (b == null) { desenharDireto(c); return }
         if (outraProporcao()) recarregar()
@@ -167,19 +185,21 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
         carregar()
     }
 
-    /** A imagem pronta da foto [img] no tamanho atual; null = desenhar direto (sem tamanho ou sem memória). */
-    private fun fazerPronta(img: Bitmap): Bitmap? {
+    /**
+     * A imagem pronta da foto [img] para uma view de [width] x [height]; null = desenhar direto (sem tamanho ou sem memória).
+     * Roda na thread da tela (onDraw) ou no fundo (carregar): só usa o que recebe e objetos de desenho próprios.
+     */
+    private fun fazerPronta(img: Bitmap, width: Int, height: Int): Bitmap? {
         if (width <= 0 || height <= 0) return null
         val escala = maxOf(width.toFloat() / img.width, height.toFloat() / img.height)
         val pw = (width / escala).toInt().coerceIn(1, img.width); val ph = (height / escala).toInt().coerceIn(1, img.height)
         val b = runCatching { Images.create("home/PhotoBackground", pw, ph, Bitmap.Config.ARGB_8888) }.getOrNull() ?: return null
         val cc = Canvas(b)
         cc.scale(pw / width.toFloat(), ph / height.toFloat())
-        desenharFoto(cc, img)
+        desenharFoto(cc, img, width.toFloat(), height.toFloat())
         // O desenho começa com a cor da noite cheia, então a imagem é opaca; marcada assim, a placa de vídeo copia a tela
         // cheia sem misturar com o que está atrás (04/12/2026, mesma cara: PhotoBackgroundBakedTest.fundoOpacoMesmaCara).
         b.setHasAlpha(false)
-        prontaW = width; prontaH = height
         return b
     }
 
@@ -190,12 +210,13 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     fun desenharDireto(c: Canvas) {
         val img = foto
         if (img == null) { c.drawColor(DesignTokens.NIGHT); return }
-        desenharFoto(c, img)
+        desenharFoto(c, img, width.toFloat(), height.toFloat())
     }
 
     /** Foto [img] recortada na tela inteira e os véus de cima e de baixo, sobre o Noite. A imagem pronta é feita com ele. */
-    private fun desenharFoto(c: Canvas, img: Bitmap) {
-        val w = width.toFloat(); val h = height.toFloat()
+    private fun desenharFoto(c: Canvas, img: Bitmap, w: Float, h: Float) {
+        // Pintas e retângulos próprios: a pronta também é feita fora da thread da tela, junto com o onDraw.
+        val pinta = Paint(Paint.FILTER_BITMAP_FLAG); val veu = Paint()
         c.drawColor(DesignTokens.NIGHT)
         recortar(c, img, w, h, pinta)
         // Véu de cima (atrás da Ilha) e de baixo (atrás da linha do mundo, que começa a 76% da altura, e dos cards).
@@ -203,6 +224,5 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
         c.drawRect(0f, 0f, w, h * 0.28f, veu)
         veu.shader = LinearGradient(0f, h * 0.45f, 0f, h * 0.8f, noite(0), noite(0xD9), Shader.TileMode.CLAMP)
         c.drawRect(0f, h * 0.45f, w, h, veu)
-        veu.shader = null
     }
 }
