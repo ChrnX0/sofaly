@@ -87,16 +87,6 @@ class LauncherApp : Application() {
             try { android.provider.Settings.Global.getInt(c.contentResolver, android.provider.Settings.Global.BOOT_COUNT, -1) >= 0 }
             catch (_: Exception) { false }
 
-    /** Ver o Fundo.rodar("datas-aquecer"): os mesmos pedidos que os relógios da HOME fazem, com o idioma da tela. */
-    private fun aquecerDatas() {
-        val idioma = resources.configuration.locales[0]
-        for (esqueleto in arrayOf("hm", "Hm", "EEEMMMd")) android.text.format.DateFormat.getBestDateTimePattern(idioma, esqueleto)
-        android.text.format.DateFormat.is24HourFormat(this)
-        val agora = java.util.Calendar.getInstance()
-        android.text.format.DateFormat.format(br.paulo.tvlauncher.settings.ClockStyle.pattern(this), agora)
-        android.text.format.DateFormat.format("EEE MMM d", agora)
-    }
-
     override fun onCreate() {
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_onCreate")   // abertura a frio em etapas (EXTRAS abertura)
         super.onCreate()
@@ -111,10 +101,6 @@ class LauncherApp : Application() {
         TimeText.patternSource = { br.paulo.tvlauncher.settings.ClockStyle.shortPattern(this) }
         // Módulos de área: shell, acessibilidade e Device Owner (ganchos do :core) moram no app.
         CoreHooks.connect()
-        // Os formatos de data e hora do ICU, aquecidos fora da thread da tela (11/12/2026, abertura a frio): os relógios da
-        // HOME (RelogioTela, TextClock) montam padrões "hm"/"Hm"/"EEEMMMd" e formatam a hora no 1º quadro, ~30-40 ms nas
-        // amostras da pilha (#2023). O ICU guarda o gerador de padrões e os símbolos por idioma; a HOME acha tudo pronto.
-        Fundo.rodar("datas-aquecer") { runCatching { aquecerDatas() } }
         // Delegação de escopos do Device Owner (DelegacaoDono): desinstalou o app delegado, a delegação sai; varre ao abrir.
         br.paulo.tvlauncher.privilege.DelegacaoDono.vigiarRemocoes(this)
         Fundo.rodar("delegacao-varrer") { br.paulo.tvlauncher.privilege.DelegacaoDono.varrer(this) }
