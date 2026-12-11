@@ -190,6 +190,12 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .sback:focus-visible,.sx:focus-visible,.adj button:focus-visible{outline:2px solid var(--wc);outline-offset:2px}
 .shead h2{margin:0;font:800 calc(30*var(--u)*var(--tz)) Nunito;color:var(--cream);display:flex;align-items:center;gap:calc(12*var(--u))}
 .shead h2 i{width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:var(--wc)}
+/* Marca do mundo no título (TV #2018): azulejo 1,05× a letra, símbolo a 62% em NIGHT_DEEP, traço de 3 embaixo; cor = a do mundo (wcol) */
+.shead h2,.shh h2{position:relative;padding-bottom:calc(10*var(--u))}
+.shead h2 i.wm,.shh h2 i.wm{width:1.05em;height:1.05em;border-radius:28%;display:grid;place-items:center;color:#0B0B0B;background:var(--wc)}
+.wm svg{width:62%;height:62%}
+.shead h2::after,.shh h2::after{content:"";position:absolute;left:0;bottom:0;height:max(3px,calc(3*var(--u)));width:calc(1.05em + 40*var(--u));max-width:100%;border-radius:99px;background:var(--wc)}
+.shi{color:var(--wc)}
 .sbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(18*var(--u));color:var(--cream);font:600 calc(16*var(--u)*var(--tz)) Manrope;overflow:auto}
 .sx{appearance:none;box-sizing:border-box;border:1px solid rgba(255,243,230,.14);background:rgba(30,30,30,.5);border-radius:calc(16*var(--u));color:var(--cream);font:inherit;padding:calc(14*var(--u)) calc(18*var(--u));cursor:pointer;text-align:start;transition:transform .2s var(--ease),background .2s,border-color .2s}
 .sx.f{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6);transform:translateY(calc(-3*var(--u)))}
@@ -283,7 +289,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .shd h3{font:800 max(22px,calc(34*var(--u))) Nunito;line-height:1.14;text-wrap:balance;margin:0 0 calc(10*var(--u));color:var(--cream);max-width:30ch}
 .shd h5{margin:calc(26*var(--u)) 0 calc(10*var(--u));font:800 max(13px,calc(14*var(--u))) Nunito;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}
 .shd .shg{grid-template-columns:repeat(auto-fit,minmax(calc(230*var(--u)),1fr))}
-.shc .ic{width:calc(34*var(--u));min-width:28px;aspect-ratio:1;border-radius:calc(10*var(--u));background:rgba(255,106,43,.16);display:grid;place-items:center;margin-bottom:calc(10*var(--u))}.shc .ic svg{width:55%;height:55%}
+.shc .ic{width:calc(34*var(--u));min-width:28px;aspect-ratio:1;border-radius:calc(10*var(--u));background:color-mix(in srgb,var(--wc) 18%,transparent);display:grid;place-items:center;margin-bottom:calc(10*var(--u))}.shc .ic svg{width:55%;height:55%}
 .shc em{display:block;margin-top:calc(6*var(--u));font:700 max(13px,calc(14*var(--u))) Manrope;font-style:normal;color:var(--cream);opacity:.85}
 .shh2{display:flex;flex-direction:column;gap:calc(8*var(--u));max-width:calc(760*var(--u))}
 .hq{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:calc(12*var(--u));width:100%;min-height:max(48px,calc(52*var(--u)));padding:calc(8*var(--u)) calc(18*var(--u));border-radius:calc(16*var(--u));background:rgba(255,243,230,.05);border:1px solid rgba(255,243,230,.09);font:800 max(15px,calc(18*var(--u))) Nunito;color:var(--cream)}
@@ -618,7 +624,7 @@ SCR.settings={w:'rest',t:'t_settings',r:0,m:450,
     else if(a==='row')this.r=+v;
     this.render()}};
 function openScreen(id){const d=SCR[id];if(!d||scr)return;
-  scrFrom=document.activeElement;scr=d;scrEl.style.setProperty('--wc',wcol(d.w));scrEl.classList.toggle('bt',lsGet('sofaly_bt')==='1');
+  scrFrom=document.activeElement;scr=d;scrEl.style.setProperty('--wc',wcol(d.w));wmark($('scT'),d.w);scrEl.classList.toggle('bt',lsGet('sofaly_bt')==='1');
   $('scTx').textContent=SX(d.t);d.init();
   scrEl.classList.add('on');stageEl.classList.add('scr');['rail','clip','center'].forEach(i=>{$(i).inert=true});
   scrEl.focus({preventScroll:true});Snd.play('ABRIR',cur)}
@@ -669,7 +675,7 @@ const SA={features:'features',funcoes:'features',plans:'plans',planos:'plans',de
 const sheetEl=$('sheet'),shb=$('shb'),HL=['en','pt','pt-PT','es','de','fr','it','ru','pl','tr','ja','zh','ko','hi','id','ar'],HELPC={};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SIC=['<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>','<path d="M10 4a2 2 0 114 0v2h4v4h-2a2 2 0 100 4h2v4h-4v-2a2 2 0 10-4 0v2H6v-4h2a2 2 0 100-4H6V6h4z"/>','<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'];
-const shSv=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="#FF6A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const shSv=p=>'<svg viewBox="0 0 24 24" fill="none" class="shi" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const shData=()=>(I18N[LANG]&&I18N[LANG].sh)||I18N.en.sh,shL=()=>I18N[LANG]||I18N.en;
 function chapHTML(i){const FE=window.SOFALY_FEATS,c=FE[i],L=shL(),S=shData(),F=I18N[LANG].f&&Object.keys(I18N[LANG].f).length?I18N[LANG].f:I18N.en.f;
   return '<p class="ld">'+esc(S.chd[c.id])+'</p><div class="shg">'+c.f.filter(id=>F[id]).map(id=>'<div class="shc"><h4>'+esc(F[id][0])+'</h4><p>'+esc(F[id][1])+'</p></div>').join('')+'</div>'}
@@ -684,7 +690,8 @@ function loadHelp(){const c=HL.includes(LANG)?LANG:'en',tgt=$('hl');if(!tgt)retu
   const done=j=>{if(sh!=='help'||!$('hl'))return;$('hl').innerHTML=helpTopics(j)};
   if(HELPC[c])return done(HELPC[c]);
   fetch((document.documentElement.dataset.base||'')+'ajuda/'+c+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{HELPC[c]=j;done(j)}).catch(()=>{if(sh==='help'&&$('hl'))$('hl').innerHTML='<a class="shl" href="'+esc(sheetEl.dataset.help)+'">'+esc($('nv_help').textContent)+' →</a>'})}
-function renderSheet(fx){const id=sh;$('shTx').textContent=$('nv_'+id).textContent;
+const wmark=(h,k)=>{const i=h.querySelector('i');i.className='wm';i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[k]||ICONS.home)+'</svg>'};
+function renderSheet(fx){const id=sh;wmark($('shT'),ORDER[cur]);$('shTx').textContent=$('nv_'+id).textContent;
   shb.innerHTML=id==='features'?featsHTML():id==='plans'?plansHTML():id==='developers'?devHTML():'<div class="shh2" id="hl"></div>';
   shb.scrollTop=0;if(id==='help')loadHelp();
   if(fx)shb.querySelectorAll('.shc,.shch>div,.shn button,.hq').forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY('+(8*U)+'px)'},{opacity:1,transform:'none'}],220,Math.min(i,10)*18))}

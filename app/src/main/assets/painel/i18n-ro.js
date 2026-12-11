@@ -2486,7 +2486,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"nu ai permisiunea de a salva acolo",
 "sem conexão":"fără conexiune",
 "erro ao gravar":"eroare la scriere",
-"erro inesperado":"eroare neașteptată"
+"erro inesperado":"eroare neașteptată",
+"Pular para o conteúdo":"Salt la conținut"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Dezinstalați $1 aplicație(i)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ascundeți $1 aplicație(i)?"],

@@ -216,3 +216,10 @@ numerarPaginas();
 acenderBarraDoCelular();
 observarPaginaAberta();
 pedirIndice();
+
+// WCAG 2.4.1: "Pular para o conteúdo". O hash do painel é a rota das abas, então o clique não muda o endereço:
+// só leva o foco ao <main> (tabindex -1), e o próximo Tab cai no primeiro controle da página aberta.
+document.getElementById('pularConteudo')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('conteudoPrincipal')?.focus({ preventScroll: false });
+});

@@ -2486,7 +2486,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"немає дозволу на збереження там",
 "sem conexão":"немає з’єднання",
 "erro ao gravar":"помилка запису",
-"erro inesperado":"непередбачена помилка"
+"erro inesperado":"непередбачена помилка",
+"Pular para o conteúdo":"Перейти до вмісту"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Видалити застосунки ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Приховати застосунки ($1)?"],

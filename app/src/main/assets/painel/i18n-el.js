@@ -2486,7 +2486,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"δεν υπάρχει άδεια αποθήκευσης εκεί",
 "sem conexão":"χωρίς σύνδεση",
 "erro ao gravar":"σφάλμα εγγραφής",
-"erro inesperado":"μη αναμενόμενο σφάλμα"
+"erro inesperado":"μη αναμενόμενο σφάλμα",
+"Pular para o conteúdo":"Μετάβαση στο περιεχόμενο"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Απεγκατάσταση $1 εφαρμογών;"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Απόκρυψη $1 εφαρμογών;"],

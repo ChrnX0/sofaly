@@ -2486,7 +2486,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"そこに保存する権限がありません",
 "sem conexão":"接続がありません",
 "erro ao gravar":"書き込みエラー",
-"erro inesperado":"予期しないエラー"
+"erro inesperado":"予期しないエラー",
+"Pular para o conteúdo":"本文へスキップ"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 個のアプリをアンインストールしますか？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 個のアプリを非表示にしますか？"],

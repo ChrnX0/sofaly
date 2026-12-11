@@ -2486,7 +2486,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"ingen tillatelse til å lagre der",
 "sem conexão":"ingen tilkobling",
 "erro ao gravar":"skrivefeil",
-"erro inesperado":"uventet feil"
+"erro inesperado":"uventet feil",
+"Pular para o conteúdo":"Gå til innhold"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Avinstaller $1 app(er)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skjul $1 app(er)?"],

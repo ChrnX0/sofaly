@@ -2486,7 +2486,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"没有保存到那里的权限",
 "sem conexão":"无网络连接",
 "erro ao gravar":"写入错误",
-"erro inesperado":"意外错误"
+"erro inesperado":"意外错误",
+"Pular para o conteúdo":"跳到内容"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","卸载 $1 个应用？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","隐藏 $1 个应用？"],

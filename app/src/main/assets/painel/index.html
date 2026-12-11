@@ -137,6 +137,8 @@
 
   <!-- Painel -->
   <div id="telaPainel" hidden>
+    <!-- WCAG 2.4.1: pula as ~20 abas da barra lateral. Sem href de hash: o hash do painel é a rota das abas (navigation.js trata o clique). -->
+    <a href="#conteudoPrincipal" class="pular-conteudo" id="pularConteudo">Pular para o conteúdo</a>
     <header class="topo">
       <div class="marca">
         <svg class="logo-marca" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14 20 6M40 14l6-9"/><rect x="8" y="14" width="48" height="34" rx="7"/><path d="M8 30H4v14h4M56 30h4v14h-4M16 48l-3 10M48 48l3 10M16 27q0-6 6-6"/></svg>
@@ -183,7 +185,7 @@
       <button class="aba sub" data-aba="avancado"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-extras"/></svg></span><span>Avançado</span></button>
     </nav>
 
-    <main class="conteudo">
+    <main class="conteudo" id="conteudoPrincipal" tabindex="-1">
     <section id="abaInicio" class="painel-aba">
       <!-- Início (estudo do painel 20/11/2026, PR 3): o que acontece, o que a TV pode e as portas da cruz. Nada saiu:
            "Como a TV está" mora em Sistema (a linha "Controle total" leva lá) e o Controle rápido entrou no "Agora na TV". -->
