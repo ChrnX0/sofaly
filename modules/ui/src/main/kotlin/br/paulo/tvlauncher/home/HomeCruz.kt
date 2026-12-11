@@ -422,6 +422,7 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         val linhas = CruzLogica.partes(i.sub, CruzLogica.tirarDoItem(i.situacao)).let { listOf(it.principal) + it.detalhes }.filter { it.isNotEmpty() }.joinToString("\n")
         val rotulo = listOf(c.nome, i.nome, i.situacao?.let { it.rotulo + " " + it.texto }.orEmpty(), linhas, posicaoNaFila(c)).filter { it.isNotEmpty() }.joinToString(", ")
         rotuloAtual = rotulo
+        br.paulo.tvlauncher.input.VozFoco.marcar(if (isFocused) "1º rótulo da cruz" else "1º rótulo da cruz (sem foco)")
         if (!falar || !isFocused) { rotulos[vivo] = rotulo; return }
         // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz. Antes só com um leitor de tela ligado, e no boot
         // da Sala (10/12/2026, v495361) o nosso serviço de acessibilidade só liga ~23 s depois do processo (o Android
