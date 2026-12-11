@@ -1,5 +1,13 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nerušit během filmu: běžná upozornění počkají a vrátí se v souhrnu (budík, zvonek a bezpečnostní upozornění se zobrazí vždy)",
+"DNS privado":"Soukromé DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Tady jen vybíráte, na který server se televize ptá na adresy webů. Filtruje vybraný server (například AdGuard, který filtruje sledovače a škodlivý software). Sofaly to jen nastaví a nevidí, jaké weby navštěvujete. Pokud server přestane odpovídat, televize se vrátí na Automaticky.",
+"Salvar e usar":"Uložit a použít",
+"Nome (opcional)":"Název (volitelný)",
+"Endereço, ex.: dns.exemplo.com":"Adresa, např. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"Nové DNS neodpovědělo. Přepnuto zpět na předchozí.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Neplatná adresa. Použijte název jako dns.example.com (Android nepřijímá IP adresu).",
+"troque de servidor antes de remover este":"před odebráním tohoto serveru přepněte na jiný",
 "Logo ao ligar a TV":"Logo při zapnutí televizoru",
 "Limpeza total":"Úplné vyčištění",
 "Regras da casa":"Domovní řád",
