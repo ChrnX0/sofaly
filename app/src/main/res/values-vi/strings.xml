@@ -408,11 +408,11 @@
     <string name="atu_erro">lỗi: %1$s %2$s</string>
     <string name="atu_em_dia">đã mới nhất (đã cài %1$d, mới nhất %2$d)</string>
     <string name="atu_sem_tag">Bản Release mới nhất không có phiên bản trong tag</string>
-    <string name="atu_sem_apk">Release %1$d không có APK hoặc SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d không có tệp ứng dụng hoặc mã xác minh</string>
     <string name="atu_sha">Release %1$d: SHA-256 không khớp, không cài</string>
-    <string name="atu_ilegivel">Release %1$d: APK không đọc được</string>
+    <string name="atu_ilegivel">Release %1$d: không đọc được tệp ứng dụng</string>
     <string name="atu_pacote">Release %1$d: gói khác (%2$s)</string>
-    <string name="atu_versao">Release %1$d: phiên bản APK (%2$d) không khớp với tag</string>
+    <string name="atu_versao">Release %1$d: phiên bản tệp (%2$d) không khớp với thẻ</string>
     <string name="atu_chave">GitHub có phiên bản %1$d, nhưng được ký bằng khóa khác mà TV này không chấp nhận: TV này được cập nhật từ PC</string>
     <string name="atu_migracao_disponivel">phiên bản %1$d: sẵn sàng chuyển TV này sang ứng dụng mới</string>
     <string name="atu_migracao_instalando">đang cài ứng dụng mới (%1$d); sau đó nó sẽ tiếp quản TV này với mọi cài đặt</string>

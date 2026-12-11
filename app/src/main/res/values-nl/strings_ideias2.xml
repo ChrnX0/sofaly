@@ -22,7 +22,7 @@
     <string name="dormir_proprio">eigen schema</string>
     <string name="dormir_segue">volgt standaard</string>
     <string name="dormir_voltar_padrao">Deze dag terugzetten naar standaard</string>
-    <string name="extras_VER_TELA">Claude het scherm laten zien (MCP ver_tela; de tv toont een bericht)</string>
+    <string name="extras_VER_TELA">Claude het scherm laten zien (de tv toont een bericht)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Huis</string>
     <string name="casa_sem_config">Stel Home Assistant in via het telefoonpaneel: Instellingen › Huis en automatiseringen, kaart Huis (Home Assistant).</string>

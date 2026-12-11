@@ -408,11 +408,11 @@
     <string name="atu_erro">virhe: %1$s %2$s</string>
     <string name="atu_em_dia">ajan tasalla (asennettu %1$d, uusin %2$d)</string>
     <string name="atu_sem_tag">Uusimman Releasen tagissa ei ole versiota</string>
-    <string name="atu_sem_apk">Releasessa %1$d ei ole APK:ta tai SHA-256:ta</string>
+    <string name="atu_sem_apk">Release %1$d ilman sovellustiedostoa tai tarkistuskoodia</string>
     <string name="atu_sha">Release %1$d: SHA-256 ei täsmää, ei asennettu</string>
-    <string name="atu_ilegivel">Release %1$d: lukukelvoton APK</string>
+    <string name="atu_ilegivel">Release %1$d: sovellustiedostoa ei voi lukea</string>
     <string name="atu_pacote">Release %1$d: eri paketti (%2$s)</string>
-    <string name="atu_versao">Release %1$d: APK:n versio (%2$d) ei vastaa tagia</string>
+    <string name="atu_versao">Release %1$d: tiedoston versio (%2$d) ei täsmää tunnisteeseen</string>
     <string name="atu_chave">GitHubissa on versio %1$d, mutta se on allekirjoitettu toisella avaimella, jota tämä TV ei hyväksy: tämä TV päivitetään PC:ltä</string>
     <string name="atu_migracao_disponivel">versio %1$d: valmis siirtämään tämän TV:n uuteen sovellukseen</string>
     <string name="atu_migracao_instalando">asennetaan uusi sovellus (%1$d); se ottaa sitten tämän TV:n hallintaansa kaikkine asetuksineen</string>

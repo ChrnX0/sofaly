@@ -21,7 +21,7 @@
     <string name="extras_teclas">Mở kiểm tra phím</string>
     <string name="extras_calibracao">Mở mẫu hiệu chỉnh hình ảnh</string>
     <string name="extras_acordar_pc">Đánh thức máy tính (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Thiếu địa chỉ MAC của máy tính (bảng điều khiển hoặc adb)</string>
+    <string name="extras_acordar_sem_mac">Thiếu địa chỉ MAC của máy tính (nhập trong bảng điều khiển)</string>
     <string name="extras_acordar_ok">Đã gửi gói tin</string>
     <string name="extras_acordar_falhou">Không gửi được</string>
     <string name="extras_ota_pendente">Cập nhật hệ thống đang chờ đến khung giờ</string>

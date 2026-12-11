@@ -408,11 +408,11 @@
     <string name="atu_erro">chyba: %1$s %2$s</string>
     <string name="atu_em_dia">aktuální (nainstalováno %1$d, nejnovější %2$d)</string>
     <string name="atu_sem_tag">Nejnovější Release nemá ve značce verzi</string>
-    <string name="atu_sem_apk">Release %1$d nemá APK ani SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d bez souboru aplikace nebo kontrolního kódu</string>
     <string name="atu_sha">Release %1$d: SHA-256 nesouhlasí, nenainstalováno</string>
-    <string name="atu_ilegivel">Release %1$d: nečitelné APK</string>
+    <string name="atu_ilegivel">Release %1$d: soubor aplikace nelze přečíst</string>
     <string name="atu_pacote">Release %1$d: jiný balíček (%2$s)</string>
-    <string name="atu_versao">Release %1$d: verze APK (%2$d) neodpovídá značce</string>
+    <string name="atu_versao">Release %1$d: verze souboru (%2$d) neodpovídá štítku</string>
     <string name="atu_chave">GitHub má verzi %1$d, ale je podepsána jiným klíčem, který tento televizor nepřijímá: tento televizor se aktualizuje z PC</string>
     <string name="atu_migracao_disponivel">verze %1$d: připraveno přesunout tento televizor do nové aplikace</string>
     <string name="atu_migracao_instalando">instaluje se nová aplikace (%1$d); pak převezme tento televizor se všemi nastaveními</string>

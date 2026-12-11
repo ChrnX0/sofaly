@@ -22,7 +22,7 @@
     <string name="dormir_proprio">own schedule</string>
     <string name="dormir_segue">follows default</string>
     <string name="dormir_voltar_padrao">Reset this day to default</string>
-    <string name="extras_VER_TELA">Let Claude see the screen (MCP ver_tela; the TV shows a notice)</string>
+    <string name="extras_VER_TELA">Let Claude see the screen (the TV shows a notice)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Home</string>
     <string name="casa_sem_config">Set up Home Assistant in the phone panel: Settings › Home and automations, Home (Home Assistant) card.</string>

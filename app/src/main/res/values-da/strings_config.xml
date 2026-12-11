@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Tillad altid</string>
     <string name="cl_modo_bloquear">Blokeret</string>
     <string name="cl_acao_mcp_cliente">Nyt AI-login via internettet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT og andre, der forbinder til tv\'et via MCP (ud over PIN-koden eller Google-kontoen).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT og andre, der forbinder til tv\'et via MCP, den måde en AI taler med det på (ud over PIN-koden eller Google-kontoen).</string>
     <string name="cl_acao_mcp_acoes">Handlinger, som AI beder om</string>
     <string name="cl_acao_mcp_acoes_det">Åbn en app, lydstyrke, alarm og andet fra det lukkede katalog.</string>
     <string name="cl_acao_mcp_shell">Avancerede kommandoer fra AI</string>
-    <string name="cl_acao_mcp_shell_det">Enhver kommando på tv\'et, som adb. Den farligste.</string>
+    <string name="cl_acao_mcp_shell_det">Enhver kommando på tv\'et, som en tekniker ved en computer. Den farligste.</string>
     <string name="cl_acao_instalar">Installer en app</string>
-    <string name="cl_acao_instalar_det">APK sendt fra panelet (ud over PIN-koden).</string>
+    <string name="cl_acao_instalar_det">App sendt fra panelet (ud over PIN-koden).</string>
     <string name="cl_acao_remover">Afinstaller, stop eller ryd en apps data</string>
     <string name="cl_acao_remover_det">Fra panelet (ud over PIN-koden).</string>
     <string name="cl_acao_permissoes">Giv en app en tilladelse eller særlig adgang</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Tailscale-netværk</string>
     <string name="cl_rede_tailscale_det">Panel fra dine Tailscale-enheder, og deres liste til Claude</string>
     <string name="cl_shell_claude">Shell til Claude</string>
-    <string name="cl_shell_claude_det">Lader Claude køre enhver kommando på tv\'et (som adb shell); slå fra, hvis det ikke bruges</string>
+    <string name="cl_shell_claude_det">Lader Claude køre enhver kommando på tv\'et (som en tekniker ved en computer); slå fra, hvis den ikke bruges</string>
     <string name="cl_logins">Claude-logins</string>
     <string name="cl_ativos">%1$d aktive</string>
     <string name="cl_revogados">tilbagekaldt</string>

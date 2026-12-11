@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Systeemkrachten uitlenen</string>
     <string name="emp_titulo">De shell uitlenen aan andere apps (Shizuku)</string>
-    <string name="emp_titulo_det">Apps gemaakt voor Shizuku werken zonder het te installeren. Elke app vraagt het de eerste keer op de tv, met de pincode.</string>
+    <string name="emp_titulo_det">Apps die voor Shizuku zijn gemaakt (een dienst voor uitgebreide toegang van andere apps) werken zonder het te installeren. Elke app vraagt de eerste keer op de tv, met de pincode.</string>
     <string name="emp_modo_desligado">Uit</string>
     <string name="emp_modo_sob_demanda">Als een app het nodig heeft</string>
     <string name="emp_modo_sempre">Altijd aan</string>

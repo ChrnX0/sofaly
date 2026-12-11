@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">借出系统权限</string>
     <string name="emp_titulo">把 Shell 借给其他应用 (Shizuku)</string>
-    <string name="emp_titulo_det">为 Shizuku 制作的应用无需安装 Shizuku 即可运行。每个应用第一次使用时会在电视上请求，并需要 PIN。</string>
+    <string name="emp_titulo_det">为 Shizuku（一项为其他应用提供高级访问的服务）制作的应用无需安装它即可使用。每个应用首次会在电视上用 PIN 码请求授权。</string>
     <string name="emp_modo_desligado">关闭</string>
     <string name="emp_modo_sob_demanda">应用需要时</string>
     <string name="emp_modo_sempre">始终开启</string>

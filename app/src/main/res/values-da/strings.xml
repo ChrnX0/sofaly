@@ -408,11 +408,11 @@
     <string name="atu_erro">fejl: %1$s %2$s</string>
     <string name="atu_em_dia">opdateret (installeret %1$d, seneste %2$d)</string>
     <string name="atu_sem_tag">Den seneste Release mangler version i tagget</string>
-    <string name="atu_sem_apk">Release %1$d mangler APK eller SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d uden appfil eller kontrolkode</string>
     <string name="atu_sha">Release %1$d: SHA-256 stemmer ikke, ikke installeret</string>
-    <string name="atu_ilegivel">Release %1$d: ulæselig APK</string>
+    <string name="atu_ilegivel">Release %1$d: appfilen kan ikke læses</string>
     <string name="atu_pacote">Release %1$d: anden pakke (%2$s)</string>
-    <string name="atu_versao">Release %1$d: APK-versionen (%2$d) stemmer ikke med tagget</string>
+    <string name="atu_versao">Release %1$d: filens version (%2$d) passer ikke til tagget</string>
     <string name="atu_chave">GitHub har version %1$d, men den er signeret med en anden nøgle, som dette tv ikke accepterer: dette tv opdateres fra en computer</string>
     <string name="atu_migracao_disponivel">version %1$d: klar til at flytte dette tv til den nye app</string>
     <string name="atu_migracao_instalando">installerer den nye app (%1$d); den overtager derefter dette tv med alle indstillinger</string>

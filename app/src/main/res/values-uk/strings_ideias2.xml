@@ -22,7 +22,7 @@
     <string name="dormir_proprio">власний розклад</string>
     <string name="dormir_segue">як типово</string>
     <string name="dormir_voltar_padrao">Скинути цей день до типового</string>
-    <string name="extras_VER_TELA">Дозволити Claude бачити екран (MCP ver_tela; телевізор показує повідомлення)</string>
+    <string name="extras_VER_TELA">Дозволити Claude бачити екран (телевізор показує повідомлення)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Дім</string>
     <string name="casa_sem_config">Налаштуйте Home Assistant у панелі на телефоні: Налаштування › Дім і автоматизації, картка Дім (Home Assistant).</string>

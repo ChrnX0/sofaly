@@ -21,7 +21,7 @@
     <string name="extras_teclas">เปิดการทดสอบปุ่ม</string>
     <string name="extras_calibracao">เปิดรูปแบบการปรับเทียบภาพ</string>
     <string name="extras_acordar_pc">ปลุกคอมพิวเตอร์ (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">ไม่มี MAC ของคอมพิวเตอร์ (แผงควบคุมหรือ adb)</string>
+    <string name="extras_acordar_sem_mac">ไม่มีที่อยู่ MAC ของคอมพิวเตอร์ (ใส่ในแผงควบคุม)</string>
     <string name="extras_acordar_ok">ส่งแพ็กเก็ตแล้ว</string>
     <string name="extras_acordar_falhou">ส่งไม่ได้</string>
     <string name="extras_ota_pendente">การอัปเดตระบบกำลังรอช่วงเวลา</string>

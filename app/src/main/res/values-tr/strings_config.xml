@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Her zaman izin ver</string>
     <string name="cl_modo_bloquear">Engelli</string>
     <string name="cl_acao_mcp_cliente">İnternet üzerinden yeni yapay zekâ oturumu</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT ve diğerlerinin MCP ile TV’ye bağlanması (PIN veya Google hesabına ek olarak).</string>
+    <string name="cl_acao_mcp_cliente_det">MCP üzerinden TV\'ye bağlanan Claude, ChatGPT ve diğerleri; bir yapay zekânın onunla konuşma şekli (PIN veya Google hesabına ek olarak).</string>
     <string name="cl_acao_mcp_acoes">Yapay zekânın istediği eylemler</string>
     <string name="cl_acao_mcp_acoes_det">Uygulama açma, ses, alarm ve kapalı katalogdaki diğerleri.</string>
     <string name="cl_acao_mcp_shell">Yapay zekâdan gelişmiş komutlar</string>
-    <string name="cl_acao_mcp_shell_det">TV\'de herhangi bir komut, adb gibi. En tehlikelisi.</string>
+    <string name="cl_acao_mcp_shell_det">TV\'de herhangi bir komut, bilgisayar başındaki bir teknisyen gibi. En tehlikelisi.</string>
     <string name="cl_acao_instalar">Uygulama yükleme</string>
-    <string name="cl_acao_instalar_det">Panelden gönderilen APK (PIN’e ek olarak).</string>
+    <string name="cl_acao_instalar_det">Panelden gönderilen uygulama (PIN\'e ek olarak).</string>
     <string name="cl_acao_remover">Uygulamayı kaldırma, durdurma veya verilerini temizleme</string>
     <string name="cl_acao_remover_det">Panelden (PIN’e ek olarak).</string>
     <string name="cl_acao_permissoes">Bir uygulamaya izin veya özel erişim verme</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Tailscale ağı</string>
     <string name="cl_rede_tailscale_det">Tailscale cihazlarınızdan panel ve Claude için listeleri</string>
     <string name="cl_shell_claude">Claude için kabuk</string>
-    <string name="cl_shell_claude_det">Claude’un TV’de herhangi bir komut çalıştırmasına izin verir (adb shell gibi); kullanmıyorsanız kapatın</string>
+    <string name="cl_shell_claude_det">Claude\'un TV\'de herhangi bir komut çalıştırmasına izin verir (bilgisayar başındaki bir teknisyen gibi); kullanmıyorsanız kapatın</string>
     <string name="cl_logins">Claude oturumları</string>
     <string name="cl_ativos">%1$d etkin</string>
     <string name="cl_revogados">iptal edildi</string>

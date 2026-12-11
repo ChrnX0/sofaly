@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Immer erlauben</string>
     <string name="cl_modo_bloquear">Gesperrt</string>
     <string name="cl_acao_mcp_cliente">Neue KI-Anmeldung über das Internet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT und andere, die sich per MCP mit dem Fernseher verbinden (zusätzlich zu PIN oder Google-Konto).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT und andere, die sich per MCP mit dem Fernseher verbinden, so spricht eine KI mit ihm (zusätzlich zur PIN oder zum Google-Konto).</string>
     <string name="cl_acao_mcp_acoes">Von der KI angeforderte Aktionen</string>
     <string name="cl_acao_mcp_acoes_det">Eine App öffnen, Lautstärke, Wecker und andere aus dem festen Katalog.</string>
     <string name="cl_acao_mcp_shell">Erweiterte Befehle der KI</string>
-    <string name="cl_acao_mcp_shell_det">Jeder Befehl auf dem Fernseher, wie adb. Der gefährlichste.</string>
+    <string name="cl_acao_mcp_shell_det">Jeder Befehl am Fernseher, wie ein Techniker am Computer. Der gefährlichste.</string>
     <string name="cl_acao_instalar">Eine App installieren</string>
-    <string name="cl_acao_instalar_det">Vom Panel gesendete APK (zusätzlich zur PIN).</string>
+    <string name="cl_acao_instalar_det">App über das Panel gesendet (zusätzlich zur PIN).</string>
     <string name="cl_acao_remover">Eine App deinstallieren, beenden oder ihre Daten löschen</string>
     <string name="cl_acao_remover_det">Vom Panel (zusätzlich zur PIN).</string>
     <string name="cl_acao_permissoes">Einer App eine Berechtigung oder einen Sonderzugriff geben</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Tailscale-Netzwerk</string>
     <string name="cl_rede_tailscale_det">Panel von deinen Tailscale-Geräten aus, und ihre Liste für Claude</string>
     <string name="cl_shell_claude">Shell für Claude</string>
-    <string name="cl_shell_claude_det">Lässt Claude jeden Befehl auf dem Fernseher ausführen (wie adb shell); ausschalten, wenn ungenutzt</string>
+    <string name="cl_shell_claude_det">Lässt Claude jeden Befehl am Fernseher ausführen (wie ein Techniker am Computer); ausschalten, wenn unbenutzt</string>
     <string name="cl_logins">Claude-Anmeldungen</string>
     <string name="cl_ativos">%1$d aktiv</string>
     <string name="cl_revogados">widerrufen</string>

@@ -21,7 +21,7 @@
     <string name="extras_teclas">A gombtesztelő megnyitása</string>
     <string name="extras_calibracao">A képkalibrációs minták megnyitása</string>
     <string name="extras_acordar_pc">A számítógép felébresztése (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Hiányzik a számítógép MAC-címe (panel vagy adb)</string>
+    <string name="extras_acordar_sem_mac">Hiányzik a számítógép MAC-címe (add meg a panelen)</string>
     <string name="extras_acordar_ok">Csomag elküldve</string>
     <string name="extras_acordar_falhou">Nem sikerült elküldeni</string>
     <string name="extras_ota_pendente">A rendszerfrissítés az időablakra vár</string>

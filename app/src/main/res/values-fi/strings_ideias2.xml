@@ -22,7 +22,7 @@
     <string name="dormir_proprio">oma aikataulu</string>
     <string name="dormir_segue">seuraa oletusta</string>
     <string name="dormir_voltar_padrao">Palauta tämä päivä oletukseen</string>
-    <string name="extras_VER_TELA">Anna Clauden nähdä näyttö (MCP ver_tela; TV näyttää ilmoituksen)</string>
+    <string name="extras_VER_TELA">Anna Clauden nähdä näyttö (TV näyttää ilmoituksen)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Koti</string>
     <string name="casa_sem_config">Määritä Home Assistant puhelinpaneelissa: Asetukset › Koti ja automaatiot, kortti Koti (Home Assistant).</string>

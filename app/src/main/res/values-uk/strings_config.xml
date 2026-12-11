@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Завжди дозволяти</string>
     <string name="cl_modo_bloquear">Заблоковано</string>
     <string name="cl_acao_mcp_cliente">Новий вхід ШІ через інтернет</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT та інші, що підключаються до телевізора через MCP (окрім PIN або облікового запису Google).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT та інші підключаються до ТВ через MCP — так ШІ спілкується з ним (на додачу до PIN або акаунта Google).</string>
     <string name="cl_acao_mcp_acoes">Дії, запитані ШІ</string>
     <string name="cl_acao_mcp_acoes_det">Відкриття застосунку, гучність, будильник та інше із закритого каталогу.</string>
     <string name="cl_acao_mcp_shell">Розширені команди від ШІ</string>
-    <string name="cl_acao_mcp_shell_det">Будь-яка команда на ТВ, як adb. Найнебезпечніша.</string>
+    <string name="cl_acao_mcp_shell_det">Будь-яка команда на ТВ, як у техніка за комп\'ютером. Найнебезпечніше.</string>
     <string name="cl_acao_instalar">Установлення застосунку</string>
-    <string name="cl_acao_instalar_det">APK, надісланий з панелі (окрім PIN).</string>
+    <string name="cl_acao_instalar_det">Застосунок надіслано з панелі (на додачу до PIN).</string>
     <string name="cl_acao_remover">Видалення, зупинка або очищення даних застосунку</string>
     <string name="cl_acao_remover_det">З панелі (окрім PIN).</string>
     <string name="cl_acao_permissoes">Надання застосунку дозволу або спеціального доступу</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Мережа Tailscale</string>
     <string name="cl_rede_tailscale_det">Панель з ваших пристроїв Tailscale та їхній список для Claude</string>
     <string name="cl_shell_claude">Оболонка для Claude</string>
-    <string name="cl_shell_claude_det">Дозволяє Claude виконувати будь-яку команду на телевізорі (як adb shell); вимкніть, якщо не використовуєте</string>
+    <string name="cl_shell_claude_det">Дозволяє Claude виконувати будь-які команди на ТВ (як техніку за комп\'ютером); вимкніть, якщо не користуєтеся</string>
     <string name="cl_logins">Входи Claude</string>
     <string name="cl_ativos">Активних: %1$d</string>
     <string name="cl_revogados">відкликано</string>

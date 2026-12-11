@@ -351,11 +351,11 @@
     <string name="atu_erro">ошибка: %1$s %2$s</string>
     <string name="atu_em_dia">актуально (установлена %1$d, последняя %2$d)</string>
     <string name="atu_sem_tag">В последнем выпуске нет версии в теге</string>
-    <string name="atu_sem_apk">В выпуске %1$d нет APK или SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d без файла приложения или кода проверки</string>
     <string name="atu_sha">Выпуск %1$d: SHA-256 не совпадает, не установлено</string>
-    <string name="atu_ilegivel">Выпуск %1$d: APK не читается</string>
+    <string name="atu_ilegivel">Release %1$d: файл приложения нечитаем</string>
     <string name="atu_pacote">Выпуск %1$d: другой пакет (%2$s)</string>
-    <string name="atu_versao">Выпуск %1$d: версия APK (%2$d) не совпадает с тегом</string>
+    <string name="atu_versao">Release %1$d: версия файла (%2$d) не совпадает с тегом</string>
     <string name="atu_chave">На GitHub есть версия %1$d, но она подписана другим ключом, который этот ТВ не принимает: этот ТВ обновляется с ПК</string>
     <string name="atu_disponivel">версия %1$d готова к установке (установлена %2$d)</string>
     <string name="atu_trocou">версия изменилась после последней проверки</string>

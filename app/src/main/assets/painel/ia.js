@@ -25,7 +25,7 @@
     '"Coloca o último episódio de Round 6 na Netflix."',
     '"Manda um recado na TV: o jantar está pronto."',
     '"Cria um despertador às 6:30 nos dias úteis."',
-    '"Instala este APK: https://..." e "Atualiza o Sofaly."',
+    '"Instala este app: https://..." e "Atualiza o Sofaly."',
     '"Faz um checkup da TV e da internet."',
     '"Põe a TV para dormir." / "Aumenta o volume."',
   ];

@@ -351,11 +351,11 @@
     <string name="atu_erro">galat: %1$s %2$s</string>
     <string name="atu_em_dia">terbaru (terpasang %1$d, terbaru %2$d)</string>
     <string name="atu_sem_tag">Rilis terbaru tidak punya versi di tag-nya</string>
-    <string name="atu_sem_apk">Rilis %1$d tidak punya APK atau SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d tanpa berkas aplikasi atau kode verifikasi</string>
     <string name="atu_sha">Rilis %1$d: SHA-256 tidak cocok, tidak dipasang</string>
-    <string name="atu_ilegivel">Rilis %1$d: APK tidak terbaca</string>
+    <string name="atu_ilegivel">Release %1$d: berkas aplikasi tidak terbaca</string>
     <string name="atu_pacote">Rilis %1$d: paket berbeda (%2$s)</string>
-    <string name="atu_versao">Rilis %1$d: versi APK (%2$d) tidak cocok dengan tag</string>
+    <string name="atu_versao">Release %1$d: versi berkas (%2$d) tidak cocok dengan tag</string>
     <string name="atu_chave">GitHub punya versi %1$d, tetapi ditandatangani dengan kunci lain yang tidak diterima TV ini: TV ini diperbarui dari PC</string>
     <string name="atu_disponivel">versi %1$d siap dipasang (terpasang %2$d)</string>
     <string name="atu_trocou">versi berubah sejak pemeriksaan terakhir</string>

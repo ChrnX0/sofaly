@@ -22,7 +22,7 @@
     <string name="extras_teclas">キーテスターを開く</string>
     <string name="extras_calibracao">画質キャリブレーションのパターンを開く</string>
     <string name="extras_acordar_pc">パソコンを起動（Wake-on-LAN）</string>
-    <string name="extras_acordar_sem_mac">パソコンの MAC アドレスがありません（パネルまたは adb）</string>
+    <string name="extras_acordar_sem_mac">パソコンのMACアドレスがありません（パネルで入力してください）</string>
     <string name="extras_acordar_ok">パケットを送信しました</string>
     <string name="extras_acordar_falhou">送信できませんでした</string>
     <string name="extras_ota_pendente">システムアップデートが時間帯を待っています</string>

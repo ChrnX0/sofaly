@@ -21,7 +21,7 @@
     <string name="extras_teclas">Otevřít tester tlačítek</string>
     <string name="extras_calibracao">Otevřít kalibrační obrazce</string>
     <string name="extras_acordar_pc">Probudit počítač (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Chybí MAC adresa počítače (panel nebo adb)</string>
+    <string name="extras_acordar_sem_mac">Chybí adresa MAC počítače (zadejte ji v panelu)</string>
     <string name="extras_acordar_ok">Paket odeslán</string>
     <string name="extras_acordar_falhou">Nepodařilo se odeslat</string>
     <string name="extras_ota_pendente">Aktualizace systému čeká na okno</string>

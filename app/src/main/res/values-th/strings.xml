@@ -408,11 +408,11 @@
     <string name="atu_erro">ข้อผิดพลาด: %1$s %2$s</string>
     <string name="atu_em_dia">เป็นเวอร์ชันล่าสุด (ติดตั้ง %1$d, ล่าสุด %2$d)</string>
     <string name="atu_sem_tag">Release ล่าสุดไม่มีเวอร์ชันในแท็ก</string>
-    <string name="atu_sem_apk">Release %1$d ไม่มี APK หรือ SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d ไม่มีไฟล์แอปหรือรหัสตรวจสอบ</string>
     <string name="atu_sha">Release %1$d: SHA-256 ไม่ตรงกัน ไม่ได้ติดตั้ง</string>
-    <string name="atu_ilegivel">Release %1$d: อ่าน APK ไม่ได้</string>
+    <string name="atu_ilegivel">Release %1$d: อ่านไฟล์แอปไม่ได้</string>
     <string name="atu_pacote">Release %1$d: แพ็กเกจไม่ตรงกัน (%2$s)</string>
-    <string name="atu_versao">Release %1$d: เวอร์ชัน APK (%2$d) ไม่ตรงกับแท็ก</string>
+    <string name="atu_versao">Release %1$d: เวอร์ชันของไฟล์ (%2$d) ไม่ตรงกับแท็ก</string>
     <string name="atu_chave">GitHub มีเวอร์ชัน %1$d แต่เซ็นด้วยคีย์อื่นที่ทีวีนี้ไม่ยอมรับ: ต้องอัปเดตทีวีนี้จากคอมพิวเตอร์</string>
     <string name="atu_migracao_disponivel">เวอร์ชัน %1$d: พร้อมย้ายทีวีนี้ไปยังแอปใหม่</string>
     <string name="atu_migracao_instalando">กำลังติดตั้งแอปใหม่ (%1$d) จากนั้นแอปใหม่จะดูแลทีวีนี้พร้อมการตั้งค่าทั้งหมด</string>

@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Permite mereu</string>
     <string name="cl_modo_bloquear">Blocat</string>
     <string name="cl_acao_mcp_cliente">Conectare nouă a unei IA prin internet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT și altele care se conectează la TV prin MCP (pe lângă PIN sau contul Google).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT și alții care se conectează la TV prin MCP, felul în care o IA vorbește cu el (pe lângă PIN sau contul Google).</string>
     <string name="cl_acao_mcp_acoes">Acțiuni cerute de IA</string>
     <string name="cl_acao_mcp_acoes_det">Deschiderea unei aplicații, volum, alarmă și altele din catalogul închis.</string>
     <string name="cl_acao_mcp_shell">Comenzi avansate de la IA</string>
-    <string name="cl_acao_mcp_shell_det">Orice comandă pe televizor, ca adb. Cea mai periculoasă.</string>
+    <string name="cl_acao_mcp_shell_det">Orice comandă pe TV, ca un tehnician la computer. Cea mai periculoasă.</string>
     <string name="cl_acao_instalar">Instalarea unei aplicații</string>
-    <string name="cl_acao_instalar_det">APK trimis din panou (pe lângă PIN).</string>
+    <string name="cl_acao_instalar_det">Aplicație trimisă din panou (pe lângă PIN).</string>
     <string name="cl_acao_remover">Dezinstalarea, oprirea sau ștergerea datelor unei aplicații</string>
     <string name="cl_acao_remover_det">Din panou (pe lângă PIN).</string>
     <string name="cl_acao_permissoes">Acordarea unei permisiuni sau a unui acces special unei aplicații</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Rețeaua Tailscale</string>
     <string name="cl_rede_tailscale_det">Panoul de pe dispozitivele dvs. Tailscale și lista lor pentru Claude</string>
     <string name="cl_shell_claude">Shell pentru Claude</string>
-    <string name="cl_shell_claude_det">Îi permite lui Claude să ruleze orice comandă pe TV (ca adb shell); dezactivați dacă nu îl folosiți</string>
+    <string name="cl_shell_claude_det">Lasă Claude să ruleze orice comandă pe TV (ca un tehnician la computer); oprește dacă nu o folosești</string>
     <string name="cl_logins">Conectările Claude</string>
     <string name="cl_ativos">%1$d active</string>
     <string name="cl_revogados">revocate</string>

@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">อนุญาตเสมอ</string>
     <string name="cl_modo_bloquear">บล็อก</string>
     <string name="cl_acao_mcp_cliente">การลงชื่อเข้าใช้ AI ใหม่ผ่านอินเทอร์เน็ต</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT และอื่นๆ ที่เชื่อมต่อกับทีวีผ่าน MCP (นอกเหนือจาก PIN หรือบัญชี Google)</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT และอื่น ๆ ที่เชื่อมต่อทีวีผ่าน MCP ซึ่งเป็นวิธีที่ AI คุยกับทีวี (นอกเหนือจาก PIN หรือบัญชี Google)</string>
     <string name="cl_acao_mcp_acoes">การทำงานที่ AI ขอ</string>
     <string name="cl_acao_mcp_acoes_det">เปิดแอป ระดับเสียง นาฬิกาปลุก และอื่นๆ จากรายการที่กำหนดไว้</string>
     <string name="cl_acao_mcp_shell">คำสั่งขั้นสูงจาก AI</string>
-    <string name="cl_acao_mcp_shell_det">คำสั่งใดก็ได้บนทีวี เหมือน adb อันตรายที่สุด</string>
+    <string name="cl_acao_mcp_shell_det">คำสั่งใดก็ได้บนทีวี เหมือนช่างเทคนิคที่ทำงานบนคอมพิวเตอร์ อันตรายที่สุด</string>
     <string name="cl_acao_instalar">ติดตั้งแอป</string>
-    <string name="cl_acao_instalar_det">APK ที่ส่งจากแผงควบคุม (นอกเหนือจาก PIN)</string>
+    <string name="cl_acao_instalar_det">แอปที่ส่งมาจากแผงควบคุม (นอกเหนือจาก PIN)</string>
     <string name="cl_acao_remover">ถอนการติดตั้ง หยุด หรือล้างข้อมูลของแอป</string>
     <string name="cl_acao_remover_det">จากแผงควบคุม (นอกเหนือจาก PIN)</string>
     <string name="cl_acao_permissoes">ให้สิทธิ์หรือการเข้าถึงพิเศษแก่แอป</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">เครือข่าย Tailscale</string>
     <string name="cl_rede_tailscale_det">แผงควบคุมจากอุปกรณ์ Tailscale ของคุณ และรายชื่ออุปกรณ์สำหรับ Claude</string>
     <string name="cl_shell_claude">เชลล์สำหรับ Claude</string>
-    <string name="cl_shell_claude_det">ให้ Claude เรียกใช้คำสั่งใดก็ได้บนทีวี (เหมือน adb shell) ปิดไว้ถ้าไม่ได้ใช้</string>
+    <string name="cl_shell_claude_det">ให้ Claude รันคำสั่งใดก็ได้บนทีวี (เหมือนช่างเทคนิคบนคอมพิวเตอร์) ปิดไว้หากไม่ได้ใช้</string>
     <string name="cl_logins">การลงชื่อเข้าใช้ของ Claude</string>
     <string name="cl_ativos">ใช้งานอยู่ %1$d</string>
     <string name="cl_revogados">เพิกถอนแล้ว</string>

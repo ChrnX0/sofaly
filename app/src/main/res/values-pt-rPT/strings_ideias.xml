@@ -22,7 +22,7 @@
     <string name="extras_teclas">Abrir o testador de teclas</string>
     <string name="extras_calibracao">Abrir os padrões de calibração da imagem</string>
     <string name="extras_acordar_pc">Acordar o computador (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Falta o MAC do computador (painel ou adb)</string>
+    <string name="extras_acordar_sem_mac">Falta o MAC do computador (indique-o no painel)</string>
     <string name="extras_acordar_ok">Pacote enviado</string>
     <string name="extras_acordar_falhou">Não consegui enviar</string>
     <string name="extras_ota_pendente">Atualização do sistema a esperar a janela</string>

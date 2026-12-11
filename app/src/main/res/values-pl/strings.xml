@@ -351,11 +351,11 @@
     <string name="atu_erro">błąd: %1$s %2$s</string>
     <string name="atu_em_dia">aktualna (zainstalowana %1$d, najnowsza %2$d)</string>
     <string name="atu_sem_tag">Najnowsze wydanie nie ma wersji w tagu</string>
-    <string name="atu_sem_apk">Wydanie %1$d nie ma APK ani SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d bez pliku aplikacji lub kodu weryfikacyjnego</string>
     <string name="atu_sha">Wydanie %1$d: SHA-256 się nie zgadza, nie zainstalowano</string>
-    <string name="atu_ilegivel">Wydanie %1$d: nieczytelny APK</string>
+    <string name="atu_ilegivel">Release %1$d: nieczytelny plik aplikacji</string>
     <string name="atu_pacote">Wydanie %1$d: inny pakiet (%2$s)</string>
-    <string name="atu_versao">Wydanie %1$d: wersja APK (%2$d) nie zgadza się z tagiem</string>
+    <string name="atu_versao">Release %1$d: wersja pliku (%2$d) nie zgadza się z tagiem</string>
     <string name="atu_chave">GitHub ma wersję %1$d, ale podpisaną innym kluczem, którego ten telewizor nie przyjmuje: ten telewizor aktualizuje się z komputera</string>
     <string name="atu_disponivel">wersja %1$d gotowa do instalacji (zainstalowana %2$d)</string>
     <string name="atu_trocou">wersja zmieniła się od ostatniego sprawdzenia</string>

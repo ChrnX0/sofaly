@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Salli aina</string>
     <string name="cl_modo_bloquear">Estetty</string>
     <string name="cl_acao_mcp_cliente">Uusi tekoälykirjautuminen internetin kautta</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT ja muut yhdistävät TV:hen MCP:n kautta (PIN-koodin tai Google-tilin lisäksi).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT ja muut, jotka yhdistyvät televisioon MCP:llä, eli tavalla, jolla tekoäly puhuu sille (PIN-koodin tai Google-tilin lisäksi).</string>
     <string name="cl_acao_mcp_acoes">Tekoälyn pyytämät toiminnot</string>
     <string name="cl_acao_mcp_acoes_det">Sovelluksen avaaminen, äänenvoimakkuus, herätys ja muut suljetusta luettelosta.</string>
     <string name="cl_acao_mcp_shell">Tekoälyn laajennetut komennot</string>
-    <string name="cl_acao_mcp_shell_det">Mikä tahansa komento TV:ssä, kuten adb. Vaarallisin.</string>
+    <string name="cl_acao_mcp_shell_det">Mikä tahansa komento televisiossa, kuin tekninen asiantuntija tietokoneella. Vaarallisin.</string>
     <string name="cl_acao_instalar">Sovelluksen asentaminen</string>
-    <string name="cl_acao_instalar_det">Paneelista lähetetty APK (PIN-koodin lisäksi).</string>
+    <string name="cl_acao_instalar_det">Paneelista lähetetty sovellus (PIN-koodin lisäksi).</string>
     <string name="cl_acao_remover">Sovelluksen poistaminen, pysäyttäminen tai tietojen tyhjentäminen</string>
     <string name="cl_acao_remover_det">Paneelista (PIN-koodin lisäksi).</string>
     <string name="cl_acao_permissoes">Käyttöoikeuden tai erityiskäytön myöntäminen sovellukselle</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Tailscale-verkko</string>
     <string name="cl_rede_tailscale_det">Paneeli Tailscale-laitteistasi, ja niiden luettelo Claudelle</string>
     <string name="cl_shell_claude">Komentotulkki Claudelle</string>
-    <string name="cl_shell_claude_det">Antaa Clauden suorittaa minkä tahansa komennon TV:ssä (kuten adb shell); kytke pois, jos ei käytössä</string>
+    <string name="cl_shell_claude_det">Antaa Claudelle luvan ajaa mitä tahansa komentoja televisiossa (kuin tekninen asiantuntija tietokoneella); sammuta, jos et käytä</string>
     <string name="cl_logins">Clauden kirjautumiset</string>
     <string name="cl_ativos">%1$d aktiivista</string>
     <string name="cl_revogados">peruttu</string>

@@ -22,7 +22,7 @@
     <string name="dormir_proprio">eget skema</string>
     <string name="dormir_segue">følger standard</string>
     <string name="dormir_voltar_padrao">Nulstil denne dag til standard</string>
-    <string name="extras_VER_TELA">Lad Claude se skærmen (MCP ver_tela; tv\'et viser en besked)</string>
+    <string name="extras_VER_TELA">Lad Claude se skærmen (tv\'et viser en besked)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Hjem</string>
     <string name="casa_sem_config">Opsæt Home Assistant i telefonpanelet: Indstillinger › Hjem og automatiseringer, kortet Hjem (Home Assistant).</string>

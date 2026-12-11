@@ -23,7 +23,7 @@
     <string name="dormir_proprio">eigener Zeitplan</string>
     <string name="dormir_segue">folgt dem Standard</string>
     <string name="dormir_voltar_padrao">Diesen Tag auf Standard zurücksetzen</string>
-    <string name="extras_VER_TELA">Claude den Bildschirm sehen lassen (MCP ver_tela; der Fernseher zeigt einen Hinweis)</string>
+    <string name="extras_VER_TELA">Claude den Bildschirm sehen lassen (der Fernseher zeigt einen Hinweis)</string>
     <string name="casa_titulo">Zuhause</string>
     <string name="casa_sem_config">Richte Home Assistant im Handy-Panel ein: Einstellungen › Zuhause und Automationen, Karte Zuhause (Home Assistant).</string>
     <string name="casa_carregando">Geräte werden geladen …</string>

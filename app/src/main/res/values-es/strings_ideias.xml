@@ -22,7 +22,7 @@
     <string name="extras_teclas">Abrir el probador de teclas</string>
     <string name="extras_calibracao">Abrir los patrones de calibración de imagen</string>
     <string name="extras_acordar_pc">Despertar la computadora (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Falta la MAC de la computadora (panel o adb)</string>
+    <string name="extras_acordar_sem_mac">Falta la MAC del ordenador (indícala en el panel)</string>
     <string name="extras_acordar_ok">Paquete enviado</string>
     <string name="extras_acordar_falhou">No se pudo enviar</string>
     <string name="extras_ota_pendente">Actualización del sistema esperando su horario</string>

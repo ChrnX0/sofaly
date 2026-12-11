@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Zawsze zezwalaj</string>
     <string name="cl_modo_bloquear">Zablokowane</string>
     <string name="cl_acao_mcp_cliente">Nowe logowanie AI przez internet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT i inne łączące się z telewizorem przez MCP (oprócz PIN-u lub konta Google).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT i inni łączący się z telewizorem przez MCP, czyli tak, jak AI z nim rozmawia (oprócz PIN-u lub konta Google).</string>
     <string name="cl_acao_mcp_acoes">Działania zlecane przez AI</string>
     <string name="cl_acao_mcp_acoes_det">Otwarcie aplikacji, głośność, budzik i inne z zamkniętego katalogu.</string>
     <string name="cl_acao_mcp_shell">Zaawansowane polecenia od AI</string>
-    <string name="cl_acao_mcp_shell_det">Dowolne polecenie na telewizorze, jak adb. Najbardziej niebezpieczne.</string>
+    <string name="cl_acao_mcp_shell_det">Dowolne polecenie na telewizorze, jak technik przy komputerze. Najbardziej niebezpieczne.</string>
     <string name="cl_acao_instalar">Instalacja aplikacji</string>
-    <string name="cl_acao_instalar_det">APK wysłany z panelu (oprócz PIN-u).</string>
+    <string name="cl_acao_instalar_det">Aplikacja wysłana z panelu (oprócz PIN-u).</string>
     <string name="cl_acao_remover">Odinstalowanie, zatrzymanie lub wyczyszczenie danych aplikacji</string>
     <string name="cl_acao_remover_det">Z panelu (oprócz PIN-u).</string>
     <string name="cl_acao_permissoes">Przyznanie aplikacji uprawnienia lub specjalnego dostępu</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Sieć Tailscale</string>
     <string name="cl_rede_tailscale_det">Panel z Twoich urządzeń Tailscale i ich lista dla Claude</string>
     <string name="cl_shell_claude">Powłoka dla Claude</string>
-    <string name="cl_shell_claude_det">Pozwala Claude uruchamiać dowolne polecenie na telewizorze (jak adb shell); wyłącz, jeśli nieużywane</string>
+    <string name="cl_shell_claude_det">Pozwala Claude wykonywać dowolne polecenia na telewizorze (jak technik przy komputerze); wyłącz, jeśli nieużywane</string>
     <string name="cl_logins">Logowania Claude</string>
     <string name="cl_ativos">aktywne: %1$d</string>
     <string name="cl_revogados">cofnięte</string>

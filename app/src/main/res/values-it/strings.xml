@@ -351,11 +351,11 @@
     <string name="atu_erro">errore: %1$s %2$s</string>
     <string name="atu_em_dia">aggiornato (installata %1$d, ultima %2$d)</string>
     <string name="atu_sem_tag">L’ultima release non ha la versione nel tag</string>
-    <string name="atu_sem_apk">La release %1$d non ha APK né SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d senza il file dell\'app o il codice di verifica</string>
     <string name="atu_sha">Release %1$d: lo SHA-256 non corrisponde, non installata</string>
-    <string name="atu_ilegivel">Release %1$d: APK illeggibile</string>
+    <string name="atu_ilegivel">Release %1$d: file dell\'app illeggibile</string>
     <string name="atu_pacote">Release %1$d: pacchetto diverso (%2$s)</string>
-    <string name="atu_versao">Release %1$d: la versione dell’APK (%2$d) non corrisponde al tag</string>
+    <string name="atu_versao">Release %1$d: la versione del file (%2$d) non corrisponde al tag</string>
     <string name="atu_chave">GitHub ha la versione %1$d, ma è firmata con un’altra chiave che questa TV non accetta: questa TV si aggiorna da un PC</string>
     <string name="atu_disponivel">versione %1$d pronta da installare (installata %2$d)</string>
     <string name="atu_trocou">la versione è cambiata dall’ultimo controllo</string>

@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Πάντα να επιτρέπεται</string>
     <string name="cl_modo_bloquear">Αποκλεισμένο</string>
     <string name="cl_acao_mcp_cliente">Νέα σύνδεση AI μέσω internet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT και άλλα που συνδέονται στην τηλεόραση μέσω MCP (πέρα από το PIN ή τον λογαριασμό Google).</string>
+    <string name="cl_acao_mcp_cliente_det">Το Claude, το ChatGPT και άλλοι που συνδέονται στην τηλεόραση μέσω MCP, τον τρόπο που μια ΤΝ μιλάει μαζί της (εκτός από το PIN ή τον λογαριασμό Google).</string>
     <string name="cl_acao_mcp_acoes">Ενέργειες που ζητά το AI</string>
     <string name="cl_acao_mcp_acoes_det">Άνοιγμα εφαρμογής, ένταση, ξυπνητήρι και άλλα από τον κλειστό κατάλογο.</string>
     <string name="cl_acao_mcp_shell">Προηγμένες εντολές από AI</string>
-    <string name="cl_acao_mcp_shell_det">Οποιαδήποτε εντολή στην τηλεόραση, όπως adb. Η πιο επικίνδυνη.</string>
+    <string name="cl_acao_mcp_shell_det">Οποιαδήποτε εντολή στην τηλεόραση, όπως ένας τεχνικός σε υπολογιστή. Η πιο επικίνδυνη.</string>
     <string name="cl_acao_instalar">Εγκατάσταση εφαρμογής</string>
-    <string name="cl_acao_instalar_det">APK που στάλθηκε από τον πίνακα (πέρα από το PIN).</string>
+    <string name="cl_acao_instalar_det">Εφαρμογή που στάλθηκε από τον πίνακα (εκτός από το PIN).</string>
     <string name="cl_acao_remover">Απεγκατάσταση, διακοπή ή καθαρισμός δεδομένων εφαρμογής</string>
     <string name="cl_acao_remover_det">Από τον πίνακα (πέρα από το PIN).</string>
     <string name="cl_acao_permissoes">Παραχώρηση άδειας ή ειδικής πρόσβασης σε εφαρμογή</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Δίκτυο Tailscale</string>
     <string name="cl_rede_tailscale_det">Πίνακας από τις συσκευές Tailscale σας, και η λίστα τους για το Claude</string>
     <string name="cl_shell_claude">Shell για το Claude</string>
-    <string name="cl_shell_claude_det">Επιτρέπει στο Claude να εκτελεί οποιαδήποτε εντολή στην τηλεόραση (όπως adb shell)· απενεργοποιήστε αν δεν χρησιμοποιείται</string>
+    <string name="cl_shell_claude_det">Αφήνει το Claude να τρέχει οποιαδήποτε εντολή στην τηλεόραση (όπως ένας τεχνικός σε υπολογιστή). Απενεργοποιήστε το αν δεν το χρησιμοποιείτε</string>
     <string name="cl_logins">Συνδέσεις Claude</string>
     <string name="cl_ativos">%1$d ενεργές</string>
     <string name="cl_revogados">ανακλήθηκαν</string>

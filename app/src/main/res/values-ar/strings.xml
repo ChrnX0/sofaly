@@ -351,11 +351,11 @@
     <string name="atu_erro">خطأ: %1$s %2$s</string>
     <string name="atu_em_dia">محدّث (المثبّت %1$d، الأحدث %2$d)</string>
     <string name="atu_sem_tag">آخر إصدار لا يحمل رقم إصدار في الوسم</string>
-    <string name="atu_sem_apk">الإصدار %1$d بلا APK أو SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d بلا ملف التطبيق أو رمز التحقق</string>
     <string name="atu_sha">الإصدار %1$d: SHA-256 غير مطابق، لم يُثبّت</string>
-    <string name="atu_ilegivel">الإصدار %1$d: ملف APK غير مقروء</string>
+    <string name="atu_ilegivel">Release %1$d: ملف التطبيق غير قابل للقراءة</string>
     <string name="atu_pacote">الإصدار %1$d: حزمة مختلفة (%2$s)</string>
-    <string name="atu_versao">الإصدار %1$d: إصدار APK (%2$d) لا يطابق الوسم</string>
+    <string name="atu_versao">Release %1$d: إصدار الملف (%2$d) لا يطابق الوسم</string>
     <string name="atu_chave">في GitHub الإصدار %1$d، لكنه موقّع بمفتاح آخر لا يقبله هذا التلفزيون: هذا التلفزيون يُحدَّث من كمبيوتر</string>
     <string name="atu_disponivel">الإصدار %1$d جاهز للتثبيت (المثبّت %2$d)</string>
     <string name="atu_trocou">تغيّر الإصدار منذ آخر فحص</string>

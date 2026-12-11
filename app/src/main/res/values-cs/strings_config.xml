@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Vždy povolit</string>
     <string name="cl_modo_bloquear">Blokováno</string>
     <string name="cl_acao_mcp_cliente">Nové přihlášení AI přes internet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT a další se připojují k televizoru přes MCP (kromě PINu nebo účtu Google).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT a další se k televizi připojují přes MCP, tedy tak, jak s ní AI komunikuje (kromě PINu nebo účtu Google).</string>
     <string name="cl_acao_mcp_acoes">Akce požadované AI</string>
     <string name="cl_acao_mcp_acoes_det">Otevření aplikace, hlasitost, budík a další z uzavřeného katalogu.</string>
     <string name="cl_acao_mcp_shell">Pokročilé příkazy od AI</string>
-    <string name="cl_acao_mcp_shell_det">Jakýkoli příkaz v televizoru, jako adb. Nejnebezpečnější.</string>
+    <string name="cl_acao_mcp_shell_det">Jakýkoli příkaz na televizi, jako technik u počítače. Nejnebezpečnější.</string>
     <string name="cl_acao_instalar">Instalace aplikace</string>
-    <string name="cl_acao_instalar_det">APK poslaný z panelu (kromě PINu).</string>
+    <string name="cl_acao_instalar_det">Aplikace odeslaná z panelu (kromě PINu).</string>
     <string name="cl_acao_remover">Odinstalace, zastavení nebo vymazání dat aplikace</string>
     <string name="cl_acao_remover_det">Z panelu (kromě PINu).</string>
     <string name="cl_acao_permissoes">Udělení oprávnění nebo zvláštního přístupu aplikaci</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Síť Tailscale</string>
     <string name="cl_rede_tailscale_det">Panel z vašich zařízení Tailscale a jejich seznam pro Clauda</string>
     <string name="cl_shell_claude">Shell pro Clauda</string>
-    <string name="cl_shell_claude_det">Umožní Claudovi spustit na televizoru jakýkoli příkaz (jako adb shell); vypněte, pokud ho nepoužíváte</string>
+    <string name="cl_shell_claude_det">Nechá Clauda spouštět libovolné příkazy na televizi (jako technik u počítače); vypněte, pokud nepoužíváte</string>
     <string name="cl_logins">Přihlášení Clauda</string>
     <string name="cl_ativos">aktivní: %1$d</string>
     <string name="cl_revogados">odvoláno</string>

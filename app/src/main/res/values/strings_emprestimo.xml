@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Lend system powers</string>
     <string name="emp_titulo">Lend the shell to other apps (Shizuku)</string>
-    <string name="emp_titulo_det">Apps made for Shizuku work without installing it. Each app asks on the TV, with the PIN, the first time.</string>
+    <string name="emp_titulo_det">Apps made for Shizuku (an advanced-access service for other apps) work without installing it. Each app asks on the TV, with the PIN, the first time.</string>
     <string name="emp_modo_desligado">Off</string>
     <string name="emp_modo_sob_demanda">When an app needs it</string>
     <string name="emp_modo_sempre">Always on</string>

@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Lainaa järjestelmävaltuuksia</string>
     <string name="emp_titulo">Lainaa komentotulkkia muille sovelluksille (Shizuku)</string>
-    <string name="emp_titulo_det">Shizukua varten tehdyt sovellukset toimivat asentamatta sitä. Jokainen sovellus kysyy TV:ssä PIN-koodin kanssa ensimmäisellä kerralla.</string>
+    <string name="emp_titulo_det">Shizukulle tehdyt sovellukset (edistyneen käyttöoikeuden palvelu muille sovelluksille) toimivat ilman sen asentamista. Jokainen sovellus kysyy televisiossa PIN-koodilla ensimmäisellä kerralla.</string>
     <string name="emp_modo_desligado">Pois</string>
     <string name="emp_modo_sob_demanda">Kun sovellus tarvitsee sitä</string>
     <string name="emp_modo_sempre">Aina päällä</string>

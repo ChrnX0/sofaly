@@ -408,11 +408,11 @@
     <string name="atu_erro">σφάλμα: %1$s %2$s</string>
     <string name="atu_em_dia">ενημερωμένο (εγκατεστημένη %1$d, τελευταία %2$d)</string>
     <string name="atu_sem_tag">Το τελευταίο Release δεν έχει έκδοση στην ετικέτα του</string>
-    <string name="atu_sem_apk">Το Release %1$d δεν έχει APK ή SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d χωρίς αρχείο εφαρμογής ή κωδικό επαλήθευσης</string>
     <string name="atu_sha">Release %1$d: το SHA-256 δεν ταιριάζει, δεν εγκαταστάθηκε</string>
-    <string name="atu_ilegivel">Release %1$d: μη αναγνώσιμο APK</string>
+    <string name="atu_ilegivel">Release %1$d: το αρχείο της εφαρμογής δεν διαβάζεται</string>
     <string name="atu_pacote">Release %1$d: διαφορετικό πακέτο (%2$s)</string>
-    <string name="atu_versao">Release %1$d: η έκδοση του APK (%2$d) δεν ταιριάζει με την ετικέτα</string>
+    <string name="atu_versao">Release %1$d: η έκδοση του αρχείου (%2$d) δεν ταιριάζει με την ετικέτα</string>
     <string name="atu_chave">Το GitHub έχει την έκδοση %1$d, αλλά είναι υπογεγραμμένη με άλλο κλειδί που αυτή η τηλεόραση δεν δέχεται: αυτή η τηλεόραση ενημερώνεται από υπολογιστή</string>
     <string name="atu_migracao_disponivel">έκδοση %1$d: έτοιμη να μεταφέρει αυτή την τηλεόραση στη νέα εφαρμογή</string>
     <string name="atu_migracao_instalando">εγκατάσταση της νέας εφαρμογής (%1$d)· μετά αναλαμβάνει αυτή την τηλεόραση με όλες τις ρυθμίσεις</string>

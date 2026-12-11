@@ -408,11 +408,11 @@
     <string name="atu_erro">error: %1$s %2$s</string>
     <string name="atu_em_dia">up to date (installed %1$d, latest %2$d)</string>
     <string name="atu_sem_tag">The latest Release has no version in its tag</string>
-    <string name="atu_sem_apk">Release %1$d has no APK or SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d has no app file or checksum</string>
     <string name="atu_sha">Release %1$d: SHA-256 does not match, not installed</string>
-    <string name="atu_ilegivel">Release %1$d: unreadable APK</string>
+    <string name="atu_ilegivel">Release %1$d: unreadable app file</string>
     <string name="atu_pacote">Release %1$d: different package (%2$s)</string>
-    <string name="atu_versao">Release %1$d: APK version (%2$d) does not match the tag</string>
+    <string name="atu_versao">Release %1$d: file version (%2$d) does not match the tag</string>
     <string name="atu_chave">GitHub has version %1$d, but it is signed with another key this TV does not accept: this TV is updated from a PC</string>
     <string name="atu_migracao_disponivel">version %1$d: ready to move this TV to the new app</string>
     <string name="atu_migracao_instalando">installing the new app (%1$d); it then takes over this TV with all settings</string>

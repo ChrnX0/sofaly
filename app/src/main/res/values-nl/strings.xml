@@ -408,11 +408,11 @@
     <string name="atu_erro">fout: %1$s %2$s</string>
     <string name="atu_em_dia">bijgewerkt (geïnstalleerd %1$d, nieuwste %2$d)</string>
     <string name="atu_sem_tag">De laatste Release heeft geen versie in de tag</string>
-    <string name="atu_sem_apk">Release %1$d heeft geen APK of SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d zonder app-bestand of controlecode</string>
     <string name="atu_sha">Release %1$d: SHA-256 klopt niet, niet geïnstalleerd</string>
-    <string name="atu_ilegivel">Release %1$d: onleesbare APK</string>
+    <string name="atu_ilegivel">Release %1$d: app-bestand onleesbaar</string>
     <string name="atu_pacote">Release %1$d: ander pakket (%2$s)</string>
-    <string name="atu_versao">Release %1$d: APK-versie (%2$d) komt niet overeen met de tag</string>
+    <string name="atu_versao">Release %1$d: bestandsversie (%2$d) komt niet overeen met de tag</string>
     <string name="atu_chave">GitHub heeft versie %1$d, maar die is ondertekend met een andere sleutel die deze tv niet accepteert: deze tv wordt via een pc bijgewerkt</string>
     <string name="atu_migracao_disponivel">versie %1$d: klaar om deze tv naar de nieuwe app te verhuizen</string>
     <string name="atu_migracao_instalando">de nieuwe app (%1$d) wordt geïnstalleerd; daarna neemt hij deze tv over met alle instellingen</string>

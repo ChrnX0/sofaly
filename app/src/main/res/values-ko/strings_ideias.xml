@@ -22,7 +22,7 @@
     <string name="extras_teclas">키 테스터 열기</string>
     <string name="extras_calibracao">화면 보정 패턴 열기</string>
     <string name="extras_acordar_pc">컴퓨터 깨우기(Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">컴퓨터의 MAC 주소가 없습니다(패널 또는 adb)</string>
+    <string name="extras_acordar_sem_mac">컴퓨터의 MAC 주소가 없습니다 (패널에서 입력하세요)</string>
     <string name="extras_acordar_ok">패킷을 보냈습니다</string>
     <string name="extras_acordar_falhou">보낼 수 없습니다</string>
     <string name="extras_ota_pendente">시스템 업데이트가 시간대를 기다리는 중</string>

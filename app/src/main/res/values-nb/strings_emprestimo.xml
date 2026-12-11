@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Lån ut systemkrefter</string>
     <string name="emp_titulo">Lån ut skallet til andre apper (Shizuku)</string>
-    <string name="emp_titulo_det">Apper laget for Shizuku virker uten å installere det. Hver app spør på TV-en, med PIN-koden, første gang.</string>
+    <string name="emp_titulo_det">Apper laget for Shizuku (en tjeneste for avansert tilgang for andre apper) fungerer uten å installere den. Hver app spør første gang på TV-en med PIN-koden.</string>
     <string name="emp_modo_desligado">Av</string>
     <string name="emp_modo_sob_demanda">Når en app trenger det</string>
     <string name="emp_modo_sempre">Alltid på</string>

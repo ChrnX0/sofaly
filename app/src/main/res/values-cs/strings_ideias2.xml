@@ -22,7 +22,7 @@
     <string name="dormir_proprio">vlastní rozvrh</string>
     <string name="dormir_segue">podle výchozího</string>
     <string name="dormir_voltar_padrao">Vrátit tento den na výchozí</string>
-    <string name="extras_VER_TELA">Nechat Clauda vidět obrazovku (MCP ver_tela; televizor zobrazí oznámení)</string>
+    <string name="extras_VER_TELA">Nechat Clauda vidět obrazovku (televizor zobrazí oznámení)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Domácnost</string>
     <string name="casa_sem_config">Nastavte Home Assistant v telefonním panelu: Nastavení › Domácnost a automatizace, karta Domov (Home Assistant).</string>

@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Udlån systemkræfter</string>
     <string name="emp_titulo">Udlån shell til andre apps (Shizuku)</string>
-    <string name="emp_titulo_det">Apps lavet til Shizuku virker uden at installere det. Hver app spørger på tv\'et, med PIN-koden, første gang.</string>
+    <string name="emp_titulo_det">Apps lavet til Shizuku (en tjeneste med avanceret adgang til andre apps) virker uden at installere den. Hver app spørger første gang på tv\'et med PIN-koden.</string>
     <string name="emp_modo_desligado">Fra</string>
     <string name="emp_modo_sob_demanda">Når en app har brug for det</string>
     <string name="emp_modo_sempre">Altid til</string>

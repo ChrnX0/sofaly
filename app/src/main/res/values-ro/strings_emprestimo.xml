@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Împrumută puterile sistemului</string>
     <string name="emp_titulo">Împrumută shellul altor aplicații (Shizuku)</string>
-    <string name="emp_titulo_det">Aplicațiile făcute pentru Shizuku funcționează fără a-l instala. Fiecare aplicație întreabă pe TV, cu PIN-ul, prima dată.</string>
+    <string name="emp_titulo_det">Aplicațiile făcute pentru Shizuku (un serviciu de acces avansat pentru alte aplicații) funcționează fără să-l instalezi. Fiecare aplicație cere pe TV, cu PIN, prima dată.</string>
     <string name="emp_modo_desligado">Dezactivat</string>
     <string name="emp_modo_sob_demanda">Când o aplicație are nevoie</string>
     <string name="emp_modo_sempre">Mereu activ</string>

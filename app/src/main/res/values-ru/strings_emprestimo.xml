@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Одолжить системные права</string>
     <string name="emp_titulo">Одолжить оболочку другим приложениям (Shizuku)</string>
-    <string name="emp_titulo_det">Приложения для Shizuku работают без его установки. Каждое приложение в первый раз спрашивает на телевизоре, с PIN-кодом.</string>
+    <string name="emp_titulo_det">Приложения, созданные для Shizuku (службы расширенного доступа для других приложений), работают без его установки. Каждое приложение запрашивает доступ на ТВ с PIN-кодом при первом запуске.</string>
     <string name="emp_modo_desligado">Выключено</string>
     <string name="emp_modo_sob_demanda">Когда это нужно приложению</string>
     <string name="emp_modo_sempre">Всегда включено</string>

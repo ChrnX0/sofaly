@@ -22,7 +22,7 @@
     <string name="dormir_proprio">lịch riêng</string>
     <string name="dormir_segue">theo mặc định</string>
     <string name="dormir_voltar_padrao">Đặt lại ngày này về mặc định</string>
-    <string name="extras_VER_TELA">Cho Claude xem màn hình (MCP ver_tela; TV hiện thông báo)</string>
+    <string name="extras_VER_TELA">Cho Claude xem màn hình (TV hiện thông báo)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Nhà</string>
     <string name="casa_sem_config">Thiết lập Home Assistant trong bảng điều khiển trên điện thoại: Cài đặt › Nhà và tự động hóa, thẻ Nhà (Home Assistant).</string>

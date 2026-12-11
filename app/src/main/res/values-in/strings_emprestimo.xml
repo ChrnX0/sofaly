@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Pinjamkan hak sistem</string>
     <string name="emp_titulo">Pinjamkan shell ke aplikasi lain (Shizuku)</string>
-    <string name="emp_titulo_det">Aplikasi yang dibuat untuk Shizuku berjalan tanpa memasangnya. Setiap aplikasi meminta di TV, dengan PIN, pada kali pertama.</string>
+    <string name="emp_titulo_det">Aplikasi yang dibuat untuk Shizuku (layanan akses lanjutan untuk aplikasi lain) berfungsi tanpa memasangnya. Setiap aplikasi meminta izin di TV dengan PIN saat pertama kali.</string>
     <string name="emp_modo_desligado">Mati</string>
     <string name="emp_modo_sob_demanda">Saat aplikasi membutuhkannya</string>
     <string name="emp_modo_sempre">Selalu aktif</string>
