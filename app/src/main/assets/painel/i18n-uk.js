@@ -1,5 +1,12 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не турбувати під час фільмів: звичайні сповіщення чекають і повертаються підсумком (будильник, дверний дзвінок і сповіщення безпеки показуються завжди)",
+"Só se":"Лише якщо",
+"Alguém em casa":"Хтось удома",
+"Depois do pôr do sol":"Після заходу сонця",
+"Dia útil":"Робочий день",
+"Qualquer perfil":"Будь-який профіль",
+"Perfil":"Профіль",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Усі позначені умови мають виконуватися разом. Без позначок запускається завжди.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"Щоб розповідати й про те, як минули ремонти, дайте відповідь «Так» на телевізорі, у розділі Налаштування › Система › Що знає Sofy › Допомагати іншим домівкам.",
 "Como funciona":"Як це працює",
 "O que vai":"Що надсилається",

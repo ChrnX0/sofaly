@@ -1,5 +1,12 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
+"Só se":"Chỉ khi",
+"Alguém em casa":"Có người ở nhà",
+"Depois do pôr do sol":"Sau khi mặt trời lặn",
+"Dia útil":"Ngày làm việc",
+"Qualquer perfil":"Mọi hồ sơ",
+"Perfil":"Hồ sơ",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Mọi điều kiện đã chọn phải đúng cùng lúc. Không chọn gì thì luôn chạy.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"Để chia sẻ cả việc sửa chữa diễn ra thế nào, hãy trả lời Có trên TV, trong Cài đặt › Hệ thống › Sofy biết gì › Giúp các nhà khác.",
 "Como funciona":"Cách hoạt động",
 "O que vai":"Những gì được gửi",

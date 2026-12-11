@@ -1,5 +1,12 @@
 // Painel em de (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nicht stören bei Filmen: gewöhnliche Hinweise warten und kommen als Zusammenfassung zurück (Wecker, Klingel und Sicherheitsmeldungen erscheinen immer)",
+"Só se":"Nur wenn",
+"Alguém em casa":"Jemand ist zu Hause",
+"Depois do pôr do sol":"Nach Sonnenuntergang",
+"Dia útil":"Werktag",
+"Qualquer perfil":"Jedes Profil",
+"Perfil":"Profil",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Alle angehakten gelten zusammen. Ohne Haken läuft es immer.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"Damit auch erzählt wird, wie die Reparaturen liefen, antworten Sie am Fernseher mit Ja, unter Einstellungen › System › Was Sofy weiß › Anderen Zuhause helfen.",
 "Como funciona":"So funktioniert es",
 "O que vai":"Was gesendet wird",

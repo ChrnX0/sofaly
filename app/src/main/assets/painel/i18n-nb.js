@@ -1,5 +1,12 @@
 // Painel em nb (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ikke forstyrr under film: vanlige varsler venter og kommer tilbake i en oppsummering (alarm, dørklokke og sikkerhetsvarsler vises alltid)",
+"Só se":"Bare hvis",
+"Alguém em casa":"Noen er hjemme",
+"Depois do pôr do sol":"Etter solnedgang",
+"Dia útil":"Hverdag",
+"Qualquer perfil":"Hvilken som helst profil",
+"Perfil":"Profil",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Alle avkryssede gjelder samtidig. Uten noen kjører den alltid.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"For også å fortelle hvordan reparasjonene gikk, svar Ja på tv-en, i Innstillinger › System › Hva Sofy vet › Hjelp andre hjem.",
 "Como funciona":"Slik virker det",
 "O que vai":"Hva som sendes",

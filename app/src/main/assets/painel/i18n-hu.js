@@ -1,5 +1,12 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ne zavarjanak filmnézés közben: a szokásos értesítések várnak, és összefoglalóban térnek vissza (az ébresztő, a csengő és a biztonsági riasztások mindig megjelennek)",
+"Só se":"Csak ha",
+"Alguém em casa":"Valaki otthon van",
+"Depois do pôr do sol":"Napnyugta után",
+"Dia útil":"Munkanap",
+"Qualquer perfil":"Bármelyik profil",
+"Perfil":"Profil",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Az összes bejelölt feltételnek egyszerre kell teljesülnie. Jelölés nélkül mindig lefut.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"Ha azt is el szeretnéd mondani, hogyan sikerültek a javítások, válaszolj Igent a tévén, itt: Beállítások › Rendszer › Amit Sofy tud › Segíts más otthonoknak.",
 "Como funciona":"Hogyan működik",
 "O que vai":"Mi kerül elküldésre",

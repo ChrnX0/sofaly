@@ -1,5 +1,12 @@
 // Painel em id (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Jangan ganggu saat film: pemberitahuan biasa menunggu dan kembali dalam ringkasan (alarm, bel pintu, dan peringatan keamanan selalu tampil)",
+"Só se":"Hanya jika",
+"Alguém em casa":"Ada orang di rumah",
+"Depois do pôr do sol":"Setelah matahari terbenam",
+"Dia útil":"Hari kerja",
+"Qualquer perfil":"Profil apa saja",
+"Perfil":"Profil",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Semua yang dicentang harus terpenuhi bersamaan. Tanpa centang, selalu berjalan.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"Untuk juga menceritakan bagaimana perbaikan berjalan, jawab Ya di TV, di Setelan › Sistem › Yang Sofy ketahui › Bantu rumah lain.",
 "Como funciona":"Cara kerjanya",
 "O que vai":"Yang dikirim",

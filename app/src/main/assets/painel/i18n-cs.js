@@ -1,5 +1,12 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nerušit během filmu: běžná upozornění počkají a vrátí se v souhrnu (budík, zvonek a bezpečnostní upozornění se zobrazí vždy)",
+"Só se":"Jen když",
+"Alguém em casa":"Někdo je doma",
+"Depois do pôr do sol":"Po západu slunce",
+"Dia útil":"Pracovní den",
+"Qualquer perfil":"Jakýkoli profil",
+"Perfil":"Profil",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Všechny zaškrtnuté podmínky musí platit zároveň. Bez zaškrtnutí běží vždy.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"Aby se sdílelo i to, jak dopadly opravy, odpovězte Ano na televizi, v Nastavení › Systém › Co Sofy ví › Pomáhat jiným domácnostem.",
 "Como funciona":"Jak to funguje",
 "O que vai":"Co se posílá",

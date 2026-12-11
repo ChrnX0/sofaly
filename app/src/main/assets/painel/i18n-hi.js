@@ -1,5 +1,12 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"फ़िल्म के दौरान परेशान न करें: सामान्य सूचनाएँ रुकी रहती हैं और सारांश में लौटती हैं (अलार्म, डोरबेल और सुरक्षा अलर्ट हमेशा दिखते हैं)",
+"Só se":"केवल तब जब",
+"Alguém em casa":"घर में कोई है",
+"Depois do pôr do sol":"सूर्यास्त के बाद",
+"Dia útil":"कार्यदिवस",
+"Qualquer perfil":"कोई भी प्रोफ़ाइल",
+"Perfil":"प्रोफ़ाइल",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"चुनी गई सभी शर्तें एक साथ सही होनी चाहिए। कोई न चुनें तो यह हमेशा चलता है।",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"मरम्मत कैसी रही यह भी बताने के लिए टीवी पर हाँ चुनें, सेटिंग्स › सिस्टम › Sofy क्या जानती है › दूसरे घरों की मदद में।",
 "Como funciona":"यह कैसे काम करता है",
 "O que vai":"क्या भेजा जाता है",

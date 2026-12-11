@@ -1,5 +1,12 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"映画の間は通知を控える：通常の通知は待機し、あとでまとめて表示されます（アラーム、ドアベル、防犯アラートは常に表示）",
+"Só se":"次の場合のみ",
+"Alguém em casa":"誰かが家にいる",
+"Depois do pôr do sol":"日没後",
+"Dia útil":"平日",
+"Qualquer perfil":"どのプロファイルでも",
+"Perfil":"プロファイル",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"チェックした条件がすべて同時に成り立つときだけ動きます。何もなければ常に動きます。",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"修理の結果も伝えるには、テレビで「はい」と答えてください。場所: 設定 › システム › Sofy が知っていること › ほかの家を手伝う。",
 "Como funciona":"仕組み",
 "O que vai":"送られるもの",

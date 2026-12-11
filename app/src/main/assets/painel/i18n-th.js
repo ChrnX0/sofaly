@@ -1,5 +1,12 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"ห้ามรบกวนระหว่างดูหนัง: การแจ้งเตือนทั่วไปจะรอและกลับมาเป็นสรุป (นาฬิกาปลุก กริ่งประตู และการแจ้งเตือนความปลอดภัยจะแสดงเสมอ)",
+"Só se":"เฉพาะเมื่อ",
+"Alguém em casa":"มีคนอยู่บ้าน",
+"Depois do pôr do sol":"หลังพระอาทิตย์ตก",
+"Dia útil":"วันทำงาน",
+"Qualquer perfil":"โปรไฟล์ใดก็ได้",
+"Perfil":"โปรไฟล์",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"เงื่อนไขที่เลือกทั้งหมดต้องเป็นจริงพร้อมกัน ถ้าไม่เลือกเลย จะทำงานทุกครั้ง",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"หากต้องการแจ้งด้วยว่าการซ่อมเป็นอย่างไร ให้ตอบ ใช่ บนทีวี ที่ การตั้งค่า › ระบบ › สิ่งที่ Sofy รู้ › ช่วยบ้านอื่นๆ",
 "Como funciona":"ทำงานอย่างไร",
 "O que vai":"สิ่งที่ส่งไป",
