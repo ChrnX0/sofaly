@@ -1894,3 +1894,22 @@ details > summary { min-height: 44px; display: flex; align-items: center; }
 .botao-primario, .botao-secundario { min-height: 44px; }
 label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
 @media (min-width: 900px) { .indice-item { min-height: 44px; display: flex; align-items: center; } }
+
+/* Rotinas (rotinas.js): linha = hora grande + o que faz + interruptor; editor com dias em chips de 48 px */
+.rotina-linha { flex-direction: row; align-items: center; gap: 16px; flex-wrap: wrap; }
+.rotina-pausada .rotina-hora, .rotina-pausada .rotina-info { opacity: .55; }
+.rotina-hora { font-size: 1.6rem; font-variant-numeric: tabular-nums; min-width: 4.2ch; }
+.rotina-info { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; min-width: 0; }
+.rotina-acao { font-weight: 600; }
+.rotina-alvo { color: var(--texto-fraco); font-weight: 400; }
+.rotina-dias { display: flex; gap: 6px; flex-wrap: wrap; }
+.rotina-info .quando { color: var(--texto-fraco); font-size: 15px; }
+.rotina-liga { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+.rotina-liga input { width: 24px; height: 24px; }
+.form-rotina { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.rotina-campo { display: flex; flex-direction: column; gap: 8px; }
+.rotina-campo > label, .rotina-campo > .rotulo-campo { font-size: 14px; font-weight: 600; color: var(--texto-fraco); }
+.rotina-campo input, .rotina-campo select { min-height: 48px; }
+.rotina-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.rotina-ativa { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+#btnNovaRotina { margin-top: 12px; }
