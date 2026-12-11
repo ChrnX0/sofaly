@@ -91,9 +91,9 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 /* a fileira de cards: os apps (funções) do mundo */
 .clip{position:absolute;left:calc((var(--M) - 16)*var(--u));right:0;bottom:calc(10*var(--u));height:calc(100*var(--u));overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(16*var(--u)));mask-image:linear-gradient(90deg,transparent 0,#000 calc(16*var(--u)))}
-.track{position:absolute;left:calc(16*var(--u));top:calc(10*var(--u));min-height:calc(60*var(--u));display:flex;gap:calc(10*var(--u));transition:transform .25s var(--ease)}
+.track{position:absolute;left:calc(var(--tl)*var(--u));top:calc(10*var(--u));min-height:calc(60*var(--u));display:flex;gap:calc(var(--gap)*var(--u));transition:transform .25s var(--ease)}
 .card{flex:none;width:calc(var(--cw)*var(--u));min-height:calc(60*var(--u));padding-block:calc(6*var(--u));box-sizing:border-box;border-radius:calc(18*var(--u));background:rgba(22,22,22,.66);border:1px solid rgba(255,255,255,.3);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;gap:calc(9*var(--u));padding:0 calc(12*var(--u));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;gap:calc(9*var(--u));padding:0 calc(14*var(--u));
   transition:transform .25s var(--ease),background .25s var(--ease)}
 .card svg{width:calc(20*var(--u));height:calc(20*var(--u));flex:none;color:var(--c)}
 .card span{font:600 max(14px,calc(12.5*var(--u)))/1.2 Nunito;color:#fff;min-width:0;overflow-wrap:break-word;hyphens:auto;text-align:left}
@@ -247,7 +247,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){.sheet,.sheetp,.shc,.shch div{transition:none}.sheetp{transform:none}.shc:hover,.shch div:hover{transform:none}.hq::after{transition:none}}
 @media (prefers-reduced-motion:reduce){.prev,.prev i,.radio.pl .eq i{animation:none}.screen,.sx{transition:none}}
 @media (max-width:699px){.screen{padding:calc(120*var(--u)) calc(16*var(--u)) calc(20*var(--u))}.live{grid-template-columns:1fr}.fdays{grid-template-columns:repeat(4,1fr)}.fbig{flex-wrap:wrap;gap:calc(16*var(--u))}.fbig>b{font-size:calc(64*var(--u))}.fbig strong{font-size:calc(48*var(--u))}.tile{width:calc(76*var(--u))}.dial b{font-size:calc(56*var(--u))}}
-@media (max-width:699px){.langw{height:calc(34*var(--u));padding:0 calc(10*var(--u))}.brandpill{top:calc(14*var(--u));left:calc(12*var(--u));width:calc(48*var(--u))}.brandpill:has(.bp[aria-expanded=true]){width:calc(150*var(--u))}.bp .wm,.bp .chev{display:none}.bp[aria-expanded=true] .wm{display:block}.bp{padding:0 calc(10*var(--u))}.center .rl{display:none}.tools{top:calc(14*var(--u));right:calc(12*var(--u))}.island{top:calc(64*var(--u))}.tools button{height:calc(34*var(--u))}.hint{display:none}.track{gap:calc(12*var(--u))}.center{bottom:calc(300*var(--u))}.center h1{font-size:calc(34*var(--u))}.center .cd{font-size:calc(16.5*var(--u))}.sofy{bottom:calc(166*var(--u))}}
+@media (max-width:699px){.langw{height:calc(34*var(--u));padding:0 calc(10*var(--u))}.brandpill{top:calc(14*var(--u));left:calc(12*var(--u));width:calc(48*var(--u))}.brandpill:has(.bp[aria-expanded=true]){width:calc(150*var(--u))}.bp .wm,.bp .chev{display:none}.bp[aria-expanded=true] .wm{display:block}.bp{padding:0 calc(10*var(--u))}.center .rl{display:none}.tools{top:calc(14*var(--u));right:calc(12*var(--u))}.island{top:calc(64*var(--u))}.tools button{height:calc(34*var(--u))}.hint{display:none}.center{bottom:calc(300*var(--u))}.center h1{font-size:calc(34*var(--u))}.center .cd{font-size:calc(16.5*var(--u))}.sofy{bottom:calc(166*var(--u))}}
 .ey:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
@@ -283,12 +283,12 @@ const W={
 const ORDER=Object.keys(W),N=ORDER.length;
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let U=1,M=60,RX=32,CW=132,RB=114;
+let U=1,M=60,RX=32,CW=132,RB=114,GAP=14,TL=16;
 const root=document.documentElement.style;
 function metrics(){
   const vw=innerWidth,vh=innerHeight;
-  if(vw<700){U=vw/400;M=34;RX=14;CW=136;RB=140}else{U=Math.min(vw/960,vh/540);M=60;RX=32;CW=132;RB=114}
-  root.setProperty('--u',U+'px');root.setProperty('--M',M);root.setProperty('--RX',RX);root.setProperty('--cw',CW);root.setProperty('--RB',RB);
+  if(vw<700){U=vw/400;M=34;RX=14;CW=136;RB=140;GAP=14;TL=42}else{U=Math.min(vw/960,vh/540);M=60;RX=32;CW=132;RB=114;GAP=14;TL=16}
+  root.setProperty('--u',U+'px');root.setProperty('--M',M);root.setProperty('--RX',RX);root.setProperty('--cw',CW);root.setProperty('--RB',RB);root.setProperty('--gap',GAP);root.setProperty('--tl',TL);
 }
 /* ---------- sons: as mesmas contas do SonsCruz.kt (senos com envelope), 44100 Hz, volume 0,32 ---------- */
 const Snd={ctx:null,gain:null,buf:{},on:true,
@@ -386,7 +386,7 @@ function ringTo(instant){if(!ring||!cards[sel[cur]])return;const c=cards[sel[cur
   if(instant){ring.style.transition='none'}
   ring.style.transform='translate('+x+'px,'+y+'px)';
   if(instant){void ring.offsetWidth;ring.style.transition=''}
-  const step=(CW+10)*U,sc=Math.max(0,sel[cur]-3);track.style.transform='translateX('+(-sc*step)+'px)'}
+  const step=(CW+GAP)*U,sc=Math.max(0,sel[cur]-3);track.style.transform='translateX('+(-sc*step)+'px)'}
 function select(i,dir,instant){const n=cards.length;i=Math.max(0,Math.min(n-1,i));
   cards.forEach((c,j)=>{c.classList.toggle('f',j===i);c.setAttribute('aria-current',j===i)});
   sel[cur]=i;ringTo(instant);setLine(false,0);setCenter(dir)}
@@ -566,7 +566,7 @@ let wl=0;addEventListener('wheel',e=>{if(scr||sh)return;hideHint();const dx=Math
   if(dx>dy)stepCard(e.deltaX>0?1:-1,0);else stepWorld(e.deltaY>0?1:-1,0);e.preventDefault()},{passive:false});
 /* deslize no celular: a fileira segue o dedo (horizontal) e, ao soltar, anda quantos cards a distância e a velocidade pedirem; vertical troca de mundo */
 let t0=null,tm=null,drag=false,vx=0;
-const cardStep=()=>(CW+10)*U,baseX=()=>-Math.max(0,sel[cur]-3)*cardStep();
+const cardStep=()=>(CW+GAP)*U,baseX=()=>-Math.max(0,sel[cur]-3)*cardStep();
 addEventListener('touchstart',e=>{t0=[e.touches[0].clientX,e.touches[0].clientY];tm=[t0[0],performance.now()];drag=false;vx=0},{passive:true});
 addEventListener('touchmove',e=>{if(!t0||scr||sh||!track)return;const x=e.touches[0].clientX,dx=x-t0[0],dy=e.touches[0].clientY-t0[1],now=performance.now();
   if(!drag){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){drag=true;track.style.transition='none';hideHint()}else return}
