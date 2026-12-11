@@ -49,6 +49,14 @@ class PlayerVodTest {
         assertNull(Vod.lerFicha("<html>"))
     }
 
+    @Test fun duracaoZeradaNoPainelUsaOTexto() {
+        // duration_secs 0 (ou < 60) com duration em texto: o texto vale (antes a ficha ficava sem duração)
+        assertEquals(45, Vod.lerFicha("""{"info":{"duration_secs":0,"duration":"00:45:00"}}""")!!.duracaoMin)
+        assertEquals(45, Vod.lerFicha("""{"info":{"duration_secs":"30","duration":"00:45:00"}}""")!!.duracaoMin)
+        assertEquals(112, Vod.lerFicha("""{"info":{"duration_secs":6720,"duration":"00:45:00"}}""")!!.duracaoMin)
+        assertNull(Vod.lerFicha("""{"info":{"duration_secs":0,"duration":"00:00:00"}}""")!!.duracaoMin)
+    }
+
     @Test fun continuarDeOndeParou() {
         assertFalse(Vod.deveRetomar(Posicao(30_000, 6_000_000, 1)))       // menos de 1 min
         assertTrue(Vod.deveRetomar(Posicao(600_000, 6_000_000, 1)))
