@@ -207,6 +207,8 @@ function desenharDiarioRecente(itens) {
 /** O número ao lado de "Sofy" na barra: quantos recados há agora (some quando não há). */
 function contarRecados(n) {
   for (const c of document.querySelectorAll('.conta-sofy')) { c.textContent = String(n); c.hidden = !n; }
+  // O leitor de tela lê "Sofy, recados: 3" no botão inteiro; o número solto (aria-hidden no HTML) não é lido duas vezes.
+  for (const b of document.querySelectorAll('.aba-sofy')) { if (n) b.setAttribute('aria-label', 'Sofy, recados: ' + n); else b.removeAttribute('aria-label'); }
 }
 
 document.addEventListener('aba', () => { if (paginaAtual === 'sofy') carregarSofy(); });

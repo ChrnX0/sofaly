@@ -32,10 +32,10 @@
     <string name="cfg_ligado">увімк.</string>
     <string name="cfg_so_pc">" · лише з комп\'ютера"</string>
     <string name="cfg_perm_fixas">Надано постійні дозволи</string>
-    <string name="cfg_shell_estado">Власна оболонка</string>
+    <string name="cfg_shell_estado">Розширений доступ</string>
     <string name="cfg_shell_pareado">сполучено: Sofaly сам перепідключається через бездротове налагодження</string>
     <string name="cfg_shell_nunca">ще не сполучено: скористайтеся \"Сполучення без ПК\" нижче</string>
-    <string name="cfg_sec_shizuku">Оболонка Sofaly (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Розширений доступ Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">Сполучення без ПК</string>
     <string name="cfg_parear_det">Відкриває екран сполучення Android з клавіатурою Sofaly поверх</string>
     <string name="cfg_acess_off">службу доступності Sofaly вимкнено</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Бездротове налагодження</string>
     <string name="cfg_depuracao_on">Sofaly тримає ввімкненим</string>
     <string name="cfg_depuracao_android">як залишає Android</string>
-    <string name="cfg_chave">Ключ власної оболонки</string>
+    <string name="cfg_chave">Ключ розширеного доступу</string>
     <string name="cfg_calculando">обчислення…</string>
     <string name="cfg_erro">помилка: %1$s</string>
     <string name="cfg_licencas">Ліцензії та подяки</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Накладання</string>
     <string name="rec_sobre_sem">без цього: нотатки й сполучення без ПК не з\'являються поверх застосунків</string>
     <string name="rec_seguras">Захищені налаштування</string>
-    <string name="rec_seguras_sem">без цього: не можна змінити DNS і немає автоперезапуску служби клавіш і бездротового налагодження (лише з ПК або оболонкою Sofaly)</string>
+    <string name="rec_seguras_sem">без нього: DNS не змінюється, а служба кнопок і налагодження по Wi-Fi не перезапускаються самі (лише з ПК або розширеним доступом Sofaly)</string>
     <string name="rec_teclas">Служба клавіш</string>
     <string name="rec_teclas_sem">без цього: HOME може відкрити лаунчер Google, а клавіші Netflix/YouTube не перепризначаються</string>
     <string name="rec_tudo">нічого не бракує</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Мої сервери</string>
     <string name="dns_adicionar">+  Додати сервер</string>
     <string name="dns_adicionar_det">Адреса DNS-over-TLS, наприклад dns.example.com</string>
-    <string name="dns_sem_permissao">Немає дозволу змінювати DNS. Вебпанель поки не може його надати: з\'єднайте оболонку Sofaly у Налаштування › Система › Додатково.</string>
+    <string name="dns_sem_permissao">Немає дозволу змінювати DNS. Вебпанель поки не може його дати: увімкніть розширений доступ Sofaly у Налаштування › Система › Додатково.</string>
     <string name="dns_troque_antes">перемкніть сервер, перш ніж видаляти цей</string>
     <string name="dns_remover_q">Видалити %1$s?</string>
     <string name="dns_remover">Видалити</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Застосунки (останні 7 днів)</string>
     <string name="diag_lendo">Читання історії застосунків</string>
     <string name="diag_sem_perm">Немає дозволу читати збої інших застосунків</string>
-    <string name="diag_sem_perm_det">Sofaly сам надає собі READ_LOGS і DUMP через власну оболонку; зачекайте кілька хвилин або перезапустіть телевізор</string>
+    <string name="diag_sem_perm_det">Sofaly сам дає собі дозвіл читати журнали ТВ через розширений доступ; зачекайте кілька хвилин або перезапустіть ТВ</string>
     <string name="diag_nada">нічого не записано</string>
     <string name="diag_erros">Помилки Sofaly (записані самою Sofaly)</string>
     <string name="diag_sem_erros">Помилок не записано</string>
@@ -816,12 +816,12 @@
     <string name="home_instalado_externo">%1$s тепер на зовнішньому сховищі.</string>
     <string name="home_instalado_dispositivo">%1$s знову на цьому пристрої.</string>
     <string name="home_instalar_lugar_falhou">Не вдалося перемістити %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">власна оболонка телевізора неактивна</string>
+    <string name="home_instalar_lugar_sem_shell">розширений доступ ТВ не ввімкнено</string>
     <string name="home_instalar_lugar_sem_pendrive">жоден USB-накопичувач не налаштовано як сховище телевізора</string>
     <string name="st_titulo">USB-накопичувач і сховище</string>
     <string name="st_explica">Виберіть, як телевізор використовує USB-накопичувач. Мало місця? Він може стати сховищем телевізора для важких застосунків.</string>
     <string name="st_linha_det">Використовувати USB-накопичувач як сховище телевізора</string>
-    <string name="st_sem_shell">Потрібна власна оболонка телевізора (Налаштування › Система › Додатково).</string>
+    <string name="st_sem_shell">Потрібен розширений доступ ТВ (Налаштування › Система › Додатково).</string>
     <string name="st_sem_pen">USB-накопичувач не підключено.</string>
     <string name="st_tv_livre">Сховище телевізора: вільно %1$s з %2$s</string>
     <string name="st_pen">USB-накопичувач · %1$s · %2$s</string>

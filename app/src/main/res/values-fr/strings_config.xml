@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT et autres qui se connectent à la TV via MCP (en plus du PIN ou du compte Google).</string>
     <string name="cl_acao_mcp_acoes">Actions demandées par l’IA</string>
     <string name="cl_acao_mcp_acoes_det">Ouvrir une app, volume, réveil et d’autres du catalogue fermé.</string>
-    <string name="cl_acao_mcp_shell">Commandes shell de l’IA</string>
-    <string name="cl_acao_mcp_shell_det">N’importe quelle commande dans le shell de la TV, comme adb. La plus dangereuse.</string>
+    <string name="cl_acao_mcp_shell">Commandes avancées de l’IA</string>
+    <string name="cl_acao_mcp_shell_det">N’importe quelle commande sur la TV, comme adb. La plus dangereuse.</string>
     <string name="cl_acao_instalar">Installer une app</string>
     <string name="cl_acao_instalar_det">APK envoyé depuis le panneau (en plus du PIN).</string>
     <string name="cl_acao_remover">Désinstaller, arrêter ou effacer les données d’une app</string>

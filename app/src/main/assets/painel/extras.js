@@ -209,7 +209,7 @@ async function verAoVivo(alvo = ALVO_EXTRAS) {
     }
   } catch (e) { /* conexão fechada: fim */ }
   mostrar($(alvo.status), chegou ? 'O vídeo terminou (2 min). Clique em "Ver ao vivo" para continuar.'
-    : 'Não chegou vídeo: o shell próprio da TV pode estar desligado, ou outra pessoa já está vendo.');
+    : 'Não chegou vídeo: o acesso avançado do Sofaly pode estar desligado, ou outra pessoa já está vendo.');
   $(alvo.parar).hidden = true;
   if (alvo.fim) alvo.fim();
 }
@@ -781,7 +781,7 @@ async function verTocando() {
   try {
     const t = await chamar('GET', '/api/extras/tocando');
     $('tocandoExtras').textContent = !t.ligado ? 'Ligue a chave "Tocando agora" para ver o que está tocando.'
-      : t.nada ? (t.acesso ? 'Nada tocando.' : 'A TV ainda não deu acesso às sessões de mídia (o shell do Sofaly precisa estar de pé).')
+      : t.nada ? (t.acesso ? 'Nada tocando.' : 'A TV ainda não deu acesso às sessões de mídia (o acesso avançado do Sofaly precisa estar ligado).')
       : `${t.tocando ? '▶' : '⏸'} ${t.titulo || '(sem título)'}${t.artista ? ' — ' + t.artista : ''} · ${t.app}`;
   } catch (e) { $('tocandoExtras').textContent = textoErro(e); }
 }
@@ -947,7 +947,7 @@ $('formCasa').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const endereco = $('casaEndereco').value, token = $('casaToken').value;
   try {
-    if (await comPin('Home Assistant', 'Guardar o endereço e o token na TV?', 'Guardar',
+    if (await comPin('Home Assistant', 'Guardar o endereço e a chave de acesso na TV?', 'Guardar',
       () => chamar('POST', '/api/extras/casa/config', { endereco, token }))) {
       $('casaToken').value = ''; mostrar($('statusCasa'), 'Guardado.'); carregarCasa().catch((e) => mostrar($('statusCasa'), textoErro(e)));
     }
@@ -974,7 +974,7 @@ $('formAvisos').addEventListener('submit', async (ev) => {
 
 $('btnCasaEsquecer').addEventListener('click', async () => {
   try {
-    if (await comPin('Esquecer', 'Apagar o endereço e o token do Home Assistant da TV?', 'Apagar',
+    if (await comPin('Esquecer', 'Apagar o endereço e a chave de acesso do Home Assistant da TV?', 'Apagar',
       () => chamar('POST', '/api/extras/casa/esquecer'))) carregarCasa().catch((e) => mostrar($('statusCasa'), textoErro(e)));
   } catch (e) { mostrar($('statusCasa'), textoErro(e)); }
 });

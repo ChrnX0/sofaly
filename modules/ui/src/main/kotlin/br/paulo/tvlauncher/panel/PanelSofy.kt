@@ -53,7 +53,7 @@ internal fun PainelWeb.sofyAiMudar(req: Requisicao, ip: String): Resposta {
 
 internal fun PainelWeb.liberarMemoria(ip: String): Resposta {
     val ganho = PainelSaude.liberar(app)
-    PainelArmazem.registrar(app, ip, "liberar memória", if (ganho == null) "sem shell" else "ok, ${ganho / 1048576} MB")
-    return if (ganho == null) erro(503, "o shell do Sofaly não respondeu (a depuração sem fio está ligada?)")
+    PainelArmazem.registrar(app, ip, "liberar memória", if (ganho == null) "sem acesso avançado" else "ok, ${ganho / 1048576} MB")
+    return if (ganho == null) erro(503, "o acesso avançado do Sofaly não respondeu (a depuração sem fio está ligada?)")
     else json(200, JSONObject().put("ok", true).put("ganho", ganho))
 }

@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT og andre, der forbinder til tv\'et via MCP (ud over PIN-koden eller Google-kontoen).</string>
     <string name="cl_acao_mcp_acoes">Handlinger, som AI beder om</string>
     <string name="cl_acao_mcp_acoes_det">Åbn en app, lydstyrke, alarm og andet fra det lukkede katalog.</string>
-    <string name="cl_acao_mcp_shell">Shell-kommandoer fra AI</string>
-    <string name="cl_acao_mcp_shell_det">Enhver kommando i tv\'ets shell, som adb. Den farligste.</string>
+    <string name="cl_acao_mcp_shell">Avancerede kommandoer fra AI</string>
+    <string name="cl_acao_mcp_shell_det">Enhver kommando på tv\'et, som adb. Den farligste.</string>
     <string name="cl_acao_instalar">Installer en app</string>
     <string name="cl_acao_instalar_det">APK sendt fra panelet (ud over PIN-koden).</string>
     <string name="cl_acao_remover">Afinstaller, stop eller ryd en apps data</string>

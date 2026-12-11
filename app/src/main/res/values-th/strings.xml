@@ -32,10 +32,10 @@
     <string name="cfg_ligado">เปิด</string>
     <string name="cfg_so_pc">" · ต้องใช้คอมพิวเตอร์เท่านั้น"</string>
     <string name="cfg_perm_fixas">ให้สิทธิ์ถาวรแล้ว</string>
-    <string name="cfg_shell_estado">เชลล์ของตัวเอง</string>
+    <string name="cfg_shell_estado">การเข้าถึงขั้นสูง</string>
     <string name="cfg_shell_pareado">จับคู่แล้ว: Sofaly จะเชื่อมต่อใหม่เองผ่านการแก้ไขข้อบกพร่องแบบไร้สาย</string>
     <string name="cfg_shell_nunca">ยังไม่ได้จับคู่: ใช้ \"จับคู่โดยไม่ใช้คอมพิวเตอร์\" ด้านล่าง</string>
-    <string name="cfg_sec_shizuku">เชลล์ของ Sofaly (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">การเข้าถึงขั้นสูงของ Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">จับคู่โดยไม่ใช้คอมพิวเตอร์</string>
     <string name="cfg_parear_det">เปิดหน้าจับคู่ของ Android พร้อมแป้นตัวเลขของ Sofaly ด้านบน</string>
     <string name="cfg_acess_off">บริการการช่วยเหลือพิเศษของ Sofaly ปิดอยู่</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">การแก้ไขข้อบกพร่องแบบไร้สาย</string>
     <string name="cfg_depuracao_on">Sofaly เปิดค้างไว้</string>
     <string name="cfg_depuracao_android">ตามที่ Android ตั้งไว้</string>
-    <string name="cfg_chave">คีย์เชลล์ของตัวเอง</string>
+    <string name="cfg_chave">คีย์การเข้าถึงขั้นสูง</string>
     <string name="cfg_calculando">กำลังคำนวณ…</string>
     <string name="cfg_erro">ข้อผิดพลาด: %1$s</string>
     <string name="cfg_licencas">สัญญาอนุญาตและเครดิต</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">แสดงทับแอปอื่น</string>
     <string name="rec_sobre_sem">ถ้าไม่มี: โน้ตและการจับคู่โดยไม่ใช้คอมพิวเตอร์จะไม่แสดงทับแอป</string>
     <string name="rec_seguras">การตั้งค่าที่ปลอดภัย</string>
-    <string name="rec_seguras_sem">ถ้าไม่มี: เปลี่ยน DNS ไม่ได้ และไม่รีสตาร์ทบริการปุ่มและการแก้ไขข้อบกพร่องแบบไร้สายอัตโนมัติ (ทำได้เฉพาะกับคอมพิวเตอร์หรือเชลล์ของ Sofaly)</string>
+    <string name="rec_seguras_sem">ถ้าไม่มี: จะเปลี่ยน DNS ไม่ได้ และบริการปุ่มกับการแก้ไขข้อบกพร่องแบบไร้สายจะไม่เริ่มใหม่เอง (ใช้ได้เฉพาะกับพีซีหรือการเข้าถึงขั้นสูงของ Sofaly)</string>
     <string name="rec_teclas">บริการปุ่ม</string>
     <string name="rec_teclas_sem">ถ้าไม่มี: HOME อาจเปิด Launcher ของ Google และปุ่ม Netflix/YouTube จะไม่ถูกตั้งใหม่</string>
     <string name="rec_tudo">ไม่ขาดอะไร</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">เซิร์ฟเวอร์ของฉัน</string>
     <string name="dns_adicionar">+  เพิ่มเซิร์ฟเวอร์</string>
     <string name="dns_adicionar_det">ที่อยู่ DNS-over-TLS เช่น dns.example.com</string>
-    <string name="dns_sem_permissao">ไม่มีสิทธิ์เปลี่ยน DNS แผงเว็บยังให้สิทธิ์นี้ไม่ได้: จับคู่เชลล์ของ Sofaly ที่การตั้งค่า › ระบบ › ขั้นสูง</string>
+    <string name="dns_sem_permissao">ไม่มีสิทธิ์เปลี่ยน DNS แผงเว็บยังให้สิทธิ์นี้ไม่ได้: เปิดการเข้าถึงขั้นสูงของ Sofaly ใน การตั้งค่า › ระบบ › ขั้นสูง</string>
     <string name="dns_troque_antes">เปลี่ยนเซิร์ฟเวอร์ก่อนลบเซิร์ฟเวอร์นี้</string>
     <string name="dns_remover_q">ลบ %1$s ไหม</string>
     <string name="dns_remover">ลบ</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">แอป (7 วันที่ผ่านมา)</string>
     <string name="diag_lendo">กำลังอ่านประวัติแอป</string>
     <string name="diag_sem_perm">ไม่มีสิทธิ์อ่านการขัดข้องของแอปอื่น</string>
-    <string name="diag_sem_perm_det">Sofaly ให้สิทธิ์ READ_LOGS และ DUMP แก่ตัวเองผ่านเชลล์ของตัวเอง โปรดรอสักครู่หรือรีสตาร์ททีวี</string>
+    <string name="diag_sem_perm_det">Sofaly ให้สิทธิ์ตัวเองในการอ่านบันทึกของทีวีผ่านการเข้าถึงขั้นสูง รอสักครู่หรือรีสตาร์ททีวี</string>
     <string name="diag_nada">ไม่มีการบันทึก</string>
     <string name="diag_erros">ข้อผิดพลาดของ Sofaly (ที่ Sofaly บันทึกไว้)</string>
     <string name="diag_sem_erros">ไม่มีข้อผิดพลาดที่บันทึกไว้</string>
@@ -810,12 +810,12 @@
     <string name="home_instalado_externo">%1$s อยู่ในที่เก็บข้อมูลภายนอกแล้ว</string>
     <string name="home_instalado_dispositivo">%1$s กลับมาอยู่ในอุปกรณ์นี้แล้ว</string>
     <string name="home_instalar_lugar_falhou">ย้าย %1$s ไม่ได้: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">เชลล์ของทีวีเองไม่ทำงาน</string>
+    <string name="home_instalar_lugar_sem_shell">การเข้าถึงขั้นสูงของทีวียังไม่เปิด</string>
     <string name="home_instalar_lugar_sem_pendrive">ไม่มีไดรฟ์ USB ที่ตั้งเป็นที่เก็บข้อมูลของทีวี</string>
     <string name="st_titulo">ไดรฟ์ USB และที่เก็บข้อมูล</string>
     <string name="st_explica">เลือกวิธีที่ทีวีใช้ไดรฟ์ USB พื้นที่เหลือน้อยไหม ไดรฟ์สามารถเป็นที่เก็บข้อมูลของทีวีสำหรับแอปขนาดใหญ่ได้</string>
     <string name="st_linha_det">ใช้ไดรฟ์ USB เป็นที่เก็บข้อมูลของทีวี</string>
-    <string name="st_sem_shell">ต้องใช้เชลล์ของทีวีเอง (การตั้งค่า › ระบบ › ขั้นสูง)</string>
+    <string name="st_sem_shell">ต้องใช้การเข้าถึงขั้นสูงของทีวี (การตั้งค่า › ระบบ › ขั้นสูง)</string>
     <string name="st_sem_pen">ไม่ได้เชื่อมต่อไดรฟ์ USB</string>
     <string name="st_tv_livre">ที่เก็บข้อมูลทีวี: ว่าง %1$s จาก %2$s</string>
     <string name="st_pen">ไดรฟ์ USB · %1$s · %2$s</string>

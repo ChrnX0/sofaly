@@ -1994,7 +1994,7 @@ function desenharNumeros(s, caixa = $('numerosSaude')) {
 }
 
 /** Nome de cada passo da manutenção da noite (ManutencaoNoturna.kt) e do resultado, em português simples. */
-const PASSOS_MANUTENCAO = { acesso: 'acesso (shell e túnel)', permissoes: 'permissões', limpeza: 'limpeza', agendamentos: 'despertadores e agendamentos', espaco: 'espaço livre' };
+const PASSOS_MANUTENCAO = { acesso: 'acesso (avançado e túnel)', permissoes: 'permissões', limpeza: 'limpeza', agendamentos: 'despertadores e agendamentos', espaco: 'espaço livre' };
 const RESULTADOS_MANUTENCAO = { ok: 'ok', consertado: 'consertado', falhou: 'falhou', pulado: 'pulado' };
 
 /** Cartão "Acesso remoto": shell próprio, túnel do Claude e a última manutenção (SaudeAcesso.kt). */
@@ -2011,7 +2011,7 @@ function desenharAcesso(a) {
   };
   const estado = (x, desligado) => (x.estado === 'ok' ? 'no ar'
     : x.estado === 'fora' ? `fora há ${duracao((x.foraHaMin || 0) * 60000)}` : desligado);
-  item('shell do Sofaly', estado(a.shell, 'sem leitura ainda'), a.shell.estado === 'fora');
+  item('acesso avançado do Sofaly', estado(a.shell, 'sem leitura ainda'), a.shell.estado === 'fora');
   item('túnel do Claude', a.tunel.faltaLogin ? 'falta entrar no Tailscale' : estado(a.tunel, 'desligado'),
     a.tunel.estado === 'fora' || !!a.tunel.faltaLogin);
   const m = a.manutencao || {};
@@ -2215,7 +2215,7 @@ async function carregarSaude() {
     const s = await chamar('GET', '/api/saude');
     desenharNumeros(s);
     lista.replaceChildren();
-    if (s.semShell) { mostrar(status, 'O shell do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
+    if (s.semShell) { mostrar(status, 'O acesso avançado do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
     for (const a of s.apps || []) {
       const linha = document.createElement('div');
       linha.className = 'linha-registro';

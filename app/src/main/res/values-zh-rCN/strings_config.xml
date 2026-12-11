@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude、ChatGPT 等通过 MCP 连接电视（除 PIN 或 Google 账号外）。</string>
     <string name="cl_acao_mcp_acoes">AI 请求的操作</string>
     <string name="cl_acao_mcp_acoes_det">打开应用、音量、闹钟以及固定目录中的其他操作。</string>
-    <string name="cl_acao_mcp_shell">来自 AI 的 Shell 命令</string>
-    <string name="cl_acao_mcp_shell_det">在电视 Shell 中执行任意命令，类似 adb。最危险的一项。</string>
+    <string name="cl_acao_mcp_shell">AI 的高级命令</string>
+    <string name="cl_acao_mcp_shell_det">电视上的任意命令，类似 adb。最危险的一项。</string>
     <string name="cl_acao_instalar">安装应用</string>
     <string name="cl_acao_instalar_det">从面板发送的 APK（除 PIN 外）。</string>
     <string name="cl_acao_remover">卸载、停止应用或清除其数据</string>

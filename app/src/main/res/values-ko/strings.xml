@@ -31,10 +31,10 @@
     <string name="cfg_ligado">켜짐</string>
     <string name="cfg_so_pc">" · 컴퓨터로만 가능"</string>
     <string name="cfg_perm_fixas">고정 권한 부여됨</string>
-    <string name="cfg_shell_estado">자체 셸</string>
+    <string name="cfg_shell_estado">고급 접근</string>
     <string name="cfg_shell_pareado">페어링됨: Sofaly가 무선 디버깅으로 자동 재연결</string>
     <string name="cfg_shell_nunca">아직 페어링 안 됨: 아래의 ‘PC 없이 페어링’을 사용하세요</string>
-    <string name="cfg_sec_shizuku">Sofaly 셸(Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofaly 고급 접근(Wi-Fi ADB)</string>
     <string name="cfg_parear">PC 없이 페어링</string>
     <string name="cfg_parear_det">Android 페어링 화면을 열고 그 위에 Sofaly 키패드를 표시</string>
     <string name="cfg_acess_off">Sofaly 접근성 서비스가 꺼져 있음</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">무선 디버깅</string>
     <string name="cfg_depuracao_on">Sofaly가 켜진 상태로 유지</string>
     <string name="cfg_depuracao_android">Android 기본 상태</string>
-    <string name="cfg_chave">자체 셸 키</string>
+    <string name="cfg_chave">고급 접근 키</string>
     <string name="cfg_calculando">계산 중…</string>
     <string name="cfg_erro">오류: %1$s</string>
     <string name="cfg_licencas">라이선스 및 크레딧</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">다른 앱 위에 표시</string>
     <string name="rec_sobre_sem">없으면: 메모와 PC 없이 페어링이 앱 위에 표시되지 않음</string>
     <string name="rec_seguras">보안 설정</string>
-    <string name="rec_seguras_sem">없으면: DNS 변경 불가, 키 서비스와 무선 디버깅 자동 재시작 불가(PC 또는 Sofaly 셸로만 가능)</string>
+    <string name="rec_seguras_sem">이것이 없으면: DNS를 바꿀 수 없고 키 서비스와 무선 디버깅이 자동으로 다시 시작되지 않습니다(PC 또는 Sofaly 고급 접근이 있을 때만)</string>
     <string name="rec_teclas">키 서비스</string>
     <string name="rec_teclas_sem">없으면: 홈 버튼이 Google 런처를 열 수 있으며 Netflix/YouTube 키가 재지정되지 않음</string>
     <string name="rec_tudo">빠진 것 없음</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">내 서버</string>
     <string name="dns_adicionar">+  서버 추가</string>
     <string name="dns_adicionar_det">DNS-over-TLS 주소(예: dns.example.com)</string>
-    <string name="dns_sem_permissao">DNS를 변경할 권한이 없습니다. 웹 패널에서는 아직 부여할 수 없습니다. 설정 › 시스템 › 고급에서 Sofaly 셸을 페어링하세요.</string>
+    <string name="dns_sem_permissao">DNS를 변경할 권한이 없습니다. 웹 패널은 아직 이 권한을 줄 수 없습니다. 설정 › 시스템 › 고급에서 Sofaly 고급 접근을 켜세요.</string>
     <string name="dns_troque_antes">이 서버를 삭제하기 전에 다른 서버로 전환하세요</string>
     <string name="dns_remover_q">%1$s을(를) 삭제할까요?</string>
     <string name="dns_remover">삭제</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">앱(최근 7일)</string>
     <string name="diag_lendo">앱 기록을 읽는 중</string>
     <string name="diag_sem_perm">다른 앱의 비정상 종료를 읽을 권한이 없음</string>
-    <string name="diag_sem_perm_det">Sofaly가 자체 셸로 READ_LOGS와 DUMP 권한을 스스로 부여합니다. 몇 분 기다리거나 TV를 다시 시작하세요</string>
+    <string name="diag_sem_perm_det">Sofaly는 고급 접근을 통해 TV 로그를 읽을 권한을 스스로 부여합니다. 몇 분 기다리거나 TV를 다시 시작하세요</string>
     <string name="diag_nada">기록 없음</string>
     <string name="diag_erros">Sofaly 오류(Sofaly가 기록)</string>
     <string name="diag_sem_erros">기록된 오류 없음</string>
@@ -768,12 +768,12 @@
     <string name="home_instalado_externo">%1$s이(가) 외부 저장소로 옮겨졌습니다.</string>
     <string name="home_instalado_dispositivo">%1$s이(가) 기기로 돌아왔습니다.</string>
     <string name="home_instalar_lugar_falhou">%1$s을(를) 옮길 수 없음: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">TV 자체 셸이 꺼져 있습니다</string>
+    <string name="home_instalar_lugar_sem_shell">TV의 고급 접근이 꺼져 있습니다</string>
     <string name="home_instalar_lugar_sem_pendrive">TV 저장소로 설정된 USB 드라이브가 없습니다</string>
     <string name="st_titulo">USB 드라이브와 저장공간</string>
     <string name="st_explica">TV가 USB 드라이브를 어떻게 쓸지 고르세요. 공간이 부족하면 무거운 앱용 TV 저장공간으로 쓸 수 있습니다.</string>
     <string name="st_linha_det">USB 드라이브를 TV 저장공간으로 사용</string>
-    <string name="st_sem_shell">TV 자체 셸이 필요합니다(설정 › 시스템 › 고급).</string>
+    <string name="st_sem_shell">TV의 고급 접근이 필요합니다(설정 › 시스템 › 고급).</string>
     <string name="st_sem_pen">USB 드라이브가 없습니다.</string>
     <string name="st_tv_livre">TV 저장공간: %2$s 중 %1$s 남음</string>
     <string name="st_pen">USB 드라이브 · %1$s · %2$s</string>

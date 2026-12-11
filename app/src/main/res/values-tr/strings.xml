@@ -31,10 +31,10 @@
     <string name="cfg_ligado">açık</string>
     <string name="cfg_so_pc">" · yalnızca bilgisayarla"</string>
     <string name="cfg_perm_fixas">Verilen sabit izinler</string>
-    <string name="cfg_shell_estado">Kendi kabuğu</string>
+    <string name="cfg_shell_estado">Gelişmiş erişim</string>
     <string name="cfg_shell_pareado">eşleştirildi: Sofaly Kablosuz hata ayıklama üzerinden kendiliğinden yeniden bağlanır</string>
     <string name="cfg_shell_nunca">henüz eşleştirilmedi: aşağıdaki «Bilgisayarsız eşleştir»i kullanın</string>
-    <string name="cfg_sec_shizuku">Sofaly kabuğu (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofaly gelişmiş erişimi (Wi-Fi ADB)</string>
     <string name="cfg_parear">Bilgisayarsız eşleştir</string>
     <string name="cfg_parear_det">Android eşleştirme ekranını üstünde Sofaly tuş takımıyla açar</string>
     <string name="cfg_acess_off">Sofaly erişilebilirlik hizmeti kapalı</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">Kablosuz hata ayıklama</string>
     <string name="cfg_depuracao_on">Sofaly tarafından açık tutuluyor</string>
     <string name="cfg_depuracao_android">Android’in bıraktığı gibi</string>
-    <string name="cfg_chave">Kendi kabuk anahtarı</string>
+    <string name="cfg_chave">Gelişmiş erişim anahtarı</string>
     <string name="cfg_calculando">hesaplanıyor…</string>
     <string name="cfg_erro">hata: %1$s</string>
     <string name="cfg_licencas">Lisanslar ve emeği geçenler</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Üstte gösterim</string>
     <string name="rec_sobre_sem">olmadan: notlar ve bilgisayarsız eşleştirme uygulamaların üstünde görünmez</string>
     <string name="rec_seguras">Güvenli ayarlar</string>
-    <string name="rec_seguras_sem">olmadan: DNS değişikliği yok, tuş hizmeti ve kablosuz hata ayıklama kendiliğinden yeniden başlamaz (yalnızca bilgisayarla veya Sofaly kabuğuyla)</string>
+    <string name="rec_seguras_sem">bunsuz: DNS değişmez, tuş hizmeti ve kablosuz hata ayıklama kendiliğinden yeniden başlamaz (yalnızca bilgisayarla veya Sofaly gelişmiş erişimiyle)</string>
     <string name="rec_teclas">Tuş hizmeti</string>
     <string name="rec_teclas_sem">olmadan: HOME Google launcher’ı açabilir ve Netflix/YouTube tuşları yeniden atanmaz</string>
     <string name="rec_tudo">eksik yok</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">Sunucularım</string>
     <string name="dns_adicionar">+  Sunucu ekle</string>
     <string name="dns_adicionar_det">DNS-over-TLS adresi, örn. dns.example.com</string>
-    <string name="dns_sem_permissao">DNS’i değiştirme izni yok. Web paneli bunu henüz veremiyor: Sofaly kabuğunu Ayarlar › Sistem › Gelişmiş bölümünde eşleştirin.</string>
+    <string name="dns_sem_permissao">DNS\'i değiştirme izni yok. Web paneli bunu henüz veremiyor: Ayarlar › Sistem › Gelişmiş bölümünde Sofaly gelişmiş erişimini açın.</string>
     <string name="dns_troque_antes">bunu kaldırmadan önce sunucu değiştirin</string>
     <string name="dns_remover_q">%1$s kaldırılsın mı?</string>
     <string name="dns_remover">Kaldır</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Uygulamalar (son 7 gün)</string>
     <string name="diag_lendo">Uygulama geçmişi okunuyor</string>
     <string name="diag_sem_perm">Diğer uygulamaların çökmelerini okuma izni yok</string>
-    <string name="diag_sem_perm_det">Sofaly kendi kabuğuyla kendine READ_LOGS ve DUMP verir; birkaç dakika bekleyin veya TV’yi yeniden başlatın</string>
+    <string name="diag_sem_perm_det">Sofaly, gelişmiş erişimi üzerinden TV\'nin kayıtlarını okuma izni verir kendine; birkaç dakika bekleyin veya TV\'yi yeniden başlatın</string>
     <string name="diag_nada">kayıt yok</string>
     <string name="diag_erros">Sofaly hataları (kendi kaydettiği)</string>
     <string name="diag_sem_erros">Kayıtlı hata yok</string>
@@ -771,12 +771,12 @@
     <string name="home_instalado_externo">%1$s artık harici depolamada.</string>
     <string name="home_instalado_dispositivo">%1$s cihaza geri döndü.</string>
     <string name="home_instalar_lugar_falhou">%1$s taşınamadı: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">TV\'nin kendi kabuğu etkin değil</string>
+    <string name="home_instalar_lugar_sem_shell">TV\'nin gelişmiş erişimi açık değil</string>
     <string name="home_instalar_lugar_sem_pendrive">TV depolaması olarak ayarlı USB bellek yok</string>
     <string name="st_titulo">USB bellek ve depolama</string>
     <string name="st_explica">TV\'nin USB belleği nasıl kullanacağını seçin. Yer mi az? Ağır uygulamalar için TV belleği olabilir.</string>
     <string name="st_linha_det">USB belleği TV depolaması olarak kullan</string>
-    <string name="st_sem_shell">TV\'nin kendi kabuğu gerekli (Ayarlar › Sistem › Gelişmiş).</string>
+    <string name="st_sem_shell">TV\'nin gelişmiş erişimi gerekir (Ayarlar › Sistem › Gelişmiş).</string>
     <string name="st_sem_pen">USB bellek takılı değil.</string>
     <string name="st_tv_livre">TV belleği: %2$s içinde %1$s boş</string>
     <string name="st_pen">USB bellek · %1$s · %2$s</string>

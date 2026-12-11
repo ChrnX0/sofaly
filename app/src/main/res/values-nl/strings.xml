@@ -32,10 +32,10 @@
     <string name="cfg_ligado">aan</string>
     <string name="cfg_so_pc">" · alleen met een computer"</string>
     <string name="cfg_perm_fixas">Vaste rechten verleend</string>
-    <string name="cfg_shell_estado">Eigen shell</string>
+    <string name="cfg_shell_estado">Geavanceerde toegang</string>
     <string name="cfg_shell_pareado">gekoppeld: Sofaly maakt zelf opnieuw verbinding via draadloze foutopsporing</string>
     <string name="cfg_shell_nunca">nog niet gekoppeld: gebruik \"Koppelen zonder pc\" hieronder</string>
-    <string name="cfg_sec_shizuku">Sofaly-shell (wifi-ADB)</string>
+    <string name="cfg_sec_shizuku">Geavanceerde toegang van Sofaly (wifi-ADB)</string>
     <string name="cfg_parear">Koppelen zonder pc</string>
     <string name="cfg_parear_det">Opent het Android-koppelscherm met een Sofaly-toetsenblok erboven</string>
     <string name="cfg_acess_off">de toegankelijkheidsservice van Sofaly staat uit</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Draadloze foutopsporing</string>
     <string name="cfg_depuracao_on">door Sofaly aan gehouden</string>
     <string name="cfg_depuracao_android">zoals Android het laat</string>
-    <string name="cfg_chave">Sleutel van de eigen shell</string>
+    <string name="cfg_chave">Sleutel van de geavanceerde toegang</string>
     <string name="cfg_calculando">berekenen…</string>
     <string name="cfg_erro">fout: %1$s</string>
     <string name="cfg_licencas">Licenties en vermeldingen</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlay</string>
     <string name="rec_sobre_sem">zonder dit: notities en koppelen zonder pc verschijnen niet boven apps</string>
     <string name="rec_seguras">Beveiligde instellingen</string>
-    <string name="rec_seguras_sem">zonder dit: geen DNS-wijziging en geen automatische herstart van de toetsenservice en draadloze foutopsporing (alleen met een pc of Sofaly-shell)</string>
+    <string name="rec_seguras_sem">zonder: geen DNS-wijziging en geen automatische herstart van de toetsendienst en draadloze foutopsporing (alleen met een pc of de geavanceerde toegang van Sofaly)</string>
     <string name="rec_teclas">Toetsenservice</string>
     <string name="rec_teclas_sem">zonder dit: HOME kan de Google-launcher openen en de Netflix-/YouTube-toetsen worden niet omgezet</string>
     <string name="rec_tudo">niets ontbreekt</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Mijn servers</string>
     <string name="dns_adicionar">+  Server toevoegen</string>
     <string name="dns_adicionar_det">DNS-over-TLS-adres, zoals dns.example.com</string>
-    <string name="dns_sem_permissao">Geen toestemming om de DNS te wijzigen. Het webpaneel kan die nog niet geven: koppel de Sofaly-shell in Instellingen › Systeem › Geavanceerd.</string>
+    <string name="dns_sem_permissao">Geen toestemming om de DNS te wijzigen. Het webpaneel kan die nog niet geven: zet de geavanceerde toegang van Sofaly aan via Instellingen › Systeem › Geavanceerd.</string>
     <string name="dns_troque_antes">kies eerst een andere server voordat je deze verwijdert</string>
     <string name="dns_remover_q">%1$s verwijderen?</string>
     <string name="dns_remover">Verwijderen</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Apps (laatste 7 dagen)</string>
     <string name="diag_lendo">De app-geschiedenis lezen</string>
     <string name="diag_sem_perm">Geen toestemming om crashes van andere apps te lezen</string>
-    <string name="diag_sem_perm_det">Sofaly geeft zichzelf READ_LOGS en DUMP via zijn eigen shell; wacht een paar minuten of herstart de tv</string>
+    <string name="diag_sem_perm_det">Sofaly geeft zichzelf via de geavanceerde toegang toestemming om de logboeken van de tv te lezen; wacht een paar minuten of herstart de tv</string>
     <string name="diag_nada">niets geregistreerd</string>
     <string name="diag_erros">Sofaly-fouten (door Sofaly zelf geregistreerd)</string>
     <string name="diag_sem_erros">Geen fouten geregistreerd</string>
@@ -810,12 +810,12 @@
     <string name="home_instalado_externo">%1$s staat nu op de externe opslag.</string>
     <string name="home_instalado_dispositivo">%1$s staat weer op dit apparaat.</string>
     <string name="home_instalar_lugar_falhou">Kon %1$s niet verplaatsen: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">de eigen shell van de tv is niet actief</string>
+    <string name="home_instalar_lugar_sem_shell">de geavanceerde toegang van de tv staat niet aan</string>
     <string name="home_instalar_lugar_sem_pendrive">geen usb-stick ingesteld als tv-opslag</string>
     <string name="st_titulo">Usb-stick en opslag</string>
     <string name="st_explica">Kies hoe de tv een usb-stick gebruikt. Weinig ruimte? Hij kan tv-opslag worden voor zware apps.</string>
     <string name="st_linha_det">Een usb-stick als tv-opslag gebruiken</string>
-    <string name="st_sem_shell">Vereist de eigen shell van de tv (Instellingen › Systeem › Geavanceerd).</string>
+    <string name="st_sem_shell">Heeft de geavanceerde toegang van de tv nodig (Instellingen › Systeem › Geavanceerd).</string>
     <string name="st_sem_pen">Geen usb-stick aangesloten.</string>
     <string name="st_tv_livre">Tv-opslag: %1$s vrij van %2$s</string>
     <string name="st_pen">Usb-stick · %1$s · %2$s</string>

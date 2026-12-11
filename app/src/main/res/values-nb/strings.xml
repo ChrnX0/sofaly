@@ -32,10 +32,10 @@
     <string name="cfg_ligado">på</string>
     <string name="cfg_so_pc">" · bare med en datamaskin"</string>
     <string name="cfg_perm_fixas">Faste tillatelser gitt</string>
-    <string name="cfg_shell_estado">Eget skall</string>
+    <string name="cfg_shell_estado">Avansert tilgang</string>
     <string name="cfg_shell_pareado">paret: Sofaly kobler til igjen av seg selv via trådløs feilsøking</string>
     <string name="cfg_shell_nunca">ikke paret ennå: bruk \"Par uten PC\" nedenfor</string>
-    <string name="cfg_sec_shizuku">Sofalys skall (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofalys avanserte tilgang (Wi-Fi ADB)</string>
     <string name="cfg_parear">Par uten PC</string>
     <string name="cfg_parear_det">Åpner Androids paringsskjerm med et tastatur fra Sofaly øverst</string>
     <string name="cfg_acess_off">Sofalys tilgjengelighetstjeneste er av</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Trådløs feilsøking</string>
     <string name="cfg_depuracao_on">holdes på av Sofaly</string>
     <string name="cfg_depuracao_android">slik Android lar det være</string>
-    <string name="cfg_chave">Nøkkel for eget skall</string>
+    <string name="cfg_chave">Nøkkel til avansert tilgang</string>
     <string name="cfg_calculando">beregner…</string>
     <string name="cfg_erro">feil: %1$s</string>
     <string name="cfg_licencas">Lisenser og kreditter</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlegg</string>
     <string name="rec_sobre_sem">uten den: notater og paring uten PC vises ikke over apper</string>
     <string name="rec_seguras">Sikre innstillinger</string>
-    <string name="rec_seguras_sem">uten den: ingen DNS-endring og ingen automatisk omstart av tastetjenesten og trådløs feilsøking (bare med en PC eller Sofalys skall)</string>
+    <string name="rec_seguras_sem">uten den: ingen DNS-endring og ingen automatisk omstart av knappetjenesten og trådløs feilsøking (bare med en PC eller Sofalys avanserte tilgang)</string>
     <string name="rec_teclas">Tastetjeneste</string>
     <string name="rec_teclas_sem">uten den: HOME kan åpne Google-launcheren og Netflix/YouTube-tastene tilordnes ikke på nytt</string>
     <string name="rec_tudo">ingenting mangler</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Mine servere</string>
     <string name="dns_adicionar">+  Legg til server</string>
     <string name="dns_adicionar_det">DNS-over-TLS-adresse, som dns.example.com</string>
-    <string name="dns_sem_permissao">Ingen tillatelse til å endre DNS. Webpanelet kan ikke gi den ennå: par Sofaly-skallet i Innstillinger › System › Avansert.</string>
+    <string name="dns_sem_permissao">Ingen tillatelse til å endre DNS. Nettpanelet kan ikke gi den ennå: slå på Sofalys avanserte tilgang i Innstillinger › System › Avansert.</string>
     <string name="dns_troque_antes">bytt server før du fjerner denne</string>
     <string name="dns_remover_q">Fjerne %1$s?</string>
     <string name="dns_remover">Fjern</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Apper (siste 7 dager)</string>
     <string name="diag_lendo">Leser apphistorikken</string>
     <string name="diag_sem_perm">Ingen tillatelse til å lese andre appers krasj</string>
-    <string name="diag_sem_perm_det">Sofaly gir seg selv READ_LOGS og DUMP via sitt eget skall; vent noen minutter eller start TV-en på nytt</string>
+    <string name="diag_sem_perm_det">Sofaly gir seg selv tillatelse til å lese loggene til TV-en via den avanserte tilgangen; vent noen minutter eller start TV-en på nytt</string>
     <string name="diag_nada">ingenting registrert</string>
     <string name="diag_erros">Sofaly-feil (registrert av Sofaly selv)</string>
     <string name="diag_sem_erros">Ingen feil registrert</string>
@@ -810,12 +810,12 @@
     <string name="home_instalado_externo">%1$s er nå på den eksterne lagringen.</string>
     <string name="home_instalado_dispositivo">%1$s er tilbake på denne enheten.</string>
     <string name="home_instalar_lugar_falhou">Kunne ikke flytte %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">TV-ens eget skall er ikke aktivt</string>
+    <string name="home_instalar_lugar_sem_shell">TV-ens avanserte tilgang er ikke på</string>
     <string name="home_instalar_lugar_sem_pendrive">ingen USB-stasjon satt opp som TV-lagring</string>
     <string name="st_titulo">USB-stasjon og lagring</string>
     <string name="st_explica">Velg hvordan TV-en bruker en USB-stasjon. Lite plass? Den kan bli TV-lagring for tunge apper.</string>
     <string name="st_linha_det">Bruk en USB-stasjon som TV-lagring</string>
-    <string name="st_sem_shell">Krever TV-ens eget skall (Innstillinger › System › Avansert).</string>
+    <string name="st_sem_shell">Trenger TV-ens avanserte tilgang (Innstillinger › System › Avansert).</string>
     <string name="st_sem_pen">Ingen USB-stasjon tilkoblet.</string>
     <string name="st_tv_livre">TV-lagring: %1$s ledig av %2$s</string>
     <string name="st_pen">USB-stasjon · %1$s · %2$s</string>

@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">MCP से TV से जुड़ने वाले Claude, ChatGPT और दूसरे (PIN या Google खाते के अलावा)।</string>
     <string name="cl_acao_mcp_acoes">AI के माँगे काम</string>
     <string name="cl_acao_mcp_acoes_det">ऐप खोलना, वॉल्यूम, अलार्म और तय सूची के दूसरे काम।</string>
-    <string name="cl_acao_mcp_shell">AI के शेल कमांड</string>
-    <string name="cl_acao_mcp_shell_det">TV शेल में कोई भी कमांड, adb की तरह। सबसे ख़तरनाक।</string>
+    <string name="cl_acao_mcp_shell">AI के उन्नत कमांड</string>
+    <string name="cl_acao_mcp_shell_det">TV पर कोई भी कमांड, adb की तरह। सबसे ख़तरनाक।</string>
     <string name="cl_acao_instalar">ऐप इंस्टॉल करें</string>
     <string name="cl_acao_instalar_det">पैनल से भेजा APK (PIN के अलावा)।</string>
     <string name="cl_acao_remover">ऐप अनइंस्टॉल करें, रोकें या उसका डेटा साफ़ करें</string>

@@ -31,10 +31,10 @@
     <string name="cfg_ligado">مفعّل</string>
     <string name="cfg_so_pc">" · فقط بكمبيوتر"</string>
     <string name="cfg_perm_fixas">أذونات ثابتة ممنوحة</string>
-    <string name="cfg_shell_estado">الصدفة الخاصة</string>
+    <string name="cfg_shell_estado">الوصول المتقدم</string>
     <string name="cfg_shell_pareado">مقترن: Sofaly يعيد الاتصال وحده عبر تصحيح الأخطاء اللاسلكي</string>
     <string name="cfg_shell_nunca">غير مقترن بعد: استخدم “الإقران بدون كمبيوتر” أدناه</string>
-    <string name="cfg_sec_shizuku">صدفة Sofaly (ADB عبر Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">الوصول المتقدم في Sofaly (ADB عبر Wi-Fi)</string>
     <string name="cfg_parear">الإقران بدون كمبيوتر</string>
     <string name="cfg_parear_det">يفتح شاشة إقران Android مع لوحة أرقام Sofaly فوقها</string>
     <string name="cfg_acess_off">خدمة إمكانية الوصول للمشغّل متوقفة</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">تصحيح الأخطاء اللاسلكي</string>
     <string name="cfg_depuracao_on">يبقيه Sofaly مفعّلًا</string>
     <string name="cfg_depuracao_android">كما يتركه Android</string>
-    <string name="cfg_chave">مفتاح الصدفة الخاصة</string>
+    <string name="cfg_chave">مفتاح الوصول المتقدم</string>
     <string name="cfg_calculando">جارٍ الحساب…</string>
     <string name="cfg_erro">خطأ: %1$s</string>
     <string name="cfg_licencas">التراخيص والشكر</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">الظهور فوق التطبيقات</string>
     <string name="rec_sobre_sem">بدونه: الملاحظات والإقران بدون كمبيوتر لا تظهر فوق التطبيقات</string>
     <string name="rec_seguras">الإعدادات الآمنة</string>
-    <string name="rec_seguras_sem">بدونه: لا تغيير لـDNS ولا إعادة تشغيل تلقائية لخدمة الأزرار وتصحيح الأخطاء اللاسلكي (فقط بكمبيوتر أو صدفة Sofaly)</string>
+    <string name="rec_seguras_sem">بدونه: لا تغيير لـDNS ولا إعادة تشغيل تلقائية لخدمة الأزرار وتصحيح الأخطاء اللاسلكي (فقط بكمبيوتر أو بالوصول المتقدم في Sofaly)</string>
     <string name="rec_teclas">خدمة الأزرار</string>
     <string name="rec_teclas_sem">بدونها: قد يفتح HOME مشغّل Google ولا يُعاد تعيين زرّي Netflix/YouTube</string>
     <string name="rec_tudo">لا شيء ناقص</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">خوادمي</string>
     <string name="dns_adicionar">+  إضافة خادم</string>
     <string name="dns_adicionar_det">عنوان DNS-over-TLS، مثل dns.example.com</string>
-    <string name="dns_sem_permissao">لا يوجد إذن لتغيير DNS. لوحة الويب لا تمنحه بعد: اقرن صدفة Sofaly في الإعدادات › النظام › متقدم.</string>
+    <string name="dns_sem_permissao">لا يوجد إذن لتغيير DNS. لوحة الويب لا تمنحه بعد: فعّل الوصول المتقدم في Sofaly من الإعدادات › النظام › متقدم.</string>
     <string name="dns_troque_antes">بدّل الخادم قبل إزالة هذا</string>
     <string name="dns_remover_q">إزالة %1$s؟</string>
     <string name="dns_remover">إزالة</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">التطبيقات (آخر 7 أيام)</string>
     <string name="diag_lendo">قراءة سجل التطبيقات</string>
     <string name="diag_sem_perm">لا يوجد إذن لقراءة أعطال التطبيقات الأخرى</string>
-    <string name="diag_sem_perm_det">Sofaly يمنح نفسه READ_LOGS وDUMP عبر صدفته الخاصة؛ انتظر بضع دقائق أو أعد تشغيل التلفزيون</string>
+    <string name="diag_sem_perm_det">يمنح Sofaly نفسه إذن قراءة سجلات التلفزيون عبر الوصول المتقدم؛ انتظر بضع دقائق أو أعد تشغيل التلفزيون</string>
     <string name="diag_nada">لا شيء مسجّل</string>
     <string name="diag_erros">أخطاء Sofaly (سجّلها بنفسه)</string>
     <string name="diag_sem_erros">لا أخطاء مسجّلة</string>
@@ -783,12 +783,12 @@
     <string name="home_instalado_externo">أصبح %1$s على التخزين الخارجي.</string>
     <string name="home_instalado_dispositivo">عاد %1$s إلى الجهاز.</string>
     <string name="home_instalar_lugar_falhou">تعذّر نقل %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">الصدفة الخاصة بالتلفزيون غير نشطة</string>
+    <string name="home_instalar_lugar_sem_shell">الوصول المتقدم للتلفزيون غير مفعّل</string>
     <string name="home_instalar_lugar_sem_pendrive">لا توجد ذاكرة USB مُعدّة كتخزين للتلفزيون</string>
     <string name="st_titulo">ذاكرة USB والتخزين</string>
     <string name="st_explica">اختر كيف يستخدم التلفزيون ذاكرة USB. المساحة قليلة؟ يمكن أن تصبح تخزينًا للتلفزيون للتطبيقات الكبيرة.</string>
     <string name="st_linha_det">استخدام ذاكرة USB كتخزين للتلفزيون</string>
-    <string name="st_sem_shell">يحتاج إلى الصدفة الخاصة بالتلفزيون (الإعدادات › النظام › متقدم).</string>
+    <string name="st_sem_shell">يحتاج إلى الوصول المتقدم للتلفزيون (الإعدادات › النظام › متقدم).</string>
     <string name="st_sem_pen">لا توجد ذاكرة USB.</string>
     <string name="st_tv_livre">تخزين التلفزيون: %1$s متاحة من %2$s</string>
     <string name="st_pen">ذاكرة USB · %1$s · %2$s</string>
