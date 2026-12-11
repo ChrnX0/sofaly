@@ -1029,3 +1029,89 @@ function desenharIcones(r) {
     lista.append(item);
   }
 }
+
+// Outras casas (mesma ligação da tela da TV: código de 8 letras e 4 números conferidos por telefone). Tudo que liga ou
+// remove pede o PIN. Enquanto há uma ligação aberta o painel pergunta à TV a cada 3,5 s; fora disso não pergunta nada.
+let casasTimer = 0;
+let casasFim = null;   // o resultado ("deu certo/errado") fica na tela até a pessoa fazer outra coisa
+function pararCasas() { if (casasTimer) { clearInterval(casasTimer); casasTimer = 0; } }
+function desenharCasas(r) {
+  const lista = $('listaCasas');
+  lista.replaceChildren();
+  if ((r.houses || []).length) {
+    const h = document.createElement('h3'); h.textContent = 'Casas ligadas'; lista.append(h);
+  }
+  for (const c of r.houses || []) {
+    const linha = document.createElement('div'); linha.className = 'cena-linha';
+    const nome = document.createElement('span'); nome.textContent = c.name;
+    const tirar = document.createElement('button'); tirar.type = 'button'; tirar.className = 'botao-secundario'; tirar.textContent = 'Remover';
+    tirar.addEventListener('click', async () => {
+      try {
+        const feito = await comPin('Remover ' + c.name + '?', 'Outras casas', 'Remover',
+          () => chamar('POST', '/api/houses/remove', { id: c.id }));
+        if (feito) { desenharCasas(feito); }
+      } catch (e) { mostrar($('statusCasas'), textoErro(e)); }
+    });
+    linha.append(nome, tirar);
+    lista.append(linha);
+  }
+  const estado = $('estadoCasas');
+  const fim = r.done || casasFim;
+  if (r.done) casasFim = r.done;
+  const titulo = $('tituloEstadoCasas'), codigo = $('codigoGrandeCasas'), texto = $('textoEstadoCasas');
+  const confere = $('textoConfereCasas'), botoes = $('botoesCasas');
+  codigo.hidden = true; confere.hidden = true; botoes.hidden = true; texto.textContent = ''; titulo.textContent = '';
+  if (r.pending) {
+    casasFim = null;
+    const p = r.pending;
+    // O texto inteiro de uma vez: o tradutor troca a frase pelo modelo da língua e põe o nome no lugar.
+    titulo.textContent = p.kind === 'new' ? 'Ligar com ' + p.name + '?' : p.name + (p.kind === 'arrived' ? ' digitou o código' : ' confirmou. Confira os números aqui também');
+    $('numerosCasas').textContent = p.numbers;
+    confere.hidden = false; botoes.hidden = false;
+    estado.hidden = false;
+  } else if (r.code) {
+    casasFim = null;
+    titulo.textContent = 'Mostrar um código';
+    codigo.textContent = r.code; codigo.hidden = false;
+    texto.textContent = 'Leia este código para a outra casa. Na TV de lá: Configurações, Família, Outras casas, Digitar um código. Vale 10 minutos e uma vez só.';
+    estado.hidden = false;
+  } else if (r.waiting) {
+    casasFim = null;
+    texto.textContent = 'Esperando a outra TV confirmar…';
+    estado.hidden = false;
+  } else if (fim) {
+    if (fim.error) texto.textContent = 'Não deu certo. Confira a internet e tente com um código novo.';
+    else {
+      titulo.textContent = 'Ligada com ' + fim.name + '. As duas TVs mostram estes números. Para assistir junto, abra um título e escolha Assistir junto.';
+      codigo.textContent = fim.numbers; codigo.hidden = false;
+    }
+    estado.hidden = false;
+  } else {
+    estado.hidden = true;
+  }
+  // Pergunta de novo só enquanto a ligação está aberta (código, espera ou números na tela).
+  if (r.code || r.waiting || r.pending) {
+    if (!casasTimer) casasTimer = setInterval(() => { if ($('abaFamilia').hidden) pararCasas(); else carregarCasas().catch(() => {}); }, 3500);
+  } else pararCasas();
+}
+async function carregarCasas() { desenharCasas(await chamar('GET', '/api/houses')); }
+async function agirCasas(titulo, texto, rotulo, caminho, corpo) {
+  mostrar($('statusCasas'), '');
+  try {
+    const r = await comPin(titulo, texto, rotulo, () => chamar('POST', caminho, corpo));
+    if (r) { casasFim = null; desenharCasas(r); }
+  } catch (e) { mostrar($('statusCasas'), textoErro(e)); }
+}
+$('btnCasasMostrar').addEventListener('click', () => agirCasas('Mostrar um código', 'A outra casa digita na TV dela', 'Mostrar um código', '/api/houses/code'));
+$('formCasasDigitar').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const codigo = $('codigoCasas').value.trim();
+  if (!codigo) { mostrar($('statusCasas'), 'Esse código não funcionou. Ele tem 8 letras e números e vale 10 minutos.'); return; }
+  agirCasas('Digitar um código', 'O código que a outra TV está mostrando', 'Digitar um código', '/api/houses/use', { code: codigo });
+});
+$('btnCasasLigar').addEventListener('click', () => agirCasas($('tituloEstadoCasas').textContent, 'Se forem diferentes, cancele', 'Ligar', '/api/houses/confirm'));
+$('btnCasasCancelar').addEventListener('click', async () => {
+  mostrar($('statusCasas'), '');
+  try { desenharCasas(await chamar('POST', '/api/houses/refuse')); } catch (e) { mostrar($('statusCasas'), textoErro(e)); }
+});
+document.addEventListener('aba', (ev) => { if (ev.detail === 'familia') carregarCasas().catch(() => {}); else pararCasas(); });

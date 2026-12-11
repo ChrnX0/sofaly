@@ -879,6 +879,29 @@
         <h2>Ligar e desligar</h2>
         <div class="lista-chaves"></div>
       </div>
+      <div class="cartao" id="cartaoCasas">
+        <h2>Outras casas</h2>
+        <p class="aviso">Ligue esta TV à TV de um parente para assistir junto, mesmo longe. Só vão play, pausa e reações, tudo cifrado. Ninguém precisa criar conta.</p>
+        <div id="listaCasas" class="lista-registro"></div>
+        <div class="barra-acoes casas-acoes">
+          <button type="button" class="botao-secundario" id="btnCasasMostrar">Mostrar um código</button>
+          <form id="formCasasDigitar" class="casas-digitar">
+            <input id="codigoCasas" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD EFGH" aria-label="Digitar um código">
+            <button type="submit" class="botao-secundario">Digitar um código</button>
+          </form>
+        </div>
+        <div id="estadoCasas" class="casas-estado" role="status" hidden>
+          <p id="tituloEstadoCasas" class="casas-titulo"></p>
+          <p id="codigoGrandeCasas" class="casas-codigo" hidden></p>
+          <p id="textoEstadoCasas" class="aviso"></p>
+          <p id="textoConfereCasas" class="aviso" hidden><span>Confira pelo telefone se a outra TV mostra os mesmos números</span>: <strong id="numerosCasas" class="casas-numeros"></strong> <span>Se forem diferentes, cancele</span>.</p>
+          <div id="botoesCasas" class="barra-acoes" hidden>
+            <button type="button" class="botao-primario" id="btnCasasLigar">Ligar</button>
+            <button type="button" class="botao-secundario" id="btnCasasCancelar">Cancelar</button>
+          </div>
+        </div>
+        <p id="statusCasas" class="aviso" hidden></p>
+      </div>
       <div class="cartao" id="cartaoMural">
         <h2>Mural da família</h2>
         <p class="aviso">No painel rápido da TV, com a chave "Mural da família no painel rápido" ligada: lista de compras e até 3 recados fixos. Lá dá para marcar um recado como lido e apagar.</p>
