@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.player.Jellyfin
 import br.paulo.tvlauncher.player.Plex
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -14,5 +15,13 @@ class PlexMarcaTest {
         assertFalse(url, url.contains("One", ignoreCase = true))
         assertEquals(Plex.PRODUTO, Plex.cabecalhos("tv-1")["X-Plex-Product"])
         assertTrue(url.contains("clientID=tv-1") && url.contains("code=AB12"))
+    }
+
+    /** O painel do Jellyfin/Emby lista o aparelho pelo nome do app: Sofaly, não o nome antigo. */
+    @Test fun jellyfinSeApresentaComoSofaly() {
+        val c = Jellyfin.cabecalho("tv-1", "tok")
+        assertTrue(c, c.startsWith("MediaBrowser Client=\"Sofaly\","))
+        assertFalse(c, c.contains("TvLauncher"))
+        assertTrue(c.contains("DeviceId=\"tv-1\"") && c.contains("Token=\"tok\""))
     }
 }
