@@ -44,7 +44,7 @@ class ExtrasActivity : Activity() {
         val LINHAS_DA_BUSCA = listOf(R.string.pb_filtro, R.string.dormir_titulo, R.string.dormir_teto, R.string.noite_teto_casa, R.string.tela_titulo, R.string.kids_break_title,
             R.string.extras_caches, R.string.extras_consumo, R.string.extras_tocando, R.string.tec_titulo, R.string.extras_teclas,
             R.string.extras_calibracao, R.string.casa_titulo, R.string.extras_acordar_pc, R.string.extras_diario_ver,
-            R.string.extras_diario_apagar)
+            R.string.extras_diario_apagar, R.string.ver_conferir, R.string.cfg_licencas)
     }
     private lateinit var coluna: LinearLayout
     private lateinit var tela: ColumnsScreen
@@ -150,6 +150,12 @@ class ExtrasActivity : Activity() {
             Fundo.rodar { DiarioDns.apagarTudo(applicationContext) }
             aviso(getString(R.string.extras_diario_apagado))
         }
+        // Vindas do 1º nível de Sistema (11/12/2026, vieses fase 2): quem procura acha aqui; Licenças também em "Sobre".
+        if (ConferirTvActivity.ids(this).isNotEmpty()) linha({ getString(R.string.ver_conferir) }, {
+            val ids = ConferirTvActivity.ids(this)
+            getString(R.string.ver_conferir_det, br.paulo.tvlauncher.settings.RoteiroConferencia.conferidos(ConferirTvActivity.estado(this), ids), ids.size)
+        }) { startActivity(Intent(this, ConferirTvActivity::class.java)) }
+        linha({ getString(R.string.cfg_licencas) }) { startActivity(Intent(this, LicencasActivity::class.java)) }
         // OK confere de novo e diz o resultado (25/11/2026, TodoBotaoFazAlgoTest: a linha focava e o OK não fazia nada).
         // Sem dono não dá para saber se há atualização nem segurá-la para a madrugada: "nenhuma pendente" enganava
         // (caça 03/12/2026). A linha mostra a janela e que ela precisa do dono.

@@ -7,7 +7,7 @@ import android.os.Bundle
 import br.paulo.tvlauncher.settings.RoteiroConferencia
 
 /**
- * Tela "Conferir na TV" (14/11/2026, ideia 63; Configurações > Sistema > Esta versão). Lista o que conferir com o
+ * Tela "Conferir na TV" (14/11/2026, ideia 63; Configurações > Sistema > Avançado > Extras > Ferramentas desde 11/12/2026). Lista o que conferir com o
  * controle nesta versão (strings_versoes.xml); OK num item pergunta Sim/Não e grava (RoteiroConferencia). As conversas
  * leem o resultado pelo adb: EXTRAS "roteiro". Na maquete era ▲/▼ direto na linha, mas ▲/▼ já movem o foco na lista:
  * a resposta foi para um cartão de Sim/Não.
