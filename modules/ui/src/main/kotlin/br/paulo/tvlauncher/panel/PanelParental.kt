@@ -5,6 +5,8 @@ import br.paulo.tvlauncher.family.ControleParental
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
+import br.paulo.tvlauncher.player.filmes
+import br.paulo.tvlauncher.player.series
 import org.json.JSONArray
 import org.json.JSONObject
 
