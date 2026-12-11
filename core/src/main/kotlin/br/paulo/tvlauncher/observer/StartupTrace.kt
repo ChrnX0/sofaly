@@ -180,6 +180,9 @@ object StartupTrace {
         }
     }
 
+    /** A vigia da abertura a frio ainda usa o gancho do Looper (WakeTrace não liga a dela por cima). */
+    fun vigiandoFila(): Boolean = vigiandoFila
+
     private fun pararFila() {
         if (!vigiandoFila) return
         vigiandoFila = false
