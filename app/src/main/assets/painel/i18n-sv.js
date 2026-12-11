@@ -1,5 +1,12 @@
 // Painel em sv (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Stör inte under film: vanliga aviseringar väntar och kommer tillbaka i en sammanfattning (alarm, dörrklocka och säkerhetslarm visas alltid)",
+"Rodar a faixa de baixo":"Rotera den nedre listen",
+"Som para dormir":"Sömnljud",
+"Ruído branco":"Vitt brus",
+"Ruído rosa":"Rosa brus",
+"Ruído marrom":"Brunt brus",
+"Consumo da TV":"Tv:ns effekt",
+"Preço da energia":"Elpris",
 "Mais opções":"Fler alternativ",
 "Arte do item em foco":"Bild för objektet i fokus",
 "Ilha nos vídeos e no rádio":"Ö i videor och radio",

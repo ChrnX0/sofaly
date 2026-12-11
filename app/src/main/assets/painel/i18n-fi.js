@@ -1,5 +1,12 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Älä häiritse elokuvan aikana: tavalliset ilmoitukset odottavat ja palaavat yhteenvetona (herätys, ovikello ja turvahälytykset näkyvät aina)",
+"Rodar a faixa de baixo":"Kierrätä alapalkkia",
+"Som para dormir":"Nukkumisääni",
+"Ruído branco":"Valkoinen kohina",
+"Ruído rosa":"Vaaleanpunainen kohina",
+"Ruído marrom":"Ruskea kohina",
+"Consumo da TV":"TV:n teho",
+"Preço da energia":"Sähkön hinta",
 "Mais opções":"Lisää valintoja",
 "Arte do item em foco":"Kohdistetun kohteen kuva",
 "Ilha nos vídeos e no rádio":"Saari videoissa ja radiossa",

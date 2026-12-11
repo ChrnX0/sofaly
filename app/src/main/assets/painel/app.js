@@ -1594,6 +1594,10 @@ function desenharConfig(r) {
   $('cfgIlhaClima').checked = !!r.ilhaClima;
   $('cfgIlhaContagem').checked = !!r.ilhaContagem;
   $('cfgIlhaAmanha').checked = !!r.ilhaAmanha;
+  $('cfgRodarFaixa').value = String(r.rodarFaixa ?? 15);
+  $('cfgSomDormir').value = String(r.somDormir ?? 0);
+  $('cfgEnergiaWatts').value = String(r.energiaWatts ?? 0);
+  $('cfgEnergiaCentavos').value = String(r.energiaCentavos ?? 0);
   soClassicoDescanso();
   $('cfgLugarDescanso').value = r.lugarDescanso || 'top_start';
   $('cfgParental').checked = r.parental;
@@ -1704,6 +1708,10 @@ $('cfgAudio').addEventListener('change', (e) => gravarConfig({ campo: 'audio', v
 $('cfgProtetor').addEventListener('change', (e) => gravarConfig({ campo: 'protetorMs', valor: Number(e.target.value) }, 'Tempo do protetor gravado.'));
 $('cfgVidro').addEventListener('change', (e) => gravarConfig({ campo: 'vidroDescanso', valor: e.target.value === '1' }, 'Gravado.'));
 $('cfgHoraDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'horaDescanso', valor: e.target.value }, 'Gravado.'));
+$('cfgRodarFaixa').addEventListener('change', (e) => gravarConfig({ campo: 'rodarFaixa', valor: Number(e.target.value) }, 'Gravado.'));
+$('cfgSomDormir').addEventListener('change', (e) => gravarConfig({ campo: 'somDormir', valor: Number(e.target.value) }, 'Gravado.'));
+$('cfgEnergiaWatts').addEventListener('change', (e) => gravarConfig({ campo: 'energiaWatts', valor: Number(e.target.value) || 0 }, 'Consumo da TV gravado.'));
+$('cfgEnergiaCentavos').addEventListener('change', (e) => gravarConfig({ campo: 'energiaCentavos', valor: Number(e.target.value) || 0 }, 'Preço da energia gravado.'));
 $('cfgCartaoDescanso').addEventListener('change', (e) => gravarConfig({ campo: 'cartaoDescanso', valor: e.target.value }, 'Gravado.'));
 // Hora, faixa de baixo e lugar só valem no descanso Clássico: nos jeitos da Ilha as linhas somem (como na TV).
 // Como na TV (03/12/2026): na home que escurece vale o "Começar depois de"; no descanso do Android, o tempo do protetor.

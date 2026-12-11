@@ -1,5 +1,12 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ne zavarjanak filmnézés közben: a szokásos értesítések várnak, és összefoglalóban térnek vissza (az ébresztő, a csengő és a biztonsági riasztások mindig megjelennek)",
+"Rodar a faixa de baixo":"Az alsó sáv váltakozása",
+"Som para dormir":"Elalvós hang",
+"Ruído branco":"Fehér zaj",
+"Ruído rosa":"Rózsaszín zaj",
+"Ruído marrom":"Barna zaj",
+"Consumo da TV":"A TV teljesítménye",
+"Preço da energia":"Áramár",
 "Mais opções":"További beállítások",
 "Arte do item em foco":"A kijelölt elem képe",
 "Ilha nos vídeos e no rádio":"Sziget a videókban és a rádióban",

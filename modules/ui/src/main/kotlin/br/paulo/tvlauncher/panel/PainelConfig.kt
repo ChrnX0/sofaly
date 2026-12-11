@@ -81,6 +81,11 @@ object PainelConfig {
             .put("cruzParaVer", CruzOnda3.ligado(app, CruzOnda3.CHAVE_PARAVER))
             .put("cruzOutros", CruzOnda3.ligado(app, CruzOnda3.CHAVE_OUTROS))
             .put("voltar2", CruzOnda3.voltar2(app))
+            // Rodada 3 (Descanso e sono): as mesmas chaves de Configurações > Tela e energia da TV.
+            .put("rodarFaixa", br.paulo.tvlauncher.screensaver.SleepingHome.rotateSeconds(app))
+            .put("somDormir", br.paulo.tvlauncher.alarm.SonsDeDormir.escolha(app))
+            .put("energiaWatts", br.paulo.tvlauncher.settings.Extras.numero(app, br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_WATTS, 0))
+            .put("energiaCentavos", br.paulo.tvlauncher.settings.Extras.numero(app, br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_CENTS_KWH, 0))
             .put("legendaFundo", EfeitosSom.ligado(app, PlayerAcessivel.LEGENDA_FUNDO))
             .put("legendaAmarela", EfeitosSom.ligado(app, PlayerAcessivel.LEGENDA_AMARELA))
             .put("volumeIgual", EfeitosSom.ligado(app, PlayerAcessivel.VOLUME_IGUAL))
@@ -184,6 +189,22 @@ object PainelConfig {
             "cruzParaVer" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); if (CruzOnda3.ligado(app, CruzOnda3.CHAVE_PARAVER) != b) CruzOnda3.alternar(app, CruzOnda3.CHAVE_PARAVER); registrar("cartão Para ver: $b") }
             "cruzOutros" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); if (CruzOnda3.ligado(app, CruzOnda3.CHAVE_OUTROS) != b) CruzOnda3.alternar(app, CruzOnda3.CHAVE_OUTROS); registrar("continuar de outros apps: $b") }
             "voltar2" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); Extras.definirNumero(app, CruzOnda3.CHAVE_VOLTAR2, if (b) 1 else 0); registrar("voltar 2 vezes abre o protetor: $b") }
+            "rodarFaixa" -> {
+                val n = (v as? Number)?.toInt()?.takeIf { it in br.paulo.tvlauncher.screensaver.SleepingHome.ROTATE_OPTIONS } ?: return Resultado.Erro("valor inválido")
+                br.paulo.tvlauncher.screensaver.SleepingHome.setRotate(app, n); registrar("descanso, faixa de baixo roda a cada $n s")
+            }
+            "somDormir" -> {
+                val n = (v as? Number)?.toInt()?.takeIf { it in 0..3 } ?: return Resultado.Erro("valor inválido")
+                br.paulo.tvlauncher.alarm.SonsDeDormir.definir(app, n); registrar("som para dormir: $n")
+            }
+            "energiaWatts" -> {
+                val n = (v as? Number)?.toInt()?.takeIf { br.paulo.tvlauncher.settings.Extras.energyWattsOk(it) } ?: return Resultado.Erro("valor inválido")
+                br.paulo.tvlauncher.settings.Extras.definirNumero(app, br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_WATTS, n); registrar("consumo da TV: $n W")
+            }
+            "energiaCentavos" -> {
+                val n = (v as? Number)?.toInt()?.takeIf { br.paulo.tvlauncher.settings.Extras.energyCentsOk(it) } ?: return Resultado.Erro("valor inválido")
+                br.paulo.tvlauncher.settings.Extras.definirNumero(app, br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_CENTS_KWH, n); registrar("preço da energia: $n centavos/kWh")
+            }
             "legendaFundo" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.LEGENDA_FUNDO, b); registrar("legenda com fundo preto: $b") }
             "legendaAmarela" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.LEGENDA_AMARELA, b); registrar("legenda amarela: $b") }
             "volumeIgual" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.VOLUME_IGUAL, b); registrar("volume parecido entre canais: $b") }
