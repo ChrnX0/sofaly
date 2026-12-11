@@ -15,8 +15,8 @@ class HomeStartupWorkTest {
         .substringAfter("internal fun MainActivity.montarHome()").substringBefore("private fun MainActivity.mapasNaRegua()")
     private val ordem = listOf("Privilegio.religarAcessibilidade(this)", "Privilegio.vigiarDepuracaoSemFio(this)", "PrivilegioDO.aplicar(this)",
         "PainelWeb.ajustar(app)", "RelayTv.ajustar(app)", "HistoricoRede.iniciar(app)", "AutoDesligar.iniciar(app)",
-        "AcordarComLg.iniciar(app)", "if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(this)", "GuardiaoShizuku.vigiar(this)",
-        "GuardiaoShizuku.garantir(this, \"launcher abriu\")", "BoasVindasActivity.talvezMostrar(this)", "VindoDoProjectivyActivity.talvezMostrar(this)")
+        "AcordarComLg.iniciar(app)", "if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(app)", "GuardiaoShizuku.vigiar(app)",
+        "GuardiaoShizuku.garantir(app, \"launcher abriu\")", "BoasVindasActivity.talvezMostrar(this)", "VindoDoProjectivyActivity.talvezMostrar(this)")
 
     @Test fun oOnCreateChamaNoMesmoPonto() {
         val c = onCreate
@@ -47,5 +47,17 @@ class HomeStartupWorkTest {
         // Quem mexe em privilégio continua na hora: a acessibilidade e o Device Owner protegem a própria HOME.
         val antes = abrir.substringBefore("AfterFirstFrame.run(")
         for (x in listOf("Privilegio.religarAcessibilidade(this)", "PrivilegioDO.aplicar(this)")) assertTrue(antes.contains(x))
+    }
+
+    /**
+     * Abertura a frio (ColdOpenDefer, 11/12/2026): a autocura do shell (adb + TLS) espera o 1º quadro da HOME; os
+     * assistentes de 1ª abertura continuam na hora (são tela).
+     */
+    @Test fun shellEsperaOPrimeiroQuadro() {
+        val bloco = abrir.substringAfter("ColdOpenDefer.later(LauncherApp.ADIAR_MS) {").substringBefore("\n    }")
+        for (x in listOf("ShellProprio.diagnosticar(app)", "GuardiaoShizuku.vigiar(app)", "GuardiaoShizuku.garantir(app, \"launcher abriu\")"))
+            assertTrue("$x saiu do bloco do ColdOpenDefer", bloco.contains(x))
+        val depois = abrir.substringAfter("ColdOpenDefer.later(LauncherApp.ADIAR_MS) {").substringAfter("\n    }")
+        for (x in listOf("BoasVindasActivity.talvezMostrar(this)", "VindoDoProjectivyActivity.talvezMostrar(this)")) assertTrue(depois.contains(x))
     }
 }
