@@ -118,6 +118,7 @@ object VozFoco {
         val app = a.applicationContext
         val ouvinte = ViewTreeObserver.OnGlobalFocusChangeListener { _, novo ->
             if (novo == null || !Extras.ligado(app, Extras.Chave.LER_FOCO)) return@OnGlobalFocusChangeListener
+            marcar("1º foco da tela")
             pendente?.get()?.let { raiz.removeCallbacks(it) }
             val r = Runnable { if (novo.isFocused) pedir(textoDe(novo)) }
             pendente = WeakReference(r)
@@ -167,6 +168,7 @@ object VozFoco {
      * 26/11, item 5). Mesma espera de [ESPERA_MS]: andar rápido pela cruz não vira enxurrada.
      */
     fun anunciar(v: View) {
+        marcar(if (v.isFocused) "1º aviso da cruz" else "1º aviso da cruz (sem foco)")
         if (!v.isFocused || !Extras.ligado(v.context, Extras.Chave.LER_FOCO)) return
         val raiz = v.rootView ?: return
         pendente?.get()?.let { raiz.removeCallbacks(it) }
@@ -247,12 +249,26 @@ object VozFoco {
         }
     }
 
+    // Etapas do boot já anotadas no log (uma linha por etapa e processo).
+    private val marcadas = HashSet<String>()
+
+    /**
+     * Anota no log, uma vez por processo, quanto depois do início do processo a etapa aconteceu. Boot da Sala (11/12/2026,
+     * v495451): a 1ª fala saiu em +16,9 s e nada no log dizia quando a cruz ou o foco pediram a frase.
+     */
+    fun marcar(etapa: String) {
+        if (!marcadas.add(etapa)) return
+        val ms = SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()
+        Log.i(TAG, "boot: $etapa em +$ms ms do processo")
+    }
+
     /**
      * Uma frase pedida de fora (foco, cruz, chave). A mesma frase de novo em menos de [REPETIDA_MS] não fala outra vez;
      * as chamadas de dentro (fila ao abrir o motor, religar) vão direto a [falar] e não passam por aqui.
      */
     private fun pedir(frase: String) {
         if (frase.isEmpty()) return
+        marcar("1ª frase pedida")
         val agora = SystemClock.elapsedRealtime()
         if (frase == ultimaFrase && ClockAge.elapsed(ultimaFraseEm, agora) < REPETIDA_MS) return
         ultimaFrase = frase; ultimaFraseEm = agora
