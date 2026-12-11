@@ -13,6 +13,8 @@ import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Gatilhos
 import br.paulo.tvlauncher.SoSe
 import br.paulo.tvlauncher.family.Perfil
+import br.paulo.tvlauncher.family.AgendaPerfisTv
+import br.paulo.tvlauncher.alarm.AgendaPerfis
 import br.paulo.tvlauncher.network.Presenca
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Retrospectiva
@@ -222,6 +224,29 @@ object PainelExtras {
                 ok()
             }
             get && rota == "teclas" -> ok(TesteTeclas.json())
+            // Agenda da família (mesmo dado da tela da TV): a TV troca de perfil sozinha no horário. Ler é livre; gravar pede PIN.
+            get && rota == "agenda-familia" -> ok(JSONObject().put("max", AgendaPerfis.MAX)
+                .put("entradas", JSONArray().apply {
+                    AgendaPerfisTv.lista(app).forEach {
+                        put(JSONObject().put("conta", it.conta).put("nome", Perfil.nome(app, it.conta)).put("dias", it.dias).put("min", it.minuto))
+                    }
+                })
+                .put("perfis", JSONArray().apply {
+                    runCatching { Perfil.perfis(app) }.getOrDefault(emptyList()).forEach {
+                        put(JSONObject().put("conta", it).put("nome", Perfil.nome(app, it)))
+                    }
+                }))
+            post && rota == "agenda-familia" -> {
+                if (!elevada) return pin()
+                val o = corpo ?: return erro(400, "JSON inválido")
+                val lista = AgendaPerfis.ler(o.optJSONArray("entradas")?.toString())
+                if (lista.size != (o.optJSONArray("entradas")?.length() ?: 0)) return erro(400, "troca inválida")
+                val contas = runCatching { Perfil.perfis(app) }.getOrDefault(emptyList()).toSet()
+                lista.firstOrNull { it.conta !in contas }?.let { return erro(400, "perfil desconhecido") }
+                AgendaPerfisTv.gravar(app, lista)
+                PainelArmazem.registrar(app, ip, "agenda da família: ${lista.size}", "ok")
+                ok(JSONObject().put("total", lista.size))
+            }
             get && rota == "cenas" -> ok(JSONObject().put("cenas", JSONArray().apply {
                 Cenas.lista(app).forEach { put(JSONObject().put("nome", it.nome).put("acoes", it.acoes)) }
             }).put("gatilhos", JSONObject(Gatilhos.paraJson(Gatilhos.todos(app))))
