@@ -1828,3 +1828,8 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .mais-opcoes { margin-top: 8px; }
 .mais-opcoes > summary { min-height: 44px; display: flex; align-items: center; margin-top: 0; font-size: 15px; }
 .mais-opcoes[open] > summary { color: var(--texto); }
+
+/* WCAG 2.4.1: link "Pular para o conteúdo" — escondido até receber o foco do teclado (primeiro Tab). */
+.pular-conteudo { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); padding: 12px 20px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 12px; background: var(--acento); color: var(--acento-texto); font-weight: 700; text-decoration: none; }
+.pular-conteudo:focus { transform: none; }
+.conteudo:focus { outline: none; }

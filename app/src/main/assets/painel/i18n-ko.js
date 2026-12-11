@@ -2473,7 +2473,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"그곳에 저장할 권한이 없음",
 "sem conexão":"연결 없음",
 "erro ao gravar":"쓰기 오류",
-"erro inesperado":"예기치 않은 오류"
+"erro inesperado":"예기치 않은 오류",
+"Pular para o conteúdo":"본문으로 건너뛰기"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","앱 $1개를 제거할까요?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","앱 $1개를 숨길까요?"],

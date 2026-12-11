@@ -2473,7 +2473,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"không có quyền lưu ở đó",
 "sem conexão":"không có kết nối",
 "erro ao gravar":"lỗi khi ghi",
-"erro inesperado":"lỗi không mong muốn"
+"erro inesperado":"lỗi không mong muốn",
+"Pular para o conteúdo":"Chuyển đến nội dung"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Gỡ cài đặt $1 ứng dụng?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ẩn $1 ứng dụng?"],
