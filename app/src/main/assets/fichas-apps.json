@@ -46,8 +46,8 @@
 "cat": "entertainment"
 },
 "com.android.backupconfirm": {
-"d": "A tela de confirmar backup ou restauração pelo adb.",
-"q": "Só faz falta para backup pelo adb.",
+"d": "A tela de confirmar backup ou restauração pelo computador.",
+"q": "Só faz falta para backup pelo computador.",
 "r": "seguro",
 "cat": "system"
 },
@@ -254,14 +254,14 @@
 "cat": "system"
 },
 "com.android.sharedstoragebackup": {
-"d": "Backup da memória interna pelo adb.",
-"q": "Só faz falta para backup pelo adb.",
+"d": "Backup da memória interna pelo computador.",
+"q": "Só faz falta para backup pelo computador.",
 "r": "seguro",
 "cat": "system"
 },
 "com.android.shell": {
-"d": "O acesso avançado do Android (adb). O do Sofaly roda com a identidade dele.",
-"q": "O Sofaly perde o acesso avançado, e o adb do PC para de funcionar.",
+"d": "O acesso avançado do Android, que o computador usa para dar comandos à TV. O do Sofaly roda com a identidade dele.",
+"q": "O Sofaly perde o acesso avançado, e o computador deixa de poder dar comandos à TV.",
 "r": "essencial",
 "cat": "system"
 },
@@ -358,7 +358,7 @@
 "cat": "system"
 },
 "com.esaba.downloader": {
-"d": "Downloader (AFTVnews): navegador simples para baixar e instalar APKs por um código numérico.",
+"d": "Downloader (AFTVnews): navegador simples para baixar e instalar apps por um código numérico.",
 "q": "Só ele some; a instalação por código para.",
 "r": "seguro",
 "src": "https://www.aftvnews.com/downloader/",

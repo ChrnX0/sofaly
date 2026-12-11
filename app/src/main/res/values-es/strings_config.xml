@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Permitir siempre</string>
     <string name="cl_modo_bloquear">Bloqueado</string>
     <string name="cl_acao_mcp_cliente">Nuevo inicio de sesión de IA por internet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT y otras conectándose a la TV por MCP (además del PIN o la cuenta de Google).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT y otros conectándose a la TV por MCP, la forma en que una IA habla con ella (además del PIN o la cuenta de Google).</string>
     <string name="cl_acao_mcp_acoes">Acciones pedidas por la IA</string>
     <string name="cl_acao_mcp_acoes_det">Abrir una app, volumen, alarma y otras del catálogo cerrado.</string>
     <string name="cl_acao_mcp_shell">Comandos avanzados de la IA</string>
-    <string name="cl_acao_mcp_shell_det">Cualquier comando en la TV, como adb. El más peligroso.</string>
+    <string name="cl_acao_mcp_shell_det">Cualquier comando en la TV, como lo haría un técnico en un ordenador. El más peligroso.</string>
     <string name="cl_acao_instalar">Instalar una app</string>
-    <string name="cl_acao_instalar_det">APK enviado desde el panel (además del PIN).</string>
+    <string name="cl_acao_instalar_det">App enviada desde el panel (además del PIN).</string>
     <string name="cl_acao_remover">Desinstalar, detener o borrar los datos de una app</string>
     <string name="cl_acao_remover_det">Desde el panel (además del PIN).</string>
     <string name="cl_acao_permissoes">Conceder un permiso o acceso especial a una app</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Red Tailscale</string>
     <string name="cl_rede_tailscale_det">Panel desde tus dispositivos Tailscale, y su lista para Claude</string>
     <string name="cl_shell_claude">Shell para Claude</string>
-    <string name="cl_shell_claude_det">Deja que Claude ejecute cualquier comando en la TV (como adb shell); desactívalo si no lo usas</string>
+    <string name="cl_shell_claude_det">Deja que Claude ejecute cualquier comando en la TV (como un técnico en un ordenador); desactívalo si no lo usas</string>
     <string name="cl_logins">Inicios de sesión de Claude</string>
     <string name="cl_ativos">%1$d activos</string>
     <string name="cl_revogados">revocados</string>

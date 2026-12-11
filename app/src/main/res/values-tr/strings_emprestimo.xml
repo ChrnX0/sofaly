@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Sistem yetkilerini ödünç ver</string>
     <string name="emp_titulo">Kabuğu başka uygulamalara ödünç ver (Shizuku)</string>
-    <string name="emp_titulo_det">Shizuku için yapılan uygulamalar onu yüklemeden çalışır. Her uygulama ilk seferde TV’de PIN ile sorar.</string>
+    <string name="emp_titulo_det">Shizuku için yapılmış uygulamalar (diğer uygulamalara gelişmiş erişim hizmeti) onu yüklemeden çalışır. Her uygulama ilk seferde TV\'de PIN ile sorar.</string>
     <string name="emp_modo_desligado">Kapalı</string>
     <string name="emp_modo_sob_demanda">Bir uygulama ihtiyaç duyduğunda</string>
     <string name="emp_modo_sempre">Her zaman açık</string>

@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">اسمح دائمًا</string>
     <string name="cl_modo_bloquear">محظور</string>
     <string name="cl_acao_mcp_cliente">تسجيل دخول ذكاء اصطناعي جديد عبر الإنترنت</string>
-    <string name="cl_acao_mcp_cliente_det">Claude وChatGPT وغيرها تتصل بالتلفزيون عبر MCP (إضافة إلى PIN أو حساب Google).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude وChatGPT وغيرهما يتصلون بالتلفاز عبر MCP، وهو الطريقة التي يتحدث بها الذكاء الاصطناعي معه (إضافةً إلى PIN أو حساب Google).</string>
     <string name="cl_acao_mcp_acoes">إجراءات يطلبها الذكاء الاصطناعي</string>
     <string name="cl_acao_mcp_acoes_det">فتح تطبيق، الصوت، المنبّه وغيرها من الكتالوج المغلق.</string>
     <string name="cl_acao_mcp_shell">أوامر متقدمة من الذكاء الاصطناعي</string>
-    <string name="cl_acao_mcp_shell_det">أي أمر على التلفزيون، مثل adb. الأخطر بينها.</string>
+    <string name="cl_acao_mcp_shell_det">أي أمر على التلفاز، كما يفعل فنّي أمام الكمبيوتر. الأخطر.</string>
     <string name="cl_acao_instalar">تثبيت تطبيق</string>
-    <string name="cl_acao_instalar_det">ملف APK مرسل من اللوحة (إضافة إلى PIN).</string>
+    <string name="cl_acao_instalar_det">تطبيق مُرسل من اللوحة (إضافةً إلى PIN).</string>
     <string name="cl_acao_remover">إلغاء تثبيت تطبيق أو إيقافه أو مسح بياناته</string>
     <string name="cl_acao_remover_det">من اللوحة (إضافة إلى PIN).</string>
     <string name="cl_acao_permissoes">منح إذن أو وصول خاص لتطبيق</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">شبكة Tailscale</string>
     <string name="cl_rede_tailscale_det">اللوحة من أجهزة Tailscale الخاصة بك، وقائمتها لـClaude</string>
     <string name="cl_shell_claude">الصدفة لـClaude</string>
-    <string name="cl_shell_claude_det">يسمح لـClaude بتشغيل أي أمر على التلفزيون (مثل adb shell)؛ أوقفه إن لم تستخدمه</string>
+    <string name="cl_shell_claude_det">يسمح لـ Claude بتشغيل أي أمر على التلفاز (كفنّي أمام الكمبيوتر)؛ أوقفه إن لم تستخدمه</string>
     <string name="cl_logins">تسجيلات دخول Claude</string>
     <string name="cl_ativos">%1$d نشط</string>
     <string name="cl_revogados">أُلغي</string>

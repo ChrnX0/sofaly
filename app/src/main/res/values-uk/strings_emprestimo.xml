@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Позичити системні повноваження</string>
     <string name="emp_titulo">Позичити оболонку іншим застосункам (Shizuku)</string>
-    <string name="emp_titulo_det">Застосунки для Shizuku працюють без його встановлення. Кожен застосунок питає на телевізорі, з PIN, першого разу.</string>
+    <string name="emp_titulo_det">Застосунки, створені для Shizuku (служби розширеного доступу для інших застосунків), працюють без його встановлення. Кожен застосунок просить доступ на ТВ за допомогою PIN-коду під час першого запуску.</string>
     <string name="emp_modo_desligado">Вимк.</string>
     <string name="emp_modo_sob_demanda">Коли застосунку потрібно</string>
     <string name="emp_modo_sempre">Завжди ввімк.</string>

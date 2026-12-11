@@ -21,7 +21,7 @@
     <string name="extras_teclas">Åpne tastetesteren</string>
     <string name="extras_calibracao">Åpne mønstrene for bildekalibrering</string>
     <string name="extras_acordar_pc">Vekk datamaskinen (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Datamaskinens MAC mangler (panel eller adb)</string>
+    <string name="extras_acordar_sem_mac">Datamaskinens MAC-adresse mangler (oppgi den i panelet)</string>
     <string name="extras_acordar_ok">Pakken er sendt</string>
     <string name="extras_acordar_falhou">Kunne ikke sende</string>
     <string name="extras_ota_pendente">Systemoppdatering venter på tidsvinduet</string>

@@ -22,7 +22,7 @@
     <string name="dormir_proprio">ตารางเวลาของตัวเอง</string>
     <string name="dormir_segue">ตามค่าเริ่มต้น</string>
     <string name="dormir_voltar_padrao">รีเซ็ตวันนี้เป็นค่าเริ่มต้น</string>
-    <string name="extras_VER_TELA">ให้ Claude เห็นหน้าจอ (MCP ver_tela ทีวีจะแสดงประกาศ)</string>
+    <string name="extras_VER_TELA">ให้ Claude เห็นหน้าจอ (ทีวีจะแสดงประกาศ)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">บ้าน</string>
     <string name="casa_sem_config">ตั้งค่า Home Assistant ในแผงควบคุมบนโทรศัพท์: การตั้งค่า › บ้านและระบบอัตโนมัติ, การ์ดบ้าน (Home Assistant)</string>

@@ -22,7 +22,7 @@
     <string name="extras_teclas">Apri la prova tasti</string>
     <string name="extras_calibracao">Apri le immagini di calibrazione</string>
     <string name="extras_acordar_pc">Risveglia il computer (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Manca il MAC del computer (pannello o adb)</string>
+    <string name="extras_acordar_sem_mac">Manca il MAC del computer (indicalo nel pannello)</string>
     <string name="extras_acordar_ok">Pacchetto inviato</string>
     <string name="extras_acordar_falhou">Impossibile inviare</string>
     <string name="extras_ota_pendente">Aggiornamento di sistema in attesa della fascia oraria</string>

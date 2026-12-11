@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Půjčit systémová oprávnění</string>
     <string name="emp_titulo">Půjčit shell jiným aplikacím (Shizuku)</string>
-    <string name="emp_titulo_det">Aplikace vytvořené pro Shizuku fungují bez jeho instalace. Každá aplikace se poprvé zeptá na televizoru s PINem.</string>
+    <string name="emp_titulo_det">Aplikace vytvořené pro Shizuku (službu pokročilého přístupu pro jiné aplikace) fungují bez jeho instalace. Každá aplikace o přístup poprvé žádá na televizi pomocí PINu.</string>
     <string name="emp_modo_desligado">Vypnuto</string>
     <string name="emp_modo_sob_demanda">Když ho aplikace potřebuje</string>
     <string name="emp_modo_sempre">Vždy zapnuto</string>

@@ -21,7 +21,7 @@
     <string name="extras_teclas">Deschide testerul de taste</string>
     <string name="extras_calibracao">Deschide modelele de calibrare a imaginii</string>
     <string name="extras_acordar_pc">Trezește computerul (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Lipsește MAC-ul computerului (panou sau adb)</string>
+    <string name="extras_acordar_sem_mac">Lipsește adresa MAC a computerului (introdu-o în panou)</string>
     <string name="extras_acordar_ok">Pachet trimis</string>
     <string name="extras_acordar_falhou">Nu s-a putut trimite</string>
     <string name="extras_ota_pendente">Actualizarea de sistem așteaptă intervalul</string>

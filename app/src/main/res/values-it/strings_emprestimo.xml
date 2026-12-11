@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Prestare i poteri di sistema</string>
     <string name="emp_titulo">Prestare la shell ad altre app (Shizuku)</string>
-    <string name="emp_titulo_det">Le app fatte per Shizuku funzionano senza installarlo. Ogni app lo chiede sulla TV, con il PIN, la prima volta.</string>
+    <string name="emp_titulo_det">Le app fatte per Shizuku (un servizio di accesso avanzato per altre app) funzionano senza installarlo. Ogni app lo chiede sulla TV, con il PIN, la prima volta.</string>
     <string name="emp_modo_desligado">Disattivato</string>
     <string name="emp_modo_sob_demanda">Quando un’app ne ha bisogno</string>
     <string name="emp_modo_sempre">Sempre attivo</string>

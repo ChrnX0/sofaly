@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">常に許可</string>
     <string name="cl_modo_bloquear">ブロック</string>
     <string name="cl_acao_mcp_cliente">インターネット経由の新しい AI ログイン</string>
-    <string name="cl_acao_mcp_cliente_det">MCP で TV に接続する Claude、ChatGPT など（PIN または Google アカウントに加えて）。</string>
+    <string name="cl_acao_mcp_cliente_det">ClaudeやChatGPTなどがMCP（AIがテレビと話す方法）でテレビに接続（PINコードまたはGoogleアカウントに加えて）。</string>
     <string name="cl_acao_mcp_acoes">AI がリクエストする操作</string>
     <string name="cl_acao_mcp_acoes_det">アプリを開く、音量、アラームなど、決められた一覧の操作。</string>
     <string name="cl_acao_mcp_shell">AIによる高度なコマンド</string>
-    <string name="cl_acao_mcp_shell_det">テレビ上のあらゆるコマンド（adbのようなもの）。最も危険です。</string>
+    <string name="cl_acao_mcp_shell_det">テレビでの任意のコマンド。パソコンで技術者が行うようなもの。最も危険です。</string>
     <string name="cl_acao_instalar">アプリをインストール</string>
-    <string name="cl_acao_instalar_det">パネルから送られた APK（PIN に加えて）。</string>
+    <string name="cl_acao_instalar_det">パネルから送られたアプリ（PINコードに加えて）。</string>
     <string name="cl_acao_remover">アプリのアンインストール、停止、データ消去</string>
     <string name="cl_acao_remover_det">パネルから（PIN に加えて）。</string>
     <string name="cl_acao_permissoes">アプリに権限や特別なアクセスを付与</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Tailscale ネットワーク</string>
     <string name="cl_rede_tailscale_det">Tailscale の端末からパネルを使い、その一覧を Claude に提供</string>
     <string name="cl_shell_claude">Claude 用シェル</string>
-    <string name="cl_shell_claude_det">Claude が TV で任意のコマンドを実行できます（adb shell と同様）。使わないならオフに</string>
+    <string name="cl_shell_claude_det">Claudeがテレビで任意のコマンドを実行できるようにします（パソコンで技術者が行うように）。使わない場合はオフにしてください</string>
     <string name="cl_logins">Claude のログイン</string>
     <string name="cl_ativos">有効 %1$d 件</string>
     <string name="cl_revogados">取り消し済み</string>

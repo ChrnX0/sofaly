@@ -21,7 +21,7 @@
     <string name="extras_teclas">Open the key tester</string>
     <string name="extras_calibracao">Open the picture calibration patterns</string>
     <string name="extras_acordar_pc">Wake the computer (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">The computer MAC is missing (panel or adb)</string>
+    <string name="extras_acordar_sem_mac">The computer\'s MAC is missing (enter it in the panel)</string>
     <string name="extras_acordar_ok">Packet sent</string>
     <string name="extras_acordar_falhou">Could not send</string>
     <string name="extras_ota_pendente">System update waiting for the window</string>

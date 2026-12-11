@@ -16,7 +16,7 @@ const NOMES_CHAVES = {
   MODO_LEVE: 'Modo leve (animações mais curtas)',
   SOM_NAVEGACAO: 'Clique ao navegar nas outras telas',
   RECADO_LINK: 'Recado por link (Home Assistant, TvOverlay)',
-  VER_TELA: 'Ver a tela pelo Claude (MCP ver_tela; a TV avisa)',
+  VER_TELA: 'Ver a tela pelo Claude (a TV avisa)',
   SONO_SUAVE: 'Desligar suave (o timer escurece a tela e baixa o volume nos últimos 5 min)',
   MURAL: 'Mural da família no painel rápido',
   PRESENCA: 'Desligar quando todos saírem de casa (roteador UniFi)',

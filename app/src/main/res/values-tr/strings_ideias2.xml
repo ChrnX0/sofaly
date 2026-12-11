@@ -23,7 +23,7 @@
     <string name="dormir_proprio">kendi programı</string>
     <string name="dormir_segue">varsayılanı izler</string>
     <string name="dormir_voltar_padrao">Bu günü varsayılana döndür</string>
-    <string name="extras_VER_TELA">Claude ekranı görebilsin (MCP ver_tela; TV bir uyarı gösterir)</string>
+    <string name="extras_VER_TELA">Claude ekranı görebilsin (TV bir uyarı gösterir)</string>
     <string name="casa_titulo">Ev</string>
     <string name="casa_sem_config">Home Assistant’ı telefon panelinde ayarlayın: Ayarlar › Ev ve otomasyonlar, Ev (Home Assistant) kartı.</string>
     <string name="casa_carregando">Cihazlar yükleniyor…</string>

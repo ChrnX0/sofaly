@@ -22,7 +22,7 @@
     <string name="extras_teclas">Buka penguji tombol</string>
     <string name="extras_calibracao">Buka pola kalibrasi gambar</string>
     <string name="extras_acordar_pc">Bangunkan komputer (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">MAC komputer belum ada (panel atau adb)</string>
+    <string name="extras_acordar_sem_mac">Alamat MAC komputer belum ada (isi di panel)</string>
     <string name="extras_acordar_ok">Paket terkirim</string>
     <string name="extras_acordar_falhou">Tidak bisa mengirim</string>
     <string name="extras_ota_pendente">Pembaruan sistem menunggu jendela waktunya</string>

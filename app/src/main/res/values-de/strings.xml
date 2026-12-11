@@ -351,11 +351,11 @@
     <string name="atu_erro">Fehler: %1$s %2$s</string>
     <string name="atu_em_dia">aktuell (installiert %1$d, neueste %2$d)</string>
     <string name="atu_sem_tag">Das neueste Release hat keine Version im Tag</string>
-    <string name="atu_sem_apk">Release %1$d hat kein APK oder SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d ohne App-Datei oder Prüfcode</string>
     <string name="atu_sha">Release %1$d: SHA-256 stimmt nicht, nicht installiert</string>
-    <string name="atu_ilegivel">Release %1$d: APK unlesbar</string>
+    <string name="atu_ilegivel">Release %1$d: App-Datei nicht lesbar</string>
     <string name="atu_pacote">Release %1$d: anderes Paket (%2$s)</string>
-    <string name="atu_versao">Release %1$d: APK-Version (%2$d) passt nicht zum Tag</string>
+    <string name="atu_versao">Release %1$d: Dateiversion (%2$d) passt nicht zum Tag</string>
     <string name="atu_chave">GitHub hat Version %1$d, aber sie ist mit einem anderen Schlüssel signiert, den dieser Fernseher nicht akzeptiert: dieser Fernseher wird über einen PC aktualisiert</string>
     <string name="atu_disponivel">Version %1$d bereit zur Installation (installiert %2$d)</string>
     <string name="atu_trocou">die Version hat sich seit der letzten Prüfung geändert</string>

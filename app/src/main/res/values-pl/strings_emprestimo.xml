@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Pożyczanie uprawnień systemowych</string>
     <string name="emp_titulo">Pożycz powłokę innym aplikacjom (Shizuku)</string>
-    <string name="emp_titulo_det">Aplikacje stworzone dla Shizuku działają bez jego instalowania. Każda aplikacja za pierwszym razem pyta na telewizorze, z PIN-em.</string>
+    <string name="emp_titulo_det">Aplikacje stworzone dla Shizuku (usługi zaawansowanego dostępu dla innych aplikacji) działają bez jego instalowania. Każda aplikacja prosi o zgodę na telewizorze, kodem PIN, za pierwszym razem.</string>
     <string name="emp_modo_desligado">Wyłączone</string>
     <string name="emp_modo_sob_demanda">Gdy aplikacja tego potrzebuje</string>
     <string name="emp_modo_sempre">Zawsze włączone</string>

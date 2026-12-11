@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Systemrechte ausleihen</string>
     <string name="emp_titulo">Die Shell an andere Apps ausleihen (Shizuku)</string>
-    <string name="emp_titulo_det">Apps für Shizuku funktionieren, ohne es zu installieren. Jede App fragt beim ersten Mal auf dem Fernseher, mit der PIN.</string>
+    <string name="emp_titulo_det">Apps für Shizuku (ein Dienst für erweiterten Zugriff anderer Apps) laufen, ohne es zu installieren. Jede App fragt beim ersten Mal am Fernseher mit der PIN.</string>
     <string name="emp_modo_desligado">Aus</string>
     <string name="emp_modo_sob_demanda">Wenn eine App es braucht</string>
     <string name="emp_modo_sempre">Immer an</string>

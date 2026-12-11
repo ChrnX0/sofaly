@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">始终允许</string>
     <string name="cl_modo_bloquear">已屏蔽</string>
     <string name="cl_acao_mcp_cliente">通过互联网的新 AI 登录</string>
-    <string name="cl_acao_mcp_cliente_det">Claude、ChatGPT 等通过 MCP 连接电视（除 PIN 或 Google 账号外）。</string>
+    <string name="cl_acao_mcp_cliente_det">Claude、ChatGPT 等通过 MCP（AI 与电视对话的方式）连接电视（除 PIN 码或 Google 账号外）。</string>
     <string name="cl_acao_mcp_acoes">AI 请求的操作</string>
     <string name="cl_acao_mcp_acoes_det">打开应用、音量、闹钟以及固定目录中的其他操作。</string>
     <string name="cl_acao_mcp_shell">AI 的高级命令</string>
-    <string name="cl_acao_mcp_shell_det">电视上的任意命令，类似 adb。最危险的一项。</string>
+    <string name="cl_acao_mcp_shell_det">电视上的任意命令，就像技术人员在电脑上操作。最危险。</string>
     <string name="cl_acao_instalar">安装应用</string>
-    <string name="cl_acao_instalar_det">从面板发送的 APK（除 PIN 外）。</string>
+    <string name="cl_acao_instalar_det">从面板发送的应用（除 PIN 码外）。</string>
     <string name="cl_acao_remover">卸载、停止应用或清除其数据</string>
     <string name="cl_acao_remover_det">来自面板（除 PIN 外）。</string>
     <string name="cl_acao_permissoes">为应用授予权限或特殊访问权限</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Tailscale 网络</string>
     <string name="cl_rede_tailscale_det">从你的 Tailscale 设备访问面板，并向 Claude 提供设备列表</string>
     <string name="cl_shell_claude">Claude 的 Shell</string>
-    <string name="cl_shell_claude_det">允许 Claude 在电视上运行任意命令（类似 adb shell）；不用时请关闭</string>
+    <string name="cl_shell_claude_det">允许 Claude 在电视上运行任意命令（就像技术人员在电脑上）；不用时请关闭</string>
     <string name="cl_logins">Claude 登录</string>
     <string name="cl_ativos">%1$d 个有效</string>
     <string name="cl_revogados">已撤销</string>

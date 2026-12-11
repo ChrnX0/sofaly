@@ -22,7 +22,7 @@
     <string name="extras_teclas">Открыть проверку кнопок</string>
     <string name="extras_calibracao">Открыть калибровочные изображения</string>
     <string name="extras_acordar_pc">Разбудить компьютер (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Не задан MAC компьютера (панель или adb)</string>
+    <string name="extras_acordar_sem_mac">Не хватает MAC-адреса компьютера (укажите его на панели)</string>
     <string name="extras_acordar_ok">Пакет отправлен</string>
     <string name="extras_acordar_falhou">Не удалось отправить</string>
     <string name="extras_ota_pendente">Системное обновление ждёт своего времени</string>

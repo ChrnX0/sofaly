@@ -22,7 +22,7 @@
     <string name="dormir_proprio">program propriu</string>
     <string name="dormir_segue">urmează implicitul</string>
     <string name="dormir_voltar_padrao">Resetează această zi la implicit</string>
-    <string name="extras_VER_TELA">Lasă Claude să vadă ecranul (MCP ver_tela; TV-ul afișează un anunț)</string>
+    <string name="extras_VER_TELA">Lasă Claude să vadă ecranul (TV-ul afișează un anunț)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Casă</string>
     <string name="casa_sem_config">Configurați Home Assistant în panoul de pe telefon: Setări › Casă și automatizări, cardul Casă (Home Assistant).</string>

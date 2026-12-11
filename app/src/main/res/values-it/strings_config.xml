@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Consenti sempre</string>
     <string name="cl_modo_bloquear">Bloccato</string>
     <string name="cl_acao_mcp_cliente">Nuovo accesso di IA via internet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT e altri che si connettono alla TV tramite MCP (oltre al PIN o all’account Google).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT e altri che si collegano alla TV tramite MCP, il modo in cui un\'IA le parla (oltre al PIN o all\'account Google).</string>
     <string name="cl_acao_mcp_acoes">Azioni richieste dall’IA</string>
     <string name="cl_acao_mcp_acoes_det">Aprire un’app, volume, sveglia e altro dal catalogo chiuso.</string>
     <string name="cl_acao_mcp_shell">Comandi avanzati dall’IA</string>
-    <string name="cl_acao_mcp_shell_det">Qualsiasi comando sulla TV, come adb. Il più pericoloso.</string>
+    <string name="cl_acao_mcp_shell_det">Qualsiasi comando sulla TV, come farebbe un tecnico al computer. Il più pericoloso.</string>
     <string name="cl_acao_instalar">Installare un’app</string>
-    <string name="cl_acao_instalar_det">APK inviato dal pannello (oltre al PIN).</string>
+    <string name="cl_acao_instalar_det">App inviata dal pannello (oltre al PIN).</string>
     <string name="cl_acao_remover">Disinstallare, fermare o cancellare i dati di un’app</string>
     <string name="cl_acao_remover_det">Dal pannello (oltre al PIN).</string>
     <string name="cl_acao_permissoes">Concedere un permesso o un accesso speciale a un’app</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Rete Tailscale</string>
     <string name="cl_rede_tailscale_det">Pannello dai tuoi dispositivi Tailscale, e il loro elenco per Claude</string>
     <string name="cl_shell_claude">Shell per Claude</string>
-    <string name="cl_shell_claude_det">Consente a Claude di eseguire qualsiasi comando sulla TV (come adb shell); disattivala se non la usi</string>
+    <string name="cl_shell_claude_det">Lascia che Claude esegua qualsiasi comando sulla TV (come un tecnico al computer); disattiva se non lo usi</string>
     <string name="cl_logins">Accessi di Claude</string>
     <string name="cl_ativos">%1$d attivi</string>
     <string name="cl_revogados">revocati</string>

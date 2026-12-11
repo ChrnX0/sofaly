@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Selalu izinkan</string>
     <string name="cl_modo_bloquear">Diblokir</string>
     <string name="cl_acao_mcp_cliente">Login AI baru lewat internet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT, dan lainnya yang terhubung ke TV lewat MCP (selain PIN atau akun Google).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT, dan lainnya yang terhubung ke TV lewat MCP, cara AI berbicara dengannya (selain PIN atau akun Google).</string>
     <string name="cl_acao_mcp_acoes">Tindakan yang diminta AI</string>
     <string name="cl_acao_mcp_acoes_det">Buka aplikasi, volume, alarm, dan lainnya dari katalog tertutup.</string>
     <string name="cl_acao_mcp_shell">Perintah lanjutan dari AI</string>
-    <string name="cl_acao_mcp_shell_det">Perintah apa pun di TV, seperti adb. Yang paling berbahaya.</string>
+    <string name="cl_acao_mcp_shell_det">Perintah apa pun di TV, seperti teknisi di depan komputer. Yang paling berbahaya.</string>
     <string name="cl_acao_instalar">Pasang aplikasi</string>
-    <string name="cl_acao_instalar_det">APK yang dikirim dari panel (selain PIN).</string>
+    <string name="cl_acao_instalar_det">Aplikasi yang dikirim dari panel (selain PIN).</string>
     <string name="cl_acao_remover">Copot, hentikan, atau hapus data aplikasi</string>
     <string name="cl_acao_remover_det">Dari panel (selain PIN).</string>
     <string name="cl_acao_permissoes">Berikan izin atau akses khusus ke aplikasi</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Jaringan Tailscale</string>
     <string name="cl_rede_tailscale_det">Panel dari perangkat Tailscale Anda, dan daftarnya untuk Claude</string>
     <string name="cl_shell_claude">Shell untuk Claude</string>
-    <string name="cl_shell_claude_det">Mengizinkan Claude menjalankan perintah apa pun di TV (seperti adb shell); matikan jika tidak dipakai</string>
+    <string name="cl_shell_claude_det">Membiarkan Claude menjalankan perintah apa pun di TV (seperti teknisi di depan komputer); matikan jika tidak dipakai</string>
     <string name="cl_logins">Login Claude</string>
     <string name="cl_ativos">%1$d aktif</string>
     <string name="cl_revogados">dicabut</string>

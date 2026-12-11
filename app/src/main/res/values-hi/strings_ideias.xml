@@ -22,7 +22,7 @@
     <string name="extras_teclas">कुंजी परीक्षक खोलें</string>
     <string name="extras_calibracao">तस्वीर कैलिब्रेशन पैटर्न खोलें</string>
     <string name="extras_acordar_pc">कंप्यूटर जगाएँ (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">कंप्यूटर का MAC नहीं है (पैनल या adb)</string>
+    <string name="extras_acordar_sem_mac">कंप्यूटर का MAC पता नहीं है (पैनल में दें)</string>
     <string name="extras_acordar_ok">पैकेट भेजा</string>
     <string name="extras_acordar_falhou">भेजा नहीं जा सका</string>
     <string name="extras_ota_pendente">सिस्टम अपडेट समय-खिड़की का इंतज़ार कर रहा है</string>

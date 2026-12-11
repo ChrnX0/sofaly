@@ -22,7 +22,7 @@
     <string name="dormir_proprio">saját beosztás</string>
     <string name="dormir_segue">az alapértelmezettet követi</string>
     <string name="dormir_voltar_padrao">A nap visszaállítása alapértelmezettre</string>
-    <string name="extras_VER_TELA">A Claude láthatja a képernyőt (MCP ver_tela; a TV értesítést mutat)</string>
+    <string name="extras_VER_TELA">A Claude láthatja a képernyőt (a TV értesítést mutat)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Otthon</string>
     <string name="casa_sem_config">Állítsa be a Home Assistantet a telefonos panelen: Beállítások › Otthon és automatizálások, Otthon (Home Assistant) kártya.</string>

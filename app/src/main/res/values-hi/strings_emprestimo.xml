@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">सिस्टम अधिकार उधार दें</string>
     <string name="emp_titulo">दूसरे ऐप्स को शेल उधार दें (Shizuku)</string>
-    <string name="emp_titulo_det">Shizuku के लिए बने ऐप उसे इंस्टॉल किए बिना चलते हैं। हर ऐप पहली बार टीवी पर PIN के साथ अनुमति मांगता है।</string>
+    <string name="emp_titulo_det">Shizuku के लिए बने ऐप (दूसरे ऐप के लिए उन्नत पहुँच की सेवा) उसे इंस्टॉल किए बिना चलते हैं। हर ऐप पहली बार टीवी पर PIN के साथ पूछता है।</string>
     <string name="emp_modo_desligado">बंद</string>
     <string name="emp_modo_sob_demanda">जब किसी ऐप को ज़रूरत हो</string>
     <string name="emp_modo_sempre">हमेशा चालू</string>

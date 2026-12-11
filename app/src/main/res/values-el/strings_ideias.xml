@@ -21,7 +21,7 @@
     <string name="extras_teclas">Άνοιγμα της δοκιμής κουμπιών</string>
     <string name="extras_calibracao">Άνοιγμα των μοτίβων βαθμονόμησης εικόνας</string>
     <string name="extras_acordar_pc">Ξύπνημα υπολογιστή (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Λείπει η MAC του υπολογιστή (πίνακας ή adb)</string>
+    <string name="extras_acordar_sem_mac">Λείπει η διεύθυνση MAC του υπολογιστή (δώστε την στον πίνακα)</string>
     <string name="extras_acordar_ok">Το πακέτο στάλθηκε</string>
     <string name="extras_acordar_falhou">Δεν ήταν δυνατή η αποστολή</string>
     <string name="extras_ota_pendente">Η ενημέρωση συστήματος περιμένει το παράθυρο</string>

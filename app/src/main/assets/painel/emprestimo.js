@@ -43,7 +43,7 @@ async function carregarEmprestimo() {
         const fazer = () => chamar('POST', '/api/shizuku/app', { pacote: a.pacote, acao });
         try {
           const ok = a.permitido ? await fazer()
-            : await confirmar('Permitir o acesso avançado?', `${a.nome} vai poder fazer na TV o que o adb faz.`, 'Permitir', fazer);
+            : await confirmar('Permitir o acesso avançado?', `${a.nome} vai poder fazer na TV o que o acesso avançado do Android faz.`, 'Permitir', fazer);
           if (ok) carregarEmprestimo();
         } catch (e) { mostrar(status, textoErro(e)); }
       });

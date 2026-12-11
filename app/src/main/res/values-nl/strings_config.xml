@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Altijd toestaan</string>
     <string name="cl_modo_bloquear">Geblokkeerd</string>
     <string name="cl_acao_mcp_cliente">Nieuwe AI-login via internet</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT en andere die via MCP met de tv verbinden (naast de pincode of het Google-account).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT en anderen die via MCP verbinding maken met de tv, de manier waarop een AI ermee praat (naast de pincode of het Google-account).</string>
     <string name="cl_acao_mcp_acoes">Door AI gevraagde acties</string>
     <string name="cl_acao_mcp_acoes_det">Een app openen, volume, wekker en andere uit de gesloten catalogus.</string>
     <string name="cl_acao_mcp_shell">Geavanceerde opdrachten van AI</string>
-    <string name="cl_acao_mcp_shell_det">Elke opdracht op de tv, zoals adb. De gevaarlijkste.</string>
+    <string name="cl_acao_mcp_shell_det">Elke opdracht op de tv, zoals een technicus achter een computer. De gevaarlijkste.</string>
     <string name="cl_acao_instalar">Een app installeren</string>
-    <string name="cl_acao_instalar_det">APK verstuurd vanuit het paneel (naast de pincode).</string>
+    <string name="cl_acao_instalar_det">App verstuurd vanuit het paneel (naast de pincode).</string>
     <string name="cl_acao_remover">Een app verwijderen, stoppen of de gegevens ervan wissen</string>
     <string name="cl_acao_remover_det">Vanuit het paneel (naast de pincode).</string>
     <string name="cl_acao_permissoes">Een app een recht of speciale toegang geven</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Tailscale-netwerk</string>
     <string name="cl_rede_tailscale_det">Paneel vanaf je Tailscale-apparaten, en hun lijst voor Claude</string>
     <string name="cl_shell_claude">Shell voor Claude</string>
-    <string name="cl_shell_claude_det">Laat Claude elke opdracht op de tv uitvoeren (zoals adb shell); zet uit als je het niet gebruikt</string>
+    <string name="cl_shell_claude_det">Laat Claude elke opdracht op de tv uitvoeren (zoals een technicus achter een computer); zet uit als je het niet gebruikt</string>
     <string name="cl_logins">Logins van Claude</string>
     <string name="cl_ativos">%1$d actief</string>
     <string name="cl_revogados">ingetrokken</string>

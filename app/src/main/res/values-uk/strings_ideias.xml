@@ -21,7 +21,7 @@
     <string name="extras_teclas">Відкрити тестер клавіш</string>
     <string name="extras_calibracao">Відкрити шаблони калібрування зображення</string>
     <string name="extras_acordar_pc">Розбудити комп\'ютер (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Бракує MAC комп\'ютера (панель або adb)</string>
+    <string name="extras_acordar_sem_mac">Бракує MAC-адреси комп\'ютера (вкажіть її на панелі)</string>
     <string name="extras_acordar_ok">Пакет надіслано</string>
     <string name="extras_acordar_falhou">Не вдалося надіслати</string>
     <string name="extras_ota_pendente">Оновлення системи чекає на вікно</string>

@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">시스템 권한 빌려주기</string>
     <string name="emp_titulo">다른 앱에 셸 빌려주기 (Shizuku)</string>
-    <string name="emp_titulo_det">Shizuku용 앱이 Shizuku를 설치하지 않아도 작동합니다. 각 앱은 처음에 TV에서 PIN과 함께 요청합니다.</string>
+    <string name="emp_titulo_det">Shizuku(다른 앱을 위한 고급 접근 서비스)용으로 만든 앱은 설치하지 않아도 작동합니다. 각 앱은 처음에 TV에서 PIN 코드로 권한을 요청합니다.</string>
     <string name="emp_modo_desligado">끔</string>
     <string name="emp_modo_sob_demanda">앱이 필요할 때</string>
     <string name="emp_modo_sempre">항상 켬</string>

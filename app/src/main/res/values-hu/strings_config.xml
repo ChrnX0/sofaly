@@ -94,13 +94,13 @@
     <string name="cl_modo_permitir">Mindig engedélyez</string>
     <string name="cl_modo_bloquear">Letiltva</string>
     <string name="cl_acao_mcp_cliente">Új MI-bejelentkezés az interneten át</string>
-    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT és mások csatlakoznak a TV-hez MCP-n át (a PIN-en vagy Google-fiókon felül).</string>
+    <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT és mások, amelyek MCP-n keresztül csatlakoznak a tévéhez, ahogy egy MI beszél vele (a PIN-kódon vagy a Google-fiókon felül).</string>
     <string name="cl_acao_mcp_acoes">Az MI által kért műveletek</string>
     <string name="cl_acao_mcp_acoes_det">Alkalmazás megnyitása, hangerő, ébresztő és mások a zárt katalógusból.</string>
     <string name="cl_acao_mcp_shell">Speciális parancsok az MI-től</string>
-    <string name="cl_acao_mcp_shell_det">Bármilyen parancs a TV-n, mint az adb. A legveszélyesebb.</string>
+    <string name="cl_acao_mcp_shell_det">Bármilyen parancs a tévén, mint egy technikus a számítógépnél. A legveszélyesebb.</string>
     <string name="cl_acao_instalar">Alkalmazás telepítése</string>
-    <string name="cl_acao_instalar_det">A panelről küldött APK (a PIN-en felül).</string>
+    <string name="cl_acao_instalar_det">A panelről küldött alkalmazás (a PIN-kódon felül).</string>
     <string name="cl_acao_remover">Egy alkalmazás eltávolítása, leállítása vagy adatainak törlése</string>
     <string name="cl_acao_remover_det">A panelről (a PIN-en felül).</string>
     <string name="cl_acao_permissoes">Engedély vagy különleges hozzáférés megadása egy alkalmazásnak</string>
@@ -159,7 +159,7 @@
     <string name="cl_rede_tailscale">Tailscale-hálózat</string>
     <string name="cl_rede_tailscale_det">Panel a Tailscale-eszközeiről, és azok listája a Claude-nak</string>
     <string name="cl_shell_claude">Shell a Claude-nak</string>
-    <string name="cl_shell_claude_det">Engedi, hogy a Claude bármilyen parancsot futtasson a TV-n (mint az adb shell); kapcsolja ki, ha nem használja</string>
+    <string name="cl_shell_claude_det">Lehetővé teszi, hogy a Claude bármilyen parancsot futtasson a tévén (mint egy technikus a számítógépnél); kapcsold ki, ha nem használod</string>
     <string name="cl_logins">Claude-bejelentkezések</string>
     <string name="cl_ativos">%1$d aktív</string>
     <string name="cl_revogados">visszavonva</string>

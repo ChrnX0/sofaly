@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Cho mượn quyền hệ thống</string>
     <string name="emp_titulo">Cho ứng dụng khác mượn shell (Shizuku)</string>
-    <string name="emp_titulo_det">Các ứng dụng làm cho Shizuku hoạt động mà không cần cài nó. Mỗi ứng dụng sẽ hỏi trên TV, kèm PIN, ở lần đầu.</string>
+    <string name="emp_titulo_det">Ứng dụng làm cho Shizuku (dịch vụ truy cập nâng cao cho ứng dụng khác) chạy được mà không cần cài nó. Mỗi ứng dụng hỏi trên TV bằng mã PIN ở lần đầu.</string>
     <string name="emp_modo_desligado">Tắt</string>
     <string name="emp_modo_sob_demanda">Khi ứng dụng cần</string>
     <string name="emp_modo_sempre">Luôn bật</string>

@@ -408,11 +408,11 @@
     <string name="atu_erro">fel: %1$s %2$s</string>
     <string name="atu_em_dia">uppdaterad (installerad %1$d, senaste %2$d)</string>
     <string name="atu_sem_tag">Den senaste Release saknar version i taggen</string>
-    <string name="atu_sem_apk">Release %1$d saknar APK eller SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d utan appfil eller kontrollkod</string>
     <string name="atu_sha">Release %1$d: SHA-256 stämmer inte, inte installerad</string>
-    <string name="atu_ilegivel">Release %1$d: oläslig APK</string>
+    <string name="atu_ilegivel">Release %1$d: appfilen går inte att läsa</string>
     <string name="atu_pacote">Release %1$d: annat paket (%2$s)</string>
-    <string name="atu_versao">Release %1$d: APK-versionen (%2$d) stämmer inte med taggen</string>
+    <string name="atu_versao">Release %1$d: filens version (%2$d) stämmer inte med taggen</string>
     <string name="atu_chave">GitHub har version %1$d, men den är signerad med en annan nyckel som den här tv:n inte godtar: den här tv:n uppdateras från en dator</string>
     <string name="atu_migracao_disponivel">version %1$d: redo att flytta den här tv:n till den nya appen</string>
     <string name="atu_migracao_instalando">installerar den nya appen (%1$d); den tar sedan över den här tv:n med alla inställningar</string>

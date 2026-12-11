@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Δανεισμός δυνατοτήτων συστήματος</string>
     <string name="emp_titulo">Δανεισμός του shell σε άλλες εφαρμογές (Shizuku)</string>
-    <string name="emp_titulo_det">Οι εφαρμογές για Shizuku λειτουργούν χωρίς να το εγκαταστήσετε. Κάθε εφαρμογή ρωτά στην τηλεόραση, με το PIN, την πρώτη φορά.</string>
+    <string name="emp_titulo_det">Οι εφαρμογές που φτιάχτηκαν για το Shizuku (μια υπηρεσία προχωρημένης πρόσβασης για άλλες εφαρμογές) λειτουργούν χωρίς να το εγκαταστήσετε. Κάθε εφαρμογή ρωτά στην τηλεόραση με το PIN την πρώτη φορά.</string>
     <string name="emp_modo_desligado">Ανενεργό</string>
     <string name="emp_modo_sob_demanda">Όταν το χρειάζεται μια εφαρμογή</string>
     <string name="emp_modo_sempre">Πάντα ενεργό</string>

@@ -22,7 +22,7 @@
     <string name="dormir_proprio">δικό της πρόγραμμα</string>
     <string name="dormir_segue">ακολουθεί την προεπιλογή</string>
     <string name="dormir_voltar_padrao">Επαναφορά αυτής της ημέρας στην προεπιλογή</string>
-    <string name="extras_VER_TELA">Το Claude να βλέπει την οθόνη (MCP ver_tela· η τηλεόραση δείχνει ειδοποίηση)</string>
+    <string name="extras_VER_TELA">Το Claude να βλέπει την οθόνη (η τηλεόραση δείχνει ειδοποίηση)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Σπίτι</string>
     <string name="casa_sem_config">Ρυθμίστε το Home Assistant στον πίνακα του κινητού: Ρυθμίσεις › Σπίτι και αυτοματισμοί, κάρτα Σπίτι (Home Assistant).</string>

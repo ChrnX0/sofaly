@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">ให้ยืมสิทธิ์ระบบ</string>
     <string name="emp_titulo">ให้แอปอื่นยืมเชลล์ (Shizuku)</string>
-    <string name="emp_titulo_det">แอปที่สร้างสำหรับ Shizuku ทำงานได้โดยไม่ต้องติดตั้ง Shizuku แต่ละแอปจะถามบนทีวีพร้อม PIN ในครั้งแรก</string>
+    <string name="emp_titulo_det">แอปที่สร้างสำหรับ Shizuku (บริการเข้าถึงขั้นสูงสำหรับแอปอื่น) ใช้งานได้โดยไม่ต้องติดตั้ง แต่ละแอปจะขออนุญาตบนทีวีด้วย PIN ในครั้งแรก</string>
     <string name="emp_modo_desligado">ปิด</string>
     <string name="emp_modo_sob_demanda">เมื่อแอปต้องการ</string>
     <string name="emp_modo_sempre">เปิดตลอดเวลา</string>

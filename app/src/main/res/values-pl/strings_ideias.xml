@@ -22,7 +22,7 @@
     <string name="extras_teclas">Otwórz tester przycisków</string>
     <string name="extras_calibracao">Otwórz wzorce kalibracji obrazu</string>
     <string name="extras_acordar_pc">Obudź komputer (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Brak adresu MAC komputera (panel lub adb)</string>
+    <string name="extras_acordar_sem_mac">Brak adresu MAC komputera (podaj go w panelu)</string>
     <string name="extras_acordar_ok">Pakiet wysłany</string>
     <string name="extras_acordar_falhou">Nie udało się wysłać</string>
     <string name="extras_ota_pendente">Aktualizacja systemu czeka na okno</string>

@@ -21,7 +21,7 @@
     <string name="extras_teclas">Avaa näppäintestaaja</string>
     <string name="extras_calibracao">Avaa kuvan kalibrointikuviot</string>
     <string name="extras_acordar_pc">Herätä tietokone (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Tietokoneen MAC puuttuu (paneeli tai adb)</string>
+    <string name="extras_acordar_sem_mac">Tietokoneen MAC-osoite puuttuu (anna se paneelissa)</string>
     <string name="extras_acordar_ok">Paketti lähetetty</string>
     <string name="extras_acordar_falhou">Lähettäminen epäonnistui</string>
     <string name="extras_ota_pendente">Järjestelmäpäivitys odottaa ikkunaa</string>

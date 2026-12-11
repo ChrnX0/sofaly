@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">システム権限の貸し出し</string>
     <string name="emp_titulo">シェルをほかのアプリに貸す (Shizuku)</string>
-    <string name="emp_titulo_det">Shizuku 対応アプリが Shizuku をインストールせずに動きます。各アプリは初回に TV で PIN 付きで確認します。</string>
+    <string name="emp_titulo_det">Shizuku（他のアプリ向けの高度なアクセスサービス）向けのアプリは、インストールしなくても動きます。各アプリは初回にテレビ上でPINコードで許可を求めます。</string>
     <string name="emp_modo_desligado">オフ</string>
     <string name="emp_modo_sob_demanda">アプリが必要なとき</string>
     <string name="emp_modo_sempre">常にオン</string>

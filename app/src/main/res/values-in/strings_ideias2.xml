@@ -23,7 +23,7 @@
     <string name="dormir_proprio">jadwal sendiri</string>
     <string name="dormir_segue">ikut bawaan</string>
     <string name="dormir_voltar_padrao">Kembalikan hari ini ke bawaan</string>
-    <string name="extras_VER_TELA">Izinkan Claude melihat layar (MCP ver_tela; TV menampilkan pemberitahuan)</string>
+    <string name="extras_VER_TELA">Izinkan Claude melihat layar (TV menampilkan pemberitahuan)</string>
     <string name="casa_titulo">Rumah</string>
     <string name="casa_sem_config">Atur Home Assistant di panel ponsel: Setelan › Rumah dan otomatisasi, kartu Rumah (Home Assistant).</string>
     <string name="casa_carregando">Memuat perangkat…</string>

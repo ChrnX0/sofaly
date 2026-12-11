@@ -22,7 +22,7 @@
     <string name="extras_teclas">Ouvrir le testeur de touches</string>
     <string name="extras_calibracao">Ouvrir les mires de calibrage de l’image</string>
     <string name="extras_acordar_pc">Réveiller l’ordinateur (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">L’adresse MAC de l’ordinateur manque (panneau ou adb)</string>
+    <string name="extras_acordar_sem_mac">L\'adresse MAC de l\'ordinateur manque (indiquez-la dans le panneau)</string>
     <string name="extras_acordar_ok">Paquet envoyé</string>
     <string name="extras_acordar_falhou">Envoi impossible</string>
     <string name="extras_ota_pendente">Mise à jour système en attente du créneau</string>

@@ -21,7 +21,7 @@
     <string name="extras_teclas">Öppna knapptestaren</string>
     <string name="extras_calibracao">Öppna mönstren för bildkalibrering</string>
     <string name="extras_acordar_pc">Väck datorn (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Datorns MAC saknas (panel eller adb)</string>
+    <string name="extras_acordar_sem_mac">Datorns MAC-adress saknas (ange den i panelen)</string>
     <string name="extras_acordar_ok">Paketet skickat</string>
     <string name="extras_acordar_falhou">Kunde inte skicka</string>
     <string name="extras_ota_pendente">Systemuppdatering väntar på tidsfönstret</string>

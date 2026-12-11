@@ -22,7 +22,7 @@
     <string name="extras_teclas">打开按键测试器</string>
     <string name="extras_calibracao">打开画面校准图</string>
     <string name="extras_acordar_pc">唤醒电脑（Wake-on-LAN）</string>
-    <string name="extras_acordar_sem_mac">缺少电脑的 MAC 地址（面板或 adb）</string>
+    <string name="extras_acordar_sem_mac">缺少电脑的 MAC 地址（请在面板中填写）</string>
     <string name="extras_acordar_ok">数据包已发送</string>
     <string name="extras_acordar_falhou">无法发送</string>
     <string name="extras_ota_pendente">系统更新正在等待时间窗口</string>

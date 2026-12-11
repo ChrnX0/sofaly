@@ -23,7 +23,7 @@
     <string name="dormir_proprio">orario proprio</string>
     <string name="dormir_segue">segue il predefinito</string>
     <string name="dormir_voltar_padrao">Riporta questo giorno al predefinito</string>
-    <string name="extras_VER_TELA">Lascia che Claude veda lo schermo (MCP ver_tela; la TV mostra un avviso)</string>
+    <string name="extras_VER_TELA">Lascia che Claude veda lo schermo (la TV mostra un avviso)</string>
     <string name="casa_titulo">Casa</string>
     <string name="casa_sem_config">Configura Home Assistant nel pannello del telefono: Impostazioni › Casa e automazioni, scheda Casa (Home Assistant).</string>
     <string name="casa_carregando">Caricamento dei dispositivi…</string>

@@ -23,7 +23,7 @@
     <string name="dormir_proprio">horário próprio</string>
     <string name="dormir_segue">segue o padrão</string>
     <string name="dormir_voltar_padrao">Voltar este dia ao padrão</string>
-    <string name="extras_VER_TELA">Ver a tela pelo Claude (MCP ver_tela; a TV avisa)</string>
+    <string name="extras_VER_TELA">Ver a tela pelo Claude (a TV avisa)</string>
     <!-- Tela Casa (redesenho de 13/11/2026) -->
     <string name="casa_titulo">Casa</string>
     <string name="casa_sem_config">Configure o Home Assistant no painel do celular: Configurações › Casa e automações, cartão Casa (Home Assistant).</string>

@@ -351,11 +351,11 @@
     <string name="atu_erro">त्रुटि: %1$s %2$s</string>
     <string name="atu_em_dia">अप-टू-डेट (इंस्टॉल %1$d, नवीनतम %2$d)</string>
     <string name="atu_sem_tag">नवीनतम रिलीज़ के टैग में संस्करण नहीं है</string>
-    <string name="atu_sem_apk">रिलीज़ %1$d में APK या SHA-256 नहीं</string>
+    <string name="atu_sem_apk">Release %1$d बिना ऐप फ़ाइल या सत्यापन कोड के</string>
     <string name="atu_sha">रिलीज़ %1$d: SHA-256 मेल नहीं खाता, इंस्टॉल नहीं किया</string>
-    <string name="atu_ilegivel">रिलीज़ %1$d: APK पढ़ा नहीं जा सकता</string>
+    <string name="atu_ilegivel">Release %1$d: ऐप फ़ाइल पढ़ी नहीं जा सकती</string>
     <string name="atu_pacote">रिलीज़ %1$d: अलग पैकेज (%2$s)</string>
-    <string name="atu_versao">रिलीज़ %1$d: APK वर्शन (%2$d) टैग से मेल नहीं खाता</string>
+    <string name="atu_versao">Release %1$d: फ़ाइल का संस्करण (%2$d) टैग से मेल नहीं खाता</string>
     <string name="atu_chave">GitHub पर वर्शन %1$d है, पर वह दूसरी कुंजी से साइन है जिसे यह TV स्वीकार नहीं करता: यह TV PC से अपडेट होता है</string>
     <string name="atu_disponivel">वर्शन %1$d इंस्टॉल के लिए तैयार (इंस्टॉल %2$d)</string>
     <string name="atu_trocou">पिछली जाँच के बाद वर्शन बदल गया</string>

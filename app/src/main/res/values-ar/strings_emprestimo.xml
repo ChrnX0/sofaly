@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">إعارة صلاحيات النظام</string>
     <string name="emp_titulo">إعارة الواجهة البرمجية (Shell) لتطبيقات أخرى (Shizuku)</string>
-    <string name="emp_titulo_det">تعمل التطبيقات المصممة لـ Shizuku دون تثبيته. كل تطبيق يطلب الإذن على التلفاز، مع رمز PIN، في المرة الأولى.</string>
+    <string name="emp_titulo_det">التطبيقات المصممة لـ Shizuku (خدمة وصول متقدم للتطبيقات الأخرى) تعمل دون تثبيته. يطلب كل تطبيق الإذن على التلفاز برمز PIN في أول مرة.</string>
     <string name="emp_modo_desligado">متوقف</string>
     <string name="emp_modo_sob_demanda">عندما يحتاجه تطبيق</string>
     <string name="emp_modo_sempre">مفعّل دائمًا</string>

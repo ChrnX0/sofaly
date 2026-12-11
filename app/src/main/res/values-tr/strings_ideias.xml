@@ -22,7 +22,7 @@
     <string name="extras_teclas">Tuş test aracını aç</string>
     <string name="extras_calibracao">Görüntü kalibrasyon desenlerini aç</string>
     <string name="extras_acordar_pc">Bilgisayarı uyandır (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Bilgisayarın MAC adresi eksik (panel veya adb)</string>
+    <string name="extras_acordar_sem_mac">Bilgisayarın MAC adresi eksik (panelde girin)</string>
     <string name="extras_acordar_ok">Paket gönderildi</string>
     <string name="extras_acordar_falhou">Gönderilemedi</string>
     <string name="extras_ota_pendente">Sistem güncellemesi zaman aralığını bekliyor</string>

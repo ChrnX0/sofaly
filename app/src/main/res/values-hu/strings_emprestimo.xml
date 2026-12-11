@@ -3,7 +3,7 @@
 <resources>
     <string name="emp_secao">Rendszerképességek kölcsönadása</string>
     <string name="emp_titulo">A shell kölcsönadása más alkalmazásoknak (Shizuku)</string>
-    <string name="emp_titulo_det">A Shizukuhoz készült alkalmazások annak telepítése nélkül működnek. Minden alkalmazás első alkalommal a TV-n kérdez, PIN-nel.</string>
+    <string name="emp_titulo_det">A Shizukuhoz készült alkalmazások (haladó hozzáférési szolgáltatás más alkalmazásoknak) telepítése nélkül működnek. Minden alkalmazás először a tévén kér engedélyt PIN-kóddal.</string>
     <string name="emp_modo_desligado">Ki</string>
     <string name="emp_modo_sob_demanda">Amikor egy alkalmazásnak kell</string>
     <string name="emp_modo_sempre">Mindig be</string>

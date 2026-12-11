@@ -21,7 +21,7 @@
     <string name="extras_teclas">De toetsentester openen</string>
     <string name="extras_calibracao">De testpatronen voor beeldkalibratie openen</string>
     <string name="extras_acordar_pc">De computer wekken (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">Het MAC-adres van de computer ontbreekt (paneel of adb)</string>
+    <string name="extras_acordar_sem_mac">Het MAC-adres van de computer ontbreekt (vul het in via het paneel)</string>
     <string name="extras_acordar_ok">Pakket verstuurd</string>
     <string name="extras_acordar_falhou">Kon niet versturen</string>
     <string name="extras_ota_pendente">Systeemupdate wacht op het venster</string>

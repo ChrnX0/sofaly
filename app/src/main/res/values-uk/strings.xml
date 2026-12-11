@@ -408,11 +408,11 @@
     <string name="atu_erro">помилка: %1$s %2$s</string>
     <string name="atu_em_dia">актуальна (встановлено %1$d, остання %2$d)</string>
     <string name="atu_sem_tag">Останній Release не має версії в тегу</string>
-    <string name="atu_sem_apk">Release %1$d не має APK або SHA-256</string>
+    <string name="atu_sem_apk">Release %1$d без файлу застосунку або коду перевірки</string>
     <string name="atu_sha">Release %1$d: SHA-256 не збігається, не встановлено</string>
-    <string name="atu_ilegivel">Release %1$d: APK не читається</string>
+    <string name="atu_ilegivel">Release %1$d: файл застосунку нечитабельний</string>
     <string name="atu_pacote">Release %1$d: інший пакет (%2$s)</string>
-    <string name="atu_versao">Release %1$d: версія APK (%2$d) не збігається з тегом</string>
+    <string name="atu_versao">Release %1$d: версія файлу (%2$d) не збігається з тегом</string>
     <string name="atu_chave">На GitHub є версія %1$d, але її підписано іншим ключем, який цей телевізор не приймає: цей телевізор оновлюється з ПК</string>
     <string name="atu_migracao_disponivel">версія %1$d: готово перевести цей телевізор на новий застосунок</string>
     <string name="atu_migracao_instalando">встановлюється новий застосунок (%1$d); потім він бере цей телевізор з усіма налаштуваннями</string>

@@ -351,11 +351,11 @@
     <string name="atu_erro">오류: %1$s %2$s</string>
     <string name="atu_em_dia">최신 상태(설치됨 %1$d, 최신 %2$d)</string>
     <string name="atu_sem_tag">최신 릴리스의 태그에 버전이 없음</string>
-    <string name="atu_sem_apk">릴리스 %1$d에 APK 또는 SHA-256이 없음</string>
+    <string name="atu_sem_apk">앱 파일 또는 확인 코드가 없는 Release %1$d</string>
     <string name="atu_sha">릴리스 %1$d: SHA-256이 일치하지 않아 설치하지 않음</string>
-    <string name="atu_ilegivel">릴리스 %1$d: 읽을 수 없는 APK</string>
+    <string name="atu_ilegivel">Release %1$d: 앱 파일을 읽을 수 없음</string>
     <string name="atu_pacote">릴리스 %1$d: 다른 패키지(%2$s)</string>
-    <string name="atu_versao">릴리스 %1$d: APK 버전(%2$d)이 태그와 일치하지 않음</string>
+    <string name="atu_versao">Release %1$d: 파일 버전(%2$d)이 태그와 맞지 않음</string>
     <string name="atu_chave">GitHub에 버전 %1$d이(가) 있지만 이 TV가 허용하지 않는 다른 키로 서명됨: 이 TV는 PC로 업데이트해야 함</string>
     <string name="atu_disponivel">버전 %1$d 설치 준비됨(설치됨 %2$d)</string>
     <string name="atu_trocou">마지막 확인 이후 버전이 바뀜</string>

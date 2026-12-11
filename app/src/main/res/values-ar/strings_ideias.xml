@@ -22,7 +22,7 @@
     <string name="extras_teclas">فتح اختبار الأزرار</string>
     <string name="extras_calibracao">فتح أنماط معايرة الصورة</string>
     <string name="extras_acordar_pc">إيقاظ الكمبيوتر (Wake-on-LAN)</string>
-    <string name="extras_acordar_sem_mac">عنوان MAC للكمبيوتر ناقص (اللوحة أو adb)</string>
+    <string name="extras_acordar_sem_mac">عنوان MAC الخاص بالكمبيوتر مفقود (أدخله في اللوحة)</string>
     <string name="extras_acordar_ok">أُرسلت الحزمة</string>
     <string name="extras_acordar_falhou">تعذّر الإرسال</string>
     <string name="extras_ota_pendente">تحديث النظام ينتظر النافذة الزمنية</string>
