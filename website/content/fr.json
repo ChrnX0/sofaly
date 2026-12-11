@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Depuis le réseau",
-      "Vidéos, musique et photos de Plex, Jellyfin, Emby, dossiers du PC ou du NAS, OneDrive, Dropbox, Box, Google Drive, UPnP et clé USB.",
+      "Vidéos, musique et photos de Plex, Jellyfin, Emby, dossiers du PC ou du NAS, OneDrive, Dropbox, Box, Google Drive et clé USB.",
       "Les serveurs allumés et la clé apparaissent seuls ; les autres via Ajouter."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "La TV comme lecteur réseau",
-      "Copiez des fichiers sur la TV par glisser-déposer : sous Windows elle apparaît dans Ce PC comme un téléphone ; sur Mac, Linux et téléphones, en WebDAV sécurisé.",
+      "Copiez des fichiers sur la TV par glisser-déposer : sous Windows elle apparaît dans Ce PC comme un téléphone ; sur Mac, Linux et téléphones, via une connexion sécurisée.",
       "Accès à distance › Afficher la TV comme lecteur réseau."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "Diagnostic de la TV",
-      "Internet, DNS et pourquoi une appli s'est arrêtée, d'un coup et en phrases compréhensibles.",
+      "La connexion internet et pourquoi une appli s'est arrêtée, d'un coup et en phrases compréhensibles.",
       "« Ok Google, ouvre Diagnostic de la TV »."
     ],
     "scoreboard": [

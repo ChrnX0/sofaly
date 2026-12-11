@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Ze sítě",
-      "Videa, hudba a fotky z Plexu, Jellyfinu, Emby, složek na PC nebo NAS, OneDrive, Dropboxu, Boxu, Google Drive, UPnP a USB disků.",
+      "Videa, hudba a fotky z Plexu, Jellyfinu, Emby, složek na PC nebo NAS, OneDrive, Dropboxu, Boxu, Google Drive a USB disků.",
       "Zapnuté servery a USB disky se objeví samy; ostatní přidáte v Přidat."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV jako síťový disk",
-      "Kopírujte soubory do TV přetažením: ve Windows se objeví v Tento počítač jako telefon; na Macu, Linuxu a telefonech přes zabezpečený WebDAV.",
+      "Kopírujte soubory do TV přetažením: ve Windows se objeví v Tento počítač jako telefon; na Macu, Linuxu a telefonech přes zabezpečené připojení.",
       "Vzdálený přístup › Zobrazit televizor jako síťový disk."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "Diagnostika TV",
-      "Internet, DNS a proč aplikace přestala fungovat, vše najednou a srozumitelnými větami.",
+      "Připojení k internetu a proč aplikace přestala fungovat, vše najednou a srozumitelnými větami.",
       "„Hey Google, otevři Diagnostika TV“."
     ],
     "scoreboard": [

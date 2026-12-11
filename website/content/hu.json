@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "A számítógépről",
-      "Videók, zene és fotók a Plexből, Jellyfinből, Embyből, PC- vagy NAS-mappákból, a OneDrive-ról, Dropboxról, Boxról, Google Drive-ról, UPnP-ről és USB-meghajtókról.",
+      "Videók, zene és fotók a Plexből, Jellyfinből, Embyből, PC- vagy NAS-mappákból, a OneDrive-ról, Dropboxról, Boxról, Google Drive-ról és USB-meghajtókról.",
       "A bekapcsolt szerverek és az USB-meghajtók maguktól megjelennek; a többi a Hozzáadás alá kerül."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "A TV mint hálózati meghajtó",
-      "Másoljon fájlokat a TV-re áthúzással: Windowson az Ez a gép mappában jelenik meg, mint egy telefon; Macen, Linuxon és telefonokon biztonságos WebDAV-on keresztül.",
+      "Másoljon fájlokat a TV-re áthúzással: Windowson az Ez a gép mappában jelenik meg, mint egy telefon; Macen, Linuxon és telefonokon biztonságos kapcsolaton keresztül.",
       "Távoli hozzáférés › A TV megjelenítése hálózati meghajtóként."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "TV-diagnosztika",
-      "Internet, DNS, és hogy miért állt le egy alkalmazás, egyszerre és érthető mondatokban.",
+      "Az internetkapcsolat, és hogy miért állt le egy alkalmazás, egyszerre és érthető mondatokban.",
       "„Hey Google, nyisd meg: TV-diagnosztika”."
     ],
     "scoreboard": [

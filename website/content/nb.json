@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Fra nettverket",
-      "Videoer, musikk og bilder fra Plex, Jellyfin, Emby, mapper på PC eller NAS, OneDrive, Dropbox, Box, Google Disk, UPnP og USB-stasjoner.",
+      "Videoer, musikk og bilder fra Plex, Jellyfin, Emby, mapper på PC eller NAS, OneDrive, Dropbox, Box, Google Disk og USB-stasjoner.",
       "Servere som er på, og USB-stasjoner dukker opp av seg selv; resten legges inn under Legg til."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV-en som nettverksstasjon",
-      "Kopier filer til TV-en ved å dra dem: på Windows dukker den opp i Denne PC-en som en telefon; på Mac, Linux og telefoner via sikker WebDAV.",
+      "Kopier filer til TV-en ved å dra dem: på Windows dukker den opp i Denne PC-en som en telefon; på Mac, Linux og telefoner via en sikker tilkobling.",
       "Fjerntilgang › Vis TV-en som en nettverksstasjon."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "TV-diagnostikk",
-      "Internett, DNS og hvorfor en app stoppet, på én gang og i setninger du forstår.",
+      "Internett-tilkoblingen og hvorfor en app stoppet, på én gang og i setninger du forstår.",
       "«Hey Google, åpne TV-diagnostikk»."
     ],
     "scoreboard": [

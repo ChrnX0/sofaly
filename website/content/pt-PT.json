@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Da rede",
-      "Vídeos, músicas e fotos do Plex, Jellyfin, Emby, pastas do PC ou do NAS, OneDrive, Dropbox, Box, Google Drive, UPnP e pendrive.",
+      "Vídeos, músicas e fotos do Plex, Jellyfin, Emby, pastas do PC ou do NAS, OneDrive, Dropbox, Box, Google Drive e pendrive.",
       "Os servidores ligados e o pendrive aparecem sozinhos; os outros entram em Adicionar."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "A TV como unidade de rede",
-      "Copie ficheiros para a TV a arrastar: no Windows ela aparece em Este Computador como um telemóvel; no Mac, no Linux e no telemóvel, por WebDAV seguro.",
+      "Copie ficheiros para a TV a arrastar: no Windows ela aparece em Este Computador como um telemóvel; no Mac, no Linux e no telemóvel, por uma ligação segura.",
       "Acesso remoto › Mostrar a TV como unidade de rede."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "Diagnóstico da TV",
-      "Internet, DNS e porque uma app parou, tudo de uma vez e em frases que dá para entender.",
+      "A ligação à internet e porque uma app parou, tudo de uma vez e em frases que dá para entender.",
       "“Ok Google, abrir Diagnóstico da TV”."
     ],
     "scoreboard": [

@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Verkosta",
-      "Videot, musiikki ja kuvat Plexistä, Jellyfinistä, Embystä, PC:n tai NAS:n kansioista, OneDrivesta, Dropboxista, Boxista, Google Drivesta, UPnP:stä ja USB-asemilta.",
+      "Videot, musiikki ja kuvat Plexistä, Jellyfinistä, Embystä, PC:n tai NAS:n kansioista, OneDrivesta, Dropboxista, Boxista, Google Drivesta ja USB-asemilta.",
       "Päällä olevat palvelimet ja USB-asemat näkyvät itsestään; muut lisätään kohdassa Lisää."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV verkkoasemana",
-      "Kopioi tiedostoja TV:hen vetämällä: Windowsissa se näkyy kohdassa Tämä tietokone kuten puhelin; Macilla, Linuxilla ja puhelimilla suojatun WebDAVin kautta.",
+      "Kopioi tiedostoja TV:hen vetämällä: Windowsissa se näkyy kohdassa Tämä tietokone kuten puhelin; Macilla, Linuxilla ja puhelimilla suojatun yhteyden kautta.",
       "Etäkäyttö › Näytä TV verkkoasemana."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "TV:n diagnoosi",
-      "Internet, DNS ja miksi sovellus lakkasi toimimasta, kaikki kerralla ja ymmärrettävin lausein.",
+      "Internet-yhteys ja miksi sovellus lakkasi toimimasta, kaikki kerralla ja ymmärrettävin lausein.",
       "“Hey Google, avaa TV:n diagnoosi”."
     ],
     "scoreboard": [
