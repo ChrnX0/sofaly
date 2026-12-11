@@ -196,10 +196,8 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     linhasAoLigar(c)   // "Ao ligar a TV" (StartupApp): o que abre quando a TV acende
     linhaQr(c, DestinoPainel.FOTOS, R.string.qrd_fotos, R.string.qrd_fotos_det)
     linhaQr(c, DestinoPainel.MURAL, R.string.qrd_mural, R.string.qrd_mural_det)
-    // Calibração da imagem (cinza, quase preto/branco, borda, cores, linhas): ficava só em Avançado › Extras, onde ninguém achava.
-    c.addView(linha(getString(R.string.cl_calibrar), getString(R.string.cl_calibrar_det), seta = true) {
-        startActivity(android.content.Intent(this, CalibracaoActivity::class.java))
-    }, lp())
+    // Calibração da imagem voltou para Extras › Ferramentas (11/12/2026, vieses fase 2): é ferramenta de uma vez só; quem
+    // procura acha pela busca ("brilho", "cor": elv_aj_kw_imagem) e pela porta de Extras em Sistema.
     extrasDaAba(c, ExtrasAbas.Aba.ENERGIA)
 }
 

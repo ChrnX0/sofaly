@@ -302,7 +302,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **How this TV is doing.** The TV measures its own numbers (time to open, crashes, alarms on time) and shows them on one screen. Nothing leaves your home. <sub>Advanced › Extras › Tools › How this TV is doing.</sub>
 - **Safe mode.** If a new version misbehaves right after installing, the TV falls back to a safe mode and shows the way out. <sub>Shows up only when needed.</sub>
 - **What changed.** Each version explains what changed and brings a short checklist to try with the remote. <sub>System › What changed.</sub>
-- **Report a problem.** Tell what happened with the remote or from the phone; the TV gathers what's needed, nothing personal. <sub>System › Report a problem.</sub>
+- **Report a problem.** Tell what happened with the remote or from the phone; the TV gathers what's needed, nothing personal. <sub>System › Extras › Tools › Report a problem.</sub>
 - **Wi-Fi that comes back by itself.** If Wi-Fi doesn't come back after an outage, the TV reconnects on its own.
 - **No internet, no scare.** The home screen tells you in one line what still works while the internet is down.
 - **Clean up factory apps.** Moves out of the way the apps that came with the TV and you don't use, with undo, and shows the measured before and after. <sub>System › Advanced › Preinstalled app cleanup.</sub>

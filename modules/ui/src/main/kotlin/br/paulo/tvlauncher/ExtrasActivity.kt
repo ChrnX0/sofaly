@@ -44,7 +44,8 @@ class ExtrasActivity : Activity() {
         val LINHAS_DA_BUSCA = listOf(R.string.pb_filtro, R.string.dormir_titulo, R.string.dormir_teto, R.string.noite_teto_casa, R.string.tela_titulo, R.string.kids_break_title,
             R.string.extras_caches, R.string.extras_consumo, R.string.extras_tocando, R.string.tec_titulo, R.string.extras_teclas,
             R.string.extras_calibracao, R.string.casa_titulo, R.string.extras_acordar_pc, R.string.extras_diario_ver,
-            R.string.extras_diario_apagar, R.string.ver_conferir, R.string.cfg_licencas, R.string.elv_placar_titulo)
+            R.string.extras_diario_apagar, R.string.ver_conferir, R.string.cfg_licencas, R.string.elv_placar_titulo,
+            R.string.cfg_diag, R.string.rel_titulo, R.string.rec_titulo, R.string.brand_about)
     }
     private lateinit var coluna: LinearLayout
     private lateinit var tela: ColumnsScreen
@@ -130,6 +131,12 @@ class ExtrasActivity : Activity() {
             else KidsBreakTv.pular(this) { atualizarTextos() }
         }
         secao(R.string.cfg2_sec_ferramentas)
+        // Vindas do 1º nível de Sistema (11/12/2026, vieses fase 2, proposta Forte), no alto da seção: são as que alguém
+        // procura quando algo dá errado (diagnóstico, relato) ou quer saber da TV (receitas, sobre).
+        linha({ getString(R.string.cfg_diag) }) { startActivity(Intent(this, DiagnosticoActivity::class.java)) }
+        linha({ getString(R.string.rel_titulo) }) { startActivity(Intent(this, RelatarProblemaActivity::class.java)) }
+        linha({ getString(R.string.rec_titulo) }) { startActivity(Intent(this, ReceitasActivity::class.java)) }
+        linha({ getString(R.string.brand_about) }) { startActivity(Intent(this, AboutActivity::class.java)) }
         linha({ getString(R.string.extras_caches) }, { getString(R.string.extras_livre, Caches.livreTexto()) }) {
             emSegundoPlano { Caches.limpar(it).textoTv(it) }
         }

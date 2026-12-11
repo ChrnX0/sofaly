@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.test.platform.app.InstrumentationRegistry
 import br.paulo.tvlauncher.AboutActivity
+import br.paulo.tvlauncher.ExtrasActivity
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.LicencasActivity
 import br.paulo.tvlauncher.home.SplashOverlay
@@ -88,8 +89,18 @@ class SobreEComoFuncionaTest {
         assertTrue("Licenças fora da aba Sistema", linha(c.window.decorView, app.getString(R.string.cfg_licencas)) == null)
         assertTrue("Conferir na TV fora da aba Sistema", linha(c.window.decorView, app.getString(R.string.ver_conferir)) == null)
 
-        linha(c.window.decorView, app.getString(R.string.brand_about))!!.performClick()
-        val sobrePedido = shadowOf(c).nextStartedActivity
+        // "Sobre a Sofaly" foi para Extras › Ferramentas (11/12/2026, vieses fase 2): a porta de Extras fica no fim de Sistema.
+        assertTrue("Sobre fora do 1º nível de Sistema", linha(c.window.decorView, app.getString(R.string.brand_about)) == null)
+        linha(c.window.decorView, app.getString(R.string.extras_titulo))!!.performClick()
+        val extrasPedido = shadowOf(c).nextStartedActivity
+        assertEquals(ExtrasActivity::class.java.name, extrasPedido?.component?.className)
+        val extras = Robolectric.buildActivity(ExtrasActivity::class.java, extrasPedido).setup().get()
+        fun rotulo(v: View, texto: String): View? = if (v is TextView && v.text.toString() == texto) v
+            else (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { rotulo(g.getChildAt(it), texto) } }
+        var linhaSobre: View? = rotulo(extras.window.decorView, app.getString(R.string.brand_about))
+        while (linhaSobre != null && !linhaSobre.isClickable) linhaSobre = linhaSobre.parent as? View
+        linhaSobre!!.performClick()
+        val sobrePedido = shadowOf(extras).nextStartedActivity
         assertEquals(AboutActivity::class.java.name, sobrePedido?.component?.className)
         val sobre = Robolectric.buildActivity(AboutActivity::class.java, sobrePedido).setup().get()
         fun botao(v: View, texto: String): View? = if (v is TextView && v.text.toString() == texto) v

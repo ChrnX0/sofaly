@@ -56,7 +56,7 @@ class SiteCaminhosTest {
         51 to listOf("cfg_titulo", "cl_aba_sistema", "cfg2_aba_avancado", "cl_aba_rede"),
         52 to listOf("cl_aba_sistema", "cfg2_aba_avancado", "extras_titulo", "cfg2_sec_ferramentas", "elv_placar_titulo"),
         53 to listOf("cl_aba_sistema", "ver_novidades"),
-        54 to listOf("cl_aba_sistema", "rel_titulo"),
+        54 to listOf("cl_aba_sistema", "extras_titulo", "cfg2_sec_ferramentas", "rel_titulo"),
         55 to listOf("cl_aba_sistema", "cfg2_aba_avancado", "cl_limpeza"),
         56 to listOf("cfg2_aba_inicio", "tt_titulo"),
         57 to listOf("cfg_titulo", "cfg2_aba_inicio", "rec_aj_simples"),
