@@ -35,6 +35,8 @@ object Plex {
     const val BUSCA = "*busca:"
     private const val PORTA_GDM = 32414
     private const val MAX_BYTES = 8 * 1024 * 1024
+    /** Como o Sofaly se apresenta ao Plex (cabeçalhos e página do código). */
+    const val PRODUTO = "Sofaly"
     private const val PLEX_TV = "https://plex.tv/api/v2"
 
     data class Achado(val nome: String, val endereco: String, val id: String)
@@ -84,7 +86,7 @@ object Plex {
 
     /** Cabeçalhos que o Plex exige de todo app. [aparelho] = identificador fixo desta TV. */
     fun cabecalhos(aparelho: String, token: String = ""): Map<String, String> = buildMap {
-        put("X-Plex-Product", "Sofaly")
+        put("X-Plex-Product", PRODUTO)
         put("X-Plex-Version", "1.0")
         put("X-Plex-Client-Identifier", aparelho)
         put("X-Plex-Platform", "Android")
@@ -111,10 +113,11 @@ object Plex {
 
     /**
      * Página que a pessoa abre no celular (QR code): já vem com o código preenchido. Quem não quiser ler o QR digita o
-     * código em plex.tv/link, que é o caminho que o Plex documenta para TV.
+     * código em plex.tv/link, que é o caminho que o Plex documenta para TV. O nome do produto na página é o mesmo que
+     * vai no cabeçalho X-Plex-Product ([PRODUTO]): antes a página mostrava o nome antigo ("One TV Launcher").
      */
     fun paginaDoCodigo(aparelho: String, codigo: String): String =
-        "https://app.plex.tv/auth#?clientID=${enc(aparelho)}&code=${enc(codigo)}&context%5Bdevice%5D%5Bproduct%5D=One%20TV%20Launcher"
+        "https://app.plex.tv/auth#?clientID=${enc(aparelho)}&code=${enc(codigo)}&context%5Bdevice%5D%5Bproduct%5D=${enc(PRODUTO)}"
 
     // ---------------------------------------------------------------- 3. servidores da conta
 
