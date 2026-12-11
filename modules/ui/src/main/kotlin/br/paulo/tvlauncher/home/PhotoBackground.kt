@@ -12,6 +12,8 @@ import android.graphics.Shader
 import android.view.View
 import br.paulo.tvlauncher.DesignTokens
 import br.paulo.tvlauncher.image.Images
+import br.paulo.tvlauncher.observer.AfterFirstFrame
+import br.paulo.tvlauncher.observer.ColdOpenDefer
 import br.paulo.tvlauncher.settings.Extras
 
 // Saiu de StripBackground.kt na fase 5 da refatoração G (09/12/2026), sem mudar comportamento.
@@ -124,8 +126,33 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
     private var recarregando = false
     private val destinoPronta = RectF()
 
+    /**
+     * Abertura a frio, parte `fundo` (11/12/2026). Porquê: a amostragem da Sala pôs a [fazerPronta] (pintar foto + véus
+     * numa imagem, na CPU, ~30-50 ms) dentro do 1º quadro da HOME. Para quê: o 1º quadro sair antes. Como: até o 1º
+     * quadro a foto é desenhada direto ([desenharDireto], mesmo resultado, PhotoBackgroundBakedTest); a pronta é feita no
+     * quadro seguinte ([AfterFirstFrame], teto 3 s). Depois do 1º quadro (foto trocada, HOME recriada) nada muda.
+     * Desliga com `EXTRAS --es o abertura_ab --es desligar fundo` ([ColdOpenDefer]).
+     */
+    private var prontaLiberada = false
+    private var prontaPedida = false
+
+    /** true = ainda não é hora de fazer a pronta (desenhar direto neste quadro). */
+    private fun esperarPronta(): Boolean {
+        if (prontaLiberada) return false
+        if (!ColdOpenDefer.ligada("fundo") || android.os.Build.FINGERPRINT == "robolectric") { prontaLiberada = true; return false }
+        if (!prontaPedida) {
+            prontaPedida = true
+            // Depois do 1º quadro o run roda na hora (aqui dentro): aí a pronta sai neste mesmo onDraw.
+            AfterFirstFrame.run(3_000L) { prontaLiberada = true; invalidate() }
+        }
+        return !prontaLiberada
+    }
+
     override fun onDraw(c: Canvas) {
-        foto?.let { img -> fazerPronta(img)?.let { pronta = it; foto = null; levarParaPlaca(it) } }
+        foto?.let { img ->
+            if (esperarPronta()) { desenharDireto(c); return }
+            fazerPronta(img)?.let { pronta = it; foto = null; levarParaPlaca(it) }
+        }
         val b = pronta
         if (b == null) { desenharDireto(c); return }
         if (outraProporcao()) recarregar()

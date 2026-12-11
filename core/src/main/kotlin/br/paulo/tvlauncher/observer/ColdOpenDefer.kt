@@ -12,7 +12,9 @@ import java.io.File
  * diz quando a chave está desligada) e o comando adb `EXTRAS --es o abertura_ab`.
  *
  * A/B no mesmo APK: `EXTRAS --es o abertura_ab --es desligar adiar` (vale na próxima abertura a frio; `nenhuma` religa).
- * Partes: `adiar` (esta chave) e `gpu` ([RenderWarmUp]); várias com vírgula (`adiar,gpu`).
+ * Partes: `adiar` (esta chave), `gpu` ([RenderWarmUp]), `fundo` (a imagem pronta da foto depois do 1º quadro,
+ * PhotoBackground) e `relogio` (a barra de cima sem os 3 relógios que a ilha no canto esconde, HomeScreenBuild); várias
+ * com vírgula (`adiar,gpu`).
  */
 object ColdOpenDefer {
     /** Arquivo com as partes desligadas da abertura, separadas por vírgula ("adiar", "gpu"). */
