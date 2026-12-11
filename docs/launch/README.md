@@ -299,7 +299,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Overnight maintenance.** Clears leftovers, repairs permissions and reschedules alarms while you sleep. <sub>Runs by itself.</sub>
 - **TV diagnosis.** Internet, DNS and why an app stopped, all at once and in sentences you can understand. <sub>“Hey Google, open TV diagnosis”.</sub>
 - **Internet speed test.** Measures your internet speed in one tap, in plain words. Wi-Fi signal and response time are in Diagnostics. <sub>Settings › System › Advanced › Network.</sub>
-- **How this TV is doing.** The TV measures its own numbers (time to open, crashes, alarms on time) and shows them on one screen. Nothing leaves your home. <sub>System › How this TV is doing.</sub>
+- **How this TV is doing.** The TV measures its own numbers (time to open, crashes, alarms on time) and shows them on one screen. Nothing leaves your home. <sub>Advanced › Extras › Tools › How this TV is doing.</sub>
 - **Safe mode.** If a new version misbehaves right after installing, the TV falls back to a safe mode and shows the way out. <sub>Shows up only when needed.</sub>
 - **What changed.** Each version explains what changed and brings a short checklist to try with the remote. <sub>System › What changed.</sub>
 - **Report a problem.** Tell what happened with the remote or from the phone; the TV gathers what's needed, nothing personal. <sub>System › Report a problem.</sub>
