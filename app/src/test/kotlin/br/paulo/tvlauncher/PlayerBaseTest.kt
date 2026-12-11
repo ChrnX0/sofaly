@@ -212,4 +212,13 @@ class XtreamExtrasTest {
         val c = Xtream.lerCanais("""[{"stream_id":1,"name":"A","added":"1799000000"},{"stream_id":2,"name":"B","added":null},{"stream_id":3,"name":"C","added":1799000001}]""", conta)
         org.junit.Assert.assertEquals(listOf(1_799_000_000L, 0L, 1_799_000_001L), c.map { it.adicionado })
     }
+
+    @Test fun nullDoServidorNaoViraTextoNoCanal() {
+        val conta = Xtream.Conta("http://e.invalid", "u", "s")
+        val cats = Xtream.lerCategorias("""[{"category_id":"1","category_name":null}]""")
+        org.junit.Assert.assertEquals("", cats.single().nome)
+        val c = Xtream.lerCanais("""[{"stream_id":7,"name":null,"stream_icon":null,"category_id":"1"}]""", conta, cats).single()
+        org.junit.Assert.assertEquals("Canal 1", c.nome)
+        org.junit.Assert.assertEquals("", c.logo)
+    }
 }

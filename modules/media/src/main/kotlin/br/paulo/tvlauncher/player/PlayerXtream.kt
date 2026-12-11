@@ -155,12 +155,15 @@ object Xtream {
         return if (usuario.isEmpty() || senha.isEmpty()) null else Conta(servidor, usuario, senha)
     }
 
+    /** Texto do campo, aparado; "" se faltar ou for null (o optString do Android devolve o TEXTO "null" para um null do JSON). */
+    private fun texto(o: JSONObject, campo: String): String = if (o.isNull(campo)) "" else o.optString(campo, "").trim()
+
     fun lerCategorias(json: String): List<Categoria> {
         val a = runCatching { JSONArray(json) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val id = o.opt("category_id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: return@mapNotNull null
-            Categoria(id, o.optString("category_name", "").trim())
+            Categoria(id, texto(o, "category_name"))
         }
     }
 
@@ -189,10 +192,10 @@ object Xtream {
             val numero = (o.opt("num")?.toString()?.toIntOrNull())?.takeIf { it in 1..99_999 && it !in usados }
                 ?: numeracao.livre(canais.size + 1)
             usados += numero
-            val logo = o.optString("stream_icon", "").trim()
+            val logo = texto(o, "stream_icon")
             canais += Canal(
                 id = "x$sid",
-                nome = M3u.curto(o.optString("name", "").trim()).ifEmpty { "Canal $numero" },
+                nome = M3u.curto(texto(o, "name")).ifEmpty { "Canal $numero" },
                 numero = numero,
                 grupo = PlayerFiltro.grupoDoServidor(M3u.curto(grupos[o.opt("category_id")?.toString()].orEmpty()), o.opt("is_adult")),
                 logo = if (M3u.urlAceita(logo)) logo else "",
