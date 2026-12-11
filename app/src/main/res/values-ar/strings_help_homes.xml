@@ -42,8 +42,8 @@
     <string name="hoh_forgot">تم. رمز جديد من الآن؛ ما أُرسل يُحذف خلال 30 يومًا.</string>
     <string name="hoh_row_det">ما تشاركه مع البيوت الأخرى وكيفية إيقافه</string>
     <string name="hoh_sentry_start">إرسال تقارير الأعطال</string>
-    <string name="hoh_sentry_start_det">اختياري. إذا تعطّل Sofaly يرسل الأثر التقني (أسطر الكود فقط، ولا رسائل ولا أسماء ولا عناوين ولا أي شيء كتبته). متوقف حتى تختار.</string>
+    <string name="hoh_sentry_start_det">اختياري. إذا تعطّل Sofaly أو تجمّد، يرسل أثرًا تقنيًا إلى Sentry، وهي خدمة أمريكية: أسطر الشيفرة وإصدار Sofaly وطراز التلفزيون وإصدار أندرويد، وإن أبطأه تحديث فرقمان للسرعة. لا يرسل أبدًا رسائل أو أسماء أو تطبيقات أو أي شيء كتبته. متوقف حتى تختار.</string>
     <string name="hoh_sentry_stop">إيقاف إرسال تقارير الأعطال</string>
-    <string name="hoh_sentry_stop_det">لن يُرسل شيء آخر. المفتاح الآخر لا يتغير.</string>
-    <string name="hoh_sentry_thanks">شكرًا! تقارير الأعطال قيد التشغيل.</string>
+    <string name="hoh_sentry_stop_det">لن يُرسل شيء آخر. «مساعدة بيوت أخرى» لا يتغير.</string>
+    <string name="hoh_sentry_thanks">شكرًا! تقارير الأعطال مفعّلة. «عرض ما سيُرسل اليوم» يعرض بالضبط ما يُرسل.</string>
 </resources>

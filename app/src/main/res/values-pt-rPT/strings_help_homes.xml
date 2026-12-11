@@ -42,8 +42,8 @@
     <string name="hoh_forgot">Pronto. Código novo daqui em diante; o que já foi some em até 30 dias.</string>
     <string name="hoh_row_det">O que ela partilha com outras casas, e como desligar</string>
     <string name="hoh_sentry_start">Enviar relatórios de falhas</string>
-    <string name="hoh_sentry_start_det">Opcional. Se a Sofaly falhar, envia o rasto técnico (só linhas de código, nunca mensagens, nomes, moradas ou o que escreveu). Desligado até escolher.</string>
+    <string name="hoh_sentry_start_det">Opcional. Se a Sofaly falhar ou bloquear, envia um rasto técnico ao Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a tornou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que escreveu. Desligado até escolher.</string>
     <string name="hoh_sentry_stop">Parar de enviar relatórios de falhas</string>
-    <string name="hoh_sentry_stop_det">Já não é enviado mais nada. O outro interruptor não muda.</string>
-    <string name="hoh_sentry_thanks">Obrigado! Os relatórios de falhas estão ativados.</string>
+    <string name="hoh_sentry_stop_det">Não é enviado mais nada. “Ajudar outras casas” não é alterado.</string>
+    <string name="hoh_sentry_thanks">Obrigado! Os relatórios de falhas estão ativados. “Ver o que vai hoje” mostra exatamente o que é enviado.</string>
 </resources>

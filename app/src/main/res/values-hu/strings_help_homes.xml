@@ -42,8 +42,8 @@
     <string name="hoh_forgot">Kész. Mostantól új kód; az elküldöttek 30 napon belül törlődnek.</string>
     <string name="hoh_row_det">Mit oszt meg más otthonokkal, és hogyan kapcsold ki</string>
     <string name="hoh_sentry_start">Összeomlási jelentések küldése</string>
-    <string name="hoh_sentry_start_det">Opcionális. Ha a Sofaly összeomlik, elküldi a technikai nyomot (csak kódsorokat, soha üzeneteket, neveket, címeket vagy bármit, amit beírt). Kikapcsolva, amíg nem dönt.</string>
+    <string name="hoh_sentry_start_det">Opcionális. Ha a Sofaly összeomlik vagy lefagy, technikai nyomot küld a Sentrynek, egy amerikai szolgáltatásnak: kódsorok, a Sofaly verziója, a tévé típusa, az Android verziója, és ha egy frissítés lassabbá tette, két sebességszám. Soha üzenetek, nevek, alkalmazások vagy bármi, amit beírtál. Kikapcsolva, amíg nem választod.</string>
     <string name="hoh_sentry_stop">Összeomlási jelentések küldésének leállítása</string>
-    <string name="hoh_sentry_stop_det">Többé nem megy el semmi. A másik kapcsoló nem változik.</string>
-    <string name="hoh_sentry_thanks">Köszönjük! Az összeomlási jelentések be vannak kapcsolva.</string>
+    <string name="hoh_sentry_stop_det">Több semmi nem megy el. A(z) „Segíts más otthonoknak” nem változik.</string>
+    <string name="hoh_sentry_thanks">Köszönjük! Az összeomlás-jelentések be vannak kapcsolva. A(z) „Nézd meg, mi megy ma” pontosan megmutatja, mi megy el.</string>
 </resources>

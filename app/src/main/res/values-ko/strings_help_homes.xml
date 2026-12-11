@@ -42,8 +42,8 @@
     <string name="hoh_forgot">완료. 이제부터 새 코드를 씁니다. 보낸 내용은 30일 안에 삭제됩니다.</string>
     <string name="hoh_row_det">다른 집과 공유하는 것과 끄는 방법</string>
     <string name="hoh_sentry_start">충돌 보고서 보내기</string>
-    <string name="hoh_sentry_start_det">선택 사항입니다. Sofaly가 중단되면 기술적 추적 정보(코드 줄만, 메시지·이름·주소·입력한 내용은 절대 포함하지 않음)를 보냅니다. 선택하기 전까지 꺼져 있습니다.</string>
+    <string name="hoh_sentry_start_det">선택 사항입니다. Sofaly가 충돌하거나 멈추면 미국 서비스인 Sentry로 기술 기록을 보냅니다. 코드 줄, Sofaly 버전, TV 모델, Android 버전, 그리고 업데이트로 느려졌다면 속도 수치 두 개입니다. 메시지, 이름, 앱, 입력한 내용은 절대 보내지 않습니다. 선택하기 전까지 꺼져 있습니다.</string>
     <string name="hoh_sentry_stop">충돌 보고서 보내기 중지</string>
-    <string name="hoh_sentry_stop_det">더 이상 아무것도 보내지 않습니다. 다른 스위치는 바뀌지 않습니다.</string>
-    <string name="hoh_sentry_thanks">감사합니다! 충돌 보고서가 켜졌습니다.</string>
+    <string name="hoh_sentry_stop_det">더 이상 아무것도 보내지 않습니다. “다른 집 돕기”는 바뀌지 않습니다.</string>
+    <string name="hoh_sentry_thanks">감사합니다! 충돌 보고서가 켜졌습니다. “오늘 보낼 내용 보기”에서 보내는 내용을 정확히 볼 수 있습니다.</string>
 </resources>

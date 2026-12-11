@@ -42,8 +42,8 @@
     <string name="hoh_forgot">Ferdig. Ny kode fra nå; det som er sendt slettes innen 30 dager.</string>
     <string name="hoh_row_det">Hva den deler med andre hjem, og hvordan du slår det av</string>
     <string name="hoh_sentry_start">Send krasjrapporter</string>
-    <string name="hoh_sentry_start_det">Valgfritt. Hvis Sofaly krasjer, sendes det tekniske sporet (bare kodelinjer, aldri meldinger, navn, adresser eller noe du har skrevet). Av til du velger.</string>
+    <string name="hoh_sentry_start_det">Valgfritt. Hvis Sofaly krasjer eller henger seg opp, sendes et teknisk spor til Sentry, en amerikansk tjeneste: kodelinjer, Sofaly-versjon, TV-modell, Android-versjon og, hvis en oppdatering gjorde den tregere, to hastighetstall. Aldri meldinger, navn, apper eller noe du har skrevet. Av til du velger.</string>
     <string name="hoh_sentry_stop">Slutt å sende krasjrapporter</string>
-    <string name="hoh_sentry_stop_det">Ingenting mer sendes. Den andre bryteren endres ikke.</string>
-    <string name="hoh_sentry_thanks">Takk! Krasjrapporter er på.</string>
+    <string name="hoh_sentry_stop_det">Ingenting mer sendes. «Hjelp andre hjem» endres ikke.</string>
+    <string name="hoh_sentry_thanks">Takk! Krasjrapporter er på. «Se hva som sendes i dag» viser nøyaktig hva som sendes.</string>
 </resources>

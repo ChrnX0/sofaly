@@ -42,8 +42,8 @@
     <string name="hoh_forgot">Hotovo. Od teď nový kód; odeslané se do 30 dnů smaže.</string>
     <string name="hoh_row_det">Co sdílí s jinými domácnostmi a jak to vypnout</string>
     <string name="hoh_sentry_start">Odesílat hlášení o pádech</string>
-    <string name="hoh_sentry_start_det">Volitelné. Pokud Sofaly spadne, odešle technickou stopu (jen řádky kódu, nikdy zprávy, jména, adresy ani nic, co jste napsali). Vypnuto, dokud nezvolíte.</string>
+    <string name="hoh_sentry_start_det">Volitelné. Pokud Sofaly spadne nebo zamrzne, odešle technickou stopu službě Sentry, americké službě: řádky kódu, verzi Sofaly, model televize, verzi Androidu a, pokud ji aktualizace zpomalila, dvě čísla o rychlosti. Nikdy zprávy, jména, aplikace ani nic, co jste napsali. Vypnuto, dokud nezvolíte.</string>
     <string name="hoh_sentry_stop">Přestat odesílat hlášení o pádech</string>
-    <string name="hoh_sentry_stop_det">Už se nic neodesílá. Druhý přepínač se nemění.</string>
-    <string name="hoh_sentry_thanks">Děkujeme! Hlášení o pádech jsou zapnutá.</string>
+    <string name="hoh_sentry_stop_det">Nic dalšího se neodesílá. „Pomáhat jiným domácnostem“ se nemění.</string>
+    <string name="hoh_sentry_thanks">Děkujeme! Hlášení o pádech jsou zapnutá. „Co se dnes pošle“ ukazuje přesně, co se odesílá.</string>
 </resources>
