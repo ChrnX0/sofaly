@@ -1933,6 +1933,19 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 .famc-video-texto { color: var(--texto); overflow-wrap: anywhere; }
 .famc-video-info .quando { color: var(--texto-fraco); font-size: 14px; }
 
+/* Listas de apps da TV (app-choices.js): 5 modos da AppsEscolhaActivity, alvos >= 44 px, sem estouro a 390 px */
+.appc-cartao { margin-top: 24px; }
+.appc-filtro { margin: 12px 0; }
+.appc-filtro input { width: 100%; max-width: 420px; min-height: 44px; font-size: 15px; }
+.appc-lista { max-height: 460px; overflow-y: auto; }
+.appc-linha { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.appc-info { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; min-width: 0; }
+.appc-nome { font-weight: 600; overflow-wrap: anywhere; }
+.appc-estado-linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.appc-estado-texto { font-size: 14px; color: var(--texto-fraco); }
+.appc-linha button { min-height: 44px; flex: none; }
+
+
 /* Pendrive e armazenamento (storage.js): proporção do misto, cópia antes de formatar e área compartilhada */
 .storage-pen { display: flex; flex-direction: column; gap: 10px; }
 .storage-misto { display: flex; flex-direction: column; gap: 6px; }

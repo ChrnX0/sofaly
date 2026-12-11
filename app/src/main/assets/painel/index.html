@@ -450,6 +450,17 @@
       <p id="statusApps" class="aviso" hidden></p>
       <button type="button" id="btnAppsTentar" class="botao-secundario" hidden>Tentar de novo</button>
       <div id="listaApps" class="lista-apps"></div>
+      <div id="cartaoAppsEscolha" class="cartao appc-cartao">
+        <h2>Listas de apps da TV</h2>
+        <p class="aviso">Escolha quais apps ficam escondidos na tela inicial, somem no modo visita, moram em Jogar, são limpos no modo hóspede ou recebem escopos do Device Owner.</p>
+        <div id="appcModos" class="rotina-chips" role="group" aria-label="Listas de apps da TV"></div>
+        <p id="appcDesc" class="aviso-curto"></p>
+        <div class="appc-filtro">
+          <input id="appcBusca" type="search" placeholder="Filtrar nesta lista" aria-label="Filtrar nesta lista">
+        </div>
+        <p id="statusAppc" class="aviso" hidden></p>
+        <div id="listaAppc" class="lista-registro appc-lista"></div>
+      </div>
       <div id="barraLote" class="barra-lote" hidden>
         <span id="contagemLote">0 selecionados</span>
         <button type="button" data-lote="ocultar" class="botao-secundario">Esconder</button>
@@ -2004,6 +2015,7 @@
   <script defer src="cuidar.js"></script>
   <script defer src="rotinas.js"></script>
   <script defer src="connected-family.js"></script>
+  <script defer src="app-choices.js"></script>
   <script defer src="ia.js"></script>
   <script defer src="ui.js"></script>
   <script defer src="busca.js"></script>
