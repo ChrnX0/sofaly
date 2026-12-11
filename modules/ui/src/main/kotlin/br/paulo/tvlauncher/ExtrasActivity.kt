@@ -175,8 +175,9 @@ class ExtrasActivity : Activity() {
             aviso(otaSemDono()?.second ?: if (ExtrasDO.atualizacaoPendente(this) != null) getString(R.string.extras_ota_pendente) else getString(R.string.extras_ota_nenhuma))
         }
         // Vieses fase 2, proposta Forte (11/12/2026): nas Configurações estas linhas levam ao celular (QR no cartão do
-        // painel); a tela da TV continua aqui, para quem não usa o painel ou prefere o controle.
-        secao(R.string.cfg2_sec_celular)
+        // painel); a tela da TV continua aqui, para quem não usa o painel ou prefere o controle. O rótulo diz isso
+        // ("Direto na TV"): com "Pelo celular" a seção prometia o celular e as linhas abriam a TV (revisão de textos 11/12).
+        secao(R.string.extras_sec_direto_tv)
         linha({ getString(R.string.bkn_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP)) }
         linha({ getString(R.string.cuidar_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.CARE_FROM_AFAR)) }
         linha({ getString(R.string.plg_titulo) }) {

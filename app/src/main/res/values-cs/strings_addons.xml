@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Žádný zdroj, který by se zde přehrál. Sofaly přehrává jen přímé odkazy na video (HTTP).</string>
     <string name="ad_fontes_resumo">Vyberte zdroj</string>
     <string name="ad_dica_voltar">zpět</string>
-    <string name="ad_cfg_det">Nainstalované doplňky. Vyberte pro přidání nebo odebrání.</string>
+    <string name="ad_cfg_det">Další katalogy filmů a seriálů od jiných autorů. Přidejte nebo odeberte.</string>
     <string name="ad_cfg_remover">%1$s bude z tohoto televizoru odebrán.</string>
     <string name="ad_cfg_remover_sim">Odebrat</string>
     <string name="ad_add_titulo">Přidat doplněk</string>

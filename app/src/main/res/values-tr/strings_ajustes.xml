@@ -35,6 +35,7 @@
     <string name="cfg2_sec_visitas">Misafirler</string>
     <string name="cfg2_sec_celular">Telefonunuzdan</string>
     <string name="cfg_no_celular">Telefondan ayarla</string>
+    <string name="extras_sec_direto_tv">Doğrudan TV\'de</string>
     <string name="cfg2_sec_ferramentas">Araçlar</string>
     <string name="cfg2_sec_ocultos_sistema">Sofaly uygulamasının gizlediği sistem uygulamaları</string>
     <string name="cfg2_apps_visita_det">Misafir modu açıkken hangi uygulamaların kaybolacağını seçin</string>

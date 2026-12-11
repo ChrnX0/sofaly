@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Немає джерела, яке тут відтворюється. Sofaly відтворює лише прямі посилання на відео (HTTP).</string>
     <string name="ad_fontes_resumo">Виберіть джерело</string>
     <string name="ad_dica_voltar">назад</string>
-    <string name="ad_cfg_det">Установлені додатки. Виберіть, щоб додати або вилучити.</string>
+    <string name="ad_cfg_det">Додаткові каталоги фільмів і серіалів від інших авторів. Додайте або вилучіть.</string>
     <string name="ad_cfg_remover">%1$s буде вилучено з цього телевізора.</string>
     <string name="ad_cfg_remover_sim">Вилучити</string>
     <string name="ad_add_titulo">Додати додаток</string>

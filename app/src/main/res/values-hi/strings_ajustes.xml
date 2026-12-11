@@ -35,6 +35,7 @@
     <string name="cfg2_sec_visitas">मेहमान</string>
     <string name="cfg2_sec_celular">आपके फ़ोन से</string>
     <string name="cfg_no_celular">फ़ोन पर सेट करें</string>
+    <string name="extras_sec_direto_tv">सीधे टीवी पर</string>
     <string name="cfg2_sec_ferramentas">टूल</string>
     <string name="cfg2_sec_ocultos_sistema">Sofaly द्वारा छिपे सिस्टम ऐप</string>
     <string name="cfg2_apps_visita_det">चुनें कि मेहमान मोड चालू रहने पर कौन से ऐप गायब हों</string>

@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">没有可在此播放的来源。Sofaly 只播放直接视频链接（HTTP）。</string>
     <string name="ad_fontes_resumo">选择来源</string>
     <string name="ad_dica_voltar">返回</string>
-    <string name="ad_cfg_det">已安装的插件。选择以添加或移除。</string>
+    <string name="ad_cfg_det">他人制作的额外电影和剧集目录。可添加或移除。</string>
     <string name="ad_cfg_remover">将从这台电视移除 %1$s。</string>
     <string name="ad_cfg_remover_sim">移除</string>
     <string name="ad_add_titulo">添加插件</string>

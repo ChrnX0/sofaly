@@ -39,6 +39,7 @@
     <string name="cfg2_sec_visitas">Khách</string>
     <string name="cfg2_sec_celular">Từ điện thoại</string>
     <string name="cfg_no_celular">Cài trên điện thoại</string>
+    <string name="extras_sec_direto_tv">Ngay trên TV</string>
     <string name="cfg2_sec_ferramentas">Công cụ</string>
     <string name="cfg2_sec_ocultos_sistema">Ứng dụng hệ thống bị Sofaly ẩn</string>
     <string name="cfg2_apps_visita_det">Chọn ứng dụng nào biến mất khi chế độ khách bật</string>
