@@ -7,6 +7,7 @@ package br.paulo.tvlauncher.privilege
  * A marca diz à autocura "este mudo é de propósito, até tal hora": enquanto vale, ela não mexe no PLAY_AUDIO; vencida,
  * o conserto volta a valer sozinho, então um teste esquecido não deixa a casa muda.
  * Marcar: `EXTRAS --es o test_mute --ei minutos N` (N de 1 a [MAX_MINUTES]; 0 tira a marca); ler: sem `minutos`.
+ * Com o shell emprestado ligado o adb recusa (RegrasEmprestimo); use a ferramenta `test_mute` do MCP (OAuth).
  */
 object TestMute {
     /** Teto do prazo: uma madrugada inteira (22h às 8h) com folga. */
