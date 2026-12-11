@@ -78,14 +78,16 @@ object PlaybackFailure {
     }
 
     /**
-     * Decide a tentativa número [attempt] (1, 2, 3...). Arquivo que não existe (antes de tocar), conta recusada (401,
-     * 512) e o que a TV não toca param na hora. O resto que vem da rede (403/458 de limite de telas que se solta, 5xx,
+     * Decide a tentativa número [attempt] (1, 2, 3...). Arquivo que não existe (antes de tocar), arquivo local sem
+     * permissão de leitura (2006), conta recusada (401, 512) e o que a TV não toca param na hora. O resto que vem da rede (403/458 de limite de telas que se solta, 5xx,
      * sem resposta, 404 de um pedaço com o vídeo tocando) segue as 3 tentativas de sempre ([FimDoVideo.esperaAntes]) e
      * depois para.
      */
     fun decide(errorCode: Int, httpStatus: Int?, attempt: Int, started: Boolean = false): Decision {
         val k = kind(errorCode, httpStatus, started)
-        val stop = k == Kind.GONE || k == Kind.UNPLAYABLE || noRetry(httpStatus, started)
+        // 2006 sem resposta HTTP = arquivo local (pendrive, pasta da rede) que o sistema não deixa ler: pedir de novo não muda.
+        val semPermissao = errorCode == ERROR_NO_PERMISSION && httpStatus == null
+        val stop = k == Kind.GONE || k == Kind.UNPLAYABLE || semPermissao || noRetry(httpStatus, started)
         val wait = if (stop) null else FimDoVideo.esperaAntes(attempt, FimDoVideo.erroDeRede(errorCode))
         return Decision(wait, k)
     }
