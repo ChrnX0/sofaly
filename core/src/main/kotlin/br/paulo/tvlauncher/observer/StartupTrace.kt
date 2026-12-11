@@ -70,15 +70,6 @@ object StartupTrace {
         }
     }
 
-    /**
-     * A/B da abertura a frio no mesmo APK (11/12/2026): o arquivo [FLAG_AB] lista partes desligadas ("datas" = não aquecer
-     * os formatos de data no LauncherApp; "bake" = a foto da HOME volta a ser preparada no 1º desenho). adb:
-     * `EXTRAS --es o abertura_ab --es desligar datas,bake` (ou `nenhuma`). Lê o disco: chamar só fora da thread da tela.
-     */
-    const val FLAG_AB = "abertura_ab"
-    fun abDesligada(c: Context, parte: String): Boolean =
-        runCatching { File(c.filesDir, FLAG_AB).readText().split(',').any { it.trim() == parte } }.getOrDefault(false)
-
     /** Liga/desliga a amostragem da próxima abertura a frio (adb: `EXTRAS --es o abertura_amostrar --ez ligar true`). */
     const val FLAG_AMOSTRAR = "amostrar_abertura"
     private const val AMOSTRA_MS = 2L
