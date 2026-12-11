@@ -39,4 +39,5 @@ internal fun MainActivity.desmontar() {
     // Cada recriar() (troca de tema) cria uma Activity nova com a sua própria fila: sem isto a thread "Apps"
     // da Activity velha ficava viva para sempre. shutdown (não Now): deixa terminar uma carga em curso.
     filaApps.shutdown()
+    filaContinuar.shutdown()
 }

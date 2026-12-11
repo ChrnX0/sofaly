@@ -251,6 +251,11 @@ class MainActivity : Activity() {
     @Volatile internal var assinaturaDisco: String? = null
 
     internal val filaApps = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "Apps") }
+    /**
+     * Fila própria do Continuar ([preencherContinuar]): na fila dos apps ele esperava a lista inteira carregar, e a cruz só
+     * ganha rótulo (e voz) depois do Continuar lido (boot na Sala, 11/12/2026: 1º rótulo 3,9 s depois do 1º foco).
+     */
+    internal val filaContinuar = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "Continuar") }
     /** pacote -> último uso (ms), lido por preencherApps na filaApps. Só lido/escrito na thread da tela. */
     internal var ultimoUso: Map<String, Long> = emptyMap()
 

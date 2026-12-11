@@ -92,7 +92,7 @@ internal fun MainActivity.mostrarTocando(p: TocandoAgoraTv.Pilula?, icone: andro
         // "Por último" do cartão Rádio: continuarCruz.radio só era relido ao voltar para a HOME, então zapear pela pílula (ou
         // tocar de qualquer outro lugar com a HOME na frente) deixava a estação ANTERIOR no texto. Relê o ultima_radio.json,
         // que o OuvirServico (outro processo) grava logo depois de tocar: 1 s de espera para a gravação chegar.
-        if (cruz != null) ui.postDelayed({ if (!isDestroyed) filaApps.execute { lerContinuarCruz(); ui.post { if (!isDestroyed) atualizarCruz() } } }, 1_000)
+        if (cruz != null) ui.postDelayed({ if (!isDestroyed) filaContinuar.execute { lerContinuarCruz(); ui.post { if (!isDestroyed) atualizarCruz() } } }, 1_000)
     }
     if (p == null) {
         if (tocando.pilula.hasFocus()) focoPadrao()   // o foco não pode ficar numa pílula invisível
