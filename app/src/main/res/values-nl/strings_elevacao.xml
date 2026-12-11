@@ -75,6 +75,13 @@
     <string name="elv_aj_kw_voz">spreken,spraak,stem,voorlezen,verteller,schermlezer,talkback,toegankelijkheid</string>
     <string name="elv_aj_kw_placar">score,stand,uitslag,uitslagen,voetbal,sport,wedstrijd,competitie</string>
     <string name="elv_aj_kw_botoes">app-knop,app-knoppen,snelkoppeling,sneltoets,toets,toetsen,opnieuw toewijzen</string>
+    <string name="elv_aj_kw_problema">probleem,storing,bug,fout,werkt niet,vastgelopen,traag,langzaam,trage internet,ondersteuning,klacht</string>
+    <string name="elv_aj_kw_automacao">automatisering,automatiseren,routine,routines,plannen,schema</string>
+    <string name="elv_aj_kw_ia">ai,kunstmatige intelligentie,assistent,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">ruimte,opslag,geheugen vol,vol,usb,externe schijf,ruimte vrijmaken</string>
+    <string name="elv_aj_kw_privacidade">privacy,gegevens,persoonsgegevens,vergeten,mijn gegevens wissen,herinneringen</string>
+    <string name="elv_aj_kw_cuidar">sos,noodgeval,medicijn,medicijnen,ouderen,oma,opa,mantelzorg</string>
+    <string name="elv_aj_kw_imagem">kleur,kleuren,helderheid,contrast,scherpte,beeldkwaliteit</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Vraagt aandacht</string>
     <string name="elv_f_canal_caiu_frase">Deze zender komt nu niet binnen</string>

@@ -70,6 +70,13 @@
     <string name="elv_aj_kw_voz">说话,语音,声音,朗读,讲述人,屏幕阅读器,talkback,无障碍</string>
     <string name="elv_aj_kw_placar">比分,赛果,结果,足球,体育,比赛,联赛</string>
     <string name="elv_aj_kw_botoes">应用按钮,快捷方式,按键,按钮,重新映射</string>
+    <string name="elv_aj_kw_problema">问题,故障,错误,bug,不能用,无法使用,卡住,卡顿,慢,网速慢,客服,投诉</string>
+    <string name="elv_aj_kw_automacao">自动化,自动,例行,日程,定时,计划</string>
+    <string name="elv_aj_kw_ia">ai,人工智能,助手,聊天机器人,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">空间,存储,存储空间,内存已满,满了,usb,外置硬盘,释放空间</string>
+    <string name="elv_aj_kw_privacidade">隐私,数据,个人数据,忘记,删除我的数据,记忆</string>
+    <string name="elv_aj_kw_cuidar">sos,紧急,急救,药,吃药,老人,老年人,奶奶,爷爷,外婆,外公,照顾</string>
+    <string name="elv_aj_kw_imagem">颜色,色彩,亮度,对比度,清晰度,画质</string>
     <string name="elv_f_titulo">需要注意</string>
     <string name="elv_f_canal_caiu_frase">这个频道现在收不到</string>
     <string name="elv_f_canal_caiu_causa">频道提供方停止了发送。通常会自己恢复。</string>

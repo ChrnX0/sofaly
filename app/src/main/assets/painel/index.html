@@ -798,6 +798,19 @@
         <button type="button" class="botao-secundario" id="btnDormir">Salvar</button>
         <p id="statusDormir" class="aviso" hidden></p>
       </div>
+      <div class="cartao" id="cartaoAgendaFamilia">
+        <h2>Agenda da família</h2>
+        <p class="aviso">No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.</p>
+        <div id="listaAgendaFamilia" class="lista-registro"></div>
+        <form id="formAgendaFamilia" class="barra-acoes agenda-form">
+          <select id="agendaConta" aria-label="Trocar para o perfil de quem?"></select>
+          <select id="agendaDias" aria-label="Quais dias?">
+            <option value="127">Todos os dias</option><option value="62">Segunda a sexta</option><option value="65">Sábado e domingo</option></select>
+          <select id="agendaHora" aria-label="Que horas?"></select>
+          <button type="submit" class="botao-secundario">Adicionar troca</button>
+        </form>
+        <p id="statusAgendaFamilia" class="aviso" hidden></p>
+      </div>
       <div class="cartao" id="cartaoAniversarios">
         <h2>Aniversários</h2>
         <p class="aviso">Na véspera e no dia, a tela inicial mostra "Hoje é aniversário de…". Com o ano, mostra também a idade.</p>

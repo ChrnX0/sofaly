@@ -3,6 +3,8 @@ package br.paulo.tvlauncher.input
 import android.app.Activity
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
@@ -77,7 +79,7 @@ object VozFoco {
     private var ultimaFrase: String? = null
     private var ultimaFraseEm = 0L
     // Gravação de uma frase já dita, tocando enquanto o motor de voz abre (boot): ver [SpokenPhraseCache].
-    private var clipe: MediaPlayer? = null
+    private var clipe: Clipe? = null
     // Cada pedido de tocar ganha um número; parar ou pedir outra frase invalida o que ainda está abrindo na fila.
     @Volatile private var geracao = 0
     private var clipePedido = false
@@ -86,6 +88,13 @@ object VozFoco {
 
     /** Para os testes: uma frase guardada foi pedida e ainda não parou. */
     val tocandoGuardada: Boolean get() = clipePedido
+
+    /** Para os testes e o log: quem tocou a última gravação ("AudioTrack" ou "MediaPlayer"). */
+    @Volatile var tocadorDaUltimaGravacao: String? = null
+        private set
+
+    /** O que está tocando uma gravação: AudioTrack (WAV PCM, sem mediaserver) ou MediaPlayer (reserva). */
+    private class Clipe(val soltar: () -> Unit)
 
     /**
      * O serviço de acessibilidade conectou (no boot, antes da nossa HOME). Com a chave ligada, o motor de voz abre já e
@@ -352,43 +361,91 @@ object VozFoco {
         val tela = Handler(Looper.getMainLooper())
         SpokenPhraseCache.fila.rodar {
             val naFila = SystemClock.elapsedRealtime()
-            val mp = MediaPlayer()
-            // Os avisos do player chegam na thread da tela; se terminar antes de a tela guardar o clipe, isto avisa.
+            // Os avisos de fim chegam na thread da tela; se terminar antes de a tela guardar o clipe, isto avisa.
             val acabou = java.util.concurrent.atomic.AtomicBoolean(false)
-            try {
-                // Mesmo uso da voz do motor (acessibilidade), para não parar a rádio pausada nem fugir do volume do leitor.
-                mp.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-                mp.setDataSource(f.path)
-                mp.prepare()
-                mp.setOnCompletionListener { acabou.set(true); if (clipe === it) pararClipe() }
-                mp.setOnErrorListener { p, _, _ -> acabou.set(true); if (clipe === p) pararClipe(); true }
-                // Outra frase pedida enquanto preparava: não toca nada (geracao é lida fora da tela, por isso @Volatile).
-                if (g != geracao) throw IllegalStateException("frase trocada")
-                mp.start()
-            } catch (_: Exception) {
-                runCatching { mp.release() }
+            var dono: Clipe? = null
+            val fim = { acabou.set(true); tela.post { if (dono != null && clipe === dono) pararClipe() } ; Unit }
+            // 1º o AudioTrack: o MediaPlayer no boot esperava o mediaserver (prepare 2,8 s na Sala, 11/12/2026).
+            val tocador = (runCatching { pcm(f, g, fim) }.getOrNull()?.let { "AudioTrack" to it }
+                ?: runCatching { player(f, g, fim) }.getOrNull()?.let { "MediaPlayer" to it })
+            if (tocador == null) {
                 tela.post { if (g == geracao) clipePedido = false }
                 return@rodar
             }
+            val (nome, clip) = tocador
+            dono = clip
+            tocadorDaUltimaGravacao = nome
             val tocou = SystemClock.elapsedRealtime()
             tela.post {
-                if (g != geracao) { runCatching { mp.stop() }; runCatching { mp.release() }; return@post }
-                clipe = mp
+                if (g != geracao) { clip.soltar(); return@post }
+                clipe = clip
                 if (acabou.get()) { pararClipe(); return@post }
                 Log.i(TAG, "fala guardada tocando (motor de voz ${if (pronta) "aberto, voz ainda carregando" else "ainda abrindo"}; " +
-                    "fila ${naFila - pedida} ms, preparo ${tocou - naFila} ms, tela soube +${SystemClock.elapsedRealtime() - tocou} ms)")
+                    "$nome, fila ${naFila - pedida} ms, preparo ${tocou - naFila} ms, tela soube +${SystemClock.elapsedRealtime() - tocou} ms)")
             }
         }
+    }
+
+    // Mesmo uso da voz do motor (acessibilidade), para não parar a rádio pausada nem fugir do volume do leitor.
+    private fun atributos() = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+
+    /**
+     * Toca o WAV com um AudioTrack estático (amostras já na memória): não passa pelo mediaserver/OMX, que no boot ainda
+     * está subindo. Devolve null se o arquivo não é WAV PCM 16 bits, e quem chama tenta o MediaPlayer.
+     */
+    private fun pcm(f: File, g: Int, fim: () -> Unit): Clipe? {
+        val b = f.readBytes()
+        val info = WavPcm.read(b) ?: return null
+        val canais = if (info.channels == 2) AudioFormat.CHANNEL_OUT_STEREO else AudioFormat.CHANNEL_OUT_MONO
+        val at = AudioTrack.Builder()
+            .setAudioAttributes(atributos())
+            .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                .setSampleRate(info.sampleRate).setChannelMask(canais).build())
+            .setTransferMode(AudioTrack.MODE_STATIC)
+            .setBufferSizeInBytes(info.dataLength)
+            .build()
+        try {
+            if (at.write(b, info.dataOffset, info.dataLength) != info.dataLength) throw IllegalStateException("escrita curta")
+            at.notificationMarkerPosition = info.dataLength / (2 * info.channels)
+            at.setPlaybackPositionUpdateListener(object : AudioTrack.OnPlaybackPositionUpdateListener {
+                override fun onMarkerReached(t: AudioTrack?) = fim()
+                override fun onPeriodicNotification(t: AudioTrack?) {}
+            }, Handler(Looper.getMainLooper()))
+            // Outra frase pedida enquanto lia: não toca nada (geracao é lida fora da tela, por isso @Volatile).
+            if (g != geracao) throw IllegalStateException("frase trocada")
+            at.play()
+        } catch (e: Exception) {
+            runCatching { at.release() }
+            throw e
+        }
+        return Clipe { runCatching { at.stop() }; runCatching { at.release() } }
+    }
+
+    /** Reserva: qualquer formato que o sistema toque (lento no boot, ver [pcm]). */
+    private fun player(f: File, g: Int, fim: () -> Unit): Clipe {
+        val mp = MediaPlayer()
+        try {
+            mp.setAudioAttributes(atributos())
+            mp.setDataSource(f.path)
+            mp.prepare()
+            mp.setOnCompletionListener { fim() }
+            mp.setOnErrorListener { _, _, _ -> fim(); true }
+            if (g != geracao) throw IllegalStateException("frase trocada")
+            mp.start()
+        } catch (e: Exception) {
+            runCatching { mp.release() }
+            throw e
+        }
+        return Clipe { runCatching { mp.stop() }; runCatching { mp.release() } }
     }
 
     private fun pararClipe() {
         geracao++
         clipePedido = false
-        val mp = clipe ?: return
+        val c = clipe ?: return
         clipe = null
-        runCatching { mp.stop() }
-        runCatching { mp.release() }
+        c.soltar()
     }
 
     /**

@@ -9,6 +9,7 @@ import br.paulo.tvlauncher.alarm.AutoDesligar
 import br.paulo.tvlauncher.network.AcordarComLg
 import br.paulo.tvlauncher.network.HistoricoRede
 import br.paulo.tvlauncher.observer.AfterFirstFrame
+import br.paulo.tvlauncher.observer.ColdOpenDefer
 import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.privilege.GuardiaoShizuku
 import br.paulo.tvlauncher.privilege.Privilegio
@@ -36,10 +37,13 @@ internal fun MainActivity.servicosAoAbrir() {
         AutoDesligar.iniciar(app)   // desligar sozinha depois de X min sem controle (ver AutoDesligar.kt)
         AcordarComLg.iniciar(app)   // LG ligou pelo controle dela na entrada do Chromecast: acorda o Chromecast
     }
-    if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(this)   // MARCO 1 do shell proprio: loga chave + porta adb (ver ShellProprio.kt)
-    // Shell próprio: liga o vigia (Wi-Fi, 10 min) e roda a autocura se faltar alguma permissão (GuardiaoShizuku).
-    GuardiaoShizuku.vigiar(this)
-    GuardiaoShizuku.garantir(this, "launcher abriu")
+    // Shell próprio: liga o vigia (Wi-Fi, 10 min) e roda a autocura se faltar alguma permissão (GuardiaoShizuku). Espera o
+    // 1º quadro da HOME na abertura a frio (ColdOpenDefer): a autocura conecta ao adb (TLS) e disputava a CPU com o desenho.
+    ColdOpenDefer.later(LauncherApp.ADIAR_MS) {
+        if (Config.SHELL_PROPRIO_DIAG) ShellProprio.diagnosticar(app)   // MARCO 1 do shell proprio: loga chave + porta adb (ver ShellProprio.kt)
+        GuardiaoShizuku.vigiar(app)
+        GuardiaoShizuku.garantir(app, "launcher abriu")
+    }
     BoasVindasActivity.talvezMostrar(this)   // 1ª abertura sem Device Owner: assistente (nunca na TV com DO)
     VindoDoProjectivyActivity.talvezMostrar(this)   // Projectivy no aparelho: migração guiada, uma vez
 }

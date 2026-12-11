@@ -252,6 +252,21 @@ class ConfigBuscaResultadosTest {
         a.finish()
     }
 
+    /**
+     * Vieses, fase 2 (11/12/2026): as funções que saem do 1º nível só são achadas pela busca, que é o socorro de quem não
+     * sabe onde estão. Cada uma atende pela palavra comum de quem precisa dela, não só pelo nome da tela.
+     */
+    @Test fun funcoesEscondidasPelasPalavrasComuns() = achaNoIndice("tempo",
+        "defeito" to R.string.rel_titulo, "travou" to R.string.cfg_diag, "rotina" to R.string.aut_titulo,
+        "assistente" to R.string.cl_conectar_qr, "espaço" to R.string.st_titulo, "privacidade" to R.string.smem_titulo,
+        "socorro" to R.string.cuidar_titulo, "brilho" to R.string.extras_calibracao)
+
+    @Config(qualifiers = "en-w960dp-h540dp-land-television-xhdpi")
+    @Test fun funcoesEscondidasPelasPalavrasComunsEmIngles() = achaNoIndice("time",
+        "broken" to R.string.rel_titulo, "frozen" to R.string.cfg_diag, "routine" to R.string.aut_titulo,
+        "assistant" to R.string.cl_conectar_qr, "space" to R.string.st_titulo, "privacy" to R.string.smem_titulo,
+        "medicine" to R.string.cuidar_titulo, "brightness" to R.string.extras_calibracao)
+
     /** Alemão junta palavras: "filter" acha "Nachtfilter", "zeit" acha "Bildschirmzeit" e "Schlafenszeit". */
     @Config(qualifiers = "de-w960dp-h540dp-land-television-xhdpi")
     @Test fun buscaEmAlemaoNoMeioDaPalavraComposta() = achaNoIndice("zeit",
