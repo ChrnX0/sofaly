@@ -35,6 +35,12 @@ class TranscricaoNuvemTest {
         assertTrue(TranscricaoNuvem.ler("lixo", 0).isEmpty())
     }
 
+    @Test fun nullDoServidorNaoViraTexto() {
+        assertTrue(TranscricaoNuvem.ler("""{"segments":[{"start":1,"end":2,"text":null}]}""", 0).isEmpty())
+        val r = TranscricaoNuvem.lerResumo("""{"summary":null,"ads":[]}""")!!
+        assertEquals("", r.first)   // resumo null não aparece como "null" na tela
+    }
+
     @Test fun unirEResumo() {
         val a = listOf(Transcricao.Trecho(5_000, 6_000, "b"))
         val b = listOf(Transcricao.Trecho(1_000, 2_000, "a"), Transcricao.Trecho(5_000, 6_000, "b"))
