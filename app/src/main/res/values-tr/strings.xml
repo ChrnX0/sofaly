@@ -255,7 +255,7 @@
     <string name="dns_meus">Sunucularım</string>
     <string name="dns_adicionar">+  Sunucu ekle</string>
     <string name="dns_adicionar_det">DNS-over-TLS adresi, örn. dns.example.com</string>
-    <string name="dns_sem_permissao">"DNS’i değiştirme izni yok. Bir bilgisayarda: "</string>
+    <string name="dns_sem_permissao">DNS’i değiştirme izni yok. Web paneli bunu henüz veremiyor: Sofaly kabuğunu Ayarlar › Sistem › Gelişmiş bölümünde eşleştirin.</string>
     <string name="dns_troque_antes">bunu kaldırmadan önce sunucu değiştirin</string>
     <string name="dns_remover_q">%1$s kaldırılsın mı?</string>
     <string name="dns_remover">Kaldır</string>

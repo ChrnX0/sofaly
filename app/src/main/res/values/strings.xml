@@ -308,7 +308,7 @@
     <string name="dns_meus">My servers</string>
     <string name="dns_adicionar">+  Add server</string>
     <string name="dns_adicionar_det">DNS-over-TLS address, like dns.example.com</string>
-    <string name="dns_sem_permissao">"No permission to change the DNS. On a computer: "</string>
+    <string name="dns_sem_permissao">No permission to change the DNS. The web panel can\'t grant it yet: pair the Sofaly shell in Settings › System › Advanced.</string>
     <string name="dns_troque_antes">switch servers before removing this one</string>
     <string name="dns_remover_q">Remove %1$s?</string>
     <string name="dns_remover">Remove</string>

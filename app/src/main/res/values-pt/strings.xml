@@ -310,7 +310,7 @@
     <string name="dns_meus">Meus servidores</string>
     <string name="dns_adicionar">+  Adicionar servidor</string>
     <string name="dns_adicionar_det">Endereço de DNS sobre TLS, como dns.exemplo.com</string>
-    <string name="dns_sem_permissao">"Sem permissão para mudar o DNS. No computador: "</string>
+    <string name="dns_sem_permissao">Sem permissão para mudar o DNS. O painel web ainda não consegue dar essa permissão: pareie o shell do Sofaly em Configurações › Sistema › Avançado.</string>
     <string name="dns_troque_antes">troque de servidor antes de remover este</string>
     <string name="dns_remover_q">Remover %1$s?</string>
     <string name="dns_remover">Remover</string>

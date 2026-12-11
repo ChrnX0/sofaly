@@ -308,7 +308,7 @@
     <string name="dns_meus">เซิร์ฟเวอร์ของฉัน</string>
     <string name="dns_adicionar">+  เพิ่มเซิร์ฟเวอร์</string>
     <string name="dns_adicionar_det">ที่อยู่ DNS-over-TLS เช่น dns.example.com</string>
-    <string name="dns_sem_permissao">"ไม่มีสิทธิ์เปลี่ยน DNS ในคอมพิวเตอร์: "</string>
+    <string name="dns_sem_permissao">ไม่มีสิทธิ์เปลี่ยน DNS แผงเว็บยังให้สิทธิ์นี้ไม่ได้: จับคู่เชลล์ของ Sofaly ที่การตั้งค่า › ระบบ › ขั้นสูง</string>
     <string name="dns_troque_antes">เปลี่ยนเซิร์ฟเวอร์ก่อนลบเซิร์ฟเวอร์นี้</string>
     <string name="dns_remover_q">ลบ %1$s ไหม</string>
     <string name="dns_remover">ลบ</string>

@@ -308,7 +308,7 @@
     <string name="dns_meus">Máy chủ của tôi</string>
     <string name="dns_adicionar">+  Thêm máy chủ</string>
     <string name="dns_adicionar_det">Địa chỉ DNS-over-TLS, ví dụ dns.example.com</string>
-    <string name="dns_sem_permissao">"Không có quyền đổi DNS. Trên máy tính: "</string>
+    <string name="dns_sem_permissao">Không có quyền đổi DNS. Bảng điều khiển web chưa cấp được quyền này: hãy ghép nối shell của Sofaly trong Cài đặt › Hệ thống › Nâng cao.</string>
     <string name="dns_troque_antes">hãy đổi máy chủ trước khi xóa máy chủ này</string>
     <string name="dns_remover_q">Xóa %1$s?</string>
     <string name="dns_remover">Xóa</string>

@@ -255,7 +255,7 @@
     <string name="dns_meus">मेरे सर्वर</string>
     <string name="dns_adicionar">+  सर्वर जोड़ें</string>
     <string name="dns_adicionar_det">DNS-over-TLS पता, जैसे dns.example.com</string>
-    <string name="dns_sem_permissao">"DNS बदलने की अनुमति नहीं। कंप्यूटर पर: "</string>
+    <string name="dns_sem_permissao">DNS बदलने की अनुमति नहीं। वेब पैनल अभी यह अनुमति नहीं दे सकता: सेटिंग्स › सिस्टम › उन्नत में Sofaly का शेल पेयर करें।</string>
     <string name="dns_troque_antes">इसे हटाने से पहले दूसरा सर्वर चुनें</string>
     <string name="dns_remover_q">%1$s हटाएँ?</string>
     <string name="dns_remover">हटाएँ</string>

@@ -308,7 +308,7 @@
     <string name="dns_meus">Moje servery</string>
     <string name="dns_adicionar">+  Přidat server</string>
     <string name="dns_adicionar_det">Adresa DNS-over-TLS, například dns.example.com</string>
-    <string name="dns_sem_permissao">"Bez oprávnění ke změně DNS. Na počítači: "</string>
+    <string name="dns_sem_permissao">Bez oprávnění ke změně DNS. Webový panel ho zatím nedá: spárujte shell Sofaly v Nastavení › Systém › Pokročilé.</string>
     <string name="dns_troque_antes">před odebráním tohoto serveru přepněte na jiný</string>
     <string name="dns_remover_q">Odebrat %1$s?</string>
     <string name="dns_remover">Odebrat</string>

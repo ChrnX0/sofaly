@@ -308,7 +308,7 @@
     <string name="dns_meus">Mina servrar</string>
     <string name="dns_adicionar">+  Lägg till server</string>
     <string name="dns_adicionar_det">DNS-over-TLS-adress, t.ex. dns.example.com</string>
-    <string name="dns_sem_permissao">"Ingen behörighet att ändra DNS. På en dator: "</string>
+    <string name="dns_sem_permissao">Ingen behörighet att ändra DNS. Webbpanelen kan inte ge den ännu: para ihop Sofalys skal i Inställningar › System › Avancerat.</string>
     <string name="dns_troque_antes">byt server innan du tar bort den här</string>
     <string name="dns_remover_q">Ta bort %1$s?</string>
     <string name="dns_remover">Ta bort</string>

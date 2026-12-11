@@ -255,7 +255,7 @@
     <string name="dns_meus">내 서버</string>
     <string name="dns_adicionar">+  서버 추가</string>
     <string name="dns_adicionar_det">DNS-over-TLS 주소(예: dns.example.com)</string>
-    <string name="dns_sem_permissao">"DNS를 변경할 권한이 없습니다. 컴퓨터에서: "</string>
+    <string name="dns_sem_permissao">DNS를 변경할 권한이 없습니다. 웹 패널에서는 아직 부여할 수 없습니다. 설정 › 시스템 › 고급에서 Sofaly 셸을 페어링하세요.</string>
     <string name="dns_troque_antes">이 서버를 삭제하기 전에 다른 서버로 전환하세요</string>
     <string name="dns_remover_q">%1$s을(를) 삭제할까요?</string>
     <string name="dns_remover">삭제</string>

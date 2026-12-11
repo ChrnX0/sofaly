@@ -308,7 +308,7 @@
     <string name="dns_meus">Saját szerverek</string>
     <string name="dns_adicionar">+  Szerver hozzáadása</string>
     <string name="dns_adicionar_det">DNS-over-TLS cím, például dns.example.com</string>
-    <string name="dns_sem_permissao">"Nincs engedély a DNS módosítására. Számítógépen: "</string>
+    <string name="dns_sem_permissao">Nincs engedély a DNS módosítására. A webes panel ezt még nem tudja megadni: párosítsa a Sofaly shellt a Beállítások › Rendszer › Haladó menüben.</string>
     <string name="dns_troque_antes">váltson szervert, mielőtt ezt eltávolítja</string>
     <string name="dns_remover_q">Eltávolítja: %1$s?</string>
     <string name="dns_remover">Eltávolítás</string>
