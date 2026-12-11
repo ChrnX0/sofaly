@@ -211,7 +211,16 @@ class TvsActivity : Activity() {
             .setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
-    private fun abrir(tv: Pareamento.Tv, lido: Pareamento.Lido? = null) {
+    private fun abrir(tv: Pareamento.Tv, lido: Pareamento.Lido? = null, peloApp: Boolean = true) {
+        // Viés 11/12/2026: o primeiro QR levava ao painel de ajustes, e o controle só aparecia voltando e tocando na TV.
+        // Agora o app entra com o código e abre o controle; se a TV recusar ou não responder, o painel tenta como antes.
+        if (peloApp && lido != null && compartilhado == null && Pareamento.controleAposQr(lido) && ApiTv.podeUsar(tv)) {
+            ApiTv.emSegundoPlano {
+                val entrou = ApiTv.entrarPeloQr(tv, lido.codigo)
+                runOnUiThread { if (!isDestroyed) { if (entrou) abrir(tv) else abrir(tv, lido, peloApp = false) } }
+            }
+            return
+        }
         // Ideia 14 (estudo global 20/11): TV pareada pelo QR e nada vindo do "Compartilhar" = o controle nativo. O painel
         // completo continua a 1 toque no canto do controle (e abre sozinho quando for preciso entrar com o PIN).
         if (lido == null && compartilhado == null && ApiTv.podeUsar(tv)) {
