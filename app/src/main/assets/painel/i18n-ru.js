@@ -1,5 +1,9 @@
 // Painel em ru (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не беспокоить во время фильмов: обычные уведомления ждут и возвращаются сводкой (будильник, дверной звонок и оповещения безопасности показываются всегда)",
+"Logo ao ligar a TV":"Логотип при включении",
+"Limpeza total":"Полная очистка",
+"Regras da casa":"Правила дома",
+"Ex.: Silêncio depois das 22 h. Saída às 11 h.":"Напр.: тишина после 22:00. Выезд в 11:00.",
 "Rodar a faixa de baixo":"Листать нижнюю полосу",
 "Som para dormir":"Звук для сна",
 "Ruído branco":"Белый шум",

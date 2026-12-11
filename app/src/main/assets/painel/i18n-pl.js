@@ -1,5 +1,9 @@
 // Painel em pl (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nie przeszkadzaj podczas filmu: zwykłe powiadomienia czekają i wracają w podsumowaniu (budzik, dzwonek i alerty bezpieczeństwa zawsze się pokazują)",
+"Logo ao ligar a TV":"Logo przy włączaniu",
+"Limpeza total":"Pełne czyszczenie",
+"Regras da casa":"Zasady domu",
+"Ex.: Silêncio depois das 22 h. Saída às 11 h.":"Np.: Cisza po 22:00. Wymeldowanie o 11:00.",
 "Rodar a faixa de baixo":"Przewijaj dolny pasek",
 "Som para dormir":"Dźwięk do spania",
 "Ruído branco":"Biały szum",

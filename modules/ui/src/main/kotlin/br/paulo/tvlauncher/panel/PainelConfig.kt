@@ -82,6 +82,10 @@ object PainelConfig {
             .put("cruzOutros", CruzOnda3.ligado(app, CruzOnda3.CHAVE_OUTROS))
             .put("voltar2", CruzOnda3.voltar2(app))
             // Rodada 3 (Descanso e sono): as mesmas chaves de Configurações > Tela e energia da TV.
+            // Rodada 4 (Família e abertura): as mesmas chaves de Configurações > Família e Sistema da TV.
+            .put("logoAoLigar", br.paulo.tvlauncher.home.SplashOverlay.enabled(app))
+            .put("hospedeTotal", br.paulo.tvlauncher.family.ModoHospede.total(app))
+            .put("hospedeRegras", br.paulo.tvlauncher.family.ModoHospede.regras(app))
             .put("rodarFaixa", br.paulo.tvlauncher.screensaver.SleepingHome.rotateSeconds(app))
             .put("somDormir", br.paulo.tvlauncher.alarm.SonsDeDormir.escolha(app))
             .put("energiaWatts", br.paulo.tvlauncher.settings.Extras.numero(app, br.paulo.tvlauncher.settings.Extras.KEY_ENERGY_WATTS, 0))
@@ -189,6 +193,9 @@ object PainelConfig {
             "cruzParaVer" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); if (CruzOnda3.ligado(app, CruzOnda3.CHAVE_PARAVER) != b) CruzOnda3.alternar(app, CruzOnda3.CHAVE_PARAVER); registrar("cartão Para ver: $b") }
             "cruzOutros" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); if (CruzOnda3.ligado(app, CruzOnda3.CHAVE_OUTROS) != b) CruzOnda3.alternar(app, CruzOnda3.CHAVE_OUTROS); registrar("continuar de outros apps: $b") }
             "voltar2" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); Extras.definirNumero(app, CruzOnda3.CHAVE_VOLTAR2, if (b) 1 else 0); registrar("voltar 2 vezes abre o protetor: $b") }
+            "logoAoLigar" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); br.paulo.tvlauncher.home.SplashOverlay.setEnabled(app, b); registrar("logo ao ligar a TV: $b") }
+            "hospedeTotal" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); br.paulo.tvlauncher.family.ModoHospede.definirTotal(app, b); registrar("hóspede, limpeza total: $b") }
+            "hospedeRegras" -> { val t = v as? String ?: return Resultado.Erro("valor inválido"); br.paulo.tvlauncher.family.ModoHospede.definirRegras(app, t.trim()); registrar("hóspede, regras da casa gravadas") }
             "rodarFaixa" -> {
                 val n = (v as? Number)?.toInt()?.takeIf { it in br.paulo.tvlauncher.screensaver.SleepingHome.ROTATE_OPTIONS } ?: return Resultado.Erro("valor inválido")
                 br.paulo.tvlauncher.screensaver.SleepingHome.setRotate(app, n); registrar("descanso, faixa de baixo roda a cada $n s")

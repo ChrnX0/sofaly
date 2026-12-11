@@ -1,5 +1,9 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"영화 중 방해 금지: 일반 알림은 기다렸다가 요약으로 다시 표시됩니다(알람, 초인종, 안전 알림은 항상 표시)",
+"Logo ao ligar a TV":"켤 때 로고",
+"Limpeza total":"전체 정리",
+"Regras da casa":"숙소 규칙",
+"Ex.: Silêncio depois das 22 h. Saída às 11 h.":"예: 밤 10시 이후 정숙. 체크아웃 오전 11시.",
 "Rodar a faixa de baixo":"아래 줄 자동 넘기기",
 "Som para dormir":"수면 소리",
 "Ruído branco":"화이트 노이즈",

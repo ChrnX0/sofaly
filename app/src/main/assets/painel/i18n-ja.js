@@ -1,5 +1,9 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"映画の間は通知を控える：通常の通知は待機し、あとでまとめて表示されます（アラーム、ドアベル、防犯アラートは常に表示）",
+"Logo ao ligar a TV":"起動時のロゴ",
+"Limpeza total":"すべて消去",
+"Regras da casa":"ハウスルール",
+"Ex.: Silêncio depois das 22 h. Saída às 11 h.":"例：22時以降はお静かに。チェックアウトは11時。",
 "Rodar a faixa de baixo":"下の帯を自動で切り替え",
 "Som para dormir":"睡眠用サウンド",
 "Ruído branco":"ホワイトノイズ",

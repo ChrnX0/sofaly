@@ -541,6 +541,7 @@
           <label data-atalho="config:cruzParaVer"><input id="cfgCruzParaVer" type="checkbox"> Cartão Para ver</label>
           <label data-atalho="config:cruzOutros"><input id="cfgCruzOutros" type="checkbox"> Continuar de outros apps</label>
           <label data-atalho="config:voltar2"><input id="cfgVoltar2" type="checkbox"> Voltar 2 vezes abre o protetor de tela</label>
+          <label><input id="cfgLogoAoLigar" type="checkbox"> Logo ao ligar a TV</label>
         </details>
       </div>
       <div id="cartaoIcones" class="cartao">
@@ -756,6 +757,12 @@
                placeholder="PIN novo das crianças (6 a 12 números)" aria-label="PIN novo das crianças">
         <button type="button" class="botao-secundario" id="btnPinFamilia">Gravar PIN das crianças</button>
         <p id="statusPinFamilia" class="aviso" hidden></p>
+        <details class="mais-opcoes">
+          <summary>Mais opções</summary>
+          <label><input id="cfgHospedeTotal" type="checkbox"> Limpeza total</label>
+          <label class="linha-valor"><span class="nome">Regras da casa</span><input id="cfgHospedeRegras" type="text" maxlength="600" autocomplete="off"
+            placeholder="Ex.: Silêncio depois das 22 h. Saída às 11 h." aria-label="Regras da casa"></label>
+        </details>
       </div>
       <div id="cartaoHoraDeDormir" class="cartao">
         <h2>Hora de dormir</h2>

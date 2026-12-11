@@ -1,5 +1,9 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nu deranja în timpul filmelor: notificările obișnuite așteaptă și revin într-un rezumat (alarma, soneria și alertele de siguranță apar mereu)",
+"Logo ao ligar a TV":"Logo la pornirea TV-ului",
+"Limpeza total":"Curățare completă",
+"Regras da casa":"Regulile casei",
+"Ex.: Silêncio depois das 22 h. Saída às 11 h.":"De ex.: Liniște după ora 22. Plecarea la ora 11.",
 "Rodar a faixa de baixo":"Rotirea benzii de jos",
 "Som para dormir":"Sunet pentru somn",
 "Ruído branco":"Zgomot alb",
