@@ -117,6 +117,12 @@ internal object DiagnosticsCommands {
             if (i.hasExtra("minutos")) br.paulo.tvlauncher.privilege.TestMuteMark.set(ctx, i.getIntExtra("minutos", 0))
             br.paulo.tvlauncher.privilege.TestMuteMark.describe(ctx)
         }
+        "acordar" -> br.paulo.tvlauncher.observer.WakeTrace.relatorio()   // o que pesa na thread da tela ao acordar a TV (WakeTrace.kt)
+        // --ez ligar true|false: fotos da pilha da thread principal nos próximos acordares (deixa o acordar mais lento)
+        "acordar_amostrar" -> java.io.File(ctx.filesDir, br.paulo.tvlauncher.observer.WakeTrace.FLAG_AMOSTRAR).let { f ->
+            if (i.getBooleanExtra("ligar", true)) { f.createNewFile(); "ok: amostragem ligada nos próximos acordares" }
+            else { f.delete(); "ok: amostragem desligada" }
+        }
         "abertura" -> br.paulo.tvlauncher.observer.StartupTrace.relatorio()   // abertura a frio em etapas (StartupTrace.kt)
         // --ez ligar true|false: fotos da pilha da thread principal nas próximas aberturas a frio (deixa a abertura mais lenta)
         "abertura_amostrar" -> java.io.File(ctx.filesDir, br.paulo.tvlauncher.observer.StartupTrace.FLAG_AMOSTRAR).let { f ->
