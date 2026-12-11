@@ -2709,8 +2709,8 @@ function desenharAdGuard(r) {
     : !r.ligada ? 'Chave guardada. Falta ligar a TV.'
     : pausado && r.pausaAte <= Date.now() ? 'O bloqueio ainda não voltou: a TV segue tentando sozinha.'
     : pausado ? `Bloqueio pausado até ${new Date(r.pausaAte).toLocaleTimeString(localPainel(), { hour: '2-digit', minute: '2-digit' })}.`
-    : r.dnsAtivo ? 'Ligada: o DNS da TV passa pelo AdGuard.'
-    : 'Ligada à conta, mas o DNS da TV não está no AdGuard agora.';
+    : r.dnsAtivo ? 'Ligada: a internet da TV passa pelo AdGuard.'
+    : 'Ligada à conta, mas a internet da TV não passa pelo AdGuard agora.';
   const f = r.familia;
   $('chkAdgFamilia').checked = f.ligada;
   $('chkAdgYoutube').checked = f.youtubeSeguro;
@@ -2758,7 +2758,7 @@ $('btnLigarAdGuard').addEventListener('click', async () => {
   try {
     const r = await chamar('POST', '/api/adguard/connect');
     desenharAdGuard(r);
-    mostrar($('statusAdGuard'), r.resolveu ? 'Salvo.' : 'O DNS do AdGuard não respondeu; a TV voltou ao DNS de antes.');
+    mostrar($('statusAdGuard'), r.resolveu ? 'Salvo.' : 'O AdGuard não respondeu; a TV voltou ao servidor de internet de antes.');
     if (r.ligada) carregarResumoAdGuard();
   } catch (e) { mostrar($('statusAdGuard'), textoErro(e)); }
 });
@@ -2802,7 +2802,7 @@ $('btnSalvarFamiliaAdGuard').addEventListener('click', () => confirmar('Salvar o
 
 $('btnEsquecerAdGuard').addEventListener('click', async () => {
   const r = await confirmar('Desligar o AdGuard na TV?',
-    'O DNS da TV volta ao de antes e a chave é apagada da TV. Na sua conta AdGuard nada muda: apague o servidor "Sofaly · …" no site, se quiser.',
+    'O servidor de internet da TV volta ao de antes e a chave é apagada da TV. Na sua conta AdGuard nada muda: apague o servidor "Sofaly · …" no site, se quiser.',
     'Desligar', () => chamar('POST', '/api/adguard/forget'));
   if (r) { desenharAdGuard(r); $('resumoAdGuard').textContent = ''; $('dominiosAdGuard').replaceChildren(); }
 });
@@ -2931,7 +2931,7 @@ async function escolherDns(corpo) {
     'Trocar', () => chamar('POST', '/api/dns', corpo), false);
   if (!r) return;
   desenharDns(r);
-  mostrar($('statusDns'), r.voltou ? 'O DNS novo não respondeu. Voltei para o anterior.' : 'Pronto.');
+  mostrar($('statusDns'), r.voltou ? 'O novo servidor não respondeu. Voltei para o anterior.' : 'Pronto.');
 }
 
 async function removerDns(host) {
@@ -4005,7 +4005,7 @@ async function carregarRede() {
   res.replaceChildren(
     bloco('internet no ar (no tempo medido)', pct === null ? '—' : pct.toFixed(pct >= 99.95 || pct < 10 ? 0 : 1) + '%', pct !== null && pct < 99 ? 'ruim' : ''),
     bloco('quedas de internet', String(s.quedasInternet), s.quedasInternet ? 'ruim' : ''),
-    bloco('quedas só de DNS', String(s.quedasDns), s.quedasDns ? 'ruim' : ''),
+    bloco('quedas só da busca de endereços', String(s.quedasDns), s.quedasDns ? 'ruim' : ''),
     bloco('maior queda', s.maiorQuedaMs ? duracaoLegivel(s.maiorQuedaMs) : '—'),
     bloco('demora média (95% abaixo de)', s.latMedia === null ? '—' : `${s.latMedia} ms (${s.latP95} ms)`),
     bloco('sinal médio do Wi-Fi', s.dbmMedio === null ? '—' : `${s.dbmMedio} dBm`),
@@ -4016,7 +4016,7 @@ async function carregarRede() {
   const lq = $('listaQuedas'); lq.replaceChildren();
   if (!r.quedas.length) vazio(lq, 'Nenhuma queda no período.');
   for (const q of r.quedas.slice().reverse()) {
-    const tipo = q.tipo === 'dns' ? 'DNS não resolvia nomes (internet ok)' : 'sem internet';
+    const tipo = q.tipo === 'dns' ? 'Busca de endereços falhava (internet ok)' : 'sem internet';
     const fim = q.aberta ? 'ainda agora' : new Date(q.fim).toLocaleTimeString(localPainel());
     lq.appendChild(linhaSimples(new Date(q.inicio).toLocaleString(localPainel()) + ' até ' + fim,
       `${tipo} · ${q.aberta ? 'em andamento' : duracaoLegivel(q.fim - q.inicio)}`));
@@ -4029,7 +4029,7 @@ async function carregarRede() {
     const nome = new Date(ano, mes - 1, 1).toLocaleDateString(localPainel(), { month: 'long', year: 'numeric' });
     const medido = m.coberturaMs ? ` · medido ${duracaoLegivel(m.coberturaMs)} em ${m.dias} dia${m.dias === 1 ? '' : 's'}` : '';
     lm.appendChild(linhaSimples(nome, `${m.quedas} queda${m.quedas === 1 ? '' : 's'} de internet, ${m.foraMs ? duracaoLegivel(m.foraMs) : '0 min'} fora` +
-      (m.quedasDns ? `, ${m.quedasDns} só de DNS` : '') + medido));
+      (m.quedasDns ? `, ${m.quedasDns} só da busca de endereços` : '') + medido));
   }
   const le = $('listaEventosRede'); le.replaceChildren();
   if (!r.eventos.length) vazio(le, 'Nenhum aviso no período.');

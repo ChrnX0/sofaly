@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · oppryddingslister: %2$d, inkludert merket ditt</string>
     <string name="fb_titulo">Slik TV-en var før Sofaly</string>
     <string name="fb_conferindo">Sjekker…</string>
-    <string name="fb_confirmar">Trykk OK igjen for å vise %1$d apper igjen og sette DNS tilbake. Sofaly forblir startskjermen.</string>
+    <string name="fb_confirmar">Trykk OK igjen for å vise %1$d apper igjen og sette internettserveren tilbake. Sofaly forblir startskjermen.</string>
     <string name="fb_restaurando">Gjenoppretter…</string>
     <string name="fb_feito">Ferdig: %1$d tilbake, %2$d kunne ikke endres</string>
     <string name="fb_nada">Ingenting endret siden %1$s</string>
     <string name="fb_resumo">Siden %1$s: %2$d apper skjult av Sofaly.</string>
-    <string name="fb_resumo_dns">Siden %1$s: %2$d apper skjult av Sofaly og DNS endret.</string>
+    <string name="fb_resumo_dns">Siden %1$s: %2$d apper skjult av Sofaly og internettserveren er byttet.</string>
     <string name="fb_desfazer">Angre gjenopprettingen</string>
-    <string name="fb_desfazer_det">Skjuler de appene igjen og setter tilbake DNS-en fra før</string>
+    <string name="fb_desfazer_det">Skjuler de appene igjen og setter den forrige internettserveren tilbake</string>
     <string name="cl_mostrar_todos">Vis alle igjen</string>
     <string name="cl_mostrar_todos_det">Angrer oppryddingen (Googles skjermsparer forblir skjult)</string>
     <string name="cl_apps_de_volta">Apper gjenopprettet: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Rosa støy</string>
     <string name="cl_sono_marrom">Brun støy</string>
     <string name="fb_confirmar_apps">Trykk OK igjen for å vise %1$d apper igjen. Sofaly forblir startskjermen.</string>
-    <string name="fb_confirmar_dns">Trykk OK igjen for å sette DNS tilbake. Sofaly forblir startskjermen.</string>
+    <string name="fb_confirmar_dns">Trykk OK igjen for å sette internettserveren tilbake. Sofaly forblir startskjermen.</string>
 </resources>

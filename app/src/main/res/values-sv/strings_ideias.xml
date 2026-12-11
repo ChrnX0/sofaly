@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">Den nya DNS-servern svarade inte. Bytte tillbaka till den föregående.</string>
+    <string name="dns_voltou_anterior">Den nya servern svarade inte. Jag gick tillbaka till den förra.</string>
     <string name="teclas_titulo">Knapptestare</string>
     <string name="teclas_instrucao">Tryck på fjärrkontrollens knappar. Varje knapp visas här. HOME avslutar.</string>
     <string name="teclas_vazio">Inga knappar än.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Öppnar Utvecklaralternativ: slå på \"Trådlös felsökning\" och öppna \"Koppla enhet med kopplingskod\". Sofaly läser koden själv.</string>
     <string name="bv_dono">Gör Sofaly till enhetens ägare</string>
     <string name="bv_dono_det">Döljer appar, fäster HOME och blockerar stopp eller rensning. Google stängs av i några sekunder; kontot finns kvar.</string>
-    <string name="extras_DIARIO_DNS">DNS-dagbok per app (sparas bara på tv:n, 7 dagar)</string>
-    <string name="extras_diario_ver">Visa dagens DNS-dagbok</string>
-    <string name="extras_diario_apagar">Ta bort DNS-dagboken</string>
+    <string name="extras_DIARIO_DNS">Åtkomstlogg per app (stannar bara på tv:n, 7 dagar)</string>
+    <string name="extras_diario_ver">Visa dagens åtkomstlogg</string>
+    <string name="extras_diario_apagar">Radera åtkomstloggen</string>
     <string name="extras_diario_apagado">Dagboken borttagen</string>
     <string name="extras_diario_pausado">Android pausar den här dagboken så länge tv:n har en annan användarprofil</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

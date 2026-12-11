@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · liste di pulizia: %2$d, anche della tua marca</string>
     <string name="fb_titulo">Com’era la TV prima di Sofaly</string>
     <string name="fb_conferindo">Verifica…</string>
-    <string name="fb_confirmar">Premi di nuovo OK per mostrare di nuovo %1$d app e ripristinare il DNS. Sofaly resta la schermata iniziale.</string>
+    <string name="fb_confirmar">Premi di nuovo OK per mostrare di nuovo %1$d app e ripristinare il server internet. Sofaly resta la schermata iniziale.</string>
     <string name="fb_restaurando">Ripristino…</string>
     <string name="fb_feito">Fatto: %1$d tornate, %2$d non modificabili</string>
     <string name="fb_nada">Nulla è cambiato dal %1$s</string>
     <string name="fb_resumo">Dal %1$s: %2$d app nascoste da Sofaly.</string>
-    <string name="fb_resumo_dns">Dal %1$s: %2$d app nascoste da Sofaly e DNS cambiato.</string>
+    <string name="fb_resumo_dns">Da %1$s: %2$d app nascoste da Sofaly e il server internet è cambiato.</string>
     <string name="fb_desfazer">Annulla il ripristino</string>
-    <string name="fb_desfazer_det">Nasconde di nuovo quelle app e rimette il DNS di prima</string>
+    <string name="fb_desfazer_det">Nasconde di nuovo quelle app e ripristina il server internet di prima</string>
     <string name="cl_mostrar_todos">Mostra di nuovo tutte</string>
     <string name="cl_mostrar_todos_det">Annulla la pulizia (il salvaschermo di Google resta nascosto)</string>
     <string name="cl_apps_de_volta">%1$d app ripristinate</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Rumore rosa</string>
     <string name="cl_sono_marrom">Rumore marrone</string>
     <string name="fb_confirmar_apps">Premi di nuovo OK per mostrare di nuovo %1$d app. Sofaly resta la schermata iniziale.</string>
-    <string name="fb_confirmar_dns">Premi di nuovo OK per ripristinare il DNS. Sofaly resta la schermata iniziale.</string>
+    <string name="fb_confirmar_dns">Premi di nuovo OK per ripristinare il server internet. Sofaly resta la schermata iniziale.</string>
 </resources>

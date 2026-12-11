@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · listes de nettoyage : %2$d, dont celle de votre marque</string>
     <string name="fb_titulo">L’état du téléviseur avant Sofaly</string>
     <string name="fb_conferindo">Vérification…</string>
-    <string name="fb_confirmar">Appuyez de nouveau sur OK pour réafficher %1$d apps et remettre le DNS. Sofaly reste l’écran d’accueil.</string>
+    <string name="fb_confirmar">Appuyez de nouveau sur OK pour réafficher %1$d applis et remettre le serveur Internet. Sofaly reste l’écran d’accueil.</string>
     <string name="fb_restaurando">Restauration…</string>
     <string name="fb_feito">Terminé : %1$d de retour, %2$d impossibles à changer</string>
     <string name="fb_nada">Rien n’a changé depuis le %1$s</string>
     <string name="fb_resumo">Depuis le %1$s : %2$d apps masquées par Sofaly.</string>
-    <string name="fb_resumo_dns">Depuis le %1$s : %2$d apps masquées par Sofaly et le DNS a changé.</string>
+    <string name="fb_resumo_dns">Depuis %1$s : %2$d applis masquées par Sofaly et le serveur Internet a changé.</string>
     <string name="fb_desfazer">Annuler la restauration</string>
-    <string name="fb_desfazer_det">Masque de nouveau ces apps et remet le DNS d’avant</string>
+    <string name="fb_desfazer_det">Masque de nouveau ces applis et remet l’ancien serveur Internet</string>
     <string name="cl_mostrar_todos">Tout réafficher</string>
     <string name="cl_mostrar_todos_det">Annule le nettoyage (l’économiseur de Google reste masqué)</string>
     <string name="cl_apps_de_volta">Apps rétablies : %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Bruit rose</string>
     <string name="cl_sono_marrom">Bruit brun</string>
     <string name="fb_confirmar_apps">Appuyez de nouveau sur OK pour réafficher %1$d apps. Sofaly reste l’écran d’accueil.</string>
-    <string name="fb_confirmar_dns">Appuyez de nouveau sur OK pour remettre le DNS. Sofaly reste l’écran d’accueil.</string>
+    <string name="fb_confirmar_dns">Appuyez de nouveau sur OK pour remettre le serveur Internet. Sofaly reste l’écran d’accueil.</string>
 </resources>

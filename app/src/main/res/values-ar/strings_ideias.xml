@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (ar) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">DNS الجديد لم يستجب. تمت العودة إلى السابق.</string>
+    <string name="dns_voltou_anterior">لم يستجب الخادم الجديد. عدتُ إلى الخادم السابق.</string>
     <string name="teclas_titulo">اختبار الأزرار</string>
     <string name="teclas_instrucao">اضغط أزرار جهاز التحكم. يظهر كل زر هنا. HOME يخرج.</string>
     <string name="teclas_vazio">لا أزرار بعد.</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">يفتح خيارات المطوّر: فعّل \"Wireless debugging\" وافتح \"Pair device with pairing code\". يقرأ Sofaly الرمز وحده.</string>
     <string name="bv_dono">جعل Sofaly مالك الجهاز</string>
     <string name="bv_dono_det">يخفي التطبيقات ويثبّت HOME ويحظر الإيقاف أو المسح. يتوقف Google لبضع ثوانٍ؛ ويبقى الحساب.</string>
-    <string name="extras_DIARIO_DNS">يوميات DNS لكل تطبيق (تُحفظ على التلفزيون فقط، 7 أيام)</string>
-    <string name="extras_diario_ver">عرض يوميات DNS لليوم</string>
-    <string name="extras_diario_apagar">حذف يوميات DNS</string>
+    <string name="extras_DIARIO_DNS">سجل الوصول لكل تطبيق (يبقى على التلفزيون فقط، 7 أيام)</string>
+    <string name="extras_diario_ver">عرض سجل الوصول لليوم</string>
+    <string name="extras_diario_apagar">حذف سجل الوصول</string>
     <string name="extras_diario_apagado">حُذفت اليوميات</string>
     <string name="extras_diario_pausado">يوقف Android هذا السجل مؤقتًا ما دام في التلفزيون ملف مستخدم آخر</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

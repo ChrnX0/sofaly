@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · λίστες καθαρισμού: %2$d, μαζί με τη μάρκα σας</string>
     <string name="fb_titulo">Πώς ήταν η τηλεόραση πριν το Sofaly</string>
     <string name="fb_conferindo">Έλεγχος…</string>
-    <string name="fb_confirmar">Πατήστε ξανά OK για να εμφανιστούν ξανά %1$d εφαρμογές και να επιστρέψει το DNS. Το Sofaly μένει ως αρχική οθόνη.</string>
+    <string name="fb_confirmar">Πατήστε ξανά OK για να εμφανιστούν ξανά %1$d εφαρμογές και να επιστραφεί ο διακομιστής ίντερνετ. Το Sofaly παραμένει η αρχική οθόνη.</string>
     <string name="fb_restaurando">Επαναφορά…</string>
     <string name="fb_feito">Έγινε: %1$d επανήλθαν, %2$d δεν άλλαξαν</string>
     <string name="fb_nada">Τίποτα δεν άλλαξε από τις %1$s</string>
     <string name="fb_resumo">Από τις %1$s: %2$d εφαρμογές κρυμμένες από το Sofaly.</string>
-    <string name="fb_resumo_dns">Από τις %1$s: %2$d εφαρμογές κρυμμένες από το Sofaly και το DNS άλλαξε.</string>
+    <string name="fb_resumo_dns">Από %1$s: %2$d εφαρμογές κρύφτηκαν από το Sofaly και άλλαξε ο διακομιστής ίντερνετ.</string>
     <string name="fb_desfazer">Αναίρεση της επαναφοράς</string>
-    <string name="fb_desfazer_det">Κρύβει ξανά αυτές τις εφαρμογές και επαναφέρει το προηγούμενο DNS</string>
+    <string name="fb_desfazer_det">Κρύβει ξανά αυτές τις εφαρμογές και επαναφέρει τον προηγούμενο διακομιστή ίντερνετ</string>
     <string name="cl_mostrar_todos">Εμφάνιση όλων ξανά</string>
     <string name="cl_mostrar_todos_det">Αναιρεί τον καθαρισμό (η προφύλαξη οθόνης της Google μένει κρυφή)</string>
     <string name="cl_apps_de_volta">Εφαρμογές που επανήλθαν: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Ροζ θόρυβος</string>
     <string name="cl_sono_marrom">Καφέ θόρυβος</string>
     <string name="fb_confirmar_apps">Πατήστε ξανά OK για να εμφανιστούν ξανά %1$d εφαρμογές. Το Sofaly μένει ως αρχική οθόνη.</string>
-    <string name="fb_confirmar_dns">Πατήστε ξανά OK για να επιστρέψει το DNS. Το Sofaly μένει ως αρχική οθόνη.</string>
+    <string name="fb_confirmar_dns">Πατήστε ξανά OK για να επιστραφεί ο διακομιστής ίντερνετ. Το Sofaly παραμένει η αρχική οθόνη.</string>
 </resources>

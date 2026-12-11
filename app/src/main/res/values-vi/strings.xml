@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">đã ngắt kết nối</string>
     <string name="cfg_titulo">Cài đặt</string>
     <string name="cfg_diag">Chẩn đoán TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN và lý do một ứng dụng dừng — tất cả cùng lúc</string>
+    <string name="cfg_diag_det">Internet, VPN và lý do một ứng dụng dừng — tất cả cùng lúc</string>
     <string name="cfg_tema_det">Chuyển sang giao diện tiếp theo</string>
     <string name="cfg_nunca">Không bao giờ</string>
     <string name="cfg_min">%1$d phút</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Hiển thị trên ứng dụng khác</string>
     <string name="rec_sobre_sem">thiếu nó: ghi chú và ghép nối không cần PC không hiện trên ứng dụng</string>
     <string name="rec_seguras">Cài đặt bảo mật</string>
-    <string name="rec_seguras_sem">nếu không có: không đổi được DNS và dịch vụ phím cùng gỡ lỗi không dây không tự khởi động lại (chỉ dùng được với PC hoặc quyền truy cập nâng cao của Sofaly)</string>
+    <string name="rec_seguras_sem">nếu thiếu: không đổi được máy chủ internet và dịch vụ phím cùng gỡ lỗi không dây không tự bật lại (chỉ dùng được với máy tính hoặc quyền truy cập nâng cao của Sofaly)</string>
     <string name="rec_teclas">Dịch vụ phím</string>
     <string name="rec_teclas_sem">thiếu nó: HOME có thể mở launcher của Google và phím Netflix/YouTube không được gán lại</string>
     <string name="rec_tudo">không thiếu gì</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">mặt trời lặn %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Tự động</string>
-    <string name="dns_auto_det">Dùng DNS của router và mã hóa khi được hỗ trợ (mặc định của Android)</string>
+    <string name="dns_auto_det">Dùng máy chủ của bộ định tuyến và bảo vệ kết nối khi nó cho phép (mặc định của Android)</string>
     <string name="dns_desl">Tắt</string>
-    <string name="dns_desl_det">DNS thường, không mã hóa</string>
+    <string name="dns_desl_det">Máy chủ thường, không bảo vệ</string>
     <string name="dns_publicos">Máy chủ công cộng</string>
     <string name="dns_meus">Máy chủ của tôi</string>
     <string name="dns_adicionar">+  Thêm máy chủ</string>
-    <string name="dns_adicionar_det">Địa chỉ DNS-over-TLS, ví dụ dns.example.com</string>
-    <string name="dns_sem_permissao">Không có quyền đổi DNS. Bảng điều khiển web chưa cấp được quyền này: bật quyền truy cập nâng cao của Sofaly trong Cài đặt › Hệ thống › Nâng cao.</string>
+    <string name="dns_adicionar_det">Địa chỉ của một máy chủ được bảo vệ, như dns.vidu.com</string>
+    <string name="dns_sem_permissao">Không có quyền đổi máy chủ internet. Bảng điều khiển web chưa cấp được quyền này: hãy bật quyền truy cập nâng cao của Sofaly trong Cài đặt › Hệ thống › Nâng cao.</string>
     <string name="dns_troque_antes">hãy đổi máy chủ trước khi xóa máy chủ này</string>
     <string name="dns_remover_q">Xóa %1$s?</string>
     <string name="dns_remover">Xóa</string>
     <string name="dns_nome_opc">Tên (không bắt buộc)</string>
     <string name="dns_endereco_ex">Địa chỉ, ví dụ dns.example.com</string>
-    <string name="dns_adicionar_tit">Thêm máy chủ DNS</string>
+    <string name="dns_adicionar_tit">Thêm máy chủ internet</string>
     <string name="dns_salvar_usar">Lưu và dùng</string>
     <string name="dns_invalido">Địa chỉ không hợp lệ. Hãy dùng tên như dns.example.com (Android không nhận địa chỉ IP).</string>
     <string name="dns_em_uso">Đang dùng: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">giúp nhà khác</string>
     <string name="diag_sofaly_celular">điện thoại ngoài nhà</string>
     <string name="diag_r_sem_wifi">TV không có Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS không phản hồi: có vẻ mất internet</string>
+    <string name="diag_r_dns_fora">tra cứu địa chỉ không phản hồi: internet có vẻ bị mất</string>
     <string name="diag_r_net_fora">internet không thông (router hoặc nhà mạng)</string>
-    <string name="diag_r_dns">DNS không phân giải được tên: ứng dụng không tìm thấy máy chủ của chúng</string>
-    <string name="diag_r_net">DNS hoạt động, nhưng internet không phản hồi</string>
+    <string name="diag_r_dns">tra cứu địa chỉ thất bại: ứng dụng không tìm thấy máy chủ của mình</string>
+    <string name="diag_r_net">tra cứu địa chỉ hoạt động, nhưng internet không phản hồi</string>
     <string name="diag_r_vpn">mạng ổn; chỉ VPN bị ngắt (ứng dụng vẫn chạy không cần nó)</string>
     <string name="diag_r_atencao">mạng đang hoạt động, có vài điểm cần chú ý bên dưới</string>
     <string name="diag_r_ok">mạng ổn. Nếu một ứng dụng dừng, xem chuyện gì đã xảy ra bên dưới</string>
@@ -894,9 +894,9 @@
     <string name="ief_roteador_travado" formatted="true">TV đã vào Wi-Fi, nhưng cả router lẫn internet đều không phản hồi%1$s: router có thể bị treo. Tắt rồi bật lại router thường sẽ khắc phục.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi ổn, nhưng internet không thông%1$s; có thể do nhà mạng hoặc router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (VPN đang bật cũng có thể là nguyên nhân)."</string>
-    <string name="ief_dns" formatted="true">Internet hoạt động, nhưng DNS%1$s không phản hồi%2$s: ứng dụng không tìm thấy máy chủ. Chuyển DNS sang Tự động sẽ khắc phục.</string>
+    <string name="ief_dns" formatted="true">Internet hoạt động, nhưng tra cứu địa chỉ%1$s không phản hồi%2$s: ứng dụng không tìm thấy máy chủ của mình. Đổi máy chủ internet sang Tự động sẽ khắc phục.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internet và DNS đều phản hồi, nhưng trang kiểm tra của Google %1$s: có gì đó trên đường đi (VPN, chặn DNS hoặc mạng yêu cầu đăng nhập) đang chặn nó.</string>
+    <string name="ief_bloqueio" formatted="true">Internet và tra cứu địa chỉ đều phản hồi, nhưng trang kiểm tra của Google %1$s: có thứ gì trên đường truyền (VPN, chặn địa chỉ hoặc mạng yêu cầu đăng nhập) đang chặn nó.</string>
     <string name="ief_nao_abriu" formatted="true">không mở được</string>
     <string name="ief_codigo_diferente" formatted="true">phản hồi khác thường (mã %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internet ổn; chỉ có VPN đang tắt (ứng dụng vẫn chạy không cần nó).%1$s</string>
@@ -906,11 +906,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, và router cũng thấy như vậy: do nhà mạng</string>
     <string name="ief_lenta_http" formatted="true">trang kiểm tra mất %1$.1f giây để mở</string>
     <string name="ief_queda_recente" formatted="true">Internet hiện đã ổn; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Mọi thứ đều tốt: Wi-Fi, internet và DNS đều phản hồi.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Mọi thứ ổn: Wi-Fi, internet và tra cứu địa chỉ đều phản hồi.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Không bị mất kết nối trong 24 giờ qua."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Không ghi nhận mất kết nối (TV chỉ đo một phần của 24 giờ qua)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Router báo lỗi internet, nhưng TV vẫn duyệt web bình thường.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS bị lỗi</string>
+    <string name="ief_caiu_dns" formatted="true">tra cứu địa chỉ thất bại</string>
     <string name="ief_caiu_internet" formatted="true">internet bị mất</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (sau đó TV ngừng đo; không biết khi nào có lại)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d lần mất kết nối trong 24 giờ</string>
@@ -930,8 +930,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: đã ngắt kết nối</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">mạng: đã kết nối</string>
-    <string name="ief_s_internet" formatted="true">internet không qua DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS không bộ nhớ đệm: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet không có tra cứu địa chỉ: %1$s</string>
+    <string name="ief_s_dns" formatted="true">tra cứu địa chỉ không có bộ nhớ đệm: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">thất bại</string>
     <string name="ief_s_pagina" formatted="true">trang kiểm tra: %1$s</string>

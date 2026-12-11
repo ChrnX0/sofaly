@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">DNS mới không phản hồi. Đã chuyển về DNS trước.</string>
+    <string name="dns_voltou_anterior">Máy chủ mới không phản hồi. Tôi đã quay lại máy chủ trước đó.</string>
     <string name="teclas_titulo">Kiểm tra phím</string>
     <string name="teclas_instrucao">Nhấn các nút trên điều khiển. Mỗi phím sẽ hiện ở đây. HOME để thoát.</string>
     <string name="teclas_vazio">Chưa có phím nào.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Mở Tùy chọn nhà phát triển: bật \"Gỡ lỗi không dây\" và mở \"Ghép nối thiết bị bằng mã ghép nối\". Sofaly tự đọc mã.</string>
     <string name="bv_dono">Đặt Sofaly làm device owner</string>
     <string name="bv_dono_det">Ẩn ứng dụng, ghim HOME và chặn buộc dừng hoặc xóa dữ liệu. Google tắt trong vài giây; tài khoản vẫn giữ.</string>
-    <string name="extras_DIARIO_DNS">Nhật ký DNS theo ứng dụng (chỉ lưu trên TV, 7 ngày)</string>
-    <string name="extras_diario_ver">Hiện nhật ký DNS hôm nay</string>
-    <string name="extras_diario_apagar">Xóa nhật ký DNS</string>
+    <string name="extras_DIARIO_DNS">Nhật ký truy cập theo ứng dụng (chỉ lưu trên TV, 7 ngày)</string>
+    <string name="extras_diario_ver">Xem nhật ký truy cập hôm nay</string>
+    <string name="extras_diario_apagar">Xóa nhật ký truy cập</string>
     <string name="extras_diario_apagado">Đã xóa nhật ký</string>
     <string name="extras_diario_pausado">Android tạm dừng nhật ký này khi TV còn hồ sơ người dùng khác</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

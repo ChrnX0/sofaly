@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">deconectat</string>
     <string name="cfg_titulo">Setări</string>
     <string name="cfg_diag">Diagnosticare TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN și de ce s-a oprit o aplicație — totul deodată</string>
+    <string name="cfg_diag_det">Internet, VPN și de ce s-a oprit o aplicație — totul deodată</string>
     <string name="cfg_tema_det">Trece la următorul aspect</string>
     <string name="cfg_nunca">Niciodată</string>
     <string name="cfg_min">%1$d min</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Suprapunere</string>
     <string name="rec_sobre_sem">fără ea: notițele și asocierea fără PC nu apar peste aplicații</string>
     <string name="rec_seguras">Setări securizate</string>
-    <string name="rec_seguras_sem">fără ea: nu se schimbă DNS-ul și nu se repornește singure serviciul de taste și depanarea fără fir (doar cu un PC sau cu accesul avansat Sofaly)</string>
+    <string name="rec_seguras_sem">fără aceasta: nu se schimbă serverul de internet și nu repornește singur serviciul de taste și depanarea wireless (doar cu un PC sau cu accesul avansat Sofaly)</string>
     <string name="rec_teclas">Serviciul de taste</string>
     <string name="rec_teclas_sem">fără el: HOME poate deschide launcherul Google, iar tastele Netflix/YouTube nu sunt reconfigurate</string>
     <string name="rec_tudo">nu lipsește nimic</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">apus %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automat</string>
-    <string name="dns_auto_det">Folosește DNS-ul routerului și criptează când acesta acceptă (implicit Android)</string>
+    <string name="dns_auto_det">Folosește serverul routerului și protejează conexiunea când acesta acceptă (implicit în Android)</string>
     <string name="dns_desl">Dezactivat</string>
-    <string name="dns_desl_det">DNS simplu, fără criptare</string>
+    <string name="dns_desl_det">Server obișnuit, fără protecție</string>
     <string name="dns_publicos">Servere publice</string>
     <string name="dns_meus">Serverele mele</string>
     <string name="dns_adicionar">+  Adaugă server</string>
-    <string name="dns_adicionar_det">Adresă DNS-over-TLS, de ex. dns.example.com</string>
-    <string name="dns_sem_permissao">Fără permisiune de a schimba DNS-ul. Panoul web încă nu o poate da: activează accesul avansat Sofaly din Setări › Sistem › Avansat.</string>
+    <string name="dns_adicionar_det">Adresa unui server protejat, precum dns.exemplu.com</string>
+    <string name="dns_sem_permissao">Nu ai permisiunea de a schimba serverul de internet. Panoul web încă nu o poate acorda: activează accesul avansat Sofaly în Setări › Sistem › Avansat.</string>
     <string name="dns_troque_antes">schimbați serverul înainte de a-l elimina pe acesta</string>
     <string name="dns_remover_q">Eliminați %1$s?</string>
     <string name="dns_remover">Elimină</string>
     <string name="dns_nome_opc">Nume (opțional)</string>
     <string name="dns_endereco_ex">Adresă, de ex. dns.example.com</string>
-    <string name="dns_adicionar_tit">Adaugă server DNS</string>
+    <string name="dns_adicionar_tit">Adaugă server de internet</string>
     <string name="dns_salvar_usar">Salvează și folosește</string>
     <string name="dns_invalido">Adresă nevalidă. Folosiți un nume precum dns.example.com (Android nu acceptă un număr IP).</string>
     <string name="dns_em_uso">În uz: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">ajută alte case</string>
     <string name="diag_sofaly_celular">telefon în afara casei</string>
     <string name="diag_r_sem_wifi">TV-ul nu are Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS-ul nu răspunde: internetul pare căzut</string>
+    <string name="diag_r_dns_fora">căutarea adreselor nu răspunde: internetul pare căzut</string>
     <string name="diag_r_net_fora">internetul nu trece (router sau furnizor)</string>
-    <string name="diag_r_dns">DNS-ul nu rezolvă nume: aplicațiile nu își găsesc serverele</string>
-    <string name="diag_r_net">DNS-ul funcționează, dar internetul nu răspunde</string>
+    <string name="diag_r_dns">căutarea adreselor eșuează: aplicațiile nu își găsesc serverele</string>
+    <string name="diag_r_net">căutarea adreselor merge, dar internetul nu răspunde</string>
     <string name="diag_r_vpn">rețea ok; doar VPN-ul e căzut (aplicațiile merg fără el)</string>
     <string name="diag_r_atencao">rețeaua funcționează, cu puncte de atenție mai jos</string>
     <string name="diag_r_ok">rețea ok. Dacă o aplicație s-a oprit, vedeți mai jos ce s-a întâmplat cu ea</string>
@@ -897,9 +897,9 @@
     <string name="ief_roteador_travado" formatted="true">TV-ul e pe Wi-Fi, dar nici routerul, nici internetul nu răspund%1$s: routerul s-ar putea să fie blocat. De obicei ajută oprirea și pornirea routerului.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi-ul e în regulă, dar internetul nu trece%1$s; probabil e furnizorul sau routerul%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (și VPN-ul activ poate fi cauza)."</string>
-    <string name="ief_dns" formatted="true">Internetul funcționează, dar DNS-ul%1$s nu răspunde%2$s: aplicațiile nu își găsesc serverele. Trecerea DNS-ului pe Automat rezolvă problema.</string>
+    <string name="ief_dns" formatted="true">Internetul merge, dar căutarea adreselor%1$s nu răspunde%2$s: aplicațiile nu își găsesc serverele. Setarea serverului de internet pe Automat rezolvă problema.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internetul și DNS-ul răspund, dar pagina de test Google %1$s: ceva pe drum (VPN, blocare DNS sau o rețea care cere autentificare) o blochează.</string>
+    <string name="ief_bloqueio" formatted="true">Internetul și căutarea adreselor răspund, dar pagina de test Google %1$s: ceva pe traseu (VPN, blocare de adrese sau o rețea care cere autentificare) o blochează.</string>
     <string name="ief_nao_abriu" formatted="true">nu s-a deschis</string>
     <string name="ief_codigo_diferente" formatted="true">a răspuns diferit (cod %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internetul e în regulă; doar VPN-ul e oprit (aplicațiile merg fără el).%1$s</string>
@@ -909,11 +909,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, iar routerul vede același lucru: e furnizorul</string>
     <string name="ief_lenta_http" formatted="true">pagina de test s-a deschis în %1$.1f s</string>
     <string name="ief_queda_recente" formatted="true">Internetul e în regulă acum; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Totul e bine: Wi-Fi-ul, internetul și DNS-ul răspund.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Totul e bine: Wi-Fi, internet și căutarea adreselor răspund.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Nicio cădere în ultimele 24 h."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Nicio cădere înregistrată (TV-ul a măsurat doar o parte din ultimele 24 h)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Routerul raportează o problemă de internet, dar TV-ul navighează normal.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS-ul a eșuat</string>
+    <string name="ief_caiu_dns" formatted="true">căutarea adreselor a eșuat</string>
     <string name="ief_caiu_internet" formatted="true">internetul a căzut</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (apoi TV-ul a oprit măsurarea; nu se știe când a revenit)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d căderi în 24 h</string>
@@ -933,8 +933,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: deconectat</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">rețea: conectată</string>
-    <string name="ief_s_internet" formatted="true">internet fără DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS fără cache: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet fără căutarea adreselor: %1$s</string>
+    <string name="ief_s_dns" formatted="true">căutarea adreselor fără cache: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">eșuat</string>
     <string name="ief_s_pagina" formatted="true">pagina de test: %1$s</string>

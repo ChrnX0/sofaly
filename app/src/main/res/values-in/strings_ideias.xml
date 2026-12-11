@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (in) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">DNS baru tidak menjawab. Kembali ke yang sebelumnya.</string>
+    <string name="dns_voltou_anterior">Server baru tidak menjawab. Saya kembali ke server sebelumnya.</string>
     <string name="teclas_titulo">Penguji tombol</string>
     <string name="teclas_instrucao">Tekan tombol remote. Tiap tombol muncul di sini. HOME keluar.</string>
     <string name="teclas_vazio">Belum ada tombol.</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">Membuka Opsi developer: aktifkan \"Wireless debugging\" dan buka \"Pair device with pairing code\". Sofaly membaca kodenya sendiri.</string>
     <string name="bv_dono">Jadikan Sofaly device owner</string>
     <string name="bv_dono_det">Menyembunyikan aplikasi, mengunci HOME, dan memblokir hentikan atau hapus data. Google mati selama beberapa detik; akun tetap ada.</string>
-    <string name="extras_DIARIO_DNS">Buku harian DNS per aplikasi (hanya disimpan di TV, 7 hari)</string>
-    <string name="extras_diario_ver">Tampilkan buku harian DNS hari ini</string>
-    <string name="extras_diario_apagar">Hapus buku harian DNS</string>
+    <string name="extras_DIARIO_DNS">Catatan akses per aplikasi (hanya tersimpan di TV, 7 hari)</string>
+    <string name="extras_diario_ver">Lihat catatan akses hari ini</string>
+    <string name="extras_diario_apagar">Hapus catatan akses</string>
     <string name="extras_diario_apagado">Buku harian dihapus</string>
     <string name="extras_diario_pausado">Android menjeda catatan ini selama TV memiliki profil pengguna lain</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

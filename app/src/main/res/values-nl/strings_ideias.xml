@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">De nieuwe DNS antwoordde niet. Teruggezet naar de vorige.</string>
+    <string name="dns_voltou_anterior">De nieuwe server reageerde niet. Teruggezet naar de vorige.</string>
     <string name="teclas_titulo">Toetsentester</string>
     <string name="teclas_instrucao">Druk op de knoppen van de afstandsbediening. Elke toets verschijnt hier. HOME sluit af.</string>
     <string name="teclas_vazio">Nog geen toetsen.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Opent Ontwikkelaarsopties: zet \"Draadloze foutopsporing\" aan en open \"Apparaat koppelen met koppelingscode\". Sofaly leest de code zelf.</string>
     <string name="bv_dono">Sofaly eigenaar van het apparaat maken</string>
     <string name="bv_dono_det">Verbergt apps, zet HOME vast en blokkeert stoppen of wissen. Google gaat een paar seconden uit; het account blijft.</string>
-    <string name="extras_DIARIO_DNS">DNS-dagboek per app (alleen op de tv bewaard, 7 dagen)</string>
-    <string name="extras_diario_ver">Het DNS-dagboek van vandaag tonen</string>
-    <string name="extras_diario_apagar">Het DNS-dagboek wissen</string>
+    <string name="extras_DIARIO_DNS">Toegangslogboek per app (blijft alleen op de tv, 7 dagen)</string>
+    <string name="extras_diario_ver">Toegangslogboek van vandaag bekijken</string>
+    <string name="extras_diario_apagar">Toegangslogboek wissen</string>
     <string name="extras_diario_apagado">Dagboek gewist</string>
     <string name="extras_diario_pausado">Android pauzeert dit dagboek zolang de tv een ander gebruikersprofiel heeft</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

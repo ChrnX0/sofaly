@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · temizlik listesi: %2$d, markanız dahil</string>
     <string name="fb_titulo">Sofaly’den önce TV nasıldı</string>
     <string name="fb_conferindo">Kontrol ediliyor…</string>
-    <string name="fb_confirmar">%1$d uygulamayı yeniden göstermek ve DNS’i geri almak için OK’a tekrar basın. Sofaly ana ekran olarak kalır.</string>
+    <string name="fb_confirmar">%1$d uygulamayı yeniden göstermek ve internet sunucusunu geri vermek için OK\'a bir kez daha basın. Sofaly ana ekran olarak kalır.</string>
     <string name="fb_restaurando">Geri yükleniyor…</string>
     <string name="fb_feito">Tamam: %1$d geri geldi, %2$d değiştirilemedi</string>
     <string name="fb_nada">%1$s tarihinden beri bir şey değişmedi</string>
     <string name="fb_resumo">%1$s tarihinden beri: Sofaly %2$d uygulamayı gizledi.</string>
-    <string name="fb_resumo_dns">%1$s tarihinden beri: Sofaly %2$d uygulamayı gizledi ve DNS değişti.</string>
+    <string name="fb_resumo_dns">%1$s tarihinden beri: %2$d uygulama Sofaly tarafından gizlendi ve internet sunucusu değişti.</string>
     <string name="fb_desfazer">Geri yüklemeyi geri al</string>
-    <string name="fb_desfazer_det">O uygulamaları yeniden gizler ve önceki DNS’i geri koyar</string>
+    <string name="fb_desfazer_det">Bu uygulamaları yeniden gizler ve önceki internet sunucusunu geri koyar</string>
     <string name="cl_mostrar_todos">Tümünü yeniden göster</string>
     <string name="cl_mostrar_todos_det">Temizliği geri alır (Google’ın ekran koruyucusu gizli kalır)</string>
     <string name="cl_apps_de_volta">%1$d uygulama geri yüklendi</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Pembe gürültü</string>
     <string name="cl_sono_marrom">Kahverengi gürültü</string>
     <string name="fb_confirmar_apps">%1$d uygulamayı yeniden göstermek için OK’a tekrar basın. Sofaly ana ekran olarak kalır.</string>
-    <string name="fb_confirmar_dns">DNS’i geri almak için OK’a tekrar basın. Sofaly ana ekran olarak kalır.</string>
+    <string name="fb_confirmar_dns">İnternet sunucusunu geri vermek için OK\'a bir kez daha basın. Sofaly ana ekran olarak kalır.</string>
 </resources>

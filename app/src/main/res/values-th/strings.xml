@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">ไม่ได้เชื่อมต่อ</string>
     <string name="cfg_titulo">การตั้งค่า</string>
     <string name="cfg_diag">ตรวจสอบทีวี</string>
-    <string name="cfg_diag_det">อินเทอร์เน็ต, DNS, VPN และสาเหตุที่แอปหยุดทำงาน — ในครั้งเดียว</string>
+    <string name="cfg_diag_det">อินเทอร์เน็ต VPN และสาเหตุที่แอปหยุด — ครบในที่เดียว</string>
     <string name="cfg_tema_det">เปลี่ยนเป็นรูปแบบถัดไป</string>
     <string name="cfg_nunca">ไม่เลย</string>
     <string name="cfg_min">%1$d นาที</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">แสดงทับแอปอื่น</string>
     <string name="rec_sobre_sem">ถ้าไม่มี: โน้ตและการจับคู่โดยไม่ใช้คอมพิวเตอร์จะไม่แสดงทับแอป</string>
     <string name="rec_seguras">การตั้งค่าที่ปลอดภัย</string>
-    <string name="rec_seguras_sem">ถ้าไม่มี: จะเปลี่ยน DNS ไม่ได้ และบริการปุ่มกับการแก้ไขข้อบกพร่องแบบไร้สายจะไม่เริ่มใหม่เอง (ใช้ได้เฉพาะกับพีซีหรือการเข้าถึงขั้นสูงของ Sofaly)</string>
+    <string name="rec_seguras_sem">หากไม่มี: จะเปลี่ยนเซิร์ฟเวอร์อินเทอร์เน็ตไม่ได้ และบริการปุ่มกับการดีบักไร้สายจะไม่เริ่มใหม่เอง (ใช้ได้เฉพาะกับพีซีหรือการเข้าถึงขั้นสูงของ Sofaly)</string>
     <string name="rec_teclas">บริการปุ่ม</string>
     <string name="rec_teclas_sem">ถ้าไม่มี: HOME อาจเปิด Launcher ของ Google และปุ่ม Netflix/YouTube จะไม่ถูกตั้งใหม่</string>
     <string name="rec_tudo">ไม่ขาดอะไร</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">พระอาทิตย์ตก %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">อัตโนมัติ</string>
-    <string name="dns_auto_det">ใช้ DNS ของเราเตอร์และเข้ารหัสเมื่อรองรับ (ค่าเริ่มต้นของ Android)</string>
+    <string name="dns_auto_det">ใช้เซิร์ฟเวอร์ของเราเตอร์และปกป้องการเชื่อมต่อเมื่อเราเตอร์รองรับ (ค่าเริ่มต้นของ Android)</string>
     <string name="dns_desl">ปิด</string>
-    <string name="dns_desl_det">DNS ธรรมดา ไม่เข้ารหัส</string>
+    <string name="dns_desl_det">เซิร์ฟเวอร์ธรรมดา ไม่มีการป้องกัน</string>
     <string name="dns_publicos">เซิร์ฟเวอร์สาธารณะ</string>
     <string name="dns_meus">เซิร์ฟเวอร์ของฉัน</string>
     <string name="dns_adicionar">+  เพิ่มเซิร์ฟเวอร์</string>
-    <string name="dns_adicionar_det">ที่อยู่ DNS-over-TLS เช่น dns.example.com</string>
-    <string name="dns_sem_permissao">ไม่มีสิทธิ์เปลี่ยน DNS แผงเว็บยังให้สิทธิ์นี้ไม่ได้: เปิดการเข้าถึงขั้นสูงของ Sofaly ใน การตั้งค่า › ระบบ › ขั้นสูง</string>
+    <string name="dns_adicionar_det">ที่อยู่ของเซิร์ฟเวอร์ที่ได้รับการป้องกัน เช่น dns.example.com</string>
+    <string name="dns_sem_permissao">ไม่มีสิทธิ์เปลี่ยนเซิร์ฟเวอร์อินเทอร์เน็ต แผงควบคุมเว็บยังให้สิทธิ์นี้ไม่ได้: เปิดการเข้าถึงขั้นสูงของ Sofaly ที่การตั้งค่า › ระบบ › ขั้นสูง</string>
     <string name="dns_troque_antes">เปลี่ยนเซิร์ฟเวอร์ก่อนลบเซิร์ฟเวอร์นี้</string>
     <string name="dns_remover_q">ลบ %1$s ไหม</string>
     <string name="dns_remover">ลบ</string>
     <string name="dns_nome_opc">ชื่อ (ไม่บังคับ)</string>
     <string name="dns_endereco_ex">ที่อยู่ เช่น dns.example.com</string>
-    <string name="dns_adicionar_tit">เพิ่มเซิร์ฟเวอร์ DNS</string>
+    <string name="dns_adicionar_tit">เพิ่มเซิร์ฟเวอร์อินเทอร์เน็ต</string>
     <string name="dns_salvar_usar">บันทึกและใช้</string>
     <string name="dns_invalido">ที่อยู่ไม่ถูกต้อง ใช้ชื่ออย่าง dns.example.com (Android ไม่รับหมายเลข IP)</string>
     <string name="dns_em_uso">ใช้งานอยู่: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">ช่วยบ้านอื่น</string>
     <string name="diag_sofaly_celular">โทรศัพท์นอกบ้าน</string>
     <string name="diag_r_sem_wifi">ทีวีไม่มี Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS ไม่ตอบสนอง: อินเทอร์เน็ตดูเหมือนจะล่ม</string>
+    <string name="diag_r_dns_fora">การค้นหาที่อยู่ไม่ตอบสนอง: อินเทอร์เน็ตน่าจะหลุด</string>
     <string name="diag_r_net_fora">อินเทอร์เน็ตส่งผ่านไม่ได้ (เราเตอร์หรือผู้ให้บริการ)</string>
-    <string name="diag_r_dns">DNS แปลงชื่อไม่ได้: แอปหาเซิร์ฟเวอร์ของตัวเองไม่เจอ</string>
-    <string name="diag_r_net">DNS ใช้งานได้ แต่อินเทอร์เน็ตไม่ตอบสนอง</string>
+    <string name="diag_r_dns">การค้นหาที่อยู่ล้มเหลว: แอปหาเซิร์ฟเวอร์ของตัวเองไม่เจอ</string>
+    <string name="diag_r_net">การค้นหาที่อยู่ทำงานได้ แต่อินเทอร์เน็ตไม่ตอบสนอง</string>
     <string name="diag_r_vpn">เครือข่ายปกติ มีแค่ VPN ที่ล่ม (แอปใช้งานได้โดยไม่มี VPN)</string>
     <string name="diag_r_atencao">เครือข่ายใช้งานได้ มีจุดที่ควรสังเกตด้านล่าง</string>
     <string name="diag_r_ok">เครือข่ายปกติ ถ้าแอปหยุดทำงาน ดูว่าเกิดอะไรขึ้นด้านล่าง</string>
@@ -894,9 +894,9 @@
     <string name="ief_roteador_travado" formatted="true">ทีวีเชื่อมต่อ Wi-Fi แล้ว แต่ทั้งเราเตอร์และอินเทอร์เน็ตไม่ตอบสนอง%1$s: เราเตอร์อาจค้าง ปิดแล้วเปิดเราเตอร์ใหม่มักแก้ได้</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi ปกติ แต่อินเทอร์เน็ตส่งผ่านไม่ได้%1$s อาจเป็นที่ผู้ให้บริการหรือเราเตอร์%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (การเปิด VPN ไว้อาจเป็นสาเหตุด้วย)"</string>
-    <string name="ief_dns" formatted="true">อินเทอร์เน็ตใช้ได้ แต่ DNS%1$s ไม่ตอบสนอง%2$s: แอปหาเซิร์ฟเวอร์ของตัวเองไม่เจอ เปลี่ยน DNS เป็นอัตโนมัติจะแก้ได้</string>
+    <string name="ief_dns" formatted="true">อินเทอร์เน็ตใช้ได้ แต่การค้นหาที่อยู่%1$s ไม่ตอบสนอง%2$s: แอปหาเซิร์ฟเวอร์ของตัวเองไม่เจอ การตั้งเซิร์ฟเวอร์อินเทอร์เน็ตเป็นอัตโนมัติจะแก้ปัญหานี้ได้</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">อินเทอร์เน็ตและ DNS ตอบสนอง แต่หน้าทดสอบของ Google %1$s: มีบางอย่างระหว่างทาง (VPN, การบล็อก DNS หรือเครือข่ายที่ต้องเข้าสู่ระบบ) กำลังบล็อกอยู่</string>
+    <string name="ief_bloqueio" formatted="true">อินเทอร์เน็ตและการค้นหาที่อยู่ตอบสนอง แต่หน้าทดสอบของ Google %1$s: มีบางอย่างระหว่างทาง (VPN การบล็อกที่อยู่ หรือเครือข่ายที่ขอให้ล็อกอิน) ขวางอยู่</string>
     <string name="ief_nao_abriu" formatted="true">เปิดไม่ขึ้น</string>
     <string name="ief_codigo_diferente" formatted="true">ตอบกลับต่างไป (รหัส %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">อินเทอร์เน็ตปกติ มีแค่ VPN ที่ปิดอยู่ (แอปใช้งานได้โดยไม่มี VPN)%1$s</string>
@@ -906,11 +906,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">" และเราเตอร์ก็เห็นเหมือนกัน: เป็นที่ผู้ให้บริการ"</string>
     <string name="ief_lenta_http" formatted="true">หน้าทดสอบใช้เวลา %1$.1f วินาทีในการเปิด</string>
     <string name="ief_queda_recente" formatted="true">ตอนนี้อินเทอร์เน็ตปกติแล้ว %1$s</string>
-    <string name="ief_tudo_ok" formatted="true">ทุกอย่างปกติ: Wi-Fi อินเทอร์เน็ต และ DNS ตอบสนอง%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">ทุกอย่างปกติ: Wi-Fi อินเทอร์เน็ต และการค้นหาที่อยู่ตอบสนอง%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" ไม่มีการหลุดใน 24 ชม. ที่ผ่านมา"</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" ไม่มีการหลุดที่บันทึกไว้ (ทีวีวัดได้เพียงบางส่วนของ 24 ชม. ที่ผ่านมา)"</string>
     <string name="ief_roteador_avisa" formatted="true">" (เราเตอร์รายงานปัญหาอินเทอร์เน็ต แต่ทีวีใช้งานได้ปกติ)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS ล้มเหลว</string>
+    <string name="ief_caiu_dns" formatted="true">การค้นหาที่อยู่ล้มเหลว</string>
     <string name="ief_caiu_internet" formatted="true">อินเทอร์เน็ตล่ม</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (จากนั้นทีวีหยุดวัดผล จึงไม่ทราบว่ากลับมาเมื่อไร)</string>
     <string name="ief_quedas_n" formatted="true">; หลุด %1$d ครั้งใน 24 ชม.</string>
@@ -930,8 +930,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: ไม่ได้เชื่อมต่อ</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">เครือข่าย: เชื่อมต่อแล้ว</string>
-    <string name="ief_s_internet" formatted="true">อินเทอร์เน็ตโดยไม่ใช้ DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS ไม่ใช้แคช: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">อินเทอร์เน็ตที่ไม่มีการค้นหาที่อยู่: %1$s</string>
+    <string name="ief_s_dns" formatted="true">การค้นหาที่อยู่ที่ไม่มีแคช: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">ล้มเหลว</string>
     <string name="ief_s_pagina" formatted="true">หน้าทดสอบ: %1$s</string>

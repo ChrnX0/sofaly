@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">leválasztva</string>
     <string name="cfg_titulo">Beállítások</string>
     <string name="cfg_diag">A TV diagnosztikája</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN és hogy miért állt le egy alkalmazás — egyszerre</string>
+    <string name="cfg_diag_det">Internet, VPN és miért állt le egy alkalmazás — mind egyszerre</string>
     <string name="cfg_tema_det">Átvált a következő megjelenésre</string>
     <string name="cfg_nunca">Soha</string>
     <string name="cfg_min">%1$d perc</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Rátét</string>
     <string name="rec_sobre_sem">nélküle: a jegyzetek és a számítógép nélküli párosítás nem jelenik meg az alkalmazások fölött</string>
     <string name="rec_seguras">Biztonságos beállítások</string>
-    <string name="rec_seguras_sem">nélküle: nincs DNS-váltás, és a gombszolgáltatás és a vezeték nélküli hibakeresés nem indul újra magától (csak számítógéppel vagy a Sofaly speciális hozzáférésével)</string>
+    <string name="rec_seguras_sem">enélkül: nem vált internetszervert, és nem indítja újra magától a billentyűszolgáltatást és a vezeték nélküli hibakeresést (csak számítógéppel vagy a Sofaly haladó hozzáférésével)</string>
     <string name="rec_teclas">Gombszolgáltatás</string>
     <string name="rec_teclas_sem">nélküle: a HOME megnyithatja a Google launcherét, és a Netflix/YouTube gombok nincsenek átállítva</string>
     <string name="rec_tudo">nincs hiány</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">napnyugta %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automatikus</string>
-    <string name="dns_auto_det">A router DNS-ét használja, és titkosít, ha az elfogadja (Android alapértelmezés)</string>
+    <string name="dns_auto_det">A router szerverét használja, és védi a kapcsolatot, ha az engedi (az Android alapértelmezése)</string>
     <string name="dns_desl">Ki</string>
-    <string name="dns_desl_det">Egyszerű DNS, titkosítás nélkül</string>
+    <string name="dns_desl_det">Hagyományos szerver, védelem nélkül</string>
     <string name="dns_publicos">Nyilvános szerverek</string>
     <string name="dns_meus">Saját szerverek</string>
     <string name="dns_adicionar">+  Szerver hozzáadása</string>
-    <string name="dns_adicionar_det">DNS-over-TLS cím, például dns.example.com</string>
-    <string name="dns_sem_permissao">Nincs engedély a DNS módosítására. A webes panel ezt még nem tudja megadni: kapcsolja be a Sofaly speciális hozzáférését a Beállítások › Rendszer › Haladó menüben.</string>
+    <string name="dns_adicionar_det">Védett szerver címe, például dns.pelda.com</string>
+    <string name="dns_sem_permissao">Nincs engedély az internetszerver módosítására. A webes panel ezt még nem tudja megadni: kapcsold be a Sofaly haladó hozzáférését a Beállítások › Rendszer › Haladó menüben.</string>
     <string name="dns_troque_antes">váltson szervert, mielőtt ezt eltávolítja</string>
     <string name="dns_remover_q">Eltávolítja: %1$s?</string>
     <string name="dns_remover">Eltávolítás</string>
     <string name="dns_nome_opc">Név (nem kötelező)</string>
     <string name="dns_endereco_ex">Cím, pl. dns.example.com</string>
-    <string name="dns_adicionar_tit">DNS-szerver hozzáadása</string>
+    <string name="dns_adicionar_tit">Internetszerver hozzáadása</string>
     <string name="dns_salvar_usar">Mentés és használat</string>
     <string name="dns_invalido">Érvénytelen cím. Használjon olyan nevet, mint a dns.example.com (az Android nem fogad el IP-számot).</string>
     <string name="dns_em_uso">Használatban: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">más otthonok segítése</string>
     <string name="diag_sofaly_celular">telefon otthonon kívül</string>
     <string name="diag_r_sem_wifi">a TV-nek nincs Wi-Fi-je</string>
-    <string name="diag_r_dns_fora">a DNS nem válaszol: úgy tűnik, nincs internet</string>
+    <string name="diag_r_dns_fora">a címkeresés nem válaszol: úgy tűnik, nincs internet</string>
     <string name="diag_r_net_fora">az internet nem jut át (router vagy szolgáltató)</string>
-    <string name="diag_r_dns">a DNS nem oldja fel a neveket: az alkalmazások nem találják a szervereiket</string>
-    <string name="diag_r_net">a DNS működik, de az internet nem válaszol</string>
+    <string name="diag_r_dns">a címkeresés hibázik: az alkalmazások nem találják a szervereiket</string>
+    <string name="diag_r_net">a címkeresés működik, de az internet nem válaszol</string>
     <string name="diag_r_vpn">a hálózat rendben; csak a VPN nem működik (az alkalmazások nélküle is mennek)</string>
     <string name="diag_r_atencao">a hálózat működik, lent figyelmet érdemlő pontokkal</string>
     <string name="diag_r_ok">a hálózat rendben. Ha egy alkalmazás leállt, lent láthatja, mi történt vele</string>
@@ -894,9 +894,9 @@
     <string name="ief_roteador_travado" formatted="true">A TV a Wi-Fi-n van, de sem a router, sem az internet nem válaszol%1$s: a router lefagyhatott. A router ki- és bekapcsolása általában megoldja.</string>
     <string name="ief_sem_internet" formatted="true">A Wi-Fi rendben van, de az internet nem jut át%1$s; valószínűleg a szolgáltató vagy a router a hibás%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (a bekapcsolt VPN is lehet az ok)."</string>
-    <string name="ief_dns" formatted="true">Az internet működik, de a DNS%1$s nem válaszol%2$s: az alkalmazások nem találják a szervereiket. A DNS Automatikusra állítása megoldja.</string>
+    <string name="ief_dns" formatted="true">Az internet működik, de a címkeresés%1$s nem válaszol%2$s: az alkalmazások nem találják a szervereiket. Az internetszerver Automatikusra állítása megoldja.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Az internet és a DNS válaszol, de a Google tesztoldala %1$s: valami útközben (VPN, DNS-szűrés vagy bejelentkezést kérő hálózat) blokkolja.</string>
+    <string name="ief_bloqueio" formatted="true">Az internet és a címkeresés válaszol, de a Google tesztoldala %1$s: valami az úton (VPN, címblokkolás vagy bejelentkezést kérő hálózat) blokkolja.</string>
     <string name="ief_nao_abriu" formatted="true">nem nyílt meg</string>
     <string name="ief_codigo_diferente" formatted="true">másképp válaszolt (kód: %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Az internet rendben van; csak a VPN van kikapcsolva (az alkalmazások nélküle is mennek).%1$s</string>
@@ -906,11 +906,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, és a router is ugyanezt látja: a szolgáltató a hibás</string>
     <string name="ief_lenta_http" formatted="true">a tesztoldal %1$.1f mp alatt nyílt meg</string>
     <string name="ief_queda_recente" formatted="true">Az internet most rendben van; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Minden rendben: a Wi-Fi, az internet és a DNS válaszol.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Minden rendben: a Wi-Fi, az internet és a címkeresés válaszol.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Az elmúlt 24 órában nem volt kiesés."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Nincs rögzített kiesés (a TV az elmúlt 24 órának csak egy részében mért)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (A router internetproblémát jelez, de a TV normálisan böngészik.)"</string>
-    <string name="ief_caiu_dns" formatted="true">A DNS hibázott</string>
+    <string name="ief_caiu_dns" formatted="true">a címkeresés nem sikerült</string>
     <string name="ief_caiu_internet" formatted="true">az internet leállt</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (aztán a TV abbahagyta a mérést; nem tudni, mikor jött vissza)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d kiesés 24 óra alatt</string>
@@ -930,8 +930,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: leválasztva</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">hálózat: csatlakoztatva</string>
-    <string name="ief_s_internet" formatted="true">internet DNS nélkül: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS gyorsítótár nélkül: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet címkeresés nélkül: %1$s</string>
+    <string name="ief_s_dns" formatted="true">címkeresés gyorsítótár nélkül: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">sikertelen</string>
     <string name="ief_s_pagina" formatted="true">tesztoldal: %1$s</string>

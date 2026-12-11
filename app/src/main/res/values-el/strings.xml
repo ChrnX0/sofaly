@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">αποσυνδεδεμένο</string>
     <string name="cfg_titulo">Ρυθμίσεις</string>
     <string name="cfg_diag">Διάγνωση τηλεόρασης</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN και γιατί σταμάτησε μια εφαρμογή — όλα μαζί</string>
+    <string name="cfg_diag_det">Ίντερνετ, VPN και γιατί σταμάτησε μια εφαρμογή — όλα μαζί</string>
     <string name="cfg_tema_det">Αλλάζει στην επόμενη εμφάνιση</string>
     <string name="cfg_nunca">Ποτέ</string>
     <string name="cfg_min">%1$d λεπ.</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Επικάλυψη</string>
     <string name="rec_sobre_sem">χωρίς αυτό: οι σημειώσεις και η σύζευξη χωρίς υπολογιστή δεν εμφανίζονται πάνω από εφαρμογές</string>
     <string name="rec_seguras">Ασφαλείς ρυθμίσεις</string>
-    <string name="rec_seguras_sem">χωρίς αυτό: καμία αλλαγή DNS και καμία αυτόματη επανεκκίνηση της υπηρεσίας κουμπιών και του ασύρματου εντοπισμού σφαλμάτων (μόνο με υπολογιστή ή με την προηγμένη πρόσβαση του Sofaly)</string>
+    <string name="rec_seguras_sem">χωρίς αυτό: δεν αλλάζει ο διακομιστής ίντερνετ ούτε επανεκκινούν μόνες τους η υπηρεσία πλήκτρων και ο ασύρματος εντοπισμός σφαλμάτων (μόνο με υπολογιστή ή με την προηγμένη πρόσβαση του Sofaly)</string>
     <string name="rec_teclas">Υπηρεσία κουμπιών</string>
     <string name="rec_teclas_sem">χωρίς αυτό: η ΑΡΧΙΚΗ μπορεί να ανοίξει τον launcher της Google και τα κουμπιά Netflix/YouTube δεν αντιστοιχίζονται ξανά</string>
     <string name="rec_tudo">δεν λείπει τίποτα</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">δύση %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Αυτόματο</string>
-    <string name="dns_auto_det">Χρησιμοποιεί το DNS του router και κρυπτογραφεί όταν το δέχεται (προεπιλογή Android)</string>
+    <string name="dns_auto_det">Χρησιμοποιεί τον διακομιστή του router και προστατεύει τη σύνδεση όταν το δέχεται (προεπιλογή του Android)</string>
     <string name="dns_desl">Ανενεργό</string>
-    <string name="dns_desl_det">Απλό DNS, χωρίς κρυπτογράφηση</string>
+    <string name="dns_desl_det">Κανονικός διακομιστής, χωρίς προστασία</string>
     <string name="dns_publicos">Δημόσιοι διακομιστές</string>
     <string name="dns_meus">Οι διακομιστές μου</string>
     <string name="dns_adicionar">+  Προσθήκη διακομιστή</string>
-    <string name="dns_adicionar_det">Διεύθυνση DNS-over-TLS, όπως dns.example.com</string>
-    <string name="dns_sem_permissao">Χωρίς άδεια αλλαγής DNS. Ο πίνακας ιστού δεν μπορεί να τη δώσει ακόμα: ενεργοποιήστε την προηγμένη πρόσβαση του Sofaly στις Ρυθμίσεις › Σύστημα › Για προχωρημένους.</string>
+    <string name="dns_adicionar_det">Διεύθυνση προστατευμένου διακομιστή, όπως dns.paradeigma.com</string>
+    <string name="dns_sem_permissao">Δεν υπάρχει άδεια για αλλαγή του διακομιστή ίντερνετ. Ο πίνακας ιστού δεν μπορεί ακόμη να την δώσει: ενεργοποιήστε την προηγμένη πρόσβαση του Sofaly στις Ρυθμίσεις › Σύστημα › Για προχωρημένους.</string>
     <string name="dns_troque_antes">αλλάξτε διακομιστή πριν αφαιρέσετε αυτόν</string>
     <string name="dns_remover_q">Αφαίρεση του %1$s;</string>
     <string name="dns_remover">Αφαίρεση</string>
     <string name="dns_nome_opc">Όνομα (προαιρετικό)</string>
     <string name="dns_endereco_ex">Διεύθυνση, π.χ. dns.example.com</string>
-    <string name="dns_adicionar_tit">Προσθήκη διακομιστή DNS</string>
+    <string name="dns_adicionar_tit">Προσθήκη διακομιστή ίντερνετ</string>
     <string name="dns_salvar_usar">Αποθήκευση και χρήση</string>
     <string name="dns_invalido">Μη έγκυρη διεύθυνση. Χρησιμοποιήστε όνομα όπως dns.example.com (το Android δεν δέχεται αριθμό IP).</string>
     <string name="dns_em_uso">Σε χρήση: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">βοήθεια σε άλλα σπίτια</string>
     <string name="diag_sofaly_celular">κινητό εκτός σπιτιού</string>
     <string name="diag_r_sem_wifi">η τηλεόραση δεν έχει Wi-Fi</string>
-    <string name="diag_r_dns_fora">το DNS δεν απαντά: το internet φαίνεται εκτός λειτουργίας</string>
+    <string name="diag_r_dns_fora">η αναζήτηση διευθύνσεων δεν απαντά: το ίντερνετ φαίνεται εκτός λειτουργίας</string>
     <string name="diag_r_net_fora">το internet δεν περνά (router ή πάροχος)</string>
-    <string name="diag_r_dns">το DNS δεν επιλύει ονόματα: οι εφαρμογές δεν βρίσκουν τους διακομιστές τους</string>
-    <string name="diag_r_net">το DNS λειτουργεί, αλλά το internet δεν απαντά</string>
+    <string name="diag_r_dns">η αναζήτηση διευθύνσεων αποτυγχάνει: οι εφαρμογές δεν βρίσκουν τους διακομιστές τους</string>
+    <string name="diag_r_net">η αναζήτηση διευθύνσεων δουλεύει, αλλά το ίντερνετ δεν απαντά</string>
     <string name="diag_r_vpn">δίκτυο εντάξει· μόνο το VPN είναι εκτός (οι εφαρμογές λειτουργούν χωρίς αυτό)</string>
     <string name="diag_r_atencao">το δίκτυο λειτουργεί, με σημεία προσοχής παρακάτω</string>
     <string name="diag_r_ok">δίκτυο εντάξει. Αν σταμάτησε μια εφαρμογή, δείτε παρακάτω τι της συνέβη</string>
@@ -894,9 +894,9 @@
     <string name="ief_roteador_travado" formatted="true">Η τηλεόραση είναι στο Wi-Fi, αλλά ούτε ο router ούτε το internet απαντούν%1$s: ο router ίσως κόλλησε. Συνήθως διορθώνεται κλείνοντας και ανοίγοντας τον router.</string>
     <string name="ief_sem_internet" formatted="true">Το Wi-Fi είναι εντάξει, αλλά το internet δεν περνά%1$s· μάλλον φταίει ο πάροχος ή ο router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (μπορεί να φταίει και το ενεργό VPN)."</string>
-    <string name="ief_dns" formatted="true">Το internet λειτουργεί, αλλά το DNS%1$s δεν απαντά%2$s: οι εφαρμογές δεν βρίσκουν τους διακομιστές τους. Η αλλαγή του DNS σε Αυτόματο το διορθώνει.</string>
+    <string name="ief_dns" formatted="true">Το ίντερνετ δουλεύει, αλλά η αναζήτηση διευθύνσεων%1$s δεν απαντά%2$s: οι εφαρμογές δεν βρίσκουν τους διακομιστές τους. Η αλλαγή του διακομιστή ίντερνετ σε Αυτόματο το διορθώνει.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Το internet και το DNS απαντούν, αλλά η δοκιμαστική σελίδα της Google %1$s: κάτι στη διαδρομή (VPN, αποκλεισμός DNS ή δίκτυο που ζητά σύνδεση) τη μπλοκάρει.</string>
+    <string name="ief_bloqueio" formatted="true">Το ίντερνετ και η αναζήτηση διευθύνσεων απαντούν, αλλά η δοκιμαστική σελίδα της Google %1$s: κάτι στη διαδρομή (VPN, φραγή διευθύνσεων ή δίκτυο που ζητά σύνδεση) την εμποδίζει.</string>
     <string name="ief_nao_abriu" formatted="true">δεν άνοιξε</string>
     <string name="ief_codigo_diferente" formatted="true">απάντησε διαφορετικά (κωδικός %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Το internet είναι εντάξει· μόνο το VPN είναι ανενεργό (οι εφαρμογές λειτουργούν χωρίς αυτό).%1$s</string>
@@ -906,11 +906,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, και ο router βλέπει το ίδιο: φταίει ο πάροχος</string>
     <string name="ief_lenta_http" formatted="true">η δοκιμαστική σελίδα χρειάστηκε %1$.1f δ. για να ανοίξει</string>
     <string name="ief_queda_recente" formatted="true">Το internet είναι εντάξει τώρα· %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Όλα καλά: Wi-Fi, internet και DNS απαντούν.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Όλα καλά: το Wi-Fi, το ίντερνετ και η αναζήτηση διευθύνσεων απαντούν.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Καμία διακοπή τις τελευταίες 24 ώ."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Καμία καταγεγραμμένη διακοπή (η τηλεόραση μέτρησε μόνο μέρος των τελευταίων 24 ώ.)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Ο router αναφέρει πρόβλημα internet, αλλά η τηλεόραση περιηγείται κανονικά.)"</string>
-    <string name="ief_caiu_dns" formatted="true">το DNS απέτυχε</string>
+    <string name="ief_caiu_dns" formatted="true">η αναζήτηση διευθύνσεων απέτυχε</string>
     <string name="ief_caiu_internet" formatted="true">το internet έπεσε</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (μετά η τηλεόραση σταμάτησε να μετρά· δεν μπορούμε να ξέρουμε πότε επανήλθε)</string>
     <string name="ief_quedas_n" formatted="true">· %1$d διακοπές σε 24 ώ.</string>
@@ -930,8 +930,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: αποσυνδεδεμένο</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">δίκτυο: συνδεδεμένο</string>
-    <string name="ief_s_internet" formatted="true">internet χωρίς DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS χωρίς cache: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">ίντερνετ χωρίς αναζήτηση διευθύνσεων: %1$s</string>
+    <string name="ief_s_dns" formatted="true">αναζήτηση διευθύνσεων χωρίς προσωρινή μνήμη: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">απέτυχε</string>
     <string name="ief_s_pagina" formatted="true">δοκιμαστική σελίδα: %1$s</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (de) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">Das neue DNS hat nicht geantwortet. Zurück zum vorherigen.</string>
+    <string name="dns_voltou_anterior">Der neue Server hat nicht geantwortet. Zurück zum vorherigen.</string>
     <string name="teclas_titulo">Tastentester</string>
     <string name="teclas_instrucao">Drücke die Tasten der Fernbedienung. Jede Taste erscheint hier. HOME beendet.</string>
     <string name="teclas_vazio">Noch keine Tasten.</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">Öffnet die Entwickleroptionen: schalte „Debugging über WLAN“ ein und öffne „Gerät mit Kopplungscode koppeln“. Sofaly liest den Code selbst.</string>
     <string name="bv_dono">Sofaly zum Device Owner machen</string>
     <string name="bv_dono_det">Blendet Apps aus, legt HOME fest und sperrt Beenden oder Löschen. Google ist ein paar Sekunden aus; das Konto bleibt.</string>
-    <string name="extras_DIARIO_DNS">DNS-Tagebuch pro App (nur auf dem Fernseher, 7 Tage)</string>
-    <string name="extras_diario_ver">Heutiges DNS-Tagebuch zeigen</string>
-    <string name="extras_diario_apagar">DNS-Tagebuch löschen</string>
+    <string name="extras_DIARIO_DNS">Zugriffsprotokoll pro App (bleibt nur auf dem Fernseher, 7 Tage)</string>
+    <string name="extras_diario_ver">Zugriffsprotokoll von heute ansehen</string>
+    <string name="extras_diario_apagar">Zugriffsprotokoll löschen</string>
     <string name="extras_diario_apagado">Tagebuch gelöscht</string>
     <string name="extras_diario_pausado">Android pausiert dieses Tagebuch, solange der Fernseher ein weiteres Nutzerprofil hat</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

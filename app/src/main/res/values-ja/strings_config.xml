@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · 整理リスト: %2$d（お使いのメーカーを含む）</string>
     <string name="fb_titulo">Sofaly 導入前のテレビの状態</string>
     <string name="fb_conferindo">確認中…</string>
-    <string name="fb_confirmar">もう一度 OK を押すと %1$d 個のアプリを再表示し、DNS を元に戻します。Sofaly はホーム画面のままです。</string>
+    <string name="fb_confirmar">もう一度 OK を押すと、%1$d 個のアプリを再表示し、インターネットサーバーを元に戻します。Sofaly はホーム画面のままです。</string>
     <string name="fb_restaurando">復元中…</string>
     <string name="fb_feito">完了：%1$d 個が戻り、%2$d 個は変更できませんでした</string>
     <string name="fb_nada">%1$s から変更はありません</string>
     <string name="fb_resumo">%1$s 以降：Sofaly が %2$d 個のアプリを非表示にしました。</string>
-    <string name="fb_resumo_dns">%1$s 以降：Sofaly が %2$d 個のアプリを非表示にし、DNS も変わりました。</string>
+    <string name="fb_resumo_dns">%1$s 以降: Sofaly が %2$d 個のアプリを非表示にし、インターネットサーバーが変更されました。</string>
     <string name="fb_desfazer">復元を取り消す</string>
-    <string name="fb_desfazer_det">それらのアプリを再び非表示にし、以前の DNS に戻します</string>
+    <string name="fb_desfazer_det">それらのアプリを再び非表示にし、前のインターネットサーバーに戻します</string>
     <string name="cl_mostrar_todos">すべて再表示</string>
     <string name="cl_mostrar_todos_det">整理を元に戻します（Google のスクリーンセーバーは非表示のまま）</string>
     <string name="cl_apps_de_volta">%1$d 個のアプリを復元しました</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">ピンクノイズ</string>
     <string name="cl_sono_marrom">ブラウンノイズ</string>
     <string name="fb_confirmar_apps">もう一度 OK を押すと %1$d 個のアプリを再表示します。Sofaly はホーム画面のままです。</string>
-    <string name="fb_confirmar_dns">もう一度 OK を押すと DNS を元に戻します。Sofaly はホーム画面のままです。</string>
+    <string name="fb_confirmar_dns">もう一度 OK を押すと、インターネットサーバーを元に戻します。Sofaly はホーム画面のままです。</string>
 </resources>

@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · liste de curățare: %2$d, inclusiv marca dvs.</string>
     <string name="fb_titulo">Cum era TV-ul înainte de Sofaly</string>
     <string name="fb_conferindo">Se verifică…</string>
-    <string name="fb_confirmar">Apăsați din nou OK pentru a reafișa %1$d aplicații și a pune DNS-ul înapoi. Sofaly rămâne ecranul principal.</string>
+    <string name="fb_confirmar">Apasă OK încă o dată pentru a arăta din nou %1$d aplicații și a repune serverul de internet. Sofaly rămâne ecranul de start.</string>
     <string name="fb_restaurando">Se restaurează…</string>
     <string name="fb_feito">Gata: %1$d revenite, %2$d nu s-au putut schimba</string>
     <string name="fb_nada">Nimic schimbat din %1$s</string>
     <string name="fb_resumo">Din %1$s: %2$d aplicații ascunse de Sofaly.</string>
-    <string name="fb_resumo_dns">Din %1$s: %2$d aplicații ascunse de Sofaly și DNS-ul schimbat.</string>
+    <string name="fb_resumo_dns">Din %1$s: %2$d aplicații ascunse de Sofaly și serverul de internet s-a schimbat.</string>
     <string name="fb_desfazer">Anulează restaurarea</string>
-    <string name="fb_desfazer_det">Ascunde din nou acele aplicații și pune înapoi DNS-ul de dinainte</string>
+    <string name="fb_desfazer_det">Ascunde din nou acele aplicații și repune serverul de internet de dinainte</string>
     <string name="cl_mostrar_todos">Afișează din nou tot</string>
     <string name="cl_mostrar_todos_det">Anulează curățarea (screensaverul Google rămâne ascuns)</string>
     <string name="cl_apps_de_volta">Aplicații restaurate: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Zgomot roz</string>
     <string name="cl_sono_marrom">Zgomot brun</string>
     <string name="fb_confirmar_apps">Apăsați din nou OK pentru a reafișa %1$d aplicații. Sofaly rămâne ecranul principal.</string>
-    <string name="fb_confirmar_dns">Apăsați din nou OK pentru a pune DNS-ul înapoi. Sofaly rămâne ecranul principal.</string>
+    <string name="fb_confirmar_dns">Apasă OK încă o dată pentru a repune serverul de internet. Sofaly rămâne ecranul de start.</string>
 </resources>

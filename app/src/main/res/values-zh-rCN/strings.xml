@@ -6,7 +6,7 @@
     <string name="cfg_vpn_desconectada">已断开</string>
     <string name="cfg_titulo">设置</string>
     <string name="cfg_diag">诊断电视</string>
-    <string name="cfg_diag_det">一次查看网络、DNS、VPN 以及应用停止的原因</string>
+    <string name="cfg_diag_det">网络、VPN，以及应用为何停止——一次看全</string>
     <string name="cfg_tema_det">切换到下一种外观</string>
     <string name="cfg_nunca">从不</string>
     <string name="cfg_min">%1$d 分钟</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">悬浮窗</string>
     <string name="rec_sobre_sem">没有它：便签和无需电脑的配对不会显示在应用上方</string>
     <string name="rec_seguras">安全设置</string>
-    <string name="rec_seguras_sem">没有它：无法更改 DNS，按键服务和无线调试也不会自动重启（仅限使用电脑或 Sofaly 高级访问）</string>
+    <string name="rec_seguras_sem">没有它：无法更改互联网服务器，按键服务和无线调试也不会自动重启（只能借助电脑或 Sofaly 高级权限）</string>
     <string name="rec_teclas">按键服务</string>
     <string name="rec_teclas_sem">没有它：按主屏幕键可能打开 Google 启动器，Netflix/YouTube 按键也不会被重新分配</string>
     <string name="rec_tudo">一切齐全</string>
@@ -248,20 +248,20 @@
     <string name="fd_nascer">日出 %1$s</string>
     <string name="fd_por">日落 %1$s</string>
     <string name="dns_auto">自动</string>
-    <string name="dns_auto_det">使用路由器 DNS，支持时加密（Android 默认）</string>
+    <string name="dns_auto_det">使用路由器的服务器，并在路由器支持时保护连接（Android 默认）</string>
     <string name="dns_desl">关</string>
-    <string name="dns_desl_det">普通 DNS，不加密</string>
+    <string name="dns_desl_det">普通服务器，无保护</string>
     <string name="dns_publicos">公共服务器</string>
     <string name="dns_meus">我的服务器</string>
     <string name="dns_adicionar">+  添加服务器</string>
-    <string name="dns_adicionar_det">DNS-over-TLS 地址，例如 dns.example.com</string>
-    <string name="dns_sem_permissao">没有更改 DNS 的权限。网页面板暂时还不能授予：请在设置 › 系统 › 高级中开启 Sofaly 高级访问。</string>
+    <string name="dns_adicionar_det">受保护服务器的地址，例如 dns.example.com</string>
+    <string name="dns_sem_permissao">没有更改互联网服务器的权限。网页面板暂时无法授予此权限：请在 设置 › 系统 › 高级 中开启 Sofaly 高级权限。</string>
     <string name="dns_troque_antes">删除此服务器前请先切换到其他服务器</string>
     <string name="dns_remover_q">删除 %1$s？</string>
     <string name="dns_remover">删除</string>
     <string name="dns_nome_opc">名称（可选）</string>
     <string name="dns_endereco_ex">地址，例如 dns.example.com</string>
-    <string name="dns_adicionar_tit">添加 DNS 服务器</string>
+    <string name="dns_adicionar_tit">添加互联网服务器</string>
     <string name="dns_salvar_usar">保存并使用</string>
     <string name="dns_invalido">地址无效。请使用类似 dns.example.com 的名称（Android 不接受 IP 地址）。</string>
     <string name="dns_em_uso">正在使用：%1$s</string>
@@ -306,10 +306,10 @@
     <string name="diag_sofaly_comunidade">帮助其他家庭</string>
     <string name="diag_sofaly_celular">离家时的手机</string>
     <string name="diag_r_sem_wifi">电视没有 Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS 无响应：互联网似乎中断了</string>
+    <string name="diag_r_dns_fora">地址查询没有响应：网络似乎断了</string>
     <string name="diag_r_net_fora">无法连通互联网（路由器或运营商问题）</string>
-    <string name="diag_r_dns">DNS 无法解析域名：应用找不到它们的服务器</string>
-    <string name="diag_r_net">DNS 正常，但互联网无响应</string>
+    <string name="diag_r_dns">地址查询失败：应用找不到自己的服务器</string>
+    <string name="diag_r_net">地址查询正常，但网络没有响应</string>
     <string name="diag_r_vpn">网络正常；只是 VPN 中断（应用不依赖它也能运行）</string>
     <string name="diag_r_atencao">网络正常，但下方有需要注意的地方</string>
     <string name="diag_r_ok">网络正常。如果某个应用停止了，请在下方查看原因</string>
@@ -867,9 +867,9 @@
     <string name="ief_roteador_travado" formatted="true">电视在 Wi-Fi 上，但路由器和网络都没有响应%1$s：路由器可能死机了。关掉再打开路由器通常就能解决。</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi 正常，但网络进不来%1$s；可能是运营商或路由器的问题%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">（开着的 VPN 也可能是原因）。</string>
-    <string name="ief_dns" formatted="true">网络能通，但 DNS%1$s 没有响应%2$s：应用找不到服务器。把 DNS 改为自动即可解决。</string>
+    <string name="ief_dns" formatted="true">网络正常，但地址查询%1$s没有响应%2$s：应用找不到自己的服务器。把互联网服务器改为“自动”即可解决。</string>
     <string name="ief_entre_parenteses" formatted="true">（%1$s）</string>
-    <string name="ief_bloqueio" formatted="true">网络和 DNS 都有响应，但 Google 测试页%1$s：路上有东西（VPN、DNS 拦截或要求登录的网络）在拦截。</string>
+    <string name="ief_bloqueio" formatted="true">网络和地址查询都有响应，但 Google 测试页面%1$s：路上有东西（VPN、地址拦截或要求登录的网络）在阻挡。</string>
     <string name="ief_nao_abriu" formatted="true">打不开</string>
     <string name="ief_codigo_diferente" formatted="true">返回了不同的结果（代码 %1$d）</string>
     <string name="ief_vpn_desligada" formatted="true">网络正常；只是 VPN 关了（应用不需要它也能用）。%1$s</string>
@@ -879,11 +879,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">，路由器也一样：是运营商的问题</string>
     <string name="ief_lenta_http" formatted="true">测试页用了 %1$.1f 秒才打开</string>
     <string name="ief_queda_recente" formatted="true">网络现在正常；%1$s。</string>
-    <string name="ief_tudo_ok" formatted="true">一切正常：Wi-Fi、网络和 DNS 都有响应。%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">一切正常：Wi-Fi、网络和地址查询都有响应。%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">过去 24 小时没有断网。</string>
     <string name="ief_sem_quedas_parcial" formatted="true">没有记录到断网（电视只测量了过去 24 小时中的一部分）。</string>
     <string name="ief_roteador_avisa" formatted="true">（路由器报告网络有问题，但电视上网正常。）</string>
-    <string name="ief_caiu_dns" formatted="true">DNS 出错</string>
+    <string name="ief_caiu_dns" formatted="true">地址查询失败</string>
     <string name="ief_caiu_internet" formatted="true">网络断了</string>
     <string name="ief_queda_sem_medir" formatted="true">%2$s%1$s（之后电视停止测量；不知道何时恢复）</string>
     <string name="ief_quedas_n" formatted="true">；24 小时内断网 %1$d 次</string>
@@ -903,8 +903,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi：未连接</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi：%1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">网络：已连接</string>
-    <string name="ief_s_internet" formatted="true">不经 DNS 的网络：%1$s</string>
-    <string name="ief_s_dns" formatted="true">无缓存 DNS：%1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">没有地址查询的网络：%1$s</string>
+    <string name="ief_s_dns" formatted="true">没有缓存的地址查询：%1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d 毫秒</string>
     <string name="ief_s_falhou" formatted="true">失败</string>
     <string name="ief_s_pagina" formatted="true">测试页：%1$s</string>

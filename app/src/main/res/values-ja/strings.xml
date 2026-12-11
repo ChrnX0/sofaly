@@ -6,7 +6,7 @@
     <string name="cfg_vpn_desconectada">切断</string>
     <string name="cfg_titulo">設定</string>
     <string name="cfg_diag">TV を診断</string>
-    <string name="cfg_diag_det">インターネット、DNS、VPN、アプリが止まった理由を一度に</string>
+    <string name="cfg_diag_det">インターネット、VPN、アプリが止まった理由を一度に確認</string>
     <string name="cfg_tema_det">次の外観に切り替えます</string>
     <string name="cfg_nunca">しない</string>
     <string name="cfg_min">%1$d 分</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">他のアプリの上に表示</string>
     <string name="rec_sobre_sem">これがないと: メモや PC なしのペアリングがアプリの上に表示されません</string>
     <string name="rec_seguras">セキュア設定</string>
-    <string name="rec_seguras_sem">これがないと、DNSを変更できず、キーサービスとワイヤレスデバッグも自動で再起動されません（PCまたはSofalyの高度なアクセスがある場合のみ）</string>
+    <string name="rec_seguras_sem">これがないと、インターネットサーバーを変更できず、キーサービスとワイヤレスデバッグも自動で再起動しません（パソコンか Sofaly の高度なアクセスが必要）</string>
     <string name="rec_teclas">キーサービス</string>
     <string name="rec_teclas_sem">これがないと: HOME で Google のランチャーが開くことがあり、Netflix/YouTube キーが割り当て変更されません</string>
     <string name="rec_tudo">不足なし</string>
@@ -248,20 +248,20 @@
     <string name="fd_nascer">日の出 %1$s</string>
     <string name="fd_por">日の入り %1$s</string>
     <string name="dns_auto">自動</string>
-    <string name="dns_auto_det">ルーターの DNS を使い、対応していれば暗号化します（Android の標準）</string>
+    <string name="dns_auto_det">ルーターのサーバーを使い、対応していれば接続を保護します（Android の標準）</string>
     <string name="dns_desl">オフ</string>
-    <string name="dns_desl_det">通常の DNS、暗号化なし</string>
+    <string name="dns_desl_det">通常のサーバー（保護なし）</string>
     <string name="dns_publicos">公開サーバー</string>
     <string name="dns_meus">自分のサーバー</string>
     <string name="dns_adicionar">+  サーバーを追加</string>
-    <string name="dns_adicionar_det">DNS-over-TLS のアドレス（例: dns.example.com）</string>
-    <string name="dns_sem_permissao">DNSを変更する権限がありません。Webパネルからはまだ付与できません。設定 › システム › 詳細設定でSofalyの高度なアクセスを有効にしてください。</string>
+    <string name="dns_adicionar_det">保護されたサーバーのアドレス（例: dns.example.com）</string>
+    <string name="dns_sem_permissao">インターネットサーバーを変更する権限がありません。Web パネルはまだこの権限を付与できません。設定 › システム › 詳細設定 で Sofaly の高度なアクセスをオンにしてください。</string>
     <string name="dns_troque_antes">削除する前に別のサーバーに切り替えてください</string>
     <string name="dns_remover_q">%1$s を削除しますか？</string>
     <string name="dns_remover">削除</string>
     <string name="dns_nome_opc">名前（任意）</string>
     <string name="dns_endereco_ex">アドレス（例: dns.example.com）</string>
-    <string name="dns_adicionar_tit">DNS サーバーを追加</string>
+    <string name="dns_adicionar_tit">インターネットサーバーを追加</string>
     <string name="dns_salvar_usar">保存して使用</string>
     <string name="dns_invalido">無効なアドレスです。dns.example.com のような名前を使ってください（Android は IP アドレスを受け付けません）。</string>
     <string name="dns_em_uso">使用中: %1$s</string>
@@ -306,10 +306,10 @@
     <string name="diag_sofaly_comunidade">ほかの家を手伝う</string>
     <string name="diag_sofaly_celular">外出先のスマホ</string>
     <string name="diag_r_sem_wifi">TV が Wi-Fi に接続されていません</string>
-    <string name="diag_r_dns_fora">DNS が応答しません: インターネットが停止しているようです</string>
+    <string name="diag_r_dns_fora">アドレスの検索が応答しません。インターネットが切れているようです</string>
     <string name="diag_r_net_fora">インターネットに通じていません（ルーターまたはプロバイダー）</string>
-    <string name="diag_r_dns">DNS が名前を解決できません: アプリがサーバーを見つけられません</string>
-    <string name="diag_r_net">DNS は動作していますが、インターネットが応答しません</string>
+    <string name="diag_r_dns">アドレスの検索に失敗しています。アプリが自分のサーバーを見つけられません</string>
+    <string name="diag_r_net">アドレスの検索は動いていますが、インターネットが応答しません</string>
     <string name="diag_r_vpn">ネットワークは正常。VPN だけが停止中です（アプリは VPN なしで動作します）</string>
     <string name="diag_r_atencao">ネットワークは動作中。下に注意点があります</string>
     <string name="diag_r_ok">ネットワークは正常です。アプリが止まった場合は、下で原因を確認してください</string>
@@ -867,9 +867,9 @@
     <string name="ief_roteador_travado" formatted="true">テレビは Wi-Fi にいますが、ルーターもインターネットも応答しません%1$s。ルーターが固まっているかもしれません。ルーターの電源を入れ直すと、たいてい直ります。</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi は正常ですが、インターネットが届きません%1$s。プロバイダーかルーターが原因と思われます%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">（オンになっている VPN が原因の可能性もあります）。</string>
-    <string name="ief_dns" formatted="true">インターネットは届いていますが、DNS%1$s が応答しません%2$s。アプリがサーバーを見つけられません。DNS を自動にすると直ります。</string>
+    <string name="ief_dns" formatted="true">インターネットは動いていますが、アドレスの検索%1$sが応答しません%2$s。アプリが自分のサーバーを見つけられません。インターネットサーバーを「自動」にすると直ります。</string>
     <string name="ief_entre_parenteses" formatted="true">（%1$s）</string>
-    <string name="ief_bloqueio" formatted="true">インターネットと DNS は応答していますが、Google のテストページが%1$s。途中の何か（VPN、DNS ブロック、ログインを求めるネットワーク）が妨げています。</string>
+    <string name="ief_bloqueio" formatted="true">インターネットとアドレスの検索は応答していますが、Google のテストページ%1$s。経路上の何か（VPN、アドレスのブロック、ログインを求めるネットワークなど）が妨げています。</string>
     <string name="ief_nao_abriu" formatted="true">開きませんでした</string>
     <string name="ief_codigo_diferente" formatted="true">異なる応答を返しました（コード %1$d）</string>
     <string name="ief_vpn_desligada" formatted="true">インターネットは正常です。VPN だけがオフです（アプリは VPN なしでも動きます）。%1$s</string>
@@ -879,11 +879,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">。ルーターも同じなので、プロバイダーが原因です</string>
     <string name="ief_lenta_http" formatted="true">テストページが開くまで %1$.1f 秒かかりました</string>
     <string name="ief_queda_recente" formatted="true">インターネットは今は正常です。%1$s。</string>
-    <string name="ief_tudo_ok" formatted="true">すべて正常です：Wi-Fi、インターネット、DNS が応答しています。%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">問題ありません。Wi-Fi、インターネット、アドレスの検索が応答しています。%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">過去 24 時間に切断はありません。</string>
     <string name="ief_sem_quedas_parcial" formatted="true">記録された切断はありません（テレビは過去 24 時間の一部しか測定していません）。</string>
     <string name="ief_roteador_avisa" formatted="true">（ルーターはインターネットの問題を報告していますが、テレビは普通に使えています。）</string>
-    <string name="ief_caiu_dns" formatted="true">DNS が失敗しました</string>
+    <string name="ief_caiu_dns" formatted="true">アドレスの検索に失敗しました</string>
     <string name="ief_caiu_internet" formatted="true">インターネットが切れました</string>
     <string name="ief_queda_sem_medir" formatted="true">%2$sに%1$s（その後テレビが測定をやめたため、いつ戻ったかは不明です）</string>
     <string name="ief_quedas_n" formatted="true">。24 時間で %1$d 回切断</string>
@@ -903,8 +903,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi：未接続</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi：%1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">ネットワーク：接続中</string>
-    <string name="ief_s_internet" formatted="true">DNS なしのインターネット：%1$s</string>
-    <string name="ief_s_dns" formatted="true">キャッシュなしの DNS：%1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">アドレスの検索がないインターネット: %1$s</string>
+    <string name="ief_s_dns" formatted="true">キャッシュなしのアドレスの検索: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">失敗</string>
     <string name="ief_s_pagina" formatted="true">テストページ：%1$s</string>

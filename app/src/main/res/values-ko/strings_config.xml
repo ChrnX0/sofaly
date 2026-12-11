@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · 정리 목록: %2$d, 내 브랜드 포함</string>
     <string name="fb_titulo">Sofaly 이전의 TV 상태</string>
     <string name="fb_conferindo">확인 중…</string>
-    <string name="fb_confirmar">OK를 한 번 더 누르면 앱 %1$d개를 다시 표시하고 DNS를 되돌립니다. Sofaly는 홈 화면으로 유지됩니다.</string>
+    <string name="fb_confirmar">OK를 한 번 더 누르면 앱 %1$d개를 다시 표시하고 인터넷 서버를 되돌립니다. Sofaly는 홈 화면으로 유지됩니다.</string>
     <string name="fb_restaurando">복원 중…</string>
     <string name="fb_feito">완료: %1$d개 복원, %2$d개는 변경할 수 없음</string>
     <string name="fb_nada">%1$s 이후 바뀐 것이 없음</string>
     <string name="fb_resumo">%1$s 이후: Sofaly가 앱 %2$d개를 숨김.</string>
-    <string name="fb_resumo_dns">%1$s 이후: Sofaly가 앱 %2$d개를 숨기고 DNS가 바뀜.</string>
+    <string name="fb_resumo_dns">%1$s부터: Sofaly가 앱 %2$d개를 숨겼고 인터넷 서버가 바뀌었습니다.</string>
     <string name="fb_desfazer">복원 취소</string>
-    <string name="fb_desfazer_det">그 앱들을 다시 숨기고 이전 DNS로 되돌립니다</string>
+    <string name="fb_desfazer_det">해당 앱을 다시 숨기고 이전 인터넷 서버로 되돌립니다</string>
     <string name="cl_mostrar_todos">모두 다시 표시</string>
     <string name="cl_mostrar_todos_det">정리를 되돌림(Google 화면 보호기는 숨긴 상태 유지)</string>
     <string name="cl_apps_de_volta">앱 %1$d개 복원됨</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">핑크 노이즈</string>
     <string name="cl_sono_marrom">브라운 노이즈</string>
     <string name="fb_confirmar_apps">OK를 한 번 더 누르면 앱 %1$d개를 다시 표시합니다. Sofaly는 홈 화면으로 유지됩니다.</string>
-    <string name="fb_confirmar_dns">OK를 한 번 더 누르면 DNS를 되돌립니다. Sofaly는 홈 화면으로 유지됩니다.</string>
+    <string name="fb_confirmar_dns">OK를 한 번 더 누르면 인터넷 서버를 되돌립니다. Sofaly는 홈 화면으로 유지됩니다.</string>
 </resources>

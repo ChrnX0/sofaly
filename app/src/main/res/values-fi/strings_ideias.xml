@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">Uusi DNS ei vastannut. Palattiin edelliseen.</string>
+    <string name="dns_voltou_anterior">Uusi palvelin ei vastannut. Palasin edelliseen.</string>
     <string name="teclas_titulo">Näppäintestaaja</string>
     <string name="teclas_instrucao">Paina kaukosäätimen painikkeita. Jokainen näppäin näkyy tässä. HOME poistuu.</string>
     <string name="teclas_vazio">Ei vielä näppäimiä.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Avaa Kehittäjäasetukset: kytke \"Langaton virheenkorjaus\" päälle ja avaa \"Parita laite parituskoodilla\". Sofaly lukee koodin itse.</string>
     <string name="bv_dono">Tee Sofaly-sovelluksesta laitteen omistaja</string>
     <string name="bv_dono_det">Piilottaa sovelluksia, kiinnittää HOME-näkymän ja estää pysäyttämisen tai tyhjentämisen. Google kytkeytyy pois muutamaksi sekunniksi; tili säilyy.</string>
-    <string name="extras_DIARIO_DNS">DNS-päiväkirja sovelluksittain (säilytetään vain TV:ssä, 7 päivää)</string>
-    <string name="extras_diario_ver">Näytä tämän päivän DNS-päiväkirja</string>
-    <string name="extras_diario_apagar">Poista DNS-päiväkirja</string>
+    <string name="extras_DIARIO_DNS">Käyttöloki sovelluksittain (säilyy vain televisiossa, 7 päivää)</string>
+    <string name="extras_diario_ver">Näytä tämän päivän käyttöloki</string>
+    <string name="extras_diario_apagar">Poista käyttöloki</string>
     <string name="extras_diario_apagado">Päiväkirja poistettu</string>
     <string name="extras_diario_pausado">Android keskeyttää tämän päiväkirjan, kun televisiossa on toinen käyttäjäprofiili</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

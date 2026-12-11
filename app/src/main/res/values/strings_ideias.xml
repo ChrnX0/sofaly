@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">The new DNS did not answer. Switched back to the previous one.</string>
+    <string name="dns_voltou_anterior">The new server did not answer. Switched back to the previous one.</string>
     <string name="teclas_titulo">Key tester</string>
     <string name="teclas_instrucao">Press the remote buttons. Each key shows up here. HOME exits.</string>
     <string name="teclas_vazio">No keys yet.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Opens Developer options: turn on \"Wireless debugging\" and open \"Pair device with pairing code\". Sofaly reads the code by itself.</string>
     <string name="bv_dono">Make Sofaly the device owner</string>
     <string name="bv_dono_det">Hides apps, pins HOME and blocks stop or clear. Google turns off for a few seconds; the account stays.</string>
-    <string name="extras_DIARIO_DNS">DNS diary per app (kept on the TV only, 7 days)</string>
-    <string name="extras_diario_ver">Show today\'s DNS diary</string>
-    <string name="extras_diario_apagar">Delete the DNS diary</string>
+    <string name="extras_DIARIO_DNS">Access diary per app (kept on the TV only, 7 days)</string>
+    <string name="extras_diario_ver">Show today\'s access diary</string>
+    <string name="extras_diario_apagar">Delete the access diary</string>
     <string name="extras_diario_apagado">Diary deleted</string>
     <string name="extras_diario_pausado">Android pauses this diary while the TV has another user profile</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->
