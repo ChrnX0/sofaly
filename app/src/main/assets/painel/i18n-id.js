@@ -1,5 +1,9 @@
 // Painel em id (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Jangan ganggu saat film: pemberitahuan biasa menunggu dan kembali dalam ringkasan (alarm, bel pintu, dan peringatan keamanan selalu tampil)",
+"Logo ao ligar a TV":"Logo saat TV menyala",
+"Limpeza total":"Pembersihan total",
+"Regras da casa":"Aturan rumah",
+"Ex.: Silêncio depois das 22 h. Saída às 11 h.":"Contoh: Tenang setelah pukul 22.00. Check-out pukul 11.00.",
 "Rodar a faixa de baixo":"Putar strip bawah",
 "Som para dormir":"Suara untuk tidur",
 "Ruído branco":"Derau putih",

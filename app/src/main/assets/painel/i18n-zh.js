@@ -1,5 +1,9 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"观影时勿扰：普通通知会先等待，之后以摘要形式返回（闹钟、门铃和安全警报始终显示）",
+"Logo ao ligar a TV":"开机标志",
+"Limpeza total":"全部清除",
+"Regras da casa":"房屋守则",
+"Ex.: Silêncio depois das 22 h. Saída às 11 h.":"例如：22 点后保持安静。11 点退房。",
 "Rodar a faixa de baixo":"自动切换底部信息条",
 "Som para dormir":"助眠声音",
 "Ruído branco":"白噪声",

@@ -1580,6 +1580,9 @@ function desenharConfig(r) {
   $('cfgCruzParaVer').checked = !!r.cruzParaVer;
   $('cfgCruzOutros').checked = !!r.cruzOutros;
   $('cfgVoltar2').checked = !!r.voltar2;
+  $('cfgLogoAoLigar').checked = r.logoAoLigar !== false;
+  $('cfgHospedeTotal').checked = !!r.hospedeTotal;
+  $('cfgHospedeRegras').value = r.hospedeRegras || '';
   $('cfgLegFundo').checked = !!r.legendaFundo;
   $('cfgLegAmarela').checked = !!r.legendaAmarela;
   $('cfgVolIgual').checked = !!r.volumeIgual;
@@ -1699,6 +1702,9 @@ $('cfgCruzQuem').addEventListener('change', (e) => gravarConfig({ campo: 'cruzQu
 $('cfgCruzParaVer').addEventListener('change', (e) => gravarConfig({ campo: 'cruzParaVer', valor: e.target.checked }, 'Cartão Para ver: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgCruzOutros').addEventListener('change', (e) => gravarConfig({ campo: 'cruzOutros', valor: e.target.checked }, 'Continuar de outros apps: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgVoltar2').addEventListener('change', (e) => gravarConfig({ campo: 'voltar2', valor: e.target.checked }, 'Voltar 2 vezes abre o protetor de tela: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgLogoAoLigar').addEventListener('change', (e) => gravarConfig({ campo: 'logoAoLigar', valor: e.target.checked }, 'Logo ao ligar a TV: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgHospedeTotal').addEventListener('change', (e) => gravarConfig({ campo: 'hospedeTotal', valor: e.target.checked }, 'Limpeza total: ' + (e.target.checked ? 'ligada.' : 'desligada.')));
+$('cfgHospedeRegras').addEventListener('change', (e) => gravarConfig({ campo: 'hospedeRegras', valor: e.target.value }, 'Regras da casa gravadas.'));
 $('cfgLegFundo').addEventListener('change', (e) => gravarConfig({ campo: 'legendaFundo', valor: e.target.checked }, 'Legenda com fundo preto: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgLegAmarela').addEventListener('change', (e) => gravarConfig({ campo: 'legendaAmarela', valor: e.target.checked }, 'Legenda amarela: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgVolIgual').addEventListener('change', (e) => gravarConfig({ campo: 'volumeIgual', valor: e.target.checked }, 'Volume parecido entre canais: ' + (e.target.checked ? 'ligado.' : 'desligado.')));

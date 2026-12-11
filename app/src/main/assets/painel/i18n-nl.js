@@ -1,5 +1,9 @@
 // Painel em nl (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Niet storen tijdens films: gewone meldingen wachten en komen terug in een samenvatting (wekker, deurbel en veiligheidsmeldingen verschijnen altijd)",
+"Logo ao ligar a TV":"Logo als de tv aangaat",
+"Limpeza total":"Volledige opschoning",
+"Regras da casa":"Huisregels",
+"Ex.: Silêncio depois das 22 h. Saída às 11 h.":"Bijv.: Stilte na 22:00. Vertrek om 11:00.",
 "Rodar a faixa de baixo":"De strook onderaan laten rouleren",
 "Som para dormir":"Slaapgeluid",
 "Ruído branco":"Witte ruis",
