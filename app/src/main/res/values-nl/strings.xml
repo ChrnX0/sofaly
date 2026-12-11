@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">niet verbonden</string>
     <string name="cfg_titulo">Instellingen</string>
     <string name="cfg_diag">Tv controleren</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN en waarom een app stopte — alles tegelijk</string>
+    <string name="cfg_diag_det">Internet, VPN en waarom een app stopte — alles in één keer</string>
     <string name="cfg_tema_det">Gaat naar de volgende stijl</string>
     <string name="cfg_nunca">Nooit</string>
     <string name="cfg_min">%1$d min</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlay</string>
     <string name="rec_sobre_sem">zonder dit: notities en koppelen zonder pc verschijnen niet boven apps</string>
     <string name="rec_seguras">Beveiligde instellingen</string>
-    <string name="rec_seguras_sem">zonder: geen DNS-wijziging en geen automatische herstart van de toetsendienst en draadloze foutopsporing (alleen met een pc of de geavanceerde toegang van Sofaly)</string>
+    <string name="rec_seguras_sem">zonder: geen wijziging van de internetserver en geen automatische herstart van de toetsendienst en draadloze foutopsporing (alleen met een pc of de geavanceerde toegang van Sofaly)</string>
     <string name="rec_teclas">Toetsenservice</string>
     <string name="rec_teclas_sem">zonder dit: HOME kan de Google-launcher openen en de Netflix-/YouTube-toetsen worden niet omgezet</string>
     <string name="rec_tudo">niets ontbreekt</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">zonsondergang %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automatisch</string>
-    <string name="dns_auto_det">Gebruikt de DNS van de router en versleutelt als die dat accepteert (Android-standaard)</string>
+    <string name="dns_auto_det">Gebruikt de server van de router en beveiligt de verbinding als die dat toestaat (standaard van Android)</string>
     <string name="dns_desl">Uit</string>
-    <string name="dns_desl_det">Gewone DNS, zonder versleuteling</string>
+    <string name="dns_desl_det">Gewone server, zonder beveiliging</string>
     <string name="dns_publicos">Openbare servers</string>
     <string name="dns_meus">Mijn servers</string>
     <string name="dns_adicionar">+  Server toevoegen</string>
-    <string name="dns_adicionar_det">DNS-over-TLS-adres, zoals dns.example.com</string>
-    <string name="dns_sem_permissao">Geen toestemming om de DNS te wijzigen. Het webpaneel kan die nog niet geven: zet de geavanceerde toegang van Sofaly aan via Instellingen › Systeem › Geavanceerd.</string>
+    <string name="dns_adicionar_det">Adres van een beveiligde server, zoals dns.voorbeeld.com</string>
+    <string name="dns_sem_permissao">Geen toestemming om de internetserver te wijzigen. Het webpaneel kan die nog niet geven: zet de geavanceerde toegang van Sofaly aan via Instellingen › Systeem › Geavanceerd.</string>
     <string name="dns_troque_antes">kies eerst een andere server voordat je deze verwijdert</string>
     <string name="dns_remover_q">%1$s verwijderen?</string>
     <string name="dns_remover">Verwijderen</string>
     <string name="dns_nome_opc">Naam (optioneel)</string>
     <string name="dns_endereco_ex">Adres, bijv. dns.example.com</string>
-    <string name="dns_adicionar_tit">DNS-server toevoegen</string>
+    <string name="dns_adicionar_tit">Internetserver toevoegen</string>
     <string name="dns_salvar_usar">Opslaan en gebruiken</string>
     <string name="dns_invalido">Ongeldig adres. Gebruik een naam zoals dns.example.com (Android accepteert geen IP-nummer).</string>
     <string name="dns_em_uso">In gebruik: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">andere huishoudens helpen</string>
     <string name="diag_sofaly_celular">telefoon buiten de deur</string>
     <string name="diag_r_sem_wifi">de tv heeft geen wifi</string>
-    <string name="diag_r_dns_fora">de DNS antwoordt niet: het internet lijkt plat te liggen</string>
+    <string name="diag_r_dns_fora">adressen opzoeken reageert niet: het internet lijkt uit te vallen</string>
     <string name="diag_r_net_fora">het internet komt niet door (router of provider)</string>
-    <string name="diag_r_dns">de DNS zoekt geen namen op: apps vinden hun servers niet</string>
-    <string name="diag_r_net">de DNS werkt, maar het internet antwoordt niet</string>
+    <string name="diag_r_dns">adressen opzoeken mislukt: apps vinden hun servers niet</string>
+    <string name="diag_r_net">adressen opzoeken werkt, maar het internet reageert niet</string>
     <string name="diag_r_vpn">netwerk ok; alleen de VPN ligt plat (apps werken zonder)</string>
     <string name="diag_r_atencao">netwerk werkt, met aandachtspunten hieronder</string>
     <string name="diag_r_ok">netwerk ok. Als een app stopte, zie hieronder wat er gebeurde</string>
@@ -894,9 +894,9 @@
     <string name="ief_roteador_travado" formatted="true">De tv zit op wifi, maar router noch internet antwoordt%1$s: de router is misschien vastgelopen. De router uit- en weer aanzetten lost het meestal op.</string>
     <string name="ief_sem_internet" formatted="true">De wifi is in orde, maar het internet komt niet door%1$s; het ligt waarschijnlijk aan de provider of de router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (de VPN die aan staat kan ook de oorzaak zijn)."</string>
-    <string name="ief_dns" formatted="true">Het internet werkt, maar de DNS%1$s antwoordt niet%2$s: apps vinden hun servers niet. De DNS op Automatisch zetten lost het op.</string>
+    <string name="ief_dns" formatted="true">Het internet werkt, maar adressen opzoeken%1$s reageert niet%2$s: apps vinden hun servers niet. De internetserver op Automatisch zetten lost het op.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Het internet en de DNS antwoorden, maar de testpagina van Google %1$s: iets onderweg (VPN, DNS-blokkering of een netwerk dat om een login vraagt) blokkeert het.</string>
+    <string name="ief_bloqueio" formatted="true">Internet en adressen opzoeken reageren, maar de testpagina van Google %1$s: iets onderweg (VPN, adresblokkade of een netwerk dat om inloggen vraagt) blokkeert het.</string>
     <string name="ief_nao_abriu" formatted="true">ging niet open</string>
     <string name="ief_codigo_diferente" formatted="true">antwoordde anders (code %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Het internet is in orde; alleen de VPN staat uit (apps werken zonder).%1$s</string>
@@ -906,11 +906,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, en de router ziet hetzelfde: het ligt aan de provider</string>
     <string name="ief_lenta_http" formatted="true">de testpagina deed er %1$.1f s over om te openen</string>
     <string name="ief_queda_recente" formatted="true">Het internet is nu in orde; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Alles goed: wifi, internet en DNS antwoorden.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Alles goed: wifi, internet en adressen opzoeken reageren.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Geen onderbrekingen in de laatste 24 u."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Geen onderbrekingen geregistreerd (de tv mat maar een deel van de laatste 24 u)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (De router meldt een internetprobleem, maar de tv surft normaal.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS faalde</string>
+    <string name="ief_caiu_dns" formatted="true">adressen opzoeken is mislukt</string>
     <string name="ief_caiu_internet" formatted="true">het internet viel weg</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (daarna stopte de tv met meten; het is niet te weten wanneer het terugkwam)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d onderbrekingen in 24 u</string>
@@ -930,8 +930,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wifi: niet verbonden</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wifi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">netwerk: verbonden</string>
-    <string name="ief_s_internet" formatted="true">internet zonder DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS zonder cache: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet zonder adressen opzoeken: %1$s</string>
+    <string name="ief_s_dns" formatted="true">adressen opzoeken zonder cache: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">mislukt</string>
     <string name="ief_s_pagina" formatted="true">testpagina: %1$s</string>

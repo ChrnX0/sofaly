@@ -48,8 +48,9 @@ import br.paulo.tvlauncher.txt
  * - Desligar = apagar a tela (o Chromecast manda a TV entrar em standby pelo HDMI-CEC, como o botão de ligar do
  *   controle). Três caminhos, na ordem: ação de acessibilidade "bloquear tela", lockNow do Device Owner, e a tecla
  *   SLEEP pelo nosso shell. Para no primeiro que apagar a tela de fato.
- * Valor em minutos nas preferências "launcher" (chave [CHAVE]); 0 = desligado. Padrão [PADRAO_MIN] = 3 h (ideia 80,
- * decisão do dono em 14/11/2026). Quem já escolheu "Nunca" tem 0 gravado e continua assim: o padrão só vale sem chave.
+ * Valor em minutos nas preferências "launcher" (chave [CHAVE]); 0 = desligado. Padrão [PADRAO_MIN] = 1 h parada, até
+ * 3 h com som (ideia 80: 3 h em 14/11/2026; 1 h sem som desde 11/12/2026, o teto de 3 h para a TV esquecida com som
+ * continua). Quem já escolheu um tempo ou "Nunca" tem a chave gravada e continua assim: o padrão só vale sem chave.
  */
 object AutoDesligar {
     private const val TAG = "TvLauncher.AutoDesl"
@@ -85,28 +86,37 @@ object AutoDesligar {
         return true
     }
 
-    /** Liga o vigia. Idempotente. */
-    fun iniciar(ctx: Context) = principal.post {
-        if (app != null) return@post
+    /** Já pediu os avisos ao sistema (uma vez por processo). */
+    private val iniciado = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    /**
+     * Liga o vigia. Idempotente. Os dois registros no sistema (tela acesa/apagada e reprodução de som) correm no fundo:
+     * no reboot da v496019 o registerAudioPlaybackCallback sozinho segurou a thread da tela ~180 ms bem na hora da 1ª
+     * fala da leitura do foco (11/12/2026). Os avisos chegam pela [principal] do mesmo jeito; só o [reagendar] volta
+     * para a thread da tela, onde mora o resto do estado.
+     */
+    fun iniciar(ctx: Context) {
+        if (!iniciado.compareAndSet(false, true)) return
         val a = ctx.applicationContext
-        app = a
-        // Tela acendeu = alguém ligou a TV (ou o despertador): conta do zero. Apagou: some com o aviso.
-        a.registerReceiver(object : BroadcastReceiver() {
-            override fun onReceive(c: Context, i: Intent) {
-                if (i.action == Intent.ACTION_SCREEN_ON) atividade() else fecharAviso()
-                reagendar()
-            }
-        }, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) })
-        // Qualquer app começou ou parou de tocar: anota a hora. Assim, um filme que acabou há 5 min conta 5 min, e
-        // não o tempo desde a última tecla. Custo: só grava a hora; o prazo é recalculado quando o vigia acorda.
-        try {
-            a.getSystemService(AudioManager::class.java).registerAudioPlaybackCallback(object : AudioManager.AudioPlaybackCallback() {
-                override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
-                    ultimaMidia = SystemClock.elapsedRealtime()
+        Fundo.rodar("auto-desligar-iniciar") {
+            // Tela acendeu = alguém ligou a TV (ou o despertador): conta do zero. Apagou: some com o aviso.
+            a.registerReceiver(object : BroadcastReceiver() {
+                override fun onReceive(c: Context, i: Intent) {
+                    if (i.action == Intent.ACTION_SCREEN_ON) atividade() else fecharAviso()
+                    reagendar()
                 }
-            }, principal)
-        } catch (e: Exception) { Log.w(TAG, "aviso de reprodução: $e") }
-        reagendar()
+            }, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_ON); addAction(Intent.ACTION_SCREEN_OFF) }, null, principal)
+            // Qualquer app começou ou parou de tocar: anota a hora. Assim, um filme que acabou há 5 min conta 5 min, e
+            // não o tempo desde a última tecla. Custo: só grava a hora; o prazo é recalculado quando o vigia acorda.
+            try {
+                a.getSystemService(AudioManager::class.java).registerAudioPlaybackCallback(object : AudioManager.AudioPlaybackCallback() {
+                    override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
+                        ultimaMidia = SystemClock.elapsedRealtime()
+                    }
+                }, principal)
+            } catch (e: Exception) { Log.w(TAG, "aviso de reprodução: $e") }
+            principal.post { app = a; reagendar() }
+        }
     }
 
     /** Algum app está tocando som agora (Netflix, YouTube, o nosso player, TV ao vivo...). */

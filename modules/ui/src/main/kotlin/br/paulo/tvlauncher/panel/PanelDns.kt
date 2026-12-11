@@ -41,7 +41,7 @@ internal fun PainelWeb.dnsEscolher(req: Requisicao, token: String?, ip: String):
         Dns.normalizar(o.optString("host")) ?: return erro(400, "Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).")
     } else null
     val anterior = Dns.atual(app)
-    if (!Dns.aplicar(app, modo, host)) return erro(500, "não consegui trocar o DNS da TV")
+    if (!Dns.aplicar(app, modo, host)) return erro(500, "não consegui trocar o servidor de internet da TV")
     Dns.esquecerQueCaiu(app)   // a pessoa escolheu de novo: o aviso de "voltou para o automático" deixa de valer
     if (host != null && Dns.PRESETS.none { it.host.equals(host, ignoreCase = true) }) {
         val nome = o.optString("nome").trim().take(40).ifEmpty { host.substringBefore('.') }

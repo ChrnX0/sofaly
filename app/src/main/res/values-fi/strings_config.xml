@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · siivouslistoja: %2$d, mukaan lukien merkkisi</string>
     <string name="fb_titulo">Miten TV oli ennen Sofalya</string>
     <string name="fb_conferindo">Tarkistetaan…</string>
-    <string name="fb_confirmar">Paina OK uudelleen näyttääksesi %1$d sovellusta taas ja palauttaaksesi DNS:n. Sofaly pysyy aloitusnäyttönä.</string>
+    <string name="fb_confirmar">Paina OK uudelleen näyttääksesi %1$d sovellusta uudelleen ja palauttaaksesi internetpalvelimen. Sofaly pysyy aloitusnäyttönä.</string>
     <string name="fb_restaurando">Palautetaan…</string>
     <string name="fb_feito">Valmis: %1$d palautettu, %2$d ei voitu muuttaa</string>
     <string name="fb_nada">Mikään ei ole muuttunut %1$s jälkeen</string>
     <string name="fb_resumo">%1$s jälkeen: Sofaly piilotti %2$d sovellusta.</string>
-    <string name="fb_resumo_dns">%1$s jälkeen: Sofaly piilotti %2$d sovellusta ja DNS muuttui.</string>
+    <string name="fb_resumo_dns">Alkaen %1$s: Sofaly piilotti %2$d sovellusta ja internetpalvelin vaihtui.</string>
     <string name="fb_desfazer">Kumoa palautus</string>
-    <string name="fb_desfazer_det">Piilottaa nuo sovellukset taas ja palauttaa aiemman DNS:n</string>
+    <string name="fb_desfazer_det">Piilottaa ne sovellukset uudelleen ja palauttaa aiemman internetpalvelimen</string>
     <string name="cl_mostrar_todos">Näytä kaikki taas</string>
     <string name="cl_mostrar_todos_det">Kumoaa siivouksen (Googlen näytönsäästäjä pysyy piilossa)</string>
     <string name="cl_apps_de_volta">Palautettuja sovelluksia: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Vaaleanpunainen kohina</string>
     <string name="cl_sono_marrom">Ruskea kohina</string>
     <string name="fb_confirmar_apps">Paina OK uudelleen näyttääksesi %1$d sovellusta taas. Sofaly pysyy aloitusnäyttönä.</string>
-    <string name="fb_confirmar_dns">Paina OK uudelleen palauttaaksesi DNS:n. Sofaly pysyy aloitusnäyttönä.</string>
+    <string name="fb_confirmar_dns">Paina OK uudelleen palauttaaksesi internetpalvelimen. Sofaly pysyy aloitusnäyttönä.</string>
 </resources>

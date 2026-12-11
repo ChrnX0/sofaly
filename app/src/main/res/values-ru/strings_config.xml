@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · списков очистки: %2$d, в том числе для вашего бренда</string>
     <string name="fb_titulo">Как было на телевизоре до Sofaly</string>
     <string name="fb_conferindo">Проверка…</string>
-    <string name="fb_confirmar">Нажмите OK ещё раз, чтобы снова показать приложения (%1$d) и вернуть DNS. Sofaly останется главным экраном.</string>
+    <string name="fb_confirmar">Нажмите OK ещё раз, чтобы снова показать приложения (%1$d) и вернуть интернет-сервер. Sofaly остаётся главным экраном.</string>
     <string name="fb_restaurando">Восстановление…</string>
     <string name="fb_feito">Готово: вернулось %1$d, не удалось изменить %2$d</string>
     <string name="fb_nada">Ничего не менялось с %1$s</string>
     <string name="fb_resumo">С %1$s: Sofaly скрыла приложения (%2$d).</string>
-    <string name="fb_resumo_dns">С %1$s: Sofaly скрыла приложения (%2$d) и изменился DNS.</string>
+    <string name="fb_resumo_dns">С %1$s: Sofaly скрыл приложений — %2$d, интернет-сервер изменён.</string>
     <string name="fb_desfazer">Отменить восстановление</string>
-    <string name="fb_desfazer_det">Снова скрывает эти приложения и возвращает прежний DNS</string>
+    <string name="fb_desfazer_det">Снова скрывает эти приложения и возвращает прежний интернет-сервер</string>
     <string name="cl_mostrar_todos">Снова показать все</string>
     <string name="cl_mostrar_todos_det">Отменяет очистку (заставка Google остаётся скрытой)</string>
     <string name="cl_apps_de_volta">Восстановлено приложений: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Розовый шум</string>
     <string name="cl_sono_marrom">Коричневый шум</string>
     <string name="fb_confirmar_apps">Нажмите OK ещё раз, чтобы снова показать приложения (%1$d). Sofaly останется главным экраном.</string>
-    <string name="fb_confirmar_dns">Нажмите OK ещё раз, чтобы вернуть DNS. Sofaly останется главным экраном.</string>
+    <string name="fb_confirmar_dns">Нажмите OK ещё раз, чтобы вернуть интернет-сервер. Sofaly остаётся главным экраном.</string>
 </resources>

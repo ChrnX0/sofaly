@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · takarítólisták: %2$d, a márkáját is beleértve</string>
     <string name="fb_titulo">Milyen volt a TV a Sofaly előtt</string>
     <string name="fb_conferindo">Ellenőrzés…</string>
-    <string name="fb_confirmar">Nyomja meg újra az OK-t, hogy %1$d alkalmazás újra megjelenjen, és a DNS visszaálljon. A Sofaly marad a kezdőképernyő.</string>
+    <string name="fb_confirmar">Nyomd meg még egyszer az OK-t, hogy újra megjelenjen %1$d alkalmazás, és visszaálljon az internetszerver. A Sofaly marad a kezdőképernyő.</string>
     <string name="fb_restaurando">Visszaállítás…</string>
     <string name="fb_feito">Kész: %1$d visszaállítva, %2$d nem módosítható</string>
     <string name="fb_nada">%1$s óta nem változott semmi</string>
     <string name="fb_resumo">%1$s óta: %2$d alkalmazást rejtett el a Sofaly.</string>
-    <string name="fb_resumo_dns">%1$s óta: %2$d alkalmazást rejtett el a Sofaly, és a DNS megváltozott.</string>
+    <string name="fb_resumo_dns">%1$s óta: %2$d alkalmazást elrejtett a Sofaly, és az internetszerver megváltozott.</string>
     <string name="fb_desfazer">A visszaállítás visszavonása</string>
-    <string name="fb_desfazer_det">Újra elrejti ezeket az alkalmazásokat, és visszaállítja a korábbi DNS-t</string>
+    <string name="fb_desfazer_det">Újra elrejti azokat az alkalmazásokat, és visszaállítja a korábbi internetszervert</string>
     <string name="cl_mostrar_todos">Minden újra látható</string>
     <string name="cl_mostrar_todos_det">Visszavonja a takarítást (a Google képernyővédője rejtve marad)</string>
     <string name="cl_apps_de_volta">Visszaállított alkalmazások: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Rózsaszín zaj</string>
     <string name="cl_sono_marrom">Barna zaj</string>
     <string name="fb_confirmar_apps">Nyomja meg újra az OK-t, hogy %1$d alkalmazás újra megjelenjen. A Sofaly marad a kezdőképernyő.</string>
-    <string name="fb_confirmar_dns">Nyomja meg újra az OK-t, hogy a DNS visszaálljon. A Sofaly marad a kezdőképernyő.</string>
+    <string name="fb_confirmar_dns">Nyomd meg még egyszer az OK-t, hogy visszaálljon az internetszerver. A Sofaly marad a kezdőképernyő.</string>
 </resources>

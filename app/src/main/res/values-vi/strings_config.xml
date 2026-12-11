@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · danh sách dọn dẹp: %2$d, kể cả hãng của bạn</string>
     <string name="fb_titulo">TV trước khi có Sofaly</string>
     <string name="fb_conferindo">Đang kiểm tra…</string>
-    <string name="fb_confirmar">Nhấn OK lần nữa để hiện lại %1$d ứng dụng và đặt lại DNS. Sofaly vẫn là màn hình chính.</string>
+    <string name="fb_confirmar">Nhấn OK lần nữa để hiện lại %1$d ứng dụng và trả lại máy chủ internet. Sofaly vẫn là màn hình chính.</string>
     <string name="fb_restaurando">Đang khôi phục…</string>
     <string name="fb_feito">Xong: %1$d đã trở lại, %2$d không đổi được</string>
     <string name="fb_nada">Không có gì thay đổi từ %1$s</string>
     <string name="fb_resumo">Từ %1$s: %2$d ứng dụng bị Sofaly ẩn.</string>
-    <string name="fb_resumo_dns">Từ %1$s: %2$d ứng dụng bị Sofaly ẩn và DNS đã đổi.</string>
+    <string name="fb_resumo_dns">Từ %1$s: Sofaly đã ẩn %2$d ứng dụng và máy chủ internet đã thay đổi.</string>
     <string name="fb_desfazer">Hoàn tác khôi phục</string>
-    <string name="fb_desfazer_det">Ẩn lại các ứng dụng đó và đặt lại DNS như trước</string>
+    <string name="fb_desfazer_det">Ẩn lại các ứng dụng đó và trả lại máy chủ internet trước đó</string>
     <string name="cl_mostrar_todos">Hiện lại tất cả</string>
     <string name="cl_mostrar_todos_det">Hoàn tác việc dọn dẹp (trình bảo vệ màn hình của Google vẫn ẩn)</string>
     <string name="cl_apps_de_volta">Ứng dụng đã khôi phục: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Tiếng ồn hồng</string>
     <string name="cl_sono_marrom">Tiếng ồn nâu</string>
     <string name="fb_confirmar_apps">Nhấn OK lần nữa để hiện lại %1$d ứng dụng. Sofaly vẫn là màn hình chính.</string>
-    <string name="fb_confirmar_dns">Nhấn OK lần nữa để đặt lại DNS. Sofaly vẫn là màn hình chính.</string>
+    <string name="fb_confirmar_dns">Nhấn OK lần nữa để trả lại máy chủ internet. Sofaly vẫn là màn hình chính.</string>
 </resources>

@@ -6,7 +6,7 @@
     <string name="cfg_vpn_desconectada">terputus</string>
     <string name="cfg_titulo">Setelan</string>
     <string name="cfg_diag">Diagnosis TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN, dan alasan aplikasi berhenti — sekaligus</string>
+    <string name="cfg_diag_det">Internet, VPN, dan mengapa sebuah aplikasi berhenti — semuanya sekaligus</string>
     <string name="cfg_tema_det">Beralih ke tampilan berikutnya</string>
     <string name="cfg_nunca">Tidak pernah</string>
     <string name="cfg_min">%1$d mnt</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Tampil di atas</string>
     <string name="rec_sobre_sem">tanpa ini: catatan dan pemasangan tanpa PC tidak tampil di atas aplikasi</string>
     <string name="rec_seguras">Setelan aman</string>
-    <string name="rec_seguras_sem">tanpa ini: DNS tidak bisa diubah dan layanan tombol serta debugging nirkabel tidak bisa dimulai ulang otomatis (hanya dengan PC atau akses lanjutan Sofaly)</string>
+    <string name="rec_seguras_sem">tanpa ini: server internet tidak bisa diganti dan layanan tombol serta debugging nirkabel tidak menyala ulang sendiri (hanya dengan PC atau akses lanjutan Sofaly)</string>
     <string name="rec_teclas">Layanan tombol</string>
     <string name="rec_teclas_sem">tanpa ini: HOME bisa membuka launcher Google dan tombol Netflix/YouTube tidak diatur ulang</string>
     <string name="rec_tudo">tidak ada yang kurang</string>
@@ -248,20 +248,20 @@
     <string name="fd_nascer">terbit %1$s</string>
     <string name="fd_por">terbenam %1$s</string>
     <string name="dns_auto">Otomatis</string>
-    <string name="dns_auto_det">Memakai DNS router dan mengenkripsi jika diterima (bawaan Android)</string>
+    <string name="dns_auto_det">Memakai server router dan melindungi koneksi bila didukung (default Android)</string>
     <string name="dns_desl">Nonaktif</string>
-    <string name="dns_desl_det">DNS biasa, tanpa enkripsi</string>
+    <string name="dns_desl_det">Server biasa, tanpa perlindungan</string>
     <string name="dns_publicos">Server publik</string>
     <string name="dns_meus">Server saya</string>
     <string name="dns_adicionar">+  Tambah server</string>
-    <string name="dns_adicionar_det">Alamat DNS-over-TLS, misalnya dns.example.com</string>
-    <string name="dns_sem_permissao">Tidak ada izin untuk mengubah DNS. Panel web belum bisa memberikannya: aktifkan akses lanjutan Sofaly di Setelan › Sistem › Lanjutan.</string>
+    <string name="dns_adicionar_det">Alamat server yang terlindungi, seperti dns.contoh.com</string>
+    <string name="dns_sem_permissao">Tidak ada izin untuk mengganti server internet. Panel web belum bisa memberikannya: aktifkan akses lanjutan Sofaly di Setelan › Sistem › Lanjutan.</string>
     <string name="dns_troque_antes">ganti server sebelum menghapus yang ini</string>
     <string name="dns_remover_q">Hapus %1$s?</string>
     <string name="dns_remover">Hapus</string>
     <string name="dns_nome_opc">Nama (opsional)</string>
     <string name="dns_endereco_ex">Alamat, mis. dns.example.com</string>
-    <string name="dns_adicionar_tit">Tambah server DNS</string>
+    <string name="dns_adicionar_tit">Tambah server internet</string>
     <string name="dns_salvar_usar">Simpan dan gunakan</string>
     <string name="dns_invalido">Alamat tidak valid. Gunakan nama seperti dns.example.com (Android tidak menerima nomor IP).</string>
     <string name="dns_em_uso">Dipakai: %1$s</string>
@@ -306,10 +306,10 @@
     <string name="diag_sofaly_comunidade">bantu rumah lain</string>
     <string name="diag_sofaly_celular">ponsel di luar rumah</string>
     <string name="diag_r_sem_wifi">TV tidak memiliki Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS tidak menjawab: internet sepertinya mati</string>
+    <string name="diag_r_dns_fora">pencarian alamat tidak menjawab: internet tampaknya mati</string>
     <string name="diag_r_net_fora">internet tidak tembus (router atau penyedia)</string>
-    <string name="diag_r_dns">DNS tidak meresolusi nama: aplikasi tidak bisa menemukan servernya</string>
-    <string name="diag_r_net">DNS berfungsi, tetapi internet tidak menjawab</string>
+    <string name="diag_r_dns">pencarian alamat gagal: aplikasi tidak menemukan servernya</string>
+    <string name="diag_r_net">pencarian alamat berfungsi, tetapi internet tidak menjawab</string>
     <string name="diag_r_vpn">jaringan baik; hanya VPN yang mati (aplikasi berjalan tanpanya)</string>
     <string name="diag_r_atencao">jaringan berfungsi, ada hal yang perlu diperhatikan di bawah</string>
     <string name="diag_r_ok">jaringan baik. Jika ada aplikasi yang berhenti, lihat apa yang terjadi di bawah</string>
@@ -867,9 +867,9 @@
     <string name="ief_roteador_travado" formatted="true">TV ada di Wi-Fi, tetapi router dan internet tidak menjawab%1$s: router mungkin macet. Mematikan dan menyalakan router biasanya mengatasinya.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi baik, tetapi internet tidak sampai%1$s; mungkin penyedia atau router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (VPN yang menyala juga bisa jadi penyebabnya)."</string>
-    <string name="ief_dns" formatted="true">Internet sampai, tetapi DNS%1$s tidak menjawab%2$s: aplikasi tidak menemukan servernya. Mengubah DNS ke Otomatis mengatasinya.</string>
+    <string name="ief_dns" formatted="true">Internet berfungsi, tetapi pencarian alamat%1$s tidak menjawab%2$s: aplikasi tidak menemukan servernya. Mengubah server internet ke Otomatis akan memperbaikinya.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internet dan DNS menjawab, tetapi halaman uji Google %1$s: ada yang menghalangi di jalan (VPN, blokir DNS, atau jaringan yang meminta login).</string>
+    <string name="ief_bloqueio" formatted="true">Internet dan pencarian alamat menjawab, tetapi halaman uji Google %1$s: ada sesuatu di jalur (VPN, pemblokiran alamat, atau jaringan yang meminta login) yang menghalanginya.</string>
     <string name="ief_nao_abriu" formatted="true">tidak terbuka</string>
     <string name="ief_codigo_diferente" formatted="true">menjawab berbeda (kode %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internet baik; hanya VPN yang mati (aplikasi tetap jalan tanpanya).%1$s</string>
@@ -879,11 +879,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, dan router melihat hal yang sama: masalahnya di penyedia</string>
     <string name="ief_lenta_http" formatted="true">halaman uji butuh %1$.1f dtk untuk terbuka</string>
     <string name="ief_queda_recente" formatted="true">Internet baik sekarang; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Semua baik: Wi-Fi, internet, dan DNS menjawab.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Semua baik: Wi-Fi, internet, dan pencarian alamat menjawab.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Tidak ada gangguan dalam 24 jam terakhir."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Tidak ada gangguan tercatat (TV hanya mengukur sebagian dari 24 jam terakhir)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Router melaporkan masalah internet, tetapi TV berjalan normal.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS gagal</string>
+    <string name="ief_caiu_dns" formatted="true">pencarian alamat gagal</string>
     <string name="ief_caiu_internet" formatted="true">internet mati</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (lalu TV berhenti mengukur; tidak diketahui kapan kembali)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d gangguan dalam 24 jam</string>
@@ -903,8 +903,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: terputus</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">jaringan: tersambung</string>
-    <string name="ief_s_internet" formatted="true">internet tanpa DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS tanpa cache: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet tanpa pencarian alamat: %1$s</string>
+    <string name="ief_s_dns" formatted="true">pencarian alamat tanpa cache: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">gagal</string>
     <string name="ief_s_pagina" formatted="true">halaman uji: %1$s</string>

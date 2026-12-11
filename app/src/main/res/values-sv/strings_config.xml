@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · rensningslistor: %2$d, inklusive ditt märke</string>
     <string name="fb_titulo">Hur tv:n var före Sofaly</string>
     <string name="fb_conferindo">Kontrollerar…</string>
-    <string name="fb_confirmar">Tryck på OK igen för att visa %1$d appar igen och återställa DNS. Sofaly förblir startskärm.</string>
+    <string name="fb_confirmar">Tryck OK igen för att visa %1$d appar igen och sätta tillbaka internetservern. Sofaly förblir startskärmen.</string>
     <string name="fb_restaurando">Återställer…</string>
     <string name="fb_feito">Klart: %1$d tillbaka, %2$d kunde inte ändras</string>
     <string name="fb_nada">Inget har ändrats sedan %1$s</string>
     <string name="fb_resumo">Sedan %1$s: %2$d appar dolda av Sofaly.</string>
-    <string name="fb_resumo_dns">Sedan %1$s: %2$d appar dolda av Sofaly och DNS ändrad.</string>
+    <string name="fb_resumo_dns">Sedan %1$s: %2$d appar dolda av Sofaly och internetservern har ändrats.</string>
     <string name="fb_desfazer">Ångra återställningen</string>
-    <string name="fb_desfazer_det">Döljer de apparna igen och sätter tillbaka DNS från förut</string>
+    <string name="fb_desfazer_det">Döljer de apparna igen och sätter tillbaka den tidigare internetservern</string>
     <string name="cl_mostrar_todos">Visa alla igen</string>
     <string name="cl_mostrar_todos_det">Ångrar rensningen (Googles skärmsläckare förblir dold)</string>
     <string name="cl_apps_de_volta">Återställda appar: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Rosa brus</string>
     <string name="cl_sono_marrom">Brunt brus</string>
     <string name="fb_confirmar_apps">Tryck på OK igen för att visa %1$d appar igen. Sofaly förblir startskärm.</string>
-    <string name="fb_confirmar_dns">Tryck på OK igen för att återställa DNS. Sofaly förblir startskärm.</string>
+    <string name="fb_confirmar_dns">Tryck OK igen för att sätta tillbaka internetservern. Sofaly förblir startskärmen.</string>
 </resources>

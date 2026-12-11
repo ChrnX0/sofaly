@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">Az új DNS nem válaszolt. Visszaállt az előzőre.</string>
+    <string name="dns_voltou_anterior">Az új szerver nem válaszolt. Visszaváltottam az előzőre.</string>
     <string name="teclas_titulo">Gombtesztelő</string>
     <string name="teclas_instrucao">Nyomja meg a távirányító gombjait. Minden gomb itt jelenik meg. A HOME kilép.</string>
     <string name="teclas_vazio">Még nincs gomb.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Megnyitja a Fejlesztői beállításokat: kapcsolja be a \"Vezeték nélküli hibakeresés\" lehetőséget, és nyissa meg az \"Eszköz párosítása párosítókóddal\" pontot. A Sofaly magától olvassa le a kódot.</string>
     <string name="bv_dono">A Sofaly legyen a device owner</string>
     <string name="bv_dono_det">Elrejti az alkalmazásokat, rögzíti a HOME-ot, és letiltja a leállítást vagy törlést. A Google néhány másodpercre kikapcsol; a fiók megmarad.</string>
-    <string name="extras_DIARIO_DNS">DNS-napló alkalmazásonként (csak a TV-n tárolva, 7 nap)</string>
-    <string name="extras_diario_ver">A mai DNS-napló megjelenítése</string>
-    <string name="extras_diario_apagar">A DNS-napló törlése</string>
+    <string name="extras_DIARIO_DNS">Hozzáférési napló alkalmazásonként (csak a tévén marad, 7 napig)</string>
+    <string name="extras_diario_ver">A mai hozzáférési napló megtekintése</string>
+    <string name="extras_diario_apagar">Hozzáférési napló törlése</string>
     <string name="extras_diario_apagado">Napló törölve</string>
     <string name="extras_diario_pausado">Az Android szünetelteti ezt a naplót, amíg a tévén van másik felhasználói profil</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

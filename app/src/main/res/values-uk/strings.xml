@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">відключено</string>
     <string name="cfg_titulo">Налаштування</string>
     <string name="cfg_diag">Діагностика телевізора</string>
-    <string name="cfg_diag_det">Інтернет, DNS, VPN і чому зупинився застосунок — усе одразу</string>
+    <string name="cfg_diag_det">Інтернет, VPN і чому зупинився застосунок — усе одразу</string>
     <string name="cfg_tema_det">Перемикає на наступний вигляд</string>
     <string name="cfg_nunca">Ніколи</string>
     <string name="cfg_min">%1$d хв</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Накладання</string>
     <string name="rec_sobre_sem">без цього: нотатки й сполучення без ПК не з\'являються поверх застосунків</string>
     <string name="rec_seguras">Захищені налаштування</string>
-    <string name="rec_seguras_sem">без нього: DNS не змінюється, а служба кнопок і налагодження по Wi-Fi не перезапускаються самі (лише з ПК або розширеним доступом Sofaly)</string>
+    <string name="rec_seguras_sem">без цього: інтернет-сервер не змінюється, а служба кнопок і бездротове налагодження не перезапускаються самі (лише з комп’ютером або розширеним доступом Sofaly)</string>
     <string name="rec_teclas">Служба клавіш</string>
     <string name="rec_teclas_sem">без цього: HOME може відкрити лаунчер Google, а клавіші Netflix/YouTube не перепризначаються</string>
     <string name="rec_tudo">нічого не бракує</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">захід %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Автоматично</string>
-    <string name="dns_auto_det">Використовує DNS роутера й шифрує, коли він це підтримує (типово для Android)</string>
+    <string name="dns_auto_det">Використовує сервер роутера й захищає з’єднання, коли той дозволяє (типово в Android)</string>
     <string name="dns_desl">Вимк.</string>
-    <string name="dns_desl_det">Звичайний DNS, без шифрування</string>
+    <string name="dns_desl_det">Звичайний сервер, без захисту</string>
     <string name="dns_publicos">Публічні сервери</string>
     <string name="dns_meus">Мої сервери</string>
     <string name="dns_adicionar">+  Додати сервер</string>
-    <string name="dns_adicionar_det">Адреса DNS-over-TLS, наприклад dns.example.com</string>
-    <string name="dns_sem_permissao">Немає дозволу змінювати DNS. Вебпанель поки не може його дати: увімкніть розширений доступ Sofaly у Налаштування › Система › Додатково.</string>
+    <string name="dns_adicionar_det">Адреса захищеного сервера, наприклад dns.pryklad.com</string>
+    <string name="dns_sem_permissao">Немає дозволу змінювати інтернет-сервер. Вебпанель поки не може його надати: увімкніть розширений доступ Sofaly у Налаштування › Система › Додатково.</string>
     <string name="dns_troque_antes">перемкніть сервер, перш ніж видаляти цей</string>
     <string name="dns_remover_q">Видалити %1$s?</string>
     <string name="dns_remover">Видалити</string>
     <string name="dns_nome_opc">Назва (необов\'язково)</string>
     <string name="dns_endereco_ex">Адреса, напр. dns.example.com</string>
-    <string name="dns_adicionar_tit">Додати DNS-сервер</string>
+    <string name="dns_adicionar_tit">Додати інтернет-сервер</string>
     <string name="dns_salvar_usar">Зберегти й використати</string>
     <string name="dns_invalido">Неправильна адреса. Використовуйте назву на зразок dns.example.com (Android не приймає IP-адресу).</string>
     <string name="dns_em_uso">Використовується: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">допомога іншим домам</string>
     <string name="diag_sofaly_celular">телефон поза домом</string>
     <string name="diag_r_sem_wifi">у телевізора немає Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS не відповідає: схоже, інтернету немає</string>
+    <string name="diag_r_dns_fora">пошук адрес не відповідає: схоже, інтернету немає</string>
     <string name="diag_r_net_fora">інтернет не проходить (роутер або провайдер)</string>
-    <string name="diag_r_dns">DNS не розпізнає імена: застосунки не знаходять свої сервери</string>
-    <string name="diag_r_net">DNS працює, але інтернет не відповідає</string>
+    <string name="diag_r_dns">пошук адрес не працює: застосунки не знаходять свої сервери</string>
+    <string name="diag_r_net">пошук адрес працює, але інтернет не відповідає</string>
     <string name="diag_r_vpn">мережа в порядку; не працює лише VPN (застосунки працюють без нього)</string>
     <string name="diag_r_atencao">мережа працює, нижче є на що звернути увагу</string>
     <string name="diag_r_ok">мережа в порядку. Якщо застосунок зупинився, нижче видно, що з ним сталося</string>
@@ -900,9 +900,9 @@
     <string name="ief_roteador_travado" formatted="true">Телевізор у Wi-Fi, але не відповідають ні роутер, ні інтернет%1$s: роутер міг зависнути. Вимкнення й увімкнення роутера зазвичай допомагає.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi у порядку, але інтернет не проходить%1$s; імовірно, це провайдер або роутер%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (причиною також може бути ввімкнений VPN)."</string>
-    <string name="ief_dns" formatted="true">Інтернет працює, але DNS%1$s не відповідає%2$s: застосунки не знаходять свої сервери. Перемикання DNS на Автоматично допомагає.</string>
+    <string name="ief_dns" formatted="true">Інтернет працює, але пошук адрес%1$s не відповідає%2$s: застосунки не знаходять свої сервери. Перемикання інтернет-сервера на «Автоматично» це виправляє.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Інтернет і DNS відповідають, але тестова сторінка Google %1$s: щось на шляху (VPN, блокування DNS або мережа, що вимагає входу) її блокує.</string>
+    <string name="ief_bloqueio" formatted="true">Інтернет і пошук адрес відповідають, але тестова сторінка Google %1$s: щось на шляху (VPN, блокування адрес або мережа, що просить вхід) її блокує.</string>
     <string name="ief_nao_abriu" formatted="true">не відкрилася</string>
     <string name="ief_codigo_diferente" formatted="true">відповіла інакше (код %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Інтернет у порядку; вимкнено лише VPN (застосунки працюють без нього).%1$s</string>
@@ -912,11 +912,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, і роутер бачить те саме: це провайдер</string>
     <string name="ief_lenta_http" formatted="true">тестова сторінка відкривалася %1$.1f с</string>
     <string name="ief_queda_recente" formatted="true">Зараз інтернет у порядку; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Усе добре: Wi-Fi, інтернет і DNS відповідають.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Усе добре: Wi-Fi, інтернет і пошук адрес відповідають.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Жодних обривів за останні 24 год."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Обривів не зафіксовано (телевізор вимірював лише частину останніх 24 год)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Роутер повідомляє про проблему з інтернетом, але телевізор працює в мережі нормально.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS не спрацював</string>
+    <string name="ief_caiu_dns" formatted="true">пошук адрес не вдався</string>
     <string name="ief_caiu_internet" formatted="true">інтернет зник</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (потім телевізор перестав вимірювати; невідомо, коли він повернувся)</string>
     <string name="ief_quedas_n" formatted="true">; обривів за 24 год: %1$d</string>
@@ -936,8 +936,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: відключено</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d дБм</string>
     <string name="ief_s_rede_conectada" formatted="true">мережа: підключено</string>
-    <string name="ief_s_internet" formatted="true">інтернет без DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS без кешу: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">інтернет без пошуку адрес: %1$s</string>
+    <string name="ief_s_dns" formatted="true">пошук адрес без кешу: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d мс</string>
     <string name="ief_s_falhou" formatted="true">помилка</string>
     <string name="ief_s_pagina" formatted="true">тестова сторінка: %1$s</string>

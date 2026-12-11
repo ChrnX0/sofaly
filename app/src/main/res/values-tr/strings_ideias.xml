@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (tr) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">Yeni DNS yanıt vermedi. Öncekine geri dönüldü.</string>
+    <string name="dns_voltou_anterior">Yeni sunucu yanıt vermedi. Öncekine döndüm.</string>
     <string name="teclas_titulo">Tuş test aracı</string>
     <string name="teclas_instrucao">Kumanda tuşlarına basın. Her tuş burada görünür. HOME çıkar.</string>
     <string name="teclas_vazio">Henüz tuş yok.</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">Geliştirici seçeneklerini açar: «Kablosuz hata ayıklama»yı açın ve «Cihazı eşleme koduyla eşle»yi açın. Sofaly kodu kendisi okur.</string>
     <string name="bv_dono">Sofaly uygulamasını cihaz sahibi yap</string>
     <string name="bv_dono_det">Uygulamaları gizler, HOME’u sabitler ve durdurma veya temizlemeyi engeller. Google birkaç saniye kapanır; hesap kalır.</string>
-    <string name="extras_DIARIO_DNS">Uygulama başına DNS günlüğü (yalnızca TV’de, 7 gün)</string>
-    <string name="extras_diario_ver">Bugünün DNS günlüğünü göster</string>
-    <string name="extras_diario_apagar">DNS günlüğünü sil</string>
+    <string name="extras_DIARIO_DNS">Uygulama başına erişim günlüğü (yalnızca TV\'de kalır, 7 gün)</string>
+    <string name="extras_diario_ver">Bugünün erişim günlüğünü göster</string>
+    <string name="extras_diario_apagar">Erişim günlüğünü sil</string>
     <string name="extras_diario_apagado">Günlük silindi</string>
     <string name="extras_diario_pausado">Android, TV\'de başka bir kullanıcı profili olduğu sürece bu günlüğü duraklatır</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

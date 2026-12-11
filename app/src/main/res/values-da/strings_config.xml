@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · oprydningslister: %2$d, inklusive dit mærke</string>
     <string name="fb_titulo">Sådan var tv\'et før Sofaly</string>
     <string name="fb_conferindo">Tjekker…</string>
-    <string name="fb_confirmar">Tryk på OK igen for at vise %1$d apps igen og sætte DNS tilbage. Sofaly forbliver startskærm.</string>
+    <string name="fb_confirmar">Tryk OK igen for at vise %1$d apps igen og sætte internetserveren tilbage. Sofaly forbliver startskærm.</string>
     <string name="fb_restaurando">Gendanner…</string>
     <string name="fb_feito">Færdig: %1$d tilbage, %2$d kunne ikke ændres</string>
     <string name="fb_nada">Intet ændret siden %1$s</string>
     <string name="fb_resumo">Siden %1$s: %2$d apps skjult af Sofaly.</string>
-    <string name="fb_resumo_dns">Siden %1$s: %2$d apps skjult af Sofaly og DNS ændret.</string>
+    <string name="fb_resumo_dns">Siden %1$s: %2$d apps skjult af Sofaly, og internetserveren er skiftet.</string>
     <string name="fb_desfazer">Fortryd gendannelsen</string>
-    <string name="fb_desfazer_det">Skjuler disse apps igen og sætter DNS fra før tilbage</string>
+    <string name="fb_desfazer_det">Skjuler de apps igen og sætter den tidligere internetserver tilbage</string>
     <string name="cl_mostrar_todos">Vis alle igen</string>
     <string name="cl_mostrar_todos_det">Fortryder oprydningen (Googles pauseskærm forbliver skjult)</string>
     <string name="cl_apps_de_volta">Gendannede apps: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Lyserød støj</string>
     <string name="cl_sono_marrom">Brun støj</string>
     <string name="fb_confirmar_apps">Tryk på OK igen for at vise %1$d apps igen. Sofaly forbliver startskærm.</string>
-    <string name="fb_confirmar_dns">Tryk på OK igen for at sætte DNS tilbage. Sofaly forbliver startskærm.</string>
+    <string name="fb_confirmar_dns">Tryk OK igen for at sætte internetserveren tilbage. Sofaly forbliver startskærm.</string>
 </resources>

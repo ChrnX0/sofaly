@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">Nové DNS neodpovědělo. Přepnuto zpět na předchozí.</string>
+    <string name="dns_voltou_anterior">Nový server neodpověděl. Vrátil jsem předchozí.</string>
     <string name="teclas_titulo">Tester tlačítek</string>
     <string name="teclas_instrucao">Mačkejte tlačítka ovladače. Každé tlačítko se zobrazí zde. HOME ukončí.</string>
     <string name="teclas_vazio">Zatím žádná tlačítka.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Otevře Možnosti pro vývojáře: zapněte \"Bezdrátové ladění\" a otevřete \"Spárovat zařízení pomocí párovacího kódu\". Sofaly si kód přečte sám.</string>
     <string name="bv_dono">Udělat z Sofaly vlastníka zařízení</string>
     <string name="bv_dono_det">Skrývá aplikace, připne HOME a blokuje zastavení nebo vymazání. Google se na pár sekund vypne; účet zůstane.</string>
-    <string name="extras_DIARIO_DNS">Deník DNS podle aplikací (uchováván jen v televizoru, 7 dní)</string>
-    <string name="extras_diario_ver">Zobrazit dnešní deník DNS</string>
-    <string name="extras_diario_apagar">Smazat deník DNS</string>
+    <string name="extras_DIARIO_DNS">Deník přístupů podle aplikací (zůstává jen v televizi, 7 dní)</string>
+    <string name="extras_diario_ver">Zobrazit dnešní deník přístupů</string>
+    <string name="extras_diario_apagar">Smazat deník přístupů</string>
     <string name="extras_diario_apagado">Deník smazán</string>
     <string name="extras_diario_pausado">Android tento deník pozastaví, dokud má televize jiný uživatelský profil</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

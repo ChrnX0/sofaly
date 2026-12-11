@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">Το νέο DNS δεν απάντησε. Επιστροφή στο προηγούμενο.</string>
+    <string name="dns_voltou_anterior">Ο νέος διακομιστής δεν απάντησε. Επέστρεψα στον προηγούμενο.</string>
     <string name="teclas_titulo">Δοκιμή κουμπιών</string>
     <string name="teclas_instrucao">Πατήστε τα κουμπιά του τηλεχειριστηρίου. Κάθε κουμπί εμφανίζεται εδώ. Η ΑΡΧΙΚΗ βγαίνει.</string>
     <string name="teclas_vazio">Κανένα κουμπί ακόμα.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Ανοίγει τις Επιλογές για προγραμματιστές: ενεργοποιήστε \"Ασύρματος εντοπισμός σφαλμάτων\" και ανοίξτε \"Σύζευξη συσκευής με κωδικό σύζευξης\". Ο Sofaly διαβάζει τον κωδικό μόνος του.</string>
     <string name="bv_dono">Ο Sofaly ως κάτοχος συσκευής</string>
     <string name="bv_dono_det">Κρύβει εφαρμογές, κλειδώνει την ΑΡΧΙΚΗ και αποκλείει διακοπή ή καθαρισμό. Η Google απενεργοποιείται για λίγα δευτερόλεπτα· ο λογαριασμός μένει.</string>
-    <string name="extras_DIARIO_DNS">Ημερολόγιο DNS ανά εφαρμογή (μόνο στην τηλεόραση, 7 ημέρες)</string>
-    <string name="extras_diario_ver">Εμφάνιση του σημερινού ημερολογίου DNS</string>
-    <string name="extras_diario_apagar">Διαγραφή του ημερολογίου DNS</string>
+    <string name="extras_DIARIO_DNS">Ημερολόγιο πρόσβασης ανά εφαρμογή (μένει μόνο στην τηλεόραση, 7 ημέρες)</string>
+    <string name="extras_diario_ver">Προβολή του σημερινού ημερολογίου πρόσβασης</string>
+    <string name="extras_diario_apagar">Διαγραφή του ημερολογίου πρόσβασης</string>
     <string name="extras_diario_apagado">Το ημερολόγιο διαγράφηκε</string>
     <string name="extras_diario_pausado">Το Android θέτει σε παύση αυτό το ημερολόγιο όσο η τηλεόραση έχει άλλο προφίλ χρήστη</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

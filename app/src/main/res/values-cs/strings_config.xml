@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · seznamy úklidu: %2$d, včetně vaší značky</string>
     <string name="fb_titulo">Jaký byl televizor před Sofaly</string>
     <string name="fb_conferindo">Kontroluje se…</string>
-    <string name="fb_confirmar">Stiskněte znovu OK, abyste znovu zobrazili %1$d aplikací a vrátili DNS. Sofaly zůstane domovskou obrazovkou.</string>
+    <string name="fb_confirmar">Stiskněte znovu OK, aby se znovu zobrazilo %1$d aplikací a vrátil internetový server. Sofaly zůstává domovskou obrazovkou.</string>
     <string name="fb_restaurando">Obnovuje se…</string>
     <string name="fb_feito">Hotovo: %1$d vráceno, %2$d nešlo změnit</string>
     <string name="fb_nada">Od %1$s se nic nezměnilo</string>
     <string name="fb_resumo">Od %1$s: Sofaly skryl %2$d aplikací.</string>
-    <string name="fb_resumo_dns">Od %1$s: Sofaly skryl %2$d aplikací a DNS se změnilo.</string>
+    <string name="fb_resumo_dns">Od %1$s: %2$d aplikací skryla Sofaly a změnil se internetový server.</string>
     <string name="fb_desfazer">Vrátit obnovení</string>
-    <string name="fb_desfazer_det">Znovu skryje tyto aplikace a vrátí dřívější DNS</string>
+    <string name="fb_desfazer_det">Znovu skryje tyto aplikace a vrátí původní internetový server</string>
     <string name="cl_mostrar_todos">Znovu zobrazit vše</string>
     <string name="cl_mostrar_todos_det">Vrátí úklid (spořič Googlu zůstane skrytý)</string>
     <string name="cl_apps_de_volta">Obnovené aplikace: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Růžový šum</string>
     <string name="cl_sono_marrom">Hnědý šum</string>
     <string name="fb_confirmar_apps">Stiskněte znovu OK, abyste znovu zobrazili %1$d aplikací. Sofaly zůstane domovskou obrazovkou.</string>
-    <string name="fb_confirmar_dns">Stiskněte znovu OK, abyste vrátili DNS. Sofaly zůstane domovskou obrazovkou.</string>
+    <string name="fb_confirmar_dns">Stiskněte znovu OK, aby se vrátil internetový server. Sofaly zůstává domovskou obrazovkou.</string>
 </resources>

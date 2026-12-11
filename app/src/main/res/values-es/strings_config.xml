@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · listas de limpieza: %2$d, incluida la de tu marca</string>
     <string name="fb_titulo">Cómo estaba la TV antes de Sofaly</string>
     <string name="fb_conferindo">Comprobando…</string>
-    <string name="fb_confirmar">Pulsa OK otra vez para mostrar de nuevo %1$d apps y devolver el DNS. Sofaly sigue como pantalla de inicio.</string>
+    <string name="fb_confirmar">Pulsa OK otra vez para volver a mostrar %1$d apps y devolver el servidor de internet. Sofaly sigue como pantalla de inicio.</string>
     <string name="fb_restaurando">Restaurando…</string>
     <string name="fb_feito">Listo: %1$d volvieron, %2$d no se pudieron cambiar</string>
     <string name="fb_nada">Nada cambió desde %1$s</string>
     <string name="fb_resumo">Desde %1$s: %2$d apps ocultadas por Sofaly.</string>
-    <string name="fb_resumo_dns">Desde %1$s: %2$d apps ocultadas por Sofaly y el DNS cambió.</string>
+    <string name="fb_resumo_dns">Desde %1$s: %2$d apps ocultadas por Sofaly y el servidor de internet cambió.</string>
     <string name="fb_desfazer">Deshacer la restauración</string>
-    <string name="fb_desfazer_det">Vuelve a ocultar esas apps y devuelve el DNS de antes</string>
+    <string name="fb_desfazer_det">Oculta esas apps otra vez y devuelve el servidor de internet de antes</string>
     <string name="cl_mostrar_todos">Volver a mostrar todas</string>
     <string name="cl_mostrar_todos_det">Deshace la limpieza (el protector de Google sigue oculto)</string>
     <string name="cl_apps_de_volta">Apps restauradas: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Ruido rosa</string>
     <string name="cl_sono_marrom">Ruido marrón</string>
     <string name="fb_confirmar_apps">Pulsa OK otra vez para mostrar de nuevo %1$d apps. Sofaly sigue como pantalla de inicio.</string>
-    <string name="fb_confirmar_dns">Pulsa OK otra vez para devolver el DNS. Sofaly sigue como pantalla de inicio.</string>
+    <string name="fb_confirmar_dns">Pulsa OK otra vez para devolver el servidor de internet. Sofaly sigue como pantalla de inicio.</string>
 </resources>

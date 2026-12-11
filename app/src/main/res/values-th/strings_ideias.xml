@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">DNS ใหม่ไม่ตอบสนอง จึงกลับไปใช้ DNS ก่อนหน้า</string>
+    <string name="dns_voltou_anterior">เซิร์ฟเวอร์ใหม่ไม่ตอบสนอง ฉันสลับกลับไปใช้ตัวก่อนหน้าแล้ว</string>
     <string name="teclas_titulo">ทดสอบปุ่ม</string>
     <string name="teclas_instrucao">กดปุ่มบนรีโมต แต่ละปุ่มจะแสดงที่นี่ HOME เพื่อออก</string>
     <string name="teclas_vazio">ยังไม่มีปุ่ม</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">เปิดตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์: เปิด \"การแก้ไขข้อบกพร่องแบบไร้สาย\" และเปิด \"จับคู่อุปกรณ์ด้วยรหัสการจับคู่\" Sofaly จะอ่านรหัสเอง</string>
     <string name="bv_dono">ทำให้ Sofaly เป็นผู้ดูแลอุปกรณ์</string>
     <string name="bv_dono_det">ซ่อนแอป ตรึง HOME และบล็อกการหยุดหรือการล้างข้อมูล Google จะปิดสองสามวินาที บัญชียังอยู่</string>
-    <string name="extras_DIARIO_DNS">บันทึก DNS แยกตามแอป (เก็บไว้บนทีวีเท่านั้น 7 วัน)</string>
-    <string name="extras_diario_ver">แสดงบันทึก DNS ของวันนี้</string>
-    <string name="extras_diario_apagar">ลบบันทึก DNS</string>
+    <string name="extras_DIARIO_DNS">บันทึกการเข้าถึงรายแอป (เก็บไว้ในทีวีเท่านั้น 7 วัน)</string>
+    <string name="extras_diario_ver">ดูบันทึกการเข้าถึงของวันนี้</string>
+    <string name="extras_diario_apagar">ลบบันทึกการเข้าถึง</string>
     <string name="extras_diario_apagado">ลบบันทึกแล้ว</string>
     <string name="extras_diario_pausado">Android หยุดบันทึกนี้ชั่วคราวขณะที่ทีวีมีโปรไฟล์ผู้ใช้อื่น</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

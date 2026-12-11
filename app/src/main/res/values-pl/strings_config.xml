@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · listy porządków: %2$d, także Twojej marki</string>
     <string name="fb_titulo">Jak wyglądał telewizor przed Sofaly</string>
     <string name="fb_conferindo">Sprawdzanie…</string>
-    <string name="fb_confirmar">Naciśnij OK jeszcze raz, aby z powrotem pokazać %1$d aplikacji i przywrócić DNS. Sofaly zostaje ekranem głównym.</string>
+    <string name="fb_confirmar">Naciśnij OK jeszcze raz, aby znów pokazać %1$d aplikacji i przywrócić serwer internetowy. Sofaly zostaje ekranem głównym.</string>
     <string name="fb_restaurando">Przywracanie…</string>
     <string name="fb_feito">Gotowe: wróciło %1$d, nie udało się zmienić %2$d</string>
     <string name="fb_nada">Nic się nie zmieniło od %1$s</string>
     <string name="fb_resumo">Od %1$s: Sofaly ukryła %2$d aplikacji.</string>
-    <string name="fb_resumo_dns">Od %1$s: Sofaly ukryła %2$d aplikacji i zmienił się DNS.</string>
+    <string name="fb_resumo_dns">Od %1$s: %2$d aplikacji ukrytych przez Sofaly i zmieniony serwer internetowy.</string>
     <string name="fb_desfazer">Cofnij przywracanie</string>
-    <string name="fb_desfazer_det">Ponownie ukrywa te aplikacje i przywraca poprzedni DNS</string>
+    <string name="fb_desfazer_det">Ukrywa te aplikacje ponownie i przywraca poprzedni serwer internetowy</string>
     <string name="cl_mostrar_todos">Pokaż wszystkie ponownie</string>
     <string name="cl_mostrar_todos_det">Cofa porządki (wygaszacz Google zostaje ukryty)</string>
     <string name="cl_apps_de_volta">Przywrócone aplikacje: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Różowy szum</string>
     <string name="cl_sono_marrom">Brązowy szum</string>
     <string name="fb_confirmar_apps">Naciśnij OK jeszcze raz, aby z powrotem pokazać %1$d aplikacji. Sofaly zostaje ekranem głównym.</string>
-    <string name="fb_confirmar_dns">Naciśnij OK jeszcze raz, aby przywrócić DNS. Sofaly zostaje ekranem głównym.</string>
+    <string name="fb_confirmar_dns">Naciśnij OK jeszcze raz, aby przywrócić serwer internetowy. Sofaly zostaje ekranem głównym.</string>
 </resources>

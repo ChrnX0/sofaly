@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">frakoblet</string>
     <string name="cfg_titulo">Innstillinger</string>
     <string name="cfg_diag">Diagnostiser TV-en</string>
-    <string name="cfg_diag_det">Internett, DNS, VPN og hvorfor en app stoppet – alt på én gang</string>
+    <string name="cfg_diag_det">Internett, VPN og hvorfor en app stoppet — alt på en gang</string>
     <string name="cfg_tema_det">Bytter til neste utseende</string>
     <string name="cfg_nunca">Aldri</string>
     <string name="cfg_min">%1$d min</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlegg</string>
     <string name="rec_sobre_sem">uten den: notater og paring uten PC vises ikke over apper</string>
     <string name="rec_seguras">Sikre innstillinger</string>
-    <string name="rec_seguras_sem">uten den: ingen DNS-endring og ingen automatisk omstart av knappetjenesten og trådløs feilsøking (bare med en PC eller Sofalys avanserte tilgang)</string>
+    <string name="rec_seguras_sem">uten den: ingen bytte av internettserver og ingen automatisk omstart av tastetjenesten og trådløs feilsøking (bare med PC eller Sofalys avanserte tilgang)</string>
     <string name="rec_teclas">Tastetjeneste</string>
     <string name="rec_teclas_sem">uten den: HOME kan åpne Google-launcheren og Netflix/YouTube-tastene tilordnes ikke på nytt</string>
     <string name="rec_tudo">ingenting mangler</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">solnedgang %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automatisk</string>
-    <string name="dns_auto_det">Bruker ruterens DNS og krypterer når den godtar det (Android-standard)</string>
+    <string name="dns_auto_det">Bruker ruterens server og beskytter tilkoblingen når den tillater det (Androids standard)</string>
     <string name="dns_desl">Av</string>
-    <string name="dns_desl_det">Vanlig DNS, uten kryptering</string>
+    <string name="dns_desl_det">Vanlig server, uten beskyttelse</string>
     <string name="dns_publicos">Offentlige servere</string>
     <string name="dns_meus">Mine servere</string>
     <string name="dns_adicionar">+  Legg til server</string>
-    <string name="dns_adicionar_det">DNS-over-TLS-adresse, som dns.example.com</string>
-    <string name="dns_sem_permissao">Ingen tillatelse til å endre DNS. Nettpanelet kan ikke gi den ennå: slå på Sofalys avanserte tilgang i Innstillinger › System › Avansert.</string>
+    <string name="dns_adicionar_det">Adressen til en beskyttet server, for eksempel dns.eksempel.com</string>
+    <string name="dns_sem_permissao">Ingen tillatelse til å bytte internettserver. Nettpanelet kan ikke gi den ennå: slå på Sofalys avanserte tilgang under Innstillinger › System › Avansert.</string>
     <string name="dns_troque_antes">bytt server før du fjerner denne</string>
     <string name="dns_remover_q">Fjerne %1$s?</string>
     <string name="dns_remover">Fjern</string>
     <string name="dns_nome_opc">Navn (valgfritt)</string>
     <string name="dns_endereco_ex">Adresse, f.eks. dns.example.com</string>
-    <string name="dns_adicionar_tit">Legg til DNS-server</string>
+    <string name="dns_adicionar_tit">Legg til internettserver</string>
     <string name="dns_salvar_usar">Lagre og bruk</string>
     <string name="dns_invalido">Ugyldig adresse. Bruk et navn som dns.example.com (Android godtar ikke et IP-nummer).</string>
     <string name="dns_em_uso">I bruk: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">hjelp andre hjem</string>
     <string name="diag_sofaly_celular">telefon utenfor hjemmet</string>
     <string name="diag_r_sem_wifi">TV-en har ikke Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS svarer ikke: internett ser ut til å være nede</string>
+    <string name="diag_r_dns_fora">oppslag av adresser svarer ikke: internett ser ut til å være nede</string>
     <string name="diag_r_net_fora">internett kommer ikke gjennom (ruter eller leverandør)</string>
-    <string name="diag_r_dns">DNS slår ikke opp navn: apper finner ikke serverne sine</string>
-    <string name="diag_r_net">DNS virker, men internett svarer ikke</string>
+    <string name="diag_r_dns">oppslag av adresser mislykkes: apper finner ikke serverne sine</string>
+    <string name="diag_r_net">oppslag av adresser fungerer, men internett svarer ikke</string>
     <string name="diag_r_vpn">nettverket er ok; bare VPN er nede (apper virker uten den)</string>
     <string name="diag_r_atencao">nettverket virker, med punkter å se på nedenfor</string>
     <string name="diag_r_ok">nettverket er ok. Hvis en app stoppet, se hva som skjedde med den nedenfor</string>
@@ -894,9 +894,9 @@
     <string name="ief_roteador_travado" formatted="true">TV-en er på Wi-Fi, men verken ruteren eller internett svarer%1$s: ruteren kan ha frosset. Å slå ruteren av og på løser det som regel.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi er i orden, men internett kommer ikke gjennom%1$s; det er sannsynligvis leverandøren eller ruteren%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (at VPN-en er på kan også være årsaken)."</string>
-    <string name="ief_dns" formatted="true">Internett virker, men DNS-en%1$s svarer ikke%2$s: apper finner ikke serverne sine. Å bytte DNS til Automatisk løser det.</string>
+    <string name="ief_dns" formatted="true">Internett fungerer, men oppslag av adresser%1$s svarer ikke%2$s: apper finner ikke serverne sine. Å sette internettserveren til Automatisk løser det.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internett og DNS svarer, men Googles testside %1$s: noe underveis (VPN, DNS-blokkering eller et nettverk som ber om innlogging) blokkerer den.</string>
+    <string name="ief_bloqueio" formatted="true">Internett og oppslag av adresser svarer, men Googles testside %1$s: noe på veien (VPN, adresseblokkering eller et nettverk som krever innlogging) blokkerer den.</string>
     <string name="ief_nao_abriu" formatted="true">åpnet ikke</string>
     <string name="ief_codigo_diferente" formatted="true">svarte annerledes (kode %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internett er i orden; bare VPN-en er av (apper virker uten den).%1$s</string>
@@ -906,11 +906,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, og ruteren ser det samme: det er leverandøren</string>
     <string name="ief_lenta_http" formatted="true">testsiden brukte %1$.1f s på å åpne</string>
     <string name="ief_queda_recente" formatted="true">Internett er i orden nå; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Alt i orden: Wi-Fi, internett og DNS svarer.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Alt er bra: Wi-Fi, internett og oppslag av adresser svarer.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Ingen brudd de siste 24 t."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Ingen brudd registrert (TV-en målte bare en del av de siste 24 t)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Ruteren melder et internettproblem, men TV-en surfer normalt.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS mislyktes</string>
+    <string name="ief_caiu_dns" formatted="true">oppslag av adresser mislyktes</string>
     <string name="ief_caiu_internet" formatted="true">internett gikk ned</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (så sluttet TV-en å måle; det er ingen måte å vite når det kom tilbake)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d brudd på 24 t</string>
@@ -930,8 +930,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: frakoblet</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">nettverk: tilkoblet</string>
-    <string name="ief_s_internet" formatted="true">internett uten DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS uten hurtigbuffer: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internett uten oppslag av adresser: %1$s</string>
+    <string name="ief_s_dns" formatted="true">oppslag av adresser uten hurtigbuffer: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">mislyktes</string>
     <string name="ief_s_pagina" formatted="true">testside: %1$s</string>

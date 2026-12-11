@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (it) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">Il nuovo DNS non ha risposto. Tornato al precedente.</string>
+    <string name="dns_voltou_anterior">Il nuovo server non ha risposto. Sono tornato al precedente.</string>
     <string name="teclas_titulo">Prova tasti</string>
     <string name="teclas_instrucao">Premi i tasti del telecomando. Ogni tasto compare qui. HOME esce.</string>
     <string name="teclas_vazio">Ancora nessun tasto.</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">Apre le Opzioni sviluppatore: attiva «Debug wireless» e apri «Accoppia dispositivo con codice di accoppiamento». Sofaly legge il codice da solo.</string>
     <string name="bv_dono">Rendi Sofaly proprietario del dispositivo</string>
     <string name="bv_dono_det">Nasconde app, fissa la HOME e blocca termina o cancella. Google si disattiva per qualche secondo; l’account resta.</string>
-    <string name="extras_DIARIO_DNS">Diario DNS per app (conservato solo sulla TV, 7 giorni)</string>
-    <string name="extras_diario_ver">Mostra il diario DNS di oggi</string>
-    <string name="extras_diario_apagar">Elimina il diario DNS</string>
+    <string name="extras_DIARIO_DNS">Diario degli accessi per app (resta solo sulla TV, 7 giorni)</string>
+    <string name="extras_diario_ver">Vedi il diario degli accessi di oggi</string>
+    <string name="extras_diario_apagar">Cancella il diario degli accessi</string>
     <string name="extras_diario_apagado">Diario eliminato</string>
     <string name="extras_diario_pausado">Android mette in pausa questo diario finché la TV ha un altro profilo utente</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.home
 
 import br.paulo.tvlauncher.BoasVindasActivity
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.LauncherApp
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.VindoDoProjectivyActivity
@@ -31,11 +32,16 @@ internal fun MainActivity.servicosAoAbrir() {
     // pode rodar depois de um recreate, e todos são idempotentes (a HOME nova chama de novo e nada muda).
     val app = applicationContext
     AfterFirstFrame.run(LauncherApp.ADIAR_MS) {
-        PainelWeb.ajustar(app)   // painel no navegador: só abre a porta se estiver ligado e com PIN (ver PainelWeb.kt)
-        br.paulo.tvlauncher.relay.RelayTv.ajustar(app)   // relay: escuta os comandos de fora de casa (só com celular pareado)
-        HistoricoRede.iniciar(app)   // histórico de rede (ver HistoricoRede.kt); idempotente
-        AutoDesligar.iniciar(app)   // desligar sozinha depois de X min sem controle (ver AutoDesligar.kt)
-        AcordarComLg.iniciar(app)   // LG ligou pelo controle dela na entrada do Chromecast: acorda o Chromecast
+        // E fora da thread da tela (11/12/2026): cada um é uma chamada ao sistema (porta, receiver, aviso de rede/som), e
+        // no reboot da v496019 elas somadas seguraram a tela logo depois do 1º quadro, na hora da 1ª fala da leitura do
+        // foco. Todos são @Synchronized ou idempotentes por conta própria.
+        Fundo.rodar("home-servicos") {
+            PainelWeb.ajustar(app)   // painel no navegador: só abre a porta se estiver ligado e com PIN (ver PainelWeb.kt)
+            br.paulo.tvlauncher.relay.RelayTv.ajustar(app)   // relay: escuta os comandos de fora de casa (só com celular pareado)
+            HistoricoRede.iniciar(app)   // histórico de rede (ver HistoricoRede.kt); idempotente
+            AutoDesligar.iniciar(app)   // desligar sozinha depois de X min sem controle (ver AutoDesligar.kt)
+            AcordarComLg.iniciar(app)   // LG ligou pelo controle dela na entrada do Chromecast: acorda o Chromecast
+        }
     }
     // Shell próprio: liga o vigia (Wi-Fi, 10 min) e roda a autocura se faltar alguma permissão (GuardiaoShizuku). Espera o
     // 1º quadro da HOME na abertura a frio (ColdOpenDefer): a autocura conecta ao adb (TLS) e disputava a CPU com o desenho.

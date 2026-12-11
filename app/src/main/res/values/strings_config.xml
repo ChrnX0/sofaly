@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · cleanup lists: %2$d, including your brand</string>
     <string name="fb_titulo">How the TV was before Sofaly</string>
     <string name="fb_conferindo">Checking…</string>
-    <string name="fb_confirmar">Press OK again to show %1$d apps again and put the DNS back. Sofaly stays as the home screen.</string>
+    <string name="fb_confirmar">Press OK again to show %1$d apps again and put the internet server back. Sofaly stays as the home screen.</string>
     <string name="fb_restaurando">Restoring…</string>
     <string name="fb_feito">Done: %1$d back, %2$d couldn’t be changed</string>
     <string name="fb_nada">Nothing changed since %1$s</string>
     <string name="fb_resumo">Since %1$s: %2$d apps hidden by Sofaly.</string>
-    <string name="fb_resumo_dns">Since %1$s: %2$d apps hidden by Sofaly and the DNS changed.</string>
+    <string name="fb_resumo_dns">Since %1$s: %2$d apps hidden by Sofaly and the internet server changed.</string>
     <string name="fb_desfazer">Undo the restore</string>
-    <string name="fb_desfazer_det">Hides those apps again and puts back the DNS from before</string>
+    <string name="fb_desfazer_det">Hides those apps again and puts back the internet server from before</string>
     <string name="cl_mostrar_todos">Show all again</string>
     <string name="cl_mostrar_todos_det">Undoes the cleanup (Google\'s screensaver stays hidden)</string>
     <string name="cl_apps_de_volta">Apps restored: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Pink noise</string>
     <string name="cl_sono_marrom">Brown noise</string>
     <string name="fb_confirmar_apps">Press OK again to show %1$d apps again. Sofaly stays as the home screen.</string>
-    <string name="fb_confirmar_dns">Press OK again to put the DNS back. Sofaly stays as the home screen.</string>
+    <string name="fb_confirmar_dns">Press OK again to put the internet server back. Sofaly stays as the home screen.</string>
 </resources>

@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · listas de limpeza: %2$d, incluindo da sua marca</string>
     <string name="fb_titulo">Como a TV estava antes da Sofaly</string>
     <string name="fb_conferindo">A verificar…</string>
-    <string name="fb_confirmar">Prima OK outra vez para mostrar de novo %1$d apps e repor o DNS. A Sofaly continua como ecrã inicial.</string>
+    <string name="fb_confirmar">Prima OK outra vez para voltar a mostrar %1$d apps e repor o servidor de internet. O Sofaly continua como ecrã inicial.</string>
     <string name="fb_restaurando">A restaurar…</string>
     <string name="fb_feito">Pronto: %1$d voltaram, %2$d não foi possível alterar</string>
     <string name="fb_nada">Nada mudou desde %1$s</string>
     <string name="fb_resumo">Desde %1$s: %2$d apps escondidos pela Sofaly.</string>
-    <string name="fb_resumo_dns">Desde %1$s: %2$d apps escondidos pela Sofaly e o DNS mudou.</string>
+    <string name="fb_resumo_dns">Desde %1$s: %2$d apps escondidas pelo Sofaly e o servidor de internet mudou.</string>
     <string name="fb_desfazer">Anular o restauro</string>
-    <string name="fb_desfazer_det">Esconde essas apps outra vez e repõe o DNS anterior</string>
+    <string name="fb_desfazer_det">Esconde essas apps outra vez e repõe o servidor de internet de antes</string>
     <string name="cl_mostrar_todos">Mostrar todos de volta</string>
     <string name="cl_mostrar_todos_det">Desfaz a limpeza (o protetor do Google continua escondido)</string>
     <string name="cl_apps_de_volta">Apps de volta: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Ruído rosa</string>
     <string name="cl_sono_marrom">Ruído castanho</string>
     <string name="fb_confirmar_apps">Prima OK outra vez para mostrar de novo %1$d apps. A Sofaly continua como ecrã inicial.</string>
-    <string name="fb_confirmar_dns">Prima OK outra vez para repor o DNS. A Sofaly continua como ecrã inicial.</string>
+    <string name="fb_confirmar_dns">Prima OK outra vez para repor o servidor de internet. O Sofaly continua como ecrã inicial.</string>
 </resources>

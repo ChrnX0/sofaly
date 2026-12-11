@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">disconnected</string>
     <string name="cfg_titulo">Settings</string>
     <string name="cfg_diag">Diagnose the TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN and why an app stopped — all at once</string>
+    <string name="cfg_diag_det">Internet, VPN and why an app stopped — all at once</string>
     <string name="cfg_tema_det">Switches to the next look</string>
     <string name="cfg_nunca">Never</string>
     <string name="cfg_min">%1$d min</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlay</string>
     <string name="rec_sobre_sem">without it: notes and PC-free pairing do not show over apps</string>
     <string name="rec_seguras">Secure settings</string>
-    <string name="rec_seguras_sem">without it: no DNS change and no auto-restart of the key service and wireless debugging (only with a PC or Sofaly advanced access)</string>
+    <string name="rec_seguras_sem">without it: no internet server change and no auto-restart of the key service and wireless debugging (only with a PC or Sofaly advanced access)</string>
     <string name="rec_teclas">Key service</string>
     <string name="rec_teclas_sem">without it: HOME may open the Google launcher and the Netflix/YouTube keys are not remapped</string>
     <string name="rec_tudo">nothing missing</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">sunset %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automatic</string>
-    <string name="dns_auto_det">Uses the router DNS and encrypts when it accepts (Android default)</string>
+    <string name="dns_auto_det">Uses the router\'s server and protects the connection when it accepts (Android default)</string>
     <string name="dns_desl">Off</string>
-    <string name="dns_desl_det">Plain DNS, no encryption</string>
+    <string name="dns_desl_det">Regular server, no protection</string>
     <string name="dns_publicos">Public servers</string>
     <string name="dns_meus">My servers</string>
     <string name="dns_adicionar">+  Add server</string>
-    <string name="dns_adicionar_det">DNS-over-TLS address, like dns.example.com</string>
-    <string name="dns_sem_permissao">No permission to change the DNS. The web panel can\'t grant it yet: set up Sofaly advanced access in Settings › System › Advanced.</string>
+    <string name="dns_adicionar_det">Address of a protected server, like dns.example.com</string>
+    <string name="dns_sem_permissao">No permission to change the internet server. The web panel can\'t grant it yet: set up Sofaly advanced access in Settings › System › Advanced.</string>
     <string name="dns_troque_antes">switch servers before removing this one</string>
     <string name="dns_remover_q">Remove %1$s?</string>
     <string name="dns_remover">Remove</string>
     <string name="dns_nome_opc">Name (optional)</string>
     <string name="dns_endereco_ex">Address, e.g. dns.example.com</string>
-    <string name="dns_adicionar_tit">Add DNS server</string>
+    <string name="dns_adicionar_tit">Add internet server</string>
     <string name="dns_salvar_usar">Save and use</string>
     <string name="dns_invalido">Invalid address. Use a name like dns.example.com (Android does not accept an IP number).</string>
     <string name="dns_em_uso">In use: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">help other homes</string>
     <string name="diag_sofaly_celular">phone away from home</string>
     <string name="diag_r_sem_wifi">the TV has no Wi-Fi</string>
-    <string name="diag_r_dns_fora">the DNS does not answer: the internet seems down</string>
+    <string name="diag_r_dns_fora">address lookup does not answer: the internet seems down</string>
     <string name="diag_r_net_fora">the internet is not getting through (router or provider)</string>
-    <string name="diag_r_dns">the DNS does not resolve names: apps cannot find their servers</string>
-    <string name="diag_r_net">the DNS works, but the internet does not answer</string>
+    <string name="diag_r_dns">address lookup fails: apps cannot find their servers</string>
+    <string name="diag_r_net">address lookup works, but the internet does not answer</string>
     <string name="diag_r_vpn">network ok; only the VPN is down (apps work without it)</string>
     <string name="diag_r_atencao">network working, with points of attention below</string>
     <string name="diag_r_ok">network ok. If an app stopped, see what happened to it below</string>
@@ -894,9 +894,9 @@
     <string name="ief_roteador_travado" formatted="true">The TV is on Wi-Fi, but neither the router nor the internet answers%1$s: the router may be frozen. Turning the router off and on usually fixes it.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi is fine, but the internet doesn’t get through%1$s; it is probably the provider or the router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (the VPN being on may also be the cause)."</string>
-    <string name="ief_dns" formatted="true">The internet works, but the DNS%1$s doesn’t answer%2$s: apps can’t find their servers. Switching DNS to Automatic fixes it.</string>
+    <string name="ief_dns" formatted="true">The internet works, but address lookup%1$s doesn’t answer%2$s: apps can’t find their servers. Switching the internet server to Automatic fixes it.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">The internet and DNS answer, but Google’s test page %1$s: something on the way (VPN, DNS blocking or a network asking for a login) is blocking it.</string>
+    <string name="ief_bloqueio" formatted="true">The internet and address lookup answer, but Google’s test page %1$s: something on the way (VPN, address blocking or a network asking for a login) is blocking it.</string>
     <string name="ief_nao_abriu" formatted="true">didn’t open</string>
     <string name="ief_codigo_diferente" formatted="true">answered differently (code %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">The internet is fine; only the VPN is off (apps work without it).%1$s</string>
@@ -906,11 +906,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, and the router sees the same: it is the provider</string>
     <string name="ief_lenta_http" formatted="true">the test page took %1$.1f s to open</string>
     <string name="ief_queda_recente" formatted="true">The internet is fine now; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">All good: Wi-Fi, internet and DNS answer.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">All good: Wi-Fi, internet and address lookup answer.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" No drops in the last 24 h."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" No drops recorded (the TV measured only part of the last 24 h)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (The router reports an internet problem, but the TV browses normally.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS failed</string>
+    <string name="ief_caiu_dns" formatted="true">address lookup failed</string>
     <string name="ief_caiu_internet" formatted="true">the internet went down</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (then the TV stopped measuring; there is no way to know when it came back)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d drops in 24 h</string>
@@ -930,8 +930,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: disconnected</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">network: connected</string>
-    <string name="ief_s_internet" formatted="true">internet without DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS without cache: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet without address lookup: %1$s</string>
+    <string name="ief_s_dns" formatted="true">address lookup without cache: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">failed</string>
     <string name="ief_s_pagina" formatted="true">test page: %1$s</string>

@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · รายการล้างแอป: %2$d รวมถึงแบรนด์ของคุณ</string>
     <string name="fb_titulo">ทีวีเป็นอย่างไรก่อนมี Sofaly</string>
     <string name="fb_conferindo">กำลังตรวจสอบ…</string>
-    <string name="fb_confirmar">กด OK อีกครั้งเพื่อแสดง %1$d แอปอีกครั้งและคืนค่า DNS Sofaly ยังคงเป็นหน้าจอหลัก</string>
+    <string name="fb_confirmar">กด OK อีกครั้งเพื่อแสดงแอป %1$d รายการกลับมาและคืนเซิร์ฟเวอร์อินเทอร์เน็ต Sofaly ยังคงเป็นหน้าจอหลัก</string>
     <string name="fb_restaurando">กำลังคืนค่า…</string>
     <string name="fb_feito">เรียบร้อย: คืนมา %1$d เปลี่ยนไม่ได้ %2$d</string>
     <string name="fb_nada">ไม่มีอะไรเปลี่ยนตั้งแต่ %1$s</string>
     <string name="fb_resumo">ตั้งแต่ %1$s: Sofaly ซ่อนไว้ %2$d แอป</string>
-    <string name="fb_resumo_dns">ตั้งแต่ %1$s: Sofaly ซ่อนไว้ %2$d แอปและเปลี่ยน DNS</string>
+    <string name="fb_resumo_dns">ตั้งแต่ %1$s: Sofaly ซ่อนแอป %2$d รายการ และเซิร์ฟเวอร์อินเทอร์เน็ตเปลี่ยนไป</string>
     <string name="fb_desfazer">ยกเลิกการคืนค่า</string>
-    <string name="fb_desfazer_det">ซ่อนแอปเหล่านั้นอีกครั้งและคืนค่า DNS แบบก่อนหน้า</string>
+    <string name="fb_desfazer_det">ซ่อนแอปเหล่านั้นอีกครั้งและคืนเซิร์ฟเวอร์อินเทอร์เน็ตเดิม</string>
     <string name="cl_mostrar_todos">แสดงทั้งหมดอีกครั้ง</string>
     <string name="cl_mostrar_todos_det">ยกเลิกการล้างแอป (โปรแกรมรักษาหน้าจอของ Google ยังคงซ่อนอยู่)</string>
     <string name="cl_apps_de_volta">คืนค่าแอปแล้ว: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">เสียงสีชมพู</string>
     <string name="cl_sono_marrom">เสียงสีน้ำตาล</string>
     <string name="fb_confirmar_apps">กด OK อีกครั้งเพื่อแสดง %1$d แอปอีกครั้ง Sofaly ยังคงเป็นหน้าจอหลัก</string>
-    <string name="fb_confirmar_dns">กด OK อีกครั้งเพื่อคืนค่า DNS Sofaly ยังคงเป็นหน้าจอหลัก</string>
+    <string name="fb_confirmar_dns">กด OK อีกครั้งเพื่อคืนเซิร์ฟเวอร์อินเทอร์เน็ต Sofaly ยังคงเป็นหน้าจอหลัก</string>
 </resources>

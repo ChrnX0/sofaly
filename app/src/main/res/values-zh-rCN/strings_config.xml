@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · 清理列表：%2$d，包括您的品牌</string>
     <string name="fb_titulo">安装 Sofaly 之前的电视状态</string>
     <string name="fb_conferindo">正在检查…</string>
-    <string name="fb_confirmar">再按一次 OK，重新显示 %1$d 个应用并恢复 DNS。Sofaly 仍作为主屏幕。</string>
+    <string name="fb_confirmar">再按一次确定键，重新显示 %1$d 个应用并恢复互联网服务器。Sofaly 仍是主屏幕。</string>
     <string name="fb_restaurando">正在恢复…</string>
     <string name="fb_feito">完成：恢复了 %1$d 个，%2$d 个无法更改</string>
     <string name="fb_nada">自 %1$s 起没有任何变化</string>
     <string name="fb_resumo">自 %1$s 起：Sofaly 隐藏了 %2$d 个应用。</string>
-    <string name="fb_resumo_dns">自 %1$s 起：Sofaly 隐藏了 %2$d 个应用，DNS 也已更改。</string>
+    <string name="fb_resumo_dns">自 %1$s 起：Sofaly 隐藏了 %2$d 个应用，且互联网服务器已更改。</string>
     <string name="fb_desfazer">撤销恢复</string>
-    <string name="fb_desfazer_det">再次隐藏这些应用，并恢复之前的 DNS</string>
+    <string name="fb_desfazer_det">再次隐藏这些应用，并恢复之前的互联网服务器</string>
     <string name="cl_mostrar_todos">全部重新显示</string>
     <string name="cl_mostrar_todos_det">撤销清理（Google 屏幕保护程序仍保持隐藏）</string>
     <string name="cl_apps_de_volta">已恢复 %1$d 个应用</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">粉红噪声</string>
     <string name="cl_sono_marrom">棕色噪声</string>
     <string name="fb_confirmar_apps">再按一次 OK，重新显示 %1$d 个应用。Sofaly 仍作为主屏幕。</string>
-    <string name="fb_confirmar_dns">再按一次 OK，恢复 DNS。Sofaly 仍作为主屏幕。</string>
+    <string name="fb_confirmar_dns">再按一次确定键，恢复互联网服务器。Sofaly 仍是主屏幕。</string>
 </resources>

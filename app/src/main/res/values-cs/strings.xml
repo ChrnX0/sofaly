@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">odpojeno</string>
     <string name="cfg_titulo">Nastavení</string>
     <string name="cfg_diag">Diagnostika televizoru</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN a proč se aplikace zastavila — vše najednou</string>
+    <string name="cfg_diag_det">Internet, VPN a proč se aplikace zastavila — vše najednou</string>
     <string name="cfg_tema_det">Přepne na další vzhled</string>
     <string name="cfg_nunca">Nikdy</string>
     <string name="cfg_min">%1$d min</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Překrytí</string>
     <string name="rec_sobre_sem">bez toho: poznámky a párování bez PC se nezobrazí přes aplikace</string>
     <string name="rec_seguras">Zabezpečená nastavení</string>
-    <string name="rec_seguras_sem">bez toho: žádná změna DNS a žádný automatický restart služby tlačítek a bezdrátového ladění (jen s PC nebo pokročilým přístupem Sofaly)</string>
+    <string name="rec_seguras_sem">bez toho: nezmění se internetový server a samo se nerestartuje služba kláves a bezdrátové ladění (jen s počítačem nebo pokročilým přístupem Sofaly)</string>
     <string name="rec_teclas">Služba tlačítek</string>
     <string name="rec_teclas_sem">bez toho: HOME může otevřít launcher Google a tlačítka Netflix/YouTube nejsou přemapována</string>
     <string name="rec_tudo">nic nechybí</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">západ slunce %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automaticky</string>
-    <string name="dns_auto_det">Použije DNS routeru a šifruje, když to přijme (výchozí v Androidu)</string>
+    <string name="dns_auto_det">Používá server routeru a chrání spojení, když to dovolí (výchozí v Androidu)</string>
     <string name="dns_desl">Vypnuto</string>
-    <string name="dns_desl_det">Prosté DNS, bez šifrování</string>
+    <string name="dns_desl_det">Běžný server, bez ochrany</string>
     <string name="dns_publicos">Veřejné servery</string>
     <string name="dns_meus">Moje servery</string>
     <string name="dns_adicionar">+  Přidat server</string>
-    <string name="dns_adicionar_det">Adresa DNS-over-TLS, například dns.example.com</string>
-    <string name="dns_sem_permissao">Bez oprávnění ke změně DNS. Webový panel ho zatím nedá: zapněte pokročilý přístup Sofaly v Nastavení › Systém › Pokročilé.</string>
+    <string name="dns_adicionar_det">Adresa chráněného serveru, např. dns.priklad.com</string>
+    <string name="dns_sem_permissao">Chybí oprávnění ke změně internetového serveru. Webový panel ho zatím udělit neumí: zapněte pokročilý přístup Sofaly v Nastavení › Systém › Pokročilé.</string>
     <string name="dns_troque_antes">před odebráním tohoto serveru přepněte na jiný</string>
     <string name="dns_remover_q">Odebrat %1$s?</string>
     <string name="dns_remover">Odebrat</string>
     <string name="dns_nome_opc">Název (volitelný)</string>
     <string name="dns_endereco_ex">Adresa, např. dns.example.com</string>
-    <string name="dns_adicionar_tit">Přidat DNS server</string>
+    <string name="dns_adicionar_tit">Přidat internetový server</string>
     <string name="dns_salvar_usar">Uložit a použít</string>
     <string name="dns_invalido">Neplatná adresa. Použijte název jako dns.example.com (Android nepřijímá IP adresu).</string>
     <string name="dns_em_uso">Používá se: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">pomoc jiným domácnostem</string>
     <string name="diag_sofaly_celular">telefon mimo domov</string>
     <string name="diag_r_sem_wifi">televizor nemá Wi-Fi</string>
-    <string name="diag_r_dns_fora">DNS neodpovídá: zdá se, že internet nefunguje</string>
+    <string name="diag_r_dns_fora">vyhledání adres neodpovídá: internet vypadá nedostupný</string>
     <string name="diag_r_net_fora">internet neprochází (router nebo poskytovatel)</string>
-    <string name="diag_r_dns">DNS nepřekládá názvy: aplikace nenajdou své servery</string>
-    <string name="diag_r_net">DNS funguje, ale internet neodpovídá</string>
+    <string name="diag_r_dns">vyhledání adres selhává: aplikace nenacházejí své servery</string>
+    <string name="diag_r_net">vyhledání adres funguje, ale internet neodpovídá</string>
     <string name="diag_r_vpn">síť v pořádku; jen VPN nefunguje (aplikace fungují i bez ní)</string>
     <string name="diag_r_atencao">síť funguje, s body k pozornosti níže</string>
     <string name="diag_r_ok">síť v pořádku. Pokud se aplikace zastavila, podívejte se níže, co se jí stalo</string>
@@ -897,9 +897,9 @@
     <string name="ief_roteador_travado" formatted="true">Televizor je na Wi-Fi, ale neodpovídá router ani internet%1$s: router možná zamrzl. Vypnutí a zapnutí routeru to obvykle vyřeší.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi je v pořádku, ale internet neprochází%1$s; pravděpodobně jde o poskytovatele nebo router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (příčinou může být i zapnutá VPN)."</string>
-    <string name="ief_dns" formatted="true">Internet funguje, ale DNS%1$s neodpovídá%2$s: aplikace nenajdou své servery. Přepnutí DNS na Automaticky to vyřeší.</string>
+    <string name="ief_dns" formatted="true">Internet funguje, ale vyhledání adres%1$s neodpovídá%2$s: aplikace nenacházejí své servery. Nastavení internetového serveru na Automaticky to opraví.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internet a DNS odpovídají, ale testovací stránka Googlu %1$s: něco po cestě (VPN, blokování DNS nebo síť vyžadující přihlášení) ji blokuje.</string>
+    <string name="ief_bloqueio" formatted="true">Internet i vyhledání adres odpovídají, ale testovací stránka Googlu %1$s: něco na cestě (VPN, blokování adres nebo síť vyžadující přihlášení) ji blokuje.</string>
     <string name="ief_nao_abriu" formatted="true">se neotevřela</string>
     <string name="ief_codigo_diferente" formatted="true">odpověděla jinak (kód %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internet je v pořádku; jen VPN je vypnutá (aplikace fungují i bez ní).%1$s</string>
@@ -909,11 +909,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, a router vidí totéž: jde o poskytovatele</string>
     <string name="ief_lenta_http" formatted="true">otevření testovací stránky trvalo %1$.1f s</string>
     <string name="ief_queda_recente" formatted="true">Internet je teď v pořádku; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Vše v pořádku: Wi-Fi, internet i DNS odpovídají.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Vše v pořádku: Wi-Fi, internet i vyhledání adres odpovídají.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Žádné výpadky za posledních 24 h."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Žádné zaznamenané výpadky (televizor měřil jen část posledních 24 h)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Router hlásí problém s internetem, ale televizor normálně prohlíží.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS selhalo</string>
+    <string name="ief_caiu_dns" formatted="true">vyhledání adres selhalo</string>
     <string name="ief_caiu_internet" formatted="true">internet vypadl</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (pak televizor přestal měřit; nelze zjistit, kdy se vrátil)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d výpadků za 24 h</string>
@@ -933,8 +933,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: odpojeno</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">síť: připojeno</string>
-    <string name="ief_s_internet" formatted="true">internet bez DNS: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS bez mezipaměti: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet bez vyhledání adres: %1$s</string>
+    <string name="ief_s_dns" formatted="true">vyhledání adres bez mezipaměti: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">selhalo</string>
     <string name="ief_s_pagina" formatted="true">testovací stránka: %1$s</string>
