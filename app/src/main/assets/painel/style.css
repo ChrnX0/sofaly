@@ -1859,6 +1859,9 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .so-se-perfil select { min-width: 0; max-width: 100%; }
 .so-se .aviso-curto { flex: 1 1 100%; margin: 0; }
 
+/* O que a Sofy sabe: texto à esquerda, Esquecer à direita; em tela estreita o botão desce */
+.memoria-texto { display: flex; flex-direction: column; gap: 2px; flex: 1 1 200px; min-width: 0; }
+#listaMemoriaSofy .linha-registro.prova { flex-wrap: wrap; justify-content: space-between; }
 /* Agenda da família: três escolhas e o botão numa linha que quebra no celular */
 .agenda-form { flex-wrap: wrap; align-items: center; gap: 8px; }
 .agenda-form select { min-height: 44px; flex: 1 1 160px; }

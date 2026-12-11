@@ -1,5 +1,16 @@
 // Painel em id (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Jangan ganggu saat film: pemberitahuan biasa menunggu dan kembali dalam ringkasan (alarm, bel pintu, dan peringatan keamanan selalu tampil)",
+"O que a Sofy sabe":"Yang Sofy ketahui",
+"O que ela aprendeu sobre esta casa.":"Yang ia pelajari tentang rumah ini.",
+"Quando a TV fica em uso":"Kapan TV dipakai",
+"O normal da rede desta casa":"Jaringan normal rumah ini",
+"Hábitos de cada pessoa":"Kebiasaan tiap orang",
+"O dia normal desta casa":"Hari normal rumah ini",
+"Regras que ela descobriu":"Aturan yang ia temukan",
+"Nada aprendido ainda":"Belum ada",
+"Esquecer tudo":"Lupakan semua",
+"A Sofy recomeça do zero":"Sofy mulai dari nol",
+"Esquecido. A Sofy recomeça a aprender.":"Dilupakan. Sofy belajar lagi.",
 "Agenda da família":"Jadwal keluarga",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"Pada jam yang diatur, TV otomatis beralih ke profil itu. Profil anak menyalakan mode anak dan jam tidur.",
 "Adicionar troca":"Tambah pergantian",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"kesalahan tak terduga",
 "Pular para o conteúdo":"Lewati ke konten"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "$1 jam dalam sehari dipelajari"],
+["^Sinais da rede com valor normal: (\\d+)$", "Nilai normal $1 sinyal jaringan"],
+["^Perfis com hábitos: (\\d+)$", "Kebiasaan $1 profil"],
+["^Dias de histórico: (\\d+)$", "Riwayat $1 hari"],
+["^Regras conferindo as telas: (\\d+)$", "$1 aturan memeriksa layar"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Copot $1 aplikasi?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Sembunyikan $1 aplikasi?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Tampilkan $1 aplikasi?"],

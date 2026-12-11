@@ -1,5 +1,16 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"ห้ามรบกวนระหว่างดูหนัง: การแจ้งเตือนทั่วไปจะรอและกลับมาเป็นสรุป (นาฬิกาปลุก กริ่งประตู และการแจ้งเตือนความปลอดภัยจะแสดงเสมอ)",
+"O que a Sofy sabe":"สิ่งที่ Sofy รู้",
+"O que ela aprendeu sobre esta casa.":"สิ่งที่เธอเรียนรู้เกี่ยวกับบ้านนี้",
+"Quando a TV fica em uso":"เวลาที่ใช้ทีวี",
+"O normal da rede desta casa":"เครือข่ายปกติของบ้าน",
+"Hábitos de cada pessoa":"นิสัยของแต่ละคน",
+"O dia normal desta casa":"วันปกติของบ้าน",
+"Regras que ela descobriu":"กฎที่เธอค้นพบ",
+"Nada aprendido ainda":"ยังไม่ได้เรียนรู้",
+"Esquecer tudo":"ลืมทั้งหมด",
+"A Sofy recomeça do zero":"Sofy เริ่มใหม่จากศูนย์",
+"Esquecido. A Sofy recomeça a aprender.":"ลืมแล้ว Sofy เริ่มเรียนใหม่",
 "Agenda da família":"ตารางเวลาครอบครัว",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"เมื่อถึงเวลาที่ตั้งไว้ ทีวีจะเปลี่ยนไปใช้โปรไฟล์นั้นเอง โปรไฟล์เด็กจะเปิดโหมดเด็กและเวลาเข้านอน",
 "Adicionar troca":"เพิ่มการเปลี่ยน",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"ข้อผิดพลาดที่ไม่คาดคิด",
 "Pular para o conteúdo":"ข้ามไปยังเนื้อหา"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "เรียนรู้แล้ว $1 ชั่วโมงของวัน"],
+["^Sinais da rede com valor normal: (\\d+)$", "ค่าปกติของสัญญาณเครือข่าย $1 รายการ"],
+["^Perfis com hábitos: (\\d+)$", "นิสัยของ $1 โปรไฟล์"],
+["^Dias de histórico: (\\d+)$", "ประวัติ $1 วัน"],
+["^Regras conferindo as telas: (\\d+)$", "กฎ $1 ข้อที่ตรวจหน้าจอ"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","ถอนการติดตั้งแอป $1 รายการหรือไม่"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","ซ่อนแอป $1 รายการหรือไม่"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","แสดงแอป $1 รายการหรือไม่"],

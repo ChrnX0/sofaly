@@ -1,5 +1,16 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nerušit během filmu: běžná upozornění počkají a vrátí se v souhrnu (budík, zvonek a bezpečnostní upozornění se zobrazí vždy)",
+"O que a Sofy sabe":"Co Sofy ví",
+"O que ela aprendeu sobre esta casa.":"Co se naučila o této domácnosti.",
+"Quando a TV fica em uso":"Kdy se televize používá",
+"O normal da rede desta casa":"Normální síť této domácnosti",
+"Hábitos de cada pessoa":"Zvyky každého",
+"O dia normal desta casa":"Normální den této domácnosti",
+"Regras que ela descobriu":"Pravidla, která objevila",
+"Nada aprendido ainda":"Zatím nic",
+"Esquecer tudo":"Zapomenout vše",
+"A Sofy recomeça do zero":"Sofy začne od nuly",
+"Esquecido. A Sofy recomeça a aprender.":"Zapomenuto. Sofy se učí znovu.",
 "Agenda da família":"Rodinný rozvrh",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"V nastavený čas se televizor sám přepne na daný profil. Dětský profil zapne dětský režim a večerku.",
 "Adicionar troca":"Přidat přepnutí",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"neočekávaná chyba",
 "Pular para o conteúdo":"Přeskočit na obsah"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Naučené hodiny dne: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "Normální hodnoty síťových signálů: $1"],
+["^Perfis com hábitos: (\\d+)$", "Zvyky profilů: $1"],
+["^Dias de histórico: (\\d+)$", "Dny historie: $1"],
+["^Regras conferindo as telas: (\\d+)$", "Pravidla kontrolující obrazovky: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstalovat aplikace ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skrýt aplikace ($1)?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Zobrazit aplikace ($1)?"],

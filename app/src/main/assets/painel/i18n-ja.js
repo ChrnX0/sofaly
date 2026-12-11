@@ -1,5 +1,16 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"映画の間は通知を控える：通常の通知は待機し、あとでまとめて表示されます（アラーム、ドアベル、防犯アラートは常に表示）",
+"O que a Sofy sabe":"Sofy が知っていること",
+"O que ela aprendeu sobre esta casa.":"この家について学んだこと。",
+"Quando a TV fica em uso":"テレビを使う時間",
+"O normal da rede desta casa":"この家のふだんのネットワーク",
+"Hábitos de cada pessoa":"一人ひとりの習慣",
+"O dia normal desta casa":"この家のふだんの一日",
+"Regras que ela descobriu":"見つけたルール",
+"Nada aprendido ainda":"まだ何も学んでいません",
+"Esquecer tudo":"すべて忘れる",
+"A Sofy recomeça do zero":"Sofy は最初から学び直します",
+"Esquecido. A Sofy recomeça a aprender.":"忘れました。Sofy は学び直します。",
 "Agenda da família":"家族のスケジュール",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"決めた時刻に、テレビが自動でそのプロフィールに切り替わります。子どものプロフィールではキッズモードと就寝時間がオンになります。",
 "Adicionar troca":"切り替えを追加",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"予期しないエラー",
 "Pular para o conteúdo":"本文へスキップ"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "1日のうち $1 時間を学習"],
+["^Sinais da rede com valor normal: (\\d+)$", "$1 個のネットワーク信号のふだんの値"],
+["^Perfis com hábitos: (\\d+)$", "$1 人のプロフィールの習慣"],
+["^Dias de histórico: (\\d+)$", "$1 日分の記録"],
+["^Regras conferindo as telas: (\\d+)$", "画面を確認するルール $1 個"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 個のアプリをアンインストールしますか？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 個のアプリを非表示にしますか？"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","$1 個のアプリを表示しますか？"],

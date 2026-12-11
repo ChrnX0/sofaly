@@ -1,5 +1,16 @@
 // Painel em el (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Μην ενοχλείτε κατά τις ταινίες: οι συνηθισμένες ειδοποιήσεις περιμένουν και επιστρέφουν σε σύνοψη (το ξυπνητήρι, το κουδούνι και οι ειδοποιήσεις ασφαλείας εμφανίζονται πάντα)",
+"O que a Sofy sabe":"Τι ξέρει η Sofy",
+"O que ela aprendeu sobre esta casa.":"Τι έμαθε για το σπίτι.",
+"Quando a TV fica em uso":"Πότε χρησιμοποιείται η TV",
+"O normal da rede desta casa":"Το κανονικό δίκτυο του σπιτιού",
+"Hábitos de cada pessoa":"Συνήθειες του καθενός",
+"O dia normal desta casa":"Η κανονική μέρα του σπιτιού",
+"Regras que ela descobriu":"Κανόνες που ανακάλυψε",
+"Nada aprendido ainda":"Τίποτα ακόμη",
+"Esquecer tudo":"Ξέχασέ τα όλα",
+"A Sofy recomeça do zero":"Η Sofy ξεκινά από το μηδέν",
+"Esquecido. A Sofy recomeça a aprender.":"Ξεχάστηκε. Η Sofy μαθαίνει ξανά.",
 "Agenda da família":"Οικογενειακό πρόγραμμα",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"Στην ορισμένη ώρα, η τηλεόραση αλλάζει μόνη της σε εκείνο το προφίλ. Ένα παιδικό προφίλ ενεργοποιεί την παιδική λειτουργία και την ώρα ύπνου.",
 "Adicionar troca":"Προσθήκη αλλαγής",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"μη αναμενόμενο σφάλμα",
 "Pular para o conteúdo":"Μετάβαση στο περιεχόμενο"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Ώρες της μέρας που έμαθε: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "Σήματα δικτύου με κανονική τιμή: $1"],
+["^Perfis com hábitos: (\\d+)$", "Προφίλ με συνήθειες: $1"],
+["^Dias de histórico: (\\d+)$", "Μέρες ιστορικού: $1"],
+["^Regras conferindo as telas: (\\d+)$", "Κανόνες που ελέγχουν τις οθόνες: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Απεγκατάσταση $1 εφαρμογών;"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Απόκρυψη $1 εφαρμογών;"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Εμφάνιση $1 εφαρμογών;"],

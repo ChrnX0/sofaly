@@ -1,5 +1,16 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"عدم الإزعاج أثناء الأفلام: الإشعارات العادية تنتظر وتعود في ملخص (المنبّه والجرس وتنبيهات الأمان تظهر دائمًا)",
+"O que a Sofy sabe":"ما تعرفه Sofy",
+"O que ela aprendeu sobre esta casa.":"ما تعلّمته عن هذا البيت.",
+"Quando a TV fica em uso":"متى يُستخدم التلفزيون",
+"O normal da rede desta casa":"الشبكة المعتادة لهذا البيت",
+"Hábitos de cada pessoa":"عادات كل شخص",
+"O dia normal desta casa":"اليوم المعتاد لهذا البيت",
+"Regras que ela descobriu":"قواعد اكتشفتها",
+"Nada aprendido ainda":"لم تتعلّم شيئًا بعد",
+"Esquecer tudo":"انسَ كل شيء",
+"A Sofy recomeça do zero":"تبدأ Sofy من الصفر",
+"Esquecido. A Sofy recomeça a aprender.":"تم النسيان. تتعلّم Sofy من جديد.",
 "Agenda da família":"جدول العائلة",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"في الوقت المحدد ينتقل التلفاز تلقائيًا إلى ذلك الملف. ملف الطفل يشغّل وضع الأطفال ووقت النوم.",
 "Adicionar troca":"إضافة تبديل",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"خطأ غير متوقع",
 "Pular para o conteúdo":"تخطَّ إلى المحتوى"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "ساعات اليوم المتعلَّمة: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "القيم المعتادة لـ $1 من إشارات الشبكة"],
+["^Perfis com hábitos: (\\d+)$", "عادات $1 من الملفات"],
+["^Dias de histórico: (\\d+)$", "أيام السجل: $1"],
+["^Regras conferindo as telas: (\\d+)$", "قواعد تفحص الشاشات: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","إلغاء تثبيت $1 تطبيق؟"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","إخفاء $1 تطبيق؟"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","إظهار $1 تطبيق؟"],

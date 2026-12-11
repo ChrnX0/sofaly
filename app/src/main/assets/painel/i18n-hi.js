@@ -1,5 +1,16 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"फ़िल्म के दौरान परेशान न करें: सामान्य सूचनाएँ रुकी रहती हैं और सारांश में लौटती हैं (अलार्म, डोरबेल और सुरक्षा अलर्ट हमेशा दिखते हैं)",
+"O que a Sofy sabe":"Sofy क्या जानती है",
+"O que ela aprendeu sobre esta casa.":"इस घर के बारे में उसने क्या सीखा।",
+"Quando a TV fica em uso":"टीवी कब चलता है",
+"O normal da rede desta casa":"इस घर का सामान्य नेटवर्क",
+"Hábitos de cada pessoa":"हर व्यक्ति की आदतें",
+"O dia normal desta casa":"इस घर का सामान्य दिन",
+"Regras que ela descobriu":"उसके खोजे नियम",
+"Nada aprendido ainda":"अभी कुछ नहीं सीखा",
+"Esquecer tudo":"सब भूल जाएं",
+"A Sofy recomeça do zero":"Sofy शुरू से सीखेगी",
+"Esquecido. A Sofy recomeça a aprender.":"भुला दिया। Sofy फिर से सीख रही है।",
 "Agenda da família":"परिवार का कार्यक्रम",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"तय समय पर टीवी अपने-आप उस प्रोफ़ाइल पर चला जाता है। बच्चे की प्रोफ़ाइल बच्चों का मोड और सोने का समय चालू करती है।",
 "Adicionar troca":"बदलाव जोड़ें",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"अनपेक्षित त्रुटि",
 "Pular para o conteúdo":"सामग्री पर जाएँ"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "दिन के $1 घंटे सीखे"],
+["^Sinais da rede com valor normal: (\\d+)$", "$1 नेटवर्क संकेतों के सामान्य मान"],
+["^Perfis com hábitos: (\\d+)$", "$1 प्रोफ़ाइल की आदतें"],
+["^Dias de histórico: (\\d+)$", "$1 दिनों का इतिहास"],
+["^Regras conferindo as telas: (\\d+)$", "स्क्रीन जांचते $1 नियम"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 ऐप अनइंस्टॉल करें?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 ऐप छिपाएँ?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","$1 ऐप दिखाएँ?"],

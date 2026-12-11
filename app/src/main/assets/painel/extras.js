@@ -1030,6 +1030,45 @@ function desenharIcones(r) {
   }
 }
 
+// O que a Sofy sabe (as mesmas 5 memórias da tela da TV). Cada linha: o que é, quanto ela já sabe e Esquecer (pede o PIN).
+const MEMORIAS_SOFY = {
+  use: ['Quando a TV fica em uso', 'Horas do dia aprendidas: '],
+  network: ['O normal da rede desta casa', 'Sinais da rede com valor normal: '],
+  people: ['Hábitos de cada pessoa', 'Perfis com hábitos: '],
+  home: ['O dia normal desta casa', 'Dias de histórico: '],
+  rules: ['Regras que ela descobriu', 'Regras conferindo as telas: '],
+};
+function desenharMemoriaSofy(r) {
+  const lista = $('listaMemoriaSofy');
+  lista.replaceChildren();
+  for (const m of r.items || []) {
+    const nomes = MEMORIAS_SOFY[m.id]; if (!nomes) continue;
+    const linha = document.createElement('div'); linha.className = 'linha-registro prova';
+    const texto = document.createElement('div'); texto.className = 'memoria-texto';
+    const titulo = document.createElement('strong'); titulo.textContent = nomes[0];
+    const det = document.createElement('span'); det.className = 'quando';
+    // A frase inteira de uma vez (com o número): o tradutor troca pelo modelo da língua.
+    det.textContent = m.count > 0 ? nomes[1] + m.count : 'Nada aprendido ainda';
+    texto.append(titulo, det);
+    const tirar = document.createElement('button'); tirar.type = 'button'; tirar.className = 'botao-secundario'; tirar.textContent = 'Esquecer';
+    tirar.setAttribute('aria-label', 'Esquecer');
+    tirar.disabled = !(m.count > 0);
+    tirar.addEventListener('click', () => esquecerMemoriaSofy(m.id, 'Esquecer', nomes[0]));
+    linha.append(texto, tirar);
+    lista.append(linha);
+  }
+}
+async function esquecerMemoriaSofy(id, titulo, texto) {
+  try {
+    const r = await comPin(titulo, texto, 'Esquecer', () => chamar('POST', '/api/sofy/memory/forget', { id }));
+    if (r) { desenharMemoriaSofy(r); mostrar($('statusMemoriaSofy'), 'Esquecido. A Sofy recomeça a aprender.'); }
+  } catch (e) { mostrar($('statusMemoriaSofy'), textoErro(e)); }
+}
+async function carregarMemoriaSofy() {
+  try { desenharMemoriaSofy(await chamar('GET', '/api/sofy/memory')); } catch (e) { mostrar($('statusMemoriaSofy'), textoErro(e)); }
+}
+$('btnEsquecerTudoSofy').addEventListener('click', () => esquecerMemoriaSofy('all', 'Esquecer tudo', 'A Sofy recomeça do zero'));
+document.addEventListener('aba', (ev) => { if (ev.detail === 'sofy') carregarMemoriaSofy(); });
 // Agenda da família (mesmo dado da tela da TV): a TV troca de perfil no horário. Gravar pede o PIN, como na TV (PIN dos pais).
 let agendaFamilia = { entradas: [], perfis: [], max: 12 };
 const NOMES_DIAS_AGENDA = { 127: 'Todos os dias', 62: 'Segunda a sexta', 65: 'Sábado e domingo' };

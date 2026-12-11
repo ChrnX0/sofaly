@@ -1,5 +1,16 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
+"O que a Sofy sabe":"Sofy biết gì",
+"O que ela aprendeu sobre esta casa.":"Những gì cô ấy học về ngôi nhà.",
+"Quando a TV fica em uso":"Khi nào TV được dùng",
+"O normal da rede desta casa":"Mạng bình thường của nhà",
+"Hábitos de cada pessoa":"Thói quen của từng người",
+"O dia normal desta casa":"Ngày bình thường của nhà",
+"Regras que ela descobriu":"Quy tắc cô ấy tìm ra",
+"Nada aprendido ainda":"Chưa học gì",
+"Esquecer tudo":"Quên tất cả",
+"A Sofy recomeça do zero":"Sofy bắt đầu lại",
+"Esquecido. A Sofy recomeça a aprender.":"Đã quên. Sofy học lại.",
 "Agenda da família":"Lịch gia đình",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"Đến giờ đã đặt, TV tự chuyển sang hồ sơ đó. Hồ sơ trẻ em sẽ bật chế độ trẻ em và giờ đi ngủ.",
 "Adicionar troca":"Thêm lần chuyển",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"lỗi không mong muốn",
 "Pular para o conteúdo":"Chuyển đến nội dung"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Đã học $1 giờ trong ngày"],
+["^Sinais da rede com valor normal: (\\d+)$", "Giá trị bình thường của $1 tín hiệu mạng"],
+["^Perfis com hábitos: (\\d+)$", "Thói quen của $1 hồ sơ"],
+["^Dias de histórico: (\\d+)$", "$1 ngày lịch sử"],
+["^Regras conferindo as telas: (\\d+)$", "$1 quy tắc kiểm tra màn hình"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Gỡ cài đặt $1 ứng dụng?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ẩn $1 ứng dụng?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Hiện $1 ứng dụng?"],

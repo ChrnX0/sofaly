@@ -1,5 +1,16 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не турбувати під час фільмів: звичайні сповіщення чекають і повертаються підсумком (будильник, дверний дзвінок і сповіщення безпеки показуються завжди)",
+"O que a Sofy sabe":"Що знає Sofy",
+"O que ela aprendeu sobre esta casa.":"Що вона дізналася про цей дім.",
+"Quando a TV fica em uso":"Коли дивляться телевізор",
+"O normal da rede desta casa":"Звичайна мережа цього дому",
+"Hábitos de cada pessoa":"Звички кожного",
+"O dia normal desta casa":"Звичайний день цього дому",
+"Regras que ela descobriu":"Знайдені нею правила",
+"Nada aprendido ainda":"Поки нічого",
+"Esquecer tudo":"Забути все",
+"A Sofy recomeça do zero":"Sofy почне з нуля",
+"Esquecido. A Sofy recomeça a aprender.":"Забуто. Sofy вчиться знову.",
 "Agenda da família":"Сімейний розклад",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"У заданий час телевізор сам перемикається на цей профіль. Дитячий профіль вмикає дитячий режим і час сну.",
 "Adicionar troca":"Додати перемикання",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"непередбачена помилка",
 "Pular para o conteúdo":"Перейти до вмісту"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Вивчено годин доби: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "Звичайні значення мережевих сигналів: $1"],
+["^Perfis com hábitos: (\\d+)$", "Звички профілів: $1"],
+["^Dias de histórico: (\\d+)$", "Днів історії: $1"],
+["^Regras conferindo as telas: (\\d+)$", "Правил перевіряють екрани: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Видалити застосунки ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Приховати застосунки ($1)?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Показати застосунки ($1)?"],

@@ -1,5 +1,16 @@
 // Painel em nl (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Niet storen tijdens films: gewone meldingen wachten en komen terug in een samenvatting (wekker, deurbel en veiligheidsmeldingen verschijnen altijd)",
+"O que a Sofy sabe":"Wat Sofy weet",
+"O que ela aprendeu sobre esta casa.":"Wat ze over dit huis leerde.",
+"Quando a TV fica em uso":"Wanneer de tv aanstaat",
+"O normal da rede desta casa":"Het normale netwerk van dit huis",
+"Hábitos de cada pessoa":"Gewoontes van iedereen",
+"O dia normal desta casa":"De normale dag van dit huis",
+"Regras que ela descobriu":"Regels die ze ontdekte",
+"Nada aprendido ainda":"Nog niets geleerd",
+"Esquecer tudo":"Alles vergeten",
+"A Sofy recomeça do zero":"Sofy begint opnieuw",
+"Esquecido. A Sofy recomeça a aprender.":"Vergeten. Sofy leert opnieuw.",
 "Agenda da família":"Gezinsrooster",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"Op het ingestelde tijdstip wisselt de tv vanzelf naar dat profiel. Een kinderprofiel zet de kindermodus en bedtijd aan.",
 "Adicionar troca":"Een wissel toevoegen",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"onverwachte fout",
 "Pular para o conteúdo":"Naar de inhoud"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Geleerde uren van de dag: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "Netwerksignalen met normale waarde: $1"],
+["^Perfis com hábitos: (\\d+)$", "Profielen met gewoontes: $1"],
+["^Dias de histórico: (\\d+)$", "Dagen geschiedenis: $1"],
+["^Regras conferindo as telas: (\\d+)$", "Regels die schermen controleren: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 app(s) verwijderen?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 app(s) verbergen?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","$1 app(s) tonen?"],

@@ -305,6 +305,9 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "GET" -> return sofyAiEstado()
             "POST" -> return sofyAiMudar(req, ip)
         }
+        // O que a Sofy aprendeu da casa (as 5 memórias da tela da TV): ler e esquecer (PIN).
+        "/api/sofy/memory" -> if (req.metodo == "GET") return sofyMemoryState()
+        "/api/sofy/memory/forget" -> if (req.metodo == "POST") return sofyMemoryForget(req, token, ip)
         "/api/saude/liberar" -> if (req.metodo == "POST") return liberarMemoria(ip)
         // Fotos do protetor de tela (FotosProtetor.kt): pasta privada do launcher, só imagens.
         "/api/fotos" -> if (req.metodo == "GET") return fotosProtetor()

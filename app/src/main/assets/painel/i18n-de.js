@@ -1,5 +1,16 @@
 // Painel em de (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nicht stören bei Filmen: gewöhnliche Hinweise warten und kommen als Zusammenfassung zurück (Wecker, Klingel und Sicherheitsmeldungen erscheinen immer)",
+"O que a Sofy sabe":"Was Sofy weiß",
+"O que ela aprendeu sobre esta casa.":"Was sie über dieses Zuhause gelernt hat.",
+"Quando a TV fica em uso":"Wann der Fernseher läuft",
+"O normal da rede desta casa":"Das normale Netz dieses Zuhauses",
+"Hábitos de cada pessoa":"Gewohnheiten jeder Person",
+"O dia normal desta casa":"Der normale Tag dieses Zuhauses",
+"Regras que ela descobriu":"Regeln, die sie entdeckt hat",
+"Nada aprendido ainda":"Noch nichts gelernt",
+"Esquecer tudo":"Alles vergessen",
+"A Sofy recomeça do zero":"Sofy fängt bei null an",
+"Esquecido. A Sofy recomeça a aprender.":"Vergessen. Sofy lernt neu.",
 "Agenda da família":"Familienplan",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"Zur festgelegten Zeit wechselt der Fernseher von selbst zu diesem Profil. Ein Kinderprofil schaltet Kindermodus und Schlafenszeit ein.",
 "Adicionar troca":"Wechsel hinzufügen",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"unerwarteter Fehler",
 "Pular para o conteúdo":"Zum Inhalt springen"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Gelernte Stunden des Tages: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "Netzsignale mit Normalwert: $1"],
+["^Perfis com hábitos: (\\d+)$", "Profile mit Gewohnheiten: $1"],
+["^Dias de histórico: (\\d+)$", "Tage Verlauf: $1"],
+["^Regras conferindo as telas: (\\d+)$", "Regeln, die Bildschirme prüfen: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 App(s) deinstallieren?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 App(s) ausblenden?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","$1 App(s) anzeigen?"],

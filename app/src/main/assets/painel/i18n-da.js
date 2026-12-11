@@ -1,5 +1,16 @@
 // Painel em da (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Forstyr ikke under film: almindelige beskeder venter og kommer tilbage i en oversigt (alarm, dørklokke og sikkerhedsadvarsler vises altid)",
+"O que a Sofy sabe":"Hvad Sofy ved",
+"O que ela aprendeu sobre esta casa.":"Hvad hun har lært om hjemmet.",
+"Quando a TV fica em uso":"Hvornår tv’et bruges",
+"O normal da rede desta casa":"Hjemmets normale netværk",
+"Hábitos de cada pessoa":"Hver persons vaner",
+"O dia normal desta casa":"Hjemmets normale dag",
+"Regras que ela descobriu":"Regler hun har fundet",
+"Nada aprendido ainda":"Intet lært endnu",
+"Esquecer tudo":"Glem alt",
+"A Sofy recomeça do zero":"Sofy starter forfra",
+"Esquecido. A Sofy recomeça a aprender.":"Glemt. Sofy lærer igen.",
 "Agenda da família":"Familieskema",
 "No horário marcado, a TV troca sozinha para o perfil. Perfil de criança liga o modo infantil e a hora de dormir.":"På det fastsatte tidspunkt skifter tv'et selv til den profil. En børneprofil slår børnetilstand og sengetid til.",
 "Adicionar troca":"Tilføj et skift",
@@ -2540,6 +2551,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"uventet fejl",
 "Pular para o conteúdo":"Gå til indhold"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Lærte timer af døgnet: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "Netværkssignaler med normalværdi: $1"],
+["^Perfis com hábitos: (\\d+)$", "Profiler med vaner: $1"],
+["^Dias de histórico: (\\d+)$", "Dage med historik: $1"],
+["^Regras conferindo as telas: (\\d+)$", "Regler der tjekker skærmene: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Afinstaller $1 app(s)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skjul $1 app(s)?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Vis $1 app(s)?"],
