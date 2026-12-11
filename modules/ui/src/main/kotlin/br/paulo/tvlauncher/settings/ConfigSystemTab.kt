@@ -64,10 +64,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     c.addView(linha(getString(R.string.rec_titulo), getString(R.string.rec_cfg_det), seta = true) {
         startActivity(Intent(this, ReceitasActivity::class.java))
     }, lp())
-    // Placar de promessas (elevação 2.1): os 7 pilares com número medido nesta TV, alvo e data.
-    c.addView(linha(getString(R.string.elv_placar_titulo), getString(R.string.elv_placar_det), seta = true) {
-        startActivity(TvScreens.intent(this, TvScreens.SCOREBOARD))
-    }, lp())
+    // Placar de promessas: foi para Extras › Ferramentas (11/12/2026, vieses fase 2).
     // Diagnóstico de 1 botão (04/11/2026): o 1º da aba, para ser o OK mais rápido quando "o app parou".
     c.addView(linha(getString(R.string.cfg_diag), getString(R.string.cfg_diag_det), seta = true) {
         startActivity(Intent(this, DiagnosticoActivity::class.java))
