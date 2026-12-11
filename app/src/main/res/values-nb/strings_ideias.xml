@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">Den nye DNS-en svarte ikke. Byttet tilbake til den forrige.</string>
+    <string name="dns_voltou_anterior">Den nye serveren svarte ikke. Jeg gikk tilbake til den forrige.</string>
     <string name="teclas_titulo">Tastetester</string>
     <string name="teclas_instrucao">Trykk på fjernkontrollens knapper. Hver tast vises her. HOME avslutter.</string>
     <string name="teclas_vazio">Ingen taster ennå.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Åpner Utvikleralternativer: slå på \"Trådløs feilsøking\" og åpne \"Par enheten med en paringskode\". Sofaly leser koden selv.</string>
     <string name="bv_dono">Gjør Sofaly til enhetens eier</string>
     <string name="bv_dono_det">Skjuler apper, fester HOME og blokkerer stopp eller tømming. Google slås av i noen sekunder; kontoen blir.</string>
-    <string name="extras_DIARIO_DNS">DNS-dagbok per app (lagres bare på TV-en, 7 dager)</string>
-    <string name="extras_diario_ver">Vis dagens DNS-dagbok</string>
-    <string name="extras_diario_apagar">Slett DNS-dagboken</string>
+    <string name="extras_DIARIO_DNS">Tilgangslogg per app (blir bare på TV-en, 7 dager)</string>
+    <string name="extras_diario_ver">Vis dagens tilgangslogg</string>
+    <string name="extras_diario_apagar">Slett tilgangsloggen</string>
     <string name="extras_diario_apagado">Dagboken er slettet</string>
     <string name="extras_diario_pausado">Android setter denne dagboken på pause så lenge TV-en har en annen brukerprofil</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

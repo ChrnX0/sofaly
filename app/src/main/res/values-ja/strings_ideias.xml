@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (ja) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">新しい DNS が応答しませんでした。前の DNS に戻しました。</string>
+    <string name="dns_voltou_anterior">新しいサーバーが応答しませんでした。前のサーバーに戻しました。</string>
     <string name="teclas_titulo">キーテスター</string>
     <string name="teclas_instrucao">リモコンのボタンを押してください。各キーがここに表示されます。HOME で終了。</string>
     <string name="teclas_vazio">まだキーはありません。</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">開発者向けオプションを開きます:「ワイヤレス デバッグ」をオンにし、「ペア設定コードによるデバイスのペア設定」を開いてください。Sofalyがコードを自動で読み取ります。</string>
     <string name="bv_dono">Sofalyをデバイスオーナーにする</string>
     <string name="bv_dono_det">アプリを隠し、HOME を固定し、停止や消去をブロックします。Google は数秒間オフになりますが、アカウントは残ります。</string>
-    <string name="extras_DIARIO_DNS">アプリごとの DNS 日誌（TV にのみ保存、7 日間）</string>
-    <string name="extras_diario_ver">今日の DNS 日誌を表示</string>
-    <string name="extras_diario_apagar">DNS 日誌を削除</string>
+    <string name="extras_DIARIO_DNS">アプリごとのアクセス履歴（テレビ内だけに保存、7日間）</string>
+    <string name="extras_diario_ver">今日のアクセス履歴を見る</string>
+    <string name="extras_diario_apagar">アクセス履歴を削除</string>
     <string name="extras_diario_apagado">日誌を削除しました</string>
     <string name="extras_diario_pausado">テレビに別のユーザープロファイルがある間、Android はこの記録を一時停止します</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

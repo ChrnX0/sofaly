@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (zh-rCN) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">新 DNS 无响应。已切回之前的 DNS。</string>
+    <string name="dns_voltou_anterior">新服务器没有响应，已切换回之前的服务器。</string>
     <string name="teclas_titulo">按键测试器</string>
     <string name="teclas_instrucao">按遥控器上的按钮。每个按键都会显示在这里。按主屏幕键退出。</string>
     <string name="teclas_vazio">还没有按键。</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">打开开发者选项：开启“无线调试”并打开“使用配对码配对设备”。Sofaly会自动读取代码。</string>
     <string name="bv_dono">将Sofaly设为设备所有者</string>
     <string name="bv_dono_det">隐藏应用、固定主屏幕并阻止停止或清除。Google 会关闭几秒钟；账号会保留。</string>
-    <string name="extras_DIARIO_DNS">按应用记录 DNS 日志（仅保存在电视上，7 天）</string>
-    <string name="extras_diario_ver">查看今天的 DNS 日志</string>
-    <string name="extras_diario_apagar">删除 DNS 日志</string>
+    <string name="extras_DIARIO_DNS">按应用的访问记录（仅保存在电视上，7 天）</string>
+    <string name="extras_diario_ver">查看今天的访问记录</string>
+    <string name="extras_diario_apagar">删除访问记录</string>
     <string name="extras_diario_apagado">日志已删除</string>
     <string name="extras_diario_pausado">只要电视上还有其他用户资料，Android 就会暂停此日志</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

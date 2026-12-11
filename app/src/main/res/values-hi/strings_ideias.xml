@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (hi) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">नए DNS ने जवाब नहीं दिया। पिछले पर लौटाया।</string>
+    <string name="dns_voltou_anterior">नया सर्वर जवाब नहीं दे रहा था। मैं पिछले सर्वर पर लौट आया।</string>
     <string name="teclas_titulo">कुंजी परीक्षक</string>
     <string name="teclas_instrucao">रिमोट के बटन दबाएँ। हर कुंजी यहाँ दिखती है। HOME से बाहर।</string>
     <string name="teclas_vazio">अभी कोई कुंजी नहीं।</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">डेवलपर विकल्प खोलता है: “वायरलेस डीबगिंग” चालू करें और “पेयरिंग कोड से डिवाइस पेयर करें” खोलें। Sofaly कोड खुद पढ़ता है।</string>
     <string name="bv_dono">Sofaly को डिवाइस ओनर बनाएँ</string>
     <string name="bv_dono_det">ऐप छिपाता है, HOME स्थिर करता है और रोकना या साफ़ करना ब्लॉक करता है। Google कुछ सेकंड बंद रहता है; खाता बना रहता है।</string>
-    <string name="extras_DIARIO_DNS">हर ऐप की DNS डायरी (सिर्फ़ TV पर, 7 दिन)</string>
-    <string name="extras_diario_ver">आज की DNS डायरी दिखाएँ</string>
-    <string name="extras_diario_apagar">DNS डायरी हटाएँ</string>
+    <string name="extras_DIARIO_DNS">ऐप के अनुसार एक्सेस लॉग (सिर्फ़ टीवी में रहता है, 7 दिन)</string>
+    <string name="extras_diario_ver">आज का एक्सेस लॉग देखें</string>
+    <string name="extras_diario_apagar">एक्सेस लॉग हटाएँ</string>
     <string name="extras_diario_apagado">डायरी हटाई गई</string>
     <string name="extras_diario_pausado">जब तक टीवी पर कोई दूसरी उपयोगकर्ता प्रोफ़ाइल है, Android यह डायरी रोक देता है</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

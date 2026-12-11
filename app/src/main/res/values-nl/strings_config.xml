@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · opruimlijsten: %2$d, waaronder je merk</string>
     <string name="fb_titulo">Hoe de tv was voor Sofaly</string>
     <string name="fb_conferindo">Controleren…</string>
-    <string name="fb_confirmar">Druk nog eens op OK om %1$d apps weer te tonen en de DNS terug te zetten. Sofaly blijft het startscherm.</string>
+    <string name="fb_confirmar">Druk nog eens op OK om %1$d apps weer te tonen en de internetserver terug te zetten. Sofaly blijft het startscherm.</string>
     <string name="fb_restaurando">Herstellen…</string>
     <string name="fb_feito">Klaar: %1$d terug, %2$d konden niet worden gewijzigd</string>
     <string name="fb_nada">Niets veranderd sinds %1$s</string>
     <string name="fb_resumo">Sinds %1$s: %2$d apps verborgen door Sofaly.</string>
-    <string name="fb_resumo_dns">Sinds %1$s: %2$d apps verborgen door Sofaly en de DNS gewijzigd.</string>
+    <string name="fb_resumo_dns">Sinds %1$s: %2$d apps verborgen door Sofaly en de internetserver is gewijzigd.</string>
     <string name="fb_desfazer">Het herstel ongedaan maken</string>
-    <string name="fb_desfazer_det">Verbergt die apps weer en zet de DNS van ervoor terug</string>
+    <string name="fb_desfazer_det">Verbergt die apps weer en zet de internetserver van daarvoor terug</string>
     <string name="cl_mostrar_todos">Alles weer tonen</string>
     <string name="cl_mostrar_todos_det">Maakt het opruimen ongedaan (de schermbeveiliging van Google blijft verborgen)</string>
     <string name="cl_apps_de_volta">Apps hersteld: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Roze ruis</string>
     <string name="cl_sono_marrom">Bruine ruis</string>
     <string name="fb_confirmar_apps">Druk nog eens op OK om %1$d apps weer te tonen. Sofaly blijft het startscherm.</string>
-    <string name="fb_confirmar_dns">Druk nog eens op OK om de DNS terug te zetten. Sofaly blijft het startscherm.</string>
+    <string name="fb_confirmar_dns">Druk nog eens op OK om de internetserver terug te zetten. Sofaly blijft het startscherm.</string>
 </resources>

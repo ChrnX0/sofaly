@@ -1528,7 +1528,7 @@
       <h2 class="titulo-grupo">Backup</h2>
       <div id="cartaoBaixarBackup" class="cartao">
         <h2>Baixar backup</h2>
-        <p class="aviso">Ordem dos apps, tema, alarmes, DNS e as demais configurações do Sofaly, num arquivo JSON. O PIN não vai junto.</p>
+        <p class="aviso">Ordem dos apps, tema, alarmes, servidor de internet e as demais configurações do Sofaly, num arquivo JSON. O PIN não vai junto.</p>
         <button type="button" class="botao-primario" id="btnBaixar">Baixar agora</button>
         <p id="statusBaixar" class="aviso" hidden></p>
       </div>
@@ -1654,7 +1654,7 @@
       <div class="cartao">
         <canvas id="graficoRede" class="grafico-rede" height="160" aria-label="Gráfico de latência e quedas"></canvas>
         <p class="aviso-curto legenda"><span class="cor ok"></span>internet ok (altura = demora, até 300 ms)
-          <span class="cor dns"></span>DNS falhou <span class="cor fora"></span>sem internet <span class="cor vazio"></span>sem dados (TV desligada)</p>
+          <span class="cor dns"></span>Busca de endereços falhou <span class="cor fora"></span>sem internet <span class="cor vazio"></span>sem dados (TV desligada)</p>
       </div>
       <h2>Quedas</h2>
       <div id="listaQuedas" class="lista-registro"></div>
@@ -1729,7 +1729,7 @@
         <p id="resumoAdGuard" class="aviso-curto"></p>
         <ul id="dominiosAdGuard" class="dicas"></ul>
         <div id="familiaAdGuard" hidden>
-          <h3>Controle dos pais no DNS</h3>
+          <h3>Controle dos pais no AdGuard</h3>
           <label><input id="chkAdgFamilia" type="checkbox"> Ligado</label><br>
           <label><input id="chkAdgYoutube" type="checkbox"> YouTube seguro</label><br>
           <label><input id="chkAdgBusca" type="checkbox"> Busca segura</label><br>
@@ -1740,7 +1740,7 @@
           <button type="button" class="botao-primario" id="btnSalvarFamiliaAdGuard">Salvar o controle dos pais</button>
         </div>
         <p id="statusAdGuard" class="aviso" hidden></p>
-        <button type="button" class="link" id="btnEsquecerAdGuard" hidden>Desligar o AdGuard na TV (o DNS volta ao de antes)</button>
+        <button type="button" class="link" id="btnEsquecerAdGuard" hidden>Desligar o AdGuard na TV (o servidor de internet volta ao de antes)</button>
       </div>
       <div id="cartaoWiFiDaTV" class="cartao">
         <div class="cabeca-modal">
@@ -1803,11 +1803,11 @@
         <p id="statusDono" class="aviso" hidden></p>
       </div>
       <div id="cartaoTestadorDeTeclasEDiarioDeDNS" class="cartao">
-        <h2>Testador de teclas e diário de DNS</h2>
+        <h2>Testador de teclas e diário de acessos</h2>
         <div class="barra-acoes">
           <button type="button" class="botao-secundario" id="btnTeclas">Armar teclas (2 min)</button>
-          <button type="button" class="botao-secundario" id="btnDiarioDns">Ver diário de DNS de hoje</button>
-          <select id="diaDiarioDns" aria-label="Dia do diário de DNS" hidden></select>
+          <button type="button" class="botao-secundario" id="btnDiarioDns">Ver diário de acessos de hoje</button>
+          <select id="diaDiarioDns" aria-label="Dia do diário de acessos" hidden></select>
           <button type="button" class="botao-secundario" id="btnApagarDiario">Apagar diário</button>
         </div>
         <pre id="saidaTeclas" class="saida-extras" hidden></pre>

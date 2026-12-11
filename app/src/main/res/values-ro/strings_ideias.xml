@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">DNS-ul nou nu a răspuns. S-a revenit la cel anterior.</string>
+    <string name="dns_voltou_anterior">Serverul nou nu a răspuns. Am revenit la cel anterior.</string>
     <string name="teclas_titulo">Tester de taste</string>
     <string name="teclas_instrucao">Apăsați butoanele telecomenzii. Fiecare tastă apare aici. HOME iese.</string>
     <string name="teclas_vazio">Încă nicio tastă.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Deschide Opțiuni pentru dezvoltatori: activați \"Depanare wireless\" și deschideți \"Asociați dispozitivul cu un cod de asociere\". Sofaly citește singur codul.</string>
     <string name="bv_dono">Faceți Sofaly proprietarul dispozitivului</string>
     <string name="bv_dono_det">Ascunde aplicații, fixează HOME și blochează oprirea sau ștergerea. Google se oprește câteva secunde; contul rămâne.</string>
-    <string name="extras_DIARIO_DNS">Jurnal DNS pe aplicație (păstrat doar pe TV, 7 zile)</string>
-    <string name="extras_diario_ver">Arată jurnalul DNS de azi</string>
-    <string name="extras_diario_apagar">Șterge jurnalul DNS</string>
+    <string name="extras_DIARIO_DNS">Jurnal de acces pe aplicații (rămâne doar pe TV, 7 zile)</string>
+    <string name="extras_diario_ver">Vezi jurnalul de acces de azi</string>
+    <string name="extras_diario_apagar">Șterge jurnalul de acces</string>
     <string name="extras_diario_apagado">Jurnal șters</string>
     <string name="extras_diario_pausado">Android întrerupe acest jurnal cât timp televizorul are alt profil de utilizator</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

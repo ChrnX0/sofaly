@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (ko) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">새 DNS가 응답하지 않았습니다. 이전 DNS로 되돌렸습니다.</string>
+    <string name="dns_voltou_anterior">새 서버가 응답하지 않았습니다. 이전 서버로 돌아갔습니다.</string>
     <string name="teclas_titulo">키 테스터</string>
     <string name="teclas_instrucao">리모컨 버튼을 누르세요. 누른 키가 여기에 표시됩니다. 홈을 누르면 나갑니다.</string>
     <string name="teclas_vazio">아직 누른 키가 없습니다.</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">개발자 옵션이 열립니다: ‘무선 디버깅’을 켜고 ‘페어링 코드로 기기 페어링’을 여세요. Sofaly가 코드를 자동으로 읽습니다.</string>
     <string name="bv_dono">Sofaly를 기기 소유자로 설정</string>
     <string name="bv_dono_det">앱 숨기기, 홈 화면 고정, 중지 또는 삭제 차단. Google이 몇 초 동안 꺼지며 계정은 유지됩니다.</string>
-    <string name="extras_DIARIO_DNS">앱별 DNS 기록(TV에만 보관, 7일)</string>
-    <string name="extras_diario_ver">오늘의 DNS 기록 보기</string>
-    <string name="extras_diario_apagar">DNS 기록 삭제</string>
+    <string name="extras_DIARIO_DNS">앱별 접속 기록(TV에만 보관, 7일)</string>
+    <string name="extras_diario_ver">오늘의 접속 기록 보기</string>
+    <string name="extras_diario_apagar">접속 기록 삭제</string>
     <string name="extras_diario_apagado">기록이 삭제됨</string>
     <string name="extras_diario_pausado">TV에 다른 사용자 프로필이 있는 동안 Android가 이 기록을 일시 중지합니다</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

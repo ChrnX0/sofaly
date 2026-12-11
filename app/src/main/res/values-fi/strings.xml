@@ -7,7 +7,7 @@
     <string name="cfg_vpn_desconectada">ei yhteyttä</string>
     <string name="cfg_titulo">Asetukset</string>
     <string name="cfg_diag">Diagnosoi TV</string>
-    <string name="cfg_diag_det">Internet, DNS, VPN ja miksi sovellus pysähtyi – kaikki kerralla</string>
+    <string name="cfg_diag_det">Internet, VPN ja miksi sovellus pysähtyi — kaikki kerralla</string>
     <string name="cfg_tema_det">Vaihtaa seuraavaan ulkoasuun</string>
     <string name="cfg_nunca">Ei koskaan</string>
     <string name="cfg_min">%1$d min</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Päällekkäisnäyttö</string>
     <string name="rec_sobre_sem">ilman sitä: muistiinpanot ja paritus ilman PC:tä eivät näy sovellusten päällä</string>
     <string name="rec_seguras">Suojatut asetukset</string>
-    <string name="rec_seguras_sem">ilman sitä: ei DNS-muutosta eikä näppäinpalvelun ja langattoman virheenkorjauksen automaattista uudelleenkäynnistystä (vain PC:llä tai Sofalyn laajennetulla käytöllä)</string>
+    <string name="rec_seguras_sem">ilman sitä: internetpalvelinta ei vaihdeta eikä näppäinpalvelua ja langatonta virheenkorjausta käynnistetä itse uudelleen (vain tietokoneella tai Sofalyn lisäoikeudella)</string>
     <string name="rec_teclas">Näppäinpalvelu</string>
     <string name="rec_teclas_sem">ilman sitä: HOME voi avata Googlen launcherin eikä Netflix-/YouTube-näppäimiä määritetä uudelleen</string>
     <string name="rec_tudo">mitään ei puutu</string>
@@ -301,20 +301,20 @@
     <string name="fd_por">auringonlasku %1$s</string>
     <!-- DnsActivity.kt -->
     <string name="dns_auto">Automaattinen</string>
-    <string name="dns_auto_det">Käyttää reitittimen DNS:ää ja salaa, kun se hyväksyy (Androidin oletus)</string>
+    <string name="dns_auto_det">Käyttää reitittimen palvelinta ja suojaa yhteyden, kun se sallii (Androidin oletus)</string>
     <string name="dns_desl">Pois</string>
-    <string name="dns_desl_det">Tavallinen DNS, ei salausta</string>
+    <string name="dns_desl_det">Tavallinen palvelin, ei suojausta</string>
     <string name="dns_publicos">Julkiset palvelimet</string>
     <string name="dns_meus">Omat palvelimeni</string>
     <string name="dns_adicionar">+  Lisää palvelin</string>
-    <string name="dns_adicionar_det">DNS-over-TLS-osoite, kuten dns.example.com</string>
-    <string name="dns_sem_permissao">Ei oikeutta muuttaa DNS:ää. Verkkopaneeli ei vielä anna sitä: ota Sofalyn laajennettu käyttö käyttöön kohdassa Asetukset › Järjestelmä › Lisäasetukset.</string>
+    <string name="dns_adicionar_det">Suojatun palvelimen osoite, esim. dns.esimerkki.com</string>
+    <string name="dns_sem_permissao">Ei lupaa vaihtaa internetpalvelinta. Verkkopaneeli ei vielä pysty antamaan sitä: ota Sofalyn laajennettu käyttöoikeus käyttöön kohdassa Asetukset › Järjestelmä › Lisäasetukset.</string>
     <string name="dns_troque_antes">vaihda palvelinta ennen tämän poistamista</string>
     <string name="dns_remover_q">Poistetaanko %1$s?</string>
     <string name="dns_remover">Poista</string>
     <string name="dns_nome_opc">Nimi (valinnainen)</string>
     <string name="dns_endereco_ex">Osoite, esim. dns.example.com</string>
-    <string name="dns_adicionar_tit">Lisää DNS-palvelin</string>
+    <string name="dns_adicionar_tit">Lisää internetpalvelin</string>
     <string name="dns_salvar_usar">Tallenna ja käytä</string>
     <string name="dns_invalido">Virheellinen osoite. Käytä nimeä kuten dns.example.com (Android ei hyväksy IP-numeroa).</string>
     <string name="dns_em_uso">Käytössä: %1$s</string>
@@ -361,10 +361,10 @@
     <string name="diag_sofaly_comunidade">muiden kotien auttaminen</string>
     <string name="diag_sofaly_celular">puhelin kodin ulkopuolella</string>
     <string name="diag_r_sem_wifi">TV:llä ei ole Wi-Fiä</string>
-    <string name="diag_r_dns_fora">DNS ei vastaa: internet näyttää olevan alhaalla</string>
+    <string name="diag_r_dns_fora">osoitehaku ei vastaa: internet näyttää olevan poissa</string>
     <string name="diag_r_net_fora">internet ei mene läpi (reititin tai palveluntarjoaja)</string>
-    <string name="diag_r_dns">DNS ei selvitä nimiä: sovellukset eivät löydä palvelimiaan</string>
-    <string name="diag_r_net">DNS toimii, mutta internet ei vastaa</string>
+    <string name="diag_r_dns">osoitehaku epäonnistuu: sovellukset eivät löydä palvelimiaan</string>
+    <string name="diag_r_net">osoitehaku toimii, mutta internet ei vastaa</string>
     <string name="diag_r_vpn">verkko kunnossa; vain VPN on alhaalla (sovellukset toimivat ilman sitä)</string>
     <string name="diag_r_atencao">verkko toimii, huomioitavaa alla</string>
     <string name="diag_r_ok">verkko kunnossa. Jos sovellus pysähtyi, katso alta, mitä sille tapahtui</string>
@@ -894,9 +894,9 @@
     <string name="ief_roteador_travado" formatted="true">TV on Wi-Fissä, mutta reititin tai internet ei vastaa%1$s: reititin saattaa olla jumissa. Reitittimen sammuttaminen ja käynnistäminen yleensä korjaa sen.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi on kunnossa, mutta internet ei mene läpi%1$s; luultavasti syy on palveluntarjoajassa tai reitittimessä%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (myös päällä oleva VPN voi olla syy)."</string>
-    <string name="ief_dns" formatted="true">Internet toimii, mutta DNS%1$s ei vastaa%2$s: sovellukset eivät löydä palvelimiaan. DNS:n vaihtaminen Automaattiseksi korjaa sen.</string>
+    <string name="ief_dns" formatted="true">Internet toimii, mutta osoitehaku%1$s ei vastaa%2$s: sovellukset eivät löydä palvelimiaan. Internetpalvelimen asettaminen automaattiseksi korjaa tämän.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">Internet ja DNS vastaavat, mutta Googlen testisivu %1$s: jokin matkalla (VPN, DNS-esto tai kirjautumista vaativa verkko) estää sen.</string>
+    <string name="ief_bloqueio" formatted="true">Internet ja osoitehaku vastaavat, mutta Googlen testisivu %1$s: jokin matkan varrella (VPN, osoitteiden esto tai kirjautumista vaativa verkko) estää sen.</string>
     <string name="ief_nao_abriu" formatted="true">ei avautunut</string>
     <string name="ief_codigo_diferente" formatted="true">vastasi eri tavalla (koodi %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">Internet on kunnossa; vain VPN on pois päältä (sovellukset toimivat ilman sitä).%1$s</string>
@@ -906,11 +906,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, ja reititin näkee saman: syy on palveluntarjoajassa</string>
     <string name="ief_lenta_http" formatted="true">testisivun avaaminen kesti %1$.1f s</string>
     <string name="ief_queda_recente" formatted="true">Internet on nyt kunnossa; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Kaikki hyvin: Wi-Fi, internet ja DNS vastaavat.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Kaikki hyvin: Wi-Fi, internet ja osoitehaku vastaavat.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Ei katkoksia viimeisten 24 tunnin aikana."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Ei tallennettuja katkoksia (TV mittasi vain osan viimeisistä 24 tunnista)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Reititin ilmoittaa internetongelmasta, mutta TV selaa normaalisti.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS epäonnistui</string>
+    <string name="ief_caiu_dns" formatted="true">osoitehaku epäonnistui</string>
     <string name="ief_caiu_internet" formatted="true">internet katkesi</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (sitten TV lopetti mittaamisen; ei voi tietää, milloin se palasi)</string>
     <string name="ief_quedas_n" formatted="true">; %1$d katkosta 24 tunnissa</string>
@@ -930,8 +930,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: ei yhteyttä</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">verkko: yhdistetty</string>
-    <string name="ief_s_internet" formatted="true">internet ilman DNS:ää: %1$s</string>
-    <string name="ief_s_dns" formatted="true">DNS ilman välimuistia: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">internet ilman osoitehakua: %1$s</string>
+    <string name="ief_s_dns" formatted="true">osoitehaku ilman välimuistia: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">epäonnistui</string>
     <string name="ief_s_pagina" formatted="true">testisivu: %1$s</string>

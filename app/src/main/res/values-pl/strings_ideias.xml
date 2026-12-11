@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (pl) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">Nowy DNS nie odpowiedział. Przywrócono poprzedni.</string>
+    <string name="dns_voltou_anterior">Nowy serwer nie odpowiedział. Wróciłem do poprzedniego.</string>
     <string name="teclas_titulo">Tester przycisków</string>
     <string name="teclas_instrucao">Naciskaj przyciski pilota. Każdy pojawi się tutaj. HOME wychodzi.</string>
     <string name="teclas_vazio">Jeszcze brak przycisków.</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">Otwiera Opcje programisty: włącz „Debugowanie bezprzewodowe” i otwórz „Sparuj urządzenie za pomocą kodu parowania”. Sofaly sam odczyta kod.</string>
     <string name="bv_dono">Uczyń Sofaly właścicielem urządzenia</string>
     <string name="bv_dono_det">Ukrywa aplikacje, przypina HOME i blokuje zatrzymanie lub czyszczenie. Google wyłącza się na kilka sekund; konto zostaje.</string>
-    <string name="extras_DIARIO_DNS">Dziennik DNS według aplikacji (tylko na telewizorze, 7 dni)</string>
-    <string name="extras_diario_ver">Pokaż dzisiejszy dziennik DNS</string>
-    <string name="extras_diario_apagar">Usuń dziennik DNS</string>
+    <string name="extras_DIARIO_DNS">Dziennik dostępu według aplikacji (zostaje tylko w telewizorze, 7 dni)</string>
+    <string name="extras_diario_ver">Pokaż dzisiejszy dziennik dostępu</string>
+    <string name="extras_diario_apagar">Usuń dziennik dostępu</string>
     <string name="extras_diario_apagado">Dziennik usunięty</string>
     <string name="extras_diario_pausado">Android wstrzymuje ten dziennik, dopóki telewizor ma inny profil użytkownika</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dns_voltou_anterior">Новий DNS не відповів. Повернуто попередній.</string>
+    <string name="dns_voltou_anterior">Новий сервер не відповів. Повернув попередній.</string>
     <string name="teclas_titulo">Тестер клавіш</string>
     <string name="teclas_instrucao">Натискайте кнопки пульта. Кожна клавіша з\'являється тут. HOME виходить.</string>
     <string name="teclas_vazio">Клавіш ще немає.</string>
@@ -40,9 +40,9 @@
     <string name="bv_parear_det">Відкриває Параметри розробника: увімкніть \"Бездротове налагодження\" й відкрийте \"Сполучити пристрій за допомогою коду\". Sofaly сам зчитає код.</string>
     <string name="bv_dono">Зробіть Sofaly власником пристрою</string>
     <string name="bv_dono_det">Приховує застосунки, закріплює HOME і блокує зупинку чи очищення. Google вимикається на кілька секунд; обліковий запис лишається.</string>
-    <string name="extras_DIARIO_DNS">Щоденник DNS за застосунками (зберігається лише на телевізорі, 7 днів)</string>
-    <string name="extras_diario_ver">Показати сьогоднішній щоденник DNS</string>
-    <string name="extras_diario_apagar">Видалити щоденник DNS</string>
+    <string name="extras_DIARIO_DNS">Журнал доступу за застосунками (зберігається лише на телевізорі, 7 днів)</string>
+    <string name="extras_diario_ver">Показати журнал доступу за сьогодні</string>
+    <string name="extras_diario_apagar">Видалити журнал доступу</string>
     <string name="extras_diario_apagado">Щоденник видалено</string>
     <string name="extras_diario_pausado">Android призупиняє цей журнал, поки на телевізорі є інший профіль користувача</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

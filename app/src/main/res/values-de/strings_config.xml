@@ -180,14 +180,14 @@
     <string name="cl_sug_marca">%1$s · Aufräumlisten: %2$d, auch deiner Marke</string>
     <string name="fb_titulo">So war der Fernseher vor Sofaly</string>
     <string name="fb_conferindo">Wird geprüft…</string>
-    <string name="fb_confirmar">Drücke noch einmal OK, um %1$d Apps wieder anzuzeigen und das DNS zurückzusetzen. Sofaly bleibt der Startbildschirm.</string>
+    <string name="fb_confirmar">Drücken Sie noch einmal OK, um %1$d Apps wieder anzuzeigen und den Internet-Server zurückzusetzen. Sofaly bleibt der Startbildschirm.</string>
     <string name="fb_restaurando">Wird wiederhergestellt…</string>
     <string name="fb_feito">Fertig: %1$d zurück, %2$d ließen sich nicht ändern</string>
     <string name="fb_nada">Seit %1$s hat sich nichts geändert</string>
     <string name="fb_resumo">Seit %1$s: %2$d Apps von Sofaly ausgeblendet.</string>
-    <string name="fb_resumo_dns">Seit %1$s: %2$d Apps von Sofaly ausgeblendet und DNS geändert.</string>
+    <string name="fb_resumo_dns">Seit %1$s: %2$d Apps von Sofaly ausgeblendet und der Internet-Server geändert.</string>
     <string name="fb_desfazer">Wiederherstellung rückgängig machen</string>
-    <string name="fb_desfazer_det">Blendet diese Apps wieder aus und setzt das vorherige DNS zurück</string>
+    <string name="fb_desfazer_det">Blendet diese Apps wieder aus und stellt den früheren Internet-Server wieder her</string>
     <string name="cl_mostrar_todos">Alle wieder zeigen</string>
     <string name="cl_mostrar_todos_det">Macht das Aufräumen rückgängig (Googles Bildschirmschoner bleibt ausgeblendet)</string>
     <string name="cl_apps_de_volta">Apps zurückgeholt: %1$d</string>
@@ -253,5 +253,5 @@
     <string name="cl_sono_rosa">Rosa Rauschen</string>
     <string name="cl_sono_marrom">Braunes Rauschen</string>
     <string name="fb_confirmar_apps">Drücke noch einmal OK, um %1$d Apps wieder anzuzeigen. Sofaly bleibt der Startbildschirm.</string>
-    <string name="fb_confirmar_dns">Drücke noch einmal OK, um das DNS zurückzusetzen. Sofaly bleibt der Startbildschirm.</string>
+    <string name="fb_confirmar_dns">Drücken Sie noch einmal OK, um den Internet-Server zurückzusetzen. Sofaly bleibt der Startbildschirm.</string>
 </resources>

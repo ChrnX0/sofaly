@@ -9,7 +9,7 @@ const NOMES_CHAVES = {
   PIN_HOME: 'Pedir o PIN para mudar a organização da HOME',
   FILTRO_NOTURNO: 'Filtro noturno (tela mais quente no horário abaixo)',
   COR_DO_FUNDO: 'Cor de destaque tirada do fundo (tema Galeria)',
-  DIARIO_DNS: 'Diário de DNS por app (fica só na TV, 7 dias)',
+  DIARIO_DNS: 'Diário de acessos por app (fica só na TV, 7 dias)',
   DEBLOAT_POS_OTA: 'Refazer a limpeza de apps depois de atualizar o sistema',
   HORA_DORMIR: 'Hora de dormir (só apps liberados e volume com teto)',
   TOCANDO_AGORA: 'Tocando agora (lê o que está tocando na TV)',
@@ -138,7 +138,7 @@ async function carregarChavesExtras(dados) {
   $('macWol').value = e.mac || '';
   $('ipWol').value = e.pcIp || '';
   mostrar($('otaExtras'), e.otaPendente ? 'Há uma atualização do sistema esperando a janela das 3h.' : '');
-  if (e.diarioErro) mostrar($('statusExtras'), 'Diário de DNS: ' + e.diarioErro);
+  if (e.diarioErro) mostrar($('statusExtras'), 'Diário de acessos: ' + e.diarioErro);
   // 2ª leva (10/11/2026)
   $('dormirInicio').value = hhmm(e.dormir.inicio);
   $('dormirFim').value = hhmm(e.dormir.fim);
@@ -714,7 +714,7 @@ function desenharDiasDiario(r) {
 /** Mostra o diário de [dia] (sem dia = hoje, pelo botão, que confirma com o PIN). */
 async function verDiarioDns(dia) {
   const pedir = () => chamar('GET', '/api/extras/diario' + (dia ? '?dia=' + encodeURIComponent(dia) : ''));
-  const confirmarPin = () => comPin('Diário de DNS', dia ? 'Ver os nomes que cada app consultou neste dia?'
+  const confirmarPin = () => comPin('Diário de acessos', dia ? 'Ver os nomes que cada app consultou neste dia?'
     : 'Ver os nomes que cada app consultou hoje?', 'Ver', pedir);
   try {
     let r;
@@ -733,7 +733,7 @@ $('diaDiarioDns').addEventListener('change', () => verDiarioDns($('diaDiarioDns'
 
 $('btnApagarDiario').addEventListener('click', async () => {
   try {
-    if (await comPin('Apagar diário', 'Apagar todo o diário de DNS guardado na TV?', 'Apagar', () => chamar('POST', '/api/extras/diario/apagar')))
+    if (await comPin('Apagar diário', 'Apagar todo o diário de acessos guardado na TV?', 'Apagar', () => chamar('POST', '/api/extras/diario/apagar')))
       mostrar($('saidaExtras'), 'Diário apagado.');
   } catch (e) { mostrar($('saidaExtras'), textoErro(e)); }
 });

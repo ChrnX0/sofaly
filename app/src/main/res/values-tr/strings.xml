@@ -6,7 +6,7 @@
     <string name="cfg_vpn_desconectada">bağlı değil</string>
     <string name="cfg_titulo">Ayarlar</string>
     <string name="cfg_diag">TV’yi teşhis et</string>
-    <string name="cfg_diag_det">İnternet, DNS, VPN ve bir uygulamanın neden durduğu — hepsi birden</string>
+    <string name="cfg_diag_det">İnternet, VPN ve bir uygulamanın neden durduğu — hepsi bir arada</string>
     <string name="cfg_tema_det">Sonraki görünüme geçer</string>
     <string name="cfg_nunca">Asla</string>
     <string name="cfg_min">%1$d dk</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Üstte gösterim</string>
     <string name="rec_sobre_sem">olmadan: notlar ve bilgisayarsız eşleştirme uygulamaların üstünde görünmez</string>
     <string name="rec_seguras">Güvenli ayarlar</string>
-    <string name="rec_seguras_sem">bunsuz: DNS değişmez, tuş hizmeti ve kablosuz hata ayıklama kendiliğinden yeniden başlamaz (yalnızca bilgisayarla veya Sofaly gelişmiş erişimiyle)</string>
+    <string name="rec_seguras_sem">bu olmadan: internet sunucusu değişmez, tuş hizmeti ve kablosuz hata ayıklama kendiliğinden yeniden başlamaz (yalnızca bilgisayarla veya Sofaly gelişmiş erişimiyle)</string>
     <string name="rec_teclas">Tuş hizmeti</string>
     <string name="rec_teclas_sem">olmadan: HOME Google launcher’ı açabilir ve Netflix/YouTube tuşları yeniden atanmaz</string>
     <string name="rec_tudo">eksik yok</string>
@@ -248,20 +248,20 @@
     <string name="fd_nascer">gün doğumu %1$s</string>
     <string name="fd_por">gün batımı %1$s</string>
     <string name="dns_auto">Otomatik</string>
-    <string name="dns_auto_det">Yönlendiricinin DNS’ini kullanır ve kabul ederse şifreler (Android varsayılanı)</string>
+    <string name="dns_auto_det">Yönlendiricinin sunucusunu kullanır ve kabul ettiğinde bağlantıyı korur (Android varsayılanı)</string>
     <string name="dns_desl">Kapalı</string>
-    <string name="dns_desl_det">Düz DNS, şifreleme yok</string>
+    <string name="dns_desl_det">Sıradan sunucu, korumasız</string>
     <string name="dns_publicos">Genel sunucular</string>
     <string name="dns_meus">Sunucularım</string>
     <string name="dns_adicionar">+  Sunucu ekle</string>
-    <string name="dns_adicionar_det">DNS-over-TLS adresi, örn. dns.example.com</string>
-    <string name="dns_sem_permissao">DNS\'i değiştirme izni yok. Web paneli bunu henüz veremiyor: Ayarlar › Sistem › Gelişmiş bölümünde Sofaly gelişmiş erişimini açın.</string>
+    <string name="dns_adicionar_det">Korumalı bir sunucunun adresi, örneğin dns.ornek.com</string>
+    <string name="dns_sem_permissao">İnternet sunucusunu değiştirme izni yok. Web paneli bu izni henüz veremiyor: Ayarlar › Sistem › Gelişmiş bölümünden Sofaly gelişmiş erişimini açın.</string>
     <string name="dns_troque_antes">bunu kaldırmadan önce sunucu değiştirin</string>
     <string name="dns_remover_q">%1$s kaldırılsın mı?</string>
     <string name="dns_remover">Kaldır</string>
     <string name="dns_nome_opc">Ad (isteğe bağlı)</string>
     <string name="dns_endereco_ex">Adres, örn. dns.example.com</string>
-    <string name="dns_adicionar_tit">DNS sunucusu ekle</string>
+    <string name="dns_adicionar_tit">İnternet sunucusu ekle</string>
     <string name="dns_salvar_usar">Kaydet ve kullan</string>
     <string name="dns_invalido">Geçersiz adres. dns.example.com gibi bir ad kullanın (Android IP numarası kabul etmez).</string>
     <string name="dns_em_uso">Kullanımda: %1$s</string>
@@ -306,10 +306,10 @@
     <string name="diag_sofaly_comunidade">diğer evlere yardım</string>
     <string name="diag_sofaly_celular">evden uzaktaki telefon</string>
     <string name="diag_r_sem_wifi">TV’nin Wi-Fi’si yok</string>
-    <string name="diag_r_dns_fora">DNS yanıt vermiyor: internet kesik görünüyor</string>
+    <string name="diag_r_dns_fora">adres arama yanıt vermiyor: internet kesik görünüyor</string>
     <string name="diag_r_net_fora">internet geçmiyor (yönlendirici veya sağlayıcı)</string>
-    <string name="diag_r_dns">DNS adları çözümlemiyor: uygulamalar sunucularını bulamıyor</string>
-    <string name="diag_r_net">DNS çalışıyor ama internet yanıt vermiyor</string>
+    <string name="diag_r_dns">adres arama başarısız: uygulamalar sunucularını bulamıyor</string>
+    <string name="diag_r_net">adres arama çalışıyor, ama internet yanıt vermiyor</string>
     <string name="diag_r_vpn">ağ tamam; yalnızca VPN kapalı (uygulamalar onsuz çalışır)</string>
     <string name="diag_r_atencao">ağ çalışıyor, aşağıda dikkat edilecek noktalar var</string>
     <string name="diag_r_ok">ağ tamam. Bir uygulama durduysa ona ne olduğunu aşağıda görün</string>
@@ -870,9 +870,9 @@
     <string name="ief_roteador_travado" formatted="true">Televizyon Wi-Fi’de ama ne router ne de internet yanıt veriyor%1$s: router donmuş olabilir. Router’ı kapatıp açmak genelde çözer.</string>
     <string name="ief_sem_internet" formatted="true">Wi-Fi sorunsuz ama internet gelmiyor%1$s; muhtemelen sağlayıcı ya da router%2$s</string>
     <string name="ief_vpn_culpada" formatted="true">" (açık VPN de neden olabilir)."</string>
-    <string name="ief_dns" formatted="true">İnternet geliyor ama DNS%1$s yanıt vermiyor%2$s: uygulamalar sunucularını bulamıyor. DNS’i Otomatik yapmak çözer.</string>
+    <string name="ief_dns" formatted="true">İnternet çalışıyor, ama adres arama%1$s yanıt vermiyor%2$s: uygulamalar sunucularını bulamıyor. İnternet sunucusunu Otomatik yapmak sorunu çözer.</string>
     <string name="ief_entre_parenteses" formatted="true">" (%1$s)"</string>
-    <string name="ief_bloqueio" formatted="true">İnternet ve DNS yanıt veriyor ama Google test sayfası %1$s: yoldaki bir şey (VPN, DNS engeli ya da giriş isteyen bir ağ) engelliyor.</string>
+    <string name="ief_bloqueio" formatted="true">İnternet ve adres arama yanıt veriyor, ama Google test sayfası %1$s: yolda bir şey (VPN, adres engelleme veya oturum isteyen bir ağ) onu engelliyor.</string>
     <string name="ief_nao_abriu" formatted="true">açılmadı</string>
     <string name="ief_codigo_diferente" formatted="true">farklı yanıt verdi (kod %1$d)</string>
     <string name="ief_vpn_desligada" formatted="true">İnternet sorunsuz; sadece VPN kapalı (uygulamalar onsuz çalışır).%1$s</string>
@@ -882,11 +882,11 @@
     <string name="ief_lenta_roteador_igual" formatted="true">, router da aynısını görüyor: sorun sağlayıcıda</string>
     <string name="ief_lenta_http" formatted="true">test sayfası %1$.1f sn’de açıldı</string>
     <string name="ief_queda_recente" formatted="true">İnternet şimdi sorunsuz; %1$s.</string>
-    <string name="ief_tudo_ok" formatted="true">Her şey yolunda: Wi-Fi, internet ve DNS yanıt veriyor.%1$s%2$s</string>
+    <string name="ief_tudo_ok" formatted="true">Her şey yolunda: Wi-Fi, internet ve adres arama yanıt veriyor.%1$s%2$s</string>
     <string name="ief_sem_quedas_24h" formatted="true">" Son 24 saatte kesinti yok."</string>
     <string name="ief_sem_quedas_parcial" formatted="true">" Kayıtlı kesinti yok (televizyon son 24 saatin yalnızca bir kısmını ölçtü)."</string>
     <string name="ief_roteador_avisa" formatted="true">" (Router internette sorun bildiriyor ama televizyon normal geziniyor.)"</string>
-    <string name="ief_caiu_dns" formatted="true">DNS başarısız oldu</string>
+    <string name="ief_caiu_dns" formatted="true">adres arama başarısız oldu</string>
     <string name="ief_caiu_internet" formatted="true">internet kesildi</string>
     <string name="ief_queda_sem_medir" formatted="true">%1$s %2$s (sonra televizyon ölçmeyi bıraktı; ne zaman geri geldiği bilinmiyor)</string>
     <string name="ief_quedas_n" formatted="true">; 24 saatte %1$d kesinti</string>
@@ -906,8 +906,8 @@
     <string name="ief_s_wifi_desconectado" formatted="true">Wi-Fi: bağlı değil</string>
     <string name="ief_s_wifi_dbm" formatted="true">Wi-Fi: %1$d dBm</string>
     <string name="ief_s_rede_conectada" formatted="true">ağ: bağlı</string>
-    <string name="ief_s_internet" formatted="true">DNS’siz internet: %1$s</string>
-    <string name="ief_s_dns" formatted="true">önbelleksiz DNS: %1$s%2$s</string>
+    <string name="ief_s_internet" formatted="true">adres aramasız internet: %1$s</string>
+    <string name="ief_s_dns" formatted="true">önbelleksiz adres arama: %1$s%2$s</string>
     <string name="ief_s_ms" formatted="true">%1$d ms</string>
     <string name="ief_s_falhou" formatted="true">başarısız</string>
     <string name="ief_s_pagina" formatted="true">test sayfası: %1$s</string>

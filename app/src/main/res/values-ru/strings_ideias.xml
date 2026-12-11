@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (ru) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">Новый DNS не ответил. Возвращён предыдущий.</string>
+    <string name="dns_voltou_anterior">Новый сервер не ответил. Вернул прежний.</string>
     <string name="teclas_titulo">Проверка кнопок</string>
     <string name="teclas_instrucao">Нажимайте кнопки пульта. Каждая кнопка появится здесь. HOME — выход.</string>
     <string name="teclas_vazio">Пока нет нажатий.</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">Открывает параметры разработчика: включите «Отладка по Wi-Fi» и откройте «Подключить устройство с помощью кода». Sofaly сам прочитает код.</string>
     <string name="bv_dono">Сделать Sofaly владельцем устройства</string>
     <string name="bv_dono_det">Скрывает приложения, закрепляет HOME и блокирует остановку и очистку. Google выключится на несколько секунд; аккаунт останется.</string>
-    <string name="extras_DIARIO_DNS">Журнал DNS по приложениям (только на ТВ, 7 дней)</string>
-    <string name="extras_diario_ver">Показать журнал DNS за сегодня</string>
-    <string name="extras_diario_apagar">Удалить журнал DNS</string>
+    <string name="extras_DIARIO_DNS">Журнал доступа по приложениям (хранится только на телевизоре, 7 дней)</string>
+    <string name="extras_diario_ver">Показать журнал доступа за сегодня</string>
+    <string name="extras_diario_apagar">Удалить журнал доступа</string>
     <string name="extras_diario_apagado">Журнал удалён</string>
     <string name="extras_diario_pausado">Android приостанавливает этот журнал, пока на телевизоре есть другой профиль пользователя</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

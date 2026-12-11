@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tradução (fr) de values/strings_ideias.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
-    <string name="dns_voltou_anterior">Le nouveau DNS n’a pas répondu. Retour au précédent.</string>
+    <string name="dns_voltou_anterior">Le nouveau serveur n’a pas répondu. Retour au précédent.</string>
     <string name="teclas_titulo">Testeur de touches</string>
     <string name="teclas_instrucao">Appuyez sur les boutons de la télécommande. Chaque touche s’affiche ici. HOME quitte.</string>
     <string name="teclas_vazio">Aucune touche pour l’instant.</string>
@@ -41,9 +41,9 @@
     <string name="bv_parear_det">Ouvre les options pour les développeurs : activez « Débogage sans fil » et ouvrez « Associer l’appareil avec un code d’association ». Sofaly lit le code tout seul.</string>
     <string name="bv_dono">Faire de Sofaly le device owner</string>
     <string name="bv_dono_det">Masque des apps, fixe HOME et bloque l’arrêt ou l’effacement. Google se désactive quelques secondes ; le compte reste.</string>
-    <string name="extras_DIARIO_DNS">Journal DNS par app (gardé sur la TV uniquement, 7 jours)</string>
-    <string name="extras_diario_ver">Afficher le journal DNS du jour</string>
-    <string name="extras_diario_apagar">Supprimer le journal DNS</string>
+    <string name="extras_DIARIO_DNS">Journal d’accès par appli (reste sur la TV, 7 jours)</string>
+    <string name="extras_diario_ver">Voir le journal d’accès d’aujourd’hui</string>
+    <string name="extras_diario_apagar">Effacer le journal d’accès</string>
     <string name="extras_diario_apagado">Journal supprimé</string>
     <string name="extras_diario_pausado">Android met ce journal en pause tant que la TV a un autre profil utilisateur</string>
     <!-- Noite da casa (Brainstorm 26/11, item 12) -->

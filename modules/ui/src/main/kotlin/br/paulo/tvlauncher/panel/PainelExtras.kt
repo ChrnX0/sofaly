@@ -215,7 +215,7 @@ object PainelExtras {
             post && rota == "diario/apagar" -> {
                 if (!elevada) return pin()
                 DiarioDns.apagarTudo(app)
-                PainelArmazem.registrar(app, ip, "diário de DNS apagado", "ok")
+                PainelArmazem.registrar(app, ip, "diário de acessos apagado", "ok")
                 ok()
             }
             post && rota == "teclas/armar" -> {
