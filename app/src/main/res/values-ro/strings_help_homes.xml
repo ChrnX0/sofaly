@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Codul acestui televizor se schimbă. Ce s-a trimis nu mai poate fi legat de el și se șterge în 30 de zile.</string>
     <string name="hoh_forgot">Gata. Cod nou de acum; ce s-a trimis se șterge în 30 de zile.</string>
     <string name="hoh_row_det">Ce partajează cu alte case și cum să o dezactivezi</string>
+    <string name="hoh_sentry_start">Trimite rapoarte de blocare</string>
+    <string name="hoh_sentry_start_det">Opțional. Dacă Sofaly se blochează, trimite urma tehnică (doar linii de cod, niciodată mesaje, nume, adrese sau ce ai tastat). Dezactivat până alegi.</string>
+    <string name="hoh_sentry_stop">Nu mai trimite rapoarte de blocare</string>
+    <string name="hoh_sentry_stop_det">Nu se mai trimite nimic. Celălalt comutator nu se schimbă.</string>
+    <string name="hoh_sentry_thanks">Mulțumim! Rapoartele de blocare sunt activate.</string>
 </resources>

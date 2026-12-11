@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Cambia el código de esta TV. Lo enviado ya no se puede vincular a ella y se borra en 30 días.</string>
     <string name="hoh_forgot">Listo. Un código nuevo desde ahora; lo enviado se borra en 30 días.</string>
     <string name="hoh_row_det">Lo que comparte con otras casas y cómo desactivarlo</string>
+    <string name="hoh_sentry_start">Enviar informes de fallos</string>
+    <string name="hoh_sentry_start_det">Opcional. Si Sofaly falla, envía el rastro técnico (solo líneas de código, nunca mensajes, nombres, direcciones ni nada que hayas escrito). Desactivado hasta que elijas.</string>
+    <string name="hoh_sentry_stop">Dejar de enviar informes de fallos</string>
+    <string name="hoh_sentry_stop_det">No se envía nada más. El otro interruptor no cambia.</string>
+    <string name="hoh_sentry_thanks">¡Gracias! Los informes de fallos están activados.</string>
 </resources>

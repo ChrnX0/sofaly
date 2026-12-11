@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Zmienia kod tego telewizora. Wysłanych danych nie da się już z nim powiązać i zostaną usunięte w ciągu 30 dni.</string>
     <string name="hoh_forgot">Gotowe. Od teraz nowy kod; wysłane dane znikną w ciągu 30 dni.</string>
     <string name="hoh_row_det">Czym dzieli się z innymi domami i jak to wyłączyć</string>
+    <string name="hoh_sentry_start">Wysyłaj raporty o awariach</string>
+    <string name="hoh_sentry_start_det">Opcjonalnie. Gdy Sofaly się zawiesi, wysyła ślad techniczny (tylko linie kodu, nigdy komunikaty, nazwy, adresy ani nic, co wpisałeś). Wyłączone, dopóki nie wybierzesz.</string>
+    <string name="hoh_sentry_stop">Przestań wysyłać raporty o awariach</string>
+    <string name="hoh_sentry_stop_det">Nic więcej nie jest wysyłane. Drugi przełącznik się nie zmienia.</string>
+    <string name="hoh_sentry_thanks">Dziękujemy! Raporty o awariach są włączone.</string>
 </resources>

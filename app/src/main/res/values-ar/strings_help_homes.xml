@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">يغيّر رمز هذا التلفاز. لا يعود من الممكن ربط ما أُرسل به، ويُحذف خلال 30 يومًا.</string>
     <string name="hoh_forgot">تم. رمز جديد من الآن؛ ما أُرسل يُحذف خلال 30 يومًا.</string>
     <string name="hoh_row_det">ما تشاركه مع البيوت الأخرى وكيفية إيقافه</string>
+    <string name="hoh_sentry_start">إرسال تقارير الأعطال</string>
+    <string name="hoh_sentry_start_det">اختياري. إذا تعطّل Sofaly يرسل الأثر التقني (أسطر الكود فقط، ولا رسائل ولا أسماء ولا عناوين ولا أي شيء كتبته). متوقف حتى تختار.</string>
+    <string name="hoh_sentry_stop">إيقاف إرسال تقارير الأعطال</string>
+    <string name="hoh_sentry_stop_det">لن يُرسل شيء آخر. المفتاح الآخر لا يتغير.</string>
+    <string name="hoh_sentry_thanks">شكرًا! تقارير الأعطال قيد التشغيل.</string>
 </resources>

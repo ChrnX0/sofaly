@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Kód této televize se změní. Odeslané už s ní nepůjde spojit a do 30 dnů se smaže.</string>
     <string name="hoh_forgot">Hotovo. Od teď nový kód; odeslané se do 30 dnů smaže.</string>
     <string name="hoh_row_det">Co sdílí s jinými domácnostmi a jak to vypnout</string>
+    <string name="hoh_sentry_start">Odesílat hlášení o pádech</string>
+    <string name="hoh_sentry_start_det">Volitelné. Pokud Sofaly spadne, odešle technickou stopu (jen řádky kódu, nikdy zprávy, jména, adresy ani nic, co jste napsali). Vypnuto, dokud nezvolíte.</string>
+    <string name="hoh_sentry_stop">Přestat odesílat hlášení o pádech</string>
+    <string name="hoh_sentry_stop_det">Už se nic neodesílá. Druhý přepínač se nemění.</string>
+    <string name="hoh_sentry_thanks">Děkujeme! Hlášení o pádech jsou zapnutá.</string>
 </resources>

@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">このテレビのコードを変えます。送ったものはこのテレビと結び付けられなくなり、30日以内に削除されます。</string>
     <string name="hoh_forgot">完了。これからは新しいコードです。送ったものは30日以内に削除されます。</string>
     <string name="hoh_row_det">ほかの家と共有するものと、オフにする方法</string>
+    <string name="hoh_sentry_start">クラッシュレポートを送信</string>
+    <string name="hoh_sentry_start_det">任意です。Sofalyがクラッシュすると、技術的なトレース（コードの行のみ。メッセージ、名前、住所、入力した内容は含みません）を送信します。選ぶまでオフです。</string>
+    <string name="hoh_sentry_stop">クラッシュレポートの送信を停止</string>
+    <string name="hoh_sentry_stop_det">これ以降は何も送信されません。もう一方のスイッチは変わりません。</string>
+    <string name="hoh_sentry_thanks">ありがとうございます！クラッシュレポートがオンになりました。</string>
 </resources>

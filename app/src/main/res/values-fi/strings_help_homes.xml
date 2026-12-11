@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Tämän television koodi vaihtuu. Lähetettyä ei voi enää yhdistää siihen, ja se poistetaan 30 päivässä.</string>
     <string name="hoh_forgot">Valmis. Uusi koodi tästä lähtien; lähetetyt poistetaan 30 päivässä.</string>
     <string name="hoh_row_det">Mitä se jakaa muiden kotien kanssa ja miten sen saa pois päältä</string>
+    <string name="hoh_sentry_start">Lähetä kaatumisraportit</string>
+    <string name="hoh_sentry_start_det">Valinnainen. Jos Sofaly kaatuu, se lähettää tekniset jäljet (vain koodirivit, ei koskaan viestejä, nimiä, osoitteita tai kirjoittamaasi). Pois päältä, kunnes valitset.</string>
+    <string name="hoh_sentry_stop">Lopeta kaatumisraporttien lähetys</string>
+    <string name="hoh_sentry_stop_det">Mitään ei enää lähetetä. Toinen kytkin ei muutu.</string>
+    <string name="hoh_sentry_thanks">Kiitos! Kaatumisraportit ovat päällä.</string>
 </resources>

@@ -12,6 +12,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.family.PinTv
+import br.paulo.tvlauncher.observer.SentryTv
 import br.paulo.tvlauncher.observer.SofyCommunityTv
 import br.paulo.tvlauncher.observer.SofyConsent
 import br.paulo.tvlauncher.observer.SofyDrawable
@@ -216,6 +217,15 @@ class HelpOtherHomesActivity : Activity() {
         }
         if (!fleet) linha(R.string.hoh_start, R.string.hoh_start_det) { tela = View0.HOW; montar() }
         if (on) linha(R.string.hoh_stop, R.string.hoh_stop_det) { comPin { SofyCommunityTv.setSharing(this, false); montar() } }
+        // Defeitos ao Sentry (opt-in à parte, desligado de fábrica; sem DSN no build a linha nem aparece).
+        if (SentryTv.available()) {
+            if (SentryTv.on(this)) linha(R.string.hoh_sentry_stop, R.string.hoh_sentry_stop_det) { SentryTv.set(this, false); montar() }
+            else linha(R.string.hoh_sentry_start, R.string.hoh_sentry_start_det) {
+                SentryTv.set(this, true)
+                AvisoTv.rapido(applicationContext, getString(R.string.hoh_title_short), getString(R.string.hoh_sentry_thanks))
+                montar()
+            }
+        }
         linha(R.string.hoh_today, R.string.hoh_today_det) { tela = View0.TODAY; montar() }
         linha(R.string.hoh_forget, R.string.hoh_forget_det) {
             comPin {

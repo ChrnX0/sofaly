@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">इस टीवी का कोड बदलता है। जो भेजा गया वह अब इससे जोड़ा नहीं जा सकता और 30 दिनों में मिट जाता है।</string>
     <string name="hoh_forgot">हो गया। अब से नया कोड; जो भेजा गया वह 30 दिनों में मिट जाएगा।</string>
     <string name="hoh_row_det">वह दूसरे घरों के साथ क्या साझा करती है, और इसे कैसे बंद करें</string>
+    <string name="hoh_sentry_start">क्रैश रिपोर्ट भेजें</string>
+    <string name="hoh_sentry_start_det">वैकल्पिक। अगर Sofaly क्रैश होता है, तो वह तकनीकी निशान भेजता है (सिर्फ़ कोड की पंक्तियाँ, कभी संदेश, नाम, पते या आपका लिखा कुछ नहीं)। आपके चुनने तक बंद।</string>
+    <string name="hoh_sentry_stop">क्रैश रिपोर्ट भेजना बंद करें</string>
+    <string name="hoh_sentry_stop_det">अब कुछ नहीं भेजा जाएगा। दूसरा स्विच नहीं बदलता।</string>
+    <string name="hoh_sentry_thanks">धन्यवाद! क्रैश रिपोर्ट चालू हैं।</string>
 </resources>

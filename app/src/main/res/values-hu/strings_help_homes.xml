@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">A tévé kódja megváltozik. Az elküldöttek többé nem köthetők hozzá, és 30 napon belül törlődnek.</string>
     <string name="hoh_forgot">Kész. Mostantól új kód; az elküldöttek 30 napon belül törlődnek.</string>
     <string name="hoh_row_det">Mit oszt meg más otthonokkal, és hogyan kapcsold ki</string>
+    <string name="hoh_sentry_start">Összeomlási jelentések küldése</string>
+    <string name="hoh_sentry_start_det">Opcionális. Ha a Sofaly összeomlik, elküldi a technikai nyomot (csak kódsorokat, soha üzeneteket, neveket, címeket vagy bármit, amit beírt). Kikapcsolva, amíg nem dönt.</string>
+    <string name="hoh_sentry_stop">Összeomlási jelentések küldésének leállítása</string>
+    <string name="hoh_sentry_stop_det">Többé nem megy el semmi. A másik kapcsoló nem változik.</string>
+    <string name="hoh_sentry_thanks">Köszönjük! Az összeomlási jelentések be vannak kapcsolva.</string>
 </resources>

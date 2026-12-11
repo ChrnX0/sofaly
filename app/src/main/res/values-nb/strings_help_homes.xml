@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Koden til denne TV-en endres. Det som er sendt kan ikke lenger knyttes til den og slettes innen 30 dager.</string>
     <string name="hoh_forgot">Ferdig. Ny kode fra nå; det som er sendt slettes innen 30 dager.</string>
     <string name="hoh_row_det">Hva den deler med andre hjem, og hvordan du slår det av</string>
+    <string name="hoh_sentry_start">Send krasjrapporter</string>
+    <string name="hoh_sentry_start_det">Valgfritt. Hvis Sofaly krasjer, sendes det tekniske sporet (bare kodelinjer, aldri meldinger, navn, adresser eller noe du har skrevet). Av til du velger.</string>
+    <string name="hoh_sentry_stop">Slutt å sende krasjrapporter</string>
+    <string name="hoh_sentry_stop_det">Ingenting mer sendes. Den andre bryteren endres ikke.</string>
+    <string name="hoh_sentry_thanks">Takk! Krasjrapporter er på.</string>
 </resources>

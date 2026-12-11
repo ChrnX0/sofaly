@@ -42,4 +42,9 @@
     <string name="hoh_forget_det">Changes this TV\'s code. What was sent can no longer be tied to it and is erased within 30 days.</string>
     <string name="hoh_forgot">Done. A new code from now on; what was sent is erased within 30 days.</string>
     <string name="hoh_row_det">What she shares with other homes, and how to turn it off</string>
+    <string name="hoh_sentry_start">Send crash reports</string>
+    <string name="hoh_sentry_start_det">Optional. If Sofaly crashes, it sends the technical trace (code lines only, never messages, names, addresses or anything you typed). Off until you choose.</string>
+    <string name="hoh_sentry_stop">Stop sending crash reports</string>
+    <string name="hoh_sentry_stop_det">Nothing more is sent. The other switch is not changed.</string>
+    <string name="hoh_sentry_thanks">Thank you! Crash reports are on.</string>
 </resources>

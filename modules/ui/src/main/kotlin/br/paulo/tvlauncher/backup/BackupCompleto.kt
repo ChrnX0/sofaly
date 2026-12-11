@@ -480,7 +480,7 @@ object BackupCompleto {
      * Trakt/Simkl e Cuidar de longe: o backup não leva (a Play e a política dizem "só depois do Sim na TV"). Restaurar numa TV
      * zerada, ou trazer de outra TV, deixa desligado e a TV pergunta; na mesma TV, o que ela tem hoje fica.
      */
-    val CONSENTIMENTOS_DA_TV = setOf(br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_SHARE, br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_FLEET)
+    val CONSENTIMENTOS_DA_TV = setOf(br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_SHARE, br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_FLEET, br.paulo.tvlauncher.observer.SentryTv.KEY)
 
     /** Puro (BackupAcessoTest): [doBackup] (prefs "extras" do arquivo) perde os consentimentos e ganha os de [hoje], se houver. */
     fun manterConsentimentosDaTv(doBackup: JSONObject, hoje: JSONObject) {

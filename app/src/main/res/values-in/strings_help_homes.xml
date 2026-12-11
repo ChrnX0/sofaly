@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Kode TV ini berganti. Yang sudah dikirim tidak bisa lagi dikaitkan dengannya dan terhapus dalam 30 hari.</string>
     <string name="hoh_forgot">Selesai. Kode baru mulai sekarang; yang sudah dikirim terhapus dalam 30 hari.</string>
     <string name="hoh_row_det">Apa yang ia bagikan dengan rumah lain, dan cara mematikannya</string>
+    <string name="hoh_sentry_start">Kirim laporan error</string>
+    <string name="hoh_sentry_start_det">Opsional. Jika Sofaly error, ia mengirim jejak teknis (hanya baris kode, tidak pernah pesan, nama, alamat, atau apa pun yang Anda ketik). Nonaktif sampai Anda memilih.</string>
+    <string name="hoh_sentry_stop">Berhenti mengirim laporan error</string>
+    <string name="hoh_sentry_stop_det">Tidak ada lagi yang dikirim. Tombol lainnya tidak berubah.</string>
+    <string name="hoh_sentry_thanks">Terima kasih! Laporan error aktif.</string>
 </resources>
