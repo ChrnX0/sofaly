@@ -1933,3 +1933,11 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 .famc-video-texto { color: var(--texto); overflow-wrap: anywhere; }
 .famc-video-info .quando { color: var(--texto-fraco); font-size: 14px; }
 
+/* Pendrive e armazenamento (storage.js): proporção do misto, cópia antes de formatar e área compartilhada */
+.storage-pen { display: flex; flex-direction: column; gap: 10px; }
+.storage-misto { display: flex; flex-direction: column; gap: 6px; }
+.storage-misto > .rotulo-campo { font-size: 14px; font-weight: 600; color: var(--texto-fraco); }
+.storage-backup-caixa { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--t-radius-small); background: var(--afundado); }
+.storage-compartilhado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--borda); }
+
+
