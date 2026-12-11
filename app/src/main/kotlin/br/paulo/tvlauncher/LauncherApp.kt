@@ -123,6 +123,8 @@ class LauncherApp : Application() {
         // Abertura a frio: o que a fila principal faz até o 1º quadro da HOME (só o processo principal desenha a HOME).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
             br.paulo.tvlauncher.observer.StartupTrace.vigiarFila()
+            // Só para medir (EXTRAS abertura_amostrar): fotos da pilha da thread principal até o 1º quadro da HOME.
+            br.paulo.tvlauncher.observer.StartupTrace.amostrar(this)
             // Boot: a nossa HOME já, sem esperar o serviço de teclas ligar (~2 s depois daqui). Fora da fila principal: o
             // pedido leva 0,4-0,9 s no boot. Os ganchos (TvOwner) já estão ligados aqui. A tarefa só nasce num processo
             // aberto no boot (relógio dentro da janela e BOOT_COUNT legível): no caso comum (reinício do launcher) e nos
