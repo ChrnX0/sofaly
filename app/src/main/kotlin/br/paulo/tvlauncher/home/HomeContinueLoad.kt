@@ -22,7 +22,7 @@ import br.paulo.tvlauncher.player.temVod
  * as capas e a arte dos atalhos ficam lá.
  */
 internal fun MainActivity.preencherContinuar() {
-    filaApps.execute {
+    filaContinuar.execute {
         val temTv = PlayerArmazem.temContas(this)
         val ultimo = if (temTv) PlayerArmazem.ultimo(this)?.takeIf { ultimoLiberado(it) }?.let { programasDeAgora(it) } else null
         // Séries e Filmes: conta Xtream, ou lista M3U que traz filmes/episódios (ideia 26). fontes() decifra: fora da tela.
