@@ -1,5 +1,12 @@
 // Painel em nl (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Niet storen tijdens films: gewone meldingen wachten en komen terug in een samenvatting (wekker, deurbel en veiligheidsmeldingen verschijnen altijd)",
+"Mais opções":"Meer opties",
+"Arte do item em foco":"Afbeelding van het item in focus",
+"Ilha nos vídeos e no rádio":"Eiland in video's en radio",
+"Quem está vendo?":"Wie kijkt er?",
+"Cartão Para ver":"Kaart Om te kijken",
+"Continuar de outros apps":"Verdergaan vanuit andere apps",
+"Voltar 2 vezes abre o protetor de tela":"Druk twee keer op TERUG voor de schermbeveiliging",
 "Alertas oficiais de tempo":"Officiële weerswaarschuwingen",
 "Sons ao navegar":"Geluiden bij het bewegen",
 "Legenda com fundo preto":"Ondertiteling met zwarte achtergrond",

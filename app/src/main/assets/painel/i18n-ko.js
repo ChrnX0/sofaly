@@ -1,5 +1,12 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"영화 중 방해 금지: 일반 알림은 기다렸다가 요약으로 다시 표시됩니다(알람, 초인종, 안전 알림은 항상 표시)",
+"Mais opções":"더보기",
+"Arte do item em foco":"선택한 항목의 이미지",
+"Ilha nos vídeos e no rádio":"동영상과 라디오 속 아일랜드",
+"Quem está vendo?":"누가 보고 있나요?",
+"Cartão Para ver":"나중에 볼 카드",
+"Continuar de outros apps":"다른 앱에서 이어보기",
+"Voltar 2 vezes abre o protetor de tela":"뒤로를 두 번 누르면 화면 보호기",
 "Alertas oficiais de tempo":"공식 기상 경보",
 "Sons ao navegar":"이동 효과음",
 "Legenda com fundo preto":"검은 배경 자막",

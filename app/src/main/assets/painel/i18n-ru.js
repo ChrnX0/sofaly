@@ -1,5 +1,12 @@
 // Painel em ru (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не беспокоить во время фильмов: обычные уведомления ждут и возвращаются сводкой (будильник, дверной звонок и оповещения безопасности показываются всегда)",
+"Mais opções":"Другие параметры",
+"Arte do item em foco":"Картинка выбранного пункта",
+"Ilha nos vídeos e no rádio":"Остров в видео и радио",
+"Quem está vendo?":"Кто смотрит?",
+"Cartão Para ver":"Карточка «Посмотреть позже»",
+"Continuar de outros apps":"Продолжить из других приложений",
+"Voltar 2 vezes abre o protetor de tela":"Дважды НАЗАД — заставка",
 "Alertas oficiais de tempo":"Официальные погодные предупреждения",
 "Sons ao navegar":"Звуки при навигации",
 "Legenda com fundo preto":"Субтитры на чёрном фоне",

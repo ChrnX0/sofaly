@@ -1,5 +1,12 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"फ़िल्म के दौरान परेशान न करें: सामान्य सूचनाएँ रुकी रहती हैं और सारांश में लौटती हैं (अलार्म, डोरबेल और सुरक्षा अलर्ट हमेशा दिखते हैं)",
+"Mais opções":"और विकल्प",
+"Arte do item em foco":"चुने गए आइटम की तस्वीर",
+"Ilha nos vídeos e no rádio":"वीडियो और रेडियो में आइलैंड",
+"Quem está vendo?":"कौन देख रहा है?",
+"Cartão Para ver":"देखने के लिए कार्ड",
+"Continuar de outros apps":"दूसरे ऐप्स से जारी रखें",
+"Voltar 2 vezes abre o protetor de tela":"स्क्रीनसेवर के लिए वापस दो बार दबाएँ",
 "Alertas oficiais de tempo":"आधिकारिक मौसम चेतावनियाँ",
 "Sons ao navegar":"नेविगेशन की आवाज़ें",
 "Legenda com fundo preto":"काली पृष्ठभूमि वाले सबटाइटल",

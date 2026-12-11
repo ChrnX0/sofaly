@@ -1,5 +1,12 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Film sırasında rahatsız etme: sıradan bildirimler bekler ve özet olarak geri gelir (alarm, kapı zili ve güvenlik uyarıları her zaman görünür)",
+"Mais opções":"Diğer seçenekler",
+"Arte do item em foco":"Seçili öğenin görseli",
+"Ilha nos vídeos e no rádio":"Videolarda ve radyoda ada",
+"Quem está vendo?":"Kim izliyor?",
+"Cartão Para ver":"İzlenecekler kartı",
+"Continuar de outros apps":"Diğer uygulamalardan devam et",
+"Voltar 2 vezes abre o protetor de tela":"Ekran koruyucu için GERİ'ye iki kez basın",
 "Alertas oficiais de tempo":"Resmi hava uyarıları",
 "Sons ao navegar":"Gezinme sesleri",
 "Legenda com fundo preto":"Siyah arka planlı altyazı",

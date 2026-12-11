@@ -1574,6 +1574,12 @@ function desenharConfig(r) {
   $('cfgQuadros').checked = r.taxaQuadros !== false;
   $('cfgOficial').checked = !!r.avisoOficial;
   $('cfgSonsCruz').checked = !!r.sonsCruz;
+  $('cfgArteFoco').checked = !!r.arteFoco;
+  $('cfgIlhaPlayer').checked = !!r.ilhaPlayer;
+  $('cfgCruzQuem').checked = !!r.cruzQuem;
+  $('cfgCruzParaVer').checked = !!r.cruzParaVer;
+  $('cfgCruzOutros').checked = !!r.cruzOutros;
+  $('cfgVoltar2').checked = !!r.voltar2;
   $('cfgLegFundo').checked = !!r.legendaFundo;
   $('cfgLegAmarela').checked = !!r.legendaAmarela;
   $('cfgVolIgual').checked = !!r.volumeIgual;
@@ -1683,6 +1689,12 @@ $('cfgChuva').addEventListener('change', (e) => gravarConfig({ campo: 'avisoChuv
 $('cfgQuadros').addEventListener('change', (e) => gravarConfig({ campo: 'taxaQuadros', valor: e.target.checked }, e.target.checked ? 'Taxa de quadros do filme ligada.' : 'Taxa de quadros do filme desligada.'));
 $('cfgOficial').addEventListener('change', (e) => gravarConfig({ campo: 'avisoOficial', valor: e.target.checked }, 'Alertas oficiais de tempo: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgSonsCruz').addEventListener('change', (e) => gravarConfig({ campo: 'sonsCruz', valor: e.target.checked }, 'Sons ao navegar: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgArteFoco').addEventListener('change', (e) => gravarConfig({ campo: 'arteFoco', valor: e.target.checked }, 'Arte do item em foco: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgIlhaPlayer').addEventListener('change', (e) => gravarConfig({ campo: 'ilhaPlayer', valor: e.target.checked }, 'Ilha nos vídeos e no rádio: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgCruzQuem').addEventListener('change', (e) => gravarConfig({ campo: 'cruzQuem', valor: e.target.checked }, 'Quem está vendo?: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgCruzParaVer').addEventListener('change', (e) => gravarConfig({ campo: 'cruzParaVer', valor: e.target.checked }, 'Cartão Para ver: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgCruzOutros').addEventListener('change', (e) => gravarConfig({ campo: 'cruzOutros', valor: e.target.checked }, 'Continuar de outros apps: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgVoltar2').addEventListener('change', (e) => gravarConfig({ campo: 'voltar2', valor: e.target.checked }, 'Voltar 2 vezes abre o protetor de tela: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgLegFundo').addEventListener('change', (e) => gravarConfig({ campo: 'legendaFundo', valor: e.target.checked }, 'Legenda com fundo preto: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgLegAmarela').addEventListener('change', (e) => gravarConfig({ campo: 'legendaAmarela', valor: e.target.checked }, 'Legenda amarela: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgVolIgual').addEventListener('change', (e) => gravarConfig({ campo: 'volumeIgual', valor: e.target.checked }, 'Volume parecido entre canais: ' + (e.target.checked ? 'ligado.' : 'desligado.')));

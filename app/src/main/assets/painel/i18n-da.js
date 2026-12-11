@@ -1,5 +1,12 @@
 // Painel em da (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Forstyr ikke under film: almindelige beskeder venter og kommer tilbage i en oversigt (alarm, dørklokke og sikkerhedsadvarsler vises altid)",
+"Mais opções":"Flere muligheder",
+"Arte do item em foco":"Billede af elementet i fokus",
+"Ilha nos vídeos e no rádio":"Ø i videoer og radio",
+"Quem está vendo?":"Hvem ser med?",
+"Cartão Para ver":"Kort Skal ses",
+"Continuar de outros apps":"Fortsæt fra andre apps",
+"Voltar 2 vezes abre o protetor de tela":"Tryk to gange på Tilbage for pauseskærm",
 "Alertas oficiais de tempo":"Officielle vejrvarsler",
 "Sons ao navegar":"Lyde ved bevægelse",
 "Legenda com fundo preto":"Undertekster med sort baggrund",

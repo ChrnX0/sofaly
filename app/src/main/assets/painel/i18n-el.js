@@ -1,5 +1,12 @@
 // Painel em el (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Μην ενοχλείτε κατά τις ταινίες: οι συνηθισμένες ειδοποιήσεις περιμένουν και επιστρέφουν σε σύνοψη (το ξυπνητήρι, το κουδούνι και οι ειδοποιήσεις ασφαλείας εμφανίζονται πάντα)",
+"Mais opções":"Περισσότερες επιλογές",
+"Arte do item em foco":"Εικόνα του στοιχείου στην εστίαση",
+"Ilha nos vídeos e no rádio":"Νησί στα βίντεο και στο ραδιόφωνο",
+"Quem está vendo?":"Ποιος βλέπει;",
+"Cartão Para ver":"Κάρτα Για παρακολούθηση",
+"Continuar de outros apps":"Συνέχεια από άλλες εφαρμογές",
+"Voltar 2 vezes abre o protetor de tela":"Πατήστε Πίσω δύο φορές για την προφύλαξη οθόνης",
 "Alertas oficiais de tempo":"Επίσημες προειδοποιήσεις καιρού",
 "Sons ao navegar":"Ήχοι κατά την κίνηση",
 "Legenda com fundo preto":"Υπότιτλοι με μαύρο φόντο",
