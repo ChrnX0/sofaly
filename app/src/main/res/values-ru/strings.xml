@@ -31,10 +31,10 @@
     <string name="cfg_ligado">включено</string>
     <string name="cfg_so_pc">" · только с компьютера"</string>
     <string name="cfg_perm_fixas">Выданы постоянные разрешения</string>
-    <string name="cfg_shell_estado">Встроенная оболочка</string>
+    <string name="cfg_shell_estado">Расширенный доступ</string>
     <string name="cfg_shell_pareado">сопряжена: Sofaly сам переподключается через отладку по Wi-Fi</string>
     <string name="cfg_shell_nunca">ещё не сопряжена: используйте «Сопряжение без ПК» ниже</string>
-    <string name="cfg_sec_shizuku">Оболочка Sofaly (ADB по Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Расширенный доступ Sofaly (ADB по Wi-Fi)</string>
     <string name="cfg_parear">Сопряжение без ПК</string>
     <string name="cfg_parear_det">Открывает экран сопряжения Android с клавиатурой Sofaly поверх</string>
     <string name="cfg_acess_off">служба специальных возможностей Sofaly выключена</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">Отладка по Wi-Fi</string>
     <string name="cfg_depuracao_on">Sofaly держит её включённой</string>
     <string name="cfg_depuracao_android">как оставил Android</string>
-    <string name="cfg_chave">Ключ встроенной оболочки</string>
+    <string name="cfg_chave">Ключ расширенного доступа</string>
     <string name="cfg_calculando">вычисление…</string>
     <string name="cfg_erro">ошибка: %1$s</string>
     <string name="cfg_licencas">Лицензии и авторы</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Поверх других окон</string>
     <string name="rec_sobre_sem">без него: сообщения и сопряжение без ПК не появляются поверх приложений</string>
     <string name="rec_seguras">Защищённые настройки</string>
-    <string name="rec_seguras_sem">без него: нет смены DNS и автоперезапуска службы кнопок и отладки по Wi-Fi (только с ПК или оболочкой Sofaly)</string>
+    <string name="rec_seguras_sem">без него: DNS не меняется, а служба кнопок и отладка по Wi-Fi не перезапускаются сами (только с ПК или расширенным доступом Sofaly)</string>
     <string name="rec_teclas">Служба кнопок</string>
     <string name="rec_teclas_sem">без него: HOME может открыть лаунчер Google, а кнопки Netflix/YouTube не переназначаются</string>
     <string name="rec_tudo">всё на месте</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">Мои серверы</string>
     <string name="dns_adicionar">+  Добавить сервер</string>
     <string name="dns_adicionar_det">Адрес DNS-over-TLS, например dns.example.com</string>
-    <string name="dns_sem_permissao">Нет разрешения на смену DNS. Веб-панель пока не может его выдать: подключите оболочку Sofaly в Настройки › Система › Расширенные.</string>
+    <string name="dns_sem_permissao">Нет разрешения менять DNS. Веб-панель пока не может его дать: включите расширенный доступ Sofaly в Настройки › Система › Дополнительно.</string>
     <string name="dns_troque_antes">перед удалением этого сервера выберите другой</string>
     <string name="dns_remover_q">Удалить %1$s?</string>
     <string name="dns_remover">Удалить</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Приложения (последние 7 дней)</string>
     <string name="diag_lendo">Чтение истории приложений</string>
     <string name="diag_sem_perm">Нет разрешения читать сбои других приложений</string>
-    <string name="diag_sem_perm_det">Sofaly выдаёт себе READ_LOGS и DUMP через свою оболочку; подождите несколько минут или перезагрузите ТВ</string>
+    <string name="diag_sem_perm_det">Sofaly сам даёт себе разрешение читать журналы ТВ через расширенный доступ; подождите несколько минут или перезапустите ТВ</string>
     <string name="diag_nada">ничего не записано</string>
     <string name="diag_erros">Ошибки Sofaly (записанные самой Sofaly)</string>
     <string name="diag_sem_erros">Ошибок не записано</string>
@@ -777,12 +777,12 @@
     <string name="home_instalado_externo">%1$s теперь во внешней памяти.</string>
     <string name="home_instalado_dispositivo">%1$s снова на устройстве.</string>
     <string name="home_instalar_lugar_falhou">Не удалось перенести %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">собственная оболочка ТВ не активна</string>
+    <string name="home_instalar_lugar_sem_shell">расширенный доступ ТВ не включён</string>
     <string name="home_instalar_lugar_sem_pendrive">нет флешки, настроенной как память ТВ</string>
     <string name="st_titulo">Флешка и память</string>
     <string name="st_explica">Выберите, как ТВ использует флешку. Мало места? Она может стать памятью ТВ для тяжёлых приложений.</string>
     <string name="st_linha_det">Использовать флешку как память ТВ</string>
-    <string name="st_sem_shell">Нужна собственная оболочка ТВ (Настройки › Система › Расширенные).</string>
+    <string name="st_sem_shell">Нужен расширенный доступ ТВ (Настройки › Система › Дополнительно).</string>
     <string name="st_sem_pen">Флешка не подключена.</string>
     <string name="st_tv_livre">Память ТВ: свободно %1$s из %2$s</string>
     <string name="st_pen">Флешка · %1$s · %2$s</string>

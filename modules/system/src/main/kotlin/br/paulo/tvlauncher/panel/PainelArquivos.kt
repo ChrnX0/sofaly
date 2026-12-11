@@ -68,7 +68,7 @@ object PainelArquivos {
     /** Mensagem de erro de quem chama sem acesso: na Play diz onde permitir; fora dela, do shell próprio. */
     fun mensagemSemAcesso(): String =
         if (BuildConfig.PLAY) FALTA_NA_PLAY
-        else "o Sofaly ainda não tem acesso à memória interna, e o shell dele não respondeu para conceder. " +
+        else "o Sofaly ainda não tem acesso à memória interna e não conseguiu se dar essa permissão. " +
             "Confira se a depuração sem fio está ligada na TV e tente de novo."
 
     @Volatile private var ultimoAviso = 0L

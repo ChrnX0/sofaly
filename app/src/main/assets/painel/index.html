@@ -164,7 +164,7 @@
       <button class="aba ativa" data-aba="inicio"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-inicio"/></svg></span><span>Início</span></button>
       <button class="aba" data-aba="controle"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-controle"/></svg></span><span>Controle</span></button>
       <!-- Aba Sofy (estudo do painel, PR 5): os recados dela, o porquê e o Desfazer. O número = recados de agora. -->
-      <button class="aba aba-sofy" data-aba="sofy"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sofy"/></svg><span class="conta-sofy" hidden></span></span><span>Sofy</span></button>
+      <button class="aba aba-sofy" data-aba="sofy"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sofy"/></svg><span class="conta-sofy" hidden aria-hidden="true"></span></span><span>Sofy</span></button>
       <!-- Celular (20/11/2026, estudo do painel): a barra de baixo é Início · Controle · Apps · Tudo; "Na TV" e
            "Configurações" moram dentro de Tudo. No computador estes dois botões somem e a coluna mostra tudo. -->
       <button class="aba so-celular" data-aba="apps"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-apps"/></svg></span><span>Apps</span></button>
@@ -1120,11 +1120,11 @@
       </div>
       <div class="cartao" id="cartaoCasa">
         <h2>Casa (Home Assistant)</h2>
-        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui e na TV (Configurações › Casa e acesso remoto) e pelo Claude. O token fica cifrado na TV. Configurar pede o PIN.</p>
+        <p class="aviso">A TV fala direto com o Home Assistant da casa (sem nuvem): luzes e cenas aqui e na TV (Configurações › Casa e acesso remoto) e pelo Claude. A chave de acesso fica cifrada na TV. Configurar pede o PIN.</p>
         <div id="listaCasa" class="lista-registro"></div>
         <form id="formCasa" autocomplete="off">
           <input id="casaEndereco" type="text" maxlength="300" placeholder="Endereço (ex.: http://192.168.1.10:8123)" aria-label="Endereço do Home Assistant">
-          <input id="casaToken" type="password" maxlength="1000" autocomplete="new-password" placeholder="Token de longa duração" aria-label="Token">
+          <input id="casaToken" type="password" maxlength="1000" autocomplete="new-password" placeholder="Chave de acesso de longa duração" aria-label="Chave de acesso">
           <button type="submit" class="botao-secundario">Salvar</button>
           <button type="button" class="botao-secundario" id="btnCasaEsquecer">Esquecer</button>
         </form>
@@ -1274,7 +1274,7 @@
       </div>
       <div id="cartaoClaudePelaInternetMCP" class="cartao">
         <h2>Claude pela internet (MCP)</h2>
-        <p class="aviso">Claude, ChatGPT e outras IAs controlam a TV: controle remoto, abrir apps e links, instalar APK, despertadores, avisos, arquivos e shell. O que pede OK no controle segue as Confirmações. O login é este mesmo PIN, ou a conta Google, se ligada abaixo.</p>
+        <p class="aviso">Claude, ChatGPT e outras IAs controlam a TV: controle remoto, abrir apps e links, instalar APK, despertadores, avisos, arquivos e comandos avançados. O que pede OK no controle segue as Confirmações. O login é este mesmo PIN, ou a conta Google, se ligada abaixo.</p>
         <p id="estadoMcp" class="aviso"></p>
         <label><input id="chkMcpLigado" type="checkbox"> Ligar o acesso pelo Claude</label>
       </div>
@@ -1480,8 +1480,7 @@
       </div>
       <div id="cartaoAcessoRemoto" class="cartao">
         <h2>Acesso remoto</h2>
-        <p class="aviso">O shell do Sofaly (teclas do painel, comandos do Claude, autocura) e o túnel do Claude pela
-          internet às vezes param sem avisar. Aqui aparece se estão no ar, e o que a TV fez na manutenção da noite.</p>
+        <p class="aviso">O acesso avançado do Sofaly (teclas do painel, comandos do Claude, autocura) e o túnel do Claude pela internet às vezes param sem avisar. Aqui aparece se estão no ar, e o que a TV fez na manutenção da noite.</p>
         <div id="numerosAcesso" class="numeros-saude"></div>
         <p id="acaoAcesso" class="aviso" hidden></p>
         <div id="listaManutencao" class="lista-registro"></div>
@@ -1790,8 +1789,8 @@
         <p id="statusExtras" class="aviso" hidden></p>
       </div>
       <div id="cartaoShellEmprestadoShizuku" class="cartao">
-        <h2>Shell emprestado (Shizuku)</h2>
-        <p class="aviso">Apps feitos para o Shizuku usam o shell do Sofaly sem instalar o Shizuku. Cada app pede na TV, com o PIN.</p>
+        <h2>Acesso avançado emprestado (Shizuku)</h2>
+        <p class="aviso">Apps feitos para o Shizuku usam o acesso avançado do Sofaly sem instalar o Shizuku. Cada app pede na TV, com o PIN.</p>
         <p id="estadoEmprestimo" class="aviso"></p>
         <div id="listaEmprestimo" class="lista-registro"></div>
         <p id="statusEmprestimo" class="aviso" hidden></p>

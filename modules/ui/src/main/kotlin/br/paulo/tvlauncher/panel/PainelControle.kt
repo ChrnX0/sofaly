@@ -141,7 +141,7 @@ object PainelControle {
 
     /** Roda um comando montado aqui no nosso shell. null = rodou; senão o motivo (sem resposta do shell). */
     private fun shell(ctx: Context, cmd: String): String? =
-        if (TvShell.run(ctx, cmd) == null) "o shell do Sofaly não respondeu (a depuração sem fio está ligada?)" else null
+        if (TvShell.run(ctx, cmd) == null) "o acesso avançado do Sofaly não respondeu (a depuração sem fio está ligada?)" else null
 
     /** Texto aceito: o ASCII de ChecagensPainel.textoTvValido ou, com acento, TextoNaTv.validoPainel (ideia 56). */
     fun textoValido(t: String) = ChecagensPainel.textoTvValido(t) || TextoNaTv.validoPainel(t)

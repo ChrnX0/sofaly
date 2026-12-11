@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT, dan lainnya yang terhubung ke TV lewat MCP (selain PIN atau akun Google).</string>
     <string name="cl_acao_mcp_acoes">Tindakan yang diminta AI</string>
     <string name="cl_acao_mcp_acoes_det">Buka aplikasi, volume, alarm, dan lainnya dari katalog tertutup.</string>
-    <string name="cl_acao_mcp_shell">Perintah shell dari AI</string>
-    <string name="cl_acao_mcp_shell_det">Perintah apa pun di shell TV, seperti adb. Yang paling berbahaya.</string>
+    <string name="cl_acao_mcp_shell">Perintah lanjutan dari AI</string>
+    <string name="cl_acao_mcp_shell_det">Perintah apa pun di TV, seperti adb. Yang paling berbahaya.</string>
     <string name="cl_acao_instalar">Pasang aplikasi</string>
     <string name="cl_acao_instalar_det">APK yang dikirim dari panel (selain PIN).</string>
     <string name="cl_acao_remover">Copot, hentikan, atau hapus data aplikasi</string>

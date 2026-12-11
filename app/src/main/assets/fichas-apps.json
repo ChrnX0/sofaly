@@ -19,7 +19,7 @@
 "cat": "system"
 },
 "br.paulo.clienteshizuku": {
-"d": "App de teste nosso, do empréstimo de shell e de dono (15/11).",
+"d": "App de teste nosso, do empréstimo de acesso avançado e de dono (15/11).",
 "q": "Nada: só serve para testar o empréstimo.",
 "r": "seguro",
 "src": "nosso",
@@ -260,8 +260,8 @@
 "cat": "system"
 },
 "com.android.shell": {
-"d": "O shell do Android (adb). O shell próprio do Sofaly roda com a identidade dele.",
-"q": "O Sofaly perde o shell próprio, e o adb do PC para de funcionar.",
+"d": "O acesso avançado do Android (adb). O do Sofaly roda com a identidade dele.",
+"q": "O Sofaly perde o acesso avançado, e o adb do PC para de funcionar.",
 "r": "essencial",
 "cat": "system"
 },

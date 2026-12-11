@@ -151,8 +151,8 @@ async function carregarFaixaSofy() {
 const PODERES_TV = [
   { chave: 'teclas', nome: 'Acessibilidade', passo: 'teclas',
     sem: 'A acessibilidade da TV está desligada. Sem ela, o botão HOME do controle e os recados por cima dos apps param.' },
-  { chave: 'shell', nome: 'Shell', passo: 'parear',
-    sem: 'O shell próprio da TV caiu. Sem ele, congelar apps e os comandos avançados param.' },
+  { chave: 'shell', nome: 'Acesso avançado', passo: 'parear',
+    sem: 'O acesso avançado do Sofaly caiu. Sem ele, congelar apps e os comandos avançados param.' },
   { chave: 'dono', nome: 'Dono do aparelho', passo: null,
     sem: 'A TV não é dona do aparelho. Esconder apps e o HOME fixo usam o modo simples.' },
 ];

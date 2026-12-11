@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT та інші, що підключаються до телевізора через MCP (окрім PIN або облікового запису Google).</string>
     <string name="cl_acao_mcp_acoes">Дії, запитані ШІ</string>
     <string name="cl_acao_mcp_acoes_det">Відкриття застосунку, гучність, будильник та інше із закритого каталогу.</string>
-    <string name="cl_acao_mcp_shell">Команди оболонки від ШІ</string>
-    <string name="cl_acao_mcp_shell_det">Будь-яка команда в оболонці телевізора, як adb. Найнебезпечніша.</string>
+    <string name="cl_acao_mcp_shell">Розширені команди від ШІ</string>
+    <string name="cl_acao_mcp_shell_det">Будь-яка команда на ТВ, як adb. Найнебезпечніша.</string>
     <string name="cl_acao_instalar">Установлення застосунку</string>
     <string name="cl_acao_instalar_det">APK, надісланий з панелі (окрім PIN).</string>
     <string name="cl_acao_remover">Видалення, зупинка або очищення даних застосунку</string>

@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude وChatGPT وغيرها تتصل بالتلفزيون عبر MCP (إضافة إلى PIN أو حساب Google).</string>
     <string name="cl_acao_mcp_acoes">إجراءات يطلبها الذكاء الاصطناعي</string>
     <string name="cl_acao_mcp_acoes_det">فتح تطبيق، الصوت، المنبّه وغيرها من الكتالوج المغلق.</string>
-    <string name="cl_acao_mcp_shell">أوامر الصدفة من الذكاء الاصطناعي</string>
-    <string name="cl_acao_mcp_shell_det">أي أمر في صدفة التلفزيون، مثل adb. الأخطر بينها.</string>
+    <string name="cl_acao_mcp_shell">أوامر متقدمة من الذكاء الاصطناعي</string>
+    <string name="cl_acao_mcp_shell_det">أي أمر على التلفزيون، مثل adb. الأخطر بينها.</string>
     <string name="cl_acao_instalar">تثبيت تطبيق</string>
     <string name="cl_acao_instalar_det">ملف APK مرسل من اللوحة (إضافة إلى PIN).</string>
     <string name="cl_acao_remover">إلغاء تثبيت تطبيق أو إيقافه أو مسح بياناته</string>

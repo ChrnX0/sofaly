@@ -137,7 +137,7 @@ object PainelPermissoes {
         val modo = when (acao) { "permitir" -> "allow"; "negar" -> "ignore"; "padrao" -> "default"; else -> return "ação inválida" }
         // Tudo aqui veio de tabela fixa ou foi validado (pacote): o comando não tem nenhum texto livre do navegador.
         TvShell.run(ctx, "appops set --uid $pacote ${e.opShell} $modo")
-            ?: return "o shell do Sofaly não respondeu (a depuração sem fio está ligada?)"
+            ?: return "o acesso avançado do Sofaly não respondeu (a depuração sem fio está ligada?)"
         // Confere lendo de volta, em vez de confiar na saída do comando.
         val o = JSONObject()
         estadoEspecial(ctx, pacote, p.applicationInfo?.uid ?: -1, e, o)

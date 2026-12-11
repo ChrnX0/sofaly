@@ -31,10 +31,10 @@
     <string name="cfg_ligado">开</string>
     <string name="cfg_so_pc">" · 仅能用电脑"</string>
     <string name="cfg_perm_fixas">已授予固定权限</string>
-    <string name="cfg_shell_estado">自有 Shell</string>
+    <string name="cfg_shell_estado">高级访问</string>
     <string name="cfg_shell_pareado">已配对：Sofaly 会通过无线调试自动重新连接</string>
     <string name="cfg_shell_nunca">尚未配对：请使用下方的“无需电脑配对”</string>
-    <string name="cfg_sec_shizuku">Sofaly Shell（Wi-Fi ADB）</string>
+    <string name="cfg_sec_shizuku">Sofaly 高级访问（Wi-Fi ADB）</string>
     <string name="cfg_parear">无需电脑配对</string>
     <string name="cfg_parear_det">打开 Android 配对界面，并在上方显示 Sofaly 的数字键盘</string>
     <string name="cfg_acess_off">Sofaly的无障碍服务已关闭</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">无线调试</string>
     <string name="cfg_depuracao_on">由 Sofaly 保持开启</string>
     <string name="cfg_depuracao_android">保持 Android 的设置</string>
-    <string name="cfg_chave">自有 Shell 密钥</string>
+    <string name="cfg_chave">高级访问密钥</string>
     <string name="cfg_calculando">计算中…</string>
     <string name="cfg_erro">错误：%1$s</string>
     <string name="cfg_licencas">许可和致谢</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">悬浮窗</string>
     <string name="rec_sobre_sem">没有它：便签和无需电脑的配对不会显示在应用上方</string>
     <string name="rec_seguras">安全设置</string>
-    <string name="rec_seguras_sem">没有它：无法更改 DNS，也无法自动重启按键服务和无线调试（只能用电脑或Sofaly Shell）</string>
+    <string name="rec_seguras_sem">没有它：无法更改 DNS，按键服务和无线调试也不会自动重启（仅限使用电脑或 Sofaly 高级访问）</string>
     <string name="rec_teclas">按键服务</string>
     <string name="rec_teclas_sem">没有它：按主屏幕键可能打开 Google 启动器，Netflix/YouTube 按键也不会被重新分配</string>
     <string name="rec_tudo">一切齐全</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">我的服务器</string>
     <string name="dns_adicionar">+  添加服务器</string>
     <string name="dns_adicionar_det">DNS-over-TLS 地址，例如 dns.example.com</string>
-    <string name="dns_sem_permissao">没有更改 DNS 的权限。网页面板暂时无法授予：请在设置 › 系统 › 高级中配对 Sofaly 的 shell。</string>
+    <string name="dns_sem_permissao">没有更改 DNS 的权限。网页面板暂时还不能授予：请在设置 › 系统 › 高级中开启 Sofaly 高级访问。</string>
     <string name="dns_troque_antes">删除此服务器前请先切换到其他服务器</string>
     <string name="dns_remover_q">删除 %1$s？</string>
     <string name="dns_remover">删除</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">应用（最近 7 天）</string>
     <string name="diag_lendo">正在读取应用历史</string>
     <string name="diag_sem_perm">没有读取其他应用崩溃记录的权限</string>
-    <string name="diag_sem_perm_det">Sofaly会通过自有 Shell 为自己授予 READ_LOGS 和 DUMP；请等待几分钟或重启电视</string>
+    <string name="diag_sem_perm_det">Sofaly 通过高级访问授予自己读取电视日志的权限；请等几分钟或重启电视</string>
     <string name="diag_nada">无记录</string>
     <string name="diag_erros">Sofaly 错误（由 Sofaly 记录）</string>
     <string name="diag_sem_erros">没有记录的错误</string>
@@ -768,12 +768,12 @@
     <string name="home_instalado_externo">%1$s 已在外部存储上。</string>
     <string name="home_instalado_dispositivo">%1$s 已回到本机。</string>
     <string name="home_instalar_lugar_falhou">无法移动 %1$s：%2$s</string>
-    <string name="home_instalar_lugar_sem_shell">电视自带的 shell 未启用</string>
+    <string name="home_instalar_lugar_sem_shell">电视的高级访问未开启</string>
     <string name="home_instalar_lugar_sem_pendrive">没有设为电视存储的 U 盘</string>
     <string name="st_titulo">U 盘和存储</string>
     <string name="st_explica">选择电视如何使用 U 盘。空间不够？它可以变成电视存储，放大型应用。</string>
     <string name="st_linha_det">把 U 盘用作电视存储</string>
-    <string name="st_sem_shell">需要电视自带的 shell（设置 › 系统 › 高级）。</string>
+    <string name="st_sem_shell">需要电视的高级访问（设置 › 系统 › 高级）。</string>
     <string name="st_sem_pen">没有插入 U 盘。</string>
     <string name="st_tv_livre">电视存储：%2$s 中剩余 %1$s</string>
     <string name="st_pen">U 盘 · %1$s · %2$s</string>

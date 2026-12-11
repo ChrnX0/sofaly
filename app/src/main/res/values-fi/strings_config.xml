@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT ja muut yhdistävät TV:hen MCP:n kautta (PIN-koodin tai Google-tilin lisäksi).</string>
     <string name="cl_acao_mcp_acoes">Tekoälyn pyytämät toiminnot</string>
     <string name="cl_acao_mcp_acoes_det">Sovelluksen avaaminen, äänenvoimakkuus, herätys ja muut suljetusta luettelosta.</string>
-    <string name="cl_acao_mcp_shell">Tekoälyn komentotulkkikomennot</string>
-    <string name="cl_acao_mcp_shell_det">Mikä tahansa komento TV:n komentotulkissa, kuten adb. Vaarallisin.</string>
+    <string name="cl_acao_mcp_shell">Tekoälyn laajennetut komennot</string>
+    <string name="cl_acao_mcp_shell_det">Mikä tahansa komento TV:ssä, kuten adb. Vaarallisin.</string>
     <string name="cl_acao_instalar">Sovelluksen asentaminen</string>
     <string name="cl_acao_instalar_det">Paneelista lähetetty APK (PIN-koodin lisäksi).</string>
     <string name="cl_acao_remover">Sovelluksen poistaminen, pysäyttäminen tai tietojen tyhjentäminen</string>

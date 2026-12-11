@@ -477,7 +477,7 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "descongelar" -> if (req.metodo == "POST") {
                 if (!sessoes.elevada(token)) return precisaPin()
                 return acaoApp(ip, "descongelar", pacote) {
-                    if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o shell próprio está ligado?)"
+                    if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o acesso avançado está ligado?)"
                 }
             }
             "parar" -> if (req.metodo == "POST") {
