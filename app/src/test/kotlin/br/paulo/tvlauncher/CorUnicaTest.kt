@@ -30,6 +30,13 @@ class CorUnicaTest {
         }
     }
 
+    /** Trocar a cor refaz a HOME ao voltar: sem isso a cruz e o cache dela (HomeCrossIconCache) ficavam com a cor velha. */
+    @Test fun trocarCorRefazAHome() {
+        val assinatura = CodeSource.file("HomeRecreate.kt").readText()
+            .substringAfter("fun MainActivity.assinaturaDoLayout()").substringBefore("fun MainActivity.recriar")
+        assertTrue(assinatura.contains("LayoutHome.corIcones(this)"))
+    }
+
     /** Paleta: sem laranja (é da marca e da seleção), sem rosa, e legível no fundo escuro (contraste >= 4.5 com a NIGHT). */
     @Test fun paletaSemLaranjaSemRosaELegivel() {
         for (c in LayoutHome.CorIcones.entries.mapNotNull { it.cor }) {
