@@ -1,5 +1,10 @@
 // Painel em sv (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Stör inte under film: vanliga aviseringar väntar och kommer tillbaka i en sammanfattning (alarm, dörrklocka och säkerhetslarm visas alltid)",
+"Contar também como foram os consertos":"Berätta också hur reparationerna gick",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Bara tv-modellen, vad som gick sönder och vad som fixade det, utan att säga vilket hem. Ber om din bekräftelse, med listan över vad som skickas.",
+"Contar também como foram os consertos?":"Berätta också hur reparationerna gick?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"En gång om dagen, utan att säga vilket hem: tv-modellen, vad som gick sönder och vad som fixade det. Det som aldrig skickas står under \"Så fungerar det\" på samma sida.",
+"Sim, contar":"Ja, berätta",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Bekräfta i telefon att den andra tv:n visar samma siffror",
 "Se forem diferentes, cancele":"Om de skiljer sig, avbryt",
 "Outras casas":"Andra hem",

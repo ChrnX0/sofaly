@@ -1,5 +1,10 @@
 // Painel em nb (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ikke forstyrr under film: vanlige varsler venter og kommer tilbake i en oppsummering (alarm, dørklokke og sikkerhetsvarsler vises alltid)",
+"Contar também como foram os consertos":"Fortell også hvordan reparasjonene gikk",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Bare tv-modellen, hva som gikk i stykker og hva som fikset det, uten å si hvilket hjem. Ber om bekreftelsen din, med listen over hva som sendes.",
+"Contar também como foram os consertos?":"Fortelle også hvordan reparasjonene gikk?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"En gang om dagen, uten å si hvilket hjem: tv-modellen, hva som gikk i stykker og hva som fikset det. Det som aldri sendes, står under «Slik virker det» på samme side.",
+"Sim, contar":"Ja, fortell",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Bekreft over telefonen at den andre TV-en viser de samme tallene",
 "Se forem diferentes, cancele":"Hvis de er ulike, avbryt",
 "Outras casas":"Andre hjem",

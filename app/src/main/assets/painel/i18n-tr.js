@@ -1,5 +1,10 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Film sırasında rahatsız etme: sıradan bildirimler bekler ve özet olarak geri gelir (alarm, kapı zili ve güvenlik uyarıları her zaman görünür)",
+"Contar também como foram os consertos":"Onarımların nasıl geçtiğini de paylaş",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Yalnızca TV modeli, neyin bozulduğu ve neyin düzelttiği, hangi ev olduğunu söylemeden. Onayınızı ister ve nelerin gönderildiğinin listesini gösterir.",
+"Contar também como foram os consertos?":"Onarımların nasıl geçtiği de paylaşılsın mı?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"Günde bir kez, hangi ev olduğunu söylemeden: TV modeli, neyin bozulduğu ve neyin düzelttiği. Hiçbir zaman gönderilmeyenler aynı sayfada «Nasıl çalışır» bölümündedir.",
+"Sim, contar":"Evet, paylaş",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Diğer TV'nin aynı rakamları gösterdiğini telefonla kontrol edin",
 "Se forem diferentes, cancele":"Farklıysa iptal edin",
 "Outras casas":"Diğer evler",

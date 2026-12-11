@@ -1,5 +1,10 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ne zavarjanak filmnézés közben: a szokásos értesítések várnak, és összefoglalóban térnek vissza (az ébresztő, a csengő és a biztonsági riasztások mindig megjelennek)",
+"Contar também como foram os consertos":"Mondja el azt is, hogyan sikerültek a javítások",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Csak a tévé típusa, mi romlott el és mi javította meg, anélkül, hogy megmondaná, melyik otthonról van szó. Megerősítést kér, az elküldött adatok listájával.",
+"Contar também como foram os consertos?":"Elmondja azt is, hogyan sikerültek a javítások?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"Naponta egyszer, anélkül, hogy megmondaná, melyik otthonról van szó: a tévé típusa, mi romlott el és mi javította meg. Ami soha nem távozik, az a(z) „Hogyan működik” alatt van, ugyanezen az oldalon.",
+"Sim, contar":"Igen, elmondja",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Telefonon ellenőrizd, hogy a másik tévé ugyanezeket a számokat mutatja",
 "Se forem diferentes, cancele":"Ha eltérnek, szakítsd meg",
 "Outras casas":"Más otthonok",

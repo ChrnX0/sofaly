@@ -1,5 +1,10 @@
 // Painel em ru (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не беспокоить во время фильмов: обычные уведомления ждут и возвращаются сводкой (будильник, дверной звонок и оповещения безопасности показываются всегда)",
+"Contar também como foram os consertos":"Сообщать также, как прошли ремонты",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Только модель телевизора, что сломалось и что это исправило, без указания, из какого дома. Просит вашего подтверждения и показывает список того, что отправляется.",
+"Contar também como foram os consertos?":"Сообщать также, как прошли ремонты?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"Раз в день, без указания, из какого дома: модель телевизора, что сломалось и что это исправило. То, что не уходит никогда, описано в разделе «Как это работает» на этой же странице.",
+"Sim, contar":"Да, сообщать",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Сверьте по телефону, что другой телевизор показывает те же цифры",
 "Se forem diferentes, cancele":"Если они отличаются, отмените",
 "Outras casas":"Другие дома",

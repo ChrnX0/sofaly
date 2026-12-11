@@ -1,5 +1,10 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"映画の間は通知を控える：通常の通知は待機し、あとでまとめて表示されます（アラーム、ドアベル、防犯アラートは常に表示）",
+"Contar também como foram os consertos":"修理がどうなったかも伝える",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"テレビの機種、壊れたもの、直したものだけで、どの家かは伝えません。送られる内容の一覧とともに、確認をお願いします。",
+"Contar também como foram os consertos?":"修理がどうなったかも伝えますか？",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"1日1回、どの家かは伝えずに、テレビの機種、壊れたもの、直したものを送ります。決して送られないものは、同じページの「仕組み」にあります。",
+"Sim, contar":"はい、伝える",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"相手のテレビに同じ数字が出ているか、電話で確かめてください：",
 "Se forem diferentes, cancele":"違っていたらキャンセルしてください。",
 "Outras casas":"ほかの家",

@@ -1,5 +1,10 @@
 // Painel em el (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Μην ενοχλείτε κατά τις ταινίες: οι συνηθισμένες ειδοποιήσεις περιμένουν και επιστρέφουν σε σύνοψη (το ξυπνητήρι, το κουδούνι και οι ειδοποιήσεις ασφαλείας εμφανίζονται πάντα)",
+"Contar também como foram os consertos":"Να λέει και πώς πήγαν οι επισκευές",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Μόνο το μοντέλο της τηλεόρασης, τι χάλασε και τι το διόρθωσε, χωρίς να λέει από ποιο σπίτι. Ζητά την επιβεβαίωσή σας, με τη λίστα όσων στέλνονται.",
+"Contar também como foram os consertos?":"Να λέει και πώς πήγαν οι επισκευές;",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"Μία φορά την ημέρα, χωρίς να λέει από ποιο σπίτι: το μοντέλο της τηλεόρασης, τι χάλασε και τι το διόρθωσε. Όσα δεν φεύγουν ποτέ βρίσκονται στο «Πώς λειτουργεί», στην ίδια σελίδα.",
+"Sim, contar":"Ναι, να λέει",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Βεβαιωθείτε στο τηλέφωνο ότι η άλλη τηλεόραση δείχνει τους ίδιους αριθμούς",
 "Se forem diferentes, cancele":"Αν διαφέρουν, ακυρώστε",
 "Outras casas":"Άλλα σπίτια",

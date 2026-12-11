@@ -1,5 +1,10 @@
 // Painel em es (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"No molestar durante películas: los avisos comunes esperan y vuelven en un resumen (alarma, timbre y alertas de seguridad siempre aparecen)",
+"Contar também como foram os consertos":"Contar también cómo fueron las reparaciones",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Solo el modelo del televisor, qué falló y qué lo arregló, sin decir de qué casa. Pide tu confirmación, con la lista de lo que se envía.",
+"Contar também como foram os consertos?":"¿Contar también cómo fueron las reparaciones?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"Una vez al día, sin decir de qué casa: el modelo del televisor, qué falló y qué lo arregló. Lo que nunca sale está en «Cómo funciona», en esta misma página.",
+"Sim, contar":"Sí, contar",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Confirma por teléfono que la otra TV muestra los mismos números",
 "Se forem diferentes, cancele":"Si son distintos, cancela",
 "Outras casas":"Otras casas",
