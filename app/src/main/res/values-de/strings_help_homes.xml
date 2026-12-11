@@ -42,8 +42,8 @@
     <string name="hoh_forgot">Erledigt. Ab jetzt ein neuer Code; das Gesendete wird innerhalb von 30 Tagen gelöscht.</string>
     <string name="hoh_row_det">Was sie mit anderen Zuhause teilt und wie man es ausschaltet</string>
     <string name="hoh_sentry_start">Absturzberichte senden</string>
-    <string name="hoh_sentry_start_det">Optional. Stürzt Sofaly ab, sendet es die technische Spur (nur Codezeilen, nie Meldungen, Namen, Adressen oder Eingaben). Aus, bis Sie es wählen.</string>
+    <string name="hoh_sentry_start_det">Optional. Wenn Sofaly abstürzt oder einfriert, sendet es eine technische Spur an Sentry, einen US-Dienst: Codezeilen, Sofaly-Version, Fernsehermodell, Android-Version und, falls ein Update es langsamer gemacht hat, zwei Geschwindigkeitswerte. Nie Nachrichten, Namen, Apps oder etwas, das Sie getippt haben. Aus, bis Sie es wählen.</string>
     <string name="hoh_sentry_stop">Absturzberichte nicht mehr senden</string>
-    <string name="hoh_sentry_stop_det">Es wird nichts mehr gesendet. Der andere Schalter bleibt unverändert.</string>
-    <string name="hoh_sentry_thanks">Danke! Absturzberichte sind aktiviert.</string>
+    <string name="hoh_sentry_stop_det">Es wird nichts mehr gesendet. „Anderen Zuhause helfen“ bleibt unverändert.</string>
+    <string name="hoh_sentry_thanks">Danke! Absturzberichte sind an. „Ansehen, was heute gesendet wird“ zeigt genau, was gesendet wird.</string>
 </resources>

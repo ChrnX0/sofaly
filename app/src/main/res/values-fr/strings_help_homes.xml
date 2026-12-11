@@ -42,8 +42,8 @@
     <string name="hoh_forgot">C\'est fait. Nouveau code dès maintenant ; ce qui a été envoyé est effacé sous 30 jours.</string>
     <string name="hoh_row_det">Ce qu\'elle partage avec d\'autres foyers, et comment le désactiver</string>
     <string name="hoh_sentry_start">Envoyer les rapports de plantage</string>
-    <string name="hoh_sentry_start_det">Facultatif. Si Sofaly plante, elle envoie la trace technique (lignes de code seulement, jamais de messages, noms, adresses ni ce que vous avez saisi). Désactivé jusqu\'à votre choix.</string>
+    <string name="hoh_sentry_start_det">Facultatif. Si Sofaly plante ou se fige, elle envoie une trace technique à Sentry, un service américain : lignes de code, version de Sofaly, modèle de la TV, version d\'Android et, si une mise à jour l\'a ralentie, deux chiffres de vitesse. Jamais de messages, de noms, d\'applications ni rien de ce que vous avez saisi. Désactivé tant que vous ne choisissez pas.</string>
     <string name="hoh_sentry_stop">Arrêter d\'envoyer les rapports de plantage</string>
-    <string name="hoh_sentry_stop_det">Plus rien n\'est envoyé. L\'autre commutateur ne change pas.</string>
-    <string name="hoh_sentry_thanks">Merci ! Les rapports de plantage sont activés.</string>
+    <string name="hoh_sentry_stop_det">Plus rien n\'est envoyé. « Aider d\'autres foyers » ne change pas.</string>
+    <string name="hoh_sentry_thanks">Merci ! Les rapports de plantage sont activés. « Voir ce qui part aujourd\'hui » montre exactement ce qui est envoyé.</string>
 </resources>

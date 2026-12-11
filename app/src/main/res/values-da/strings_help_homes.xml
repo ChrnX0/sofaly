@@ -42,8 +42,8 @@
     <string name="hoh_forgot">Færdig. Ny kode fra nu af; det sendte slettes inden for 30 dage.</string>
     <string name="hoh_row_det">Hvad den deler med andre hjem, og hvordan du slår det fra</string>
     <string name="hoh_sentry_start">Send nedbrudsrapporter</string>
-    <string name="hoh_sentry_start_det">Valgfrit. Hvis Sofaly går ned, sendes det tekniske spor (kun kodelinjer, aldrig beskeder, navne, adresser eller noget, du har skrevet). Slået fra, til du vælger.</string>
+    <string name="hoh_sentry_start_det">Valgfrit. Hvis Sofaly går ned eller hænger, sendes et teknisk spor til Sentry, en amerikansk tjeneste: kodelinjer, Sofaly-version, tv-model, Android-version og, hvis en opdatering gjorde den langsommere, to hastighedstal. Aldrig beskeder, navne, apps eller noget, du har skrevet. Slået fra, til du vælger.</string>
     <string name="hoh_sentry_stop">Stop med at sende nedbrudsrapporter</string>
-    <string name="hoh_sentry_stop_det">Der sendes ikke mere. Den anden kontakt ændres ikke.</string>
-    <string name="hoh_sentry_thanks">Tak! Nedbrudsrapporter er slået til.</string>
+    <string name="hoh_sentry_stop_det">Der sendes ikke mere. “Hjælp andre hjem” ændres ikke.</string>
+    <string name="hoh_sentry_thanks">Tak! Nedbrudsrapporter er slået til. “Se, hvad der sendes i dag” viser præcis, hvad der sendes.</string>
 </resources>
