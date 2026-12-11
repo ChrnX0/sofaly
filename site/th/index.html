@@ -131,6 +131,8 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .wi::after{content:'';position:absolute;left:50%;top:50%;width:calc(44px/var(--sc,1));height:calc(var(--hh,24px)/var(--sc,1));transform:translate(-50%,-50%)}
 
 .wi.cur{cursor:default}
+/* celular: o trilho encosta na borda esquerda e o alvo de 44 px era cortado (36 px úteis); empurra o alvo invisível para dentro da tela, sem mexer no desenho */
+@media (max-width:699px){.wi:not(.cur)::after{transform:translate(calc(-50% + 9px/var(--sc,1)),-50%)}}
 .wi:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:6px}
 .wline{position:absolute;left:calc((var(--M) + 42)*var(--u));right:calc(40*var(--u));bottom:calc(134*var(--u));min-height:calc(32*var(--u));display:flex;align-items:flex-end;gap:0}
 .wname{font:400 calc(24*var(--u)) Nunito;color:#fff;flex:none}
