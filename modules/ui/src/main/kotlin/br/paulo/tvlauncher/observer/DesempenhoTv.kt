@@ -251,6 +251,9 @@ object DesempenhoTv {
     /** Mediana do tempo de abertura da HOME na versão atual (relatório de compatibilidade). Null sem medida. */
     fun aberturaMediana(ctx: Context): Int? = Desempenho.mediana(medidas(ctx).second.aberturas)
 
+    /** Para o Sentry: (quadro lento de agora, o da versão anterior) só se a versão atual piorou; senão null. */
+    fun lentoParaSentry(ctx: Context): Pair<Int, Int>? = comparacao(ctx)?.takeIf { it.piorou }?.let { it.p90Agora to it.p90Antes }
+
     fun comparacao(ctx: Context): Desempenho.Comparacao? = medidas(ctx).let { (a, b) -> Desempenho.comparar(a, b) }
 
     /** Para o painel (Extras) e o MCP. */

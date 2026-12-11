@@ -253,6 +253,11 @@ class HelpOtherHomesActivity : Activity() {
             org.json.JSONObject()
                 .put(SofyFleetTv.URL_CASES, if (SofyCommunityTv.fleetConsent(this)) SofyFleetTv.today(this) else naoVai)
                 .put(SofyCommunityTv.URL_LESSONS, if (SofyCommunityTv.sharing(this)) SofyCommunityTv.todayBody(this) ?: org.json.JSONObject() else naoVai)
+                .apply {
+                    SentryTv.url()?.let { u ->
+                        put(u, if (SentryTv.on(this@HelpOtherHomesActivity)) SentryTv.todayBody(this@HelpOtherHomesActivity, br.paulo.tvlauncher.observer.DesempenhoTv.lentoParaSentry(this@HelpOtherHomesActivity)) else naoVai)
+                    }
+                }
                 .toString(2)
                 .replace("\\/", "/")   // o JSONObject do Android escreve "https:\/\/api..."; na tela fica o endereço como se lê
         }.getOrDefault("{}")

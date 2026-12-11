@@ -58,4 +58,29 @@ class SentryEnvelopeTest {
         val ev = SentryEnvelope.event("b".repeat(32), 0L, "r", "TV", "14", SentryEnvelope.parseStack(texto), false)
         assertEquals(3, SentryEnvelope.envelope(d, ev, 0L).trim().lines().size)
     }
+
+    @Test fun anrTakesOnlyMainThreadCodeLines() {
+        val trace = "----- pid 1 at 2026 -----\nCmd line: tv.sofaly.launcher\n\n" +
+            "\"Signal Catcher\" daemon prio=10 tid=2 Runnable\n  at x.Other.run(Other.java:1)\n\n" +
+            "\"main\" prio=5 tid=1 Blocked\n  | state=S secret=https://iptv.example/user:senha\n" +
+            "  at br.paulo.tvlauncher.MainActivity.carregar(MainActivity.kt:120)\n" +
+            "  - waiting to lock <0x1> held by thread 9 senha=abc\n" +
+            "  at android.os.Handler.dispatchMessage(Handler.java:106)\n\n" +
+            "\"pool-1\" prio=5 tid=9 Native\n  at y.Pool.run(Pool.java:2)\n"
+        val chain = SentryEnvelope.parseAnr(trace)
+        assertEquals(1, chain.size)
+        assertEquals("ANR", chain[0].type)
+        assertEquals(listOf("carregar", "dispatchMessage"), chain[0].frames.map { it.function })
+        val json = SentryEnvelope.event("a".repeat(32), 1L, "p@1", "m", "14", chain, fatal = false).toString()
+        assertFalse(json.contains("senha")); assertFalse(json.contains("iptv"))
+        assertTrue(SentryEnvelope.parseAnr("nada").isEmpty())
+    }
+
+    @Test fun slowEventHasOnlyNumbersAndFixedText() {
+        val ev = SentryEnvelope.slowEvent("b".repeat(32), 1L, "p@1", "m", "14", 48, 31)
+        assertEquals("Slow frames after update", ev.getJSONObject("message").getString("formatted"))
+        assertEquals("48", ev.getJSONObject("tags").getString("p90_ms"))
+        assertEquals("31", ev.getJSONObject("tags").getString("p90_before_ms"))
+        assertEquals(2, ev.getJSONArray("fingerprint").length())
+    }
 }

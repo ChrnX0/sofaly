@@ -50,6 +50,40 @@ object SentryEnvelope {
         return out
     }
 
+    /**
+     * Trava (ANR): o Android guarda o traço de todas as threads (ApplicationExitInfo.traceInputStream). Só entram as
+     * linhas "at classe.método(Arquivo:linha)" da thread "main": nome de código, nunca texto de tela, endereço ou dado.
+     */
+    fun parseAnr(traceText: String): List<Exc> {
+        val frames = ArrayList<Frame>()
+        var dentro = false
+        for (line in traceText.lineSequence()) {
+            if (line.startsWith("\"")) { if (dentro) break; dentro = line.startsWith("\"main\" prio="); continue }
+            if (!dentro) continue
+            val f = FRAME.find(line) ?: continue
+            frames.add(Frame(f.groupValues[2], f.groupValues[1], f.groupValues[3].toIntOrNull()))
+            if (frames.size >= 40) break
+        }
+        return if (frames.isEmpty()) emptyList() else listOf(Exc("ANR", frames))
+    }
+
+    /**
+     * Lentidão: um evento SEM pilha, só números (quadro lento de agora e da versão anterior, em ms). O texto é fixo
+     * ([kind]); nada vem do aparelho além dos números. Impressão = tipo + versão, para o Sentry juntar numa linha só.
+     */
+    fun slowEvent(eventId: String, whenMs: Long, release: String, device: String, android: String, p90Now: Int, p90Before: Int): JSONObject =
+        JSONObject()
+            .put("event_id", eventId)
+            .put("timestamp", whenMs / 1000.0)
+            .put("platform", "java")
+            .put("level", "warning")
+            .put("release", release)
+            .put("sdk", JSONObject().put("name", "sofaly.tv.own").put("version", "1"))
+            .put("message", JSONObject().put("formatted", "Slow frames after update"))
+            .put("fingerprint", JSONArray().put("slow-frames").put(release))
+            .put("tags", JSONObject().put("device", device).put("android", android)
+                .put("p90_ms", p90Now.toString()).put("p90_before_ms", p90Before.toString()))
+
     /** Mesma queda = mesma impressão: tipo da causa mais funda + as 3 primeiras linhas de código dela. Sem mensagem. */
     fun fingerprint(chain: List<Exc>): String {
         val root = chain.lastOrNull() ?: return "vazio"

@@ -27,11 +27,80 @@ object SentryTv {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)
 
+    /** Lê no máximo [max] bytes (InputStream.readNBytes só existe no Android 13+). */
+    private fun lerAte(s: java.io.InputStream, max: Int): String {
+        val out = java.io.ByteArrayOutputStream(); val buf = ByteArray(8192)
+        while (out.size() < max) { val n = s.read(buf); if (n <= 0) break; out.write(buf, 0, n) }
+        return out.toString("UTF-8")
+    }
+
+    /** O endereço de envio, para a tela "Ver o que vai hoje" (null sem DSN). */
+    fun url(): String? = SentryEnvelope.parseDsn(DSN)?.url
+
     fun available() = SentryEnvelope.parseDsn(DSN) != null
     fun on(ctx: Context) = available() && Extras.numero(ctx, KEY, 0) == VERSION
     fun set(ctx: Context, on: Boolean) = Extras.definirNumero(ctx, KEY, if (on) VERSION else 0)
 
-    fun daily(ctx: Context, now: Long) {
+    /** Um evento pronto para sair. [key] = o que vai para a lista de "já enviados"; [anrAt] = hora do ANR (ou 0). */
+    private class Item(val key: String, val event: JSONObject, val anrAt: Long = 0L)
+
+    private fun versionCode(app: Context): Long? = try {
+        val pi = app.packageManager.getPackageInfo(app.packageName, 0)
+        if (Build.VERSION.SDK_INT >= 28) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
+    } catch (_: Exception) { null }
+
+    private fun newId() = UUID.randomUUID().toString().replace("-", "")
+
+    /**
+     * O que está esperando para ir: quedas (arquivos do [RegistroErros]), travas (ANR) e lentidão, nesta ordem, os MESMOS
+     * eventos que o envio faz (a tela "Ver o que vai hoje" mostra isto). Não envia nem conta nada.
+     * [slow] = (quadro lento de agora, o da versão anterior) só se piorou; quem mede é o :ui ([DesempenhoTv]).
+     */
+    private fun pending(app: Context, now: Long, code: Long, sent: List<String>, anrAt: Long, slow: Pair<Int, Int>?): List<Item> {
+        val rel = "${app.packageName}@$code"
+        val model = Build.MODEL ?: "?"
+        val androidVer = Build.VERSION.RELEASE ?: "?"
+        val out = ArrayList<Item>()
+        for (e in RegistroErros.listar(app)) {
+            if (e.arquivo.name in sent || !e.queda || !e.daVersao(code) || ClockAge.of(e.quando, now) > MAX_AGE_MS) continue
+            val chain = SentryEnvelope.parseStack(e.texto)
+            if (chain.isEmpty()) continue
+            out.add(Item(e.arquivo.name, SentryEnvelope.event(newId(), e.quando, rel, model, androidVer, chain, fatal = true)))
+        }
+        if (Build.VERSION.SDK_INT >= 30) runCatching {
+            val am = app.getSystemService(android.app.ActivityManager::class.java)
+            val lista = am?.getHistoricalProcessExitReasons(app.packageName, 0, 0).orEmpty()
+                .filter { it.reason == android.app.ApplicationExitInfo.REASON_ANR && it.timestamp > anrAt && ClockAge.of(it.timestamp, now) <= MAX_AGE_MS }
+                .sortedBy { it.timestamp }
+            for (i in lista) {
+                val txt = runCatching { i.traceInputStream?.use { st -> lerAte(st, 300_000) } }.getOrNull().orEmpty()
+                val chain = SentryEnvelope.parseAnr(txt)
+                // Sem pilha: não há o que mandar, mas conta como lida (anrAt anda e ela não volta).
+                out.add(Item("anr@${i.timestamp}", if (chain.isEmpty()) JSONObject() else SentryEnvelope.event(newId(), i.timestamp, rel, model, androidVer, chain, fatal = false), i.timestamp))
+            }
+        }
+        val slowKey = "slow@$code"
+        if (slow != null && slowKey !in sent) out.add(Item(slowKey, SentryEnvelope.slowEvent(newId(), now, rel, model, androidVer, slow.first, slow.second)))
+        return out
+    }
+
+    private fun readSent(p: android.content.SharedPreferences) = (p.getString("sentry_sent", "") ?: "").split('|').filter { it.isNotEmpty() }
+
+    /** Para a tela "Ver o que vai hoje": os eventos que sairiam agora (sem enviar). Vazio se nada espera. */
+    fun todayBody(ctx: Context, slow: Pair<Int, Int>?): org.json.JSONArray {
+        val app = ctx.applicationContext
+        val arr = org.json.JSONArray()
+        val code = versionCode(app) ?: return arr
+        val p = prefs(app)
+        pending(app, System.currentTimeMillis(), code, readSent(p), p.getLong("sentry_anr_at", 0L), slow)
+            .filter { it.event.length() > 0 }.take(SentryEnvelope.TOTAL).forEach { arr.put(it.event) }
+        return arr
+    }
+
+    /**
+     * Todas dividem o MESMO teto do dia ([SentryEnvelope.allow]). Rede ruim: para e tenta de novo no próximo ciclo.
+     */
+    fun daily(ctx: Context, now: Long, slow: Pair<Int, Int>? = null) {
         val app = ctx.applicationContext
         val dsn = SentryEnvelope.parseDsn(DSN) ?: return
         if (!on(app)) return
@@ -45,27 +114,26 @@ object SentryTv {
             val o = JSONObject(p.getString("sentry_counts", "{}") ?: "{}")
             o.keys().forEach { counts[it] = o.getInt(it) }
         }
-        val sent = (p.getString("sentry_sent", "") ?: "").split('|').filter { it.isNotEmpty() }.toMutableList()
-        val code = try {
-            val pi = app.packageManager.getPackageInfo(app.packageName, 0)
-            if (Build.VERSION.SDK_INT >= 28) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
-        } catch (_: Exception) { return }
+        val sent = readSent(p).toMutableList()
+        val code = versionCode(app) ?: return
+        var anrAt = p.getLong("sentry_anr_at", 0L)
 
-        for (e in RegistroErros.listar(app)) {
-            if (e.arquivo.name in sent || !e.queda || !e.daVersao(code) || ClockAge.of(e.quando, now) > MAX_AGE_MS) continue
-            val chain = SentryEnvelope.parseStack(e.texto)
-            if (chain.isEmpty()) continue
-            if (!SentryEnvelope.allow(counts, SentryEnvelope.fingerprint(chain))) { sent.add(e.arquivo.name); continue }
-            val ev = SentryEnvelope.event(UUID.randomUUID().toString().replace("-", ""), e.quando, "${app.packageName}@$code",
-                Build.MODEL ?: "?", Build.VERSION.RELEASE ?: "?", chain, fatal = true)
-            val body = SentryEnvelope.envelope(dsn, ev, now).toByteArray()
-            val ok = runCatching {
-                Http.call(Http.Request(dsn.url, method = "POST", body = body, contentType = "application/x-sentry-envelope",
-                    headers = mapOf("X-Sentry-Auth" to dsn.auth), userAgent = "sofaly-tv/1", redirects = Http.Redirects.None)) { it.code in 200..299 }
-            }.getOrDefault(false)
-            if (ok) sent.add(e.arquivo.name) else { counts.clear(); break }   // rede ruim: tenta de novo no próximo ciclo
+        for (item in pending(app, now, code, sent, anrAt, slow)) {
+            val ev = item.event
+            val empty = ev.length() == 0
+            val fp = if (empty) null else ev.getJSONArray("fingerprint").join("|")
+            if (!empty && !SentryEnvelope.allow(counts, fp!!)) { sent.add(item.key); if (item.anrAt > 0) anrAt = item.anrAt; continue }
+            if (!empty) {
+                val body = SentryEnvelope.envelope(dsn, ev, now).toByteArray()
+                val ok = runCatching {
+                    Http.call(Http.Request(dsn.url, method = "POST", body = body, contentType = "application/x-sentry-envelope",
+                        headers = mapOf("X-Sentry-Auth" to dsn.auth), userAgent = "sofaly-tv/1", redirects = Http.Redirects.None)) { r -> r.code in 200..299 }
+                }.getOrDefault(false)
+                if (!ok) { counts.clear(); break }
+            }
+            sent.add(item.key); if (item.anrAt > 0) anrAt = item.anrAt
         }
         p.edit().putString("sentry_day", day).putString("sentry_counts", JSONObject(counts as Map<*, *>).toString())
-            .putString("sentry_sent", sent.takeLast(60).joinToString("|")).apply()
+            .putLong("sentry_anr_at", anrAt).putString("sentry_sent", sent.takeLast(60).joinToString("|")).apply()
     }
 }
