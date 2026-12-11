@@ -161,7 +161,7 @@ the TV's Wi-Fi events, to explain a drop). Care from afar (ideas 77-79, `CuidarD
 It is off by default and needs the resident's consent on the TV: never turn it on at the Sala TV unless Paulo asks.
 Test mute (11/12/2026, `TestMute`): the guardian's self-heal puts the launcher's `PLAY_AUDIO` back to allow; before muting a
 night test with appops, mark it with `EXTRAS --es o test_mute --ei minutos N` (max 720, 0 clears, no `minutos` reads) and the
-self-heal leaves the mute alone until the mark expires.
+self-heal leaves the mute alone until the mark expires. With shell lending on, adb refuses it: use the MCP tool `test_mute` (OAuth) instead.
 `PAINEL_PIN --es pin <6-12 digits>` sets the panel PIN directly only on a TV without one; on a TV that already has a PIN
 it asks on screen and only a PHYSICAL remote OK confirms (02/12/2026). While shell lending can run (mode on with plan,
 or the server still up; `RegrasEmprestimo.adbSoDoDono`), a lent app reaches this receiver as adb, so these are refused:
