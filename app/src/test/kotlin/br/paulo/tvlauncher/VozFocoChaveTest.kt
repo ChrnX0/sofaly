@@ -87,6 +87,25 @@ class VozFocoChaveTest {
      * Boot da Sala (10/12/2026, v495361): o ouvinte de foco e a cruz da HOME pediram a mesma frase em 0,34 s e a gravação
      * tocou duas vezes. A mesma frase pedida de novo logo em seguida fala uma vez só; depois de um tempo, fala de novo.
      */
+    /**
+     * A cruz da HOME agora avisa a voz sem esperar um leitor de tela (boot, 11/12/2026). Com a leitura do foco
+     * DESLIGADA, esse aviso não pode abrir o motor nem falar nada: quem não ligou a chave não ouve a TV.
+     */
+    @Test fun semALeituraDoFocoOAvisoDaCruzNaoFala() {
+        ShadowTextToSpeech.addLanguageAvailability(Locale.getDefault())
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        val antes = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        val a = Robolectric.buildActivity(Activity::class.java).setup().get().also { abertas += it }
+        val item = Button(a).apply { text = "Rádio"; isFocusable = true }
+        a.setContentView(LinearLayout(a).apply { addView(item) })
+        item.requestFocus()
+        Extras.definir(a, Extras.Chave.LER_FOCO, false)
+        VozFoco.aoRetomar(a)
+        VozFoco.anunciar(item); esperar(3_000)
+        assertSame("chave desligada: nenhum motor de voz abriu", antes, ShadowTextToSpeech.getLastTextToSpeechInstance())
+        assertFalse("e nenhuma gravação tocou", VozFoco.tocandoGuardada)
+    }
+
     @Test fun mesmaFraseDuasVezesSeguidasFalaUmaVez() {
         val (_, um, _) = bootComAChaveLigada()
         esperar(500)
