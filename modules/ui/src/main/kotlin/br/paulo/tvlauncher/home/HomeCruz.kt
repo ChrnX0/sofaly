@@ -427,7 +427,8 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz. Antes só com um leitor de tela ligado, e no boot
         // da Sala (10/12/2026, v495361) o nosso serviço de acessibilidade só liga ~23 s depois do processo (o Android
         // ignora serviço que não roda antes do desbloqueio): a HOME ficava muda até lá. A voz do LER_FOCO é nossa.
-        br.paulo.tvlauncher.input.VozFoco.anunciar(this)
+        // A curta (mundo + item) não muda sozinha: é a que pode tocar gravada no boot, com a voz do Google ainda fria.
+        br.paulo.tvlauncher.input.VozFoco.anunciar(this, br.paulo.tvlauncher.input.FalaFoco.frase(listOf(c.nome, i.nome)))
         if (leitor?.isEnabled != true) { rotulos[vivo] = rotulo; return }
         val novo = if (vivo == ID_A) ID_B else ID_A
         rotulos[novo] = rotulo

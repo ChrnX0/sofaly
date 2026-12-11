@@ -300,6 +300,47 @@ class VozFocoChaveTest {
         assertFalse("e a gravação para", VozFoco.tocandoGuardada)
     }
 
+    /**
+     * Boot da Sala (11/12/2026, v496088, 2 reboots): a frase da cruz da HOME mudava a cada boot ("aberto há X min"), nunca
+     * batia com a gravação e o som esperava a voz do Google (~35-45 s). A cruz manda também uma frase curta e estável
+     * (mundo + item): com a voz quente as duas ficam gravadas; no boot, sem gravação da frase inteira, toca a da curta,
+     * mesmo quando o foco da tela já pediu a frase inteira (sem a curta) um instante antes.
+     */
+    @Test fun fraseDaCruzQueMudaTocaACurtaGravadaNoBoot() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        val curta = "Ouvir. Rádio"
+        val (_, um, _) = bootComAChaveLigada()
+        esperar(2_500)
+        shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).simulateSynthesizeToFileResult(TextToSpeech.SUCCESS)
+        val voz = abrirMotor()
+        voz.utteranceProgressListener.onDone("aquecer")   // voz quente: fala pelo motor
+        um.text = "Rádio. aberto há 3 min"
+        VozFoco.anunciar(um, curta); esperar(500)
+        assertEquals("voz quente: a cruz fala a frase inteira", "Rádio. aberto há 3 min", voz.lastSpokenText)
+        val chave = SpokenPhraseCache.keyFor(app, curta)
+        val limite = System.currentTimeMillis() + 5_000
+        while (SpokenPhraseCache.find(app, chave) == null && System.currentTimeMillis() < limite) Thread.sleep(20)
+        val gravada = java.io.File(SpokenPhraseCache.dir(app), "$chave.wav")
+        assertTrue("a curta também ficou gravada", gravada.isFile)
+        gravada.writeBytes(wavPcm(24000, 4800))
+
+        // "Reboot": o tempo passou, a frase inteira mudou; o motor ainda está abrindo.
+        Extras.definir(app, Extras.Chave.LER_FOCO, false); esperar(10)
+        abertas.forEach { it.finish() }; abertas.clear()
+        val (_, um2, dois2) = bootComAChaveLigada()
+        um2.text = "Rádio. aberto há 9 min"
+        dois2.requestFocus(); esperar(10)
+        um2.requestFocus(); esperar(500)   // o foco da tela pede a frase inteira, sem a curta: não tem gravação
+        assertFalse("sem a curta, a frase nova espera o motor", VozFoco.tocandoGuardada)
+        VozFoco.anunciar(um2, curta); esperar(500)
+        val ate = System.currentTimeMillis() + 5_000
+        while (!VozFoco.tocandoGuardada && System.currentTimeMillis() < ate) esperar(20)
+        assertTrue("a cruz traz a curta: toca a gravação dela, sem esperar o motor", VozFoco.tocandoGuardada)
+        assertEquals("AudioTrack", tocador("AudioTrack"))
+        val novo = abrirMotor()
+        assertNull("o motor que abre depois não repete o item", novo.lastSpokenText)
+    }
+
     /** O tocador abre na fila de fundo, depois do pedido: espera até 5 s por [esperado] (o object guarda o do teste anterior). */
     private fun tocador(esperado: String): String? {
         val ate = System.currentTimeMillis() + 5_000
