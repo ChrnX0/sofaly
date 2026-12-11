@@ -1,5 +1,13 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"영화 중 방해 금지: 일반 알림은 기다렸다가 요약으로 다시 표시됩니다(알람, 초인종, 안전 알림은 항상 표시)",
+"DNS privado":"비공개 DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"여기서는 TV가 웹사이트 주소를 어느 서버에 물어볼지만 고릅니다. 필터링은 선택한 서버가 합니다(예: 추적기와 악성코드를 걸러 주는 AdGuard). Sofaly는 설정만 할 뿐 방문하는 사이트를 보지 않습니다. 서버가 응답하지 않으면 TV는 자동으로 돌아갑니다.",
+"Salvar e usar":"저장 후 사용",
+"Nome (opcional)":"이름(선택 사항)",
+"Endereço, ex.: dns.exemplo.com":"주소(예: dns.example.com)",
+"O DNS novo não respondeu. Voltei para o anterior.":"새 DNS가 응답하지 않았습니다. 이전 DNS로 되돌렸습니다.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"잘못된 주소입니다. dns.example.com 같은 이름을 사용하세요(Android는 IP 주소를 허용하지 않음).",
+"troque de servidor antes de remover este":"이 서버를 삭제하기 전에 다른 서버로 전환하세요",
 "Logo ao ligar a TV":"켤 때 로고",
 "Limpeza total":"전체 정리",
 "Regras da casa":"숙소 규칙",

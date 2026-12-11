@@ -1,5 +1,13 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ne zavarjanak filmnézés közben: a szokásos értesítések várnak, és összefoglalóban térnek vissza (az ébresztő, a csengő és a biztonsági riasztások mindig megjelennek)",
+"DNS privado":"Privát DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Itt csak azt választod ki, melyik szervertől kérdezi a tévé a weboldalak címeit. A szűrést a választott szerver végzi (például az AdGuard, amely a követőket és a kártevőket szűri). A Sofaly csak beállítja, és nem látja, milyen oldalakat látogatsz. Ha a szerver nem válaszol többé, a tévé visszavált Automatikusra.",
+"Salvar e usar":"Mentés és használat",
+"Nome (opcional)":"Név (nem kötelező)",
+"Endereço, ex.: dns.exemplo.com":"Cím, pl. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"Az új DNS nem válaszolt. Visszaállt az előzőre.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Érvénytelen cím. Használjon olyan nevet, mint a dns.example.com (az Android nem fogad el IP-számot).",
+"troque de servidor antes de remover este":"váltson szervert, mielőtt ezt eltávolítja",
 "Logo ao ligar a TV":"Logó a TV bekapcsolásakor",
 "Limpeza total":"Teljes tisztítás",
 "Regras da casa":"Házirend",

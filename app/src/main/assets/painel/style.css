@@ -1828,3 +1828,8 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .mais-opcoes { margin-top: 8px; }
 .mais-opcoes > summary { min-height: 44px; display: flex; align-items: center; margin-top: 0; font-size: 15px; }
 .mais-opcoes[open] > summary { color: var(--texto); }
+
+/* DNS privado (PanelDns): uma linha por servidor, botões com alvo de toque de 44 px */
+.linha-dns { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
+.linha-dns > button:first-child { min-height: 44px; flex: 1 1 220px; text-align: left; overflow-wrap: anywhere; }
+.linha-dns > .link { min-height: 44px; }

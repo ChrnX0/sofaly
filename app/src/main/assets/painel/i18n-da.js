@@ -1,5 +1,13 @@
 // Painel em da (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Forstyr ikke under film: almindelige beskeder venter og kommer tilbage i en oversigt (alarm, dørklokke og sikkerhedsadvarsler vises altid)",
+"DNS privado":"Privat DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Her vælger du kun, hvilken server tv'et spørger efter adresser på websteder. Det er den valgte server, der filtrerer (for eksempel AdGuard, som filtrerer sporere og malware). Sofaly slår det bare til og ser ikke, hvilke websteder du besøger. Hvis serveren holder op med at svare, går tv'et tilbage til Automatisk.",
+"Salvar e usar":"Gem og brug",
+"Nome (opcional)":"Navn (valgfrit)",
+"Endereço, ex.: dns.exemplo.com":"Adresse, f.eks. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"Den nye DNS svarede ikke. Skiftede tilbage til den forrige.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Ugyldig adresse. Brug et navn som dns.example.com (Android accepterer ikke et IP-nummer).",
+"troque de servidor antes de remover este":"skift server, før du sletter denne",
 "Logo ao ligar a TV":"Logo, når tv'et tændes",
 "Limpeza total":"Fuld oprydning",
 "Regras da casa":"Husregler",

@@ -1,5 +1,13 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"观影时勿扰：普通通知会先等待，之后以摘要形式返回（闹钟、门铃和安全警报始终显示）",
+"DNS privado":"私人 DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"这里只是选择电视向哪台服务器查询网站地址。过滤由你选的服务器完成（例如能过滤跟踪器和恶意软件的 AdGuard）。Sofaly 只负责设置，看不到你访问的网站。如果服务器不再响应，电视会回到“自动”。",
+"Salvar e usar":"保存并使用",
+"Nome (opcional)":"名称（可选）",
+"Endereço, ex.: dns.exemplo.com":"地址，例如 dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"新 DNS 无响应。已切回之前的 DNS。",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"地址无效。请使用类似 dns.example.com 的名称（Android 不接受 IP 地址）。",
+"troque de servidor antes de remover este":"删除此服务器前请先切换到其他服务器",
 "Logo ao ligar a TV":"开机标志",
 "Limpeza total":"全部清除",
 "Regras da casa":"房屋守则",

@@ -1,5 +1,13 @@
 // Painel em en (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Do not disturb during movies: regular notices wait and appear in a summary afterwards (alarm, doorbell and security alerts always appear)",
+"DNS privado":"Private DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"This only chooses which server the TV asks for website addresses. The server you pick does the filtering (for example AdGuard, which filters trackers and malware). Sofaly just sets it and does not see the sites you visit. If the server stops answering, the TV goes back to Automatic.",
+"Salvar e usar":"Save and use",
+"Nome (opcional)":"Name (optional)",
+"Endereço, ex.: dns.exemplo.com":"Address, e.g. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"The new DNS did not answer. Switched back to the previous one.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Invalid address. Use a name like dns.example.com (Android does not accept an IP number).",
+"troque de servidor antes de remover este":"switch servers before removing this one",
 "Logo ao ligar a TV":"Logo when the TV turns on",
 "Limpeza total":"Full cleanup",
 "Regras da casa":"House rules",
