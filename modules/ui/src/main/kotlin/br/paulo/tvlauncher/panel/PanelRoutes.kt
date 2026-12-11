@@ -435,6 +435,8 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "POST" -> return dnsEscolher(req, token, ip)
         }
         "/api/dns/remove" -> if (req.metodo == "POST") return dnsRemover(req, token, ip)
+        "/api/help-homes" -> if (req.metodo == "GET") return helpHomesEstado()
+        "/api/help-homes/forget" -> if (req.metodo == "POST") return helpHomesEsquecer(token, ip)
         "/api/adguard" -> if (req.metodo == "GET") return json(200, adguardEstado())
         "/api/adguard/key" -> if (req.metodo == "POST") return adguardChave(req, ip)
         "/api/adguard/connect" -> if (req.metodo == "POST") return adguardLigar(ip)

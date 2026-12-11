@@ -2142,6 +2142,39 @@ async function desenharSofy(agora) {
   }
 }
 
+// ---------- "Ajudar outras casas": como funciona e o que vai hoje (PanelHelpHomes.kt) ----------
+// As listas são as mesmas da tela da TV (hoh_goes_list / hoh_never_list), traduzidas pelo dicionário do painel.
+const AJUDA_VAI = ['O modelo da TV e a versão da Sofaly', 'O que quebrou, em categorias', 'Nome e versão dos apps que travaram ou ficaram lentos',
+  'O que consertou e se deu certo', 'Memória e rede em faixas (boa ou fraca)'];
+const AJUDA_NUNCA = ['Seu nome e o nome da sua rede', 'O que você assiste e quando', 'A lista dos seus apps e o que você digita',
+  'Fotos, voz e endereço (o IP não fica guardado)'];
+
+function desenharAjudaCasas(r) {
+  const lista = (el, itens) => el.replaceChildren(...itens.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+  lista($('ajudaVai'), AJUDA_VAI);
+  lista($('ajudaNunca'), AJUDA_NUNCA);
+  $('ajudaEstado').textContent = r.fleet_consent ? 'Ligado: uma vez por dia esta TV conta como foram os consertos'
+    : r.community_share ? 'Ligado pelo painel: só os apps que travaram ou ficaram lentos e as regras de conferir telas'
+    : 'Desligado: nada desta TV é compartilhado';
+  const naoVai = 'Não vai: desligado nesta TV';
+  const pacote = {};
+  pacote[r.url_cases] = r.today_cases || naoVai;
+  pacote[r.url_lessons] = r.today_lessons || naoVai;
+  $('ajudaPacote').textContent = JSON.stringify(pacote, null, 2);
+}
+
+async function carregarAjudaCasas() {
+  try { desenharAjudaCasas(await chamar('GET', '/api/help-homes')); }
+  catch (e) { mostrar($('statusAjuda'), textoErro(e)); }
+}
+
+$('detAjudaCasas').addEventListener('toggle', () => { if ($('detAjudaCasas').open) carregarAjudaCasas(); });
+$('btnEsquecerAjuda').addEventListener('click', async () => {
+  const r = await confirmar('Esquecer o que já mandei', 'Troca o código desta TV. O que já foi não tem mais como ser ligado a ela e some em até 30 dias.',
+    'Esquecer o que já mandei', () => chamar('POST', '/api/help-homes/forget'));
+  if (r) { desenharAjudaCasas(r); mostrar($('statusAjuda'), 'Pronto. Código novo daqui em diante; o que já foi some em até 30 dias.'); }
+});
+
 /** Linhas do registro que não são achados: a sonda da madrugada e a prova de congelamento (fase 3). */
 const EVENTOS_OBSERVADOR = {
   night: 'sonda da madrugada',

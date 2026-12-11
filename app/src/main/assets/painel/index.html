@@ -1365,6 +1365,21 @@
             <label class="marcar"><input id="sofyAjudarCasas" type="checkbox"> Ajudar outras casas</label>
             <p class="aviso-curto">Uma vez por dia, só o nome e a versão dos apps que travaram ou ficaram lentos aqui e as regras que o Sofaly usa para conferir as telas, sem dizer de qual casa. Receber o que outras casas viram fica sempre ligado.</p>
             <p class="aviso-curto" id="sofyAjudarRede" hidden>Na própria TV, também foi aceito contar como foram os consertos: o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Tudo o que vai hoje aparece na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.</p>
+            <details class="mais-opcoes" id="detAjudaCasas">
+              <summary>Como funciona</summary>
+              <p class="aviso-curto" id="ajudaEstado"></p>
+              <h3 class="titulo-ajuda">O que vai</h3>
+              <ul class="lista-simples" id="ajudaVai"></ul>
+              <h3 class="titulo-ajuda">O que nunca sai</h3>
+              <ul class="lista-simples" id="ajudaNunca"></ul>
+              <p class="aviso-curto">Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.</p>
+              <h3 class="titulo-ajuda">Ver o que vai hoje</h3>
+              <p class="aviso-curto">Exatamente o que vai ao servidor. O código da casa troca todo dia.</p>
+              <pre class="pacote-hoje" id="ajudaPacote" tabindex="0"></pre>
+              <p class="aviso-curto">Troca o código desta TV. O que já foi não tem mais como ser ligado a ela e some em até 30 dias.</p>
+              <button class="botao-secundario" id="btnEsquecerAjuda" type="button">Esquecer o que já mandei</button>
+              <p id="statusAjuda" class="aviso" hidden></p>
+            </details>
           </div>
         </div>
         <div id="numerosObservador" class="numeros-saude"></div>
