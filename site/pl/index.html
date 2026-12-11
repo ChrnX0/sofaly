@@ -118,6 +118,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .center .cw{margin-top:calc(14*var(--u));font:600 max(15px,calc(13.5*var(--u))) Manrope;color:var(--cream);text-shadow:0 1px calc(3*var(--u)) rgba(8,8,8,.85)}
 .center .cw:before{content:"";display:inline-block;width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:var(--orange);margin-right:calc(8*var(--u));vertical-align:middle}
 .center .cm{margin-top:calc(12*var(--u));font:600 max(15px,calc(12.5*var(--u))) Manrope;color:#EDEDED;text-shadow:0 1px calc(3*var(--u)) rgba(8,8,8,.85);display:flex;gap:calc(10*var(--u));justify-content:center;align-items:center;flex-wrap:wrap}
+.exits{display:flex;gap:calc(10*var(--u));justify-content:center;margin-top:calc(14*var(--u))}.exits a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 calc(20*var(--u));border-radius:999px;background:rgba(18,18,18,.62);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--cream);text-decoration:none;font:800 max(14px,calc(14*var(--u))) Manrope;transition:background .15s}.exits a:first-child{background:var(--wc,var(--orange));border-color:transparent;color:#161616}.exits a:hover,.exits a:focus-visible{background:rgba(255,255,255,.22);color:#fff}.exits a:first-child:hover,.exits a:first-child:focus-visible{background:#fff;color:#161616}
 .center .pl.ex{background:var(--orange);border-color:var(--orange);color:#1a0f08}.center .fi{color:var(--cream)}
 .center .pl{border:1px solid var(--wc);color:var(--wc);border-radius:99px;padding:calc(2*var(--u)) calc(9*var(--u));font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:max(14px,calc(10.5*var(--u)))}
 .center.pulse h1{color:#fff}
@@ -309,7 +310,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
   <div class="island" id="island" role="status" aria-live="polite"><div class="in" id="islandIn"></div></div>
   <div class="brandpill" id="brandpill"><button class="bp" id="bp" aria-expanded="false" aria-controls="bpm" aria-haspopup="true" aria-label="Sofaly"><svg class="lm" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span class="wm">Sofa<b>ly</b></span><i class="chev"></i></button><nav class="bpm" id="bpm"><div><a href="./" aria-current="page" id="nv_home"></a><a href="./#features" id="nv_features"></a><a href="./#plans" id="nv_plans"></a><a href="./#developers" id="nv_developers"></a><a href="./#help" id="nv_help"></a></div></nav></div>
   <div class="tools"><label class="langw"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg><span class="fl" id="flag" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label><button id="sofyswitch" aria-pressed="true" aria-label="Sofaly tour"><i class="dot"></i><span>Sofy</span></button></div>
-  <div class="center" id="center" aria-live="polite"><div class="ey" id="cey"></div><h1 id="ct"></h1><p class="cd" id="cd"></p><p class="cw" id="cw"></p><p class="cm" id="cm"></p></div>
+  <div class="center" id="center" aria-live="polite"><div class="ey" id="cey"></div><h1 id="ct"></h1><p class="cd" id="cd"></p><p class="cw" id="cw"></p><p class="cm" id="cm"></p><nav class="exits" id="exits"><a id="ex_features" href="./#features" data-k="features"></a><a id="ex_plans" href="./#plans" data-k="plans"></a></nav></div>
   <div id="rail"></div>
   <div class="wline" id="wline"><span class="wname" id="wname"></span><i class="wsep"></i><span class="seg" id="seg"><span class="segin" id="segin"></span></span></div>
   <div class="clip" id="clip"></div>
@@ -404,7 +405,7 @@ if(lsGet('sofaly_night')==='1')$('stage').classList.add('night');
 const PL=p=>p?((I18N[LANG]&&I18N[LANG].ui['plan_'+p])||p):p;
 const FLAG={ar:'🇸🇦',cs:'🇨🇿',da:'🇩🇰',de:'🇩🇪',el:'🇬🇷',en:'🇺🇸',es:'🇪🇸',fi:'🇫🇮',fr:'🇫🇷',hi:'🇮🇳',hu:'🇭🇺',id:'🇮🇩',it:'🇮🇹',ja:'🇯🇵',ko:'🇰🇷',nb:'🇳🇴',nl:'🇳🇱',pl:'🇵🇱',pt:'🇧🇷','pt-PT':'🇵🇹',ro:'🇷🇴',ru:'🇷🇺',sv:'🇸🇪',th:'🇹🇭',tr:'🇹🇷',uk:'🇺🇦',vi:'🇻🇳',zh:'🇨🇳'};
 const HOMEL={en:'Home',pt:'Início','pt-PT':'Início',es:'Inicio',fr:'Accueil',de:'Start',it:'Home',nl:'Home',da:'Hjem',nb:'Hjem',sv:'Hem',fi:'Koti',pl:'Start',cs:'Domů',hu:'Kezdőlap',ro:'Acasă',tr:'Ana sayfa',ru:'Главная',uk:'Головна',el:'Αρχική',id:'Beranda',vi:'Trang chủ',th:'หน้าแรก',ja:'ホーム',ko:'홈',zh:'首页',hi:'होम',ar:'الرئيسية'};
-function navLabels(){const u=(I18N[LANG]&&I18N[LANG].ui)||{};const nv={nv_home:HOMEL[LANG]||'Home',nv_features:u.nav_features||'Features',nv_plans:u.nav_plans||'Plans',nv_developers:u.nav_developers||'Developers',nv_help:u.nav_help||'Help'};for(const k in nv)$(k).textContent=nv[k];}
+function navLabels(){const u=(I18N[LANG]&&I18N[LANG].ui)||{};const nv={nv_home:HOMEL[LANG]||'Home',nv_features:u.nav_features||'Features',nv_plans:u.nav_plans||'Plans',nv_developers:u.nav_developers||'Developers',nv_help:u.nav_help||'Help'};for(const k in nv)$(k).textContent=nv[k];$('ex_features').textContent=nv.nv_features;$('ex_plans').textContent=nv.nv_plans;}
 const bp=$('bp');function bpSet(o){bp.setAttribute('aria-expanded',o);}
 bp.addEventListener('click',e=>{e.stopPropagation();bpSet(bp.getAttribute('aria-expanded')!=='true')});
 $('brandpill').addEventListener('keydown',e=>{if(e.key==='Escape'){bpSet(false);bp.focus()}e.stopPropagation()});
@@ -516,9 +517,11 @@ function place(k,instant){const w=W[k].sofy,vw=innerWidth,wd=sofy.offsetWidth;
   if(instant||RM){sofy.style.transform='translateX('+x+'px)';sx=x;speak();return}
   flip.style.transform='scaleX('+dir+')';sofy.classList.add('walk');sofy.style.transform='translateX('+x+'px)';sx=x;
   walkT=setTimeout(()=>{sofy.classList.remove('walk');flip.style.transform='scaleX(1)';speak()},1250)}
-function speak(){if(!tour||innerWidth<700)return;sofy.classList.add('say');$('eyes').textContent='^ ^';$('mouth').textContent='◡'}
-function quiet(){sofy.classList.remove('say');$('eyes').textContent='• •';$('mouth').textContent='‿'}
+let spkT;/* o balão não disputa o título: só abre sozinho depois de 6 s sem toque, tecla ou rolagem; toque na Sofy abre na hora */
+function speak(){clearTimeout(spkT);if(!tour||innerWidth<700)return;spkT=setTimeout(()=>{if(tour&&!sh&&!scr){sofy.classList.add('say');$('eyes').textContent='^ ^';$('mouth').textContent='◡'}},6000)}
+function quiet(){clearTimeout(spkT);sofy.classList.remove('say');$('eyes').textContent='• •';$('mouth').textContent='‿'}
 $('bubbleX').addEventListener('click',quiet);
+['keydown','wheel','touchstart'].forEach(t=>addEventListener(t,()=>{if(!sofy.classList.contains('say'))speak()},{passive:true}));
 document.addEventListener('pointerdown',e=>{if(innerWidth<700&&sofy.classList.contains('say')&&!sofy.contains(e.target))quiet()});/* celular: toque fora fecha o balão, que cobre o texto do centro */
 sofy.querySelector('svg').addEventListener('click',()=>{if(sofy.classList.contains('say'))quiet();else{sofy.classList.add('say');$('eyes').textContent='^ ^';$('mouth').textContent='◡'}});
 
@@ -715,6 +718,7 @@ sheetEl.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closes
 $('bpm').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;const k=a.id.slice(3);
   if(['features','plans','developers','help'].includes(k)){e.preventDefault();Snd.init();bpSet(false);openSheet(k,{from:bp,hist:sh?'replace':'push'})}
   else if(k==='home'){e.preventDefault();Snd.init();bpSet(false);if(sh)dismissSheet();else if(cur!==0)goWorld(0,true);bp.focus()}});
+$('exits').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();Snd.init();openSheet(a.dataset.k,{from:a,hist:sh?'replace':'push'})});
 addEventListener('popstate',()=>{const id=SA[location.hash.slice(1)];if(id){shPush=false;openSheet(id,{from:bp})}else if(sh){shPush=false;closeSheet()}});
 /* ---------- começo ---------- */
 metrics();
