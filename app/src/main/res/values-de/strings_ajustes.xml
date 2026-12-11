@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">Netzwerk, Werkzeuge, Werks-Apps, Berechtigungen und Shell. Selten nötig</string>
     <string name="cfg2_sec_visitas">Gäste</string>
     <string name="cfg2_sec_celular">Vom Handy</string>
+    <string name="cfg_no_celular">Am Handy einstellen</string>
     <string name="cfg2_sec_ferramentas">Werkzeuge</string>
     <string name="cfg2_sec_ocultos_sistema">Von Sofaly ausgeblendete System-Apps</string>
     <string name="cfg2_apps_visita_det">Wähle, welche Apps verschwinden, solange der Gastmodus an ist</string>

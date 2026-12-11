@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.content.Intent
 import android.view.View
 import android.widget.LinearLayout
@@ -69,7 +70,8 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         startActivity(TvScreens.intent(this, TvScreens.SOFY_MEMORY))
     }, lp())
     // Backup noturno cifrado (BackupNoturno.kt): as opções ficam numa tela própria; ao voltar, o resumo se atualiza.
-    c.addView(linha(getString(R.string.bkn_titulo), BackupNoturno.resumo(this), seta = true) {
+    // Vieses fase 2 (11/12/2026): com o painel ligado, ajusta-se no celular (QR no cartão); a tela da TV fica em Extras.
+    c.addView(linhaCelular(getString(R.string.bkn_titulo), BackupNoturno.resumo(this), DestinoPainel.BACKUP) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP))
     }, lp())

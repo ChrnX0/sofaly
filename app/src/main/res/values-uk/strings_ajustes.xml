@@ -38,6 +38,7 @@
     <string name="cfg2_aba_avancado_det">Мережа, інструменти, заводські застосунки, дозволи й оболонка. Потрібно рідко.</string>
     <string name="cfg2_sec_visitas">Гості</string>
     <string name="cfg2_sec_celular">З телефона</string>
+    <string name="cfg_no_celular">Налаштувати на телефоні</string>
     <string name="cfg2_sec_ferramentas">Інструменти</string>
     <string name="cfg2_sec_ocultos_sistema">Системні застосунки, приховані Sofaly</string>
     <string name="cfg2_apps_visita_det">Виберіть, які застосунки зникають, поки ввімкнено гостьовий режим</string>

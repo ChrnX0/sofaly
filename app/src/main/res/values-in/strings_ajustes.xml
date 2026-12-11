@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">Jaringan, alat, aplikasi bawaan pabrik, izin, dan shell. Jarang diperlukan</string>
     <string name="cfg2_sec_visitas">Tamu</string>
     <string name="cfg2_sec_celular">Dari ponsel</string>
+    <string name="cfg_no_celular">Atur di ponsel</string>
     <string name="cfg2_sec_ferramentas">Alat</string>
     <string name="cfg2_sec_ocultos_sistema">Aplikasi sistem yang disembunyikan Sofaly</string>
     <string name="cfg2_apps_visita_det">Pilih aplikasi yang hilang saat mode tamu aktif</string>

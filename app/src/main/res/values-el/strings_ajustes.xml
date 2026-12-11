@@ -38,6 +38,7 @@
     <string name="cfg2_aba_avancado_det">Δίκτυο, εργαλεία, εργοστασιακές εφαρμογές, άδειες και shell. Σπάνια χρειάζεται.</string>
     <string name="cfg2_sec_visitas">Επισκέπτες</string>
     <string name="cfg2_sec_celular">Από το κινητό</string>
+    <string name="cfg_no_celular">Ρύθμιση από το κινητό</string>
     <string name="cfg2_sec_ferramentas">Εργαλεία</string>
     <string name="cfg2_sec_ocultos_sistema">Εφαρμογές συστήματος κρυμμένες από τη Sofaly</string>
     <string name="cfg2_apps_visita_det">Επιλέξτε ποιες εφαρμογές εξαφανίζονται όσο είναι ενεργή η λειτουργία επισκέπτη</string>

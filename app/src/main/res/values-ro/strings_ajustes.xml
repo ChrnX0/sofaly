@@ -38,6 +38,7 @@
     <string name="cfg2_aba_avancado_det">Rețea, instrumente, aplicații de fabrică, permisiuni și shell. Rareori necesar.</string>
     <string name="cfg2_sec_visitas">Invitați</string>
     <string name="cfg2_sec_celular">De pe telefon</string>
+    <string name="cfg_no_celular">Setează pe telefon</string>
     <string name="cfg2_sec_ferramentas">Instrumente</string>
     <string name="cfg2_sec_ocultos_sistema">Aplicații de sistem ascunse de Sofaly</string>
     <string name="cfg2_apps_visita_det">Alegeți ce aplicații dispar cât timp modul invitat e activ</string>

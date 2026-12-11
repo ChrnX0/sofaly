@@ -38,6 +38,7 @@
     <string name="cfg2_aba_avancado_det">Netwerk, gereedschap, fabrieksapps, rechten en shell. Zelden nodig.</string>
     <string name="cfg2_sec_visitas">Gasten</string>
     <string name="cfg2_sec_celular">Vanaf je telefoon</string>
+    <string name="cfg_no_celular">Instellen op je telefoon</string>
     <string name="cfg2_sec_ferramentas">Gereedschap</string>
     <string name="cfg2_sec_ocultos_sistema">Systeemapps verborgen door Sofaly</string>
     <string name="cfg2_apps_visita_det">Kies welke apps verdwijnen zolang de gastmodus aan staat</string>

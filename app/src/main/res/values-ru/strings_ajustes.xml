@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">Сеть, инструменты, заводские приложения, разрешения и оболочка. Нужны редко</string>
     <string name="cfg2_sec_visitas">Гости</string>
     <string name="cfg2_sec_celular">С телефона</string>
+    <string name="cfg_no_celular">Настроить на телефоне</string>
     <string name="cfg2_sec_ferramentas">Инструменты</string>
     <string name="cfg2_sec_ocultos_sistema">Системные приложения, скрытые Sofaly</string>
     <string name="cfg2_apps_visita_det">Какие приложения исчезают в гостевом режиме</string>

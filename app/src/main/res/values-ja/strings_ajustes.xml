@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">ネットワーク、ツール、プリインストールアプリ、権限、シェル。ほとんど不要です</string>
     <string name="cfg2_sec_visitas">ゲスト</string>
     <string name="cfg2_sec_celular">スマートフォンから</string>
+    <string name="cfg_no_celular">スマホで設定</string>
     <string name="cfg2_sec_ferramentas">ツール</string>
     <string name="cfg2_sec_ocultos_sistema">Sofaly が隠したシステムアプリ</string>
     <string name="cfg2_apps_visita_det">ゲストモード中に隠すアプリを選びます</string>

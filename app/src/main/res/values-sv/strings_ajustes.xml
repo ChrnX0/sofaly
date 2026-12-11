@@ -38,6 +38,7 @@
     <string name="cfg2_aba_avancado_det">Nätverk, verktyg, fabriksappar, behörigheter och skal. Behövs sällan.</string>
     <string name="cfg2_sec_visitas">Gäster</string>
     <string name="cfg2_sec_celular">Från telefonen</string>
+    <string name="cfg_no_celular">Ställ in på telefonen</string>
     <string name="cfg2_sec_ferramentas">Verktyg</string>
     <string name="cfg2_sec_ocultos_sistema">Systemappar dolda av Sofaly</string>
     <string name="cfg2_apps_visita_det">Välj vilka appar som försvinner medan gästläget är på</string>

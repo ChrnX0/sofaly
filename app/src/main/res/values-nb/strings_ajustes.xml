@@ -38,6 +38,7 @@
     <string name="cfg2_aba_avancado_det">Nettverk, verktøy, fabrikkapper, tillatelser og skall. Trengs sjelden.</string>
     <string name="cfg2_sec_visitas">Gjester</string>
     <string name="cfg2_sec_celular">Fra telefonen</string>
+    <string name="cfg_no_celular">Still inn på telefonen</string>
     <string name="cfg2_sec_ferramentas">Verktøy</string>
     <string name="cfg2_sec_ocultos_sistema">Systemapper skjult av Sofaly</string>
     <string name="cfg2_apps_visita_det">Velg hvilke apper som forsvinner mens gjestemodus er på</string>

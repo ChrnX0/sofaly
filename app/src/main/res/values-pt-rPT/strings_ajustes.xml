@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">Rede, ferramentas, apps de fábrica, permissões e shell. Raramente precisa.</string>
     <string name="cfg2_sec_visitas">Visitas</string>
     <string name="cfg2_sec_celular">Pelo telemóvel</string>
+    <string name="cfg_no_celular">Ajustar no telemóvel</string>
     <string name="cfg2_sec_ferramentas">Ferramentas</string>
     <string name="cfg2_sec_ocultos_sistema">Apps do sistema escondidos pela Sofaly</string>
     <string name="cfg2_apps_visita_det">Escolha quais apps somem enquanto o modo visita está ligado</string>
