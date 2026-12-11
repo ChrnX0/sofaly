@@ -248,6 +248,22 @@ object ApiTv {
         }.isSuccess
     }
 
+    /**
+     * Entra com o código do QR da TV, como o painel faz com "#qr=" (POST /api/entrar-qr), e guarda o cookie no mesmo
+     * CookieManager do WebView. A sessão nasce sem elevação: o que pede PIN continua pedindo. Bloqueante.
+     * O código só é gasto quando a TV responde 200; qualquer outra resposta deixa o painel tentar com ele.
+     */
+    fun entrarPeloQr(tv: Pareamento.Tv, codigo: String): Boolean {
+        val r = chamarUmaVez(tv, "POST", "/api/entrar-qr", JSONObject().put("codigo", codigo))
+        if (r.codigo != 200 || r.cookies.isEmpty()) return false
+        val base = "https://${tv.ip}:${Pareamento.PORTA_HTTPS}/"
+        return runCatching {
+            val cm = CookieManager.getInstance()
+            r.cookies.forEach { cm.setCookie(base, it) }
+            cm.flush()
+        }.isSuccess
+    }
+
     private fun pedirChave(ctx: Context, tv: Pareamento.Tv) {
         val k = Pareamento.chave(tv)
         val agora = System.currentTimeMillis()
