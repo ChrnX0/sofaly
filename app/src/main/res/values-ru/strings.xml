@@ -255,7 +255,7 @@
     <string name="dns_meus">Мои серверы</string>
     <string name="dns_adicionar">+  Добавить сервер</string>
     <string name="dns_adicionar_det">Адрес DNS-over-TLS, например dns.example.com</string>
-    <string name="dns_sem_permissao">"Нет разрешения на смену DNS. С компьютера: "</string>
+    <string name="dns_sem_permissao">Нет разрешения на смену DNS. Веб-панель пока не может его выдать: подключите оболочку Sofaly в Настройки › Система › Расширенные.</string>
     <string name="dns_troque_antes">перед удалением этого сервера выберите другой</string>
     <string name="dns_remover_q">Удалить %1$s?</string>
     <string name="dns_remover">Удалить</string>

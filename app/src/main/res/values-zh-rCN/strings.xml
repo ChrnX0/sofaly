@@ -255,7 +255,7 @@
     <string name="dns_meus">我的服务器</string>
     <string name="dns_adicionar">+  添加服务器</string>
     <string name="dns_adicionar_det">DNS-over-TLS 地址，例如 dns.example.com</string>
-    <string name="dns_sem_permissao">"没有更改 DNS 的权限。在电脑上执行："</string>
+    <string name="dns_sem_permissao">没有更改 DNS 的权限。网页面板暂时无法授予：请在设置 › 系统 › 高级中配对 Sofaly 的 shell。</string>
     <string name="dns_troque_antes">删除此服务器前请先切换到其他服务器</string>
     <string name="dns_remover_q">删除 %1$s？</string>
     <string name="dns_remover">删除</string>

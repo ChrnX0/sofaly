@@ -255,7 +255,7 @@
     <string name="dns_meus">Server saya</string>
     <string name="dns_adicionar">+  Tambah server</string>
     <string name="dns_adicionar_det">Alamat DNS-over-TLS, misalnya dns.example.com</string>
-    <string name="dns_sem_permissao">"Tidak ada izin untuk mengubah DNS. Di komputer: "</string>
+    <string name="dns_sem_permissao">Tidak ada izin untuk mengubah DNS. Panel web belum bisa memberikannya: pasangkan shell Sofaly di Setelan › Sistem › Lanjutan.</string>
     <string name="dns_troque_antes">ganti server sebelum menghapus yang ini</string>
     <string name="dns_remover_q">Hapus %1$s?</string>
     <string name="dns_remover">Hapus</string>

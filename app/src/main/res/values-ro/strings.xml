@@ -308,7 +308,7 @@
     <string name="dns_meus">Serverele mele</string>
     <string name="dns_adicionar">+  Adaugă server</string>
     <string name="dns_adicionar_det">Adresă DNS-over-TLS, de ex. dns.example.com</string>
-    <string name="dns_sem_permissao">"Nicio permisiune pentru schimbarea DNS-ului. Pe un computer: "</string>
+    <string name="dns_sem_permissao">Nicio permisiune pentru schimbarea DNS-ului. Panoul web nu o poate da încă: asociază shellul Sofaly în Setări › Sistem › Avansat.</string>
     <string name="dns_troque_antes">schimbați serverul înainte de a-l elimina pe acesta</string>
     <string name="dns_remover_q">Eliminați %1$s?</string>
     <string name="dns_remover">Elimină</string>

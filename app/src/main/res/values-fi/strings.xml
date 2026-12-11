@@ -308,7 +308,7 @@
     <string name="dns_meus">Omat palvelimeni</string>
     <string name="dns_adicionar">+  Lisää palvelin</string>
     <string name="dns_adicionar_det">DNS-over-TLS-osoite, kuten dns.example.com</string>
-    <string name="dns_sem_permissao">"Ei oikeutta muuttaa DNS:ää. Tietokoneella: "</string>
+    <string name="dns_sem_permissao">Ei oikeutta muuttaa DNS:ää. Verkkopaneeli ei vielä anna sitä: yhdistä Sofalyn komentotulkki kohdassa Asetukset › Järjestelmä › Lisäasetukset.</string>
     <string name="dns_troque_antes">vaihda palvelinta ennen tämän poistamista</string>
     <string name="dns_remover_q">Poistetaanko %1$s?</string>
     <string name="dns_remover">Poista</string>

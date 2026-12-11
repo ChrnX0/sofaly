@@ -308,7 +308,7 @@
     <string name="dns_meus">Mijn servers</string>
     <string name="dns_adicionar">+  Server toevoegen</string>
     <string name="dns_adicionar_det">DNS-over-TLS-adres, zoals dns.example.com</string>
-    <string name="dns_sem_permissao">"Geen toestemming om de DNS te wijzigen. Op een computer: "</string>
+    <string name="dns_sem_permissao">Geen toestemming om de DNS te wijzigen. Het webpaneel kan die nog niet geven: koppel de Sofaly-shell in Instellingen › Systeem › Geavanceerd.</string>
     <string name="dns_troque_antes">kies eerst een andere server voordat je deze verwijdert</string>
     <string name="dns_remover_q">%1$s verwijderen?</string>
     <string name="dns_remover">Verwijderen</string>

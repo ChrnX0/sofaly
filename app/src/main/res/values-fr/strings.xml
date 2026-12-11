@@ -255,7 +255,7 @@
     <string name="dns_meus">Mes serveurs</string>
     <string name="dns_adicionar">+  Ajouter un serveur</string>
     <string name="dns_adicionar_det">Adresse DNS-over-TLS, comme dns.example.com</string>
-    <string name="dns_sem_permissao">"Pas d’autorisation pour changer le DNS. Sur un ordinateur : "</string>
+    <string name="dns_sem_permissao">Pas d’autorisation pour changer le DNS. Le panneau web ne peut pas encore l’accorder : associez le shell de Sofaly dans Paramètres › Système › Avancé.</string>
     <string name="dns_troque_antes">changez de serveur avant de retirer celui-ci</string>
     <string name="dns_remover_q">Retirer %1$s ?</string>
     <string name="dns_remover">Retirer</string>

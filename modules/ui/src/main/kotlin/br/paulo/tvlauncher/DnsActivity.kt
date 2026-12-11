@@ -182,8 +182,7 @@ class DnsActivity : Activity() {
     private fun escolher(modo: Dns.Modo, host: String?) {
         val anterior = Dns.atual(this)   // para a rede de segurança (DnsSeguro): voltar a ele se o novo não resolver
         if (!Dns.aplicar(this, modo, host)) {
-            txtStatus.text = getString(R.string.dns_sem_permissao) +
-                "adb shell pm grant $packageName android.permission.WRITE_SECURE_SETTINGS"   // o pacote desta instalação, nunca um nome fixo
+            txtStatus.text = getString(R.string.dns_sem_permissao)   // frase curta, sem comando: ajuste pesado é do painel, a TV só aponta o caminho
             return
         }
         Dns.esquecerQueCaiu(this)   // a pessoa escolheu de novo: o aviso de "voltou para o automático" deixa de valer

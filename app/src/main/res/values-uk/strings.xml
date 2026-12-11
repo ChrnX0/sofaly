@@ -308,7 +308,7 @@
     <string name="dns_meus">Мої сервери</string>
     <string name="dns_adicionar">+  Додати сервер</string>
     <string name="dns_adicionar_det">Адреса DNS-over-TLS, наприклад dns.example.com</string>
-    <string name="dns_sem_permissao">"Немає дозволу змінювати DNS. На комп\'ютері: "</string>
+    <string name="dns_sem_permissao">Немає дозволу змінювати DNS. Вебпанель поки не може його надати: з\'єднайте оболонку Sofaly у Налаштування › Система › Додатково.</string>
     <string name="dns_troque_antes">перемкніть сервер, перш ніж видаляти цей</string>
     <string name="dns_remover_q">Видалити %1$s?</string>
     <string name="dns_remover">Видалити</string>

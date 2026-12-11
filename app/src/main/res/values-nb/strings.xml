@@ -308,7 +308,7 @@
     <string name="dns_meus">Mine servere</string>
     <string name="dns_adicionar">+  Legg til server</string>
     <string name="dns_adicionar_det">DNS-over-TLS-adresse, som dns.example.com</string>
-    <string name="dns_sem_permissao">"Ingen tillatelse til å endre DNS. På en datamaskin: "</string>
+    <string name="dns_sem_permissao">Ingen tillatelse til å endre DNS. Webpanelet kan ikke gi den ennå: par Sofaly-skallet i Innstillinger › System › Avansert.</string>
     <string name="dns_troque_antes">bytt server før du fjerner denne</string>
     <string name="dns_remover_q">Fjerne %1$s?</string>
     <string name="dns_remover">Fjern</string>

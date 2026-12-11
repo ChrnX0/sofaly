@@ -255,7 +255,7 @@
     <string name="dns_meus">自分のサーバー</string>
     <string name="dns_adicionar">+  サーバーを追加</string>
     <string name="dns_adicionar_det">DNS-over-TLS のアドレス（例: dns.example.com）</string>
-    <string name="dns_sem_permissao">"DNS を変更する権限がありません。パソコンで: "</string>
+    <string name="dns_sem_permissao">DNS を変更する権限がありません。Web パネルではまだ付与できません。設定 › システム › 詳細で Sofaly のシェルをペアリングしてください。</string>
     <string name="dns_troque_antes">削除する前に別のサーバーに切り替えてください</string>
     <string name="dns_remover_q">%1$s を削除しますか？</string>
     <string name="dns_remover">削除</string>

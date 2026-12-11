@@ -308,7 +308,7 @@
     <string name="dns_meus">Οι διακομιστές μου</string>
     <string name="dns_adicionar">+  Προσθήκη διακομιστή</string>
     <string name="dns_adicionar_det">Διεύθυνση DNS-over-TLS, όπως dns.example.com</string>
-    <string name="dns_sem_permissao">"Χωρίς άδεια αλλαγής DNS. Σε υπολογιστή: "</string>
+    <string name="dns_sem_permissao">Χωρίς άδεια αλλαγής DNS. Ο πίνακας ιστού δεν μπορεί να τη δώσει ακόμα: συζεύξτε το shell του Sofaly στις Ρυθμίσεις › Σύστημα › Για προχωρημένους.</string>
     <string name="dns_troque_antes">αλλάξτε διακομιστή πριν αφαιρέσετε αυτόν</string>
     <string name="dns_remover_q">Αφαίρεση του %1$s;</string>
     <string name="dns_remover">Αφαίρεση</string>

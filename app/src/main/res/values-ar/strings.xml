@@ -255,7 +255,7 @@
     <string name="dns_meus">خوادمي</string>
     <string name="dns_adicionar">+  إضافة خادم</string>
     <string name="dns_adicionar_det">عنوان DNS-over-TLS، مثل dns.example.com</string>
-    <string name="dns_sem_permissao">"لا يوجد إذن لتغيير DNS. على كمبيوتر: "</string>
+    <string name="dns_sem_permissao">لا يوجد إذن لتغيير DNS. لوحة الويب لا تمنحه بعد: اقرن صدفة Sofaly في الإعدادات › النظام › متقدم.</string>
     <string name="dns_troque_antes">بدّل الخادم قبل إزالة هذا</string>
     <string name="dns_remover_q">إزالة %1$s؟</string>
     <string name="dns_remover">إزالة</string>
