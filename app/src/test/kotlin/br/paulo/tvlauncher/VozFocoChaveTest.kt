@@ -248,6 +248,8 @@ class VozFocoChaveTest {
         val ate = System.currentTimeMillis() + 5_000
         while (!VozFoco.tocandoGuardada && System.currentTimeMillis() < ate) esperar(20)
         assertTrue("a lista terminou: a frase que esperava toca da gravação, sem esperar o motor", VozFoco.tocandoGuardada)
+        // O motor do Robolectric não grava WAV de verdade: a reserva (MediaPlayer) toca.
+        assertEquals("arquivo que não é WAV PCM toca pelo MediaPlayer", "MediaPlayer", tocador("MediaPlayer"))
         val novo = abrirMotor()
         assertNull("o motor que abre depois não repete a frase", novo.lastSpokenText)
         assertEquals("e aquece a voz", "Sofaly", novo.lastSynthesizeToFileText)
@@ -276,7 +278,8 @@ class VozFocoChaveTest {
             while (SpokenPhraseCache.find(app, chave) == null && System.currentTimeMillis() < limite) Thread.sleep(20)
             java.io.File(SpokenPhraseCache.dir(app), "$chave.wav").also { assertTrue("\"$f\" ficou gravada", it.isFile) }
         }
-        arquivos.forEach { ShadowMediaPlayer.addMediaInfo(DataSource.toDataSource(it.path), ShadowMediaPlayer.MediaInfo()) }
+        // Como o Google grava (WAV PCM 16 bits, 24 kHz, mono): toca com AudioTrack, sem o MediaPlayer (lento no boot).
+        arquivos.forEach { it.writeBytes(wavPcm(24000, 4800)) }
 
         // "Reboot" com a lista já lida. O motor novo abre e não termina nenhuma síntese: a voz está fria.
         Extras.definir(app, Extras.Chave.LER_FOCO, false); esperar(10)
@@ -288,12 +291,30 @@ class VozFocoChaveTest {
         dois2.requestFocus(); esperar(500)
         assertTrue("voz fria: a frase gravada toca da gravação", VozFoco.tocandoGuardada)
         assertNull("e não entra na fila do motor frio", frio.lastSpokenText)
+        assertEquals("WAV PCM toca pelo AudioTrack", "AudioTrack", tocador("AudioTrack"))
 
         // A voz esquentou (o aquecimento terminou): a frase seguinte sai pelo motor e a gravação para.
         frio.utteranceProgressListener.onDone("aquecer")
         um2.requestFocus(); esperar(500)
         assertEquals("voz quente: fala pelo motor", "Rádio", frio.lastSpokenText)
         assertFalse("e a gravação para", VozFoco.tocandoGuardada)
+    }
+
+    /** O tocador abre na fila de fundo, depois do pedido: espera até 5 s por [esperado] (o object guarda o do teste anterior). */
+    private fun tocador(esperado: String): String? {
+        val ate = System.currentTimeMillis() + 5_000
+        while (VozFoco.tocadorDaUltimaGravacao != esperado && System.currentTimeMillis() < ate) esperar(20)
+        return VozFoco.tocadorDaUltimaGravacao
+    }
+
+    /** WAV PCM 16 bits mono com [amostras] de silêncio, como o synthesizeToFile do Google grava. */
+    private fun wavPcm(rate: Int, amostras: Int): ByteArray {
+        val dados = amostras * 2
+        val b = java.nio.ByteBuffer.allocate(44 + dados).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        b.put("RIFF".toByteArray()).putInt(36 + dados).put("WAVE".toByteArray())
+        b.put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1).putInt(rate).putInt(rate * 2).putShort(2).putShort(16)
+        b.put("data".toByteArray()).putInt(dados)
+        return b.array()
     }
 
     /** Frase sem gravação, com o motor abrindo: espera o motor, como antes (nada toca). */
