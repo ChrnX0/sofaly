@@ -129,6 +129,7 @@ class ColunaCategorias(
             addView(TextView(act).apply {
                 text = titulo; textSize = Estilo.Papel.TITULO.sp; typeface = Fontes.nunito(700); setTextColor(papel); maxLines = 1
                 ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(dp(6), 0, dp(6), 0)
+                br.paulo.tvlauncher.home.WorldMark.marcar(act, this)   // azulejo + traço na cor do mundo (Filmes, Séries, TV)
                 // Ao lado da busca e do filtro sobra pouco: "Фильмы" saía "Филь…" e "シリーズ" cortado (telas com dados em
                 // russo e japonês, 02/12/2026). A letra encolhe até caber, no mínimo 70% do título; só então as reticências.
                 val cheio = textSize
