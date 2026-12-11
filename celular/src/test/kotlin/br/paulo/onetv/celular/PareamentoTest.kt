@@ -260,4 +260,17 @@ class PareamentoTest {
         assertTrue(Pareamento.abreFora("http"))
         for (e in listOf("tel", "sms", "intent", "market", "file", "content", "javascript", "", null)) assertFalse("esquema $e", Pareamento.abreFora(e))
     }
+
+    /** Viés 11/12/2026: o QR comum abre o controle; a 1ª configuração, um "ir" para uma aba e o QR sem certificado ficam no painel. */
+    @Test
+    fun qrComumAbreOControle() {
+        val c = "0".repeat(48); val fp = "b".repeat(64)
+        assertTrue(Pareamento.controleAposQr(Pareamento.Lido("192.168.1.50", c, false, fp, "", "")))
+        assertFalse(Pareamento.controleAposQr(Pareamento.Lido("192.168.1.50", c, true, fp, "", "")))
+        assertFalse(Pareamento.controleAposQr(Pareamento.Lido("192.168.1.50", c, false, fp, "", "extras.cartaoCasa")))
+        assertFalse(Pareamento.controleAposQr(Pareamento.Lido("192.168.1.50", c, false, "", "", "")))
+        // O que a TV mostra hoje: o QR de "Entrar pelo celular" lido pelo app chega aqui com o certificado.
+        val lido = Pareamento.ler("http://192.168.1.50:8080/#qr=$c&fp=$fp")
+        assertTrue(lido != null && Pareamento.controleAposQr(lido))
+    }
 }
