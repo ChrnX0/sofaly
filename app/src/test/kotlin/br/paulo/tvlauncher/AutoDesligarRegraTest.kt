@@ -29,6 +29,23 @@ class AutoDesligarRegraTest {
         assertEquals(80 * min, AutoDesligarRegra.prazo(50 * min, 20 * min, 30))
     }
 
+    // ---- Padrão (11/12/2026): 1 h parada, mas o filme e a TV ao vivo seguem até o teto de 3 h ----
+
+    @Test fun padraoApagaATvParadaEmUmaHora() {
+        val padrao = br.paulo.tvlauncher.alarm.AutoOffSetting.DEFAULT_MIN
+        // home parada, nada tocou desde a última tecla: 1 h
+        assertEquals(60 * min, AutoDesligarRegra.prazo(0, 0, padrao))
+        // filme pausado no minuto 40: 1 h depois do último som
+        assertEquals(100 * min, AutoDesligarRegra.prazo(0, 40 * min, padrao))
+    }
+
+    @Test fun padraoNaoCortaATvAoVivoAntesDoTeto() {
+        val padrao = br.paulo.tvlauncher.alarm.AutoOffSetting.DEFAULT_MIN
+        // som visto agora (minuto 150): ainda não desliga; o teto de 3 h sem tecla é que vale
+        assertEquals(180 * min, AutoDesligarRegra.prazo(0, 150 * min, padrao))
+        assertEquals(180 * min, AutoDesligarRegra.prazo(0, 300 * min, padrao))
+    }
+
     // ---- Revisão do #809: som para dormir com timer ----
 
     @Test fun ruidoComTimerSeguraEReconfereACadaMinuto() {
