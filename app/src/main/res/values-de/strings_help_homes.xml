@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Ändert den Code dieses Fernsehers. Das Gesendete lässt sich ihm nicht mehr zuordnen und wird innerhalb von 30 Tagen gelöscht.</string>
     <string name="hoh_forgot">Erledigt. Ab jetzt ein neuer Code; das Gesendete wird innerhalb von 30 Tagen gelöscht.</string>
     <string name="hoh_row_det">Was sie mit anderen Zuhause teilt und wie man es ausschaltet</string>
+    <string name="hoh_sentry_start">Absturzberichte senden</string>
+    <string name="hoh_sentry_start_det">Optional. Stürzt Sofaly ab, sendet es die technische Spur (nur Codezeilen, nie Meldungen, Namen, Adressen oder Eingaben). Aus, bis Sie es wählen.</string>
+    <string name="hoh_sentry_stop">Absturzberichte nicht mehr senden</string>
+    <string name="hoh_sentry_stop_det">Es wird nichts mehr gesendet. Der andere Schalter bleibt unverändert.</string>
+    <string name="hoh_sentry_thanks">Danke! Absturzberichte sind aktiviert.</string>
 </resources>

@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Cambia il codice di questa TV. Ciò che è stato inviato non si può più collegare a lei e viene cancellato entro 30 giorni.</string>
     <string name="hoh_forgot">Fatto. Nuovo codice da ora; ciò che è stato inviato viene cancellato entro 30 giorni.</string>
     <string name="hoh_row_det">Cosa condivide con altre case e come disattivarlo</string>
+    <string name="hoh_sentry_start">Invia segnalazioni di arresti anomali</string>
+    <string name="hoh_sentry_start_det">Facoltativo. Se Sofaly si blocca, invia la traccia tecnica (solo righe di codice, mai messaggi, nomi, indirizzi o ciò che hai digitato). Disattivato finché non scegli.</string>
+    <string name="hoh_sentry_stop">Smetti di inviare segnalazioni di arresti anomali</string>
+    <string name="hoh_sentry_stop_det">Non viene inviato altro. L\'altro interruttore non cambia.</string>
+    <string name="hoh_sentry_thanks">Grazie! Le segnalazioni di arresti anomali sono attive.</string>
 </resources>

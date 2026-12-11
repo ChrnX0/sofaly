@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">รหัสของทีวีเครื่องนี้จะเปลี่ยน สิ่งที่ส่งไปแล้วจะเชื่อมกับเครื่องนี้ไม่ได้อีก และจะถูกลบภายใน 30 วัน</string>
     <string name="hoh_forgot">เสร็จแล้ว ใช้รหัสใหม่ตั้งแต่ตอนนี้ สิ่งที่ส่งไปแล้วจะถูกลบภายใน 30 วัน</string>
     <string name="hoh_row_det">สิ่งที่แชร์กับบ้านอื่นๆ และวิธีปิด</string>
+    <string name="hoh_sentry_start">ส่งรายงานข้อขัดข้อง</string>
+    <string name="hoh_sentry_start_det">ไม่บังคับ หาก Sofaly ขัดข้อง จะส่งร่องรอยทางเทคนิค (เฉพาะบรรทัดโค้ด ไม่ส่งข้อความ ชื่อ ที่อยู่ หรือสิ่งที่คุณพิมพ์) ปิดอยู่จนกว่าคุณจะเลือก</string>
+    <string name="hoh_sentry_stop">หยุดส่งรายงานข้อขัดข้อง</string>
+    <string name="hoh_sentry_stop_det">จะไม่ส่งอะไรอีก สวิตช์อีกตัวไม่เปลี่ยน</string>
+    <string name="hoh_sentry_thanks">ขอบคุณ! เปิดรายงานข้อขัดข้องแล้ว</string>
 </resources>

@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Verandert de code van deze tv. Wat al gestuurd is, kan er niet meer aan gekoppeld worden en wordt binnen 30 dagen gewist.</string>
     <string name="hoh_forgot">Klaar. Vanaf nu een nieuwe code; wat gestuurd is, wordt binnen 30 dagen gewist.</string>
     <string name="hoh_row_det">Wat ze met andere huizen deelt, en hoe je het uitzet</string>
+    <string name="hoh_sentry_start">Crashrapporten verzenden</string>
+    <string name="hoh_sentry_start_det">Optioneel. Als Sofaly crasht, stuurt het het technische spoor (alleen coderegels, nooit berichten, namen, adressen of wat je typte). Uit totdat je kiest.</string>
+    <string name="hoh_sentry_stop">Stoppen met crashrapporten verzenden</string>
+    <string name="hoh_sentry_stop_det">Er wordt niets meer verzonden. De andere schakelaar verandert niet.</string>
+    <string name="hoh_sentry_thanks">Bedankt! Crashrapporten staan aan.</string>
 </resources>

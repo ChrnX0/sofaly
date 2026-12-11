@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Bu TV\'nin kodunu değiştirir. Gönderilenler artık bu TV ile ilişkilendirilemez ve 30 gün içinde silinir.</string>
     <string name="hoh_forgot">Tamam. Bundan sonra yeni bir kod; gönderilenler 30 gün içinde silinir.</string>
     <string name="hoh_row_det">Diğer evlerle neyi paylaştığı ve nasıl kapatılacağı</string>
+    <string name="hoh_sentry_start">Çökme raporları gönder</string>
+    <string name="hoh_sentry_start_det">İsteğe bağlı. Sofaly çökerse teknik izi gönderir (yalnızca kod satırları; asla mesaj, ad, adres veya yazdığınız bir şey değil). Siz seçene kadar kapalı.</string>
+    <string name="hoh_sentry_stop">Çökme raporlarını göndermeyi durdur</string>
+    <string name="hoh_sentry_stop_det">Başka bir şey gönderilmez. Diğer anahtar değişmez.</string>
+    <string name="hoh_sentry_thanks">Teşekkürler! Çökme raporları açık.</string>
 </resources>

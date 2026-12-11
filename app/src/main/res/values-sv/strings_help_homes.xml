@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Den här tv:ns kod byts. Det som skickats kan inte längre kopplas till den och raderas inom 30 dagar.</string>
     <string name="hoh_forgot">Klart. Ny kod från och med nu; det som skickats raderas inom 30 dagar.</string>
     <string name="hoh_row_det">Vad den delar med andra hem, och hur du stänger av det</string>
+    <string name="hoh_sentry_start">Skicka kraschrapporter</string>
+    <string name="hoh_sentry_start_det">Valfritt. Om Sofaly kraschar skickas den tekniska spårningen (bara kodrader, aldrig meddelanden, namn, adresser eller något du skrivit). Av tills du väljer.</string>
+    <string name="hoh_sentry_stop">Sluta skicka kraschrapporter</string>
+    <string name="hoh_sentry_stop_det">Inget mer skickas. Den andra knappen ändras inte.</string>
+    <string name="hoh_sentry_thanks">Tack! Kraschrapporter är på.</string>
 </resources>

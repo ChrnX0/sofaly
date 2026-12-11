@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Код цього телевізора змінюється. Надіслане більше не можна пов\'язати з ним, і воно видаляється протягом 30 днів.</string>
     <string name="hoh_forgot">Готово. Відтепер новий код; надіслане видалиться протягом 30 днів.</string>
     <string name="hoh_row_det">Чим вона ділиться з іншими домівками і як це вимкнути</string>
+    <string name="hoh_sentry_start">Надсилати звіти про збої</string>
+    <string name="hoh_sentry_start_det">За бажанням. Якщо Sofaly зазнає збою, вона надсилає технічний слід (лише рядки коду, ніколи повідомлення, імена, адреси чи те, що ви вводили). Вимкнено, доки ви не оберете.</string>
+    <string name="hoh_sentry_stop">Більше не надсилати звіти про збої</string>
+    <string name="hoh_sentry_stop_det">Більше нічого не надсилається. Інший перемикач не змінюється.</string>
+    <string name="hoh_sentry_thanks">Дякуємо! Звіти про збої ввімкнено.</string>
 </resources>

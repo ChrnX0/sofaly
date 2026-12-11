@@ -41,4 +41,9 @@
     <string name="hoh_forget_det">Mã của TV này sẽ đổi. Những gì đã gửi không còn liên kết được với TV và bị xóa trong 30 ngày.</string>
     <string name="hoh_forgot">Xong. Từ giờ dùng mã mới; những gì đã gửi bị xóa trong 30 ngày.</string>
     <string name="hoh_row_det">Những gì chia sẻ với các nhà khác, và cách tắt</string>
+    <string name="hoh_sentry_start">Gửi báo cáo sự cố</string>
+    <string name="hoh_sentry_start_det">Tùy chọn. Nếu Sofaly gặp sự cố, nó gửi dấu vết kỹ thuật (chỉ dòng mã, không bao giờ là tin nhắn, tên, địa chỉ hay bất cứ thứ gì bạn nhập). Tắt cho đến khi bạn chọn.</string>
+    <string name="hoh_sentry_stop">Ngừng gửi báo cáo sự cố</string>
+    <string name="hoh_sentry_stop_det">Không gửi thêm gì nữa. Công tắc kia không thay đổi.</string>
+    <string name="hoh_sentry_thanks">Cảm ơn! Báo cáo sự cố đã bật.</string>
 </resources>
