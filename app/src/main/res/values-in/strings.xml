@@ -31,10 +31,10 @@
     <string name="cfg_ligado">aktif</string>
     <string name="cfg_so_pc">" · hanya dengan komputer"</string>
     <string name="cfg_perm_fixas">Izin tetap diberikan</string>
-    <string name="cfg_shell_estado">Shell sendiri</string>
+    <string name="cfg_shell_estado">Akses lanjutan</string>
     <string name="cfg_shell_pareado">dipasangkan: Sofaly tersambung lagi sendiri lewat Debugging nirkabel</string>
     <string name="cfg_shell_nunca">belum dipasangkan: gunakan “Pasangkan tanpa PC” di bawah</string>
-    <string name="cfg_sec_shizuku">Shell Sofaly (ADB Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Akses lanjutan Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Pasangkan tanpa PC</string>
     <string name="cfg_parear_det">Membuka layar pemasangan Android dengan keypad Sofaly di atasnya</string>
     <string name="cfg_acess_off">layanan aksesibilitas Sofaly nonaktif</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">Debugging nirkabel</string>
     <string name="cfg_depuracao_on">dijaga tetap aktif oleh Sofaly</string>
     <string name="cfg_depuracao_android">sesuai bawaan Android</string>
-    <string name="cfg_chave">Kunci shell sendiri</string>
+    <string name="cfg_chave">Kunci akses lanjutan</string>
     <string name="cfg_calculando">menghitung…</string>
     <string name="cfg_erro">galat: %1$s</string>
     <string name="cfg_licencas">Lisensi dan kredit</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Tampil di atas</string>
     <string name="rec_sobre_sem">tanpa ini: catatan dan pemasangan tanpa PC tidak tampil di atas aplikasi</string>
     <string name="rec_seguras">Setelan aman</string>
-    <string name="rec_seguras_sem">tanpa ini: DNS tidak bisa diubah dan layanan tombol serta debugging nirkabel tidak bisa dimulai ulang otomatis (hanya dengan PC atau shell Sofaly)</string>
+    <string name="rec_seguras_sem">tanpa ini: DNS tidak bisa diubah dan layanan tombol serta debugging nirkabel tidak bisa dimulai ulang otomatis (hanya dengan PC atau akses lanjutan Sofaly)</string>
     <string name="rec_teclas">Layanan tombol</string>
     <string name="rec_teclas_sem">tanpa ini: HOME bisa membuka launcher Google dan tombol Netflix/YouTube tidak diatur ulang</string>
     <string name="rec_tudo">tidak ada yang kurang</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">Server saya</string>
     <string name="dns_adicionar">+  Tambah server</string>
     <string name="dns_adicionar_det">Alamat DNS-over-TLS, misalnya dns.example.com</string>
-    <string name="dns_sem_permissao">"Tidak ada izin untuk mengubah DNS. Di komputer: "</string>
+    <string name="dns_sem_permissao">Tidak ada izin untuk mengubah DNS. Panel web belum bisa memberikannya: aktifkan akses lanjutan Sofaly di Setelan › Sistem › Lanjutan.</string>
     <string name="dns_troque_antes">ganti server sebelum menghapus yang ini</string>
     <string name="dns_remover_q">Hapus %1$s?</string>
     <string name="dns_remover">Hapus</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Aplikasi (7 hari terakhir)</string>
     <string name="diag_lendo">Membaca riwayat aplikasi</string>
     <string name="diag_sem_perm">Tidak ada izin untuk membaca crash aplikasi lain</string>
-    <string name="diag_sem_perm_det">Sofaly memberi dirinya READ_LOGS dan DUMP lewat shell sendiri; tunggu beberapa menit atau mulai ulang TV</string>
+    <string name="diag_sem_perm_det">Sofaly memberi dirinya izin membaca catatan TV lewat akses lanjutan; tunggu beberapa menit atau mulai ulang TV</string>
     <string name="diag_nada">tidak ada catatan</string>
     <string name="diag_erros">Galat Sofaly (dicatat oleh Sofaly sendiri)</string>
     <string name="diag_sem_erros">Tidak ada galat tercatat</string>
@@ -768,12 +768,12 @@
     <string name="home_instalado_externo">%1$s kini di penyimpanan eksternal.</string>
     <string name="home_instalado_dispositivo">%1$s kembali ke perangkat.</string>
     <string name="home_instalar_lugar_falhou">Tidak bisa memindahkan %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">shell bawaan TV tidak aktif</string>
+    <string name="home_instalar_lugar_sem_shell">akses lanjutan TV tidak aktif</string>
     <string name="home_instalar_lugar_sem_pendrive">tidak ada flashdisk yang diatur sebagai penyimpanan TV</string>
     <string name="st_titulo">Flashdisk dan penyimpanan</string>
     <string name="st_explica">Pilih cara TV memakai flashdisk. Ruang kurang? Bisa jadi penyimpanan TV untuk aplikasi berat.</string>
     <string name="st_linha_det">Gunakan flashdisk sebagai penyimpanan TV</string>
-    <string name="st_sem_shell">Butuh shell bawaan TV (Setelan › Sistem › Lanjutan).</string>
+    <string name="st_sem_shell">Butuh akses lanjutan TV (Setelan › Sistem › Lanjutan).</string>
     <string name="st_sem_pen">Tidak ada flashdisk.</string>
     <string name="st_tv_livre">Penyimpanan TV: %1$s kosong dari %2$s</string>
     <string name="st_pen">Flashdisk · %1$s · %2$s</string>

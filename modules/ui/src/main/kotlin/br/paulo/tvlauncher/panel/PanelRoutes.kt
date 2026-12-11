@@ -305,6 +305,9 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "GET" -> return sofyAiEstado()
             "POST" -> return sofyAiMudar(req, ip)
         }
+        // O que a Sofy aprendeu da casa (as 5 memórias da tela da TV): ler e esquecer (PIN).
+        "/api/sofy/memory" -> if (req.metodo == "GET") return sofyMemoryState()
+        "/api/sofy/memory/forget" -> if (req.metodo == "POST") return sofyMemoryForget(req, token, ip)
         "/api/saude/liberar" -> if (req.metodo == "POST") return liberarMemoria(ip)
         // Fotos do protetor de tela (FotosProtetor.kt): pasta privada do launcher, só imagens.
         "/api/fotos" -> if (req.metodo == "GET") return fotosProtetor()
@@ -427,6 +430,22 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         "/api/roteador/esquecer" -> if (req.metodo == "POST") return roteadorEsquecer(ip)
         "/api/roteador/wifi-tv" -> if (req.metodo == "GET") return roteadorWifiTv()
         "/api/roteador/reconectar" -> return if (req.metodo == "POST") roteadorReconectar(ip) else json(200, estadoReconectar())
+        "/api/parental/categories" -> if (req.metodo == "GET") return json(200, parentalCategorias())
+        "/api/parental/channels" -> if (req.metodo == "GET") return parentalCanais(req)
+        "/api/parental/toggle" -> if (req.metodo == "POST") return parentalAlternar(req, token, ip)
+        "/api/dns" -> when (req.metodo) {
+            "GET" -> return json(200, dnsEstado())
+            "POST" -> return dnsEscolher(req, token, ip)
+        }
+        "/api/dns/remove" -> if (req.metodo == "POST") return dnsRemover(req, token, ip)
+        "/api/houses" -> if (req.metodo == "GET") return housesState()
+        "/api/houses/code" -> if (req.metodo == "POST") return housesCode(token, ip)
+        "/api/houses/use" -> if (req.metodo == "POST") return housesUse(req, token, ip)
+        "/api/houses/confirm" -> if (req.metodo == "POST") return housesConfirm(token, ip)
+        "/api/houses/refuse" -> if (req.metodo == "POST") return housesRefuse(ip)
+        "/api/houses/remove" -> if (req.metodo == "POST") return housesRemove(req, token, ip)
+        "/api/help-homes" -> if (req.metodo == "GET") return helpHomesEstado()
+        "/api/help-homes/forget" -> if (req.metodo == "POST") return helpHomesEsquecer(token, ip)
         "/api/adguard" -> if (req.metodo == "GET") return json(200, adguardEstado())
         "/api/adguard/key" -> if (req.metodo == "POST") return adguardChave(req, ip)
         "/api/adguard/connect" -> if (req.metodo == "POST") return adguardLigar(ip)
@@ -458,7 +477,7 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "descongelar" -> if (req.metodo == "POST") {
                 if (!sessoes.elevada(token)) return precisaPin()
                 return acaoApp(ip, "descongelar", pacote) {
-                    if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o shell próprio está ligado?)"
+                    if (Congelar.definir(app, pacote, false)) null else "a TV não conseguiu descongelar (o acesso avançado está ligado?)"
                 }
             }
             "parar" -> if (req.metodo == "POST") {

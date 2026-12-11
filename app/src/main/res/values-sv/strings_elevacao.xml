@@ -75,6 +75,13 @@
     <string name="elv_aj_kw_voz">tala,prata,tal,röst,uppläsning,läs upp,skärmläsare,talkback,tillgänglighet</string>
     <string name="elv_aj_kw_placar">resultat,ställning,poäng,fotboll,sport,match,liga</string>
     <string name="elv_aj_kw_botoes">appknapp,appknappar,genväg,genvägar,tangent,tangenter,mappa om</string>
+    <string name="elv_aj_kw_problema">problem,fel,bugg,fungerar inte,hänger sig,fryst,långsam,långsamt internet,support,klagomål</string>
+    <string name="elv_aj_kw_automacao">automatisering,automatisera,rutin,rutiner,schemalägg,schema</string>
+    <string name="elv_aj_kw_ia">ai,artificiell intelligens,assistent,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">utrymme,lagring,minnet fullt,fullt,usb,extern hårddisk,frigör utrymme</string>
+    <string name="elv_aj_kw_privacidade">integritet,data,personuppgifter,glöm,radera mina data,minnen</string>
+    <string name="elv_aj_kw_cuidar">sos,nödläge,medicin,mediciner,äldre,mormor,farmor,morfar,farfar,anhörig</string>
+    <string name="elv_aj_kw_imagem">färg,färger,ljusstyrka,kontrast,skärpa,bildkvalitet</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Behöver uppmärksamhet</string>
     <string name="elv_f_canal_caiu_frase">Den här kanalen kommer inte in just nu</string>

@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT i inne łączące się z telewizorem przez MCP (oprócz PIN-u lub konta Google).</string>
     <string name="cl_acao_mcp_acoes">Działania zlecane przez AI</string>
     <string name="cl_acao_mcp_acoes_det">Otwarcie aplikacji, głośność, budzik i inne z zamkniętego katalogu.</string>
-    <string name="cl_acao_mcp_shell">Polecenia powłoki od AI</string>
-    <string name="cl_acao_mcp_shell_det">Dowolne polecenie w powłoce telewizora, jak adb. Najbardziej niebezpieczne.</string>
+    <string name="cl_acao_mcp_shell">Zaawansowane polecenia od AI</string>
+    <string name="cl_acao_mcp_shell_det">Dowolne polecenie na telewizorze, jak adb. Najbardziej niebezpieczne.</string>
     <string name="cl_acao_instalar">Instalacja aplikacji</string>
     <string name="cl_acao_instalar_det">APK wysłany z panelu (oprócz PIN-u).</string>
     <string name="cl_acao_remover">Odinstalowanie, zatrzymanie lub wyczyszczenie danych aplikacji</string>

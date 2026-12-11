@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT și altele care se conectează la TV prin MCP (pe lângă PIN sau contul Google).</string>
     <string name="cl_acao_mcp_acoes">Acțiuni cerute de IA</string>
     <string name="cl_acao_mcp_acoes_det">Deschiderea unei aplicații, volum, alarmă și altele din catalogul închis.</string>
-    <string name="cl_acao_mcp_shell">Comenzi shell de la IA</string>
-    <string name="cl_acao_mcp_shell_det">Orice comandă în shellul TV-ului, ca adb. Cea mai periculoasă.</string>
+    <string name="cl_acao_mcp_shell">Comenzi avansate de la IA</string>
+    <string name="cl_acao_mcp_shell_det">Orice comandă pe televizor, ca adb. Cea mai periculoasă.</string>
     <string name="cl_acao_instalar">Instalarea unei aplicații</string>
     <string name="cl_acao_instalar_det">APK trimis din panou (pe lângă PIN).</string>
     <string name="cl_acao_remover">Dezinstalarea, oprirea sau ștergerea datelor unei aplicații</string>

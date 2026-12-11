@@ -186,7 +186,7 @@ kbd { font: 700 13px/1 "Nunito", system-ui, sans-serif; padding: 4px 8px; border
 .botao-perigo { background: transparent; color: var(--perigo); border-color: var(--perigo-borda); }
 .botao-perigo:hover { background: var(--perigo-fundo); border-color: var(--perigo); }
 .botao-primario:active, .botao-secundario:active, .botao-perigo:active { transform: scale(.97); }
-.botao-pequeno { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.botao-pequeno { min-height: 44px; padding: 0 16px; font-size: 15px; }
 button:disabled { opacity: .45; cursor: default; }
 button:disabled:active { transform: none; }
 
@@ -435,7 +435,7 @@ details summary { cursor: pointer; color: var(--texto-fraco); margin-top: 12px; 
 .selo.risco-cuidado { color: var(--alerta); background: var(--alerta-fundo); }
 .selo.risco-seguro { display: none; }   /* "seguro" é o normal: só o que pede atenção ganha selo */
 .acoes { display: flex; align-items: center; gap: 8px; flex: none; }
-.acoes .botao-perigo, .acoes .botao-secundario { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.acoes .botao-perigo, .acoes .botao-secundario { min-height: 44px; padding: 0 16px; font-size: 15px; }
 .protegido { display: inline-flex; align-items: center; gap: 8px; color: var(--texto-fraco); font-size: 15px; font-weight: 600;
   padding: 0 12px; min-height: 36px; }
 /* Cadeado em arquivo próprio: a CSP do painel (img-src 'self' blob:) bloqueava o data: e o ícone não aparecia
@@ -1476,9 +1476,9 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   .topo { padding: 0 20px; }
   /* ---- Menu lateral: compacto, cabe tudo; o item ativo com barra laranja (Jakob: como Cloudflare/Vercel) ---- */
   .abas { padding: 12px 12px 16px; gap: 0; }
-  .aba, .aba.sub { min-height: 40px; padding: 0 12px; font-size: 16px; gap: 12px; border-radius: 10px; position: relative; }
+  .aba, .aba.sub { min-height: 44px; padding: 0 12px; font-size: 16px; gap: 12px; border-radius: 10px; position: relative; }
   .aba > span:last-child { padding: 3px 0; }
-  .aba.sub { min-height: 34px; font-size: 14px; margin-left: 22px; padding-left: 14px; }
+  .aba.sub { min-height: 44px; font-size: 14px; margin-left: 22px; padding-left: 14px; }
   .aba:not(.sub) ~ .aba:not(.sub) { margin-top: 8px; }
   .aba[aria-selected="true"]::before, .aba.ativa::before, .aba.ativo::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--acento); }
 
@@ -1504,7 +1504,7 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   .linha-poderes .poderes-quais { font-size: 15px; }
   .linha-poderes #poderesExplica { grid-column: 1; margin: 0; font-size: 15px; }
   .linha-poderes .botoes-linha { grid-column: 2; grid-row: 1 / span 2; margin: 0; display: flex; gap: 8px; align-items: center; }
-  .linha-poderes .botao-primario { background: var(--superficie2); color: var(--texto); border: 0; min-height: 40px; }
+  .linha-poderes .botao-primario { background: var(--superficie2); color: var(--texto); border: 0; min-height: 44px; }
   .linha-poderes .botao-primario:hover { background: var(--superficie-hover); }
 
   /* Pedir à TV = a barra de comando (Plane/Vercel: a ação principal fica no topo, larga e inconfundível) */
@@ -1828,3 +1828,69 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .mais-opcoes { margin-top: 8px; }
 .mais-opcoes > summary { min-height: 44px; display: flex; align-items: center; margin-top: 0; font-size: 15px; }
 .mais-opcoes[open] > summary { color: var(--texto); }
+
+/* Bloqueio de canais e categorias infantis (PanelParental): lista que rola, cada item é um botão de 44 px que liga e desliga */
+.lista-canais { max-height: 360px; overflow-y: auto; }
+.linha-canal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 4px 0; }
+.alternar { min-height: 44px; flex: 1 1 220px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; overflow-wrap: anywhere; }
+.linha-canal > .link { min-height: 44px; }
+.canais-da-categoria { flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; padding-left: 16px; max-height: 260px; overflow-y: auto; }
+/* DNS privado (PanelDns): uma linha por servidor, botões com alvo de toque de 44 px */
+.linha-dns { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
+.linha-dns > button:first-child { min-height: 44px; flex: 1 1 220px; text-align: left; overflow-wrap: anywhere; }
+.linha-dns > .link { min-height: 44px; }
+
+/* WCAG 2.4.1: link "Pular para o conteúdo" — escondido até receber o foco do teclado (primeiro Tab). */
+.pular-conteudo { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); padding: 12px 20px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 12px; background: var(--acento); color: var(--acento-texto); font-weight: 700; text-decoration: none; }
+.pular-conteudo:focus { transform: none; }
+.conteudo:focus { outline: none; }
+
+/* Ajudar outras casas (Como funciona): as duas listas, o pacote de hoje e o botão de esquecer. */
+.titulo-ajuda { font-size: 15px; margin: 16px 0 4px; color: var(--texto-fraco); }
+.pacote-hoje { margin: 0 0 8px; padding: 12px; background: var(--afundado); border-radius: 8px; font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
+
+/* "Só se" das automações: aparece só com cena escolhida. Alvos >= 44px, texto quebra. */
+.cena-evento { padding: 4px 0; }
+.so-se { margin: 4px 0 8px 12px; padding: 8px 12px; border: 1px solid var(--borda, rgba(255,255,255,.14)); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.so-se legend { font-size: .875rem; padding: 0 6px; opacity: .8; }
+.so-se-op { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere; }
+.so-se-op input[type=checkbox] { width: 20px; height: 20px; }
+.so-se-perfil select { min-width: 0; max-width: 100%; }
+.so-se .aviso-curto { flex: 1 1 100%; margin: 0; }
+
+/* Outras casas (Família): o código grande para ler em voz alta e os 4 números da conferência. */
+.casas-acoes { align-items: flex-start; }
+.casas-digitar { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 260px; }
+.casas-digitar input { flex: 1 1 140px; min-height: 44px; font-size: 16px; text-transform: uppercase; letter-spacing: .12em; }
+.casas-digitar button, .casas-acoes > button { min-height: 44px; }
+.casas-estado { margin-top: 12px; padding: 16px; border-radius: 12px; background: rgba(255,255,255,.06); }
+.casas-titulo { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.casas-codigo, .casas-numeros { font-variant-numeric: tabular-nums; letter-spacing: .18em; font-weight: 700; }
+.casas-codigo { margin: 4px 0 10px; font-size: 40px; line-height: 1.1; }
+.casas-numeros { font-size: 24px; }
+/* O que a Sofy sabe: texto à esquerda, Esquecer à direita; em tela estreita o botão desce */
+.memoria-texto { display: flex; flex-direction: column; gap: 2px; flex: 1 1 200px; min-width: 0; }
+#listaMemoriaSofy .linha-registro.prova { flex-wrap: wrap; justify-content: space-between; }
+/* Agenda da família: três escolhas e o botão numa linha que quebra no celular */
+.agenda-form { flex-wrap: wrap; align-items: center; gap: 8px; }
+.agenda-form select { min-height: 44px; flex: 1 1 160px; }
+.agenda-form button { min-height: 44px; }
+
+/* 11/12/2026 - Marca de mundo no título, igual à TV (#2018) e ao site (#2021/#2035): ícone do mundo em ladrilho com a cor do mundo e uma linha fina
+   embaixo. Só nas páginas que correspondem a Assistir, Ouvir ou Jogar; Apps, Sistema, Avançado e Configurações ficam neutros.
+   Regras de psicologia: 5 (cor de mundo só no ícone e no realce, nunca em texto), 11 (cor não é a única pista: o título diz o nome). */
+.marca-mundo { --cor-mundo: var(--t-world-watch); position: relative; display: flex; align-items: center; gap: 12px; padding-bottom: 10px; }
+.marca-mundo.mundo-listen { --cor-mundo: var(--t-world-listen); }
+.marca-mundo.mundo-play { --cor-mundo: var(--t-world-play); }
+.marca-mundo .marca-icone { width: 1.05em; height: 1.05em; border-radius: 28%; display: grid; place-items: center; flex: none; background: var(--cor-mundo); color: #0b0b0b; }
+.marca-mundo .marca-icone svg.i { width: 62%; height: 62%; stroke-width: 2.2; }
+.marca-mundo::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: calc(1.05em + 40px); max-width: 100%; border-radius: 99px; background: var(--cor-mundo); }
+
+/* 11/12/2026 - Regra 3 (Fitts, alvo de toque >= 44 px) em todo o painel, também no computador. Medido com Playwright em 1280 e 390 de largura: estes
+   ficavam com 23-40 px de altura (links de texto, resumos de <details>, índice lateral das páginas de ajustes, botão de religar, caixa "apps do sistema"). */
+.link, button.link { min-height: 44px; display: inline-flex; align-items: center; }
+details > summary { min-height: 44px; display: flex; align-items: center; }
+.botao-primario, .botao-secundario { min-height: 44px; }
+label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+@media (min-width: 900px) { .indice-item { min-height: 44px; display: flex; align-items: center; } }

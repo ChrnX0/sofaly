@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT ve diğerlerinin MCP ile TV’ye bağlanması (PIN veya Google hesabına ek olarak).</string>
     <string name="cl_acao_mcp_acoes">Yapay zekânın istediği eylemler</string>
     <string name="cl_acao_mcp_acoes_det">Uygulama açma, ses, alarm ve kapalı katalogdaki diğerleri.</string>
-    <string name="cl_acao_mcp_shell">Yapay zekâdan kabuk komutları</string>
-    <string name="cl_acao_mcp_shell_det">TV kabuğunda adb gibi herhangi bir komut. En tehlikelisi.</string>
+    <string name="cl_acao_mcp_shell">Yapay zekâdan gelişmiş komutlar</string>
+    <string name="cl_acao_mcp_shell_det">TV\'de herhangi bir komut, adb gibi. En tehlikelisi.</string>
     <string name="cl_acao_instalar">Uygulama yükleme</string>
     <string name="cl_acao_instalar_det">Panelden gönderilen APK (PIN’e ek olarak).</string>
     <string name="cl_acao_remover">Uygulamayı kaldırma, durdurma veya verilerini temizleme</string>

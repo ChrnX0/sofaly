@@ -21,6 +21,8 @@ import br.paulo.tvlauncher.observer.ObserverStore
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.privilege.Confirmacoes
 import br.paulo.tvlauncher.privilege.SaudeAcesso
+import br.paulo.tvlauncher.privilege.TestMute
+import br.paulo.tvlauncher.privilege.TestMuteMark
 import br.paulo.tvlauncher.txt
 import org.json.JSONArray
 import org.json.JSONObject
@@ -64,6 +66,12 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
         "pedir_acoes" -> pedir(argumentos).toString()
         "executar_shell" -> shell(argumentos)
         "ver_pedido" -> verPedido(argumentos).toString()
+        // Mudo de teste com prazo (TestMute, 11/12/2026): o mesmo do `EXTRAS test_mute`, que o adb recusa com o shell
+        // emprestado ligado (um app emprestado chega ao receptor como adb). Aqui só entra quem tem o OAuth do MCP.
+        "test_mute" -> {
+            if (argumentos.has("minutos")) TestMuteMark.set(app, argumentos.optInt("minutos", 0).coerceIn(0, TestMute.MAX_MINUTES))
+            TestMuteMark.describe(app)
+        }
         else -> if (McpPoder.conhece(nome)) McpPoder.chamar(app, nome, argumentos)
             else if (McpPoder2.conhece(nome)) McpPoder2.chamar(app, nome, argumentos)
             else if (McpIdeias.conhece(nome)) McpIdeias.chamar(app, nome, argumentos)
@@ -181,7 +189,7 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
         }
 
         private fun ferramenta(nome: String, descricao: String, props: JSONObject = JSONObject(), obrigatorios: List<String> = emptyList()) =
-            McpSchema.tool(nome, descricao, props, obrigatorios, readOnly = nome != "pedir_acoes" && nome != "executar_shell",
+            McpSchema.tool(nome, descricao, props, obrigatorios, readOnly = nome !in setOf("pedir_acoes", "executar_shell", "test_mute"),
                 destructive = if (nome == "executar_shell") true else null)
 
         val LISTA: JSONArray = JSONArray()
@@ -225,6 +233,11 @@ class McpFerramentas(ctx: Context) : McpProtocolo.Ferramentas, McpProtocolo.ComC
                     .put("comando", JSONObject().put("type", "string").put("description", "linha de comando, ex.: dumpsys battery"))
                     .put("tempo_s", JSONObject().put("type", "integer").put("minimum", 1).put("maximum", 40).put("description", "limite em segundos (padrão 20)")),
                 listOf("comando")))
+            .put(ferramenta("test_mute", "Marca de mudo de teste com prazo: enquanto vale, a autocura da TV não devolve o som " +
+                    "(PLAY_AUDIO) ao launcher, para um teste noturno silenciado com appops. Só a marca: o mudo em si continua sendo o " +
+                    "appops do teste. Vencida, a autocura volta a valer. Sem minutos, só lê a marca.",
+                JSONObject().put("minutos", JSONObject().put("type", "integer").put("minimum", 0).put("maximum", TestMute.MAX_MINUTES)
+                    .put("description", "prazo em minutos a partir de agora (0 tira a marca)"))))
             .put(ferramenta("ver_pedido", "Situação de um pedido feito com pedir_acoes: situacao (pensando, esperando, feito, " +
                     "cancelado, expirado, nada, erro), as ações entendidas, as recusadas e a mensagem (inclui a resposta de o_que_passa). " +
                     "Com esperar_s, a resposta só volta quando o pedido terminar ou o tempo acabar; sem ele, volta na hora. " +

@@ -31,10 +31,10 @@
     <string name="cfg_ligado">चालू</string>
     <string name="cfg_so_pc">" · सिर्फ़ कंप्यूटर से"</string>
     <string name="cfg_perm_fixas">स्थायी अनुमतियाँ दी गईं</string>
-    <string name="cfg_shell_estado">अपना शेल</string>
+    <string name="cfg_shell_estado">उन्नत एक्सेस</string>
     <string name="cfg_shell_pareado">पेयर किया हुआ: Sofaly वायरलेस डीबगिंग से अपने-आप फिर जुड़ता है</string>
     <string name="cfg_shell_nunca">अभी पेयर नहीं: नीचे “बिना PC के पेयर करें” इस्तेमाल करें</string>
-    <string name="cfg_sec_shizuku">Sofaly शेल (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofaly का उन्नत एक्सेस (Wi-Fi ADB)</string>
     <string name="cfg_parear">बिना PC के पेयर करें</string>
     <string name="cfg_parear_det">Android की पेयरिंग स्क्रीन खोलता है, ऊपर Sofaly का कीपैड रहता है</string>
     <string name="cfg_acess_off">Sofaly की सुलभता सेवा बंद है</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">वायरलेस डीबगिंग</string>
     <string name="cfg_depuracao_on">Sofaly इसे चालू रखता है</string>
     <string name="cfg_depuracao_android">जैसा Android छोड़ता है</string>
-    <string name="cfg_chave">अपने शेल की कुंजी</string>
+    <string name="cfg_chave">उन्नत एक्सेस की कुंजी</string>
     <string name="cfg_calculando">गणना हो रही है…</string>
     <string name="cfg_erro">त्रुटि: %1$s</string>
     <string name="cfg_licencas">लाइसेंस और श्रेय</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">ऊपर दिखाना</string>
     <string name="rec_sobre_sem">इसके बिना: नोट और बिना PC की पेयरिंग ऐप के ऊपर नहीं दिखते</string>
     <string name="rec_seguras">सुरक्षित सेटिंग्स</string>
-    <string name="rec_seguras_sem">इसके बिना: DNS नहीं बदलता और कुंजी सेवा व वायरलेस डीबगिंग अपने-आप फिर शुरू नहीं होते (सिर्फ़ PC या Sofaly शेल से)</string>
+    <string name="rec_seguras_sem">इसके बिना: DNS नहीं बदलता और कुंजी सेवा व वायरलेस डीबगिंग अपने-आप फिर शुरू नहीं होते (सिर्फ़ PC या Sofaly के उन्नत एक्सेस से)</string>
     <string name="rec_teclas">कुंजी सेवा</string>
     <string name="rec_teclas_sem">इसके बिना: HOME Google लॉन्चर खोल सकता है और Netflix/YouTube कुंजियाँ नहीं बदलतीं</string>
     <string name="rec_tudo">कुछ भी कम नहीं</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">मेरे सर्वर</string>
     <string name="dns_adicionar">+  सर्वर जोड़ें</string>
     <string name="dns_adicionar_det">DNS-over-TLS पता, जैसे dns.example.com</string>
-    <string name="dns_sem_permissao">"DNS बदलने की अनुमति नहीं। कंप्यूटर पर: "</string>
+    <string name="dns_sem_permissao">DNS बदलने की अनुमति नहीं। वेब पैनल अभी यह अनुमति नहीं दे सकता: सेटिंग्स › सिस्टम › उन्नत में Sofaly का उन्नत एक्सेस चालू करें।</string>
     <string name="dns_troque_antes">इसे हटाने से पहले दूसरा सर्वर चुनें</string>
     <string name="dns_remover_q">%1$s हटाएँ?</string>
     <string name="dns_remover">हटाएँ</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">ऐप (पिछले 7 दिन)</string>
     <string name="diag_lendo">ऐप इतिहास पढ़ा जा रहा है</string>
     <string name="diag_sem_perm">दूसरे ऐप के क्रैश पढ़ने की अनुमति नहीं</string>
-    <string name="diag_sem_perm_det">Sofaly अपने शेल से खुद को READ_LOGS और DUMP देता है; कुछ मिनट रुकें या TV फिर से शुरू करें</string>
+    <string name="diag_sem_perm_det">Sofaly उन्नत एक्सेस से TV के लॉग पढ़ने की अनुमति खुद को देता है; कुछ मिनट रुकें या TV फिर से शुरू करें</string>
     <string name="diag_nada">कुछ दर्ज नहीं</string>
     <string name="diag_erros">Sofaly त्रुटियाँ (इसके द्वारा दर्ज)</string>
     <string name="diag_sem_erros">कोई त्रुटि दर्ज नहीं</string>
@@ -771,12 +771,12 @@
     <string name="home_instalado_externo">%1$s अब बाहरी स्टोरेज पर है।</string>
     <string name="home_instalado_dispositivo">%1$s डिवाइस पर वापस आ गया।</string>
     <string name="home_instalar_lugar_falhou">%1$s नहीं ले जा सके: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">टीवी का अपना शेल सक्रिय नहीं है</string>
+    <string name="home_instalar_lugar_sem_shell">TV का उन्नत एक्सेस चालू नहीं है</string>
     <string name="home_instalar_lugar_sem_pendrive">कोई USB ड्राइव टीवी स्टोरेज के रूप में सेट नहीं है</string>
     <string name="st_titulo">USB ड्राइव और स्टोरेज</string>
     <string name="st_explica">चुनें कि टीवी USB ड्राइव का कैसे उपयोग करे। जगह कम है? यह भारी ऐप्स के लिए टीवी स्टोरेज बन सकती है।</string>
     <string name="st_linha_det">USB ड्राइव को टीवी स्टोरेज बनाएं</string>
-    <string name="st_sem_shell">टीवी का अपना शेल चाहिए (सेटिंग्स › सिस्टम › उन्नत)।</string>
+    <string name="st_sem_shell">TV का उन्नत एक्सेस चाहिए (सेटिंग्स › सिस्टम › उन्नत)।</string>
     <string name="st_sem_pen">कोई USB ड्राइव नहीं लगी।</string>
     <string name="st_tv_livre">टीवी स्टोरेज: %2$s में से %1$s खाली</string>
     <string name="st_pen">USB ड्राइव · %1$s · %2$s</string>

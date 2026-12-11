@@ -32,10 +32,10 @@
     <string name="cfg_ligado">päällä</string>
     <string name="cfg_so_pc">" · vain tietokoneella"</string>
     <string name="cfg_perm_fixas">Kiinteät käyttöoikeudet myönnetty</string>
-    <string name="cfg_shell_estado">Oma komentotulkki</string>
+    <string name="cfg_shell_estado">Laajennettu käyttö</string>
     <string name="cfg_shell_pareado">paritettu: Sofaly yhdistää itse uudelleen langattoman virheenkorjauksen kautta</string>
     <string name="cfg_shell_nunca">ei vielä paritettu: käytä alta ”Parita ilman PC:tä”</string>
-    <string name="cfg_sec_shizuku">Sofaly-komentotulkki (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofalyn laajennettu käyttöoikeus (Wi-Fi ADB)</string>
     <string name="cfg_parear">Parita ilman PC:tä</string>
     <string name="cfg_parear_det">Avaa Androidin paritusnäytön ja sen päälle Sofaly-näppäimistön</string>
     <string name="cfg_acess_off">Sofaly-sovelluksen esteettömyyspalvelu on pois päältä</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Langaton virheenkorjaus</string>
     <string name="cfg_depuracao_on">Sofaly pitää sen päällä</string>
     <string name="cfg_depuracao_android">kuten Android sen jättää</string>
-    <string name="cfg_chave">Oman komentotulkin avain</string>
+    <string name="cfg_chave">Laajennetun käytön avain</string>
     <string name="cfg_calculando">lasketaan…</string>
     <string name="cfg_erro">virhe: %1$s</string>
     <string name="cfg_licencas">Lisenssit ja tekijät</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Päällekkäisnäyttö</string>
     <string name="rec_sobre_sem">ilman sitä: muistiinpanot ja paritus ilman PC:tä eivät näy sovellusten päällä</string>
     <string name="rec_seguras">Suojatut asetukset</string>
-    <string name="rec_seguras_sem">ilman sitä: ei DNS-muutosta eikä näppäinpalvelun ja langattoman virheenkorjauksen automaattista uudelleenkäynnistystä (vain PC:llä tai Sofaly-sovelluksen komentotulkilla)</string>
+    <string name="rec_seguras_sem">ilman sitä: ei DNS-muutosta eikä näppäinpalvelun ja langattoman virheenkorjauksen automaattista uudelleenkäynnistystä (vain PC:llä tai Sofalyn laajennetulla käytöllä)</string>
     <string name="rec_teclas">Näppäinpalvelu</string>
     <string name="rec_teclas_sem">ilman sitä: HOME voi avata Googlen launcherin eikä Netflix-/YouTube-näppäimiä määritetä uudelleen</string>
     <string name="rec_tudo">mitään ei puutu</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Omat palvelimeni</string>
     <string name="dns_adicionar">+  Lisää palvelin</string>
     <string name="dns_adicionar_det">DNS-over-TLS-osoite, kuten dns.example.com</string>
-    <string name="dns_sem_permissao">"Ei oikeutta muuttaa DNS:ää. Tietokoneella: "</string>
+    <string name="dns_sem_permissao">Ei oikeutta muuttaa DNS:ää. Verkkopaneeli ei vielä anna sitä: ota Sofalyn laajennettu käyttö käyttöön kohdassa Asetukset › Järjestelmä › Lisäasetukset.</string>
     <string name="dns_troque_antes">vaihda palvelinta ennen tämän poistamista</string>
     <string name="dns_remover_q">Poistetaanko %1$s?</string>
     <string name="dns_remover">Poista</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Sovellukset (viimeiset 7 päivää)</string>
     <string name="diag_lendo">Luetaan sovellushistoriaa</string>
     <string name="diag_sem_perm">Ei oikeutta lukea muiden sovellusten kaatumisia</string>
-    <string name="diag_sem_perm_det">Sofaly myöntää itselleen READ_LOGS- ja DUMP-oikeudet omalla komentotulkillaan; odota muutama minuutti tai käynnistä TV uudelleen</string>
+    <string name="diag_sem_perm_det">Sofaly antaa itselleen oikeuden lukea TV:n lokeja laajennetun käytön kautta; odota muutama minuutti tai käynnistä TV uudelleen</string>
     <string name="diag_nada">ei mitään tallennettu</string>
     <string name="diag_erros">Sofalyn virheet (Sofalyn itse tallentamat)</string>
     <string name="diag_sem_erros">Ei tallennettuja virheitä</string>
@@ -810,12 +810,12 @@
     <string name="home_instalado_externo">%1$s on nyt ulkoisessa tallennustilassa.</string>
     <string name="home_instalado_dispositivo">%1$s on taas tässä laitteessa.</string>
     <string name="home_instalar_lugar_falhou">%1$s:n siirto epäonnistui: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">TV:n oma komentotulkki ei ole aktiivinen</string>
+    <string name="home_instalar_lugar_sem_shell">TV:n laajennettu käyttö ei ole päällä</string>
     <string name="home_instalar_lugar_sem_pendrive">yhtään USB-asemaa ei ole määritetty TV:n tallennustilaksi</string>
     <string name="st_titulo">USB-asema ja tallennustila</string>
     <string name="st_explica">Valitse, miten TV käyttää USB-asemaa. Tila vähissä? Siitä voi tulla TV:n tallennustilaa raskaille sovelluksille.</string>
     <string name="st_linha_det">Käytä USB-asemaa TV:n tallennustilana</string>
-    <string name="st_sem_shell">Vaatii TV:n oman komentotulkin (Asetukset › Järjestelmä › Lisäasetukset).</string>
+    <string name="st_sem_shell">Vaatii TV:n laajennetun käytön (Asetukset › Järjestelmä › Lisäasetukset).</string>
     <string name="st_sem_pen">USB-asemaa ei ole liitetty.</string>
     <string name="st_tv_livre">TV:n tallennustila: %1$s vapaana / %2$s</string>
     <string name="st_pen">USB-asema · %1$s · %2$s</string>

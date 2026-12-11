@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT a další se připojují k televizoru přes MCP (kromě PINu nebo účtu Google).</string>
     <string name="cl_acao_mcp_acoes">Akce požadované AI</string>
     <string name="cl_acao_mcp_acoes_det">Otevření aplikace, hlasitost, budík a další z uzavřeného katalogu.</string>
-    <string name="cl_acao_mcp_shell">Příkazy shellu od AI</string>
-    <string name="cl_acao_mcp_shell_det">Jakýkoli příkaz v shellu televizoru, jako adb. Nejnebezpečnější.</string>
+    <string name="cl_acao_mcp_shell">Pokročilé příkazy od AI</string>
+    <string name="cl_acao_mcp_shell_det">Jakýkoli příkaz v televizoru, jako adb. Nejnebezpečnější.</string>
     <string name="cl_acao_instalar">Instalace aplikace</string>
     <string name="cl_acao_instalar_det">APK poslaný z panelu (kromě PINu).</string>
     <string name="cl_acao_remover">Odinstalace, zastavení nebo vymazání dat aplikace</string>

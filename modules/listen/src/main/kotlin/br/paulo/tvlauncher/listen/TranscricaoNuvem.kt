@@ -51,7 +51,7 @@ object TranscricaoNuvem {
         val a = JSONObject(json ?: return emptyList()).optJSONArray("segments") ?: return emptyList()
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val t = o.optString("text").trim().takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            val t = Transcricao.texto(o, "text").trim().takeIf { it.isNotEmpty() } ?: return@mapNotNull null
             Transcricao.Trecho(inicioMs + (o.optDouble("start") * 1000).toLong(), inicioMs + (o.optDouble("end") * 1000).toLong(), t)
         }
     }.getOrDefault(emptyList())
@@ -74,7 +74,7 @@ object TranscricaoNuvem {
             (0 until a.length()).mapNotNull { i -> a.optJSONArray(i)?.let { (it.getDouble(0) * 1000).toLong()..(it.getDouble(1) * 1000).toLong() } }
                 .filter { it.last > it.first }
         }.orEmpty()
-        o.optString("summary").trim() to ads
+        Transcricao.texto(o, "summary").trim() to ads
     }.getOrNull()
 
     /** A propaganda em que [posMs] está e que ainda não foi pulada, ou null. */

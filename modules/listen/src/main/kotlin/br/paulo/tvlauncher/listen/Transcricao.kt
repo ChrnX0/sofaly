@@ -54,9 +54,12 @@ object Transcricao {
             val ini = o.optDouble("startTime", Double.NaN); val fim = o.optDouble("endTime", Double.NaN)
             if (ini.isNaN()) return@mapNotNull null
             Trecho((ini * 1000).toLong(), if (fim.isNaN()) (ini * 1000).toLong() else (fim * 1000).toLong(),
-                o.optString("body"), o.optString("speaker"))
+                texto(o, "body"), texto(o, "speaker"))
         }
     }.getOrDefault(emptyList())
+
+    /** Texto do campo, ou "" se faltar ou for null: o optString do Android devolve o TEXTO "null" para um null do JSON. */
+    internal fun texto(o: JSONObject, campo: String): String = if (o.isNull(campo)) "" else o.optString(campo)
 
     private val SETA = Regex("""([\d:.,]+)\s*-->\s*([\d:.,]+)""")
     private val TAG = Regex("<[^>]+>")

@@ -36,7 +36,7 @@ object PainelShizuku {
     fun mudar(ctx: Context, pacote: String, permitir: Boolean): String? {
         if (!ChecagensPainel.pacoteValido(pacote)) return "pacote inválido"
         if (pacote !in ShizukuEmbutido.clientesInstalados(ctx)) return "esse app não pede o Shizuku"
-        if (!ShizukuEmbutido.rodando()) return "o empréstimo do shell está parado: ligue nas Configurações da TV ou abra o app"
+        if (!ShizukuEmbutido.rodando()) return "o empréstimo do acesso avançado está parado: ligue nas Configurações da TV ou abra o app"
         val uid = try { ctx.packageManager.getApplicationInfo(pacote, 0).uid } catch (_: Exception) { return "app não encontrado" }
         return try {
             if (permitir) AutorizacoesShizuku.permitir(uid) else AutorizacoesShizuku.revogar(uid); null

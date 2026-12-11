@@ -152,6 +152,30 @@ object BackupNoturnoRegras {
             erro?.let { br.paulo.tvlauncher.ErroMotivo.classificar(it).name.lowercase() },
             motivo?.let { slug(it) }?.ifEmpty { null }).joinToString(":")
 
+    /** Erros que só acontecem quando a chave do Keystore sumiu, foi trocada ou invalidada (por nome: o último é classe do Android). */
+    private val ERROS_DE_CHAVE_PERDIDA = setOf(
+        "javax.crypto.BadPaddingException",   // inclui AEADBadTagException: a chave foi recriada e a tag GCM da senha antiga não confere
+        "java.security.UnrecoverableKeyException",
+        "android.security.keystore.KeyPermanentlyInvalidatedException")
+
+    /**
+     * Depois que o Keystore não abriu a senha guardada: apagar a senha (e desligar o backup) ou só pular esta noite?
+     * Só apaga quando a chave foi perdida de fato ([erro] de chave perdida, ou null = a senha guardada está incompleta).
+     * Qualquer outra falha (Keystore ocupado, serviço reiniciando, E/S) é passageira: apagar aqui obrigaria o dono a
+     * criar a senha de novo, e a cópia de uma noite se refaz na seguinte. Pura (BackupNoturnoTest).
+     */
+    fun apagarSenhaGuardada(erro: Throwable?): Boolean {
+        if (erro == null) return true
+        var e: Throwable? = erro
+        var voltas = 0
+        while (e != null && voltas++ < 8) {
+            var c: Class<*>? = e.javaClass
+            while (c != null) { if (c.name in ERROS_DE_CHAVE_PERDIDA) return true; c = c.superclass }
+            e = e.cause
+        }
+        return false
+    }
+
     /** O tipo do destino sem o id da conta: "tv", "pendrive", "drive", "smb" ou "nuvem". */
     fun tipoDestino(destino: String): String = when {
         destino == PENDRIVE -> "pendrive"

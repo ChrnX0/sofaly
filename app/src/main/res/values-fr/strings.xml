@@ -31,10 +31,10 @@
     <string name="cfg_ligado">activé</string>
     <string name="cfg_so_pc">" · uniquement avec un ordinateur"</string>
     <string name="cfg_perm_fixas">Autorisations fixes accordées</string>
-    <string name="cfg_shell_estado">Shell intégré</string>
+    <string name="cfg_shell_estado">Accès avancé</string>
     <string name="cfg_shell_pareado">appairé : Sofaly se reconnecte tout seul via le débogage sans fil</string>
     <string name="cfg_shell_nunca">pas encore appairé : utilisez « Appairer sans PC » ci-dessous</string>
-    <string name="cfg_sec_shizuku">Shell de Sofaly (ADB Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Accès avancé de Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Appairer sans PC</string>
     <string name="cfg_parear_det">Ouvre l’écran d’appairage d’Android avec un pavé de Sofaly par-dessus</string>
     <string name="cfg_acess_off">le service d’accessibilité de Sofaly est désactivé</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">Débogage sans fil</string>
     <string name="cfg_depuracao_on">maintenu actif par Sofaly</string>
     <string name="cfg_depuracao_android">comme Android le laisse</string>
-    <string name="cfg_chave">Clé du shell intégré</string>
+    <string name="cfg_chave">Clé de l’accès avancé</string>
     <string name="cfg_calculando">calcul…</string>
     <string name="cfg_erro">erreur : %1$s</string>
     <string name="cfg_licencas">Licences et crédits</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Superposition</string>
     <string name="rec_sobre_sem">sans cela : les messages et l’appairage sans PC ne s’affichent pas par-dessus les apps</string>
     <string name="rec_seguras">Paramètres sécurisés</string>
-    <string name="rec_seguras_sem">sans cela : pas de changement de DNS ni de redémarrage automatique du service des touches et du débogage sans fil (seulement avec un PC ou le shell de Sofaly)</string>
+    <string name="rec_seguras_sem">sans cela : pas de changement de DNS ni de redémarrage automatique du service des touches et du débogage sans fil (seulement avec un PC ou l’accès avancé de Sofaly)</string>
     <string name="rec_teclas">Service des touches</string>
     <string name="rec_teclas_sem">sans cela : HOME peut ouvrir le launcher de Google et les touches Netflix/YouTube ne sont pas reprogrammées</string>
     <string name="rec_tudo">rien ne manque</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">Mes serveurs</string>
     <string name="dns_adicionar">+  Ajouter un serveur</string>
     <string name="dns_adicionar_det">Adresse DNS-over-TLS, comme dns.example.com</string>
-    <string name="dns_sem_permissao">"Pas d’autorisation pour changer le DNS. Sur un ordinateur : "</string>
+    <string name="dns_sem_permissao">Pas d’autorisation pour changer le DNS. Le panneau web ne peut pas encore l’accorder : activez l’accès avancé de Sofaly dans Paramètres › Système › Avancé.</string>
     <string name="dns_troque_antes">changez de serveur avant de retirer celui-ci</string>
     <string name="dns_remover_q">Retirer %1$s ?</string>
     <string name="dns_remover">Retirer</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Apps (7 derniers jours)</string>
     <string name="diag_lendo">Lecture de l’historique des apps</string>
     <string name="diag_sem_perm">Pas d’autorisation pour lire les plantages des autres apps</string>
-    <string name="diag_sem_perm_det">Sofaly s’accorde READ_LOGS et DUMP via son propre shell ; attendez quelques minutes ou redémarrez la TV</string>
+    <string name="diag_sem_perm_det">Sofaly s’autorise à lire les journaux de la TV via son accès avancé ; attendez quelques minutes ou redémarrez la TV</string>
     <string name="diag_nada">rien d’enregistré</string>
     <string name="diag_erros">Erreurs de Sofaly (enregistrées par Sofaly lui-même)</string>
     <string name="diag_sem_erros">Aucune erreur enregistrée</string>
@@ -774,12 +774,12 @@
     <string name="home_instalado_externo">%1$s est maintenant sur le stockage externe.</string>
     <string name="home_instalado_dispositivo">%1$s est revenue sur l\'appareil.</string>
     <string name="home_instalar_lugar_falhou">Impossible de déplacer %1$s : %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">le shell intégré de la TV n\'est pas actif</string>
+    <string name="home_instalar_lugar_sem_shell">l’accès avancé de la TV n’est pas actif</string>
     <string name="home_instalar_lugar_sem_pendrive">aucune clé USB configurée comme stockage de la TV</string>
     <string name="st_titulo">Clé USB et stockage</string>
     <string name="st_explica">Choisissez comment la TV utilise la clé USB. Plus de place ? Elle peut devenir la mémoire de la TV pour les apps lourdes.</string>
     <string name="st_linha_det">Utiliser une clé USB comme mémoire de la TV</string>
-    <string name="st_sem_shell">Nécessite le shell intégré de la TV (Paramètres › Système › Avancé).</string>
+    <string name="st_sem_shell">Nécessite l’accès avancé de la TV (Paramètres › Système › Avancé).</string>
     <string name="st_sem_pen">Aucune clé USB branchée.</string>
     <string name="st_tv_livre">Mémoire de la TV : %1$s libres sur %2$s</string>
     <string name="st_pen">Clé USB · %1$s · %2$s</string>

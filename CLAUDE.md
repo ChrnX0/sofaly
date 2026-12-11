@@ -159,11 +159,14 @@ closed action catalog, e.g. `{"acoes":[{"tipo":"abrir_tela","tela":"previsao"}]}
 the TV's Wi-Fi events, to explain a drop). Care from afar (ideas 77-79, `CuidarDeLonge.kt`): `EXTRAS --es o cuidar` (state),
 `cuidar_rodar`, `cuidar_perguntar` (opens the consent question; only a PHYSICAL remote key accepts it), `cuidar_desligar`.
 It is off by default and needs the resident's consent on the TV: never turn it on at the Sala TV unless Paulo asks.
+Test mute (11/12/2026, `TestMute`): the guardian's self-heal puts the launcher's `PLAY_AUDIO` back to allow; before muting a
+night test with appops, mark it with `EXTRAS --es o test_mute --ei minutos N` (max 720, 0 clears, no `minutos` reads) and the
+self-heal leaves the mute alone until the mark expires. With shell lending on, adb refuses it: use the MCP tool `test_mute` (OAuth) instead.
 `PAINEL_PIN --es pin <6-12 digits>` sets the panel PIN directly only on a TV without one; on a TV that already has a PIN
 it asks on screen and only a PHYSICAL remote OK confirms (02/12/2026). While shell lending can run (mode on with plan,
 or the server still up; `RegrasEmprestimo.adbSoDoDono`), a lent app reaches this receiver as adb, so these are refused:
 `PAINEL_PIN`, `OCULTAR`, `EXTRAS` `migration_*`, `hospede_desligar`, `receitas_aplicar`/`receitas_desfazer`, `dormir_apps`,
-`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `retrato`, `sofy_ai`, `sofy_ai_test`, `screen_review`, `sofy_bench`/`_stop`/`_dump`/`_clear`, `canal` with `--es canal` (reading is fine) and `chave` on a
+`home_devolver`, `baseline_restore`, `modo_seguro_testar`, `retrato`, `sofy_ai`, `sofy_ai_test`, `screen_review`, `sofy_bench`/`_stop`/`_dump`/`_clear`, `test_mute`, `canal` with `--es canal` (reading is fine) and `chave` on a
 PIN-protected key (`Extras.CHAVES_COM_PIN`; family keys only when turning off). Turn lending off first.
 
 ## Web panel, MCP and tunnel

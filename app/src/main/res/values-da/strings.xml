@@ -32,10 +32,10 @@
     <string name="cfg_ligado">til</string>
     <string name="cfg_so_pc">" · kun med en computer"</string>
     <string name="cfg_perm_fixas">Faste tilladelser givet</string>
-    <string name="cfg_shell_estado">Egen shell</string>
+    <string name="cfg_shell_estado">Avanceret adgang</string>
     <string name="cfg_shell_pareado">parret: Sofaly genforbinder selv via trådløs fejlfinding</string>
     <string name="cfg_shell_nunca">ikke parret endnu: brug \"Par uden computer\" nedenfor</string>
-    <string name="cfg_sec_shizuku">Sofalys shell (wifi-ADB)</string>
+    <string name="cfg_sec_shizuku">Sofalys avancerede adgang (wifi-ADB)</string>
     <string name="cfg_parear">Par uden computer</string>
     <string name="cfg_parear_det">Åbner Androids parringsskærm med et tastatur fra Sofaly ovenpå</string>
     <string name="cfg_acess_off">Sofalys tilgængelighedstjeneste er slået fra</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Trådløs fejlfinding</string>
     <string name="cfg_depuracao_on">holdes slået til af Sofaly</string>
     <string name="cfg_depuracao_android">som Android lader den være</string>
-    <string name="cfg_chave">Nøgle til egen shell</string>
+    <string name="cfg_chave">Nøgle til avanceret adgang</string>
     <string name="cfg_calculando">beregner…</string>
     <string name="cfg_erro">fejl: %1$s</string>
     <string name="cfg_licencas">Licenser og tak</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlejring</string>
     <string name="rec_sobre_sem">uden den: beskeder og parring uden computer vises ikke over apps</string>
     <string name="rec_seguras">Sikre indstillinger</string>
-    <string name="rec_seguras_sem">uden den: ingen DNS-ændring og ingen automatisk genstart af knaptjenesten og trådløs fejlfinding (kun med en computer eller Sofalys shell)</string>
+    <string name="rec_seguras_sem">uden den: ingen DNS-ændring og ingen automatisk genstart af knaptjenesten og trådløs fejlfinding (kun med en computer eller Sofalys avancerede adgang)</string>
     <string name="rec_teclas">Knaptjeneste</string>
     <string name="rec_teclas_sem">uden den: HOME kan åbne Googles launcher, og Netflix-/YouTube-knapperne ændres ikke</string>
     <string name="rec_tudo">intet mangler</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Mine servere</string>
     <string name="dns_adicionar">+  Tilføj server</string>
     <string name="dns_adicionar_det">DNS-over-TLS-adresse, f.eks. dns.example.com</string>
-    <string name="dns_sem_permissao">"Ingen tilladelse til at ændre DNS. På en computer: "</string>
+    <string name="dns_sem_permissao">Ingen tilladelse til at ændre DNS. Webpanelet kan ikke give den endnu: slå Sofalys avancerede adgang til i Indstillinger › System › Avanceret.</string>
     <string name="dns_troque_antes">skift server, før du sletter denne</string>
     <string name="dns_remover_q">Slette %1$s?</string>
     <string name="dns_remover">Slet</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Apps (seneste 7 dage)</string>
     <string name="diag_lendo">Læser apphistorikken</string>
     <string name="diag_sem_perm">Ingen tilladelse til at læse andre apps\' nedbrud</string>
-    <string name="diag_sem_perm_det">Sofaly giver sig selv READ_LOGS og DUMP via sin egen shell; vent et par minutter, eller genstart tv\'et</string>
+    <string name="diag_sem_perm_det">Sofaly giver sig selv tilladelse til at læse tv\'ets logge via den avancerede adgang; vent et par minutter, eller genstart tv\'et</string>
     <string name="diag_nada">intet registreret</string>
     <string name="diag_erros">Sofaly-fejl (registreret af Sofaly selv)</string>
     <string name="diag_sem_erros">Ingen fejl registreret</string>
@@ -810,12 +810,12 @@
     <string name="home_instalado_externo">%1$s er nu på det eksterne lager.</string>
     <string name="home_instalado_dispositivo">%1$s er tilbage på denne enhed.</string>
     <string name="home_instalar_lugar_falhou">Kunne ikke flytte %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">tv\'ets egen shell er ikke aktiv</string>
+    <string name="home_instalar_lugar_sem_shell">tv\'ets avancerede adgang er ikke slået til</string>
     <string name="home_instalar_lugar_sem_pendrive">intet USB-drev opsat som tv-lager</string>
     <string name="st_titulo">USB-drev og lager</string>
     <string name="st_explica">Vælg, hvordan tv\'et bruger et USB-drev. Lidt plads? Det kan blive tv-lager til tunge apps.</string>
     <string name="st_linha_det">Brug et USB-drev som tv-lager</string>
-    <string name="st_sem_shell">Kræver tv\'ets egen shell (Indstillinger › System › Avanceret).</string>
+    <string name="st_sem_shell">Kræver tv\'ets avancerede adgang (Indstillinger › System › Avanceret).</string>
     <string name="st_sem_pen">Intet USB-drev tilsluttet.</string>
     <string name="st_tv_livre">Tv-lager: %1$s ledigt af %2$s</string>
     <string name="st_pen">USB-drev · %1$s · %2$s</string>

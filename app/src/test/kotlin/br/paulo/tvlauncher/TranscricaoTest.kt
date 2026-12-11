@@ -23,6 +23,15 @@ class TranscricaoTest {
         assertEquals(5_000L, l[1].fimMs)
     }
 
+    @Test fun nullDoJsonNaoViraTexto() {
+        val t = """{"segments":[
+            {"speaker":null,"startTime":1,"endTime":2,"body":"Oi."},
+            {"speaker":"Ana","startTime":3,"endTime":4,"body":null}]}"""
+        val l = Transcricao.ler(t, "application/json")
+        assertEquals(listOf("Oi."), l.map { it.texto })   // fala null não vira o texto "null"
+        assertEquals("", l[0].quem)                        // locutor null não vira "null"
+    }
+
     @Test fun vtt() {
         val t = "WEBVTT\n\n00:00:01.000 --> 00:00:03.000\n<v Carla>Olá <b>todos</b>.\n\n00:01:02.500 --> 00:01:04.000\nSegunda frase.\n"
         val l = Transcricao.ler(t, "text/vtt")

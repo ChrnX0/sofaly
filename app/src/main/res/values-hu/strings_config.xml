@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT és mások csatlakoznak a TV-hez MCP-n át (a PIN-en vagy Google-fiókon felül).</string>
     <string name="cl_acao_mcp_acoes">Az MI által kért műveletek</string>
     <string name="cl_acao_mcp_acoes_det">Alkalmazás megnyitása, hangerő, ébresztő és mások a zárt katalógusból.</string>
-    <string name="cl_acao_mcp_shell">Shell-parancsok az MI-től</string>
-    <string name="cl_acao_mcp_shell_det">Bármilyen parancs a TV shelljében, mint az adb. A legveszélyesebb.</string>
+    <string name="cl_acao_mcp_shell">Speciális parancsok az MI-től</string>
+    <string name="cl_acao_mcp_shell_det">Bármilyen parancs a TV-n, mint az adb. A legveszélyesebb.</string>
     <string name="cl_acao_instalar">Alkalmazás telepítése</string>
     <string name="cl_acao_instalar_det">A panelről küldött APK (a PIN-en felül).</string>
     <string name="cl_acao_remover">Egy alkalmazás eltávolítása, leállítása vagy adatainak törlése</string>

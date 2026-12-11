@@ -19,7 +19,7 @@ class AppFailureReasonTest {
             "este app não pode ser desinstalado (é do sistema ou protegido)" to Kind.PROTECTED,
             "este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede" to Kind.WIFI,
             "o Android recusou" to Kind.REFUSED,
-            "o Android recusou (sem Device Owner, precisa do shell próprio pareado)" to Kind.NO_OWNER_NOR_SHELL,
+            "o Android recusou (sem Device Owner, precisa do acesso avançado pareado)" to Kind.NO_OWNER_NOR_SHELL,
             "o Sofaly não é mais o dono do aparelho (Device Owner)" to Kind.NO_OWNER,
             "o Android pediu confirmação na TV (o Sofaly deixou de ser Device Owner?)" to Kind.NO_OWNER,
             "o Android não respondeu em 60 s" to Kind.NO_ANSWER,

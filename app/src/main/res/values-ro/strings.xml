@@ -32,10 +32,10 @@
     <string name="cfg_ligado">activat</string>
     <string name="cfg_so_pc">" · doar cu un computer"</string>
     <string name="cfg_perm_fixas">Permisiuni fixe acordate</string>
-    <string name="cfg_shell_estado">Shell propriu</string>
+    <string name="cfg_shell_estado">Acces avansat</string>
     <string name="cfg_shell_pareado">asociat: Sofaly se reconectează singur prin Depanarea wireless</string>
     <string name="cfg_shell_nunca">încă neasociat: folosiți \"Asociere fără PC\" mai jos</string>
-    <string name="cfg_sec_shizuku">Shell Sofaly (ADB Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Acces avansat Sofaly (ADB Wi-Fi)</string>
     <string name="cfg_parear">Asociere fără PC</string>
     <string name="cfg_parear_det">Deschide ecranul de asociere Android cu o tastatură a Sofaly deasupra</string>
     <string name="cfg_acess_off">serviciul de accesibilitate al Sofaly este dezactivat</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Depanare wireless</string>
     <string name="cfg_depuracao_on">menținută activă de Sofaly</string>
     <string name="cfg_depuracao_android">cum o lasă Android</string>
-    <string name="cfg_chave">Cheia shellului propriu</string>
+    <string name="cfg_chave">Cheia accesului avansat</string>
     <string name="cfg_calculando">se calculează…</string>
     <string name="cfg_erro">eroare: %1$s</string>
     <string name="cfg_licencas">Licențe și credite</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Suprapunere</string>
     <string name="rec_sobre_sem">fără ea: notițele și asocierea fără PC nu apar peste aplicații</string>
     <string name="rec_seguras">Setări securizate</string>
-    <string name="rec_seguras_sem">fără ea: nu se schimbă DNS-ul și nu se repornesc automat serviciul de taste și depanarea wireless (doar cu un PC sau shellul Sofaly)</string>
+    <string name="rec_seguras_sem">fără ea: nu se schimbă DNS-ul și nu se repornește singure serviciul de taste și depanarea fără fir (doar cu un PC sau cu accesul avansat Sofaly)</string>
     <string name="rec_teclas">Serviciul de taste</string>
     <string name="rec_teclas_sem">fără el: HOME poate deschide launcherul Google, iar tastele Netflix/YouTube nu sunt reconfigurate</string>
     <string name="rec_tudo">nu lipsește nimic</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Serverele mele</string>
     <string name="dns_adicionar">+  Adaugă server</string>
     <string name="dns_adicionar_det">Adresă DNS-over-TLS, de ex. dns.example.com</string>
-    <string name="dns_sem_permissao">"Nicio permisiune pentru schimbarea DNS-ului. Pe un computer: "</string>
+    <string name="dns_sem_permissao">Fără permisiune de a schimba DNS-ul. Panoul web încă nu o poate da: activează accesul avansat Sofaly din Setări › Sistem › Avansat.</string>
     <string name="dns_troque_antes">schimbați serverul înainte de a-l elimina pe acesta</string>
     <string name="dns_remover_q">Eliminați %1$s?</string>
     <string name="dns_remover">Elimină</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Aplicații (ultimele 7 zile)</string>
     <string name="diag_lendo">Se citește istoricul aplicațiilor</string>
     <string name="diag_sem_perm">Nicio permisiune pentru a citi blocările altor aplicații</string>
-    <string name="diag_sem_perm_det">Sofaly își acordă singur READ_LOGS și DUMP prin propriul shell; așteptați câteva minute sau reporniți TV-ul</string>
+    <string name="diag_sem_perm_det">Sofaly își dă singur permisiunea de a citi jurnalele televizorului prin accesul avansat; așteaptă câteva minute sau repornește televizorul</string>
     <string name="diag_nada">nimic înregistrat</string>
     <string name="diag_erros">Erori ale Sofaly (înregistrate chiar de Sofaly)</string>
     <string name="diag_sem_erros">Nicio eroare înregistrată</string>
@@ -813,12 +813,12 @@
     <string name="home_instalado_externo">%1$s este acum pe stocarea externă.</string>
     <string name="home_instalado_dispositivo">%1$s este din nou pe acest dispozitiv.</string>
     <string name="home_instalar_lugar_falhou">Nu s-a putut muta %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">shellul propriu al TV-ului nu este activ</string>
+    <string name="home_instalar_lugar_sem_shell">accesul avansat al televizorului nu este activ</string>
     <string name="home_instalar_lugar_sem_pendrive">niciun stick USB configurat ca stocare TV</string>
     <string name="st_titulo">Stick USB și stocare</string>
     <string name="st_explica">Alegeți cum folosește TV-ul un stick USB. Spațiu puțin? Poate deveni stocare TV pentru aplicațiile mari.</string>
     <string name="st_linha_det">Folosește un stick USB ca stocare TV</string>
-    <string name="st_sem_shell">Necesită shellul propriu al TV-ului (Setări › Sistem › Avansat).</string>
+    <string name="st_sem_shell">Are nevoie de accesul avansat al televizorului (Setări › Sistem › Avansat).</string>
     <string name="st_sem_pen">Niciun stick USB conectat.</string>
     <string name="st_tv_livre">Stocare TV: %1$s libere din %2$s</string>
     <string name="st_pen">Stick USB · %1$s · %2$s</string>

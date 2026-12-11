@@ -31,10 +31,10 @@
     <string name="cfg_ligado">wł.</string>
     <string name="cfg_so_pc">" · tylko z komputerem"</string>
     <string name="cfg_perm_fixas">Przyznane stałe uprawnienia</string>
-    <string name="cfg_shell_estado">Własna powłoka</string>
+    <string name="cfg_shell_estado">Dostęp zaawansowany</string>
     <string name="cfg_shell_pareado">sparowano: Sofaly sam łączy się ponownie przez debugowanie bezprzewodowe</string>
     <string name="cfg_shell_nunca">jeszcze nie sparowano: użyj „Paruj bez komputera” poniżej</string>
-    <string name="cfg_sec_shizuku">Powłoka Sofaly (ADB przez Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Zaawansowany dostęp Sofaly (ADB przez Wi-Fi)</string>
     <string name="cfg_parear">Paruj bez komputera</string>
     <string name="cfg_parear_det">Otwiera ekran parowania Androida z klawiaturą Sofaly na wierzchu</string>
     <string name="cfg_acess_off">usługa ułatwień dostępu Sofaly jest wyłączona</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">Debugowanie bezprzewodowe</string>
     <string name="cfg_depuracao_on">utrzymywane przez Sofaly</string>
     <string name="cfg_depuracao_android">tak, jak zostawia Android</string>
-    <string name="cfg_chave">Klucz własnej powłoki</string>
+    <string name="cfg_chave">Klucz dostępu zaawansowanego</string>
     <string name="cfg_calculando">obliczanie…</string>
     <string name="cfg_erro">błąd: %1$s</string>
     <string name="cfg_licencas">Licencje i podziękowania</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Nakładka</string>
     <string name="rec_sobre_sem">bez tego: notatki i parowanie bez komputera nie pokazują się nad aplikacjami</string>
     <string name="rec_seguras">Ustawienia zabezpieczone</string>
-    <string name="rec_seguras_sem">bez tego: brak zmiany DNS i automatycznego restartu usługi przycisków oraz debugowania bezprzewodowego (tylko z komputerem lub powłoką Sofaly)</string>
+    <string name="rec_seguras_sem">bez niego: brak zmiany DNS i brak automatycznego restartu usługi przycisków i zdalnego debugowania (tylko z komputerem lub dostępem zaawansowanym Sofaly)</string>
     <string name="rec_teclas">Usługa przycisków</string>
     <string name="rec_teclas_sem">bez tego: HOME może otworzyć launcher Google, a przyciski Netflix/YouTube nie są przypisane na nowo</string>
     <string name="rec_tudo">niczego nie brakuje</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">Moje serwery</string>
     <string name="dns_adicionar">+  Dodaj serwer</string>
     <string name="dns_adicionar_det">Adres DNS-over-TLS, np. dns.example.com</string>
-    <string name="dns_sem_permissao">"Brak uprawnień do zmiany DNS. Na komputerze: "</string>
+    <string name="dns_sem_permissao">Brak uprawnienia do zmiany DNS. Panel internetowy jeszcze go nie nada: włącz dostęp zaawansowany Sofaly w Ustawienia › System › Zaawansowane.</string>
     <string name="dns_troque_antes">zmień serwer przed usunięciem tego</string>
     <string name="dns_remover_q">Usunąć %1$s?</string>
     <string name="dns_remover">Usuń</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Aplikacje (ostatnie 7 dni)</string>
     <string name="diag_lendo">Odczytywanie historii aplikacji</string>
     <string name="diag_sem_perm">Brak uprawnień do odczytu awarii innych aplikacji</string>
-    <string name="diag_sem_perm_det">Sofaly sam przyznaje sobie READ_LOGS i DUMP przez własną powłokę; poczekaj kilka minut lub uruchom telewizor ponownie</string>
+    <string name="diag_sem_perm_det">Sofaly nadaje sobie uprawnienie do czytania dzienników telewizora przez dostęp zaawansowany; poczekaj kilka minut lub uruchom telewizor ponownie</string>
     <string name="diag_nada">nic nie zapisano</string>
     <string name="diag_erros">Błędy Sofaly (zapisane przez Sofaly)</string>
     <string name="diag_sem_erros">Brak zapisanych błędów</string>
@@ -777,12 +777,12 @@
     <string name="home_instalado_externo">%1$s jest teraz w pamięci zewnętrznej.</string>
     <string name="home_instalado_dispositivo">%1$s wróciła na urządzenie.</string>
     <string name="home_instalar_lugar_falhou">Nie udało się przenieść %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">własna powłoka telewizora nie jest aktywna</string>
+    <string name="home_instalar_lugar_sem_shell">dostęp zaawansowany telewizora nie jest włączony</string>
     <string name="home_instalar_lugar_sem_pendrive">brak pendrive\'a ustawionego jako pamięć telewizora</string>
     <string name="st_titulo">Pendrive i pamięć</string>
     <string name="st_explica">Wybierz, jak telewizor używa pendrive\'a. Brak miejsca? Może stać się pamięcią telewizora na duże aplikacje.</string>
     <string name="st_linha_det">Użyj pendrive\'a jako pamięci telewizora</string>
-    <string name="st_sem_shell">Wymaga własnej powłoki telewizora (Ustawienia › System › Zaawansowane).</string>
+    <string name="st_sem_shell">Wymaga dostępu zaawansowanego telewizora (Ustawienia › System › Zaawansowane).</string>
     <string name="st_sem_pen">Brak pendrive\'a.</string>
     <string name="st_tv_livre">Pamięć telewizora: %1$s wolne z %2$s</string>
     <string name="st_pen">Pendrive · %1$s · %2$s</string>

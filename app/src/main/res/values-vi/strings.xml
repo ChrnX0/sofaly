@@ -32,10 +32,10 @@
     <string name="cfg_ligado">bật</string>
     <string name="cfg_so_pc">" · chỉ với máy tính"</string>
     <string name="cfg_perm_fixas">Đã cấp quyền cố định</string>
-    <string name="cfg_shell_estado">Shell riêng</string>
+    <string name="cfg_shell_estado">Quyền truy cập nâng cao</string>
     <string name="cfg_shell_pareado">đã ghép nối: Sofaly tự kết nối lại qua Gỡ lỗi không dây</string>
     <string name="cfg_shell_nunca">chưa ghép nối: dùng \"Ghép nối không cần PC\" bên dưới</string>
-    <string name="cfg_sec_shizuku">Shell của Sofaly (ADB qua Wi-Fi)</string>
+    <string name="cfg_sec_shizuku">Quyền truy cập nâng cao của Sofaly (ADB qua Wi-Fi)</string>
     <string name="cfg_parear">Ghép nối không cần PC</string>
     <string name="cfg_parear_det">Mở màn hình ghép nối của Android với bàn phím số của Sofaly ở trên</string>
     <string name="cfg_acess_off">dịch vụ hỗ trợ tiếp cận của Sofaly đang tắt</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Gỡ lỗi không dây</string>
     <string name="cfg_depuracao_on">được Sofaly giữ bật</string>
     <string name="cfg_depuracao_android">như Android để mặc định</string>
-    <string name="cfg_chave">Khóa shell riêng</string>
+    <string name="cfg_chave">Khóa quyền truy cập nâng cao</string>
     <string name="cfg_calculando">đang tính…</string>
     <string name="cfg_erro">lỗi: %1$s</string>
     <string name="cfg_licencas">Giấy phép và ghi công</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Hiển thị trên ứng dụng khác</string>
     <string name="rec_sobre_sem">thiếu nó: ghi chú và ghép nối không cần PC không hiện trên ứng dụng</string>
     <string name="rec_seguras">Cài đặt bảo mật</string>
-    <string name="rec_seguras_sem">thiếu nó: không đổi được DNS và không tự khởi động lại dịch vụ phím và gỡ lỗi không dây (chỉ với PC hoặc shell của Sofaly)</string>
+    <string name="rec_seguras_sem">nếu không có: không đổi được DNS và dịch vụ phím cùng gỡ lỗi không dây không tự khởi động lại (chỉ dùng được với PC hoặc quyền truy cập nâng cao của Sofaly)</string>
     <string name="rec_teclas">Dịch vụ phím</string>
     <string name="rec_teclas_sem">thiếu nó: HOME có thể mở launcher của Google và phím Netflix/YouTube không được gán lại</string>
     <string name="rec_tudo">không thiếu gì</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Máy chủ của tôi</string>
     <string name="dns_adicionar">+  Thêm máy chủ</string>
     <string name="dns_adicionar_det">Địa chỉ DNS-over-TLS, ví dụ dns.example.com</string>
-    <string name="dns_sem_permissao">"Không có quyền đổi DNS. Trên máy tính: "</string>
+    <string name="dns_sem_permissao">Không có quyền đổi DNS. Bảng điều khiển web chưa cấp được quyền này: bật quyền truy cập nâng cao của Sofaly trong Cài đặt › Hệ thống › Nâng cao.</string>
     <string name="dns_troque_antes">hãy đổi máy chủ trước khi xóa máy chủ này</string>
     <string name="dns_remover_q">Xóa %1$s?</string>
     <string name="dns_remover">Xóa</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Ứng dụng (7 ngày qua)</string>
     <string name="diag_lendo">Đang đọc lịch sử ứng dụng</string>
     <string name="diag_sem_perm">Không có quyền đọc lỗi của ứng dụng khác</string>
-    <string name="diag_sem_perm_det">Sofaly tự cấp quyền READ_LOGS và DUMP qua shell riêng; hãy đợi vài phút hoặc khởi động lại TV</string>
+    <string name="diag_sem_perm_det">Sofaly tự cấp cho mình quyền đọc nhật ký của TV qua quyền truy cập nâng cao; chờ vài phút hoặc khởi động lại TV</string>
     <string name="diag_nada">không có ghi nhận nào</string>
     <string name="diag_erros">Lỗi của Sofaly (do chính Sofaly ghi)</string>
     <string name="diag_sem_erros">Không có lỗi nào được ghi</string>
@@ -810,12 +810,12 @@
     <string name="home_instalado_externo">%1$s hiện đã ở bộ nhớ ngoài.</string>
     <string name="home_instalado_dispositivo">%1$s đã quay lại thiết bị này.</string>
     <string name="home_instalar_lugar_falhou">Không chuyển được %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">shell riêng của TV chưa hoạt động</string>
+    <string name="home_instalar_lugar_sem_shell">quyền truy cập nâng cao của TV chưa bật</string>
     <string name="home_instalar_lugar_sem_pendrive">không có ổ USB nào được thiết lập làm bộ nhớ TV</string>
     <string name="st_titulo">Ổ USB và bộ nhớ</string>
     <string name="st_explica">Chọn cách TV dùng ổ USB. Thiếu dung lượng? Nó có thể làm bộ nhớ TV cho các ứng dụng nặng.</string>
     <string name="st_linha_det">Dùng ổ USB làm bộ nhớ TV</string>
-    <string name="st_sem_shell">Cần shell riêng của TV (Cài đặt › Hệ thống › Nâng cao).</string>
+    <string name="st_sem_shell">Cần quyền truy cập nâng cao của TV (Cài đặt › Hệ thống › Nâng cao).</string>
     <string name="st_sem_pen">Chưa cắm ổ USB.</string>
     <string name="st_tv_livre">Bộ nhớ TV: trống %1$s trên %2$s</string>
     <string name="st_pen">Ổ USB · %1$s · %2$s</string>

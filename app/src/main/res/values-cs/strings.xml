@@ -32,10 +32,10 @@
     <string name="cfg_ligado">zapnuto</string>
     <string name="cfg_so_pc">" · jen s počítačem"</string>
     <string name="cfg_perm_fixas">Pevná oprávnění udělena</string>
-    <string name="cfg_shell_estado">Vlastní shell</string>
+    <string name="cfg_shell_estado">Pokročilý přístup</string>
     <string name="cfg_shell_pareado">spárováno: Sofaly se sám znovu připojuje přes Bezdrátové ladění</string>
     <string name="cfg_shell_nunca">zatím nespárováno: použijte níže \"Párovat bez PC\"</string>
-    <string name="cfg_sec_shizuku">Shell Sofaly (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Pokročilý přístup Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">Párovat bez PC</string>
     <string name="cfg_parear_det">Otevře párovací obrazovku Androidu s klávesnicí Sofaly navrchu</string>
     <string name="cfg_acess_off">služba usnadnění Sofaly je vypnutá</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Bezdrátové ladění</string>
     <string name="cfg_depuracao_on">Sofaly ho drží zapnuté</string>
     <string name="cfg_depuracao_android">jak ho Android nechá</string>
-    <string name="cfg_chave">Klíč vlastního shellu</string>
+    <string name="cfg_chave">Klíč pokročilého přístupu</string>
     <string name="cfg_calculando">počítá se…</string>
     <string name="cfg_erro">chyba: %1$s</string>
     <string name="cfg_licencas">Licence a poděkování</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Překrytí</string>
     <string name="rec_sobre_sem">bez toho: poznámky a párování bez PC se nezobrazí přes aplikace</string>
     <string name="rec_seguras">Zabezpečená nastavení</string>
-    <string name="rec_seguras_sem">bez toho: žádná změna DNS a žádný automatický restart služby tlačítek a bezdrátového ladění (jen s PC nebo shellem Sofaly)</string>
+    <string name="rec_seguras_sem">bez toho: žádná změna DNS a žádný automatický restart služby tlačítek a bezdrátového ladění (jen s PC nebo pokročilým přístupem Sofaly)</string>
     <string name="rec_teclas">Služba tlačítek</string>
     <string name="rec_teclas_sem">bez toho: HOME může otevřít launcher Google a tlačítka Netflix/YouTube nejsou přemapována</string>
     <string name="rec_tudo">nic nechybí</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Moje servery</string>
     <string name="dns_adicionar">+  Přidat server</string>
     <string name="dns_adicionar_det">Adresa DNS-over-TLS, například dns.example.com</string>
-    <string name="dns_sem_permissao">"Bez oprávnění ke změně DNS. Na počítači: "</string>
+    <string name="dns_sem_permissao">Bez oprávnění ke změně DNS. Webový panel ho zatím nedá: zapněte pokročilý přístup Sofaly v Nastavení › Systém › Pokročilé.</string>
     <string name="dns_troque_antes">před odebráním tohoto serveru přepněte na jiný</string>
     <string name="dns_remover_q">Odebrat %1$s?</string>
     <string name="dns_remover">Odebrat</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Aplikace (posledních 7 dní)</string>
     <string name="diag_lendo">Čte se historie aplikací</string>
     <string name="diag_sem_perm">Bez oprávnění číst pády jiných aplikací</string>
-    <string name="diag_sem_perm_det">Sofaly si uděluje READ_LOGS a DUMP vlastním shellem; počkejte pár minut nebo restartujte televizor</string>
+    <string name="diag_sem_perm_det">Sofaly si pokročilým přístupem uděluje oprávnění číst protokoly televizoru; počkejte pár minut nebo restartujte televizor</string>
     <string name="diag_nada">nic nezaznamenáno</string>
     <string name="diag_erros">Chyby Sofaly (zaznamenané samotnou Sofaly)</string>
     <string name="diag_sem_erros">Žádné zaznamenané chyby</string>
@@ -813,12 +813,12 @@
     <string name="home_instalado_externo">%1$s je nyní na externím úložišti.</string>
     <string name="home_instalado_dispositivo">%1$s je zpět v tomto zařízení.</string>
     <string name="home_instalar_lugar_falhou">%1$s se nepodařilo přesunout: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">vlastní shell televizoru není aktivní</string>
+    <string name="home_instalar_lugar_sem_shell">pokročilý přístup televizoru není zapnutý</string>
     <string name="home_instalar_lugar_sem_pendrive">žádný USB disk není nastaven jako úložiště televizoru</string>
     <string name="st_titulo">USB disk a úložiště</string>
     <string name="st_explica">Vyberte, jak televizor používá USB disk. Málo místa? Může se stát úložištěm televizoru pro náročné aplikace.</string>
     <string name="st_linha_det">Použít USB disk jako úložiště televizoru</string>
-    <string name="st_sem_shell">Vyžaduje vlastní shell televizoru (Nastavení › Systém › Pokročilé).</string>
+    <string name="st_sem_shell">Vyžaduje pokročilý přístup televizoru (Nastavení › Systém › Pokročilé).</string>
     <string name="st_sem_pen">Není připojen žádný USB disk.</string>
     <string name="st_tv_livre">Úložiště televizoru: volno %1$s z %2$s</string>
     <string name="st_pen">USB disk · %1$s · %2$s</string>

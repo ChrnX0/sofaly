@@ -32,10 +32,10 @@
     <string name="cfg_ligado">be</string>
     <string name="cfg_so_pc">" · csak számítógéppel"</string>
     <string name="cfg_perm_fixas">Megadott fix engedélyek</string>
-    <string name="cfg_shell_estado">Saját shell</string>
+    <string name="cfg_shell_estado">Speciális hozzáférés</string>
     <string name="cfg_shell_pareado">párosítva: a Sofaly magától újracsatlakozik a Vezeték nélküli hibakeresésen át</string>
     <string name="cfg_shell_nunca">még nincs párosítva: használja lent a \"Párosítás számítógép nélkül\" lehetőséget</string>
-    <string name="cfg_sec_shizuku">Sofaly shell (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">A Sofaly speciális hozzáférése (Wi-Fi ADB)</string>
     <string name="cfg_parear">Párosítás számítógép nélkül</string>
     <string name="cfg_parear_det">Megnyitja az Android párosítási képernyőjét, rajta a Sofaly számbillentyűzetével</string>
     <string name="cfg_acess_off">a Sofaly kisegítő szolgáltatása ki van kapcsolva</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Vezeték nélküli hibakeresés</string>
     <string name="cfg_depuracao_on">a Sofaly bekapcsolva tartja</string>
     <string name="cfg_depuracao_android">ahogy az Android hagyja</string>
-    <string name="cfg_chave">Saját shell kulcsa</string>
+    <string name="cfg_chave">A speciális hozzáférés kulcsa</string>
     <string name="cfg_calculando">számítás…</string>
     <string name="cfg_erro">hiba: %1$s</string>
     <string name="cfg_licencas">Licencek és köszönetnyilvánítás</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Rátét</string>
     <string name="rec_sobre_sem">nélküle: a jegyzetek és a számítógép nélküli párosítás nem jelenik meg az alkalmazások fölött</string>
     <string name="rec_seguras">Biztonságos beállítások</string>
-    <string name="rec_seguras_sem">nélküle: nincs DNS-váltás, és a gombszolgáltatás és a vezeték nélküli hibakeresés nem indul újra magától (csak számítógéppel vagy a Sofaly shelljével)</string>
+    <string name="rec_seguras_sem">nélküle: nincs DNS-váltás, és a gombszolgáltatás és a vezeték nélküli hibakeresés nem indul újra magától (csak számítógéppel vagy a Sofaly speciális hozzáférésével)</string>
     <string name="rec_teclas">Gombszolgáltatás</string>
     <string name="rec_teclas_sem">nélküle: a HOME megnyithatja a Google launcherét, és a Netflix/YouTube gombok nincsenek átállítva</string>
     <string name="rec_tudo">nincs hiány</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Saját szerverek</string>
     <string name="dns_adicionar">+  Szerver hozzáadása</string>
     <string name="dns_adicionar_det">DNS-over-TLS cím, például dns.example.com</string>
-    <string name="dns_sem_permissao">"Nincs engedély a DNS módosítására. Számítógépen: "</string>
+    <string name="dns_sem_permissao">Nincs engedély a DNS módosítására. A webes panel ezt még nem tudja megadni: kapcsolja be a Sofaly speciális hozzáférését a Beállítások › Rendszer › Haladó menüben.</string>
     <string name="dns_troque_antes">váltson szervert, mielőtt ezt eltávolítja</string>
     <string name="dns_remover_q">Eltávolítja: %1$s?</string>
     <string name="dns_remover">Eltávolítás</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Alkalmazások (az elmúlt 7 nap)</string>
     <string name="diag_lendo">Az alkalmazások előzményeinek olvasása</string>
     <string name="diag_sem_perm">Nincs engedély más alkalmazások összeomlásainak olvasására</string>
-    <string name="diag_sem_perm_det">A Sofaly a saját shelljén át megadja magának a READ_LOGS és DUMP engedélyt; várjon néhány percet, vagy indítsa újra a TV-t</string>
+    <string name="diag_sem_perm_det">A Sofaly a speciális hozzáférésén át engedélyt ad magának a TV naplóinak olvasására; várjon néhány percet, vagy indítsa újra a TV-t</string>
     <string name="diag_nada">nincs rögzítve semmi</string>
     <string name="diag_erros">Sofaly-hibák (maga a Sofaly rögzítette)</string>
     <string name="diag_sem_erros">Nincs rögzített hiba</string>
@@ -810,12 +810,12 @@
     <string name="home_instalado_externo">%1$s most a külső tárhelyen van.</string>
     <string name="home_instalado_dispositivo">%1$s visszakerült erre az eszközre.</string>
     <string name="home_instalar_lugar_falhou">Nem sikerült áthelyezni: %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">a TV saját shellje nem aktív</string>
+    <string name="home_instalar_lugar_sem_shell">a TV speciális hozzáférése nincs bekapcsolva</string>
     <string name="home_instalar_lugar_sem_pendrive">nincs TV-tárhelyként beállított USB-meghajtó</string>
     <string name="st_titulo">USB-meghajtó és tárhely</string>
     <string name="st_explica">Válassza ki, hogyan használja a TV az USB-meghajtót. Kevés a hely? TV-tárhely lehet a nagy alkalmazásoknak.</string>
     <string name="st_linha_det">USB-meghajtó használata TV-tárhelyként</string>
-    <string name="st_sem_shell">A TV saját shellje szükséges (Beállítások › Rendszer › Haladó).</string>
+    <string name="st_sem_shell">A TV speciális hozzáférése szükséges (Beállítások › Rendszer › Haladó).</string>
     <string name="st_sem_pen">Nincs USB-meghajtó csatlakoztatva.</string>
     <string name="st_tv_livre">TV-tárhely: %1$s szabad ennyiből: %2$s</string>
     <string name="st_pen">USB-meghajtó · %1$s · %2$s</string>

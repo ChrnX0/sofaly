@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT και άλλα που συνδέονται στην τηλεόραση μέσω MCP (πέρα από το PIN ή τον λογαριασμό Google).</string>
     <string name="cl_acao_mcp_acoes">Ενέργειες που ζητά το AI</string>
     <string name="cl_acao_mcp_acoes_det">Άνοιγμα εφαρμογής, ένταση, ξυπνητήρι και άλλα από τον κλειστό κατάλογο.</string>
-    <string name="cl_acao_mcp_shell">Εντολές shell από AI</string>
-    <string name="cl_acao_mcp_shell_det">Οποιαδήποτε εντολή στο shell της τηλεόρασης, όπως adb. Η πιο επικίνδυνη.</string>
+    <string name="cl_acao_mcp_shell">Προηγμένες εντολές από AI</string>
+    <string name="cl_acao_mcp_shell_det">Οποιαδήποτε εντολή στην τηλεόραση, όπως adb. Η πιο επικίνδυνη.</string>
     <string name="cl_acao_instalar">Εγκατάσταση εφαρμογής</string>
     <string name="cl_acao_instalar_det">APK που στάλθηκε από τον πίνακα (πέρα από το PIN).</string>
     <string name="cl_acao_remover">Απεγκατάσταση, διακοπή ή καθαρισμός δεδομένων εφαρμογής</string>

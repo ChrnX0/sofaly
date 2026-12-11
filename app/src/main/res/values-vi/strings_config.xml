@@ -97,8 +97,8 @@
     <string name="cl_acao_mcp_cliente_det">Claude, ChatGPT và các AI khác kết nối với TV qua MCP (ngoài PIN hoặc tài khoản Google).</string>
     <string name="cl_acao_mcp_acoes">Hành động do AI yêu cầu</string>
     <string name="cl_acao_mcp_acoes_det">Mở ứng dụng, âm lượng, báo thức và các hành động khác từ danh mục cố định.</string>
-    <string name="cl_acao_mcp_shell">Lệnh shell từ AI</string>
-    <string name="cl_acao_mcp_shell_det">Bất kỳ lệnh nào trong shell của TV, như adb. Nguy hiểm nhất.</string>
+    <string name="cl_acao_mcp_shell">Lệnh nâng cao từ AI</string>
+    <string name="cl_acao_mcp_shell_det">Bất kỳ lệnh nào trên TV, như adb. Nguy hiểm nhất.</string>
     <string name="cl_acao_instalar">Cài ứng dụng</string>
     <string name="cl_acao_instalar_det">APK gửi từ bảng điều khiển (ngoài PIN).</string>
     <string name="cl_acao_remover">Gỡ, dừng hoặc xóa dữ liệu ứng dụng</string>

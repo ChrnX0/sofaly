@@ -32,10 +32,10 @@
     <string name="cfg_ligado">ενεργό</string>
     <string name="cfg_so_pc">" · μόνο με υπολογιστή"</string>
     <string name="cfg_perm_fixas">Μόνιμες άδειες δόθηκαν</string>
-    <string name="cfg_shell_estado">Δικό του shell</string>
+    <string name="cfg_shell_estado">Προηγμένη πρόσβαση</string>
     <string name="cfg_shell_pareado">σε σύζευξη: ο Sofaly επανασυνδέεται μόνος του μέσω Ασύρματου εντοπισμού σφαλμάτων</string>
     <string name="cfg_shell_nunca">χωρίς σύζευξη ακόμα: χρησιμοποιήστε \"Σύζευξη χωρίς υπολογιστή\" παρακάτω</string>
-    <string name="cfg_sec_shizuku">Shell του Sofaly (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Προηγμένη πρόσβαση Sofaly (Wi-Fi ADB)</string>
     <string name="cfg_parear">Σύζευξη χωρίς υπολογιστή</string>
     <string name="cfg_parear_det">Ανοίγει την οθόνη σύζευξης του Android με ένα πληκτρολόγιο του Sofaly από πάνω</string>
     <string name="cfg_acess_off">η υπηρεσία προσβασιμότητας του Sofaly είναι ανενεργή</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Ασύρματος εντοπισμός σφαλμάτων</string>
     <string name="cfg_depuracao_on">διατηρείται ενεργός από τον Sofaly</string>
     <string name="cfg_depuracao_android">όπως τον αφήνει το Android</string>
-    <string name="cfg_chave">Κλειδί του δικού του shell</string>
+    <string name="cfg_chave">Κλειδί της προηγμένης πρόσβασης</string>
     <string name="cfg_calculando">υπολογισμός…</string>
     <string name="cfg_erro">σφάλμα: %1$s</string>
     <string name="cfg_licencas">Άδειες χρήσης και αναφορές</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Επικάλυψη</string>
     <string name="rec_sobre_sem">χωρίς αυτό: οι σημειώσεις και η σύζευξη χωρίς υπολογιστή δεν εμφανίζονται πάνω από εφαρμογές</string>
     <string name="rec_seguras">Ασφαλείς ρυθμίσεις</string>
-    <string name="rec_seguras_sem">χωρίς αυτό: καμία αλλαγή DNS και καμία αυτόματη επανεκκίνηση της υπηρεσίας κουμπιών και του ασύρματου εντοπισμού σφαλμάτων (μόνο με υπολογιστή ή το shell του Sofaly)</string>
+    <string name="rec_seguras_sem">χωρίς αυτό: καμία αλλαγή DNS και καμία αυτόματη επανεκκίνηση της υπηρεσίας κουμπιών και του ασύρματου εντοπισμού σφαλμάτων (μόνο με υπολογιστή ή με την προηγμένη πρόσβαση του Sofaly)</string>
     <string name="rec_teclas">Υπηρεσία κουμπιών</string>
     <string name="rec_teclas_sem">χωρίς αυτό: η ΑΡΧΙΚΗ μπορεί να ανοίξει τον launcher της Google και τα κουμπιά Netflix/YouTube δεν αντιστοιχίζονται ξανά</string>
     <string name="rec_tudo">δεν λείπει τίποτα</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">Οι διακομιστές μου</string>
     <string name="dns_adicionar">+  Προσθήκη διακομιστή</string>
     <string name="dns_adicionar_det">Διεύθυνση DNS-over-TLS, όπως dns.example.com</string>
-    <string name="dns_sem_permissao">"Χωρίς άδεια αλλαγής DNS. Σε υπολογιστή: "</string>
+    <string name="dns_sem_permissao">Χωρίς άδεια αλλαγής DNS. Ο πίνακας ιστού δεν μπορεί να τη δώσει ακόμα: ενεργοποιήστε την προηγμένη πρόσβαση του Sofaly στις Ρυθμίσεις › Σύστημα › Για προχωρημένους.</string>
     <string name="dns_troque_antes">αλλάξτε διακομιστή πριν αφαιρέσετε αυτόν</string>
     <string name="dns_remover_q">Αφαίρεση του %1$s;</string>
     <string name="dns_remover">Αφαίρεση</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Εφαρμογές (τελευταίες 7 ημέρες)</string>
     <string name="diag_lendo">Ανάγνωση ιστορικού εφαρμογών</string>
     <string name="diag_sem_perm">Χωρίς άδεια ανάγνωσης των καταρρεύσεων άλλων εφαρμογών</string>
-    <string name="diag_sem_perm_det">Ο Sofaly δίνει στον εαυτό του READ_LOGS και DUMP μέσω του δικού του shell· περιμένετε λίγα λεπτά ή επανεκκινήστε την τηλεόραση</string>
+    <string name="diag_sem_perm_det">Ο Sofaly δίνει στον εαυτό του άδεια να διαβάζει τα αρχεία καταγραφής της τηλεόρασης μέσω της προηγμένης πρόσβασης· περιμένετε λίγα λεπτά ή επανεκκινήστε την τηλεόραση</string>
     <string name="diag_nada">τίποτα καταγεγραμμένο</string>
     <string name="diag_erros">Σφάλματα της Sofaly (που κατέγραψε η ίδια)</string>
     <string name="diag_sem_erros">Κανένα καταγεγραμμένο σφάλμα</string>
@@ -810,12 +810,12 @@
     <string name="home_instalado_externo">Το %1$s είναι τώρα στον εξωτερικό χώρο αποθήκευσης.</string>
     <string name="home_instalado_dispositivo">Το %1$s επέστρεψε σε αυτή τη συσκευή.</string>
     <string name="home_instalar_lugar_falhou">Δεν ήταν δυνατή η μετακίνηση του %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">το δικό shell της τηλεόρασης δεν είναι ενεργό</string>
+    <string name="home_instalar_lugar_sem_shell">η προηγμένη πρόσβαση της τηλεόρασης δεν είναι ενεργή</string>
     <string name="home_instalar_lugar_sem_pendrive">κανένα USB στικ ρυθμισμένο ως χώρος αποθήκευσης TV</string>
     <string name="st_titulo">USB στικ και αποθήκευση</string>
     <string name="st_explica">Επιλέξτε πώς χρησιμοποιεί η τηλεόραση ένα USB στικ. Λίγος χώρος; Μπορεί να γίνει χώρος αποθήκευσης TV για βαριές εφαρμογές.</string>
     <string name="st_linha_det">Χρήση USB στικ ως χώρου αποθήκευσης TV</string>
-    <string name="st_sem_shell">Χρειάζεται το δικό shell της τηλεόρασης (Ρυθμίσεις › Σύστημα › Για προχωρημένους).</string>
+    <string name="st_sem_shell">Χρειάζεται την προηγμένη πρόσβαση της τηλεόρασης (Ρυθμίσεις › Σύστημα › Για προχωρημένους).</string>
     <string name="st_sem_pen">Κανένα USB στικ συνδεδεμένο.</string>
     <string name="st_tv_livre">Αποθήκευση TV: %1$s ελεύθερα από %2$s</string>
     <string name="st_pen">USB στικ · %1$s · %2$s</string>

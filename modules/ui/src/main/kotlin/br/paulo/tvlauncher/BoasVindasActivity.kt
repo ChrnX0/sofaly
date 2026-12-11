@@ -94,19 +94,33 @@ class BoasVindasActivity : Activity() {
         opcao(PrimeiraPergunta.Resposta.ALUGUEL, R.string.rec_aluguel, R.string.rec_aluguel_det)
         // Brainstorm item 14 (26/11/2026): quem troca de TV não recomeça do zero. Antes da pergunta valer, a TV nova
         // pode receber tudo da antiga (QR, ReceberTvActivity) ou de um backup no Drive (BackupNoturnoActivity).
-        lista.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.bv_ja_usava)),
-            LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(20); bottomMargin = dp(4); marginStart = dp(8) })
-        lista.addView(linha(getString(R.string.mtv_titulo), getString(R.string.mtv_cfg_det)) {
-            abrir(TvScreens.intent(this, TvScreens.RECEIVE_TV))
-        })
-        // Só com o login do Google configurado (revisor 26/11): numa TV zerada o id OAuth ainda não existe, e a linha
-        // levava a uma tela que só dizia "precisa da conta". Aí sobra "Trazer de outra TV" (ou restaurar pelo painel).
-        if (LoginGoogle.configurado(this)) lista.addView(linha(getString(R.string.drv_restaurar), getString(R.string.bv_backup_det)) {
-            abrir(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP))
-        })
+        // Vieses fase 2 (11/12/2026), regra "uma escolha nova por tela": a origem era uma 2ª pergunta com 2 linhas
+        // abaixo das respostas. Agora é UMA linha; com uma origem só ela já abre a tela, com duas abre as duas no lugar.
+        val origens = buildList<Triple<String, String, () -> Unit>> {
+            add(Triple(getString(R.string.mtv_titulo), getString(R.string.mtv_cfg_det)) { abrir(TvScreens.intent(this@BoasVindasActivity, TvScreens.RECEIVE_TV)) })
+            // Só com o login do Google configurado (revisor 26/11): numa TV zerada o id OAuth ainda não existe, e a linha
+            // levava a uma tela que só dizia "precisa da conta". Aí sobra "Trazer de outra TV" (ou restaurar pelo painel).
+            if (LoginGoogle.configurado(this@BoasVindasActivity)) add(Triple(getString(R.string.drv_restaurar), getString(R.string.bv_backup_det)) {
+                abrir(TvScreens.intent(this@BoasVindasActivity, TvScreens.NIGHTLY_BACKUP))
+            })
+        }
+        var focoOrigem: android.view.View? = null
+        if (origemAberta) origens.forEachIndexed { i, o ->
+            val v = linha(o.first, o.second, o.third)
+            lista.addView(v, LinearLayout.LayoutParams(-1, -2).apply { if (i == 0) topMargin = dp(12) })
+            if (i == 0) focoOrigem = v
+        } else {
+            val v = linha(getString(R.string.bv_ja_usava), origens.joinToString("  ·  ") { it.first }) {
+                if (origens.size == 1) origens[0].third() else { origemAberta = true; montarEscolha() }
+            }
+            lista.addView(v, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        }
         setContentView(raiz)
-        lista.getChildAt(0)?.requestFocus()
+        (focoOrigem ?: lista.getChildAt(0))?.requestFocus()
     }
+
+    /** A linha "Já usava…" foi aberta: as origens aparecem no lugar dela. */
+    private var origemAberta = false
 
     private fun montar() {
         if (UsoTv.escolhido(this) == null) { montarEscolha(); return }
@@ -125,52 +139,77 @@ class BoasVindasActivity : Activity() {
         val faltam = Recursos.perigosasFaltando(this)
         // Rede de Sofys (27/11/2026): ao começar, a pergunta "Vamos ajudar outras casas?" uma vez só (opt-in).
         val comecar = linha(getString(R.string.bv_comecar), getString(R.string.bv_comecar_det)) { HelpOtherHomesActivity.askOnce(this); finish() }
-        // Ideia 97 (14/11/2026): sem PIN, a primeira linha (e a que já vem com o foco) é configurar tudo pelo celular.
-        if (!PainelArmazem.temPin(this)) lista.addView(linha(getString(R.string.pc_titulo), getString(R.string.pc_linha_det)) {
+        // Os passos que valem agora, na ordem em que fazem sentido. Cada um é (título, explicação, ação).
+        val passos = mutableListOf<Triple<String, String, () -> Unit>>()
+        fun passo(titulo: String, det: String, acao: () -> Unit) { passos += Triple(titulo, det, acao) }
+        // Ideia 97 (14/11/2026): sem PIN, o primeiro passo (e o que já vem com o foco) é configurar tudo pelo celular.
+        if (!PainelArmazem.temPin(this)) passo(getString(R.string.pc_titulo), getString(R.string.pc_linha_det)) {
             abrir(TvScreens.intent(this, TvScreens.PANEL_QR))
-        })
-        if (faltam.isNotEmpty()) lista.addView(linha(getString(R.string.bv_perm),
-            getString(R.string.bv_perm_det)) { requestPermissions(faltam, PEDIDO) })
-        if (!TvAccessibility.on) lista.addView(linha(getString(R.string.bv_teclas),
-            getString(R.string.bv_teclas_det)) { abrir(TvScreens.intent(this, TvScreens.ACCESSIBILITY_DISCLOSURE)) })
+        }
+        if (faltam.isNotEmpty()) passo(getString(R.string.bv_perm), getString(R.string.bv_perm_det)) { requestPermissions(faltam, PEDIDO) }
+        if (!TvAccessibility.on) passo(getString(R.string.bv_teclas), getString(R.string.bv_teclas_det)) {
+            abrir(TvScreens.intent(this, TvScreens.ACCESSIBILITY_DISCLOSURE))
+        }
         // Passo a passo do "modo completo" (13/11/2026): teclas (acessibilidade) → opções do desenvolvedor → parear o shell
         // → dono do aparelho. Cada linha só aparece quando a de antes está feita, para a pessoa seguir sem pensar.
         // Para quem cuida (UsoTv.CUIDA): o acesso de longe e a tela fácil para quem mora lá, logo depois do celular.
         if (uso == UsoTv.CUIDA) {
-            lista.addView(linha(getString(R.string.uso_cuidar_longe), getString(R.string.uso_cuidar_longe_det)) {
+            passo(getString(R.string.uso_cuidar_longe), getString(R.string.uso_cuidar_longe_det)) {
                 abrir(TvScreens.intent(this, TvScreens.CARE_FROM_AFAR))
-            })
-            if (!ModoSimples.ligado(this)) lista.addView(linha(getString(R.string.uso_cartoes), getString(R.string.uso_cartoes_det)) {
+            }
+            if (!ModoSimples.ligado(this)) passo(getString(R.string.uso_cartoes), getString(R.string.uso_cartoes_det)) {
                 Extras.definir(this, Extras.Chave.MODO_SIMPLES, true); montar()
-            })
+            }
         }
         if (UsoTv.ofereceTecnico(uso) && TvAccessibility.on && !ShellHealth.expected(this)) {
-            if (!opcoesDevLigadas()) lista.addView(linha(getString(R.string.bv_dev), getString(R.string.bv_dev_det)) {
+            if (!opcoesDevLigadas()) passo(getString(R.string.bv_dev), getString(R.string.bv_dev_det)) {
                 abrir(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS))
-            }) else lista.addView(linha(getString(R.string.bv_parear), getString(R.string.bv_parear_det)) {
+            } else passo(getString(R.string.bv_parear), getString(R.string.bv_parear_det)) {
                 TvShell.startPairing(this)
-            })
+            }
         }
         if (UsoTv.ofereceTecnico(uso) && ShellHealth.expected(this) && !TvOwner.isOwner(this) &&
             PlayPolicy.allowed(PlayPolicy.Power.DEVICE_OWNER_TRICK, BuildConfig.PLAY))
-            lista.addView(linha(getString(R.string.bv_dono), getString(R.string.bv_dono_det)) {
+            passo(getString(R.string.bv_dono), getString(R.string.bv_dono_det)) {
                 VirarDono.perguntar(this, { t -> AvisoTv.rapido(this, getString(R.string.bv_titulo), t, 4) }) { if (!isFinishing && !isDestroyed) montar() }
-            })
+            }
         // As receitas já vêm da pergunta única (T3); trocar de receita fica em Configurações e em "Para quem é esta TV?" abaixo.
-        if (uso != UsoTv.SIMPLES) lista.addView(linha(getString(R.string.bv_claude), getString(R.string.bv_claude_det)) {
+        if (uso != UsoTv.SIMPLES) passo(getString(R.string.bv_claude), getString(R.string.bv_claude_det)) {
             abrir(TvScreens.intent(this, TvScreens.CONNECT_CLAUDE))
-        })
-        // Voltar à pergunta (escolheu errado): a mesma troca também fica em Configurações > Sistema.
-        lista.addView(linha(getString(R.string.rec_titulo), getString(R.string.uso_trocar_det, nomeUso(uso))) {
-            UsoTv.limpar(this); montar()
-        })
-        lista.addView(linha(getString(R.string.bv_tudo), getString(R.string.cfg_titulo)) {
-            abrir(Intent(this, ConfigLauncherActivity::class.java))
-        })
-        lista.addView(comecar)
+        }
+        // Sempre no fim, fora da contagem de passos: voltar à pergunta (escolheu errado; também em Configurações > Sistema)
+        // e a lista completa.
+        val fixos = listOf<Triple<String, String, () -> Unit>>(
+            Triple(getString(R.string.rec_titulo), getString(R.string.uso_trocar_det, nomeUso(uso))) { UsoTv.limpar(this); montar() },
+            Triple(getString(R.string.bv_tudo), getString(R.string.cfg_titulo)) { abrir(Intent(this, ConfigLauncherActivity::class.java)) })
+
+        // Vieses fase 2 (11/12/2026), regra "no máximo uma escolha nova por tela": a tela mostrava até 11 linhas, cada uma
+        // uma decisão. Fechada, mostra só o próximo passo (já com o foco: o padrão faz o trabalho), "Começar" e "Mais
+        // opções", que abre a lista inteira de antes no mesmo lugar. Nada some: só fica um nível abaixo.
+        fun add(p: Triple<String, String, () -> Unit>) = lista.addView(linha(p.first, p.second, p.third))
+        val foco: android.view.View?
+        if (tudoAberto) {
+            (passos + fixos).forEach(::add)
+            lista.addView(comecar)
+            foco = lista.getChildAt(if (acabouDeAbrir) minOf(1, passos.size) else 0)
+        } else {
+            passos.firstOrNull()?.let(::add)
+            lista.addView(comecar)
+            val escondidos = passos.drop(1) + fixos
+            lista.addView(linha(getString(R.string.pm_mais), escondidos.joinToString("  ·  ") { it.first }) {
+                tudoAberto = true; acabouDeAbrir = true; montar()
+            })
+            foco = lista.getChildAt(0)
+        }
+        acabouDeAbrir = false
         setContentView(raiz)
-        (lista.getChildAt(0) ?: comecar).requestFocus()
+        (foco ?: comecar).requestFocus()
     }
+
+    /** "Mais opções" já foi aberto nesta visita: a lista inteira, como era antes de 11/12/2026. */
+    private var tudoAberto = false
+    /** Abriu agora: o foco vai para o 1º passo que estava escondido, não volta ao topo. */
+    private var acabouDeAbrir = false
 
     // A resposta de agora como a pessoa a escolheu: a receita ativa, se houver; senão o nome da opção de menu.
     private fun nomeUso(u: UsoTv): String = ReceitasTv.ativa(this)?.let { ReceitasTv.nome(this, it) } ?: getString(when (u) {

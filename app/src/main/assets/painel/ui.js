@@ -13,6 +13,7 @@ function aviso(texto, tipo) {
   if (!texto) return;
   const t = document.createElement('div');
   t.className = 'toast' + (tipo ? ' ' + tipo : '');
+  t.setAttribute('role', tipo === 'erro' ? 'alert' : 'status');   // o #toasts não é mais região viva: o papel vai em cada aviso
   t.textContent = texto;
   $('toasts').appendChild(t);
   // Dois quadros depois, a classe "visivel" liga a transição de entrada (sem ela o navegador pula a animação).
@@ -89,27 +90,31 @@ async function desenharUso(id) {
   try {
     const u = (await chamar('GET', '/api/uso')).minutos || {};
     const top = Object.entries(u).filter(([p]) => p !== 'tv.sofaly.launcher' && p !== 'br.paulo.tvlauncher').sort((a, b) => b[1] - a[1]).slice(0, 5);
+    // Espera os nomes antes de desenhar: sem isso o leitor de tela lia "com.netflix.ninja" e só depois "Netflix".
+    const nomes = await Promise.all(top.map(([pacote]) => nomeDe(pacote)));
     caixa.replaceChildren();
+    caixa.removeAttribute('role');
     if (!top.length) { listaVazia(caixa, 'Nenhum app usado hoje.'); return; }
+    caixa.setAttribute('role', 'list');   // lista de verdade para o leitor ("lista, 5 itens"), sem mudar o visual
     const maior = top[0][1];
-    for (const [pacote, min] of top) {
+    top.forEach(([pacote, min], i) => {
       const linha = document.createElement('div');
       linha.className = 'linha-uso';
+      linha.setAttribute('role', 'listitem');
       const img = document.createElement('img');
       img.alt = ''; img.loading = 'lazy';
       img.onerror = () => { img.style.visibility = 'hidden'; };   // sem ícone: fica o quadrado vazio, sem o ícone de imagem quebrada
       img.src = '/api/apps/' + encodeURIComponent(pacote) + '/icone';
       const info = document.createElement('div');
       info.className = 'info';
-      const nome = document.createElement('span'); nome.className = 'nome'; nome.textContent = pacote;
-      const barra = document.createElement('span'); barra.className = 'barra';
+      const nome = document.createElement('span'); nome.className = 'nome'; nome.textContent = nomes[i];
+      const barra = document.createElement('span'); barra.className = 'barra'; barra.setAttribute('aria-hidden', 'true');
       barra.style.setProperty('--p', Math.max(4, Math.round(min * 100 / maior)) + '%');
       info.append(nome, barra);
       const t = document.createElement('span'); t.className = 'tempo'; t.textContent = minutosLegiveis(min);
       linha.append(img, info, t);
       caixa.appendChild(linha);
-      nomeDe(pacote).then((n) => { nome.textContent = n; });
-    }
+    });
   } catch (e) {
     caixa.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: textoErro(e) }));
   }
@@ -146,8 +151,8 @@ async function carregarFaixaSofy() {
 const PODERES_TV = [
   { chave: 'teclas', nome: 'Acessibilidade', passo: 'teclas',
     sem: 'A acessibilidade da TV está desligada. Sem ela, o botão HOME do controle e os recados por cima dos apps param.' },
-  { chave: 'shell', nome: 'Shell', passo: 'parear',
-    sem: 'O shell próprio da TV caiu. Sem ele, congelar apps e os comandos avançados param.' },
+  { chave: 'shell', nome: 'Acesso avançado', passo: 'parear',
+    sem: 'O acesso avançado do Sofaly caiu. Sem ele, congelar apps e os comandos avançados param.' },
   { chave: 'dono', nome: 'Dono do aparelho', passo: null,
     sem: 'A TV não é dona do aparelho. Esconder apps e o HOME fixo usam o modo simples.' },
 ];

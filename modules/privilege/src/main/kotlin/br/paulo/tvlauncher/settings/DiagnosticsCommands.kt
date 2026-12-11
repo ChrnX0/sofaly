@@ -111,7 +111,27 @@ internal object DiagnosticsCommands {
                 if (TvOwner.hide(ctx, p, true)) { ObserverTv.startTrial(ctx, p, antes); "congelado; prova aberta: $antes" } else "não congelou"
             }
         } ?: "falta --es pacote"   // Observador: sinais, o que está fora do normal, recados e registro
+        // Mudo de teste com prazo (TestMute, 11/12/2026): "--ei minutos N" marca (1 a 720; 0 tira), sem "minutos" lê.
+        // Só a marca: o mudo em si continua sendo o appops do teste; vencida a marca, a autocura devolve o som.
+        "test_mute" -> {
+            if (i.hasExtra("minutos")) br.paulo.tvlauncher.privilege.TestMuteMark.set(ctx, i.getIntExtra("minutos", 0))
+            br.paulo.tvlauncher.privilege.TestMuteMark.describe(ctx)
+        }
         "abertura" -> br.paulo.tvlauncher.observer.StartupTrace.relatorio()   // abertura a frio em etapas (StartupTrace.kt)
+        // --ez ligar true|false: fotos da pilha da thread principal nas próximas aberturas a frio (deixa a abertura mais lenta)
+        "abertura_amostrar" -> java.io.File(ctx.filesDir, br.paulo.tvlauncher.observer.StartupTrace.FLAG_AMOSTRAR).let { f ->
+            if (i.getBooleanExtra("ligar", true)) { f.createNewFile(); "ok: amostragem ligada na próxima abertura a frio" }
+            else { f.delete(); "ok: amostragem desligada" }
+        }
+        // A/B da abertura a frio no mesmo APK (ColdOpenDefer): --es desligar adiar|nenhuma (vale na próxima abertura a frio)
+        "abertura_ab" -> java.io.File(ctx.filesDir, br.paulo.tvlauncher.observer.ColdOpenDefer.FLAG_AB).let { f ->
+            val d = i.getStringExtra("desligar")?.trim().orEmpty()
+            when {
+                d.isEmpty() -> "desligadas: " + (runCatching { f.readText() }.getOrNull()?.ifBlank { null } ?: "nenhuma")
+                d == "nenhuma" -> { f.delete(); "ok: tudo ligado na próxima abertura a frio" }
+                else -> { f.writeText(d); "ok: desligadas na próxima abertura a frio: $d" }
+            }
+        }
         // telas fechadas que continuam na memória (LeakWatch.kt); --es proc player pergunta ao processo de Filmes e Séries
         "vazamentos" -> if (i.getStringExtra("proc") == "player") pedirAoPlayer(ctx, "vazamentos") else LeakWatch.relatorio()
         // Retrato da memória (heap dump comprimido em Android/data/<pacote>/files/diag): quem segura a tela presa. Tem dados

@@ -188,7 +188,7 @@ object PainelApps {
         return if (TvOwner.isHidden(ctx, pacote) == oculto) null
         else if (oculto && WifiOwners.donoConhecido(ctx, pacote)) "este app criou a rede Wi-Fi salva da casa: ocultar apagaria a rede"
         else if (TvOwner.isOwner(ctx)) "o Android recusou"
-        else "o Android recusou (sem Device Owner, precisa do shell próprio pareado)"
+        else "o Android recusou (sem Device Owner, precisa do acesso avançado pareado)"
     }
 
     // ---------------------------------------------------------------- desinstalar
@@ -356,7 +356,7 @@ object PainelApps {
      * null = instalou; senão o motivo. Apaga as cópias no fim.
      */
     private fun instalarPeloShell(ctx: Context, partes: List<Pair<String, java.io.File>>): String? {
-        val pasta = java.io.File(ctx.getExternalFilesDir(null) ?: return "sem armazenamento para o shell ler", "instalar")
+        val pasta = java.io.File(ctx.getExternalFilesDir(null) ?: return "sem armazenamento para o Sofaly ler o arquivo", "instalar")
         pasta.mkdirs()
         try {
             val copias = partes.mapIndexed { i, (nomeParte, arq) ->
@@ -364,7 +364,7 @@ object PainelApps {
             }
             val total = copias.sumOf { it.second.length() }
             val criada = TvShell.run(ctx, "pm install-create -r -S $total")
-                ?: return "o shell do Sofaly não está ligado (Configurações › Sistema › Avançado › Shell do Sofaly)"
+                ?: return "o acesso avançado do Sofaly não está ligado (Configurações › Sistema › Avançado › Acesso avançado do Sofaly)"
             val sessao = Regex("\\[(\\d+)]").find(criada)?.groupValues?.get(1) ?: return "o Android recusou: ${criada.trim().take(120)}"
             for ((i, par) in copias.withIndex()) {
                 val (nomeParte, arq) = par
@@ -375,7 +375,7 @@ object PainelApps {
                     return "o Android recusou: ${r.trim().take(120)}"
                 }
             }
-            val fim = TvShell.run(ctx, "pm install-commit $sessao", 180_000) ?: return "o shell caiu no meio da instalação"
+            val fim = TvShell.run(ctx, "pm install-commit $sessao", 180_000) ?: return "o acesso avançado caiu no meio da instalação"
             return when {
                 fim.contains("Success") -> null
                 fim.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") -> "já existe uma versão deste app com outra assinatura (desinstale a antiga antes)"

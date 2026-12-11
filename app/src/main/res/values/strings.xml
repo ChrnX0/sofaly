@@ -32,10 +32,10 @@
     <string name="cfg_ligado">on</string>
     <string name="cfg_so_pc">" · only with a computer"</string>
     <string name="cfg_perm_fixas">Fixed permissions granted</string>
-    <string name="cfg_shell_estado">Own shell</string>
+    <string name="cfg_shell_estado">Advanced access</string>
     <string name="cfg_shell_pareado">paired: Sofaly reconnects by itself over Wireless debugging</string>
     <string name="cfg_shell_nunca">not paired yet: use \"Pair without a PC\" below</string>
-    <string name="cfg_sec_shizuku">Sofaly shell (Wi-Fi ADB)</string>
+    <string name="cfg_sec_shizuku">Sofaly advanced access (Wi-Fi ADB)</string>
     <string name="cfg_parear">Pair without a PC</string>
     <string name="cfg_parear_det">Opens the Android pairing screen with a Sofaly keypad on top</string>
     <string name="cfg_acess_off">Sofaly accessibility service is off</string>
@@ -44,7 +44,7 @@
     <string name="cfg_depuracao">Wireless debugging</string>
     <string name="cfg_depuracao_on">kept on by Sofaly</string>
     <string name="cfg_depuracao_android">as Android leaves it</string>
-    <string name="cfg_chave">Own shell key</string>
+    <string name="cfg_chave">Advanced access key</string>
     <string name="cfg_calculando">computing…</string>
     <string name="cfg_erro">error: %1$s</string>
     <string name="cfg_licencas">Licenses and credits</string>
@@ -62,7 +62,7 @@
     <string name="rec_sobre">Overlay</string>
     <string name="rec_sobre_sem">without it: notes and PC-free pairing do not show over apps</string>
     <string name="rec_seguras">Secure settings</string>
-    <string name="rec_seguras_sem">without it: no DNS change and no auto-restart of the key service and wireless debugging (only with a PC or Sofaly shell)</string>
+    <string name="rec_seguras_sem">without it: no DNS change and no auto-restart of the key service and wireless debugging (only with a PC or Sofaly advanced access)</string>
     <string name="rec_teclas">Key service</string>
     <string name="rec_teclas_sem">without it: HOME may open the Google launcher and the Netflix/YouTube keys are not remapped</string>
     <string name="rec_tudo">nothing missing</string>
@@ -308,7 +308,7 @@
     <string name="dns_meus">My servers</string>
     <string name="dns_adicionar">+  Add server</string>
     <string name="dns_adicionar_det">DNS-over-TLS address, like dns.example.com</string>
-    <string name="dns_sem_permissao">"No permission to change the DNS. On a computer: "</string>
+    <string name="dns_sem_permissao">No permission to change the DNS. The web panel can\'t grant it yet: set up Sofaly advanced access in Settings › System › Advanced.</string>
     <string name="dns_troque_antes">switch servers before removing this one</string>
     <string name="dns_remover_q">Remove %1$s?</string>
     <string name="dns_remover">Remove</string>
@@ -392,7 +392,7 @@
     <string name="diag_apps">Apps (last 7 days)</string>
     <string name="diag_lendo">Reading the app history</string>
     <string name="diag_sem_perm">No permission to read other apps\' crashes</string>
-    <string name="diag_sem_perm_det">Sofaly grants itself READ_LOGS and DUMP through its own shell; wait a few minutes or restart the TV</string>
+    <string name="diag_sem_perm_det">Sofaly gives itself permission to read the TV\'s logs through its advanced access; wait a few minutes or restart the TV</string>
     <string name="diag_nada">nothing recorded</string>
     <string name="diag_erros">Sofaly errors (recorded by it)</string>
     <string name="diag_sem_erros">No errors recorded</string>
@@ -810,12 +810,12 @@
     <string name="home_instalado_externo">%1$s is now on the external storage.</string>
     <string name="home_instalado_dispositivo">%1$s is back on this device.</string>
     <string name="home_instalar_lugar_falhou">Couldn\'t move %1$s: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">the TV\'s own shell isn\'t active</string>
+    <string name="home_instalar_lugar_sem_shell">the TV\'s advanced access isn\'t on</string>
     <string name="home_instalar_lugar_sem_pendrive">no USB drive set up as TV storage</string>
     <string name="st_titulo">USB drive and storage</string>
     <string name="st_explica">Choose how the TV uses a USB drive. Low on space? It can become TV storage for heavy apps.</string>
     <string name="st_linha_det">Use a USB drive as TV storage</string>
-    <string name="st_sem_shell">Needs the TV\'s own shell (Settings › System › Advanced).</string>
+    <string name="st_sem_shell">Needs the TV\'s advanced access (Settings › System › Advanced).</string>
     <string name="st_sem_pen">No USB drive connected.</string>
     <string name="st_tv_livre">TV storage: %1$s free of %2$s</string>
     <string name="st_pen">USB drive · %1$s · %2$s</string>

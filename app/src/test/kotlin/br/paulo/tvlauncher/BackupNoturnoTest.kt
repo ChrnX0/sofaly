@@ -223,6 +223,36 @@ class BackupNoturnoTest {
         assertEquals("ensaio", Rg.motivoBus("ensaio", motivo = "   "))
     }
 
+    // ---------------------------------------------------------------- Keystore: perdida de fato x falha passageira
+
+    @Test fun chavePerdidaApagaASenhaGuardada() {
+        // A chave foi recriada: a tag GCM da senha antiga não confere. Também embrulhada por outra exceção.
+        assertTrue(Rg.apagarSenhaGuardada(javax.crypto.AEADBadTagException("tag mismatch")))
+        assertTrue(Rg.apagarSenhaGuardada(javax.crypto.BadPaddingException("x")))
+        assertTrue(Rg.apagarSenhaGuardada(java.security.UnrecoverableKeyException("Key blob corrupted")))
+        assertTrue(Rg.apagarSenhaGuardada(RuntimeException("falhou", javax.crypto.AEADBadTagException("tag"))))
+        assertTrue(Rg.apagarSenhaGuardada(null))   // senha guardada incompleta (sem o IV): nunca abrirá
+    }
+
+    @Test fun falhaPassageiraDoKeystoreNaoApagaASenha() {
+        assertFalse(Rg.apagarSenhaGuardada(java.security.ProviderException("Keystore busy")))
+        assertFalse(Rg.apagarSenhaGuardada(java.security.KeyStoreException("serviço reiniciando")))
+        assertFalse(Rg.apagarSenhaGuardada(java.io.IOException("binder morreu")))
+        assertFalse(Rg.apagarSenhaGuardada(IllegalStateException("Keystore ocupado")))
+        assertFalse(Rg.apagarSenhaGuardada(RuntimeException("falhou", java.io.IOException("x"))))
+    }
+
+    @Test fun soApagaASenhaSeADecisaoMandar() {
+        // O único lugar que apaga senha_dados fica depois do "if (apagarSenhaGuardada(...))" e antes do pulo da noite.
+        val fonte = CodeSource.file("BackupNoturno.kt").readText()
+        val apaga = fonte.indexOf("remove(\"senha_dados\")")
+        assertTrue(apaga > 0)
+        assertEquals("só um lugar apaga a senha", apaga, fonte.lastIndexOf("remove(\"senha_dados\")"))
+        val decide = fonte.lastIndexOf("if (BackupNoturnoRegras.apagarSenhaGuardada(", apaga)
+        assertTrue("a decisão vem antes de apagar", decide in 1 until apaga)
+        assertFalse("não decifra com runCatching e apaga em qualquer falha", "runCatching { PlayerArmazem.decifrar" in fonte)
+    }
+
     @Test fun todaFalhaDoBackupNoturnoMandaMotivoParaASofy() {
         val fonte = CodeSource.file("BackupNoturno.kt").readText()
         val falhas = fonte.lines().filter { "registrar(app, false" in it }

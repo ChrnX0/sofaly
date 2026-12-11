@@ -75,6 +75,13 @@
     <string name="elv_aj_kw_voz">beszéd,beszélni,hang,felolvasás,hangos felolvasás,narrátor,képernyőolvasó,talkback,akadálymentesség</string>
     <string name="elv_aj_kw_placar">eredmény,eredmények,állás,foci,labdarúgás,sport,meccs,bajnokság</string>
     <string name="elv_aj_kw_botoes">alkalmazásgomb,alkalmazásgombok,parancsikon,gyorsbillentyű,gomb,gombok,átrendelés</string>
+    <string name="elv_aj_kw_problema">probléma,hiba,bug,nem működik,lefagyott,lassú,lassú internet,támogatás,panasz</string>
+    <string name="elv_aj_kw_automacao">automatizálás,automatizál,rutin,rutinok,ütemezés,időzítés</string>
+    <string name="elv_aj_kw_ia">mi,ai,mesterséges intelligencia,asszisztens,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">hely,tárhely,megtelt,tele,usb,külső meghajtó,hely felszabadítása</string>
+    <string name="elv_aj_kw_privacidade">adatvédelem,adatok,személyes adatok,elfelejt,adataim törlése,emlékek</string>
+    <string name="elv_aj_kw_cuidar">sos,vészhelyzet,gyógyszer,gyógyszerek,idős,idősek,nagymama,nagypapa,gondozó</string>
+    <string name="elv_aj_kw_imagem">szín,színek,fényerő,kontraszt,élesség,képminőség</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Figyelmet igényel</string>
     <string name="elv_f_canal_caiu_frase">Ez a csatorna most nem jön be</string>

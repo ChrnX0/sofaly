@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.home
 
 import android.content.Intent
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.LauncherApp
 import br.paulo.tvlauncher.HelpOtherHomesActivity
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.home.HomeConstants.FOCO_TOPO_VALE_MS
@@ -19,6 +20,7 @@ import br.paulo.tvlauncher.fundoDaCampainha
 import br.paulo.tvlauncher.ligarPrevia
 import br.paulo.tvlauncher.motivoDeRecriar
 import br.paulo.tvlauncher.network.CasaHA
+import br.paulo.tvlauncher.observer.ColdOpenDefer
 import br.paulo.tvlauncher.observer.DesempenhoTv
 import br.paulo.tvlauncher.preencherApps
 import br.paulo.tvlauncher.reorganizar
@@ -77,8 +79,11 @@ internal fun MainActivity.voltarAFrente() {
     ModoHospede.conferirSaida(this)      // e a saída que passou com a TV fora da tomada
     MudarDeTv.abrirFilaSePendente(this)  // elevação 19.7: veio tudo de outra TV; a fila dos apps abre uma vez
     // Agenda da família (degrau 2): a troca de perfil que passou com a TV desligada (o alarme não veio).
-    Fundo.rodar("agenda-perfis") {
-        if (AgendaPerfisTv.conferir(applicationContext)) runOnUiThread { if (!isDestroyed) { atualizarFotoPerfil(); reorganizar() } }
+    // Abertura a frio: espera o 1º quadro da HOME (ColdOpenDefer); nas voltas seguintes roda na hora.
+    ColdOpenDefer.later(LauncherApp.ADIAR_MS) {
+        if (!isDestroyed) Fundo.rodar("agenda-perfis") {
+            if (AgendaPerfisTv.conferir(applicationContext)) runOnUiThread { if (!isDestroyed) { atualizarFotoPerfil(); reorganizar() } }
+        }
     }
     // Tema, idioma, fundo ou layout trocados lá fora (Configurações, Ajuste fino): refaz a HOME (HomePreview).
     motivoDeRecriar()?.let { recriar(it); return }

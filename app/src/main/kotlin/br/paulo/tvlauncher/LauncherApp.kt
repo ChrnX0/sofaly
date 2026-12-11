@@ -90,6 +90,8 @@ class LauncherApp : Application() {
     override fun onCreate() {
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_onCreate")   // abertura a frio em etapas (EXTRAS abertura)
         super.onCreate()
+        // Abertura a frio (ColdOpenDefer): o trabalho de fundo que não desenha espera o 1º quadro da HOME. Lido antes de tudo.
+        br.paulo.tvlauncher.observer.ColdOpenDefer.ler(this)
         instancia = this
         AppContext.app = this   // txt/txtN e os módulos de área (refatoração G)
         PlayPolicy.reserve = BuildConfig.PLAY_RESERVA   // versão reserva da Play: sem as listas do usuário (só com -PplayReserva)
@@ -103,7 +105,7 @@ class LauncherApp : Application() {
         CoreHooks.connect()
         // Delegação de escopos do Device Owner (DelegacaoDono): desinstalou o app delegado, a delegação sai; varre ao abrir.
         br.paulo.tvlauncher.privilege.DelegacaoDono.vigiarRemocoes(this)
-        Fundo.rodar("delegacao-varrer") { br.paulo.tvlauncher.privilege.DelegacaoDono.varrer(this) }
+        depoisDaHome { Fundo.rodar("delegacao-varrer") { br.paulo.tvlauncher.privilege.DelegacaoDono.varrer(this) } }
         // Módulo :weather: a fonte pelo plano mora no app.
         br.paulo.tvlauncher.weather.WeatherHost.kind = { c -> br.paulo.tvlauncher.weather.DataSources.weather(c) }
         // Módulo :media: fichas pelo TMDB conforme contrato, plano e chave (DataSources, no app).
@@ -122,7 +124,11 @@ class LauncherApp : Application() {
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_ganchos")
         // Abertura a frio: o que a fila principal faz até o 1º quadro da HOME (só o processo principal desenha a HOME).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
+            // Abertura a frio (RenderWarmUp): a RenderThread prepara a GPU já, em vez de só quando a HOME ganha a janela.
+            br.paulo.tvlauncher.observer.RenderWarmUp.start()
             br.paulo.tvlauncher.observer.StartupTrace.vigiarFila()
+            // Só para medir (EXTRAS abertura_amostrar): fotos da pilha da thread principal até o 1º quadro da HOME.
+            br.paulo.tvlauncher.observer.StartupTrace.amostrar(this)
             // Boot: a nossa HOME já, sem esperar o serviço de teclas ligar (~2 s depois daqui). Fora da fila principal: o
             // pedido leva 0,4-0,9 s no boot. Os ganchos (TvOwner) já estão ligados aqui. A tarefa só nasce num processo
             // aberto no boot (relógio dentro da janela e BOOT_COUNT legível): no caso comum (reinício do launcher) e nos
@@ -195,7 +201,7 @@ class LauncherApp : Application() {
         })
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_telas")   // boot da Sala: app_vigias -> app_pronto levou 1,2 s; estas marcas dizem onde (08/12/2026)
         // A IA na nuvem saiu em 05/11/2026: apaga a chave cifrada que ela tenha deixado (fora da thread da tela).
-        Fundo.rodar("limpa-ia") { PedidoIa.apagarRestosDaNuvem(this) }
+        depoisDaHome { Fundo.rodar("limpa-ia") { PedidoIa.apagarRestosDaNuvem(this) } }
         // Boot da Sala (08/12/2026): enquanto este onCreate roda, o serviço de teclas não conecta e a HOME do Google fica
         // na tela. O que não é da primeira tela sobe depois do 1º quadro da HOME (teto ADIAR_MS, AfterFirstFrame).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
@@ -204,20 +210,22 @@ class LauncherApp : Application() {
         // Backup noturno: reagenda a cada processo novo (uma atualização do app apaga os alarmes dele). Só no processo
         // principal (o player roda em ":player") e fora da thread da tela (lê preferências do disco).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
-            Fundo.rodar("backup-noturno") { runCatching { BackupNoturno.agendar(this) } }
+            depoisDaHome { Fundo.rodar("backup-noturno") { runCatching { BackupNoturno.agendar(this) } } }
             // Observador (ObserverCore.kt): só neste processo os sensores publicam. Fica antes da HOME: o FrameSpinWatch
             // dele precisa ver a 1ª tela retomada.
             ObserverTv.start(this)
             br.paulo.tvlauncher.observer.StartupTrace.marcar("app_observador")
             // Ideias de 12/11/2026: lembretes reagendados (atualizar o app apaga os alarmes), aviso no celular de versão
             // nova e de erro novo, e a guarda de desempenho (anota a versão para comparar os quadros com a anterior).
-            Fundo.rodar("ideias-12-11") { runCatching { IdeiasInicio.aoIniciar(this) } }
+            depoisDaHome { Fundo.rodar("ideias-12-11") { runCatching { IdeiasInicio.aoIniciar(this) } } }
             // Modo hóspede (degrau 2): atualizar o app apaga os alarmes; reagenda a hora da saída.
-            Fundo.rodar("vitais") { runCatching { VitaisTv.aoIniciar(this) } }   // degrau 2: quedas e travadas por dia
-            Fundo.rodar("hospede") { runCatching { ModoHospede.agendar(this) }; runCatching { AgendaPerfisTv.agendar(this) } }
+            depoisDaHome {
+                Fundo.rodar("vitais") { runCatching { VitaisTv.aoIniciar(this) } }   // degrau 2: quedas e travadas por dia
+                Fundo.rodar("hospede") { runCatching { ModoHospede.agendar(this) }; runCatching { AgendaPerfisTv.agendar(this) } }
+            }
             // Pausa de 5 min do AdGuard DNS: boot, atualização ou parada forçada apagam o alarme que devolve o bloqueio.
             // Vencida volta a bloquear já (ou assim que houver rede); senão reagenda (AdGuardTv.conferirPausa).
-            Fundo.rodar("adguard-pausa") { runCatching { br.paulo.tvlauncher.network.AdGuardTv.conferirPausa(this) } }
+            depoisDaHome { Fundo.rodar("adguard-pausa") { runCatching { br.paulo.tvlauncher.network.AdGuardTv.conferirPausa(this) } } }
             // Pen drive (ExternalStore, Paulo 29/11/2026): 2 min depois de abrir, pede as pastas uma vez. Com pen drive,
             // isso apaga o catálogo velho do interno e MOVE as fotos do descanso, sem esperar alguém abrir o player,
             // o protetor ou o painel. Sem isso, a Sala ficou com 7,4 MB de fotos e 6,9 MB de catálogo no interno depois
@@ -231,6 +239,17 @@ class LauncherApp : Application() {
             }, 120_000L)
         }
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_pronto")
+    }
+
+    /**
+     * Abertura a frio (ColdOpenDefer, 11/12/2026): só no processo principal (o único que desenha a HOME) o [bloco] espera o
+     * 1º quadro dela; nos outros (:player etc.) roda na hora, como antes. O bloco só põe tarefas na fila do Fundo: as
+     * threads delas disputavam a CPU com a abertura neste aparelho.
+     */
+    private fun depoisDaHome(bloco: () -> Unit) {
+        if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName)
+            br.paulo.tvlauncher.observer.ColdOpenDefer.later(ADIAR_MS, bloco)
+        else bloco()
     }
 
     /** O que o processo principal liga depois do 1º quadro da HOME (ou do teto [ADIAR_MS]): nada disso desenha a tela. */

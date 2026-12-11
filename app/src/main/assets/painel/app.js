@@ -376,7 +376,7 @@ const AO_ABRIR = {
   fotos: () => { carregarFotos(); carregarVideos(); carregarPerfis(); },
   rede: () => carregarRede(),
   claude: () => carregarMcp(),
-  roteador: () => { carregarRoteador(); carregarAdGuard(); },
+  roteador: () => { carregarRoteador(); carregarDns(); carregarAdGuard(); },
   registro: () => { carregarRegistro(); if (typeof carregarChaves === 'function') carregarChaves(); },   // + digital (chave.js)
   backup: () => { carregarCopias(); carregarNoturno(); acompanharDrive(); },
   config: () => carregarConfig(),
@@ -498,6 +498,7 @@ let modalAtual = 0;   // cada confirmar() ganha um número: resposta atrasada de
 function confirmar(titulo, texto, rotuloOk, fazer, perigo = true) {
   fecharModalAberto();
   const meu = ++modalAtual;
+  const origem = document.activeElement;   // para devolver o foco a quem abriu (WCAG 2.4.3)
   return new Promise((resolve) => {
     $('tituloModal').textContent = titulo;
     $('textoModal').textContent = texto;
@@ -519,10 +520,27 @@ function confirmar(titulo, texto, rotuloOk, fazer, perigo = true) {
       $('modal').hidden = true;
       $('formModal').onsubmit = null;
       $('btnCancelarModal').onclick = null;
+      $('modal').onkeydown = null;
+      if (origem && origem.isConnected && typeof origem.focus === 'function') origem.focus();
       resolve(resultado);
     };
     fecharModalAberto = () => fechar(null);
     $('btnCancelarModal').onclick = () => fechar(null);
+    // Teclado: Esc cancela (menos com o pedido em andamento) e o Tab fica preso no quadro (aria-modal não prende sozinho).
+    $('modal').onkeydown = (ev) => {
+      if (ev.key === 'Escape') {
+        if (!$('btnCancelarModal').disabled) { ev.preventDefault(); fechar(null); }
+        return;
+      }
+      if (ev.key !== 'Tab') return;
+      const itens = [...$('formModal').querySelectorAll('input, button')]
+        .filter((e) => !e.disabled && !e.hidden && e.offsetParent !== null);
+      if (!itens.length) { ev.preventDefault(); return; }
+      const primeiro = itens[0], ultimo = itens[itens.length - 1];
+      if (!$('modal').contains(document.activeElement)) { ev.preventDefault(); primeiro.focus(); }
+      else if (ev.shiftKey && document.activeElement === primeiro) { ev.preventDefault(); ultimo.focus(); }
+      else if (!ev.shiftKey && document.activeElement === ultimo) { ev.preventDefault(); primeiro.focus(); }
+    };
     $('formModal').onsubmit = async (ev) => {
       ev.preventDefault();
       if (meu !== modalAtual) return;
@@ -1580,6 +1598,9 @@ function desenharConfig(r) {
   $('cfgCruzParaVer').checked = !!r.cruzParaVer;
   $('cfgCruzOutros').checked = !!r.cruzOutros;
   $('cfgVoltar2').checked = !!r.voltar2;
+  $('cfgLogoAoLigar').checked = r.logoAoLigar !== false;
+  $('cfgHospedeTotal').checked = !!r.hospedeTotal;
+  $('cfgHospedeRegras').value = r.hospedeRegras || '';
   $('cfgLegFundo').checked = !!r.legendaFundo;
   $('cfgLegAmarela').checked = !!r.legendaAmarela;
   $('cfgVolIgual').checked = !!r.volumeIgual;
@@ -1699,6 +1720,9 @@ $('cfgCruzQuem').addEventListener('change', (e) => gravarConfig({ campo: 'cruzQu
 $('cfgCruzParaVer').addEventListener('change', (e) => gravarConfig({ campo: 'cruzParaVer', valor: e.target.checked }, 'Cartão Para ver: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgCruzOutros').addEventListener('change', (e) => gravarConfig({ campo: 'cruzOutros', valor: e.target.checked }, 'Continuar de outros apps: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgVoltar2').addEventListener('change', (e) => gravarConfig({ campo: 'voltar2', valor: e.target.checked }, 'Voltar 2 vezes abre o protetor de tela: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgLogoAoLigar').addEventListener('change', (e) => gravarConfig({ campo: 'logoAoLigar', valor: e.target.checked }, 'Logo ao ligar a TV: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgHospedeTotal').addEventListener('change', (e) => gravarConfig({ campo: 'hospedeTotal', valor: e.target.checked }, 'Limpeza total: ' + (e.target.checked ? 'ligada.' : 'desligada.')));
+$('cfgHospedeRegras').addEventListener('change', (e) => gravarConfig({ campo: 'hospedeRegras', valor: e.target.value }, 'Regras da casa gravadas.'));
 $('cfgLegFundo').addEventListener('change', (e) => gravarConfig({ campo: 'legendaFundo', valor: e.target.checked }, 'Legenda com fundo preto: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgLegAmarela').addEventListener('change', (e) => gravarConfig({ campo: 'legendaAmarela', valor: e.target.checked }, 'Legenda amarela: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgVolIgual').addEventListener('change', (e) => gravarConfig({ campo: 'volumeIgual', valor: e.target.checked }, 'Volume parecido entre canais: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
@@ -1970,7 +1994,7 @@ function desenharNumeros(s, caixa = $('numerosSaude')) {
 }
 
 /** Nome de cada passo da manutenção da noite (ManutencaoNoturna.kt) e do resultado, em português simples. */
-const PASSOS_MANUTENCAO = { acesso: 'acesso (shell e túnel)', permissoes: 'permissões', limpeza: 'limpeza', agendamentos: 'despertadores e agendamentos', espaco: 'espaço livre' };
+const PASSOS_MANUTENCAO = { acesso: 'acesso (avançado e túnel)', permissoes: 'permissões', limpeza: 'limpeza', agendamentos: 'despertadores e agendamentos', espaco: 'espaço livre' };
 const RESULTADOS_MANUTENCAO = { ok: 'ok', consertado: 'consertado', falhou: 'falhou', pulado: 'pulado' };
 
 /** Cartão "Acesso remoto": shell próprio, túnel do Claude e a última manutenção (SaudeAcesso.kt). */
@@ -1987,7 +2011,7 @@ function desenharAcesso(a) {
   };
   const estado = (x, desligado) => (x.estado === 'ok' ? 'no ar'
     : x.estado === 'fora' ? `fora há ${duracao((x.foraHaMin || 0) * 60000)}` : desligado);
-  item('shell do Sofaly', estado(a.shell, 'sem leitura ainda'), a.shell.estado === 'fora');
+  item('acesso avançado do Sofaly', estado(a.shell, 'sem leitura ainda'), a.shell.estado === 'fora');
   item('túnel do Claude', a.tunel.faltaLogin ? 'falta entrar no Tailscale' : estado(a.tunel, 'desligado'),
     a.tunel.estado === 'fora' || !!a.tunel.faltaLogin);
   const m = a.manutencao || {};
@@ -2136,6 +2160,39 @@ async function desenharSofy(agora) {
   }
 }
 
+// ---------- "Ajudar outras casas": como funciona e o que vai hoje (PanelHelpHomes.kt) ----------
+// As listas são as mesmas da tela da TV (hoh_goes_list / hoh_never_list), traduzidas pelo dicionário do painel.
+const AJUDA_VAI = ['O modelo da TV e a versão da Sofaly', 'O que quebrou, em categorias', 'Nome e versão dos apps que travaram ou ficaram lentos',
+  'O que consertou e se deu certo', 'Memória e rede em faixas (boa ou fraca)'];
+const AJUDA_NUNCA = ['Seu nome e o nome da sua rede', 'O que você assiste e quando', 'A lista dos seus apps e o que você digita',
+  'Fotos, voz e endereço (o IP não fica guardado)'];
+
+function desenharAjudaCasas(r) {
+  const lista = (el, itens) => el.replaceChildren(...itens.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+  lista($('ajudaVai'), AJUDA_VAI);
+  lista($('ajudaNunca'), AJUDA_NUNCA);
+  $('ajudaEstado').textContent = r.fleet_consent ? 'Ligado: uma vez por dia esta TV conta como foram os consertos'
+    : r.community_share ? 'Ligado pelo painel: só os apps que travaram ou ficaram lentos e as regras de conferir telas'
+    : 'Desligado: nada desta TV é compartilhado';
+  const naoVai = 'Não vai: desligado nesta TV';
+  const pacote = {};
+  pacote[r.url_cases] = r.today_cases || naoVai;
+  pacote[r.url_lessons] = r.today_lessons || naoVai;
+  $('ajudaPacote').textContent = JSON.stringify(pacote, null, 2);
+}
+
+async function carregarAjudaCasas() {
+  try { desenharAjudaCasas(await chamar('GET', '/api/help-homes')); }
+  catch (e) { mostrar($('statusAjuda'), textoErro(e)); }
+}
+
+$('detAjudaCasas').addEventListener('toggle', () => { if ($('detAjudaCasas').open) carregarAjudaCasas(); });
+$('btnEsquecerAjuda').addEventListener('click', async () => {
+  const r = await confirmar('Esquecer o que já mandei', 'Troca o código desta TV. O que já foi não tem mais como ser ligado a ela e some em até 30 dias.',
+    'Esquecer o que já mandei', () => chamar('POST', '/api/help-homes/forget'));
+  if (r) { desenharAjudaCasas(r); mostrar($('statusAjuda'), 'Pronto. Código novo daqui em diante; o que já foi some em até 30 dias.'); }
+});
+
 /** Linhas do registro que não são achados: a sonda da madrugada e a prova de congelamento (fase 3). */
 const EVENTOS_OBSERVADOR = {
   night: 'sonda da madrugada',
@@ -2158,7 +2215,7 @@ async function carregarSaude() {
     const s = await chamar('GET', '/api/saude');
     desenharNumeros(s);
     lista.replaceChildren();
-    if (s.semShell) { mostrar(status, 'O shell do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
+    if (s.semShell) { mostrar(status, 'O acesso avançado do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
     for (const a of s.apps || []) {
       const linha = document.createElement('div');
       linha.className = 'linha-registro';
@@ -2748,6 +2805,146 @@ $('btnEsquecerAdGuard').addEventListener('click', async () => {
     'O DNS da TV volta ao de antes e a chave é apagada da TV. Na sua conta AdGuard nada muda: apague o servidor "Sofaly · …" no site, se quiser.',
     'Desligar', () => chamar('POST', '/api/adguard/forget'));
   if (r) { desenharAdGuard(r); $('resumoAdGuard').textContent = ''; $('dominiosAdGuard').replaceChildren(); }
+});
+
+// ---------- controle parental: escolher categorias e canais bloqueados, categorias infantis (PanelParental.kt) ----------
+
+let bloqueioCarregado = false;
+
+// Um item que liga e desliga: botão com aria-pressed + o estado em texto (cor sozinha não basta).
+function itemAlternavel(nome, contagem, marcado, rotuloEstado, aoClicar) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'botao-secundario alternar';
+  b.setAttribute('aria-pressed', String(!!marcado));
+  const n = document.createElement('span'); n.className = 'alternar-nome'; n.textContent = contagem == null ? nome : `${nome} (${contagem})`;
+  b.append(n);
+  if (marcado && rotuloEstado) { const s = document.createElement('span'); s.className = 'aviso-curto'; s.textContent = rotuloEstado; b.append(s); }
+  b.addEventListener('click', aoClicar);
+  return b;
+}
+
+// Grava com o PIN: tenta direto (a sessão pode já estar liberada) e, se pedir, abre a confirmação do PIN uma vez.
+async function alternarParental(corpo) {
+  mostrar($('statusBloqueio'), '');
+  try { return await chamar('POST', '/api/parental/toggle', corpo); }
+  catch (e) {
+    if (!(e instanceof PrecisaPin)) { mostrar($('statusBloqueio'), textoErro(e)); return null; }
+    return await confirmar('Confirme o PIN', 'Esta opção pede o PIN do painel.', 'Confirmar', () => chamar('POST', '/api/parental/toggle', corpo), false);
+  }
+}
+
+function desenharBloqueio(r) {
+  if (r.vazio) { mostrar($('statusBloqueio'), 'nenhum canal: cadastre uma conta em Configurações › TV e filmes e use "Testar e recarregar canais"'); }
+  const linhas = r.categorias.map((c) => {
+    const bloco = document.createElement('div');
+    bloco.className = 'linha-canal';
+    const b = itemAlternavel(c.nome, c.canais, c.bloqueada, 'bloqueada', async () => {
+      const x = await alternarParental({ tipo: 'grupo', valor: c.nome });
+      if (!x) return;
+      if (x.limite) { mostrar($('statusBloqueio'), 'limite de bloqueios atingido'); return; }
+      carregarBloqueio();
+    });
+    const ver = document.createElement('button');
+    ver.type = 'button'; ver.className = 'link'; ver.textContent = 'Canais';
+    ver.setAttribute('aria-expanded', 'false');
+    const lista = document.createElement('div');
+    lista.className = 'canais-da-categoria'; lista.hidden = true;
+    ver.addEventListener('click', async () => {
+      const abrir = lista.hidden;
+      lista.hidden = !abrir; ver.setAttribute('aria-expanded', String(abrir));
+      if (abrir) await carregarCanaisDaCategoria(c.nome, lista);
+    });
+    bloco.append(b, ver, lista);
+    return bloco;
+  });
+  $('listaBloqueio').replaceChildren(...linhas);
+  $('listaInfantis').replaceChildren(...r.infantis.map((c) => itemAlternavel(c.nome, c.tv + c.filmes + c.series, c.marcada, null, async () => {
+    const x = await alternarParental({ tipo: 'infantil', valor: c.nome });
+    if (!x) return;
+    if (x.limite) { mostrar($('statusBloqueio'), 'categoria adulta não pode ser infantil'); return; }
+    carregarBloqueio();
+  })));
+}
+
+async function carregarCanaisDaCategoria(grupo, caixa) {
+  try {
+    const r = await chamar('GET', '/api/parental/channels?grupo=' + encodeURIComponent(grupo));
+    caixa.replaceChildren(...r.canais.map((c) => itemAlternavel(c.nome, null, c.bloqueado || r.bloqueadaInteira,
+      r.bloqueadaInteira ? 'bloqueado pela categoria' : 'bloqueado', async () => {
+        if (r.bloqueadaInteira) { mostrar($('statusBloqueio'), 'a categoria inteira está bloqueada'); return; }
+        const x = await alternarParental({ tipo: 'canal', valor: c.id });
+        if (!x) return;
+        if (x.limite) { mostrar($('statusBloqueio'), 'limite de bloqueios atingido'); return; }
+        await carregarCanaisDaCategoria(grupo, caixa);
+      })));
+  } catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
+}
+
+async function carregarBloqueio() {
+  try { desenharBloqueio(await chamar('GET', '/api/parental/categories')); bloqueioCarregado = true; }
+  catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
+}
+
+$('detBloqueio').addEventListener('toggle', () => { if ($('detBloqueio').open && !bloqueioCarregado) { mostrar($('statusBloqueio'), 'carregando os canais…'); carregarBloqueio().then(() => { if ($('statusBloqueio').textContent === 'carregando os canais…') mostrar($('statusBloqueio'), ''); }); } });
+// ---------- DNS privado da TV (PanelDns.kt; mesma função da tela DnsActivity) ----------
+
+function desenharDns(r) {
+  $('estadoDns').textContent = r.rotulo;
+  const linhas = [];
+  const opcao = (nome, host, ativo, escolher, remover) => {
+    const l = document.createElement('div');
+    l.className = 'linha-dns';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = ativo ? 'botao-primario' : 'botao-secundario';
+    b.textContent = host ? `${nome}: ${host}` : nome;
+    b.disabled = ativo;
+    b.addEventListener('click', escolher);
+    l.append(b);
+    if (remover) {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'link'; x.textContent = 'Remover';
+      x.addEventListener('click', remover);
+      l.append(x);
+    }
+    return l;
+  };
+  const usa = (h) => r.modo === 'host' && String(r.host).toLowerCase() === h.toLowerCase();
+  linhas.push(opcao('Automático', '', r.modo === 'auto', () => escolherDns({ modo: 'auto' })));
+  linhas.push(opcao('Desligado', '', r.modo === 'off', () => escolherDns({ modo: 'off' })));
+  for (const s of r.publicos) linhas.push(opcao(s.nome, s.host, usa(s.host), () => escolherDns({ modo: 'host', host: s.host })));
+  for (const s of r.meus) {
+    linhas.push(opcao(s.nome, s.host, usa(s.host), () => escolherDns({ modo: 'host', host: s.host }),
+      usa(s.host) ? null : () => removerDns(s.host)));
+  }
+  $('listaDns').replaceChildren(...linhas);
+}
+
+async function carregarDns() {
+  try { desenharDns(await chamar('GET', '/api/dns')); } catch (e) { mostrar($('statusDns'), textoErro(e)); }
+}
+
+async function escolherDns(corpo) {
+  mostrar($('statusDns'), '');
+  const r = await confirmar('DNS privado', '',
+    'Trocar', () => chamar('POST', '/api/dns', corpo), false);
+  if (!r) return;
+  desenharDns(r);
+  mostrar($('statusDns'), r.voltou ? 'O DNS novo não respondeu. Voltei para o anterior.' : 'Pronto.');
+}
+
+async function removerDns(host) {
+  const r = await confirmar('Remover', host, 'Remover', () => chamar('POST', '/api/dns/remove', { host }));
+  if (r) desenharDns(r);
+}
+
+$('formDns').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const host = $('campoEnderecoDns').value.trim();
+  if (!host) return;
+  await escolherDns({ modo: 'host', host, nome: $('campoNomeDns').value.trim() });
+  $('campoEnderecoDns').value = ''; $('campoNomeDns').value = '';
 });
 
 // ---------- roteador UniFi (só leitura; UnifiCliente.kt) ----------
@@ -3944,7 +4141,8 @@ function manterNaVista(alvo, ms = 3000) {
   };
   manterNaVista.parar = parar;
   for (const s of SINAIS) window.addEventListener(s, parar, true);
-  alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Com "reduzir movimento" a rolagem é instantânea (WCAG 2.3.3), igual à de navigation.js.
+  alvo.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   realcar();
   let antes = noDocumento();
   const passo = () => {

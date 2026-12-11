@@ -209,7 +209,7 @@ async function verAoVivo(alvo = ALVO_EXTRAS) {
     }
   } catch (e) { /* conexão fechada: fim */ }
   mostrar($(alvo.status), chegou ? 'O vídeo terminou (2 min). Clique em "Ver ao vivo" para continuar.'
-    : 'Não chegou vídeo: o shell próprio da TV pode estar desligado, ou outra pessoa já está vendo.');
+    : 'Não chegou vídeo: o acesso avançado do Sofaly pode estar desligado, ou outra pessoa já está vendo.');
   $(alvo.parar).hidden = true;
   if (alvo.fim) alvo.fim();
 }
@@ -450,10 +450,14 @@ const EVENTOS_CENA = [
   ['compromisso', 'Quando começar um compromisso da agenda'],
 ];
 
-function desenharGatilhos(gatilhos, cenas) {
+// "Só se" (mesmo dado da tela Automações da TV): condições que precisam valer juntas para o evento rodar a cena.
+const CONDICOES_SO_SE = [['em_casa', 'Alguém em casa'], ['noite', 'Depois do pôr do sol'], ['dia_util', 'Dia útil']];
+
+function desenharGatilhos(gatilhos, cenas, soSe, perfis) {
   const lista = $('gatilhosLista');
   lista.replaceChildren();
   for (const [chave, rotulo] of EVENTOS_CENA) {
+    const bloco = document.createElement('div'); bloco.className = 'cena-evento';
     const linha = document.createElement('label'); linha.className = 'cena-linha';
     const texto = document.createElement('span'); texto.textContent = rotulo;
     const sel = document.createElement('select'); sel.dataset.evento = chave; sel.setAttribute('aria-label', rotulo);
@@ -462,22 +466,56 @@ function desenharGatilhos(gatilhos, cenas) {
     }
     sel.value = gatilhos[chave] || '';
     linha.append(texto, sel);
-    lista.append(linha);
+    // A linha "só se" só aparece com cena escolhida, como na TV (menos coisa na tela: Hick).
+    const ss = document.createElement('fieldset'); ss.className = 'so-se'; ss.dataset.evento = chave;
+    const lg = document.createElement('legend'); lg.textContent = 'Só se'; ss.append(lg);
+    const marcadas = soSe[chave] || [];
+    for (const [k, rot] of CONDICOES_SO_SE) {
+      const l = document.createElement('label'); l.className = 'so-se-op';
+      const c = document.createElement('input'); c.type = 'checkbox'; c.value = k; c.checked = marcadas.includes(k);
+      const t = document.createElement('span'); t.textContent = rot; l.append(c, t); ss.append(l);
+    }
+    const lp = document.createElement('label'); lp.className = 'so-se-op so-se-perfil';
+    const tp = document.createElement('span'); tp.textContent = 'Perfil';
+    const sp = document.createElement('select'); sp.className = 'so-se-perfil-sel'; sp.setAttribute('aria-label', 'Perfil');
+    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Qualquer perfil'; sp.append(o0);
+    const atual = marcadas.find(x => x.startsWith('perfil:')) || '';
+    const contas = (perfis || []).map(p => ['perfil:' + p.conta, p.nome]);
+    // Perfil gravado que não está mais na lista continua na roda: salvar não o apaga sem querer.
+    if (atual && !contas.some(c => c[0] === atual)) contas.unshift([atual, atual.slice(7).split('@')[0]]);
+    for (const [v, n] of contas) { const o = document.createElement('option'); o.value = v; o.textContent = n; sp.append(o); }
+    sp.value = atual;
+    lp.append(tp, sp); ss.append(lp);
+    const dica = document.createElement('p'); dica.className = 'aviso-curto'; dica.textContent = 'Todas as marcadas valem juntas. Sem nenhuma, roda sempre.'; ss.append(dica);
+    ss.hidden = !sel.value;
+    sel.addEventListener('change', () => { ss.hidden = !sel.value; });
+    bloco.append(linha, ss);
+    lista.append(bloco);
   }
 }
 
 $('btnGatilhos').addEventListener('click', async () => {
   const corpo = {};
-  for (const sel of $('gatilhosLista').querySelectorAll('select')) if (sel.value) corpo[sel.dataset.evento] = sel.value;
+  const soSe = {};
+  for (const sel of $('gatilhosLista').querySelectorAll('select[data-evento]')) if (sel.value) corpo[sel.dataset.evento] = sel.value;
+  for (const ss of $('gatilhosLista').querySelectorAll('fieldset.so-se')) {
+    if (!corpo[ss.dataset.evento]) continue;   // sem cena não há o que condicionar
+    const l = [...ss.querySelectorAll('input:checked')].map(c => c.value);
+    const p = ss.querySelector('.so-se-perfil-sel').value;
+    if (p) l.push(p);
+    if (l.length) soSe[ss.dataset.evento] = l;
+  }
   try {
-    if (await comPin('Eventos', 'Salvar os eventos que rodam cenas?', 'Salvar', () => chamar('POST', '/api/extras/cenas/gatilhos', corpo)))
-      mostrar($('statusGatilhos'), 'Salvo.');
+    if (await comPin('Eventos', 'Salvar os eventos que rodam cenas?', 'Salvar', async () => {
+      await chamar('POST', '/api/extras/cenas/gatilhos', corpo);
+      return chamar('POST', '/api/extras/cenas/so-se', soSe);
+    })) mostrar($('statusGatilhos'), 'Salvo.');
   } catch (e) { mostrar($('statusGatilhos'), textoErro(e)); }
 });
 
 async function carregarCenas() {
   const r = await chamar('GET', '/api/extras/cenas');
-  desenharGatilhos(r.gatilhos || {}, r.cenas);
+  desenharGatilhos(r.gatilhos || {}, r.cenas, r.so_se || {}, r.perfis || []);
   const lista = $('listaCenas');
   lista.replaceChildren();
   if (!r.cenas.length) { const p = document.createElement('p'); p.className = 'aviso'; p.textContent = 'Nenhuma cena ainda.'; lista.append(p); }
@@ -743,7 +781,7 @@ async function verTocando() {
   try {
     const t = await chamar('GET', '/api/extras/tocando');
     $('tocandoExtras').textContent = !t.ligado ? 'Ligue a chave "Tocando agora" para ver o que está tocando.'
-      : t.nada ? (t.acesso ? 'Nada tocando.' : 'A TV ainda não deu acesso às sessões de mídia (o shell do Sofaly precisa estar de pé).')
+      : t.nada ? (t.acesso ? 'Nada tocando.' : 'A TV ainda não deu acesso às sessões de mídia (o acesso avançado do Sofaly precisa estar ligado).')
       : `${t.tocando ? '▶' : '⏸'} ${t.titulo || '(sem título)'}${t.artista ? ' — ' + t.artista : ''} · ${t.app}`;
   } catch (e) { $('tocandoExtras').textContent = textoErro(e); }
 }
@@ -909,7 +947,7 @@ $('formCasa').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const endereco = $('casaEndereco').value, token = $('casaToken').value;
   try {
-    if (await comPin('Home Assistant', 'Guardar o endereço e o token na TV?', 'Guardar',
+    if (await comPin('Home Assistant', 'Guardar o endereço e a chave de acesso na TV?', 'Guardar',
       () => chamar('POST', '/api/extras/casa/config', { endereco, token }))) {
       $('casaToken').value = ''; mostrar($('statusCasa'), 'Guardado.'); carregarCasa().catch((e) => mostrar($('statusCasa'), textoErro(e)));
     }
@@ -936,7 +974,7 @@ $('formAvisos').addEventListener('submit', async (ev) => {
 
 $('btnCasaEsquecer').addEventListener('click', async () => {
   try {
-    if (await comPin('Esquecer', 'Apagar o endereço e o token do Home Assistant da TV?', 'Apagar',
+    if (await comPin('Esquecer', 'Apagar o endereço e a chave de acesso do Home Assistant da TV?', 'Apagar',
       () => chamar('POST', '/api/extras/casa/esquecer'))) carregarCasa().catch((e) => mostrar($('statusCasa'), textoErro(e)));
   } catch (e) { mostrar($('statusCasa'), textoErro(e)); }
 });
@@ -991,3 +1029,173 @@ function desenharIcones(r) {
     lista.append(item);
   }
 }
+
+// Outras casas (mesma ligação da tela da TV: código de 8 letras e 4 números conferidos por telefone). Tudo que liga ou
+// remove pede o PIN. Enquanto há uma ligação aberta o painel pergunta à TV a cada 3,5 s; fora disso não pergunta nada.
+let casasTimer = 0;
+let casasFim = null;   // o resultado ("deu certo/errado") fica na tela até a pessoa fazer outra coisa
+function pararCasas() { if (casasTimer) { clearInterval(casasTimer); casasTimer = 0; } }
+function desenharCasas(r) {
+  const lista = $('listaCasas');
+  lista.replaceChildren();
+  if ((r.houses || []).length) {
+    const h = document.createElement('h3'); h.textContent = 'Casas ligadas'; lista.append(h);
+  }
+  for (const c of r.houses || []) {
+    const linha = document.createElement('div'); linha.className = 'cena-linha';
+    const nome = document.createElement('span'); nome.textContent = c.name;
+    const tirar = document.createElement('button'); tirar.type = 'button'; tirar.className = 'botao-secundario'; tirar.textContent = 'Remover';
+    tirar.addEventListener('click', async () => {
+      try {
+        const feito = await comPin('Remover ' + c.name + '?', 'Outras casas', 'Remover',
+          () => chamar('POST', '/api/houses/remove', { id: c.id }));
+        if (feito) { desenharCasas(feito); }
+      } catch (e) { mostrar($('statusCasas'), textoErro(e)); }
+    });
+    linha.append(nome, tirar);
+    lista.append(linha);
+  }
+  const estado = $('estadoCasas');
+  const fim = r.done || casasFim;
+  if (r.done) casasFim = r.done;
+  const titulo = $('tituloEstadoCasas'), codigo = $('codigoGrandeCasas'), texto = $('textoEstadoCasas');
+  const confere = $('textoConfereCasas'), botoes = $('botoesCasas');
+  codigo.hidden = true; confere.hidden = true; botoes.hidden = true; texto.textContent = ''; titulo.textContent = '';
+  if (r.pending) {
+    casasFim = null;
+    const p = r.pending;
+    // O texto inteiro de uma vez: o tradutor troca a frase pelo modelo da língua e põe o nome no lugar.
+    titulo.textContent = p.kind === 'new' ? 'Ligar com ' + p.name + '?' : p.name + (p.kind === 'arrived' ? ' digitou o código' : ' confirmou. Confira os números aqui também');
+    $('numerosCasas').textContent = p.numbers;
+    confere.hidden = false; botoes.hidden = false;
+    estado.hidden = false;
+  } else if (r.code) {
+    casasFim = null;
+    titulo.textContent = 'Mostrar um código';
+    codigo.textContent = r.code; codigo.hidden = false;
+    texto.textContent = 'Leia este código para a outra casa. Na TV de lá: Configurações, Família, Outras casas, Digitar um código. Vale 10 minutos e uma vez só.';
+    estado.hidden = false;
+  } else if (r.waiting) {
+    casasFim = null;
+    texto.textContent = 'Esperando a outra TV confirmar…';
+    estado.hidden = false;
+  } else if (fim) {
+    if (fim.error) texto.textContent = 'Não deu certo. Confira a internet e tente com um código novo.';
+    else {
+      titulo.textContent = 'Ligada com ' + fim.name + '. As duas TVs mostram estes números. Para assistir junto, abra um título e escolha Assistir junto.';
+      codigo.textContent = fim.numbers; codigo.hidden = false;
+    }
+    estado.hidden = false;
+  } else {
+    estado.hidden = true;
+  }
+  // Pergunta de novo só enquanto a ligação está aberta (código, espera ou números na tela).
+  if (r.code || r.waiting || r.pending) {
+    if (!casasTimer) casasTimer = setInterval(() => { if ($('abaFamilia').hidden) pararCasas(); else carregarCasas().catch(() => {}); }, 3500);
+  } else pararCasas();
+}
+async function carregarCasas() { desenharCasas(await chamar('GET', '/api/houses')); }
+async function agirCasas(titulo, texto, rotulo, caminho, corpo) {
+  mostrar($('statusCasas'), '');
+  try {
+    const r = await comPin(titulo, texto, rotulo, () => chamar('POST', caminho, corpo));
+    if (r) { casasFim = null; desenharCasas(r); }
+  } catch (e) { mostrar($('statusCasas'), textoErro(e)); }
+}
+$('btnCasasMostrar').addEventListener('click', () => agirCasas('Mostrar um código', 'A outra casa digita na TV dela', 'Mostrar um código', '/api/houses/code'));
+$('formCasasDigitar').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const codigo = $('codigoCasas').value.trim();
+  if (!codigo) { mostrar($('statusCasas'), 'Esse código não funcionou. Ele tem 8 letras e números e vale 10 minutos.'); return; }
+  agirCasas('Digitar um código', 'O código que a outra TV está mostrando', 'Digitar um código', '/api/houses/use', { code: codigo });
+});
+$('btnCasasLigar').addEventListener('click', () => agirCasas($('tituloEstadoCasas').textContent, 'Se forem diferentes, cancele', 'Ligar', '/api/houses/confirm'));
+$('btnCasasCancelar').addEventListener('click', async () => {
+  mostrar($('statusCasas'), '');
+  try { desenharCasas(await chamar('POST', '/api/houses/refuse')); } catch (e) { mostrar($('statusCasas'), textoErro(e)); }
+});
+document.addEventListener('aba', (ev) => { if (ev.detail === 'familia') carregarCasas().catch(() => {}); else pararCasas(); });
+// O que a Sofy sabe (as mesmas 5 memórias da tela da TV). Cada linha: o que é, quanto ela já sabe e Esquecer (pede o PIN).
+const MEMORIAS_SOFY = {
+  use: ['Quando a TV fica em uso', 'Horas do dia aprendidas: '],
+  network: ['O normal da rede desta casa', 'Sinais da rede com valor normal: '],
+  people: ['Hábitos de cada pessoa', 'Perfis com hábitos: '],
+  home: ['O dia normal desta casa', 'Dias de histórico: '],
+  rules: ['Regras que ela descobriu', 'Regras conferindo as telas: '],
+};
+function desenharMemoriaSofy(r) {
+  const lista = $('listaMemoriaSofy');
+  lista.replaceChildren();
+  for (const m of r.items || []) {
+    const nomes = MEMORIAS_SOFY[m.id]; if (!nomes) continue;
+    const linha = document.createElement('div'); linha.className = 'linha-registro prova';
+    const texto = document.createElement('div'); texto.className = 'memoria-texto';
+    const titulo = document.createElement('strong'); titulo.textContent = nomes[0];
+    const det = document.createElement('span'); det.className = 'quando';
+    // A frase inteira de uma vez (com o número): o tradutor troca pelo modelo da língua.
+    det.textContent = m.count > 0 ? nomes[1] + m.count : 'Nada aprendido ainda';
+    texto.append(titulo, det);
+    const tirar = document.createElement('button'); tirar.type = 'button'; tirar.className = 'botao-secundario'; tirar.textContent = 'Esquecer';
+    tirar.setAttribute('aria-label', 'Esquecer');
+    tirar.disabled = !(m.count > 0);
+    tirar.addEventListener('click', () => esquecerMemoriaSofy(m.id, 'Esquecer', nomes[0]));
+    linha.append(texto, tirar);
+    lista.append(linha);
+  }
+}
+async function esquecerMemoriaSofy(id, titulo, texto) {
+  try {
+    const r = await comPin(titulo, texto, 'Esquecer', () => chamar('POST', '/api/sofy/memory/forget', { id }));
+    if (r) { desenharMemoriaSofy(r); mostrar($('statusMemoriaSofy'), 'Esquecido. A Sofy recomeça a aprender.'); }
+  } catch (e) { mostrar($('statusMemoriaSofy'), textoErro(e)); }
+}
+async function carregarMemoriaSofy() {
+  try { desenharMemoriaSofy(await chamar('GET', '/api/sofy/memory')); } catch (e) { mostrar($('statusMemoriaSofy'), textoErro(e)); }
+}
+$('btnEsquecerTudoSofy').addEventListener('click', () => esquecerMemoriaSofy('all', 'Esquecer tudo', 'A Sofy recomeça do zero'));
+document.addEventListener('aba', (ev) => { if (ev.detail === 'sofy') carregarMemoriaSofy(); });
+// Agenda da família (mesmo dado da tela da TV): a TV troca de perfil no horário. Gravar pede o PIN, como na TV (PIN dos pais).
+let agendaFamilia = { entradas: [], perfis: [], max: 12 };
+const NOMES_DIAS_AGENDA = { 127: 'Todos os dias', 62: 'Segunda a sexta', 65: 'Sábado e domingo' };
+function horaAgenda(min) { return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
+function desenharAgendaFamilia() {
+  const lista = $('listaAgendaFamilia');
+  lista.replaceChildren();
+  for (const e of agendaFamilia.entradas) {
+    const linha = document.createElement('div'); linha.className = 'cena-linha';
+    const texto = document.createElement('span');
+    // Cada pedaço é um texto só (o tradutor troca pelo texto exato; hora e nome não se traduzem).
+    const dias = document.createElement('span'); dias.textContent = NOMES_DIAS_AGENDA[e.dias] || 'Alguns dias';
+    texto.append(horaAgenda(e.min) + ' · ' + e.nome + ' · ', dias);
+    const apagar = document.createElement('button'); apagar.type = 'button'; apagar.className = 'botao-secundario'; apagar.textContent = 'Apagar';
+    apagar.addEventListener('click', () => gravarAgendaFamilia(agendaFamilia.entradas.filter(x => x !== e), 'Apagar esta troca?',
+      horaAgenda(e.min) + ' · ' + e.nome, 'Apagar'));
+    linha.append(texto, apagar);
+    lista.append(linha);
+  }
+  const sel = $('agendaConta'); sel.replaceChildren();
+  for (const p of agendaFamilia.perfis) { const o = document.createElement('option'); o.value = p.conta; o.textContent = p.nome; sel.append(o); }
+  const h = $('agendaHora');
+  if (!h.options.length) for (let m = 0; m < 24 * 60; m += 30) { const o = document.createElement('option'); o.value = m; o.textContent = horaAgenda(m); h.append(o); }
+  if (!h.dataset.pronto) { h.value = String(14 * 60); h.dataset.pronto = '1'; }
+}
+async function gravarAgendaFamilia(entradas, titulo, texto, rotulo) {
+  try {
+    const feito = await comPin(titulo, texto, rotulo, () => chamar('POST', '/api/extras/agenda-familia',
+      { entradas: entradas.map(x => ({ conta: x.conta, dias: x.dias, min: x.min })) }));
+    if (feito) { mostrar($('statusAgendaFamilia'), ''); await carregarAgendaFamilia(); }
+  } catch (e) { mostrar($('statusAgendaFamilia'), textoErro(e)); }
+}
+async function carregarAgendaFamilia() {
+  agendaFamilia = await chamar('GET', '/api/extras/agenda-familia');
+  desenharAgendaFamilia();
+}
+$('formAgendaFamilia').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  if (agendaFamilia.entradas.length >= agendaFamilia.max) { mostrar($('statusAgendaFamilia'), 'A agenda está cheia (12 trocas).'); return; }
+  if (!agendaFamilia.perfis.length) { mostrar($('statusAgendaFamilia'), 'Ainda não há perfis nesta TV (contas Google).'); return; }
+  const conta = $('agendaConta').value;
+  const nova = { conta, nome: '', dias: Number($('agendaDias').value), min: Number($('agendaHora').value) };
+  gravarAgendaFamilia([...agendaFamilia.entradas, nova], 'Adicionar troca', 'De quem, que dias e que hora.', 'Adicionar troca');
+});
+document.addEventListener('aba', (ev) => { if (ev.detail === 'familia') carregarAgendaFamilia().catch(() => {}); });

@@ -31,7 +31,7 @@ async function carregarStorage() {
   let r;
   try { r = await chamar('GET', '/api/storage'); } catch (e) { mostrar(status, textoErro(e)); return; }
   if (!r || typeof r.shell !== 'boolean') { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
-  if (!r.shell) { mostrar(status, 'Precisa do shell próprio da TV (Configurações > Avançado).'); return; }
+  if (!r.shell) { mostrar(status, 'Precisa do acesso avançado do Sofaly (Configurações > Avançado).'); return; }
   $('storageTv').textContent = `Memória da TV: ${tamanhoLegivel(r.livreTv)} livres de ${tamanhoLegivel(r.totalTv)}`;
   if (r.tarefa) mostrar(status, 'A TV está trabalhando nisso. Pode levar alguns minutos.');
   else if (r.ultimo && r.ultimo.motivo === 'PEN_LENTO') mostrar(status, 'Não deu: este pendrive grava devagar demais (menos de 10 MB/s) para virar memória da TV. Use como pendrive comum.');

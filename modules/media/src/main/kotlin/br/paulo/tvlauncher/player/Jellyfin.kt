@@ -98,7 +98,7 @@ object Jellyfin {
 
     /** Cabeçalho que o Jellyfin exige em todo pedido: quem é o app (e o token, depois do login). */
     fun cabecalho(aparelho: String, token: String = ""): String =
-        "MediaBrowser Client=\"TvLauncher\", Device=\"Android TV\", DeviceId=\"$aparelho\", Version=\"1.0\"" +
+        "MediaBrowser Client=\"Sofaly\", Device=\"Android TV\", DeviceId=\"$aparelho\", Version=\"1.0\"" +
             (if (token.isNotEmpty()) ", Token=\"$token\"" else "")
 
     /**

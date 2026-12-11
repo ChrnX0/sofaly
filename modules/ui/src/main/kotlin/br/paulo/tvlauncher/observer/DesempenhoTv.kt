@@ -168,6 +168,7 @@ object DesempenhoTv {
                 parcial.quadro(ms)
                 if (abriu != 0L) {
                     abriuEm = 0L
+                    StartupTrace.partesDoQuadro(m)   // em que fase do 1º quadro foi o tempo (animação, layout, desenho, sync)
                     StartupTrace.primeiroQuadro()   // a abertura a frio em etapas termina aqui (só a primeira conta)
                     val abertura = (SystemClock.uptimeMillis() - abriu).toInt()
                     parcial.abertura(abertura)

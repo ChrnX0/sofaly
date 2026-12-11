@@ -75,6 +75,13 @@
     <string name="elv_aj_kw_voz">nói,giọng nói,giọng,đọc to,trình tường thuật,trình đọc màn hình,talkback,hỗ trợ tiếp cận</string>
     <string name="elv_aj_kw_placar">tỷ số,kết quả,bóng đá,thể thao,trận đấu,giải đấu</string>
     <string name="elv_aj_kw_botoes">nút ứng dụng,phím tắt,lối tắt,phím,gán lại phím</string>
+    <string name="elv_aj_kw_problema">sự cố,lỗi,hỏng,bug,không hoạt động,bị treo,đơ,chậm,mạng chậm,hỗ trợ,khiếu nại</string>
+    <string name="elv_aj_kw_automacao">tự động hóa,tự động,thói quen,lịch,hẹn giờ,lên lịch</string>
+    <string name="elv_aj_kw_ia">ai,trí tuệ nhân tạo,trợ lý,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">dung lượng,bộ nhớ,lưu trữ,bộ nhớ đầy,đầy,usb,ổ cứng ngoài,giải phóng dung lượng</string>
+    <string name="elv_aj_kw_privacidade">quyền riêng tư,dữ liệu,dữ liệu cá nhân,quên,xóa dữ liệu của tôi,kỷ niệm</string>
+    <string name="elv_aj_kw_cuidar">sos,khẩn cấp,thuốc,người già,người cao tuổi,bà,ông,chăm sóc</string>
+    <string name="elv_aj_kw_imagem">màu,màu sắc,độ sáng,độ tương phản,độ nét,chất lượng hình ảnh</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Cần chú ý</string>
     <string name="elv_f_canal_caiu_frase">Kênh này hiện không có tín hiệu</string>

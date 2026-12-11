@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
 /**
  * Textos fixos das Configurações, sem TV (checklist 549 e 565; 04/12/2026), na tela de verdade:
  * - 565 Sistema › Sobre: versão com o número instalado, a depuração sem fio e a chave do shell (calculada fora da thread
- *   da tela: sai do "calculando"); "Sobre a Sofaly" e "Licenças" abrem as telas delas, e as licenças têm texto.
+ *   da tela: sai do "calculando"); "Sobre a Sofaly" abre a tela dela e o botão Licenças de lá abre as licenças, e as licenças têm texto.
  * - 549 Família › Como funciona: com o PIN definido, o quadro com as quatro explicações (bloqueado, assistir, tranca, PIN), na
  *   ordem. Sem PIN a aba só mostra "Precisa de um PIN" (o controle parental usa o PIN do painel).
  */
@@ -84,17 +84,24 @@ class SobreEComoFuncionaTest {
         }
         assertTrue("a chave saiu do \"calculando\" ($chave)", chave != null && chave != app.getString(R.string.cfg_calculando))
 
-        linha(c.window.decorView, app.getString(R.string.brand_about))!!.performClick()
-        assertEquals(AboutActivity::class.java.name, shadowOf(c).nextStartedActivity?.component?.className)
+        // Licenças e "Conferir na TV" saíram do 1º nível de Sistema (11/12/2026): ficam em Extras › Ferramentas, e Licenças no "Sobre".
+        assertTrue("Licenças fora da aba Sistema", linha(c.window.decorView, app.getString(R.string.cfg_licencas)) == null)
+        assertTrue("Conferir na TV fora da aba Sistema", linha(c.window.decorView, app.getString(R.string.ver_conferir)) == null)
 
-        linha(c.window.decorView, app.getString(R.string.cfg_licencas))!!.performClick()
-        val pedido = shadowOf(c).nextStartedActivity
+        linha(c.window.decorView, app.getString(R.string.brand_about))!!.performClick()
+        val sobrePedido = shadowOf(c).nextStartedActivity
+        assertEquals(AboutActivity::class.java.name, sobrePedido?.component?.className)
+        val sobre = Robolectric.buildActivity(AboutActivity::class.java, sobrePedido).setup().get()
+        fun botao(v: View, texto: String): View? = if (v is TextView && v.text.toString() == texto) v
+            else (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { botao(g.getChildAt(it), texto) } }
+        botao(sobre.window.decorView, app.getString(R.string.cfg_licencas))!!.performClick()
+        val pedido = shadowOf(sobre).nextStartedActivity
         assertEquals(LicencasActivity::class.java.name, pedido?.component?.className)
         val lic = Robolectric.buildActivity(LicencasActivity::class.java, pedido).setup().get()
         esperar(1500)
         val tl = textos(lic.window.decorView).joinToString("\n")
         assertTrue("as licenças têm texto (${tl.length} letras)", tl.length > 500 && tl.contains("License", ignoreCase = true))
-        lic.finish(); c.finish()
+        lic.finish(); sobre.finish(); c.finish()
     }
 
     @Test fun comoFuncionaDaFamiliaTemAsQuatroExplicacoes() {

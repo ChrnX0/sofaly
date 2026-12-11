@@ -58,11 +58,12 @@ class PlayPolicyTest {
     @Test fun asFerramentasTiradasExistemDeVerdade() {
         // Se alguém renomear a ferramenta, o filtro deixaria de pegar: o nome tem que continuar numa lista do MCP.
         val nomes = (McpPoder.LISTA + McpPoder2.LISTA).map { it.optString("name") }.toSet()
-        // executar_shell é montada em McpFerramentas (não nas listas): confere pelo código-fonte.
+        // executar_shell e test_mute são montadas em McpFerramentas (não nas listas): confere pelo código-fonte.
         assertTrue(fonte("McpFerramentas.kt").contains("ferramenta(\"executar_shell\""))
+        assertTrue(fonte("McpFerramentas.kt").contains("ferramenta(\"test_mute\""))
         // ver_tela é montada em McpExtras (também fora das listas): idem.
         assertTrue(fonte("McpExtras.kt").contains("ferramenta(\"ver_tela\""))
-        assertTrue(nomes.containsAll(PlayPolicy.PLAY_REMOVED_MCP_TOOLS - "executar_shell" - "ver_tela"))
+        assertTrue(nomes.containsAll(PlayPolicy.PLAY_REMOVED_MCP_TOOLS - "executar_shell" - "test_mute" - "ver_tela"))
     }
 
     @Test fun instrucoesDaPlayNaoCitamOQueSaiu() {

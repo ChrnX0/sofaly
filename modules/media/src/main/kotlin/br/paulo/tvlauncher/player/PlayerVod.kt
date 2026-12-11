@@ -77,8 +77,13 @@ object Vod {
     fun urlFilmes(conta: Xtream.Conta) = Xtream.urlApi(conta, "get_vod_streams")
     fun urlFichaFilme(conta: Xtream.Conta, id: String) = Xtream.urlApi(conta, "get_vod_info", mapOf("vod_id" to id))
 
-    /** Extensão do arquivo: só letras/números curtos (o valor vem do servidor e entra no endereço). */
-    fun extensaoSegura(e: String?): String = e?.trim()?.lowercase()?.takeIf { it.matches(Regex("[a-z0-9]{2,5}")) } ?: "mp4"
+    /**
+     * Extensão do arquivo: só letras/números curtos (o valor vem do servidor e entra no endereço). "null" fica de fora:
+     * o optString do Android devolve esse texto quando o painel manda `"container_extension": null`, e o endereço virava
+     * `.../10.null` (o player não reconhece o formato).
+     */
+    fun extensaoSegura(e: String?): String =
+        e?.trim()?.lowercase()?.takeIf { it != "null" && it.matches(Regex("[a-z0-9]{2,5}")) } ?: "mp4"
 
     fun urlFilme(conta: Xtream.Conta, f: Filme): String =
         "${conta.servidor}/movie/${cod(conta.usuario)}/${cod(conta.senha)}/${cod(f.id)}.${extensaoSegura(f.extensao)}"
@@ -183,7 +188,7 @@ object Vod {
             if (saida.size >= MAX_FILMES) break
             val id = o.opt("stream_id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: continue
             val nome = o.optString("name", "").trim()
-            if (nome.isEmpty()) continue
+            if (nome.isEmpty() || nome == "null") continue   // "name": null vira o texto "null" no optString: não é título
             val capa = o.optString("stream_icon", "").trim()
             saida += Filme(
                 id = id, fonteId = fonteId, nome = nome,

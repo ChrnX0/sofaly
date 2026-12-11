@@ -31,10 +31,10 @@
     <string name="cfg_ligado">an</string>
     <string name="cfg_so_pc">" · nur mit einem Computer"</string>
     <string name="cfg_perm_fixas">Feste Berechtigungen erteilt</string>
-    <string name="cfg_shell_estado">Eigene Shell</string>
+    <string name="cfg_shell_estado">Erweiterter Zugriff</string>
     <string name="cfg_shell_pareado">gekoppelt: Sofaly verbindet sich über kabelloses Debugging von selbst neu</string>
     <string name="cfg_shell_nunca">noch nicht gekoppelt: nutze unten \"Ohne PC koppeln\"</string>
-    <string name="cfg_sec_shizuku">Sofaly-Shell (WLAN-ADB)</string>
+    <string name="cfg_sec_shizuku">Erweiterter Zugriff von Sofaly (WLAN-ADB)</string>
     <string name="cfg_parear">Ohne PC koppeln</string>
     <string name="cfg_parear_det">Öffnet den Android-Kopplungsbildschirm mit einer Sofaly-Tastatur darüber</string>
     <string name="cfg_acess_off">der Bedienungshilfedienst von Sofaly ist aus</string>
@@ -43,7 +43,7 @@
     <string name="cfg_depuracao">Kabelloses Debugging</string>
     <string name="cfg_depuracao_on">von Sofaly eingeschaltet gehalten</string>
     <string name="cfg_depuracao_android">wie Android es lässt</string>
-    <string name="cfg_chave">Schlüssel der eigenen Shell</string>
+    <string name="cfg_chave">Schlüssel des erweiterten Zugriffs</string>
     <string name="cfg_calculando">wird berechnet …</string>
     <string name="cfg_erro">Fehler: %1$s</string>
     <string name="cfg_licencas">Lizenzen und Danksagungen</string>
@@ -60,7 +60,7 @@
     <string name="rec_sobre">Überlagerung</string>
     <string name="rec_sobre_sem">ohne das: Nachrichten und das Koppeln ohne PC erscheinen nicht über Apps</string>
     <string name="rec_seguras">Sichere Einstellungen</string>
-    <string name="rec_seguras_sem">ohne das: keine DNS-Änderung und kein automatischer Neustart von Tastendienst und kabellosem Debugging (nur mit PC oSofaly-Shell)</string>
+    <string name="rec_seguras_sem">ohne das: keine DNS-Änderung und kein automatischer Neustart von Tastendienst und kabellosem Debugging (nur mit PC oder dem erweiterten Zugriff von Sofaly)</string>
     <string name="rec_teclas">Tastendienst</string>
     <string name="rec_teclas_sem">ohne das: HOME kann den Google-Launcher öffnen und die Netflix-/YouTube-Tasten werden nicht neu belegt</string>
     <string name="rec_tudo">nichts fehlt</string>
@@ -255,7 +255,7 @@
     <string name="dns_meus">Meine Server</string>
     <string name="dns_adicionar">+  Server hinzufügen</string>
     <string name="dns_adicionar_det">DNS-over-TLS-Adresse, z. B. dns.example.com</string>
-    <string name="dns_sem_permissao">"Keine Berechtigung, das DNS zu ändern. Am Computer: "</string>
+    <string name="dns_sem_permissao">Keine Berechtigung, das DNS zu ändern. Das Web-Panel kann sie noch nicht erteilen: Richten Sie den erweiterten Zugriff von Sofaly unter Einstellungen › System › Erweitert ein.</string>
     <string name="dns_troque_antes">wechsle den Server, bevor du diesen entfernst</string>
     <string name="dns_remover_q">%1$s entfernen?</string>
     <string name="dns_remover">Entfernen</string>
@@ -336,7 +336,7 @@
     <string name="diag_apps">Apps (letzte 7 Tage)</string>
     <string name="diag_lendo">App-Verlauf wird gelesen</string>
     <string name="diag_sem_perm">Keine Berechtigung, Abstürze anderer Apps zu lesen</string>
-    <string name="diag_sem_perm_det">Sofaly erteilt sich READ_LOGS und DUMP über die eigene Shell; warte ein paar Minuten oder starte den Fernseher neu</string>
+    <string name="diag_sem_perm_det">Sofaly erteilt sich über seinen erweiterten Zugriff die Berechtigung, die Protokolle des Fernsehers zu lesen; warte ein paar Minuten oder starte den Fernseher neu</string>
     <string name="diag_nada">nichts aufgezeichnet</string>
     <string name="diag_erros">Sofaly-Fehler (von Sofaly selbst aufgezeichnet)</string>
     <string name="diag_sem_erros">Keine Fehler aufgezeichnet</string>
@@ -771,12 +771,12 @@
     <string name="home_instalado_externo">%1$s ist jetzt auf dem externen Speicher.</string>
     <string name="home_instalado_dispositivo">%1$s ist wieder auf dem Gerät.</string>
     <string name="home_instalar_lugar_falhou">%1$s konnte nicht verschoben werden: %2$s</string>
-    <string name="home_instalar_lugar_sem_shell">die eigene Shell des Fernsehers ist nicht aktiv</string>
+    <string name="home_instalar_lugar_sem_shell">der erweiterte Zugriff des Fernsehers ist nicht aktiv</string>
     <string name="home_instalar_lugar_sem_pendrive">kein USB-Stick als TV-Speicher eingerichtet</string>
     <string name="st_titulo">USB-Stick und Speicher</string>
     <string name="st_explica">Wähle, wie der Fernseher den USB-Stick nutzt. Zu wenig Platz? Er kann TV-Speicher für große Apps werden.</string>
     <string name="st_linha_det">USB-Stick als TV-Speicher nutzen</string>
-    <string name="st_sem_shell">Braucht die eigene Shell des Fernsehers (Einstellungen › System › Erweitert).</string>
+    <string name="st_sem_shell">Braucht den erweiterten Zugriff des Fernsehers (Einstellungen › System › Erweitert).</string>
     <string name="st_sem_pen">Kein USB-Stick angeschlossen.</string>
     <string name="st_tv_livre">TV-Speicher: %1$s frei von %2$s</string>
     <string name="st_pen">USB-Stick · %1$s · %2$s</string>

@@ -107,19 +107,7 @@ async function carregarSofy() {
   const agora = Date.now();
   const notas = (r.notes || []).filter((n) => n.title && (!n.expiresAt || n.expiresAt > agora)).sort((a, b) => b.at - a.at);
   contarRecados(notas.length);
-
-  // O rosto: a cara do recado mais sério de agora; sem recado, contente.
   const pior = ['CRITICAL', 'WARNING', 'INFO'].find((s) => notas.some((n) => n.severity === s));
-  const lugar = $('sofyAbaRosto');
-  if (typeof Sofy !== 'undefined' && lugar) {
-    try {
-      await Sofy.carregar();
-      const expr = pior ? CARA_DA_GRAVIDADE[pior] : 'HAPPY';
-      let svg = lugar.querySelector('svg');
-      if (!svg) { svg = Sofy.criar(expr, { tamanho: 72 }); svg.setAttribute('aria-hidden', 'true'); lugar.appendChild(svg); Sofy.tocar(svg, expr); }
-      else if (svg._sofy.expr !== expr) Sofy.tocar(svg, expr);
-    } catch (e) { lugar.hidden = true; }   // versão sem a Sofy desenhada: a página segue sem o rosto
-  }
 
   lista.replaceChildren(...notas.map(linhaRecado));
   if (!notas.length) lista.appendChild(Object.assign(document.createElement('p'), { className: 'aviso', textContent: 'Nada fora do normal hoje.' }));
@@ -142,6 +130,22 @@ async function carregarSofy() {
     for (const a of (typeof apps !== 'undefined' ? apps : [])) nomes[a.pacote] = a.nome;
     $('listaProvas').replaceChildren(...provas.map((t) => linhaProva(t, nomes)));
   }
+  // O rosto vem por último e sem esperar: se /api/sofy demorar, recados, "Hoje" e provas já estão na tela.
+  desenharRostoSofy(pior);
+}
+
+/** O rosto da Sofy: a cara do recado mais sério de agora; sem recado, contente. Não segura nada da página (defeito 678:
+ *  antes os recados esperavam o /api/sofy e ficavam em "Lendo…" até ele responder ou estourar o tempo). */
+async function desenharRostoSofy(pior) {
+  const lugar = $('sofyAbaRosto');
+  if (typeof Sofy === 'undefined' || !lugar) return;
+  try {
+    await Sofy.carregar();
+    const expr = pior ? CARA_DA_GRAVIDADE[pior] : 'HAPPY';
+    let svg = lugar.querySelector('svg');
+    if (!svg) { svg = Sofy.criar(expr, { tamanho: 72 }); svg.setAttribute('aria-hidden', 'true'); lugar.appendChild(svg); Sofy.tocar(svg, expr); }
+    else if (svg._sofy.expr !== expr) Sofy.tocar(svg, expr);
+  } catch (e) { lugar.hidden = true; }   // versão sem a Sofy desenhada: a página segue sem o rosto
 }
 
 /** O estado de agora de cada porta (v10): lê o que a TV já tem e escreve com os textos que o painel já traduz.
@@ -207,6 +211,8 @@ function desenharDiarioRecente(itens) {
 /** O número ao lado de "Sofy" na barra: quantos recados há agora (some quando não há). */
 function contarRecados(n) {
   for (const c of document.querySelectorAll('.conta-sofy')) { c.textContent = String(n); c.hidden = !n; }
+  // O leitor de tela lê "Sofy, recados: 3" no botão inteiro; o número solto (aria-hidden no HTML) não é lido duas vezes.
+  for (const b of document.querySelectorAll('.aba-sofy')) { if (n) b.setAttribute('aria-label', 'Sofy, recados: ' + n); else b.removeAttribute('aria-label'); }
 }
 
 document.addEventListener('aba', () => { if (paginaAtual === 'sofy') carregarSofy(); });
