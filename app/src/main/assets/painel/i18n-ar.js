@@ -1,5 +1,12 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"عدم الإزعاج أثناء الأفلام: الإشعارات العادية تنتظر وتعود في ملخص (المنبّه والجرس وتنبيهات الأمان تظهر دائمًا)",
+"Só se":"فقط إذا",
+"Alguém em casa":"شخص ما في المنزل",
+"Depois do pôr do sol":"بعد غروب الشمس",
+"Dia útil":"يوم عمل",
+"Qualquer perfil":"أي ملف شخصي",
+"Perfil":"الملف الشخصي",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"كل الخيارات المحددة يجب أن تتحقق معًا. بدون أي خيار، يعمل دائمًا.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"لإضافة مشاركة كيف جرت الإصلاحات أيضًا، أجب بـ «نعم» على التلفاز، في الإعدادات › النظام › ما تعرفه Sofy › مساعدة بيوت أخرى.",
 "Como funciona":"كيف يعمل",
 "O que vai":"ما يُرسل",

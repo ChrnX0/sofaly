@@ -1,5 +1,12 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"观影时勿扰：普通通知会先等待，之后以摘要形式返回（闹钟、门铃和安全警报始终显示）",
+"Só se":"仅当",
+"Alguém em casa":"家中有人",
+"Depois do pôr do sol":"日落之后",
+"Dia útil":"工作日",
+"Qualquer perfil":"任何配置文件",
+"Perfil":"配置文件",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"勾选的条件须同时满足；都不勾选则始终运行。",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"若还要分享维修情况，请在电视上回答\"是\"，位置：设置 › 系统 › Sofy 知道什么 › 帮助其他家庭。",
 "Como funciona":"运作方式",
 "O que vai":"会发送的内容",

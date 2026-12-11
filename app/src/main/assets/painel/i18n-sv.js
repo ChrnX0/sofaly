@@ -1,5 +1,12 @@
 // Painel em sv (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Stör inte under film: vanliga aviseringar väntar och kommer tillbaka i en sammanfattning (alarm, dörrklocka och säkerhetslarm visas alltid)",
+"Só se":"Bara om",
+"Alguém em casa":"Någon är hemma",
+"Depois do pôr do sol":"Efter solnedgången",
+"Dia útil":"Vardag",
+"Qualquer perfil":"Valfri profil",
+"Perfil":"Profil",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Alla ikryssade gäller samtidigt. Utan någon körs den alltid.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"För att också berätta hur reparationerna gick, svara Ja på tv:n, i Inställningar › System › Vad Sofy vet › Hjälp andra hem.",
 "Como funciona":"Så fungerar det",
 "O que vai":"Vad som skickas",

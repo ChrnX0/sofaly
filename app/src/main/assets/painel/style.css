@@ -1849,3 +1849,12 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .titulo-ajuda { font-size: 15px; margin: 16px 0 4px; color: var(--texto-fraco); }
 .pacote-hoje { margin: 0 0 8px; padding: 12px; background: var(--afundado); border-radius: 8px; font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
+
+/* "Só se" das automações: aparece só com cena escolhida. Alvos >= 44px, texto quebra. */
+.cena-evento { padding: 4px 0; }
+.so-se { margin: 4px 0 8px 12px; padding: 8px 12px; border: 1px solid var(--borda, rgba(255,255,255,.14)); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.so-se legend { font-size: .875rem; padding: 0 6px; opacity: .8; }
+.so-se-op { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere; }
+.so-se-op input[type=checkbox] { width: 20px; height: 20px; }
+.so-se-perfil select { min-width: 0; max-width: 100%; }
+.so-se .aviso-curto { flex: 1 1 100%; margin: 0; }

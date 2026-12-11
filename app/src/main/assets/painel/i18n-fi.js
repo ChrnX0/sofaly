@@ -1,5 +1,12 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Älä häiritse elokuvan aikana: tavalliset ilmoitukset odottavat ja palaavat yhteenvetona (herätys, ovikello ja turvahälytykset näkyvät aina)",
+"Só se":"Vain jos",
+"Alguém em casa":"Joku on kotona",
+"Depois do pôr do sol":"Auringonlaskun jälkeen",
+"Dia útil":"Arkipäivä",
+"Qualquer perfil":"Mikä tahansa profiili",
+"Perfil":"Profiili",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Kaikkien valittujen ehtojen on täytyttävä yhtä aikaa. Ilman ehtoja se ajetaan aina.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"Jos haluat kertoa myös, miten korjaukset sujuivat, vastaa Kyllä televisiossa kohdassa Asetukset › Järjestelmä › Mitä Sofy tietää › Auta muita koteja.",
 "Como funciona":"Miten se toimii",
 "O que vai":"Mitä lähetetään",

@@ -1,5 +1,12 @@
 // Painel em ru (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не беспокоить во время фильмов: обычные уведомления ждут и возвращаются сводкой (будильник, дверной звонок и оповещения безопасности показываются всегда)",
+"Só se":"Только если",
+"Alguém em casa":"Кто-то дома",
+"Depois do pôr do sol":"После заката",
+"Dia útil":"Рабочий день",
+"Qualquer perfil":"Любой профиль",
+"Perfil":"Профиль",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"Все отмеченные условия должны выполняться одновременно. Без отметок запускается всегда.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"Чтобы рассказывать и о том, как прошли починки, ответьте «Да» на телевизоре, в разделе Настройки › Система › Что знает Sofy › Помогать другим домам.",
 "Como funciona":"Как это работает",
 "O que vai":"Что отправляется",

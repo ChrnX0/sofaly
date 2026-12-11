@@ -1,5 +1,12 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Film sırasında rahatsız etme: sıradan bildirimler bekler ve özet olarak geri gelir (alarm, kapı zili ve güvenlik uyarıları her zaman görünür)",
+"Só se":"Yalnızca şu durumda",
+"Alguém em casa":"Evde biri var",
+"Depois do pôr do sol":"Gün batımından sonra",
+"Dia útil":"Hafta içi",
+"Qualquer perfil":"Herhangi bir profil",
+"Perfil":"Profil",
+"Todas as marcadas valem juntas. Sem nenhuma, roda sempre.":"İşaretlenen tüm koşullar birlikte geçerli olmalı. Hiçbiri yoksa her zaman çalışır.",
 "Para contar também como foram os consertos, responda Sim na TV, em Configurações › Sistema › O que a Sofy sabe › Ajudar outras casas.":"Onarımların nasıl gittiğini de paylaşmak için TV'de Evet'i seçin, şurada: Ayarlar › Sistem › Sofy neler biliyor › Diğer evlere yardım et.",
 "Como funciona":"Nasıl çalışır",
 "O que vai":"Gidenler",

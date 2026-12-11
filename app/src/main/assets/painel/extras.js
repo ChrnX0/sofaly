@@ -450,10 +450,14 @@ const EVENTOS_CENA = [
   ['compromisso', 'Quando começar um compromisso da agenda'],
 ];
 
-function desenharGatilhos(gatilhos, cenas) {
+// "Só se" (mesmo dado da tela Automações da TV): condições que precisam valer juntas para o evento rodar a cena.
+const CONDICOES_SO_SE = [['em_casa', 'Alguém em casa'], ['noite', 'Depois do pôr do sol'], ['dia_util', 'Dia útil']];
+
+function desenharGatilhos(gatilhos, cenas, soSe, perfis) {
   const lista = $('gatilhosLista');
   lista.replaceChildren();
   for (const [chave, rotulo] of EVENTOS_CENA) {
+    const bloco = document.createElement('div'); bloco.className = 'cena-evento';
     const linha = document.createElement('label'); linha.className = 'cena-linha';
     const texto = document.createElement('span'); texto.textContent = rotulo;
     const sel = document.createElement('select'); sel.dataset.evento = chave; sel.setAttribute('aria-label', rotulo);
@@ -462,22 +466,56 @@ function desenharGatilhos(gatilhos, cenas) {
     }
     sel.value = gatilhos[chave] || '';
     linha.append(texto, sel);
-    lista.append(linha);
+    // A linha "só se" só aparece com cena escolhida, como na TV (menos coisa na tela: Hick).
+    const ss = document.createElement('fieldset'); ss.className = 'so-se'; ss.dataset.evento = chave;
+    const lg = document.createElement('legend'); lg.textContent = 'Só se'; ss.append(lg);
+    const marcadas = soSe[chave] || [];
+    for (const [k, rot] of CONDICOES_SO_SE) {
+      const l = document.createElement('label'); l.className = 'so-se-op';
+      const c = document.createElement('input'); c.type = 'checkbox'; c.value = k; c.checked = marcadas.includes(k);
+      const t = document.createElement('span'); t.textContent = rot; l.append(c, t); ss.append(l);
+    }
+    const lp = document.createElement('label'); lp.className = 'so-se-op so-se-perfil';
+    const tp = document.createElement('span'); tp.textContent = 'Perfil';
+    const sp = document.createElement('select'); sp.className = 'so-se-perfil-sel'; sp.setAttribute('aria-label', 'Perfil');
+    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Qualquer perfil'; sp.append(o0);
+    const atual = marcadas.find(x => x.startsWith('perfil:')) || '';
+    const contas = (perfis || []).map(p => ['perfil:' + p.conta, p.nome]);
+    // Perfil gravado que não está mais na lista continua na roda: salvar não o apaga sem querer.
+    if (atual && !contas.some(c => c[0] === atual)) contas.unshift([atual, atual.slice(7).split('@')[0]]);
+    for (const [v, n] of contas) { const o = document.createElement('option'); o.value = v; o.textContent = n; sp.append(o); }
+    sp.value = atual;
+    lp.append(tp, sp); ss.append(lp);
+    const dica = document.createElement('p'); dica.className = 'aviso-curto'; dica.textContent = 'Todas as marcadas valem juntas. Sem nenhuma, roda sempre.'; ss.append(dica);
+    ss.hidden = !sel.value;
+    sel.addEventListener('change', () => { ss.hidden = !sel.value; });
+    bloco.append(linha, ss);
+    lista.append(bloco);
   }
 }
 
 $('btnGatilhos').addEventListener('click', async () => {
   const corpo = {};
-  for (const sel of $('gatilhosLista').querySelectorAll('select')) if (sel.value) corpo[sel.dataset.evento] = sel.value;
+  const soSe = {};
+  for (const sel of $('gatilhosLista').querySelectorAll('select[data-evento]')) if (sel.value) corpo[sel.dataset.evento] = sel.value;
+  for (const ss of $('gatilhosLista').querySelectorAll('fieldset.so-se')) {
+    if (!corpo[ss.dataset.evento]) continue;   // sem cena não há o que condicionar
+    const l = [...ss.querySelectorAll('input:checked')].map(c => c.value);
+    const p = ss.querySelector('.so-se-perfil-sel').value;
+    if (p) l.push(p);
+    if (l.length) soSe[ss.dataset.evento] = l;
+  }
   try {
-    if (await comPin('Eventos', 'Salvar os eventos que rodam cenas?', 'Salvar', () => chamar('POST', '/api/extras/cenas/gatilhos', corpo)))
-      mostrar($('statusGatilhos'), 'Salvo.');
+    if (await comPin('Eventos', 'Salvar os eventos que rodam cenas?', 'Salvar', async () => {
+      await chamar('POST', '/api/extras/cenas/gatilhos', corpo);
+      return chamar('POST', '/api/extras/cenas/so-se', soSe);
+    })) mostrar($('statusGatilhos'), 'Salvo.');
   } catch (e) { mostrar($('statusGatilhos'), textoErro(e)); }
 });
 
 async function carregarCenas() {
   const r = await chamar('GET', '/api/extras/cenas');
-  desenharGatilhos(r.gatilhos || {}, r.cenas);
+  desenharGatilhos(r.gatilhos || {}, r.cenas, r.so_se || {}, r.perfis || []);
   const lista = $('listaCenas');
   lista.replaceChildren();
   if (!r.cenas.length) { const p = document.createElement('p'); p.className = 'aviso'; p.textContent = 'Nenhuma cena ainda.'; lista.append(p); }
