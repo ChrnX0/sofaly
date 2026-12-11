@@ -902,6 +902,52 @@
         <h2>Ligar e desligar</h2>
         <div class="lista-chaves"></div>
       </div>
+      <div class="cartao" id="cartaoFamiliaConectada">
+        <h2>Família conectada</h2>
+        <p class="aviso">Parentes que moram longe mandam fotos e recados para esta TV por um link, sem conta e sem app. De 23h às 7h chega em silêncio e sem acender a tela.</p>
+        <p id="famcSemPlano" class="aviso" hidden>Disponível no plano Pro.</p>
+        <p id="famcEstado" class="aviso-curto"></p>
+        <div class="barra-acoes">
+          <button type="button" class="botao-primario" id="btnFamcLigar" hidden>Ligar link</button>
+        </div>
+        <div id="famcCaixaLink" class="famc-caixa" hidden>
+          <div class="famc-link-bloco">
+            <img id="famcQr" class="famc-qr" alt="Código QR do link da família" hidden>
+            <div class="famc-link-lado">
+              <p id="famcLink" class="famc-link-texto" hidden></p>
+              <div class="barra-acoes">
+                <button type="button" class="botao-primario" id="btnFamcCopiar" hidden>Copiar link</button>
+                <button type="button" class="botao-secundario" id="btnFamcTrocar">Trocar link</button>
+                <button type="button" class="botao-perigo" id="btnFamcDesligar">Desligar link</button>
+              </div>
+            </div>
+          </div>
+          <div class="famc-validade">
+            <span class="rotulo-campo">Validade do link</span>
+            <div id="famcValidade" class="rotina-chips" role="group" aria-label="Validade do link"></div>
+          </div>
+        </div>
+        <div class="famc-opcoes">
+          <label class="famc-opcao">
+            <input id="famcAceitarVideos" type="checkbox">
+            <span class="famc-opcao-texto">
+              <span>Aceitar recados em vídeo</span>
+              <span class="famc-opcao-det">Vídeos curtos (até 30 s) pelo mesmo link. Nunca tocam sozinhos.</span>
+            </span>
+          </label>
+          <label class="famc-opcao">
+            <input id="famcTvs" type="checkbox">
+            <span class="famc-opcao-texto">
+              <span>TVs da família</span>
+              <span class="famc-opcao-det">Continuar em outra TV e assistir junto entre TVs da mesma conta.</span>
+            </span>
+          </label>
+        </div>
+        <h3>Vídeos da família</h3>
+        <p id="famcVideosVazio" class="aviso-curto">Nenhum vídeo recebido ainda.</p>
+        <div id="listaFamcVideos" class="lista-registro"></div>
+        <p id="statusFamiliaConectada" class="aviso" hidden></p>
+      </div>
       <div class="cartao" id="cartaoCasas">
         <h2>Outras casas</h2>
         <p class="aviso">Ligue esta TV à TV de um parente para assistir junto, mesmo longe. Só vão play, pausa e reações, tudo cifrado. Ninguém precisa criar conta.</p>
@@ -1957,6 +2003,7 @@
   <script defer src="ideias.js"></script>
   <script defer src="cuidar.js"></script>
   <script defer src="rotinas.js"></script>
+  <script defer src="connected-family.js"></script>
   <script defer src="ia.js"></script>
   <script defer src="ui.js"></script>
   <script defer src="busca.js"></script>
