@@ -57,8 +57,22 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     private fun ligarResto(context: Context) {
+        // Fica na thread da tela: o vigia do shell (GuardiaoShizuku.vigiar) confere e marca sem trava, e chamado de duas
+        // threads poderia ligar dois vigias.
         Privilegio.religarDepuracaoSemFio(context)
         Privilegio.vigiarDepuracaoSemFio(context)   // e continua de olho: o Android pode desligá-la logo depois, no boot
+        // Shell próprio: reconecta sozinho (espera o Wi-Fi e a depuração sem fio) se faltar algo, e fica vigiando.
+        TvShell.watch(context)
+        TvShell.ensure(context, "boot")
+        // O resto vai para o fundo (11/12/2026). Reboot da v496019 no mudo: com o 1º quadro já desenhado, o
+        // AfterFirstFrame roda este bloco direto no receiver, e ele segurou a thread da tela 365 ms (cada alarme e cada
+        // servidor é uma chamada ao sistema) bem na hora em que a cruz ganha o rótulo e a leitura do foco pede a 1ª
+        // frase. Tudo daqui já é chamado de fora da tela em outros caminhos ou só agenda alarmes.
+        val app = context.applicationContext
+        Fundo.rodar("boot-resto") { ligarNoFundo(app) }
+    }
+
+    private fun ligarNoFundo(context: Context) {
         Rotinas.agendar(context)
         runCatching { CuidarDeLongeTv.agendar(context) }   // Cuidar de longe: o próximo lembrete/aviso   // idem para as rotinas por horário (Rotinas.kt)
         Despertador.agendar(context)   // o Android esquece os alarmes agendados quando reinicia
@@ -68,9 +82,6 @@ class BootReceiver : BroadcastReceiver() {
         Desligamento.reagendar(context)   // e o timer de sono ("desligar em 60 min"): antes ficava só a contagem na HOME
         LembretesTv.agendar(context)   // lembretes da grade (12/11/2026)
         ManutencaoNoturna.agendar(context)   // idem para a manutenção de madrugada (ManutencaoNoturna.kt)
-        // Shell próprio: reconecta sozinho (espera o Wi-Fi e a depuração sem fio) se faltar algo, e fica vigiando.
-        TvShell.watch(context)
-        TvShell.ensure(context, "boot")
         McpServidor.ajustar(context); TunelTailscale.ajustar(context)   // MCP pela internet (se ligado)
         PainelWeb.ajustar(context)   // painel no navegador (se ligado): já de pé antes de alguém abrir a HOME
         br.paulo.tvlauncher.relay.RelayTv.ajustar(context)   // relay: escuta os comandos de fora de casa (só com celular pareado)
@@ -79,8 +90,7 @@ class BootReceiver : BroadcastReceiver() {
         HistoricoRede.iniciar(context)   // histórico de rede: mede desde o boot
         AutoDesligar.iniciar(context)
         AcordarComLg.iniciar(context)
-        val app = context.applicationContext
-        Fundo.rodar { DebloatPosOta.talvezReaplicar(app) }   // a OTA desfez a limpeza? oculta de novo (DebloatPosOta.kt)
         StartupApp.aoReiniciar(context)   // "Ao ligar a TV": o app escolhido em Tela e energia (StartupApp.kt)
+        DebloatPosOta.talvezReaplicar(context)   // a OTA desfez a limpeza? oculta de novo (DebloatPosOta.kt)
     }
 }

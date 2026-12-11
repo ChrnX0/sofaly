@@ -66,18 +66,25 @@ class AutorizaShizukuService : AccessibilityService() {
     private fun ligarResto() {
         // O sistema religa este serviço sempre que o processo do launcher sobe de novo (reinício, restauração de
         // backup, falta de memória), mesmo sem a HOME na frente. Então é daqui que o painel no navegador volta.
-        PainelWeb.ajustar(this)
-        McpServidor.ajustar(this); TunelTailscale.ajustar(this)   // MCP pela internet (se ligado)
+        // Servidores e vigias que só falam com o sistema vão para o fundo (11/12/2026): no reboot este bloco roda junto
+        // com o rótulo da cruz e a 1ª fala da leitura do foco. São os mesmos que o BootReceiver e a HOME já chamam de fora
+        // da tela (@Synchronized ou idempotentes por conta própria).
+        val app = applicationContext
+        Fundo.rodar("a11y-servicos") {
+            PainelWeb.ajustar(app)
+            McpServidor.ajustar(app); TunelTailscale.ajustar(app)   // MCP pela internet (se ligado)
+            HistoricoRede.iniciar(app)   // histórico de rede (para o painel) e o "desligar sozinha": também voltam daqui
+            AutoDesligar.iniciar(app)
+            AcordarComLg.iniciar(app)   // LG ligada pelo controle dela acorda o Chromecast: volta também quando o processo renasce com a tela apagada
+            ManutencaoNoturna.agendar(app)   // o alarme da manutenção de madrugada (o vigia fica abaixo, na tela)
+        }
         AvisoChuva.vigiar(this)   // aviso de chuva por cima de qualquer tela (a cada 30 min, só com a tela acesa)
-        HistoricoRede.iniciar(this)   // histórico de rede (para o painel) e o "desligar sozinha": também voltam daqui
-        AutoDesligar.iniciar(this)
-        AcordarComLg.iniciar(this)   // LG ligada pelo controle dela acorda o Chromecast: volta também quando o processo renasce com a tela apagada
         UnifiCliente.vigiar(this) // aparelho novo no roteador UniFi (a cada 5 min, só com o aviso ligado no painel)
         FiltroNoturno.iniciar(this)   // película âmbar à noite (só com a chave ligada em Extras)
         br.paulo.tvlauncher.family.KidsBreakTv.aoConectar(this)   // pausa no modo infantil: o relógio volta com o processo (e semeia a frente)
         TempoTelaTv.aoConectar(this)   // tempo de tela por dia: também volta com o processo, sem esperar janela nova (caça 02/12/2026)
         SaudeAcesso.vigiar(this)   // aviso "acesso remoto parado" (shell próprio / túnel), ver SaudeAcesso.kt
-        ManutencaoNoturna.vigiar(this); ManutencaoNoturna.agendar(this)   // manutenção de madrugada + resumo de manhã
+        ManutencaoNoturna.vigiar(this)   // manutenção de madrugada + resumo de manhã (o alarme foi agendado no fundo, acima)
         CuidarDeLongeTv.iniciar(this)   // Cuidar de longe: lê a tecla de ajuda e agenda o próximo lembrete/aviso
         Gatilhos.iniciar(this)   // eventos como gatilho de cena (ideia 7): tela acesa e sessões de mídia
         br.paulo.tvlauncher.home.StartupApp.iniciar(this)   // "Ao ligar a TV": abre o app escolhido ao acordar do standby
