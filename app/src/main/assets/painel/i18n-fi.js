@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Siirry sisältöön",
 "Chave de acesso":"Käyttöavain",
 "Acesso avançado":"Laajennettu käyttö",
+"Testando…":"Testataan…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Mitään nimeä ei saatu selvitettyä. Valitse toinen palvelin tai Automaattinen.",
+"sem criptografia":"ei salausta",
+"TLS ativo":"TLS käytössä",
+"sem TLS no momento":"ei TLS:ää juuri nyt",
 },P:[
 ["^(.+) digitou o código$", "$1 kirjoitti koodin"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "$1 vahvisti. Vertaa numerot myös täällä"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","palautus uudelle televisiolle epäonnistui: $T1; mikään ei muuttunut"],
 ["^falhou: (.+)$","epäonnistui: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, viestejä: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Selvitetty ajassa $1 ms, $T2"],
 ]});

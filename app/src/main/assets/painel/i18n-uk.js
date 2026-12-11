@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Перейти до вмісту",
 "Chave de acesso":"Ключ доступу",
 "Acesso avançado":"Розширений доступ",
+"Testando…":"Перевірка…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Жодне ім’я не розв’язалося. Виберіть інший сервер або Автоматично.",
+"sem criptografia":"без шифрування",
+"TLS ativo":"TLS увімкнено",
+"sem TLS no momento":"зараз без TLS",
 },P:[
 ["^(.+) digitou o código$", "$1 ввів код"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "$1 підтвердив. Звірте цифри й тут"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","відновлення на новому телевізорі не вдалося: $T1; нічого не змінилося"],
 ["^falhou: (.+)$","не вдалося: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, повідомлень: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Розв’язано за $1 мс, $T2"],
 ]});

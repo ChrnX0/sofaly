@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Μετάβαση στο περιεχόμενο",
 "Chave de acesso":"Κλειδί πρόσβασης",
 "Acesso avançado":"Προηγμένη πρόσβαση",
+"Testando…":"Δοκιμή…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Κανένα όνομα δεν επιλύθηκε. Επιλέξτε άλλον διακομιστή ή Αυτόματο.",
+"sem criptografia":"χωρίς κρυπτογράφηση",
+"TLS ativo":"TLS ενεργό",
+"sem TLS no momento":"χωρίς TLS αυτή τη στιγμή",
 },P:[
 ["^(.+) digitou o código$", "Το $1 πληκτρολόγησε τον κωδικό"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "Το $1 επιβεβαίωσε. Ελέγξτε τους αριθμούς και εδώ"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","η επαναφορά στη νέα τηλεόραση απέτυχε: $T1· δεν άλλαξε τίποτα"],
 ["^falhou: (.+)$","απέτυχε: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, μηνύματα: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Επιλύθηκε σε $1 ms, $T2"],
 ]});

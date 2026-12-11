@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Chuyển đến nội dung",
 "Chave de acesso":"Khóa truy cập",
 "Acesso avançado":"Quyền truy cập nâng cao",
+"Testando…":"Đang kiểm tra…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Không phân giải được tên nào. Hãy chọn máy chủ khác hoặc Tự động.",
+"sem criptografia":"không mã hóa",
+"TLS ativo":"TLS đang bật",
+"sem TLS no momento":"hiện chưa có TLS",
 },P:[
 ["^(.+) digitou o código$", "$1 đã nhập mã"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "$1 đã xác nhận. Hãy so các số ở đây nữa"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","khôi phục trên TV mới thất bại: $T1; không có gì thay đổi"],
 ["^falhou: (.+)$","thất bại: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, $1 tin nhắn"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Đã phân giải trong $1 ms, $T2"],
 ]});

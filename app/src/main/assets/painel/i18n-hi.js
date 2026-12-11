@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"सामग्री पर जाएँ",
 "Chave de acesso":"एक्सेस कुंजी",
 "Acesso avançado":"उन्नत एक्सेस",
+"Testando…":"जाँच हो रही है…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"कोई नाम हल नहीं हुआ। कोई दूसरा सर्वर या स्वचालित चुनें।",
+"sem criptografia":"बिना एन्क्रिप्शन",
+"TLS ativo":"TLS चालू",
+"sem TLS no momento":"अभी TLS नहीं",
 },P:[
 ["^(.+) digitou o código$", "$1 ने कोड लिखा"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "$1 ने पुष्टि की। यहाँ भी अंक मिलाएँ"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","नए टीवी पर बहाली विफल रही: $T1; कुछ नहीं बदला"],
 ["^falhou: (.+)$","विफल: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, संदेश: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","$1 ms में हल हुआ, $T2"],
 ]});

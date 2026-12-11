@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"ข้ามไปยังเนื้อหา",
 "Chave de acesso":"คีย์เข้าถึง",
 "Acesso avançado":"การเข้าถึงขั้นสูง",
+"Testando…":"กำลังทดสอบ…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"ไม่มีชื่อใดที่แปลงได้ เลือกเซิร์ฟเวอร์อื่นหรืออัตโนมัติ",
+"sem criptografia":"ไม่เข้ารหัส",
+"TLS ativo":"TLS เปิดอยู่",
+"sem TLS no momento":"ขณะนี้ยังไม่มี TLS",
 },P:[
 ["^(.+) digitou o código$", "$1 พิมพ์รหัสแล้ว"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "$1 ยืนยันแล้ว เทียบตัวเลขที่นี่ด้วย"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","การกู้คืนบนทีวีเครื่องใหม่ล้มเหลว: $T1 ไม่มีอะไรเปลี่ยนแปลง"],
 ["^falhou: (.+)$","ล้มเหลว: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, ข้อความ $1 รายการ"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","แปลงได้ใน $1 ms, $T2"],
 ]});
