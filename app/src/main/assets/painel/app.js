@@ -2138,15 +2138,26 @@ async function desenharSofy(agora) {
   // Ideia 41: "Ajudar outras casas" (fichas comunitárias), desligado de fábrica.
   const ajudar = $('sofyAjudarCasas');
   if (ajudar) {
-    // #541: quando o "Sim" foi dado na tela da TV, vai também o relato dos consertos; o aviso de baixo diz isso.
-    const rede = $('sofyAjudarRede');
-    const mostrar = (r) => { ajudar.checked = !!r.community_share; if (rede) rede.hidden = !r.fleet_consent; };
+    // 2º consentimento (#541): o relato dos consertos tem a sua própria caixinha e só liga depois de mostrar o que vai.
+    const consertos = $('sofyAjudarConsertos');
+    const mostrar = (r) => { ajudar.checked = !!r.community_share; consertos.checked = !!r.fleet_consent; consertos.disabled = !r.community_share; };
     try { mostrar(await chamar('GET', '/api/sofy')); } catch (e) { /* fica como está */ }
     if (!ajudar.dataset.ligada) {
       ajudar.dataset.ligada = '1';
       ajudar.addEventListener('change', async () => {
         try { mostrar(await chamar('POST', '/api/sofy', { community_share: ajudar.checked })); }
         catch (e) { ajudar.checked = !ajudar.checked; }
+      });
+      consertos.addEventListener('change', async () => {
+        const ligar = consertos.checked;
+        try {
+          const r = ligar
+            ? await confirmar('Contar também como foram os consertos?',
+              'Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em "Como funciona", nesta mesma página.',
+              'Sim, contar', () => chamar('POST', '/api/sofy', { fleet_consent: true }), false)
+            : await chamar('POST', '/api/sofy', { fleet_consent: false });
+          if (r) mostrar(r); else consertos.checked = false;   // fechou o quadro sem confirmar: nada mudou
+        } catch (e) { consertos.checked = !ligar; }
       });
     }
   }

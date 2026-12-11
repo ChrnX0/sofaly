@@ -21,8 +21,8 @@ object SofyCommunityTv {
 
     /**
      * Consentimento da rede de Sofys (#541), à parte: só quem disse "Sim" na tela do sofáTV (HelpOtherHomesActivity),
-     * que lista o que vai e o que nunca sai, manda o pacote da frota. Ligar pelo painel (cujo texto promete só o nome e
-     * a versão dos apps que travaram) ou pelo adb liga só as fichas. Desligar, por qualquer lado, desliga os dois.
+     * que lista o que vai e o que nunca sai, manda o pacote da frota. Ligar pelo painel (a caixinha das fichas, cujo texto promete só o nome e
+     * a versão dos apps que travaram) ou pelo adb liga só as fichas; o painel também dá este consentimento, mas só pela caixinha própria, depois de listar o que vai e o que nunca sai ([setFleet]). Desligar, por qualquer lado, desliga os dois.
      */
     const val KEY_FLEET = "sofy_fleet_consent"
 
@@ -43,6 +43,17 @@ object SofyCommunityTv {
         Extras.definirNumero(ctx, KEY_SHARE, s)
         Extras.definirNumero(ctx, KEY_FLEET, f)
         if (!on) SofyFleetTv.forget(ctx)
+    }
+
+    /**
+     * Só o relato dos consertos (o 2º consentimento), pelo painel, depois de ele mostrar o que vai e o que nunca sai
+     * (mesma lista da tela do sofáTV). Ligar liga também as fichas, que o relato precisa; desligar tira só o relato
+     * (as fichas ficam como estavam) e esquece o que foi ([SofyFleetTv.forget]).
+     */
+    fun setFleet(ctx: Context, on: Boolean) {
+        if (on) { setSharing(ctx, true, fleet = true); return }
+        Extras.definirNumero(ctx, KEY_FLEET, 0)
+        SofyFleetTv.forget(ctx)
     }
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)

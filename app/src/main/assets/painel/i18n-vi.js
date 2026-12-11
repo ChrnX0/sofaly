@@ -1,5 +1,10 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
+"Contar também como foram os consertos":"Chia sẻ cả việc sửa chữa diễn ra thế nào",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Chỉ gồm mẫu TV, cái gì hỏng và cái gì đã sửa được, không nói là nhà nào. Sẽ hỏi xác nhận của bạn, kèm danh sách những gì được gửi.",
+"Contar também como foram os consertos?":"Chia sẻ cả việc sửa chữa diễn ra thế nào?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"Mỗi ngày một lần, không nói là nhà nào: mẫu TV, cái gì hỏng và cái gì đã sửa được. Những gì không bao giờ rời đi nằm ở mục \"Cách hoạt động\", ngay trên trang này.",
+"Sim, contar":"Có, chia sẻ",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Gọi điện để chắc rằng TV kia hiện cùng các số",
 "Se forem diferentes, cancele":"Nếu khác nhau, hãy hủy",
 "Outras casas":"Nhà khác",

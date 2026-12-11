@@ -1,5 +1,10 @@
 // Painel em nl (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Niet storen tijdens films: gewone meldingen wachten en komen terug in een samenvatting (wekker, deurbel en veiligheidsmeldingen verschijnen altijd)",
+"Contar também como foram os consertos":"Ook delen hoe reparaties verliepen",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Alleen het tv-model, wat er stuk ging en wat het herstelde, zonder te zeggen van welk huis. Vraagt om je bevestiging, met de lijst van wat wordt verstuurd.",
+"Contar também como foram os consertos?":"Ook delen hoe reparaties verliepen?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"Eén keer per dag, zonder te zeggen van welk huis: het tv-model, wat er stuk ging en wat het herstelde. Wat nooit wordt verstuurd, staat onder \"Zo werkt het\" op deze pagina.",
+"Sim, contar":"Ja, delen",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Controleer telefonisch of de andere tv dezelfde cijfers toont",
 "Se forem diferentes, cancele":"Zijn ze anders, annuleer dan",
 "Outras casas":"Andere huizen",

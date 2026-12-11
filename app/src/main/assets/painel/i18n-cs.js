@@ -1,5 +1,10 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nerušit během filmu: běžná upozornění počkají a vrátí se v souhrnu (budík, zvonek a bezpečnostní upozornění se zobrazí vždy)",
+"Contar também como foram os consertos":"Sdílet také, jak dopadly opravy",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Jen model televize, co se pokazilo a co to opravilo, bez uvedení, o jakou domácnost jde. Požádá o vaše potvrzení se seznamem toho, co se odesílá.",
+"Contar também como foram os consertos?":"Sdílet také, jak dopadly opravy?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"Jednou denně, bez uvedení, o jakou domácnost jde: model televize, co se pokazilo a co to opravilo. To, co nikdy neodchází, je v části „Jak to funguje“ na téže stránce.",
+"Sim, contar":"Ano, sdílet",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Ověřte po telefonu, že druhá televize ukazuje stejná čísla",
 "Se forem diferentes, cancele":"Pokud se liší, zrušte to",
 "Outras casas":"Jiné domácnosti",

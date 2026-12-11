@@ -1,5 +1,10 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"ห้ามรบกวนระหว่างดูหนัง: การแจ้งเตือนทั่วไปจะรอและกลับมาเป็นสรุป (นาฬิกาปลุก กริ่งประตู และการแจ้งเตือนความปลอดภัยจะแสดงเสมอ)",
+"Contar também como foram os consertos":"เล่าด้วยว่าการซ่อมเป็นอย่างไร",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"เฉพาะรุ่นของทีวี สิ่งที่เสีย และสิ่งที่แก้ได้ โดยไม่บอกว่าเป็นบ้านไหน ระบบจะขอการยืนยันจากคุณ พร้อมรายการสิ่งที่ถูกส่ง",
+"Contar também como foram os consertos?":"เล่าด้วยว่าการซ่อมเป็นอย่างไรหรือไม่?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"วันละครั้ง โดยไม่บอกว่าเป็นบ้านไหน: รุ่นของทีวี สิ่งที่เสีย และสิ่งที่แก้ได้ สิ่งที่ไม่ถูกส่งออกไปเลยอยู่ใน \"ทำงานอย่างไร\" ในหน้าเดียวกันนี้",
+"Sim, contar":"ใช่ เล่าเลย",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"โทรยืนยันว่าทีวีอีกเครื่องแสดงตัวเลขเดียวกัน",
 "Se forem diferentes, cancele":"ถ้าไม่ตรงกัน ให้ยกเลิก",
 "Outras casas":"บ้านอื่นๆ",

@@ -1,5 +1,10 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Älä häiritse elokuvan aikana: tavalliset ilmoitukset odottavat ja palaavat yhteenvetona (herätys, ovikello ja turvahälytykset näkyvät aina)",
+"Contar também como foram os consertos":"Kerro myös, miten korjaukset onnistuivat",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Vain television malli, mikä meni rikki ja mikä korjasi sen, kertomatta mistä kodista. Pyytää vahvistustasi ja näyttää listan siitä, mitä lähetetään.",
+"Contar também como foram os consertos?":"Kerrotaanko myös, miten korjaukset onnistuivat?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"Kerran päivässä, kertomatta mistä kodista: television malli, mikä meni rikki ja mikä korjasi sen. Se, mikä ei koskaan lähde, on kohdassa \"Miten se toimii\" samalla sivulla.",
+"Sim, contar":"Kyllä, kerro",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Varmista puhelimessa, että toinen televisio näyttää samat numerot",
 "Se forem diferentes, cancele":"Jos ne eroavat, peru",
 "Outras casas":"Muut kodit",

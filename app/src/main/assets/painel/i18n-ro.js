@@ -1,5 +1,10 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nu deranja în timpul filmelor: notificările obișnuite așteaptă și revin într-un rezumat (alarma, soneria și alertele de siguranță apar mereu)",
+"Contar também como foram os consertos":"Spune și cum au mers reparațiile",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Doar modelul televizorului, ce s-a stricat și ce a reparat, fără a spune din ce casă. Cere confirmarea ta, cu lista a ceea ce se trimite.",
+"Contar também como foram os consertos?":"Spui și cum au mers reparațiile?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"O dată pe zi, fără a spune din ce casă: modelul televizorului, ce s-a stricat și ce a reparat. Ce nu pleacă niciodată este la „Cum funcționează”, pe aceeași pagină.",
+"Sim, contar":"Da, spune",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"Confirmă la telefon că celălalt televizor arată aceleași cifre",
 "Se forem diferentes, cancele":"Dacă diferă, anulează",
 "Outras casas":"Alte case",

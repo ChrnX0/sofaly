@@ -1,5 +1,10 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"फ़िल्म के दौरान परेशान न करें: सामान्य सूचनाएँ रुकी रहती हैं और सारांश में लौटती हैं (अलार्म, डोरबेल और सुरक्षा अलर्ट हमेशा दिखते हैं)",
+"Contar também como foram os consertos":"मरम्मत कैसी रही, यह भी बताएँ",
+"Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"सिर्फ़ टीवी का मॉडल, क्या ख़राब हुआ और किससे ठीक हुआ, यह बताए बिना कि कौन-सा घर है। यह आपकी पुष्टि माँगता है, और जो भेजा जाता है उसकी सूची दिखाता है।",
+"Contar também como foram os consertos?":"क्या मरम्मत कैसी रही, यह भी बताएँ?",
+"Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"दिन में एक बार, यह बताए बिना कि कौन-सा घर है: टीवी का मॉडल, क्या ख़राब हुआ और किससे ठीक हुआ। जो कभी बाहर नहीं जाता, वह इसी पेज पर \"यह कैसे काम करता है\" में है।",
+"Sim, contar":"हाँ, बताएँ",
 "Confira pelo telefone se a outra TV mostra os mesmos números":"फ़ोन पर पक्का करें कि दूसरे टीवी पर वही अंक दिख रहे हैं",
 "Se forem diferentes, cancele":"अलग हों तो रद्द करें।",
 "Outras casas":"दूसरे घर",
