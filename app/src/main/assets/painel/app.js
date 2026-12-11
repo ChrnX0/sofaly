@@ -498,6 +498,7 @@ let modalAtual = 0;   // cada confirmar() ganha um número: resposta atrasada de
 function confirmar(titulo, texto, rotuloOk, fazer, perigo = true) {
   fecharModalAberto();
   const meu = ++modalAtual;
+  const origem = document.activeElement;   // para devolver o foco a quem abriu (WCAG 2.4.3)
   return new Promise((resolve) => {
     $('tituloModal').textContent = titulo;
     $('textoModal').textContent = texto;
@@ -519,10 +520,27 @@ function confirmar(titulo, texto, rotuloOk, fazer, perigo = true) {
       $('modal').hidden = true;
       $('formModal').onsubmit = null;
       $('btnCancelarModal').onclick = null;
+      $('modal').onkeydown = null;
+      if (origem && origem.isConnected && typeof origem.focus === 'function') origem.focus();
       resolve(resultado);
     };
     fecharModalAberto = () => fechar(null);
     $('btnCancelarModal').onclick = () => fechar(null);
+    // Teclado: Esc cancela (menos com o pedido em andamento) e o Tab fica preso no quadro (aria-modal não prende sozinho).
+    $('modal').onkeydown = (ev) => {
+      if (ev.key === 'Escape') {
+        if (!$('btnCancelarModal').disabled) { ev.preventDefault(); fechar(null); }
+        return;
+      }
+      if (ev.key !== 'Tab') return;
+      const itens = [...$('formModal').querySelectorAll('input, button')]
+        .filter((e) => !e.disabled && !e.hidden && e.offsetParent !== null);
+      if (!itens.length) { ev.preventDefault(); return; }
+      const primeiro = itens[0], ultimo = itens[itens.length - 1];
+      if (!$('modal').contains(document.activeElement)) { ev.preventDefault(); primeiro.focus(); }
+      else if (ev.shiftKey && document.activeElement === primeiro) { ev.preventDefault(); ultimo.focus(); }
+      else if (!ev.shiftKey && document.activeElement === ultimo) { ev.preventDefault(); primeiro.focus(); }
+    };
     $('formModal').onsubmit = async (ev) => {
       ev.preventDefault();
       if (meu !== modalAtual) return;
