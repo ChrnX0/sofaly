@@ -174,6 +174,18 @@ class ExtrasActivity : Activity() {
             { otaSemDono()?.second }) {
             aviso(otaSemDono()?.second ?: if (ExtrasDO.atualizacaoPendente(this) != null) getString(R.string.extras_ota_pendente) else getString(R.string.extras_ota_nenhuma))
         }
+        // Vieses fase 2, proposta Forte (11/12/2026): nas Configurações estas linhas levam ao celular (QR no cartão do
+        // painel); a tela da TV continua aqui, para quem não usa o painel ou prefere o controle.
+        secao(R.string.cfg2_sec_celular)
+        linha({ getString(R.string.bkn_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP)) }
+        linha({ getString(R.string.cuidar_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.CARE_FROM_AFAR)) }
+        linha({ getString(R.string.plg_titulo) }) {
+            // Como na linha das Configurações: com PIN, ele vem antes da lista de plugins.
+            val abrir = { startActivity(Intent(this, PluginsActivity::class.java)) }
+            if (PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(R.string.cl_pin_parental)) { if (it) abrir() } else abrir()
+        }
+        linha({ getString(R.string.ad_titulo) }) { startActivity(Intent(this, AddonsActivity::class.java)) }
+        linha({ getString(R.string.sv_linha) }) { startActivity(Intent(this, ServicosFilmesActivity::class.java)) }
     }
 
     /** Sem o Device Owner: o título da janela de atualização e o aviso de que ela precisa do dono; com ele, null. */

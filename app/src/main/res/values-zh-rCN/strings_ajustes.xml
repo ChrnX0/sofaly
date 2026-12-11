@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">网络、工具、预装应用、权限和 Shell。很少需要</string>
     <string name="cfg2_sec_visitas">访客</string>
     <string name="cfg2_sec_celular">从手机</string>
+    <string name="cfg_no_celular">在手机上设置</string>
     <string name="cfg2_sec_ferramentas">工具</string>
     <string name="cfg2_sec_ocultos_sistema">Sofaly 隐藏的系统应用</string>
     <string name="cfg2_apps_visita_det">选择访客模式开启时要隐藏的应用</string>

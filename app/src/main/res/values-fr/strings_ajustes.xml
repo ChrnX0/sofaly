@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">Réseau, outils, apps d’usine, autorisations et shell. Rarement nécessaire</string>
     <string name="cfg2_sec_visitas">Invités</string>
     <string name="cfg2_sec_celular">Depuis le téléphone</string>
+    <string name="cfg_no_celular">Régler sur le téléphone</string>
     <string name="cfg2_sec_ferramentas">Outils</string>
     <string name="cfg2_sec_ocultos_sistema">Apps système masquées par Sofaly</string>
     <string name="cfg2_apps_visita_det">Choisissez quelles apps disparaissent en mode invité</string>

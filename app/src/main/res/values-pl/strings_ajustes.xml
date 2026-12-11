@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">Sieć, narzędzia, aplikacje fabryczne, uprawnienia i powłoka. Rzadko potrzebne</string>
     <string name="cfg2_sec_visitas">Goście</string>
     <string name="cfg2_sec_celular">Z telefonu</string>
+    <string name="cfg_no_celular">Ustaw w telefonie</string>
     <string name="cfg2_sec_ferramentas">Narzędzia</string>
     <string name="cfg2_sec_ocultos_sistema">Aplikacje systemowe ukryte przez Sofaly</string>
     <string name="cfg2_apps_visita_det">Wybierz, które aplikacje znikają w trybie gościa</string>

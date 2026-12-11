@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">Rete, strumenti, app di fabbrica, permessi e shell. Raramente necessario</string>
     <string name="cfg2_sec_visitas">Ospiti</string>
     <string name="cfg2_sec_celular">Dal telefono</string>
+    <string name="cfg_no_celular">Imposta dal telefono</string>
     <string name="cfg2_sec_ferramentas">Strumenti</string>
     <string name="cfg2_sec_ocultos_sistema">App di sistema nascoste da Sofaly</string>
     <string name="cfg2_apps_visita_det">Scegli quali app spariscono quando la modalità ospiti è attiva</string>

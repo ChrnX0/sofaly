@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.*
 import android.content.Intent
 import android.widget.FrameLayout
@@ -50,8 +51,9 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     }, lp())
     // Cuidar de longe (ideias 77-79, 15/11/2026): pedido de ajuda, lembrete com aviso, TV que não ligou. Desligado de fábrica.
     secao(c, getString(R.string.cuidar_titulo))
-    c.addView(linha(getString(R.string.cuidar_titulo), getString(
-        if (CuidarDeLonge.consentido(CuidarDeLongeTv.config(this))) R.string.cuidar_cfg_ligado else R.string.cuidar_cfg_det), seta = true) {
+    // Vieses fase 2 (11/12/2026): lembretes e contatos se ajustam no celular; o "sim" de quem mora segue na TV (painel: "Perguntar na TV").
+    c.addView(linhaCelular(getString(R.string.cuidar_titulo), getString(
+        if (CuidarDeLonge.consentido(CuidarDeLongeTv.config(this))) R.string.cuidar_cfg_ligado else R.string.cuidar_cfg_det), DestinoPainel.CUIDAR) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.CARE_FROM_AFAR))
     }, lp())

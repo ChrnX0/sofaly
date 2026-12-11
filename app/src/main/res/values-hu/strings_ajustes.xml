@@ -38,6 +38,7 @@
     <string name="cfg2_aba_avancado_det">Hálózat, eszközök, gyári alkalmazások, engedélyek és shell. Ritkán kell.</string>
     <string name="cfg2_sec_visitas">Vendégek</string>
     <string name="cfg2_sec_celular">A telefonjáról</string>
+    <string name="cfg_no_celular">Beállítás telefonon</string>
     <string name="cfg2_sec_ferramentas">Eszközök</string>
     <string name="cfg2_sec_ocultos_sistema">A Sofaly által elrejtett rendszeralkalmazások</string>
     <string name="cfg2_apps_visita_det">Válassza ki, mely alkalmazások tűnjenek el, amíg a vendég mód be van kapcsolva</string>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.recreateOnce
 
 import android.content.Intent
@@ -37,7 +38,8 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
         startActivity(Intent(this, VindoDoProjectivyActivity::class.java))
     }, lp())
     // Plugins (degrau 3, PluginsTv): cartões de outros apps na linha Assistir. Ligar um plugin pede o PIN parental.
-    c.addView(linha(getString(R.string.plg_titulo), getString(R.string.wp_cfg_det), seta = true) {
+    // Vieses fase 2 (11/12/2026): com o painel ligado, no celular (o painel já pede o PIN para entrar).
+    c.addView(linhaCelular(getString(R.string.plg_titulo), getString(R.string.wp_cfg_det), DestinoPainel.PLUGINS) {
         // Título padrão ("PIN do controle parental"): só "Plugins" sobre um campo vazio não dizia o que digitar (Sala, 17/11).
         pedirPinParental {
             reconstruirAoVoltar = true

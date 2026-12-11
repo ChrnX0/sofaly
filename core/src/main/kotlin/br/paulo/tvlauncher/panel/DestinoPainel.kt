@@ -14,7 +14,12 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     MURAL("energia", "cartaoMural"),
     CUIDAR("familia", "cartaoCuidar"),   // Cuidar de longe (15/11/2026): lembretes e quem recebe
     FOTOS("energia", "cartaoFotosDoProtetorDeTela"),
-    ROTEADOR("avancado", "cartaoRoteadorUniFi");
+    ROTEADOR("avancado", "cartaoRoteadorUniFi"),
+    // Vieses fase 2, proposta Forte (11/12/2026): telas de muitas escolhas viram "Ajustar no celular" (QR até o cartão).
+    BACKUP("sistema", "cartaoBackupNoturnoCifrado"),
+    PLUGINS("telainicial", "cartaoPlugins"),
+    ADDONS("tvfilmes", "cartaoAddons"),
+    SERVICOS("tvfilmes", "cartaoServicos");
 
     /** O pedaço `ir=` do endereço: "extras.cartaoCasa" ou só "fotos". */
     val ir: String get() = if (cartao.isEmpty()) aba else "$aba.$cartao"

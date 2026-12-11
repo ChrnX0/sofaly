@@ -34,6 +34,7 @@
     <string name="cfg2_aba_avancado_det">네트워크, 도구, 기본 앱, 권한, 셸. 거의 필요 없음</string>
     <string name="cfg2_sec_visitas">게스트</string>
     <string name="cfg2_sec_celular">휴대폰에서</string>
+    <string name="cfg_no_celular">휴대폰에서 설정</string>
     <string name="cfg2_sec_ferramentas">도구</string>
     <string name="cfg2_sec_ocultos_sistema">Sofaly가 숨긴 시스템 앱</string>
     <string name="cfg2_apps_visita_det">게스트 모드가 켜져 있을 때 사라질 앱 선택</string>

@@ -38,6 +38,7 @@
     <string name="cfg2_aba_avancado_det">Verkko, työkalut, tehdassovellukset, käyttöoikeudet ja komentotulkki. Tarvitaan harvoin.</string>
     <string name="cfg2_sec_visitas">Vieraat</string>
     <string name="cfg2_sec_celular">Puhelimestasi</string>
+    <string name="cfg_no_celular">Säädä puhelimella</string>
     <string name="cfg2_sec_ferramentas">Työkalut</string>
     <string name="cfg2_sec_ocultos_sistema">Sofalyn piilottamat järjestelmäsovellukset</string>
     <string name="cfg2_apps_visita_det">Valitse, mitkä sovellukset katoavat vierastilan ollessa päällä</string>
