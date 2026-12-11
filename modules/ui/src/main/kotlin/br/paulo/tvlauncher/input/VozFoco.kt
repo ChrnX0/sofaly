@@ -51,6 +51,8 @@ object VozFoco {
     // onInit chegou em ~6 s, mas a 1ª fala só saiu ~21 s depois (o Google carrega a voz na 1ª síntese); enquanto a voz
     // está fria, a frase que tem gravação toca dela, como com o motor fechado. Escrita na thread do motor.
     @Volatile private var aquecida = false
+    // O aquecimento sem som já foi pedido a este motor (um por motor: falas seguidas não enfileiram outro).
+    private var aquecerPedido = false
     // Fraca também: a fala pendente segura a tela (e a Activity) até rodar.
     private var pendente: WeakReference<Runnable>? = null
 
@@ -213,6 +215,8 @@ object VozFoco {
      * uma fala de verdade que chegar no meio passa na frente (QUEUE_FLUSH em [falar]).
      */
     private fun aquecer(tts: TextToSpeech, c: Context) {
+        if (aquecerPedido) return
+        aquecerPedido = true
         val arquivo = File(c.cacheDir, "voz-aquecer.wav")
         runCatching { tts.synthesizeToFile("Sofaly", null, arquivo, "aquecer") }
     }
@@ -242,7 +246,13 @@ object VozFoco {
         if (pronta && !aquecida) {
             // Motor aberto, voz ainda carregando: a gravação toca na hora; sem gravação, o motor fala quando puder.
             val guardada = c?.let { SpokenPhraseCache.find(it, SpokenPhraseCache.keyFor(it, frase)) }
-            if (guardada != null) { naFila = null; tocarGuardada(guardada); return }
+            if (guardada != null) {
+                naFila = null; tocarGuardada(guardada)
+                // A gravação não esquenta o motor: sem isto, a frase que chegou com o motor abrindo tocava da gravação, o
+                // aquecimento do onInit não rodava e a 1ª frase SEM gravação esperava a voz carregar inteira (~21 s).
+                voz?.let { v -> c?.let { aquecer(v, it) } }
+                return
+            }
         }
         if (!pronta) {
             // Motor ainda abrindo (no boot, ~30 s): a mesma frase já dita antes toca da gravação, sem esperar por ele.
@@ -344,7 +354,7 @@ object VozFoco {
         if (ultimaReligada != 0L && ClockAge.elapsed(ultimaReligada, agora) < RELIGAR_INTERVALO_MS) return
         ultimaReligada = agora
         runCatching { voz?.shutdown() }
-        voz = null; pronta = false; aquecida = false
+        voz = null; pronta = false; aquecida = false; aquecerPedido = false
         naFila = frase
         ligar(c)
     }
@@ -363,6 +373,6 @@ object VozFoco {
         cancelarAbertura()
         ultimaReligada = 0L
         pararClipe()
-        voz?.shutdown(); voz = null; pronta = false; aquecida = false
+        voz?.shutdown(); voz = null; pronta = false; aquecida = false; aquecerPedido = false
     }
 }
