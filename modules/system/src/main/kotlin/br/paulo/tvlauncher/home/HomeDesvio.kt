@@ -133,11 +133,21 @@ object HomeDesvio {
         return janelas.firstOrNull { it.app }?.titulo to true
     }
 
-    fun frentePeloTitulo(tituloAtivo: String?, rotuloHomeDele: String?, rotuloNosso: String?): String? {
+    /**
+     * [pacoteNosso]: o que devolver quando o título é o NOSSO rótulo. Boot da Sala (10/12/2026, v495361): a janela ativa
+     * já era a nossa ("Sofaly"), o título devolvia nada, a conferência caía nos eventos de uso (atrasados, ainda diziam
+     * launcherx) e trocava sem motivo: a HOME pausava e retomava e a 1ª fala tocava duas vezes. Rótulos iguais: nada.
+     */
+    fun frentePeloTitulo(tituloAtivo: String?, rotuloHomeDele: String?, rotuloNosso: String?, pacoteNosso: String? = null): String? {
         val t = tituloAtivo?.trim().orEmpty()
         val dele = rotuloHomeDele?.trim().orEmpty()
-        if (t.isEmpty() || dele.isEmpty() || dele == rotuloNosso?.trim()) return null
-        return if (t == dele) Home.LAUNCHERX else null
+        val nosso = rotuloNosso?.trim().orEmpty()
+        if (t.isEmpty() || dele.isEmpty() || dele == nosso) return null
+        return when (t) {
+            dele -> Home.LAUNCHERX
+            nosso -> pacoteNosso
+            else -> null
+        }
     }
 
     fun depoisDeAtualizar(servicoLigado: Boolean, naFrente: String?, tentativa: Int): AposAtualizar = when {

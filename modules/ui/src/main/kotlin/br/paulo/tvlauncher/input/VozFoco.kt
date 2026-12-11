@@ -40,6 +40,10 @@ object VozFoco {
     private const val ABRIR_DEPOIS_MS = 2_000L
     // Religar o motor morto no máximo uma vez nesse intervalo: speak também dá ERROR por outros motivos e não pode virar laço.
     private const val RELIGAR_INTERVALO_MS = 10_000L
+    // A mesma frase pedida de novo dentro disto não fala outra vez. Boot da Sala (10/12/2026, v495361): a gravação tocou
+    // duas vezes em 0,34 s, porque dois caminhos (o ouvinte de foco e a cruz da HOME) pediram a mesma frase com a thread
+    // da tela ocupada, e a 2ª parava a 1ª e recomeçava. Andar para outro item e voltar muda a frase no meio: fala de novo.
+    private const val REPETIDA_MS = 1_500L
     // Vazamento corrigido (20/11/2026): antes era um WeakHashMap<tela, ouvinte>, mas o ouvinte (o valor) segura a
     // própria tela (a chave), e aí o mapa nunca soltava nenhuma: cada tela aberta com a leitura ligada ficava presa na
     // memória para sempre. Agora o ouvinte mora na própria tela (uma etiqueta da view) e aqui só fica uma referência
@@ -67,6 +71,9 @@ object VozFoco {
     private var abrirAgendado: Runnable? = null
     private var abrirNo: Handler? = null
     private var ultimaReligada = 0L
+    // A última frase pedida por quem usa (foco, cruz, chave) e quando: ver [REPETIDA_MS].
+    private var ultimaFrase: String? = null
+    private var ultimaFraseEm = 0L
     // Gravação de uma frase já dita, tocando enquanto o motor de voz abre (boot): ver [SpokenPhraseCache].
     private var clipe: MediaPlayer? = null
     // Cada pedido de tocar ganha um número; parar ou pedir outra frase invalida o que ainda está abrindo na fila.
@@ -110,7 +117,7 @@ object VozFoco {
         val ouvinte = ViewTreeObserver.OnGlobalFocusChangeListener { _, novo ->
             if (novo == null || !Extras.ligado(app, Extras.Chave.LER_FOCO)) return@OnGlobalFocusChangeListener
             pendente?.get()?.let { raiz.removeCallbacks(it) }
-            val r = Runnable { if (novo.isFocused) falar(textoDe(novo)) }
+            val r = Runnable { if (novo.isFocused) pedir(textoDe(novo)) }
             pendente = WeakReference(r)
             raiz.postDelayed(r, ESPERA_MS)
         }
@@ -146,7 +153,7 @@ object VozFoco {
             if (!Extras.ligado(app, Extras.Chave.LER_FOCO)) { soltar(); return@OnSharedPreferenceChangeListener }
             if (a == null) return@OnSharedPreferenceChangeListener
             aoRetomar(a)
-            a.window?.decorView?.findFocus()?.let { falar(textoDe(it)) }
+            a.window?.decorView?.findFocus()?.let { pedir(textoDe(it)) }
         }
         ouvinteChave = o; ouvinteApp = WeakReference(app)
         Extras.ouvir(app, o)
@@ -161,7 +168,7 @@ object VozFoco {
         if (!v.isFocused || !Extras.ligado(v.context, Extras.Chave.LER_FOCO)) return
         val raiz = v.rootView ?: return
         pendente?.get()?.let { raiz.removeCallbacks(it) }
-        val r = Runnable { if (v.isFocused) falar(textoDe(v)) }
+        val r = Runnable { if (v.isFocused) pedir(textoDe(v)) }
         pendente = WeakReference(r)
         raiz.postDelayed(r, ESPERA_MS)
     }
@@ -234,6 +241,18 @@ object VozFoco {
                 }
             }
         }
+    }
+
+    /**
+     * Uma frase pedida de fora (foco, cruz, chave). A mesma frase de novo em menos de [REPETIDA_MS] não fala outra vez;
+     * as chamadas de dentro (fila ao abrir o motor, religar) vão direto a [falar] e não passam por aqui.
+     */
+    private fun pedir(frase: String) {
+        if (frase.isEmpty()) return
+        val agora = SystemClock.elapsedRealtime()
+        if (frase == ultimaFrase && ClockAge.elapsed(ultimaFraseEm, agora) < REPETIDA_MS) return
+        ultimaFrase = frase; ultimaFraseEm = agora
+        falar(frase)
     }
 
     private fun falar(frase: String) {
@@ -362,6 +381,7 @@ object VozFoco {
         naFila = null
         cancelarAbertura()
         ultimaReligada = 0L
+        ultimaFrase = null; ultimaFraseEm = 0L
         pararClipe()
         voz?.shutdown(); voz = null; pronta = false; aquecida = false
     }
