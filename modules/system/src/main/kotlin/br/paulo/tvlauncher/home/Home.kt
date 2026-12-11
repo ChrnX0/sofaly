@@ -224,7 +224,7 @@ object Home {
         }
         val (titulo, doTopo) = HomeDesvio.tituloDaFrente(janelas)
         val nosso = ctx.applicationInfo.loadLabel(pm).toString()
-        HomeDesvio.frentePeloTitulo(titulo, rotulo, nosso).also { r ->
+        HomeDesvio.frentePeloTitulo(titulo, rotulo, nosso, ctx.packageName).also { r ->
             tituloDoTopo = r != null && doTopo
             // Reboot da v491429 (TV dormindo antes): o título não acertou e não se sabe por quê; registra o que havia.
             if (r == null) Log.i(TAG, "frente pelo título: nada; janelas=" + janelas.joinToString { "${if (it.ativa) "A" else "-"}${if (it.app) "app" else "outra"}:${it.titulo}" })

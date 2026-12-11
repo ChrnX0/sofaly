@@ -422,12 +422,16 @@ class HomeCruz(ctx: Context, private val fonte: Typeface, private val fonteForte
         val linhas = CruzLogica.partes(i.sub, CruzLogica.tirarDoItem(i.situacao)).let { listOf(it.principal) + it.detalhes }.filter { it.isNotEmpty() }.joinToString("\n")
         val rotulo = listOf(c.nome, i.nome, i.situacao?.let { it.rotulo + " " + it.texto }.orEmpty(), linhas, posicaoNaFila(c)).filter { it.isNotEmpty() }.joinToString(", ")
         rotuloAtual = rotulo
-        if (!falar || !isFocused || leitor?.isEnabled != true) { rotulos[vivo] = rotulo; return }
+        if (!falar || !isFocused) { rotulos[vivo] = rotulo; return }
+        // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz. Antes só com um leitor de tela ligado, e no boot
+        // da Sala (10/12/2026, v495361) o nosso serviço de acessibilidade só liga ~23 s depois do processo (o Android
+        // ignora serviço que não roda antes do desbloqueio): a HOME ficava muda até lá. A voz do LER_FOCO é nossa.
+        br.paulo.tvlauncher.input.VozFoco.anunciar(this)
+        if (leitor?.isEnabled != true) { rotulos[vivo] = rotulo; return }
         val novo = if (vivo == ID_A) ID_B else ID_A
         rotulos[novo] = rotulo
         vivo = novo
         focarNoLeitor(novo)
-        br.paulo.tvlauncher.input.VozFoco.anunciar(this)   // LER_FOCO: o foco não sai da cruz, então ela mesma avisa a voz
     }
 
     private val leitor: AccessibilityManager? = ctx.getSystemService(AccessibilityManager::class.java)
