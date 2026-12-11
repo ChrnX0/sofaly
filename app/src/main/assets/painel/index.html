@@ -743,13 +743,22 @@
       </div>
       <div id="cartaoFamilia" class="cartao">
         <h2>Família</h2>
-        <p class="aviso">Ligar ou desligar estas opções pede o PIN. Os canais e as categorias se escolhem na TV
-          (Configurações &gt; Família).</p>
+        <p class="aviso">Ligar ou desligar estas opções pede o PIN.</p>
         <label><input id="cfgParental" type="checkbox"> Controle parental <span id="cfgParentalDet" class="aviso-curto"></span></label>
         <label><input id="cfgInfantil" type="checkbox"> Modo infantil <span id="cfgInfantilDet" class="aviso-curto"></span></label>
         <label class="linha-valor"><span class="nome">No modo infantil, filmes e séries até</span><select id="cfgIdadeInfantil" aria-label="Idade máxima no modo infantil">
           <option value="-1">só as categorias infantis</option><option value="0">Livre</option><option value="10">10 anos</option>
           <option value="12">12 anos</option><option value="14">14 anos</option><option value="16">16 anos</option></select></label>
+        <details class="mais-opcoes" id="detBloqueio">
+          <summary>Escolher canais bloqueados</summary>
+          <p class="aviso">Por canal ou por categoria inteira</p>
+          <h3>Categorias</h3>
+          <div id="listaBloqueio" class="lista-registro lista-canais"></div>
+          <h3>Categorias infantis</h3>
+          <p class="aviso">Valem para TV ao vivo, Filmes e Séries</p>
+          <div id="listaInfantis" class="lista-registro lista-canais"></div>
+          <p id="statusBloqueio" class="aviso" hidden></p>
+        </details>
         <label data-atalho="config:visita"><input id="cfgVisita" type="checkbox"> Modo visita (esconde perfil, agenda e os apps marcados)</label>
         <p class="aviso">PIN das crianças: <strong id="cfgPinFamiliaEstado"></strong>
           <button type="button" class="link" id="btnApagarPinFamilia" hidden>apagar</button></p>
