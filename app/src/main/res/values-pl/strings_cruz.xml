@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Gra</string>
     <string name="cruz_icones">Ikony ekranu głównego</string>
     <string name="cruz_icones_det">Styl ikon kategorii i pozycji</string>
+    <string name="cruz_cores">Kolory ikon</string>
+    <string name="cruz_cores_det">Każdy świat we własnym kolorze albo jeden kolor dla wszystkiego</string>
+    <string name="cruz_cores_sofaly">Kolory Sofaly</string>
+    <string name="cruz_cor_ambar">Bursztyn</string>
+    <string name="cruz_cor_turquesa">Turkus</string>
+    <string name="cruz_cor_violeta">Fiolet</string>
+    <string name="cruz_cor_verde">Zieleń</string>
+    <string name="cruz_cor_gelo">Lód</string>
     <string name="cruz_objeto">Obiekt</string>
     <string name="cruz_simbolo">Symbol</string>
     <string name="cruz_duotom">Dwukolorowy</string>

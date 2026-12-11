@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Játék</string>
     <string name="cruz_icones">Kezdőképernyő ikonjai</string>
     <string name="cruz_icones_det">A kategória- és elemikonok rajzstílusa</string>
+    <string name="cruz_cores">Ikonszínek</string>
+    <string name="cruz_cores_det">Minden világ a saját színében, vagy egy szín mindenhez</string>
+    <string name="cruz_cores_sofaly">Sofaly színei</string>
+    <string name="cruz_cor_ambar">Borostyán</string>
+    <string name="cruz_cor_turquesa">Türkiz</string>
+    <string name="cruz_cor_violeta">Ibolya</string>
+    <string name="cruz_cor_verde">Zöld</string>
+    <string name="cruz_cor_gelo">Jég</string>
     <string name="cruz_objeto">Tárgy</string>
     <string name="cruz_simbolo">Szimbólum</string>
     <string name="cruz_duotom">Kéttónusú</string>

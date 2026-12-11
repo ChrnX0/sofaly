@@ -393,7 +393,14 @@ class IconeCruz(val tipo: Tipo, val estilo: Estilo = Estilo.OBJETO) : Drawable()
          * adultos (médios, nada saturado de brinquedo, nada rosado) que leem bem no fundo escuro. As categorias e seus
          * itens ficam na mesma família; dentro da coluna, cada item tem o seu tom.
          */
-        fun corLinha(t: Tipo): Int = when (t) {
+        /**
+         * "Cor única" (Aparência > Início > Cores dos ícones, 10/12/2026): quando a casa escolhe um tom só, todo ícone
+         * nosso e toda cor de mundo usam ele; null = "Cores do Sofaly", cada mundo com a sua (o padrão). Quem grava é
+         * [LayoutHome.aplicarCorIcones], antes de cada tela abrir.
+         */
+        @Volatile var corUnica: Int? = null
+
+        fun corLinha(t: Tipo): Int = corUnica ?: when (t) {
             Tipo.CONTINUAR -> DesignTokens.WORLD_CONTINUE      // âmbar
             Tipo.ASSISTIR, Tipo.TV -> DesignTokens.WORLD_WATCH   // a família quente da marca
             Tipo.SERIES -> 0xFFF59E5B.toInt()         // laranja claro

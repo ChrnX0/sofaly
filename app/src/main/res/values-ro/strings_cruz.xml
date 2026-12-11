@@ -16,6 +16,14 @@
     <string name="cruz_jogo">Joc</string>
     <string name="cruz_icones">Pictogramele ecranului principal</string>
     <string name="cruz_icones_det">Stilul de desen al pictogramelor de categorii și elemente</string>
+    <string name="cruz_cores">Culorile pictogramelor</string>
+    <string name="cruz_cores_det">Fiecare lume cu culoarea ei sau o singură culoare pentru tot</string>
+    <string name="cruz_cores_sofaly">Culorile Sofaly</string>
+    <string name="cruz_cor_ambar">Chihlimbar</string>
+    <string name="cruz_cor_turquesa">Turcoaz</string>
+    <string name="cruz_cor_violeta">Mov</string>
+    <string name="cruz_cor_verde">Verde</string>
+    <string name="cruz_cor_gelo">Gheață</string>
     <string name="cruz_objeto">Obiect</string>
     <string name="cruz_simbolo">Simbol</string>
     <string name="cruz_duotom">Bicolor</string>
