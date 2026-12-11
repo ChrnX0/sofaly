@@ -1829,6 +1829,12 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .mais-opcoes > summary { min-height: 44px; display: flex; align-items: center; margin-top: 0; font-size: 15px; }
 .mais-opcoes[open] > summary { color: var(--texto); }
 
+/* Bloqueio de canais e categorias infantis (PanelParental): lista que rola, cada item é um botão de 44 px que liga e desliga */
+.lista-canais { max-height: 360px; overflow-y: auto; }
+.linha-canal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 4px 0; }
+.alternar { min-height: 44px; flex: 1 1 220px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; overflow-wrap: anywhere; }
+.linha-canal > .link { min-height: 44px; }
+.canais-da-categoria { flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; padding-left: 16px; max-height: 260px; overflow-y: auto; }
 /* DNS privado (PanelDns): uma linha por servidor, botões com alvo de toque de 44 px */
 .linha-dns { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
 .linha-dns > button:first-child { min-height: 44px; flex: 1 1 220px; text-align: left; overflow-wrap: anywhere; }
