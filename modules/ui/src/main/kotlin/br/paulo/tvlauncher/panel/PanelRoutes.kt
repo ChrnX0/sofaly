@@ -439,6 +439,11 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         }
         "/api/dns/test" -> if (req.metodo == "POST") return dnsTestar()
         "/api/dns/remove" -> if (req.metodo == "POST") return dnsRemover(req, token, ip)
+        "/api/routines" -> when (req.metodo) {
+            "GET" -> return json(200, rotinasEstado())
+            "POST" -> return rotinasSalvar(req, token, ip)
+        }
+        "/api/routines/delete" -> if (req.metodo == "POST") return rotinasApagar(req, token, ip)
         "/api/houses" -> if (req.metodo == "GET") return housesState()
         "/api/houses/code" -> if (req.metodo == "POST") return housesCode(token, ip)
         "/api/houses/use" -> if (req.metodo == "POST") return housesUse(req, token, ip)

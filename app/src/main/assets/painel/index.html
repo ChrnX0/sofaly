@@ -1140,6 +1140,30 @@
         </form>
         <p id="statusCasa" class="aviso" hidden></p>
       </div>
+      <div class="cartao" id="cartaoRotinas">
+        <h2>Rotinas</h2>
+        <p class="aviso">Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.</p>
+        <div id="listaRotinas" class="lista-registro"></div>
+        <p id="rotinasVazio" class="aviso" hidden>Nenhuma rotina ainda.</p>
+        <button type="button" id="btnNovaRotina" class="botao-secundario">Nova rotina</button>
+        <form id="formRotina" class="form-rotina" autocomplete="off" hidden>
+          <div class="rotina-campo"><label for="rotHora">Hora</label><input id="rotHora" type="time" required></div>
+          <div class="rotina-campo"><span class="rotulo-campo" id="rotDiasRotulo">Dias</span>
+            <div id="rotDias" class="rotina-chips" role="group" aria-labelledby="rotDiasRotulo"></div>
+            <div id="rotAtalhos" class="rotina-chips"></div></div>
+          <div class="rotina-campo"><label for="rotAcao">Ação</label><select id="rotAcao"></select></div>
+          <div class="rotina-campo" id="rotCampoApp" hidden><label for="rotApp">App</label><select id="rotApp"></select></div>
+          <div class="rotina-campo" id="rotCampoCena" hidden><label for="rotCena">Cena</label><select id="rotCena"></select></div>
+          <div class="rotina-campo" id="rotCampoOcioso" hidden><label for="rotOcioso">Desligar</label><select id="rotOcioso"></select></div>
+          <label class="rotina-ativa"><input id="rotAtiva" type="checkbox" checked> Ativa</label>
+          <div class="cena-linha">
+            <button type="submit" class="botao-primario">Salvar</button>
+            <button type="button" id="btnCancelarRotina" class="botao-secundario">Cancelar</button>
+          </div>
+          <p id="statusRotinaForm" class="aviso" hidden></p>
+        </form>
+        <p id="statusRotinas" class="aviso" hidden></p>
+      </div>
       <div class="cartao" id="cartaoCenas">
         <h2>Cenas por link</h2>
         <p class="aviso">Uma cena junta várias ações. Cada uma ganha um link secreto para os Atalhos do iPhone ou o Home Assistant (POST).
@@ -1932,6 +1956,7 @@
   <script defer src="extras.js"></script>
   <script defer src="ideias.js"></script>
   <script defer src="cuidar.js"></script>
+  <script defer src="rotinas.js"></script>
   <script defer src="ia.js"></script>
   <script defer src="ui.js"></script>
   <script defer src="busca.js"></script>
