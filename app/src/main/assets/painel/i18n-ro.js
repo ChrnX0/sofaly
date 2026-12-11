@@ -1,5 +1,11 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nu deranja în timpul filmelor: notificările obișnuite așteaptă și revin într-un rezumat (alarma, soneria și alertele de siguranță apar mereu)",
+"Alertas oficiais de tempo":"Avertizări meteo oficiale",
+"Sons ao navegar":"Sunete la mișcare",
+"Legenda com fundo preto":"Subtitrări cu fundal negru",
+"Legenda amarela":"Subtitrări galbene",
+"Volume parecido entre canais":"Volum uniform între canale",
+"Voz mais clara":"Voci mai clare",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Alertă sonerie: arată camera peste ce rulează când sună soneria (necesită Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Alertă persoană necunoscută: arată camera peste ce rulează când vede un străin (necesită Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Alertă alarmă acasă: arată o notificare peste ce rulează când se declanșează alarma (necesită Home Assistant)",

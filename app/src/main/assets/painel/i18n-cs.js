@@ -1,5 +1,11 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nerušit během filmu: běžná upozornění počkají a vrátí se v souhrnu (budík, zvonek a bezpečnostní upozornění se zobrazí vždy)",
+"Alertas oficiais de tempo":"Oficiální výstrahy před počasím",
+"Sons ao navegar":"Zvuky při pohybu",
+"Legenda com fundo preto":"Titulky s černým pozadím",
+"Legenda amarela":"Žluté titulky",
+"Volume parecido entre canais":"Vyrovnaná hlasitost mezi kanály",
+"Voz mais clara":"Zřetelnější hlasy",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Upozornění na zvonek: ukáže kameru přes to, co běží, když někdo zazvoní (vyžaduje Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Upozornění na neznámou osobu: ukáže kameru přes to, co běží, když zaznamená cizího člověka (vyžaduje Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Upozornění na alarm domu: ukáže oznámení přes to, co běží, když se spustí alarm (vyžaduje Home Assistant)",

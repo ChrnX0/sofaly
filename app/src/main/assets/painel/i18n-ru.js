@@ -1,5 +1,11 @@
 // Painel em ru (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не беспокоить во время фильмов: обычные уведомления ждут и возвращаются сводкой (будильник, дверной звонок и оповещения безопасности показываются всегда)",
+"Alertas oficiais de tempo":"Официальные погодные предупреждения",
+"Sons ao navegar":"Звуки при навигации",
+"Legenda com fundo preto":"Субтитры на чёрном фоне",
+"Legenda amarela":"Жёлтые субтитры",
+"Volume parecido entre canais":"Одинаковая громкость каналов",
+"Voz mais clara":"Чёткие голоса",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Оповещение о звонке: показывает камеру поверх того, что идёт на экране, когда звонят в дверь (нужен Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Оповещение о незнакомце: показывает камеру поверх того, что идёт на экране, когда она видит чужого (нужен Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Оповещение о сигнализации: показывает уведомление поверх того, что идёт на экране, когда срабатывает сигнализация (нужен Home Assistant)",
