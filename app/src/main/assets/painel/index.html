@@ -909,6 +909,13 @@
         <label><input id="cfgIlhaClima" type="checkbox"> Mudança do tempo no descanso (chuva começando ou parando nas próximas 3 horas)</label>
         <label><input id="cfgIlhaContagem" type="checkbox"> Quanto falta no descanso (“em 25 min” na última hora antes de um compromisso)</label>
         <label><input id="cfgIlhaAmanha" type="checkbox"> Compromisso de amanhã no descanso (à noite, a partir das 18h)</label>
+        <details class="mais-opcoes">
+          <summary>Mais opções</summary>
+          <label class="linha-valor"><span class="nome">Rodar a faixa de baixo</span><select id="cfgRodarFaixa" aria-label="Rodar a faixa de baixo">
+            <option value="0">Desligado</option><option value="15">15 s</option><option value="30">30 s</option><option value="60">1 min</option></select></label>
+          <label class="linha-valor"><span class="nome">Som para dormir</span><select id="cfgSomDormir" aria-label="Som para dormir">
+            <option value="0">Desligado</option><option value="1">Ruído branco</option><option value="2">Ruído rosa</option><option value="3">Ruído marrom</option></select></label>
+        </details>
       </div>
       <div id="cartaoDesligar" class="cartao">
                 <h2>Desligar sozinha</h2>
@@ -918,6 +925,11 @@
                   <select id="autoDesligar" aria-label="Desligar sozinha depois de"></select>
                 </div>
                 <p id="statusDesligar" class="aviso-curto"></p>
+                <details class="mais-opcoes">
+                  <summary>Mais opções</summary>
+                  <label class="linha-valor"><span class="nome">Consumo da TV</span><span><input id="cfgEnergiaWatts" type="number" min="0" max="2000" step="1" aria-label="Consumo da TV"> W</span></label>
+                  <label class="linha-valor"><span class="nome">Preço da energia</span><span><input id="cfgEnergiaCentavos" type="number" min="0" max="9999" step="1" aria-label="Preço da energia"> ¢/kWh</span></label>
+                </details>
               </div>
       <!-- Noite da casa (caça 03/12/2026): a rota /api/extras/noite existia sem campo no painel. -->
       <div id="cartaoNoiteCasa" class="cartao">

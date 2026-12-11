@@ -1,5 +1,12 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не турбувати під час фільмів: звичайні сповіщення чекають і повертаються підсумком (будильник, дверний дзвінок і сповіщення безпеки показуються завжди)",
+"Rodar a faixa de baixo":"Змінювати нижню смугу",
+"Som para dormir":"Звук для сну",
+"Ruído branco":"Білий шум",
+"Ruído rosa":"Рожевий шум",
+"Ruído marrom":"Коричневий шум",
+"Consumo da TV":"Потужність ТБ",
+"Preço da energia":"Ціна електроенергії",
 "Mais opções":"Більше параметрів",
 "Arte do item em foco":"Зображення елемента у фокусі",
 "Ilha nos vídeos e no rádio":"Острів у відео та радіо",

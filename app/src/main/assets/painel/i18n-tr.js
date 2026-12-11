@@ -1,5 +1,12 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Film sırasında rahatsız etme: sıradan bildirimler bekler ve özet olarak geri gelir (alarm, kapı zili ve güvenlik uyarıları her zaman görünür)",
+"Rodar a faixa de baixo":"Alt şeridi döndür",
+"Som para dormir":"Uyku sesi",
+"Ruído branco":"Beyaz gürültü",
+"Ruído rosa":"Pembe gürültü",
+"Ruído marrom":"Kahverengi gürültü",
+"Consumo da TV":"TV’nin gücü",
+"Preço da energia":"Elektrik fiyatı",
 "Mais opções":"Diğer seçenekler",
 "Arte do item em foco":"Seçili öğenin görseli",
 "Ilha nos vídeos e no rádio":"Videolarda ve radyoda ada",

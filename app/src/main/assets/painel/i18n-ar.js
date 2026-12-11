@@ -1,5 +1,12 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"عدم الإزعاج أثناء الأفلام: الإشعارات العادية تنتظر وتعود في ملخص (المنبّه والجرس وتنبيهات الأمان تظهر دائمًا)",
+"Rodar a faixa de baixo":"تدوير الشريط السفلي",
+"Som para dormir":"صوت للنوم",
+"Ruído branco":"ضوضاء بيضاء",
+"Ruído rosa":"ضوضاء وردية",
+"Ruído marrom":"ضوضاء بنية",
+"Consumo da TV":"قدرة التلفاز",
+"Preço da energia":"سعر الكهرباء",
 "Mais opções":"خيارات أخرى",
 "Arte do item em foco":"صورة العنصر المحدد",
 "Ilha nos vídeos e no rádio":"الجزيرة في الفيديو والراديو",

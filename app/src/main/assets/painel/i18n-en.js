@@ -1,5 +1,12 @@
 // Painel em en (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Do not disturb during movies: regular notices wait and appear in a summary afterwards (alarm, doorbell and security alerts always appear)",
+"Rodar a faixa de baixo":"Rotate the bottom strip",
+"Som para dormir":"Sleep sound",
+"Ruído branco":"White noise",
+"Ruído rosa":"Pink noise",
+"Ruído marrom":"Brown noise",
+"Consumo da TV":"TV power",
+"Preço da energia":"Electricity price",
 "Mais opções":"More options",
 "Arte do item em foco":"Art of the item in focus",
 "Ilha nos vídeos e no rádio":"Island in videos and radio",

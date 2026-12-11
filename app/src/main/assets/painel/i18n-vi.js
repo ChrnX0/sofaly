@@ -1,5 +1,12 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
+"Rodar a faixa de baixo":"Xoay vòng dải dưới",
+"Som para dormir":"Âm thanh để ngủ",
+"Ruído branco":"Tiếng ồn trắng",
+"Ruído rosa":"Tiếng ồn hồng",
+"Ruído marrom":"Tiếng ồn nâu",
+"Consumo da TV":"Công suất TV",
+"Preço da energia":"Giá điện",
 "Mais opções":"Thêm tùy chọn",
 "Arte do item em foco":"Ảnh của mục đang chọn",
 "Ilha nos vídeos e no rádio":"Đảo trong video và radio",
