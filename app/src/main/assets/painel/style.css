@@ -1844,3 +1844,8 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .pular-conteudo { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); padding: 12px 20px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 12px; background: var(--acento); color: var(--acento-texto); font-weight: 700; text-decoration: none; }
 .pular-conteudo:focus { transform: none; }
 .conteudo:focus { outline: none; }
+
+/* Ajudar outras casas (Como funciona): as duas listas, o pacote de hoje e o botão de esquecer. */
+.titulo-ajuda { font-size: 15px; margin: 16px 0 4px; color: var(--texto-fraco); }
+.pacote-hoje { margin: 0 0 8px; padding: 12px; background: var(--afundado); border-radius: 8px; font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; }
