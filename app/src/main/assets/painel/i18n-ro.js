@@ -1,5 +1,16 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nu deranja în timpul filmelor: notificările obișnuite așteaptă și revin într-un rezumat (alarma, soneria și alertele de siguranță apar mereu)",
+"O que a Sofy sabe":"Ce știe Sofy",
+"O que ela aprendeu sobre esta casa.":"Ce a învățat despre această casă.",
+"Quando a TV fica em uso":"Când e folosit televizorul",
+"O normal da rede desta casa":"Rețeaua normală a casei",
+"Hábitos de cada pessoa":"Obiceiurile fiecăruia",
+"O dia normal desta casa":"Ziua normală a casei",
+"Regras que ela descobriu":"Reguli descoperite de ea",
+"Nada aprendido ainda":"Nimic învățat încă",
+"Esquecer tudo":"Uită tot",
+"A Sofy recomeça do zero":"Sofy o ia de la zero",
+"Esquecido. A Sofy recomeça a aprender.":"Uitat. Sofy învață din nou.",
 "Só se":"Doar dacă",
 "Alguém em casa":"Cineva este acasă",
 "Depois do pôr do sol":"După apus",
@@ -2526,6 +2537,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"eroare neașteptată",
 "Pular para o conteúdo":"Salt la conținut"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Ore din zi învățate: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "Semnale de rețea cu valoare normală: $1"],
+["^Perfis com hábitos: (\\d+)$", "Profiluri cu obiceiuri: $1"],
+["^Dias de histórico: (\\d+)$", "Zile de istoric: $1"],
+["^Regras conferindo as telas: (\\d+)$", "Reguli care verifică ecranele: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Dezinstalați $1 aplicație(i)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ascundeți $1 aplicație(i)?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Afișați $1 aplicație(i)?"],

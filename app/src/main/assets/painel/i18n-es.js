@@ -1,5 +1,16 @@
 // Painel em es (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"No molestar durante películas: los avisos comunes esperan y vuelven en un resumen (alarma, timbre y alertas de seguridad siempre aparecen)",
+"O que a Sofy sabe":"Lo que Sofy sabe",
+"O que ela aprendeu sobre esta casa.":"Lo que aprendió de esta casa.",
+"Quando a TV fica em uso":"Cuándo se usa la TV",
+"O normal da rede desta casa":"Lo normal de la red de esta casa",
+"Hábitos de cada pessoa":"Hábitos de cada persona",
+"O dia normal desta casa":"El día normal de esta casa",
+"Regras que ela descobriu":"Reglas que descubrió",
+"Nada aprendido ainda":"Nada aprendido aún",
+"Esquecer tudo":"Olvidar todo",
+"A Sofy recomeça do zero":"Sofy empieza de cero",
+"Esquecido. A Sofy recomeça a aprender.":"Olvidado. Sofy vuelve a aprender.",
 "Só se":"Solo si",
 "Alguém em casa":"Hay alguien en casa",
 "Depois do pôr do sol":"Después del atardecer",
@@ -2526,6 +2537,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"error inesperado",
 "Pular para o conteúdo":"Saltar al contenido"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Horas del día aprendidas: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "Señales de red con valor normal: $1"],
+["^Perfis com hábitos: (\\d+)$", "Perfiles con hábitos: $1"],
+["^Dias de histórico: (\\d+)$", "Días de historial: $1"],
+["^Regras conferindo as telas: (\\d+)$", "Reglas revisando las pantallas: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","¿Desinstalar $1 app(s)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","¿Ocultar $1 app(s)?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","¿Mostrar $1 app(s)?"],

@@ -1,5 +1,16 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"영화 중 방해 금지: 일반 알림은 기다렸다가 요약으로 다시 표시됩니다(알람, 초인종, 안전 알림은 항상 표시)",
+"O que a Sofy sabe":"Sofy가 아는 것",
+"O que ela aprendeu sobre esta casa.":"이 집에 대해 배운 것.",
+"Quando a TV fica em uso":"TV를 보는 시간",
+"O normal da rede desta casa":"이 집의 평소 네트워크",
+"Hábitos de cada pessoa":"사람마다의 습관",
+"O dia normal desta casa":"이 집의 평소 하루",
+"Regras que ela descobriu":"찾아낸 규칙",
+"Nada aprendido ainda":"아직 배운 것 없음",
+"Esquecer tudo":"모두 잊기",
+"A Sofy recomeça do zero":"Sofy가 처음부터 다시 시작",
+"Esquecido. A Sofy recomeça a aprender.":"잊었습니다. Sofy가 다시 배웁니다.",
 "Só se":"다음일 때만",
 "Alguém em casa":"집에 누군가 있음",
 "Depois do pôr do sol":"일몰 후",
@@ -2526,6 +2537,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"예기치 않은 오류",
 "Pular para o conteúdo":"본문으로 건너뛰기"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "하루 중 $1시간 학습"],
+["^Sinais da rede com valor normal: (\\d+)$", "네트워크 신호 $1개의 평소 값"],
+["^Perfis com hábitos: (\\d+)$", "프로필 $1개의 습관"],
+["^Dias de histórico: (\\d+)$", "$1일의 기록"],
+["^Regras conferindo as telas: (\\d+)$", "화면을 확인하는 규칙 $1개"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","앱 $1개를 제거할까요?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","앱 $1개를 숨길까요?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","앱 $1개를 표시할까요?"],

@@ -1,5 +1,16 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Älä häiritse elokuvan aikana: tavalliset ilmoitukset odottavat ja palaavat yhteenvetona (herätys, ovikello ja turvahälytykset näkyvät aina)",
+"O que a Sofy sabe":"Mitä Sofy tietää",
+"O que ela aprendeu sobre esta casa.":"Mitä hän on oppinut kodista.",
+"Quando a TV fica em uso":"Milloin tv on käytössä",
+"O normal da rede desta casa":"Kodin tavallinen verkko",
+"Hábitos de cada pessoa":"Jokaisen tavat",
+"O dia normal desta casa":"Kodin tavallinen päivä",
+"Regras que ela descobriu":"Hänen löytämänsä säännöt",
+"Nada aprendido ainda":"Ei vielä mitään",
+"Esquecer tudo":"Unohda kaikki",
+"A Sofy recomeça do zero":"Sofy aloittaa alusta",
+"Esquecido. A Sofy recomeça a aprender.":"Unohdettu. Sofy oppii uudelleen.",
 "Só se":"Vain jos",
 "Alguém em casa":"Joku on kotona",
 "Depois do pôr do sol":"Auringonlaskun jälkeen",
@@ -2526,6 +2537,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"odottamaton virhe",
 "Pular para o conteúdo":"Siirry sisältöön"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "$1 vuorokauden tuntia opittu"],
+["^Sinais da rede com valor normal: (\\d+)$", "Tavalliset arvot $1 verkkosignaalille"],
+["^Perfis com hábitos: (\\d+)$", "$1 profiilin tavat"],
+["^Dias de histórico: (\\d+)$", "$1 päivän historia"],
+["^Regras conferindo as telas: (\\d+)$", "$1 sääntöä tarkistaa näytöt"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Poistetaanko $1 sovellus(ta)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Piilotetaanko $1 sovellus(ta)?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Näytetäänkö $1 sovellus(ta)?"],

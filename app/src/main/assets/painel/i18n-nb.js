@@ -1,5 +1,16 @@
 // Painel em nb (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ikke forstyrr under film: vanlige varsler venter og kommer tilbake i en oppsummering (alarm, dørklokke og sikkerhetsvarsler vises alltid)",
+"O que a Sofy sabe":"Hva Sofy vet",
+"O que ela aprendeu sobre esta casa.":"Hva hun har lært om hjemmet.",
+"Quando a TV fica em uso":"Når TV-en brukes",
+"O normal da rede desta casa":"Hjemmets normale nettverk",
+"Hábitos de cada pessoa":"Hver persons vaner",
+"O dia normal desta casa":"Hjemmets normale dag",
+"Regras que ela descobriu":"Regler hun har funnet",
+"Nada aprendido ainda":"Ingenting lært ennå",
+"Esquecer tudo":"Glem alt",
+"A Sofy recomeça do zero":"Sofy starter på nytt",
+"Esquecido. A Sofy recomeça a aprender.":"Glemt. Sofy lærer igjen.",
 "Só se":"Bare hvis",
 "Alguém em casa":"Noen er hjemme",
 "Depois do pôr do sol":"Etter solnedgang",
@@ -2526,6 +2537,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"uventet feil",
 "Pular para o conteúdo":"Gå til innhold"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Lærte timer av døgnet: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "Nettverkssignaler med normalverdi: $1"],
+["^Perfis com hábitos: (\\d+)$", "Profiler med vaner: $1"],
+["^Dias de histórico: (\\d+)$", "Dager med historikk: $1"],
+["^Regras conferindo as telas: (\\d+)$", "Regler som sjekker skjermene: $1"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Avinstaller $1 app(er)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skjul $1 app(er)?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Vis $1 app(er)?"],

@@ -1,5 +1,16 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Film sırasında rahatsız etme: sıradan bildirimler bekler ve özet olarak geri gelir (alarm, kapı zili ve güvenlik uyarıları her zaman görünür)",
+"O que a Sofy sabe":"Sofy neler biliyor",
+"O que ela aprendeu sobre esta casa.":"Bu ev hakkında öğrendikleri.",
+"Quando a TV fica em uso":"TV ne zaman kullanılıyor",
+"O normal da rede desta casa":"Bu evin normal ağı",
+"Hábitos de cada pessoa":"Herkesin alışkanlıkları",
+"O dia normal desta casa":"Bu evin normal günü",
+"Regras que ela descobriu":"Keşfettiği kurallar",
+"Nada aprendido ainda":"Henüz bir şey yok",
+"Esquecer tudo":"Hepsini unut",
+"A Sofy recomeça do zero":"Sofy sıfırdan başlar",
+"Esquecido. A Sofy recomeça a aprender.":"Unutuldu. Sofy yeniden öğreniyor.",
 "Só se":"Yalnızca şu durumda",
 "Alguém em casa":"Evde biri var",
 "Depois do pôr do sol":"Gün batımından sonra",
@@ -2526,6 +2537,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"beklenmeyen hata",
 "Pular para o conteúdo":"İçeriğe geç"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Öğrenilen saat: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "$1 ağ sinyalinin normal değerleri"],
+["^Perfis com hábitos: (\\d+)$", "$1 profilin alışkanlıkları"],
+["^Dias de histórico: (\\d+)$", "$1 günlük geçmiş"],
+["^Regras conferindo as telas: (\\d+)$", "Ekranları denetleyen $1 kural"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 uygulama kaldırılsın mı?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 uygulama gizlensin mi?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","$1 uygulama gösterilsin mi?"],

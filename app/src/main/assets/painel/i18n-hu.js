@@ -1,5 +1,16 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ne zavarjanak filmnézés közben: a szokásos értesítések várnak, és összefoglalóban térnek vissza (az ébresztő, a csengő és a biztonsági riasztások mindig megjelennek)",
+"O que a Sofy sabe":"Amit Sofy tud",
+"O que ela aprendeu sobre esta casa.":"Amit erről az otthonról megtanult.",
+"Quando a TV fica em uso":"Mikor használják a tévét",
+"O normal da rede desta casa":"Az otthon szokásos hálózata",
+"Hábitos de cada pessoa":"Mindenki szokásai",
+"O dia normal desta casa":"Az otthon szokásos napja",
+"Regras que ela descobriu":"Szabályok, amiket felfedezett",
+"Nada aprendido ainda":"Még semmi",
+"Esquecer tudo":"Mindent elfelejt",
+"A Sofy recomeça do zero":"Sofy elölről kezdi",
+"Esquecido. A Sofy recomeça a aprender.":"Elfelejtve. Sofy újra tanul.",
 "Só se":"Csak ha",
 "Alguém em casa":"Valaki otthon van",
 "Depois do pôr do sol":"Napnyugta után",
@@ -2526,6 +2537,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"váratlan hiba",
 "Pular para o conteúdo":"Ugrás a tartalomra"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "Megtanult órák: $1"],
+["^Sinais da rede com valor normal: (\\d+)$", "$1 hálózati jel szokásos értékei"],
+["^Perfis com hábitos: (\\d+)$", "$1 profil szokásai"],
+["^Dias de histórico: (\\d+)$", "$1 nap előzmény"],
+["^Regras conferindo as telas: (\\d+)$", "$1 szabály ellenőrzi a képernyőket"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Eltávolít $1 alkalmazást?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Elrejt $1 alkalmazást?"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","Megjelenít $1 alkalmazást?"],

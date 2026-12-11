@@ -1,5 +1,16 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"观影时勿扰：普通通知会先等待，之后以摘要形式返回（闹钟、门铃和安全警报始终显示）",
+"O que a Sofy sabe":"Sofy 知道什么",
+"O que ela aprendeu sobre esta casa.":"她对这个家学到的内容。",
+"Quando a TV fica em uso":"电视什么时候在用",
+"O normal da rede desta casa":"这个家平常的网络",
+"Hábitos de cada pessoa":"每个人的习惯",
+"O dia normal desta casa":"这个家平常的一天",
+"Regras que ela descobriu":"她发现的规则",
+"Nada aprendido ainda":"还没学到",
+"Esquecer tudo":"全部忘记",
+"A Sofy recomeça do zero":"Sofy 从头开始",
+"Esquecido. A Sofy recomeça a aprender.":"已忘记。Sofy 重新学习。",
 "Só se":"仅当",
 "Alguém em casa":"家中有人",
 "Depois do pôr do sol":"日落之后",
@@ -2526,6 +2537,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "erro inesperado":"意外错误",
 "Pular para o conteúdo":"跳到内容"
 },P:[
+["^Horas do dia aprendidas: (\\d+)$", "已学会一天中的 $1 个小时"],
+["^Sinais da rede com valor normal: (\\d+)$", "$1 个网络信号的平常数值"],
+["^Perfis com hábitos: (\\d+)$", "$1 个资料的习惯"],
+["^Dias de histórico: (\\d+)$", "$1 天的记录"],
+["^Regras conferindo as telas: (\\d+)$", "$1 条规则在检查屏幕"],
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","卸载 $1 个应用？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","隐藏 $1 个应用？"],
 ["^Mostrar (\\d+) app\\(s\\)\\?$","显示 $1 个应用？"],
