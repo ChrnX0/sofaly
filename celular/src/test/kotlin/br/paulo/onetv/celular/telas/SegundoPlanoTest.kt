@@ -61,7 +61,14 @@ class SegundoPlanoTest {
         val app = RuntimeEnvironment.getApplication()
         ApiTv.iniciar(app)
         var avisos = 0
-        ApiTv.protegido({ }, { avisos++ })
+        ApiTv.protegido({ }, { _, _ -> avisos++ })
         assertEquals(0, avisos)
+    }
+
+    /** Viés #27: falha de rede (mesmo embrulhada) diz o que fazer; o resto fica no genérico. */
+    @Test fun falhaDeRedeDizOQueFazer() {
+        assertEquals(br.paulo.onetv.celular.R.string.cel_ctrl_sem_tv, ApiTv.textoDoErro(java.net.SocketTimeoutException("t")))
+        assertEquals(br.paulo.onetv.celular.R.string.cel_ctrl_sem_tv, ApiTv.textoDoErro(RuntimeException(java.net.ConnectException("c"))))
+        assertEquals(br.paulo.onetv.celular.R.string.cel_erro_generico, ApiTv.textoDoErro(IllegalStateException("x")))
     }
 }

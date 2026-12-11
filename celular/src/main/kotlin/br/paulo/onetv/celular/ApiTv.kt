@@ -366,16 +366,25 @@ object ApiTv {
      */
     fun emSegundoPlano(bloco: () -> Unit) = Thread({ protegido(bloco) }, "ApiTv").start()
 
-    internal fun protegido(bloco: () -> Unit, aviso: (Context) -> Unit = ::avisarErro) {
+    internal fun protegido(bloco: () -> Unit, aviso: (Context, Throwable) -> Unit = ::avisarErro) {
         try { bloco() } catch (e: Throwable) {
             android.util.Log.w("ApiTv", "falha no trabalho de fundo: $e")
-            app?.let { c -> runCatching { aviso(c) } }
+            app?.let { c -> runCatching { aviso(c, e) } }
         }
     }
 
-    private fun avisarErro(c: Context) {
+    /**
+     * Qual aviso mostrar para uma falha solta (viés #27, estudo de vieses 10/12/2026). Porquê: "Algo deu errado" não diz o
+     * que fazer. Falha de rede (a causa mais comum: TV desligada ou celular fora do Wi-Fi de casa) ganha o mesmo texto
+     * acionável do controle; o resto fica no genérico, que ao menos manda tentar de novo.
+     */
+    internal fun textoDoErro(e: Throwable): Int =
+        if (generateSequence(e) { it.cause }.take(8).any { it is java.io.IOException }) R.string.cel_ctrl_sem_tv
+        else R.string.cel_erro_generico
+
+    private fun avisarErro(c: Context, e: Throwable) {
         android.os.Handler(android.os.Looper.getMainLooper()).post {
-            runCatching { android.widget.Toast.makeText(c, c.getString(R.string.cel_erro_generico), android.widget.Toast.LENGTH_LONG).show() }
+            runCatching { android.widget.Toast.makeText(c, c.getString(textoDoErro(e)), android.widget.Toast.LENGTH_LONG).show() }
         }
     }
 
