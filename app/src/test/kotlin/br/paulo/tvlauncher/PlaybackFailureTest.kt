@@ -114,6 +114,14 @@ class PlaybackFailureTest {
             assertEquals("$c", PlaybackFailure.Decision(null, Kind.UNPLAYABLE), PlaybackFailure.decide(c, null, 1, started = tocou))
     }
 
+    @Test fun arquivo_local_sem_permissao_para_na_hora() {
+        // 2006 sem HTTP: o sistema não deixa ler o arquivo; esperar 2, 4 e 8 s não muda nada (antes insistia 14 s)
+        for (tocou in listOf(false, true))
+            assertEquals(PlaybackFailure.Decision(null, Kind.REFUSED), PlaybackFailure.decide(PlaybackFailure.ERROR_NO_PERMISSION, null, 1, started = tocou))
+        // com resposta HTTP 403 (limite de telas) as tentativas de sempre continuam
+        assertEquals(2_000L, PlaybackFailure.decide(PlaybackFailure.ERROR_NO_PERMISSION, 403, 1).retryInMs)
+    }
+
     @Test fun tentativa_fora_da_conta_para() {
         assertTrue(PlaybackFailure.decide(2001, null, 0).fatal)
         assertTrue(PlaybackFailure.decide(2001, null, 4).fatal)
