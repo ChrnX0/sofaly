@@ -276,9 +276,12 @@ object GuardiaoShizuku {
         // O Android só deixa tocar com "allow", então TODO som nosso (TV ao vivo, filmes, despertador) saía mudo
         // (dumpsys audio: mutedState:appOps; audioflinger: ganho -inf), e os outros apps tocavam normal. Sem registro
         // ("No operations") vale o padrão, que é allow; qualquer outro modo volta para allow.
+        // Mudo de teste com prazo (TestMute, 11/12/2026): um teste de madrugada silenciou de propósito e marcou até
+        // quando; enquanto a marca vale, o mudo fica. Vencida, o conserto abaixo volta a valer sozinho.
         val som = ServidorShizuku.executar(app, m, "appops get $p PLAY_AUDIO") ?: ""
         val mudo = Regex("PLAY_AUDIO: (?!allow)")
-        if (mudo.containsMatchIn(som)) {
+        if (mudo.containsMatchIn(som) && TestMuteMark.active(app)) anotar(app, "PLAY_AUDIO mudo de teste: ${TestMuteMark.describe(app)}")
+        else if (mudo.containsMatchIn(som)) {
             ServidorShizuku.executar(app, m, "appops set $p PLAY_AUDIO allow")
             val depois = ServidorShizuku.executar(app, m, "appops get $p PLAY_AUDIO")
             if (depois != null && !mudo.containsMatchIn(depois)) feito += "PLAY_AUDIO"
