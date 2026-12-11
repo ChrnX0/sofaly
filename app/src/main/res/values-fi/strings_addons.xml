@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Ei lähdettä, joka toistuisi täällä. Sofaly toistaa vain suoria videolinkkejä (HTTP).</string>
     <string name="ad_fontes_resumo">Valitse lähde</string>
     <string name="ad_dica_voltar">takaisin</string>
-    <string name="ad_cfg_det">Asennetut lisäosat. Valitse lisätäksesi tai poistaaksesi.</string>
+    <string name="ad_cfg_det">Muiden tekemiä lisäluetteloita elokuvista ja sarjoista. Lisää tai poista.</string>
     <string name="ad_cfg_remover">%1$s poistetaan tästä TV:stä.</string>
     <string name="ad_cfg_remover_sim">Poista</string>
     <string name="ad_add_titulo">Lisää lisäosa</string>

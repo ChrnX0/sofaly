@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Geen bron die hier speelt. Sofaly speelt alleen directe videolinks (HTTP) af.</string>
     <string name="ad_fontes_resumo">Kies een bron</string>
     <string name="ad_dica_voltar">terug</string>
-    <string name="ad_cfg_det">Geïnstalleerde add-ons. Kies om toe te voegen of te verwijderen.</string>
+    <string name="ad_cfg_det">Extra film- en seriecatalogussen van anderen. Voeg toe of verwijder.</string>
     <string name="ad_cfg_remover">%1$s wordt van deze tv verwijderd.</string>
     <string name="ad_cfg_remover_sim">Verwijderen</string>
     <string name="ad_add_titulo">Een add-on toevoegen</string>

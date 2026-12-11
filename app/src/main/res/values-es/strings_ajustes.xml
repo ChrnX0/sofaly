@@ -35,6 +35,7 @@
     <string name="cfg2_sec_visitas">Invitados</string>
     <string name="cfg2_sec_celular">Desde tu teléfono</string>
     <string name="cfg_no_celular">Ajustar en el teléfono</string>
+    <string name="extras_sec_direto_tv">Directo en la tele</string>
     <string name="cfg2_sec_ferramentas">Herramientas</string>
     <string name="cfg2_sec_ocultos_sistema">Apps del sistema ocultadas por Sofaly</string>
     <string name="cfg2_apps_visita_det">Elige qué apps desaparecen mientras el modo invitado está activo</string>

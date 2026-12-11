@@ -35,6 +35,7 @@
     <string name="cfg2_sec_visitas">الضيوف</string>
     <string name="cfg2_sec_celular">من هاتفك</string>
     <string name="cfg_no_celular">الضبط من الهاتف</string>
+    <string name="extras_sec_direto_tv">مباشرة على التلفزيون</string>
     <string name="cfg2_sec_ferramentas">الأدوات</string>
     <string name="cfg2_sec_ocultos_sistema">تطبيقات النظام التي أخفاها Sofaly</string>
     <string name="cfg2_apps_visita_det">اختر التطبيقات التي تختفي أثناء تفعيل وضع الضيوف</string>

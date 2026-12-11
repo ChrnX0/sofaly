@@ -39,6 +39,7 @@
     <string name="cfg2_sec_visitas">Guests</string>
     <string name="cfg2_sec_celular">From your phone</string>
     <string name="cfg_no_celular">Set up on phone</string>
+    <string name="extras_sec_direto_tv">Right on the TV</string>
     <string name="cfg2_sec_ferramentas">Tools</string>
     <string name="cfg2_sec_ocultos_sistema">System apps hidden by Sofaly</string>
     <string name="cfg2_apps_visita_det">Choose which apps disappear while guest mode is on</string>

@@ -39,6 +39,7 @@
     <string name="cfg2_sec_visitas">ผู้เยี่ยมชม</string>
     <string name="cfg2_sec_celular">จากโทรศัพท์ของคุณ</string>
     <string name="cfg_no_celular">ตั้งค่าบนโทรศัพท์</string>
+    <string name="extras_sec_direto_tv">ตั้งบนทีวีโดยตรง</string>
     <string name="cfg2_sec_ferramentas">เครื่องมือ</string>
     <string name="cfg2_sec_ocultos_sistema">แอประบบที่ Sofaly ซ่อนไว้</string>
     <string name="cfg2_apps_visita_det">เลือกแอปที่จะหายไประหว่างที่เปิดโหมดผู้เยี่ยมชม</string>

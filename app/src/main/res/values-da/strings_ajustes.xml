@@ -39,6 +39,7 @@
     <string name="cfg2_sec_visitas">Gæster</string>
     <string name="cfg2_sec_celular">Fra din telefon</string>
     <string name="cfg_no_celular">Indstil på telefonen</string>
+    <string name="extras_sec_direto_tv">Direkte på tv\'et</string>
     <string name="cfg2_sec_ferramentas">Værktøjer</string>
     <string name="cfg2_sec_ocultos_sistema">Systemapps skjult af Sofaly</string>
     <string name="cfg2_apps_visita_det">Vælg, hvilke apps der forsvinder, mens gæstetilstand er slået til</string>

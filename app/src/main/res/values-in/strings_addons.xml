@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Tidak ada sumber yang bisa diputar di sini. Sofaly hanya memutar video tautan langsung (HTTP).</string>
     <string name="ad_fontes_resumo">Pilih sumber</string>
     <string name="ad_dica_voltar">kembali</string>
-    <string name="ad_cfg_det">Addon terpasang. Pilih untuk menambah atau menghapus.</string>
+    <string name="ad_cfg_det">Katalog film dan serial tambahan buatan pihak lain. Tambah atau hapus.</string>
     <string name="ad_cfg_remover">%1$s akan dihapus dari TV ini.</string>
     <string name="ad_cfg_remover_sim">Hapus</string>
     <string name="ad_add_titulo">Tambah addon</string>

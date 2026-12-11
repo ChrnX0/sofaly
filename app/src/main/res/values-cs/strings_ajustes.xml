@@ -39,6 +39,7 @@
     <string name="cfg2_sec_visitas">Hosté</string>
     <string name="cfg2_sec_celular">Z vašeho telefonu</string>
     <string name="cfg_no_celular">Nastavit v telefonu</string>
+    <string name="extras_sec_direto_tv">Přímo na TV</string>
     <string name="cfg2_sec_ferramentas">Nástroje</string>
     <string name="cfg2_sec_ocultos_sistema">Systémové aplikace skryté Sofaly</string>
     <string name="cfg2_apps_visita_det">Vyberte, které aplikace zmizí, když je zapnutý režim pro hosty</string>

@@ -39,6 +39,7 @@
     <string name="cfg2_sec_visitas">Visitas</string>
     <string name="cfg2_sec_celular">Pelo celular</string>
     <string name="cfg_no_celular">Ajustar no celular</string>
+    <string name="extras_sec_direto_tv">Direto na TV</string>
     <string name="cfg2_sec_ferramentas">Ferramentas</string>
     <string name="cfg2_sec_ocultos_sistema">Apps do sistema escondidos pela Sofaly</string>
     <string name="cfg2_apps_visita_det">Escolha quais apps somem enquanto o modo visita está ligado</string>

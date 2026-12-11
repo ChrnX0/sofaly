@@ -20,7 +20,7 @@
     <string name="ad_sem_fontes">Nincs itt lejátszható forrás. A Sofaly csak közvetlen videólinkeket (HTTP) játszik le.</string>
     <string name="ad_fontes_resumo">Forrás kiválasztása</string>
     <string name="ad_dica_voltar">vissza</string>
-    <string name="ad_cfg_det">Telepített bővítmények. Válasszon hozzáadáshoz vagy eltávolításhoz.</string>
+    <string name="ad_cfg_det">Mások által készített további film- és sorozatkatalógusok. Adja hozzá vagy távolítsa el.</string>
     <string name="ad_cfg_remover">%1$s eltávolításra kerül erről a TV-ről.</string>
     <string name="ad_cfg_remover_sim">Eltávolítás</string>
     <string name="ad_add_titulo">Bővítmény hozzáadása</string>
