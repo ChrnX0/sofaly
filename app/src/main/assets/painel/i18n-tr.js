@@ -1,5 +1,13 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Film sırasında rahatsız etme: sıradan bildirimler bekler ve özet olarak geri gelir (alarm, kapı zili ve güvenlik uyarıları her zaman görünür)",
+"DNS privado":"Özel DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Burada yalnızca TV'nin web sitesi adreslerini hangi sunucuya sorduğunu seçersin. Filtrelemeyi seçtiğin sunucu yapar (örneğin izleyicileri ve zararlı yazılımları filtreleyen AdGuard). Sofaly yalnızca ayarlar ve hangi siteleri gezdiğini görmez. Sunucu yanıt vermeyi bırakırsa TV Otomatik'e döner.",
+"Salvar e usar":"Kaydet ve kullan",
+"Nome (opcional)":"Ad (isteğe bağlı)",
+"Endereço, ex.: dns.exemplo.com":"Adres, örn. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"Yeni DNS yanıt vermedi. Öncekine geri dönüldü.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Geçersiz adres. dns.example.com gibi bir ad kullanın (Android IP numarası kabul etmez).",
+"troque de servidor antes de remover este":"bunu kaldırmadan önce sunucu değiştirin",
 "Logo ao ligar a TV":"Açılışta logo",
 "Limpeza total":"Tam temizlik",
 "Regras da casa":"Ev kuralları",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"oraya kaydetme izni yok",
 "sem conexão":"bağlantı yok",
 "erro ao gravar":"yazma hatası",
-"erro inesperado":"beklenmeyen hata"
+"erro inesperado":"beklenmeyen hata",
+"Pular para o conteúdo":"İçeriğe geç"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 uygulama kaldırılsın mı?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 uygulama gizlensin mi?"],

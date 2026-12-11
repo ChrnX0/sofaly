@@ -1,5 +1,13 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"عدم الإزعاج أثناء الأفلام: الإشعارات العادية تنتظر وتعود في ملخص (المنبّه والجرس وتنبيهات الأمان تظهر دائمًا)",
+"DNS privado":"DNS خاص",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"هنا تختار فقط أي خادم يسأله التلفزيون عن عناوين المواقع. الخادم الذي تختاره هو من يقوم بالتصفية (مثل AdGuard الذي يحجب المتتبعات والبرامج الضارة). Sofaly يضبطه فقط ولا يرى المواقع التي تزورها. إذا توقف الخادم عن الرد يعود التلفزيون إلى الوضع التلقائي.",
+"Salvar e usar":"حفظ واستخدام",
+"Nome (opcional)":"الاسم (اختياري)",
+"Endereço, ex.: dns.exemplo.com":"العنوان، مثل dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"DNS الجديد لم يستجب. تمت العودة إلى السابق.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"عنوان غير صالح. استخدم اسمًا مثل dns.example.com (Android لا يقبل رقم IP).",
+"troque de servidor antes de remover este":"بدّل الخادم قبل إزالة هذا",
 "Logo ao ligar a TV":"الشعار عند التشغيل",
 "Limpeza total":"تنظيف كامل",
 "Regras da casa":"قواعد المنزل",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"لا توجد صلاحية للحفظ هناك",
 "sem conexão":"لا يوجد اتصال",
 "erro ao gravar":"خطأ في الكتابة",
-"erro inesperado":"خطأ غير متوقع"
+"erro inesperado":"خطأ غير متوقع",
+"Pular para o conteúdo":"تخطَّ إلى المحتوى"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","إلغاء تثبيت $1 تطبيق؟"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","إخفاء $1 تطبيق؟"],

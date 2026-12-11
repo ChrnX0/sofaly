@@ -1,5 +1,13 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
+"DNS privado":"DNS riêng tư",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Ở đây bạn chỉ chọn máy chủ mà TV hỏi để tìm địa chỉ trang web. Máy chủ bạn chọn là nơi lọc (ví dụ AdGuard, lọc trình theo dõi và phần mềm độc hại). Sofaly chỉ thiết lập và không thấy các trang bạn truy cập. Nếu máy chủ ngừng trả lời, TV quay về Tự động.",
+"Salvar e usar":"Lưu và dùng",
+"Nome (opcional)":"Tên (không bắt buộc)",
+"Endereço, ex.: dns.exemplo.com":"Địa chỉ, ví dụ dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"DNS mới không phản hồi. Đã chuyển về DNS trước.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Địa chỉ không hợp lệ. Hãy dùng tên như dns.example.com (Android không nhận địa chỉ IP).",
+"troque de servidor antes de remover este":"hãy đổi máy chủ trước khi xóa máy chủ này",
 "Logo ao ligar a TV":"Logo khi bật TV",
 "Limpeza total":"Dọn sạch toàn bộ",
 "Regras da casa":"Nội quy nhà",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"không có quyền lưu ở đó",
 "sem conexão":"không có kết nối",
 "erro ao gravar":"lỗi khi ghi",
-"erro inesperado":"lỗi không mong muốn"
+"erro inesperado":"lỗi không mong muốn",
+"Pular para o conteúdo":"Chuyển đến nội dung"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Gỡ cài đặt $1 ứng dụng?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ẩn $1 ứng dụng?"],

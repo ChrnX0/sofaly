@@ -376,7 +376,7 @@ const AO_ABRIR = {
   fotos: () => { carregarFotos(); carregarVideos(); carregarPerfis(); },
   rede: () => carregarRede(),
   claude: () => carregarMcp(),
-  roteador: () => { carregarRoteador(); carregarAdGuard(); },
+  roteador: () => { carregarRoteador(); carregarDns(); carregarAdGuard(); },
   registro: () => { carregarRegistro(); if (typeof carregarChaves === 'function') carregarChaves(); },   // + digital (chave.js)
   backup: () => { carregarCopias(); carregarNoturno(); acompanharDrive(); },
   config: () => carregarConfig(),
@@ -2756,6 +2756,66 @@ $('btnEsquecerAdGuard').addEventListener('click', async () => {
   if (r) { desenharAdGuard(r); $('resumoAdGuard').textContent = ''; $('dominiosAdGuard').replaceChildren(); }
 });
 
+// ---------- DNS privado da TV (PanelDns.kt; mesma função da tela DnsActivity) ----------
+
+function desenharDns(r) {
+  $('estadoDns').textContent = r.rotulo;
+  const linhas = [];
+  const opcao = (nome, host, ativo, escolher, remover) => {
+    const l = document.createElement('div');
+    l.className = 'linha-dns';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = ativo ? 'botao-primario' : 'botao-secundario';
+    b.textContent = host ? `${nome}: ${host}` : nome;
+    b.disabled = ativo;
+    b.addEventListener('click', escolher);
+    l.append(b);
+    if (remover) {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'link'; x.textContent = 'Remover';
+      x.addEventListener('click', remover);
+      l.append(x);
+    }
+    return l;
+  };
+  const usa = (h) => r.modo === 'host' && String(r.host).toLowerCase() === h.toLowerCase();
+  linhas.push(opcao('Automático', '', r.modo === 'auto', () => escolherDns({ modo: 'auto' })));
+  linhas.push(opcao('Desligado', '', r.modo === 'off', () => escolherDns({ modo: 'off' })));
+  for (const s of r.publicos) linhas.push(opcao(s.nome, s.host, usa(s.host), () => escolherDns({ modo: 'host', host: s.host })));
+  for (const s of r.meus) {
+    linhas.push(opcao(s.nome, s.host, usa(s.host), () => escolherDns({ modo: 'host', host: s.host }),
+      usa(s.host) ? null : () => removerDns(s.host)));
+  }
+  $('listaDns').replaceChildren(...linhas);
+}
+
+async function carregarDns() {
+  try { desenharDns(await chamar('GET', '/api/dns')); } catch (e) { mostrar($('statusDns'), textoErro(e)); }
+}
+
+async function escolherDns(corpo) {
+  mostrar($('statusDns'), '');
+  const r = await confirmar('DNS privado', '',
+    'Trocar', () => chamar('POST', '/api/dns', corpo), false);
+  if (!r) return;
+  desenharDns(r);
+  mostrar($('statusDns'), r.voltou ? 'O DNS novo não respondeu. Voltei para o anterior.' : 'Pronto.');
+}
+
+async function removerDns(host) {
+  const r = await confirmar('Remover', host, 'Remover', () => chamar('POST', '/api/dns/remove', { host }));
+  if (r) desenharDns(r);
+}
+
+$('formDns').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const host = $('campoEnderecoDns').value.trim();
+  if (!host) return;
+  await escolherDns({ modo: 'host', host, nome: $('campoNomeDns').value.trim() });
+  $('campoEnderecoDns').value = ''; $('campoNomeDns').value = '';
+});
+
 // ---------- roteador UniFi (só leitura; UnifiCliente.kt) ----------
 
 const TIPOS_APARELHO = { WIRED: 'cabo', WIRELESS: 'Wi-Fi', VPN: 'VPN', TELEPORT: 'Teleport' };
@@ -3950,7 +4010,8 @@ function manterNaVista(alvo, ms = 3000) {
   };
   manterNaVista.parar = parar;
   for (const s of SINAIS) window.addEventListener(s, parar, true);
-  alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Com "reduzir movimento" a rolagem é instantânea (WCAG 2.3.3), igual à de navigation.js.
+  alvo.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   realcar();
   let antes = noDocumento();
   const passo = () => {

@@ -10,14 +10,12 @@ import br.paulo.tvlauncher.Atualizador
 import br.paulo.tvlauncher.backup.BackupNoturno
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.CaixaTv
-import br.paulo.tvlauncher.ConferirTvActivity
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.settings.Desfazer
 import br.paulo.tvlauncher.DiagnosticoActivity
 import br.paulo.tvlauncher.Estilo
-import br.paulo.tvlauncher.LicencasActivity
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.ReceitasActivity
 import br.paulo.tvlauncher.RelatarProblemaActivity
@@ -66,10 +64,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     c.addView(linha(getString(R.string.rec_titulo), getString(R.string.rec_cfg_det), seta = true) {
         startActivity(Intent(this, ReceitasActivity::class.java))
     }, lp())
-    // Placar de promessas (elevação 2.1): os 7 pilares com número medido nesta TV, alvo e data.
-    c.addView(linha(getString(R.string.elv_placar_titulo), getString(R.string.elv_placar_det), seta = true) {
-        startActivity(TvScreens.intent(this, TvScreens.SCOREBOARD))
-    }, lp())
+    // Placar de promessas: foi para Extras › Ferramentas (11/12/2026, vieses fase 2).
     // Diagnóstico de 1 botão (04/11/2026): o 1º da aba, para ser o OK mais rápido quando "o app parou".
     c.addView(linha(getString(R.string.cfg_diag), getString(R.string.cfg_diag_det), seta = true) {
         startActivity(Intent(this, DiagnosticoActivity::class.java))
@@ -159,12 +154,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
             startActivity(TvScreens.intent(this, TvScreens.APP_QUEUE))
         }, lp())
     }
-    val idsRoteiro = ConferirTvActivity.ids(this)
-    if (idsRoteiro.isNotEmpty()) c.addView(linha(getString(R.string.ver_conferir), getString(R.string.ver_conferir_det,
-        RoteiroConferencia.conferidos(ConferirTvActivity.estado(this), idsRoteiro), idsRoteiro.size), seta = true) {
-        reconstruirAoVoltar = true
-        startActivity(Intent(this, ConferirTvActivity::class.java))
-    }, lp())
+    // "Conferir na TV" foi para Extras › Ferramentas (11/12/2026, vieses fase 2: ferramenta de teste fora do 1º nível).
     // Atualização vigiada (VigiaAtualizacao.kt): só aparece se uma versão caiu logo depois de instalar.
     VigiaAtualizacao.textoPausa(this)?.let { pausa ->
         lateinit var linhaSeguro: LinhaCfg
@@ -198,10 +188,7 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         val v = !SplashOverlay.enabled(this); SplashOverlay.setEnabled(this, v); linhaAbertura.ligado(v)
     }
     c.addView(linhaAbertura, lp())
-    // Licenças (05/11/2026): o texto fica em assets/licencas.txt, o mesmo que o repositório mostra.
-    c.addView(linha(getString(R.string.cfg_licencas), getString(R.string.cfg_licencas_det), seta = true) {
-        startActivity(Intent(this, LicencasActivity::class.java))
-    }, lp())
+    // Licenças (05/11/2026) ficam no botão de "Sobre a Sofaly" e em Extras › Ferramentas (11/12/2026).
 }
 
 /** Ajuda (14/11/2026): um assunto do manual por linha; OK abre o texto inteiro (AjudaActivity), com ◀ ▶ entre eles. */

@@ -1,5 +1,13 @@
 // Painel em hi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"फ़िल्म के दौरान परेशान न करें: सामान्य सूचनाएँ रुकी रहती हैं और सारांश में लौटती हैं (अलार्म, डोरबेल और सुरक्षा अलर्ट हमेशा दिखते हैं)",
+"DNS privado":"निजी DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"यहाँ आप सिर्फ़ यह चुनते हैं कि टीवी वेबसाइट के पते पूछने के लिए किस सर्वर से पूछे। फ़िल्टर वही सर्वर करता है जो आप चुनते हैं (जैसे AdGuard, जो ट्रैकर और मैलवेयर फ़िल्टर करता है)। Sofaly इसे सिर्फ़ सेट करता है और यह नहीं देखता कि आप कौन-सी साइट खोलते हैं। सर्वर जवाब देना बंद कर दे तो टीवी ऑटोमैटिक पर लौट आता है।",
+"Salvar e usar":"सेव करके इस्तेमाल करें",
+"Nome (opcional)":"नाम (वैकल्पिक)",
+"Endereço, ex.: dns.exemplo.com":"पता, जैसे dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"नए DNS ने जवाब नहीं दिया। पिछले पर लौटाया।",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"अमान्य पता। dns.example.com जैसा नाम इस्तेमाल करें (Android IP नंबर स्वीकार नहीं करता)।",
+"troque de servidor antes de remover este":"इसे हटाने से पहले दूसरा सर्वर चुनें",
 "Logo ao ligar a TV":"चालू होने पर लोगो",
 "Limpeza total":"पूरी सफ़ाई",
 "Regras da casa":"घर के नियम",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"वहाँ सेव करने की अनुमति नहीं है",
 "sem conexão":"कनेक्शन नहीं है",
 "erro ao gravar":"लिखने में त्रुटि",
-"erro inesperado":"अनपेक्षित त्रुटि"
+"erro inesperado":"अनपेक्षित त्रुटि",
+"Pular para o conteúdo":"सामग्री पर जाएँ"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 ऐप अनइंस्टॉल करें?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 ऐप छिपाएँ?"],

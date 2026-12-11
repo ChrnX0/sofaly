@@ -1,5 +1,13 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"ห้ามรบกวนระหว่างดูหนัง: การแจ้งเตือนทั่วไปจะรอและกลับมาเป็นสรุป (นาฬิกาปลุก กริ่งประตู และการแจ้งเตือนความปลอดภัยจะแสดงเสมอ)",
+"DNS privado":"DNS ส่วนตัว",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"ตรงนี้คุณเลือกเพียงว่าทีวีจะถามที่อยู่เว็บไซต์จากเซิร์ฟเวอร์ใด เซิร์ฟเวอร์ที่คุณเลือกเป็นผู้กรอง (เช่น AdGuard ที่กรองตัวติดตามและมัลแวร์) Sofaly แค่ตั้งค่าให้ และมองไม่เห็นว่าคุณเข้าเว็บไซต์ใด หากเซิร์ฟเวอร์เลิกตอบ ทีวีจะกลับไปที่อัตโนมัติ",
+"Salvar e usar":"บันทึกและใช้",
+"Nome (opcional)":"ชื่อ (ไม่บังคับ)",
+"Endereço, ex.: dns.exemplo.com":"ที่อยู่ เช่น dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"DNS ใหม่ไม่ตอบสนอง จึงกลับไปใช้ DNS ก่อนหน้า",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"ที่อยู่ไม่ถูกต้อง ใช้ชื่ออย่าง dns.example.com (Android ไม่รับหมายเลข IP)",
+"troque de servidor antes de remover este":"เปลี่ยนเซิร์ฟเวอร์ก่อนลบเซิร์ฟเวอร์นี้",
 "Logo ao ligar a TV":"โลโก้เมื่อเปิดทีวี",
 "Limpeza total":"ล้างทั้งหมด",
 "Regras da casa":"กฎของบ้าน",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"ไม่มีสิทธิ์บันทึกที่นั่น",
 "sem conexão":"ไม่มีการเชื่อมต่อ",
 "erro ao gravar":"เขียนข้อมูลผิดพลาด",
-"erro inesperado":"ข้อผิดพลาดที่ไม่คาดคิด"
+"erro inesperado":"ข้อผิดพลาดที่ไม่คาดคิด",
+"Pular para o conteúdo":"ข้ามไปยังเนื้อหา"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","ถอนการติดตั้งแอป $1 รายการหรือไม่"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","ซ่อนแอป $1 รายการหรือไม่"],

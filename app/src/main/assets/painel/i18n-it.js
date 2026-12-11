@@ -1,5 +1,13 @@
 // Painel em it (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Non disturbare durante i film: gli avvisi comuni aspettano e tornano in un riepilogo (sveglia, campanello e allarmi di sicurezza compaiono sempre)",
+"DNS privado":"DNS privato",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Qui scegli solo quale server la TV interroga per trovare gli indirizzi dei siti web. A filtrare è il server che scegli (per esempio AdGuard, che filtra tracker e malware). Sofaly lo imposta soltanto e non vede i siti che visiti. Se il server smette di rispondere, la TV torna ad Automatico.",
+"Salvar e usar":"Salva e usa",
+"Nome (opcional)":"Nome (facoltativo)",
+"Endereço, ex.: dns.exemplo.com":"Indirizzo, es. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"Il nuovo DNS non ha risposto. Tornato al precedente.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Indirizzo non valido. Usa un nome come dns.example.com (Android non accetta un numero IP).",
+"troque de servidor antes de remover este":"cambia server prima di rimuovere questo",
 "Logo ao ligar a TV":"Logo all’accensione",
 "Limpeza total":"Pulizia totale",
 "Regras da casa":"Regole della casa",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"nessun permesso di salvare lì",
 "sem conexão":"nessuna connessione",
 "erro ao gravar":"errore di scrittura",
-"erro inesperado":"errore imprevisto"
+"erro inesperado":"errore imprevisto",
+"Pular para o conteúdo":"Vai al contenuto"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Disinstalla $1 app?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Nascondi $1 app?"],

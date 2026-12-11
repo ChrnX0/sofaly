@@ -137,6 +137,8 @@
 
   <!-- Painel -->
   <div id="telaPainel" hidden>
+    <!-- WCAG 2.4.1: pula as ~20 abas da barra lateral. Sem href de hash: o hash do painel é a rota das abas (navigation.js trata o clique). -->
+    <a href="#conteudoPrincipal" class="pular-conteudo" id="pularConteudo">Pular para o conteúdo</a>
     <header class="topo">
       <div class="marca">
         <svg class="logo-marca" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14 20 6M40 14l6-9"/><rect x="8" y="14" width="48" height="34" rx="7"/><path d="M8 30H4v14h4M56 30h4v14h-4M16 48l-3 10M48 48l3 10M16 27q0-6 6-6"/></svg>
@@ -183,7 +185,7 @@
       <button class="aba sub" data-aba="avancado"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-extras"/></svg></span><span>Avançado</span></button>
     </nav>
 
-    <main class="conteudo">
+    <main class="conteudo" id="conteudoPrincipal" tabindex="-1">
     <section id="abaInicio" class="painel-aba">
       <!-- Início (estudo do painel 20/11/2026, PR 3): o que acontece, o que a TV pode e as portas da cruz. Nada saiu:
            "Como a TV está" mora em Sistema (a linha "Controle total" leva lá) e o Controle rápido entrou no "Agora na TV". -->
@@ -1623,6 +1625,23 @@
         <label><input id="chkRoteadorAviso" type="checkbox"> Recado na TV quando aparecer um aparelho nunca visto (confere a cada 5 min)</label>
         <p id="infoConhecidos" class="aviso-curto"></p>
         <button type="button" class="link" id="btnEsquecerRoteador">Esquecer o roteador (apaga endereço, chave e lista)</button>
+      </div>
+      <div id="cartaoDns" class="cartao">
+        <h2>DNS privado</h2>
+        <p class="aviso">Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.</p>
+        <p class="aviso"><span>Em uso</span>: <span id="estadoDns"></span></p>
+        <div id="listaDns" class="lista-registro"></div>
+        <details class="mais-opcoes">
+          <summary>Mais opções</summary>
+          <form id="formDns" class="form-roteador" autocomplete="off">
+            <label for="campoNomeDns">Nome (opcional)</label>
+            <input id="campoNomeDns" type="text" maxlength="40" autocomplete="off">
+            <label for="campoEnderecoDns">Endereço, ex.: dns.exemplo.com</label>
+            <input id="campoEnderecoDns" type="text" maxlength="253" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="submit" class="botao-primario">Salvar e usar</button>
+          </form>
+        </details>
+        <p id="statusDns" class="aviso" hidden></p>
       </div>
       <div id="cartaoAdGuard" class="cartao">
         <h2>AdGuard DNS</h2>

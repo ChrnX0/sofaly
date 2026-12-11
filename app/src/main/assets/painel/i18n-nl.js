@@ -1,5 +1,13 @@
 // Painel em nl (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Niet storen tijdens films: gewone meldingen wachten en komen terug in een samenvatting (wekker, deurbel en veiligheidsmeldingen verschijnen altijd)",
+"DNS privado":"Privé-DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Hier kies je alleen welke server de tv gebruikt om adressen van websites op te zoeken. De server die je kiest doet het filteren (bijvoorbeeld AdGuard, dat trackers en malware filtert). Sofaly stelt hem alleen in en ziet niet welke sites je bezoekt. Als de server niet meer antwoordt, gaat de tv terug naar Automatisch.",
+"Salvar e usar":"Opslaan en gebruiken",
+"Nome (opcional)":"Naam (optioneel)",
+"Endereço, ex.: dns.exemplo.com":"Adres, bijv. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"De nieuwe DNS antwoordde niet. Teruggezet naar de vorige.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Ongeldig adres. Gebruik een naam zoals dns.example.com (Android accepteert geen IP-nummer).",
+"troque de servidor antes de remover este":"kies eerst een andere server voordat je deze verwijdert",
 "Logo ao ligar a TV":"Logo als de tv aangaat",
 "Limpeza total":"Volledige opschoning",
 "Regras da casa":"Huisregels",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"geen toestemming om daar op te slaan",
 "sem conexão":"geen verbinding",
 "erro ao gravar":"schrijffout",
-"erro inesperado":"onverwachte fout"
+"erro inesperado":"onverwachte fout",
+"Pular para o conteúdo":"Naar de inhoud"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 app(s) verwijderen?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 app(s) verbergen?"],

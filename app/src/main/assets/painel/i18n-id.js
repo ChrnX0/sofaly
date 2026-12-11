@@ -1,5 +1,13 @@
 // Painel em id (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Jangan ganggu saat film: pemberitahuan biasa menunggu dan kembali dalam ringkasan (alarm, bel pintu, dan peringatan keamanan selalu tampil)",
+"DNS privado":"DNS pribadi",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Di sini Anda hanya memilih server mana yang ditanya TV untuk alamat situs web. Yang menyaring adalah server pilihan Anda (misalnya AdGuard, yang menyaring pelacak dan malware). Sofaly hanya mengaturnya dan tidak melihat situs yang Anda kunjungi. Jika server berhenti menjawab, TV kembali ke Otomatis.",
+"Salvar e usar":"Simpan dan gunakan",
+"Nome (opcional)":"Nama (opsional)",
+"Endereço, ex.: dns.exemplo.com":"Alamat, mis. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"DNS baru tidak menjawab. Kembali ke yang sebelumnya.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Alamat tidak valid. Gunakan nama seperti dns.example.com (Android tidak menerima nomor IP).",
+"troque de servidor antes de remover este":"ganti server sebelum menghapus yang ini",
 "Logo ao ligar a TV":"Logo saat TV menyala",
 "Limpeza total":"Pembersihan total",
 "Regras da casa":"Aturan rumah",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"tidak ada izin untuk menyimpan di sana",
 "sem conexão":"tidak ada koneksi",
 "erro ao gravar":"kesalahan saat menulis",
-"erro inesperado":"kesalahan tak terduga"
+"erro inesperado":"kesalahan tak terduga",
+"Pular para o conteúdo":"Lewati ke konten"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Copot $1 aplikasi?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Sembunyikan $1 aplikasi?"],

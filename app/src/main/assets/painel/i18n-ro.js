@@ -1,5 +1,13 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nu deranja în timpul filmelor: notificările obișnuite așteaptă și revin într-un rezumat (alarma, soneria și alertele de siguranță apar mereu)",
+"DNS privado":"DNS privat",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Aici alegi doar ce server întreabă televizorul pentru adresele site-urilor web. Filtrarea o face serverul ales de tine (de exemplu AdGuard, care filtrează trackere și programe rău intenționate). Sofaly doar îl setează și nu vede ce site-uri vizitezi. Dacă serverul nu mai răspunde, televizorul revine la Automat.",
+"Salvar e usar":"Salvează și folosește",
+"Nome (opcional)":"Nume (opțional)",
+"Endereço, ex.: dns.exemplo.com":"Adresă, de ex. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"DNS-ul nou nu a răspuns. S-a revenit la cel anterior.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Adresă nevalidă. Folosiți un nume precum dns.example.com (Android nu acceptă un număr IP).",
+"troque de servidor antes de remover este":"schimbați serverul înainte de a-l elimina pe acesta",
 "Logo ao ligar a TV":"Logo la pornirea TV-ului",
 "Limpeza total":"Curățare completă",
 "Regras da casa":"Regulile casei",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"nu ai permisiunea de a salva acolo",
 "sem conexão":"fără conexiune",
 "erro ao gravar":"eroare la scriere",
-"erro inesperado":"eroare neașteptată"
+"erro inesperado":"eroare neașteptată",
+"Pular para o conteúdo":"Salt la conținut"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Dezinstalați $1 aplicație(i)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Ascundeți $1 aplicație(i)?"],

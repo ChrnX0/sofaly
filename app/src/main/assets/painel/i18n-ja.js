@@ -1,5 +1,13 @@
 // Painel em ja (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"映画の間は通知を控える：通常の通知は待機し、あとでまとめて表示されます（アラーム、ドアベル、防犯アラートは常に表示）",
+"DNS privado":"プライベート DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"ここで選ぶのは、ウェブサイトのアドレスをテレビがどのサーバーに問い合わせるかだけです。フィルタリングは選んだサーバーが行います（たとえばトラッカーやマルウェアを除外する AdGuard）。Sofaly は設定するだけで、あなたが見るサイトは見えません。サーバーが応答しなくなると、テレビは「自動」に戻ります。",
+"Salvar e usar":"保存して使用",
+"Nome (opcional)":"名前（任意）",
+"Endereço, ex.: dns.exemplo.com":"アドレス（例: dns.example.com）",
+"O DNS novo não respondeu. Voltei para o anterior.":"新しい DNS が応答しませんでした。前の DNS に戻しました。",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"無効なアドレスです。dns.example.com のような名前を使ってください（Android は IP アドレスを受け付けません）。",
+"troque de servidor antes de remover este":"削除する前に別のサーバーに切り替えてください",
 "Logo ao ligar a TV":"起動時のロゴ",
 "Limpeza total":"すべて消去",
 "Regras da casa":"ハウスルール",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"そこに保存する権限がありません",
 "sem conexão":"接続がありません",
 "erro ao gravar":"書き込みエラー",
-"erro inesperado":"予期しないエラー"
+"erro inesperado":"予期しないエラー",
+"Pular para o conteúdo":"本文へスキップ"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 個のアプリをアンインストールしますか？"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 個のアプリを非表示にしますか？"],

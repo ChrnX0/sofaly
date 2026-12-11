@@ -1,5 +1,13 @@
 // Painel em nb (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ikke forstyrr under film: vanlige varsler venter og kommer tilbake i en oppsummering (alarm, dørklokke og sikkerhetsvarsler vises alltid)",
+"DNS privado":"Privat DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Her velger du bare hvilken server TV-en spør om adresser til nettsteder. Serveren du velger gjør filtreringen (for eksempel AdGuard, som filtrerer sporere og skadelig programvare). Sofaly slår det bare på og ser ikke hvilke nettsteder du besøker. Hvis serveren slutter å svare, går TV-en tilbake til Automatisk.",
+"Salvar e usar":"Lagre og bruk",
+"Nome (opcional)":"Navn (valgfritt)",
+"Endereço, ex.: dns.exemplo.com":"Adresse, f.eks. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"Den nye DNS-en svarte ikke. Byttet tilbake til den forrige.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Ugyldig adresse. Bruk et navn som dns.example.com (Android godtar ikke et IP-nummer).",
+"troque de servidor antes de remover este":"bytt server før du fjerner denne",
 "Logo ao ligar a TV":"Logo når TV-en slås på",
 "Limpeza total":"Full opprydding",
 "Regras da casa":"Husregler",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"ingen tillatelse til å lagre der",
 "sem conexão":"ingen tilkobling",
 "erro ao gravar":"skrivefeil",
-"erro inesperado":"uventet feil"
+"erro inesperado":"uventet feil",
+"Pular para o conteúdo":"Gå til innhold"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Avinstaller $1 app(er)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skjul $1 app(er)?"],

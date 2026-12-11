@@ -1,5 +1,13 @@
 // Painel em el (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Μην ενοχλείτε κατά τις ταινίες: οι συνηθισμένες ειδοποιήσεις περιμένουν και επιστρέφουν σε σύνοψη (το ξυπνητήρι, το κουδούνι και οι ειδοποιήσεις ασφαλείας εμφανίζονται πάντα)",
+"DNS privado":"Ιδιωτικό DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Εδώ επιλέγεις μόνο ποιον διακομιστή ρωτάει η τηλεόραση για τις διευθύνσεις των ιστοτόπων. Το φιλτράρισμα το κάνει ο διακομιστής που διαλέγεις (π.χ. το AdGuard, που φιλτράρει ιχνηλάτες και κακόβουλο λογισμικό). Το Sofaly απλώς τον ορίζει και δεν βλέπει ποιους ιστοτόπους επισκέπτεσαι. Αν ο διακομιστής σταματήσει να απαντά, η τηλεόραση επιστρέφει σε Αυτόματο.",
+"Salvar e usar":"Αποθήκευση και χρήση",
+"Nome (opcional)":"Όνομα (προαιρετικό)",
+"Endereço, ex.: dns.exemplo.com":"Διεύθυνση, π.χ. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"Το νέο DNS δεν απάντησε. Επιστροφή στο προηγούμενο.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Μη έγκυρη διεύθυνση. Χρησιμοποιήστε όνομα όπως dns.example.com (το Android δεν δέχεται αριθμό IP).",
+"troque de servidor antes de remover este":"αλλάξτε διακομιστή πριν αφαιρέσετε αυτόν",
 "Logo ao ligar a TV":"Λογότυπο όταν ανοίγει η τηλεόραση",
 "Limpeza total":"Πλήρης καθαρισμός",
 "Regras da casa":"Κανόνες σπιτιού",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"δεν υπάρχει άδεια αποθήκευσης εκεί",
 "sem conexão":"χωρίς σύνδεση",
 "erro ao gravar":"σφάλμα εγγραφής",
-"erro inesperado":"μη αναμενόμενο σφάλμα"
+"erro inesperado":"μη αναμενόμενο σφάλμα",
+"Pular para o conteúdo":"Μετάβαση στο περιεχόμενο"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Απεγκατάσταση $1 εφαρμογών;"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Απόκρυψη $1 εφαρμογών;"],

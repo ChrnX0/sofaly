@@ -1,5 +1,13 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не турбувати під час фільмів: звичайні сповіщення чекають і повертаються підсумком (будильник, дверний дзвінок і сповіщення безпеки показуються завжди)",
+"DNS privado":"Приватний DNS",
+"Aqui você só escolhe qual servidor a TV consulta para achar endereços de sites. Quem filtra é o servidor que você escolher (por exemplo o AdGuard, que filtra rastreadores e malware). O Sofaly só liga a opção e não vê os sites que você visita. Se o servidor parar de responder, a TV volta para Automático.":"Тут ви лише обираєте, який сервер телевізор запитує про адреси сайтів. Фільтрує сервер, який ви оберете (наприклад, AdGuard, що фільтрує трекери та шкідливе ПЗ). Sofaly лише вмикає його й не бачить, які сайти ви відвідуєте. Якщо сервер перестане відповідати, телевізор повернеться до «Автоматично».",
+"Salvar e usar":"Зберегти й використати",
+"Nome (opcional)":"Назва (необов'язково)",
+"Endereço, ex.: dns.exemplo.com":"Адреса, напр. dns.example.com",
+"O DNS novo não respondeu. Voltei para o anterior.":"Новий DNS не відповів. Повернуто попередній.",
+"Endereço inválido. Use um nome como dns.exemplo.com (o Android não aceita número de IP).":"Неправильна адреса. Використовуйте назву на зразок dns.example.com (Android не приймає IP-адресу).",
+"troque de servidor antes de remover este":"перемкніть сервер, перш ніж видаляти цей",
 "Logo ao ligar a TV":"Логотип під час увімкнення телевізора",
 "Limpeza total":"Повне очищення",
 "Regras da casa":"Правила дому",
@@ -2473,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"немає дозволу на збереження там",
 "sem conexão":"немає з’єднання",
 "erro ao gravar":"помилка запису",
-"erro inesperado":"непередбачена помилка"
+"erro inesperado":"непередбачена помилка",
+"Pular para o conteúdo":"Перейти до вмісту"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Видалити застосунки ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Приховати застосунки ($1)?"],
