@@ -94,19 +94,33 @@ class BoasVindasActivity : Activity() {
         opcao(PrimeiraPergunta.Resposta.ALUGUEL, R.string.rec_aluguel, R.string.rec_aluguel_det)
         // Brainstorm item 14 (26/11/2026): quem troca de TV não recomeça do zero. Antes da pergunta valer, a TV nova
         // pode receber tudo da antiga (QR, ReceberTvActivity) ou de um backup no Drive (BackupNoturnoActivity).
-        lista.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.bv_ja_usava)),
-            LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(20); bottomMargin = dp(4); marginStart = dp(8) })
-        lista.addView(linha(getString(R.string.mtv_titulo), getString(R.string.mtv_cfg_det)) {
-            abrir(TvScreens.intent(this, TvScreens.RECEIVE_TV))
-        })
-        // Só com o login do Google configurado (revisor 26/11): numa TV zerada o id OAuth ainda não existe, e a linha
-        // levava a uma tela que só dizia "precisa da conta". Aí sobra "Trazer de outra TV" (ou restaurar pelo painel).
-        if (LoginGoogle.configurado(this)) lista.addView(linha(getString(R.string.drv_restaurar), getString(R.string.bv_backup_det)) {
-            abrir(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP))
-        })
+        // Vieses fase 2 (11/12/2026), regra "uma escolha nova por tela": a origem era uma 2ª pergunta com 2 linhas
+        // abaixo das respostas. Agora é UMA linha; com uma origem só ela já abre a tela, com duas abre as duas no lugar.
+        val origens = buildList<Triple<String, String, () -> Unit>> {
+            add(Triple(getString(R.string.mtv_titulo), getString(R.string.mtv_cfg_det)) { abrir(TvScreens.intent(this@BoasVindasActivity, TvScreens.RECEIVE_TV)) })
+            // Só com o login do Google configurado (revisor 26/11): numa TV zerada o id OAuth ainda não existe, e a linha
+            // levava a uma tela que só dizia "precisa da conta". Aí sobra "Trazer de outra TV" (ou restaurar pelo painel).
+            if (LoginGoogle.configurado(this@BoasVindasActivity)) add(Triple(getString(R.string.drv_restaurar), getString(R.string.bv_backup_det)) {
+                abrir(TvScreens.intent(this@BoasVindasActivity, TvScreens.NIGHTLY_BACKUP))
+            })
+        }
+        var focoOrigem: android.view.View? = null
+        if (origemAberta) origens.forEachIndexed { i, o ->
+            val v = linha(o.first, o.second, o.third)
+            lista.addView(v, LinearLayout.LayoutParams(-1, -2).apply { if (i == 0) topMargin = dp(12) })
+            if (i == 0) focoOrigem = v
+        } else {
+            val v = linha(getString(R.string.bv_ja_usava), origens.joinToString("  ·  ") { it.first }) {
+                if (origens.size == 1) origens[0].third() else { origemAberta = true; montarEscolha() }
+            }
+            lista.addView(v, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        }
         setContentView(raiz)
-        lista.getChildAt(0)?.requestFocus()
+        (focoOrigem ?: lista.getChildAt(0))?.requestFocus()
     }
+
+    /** A linha "Já usava…" foi aberta: as origens aparecem no lugar dela. */
+    private var origemAberta = false
 
     private fun montar() {
         if (UsoTv.escolhido(this) == null) { montarEscolha(); return }
