@@ -2756,6 +2756,86 @@ $('btnEsquecerAdGuard').addEventListener('click', async () => {
   if (r) { desenharAdGuard(r); $('resumoAdGuard').textContent = ''; $('dominiosAdGuard').replaceChildren(); }
 });
 
+// ---------- controle parental: escolher categorias e canais bloqueados, categorias infantis (PanelParental.kt) ----------
+
+let bloqueioCarregado = false;
+
+// Um item que liga e desliga: botão com aria-pressed + o estado em texto (cor sozinha não basta).
+function itemAlternavel(nome, contagem, marcado, rotuloEstado, aoClicar) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'botao-secundario alternar';
+  b.setAttribute('aria-pressed', String(!!marcado));
+  const n = document.createElement('span'); n.className = 'alternar-nome'; n.textContent = contagem == null ? nome : `${nome} (${contagem})`;
+  b.append(n);
+  if (marcado && rotuloEstado) { const s = document.createElement('span'); s.className = 'aviso-curto'; s.textContent = rotuloEstado; b.append(s); }
+  b.addEventListener('click', aoClicar);
+  return b;
+}
+
+// Grava com o PIN: tenta direto (a sessão pode já estar liberada) e, se pedir, abre a confirmação do PIN uma vez.
+async function alternarParental(corpo) {
+  mostrar($('statusBloqueio'), '');
+  try { return await chamar('POST', '/api/parental/toggle', corpo); }
+  catch (e) {
+    if (!(e instanceof PrecisaPin)) { mostrar($('statusBloqueio'), textoErro(e)); return null; }
+    return await confirmar('Confirme o PIN', 'Esta opção pede o PIN do painel.', 'Confirmar', () => chamar('POST', '/api/parental/toggle', corpo), false);
+  }
+}
+
+function desenharBloqueio(r) {
+  if (r.vazio) { mostrar($('statusBloqueio'), 'nenhum canal: cadastre uma conta em Configurações › TV e filmes e use "Testar e recarregar canais"'); }
+  const linhas = r.categorias.map((c) => {
+    const bloco = document.createElement('div');
+    bloco.className = 'linha-canal';
+    const b = itemAlternavel(c.nome, c.canais, c.bloqueada, 'bloqueada', async () => {
+      const x = await alternarParental({ tipo: 'grupo', valor: c.nome });
+      if (!x) return;
+      if (x.limite) { mostrar($('statusBloqueio'), 'limite de bloqueios atingido'); return; }
+      carregarBloqueio();
+    });
+    const ver = document.createElement('button');
+    ver.type = 'button'; ver.className = 'link'; ver.textContent = 'Canais';
+    ver.setAttribute('aria-expanded', 'false');
+    const lista = document.createElement('div');
+    lista.className = 'canais-da-categoria'; lista.hidden = true;
+    ver.addEventListener('click', async () => {
+      const abrir = lista.hidden;
+      lista.hidden = !abrir; ver.setAttribute('aria-expanded', String(abrir));
+      if (abrir) await carregarCanaisDaCategoria(c.nome, lista);
+    });
+    bloco.append(b, ver, lista);
+    return bloco;
+  });
+  $('listaBloqueio').replaceChildren(...linhas);
+  $('listaInfantis').replaceChildren(...r.infantis.map((c) => itemAlternavel(c.nome, c.tv + c.filmes + c.series, c.marcada, null, async () => {
+    const x = await alternarParental({ tipo: 'infantil', valor: c.nome });
+    if (!x) return;
+    if (x.limite) { mostrar($('statusBloqueio'), 'categoria adulta não pode ser infantil'); return; }
+    carregarBloqueio();
+  })));
+}
+
+async function carregarCanaisDaCategoria(grupo, caixa) {
+  try {
+    const r = await chamar('GET', '/api/parental/channels?grupo=' + encodeURIComponent(grupo));
+    caixa.replaceChildren(...r.canais.map((c) => itemAlternavel(c.nome, null, c.bloqueado || r.bloqueadaInteira,
+      r.bloqueadaInteira ? 'bloqueado pela categoria' : 'bloqueado', async () => {
+        if (r.bloqueadaInteira) { mostrar($('statusBloqueio'), 'a categoria inteira está bloqueada'); return; }
+        const x = await alternarParental({ tipo: 'canal', valor: c.id });
+        if (!x) return;
+        if (x.limite) { mostrar($('statusBloqueio'), 'limite de bloqueios atingido'); return; }
+        await carregarCanaisDaCategoria(grupo, caixa);
+      })));
+  } catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
+}
+
+async function carregarBloqueio() {
+  try { desenharBloqueio(await chamar('GET', '/api/parental/categories')); bloqueioCarregado = true; }
+  catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
+}
+
+$('detBloqueio').addEventListener('toggle', () => { if ($('detBloqueio').open && !bloqueioCarregado) { mostrar($('statusBloqueio'), 'carregando os canais…'); carregarBloqueio().then(() => { if ($('statusBloqueio').textContent === 'carregando os canais…') mostrar($('statusBloqueio'), ''); }); } });
 // ---------- DNS privado da TV (PanelDns.kt; mesma função da tela DnsActivity) ----------
 
 function desenharDns(r) {
