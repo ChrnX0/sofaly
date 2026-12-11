@@ -111,6 +111,12 @@ internal object DiagnosticsCommands {
                 if (TvOwner.hide(ctx, p, true)) { ObserverTv.startTrial(ctx, p, antes); "congelado; prova aberta: $antes" } else "não congelou"
             }
         } ?: "falta --es pacote"   // Observador: sinais, o que está fora do normal, recados e registro
+        // Mudo de teste com prazo (TestMute, 11/12/2026): "--ei minutos N" marca (1 a 720; 0 tira), sem "minutos" lê.
+        // Só a marca: o mudo em si continua sendo o appops do teste; vencida a marca, a autocura devolve o som.
+        "test_mute" -> {
+            if (i.hasExtra("minutos")) br.paulo.tvlauncher.privilege.TestMuteMark.set(ctx, i.getIntExtra("minutos", 0))
+            br.paulo.tvlauncher.privilege.TestMuteMark.describe(ctx)
+        }
         "abertura" -> br.paulo.tvlauncher.observer.StartupTrace.relatorio()   // abertura a frio em etapas (StartupTrace.kt)
         // --ez ligar true|false: fotos da pilha da thread principal nas próximas aberturas a frio (deixa a abertura mais lenta)
         "abertura_amostrar" -> java.io.File(ctx.filesDir, br.paulo.tvlauncher.observer.StartupTrace.FLAG_AMOSTRAR).let { f ->
