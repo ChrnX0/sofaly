@@ -2473,7 +2473,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"sin permiso para guardar ahí",
 "sem conexão":"sin conexión",
 "erro ao gravar":"error al guardar",
-"erro inesperado":"error inesperado"
+"erro inesperado":"error inesperado",
+"Pular para o conteúdo":"Saltar al contenido"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","¿Desinstalar $1 app(s)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","¿Ocultar $1 app(s)?"],

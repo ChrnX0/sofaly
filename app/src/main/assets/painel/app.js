@@ -3950,7 +3950,8 @@ function manterNaVista(alvo, ms = 3000) {
   };
   manterNaVista.parar = parar;
   for (const s of SINAIS) window.addEventListener(s, parar, true);
-  alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Com "reduzir movimento" a rolagem é instantânea (WCAG 2.3.3), igual à de navigation.js.
+  alvo.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   realcar();
   let antes = noDocumento();
   const passo = () => {
