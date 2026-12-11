@@ -2469,7 +2469,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"tidak ada izin untuk menyimpan di sana",
 "sem conexão":"tidak ada koneksi",
 "erro ao gravar":"kesalahan saat menulis",
-"erro inesperado":"kesalahan tak terduga"
+"erro inesperado":"kesalahan tak terduga",
+"Pular para o conteúdo":"Lewati ke konten"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Copot $1 aplikasi?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Sembunyikan $1 aplikasi?"],

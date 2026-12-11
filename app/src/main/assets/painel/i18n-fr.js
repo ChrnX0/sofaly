@@ -2469,7 +2469,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"pas l’autorisation d’y enregistrer",
 "sem conexão":"pas de connexion",
 "erro ao gravar":"erreur d’écriture",
-"erro inesperado":"erreur inattendue"
+"erro inesperado":"erreur inattendue",
+"Pular para o conteúdo":"Aller au contenu"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Désinstaller $1 app(s) ?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Masquer $1 app(s) ?"],

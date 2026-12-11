@@ -2469,7 +2469,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"oraya kaydetme izni yok",
 "sem conexão":"bağlantı yok",
 "erro ao gravar":"yazma hatası",
-"erro inesperado":"beklenmeyen hata"
+"erro inesperado":"beklenmeyen hata",
+"Pular para o conteúdo":"İçeriğe geç"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 uygulama kaldırılsın mı?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 uygulama gizlensin mi?"],

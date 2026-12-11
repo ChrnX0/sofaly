@@ -2469,7 +2469,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"nincs engedély az ottani mentéshez",
 "sem conexão":"nincs kapcsolat",
 "erro ao gravar":"írási hiba",
-"erro inesperado":"váratlan hiba"
+"erro inesperado":"váratlan hiba",
+"Pular para o conteúdo":"Ugrás a tartalomra"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Eltávolít $1 alkalmazást?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Elrejt $1 alkalmazást?"],
