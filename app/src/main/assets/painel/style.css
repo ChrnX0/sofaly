@@ -1913,3 +1913,23 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 .rotina-chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .rotina-ativa { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 #btnNovaRotina { margin-top: 12px; }
+
+/* Família conectada (connected-family.js): link + QR copiável, chips de validade e lista de recados em vídeo */
+.famc-caixa { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.famc-link-bloco { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px; border-radius: var(--t-radius-medium); background: var(--afundado); }
+.famc-qr { width: 160px; height: 160px; border-radius: var(--t-radius-small); background: #ffffff; padding: 6px; flex: none; }
+.famc-link-lado { display: flex; flex-direction: column; gap: 10px; flex: 1 1 220px; min-width: 0; }
+.famc-link-texto { margin: 0; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; word-break: break-word; color: var(--texto); }
+.famc-validade { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.famc-validade > .rotulo-campo { font-size: 14px; font-weight: 600; color: var(--texto-fraco); }
+.famc-opcoes { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.famc-opcao { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 6px 0; cursor: pointer; }
+.famc-opcao input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
+.famc-opcao-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.famc-opcao-det { font-size: 14px; color: var(--texto-fraco); }
+.famc-video { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.famc-video-info { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; min-width: 0; }
+.famc-video-topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.famc-video-texto { color: var(--texto); overflow-wrap: anywhere; }
+.famc-video-info .quando { color: var(--texto-fraco); font-size: 14px; }
+

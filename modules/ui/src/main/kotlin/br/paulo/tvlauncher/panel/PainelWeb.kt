@@ -570,6 +570,7 @@ object PainelWeb {
         "/ideias.js" to ("ideias.js" to "text/javascript; charset=utf-8"),   // ideias de 12/11/2026 (aba Extras)
         "/cuidar.js" to ("cuidar.js" to "text/javascript; charset=utf-8"),   // Cuidar de longe (ideias 77-79)
         "/rotinas.js" to ("rotinas.js" to "text/javascript; charset=utf-8"),   // Rotinas (horário que liga/abre/desliga)
+        "/connected-family.js" to ("connected-family.js" to "text/javascript; charset=utf-8"),   // Família conectada (link, vídeos e TVs da família)
         "/sw.js" to ("sw.js" to "text/javascript; charset=utf-8"),   // avisos no celular (Web Push): o service worker
         // Fonte Manrope (a mesma da TV), só as letras latinas: 12 KB cada (visual de 13/11/2026).
         "/manrope-400.woff2" to ("manrope-400.woff2" to "font/woff2"),

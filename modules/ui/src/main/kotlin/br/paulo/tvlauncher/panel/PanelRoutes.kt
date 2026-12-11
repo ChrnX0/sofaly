@@ -444,6 +444,15 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "POST" -> return rotinasSalvar(req, token, ip)
         }
         "/api/routines/delete" -> if (req.metodo == "POST") return rotinasApagar(req, token, ip)
+        "/api/family-link" -> if (req.metodo == "GET") return json(200, PanelConnectedFamily.state(app))
+        "/api/family-link/qr" -> if (req.metodo == "GET") return familyLinkQr()
+        "/api/family-link/toggle" -> if (req.metodo == "POST") return PanelConnectedFamily.toggle(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/rotate" -> if (req.metodo == "POST") return PanelConnectedFamily.rotate(app, sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/expiry" -> if (req.metodo == "POST") return PanelConnectedFamily.expiry(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/videos" -> if (req.metodo == "POST") return PanelConnectedFamily.acceptVideos(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/videos/play" -> if (req.metodo == "POST") return PanelConnectedFamily.playVideo(app, corpoJson(req), ip).let { json(it.first, it.second) }
+        "/api/family-link/videos/delete" -> if (req.metodo == "POST") return PanelConnectedFamily.deleteVideo(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
+        "/api/family-link/tvs" -> if (req.metodo == "POST") return PanelConnectedFamily.setTvs(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
         "/api/houses" -> if (req.metodo == "GET") return housesState()
         "/api/houses/code" -> if (req.metodo == "POST") return housesCode(token, ip)
         "/api/houses/use" -> if (req.metodo == "POST") return housesUse(req, token, ip)
