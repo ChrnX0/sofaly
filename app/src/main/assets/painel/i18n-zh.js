@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"跳到内容",
 "Chave de acesso":"访问密钥",
 "Acesso avançado":"高级访问",
+"Testando…":"正在测试…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"没有解析出任何域名。请选择其他服务器或“自动”。",
+"sem criptografia":"未加密",
+"TLS ativo":"TLS 已启用",
+"sem TLS no momento":"当前无 TLS",
 "Rotinas":"例行程序",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"在设定的时间开电视、打开应用、运行场景或关电视。创建、修改和删除都需要 PIN。",
 "Nenhuma rotina ainda.":"还没有例行程序。",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","在新电视上恢复失败：$T1；没有任何改动"],
 ["^falhou: (.+)$","失败：$T1"],
 ["^Sofy, recados: (\\d+)$","Sofy，$1 条消息"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","$1 毫秒内解析成功，$T2"],
 ]});

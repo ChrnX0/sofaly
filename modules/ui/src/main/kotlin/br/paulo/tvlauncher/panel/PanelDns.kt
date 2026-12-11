@@ -64,3 +64,18 @@ internal fun PainelWeb.dnsRemover(req: Requisicao, token: String?, ip: String): 
     PainelArmazem.registrar(app, ip, "dns: remover", host)
     return json(200, dnsEstado())
 }
+
+/**
+ * Só leitura: resolve um nome de verdade pela rede da TV (o mesmo teste do botão "testar" da tela DnsActivity).
+ * Pode levar até ~9 s (Dns.testarResolucao repete enquanto o Android valida o TLS), por isso o painel chama por POST (prazo maior).
+ * {"ms": número ou null (nenhum nome resolveu), "tls": DNS privado ativo agora, "cripto": false só no modo Desligado}
+ */
+internal fun PainelWeb.dnsTestar(): Resposta {
+    val modo = Dns.atual(app).modo
+    val ms = Dns.testarResolucao(app)
+    val situacao = Dns.situacaoDaRede(app)
+    return json(200, JSONObject()
+        .put("ms", ms ?: JSONObject.NULL)
+        .put("tls", situacao.tlsAtivo)
+        .put("cripto", modo != Dns.Modo.DESLIGADO))
+}

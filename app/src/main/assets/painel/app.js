@@ -2950,6 +2950,20 @@ async function removerDns(host) {
   if (r) desenharDns(r);
 }
 
+// Resolve um nome de verdade pela rede da TV (mesmo teste da tela da TV). Pode levar até ~9 s; por isso POST (prazo maior).
+$('btnTestarDns').addEventListener('click', async () => {
+  const b = $('btnTestarDns');
+  b.disabled = true;
+  mostrar($('statusDns'), 'Testando…');
+  try {
+    const r = await chamar('POST', '/api/dns/test', {});
+    mostrar($('statusDns'), r.ms == null
+      ? 'Nenhum nome resolveu. Escolha outro servidor ou Automático.'
+      : `Resolveu em ${r.ms} ms, ${!r.cripto ? 'sem criptografia' : r.tls ? 'TLS ativo' : 'sem TLS no momento'}`);
+  } catch (e) { mostrar($('statusDns'), textoErro(e)); }
+  b.disabled = false;
+});
+
 $('formDns').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const host = $('campoEnderecoDns').value.trim();

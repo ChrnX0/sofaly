@@ -14,3 +14,11 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com https://cloudflareinsights.com; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+# Desempenho (11/12/2026): fontes e papel de parede nunca mudam sem trocar o nome do arquivo; os idiomas (i18n*.js) podem mudar a cada deploy.
+/assets/stage/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/stage/wallpaper-sky*.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/stage/i18n*.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400

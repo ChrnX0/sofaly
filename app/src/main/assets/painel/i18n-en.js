@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Skip to content",
 "Chave de acesso":"Access key",
 "Acesso avançado":"Advanced access",
+"Testando…":"Testing…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"No name resolved. Pick another server or Automatic.",
+"sem criptografia":"no encryption",
+"TLS ativo":"TLS active",
+"sem TLS no momento":"no TLS right now",
 "Rotinas":"Routines",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"Turns the TV on, opens an app, runs a scene or turns the TV off at a set time. Creating, changing and deleting ask for the PIN.",
 "Nenhuma rotina ainda.":"No routines yet.",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","the restore failed on the new TV: $T1; nothing changed"],
 ["^falhou: (.+)$","failed: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, messages: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Resolved in $1 ms, $T2"],
 ]});

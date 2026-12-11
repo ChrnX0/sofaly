@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Salt la conținut",
 "Chave de acesso":"Cheie de acces",
 "Acesso avançado":"Acces avansat",
+"Testando…":"Se testează…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Niciun nume nu a fost rezolvat. Alege alt server sau Automat.",
+"sem criptografia":"fără criptare",
+"TLS ativo":"TLS activ",
+"sem TLS no momento":"fără TLS în acest moment",
 "Rotinas":"Rutine",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"Pornește televizorul, deschide o aplicație, rulează o scenă sau oprește televizorul la o oră stabilită. Crearea, modificarea și ștergerea cer PIN-ul.",
 "Nenhuma rotina ainda.":"Încă nu există rutine.",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","restaurarea pe noul televizor a eșuat: $T1; nu s-a schimbat nimic"],
 ["^falhou: (.+)$","a eșuat: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, mesaje: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Rezolvat în $1 ms, $T2"],
 ]});

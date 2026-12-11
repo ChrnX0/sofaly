@@ -42,6 +42,11 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/stage/fonts/nunito-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/stage/fonts/nunito-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/stage/fonts/nunito-latin-900-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/stage/fonts/manrope-latin-700-normal.woff2">
+
 <style>
 @font-face{font-family:Nunito;font-weight:300;font-display:swap;src:url(assets/stage/fonts/nunito-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(assets/stage/fonts/nunito-latin-400-normal.woff2) format('woff2')}
@@ -65,8 +70,11 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 #stage{position:fixed;inset:0;overflow:hidden}
 
 /* fundo: foto do papel de parede sob véu escuro neutro, mais denso embaixo (como a HOME) */
-.bg{position:absolute;inset:-3%;background:#000 url(assets/stage/wallpaper-sky.jpg) var(--bx) var(--by)/cover no-repeat;transform:scale(var(--bs));filter:saturate(1.05);
+.bg{position:absolute;inset:-3%;background:#000 url(assets/stage/wallpaper-sky.webp) var(--bx) var(--by)/cover no-repeat;transform:scale(var(--bs));filter:saturate(1.05);
   transition:background-position 1.1s var(--ease),transform 1.4s var(--ease);animation:drift 46s ease-in-out infinite alternate}
+@media (max-width:700px){.bg{background-image:url(assets/stage/wallpaper-sky-m.webp)}}
+/* Antes do 1º quadro montado pelo JS, só o papel de parede aparece: evita o salto de layout (CLS) quando ilha, texto e linha entram. */
+html:not(.rdy) .island,html:not(.rdy) .center,html:not(.rdy) #rail,html:not(.rdy) .wline,html:not(.rdy) .clip,html:not(.rdy) .tools,html:not(.rdy) .brandpill{visibility:hidden}
 /* o céu respira devagar: deriva de 1% (propriedade translate, separada do zoom por mundo) */
 @keyframes drift{from{translate:-1% .4%}to{translate:1% -.6%}}
 @media (prefers-reduced-motion:reduce){.bg{animation:none}}
@@ -754,17 +762,22 @@ addEventListener('popstate',()=>{const id=SA[location.hash.slice(1)];if(id){shPu
 metrics();
 const h0=ORDER.indexOf(location.hash.slice(1));cur=h0>=0?h0:0;
 const sel0=$('lang');Object.keys(I18N).sort((a,b)=>a==='en'?-1:b==='en'?1:0).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=(FLAG[c]||'')+' '+(I18N[c].label||c);sel0.appendChild(o)});
+/* Cada idioma vem num arquivo próprio (i18n-<l>.js, ~25 KB); i18n.js só traz o inglês + os nomes dos idiomas. */
+function ensureLang(c,cb){if(c==='en'||!I18N[c]||I18N[c].ui)return cb();const s=document.createElement('script');s.src='assets/stage/i18n-'+c+'.js';
+  s.onload=cb;s.onerror=()=>{delete I18N[c];cb()};document.head.appendChild(s)}
 function storeGet(){try{return localStorage.getItem('sofaly_lang')}catch(e){return null}}function storeSet(v){try{localStorage.setItem('sofaly_lang',v)}catch(e){}}
 function pickLang(){const F=document.documentElement.dataset.lang;if(F&&F!=='en'&&I18N[F])return F;let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q&&I18N[q])return q;const s=storeGet();if(s&&I18N[s])return s;
   const codes=Object.keys(I18N),want=(navigator.languages||[navigator.language||'']).map(l=>l.toLowerCase());
   for(const l of want){const h=codes.find(c=>c.toLowerCase()===l)||codes.find(c=>c.toLowerCase()===l.split('-')[0]);if(h)return h}return 'en'}
 function rerender(){icons.forEach((e,i)=>e.setAttribute('aria-label',W[ORDER[i]].n));showRow(false);setLine(true,0);setCenter(1);setIsland(ORDER[cur],true);marquee()}
 setTimeout(()=>{try{hideHint()}catch(e){}},5000);sel0.addEventListener('change',()=>{const c=sel0.value;storeSet(c);const d=document.documentElement.dataset;
-  if(d.base!==undefined){location.href=(d.base+(c==='en'?'':c+'/')+(d.index||'')||'./')+(sh?'#'+sh:'');return}setLang(c);rerender()});
-setLang(pickLang());sel0.value=LANG;icons.forEach((e,i)=>e.setAttribute("aria-label",W[ORDER[i]].n));railLayout();showRow(false);setLine(true,0);setCenter(1);setBg(ORDER[cur]);root.setProperty('--wc',wcol(ORDER[cur]));setIsland(ORDER[cur],true);
-requestAnimationFrame(()=>{ringTo(true);place(ORDER[cur],true)});
+  if(d.base!==undefined){location.href=(d.base+(c==='en'?'':c+'/')+(d.index||'')||'./')+(sh?'#'+sh:'');return}ensureLang(c,()=>{setLang(c);rerender()})});
+function boot(){setLang(pickLang());sel0.value=LANG;icons.forEach((e,i)=>e.setAttribute("aria-label",W[ORDER[i]].n));railLayout();showRow(false);setLine(true,0);setCenter(1);setBg(ORDER[cur]);root.setProperty('--wc',wcol(ORDER[cur]));setIsland(ORDER[cur],true);
+requestAnimationFrame(()=>{ringTo(true);place(ORDER[cur],true);document.documentElement.classList.add('rdy')});
 {const id0=SA[location.hash.slice(1)];if(id0)openSheet(id0,{quiet:true,from:bp})}
-document.fonts&&document.fonts.ready.then(()=>{ringTo(true);setIsland(ORDER[cur],true);marquee()});
+document.fonts&&document.fonts.ready.then(()=>{ringTo(true);setIsland(ORDER[cur],true);marquee()})}
+setTimeout(()=>document.documentElement.classList.add('rdy'),4000);
+ensureLang(pickLang(),boot);
 </script>
 </body>
 </html>

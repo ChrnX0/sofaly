@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Gå til indhold",
 "Chave de acesso":"Adgangsnøgle",
 "Acesso avançado":"Avanceret adgang",
+"Testando…":"Tester…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Intet navn blev slået op. Vælg en anden server eller Automatisk.",
+"sem criptografia":"uden kryptering",
+"TLS ativo":"TLS aktivt",
+"sem TLS no momento":"ingen TLS lige nu",
 "Rotinas":"Rutiner",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"Tænder tv'et, åbner en app, kører en scene eller slukker tv'et på et bestemt tidspunkt. Oprettelse, ændring og sletning kræver PIN-koden.",
 "Nenhuma rotina ainda.":"Ingen rutiner endnu.",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","gendannelsen på det nye tv mislykkedes: $T1; intet er ændret"],
 ["^falhou: (.+)$","mislykkedes: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, beskeder: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Slået op på $1 ms, $T2"],
 ]});

@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"本文へスキップ",
 "Chave de acesso":"アクセスキー",
 "Acesso avançado":"高度なアクセス",
+"Testando…":"テスト中…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"どの名前も解決できませんでした。別のサーバーか「自動」を選んでください。",
+"sem criptografia":"暗号化なし",
+"TLS ativo":"TLS 有効",
+"sem TLS no momento":"現在 TLS なし",
 "Rotinas":"ルーティン",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"決めた時刻にテレビをつける、アプリを開く、シーンを実行する、テレビを消す。作成・変更・削除には PIN が必要です。",
 "Nenhuma rotina ainda.":"ルーティンはまだありません。",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","新しい TV での復元に失敗しました: $T1。何も変更されていません"],
 ["^falhou: (.+)$","失敗: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy、メッセージ $1件"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","$1 ms で解決、$T2"],
 ]});

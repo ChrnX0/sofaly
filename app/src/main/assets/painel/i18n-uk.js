@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Перейти до вмісту",
 "Chave de acesso":"Ключ доступу",
 "Acesso avançado":"Розширений доступ",
+"Testando…":"Перевірка…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Жодне ім’я не розв’язалося. Виберіть інший сервер або Автоматично.",
+"sem criptografia":"без шифрування",
+"TLS ativo":"TLS увімкнено",
+"sem TLS no momento":"зараз без TLS",
 "Rotinas":"Рутини",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"Вмикає телевізор, відкриває застосунок, запускає сцену або вимикає телевізор у заданий час. Створення, зміна й видалення потребують PIN-коду.",
 "Nenhuma rotina ainda.":"Рутин ще немає.",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","відновлення на новому телевізорі не вдалося: $T1; нічого не змінилося"],
 ["^falhou: (.+)$","не вдалося: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, повідомлень: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Розв’язано за $1 мс, $T2"],
 ]});

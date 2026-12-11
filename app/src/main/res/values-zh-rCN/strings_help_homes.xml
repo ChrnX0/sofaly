@@ -42,8 +42,8 @@
     <string name="hoh_forgot">完成。从现在起使用新代码；已发送的内容会在 30 天内删除。</string>
     <string name="hoh_row_det">它与其他家庭分享什么，以及如何关闭</string>
     <string name="hoh_sentry_start">发送崩溃报告</string>
-    <string name="hoh_sentry_start_det">可选。如果 Sofaly 崩溃，会发送技术跟踪信息（仅代码行，绝不包含消息、名称、地址或您输入的任何内容）。在您选择之前保持关闭。</string>
+    <string name="hoh_sentry_start_det">可选。如果 Sofaly 崩溃或卡死，它会向美国的 Sentry 服务发送技术记录：代码行、Sofaly 版本、电视型号、Android 版本，以及更新后变慢时的两个速度数值。绝不发送消息、名称、应用或你输入的任何内容。在你选择之前保持关闭。</string>
     <string name="hoh_sentry_stop">停止发送崩溃报告</string>
-    <string name="hoh_sentry_stop_det">不再发送任何内容。另一个开关不变。</string>
-    <string name="hoh_sentry_thanks">谢谢！崩溃报告已开启。</string>
+    <string name="hoh_sentry_stop_det">不会再发送任何内容。“帮助其他家庭”不受影响。</string>
+    <string name="hoh_sentry_thanks">谢谢！崩溃报告已开启。“查看今天会发送什么”会准确显示发送的内容。</string>
 </resources>

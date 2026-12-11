@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Lewati ke konten",
 "Chave de acesso":"Kunci akses",
 "Acesso avançado":"Akses lanjutan",
+"Testando…":"Menguji…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Tidak ada nama yang terselesaikan. Pilih server lain atau Otomatis.",
+"sem criptografia":"tanpa enkripsi",
+"TLS ativo":"TLS aktif",
+"sem TLS no momento":"belum ada TLS",
 "Rotinas":"Rutinitas",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"Menyalakan TV, membuka aplikasi, menjalankan adegan, atau mematikan TV pada jam tertentu. Membuat, mengubah, dan menghapus memerlukan PIN.",
 "Nenhuma rotina ainda.":"Belum ada rutinitas.",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","pemulihan di TV baru gagal: $T1; tidak ada yang berubah"],
 ["^falhou: (.+)$","gagal: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, pesan: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Terselesaikan dalam $1 ms, $T2"],
 ]});

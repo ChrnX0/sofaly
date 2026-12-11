@@ -39,16 +39,22 @@ Este arquivo é lido por **qualquer IA** que assuma. Em dúvida entre agir e per
 
 > Preenchido pelo Claude no momento da passagem. Se estiver vazio, a passagem ainda não foi feita: não assuma nada.
 
-- Data/hora da passagem: _a preencher_
-- PRs abertos e o que falta em cada: _a preencher_
-- Última versão na Sala e estado da Sala: _a preencher_
-- Threads do projeto (links): _a preencher_
-- O que o Claude deixou em andamento (não mexer): _a preencher_
-- Primeiras tarefas sugeridas ao Antigravity (da seção 2): _a preencher_
+- Data/hora da passagem: 11/12/2026, 13:38Z (10:38 BRT). O Claude volta na **segunda 14/12, 16h BRT**.
+- Mesclado até agora: PRs #2050 a #2089 (o #2085 é o Sentry com DSN vazio: não preencha o DSN). Links das threads: peça ao Paulo (ficam no projeto Sofaly, no Claude).
+- PRs abertos: confira com `gh api repos/ChrnX0/sofaly/pulls?state=open`. Não verifiquei a lista no momento da passagem.
+- Sala: não verifiquei a versão instalada agora. LG desligada (medir troca de mundo fica para depois). Regras da Sala da seção 1 valem: mudo 22h-8h, não mexer sem o Paulo confirmar que está livre.
+- Pendências (NÃO fazer sem o Paulo):
+  - Card do Sentry: espera o Paulo escolher o navegador.
+  - Build de teste do #2089 e medir a 1ª fala (precisa da Sala).
+  - Medir troca de mundo (precisa da LG ligada).
+  - 11 telas da proposta "Forte" no painel web (Rotinas, Família, Armazenamento, Apps): trabalho de UX em andamento, combine com o Paulo antes de tocar.
+  - Coleta do clima falhou em 10 e 11/12: só investigar por código, sem mexer em segredos nem Cloudflare.
+  - Revisão (checklist): 515 ok, 38 a testar (testes na TV; só o Claude/Paulo).
+- Primeiras tarefas sugeridas: (1) textos e traduções que faltam nas 26 línguas; (2) caça a defeitos por código com teste, em PR pequeno; (3) site `sofaly.tv` e UX do painel só em ajustes pequenos.
 
-## 5. PASSAGEM DE VOLTA (obrigatória antes de o Paulo voltar ao Claude)
+## 5. PASSAGEM DE VOLTA (obrigatória, até segunda 14/12 às 16h BRT)
 
-Quando o Paulo disser que vai voltar ao Claude, **antes** disso o Antigravity:
+O Antigravity **escreve o `VOLTA.md`** para devolver o trabalho. Quando o Paulo disser que vai voltar ao Claude (previsto segunda 16h BRT), **antes** disso o Antigravity:
 
 1. Termina ou deixa em rascunho o PR em andamento; não deixa branch sem PR.
 2. Atualiza `docs/passagem/VOLTA.md` (crie se não existir) com: o que **mesclou** (nº e título dos PRs), o que **deixou aberto** (PRs, branches, o que falta), o que **achou** (defeitos, dúvidas, decisões que dependem do Paulo) e o que **não verificou**.

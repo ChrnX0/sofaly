@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"सामग्री पर जाएँ",
 "Chave de acesso":"एक्सेस कुंजी",
 "Acesso avançado":"उन्नत एक्सेस",
+"Testando…":"जाँच हो रही है…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"कोई नाम हल नहीं हुआ। कोई दूसरा सर्वर या स्वचालित चुनें।",
+"sem criptografia":"बिना एन्क्रिप्शन",
+"TLS ativo":"TLS चालू",
+"sem TLS no momento":"अभी TLS नहीं",
 "Rotinas":"रूटीन",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"तय समय पर टीवी चालू करता है, ऐप खोलता है, सीन चलाता है या टीवी बंद करता है। बनाने, बदलने और मिटाने के लिए PIN चाहिए।",
 "Nenhuma rotina ainda.":"अभी कोई रूटीन नहीं है।",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","नए टीवी पर बहाली विफल रही: $T1; कुछ नहीं बदला"],
 ["^falhou: (.+)$","विफल: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, संदेश: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","$1 ms में हल हुआ, $T2"],
 ]});

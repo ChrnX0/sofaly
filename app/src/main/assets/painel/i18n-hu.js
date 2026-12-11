@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Ugrás a tartalomra",
 "Chave de acesso":"Hozzáférési kulcs",
 "Acesso avançado":"Speciális hozzáférés",
+"Testando…":"Tesztelés…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Egyetlen név sem oldódott fel. Válassz másik szervert vagy az Automatikust.",
+"sem criptografia":"titkosítás nélkül",
+"TLS ativo":"TLS aktív",
+"sem TLS no momento":"most nincs TLS",
 "Rotinas":"Rutinok",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"Egy adott időpontban bekapcsolja a tévét, megnyit egy alkalmazást, elindít egy jelenetet vagy kikapcsolja a tévét. A létrehozáshoz, módosításhoz és törléshez PIN kell.",
 "Nenhuma rotina ainda.":"Még nincs rutin.",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","a visszaállítás az új tévén nem sikerült: $T1; semmi sem változott"],
 ["^falhou: (.+)$","sikertelen: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, üzenetek: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Feloldva $1 ms alatt, $T2"],
 ]});

@@ -187,6 +187,9 @@ class ExtrasActivity : Activity() {
         }
         linha({ getString(R.string.ad_titulo) }) { startActivity(Intent(this, AddonsActivity::class.java)) }
         linha({ getString(R.string.sv_linha) }) { startActivity(Intent(this, ServicosFilmesActivity::class.java)) }
+        linha({ getString(R.string.hoh_title_short) }) {
+            startActivity(Intent(this, HelpOtherHomesActivity::class.java).putExtra(HelpOtherHomesActivity.EXTRA_MODE, HelpOtherHomesActivity.MODE_SETTINGS))
+        }
     }
 
     /** Sem o Device Owner: o título da janela de atualização e o aviso de que ela precisa do dono; com ele, null. */

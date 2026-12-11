@@ -19,7 +19,8 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     BACKUP("sistema", "cartaoBackupNoturnoCifrado"),
     PLUGINS("telainicial", "cartaoPlugins"),
     ADDONS("tvfilmes", "cartaoAddons"),
-    SERVICOS("tvfilmes", "cartaoServicos");
+    SERVICOS("tvfilmes", "cartaoServicos"),
+    AJUDAR_CASAS("sistema", "cartaoObservador");
 
     /** O pedaço `ir=` do endereço: "extras.cartaoCasa" ou só "fotos". */
     val ir: String get() = if (cartao.isEmpty()) aba else "$aba.$cartao"

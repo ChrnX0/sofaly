@@ -437,6 +437,7 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "GET" -> return json(200, dnsEstado())
             "POST" -> return dnsEscolher(req, token, ip)
         }
+        "/api/dns/test" -> if (req.metodo == "POST") return dnsTestar()
         "/api/dns/remove" -> if (req.metodo == "POST") return dnsRemover(req, token, ip)
         "/api/routines" -> when (req.metodo) {
             "GET" -> return json(200, rotinasEstado())

@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"본문으로 건너뛰기",
 "Chave de acesso":"접근 키",
 "Acesso avançado":"고급 접근",
+"Testando…":"테스트 중…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"확인된 이름이 없습니다. 다른 서버나 자동을 선택하세요.",
+"sem criptografia":"암호화 없음",
+"TLS ativo":"TLS 사용 중",
+"sem TLS no momento":"현재 TLS 없음",
 "Rotinas":"루틴",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"정해진 시간에 TV를 켜거나, 앱을 열거나, 장면을 실행하거나, TV를 끕니다. 만들기·변경·삭제에는 PIN이 필요합니다.",
 "Nenhuma rotina ainda.":"아직 루틴이 없습니다.",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","새 TV에서 복원에 실패했습니다: $T1; 바뀐 것은 없습니다"],
 ["^falhou: (.+)$","실패: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, 메시지 $1개"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","$1 ms 만에 확인됨, $T2"],
 ]});

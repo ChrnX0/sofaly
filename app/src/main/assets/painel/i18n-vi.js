@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Chuyển đến nội dung",
 "Chave de acesso":"Khóa truy cập",
 "Acesso avançado":"Quyền truy cập nâng cao",
+"Testando…":"Đang kiểm tra…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Không phân giải được tên nào. Hãy chọn máy chủ khác hoặc Tự động.",
+"sem criptografia":"không mã hóa",
+"TLS ativo":"TLS đang bật",
+"sem TLS no momento":"hiện chưa có TLS",
 "Rotinas":"Thói quen",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"Bật TV, mở ứng dụng, chạy một cảnh hoặc tắt TV vào giờ đã đặt. Tạo, đổi và xóa đều cần mã PIN.",
 "Nenhuma rotina ainda.":"Chưa có thói quen nào.",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","khôi phục trên TV mới thất bại: $T1; không có gì thay đổi"],
 ["^falhou: (.+)$","thất bại: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, $1 tin nhắn"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Đã phân giải trong $1 ms, $T2"],
 ]});

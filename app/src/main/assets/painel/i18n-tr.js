@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"İçeriğe geç",
 "Chave de acesso":"Erişim anahtarı",
 "Acesso avançado":"Gelişmiş erişim",
+"Testando…":"Test ediliyor…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Hiçbir ad çözülemedi. Başka bir sunucu veya Otomatik seçin.",
+"sem criptografia":"şifreleme yok",
+"TLS ativo":"TLS etkin",
+"sem TLS no momento":"şu anda TLS yok",
 "Rotinas":"Rutinler",
 "Liga a TV, abre um app, roda uma cena ou desliga a TV num horário. Criar, mudar e apagar pedem o PIN.":"Belirli bir saatte TV'yi açar, bir uygulama açar, bir sahne çalıştırır veya TV'yi kapatır. Oluşturma, değiştirme ve silme PIN ister.",
 "Nenhuma rotina ainda.":"Henüz rutin yok.",
@@ -2878,4 +2883,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","yeni TV'de geri yükleme başarısız oldu: $T1; hiçbir şey değişmedi"],
 ["^falhou: (.+)$","başarısız: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, mesajlar: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","$1 ms içinde çözüldü, $T2"],
 ]});
