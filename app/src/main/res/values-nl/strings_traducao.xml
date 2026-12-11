@@ -79,7 +79,7 @@
     <string name="cf_apertar">%1$s indrukken</string>
     <string name="cf_digitar">Tekst typen</string>
     <string name="cf_abrir">%1$s openen</string>
-    <string name="cf_instalar_de">APK van %1$s installeren</string>
+    <string name="cf_instalar_de">App installeren van %1$s</string>
     <string name="cf_desinstalar">%1$s verwijderen</string>
     <string name="cf_atualizar">Sofaly nu bijwerken</string>
     <string name="cf_aviso">Bericht op het scherm: %1$s</string>

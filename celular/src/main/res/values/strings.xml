@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">This phone forgets this TV. To use it again, read the QR code.</string>
     <string name="cel_aponte">Point at the code on the TV</string>
     <string name="cel_qr_invalido">This is not a code from the TV. On the TV, open Settings › Home and remote access › Remote access › Sign in from your phone.</string>
-    <string name="cel_cert_outro">The TV answered with a different certificate. If you renewed it, read the QR code again.</string>
+    <string name="cel_cert_outro">The TV changed its security key. Read the QR code on the TV again.</string>
     <string name="cel_casa_padrao">Home</string>
     <string name="cel_casa_qual">Which home is this TV in?</string>
     <string name="cel_casa_nova">Another home…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">Mute</string>
     <string name="cel_ctrl_sem_tv">The TV didn\'t answer. Is it on and on the same network?</string>
     <string name="cel_ctrl_fora">Sent over the internet.</string>
-    <string name="cel_ctrl_cert_novo">The TV has a new security certificate. Scan the QR code on the TV again.</string>
-    <string name="cel_ctrl_recusou">The TV couldn\'t do that now.</string>
+    <string name="cel_ctrl_cert_novo">The TV changed its security key. Read the QR code on the TV again.</string>
+    <string name="cel_ctrl_recusou">The TV couldn\'t do that now. Try again in a moment.</string>
     <string name="cel_ctrl_entrar">Sign in once with the TV PIN in the panel; then the remote works.</string>
     <string name="cel_notif_canal">TV remote</string>
     <string name="cel_notif_texto">Pause and volume without opening the app</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Send to %1$s</string>
     <string name="cel_enviar_lendo">Reading the file…</string>
-    <string name="cel_enviar_nada">Couldn\'t read that file.</string>
+    <string name="cel_enviar_nada">Couldn\'t read that file. Choose it again or pick another.</string>
     <string name="cel_enviar_fechar">Close</string>
     <string name="cel_enviar_n">%1$d files</string>
     <string name="cel_enviar_mostrar">Show on the TV</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">Save on the TV</string>
     <string name="cel_enviar_mandando">Sending… %1$d%%</string>
     <string name="cel_enviar_pronto">Done. It\'s on the TV.</string>
-    <string name="cel_enviar_sem_espaco">The TV doesn\'t have enough free space.</string>
+    <string name="cel_enviar_sem_espaco">The TV is out of free space. Delete something on it and try again.</string>
     <string name="cel_enviar_demorou">The TV took too long to answer. The file may have arrived anyway: check on the TV.</string>
     <string name="cel_enviar_tipo">The TV can\'t open this file.</string>
     <string name="cel_enviar_de_novo">Try again</string>
@@ -100,13 +100,13 @@
     <string name="cel_cast_procurando">Looking for TVs on your Wi-Fi…</string>
     <string name="cel_cast_nenhuma">No other TV found. Make sure it is on and on the same Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Only works on your home Wi-Fi</string>
-    <string name="cel_cast_nada">Nothing is playing on this TV to cast.</string>
+    <string name="cel_cast_nada">Nothing is playing on this TV. Start something, then cast.</string>
     <string name="cel_cast_enviando">Sending to %1$s…</string>
     <string name="cel_cast_tocando">Playing on %1$s</string>
     <string name="cel_cast_falhou">%1$s could not play this. Try another channel or TV.</string>
     <string name="cel_cast_sem_rede">This TV isn\'t on your home network, so it can\'t send.</string>
     <string name="cel_cast_nao_tocou">%1$s couldn\'t play this. Try again or choose something else.</string>
-    <string name="cel_cast_perdeu">Lost the connection to %1$s.</string>
+    <string name="cel_cast_perdeu">Lost the connection to %1$s. Check the Wi-Fi and cast again.</string>
     <string name="cel_cast_sem_confirmacao">Sent to %1$s, but it hasn\'t confirmed yet. Check on the TV.</string>
     <string name="cel_cast_identidade">This TV changed identity. Approve it on the TV first.</string>
     <string name="cel_cast_acabou">The cast ended.</string>

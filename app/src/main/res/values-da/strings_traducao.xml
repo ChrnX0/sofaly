@@ -79,7 +79,7 @@
     <string name="cf_apertar">Tryk på %1$s</string>
     <string name="cf_digitar">Skriv tekst</string>
     <string name="cf_abrir">Åbn %1$s</string>
-    <string name="cf_instalar_de">Installer APK fra %1$s</string>
+    <string name="cf_instalar_de">Installér app fra %1$s</string>
     <string name="cf_desinstalar">Afinstaller %1$s</string>
     <string name="cf_atualizar">Opdater Sofaly nu</string>
     <string name="cf_aviso">Besked på skærmen: %1$s</string>

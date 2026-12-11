@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">Este telemóvel esquece esta TV. Para a usar de novo, leia o código QR.</string>
     <string name="cel_aponte">Aponte para o código na TV</string>
     <string name="cel_qr_invalido">Este não é um código da TV. Na TV, abra Definições › Casa e acesso remoto › Acesso remoto › Entrar pelo telemóvel.</string>
-    <string name="cel_cert_outro">A TV respondeu com outro certificado. Se o renovou, leia o código QR de novo.</string>
+    <string name="cel_cert_outro">A TV mudou a chave de segurança. Leia o QR da TV outra vez.</string>
     <string name="cel_casa_padrao">Casa</string>
     <string name="cel_casa_qual">Em que casa fica esta TV?</string>
     <string name="cel_casa_nova">Outra casa…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">Mudo</string>
     <string name="cel_ctrl_sem_tv">A TV não respondeu. Ela está ligada e na mesma rede?</string>
     <string name="cel_ctrl_fora">Enviado pela internet.</string>
-    <string name="cel_ctrl_cert_novo">A TV tem um certificado de segurança novo. Leia de novo o código QR da TV.</string>
-    <string name="cel_ctrl_recusou">A TV não conseguiu fazer isso agora.</string>
+    <string name="cel_ctrl_cert_novo">A TV mudou a chave de segurança. Leia o QR da TV outra vez.</string>
+    <string name="cel_ctrl_recusou">A TV não conseguiu fazer isso agora. Tente novamente daqui a pouco.</string>
     <string name="cel_ctrl_entrar">Entre uma vez com o PIN da TV no painel; depois o controle funciona.</string>
     <string name="cel_notif_canal">Controle da TV</string>
     <string name="cel_notif_texto">Pausar e volume sem abrir o app</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Enviar para %1$s</string>
     <string name="cel_enviar_lendo">A ler o ficheiro…</string>
-    <string name="cel_enviar_nada">Não consegui ler esse ficheiro.</string>
+    <string name="cel_enviar_nada">Não foi possível ler esse ficheiro. Escolha-o outra vez ou outro.</string>
     <string name="cel_enviar_fechar">Fechar</string>
     <string name="cel_enviar_n">%1$d ficheiros</string>
     <string name="cel_enviar_mostrar">Mostrar na TV</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">Guardar na TV</string>
     <string name="cel_enviar_mandando">A enviar… %1$d%%</string>
     <string name="cel_enviar_pronto">Pronto. Está na TV.</string>
-    <string name="cel_enviar_sem_espaco">A TV não tem espaço livre suficiente.</string>
+    <string name="cel_enviar_sem_espaco">A TV está sem espaço livre. Apague algo nela e tente novamente.</string>
     <string name="cel_enviar_demorou">A TV demorou demasiado a responder. O ficheiro pode ter chegado na mesma: confirme na TV.</string>
     <string name="cel_enviar_tipo">A TV não abre este ficheiro.</string>
     <string name="cel_enviar_de_novo">Tentar de novo</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">A procurar TVs na sua rede Wi-Fi…</string>
     <string name="cel_cast_nenhuma">Nenhuma outra TV encontrada. Confirme que está ligada e na mesma rede Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Só funciona na rede Wi-Fi de casa</string>
-    <string name="cel_cast_nada">Nada está a reproduzir nesta TV para transmitir.</string>
+    <string name="cel_cast_nada">Nada está a ser reproduzido nesta TV. Inicie algo e depois transmita.</string>
     <string name="cel_cast_enviando">A enviar para %1$s…</string>
     <string name="cel_cast_tocando">A reproduzir em %1$s</string>
     <string name="cel_cast_falhou">%1$s não conseguiu reproduzir isto. Tente outro canal ou outra TV.</string>
     <string name="cel_cast_sem_rede">Esta TV está sem rede de casa e não consegue enviar.</string>
     <string name="cel_cast_nao_tocou">%1$s não conseguiu reproduzir isto. Tenta de novo ou escolhe outra coisa.</string>
-    <string name="cel_cast_perdeu">Perdeu-se a ligação a %1$s.</string>
+    <string name="cel_cast_perdeu">A ligação a %1$s foi perdida. Verifique o Wi-Fi e transmita de novo.</string>
     <string name="cel_cast_sem_confirmacao">Enviado para %1$s, mas ainda sem confirmação. Confirme na TV.</string>
     <string name="cel_cast_identidade">Esta TV mudou de identidade. Aprove primeiro na própria TV.</string>
     <string name="cel_cast_acabou">A transmissão terminou.</string>

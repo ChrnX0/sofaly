@@ -67,7 +67,7 @@
     <string name="cf_apertar">%1$s 누르기</string>
     <string name="cf_digitar">텍스트 입력</string>
     <string name="cf_abrir">%1$s 열기</string>
-    <string name="cf_instalar_de">%1$s에서 APK 설치</string>
+    <string name="cf_instalar_de">%1$s에서 앱 설치</string>
     <string name="cf_desinstalar">%1$s 제거</string>
     <string name="cf_atualizar">지금 Sofaly 업데이트</string>
     <string name="cf_aviso">화면 알림: %1$s</string>

@@ -14,7 +14,7 @@
     <string name="cel_esquecer_explica">โทรศัพท์เครื่องนี้จะลืมทีวีเครื่องนี้ หากต้องการใช้อีกครั้ง ให้สแกนคิวอาร์โค้ด</string>
     <string name="cel_aponte">หันกล้องไปที่โค้ดบนทีวี</string>
     <string name="cel_qr_invalido">นี่ไม่ใช่โค้ดจากทีวี บนทีวีให้เปิด การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › ลงชื่อเข้าใช้จากโทรศัพท์</string>
-    <string name="cel_cert_outro">ทีวีตอบกลับด้วยใบรับรองอื่น หากคุณต่ออายุใบรับรองแล้ว ให้สแกนคิวอาร์โค้ดอีกครั้ง</string>
+    <string name="cel_cert_outro">ทีวีเปลี่ยนกุญแจความปลอดภัย โปรดสแกนคิวอาร์โค้ดบนทีวีอีกครั้ง</string>
     <string name="cel_casa_padrao">บ้าน</string>
     <string name="cel_casa_qual">ทีวีเครื่องนี้อยู่ในบ้านหลังไหน</string>
     <string name="cel_casa_nova">บ้านหลังอื่น…</string>
@@ -37,8 +37,8 @@
     <string name="cel_ctrl_mudo">ปิดเสียง</string>
     <string name="cel_ctrl_sem_tv">ทีวีไม่ตอบสนอง เปิดอยู่และอยู่ในเครือข่ายเดียวกันหรือไม่</string>
     <string name="cel_ctrl_fora">ส่งผ่านอินเทอร์เน็ตแล้ว</string>
-    <string name="cel_ctrl_cert_novo">ทีวีมีใบรับรองความปลอดภัยใหม่ สแกนคิวอาร์โค้ดบนทีวีอีกครั้ง</string>
-    <string name="cel_ctrl_recusou">ตอนนี้ทีวีทำสิ่งนั้นไม่ได้</string>
+    <string name="cel_ctrl_cert_novo">ทีวีเปลี่ยนกุญแจความปลอดภัย โปรดสแกนคิวอาร์โค้ดบนทีวีอีกครั้ง</string>
+    <string name="cel_ctrl_recusou">ตอนนี้ทีวีทำเรื่องนี้ไม่ได้ ลองอีกครั้งในอีกสักครู่</string>
     <string name="cel_ctrl_entrar">ลงชื่อเข้าใช้ด้วยรหัส PIN ของทีวีในแผงควบคุมหนึ่งครั้ง จากนั้นรีโมตจะใช้งานได้</string>
     <string name="cel_notif_canal">รีโมตทีวี</string>
     <string name="cel_notif_texto">หยุดชั่วคราวและปรับเสียงโดยไม่ต้องเปิดแอป</string>
@@ -46,7 +46,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">ส่งไปที่ %1$s</string>
     <string name="cel_enviar_lendo">กำลังอ่านไฟล์…</string>
-    <string name="cel_enviar_nada">อ่านไฟล์นั้นไม่ได้</string>
+    <string name="cel_enviar_nada">อ่านไฟล์นั้นไม่ได้ เลือกใหม่หรือเลือกไฟล์อื่น</string>
     <string name="cel_enviar_fechar">ปิด</string>
     <string name="cel_enviar_n">%1$d ไฟล์</string>
     <string name="cel_enviar_mostrar">แสดงบนทีวี</string>
@@ -54,7 +54,7 @@
     <string name="cel_enviar_guardar">บันทึกลงในทีวี</string>
     <string name="cel_enviar_mandando">กำลังส่ง… %1$d%%</string>
     <string name="cel_enviar_pronto">เสร็จแล้ว อยู่บนทีวีแล้ว</string>
-    <string name="cel_enviar_sem_espaco">ทีวีมีพื้นที่ว่างไม่พอ</string>
+    <string name="cel_enviar_sem_espaco">ทีวีไม่มีที่ว่างเหลือ ลบบางอย่างบนทีวีแล้วลองอีกครั้ง</string>
     <string name="cel_enviar_demorou">ทีวีตอบกลับช้าเกินไป ไฟล์อาจส่งถึงแล้ว: โปรดตรวจสอบบนทีวี</string>
     <string name="cel_enviar_tipo">ทีวีเปิดไฟล์นี้ไม่ได้</string>
     <string name="cel_enviar_de_novo">ลองอีกครั้ง</string>
@@ -99,13 +99,13 @@
     <string name="cel_cast_procurando">กำลังค้นหาทีวีบน Wi-Fi ของคุณ…</string>
     <string name="cel_cast_nenhuma">ไม่พบทีวีเครื่องอื่น ตรวจสอบว่าเปิดอยู่และใช้ Wi-Fi เดียวกัน</string>
     <string name="cel_cast_so_em_casa">ใช้ได้เฉพาะบน Wi-Fi ที่บ้าน</string>
-    <string name="cel_cast_nada">ไม่มีอะไรเล่นอยู่บนทีวีเครื่องนี้ให้แคสต์</string>
+    <string name="cel_cast_nada">ไม่มีอะไรเล่นอยู่บนทีวีเครื่องนี้ เริ่มเล่นบางอย่างก่อนแล้วจึงแคสต์</string>
     <string name="cel_cast_enviando">กำลังส่งไปที่ %1$s…</string>
     <string name="cel_cast_tocando">กำลังเล่นบน %1$s</string>
     <string name="cel_cast_falhou">%1$s เล่นสิ่งนี้ไม่ได้ ลองช่องหรือทีวีเครื่องอื่น</string>
     <string name="cel_cast_sem_rede">ทีวีเครื่องนี้ไม่ได้อยู่ในเครือข่ายภายในบ้าน จึงส่งไม่ได้</string>
     <string name="cel_cast_nao_tocou">%1$s เล่นสิ่งนี้ไม่ได้ ลองอีกครั้งหรือเลือกอย่างอื่น</string>
-    <string name="cel_cast_perdeu">ขาดการเชื่อมต่อกับ %1$s</string>
+    <string name="cel_cast_perdeu">การเชื่อมต่อกับ %1$s หลุด ตรวจสอบ Wi-Fi แล้วแคสต์อีกครั้ง</string>
     <string name="cel_cast_sem_confirmacao">ส่งไปยัง %1$s แล้ว แต่ยังไม่ได้รับการยืนยัน โปรดตรวจสอบบนทีวี</string>
     <string name="cel_cast_identidade">ทีวีเครื่องนี้เปลี่ยนตัวตน โปรดอนุมัติที่ตัวทีวีก่อน</string>
     <string name="cel_cast_acabou">การแคสต์สิ้นสุดแล้ว</string>

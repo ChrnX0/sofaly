@@ -82,7 +82,7 @@
     <string name="cf_apertar">Apasă %1$s</string>
     <string name="cf_digitar">Tastează text</string>
     <string name="cf_abrir">Deschide %1$s</string>
-    <string name="cf_instalar_de">Instalează APK de la %1$s</string>
+    <string name="cf_instalar_de">Instalează aplicația din %1$s</string>
     <string name="cf_desinstalar">Dezinstalează %1$s</string>
     <string name="cf_atualizar">Actualizează Sofaly acum</string>
     <string name="cf_aviso">Anunț pe ecran: %1$s</string>

@@ -14,7 +14,7 @@
     <string name="cel_esquecer_explica">Deze telefoon vergeet deze tv. Scan de QR-code om hem weer te gebruiken.</string>
     <string name="cel_aponte">Richt op de code op de tv</string>
     <string name="cel_qr_invalido">Dit is geen code van de tv. Open op de tv Instellingen › Huis en toegang op afstand › Toegang op afstand › Inloggen vanaf je telefoon.</string>
-    <string name="cel_cert_outro">De tv antwoordde met een ander certificaat. Heb je het vernieuwd, scan dan de QR-code opnieuw.</string>
+    <string name="cel_cert_outro">De tv heeft zijn beveiligingssleutel gewijzigd. Scan de QR-code op de tv opnieuw.</string>
     <string name="cel_casa_padrao">Thuis</string>
     <string name="cel_casa_qual">In welk huis staat deze tv?</string>
     <string name="cel_casa_nova">Een ander huis…</string>
@@ -37,8 +37,8 @@
     <string name="cel_ctrl_mudo">Dempen</string>
     <string name="cel_ctrl_sem_tv">De tv antwoordde niet. Staat hij aan en zit hij op hetzelfde netwerk?</string>
     <string name="cel_ctrl_fora">Verstuurd via internet.</string>
-    <string name="cel_ctrl_cert_novo">De tv heeft een nieuw beveiligingscertificaat. Scan de QR-code op de tv opnieuw.</string>
-    <string name="cel_ctrl_recusou">De tv kon dat nu niet doen.</string>
+    <string name="cel_ctrl_cert_novo">De tv heeft zijn beveiligingssleutel gewijzigd. Scan de QR-code op de tv opnieuw.</string>
+    <string name="cel_ctrl_recusou">De tv kon dat nu niet doen. Probeer het zo meteen opnieuw.</string>
     <string name="cel_ctrl_entrar">Log één keer in met de pincode van de tv in het paneel; daarna werkt de afstandsbediening.</string>
     <string name="cel_notif_canal">Tv-afstandsbediening</string>
     <string name="cel_notif_texto">Pauze en volume zonder de app te openen</string>
@@ -46,7 +46,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Sturen naar %1$s</string>
     <string name="cel_enviar_lendo">Bestand lezen…</string>
-    <string name="cel_enviar_nada">Dat bestand kon niet worden gelezen.</string>
+    <string name="cel_enviar_nada">Dat bestand kon niet worden gelezen. Kies het opnieuw of kies een ander.</string>
     <string name="cel_enviar_fechar">Sluiten</string>
     <string name="cel_enviar_n">%1$d bestanden</string>
     <string name="cel_enviar_mostrar">Tonen op de tv</string>
@@ -54,7 +54,7 @@
     <string name="cel_enviar_guardar">Opslaan op de tv</string>
     <string name="cel_enviar_mandando">Versturen… %1$d%%</string>
     <string name="cel_enviar_pronto">Klaar. Het staat op de tv.</string>
-    <string name="cel_enviar_sem_espaco">De tv heeft niet genoeg vrije ruimte.</string>
+    <string name="cel_enviar_sem_espaco">De tv heeft geen vrije ruimte meer. Verwijder iets op de tv en probeer het opnieuw.</string>
     <string name="cel_enviar_demorou">De tv deed er te lang over om te antwoorden. Het bestand kan toch zijn aangekomen: controleer het op de tv.</string>
     <string name="cel_enviar_tipo">De tv kan dit bestand niet openen.</string>
     <string name="cel_enviar_de_novo">Opnieuw proberen</string>
@@ -99,13 +99,13 @@
     <string name="cel_cast_procurando">Tv’s zoeken op je wifi…</string>
     <string name="cel_cast_nenhuma">Geen andere tv gevonden. Zorg dat hij aan staat en op hetzelfde wifi zit.</string>
     <string name="cel_cast_so_em_casa">Werkt alleen op je wifi thuis</string>
-    <string name="cel_cast_nada">Er speelt niets op deze tv dat je kunt casten.</string>
+    <string name="cel_cast_nada">Er wordt niets afgespeeld op deze tv. Start iets en cast daarna.</string>
     <string name="cel_cast_enviando">Verzenden naar %1$s…</string>
     <string name="cel_cast_tocando">Speelt op %1$s</string>
     <string name="cel_cast_falhou">%1$s kon dit niet afspelen. Probeer een andere zender of tv.</string>
     <string name="cel_cast_sem_rede">Deze tv zit niet op het thuisnetwerk en kan dus niet verzenden.</string>
     <string name="cel_cast_nao_tocou">%1$s kon dit niet afspelen. Probeer het opnieuw of kies iets anders.</string>
-    <string name="cel_cast_perdeu">De verbinding met %1$s is verbroken.</string>
+    <string name="cel_cast_perdeu">De verbinding met %1$s is verbroken. Controleer de wifi en cast opnieuw.</string>
     <string name="cel_cast_sem_confirmacao">Verstuurd naar %1$s, maar nog niet bevestigd. Controleer het op de tv.</string>
     <string name="cel_cast_identidade">Deze tv heeft een andere identiteit. Keur dat eerst goed op de tv.</string>
     <string name="cel_cast_acabou">Het casten is beëindigd.</string>

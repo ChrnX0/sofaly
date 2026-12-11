@@ -82,7 +82,7 @@
     <string name="cf_apertar">Stisknout %1$s</string>
     <string name="cf_digitar">Napsat text</string>
     <string name="cf_abrir">Otevřít %1$s</string>
-    <string name="cf_instalar_de">Nainstalovat APK z %1$s</string>
+    <string name="cf_instalar_de">Nainstalovat aplikaci z %1$s</string>
     <string name="cf_desinstalar">Odinstalovat %1$s</string>
     <string name="cf_atualizar">Aktualizovat Sofaly teď</string>
     <string name="cf_aviso">Upozornění na obrazovce: %1$s</string>

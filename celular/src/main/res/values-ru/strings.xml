@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">Этот телефон забудет этот телевизор. Чтобы снова им пользоваться, считайте QR-код.</string>
     <string name="cel_aponte">Наведите на код на телевизоре</string>
     <string name="cel_qr_invalido">Это не код телевизора. На телевизоре откройте Настройки › Дом и удалённый доступ › Удалённый доступ › Войти с телефона.</string>
-    <string name="cel_cert_outro">Телевизор ответил другим сертификатом. Если вы его обновили, считайте QR-код ещё раз.</string>
+    <string name="cel_cert_outro">Телевизор сменил ключ безопасности. Снова отсканируйте QR-код на телевизоре.</string>
     <string name="cel_casa_padrao">Дом</string>
     <string name="cel_casa_qual">В каком доме этот телевизор?</string>
     <string name="cel_casa_nova">Другой дом…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">Без звука</string>
     <string name="cel_ctrl_sem_tv">ТВ не отвечает. Он включён и в той же сети?</string>
     <string name="cel_ctrl_fora">Отправлено через интернет.</string>
-    <string name="cel_ctrl_cert_novo">У ТВ новый сертификат безопасности. Отсканируйте QR-код на ТВ ещё раз.</string>
-    <string name="cel_ctrl_recusou">ТВ сейчас не смог это сделать.</string>
+    <string name="cel_ctrl_cert_novo">Телевизор сменил ключ безопасности. Снова отсканируйте QR-код на телевизоре.</string>
+    <string name="cel_ctrl_recusou">Телевизор сейчас не смог это сделать. Попробуйте ещё раз чуть позже.</string>
     <string name="cel_ctrl_entrar">Войдите один раз с PIN-кодом ТВ в панели; потом пульт заработает.</string>
     <string name="cel_notif_canal">Пульт ТВ</string>
     <string name="cel_notif_texto">Пауза и громкость без открытия приложения</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Отправить на %1$s</string>
     <string name="cel_enviar_lendo">Читаю файл…</string>
-    <string name="cel_enviar_nada">Не удалось прочитать файл.</string>
+    <string name="cel_enviar_nada">Не удалось прочитать файл. Выберите его снова или другой.</string>
     <string name="cel_enviar_fechar">Закрыть</string>
     <string name="cel_enviar_n">Файлов: %1$d</string>
     <string name="cel_enviar_mostrar">Показать на ТВ</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">Сохранить на ТВ</string>
     <string name="cel_enviar_mandando">Отправка… %1$d%%</string>
     <string name="cel_enviar_pronto">Готово. Уже на ТВ.</string>
-    <string name="cel_enviar_sem_espaco">На ТВ не хватает свободного места.</string>
+    <string name="cel_enviar_sem_espaco">На телевизоре нет свободного места. Удалите что-нибудь на нём и повторите.</string>
     <string name="cel_enviar_demorou">Телевизор слишком долго не отвечал. Файл мог всё же дойти: проверьте на телевизоре.</string>
     <string name="cel_enviar_tipo">ТВ не может открыть этот файл.</string>
     <string name="cel_enviar_de_novo">Повторить</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">Поиск телевизоров в вашей сети Wi-Fi…</string>
     <string name="cel_cast_nenhuma">Другой телевизор не найден. Проверьте, что он включён и в той же сети Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Работает только в домашней сети Wi-Fi</string>
-    <string name="cel_cast_nada">На этом телевизоре ничего не воспроизводится, нечего транслировать.</string>
+    <string name="cel_cast_nada">На этом телевизоре ничего не воспроизводится. Включите что-нибудь, затем начните трансляцию.</string>
     <string name="cel_cast_enviando">Отправка на %1$s…</string>
     <string name="cel_cast_tocando">Воспроизводится на %1$s</string>
     <string name="cel_cast_falhou">%1$s не смог воспроизвести это. Попробуйте другой канал или телевизор.</string>
     <string name="cel_cast_sem_rede">Этот телевизор не подключён к домашней сети и не может отправлять.</string>
     <string name="cel_cast_nao_tocou">%1$s не смог воспроизвести это. Попробуйте ещё раз или выберите другое.</string>
-    <string name="cel_cast_perdeu">Соединение с %1$s потеряно.</string>
+    <string name="cel_cast_perdeu">Связь с %1$s потеряна. Проверьте Wi-Fi и начните трансляцию снова.</string>
     <string name="cel_cast_sem_confirmacao">Отправлено на %1$s, но подтверждения пока нет. Проверьте на телевизоре.</string>
     <string name="cel_cast_identidade">Этот телевизор сменил идентификатор. Сначала подтвердите это на самом телевизоре.</string>
     <string name="cel_cast_acabou">Трансляция завершена.</string>

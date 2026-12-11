@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">이 휴대폰에서 이 TV를 삭제합니다. 다시 사용하려면 QR 코드를 읽으세요.</string>
     <string name="cel_aponte">TV의 코드에 카메라를 맞추세요</string>
     <string name="cel_qr_invalido">TV의 코드가 아닙니다. TV에서 설정 › 홈 및 원격 액세스 › 원격 액세스 › 휴대폰으로 로그인을(를) 여세요.</string>
-    <string name="cel_cert_outro">TV가 다른 인증서로 응답했습니다. 인증서를 갱신했다면 QR 코드를 다시 읽으세요.</string>
+    <string name="cel_cert_outro">TV가 보안 키를 바꿨습니다. TV의 QR 코드를 다시 읽어 주세요.</string>
     <string name="cel_casa_padrao">집</string>
     <string name="cel_casa_qual">이 TV는 어느 집에 있나요?</string>
     <string name="cel_casa_nova">다른 집…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">음소거</string>
     <string name="cel_ctrl_sem_tv">TV가 응답하지 않아요. 켜져 있고 같은 네트워크인가요?</string>
     <string name="cel_ctrl_fora">인터넷으로 보냈어요.</string>
-    <string name="cel_ctrl_cert_novo">TV의 보안 인증서가 새로 바뀌었어요. TV의 QR 코드를 다시 스캔하세요.</string>
-    <string name="cel_ctrl_recusou">TV가 지금은 그렇게 하지 못했어요.</string>
+    <string name="cel_ctrl_cert_novo">TV가 보안 키를 바꿨습니다. TV의 QR 코드를 다시 읽어 주세요.</string>
+    <string name="cel_ctrl_recusou">TV가 지금은 할 수 없었습니다. 잠시 후 다시 시도해 주세요.</string>
     <string name="cel_ctrl_entrar">패널에서 TV PIN으로 한 번 로그인하면 리모컨이 작동해요.</string>
     <string name="cel_notif_canal">TV 리모컨</string>
     <string name="cel_notif_texto">앱을 열지 않고 일시정지와 볼륨</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">%1$s(으)로 보내기</string>
     <string name="cel_enviar_lendo">파일을 읽는 중…</string>
-    <string name="cel_enviar_nada">이 파일을 읽을 수 없습니다.</string>
+    <string name="cel_enviar_nada">파일을 읽을 수 없습니다. 다시 고르거나 다른 파일을 고르세요.</string>
     <string name="cel_enviar_fechar">닫기</string>
     <string name="cel_enviar_n">파일 %1$d개</string>
     <string name="cel_enviar_mostrar">TV에 표시</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">TV에 저장</string>
     <string name="cel_enviar_mandando">보내는 중… %1$d%%</string>
     <string name="cel_enviar_pronto">완료. TV에 있습니다.</string>
-    <string name="cel_enviar_sem_espaco">TV에 여유 공간이 부족합니다.</string>
+    <string name="cel_enviar_sem_espaco">TV의 빈 공간이 없습니다. TV에서 무언가를 지우고 다시 시도하세요.</string>
     <string name="cel_enviar_demorou">TV의 응답이 너무 오래 걸렸습니다. 파일이 이미 도착했을 수 있으니 TV에서 확인하세요.</string>
     <string name="cel_enviar_tipo">TV에서 이 파일을 열 수 없습니다.</string>
     <string name="cel_enviar_de_novo">다시 시도</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">Wi-Fi에서 TV를 찾는 중…</string>
     <string name="cel_cast_nenhuma">다른 TV를 찾지 못했습니다. 전원이 켜져 있고 같은 Wi-Fi에 연결되어 있는지 확인하세요.</string>
     <string name="cel_cast_so_em_casa">집 Wi-Fi에서만 작동합니다</string>
-    <string name="cel_cast_nada">이 TV에서 전송할 재생 중인 콘텐츠가 없습니다.</string>
+    <string name="cel_cast_nada">이 TV에서 재생 중인 것이 없습니다. 무언가를 재생한 뒤 전송하세요.</string>
     <string name="cel_cast_enviando">%1$s(으)로 보내는 중…</string>
     <string name="cel_cast_tocando">%1$s에서 재생 중</string>
     <string name="cel_cast_falhou">%1$s에서 재생할 수 없습니다. 다른 채널이나 TV를 시도해 보세요.</string>
     <string name="cel_cast_sem_rede">이 TV가 집 네트워크에 연결되어 있지 않아 전송할 수 없습니다.</string>
     <string name="cel_cast_nao_tocou">%1$s에서 재생하지 못했습니다. 다시 시도하거나 다른 것을 선택하세요.</string>
-    <string name="cel_cast_perdeu">%1$s와(과)의 연결이 끊어졌습니다.</string>
+    <string name="cel_cast_perdeu">%1$s와(과) 연결이 끊어졌습니다. Wi-Fi를 확인하고 다시 전송하세요.</string>
     <string name="cel_cast_sem_confirmacao">%1$s(으)로 보냈지만 아직 확인되지 않았습니다. TV에서 확인하세요.</string>
     <string name="cel_cast_identidade">이 TV의 신원이 바뀌었습니다. 먼저 TV에서 승인하세요.</string>
     <string name="cel_cast_acabou">전송이 끝났습니다.</string>

@@ -14,7 +14,7 @@
     <string name="cel_esquecer_explica">Tento telefon zapomene tuto televizi. Chcete-li ji znovu používat, načtěte QR kód.</string>
     <string name="cel_aponte">Namiřte na kód v televizi</string>
     <string name="cel_qr_invalido">Toto není kód z televize. V televizi otevřete Nastavení › Domácnost a vzdálený přístup › Vzdálený přístup › Přihlásit se z telefonu.</string>
-    <string name="cel_cert_outro">Televize odpověděla jiným certifikátem. Pokud jste jej obnovili, načtěte QR kód znovu.</string>
+    <string name="cel_cert_outro">Televize změnila bezpečnostní klíč. Znovu načtěte QR kód na televizi.</string>
     <string name="cel_casa_padrao">Domov</string>
     <string name="cel_casa_qual">V které domácnosti je tato televize?</string>
     <string name="cel_casa_nova">Jiná domácnost…</string>
@@ -37,8 +37,8 @@
     <string name="cel_ctrl_mudo">Ztlumit</string>
     <string name="cel_ctrl_sem_tv">Televize neodpověděla. Je zapnutá a ve stejné síti?</string>
     <string name="cel_ctrl_fora">Odesláno přes internet.</string>
-    <string name="cel_ctrl_cert_novo">Televize má nový bezpečnostní certifikát. Znovu načtěte QR kód v televizi.</string>
-    <string name="cel_ctrl_recusou">Televize to teď nedokázala provést.</string>
+    <string name="cel_ctrl_cert_novo">Televize změnila bezpečnostní klíč. Znovu načtěte QR kód na televizi.</string>
+    <string name="cel_ctrl_recusou">Televize to teď nezvládla. Zkuste to za chvíli znovu.</string>
     <string name="cel_ctrl_entrar">Jednou se přihlaste PINem televize v panelu; pak dálkové ovládání funguje.</string>
     <string name="cel_notif_canal">Dálkový ovladač TV</string>
     <string name="cel_notif_texto">Pozastavení a hlasitost bez otevření aplikace</string>
@@ -46,7 +46,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Poslat do %1$s</string>
     <string name="cel_enviar_lendo">Čtení souboru…</string>
-    <string name="cel_enviar_nada">Soubor se nepodařilo přečíst.</string>
+    <string name="cel_enviar_nada">Soubor se nepodařilo přečíst. Vyberte ho znovu nebo zvolte jiný.</string>
     <string name="cel_enviar_fechar">Zavřít</string>
     <string name="cel_enviar_n">Soubory: %1$d</string>
     <string name="cel_enviar_mostrar">Zobrazit v televizi</string>
@@ -54,7 +54,7 @@
     <string name="cel_enviar_guardar">Uložit do televize</string>
     <string name="cel_enviar_mandando">Odesílání… %1$d%%</string>
     <string name="cel_enviar_pronto">Hotovo. Je to v televizi.</string>
-    <string name="cel_enviar_sem_espaco">Televize nemá dost volného místa.</string>
+    <string name="cel_enviar_sem_espaco">V televizi je málo místa. Něco v ní smažte a zkuste to znovu.</string>
     <string name="cel_enviar_demorou">Televize odpovídala příliš dlouho. Soubor mohl přesto dorazit: zkontrolujte to na televizi.</string>
     <string name="cel_enviar_tipo">Televize tento soubor neumí otevřít.</string>
     <string name="cel_enviar_de_novo">Zkusit znovu</string>
@@ -99,13 +99,13 @@
     <string name="cel_cast_procurando">Hledám televizory ve vaší Wi-Fi…</string>
     <string name="cel_cast_nenhuma">Žádná jiná televize nenalezena. Zkontrolujte, že je zapnutá a ve stejné Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Funguje jen ve vaší domácí Wi-Fi</string>
-    <string name="cel_cast_nada">Na této televizi se nic nepřehrává, není co odeslat.</string>
+    <string name="cel_cast_nada">Na této televizi nic nehraje. Něco spusťte a pak přenášejte.</string>
     <string name="cel_cast_enviando">Odesílám na %1$s…</string>
     <string name="cel_cast_tocando">Přehrává se na %1$s</string>
     <string name="cel_cast_falhou">%1$s to nedokázala přehrát. Zkuste jiný kanál nebo televizi.</string>
     <string name="cel_cast_sem_rede">Tato televize není v domácí síti, a proto nemůže vysílat.</string>
     <string name="cel_cast_nao_tocou">%1$s to nedokázala přehrát. Zkus to znovu nebo vyber něco jiného.</string>
-    <string name="cel_cast_perdeu">Spojení s %1$s se přerušilo.</string>
+    <string name="cel_cast_perdeu">Spojení s %1$s se přerušilo. Zkontrolujte Wi-Fi a spusťte přenos znovu.</string>
     <string name="cel_cast_sem_confirmacao">Odesláno do %1$s, ale zatím bez potvrzení. Zkontrolujte to na televizi.</string>
     <string name="cel_cast_identidade">Tato televize změnila identitu. Nejdřív to potvrďte na televizi.</string>
     <string name="cel_cast_acabou">Odesílání skončilo.</string>

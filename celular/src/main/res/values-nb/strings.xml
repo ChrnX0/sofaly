@@ -14,7 +14,7 @@
     <string name="cel_esquecer_explica">Denne telefonen glemmer denne TV-en. Les QR-koden for å bruke den igjen.</string>
     <string name="cel_aponte">Rett mot koden på TV-en</string>
     <string name="cel_qr_invalido">Dette er ikke en kode fra TV-en. Åpne Innstillinger › Hjem og fjerntilgang › Fjerntilgang › Logg inn fra telefonen på TV-en.</string>
-    <string name="cel_cert_outro">TV-en svarte med et annet sertifikat. Hvis du har fornyet det, leser du QR-koden på nytt.</string>
+    <string name="cel_cert_outro">TV-en har byttet sikkerhetsnøkkel. Skann QR-koden på TV-en igjen.</string>
     <string name="cel_casa_padrao">Hjem</string>
     <string name="cel_casa_qual">Hvilket hjem står denne TV-en i?</string>
     <string name="cel_casa_nova">Et annet hjem…</string>
@@ -37,8 +37,8 @@
     <string name="cel_ctrl_mudo">Demp</string>
     <string name="cel_ctrl_sem_tv">TV-en svarte ikke. Er den på og på samme nettverk?</string>
     <string name="cel_ctrl_fora">Sendt over internett.</string>
-    <string name="cel_ctrl_cert_novo">TV-en har et nytt sikkerhetssertifikat. Les QR-koden på TV-en på nytt.</string>
-    <string name="cel_ctrl_recusou">TV-en kunne ikke gjøre det nå.</string>
+    <string name="cel_ctrl_cert_novo">TV-en har byttet sikkerhetsnøkkel. Skann QR-koden på TV-en igjen.</string>
+    <string name="cel_ctrl_recusou">TV-en klarte ikke det nå. Prøv igjen om litt.</string>
     <string name="cel_ctrl_entrar">Logg inn én gang med TV-ens PIN-kode i panelet; da fungerer fjernkontrollen.</string>
     <string name="cel_notif_canal">TV-fjernkontroll</string>
     <string name="cel_notif_texto">Pause og volum uten å åpne appen</string>
@@ -46,7 +46,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Send til %1$s</string>
     <string name="cel_enviar_lendo">Leser filen …</string>
-    <string name="cel_enviar_nada">Kunne ikke lese filen.</string>
+    <string name="cel_enviar_nada">Filen kunne ikke leses. Velg den på nytt eller en annen.</string>
     <string name="cel_enviar_fechar">Lukk</string>
     <string name="cel_enviar_n">%1$d filer</string>
     <string name="cel_enviar_mostrar">Vis på TV-en</string>
@@ -54,7 +54,7 @@
     <string name="cel_enviar_guardar">Lagre på TV-en</string>
     <string name="cel_enviar_mandando">Sender … %1$d%%</string>
     <string name="cel_enviar_pronto">Ferdig. Den er på TV-en.</string>
-    <string name="cel_enviar_sem_espaco">TV-en har ikke nok ledig plass.</string>
+    <string name="cel_enviar_sem_espaco">TV-en har ikke mer ledig plass. Slett noe på den og prøv igjen.</string>
     <string name="cel_enviar_demorou">TV-en brukte for lang tid på å svare. Filen kan likevel ha kommet fram: sjekk på TV-en.</string>
     <string name="cel_enviar_tipo">TV-en kan ikke åpne denne filen.</string>
     <string name="cel_enviar_de_novo">Prøv igjen</string>
@@ -99,13 +99,13 @@
     <string name="cel_cast_procurando">Søker etter TV-er på Wi-Fi-nettet ditt…</string>
     <string name="cel_cast_nenhuma">Fant ingen annen TV. Sjekk at den er på og på samme Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Fungerer bare på Wi-Fi hjemme</string>
-    <string name="cel_cast_nada">Ingenting spilles på denne TV-en som kan castes.</string>
+    <string name="cel_cast_nada">Ingenting spilles på denne TV-en. Start noe og cast deretter.</string>
     <string name="cel_cast_enviando">Sender til %1$s…</string>
     <string name="cel_cast_tocando">Spiller på %1$s</string>
     <string name="cel_cast_falhou">%1$s kunne ikke spille dette. Prøv en annen kanal eller TV.</string>
     <string name="cel_cast_sem_rede">Denne TV-en er ikke på hjemmenettverket og kan derfor ikke sende.</string>
     <string name="cel_cast_nao_tocou">%1$s kunne ikke spille dette av. Prøv igjen, eller velg noe annet.</string>
-    <string name="cel_cast_perdeu">Forbindelsen til %1$s ble brutt.</string>
+    <string name="cel_cast_perdeu">Forbindelsen til %1$s ble brutt. Sjekk wifi og cast på nytt.</string>
     <string name="cel_cast_sem_confirmacao">Sendt til %1$s, men ikke bekreftet ennå. Sjekk på TV-en.</string>
     <string name="cel_cast_identidade">Denne TV-en har byttet identitet. Godkjenn det først på TV-en.</string>
     <string name="cel_cast_acabou">Castingen er avsluttet.</string>

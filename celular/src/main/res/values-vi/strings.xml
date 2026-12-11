@@ -14,7 +14,7 @@
     <string name="cel_esquecer_explica">Điện thoại này sẽ quên TV này. Để dùng lại, hãy quét mã QR.</string>
     <string name="cel_aponte">Hướng vào mã trên TV</string>
     <string name="cel_qr_invalido">Đây không phải mã từ TV. Trên TV, hãy mở Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Đăng nhập từ điện thoại.</string>
-    <string name="cel_cert_outro">TV trả lời bằng một chứng chỉ khác. Nếu bạn đã gia hạn chứng chỉ, hãy quét lại mã QR.</string>
+    <string name="cel_cert_outro">TV đã đổi khóa bảo mật. Hãy quét lại mã QR trên TV.</string>
     <string name="cel_casa_padrao">Nhà</string>
     <string name="cel_casa_qual">TV này ở nhà nào?</string>
     <string name="cel_casa_nova">Nhà khác…</string>
@@ -37,8 +37,8 @@
     <string name="cel_ctrl_mudo">Tắt tiếng</string>
     <string name="cel_ctrl_sem_tv">TV không trả lời. TV đã bật và cùng mạng chưa?</string>
     <string name="cel_ctrl_fora">Đã gửi qua internet.</string>
-    <string name="cel_ctrl_cert_novo">TV có chứng chỉ bảo mật mới. Hãy quét lại mã QR trên TV.</string>
-    <string name="cel_ctrl_recusou">TV chưa thể làm việc đó lúc này.</string>
+    <string name="cel_ctrl_cert_novo">TV đã đổi khóa bảo mật. Hãy quét lại mã QR trên TV.</string>
+    <string name="cel_ctrl_recusou">TV chưa làm được việc này. Hãy thử lại sau giây lát.</string>
     <string name="cel_ctrl_entrar">Hãy đăng nhập một lần bằng mã PIN của TV trong bảng điều khiển; sau đó điều khiển từ xa sẽ hoạt động.</string>
     <string name="cel_notif_canal">Điều khiển TV</string>
     <string name="cel_notif_texto">Tạm dừng và chỉnh âm lượng mà không cần mở ứng dụng</string>
@@ -46,7 +46,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Gửi tới %1$s</string>
     <string name="cel_enviar_lendo">Đang đọc tệp…</string>
-    <string name="cel_enviar_nada">Không đọc được tệp đó.</string>
+    <string name="cel_enviar_nada">Không đọc được tệp đó. Hãy chọn lại hoặc chọn tệp khác.</string>
     <string name="cel_enviar_fechar">Đóng</string>
     <string name="cel_enviar_n">%1$d tệp</string>
     <string name="cel_enviar_mostrar">Hiển thị trên TV</string>
@@ -54,7 +54,7 @@
     <string name="cel_enviar_guardar">Lưu vào TV</string>
     <string name="cel_enviar_mandando">Đang gửi… %1$d%%</string>
     <string name="cel_enviar_pronto">Xong. Tệp đã ở trên TV.</string>
-    <string name="cel_enviar_sem_espaco">TV không còn đủ dung lượng trống.</string>
+    <string name="cel_enviar_sem_espaco">TV hết dung lượng trống. Hãy xóa bớt thứ gì đó trên TV rồi thử lại.</string>
     <string name="cel_enviar_demorou">TV phản hồi quá lâu. Tệp có thể vẫn đã đến nơi: hãy kiểm tra trên TV.</string>
     <string name="cel_enviar_tipo">TV không mở được tệp này.</string>
     <string name="cel_enviar_de_novo">Thử lại</string>
@@ -99,13 +99,13 @@
     <string name="cel_cast_procurando">Đang tìm TV trên Wi-Fi của bạn…</string>
     <string name="cel_cast_nenhuma">Không tìm thấy TV nào khác. Hãy kiểm tra TV đã bật và cùng mạng Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Chỉ hoạt động trên Wi-Fi ở nhà</string>
-    <string name="cel_cast_nada">Không có gì đang phát trên TV này để truyền.</string>
+    <string name="cel_cast_nada">Không có gì đang phát trên TV này. Hãy bật gì đó rồi mới phát.</string>
     <string name="cel_cast_enviando">Đang gửi đến %1$s…</string>
     <string name="cel_cast_tocando">Đang phát trên %1$s</string>
     <string name="cel_cast_falhou">%1$s không phát được nội dung này. Hãy thử kênh hoặc TV khác.</string>
     <string name="cel_cast_sem_rede">TV này không nằm trong mạng gia đình nên không thể gửi.</string>
     <string name="cel_cast_nao_tocou">%1$s không phát được nội dung này. Hãy thử lại hoặc chọn nội dung khác.</string>
-    <string name="cel_cast_perdeu">Mất kết nối với %1$s.</string>
+    <string name="cel_cast_perdeu">Mất kết nối với %1$s. Kiểm tra Wi-Fi và phát lại.</string>
     <string name="cel_cast_sem_confirmacao">Đã gửi tới %1$s nhưng chưa được xác nhận. Hãy kiểm tra trên TV.</string>
     <string name="cel_cast_identidade">TV này đã đổi danh tính. Hãy chấp thuận trước trên chính TV.</string>
     <string name="cel_cast_acabou">Phiên truyền đã kết thúc.</string>

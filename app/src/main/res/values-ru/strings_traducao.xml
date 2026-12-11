@@ -67,7 +67,7 @@
     <string name="cf_apertar">Нажать %1$s</string>
     <string name="cf_digitar">Ввести текст</string>
     <string name="cf_abrir">Открыть %1$s</string>
-    <string name="cf_instalar_de">Установить APK из %1$s</string>
+    <string name="cf_instalar_de">Установить приложение из %1$s</string>
     <string name="cf_desinstalar">Удалить %1$s</string>
     <string name="cf_atualizar">Обновить Sofaly сейчас</string>
     <string name="cf_aviso">Оповещение на экране: %1$s</string>

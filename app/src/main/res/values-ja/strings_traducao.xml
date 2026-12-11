@@ -67,7 +67,7 @@
     <string name="cf_apertar">%1$s を押す</string>
     <string name="cf_digitar">テキストを入力</string>
     <string name="cf_abrir">%1$s を開く</string>
-    <string name="cf_instalar_de">%1$s から APK をインストール</string>
+    <string name="cf_instalar_de">%1$sからアプリをインストール</string>
     <string name="cf_desinstalar">%1$s をアンインストール</string>
     <string name="cf_atualizar">今すぐ Sofaly をアップデート</string>
     <string name="cf_aviso">画面上のお知らせ: %1$s</string>
