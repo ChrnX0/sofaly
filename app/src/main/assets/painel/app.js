@@ -452,6 +452,8 @@ function mudarAba(nome, historico = true) {
     // Seção (Início, Controle, Na TV, Configurações) acende pelo grupo; página da coluna do computador, só ela.
     const ativa = b.dataset.aba === (b.classList.contains('sub') ? nome : secao);
     b.classList.toggle('ativa', ativa);
+    // Rodada v14 (viés #14, Hick): as páginas de Na TV e Configurações só aparecem na coluna quando a pessoa está naquela seção.
+    if (b.classList.contains('sub')) b.classList.toggle('recolhida', (PAGINAS[b.dataset.aba] || {}).grupo !== secao);
     if (ativa) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
   for (const s of document.querySelectorAll('.painel-aba')) s.hidden = s.id !== idDaAba(nome);
@@ -1644,9 +1646,15 @@ async function gravarConfig(corpo, ok, titulo = 'Confirme o PIN', status = null)
   mostrar($('statusConfig'), '');
   if (status) mostrar(status, '');
   // Estudo do painel (PR 4): opção de liga/desliga ganha "Desfazer" no aviso; as outras seguem com o aviso simples.
+  // Rodada v14 (viés #15): escolhas de lista (tema, tamanho do texto, tempo do protetor...) também voltam ao valor de antes.
+  // O valor de antes vem do estado já gravado (as chaves têm o mesmo nome do campo); PIN e "esquecer" nunca voltam.
+  const SEM_VOLTA = ['atalhos', 'pinFamilia', 'pinPainel', 'mtpEsquecer'];
+  const antes = estadoConfig ? estadoConfig[corpo.campo] : undefined;
+  const volta = typeof corpo.valor === 'boolean' ? !corpo.valor
+    : ((typeof corpo.valor === 'string' || typeof corpo.valor === 'number') && typeof antes === typeof corpo.valor && antes !== corpo.valor ? antes : undefined);
   const feito = () => {
-    if (typeof corpo.valor === 'boolean' && corpo.campo !== 'atalhos' && typeof avisoDesfazer === 'function') {
-      avisoDesfazer(ok, null, () => gravarConfig({ ...corpo, valor: !corpo.valor }, ok, titulo));
+    if (volta !== undefined && !SEM_VOLTA.includes(corpo.campo) && typeof avisoDesfazer === 'function') {
+      avisoDesfazer(ok, null, () => gravarConfig({ ...corpo, valor: volta }, ok, titulo));
     } else aviso(ok, 'ok');
     if (typeof desenharAtalhos === 'function' && corpo.campo !== 'atalhos') desenharAtalhos();
   };
