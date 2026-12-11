@@ -79,7 +79,7 @@ object VozFoco {
     // Gravação de uma frase já dita, tocando enquanto o motor de voz abre (boot): ver [SpokenPhraseCache].
     private var clipe: MediaPlayer? = null
     // Cada pedido de tocar ganha um número; parar ou pedir outra frase invalida o que ainda está abrindo na fila.
-    private var geracao = 0
+    @Volatile private var geracao = 0
     private var clipePedido = false
     private const val GUARDAR = "guardar:"
     private const val FALA = "foco"
@@ -339,32 +339,45 @@ object VozFoco {
         private fun chave(id: String?) = id?.takeIf { it.startsWith(GUARDAR) }?.removePrefix(GUARDAR)
     }
 
-    /** Abre a gravação na fila (abrir o arquivo é disco) e toca na thread da tela, se ninguém pediu outra coisa antes. */
+    /**
+     * Abre a gravação na fila (abrir o arquivo é disco) e já toca ali mesmo: no boot a thread da tela fica ocupada e esperar
+     * por ela atrasava o som em ~1 s (Sala, 11/12/2026: 1,9 s entre pedir a frase e tocar). A tela só fica sabendo depois,
+     * para guardar o [clipe] e poder parar; se outra frase foi pedida nesse meio tempo, ela para e solta o player.
+     */
     private fun tocarGuardada(f: File) {
         pararClipe()
         val g = ++geracao
         clipePedido = true
+        val pedida = SystemClock.elapsedRealtime()
         val tela = Handler(Looper.getMainLooper())
         SpokenPhraseCache.fila.rodar {
+            val naFila = SystemClock.elapsedRealtime()
             val mp = MediaPlayer()
+            // Os avisos do player chegam na thread da tela; se terminar antes de a tela guardar o clipe, isto avisa.
+            val acabou = java.util.concurrent.atomic.AtomicBoolean(false)
             try {
                 // Mesmo uso da voz do motor (acessibilidade), para não parar a rádio pausada nem fugir do volume do leitor.
                 mp.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
                 mp.setDataSource(f.path)
                 mp.prepare()
+                mp.setOnCompletionListener { acabou.set(true); if (clipe === it) pararClipe() }
+                mp.setOnErrorListener { p, _, _ -> acabou.set(true); if (clipe === p) pararClipe(); true }
+                // Outra frase pedida enquanto preparava: não toca nada (geracao é lida fora da tela, por isso @Volatile).
+                if (g != geracao) throw IllegalStateException("frase trocada")
+                mp.start()
             } catch (_: Exception) {
                 runCatching { mp.release() }
                 tela.post { if (g == geracao) clipePedido = false }
                 return@rodar
             }
+            val tocou = SystemClock.elapsedRealtime()
             tela.post {
-                if (g != geracao) { runCatching { mp.release() }; return@post }
+                if (g != geracao) { runCatching { mp.stop() }; runCatching { mp.release() }; return@post }
                 clipe = mp
-                mp.setOnCompletionListener { if (clipe === it) pararClipe() }
-                mp.setOnErrorListener { p, _, _ -> if (clipe === p) pararClipe(); true }
-                runCatching { mp.start() }.onFailure { pararClipe() }
-                Log.i(TAG, "fala guardada tocando (motor de voz ${if (pronta) "aberto, voz ainda carregando" else "ainda abrindo"})")
+                if (acabou.get()) { pararClipe(); return@post }
+                Log.i(TAG, "fala guardada tocando (motor de voz ${if (pronta) "aberto, voz ainda carregando" else "ainda abrindo"}; " +
+                    "fila ${naFila - pedida} ms, preparo ${tocou - naFila} ms, tela soube +${SystemClock.elapsedRealtime() - tocou} ms)")
             }
         }
     }
