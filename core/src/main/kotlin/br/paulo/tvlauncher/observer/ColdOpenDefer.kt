@@ -12,25 +12,32 @@ import java.io.File
  * diz quando a chave está desligada) e o comando adb `EXTRAS --es o abertura_ab`.
  *
  * A/B no mesmo APK: `EXTRAS --es o abertura_ab --es desligar adiar` (vale na próxima abertura a frio; `nenhuma` religa).
+ * Partes: `adiar` (esta chave) e `gpu` ([RenderWarmUp]); várias com vírgula (`adiar,gpu`).
  */
 object ColdOpenDefer {
-    /** Arquivo com as partes desligadas da abertura, separadas por vírgula (só "adiar" por enquanto). */
+    /** Arquivo com as partes desligadas da abertura, separadas por vírgula ("adiar", "gpu"). */
     const val FLAG_AB = "abertura_ab"
 
     @Volatile var ligado = true
         private set
 
+    @Volatile private var desligadas: Set<String> = emptySet()
+
     /**
      * Lido uma vez, no começo do onCreate do app: uma tentativa de abrir um arquivo que quase nunca existe (~0,1 ms).
-     * Desligado = marca "ab_adiar_desligado" no relatório, para cada rodada do A/B dizer em que lado estava.
+     * Cada parte desligada vira a marca "ab_<parte>_desligado" no relatório, para cada rodada do A/B dizer em que lado estava.
      */
     fun ler(c: Context) {
-        ligado = !desligada(c, "adiar")
-        if (!ligado) StartupTrace.marcar("ab_adiar_desligado")
+        desligadas = runCatching { partes(File(c.filesDir, FLAG_AB).readText()) }.getOrDefault(emptySet())
+        ligado = "adiar" !in desligadas
+        for (p in desligadas.sorted()) StartupTrace.marcar("ab_${p}_desligado")
     }
 
-    fun desligada(c: Context, parte: String): Boolean =
-        runCatching { File(c.filesDir, FLAG_AB).readText().split(',').any { it.trim() == parte } }.getOrDefault(false)
+    /** A parte [parte] da abertura está ligada (vale o que [ler] leu no começo do processo). */
+    fun ligada(parte: String): Boolean = parte !in desligadas
+
+    /** Puro (ColdOpenDeferTest): o texto do arquivo vira as partes, sem espaços nem vazias. */
+    fun partes(texto: String): Set<String> = texto.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
 
     /** [bloco] depois do 1º quadro da HOME (teto [tetoMs]); com a chave desligada, na hora (como antes). */
     fun later(tetoMs: Long, bloco: () -> Unit) {

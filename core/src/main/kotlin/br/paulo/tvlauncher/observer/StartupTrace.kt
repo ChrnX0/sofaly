@@ -44,7 +44,9 @@ object StartupTrace {
     fun partesDoQuadro(m: FrameMetrics) {
         if (fechada || android.os.Build.VERSION.SDK_INT < 26) return
         val inicio = m.getMetric(FrameMetrics.INTENDED_VSYNC_TIMESTAMP)
-        val partes = partesEmOrdem.map { (nome, id) -> nome to m.getMetric(id) }
+        // GPU (Android 12+): quanto a GPU levou com o quadro depois da troca; o resto até "home_1o_quadro" é a entrega do aviso.
+        val gpu = if (android.os.Build.VERSION.SDK_INT >= 31) listOf("q_gpu" to FrameMetrics.GPU_DURATION) else emptyList()
+        val partes = (partesEmOrdem + gpu).map { (nome, id) -> nome to m.getMetric(id) }
         val base = Process.getStartUptimeMillis()
         val linhas = instantesDasPartes(inicio, partes, base)
         synchronized(marcas) { for (l in linhas) if (marcas.size < MAX) marcas += l }

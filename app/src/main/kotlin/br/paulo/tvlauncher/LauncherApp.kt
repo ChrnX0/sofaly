@@ -124,6 +124,8 @@ class LauncherApp : Application() {
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_ganchos")
         // Abertura a frio: o que a fila principal faz até o 1º quadro da HOME (só o processo principal desenha a HOME).
         if (android.os.Build.VERSION.SDK_INT < 28 || getProcessName() == packageName) {
+            // Abertura a frio (RenderWarmUp): a RenderThread prepara a GPU já, em vez de só quando a HOME ganha a janela.
+            br.paulo.tvlauncher.observer.RenderWarmUp.start()
             br.paulo.tvlauncher.observer.StartupTrace.vigiarFila()
             // Só para medir (EXTRAS abertura_amostrar): fotos da pilha da thread principal até o 1º quadro da HOME.
             br.paulo.tvlauncher.observer.StartupTrace.amostrar(this)
