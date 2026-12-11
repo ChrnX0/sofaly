@@ -33,6 +33,14 @@ class PlayerVodTest {
         assertEquals("O Filme", Vod.nomeLimpo(f[0].nome))
     }
 
+    @Test fun nullDoServidorNaoViraTexto() {
+        // Painel que manda null: o optString do Android devolve o texto "null" (extensão ".null" no endereço, filme "null").
+        val f = Vod.lerFilmes("""[{"name":"Sem extensão","stream_id":20,"container_extension":null},{"name":null,"stream_id":21}]""", "a1")
+        assertEquals(1, f.size)
+        assertEquals("mp4", f[0].extensao)
+        assertEquals("http://servidor.invalid:8080/movie/ana/s%26nh%40/20.mp4", Vod.urlFilme(conta, f[0]))
+    }
+
     @Test fun enderecoECacheSemSenha() {
         val f = Vod.lerFilmes(json, "a1", cats)
         assertEquals("http://servidor.invalid:8080/movie/ana/s%26nh%40/10.mkv", Vod.urlFilme(conta, f[0]))
