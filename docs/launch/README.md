@@ -167,7 +167,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 <details>
 <summary><b>Watch</b> · Your movies, your series and a home-theater player. (14)</summary>
 
-- **From the network.** Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders, OneDrive, Dropbox, Box, Google Drive, UPnP and USB drives. <sub>Servers that are on and USB drives show up by themselves; the rest go in Add.</sub>
+- **From the network.** Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders, OneDrive, Dropbox, Box, Google Drive and USB drives. <sub>Servers that are on and USB drives show up by themselves; the rest go in Add.</sub>
 - **A player that plays everything.** Dolby (AC3, E-AC3), DTS and TrueHD sound, and Blu-ray, DVD and anime subtitles, without installing Kodi or VLC. <sub>During a video, the player menu has audio, subtitles and subtitle size.</sub>
 - **Picks up where you stopped.** Movies and episodes come back at the right spot. The next episode starts after 10 seconds, and after 3 in a row the TV asks if you're still watching. <sub>Works by itself.</sub>
 - **Skip intro.** When a series' intro is known, “Skip intro · OK” shows up. You can also mark the intro once and the TV remembers. <sub>On out of the box.</sub>
@@ -279,7 +279,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Panel on your phone and computer.** Remote control, typing with accents, a live view of the TV screen, screensaver photos, the board and backups, from the browser of any device at home. <sub>Remote access › Sign in from your phone.</sub>
 - **Ask the TV.** Type or say “open YouTube”, “remind me in 7 minutes”, “turn off in 30 minutes” and the TV does it. <sub>In the panel on the phone.</sub>
 - **Share from your phone.** Installed as an app, the panel shows up in Share: a YouTube video opens on the TV, a link opens on the TV and a text becomes a message. <sub>Share › Sofaly.</sub>
-- **The TV as a network drive.** Copy files to the TV by dragging them: on Windows it shows up in This PC like a phone; on Mac, Linux and phones, over secure WebDAV. <sub>Remote access › Show the TV as a network drive.</sub>
+- **The TV as a network drive.** Copy files to the TV by dragging them: on Windows it shows up in This PC like a phone; on Mac, Linux and phones, over a secure connection. <sub>Remote access › Show the TV as a network drive.</sub>
 - **Shortcut on Windows.** The TV shows up in Explorer's Network with a shortcut that opens the panel, even if its IP changes. <sub>On whenever the panel is on.</sub>
 - **Continue on another TV.** Stopped in the living room? Send it to the bedroom: the other TV shows “Continue where you stopped?” and opens at the same spot. <sub>Player menu › Send to another TV.</sub>
 - **Watch together.** Two homes watch the same thing at the same time: pause here, it pauses there, with reactions in the corner. <sub>Invite between family TVs.</sub>
@@ -297,7 +297,7 @@ The same list the TV shows in *Settings → System → What changed*. Older vers
 - **Locked backup, every night.** While the TV is idle, a full backup locked with your password. The last 7 are kept, and every night the TV checks it would restore. <sub>System › Automatic backup.</sub>
 - **A copy in the cloud.** Copies also go to your Google Drive, OneDrive, Dropbox, Box, NAS or USB drive. Locked: not even the cloud can read them. <sub>System › Automatic backup.</sub>
 - **Overnight maintenance.** Clears leftovers, repairs permissions and reschedules alarms while you sleep. <sub>Runs by itself.</sub>
-- **TV diagnosis.** Internet, DNS and why an app stopped, all at once and in sentences you can understand. <sub>“Hey Google, open TV diagnosis”.</sub>
+- **TV diagnosis.** Your internet connection and why an app stopped, all at once and in sentences you can understand. <sub>“Hey Google, open TV diagnosis”.</sub>
 - **Internet speed test.** Measures your internet speed in one tap, in plain words. Wi-Fi signal and response time are in Diagnostics. <sub>Settings › System › Advanced › Network.</sub>
 - **How this TV is doing.** The TV measures its own numbers (time to open, crashes, alarms on time) and shows them on one screen. Nothing leaves your home. <sub>Advanced › Extras › Tools › How this TV is doing.</sub>
 - **Safe mode.** If a new version misbehaves right after installing, the TV falls back to a safe mode and shows the way out. <sub>Shows up only when needed.</sub>

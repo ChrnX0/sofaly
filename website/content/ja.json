@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "ネットワークから",
-      "Plex、Jellyfin、Emby、PC や NAS のフォルダ、OneDrive、Dropbox、Box、Google ドライブ、UPnP、USB メモリの動画・音楽・写真。",
+      "Plex、Jellyfin、Emby、PC や NAS のフォルダ、OneDrive、Dropbox、Box、Google ドライブ、USB メモリの動画・音楽・写真。",
       "起動中のサーバーと USB メモリは自動で表示。ほかは「追加」から。"
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "テレビをネットワークドライブに",
-      "ドラッグしてファイルをテレビへコピー。Windows ではスマホのように「PC」に表示、Mac・Linux・スマホでは安全な WebDAV で。",
+      "ドラッグしてファイルをテレビへコピー。Windows ではスマホのように「PC」に表示、Mac・Linux・スマホでは安全な接続で。",
       "リモートアクセス › TV をネットワークドライブとして表示。"
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "テレビの診断",
-      "インターネット、DNS、アプリが止まった理由を、まとめてわかりやすい言葉で。",
+      "インターネット接続、アプリが止まった理由を、まとめてわかりやすい言葉で。",
       "「OK Google、テレビの診断 を開いて」。"
     ],
     "scoreboard": [

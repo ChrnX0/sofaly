@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Từ mạng",
-      "Video, nhạc và ảnh từ Plex, Jellyfin, Emby, thư mục trên PC hoặc NAS, OneDrive, Dropbox, Box, Google Drive, UPnP và ổ USB.",
+      "Video, nhạc và ảnh từ Plex, Jellyfin, Emby, thư mục trên PC hoặc NAS, OneDrive, Dropbox, Box, Google Drive và ổ USB.",
       "Máy chủ đang bật và ổ USB tự hiện ra; những nguồn khác thêm trong mục Thêm."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV làm ổ mạng",
-      "Sao chép tệp vào TV bằng cách kéo thả: trên Windows, TV hiện trong This PC như một chiếc điện thoại; trên Mac, Linux và điện thoại, qua WebDAV bảo mật.",
+      "Sao chép tệp vào TV bằng cách kéo thả: trên Windows, TV hiện trong This PC như một chiếc điện thoại; trên Mac, Linux và điện thoại, qua kết nối bảo mật.",
       "Truy cập từ xa › Hiện TV như một ổ mạng."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "Chẩn đoán TV",
-      "Internet, DNS và lý do một ứng dụng ngừng chạy, tất cả cùng lúc và bằng những câu dễ hiểu.",
+      "Kết nối Internet và lý do một ứng dụng ngừng chạy, tất cả cùng lúc và bằng những câu dễ hiểu.",
       "“Ok Google, mở Chẩn đoán TV”."
     ],
     "scoreboard": [

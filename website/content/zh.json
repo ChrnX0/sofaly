@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "来自网络",
-      "来自 Plex、Jellyfin、Emby、电脑或 NAS 文件夹、OneDrive、Dropbox、Box、Google 云端硬盘、UPnP 和 U 盘的视频、音乐和照片。",
+      "来自 Plex、Jellyfin、Emby、电脑或 NAS 文件夹、OneDrive、Dropbox、Box、Google 云端硬盘和 U 盘的视频、音乐和照片。",
       "已开启的服务器和 U 盘会自动出现；其他在添加中设置。"
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "把电视当网络驱动器",
-      "拖放即可把文件复制到电视：在 Windows 中它像手机一样出现在“此电脑”；在 Mac、Linux 和手机上通过安全的 WebDAV。",
+      "拖放即可把文件复制到电视：在 Windows 中它像手机一样出现在“此电脑”；在 Mac、Linux 和手机上通过安全连接。",
       "远程访问 › 将电视显示为网络驱动器。"
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "电视诊断",
-      "网络、DNS 以及应用为什么停止，一次查清，用看得懂的话说明。",
+      "网络连接以及应用为什么停止，一次查清，用看得懂的话说明。",
       "“Hey Google，打开电视诊断”。"
     ],
     "scoreboard": [

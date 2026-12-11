@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "From the network",
-      "Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders, OneDrive, Dropbox, Box, Google Drive, UPnP and USB drives.",
+      "Videos, music and photos from Plex, Jellyfin, Emby, PC or NAS folders, OneDrive, Dropbox, Box, Google Drive and USB drives.",
       "Servers that are on and USB drives show up by themselves; the rest go in Add."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "The TV as a network drive",
-      "Copy files to the TV by dragging them: on Windows it shows up in This PC like a phone; on Mac, Linux and phones, over secure WebDAV.",
+      "Copy files to the TV by dragging them: on Windows it shows up in This PC like a phone; on Mac, Linux and phones, over a secure connection.",
       "Remote access › Show the TV as a network drive."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "TV diagnosis",
-      "Internet, DNS and why an app stopped, all at once and in sentences you can understand.",
+      "Your internet connection and why an app stopped, all at once and in sentences you can understand.",
       "“Hey Google, open TV diagnosis”."
     ],
     "scoreboard": [

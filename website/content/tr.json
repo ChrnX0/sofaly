@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Ağdan",
-      "Plex, Jellyfin, Emby, PC veya NAS klasörleri, OneDrive, Dropbox, Box, Google Drive, UPnP ve USB belleklerden video, müzik ve fotoğraf.",
+      "Plex, Jellyfin, Emby, PC veya NAS klasörleri, OneDrive, Dropbox, Box, Google Drive ve USB belleklerden video, müzik ve fotoğraf.",
       "Açık sunucular ve USB bellekler kendiliğinden görünür; gerisi Ekle'den."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "Ağ sürücüsü olarak televizyon",
-      "Dosyaları sürükleyerek televizyona kopyalayın: Windows'ta Bu Bilgisayar'da telefon gibi görünür; Mac, Linux ve telefonlarda güvenli WebDAV ile.",
+      "Dosyaları sürükleyerek televizyona kopyalayın: Windows'ta Bu Bilgisayar'da telefon gibi görünür; Mac, Linux ve telefonlarda güvenli bağlantıyla.",
       "Uzaktan erişim › TV’yi ağ sürücüsü olarak göster."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "TV teşhisi",
-      "İnternet, DNS ve bir uygulamanın neden durduğu, hepsi bir arada ve anlaşılır cümlelerle.",
+      "İnternet bağlantısı ve bir uygulamanın neden durduğu, hepsi bir arada ve anlaşılır cümlelerle.",
       "“Hey Google, TV teşhisi'ni aç”."
     ],
     "scoreboard": [

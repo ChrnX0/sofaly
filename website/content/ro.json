@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Din rețea",
-      "Videoclipuri, muzică și fotografii din Plex, Jellyfin, Emby, foldere de pe PC sau NAS, OneDrive, Dropbox, Box, Google Drive, UPnP și stickuri USB.",
+      "Videoclipuri, muzică și fotografii din Plex, Jellyfin, Emby, foldere de pe PC sau NAS, OneDrive, Dropbox, Box, Google Drive și stickuri USB.",
       "Serverele pornite și stickurile USB apar singure; restul se pun din Adaugă."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "Televizorul ca unitate de rețea",
-      "Copiază fișiere pe televizor trăgându-le: pe Windows apare în This PC ca un telefon; pe Mac, Linux și telefoane, prin WebDAV securizat.",
+      "Copiază fișiere pe televizor trăgându-le: pe Windows apare în This PC ca un telefon; pe Mac, Linux și telefoane, printr-o conexiune securizată.",
       "Acces la distanță › Afișează TV-ul ca unitate de rețea."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "Diagnosticul televizorului",
-      "Internet, DNS și de ce s-a oprit o aplicație, totul deodată și în propoziții pe care le înțelegi.",
+      "Conexiunea la internet și de ce s-a oprit o aplicație, totul deodată și în propoziții pe care le înțelegi.",
       "„Hey Google, deschide Diagnosticul televizorului”."
     ],
     "scoreboard": [

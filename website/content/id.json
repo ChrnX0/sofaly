@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Dari jaringan",
-      "Video, musik, dan foto dari Plex, Jellyfin, Emby, folder PC atau NAS, OneDrive, Dropbox, Box, Google Drive, UPnP, dan flashdisk.",
+      "Video, musik, dan foto dari Plex, Jellyfin, Emby, folder PC atau NAS, OneDrive, Dropbox, Box, Google Drive, dan flashdisk.",
       "Server yang menyala dan flashdisk muncul sendiri; sisanya lewat Tambah."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV sebagai drive jaringan",
-      "Salin file ke TV dengan menyeretnya: di Windows muncul di This PC seperti ponsel; di Mac, Linux, dan ponsel lewat WebDAV yang aman.",
+      "Salin file ke TV dengan menyeretnya: di Windows muncul di This PC seperti ponsel; di Mac, Linux, dan ponsel lewat koneksi yang aman.",
       "Akses jarak jauh › Tampilkan TV sebagai drive jaringan."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "Diagnosis TV",
-      "Internet, DNS, dan kenapa aplikasi berhenti, semuanya sekaligus dalam kalimat yang mudah dipahami.",
+      "Koneksi internet, dan kenapa aplikasi berhenti, semuanya sekaligus dalam kalimat yang mudah dipahami.",
       "“Hey Google, buka Diagnosis TV”."
     ],
     "scoreboard": [

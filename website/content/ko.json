@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "네트워크에서",
-      "Plex, Jellyfin, Emby, PC나 NAS 폴더, OneDrive, Dropbox, Box, Google 드라이브, UPnP, USB 메모리의 동영상, 음악, 사진.",
+      "Plex, Jellyfin, Emby, PC나 NAS 폴더, OneDrive, Dropbox, Box, Google 드라이브, USB 메모리의 동영상, 음악, 사진.",
       "켜져 있는 서버와 USB 메모리는 저절로 나타나고, 나머지는 추가에서."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "TV를 네트워크 드라이브로",
-      "끌어다 놓아 파일을 TV로 복사하세요. Windows에서는 휴대폰처럼 내 PC에 나타나고, Mac, Linux, 휴대폰에서는 안전한 WebDAV로.",
+      "끌어다 놓아 파일을 TV로 복사하세요. Windows에서는 휴대폰처럼 내 PC에 나타나고, Mac, Linux, 휴대폰에서는 안전한 연결로.",
       "원격 액세스 › TV를 네트워크 드라이브로 표시."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "TV 진단",
-      "인터넷, DNS, 앱이 멈춘 이유를 한 번에, 알아듣기 쉬운 문장으로.",
+      "인터넷 연결, 앱이 멈춘 이유를 한 번에, 알아듣기 쉬운 문장으로.",
       "“Hey Google, TV 진단 열어 줘”."
     ],
     "scoreboard": [

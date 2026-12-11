@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Aus dem Netzwerk",
-      "Videos, Musik und Fotos von Plex, Jellyfin, Emby, PC- oder NAS-Ordnern, OneDrive, Dropbox, Box, Google Drive, UPnP und USB-Sticks.",
+      "Videos, Musik und Fotos von Plex, Jellyfin, Emby, PC- oder NAS-Ordnern, OneDrive, Dropbox, Box, Google Drive und USB-Sticks.",
       "Laufende Server und USB-Sticks erscheinen von selbst; der Rest über Hinzufügen."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "Der Fernseher als Netzlaufwerk",
-      "Dateien per Ziehen auf den Fernseher kopieren: Unter Windows erscheint er in Dieser PC wie ein Handy; auf Mac, Linux und Handys per sicherem WebDAV.",
+      "Dateien per Ziehen auf den Fernseher kopieren: Unter Windows erscheint er in Dieser PC wie ein Handy; auf Mac, Linux und Handys über eine sichere Verbindung.",
       "Fernzugriff › Fernseher als Netzlaufwerk zeigen."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "Fernseher-Diagnose",
-      "Internet, DNS und warum eine App beendet wurde, auf einmal und in verständlichen Sätzen.",
+      "Internetverbindung und warum eine App beendet wurde, auf einmal und in verständlichen Sätzen.",
       "„Hey Google, öffne Fernseher-Diagnose“."
     ],
     "scoreboard": [

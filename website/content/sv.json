@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Från nätverket",
-      "Videor, musik och foton från Plex, Jellyfin, Emby, mappar på dator eller NAS, OneDrive, Dropbox, Box, Google Drive, UPnP och USB-minnen.",
+      "Videor, musik och foton från Plex, Jellyfin, Emby, mappar på dator eller NAS, OneDrive, Dropbox, Box, Google Drive och USB-minnen.",
       "Servrar som är på och USB-minnen visas själva; resten lägger du till under Lägg till."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "Tv:n som nätverksenhet",
-      "Kopiera filer till tv:n genom att dra dem: på Windows visas den i Den här datorn som en mobil; på Mac, Linux och mobiler via säker WebDAV.",
+      "Kopiera filer till tv:n genom att dra dem: på Windows visas den i Den här datorn som en mobil; på Mac, Linux och mobiler via en säker anslutning.",
       "Fjärråtkomst › Visa tv:n som nätverksenhet."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "Tv-diagnos",
-      "Internet, DNS och varför en app slutade fungera, allt på en gång och i meningar du förstår.",
+      "Internetanslutningen och varför en app slutade fungera, allt på en gång och i meningar du förstår.",
       "“Hey Google, öppna Tv-diagnos”."
     ],
     "scoreboard": [

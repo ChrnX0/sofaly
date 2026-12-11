@@ -357,7 +357,7 @@
     ],
     "network-library": [
       "Z sieci",
-      "Wideo, muzyka i zdjęcia z Plex, Jellyfin, Emby, folderów PC lub NAS, OneDrive, Dropbox, Box, Dysku Google, UPnP i pendrive'ów.",
+      "Wideo, muzyka i zdjęcia z Plex, Jellyfin, Emby, folderów PC lub NAS, OneDrive, Dropbox, Box, Dysku Google i pendrive'ów.",
       "Włączone serwery i pendrive'y pojawiają się same; resztę dodasz w Dodaj."
     ],
     "player": [
@@ -637,7 +637,7 @@
     ],
     "network-drive": [
       "Telewizor jako dysk sieciowy",
-      "Kopiuj pliki na telewizor przeciąganiem: w Windows pojawia się w Ten komputer jak telefon; na Macu, Linuksie i telefonach przez bezpieczny WebDAV.",
+      "Kopiuj pliki na telewizor przeciąganiem: w Windows pojawia się w Ten komputer jak telefon; na Macu, Linuksie i telefonach przez bezpieczne połączenie.",
       "Dostęp zdalny › Pokazuj telewizor jako dysk sieciowy."
     ],
     "windows": [
@@ -677,7 +677,7 @@
     ],
     "diagnose": [
       "Diagnoza telewizora",
-      "Internet, DNS i dlaczego aplikacja się zatrzymała, wszystko naraz i zdaniami, które da się zrozumieć.",
+      "Połączenie z internetem i dlaczego aplikacja się zatrzymała, wszystko naraz i zdaniami, które da się zrozumieć.",
       "„Hej Google, otwórz Diagnoza telewizora”."
     ],
     "scoreboard": [
