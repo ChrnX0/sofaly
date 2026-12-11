@@ -13,6 +13,8 @@ HERE = Path(__file__).resolve().parent
 
 NUNITO = (300, 400, 500, 700, 900)
 MANROPE = (500, 700, 800)
+# Fontes do primeiro quadro (texto do centro, ilha, botões): vêm junto com a página, sem trocar de fonte depois (CLS).
+PRELOAD_FONTS = (('nunito', 400), ('nunito', 700), ('nunito', 900), ('manrope', 700))
 
 
 def fonts(prefix):
@@ -42,8 +44,15 @@ def write_assets(out):
         }
     fj = json.loads((HERE.parent / "features.json").read_text())["chapters"]
     feats = [{"id": c["id"], "c": c["color"], "f": [f[0] for f in c["features"]]} for c in fj]
-    (dest / "i18n.js").write_text("window.SOFALY_I18N=" + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-                                  + ";window.SOFALY_FEATS=" + json.dumps(feats, separators=(",", ":")) + ";")
+    # i18n.js: inglês completo + só rótulo/direção dos outros (para o seletor); cada idioma tem seu arquivo i18n-<l>.js.
+    j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    first = {c: (row if c == "en" else {"label": row["label"], "dir": row["dir"]}) for c, row in data.items()}
+    (dest / "i18n.js").write_text("window.SOFALY_I18N=" + j(first) + ";window.SOFALY_FEATS=" + j(feats) + ";")
+    for old_f in dest.glob("i18n-*.js"):
+        old_f.unlink()
+    for c, row in data.items():
+        if c != "en":
+            (dest / f"i18n-{c}.js").write_text("Object.assign(window.SOFALY_I18N[%s],%s);" % (j(c), j(row)))
 
 
 FREE_TEST = {'en': 'Free during the testing period', 'pt': 'Grátis durante o período de testes', 'pt-PT': 'Grátis durante o período de testes', 'es': 'Gratis durante el período de pruebas', 'fr': 'Gratuit pendant la période de test', 'de': 'Kostenlos während der Testphase', 'it': 'Gratis durante il periodo di prova', 'nl': 'Gratis tijdens de testperiode', 'sv': 'Gratis under testperioden', 'da': 'Gratis i testperioden', 'nb': 'Gratis i testperioden', 'fi': 'Ilmainen testijakson ajan', 'pl': 'Za darmo w okresie testowym', 'cs': 'Zdarma po dobu testovacího období', 'hu': 'Ingyenes a tesztidőszak alatt', 'ro': 'Gratuit în perioada de testare', 'el': 'Δωρεάν κατά την περίοδο δοκιμής', 'tr': 'Test döneminde ücretsiz', 'ru': 'Бесплатно на время тестирования', 'uk': 'Безкоштовно на час тестування', 'ar': 'مجاني خلال فترة الاختبار', 'hi': 'परीक्षण अवधि के दौरान निःशुल्क', 'id': 'Gratis selama masa uji coba', 'vi': 'Miễn phí trong thời gian thử nghiệm', 'th': 'ฟรีตลอดช่วงทดลองใช้', 'ja': 'テスト期間中は無料', 'ko': '테스트 기간 동안 무료', 'zh': '测试期间免费'}
@@ -87,6 +96,9 @@ def page_stage(L, B):
         "__LINK_PLUGINS__": L.prefix + "plugins.html",
         "__LINK_HELP__": L.prefix + "help.html?l=" + L.code,
         "__LINK_HELP_HASH__": L.url("index") + "#help",
+        "__LANGSCRIPT__": "" if L.code == "en" else '<script src="%sassets/stage/i18n-%s.js"></script>' % (L.prefix, L.code),
+        "__PRELOAD__": "".join('<link rel="preload" as="font" type="font/woff2" crossorigin href="%sassets/stage/fonts/%s-latin-%s-normal.woff2">\n' % (L.prefix, f, w)
+                               for f, w in PRELOAD_FONTS),
         "__P__": L.prefix,
     }.items():
         assert k in t, k
