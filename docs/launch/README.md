@@ -361,7 +361,7 @@ under the GPL-3.0, and those copies keep that license. Third-party code keeps it
 
 The fonts, icons, libraries and data sources all come with their licenses in
 [`app/src/main/assets/licencas.txt`](app/src/main/assets/licencas.txt). You can also read them on the TV in
-*Settings → Licenses*. The weather data comes from [Open-Meteo](https://open-meteo.com) and METAR reports, and the paintings come from
+*Settings → System → About Sofaly → Licenses*. The weather data comes from [Open-Meteo](https://open-meteo.com) and METAR reports, and the paintings come from
 [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access).
 
 ---
