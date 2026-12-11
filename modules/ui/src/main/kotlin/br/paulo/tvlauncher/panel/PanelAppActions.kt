@@ -74,7 +74,7 @@ internal fun PainelWeb.mudarEspecial(req: Requisicao, pacote: String, token: Str
 internal fun PainelWeb.instalar(req: Requisicao, token: String?, ip: String): Resposta {
     // Instalar é tão sem volta quanto desinstalar (o app novo pode pedir tudo): PIN de novo, ANTES de ler o arquivo.
     if (!sessoes.elevada(token)) return precisaPin()
-    if (req.tamanho <= 0 || req.tamanho > PainelApps.LIMITE_APK) return erro(413, "APK vazio ou grande demais")
+    if (req.tamanho <= 0 || req.tamanho > PainelApps.LIMITE_APK) return erro(413, "arquivo vazio ou grande demais")
     // Pergunta antes de ler o arquivo (o nome é o que o navegador mandou; o pacote de verdade vai para o registro).
     confirmarNaTv(Confirmacoes.Acao.INSTALAR, txt(R.string.cf_instalar, req.consulta["nome"]?.take(80) ?: "APK"), ip)?.let { return it }
     val r = PainelApps.instalar(app, req.fluxoCorpo(), req.tamanho)

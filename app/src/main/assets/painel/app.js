@@ -3036,7 +3036,7 @@ $('arquivoApk').addEventListener('change', async (ev) => {
   const emUso = await tvEmUso();
   const r = await confirmar('Instalar ' + arquivo.name + '?',
     `Instala (ou atualiza) o app na TV, sem pedir confirmação lá (${tamanhoLegivel(arquivo.size)}). ` +
-    'Só instale APK de fonte confiável: o app pode pedir permissões.' +
+    'Só instale apps de fonte confiável: eles podem pedir permissões.' +
     (emUso ? ` Atenção: a TV está em uso agora (${emUso}); atualizar um app que está aberto fecha ele.` : ''),
     'Instalar', async () => {
       await exigirPinRecente();

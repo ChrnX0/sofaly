@@ -127,7 +127,7 @@ object PainelIdeias {
                         HomeCardsTv.editarLembretes(app) { HomeCards.adicionarLembrete(it, l) }
                     }
                     "servico" -> if (remover) HomeCardsTv.editarServicos(app) { HomeCards.removerServico(it, o.optString("nome")) } else {
-                        val s = HomeCards.criarServico(o.optString("nome"), o.optString("url")) ?: return erro(400, "nome ou endereço inválidos (http ou https)")
+                        val s = HomeCards.criarServico(o.optString("nome"), o.optString("url")) ?: return erro(400, "nome ou endereço inválidos")
                         HomeCardsTv.editarServicos(app) { HomeCards.adicionarServico(it, s) }
                     }
                     "moedas" -> HomeCardsTv.definirMoedas(app, o.optString("moedas"))
