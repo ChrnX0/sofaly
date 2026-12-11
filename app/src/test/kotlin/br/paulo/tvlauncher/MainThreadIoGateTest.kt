@@ -17,6 +17,12 @@ class MainThreadIoGateTest {
             tem = listOf("Fundo.Fila(\"gravacao-estado\")", "Fundo.rodar(\"gravacao-parar\")")),
         Ponto("GravacaoServico.kt", "o receptor arma as gravações no fundo", tem = listOf("goAsync()", "\"gravacoes-armar\"", "\"gravacao-agendada\"")),
         Ponto("BootReceiver.kt", "armar as gravações ao ligar a TV no fundo", tem = listOf("\"gravacoes-armar\"")),
+        // Binders logo depois do 1º quadro no boot (reboot da v496019, 11/12/2026): alarmes, servidores e vigias no fundo.
+        Ponto("BootReceiver.kt", "alarmes e servidores do boot no fundo", tem = listOf("Fundo.rodar(\"boot-resto\") { ligarNoFundo(app) }")),
+        Ponto("HomeStartupWork.kt", "painel, relay e vigias da HOME no fundo", tem = listOf("Fundo.rodar(\"home-servicos\")")),
+        Ponto("AutorizaShizukuService.kt", "servidores e vigias do serviço de teclas no fundo", tem = listOf("Fundo.rodar(\"a11y-servicos\")")),
+        Ponto("AutoDesligar.kt", "os avisos de tela e de som são pedidos no fundo",
+            tem = listOf("Fundo.rodar(\"auto-desligar-iniciar\")"), naoTem = listOf(Regex("""fun iniciar\(ctx: Context\) = principal\.post"""))),
         Ponto("RelayTv.kt", "a identidade em cache volta sem trava, e a caixa postal (rede) tem trava própria", tem = listOf("cache ?: synchronized(this)", "synchronized(caixa)")),
         Ponto("ContinuarOutraTv.kt", "identidade, casas e envio no fundo", tem = listOf("Fundo.rodar(\"continuar-enviar\")")),
         Ponto("CasasActivity.kt", "remover a casa no fundo", tem = listOf("Fundo.rodar(\"casas-remover\")")),
