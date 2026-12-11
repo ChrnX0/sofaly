@@ -93,7 +93,7 @@
     <string name="vq_texto">휴대폰으로 스캔해 보관하거나 Sofaly를 쓰는 사람에게 보내세요.</string>
     <string name="vq_fechar">닫기</string>
     <string name="pl_titulo">요금제</string>
-    <string name="pl_texto">지금은 모두 무료입니다.</string>
+    <string name="pl_texto">무료인 기능은 계속 무료입니다.</string>
     <string name="pl_basico">기본</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>

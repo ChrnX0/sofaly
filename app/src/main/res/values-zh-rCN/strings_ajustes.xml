@@ -93,7 +93,7 @@
     <string name="vq_texto">用手机扫描即可保存,或发送给使用 Sofaly 的人。</string>
     <string name="vq_fechar">关闭</string>
     <string name="pl_titulo">套餐</string>
-    <string name="pl_texto">目前所有功能都免费。</string>
+    <string name="pl_texto">免费的功能会一直免费。</string>
     <string name="pl_basico">基础版</string>
     <string name="pl_pro">Pro</string>
     <string name="pl_ultra">Ultra</string>

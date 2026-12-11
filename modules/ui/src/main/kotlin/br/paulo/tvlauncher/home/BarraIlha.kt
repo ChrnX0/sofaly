@@ -205,7 +205,7 @@ object BarraIlha {
 
     /**
      * Resumo de chegada (como o "enquanto você esteve fora" dos concorrentes): ao acordar a TV, se há 2 ou mais coisas na
-     * fila, a Ilha cresce com todas numa linha só, para quem chega não esperar o rodízio. Com 0 ou 1, nada (a pílula basta).
+     * fila, a Ilha cresce com todas numa linha só (a HOME não gira a fila: é aqui que quem chega vê o resto). Com 0 ou 1, nada (a pílula basta).
      */
     fun resumoChegada(fila: List<Evento>): String? = if (fila.size < 2) null else fila.joinToString("  ·  ") { it.texto }
 
@@ -236,6 +236,13 @@ object BarraIlha {
     /** "2/3" quando há mais de um na fila; vazio com um só. */
     fun contador(fila: List<Evento>, passo: Int): String =
         if (fila.size < 2) "" else "${Math.floorMod(passo, fila.size) + 1}/${fila.size}"
+
+    /**
+     * Contador da HOME, que não gira mais sozinha (estudo de vieses, Paulo 10/12/2026: texto que troca sozinho no topo puxa
+     * o olho sem ninguém pedir, e a ilha é uma informação só). Mostra o mais importante e "+N" diz quantos outros esperam
+     * (ao acordar, na gaveta e no leitor de tela). Uma só = vazio.
+     */
+    fun mais(fila: List<Evento>): String = if (fila.size < 2) "" else "+${fila.size - 1}"
 
     /** Texto para o leitor de tela e o MCP: a hora e a fila inteira (quem ouve não espera o rodízio). */
     fun descricao(hora: String, fila: List<Evento>): String = (listOf(hora) + fila.map { it.texto }).joinToString(". ")
