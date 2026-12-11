@@ -2481,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"ไม่มีสิทธิ์บันทึกที่นั่น",
 "sem conexão":"ไม่มีการเชื่อมต่อ",
 "erro ao gravar":"เขียนข้อมูลผิดพลาด",
-"erro inesperado":"ข้อผิดพลาดที่ไม่คาดคิด"
+"erro inesperado":"ข้อผิดพลาดที่ไม่คาดคิด",
+"Pular para o conteúdo":"ข้ามไปยังเนื้อหา"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","ถอนการติดตั้งแอป $1 รายการหรือไม่"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","ซ่อนแอป $1 รายการหรือไม่"],

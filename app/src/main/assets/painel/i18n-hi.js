@@ -2481,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"वहाँ सेव करने की अनुमति नहीं है",
 "sem conexão":"कनेक्शन नहीं है",
 "erro ao gravar":"लिखने में त्रुटि",
-"erro inesperado":"अनपेक्षित त्रुटि"
+"erro inesperado":"अनपेक्षित त्रुटि",
+"Pular para o conteúdo":"सामग्री पर जाएँ"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 ऐप अनइंस्टॉल करें?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 ऐप छिपाएँ?"],

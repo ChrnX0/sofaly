@@ -2481,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"keine Berechtigung zum Speichern dort",
 "sem conexão":"keine Verbindung",
 "erro ao gravar":"Schreibfehler",
-"erro inesperado":"unerwarteter Fehler"
+"erro inesperado":"unerwarteter Fehler",
+"Pular para o conteúdo":"Zum Inhalt springen"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","$1 App(s) deinstallieren?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","$1 App(s) ausblenden?"],

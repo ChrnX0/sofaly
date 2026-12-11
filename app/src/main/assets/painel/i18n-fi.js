@@ -2481,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"ei lupaa tallentaa sinne",
 "sem conexão":"ei yhteyttä",
 "erro ao gravar":"kirjoitusvirhe",
-"erro inesperado":"odottamaton virhe"
+"erro inesperado":"odottamaton virhe",
+"Pular para o conteúdo":"Siirry sisältöön"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Poistetaanko $1 sovellus(ta)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Piilotetaanko $1 sovellus(ta)?"],

@@ -2481,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"chybí oprávnění k ukládání tam",
 "sem conexão":"bez připojení",
 "erro ao gravar":"chyba zápisu",
-"erro inesperado":"neočekávaná chyba"
+"erro inesperado":"neočekávaná chyba",
+"Pular para o conteúdo":"Přeskočit na obsah"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","Odinstalovat aplikace ($1)?"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","Skrýt aplikace ($1)?"],

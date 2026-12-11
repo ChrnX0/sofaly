@@ -2481,7 +2481,8 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "sem permissão para gravar ali":"لا توجد صلاحية للحفظ هناك",
 "sem conexão":"لا يوجد اتصال",
 "erro ao gravar":"خطأ في الكتابة",
-"erro inesperado":"خطأ غير متوقع"
+"erro inesperado":"خطأ غير متوقع",
+"Pular para o conteúdo":"تخطَّ إلى المحتوى"
 },P:[
 ["^Desinstalar (\\d+) app\\(s\\)\\?$","إلغاء تثبيت $1 تطبيق؟"],
 ["^Esconder (\\d+) app\\(s\\)\\?$","إخفاء $1 تطبيق؟"],
