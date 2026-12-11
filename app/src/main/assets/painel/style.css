@@ -1835,6 +1835,10 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .alternar { min-height: 44px; flex: 1 1 220px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; overflow-wrap: anywhere; }
 .linha-canal > .link { min-height: 44px; }
 .canais-da-categoria { flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; padding-left: 16px; max-height: 260px; overflow-y: auto; }
+/* DNS privado (PanelDns): uma linha por servidor, botões com alvo de toque de 44 px */
+.linha-dns { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
+.linha-dns > button:first-child { min-height: 44px; flex: 1 1 220px; text-align: left; overflow-wrap: anywhere; }
+.linha-dns > .link { min-height: 44px; }
 
 /* WCAG 2.4.1: link "Pular para o conteúdo" — escondido até receber o foco do teclado (primeiro Tab). */
 .pular-conteudo { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); padding: 12px 20px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 12px; background: var(--acento); color: var(--acento-texto); font-weight: 700; text-decoration: none; }

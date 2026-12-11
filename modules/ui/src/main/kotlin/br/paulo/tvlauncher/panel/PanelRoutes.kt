@@ -430,6 +430,11 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
         "/api/parental/categories" -> if (req.metodo == "GET") return json(200, parentalCategorias())
         "/api/parental/channels" -> if (req.metodo == "GET") return parentalCanais(req)
         "/api/parental/toggle" -> if (req.metodo == "POST") return parentalAlternar(req, token, ip)
+        "/api/dns" -> when (req.metodo) {
+            "GET" -> return json(200, dnsEstado())
+            "POST" -> return dnsEscolher(req, token, ip)
+        }
+        "/api/dns/remove" -> if (req.metodo == "POST") return dnsRemover(req, token, ip)
         "/api/adguard" -> if (req.metodo == "GET") return json(200, adguardEstado())
         "/api/adguard/key" -> if (req.metodo == "POST") return adguardChave(req, ip)
         "/api/adguard/connect" -> if (req.metodo == "POST") return adguardLigar(ip)
