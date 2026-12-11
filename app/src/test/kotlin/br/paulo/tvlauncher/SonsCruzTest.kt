@@ -51,9 +51,15 @@ class SonsCruzTest {
         assertEquals(1f, SonsCruz.tom(SonsCruz.Som.GRUPO, null))
     }
 
-    @Test fun deNoiteSaiMaisBaixo() {
-        val dia = SonsCruz.volume(15)
-        for (h in listOf(22, 23, 0, 3, 6)) assertTrue("$h h", SonsCruz.volume(h) < dia)
-        for (h in listOf(7, 12, 21)) assertEquals("$h h", dia, SonsCruz.volume(h))
+    @Test fun naNoiteDaCasaSaiMaisBaixo() {
+        // noite padrão da casa (23h-7h): o mesmo relógio do Não perturbe e do filtro
+        val ini = br.paulo.tvlauncher.alarm.NoiteCasa.PADRAO_INICIO
+        val fim = br.paulo.tvlauncher.alarm.NoiteCasa.PADRAO_FIM
+        val dia = SonsCruz.volume(15 * 60, ini, fim)
+        for (h in listOf(23, 0, 3, 6)) assertTrue("$h h", SonsCruz.volume(h * 60, ini, fim) < dia)
+        for (h in listOf(7, 12, 22)) assertEquals("$h h", dia, SonsCruz.volume(h * 60, ini, fim))
+        // a casa que dorme às 21h30: os sons baixam junto
+        assertTrue(SonsCruz.volume(21 * 60 + 30, 21 * 60 + 30, 6 * 60) < dia)
+        assertEquals(dia, SonsCruz.volume(21 * 60 + 29, 21 * 60 + 30, 6 * 60))
     }
 }
