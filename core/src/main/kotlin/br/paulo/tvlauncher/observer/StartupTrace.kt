@@ -71,13 +71,13 @@ object StartupTrace {
     }
 
     /** Liga/desliga a amostragem da próxima abertura a frio (adb: `EXTRAS --es o abertura_amostrar --ez ligar true`). */
-    const val ARQUIVO_AMOSTRAR = "amostrar_abertura"
+    const val FLAG_AMOSTRAR = "amostrar_abertura"
     private const val AMOSTRA_MS = 2L
     private val amostras = HashMap<String, Int>()
     @Volatile private var amostrando = false
 
     /**
-     * Amostragem da pilha da thread principal (11/12/2026), só com o arquivo [ARQUIVO_AMOSTRAR] presente (conferido na thread da amostra): a cada
+     * Amostragem da pilha da thread principal (11/12/2026), só com o arquivo [FLAG_AMOSTRAR] presente (conferido na thread da amostra): a cada
      * [AMOSTRA_MS] uma foto da pilha até o 1º quadro. Cada foto conta para a folha (o que a thread fazia) e para o 1º
      * código nosso nela; o relatório da abertura lista os mais vistos (contagem × [AMOSTRA_MS] ≈ ms). As fotos pausam a
      * thread principal por um instante, então a abertura medida com ela ligada fica um pouco mais lenta: compare só
@@ -89,7 +89,7 @@ object StartupTrace {
         val principal = Looper.getMainLooper().thread
         Thread({
             // O arquivo é conferido aqui, fora da thread da tela (sem disco nela, nem um stat).
-            if (!File(c.filesDir, ARQUIVO_AMOSTRAR).exists()) return@Thread
+            if (!File(c.filesDir, FLAG_AMOSTRAR).exists()) return@Thread
             while (!fechada && agora() < FILA_TETO_MS) {
                 val pilha = principal.stackTrace
                 val noQuadro = pilha.any { it.className == "android.view.Choreographer" && it.methodName == "doFrame" }

@@ -113,7 +113,7 @@ internal object DiagnosticsCommands {
         } ?: "falta --es pacote"   // Observador: sinais, o que está fora do normal, recados e registro
         "abertura" -> br.paulo.tvlauncher.observer.StartupTrace.relatorio()   // abertura a frio em etapas (StartupTrace.kt)
         // --ez ligar true|false: fotos da pilha da thread principal nas próximas aberturas a frio (deixa a abertura mais lenta)
-        "abertura_amostrar" -> java.io.File(ctx.filesDir, br.paulo.tvlauncher.observer.StartupTrace.ARQUIVO_AMOSTRAR).let { f ->
+        "abertura_amostrar" -> java.io.File(ctx.filesDir, br.paulo.tvlauncher.observer.StartupTrace.FLAG_AMOSTRAR).let { f ->
             if (i.getBooleanExtra("ligar", true)) { f.createNewFile(); "ok: amostragem ligada na próxima abertura a frio" }
             else { f.delete(); "ok: amostragem desligada" }
         }
