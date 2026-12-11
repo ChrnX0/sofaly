@@ -52,7 +52,8 @@ class PhotoBackground(ctx: Context, private var escolha: StripBackground.Choice,
             // A imagem pronta já aqui, fora da thread da tela (11/12/2026, abertura a frio): feita no onDraw ela custava
             // ~30-50 ms dentro do 1º quadro da HOME (amostras da pilha, #2023). Antes do layout a view ainda não tem tamanho:
             // vale o da tela, e o onDraw confere a proporção antes de usá-la (senão refaz da foto, como antes).
-            val previa = b?.let { img ->
+            val semBake = br.paulo.tvlauncher.observer.StartupTrace.abDesligada(context, "bake")   // A/B (EXTRAS abertura_ab)
+            val previa = if (semBake) null else b?.let { img ->
                 val pw = width; val ph = height
                 val dm = context.resources.displayMetrics
                 val w = if (pw > 0 && ph > 0) pw else dm.widthPixels

@@ -114,7 +114,9 @@ class LauncherApp : Application() {
         // Os formatos de data e hora do ICU, aquecidos fora da thread da tela (11/12/2026, abertura a frio): os relógios da
         // HOME (RelogioTela, TextClock) montam padrões "hm"/"Hm"/"EEEMMMd" e formatam a hora no 1º quadro, ~30-40 ms nas
         // amostras da pilha (#2023). O ICU guarda o gerador de padrões e os símbolos por idioma; a HOME acha tudo pronto.
-        Fundo.rodar("datas-aquecer") { runCatching { aquecerDatas() } }
+        Fundo.rodar("datas-aquecer") {
+            if (!br.paulo.tvlauncher.observer.StartupTrace.abDesligada(this, "datas")) runCatching { aquecerDatas() }   // A/B: EXTRAS abertura_ab
+        }
         // Delegação de escopos do Device Owner (DelegacaoDono): desinstalou o app delegado, a delegação sai; varre ao abrir.
         br.paulo.tvlauncher.privilege.DelegacaoDono.vigiarRemocoes(this)
         Fundo.rodar("delegacao-varrer") { br.paulo.tvlauncher.privilege.DelegacaoDono.varrer(this) }
