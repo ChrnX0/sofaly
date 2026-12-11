@@ -70,6 +70,8 @@ object VozFoco {
     private var ouvinteApp: WeakReference<android.content.Context>? = null   // um app por processo; nos testes, um por teste
     // Frase pedida antes de o motor de voz ficar pronto (a 1ª, logo depois de ligar a chave): fala assim que ele abre.
     private var naFila: String? = null
+    // A frase curta e estável do mesmo pedido (só a cruz da HOME manda, ver [anunciar]): reserva para tocar da gravação.
+    private var naFilaCurta: String? = null
     // Contexto do app (não segura tela nenhuma), para ligar ou religar o motor fora de uma Activity.
     private var app: Context? = null
     private var abrirAgendado: Runnable? = null
@@ -175,13 +177,18 @@ object VozFoco {
      * A view que muda o que diz SEM mudar o foco (a cruz da home: o foco fica nela e só o item muda por dentro) chama
      * isto a cada troca. O ouvinte global não ouve essas trocas, e com LER_FOCO ligado a home ficava muda (Brainstorm
      * 26/11, item 5). Mesma espera de [ESPERA_MS]: andar rápido pela cruz não vira enxurrada.
+     *
+     * [curta]: a mesma coisa dita curta e sem nada que muda sozinho (nome do mundo e do item). Boot da Sala (11/12/2026,
+     * v496088, 2 reboots): a frase inteira da cruz mudava a cada boot ("aberto há X min", progresso), nunca batia com a
+     * gravação e o som só saía quando a voz do Google carregava (~35-45 s). Com a voz fria, sem gravação da frase inteira,
+     * toca a da curta; com a voz quente, as duas são gravadas.
      */
-    fun anunciar(v: View) {
+    fun anunciar(v: View, curta: String? = null) {
         marcar(if (v.isFocused) "1º aviso da cruz" else "1º aviso da cruz (sem foco)")
         if (!v.isFocused || !Extras.ligado(v.context, Extras.Chave.LER_FOCO)) return
         val raiz = v.rootView ?: return
         pendente?.get()?.let { raiz.removeCallbacks(it) }
-        val r = Runnable { if (v.isFocused) pedir(textoDe(v)) }
+        val r = Runnable { if (v.isFocused) pedir(textoDe(v), curta) }
         pendente = WeakReference(r)
         raiz.postDelayed(r, ESPERA_MS)
     }
@@ -222,7 +229,8 @@ object VozFoco {
             pronta = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
             runCatching { nova.setOnUtteranceProgressListener(Gravador(ctx, nova)) }
             val f = naFila
-            if (f != null) { naFila = null; falar(f) } else if (pronta) aquecer(nova, ctx)
+            val k = naFilaCurta
+            if (f != null) { naFila = null; naFilaCurta = null; falar(f, k) } else if (pronta) aquecer(nova, ctx)
         }
         voz = nova
     }
@@ -252,7 +260,7 @@ object VozFoco {
                 val f = naFila
                 val c = app
                 if (!pronta && f != null && c != null) {
-                    SpokenPhraseCache.find(c, SpokenPhraseCache.keyFor(c, f))?.let { tocarGuardada(it); naFila = null }
+                    gravacaoDe(c, f, naFilaCurta)?.let { tocarGuardada(it); naFila = null; naFilaCurta = null }
                 }
             }
         }
@@ -275,23 +283,31 @@ object VozFoco {
      * Uma frase pedida de fora (foco, cruz, chave). A mesma frase de novo em menos de [REPETIDA_MS] não fala outra vez;
      * as chamadas de dentro (fila ao abrir o motor, religar) vão direto a [falar] e não passam por aqui.
      */
-    private fun pedir(frase: String) {
+    private fun pedir(frase: String, curta: String? = null) {
         if (frase.isEmpty()) return
         marcar("1ª frase pedida")
         val agora = SystemClock.elapsedRealtime()
-        if (frase == ultimaFrase && ClockAge.elapsed(ultimaFraseEm, agora) < REPETIDA_MS) return
+        // Repetida não fala de novo, salvo quando a 1ª ainda espera o motor sem a curta: o foco da tela pede a frase da
+        // cruz sem ela, e a cruz, logo depois, traz a curta que pode tocar gravada (nada soou ainda, então não repete).
+        val esperaSemCurta = curta != null && naFila == frase && naFilaCurta == null
+        if (frase == ultimaFrase && ClockAge.elapsed(ultimaFraseEm, agora) < REPETIDA_MS && !esperaSemCurta) return
         ultimaFrase = frase; ultimaFraseEm = agora
-        falar(frase)
+        falar(frase, curta)
     }
 
-    private fun falar(frase: String) {
+    /** A gravação da frase inteira; sem ela, a da [curta] (mesmo item, sem o texto que muda). Só a lista em memória. */
+    private fun gravacaoDe(c: Context, frase: String, curta: String?): File? =
+        SpokenPhraseCache.find(c, SpokenPhraseCache.keyFor(c, frase))
+            ?: curta?.takeIf { it.isNotEmpty() && it != frase }?.let { SpokenPhraseCache.find(c, SpokenPhraseCache.keyFor(c, it)) }
+
+    private fun falar(frase: String, curta: String? = null) {
         if (frase.isEmpty()) return
         val c = app
         if (pronta && !aquecida) {
             // Motor aberto, voz ainda carregando: a gravação toca na hora; sem gravação, o motor fala quando puder.
-            val guardada = c?.let { SpokenPhraseCache.find(it, SpokenPhraseCache.keyFor(it, frase)) }
+            val guardada = c?.let { gravacaoDe(it, frase, curta) }
             if (guardada != null) {
-                naFila = null; tocarGuardada(guardada)
+                naFila = null; naFilaCurta = null; tocarGuardada(guardada)
                 // A gravação não esquenta o motor: sem isto, a frase que chegou com o motor abrindo tocava da gravação, o
                 // aquecimento do onInit não rodava e a 1ª frase SEM gravação esperava a voz carregar inteira (~21 s).
                 voz?.let { v -> c?.let { aquecer(v, it) } }
@@ -300,22 +316,25 @@ object VozFoco {
         }
         if (!pronta) {
             // Motor ainda abrindo (no boot, ~30 s): a mesma frase já dita antes toca da gravação, sem esperar por ele.
-            val guardada = c?.let { SpokenPhraseCache.find(it, SpokenPhraseCache.keyFor(it, frase)) }
-            if (guardada != null) { tocarGuardada(guardada); naFila = null }
+            val guardada = c?.let { gravacaoDe(it, frase, curta) }
+            if (guardada != null) { tocarGuardada(guardada); naFila = null; naFilaCurta = null }
             else {
-                pararClipe(); naFila = frase
+                pararClipe(); naFila = frase; naFilaCurta = curta
                 Log.i(TAG, "frase sem gravação (lista ${if (SpokenPhraseCache.pronta) "lida, ${SpokenPhraseCache.total}" else "ainda lendo"})")
             }
             // Andou antes da abertura adiada: liga agora, quem está usando não espera os 2 s.
             if (voz == null) c?.let { ligar(it) }
             return
         }
-        naFila = null
+        naFila = null; naFilaCurta = null
         pararClipe()
         val tts = voz
         val r = try { tts?.speak(frase, TextToSpeech.QUEUE_FLUSH, null, FALA) } catch (_: Exception) { TextToSpeech.ERROR }
         if (r == TextToSpeech.ERROR) { religar(frase); return }
-        if (tts != null && c != null) guardar(tts, c, frase)
+        if (tts != null && c != null) {
+            guardar(tts, c, frase)
+            curta?.takeIf { it.isNotEmpty() && it != frase }?.let { guardar(tts, c, it) }
+        }
     }
 
     /**
@@ -460,7 +479,7 @@ object VozFoco {
         ultimaReligada = agora
         runCatching { voz?.shutdown() }
         voz = null; pronta = false; aquecida = false; aquecerPedido = false
-        naFila = frase
+        naFila = frase; naFilaCurta = null
         ligar(c)
     }
 
@@ -474,7 +493,7 @@ object VozFoco {
         }
         telas.clear()
         pendente = null
-        naFila = null
+        naFila = null; naFilaCurta = null
         cancelarAbertura()
         ultimaReligada = 0L
         ultimaFrase = null; ultimaFraseEm = 0L
