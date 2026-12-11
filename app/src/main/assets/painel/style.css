@@ -186,7 +186,7 @@ kbd { font: 700 13px/1 "Nunito", system-ui, sans-serif; padding: 4px 8px; border
 .botao-perigo { background: transparent; color: var(--perigo); border-color: var(--perigo-borda); }
 .botao-perigo:hover { background: var(--perigo-fundo); border-color: var(--perigo); }
 .botao-primario:active, .botao-secundario:active, .botao-perigo:active { transform: scale(.97); }
-.botao-pequeno { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.botao-pequeno { min-height: 44px; padding: 0 16px; font-size: 15px; }
 button:disabled { opacity: .45; cursor: default; }
 button:disabled:active { transform: none; }
 
@@ -435,7 +435,7 @@ details summary { cursor: pointer; color: var(--texto-fraco); margin-top: 12px; 
 .selo.risco-cuidado { color: var(--alerta); background: var(--alerta-fundo); }
 .selo.risco-seguro { display: none; }   /* "seguro" é o normal: só o que pede atenção ganha selo */
 .acoes { display: flex; align-items: center; gap: 8px; flex: none; }
-.acoes .botao-perigo, .acoes .botao-secundario { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.acoes .botao-perigo, .acoes .botao-secundario { min-height: 44px; padding: 0 16px; font-size: 15px; }
 .protegido { display: inline-flex; align-items: center; gap: 8px; color: var(--texto-fraco); font-size: 15px; font-weight: 600;
   padding: 0 12px; min-height: 36px; }
 /* Cadeado em arquivo próprio: a CSP do painel (img-src 'self' blob:) bloqueava o data: e o ícone não aparecia
@@ -1504,7 +1504,7 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   .linha-poderes .poderes-quais { font-size: 15px; }
   .linha-poderes #poderesExplica { grid-column: 1; margin: 0; font-size: 15px; }
   .linha-poderes .botoes-linha { grid-column: 2; grid-row: 1 / span 2; margin: 0; display: flex; gap: 8px; align-items: center; }
-  .linha-poderes .botao-primario { background: var(--superficie2); color: var(--texto); border: 0; min-height: 40px; }
+  .linha-poderes .botao-primario { background: var(--superficie2); color: var(--texto); border: 0; min-height: 44px; }
   .linha-poderes .botao-primario:hover { background: var(--superficie-hover); }
 
   /* Pedir à TV = a barra de comando (Plane/Vercel: a ação principal fica no topo, larga e inconfundível) */
@@ -1876,3 +1876,21 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .agenda-form { flex-wrap: wrap; align-items: center; gap: 8px; }
 .agenda-form select { min-height: 44px; flex: 1 1 160px; }
 .agenda-form button { min-height: 44px; }
+
+/* 11/12/2026 - Marca de mundo no título, igual à TV (#2018) e ao site (#2021/#2035): ícone do mundo em ladrilho com a cor do mundo e uma linha fina
+   embaixo. Só nas páginas que correspondem a Assistir, Ouvir ou Jogar; Apps, Sistema, Avançado e Configurações ficam neutros.
+   Regras de psicologia: 5 (cor de mundo só no ícone e no realce, nunca em texto), 11 (cor não é a única pista: o título diz o nome). */
+.marca-mundo { --cor-mundo: var(--t-world-watch); position: relative; display: flex; align-items: center; gap: 12px; padding-bottom: 10px; }
+.marca-mundo.mundo-listen { --cor-mundo: var(--t-world-listen); }
+.marca-mundo.mundo-play { --cor-mundo: var(--t-world-play); }
+.marca-mundo .marca-icone { width: 1.05em; height: 1.05em; border-radius: 28%; display: grid; place-items: center; flex: none; background: var(--cor-mundo); color: #0b0b0b; }
+.marca-mundo .marca-icone svg.i { width: 62%; height: 62%; stroke-width: 2.2; }
+.marca-mundo::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: calc(1.05em + 40px); max-width: 100%; border-radius: 99px; background: var(--cor-mundo); }
+
+/* 11/12/2026 - Regra 3 (Fitts, alvo de toque >= 44 px) em todo o painel, também no computador. Medido com Playwright em 1280 e 390 de largura: estes
+   ficavam com 23-40 px de altura (links de texto, resumos de <details>, índice lateral das páginas de ajustes, botão de religar, caixa "apps do sistema"). */
+.link, button.link { min-height: 44px; display: inline-flex; align-items: center; }
+details > summary { min-height: 44px; display: flex; align-items: center; }
+.botao-primario, .botao-secundario { min-height: 44px; }
+label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+@media (min-width: 900px) { .indice-item { min-height: 44px; display: flex; align-items: center; } }
