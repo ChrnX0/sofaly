@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">这部手机将忘记这台电视。要再次使用，请扫描二维码。</string>
     <string name="cel_aponte">对准电视上的二维码</string>
     <string name="cel_qr_invalido">这不是电视的二维码。请在电视上打开 设置 › 家居和远程访问 › 远程访问 › 用手机登录。</string>
-    <string name="cel_cert_outro">电视用另一个证书回应。如果你更新过证书，请重新扫描二维码。</string>
+    <string name="cel_cert_outro">电视更换了安全密钥。请重新扫描电视上的二维码。</string>
     <string name="cel_casa_padrao">家</string>
     <string name="cel_casa_qual">这台电视在哪个家？</string>
     <string name="cel_casa_nova">其他家…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">静音</string>
     <string name="cel_ctrl_sem_tv">电视没有回应。它开着并且在同一网络吗？</string>
     <string name="cel_ctrl_fora">已通过互联网发送。</string>
-    <string name="cel_ctrl_cert_novo">电视有了新的安全证书。请再次扫描电视上的二维码。</string>
-    <string name="cel_ctrl_recusou">电视现在无法执行此操作。</string>
+    <string name="cel_ctrl_cert_novo">电视更换了安全密钥。请重新扫描电视上的二维码。</string>
+    <string name="cel_ctrl_recusou">电视现在无法完成这个操作。请稍后再试。</string>
     <string name="cel_ctrl_entrar">在面板中用电视的 PIN 登录一次，之后遥控器就能用。</string>
     <string name="cel_notif_canal">电视遥控器</string>
     <string name="cel_notif_texto">无需打开应用即可暂停和调音量</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">发送到 %1$s</string>
     <string name="cel_enviar_lendo">正在读取文件…</string>
-    <string name="cel_enviar_nada">无法读取该文件。</string>
+    <string name="cel_enviar_nada">无法读取该文件。请重新选择，或选择其他文件。</string>
     <string name="cel_enviar_fechar">关闭</string>
     <string name="cel_enviar_n">%1$d 个文件</string>
     <string name="cel_enviar_mostrar">在电视上显示</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">保存到电视</string>
     <string name="cel_enviar_mandando">正在发送… %1$d%%</string>
     <string name="cel_enviar_pronto">完成，已在电视上。</string>
-    <string name="cel_enviar_sem_espaco">电视的可用空间不足。</string>
+    <string name="cel_enviar_sem_espaco">电视没有可用空间了。请在电视上删除一些内容后再试。</string>
     <string name="cel_enviar_demorou">电视响应时间过长。文件可能已经送达，请在电视上查看。</string>
     <string name="cel_enviar_tipo">电视无法打开此文件。</string>
     <string name="cel_enviar_de_novo">重试</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">正在 Wi-Fi 中查找电视…</string>
     <string name="cel_cast_nenhuma">未找到其他电视。请确认它已开机并连接同一 Wi-Fi。</string>
     <string name="cel_cast_so_em_casa">仅在家庭 Wi-Fi 下可用</string>
-    <string name="cel_cast_nada">这台电视上没有可投射的播放内容。</string>
+    <string name="cel_cast_nada">这台电视上没有正在播放的内容。请先播放内容，再投放。</string>
     <string name="cel_cast_enviando">正在发送到 %1$s…</string>
     <string name="cel_cast_tocando">正在 %1$s 上播放</string>
     <string name="cel_cast_falhou">%1$s 无法播放此内容。请尝试其他频道或电视。</string>
     <string name="cel_cast_sem_rede">这台电视没有连接到家庭网络，无法发送。</string>
     <string name="cel_cast_nao_tocou">%1$s无法播放此内容。请重试或选择其他内容。</string>
-    <string name="cel_cast_perdeu">与%1$s的连接已断开。</string>
+    <string name="cel_cast_perdeu">与%1$s的连接已断开。请检查 Wi-Fi 后重新投放。</string>
     <string name="cel_cast_sem_confirmacao">已发送到 %1$s，但尚未确认。请在电视上查看。</string>
     <string name="cel_cast_identidade">这台电视的身份已更改。请先在电视上批准。</string>
     <string name="cel_cast_acabou">投射已结束。</string>

@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">Ponsel ini melupakan TV ini. Untuk memakainya lagi, pindai kode QR.</string>
     <string name="cel_aponte">Arahkan ke kode di TV</string>
     <string name="cel_qr_invalido">Ini bukan kode dari TV. Di TV, buka Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Masuk dari ponsel.</string>
-    <string name="cel_cert_outro">TV menjawab dengan sertifikat lain. Jika Anda memperbaruinya, pindai kode QR lagi.</string>
+    <string name="cel_cert_outro">TV mengganti kunci keamanannya. Pindai lagi kode QR di TV.</string>
     <string name="cel_casa_padrao">Rumah</string>
     <string name="cel_casa_qual">TV ini ada di rumah mana?</string>
     <string name="cel_casa_nova">Rumah lain…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">Bisu</string>
     <string name="cel_ctrl_sem_tv">TV tidak menjawab. Apakah menyala dan di jaringan yang sama?</string>
     <string name="cel_ctrl_fora">Dikirim lewat internet.</string>
-    <string name="cel_ctrl_cert_novo">TV punya sertifikat keamanan baru. Pindai lagi kode QR di TV.</string>
-    <string name="cel_ctrl_recusou">TV tidak bisa melakukannya sekarang.</string>
+    <string name="cel_ctrl_cert_novo">TV mengganti kunci keamanannya. Pindai lagi kode QR di TV.</string>
+    <string name="cel_ctrl_recusou">TV tidak bisa melakukannya sekarang. Coba lagi sebentar lagi.</string>
     <string name="cel_ctrl_entrar">Masuk sekali dengan PIN TV di panel; lalu remote berfungsi.</string>
     <string name="cel_notif_canal">Remote TV</string>
     <string name="cel_notif_texto">Jeda dan volume tanpa membuka aplikasi</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Kirim ke %1$s</string>
     <string name="cel_enviar_lendo">Membaca file…</string>
-    <string name="cel_enviar_nada">Tidak bisa membaca file itu.</string>
+    <string name="cel_enviar_nada">File itu tidak bisa dibaca. Pilih lagi atau pilih file lain.</string>
     <string name="cel_enviar_fechar">Tutup</string>
     <string name="cel_enviar_n">%1$d file</string>
     <string name="cel_enviar_mostrar">Tampilkan di TV</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">Simpan di TV</string>
     <string name="cel_enviar_mandando">Mengirim… %1$d%%</string>
     <string name="cel_enviar_pronto">Selesai. Sudah ada di TV.</string>
-    <string name="cel_enviar_sem_espaco">Ruang kosong di TV tidak cukup.</string>
+    <string name="cel_enviar_sem_espaco">Ruang kosong di TV habis. Hapus sesuatu di TV, lalu coba lagi.</string>
     <string name="cel_enviar_demorou">TV terlalu lama menjawab. File mungkin tetap sudah sampai: periksa di TV.</string>
     <string name="cel_enviar_tipo">TV tidak bisa membuka file ini.</string>
     <string name="cel_enviar_de_novo">Coba lagi</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">Mencari TV di Wi-Fi Anda…</string>
     <string name="cel_cast_nenhuma">TV lain tidak ditemukan. Pastikan menyala dan di Wi-Fi yang sama.</string>
     <string name="cel_cast_so_em_casa">Hanya berfungsi di Wi-Fi rumah</string>
-    <string name="cel_cast_nada">Tidak ada yang diputar di TV ini untuk di-cast.</string>
+    <string name="cel_cast_nada">Tidak ada yang diputar di TV ini. Putar sesuatu, lalu transmisikan.</string>
     <string name="cel_cast_enviando">Mengirim ke %1$s…</string>
     <string name="cel_cast_tocando">Diputar di %1$s</string>
     <string name="cel_cast_falhou">%1$s tidak dapat memutar ini. Coba saluran atau TV lain.</string>
     <string name="cel_cast_sem_rede">TV ini tidak terhubung ke jaringan rumah, jadi tidak bisa mengirim.</string>
     <string name="cel_cast_nao_tocou">%1$s tidak dapat memutar ini. Coba lagi atau pilih yang lain.</string>
-    <string name="cel_cast_perdeu">Koneksi ke %1$s terputus.</string>
+    <string name="cel_cast_perdeu">Koneksi ke %1$s terputus. Periksa Wi-Fi dan transmisikan lagi.</string>
     <string name="cel_cast_sem_confirmacao">Terkirim ke %1$s, tetapi belum dikonfirmasi. Periksa di TV.</string>
     <string name="cel_cast_identidade">Identitas TV ini berubah. Setujui dulu di TV-nya.</string>
     <string name="cel_cast_acabou">Cast berakhir.</string>

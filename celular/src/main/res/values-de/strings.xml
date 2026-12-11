@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">Dieses Handy vergisst diesen Fernseher. Um ihn wieder zu nutzen, lies den QR-Code.</string>
     <string name="cel_aponte">Auf den Code am Fernseher richten</string>
     <string name="cel_qr_invalido">Das ist kein Code vom Fernseher. Öffne auf dem Fernseher Einstellungen › Zuhause und Fernzugriff › Fernzugriff › Mit dem Handy anmelden.</string>
-    <string name="cel_cert_outro">Der Fernseher hat mit einem anderen Zertifikat geantwortet. Wenn du es erneuert hast, lies den QR-Code noch einmal.</string>
+    <string name="cel_cert_outro">Der Fernseher hat seinen Sicherheitsschlüssel geändert. Scanne den QR-Code am Fernseher erneut.</string>
     <string name="cel_casa_padrao">Zuhause</string>
     <string name="cel_casa_qual">In welchem Zuhause steht dieser Fernseher?</string>
     <string name="cel_casa_nova">Anderes Zuhause…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">Stumm</string>
     <string name="cel_ctrl_sem_tv">Der Fernseher antwortet nicht. Ist er an und im selben Netz?</string>
     <string name="cel_ctrl_fora">Über das Internet gesendet.</string>
-    <string name="cel_ctrl_cert_novo">Der Fernseher hat ein neues Sicherheitszertifikat. Scanne den QR-Code am Fernseher erneut.</string>
-    <string name="cel_ctrl_recusou">Der Fernseher konnte das gerade nicht.</string>
+    <string name="cel_ctrl_cert_novo">Der Fernseher hat seinen Sicherheitsschlüssel geändert. Scanne den QR-Code am Fernseher erneut.</string>
+    <string name="cel_ctrl_recusou">Der Fernseher konnte das gerade nicht ausführen. Versuche es gleich noch einmal.</string>
     <string name="cel_ctrl_entrar">Einmal mit der PIN des Fernsehers im Panel anmelden; dann geht die Fernbedienung.</string>
     <string name="cel_notif_canal">Fernbedienung</string>
     <string name="cel_notif_texto">Pause und Lautstärke, ohne die App zu öffnen</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">An %1$s senden</string>
     <string name="cel_enviar_lendo">Datei wird gelesen…</string>
-    <string name="cel_enviar_nada">Diese Datei konnte nicht gelesen werden.</string>
+    <string name="cel_enviar_nada">Die Datei konnte nicht gelesen werden. Wähle sie erneut oder eine andere.</string>
     <string name="cel_enviar_fechar">Schließen</string>
     <string name="cel_enviar_n">%1$d Dateien</string>
     <string name="cel_enviar_mostrar">Auf dem Fernseher zeigen</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">Auf dem Fernseher speichern</string>
     <string name="cel_enviar_mandando">Wird gesendet… %1$d %%</string>
     <string name="cel_enviar_pronto">Fertig. Es ist auf dem Fernseher.</string>
-    <string name="cel_enviar_sem_espaco">Der Fernseher hat nicht genug freien Speicher.</string>
+    <string name="cel_enviar_sem_espaco">Auf dem Fernseher ist kein Speicherplatz mehr frei. Lösche dort etwas und versuche es erneut.</string>
     <string name="cel_enviar_demorou">Der Fernseher hat zu lange nicht geantwortet. Die Datei kann trotzdem angekommen sein: prüfe es am Fernseher.</string>
     <string name="cel_enviar_tipo">Der Fernseher kann diese Datei nicht öffnen.</string>
     <string name="cel_enviar_de_novo">Erneut versuchen</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">Suche nach Fernsehern im WLAN…</string>
     <string name="cel_cast_nenhuma">Kein weiterer Fernseher gefunden. Er muss eingeschaltet und im selben WLAN sein.</string>
     <string name="cel_cast_so_em_casa">Funktioniert nur im WLAN zu Hause</string>
-    <string name="cel_cast_nada">Auf diesem Fernseher läuft nichts, das sich übertragen ließe.</string>
+    <string name="cel_cast_nada">Auf diesem Fernseher läuft nichts. Starte etwas und streame dann.</string>
     <string name="cel_cast_enviando">Senden an %1$s…</string>
     <string name="cel_cast_tocando">Läuft auf %1$s</string>
     <string name="cel_cast_falhou">%1$s konnte das nicht abspielen. Versuche einen anderen Sender oder Fernseher.</string>
     <string name="cel_cast_sem_rede">Dieser Fernseher ist nicht im Heimnetzwerk und kann deshalb nicht senden.</string>
     <string name="cel_cast_nao_tocou">%1$s konnte das nicht abspielen. Versuche es erneut oder wähle etwas anderes.</string>
-    <string name="cel_cast_perdeu">Die Verbindung zu %1$s wurde unterbrochen.</string>
+    <string name="cel_cast_perdeu">Die Verbindung zu %1$s ist abgebrochen. Prüfe das WLAN und streame erneut.</string>
     <string name="cel_cast_sem_confirmacao">An %1$s gesendet, aber noch nicht bestätigt. Prüfe es am Fernseher.</string>
     <string name="cel_cast_identidade">Dieser Fernseher hat seine Identität geändert. Bestätige das zuerst am Fernseher.</string>
     <string name="cel_cast_acabou">Die Übertragung wurde beendet.</string>

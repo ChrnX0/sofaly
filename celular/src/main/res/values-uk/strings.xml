@@ -14,7 +14,7 @@
     <string name="cel_esquecer_explica">Цей телефон забуде цей телевізор. Щоб користуватися ним знову, скануйте QR-код.</string>
     <string name="cel_aponte">Наведіть на код на телевізорі</string>
     <string name="cel_qr_invalido">Це не код із телевізора. На телевізорі відкрийте Налаштування › Дім і віддалений доступ › Віддалений доступ › Увійти з телефона.</string>
-    <string name="cel_cert_outro">Телевізор відповів іншим сертифікатом. Якщо ви його оновили, скануйте QR-код ще раз.</string>
+    <string name="cel_cert_outro">Телевізор змінив ключ безпеки. Знову скануйте QR-код на телевізорі.</string>
     <string name="cel_casa_padrao">Дім</string>
     <string name="cel_casa_qual">У якому домі цей телевізор?</string>
     <string name="cel_casa_nova">Інший дім…</string>
@@ -37,8 +37,8 @@
     <string name="cel_ctrl_mudo">Вимкнути звук</string>
     <string name="cel_ctrl_sem_tv">Телевізор не відповів. Він увімкнений і в тій самій мережі?</string>
     <string name="cel_ctrl_fora">Надіслано через інтернет.</string>
-    <string name="cel_ctrl_cert_novo">Телевізор має новий сертифікат безпеки. Скануйте QR-код на телевізорі ще раз.</string>
-    <string name="cel_ctrl_recusou">Телевізор зараз не зміг цього зробити.</string>
+    <string name="cel_ctrl_cert_novo">Телевізор змінив ключ безпеки. Знову скануйте QR-код на телевізорі.</string>
+    <string name="cel_ctrl_recusou">Телевізор зараз не зміг це зробити. Спробуйте ще раз за мить.</string>
     <string name="cel_ctrl_entrar">Увійдіть один раз за PIN-кодом телевізора на панелі; тоді пульт працюватиме.</string>
     <string name="cel_notif_canal">Пульт телевізора</string>
     <string name="cel_notif_texto">Пауза й гучність без відкриття застосунку</string>
@@ -46,7 +46,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Надіслати на %1$s</string>
     <string name="cel_enviar_lendo">Читання файлу…</string>
-    <string name="cel_enviar_nada">Не вдалося прочитати файл.</string>
+    <string name="cel_enviar_nada">Не вдалося прочитати файл. Виберіть його знову або інший.</string>
     <string name="cel_enviar_fechar">Закрити</string>
     <string name="cel_enviar_n">Файлів: %1$d</string>
     <string name="cel_enviar_mostrar">Показати на телевізорі</string>
@@ -54,7 +54,7 @@
     <string name="cel_enviar_guardar">Зберегти на телевізорі</string>
     <string name="cel_enviar_mandando">Надсилання… %1$d%%</string>
     <string name="cel_enviar_pronto">Готово. Він на телевізорі.</string>
-    <string name="cel_enviar_sem_espaco">На телевізорі недостатньо вільного місця.</string>
+    <string name="cel_enviar_sem_espaco">На телевізорі немає вільного місця. Видаліть щось на ньому й повторіть.</string>
     <string name="cel_enviar_demorou">Телевізор надто довго не відповідав. Файл міг усе ж дійти: перевірте на телевізорі.</string>
     <string name="cel_enviar_tipo">Телевізор не може відкрити цей файл.</string>
     <string name="cel_enviar_de_novo">Спробувати ще раз</string>
@@ -99,13 +99,13 @@
     <string name="cel_cast_procurando">Пошук телевізорів у вашій мережі Wi-Fi…</string>
     <string name="cel_cast_nenhuma">Інший телевізор не знайдено. Перевірте, що він увімкнений і в тій самій мережі Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Працює лише в домашній мережі Wi-Fi</string>
-    <string name="cel_cast_nada">На цьому телевізорі нічого не відтворюється, нічого транслювати.</string>
+    <string name="cel_cast_nada">На цьому телевізорі нічого не відтворюється. Увімкніть щось, а потім транслюйте.</string>
     <string name="cel_cast_enviando">Надсилання на %1$s…</string>
     <string name="cel_cast_tocando">Відтворюється на %1$s</string>
     <string name="cel_cast_falhou">%1$s не зміг відтворити це. Спробуйте інший канал або телевізор.</string>
     <string name="cel_cast_sem_rede">Цей телевізор не в домашній мережі, тому не може надсилати.</string>
     <string name="cel_cast_nao_tocou">%1$s не зміг відтворити це. Спробуйте ще раз або виберіть інше.</string>
-    <string name="cel_cast_perdeu">З’єднання з %1$s втрачено.</string>
+    <string name="cel_cast_perdeu">З\'єднання з %1$s втрачено. Перевірте Wi-Fi і почніть трансляцію знову.</string>
     <string name="cel_cast_sem_confirmacao">Надіслано на %1$s, але підтвердження ще немає. Перевірте на телевізорі.</string>
     <string name="cel_cast_identidade">Цей телевізор змінив ідентифікатор. Спершу підтвердьте це на самому телевізорі.</string>
     <string name="cel_cast_acabou">Трансляцію завершено.</string>

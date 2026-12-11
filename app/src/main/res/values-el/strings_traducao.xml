@@ -79,7 +79,7 @@
     <string name="cf_apertar">Πάτημα %1$s</string>
     <string name="cf_digitar">Πληκτρολόγηση κειμένου</string>
     <string name="cf_abrir">Άνοιγμα %1$s</string>
-    <string name="cf_instalar_de">Εγκατάσταση APK από %1$s</string>
+    <string name="cf_instalar_de">Εγκατάσταση εφαρμογής από %1$s</string>
     <string name="cf_desinstalar">Απεγκατάσταση %1$s</string>
     <string name="cf_atualizar">Ενημέρωση της Sofaly τώρα</string>
     <string name="cf_aviso">Ειδοποίηση στην οθόνη: %1$s</string>

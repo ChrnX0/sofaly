@@ -67,7 +67,7 @@
     <string name="cf_apertar">%1$s drücken</string>
     <string name="cf_digitar">Text eingeben</string>
     <string name="cf_abrir">%1$s öffnen</string>
-    <string name="cf_instalar_de">APK von %1$s installieren</string>
+    <string name="cf_instalar_de">App von %1$s installieren</string>
     <string name="cf_desinstalar">%1$s deinstallieren</string>
     <string name="cf_atualizar">Sofaly jetzt aktualisieren</string>
     <string name="cf_aviso">Hinweis auf dem Bildschirm: %1$s</string>

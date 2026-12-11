@@ -79,7 +79,7 @@
     <string name="cf_apertar">Nhấn %1$s</string>
     <string name="cf_digitar">Gõ văn bản</string>
     <string name="cf_abrir">Mở %1$s</string>
-    <string name="cf_instalar_de">Cài APK từ %1$s</string>
+    <string name="cf_instalar_de">Cài ứng dụng từ %1$s</string>
     <string name="cf_desinstalar">Gỡ cài đặt %1$s</string>
     <string name="cf_atualizar">Cập nhật Sofaly ngay</string>
     <string name="cf_aviso">Thông báo trên màn hình: %1$s</string>

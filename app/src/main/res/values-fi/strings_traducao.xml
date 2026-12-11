@@ -79,7 +79,7 @@
     <string name="cf_apertar">Paina %1$s</string>
     <string name="cf_digitar">Kirjoita tekstiä</string>
     <string name="cf_abrir">Avaa %1$s</string>
-    <string name="cf_instalar_de">Asenna APK lähteestä %1$s</string>
+    <string name="cf_instalar_de">Asenna sovellus: %1$s</string>
     <string name="cf_desinstalar">Poista %1$s</string>
     <string name="cf_atualizar">Päivitä Sofaly nyt</string>
     <string name="cf_aviso">Ilmoitus näytöllä: %1$s</string>

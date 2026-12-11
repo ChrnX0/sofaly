@@ -79,7 +79,7 @@
     <string name="cf_apertar">%1$s megnyomása</string>
     <string name="cf_digitar">Szöveg beírása</string>
     <string name="cf_abrir">%1$s megnyitása</string>
-    <string name="cf_instalar_de">APK telepítése innen: %1$s</string>
+    <string name="cf_instalar_de">Alkalmazás telepítése innen: %1$s</string>
     <string name="cf_desinstalar">%1$s eltávolítása</string>
     <string name="cf_atualizar">A Sofaly frissítése most</string>
     <string name="cf_aviso">Értesítés a képernyőn: %1$s</string>

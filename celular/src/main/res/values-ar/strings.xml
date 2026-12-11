@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">سينسى هذا الهاتف هذا التلفزيون. لاستخدامه مرة أخرى امسح رمز QR.</string>
     <string name="cel_aponte">وجّه الكاميرا إلى الرمز على التلفزيون</string>
     <string name="cel_qr_invalido">هذا ليس رمزًا من التلفزيون. على التلفزيون افتح الإعدادات › المنزل والوصول عن بُعد › الوصول عن بُعد › سجّل الدخول من هاتفك.</string>
-    <string name="cel_cert_outro">ردّ التلفزيون بشهادة مختلفة. إذا جدّدتها فامسح رمز QR مرة أخرى.</string>
+    <string name="cel_cert_outro">غيّر التلفاز مفتاح الأمان. امسح رمز QR على التلفاز مرة أخرى.</string>
     <string name="cel_casa_padrao">المنزل</string>
     <string name="cel_casa_qual">في أي منزل يوجد هذا التلفزيون؟</string>
     <string name="cel_casa_nova">منزل آخر…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">كتم</string>
     <string name="cel_ctrl_sem_tv">لم يرد التلفاز. هل هو مشغّل وعلى الشبكة نفسها؟</string>
     <string name="cel_ctrl_fora">أُرسل عبر الإنترنت.</string>
-    <string name="cel_ctrl_cert_novo">لدى التلفاز شهادة أمان جديدة. امسح رمز QR الظاهر على التلفاز مرة أخرى.</string>
-    <string name="cel_ctrl_recusou">لم يتمكن التلفاز من فعل ذلك الآن.</string>
+    <string name="cel_ctrl_cert_novo">غيّر التلفاز مفتاح الأمان. امسح رمز QR على التلفاز مرة أخرى.</string>
+    <string name="cel_ctrl_recusou">تعذّر على التلفاز تنفيذ ذلك الآن. حاول مرة أخرى بعد قليل.</string>
     <string name="cel_ctrl_entrar">ادخل مرة واحدة برمز PIN للتلفاز في اللوحة؛ بعدها يعمل جهاز التحكم.</string>
     <string name="cel_notif_canal">جهاز تحكم التلفاز</string>
     <string name="cel_notif_texto">إيقاف مؤقت وصوت دون فتح التطبيق</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">إرسال إلى %1$s</string>
     <string name="cel_enviar_lendo">جارٍ قراءة الملف…</string>
-    <string name="cel_enviar_nada">تعذّرت قراءة هذا الملف.</string>
+    <string name="cel_enviar_nada">تعذّرت قراءة هذا الملف. اخترْه مرة أخرى أو اختر ملفًا آخر.</string>
     <string name="cel_enviar_fechar">إغلاق</string>
     <string name="cel_enviar_n">عدد الملفات: %1$d</string>
     <string name="cel_enviar_mostrar">العرض على التلفزيون</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">الحفظ على التلفزيون</string>
     <string name="cel_enviar_mandando">جارٍ الإرسال… %1$d%%</string>
     <string name="cel_enviar_pronto">تم. أصبح على التلفزيون.</string>
-    <string name="cel_enviar_sem_espaco">لا توجد مساحة كافية على التلفزيون.</string>
+    <string name="cel_enviar_sem_espaco">لا توجد مساحة فارغة على التلفاز. احذف شيئًا منه وحاول مرة أخرى.</string>
     <string name="cel_enviar_demorou">تأخر التلفاز كثيرًا في الرد. قد يكون الملف قد وصل رغم ذلك: تحقق على التلفاز.</string>
     <string name="cel_enviar_tipo">لا يستطيع التلفزيون فتح هذا الملف.</string>
     <string name="cel_enviar_de_novo">إعادة المحاولة</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">جارٍ البحث عن تلفزيونات على شبكة Wi-Fi…</string>
     <string name="cel_cast_nenhuma">لم يتم العثور على تلفزيون آخر. تأكد من أنه يعمل وعلى شبكة Wi-Fi نفسها.</string>
     <string name="cel_cast_so_em_casa">يعمل فقط على شبكة Wi-Fi المنزلية</string>
-    <string name="cel_cast_nada">لا شيء قيد التشغيل على هذا التلفزيون ليتم بثه.</string>
+    <string name="cel_cast_nada">لا شيء قيد التشغيل على هذا التلفاز. شغّل شيئًا ثم ابدأ البث.</string>
     <string name="cel_cast_enviando">جارٍ الإرسال إلى %1$s…</string>
     <string name="cel_cast_tocando">قيد التشغيل على %1$s</string>
     <string name="cel_cast_falhou">تعذّر على %1$s تشغيل هذا. جرّب قناة أو تلفزيونًا آخر.</string>
     <string name="cel_cast_sem_rede">هذا التلفزيون غير متصل بشبكة المنزل، لذا لا يمكنه الإرسال.</string>
     <string name="cel_cast_nao_tocou">تعذّر على %1$s تشغيل هذا. حاول مرة أخرى أو اختر شيئًا آخر.</string>
-    <string name="cel_cast_perdeu">انقطع الاتصال بـ %1$s.</string>
+    <string name="cel_cast_perdeu">انقطع الاتصال بـ %1$s. تحقق من الواي فاي وأعد البث.</string>
     <string name="cel_cast_sem_confirmacao">تم الإرسال إلى %1$s لكن لم يتم التأكيد بعد. تحقق على التلفاز.</string>
     <string name="cel_cast_identidade">غيّر هذا التلفزيون هويته. وافق على ذلك أولاً على التلفزيون نفسه.</string>
     <string name="cel_cast_acabou">انتهى البث.</string>

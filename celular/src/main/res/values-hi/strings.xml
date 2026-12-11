@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">यह फ़ोन इस टीवी को भूल जाएगा। फिर से इस्तेमाल करने के लिए QR कोड पढ़ें।</string>
     <string name="cel_aponte">टीवी पर दिख रहे कोड की ओर करें</string>
     <string name="cel_qr_invalido">यह टीवी का कोड नहीं है। टीवी पर सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › फ़ोन से साइन इन करें खोलें।</string>
-    <string name="cel_cert_outro">टीवी ने दूसरे प्रमाणपत्र से जवाब दिया। अगर आपने उसे नया किया है, तो QR कोड फिर से पढ़ें।</string>
+    <string name="cel_cert_outro">टीवी ने अपनी सुरक्षा कुंजी बदल दी है। टीवी पर QR कोड दोबारा स्कैन करें।</string>
     <string name="cel_casa_padrao">घर</string>
     <string name="cel_casa_qual">यह टीवी किस घर में है?</string>
     <string name="cel_casa_nova">दूसरा घर…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">म्यूट</string>
     <string name="cel_ctrl_sem_tv">टीवी ने जवाब नहीं दिया। क्या वह चालू है और उसी नेटवर्क पर है?</string>
     <string name="cel_ctrl_fora">इंटरनेट से भेजा गया।</string>
-    <string name="cel_ctrl_cert_novo">टीवी का सुरक्षा प्रमाणपत्र नया है। टीवी का QR कोड फिर से स्कैन करें।</string>
-    <string name="cel_ctrl_recusou">टीवी अभी यह नहीं कर सका।</string>
+    <string name="cel_ctrl_cert_novo">टीवी ने अपनी सुरक्षा कुंजी बदल दी है। टीवी पर QR कोड दोबारा स्कैन करें।</string>
+    <string name="cel_ctrl_recusou">टीवी अभी यह नहीं कर सका। थोड़ी देर में फिर कोशिश करें।</string>
     <string name="cel_ctrl_entrar">पैनल में टीवी के PIN से एक बार लॉग इन करें; फिर रिमोट चलेगा।</string>
     <string name="cel_notif_canal">टीवी रिमोट</string>
     <string name="cel_notif_texto">ऐप खोले बिना रोकें और आवाज़ बदलें</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">%1$s पर भेजें</string>
     <string name="cel_enviar_lendo">फ़ाइल पढ़ी जा रही है…</string>
-    <string name="cel_enviar_nada">यह फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="cel_enviar_nada">वह फ़ाइल पढ़ी नहीं जा सकी। उसे दोबारा चुनें या दूसरी चुनें।</string>
     <string name="cel_enviar_fechar">बंद करें</string>
     <string name="cel_enviar_n">%1$d फ़ाइलें</string>
     <string name="cel_enviar_mostrar">टीवी पर दिखाएँ</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">टीवी में सहेजें</string>
     <string name="cel_enviar_mandando">भेजा जा रहा है… %1$d%%</string>
     <string name="cel_enviar_pronto">हो गया। टीवी पर है।</string>
-    <string name="cel_enviar_sem_espaco">टीवी में पर्याप्त खाली जगह नहीं है।</string>
+    <string name="cel_enviar_sem_espaco">टीवी में खाली जगह नहीं है। उसमें से कुछ हटाएँ और फिर कोशिश करें।</string>
     <string name="cel_enviar_demorou">टीवी ने जवाब देने में बहुत देर लगाई। फ़ाइल फिर भी पहुँच चुकी हो सकती है: टीवी पर जाँचें।</string>
     <string name="cel_enviar_tipo">टीवी यह फ़ाइल नहीं खोल सकता।</string>
     <string name="cel_enviar_de_novo">फिर कोशिश करें</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">आपके Wi-Fi पर टीवी खोजे जा रहे हैं…</string>
     <string name="cel_cast_nenhuma">कोई दूसरा टीवी नहीं मिला। देखें कि वह चालू है और उसी Wi-Fi पर है।</string>
     <string name="cel_cast_so_em_casa">केवल घर के Wi-Fi पर काम करता है</string>
-    <string name="cel_cast_nada">इस टीवी पर कास्ट करने लायक कुछ नहीं चल रहा।</string>
+    <string name="cel_cast_nada">इस टीवी पर कुछ नहीं चल रहा। कुछ चलाएँ, फिर कास्ट करें।</string>
     <string name="cel_cast_enviando">%1$s पर भेजा जा रहा है…</string>
     <string name="cel_cast_tocando">%1$s पर चल रहा है</string>
     <string name="cel_cast_falhou">%1$s इसे नहीं चला सका। दूसरा चैनल या टीवी आज़माएँ।</string>
     <string name="cel_cast_sem_rede">यह टीवी घर के नेटवर्क पर नहीं है, इसलिए भेज नहीं सकता।</string>
     <string name="cel_cast_nao_tocou">%1$s इसे चला नहीं सका। फिर कोशिश करें या कुछ और चुनें।</string>
-    <string name="cel_cast_perdeu">%1$s से कनेक्शन टूट गया।</string>
+    <string name="cel_cast_perdeu">%1$s से कनेक्शन टूट गया। वाई-फ़ाई जाँचें और फिर से कास्ट करें।</string>
     <string name="cel_cast_sem_confirmacao">%1$s पर भेजा गया, लेकिन अभी पुष्टि नहीं हुई। टीवी पर जाँचें।</string>
     <string name="cel_cast_identidade">इस टीवी की पहचान बदल गई है। पहले टीवी पर ही इसे मंज़ूर करें।</string>
     <string name="cel_cast_acabou">कास्ट समाप्त हो गया।</string>

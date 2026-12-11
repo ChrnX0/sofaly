@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">Ten telefon zapomni ten telewizor. Aby znów go używać, zeskanuj kod QR.</string>
     <string name="cel_aponte">Skieruj na kod na telewizorze</string>
     <string name="cel_qr_invalido">To nie jest kod z telewizora. Na telewizorze otwórz Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Logowanie z telefonu.</string>
-    <string name="cel_cert_outro">Telewizor odpowiedział innym certyfikatem. Jeśli go odnowiłeś, zeskanuj kod QR ponownie.</string>
+    <string name="cel_cert_outro">Telewizor zmienił klucz bezpieczeństwa. Zeskanuj ponownie kod QR na telewizorze.</string>
     <string name="cel_casa_padrao">Dom</string>
     <string name="cel_casa_qual">W którym domu jest ten telewizor?</string>
     <string name="cel_casa_nova">Inny dom…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">Wycisz</string>
     <string name="cel_ctrl_sem_tv">Telewizor nie odpowiada. Czy jest włączony i w tej samej sieci?</string>
     <string name="cel_ctrl_fora">Wysłano przez internet.</string>
-    <string name="cel_ctrl_cert_novo">Telewizor ma nowy certyfikat bezpieczeństwa. Zeskanuj ponownie kod QR z telewizora.</string>
-    <string name="cel_ctrl_recusou">Telewizor nie mógł teraz tego zrobić.</string>
+    <string name="cel_ctrl_cert_novo">Telewizor zmienił klucz bezpieczeństwa. Zeskanuj ponownie kod QR na telewizorze.</string>
+    <string name="cel_ctrl_recusou">Telewizor nie mógł tego teraz zrobić. Spróbuj ponownie za chwilę.</string>
     <string name="cel_ctrl_entrar">Zaloguj się raz PIN-em telewizora w panelu; potem pilot działa.</string>
     <string name="cel_notif_canal">Pilot TV</string>
     <string name="cel_notif_texto">Pauza i głośność bez otwierania aplikacji</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Wyślij do %1$s</string>
     <string name="cel_enviar_lendo">Czytam plik…</string>
-    <string name="cel_enviar_nada">Nie udało się odczytać pliku.</string>
+    <string name="cel_enviar_nada">Nie udało się odczytać pliku. Wybierz go ponownie lub wybierz inny.</string>
     <string name="cel_enviar_fechar">Zamknij</string>
     <string name="cel_enviar_n">Pliki: %1$d</string>
     <string name="cel_enviar_mostrar">Pokaż na telewizorze</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">Zapisz na telewizorze</string>
     <string name="cel_enviar_mandando">Wysyłanie… %1$d%%</string>
     <string name="cel_enviar_pronto">Gotowe. Jest na telewizorze.</string>
-    <string name="cel_enviar_sem_espaco">Telewizor nie ma dość wolnego miejsca.</string>
+    <string name="cel_enviar_sem_espaco">W telewizorze brakuje wolnego miejsca. Usuń coś z niego i spróbuj ponownie.</string>
     <string name="cel_enviar_demorou">Telewizor odpowiadał zbyt długo. Plik mógł mimo to dotrzeć: sprawdź na telewizorze.</string>
     <string name="cel_enviar_tipo">Telewizor nie otworzy tego pliku.</string>
     <string name="cel_enviar_de_novo">Spróbuj ponownie</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">Szukam telewizorów w Twojej sieci Wi-Fi…</string>
     <string name="cel_cast_nenhuma">Nie znaleziono innego telewizora. Sprawdź, czy jest włączony i w tej samej sieci Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Działa tylko w domowej sieci Wi-Fi</string>
-    <string name="cel_cast_nada">Na tym telewizorze nic nie gra, więc nie ma czego przesłać.</string>
+    <string name="cel_cast_nada">Na tym telewizorze nic nie jest odtwarzane. Włącz coś, a potem prześlij.</string>
     <string name="cel_cast_enviando">Wysyłanie do: %1$s…</string>
     <string name="cel_cast_tocando">Odtwarzanie na: %1$s</string>
     <string name="cel_cast_falhou">%1$s nie mógł tego odtworzyć. Spróbuj innego kanału lub telewizora.</string>
     <string name="cel_cast_sem_rede">Ten telewizor nie jest w sieci domowej, więc nie może nadawać.</string>
     <string name="cel_cast_nao_tocou">%1$s nie mógł tego odtworzyć. Spróbuj ponownie lub wybierz coś innego.</string>
-    <string name="cel_cast_perdeu">Utracono połączenie z urządzeniem %1$s.</string>
+    <string name="cel_cast_perdeu">Utracono połączenie z %1$s. Sprawdź Wi-Fi i prześlij ponownie.</string>
     <string name="cel_cast_sem_confirmacao">Wysłano do %1$s, ale jeszcze bez potwierdzenia. Sprawdź na telewizorze.</string>
     <string name="cel_cast_identidade">Ten telewizor zmienił tożsamość. Zatwierdź to najpierw na telewizorze.</string>
     <string name="cel_cast_acabou">Przesyłanie zakończone.</string>

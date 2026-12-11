@@ -15,7 +15,7 @@
     <string name="cel_esquecer_explica">このスマートフォンからこのテレビを削除します。また使うにはQRコードを読み取ってください。</string>
     <string name="cel_aponte">テレビのコードにカメラを向けてください</string>
     <string name="cel_qr_invalido">テレビのコードではありません。テレビで 設定 › ホームとリモートアクセス › リモートアクセス › スマートフォンでログイン を開いてください。</string>
-    <string name="cel_cert_outro">テレビが別の証明書で応答しました。証明書を更新した場合は、QRコードをもう一度読み取ってください。</string>
+    <string name="cel_cert_outro">テレビがセキュリティキーを変更しました。テレビのQRコードをもう一度読み取ってください。</string>
     <string name="cel_casa_padrao">自宅</string>
     <string name="cel_casa_qual">このテレビはどの家にありますか？</string>
     <string name="cel_casa_nova">別の家…</string>
@@ -38,8 +38,8 @@
     <string name="cel_ctrl_mudo">消音</string>
     <string name="cel_ctrl_sem_tv">テレビが応答しません。電源が入っていて同じネットワークにありますか？</string>
     <string name="cel_ctrl_fora">インターネット経由で送信しました。</string>
-    <string name="cel_ctrl_cert_novo">テレビのセキュリティ証明書が新しくなりました。テレビのQRコードをもう一度読み取ってください。</string>
-    <string name="cel_ctrl_recusou">テレビは今それを実行できませんでした。</string>
+    <string name="cel_ctrl_cert_novo">テレビがセキュリティキーを変更しました。テレビのQRコードをもう一度読み取ってください。</string>
+    <string name="cel_ctrl_recusou">テレビが今は実行できませんでした。しばらくしてからもう一度お試しください。</string>
     <string name="cel_ctrl_entrar">パネルでテレビの PIN を一度入力すると、リモコンが使えます。</string>
     <string name="cel_notif_canal">テレビのリモコン</string>
     <string name="cel_notif_texto">アプリを開かずに一時停止と音量</string>
@@ -47,7 +47,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">%1$s に送る</string>
     <string name="cel_enviar_lendo">ファイルを読み込み中…</string>
-    <string name="cel_enviar_nada">このファイルを読み込めませんでした。</string>
+    <string name="cel_enviar_nada">そのファイルを読み取れませんでした。もう一度選ぶか、別のファイルを選んでください。</string>
     <string name="cel_enviar_fechar">閉じる</string>
     <string name="cel_enviar_n">%1$d 個のファイル</string>
     <string name="cel_enviar_mostrar">テレビに表示</string>
@@ -55,7 +55,7 @@
     <string name="cel_enviar_guardar">テレビに保存</string>
     <string name="cel_enviar_mandando">送信中… %1$d%%</string>
     <string name="cel_enviar_pronto">完了。テレビにあります。</string>
-    <string name="cel_enviar_sem_espaco">テレビの空き容量が足りません。</string>
+    <string name="cel_enviar_sem_espaco">テレビの空き容量がありません。テレビ内の何かを削除してからもう一度お試しください。</string>
     <string name="cel_enviar_demorou">テレビの応答に時間がかかりすぎました。ファイルは届いている可能性があります。テレビで確認してください。</string>
     <string name="cel_enviar_tipo">テレビはこのファイルを開けません。</string>
     <string name="cel_enviar_de_novo">もう一度</string>
@@ -95,13 +95,13 @@
     <string name="cel_cast_procurando">Wi-Fi 上のテレビを探しています…</string>
     <string name="cel_cast_nenhuma">ほかのテレビが見つかりません。電源が入っていて同じ Wi-Fi に接続されているか確認してください。</string>
     <string name="cel_cast_so_em_casa">自宅の Wi-Fi でのみ使えます</string>
-    <string name="cel_cast_nada">このテレビにはキャストできる再生中のものがありません。</string>
+    <string name="cel_cast_nada">このテレビでは何も再生されていません。何か再生してからキャストしてください。</string>
     <string name="cel_cast_enviando">%1$s に送信中…</string>
     <string name="cel_cast_tocando">%1$s で再生中</string>
     <string name="cel_cast_falhou">%1$s で再生できませんでした。別のチャンネルかテレビを試してください。</string>
     <string name="cel_cast_sem_rede">このテレビは家庭内ネットワークに接続されていないため、送信できません。</string>
     <string name="cel_cast_nao_tocou">%1$sで再生できませんでした。もう一度試すか、別のものを選んでください。</string>
-    <string name="cel_cast_perdeu">%1$sとの接続が切れました。</string>
+    <string name="cel_cast_perdeu">%1$sとの接続が切れました。Wi-Fiを確認して、もう一度キャストしてください。</string>
     <string name="cel_cast_sem_confirmacao">%1$s に送信しましたが、まだ確認できていません。テレビで確認してください。</string>
     <string name="cel_cast_identidade">このテレビの識別情報が変わりました。まずテレビ本体で承認してください。</string>
     <string name="cel_cast_acabou">キャストが終了しました。</string>

@@ -14,7 +14,7 @@
     <string name="cel_esquecer_explica">Ez a telefon elfelejti ezt a tévét. Az újbóli használathoz olvassa be a QR-kódot.</string>
     <string name="cel_aponte">Irányítsa a tévén látható kódra</string>
     <string name="cel_qr_invalido">Ez nem a tévé kódja. A tévén nyissa meg ezt: Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Bejelentkezés a telefonjáról.</string>
-    <string name="cel_cert_outro">A tévé másik tanúsítvánnyal válaszolt. Ha megújította, olvassa be újra a QR-kódot.</string>
+    <string name="cel_cert_outro">A tévé megváltoztatta a biztonsági kulcsát. Olvassa be újra a tévén lévő QR-kódot.</string>
     <string name="cel_casa_padrao">Otthon</string>
     <string name="cel_casa_qual">Melyik otthonban van ez a tévé?</string>
     <string name="cel_casa_nova">Másik otthon…</string>
@@ -37,8 +37,8 @@
     <string name="cel_ctrl_mudo">Némítás</string>
     <string name="cel_ctrl_sem_tv">A tévé nem válaszolt. Be van kapcsolva, és ugyanazon a hálózaton van?</string>
     <string name="cel_ctrl_fora">Elküldve az interneten át.</string>
-    <string name="cel_ctrl_cert_novo">A tévének új biztonsági tanúsítványa van. Olvassa be újra a tévén lévő QR-kódot.</string>
-    <string name="cel_ctrl_recusou">A tévé ezt most nem tudta végrehajtani.</string>
+    <string name="cel_ctrl_cert_novo">A tévé megváltoztatta a biztonsági kulcsát. Olvassa be újra a tévén lévő QR-kódot.</string>
+    <string name="cel_ctrl_recusou">A tévé most nem tudta megtenni. Próbálja újra egy pillanat múlva.</string>
     <string name="cel_ctrl_entrar">Jelentkezzen be egyszer a tévé PIN-kódjával a panelen; utána a távirányító működik.</string>
     <string name="cel_notif_canal">Tévétávirányító</string>
     <string name="cel_notif_texto">Szünet és hangerő az alkalmazás megnyitása nélkül</string>
@@ -46,7 +46,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Küldés ide: %1$s</string>
     <string name="cel_enviar_lendo">Fájl olvasása…</string>
-    <string name="cel_enviar_nada">A fájlt nem sikerült beolvasni.</string>
+    <string name="cel_enviar_nada">A fájl nem olvasható. Válassza ki újra, vagy válasszon másikat.</string>
     <string name="cel_enviar_fechar">Bezárás</string>
     <string name="cel_enviar_n">%1$d fájl</string>
     <string name="cel_enviar_mostrar">Megjelenítés a tévén</string>
@@ -54,7 +54,7 @@
     <string name="cel_enviar_guardar">Mentés a tévére</string>
     <string name="cel_enviar_mandando">Küldés… %1$d%%</string>
     <string name="cel_enviar_pronto">Kész. Ott van a tévén.</string>
-    <string name="cel_enviar_sem_espaco">A tévén nincs elég szabad hely.</string>
+    <string name="cel_enviar_sem_espaco">A tévén nincs elég szabad hely. Töröljön róla valamit, és próbálja újra.</string>
     <string name="cel_enviar_demorou">A tévé túl sokáig nem válaszolt. A fájl ettől még megérkezhetett: ellenőrizd a tévén.</string>
     <string name="cel_enviar_tipo">A tévé nem tudja megnyitni ezt a fájlt.</string>
     <string name="cel_enviar_de_novo">Újra</string>
@@ -99,13 +99,13 @@
     <string name="cel_cast_procurando">Tévék keresése a Wi-Fi-hálózaton…</string>
     <string name="cel_cast_nenhuma">Nem található másik tévé. Ellenőrizd, hogy be van kapcsolva és ugyanazon a Wi-Fi-n van.</string>
     <string name="cel_cast_so_em_casa">Csak az otthoni Wi-Fi-n működik</string>
-    <string name="cel_cast_nada">Ezen a tévén semmi sem megy, amit át lehetne küldeni.</string>
+    <string name="cel_cast_nada">Ezen a tévén semmi nem szól. Indítson el valamit, majd küldje át.</string>
     <string name="cel_cast_enviando">Küldés ide: %1$s…</string>
     <string name="cel_cast_tocando">Lejátszás itt: %1$s</string>
     <string name="cel_cast_falhou">A(z) %1$s nem tudta lejátszani ezt. Próbálj másik csatornát vagy tévét.</string>
     <string name="cel_cast_sem_rede">Ez a tévé nincs az otthoni hálózaton, ezért nem tud küldeni.</string>
     <string name="cel_cast_nao_tocou">%1$s nem tudta lejátszani. Próbáld újra, vagy válassz mást.</string>
-    <string name="cel_cast_perdeu">Megszakadt a kapcsolat a(z) %1$s eszközzel.</string>
+    <string name="cel_cast_perdeu">Megszakadt a kapcsolat ezzel: %1$s. Ellenőrizze a Wi-Fit, és indítsa újra az átküldést.</string>
     <string name="cel_cast_sem_confirmacao">Elküldve ide: %1$s, de még nincs visszaigazolva. Ellenőrizd a tévén.</string>
     <string name="cel_cast_identidade">Ez a tévé megváltoztatta az azonosítóját. Először hagyd jóvá magán a tévén.</string>
     <string name="cel_cast_acabou">Az átküldés véget ért.</string>

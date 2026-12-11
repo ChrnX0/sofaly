@@ -14,7 +14,7 @@
     <string name="cel_esquecer_explica">Acest telefon uită acest televizor. Ca să-l folosești din nou, scanează codul QR.</string>
     <string name="cel_aponte">Îndreaptă spre codul de pe televizor</string>
     <string name="cel_qr_invalido">Acesta nu este un cod de la televizor. Pe televizor deschide Setări › Casă și acces la distanță › Acces la distanță › Conectare de pe telefon.</string>
-    <string name="cel_cert_outro">Televizorul a răspuns cu alt certificat. Dacă l-ai reînnoit, scanează din nou codul QR.</string>
+    <string name="cel_cert_outro">Televizorul și-a schimbat cheia de securitate. Scanează din nou codul QR de pe televizor.</string>
     <string name="cel_casa_padrao">Acasă</string>
     <string name="cel_casa_qual">În ce casă este acest televizor?</string>
     <string name="cel_casa_nova">Altă casă…</string>
@@ -37,8 +37,8 @@
     <string name="cel_ctrl_mudo">Fără sunet</string>
     <string name="cel_ctrl_sem_tv">Televizorul nu a răspuns. Este pornit și în aceeași rețea?</string>
     <string name="cel_ctrl_fora">Trimis prin internet.</string>
-    <string name="cel_ctrl_cert_novo">Televizorul are un certificat de securitate nou. Scanează din nou codul QR de pe televizor.</string>
-    <string name="cel_ctrl_recusou">Televizorul nu a putut face asta acum.</string>
+    <string name="cel_ctrl_cert_novo">Televizorul și-a schimbat cheia de securitate. Scanează din nou codul QR de pe televizor.</string>
+    <string name="cel_ctrl_recusou">Televizorul nu a putut face asta acum. Încearcă din nou într-un moment.</string>
     <string name="cel_ctrl_entrar">Conectează-te o dată cu PIN-ul televizorului în panou; apoi telecomanda funcționează.</string>
     <string name="cel_notif_canal">Telecomandă TV</string>
     <string name="cel_notif_texto">Pauză și volum fără să deschizi aplicația</string>
@@ -46,7 +46,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Trimite la %1$s</string>
     <string name="cel_enviar_lendo">Se citește fișierul…</string>
-    <string name="cel_enviar_nada">Nu s-a putut citi fișierul.</string>
+    <string name="cel_enviar_nada">Fișierul nu a putut fi citit. Alege-l din nou sau alege altul.</string>
     <string name="cel_enviar_fechar">Închide</string>
     <string name="cel_enviar_n">%1$d fișiere</string>
     <string name="cel_enviar_mostrar">Arată pe televizor</string>
@@ -54,7 +54,7 @@
     <string name="cel_enviar_guardar">Salvează pe televizor</string>
     <string name="cel_enviar_mandando">Se trimite… %1$d%%</string>
     <string name="cel_enviar_pronto">Gata. Este pe televizor.</string>
-    <string name="cel_enviar_sem_espaco">Televizorul nu are destul spațiu liber.</string>
+    <string name="cel_enviar_sem_espaco">Televizorul nu mai are spațiu liber. Șterge ceva de pe el și încearcă din nou.</string>
     <string name="cel_enviar_demorou">Televizorul a răspuns prea greu. Fișierul poate fi ajuns totuși: verifică pe televizor.</string>
     <string name="cel_enviar_tipo">Televizorul nu poate deschide acest fișier.</string>
     <string name="cel_enviar_de_novo">Încearcă din nou</string>
@@ -99,13 +99,13 @@
     <string name="cel_cast_procurando">Se caută televizoare în rețeaua Wi-Fi…</string>
     <string name="cel_cast_nenhuma">Nu a fost găsit alt televizor. Verifică dacă este pornit și în aceeași rețea Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Funcționează doar în rețeaua Wi-Fi de acasă</string>
-    <string name="cel_cast_nada">Nu se redă nimic pe acest televizor de transmis.</string>
+    <string name="cel_cast_nada">Nu se redă nimic pe acest televizor. Pornește ceva, apoi transmite.</string>
     <string name="cel_cast_enviando">Se trimite către %1$s…</string>
     <string name="cel_cast_tocando">Se redă pe %1$s</string>
     <string name="cel_cast_falhou">%1$s nu a putut reda asta. Încearcă alt canal sau alt televizor.</string>
     <string name="cel_cast_sem_rede">Acest televizor nu este în rețeaua de acasă, deci nu poate trimite.</string>
     <string name="cel_cast_nao_tocou">%1$s nu a putut reda asta. Încearcă din nou sau alege altceva.</string>
-    <string name="cel_cast_perdeu">S-a pierdut conexiunea cu %1$s.</string>
+    <string name="cel_cast_perdeu">Conexiunea cu %1$s s-a pierdut. Verifică Wi-Fi-ul și transmite din nou.</string>
     <string name="cel_cast_sem_confirmacao">Trimis către %1$s, dar încă neconfirmat. Verifică pe televizor.</string>
     <string name="cel_cast_identidade">Acest televizor și-a schimbat identitatea. Aprobă mai întâi pe televizor.</string>
     <string name="cel_cast_acabou">Transmisia s-a încheiat.</string>

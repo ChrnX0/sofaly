@@ -14,7 +14,7 @@
     <string name="cel_esquecer_explica">Αυτό το κινητό ξεχνά αυτή την τηλεόραση. Για να τη χρησιμοποιήσεις ξανά, σάρωσε το QR code.</string>
     <string name="cel_aponte">Στόχευσε τον κωδικό στην τηλεόραση</string>
     <string name="cel_qr_invalido">Αυτός δεν είναι κωδικός της τηλεόρασης. Στην τηλεόραση άνοιξε Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Σύνδεση από το κινητό.</string>
-    <string name="cel_cert_outro">Η τηλεόραση απάντησε με διαφορετικό πιστοποιητικό. Αν το ανανέωσες, σάρωσε ξανά το QR code.</string>
+    <string name="cel_cert_outro">Η τηλεόραση άλλαξε το κλειδί ασφαλείας. Σαρώστε ξανά τον κωδικό QR στην τηλεόραση.</string>
     <string name="cel_casa_padrao">Σπίτι</string>
     <string name="cel_casa_qual">Σε ποιο σπίτι βρίσκεται αυτή η τηλεόραση;</string>
     <string name="cel_casa_nova">Άλλο σπίτι…</string>
@@ -37,8 +37,8 @@
     <string name="cel_ctrl_mudo">Σίγαση</string>
     <string name="cel_ctrl_sem_tv">Η τηλεόραση δεν απάντησε. Είναι ανοιχτή και στο ίδιο δίκτυο;</string>
     <string name="cel_ctrl_fora">Στάλθηκε μέσω διαδικτύου.</string>
-    <string name="cel_ctrl_cert_novo">Η τηλεόραση έχει νέο πιστοποιητικό ασφαλείας. Σάρωσε ξανά το QR code στην τηλεόραση.</string>
-    <string name="cel_ctrl_recusou">Η τηλεόραση δεν μπόρεσε να το κάνει τώρα.</string>
+    <string name="cel_ctrl_cert_novo">Η τηλεόραση άλλαξε το κλειδί ασφαλείας. Σαρώστε ξανά τον κωδικό QR στην τηλεόραση.</string>
+    <string name="cel_ctrl_recusou">Η τηλεόραση δεν μπόρεσε να το κάνει τώρα. Δοκιμάστε ξανά σε λίγο.</string>
     <string name="cel_ctrl_entrar">Συνδέσου μία φορά με το PIN της τηλεόρασης στον πίνακα· μετά το τηλεχειριστήριο λειτουργεί.</string>
     <string name="cel_notif_canal">Τηλεχειριστήριο τηλεόρασης</string>
     <string name="cel_notif_texto">Παύση και ένταση χωρίς να ανοίξεις την εφαρμογή</string>
@@ -46,7 +46,7 @@
     <!-- Foto, vídeo e arquivo pelo Compartilhar (Brainstorm 26/11, item 16) -->
     <string name="cel_enviar_titulo">Αποστολή σε %1$s</string>
     <string name="cel_enviar_lendo">Ανάγνωση αρχείου…</string>
-    <string name="cel_enviar_nada">Δεν ήταν δυνατή η ανάγνωση του αρχείου.</string>
+    <string name="cel_enviar_nada">Δεν ήταν δυνατή η ανάγνωση του αρχείου. Επιλέξτε το ξανά ή άλλο.</string>
     <string name="cel_enviar_fechar">Κλείσιμο</string>
     <string name="cel_enviar_n">%1$d αρχεία</string>
     <string name="cel_enviar_mostrar">Εμφάνιση στην τηλεόραση</string>
@@ -54,7 +54,7 @@
     <string name="cel_enviar_guardar">Αποθήκευση στην τηλεόραση</string>
     <string name="cel_enviar_mandando">Αποστολή… %1$d%%</string>
     <string name="cel_enviar_pronto">Έτοιμο. Είναι στην τηλεόραση.</string>
-    <string name="cel_enviar_sem_espaco">Η τηλεόραση δεν έχει αρκετό ελεύθερο χώρο.</string>
+    <string name="cel_enviar_sem_espaco">Η τηλεόραση δεν έχει ελεύθερο χώρο. Διαγράψτε κάτι σε αυτήν και δοκιμάστε ξανά.</string>
     <string name="cel_enviar_demorou">Η τηλεόραση άργησε πολύ να απαντήσει. Το αρχείο μπορεί να έφτασε παρ\' όλα αυτά: έλεγξε στην τηλεόραση.</string>
     <string name="cel_enviar_tipo">Η τηλεόραση δεν μπορεί να ανοίξει αυτό το αρχείο.</string>
     <string name="cel_enviar_de_novo">Δοκίμασε ξανά</string>
@@ -99,13 +99,13 @@
     <string name="cel_cast_procurando">Αναζήτηση τηλεοράσεων στο Wi-Fi σας…</string>
     <string name="cel_cast_nenhuma">Δεν βρέθηκε άλλη τηλεόραση. Βεβαιωθείτε ότι είναι ανοιχτή και στο ίδιο Wi-Fi.</string>
     <string name="cel_cast_so_em_casa">Λειτουργεί μόνο στο Wi-Fi του σπιτιού</string>
-    <string name="cel_cast_nada">Δεν παίζει τίποτα σε αυτή την τηλεόραση για μετάδοση.</string>
+    <string name="cel_cast_nada">Τίποτα δεν παίζει σε αυτήν την τηλεόραση. Ξεκινήστε κάτι και μετά κάντε μετάδοση.</string>
     <string name="cel_cast_enviando">Αποστολή σε %1$s…</string>
     <string name="cel_cast_tocando">Αναπαραγωγή σε %1$s</string>
     <string name="cel_cast_falhou">Η συσκευή %1$s δεν μπόρεσε να το παίξει. Δοκιμάστε άλλο κανάλι ή άλλη τηλεόραση.</string>
     <string name="cel_cast_sem_rede">Αυτή η τηλεόραση δεν είναι στο δίκτυο του σπιτιού και δεν μπορεί να στείλει.</string>
     <string name="cel_cast_nao_tocou">Το %1$s δεν μπόρεσε να το αναπαράγει. Δοκίμασε ξανά ή διάλεξε κάτι άλλο.</string>
-    <string name="cel_cast_perdeu">Χάθηκε η σύνδεση με το %1$s.</string>
+    <string name="cel_cast_perdeu">Χάθηκε η σύνδεση με το %1$s. Ελέγξτε το Wi-Fi και κάντε ξανά μετάδοση.</string>
     <string name="cel_cast_sem_confirmacao">Στάλθηκε στο %1$s, αλλά δεν έχει επιβεβαιωθεί ακόμη. Έλεγξε στην τηλεόραση.</string>
     <string name="cel_cast_identidade">Αυτή η τηλεόραση άλλαξε ταυτότητα. Εγκρίνετέ το πρώτα στην ίδια την τηλεόραση.</string>
     <string name="cel_cast_acabou">Η μετάδοση τελείωσε.</string>

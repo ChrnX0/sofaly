@@ -67,7 +67,7 @@
     <string name="cf_apertar">%1$s tuşuna bas</string>
     <string name="cf_digitar">Metin yaz</string>
     <string name="cf_abrir">%1$s aç</string>
-    <string name="cf_instalar_de">%1$s kaynağından APK yükle</string>
+    <string name="cf_instalar_de">%1$s kaynağından uygulama yükle</string>
     <string name="cf_desinstalar">%1$s kaldır</string>
     <string name="cf_atualizar">Sofaly’yi şimdi güncelle</string>
     <string name="cf_aviso">Ekranda uyarı: %1$s</string>

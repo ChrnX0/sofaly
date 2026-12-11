@@ -67,7 +67,7 @@
     <string name="cf_apertar">%1$s दबाएँ</string>
     <string name="cf_digitar">टेक्स्ट टाइप करें</string>
     <string name="cf_abrir">%1$s खोलें</string>
-    <string name="cf_instalar_de">%1$s से APK इंस्टॉल करें</string>
+    <string name="cf_instalar_de">%1$s से ऐप इंस्टॉल करें</string>
     <string name="cf_desinstalar">%1$s अनइंस्टॉल करें</string>
     <string name="cf_atualizar">अभी Sofaly अपडेट करें</string>
     <string name="cf_aviso">स्क्रीन पर सूचना: %1$s</string>
