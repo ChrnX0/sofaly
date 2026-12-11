@@ -1,6 +1,6 @@
-// Cartão "Pendrive e armazenamento" da aba Sistema (20/11/2026; rotas em PainelStorage.kt). O mesmo da tela da TV:
-// modo do pendrive (comum, misto, memória da TV), recomendação e apps que podem ir para ele. Mover e formatar pedem
-// o PIN e rodam na TV em segundo plano (minutos); o cartão se atualiza sozinho enquanto há tarefa.
+// Cartão "Pendrive e armazenamento" da aba Sistema (20/11/2026; paridade completa com StorageActivity em 11/12/2026;
+// rotas em PainelStorage.kt). Modo do pendrive (comum, misto 25/50/75%, memória da TV), recomendação, medição de
+// velocidade, cópia antes de formatar, área compartilhada e apps que podem ir para ele.
 // Usa as funções globais do app.js: $, chamar, mostrar, confirmar, textoErro, tamanhoLegivel. Texto da TV só por textContent.
 'use strict';
 
@@ -12,7 +12,10 @@ const MOTIVO_STORAGE = {
   PEN_GRANDE: 'metade para apps, metade para gravações e arquivos',
   TV_APERTADA: 'a TV está quase cheia',
 };
+const MISTO_OPCOES = [25, 50, 75];
 let timerStorage = null;
+const mistoPorDisco = new Map();
+let avisoBackupPendente = null;   // { disco, modo, comum, arquivos, bytes, destinos }
 
 document.addEventListener('aba', (ev) => { if (ev.detail === 'sistema') carregarStorage(); else pararStorage(); });
 
@@ -25,6 +28,79 @@ function botaoStorage(texto, perigo, acao) {
   return b;
 }
 
+async function confirmarEFormatarStorage(disco, modo, comum) {
+  const status = $('statusStorage');
+  try {
+    const ok = await confirmar('Apagar o pendrive?', modo === 'COMUM'
+      ? 'Tudo o que está nele será apagado. Como memória da TV, ele só funciona nesta TV. Se ele já tem apps, eles voltam para a TV antes.'
+      : 'Tudo o que está nele será apagado. Como memória da TV, ele só funciona nesta TV e precisa ficar sempre ligado: se falhar ou for tirado, a TV pode não ligar até você desconectá-lo.',
+      'Apagar e formatar', () => chamar('POST', '/api/storage/formatar', { disco, modo, comum }));
+    if (ok) { avisoBackupPendente = null; carregarStorage(); }
+  } catch (e) { mostrar(status, textoErro(e)); }
+}
+
+async function iniciarFormatacaoStorage(p, modo, comum) {
+  const status = $('statusStorage');
+  if (!p.temComum) { await confirmarEFormatarStorage(p.disco, modo, comum); return; }
+  mostrar(status, 'Verificando arquivos do pendrive…');
+  let insp;
+  try { insp = await chamar('POST', '/api/storage/inspecionar', { disco: p.disco }); }
+  catch (e) { mostrar(status, textoErro(e)); return; }
+  if (insp && insp.ilegivel) {
+    const pastas = Array.isArray(insp.pastas) && insp.pastas.length ? ' (' + insp.pastas.join(', ') + ')' : '';
+    mostrar(status, 'Não foi possível ler todas as pastas do pendrive. Copie os arquivos pelo PC antes de formatar.' + pastas);
+    return;
+  }
+  if (insp && insp.arquivos > 0) {
+    avisoBackupPendente = { disco: p.disco, modo, comum, arquivos: insp.arquivos, bytes: insp.bytes || 0, destinos: insp.destinos || [] };
+    mostrar(status, '');
+    carregarStorage();
+    return;
+  }
+  mostrar(status, '');
+  await confirmarEFormatarStorage(p.disco, modo, comum);
+}
+
+function blocoBackupAntesDeFormatar(p) {
+  if (!avisoBackupPendente || avisoBackupPendente.disco !== p.disco) return null;
+  const info = avisoBackupPendente;
+  const status = $('statusStorage');
+  const caixa = document.createElement('div');
+  caixa.className = 'storage-backup-caixa';
+  const span = (texto) => Object.assign(document.createElement('span'), { textContent: texto });
+  const msg = document.createElement('p');
+  msg.className = 'aviso';
+  msg.append(span('O pendrive tem arquivos. Copie antes ou continue para apagar tudo.'), ' (', tamanhoLegivel(info.bytes), ')');
+  caixa.appendChild(msg);
+  const acoes = document.createElement('div');
+  acoes.className = 'botoes-linha';
+  if (info.destinos.length) {
+    for (const d of info.destinos) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'botao-primario';
+      b.append(span('Copiar para'), ' ', span(d.nome));
+      b.addEventListener('click', async () => {
+        try {
+          const ok = await confirmar('Copiar para', d.nome, 'Continuar',
+            () => chamar('POST', '/api/storage/copiar', { disco: p.disco, contaId: d.id }), false);
+          if (ok) { avisoBackupPendente = null; carregarStorage(); }
+        } catch (e) { mostrar(status, textoErro(e)); }
+      });
+      acoes.appendChild(b);
+    }
+  } else {
+    const dica = document.createElement('p');
+    dica.className = 'aviso-curto';
+    dica.textContent = 'Sem pasta de rede configurada para cópia automática. Você pode copiar pelo PC (Este Computador › a TV › Drive USB).';
+    caixa.appendChild(dica);
+  }
+  acoes.appendChild(botaoStorage('Formatar sem copiar', true, () => confirmarEFormatarStorage(info.disco, info.modo, info.comum)));
+  acoes.appendChild(botaoStorage('Cancelar', false, () => { avisoBackupPendente = null; carregarStorage(); }));
+  caixa.appendChild(acoes);
+  return caixa;
+}
+
 async function carregarStorage() {
   pararStorage();
   const status = $('statusStorage');
@@ -33,53 +109,108 @@ async function carregarStorage() {
   if (!r || typeof r.shell !== 'boolean') { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   if (!r.shell) { mostrar(status, 'Precisa do acesso avançado do Sofaly (Configurações > Avançado).'); return; }
   $('storageTv').textContent = `Memória da TV: ${tamanhoLegivel(r.livreTv)} livres de ${tamanhoLegivel(r.totalTv)}`;
-  if (r.tarefa) mostrar(status, 'A TV está trabalhando nisso. Pode levar alguns minutos.');
-  else if (r.ultimo && r.ultimo.motivo === 'PEN_LENTO') mostrar(status, 'Não deu: este pendrive grava devagar demais (menos de 10 MB/s) para virar memória da TV. Use como pendrive comum.');
-  else if (r.ultimo) mostrar(status, r.ultimo.ok ? 'Pronto.' : `Não deu certo: ${r.ultimo.motivo}`);
-  else mostrar(status, '');
+  if (r.tarefa === 'copiar pen drive' && r.progresso && r.progresso.total > 0) {
+    status.textContent = '';
+    status.hidden = false;
+    status.append(Object.assign(document.createElement('span'), { textContent: 'Copiando arquivos do pendrive…' }),
+      ` ${tamanhoLegivel(r.progresso.feito)} / ${tamanhoLegivel(r.progresso.total)}`);
+  } else if (r.tarefa) {
+    mostrar(status, 'A TV está trabalhando nisso. Pode levar alguns minutos.');
+  } else if (r.ultimo && r.ultimo.motivo === 'PEN_LENTO') {
+    mostrar(status, 'Não deu: este pendrive grava devagar demais (menos de 10 MB/s) para virar memória da TV. Use como pendrive comum.');
+  } else if (r.ultimo && r.ultimo.ok && r.ultimo.tarefa === 'copiar pen drive') {
+    mostrar(status, 'Cópia concluída. Agora você já pode formatar o pendrive.');
+  } else if (r.ultimo) {
+    mostrar(status, r.ultimo.ok ? 'Pronto.' : `Não deu certo: ${r.ultimo.motivo}`);
+  } else {
+    mostrar(status, '');
+  }
   let medindoStorage = false;
   const pens = $('storagePens');
   pens.replaceChildren();
-  if (!r.pens.length) {
+  const listaPens = Array.isArray(r.pens) ? r.pens : [];
+  if (!listaPens.length) {
     pens.appendChild(Object.assign(document.createElement('p'), { className: 'aviso-curto', textContent: 'Nenhum pendrive ligado na TV.' }));
   }
-  for (const p of r.pens) {
+  for (const p of listaPens) {
     const bloco = document.createElement('div');
-    bloco.className = 'linha-lista';
-    // Partes separadas (span por span): cada uma é uma frase fixa que o i18n traduz sozinha.
+    bloco.className = 'linha-lista storage-pen';
     const span = (texto, classe) => Object.assign(document.createElement('span'), { textContent: texto, className: classe || '' });
     const t = document.createElement('p');
     t.append(span(`Pendrive · ${tamanhoLegivel(p.tamanho)}`), ' · ', span(MODO_STORAGE[p.modo] || p.modo));
-    // Velocidade medida pela TV (a recomendação sai dela); sem medida ainda, a TV mede agora e o cartão relê.
     if (p.velocidade != null) t.append(' · ', `${p.velocidade.toFixed(1)} MB/s`);
     else if (p.medindo) { t.append(' · ', span('Medindo a velocidade…')); medindoStorage = true; }
     const rec = document.createElement('p');
     rec.className = 'aviso-curto';
     rec.append(span('Recomendado:'), ' ', span(MODO_STORAGE[p.recomendado]), ' · ', span(MOTIVO_STORAGE[p.motivo] || ''));
+
+    const pct = mistoPorDisco.get(p.disco) || 50;
+    const mistoCaixa = document.createElement('div');
+    mistoCaixa.className = 'storage-misto';
+    const mistoRotulo = span('Parte comum no modo misto', 'rotulo-campo');
+    const chips = document.createElement('div');
+    chips.className = 'rotina-chips';
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', 'Parte comum no modo misto');
+    for (const v of MISTO_OPCOES) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip-indice' + (v === pct ? ' atual' : '');
+      chip.textContent = v + '%';
+      chip.setAttribute('aria-pressed', String(v === pct));
+      chip.addEventListener('click', () => { mistoPorDisco.set(p.disco, v); carregarStorage(); });
+      chips.appendChild(chip);
+    }
+    mistoCaixa.append(mistoRotulo, chips);
+
     const botoes = document.createElement('div');
     botoes.className = 'botoes-linha';
-    const formatar = (modo, comum) => async () => {
-      try {
-        // Misto e memória da TV: a TV mede a velocidade antes e recusa pendrive lento (PEN_LENTO no resultado).
-        const ok = await confirmar('Apagar o pendrive?', modo === 'COMUM'
-          ? 'Tudo o que está nele será apagado. Como memória da TV, ele só funciona nesta TV. Se ele já tem apps, eles voltam para a TV antes.'
-          : 'Tudo o que está nele será apagado. Como memória da TV, ele só funciona nesta TV e precisa ficar sempre ligado: se falhar ou for tirado, a TV pode não ligar até você desconectá-lo.',
-          'Apagar e formatar', () => chamar('POST', '/api/storage/formatar', { disco: p.disco, modo, comum }));
-        if (ok) carregarStorage();
-      } catch (e) { mostrar(status, textoErro(e)); }
-    };
-    if (p.modo !== 'COMUM') botoes.appendChild(botaoStorage(p.adotado ? 'Voltar a ser pendrive comum' : 'Usar como pendrive comum', true, formatar('COMUM', 100)));
-    botoes.appendChild(botaoStorage('Usar como misto (metade comum)', true, formatar('MISTO', 50)));
-    if (p.modo !== 'MEMORIA_TV') botoes.appendChild(botaoStorage('Usar como memória da TV', true, formatar('MEMORIA_TV', 0)));
-    bloco.append(t, rec, botoes);
+    if (p.temComum) {
+      botoes.appendChild(botaoStorage('Medir velocidade', false, async () => {
+        try { await chamar('POST', '/api/storage/medir', { disco: p.disco }); carregarStorage(); }
+        catch (e) { mostrar(status, textoErro(e)); }
+      }));
+    }
+    if (p.modo !== 'COMUM') botoes.appendChild(botaoStorage(p.adotado ? 'Voltar a ser pendrive comum' : 'Usar como pendrive comum', true, () => iniciarFormatacaoStorage(p, 'COMUM', 100)));
+    const bMisto = document.createElement('button');
+    bMisto.type = 'button';
+    bMisto.className = 'botao-perigo';
+    bMisto.append(span('Usar como misto'), ` (${pct}%)`);
+    bMisto.addEventListener('click', () => iniciarFormatacaoStorage(p, 'MISTO', pct));
+    botoes.appendChild(bMisto);
+    if (p.modo !== 'MEMORIA_TV') botoes.appendChild(botaoStorage('Usar como memória da TV', true, () => iniciarFormatacaoStorage(p, 'MEMORIA_TV', 0)));
+
+    bloco.append(t, rec, mistoCaixa, botoes);
+    const backupUi = blocoBackupAntesDeFormatar(p);
+    if (backupUi) bloco.appendChild(backupUi);
+
+    if (p.adotado && p.adotadoUuid) {
+      const comp = document.createElement('div');
+      comp.className = 'storage-compartilhado';
+      const infoComp = document.createElement('span');
+      infoComp.append(span('Área compartilhada (fotos, downloads e gravações)'), ' · ',
+        span(r.primarioNoPen ? 'No pendrive' : 'Na TV', 'selo'));
+      const alvoUuid = r.primarioNoPen ? null : p.adotadoUuid;
+      const bComp = botaoStorage(r.primarioNoPen ? 'Trazer para a TV' : 'Levar para o pendrive', false, async () => {
+        try {
+          const ok = await confirmar('Mover a área compartilhada?',
+            'Fotos, downloads e gravações mudam de lugar. Pode levar vários minutos; não tire o pendrive nem desligue a TV.',
+            'Mover', () => chamar('POST', '/api/storage/compartilhado', { uuid: alvoUuid }));
+          if (ok) carregarStorage();
+        } catch (e) { mostrar(status, textoErro(e)); }
+      });
+      comp.append(infoComp, bComp);
+      bloco.appendChild(comp);
+    }
+
     pens.appendChild(bloco);
   }
-  const temAdotado = r.pens.some((p) => p.adotado);
+  const temAdotado = listaPens.some((p) => p.adotado);
   const apps = $('storageApps');
   apps.replaceChildren();
   $('storageAppsTitulo').hidden = !temAdotado;
   if (temAdotado) {
-    for (const a of r.apps) {
+    for (const a of (Array.isArray(r.apps) ? r.apps : [])) {
       const linha = document.createElement('div');
       linha.className = 'linha-lista';
       const nome = document.createElement('span');
@@ -87,7 +218,6 @@ async function carregarStorage() {
       if (a.noPen) nome.append(' · ', Object.assign(document.createElement('span'), { textContent: 'no pendrive' }));
       const b = botaoStorage(a.noPen ? 'Trazer para a TV' : 'Levar para o pendrive', false, async () => {
         try {
-          // App grande (a.grande): aviso forte; a TV só aceita com confirmar=true.
           const ok = await confirmar(a.noPen ? 'Trazer para a TV?' : 'Levar para o pendrive?',
             a.grande ? 'App grande: em pendrive lento a mudança pode passar de 10 minutos e já travou uma TV no meio. O app fecha enquanto é movido. Só continue com ninguém assistindo.'
               : `${a.nome} fecha enquanto é movido. Dá para desfazer depois.`, 'Mover',
@@ -99,6 +229,5 @@ async function carregarStorage() {
       apps.appendChild(linha);
     }
   }
-  // Enquanto a TV trabalha, confere de novo a cada 5 s (só com a aba aberta).
   if (r.tarefa || medindoStorage) timerStorage = setTimeout(carregarStorage, 5000);
 }
