@@ -125,11 +125,14 @@ object BackupNoturno {
     /** Só para a troca de pacote (PackageMigration): a senha aberta vai ao app novo, que tranca com o Keystore dele. */
     internal fun senhaParaMigracao(ctx: Context): String? = senha(ctx)
 
-    private fun senha(ctx: Context): String? {
+    private fun senha(ctx: Context): String? = lerSenha(ctx).first
+
+    /** A senha aberta e, se não abriu, o erro do Keystore (null nos dois = não há senha guardada inteira). */
+    private fun lerSenha(ctx: Context): Pair<String?, Throwable?> {
         val p = prefs(ctx)
-        val dados = p.getString("senha_dados", null) ?: return null
-        val iv = p.getString("senha_iv", null) ?: return null
-        return runCatching { PlayerArmazem.decifrar(dados, iv) }.getOrNull()
+        val dados = p.getString("senha_dados", null) ?: return null to null
+        val iv = p.getString("senha_iv", null) ?: return null to null
+        return try { PlayerArmazem.decifrar(dados, iv) to null } catch (e: Exception) { null to e }
     }
 
     /** Última execução, para a tela: "10/11 03:30 · ok: TV + NAS" ou o erro. Vazio = nunca rodou. */
@@ -234,12 +237,20 @@ object BackupNoturno {
 
     /** Monta, tranca e guarda. Devolve o texto do resultado (o mesmo que vai para o registro do painel). */
     private fun executar(app: Context): String {
-        val senha = senha(app) ?: run {
-            // Havia senha guardada mas o Keystore não a abre mais (chave perdida): apaga e desliga, em vez de falhar
-            // toda noite com "ligado" na tela. O dono define a senha de novo.
+        val lida = lerSenha(app)
+        val senha = lida.first ?: run {
             if (temSenha(app)) {
-                prefs(app).edit().remove("senha_dados").remove("senha_iv").putBoolean("ligado", false).commit()
-                return registrar(app, false, app.getString(R.string.bn_keystore), BackupNoturnoRegras.motivoBus("keystore"))
+                val erro = lida.second
+                // Chave perdida de fato: apaga e desliga, em vez de falhar toda noite com "ligado" na tela; o dono define a
+                // senha de novo. Falha passageira do Keystore: só pula esta noite (a senha e o "ligado" ficam) e registra.
+                if (BackupNoturnoRegras.apagarSenhaGuardada(erro)) {
+                    prefs(app).edit().remove("senha_dados").remove("senha_iv").putBoolean("ligado", false).commit()
+                    return registrar(app, false, app.getString(R.string.bn_keystore), BackupNoturnoRegras.motivoBus("keystore"))
+                }
+                val e = erro ?: IllegalStateException("keystore")
+                Log.w(TAG, "o Keystore não abriu a senha agora (${e.javaClass.simpleName}); backup desta noite pulado, senha mantida")
+                RegistroErros.gravar(app, "backup-noturno", e)
+                return registrar(app, false, app.getString(R.string.bn_montar, ErroClaro.texto(app, e)), BackupNoturnoRegras.motivoBus("keystore_passageiro", erro = e))
             }
             return registrar(app, false, app.getString(R.string.bn_sem_senha), BackupNoturnoRegras.motivoBus("sem_senha"))
         }
