@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Looper
 import android.os.Process
 import android.os.SystemClock
+import android.util.Log
 import android.view.FrameMetrics
 import java.io.File
 
@@ -20,6 +21,14 @@ object StartupTrace {
     /** A vigia da fila desliga sozinha depois disto, mesmo sem HOME (processo que subiu só pelo serviço, tela apagada). */
     private const val FILA_TETO_MS = 20_000L
     @Volatile private var vigiandoFila = false
+    /**
+     * Depois do 1º quadro (11/12/2026): no reboot medido a thread da tela travou ~3,3 s em +7 s (Davey 3361 ms), depois do
+     * 1º quadro (+5,8 s) e antes do rótulo da cruz, fora das etapas. A vigia segue até [FILA_TETO_MS] e anota aqui (e no
+     * logcat, tag [TAG], para alinhar com as marcas "boot:" da voz) só as mensagens deste tamanho ou maiores.
+     */
+    private const val DEPOIS_LENTA_MS = 100L
+    private const val TAG = "TvLauncher.Abertura"
+    private val depois = ArrayList<Pair<String, Long>>()
     private val marcas = ArrayList<Pair<String, Long>>()
     @Volatile private var fechada = false
 
@@ -33,7 +42,7 @@ object StartupTrace {
     }
 
     /** O 1º quadro da HOME: a última etapa da abertura a frio. */
-    fun primeiroQuadro() { marcar("home_1o_quadro"); fechada = true; pararFila(); AfterFirstFrame.release() }
+    fun primeiroQuadro() { marcar("home_1o_quadro"); fechada = true; AfterFirstFrame.release() }
 
     /**
      * Abertura a frio, parte 3 (11/12/2026): o 1º quadro da HOME é uma mensagem de 170-216 ms na fila principal, sem
@@ -92,15 +101,20 @@ object StartupTrace {
         Thread({
             // O arquivo é conferido aqui, fora da thread da tela (sem disco nela, nem um stat).
             if (!File(c.filesDir, FLAG_AMOSTRAR).exists()) return@Thread
-            while (!fechada && agora() < FILA_TETO_MS) {
+            // Segue depois do 1º quadro até o teto (fase "[depois ...]"): a trava do reboot de 11/12 veio depois dele.
+            while (agora() < FILA_TETO_MS) {
                 val pilha = principal.stackTrace
                 val noQuadro = pilha.any { it.className == "android.view.Choreographer" && it.methodName == "doFrame" }
-                val chaves = chavesDaPilha(pilha.map { it.className to it.methodName }, if (noQuadro) "[quadro]" else "[fila]")
+                val chaves = chavesDaPilha(pilha.map { it.className to it.methodName }, fase(noQuadro, fechada))
                 synchronized(amostras) { for (k in chaves) amostras[k] = (amostras[k] ?: 0) + 1 }
                 try { Thread.sleep(AMOSTRA_MS) } catch (_: InterruptedException) { break }
             }
         }, "amostra-abertura").apply { isDaemon = true; priority = Thread.MAX_PRIORITY }.start()
     }
+
+    /** Puro (StartupTraceTest): a fase da amostra, antes ou depois do 1º quadro da HOME. */
+    fun fase(noQuadro: Boolean, depoisDoQuadro: Boolean): String =
+        (if (depoisDoQuadro) "[depois " else "[") + (if (noQuadro) "quadro]" else "fila]")
 
     private val PREFIXOS_SISTEMA = listOf("android.", "java.", "javax.", "kotlin.", "kotlinx.", "dalvik.", "libcore.",
         "sun.", "com.android.", "androidx.", "org.json.")
@@ -136,13 +150,13 @@ object StartupTrace {
         val copia = synchronized(amostras) { amostras.toList() }
         if (copia.isEmpty()) return ""
         return "\n-- amostras da thread principal (a cada ${AMOSTRA_MS} ms; n × ${AMOSTRA_MS} ≈ ms)\n" +
-            copia.sortedByDescending { it.second }.take(40).joinToString("\n") { (k, n) -> "%5d  %s".format(n, comPai(k)) }
+            copia.sortedByDescending { it.second }.take(60).joinToString("\n") { (k, n) -> "%5d  %s".format(n, comPai(k)) }
     }
 
     /**
      * Abertura a frio, parte 2 (04/12/2026): entre o fim do onCreate do app e o da HOME havia 1,9 s sem etapa. Esta vigia
      * anota cada mensagem da fila principal que leva [FILA_LENTA_MS] ou mais (quem é e quanto levou), até o 1º quadro da
-     * HOME ou [FILA_TETO_MS]. Assim o relatório diz se o buraco é trabalho nosso na fila (serviço de acessibilidade,
+     * HOME (depois dele, até [FILA_TETO_MS], só as de [DEPOIS_LENTA_MS] ou mais, em [textoDepois] e no logcat). Assim o relatório diz se o buraco é trabalho nosso na fila (serviço de acessibilidade,
      * receivers, posts) ou espera do sistema. Custa montar a linha de log de cada mensagem só nesses segundos.
      */
     fun vigiarFila() {
@@ -154,8 +168,14 @@ object StartupTrace {
             if (s.startsWith(">>>>>")) { inicio = SystemClock.uptimeMillis(); linha = s }
             else if (s.startsWith("<<<<<")) {
                 val dur = SystemClock.uptimeMillis() - inicio
-                if (dur >= FILA_LENTA_MS) marcar("fila ${resumoMensagem(linha)} ${dur}ms")
-                if (agora() > FILA_TETO_MS) pararFila()
+                val t = agora()
+                if (!fechada) { if (dur >= FILA_LENTA_MS) marcar("fila ${resumoMensagem(linha)} ${dur}ms") }
+                else if (dur >= DEPOIS_LENTA_MS) {
+                    val nome = "fila ${resumoMensagem(linha)} ${dur}ms"
+                    synchronized(depois) { if (depois.size < MAX) depois += nome to t }
+                    Log.i(TAG, "depois do 1º quadro: $nome, terminou em +$t ms do processo")
+                }
+                if (t > FILA_TETO_MS) pararFila()
             }
         }
     }
@@ -185,7 +205,15 @@ object StartupTrace {
     )
 
     // Em ordem de tempo: as fases do 1º quadro chegam depois da mensagem da fila que as contém.
-    fun relatorio(): String = texto(synchronized(marcas) { marcas.sortedBy { it.second } }, fechada) + textoAmostras()
+    fun relatorio(): String = texto(synchronized(marcas) { marcas.sortedBy { it.second } }, fechada) +
+        textoDepois(synchronized(depois) { depois.toList() }) + textoAmostras()
+
+    /** Puro (StartupTraceTest): as mensagens lentas depois do 1º quadro, com o instante em que cada uma terminou. */
+    fun textoDepois(d: List<Pair<String, Long>>): String {
+        if (d.isEmpty()) return ""
+        return "\n-- depois do 1º quadro (mensagens de ${DEPOIS_LENTA_MS} ms ou mais, até ${FILA_TETO_MS / 1000} s do processo)\n" +
+            d.joinToString("\n") { (n, t) -> "%-40s termina %6d ms".format(n, t) }
+    }
 
     /** Puro (StartupTraceTest): cada etapa com o instante e quanto levou desde a anterior. */
     fun texto(m: List<Pair<String, Long>>, completa: Boolean): String {

@@ -50,4 +50,19 @@ class StartupTraceTest {
         assertEquals(listOf("[fila] folha y.z < Looper.loop", "[fila] nosso x.y.z"),
             StartupTrace.chavesDaPilha(listOf("x.y" to "z", "android.os.Looper" to "loop"), "[fila]"))
     }
+
+    /** Depois do 1º quadro (11/12/2026): a fase da amostra diz se a pilha é de antes ou depois dele. */
+    @Test fun faseAntesEDepoisDoQuadro() {
+        assertEquals("[quadro]", StartupTrace.fase(noQuadro = true, depoisDoQuadro = false))
+        assertEquals("[fila]", StartupTrace.fase(noQuadro = false, depoisDoQuadro = false))
+        assertEquals("[depois quadro]", StartupTrace.fase(noQuadro = true, depoisDoQuadro = true))
+        assertEquals("[depois fila]", StartupTrace.fase(noQuadro = false, depoisDoQuadro = true))
+    }
+
+    /** As mensagens lentas depois do 1º quadro ganham seção própria no relatório; sem nenhuma, nada aparece. */
+    @Test fun secaoDepoisDoQuadro() {
+        assertEquals("", StartupTrace.textoDepois(emptyList()))
+        val t = StartupTrace.textoDepois(listOf("fila Handler X 3300ms" to 10_250L))
+        assertTrue(t, t.contains("depois do 1º quadro") && t.contains("fila Handler X 3300ms") && t.contains("10250 ms"))
+    }
 }
