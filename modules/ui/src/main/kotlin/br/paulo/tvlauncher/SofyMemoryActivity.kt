@@ -10,6 +10,10 @@ import br.paulo.tvlauncher.observer.SofyHabitsTv
 import br.paulo.tvlauncher.observer.SofyNormsTv
 import br.paulo.tvlauncher.observer.SofyRulesTv
 import br.paulo.tvlauncher.panel.PainelArmazem
+import br.paulo.tvlauncher.panel.PainelWeb
+import br.paulo.tvlauncher.panel.DestinoPainel
+import br.paulo.tvlauncher.player.PlayerArmazem
+import br.paulo.tvlauncher.settings.Extras
 
 /**
  * "O que a Sofy sabe" (Brainstorm item 28, 26/11/2026). Por quê: a Sofy aprende o normal da casa e age sozinha, mas
@@ -53,12 +57,30 @@ class SofyMemoryActivity : Activity() {
         }
         linha(t, lista, getString(R.string.smem_tudo), null, getString(R.string.smem_tudo_det)) { esquecer(memorias, memorias.size) }
         // Rede de Sofys (27/11/2026): o que ela compartilha com outras casas fica junto do que ela sabe, com o desligar.
-        linha(t, lista, getString(R.string.hoh_title_short), null, getString(R.string.hoh_row_det)) {
-            startActivity(android.content.Intent(this, HelpOtherHomesActivity::class.java)
+        // Vieses fase 2, Forte (11/12/2026): com o painel ligado, o ajuste se faz no celular (#2077 pôs os dois
+        // consentimentos no painel); sem painel, abre a tela da TV como antes.
+        val noCelular = PainelArmazem.podeLigar(this) && PainelWeb.ligado()
+        linha(t, lista, getString(R.string.hoh_title_short), if (noCelular) getString(R.string.cfg_no_celular) else null,
+            getString(R.string.hoh_row_det)) {
+            if (PainelArmazem.podeLigar(this) && PainelWeb.ligado()) abrirNoCelular()
+            else startActivity(android.content.Intent(this, HelpOtherHomesActivity::class.java)
                 .putExtra(HelpOtherHomesActivity.EXTRA_MODE, HelpOtherHomesActivity.MODE_SETTINGS))
         }
         setContentView(t.root)
         t.start(linhas.getOrNull(focar.coerceIn(0, linhas.size - 1)))
+    }
+
+    /** O QR que entra no painel já no cartão da Sofy; com trava para criança ligada, pede o PIN antes (como nas Configurações). */
+    private fun abrirNoCelular() {
+        val titulo = getString(R.string.hoh_title_short)
+        val abrir = {
+            startActivity(TvScreens.intent(this, TvScreens.PANEL_QR)
+                .putExtra(TvScreens.PANEL_QR_EXTRA_TARGET, DestinoPainel.AJUDAR_CASAS.name).putExtra(TvScreens.PANEL_QR_EXTRA_TITLE, titulo))
+        }
+        val trava = PlayerArmazem.parental(this).ligado || Extras.ligado(this, Extras.Chave.HORA_DORMIR) || Extras.ligado(this, Extras.Chave.PIN_HOME)
+        if (trava && PainelArmazem.temPin(this))
+            PinTv.pedir(this, getString(R.string.cl_pin_painel)) { certo -> if (certo) abrir() }
+        else abrir()
     }
 
     private fun esquecer(quais: List<Memoria>, linha: Int) {
