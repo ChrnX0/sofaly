@@ -1029,3 +1029,49 @@ function desenharIcones(r) {
     lista.append(item);
   }
 }
+
+// Agenda da família (mesmo dado da tela da TV): a TV troca de perfil no horário. Gravar pede o PIN, como na TV (PIN dos pais).
+let agendaFamilia = { entradas: [], perfis: [], max: 12 };
+const NOMES_DIAS_AGENDA = { 127: 'Todos os dias', 62: 'Segunda a sexta', 65: 'Sábado e domingo' };
+function horaAgenda(min) { return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
+function desenharAgendaFamilia() {
+  const lista = $('listaAgendaFamilia');
+  lista.replaceChildren();
+  for (const e of agendaFamilia.entradas) {
+    const linha = document.createElement('div'); linha.className = 'cena-linha';
+    const texto = document.createElement('span');
+    // Cada pedaço é um texto só (o tradutor troca pelo texto exato; hora e nome não se traduzem).
+    const dias = document.createElement('span'); dias.textContent = NOMES_DIAS_AGENDA[e.dias] || 'Alguns dias';
+    texto.append(horaAgenda(e.min) + ' · ' + e.nome + ' · ', dias);
+    const apagar = document.createElement('button'); apagar.type = 'button'; apagar.className = 'botao-secundario'; apagar.textContent = 'Apagar';
+    apagar.addEventListener('click', () => gravarAgendaFamilia(agendaFamilia.entradas.filter(x => x !== e), 'Apagar esta troca?',
+      horaAgenda(e.min) + ' · ' + e.nome, 'Apagar'));
+    linha.append(texto, apagar);
+    lista.append(linha);
+  }
+  const sel = $('agendaConta'); sel.replaceChildren();
+  for (const p of agendaFamilia.perfis) { const o = document.createElement('option'); o.value = p.conta; o.textContent = p.nome; sel.append(o); }
+  const h = $('agendaHora');
+  if (!h.options.length) for (let m = 0; m < 24 * 60; m += 30) { const o = document.createElement('option'); o.value = m; o.textContent = horaAgenda(m); h.append(o); }
+  if (!h.dataset.pronto) { h.value = String(14 * 60); h.dataset.pronto = '1'; }
+}
+async function gravarAgendaFamilia(entradas, titulo, texto, rotulo) {
+  try {
+    const feito = await comPin(titulo, texto, rotulo, () => chamar('POST', '/api/extras/agenda-familia',
+      { entradas: entradas.map(x => ({ conta: x.conta, dias: x.dias, min: x.min })) }));
+    if (feito) { mostrar($('statusAgendaFamilia'), ''); await carregarAgendaFamilia(); }
+  } catch (e) { mostrar($('statusAgendaFamilia'), textoErro(e)); }
+}
+async function carregarAgendaFamilia() {
+  agendaFamilia = await chamar('GET', '/api/extras/agenda-familia');
+  desenharAgendaFamilia();
+}
+$('formAgendaFamilia').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  if (agendaFamilia.entradas.length >= agendaFamilia.max) { mostrar($('statusAgendaFamilia'), 'A agenda está cheia (12 trocas).'); return; }
+  if (!agendaFamilia.perfis.length) { mostrar($('statusAgendaFamilia'), 'Ainda não há perfis nesta TV (contas Google).'); return; }
+  const conta = $('agendaConta').value;
+  const nova = { conta, nome: '', dias: Number($('agendaDias').value), min: Number($('agendaHora').value) };
+  gravarAgendaFamilia([...agendaFamilia.entradas, nova], 'Adicionar troca', 'De quem, que dias e que hora.', 'Adicionar troca');
+});
+document.addEventListener('aba', (ev) => { if (ev.detail === 'familia') carregarAgendaFamilia().catch(() => {}); });
