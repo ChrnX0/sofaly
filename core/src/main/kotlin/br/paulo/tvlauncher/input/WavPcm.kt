@@ -24,7 +24,7 @@ object WavPcm {
                 }
                 tag(b, pos, "data") -> {
                     if (format != 1 || bits != 16 || channels !in 1..2 || rate !in 8000..48000) return null
-                    // Motores que gravam em fluxo deixam o tamanho em 0, em 0xFFFFFFFF ou maior que o arquivo: vale o que existe.
+                    // Motores que gravam em fluxo deixam o tamanho em 0, em -1 (todos os bits ligados) ou maior que o arquivo: vale o que existe.
                     val len = if (size <= 0) b.size - body else minOf(size, b.size - body)
                     val frame = 2 * channels
                     val inteiro = len - len % frame
