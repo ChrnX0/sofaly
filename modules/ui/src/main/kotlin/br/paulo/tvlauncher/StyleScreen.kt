@@ -55,6 +55,7 @@ object StyleScreen {
             // relógio do canto (o app não espelha o layout; o manifest não declara supportsRtl, e por isso o Android ignora
             // textAlignment: só a gravidade ABSOLUTA, LEFT em vez de START, segura o alinhamento).
             gravity = (gravity and android.view.Gravity.VERTICAL_GRAVITY_MASK) or android.view.Gravity.START
+            br.paulo.tvlauncher.home.WorldMark.marcar(ctx, this)   // azulejo + traço na cor do mundo (telas de Assistir/Ouvir/Jogar)
         }
     }
 

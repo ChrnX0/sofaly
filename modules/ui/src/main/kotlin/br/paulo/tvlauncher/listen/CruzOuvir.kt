@@ -211,6 +211,7 @@ class CruzOuvir(ctx: Context, internal val fonte: Typeface, internal val fonteFo
             setTextSize(TypedValue.COMPLEX_UNIT_SP, FONTE_TITULO); setTextColor(Estilo.TEXTO); typeface = fonteForte
             includeFontPadding = false; maxLines = 1
             setShadowLayer(dp(8f), 0f, 0f, 0x99000000.toInt())
+            br.paulo.tvlauncher.home.WorldMark.marcar(ctx, this)   // azulejo + traço na cor do mundo (Rádio, Podcasts, Jogos)
         }
         addView(titulo, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
         titulo.translationX = dp(COLUNA - CAPA / 2f); titulo.translationY = dp(34f)
