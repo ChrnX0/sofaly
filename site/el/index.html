@@ -160,7 +160,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .sofy svg{width:100%;overflow:visible;display:block;pointer-events:auto;cursor:pointer}
 .sofy .bubble{position:absolute;bottom:100%;left:50%;width:calc(215*var(--u));max-width:80vw;transform:translate(-50%,6px) scale(.96);opacity:0;visibility:hidden;pointer-events:none;
   background:var(--cream);color:var(--night);border-radius:calc(18*var(--u));padding:calc(12*var(--u)) calc(14*var(--u));font:700 max(14px,calc(13*var(--u)))/1.4 Manrope;text-align:left;
-  transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .5s;box-shadow:0 14px 34px rgba(0,0,0,.45);margin-bottom:6px}
+  transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s;box-shadow:0 14px 34px rgba(0,0,0,.45);margin-bottom:6px}
 .sofy .bubble b{display:block;font:900 calc(15*var(--u)) Nunito;margin-bottom:3px;color:var(--orange-on-light)}
 .sofy .bubble:after{content:"";position:absolute;top:100%;left:var(--tail,50%);margin-left:-8px;border:8px solid transparent;border-top-color:var(--cream)}
 .sofy.say .bubble{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);pointer-events:auto;transition-delay:0s}
@@ -181,8 +181,8 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .sofy.say .armr{transform:rotate(-125deg)}.sofy.walk .armr{transform:rotate(18deg)}
 .sofy .arml{transform-box:fill-box;transform-origin:50% 12%}.sofy.walk .arml{animation:armsw .36s ease-in-out infinite}
 /* ---------- telas simuladas (OK abre, Esc volta) ---------- */
-.screen{position:absolute;inset:0;z-index:4;background:rgba(18,18,18,.84);-webkit-backdrop-filter:blur(calc(28*var(--u)));backdrop-filter:blur(calc(28*var(--u)));padding:calc(88*var(--u)) calc(60*var(--u)) calc(40*var(--u));opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility 0s .28s;display:flex;flex-direction:column;gap:calc(22*var(--u));--tz:1;outline:none}
-.screen.on{opacity:1;visibility:visible;transition:opacity .28s var(--ease)}
+.screen{position:absolute;inset:0;z-index:4;background:rgba(18,18,18,.84);-webkit-backdrop-filter:blur(calc(28*var(--u)));backdrop-filter:blur(calc(28*var(--u)));padding:calc(88*var(--u)) calc(60*var(--u)) calc(40*var(--u));opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s .25s;display:flex;flex-direction:column;gap:calc(22*var(--u));--tz:1;outline:none}
+.screen.on{opacity:1;visibility:visible;transition:opacity .25s var(--ease)}
 .screen.bt{--tz:1.3}
 .shead{display:flex;align-items:center;gap:calc(16*var(--u))}
 .sback{all:unset;box-sizing:border-box;cursor:pointer;width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;display:grid;place-items:center;background:rgba(30,30,30,.6);border:1px solid rgba(255,243,230,.18);color:var(--cream)}
@@ -252,7 +252,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .tg i{position:absolute;top:calc(3*var(--u));inset-inline-start:calc(3*var(--u));width:calc(24*var(--u));height:calc(24*var(--u));border-radius:50%;background:var(--cream);transition:inset-inline-start .2s var(--ease)}
 .srow[aria-checked=true] .tg{background:var(--wc)}
 .srow[aria-checked=true] .tg i{inset-inline-start:calc(29*var(--u))}
-.nightf{position:absolute;inset:0;z-index:9;pointer-events:none;background:rgba(255,140,40,.14);mix-blend-mode:multiply;opacity:0;transition:opacity .4s}
+.nightf{position:absolute;inset:0;z-index:9;pointer-events:none;background:rgba(255,140,40,.14);mix-blend-mode:multiply;opacity:0;transition:opacity .25s}
 #stage.night .nightf{opacity:1}
 #stage.scr .sofy,#stage.scr .hint{opacity:0;pointer-events:none}
 /* ---------- folhas de vidro (Funções, Planos, Desenvolvedores, Ajuda) ---------- */
