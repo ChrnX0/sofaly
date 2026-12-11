@@ -1,5 +1,11 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"ห้ามรบกวนระหว่างดูหนัง: การแจ้งเตือนทั่วไปจะรอและกลับมาเป็นสรุป (นาฬิกาปลุก กริ่งประตู และการแจ้งเตือนความปลอดภัยจะแสดงเสมอ)",
+"Alertas oficiais de tempo":"คำเตือนสภาพอากาศอย่างเป็นทางการ",
+"Sons ao navegar":"เสียงเมื่อเลื่อน",
+"Legenda com fundo preto":"คำบรรยายพื้นหลังสีดำ",
+"Legenda amarela":"คำบรรยายสีเหลือง",
+"Volume parecido entre canais":"ระดับเสียงเท่ากันทุกช่อง",
+"Voz mais clara":"เสียงพูดชัดขึ้น",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"แจ้งเตือนกริ่งประตู: แสดงภาพกล้องทับสิ่งที่กำลังเล่นเมื่อกริ่งดัง (ต้องใช้ Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"แจ้งเตือนคนแปลกหน้า: แสดงภาพกล้องทับสิ่งที่กำลังเล่นเมื่อเห็นคนแปลกหน้า (ต้องใช้ Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"แจ้งเตือนสัญญาณกันขโมยบ้าน: แสดงข้อความทับสิ่งที่กำลังเล่นเมื่อสัญญาณดัง (ต้องใช้ Home Assistant)",

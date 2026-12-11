@@ -1572,6 +1572,12 @@ function desenharConfig(r) {
   $('cfgTemperatura').checked = r.avisoTemperatura !== false;
   $('cfgAudio').value = r.audio;
   $('cfgQuadros').checked = r.taxaQuadros !== false;
+  $('cfgOficial').checked = !!r.avisoOficial;
+  $('cfgSonsCruz').checked = !!r.sonsCruz;
+  $('cfgLegFundo').checked = !!r.legendaFundo;
+  $('cfgLegAmarela').checked = !!r.legendaAmarela;
+  $('cfgVolIgual').checked = !!r.volumeIgual;
+  $('cfgVozClara').checked = !!r.vozClara;
   $('cfgProtetor').value = String(r.protetorMs);
   $('cfgVidro').value = r.vidroDescanso ? '1' : '0';
   $('cfgHoraDescanso').value = r.horaDescanso || 'thin';
@@ -1675,6 +1681,12 @@ $('cfgAnimMundo').addEventListener('change', (e) => gravarConfig({ campo: 'anima
 $('cfgTamanho').addEventListener('change', (e) => gravarConfig({ campo: 'tamanhoTexto', valor: Number(e.target.value) }, 'Tamanho do texto gravado (vale ao abrir cada tela).'));
 $('cfgChuva').addEventListener('change', (e) => gravarConfig({ campo: 'avisoChuva', valor: e.target.checked }, e.target.checked ? 'Aviso de chuva ligado.' : 'Aviso de chuva desligado.'));
 $('cfgQuadros').addEventListener('change', (e) => gravarConfig({ campo: 'taxaQuadros', valor: e.target.checked }, e.target.checked ? 'Taxa de quadros do filme ligada.' : 'Taxa de quadros do filme desligada.'));
+$('cfgOficial').addEventListener('change', (e) => gravarConfig({ campo: 'avisoOficial', valor: e.target.checked }, 'Alertas oficiais de tempo: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgSonsCruz').addEventListener('change', (e) => gravarConfig({ campo: 'sonsCruz', valor: e.target.checked }, 'Sons ao navegar: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgLegFundo').addEventListener('change', (e) => gravarConfig({ campo: 'legendaFundo', valor: e.target.checked }, 'Legenda com fundo preto: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgLegAmarela').addEventListener('change', (e) => gravarConfig({ campo: 'legendaAmarela', valor: e.target.checked }, 'Legenda amarela: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgVolIgual').addEventListener('change', (e) => gravarConfig({ campo: 'volumeIgual', valor: e.target.checked }, 'Volume parecido entre canais: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
+$('cfgVozClara').addEventListener('change', (e) => gravarConfig({ campo: 'vozClara', valor: e.target.checked }, 'Voz mais clara: ' + (e.target.checked ? 'ligado.' : 'desligado.')));
 $('cfgTemperatura').addEventListener('change', (e) => gravarConfig({ campo: 'avisoTemperatura', valor: e.target.checked }, e.target.checked ? 'Aviso de calor e frio ligado.' : 'Aviso de calor e frio desligado.'));
 $('cfgAudio').addEventListener('change', (e) => gravarConfig({ campo: 'audio', valor: e.target.value }, 'Áudio preferido gravado.'));
 $('cfgProtetor').addEventListener('change', (e) => gravarConfig({ campo: 'protetorMs', valor: Number(e.target.value) }, 'Tempo do protetor gravado.'));

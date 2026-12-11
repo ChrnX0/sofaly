@@ -1,5 +1,11 @@
 // Painel em en (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Do not disturb during movies: regular notices wait and appear in a summary afterwards (alarm, doorbell and security alerts always appear)",
+"Alertas oficiais de tempo":"Official weather alerts",
+"Sons ao navegar":"Sounds when moving",
+"Legenda com fundo preto":"Subtitles with black background",
+"Legenda amarela":"Yellow subtitles",
+"Volume parecido entre canais":"Even volume between channels",
+"Voz mais clara":"Clearer voices",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Doorbell alert: shows the camera over whatever is playing when the doorbell rings (needs Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Unknown person alert: shows the camera over whatever is playing when it spots someone unknown (needs Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Home alarm alert: shows a notice over whatever is playing when the alarm goes off (needs Home Assistant)",

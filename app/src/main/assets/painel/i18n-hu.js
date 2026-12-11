@@ -1,5 +1,11 @@
 // Painel em hu (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ne zavarjanak filmnézés közben: a szokásos értesítések várnak, és összefoglalóban térnek vissza (az ébresztő, a csengő és a biztonsági riasztások mindig megjelennek)",
+"Alertas oficiais de tempo":"Hivatalos időjárási figyelmeztetések",
+"Sons ao navegar":"Hangok mozgáskor",
+"Legenda com fundo preto":"Feliratok fekete háttérrel",
+"Legenda amarela":"Sárga feliratok",
+"Volume parecido entre canais":"Egyenletes hangerő a csatornák között",
+"Voz mais clara":"Tisztább hangok",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Csengő-értesítés: a lejátszott tartalom fölött mutatja a kamerát, amikor csöngetnek (Home Assistant kell hozzá)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Ismeretlen személy értesítés: a lejátszott tartalom fölött mutatja a kamerát, ha idegent lát (Home Assistant kell hozzá)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Házriasztó-értesítés: a lejátszott tartalom fölött értesítést mutat, ha megszólal a riasztó (Home Assistant kell hozzá)",

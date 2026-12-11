@@ -1,5 +1,11 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"观影时勿扰：普通通知会先等待，之后以摘要形式返回（闹钟、门铃和安全警报始终显示）",
+"Alertas oficiais de tempo":"官方天气预警",
+"Sons ao navegar":"导航音效",
+"Legenda com fundo preto":"黑底字幕",
+"Legenda amarela":"黄色字幕",
+"Volume parecido entre canais":"频道间音量一致",
+"Voz mais clara":"人声更清晰",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"门铃提醒：门铃响起时，在正在播放的内容上方显示摄像头画面（需要 Home Assistant）",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"陌生人提醒：摄像头发现陌生人时，在正在播放的内容上方显示摄像头画面（需要 Home Assistant）",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"家庭警报提醒：警报响起时，在正在播放的内容上方显示通知（需要 Home Assistant）",

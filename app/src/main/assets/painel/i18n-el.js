@@ -1,5 +1,11 @@
 // Painel em el (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Μην ενοχλείτε κατά τις ταινίες: οι συνηθισμένες ειδοποιήσεις περιμένουν και επιστρέφουν σε σύνοψη (το ξυπνητήρι, το κουδούνι και οι ειδοποιήσεις ασφαλείας εμφανίζονται πάντα)",
+"Alertas oficiais de tempo":"Επίσημες προειδοποιήσεις καιρού",
+"Sons ao navegar":"Ήχοι κατά την κίνηση",
+"Legenda com fundo preto":"Υπότιτλοι με μαύρο φόντο",
+"Legenda amarela":"Κίτρινοι υπότιτλοι",
+"Volume parecido entre canais":"Ομοιόμορφη ένταση ανάμεσα στα κανάλια",
+"Voz mais clara":"Πιο καθαρές φωνές",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Ειδοποίηση κουδουνιού: δείχνει την κάμερα πάνω από ό,τι παίζει όταν χτυπά το κουδούνι (χρειάζεται Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Ειδοποίηση άγνωστου προσώπου: δείχνει την κάμερα πάνω από ό,τι παίζει όταν δει κάποιον ξένο (χρειάζεται Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Ειδοποίηση συναγερμού σπιτιού: δείχνει μήνυμα πάνω από ό,τι παίζει όταν ενεργοποιηθεί ο συναγερμός (χρειάζεται Home Assistant)",

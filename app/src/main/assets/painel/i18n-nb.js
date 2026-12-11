@@ -1,5 +1,11 @@
 // Painel em nb (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Ikke forstyrr under film: vanlige varsler venter og kommer tilbake i en oppsummering (alarm, dørklokke og sikkerhetsvarsler vises alltid)",
+"Alertas oficiais de tempo":"Offisielle farevarsler for vær",
+"Sons ao navegar":"Lyder ved bevegelse",
+"Legenda com fundo preto":"Undertekster med svart bakgrunn",
+"Legenda amarela":"Gule undertekster",
+"Volume parecido entre canais":"Jevnt volum mellom kanaler",
+"Voz mais clara":"Tydeligere stemmer",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Dørklokkevarsel: viser kameraet over det som spilles når dørklokken ringer (krever Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Varsel om ukjent person: viser kameraet over det som spilles når det ser en fremmed (krever Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Varsel fra husalarmen: viser et varsel over det som spilles når alarmen går (krever Home Assistant)",

@@ -18,6 +18,10 @@ import br.paulo.tvlauncher.settings.SettingsIntents
 import br.paulo.tvlauncher.settings.TamanhoTexto
 import br.paulo.tvlauncher.settings.Tema
 import br.paulo.tvlauncher.weather.AvisoChuva
+import br.paulo.tvlauncher.weather.AvisoOficial
+import br.paulo.tvlauncher.home.SonsCruz
+import br.paulo.tvlauncher.input.EfeitosSom
+import br.paulo.tvlauncher.player.PlayerAcessivel
 import br.paulo.tvlauncher.weather.AvisoTemperatura
 import org.json.JSONObject
 
@@ -63,6 +67,13 @@ object PainelConfig {
             .put("altoContraste", AltoContraste.ligado(app))
             .put("avisoChuva", AvisoChuva.ligado(app))
             .put("taxaQuadros", TaxaQuadros.ligada(app))
+            // Paridade TV × painel (11/12/2026): as mesmas chaves das Configurações da TV.
+            .put("avisoOficial", AvisoOficial.ligado(app))
+            .put("sonsCruz", SonsCruz.ligado(app))
+            .put("legendaFundo", EfeitosSom.ligado(app, PlayerAcessivel.LEGENDA_FUNDO))
+            .put("legendaAmarela", EfeitosSom.ligado(app, PlayerAcessivel.LEGENDA_AMARELA))
+            .put("volumeIgual", EfeitosSom.ligado(app, PlayerAcessivel.VOLUME_IGUAL))
+            .put("vozClara", EfeitosSom.ligado(app, PlayerAcessivel.VOZ_CLARA))
             .put("avisoTemperatura", AvisoTemperatura.ligado(app))
             .put("audio", if (IdiomaPlayer.prefs(app).padrao == Idioma.Pref.ORIGINAL) "original" else "dublado")
             .put("protetorMs", TvOwner.screenTimeout(app).toLong())
@@ -154,6 +165,12 @@ object PainelConfig {
             // Estudo global 20/11/2026 (ideia 3): uma chave só de alto contraste; o painel e o celular seguem a da TV.
             "altoContraste" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); AltoContraste.definir(app, b); registrar("alto contraste: $b") }
             "avisoChuva" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); AvisoChuva.definirLigado(app, b); registrar("aviso de chuva: $b") }
+            "avisoOficial" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); AvisoOficial.definirLigado(app, b); registrar("alertas oficiais de tempo: $b") }
+            "sonsCruz" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); SonsCruz.definir(app, b); registrar("sons ao navegar: $b") }
+            "legendaFundo" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.LEGENDA_FUNDO, b); registrar("legenda com fundo preto: $b") }
+            "legendaAmarela" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.LEGENDA_AMARELA, b); registrar("legenda amarela: $b") }
+            "volumeIgual" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.VOLUME_IGUAL, b); registrar("volume parecido entre canais: $b") }
+            "vozClara" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); EfeitosSom.definir(app, PlayerAcessivel.VOZ_CLARA, b); registrar("voz mais clara: $b") }
             "taxaQuadros" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); TaxaQuadros.definir(app, b); registrar("taxa de quadros do filme: $b") }
             "avisoTemperatura" -> { val b = v as? Boolean ?: return Resultado.Erro("valor inválido"); AvisoTemperatura.definirLigado(app, b); registrar("aviso de calor/frio: $b") }
             "audio" -> {

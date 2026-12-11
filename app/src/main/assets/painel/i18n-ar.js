@@ -1,5 +1,11 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"عدم الإزعاج أثناء الأفلام: الإشعارات العادية تنتظر وتعود في ملخص (المنبّه والجرس وتنبيهات الأمان تظهر دائمًا)",
+"Alertas oficiais de tempo":"تنبيهات الطقس الرسمية",
+"Sons ao navegar":"أصوات التنقل",
+"Legenda com fundo preto":"ترجمة بخلفية سوداء",
+"Legenda amarela":"ترجمة صفراء",
+"Volume parecido entre canais":"صوت متوازن بين القنوات",
+"Voz mais clara":"أصوات أوضح",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"تنبيه الجرس: يعرض الكاميرا فوق ما يُعرض عند رنين الجرس (يحتاج Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"تنبيه شخص غريب: يعرض الكاميرا فوق ما يُعرض عندما ترى الكاميرا غريبًا (يحتاج Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"تنبيه إنذار المنزل: يعرض إشعارًا فوق ما يُعرض عند انطلاق الإنذار (يحتاج Home Assistant)",

@@ -1,5 +1,11 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
+"Alertas oficiais de tempo":"Cảnh báo thời tiết chính thức",
+"Sons ao navegar":"Âm thanh khi di chuyển",
+"Legenda com fundo preto":"Phụ đề nền đen",
+"Legenda amarela":"Phụ đề màu vàng",
+"Volume parecido entre canais":"Âm lượng đều giữa các kênh",
+"Voz mais clara":"Giọng nói rõ hơn",
 "Aviso da campainha: mostra a câmera por cima do que estiver passando quando a campainha toca (precisa do Home Assistant)":"Cảnh báo chuông cửa: hiện camera lên trên nội dung đang phát khi chuông cửa reo (cần Home Assistant)",
 "Aviso de pessoa desconhecida: mostra a câmera por cima do que estiver passando quando a câmera vê alguém desconhecido (precisa do Home Assistant)":"Cảnh báo người lạ: hiện camera lên trên nội dung đang phát khi thấy người lạ (cần Home Assistant)",
 "Aviso do alarme da casa: mostra um aviso por cima do que estiver passando quando o alarme dispara (precisa do Home Assistant)":"Cảnh báo báo động nhà: hiện thông báo lên trên nội dung đang phát khi báo động kêu (cần Home Assistant)",
