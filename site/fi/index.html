@@ -194,7 +194,8 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 .shead h2,.shh h2{position:relative;padding-bottom:calc(10*var(--u))}
 .shead h2 i.wm,.shh h2 i.wm{width:1.05em;height:1.05em;border-radius:28%;display:grid;place-items:center;color:#0B0B0B;background:var(--wc)}
 .wm svg{width:62%;height:62%}
-.shead h2::after,.shh h2::after{content:"";position:absolute;left:0;bottom:0;height:max(3px,calc(3*var(--u)));width:calc(1.05em + 40*var(--u));max-width:100%;border-radius:99px;background:var(--wc)}
+.shead h2.nomk::after,.shh h2.nomk::after{display:none}
+.shead h2::after,.shh h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:max(3px,calc(3*var(--u)));width:calc(1.05em + 40*var(--u));max-width:100%;border-radius:99px;background:var(--wc)}
 .shi{color:var(--wc)}
 .sbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(18*var(--u));color:var(--cream);font:600 calc(16*var(--u)*var(--tz)) Manrope;overflow:auto}
 .sx{appearance:none;box-sizing:border-box;border:1px solid rgba(255,243,230,.14);background:rgba(30,30,30,.5);border-radius:calc(16*var(--u));color:var(--cream);font:inherit;padding:calc(14*var(--u)) calc(18*var(--u));cursor:pointer;text-align:start;transition:transform .2s var(--ease),background .2s,border-color .2s}
@@ -307,6 +308,10 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
 @media (max-width:699px){.langw{height:calc(34*var(--u));padding:0 calc(10*var(--u))}.brandpill{top:calc(14*var(--u));left:calc(12*var(--u));width:calc(48*var(--u))}.brandpill:has(.bp[aria-expanded=true]){width:calc(150*var(--u))}.bp .wm,.bp .chev{display:none}.bp[aria-expanded=true] .wm{display:block}.bp{padding:0 calc(10*var(--u))}.center .rl{display:none}.tools{top:calc(14*var(--u));right:calc(12*var(--u))}.island{top:calc(64*var(--u))}.tools button{height:calc(34*var(--u))}.hint{display:none}.center{bottom:calc(300*var(--u))}.center h1{font-size:calc(34*var(--u))}.center .cd{font-size:calc(16.5*var(--u))}.sofy{bottom:calc(166*var(--u))}}
 .ey:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* WCAG 2.2.2/2.3.3: a Sofy parada (respira e anda em laço infinito) fica quieta com "reduzir movimento"; sem isso o laço só encurtava para 0,01 ms e seguia rodando. */
+@media (prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}.sofy .body,.sofy.walk .body,.sofy.walk .fl,.sofy.walk .fr,.sofy.walk .arml{animation:none!important}}
+/* WCAG 2.4.7: os botões Funções/Planos só mudavam de fundo no foco; agora têm anel igual ao resto da página. */
+.exits a:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -320,8 +325,8 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
   <div id="rail"></div>
   <div class="wline" id="wline"><span class="wname" id="wname"></span><i class="wsep"></i><span class="seg" id="seg"><span class="segin" id="segin"></span></span></div>
   <div class="clip" id="clip"></div>
-  <div class="screen" id="screen" role="dialog" aria-modal="true" aria-labelledby="scT" tabindex="-1"><div class="shead"><button class="sback" id="sback" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="scT"><i></i><span id="scTx"></span></h2></div><div class="sbody" id="sbody"></div></div>
-  <div class="sheet" id="sheet" data-feat="features.html" data-plug="../plugins.html" data-help="../help.html?l=fi" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1"><div class="sheetp" id="sheetp"><div class="shh"><h2 id="shT"><i></i><span id="shTx"></span></h2><button class="shx" id="shx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="shb" id="shb"></div></div></div>
+  <div class="screen" id="screen" role="dialog" aria-labelledby="scT" tabindex="-1"><div class="shead"><button class="sback" id="sback" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="scT"><i></i><span id="scTx"></span></h2></div><div class="sbody" id="sbody"></div></div>
+  <div class="sheet" id="sheet" data-feat="features.html" data-plug="../plugins.html" data-help="../help.html?l=fi" role="dialog" aria-labelledby="shT" tabindex="-1"><div class="sheetp" id="sheetp"><div class="shh"><h2 id="shT"><i></i><span id="shTx"></span></h2><button class="shx" id="shx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="shb" id="shb"></div></div></div>
   <div class="nightf" aria-hidden="true"></div>
 <div class="sofy" id="sofy" aria-hidden="false">
   <div class="bubble" id="bubble" role="note"><button type="button" id="bubbleX" aria-label="Dismiss">×</button><b id="bt"></b><span id="bd"></span></div>
@@ -690,7 +695,8 @@ function loadHelp(){const c=HL.includes(LANG)?LANG:'en',tgt=$('hl');if(!tgt)retu
   const done=j=>{if(sh!=='help'||!$('hl'))return;$('hl').innerHTML=helpTopics(j)};
   if(HELPC[c])return done(HELPC[c]);
   fetch((document.documentElement.dataset.base||'')+'ajuda/'+c+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{HELPC[c]=j;done(j)}).catch(()=>{if(sh==='help'&&$('hl'))$('hl').innerHTML='<a class="shl" href="'+esc(sheetEl.dataset.help)+'">'+esc($('nv_help').textContent)+' →</a>'})}
-const wmark=(h,k)=>{const i=h.querySelector('i');i.className='wm';i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[k]||ICONS.home)+'</svg>'};
+const WMK={watch:1,listen:1,play:1};/* igual à TV (#2018): só Assistir, Ouvir e Jogar levam a marca; os outros mundos ficam neutros */
+const wmark=(h,k)=>{const i=h.querySelector('i');h.classList.toggle('nomk',!WMK[k]);if(!WMK[k]){i.className='';i.innerHTML='';return}i.className='wm';i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[k]||ICONS.home)+'</svg>'};
 function renderSheet(fx){const id=sh;wmark($('shT'),ORDER[cur]);$('shTx').textContent=$('nv_'+id).textContent;
   shb.innerHTML=id==='features'?featsHTML():id==='plans'?plansHTML():id==='developers'?devHTML():'<div class="shh2" id="hl"></div>';
   shb.scrollTop=0;if(id==='help')loadHelp();
