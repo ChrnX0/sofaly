@@ -1,5 +1,12 @@
 // Painel em fi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Älä häiritse elokuvan aikana: tavalliset ilmoitukset odottavat ja palaavat yhteenvetona (herätys, ovikello ja turvahälytykset näkyvät aina)",
+"Mais opções":"Lisää valintoja",
+"Arte do item em foco":"Kohdistetun kohteen kuva",
+"Ilha nos vídeos e no rádio":"Saari videoissa ja radiossa",
+"Quem está vendo?":"Kuka katsoo?",
+"Cartão Para ver":"Katselulistan kortti",
+"Continuar de outros apps":"Jatka muista sovelluksista",
+"Voltar 2 vezes abre o protetor de tela":"Paina Takaisin kahdesti näytönsäästäjää varten",
 "Alertas oficiais de tempo":"Viralliset säävaroitukset",
 "Sons ao navegar":"Äänet liikuttaessa",
 "Legenda com fundo preto":"Tekstitys mustalla taustalla",

@@ -1,5 +1,12 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nerušit během filmu: běžná upozornění počkají a vrátí se v souhrnu (budík, zvonek a bezpečnostní upozornění se zobrazí vždy)",
+"Mais opções":"Další možnosti",
+"Arte do item em foco":"Obrázek položky ve fokusu",
+"Ilha nos vídeos e no rádio":"Ostrov ve videích a rádiu",
+"Quem está vendo?":"Kdo se dívá?",
+"Cartão Para ver":"Karta K zhlédnutí",
+"Continuar de outros apps":"Pokračování z jiných aplikací",
+"Voltar 2 vezes abre o protetor de tela":"Pro spořič obrazovky stiskněte dvakrát Zpět",
 "Alertas oficiais de tempo":"Oficiální výstrahy před počasím",
 "Sons ao navegar":"Zvuky při pohybu",
 "Legenda com fundo preto":"Titulky s černým pozadím",

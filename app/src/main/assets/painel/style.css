@@ -1822,3 +1822,9 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
    (proximidade, Gestalt). Como: o app.js põe .recolhida nas páginas de outra seção; zero texto novo. */
 .aba.sub.recolhida { display: none !important; }
 @media (min-width: 900px) { .aba.sub.corte { margin-top: 10px; } }
+
+/* v15 · Mais opções (paridade com a TV): porquê = a TV tem ajustes raros da cruz que o painel não mostrava; para quê = achar
+   tudo sem mais um item no menu (Hick); como = os raros ficam recolhidos num <details> dentro do cartão que já existe. */
+.mais-opcoes { margin-top: 8px; }
+.mais-opcoes > summary { min-height: 44px; display: flex; align-items: center; margin-top: 0; font-size: 15px; }
+.mais-opcoes[open] > summary { color: var(--texto); }
