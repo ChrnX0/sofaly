@@ -71,6 +71,13 @@
     <string name="elv_aj_kw_voz">falar,fala,falado,voz,narrar,narrador,leitor de ecrã,talkback,acessibilidade</string>
     <string name="elv_aj_kw_placar">resultado,placar,futebol,desporto,desportos,partida,campeonato,golo</string>
     <string name="elv_aj_kw_botoes">botão de app,botões de app,atalho,atalhos,tecla,teclas,remapear</string>
+    <string name="elv_aj_kw_problema">avaria,defeito,problema,bug,erro,bloqueou,não funciona,parou,lento,lenta,internet lenta,suporte,reclamar</string>
+    <string name="elv_aj_kw_automacao">automatização,automação,automatizar,rotina,rotinas,agendar,programar</string>
+    <string name="elv_aj_kw_ia">ia,inteligência artificial,assistente,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">espaço,armazenamento,memória cheia,cheio,usb,disco externo,libertar espaço</string>
+    <string name="elv_aj_kw_privacidade">privacidade,dados,dados pessoais,esquecer,apagar os meus dados,memórias</string>
+    <string name="elv_aj_kw_cuidar">socorro,sos,emergência,medicamento,medicamentos,comprimidos,idoso,idosa,avó,avô,cuidador</string>
+    <string name="elv_aj_kw_imagem">cor,cores,brilho,contraste,nitidez,qualidade de imagem</string>
     <string name="elv_f_titulo">Precisa de atenção</string>
     <string name="elv_f_canal_caiu_frase">Este canal não está a chegar agora</string>
     <string name="elv_f_canal_caiu_causa">O fornecedor do canal deixou de emitir. Costuma voltar sozinho.</string>

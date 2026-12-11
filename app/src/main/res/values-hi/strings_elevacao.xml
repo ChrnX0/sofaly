@@ -70,6 +70,13 @@
     <string name="elv_aj_kw_voz">बोलना,बोली,आवाज़,ज़ोर से पढ़ना,नैरेटर,स्क्रीन रीडर,talkback,सुलभता</string>
     <string name="elv_aj_kw_placar">स्कोर,नतीजा,नतीजे,फ़ुटबॉल,खेल,मैच,लीग,क्रिकेट</string>
     <string name="elv_aj_kw_botoes">ऐप बटन,शॉर्टकट,कुंजी,कुंजियाँ,रीमैप</string>
+    <string name="elv_aj_kw_problema">समस्या,खराबी,गड़बड़ी,त्रुटि,बग,काम नहीं कर रहा,अटक गया,धीमा,धीमा इंटरनेट,सहायता,शिकायत</string>
+    <string name="elv_aj_kw_automacao">स्वचालन,ऑटोमेशन,रूटीन,शेड्यूल,समय तय करें</string>
+    <string name="elv_aj_kw_ia">एआई,कृत्रिम बुद्धिमत्ता,सहायक,चैटबॉट,claude,chatgpt,gemini,mcp,ai</string>
+    <string name="elv_aj_kw_espaco">जगह,स्टोरेज,मेमोरी भरी,भरा,usb,बाहरी ड्राइव,जगह खाली करें</string>
+    <string name="elv_aj_kw_privacidade">गोपनीयता,निजता,डेटा,निजी डेटा,भूल जाओ,मेरा डेटा मिटाएं,यादें</string>
+    <string name="elv_aj_kw_cuidar">sos,आपातकाल,दवा,दवाई,बुजुर्ग,दादी,दादा,नानी,नाना,देखभाल</string>
+    <string name="elv_aj_kw_imagem">रंग,चमक,कंट्रास्ट,स्पष्टता,तस्वीर की गुणवत्ता</string>
     <string name="elv_f_titulo">ध्यान चाहिए</string>
     <string name="elv_f_canal_caiu_frase">यह चैनल अभी नहीं आ रहा</string>
     <string name="elv_f_canal_caiu_causa">चैनल देने वाले ने भेजना बंद कर दिया। अक्सर यह अपने आप लौट आता है।</string>

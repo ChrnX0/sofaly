@@ -76,6 +76,13 @@
     <string name="elv_aj_kw_voz">vorbire,vorbi,voce,citire cu voce tare,narator,cititor de ecran,talkback,accesibilitate</string>
     <string name="elv_aj_kw_placar">scor,scoruri,rezultat,rezultate,fotbal,sport,meci,campionat</string>
     <string name="elv_aj_kw_botoes">buton de aplicație,butoane de aplicații,scurtătură,scurtături,tastă,taste,remapare</string>
+    <string name="elv_aj_kw_problema">problemă,defect,eroare,bug,nu merge,nu funcționează,blocat,lent,internet lent,asistență,reclamație</string>
+    <string name="elv_aj_kw_automacao">automatizare,automatiza,rutină,rutine,programare,planifică</string>
+    <string name="elv_aj_kw_ia">ia,inteligență artificială,asistent,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">spațiu,stocare,memorie plină,plin,usb,hard extern,eliberează spațiu</string>
+    <string name="elv_aj_kw_privacidade">confidențialitate,date,date personale,uită,șterge datele mele,amintiri</string>
+    <string name="elv_aj_kw_cuidar">sos,urgență,medicament,medicamente,pastile,vârstnic,bunica,bunicul,îngrijitor</string>
+    <string name="elv_aj_kw_imagem">culoare,culori,luminozitate,contrast,claritate,calitatea imaginii</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Necesită atenție</string>
     <string name="elv_f_canal_caiu_frase">Acest canal nu se recepționează acum</string>
