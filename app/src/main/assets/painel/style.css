@@ -1476,9 +1476,9 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
   .topo { padding: 0 20px; }
   /* ---- Menu lateral: compacto, cabe tudo; o item ativo com barra laranja (Jakob: como Cloudflare/Vercel) ---- */
   .abas { padding: 12px 12px 16px; gap: 0; }
-  .aba, .aba.sub { min-height: 40px; padding: 0 12px; font-size: 16px; gap: 12px; border-radius: 10px; position: relative; }
+  .aba, .aba.sub { min-height: 44px; padding: 0 12px; font-size: 16px; gap: 12px; border-radius: 10px; position: relative; }
   .aba > span:last-child { padding: 3px 0; }
-  .aba.sub { min-height: 34px; font-size: 14px; margin-left: 22px; padding-left: 14px; }
+  .aba.sub { min-height: 44px; font-size: 14px; margin-left: 22px; padding-left: 14px; }
   .aba:not(.sub) ~ .aba:not(.sub) { margin-top: 8px; }
   .aba[aria-selected="true"]::before, .aba.ativa::before, .aba.ativo::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--acento); }
 
