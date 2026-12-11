@@ -48,8 +48,9 @@ import br.paulo.tvlauncher.txt
  * - Desligar = apagar a tela (o Chromecast manda a TV entrar em standby pelo HDMI-CEC, como o botão de ligar do
  *   controle). Três caminhos, na ordem: ação de acessibilidade "bloquear tela", lockNow do Device Owner, e a tecla
  *   SLEEP pelo nosso shell. Para no primeiro que apagar a tela de fato.
- * Valor em minutos nas preferências "launcher" (chave [CHAVE]); 0 = desligado. Padrão [PADRAO_MIN] = 3 h (ideia 80,
- * decisão do dono em 14/11/2026). Quem já escolheu "Nunca" tem 0 gravado e continua assim: o padrão só vale sem chave.
+ * Valor em minutos nas preferências "launcher" (chave [CHAVE]); 0 = desligado. Padrão [PADRAO_MIN] = 1 h parada, até
+ * 3 h com som (ideia 80: 3 h em 14/11/2026; 1 h sem som desde 11/12/2026, o teto de 3 h para a TV esquecida com som
+ * continua). Quem já escolheu um tempo ou "Nunca" tem a chave gravada e continua assim: o padrão só vale sem chave.
  */
 object AutoDesligar {
     private const val TAG = "TvLauncher.AutoDesl"
