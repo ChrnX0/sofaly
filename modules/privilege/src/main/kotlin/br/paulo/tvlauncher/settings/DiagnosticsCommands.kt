@@ -117,15 +117,6 @@ internal object DiagnosticsCommands {
             if (i.getBooleanExtra("ligar", true)) { f.createNewFile(); "ok: amostragem ligada na próxima abertura a frio" }
             else { f.delete(); "ok: amostragem desligada" }
         }
-        // A/B da abertura a frio no mesmo APK: --es desligar datas|bake|datas,bake|nenhuma (vale na próxima abertura a frio)
-        "abertura_ab" -> java.io.File(ctx.filesDir, br.paulo.tvlauncher.observer.StartupTrace.FLAG_AB).let { f ->
-            val d = i.getStringExtra("desligar")?.trim().orEmpty()
-            when {
-                d.isEmpty() -> "desligadas: " + (runCatching { f.readText() }.getOrNull()?.ifBlank { null } ?: "nenhuma")
-                d == "nenhuma" -> { f.delete(); "ok: tudo ligado na próxima abertura a frio" }
-                else -> { f.writeText(d); "ok: desligadas na próxima abertura a frio: $d" }
-            }
-        }
         // telas fechadas que continuam na memória (LeakWatch.kt); --es proc player pergunta ao processo de Filmes e Séries
         "vazamentos" -> if (i.getStringExtra("proc") == "player") pedirAoPlayer(ctx, "vazamentos") else LeakWatch.relatorio()
         // Retrato da memória (heap dump comprimido em Android/data/<pacote>/files/diag): quem segura a tela presa. Tem dados
