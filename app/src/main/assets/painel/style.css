@@ -1859,6 +1859,16 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 .so-se-perfil select { min-width: 0; max-width: 100%; }
 .so-se .aviso-curto { flex: 1 1 100%; margin: 0; }
 
+/* Outras casas (Família): o código grande para ler em voz alta e os 4 números da conferência. */
+.casas-acoes { align-items: flex-start; }
+.casas-digitar { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 260px; }
+.casas-digitar input { flex: 1 1 140px; min-height: 44px; font-size: 16px; text-transform: uppercase; letter-spacing: .12em; }
+.casas-digitar button, .casas-acoes > button { min-height: 44px; }
+.casas-estado { margin-top: 12px; padding: 16px; border-radius: 12px; background: rgba(255,255,255,.06); }
+.casas-titulo { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.casas-codigo, .casas-numeros { font-variant-numeric: tabular-nums; letter-spacing: .18em; font-weight: 700; }
+.casas-codigo { margin: 4px 0 10px; font-size: 40px; line-height: 1.1; }
+.casas-numeros { font-size: 24px; }
 /* O que a Sofy sabe: texto à esquerda, Esquecer à direita; em tela estreita o botão desce */
 .memoria-texto { display: flex; flex-direction: column; gap: 2px; flex: 1 1 200px; min-width: 0; }
 #listaMemoriaSofy .linha-registro.prova { flex-wrap: wrap; justify-content: space-between; }
