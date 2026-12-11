@@ -4,7 +4,6 @@ import android.content.Intent
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
-import br.paulo.tvlauncher.AboutActivity
 import br.paulo.tvlauncher.AjudaActivity
 import br.paulo.tvlauncher.Atualizador
 import br.paulo.tvlauncher.backup.BackupNoturno
@@ -14,11 +13,9 @@ import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.settings.Desfazer
-import br.paulo.tvlauncher.DiagnosticoActivity
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.ExtrasActivity
 import br.paulo.tvlauncher.resources.R
-import br.paulo.tvlauncher.ReceitasActivity
-import br.paulo.tvlauncher.RelatarProblemaActivity
 import br.paulo.tvlauncher.StorageActivity
 import br.paulo.tvlauncher.settings.TelaMudancas
 import br.paulo.tvlauncher.TvScreens
@@ -60,23 +57,12 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         c.addView(linha(getString(R.string.app_language_title), getString(R.string.app_language_detail),
             valor = nomeLingua(AppLanguage.current(this))) { escolherLingua() }, lp())
     }
-    // Degrau 4: receitas prontas ("Para quem é esta TV?"), com Desfazer (ReceitasTv.kt).
-    c.addView(linha(getString(R.string.rec_titulo), getString(R.string.rec_cfg_det), seta = true) {
-        startActivity(Intent(this, ReceitasActivity::class.java))
-    }, lp())
-    // Placar de promessas: foi para Extras › Ferramentas (11/12/2026, vieses fase 2).
-    // Diagnóstico de 1 botão (04/11/2026): o 1º da aba, para ser o OK mais rápido quando "o app parou".
-    c.addView(linha(getString(R.string.cfg_diag), getString(R.string.cfg_diag_det), seta = true) {
-        startActivity(Intent(this, DiagnosticoActivity::class.java))
-    }, lp())
+    // Receitas ("Para quem é esta TV?"), Diagnóstico, Relatar um problema, Sobre e Placar foram para Extras › Ferramentas
+    // (11/12/2026, vieses fase 2, proposta Forte): a porta de Extras fica no fim desta aba e a busca acha cada um.
     // Degrau 3: "Nada sai da sua casa", o compromisso de privacidade em uma tela (o mesmo texto do site).
     c.addView(linha(getString(R.string.nsc_titulo), getString(R.string.nsc_det), seta = true) {
         CaixaTv(this).setTitle(getString(R.string.nsc_titulo)).setMessage(getString(R.string.nsc_texto))
             .setPositiveButton("OK", null).show()
-    }, lp())
-    // Degrau 3: relatar um problema pelo celular (QR com os dados técnicos, RelatarProblema.kt).
-    c.addView(linha(getString(R.string.rel_titulo), getString(R.string.rel_linha_det), seta = true) {
-        startActivity(Intent(this, RelatarProblemaActivity::class.java))
     }, lp())
     // O que a Sofy sabe, com Esquecer (Brainstorm item 28).
     c.addView(linha(getString(R.string.smem_titulo), getString(R.string.smem_linha_det), seta = true) {
@@ -179,16 +165,20 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         val fp = try { ShellProprio.impressaoDigital(this) } catch (e: Exception) { getString(R.string.cfg_erro, br.paulo.tvlauncher.ErroClaro.texto(this, e)) }
         ui.post { if (!isDestroyed) (linhaChave.getChildAt(1) as? TextView)?.text = fp }
     }
-    // Sobre a Sofaly (18/11/2026): logo, slogan e versão numa tela própria; e a logo ao ligar a TV (SplashRules).
-    c.addView(linha(getString(R.string.brand_about), getString(R.string.brand_about_det), seta = true) {
-        startActivity(Intent(this, AboutActivity::class.java))
-    }, lp())
+    // "Sobre a Sofaly" (logo, slogan e versão) fica em Extras › Ferramentas; aqui só a logo ao ligar a TV (SplashRules).
     lateinit var linhaAbertura: LinhaCfg
     linhaAbertura = linha(getString(R.string.brand_splash), getString(R.string.brand_splash_det), chave = SplashOverlay.enabled(this)) {
         val v = !SplashOverlay.enabled(this); SplashOverlay.setEnabled(this, v); linhaAbertura.ligado(v)
     }
     c.addView(linhaAbertura, lp())
     // Licenças (05/11/2026) ficam no botão de "Sobre a Sofaly" e em Extras › Ferramentas (11/12/2026).
+    // A porta de Extras também aqui, sempre à vista: a de Avançado some nos modos Simples e Cuida (UsoTv.ABAS_TECNICAS),
+    // e o diagnóstico e o relato precisam ser achados por quem tem problema. O detalhe diz o que tem dentro, com os
+    // nomes que a pessoa vai ver lá (sem texto novo para traduzir).
+    c.addView(linha(getString(R.string.extras_titulo),
+        listOf(R.string.cfg_diag, R.string.rel_titulo, R.string.brand_about).joinToString(" · ") { getString(it) }, seta = true) {
+        startActivity(Intent(this, ExtrasActivity::class.java))
+    }, lp())
 }
 
 /** Ajuda (14/11/2026): um assunto do manual por linha; OK abre o texto inteiro (AjudaActivity), com ◀ ▶ entre eles. */
