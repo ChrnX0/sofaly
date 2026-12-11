@@ -76,6 +76,13 @@
     <string name="elv_aj_kw_voz">speak,speech,talk,voice,spoken,narrator,screen reader,talkback,read aloud,accessibility</string>
     <string name="elv_aj_kw_placar">score,scores,scoreboard,football,soccer,sports,match,league,result,results</string>
     <string name="elv_aj_kw_botoes">app button,app buttons,shortcut,shortcuts,key,keys,remap</string>
+    <string name="elv_aj_kw_problema">problem,issue,bug,error,broken,not working,stopped working,frozen,freezes,slow,slow internet,lag,support,complain</string>
+    <string name="elv_aj_kw_automacao">automation,automate,routine,routines,schedule,scheduled,program</string>
+    <string name="elv_aj_kw_ia">ai,artificial intelligence,assistant,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">space,storage,full,memory full,usb,external drive,hard drive,free up space</string>
+    <string name="elv_aj_kw_privacidade">privacy,data,personal data,forget,delete my data,memories</string>
+    <string name="elv_aj_kw_cuidar">sos,emergency,medicine,medication,pills,elderly,grandma,grandpa,caregiver</string>
+    <string name="elv_aj_kw_imagem">color,colour,colors,brightness,contrast,sharpness,picture quality</string>
     <string name="elv_aj_kw_marcas" translatable="false">netflix,youtube,prime video,amazon,disney,hbo max,max,globoplay,spotify,streaming</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Needs attention</string>

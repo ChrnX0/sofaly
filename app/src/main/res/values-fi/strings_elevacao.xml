@@ -75,6 +75,13 @@
     <string name="elv_aj_kw_voz">puhua,puhe,ääni,ääneen lukeminen,lue ääneen,näytönlukija,talkback,saavutettavuus</string>
     <string name="elv_aj_kw_placar">tulos,tulokset,pistetilanne,jalkapallo,urheilu,ottelu,sarja</string>
     <string name="elv_aj_kw_botoes">sovelluspainike,sovelluspainikkeet,pikakuvake,pikanäppäin,näppäin,näppäimet,uudelleenmääritys</string>
+    <string name="elv_aj_kw_problema">ongelma,vika,virhe,bugi,ei toimi,jumissa,jumittaa,hidas,hidas internet,tuki,valitus</string>
+    <string name="elv_aj_kw_automacao">automaatio,automatisoi,rutiini,rutiinit,ajastus,aikataulu</string>
+    <string name="elv_aj_kw_ia">tekoäly,ai,avustaja,chatbot,claude,chatgpt,gemini,mcp</string>
+    <string name="elv_aj_kw_espaco">tila,tallennustila,muisti täynnä,täynnä,usb,ulkoinen levy,vapauta tilaa</string>
+    <string name="elv_aj_kw_privacidade">yksityisyys,tietosuoja,tiedot,henkilötiedot,unohda,poista tietoni,muistot</string>
+    <string name="elv_aj_kw_cuidar">sos,hätä,lääke,lääkkeet,ikäihmiset,vanhus,mummo,isoäiti,isoisä,omainen</string>
+    <string name="elv_aj_kw_imagem">väri,värit,kirkkaus,kontrasti,terävyys,kuvanlaatu</string>
     <!-- 2.3 falhas em uma frase -->
     <string name="elv_f_titulo">Vaatii huomiota</string>
     <string name="elv_f_canal_caiu_frase">Tämä kanava ei tule juuri nyt</string>

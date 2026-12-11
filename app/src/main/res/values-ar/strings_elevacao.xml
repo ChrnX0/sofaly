@@ -70,6 +70,13 @@
     <string name="elv_aj_kw_voz">تحدث,كلام,صوت,القراءة بصوت عال,راوي,قارئ الشاشة,talkback,إمكانية الوصول</string>
     <string name="elv_aj_kw_placar">نتيجة,النتائج,كرة القدم,رياضة,مباراة,دوري</string>
     <string name="elv_aj_kw_botoes">زر التطبيق,أزرار التطبيقات,اختصار,اختصارات,مفتاح,مفاتيح,إعادة تعيين</string>
+    <string name="elv_aj_kw_problema">مشكلة,عطل,خطأ,لا يعمل,معلق,بطيء,إنترنت بطيء,دعم,شكوى</string>
+    <string name="elv_aj_kw_automacao">أتمتة,تلقائي,روتين,جدولة,برمجة</string>
+    <string name="elv_aj_kw_ia">ذكاء اصطناعي,مساعد,chatbot,claude,chatgpt,gemini,mcp,ai</string>
+    <string name="elv_aj_kw_espaco">مساحة,تخزين,الذاكرة ممتلئة,ممتلئ,usb,قرص خارجي,تحرير مساحة</string>
+    <string name="elv_aj_kw_privacidade">خصوصية,بيانات,بيانات شخصية,نسيان,حذف بياناتي,ذكريات</string>
+    <string name="elv_aj_kw_cuidar">sos,طوارئ,دواء,أدوية,مسن,كبار السن,جدة,جد,رعاية</string>
+    <string name="elv_aj_kw_imagem">لون,ألوان,سطوع,تباين,وضوح,جودة الصورة</string>
     <string name="elv_f_titulo">يحتاج إلى انتباه</string>
     <string name="elv_f_canal_caiu_frase">هذه القناة لا تصل الآن</string>
     <string name="elv_f_canal_caiu_causa">توقف مزوّد القناة عن الإرسال. غالبًا تعود وحدها.</string>

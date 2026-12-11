@@ -138,6 +138,7 @@ fun ConfigLauncherActivity.palavrasDaBuscaTabela(): List<Pair<String, String>> {
     val voz = getString(R.string.elv_aj_kw_voz)
     val placar = getString(R.string.elv_aj_kw_placar)
     val marcas = getString(R.string.elv_aj_kw_marcas)
+    val problema = getString(R.string.elv_aj_kw_problema)
     val tabela = listOf(
         extra(Extras.Chave.MODO_SIMPLES) to "$simples,$voz",          // Tela fácil: cartões grandes e o nome falado
         extra(Extras.Chave.LER_FOCO) to voz,
@@ -148,6 +149,16 @@ fun ConfigLauncherActivity.palavrasDaBuscaTabela(): List<Pair<String, String>> {
         getString(R.string.tec_titulo) to "${getString(R.string.elv_aj_kw_botoes)},$marcas",   // botão Netflix/YouTube do controle
         getString(R.string.su_titulo) to marcas,                      // ao ligar a TV, abrir um app
         getString(R.string.hos_apps) to marcas,                       // logins dos apps de streaming apagados na saída
+        // Funções que saem do 1º nível (vieses, fase 2, 11/12/2026): a busca é o socorro de quem não acha, então cada uma
+        // atende pelas palavras comuns de quem precisa dela ("travou", "rotina", "assistente", "socorro", "brilho"...).
+        getString(R.string.rel_titulo) to problema,                   // Relatar um problema
+        getString(R.string.cfg_diag) to problema,                     // Diagnosticar a TV
+        getString(R.string.aut_titulo) to getString(R.string.elv_aj_kw_automacao),
+        getString(R.string.cl_conectar_qr) to getString(R.string.elv_aj_kw_ia),          // ligar Claude/ChatGPT à TV
+        getString(R.string.st_titulo) to getString(R.string.elv_aj_kw_espaco),            // pendrive e armazenamento
+        getString(R.string.smem_titulo) to getString(R.string.elv_aj_kw_privacidade),     // o que a Sofy sabe (e esquecer)
+        getString(R.string.cuidar_titulo) to getString(R.string.elv_aj_kw_cuidar),        // pedido de ajuda, remédio
+        getString(R.string.extras_calibracao) to getString(R.string.elv_aj_kw_imagem),    // padrões de calibração (Extras)
     )
     return tabela.filter { it.first.isNotBlank() }
 }
