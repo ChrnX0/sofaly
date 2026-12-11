@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"本文へスキップ",
 "Chave de acesso":"アクセスキー",
 "Acesso avançado":"高度なアクセス",
+"Testando…":"テスト中…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"どの名前も解決できませんでした。別のサーバーか「自動」を選んでください。",
+"sem criptografia":"暗号化なし",
+"TLS ativo":"TLS 有効",
+"sem TLS no momento":"現在 TLS なし",
 },P:[
 ["^(.+) digitou o código$", "$1がコードを入力しました"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "$1が確認しました。こちらでも数字を確かめてください"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","新しい TV での復元に失敗しました: $T1。何も変更されていません"],
 ["^falhou: (.+)$","失敗: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy、メッセージ $1件"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","$1 ms で解決、$T2"],
 ]});

@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Gå til innhold",
 "Chave de acesso":"Tilgangsnøkkel",
 "Acesso avançado":"Avansert tilgang",
+"Testando…":"Tester…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Ingen navn ble slått opp. Velg en annen server eller Automatisk.",
+"sem criptografia":"uten kryptering",
+"TLS ativo":"TLS aktivt",
+"sem TLS no momento":"ingen TLS akkurat nå",
 },P:[
 ["^(.+) digitou o código$", "$1 skrev koden"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "$1 har bekreftet. Sammenlign tallene her også"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","gjenopprettingen på den nye TV-en mislyktes: $T1; ingenting er endret"],
 ["^falhou: (.+)$","mislyktes: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, meldinger: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Slått opp på $1 ms, $T2"],
 ]});

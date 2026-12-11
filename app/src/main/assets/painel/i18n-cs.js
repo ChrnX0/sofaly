@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"Přeskočit na obsah",
 "Chave de acesso":"Přístupový klíč",
 "Acesso avançado":"Rozšířený přístup",
+"Testando…":"Testuje se…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"Žádné jméno se nepodařilo přeložit. Vyberte jiný server nebo Automaticky.",
+"sem criptografia":"bez šifrování",
+"TLS ativo":"TLS aktivní",
+"sem TLS no momento":"TLS teď není",
 },P:[
 ["^(.+) digitou o código$", "$1 zadal(a) kód"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "$1 potvrdil(a). Porovnejte čísla i tady"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","obnovení na nové televizi selhalo: $T1; nic se nezměnilo"],
 ["^falhou: (.+)$","selhalo: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy, zprávy: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","Přeloženo za $1 ms, $T2"],
 ]});

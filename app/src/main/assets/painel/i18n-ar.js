@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"تخطَّ إلى المحتوى",
 "Chave de acesso":"مفتاح الوصول",
 "Acesso avançado":"الوصول المتقدم",
+"Testando…":"جارٍ الاختبار…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"لم يُحَل أي اسم. اختر خادمًا آخر أو تلقائي.",
+"sem criptografia":"بلا تشفير",
+"TLS ativo":"TLS مفعّل",
+"sem TLS no momento":"بلا TLS حاليًا",
 },P:[
 ["^(.+) digitou o código$", "كتب $1 الرمز"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "أكّد $1. تحقّق من الأرقام هنا أيضًا"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","فشلت الاستعادة على التلفزيون الجديد: $T1؛ لم يتغيّر شيء"],
 ["^falhou: (.+)$","فشل: $T1"],
 ["^Sofy, recados: (\\d+)$","Sofy، الرسائل: $1"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","تم الحل خلال $1 ms، $T2"],
 ]});

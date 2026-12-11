@@ -2572,6 +2572,11 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Pular para o conteúdo":"跳到内容",
 "Chave de acesso":"访问密钥",
 "Acesso avançado":"高级访问",
+"Testando…":"正在测试…",
+"Nenhum nome resolveu. Escolha outro servidor ou Automático.":"没有解析出任何域名。请选择其他服务器或“自动”。",
+"sem criptografia":"未加密",
+"TLS ativo":"TLS 已启用",
+"sem TLS no momento":"当前无 TLS",
 },P:[
 ["^(.+) digitou o código$", "$1 输入了代码"],
 ["^(.+) confirmou\\. Confira os números aqui também$", "$1 已确认。也请在这里核对数字"],
@@ -2843,4 +2848,5 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 ["^a restauração falhou na TV nova \\((.+)\\); nada mudou$","在新电视上恢复失败：$T1；没有任何改动"],
 ["^falhou: (.+)$","失败：$T1"],
 ["^Sofy, recados: (\\d+)$","Sofy，$1 条消息"],
+["^Resolveu\\ em\\ (\\d+)\\ ms,\\ (.+)$","$1 毫秒内解析成功，$T2"],
 ]});
