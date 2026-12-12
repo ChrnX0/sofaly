@@ -137,7 +137,8 @@ class MtpLoja(private val fonte: () -> List<MtpArmazem> = { listOf(MtpArmazem.in
         val pasta = arquivoDe(chave) ?: return emptyList()
         val naRaiz = relDa(chave).isEmpty()
         val lista = (pasta.listFiles() ?: emptyArray()).filter {
-            !(naRaiz && it.name.lowercase() in ChecagensPainel.PASTAS_FECHADAS) &&
+            !java.nio.file.Files.isSymbolicLink(it.toPath()) &&
+                !(naRaiz && it.name.lowercase() in ChecagensPainel.PASTAS_FECHADAS) &&
                 // regra de quem já existe: o MTP fala UTF-16 e pede pelo número, então até nome com U+FFFF aparece e se apaga
                 ChecagensPainel.nomeExistenteValido(it.name) && !DavLogica.escondido(it.name)
         }.sortedWith(compareBy<File>({ !it.isDirectory }, { it.name.lowercase() }))

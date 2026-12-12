@@ -244,11 +244,15 @@ object DavLogica {
      * Resposta do LOCK. Não guardamos trava nenhuma (a TV é de uma casa, não de um escritório): o Windows e o Finder
      * só se recusam a GRAVAR num servidor sem LOCK, então respondemos que travou. [token] = "opaquelocktoken:<uuid>".
      */
+    /** Token de trava válido vindo do cabeçalho If ("(<opaquelocktoken:...>)"); fora do ASCII/controle vira null. */
+    fun tokenDoIf(cabecalho: String?): String? =
+        Regex("<(opaquelocktoken:[A-Za-z0-9._:-]{1,128})>").find(cabecalho ?: "")?.groupValues?.get(1)
+
     fun lockXml(token: String, rel: String, pasta: Boolean, dono: String?, segundos: Int): String =
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<D:prop xmlns:D=\"DAV:\"><D:lockdiscovery><D:activelock>" +
             "<D:locktype><D:write/></D:locktype><D:lockscope><D:exclusive/></D:lockscope><D:depth>0</D:depth>" +
             (if (dono != null) "<D:owner>${textoXml(dono)}</D:owner>" else "") +
-            "<D:timeout>Second-$segundos</D:timeout><D:locktoken><D:href>${Markup.escape(token)}</D:href></D:locktoken>" +
+            "<D:timeout>Second-$segundos</D:timeout><D:locktoken><D:href>${textoXml(token)}</D:href></D:locktoken>" +
             "<D:lockroot><D:href>${Markup.escape(href(rel, pasta))}</D:href></D:lockroot>" +
             "</D:activelock></D:lockdiscovery></D:prop>\n"
 
@@ -261,6 +265,8 @@ object DavLogica {
     /** Uma propriedade pedida no PROPPATCH: o namespace (ex.: "urn:schemas-microsoft-com:") e o nome. */
     data class Prop(val ns: String, val nome: String, val valor: String)
 
+    private val RE_XMLNS = Regex("""xmlns(?::([A-Za-z0-9_.-]+))?\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+
     /**
      * As propriedades de um PROPPATCH (o Windows manda as datas do arquivo original depois de copiar, e o Finder
      * algumas suas). Leitura simples, sem parser de XML: os elementos filhos de cada <prop>, com o namespace pelo
@@ -268,7 +274,7 @@ object DavLogica {
      */
     fun propsDoProppatch(xml: String): List<Prop> {
         val ns = HashMap<String, String>()
-        Regex("xmlns(?::([A-Za-z0-9_.-]+))?\\s*=\\s*\"([^\"]*)\"").findAll(xml).forEach { ns[it.groupValues[1]] = it.groupValues[2] }
+        RE_XMLNS.findAll(xml).forEach { ns[it.groupValues[1]] = it.groupValues[2].ifEmpty { it.groupValues[3] } }
         val lista = ArrayList<Prop>()
         val blocos = Regex("<(?:[A-Za-z0-9_.-]+:)?prop(?:\\s[^>]*)?>(.*?)</(?:[A-Za-z0-9_.-]+:)?prop>", RegexOption.DOT_MATCHES_ALL).findAll(xml)
         val elemento = Regex("<(?:([A-Za-z0-9_.-]+):)?([A-Za-z_][A-Za-z0-9_.-]*)(\\s[^>]*?)?(/>|>(.*?)</(?:[A-Za-z0-9_.-]+:)?\\2\\s*>)", RegexOption.DOT_MATCHES_ALL)
@@ -276,8 +282,8 @@ object DavLogica {
             if (lista.size >= 32) return lista
             val prefixo = e.groupValues[1]
             // xmlns declarado no próprio elemento (o Windows às vezes faz assim).
-            val proprio = Regex("xmlns(?::([A-Za-z0-9_.-]+))?\\s*=\\s*\"([^\"]*)\"").findAll(e.groupValues[3])
-                .firstOrNull { it.groupValues[1] == prefixo }?.groupValues?.get(2)
+            val proprio = RE_XMLNS.findAll(e.groupValues[3])
+                .firstOrNull { it.groupValues[1] == prefixo }?.let { it.groupValues[2].ifEmpty { it.groupValues[3] } }
             lista.add(Prop(proprio ?: ns[prefixo] ?: "", e.groupValues[2], e.groupValues[5].trim()))
         }
         return lista
@@ -287,7 +293,7 @@ object DavLogica {
     fun proppatchXml(rel: String, pasta: Boolean, props: List<Prop>): String {
         val sb = StringBuilder("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<D:multistatus xmlns:D=\"DAV:\"><D:response><D:href>")
         sb.append(Markup.escape(href(rel, pasta))).append("</D:href><D:propstat><D:prop>")
-        props.forEachIndexed { n, p -> sb.append("<P$n:${p.nome} xmlns:P$n=\"${Markup.escape(p.ns)}\"/>") }
+        props.forEachIndexed { n, p -> sb.append("<P$n:${p.nome} xmlns:P$n=\"${textoXml(p.ns)}\"/>") }
         sb.append("</D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response></D:multistatus>\n")
         return sb.toString()
     }

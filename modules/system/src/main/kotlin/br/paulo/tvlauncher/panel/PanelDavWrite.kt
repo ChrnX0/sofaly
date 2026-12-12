@@ -59,9 +59,11 @@ internal fun PainelDav.enviar(amb: Ambiente, req: Requisicao, entrada: InputStre
             if (!req.chunked && total != req.tamanho) throw IOException("chegaram $total de ${req.tamanho} bytes")
             out.fd.sync()
         }
+        if (alvo.isDirectory) throw PainelArquivos.Erro(405, "já existe uma pasta com esse nome")
         val existia = alvo.exists()
         // rename() já substitui de uma vez; apagar antes perdia o antigo se o rename falhasse.
         if (!parcial.renameTo(alvo)) {
+            if (alvo.isDirectory) throw PainelArquivos.Erro(405, "já existe uma pasta com esse nome")
             if (existia && !alvo.delete()) throw PainelArquivos.Erro(409, "não consegui substituir o arquivo")
             antigoApagado = existia
             if (!parcial.renameTo(alvo)) throw PainelArquivos.Erro(500, "não consegui dar o nome final ao arquivo")
@@ -141,10 +143,11 @@ internal fun PainelDav.mover(amb: Ambiente, req: Requisicao, saida: OutputStream
 
 internal fun PainelDav.copiar(amb: Ambiente, req: Requisicao, saida: OutputStream, rel: String, ip: String) {
     val origem = PainelArquivos.resolver(rel)
-    if (tamanhoTotal(origem) > PainelArquivos.livre()) return texto(saida, req, 507, "não cabe na TV")
+    val soAPasta = req.cabecalho("depth")?.trim() == "0"
+    if (!(soAPasta && origem.isDirectory) && tamanhoTotal(origem) > PainelArquivos.livre()) return texto(saida, req, 507, "não cabe na TV")
     val d = prepararDestino(amb, req, origem, rel, movendo = false) ?: return texto(saida, req, 412, "já existe no destino")
     val alvo = PainelArquivos.resolver(d.rel, deveExistir = false)
-    copiarTudo(origem, alvo, soAPasta = req.cabecalho("depth")?.trim() == "0")
+    copiarTudo(origem, alvo, soAPasta = soAPasta)
     amb.avisar(alvo)
     amb.registrar(ip, "unidade de rede: copiar ${rel.take(60)} → ${d.rel.take(60)}")
     PainelHttp.escrever(saida, if (d.existia) 204 else 201, null, ByteArray(0), CABECALHOS)
@@ -185,8 +188,7 @@ internal fun PainelDav.travar(req: Requisicao, entrada: InputStream, saida: Outp
         codigo = 201
     }
     // Renovação (sem corpo, com If: (<token>)): devolve o mesmo token.
-    val token = Regex("<(opaquelocktoken:[^>]+)>").find(req.cabecalho("if") ?: "")?.groupValues?.get(1)
-        ?: "opaquelocktoken:${UUID.randomUUID()}"
+    val token = DavLogica.tokenDoIf(req.cabecalho("if")) ?: "opaquelocktoken:${UUID.randomUUID()}"
     xml(saida, codigo, DavLogica.lockXml(token, rel, f.isDirectory, DavLogica.donoDoLock(corpo), LOCK_SEGUNDOS),
         mapOf("Lock-Token" to "<$token>"))
 }
