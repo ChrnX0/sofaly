@@ -119,6 +119,17 @@ class PlayerBaseTest {
         assertNull(exp("-5"))
     }
 
+    @Test fun xtreamSituacaoTrataNullEConexoesGigantes() {
+        val json = """{"user_info":{"auth":1,"status":null,"max_connections":"999999999999","active_cons":"1","allowed_output_formats":[null,"m3u8"]}}"""
+        val s = Xtream.lerSituacao(json)!!
+        assertTrue(s.ativa)
+        assertEquals("", s.status)
+        assertEquals(Int.MAX_VALUE, s.telasMax)
+        assertEquals(1, s.telasEmUso)
+        assertEquals(listOf("m3u8"), s.formatos)
+        assertNull(Xtream.motivoSemSinal(s, 1_800_000_000L))
+    }
+
     @Test fun xtreamCanais() {
         val cats = Xtream.lerCategorias("""[{"category_id":"5","category_name":" Esportes "},{"category_name":"sem id"}]""")
         assertEquals(listOf(Xtream.Categoria("5", "Esportes")), cats)
