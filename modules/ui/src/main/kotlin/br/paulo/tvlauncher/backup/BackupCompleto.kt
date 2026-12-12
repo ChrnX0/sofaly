@@ -309,7 +309,10 @@ object BackupCompleto {
      * recusado na hora de restaurar, quando já é tarde (depois de um reset, por exemplo).
      */
     fun conferirTamanho(claro: String) {
-        if (claro.length > LIMITE_BYTES) throw IllegalStateException("backup grande demais (${claro.length / 1024} KB; o limite é ${LIMITE_BYTES / 1024} KB)")
+        val bytes = claro.toByteArray(Charsets.UTF_8).size
+        if (claro.length > LIMITE_BYTES || bytes > LIMITE_BYTES) {
+            throw IllegalStateException("backup grande demais (${bytes / 1024} KB; o limite é ${LIMITE_BYTES / 1024} KB)")
+        }
     }
 
     /** Conteúdo em Base64 (o crachá do Tailscale é binário), ou null se não existe / grande demais. */
@@ -326,7 +329,9 @@ object BackupCompleto {
         val app = ctx.applicationContext
         if (envelope.length > LIMITE_BYTES * 2) throw IllegalArgumentException("arquivo grande demais")
         val claro = CofreBackup.abrir(envelope, senha)
-        if (claro.length > LIMITE_BYTES || !ChecagensPainel.jsonRaso(claro)) throw IllegalArgumentException("conteúdo grande ou aninhado demais")
+        if (claro.length > LIMITE_BYTES || claro.toByteArray(Charsets.UTF_8).size > LIMITE_BYTES || !ChecagensPainel.jsonRaso(claro)) {
+            throw IllegalArgumentException("conteúdo grande ou aninhado demais")
+        }
         val o = runCatching { JSONObject(BackupConfig.doPacoteDeHoje(app, claro)) }.getOrNull() ?: throw IllegalArgumentException("conteúdo ilegível")
         if (o.optInt("versao") != 3) throw IllegalArgumentException("versão de backup desconhecida")
         if (o.optString("pacote") != app.packageName) throw IllegalArgumentException("backup de outro app")
@@ -335,7 +340,7 @@ object BackupCompleto {
         // 1. Confere. As do backup comum passam pela validação dele (tipos conhecidos, alarmes); as extras, pela de tipo.
         val comuns = JSONObject(); val extras = JSONObject()
         for (nome in prefs.keys()) when (nome) {
-            in BackupConfig.ARQUIVOS -> comuns.put(nome, prefs.getJSONObject(nome))
+            in BackupConfig.ARQUIVOS -> comuns.put(nome, prefs.optJSONObject(nome) ?: throw IllegalArgumentException("\"$nome\" não é um objeto"))
             in PREFS_EXTRAS -> extras.put(nome, conferirTipos(nome, prefs.optJSONObject(nome), app.getSharedPreferences(nome, Context.MODE_PRIVATE).all))
             // Preferência que esta versão não conhece mais (saiu da lista, ou virou "fora de propósito"): fica de fora.
             // Antes ela recusava o backup INTEIRO, e um backup feito numa versão antiga deixava de restaurar só porque
@@ -346,7 +351,12 @@ object BackupCompleto {
         val segredos = o.optJSONObject("segredos") ?: JSONObject()
         val ilegiveis = segredos.optJSONArray("unreadable")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }.orEmpty()
         // Sem "iptv" (as contas não abriram na hora do backup): as contas de TV ao vivo desta TV ficam como estão.
-        val iptv = if (segredos.has("iptv")) PlayerDados.fontesDeJson(segredos.optJSONArray("iptv")?.toString()) else null
+        val iptv = if (segredos.has("iptv")) {
+            val arr = segredos.optJSONArray("iptv") ?: throw IllegalArgumentException("contas de TV inválidas no backup")
+            PlayerDados.fontesDeJson(arr.toString()).also {
+                if (arr.length() > 0 && it.isEmpty()) throw IllegalArgumentException("contas de TV inválidas no backup")
+            }
+        } else null
         val unifi = segredos.optString("unifi").ifEmpty { null }?.let {
             Unifi.chaveValida(it) ?: throw IllegalArgumentException("chave do UniFi inválida no backup")
         }
@@ -363,7 +373,8 @@ object BackupCompleto {
         val bytes = mutableMapOf<String, ByteArray>()
         for (caminho in arquivos.keys()) {
             if (!caminhoPermitido(caminho)) throw IllegalArgumentException("arquivo desconhecido no backup: $caminho")
-            val b = runCatching { Base64.getDecoder().decode(arquivos.getString(caminho)) }.getOrNull()
+            val codificado = arquivos.opt(caminho) as? String ?: throw IllegalArgumentException("arquivo estragado no backup: $caminho")
+            val b = runCatching { Base64.getDecoder().decode(codificado) }.getOrNull()
             if (b == null || b.size > LIMITE_ARQUIVO) throw IllegalArgumentException("arquivo estragado no backup: $caminho")
             bytes[caminho] = b
         }
@@ -372,7 +383,7 @@ object BackupCompleto {
         // 2. Restaura. Auditoria de 10/11/2026: antes o túnel era APAGADO logo no começo e, se algo falhasse depois, o
         // painel dizia "as configurações de antes foram mantidas" sem ser verdade. Agora: só mexe no túnel se o backup
         // trouxer o túnel (crachá ou chave), guarda um retrato de tudo o que vai mudar e, se falhar, volta ao retrato.
-        BackupConfig.arquivoAnterior(app).writeText(BackupConfig.exportar(app))   // o comum de agora, para desfazer
+        BackupConfig.salvarAnterior(app)   // o comum de agora, para desfazer
         val trocaTunel = bytes.containsKey("tunel/$ESTADO_TUNEL") || tailscale != null
         if (trocaTunel) extras.put("tunel_seguro", extras.optJSONObject("tunel_seguro") ?: JSONObject())   // vazio = limpa, como o esquecer
         else extras.remove("tunel_seguro")   // o backup não traz o túnel: o de agora continua como está
@@ -459,7 +470,10 @@ object BackupCompleto {
         for ((f, b) in arquivosAntes) try { if (b == null) f.delete() else f.writeBytes(b) } catch (e: Exception) { inteiro = false; Log.w(TAG, "desfazer ${f.name}: $e") }
         if (tunelAntigo != null) {
             val pasta = TunelTailscale.pastaEstado(app)
-            if (tunelAntigo.exists()) { pasta.deleteRecursively(); if (!tunelAntigo.renameTo(pasta)) Log.w(TAG, "desfazer: o túnel de antes não voltou") }
+            if (tunelAntigo.exists()) {
+                pasta.deleteRecursively()
+                if (!tunelAntigo.renameTo(pasta)) { inteiro = false; Log.w(TAG, "desfazer: o túnel de antes não voltou") }
+            }
             TunelTailscale.ajustar(app)   // religa o túnel (se o MCP estiver ligado), como estava
         }
         return inteiro
@@ -508,22 +522,33 @@ object BackupCompleto {
         for (chave in p.keys().asSequence().toList()) {
             if (chave in CHAVES_DO_KEYSTORE) throw IllegalArgumentException("$nome/$chave não pode vir no backup")
             val item = p.optJSONObject(chave) ?: throw IllegalArgumentException("$nome/$chave não é um objeto")
+            val t = item.optString("t")
+            if (!item.has("v") || item.isNull("v")) throw IllegalArgumentException("$nome/$chave: sem valor")
             try {
-                when (item.optString("t")) {
+                when (t) {
                     "b" -> item.getBoolean("v"); "i" -> item.getInt("v"); "l" -> item.getLong("v")
-                    "f" -> item.getDouble("v"); "s" -> item.getString("v")
-                    "ss" -> { val a = item.getJSONArray("v"); for (i in 0 until a.length()) a.getString(i) }
+                    "f" -> {
+                        val d = item.getDouble("v")
+                        if (!d.isFinite() || !d.toFloat().isFinite()) throw IllegalArgumentException("$nome/$chave: número inválido")
+                    }
+                    "s" -> if (item.opt("v") !is String) throw IllegalArgumentException("$nome/$chave: valor do tipo errado")
+                    "ss" -> {
+                        val a = item.getJSONArray("v")
+                        for (i in 0 until a.length()) {
+                            if (a.isNull(i) || a.opt(i) !is String) throw IllegalArgumentException("$nome/$chave: valor do tipo errado")
+                        }
+                    }
                     else -> throw IllegalArgumentException("$nome/$chave: tipo desconhecido")
                 }
             } catch (e: org.json.JSONException) { throw IllegalArgumentException("$nome/$chave: valor do tipo errado") }
             // Voltas do PBKDF2 do PIN (auditoria 10/11): um número absurdo deixaria cada login preso por horas, e 0 ou negativo
             // quebraria a conferência; nos dois casos o PIN do painel deixaria de funcionar até ser refeito na TV.
-            if (nome == "painel_seguro" && (chave == "pin_iteracoes" || chave == "fam_iteracoes") && item.optInt("v") !in PinSeguro.ITERACOES_ACEITAS)
+            if (nome == "painel_seguro" && (chave == "pin_iteracoes" || chave == "fam_iteracoes") && (t != "i" || item.optInt("v") !in PinSeguro.ITERACOES_ACEITAS))
                 throw IllegalArgumentException("$nome/$chave fora da faixa")
             // A chave existe nesta TV com OUTRO tipo (uma versão nova mudou Int para Long, por exemplo): gravar o tipo do
             // backup derrubaria quem lê a chave (ClassCastException) a cada abertura. Fica de fora; vale o valor padrão.
             val atual = BackupConfig.tipoDe(atuais[chave])
-            if (atual != null && atual != item.optString("t")) { avisar("$nome/$chave mudou de tipo: ficou de fora"); p.remove(chave) }
+            if (atual != null && atual != t) { avisar("$nome/$chave mudou de tipo: ficou de fora"); p.remove(chave) }
         }
         return p
     }

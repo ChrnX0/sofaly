@@ -168,13 +168,7 @@ object BackupConfig {
         return PackageMigrationRules.rewritePackage(texto, de = pacote, para = ctx.packageName)
     }
 
-    fun importar(ctx: Context, texto: String): Int {
-        if (texto.length > LIMITE_BYTES || texto.toByteArray(Charsets.UTF_8).size > LIMITE_BYTES || !ChecagensPainel.jsonRaso(texto)) {
-            throw IllegalArgumentException("arquivo grande ou aninhado demais")
-        }
-        val json = try { JSONObject(doPacoteDeHoje(ctx, texto)) } catch (e: org.json.JSONException) { throw IllegalArgumentException("não é um JSON válido") }
-        val arquivos = validar(ctx, json)
-        val anterior = exportar(ctx)
+    fun salvarAnterior(ctx: Context, anterior: String = exportar(ctx)) {
         val destAnterior = arquivoAnterior(ctx)
         destAnterior.parentFile?.mkdirs()
         val tmpAnterior = File(destAnterior.parentFile, ".backup-antes-de-restaurar.json.tmp")
@@ -191,6 +185,16 @@ object BackupConfig {
             tmpAnterior.delete()
             throw e
         }
+    }
+
+    fun importar(ctx: Context, texto: String): Int {
+        if (texto.length > LIMITE_BYTES || texto.toByteArray(Charsets.UTF_8).size > LIMITE_BYTES || !ChecagensPainel.jsonRaso(texto)) {
+            throw IllegalArgumentException("arquivo grande ou aninhado demais")
+        }
+        val json = try { JSONObject(doPacoteDeHoje(ctx, texto)) } catch (e: org.json.JSONException) { throw IllegalArgumentException("não é um JSON válido") }
+        val arquivos = validar(ctx, json)
+        val anterior = exportar(ctx)
+        salvarAnterior(ctx, anterior)
         try {
             val n = aplicar(ctx, arquivos)
             Despertador.agendar(ctx)   // os alarmes restaurados precisam ser agendados de novo

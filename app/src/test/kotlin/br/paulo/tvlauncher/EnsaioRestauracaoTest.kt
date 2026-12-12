@@ -47,4 +47,15 @@ class EnsaioRestauracaoTest {
         assertFalse(errada.ok); assertEquals("não abre com a senha guardada", errada.motivo)
         assertFalse(EnsaioRestauracao.ensaiar("{}", "senha-boa-123", pacote, permitidos, 3 * 1024 * 1024).ok)
     }
+
+    @Test fun recusaArquivoNumericoEExcessoDeBytesUtf8() {
+        assertFalse(conferir(backup(arquivos = JSONObject().put("player/favoritos.json", 1234))).ok)
+        val texto = JSONObject().put("versao", 3).put("pacote", pacote)
+            .put("preferencias", JSONObject().put("grade", JSONObject().put("a", "é".repeat(500))))
+            .put("arquivos", JSONObject()).toString()
+        val limite = texto.length + 10
+        assertTrue(texto.length <= limite)
+        assertTrue(texto.toByteArray(Charsets.UTF_8).size > limite)
+        assertFalse(EnsaioRestauracao.conferir(texto, pacote, permitidos, limite).ok)
+    }
 }
