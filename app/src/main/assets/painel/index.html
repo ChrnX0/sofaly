@@ -1276,6 +1276,33 @@
         </form>
         <p id="statusCena" class="aviso" hidden></p>
       </div>
+      <div class="cartao" id="cartaoBotoesControle">
+        <h2>Botões do controle</h2>
+        <p class="aviso">Escolher o que cada botão faz ao tocar, segurar, dar toque duplo ou triplo. Configurar pede o PIN.</p>
+        <div id="listaBotoesControle" class="lista-registro"></div>
+        <p id="botoesControleVazio" class="aviso" hidden>Nenhum botão configurado ainda.</p>
+        <div class="rotina-campo">
+          <label for="tecBotaoSelect">Botão</label>
+          <div class="cena-linha">
+            <select id="tecBotaoSelect"></select>
+            <button type="button" id="btnConfigurarTecla" class="botao-secundario">Configurar botão</button>
+          </div>
+        </div>
+        <form id="editorBotaoControle" class="form-rotina" autocomplete="off" hidden>
+          <p id="tecEscopo" class="aviso"></p>
+          <div class="rotina-campo"><label for="tecToque">Toque</label><select id="tecToque"></select></div>
+          <div class="rotina-campo"><label for="tecSegurar">Segurar</label><select id="tecSegurar"></select></div>
+          <div class="rotina-campo"><label for="tecDuplo">Toque duplo</label><select id="tecDuplo"></select></div>
+          <div class="rotina-campo"><label for="tecTriplo">Toque triplo</label><select id="tecTriplo"></select></div>
+          <div class="cena-linha">
+            <button type="submit" id="tecSalvar" class="botao-primario">Salvar</button>
+            <button type="button" id="tecLimpar" class="botao-secundario">Limpar</button>
+            <button type="button" id="tecCancelar" class="botao-secundario">Cancelar</button>
+          </div>
+          <p id="statusBotaoForm" class="aviso" hidden></p>
+        </form>
+        <p id="statusBotoesControle" class="aviso" hidden></p>
+      </div>
       <div class="cartao" id="cartaoTime">
         <h2>Meu time e lembretes</h2>
         <p class="aviso">Palavras separadas por vírgula ("Flamengo, Fórmula 1"). Todo programa do guia com uma delas no título vira lembrete: a TV avisa 2 min antes.</p>
@@ -2039,6 +2066,7 @@
   <script defer src="cuidar.js"></script>
   <script defer src="rotinas.js"></script>
   <script defer src="alarms.js"></script>
+  <script defer src="remote-keys.js"></script>
   <script defer src="connected-family.js"></script>
   <script defer src="app-choices.js"></script>
   <script defer src="ia.js"></script>

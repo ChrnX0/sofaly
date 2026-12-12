@@ -469,6 +469,20 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
                 erro(400, e.message ?: "dados inválidos")
             }
         }
+        "/api/remote-keys" -> when (req.metodo) {
+            "GET" -> return json(200, PanelRemoteKeys.state(app))
+            "POST" -> {
+                if (!sessoes.elevada(token)) return precisaPin()
+                val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+                return try {
+                    val r = PanelRemoteKeys.save(app, o)
+                    PainelArmazem.registrar(app, ip, "botão do controle salvo", "ok")
+                    json(200, r)
+                } catch (e: IllegalArgumentException) {
+                    erro(400, e.message ?: "dados inválidos")
+                }
+            }
+        }
         "/api/family-link" -> if (req.metodo == "GET") return json(200, PanelConnectedFamily.state(app))
         "/api/family-link/qr" -> if (req.metodo == "GET") return familyLinkQr()
         "/api/family-link/toggle" -> if (req.metodo == "POST") return PanelConnectedFamily.toggle(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
