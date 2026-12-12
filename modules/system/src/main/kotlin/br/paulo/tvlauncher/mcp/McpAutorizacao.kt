@@ -233,7 +233,7 @@ class McpAutorizacao(
             // ainda sem uso. Aí o par anterior morre (vira "usado" SEM tolerância: se aparecer depois, é cópia e
             // derruba a família) e sai um par novo.
             val filho = u?.filho?.let { tokens[it] }
-            if (u != null && filho != null && u.usadoEm > 0 && u.expira >= agora && u.clienteId == clienteId && agora >= u.usadoEm && agora - u.usadoEm <= TOLERANCIA_MS) {
+            if (u != null && filho != null && u.usadoEm > 0 && u.expira >= agora && u.clienteId == clienteId && agora >= u.usadoEm && ClockAge.elapsed(u.usadoEm, agora) <= TOLERANCIA_MS) {
                 tokens.values.removeAll { it.familia == u.familia }
                 usados[u.filho!!] = Usado(u.familia, filho.expira, 0L, u.clienteId, null)
                 return trocar(chave, u.familia, u.expira, u.usadoEm, u.clienteId)
