@@ -405,5 +405,18 @@ class SincronizarFilmesTest {
         assertEquals("", ent.item.titulo)
         assertEquals("", ent.status)
     }
+
+    @Test fun traktLerItensIgnoraTemporadaEEpisodioMesmoComShow() {
+        val json = """[
+            {"type":"season","season":{"number":1},"show":{"title":"Série Temporada","year":2022,"ids":{"tmdb":501}}},
+            {"type":"episode","episode":{"season":1,"number":2},"show":{"title":"Série Episódio","year":2023,"ids":{"tmdb":502}}},
+            {"type":"list","movie":{"title":"Lista","year":2020,"ids":{"tmdb":503}}},
+            {"movie":{"title":"Sem Tipo Filme","year":2021,"ids":{"tmdb":504}}},
+            {"type":"movie","movie":{"title":"Com Tipo Filme","year":2024,"ids":{"tmdb":505}}},
+            {"type":"show","show":{"title":"Com Tipo Série","year":2025,"ids":{"tmdb":506}}}
+        ]"""
+        val itens = SincronizarFilmes.traktLerItens(json)!!
+        assertEquals(listOf("Sem Tipo Filme", "Com Tipo Filme", "Com Tipo Série"), itens.map { it.titulo })
+    }
 }
 

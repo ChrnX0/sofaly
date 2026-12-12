@@ -93,10 +93,11 @@ object SincronizarFilmes {
         val a = SyncJson.lista(json, SyncEntry.serializer()) ?: return null
         return a.mapNotNull { o ->
             if (o == null) return@mapNotNull null
-            when (o.type) {
+            when (o.type?.trim()) {
                 "movie" -> lerItem(o.movie, Tipo.FILME)
                 "show" -> lerItem(o.show, Tipo.SERIE)
-                else -> o.movie?.let { lerItem(it, Tipo.FILME) } ?: o.show?.let { lerItem(it, Tipo.SERIE) }
+                null, "" -> o.movie?.let { lerItem(it, Tipo.FILME) } ?: o.show?.let { lerItem(it, Tipo.SERIE) }
+                else -> null
             }
         }
     }
