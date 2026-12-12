@@ -161,6 +161,7 @@ object PainelArquivos {
      */
     fun receber(ctx: Context, rel: String?, nome: String?, tamanho: Long, substituir: Boolean, entrada: InputStream): File {
         if (!ChecagensPainel.nomeArquivoValido(nome)) throw Erro(400, "nome de arquivo inválido")
+        if (tamanho < 0) throw Erro(400, "tamanho inválido")
         val pasta = resolver(rel)
         if (!pasta.isDirectory) throw Erro(400, "destino não é uma pasta")
         val final = File(pasta, nome!!)
@@ -177,6 +178,7 @@ object PainelArquivos {
                 while (true) {
                     val n = entrada.read(buf)
                     if (n < 0) break
+                    if (total + n > tamanho) throw IOException("chegaram mais que $tamanho bytes")
                     saida.write(buf, 0, n)
                     total += n
                 }
@@ -187,9 +189,11 @@ object PainelArquivos {
             // segundo rename trocava o arquivo do primeiro sem ninguém ter pedido "substituir". Conferir de novo e
             // renomear sob a mesma trava deixa só um ganhar; o outro recebe 409 como se tivesse chegado depois.
             synchronized(travaNomeFinal) {
-                if (final.exists() && !substituir) throw Erro(409, "já existe \"$nome\" nesta pasta")
-                if (final.exists() && !final.delete()) throw Erro(409, "não consegui substituir \"$nome\"")
-                if (!parcial.renameTo(final)) throw Erro(500, "não consegui dar o nome final ao arquivo recebido")
+                if (final.exists() && (!substituir || final.isDirectory)) throw Erro(409, "já existe \"$nome\" nesta pasta")
+                if (!parcial.renameTo(final)) {
+                    if (substituir && final.exists() && !final.delete()) throw Erro(409, "não consegui substituir \"$nome\"")
+                    if (!parcial.renameTo(final)) throw Erro(500, "não consegui dar o nome final ao arquivo recebido")
+                }
             }
         } catch (e: Exception) {
             parcial.delete()
