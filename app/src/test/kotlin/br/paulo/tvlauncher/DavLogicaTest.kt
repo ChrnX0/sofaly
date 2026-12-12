@@ -160,4 +160,20 @@ class DavLogicaTest {
         assertEquals("x\uFFFDy", DavLogica.textoXml("x\u0001y"))
         assertTrue(DavLogica.lockXml("opaquelocktoken:1", "a", false, "eu\uFFFF", 60).contains("<D:owner>eu\uFFFD</D:owner>"))
     }
+
+    @Test fun proppatchAceitaAspasSimplesESaneiaControleNoXml() {
+        val xml = "<?xml version='1.0' encoding='utf-8'?><D:propertyupdate xmlns:D='DAV:' xmlns:Z='urn:schemas-microsoft-com:'><D:set><D:prop><Z:Custom>ok</Z:Custom></D:prop></D:set></D:propertyupdate>"
+        val props = DavLogica.propsDoProppatch(xml)
+        assertEquals(listOf("urn:schemas-microsoft-com:"), props.map { it.ns })
+        val resp = DavLogica.proppatchXml("a.txt", false, listOf(DavLogica.Prop("urn:x\u0001\uFFFF", "a", "")))
+        assertTrue(resp, resp.codePoints().allMatch { DavLogica.xmlAceita(it) })
+    }
+
+    @Test fun tokenDoIfRecusaCaractereEstranho() {
+        assertEquals("opaquelocktoken:550e8400-e29b-41d4-a716-446655440000",
+            DavLogica.tokenDoIf("(<opaquelocktoken:550e8400-e29b-41d4-a716-446655440000>)"))
+        for (ruim in listOf("(<opaquelocktoken:a\tb>)", "(<opaquelocktoken:café>)", "(<opaquelocktoken:a b>)",
+            "(<opaquelocktoken:" + "a".repeat(129) + ">)", null))
+            assertNull(ruim.toString(), DavLogica.tokenDoIf(ruim))
+    }
 }
