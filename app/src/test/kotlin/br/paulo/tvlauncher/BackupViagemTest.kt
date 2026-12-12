@@ -96,4 +96,34 @@ class BackupViagemTest {
         try { BackupCompleto.importar(ctx, estragado, senha); fail("devia recusar") } catch (_: IllegalArgumentException) {}
         assertEquals("mudou depois", marca())
     }
+
+    @Test fun iptvEstragadoNoBackupEhRecusadoSemApagarContas() {
+        val fonte = br.paulo.tvlauncher.player.FonteTv("f1", "Teste", br.paulo.tvlauncher.player.FonteTv.TIPO_M3U, "http://e.invalid/a.m3u")
+        assertTrue(br.paulo.tvlauncher.player.PlayerArmazem.substituirContas(ctx, listOf(fonte)))
+        try {
+            val casos = listOf<Any>(
+                JSONObject.NULL,
+                "lixo",
+                org.json.JSONArray().put(JSONObject().put("ruim", 1)),
+            )
+            for (v in casos) {
+                val cofre = refaz { it.getJSONObject("segredos").put("iptv", v) }
+                val falha = runCatching { BackupCompleto.importar(ctx, cofre, senha) }.exceptionOrNull()
+                assertTrue("iptv=$v devia dar IllegalArgumentException, veio $falha", falha is IllegalArgumentException)
+                assertEquals(listOf("f1"), br.paulo.tvlauncher.player.PlayerArmazem.fontes(ctx).map { it.id })
+            }
+        } finally {
+            br.paulo.tvlauncher.player.PlayerArmazem.substituirContas(ctx, emptyList())
+        }
+    }
+
+    @Test fun preferenciaComumNaoObjetoEArquivoNumericoLancamIllegalArgument() {
+        val prefNaoObj = refaz { it.getJSONObject("preferencias").put("launcher", "lixo") }
+        val f1 = runCatching { BackupCompleto.importar(ctx, prefNaoObj, senha) }.exceptionOrNull()
+        assertTrue("pref não-objeto devia dar IllegalArgumentException, veio $f1", f1 is IllegalArgumentException)
+
+        val arqNum = refaz { it.getJSONObject("arquivos").put("player/favoritos.json", 1234) }
+        val f2 = runCatching { BackupCompleto.importar(ctx, arqNum, senha) }.exceptionOrNull()
+        assertTrue("arquivo numérico devia dar IllegalArgumentException, veio $f2", f2 is IllegalArgumentException)
+    }
 }
