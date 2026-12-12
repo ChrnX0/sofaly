@@ -124,8 +124,10 @@ object SyncSimkl {
             val o = a.optJSONObject(i) ?: continue
             val tipo = if (o.optString("t") == "F") Tipo.FILME else Tipo.SERIE
             val ids = lerIds(o.optJSONObject("ids")).takeIf { !it.vazio } ?: continue
-            val item = Item(tipo, ids, o.optString("n"), o.optInt("a", 0).takeIf { it > 0 })
-            simklChave(item)?.let { r[it] = EntradaSimkl(item, o.optString("s"), o.optLong("q", 0)) }
+            val titulo = if (o.isNull("n")) "" else o.optString("n")
+            val status = if (o.isNull("s")) "" else o.optString("s")
+            val item = Item(tipo, ids, titulo, o.optInt("a", 0).takeIf { it > 0 })
+            simklChave(item)?.let { r[it] = EntradaSimkl(item, status, o.optLong("q", 0)) }
         }
         return r
     }

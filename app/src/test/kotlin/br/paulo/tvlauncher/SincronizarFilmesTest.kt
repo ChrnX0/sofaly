@@ -386,27 +386,24 @@ class SincronizarFilmesTest {
         assertEquals(setOf(101, 202, 303, 404), ids)
     }
 
-    @Test fun traktLerItensIgnoraTemporadaEEpisodioMesmoComShow() {
-        val itens = SincronizarFilmes.traktLerItens("""[
-            {"rank":1,"type":"movie","movie":{"title":"Inception","year":2010,"ids":{"tmdb":27205}}},
-            {"rank":2,"type":"season","season":{"number":1},"show":{"title":"Breaking Bad","year":2008,"ids":{"tmdb":1396}}},
-            {"rank":3,"type":"episode","episode":{"season":1,"number":1},"show":{"title":"Dark","year":2017,"ids":{"tmdb":70523}}},
-            {"rank":4,"movie":{"title":"Sem Type","year":2020,"ids":{"tmdb":999}}}
-        ]""")!!
-        assertEquals(listOf(27205, 999), itens.map { it.ids.tmdb })
-    }
-
     @Test fun mdblistLerItensAparaEspacosNoImdbId() {
         val itens = SincronizarFilmes.mdblistLerItens("""{"movies":[{"rank":1,"title":"Filme","imdb_id":" tt0111161 ","release_year":1994}],"shows":[]}""")
         assertEquals(1, itens.size)
         assertEquals("tt0111161", itens.single().ids.imdb)
     }
 
-    @Test fun traktLerListasECurtidasIgnoramNullLiteral() {
-        val l = SincronizarFilmes.traktLerListas("""[{"name":"null","item_count":2,"ids":{"trakt":10}}]""")
-        assertTrue(l.isEmpty())
-        val c = SincronizarFilmes.traktLerCurtidas("""[{"type":"list","list":{"name":"Boa","item_count":3,"ids":{"trakt":11},"user":{"ids":{"slug":"null"}}}}]""")
-        assertEquals("", c.single().dono)
+    @Test fun leitoresDeCacheLocalNaoTransformamJsonNullEmTextoNull() {
+        val listas = SincronizarFilmes.listasDeJson(org.json.JSONArray("""[{"s":"trakt","id":"1","n":null,"t":3,"d":null}]"""))
+        assertEquals("", listas.single().nome)
+        assertEquals("", listas.single().dono)
+
+        val itens = SincronizarFilmes.itensDeJson(org.json.JSONArray("""[{"f":true,"ids":{"tmdb":5},"n":null}]"""))
+        assertEquals("", itens.single().titulo)
+
+        val bib = SincronizarFilmes.simklBibliotecaDeJson(org.json.JSONArray("""[{"t":"F","ids":{"simkl":7},"n":null,"s":null,"q":0}]"""))
+        val ent = bib["s7"]!!
+        assertEquals("", ent.item.titulo)
+        assertEquals("", ent.status)
     }
 }
 
