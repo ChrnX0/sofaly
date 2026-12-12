@@ -114,7 +114,7 @@ object Xtream {
     fun lerSituacao(json: String): Situacao? {
         val raiz = runCatching { JSONObject(json) }.getOrNull() ?: return null
         val u = raiz.optJSONObject("user_info") ?: return null
-        val status = u.optString("status", "")
+        val status = texto(u, "status")
         // Alguns servidores mandam número como texto ("1735689600"), outros como número, outros null.
         fun numero(chave: String): Long? = when (val v = u.opt(chave)) {
             is Number -> v.toLong()
@@ -127,13 +127,13 @@ object Xtream {
             ativa = autenticou && (status.isEmpty() || status.equals("Active", ignoreCase = true)),
             status = status,
             expiraEm = numero("exp_date")?.let(::segundosDeData),
-            telasMax = numero("max_connections")?.toInt(),
-            telasEmUso = numero("active_cons")?.toInt(),
+            telasMax = numero("max_connections")?.takeIf { it >= 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt(),
+            telasEmUso = numero("active_cons")?.takeIf { it >= 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt(),
             usuario = u.optString("username", "").let { if (it == "null") "" else it.trim() }.take(80),
             criadaEm = numero("created_at")?.let(::segundosDeData),
             teste = u.optString("is_trial", "0").trim() == "1",
             mensagem = u.optString("message", "").let { if (it == "null") "" else it.trim() }.take(200),
-            formatos = u.optJSONArray("allowed_output_formats")?.let { a -> (0 until a.length()).map { a.optString(it, "").trim() }.filter { it.isNotEmpty() } }.orEmpty(),
+            formatos = u.optJSONArray("allowed_output_formats")?.let { a -> (0 until a.length()).mapNotNull { if (a.isNull(it)) null else a.optString(it, "").trim().ifEmpty { null } } }.orEmpty(),
         )
     }
 

@@ -223,14 +223,17 @@ class McpAutorizacao(
      */
     @Synchronized fun renovar(refresh: String?, clienteId: String?): Par {
         val chave = refresh?.let { resumo(it) } ?: throw Erro("invalid_grant", "falta refresh_token")
+        val atual = tokens[chave]
+        if (atual != null && !atual.renovar) throw Erro("invalid_grant", "refresh token inválido")
         val t = tokens.remove(chave)
+        val agora = relogio()
         if (t == null) {
             val u = usados[chave]
             // Reenvio logo depois (resposta perdida): o mesmo cliente, dentro da tolerância, e o par que entregamos
             // ainda sem uso. Aí o par anterior morre (vira "usado" SEM tolerância: se aparecer depois, é cópia e
             // derruba a família) e sai um par novo.
             val filho = u?.filho?.let { tokens[it] }
-            if (u != null && filho != null && u.usadoEm > 0 && u.clienteId == clienteId && relogio() - u.usadoEm <= TOLERANCIA_MS) {
+            if (u != null && filho != null && u.usadoEm > 0 && u.expira >= agora && u.clienteId == clienteId && agora >= u.usadoEm && ClockAge.elapsed(u.usadoEm, agora) <= TOLERANCIA_MS) {
                 tokens.values.removeAll { it.familia == u.familia }
                 usados[u.filho!!] = Usado(u.familia, filho.expira, 0L, u.clienteId, null)
                 return trocar(chave, u.familia, u.expira, u.usadoEm, u.clienteId)
@@ -238,9 +241,9 @@ class McpAutorizacao(
             usados.remove(chave)?.let { v -> tokens.values.removeAll { it.familia == v.familia }; gravar() }
             throw Erro("invalid_grant", "refresh token inválido")
         }
-        if (!t.renovar || t.expira < relogio() || t.clienteId != clienteId) { gravar(); throw Erro("invalid_grant", "refresh token inválido") }
+        if (!t.renovar || t.expira < agora || t.clienteId != clienteId) { gravar(); throw Erro("invalid_grant", "refresh token inválido") }
         tokens.values.removeAll { it.familia == t.familia }   // o token de acesso antigo também sai
-        return trocar(chave, t.familia, t.expira, relogio(), t.clienteId)
+        return trocar(chave, t.familia, t.expira, agora, t.clienteId)
     }
 
     /** Emite o par novo e anota o refresh [chave] como usado, lembrando qual refresh nasceu no lugar dele. */

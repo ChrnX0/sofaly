@@ -235,4 +235,20 @@ class McpAutorizacaoTest {
         for (ruim in listOf(null, "", "localhost", "192.168.1.1", "a..b.com", "-a.com", "a.com/x", "https://a.com", "a.com:443", ".a.com", "a.123"))
             assertFalse(ruim.toString(), McpAutorizacao.hostExtraValido(ruim))
     }
+
+    @Test fun renovarComTokenDeAcessoNaoRevogaOAcesso() {
+        val a = nova(); val c = registrar(a)
+        val par = login(a, c)
+        esperaErro("invalid_grant") { a.renovar(par.acesso, c) }
+        assertTrue(a.tokenValido(par.acesso))
+    }
+
+    @Test fun toleranciaNaoValeSeRelogioVoltarParaTras() {
+        val a = nova(); val c = registrar(a)
+        val p1 = login(a, c)
+        val p2 = a.renovar(p1.renovar, c)
+        agora -= 5_000
+        esperaErro("invalid_grant") { a.renovar(p1.renovar, c) }
+        assertFalse(a.tokenValido(p2.acesso))
+    }
 }
