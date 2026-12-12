@@ -571,6 +571,7 @@ object PainelWeb {
         "/cuidar.js" to ("cuidar.js" to "text/javascript; charset=utf-8"),   // Cuidar de longe (ideias 77-79)
         "/rotinas.js" to ("rotinas.js" to "text/javascript; charset=utf-8"),   // Rotinas (horário que liga/abre/desliga)
         "/alarms.js" to ("alarms.js" to "text/javascript; charset=utf-8"),   // Despertador (alarmes completos do painel)
+        "/remote-keys.js" to ("remote-keys.js" to "text/javascript; charset=utf-8"),   // Botões do controle remoto (remapeamento completo)
         "/connected-family.js" to ("connected-family.js" to "text/javascript; charset=utf-8"),   // Família conectada (link, vídeos e TVs da família)
         "/app-choices.js" to ("app-choices.js" to "text/javascript; charset=utf-8"),   // Listas de apps da TV (ocultos, visita, Jogar, hóspede, delegar)
         "/sw.js" to ("sw.js" to "text/javascript; charset=utf-8"),   // avisos no celular (Web Push): o service worker
