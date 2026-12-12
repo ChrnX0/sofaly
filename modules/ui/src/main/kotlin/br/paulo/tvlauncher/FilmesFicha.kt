@@ -105,7 +105,7 @@ internal fun FilmesActivity.desenharFicha(f: Filme, info: FichaFilme?, manterFoc
     val direita = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(36), 0, 0, 0) }
     val topo = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     val texto = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    texto.addView(TextView(this).apply { text = Vod.nomeTela(f.nome, f.ano); textSize = Estilo.Leitura.TITULO; typeface = fonteMedia; setTextColor(papel); maxLines = 3; ellipsize = TextUtils.TruncateAt.END })
+    texto.addView(TextView(this).apply { text = Vod.nomeTela(Idioma.semMarca(f.nome), f.ano); textSize = Estilo.Leitura.TITULO; typeface = fonteMedia; setTextColor(papel); maxLines = 3; ellipsize = TextUtils.TruncateAt.END })
     val dados = listOfNotNull(
         (f.ano?.toString() ?: info?.lancamento?.take(4)?.takeIf { it.isNotEmpty() }),
         info?.duracaoMin?.let { duracaoCurta(it) },
@@ -189,16 +189,16 @@ private fun FilmesActivity.tocar(f: Filme, doComeco: Boolean) {
     val info = fichaInfo?.takeIf { ficha === f }   // o "Assistir" mora na ficha: quase sempre já carregou
     val cenas = info?.cenas.orEmpty()
     // A ficha curta vai junto, para o destaque da HOME (nota, gênero, ano, duração, sinopse; 12/11/2026).
-    val fichaHome = PlayerArmazem.FichaHome(Vod.nomeTela(f.nome, f.ano), nota = notaMostrada(f), ano = f.ano, genero = info?.genero.orEmpty(),
+    val fichaHome = PlayerArmazem.FichaHome(Vod.nomeTela(Idioma.semMarca(f.nome), f.ano), nota = notaMostrada(f), ano = f.ano, genero = info?.genero.orEmpty(),
         duracaoMin = info?.duracaoMin, sinopse = info?.sinopse.orEmpty(), chave = f.chave)
     if (paraHome) Fundo.rodar { PlayerArmazem.definirCapaHome(this, serie = false, poster = capa, cenas = cenas, ficha = fichaHome) }
-    VodActivity.abrir(this, VodActivity.TIPO_FILME, f.fonteId, f.id, f.extensao, Vod.nomeTela(f.nome, f.ano), doComeco,
+    VodActivity.abrir(this, VodActivity.TIPO_FILME, f.fonteId, f.id, f.extensao, Vod.nomeTela(Idioma.semMarca(f.nome), f.ano), doComeco,
         busca = LegendaExterna.Busca(LegendaExterna.nomeDeBusca(f.nome), f.ano,
             tmdb = f.tmdb ?: externo?.takeIf { it.first === f }?.second?.tmdb, versao = Idioma.versao(f.nome, f.grupo))) { i ->
         // Zero tela preta: abre sobre a cena do filme (ou o pôster) com o ano e o nome, não sobre o preto.
-        VodActivity.comCortina(i, cenas.firstOrNull() ?: capa.ifEmpty { null }, f.ano?.toString().orEmpty(), Vod.nomeTela(f.nome, f.ano))
+        VodActivity.comCortina(i, cenas.firstOrNull() ?: capa.ifEmpty { null }, f.ano?.toString().orEmpty(), Vod.nomeTela(Idioma.semMarca(f.nome), f.ano))
         // A outra versão (dublada/legendada) vai junto: o ▼ do player troca no mesmo ponto (18/11/2026).
-        outraVersao(f)?.let { o -> VodActivity.comOutraVersao(i, o.fonteId, o.id, o.extensao, Vod.nomeTela(o.nome, o.ano), Idioma.versaoComPar(o.nome, o.grupo, f.nome, f.grupo)) } ?: i
+        outraVersao(f)?.let { o -> VodActivity.comOutraVersao(i, o.fonteId, o.id, o.extensao, Vod.nomeTela(Idioma.semMarca(o.nome), o.ano), Idioma.versaoComPar(o.nome, o.grupo, f.nome, f.grupo)) } ?: i
     }
 }
 
