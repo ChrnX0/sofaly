@@ -355,7 +355,7 @@ object PlayerArmazem {
      * Ficha gravada por uma versão antiga ou por outro caminho guarda o título com o ano; a regra vale na leitura, para
      * cobrir também o que já está no disco. Só tira o ano que é o próprio [FichaHome.ano] (ver [Vod.nomeTela]).
      */
-    fun fichaSemAnoNoTitulo(f: FichaHome): FichaHome = f.copy(titulo = Vod.nomeTela(f.titulo, f.ano).ifEmpty { f.titulo })
+    fun fichaSemAnoNoTitulo(f: FichaHome): FichaHome = f.copy(titulo = Vod.nomeTela(Idioma.semMarca(f.titulo), f.ano).ifEmpty { f.titulo })
 
     fun capaHome(ctx: Context, serie: Boolean): CapaHome = runCatching {
         val o = JSONObject(lerArquivo(ctx, "capas_home.json") ?: "{}").optJSONObject(if (serie) "serie" else "filme")
