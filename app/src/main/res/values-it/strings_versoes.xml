@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="novidades">
+        <item>App del telefono: chiede la fotocamera prima di aprire il lettore QR; se rifiuti, propone Riprova o le impostazioni del telefono nella sua lingua</item>
+        <item>Aiuta altre case: «Vedi cosa parte oggi» mostra ogni indirizzo del server come si legge, senza barre rovesciate</item>
+        <item>Pannello: spegnere il microfono o la fotocamera del telefono toglie anche l’avviso «Microfono attivo» o «Dal vivo sulla TV»</item>
+        <item>Qualità dell’aria: «Pericolosa» appare in rosso di allerta</item>
+        <item>Canale di prova: gli aggiornamenti arrivano a parti, la TV scarica meno e la schermata Home libera memoria grafica mentre un’altra app è aperta o lo schermo è spento</item>
+        <item>AdGuard DNS: nel pannello (Router), incolla la tua chiave AdGuard e la TV riceve un server proprio «Sofaly · nome TV», DNS privato e controllo genitori (ora della nanna, servizi bloccati, YouTube e ricerca sicuri); le ultime 24 ore appaiono nel pannello e in Diagnostica</item>
+        <item>Automazioni: ogni evento mostra il valore sotto il nome e le schede delle impostazioni sfumano sul bordo</item>
+        <item>App del telefono: una TV offline mostra un avviso chiaro nell’app anziché la pagina d’errore del browser</item>
+        <item>Assistente: quando un’azione è bloccata, rimanda a Sistema › Avanzate › Conferme</item>
+        <item>Film: la scheda del film ha «Rimuovi da Continua a guardare», e l’assistente può rimuovere un titolo anche per nome; il film rimosso lascia anche il primo piano nella Home</item>
+        <item>Le Impostazioni si aprono subito sulla scheda richiesta; schede, Home e Giochi non tagliano più il testo</item>
+        <item>I nomi non si spezzano più a metà parola; personaggio e dettagli nel Cast compaiono per intero</item>
+        <item>Schermata Home: la fila che sale non sembra più scorrere sotto il riepilogo</item>
+        <item>Giochi e Ascolta usano lo stesso grafite delle altre schermate</item>
+        <item>Filtro notturno: a TV spenta lo strato ambrato sparisce e libera memoria; torna appena si accende lo schermo</item>
+        <item>Temi: scegli l’aspetto dell’intero sistema in Regolazione fine › Tema. Il nuovo Vetro colorato è predefinito (riquadri di vetro, ogni icona col proprio colore); ci sono anche Accogliente, Riquadri e Vetro. Vale per TV, Impostazioni, pannello web e telefono</item>
+        <item>Impostazioni: le schede mostrano il nome intero senza spezzare la parola; senza spazio nascondono l’icona</item>
+        <item>AdGuard DNS: il controllo genitori vale tutto il giorno; l’ora della nanna resta sulla TV</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Fotocamera del telefono</item>
+        <item>Indirizzi</item>
+        <item>Microfono del pannello</item>
+        <item>Sottotitoli e impostazioni</item>
+        <item>AdGuard DNS</item>
+        <item>Rimuovi da Continua</item>
+        <item>Filtro notturno</item>
+        <item>Tema</item>
+        <item>Schede di Sistema</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Nell’app del telefono tocca Leggi il QR della TV e rispondi Non consentire alla richiesta della fotocamera: l’app propone Riprova nella lingua del telefono?</item>
+        <item>Apri Aiuta altre case › Vedi cosa parte oggi: gli indirizzi si leggono come https://api.sofaly.tv/v1/… senza barre rovesciate?</item>
+        <item>Nel pannello sul telefono attiva e poi disattiva il microfono: sparisce l’avviso «Microfono attivo»?</item>
+        <item>Con un film aperto attiva i sottotitoli, cambia il ritardo dei sottotitoli e un’opzione del lettore nelle Impostazioni; riapri il film: sono rimasti entrambi?</item>
+        <item>Nel pannello apri Router › AdGuard DNS, incolla la chiave e tocca Collega la TV ad AdGuard: Impostazioni › Rete › DNS privato mostra «AdGuard (personale)» e Diagnostica mostra la riga AdGuard?</item>
+        <item>In Film › Continua a guardare apri la scheda di un film e tocca Rimuovi da Continua a guardare: sparisce dalla fila Continua e dal primo piano Film in Home?</item>
+        <item>Di sera con il filtro notturno attivo spegni e riaccendi la TV: torna subito la tinta ambrata?</item>
+        <item>La Home e le Impostazioni sono in Vetro colorato (riquadri di vetro, ogni icona di colore diverso)? Cambiare tema in Regolazione fine › Tema cambia subito tutto?</item>
+        <item>In Impostazioni › Sistema, le schede Sistema, Aiuto e Avanzate mostrano il nome intero senza dividere la parola?</item>
+    </string-array>
+</resources>

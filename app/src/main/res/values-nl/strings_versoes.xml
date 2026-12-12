@@ -12,4 +12,46 @@
     <string name="ver_nao">Nee</string>
     <string name="ver_respondido_sim">geantwoord “ja”</string>
     <string name="ver_respondido_nao">geantwoord “nee”</string>
+    <string-array name="novidades">
+        <item>Telefoonapp: vraagt om de camera voordat de QR-lezer opent; bij weigering biedt hij Opnieuw proberen of de telefooninstellingen in de taal van het toestel</item>
+        <item>Andere huishoudens helpen: “Zie wat er vandaag meegaat” toont elk serveradres zoals je het leest, zonder backslashes</item>
+        <item>Paneel: microfoon of camera op de telefoon uitschakelen verwijdert ook de melding “Microfoon aan” of “Live op tv”</item>
+        <item>Luchtkwaliteit: “Gevaarlijk” verschijnt in waarschuwingsrood</item>
+        <item>Testkanaal: updates komen in delen zodat de tv minder downloadt, en het startscherm maakt grafisch geheugen vrij terwijl een andere app openstaat of het scherm uit is</item>
+        <item>AdGuard DNS: plak je AdGuard-sleutel in het paneel (Router) en de tv krijgt een eigen server “Sofaly · tv-naam”, privé-DNS en ouderlijk toezicht (bedtijd, geblokkeerde diensten, veilige YouTube en zoekopdrachten); de laatste 24 uur staan in het paneel en Diagnostiek</item>
+        <item>Automatiseringen: elke gebeurtenis toont zijn waarde onder de naam en instellingentabbladen vervagen aan de rand</item>
+        <item>Telefoonapp: een offline tv toont een duidelijke melding in de app in plaats van een foutpagina in de browser</item>
+        <item>Assistent: als een actie wordt geblokkeerd, verwijst hij naar Systeem › Geavanceerd › Bevestigingen</item>
+        <item>Films: op de filmpagina staat nu “Verwijderen uit Verder kijken”, en de assistent verwijdert ook een titel op naam; een verwijderde film verdwijnt ook uit de uitgelichte rij op het startscherm</item>
+        <item>Instellingen opent meteen op het gevraagde tabblad; tabbladen, Start en Games knippen geen tekst meer af</item>
+        <item>Namen breken niet meer midden in een woord af; personage en details bij Cast staan er volledig op</item>
+        <item>Startscherm: de omhoog schuivende rij lijkt niet meer onder de samenvatting te schuiven</item>
+        <item>Games en Luisteren gebruiken hetzelfde grafiet als de andere schermen</item>
+        <item>Nachtfilter: als de tv uit staat verdwijnt de amberlaag en komt geheugen vrij; zodra het scherm aangaat keert hij direct terug</item>
+        <item>Thema’s: kies het uiterlijk van het hele systeem onder Fijnafstemming › Thema. Het nieuwe Gekleurd glas is standaard (glazen vakjes, elk pictogram in een eigen kleur); Gezellig, Tegels en Glas zijn er ook. Dit geldt voor tv, Instellingen, webpaneel en telefoon</item>
+        <item>Instellingen: tabbladen tonen hun volledige naam zonder een woord af te breken; bij gebrek aan ruimte verbergen ze het pictogram</item>
+        <item>AdGuard DNS: ouderlijk toezicht geldt de hele dag; bedtijd blijft op de tv</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Telefooncamera</item>
+        <item>Adressen</item>
+        <item>Paneelmicrofoon</item>
+        <item>Ondertitels en instellingen</item>
+        <item>AdGuard DNS</item>
+        <item>Verwijderen uit Verder kijken</item>
+        <item>Nachtfilter</item>
+        <item>Thema</item>
+        <item>Systeemtabbladen</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Tik in de telefoonapp op QR-code van de tv lezen en kies Niet toestaan bij de cameravraag: biedt de app Opnieuw proberen in de taal van de telefoon?</item>
+        <item>Open Andere huishoudens helpen › Zie wat er vandaag meegaat: zien de adressen eruit als https://api.sofaly.tv/v1/… zonder backslashes?</item>
+        <item>Zet in het paneel op de telefoon de microfoon aan en daarna weer uit: verdwijnt de melding “Microfoon aan”?</item>
+        <item>Zet bij een geopende film de ondertitels aan, pas de vertraging aan en wijzig een spelerinstelling bij Instellingen; open de film opnieuw: bleef allebei bewaard?</item>
+        <item>Open in het paneel Router › AdGuard DNS, plak de sleutel en tik op Tv met AdGuard verbinden: toont Instellingen › Netwerk › Privé-DNS “AdGuard (persoonlijk)” en Diagnostiek de AdGuard-regel?</item>
+        <item>Open bij Films › Verder kijken een filmpagina en tik op Verwijderen uit Verder kijken: verdwijnt hij uit de rij Verder kijken en de Film-uitlichting op het startscherm?</item>
+        <item>Zet ’s avonds met het nachtfilter aan de tv uit en weer aan: komt de ambertint meteen terug?</item>
+        <item>Staan het startscherm en Instellingen in Gekleurd glas (glazen vakjes, elk pictogram in een andere kleur)? Verandert het wijzigen van het thema onder Fijnafstemming › Thema alles meteen?</item>
+        <item>Tonen bij Instellingen › Systeem de tabbladen Systeem, Help en Geavanceerd hun volledige naam zonder het woord te breken?</item>
+    </string-array>
 </resources>

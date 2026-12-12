@@ -35,9 +35,9 @@
     <string name="browser_send_phone_msg">Rett kameraet på telefonen mot koden for å åpne %1$s der.</string>
     <string name="browser_send_phone_none">Åpne en nettside først</string>
     <string name="browser_send_phone_long">Adressen er for lang for en kode</string>
-    <string name="browser_tabs">Tabs (%1$d)</string>
-    <string name="browser_tabs_title">Tabs</string>
-    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs">Faner (%1$d)</string>
+    <string name="browser_tabs_title">Faner</string>
+    <string name="browser_tabs_new">Ny fane</string>
     <string name="browser_tabs_close">Lukk fane</string>
     <string name="browser_tabs_max">Opptil %1$d faner. Lukk én for å åpne en annen.</string>
     <string name="browser_text_size">Tekststørrelse %1$d %%</string>

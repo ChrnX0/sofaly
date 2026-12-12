@@ -35,9 +35,9 @@
     <string name="browser_send_phone_msg">Στρέψτε την κάμερα του κινητού στον κωδικό για να ανοίξει εκεί το %1$s.</string>
     <string name="browser_send_phone_none">Ανοίξτε πρώτα μια ιστοσελίδα</string>
     <string name="browser_send_phone_long">Η διεύθυνση είναι πολύ μεγάλη για κωδικό</string>
-    <string name="browser_tabs">Tabs (%1$d)</string>
-    <string name="browser_tabs_title">Tabs</string>
-    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs">Καρτέλες (%1$d)</string>
+    <string name="browser_tabs_title">Καρτέλες</string>
+    <string name="browser_tabs_new">Νέα καρτέλα</string>
     <string name="browser_tabs_close">Κλείσιμο καρτέλας</string>
     <string name="browser_tabs_max">Έως %1$d καρτέλες. Κλείστε μία για να ανοίξετε άλλη.</string>
     <string name="browser_text_size">Μέγεθος γραμμάτων %1$d%%</string>

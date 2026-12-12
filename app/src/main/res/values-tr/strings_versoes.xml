@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="novidades">
+        <item>Telefon uygulaması: QR okuyucuyu açmadan önce kamera izni ister; reddederseniz cihazın dilinde Yeniden dene veya telefon ayarları seçeneğini sunar</item>
+        <item>Diğer evlere yardım et: “Bugün ne gidiyor” bölümünde her sunucu adresi ters eğik çizgisiz, okunduğu gibi görünür</item>
+        <item>Panel: telefon mikrofonunu veya kamerasını kapatmak “Mikrofon açık” ya da “TV’de canlı” uyarısını da kaldırır</item>
+        <item>Hava kalitesi: “Tehlikeli” seviyesi uyarı kırmızısıyla gösterilir</item>
+        <item>Test kanalı: güncellemeler parça parça gelir, TV daha az indirir ve başka bir uygulama açıkken ya da ekran kapalıyken ana ekran grafik belleğini boşaltır</item>
+        <item>AdGuard DNS: panelde (Yönlendirici) AdGuard anahtarınızı yapıştırın; TV kendi “Sofaly · TV adı” sunucusuna, özel DNS’e ve ebeveyn denetimlerine (uyku saati, engellenen hizmetler, güvenli YouTube ve arama) kavuşur; son 24 saat panelde ve Tanılama’da görünür</item>
+        <item>Otomasyonlar: her olay değerini adın altında gösterir ve ayar sekmeleri kenarda soluklaşır</item>
+        <item>Telefon uygulaması: çevrimdışı bir TV, tarayıcı hata sayfası yerine uygulama içinde net bir uyarı gösterir</item>
+        <item>Asistan: bir işlem engellendiğinde Sistem › Gelişmiş › Onaylar bölümüne yönlendirir</item>
+        <item>Filmler: film sayfasına “İzlemeye devam et’ten kaldır” eklendi ve asistan da adıyla bir içeriği kaldırabiliyor; kaldırılan film ana ekran öne çıkanından da çıkar</item>
+        <item>Ayarlar doğrudan istenen sekmede açılır; sekmeler, Ana ekran ve Oyunlar artık metni kesmez</item>
+        <item>Adlar artık kelimenin ortasından bölünmez; Oyuncular kısmındaki karakter ve ayrıntılar tam görünür</item>
+        <item>Ana ekran: yukarı kayan satır artık özetin altına kayıyor gibi görünmez</item>
+        <item>Oyunlar ve Dinle diğer ekranlarla aynı grafit tonunu kullanır</item>
+        <item>Gece filtresi: TV kapalıyken kehribar katman kalkar ve belleği boşaltır; ekran açılır açılmaz geri gelir</item>
+        <item>Temalar: İnce ayar › Tema bölümünden tüm sistemin görünümünü seçin. Yeni Renkli cam varsayılandır (cam kutular, her simge kendi renginde); Sıcak, Kareler ve Cam da mevcuttur. TV, Ayarlar, web paneli ve telefonda geçerlidir</item>
+        <item>Ayarlar: sekmeler kelimeleri bölmeden tam adını gösterir; yer daraldığında simgeyi gizler</item>
+        <item>AdGuard DNS: ebeveyn denetimleri tüm gün geçerlidir; uyku saati yalnızca TV’de kalır</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Telefon kamerası</item>
+        <item>Adresler</item>
+        <item>Panel mikrofonu</item>
+        <item>Altyazı ve ayarlar</item>
+        <item>AdGuard DNS</item>
+        <item>Devam et’ten kaldır</item>
+        <item>Gece filtresi</item>
+        <item>Tema</item>
+        <item>Sistem sekmeleri</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Telefon uygulamasında TV’nin QR kodunu oku seçeneğine dokunun ve kamera sorusuna İzin verme deyin: uygulama telefonun dilinde Yeniden dene sunuyor mu?</item>
+        <item>Diğer evlere yardım et › Bugün ne gidiyor bölümünü açın: adresler ters eğik çizgi olmadan https://api.sofaly.tv/v1/… gibi görünüyor mu?</item>
+        <item>Telefondaki panelde mikrofonu açıp sonra kapatın: “Mikrofon açık” uyarısı gidiyor mu?</item>
+        <item>Bir film açıkken altyazıyı açın, altyazı gecikmesini ve Ayarlar’dan bir oynatıcı ayarını değiştirin; filmi yeniden açın: ikisi de kalıcı oldu mu?</item>
+        <item>Panelde Yönlendirici › AdGuard DNS’i açın, anahtarı yapıştırın ve TV’yi AdGuard’a bağla’ya dokunun: Ayarlar › Ağ › Özel DNS “AdGuard (kişisel)” ve Tanılama da AdGuard satırını gösteriyor mu?</item>
+        <item>Filmler › İzlemeye devam et bölümünde bir film sayfası açıp İzlemeye devam et’ten kaldır’a dokunun: hem İzlemeye devam et satırından hem ana ekrandaki Filmler öne çıkanından çıkıyor mu?</item>
+        <item>Geceleyin gece filtresi açıkken TV’yi kapatıp yeniden açın: kehribar tonu hemen geri geliyor mu?</item>
+        <item>Ana ekran ve Ayarlar Renkli cam görünümünde mi (cam kutular, her simge farklı renkte)? İnce ayar › Tema’dan tema değiştirmek her şeyi hemen değiştiriyor mu?</item>
+        <item>Ayarlar › Sistem altında Sistem, Yardım ve Gelişmiş sekmeleri kelimeleri bölmeden tam adlarını gösteriyor mu?</item>
+    </string-array>
+</resources>
