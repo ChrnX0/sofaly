@@ -123,13 +123,22 @@ object BackupConfig {
                 val item = prefs.optJSONObject(chave) ?: throw IllegalArgumentException("$nome/$chave não é um objeto")
                 val t = item.optString("t")
                 if (t !in setOf("b", "i", "l", "f", "s", "ss")) throw IllegalArgumentException("$nome/$chave: tipo '$t' desconhecido")
-                if (!item.has("v")) throw IllegalArgumentException("$nome/$chave: sem valor")
+                if (!item.has("v") || item.isNull("v")) throw IllegalArgumentException("$nome/$chave: sem valor")
                 // Confere que o valor é do tipo dito (getX lança JSONException se não for).
                 try {
                     when (t) {
                         "b" -> item.getBoolean("v"); "i" -> item.getInt("v"); "l" -> item.getLong("v")
-                        "f" -> item.getDouble("v"); "s" -> item.getString("v")
-                        "ss" -> { val a = item.getJSONArray("v"); for (i in 0 until a.length()) a.getString(i) }
+                        "f" -> {
+                            val d = item.getDouble("v")
+                            if (!d.isFinite() || !d.toFloat().isFinite()) throw IllegalArgumentException("$nome/$chave: número inválido")
+                        }
+                        "s" -> if (item.opt("v") !is String) throw IllegalArgumentException("$nome/$chave: o valor não é do tipo '$t'")
+                        "ss" -> {
+                            val a = item.getJSONArray("v")
+                            for (i in 0 until a.length()) {
+                                if (a.isNull(i) || a.opt(i) !is String) throw IllegalArgumentException("$nome/$chave: o valor não é do tipo '$t'")
+                            }
+                        }
                     }
                 } catch (e: org.json.JSONException) {
                     throw IllegalArgumentException("$nome/$chave: o valor não é do tipo '$t'")
@@ -160,11 +169,28 @@ object BackupConfig {
     }
 
     fun importar(ctx: Context, texto: String): Int {
-        if (texto.length > LIMITE_BYTES || !ChecagensPainel.jsonRaso(texto)) throw IllegalArgumentException("arquivo grande ou aninhado demais")
+        if (texto.length > LIMITE_BYTES || texto.toByteArray(Charsets.UTF_8).size > LIMITE_BYTES || !ChecagensPainel.jsonRaso(texto)) {
+            throw IllegalArgumentException("arquivo grande ou aninhado demais")
+        }
         val json = try { JSONObject(doPacoteDeHoje(ctx, texto)) } catch (e: org.json.JSONException) { throw IllegalArgumentException("não é um JSON válido") }
         val arquivos = validar(ctx, json)
         val anterior = exportar(ctx)
-        arquivoAnterior(ctx).writeText(anterior)   // o estado de agora, para desfazer
+        val destAnterior = arquivoAnterior(ctx)
+        destAnterior.parentFile?.mkdirs()
+        val tmpAnterior = File(destAnterior.parentFile, ".backup-antes-de-restaurar.json.tmp")
+        try {
+            java.io.FileOutputStream(tmpAnterior).use { os ->
+                os.write(anterior.toByteArray(Charsets.UTF_8))
+                os.fd.sync()
+            }
+            if (!tmpAnterior.renameTo(destAnterior)) {
+                tmpAnterior.delete()
+                destAnterior.writeText(anterior)
+            }
+        } catch (e: Exception) {
+            tmpAnterior.delete()
+            throw e
+        }
         try {
             val n = aplicar(ctx, arquivos)
             Despertador.agendar(ctx)   // os alarmes restaurados precisam ser agendados de novo
