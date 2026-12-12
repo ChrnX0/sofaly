@@ -444,6 +444,31 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             "POST" -> return rotinasSalvar(req, token, ip)
         }
         "/api/routines/delete" -> if (req.metodo == "POST") return rotinasApagar(req, token, ip)
+        "/api/alarms" -> when (req.metodo) {
+            "GET" -> return json(200, PanelAlarms.state(app))
+            "POST" -> {
+                if (!sessoes.elevada(token)) return precisaPin()
+                val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+                return try {
+                    val r = PanelAlarms.save(app, o)
+                    PainelArmazem.registrar(app, ip, "alarme salvo", "ok")
+                    json(200, r)
+                } catch (e: IllegalArgumentException) {
+                    erro(400, e.message ?: "dados inválidos")
+                }
+            }
+        }
+        "/api/alarms/delete" -> if (req.metodo == "POST") {
+            if (!sessoes.elevada(token)) return precisaPin()
+            val o = corpoJson(req) ?: return erro(400, "JSON inválido")
+            return try {
+                val r = PanelAlarms.delete(app, o)
+                PainelArmazem.registrar(app, ip, "alarme apagado", "ok")
+                json(200, r)
+            } catch (e: IllegalArgumentException) {
+                erro(400, e.message ?: "dados inválidos")
+            }
+        }
         "/api/family-link" -> if (req.metodo == "GET") return json(200, PanelConnectedFamily.state(app))
         "/api/family-link/qr" -> if (req.metodo == "GET") return familyLinkQr()
         "/api/family-link/toggle" -> if (req.metodo == "POST") return PanelConnectedFamily.toggle(app, corpoJson(req), sessoes.elevada(token), ip).let { json(it.first, it.second) }
