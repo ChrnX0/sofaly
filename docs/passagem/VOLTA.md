@@ -1,6 +1,6 @@
 # Passagem de volta (Antigravity -> Claude)
 
-> Preenchido em 12/12/2026 (~01:00Z / 11/12 22:00 BRT), antes do retorno do Claude (segunda 14/12, 16h BRT).
+> Preenchido em 12/12/2026 (~12:00Z / 09:00 BRT), antes do retorno do Claude (segunda 14/12, 16h BRT).
 
 ## Mesclado
 
@@ -22,6 +22,10 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI do 
 14. **#2104** (`89c3df5`) — Traduções que faltavam (`novidades`, `roteiro_titulos`, `roteiro_perguntas`, `browser_tabs*`) nas 26 línguas; tetos de `traducoes-faltando.txt` zerados.
 15. **#2105** (`5053111`) — Painel: Despertador (`PanelAlarms.kt`, `/api/alarms*`, `alarms.js`, `PanelAlarmsTest`). A tela da TV foi mantida.
 16. **#2106** (`02298a1`) — Painel: Botões do controle na aba Casa (`PanelRemoteKeys.kt`, `/api/remote-keys`, `remote-keys.js`, `PanelRemoteKeysTest`). A tela da TV foi mantida.
+17. **#2107** (`b960c8b`) — Passagem de volta: registro de `#2101`–`#2106`.
+18. **#2108** (`c17c976`) — Backup completo (`BackupCompleto.kt`, `BackupConfig.kt`, `EnsaioRestauracao.kt`): `conferirTipos` estrito (inclui tipo inteiro em `pin_iteracoes`/`fam_iteracoes`), `IllegalArgumentException` em pref comum malformada, recusa de `segredos.iptv` nulo/corrompido sem apagar contas, Base64 só de `String`, limite em bytes UTF-8, `BackupConfig.salvarAnterior` atômico e `inteiro = false` no `desfazer` se a pasta do túnel não voltar.
+19. **#2109** (`dd63022`) — Unidade de rede WebDAV e MTP (`DavLogica.kt`, `PanelDavWrite.kt`, `MtpLoja.kt`): `DavLogica.tokenDoIf` ASCII seguro no LOCK, XML 1.0 saneado e `xmlns` com aspas simples no PROPPATCH, proteção contra corrida de diretório no PUT, COPY `Depth: 0` sem soma recursiva e filtro de links simbólicos no `MtpLoja.listar`.
+20. **#2110** (`fe2f68c`) — Legendas, Xtream e MCP (`LegendaExterna.kt`, `PlayerXtream.kt`, `McpAutorizacao.kt`): validação via `URI` em `redirecionamentoSeguro` bloqueando userinfo `@`/`//`/`\`, `status: null` e `allowed_output_formats` com `null` + limite de overflow em `Xtream.lerSituacao`, e proteção de access token + relógio atrasado/expirado (`ClockAge.elapsed`) em `McpAutorizacao.renovar`.
 
 ## Deixado aberto
 
@@ -42,6 +46,12 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI do 
     - `#2098`: `PlayerArmazemCacaTest` (4/4 falharam antes, 4/4 verdes depois) + `ArmazemSemSobrescreverTest` + `TrocaEnderecoTest`.
     - `#2099`: `SincronizarFilmesTest` + `ServicosFilmesTest` (4/4 novos testes falharam antes, 4/4 verdes depois) + `SyncJsonTest` (>5000 variações) + `ServiceAuthJsonTest`.
   - CI completa + `merge-gate.yml` verde em ambos.
+- **Caça a defeitos (`#2108`–`#2110`)**:
+  - Todos os 14 testes novos foram rodados **antes** das correções para comprovar as falhas exatas e **depois** das correções para comprovar passagem:
+    - `#2108`: 6 testes novos em `BackupCompletoTiposTest`, `BackupViagemTest` e `EnsaioRestauracaoTest` (21 rodados: 6 falharam antes, todos verdes depois junto com `BackupAcessoTest`, `BackupConfigCacaTest`, `AuditoriaTempoTest` e `CofreBackupTest`).
+    - `#2109`: 4 testes novos em `DavLogicaTest`, `DavServidorTest` e `MtpIpTest` (70 rodados: 4 falharam antes, todos verdes depois junto com `MtpPermitirFluxoTest`).
+    - `#2110`: 4 testes novos em `LegendaExternaTest`, `PlayerBaseTest` e `McpAutorizacaoTest` (54 rodados: 4 falharam antes, todos verdes depois junto com `XtreamExtrasTest`, `ContaIptvTest`, `FormatoAoVivoTest` e `ClockAgeTest`).
+  - CI completa + `merge-gate.yml` verde em cada PR.
 
 ## Achados e decisões que dependem do Paulo
 
@@ -57,8 +67,8 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI do 
 - **Tarefa 4 — TV da Sala (instalar build de teste da `main` com `#2089`, reiniciar no mudo e medir segundos até a 1ª fala)**: **não verifiquei** — a VM remota não tem acesso à rede local e o MCP do Sofaly não estava carregado nesta sessão.
 - **Testes em TV física**: não verifiquei `#2095` (Tailscale real e vídeos reais), `#2096` (pendrive físico real e cópia SMB real), `#2097` (Device Owner ativo em TV física), `#2098` (processo `:player` real) nem `#2099` (contas reais de Trakt, Simkl e MDBList).
 - **Traduções nas 26 línguas**: conferidas por `PainelI18nTest` e pelo `navegador` da CI nas 27 línguas, mas **não verifiquei** com falantes nativos.
-
-- Não verifiquei: despertador tocando de verdade em espera (AlarmManager), gestos dos botões com controle físico (Bluetooth/IR), permissão de armazenamento, MediaScanner e disco cheio reais.
+- Não verifiquei (`#2105`–`#2106`): despertador tocando de verdade em espera (AlarmManager), gestos dos botões com controle físico (Bluetooth/IR), permissão de armazenamento, MediaScanner e disco cheio reais.
+- Não verifiquei (`#2108`–`#2110`): restauração com disco cheio ou Android Keystore real na TV (`#2108`), clientes WebDAV/MTP reais como Windows Explorer, Finder ou `gphoto2` (`#2109`), nem API real do OpenSubtitles, painel Xtream real e túnel OAuth real na TV (`#2110`).
 
 ## Estado da Sala
 
