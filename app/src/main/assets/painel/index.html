@@ -1221,6 +1221,30 @@
         </form>
         <p id="statusRotinas" class="aviso" hidden></p>
       </div>
+      <div class="cartao" id="cartaoAlarmes">
+        <h2>Despertador</h2>
+        <p class="aviso">Acorda você na TV com subida lenta de volume, fala de bom dia e cena opcional. Criar, mudar e apagar pedem o PIN.</p>
+        <div id="listaAlarmes" class="lista-registro"></div>
+        <p id="alarmesVazio" class="aviso" hidden>Nenhum alarme ainda.</p>
+        <button type="button" id="btnNovoAlarme" class="botao-secundario">Novo alarme</button>
+        <form id="editorAlarme" class="form-rotina" autocomplete="off" hidden>
+          <div class="rotina-campo"><label for="almHora">Hora</label><input id="almHora" type="time" required></div>
+          <div class="rotina-campo"><label for="almNome">Nome</label><input id="almNome" type="text" maxlength="40" placeholder="Ex.: Acordar" aria-label="Nome do alarme"></div>
+          <div class="rotina-campo"><span class="rotulo-campo" id="almDiasRotulo">Dias</span>
+            <div id="almDias" class="rotina-chips" role="group" aria-labelledby="almDiasRotulo"></div>
+            <div id="almAtalhosDias" class="rotina-chips"></div></div>
+          <div class="rotina-campo"><label for="almSom">Som</label><select id="almSom"></select></div>
+          <div class="rotina-campo"><label for="almRampa">Subida do volume</label><select id="almRampa"></select></div>
+          <label class="rotina-ativa"><input id="almBomDia" type="checkbox" checked> Falar bom dia e previsão ao parar</label>
+          <div class="rotina-campo"><label for="almCena">Cena ao parar</label><select id="almCena"></select></div>
+          <div class="cena-linha">
+            <button type="submit" id="almSalvar" class="botao-primario">Salvar</button>
+            <button type="button" id="almCancelar" class="botao-secundario">Cancelar</button>
+          </div>
+          <p id="statusAlarmeForm" class="aviso" hidden></p>
+        </form>
+        <p id="statusAlarmes" class="aviso" hidden></p>
+      </div>
       <div class="cartao" id="cartaoCenas">
         <h2>Cenas por link</h2>
         <p class="aviso">Uma cena junta várias ações. Cada uma ganha um link secreto para os Atalhos do iPhone ou o Home Assistant (POST).
@@ -2014,6 +2038,7 @@
   <script defer src="ideias.js"></script>
   <script defer src="cuidar.js"></script>
   <script defer src="rotinas.js"></script>
+  <script defer src="alarms.js"></script>
   <script defer src="connected-family.js"></script>
   <script defer src="app-choices.js"></script>
   <script defer src="ia.js"></script>
