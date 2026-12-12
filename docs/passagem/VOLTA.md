@@ -15,6 +15,13 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI do 
 7. **#2097** (`8ed9eea`) — Painel: listas de apps da TV (os 5 modos de Apps de escolha) (`PanelAppChoices.kt` em `/api/app-choices*`, `app-choices.js`, `#cartaoAppsEscolha` na aba Apps cobrindo `hidden`, `visit`, `games`, `guest` e `delegate`, 26 `i18n-*.js`, `PanelAppChoicesTest.kt`). Nenhuma tela da TV foi removida.
 8. **#2098** (`73ce3ad`) — PlayerArmazem: trava em `capas_home` e contas, temporário único no último canal e corte seguro (`PlayerArmazem.kt` + `PlayerArmazemCacaTest.kt` com 4 testes que falhavam antes da correção).
 9. **#2099** (`f36ab7f`) — SincronizarFilmes e ServicosFilmes: `simkl_id`, trim no MDBList e null em JSON local (`SyncSimkl.kt`, `SincronizarFilmes.kt`, `ServicosFilmes.kt` + 4 novos testes em `SincronizarFilmesTest.kt` e `ServicosFilmesTest.kt` que falhavam antes da correção).
+10. **#2100** — Passagem de volta inicial (este arquivo).
+11. **#2101** (`17dbea9`) — Nome da tela de filmes/séries sem marca de idioma (`Idioma.semMarca` antes de `Vod.nomeTela`; `TituloSemAnoComMarcaTest`).
+12. **#2102** (`f256064`) — `SincronizarFilmes.traktLerItens` rejeita `type` explícito que não seja `movie`/`show` (temporada/episódio com `show` não vira série). Contrato do `SyncJsonTest` (`Antigo`) atualizado; teste novo falhava antes e passa depois.
+13. **#2103** (`466cdc8`) — `PainelArquivos.receber` (tamanho negativo, leitura além do declarado, diretório criado durante o envio, troca por rename) e `BackupConfig.validar/importar` (tipos errados, números não finitos, limite em bytes UTF-8, escrita atômica). 6 testes novos falhavam antes e passam depois.
+14. **#2104** (`89c3df5`) — Traduções que faltavam (`novidades`, `roteiro_titulos`, `roteiro_perguntas`, `browser_tabs*`) nas 26 línguas; tetos de `traducoes-faltando.txt` zerados.
+15. **#2105** (`5053111`) — Painel: Despertador (`PanelAlarms.kt`, `/api/alarms*`, `alarms.js`, `PanelAlarmsTest`). A tela da TV foi mantida.
+16. **#2106** (`02298a1`) — Painel: Botões do controle na aba Casa (`PanelRemoteKeys.kt`, `/api/remote-keys`, `remote-keys.js`, `PanelRemoteKeysTest`). A tela da TV foi mantida.
 
 ## Deixado aberto
 
@@ -23,12 +30,13 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI do 
 
 ## O que foi testado e como
 
-- **Painel web (`#2095`, `#2096`, `#2097`)**:
+- **Painel web (`#2095`, `#2096`, `#2097`, `#2105`, `#2106`)**:
   - Sintaxe JS com `node --check` nos scripts novos/alterados e nos 26 `app/src/main/assets/painel/i18n-*.js`.
   - `scripts/padrao-visual.mjs --so painel --chrome /usr/bin/google-chrome`: 72 páginas medidas (computador e celular, escuro e claro), "Tudo no padrão".
   - Testes interativos em Chromium (Playwright) a `1280x800` e `390x844` em `pt-BR`, `en-US` e `ar` (RTL), verificando todos os fluxos, zero erro de console, zero estouro horizontal e alvo de toque mínimo `>= 44 px`.
   - Testes JVM no Gradle (`:app:testReleaseUnitTest`) para `PanelConnectedFamilyTest`, `PanelStorageTest`, `PanelAppChoicesTest`, `PainelI18nTest`, `PainelRotasTest`, `DestinoPainelTest`, `PlanosTest`, `StorageModeRulesTest`, `StorageBackupTest`, `AppsEscolhaRotulosTest`, `PapeisPainelTest`.
   - CI completa no GitHub Actions (incluindo job `navegador` nas 27 línguas) + `merge-gate.yml` verde em cada PR.
+- **Caça a defeitos (`#2101`–`#2103`)**: testes novos rodados antes (falhando) e depois (verdes) com Gradle; traduções conferidas com `aapt2` via `:app:mergeReleaseResources`, `TraducoesFaltandoTest` e `RoteiroArraysTest`. `#2105` e `#2106` também testados com Playwright (pt-BR desktop, en-US e ar no celular).
 - **Caça a defeitos (`#2098`, `#2099`)**:
   - Todos os testes novos foram rodados **antes** das correções para comprovar as falhas exatas e **depois** das correções para comprovar passagem:
     - `#2098`: `PlayerArmazemCacaTest` (4/4 falharam antes, 4/4 verdes depois) + `ArmazemSemSobrescreverTest` + `TrocaEnderecoTest`.
@@ -38,7 +46,9 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI do 
 ## Achados e decisões que dependem do Paulo
 
 - **Remoção das telas antigas da TV (proposta "Forte")**: Família conectada (`#2095`), Armazenamento (`#2096`) e Apps de escolha (`#2097`) já têm paridade funcional no painel web, mas as Activities da TV foram mantidas intactas aguardando validação real na TV e aprovação do Paulo antes de qualquer remoção.
-- **Paridade intencional em `SyncJsonTest` / `ServiceAuthJsonTest`**: ao auditar `SincronizarFilmes.traktLerItens`, notou-se que entradas `type: "season"` ou `"episode"` contendo objeto `show` caem no ramo `else` e são lidas como série, e que a string literal `"null"` em certos campos é mantida igual ao parser antigo. Como `SyncJsonTest` e `ServiceAuthJsonTest` travam essa paridade com `Antigo`, isso **não** foi alterado no `#2099`; se o Paulo/Claude quiserem endurecer `traktLerItens` contra `season`/`episode` com `show`, vale atualizar o contrato em `SyncJsonTest` juntos.
+- **Já corrigidos na `main` antes desta passagem (só documentando):** #1910 (`BackupNoturno.kt` emite SofyBusTv para `night_backup`, com `BackupNoturnoTest`) e #1598 (`FilmesActivity.kt` usa `contagemConfiavel=false` até `Idioma.indice` terminar).
+- **Telas da TV mantidas:** Despertador (`AlarmesActivity`) e Botões do controle (`TeclasActivity`) ficaram intactas, junto com as outras três; remover só com sua aprovação.
+- **(Resolvido no #2102) Paridade em `SyncJsonTest` / `ServiceAuthJsonTest`**: ao auditar `SincronizarFilmes.traktLerItens`, notou-se que entradas `type: "season"` ou `"episode"` contendo objeto `show` caem no ramo `else` e são lidas como série, e que a string literal `"null"` em certos campos é mantida igual ao parser antigo. Como `SyncJsonTest` e `ServiceAuthJsonTest` travam essa paridade com `Antigo`, isso **não** foi alterado no `#2099`; se o Paulo/Claude quiserem endurecer `traktLerItens` contra `season`/`episode` com `show`, vale atualizar o contrato em `SyncJsonTest` juntos.
 - **Sentry, clima, Cloudflare/Workers, workflows e Chromecast dos pais**: não foram tocados, conforme combinado.
 - **Nota operacional de ambiente**: nesta VM remota o wrapper `gh` exige `--allow-escape-sequences` ao ler logs do Actions com códigos ANSI, então o `merge-gate.yml` foi disparado e conferido via `gh api` com a mesma checagem exata de `conclusion == success` e `merge-gate: testado main=<sha> head=<sha>` do `scripts/merge-gate.sh` (sem alterar workflows nem o script).
 
@@ -47,6 +57,8 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI do 
 - **Tarefa 4 — TV da Sala (instalar build de teste da `main` com `#2089`, reiniciar no mudo e medir segundos até a 1ª fala)**: **não verifiquei** — a VM remota não tem acesso à rede local e o MCP do Sofaly não estava carregado nesta sessão.
 - **Testes em TV física**: não verifiquei `#2095` (Tailscale real e vídeos reais), `#2096` (pendrive físico real e cópia SMB real), `#2097` (Device Owner ativo em TV física), `#2098` (processo `:player` real) nem `#2099` (contas reais de Trakt, Simkl e MDBList).
 - **Traduções nas 26 línguas**: conferidas por `PainelI18nTest` e pelo `navegador` da CI nas 27 línguas, mas **não verifiquei** com falantes nativos.
+
+- Não verifiquei: despertador tocando de verdade em espera (AlarmManager), gestos dos botões com controle físico (Bluetooth/IR), permissão de armazenamento, MediaScanner e disco cheio reais.
 
 ## Estado da Sala
 
