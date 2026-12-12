@@ -252,7 +252,7 @@ object SincronizarFilmes {
         val r = ArrayList<Pair<Int, Item>>()
         for ((a, tipo) in listOf(o.movies to Tipo.FILME, o.shows to Tipo.SERIE)) for (e in a ?: continue) {
             if (e == null) continue
-            val ids = ids(e.ids).let { if (it.imdb == null) it.copy(imdb = e.imdbId?.takeIf { s -> InfoExterna.idImdbValido(s) }) else it }
+            val ids = ids(e.ids).let { if (it.imdb == null) it.copy(imdb = e.imdbId?.trim()?.takeIf { s -> InfoExterna.idImdbValido(s) }) else it }
             if (ids.vazio) continue
             r += (e.rank ?: Int.MAX_VALUE) to Item(tipo, ids, e.title?.takeIf { it != "null" }.orEmpty(), e.releaseYear)
         }
@@ -354,13 +354,15 @@ object SincronizarFilmes {
     /** Só as listas de um serviço em [connected] (ids, ex.: "trakt"): a de quem saiu da conta não vira categoria. Pura. */
     fun listsWithAccount(l: List<ListaFora>, connected: Set<String>): List<ListaFora> = l.filter { it.servico in connected }
 
+    internal fun JSONObject.textoJson(k: String): String = if (isNull(k)) "" else optString(k)
+
     fun listasDeJson(a: JSONArray?): List<ListaFora> {
         if (a == null) return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val s = o.optString("s").takeIf { it == "trakt" || it == "mdblist" } ?: return@mapNotNull null
-            val id = o.optString("id").takeIf { it.matches(Regex("[0-9]{1,12}")) } ?: return@mapNotNull null
-            ListaFora(s, id, o.optString("n").take(80), o.optInt("t"), o.optString("d").take(60))
+            val s = o.textoJson("s").takeIf { it == "trakt" || it == "mdblist" } ?: return@mapNotNull null
+            val id = o.textoJson("id").takeIf { it.matches(Regex("[0-9]{1,12}")) } ?: return@mapNotNull null
+            ListaFora(s, id, o.textoJson("n").take(80), o.optInt("t"), o.textoJson("d").take(60))
         }.distinctBy { it.chave }.take(MAX_LISTAS)
     }
 
@@ -376,7 +378,7 @@ object SincronizarFilmes {
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val ids = lerIds(o.optJSONObject("ids")).takeUnless { it.vazio } ?: return@mapNotNull null
-            Item(if (o.optBoolean("f")) Tipo.FILME else Tipo.SERIE, ids, o.optString("n"), o.optInt("a", 0).takeIf { it > 0 })
+            Item(if (o.optBoolean("f")) Tipo.FILME else Tipo.SERIE, ids, o.textoJson("n"), o.optInt("a", 0).takeIf { it > 0 })
         }
     }
 }

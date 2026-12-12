@@ -376,4 +376,34 @@ class SincronizarFilmesTest {
         assertEquals(11121, k["S1396"])   // a biblioteca da pessoa vale mais que o guardado
         assertEquals(1727566, k[InfoExterna.chaveTmdb(872585, false)])
     }
+
+    @Test fun simklLerIdsAceitaSimklIdEFallbackDeIdsNoItem() {
+        val ids = SincronizarFilmes.simklLerIds("""{
+            "movies":[{"movie":{"ids":{"simkl_id":101}}},{"movie":{},"ids":{"simkl":202}}],
+            "shows":[{"show":{"ids":{"simkl_id":303}}}],
+            "anime":[{"ids":{"simkl_id":404}}]
+        }""")
+        assertEquals(setOf(101, 202, 303, 404), ids)
+    }
+
+    @Test fun mdblistLerItensAparaEspacosNoImdbId() {
+        val itens = SincronizarFilmes.mdblistLerItens("""{"movies":[{"rank":1,"title":"Filme","imdb_id":" tt0111161 ","release_year":1994}],"shows":[]}""")
+        assertEquals(1, itens.size)
+        assertEquals("tt0111161", itens.single().ids.imdb)
+    }
+
+    @Test fun leitoresDeCacheLocalNaoTransformamJsonNullEmTextoNull() {
+        val listas = SincronizarFilmes.listasDeJson(org.json.JSONArray("""[{"s":"trakt","id":"1","n":null,"t":3,"d":null}]"""))
+        assertEquals("", listas.single().nome)
+        assertEquals("", listas.single().dono)
+
+        val itens = SincronizarFilmes.itensDeJson(org.json.JSONArray("""[{"f":true,"ids":{"tmdb":5},"n":null}]"""))
+        assertEquals("", itens.single().titulo)
+
+        val bib = SincronizarFilmes.simklBibliotecaDeJson(org.json.JSONArray("""[{"t":"F","ids":{"simkl":7},"n":null,"s":null,"q":0}]"""))
+        val ent = bib["s7"]!!
+        assertEquals("", ent.item.titulo)
+        assertEquals("", ent.status)
+    }
 }
+
