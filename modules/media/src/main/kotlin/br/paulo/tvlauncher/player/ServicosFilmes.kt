@@ -113,8 +113,10 @@ object ServicosFilmes {
 
     /** Resposta de POST /oauth/device/code. */
     fun traktLerCodigo(json: String): Codigo? = TmdbJson.top(json, DeviceCodeReply.serializer())?.let { o ->
-        Codigo(o.userCode.orEmpty(), o.verificationUrl ?: "https://trakt.tv/activate", o.deviceCode.orEmpty(),
-            o.expiresIn ?: 600, (o.interval ?: 5).coerceIn(1, 60))
+        val url = o.verificationUrl.orEmpty().ifBlank { "https://trakt.tv/activate" }
+        val userCode = o.userCode?.takeIf { it.isNotBlank() && it != "null" }.orEmpty()
+        val deviceCode = o.deviceCode?.takeIf { it.isNotBlank() && it != "null" }.orEmpty()
+        Codigo(userCode, url, deviceCode, o.expiresIn ?: 600, (o.interval ?: 5).coerceIn(1, 60))
     }?.takeIf { it.codigoUsuario.isNotBlank() && it.codigoAparelho.isNotBlank() && it.url.startsWith("https://") }
 
     /**
@@ -135,7 +137,7 @@ object ServicosFilmes {
     /** Token OAuth comum (Trakt): access_token, refresh_token, expires_in (s) e created_at (s, opcional). */
     fun lerToken(json: String, agoraMs: Long): Espera.Token? {
         val o = TmdbJson.top(json, TokenReply.serializer()) ?: return null
-        val acesso = o.accessToken?.takeIf { it.isNotBlank() } ?: return null
+        val acesso = o.accessToken?.takeIf { it.isNotBlank() && it != "null" } ?: return null
         val exp = o.expiresIn?.takeIf { it > 0 }
         val criado = o.createdAt?.takeIf { it > 0 }?.times(1000) ?: agoraMs
         return Espera.Token(acesso, o.refreshToken?.takeIf { it.isNotBlank() && it != "null" }, exp?.let { criado + it * 1000 })
@@ -143,7 +145,7 @@ object ServicosFilmes {
 
     /** Nome da conta em GET /users/settings do Trakt: user.username (ou user.name). */
     fun traktLerUsuario(json: String): String? = TmdbJson.top(json, AccountReply.serializer())?.user
-        ?.let { u -> u.username.orEmpty().ifBlank { u.name.orEmpty() } }?.takeIf { it.isNotBlank() }?.take(60)
+        ?.let { u -> listOf(u.username, u.name).map { it.orEmpty() }.firstOrNull { it.isNotBlank() && it != "null" } }?.take(60)
 
     // ---------------------------------------------------------------- Simkl (AUTH V2, api.simkl.org/api-reference/oauth2-device)
     // O login por PIN antigo (AUTH V1, /oauth/pin) não serve para apps novos e sai do ar por volta de abril de 2027
@@ -266,16 +268,18 @@ object ServicosFilmes {
 
     fun contasParaJson(contas: Map<Servico, Conta>): String = JSONObject().apply { for ((s, c) in contas) put(s.id, c.json()) }.toString()
 
+    private fun JSONObject.textoJson(k: String): String = if (isNull(k)) "" else optString(k)
+
     fun contasDeJson(json: String?): Map<Servico, Conta> {
         val o = runCatching { JSONObject(json ?: return emptyMap()) }.getOrNull() ?: return emptyMap()
         val saida = LinkedHashMap<Servico, Conta>()
         for (s in Servico.entries) {
             val c = o.optJSONObject(s.id) ?: continue
-            val acesso = c.optString("acesso")
-            val usuario = c.optString("usuario")
+            val acesso = c.textoJson("acesso")
+            val usuario = c.textoJson("usuario")
             if (acesso.isBlank() && usuario.isBlank()) continue
-            saida[s] = Conta(acesso, c.optString("renovar").takeIf { it.isNotBlank() }, c.optLong("expira", 0).takeIf { it > 0 }, usuario,
-                c.optString("senha"))
+            saida[s] = Conta(acesso, c.textoJson("renovar").takeIf { it.isNotBlank() }, c.optLong("expira", 0).takeIf { it > 0 }, usuario,
+                c.textoJson("senha"))
         }
         return saida
     }

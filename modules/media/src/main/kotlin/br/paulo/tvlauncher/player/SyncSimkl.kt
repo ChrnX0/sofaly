@@ -63,8 +63,8 @@ object SyncSimkl {
             if (e == null) continue
             // Os ids no título ({movie|show:{ids}}) ou soltos no item.
             val m = if (serie) e.show else e.movie
-            val ids = (if (m != null) m.ids else e.ids) ?: continue
-            ids.simkl?.let { r += it }
+            val ids = m?.ids ?: e.ids ?: continue
+            (ids.simkl ?: ids.simklId)?.let { r += it }
         }
         return r
     }

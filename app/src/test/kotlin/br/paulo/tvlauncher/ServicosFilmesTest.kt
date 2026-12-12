@@ -121,4 +121,27 @@ class ServicosFilmesTest {
         assertFalse(LegendaExterna.acabouLimite(200, """{"message":"allowed"}"""))
         assertFalse(LegendaExterna.acabouLimite(500, """{"message":"Internal"}"""))
     }
+
+    @Test fun lerTokenETraktUsuarioRecusamNullLiteral() {
+        assertNull(ServicosFilmes.lerToken("""{"access_token":"null","expires_in":3600}""", 1_000L))
+        assertEquals("Paulo", ServicosFilmes.traktLerUsuario("""{"user":{"username":"null","name":"Paulo"}}"""))
+        assertNull(ServicosFilmes.traktLerUsuario("""{"user":{"username":"null","name":"null"}}"""))
+    }
+
+    @Test fun contasDeJsonNaoTransformaNullJsonEmTextoNull() {
+        val m = ServicosFilmes.contasDeJson("""{"trakt":{"acesso":null,"renovar":null,"expira":0,"usuario":null,"senha":null},"mdblist":{"acesso":"chave123","renovar":null,"usuario":null,"senha":null}}""")
+        assertFalse("trakt com campos null não deve entrar como conta válida", Servico.TRAKT in m)
+        val mdb = m[Servico.MDBLIST]!!
+        assertEquals("chave123", mdb.acesso)
+        assertNull(mdb.renovar)
+        assertEquals("", mdb.usuario)
+        assertEquals("", mdb.senha)
+    }
+
+    @Test fun traktLerCodigoAceitaVerificationUrlEmBrancoERecusaNullLiteral() {
+        val c = ServicosFilmes.traktLerCodigo("""{"device_code":"d1","user_code":"ABCD","verification_url":"","expires_in":600,"interval":5}""")
+        assertEquals("https://trakt.tv/activate", c?.url)
+        assertNull(ServicosFilmes.traktLerCodigo("""{"device_code":"null","user_code":"ABCD","verification_url":"https://trakt.tv/activate"}"""))
+    }
 }
+

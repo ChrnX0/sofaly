@@ -376,4 +376,37 @@ class SincronizarFilmesTest {
         assertEquals(11121, k["S1396"])   // a biblioteca da pessoa vale mais que o guardado
         assertEquals(1727566, k[InfoExterna.chaveTmdb(872585, false)])
     }
+
+    @Test fun simklLerIdsAceitaSimklIdEFallbackDeIdsNoItem() {
+        val ids = SincronizarFilmes.simklLerIds("""{
+            "movies":[{"movie":{"ids":{"simkl_id":101}}},{"movie":{},"ids":{"simkl":202}}],
+            "shows":[{"show":{"ids":{"simkl_id":303}}}],
+            "anime":[{"ids":{"simkl_id":404}}]
+        }""")
+        assertEquals(setOf(101, 202, 303, 404), ids)
+    }
+
+    @Test fun traktLerItensIgnoraTemporadaEEpisodioMesmoComShow() {
+        val itens = SincronizarFilmes.traktLerItens("""[
+            {"rank":1,"type":"movie","movie":{"title":"Inception","year":2010,"ids":{"tmdb":27205}}},
+            {"rank":2,"type":"season","season":{"number":1},"show":{"title":"Breaking Bad","year":2008,"ids":{"tmdb":1396}}},
+            {"rank":3,"type":"episode","episode":{"season":1,"number":1},"show":{"title":"Dark","year":2017,"ids":{"tmdb":70523}}},
+            {"rank":4,"movie":{"title":"Sem Type","year":2020,"ids":{"tmdb":999}}}
+        ]""")!!
+        assertEquals(listOf(27205, 999), itens.map { it.ids.tmdb })
+    }
+
+    @Test fun mdblistLerItensAparaEspacosNoImdbId() {
+        val itens = SincronizarFilmes.mdblistLerItens("""{"movies":[{"rank":1,"title":"Filme","imdb_id":" tt0111161 ","release_year":1994}],"shows":[]}""")
+        assertEquals(1, itens.size)
+        assertEquals("tt0111161", itens.single().ids.imdb)
+    }
+
+    @Test fun traktLerListasECurtidasIgnoramNullLiteral() {
+        val l = SincronizarFilmes.traktLerListas("""[{"name":"null","item_count":2,"ids":{"trakt":10}}]""")
+        assertTrue(l.isEmpty())
+        val c = SincronizarFilmes.traktLerCurtidas("""[{"type":"list","list":{"name":"Boa","item_count":3,"ids":{"trakt":11},"user":{"ids":{"slug":"null"}}}}]""")
+        assertEquals("", c.single().dono)
+    }
 }
+

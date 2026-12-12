@@ -96,7 +96,8 @@ object SincronizarFilmes {
             when (o.type) {
                 "movie" -> lerItem(o.movie, Tipo.FILME)
                 "show" -> lerItem(o.show, Tipo.SERIE)
-                else -> o.movie?.let { lerItem(it, Tipo.FILME) } ?: o.show?.let { lerItem(it, Tipo.SERIE) }
+                null, "" -> o.movie?.let { lerItem(it, Tipo.FILME) } ?: o.show?.let { lerItem(it, Tipo.SERIE) }
+                else -> null
             }
         }
     }
@@ -183,13 +184,13 @@ object SincronizarFilmes {
     fun traktLerCurtidas(json: String): List<ListaFora> =
         SyncJson.lista(json, TraktLike.serializer())?.mapNotNull { c ->
             val l = c?.list ?: return@mapNotNull null
-            lerListaTrakt(l, l.user?.ids?.slug.orEmpty())
+            lerListaTrakt(l, l.user?.ids?.slug?.takeIf { it != "null" }.orEmpty())
         }.orEmpty()
 
     private fun lerListaTrakt(o: TraktListInfo?, dono: String): ListaFora? {
         if (o == null) return null
         val id = o.ids?.trakt ?: return null
-        val nome = o.name?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val nome = o.name?.trim()?.takeIf { it.isNotEmpty() && it != "null" } ?: return null
         return ListaFora("trakt", id.toString(), ShortText.name(nome, 80), o.itemCount ?: 0, dono)
     }
 
@@ -252,7 +253,7 @@ object SincronizarFilmes {
         val r = ArrayList<Pair<Int, Item>>()
         for ((a, tipo) in listOf(o.movies to Tipo.FILME, o.shows to Tipo.SERIE)) for (e in a ?: continue) {
             if (e == null) continue
-            val ids = ids(e.ids).let { if (it.imdb == null) it.copy(imdb = e.imdbId?.takeIf { s -> InfoExterna.idImdbValido(s) }) else it }
+            val ids = ids(e.ids).let { if (it.imdb == null) it.copy(imdb = e.imdbId?.trim()?.takeIf { s -> InfoExterna.idImdbValido(s) }) else it }
             if (ids.vazio) continue
             r += (e.rank ?: Int.MAX_VALUE) to Item(tipo, ids, e.title?.takeIf { it != "null" }.orEmpty(), e.releaseYear)
         }
