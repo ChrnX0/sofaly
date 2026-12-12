@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="novidades">
+        <item>Appli mobile : demande la caméra avant d\'ouvrir le lecteur QR ; en cas de refus, propose Réessayer ou les réglages du téléphone, dans sa langue</item>
+        <item>Aider d\'autres foyers : « Voir ce qui part aujourd\'hui » affiche chaque adresse du serveur telle qu\'elle se lit, sans barres obliques inverses</item>
+        <item>Panneau : couper le micro ou la caméra du téléphone enlève aussi l\'avis « Micro activé » ou « En direct sur la TV »</item>
+        <item>Qualité de l\'air : « Dangereux » s\'affiche en rouge d\'alerte</item>
+        <item>Canal de test : les mises à jour arrivent par parties, la TV télécharge moins et l\'écran d\'accueil libère la mémoire graphique lorsqu\'une autre appli est ouverte ou l\'écran éteint</item>
+        <item>AdGuard DNS : dans le panneau (Routeur), collez votre clé AdGuard et la TV obtient son serveur « Sofaly · nom de la TV », un DNS privé et le contrôle parental (heure du coucher, services bloqués, YouTube et recherche sûrs) ; les dernières 24 heures apparaissent dans le panneau et le Diagnostic</item>
+        <item>Automatisations : chaque événement affiche sa valeur sous son nom, et les onglets des réglages s\'estompent sur le bord</item>
+        <item>Appli mobile : une TV hors ligne affiche un avis clair dans l\'appli au lieu de la page d\'erreur du navigateur</item>
+        <item>Assistant : lorsqu\'une action est bloquée, il renvoie vers Système › Avancé › Confirmations</item>
+        <item>Films : la fiche propose « Retirer de Reprendre », et l\'assistant retire aussi un titre par son nom ; le film retiré disparaît également de la mise en avant de l\'accueil</item>
+        <item>Les Paramètres s\'ouvrent directement sur l\'onglet demandé ; les onglets, l\'Accueil et Jeux ne coupent plus le texte</item>
+        <item>Les noms ne se coupent plus au milieu d\'un mot ; personnage et détails dans Distribution s\'affichent en entier</item>
+        <item>Écran d\'accueil : la rangée qui monte ne semble plus passer sous le résumé</item>
+        <item>Jeux et Écouter utilisent le même graphite que les autres écrans</item>
+        <item>Filtre nocturne : TV éteinte, le voile ambré disparaît et libère la mémoire ; il revient dès que l\'écran s\'allume</item>
+        <item>Thèmes : choisissez l\'apparence de tout le système dans Réglage fin › Thème. Le nouveau Verre coloré est par défaut (tuiles en verre, chaque icône de sa propre couleur) ; Douillet, Tuiles et Verre sont là aussi. Appliqué sur la TV, les Paramètres, le panneau web et le téléphone</item>
+        <item>Paramètres : les onglets affichent leur nom entier sans couper le mot ; faute de place, ils masquent l\'icône</item>
+        <item>AdGuard DNS : le contrôle parental s\'applique toute la journée ; l\'heure du coucher reste sur la TV</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Caméra du téléphone</item>
+        <item>Adresses</item>
+        <item>Micro du panneau</item>
+        <item>Sous-titres et réglages</item>
+        <item>AdGuard DNS</item>
+        <item>Retirer de Reprendre</item>
+        <item>Filtre nocturne</item>
+        <item>Thème</item>
+        <item>Onglets Système</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Dans l\'appli mobile, touchez Lire le QR de la TV et répondez Ne pas autoriser pour la caméra : l\'appli propose-t-elle Réessayer dans la langue du téléphone ?</item>
+        <item>Ouvrez Aider d\'autres foyers › Voir ce qui part aujourd\'hui : les adresses s\'affichent-elles comme https://api.sofaly.tv/v1/… sans barres obliques inverses ?</item>
+        <item>Dans le panneau sur mobile, allumez puis coupez le micro : l\'avis « Micro activé » disparaît-il ?</item>
+        <item>Avec un film ouvert, activez les sous-titres, modifiez leur décalage et un réglage du lecteur dans Paramètres ; rouvrez le film : les deux sont-ils restés ?</item>
+        <item>Dans le panneau, ouvrez Routeur › AdGuard DNS, collez la clé et touchez Connecter la TV à AdGuard : Paramètres › Réseau › DNS privé indique-t-il « AdGuard (personnel) » et Diagnostic affiche-t-il la ligne AdGuard ?</item>
+        <item>Dans Films › Reprendre, ouvrez la fiche d\'un film et touchez Retirer de Reprendre : disparaît-il de la rangée Reprendre et de la mise en avant Films à l\'accueil ?</item>
+        <item>Le soir avec le filtre nocturne actif, éteignez puis rallumez la TV : la teinte ambrée revient-elle aussitôt ?</item>
+        <item>L\'accueil et les Paramètres sont-ils en Verre coloré (tuiles en verre, chaque icône d\'une couleur différente) ? Changer le thème dans Réglage fin › Thème modifie-t-il tout immédiatement ?</item>
+        <item>Dans Paramètres › Système, les onglets Système, Aide et Avancé affichent-ils leur nom entier sans couper le mot ?</item>
+    </string-array>
+</resources>

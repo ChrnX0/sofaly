@@ -12,4 +12,46 @@
     <string name="ver_nao">Não</string>
     <string name="ver_respondido_sim">respondido “sim”</string>
     <string name="ver_respondido_nao">respondido “não”</string>
+    <string-array name="novidades">
+        <item>App do telemóvel: pede a câmara antes de abrir o leitor QR; se recusar, oferece Tentar de novo ou as definições do telemóvel, no idioma do aparelho</item>
+        <item>Ajudar outras casas: «Ver o que vai hoje» mostra cada endereço do servidor como se lê, sem barras invertidas</item>
+        <item>Painel: desligar o microfone ou a câmara do telemóvel também retira o aviso «Microfone ligado» ou «Em direto na TV»</item>
+        <item>Qualidade do ar: «Perigosa» aparece a vermelho de alerta</item>
+        <item>Canal de teste: a atualização chega por partes, a TV descarrega menos e o ecrã inicial liberta memória gráfica enquanto outra app está aberta ou o ecrã está desligado</item>
+        <item>AdGuard DNS: no painel (Router), cole a sua chave AdGuard e a TV ganha um servidor próprio «Sofaly · nome da TV», DNS privado e controlo parental (hora de dormir, serviços bloqueados, YouTube e pesquisa seguros); as últimas 24 horas aparecem no painel e no Diagnóstico</item>
+        <item>Automações: cada evento mostra o valor por baixo do nome e os separadores das definições esbatem na margem</item>
+        <item>App do telemóvel: uma TV offline mostra um aviso claro na app em vez da página de erro do navegador</item>
+        <item>Assistente: quando uma ação é bloqueada, aponta para Sistema › Avançado › Confirmações</item>
+        <item>Filmes: a ficha do filme passou a ter «Retirar de Continuar a ver», e o assistente também retira um título pelo nome; o filme retirado sai também do destaque do ecrã inicial</item>
+        <item>As Definições abrem diretamente no separador pedido; os separadores, Início e Jogos já não cortam texto</item>
+        <item>Os nomes já não partem uma palavra a meio; personagem e detalhes no Elenco aparecem completos</item>
+        <item>Ecrã inicial: a fila que sobe já não parece deslizar por baixo do resumo</item>
+        <item>Jogos e Ouvir usam o mesmo grafite das outras telas</item>
+        <item>Filtro noturno: com a TV desligada a película âmbar sai e liberta memória; regressa assim que o ecrã acende</item>
+        <item>Temas: escolha o aspeto de todo o sistema em Ajuste fino › Tema. O novo Vidro colorido é o predefinido (caixas de vidro, cada ícone com a sua cor); também existem Aconchego, Mosaicos e Vidro. Aplica-se à TV, às Definições, ao painel web e ao telemóvel</item>
+        <item>Definições: os separadores mostram o nome inteiro, sem partir palavras; sem espaço, ficam sem o ícone</item>
+        <item>AdGuard DNS: o controlo parental aplica-se todo o dia; a hora de dormir fica apenas na TV</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Câmara do telemóvel</item>
+        <item>Endereços</item>
+        <item>Microfone do painel</item>
+        <item>Legendas e definições</item>
+        <item>AdGuard DNS</item>
+        <item>Retirar de Continuar</item>
+        <item>Filtro noturno</item>
+        <item>Tema</item>
+        <item>Separadores do Sistema</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Na app do telemóvel, toque em Ler o QR da TV e responda Não permitir à pergunta da câmara: a app oferece Tentar de novo no idioma do telemóvel?</item>
+        <item>Abra Ajudar outras casas › Ver o que vai hoje: os endereços aparecem como https://api.sofaly.tv/v1/… sem barras invertidas?</item>
+        <item>No painel no telemóvel, ligue e depois desligue o microfone: o aviso «Microfone ligado» desaparece?</item>
+        <item>Com um filme aberto, ligue as legendas, altere o atraso das legendas e, nas Definições, um ajuste do leitor; reabra o filme: ambos ficaram guardados?</item>
+        <item>No painel, abra Router › AdGuard DNS, cole a chave e toque em Ligar a TV ao AdGuard: Definições › Rede › DNS privado mostra «AdGuard (pessoal)» e o Diagnóstico mostra a linha AdGuard?</item>
+        <item>Em Filmes › Continuar a ver, abra a ficha de um filme e toque em Retirar de Continuar a ver: sai da fila Continuar a ver e do destaque de Filmes no ecrã inicial?</item>
+        <item>À noite, com o filtro noturno ligado, desligue e volte a ligar a TV: o âmbar regressa de imediato?</item>
+        <item>O ecrã inicial e as Definições estão em Vidro colorido (caixas de vidro, cada ícone com uma cor diferente)? Mudar o tema em Ajuste fino › Tema muda tudo de imediato?</item>
+        <item>Em Definições › Sistema, os separadores Sistema, Ajuda e Avançado mostram o nome inteiro sem quebrar a palavra?</item>
+    </string-array>
 </resources>

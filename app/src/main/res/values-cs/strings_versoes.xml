@@ -12,4 +12,46 @@
     <string name="ver_nao">Ne</string>
     <string name="ver_respondido_sim">odpověď „ano“</string>
     <string name="ver_respondido_nao">odpověď „ne“</string>
+    <string-array name="novidades">
+        <item>Aplikace v telefonu: před otevřením čtečky QR požádá o kameru; pokud odmítnete, nabídne Zkusit znovu nebo nastavení telefonu v jazyce zařízení</item>
+        <item>Pomoc dalším domácnostem: „Zobrazit, co se dnes posílá“ ukazuje každou adresu serveru tak, jak se čte, bez zpětných lomítek</item>
+        <item>Panel: vypnutí mikrofonu nebo kamery telefonu zároveň skryje upozornění „Mikrofon zapnutý“ nebo „Živě na TV“</item>
+        <item>Kvalita vzduchu: „Nebezpečná“ se zobrazuje výstražnou červenou</item>
+        <item>Testovací kanál: aktualizace chodí po částech, TV stahuje méně a domovská obrazovka uvolní grafickou paměť, když je otevřená jiná aplikace nebo je obrazovka vypnutá</item>
+        <item>AdGuard DNS: v panelu (Router) vložte svůj klíč AdGuard a TV získá vlastní server „Sofaly · název TV“, soukromé DNS a rodičovskou kontrolu (večerka, blokované služby, bezpečné YouTube a vyhledávání); posledních 24 hodin je vidět v panelu i v Diagnostice</item>
+        <item>Automatizace: každá událost zobrazuje svou hodnotu pod názvem a karty nastavení na okraji blednou</item>
+        <item>Aplikace v telefonu: nedostupná TV zobrazí v aplikaci jasné upozornění místo chybové stránky prohlížeče</item>
+        <item>Asistent: když je akce zablokována, odkáže na Systém › Pokročilé › Potvrzení</item>
+        <item>Filmy: na kartě filmu přibylo „Odebrat z Pokračovat ve sledování“ a asistent umí titul odebrat i podle názvu; odebraný film zmizí i ze zvýraznění na domovské obrazovce</item>
+        <item>Nastavení se otevírá rovnou na požadované kartě; karty, Domů a Hry už neořezávají text</item>
+        <item>Názvy se už nelámou uprostřed slova; postava i podrobnosti v Obsazení se zobrazují celé</item>
+        <item>Domovská obrazovka: řádek posouvající se nahoru už nevypadá, jako by zajížděl pod souhrn</item>
+        <item>Hry a Poslech používají stejný grafitový odstín jako ostatní obrazovky</item>
+        <item>Noční filtr: při vypnuté TV jantarová vrstva zmizí a uvolní paměť; jakmile se obrazovka rozsvítí, hned se vrátí</item>
+        <item>Motivy: vyberte vzhled celého systému v Jemné ladění › Motiv. Nové Barevné sklo je výchozí (skleněné dlaždice, každá ikona ve své barvě); je tu také Útulné, Dlaždice a Sklo. Platí pro TV, Nastavení, webový panel i telefon</item>
+        <item>Nastavení: karty ukazují celý název bez rozdělení slova; při nedostatku místa skryjí ikonu</item>
+        <item>AdGuard DNS: rodičovská kontrola platí celý den; večerka zůstává jen na TV</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Kamera telefonu</item>
+        <item>Adresy</item>
+        <item>Mikrofon panelu</item>
+        <item>Titulky a nastavení</item>
+        <item>AdGuard DNS</item>
+        <item>Odebrat z Pokračovat</item>
+        <item>Noční filtr</item>
+        <item>Motiv</item>
+        <item>Karty Systému</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>V aplikaci v telefonu klepněte na Číst QR kód TV a na dotaz ke kameře zvolte Nepovolit: nabídne aplikace Zkusit znovu v jazyce telefonu?</item>
+        <item>Otevřete Pomoc dalším domácnostem › Zobrazit, co se dnes posílá: vypadají adresy jako https://api.sofaly.tv/v1/… bez zpětných lomítek?</item>
+        <item>V panelu v telefonu zapněte a pak vypněte mikrofon: zmizí upozornění „Mikrofon zapnutý“?</item>
+        <item>U otevřeného filmu zapněte titulky, změňte zpoždění titulků a v Nastavení jedno nastavení přehrávače; otevřete film znovu: zůstalo obojí?</item>
+        <item>V panelu otevřete Router › AdGuard DNS, vložte klíč a klepněte na Připojit TV k AdGuard: ukazuje Nastavení › Síť › Soukromé DNS „AdGuard (osobní)“ a Diagnostika řádek AdGuard?</item>
+        <item>Ve Filmech › Pokračovat ve sledování otevřete kartu filmu a klepněte na Odebrat z Pokračovat ve sledování: zmizí z řádku Pokračovat i ze zvýraznění Filmů na domovské obrazovce?</item>
+        <item>V noci se zapnutým nočním filtrem TV vypněte a znovu zapněte: vrátí se jantarový nádech hned?</item>
+        <item>Jsou domovská obrazovka a Nastavení v Barevném skle (skleněné dlaždice, každá ikona v jiné barvě)? Změní volba motivu v Jemné ladění › Motiv vše okamžitě?</item>
+        <item>V Nastavení › Systém, zobrazují karty Systém, Nápověda a Pokročilé celý název bez rozdělení slova?</item>
+    </string-array>
 </resources>

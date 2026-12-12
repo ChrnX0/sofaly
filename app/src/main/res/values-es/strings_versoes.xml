@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="novidades">
+        <item>App del móvil: pide la cámara antes de abrir el lector de QR; si dices que no, ofrece Reintentar o los ajustes del móvil en su idioma</item>
+        <item>Ayudar a otros hogares: “Ver lo que se envía hoy” muestra cada dirección del servidor tal como se lee, sin barras invertidas</item>
+        <item>Panel: apagar el micrófono o la cámara del móvil también quita el aviso “Micrófono encendido” o “En vivo en la TV”</item>
+        <item>Calidad del aire: “Peligrosa” aparece en rojo de alerta</item>
+        <item>Canal de pruebas: las actualizaciones llegan por partes, la TV descarga menos y la pantalla de inicio libera memoria gráfica cuando otra app está abierta o la pantalla apagada</item>
+        <item>AdGuard DNS: en el panel (Router), pega tu clave de AdGuard y la TV obtiene su propio servidor “Sofaly · nombre de la TV”, DNS privado y control parental (hora de dormir, servicios bloqueados, YouTube y búsqueda seguros); las últimas 24 horas aparecen en el panel y en Diagnóstico</item>
+        <item>Automatizaciones: cada evento muestra su valor debajo del nombre y las pestañas de ajustes se desvanecen en el borde</item>
+        <item>App del móvil: una TV sin conexión muestra un aviso claro en la app en lugar de la página de error del navegador</item>
+        <item>Asistente: cuando se bloquea una acción, apunta a Sistema › Avanzado › Confirmaciones</item>
+        <item>Películas: la ficha ahora tiene “Quitar de Seguir viendo” y el asistente también quita un título por su nombre; la película quitada sale también del destacado de la pantalla de inicio</item>
+        <item>Los Ajustes abren directo en la pestaña pedida; las pestañas, Inicio y Juegos ya no cortan texto</item>
+        <item>Los nombres ya no parten palabras por la mitad; personaje y detalles en Reparto se ven completos</item>
+        <item>Pantalla de inicio: la fila que sube ya no parece deslizarse por debajo del resumen</item>
+        <item>Juegos y Escuchar usan el mismo grafito que las demás pantallas</item>
+        <item>Filtro nocturno: con la TV apagada la capa ámbar desaparece y libera memoria; vuelve en cuanto se enciende la pantalla</item>
+        <item>Temas: elige el aspecto de todo el sistema en Ajuste fino › Tema. El nuevo Cristal de color es el predeterminado (cajas de cristal, cada icono con su color); también están Acogedor, Mosaicos y Cristal. Se aplica en TV, Ajustes, panel web y móvil</item>
+        <item>Ajustes: las pestañas muestran el nombre completo sin partir palabras; si falta espacio, ocultan el icono</item>
+        <item>AdGuard DNS: el control parental rige todo el día; la hora de dormir se queda en la TV</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Cámara del móvil</item>
+        <item>Direcciones</item>
+        <item>Micrófono del panel</item>
+        <item>Subtítulos y ajustes</item>
+        <item>AdGuard DNS</item>
+        <item>Quitar de Seguir viendo</item>
+        <item>Filtro nocturno</item>
+        <item>Tema</item>
+        <item>Pestañas del Sistema</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>En la app del móvil, toca Leer el QR de la TV y responde No permitir a la pregunta de la cámara: ¿la app ofrece Reintentar en el idioma del móvil?</item>
+        <item>Abre Ayudar a otros hogares › Ver lo que se envía hoy: ¿las direcciones aparecen como https://api.sofaly.tv/v1/… sin barras invertidas?</item>
+        <item>En el panel del móvil, enciende y luego apaga el micrófono: ¿desaparece el aviso “Micrófono encendido”?</item>
+        <item>Con una película abierta, activa los subtítulos, cambia el retraso de subtítulos y, en Ajustes, un ajuste del reproductor; vuelve a abrirla: ¿se guardaron ambos?</item>
+        <item>En el panel, abre Router › AdGuard DNS, pega la clave y toca Conectar la TV a AdGuard: ¿Ajustes › Red › DNS privado muestra “AdGuard (personal)” y Diagnóstico muestra la línea de AdGuard?</item>
+        <item>En Películas › Seguir viendo, abre la ficha de una película y toca Quitar de Seguir viendo: ¿sale de la fila Seguir viendo y del destacado de Películas en la pantalla de inicio?</item>
+        <item>Por la noche, con el filtro nocturno activado, apaga y vuelve a encender la TV: ¿vuelve el tono ámbar enseguida?</item>
+        <item>¿La pantalla de inicio y los Ajustes están en Cristal de color (cajas de cristal, cada icono de un color)? ¿Cambiar el tema en Ajuste fino › Tema cambia todo al instante?</item>
+        <item>En Ajustes › Sistema, ¿las pestañas Sistema, Ayuda y Avanzado muestran su nombre completo sin partir la palabra?</item>
+    </string-array>
+</resources>

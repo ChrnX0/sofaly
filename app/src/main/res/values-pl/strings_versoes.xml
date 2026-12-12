@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="novidades">
+        <item>Aplikacja na telefon: przed otwarciem czytnika QR prosi o aparat; w razie odmowy proponuje Spróbuj ponownie lub ustawienia telefonu w języku urządzenia</item>
+        <item>Pomoc innym domom: „Zobacz, co dziś idzie” pokazuje każdy adres serwera czytelnie, bez ukośników wstecznych</item>
+        <item>Panel: wyłączenie mikrofonu lub kamery telefonu usuwa też powiadomienie „Mikrofon włączony” lub „Na żywo w TV”</item>
+        <item>Jakość powietrza: „Niebezpieczna” wyświetla się ostrzegawczą czerwienią</item>
+        <item>Kanał testowy: aktualizacje przychodzą w częściach, telewizor pobiera mniej, a ekran główny zwalnia pamięć graficzną, gdy otwarta jest inna aplikacja lub ekran jest wyłączony</item>
+        <item>AdGuard DNS: w panelu (Router) wklej klucz AdGuard, a telewizor dostanie własny serwer „Sofaly · nazwa TV”, prywatny DNS i kontrolę rodzicielską (pora snu, zablokowane usługi, bezpieczne YouTube i wyszukiwanie); ostatnie 24 godziny widać w panelu i w Diagnostyce</item>
+        <item>Automatyzacje: każde zdarzenie pokazuje swoją wartość pod nazwą, a karty ustawień łagodnie zanikają na krawędzi</item>
+        <item>Aplikacja na telefon: wyłączony telewizor pokazuje w aplikacji czytelny komunikat zamiast strony błędu przeglądarki</item>
+        <item>Asystent: gdy działanie jest zablokowane, kieruje do System › Zaawansowane › Potwierdzenia</item>
+        <item>Filmy: strona filmu ma teraz „Usuń z Oglądaj dalej”, a asystent potrafi też usunąć tytuł po nazwie; usunięty film znika też z wyróżnienia na ekranie głównym</item>
+        <item>Ustawienia otwierają się od razu na żądanej karcie; karty, Ekran główny i Gry nie ucinają już tekstu</item>
+        <item>Nazwy nie łamią się już w połowie wyrazu; postać i szczegóły w Obsadzie wyświetlają się w całości</item>
+        <item>Ekran główny: rząd przesuwany w górę nie wygląda już, jakby wsuwał się pod podsumowanie</item>
+        <item>Gry i Słuchanie używają tego samego grafitu co pozostałe ekrany</item>
+        <item>Filtr nocny: przy wyłączonym telewizorze bursztynowa warstwa znika i zwalnia pamięć; wraca od razu po włączeniu ekranu</item>
+        <item>Motywy: wybierz wygląd całego systemu w Dostrajanie › Motyw. Nowe Kolorowe szkło jest domyślne (szklane pola, każda ikona we własnym kolorze); są też Przytulny, Kafelki i Szkło. Działa na telewizorze, w Ustawieniach, panelu WWW i na telefonie</item>
+        <item>Ustawienia: karty pokazują pełną nazwę bez dzielenia wyrazów; przy braku miejsca ukrywają ikonę</item>
+        <item>AdGuard DNS: kontrola rodzicielska działa cały dzień; pora snu zostaje wyłącznie na telewizorze</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Aparat telefonu</item>
+        <item>Adresy</item>
+        <item>Mikrofon panelu</item>
+        <item>Napisy i ustawienia</item>
+        <item>AdGuard DNS</item>
+        <item>Usuń z Oglądaj dalej</item>
+        <item>Filtr nocny</item>
+        <item>Motyw</item>
+        <item>Karty Systemu</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>W aplikacji na telefon stuknij Odczytaj kod QR telewizora i przy pytaniu o aparat wybierz Nie zezwalaj: czy aplikacja proponuje Spróbuj ponownie w języku telefonu?</item>
+        <item>Otwórz Pomoc innym domom › Zobacz, co dziś idzie: czy adresy wyglądają jak https://api.sofaly.tv/v1/… bez ukośników wstecznych?</item>
+        <item>W panelu na telefonie włącz i wyłącz mikrofon: czy znika powiadomienie „Mikrofon włączony”?</item>
+        <item>Na otwartym filmie włącz napisy, zmień opóźnienie napisów oraz jedno z ustawień odtwarzacza w Ustawieniach; otwórz film ponownie: czy oba zostały?</item>
+        <item>W panelu otwórz Router › AdGuard DNS, wklej klucz i stuknij Połącz TV z AdGuard: czy Ustawienia › Sieć › Prywatny DNS pokazuje „AdGuard (osobisty)”, a Diagnostyka zawiera wiersz AdGuard?</item>
+        <item>W sekcji Filmy › Oglądaj dalej otwórz stronę filmu i stuknij Usuń z Oglądaj dalej: czy znika z rzędu Oglądaj dalej i z wyróżnienia Filmów na ekranie głównym?</item>
+        <item>Wieczorem z włączonym filtrem nocnym wyłącz i włącz telewizor: czy bursztynowa poświata wraca od razu?</item>
+        <item>Czy ekran główny i Ustawienia używają Kolorowego szkła (szklane pola, każda ikona w innym kolorze)? Czy zmiana motywu w Dostrajanie › Motyw zmienia wszystko od razu?</item>
+        <item>Czy w Ustawienia › System karty System, Pomoc i Zaawansowane pokazują pełne nazwy bez dzielenia wyrazów?</item>
+    </string-array>
+</resources>

@@ -35,9 +35,9 @@
     <string name="browser_send_phone_msg">Pointez l\'appareil photo du téléphone vers le code pour y ouvrir %1$s.</string>
     <string name="browser_send_phone_none">Ouvrez d\'abord une page web</string>
     <string name="browser_send_phone_long">Cette adresse est trop longue pour un code</string>
-    <string name="browser_tabs">Tabs (%1$d)</string>
-    <string name="browser_tabs_title">Tabs</string>
-    <string name="browser_tabs_new">New tab</string>
+    <string name="browser_tabs">Onglets (%1$d)</string>
+    <string name="browser_tabs_title">Onglets</string>
+    <string name="browser_tabs_new">Nouvel onglet</string>
     <string name="browser_tabs_close">Fermer l\'onglet</string>
     <string name="browser_tabs_max">Jusqu’à %1$d onglets. Fermez-en un pour en ouvrir un autre.</string>
     <string name="browser_text_size">Taille du texte %1$d %%</string>

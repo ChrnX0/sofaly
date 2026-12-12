@@ -12,4 +12,46 @@
     <string name="ver_nao">Ei</string>
     <string name="ver_respondido_sim">vastasi ”kyllä”</string>
     <string name="ver_respondido_nao">vastasi ”ei”</string>
+    <string-array name="novidades">
+        <item>Puhelinsovellus: pyytää kameran luvan ennen QR-lukijan avaamista; jos kieltäydyt, tarjoaa Yritä uudelleen tai puhelimen asetukset puhelimen kielellä</item>
+        <item>Auta muita koteja: ”Katso mitä tänään lähetetään” näyttää jokaisen palvelinosoitteen sellaisenaan ilman kenoviivoja</item>
+        <item>Paneeli: puhelimen mikrofonin tai kameran sammutus poistaa myös ”Mikrofoni päällä”- tai ”Suorana TV:ssä” -ilmoituksen</item>
+        <item>Ilmanlaatu: ”Vaarallinen” näkyy hälytyspunaisena</item>
+        <item>Testikanava: päivitykset tulevat osissa, TV lataa vähemmän ja aloitusnäyttö vapauttaa grafiikkamuistia, kun toinen sovellus on auki tai näyttö on pois päältä</item>
+        <item>AdGuard DNS: liitä AdGuard-avaimesi paneelissa (Reititin), niin TV saa oman palvelimen ”Sofaly · TV:n nimi”, yksityisen DNS:n ja lapsilukon (nukkumaanmenoaika, estetyt palvelut, turvallinen YouTube ja haku); viimeiset 24 tuntia näkyvät paneelissa ja Diagnostiikassa</item>
+        <item>Automaatiot: jokainen tapahtuma näyttää arvonsa nimen alla ja asetusten välilehdet häipyvät reunasta</item>
+        <item>Puhelinsovellus: yhteydettömänä oleva TV näyttää sovelluksessa selkeän ilmoituksen selaimen virhesivun sijaan</item>
+        <item>Avustaja: kun toiminto estetään, se ohjaa kohtaan Järjestelmä › Lisäasetukset › Vahvistukset</item>
+        <item>Elokuvat: elokuvasivulla on nyt ”Poista Jatka katselua -listalta”, ja avustajakin voi poistaa nimikkeen nimellä; poistettu elokuva poistuu myös aloitusnäytön nostosta</item>
+        <item>Asetukset avautuu suoraan pyydetylle välilehdelle; välilehdet, Koti ja Pelit eivät enää katkaise tekstiä</item>
+        <item>Nimet eivät enää katkea keskeltä sanaa; hahmo ja tiedot Näyttelijöissä näkyvät kokonaan</item>
+        <item>Aloitusnäyttö: ylös vierivä rivi ei enää näytä liukuvan yhteenvedon alle</item>
+        <item>Pelit ja Kuuntele käyttävät samaa grafiittisävyä kuin muut näytöt</item>
+        <item>Yösuodatin: TV:n ollessa kiinni keltainen kalvo poistuu ja vapauttaa muistia; se palaa heti näytön syttyessä</item>
+        <item>Teemat: valitse koko järjestelmän ulkoasu kohdassa Hienosäätö › Teema. Uusi Värilasi on oletus (lasilaatikot, jokainen kuvake omalla värillään); myös Kodikas, Laatat ja Lasi ovat mukana. Koskee TV:tä, Asetuksia, verkkopaneelia ja puhelinta</item>
+        <item>Asetukset: välilehdet näyttävät koko nimensä katkaisematta sanaa; tilan loppuessa kuvake piilotetaan</item>
+        <item>AdGuard DNS: lapsilukko on voimassa koko päivän; nukkumaanmenoaika pysyy TV:ssä</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Puhelimen kamera</item>
+        <item>Osoitteet</item>
+        <item>Paneelin mikrofoni</item>
+        <item>Tekstitys ja asetukset</item>
+        <item>AdGuard DNS</item>
+        <item>Poista Jatka-listalta</item>
+        <item>Yösuodatin</item>
+        <item>Teema</item>
+        <item>Järjestelmän välilehdet</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Napauta puhelinsovelluksessa Lue TV:n QR-koodi ja vastaa kamerakysymykseen Älä salli: tarjoaako sovellus Yritä uudelleen puhelimen kielellä?</item>
+        <item>Avaa Auta muita koteja › Katso mitä tänään lähetetään: näkyvätkö osoitteet muodossa https://api.sofaly.tv/v1/… ilman kenoviivoja?</item>
+        <item>Laita puhelimen paneelissa mikrofoni päälle ja pois: katoaako ”Mikrofoni päällä” -ilmoitus?</item>
+        <item>Kun elokuva on auki, laita tekstitys päälle, muuta tekstityksen viivettä ja muuta Asetuksissa yhtä soittimen asetusta; avaa elokuva uudelleen: säilyivätkö molemmat?</item>
+        <item>Avaa paneelissa Reititin › AdGuard DNS, liitä avain ja napauta Yhdistä TV AdGuardiin: näyttääkö Asetukset › Verkko › Yksityinen DNS ”AdGuard (henkilökohtainen)” ja Diagnostiikka AdGuard-rivin?</item>
+        <item>Avaa Elokuvat › Jatka katselua -kohdasta elokuva ja napauta Poista Jatka katselua -listalta: poistuuko se Jatka-riviltä ja aloitusnäytön Elokuvat-nostosta?</item>
+        <item>Illalla yösuodattimen ollessa päällä sammuta ja käynnistä TV uudelleen: palaako meripihkasävy heti?</item>
+        <item>Ovatko aloitusnäyttö ja Asetukset Värilasi-teemassa (lasilaatikot, jokainen kuvake eri värillä)? Muuttaako teeman vaihto kohdassa Hienosäätö › Teema kaiken heti?</item>
+        <item>Näyttävätkö Järjestelmä-, Ohje- ja Lisäasetukset-välilehdet kohdassa Asetukset › Järjestelmä koko nimensä katkaisematta sanaa?</item>
+    </string-array>
 </resources>

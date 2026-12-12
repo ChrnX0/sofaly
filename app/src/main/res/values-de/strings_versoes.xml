@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="novidades">
+        <item>Handy-App: fragt vor dem Öffnen des QR-Scanners nach der Kamera; bei Ablehnung bietet sie Erneut versuchen oder die Handy-Einstellungen in der Sprache des Geräts</item>
+        <item>Anderen Haushalten helfen: „Ansehen, was heute gesendet wird“ zeigt jede Serveradresse so an, wie sie gelesen wird, ohne Backslashes</item>
+        <item>Panel: das Ausschalten von Mikrofon oder Kamera am Handy blendet auch den Hinweis „Mikrofon an“ oder „Live am TV“ aus</item>
+        <item>Luftqualität: „Gefährlich“ wird in Warnrot angezeigt</item>
+        <item>Testkanal: Updates kommen in Teilen, der TV lädt weniger herunter und der Startbildschirm gibt Grafikspeicher frei, solange eine andere App offen oder der Bildschirm aus ist</item>
+        <item>AdGuard DNS: im Panel (Router) den AdGuard-Schlüssel einfügen, dann erhält der TV einen eigenen Server „Sofaly · TV-Name“, privates DNS und Jugendschutz (Schlafenszeit, blockierte Dienste, sicheres YouTube und Suche); die letzten 24 Stunden erscheinen im Panel und in der Diagnose</item>
+        <item>Automationen: jedes Ereignis zeigt seinen Wert unter dem Namen, und die Einstellungs-Tabs blenden am Rand aus</item>
+        <item>Handy-App: ein nicht erreichbarer TV zeigt in der App einen klaren Hinweis statt einer Browser-Fehlerseite</item>
+        <item>Assistent: ist eine Aktion blockiert, verweist er auf System › Erweitert › Bestätigungen</item>
+        <item>Filme: auf der Filmseite gibt es jetzt „Aus Weiterschauen entfernen“, und der Assistent entfernt einen Titel auch per Namen; der entfernte Film verschwindet auch aus dem Startbildschirm-Highlight</item>
+        <item>Einstellungen öffnen direkt auf dem gewünschten Tab; Tabs, Startseite und Spiele schneiden keinen Text mehr ab</item>
+        <item>Namen brechen nicht mehr mitten im Wort um; Rolle und Details bei Besetzung erscheinen vollständig</item>
+        <item>Startbildschirm: die nach oben scrollende Reihe wirkt nicht mehr so, als würde sie unter die Zusammenfassung rutschen</item>
+        <item>Spiele und Hören nutzen dasselbe Graphit wie die übrigen Bildschirme</item>
+        <item>Nachtfilter: bei ausgeschaltetem TV verschwindet die Bernsteinschicht und gibt Speicher frei; sobald der Bildschirm angeht, kehrt sie sofort zurück</item>
+        <item>Designs: wähle den Look für das ganze System unter Feintuning › Design. Das neue Farbglas ist Standard (Glaskacheln, jedes Symbol in eigener Farbe); Gemütlich, Kacheln und Glas gibt es ebenfalls. Gilt für TV, Einstellungen, Web-Panel und Handy</item>
+        <item>Einstellungen: Tabs zeigen ihren vollen Namen ohne Worttrennung; bei Platzmangel blenden sie das Symbol aus</item>
+        <item>AdGuard DNS: der Jugendschutz gilt den ganzen Tag; die Schlafenszeit bleibt nur auf dem TV</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Handykamera</item>
+        <item>Adressen</item>
+        <item>Panel-Mikrofon</item>
+        <item>Untertitel und Einstellungen</item>
+        <item>AdGuard DNS</item>
+        <item>Aus Weiterschauen entfernen</item>
+        <item>Nachtfilter</item>
+        <item>Design</item>
+        <item>System-Tabs</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>Tippe in der Handy-App auf QR-Code des TV lesen und antworte bei der Kamerafrage Nicht zulassen: bietet die App Erneut versuchen in der Handysprache an?</item>
+        <item>Öffne Anderen Haushalten helfen › Ansehen, was heute gesendet wird: sehen die Adressen wie https://api.sofaly.tv/v1/… ohne Backslashes aus?</item>
+        <item>Schalte im Panel am Handy das Mikrofon ein und wieder aus: verschwindet der Hinweis „Mikrofon an“?</item>
+        <item>Schalte bei einem offenen Film die Untertitel ein, ändere die Untertitel-Verzögerung und in den Einstellungen eine Player-Einstellung; öffne den Film erneut: ist beides geblieben?</item>
+        <item>Öffne im Panel Router › AdGuard DNS, füge den Schlüssel ein und tippe auf TV mit AdGuard verbinden: zeigt Einstellungen › Netzwerk › Privates DNS „AdGuard (persönlich)“ und zeigt die Diagnose die AdGuard-Zeile?</item>
+        <item>Öffne unter Filme › Weiterschauen eine Filmseite und tippe auf Aus Weiterschauen entfernen: verschwindet der Film aus der Reihe und aus dem Film-Highlight auf dem Startbildschirm?</item>
+        <item>Schalte abends bei aktivem Nachtfilter den TV aus und wieder ein: kommt der Bernsteinton sofort zurück?</item>
+        <item>Sind Startbildschirm und Einstellungen im Farbglas-Design (Glaskacheln, jedes Symbol in anderer Farbe)? Ändert ein Designwechsel unter Feintuning › Design alles sofort?</item>
+        <item>Zeigen unter Einstellungen › System die Tabs System, Hilfe und Erweitert ihren ganzen Namen ohne Worttrennung?</item>
+    </string-array>
+</resources>

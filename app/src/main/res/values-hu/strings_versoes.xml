@@ -12,4 +12,46 @@
     <string name="ver_nao">Nem</string>
     <string name="ver_respondido_sim">„igen” válasz</string>
     <string name="ver_respondido_nao">„nem” válasz</string>
+    <string-array name="novidades">
+        <item>Telefonos app: a QR-olvasó előtt kéri a kamerát; ha elutasítod, felajánlja az Újra vagy a telefon beállításait a készülék nyelvén</item>
+        <item>Más otthonok segítése: a „Ma küldött adatok” minden szervercímet olvashatóan, fordított perjelek nélkül mutat</item>
+        <item>Panel: a telefon mikrofonjának vagy kamerájának kikapcsolása eltünteti a „Mikrofon bekapcsolva” vagy „Élőben a tévén” értesítést is</item>
+        <item>Levegőminőség: a „Veszélyes” figyelmeztető piros színnel jelenik meg</item>
+        <item>Tesztcsatorna: a frissítések részletekben jönnek, a TV kevesebbet tölt le, a kezdőképernyő pedig felszabadítja a grafikus memóriát, amíg másik app nyitva van vagy a képernyő kikapcsolt</item>
+        <item>AdGuard DNS: a panelen (Útválasztó) illeszd be az AdGuard-kulcsot, így a TV kap egy saját „Sofaly · TV neve” szervert, privát DNS-t és szülői felügyeletet (lefekvés, tiltott szolgáltatások, biztonságos YouTube és keresés); az elmúlt 24 óra a panelen és a Diagnosztikában is látszik</item>
+        <item>Automatizálások: minden esemény megmutatja az értékét a név alatt, a beállításfülek pedig halványulnak a szélén</item>
+        <item>Telefonos app: az elérhetetlen TV egyértelmű jelzést mutat az appban a böngésző hibaoldala helyett</item>
+        <item>Asszisztens: ha egy művelet tiltva van, a Rendszer › Speciális › Megerősítések menüre mutat</item>
+        <item>Filmek: a film adatlapján megjelent az „Eltávolítás a Folytatásból”, és az asszisztens név szerint is el tudja távolítani; a törölt film a kezdőképernyő kiemeléséből is kikerül</item>
+        <item>A Beállítások rögtön a kért fülön nyílnak meg; a fülek, a Kezdőlap és a Játékok már nem vágnak le szöveget</item>
+        <item>A nevek már nem törnek ketté szó közben; a karakter és a részletek a Szereplőknél teljes egészében látszanak</item>
+        <item>Kezdőképernyő: a felfelé gördülő sor már nem látszik becsúszni az összegzés alá</item>
+        <item>A Játékok és a Hallgatás ugyanazt a grafitszínt használja, mint a többi képernyő</item>
+        <item>Éjszakai szűrő: kikapcsolt tévénél a borostyán réteg eltűnik és memóriát szabadít fel; amint bekapcsol a képernyő, rögtön visszatér</item>
+        <item>Témák: válassz kinézetet az egész rendszerhez a Finomhangolás › Téma alatt. Az új Színes üveg az alapértelmezett (üvegdobozok, minden ikon saját színben); megvan a Meghitt, Csempék és Üveg is. Érvényes a tévére, a Beállításokra, a webes panelre és a telefonra</item>
+        <item>Beállítások: a fülek teljes nevet mutatnak szótörés nélkül; szűk helyen elrejtik az ikont</item>
+        <item>AdGuard DNS: a szülői felügyelet egész nap él; a lefekvési idő a tévén marad</item>
+    </string-array>
+    <string-array name="roteiro_titulos">
+        <item>Telefon kamerája</item>
+        <item>Címek</item>
+        <item>Panel mikrofonja</item>
+        <item>Felirat és beállítások</item>
+        <item>AdGuard DNS</item>
+        <item>Eltávolítás a Folytatásból</item>
+        <item>Éjszakai szűrő</item>
+        <item>Téma</item>
+        <item>Rendszer fülei</item>
+    </string-array>
+    <string-array name="roteiro_perguntas">
+        <item>A telefonos appban koppints a TV QR-kódjának beolvasására, és a kamerakérdésnél válaszd a Tiltást: felajánlja az app az Újra gombot a telefon nyelvén?</item>
+        <item>Nyisd meg a Más otthonok segítése › Ma küldött adatok menüt: a címek úgy néznek ki, mint https://api.sofaly.tv/v1/…, fordított perjelek nélkül?</item>
+        <item>A telefonos panelen kapcsold be, majd ki a mikrofont: eltűnik a „Mikrofon bekapcsolva” jelzés?</item>
+        <item>Egy megnyitott filmnél kapcsold be a feliratot, állíts a felirat késleltetésén, és a Beállításokban egy lejátszóbeállításon; nyisd meg újra a filmet: megmaradt mindkettő?</item>
+        <item>A panelen nyisd meg az Útválasztó › AdGuard DNS részt, illeszd be a kulcsot és koppints a TV csatlakoztatása az AdGuardhoz gombra: mutatja a Beállítások › Hálózat › Privát DNS az „AdGuard (személyes)” értéket, és a Diagnosztika az AdGuard sort?</item>
+        <item>A Filmek › Folytatás részben nyiss meg egy filmet, és koppints az Eltávolítás a Folytatásból gombra: eltűnik a Folytatás sorból és a kezdőképernyő Filmek kiemeléséből?</item>
+        <item>Este bekapcsolt éjszakai szűrővel kapcsold ki, majd vissza a tévét: visszajön rögtön a borostyán árnyalat?</item>
+        <item>A kezdőképernyő és a Beállítások Színes üvegben vannak (üvegdobozok, minden ikon más színű)? A téma váltása a Finomhangolás › Téma alatt mindent azonnal megváltoztat?</item>
+        <item>A Beállítások › Rendszer alatt a Rendszer, Súgó és Speciális fülek teljes nevet mutatnak szótörés nélkül?</item>
+    </string-array>
 </resources>
