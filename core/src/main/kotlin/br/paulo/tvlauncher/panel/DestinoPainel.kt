@@ -22,6 +22,7 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     SERVICOS("tvfilmes", "cartaoServicos"),
     AJUDAR_CASAS("sistema", "cartaoObservador"),
     // 14/12/2026 (Paulo): telas que o painel já faz por inteiro saem da TV (a tela antiga fica em Extras).
+    FAMILIA_CONECTADA("familia", "cartaoFamiliaConectada"),
     STORAGE("sistema", "cartaoStorage");
 
     /** O pedaço `ir=` do endereço: "extras.cartaoCasa" ou só "fotos". */
