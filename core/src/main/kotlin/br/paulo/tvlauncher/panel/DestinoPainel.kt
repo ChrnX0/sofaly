@@ -21,7 +21,10 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     ADDONS("tvfilmes", "cartaoAddons"),
     SERVICOS("tvfilmes", "cartaoServicos"),
     AJUDAR_CASAS("sistema", "cartaoObservador"),
-    // 14/12/2026 (Paulo: o painel já faz a tela inteira): as listas de apps (ocultos, visita, hóspede) vão ao cartão;
+    // 14/12/2026 (Paulo): telas que o painel já faz por inteiro saem da TV (a tela antiga fica em Extras).
+    FAMILIA_CONECTADA("familia", "cartaoFamiliaConectada"),
+    STORAGE("sistema", "cartaoStorage"),
+    // As listas de apps (ocultos, visita, hóspede) vão ao cartão;
     // o modo se escolhe nos chips do cartão (o QR leva só aba.cartão).
     APPS_ESCOLHA("apps", "cartaoAppsEscolha");
 
