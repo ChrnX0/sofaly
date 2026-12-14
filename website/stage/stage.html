@@ -293,7 +293,7 @@ __NOSCRIPT__
   <div class="nightf" aria-hidden="true"></div>
 __SOFY__
 </main>
-<script src="__P__assets/stage/i18n.js"></script>__LANGSCRIPT__
+<script src="__P__assets/stage/__I18NMAIN__"></script>__LANGSCRIPT__
 <script>
 const CARDS=__CARDS__;
 __ICONS__
@@ -678,8 +678,8 @@ addEventListener('popstate',()=>{const id=SA[location.hash.slice(1)];if(id){shPu
 metrics();
 const h0=ORDER.indexOf(location.hash.slice(1));cur=h0>=0?h0:0;
 const sel0=$('lang');Object.keys(I18N).sort((a,b)=>a==='en'?-1:b==='en'?1:0).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=(FLAG[c]||'')+' '+(I18N[c].label||c);sel0.appendChild(o)});
-/* Cada idioma vem num arquivo próprio (i18n-<l>.js, ~25 KB); i18n.js só traz o inglês + os nomes dos idiomas. */
-function ensureLang(c,cb){if(c==='en'||!I18N[c]||I18N[c].ui)return cb();const s=document.createElement('script');s.src='__P__assets/stage/i18n-'+c+'.js';
+/* Cada idioma vem num arquivo próprio (i18n-<l>.<hash>.js, ~25 KB; o mapa fica em SOFALY_I18N_FILES); i18n.js só traz o inglês + os nomes dos idiomas. */
+function ensureLang(c,cb){if(c==='en'||!I18N[c]||I18N[c].ui)return cb();const s=document.createElement('script');s.src='__P__assets/stage/'+window.SOFALY_I18N_FILES[c];
   s.onload=cb;s.onerror=()=>{delete I18N[c];cb()};document.head.appendChild(s)}
 function storeGet(){try{return localStorage.getItem('sofaly_lang')}catch(e){return null}}function storeSet(v){try{localStorage.setItem('sofaly_lang',v)}catch(e){}}
 function pickLang(){const F=document.documentElement.dataset.lang;if(F&&F!=='en'&&I18N[F])return F;let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q&&I18N[q])return q;const s=storeGet();if(s&&I18N[s])return s;
