@@ -2,14 +2,12 @@ package br.paulo.tvlauncher.alarm
 
 import br.paulo.tvlauncher.TvAccessibility
 import android.graphics.Color
-import android.graphics.PixelFormat
 import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import android.view.View
-import android.view.WindowManager
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.ScreenFilm
 import br.paulo.tvlauncher.network.VolumeLg
 import br.paulo.tvlauncher.settings.Extras
 
@@ -48,7 +46,7 @@ object SonoSuave {
     fun alfa(f: Double): Int = (ESCURO_MAX * f.coerceIn(0.0, 1.0) * 255).toInt()
 
     private val ui by lazy { Handler(Looper.getMainLooper()) }
-    private var pelicula: View? = null
+    private val pelicula = ScreenFilm()
     private var volumeAntes = -1
     @Volatile private var lgAntes = -1   // volume da LG quando começou (-1 = sem LG ou ainda não leu)
 
@@ -71,7 +69,7 @@ object SonoSuave {
             } catch (_: Exception) {}
             val lg = lgAntes
             if (lg > 0) { val app = svc.applicationContext; Fundo.rodar("SonoSuave-lg") { VolumeLg.baixarAte(app, volume(lg, f)) } }
-            por(svc, alfa(f))
+            pelicula.put(svc, Color.argb(alfa(f), 0, 0, 0))
             if (f < 1.0) ui.postDelayed(this, PASSO_MS)
         }
     }
@@ -102,7 +100,7 @@ object SonoSuave {
         val app = ctx.applicationContext
         ui.post {
             ui.removeCallbacks(passo)
-            tirar()
+            pelicula.remove()
             val v = volumeAntes
             volumeAntes = -1
             val lg = lgAntes
@@ -114,23 +112,5 @@ object SonoSuave {
         }
     }
 
-    private fun por(svc: android.accessibilityservice.AccessibilityService, a: Int) {
-        val cor = Color.argb(a, 0, 0, 0)
-        pelicula?.let { it.setBackgroundColor(cor); return }
-        val v = View(svc).apply { setBackgroundColor(cor) }
-        val p = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            PixelFormat.TRANSLUCENT,
-        )
-        try { svc.getSystemService(WindowManager::class.java).addView(v, p); pelicula = v } catch (_: Exception) {}
-    }
 
-    private fun tirar() {
-        val v = pelicula ?: return
-        pelicula = null
-        try { v.context.getSystemService(WindowManager::class.java).removeView(v) } catch (_: Exception) {}
-    }
 }
