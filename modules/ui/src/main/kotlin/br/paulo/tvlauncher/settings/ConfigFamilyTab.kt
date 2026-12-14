@@ -33,9 +33,14 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     }, lp())
     // Família conectada (degrau 3, FamiliaConectada.kt): filhos e netos mandam foto e recado por um link. Atrás do PIN
     // dos pais (o link abre a TV para quem o tiver). Abrir a tela liga o link; "Desligar" lá dentro desliga.
-    c.addView(linha(getString(R.string.famc_titulo), getString(if (FamiliaConectada.ligado(this)) R.string.famc_ligado else R.string.famc_det), seta = true) {
+    // 14/12/2026 (Paulo): o painel faz a função inteira (cartaoFamiliaConectada, PanelConnectedFamily); com o painel
+    // ligado a linha leva ao celular (QR no cartão) e a tela da TV fica em Extras › Direto na TV.
+    val famcTitulo = getString(R.string.famc_titulo)
+    c.addView(linha(famcTitulo, getString(if (FamiliaConectada.ligado(this)) R.string.famc_ligado else R.string.famc_det),
+        valor = if (painelNoCelular()) getString(R.string.cfg_no_celular) else null, seta = true) {
         // Plano (17/11/2026): o link de fora de casa é Pro; quem já ligou antes ainda entra para DESLIGAR.
         if (!FamiliaConectada.ligado(this) && !PlanosTv.pedir(this, Planos.Recurso.FAMILIA_LINK)) return@linha
+        if (painelNoCelular()) { abrirQrPainel(DestinoPainel.FAMILIA_CONECTADA, famcTitulo); return@linha }
         pedirPinParental(getString(R.string.cl_pin_painel)) {
             reconstruirAoVoltar = true
             startActivity(TvScreens.intent(this, TvScreens.CONNECTED_FAMILY))
