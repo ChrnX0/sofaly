@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Сообщить о проблеме</string>
-    <string name="rel_linha_det">Напишите, что случилось, и отправьте в Sofaly лично</string>
     <string name="rel_texto">Напишите, что случилось (микрофон клавиатуры тоже работает), и отправьте. Сообщение уходит в Sofaly лично, а не на публичную страницу. Имя, аккаунт, сеть и город не передаются.</string>
     <string name="rel_vai_junto">Что отправляется</string>
     <string name="rel_l_oque">Что случилось</string>

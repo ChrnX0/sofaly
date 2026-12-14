@@ -118,6 +118,4 @@
     <string name="cfg_sec_tema">Tema e fundo</string>
     <string name="cfg_sec_leitura">Leitura</string>
     <string name="cfg_sec_inicio">Tela inicial</string>
-    <string name="cl_calibrar">Calibração da imagem</string>
-    <string name="cl_calibrar_det">Padrões de teste: cinza, quase preto e quase branco, bordas, cores e linhas</string>
 </resources>

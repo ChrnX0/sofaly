@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Rapportera ett problem</string>
-    <string name="rel_linha_det">Skriv vad som hände och skicka det privat till Sofaly</string>
     <string name="rel_texto">Skriv vad som hände (tangentbordets mikrofon fungerar också) och skicka. Det går privat till Sofaly, aldrig till en offentlig sida. Ditt namn, konto, nätverk och stad följer inte med.</string>
     <string name="rel_vai_junto">Vad som skickas med</string>
     <string name="rel_l_oque">Vad som hände</string>
