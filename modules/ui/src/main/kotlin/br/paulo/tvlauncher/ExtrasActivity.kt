@@ -228,8 +228,12 @@ class ExtrasActivity : Activity() {
         linha({ getString(R.string.ad_titulo) }) { startActivity(Intent(this, AddonsActivity::class.java)) }
         linha({ getString(R.string.smem_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.SOFY_MEMORY)) }
         linha({ getString(R.string.sv_linha) }) { startActivity(Intent(this, ServicosFilmesActivity::class.java)) }
+        // Ajudar outras casas (14/12/2026): com o painel no ar, a Sofy leva ao celular (o painel tem os dois consentimentos,
+        // os relatórios de falhas e "O que vai hoje" inteiro); aqui, a tela da TV. O PIN vem antes: ela liga o que sai da casa.
         linha({ getString(R.string.hoh_title_short) }) {
-            startActivity(Intent(this, HelpOtherHomesActivity::class.java).putExtra(HelpOtherHomesActivity.EXTRA_MODE, HelpOtherHomesActivity.MODE_SETTINGS))
+            comPin(R.string.cl_pin_painel) {
+                startActivity(Intent(this, HelpOtherHomesActivity::class.java).putExtra(HelpOtherHomesActivity.EXTRA_MODE, HelpOtherHomesActivity.MODE_SETTINGS))
+            }
         }
         // Listas de apps (14/12/2026): nas Configurações vão ao celular; aqui, a mesma tela da TV em cada modo.
         for ((rotulo, modo) in listOf(R.string.oc_titulo to AppsEscolhaActivity.MODO_OCULTOS,

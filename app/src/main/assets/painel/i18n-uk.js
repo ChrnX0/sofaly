@@ -1,5 +1,7 @@
 // Painel em uk (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Не турбувати під час фільмів: звичайні сповіщення чекають і повертаються підсумком (будильник, дверний дзвінок і сповіщення безпеки показуються завжди)",
+"Enviar relatórios de falhas":"Надсилати звіти про збої",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"Необов’язково. Якщо Sofaly вилетить або зависне, вона надішле технічний слід до Sentry, сервісу в США: рядки коду, версію Sofaly, модель телевізора, версію Android і, якщо оновлення сповільнило роботу, два числа швидкості. Ніколи повідомлення, імена, застосунки чи те, що ви вводили. Вимкнено, доки ви не оберете.",
 "Contar também como foram os consertos":"Повідомляти також, як минули ремонти",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Лише модель телевізора, що зламалося і що це виправило, без вказівки, з якого дому. Просить вашого підтвердження і показує список того, що надсилається.",
 "Contar também como foram os consertos?":"Повідомляти також, як минули ремонти?",

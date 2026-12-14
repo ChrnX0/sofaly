@@ -58,7 +58,8 @@ class SofyMemoryActivity : Activity() {
         linha(t, lista, getString(R.string.smem_tudo), null, getString(R.string.smem_tudo_det)) { esquecer(memorias, memorias.size) }
         // Rede de Sofys (27/11/2026): o que ela compartilha com outras casas fica junto do que ela sabe, com o desligar.
         // Vieses fase 2, Forte (11/12/2026): com o painel ligado, o ajuste se faz no celular (#2077 pôs os dois
-        // consentimentos no painel); sem painel, abre a tela da TV como antes.
+        // consentimentos no painel; 14/12 os relatórios de falhas e o bloco do Sentry em "O que vai hoje"); sem painel,
+        // abre a tela da TV como antes (ela também fica em Extras > Direto na TV).
         val noCelular = PainelArmazem.podeLigar(this) && PainelWeb.ligado()
         linha(t, lista, getString(R.string.hoh_title_short), if (noCelular) getString(R.string.cfg_no_celular) else null,
             getString(R.string.hoh_row_det)) {

@@ -1544,6 +1544,11 @@
             <p class="aviso-curto">Uma vez por dia, só o nome e a versão dos apps que travaram ou ficaram lentos aqui e as regras que o Sofaly usa para conferir as telas, sem dizer de qual casa. Receber o que outras casas viram fica sempre ligado.</p>
             <label class="marcar"><input id="sofyAjudarConsertos" type="checkbox" disabled> Contar também como foram os consertos</label>
             <p class="aviso-curto">Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.</p>
+            <!-- Relatórios de falhas (Sentry, 14/12/2026): a mesma chave da tela da TV, desligada de fábrica; some quando o build não tem o serviço. -->
+            <div id="blocoSentry" hidden>
+              <label class="marcar"><input id="sofyRelatoriosFalhas" type="checkbox"> Enviar relatórios de falhas</label>
+              <p class="aviso-curto">Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.</p>
+            </div>
             <details class="mais-opcoes" id="detAjudaCasas">
               <summary>Como funciona</summary>
               <p class="aviso-curto" id="ajudaEstado"></p>

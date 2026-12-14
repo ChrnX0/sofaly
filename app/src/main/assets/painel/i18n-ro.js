@@ -1,5 +1,7 @@
 // Painel em ro (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nu deranja în timpul filmelor: notificările obișnuite așteaptă și revin într-un rezumat (alarma, soneria și alertele de siguranță apar mereu)",
+"Enviar relatórios de falhas":"Trimite rapoarte de blocare",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"Opțional. Dacă Sofaly se oprește sau îngheață, trimite o urmă tehnică la Sentry, un serviciu din SUA: linii de cod, versiunea Sofaly, modelul TV-ului, versiunea Android și, dacă o actualizare a încetinit-o, două numere de viteză. Niciodată mesaje, nume, aplicații sau ceva ce ați scris. Oprit până alegeți.",
 "Contar também como foram os consertos":"Spune și cum au mers reparațiile",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Doar modelul televizorului, ce s-a stricat și ce a reparat, fără a spune din ce casă. Cere confirmarea ta, cu lista a ceea ce se trimite.",
 "Contar também como foram os consertos?":"Spui și cum au mers reparațiile?",

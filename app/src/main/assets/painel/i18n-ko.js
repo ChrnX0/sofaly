@@ -1,5 +1,7 @@
 // Painel em ko (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"영화 중 방해 금지: 일반 알림은 기다렸다가 요약으로 다시 표시됩니다(알람, 초인종, 안전 알림은 항상 표시)",
+"Enviar relatórios de falhas":"충돌 보고서 보내기",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"선택 사항입니다. Sofaly가 충돌하거나 멈추면 미국 서비스인 Sentry로 기술 기록을 보냅니다. 코드 줄, Sofaly 버전, TV 모델, Android 버전, 그리고 업데이트로 느려졌다면 속도 수치 두 개입니다. 메시지, 이름, 앱, 입력한 내용은 절대 보내지 않습니다. 선택하기 전까지 꺼져 있습니다.",
 "Contar também como foram os consertos":"수리가 어떻게 됐는지도 알리기",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"TV 모델, 고장 난 것, 고친 것만 보내며 어느 집인지는 알리지 않습니다. 보내는 내용 목록과 함께 확인을 요청합니다.",
 "Contar também como foram os consertos?":"수리가 어떻게 됐는지도 알릴까요?",

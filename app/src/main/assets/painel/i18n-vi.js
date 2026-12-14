@@ -1,5 +1,7 @@
 // Painel em vi (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Không làm phiền khi xem phim: thông báo thường sẽ chờ và quay lại trong bản tóm tắt (báo thức, chuông cửa và cảnh báo an toàn luôn hiện)",
+"Enviar relatórios de falhas":"Gửi báo cáo sự cố",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"Tùy chọn. Nếu Sofaly bị sập hoặc treo, nó gửi dấu vết kỹ thuật đến Sentry, một dịch vụ của Mỹ: các dòng mã, phiên bản Sofaly, mẫu TV, phiên bản Android và, nếu một bản cập nhật làm chậm đi, hai con số về tốc độ. Không bao giờ gửi tin nhắn, tên, ứng dụng hay bất cứ thứ gì bạn đã gõ. Tắt cho đến khi bạn chọn.",
 "Contar também como foram os consertos":"Chia sẻ cả việc sửa chữa diễn ra thế nào",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Chỉ gồm mẫu TV, cái gì hỏng và cái gì đã sửa được, không nói là nhà nào. Sẽ hỏi xác nhận của bạn, kèm danh sách những gì được gửi.",
 "Contar também como foram os consertos?":"Chia sẻ cả việc sửa chữa diễn ra thế nào?",
