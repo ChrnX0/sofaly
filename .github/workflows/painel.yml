@@ -8,6 +8,8 @@ on:
     paths:
       - 'app/src/main/assets/painel/**'
       - 'scripts/painel-navegador.mjs'
+      - 'scripts/painel-medidas.mjs'
+      - 'scripts/painel-tv-falsa.mjs'
       - 'scripts/painel-interacao.mjs'
       - 'scripts/padrao-visual*'
       - 'site/**'
@@ -38,6 +40,10 @@ jobs:
       - name: Fluxos com PIN, sessão caída e botões
         if: always()
         run: node scripts/painel-interacao.mjs
+      # Foco visível, ordem do Tab e armadilha de teclado (WCAG 2.4.3, 2.4.7, 2.1.2), contraste: reprova se falhar.
+      - name: Foco, ordem do Tab e contraste
+        if: always()
+        run: node scripts/painel-medidas.mjs --reprova
       # Padrão visual (27/11/2026): contraste, letra, fundo azulado e dica de tecla no painel e no site, escuro e claro.
       - name: Padrão visual do painel e do site
         if: always()

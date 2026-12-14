@@ -145,6 +145,7 @@ a { color: var(--texto); text-decoration: underline; text-underline-offset: 3px;
 a:hover { text-decoration-color: currentColor; }
 ::selection { background: var(--trecho); }
 :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+audio:focus, video:focus { outline: 3px solid var(--foco); outline-offset: 2px; }   /* player nativo (Ouvir aqui): o anel aparece também nele */
 
 /* Ícones de linha (sprite no index.html) */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -512,6 +513,7 @@ dialog.busca[open] { display: flex; }
 dialog.busca::backdrop { background: var(--veu); backdrop-filter: blur(6px); }
 #campoBusca { border: none; border-bottom: 1px solid var(--borda); border-radius: 0; padding: 20px 20px; font-size: 20px; min-height: 62px; box-shadow: none;
   background: transparent; color: var(--texto); width: 100%; outline: none; }
+#campoBusca:focus { box-shadow: inset 0 -3px 0 var(--foco); }   /* anel do campo da busca: faixa grossa na base (sem contorno, que o vidro corta) */
 #resultadosBusca { list-style: none; margin: 0; padding: 8px; overflow-y: auto; flex: 1; }
 #resultadosBusca li { display: flex; align-items: center; gap: 12px; padding: 12px 12px; border-radius: 14px; cursor: pointer; }
 #resultadosBusca li.marcado { background: var(--selecao); color: var(--selecao-texto); }
@@ -1634,6 +1636,7 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 @media (max-width: 899px) {
   #abaControle { display: flex; flex-direction: column; }
   #abaControle > .titulo-pagina { order: -2; }
+  #abaControle > .indice-chips { order: -1; }   /* o índice vem logo abaixo do título, como nas outras páginas; no HTML ele também vem antes da cruz (a ordem do Tab segue a tela, WCAG 2.4.3) */
   #abaControle > .controle { order: -1; margin-bottom: 16px; gap: 14px; }
   #abaControle .dpad { grid-template-columns: repeat(3, min(30vw, 108px)); grid-template-rows: repeat(3, min(30vw, 108px)); }
   #abaControle .dpad button { font-size: 20px; }
