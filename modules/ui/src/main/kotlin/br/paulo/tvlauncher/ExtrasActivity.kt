@@ -198,6 +198,11 @@ class ExtrasActivity : Activity() {
             val abrir = { startActivity(Intent(this, AgendaFamiliaActivity::class.java)) }
             if (PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(R.string.cl_pin_painel)) { if (it) abrir() } else abrir()
         }
+        // Rotinas (14/12/2026): em Automações vão ao celular com o painel no ar; aqui, a lista da TV (o PIN vem antes, se houver).
+        linha({ getString(R.string.cfg_rotinas) }) {
+            val abrir = { startActivity(Intent(this, RotinasActivity::class.java)) }
+            if (PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(R.string.cl_pin_painel)) { if (it) abrir() } else abrir()
+        }
         linha({ getString(R.string.plg_titulo) }) {
             // Como na linha das Configurações: com PIN, ele vem antes da lista de plugins.
             val abrir = { startActivity(Intent(this, PluginsActivity::class.java)) }
