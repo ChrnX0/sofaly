@@ -81,7 +81,8 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
         WifiVisita.mostrarQr(this)
     }, lp())
     // A lista de apps do modo visita era longa e ficava aberta aqui; agora é uma tela própria (AppsEscolhaActivity).
-    c.addView(linha(getString(R.string.cl_apps_visita), getString(R.string.cfg2_apps_visita_det), seta = true) {
+    // 14/12/2026: com o painel ligado, vai ao cartão de listas de apps no celular (chip "visita"); a tela da TV fica em Extras.
+    c.addView(linhaCelular(getString(R.string.cl_apps_visita), getString(R.string.cfg2_apps_visita_det), DestinoPainel.APPS_ESCOLHA) {
         startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_VISITA))
     }, lp())
     secaoHospede(c)
@@ -122,7 +123,7 @@ internal fun ConfigLauncherActivity.secaoHospede(c: LinearLayout) {
         linhaTotal.ligado(novo)
     }
     c.addView(linhaTotal, lp())
-    c.addView(linha(getString(R.string.hos_apps), getString(R.string.hos_apps_det), seta = true) {
+    c.addView(linhaCelular(getString(R.string.hos_apps), getString(R.string.hos_apps_det), DestinoPainel.APPS_ESCOLHA) {
         reconstruirAoVoltar = true
         startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_HOSPEDE))
     }, lp())
