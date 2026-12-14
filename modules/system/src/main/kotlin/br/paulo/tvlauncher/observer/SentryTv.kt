@@ -18,7 +18,7 @@ import java.util.UUID
  */
 object SentryTv {
     /** DSN do projeto "sofaly-tv" (não é segredo: só aceita eventos). Vazio = recurso inexistente neste build. */
-    const val DSN = ""
+    const val DSN = "https://a7cd074ad8f24fd947e9956bda56f644@o4511327326568448.ingest.us.sentry.io/4512601752797184"
     const val KEY = "sentry_report"
     /** Versão do texto aceito (como [SofyConsent]): mudou o que vai, suba e a TV pergunta de novo. */
     const val VERSION = 1
