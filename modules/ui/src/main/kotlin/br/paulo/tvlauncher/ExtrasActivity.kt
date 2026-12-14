@@ -203,6 +203,23 @@ class ExtrasActivity : Activity() {
             val abrir = { startActivity(Intent(this, RotinasActivity::class.java)) }
             if (PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(R.string.cl_pin_painel)) { if (it) abrir() } else abrir()
         }
+        // Automações, DNS e Bloqueio de canais (14/12/2026): nas Configurações vão ao celular com o painel no ar; aqui, as
+        // telas da TV. Com PIN, ele vem antes (como nas Configurações para o Bloqueio; Automações e DNS mudam a casa toda).
+        fun comPin(titulo: Int, abrir: () -> Unit) =
+            if (PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(titulo)) { if (it) abrir() } else abrir()
+        linha({ getString(R.string.aut_titulo) }) { comPin(R.string.cl_pin_painel) { startActivity(Intent(this, AutomacoesActivity::class.java)) } }
+        linha({ getString(R.string.cfg_dns) }) { comPin(R.string.cl_pin_painel) { startActivity(Intent(this, DnsActivity::class.java)) } }
+        // Canais só vêm das contas de TV (PlayPolicy.Power.LIVE_TV_LISTS): na Play a lista viria sempre vazia.
+        if (br.paulo.tvlauncher.PlayPolicy.allowed(br.paulo.tvlauncher.PlayPolicy.Power.LIVE_TV_LISTS, br.paulo.tvlauncher.BuildConfig.PLAY)) {
+            linha({ getString(R.string.cl_escolher_bloqueados) }) {
+                comPin(R.string.cl_pin_parental) { startActivity(Intent(this, BloqueioCanaisActivity::class.java)) }
+            }
+            linha({ getString(R.string.cfg_infantil_escolher) }) {
+                comPin(R.string.cl_pin_parental) {
+                    startActivity(Intent(this, BloqueioCanaisActivity::class.java).putExtra(BloqueioCanaisActivity.EXTRA_INFANTIS, true))
+                }
+            }
+        }
         linha({ getString(R.string.plg_titulo) }) {
             // Como na linha das Configurações: com PIN, ele vem antes da lista de plugins.
             val abrir = { startActivity(Intent(this, PluginsActivity::class.java)) }

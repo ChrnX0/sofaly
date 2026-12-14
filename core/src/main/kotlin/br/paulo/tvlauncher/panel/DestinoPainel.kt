@@ -30,7 +30,13 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     // o modo se escolhe nos chips do cartão (o QR leva só aba.cartão).
     APPS_ESCOLHA("apps", "cartaoAppsEscolha"),
     AGENDA_FAMILIA("familia", "cartaoAgendaFamilia"),
-    ROTINAS("casa", "cartaoRotinas");
+    ROTINAS("casa", "cartaoRotinas"),
+    // As 4 telas parciais (14/12/2026): o painel faz a função inteira, então saem da TV como as de cima.
+    DNS("avancado", "cartaoDns"),
+    // Vai direto à lista (um <details>, que o painel abre ao chegar); o "Ver mais" cobre categorias de mais de 300 canais.
+    BLOQUEIO_CANAIS("familia", "detBloqueio"),
+    // Automações = rotinas, botões do controle, eventos e "só se": os cartões ficam juntos na aba Casa, a partir das Rotinas.
+    AUTOMACOES("casa", "cartaoRotinas");
 
     /** O pedaço `ir=` do endereço: "extras.cartaoCasa" ou só "fotos". */
     val ir: String get() = if (cartao.isEmpty()) aba else "$aba.$cartao"
