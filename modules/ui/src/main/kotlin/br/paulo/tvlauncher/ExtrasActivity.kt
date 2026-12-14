@@ -180,6 +180,7 @@ class ExtrasActivity : Activity() {
         secao(R.string.extras_sec_direto_tv)
         linha({ getString(R.string.bkn_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP)) }
         linha({ getString(R.string.cuidar_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.CARE_FROM_AFAR)) }
+        linha({ getString(R.string.st_titulo) }) { startActivity(Intent(this, StorageActivity::class.java)) }
         linha({ getString(R.string.plg_titulo) }) {
             // Como na linha das Configurações: com PIN, ele vem antes da lista de plugins.
             val abrir = { startActivity(Intent(this, PluginsActivity::class.java)) }

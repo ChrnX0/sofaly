@@ -20,7 +20,9 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     PLUGINS("telainicial", "cartaoPlugins"),
     ADDONS("tvfilmes", "cartaoAddons"),
     SERVICOS("tvfilmes", "cartaoServicos"),
-    AJUDAR_CASAS("sistema", "cartaoObservador");
+    AJUDAR_CASAS("sistema", "cartaoObservador"),
+    // 14/12/2026 (Paulo): telas que o painel já faz por inteiro saem da TV (a tela antiga fica em Extras).
+    STORAGE("sistema", "cartaoStorage");
 
     /** O pedaço `ir=` do endereço: "extras.cartaoCasa" ou só "fotos". */
     val ir: String get() = if (cartao.isEmpty()) aba else "$aba.$cartao"
