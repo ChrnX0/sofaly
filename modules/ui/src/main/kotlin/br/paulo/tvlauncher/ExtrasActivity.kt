@@ -187,6 +187,11 @@ class ExtrasActivity : Activity() {
             val abrir = { startActivity(TvScreens.intent(this, TvScreens.CONNECTED_FAMILY)) }
             if (PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(R.string.cl_pin_painel)) { if (it) abrir() } else abrir()
         }
+        linha({ getString(R.string.casas_menu) }) {
+            // Como na linha das Configurações: com PIN, ele vem antes (uma casa ligada pode mandar convites para esta TV).
+            val abrir = { startActivity(Intent(this, CasasActivity::class.java)) }
+            if (PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(R.string.cl_pin_painel)) { if (it) abrir() } else abrir()
+        }
         linha({ getString(R.string.st_titulo) }) { startActivity(Intent(this, StorageActivity::class.java)) }
         linha({ getString(R.string.plg_titulo) }) {
             // Como na linha das Configurações: com PIN, ele vem antes da lista de plugins.

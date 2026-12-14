@@ -13,6 +13,7 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     TIME("casa", "cartaoTime"),
     MURAL("energia", "cartaoMural"),
     CUIDAR("familia", "cartaoCuidar"),   // Cuidar de longe (15/11/2026): lembretes e quem recebe
+    CASAS("familia", "cartaoCasas"),   // Outras casas (14/12/2026): código, ligar, lista e remover
     FOTOS("energia", "cartaoFotosDoProtetorDeTela"),
     ROTEADOR("avancado", "cartaoRoteadorUniFi"),
     // Vieses fase 2, proposta Forte (11/12/2026): telas de muitas escolhas viram "Ajustar no celular" (QR até o cartão).
