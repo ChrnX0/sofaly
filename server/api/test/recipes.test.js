@@ -70,3 +70,21 @@ test('assina a lista: a assinatura confere com a chave pública e sem chave sai 
   const semChave = await (await handleRecipes({ FLEET: env.FLEET })).json();
   assert.equal(semChave.sig, null);
 });
+
+test('chave inválida: 503 sem cache (não guarda sig:null por 1 h) e deixa rastro no log; sem chave não cacheia', async () => {
+  const { handleRecipes } = await import('../src/recipes.js');
+  const fleet = { recipes: async () => ({ day: 1, recipes: [] }) };
+  const FLEET = { idFromName: () => 'id', get: () => fleet };
+  const erros = [];
+  const orig = console.error;
+  console.error = (...a) => erros.push(a.join(' '));
+  let r;
+  try { r = await handleRecipes({ FLEET, RECIPES_SIGNING_KEY: 'não-é-base64-pkcs8!' }); } finally { console.error = orig; }
+  assert.equal(r.status, 503);
+  assert.equal(r.headers.get('cache-control'), 'no-store');
+  assert.equal(erros.length, 1);
+  assert.match(erros[0], /recipes: assinatura falhou/);
+  const sem = await handleRecipes({ FLEET });
+  assert.equal(sem.status, 200);
+  assert.equal(sem.headers.get('cache-control'), 'no-store');
+});
