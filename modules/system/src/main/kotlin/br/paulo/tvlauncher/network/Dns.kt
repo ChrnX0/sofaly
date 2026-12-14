@@ -164,9 +164,14 @@ object Dns {
      * por IP ([internetPorIp]; sem isso é queda da internet, não do DNS). Guarda qual
      * servidor caiu ([servidorQueCaiu]) para a tela de Configurações avisar e para dar para voltar a ele.
      * Chamar fora da thread da tela. Devolve true se trocou.
+     *
+     * No caminho de volta (14/12/2026): no Automático com a marca de queda, tenta o servidor escolhido de novo
+     * ([voltarAoEscolhidoSeVoltou]); assim os mesmos três lugares que já chamam esta função (HOME retomada, guardião a
+     * cada 10 min, rede que subiu) também desfazem a troca quando a queda passa.
      */
     fun voltarAoAutomaticoSeQuebrado(ctx: Context): Boolean {
         val e = atual(ctx)
+        if (e.modo == Modo.AUTOMATICO) { voltarAoEscolhidoSeVoltou(ctx); return false }
         if (e.modo != Modo.HOST) return false
         val cm = ctx.getSystemService(ConnectivityManager::class.java)
         // A rede Wi-Fi, não a "ativa": com o AdGuard VPN ligado a ativa é a VPN, e quem perde a validação quando o DNS
@@ -187,6 +192,94 @@ object Dns {
         android.util.Log.w("TvLauncher.Dns", "DNS fixo ${e.host} sem resposta; voltei para o automatico (gravou=$trocou)")
         if (trocou) prefs(ctx).edit().putString(CHAVE_CAIU, e.host).apply()
         return trocou
+    }
+
+    private const val CHAVE_TENTOU = "caiu_tentou_em"   // hora (relógio do dia, ms) da última tentativa de voltar
+    /** Intervalo entre tentativas de voltar ao escolhido: cada uma faz uma conexão TLS e, se trocar, até ~27 s de conferência. */
+    const val INTERVALO_VOLTA_MS = 30 * 60_000L
+
+    /**
+     * Regra pura (DnsVoltaTest) de quando tentar o servidor que caiu de novo. Só com TUDO isto:
+     *  - há marca de queda ([caiu]) e o sistema segue no Automático que a queda pôs;
+     *  - o Wi-Fi está validado (internet de pé; sem ela o teste falharia por outro motivo);
+     *  - nenhuma pausa do AdGuard está correndo e o servidor que caiu não é o do AdGuard (o AdGuard tem a volta dele);
+     *  - a última tentativa foi há [INTERVALO_VOLTA_MS] ou mais (relógio que andou para trás conta como "já deu").
+     */
+    fun deveTentarVoltar(caiu: String?, modo: Modo, wifiValidado: Boolean, pausaAdGuard: Boolean,
+                         caiuEhDoAdGuard: Boolean, agoraMs: Long, ultimaMs: Long): Boolean {
+        if (caiu.isNullOrBlank() || modo != Modo.AUTOMATICO) return false
+        if (!wifiValidado || pausaAdGuard || caiuEhDoAdGuard) return false
+        return ultimaMs <= 0L || agoraMs < ultimaMs || agoraMs - ultimaMs >= INTERVALO_VOLTA_MS
+    }
+
+    /**
+     * Se o servidor fixo que caiu voltou a responder, põe a TV nele de novo e apaga o aviso. Antes a troca para o
+     * Automático era para sempre: uma queda curta deixava a casa sem o DNS escolhido (o filtro de malware, o da
+     * família) até alguém abrir a tela de DNS. Pergunta ao servidor direto ([servidorResponde]) antes de mexer no
+     * sistema; depois de trocar, [DnsSeguro.conferirDepoisDeTrocar] testa como os apps veem e desfaz se não resolver
+     * (aí a marca fica e a próxima tentativa é daqui a [INTERVALO_VOLTA_MS]). Chamar fora da thread da tela.
+     * Devolve true se voltou.
+     */
+    fun voltarAoEscolhidoSeVoltou(ctx: Context): Boolean {
+        val p = prefs(ctx)
+        val caiu = p.getString(CHAVE_CAIU, null)
+        val cm = ctx.getSystemService(ConnectivityManager::class.java) ?: return false
+        @Suppress("DEPRECATION")
+        val wifi = cm.allNetworks.firstOrNull {
+            cm.getNetworkCapabilities(it)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+        }
+        val validado = wifi?.let { cm.getNetworkCapabilities(it) }
+            ?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
+        val agora = System.currentTimeMillis()
+        if (!deveTentarVoltar(caiu, atual(ctx).modo, validado, AdGuardStore.pausaAte(ctx) != null,
+                caiu.equals(AdGuardStore.hostDot(ctx), ignoreCase = true), agora, p.getLong(CHAVE_TENTOU, 0L))) return false
+        p.edit().putLong(CHAVE_TENTOU, agora).apply()
+        val host = caiu ?: return false
+        if (wifi == null || !servidorResponde(wifi, host)) {
+            android.util.Log.i("TvLauncher.Dns", "DNS $host ainda sem resposta; sigo no automatico")
+            return false
+        }
+        val antes = Estado(Modo.AUTOMATICO, null)
+        val novo = Estado(Modo.HOST, host)
+        if (!aplicar(ctx, Modo.HOST, host)) return false
+        if (DnsSeguro.conferirDepoisDeTrocar(ctx, antes, novo)) {
+            android.util.Log.w("TvLauncher.Dns", "DNS $host respondeu direto mas nao resolveu pelo sistema; fiquei no automatico")
+            return false
+        }
+        if (!DnsSeguro.igual(atual(ctx), novo)) return false   // alguém trocou nesse meio tempo: a escolha é dele
+        p.edit().remove(CHAVE_CAIU).remove(CHAVE_TENTOU).apply()
+        android.util.Log.w("TvLauncher.Dns", "DNS $host voltou a responder; voltei para ele")
+        return true
+    }
+
+    /**
+     * O servidor DoT [host] responde pela [rede]? Conecta na porta 853, faz o TLS com a confiança padrão do Android,
+     * CONFERE que o certificado é de [host] (o verificador de nome padrão do HTTPS; nada é afrouxado) e faz uma pergunta
+     * de DNS de verdade ([DotProbe]). O nome do servidor é resolvido pelo DNS atual (o Automático). Faz rede.
+     */
+    fun servidorResponde(rede: android.net.Network, host: String, nome: String = "www.google.com"): Boolean {
+        val enderecos = runCatching { rede.getAllByName(host).take(2) }.getOrNull() ?: return false
+        val id = java.security.SecureRandom().nextInt(0x10000)
+        return enderecos.any { ip ->
+            runCatching {
+                rede.socketFactory.createSocket().use { cru ->
+                    cru.connect(java.net.InetSocketAddress(ip, 853), 3_000)
+                    cru.soTimeout = 4_000
+                    val fabrica = javax.net.ssl.SSLSocketFactory.getDefault() as javax.net.ssl.SSLSocketFactory
+                    (fabrica.createSocket(cru, host, 853, true) as javax.net.ssl.SSLSocket).use { tls ->
+                        tls.startHandshake()
+                        if (!javax.net.ssl.HttpsURLConnection.getDefaultHostnameVerifier().verify(host, tls.session)) return@use false
+                        val saida = tls.outputStream
+                        saida.write(DotProbe.pergunta(id, nome)); saida.flush()
+                        val entrada = java.io.DataInputStream(tls.inputStream)
+                        val tamanho = entrada.readUnsignedShort()
+                        if (tamanho < 12) return@use false
+                        val corpo = ByteArray(tamanho).also { entrada.readFully(it) }
+                        DotProbe.respostaBoa(id, corpo)
+                    }
+                }
+            }.getOrDefault(false)
+        }
     }
 
     /** Endereços públicos conhecidos (IP, sem DNS) e as portas: um responder basta para dizer "a internet está de pé". */
