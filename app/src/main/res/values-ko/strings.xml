@@ -22,7 +22,7 @@
     <string name="cfg_instalando">다운로드 및 확인 중…</string>
     <string name="cfg_sec_rede">네트워크</string>
     <string name="cfg_dns">비공개 DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s 응답 없음, 자동으로 되돌림"</string>
+    <string name="cfg_dns_reserva">" · %1$s 응답 없음. 사용 중: %2$s (복구될 때까지)"</string>
     <string name="cfg_velocidade">인터넷 속도 테스트</string>
     <string name="cfg_velocidade_det">25MB를 다운로드하여 측정</string>
     <string name="cfg_testando">테스트 중…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">암호화 사용 안 함</string>
     <string name="diag_resolve">이름 확인 가능(%1$d ms)</string>
     <string name="diag_nao_resolve">이름을 확인하지 못함</string>
-    <string name="diag_caiu">%1$s이(가) 이전에 실패하여 자동으로 되돌렸습니다</string>
+    <string name="diag_reserva">%1$s 장애. 사용 중: %2$s (복구될 때까지)</string>
     <string name="diag_nenhum_app">앱 없음</string>
     <string name="diag_vpn_nada">고정되었거나 켜진 VPN 없음</string>
     <string name="diag_vpn_desc">%1$s 고정됨, 그러나 연결 끊김(VPN 없이 인터넷은 계속 작동)</string>

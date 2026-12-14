@@ -22,7 +22,7 @@
     <string name="cfg_instalando">загрузка и проверка…</string>
     <string name="cfg_sec_rede">Сеть</string>
     <string name="cfg_dns">Частный DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s не ответил, возврат к автоматическому"</string>
+    <string name="cfg_dns_reserva">" · %1$s не ответил. Сейчас: %2$s, пока он не вернётся"</string>
     <string name="cfg_velocidade">Проверить скорость интернета</string>
     <string name="cfg_velocidade_det">Загружает 25 МБ и измеряет</string>
     <string name="cfg_testando">Проверка…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">шифрование НЕ включено</string>
     <string name="diag_resolve">разрешает имена (%1$d мс)</string>
     <string name="diag_nao_resolve">НЕ разрешает имена</string>
-    <string name="diag_caiu">%1$s ранее не сработал, и я вернул автоматический</string>
+    <string name="diag_reserva">%1$s отказал. Сейчас: %2$s, пока он не вернётся</string>
     <string name="diag_nenhum_app">нет приложения</string>
     <string name="diag_vpn_nada">VPN не закреплён и не активен</string>
     <string name="diag_vpn_desc">%1$s закреплён, но ОТКЛЮЧЁН (интернет работает без VPN)</string>

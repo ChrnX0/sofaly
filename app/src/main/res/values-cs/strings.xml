@@ -23,7 +23,7 @@
     <string name="cfg_instalando">stahování a kontrola…</string>
     <string name="cfg_sec_rede">Síť</string>
     <string name="cfg_dns">Soukromé DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s neodpovědělo, přepnuto zpět na automatické"</string>
+    <string name="cfg_dns_reserva">" · %1$s neodpověděl. Používá se: %2$s, dokud se nevrátí"</string>
     <string name="cfg_velocidade">Test rychlosti internetu</string>
     <string name="cfg_velocidade_det">Stáhne 25 MB a změří</string>
     <string name="cfg_testando">Testuje se…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">šifrování NENÍ aktivní</string>
     <string name="diag_resolve">překládá názvy (%1$d ms)</string>
     <string name="diag_nao_resolve">NEpřekládá názvy</string>
-    <string name="diag_caiu">%1$s předtím selhalo a přepnul jsem zpět na automatické</string>
+    <string name="diag_reserva">%1$s selhal. Používá se: %2$s, dokud se nevrátí</string>
     <string name="diag_nenhum_app">žádná aplikace</string>
     <string name="diag_vpn_nada">žádná VPN není připnutá ani zapnutá</string>
     <string name="diag_vpn_desc">%1$s připnuta, ale ODPOJENA (internet funguje i bez VPN)</string>

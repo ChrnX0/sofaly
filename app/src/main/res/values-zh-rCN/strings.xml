@@ -22,7 +22,7 @@
     <string name="cfg_instalando">正在下载并校验…</string>
     <string name="cfg_sec_rede">网络</string>
     <string name="cfg_dns">私人 DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s 未响应，已切回自动"</string>
+    <string name="cfg_dns_reserva">" · %1$s 无响应。正在使用：%2$s，直到它恢复"</string>
     <string name="cfg_velocidade">测试网速</string>
     <string name="cfg_velocidade_det">下载 25 MB 并测量</string>
     <string name="cfg_testando">测试中…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">加密未启用</string>
     <string name="diag_resolve">可以解析域名（%1$d 毫秒）</string>
     <string name="diag_nao_resolve">无法解析域名</string>
-    <string name="diag_caiu">%1$s 之前出现故障，已切回自动</string>
+    <string name="diag_reserva">%1$s 出现故障。正在使用：%2$s，直到它恢复</string>
     <string name="diag_nenhum_app">无应用</string>
     <string name="diag_vpn_nada">没有已固定或开启的 VPN</string>
     <string name="diag_vpn_desc">已固定 %1$s，但已断开（没有 VPN 也能上网）</string>

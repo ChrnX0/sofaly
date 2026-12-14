@@ -8,25 +8,42 @@ import org.junit.Test
 
 /**
  * Volta ao DNS escolhido depois de uma queda (14/12/2026): a Sala ficou dias no Automático com o aviso "Cloudflare não
- * respondeu" e a porta 853 da Cloudflare aberta. Aqui a regra de quando tentar e a pergunta DoT montada à mão.
+ * respondeu" e a porta 853 da Cloudflare aberta. Aqui a regra de quando tentar (espera crescente 1, 2, 5, 15, 30 min e a
+ * tentativa forçada quando a rede valida) e a pergunta DoT montada à mão.
  */
 class DnsVoltaTest {
     private val agora = 1_800_000_000_000L
-    private fun tenta(caiu: String? = "security.cloudflare-dns.com", modo: Modo = Modo.AUTOMATICO, validado: Boolean = true,
-                      pausa: Boolean = false, doAdGuard: Boolean = false, ultima: Long = 0L) =
-        Dns.deveTentarVoltar(caiu, modo, validado, pausa, doAdGuard, agora, ultima)
+    private val min = 60_000L
+    private fun tenta(caiu: String? = "security.cloudflare-dns.com", noEstado: Boolean = true, validado: Boolean = true,
+                      pausa: Boolean = false, doAdGuard: Boolean = false, feitas: Int = 0, ultima: Long = 0L,
+                      forcar: Boolean = false) =
+        DnsFallback.deveTentarVoltar(caiu, noEstado, validado, pausa, doAdGuard, feitas, agora, ultima, forcar)
 
     @Test fun tentaQuandoCaiuEAInternetEstaDePe() = assertTrue(tenta())
     @Test fun semMarcaNaoTenta() { assertFalse(tenta(caiu = null)); assertFalse(tenta(caiu = " ")) }
-    @Test fun dnsTrocadoPorForaNaoTenta() { assertFalse(tenta(modo = Modo.HOST)); assertFalse(tenta(modo = Modo.DESLIGADO)) }
-    @Test fun semInternetValidadaNaoTenta() = assertFalse(tenta(validado = false))
-    @Test fun pausaDoAdGuardNaoTenta() { assertFalse(tenta(pausa = true)); assertFalse(tenta(doAdGuard = true)) }
+    @Test fun dnsTrocadoPorForaNaoTenta() = assertFalse(tenta(noEstado = false))
+    @Test fun semInternetValidadaNaoTenta() { assertFalse(tenta(validado = false)); assertFalse(tenta(validado = false, forcar = true)) }
+    @Test fun pausaDoAdGuardNaoTenta() { assertFalse(tenta(pausa = true)); assertFalse(tenta(doAdGuard = true, forcar = true)) }
 
-    @Test fun esperaMeiaHoraEntreTentativas() {
-        assertFalse(tenta(ultima = agora - 60_000L))
-        assertFalse(tenta(ultima = agora - Dns.INTERVALO_VOLTA_MS + 1))
-        assertTrue(tenta(ultima = agora - Dns.INTERVALO_VOLTA_MS))
-        assertTrue("relógio que voltou não trava a tentativa", tenta(ultima = agora + 3_600_000L))
+    @Test fun esperaCresce1_2_5_15_30MinutosEDepoisFicaEm30() {
+        assertEquals(listOf(1L, 2L, 5L, 15L, 30L, 30L, 30L).map { it * min }, (0..6).map { DnsFallback.espera(it) })
+        listOf(1L, 2L, 5L, 15L, 30L, 30L).forEachIndexed { feitas, m ->
+            assertFalse("tentativa ${feitas + 1} antes da hora", tenta(feitas = feitas, ultima = agora - m * min + 1))
+            assertTrue("tentativa ${feitas + 1} na hora", tenta(feitas = feitas, ultima = agora - m * min))
+        }
+        assertEquals(30 * min - 10 * min, DnsFallback.faltaParaTentar(5, agora, agora - 10 * min))
+    }
+
+    @Test fun relogioQueVoltouNaoTravaATentativa() {
+        assertTrue(tenta(feitas = 4, ultima = agora + 3_600_000L))
+        assertEquals(0L, DnsFallback.faltaParaTentar(4, agora, agora + 3_600_000L))
+    }
+
+    @Test fun redeQueValidouAdiantaATentativaMasNoMaximoUmaPorMinuto() {
+        assertFalse("sem forçar espera os 15 min", tenta(feitas = 3, ultima = agora - 2 * min))
+        assertTrue("rede validou: tenta já", tenta(feitas = 3, ultima = agora - 2 * min, forcar = true))
+        assertFalse("acabou de tentar (ou de trocar): não repete", tenta(feitas = 3, ultima = agora - 30_000L, forcar = true))
+        assertTrue(tenta(feitas = 3, ultima = agora - min, forcar = true))
     }
 
     @Test fun perguntaDoTTemTamanhoNaFrenteENomeEmRotulos() {

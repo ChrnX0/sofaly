@@ -4,8 +4,13 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.os.SystemClock
 import android.provider.Settings
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.resources.R
+import kotlinx.coroutines.CoroutineName
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.net.UnknownHostException
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * DNS privado do Android (DNS sobre TLS, "DoT"): o sistema criptografa as consultas de nome para um servidor
@@ -153,113 +158,216 @@ object Dns {
         return Situacao(lp?.isPrivateDnsActive == true, lp?.privateDnsServerName)
     }
 
-    // ---------------------------------------------------------------- volta automática (revisão de 04/11/2026)
+    // ---------------------------------------------------------------- rede de segurança (refeita em 14/12/2026)
+    // Regras puras em DnsFallback (testadas no PC); aqui só o que mexe no sistema e na rede.
 
-    private const val CHAVE_CAIU = "caiu_de"   // servidor fixo que falhou e foi trocado pelo automático
+    private const val CHAVE_CAIU = "caiu_de"               // servidor escolhido que falhou
+    private const val CHAVE_RESERVA = "caiu_reserva"       // reserva protegido em uso (sem ela = foi para o Automático)
+    private const val CHAVE_TENTOU = "caiu_tentou_em"      // hora (relógio do dia, ms) da queda ou da última tentativa de voltar
+    private const val CHAVE_TENTATIVAS = "caiu_tentativas" // quantas tentativas de voltar já houve (escolhe a espera)
+
+    /** Horas das falhas seguidas do servidor fixo (só na memória: depois de reiniciar, a contagem começa do zero). */
+    private val falhas = mutableListOf<Long>()
+    private val conferindo = AtomicBoolean(false)
+    private val reconferirMarcado = AtomicBoolean(false)
+    private val voltaAgendada = AtomicBoolean(false)
+    private val tentandoVoltar = AtomicBoolean(false)
 
     /**
-     * Se o DNS fixo parou de funcionar, volta para o Automático — numa TV da família, "DNS fora do ar" = "internet
-     * quebrada", e o Android não volta sozinho (ver [testarResolucao]). Só age quando as QUATRO coisas valem: modo é
-     * servidor fixo, a rede Wi-Fi perdeu a validação, um teste real de resolução falhou (por ~9 s) e a internet responde
-     * por IP ([internetPorIp]; sem isso é queda da internet, não do DNS). Guarda qual
-     * servidor caiu ([servidorQueCaiu]) para a tela de Configurações avisar e para dar para voltar a ele.
+     * Se o DNS fixo parou de funcionar, troca por um que funcione — numa TV da família, "DNS fora do ar" = "internet
+     * quebrada", e o Android não sai sozinho de um servidor fixo mudo (ver [testarResolucao]).
+     * Uma falha só conta quando as QUATRO coisas valem: modo é servidor fixo, a rede Wi-Fi perdeu a validação, um teste
+     * real de resolução falhou (por ~9 s) e a internet responde por IP ([internetPorIp]; sem isso é queda da internet,
+     * não do DNS). E só troca depois de [DnsFallback.FALHAS_PARA_TROCAR] falhas em [DnsFallback.JANELA_MS] (confere de
+     * novo sozinha a cada [DnsFallback.RECONFERIR_MS] enquanto conta). Troca primeiro para o reserva protegido
+     * ([DnsFallback.reserva], com filtro de malware); o Automático só se o reserva também não responder. Guarda qual
+     * caiu e qual está no lugar ([queda]) para as Configurações avisarem, e agenda a volta ([agendarVolta]).
+     * No estado da queda, tenta voltar ao escolhido ([voltarAoEscolhidoSeVoltou]); no reserva, também confere se ELE caiu.
+     * Os três lugares que chamam esta função (HOME retomada, guardião a cada 10 min, rede que subiu) seguem os mesmos.
      * Chamar fora da thread da tela. Devolve true se trocou.
-     *
-     * No caminho de volta (14/12/2026): no Automático com a marca de queda, tenta o servidor escolhido de novo
-     * ([voltarAoEscolhidoSeVoltou]); assim os mesmos três lugares que já chamam esta função (HOME retomada, guardião a
-     * cada 10 min, rede que subiu) também desfazem a troca quando a queda passa.
      */
     fun voltarAoAutomaticoSeQuebrado(ctx: Context): Boolean {
-        val e = atual(ctx)
-        if (e.modo == Modo.AUTOMATICO) { voltarAoEscolhidoSeVoltou(ctx); return false }
-        if (e.modo != Modo.HOST) return false
-        val cm = ctx.getSystemService(ConnectivityManager::class.java)
+        val app = ctx.applicationContext ?: ctx
+        if (servidorQueCaiu(app) != null) {
+            agendarVolta(app)
+            voltarAoEscolhidoSeVoltou(app)
+        }
+        val e = atual(app)
+        if (e.modo != Modo.HOST) { limparFalhas(); return false }
+        val host = e.host ?: return false
+        if (!conferindo.compareAndSet(false, true)) return false
+        try {
+            val wifi = wifiComFixoMudo(app) ?: run { limparFalhas(); return false }
+            val agora = System.currentTimeMillis()
+            val lista = synchronized(falhas) {
+                val nova = DnsFallback.registrar(falhas.toList(), agora)
+                falhas.clear(); falhas.addAll(nova); nova
+            }
+            if (!DnsFallback.deveTrocar(lista, agora)) {
+                val n = DnsFallback.recentes(lista, agora).size
+                android.util.Log.i("TvLauncher.Dns", "DNS fixo $host sem resposta ($n de ${DnsFallback.FALHAS_PARA_TROCAR}); confiro de novo")
+                reconferir(app)
+                return false
+            }
+            limparFalhas()
+            return trocarPorFuncionando(app, host, wifi)
+        } finally {
+            conferindo.set(false)
+        }
+    }
+
+    /** O Wi-Fi, se o DNS fixo está mudo nele de verdade (as quatro condições de [voltarAoAutomaticoSeQuebrado]); senão null. */
+    private fun wifiComFixoMudo(ctx: Context): android.net.Network? {
+        val cm = ctx.getSystemService(ConnectivityManager::class.java) ?: return null
         // A rede Wi-Fi, não a "ativa": com o AdGuard VPN ligado a ativa é a VPN, e quem perde a validação quando o DNS
         // fixo cai é o Wi-Fi por baixo.
-        @Suppress("DEPRECATION")
-        val wifi = cm.allNetworks.firstOrNull {
-            cm.getNetworkCapabilities(it)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
-        } ?: return false
-        val caps = cm.getNetworkCapabilities(wifi) ?: return false
-        if (caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return false
+        val wifi = redeWifi(cm) ?: return null
+        val caps = cm.getNetworkCapabilities(wifi) ?: return null
+        if (caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return null
         // E o que os apps sentem: resolução na rede ativa (pela VPN, se houver). Se ainda resolve, não mexe.
-        if (testarResolucao(ctx) != null) return false
+        if (testarResolucao(ctx) != null) return null
         // Sem internet nenhuma (provedor fora, roteador reiniciando) o DNS fixo também "falha": não é ele o quebrado. Sem
-        // esta conta, toda queda de internet da casa trocava o DNS escolhido (o filtro da família, por ex.) pelo automático
-        // e nada voltava (caça de defeitos 02/12/2026). Só troca se a internet responde por IP, sem DNS.
-        if (!internetPorIp(wifi)) return false
-        val trocou = aplicar(ctx, Modo.AUTOMATICO)
-        android.util.Log.w("TvLauncher.Dns", "DNS fixo ${e.host} sem resposta; voltei para o automatico (gravou=$trocou)")
-        if (trocou) prefs(ctx).edit().putString(CHAVE_CAIU, e.host).apply()
-        return trocou
+        // esta conta, toda queda de internet da casa trocava o DNS escolhido (o filtro da família, por ex.) e nada voltava
+        // (caça de defeitos 02/12/2026). Só conta se a internet responde por IP, sem DNS.
+        if (!internetPorIp(wifi)) return null
+        return wifi
     }
 
-    private const val CHAVE_TENTOU = "caiu_tentou_em"   // hora (relógio do dia, ms) da última tentativa de voltar
-    /** Intervalo entre tentativas de voltar ao escolhido: cada uma faz uma conexão TLS e, se trocar, até ~27 s de conferência. */
-    const val INTERVALO_VOLTA_MS = 30 * 60_000L
+    @Suppress("DEPRECATION")
+    private fun redeWifi(cm: ConnectivityManager): android.net.Network? = cm.allNetworks.firstOrNull {
+        cm.getNetworkCapabilities(it)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+    }
 
-    /**
-     * Regra pura (DnsVoltaTest) de quando tentar o servidor que caiu de novo. Só com TUDO isto:
-     *  - há marca de queda ([caiu]) e o sistema segue no Automático que a queda pôs;
-     *  - o Wi-Fi está validado (internet de pé; sem ela o teste falharia por outro motivo);
-     *  - nenhuma pausa do AdGuard está correndo e o servidor que caiu não é o do AdGuard (o AdGuard tem a volta dele);
-     *  - a última tentativa foi há [INTERVALO_VOLTA_MS] ou mais (relógio que andou para trás conta como "já deu").
-     */
-    fun deveTentarVoltar(caiu: String?, modo: Modo, wifiValidado: Boolean, pausaAdGuard: Boolean,
-                         caiuEhDoAdGuard: Boolean, agoraMs: Long, ultimaMs: Long): Boolean {
-        if (caiu.isNullOrBlank() || modo != Modo.AUTOMATICO) return false
-        if (!wifiValidado || pausaAdGuard || caiuEhDoAdGuard) return false
-        // ClockAge.of: marca muito no futuro (relógio voltou) = idade infinita, então tenta.
-        return ultimaMs <= 0L || br.paulo.tvlauncher.ClockAge.of(ultimaMs, agoraMs) >= INTERVALO_VOLTA_MS
+    private fun limparFalhas() = synchronized(falhas) { falhas.clear() }
+
+    /** Confere de novo daqui a [DnsFallback.RECONFERIR_MS] (uma só agendada por vez). */
+    private fun reconferir(app: Context) {
+        if (!reconferirMarcado.compareAndSet(false, true)) return
+        Fundo.escopo.launch(CoroutineName("dns-reconferir")) {
+            try { delay(DnsFallback.RECONFERIR_MS) } finally { reconferirMarcado.set(false) }
+            runCatching { voltarAoAutomaticoSeQuebrado(app) }
+                .onFailure { android.util.Log.w("TvLauncher.Dns", "conferencia do DNS falhou: ${it.javaClass.simpleName}") }
+        }
     }
 
     /**
-     * Se o servidor fixo que caiu voltou a responder, põe a TV nele de novo e apaga o aviso. Antes a troca para o
-     * Automático era para sempre: uma queda curta deixava a casa sem o DNS escolhido (o filtro de malware, o da
-     * família) até alguém abrir a tela de DNS. Pergunta ao servidor direto ([servidorResponde]) antes de mexer no
-     * sistema; depois de trocar, [DnsSeguro.conferirDepoisDeTrocar] testa como os apps veem e desfaz se não resolver
-     * (aí a marca fica e a próxima tentativa é daqui a [INTERVALO_VOLTA_MS]). Chamar fora da thread da tela.
-     * Devolve true se voltou.
+     * [caiuHost] (o escolhido, ou o reserva que estava no lugar dele) falhou de vez: põe o reserva protegido, ou o
+     * Automático se o reserva também não responder ou se o próprio reserva foi quem caiu. O servidor do AdGuard fica com
+     * o Automático, como antes: a pausa/volta do AdGuard cuida dele ([AdGuardTv]).
      */
-    fun voltarAoEscolhidoSeVoltou(ctx: Context): Boolean {
-        val p = prefs(ctx)
-        val caiu = p.getString(CHAVE_CAIU, null)
-        val cm = ctx.getSystemService(ConnectivityManager::class.java) ?: return false
-        @Suppress("DEPRECATION")
-        val wifi = cm.allNetworks.firstOrNull {
-            cm.getNetworkCapabilities(it)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+    private fun trocarPorFuncionando(app: Context, caiuHost: String, wifi: android.net.Network): Boolean {
+        val p = prefs(app)
+        val reservaAtual = if (servidorQueCaiu(app) != null) p.getString(CHAVE_RESERVA, null) else null
+        val escolhido = if (reservaAtual != null) p.getString(CHAVE_CAIU, null) ?: caiuHost else caiuHost
+        val r = DnsFallback.reserva(escolhido)
+        val tentarReserva = reservaAtual == null && !escolhido.equals(AdGuardStore.hostDot(app), ignoreCase = true)
+        var foiPara: String? = null
+        if (tentarReserva && servidorResponde(wifi, r, ips = DnsFallback.enderecos(r))) {
+            if (aplicar(app, Modo.HOST, r) && testarResolucao(app) != null) foiPara = r
+            else android.util.Log.w("TvLauncher.Dns", "reserva $r respondeu direto mas nao resolveu pelo sistema")
         }
-        val validado = wifi?.let { cm.getNetworkCapabilities(it) }
-            ?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
-        val agora = System.currentTimeMillis()
-        if (!deveTentarVoltar(caiu, atual(ctx).modo, validado, AdGuardStore.pausaAte(ctx) != null,
-                caiu.equals(AdGuardStore.hostDot(ctx), ignoreCase = true), agora, p.getLong(CHAVE_TENTOU, 0L))) return false
-        p.edit().putLong(CHAVE_TENTOU, agora).apply()
-        val host = caiu ?: return false
-        if (wifi == null || !servidorResponde(wifi, host)) {
-            android.util.Log.i("TvLauncher.Dns", "DNS $host ainda sem resposta; sigo no automatico")
+        if (foiPara == null && !aplicar(app, Modo.AUTOMATICO)) {
+            android.util.Log.w("TvLauncher.Dns", "DNS fixo $caiuHost sem resposta; nao consegui gravar o automatico")
             return false
         }
-        val antes = Estado(Modo.AUTOMATICO, null)
-        val novo = Estado(Modo.HOST, host)
-        if (!aplicar(ctx, Modo.HOST, host)) return false
-        if (DnsSeguro.conferirDepoisDeTrocar(ctx, antes, novo)) {
-            android.util.Log.w("TvLauncher.Dns", "DNS $host respondeu direto mas nao resolveu pelo sistema; fiquei no automatico")
-            return false
-        }
-        if (!DnsSeguro.igual(atual(ctx), novo)) return false   // alguém trocou nesse meio tempo: a escolha é dele
-        p.edit().remove(CHAVE_CAIU).remove(CHAVE_TENTOU).apply()
-        android.util.Log.w("TvLauncher.Dns", "DNS $host voltou a responder; voltei para ele")
+        p.edit().putString(CHAVE_CAIU, escolhido)
+            .apply { if (foiPara != null) putString(CHAVE_RESERVA, foiPara) else remove(CHAVE_RESERVA) }
+            .putLong(CHAVE_TENTOU, System.currentTimeMillis()).putInt(CHAVE_TENTATIVAS, 0).apply()
+        android.util.Log.w("TvLauncher.Dns", "DNS fixo $caiuHost sem resposta (${DnsFallback.FALHAS_PARA_TROCAR} vezes); " +
+            "agora ${foiPara ?: "automatico"} ate $escolhido voltar")
+        agendarVolta(app)
         return true
+    }
+
+    /**
+     * Enquanto houver marca de queda, tenta voltar ao escolhido na hora da espera crescente ([DnsFallback.ESPERAS_MS]).
+     * Uma só por processo; se o processo morrer, a próxima chamada de [voltarAoAutomaticoSeQuebrado] agenda de novo.
+     */
+    fun agendarVolta(ctx: Context) {
+        val app = ctx.applicationContext ?: ctx
+        if (!voltaAgendada.compareAndSet(false, true)) return
+        Fundo.escopo.launch(CoroutineName("dns-volta")) {
+            try {
+                while (true) {
+                    val caiu = servidorQueCaiu(app) ?: break
+                    if (caiu.equals(AdGuardStore.hostDot(app), ignoreCase = true)) break   // o AdGuard tem a volta dele
+                    val p = prefs(app)
+                    val falta = DnsFallback.faltaParaTentar(p.getInt(CHAVE_TENTATIVAS, 0), System.currentTimeMillis(),
+                        p.getLong(CHAVE_TENTOU, 0L))
+                    if (falta > 0) { delay(falta + 500); continue }
+                    runCatching { voltarAoEscolhidoSeVoltou(app) }
+                        .onFailure { android.util.Log.w("TvLauncher.Dns", "volta do DNS falhou: ${it.javaClass.simpleName}") }
+                    if (servidorQueCaiu(app) == null) break
+                    delay(DnsFallback.MIN_ENTRE_TENTATIVAS_MS)   // não era hora (Wi-Fi sem validar, pausa do AdGuard): olha de novo
+                }
+            } finally {
+                voltaAgendada.set(false)
+            }
+        }
+    }
+
+    /** A rede Wi-Fi acabou de ficar validada (subiu ou mudou): as falhas velhas não valem e vale tentar o escolhido já. */
+    fun redeValidou(ctx: Context) {
+        limparFalhas()
+        voltarAoEscolhidoSeVoltou(ctx.applicationContext ?: ctx, forcar = true)
+    }
+
+    /**
+     * Se o servidor escolhido que caiu voltou a responder, põe a TV nele de novo e apaga o aviso. Antes (até 14/12/2026)
+     * a troca era para sempre. Pergunta ao servidor direto ([servidorResponde]) antes de mexer no sistema; depois de
+     * trocar, [DnsSeguro.conferirDepoisDeTrocar] testa como os apps veem e devolve o estado da queda (reserva ou
+     * Automático) se não resolver. Quando tentar: [DnsFallback.deveTentarVoltar]; [forcar] = a rede mudou ou validou.
+     * Chamar fora da thread da tela. Devolve true se voltou.
+     */
+    fun voltarAoEscolhidoSeVoltou(ctx: Context, forcar: Boolean = false): Boolean {
+        if (!tentandoVoltar.compareAndSet(false, true)) return false
+        try {
+            val p = prefs(ctx)
+            val caiu = servidorQueCaiu(ctx) ?: return false
+            val reserva = p.getString(CHAVE_RESERVA, null)
+            val cm = ctx.getSystemService(ConnectivityManager::class.java) ?: return false
+            val wifi = redeWifi(cm)
+            val validado = wifi?.let { cm.getNetworkCapabilities(it) }
+                ?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
+            val agora = System.currentTimeMillis()
+            val feitas = p.getInt(CHAVE_TENTATIVAS, 0)
+            val ultima = p.getLong(CHAVE_TENTOU, 0L)
+            if (!DnsFallback.deveTentarVoltar(caiu, true, validado, AdGuardStore.pausaAte(ctx) != null,
+                    caiu.equals(AdGuardStore.hostDot(ctx), ignoreCase = true), feitas, agora, ultima, forcar)) return false
+            // Só a tentativa da hora avança a espera; a forçada (rede validou) só marca quando foi.
+            val naHora = DnsFallback.faltaParaTentar(feitas, agora, ultima) == 0L
+            p.edit().putLong(CHAVE_TENTOU, agora).apply { if (naHora) putInt(CHAVE_TENTATIVAS, feitas + 1) }.apply()
+            if (wifi == null || !servidorResponde(wifi, caiu)) {
+                android.util.Log.i("TvLauncher.Dns", "DNS $caiu ainda sem resposta; sigo no ${reserva ?: "automatico"}")
+                return false
+            }
+            val antes = if (reserva != null) Estado(Modo.HOST, reserva) else Estado(Modo.AUTOMATICO, null)
+            val novo = Estado(Modo.HOST, caiu)
+            if (!aplicar(ctx, Modo.HOST, caiu)) return false
+            if (DnsSeguro.conferirDepoisDeTrocar(ctx, antes, novo)) {
+                android.util.Log.w("TvLauncher.Dns", "DNS $caiu respondeu direto mas nao resolveu pelo sistema; fiquei no ${reserva ?: "automatico"}")
+                return false
+            }
+            if (!DnsSeguro.igual(atual(ctx), novo)) return false   // alguém trocou nesse meio tempo: a escolha é dele
+            p.edit().remove(CHAVE_CAIU).remove(CHAVE_RESERVA).remove(CHAVE_TENTOU).remove(CHAVE_TENTATIVAS).apply()
+            limparFalhas()
+            android.util.Log.w("TvLauncher.Dns", "DNS $caiu voltou a responder; voltei para ele")
+            return true
+        } finally {
+            tentandoVoltar.set(false)
+        }
     }
 
     /**
      * O servidor DoT [host] responde pela [rede]? Conecta na porta 853, faz o TLS com a confiança padrão do Android,
      * CONFERE que o certificado é de [host] (o verificador de nome padrão do HTTPS; nada é afrouxado) e faz uma pergunta
-     * de DNS de verdade ([DotProbe]). O nome do servidor é resolvido pelo DNS atual (o Automático). Faz rede.
+     * de DNS de verdade ([DotProbe]). [ips] = endereços já conhecidos (os do reserva, [DnsFallback.enderecos]: com o
+     * escolhido mudo não há DNS para achar o reserva); vazio = resolve [host] pelo DNS atual. Faz rede.
      */
-    fun servidorResponde(rede: android.net.Network, host: String, nome: String = "www.google.com"): Boolean {
-        val enderecos = runCatching { rede.getAllByName(host).take(2) }.getOrNull() ?: return false
+    fun servidorResponde(rede: android.net.Network, host: String, nome: String = "www.google.com",
+                         ips: List<ByteArray> = emptyList()): Boolean {
+        val enderecos = if (ips.isNotEmpty()) ips.map { java.net.InetAddress.getByAddress(host, it) }
+            else runCatching { rede.getAllByName(host).take(2) }.getOrNull() ?: return false
         val id = java.security.SecureRandom().nextInt(0x10000)
         return enderecos.any { ip ->
             runCatching {
@@ -297,22 +405,38 @@ object Dns {
     }
 
     /**
-     * O servidor fixo que falhou e foi trocado pelo automático (null = nenhum). Some quando se escolhe outro DNS.
-     * Só vale enquanto o sistema CONTINUA no automático que a queda pôs: se o DNS virou fixo ou desligado por qualquer
+     * O servidor escolhido que falhou e foi trocado (null = nenhum). Só vale enquanto o sistema CONTINUA no estado que a
+     * queda pôs (o reserva gravado, ou o Automático: [DnsFallback.noEstadoDaQueda]): se o DNS mudou por qualquer outro
      * caminho (Configurações do Android, AdGuard ligado, linha de base de fábrica), o aviso é velho e sai aqui. Antes a
      * marca só saía pela tela de DNS e pela pausa do AdGuard, e a tela de Rede da Sala dizia "security.cloudflare-dns.com
      * não respondeu" muito depois de a casa ter outro DNS (Revisão, 09/12/2026).
      */
     fun servidorQueCaiu(ctx: Context): String? {
-        val caiu = prefs(ctx).getString(CHAVE_CAIU, null) ?: return null
-        if (atual(ctx).modo != Modo.AUTOMATICO) { esquecerQueCaiu(ctx); return null }
+        val p = prefs(ctx)
+        val caiu = p.getString(CHAVE_CAIU, null) ?: return null
+        val e = atual(ctx)
+        if (!DnsFallback.noEstadoDaQueda(e.modo, e.host, p.getString(CHAVE_RESERVA, null))) { esquecerQueCaiu(ctx); return null }
         return caiu
     }
+
+    /** Para a tela: quem caiu e quem está no lugar dele, os dois com o nome que a pessoa reconhece. */
+    class Queda(val caiu: String, val emUso: String)
+
+    /** A queda em curso (null = nenhuma). [Queda.emUso] é o reserva ("Quad9") ou "automático". */
+    fun queda(ctx: Context): Queda? {
+        val caiu = servidorQueCaiu(ctx) ?: return null
+        val reserva = prefs(ctx).getString(CHAVE_RESERVA, null)
+        return Queda(nomeAmigavel(caiu), reserva?.let(::nomeAmigavel) ?: ctx.getString(R.string.dns_rot_auto))
+    }
+
     /** Nome que a pessoa reconhece ("Cloudflare"), não o endereço técnico; host desconhecido (DNS digitado à mão) fica como está. */
-    fun nomeAmigavel(host: String): String = PRESETS.firstOrNull { it.host == host }?.nome ?: host
+    fun nomeAmigavel(host: String): String = PRESETS.firstOrNull { it.host.equals(host, ignoreCase = true) }?.nome ?: host
     /** Como [servidorQueCaiu], mas já com o nome para mostrar na tela. */
     fun nomeDoServidorQueCaiu(ctx: Context): String? = servidorQueCaiu(ctx)?.let(::nomeAmigavel)
-    fun esquecerQueCaiu(ctx: Context) = prefs(ctx).edit().remove(CHAVE_CAIU).apply()
+    fun esquecerQueCaiu(ctx: Context) {
+        prefs(ctx).edit().remove(CHAVE_CAIU).remove(CHAVE_RESERVA).remove(CHAVE_TENTOU).remove(CHAVE_TENTATIVAS).apply()
+        limparFalhas()
+    }
 
     /**
      * Tenta resolver um nome pela rede ativa e devolve quantos ms levou, ou null se não conseguiu.
