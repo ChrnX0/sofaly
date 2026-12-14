@@ -5,6 +5,8 @@ import java.net.URI
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
+import java.util.logging.Level
+import java.util.logging.Logger
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -35,6 +37,10 @@ class McpAutorizacao(
     private val hostsExtras: () -> Set<String> = { emptySet() },
 ) {
     companion object {
+        /** Nome do logger (java.util.logging: no Android vai para o logcat, na JVM dos testes dá para capturar; Log.w estoura "not mocked"). */
+        const val LOG_NOME = "McpAutorizacao"
+        private val LOG: Logger = Logger.getLogger(LOG_NOME)
+
         const val CODIGO_MS = 2 * 60_000L
         const val ACESSO_MS = 60 * 60_000L
         const val RENOVAR_MS = 30L * 24 * 60 * 60_000L
@@ -327,8 +333,12 @@ class McpAutorizacao(
                     if (u.has("n")) u.getString("n") else null)
             }
         } catch (e: Exception) {
-            // Arquivo estragado: começa do zero (o pior caso é o Claude pedir o login de novo).
+            // Arquivo estragado: começa do zero (o pior caso é o Claude pedir o login de novo). Falha fechada de propósito:
+            // melhor perder os logins do que aceitar um estado meio lido. Mas o apagamento tem de aparecer: sem aviso, um
+            // arquivo corrompido toda vez (disco ruim, escrita cortada) parece "o Claude pede login do nada".
+            // Só o NOME da exceção vai ao log: a mensagem do JSON cita pedaços do texto, que tem hashes de token.
             clientes.clear(); tokens.clear(); usados.clear()
+            LOG.log(Level.WARNING, "estado do MCP ilegível (${e.javaClass.simpleName}): logins apagados, o Claude vai pedir login de novo")
         }
     }
 }
