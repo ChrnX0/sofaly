@@ -204,6 +204,7 @@ class ExtrasActivity : Activity() {
             if (PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(R.string.cl_pin_parental)) { if (it) abrir() } else abrir()
         }
         linha({ getString(R.string.ad_titulo) }) { startActivity(Intent(this, AddonsActivity::class.java)) }
+        linha({ getString(R.string.smem_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.SOFY_MEMORY)) }
         linha({ getString(R.string.sv_linha) }) { startActivity(Intent(this, ServicosFilmesActivity::class.java)) }
         linha({ getString(R.string.hoh_title_short) }) {
             startActivity(Intent(this, HelpOtherHomesActivity::class.java).putExtra(HelpOtherHomesActivity.EXTRA_MODE, HelpOtherHomesActivity.MODE_SETTINGS))

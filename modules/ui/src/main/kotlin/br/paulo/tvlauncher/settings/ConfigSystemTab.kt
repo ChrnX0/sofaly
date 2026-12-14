@@ -66,7 +66,9 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
             .setPositiveButton("OK", null).show()
     }, lp())
     // O que a Sofy sabe, com Esquecer (Brainstorm item 28).
-    c.addView(linha(getString(R.string.smem_titulo), getString(R.string.smem_linha_det), seta = true) {
+    // 14/12/2026: o painel faz a função inteira (cartaoMemoriaSofy: as 5 memórias com Esquecer, Esquecer tudo, PIN);
+    // com o painel ligado a linha leva ao celular (QR) e a tela da TV fica em Extras › Direto na TV.
+    c.addView(linhaCelular(getString(R.string.smem_titulo), getString(R.string.smem_linha_det), DestinoPainel.SOFY_MEMORY) {
         startActivity(TvScreens.intent(this, TvScreens.SOFY_MEMORY))
     }, lp())
     // Backup noturno cifrado (BackupNoturno.kt): as opções ficam numa tela própria; ao voltar, o resumo se atualiza.
