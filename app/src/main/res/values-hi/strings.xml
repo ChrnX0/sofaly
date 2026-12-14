@@ -22,7 +22,7 @@
     <string name="cfg_instalando">डाउनलोड और जाँच हो रही है…</string>
     <string name="cfg_sec_rede">नेटवर्क</string>
     <string name="cfg_dns">निजी DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s ने जवाब नहीं दिया, अपने-आप मोड पर लौटाया"</string>
+    <string name="cfg_dns_reserva">" · %1$s ने जवाब नहीं दिया। अभी: %2$s, उसके लौटने तक"</string>
     <string name="cfg_velocidade">इंटरनेट स्पीड जाँचें</string>
     <string name="cfg_velocidade_det">25 MB डाउनलोड करके मापता है</string>
     <string name="cfg_testando">जाँच हो रही है…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">एन्क्रिप्शन सक्रिय नहीं</string>
     <string name="diag_resolve">नाम हल करता है (%1$d ms)</string>
     <string name="diag_nao_resolve">नाम हल नहीं करता</string>
-    <string name="diag_caiu">%1$s पहले विफल हुआ और मैंने अपने-आप मोड पर लौटाया</string>
+    <string name="diag_reserva">%1$s बंद हो गया। अभी: %2$s, उसके लौटने तक</string>
     <string name="diag_nenhum_app">कोई ऐप नहीं</string>
     <string name="diag_vpn_nada">कोई VPN स्थिर या चालू नहीं</string>
     <string name="diag_vpn_desc">%1$s स्थिर है, पर डिस्कनेक्टेड (इंटरनेट बिना VPN के चलता रहता है)</string>

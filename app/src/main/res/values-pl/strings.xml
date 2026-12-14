@@ -22,7 +22,7 @@
     <string name="cfg_instalando">pobieranie i sprawdzanie…</string>
     <string name="cfg_sec_rede">Sieć</string>
     <string name="cfg_dns">Prywatny DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s nie odpowiedział, przywrócono automatyczny"</string>
+    <string name="cfg_dns_reserva">" · %1$s nie odpowiedział. W użyciu: %2$s, dopóki nie wróci"</string>
     <string name="cfg_velocidade">Testuj szybkość internetu</string>
     <string name="cfg_velocidade_det">Pobiera 25 MB i mierzy</string>
     <string name="cfg_testando">Testowanie…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">szyfrowanie NIEaktywne</string>
     <string name="diag_resolve">rozwiązuje nazwy (%1$d ms)</string>
     <string name="diag_nao_resolve">NIE rozwiązuje nazw</string>
-    <string name="diag_caiu">%1$s wcześniej zawiódł i przywróciłem automatyczny</string>
+    <string name="diag_reserva">%1$s przestał działać. W użyciu: %2$s, dopóki nie wróci</string>
     <string name="diag_nenhum_app">brak aplikacji</string>
     <string name="diag_vpn_nada">brak przypiętego lub włączonego VPN</string>
     <string name="diag_vpn_desc">%1$s przypięty, ale ROZŁĄCZONY (internet działa dalej bez VPN)</string>

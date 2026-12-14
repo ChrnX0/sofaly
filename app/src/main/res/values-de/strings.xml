@@ -22,7 +22,7 @@
     <string name="cfg_instalando">wird heruntergeladen und geprüft …</string>
     <string name="cfg_sec_rede">Netzwerk</string>
     <string name="cfg_dns">Privates DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s hat nicht geantwortet, zurück auf automatisch"</string>
+    <string name="cfg_dns_reserva">" · %1$s hat nicht geantwortet. Aktiv: %2$s, bis es zurück ist"</string>
     <string name="cfg_velocidade">Internetgeschwindigkeit testen</string>
     <string name="cfg_velocidade_det">Lädt 25 MB herunter und misst</string>
     <string name="cfg_testando">Test läuft …</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">Verschlüsselung NICHT aktiv</string>
     <string name="diag_resolve">löst Namen auf (%1$d ms)</string>
     <string name="diag_nao_resolve">löst KEINE Namen auf</string>
-    <string name="diag_caiu">%1$s ist vorhin ausgefallen und ich bin auf automatisch zurückgegangen</string>
+    <string name="diag_reserva">%1$s ist ausgefallen. Aktiv: %2$s, bis es zurück ist</string>
     <string name="diag_nenhum_app">keine App</string>
     <string name="diag_vpn_nada">kein VPN festgelegt oder aktiv</string>
     <string name="diag_vpn_desc">%1$s festgelegt, aber GETRENNT (das Internet funktioniert ohne VPN weiter)</string>

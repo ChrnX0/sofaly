@@ -245,6 +245,21 @@ object Privilegio {
                     // DNS fixo fora do ar = sem internet: confere 1 min depois de a rede subir (ver Dns).
                     principal.postDelayed({ Fundo.rodar { Dns.voltarAoAutomaticoSeQuebrado(app) } }, 60_000)
                 }
+
+                /** Redes Wi-Fi já validadas (internet de pé), para pegar só a passagem de "sem validar" para "validada". */
+                private val validadas = java.util.Collections.synchronizedSet(HashSet<Network>())
+
+                override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
+                    val agora = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                    val antes = if (agora) !validadas.add(network) else { validadas.remove(network); false }
+                    // A rede ficou validada (subiu, trocou ou voltou do DNS mudo): se o DNS escolhido tinha caído, tenta ele
+                    // já, sem esperar a próxima vez da espera crescente (Dns.redeValidou; no máx. 1 tentativa por minuto).
+                    if (agora && !antes) Fundo.rodar("dns-rede-validou") { Dns.redeValidou(app) }
+                }
+
+                override fun onLost(network: Network) {
+                    validadas.remove(network)
+                }
             }
         )
         Log.i("TvLauncher.Adb", "vigiando a Depuracao sem fio")

@@ -23,7 +23,7 @@
     <string name="cfg_instalando">завантаження й перевірка…</string>
     <string name="cfg_sec_rede">Мережа</string>
     <string name="cfg_dns">Приватний DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s не відповів, повернуто на автоматичний"</string>
+    <string name="cfg_dns_reserva">" · %1$s не відповів. Зараз: %2$s, поки він не повернеться"</string>
     <string name="cfg_velocidade">Перевірити швидкість інтернету</string>
     <string name="cfg_velocidade_det">Завантажує 25 МБ і вимірює</string>
     <string name="cfg_testando">Перевірка…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">шифрування НЕактивне</string>
     <string name="diag_resolve">розпізнає імена (%1$d мс)</string>
     <string name="diag_nao_resolve">НЕ розпізнає імена</string>
-    <string name="diag_caiu">%1$s раніше не спрацював, і я повернувся на автоматичний</string>
+    <string name="diag_reserva">%1$s відмовив. Зараз: %2$s, поки він не повернеться</string>
     <string name="diag_nenhum_app">немає застосунку</string>
     <string name="diag_vpn_nada">VPN не закріплено й не ввімкнено</string>
     <string name="diag_vpn_desc">%1$s закріплено, але ВІДКЛЮЧЕНО (інтернет працює без VPN)</string>

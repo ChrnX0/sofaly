@@ -23,7 +23,7 @@
     <string name="cfg_instalando">đang tải và kiểm tra…</string>
     <string name="cfg_sec_rede">Mạng</string>
     <string name="cfg_dns">DNS riêng tư</string>
-    <string name="cfg_dns_caiu">" · %1$s không phản hồi, đã chuyển về tự động"</string>
+    <string name="cfg_dns_reserva">" · %1$s không phản hồi. Đang dùng: %2$s, cho đến khi nó trở lại"</string>
     <string name="cfg_velocidade">Kiểm tra tốc độ internet</string>
     <string name="cfg_velocidade_det">Tải 25 MB và đo</string>
     <string name="cfg_testando">Đang kiểm tra…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">mã hóa KHÔNG hoạt động</string>
     <string name="diag_resolve">phân giải được tên (%1$d ms)</string>
     <string name="diag_nao_resolve">KHÔNG phân giải được tên</string>
-    <string name="diag_caiu">%1$s đã lỗi trước đó và tôi đã chuyển về tự động</string>
+    <string name="diag_reserva">%1$s bị lỗi. Đang dùng: %2$s, cho đến khi nó trở lại</string>
     <string name="diag_nenhum_app">không có ứng dụng</string>
     <string name="diag_vpn_nada">không có VPN được ghim hoặc bật</string>
     <string name="diag_vpn_desc">%1$s được ghim nhưng ĐÃ NGẮT KẾT NỐI (internet vẫn chạy không qua VPN)</string>

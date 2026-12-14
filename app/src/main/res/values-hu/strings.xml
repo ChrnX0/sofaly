@@ -23,7 +23,7 @@
     <string name="cfg_instalando">letöltés és ellenőrzés…</string>
     <string name="cfg_sec_rede">Hálózat</string>
     <string name="cfg_dns">Privát DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s nem válaszolt, visszaállt automatikusra"</string>
+    <string name="cfg_dns_reserva">" · %1$s nem válaszolt. Használatban: %2$s, amíg vissza nem tér"</string>
     <string name="cfg_velocidade">Internetsebesség mérése</string>
     <string name="cfg_velocidade_det">Letölt 25 MB-ot és mér</string>
     <string name="cfg_testando">Mérés…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">titkosítás NEM aktív</string>
     <string name="diag_resolve">feloldja a neveket (%1$d ms)</string>
     <string name="diag_nao_resolve">NEM oldja fel a neveket</string>
-    <string name="diag_caiu">%1$s korábban hibázott, és visszaváltottam automatikusra</string>
+    <string name="diag_reserva">%1$s kiesett. Használatban: %2$s, amíg vissza nem tér</string>
     <string name="diag_nenhum_app">nincs alkalmazás</string>
     <string name="diag_vpn_nada">nincs rögzített vagy bekapcsolt VPN</string>
     <string name="diag_vpn_desc">%1$s rögzítve, de LEVÁLASZTVA (az internet VPN nélkül is működik)</string>

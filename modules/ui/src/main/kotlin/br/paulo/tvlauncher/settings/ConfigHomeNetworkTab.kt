@@ -49,10 +49,10 @@ internal fun ConfigLauncherActivity.vpnAtiva(): Boolean = try {
 
 internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
     secao(c, getString(R.string.cl_aba_rede))
-    // Se o DNS fixo caiu e o launcher voltou para o automático (Dns.voltarAoAutomaticoSeQuebrado), avisa aqui.
-    val caiu = Dns.nomeDoServidorQueCaiu(this)
+    // Se o DNS escolhido caiu (Dns.voltarAoAutomaticoSeQuebrado), avisa qual caiu e qual está no lugar até ele voltar.
+    val queda = Dns.queda(this)
     // Vieses fase 2 (14/12/2026): o cartão DNS do painel faz a escolha inteira; a tela da TV fica em Extras.
-    c.addView(linhaCelular(getString(R.string.cfg_dns), Dns.rotulo(this) + (if (caiu != null) getString(R.string.cfg_dns_caiu, caiu) else ""), DestinoPainel.DNS) {
+    c.addView(linhaCelular(getString(R.string.cfg_dns), Dns.rotulo(this) + (if (queda != null) getString(R.string.cfg_dns_reserva, queda.caiu, queda.emUso) else ""), DestinoPainel.DNS) {
         startActivity(Intent(this, DnsActivity::class.java))
     }, lp())
     val podeFixar = br.paulo.tvlauncher.PlayPolicy.allowed(br.paulo.tvlauncher.PlayPolicy.Power.HOME_VPN, br.paulo.tvlauncher.BuildConfig.PLAY)

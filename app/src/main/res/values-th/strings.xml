@@ -23,7 +23,7 @@
     <string name="cfg_instalando">กำลังดาวน์โหลดและตรวจสอบ…</string>
     <string name="cfg_sec_rede">เครือข่าย</string>
     <string name="cfg_dns">DNS ส่วนตัว</string>
-    <string name="cfg_dns_caiu">" · %1$s ไม่ตอบสนอง จึงกลับไปใช้อัตโนมัติ"</string>
+    <string name="cfg_dns_reserva">" · %1$s ไม่ตอบสนอง ใช้อยู่: %2$s จนกว่าจะกลับมา"</string>
     <string name="cfg_velocidade">ทดสอบความเร็วอินเทอร์เน็ต</string>
     <string name="cfg_velocidade_det">ดาวน์โหลด 25 MB แล้ววัดผล</string>
     <string name="cfg_testando">กำลังทดสอบ…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">การเข้ารหัสไม่ทำงาน</string>
     <string name="diag_resolve">แปลงชื่อได้ (%1$d ms)</string>
     <string name="diag_nao_resolve">แปลงชื่อไม่ได้</string>
-    <string name="diag_caiu">%1$s ล้มเหลวก่อนหน้านี้ จึงกลับไปใช้อัตโนมัติ</string>
+    <string name="diag_reserva">%1$s ล่ม ใช้อยู่: %2$s จนกว่าจะกลับมา</string>
     <string name="diag_nenhum_app">ไม่มีแอป</string>
     <string name="diag_vpn_nada">ไม่มี VPN ที่ตรึงไว้หรือเปิดอยู่</string>
     <string name="diag_vpn_desc">ตรึง %1$s ไว้ แต่ไม่ได้เชื่อมต่อ (อินเทอร์เน็ตยังใช้ได้โดยไม่มี VPN)</string>

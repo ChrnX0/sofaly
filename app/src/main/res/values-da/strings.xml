@@ -23,7 +23,7 @@
     <string name="cfg_instalando">downloader og tjekker…</string>
     <string name="cfg_sec_rede">Netværk</string>
     <string name="cfg_dns">Privat DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s svarede ikke, skiftede tilbage til automatisk"</string>
+    <string name="cfg_dns_reserva">" · %1$s svarede ikke. I brug: %2$s, indtil den er tilbage"</string>
     <string name="cfg_velocidade">Test internethastigheden</string>
     <string name="cfg_velocidade_det">Downloader 25 MB og måler</string>
     <string name="cfg_testando">Tester…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">kryptering IKKE aktiv</string>
     <string name="diag_resolve">slår navne op (%1$d ms)</string>
     <string name="diag_nao_resolve">slår IKKE navne op</string>
-    <string name="diag_caiu">%1$s fejlede tidligere, og jeg skiftede tilbage til automatisk</string>
+    <string name="diag_reserva">%1$s fejlede. I brug: %2$s, indtil den er tilbage</string>
     <string name="diag_nenhum_app">ingen app</string>
     <string name="diag_vpn_nada">ingen VPN fastgjort eller slået til</string>
     <string name="diag_vpn_desc">%1$s fastgjort, men AFBRUDT (internettet fortsætter uden VPN)</string>

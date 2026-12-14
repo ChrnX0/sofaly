@@ -23,7 +23,7 @@
     <string name="cfg_instalando">laster ned og sjekker…</string>
     <string name="cfg_sec_rede">Nettverk</string>
     <string name="cfg_dns">Privat DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s svarte ikke, byttet tilbake til automatisk"</string>
+    <string name="cfg_dns_reserva">" · %1$s svarte ikke. I bruk: %2$s, til den er tilbake"</string>
     <string name="cfg_velocidade">Test internetthastigheten</string>
     <string name="cfg_velocidade_det">Laster ned 25 MB og måler</string>
     <string name="cfg_testando">Tester…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">kryptering IKKE aktiv</string>
     <string name="diag_resolve">slår opp navn (%1$d ms)</string>
     <string name="diag_nao_resolve">slår IKKE opp navn</string>
-    <string name="diag_caiu">%1$s mislyktes tidligere og jeg byttet tilbake til automatisk</string>
+    <string name="diag_reserva">%1$s feilet. I bruk: %2$s, til den er tilbake</string>
     <string name="diag_nenhum_app">ingen app</string>
     <string name="diag_vpn_nada">ingen VPN festet eller på</string>
     <string name="diag_vpn_desc">%1$s festet, men FRAKOBLET (internett virker fortsatt uten VPN)</string>

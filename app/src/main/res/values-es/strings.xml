@@ -22,7 +22,7 @@
     <string name="cfg_instalando">descargando y verificando…</string>
     <string name="cfg_sec_rede">Red</string>
     <string name="cfg_dns">DNS privado</string>
-    <string name="cfg_dns_caiu">" · %1$s no respondió, se volvió a automático"</string>
+    <string name="cfg_dns_reserva">" · %1$s no respondió. En uso: %2$s, hasta que vuelva"</string>
     <string name="cfg_velocidade">Probar la velocidad de internet</string>
     <string name="cfg_velocidade_det">Descarga 25 MB y mide</string>
     <string name="cfg_testando">Probando…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">cifrado NO activo</string>
     <string name="diag_resolve">resuelve nombres (%1$d ms)</string>
     <string name="diag_nao_resolve">NO resuelve nombres</string>
-    <string name="diag_caiu">%1$s falló antes y volví a automático</string>
+    <string name="diag_reserva">%1$s falló. En uso: %2$s, hasta que vuelva</string>
     <string name="diag_nenhum_app">ninguna app</string>
     <string name="diag_vpn_nada">ninguna VPN fijada ni activa</string>
     <string name="diag_vpn_desc">%1$s fijada, pero DESCONECTADA (internet sigue funcionando sin VPN)</string>
