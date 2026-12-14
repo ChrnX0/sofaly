@@ -55,7 +55,7 @@ class IlhaTransicaoTest {
      */
     @Test fun toda_transicao_da_ilha_passa_pelo_funil() {
         // A Ilha está em quatro arquivos (refatoração G, 08/12/2026): o funil vale para todos.
-        val l = listOf("HomeIsland.kt", "HomeIslandDrawer.kt", "HomeIslandUpdate.kt", "HomeIslandWings.kt", "HomeIslandSignals.kt").flatMap { CodeSource.file(it).readLines() }
+        val l = listOf("HomeIsland.kt", "HomeIslandDrawer.kt", "HomeIslandUpdate.kt", "HomeIslandWings.kt", "HomeIslandSignals.kt", "HomeIslandWingParts.kt").flatMap { CodeSource.file(it).readLines() }
         val diretas = l.withIndex().filter { "beginDelayedTransition(" in it.value }.map { it.index }
         org.junit.Assert.assertEquals("só o funil chama beginDelayedTransition: ${diretas.map { l[it].trim() }}", 1, diretas.size)
         val funil = l.indexOfFirst { "fun MainActivity.transicaoNaIlha(" in it }
