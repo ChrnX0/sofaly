@@ -53,7 +53,12 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     }, lp())
     // Outras casas (26/11/2026, CasasActivity): ligar a TV de um parente por código de 8 letras para Assistir junto, sem
     // Tailscale. Atrás do PIN dos pais (uma casa ligada pode mandar convites para esta TV).
-    c.addView(linha(getString(R.string.casas_menu), getString(R.string.casas_menu_det), seta = true) {
+    // 14/12/2026: o painel faz a função inteira (cartaoCasas: mostrar e digitar código, conferir os 4 números, lista e
+    // remover com PIN); com o painel ligado a linha leva ao celular (QR) e a tela da TV fica em Extras › Direto na TV.
+    val casasTitulo = getString(R.string.casas_menu)
+    c.addView(linha(casasTitulo, getString(R.string.casas_menu_det),
+        valor = if (painelNoCelular()) getString(R.string.cfg_no_celular) else null, seta = true) {
+        if (painelNoCelular()) { abrirQrPainel(DestinoPainel.CASAS, casasTitulo); return@linha }
         pedirPinParental(getString(R.string.cl_pin_painel)) {
             reconstruirAoVoltar = true
             startActivity(Intent(this, CasasActivity::class.java))
