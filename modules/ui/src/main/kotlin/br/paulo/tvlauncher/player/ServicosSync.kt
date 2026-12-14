@@ -96,7 +96,7 @@ object ServicosSync {
 
     /** Modo visita ou perfil infantil: nada da conta do dono entra nem sai. */
     fun bloqueado(ctx: Context): Boolean =
-        ModoVisita.ativo(ctx) || runCatching { PerfilCriancaTv.eCrianca(ctx, Perfil.ativa(ctx)) }.getOrDefault(false)
+        ModoVisita.ativo(ctx) || runCatching { PerfilCriancaTv.eCrianca(ctx, Perfil.ativa(ctx)) }.getOrDefault(true)   // na dúvida, a conta do dono não sincroniza
 
     /** O perfil ativo é o dono da sincronização? */
     fun perfilCerto(ctx: Context): Boolean =

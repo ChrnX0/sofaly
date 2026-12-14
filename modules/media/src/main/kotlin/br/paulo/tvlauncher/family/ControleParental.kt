@@ -86,6 +86,31 @@ object ControleParental {
         .put("idade", r.idadeMax)
         .toString()
 
+    /**
+     * Regra de quem NÃO consegue ler o arquivo que existe (corrompido, pendrive tirado no meio da leitura, erro de E/S):
+     * proteção ligada e modo infantil ligado, sem nenhuma categoria liberada, até alguém abrir o PIN. Antes (14/12/2026)
+     * qualquer falha de leitura virava `Regras()` desligadas e o controle parental sumia em silêncio.
+     */
+    val FALHA_FECHADA = Regras(ligado = true, infantil = true)
+
+    /** JSON válido como objeto, ou null. Texto vazio, truncado ou fora do formato é inválido. */
+    fun deJsonOuNull(texto: String?): Regras? {
+        if (texto.isNullOrBlank()) return null
+        if (runCatching { JSONObject(texto) }.isFailure) return null
+        return deJson(texto)
+    }
+
+    /**
+     * Decide as regras a partir do que o disco respondeu. Arquivo que NÃO existe = nunca configurado = tudo desligado
+     * (o padrão). Arquivo que existe e não lê = nunca vale "desligado": mantém a última regra boa que este processo viu,
+     * e sem ela [FALHA_FECHADA]. [lida] diz se a leitura aconteceu; [texto] é o conteúdo.
+     */
+    fun resolver(existe: Boolean, lida: Boolean, texto: String?, ultimaBoa: Regras?): Regras {
+        if (!existe) return Regras()
+        if (lida) deJsonOuNull(texto)?.let { return it }
+        return ultimaBoa ?: FALHA_FECHADA
+    }
+
     fun deJson(texto: String?): Regras {
         val o = runCatching { JSONObject(texto ?: return Regras()) }.getOrNull() ?: return Regras()
         fun conjunto(chave: String, max: Int): Set<String> {
