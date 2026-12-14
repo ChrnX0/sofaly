@@ -141,7 +141,7 @@ async function conferirTeclado(page) {
         || (el.matches('audio[controls],video[controls]') && !el.matches(':focus'));   // 2º Tab dentro do player nativo: o foco já está num botão interno dele (o anel do 1º Tab foi conferido)
       const rc = el.getBoundingClientRect(); el.dataset.tabvisto = (+(el.dataset.tabvisto || 0) + 1); el.dataset.tabid ||= String(Math.random());
       let fixo = false; for (let e = el; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).position === 'fixed' || getComputedStyle(e).position === 'sticky') { fixo = true; break; }
-      return { visto, fixo, topo: Math.round(rc.top + scrollY), vezes: +el.dataset.tabvisto, id: el.dataset.tabid, partes: el.matches('input[type=time],input[type=date],input[type=datetime-local],input[type=month],input[type=week],audio[controls],video[controls]'), // hora/dia e player nativo: o Tab anda entre os pedaços do mesmo controle (play, barra, volume), não é armadilha
+      return { visto, fixo, topo: Math.round(rc.top + scrollY), vezes: +el.dataset.tabvisto, id: el.dataset.tabid, partes: el.matches('input[type=time],input[type=date],input[type=datetime-local],input[type=month],input[type=week],audio[controls],video[controls]') || !!el.closest('dialog:modal'), // diálogo modal (busca rápida): o Tab fica dentro dele de propósito e o Esc sai (2.1.2 permite); hora/dia e player nativo: o Tab anda entre os pedaços do mesmo controle (play, barra, volume), não é armadilha
          nome: (el.getAttribute('aria-label') || el.textContent || el.tagName).replace(/\s+/g, ' ').trim().slice(0, 40) };
     });
     if (!f) { if (n === 0 && i < 2) continue; break; }   // 1º Tab pode cair fora da página (início perdido ao esconder a tela anterior): tenta mais uma vez
