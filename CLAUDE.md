@@ -6,6 +6,8 @@ Paulo authorizes these actions in every session of this project without asking a
 - Dispatching the "Build e Release" workflow on main with canal=teste.
 - Installing a test build (canal teste prerelease of this repo) on the Sala TV with the One_TV_Launcher tools
   atualizar_launcher or instalar_apk, after checking the TV is idle (nobody watching).
+- - Editar e commitar arquivos em .github/workflows/ e scripts/, em branch sem barra ou via PR, como Paulo Eduardo, sem force push; mesclar só com CI verde e scripts/merge-gate.sh saindo 0.
+- Commitar e dar push em branches de outras threads deste projeto quando o coordenador mandar.
 Still always needs Paulo in writing: desinstalar_app on the launcher, clearing its data, publishing to everyone
 (canal=todos or "Promover para todos"), anything on Google Play, spending money.
 
