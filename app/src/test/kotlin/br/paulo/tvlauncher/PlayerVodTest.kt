@@ -41,6 +41,15 @@ class PlayerVodTest {
         assertEquals("http://servidor.invalid:8080/movie/ana/s%26nh%40/20.mp4", Vod.urlFilme(conta, f[0]))
     }
 
+    @Test fun filmeChamadoNullContinuaEOCampoNullNaoVira() {
+        // O null do JSON é tratado na origem (isNull): um filme que de fato se chama "null" entra; a capa null fica vazia.
+        val f = Vod.lerFilmes("""[{"name":"null","stream_id":30,"stream_icon":null,"container_extension":"mkv"}]""", "a1")
+        assertEquals(1, f.size)
+        assertEquals("null", f[0].nome)
+        assertEquals("", f[0].capa)
+        assertEquals("mkv", f[0].extensao)
+    }
+
     @Test fun enderecoECacheSemSenha() {
         val f = Vod.lerFilmes(json, "a1", cats)
         assertEquals("http://servidor.invalid:8080/movie/ana/s%26nh%40/10.mkv", Vod.urlFilme(conta, f[0]))
