@@ -56,7 +56,7 @@ internal fun MainActivity.vigiarTela() {
                     }
                     abrirIlhaAoAcordar()
                     // "Abrir ao ligar" ao acordar: é o StartupApp (KEY_WAKE) quem abre, com os freios de lá (caça 03/12/2026).
-                    if (homeNaFrente) { ui.removeCallbacks(tarefaQuemVe); ui.postDelayed(tarefaQuemVe, 1500) }
+                    if (homeNaFrente) { ui.removeCallbacks(tarefaQuemVe); ui.postDelayed(tarefaQuemVe, esperaQuemVe(1500L)) }
                 }
             }
         }
@@ -67,6 +67,16 @@ internal fun MainActivity.vigiarTela() {
         telaEstado.vigiaTela = r
     }
 }
+
+/**
+ * Quanto esperar para perguntar "Quem está vendo?" ao acordar (14/12/2026). Com a logo na tela (e a parte `quem_depois`
+ * ligada, ColdOpenDefer) a pergunta, que lê as contas do sistema, espera a logo sair: antes ela caía no meio do
+ * esmaecer, junto com as travadas que o WakeTrace mostrou entre 1,0 e 2,3 s. Sem logo: [semLogoMs], como antes.
+ */
+internal fun MainActivity.esperaQuemVe(semLogoMs: Long): Long =
+    if (SplashOverlay.showing(this) && br.paulo.tvlauncher.observer.ColdOpenDefer.ligada("quem_depois"))
+        SplashRules.HOLD_MS + SplashRules.FADE_MS + SplashOverlay.OCIOSO_TETO_MS
+    else semLogoMs
 
 internal fun MainActivity.talvezPerguntarQuemVe() {
     if (telaEstado.perguntouNestaVez || !homeNaFrente || isDestroyed) return

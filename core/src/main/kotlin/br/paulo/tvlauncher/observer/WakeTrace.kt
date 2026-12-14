@@ -34,10 +34,12 @@ object WakeTrace {
         val mensagens: Int,
         val quadroMs: Long?,
         val amostras: List<Pair<String, Int>> = emptyList(),
+        val marcas: List<Pair<String, Long>> = emptyList(),
     )
 
     private val guardadas = ArrayDeque<Acordar>()
     @Volatile private var atual: Janela? = null
+    @Volatile private var zeroAtual = 0L
 
     /** A janela em curso. Pura (WakeTraceTest): recebe cada mensagem já medida e diz quando fechar. */
     class Janela(private val lentaMs: Long = LENTA_MS, private val janelaMs: Long = JANELA_MS) {
@@ -45,6 +47,7 @@ object WakeTrace {
         var ocupada = 0L; private set
         var mensagens = 0; private set
         @Volatile var quadro: Long? = null
+        val marcas = ArrayList<Pair<String, Long>>()   // momentos com nome (a logo esmaece, a logo saiu), só na thread da tela
 
         /** [inicio] em ms desde o SCREEN_ON. Devolve true quando a janela acabou (a mensagem já conta). */
         fun mensagem(nome: () -> String, inicio: Long, dur: Long): Boolean {
@@ -56,7 +59,8 @@ object WakeTrace {
             return inicio + dur >= janelaMs
         }
 
-        fun fechar(amostras: List<Pair<String, Int>> = emptyList()) = Acordar(lentas.toList(), ocupada, mensagens, quadro, amostras)
+        fun fechar(amostras: List<Pair<String, Int>> = emptyList()) =
+            Acordar(lentas.toList(), ocupada, mensagens, quadro, amostras, marcas.toList())
     }
 
     /**
@@ -67,7 +71,9 @@ object WakeTrace {
         if (atual != null || StartupTrace.vigiandoFila()) return
         val zero = SystemClock.uptimeMillis()
         val j = Janela()
+        zeroAtual = zero
         atual = j
+        for (p in ColdOpenDefer.desligadas()) j.marcas += "ab_${p}_desligado" to 0L   // em que lado do A/B este acordar estava
         val amostras = HashMap<String, Int>()
         var inicio = 0L
         var linha = ""
@@ -80,6 +86,12 @@ object WakeTrace {
             }
         }
         amostrar(c.applicationContext, zero, amostras)
+    }
+
+    /** Um momento com [nome] na janela em curso (thread da tela), em ms desde o SCREEN_ON. Fora de um acordar: nada. */
+    fun marcar(nome: String) {
+        val j = atual ?: return
+        j.marcas += nome to (SystemClock.uptimeMillis() - zeroAtual)
     }
 
     /** O 1º quadro da HOME depois do SCREEN_ON, em ms desde ele (CompatibilidadeTv.quadroDaHome). */
@@ -117,6 +129,7 @@ object WakeTrace {
         val sb = StringBuilder()
         sb.append("1º quadro da HOME: ").append(a.quadroMs?.let { "$it ms" } ?: "fora da janela")
             .append(" | thread da tela ocupada ${a.ocupadaMs} ms em ${a.mensagens} mensagens (janela ${JANELA_MS / 1000} s)\n")
+        if (a.marcas.isNotEmpty()) sb.append("marcas: ").append(a.marcas.joinToString(", ") { (n, t) -> "$n ${t} ms" }).append('\n')
         if (a.lentas.isEmpty()) sb.append("nenhuma mensagem de $LENTA_MS ms ou mais\n")
         for ((n, t, d) in a.lentas.sortedBy { it.second }) sb.append("%-44s começa %5d ms  leva %4d ms\n".format(n, t, d))
         if (a.amostras.isNotEmpty()) {

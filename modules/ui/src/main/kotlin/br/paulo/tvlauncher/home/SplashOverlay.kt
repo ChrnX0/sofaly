@@ -9,8 +9,11 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.os.Looper
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.observer.ColdOpenDefer
+import br.paulo.tvlauncher.observer.WakeTrace
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Fontes
 
@@ -19,9 +22,27 @@ import br.paulo.tvlauncher.settings.Fontes
  * no centro. Fica [SplashRules.HOLD_MS] e esmaece. Não pega foco: a HOME por baixo já está pronta, e qualquer tecla
  * tira a logo na hora ([dismiss], chamado pelo dispatchKeyEvent da MainActivity) e segue para a HOME normalmente.
  * Quando aparece: [SplashRules].
+ *
+ * Saída leve (14/12/2026). Porquê: na Sala (WakeTrace, acordar depois de 25 min) a tela ficou ocupada 1525 ms com a logo
+ * contra 449 ms sem ela, e as travadas de 112-205 ms caíam todas na SAÍDA da logo (1,0-2,3 s), justo quando o esmaecer
+ * aparece. Para quê: a HOME surgir lisa por trás da logo. Como: (1) `logo_leve`: o esmaecer não pede mais uma camada de
+ * hardware do tamanho da tela (withLayer; com a GPU recém-solta pelo GpuTrim ela é alocada do zero) e aplica o alfa direto
+ * no fundo e no texto ([Camada.hasOverlappingRendering] = false); (2) `logo_ocioso`: passado [SplashRules.HOLD_MS], o
+ * esmaecer espera a thread da tela ficar livre (o onResume do acordar refaz a HOME por baixo), com teto
+ * [OCIOSO_TETO_MS]: travada com a logo parada ninguém vê, no meio do esmaecer vê. A/B no mesmo APK:
+ * `EXTRAS --es o abertura_ab --es desligar logo_leve,logo_ocioso` + REINICIAR (ColdOpenDefer); `EXTRAS --es o acordar`
+ * mostra as marcas `logo_esmaece` e `logo_saiu`.
  */
 object SplashOverlay {
     private const val TAG_VIEW = "sofaly_splash"
+
+    /** Teto da espera pela thread livre antes de esmaecer (`logo_ocioso`): a logo nunca fica mais que isto a mais. */
+    const val OCIOSO_TETO_MS = 700L
+
+    /** A camada da logo. Sem sobreposição declarada, o alfa vai direto em cada desenho, sem buffer de tela cheia. */
+    private class Camada(c: Context, private val leve: Boolean) : FrameLayout(c) {
+        override fun hasOverlappingRendering(): Boolean = !leve
+    }
 
     fun enabled(ctx: Context): Boolean =
         ctx.getSharedPreferences(Prefs.LAUNCHER, Context.MODE_PRIVATE).getBoolean(SplashRules.PREF, true)
@@ -34,7 +55,7 @@ object SplashOverlay {
     fun show(a: Activity) {
         val root = a.window?.decorView as? ViewGroup ?: return
         root.findViewWithTag<View>(TAG_VIEW)?.let { root.removeView(it) }
-        val layer = FrameLayout(a).apply {
+        val layer = Camada(a, ColdOpenDefer.ligada("logo_leve")).apply {
             tag = TAG_VIEW
             background = Estilo.fundoTela(a)
             isClickable = false; isFocusable = false
@@ -56,7 +77,10 @@ object SplashOverlay {
         val semAnim = runCatching {
             android.provider.Settings.Global.getFloat(a.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         }.getOrDefault(false)
-        layer.postDelayed({ hide(layer, if (semAnim) 0L else SplashRules.FADE_MS) }, SplashRules.HOLD_MS)
+        val fade = if (semAnim) 0L else SplashRules.FADE_MS
+        layer.postDelayed({
+            if (ColdOpenDefer.ligada("logo_ocioso")) quandoLivre(layer, OCIOSO_TETO_MS) { hide(layer, fade) } else hide(layer, fade)
+        }, SplashRules.HOLD_MS)
     }
 
     /** Uma tecla durante a abertura: a logo sai rápido (a tecla segue para a HOME). */
@@ -67,11 +91,23 @@ object SplashOverlay {
 
     fun showing(a: Activity): Boolean = (a.window?.decorView as? ViewGroup)?.findViewWithTag<View>(TAG_VIEW) != null
 
+    /** [bloco] uma vez: quando a fila da thread da tela esvaziar ou depois de [tetoMs], o que vier antes. */
+    private fun quandoLivre(v: View, tetoMs: Long, bloco: () -> Unit) {
+        var feito = false
+        val uma = { if (!feito) { feito = true; bloco() } }
+        Looper.myQueue().addIdleHandler { uma(); false }
+        v.postDelayed({ uma() }, tetoMs)
+    }
+
     private fun hide(v: View, fadeMs: Long) {
-        val parent = v.parent as? ViewGroup ?: return
+        if (v.parent !is ViewGroup) return
         if (v.getTag(R.id.brand_splash_leaving) == true) return
         v.setTag(R.id.brand_splash_leaving, true)
-        if (fadeMs <= 0L) { parent.removeView(v); return }
-        v.animate().alpha(0f).setDuration(fadeMs).withLayer().withEndAction { (v.parent as? ViewGroup)?.removeView(v) }.start()
+        WakeTrace.marcar("logo_esmaece")
+        val sair = { (v.parent as? ViewGroup)?.removeView(v); WakeTrace.marcar("logo_saiu") }
+        if (fadeMs <= 0L) { sair(); return }
+        val anim = v.animate().alpha(0f).setDuration(fadeMs)
+        if (v.hasOverlappingRendering()) anim.withLayer()   // sem `logo_leve`: o esmaecer de antes, numa camada de hardware
+        anim.withEndAction { sair() }.start()
     }
 }

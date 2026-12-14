@@ -38,4 +38,13 @@ class WakeTraceTest {
         assertTrue(WakeTrace.texto(WakeTrace.Acordar(emptyList(), 3, 1, null)).contains("fora da janela"))
         assertTrue(WakeTrace.resumo(a).contains("a 200ms@20"))
     }
+
+    @Test fun marcasSaemNaSegundaLinhaEFechamComAJanela() {
+        val j = WakeTrace.Janela(lentaMs = 30, janelaMs = 1_000)
+        j.marcas += "ab_logo_leve_desligado" to 0L
+        j.marcas += "logo_esmaece" to 1180L
+        val t = WakeTrace.texto(j.fechar())
+        assertEquals(t, "marcas: ab_logo_leve_desligado 0 ms, logo_esmaece 1180 ms", t.lines()[1])
+        assertFalse(WakeTrace.texto(WakeTrace.Acordar(emptyList(), 3, 1, null)).contains("marcas:"))
+    }
 }
