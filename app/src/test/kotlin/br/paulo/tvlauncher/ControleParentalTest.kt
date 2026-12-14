@@ -104,4 +104,34 @@ class ModoInfantilTest {
         assertEquals("Kids  (TV 2 · Filmes 1)", CategoriasInfantis.rotulo(cats[1]))
         assertEquals("Animação  (Filmes 1 · Séries 1)", CategoriasInfantis.rotulo(cats[0]))
     }
+
+    // Falha fechada (14/12/2026): arquivo ilegível nunca pode virar "controle desligado".
+    @Test fun arquivoAusenteContinuaDesligado() {
+        val r = ControleParental.resolver(existe = false, lida = false, texto = null, ultimaBoa = null)
+        assertFalse(r.ativo)
+    }
+
+    @Test fun arquivoQueExisteMasNaoLeuFicaProtegido() {
+        val r = ControleParental.resolver(existe = true, lida = false, texto = null, ultimaBoa = null)
+        assertTrue(r.ativo); assertTrue(r.infantil)
+        assertEquals(ControleParental.FALHA_FECHADA, r)
+    }
+
+    @Test fun jsonEstragadoOuVazioFicaProtegido() {
+        for (t in listOf("", "   ", "{\"ligado\":tru", "[1,2]", "lixo")) {
+            val r = ControleParental.resolver(existe = true, lida = true, texto = t, ultimaBoa = null)
+            assertTrue("texto=$t", r.ativo)
+        }
+    }
+
+    @Test fun jsonEstragadoMantemUltimaRegraBoa() {
+        val boa = ControleParental.Regras(ligado = true, canais = setOf("a:2"))
+        val r = ControleParental.resolver(existe = true, lida = true, texto = "{quebrado", ultimaBoa = boa)
+        assertEquals(boa, r)
+    }
+
+    @Test fun jsonValidoDesligadoContinuaDesligado() {
+        val r = ControleParental.resolver(existe = true, lida = true, texto = "{\"ligado\":false}", ultimaBoa = ControleParental.FALHA_FECHADA)
+        assertFalse(r.ativo)
+    }
 }

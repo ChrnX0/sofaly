@@ -54,7 +54,7 @@ class LiveTvActivity : Activity() {
         // Modo infantil: live de emissora de notícia não é categoria infantil (caça 02/12/2026; ver LiveTvListActivity).
         // As regras são um arquivo (parental.json): lidas em Fundo (03/12/2026); o canal só abre depois da resposta.
         Fundo.rodar("live-parental") {
-            val infantil = runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)
+            val infantil = runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(true)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 // Já saiu da tela (HOME, outra tela) antes da resposta: abre ao voltar, sem tocar som nem abrir o

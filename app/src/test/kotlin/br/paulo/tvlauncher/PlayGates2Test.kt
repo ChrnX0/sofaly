@@ -108,9 +108,9 @@ class PlayGates2Test {
     @Test fun parentalSoEscolheCanaisComContasDeTv() {
         val f = fonte("ConfigParentalTab.kt")
         assertTrue(f.contains("val temCanais = PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)"))
-        assertTrue(f.contains("if (temCanais) c.addView(linha(getString(R.string.cl_escolher_bloqueados)"))
+        assertTrue(f.contains("if (temCanais) c.addView(linhaCelular(getString(R.string.cl_escolher_bloqueados)"))
         assertTrue(f.contains("if (temCanais && !r.vazio)"))
-        assertTrue(f.contains("if (temCanais) c.addView(linha(getString(R.string.cfg_infantil_escolher)"))
+        assertTrue(f.contains("if (temCanais) c.addView(linhaCelular(getString(R.string.cfg_infantil_escolher)"))
     }
 
     // ---------------------------------------------------------------- 5. ajuda: sem o assunto "tv" na Play

@@ -419,7 +419,17 @@ object PlayerArmazem {
      * Controle parental (ControleParental): canais e categorias bloqueados, e se está ligado. Arquivo, e não prefs: quem
      * grava são as Configurações (processo do launcher) e quem lê é o player (":player").
      */
-    fun parental(ctx: Context): ControleParental.Regras = ControleParental.deJson(lerArquivo(ctx, "parental.json"))
+    fun parental(ctx: Context): ControleParental.Regras {
+        val f = File(pasta(ctx), "parental.json")
+        val existe = f.exists()
+        val texto = if (existe) runCatching { f.readText() }.getOrNull() else null
+        val r = ControleParental.resolver(existe, texto != null, texto, parentalBoa)
+        if (existe && ControleParental.deJsonOuNull(texto) != null) parentalBoa = r
+        else if (existe) android.util.Log.w("PlayerArmazem", "parental.json existe mas não leu: protegendo (última regra boa ou modo fechado)")
+        return r
+    }
+    // Última regra lida sem erro neste processo: se o arquivo estragar depois, vale ela e não "desligado".
+    @Volatile private var parentalBoa: ControleParental.Regras? = null
 
     /**
      * As categorias de [grupos] que somem das telas (refatoração G, 04/12/2026: a mesma conta estava copiada em seis telas):

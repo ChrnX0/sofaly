@@ -29,7 +29,7 @@ class LiveTvListActivity : Activity() {
         // 02/12/2026). O card some da HOME; quem chega por outro caminho (busca, voz) volta. As regras são um arquivo
         // (parental.json): lidas em Fundo (03/12/2026); a lista só se monta depois da resposta.
         Fundo.rodar("live-parental") {
-            val infantil = runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(false)
+            val infantil = runCatching { br.paulo.tvlauncher.player.PlayerArmazem.parental(this).infantil }.getOrDefault(true)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (infantil) finish() else montar()
