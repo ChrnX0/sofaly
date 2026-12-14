@@ -162,7 +162,7 @@ class SleepingClock(
             if (frases.size < 2) return
             iFrase = (iFrase + 1) % frases.size
             if (!movimento) t.text = frases[iFrase]
-            else t.animate().alpha(0f).setDuration(700).withEndAction { t.text = frases[iFrase]; t.animate().alpha(1f).setDuration(700).start() }.start()
+            else t.animate().alpha(0f).setDuration(700).withEndAction { t.text = frases.getOrNull(iFrase) ?: ""; t.animate().alpha(1f).setDuration(700).start() }.start()
             ui.postDelayed(this, TROCA_FRASE_MS)
         }
     }
