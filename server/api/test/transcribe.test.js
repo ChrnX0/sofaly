@@ -38,6 +38,15 @@ test('rota: sem IA, grande demais, base64 ruim, cota', async () => {
   assert.equal((await handleTranscribe('transcribe', req('SUQzBAAA'), url, limitado, { ip: '1' })).status, 429);
 });
 
+test('limitador por IP quebrado recusa a IA paga em vez de ficar sem teto', async () => {
+  const url = new URL('https://api.sofaly.tv/v1/transcribe?lang=pt');
+  const req = (body) => new Request(url, { method: 'POST', body });
+  const ok = { AI: { run: async () => ({ segments: [] }) }, TRANSCRIBE_IP_LIMITER: { limit: async () => { throw new Error('fora'); } } };
+  const log = console.error; console.error = () => {};
+  try { assert.equal((await handleTranscribe('transcribe', req('SUQzBAAA'), url, ok, { ip: '1' })).status, 429); }
+  finally { console.error = log; }
+});
+
 // Caça de defeitos 02/12/2026: JSON válido que não é objeto respondia 500 (body.text com body = null).
 test('resumo: corpo que não é objeto é 400, não 500', async () => {
   const url = new URL('https://api.sofaly.tv/v1/summary?lang=pt');

@@ -67,9 +67,14 @@ export function summaryPrompt(title, text, lang) {
   ];
 }
 
+// Limite por minuto por IP da IA paga. Sem binding (teste, dev) deixa passar; se o limitador falhar, RECUSA (mesma regra do
+// limitador da WeatherAPI): deixar passar sem teto era gasto aberto no Workers AI. Registra o erro.
 async function allowed(limiter, key) {
   if (!limiter) return true;
-  try { return (await limiter.limit({ key })).success === true; } catch { return true; }
+  try { return (await limiter.limit({ key })).success === true; } catch (e) {
+    console.error('transcribe: limitador por IP fora do ar, pedido recusado:', String(e?.message ?? e));
+    return false;
+  }
 }
 
 const quotaError = (e) => /quota|limit|neuron|429|capacity/i.test(String(e?.message ?? e));
