@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Αναφορά προβλήματος</string>
-    <string name="rel_linha_det">Γράψε τι συνέβη και στείλ\' το ιδιωτικά στη Sofaly</string>
     <string name="rel_texto">Γράψε τι συνέβη (λειτουργεί και το μικρόφωνο του πληκτρολογίου) και στείλε. Πηγαίνει ιδιωτικά στη Sofaly, ποτέ σε δημόσια σελίδα. Το όνομα, ο λογαριασμός, το δίκτυο και η πόλη σου δεν περιλαμβάνονται.</string>
     <string name="rel_vai_junto">Τι στέλνεται μαζί</string>
     <string name="rel_l_oque">Τι συνέβη</string>

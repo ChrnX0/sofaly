@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">Báo cáo sự cố</string>
-    <string name="rel_linha_det">Viết điều đã xảy ra và gửi riêng cho Sofaly</string>
     <string name="rel_texto">Viết điều đã xảy ra (micrô của bàn phím cũng dùng được) rồi gửi. Báo cáo được gửi riêng cho Sofaly, không bao giờ lên trang công khai. Tên, tài khoản, mạng và thành phố của bạn không được gửi kèm.</string>
     <string name="rel_vai_junto">Thông tin gửi kèm</string>
     <string name="rel_l_oque">Điều đã xảy ra</string>

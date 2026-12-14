@@ -2,7 +2,6 @@
 <!-- Relatar um problema pelo celular (degrau 3, RelatarProblema.kt). -->
 <resources>
     <string name="rel_titulo">รายงานปัญหา</string>
-    <string name="rel_linha_det">เขียนสิ่งที่เกิดขึ้นแล้วส่งถึง Sofaly แบบส่วนตัว</string>
     <string name="rel_texto">เขียนสิ่งที่เกิดขึ้น (ใช้ไมโครโฟนของแป้นพิมพ์ได้) แล้วส่ง รายงานจะส่งถึง Sofaly แบบส่วนตัว ไม่ขึ้นหน้าสาธารณะ ชื่อ บัญชี เครือข่าย และเมืองของคุณจะไม่ถูกส่งไปด้วย</string>
     <string name="rel_vai_junto">สิ่งที่ส่งไปด้วย</string>
     <string name="rel_l_oque">สิ่งที่เกิดขึ้น</string>
