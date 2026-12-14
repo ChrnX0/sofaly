@@ -43,7 +43,9 @@ object Visual {
         // app embute é sempre escuro (#869). Com o celular no modo claro, as telas nativas ficavam creme e o painel
         // escuro, e pareciam dois apps. As cores claras ficam no código, mas desligadas.
         claro = false
-        altoContraste = altoContraste || runCatching {
+        // Lido a cada tela, sem "grudar": desligar o "Texto em alto contraste" com o app aberto desliga aqui também
+        // (antes o `||` mantinha o contraste alto até o processo morrer).
+        altoContraste = runCatching {
             Settings.Secure.getInt(ctx.contentResolver, "high_text_contrast_enabled", 0) == 1
         }.getOrDefault(false)
     }
