@@ -83,4 +83,10 @@ class SentryEnvelopeTest {
         assertEquals("31", ev.getJSONObject("tags").getString("p90_before_ms"))
         assertEquals(2, ev.getJSONArray("fingerprint").length())
     }
+
+    @Test fun resumoDoCicloDizOMotivoSemTextoDoErro() {
+        assertTrue(SentryEnvelope.summary(0, 0, 0, null).startsWith("nada na fila"))
+        assertEquals("na fila 3: enviados 1, cortados pelo teto do dia 2", SentryEnvelope.summary(3, 1, 2, null))
+        assertEquals("post 403 (na fila 2, enviados 0)", SentryEnvelope.summary(2, 0, 0, "post 403"))
+    }
 }

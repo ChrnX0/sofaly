@@ -21,6 +21,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 
 /**
@@ -45,6 +46,8 @@ class PainelActivity : Activity() {
     private var ponte: Baixar.Ponte? = null
     private lateinit var tv: Pareamento.Tv
     private var tentouFora = false
+    private var certRecusado = false   // o https da TV foi recusado por causa da chave: o aviso diz isso, não "sem TV"
+    private lateinit var semTvTexto: TextView
     // A página aberta agora é o https da TV (certificado fixado)? Só então a ponte de downloads grava. Lida pela ponte,
     // que roda fora da thread da tela.
     @Volatile private var paginaSegura = false
@@ -98,8 +101,8 @@ class PainelActivity : Activity() {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; visibility = View.GONE
             setBackgroundColor(Visual.FUNDO)
             val m = Visual.dp(this@PainelActivity, 24); setPadding(m, m, m, m)
-            addView(Visual.texto(this@PainelActivity, getString(R.string.cel_ctrl_sem_tv), 20f).apply { gravity = Gravity.CENTER },
-                LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = m })
+            semTvTexto = Visual.texto(this@PainelActivity, getString(R.string.cel_ctrl_sem_tv), 20f).apply { gravity = Gravity.CENTER }
+            addView(semTvTexto, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = m })
             addView(Visual.botao(this@PainelActivity, getString(R.string.cel_enviar_de_novo)) { tentarDeNovo() }, LinearLayout.LayoutParams(-1, -2))
         }
         setContentView(FrameLayout(this).apply { addView(web, -1, -1); addView(semTv, -1, -1) })
@@ -133,6 +136,7 @@ class PainelActivity : Activity() {
     private fun tentarDeNovo() {
         semTv.visibility = View.GONE
         tentouFora = false
+        certRecusado = false
         web.loadUrl(primeiroEndereco())
     }
 
@@ -202,6 +206,7 @@ class PainelActivity : Activity() {
             val der = try { erro.certificate.x509Certificate?.encoded } catch (_: Exception) { null }
             if (daTv && Pareamento.confere(tv, der)) { handler.proceed(); return }
             handler.cancel()
+            if (daTv) certRecusado = true
             Toast.makeText(this@PainelActivity, R.string.cel_cert_outro, Toast.LENGTH_LONG).show()
         }
 
@@ -221,6 +226,13 @@ class PainelActivity : Activity() {
 
         override fun onReceivedError(view: WebView, req: WebResourceRequest, erro: WebResourceError) {
             if (!req.isForMainFrame) return
+            if (certRecusado) {   // chave da TV mudou: tentar o Tailscale não adianta e "sem TV" seria a causa errada
+                view.stopLoading()
+                semTvTexto.text = getString(R.string.cel_cert_outro)
+                semTv.visibility = View.VISIBLE
+                return
+            }
+            semTvTexto.text = getString(R.string.cel_ctrl_sem_tv)
             val fora = Pareamento.enderecoFora(tv)
             if (!tentouFora && fora != null) {
                 tentouFora = true

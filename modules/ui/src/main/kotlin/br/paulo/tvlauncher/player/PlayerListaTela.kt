@@ -53,6 +53,8 @@ class PlayerListaTela(
     private val aoGuia: (List<Canal>, String) -> Unit,   // guia em grade dos canais da categoria + nome dela
     /** A linha "Gravações" (a tela é feita em outra frente; até lá, a PlayerActivity mostra um aviso). */
     private val aoGravacoes: () -> Unit = {},
+    /** "TV ao vivo oficial" (14/12/2026): null = a linha não aparece (Play, modo infantil). Junta as duas TVs num card só na HOME. */
+    private val aoVivoOficial: (() -> Unit)? = null,
     /** Modo simples da HOME (ModoSimples): bloco fixo só com Buscar, Favoritos e Recentes, letra maior. */
     private val simples: Boolean = false,
 ) {
@@ -121,6 +123,7 @@ class PlayerListaTela(
             PlayerLista.ACAO_FILTROS -> aoFiltros()
             PlayerLista.ACAO_GUIA -> grupos.firstOrNull { it.chave == chave }?.let { aoGuia(doMeio, nomeDoGrupo(it)) }
             PlayerLista.ACAO_GRAVACOES -> aoGravacoes()
+            PlayerLista.ACAO_AO_VIVO_OFICIAL -> aoVivoOficial?.invoke()
             else -> { escolherGrupo(k); if (doMeio.isNotEmpty()) listaCanais.requestFocus() }
         }
     }
@@ -195,8 +198,9 @@ class PlayerListaTela(
         botoes = listOf(GrupoCanais(PlayerLista.ACAO_BUSCAR, "", -1), GrupoCanais(PlayerLista.ACAO_FILTROS, resumoFiltro, -1))
             .let { b -> if (simples) b.filter { it.chave == PlayerLista.ACAO_BUSCAR } else b }   // modo simples: sem Filtro, como antes
         // Pedido do Paulo (18/11/2026): Guia sai das linhas (vai para o lado de "LISTAS") e Rádio sai da TV (está em Ouvir).
-        val acoes = listOf(porChave.getValue(PlayerLista.FAVORITOS), porChave.getValue(PlayerLista.RECENTES),
-            GrupoCanais(PlayerLista.ACAO_GRAVACOES, "", -1))
+        val acoes = listOfNotNull(porChave.getValue(PlayerLista.FAVORITOS), porChave.getValue(PlayerLista.RECENTES),
+            GrupoCanais(PlayerLista.ACAO_GRAVACOES, "", -1),
+            GrupoCanais(PlayerLista.ACAO_AO_VIVO_OFICIAL, "", -1).takeIf { aoVivoOficial != null && !simples })
             .let { a -> if (simples) PlayerAcessivel.blocoSimples(a, { it.chave }, setOf(PlayerLista.FAVORITOS, PlayerLista.RECENTES)) else a }
         botoesListas = listOf(porChave.getValue(PlayerLista.TODOS), GrupoCanais(PlayerLista.ACAO_GUIA, "", -1))
             .let { b -> if (simples) b.filter { it.chave == PlayerLista.TODOS } else b }   // modo simples: sem a grade do guia, como antes
@@ -334,6 +338,7 @@ class PlayerListaTela(
         PlayerLista.ACAO_FILTROS -> act.getString(R.string.coluna_filtro)
         PlayerLista.ACAO_GUIA -> act.getString(R.string.coluna_guia)
         PlayerLista.ACAO_GRAVACOES -> act.getString(R.string.coluna_gravacoes)
+        PlayerLista.ACAO_AO_VIVO_OFICIAL -> act.getString(R.string.live_tv_title)
         else -> PlayerLista.nomeExibido(g.nome).ifEmpty { act.getString(R.string.player_cat_outros) }
     }
 
@@ -345,6 +350,7 @@ class PlayerListaTela(
         PlayerLista.ACAO_FILTROS -> IconePlayer.Tipo.FILTROS
         PlayerLista.ACAO_GUIA -> IconePlayer.Tipo.GRADE
         PlayerLista.ACAO_GRAVACOES -> IconePlayer.Tipo.GRAVACOES
+        PlayerLista.ACAO_AO_VIVO_OFICIAL -> IconePlayer.Tipo.PLAY
         PlayerLista.TODOS -> IconePlayer.Tipo.TODOS
         PlayerLista.ESPORTES -> IconePlayer.Tipo.ESPORTE
         PlayerLista.NOVOS -> IconePlayer.Tipo.NOVO

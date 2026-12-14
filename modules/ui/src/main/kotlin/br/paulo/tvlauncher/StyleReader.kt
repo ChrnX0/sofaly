@@ -11,6 +11,12 @@ import android.widget.TextView
  * chamando `Estilo.<função>`: no Estilo cada uma só repassa para cá, com os mesmos padrões.
  */
 object StyleReader {
+    /**
+     * Setas que só desenham o caminho (› nos jeitos comuns; ▸ abre página e ▾ abre opções no guiado): o leitor não as
+     * lê. Antes só o › saía, e a Sala falava "Pendrive e armazenamento, Ajustar no celular, …, ▾" (Depuração, 14/12/2026).
+     */
+    private val SETAS = Regex("[›▸▾]")
+
     fun nomePelosTextos(linha: View) {
         with(Estilo) {
             linha.accessibilityDelegate = object : View.AccessibilityDelegate() {
@@ -51,7 +57,7 @@ object StyleReader {
                 if (x !== v && (x.importantForAccessibility == View.IMPORTANT_FOR_ACCESSIBILITY_NO ||
                         x.importantForAccessibility == View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS)) return true
                 if (x is TextView) {
-                    (x.contentDescription?.takeIf { it.isNotBlank() } ?: x.text)?.toString()?.replace("›", "")?.trim()?.takeIf { it.isNotEmpty() }?.let { partes += it }
+                    (x.contentDescription?.takeIf { it.isNotBlank() } ?: x.text)?.toString()?.let { SETAS.replace(it, "") }?.trim()?.takeIf { it.isNotEmpty() }?.let { partes += it }
                     return true
                 }
                 if (x is ViewGroup) for (i in 0 until x.childCount) if (!andar(x.getChildAt(i))) return false

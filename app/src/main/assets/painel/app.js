@@ -2878,17 +2878,31 @@ function desenharBloqueio(r) {
   })));
 }
 
+// "Ver mais" (14/12/2026): a resposta vem em páginas de 300 (PanelParental.kt); a caixa lembra quantos já mostra
+// (data-ate), e marcar um canal recarrega a mesma quantidade. Antes o painel parava nos 300 primeiros.
+const CANAIS_POR_PAGINA = 300;
 async function carregarCanaisDaCategoria(grupo, caixa) {
   try {
-    const r = await chamar('GET', '/api/parental/channels?grupo=' + encodeURIComponent(grupo));
-    caixa.replaceChildren(...r.canais.map((c) => itemAlternavel(c.nome, null, c.bloqueado || r.bloqueadaInteira,
+    const ate = Number(caixa.dataset.ate) || CANAIS_POR_PAGINA;
+    const r = await chamar('GET', '/api/parental/channels?grupo=' + encodeURIComponent(grupo) + '&ate=' + ate);
+    const itens = r.canais.map((c) => itemAlternavel(c.nome, null, c.bloqueado || r.bloqueadaInteira,
       r.bloqueadaInteira ? 'bloqueado pela categoria' : 'bloqueado', async () => {
         if (r.bloqueadaInteira) { mostrar($('statusBloqueio'), 'a categoria inteira está bloqueada'); return; }
         const x = await alternarParental({ tipo: 'canal', valor: c.id });
         if (!x) return;
         if (x.limite) { mostrar($('statusBloqueio'), 'limite de bloqueios atingido'); return; }
         await carregarCanaisDaCategoria(grupo, caixa);
-      })));
+      }));
+    if (r.total > r.canais.length && r.canais.length >= ate) {
+      const mais = document.createElement('button');
+      mais.type = 'button'; mais.className = 'link'; mais.textContent = 'Ver mais';
+      mais.addEventListener('click', async () => {
+        caixa.dataset.ate = String(ate + CANAIS_POR_PAGINA);
+        await carregarCanaisDaCategoria(grupo, caixa);
+      });
+      itens.push(mais);
+    }
+    caixa.replaceChildren(...itens);
   } catch (e) { mostrar($('statusBloqueio'), textoErro(e)); }
 }
 
@@ -4134,6 +4148,8 @@ function irPara(ir) {
   const pagina = alvo && alvo.closest('.painel-aba');
   mudarAba(pagina ? pagina.id.slice(3).charAt(0).toLowerCase() + pagina.id.slice(4) : aba);
   if (!alvo) return;
+  // Um <details> como destino (14/12/2026, "Escolher canais bloqueados"): o QR promete a lista, então ela já abre.
+  if (alvo.tagName === 'DETAILS') alvo.open = true;
   setTimeout(() => manterNaVista(alvo), 150);
 }
 

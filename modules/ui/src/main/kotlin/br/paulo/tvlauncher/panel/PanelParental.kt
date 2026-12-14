@@ -20,8 +20,14 @@ import org.json.JSONObject
  * (PlayerCarga.canaisDoCache): este caminho NUNCA baixa lista, para não prender a fila do painel.
  */
 
-/** No máximo estes canais por categoria na resposta: uma categoria de 3 mil canais não precisa ir inteira para o celular. */
+/** Canais por página na resposta: uma categoria de 3 mil canais não precisa ir inteira para o celular de uma vez. */
 private const val MAX_CANAIS_NA_RESPOSTA = 300
+
+/**
+ * Teto do "Ver mais" (14/12/2026): antes o painel parava nos 300 primeiros e o resto só se bloqueava na TV, que por isso
+ * não podia sair das Configurações. Acima do teto de bloqueios ([ControleParental.MAX_CANAIS]) não há o que marcar.
+ */
+private const val MAX_CANAIS_COM_VER_MAIS = ControleParental.MAX_CANAIS
 
 private fun nomeDoGrupo(bruto: String) = bruto.trim()
 
@@ -50,13 +56,17 @@ internal fun PainelWeb.parentalCategorias(): JSONObject {
         .put("canaisBloqueados", atuais.canais.size).put("categoriasBloqueadas", atuais.grupos.size)
 }
 
-/** GET ?grupo=<categoria>: os canais dela (até [MAX_CANAIS_NA_RESPOSTA]) e se cada um está bloqueado. */
+/**
+ * GET ?grupo=<categoria>[&ate=N]: os N primeiros canais dela (padrão [MAX_CANAIS_NA_RESPOSTA], no máximo
+ * [MAX_CANAIS_COM_VER_MAIS]) e se cada um está bloqueado. "total" diz quantos ela tem, para o "Ver mais" do painel.
+ */
 internal fun PainelWeb.parentalCanais(req: Requisicao): Resposta {
     val grupo = nomeDoGrupo(req.consulta["grupo"] ?: return erro(400, "JSON inválido"))
     val regras = PlayerArmazem.parental(app)
     val daCategoria = PlayerCarga.canaisDoCache(app).filter { nomeDoGrupo(it.grupo) == grupo }
     val lista = JSONArray()
-    for (c in daCategoria.take(MAX_CANAIS_NA_RESPOSTA)) {
+    val ate = (req.consulta["ate"]?.toIntOrNull() ?: MAX_CANAIS_NA_RESPOSTA).coerceIn(1, MAX_CANAIS_COM_VER_MAIS)
+    for (c in daCategoria.take(ate)) {
         lista.put(JSONObject().put("id", c.id).put("nome", c.nome).put("bloqueado", c.id in regras.canais))
     }
     return json(200, JSONObject().put("grupo", grupo).put("total", daCategoria.size)
