@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.observer
 
 import android.content.Context
 import android.os.Build
+import android.util.Log
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.settings.Extras
@@ -22,6 +23,7 @@ object SentryTv {
     const val KEY = "sentry_report"
     /** Versão do texto aceito (como [SofyConsent]): mudou o que vai, suba e a TV pergunta de novo. */
     const val VERSION = 1
+    private const val TAG = "TvLauncher.Sentry"
     private const val GAP_MS = 6 * 3_600_000L
     private const val MAX_AGE_MS = 3 * 24 * 3_600_000L
 
@@ -97,6 +99,35 @@ object SentryTv {
         return arr
     }
 
+    /** Grava e loga por que o ciclo terminou (só motivo e números: nada da TV, da casa ou do erro). Some a "barreira silenciosa". */
+    private fun note(p: android.content.SharedPreferences, now: Long, why: String) {
+        Log.i(TAG, why)
+        p.edit().putLong("sentry_last_at", now).putString("sentry_last", why).apply()
+    }
+
+    /**
+     * Para a tela "Ver o que vai hoje": onde o envio está (não vai para lugar nenhum). A trava de 6 h e o teto do dia
+     * aparecem aqui, junto com o motivo do último ciclo, para ninguém adivinhar por que um erro não saiu.
+     */
+    fun state(ctx: Context, now: Long): JSONObject {
+        val p = prefs(ctx.applicationContext)
+        val counts = HashMap<String, Int>()
+        val day = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date(now))
+        if (p.getString("sentry_day", "") == day) runCatching {
+            val o = JSONObject(p.getString("sentry_counts", "{}") ?: "{}")
+            o.keys().forEach { counts[it] = o.getInt(it) }
+        }
+        val lastTry = p.getLong("sentry_at", 0L)
+        val waitMin = if (lastTry == 0L) 0L else ((GAP_MS - ClockAge.of(lastTry, now)).coerceAtLeast(0L) + 59_999L) / 60_000L
+        return JSONObject()
+            .put("consent", on(ctx))
+            .put("wait_before_next_try_min", waitMin)
+            .put("sent_today", counts["*"] ?: 0)
+            .put("daily_cap", SentryEnvelope.TOTAL)
+            .put("already_sent_keys", readSent(p).size)
+            .put("last_cycle", p.getString("sentry_last", "-"))
+    }
+
     /**
      * Todas dividem o MESMO teto do dia ([SentryEnvelope.allow]). Rede ruim: para e tenta de novo no próximo ciclo.
      */
@@ -115,25 +146,33 @@ object SentryTv {
             o.keys().forEach { counts[it] = o.getInt(it) }
         }
         val sent = readSent(p).toMutableList()
-        val code = versionCode(app) ?: return
+        val code = versionCode(app) ?: return note(p, now, "sem versionCode")
         var anrAt = p.getLong("sentry_anr_at", 0L)
 
-        for (item in pending(app, now, code, sent, anrAt, slow)) {
+        val todo = pending(app, now, code, sent, anrAt, slow)
+        var ok = 0; var capped = 0; var failed: String? = null
+        for (item in todo) {
             val ev = item.event
             val empty = ev.length() == 0
             val fp = if (empty) null else ev.getJSONArray("fingerprint").join("|")
-            if (!empty && !SentryEnvelope.allow(counts, fp!!)) { sent.add(item.key); if (item.anrAt > 0) anrAt = item.anrAt; continue }
+            if (!empty && !SentryEnvelope.allow(counts, fp!!)) { capped++; sent.add(item.key); if (item.anrAt > 0) anrAt = item.anrAt; continue }
             if (!empty) {
                 val body = SentryEnvelope.envelope(dsn, ev, now).toByteArray()
-                val ok = runCatching {
+                val r = runCatching {
                     Http.call(Http.Request(dsn.url, method = "POST", body = body, contentType = "application/x-sentry-envelope",
-                        headers = mapOf("X-Sentry-Auth" to dsn.auth), userAgent = "sofaly-tv/1", redirects = Http.Redirects.None)) { r -> r.code in 200..299 }
-                }.getOrDefault(false)
-                if (!ok) { counts.clear(); break }
+                        headers = mapOf("X-Sentry-Auth" to dsn.auth), userAgent = "sofaly-tv/1", redirects = Http.Redirects.None)) { r -> r.code }
+                }
+                val httpCode = r.getOrNull()
+                if (httpCode == null || httpCode !in 200..299) {
+                    failed = httpCode?.let { "post $it" } ?: "post falhou (${r.exceptionOrNull()?.javaClass?.simpleName})"
+                    counts.clear(); break
+                }
+                ok++
             }
             sent.add(item.key); if (item.anrAt > 0) anrAt = item.anrAt
         }
         p.edit().putString("sentry_day", day).putString("sentry_counts", JSONObject(counts as Map<*, *>).toString())
             .putLong("sentry_anr_at", anrAt).putString("sentry_sent", sent.takeLast(60).joinToString("|")).apply()
+        note(p, now, SentryEnvelope.summary(todo.size, ok, capped, failed))
     }
 }

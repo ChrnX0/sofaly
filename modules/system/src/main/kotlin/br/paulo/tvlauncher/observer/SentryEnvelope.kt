@@ -129,6 +129,13 @@ object SentryEnvelope {
      */
     const val PER_FINGERPRINT = 2
     const val TOTAL = 10
+    /** Uma linha com o motivo do ciclo (log e tela): só números, nunca texto do erro. */
+    fun summary(pending: Int, sent: Int, capped: Int, failure: String?): String = when {
+        failure != null -> "$failure (na fila $pending, enviados $sent)"
+        pending == 0 -> "nada na fila (queda nova da versão atual, ANR ou lentidão): nada a enviar"
+        else -> "na fila $pending: enviados $sent, cortados pelo teto do dia $capped"
+    }
+
     fun allow(counts: MutableMap<String, Int>, fingerprint: String): Boolean {
         if ((counts["*"] ?: 0) >= TOTAL || (counts[fingerprint] ?: 0) >= PER_FINGERPRINT) return false
         counts[fingerprint] = (counts[fingerprint] ?: 0) + 1
