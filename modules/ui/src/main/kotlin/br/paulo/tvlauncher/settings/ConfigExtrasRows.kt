@@ -7,6 +7,7 @@ import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.EntradasTv
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.family.PinTv
+import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.resources.R
 
@@ -22,6 +23,9 @@ internal fun ConfigLauncherActivity.extrasDaAba(c: LinearLayout, aba: ExtrasAbas
     val chaves = ExtrasAbas.daAba(aba, porNome.keys).mapNotNull { porNome[it] }
         // "Entradas HDMI" num Chromecast (sem entrada) era uma chave que não faz nada (visto na Sala, 17/11/2026).
         .filter { it != Extras.Chave.ENTRADAS_TV || EntradasTv.existe(this) }
+        // Avisos da casa (campainha, pessoa, alarme) só vêm de sensores do Home Assistant: sem ele configurado, eram 3 chaves
+        // que não fazem nada (mapa de simplificação, 14/12/2026). O valor guardado não muda; voltam ao configurar.
+        .filter { !it.avisoDaCasa || CasaHA.configurado(this) }
     if (chaves.isEmpty()) return
     if (comSecao) secao(c, getString(R.string.cfg_extras_secao))
     for (k in chaves) {
@@ -57,6 +61,10 @@ internal fun ConfigLauncherActivity.extrasDaAba(c: LinearLayout, aba: ExtrasAbas
         if (k == Extras.Chave.RETROSPECTIVA) linhasEnergia(c)
     }
 }
+
+/** As 3 chaves de [br.paulo.tvlauncher.network.HouseAlerts]: todas dependem de um sensor do Home Assistant. */
+private val Extras.Chave.avisoDaCasa get() =
+    this == Extras.Chave.AVISO_CAMPAINHA || this == Extras.Chave.AVISO_PESSOA || this == Extras.Chave.AVISO_ALARME
 
 /** Pessoa desconhecida e alarme da casa: os dois que aparecem por cima do que a pessoa está vendo. */
 private val Extras.Chave.avisoPorCima get() = this == Extras.Chave.AVISO_PESSOA || this == Extras.Chave.AVISO_ALARME
