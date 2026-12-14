@@ -96,7 +96,7 @@ internal fun ConfigLauncherActivity.abaContaResto(c: LinearLayout) {
     // Serviços de filmes e séries (14/11/2026): Trakt, Simkl, MDBList, TMDB e OpenSubtitles numa tela só. A chave do
     // OpenSubtitles agora é a do app; a linha antiga (chave do dono) só aparece para quem já tinha cadastrado uma,
     // enquanto o build não tiver a chave do app.
-    // Vieses fase 2 (11/12/2026): entrar em conta pede digitar; com o painel ligado, isso vai para o celular.
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     c.addView(linhaCelular(getString(R.string.sv_linha), getString(R.string.sv_linha_det), DestinoPainel.SERVICOS) {
         startActivity(Intent(this, ServicosFilmesActivity::class.java))
     }, lp())
@@ -150,11 +150,9 @@ internal fun ConfigLauncherActivity.abaContaResto(c: LinearLayout) {
     // Addons (16/11/2026; 18/11 ganhou "Adicionar" aqui, com QR para o painel ou digitando: AddonInstallDialog).
     fun rotuloAddons() = AddonsTv.instalados(this).size.let { if (it == 0) getString(R.string.cf_nenhum) else it.toString() }
     lateinit var linhaAddons: LinhaCfg
-    // Vieses fase 2 (11/12/2026): com o painel ligado, instalar/remover addon é no celular (colar link, ler QR); sem
-    // painel, a lista de sempre na TV (e a tela Addons também em Extras).
-    linhaAddons = linha(getString(R.string.ad_titulo), getString(R.string.ad_cfg_det),
-        valor = if (painelNoCelular()) getString(R.string.cfg_no_celular) else rotuloAddons()) {
-        if (painelNoCelular()) { abrirQrPainel(DestinoPainel.ADDONS, getString(R.string.ad_titulo)); return@linha }
+    // Instalar/remover addon também se faz no painel (colar link, ler QR), mas a linha abre sempre a lista da TV
+    // (regra do Paulo, 14/12/2026: o celular é só um facilitador).
+    linhaAddons = linha(getString(R.string.ad_titulo), getString(R.string.ad_cfg_det), valor = rotuloAddons()) {
         val todos = AddonsTv.instalados(this)
         val atualizar = { linhaAddons.valor(rotuloAddons()) }
         // Na volta a aba se refaz (reconstruirAoVoltar), para a contagem seguir o que foi instalado lá.

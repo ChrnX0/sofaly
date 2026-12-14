@@ -19,8 +19,7 @@ import br.paulo.tvlauncher.settings.ExtrasAbas
 /** Casa e automações (14/11/2026): automações, a tela Casa e o que se configura pelo celular. */
 internal fun ConfigLauncherActivity.abaCasa(c: LinearLayout) {
     // Automações (14/11/2026, ideia 1): o editor único de horários (as antigas Rotinas), botões, eventos e links.
-    // Vieses fase 2 (14/12/2026): o painel faz tudo (Rotinas, Cenas com os eventos e "Só se", botões do controle);
-    // com o painel ligado vira "Ajustar no celular". A tela da TV continua em Extras > Direto na TV.
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     c.addView(linhaCelular(getString(R.string.aut_titulo), getString(R.string.aut_cfg_det), DestinoPainel.AUTOMACOES) {
         startActivity(Intent(this, AutomacoesActivity::class.java))
     }, lp())
@@ -51,7 +50,7 @@ internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
     secao(c, getString(R.string.cl_aba_rede))
     // Se o DNS fixo caiu e o launcher voltou para o automático (Dns.voltarAoAutomaticoSeQuebrado), avisa aqui.
     val caiu = Dns.nomeDoServidorQueCaiu(this)
-    // Vieses fase 2 (14/12/2026): o cartão DNS do painel faz a escolha inteira; a tela da TV fica em Extras.
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     c.addView(linhaCelular(getString(R.string.cfg_dns), Dns.rotulo(this) + (if (caiu != null) getString(R.string.cfg_dns_caiu, caiu) else ""), DestinoPainel.DNS) {
         startActivity(Intent(this, DnsActivity::class.java))
     }, lp())

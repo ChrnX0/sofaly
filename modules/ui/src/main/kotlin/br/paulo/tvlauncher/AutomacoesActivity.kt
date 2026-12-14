@@ -14,12 +14,6 @@ import br.paulo.tvlauncher.family.Perfil
 import br.paulo.tvlauncher.input.RemapTeclas
 import br.paulo.tvlauncher.network.Automacoes
 import br.paulo.tvlauncher.network.Cenas
-import br.paulo.tvlauncher.family.PerfilCriancaTv
-import br.paulo.tvlauncher.panel.DestinoPainel
-import br.paulo.tvlauncher.panel.PainelArmazem
-import br.paulo.tvlauncher.panel.PainelWeb
-import br.paulo.tvlauncher.player.PlayerArmazem
-import br.paulo.tvlauncher.settings.Extras
 import br.paulo.tvlauncher.settings.VigiaDesfazer
 
 /**
@@ -59,7 +53,7 @@ class AutomacoesActivity : Activity() {
         val cenas = Cenas.lista(this).map { it.nome }
 
         val hora = t.section(getString(R.string.aut_horario))
-        linha(t, hora, "nova-rotina", getString(R.string.rot_nova_mais), if (painelNoCelular()) getString(R.string.cfg_no_celular) else "",
+        linha(t, hora, "nova-rotina", getString(R.string.rot_nova_mais), "",
             getString(R.string.rot_nova_det)) { abrirRotina(-1) }
         for (r in Rotinas.listar(this)) {
             val dias = Despertador.diasTexto(this, r.dias) + if (r.ativa) "" else getString(R.string.rot_desligada_sufixo)
@@ -189,33 +183,15 @@ class AutomacoesActivity : Activity() {
 
     // ---------------------------------------------------------------- peças
 
+    /** Abre o editor de rotina da TV ([id] -1 = nova). O painel também edita rotinas, mas a TV faz tudo sem o celular. */
+    private fun abrirRotina(id: Int) {
+        startActivity(Intent(this, RotinasActivity::class.java).putExtra(RotinasActivity.EXTRA_ROTINA, id))
+    }
+
     /**
      * Linha do molde ([ColumnsScreen.valueRow]): [titulo] à esquerda, [valor] à direita, [explica] na coluna da direita.
      * [recuo]: a linha "só se", que pertence ao evento de cima. Devolve a linha, o texto do valor e o do título.
      */
-    /** O painel pode abrir agora: só então o QR leva a algum lugar (o mesmo teste das Configurações). */
-    private fun painelNoCelular(): Boolean = PainelArmazem.podeLigar(this) && PainelWeb.ligado()
-
-    /**
-     * Vieses fase 2, proposta Forte (Paulo, 11/12/2026; Rotinas em 14/12): o editor de rotina tem muitas escolhas (hora, dias,
-     * ação, app, cena), que se fazem melhor no celular. Com o painel no ar, o OK abre o QR que entra no painel já no cartão
-     * Rotinas (o painel faz tudo o que a tela da TV faz, e escolhe dia a dia); sem painel, a tela da TV, que também fica
-     * em Extras > Direto na TV. Com trava para criança ligada, o PIN vem antes do QR, como nas Configurações.
-     */
-    private fun abrirRotina(id: Int) {
-        if (!painelNoCelular()) {
-            startActivity(Intent(this, RotinasActivity::class.java).putExtra(RotinasActivity.EXTRA_ROTINA, id)); return
-        }
-        val abrir = {
-            startActivity(TvScreens.intent(this, TvScreens.PANEL_QR).putExtra(TvScreens.PANEL_QR_EXTRA_TARGET, DestinoPainel.ROTINAS.name)
-                .putExtra(TvScreens.PANEL_QR_EXTRA_TITLE, getString(R.string.cfg_rotinas)))
-        }
-        val crianca = PlayerArmazem.parental(this).ligado || Extras.ligado(this, Extras.Chave.HORA_DORMIR) ||
-            Extras.ligado(this, Extras.Chave.PIN_HOME)
-        if (crianca && PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(R.string.cl_pin_painel)) { if (it) abrir() }
-        else abrir()
-    }
-
     private fun linha(t: ColumnsScreen, sec: LinearLayout, chave: String, titulo: String, valor: String, explica: String?,
                       recuo: Boolean = false, valorEmbaixo: Boolean = false,
                       aoClicar: () -> Unit): Triple<LinearLayout, TextView, TextView> {
