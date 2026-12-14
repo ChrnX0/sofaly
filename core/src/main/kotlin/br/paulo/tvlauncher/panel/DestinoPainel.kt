@@ -26,7 +26,8 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     STORAGE("sistema", "cartaoStorage"),
     // As listas de apps (ocultos, visita, hóspede) vão ao cartão;
     // o modo se escolhe nos chips do cartão (o QR leva só aba.cartão).
-    APPS_ESCOLHA("apps", "cartaoAppsEscolha");
+    APPS_ESCOLHA("apps", "cartaoAppsEscolha"),
+    AGENDA_FAMILIA("familia", "cartaoAgendaFamilia");
 
     /** O pedaço `ir=` do endereço: "extras.cartaoCasa" ou só "fotos". */
     val ir: String get() = if (cartao.isEmpty()) aba else "$aba.$cartao"

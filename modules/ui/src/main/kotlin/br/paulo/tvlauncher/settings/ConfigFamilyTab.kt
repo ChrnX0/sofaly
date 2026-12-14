@@ -25,7 +25,12 @@ import br.paulo.tvlauncher.family.ModoHospede
 internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     abaParental(c)
     // Agenda da família (degrau 2, AgendaPerfisTv): o perfil troca sozinho no horário. Atrás do PIN dos pais.
-    c.addView(linha(getString(R.string.agf_titulo), getString(R.string.agf_cfg_det, AgendaPerfisTv.lista(this).size), seta = true) {
+    // 14/12/2026: o painel faz a função inteira (cartaoAgendaFamilia: lista, apagar, perfil + dias + hora, PIN ao salvar);
+    // com o painel ligado a linha leva ao celular (QR) e a tela da TV fica em Extras › Direto na TV.
+    val agfTitulo = getString(R.string.agf_titulo)
+    c.addView(linha(agfTitulo, getString(R.string.agf_cfg_det, AgendaPerfisTv.lista(this).size),
+        valor = if (painelNoCelular()) getString(R.string.cfg_no_celular) else null, seta = true) {
+        if (painelNoCelular()) { abrirQrPainel(DestinoPainel.AGENDA_FAMILIA, agfTitulo); return@linha }
         pedirPinParental(getString(R.string.cl_pin_painel)) {
             reconstruirAoVoltar = true
             startActivity(Intent(this, AgendaFamiliaActivity::class.java))
