@@ -27,6 +27,7 @@ object PlayerLista {
     const val ACAO_FILTROS = "*acao:filtros"
     const val ACAO_GUIA = "*acao:guia"
     const val ACAO_GRAVACOES = "*acao:gravacoes"   // 14/11/2026: a tela de gravações (feita em outra frente)
+    const val ACAO_AO_VIVO_OFICIAL = "*acao:ao_vivo_oficial"   // 14/12/2026: a TV ao vivo oficial (YouTube das emissoras) entra pela coluna da TV, não por um 2º card na HOME
     const val MAX_RECENTES = 30
     const val MAX_FAVORITOS = 500
 
