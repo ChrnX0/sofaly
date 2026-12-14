@@ -132,6 +132,11 @@ object PlayerDados {
 
     fun canaisDeJson(texto: String?, fonte: FonteTv): List<Canal> {
         val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
+        return canaisDeArray(a, fonte)
+    }
+
+    /** Converte a lista já aberta. Quem precisa saber que o texto NÃO era uma lista abre o [JSONArray] e chama esta (sem ler duas vezes). */
+    fun canaisDeArray(a: JSONArray, fonte: FonteTv): List<Canal> {
         val conta = fonte.xtream
         val lidos = (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null

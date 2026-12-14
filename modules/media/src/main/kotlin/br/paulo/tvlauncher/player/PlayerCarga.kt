@@ -179,11 +179,21 @@ object PlayerCarga {
     }
 
     /**
-     * Lê a lista guardada; arquivo que não abre (apagado no meio, pasta no lugar, disco com erro) vale como lista vazia.
-     * Antes o `readText` jogava IOException e derrubava a abertura da TV ao vivo (JSON ruim já voltava vazio).
+     * Lê a lista guardada. Arquivo ausente, pasta no lugar ou disco com erro vale como lista vazia (antes o `readText`
+     * jogava IOException e derrubava a abertura da TV ao vivo). JSON que não converte é arquivo ESTRAGADO: apaga, para o
+     * próximo [canaisDaFonte] baixar de novo (antes ficava no disco e era relido, vazio, a cada abertura, em silêncio).
+     * Só o tipo do erro vai ao log: a mensagem do parser pode trazer pedaço da lista (endereços com usuário e senha).
      */
-    fun canaisDoArquivo(cache: File, fonte: FonteTv): List<Canal> =
-        runCatching { PlayerDados.canaisDeJson(cache.readText(), fonte) }.getOrDefault(emptyList())
+    fun canaisDoArquivo(cache: File, fonte: FonteTv): List<Canal> {
+        if (!cache.isFile) return emptyList()
+        val texto = try { cache.readText() } catch (e: java.io.IOException) {
+            Log.w(TAG, "lista guardada não abre: ${e.javaClass.simpleName}"); return emptyList()
+        }
+        return try { PlayerDados.canaisDeArray(org.json.JSONArray(texto), fonte) } catch (e: Exception) {
+            Log.w(TAG, "lista guardada estragada (${e.javaClass.simpleName}): apagada para baixar de novo")
+            cache.delete(); emptyList()
+        }
+    }
 
     /** As categorias do Xtream; resposta que não é uma lista JSON (página de erro com 200) também conta como falha. */
     internal fun categoriasOuFalha(url: String): List<Xtream.Categoria> {
