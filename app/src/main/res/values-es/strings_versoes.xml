@@ -2,7 +2,7 @@
 <resources>
     <string-array name="novidades">
         <item>App del móvil: pide la cámara antes de abrir el lector de QR; si dices que no, ofrece Reintentar o los ajustes del móvil en su idioma</item>
-        <item>Ayudar a otros hogares: “Ver lo que se envía hoy” muestra cada dirección del servidor tal como se lee, sin barras invertidas</item>
+        <item>Ayudar a otras casas: “Ver lo que se envía hoy” muestra cada dirección del servidor tal como se lee, sin barras invertidas</item>
         <item>Panel: apagar el micrófono o la cámara del móvil también quita el aviso “Micrófono encendido” o “En vivo en la TV”</item>
         <item>Calidad del aire: “Peligrosa” aparece en rojo de alerta</item>
         <item>Canal de pruebas: las actualizaciones llegan por partes, la TV descarga menos y la pantalla de inicio libera memoria gráfica cuando otra app está abierta o la pantalla apagada</item>
@@ -33,7 +33,7 @@
     </string-array>
     <string-array name="roteiro_perguntas">
         <item>En la app del móvil, toca Leer el QR de la TV y responde No permitir a la pregunta de la cámara: ¿la app ofrece Reintentar en el idioma del móvil?</item>
-        <item>Abre Ayudar a otros hogares › Ver lo que se envía hoy: ¿las direcciones aparecen como https://api.sofaly.tv/v1/… sin barras invertidas?</item>
+        <item>Abre Ayudar a otras casas › Ver lo que se envía hoy: ¿las direcciones aparecen como https://api.sofaly.tv/v1/… sin barras invertidas?</item>
         <item>En el panel del móvil, enciende y luego apaga el micrófono: ¿desaparece el aviso “Micrófono encendido”?</item>
         <item>Con una película abierta, activa los subtítulos, cambia el retraso de subtítulos y, en Ajustes, un ajuste del reproductor; vuelve a abrirla: ¿se guardaron ambos?</item>
         <item>En el panel, abre Router › AdGuard DNS, pega la clave y toca Conectar la TV a AdGuard: ¿Ajustes › Red › DNS privado muestra “AdGuard (personal)” y Diagnóstico muestra la línea de AdGuard?</item>

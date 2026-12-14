@@ -22,7 +22,7 @@
         <item>Automações: cada evento mostra o valor por baixo do nome e os separadores das definições esbatem na margem</item>
         <item>App do telemóvel: uma TV offline mostra um aviso claro na app em vez da página de erro do navegador</item>
         <item>Assistente: quando uma ação é bloqueada, aponta para Sistema › Avançado › Confirmações</item>
-        <item>Filmes: a ficha do filme passou a ter «Retirar de Continuar a ver», e o assistente também retira um título pelo nome; o filme retirado sai também do destaque do ecrã inicial</item>
+        <item>Filmes: a ficha do filme passou a ter «Tirar do Continuar», e o assistente também retira um título pelo nome; o filme retirado sai também do destaque do ecrã inicial</item>
         <item>As Definições abrem diretamente no separador pedido; os separadores, Início e Jogos já não cortam texto</item>
         <item>Os nomes já não partem uma palavra a meio; personagem e detalhes no Elenco aparecem completos</item>
         <item>Ecrã inicial: a fila que sobe já não parece deslizar por baixo do resumo</item>
@@ -49,7 +49,7 @@
         <item>No painel no telemóvel, ligue e depois desligue o microfone: o aviso «Microfone ligado» desaparece?</item>
         <item>Com um filme aberto, ligue as legendas, altere o atraso das legendas e, nas Definições, um ajuste do leitor; reabra o filme: ambos ficaram guardados?</item>
         <item>No painel, abra Router › AdGuard DNS, cole a chave e toque em Ligar a TV ao AdGuard: Definições › Rede › DNS privado mostra «AdGuard (pessoal)» e o Diagnóstico mostra a linha AdGuard?</item>
-        <item>Em Filmes › Continuar a ver, abra a ficha de um filme e toque em Retirar de Continuar a ver: sai da fila Continuar a ver e do destaque de Filmes no ecrã inicial?</item>
+        <item>Em Filmes › Continuar a ver, abra a ficha de um filme e toque em Tirar do Continuar: sai da fila Continuar a ver e do destaque de Filmes no ecrã inicial?</item>
         <item>À noite, com o filtro noturno ligado, desligue e volte a ligar a TV: o âmbar regressa de imediato?</item>
         <item>O ecrã inicial e as Definições estão em Vidro colorido (caixas de vidro, cada ícone com uma cor diferente)? Mudar o tema em Ajuste fino › Tema muda tudo de imediato?</item>
         <item>Em Definições › Sistema, os separadores Sistema, Ajuda e Avançado mostram o nome inteiro sem quebrar a palavra?</item>

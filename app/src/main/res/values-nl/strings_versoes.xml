@@ -14,7 +14,7 @@
     <string name="ver_respondido_nao">geantwoord “nee”</string>
     <string-array name="novidades">
         <item>Telefoonapp: vraagt om de camera voordat de QR-lezer opent; bij weigering biedt hij Opnieuw proberen of de telefooninstellingen in de taal van het toestel</item>
-        <item>Andere huishoudens helpen: “Zie wat er vandaag meegaat” toont elk serveradres zoals je het leest, zonder backslashes</item>
+        <item>Andere huizen helpen: “Zie wat er vandaag meegaat” toont elk serveradres zoals je het leest, zonder backslashes</item>
         <item>Paneel: microfoon of camera op de telefoon uitschakelen verwijdert ook de melding “Microfoon aan” of “Live op tv”</item>
         <item>Luchtkwaliteit: “Gevaarlijk” verschijnt in waarschuwingsrood</item>
         <item>Testkanaal: updates komen in delen zodat de tv minder downloadt, en het startscherm maakt grafisch geheugen vrij terwijl een andere app openstaat of het scherm uit is</item>
@@ -45,7 +45,7 @@
     </string-array>
     <string-array name="roteiro_perguntas">
         <item>Tik in de telefoonapp op QR-code van de tv lezen en kies Niet toestaan bij de cameravraag: biedt de app Opnieuw proberen in de taal van de telefoon?</item>
-        <item>Open Andere huishoudens helpen › Zie wat er vandaag meegaat: zien de adressen eruit als https://api.sofaly.tv/v1/… zonder backslashes?</item>
+        <item>Open Andere huizen helpen › Zie wat er vandaag meegaat: zien de adressen eruit als https://api.sofaly.tv/v1/… zonder backslashes?</item>
         <item>Zet in het paneel op de telefoon de microfoon aan en daarna weer uit: verdwijnt de melding “Microfoon aan”?</item>
         <item>Zet bij een geopende film de ondertitels aan, pas de vertraging aan en wijzig een spelerinstelling bij Instellingen; open de film opnieuw: bleef allebei bewaard?</item>
         <item>Open in het paneel Router › AdGuard DNS, plak de sleutel en tik op Tv met AdGuard verbinden: toont Instellingen › Netwerk › Privé-DNS “AdGuard (persoonlijk)” en Diagnostiek de AdGuard-regel?</item>

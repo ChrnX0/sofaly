@@ -22,7 +22,7 @@
         <item>Automaatiot: jokainen tapahtuma näyttää arvonsa nimen alla ja asetusten välilehdet häipyvät reunasta</item>
         <item>Puhelinsovellus: yhteydettömänä oleva TV näyttää sovelluksessa selkeän ilmoituksen selaimen virhesivun sijaan</item>
         <item>Avustaja: kun toiminto estetään, se ohjaa kohtaan Järjestelmä › Lisäasetukset › Vahvistukset</item>
-        <item>Elokuvat: elokuvasivulla on nyt ”Poista Jatka katselua -listalta”, ja avustajakin voi poistaa nimikkeen nimellä; poistettu elokuva poistuu myös aloitusnäytön nostosta</item>
+        <item>Elokuvat: elokuvasivulla on nyt ”Poista Jatka katsomista -listalta”, ja avustajakin voi poistaa nimikkeen nimellä; poistettu elokuva poistuu myös aloitusnäytön nostosta</item>
         <item>Asetukset avautuu suoraan pyydetylle välilehdelle; välilehdet, Koti ja Pelit eivät enää katkaise tekstiä</item>
         <item>Nimet eivät enää katkea keskeltä sanaa; hahmo ja tiedot Näyttelijöissä näkyvät kokonaan</item>
         <item>Aloitusnäyttö: ylös vierivä rivi ei enää näytä liukuvan yhteenvedon alle</item>
@@ -49,7 +49,7 @@
         <item>Laita puhelimen paneelissa mikrofoni päälle ja pois: katoaako ”Mikrofoni päällä” -ilmoitus?</item>
         <item>Kun elokuva on auki, laita tekstitys päälle, muuta tekstityksen viivettä ja muuta Asetuksissa yhtä soittimen asetusta; avaa elokuva uudelleen: säilyivätkö molemmat?</item>
         <item>Avaa paneelissa Reititin › AdGuard DNS, liitä avain ja napauta Yhdistä TV AdGuardiin: näyttääkö Asetukset › Verkko › Yksityinen DNS ”AdGuard (henkilökohtainen)” ja Diagnostiikka AdGuard-rivin?</item>
-        <item>Avaa Elokuvat › Jatka katselua -kohdasta elokuva ja napauta Poista Jatka katselua -listalta: poistuuko se Jatka-riviltä ja aloitusnäytön Elokuvat-nostosta?</item>
+        <item>Avaa Elokuvat › Jatka katselua -kohdasta elokuva ja napauta Poista Jatka katsomista -listalta: poistuuko se Jatka-riviltä ja aloitusnäytön Elokuvat-nostosta?</item>
         <item>Illalla yösuodattimen ollessa päällä sammuta ja käynnistä TV uudelleen: palaako meripihkasävy heti?</item>
         <item>Ovatko aloitusnäyttö ja Asetukset Värilasi-teemassa (lasilaatikot, jokainen kuvake eri värillä)? Muuttaako teeman vaihto kohdassa Hienosäätö › Teema kaiken heti?</item>
         <item>Näyttävätkö Järjestelmä-, Ohje- ja Lisäasetukset-välilehdet kohdassa Asetukset › Järjestelmä koko nimensä katkaisematta sanaa?</item>
