@@ -236,8 +236,9 @@ internal fun ConfigLauncherActivity.abaAparencia(c: LinearLayout) {
     c.addView(linha(getString(R.string.vq_titulo), getString(R.string.vq_det), seta = true) { mostrarQrVisual() }, lp())
     // Apps ocultos (14/11/2026): o card "Ocultos (N)" saiu da HOME; mostrar de volta é aqui.
     val nOcultos = Organizacao.ocultos(this).size
-    c.addView(linha(getString(R.string.oc_titulo), if (nOcultos == 0) getString(R.string.oc_nenhum) else
-        getString(R.string.oc_quantos, nOcultos), seta = true) {
+    // 14/12/2026: com o painel ligado, a lista vai ao celular (DestinoPainel.APPS_ESCOLHA); a tela da TV fica em Extras.
+    c.addView(linhaCelular(getString(R.string.oc_titulo), if (nOcultos == 0) getString(R.string.oc_nenhum) else
+        getString(R.string.oc_quantos, nOcultos), DestinoPainel.APPS_ESCOLHA) {
         reconstruirAoVoltar = true
         startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_OCULTOS))
     }, lp())

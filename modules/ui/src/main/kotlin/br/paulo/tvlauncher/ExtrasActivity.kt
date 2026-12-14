@@ -190,6 +190,10 @@ class ExtrasActivity : Activity() {
         linha({ getString(R.string.hoh_title_short) }) {
             startActivity(Intent(this, HelpOtherHomesActivity::class.java).putExtra(HelpOtherHomesActivity.EXTRA_MODE, HelpOtherHomesActivity.MODE_SETTINGS))
         }
+        // Listas de apps (14/12/2026): nas Configurações vão ao celular; aqui, a mesma tela da TV em cada modo.
+        for ((rotulo, modo) in listOf(R.string.oc_titulo to AppsEscolhaActivity.MODO_OCULTOS,
+                R.string.cl_apps_visita to AppsEscolhaActivity.MODO_VISITA, R.string.hos_apps to AppsEscolhaActivity.MODO_HOSPEDE))
+            linha({ getString(rotulo) }) { startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, modo)) }
     }
 
     /** Sem o Device Owner: o título da janela de atualização e o aviso de que ela precisa do dono; com ele, null. */
