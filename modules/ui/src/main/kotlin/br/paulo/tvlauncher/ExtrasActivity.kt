@@ -180,6 +180,13 @@ class ExtrasActivity : Activity() {
         secao(R.string.extras_sec_direto_tv)
         linha({ getString(R.string.bkn_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP)) }
         linha({ getString(R.string.cuidar_titulo) }) { startActivity(TvScreens.intent(this, TvScreens.CARE_FROM_AFAR)) }
+        linha({ getString(R.string.famc_titulo) }) {
+            // Como na linha das Configurações: link de fora de casa é Pro (quem já ligou entra para desligar) e o PIN dos pais vem antes.
+            if (!br.paulo.tvlauncher.family.FamiliaConectada.ligado(this) &&
+                !br.paulo.tvlauncher.settings.PlanosTv.pedir(this, br.paulo.tvlauncher.settings.Planos.Recurso.FAMILIA_LINK)) return@linha
+            val abrir = { startActivity(TvScreens.intent(this, TvScreens.CONNECTED_FAMILY)) }
+            if (PainelArmazem.temPin(this)) PerfilCriancaTv.pedirPinPais(this, getString(R.string.cl_pin_painel)) { if (it) abrir() } else abrir()
+        }
         linha({ getString(R.string.plg_titulo) }) {
             // Como na linha das Configurações: com PIN, ele vem antes da lista de plugins.
             val abrir = { startActivity(Intent(this, PluginsActivity::class.java)) }
