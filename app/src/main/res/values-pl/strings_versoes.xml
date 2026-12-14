@@ -2,7 +2,7 @@
 <resources>
     <string-array name="novidades">
         <item>Aplikacja na telefon: przed otwarciem czytnika QR prosi o aparat; w razie odmowy proponuje Spróbuj ponownie lub ustawienia telefonu w języku urządzenia</item>
-        <item>Pomoc innym domom: „Zobacz, co dziś idzie” pokazuje każdy adres serwera czytelnie, bez ukośników wstecznych</item>
+        <item>Pomagaj innym domom: „Zobacz, co dziś idzie” pokazuje każdy adres serwera czytelnie, bez ukośników wstecznych</item>
         <item>Panel: wyłączenie mikrofonu lub kamery telefonu usuwa też powiadomienie „Mikrofon włączony” lub „Na żywo w TV”</item>
         <item>Jakość powietrza: „Niebezpieczna” wyświetla się ostrzegawczą czerwienią</item>
         <item>Kanał testowy: aktualizacje przychodzą w częściach, telewizor pobiera mniej, a ekran główny zwalnia pamięć graficzną, gdy otwarta jest inna aplikacja lub ekran jest wyłączony</item>
@@ -33,7 +33,7 @@
     </string-array>
     <string-array name="roteiro_perguntas">
         <item>W aplikacji na telefon stuknij Odczytaj kod QR telewizora i przy pytaniu o aparat wybierz Nie zezwalaj: czy aplikacja proponuje Spróbuj ponownie w języku telefonu?</item>
-        <item>Otwórz Pomoc innym domom › Zobacz, co dziś idzie: czy adresy wyglądają jak https://api.sofaly.tv/v1/… bez ukośników wstecznych?</item>
+        <item>Otwórz Pomagaj innym domom › Zobacz, co dziś idzie: czy adresy wyglądają jak https://api.sofaly.tv/v1/… bez ukośników wstecznych?</item>
         <item>W panelu na telefonie włącz i wyłącz mikrofon: czy znika powiadomienie „Mikrofon włączony”?</item>
         <item>Na otwartym filmie włącz napisy, zmień opóźnienie napisów oraz jedno z ustawień odtwarzacza w Ustawieniach; otwórz film ponownie: czy oba zostały?</item>
         <item>W panelu otwórz Router › AdGuard DNS, wklej klucz i stuknij Połącz TV z AdGuard: czy Ustawienia › Sieć › Prywatny DNS pokazuje „AdGuard (osobisty)”, a Diagnostyka zawiera wiersz AdGuard?</item>
