@@ -77,7 +77,9 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     }, lp())
 
     // Pen drive e armazenamento (20/11/2026, StorageActivity): comum, misto ou memória da TV, e quais apps vão para ele.
-    c.addView(linha(getString(R.string.st_titulo), getString(R.string.st_linha_det), seta = true) {
+    // 14/12/2026 (Paulo): o painel faz a função inteira (cartaoStorage, PainelStorage); com ele ligado a linha leva ao
+    // celular e a tela da TV fica em Extras › Direto na TV.
+    c.addView(linhaCelular(getString(R.string.st_titulo), getString(R.string.st_linha_det), DestinoPainel.STORAGE) {
         startActivity(Intent(this, StorageActivity::class.java))
     }, lp())
 
