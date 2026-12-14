@@ -274,9 +274,19 @@ object VozFoco {
      * v495451): a 1ª fala saiu em +16,9 s e nada no log dizia quando a cruz ou o foco pediram a frase.
      */
     fun marcar(etapa: String) {
-        if (!marcadas.add(etapa)) return
+        // Chamada também das threads do motor de voz e da fila das gravações.
+        if (!synchronized(marcadas) { marcadas.add(etapa) }) return
         val ms = SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()
         Log.i(TAG, "boot: $etapa em +$ms ms do processo")
+    }
+
+    /**
+     * Início e fim da 1ª fala que soou, pelo motor ou pela gravação (Sala, 14/12/2026, v500868: sem isso o boot só
+     * mostrava o som pelo dumpsys audio). A marca geral diz qual caminho soou primeiro; a do caminho, cada um.
+     */
+    private fun marcarFala(evento: String, via: String) {
+        marcar("1ª fala $evento")
+        marcar("1ª fala $evento ($via)")
     }
 
     /**
@@ -355,8 +365,12 @@ object VozFoco {
     private class Gravador(val c: Context, val dono: TextToSpeech) : UtteranceProgressListener() {
         // Começar a dizer a fala da tela (o Google só começa com a voz carregada) ou terminar qualquer síntese = voz
         // quente. Só do motor atual: um aviso atrasado do motor solto não esquenta o motor novo.
-        override fun onStart(id: String?) { if (id == FALA && voz === dono) aquecida = true }
+        override fun onStart(id: String?) {
+            if (id == FALA) marcarFala("começou", "motor")
+            if (id == FALA && voz === dono) aquecida = true
+        }
         override fun onDone(id: String?) {
+            if (id == FALA) marcarFala("terminou", "motor")
             if (voz === dono) aquecida = true
             chave(id)?.let { runCatching { SpokenPhraseCache.commit(c, it) } }
         }
@@ -383,7 +397,7 @@ object VozFoco {
             // Os avisos de fim chegam na thread da tela; se terminar antes de a tela guardar o clipe, isto avisa.
             val acabou = java.util.concurrent.atomic.AtomicBoolean(false)
             var dono: Clipe? = null
-            val fim = { acabou.set(true); tela.post { if (dono != null && clipe === dono) pararClipe() } ; Unit }
+            val fim = { marcarFala("terminou", "gravação"); acabou.set(true); tela.post { if (dono != null && clipe === dono) pararClipe() } ; Unit }
             // 1º o AudioTrack: o MediaPlayer no boot esperava o mediaserver (prepare 2,8 s na Sala, 11/12/2026).
             val tocador = (runCatching { pcm(f, g, fim) }.getOrNull()?.let { "AudioTrack" to it }
                 ?: runCatching { player(f, g, fim) }.getOrNull()?.let { "MediaPlayer" to it })
@@ -395,6 +409,7 @@ object VozFoco {
             dono = clip
             tocadorDaUltimaGravacao = nome
             val tocou = SystemClock.elapsedRealtime()
+            marcarFala("começou", "gravação")
             tela.post {
                 if (g != geracao) { clip.soltar(); return@post }
                 clipe = clip
