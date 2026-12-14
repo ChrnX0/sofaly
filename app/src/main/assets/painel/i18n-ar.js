@@ -1,5 +1,7 @@
 // Painel em ar (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"عدم الإزعاج أثناء الأفلام: الإشعارات العادية تنتظر وتعود في ملخص (المنبّه والجرس وتنبيهات الأمان تظهر دائمًا)",
+"Enviar relatórios de falhas":"إرسال تقارير الأعطال",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"اختياري. إذا تعطّل Sofaly أو تجمّد، يرسل أثرًا تقنيًا إلى Sentry، وهي خدمة أمريكية: أسطر الشيفرة وإصدار Sofaly وطراز التلفزيون وإصدار أندرويد، وإن أبطأه تحديث فرقمان للسرعة. لا يرسل أبدًا رسائل أو أسماء أو تطبيقات أو أي شيء كتبته. متوقف حتى تختار.",
 "Contar também como foram os consertos":"شارك أيضًا كيف سارت الإصلاحات",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"فقط طراز التلفزيون وما تعطّل وما أصلحه، دون ذكر أي منزل. يطلب تأكيدك مع قائمة بما يُرسل.",
 "Contar também como foram os consertos?":"هل تريد مشاركة كيف سارت الإصلاحات أيضًا؟",

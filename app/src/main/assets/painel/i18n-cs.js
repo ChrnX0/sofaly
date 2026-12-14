@@ -1,5 +1,7 @@
 // Painel em cs (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Nerušit během filmu: běžná upozornění počkají a vrátí se v souhrnu (budík, zvonek a bezpečnostní upozornění se zobrazí vždy)",
+"Enviar relatórios de falhas":"Odesílat hlášení o pádech",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"Volitelné. Pokud Sofaly spadne nebo zamrzne, odešle technickou stopu službě Sentry, americké službě: řádky kódu, verzi Sofaly, model televize, verzi Androidu a, pokud ji aktualizace zpomalila, dvě čísla o rychlosti. Nikdy zprávy, jména, aplikace ani nic, co jste napsali. Vypnuto, dokud nezvolíte.",
 "Contar também como foram os consertos":"Sdílet také, jak dopadly opravy",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Jen model televize, co se pokazilo a co to opravilo, bez uvedení, o jakou domácnost jde. Požádá o vaše potvrzení se seznamem toho, co se odesílá.",
 "Contar também como foram os consertos?":"Sdílet také, jak dopadly opravy?",

@@ -11,7 +11,10 @@ internal fun PainelWeb.sofyEstado(): Resposta {
     return json(200, SofyMotion.toJson().put("voice_on", SofyVoice.voiceOn(app)).put("screen_reader", SofyVoice.screenReaderOn(app))
         .put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
         // #541: o "Sim" da tela da TV também manda o relato dos consertos; o painel avisa quando está ligado.
-        .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
+        .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app))
+        // Relatórios de falhas (Sentry): a mesma chave da tela "Ajudar outras casas" da TV (SentryTv.KEY), desligada de fábrica.
+        .put("sentry_available", br.paulo.tvlauncher.observer.SentryTv.available())
+        .put("sentry_on", br.paulo.tvlauncher.observer.SentryTv.on(app)))
 }
 
 internal fun PainelWeb.sofyMudar(req: Requisicao, ip: String): Resposta {
@@ -25,6 +28,14 @@ internal fun PainelWeb.sofyMudar(req: Requisicao, ip: String): Resposta {
         PainelArmazem.registrar(app, ip, "Ajudar outras casas: consertos", if (sim) "ligado" else "desligado")
         return json(200, JSONObject().put("ok", true).put("community_share", br.paulo.tvlauncher.observer.SofyCommunityTv.sharing(app))
             .put("fleet_consent", br.paulo.tvlauncher.observer.SofyCommunityTv.fleetConsent(app)))
+    }
+    // Relatórios de falhas: o mesmo consentimento da TV (SentryTv.set), só ligado depois do quadro com o que vai.
+    // Sem DSN neste build (available() = false) não liga: a TV também não mostra a chave.
+    if (o.has("sentry_report")) {
+        val sim = o.optBoolean("sentry_report") && br.paulo.tvlauncher.observer.SentryTv.available()
+        br.paulo.tvlauncher.observer.SentryTv.set(app, sim)
+        PainelArmazem.registrar(app, ip, "Relatórios de falhas", if (sim) "ligado" else "desligado")
+        return sofyEstado()
     }
     if (o.has("community_share")) {
         val sim = o.optBoolean("community_share")

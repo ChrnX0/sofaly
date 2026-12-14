@@ -1,5 +1,7 @@
 // Painel em tr (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Film sırasında rahatsız etme: sıradan bildirimler bekler ve özet olarak geri gelir (alarm, kapı zili ve güvenlik uyarıları her zaman görünür)",
+"Enviar relatórios de falhas":"Çökme raporları gönder",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"İsteğe bağlı. Sofaly çökerse veya donarsa, ABD merkezli bir hizmet olan Sentry'ye teknik bir iz gönderir: kod satırları, Sofaly sürümü, TV modeli, Android sürümü ve bir güncelleme yavaşlattıysa iki hız sayısı. Asla mesajlar, adlar, uygulamalar veya yazdığınız bir şey değil. Siz seçene kadar kapalı.",
 "Contar também como foram os consertos":"Onarımların nasıl geçtiğini de paylaş",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Yalnızca TV modeli, neyin bozulduğu ve neyin düzelttiği, hangi ev olduğunu söylemeden. Onayınızı ister ve nelerin gönderildiğinin listesini gösterir.",
 "Contar também como foram os consertos?":"Onarımların nasıl geçtiği de paylaşılsın mı?",

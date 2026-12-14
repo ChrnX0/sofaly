@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.observer.SofyCommunityTv
+import br.paulo.tvlauncher.observer.DesempenhoTv
+import br.paulo.tvlauncher.observer.SentryTv
 import br.paulo.tvlauncher.observer.SofyFleetTv
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import org.json.JSONObject
@@ -23,6 +25,11 @@ internal fun PainelWeb.helpHomesEstado(): Resposta {
     o.put("today_cases", if (fleet) runCatching { SofyFleetTv.today(app) }.getOrNull() ?: JSONObject.NULL else JSONObject.NULL)
     o.put("today_lessons", if (lessons) runCatching { SofyCommunityTv.todayBody(app) }.getOrNull() ?: JSONObject() else JSONObject.NULL)
     o.put("url_cases", SofyFleetTv.URL_CASES).put("url_lessons", SofyCommunityTv.URL_LESSONS)
+    // Relatórios de falhas (Sentry), como na tela da TV: o envelope de hoje e, fora do pacote, qual trava segurou o envio.
+    val sentry = SentryTv.on(app)
+    o.put("sentry_available", SentryTv.available()).put("sentry_on", sentry).put("url_sentry", SentryTv.url() ?: JSONObject.NULL)
+    o.put("today_sentry", if (sentry) runCatching { SentryTv.todayBody(app, DesempenhoTv.lentoParaSentry(app)) }.getOrNull() ?: JSONObject.NULL else JSONObject.NULL)
+    o.put("sentry_state", if (sentry) runCatching { SentryTv.state(app, System.currentTimeMillis()) }.getOrNull() ?: JSONObject.NULL else JSONObject.NULL)
     return json(200, o)
 }
 

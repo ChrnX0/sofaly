@@ -1,5 +1,7 @@
 // Painel em th (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"ห้ามรบกวนระหว่างดูหนัง: การแจ้งเตือนทั่วไปจะรอและกลับมาเป็นสรุป (นาฬิกาปลุก กริ่งประตู และการแจ้งเตือนความปลอดภัยจะแสดงเสมอ)",
+"Enviar relatórios de falhas":"ส่งรายงานข้อขัดข้อง",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"ไม่บังคับ หาก Sofaly ขัดข้องหรือค้าง จะส่งร่องรอยทางเทคนิคไปยัง Sentry ซึ่งเป็นบริการในสหรัฐฯ ได้แก่ บรรทัดโค้ด เวอร์ชัน Sofaly รุ่นทีวี เวอร์ชัน Android และหากการอัปเดตทำให้ช้าลง จะมีตัวเลขความเร็วสองค่า ไม่ส่งข้อความ ชื่อ แอป หรือสิ่งที่คุณพิมพ์เด็ดขาด ปิดไว้จนกว่าคุณจะเลือก",
 "Contar também como foram os consertos":"เล่าด้วยว่าการซ่อมเป็นอย่างไร",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"เฉพาะรุ่นของทีวี สิ่งที่เสีย และสิ่งที่แก้ได้ โดยไม่บอกว่าเป็นบ้านไหน ระบบจะขอการยืนยันจากคุณ พร้อมรายการสิ่งที่ถูกส่ง",
 "Contar também como foram os consertos?":"เล่าด้วยว่าการซ่อมเป็นอย่างไรหรือไม่?",

@@ -2140,13 +2140,28 @@ async function desenharSofy(agora) {
   if (ajudar) {
     // 2º consentimento (#541): o relato dos consertos tem a sua própria caixinha e só liga depois de mostrar o que vai.
     const consertos = $('sofyAjudarConsertos');
-    const mostrar = (r) => { ajudar.checked = !!r.community_share; consertos.checked = !!r.fleet_consent; consertos.disabled = !r.community_share; };
+    const falhas = $('sofyRelatoriosFalhas');
+    const mostrar = (r) => {
+      ajudar.checked = !!r.community_share; consertos.checked = !!r.fleet_consent; consertos.disabled = !r.community_share;
+      // Relatórios de falhas: independente de "Ajudar outras casas" (como na TV); some se o build não tem o serviço.
+      if ('sentry_on' in r) { $('blocoSentry').hidden = !r.sentry_available; falhas.checked = !!r.sentry_on; }
+    };
     try { mostrar(await chamar('GET', '/api/sofy')); } catch (e) { /* fica como está */ }
     if (!ajudar.dataset.ligada) {
       ajudar.dataset.ligada = '1';
       ajudar.addEventListener('change', async () => {
         try { mostrar(await chamar('POST', '/api/sofy', { community_share: ajudar.checked })); }
         catch (e) { ajudar.checked = !ajudar.checked; }
+      });
+      falhas.addEventListener('change', async () => {
+        const ligar = falhas.checked;
+        try {
+          const r = ligar
+            ? await confirmar('Enviar relatórios de falhas', falhas.closest('div').querySelector('.aviso-curto').textContent,
+              'Enviar relatórios de falhas', () => chamar('POST', '/api/sofy', { sentry_report: true }), false)
+            : await chamar('POST', '/api/sofy', { sentry_report: false });
+          if (r) mostrar(r); else falhas.checked = false;   // fechou o quadro sem confirmar: nada mudou
+        } catch (e) { falhas.checked = !ligar; }
       });
       consertos.addEventListener('change', async () => {
         const ligar = consertos.checked;
@@ -2189,6 +2204,9 @@ function desenharAjudaCasas(r) {
   const pacote = {};
   pacote[r.url_cases] = r.today_cases || naoVai;
   pacote[r.url_lessons] = r.today_lessons || naoVai;
+  // Relatórios de falhas (Sentry): o envelope de hoje e, fora do pacote, qual trava segurou o envio (como na tela da TV).
+  if (r.sentry_available && r.url_sentry) pacote[r.url_sentry] = r.today_sentry || naoVai;
+  if (r.sentry_state) pacote['sentry_state (not sent)'] = r.sentry_state;
   $('ajudaPacote').textContent = JSON.stringify(pacote, null, 2);
 }
 

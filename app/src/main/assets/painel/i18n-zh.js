@@ -1,5 +1,7 @@
 // Painel em zh (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"观影时勿扰：普通通知会先等待，之后以摘要形式返回（闹钟、门铃和安全警报始终显示）",
+"Enviar relatórios de falhas":"发送崩溃报告",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"可选。如果 Sofaly 崩溃或卡死，它会向美国的 Sentry 服务发送技术记录：代码行、Sofaly 版本、电视型号、Android 版本，以及更新后变慢时的两个速度数值。绝不发送消息、名称、应用或你输入的任何内容。在你选择之前保持关闭。",
 "Contar também como foram os consertos":"同时分享维修情况",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"只包含电视型号、出了什么故障以及如何修好，不会说明是哪个家庭。会请你确认，并列出会发送的内容。",
 "Contar também como foram os consertos?":"同时分享维修情况吗？",

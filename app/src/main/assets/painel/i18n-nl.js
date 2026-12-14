@@ -1,5 +1,7 @@
 // Painel em nl (gerado; veja i18n.js). Chave = texto em português da tela.
 traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e aparecem num resumo depois (alarme, campainha e avisos de segurança aparecem sempre)":"Niet storen tijdens films: gewone meldingen wachten en komen terug in een samenvatting (wekker, deurbel en veiligheidsmeldingen verschijnen altijd)",
+"Enviar relatórios de falhas":"Crashrapporten verzenden",
+"Opcional. Se a Sofaly travar ou congelar, manda um rastro técnico para o Sentry, um serviço dos EUA: linhas de código, versão da Sofaly, modelo da TV, versão do Android e, se uma atualização a deixou mais lenta, dois números de velocidade. Nunca mensagens, nomes, apps ou o que você digitou. Desligado até você escolher.":"Optioneel. Als Sofaly crasht of vastloopt, stuurt het een technisch spoor naar Sentry, een Amerikaanse dienst: coderegels, Sofaly-versie, tv-model, Android-versie en, als een update het trager maakte, twee snelheidscijfers. Nooit berichten, namen, apps of iets wat u typte. Uit tot u kiest.",
 "Contar também como foram os consertos":"Ook delen hoe reparaties verliepen",
 "Só o modelo da TV, o que quebrou e o que consertou, sem dizer de qual casa. Pede a sua confirmação, com a lista do que vai.":"Alleen het tv-model, wat er stuk ging en wat het herstelde, zonder te zeggen van welk huis. Vraagt om je bevestiging, met de lijst van wat wordt verstuurd.",
 "Contar também como foram os consertos?":"Ook delen hoe reparaties verliepen?",
