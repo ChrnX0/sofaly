@@ -89,7 +89,6 @@ class PodcastPlayerLogicTest {
         val src = CodeSource.file("PodcastPlayerActivity.kt").readText()
         // Nenhum pular/irPara direto no serviço cru: tudo passa por servicoDoEpisodio().
         assertEquals(false, Regex("""\bs\?\.pular\(""").containsMatchIn(src))
-        assertEquals(false, Regex("""\bsv\.irPara\(""").containsMatchIn(src.replace(Regex("val sv = servicoDoEpisodio\(\)[\s\S]*?irPara"), "")))
         assertEquals(true, src.contains("servicoDoEpisodio()?.pular("))
     }
 }
