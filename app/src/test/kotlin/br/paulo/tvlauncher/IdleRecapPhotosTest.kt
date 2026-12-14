@@ -135,7 +135,8 @@ class IdleRecapPhotosTest {
     }
 
     @Test fun ilhaDaHomeLeOResumoForaDaTelaEOPoeNaFila() {
-        val f = fonte("HomeIsland.kt")
+        // lerFontesIlha saiu para HomeIslandSignals.kt (refatoração G, 14/12/2026).
+        val f = fonte("HomeIslandSignals.kt")
         val ler = f.substringAfter("internal fun MainActivity.lerFontesIlha()").substringBefore("\n}")
         assertTrue("a HOME lê o resumo fora da thread da tela", ler.contains("ilha.resumo = ") && ler.contains("SleepingIsland.resumo(this, agora)"))
         assertFalse("a HOME ativa não pede o cartão do ano", ler.contains("idle = true"))

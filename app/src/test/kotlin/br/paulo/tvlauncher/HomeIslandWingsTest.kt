@@ -6,7 +6,7 @@ import org.junit.Test
 
 /**
  * As asas da Ilha moram em HomeIslandWings.kt (refatoração G, 08/12/2026): HomeIsland.kt fica com a montagem da pílula e
- * a leitura das fontes. Guarda para as funções não voltarem nem se espalharem.
+ * o botão do evento (a leitura das fontes e o trilho foram para HomeIslandSignals.kt, 14/12/2026). Guarda para as funções não voltarem nem se espalharem.
  */
 class HomeIslandWingsTest {
     private val asas = listOf(

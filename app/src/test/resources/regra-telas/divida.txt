@@ -78,8 +78,8 @@ GloboRadios.kt cor 4
 GuardarDadosActivity.kt titulo 1
 HomeCruz.kt cor 1
 HomeCruz.kt letra 8
-HomeIsland.kt cor 3
 HomeIsland.kt letra 1
+HomeIslandSignals.kt cor 1
 HomeMotion.kt cor 4
 HomeWorldMenu.kt letra 1
 HospedeBoasVindasActivity.kt letra 3
