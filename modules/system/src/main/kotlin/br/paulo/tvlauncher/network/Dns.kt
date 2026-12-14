@@ -209,7 +209,8 @@ object Dns {
                          caiuEhDoAdGuard: Boolean, agoraMs: Long, ultimaMs: Long): Boolean {
         if (caiu.isNullOrBlank() || modo != Modo.AUTOMATICO) return false
         if (!wifiValidado || pausaAdGuard || caiuEhDoAdGuard) return false
-        return ultimaMs <= 0L || agoraMs < ultimaMs || agoraMs - ultimaMs >= INTERVALO_VOLTA_MS
+        // ClockAge.of: marca muito no futuro (relógio voltou) = idade infinita, então tenta.
+        return ultimaMs <= 0L || br.paulo.tvlauncher.ClockAge.of(ultimaMs, agoraMs) >= INTERVALO_VOLTA_MS
     }
 
     /**
