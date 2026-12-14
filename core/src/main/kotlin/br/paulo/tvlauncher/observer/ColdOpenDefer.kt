@@ -14,7 +14,8 @@ import java.io.File
  * A/B no mesmo APK: `EXTRAS --es o abertura_ab --es desligar adiar` (vale na próxima abertura a frio; `nenhuma` religa).
  * Partes: `adiar` (esta chave), `gpu` ([RenderWarmUp]), `fundo` (a imagem pronta da foto depois do 1º quadro,
  * PhotoBackground) e `relogio` (a barra de cima sem os 3 relógios que a ilha no canto esconde, HomeScreenBuild); várias
- * com vírgula (`adiar,gpu`).
+ * com vírgula (`adiar,gpu`). Também valem para o ACORDAR (lidas no começo do processo): `logo_leve` e `logo_ocioso`
+ * (a saída da logo, SplashOverlay) e `quem_depois` ("Quem está vendo?" só depois da logo, HomeAmbient).
  */
 object ColdOpenDefer {
     /** Arquivo com as partes desligadas da abertura, separadas por vírgula ("adiar", "gpu"). */
@@ -34,6 +35,9 @@ object ColdOpenDefer {
         ligado = "adiar" !in desligadas
         for (p in desligadas.sorted()) StartupTrace.marcar("ab_${p}_desligado")
     }
+
+    /** As partes desligadas (WakeTrace marca cada uma no relatório do acordar). */
+    fun desligadas(): Set<String> = desligadas
 
     /** A parte [parte] da abertura está ligada (vale o que [ler] leu no começo do processo). */
     fun ligada(parte: String): Boolean = parte !in desligadas

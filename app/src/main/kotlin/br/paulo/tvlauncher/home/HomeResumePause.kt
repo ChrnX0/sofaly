@@ -95,7 +95,8 @@ internal fun MainActivity.voltarAFrente() {
     ligarMovimento()
     preencherApps()
     preencherContinuar()
-    talvezPerguntarQuemVe()
+    // Acordou com a logo: a pergunta espera a logo sair (esperaQuemVe); sem logo, na hora, como antes.
+    esperaQuemVe(0L).let { ms -> if (ms > 0L) { ui.removeCallbacks(tarefaQuemVe); ui.postDelayed(tarefaQuemVe, ms) } else talvezPerguntarQuemVe() }
     // Foco na barra de cima ao sair: volta nela só se foi um passeio curto (Configurações, perfil). Depois de muito tempo
     // fora (descanso de tela, um filme inteiro) quem volta quer o conteúdo: a cruz (Sala, 18/11/2026: acordou do
     // descanso com o foco na bolinha do perfil, e a 1ª seta andava na barra).
