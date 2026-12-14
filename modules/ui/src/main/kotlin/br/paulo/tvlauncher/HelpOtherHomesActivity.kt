@@ -258,6 +258,7 @@ class HelpOtherHomesActivity : Activity() {
                         put(u, if (SentryTv.on(this@HelpOtherHomesActivity)) SentryTv.todayBody(this@HelpOtherHomesActivity, br.paulo.tvlauncher.observer.DesempenhoTv.lentoParaSentry(this@HelpOtherHomesActivity)) else naoVai)
                     }
                 }
+                .apply { if (SentryTv.available() && SentryTv.on(this@HelpOtherHomesActivity)) put("sentry_state (not sent)", SentryTv.state(this@HelpOtherHomesActivity, System.currentTimeMillis())) }
                 .toString(2)
                 .replace("\\/", "/")   // o JSONObject do Android escreve "https:\/\/api..."; na tela fica o endereço como se lê
         }.getOrDefault("{}")
