@@ -65,8 +65,8 @@ object PlayerCarga {
         // título de cada filme e série que ela viu (HistoricoEstavel; a conta nova do mesmo provedor o recebe).
         HistoricoEstavel.arquivar(ctx, lerGuardado(arquivoFilmes(ctx, id)) { Vod.filmesDeArquivo(it, id) }, lerGuardado(arquivoSeries(ctx, id)) { Series.seriesDeArquivo(it, id) })
         // Os dois lugares do cache de canais (conta Xtream no catálogo; lista M3U no interno: PlayerArmazem.arquivoCanais).
-        File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json").delete()
-        File(PlayerArmazem.pasta(ctx), "$id.m3u-canais.json").delete()
+        listOf(File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json"), File(PlayerArmazem.pasta(ctx), "$id.m3u-canais.json"))
+            .forEach { it.delete(); CatalogBin.arquivo(it).delete() }
         // Com as cópias binárias (CatalogBin): sem o JSON elas já não valeriam, mas não ficam ocupando o disco.
         listOf(arquivoFilmes(ctx, id), arquivoSeries(ctx, id)).forEach { it.delete(); CatalogBin.arquivo(it).delete() }
         // O guia é de todas as contas juntas: refaz na próxima abertura.
@@ -117,7 +117,7 @@ object PlayerCarga {
     fun canaisDoCache(ctx: Context): List<Canal> =
         comCatalogo(ctx, PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { f ->
             val cache = arquivoCanais(ctx, f)
-            f to (if (cache.exists()) runCatching { PlayerDados.canaisDeJson(cache.readText(), f) }.getOrDefault(emptyList()) else emptyList())
+            f to (if (cache.exists()) runCatching { CatalogBin.lerCanais(cache)?.let { PlayerDados.canaisDeGuardados(it, f) } ?: PlayerDados.canaisDeJson(cache.readText(), f) }.getOrDefault(emptyList()) else emptyList())
         }))
 
     /** Os programas guardados de alguns canais, lidos em fluxo do cache do guia (nunca baixa). Sem cache: guia vazio. */
@@ -172,7 +172,7 @@ object PlayerCarga {
             .getOrNull()
         if (!baixados.isNullOrEmpty()) {
             ServidorSaude.deuCerto(ctx, fonte.id)
-            gravarAtomico(cache, PlayerDados.canaisParaJson(baixados, fonte))
+            if (gravarAtomico(cache, PlayerDados.canaisParaJson(baixados, fonte))) copiaCanaisAposBaixar(cache)
             return baixados
         }
         return if (cache.exists()) canaisDoArquivo(cache, fonte) else emptyList()
@@ -186,12 +186,31 @@ object PlayerCarga {
      */
     fun canaisDoArquivo(cache: File, fonte: FonteTv): List<Canal> {
         if (!cache.isFile) return emptyList()
+        // Cópia binária (CatalogBin, 15/12/2026): mesma lista, sem converter o JSON caractere a caractere.
+        CatalogBin.lerCanais(cache)?.let { Log.i(TAG, "lista ${cache.name}: cópia binária"); return PlayerDados.canaisDeGuardados(it, fonte) }
+        val marca = CatalogBin.marca(cache)
         val texto = try { cache.readText() } catch (e: java.io.IOException) {
             Log.w(TAG, "lista guardada não abre: ${e.javaClass.simpleName}"); return emptyList()
         }
-        return try { PlayerDados.canaisDeArray(org.json.JSONArray(texto), fonte) } catch (e: Exception) {
+        val guardados = try { PlayerDados.guardadosDeArray(org.json.JSONArray(texto)) } catch (e: Exception) {
             Log.w(TAG, "lista guardada estragada (${e.javaClass.simpleName}): apagada para baixar de novo")
-            cache.delete(); emptyList()
+            cache.delete(); return emptyList()
+        }
+        if (guardados.isNotEmpty()) br.paulo.tvlauncher.Fundo.rodar("catalogo-bin") { CatalogBin.gravarCanais(cache, marca, guardados) }
+        return PlayerDados.canaisDeGuardados(guardados, fonte)
+    }
+
+    /**
+     * Cópia binária da lista logo depois de baixar (15/12/2026), como no catálogo de filmes: relê o JSON recém-gravado
+     * em segundo plano, para a cópia ser exatamente o que a leitura do JSON daria. Sem isso, a 1ª abertura fria depois de
+     * cada download (a cada 12 h) ainda pagava a conversão do JSON.
+     */
+    private fun copiaCanaisAposBaixar(cache: File) {
+        br.paulo.tvlauncher.Fundo.rodar("catalogo-bin") {
+            val marca = CatalogBin.marca(cache)
+            val t0 = android.os.SystemClock.elapsedRealtime()
+            val ok = runCatching { CatalogBin.gravarCanais(cache, marca, PlayerDados.guardadosDeArray(org.json.JSONArray(cache.readText()))) }.getOrDefault(false)
+            Log.i(TAG, "lista ${cache.name}: cópia binária após baixar ${if (ok) "pronta" else "não gravada"} em ${android.os.SystemClock.elapsedRealtime() - t0} ms")
         }
     }
 

@@ -55,4 +55,22 @@ class CanaisDoArquivoTest {
         assertTrue(PlayerCarga.canaisDoArquivo(f, fonte).isEmpty())
         assertTrue("lista vazia mas legível não é estragada", f.exists())
     }
+
+    /** Cópia binária (CatalogBin, 15/12/2026): a 1ª leitura do JSON grava a cópia, a 2ª lê dela igual; JSON novo a anula. */
+    @Test fun lerDoArquivoUsaECriaACopia() {
+        val xt = br.paulo.tvlauncher.player.PlayerDados.criar("b2", "", FonteTv.TIPO_XTREAM, "servidor.invalid:8080", "ana", "s&nh@").getOrThrow()
+        fun canais(n: Int) = List(n) { i -> br.paulo.tvlauncher.player.Canal("x${1000 + i}", "Canal $i", i + 1, "Grupo ${i % 7}", "", "http://v.invalid/$i.ts") }
+        val arq = File(pasta(), "b2.canais.json").apply { writeText(br.paulo.tvlauncher.player.PlayerDados.canaisParaJson(canais(300), xt)) }
+        val doJson = PlayerCarga.canaisDoArquivo(arq, xt)
+        assertEquals(300, doJson.size)
+        // a cópia é gravada em segundo plano depois da 1ª leitura
+        val limite = System.currentTimeMillis() + 10_000
+        while (br.paulo.tvlauncher.player.CatalogBin.lerCanais(arq) == null && System.currentTimeMillis() < limite) Thread.sleep(20)
+        assertTrue("cópia gravada", br.paulo.tvlauncher.player.CatalogBin.arquivo(arq).isFile)
+        assertEquals(doJson, PlayerCarga.canaisDoArquivo(arq, xt))
+        // JSON novo (download): a cópia velha deixa de valer e a leitura volta a ser a do JSON
+        arq.writeText(br.paulo.tvlauncher.player.PlayerDados.canaisParaJson(canais(10), xt))
+        assertEquals(null, br.paulo.tvlauncher.player.CatalogBin.lerCanais(arq))
+        assertEquals(10, PlayerCarga.canaisDoArquivo(arq, xt).size)
+    }
 }

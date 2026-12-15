@@ -9,7 +9,7 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 
 /**
- * Cópia binária do catálogo de filmes e séries ao lado do JSON (`<conta>.filmes.json.bin`), só para ABRIR mais rápido
+ * Cópia binária do catálogo de filmes e séries (e, desde a mesma data, dos canais) ao lado do JSON (`<conta>.filmes.json.bin`), só para ABRIR mais rápido
  * (15/12/2026). Na Sala, com o processo do player frio, Filmes ficava 3,6 s em "Carregando": 3,3 s eram ler os 22.834
  * filmes do JSON (um caractere por vez e um JSONObject por filme). A Busca, no processo principal, pagava o mesmo.
  *
@@ -23,6 +23,7 @@ object CatalogBin {
     private const val VERSAO = 1
     private const val FILMES = 1
     private const val SERIES = 2
+    private const val CANAIS = 3
     private const val FIM = 0x46494D21      // "FIM!": a cópia foi escrita até o fim
     private const val MAX_ITENS = 1_000_000
 
@@ -39,6 +40,21 @@ object CatalogBin {
     fun lerSeries(json: File, fonteId: String): List<Serie>? = ler(json, SERIES) { d, unico ->
         Serie(d.readUTF(), fonteId, d.readUTF(), unico(d.readUTF()), d.readUTF(), d.readFloat().takeIf { it > 0f },
             d.readInt().takeIf { it > 0 }, d.readLong(), d.readInt().takeIf { it > 0 })
+    }
+
+    /**
+     * Canais da TV ao vivo (`<conta>.canais.json` / `<conta>.m3u-canais.json`, 15/12/2026): guarda os campos do JSON como
+     * estão, sem o endereço remontado; quem lê passa por [PlayerDados.canaisDeGuardados], como na leitura do JSON. Na Sala,
+     * os 2792 canais custavam ~450 ms a cada abertura da TV ao vivo com o processo do player frio.
+     */
+    fun lerCanais(json: File): List<PlayerDados.CanalGuardado>? = ler(json, CANAIS) { d, unico ->
+        PlayerDados.CanalGuardado(d.readUTF(), d.readUTF(), d.readInt(), unico(d.readUTF()), d.readUTF(), d.readUTF(),
+            d.readUTF(), unico(d.readUTF()), d.readInt(), d.readLong(), d.readUTF())
+    }
+
+    fun gravarCanais(json: File, marca: Pair<Long, Long>, l: List<PlayerDados.CanalGuardado>): Boolean = gravar(json, marca, CANAIS, l) { d, c ->
+        d.writeUTF(c.id); d.writeUTF(c.nome); d.writeInt(c.numero); d.writeUTF(c.grupo); d.writeUTF(c.logo); d.writeUTF(c.url)
+        d.writeUTF(c.guia); d.writeUTF(c.ua); d.writeInt(c.arq); d.writeLong(c.add); d.writeUTF(c.dg)
     }
 
     fun gravarFilmes(json: File, marca: Pair<Long, Long>, l: List<Filme>): Boolean = gravar(json, marca, FILMES, l) { d, f ->
