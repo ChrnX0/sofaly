@@ -122,4 +122,6 @@
     <string name="cel_ip_invalido">هذا ليس عنوان شبكة منزلية (مثال: 192.168.1.20).</string>
     <string name="cel_sem_seletor">لا يوجد تطبيق على هذا الهاتف يمكنه اختيار الملفات. ثبّت مدير ملفات وحاول مرة أخرى.</string>
     <string name="cel_link_nao_abre">تعذّر فتح هذا الرابط: لا يوجد تطبيق على هذا الهاتف يستطيع فتحه.</string>
+    <string name="cel_outra_tv">تلفاز آخر أو رمز QR</string>
+    <string name="cel_qr_link_pergunta">هل تريد ربط هذا التطبيق بالتلفاز على %1$s؟</string>
 </resources>

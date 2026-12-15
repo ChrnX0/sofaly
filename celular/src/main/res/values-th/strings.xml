@@ -120,4 +120,6 @@
     <string name="cel_ip_invalido">นี่ไม่ใช่ที่อยู่เครือข่ายในบ้าน (เช่น 192.168.1.20)</string>
     <string name="cel_sem_seletor">ไม่มีแอปในโทรศัพท์เครื่องนี้ที่เลือกไฟล์ได้ ติดตั้งแอปจัดการไฟล์แล้วลองอีกครั้ง</string>
     <string name="cel_link_nao_abre">เปิดลิงก์นี้ไม่ได้: ไม่มีแอปในโทรศัพท์เครื่องนี้ที่เปิดลิงก์ได้</string>
+    <string name="cel_outra_tv">ทีวีเครื่องอื่นหรือรหัส QR</string>
+    <string name="cel_qr_link_pergunta">เชื่อมต่อแอปนี้กับทีวีที่ %1$s ไหม</string>
 </resources>

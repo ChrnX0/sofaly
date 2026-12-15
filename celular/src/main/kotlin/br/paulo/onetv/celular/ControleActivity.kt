@@ -224,6 +224,11 @@ class ControleActivity : Activity() {
         addView(Visual.botao(context, getString(R.string.cel_cast_botao), primario = false) {
             startActivity(Intent(this@ControleActivity, TransmitirActivity::class.java).putExtra(TransmitirActivity.EXTRA_CHAVE, Pareamento.chave(tv)))
         }.apply { maxLines = 1; setPadding(dp(4), 0, dp(4), 0); encolherAteCaber() }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Primeiro uso (caça 15/12/2026): com uma TV só o app abre direto aqui e a lista, onde fica o "Ler o QR da TV", ficava
+        // escondida atrás do Voltar. Sem ação na Intent o atalho da lista não dispara: ela aparece.
+        addView(Visual.botao(context, getString(R.string.cel_outra_tv), primario = false) {
+            startActivity(Intent(this@ControleActivity, TvsActivity::class.java))
+        }.apply { maxLines = 1; setPadding(dp(4), 0, dp(4), 0); encolherAteCaber() }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         mostrarModo()   // por último: precisa do botaoModo já criado
     }
 
