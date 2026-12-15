@@ -29,8 +29,8 @@ class TodayRulesTest {
 
     @Test fun programaAgoraPegaOQueEstaNoAr() {
         val p = listOf(Triple(0L, 100L, "Antes"), Triple(100L, 200L, ""), Triple(100L, 200L, "Agora"))
-        assertEquals("Agora", TodayRules.programaAgora(p, 150))
-        assertEquals("Antes", TodayRules.programaAgora(p, 0))
+        assertEquals("Agora", TodayRules.programaAgora(p, 150)?.third)
+        assertEquals("Antes", TodayRules.programaAgora(p, 0)?.third)
         assertNull(TodayRules.programaAgora(p, 200))
     }
 
