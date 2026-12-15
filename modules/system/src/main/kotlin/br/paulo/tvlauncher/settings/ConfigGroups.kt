@@ -160,6 +160,8 @@ object ConfigGroups {
         // SISTEMA
         "app_language_title" to Grupo.SISTEMA,
         "bkn_titulo" to Grupo.SISTEMA,
+        "vlt_titulo" to Grupo.SISTEMA,
+        "lpush_titulo" to Grupo.CELULAR,
         "brand_splash" to Grupo.SISTEMA,
         "cfg_atualizar" to Grupo.SISTEMA,
         "cfg_instalar" to Grupo.SISTEMA,

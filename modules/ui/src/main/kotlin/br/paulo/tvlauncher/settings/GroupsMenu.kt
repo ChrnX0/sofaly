@@ -103,18 +103,21 @@ internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) {
     grupoMontado = g
     conteudo.removeAllViews()
     rolagem.scrollTo(0, 0)
-    conteudo.addView(Estilo.texto(this, Estilo.Papel.TITULO, getString(g.titulo)).apply { textSize = 24f; setPaddingRelative(dp(8), dp(4), 0, 0) })
+    conteudo.addView(Estilo.texto(this, Estilo.Papel.TITULO, getString(g.titulo)).apply { setPaddingRelative(dp(8), dp(4), 0, 0) })
     conteudo.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(g.detalhe)).apply { setPaddingRelative(dp(8), dp(6), 0, dp(12)) })
     secoesDaAba.clear()
     val titulos = grupoDoTituloNaTela()
     val vistos = HashSet<String>()
     val abasG = abasDoGrupo(g)
+    val abaDe = HashMap<View, Int>()   // de que aba veio cada cabeçalho de seção (para o "Conversa com")
     montandoGrupo = true
     try {
         for (t in abasG) {
             val inicio = conteudo.childCount
+            val secoesAntes = secoesDaAba.size
             abaMontada = t
             try { abas[t].montar(conteudo) } catch (e: Exception) { Log.w(TAG_GRUPOS, "aba $t no grupo $g: ${e.message}") }
+            for (k in secoesAntes until secoesDaAba.size) abaDe[secoesDaAba[k].second] = t
             val filhos = (inicio until conteudo.childCount).map { conteudo.getChildAt(it) }
             val manter = HashSet<View>()
             var cabecalho: View? = null
@@ -135,6 +138,56 @@ internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) {
     secoesDaAba.retainAll { it.second.parent === conteudo }
     abasG.firstOrNull()?.let { abaAtual = it; abaMontada = it }
     if (g == Grupo.TELA_INICIAL) agruparCartoes()
+    montarConversasDoGrupo(g, abaDe)
+}
+
+/**
+ * O grupo onde mora a seção [titulo] da aba [aba]: o da primeira linha depois do cabeçalho dela. Monta a aba fora da
+ * tela uma vez (como o índice da busca) e guarda a resposta.
+ */
+internal fun ConfigLauncherActivity.grupoDaSecao(aba: Int, titulo: String): Grupo {
+    val chave = "$aba|$titulo"
+    gruposDasSecoes[chave]?.let { return it }
+    val titulos = grupoDoTituloNaTela()
+    val fora = LinearLayout(this)
+    val antes = indexando
+    val tamanho = indiceMontando.size
+    indexando = aba
+    try { abas[aba].montar(fora) } catch (e: Exception) { Log.w(TAG_GRUPOS, "seção $titulo da aba $aba: ${e.message}") }
+    finally {
+        indexando = antes
+        while (indiceMontando.size > tamanho) indiceMontando.removeAt(indiceMontando.size - 1)   // o índice da busca não muda
+    }
+    var achou = false
+    var grupo: Grupo? = null
+    for (i in 0 until fora.childCount) {
+        val v = fora.getChildAt(i)
+        if (v.tag == "secao") {
+            if (achou) break
+            achou = (v as? TextView)?.text?.toString()?.trim().equals(titulo.trim(), ignoreCase = true)
+            continue
+        }
+        if (achou) grupoDaView(v, titulos)?.let { grupo = it }
+        if (grupo != null) break
+    }
+    return (grupo ?: grupoPadraoDaAba(aba)).also { gruposDasSecoes[chave] = it }
+}
+
+/** O "Conversa com" no modo grupos: a pílula leva o nome do grupo de destino quando ele é outro. */
+private fun ConfigLauncherActivity.montarConversasDoGrupo(g: Grupo, abaDe: Map<View, Int>) {
+    for (n in secoesDaAba.indices.reversed()) {
+        val (titulo, cabeca) = secoesDaAba[n]
+        val aba = abaDe[cabeca] ?: continue
+        val alvos = relacionados(aba, titulo)
+        if (alvos.isEmpty()) continue
+        val fim = secoesDaAba.getOrNull(n + 1)?.let { conteudo.indexOfChild(it.second) } ?: conteudo.childCount
+        if (conteudo.indexOfChild(cabeca) < 0 || fim < 0) continue
+        val bloco = blocoDePilulas(getString(R.string.cfg_related_label), alvos.map { (a, t) ->
+            val destino = grupoDaSecao(a, t)
+            (if (destino == g) listOf(t) else listOf(t, getString(destino.titulo))) to { irParaSecao(a, t) }
+        })
+        conteudo.addView(bloco, fim, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4); bottomMargin = dp(8) })
+    }
 }
 
 /**
@@ -163,7 +216,7 @@ private fun ConfigLauncherActivity.agruparCartoes() {
 }
 
 /** O item do menu que leva à aba [aba]: no modo de grupos, o grupo aberto. */
-internal fun ConfigLauncherActivity.itemDoMenu(aba: Int): View? =
+fun ConfigLauncherActivity.itemDoMenu(aba: Int): View? =
     if (modoGrupos) itensGrupo[grupoAtual] else itensMenu.getOrNull(aba)
 
 internal fun ConfigLauncherActivity.pintarGrupos() {

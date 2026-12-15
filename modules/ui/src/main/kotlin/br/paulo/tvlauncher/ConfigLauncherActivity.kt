@@ -204,6 +204,7 @@ class ConfigLauncherActivity : Activity() {
     internal var montandoGrupo = false
     internal var mapaTitulos: Map<String, Grupo>? = null
     internal var abasPorGrupo: Map<Grupo, Set<Int>>? = null
+    internal val gruposDasSecoes = HashMap<String, Grupo>()   // "aba|seção" -> grupo, para as pílulas "Conversa com"
     internal var cartoesAbertos = false
     internal val trocarGrupo = Runnable { mostrarGrupo(grupoAtual) }
     var abaMontada = -1   // qual aba está desenhada no conteúdo agora

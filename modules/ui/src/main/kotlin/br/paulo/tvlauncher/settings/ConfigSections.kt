@@ -93,6 +93,22 @@ internal fun ConfigLauncherActivity.focarSecao(cabeca: View) {
 
 /** Abre a aba [aba] (se for outra) e leva ao grupo [titulo]; sem o grupo (escondido nesta versão), fica no alto da aba. */
 internal fun ConfigLauncherActivity.irParaSecao(aba: Int, titulo: String) {
+    if (modoGrupos) {
+        // Duas colunas: a seção mora num grupo; o foco sai da pílula antes de o conteúdo ser trocado (mesmo cuidado de baixo).
+        val g = grupoDaSecao(aba, titulo)
+        grupoAtual = g
+        ui.removeCallbacks(trocarAba); ui.removeCallbacks(trocarGrupo)
+        itemDoMenu(aba)?.requestFocus()
+        ui.removeCallbacks(trocarGrupo)
+        mostrarGrupo(g)
+        pintarGrupos()
+        abaAtual = aba; abaMontada = aba
+        conteudo.post {
+            val cabeca = secoesDaAba.firstOrNull { it.first == titulo }?.second
+            if (cabeca != null) focarSecao(cabeca) else primeiroFocavel(conteudo)?.requestFocus()
+        }
+        return
+    }
     abasAbertas += aba   // levado a um grupo: mostra a aba inteira (o grupo pode estar depois do "Mais ajustes")
     if (aba != abaMontada) {
         abaAtual = aba
