@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"Ο ελεύθερος χώρος που δείχνουν τα Windows για αυτή τη μονάδα είναι ο δίσκος του ίδιου του υπολογιστή, όχι της τηλεόρασης: τα Windows το κάνουν αυτό με κάθε μονάδα αυτού του τύπου. Ο πραγματικός χώρος εμφανίζεται στο «Αυτός ο υπολογιστής», στο στοιχείο της τηλεόρασης.",
 "Baixar o conector do Windows":"Λήψη του connector για Windows",
 "A TV não respondeu":"Η τηλεόραση δεν απάντησε",
+"A TV voltou":"Η τηλεόραση επανήλθε",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"Ελέγξτε ότι η τηλεόραση είναι στην πρίζα και στο ίδιο δίκτυο με αυτή τη συσκευή. Εκτός σπιτιού, το Tailscale πρέπει να είναι ενεργό.",
 "Tentar de novo":"Δοκιμάστε ξανά",
 "A TV está pedindo texto":"Η τηλεόραση ζητά κείμενο",

@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"Вільне місце, яке Windows показує для цього диска, — це диск самого ПК, а не телевізора: Windows так робить із кожним таким диском. Справжнє місце видно в «Цей ПК», у пункті телевізора.",
 "Baixar o conector do Windows":"Завантажити конектор для Windows",
 "A TV não respondeu":"Телевізор не відповів",
+"A TV voltou":"Телевізор знову на зв'язку",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"Переконайтеся, що телевізор підключений до живлення і в тій самій мережі, що й цей пристрій. Поза домом має бути ввімкнено Tailscale.",
 "Tentar de novo":"Спробувати ще раз",
 "A TV está pedindo texto":"Телевізор просить ввести текст",

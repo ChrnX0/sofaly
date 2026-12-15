@@ -70,7 +70,7 @@ class TransmitirActivity : Activity() {
             ui.post {
                 if (!vivo(minha)) return@post
                 denovo.visibility = View.VISIBLE
-                if (a.codigo != 200) { situacao.text = textoDeFalha(TransmitirRegras.envio(a.codigo)); return@post }
+                if (a.codigo != 200) { situacao.dizer(textoDeFalha(TransmitirRegras.envio(a.codigo))); return@post }
                 val achados = TransmitirRegras.aparelhos(a.json)
                 mostrarEstado(TransmitirRegras.estado(e?.json), achados.isEmpty())
                 achados.forEach { ap ->
@@ -83,13 +83,13 @@ class TransmitirActivity : Activity() {
 
     private fun enviar(ap: TransmitirRegras.Aparelho) {
         val minha = ++rodada
-        situacao.text = getString(R.string.cel_cast_enviando, ap.nome)
+        situacao.dizer(getString(R.string.cel_cast_enviando, ap.nome))
         ApiTv.emSegundoPlano {
             val r = ApiTv.chamar(tv, "POST", TransmitirRegras.caminhoEnviar(ap.id))
             ui.post {
                 if (!vivo(minha)) return@post
                 val e = TransmitirRegras.envio(r.codigo)
-                if (e != TransmitirRegras.Envio.OK) { situacao.text = textoDeFalha(e); return@post }
+                if (e != TransmitirRegras.Envio.OK) { situacao.dizer(textoDeFalha(e)); return@post }
                 parar.visibility = View.VISIBLE
                 perguntar(minha, ap.nome, PERGUNTAS)
             }
@@ -104,7 +104,7 @@ class TransmitirActivity : Activity() {
             ui.post {
                 if (!vivo(minha)) return@post
                 if (TransmitirRegras.definitivo(e.situacao) || restantes <= 1) mostrarEstado(e, false, nome)
-                else { situacao.text = getString(R.string.cel_cast_enviando, nome); ui.postDelayed({ if (vivo(minha)) perguntar(minha, nome, restantes - 1) }, PERGUNTA_MS) }
+                else { situacao.dizer(getString(R.string.cel_cast_enviando, nome)); ui.postDelayed({ if (vivo(minha)) perguntar(minha, nome, restantes - 1) }, PERGUNTA_MS) }
             }
         }
     }
@@ -114,7 +114,7 @@ class TransmitirActivity : Activity() {
         val tocando = e.situacao == TransmitirRegras.Situacao.TOCANDO
         val semConfirmacao = TransmitirRegras.semConfirmacao(e.situacao, nome != null)
         parar.visibility = if (tocando || semConfirmacao || e.situacao == TransmitirRegras.Situacao.ENVIANDO) View.VISIBLE else View.GONE
-        situacao.text = when (e.situacao) {
+        situacao.dizer(when (e.situacao) {
             TransmitirRegras.Situacao.TOCANDO -> getString(R.string.cel_cast_tocando, destino)
             TransmitirRegras.Situacao.ENVIANDO -> getString(R.string.cel_cast_enviando, destino)
             TransmitirRegras.Situacao.FALHOU -> getString(R.string.cel_cast_falhou, destino)
@@ -126,7 +126,7 @@ class TransmitirActivity : Activity() {
             TransmitirRegras.Situacao.DESCONHECIDA -> if (semConfirmacao) getString(R.string.cel_cast_sem_confirmacao, destino) else if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
             // Logo depois de enviar (nome != null), "parada" é o fim da transmissão; ao abrir a tela, é só "nada transmitindo".
             TransmitirRegras.Situacao.PARADA -> if (nome != null) getString(R.string.cel_cast_parada) else if (semAparelhos) getString(R.string.cel_cast_nenhuma) else ""
-        }
+        })
     }
 
     private fun pararTransmissao() {
@@ -135,8 +135,8 @@ class TransmitirActivity : Activity() {
             val r = ApiTv.chamar(tv, "POST", TransmitirRegras.PARAR)
             ui.post {
                 if (!vivo(minha)) return@post
-                if (r.codigo in 200..299) { parar.visibility = View.GONE; situacao.text = getString(R.string.cel_cast_parada) }
-                else situacao.text = textoDeFalha(TransmitirRegras.envio(r.codigo))
+                if (r.codigo in 200..299) { parar.visibility = View.GONE; situacao.dizer(getString(R.string.cel_cast_parada)) }
+                else situacao.dizer(textoDeFalha(TransmitirRegras.envio(r.codigo)))
             }
         }
     }

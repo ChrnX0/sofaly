@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"Den ledige plassen Windows viser for denne stasjonen, er PC-ens egen disk, ikke TV-ens: Windows gjør dette med alle stasjoner av denne typen. Den reelle plassen vises i Denne PC-en, på TV-ens element.",
 "Baixar o conector do Windows":"Last ned Windows-koblingsprogrammet",
 "A TV não respondeu":"TV-en svarte ikke",
+"A TV voltou":"TV-en er tilbake",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"Sjekk at TV-en er koblet til strøm og på samme nettverk som denne enheten. Borte fra hjemmet må Tailscale være på.",
 "Tentar de novo":"Prøv igjen",
 "A TV está pedindo texto":"TV-en ber om tekst",

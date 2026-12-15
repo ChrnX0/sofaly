@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"Spațiul liber pe care Windows îl arată pentru această unitate este discul PC-ului, nu al TV-ului: Windows face asta cu orice unitate de acest fel. Spațiul real apare în This PC, la elementul TV-ului.",
 "Baixar o conector do Windows":"Descărcați conectorul pentru Windows",
 "A TV não respondeu":"TV-ul nu a răspuns",
+"A TV voltou":"Televizorul a revenit",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"Verificați că TV-ul e alimentat și în aceeași rețea cu acest dispozitiv. Departe de casă, Tailscale trebuie să fie pornit.",
 "Tentar de novo":"Încercați din nou",
 "A TV está pedindo texto":"Televizorul cere text",

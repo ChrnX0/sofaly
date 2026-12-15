@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"Windows इस ड्राइव के लिए जो खाली जगह दिखाता है, वह पीसी की अपनी डिस्क की है, टीवी की नहीं: Windows इस तरह की हर ड्राइव के साथ ऐसा करता है। असली जगह इस पीसी में, टीवी वाले आइटम पर दिखती है।",
 "Baixar o conector do Windows":"Windows कनेक्टर डाउनलोड करें",
 "A TV não respondeu":"टीवी ने जवाब नहीं दिया",
+"A TV voltou":"टीवी वापस आ गया",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"जाँचें कि टीवी प्लग में लगा है और इसी डिवाइस वाले नेटवर्क पर है। घर से बाहर Tailscale चालू होना चाहिए।",
 "Tentar de novo":"फिर से कोशिश करें",
 "A TV está pedindo texto":"टीवी टेक्स्ट माँग रहा है",

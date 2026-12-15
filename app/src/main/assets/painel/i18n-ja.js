@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"Windows がこのドライブに表示する空き容量は、テレビではなく PC 自身のディスクのものです。Windows はこの種類のドライブすべてでこうします。本当の容量は PC のテレビの項目に表示されます。",
 "Baixar o conector do Windows":"Windows 用コネクタをダウンロード",
 "A TV não respondeu":"テレビが応答しませんでした",
+"A TV voltou":"テレビが戻りました",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"テレビが電源につながっていて、このデバイスと同じネットワークにあるか確認してください。外出先では Tailscale をオンにする必要があります。",
 "Tentar de novo":"もう一度試す",
 "A TV está pedindo texto":"テレビが文字入力を求めています",

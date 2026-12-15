@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"Windows가 이 드라이브에 표시하는 여유 공간은 TV가 아니라 PC 자체 디스크의 공간입니다. Windows는 이런 종류의 모든 드라이브에서 이렇게 합니다. 실제 공간은 내 PC의 TV 항목에 나타납니다.",
 "Baixar o conector do Windows":"Windows 커넥터 다운로드",
 "A TV não respondeu":"TV가 응답하지 않았습니다",
+"A TV voltou":"TV가 다시 연결되었습니다",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"TV가 전원에 연결되어 있고 이 기기와 같은 네트워크에 있는지 확인하세요. 집 밖에서는 Tailscale이 켜져 있어야 합니다.",
 "Tentar de novo":"다시 시도",
 "A TV está pedindo texto":"TV가 텍스트를 요청하고 있어요",
