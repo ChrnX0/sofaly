@@ -56,4 +56,17 @@ class WakeTraceTest {
         assertTrue(t, t.contains("custos: cartoes_apps 45 ms@120\n"))
         assertFalse(t, t.contains("tarde"))
     }
+
+    /** O teto que guarda o ganho do acordar (1525 ms na v496124, 576-682 ms da v501109 em diante). */
+    @Test fun tetoDoAcordar() {
+        val bom = WakeTrace.Acordar(listOf(Triple("receiver", 92L, 54L)), 672, 482, 104)
+        assertEquals(null, WakeTrace.travou(bom))
+        val v496124 = WakeTrace.Acordar(listOf(Triple("ViewRootHandler", 1026L, 205L), Triple("ec", 1787L, 153L)), 1525, 500, 54)
+        val m = WakeTrace.travou(v496124)!!
+        assertTrue(m, m.contains("1525 ms") && m.contains("ViewRootHandler 205 ms@1026"))
+        assertTrue(WakeTrace.travou(WakeTrace.Acordar(listOf(Triple("x", 10L, 100L)), 300, 9, 50))!!.contains("x 100 ms"))
+        assertTrue(WakeTrace.travou(WakeTrace.Acordar(emptyList(), 1001, 9, 50))!!.contains("1001 ms"))
+        // Com as fotos da pilha ligadas os tempos incham: não avisa.
+        assertEquals(null, WakeTrace.travou(v496124.copy(amostras = listOf("pilha" to 3))))
+    }
 }
