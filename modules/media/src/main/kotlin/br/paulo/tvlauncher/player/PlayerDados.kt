@@ -157,9 +157,11 @@ object PlayerDados {
 
     /**
      * [tempos], se vier: recebe os ms de [0] montar endereços e canais e [1] limpar o guia repetido (SharedGuideId), para o
-     * log da abertura dizer qual parte pesa.
+     * log da abertura dizer qual parte pesa. [guiaLimpo]: a lista guardada já saiu limpa pela regra atual (marca da cópia
+     * binária, [CatalogBin.lerCanaisComGuia]); a limpeza é pulada só se nenhum canal ficou de fora aqui (sem um "dono",
+     * os outros do mesmo id perderiam o guia, então a lista menor tem de ser limpa de novo).
      */
-    fun canaisDeGuardados(guardados: List<CanalGuardado>, fonte: FonteTv, tempos: LongArray? = null): List<Canal> {
+    fun canaisDeGuardados(guardados: List<CanalGuardado>, fonte: FonteTv, tempos: LongArray? = null, guiaLimpo: Boolean = false): List<Canal> {
         val t0 = System.nanoTime()
         val conta = fonte.xtream
         // Xtream: o começo do endereço é o mesmo em todos os canais; feito e conferido uma vez. Aceito o começo, o
@@ -175,17 +177,28 @@ object PlayerDados {
             else Canal(id, g.nome, g.numero, g.grupo, g.logo, url, g.guia, g.ua, TvDeVolta.dias(g.arq), g.add.coerceAtLeast(0), g.dg)
         }
         val t1 = System.nanoTime()
-        val saida = montarIds(lidos, conta != null)
+        val saida = montarIds(lidos, conta != null, pularGuia = guiaLimpo && lidos.size == guardados.size)
         if (tempos != null && tempos.size >= 2) { tempos[0] = (t1 - t0) / 1_000_000; tempos[1] = (System.nanoTime() - t1) / 1_000_000 }
         return saida
     }
 
-    private fun montarIds(lidos: List<Canal>, xtream: Boolean): List<Canal> {
+    /**
+     * A lista guardada já está limpa do guia repetido? Limpar só olha nome, grupo e guia, então confere com canais de só
+     * esses campos (15/12/2026; chamada em segundo plano, ao gravar a cópia binária).
+     */
+    fun guiaJaLimpo(guardados: List<CanalGuardado>): Boolean {
+        val canais = guardados.map { Canal(it.id, it.nome, it.numero, it.grupo, url = "", guiaId = it.guia, droppedGuideId = it.dg) }
+        val limpos = SharedGuideId.clean(canais)
+        return limpos === canais || limpos.indices.all { limpos[it].guiaId == canais[it].guiaId && limpos[it].droppedGuideId == canais[it].droppedGuideId }
+    }
+
+    private fun montarIds(lidos: List<Canal>, xtream: Boolean, pularGuia: Boolean = false): List<Canal> {
+        val limpar = { l: List<Canal> -> if (pularGuia) l else SharedGuideId.clean(l) }
         // Cache gravado antes do id estável (player-8) ainda tem a URL como id: refaz os ids do mesmo jeito que M3u.ler,
         // senão o favorito migrado não acharia o canal por até 12 h (validade do cache).
-        if (xtream || lidos.none { IdCanal.pareceUrl(it.id) }) return SharedGuideId.clean(lidos)
+        if (xtream || lidos.none { IdCanal.pareceUrl(it.id) }) return limpar(lidos)
         // O id é refeito com o tvg-id ORIGINAL (IdCanal.estavel usa o guiaId): o guia repetido só é limpo depois.
-        return SharedGuideId.clean(M3u.desduplicarIds(lidos.map { c ->
+        return limpar(M3u.desduplicarIds(lidos.map { c ->
             // "Canal N" é o nome de reserva de canal sem nome (M3u.ler): o id dele é o resumo da URL, como na lista nova.
             val nome = if (c.nome == "Canal ${c.numero}") "" else c.nome
             c.copy(id = IdCanal.estavel(c.guiaId, nome, c.grupo, c.url))

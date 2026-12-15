@@ -117,7 +117,7 @@ object PlayerCarga {
     fun canaisDoCache(ctx: Context): List<Canal> =
         comCatalogo(ctx, PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { f ->
             val cache = arquivoCanais(ctx, f)
-            f to (if (cache.exists()) runCatching { CatalogBin.lerCanais(cache)?.let { PlayerDados.canaisDeGuardados(it, f) } ?: PlayerDados.canaisDeJson(cache.readText(), f) }.getOrDefault(emptyList()) else emptyList())
+            f to (if (cache.exists()) runCatching { CatalogBin.lerCanaisComGuia(cache)?.let { PlayerDados.canaisDeGuardados(it.guardados, f, guiaLimpo = it.guiaLimpo) } ?: PlayerDados.canaisDeJson(cache.readText(), f) }.getOrDefault(emptyList()) else emptyList())
         }))
 
     /** Os programas guardados de alguns canais, lidos em fluxo do cache do guia (nunca baixa). Sem cache: guia vazio. */
@@ -188,11 +188,11 @@ object PlayerCarga {
         if (!cache.isFile) return emptyList()
         // Cópia binária (CatalogBin, 15/12/2026): mesma lista, sem converter o JSON caractere a caractere.
         val t0 = android.os.SystemClock.elapsedRealtime()
-        CatalogBin.lerCanais(cache)?.let {
+        CatalogBin.lerCanaisComGuia(cache)?.let {
             val lido = android.os.SystemClock.elapsedRealtime() - t0
             val tempos = LongArray(2)
-            val canais = PlayerDados.canaisDeGuardados(it, fonte, tempos)
-            Log.i(TAG, "lista ${cache.name}: cópia binária (ler $lido ms, canais ${tempos[0]} ms, guia ${tempos[1]} ms)")
+            val canais = PlayerDados.canaisDeGuardados(it.guardados, fonte, tempos, it.guiaLimpo)
+            Log.i(TAG, "lista ${cache.name}: cópia binária (ler $lido ms, canais ${tempos[0]} ms, guia ${tempos[1]} ms${if (it.guiaLimpo) ", já limpo" else ""})")
             return canais
         }
         val marca = CatalogBin.marca(cache)
