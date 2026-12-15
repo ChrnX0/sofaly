@@ -36,7 +36,6 @@ class TransmitirActivity : Activity() {
         Visual.atualizar(this)
         tv = Tvs.porChave(this, intent.getStringExtra(EXTRA_CHAVE)) ?: ApiTv.ultima(this) ?: run { finish(); return }
         window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
-        if (Visual.claro) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(Visual.dp(this@TransmitirActivity, 20), Visual.dp(this@TransmitirActivity, 24), Visual.dp(this@TransmitirActivity, 20), Visual.dp(this@TransmitirActivity, 20))

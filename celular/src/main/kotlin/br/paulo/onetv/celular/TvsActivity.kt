@@ -60,7 +60,6 @@ class TvsActivity : Activity() {
         Visual.atualizar(this)
         window.statusBarColor = Visual.FUNDO
         // Ícones escuros na barra de cima quando o fundo é claro (senão somem).
-        if (Visual.claro) window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         window.navigationBarColor = Visual.FUNDO
         // Recriada (girou, tema, processo voltou) depois de usar o "Compartilhar": a Intent ainda é o ACTION_SEND e armava
         // o mesmo envio de novo (caça 02/12/2026). O estado salvo diz se ele já foi.

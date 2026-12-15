@@ -60,7 +60,6 @@ class EnviarActivity : Activity() {
         super.onCreate(savedInstanceState)
         Visual.atualizar(this)
         window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
-        if (Visual.claro) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         val achada = Tvs.porChave(this, intent.getStringExtra(EXTRA_CHAVE))
         @Suppress("DEPRECATION")
         val uris = intent.getParcelableArrayListExtra<Uri>(EXTRA_ARQUIVOS).orEmpty()
