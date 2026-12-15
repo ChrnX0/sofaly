@@ -28,7 +28,7 @@ class DpCelularTest {
             dm.density = 1.5f; assertEquals(5, Dp.px(ctx, 3))
             dm.density = 2.625f; assertEquals(26, Dp.px(ctx, 10)); assertEquals(8, Dp.px(ctx, 3))
             dm.density = 1f; assertEquals(24, Dp.px(ctx, 24))
-            dm.density = 3f; assertEquals(0, Dp.px(ctx, 0)); assertEquals(-6, Dp.px(ctx, -2))
+            dm.density = 3f; assertEquals(0, Dp.px(ctx, 0)); assertEquals(-5, Dp.px(ctx, -2)) // -5,5 trunca para -5, igual ao Dp da TV
         } finally { dm.density = antes }
     }
 
