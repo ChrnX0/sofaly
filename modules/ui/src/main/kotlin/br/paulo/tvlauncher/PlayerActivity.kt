@@ -329,6 +329,11 @@ class PlayerActivity : Activity() {
         super.onStop()
         visivel = false
         cronCanal.cancelar()
+        // Ilha "Voltar para o canal" (15/12/2026): marca a saída só de canal que pode aparecer na HOME (nem oculto,
+        // nem bloqueado pelo controle dos pais); a HOME oferece a volta por 2 minutos.
+        atual?.takeIf { PlayerFiltro.podeIrParaHome(it, filtro.ocultas, parental) }?.id?.let { id ->
+            gravar { PlayerArmazem.marcarSaida(applicationContext, id) }
+        }
         // O PIN vale só enquanto o player está na frente: saiu (HOME, outro app, tela apagou), tranca de novo.
         if (filtro.mostrarOcultas) filtro = filtro.copy(mostrarOcultas = false)
         // Saiu da tela (HOME, outro app): solta o vídeo na hora (e a pausa curta junto: ela não sobrevive a sair).

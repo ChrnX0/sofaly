@@ -10,4 +10,7 @@
     <string name="sh_em_min">za %1$d min</string>
     <string name="sh_chuva_as">Deszcz około %1$s</string>
     <string name="sh_chuva_para">Deszcz ustanie około %1$s</string>
+    <string name="ilha_voltar_canal">Wróć do %1$s</string>
+    <string name="ilha_voltar_canal_prog">Wróć do %1$s · %2$s</string>
+    <string name="ilha_comeca">Zaczyna się za %1$d min · %2$s · %3$s</string>
 </resources>

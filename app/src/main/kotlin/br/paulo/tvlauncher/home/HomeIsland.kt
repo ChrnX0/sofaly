@@ -189,6 +189,8 @@ internal fun MainActivity.botaoDoEvento(e: BarraIlha.Evento?): View? = when (e?.
     BarraIlha.Tipo.TOCANDO -> tocando.pilula
     BarraIlha.Tipo.ANIVERSARIO -> pilulas.aniversario
     BarraIlha.Tipo.JOGO -> pilulas.jogo
+    BarraIlha.Tipo.VOLTAR -> pilulas.voltar
+    BarraIlha.Tipo.COMECA -> pilulas.comeca
     BarraIlha.Tipo.VENCIMENTO -> pilulas.vencimento
     BarraIlha.Tipo.SERVICO_FORA -> pilulas.servico
     BarraIlha.Tipo.LEMBRETE_CASA -> pilulas.lembreteCasa

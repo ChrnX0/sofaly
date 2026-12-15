@@ -5,7 +5,9 @@ import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.Prefs
 import br.paulo.tvlauncher.atualizarPilulaAlarme
 import br.paulo.tvlauncher.atualizarPilulaAniversario
+import br.paulo.tvlauncher.atualizarPilulaComeca
 import br.paulo.tvlauncher.atualizarPilulaJogo
+import br.paulo.tvlauncher.atualizarPilulaVoltar
 import br.paulo.tvlauncher.atualizarPilulaVencimento
 import br.paulo.tvlauncher.atualizarPilulasCartoes
 import br.paulo.tvlauncher.mostrarClimaSalvo
@@ -27,6 +29,8 @@ internal fun MainActivity.ligarPilulasEClima() {
     atualizarPilulaAlarme()   // o alarme pode ter mudado na tela do despertador
     atualizarPilulaVencimento()
     atualizarPilulaJogo()
+    atualizarPilulaVoltar()
+    atualizarPilulaComeca()
     atualizarPilulaAniversario()
     atualizarPilulasCartoes(buscar = true)
     getSharedPreferences(Prefs.LAUNCHER, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(tarefasClima.ouvinteLocal)

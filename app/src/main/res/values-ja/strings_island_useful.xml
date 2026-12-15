@@ -10,4 +10,7 @@
     <string name="sh_em_min">あと%1$d分</string>
     <string name="sh_chuva_as">%1$sごろ雨</string>
     <string name="sh_chuva_para">%1$sごろ雨が止む</string>
+    <string name="ilha_voltar_canal">%1$s に戻る</string>
+    <string name="ilha_voltar_canal_prog">%1$s に戻る · %2$s</string>
+    <string name="ilha_comeca">%1$d 分後に開始 · %2$s · %3$s</string>
 </resources>
