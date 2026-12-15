@@ -382,7 +382,7 @@
       <h1 class="titulo-pagina">Na TV</h1>
       <div class="lista-hub">
         <button type="button" class="linha-hub" data-aba="apps"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-apps"/></svg></span><span class="txt"><span class="t">Apps</span><span class="s">Abrir, esconder, parar e desinstalar</span><span class="porta-estado" id="estadoNatvApps" aria-live="polite"></span><span class="previa-icones" id="previaNatvApps" aria-hidden="true"></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
-        <button type="button" class="linha-hub" data-aba="loja"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-loja"/></svg></span><span class="txt"><span class="t">Instalar apps</span><span class="s">App do computador, loja curada e projetos do GitHub</span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
+        <button type="button" class="linha-hub" data-aba="loja"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-loja"/></svg></span><span class="txt"><span class="t">Instalar apps</span><span class="s">App do computador, loja curada e projetos do GitHub</span><span class="previa-chips" id="previaNatvLoja" aria-hidden="true"></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
         <button type="button" class="linha-hub" data-aba="arquivos"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-arquivos"/></svg></span><span class="txt"><span class="t">Arquivos</span><span class="s">Pastas da TV, pendrive, enviar e baixar</span><span class="porta-estado" id="estadoNatvArquivos" aria-live="polite"></span><span class="previa-barra" id="previaNatvArquivos" aria-hidden="true"><span id="previaNatvArquivosUsado"></span></span></span><svg class="i seta" aria-hidden="true"><use href="#i-seguinte"/></svg></button>
       </div>
       <div class="cartao cartao-uso-natv">
@@ -479,9 +479,9 @@
       </div>
       <div id="cartaoLojaCurada" class="cartao">
         <h2>Loja curada</h2>
+        <div id="listaLoja" class="lista-registro lista-loja"></div>
         <p class="aviso">Apps abertos, baixados do GitHub oficial de cada projeto. Na 1ª instalação a TV guarda quem assinou; depois
           só aceita a mesma assinatura. Pede o PIN.</p>
-        <div id="listaLoja" class="lista-registro"></div>
         <form id="formRepoLoja" class="form-pasta" autocomplete="off">
           <input id="repoLoja" type="text" placeholder="dono/nome ou link do GitHub" aria-label="Repositório do GitHub" autocomplete="off" spellcheck="false">
           <button type="submit" class="botao-secundario">Somar repositório</button>
