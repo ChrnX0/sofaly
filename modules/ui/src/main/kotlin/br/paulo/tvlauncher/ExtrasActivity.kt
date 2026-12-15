@@ -14,6 +14,7 @@ import br.paulo.tvlauncher.alarm.NightVolume
 import br.paulo.tvlauncher.observer.SofyHabitsTv
 import br.paulo.tvlauncher.family.KidsBreak
 import br.paulo.tvlauncher.family.KidsBreakTv
+import br.paulo.tvlauncher.family.PerfilCriancaTv
 import br.paulo.tvlauncher.family.PinTv
 import br.paulo.tvlauncher.family.TempoTela
 import br.paulo.tvlauncher.family.TempoTelaTv
