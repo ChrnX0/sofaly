@@ -814,6 +814,10 @@
     <string name="st_formatando">Formatage… cela peut prendre quelques minutes.</string>
     <string name="st_pronto">Terminé.</string>
     <string name="st_falhou">Échec : %1$s</string>
+    <string name="st_f_sem_espaco">pas assez d’espace libre</string>
+    <string name="st_f_ilegivel">certains dossiers n’ont pas pu être lus</string>
+    <string name="st_f_medir">la vitesse n’a pas pu être mesurée</string>
+    <string name="st_f_generico">erreur inattendue (détails dans le journal)</string>
     <string name="st_depois">Choisissez maintenant les apps à mettre sur la clé USB.</string>
     <string name="st_pin">PIN du panneau pour modifier la clé USB</string>
     <string name="st_copiar_titulo">Copier son contenu avant ? (%1$s)</string>

@@ -850,6 +850,10 @@
     <string name="st_formatando">Formázás… ez néhány percig tarthat.</string>
     <string name="st_pronto">Kész.</string>
     <string name="st_falhou">Nem sikerült: %1$s</string>
+    <string name="st_f_sem_espaco">nincs elég szabad hely</string>
+    <string name="st_f_ilegivel">néhány mappát nem sikerült beolvasni</string>
+    <string name="st_f_medir">a sebességet nem sikerült megmérni</string>
+    <string name="st_f_generico">váratlan hiba (részletek a naplóban)</string>
     <string name="st_depois">Most válassza ki, mely alkalmazások kerüljenek az USB-meghajtóra.</string>
     <string name="st_pin">Panel-PIN az USB-meghajtó módosításához</string>
     <string name="st_copiar_titulo">Előbb átmásolja a tartalmát? (%1$s)</string>

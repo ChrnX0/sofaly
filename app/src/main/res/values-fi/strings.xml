@@ -850,6 +850,10 @@
     <string name="st_formatando">Alustetaan… tämä voi kestää muutaman minuutin.</string>
     <string name="st_pronto">Valmis.</string>
     <string name="st_falhou">Se ei onnistunut: %1$s</string>
+    <string name="st_f_sem_espaco">vapaata tilaa ei ole tarpeeksi</string>
+    <string name="st_f_ilegivel">joitakin kansioita ei voitu lukea</string>
+    <string name="st_f_medir">nopeutta ei voitu mitata</string>
+    <string name="st_f_generico">odottamaton virhe (lisätiedot lokissa)</string>
     <string name="st_depois">Valitse nyt, mitkä sovellukset siirtyvät USB-asemalle.</string>
     <string name="st_pin">Paneelin PIN-koodi USB-aseman muuttamiseen</string>
     <string name="st_copiar_titulo">Kopioidaanko sen sisältö ensin? (%1$s)</string>

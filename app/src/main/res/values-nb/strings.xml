@@ -850,6 +850,10 @@
     <string name="st_formatando">Formaterer… dette kan ta noen minutter.</string>
     <string name="st_pronto">Ferdig.</string>
     <string name="st_falhou">Det virket ikke: %1$s</string>
+    <string name="st_f_sem_espaco">ikke nok ledig plass</string>
+    <string name="st_f_ilegivel">noen mapper kunne ikke leses</string>
+    <string name="st_f_medir">hastigheten kunne ikke måles</string>
+    <string name="st_f_generico">uventet feil (detaljer i loggen)</string>
     <string name="st_depois">Velg nå hvilke apper som skal til USB-stasjonen.</string>
     <string name="st_pin">Panelets PIN-kode for å endre USB-stasjonen</string>
     <string name="st_copiar_titulo">Kopiere det som er på den først? (%1$s)</string>

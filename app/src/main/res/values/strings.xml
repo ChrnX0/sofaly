@@ -850,6 +850,10 @@
     <string name="st_formatando">Formatting… this can take a few minutes.</string>
     <string name="st_pronto">Done.</string>
     <string name="st_falhou">It didn\'t work: %1$s</string>
+    <string name="st_f_sem_espaco">not enough free space</string>
+    <string name="st_f_ilegivel">some folders could not be read</string>
+    <string name="st_f_medir">could not measure the speed</string>
+    <string name="st_f_generico">unexpected error (details in the log)</string>
     <string name="st_depois">Now choose which apps go to the USB drive.</string>
     <string name="st_pin">Panel PIN to change the USB drive</string>
     <string name="st_copiar_titulo">Copy what\'s on it first? (%1$s)</string>

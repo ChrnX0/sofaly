@@ -850,6 +850,10 @@
     <string name="st_formatando">Formaterar… det kan ta några minuter.</string>
     <string name="st_pronto">Klart.</string>
     <string name="st_falhou">Det fungerade inte: %1$s</string>
+    <string name="st_f_sem_espaco">inte tillräckligt med ledigt utrymme</string>
+    <string name="st_f_ilegivel">vissa mappar kunde inte läsas</string>
+    <string name="st_f_medir">hastigheten kunde inte mätas</string>
+    <string name="st_f_generico">oväntat fel (detaljer i loggen)</string>
     <string name="st_depois">Välj nu vilka appar som ska till USB-minnet.</string>
     <string name="st_pin">Panelens PIN-kod för att ändra USB-minnet</string>
     <string name="st_copiar_titulo">Kopiera det som finns på det först? (%1$s)</string>

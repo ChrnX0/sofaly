@@ -814,6 +814,10 @@
     <string name="st_formatando">Formateando… puede tardar unos minutos.</string>
     <string name="st_pronto">Listo.</string>
     <string name="st_falhou">No funcionó: %1$s</string>
+    <string name="st_f_sem_espaco">no hay espacio libre suficiente</string>
+    <string name="st_f_ilegivel">no se pudieron leer algunas carpetas</string>
+    <string name="st_f_medir">no se pudo medir la velocidad</string>
+    <string name="st_f_generico">error inesperado (detalles en el registro)</string>
     <string name="st_depois">Ahora elige qué apps van a la memoria USB.</string>
     <string name="st_pin">PIN del panel para cambiar la memoria USB</string>
     <string name="st_copiar_titulo">¿Copiar su contenido antes? (%1$s)</string>

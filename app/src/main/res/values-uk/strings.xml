@@ -856,6 +856,10 @@
     <string name="st_formatando">Форматування… це може тривати кілька хвилин.</string>
     <string name="st_pronto">Готово.</string>
     <string name="st_falhou">Не вдалося: %1$s</string>
+    <string name="st_f_sem_espaco">недостатньо вільного місця</string>
+    <string name="st_f_ilegivel">не вдалося прочитати деякі теки</string>
+    <string name="st_f_medir">не вдалося виміряти швидкість</string>
+    <string name="st_f_generico">неочікувана помилка (подробиці в журналі)</string>
     <string name="st_depois">Тепер виберіть, які застосунки йдуть на USB-накопичувач.</string>
     <string name="st_pin">PIN панелі для зміни USB-накопичувача</string>
     <string name="st_copiar_titulo">Спершу скопіювати те, що на ньому? (%1$s)</string>

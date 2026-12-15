@@ -850,6 +850,10 @@
     <string name="st_formatando">กำลังฟอร์แมต… อาจใช้เวลาสักครู่</string>
     <string name="st_pronto">เรียบร้อย</string>
     <string name="st_falhou">ไม่สำเร็จ: %1$s</string>
+    <string name="st_f_sem_espaco">พื้นที่ว่างไม่พอ</string>
+    <string name="st_f_ilegivel">อ่านบางโฟลเดอร์ไม่ได้</string>
+    <string name="st_f_medir">วัดความเร็วไม่ได้</string>
+    <string name="st_f_generico">เกิดข้อผิดพลาดที่ไม่คาดคิด (ดูรายละเอียดในบันทึก)</string>
     <string name="st_depois">ตอนนี้เลือกแอปที่จะย้ายไปไดรฟ์ USB</string>
     <string name="st_pin">PIN ของแผงควบคุมเพื่อเปลี่ยนไดรฟ์ USB</string>
     <string name="st_copiar_titulo">คัดลอกสิ่งที่อยู่ในไดรฟ์ก่อนไหม (%1$s)</string>

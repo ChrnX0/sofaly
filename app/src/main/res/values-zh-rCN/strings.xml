@@ -808,6 +808,10 @@
     <string name="st_formatando">正在格式化… 可能需要几分钟。</string>
     <string name="st_pronto">完成。</string>
     <string name="st_falhou">没有成功：%1$s</string>
+    <string name="st_f_sem_espaco">可用空间不足</string>
+    <string name="st_f_ilegivel">有些文件夹无法读取</string>
+    <string name="st_f_medir">无法测量速度</string>
+    <string name="st_f_generico">出现意外错误（详情见日志）</string>
     <string name="st_depois">现在选择要移到 U 盘的应用。</string>
     <string name="st_pin">修改 U 盘需要面板 PIN</string>
     <string name="st_copiar_titulo">先复制上面的内容吗？（%1$s）</string>

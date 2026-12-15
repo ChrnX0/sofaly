@@ -814,6 +814,10 @@
     <string name="st_formatando">Formattazione… può richiedere alcuni minuti.</string>
     <string name="st_pronto">Fatto.</string>
     <string name="st_falhou">Non è riuscito: %1$s</string>
+    <string name="st_f_sem_espaco">spazio libero insufficiente</string>
+    <string name="st_f_ilegivel">alcune cartelle non sono state lette</string>
+    <string name="st_f_medir">non è stato possibile misurare la velocità</string>
+    <string name="st_f_generico">errore imprevisto (dettagli nel registro)</string>
     <string name="st_depois">Ora scegli quali app vanno sulla chiavetta.</string>
     <string name="st_pin">PIN del pannello per modificare la chiavetta</string>
     <string name="st_copiar_titulo">Copiare prima il contenuto? (%1$s)</string>

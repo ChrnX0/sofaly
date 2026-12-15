@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.backup.StorageFailure
 import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
@@ -166,19 +167,31 @@ class StorageActivity : Activity() {
 
     private fun mostrar(t: String) = AvisoTv.rapido(this, getString(R.string.st_titulo), t)
 
+    /** Motivo cru do backend -> frase clara. O cru só vai para o log (nunca para a tela). */
+    private fun textoDoMotivo(cru: String): String {
+        val tipo = StorageFailure.classificar(cru)
+        if (tipo == StorageFailure.Tipo.GENERICO) android.util.Log.w("Storage", "motivo sem categoria: $cru")
+        return getString(when (tipo) {
+            StorageFailure.Tipo.SEM_SHELL -> R.string.st_sem_shell
+            StorageFailure.Tipo.SEM_PENDRIVE -> R.string.home_instalar_lugar_sem_pendrive
+            StorageFailure.Tipo.SEM_ESPACO -> R.string.st_f_sem_espaco
+            StorageFailure.Tipo.ILEGIVEL -> R.string.st_f_ilegivel
+            StorageFailure.Tipo.MEDIR -> R.string.st_f_medir
+            StorageFailure.Tipo.GENERICO -> R.string.st_f_generico
+        })
+    }
+
     private fun trabalhar(aviso: String, tarefa: () -> String?, aoTerminar: ((String?) -> Unit)? = null) {
         ocupado = true
         mostrar(aviso)
         Fundo.rodar("Storage") {
-            val motivo = runCatching { tarefa() }.getOrElse { ErroClaro.texto(this, it) }
+            // exceção já vira texto claro (ErroClaro); motivo devolvido pelo backend é cru e passa por StorageFailure
+            var excecao: String? = null
+            val motivo = runCatching { tarefa() }.getOrElse { excecao = ErroClaro.texto(this, it); "excecao" }
             runOnUiThread {
                 ocupado = false
                 if (isDestroyed) return@runOnUiThread
-                val legivel = when (motivo) {
-                    "shell" -> getString(R.string.st_sem_shell)
-                    "sem_adotado" -> getString(R.string.home_instalar_lugar_sem_pendrive)
-                    else -> motivo
-                }
+                val legivel = excecao ?: if (motivo == null) "" else textoDoMotivo(motivo)
                 mostrar(if (motivo == null) getString(R.string.st_pronto) else getString(R.string.st_falhou, legivel))
                 aoTerminar?.invoke(motivo)
                 recarregar()
@@ -196,7 +209,7 @@ class StorageActivity : Activity() {
                 ocupado = false
                 medindo -= disco
                 if (isDestroyed) return@runOnUiThread
-                if (v != null) velocidade[disco] = v else mostrar(getString(R.string.st_falhou, "dd"))
+                if (v != null) velocidade[disco] = v else mostrar(getString(R.string.st_falhou, textoDoMotivo(StorageFailure.MEDIR)))
                 montar()
                 if (v != null) depois?.invoke()
             }
