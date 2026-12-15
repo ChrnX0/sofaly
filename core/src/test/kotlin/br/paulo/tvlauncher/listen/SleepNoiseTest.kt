@@ -162,4 +162,10 @@ class SleepNoiseTest {
         assertEquals(null, SleepNoise.volumeDeVolta(60, 20, 20, true))    // de madrugada a TV não sobe sozinha
         assertEquals(null, SleepNoise.volumeDeVolta(-1, -1, 20, false))   // o ruído não baixou nada
     }
+
+    @Test fun dormirPrimeiroSoANoiteParaQuemJaUsou() {
+        assertTrue(SleepNoise.dormirPrimeiro(naNoite = true, jaUsouRuido = true))
+        assertEquals(false, SleepNoise.dormirPrimeiro(naNoite = true, jaUsouRuido = false))   // nunca usou: rádios dele primeiro
+        assertEquals(false, SleepNoise.dormirPrimeiro(naNoite = false, jaUsouRuido = true))   // de dia: depois das Recentes
+    }
 }
