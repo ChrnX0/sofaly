@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">日常</string>
+    <string name="cfgg_bloco_casa">家</string>
+    <string name="cfgg_bloco_manut">维护</string>
+    <string name="cfgg_g1">主屏幕和外观</string>
+    <string name="cfgg_g2">观看</string>
+    <string name="cfgg_g3">儿童</string>
+    <string name="cfgg_g4">访客</string>
+    <string name="cfgg_g5">开机、关机和夜间</string>
+    <string name="cfgg_g6">屏幕提醒</string>
+    <string name="cfgg_g7">智能家居</string>
+    <string name="cfgg_g8">手机和远程访问</string>
+    <string name="cfgg_g9">系统和备份</string>
+    <string name="cfgg_g10">帮助</string>
+    <string name="cfgg_g11">高级</string>
+    <string name="cfgg_g1_det">主题、背景、卡片、声音</string>
+    <string name="cfgg_g2_det">音频、字幕、电视和电影</string>
+    <string name="cfgg_g3_det">PIN、儿童模式、睡觉时间</string>
+    <string name="cfgg_g4_det">访客模式、访客 Wi-Fi、家规</string>
+    <string name="cfgg_g5_det">屏保、自动关机、夜间滤镜</string>
+    <string name="cfgg_g6_det">天气、门铃、家庭留言板</string>
+    <string name="cfgg_g7_det">场景、自动化、遥控器、网络</string>
+    <string name="cfgg_g8_det">面板、手机、家人、网络驱动器</string>
+    <string name="cfgg_g9_det">语言、备份、存储、更新</string>
+    <string name="cfgg_g10_det">说明书、诊断、报告问题</string>
+    <string name="cfgg_g11_det">附加功能和技术工具</string>
+    <string name="cfgg_cartoes">主屏幕卡片 · 已开启 %1$d/%2$d</string>
+</resources>

@@ -56,6 +56,7 @@ internal fun ConfigLauncherActivity.extrasDaAba(c: LinearLayout, aba: ExtrasAbas
                 else -> pedirPinParental(titulo, mudar)
             }
         }
+        l.tag = "extra:" + k.name   // a tela de grupos acha o grupo da linha pela chave (ConfigGroups.POR_CHAVE_EXTRAS)
         c.addView(l, lp())
         // Watts e tarifa logo abaixo da Retrospectiva da semana, que transforma as horas em kWh (caça 03/12/2026).
         if (k == Extras.Chave.RETROSPECTIVA) linhasEnergia(c)

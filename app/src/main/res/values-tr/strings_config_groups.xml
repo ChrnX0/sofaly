@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Her gün</string>
+    <string name="cfgg_bloco_casa">Ev</string>
+    <string name="cfgg_bloco_manut">Bakım</string>
+    <string name="cfgg_g1">Ana ekran ve görünüm</string>
+    <string name="cfgg_g2">İzleme</string>
+    <string name="cfgg_g3">Çocuklar</string>
+    <string name="cfgg_g4">Ziyaretçiler ve misafirler</string>
+    <string name="cfgg_g5">Açma, kapama ve gece</string>
+    <string name="cfgg_g6">Ekrandaki uyarılar</string>
+    <string name="cfgg_g7">Akıllı ev</string>
+    <string name="cfgg_g8">Telefon ve uzaktan erişim</string>
+    <string name="cfgg_g9">Sistem ve yedek</string>
+    <string name="cfgg_g10">Yardım</string>
+    <string name="cfgg_g11">Gelişmiş</string>
+    <string name="cfgg_g1_det">Tema, arka plan, kartlar, sesler</string>
+    <string name="cfgg_g2_det">Ses, altyazı, TV ve filmler</string>
+    <string name="cfgg_g3_det">PIN, çocuk modu, uyku saati</string>
+    <string name="cfgg_g4_det">Ziyaret modu, misafir Wi-Fi, ev kuralları</string>
+    <string name="cfgg_g5_det">Ekran koruyucu, otomatik kapanma, gece filtresi</string>
+    <string name="cfgg_g6_det">Hava, kapı zili, aile panosu</string>
+    <string name="cfgg_g7_det">Sahneler, otomasyonlar, kumanda, ağ</string>
+    <string name="cfgg_g8_det">Panel, telefon, aile, ağ sürücüsü</string>
+    <string name="cfgg_g9_det">Dil, yedek, depolama, güncellemeler</string>
+    <string name="cfgg_g10_det">Kılavuz, tanılama, sorun bildir</string>
+    <string name="cfgg_g11_det">Ekstralar ve teknik araçlar</string>
+    <string name="cfgg_cartoes">Ana ekran kartları · %2$d karttan %1$d açık</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Каждый день</string>
+    <string name="cfgg_bloco_casa">Дом</string>
+    <string name="cfgg_bloco_manut">Обслуживание</string>
+    <string name="cfgg_g1">Главный экран и вид</string>
+    <string name="cfgg_g2">Просмотр</string>
+    <string name="cfgg_g3">Дети</string>
+    <string name="cfgg_g4">Гости</string>
+    <string name="cfgg_g5">Включение, выключение и ночь</string>
+    <string name="cfgg_g6">Уведомления на экране</string>
+    <string name="cfgg_g7">Умный дом</string>
+    <string name="cfgg_g8">Телефон и удалённый доступ</string>
+    <string name="cfgg_g9">Система и резервная копия</string>
+    <string name="cfgg_g10">Справка</string>
+    <string name="cfgg_g11">Дополнительно</string>
+    <string name="cfgg_g1_det">Тема, фон, карточки, звуки</string>
+    <string name="cfgg_g2_det">Звук, субтитры, ТВ и фильмы</string>
+    <string name="cfgg_g3_det">PIN, детский режим, время сна</string>
+    <string name="cfgg_g4_det">Режим гостей, гостевой Wi-Fi, правила</string>
+    <string name="cfgg_g5_det">Заставка, автовыключение, ночной фильтр</string>
+    <string name="cfgg_g6_det">Погода, дверной звонок, семейная доска</string>
+    <string name="cfgg_g7_det">Сцены, автоматизации, пульт, сеть</string>
+    <string name="cfgg_g8_det">Панель, телефон, семья, сетевой диск</string>
+    <string name="cfgg_g9_det">Язык, резервная копия, память, обновления</string>
+    <string name="cfgg_g10_det">Руководство, диагностика, сообщить о проблеме</string>
+    <string name="cfgg_g11_det">Дополнения и технические инструменты</string>
+    <string name="cfgg_cartoes">Карточки главного экрана · включено %1$d из %2$d</string>
+</resources>

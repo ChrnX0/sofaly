@@ -351,7 +351,7 @@ internal fun ConfigLauncherActivity.abrirPorta(p: Int, aba: Int? = null) {
     mostrarAba(alvo)
     mostrarAbasDoUso()
     itensMenu.forEachIndexed { j, t -> pintarItemMenu(t, foco = false, escolhido = j == abaAtual) }
-    conteudo.post { (primeiroFocavel(conteudo) ?: itensMenu[abaAtual]).requestFocus() }
+    conteudo.post { (primeiroFocavel(conteudo) ?: itemDoMenu(abaAtual))?.requestFocus() }
 }
 
 /** A busca aberta pela pílula das portas: o menu mostra só "Buscar" e o foco vai para a caixa. */
@@ -373,6 +373,11 @@ internal fun ConfigLauncherActivity.mostrarDicaDasPortas() {
 
 /** Menu da esquerda com a porta aberta: só as abas dela (ou só "Buscar", na busca). */
 internal fun ConfigLauncherActivity.menuDaPorta() {
+    if (modoGrupos) {   // modo dos grupos: as abas ficam escondidas, o menu é "Buscar" + os 11 grupos
+        itemBusca?.visibility = View.VISIBLE
+        itensMenu.forEach { it.visibility = View.GONE }
+        return
+    }
     val uso = UsoTv.atual(this)
     val naBusca = abaMontada == BUSCA
     val porta = PortasConfig.PORTAS[PortasConfig.daAba(abaAtual)]
