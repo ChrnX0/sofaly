@@ -811,6 +811,10 @@
     <string name="st_formatando">Wird formatiert… das kann einige Minuten dauern.</string>
     <string name="st_pronto">Fertig.</string>
     <string name="st_falhou">Hat nicht geklappt: %1$s</string>
+    <string name="st_f_sem_espaco">nicht genug freier Speicherplatz</string>
+    <string name="st_f_ilegivel">einige Ordner konnten nicht gelesen werden</string>
+    <string name="st_f_medir">die Geschwindigkeit konnte nicht gemessen werden</string>
+    <string name="st_f_generico">unerwarteter Fehler (Details im Protokoll)</string>
     <string name="st_depois">Wähle jetzt, welche Apps auf den USB-Stick kommen.</string>
     <string name="st_pin">Panel-PIN, um den USB-Stick zu ändern</string>
     <string name="st_copiar_titulo">Vorher Inhalt kopieren? (%1$s)</string>

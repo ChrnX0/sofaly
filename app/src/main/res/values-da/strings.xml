@@ -850,6 +850,10 @@
     <string name="st_formatando">Formaterer… det kan tage et par minutter.</string>
     <string name="st_pronto">Færdig.</string>
     <string name="st_falhou">Det virkede ikke: %1$s</string>
+    <string name="st_f_sem_espaco">ikke nok ledig plads</string>
+    <string name="st_f_ilegivel">nogle mapper kunne ikke læses</string>
+    <string name="st_f_medir">hastigheden kunne ikke måles</string>
+    <string name="st_f_generico">uventet fejl (detaljer i loggen)</string>
     <string name="st_depois">Vælg nu, hvilke apps der skal på USB-drevet.</string>
     <string name="st_pin">Panelets PIN-kode for at ændre USB-drevet</string>
     <string name="st_copiar_titulo">Kopiere det, der er på det, først? (%1$s)</string>

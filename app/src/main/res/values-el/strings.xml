@@ -850,6 +850,10 @@
     <string name="st_formatando">Διαμόρφωση… μπορεί να πάρει λίγα λεπτά.</string>
     <string name="st_pronto">Έγινε.</string>
     <string name="st_falhou">Δεν πέτυχε: %1$s</string>
+    <string name="st_f_sem_espaco">δεν υπάρχει αρκετός ελεύθερος χώρος</string>
+    <string name="st_f_ilegivel">ορισμένοι φάκελοι δεν διαβάστηκαν</string>
+    <string name="st_f_medir">δεν μετρήθηκε η ταχύτητα</string>
+    <string name="st_f_generico">απροσδόκητο σφάλμα (λεπτομέρειες στο αρχείο καταγραφής)</string>
     <string name="st_depois">Τώρα επιλέξτε ποιες εφαρμογές πάνε στο USB στικ.</string>
     <string name="st_pin">PIN του πίνακα για αλλαγή του USB στικ</string>
     <string name="st_copiar_titulo">Αντιγραφή του περιεχομένου πρώτα; (%1$s)</string>

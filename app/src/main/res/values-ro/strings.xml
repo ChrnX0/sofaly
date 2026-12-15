@@ -853,6 +853,10 @@
     <string name="st_formatando">Se formatează… poate dura câteva minute.</string>
     <string name="st_pronto">Gata.</string>
     <string name="st_falhou">Nu a funcționat: %1$s</string>
+    <string name="st_f_sem_espaco">spațiu liber insuficient</string>
+    <string name="st_f_ilegivel">unele foldere nu au putut fi citite</string>
+    <string name="st_f_medir">viteza nu a putut fi măsurată</string>
+    <string name="st_f_generico">eroare neașteptată (detalii în jurnal)</string>
     <string name="st_depois">Acum alegeți ce aplicații merg pe stickul USB.</string>
     <string name="st_pin">PIN-ul panoului pentru a schimba stickul USB</string>
     <string name="st_copiar_titulo">Copiați mai întâi ce conține? (%1$s)</string>

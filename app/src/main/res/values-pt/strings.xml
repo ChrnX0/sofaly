@@ -855,6 +855,10 @@
     <string name="st_formatando">Formatando… pode levar alguns minutos.</string>
     <string name="st_pronto">Pronto.</string>
     <string name="st_falhou">Não deu certo: %1$s</string>
+    <string name="st_f_sem_espaco">não há espaço livre suficiente</string>
+    <string name="st_f_ilegivel">algumas pastas não puderam ser lidas</string>
+    <string name="st_f_medir">não deu para medir a velocidade</string>
+    <string name="st_f_generico">erro inesperado (detalhes no registro)</string>
     <string name="st_depois">Agora escolha quais apps vão para o pendrive.</string>
     <string name="st_pin">PIN do painel para mexer no pendrive</string>
     <string name="st_copiar_titulo">Copiar o que tem nele antes? (%1$s)</string>

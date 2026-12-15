@@ -808,6 +808,10 @@
     <string name="st_formatando">Memformat… bisa beberapa menit.</string>
     <string name="st_pronto">Selesai.</string>
     <string name="st_falhou">Gagal: %1$s</string>
+    <string name="st_f_sem_espaco">ruang kosong tidak cukup</string>
+    <string name="st_f_ilegivel">beberapa folder tidak dapat dibaca</string>
+    <string name="st_f_medir">kecepatan tidak dapat diukur</string>
+    <string name="st_f_generico">kesalahan tak terduga (detail ada di log)</string>
     <string name="st_depois">Sekarang pilih aplikasi yang dipindah ke flashdisk.</string>
     <string name="st_pin">PIN panel untuk mengubah flashdisk</string>
     <string name="st_copiar_titulo">Salin isinya dulu? (%1$s)</string>

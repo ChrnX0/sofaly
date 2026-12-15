@@ -811,6 +811,10 @@
     <string name="st_formatando">फ़ॉर्मैट हो रहा है… कुछ मिनट लग सकते हैं।</string>
     <string name="st_pronto">हो गया।</string>
     <string name="st_falhou">नहीं हुआ: %1$s</string>
+    <string name="st_f_sem_espaco">पर्याप्त खाली जगह नहीं है</string>
+    <string name="st_f_ilegivel">कुछ फ़ोल्डर पढ़े नहीं जा सके</string>
+    <string name="st_f_medir">गति नहीं मापी जा सकी</string>
+    <string name="st_f_generico">अप्रत्याशित त्रुटि (विवरण लॉग में)</string>
     <string name="st_depois">अब चुनें कि कौन से ऐप्स USB ड्राइव पर जाएं।</string>
     <string name="st_pin">USB ड्राइव बदलने के लिए पैनल PIN</string>
     <string name="st_copiar_titulo">पहले इसका डेटा कॉपी करें? (%1$s)</string>

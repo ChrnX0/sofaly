@@ -823,6 +823,10 @@
     <string name="st_formatando">جارٍ التهيئة… قد يستغرق بضع دقائق.</string>
     <string name="st_pronto">تم.</string>
     <string name="st_falhou">لم ينجح: %1$s</string>
+    <string name="st_f_sem_espaco">لا توجد مساحة فارغة كافية</string>
+    <string name="st_f_ilegivel">تعذرت قراءة بعض المجلدات</string>
+    <string name="st_f_medir">تعذر قياس السرعة</string>
+    <string name="st_f_generico">خطأ غير متوقع (التفاصيل في السجل)</string>
     <string name="st_depois">اختر الآن التطبيقات التي ستنتقل إلى ذاكرة USB.</string>
     <string name="st_pin">رمز PIN للوحة لتغيير ذاكرة USB</string>
     <string name="st_copiar_titulo">نسخ ما عليها أولًا؟ (%1$s)</string>

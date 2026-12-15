@@ -817,6 +817,10 @@
     <string name="st_formatando">Форматирование… это может занять несколько минут.</string>
     <string name="st_pronto">Готово.</string>
     <string name="st_falhou">Не получилось: %1$s</string>
+    <string name="st_f_sem_espaco">недостаточно свободного места</string>
+    <string name="st_f_ilegivel">не удалось прочитать некоторые папки</string>
+    <string name="st_f_medir">не удалось измерить скорость</string>
+    <string name="st_f_generico">непредвиденная ошибка (подробности в журнале)</string>
     <string name="st_depois">Теперь выберите, какие приложения перенести на флешку.</string>
     <string name="st_pin">PIN панели для изменения флешки</string>
     <string name="st_copiar_titulo">Сначала скопировать содержимое? (%1$s)</string>

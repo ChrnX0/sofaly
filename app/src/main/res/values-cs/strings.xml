@@ -853,6 +853,10 @@
     <string name="st_formatando">Formátuje se… může to trvat několik minut.</string>
     <string name="st_pronto">Hotovo.</string>
     <string name="st_falhou">Nepovedlo se: %1$s</string>
+    <string name="st_f_sem_espaco">není dost volného místa</string>
+    <string name="st_f_ilegivel">některé složky nešlo přečíst</string>
+    <string name="st_f_medir">rychlost se nepodařilo změřit</string>
+    <string name="st_f_generico">neočekávaná chyba (podrobnosti v protokolu)</string>
     <string name="st_depois">Nyní vyberte, které aplikace půjdou na USB disk.</string>
     <string name="st_pin">PIN panelu pro změnu USB disku</string>
     <string name="st_copiar_titulo">Nejprve zkopírovat jeho obsah? (%1$s)</string>

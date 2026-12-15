@@ -808,6 +808,10 @@
     <string name="st_formatando">フォーマット中… 数分かかることがあります。</string>
     <string name="st_pronto">完了しました。</string>
     <string name="st_falhou">できませんでした: %1$s</string>
+    <string name="st_f_sem_espaco">空き容量が足りません</string>
+    <string name="st_f_ilegivel">読み取れないフォルダがありました</string>
+    <string name="st_f_medir">速度を測定できませんでした</string>
+    <string name="st_f_generico">予期しないエラー（詳細はログ）</string>
     <string name="st_depois">USB メモリに移すアプリを選んでください。</string>
     <string name="st_pin">USB メモリを変更するためのパネル PIN</string>
     <string name="st_copiar_titulo">先に中身をコピーしますか？（%1$s）</string>

@@ -850,6 +850,10 @@
     <string name="st_formatando">Đang định dạng… có thể mất vài phút.</string>
     <string name="st_pronto">Xong.</string>
     <string name="st_falhou">Không thành công: %1$s</string>
+    <string name="st_f_sem_espaco">không đủ dung lượng trống</string>
+    <string name="st_f_ilegivel">không đọc được một số thư mục</string>
+    <string name="st_f_medir">không đo được tốc độ</string>
+    <string name="st_f_generico">lỗi không mong muốn (chi tiết trong nhật ký)</string>
     <string name="st_depois">Bây giờ hãy chọn ứng dụng nào chuyển sang ổ USB.</string>
     <string name="st_pin">PIN bảng điều khiển để thay đổi ổ USB</string>
     <string name="st_copiar_titulo">Sao chép dữ liệu trên ổ trước? (%1$s)</string>

@@ -850,6 +850,10 @@
     <string name="st_formatando">Formatteren… dit kan enkele minuten duren.</string>
     <string name="st_pronto">Klaar.</string>
     <string name="st_falhou">Het lukte niet: %1$s</string>
+    <string name="st_f_sem_espaco">niet genoeg vrije ruimte</string>
+    <string name="st_f_ilegivel">sommige mappen konden niet worden gelezen</string>
+    <string name="st_f_medir">de snelheid kon niet worden gemeten</string>
+    <string name="st_f_generico">onverwachte fout (details in het logboek)</string>
     <string name="st_depois">Kies nu welke apps naar de usb-stick gaan.</string>
     <string name="st_pin">Pincode van het paneel om de usb-stick te wijzigen</string>
     <string name="st_copiar_titulo">Eerst kopiëren wat erop staat? (%1$s)</string>

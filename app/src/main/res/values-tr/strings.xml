@@ -811,6 +811,10 @@
     <string name="st_formatando">Biçimlendiriliyor… birkaç dakika sürebilir.</string>
     <string name="st_pronto">Tamam.</string>
     <string name="st_falhou">Olmadı: %1$s</string>
+    <string name="st_f_sem_espaco">yeterli boş alan yok</string>
+    <string name="st_f_ilegivel">bazı klasörler okunamadı</string>
+    <string name="st_f_medir">hız ölçülemedi</string>
+    <string name="st_f_generico">beklenmeyen hata (ayrıntılar günlükte)</string>
     <string name="st_depois">Şimdi hangi uygulamaların USB belleğe gideceğini seçin.</string>
     <string name="st_pin">USB belleği değiştirmek için panel PIN\'i</string>
     <string name="st_copiar_titulo">Önce içindekiler kopyalansın mı? (%1$s)</string>

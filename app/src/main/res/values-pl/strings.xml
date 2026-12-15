@@ -817,6 +817,10 @@
     <string name="st_formatando">Formatowanie… może potrwać kilka minut.</string>
     <string name="st_pronto">Gotowe.</string>
     <string name="st_falhou">Nie udało się: %1$s</string>
+    <string name="st_f_sem_espaco">za mało wolnego miejsca</string>
+    <string name="st_f_ilegivel">nie udało się odczytać niektórych folderów</string>
+    <string name="st_f_medir">nie udało się zmierzyć prędkości</string>
+    <string name="st_f_generico">nieoczekiwany błąd (szczegóły w dzienniku)</string>
     <string name="st_depois">Teraz wybierz aplikacje, które trafią na pendrive.</string>
     <string name="st_pin">PIN panelu do zmiany pendrive\'a</string>
     <string name="st_copiar_titulo">Najpierw skopiować zawartość? (%1$s)</string>
