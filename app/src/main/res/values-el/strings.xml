@@ -290,7 +290,7 @@
     <string name="som_rampa2">Δυναμώνει σε 2 λεπ.</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (λήφθηκαν %2$.0f MB σε %3$.1f δ.)</string>
-    <string name="vel_falhou">Η δοκιμή απέτυχε (χωρίς internet ή ο διακομιστής εκτός λειτουργίας)</string>
+    <string name="vel_falhou">Η δοκιμή ταχύτητας δεν ολοκληρώθηκε. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  τρέχον"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">δεν ελέγχθηκε ακόμα</string>
     <string name="atu_android9">χρειάζεται Android 9 ή νεότερο</string>
     <string name="atu_ocupado">ήδη σε έλεγχο</string>
-    <string name="atu_erro">σφάλμα: %1$s %2$s</string>
+    <string name="atu_erro">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις: %1$s</string>
     <string name="atu_em_dia">ενημερωμένο (εγκατεστημένη %1$d, τελευταία %2$d)</string>
     <string name="atu_sem_tag">Το τελευταίο Release δεν έχει έκδοση στην ετικέτα του</string>
     <string name="atu_sem_apk">Release %1$d χωρίς αρχείο εφαρμογής ή κωδικό επαλήθευσης</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">η έκδοση άλλαξε από τον τελευταίο έλεγχο</string>
     <string name="atu_instalando">εγκατάσταση %1$d (εγκατεστημένη %2$d)</string>
     <string name="atu_ok">ενημερώθηκε</string>
-    <string name="atu_falhou">η εγκατάσταση απέτυχε (%1$d): %2$s</string>
+    <string name="atu_falhou">Η ενημέρωση δεν εγκαταστάθηκε (κωδικός %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Η έκδοση %2$s απέτυχε να εγκατασταθεί %1$d φορές, οπότε το Sofaly θα περιμένει νεότερη.</string>
     <string name="atu_ruim">η έκδοση %1$d κατέρρευσε σε αυτή την τηλεόραση αμέσως μετά την εγκατάσταση: δεν θα εγκατασταθεί ξανά</string>
     <string name="atu_segurada">η έκδοση %1$d είναι σε αναμονή (προβλήματα σε άλλες τηλεοράσεις): περιμένω την επόμενη</string>
     <string name="atu_sem_espaco">δεν υπάρχει αρκετός χώρος για την εγκατάσταση της %1$d: χρειάζεται %2$s ελεύθερα, υπάρχουν %3$s</string>
@@ -710,7 +711,7 @@
     <string name="legenda_acertada">Υπότιτλοι συγχρονισμένοι με την ομιλία · %1$s</string>
     <string name="legenda_pronta">Οι υπότιτλοι είναι έτοιμοι</string>
     <string name="legenda_nenhuma">Δεν υπάρχουν υπότιτλοι στη γλώσσα της τηλεόρασης για αυτό το βίντεο</string>
-    <string name="legenda_erro">Δεν ήταν δυνατή η αναζήτηση υποτίτλων</string>
+    <string name="legenda_erro">Δεν ήταν δυνατή η αναζήτηση υποτίτλων. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="legenda_invalida">Το αρχείο που κατέβηκε δεν είναι υπότιτλος</string>
     <string name="legenda_sem_conta">Προσθέστε το κλειδί OpenSubtitles στις Ρυθμίσεις › TV και ταινίες › Ταινίες και σειρές</string>
     <string name="legenda_escolher">Υπότιτλοι για \"%1$s\"</string>

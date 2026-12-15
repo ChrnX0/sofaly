@@ -13,7 +13,7 @@
     <string name="bkn_senha_curta">The password needs 12 to 128 characters.</string>
     <string name="bkn_senha_diferente">The two passwords did not match.</string>
     <string name="bkn_senha_gravada">Password saved. Keep it somewhere safe.</string>
-    <string name="bkn_senha_erro">Could not save the password.</string>
+    <string name="bkn_senha_erro">Could not save the password. Try again.</string>
     <string name="bkn_horario">Time</string>
     <string name="bkn_extra">Extra copy</string>
     <string name="bkn_destino_tv">TV only</string>

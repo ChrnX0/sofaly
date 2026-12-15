@@ -290,7 +290,7 @@
     <string name="som_rampa2">Stiger under 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbit/s (laddade ner %2$.0f MB på %3$.1f s)</string>
-    <string name="vel_falhou">Testet misslyckades (inget internet eller servern nere)</string>
+    <string name="vel_falhou">Hastighetstestet blev inte klart. Kontrollera internet och försök igen.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  aktuell"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">inte kontrollerat än</string>
     <string name="atu_android9">kräver Android 9 eller nyare</string>
     <string name="atu_ocupado">kontrollerar redan</string>
-    <string name="atu_erro">fel: %1$s %2$s</string>
+    <string name="atu_erro">Det gick inte att söka efter uppdateringar: %1$s</string>
     <string name="atu_em_dia">uppdaterad (installerad %1$d, senaste %2$d)</string>
     <string name="atu_sem_tag">Den senaste Release saknar version i taggen</string>
     <string name="atu_sem_apk">Release %1$d utan appfil eller kontrollkod</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">versionen har ändrats sedan senaste kontrollen</string>
     <string name="atu_instalando">installerar %1$d (installerad %2$d)</string>
     <string name="atu_ok">uppdaterad</string>
-    <string name="atu_falhou">installationen misslyckades (%1$d): %2$s</string>
+    <string name="atu_falhou">Uppdateringen installerades inte (kod %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Version %2$s gick inte att installera %1$d gånger, så Sofaly väntar på en nyare.</string>
     <string name="atu_ruim">version %1$d kraschade på den här tv:n direkt efter installationen: installeras inte igen</string>
     <string name="atu_segurada">version %1$d hålls tillbaka (problem på andra tv-apparater): väntar på nästa</string>
     <string name="atu_sem_espaco">inte nog med utrymme för att installera %1$d: behöver %2$s ledigt, har %3$s</string>
@@ -710,7 +711,7 @@
     <string name="legenda_acertada">Undertexterna synkade med talet · %1$s</string>
     <string name="legenda_pronta">Undertexterna är klara</string>
     <string name="legenda_nenhuma">Inga undertexter på tv:ns språk för den här videon</string>
-    <string name="legenda_erro">Kunde inte söka efter undertexter</string>
+    <string name="legenda_erro">Det gick inte att söka efter undertexter. Kontrollera internet och försök igen.</string>
     <string name="legenda_invalida">Den nedladdade filen är inte en undertext</string>
     <string name="legenda_sem_conta">Lägg till din OpenSubtitles-nyckel i Inställningar › Tv och filmer › Filmer och serier</string>
     <string name="legenda_escolher">Undertexter för \"%1$s\"</string>

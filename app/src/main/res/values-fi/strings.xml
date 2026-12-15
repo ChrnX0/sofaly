@@ -290,7 +290,7 @@
     <string name="som_rampa2">Voimistuu 2 minuutissa</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (ladattiin %2$.0f Mt %3$.1f sekunnissa)</string>
-    <string name="vel_falhou">Testi epäonnistui (ei internetiä tai palvelin alhaalla)</string>
+    <string name="vel_falhou">Nopeustesti ei valmistunut. Tarkista internetyhteys ja yritä uudelleen.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  nykyinen"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">ei vielä tarkistettu</string>
     <string name="atu_android9">vaatii Android 9:n tai uudemman</string>
     <string name="atu_ocupado">tarkistetaan jo</string>
-    <string name="atu_erro">virhe: %1$s %2$s</string>
+    <string name="atu_erro">Päivitysten haku epäonnistui: %1$s</string>
     <string name="atu_em_dia">ajan tasalla (asennettu %1$d, uusin %2$d)</string>
     <string name="atu_sem_tag">Uusimman Releasen tagissa ei ole versiota</string>
     <string name="atu_sem_apk">Release %1$d ilman sovellustiedostoa tai tarkistuskoodia</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">versio muuttui viime tarkistuksen jälkeen</string>
     <string name="atu_instalando">asennetaan %1$d (asennettu %2$d)</string>
     <string name="atu_ok">päivitetty</string>
-    <string name="atu_falhou">asennus epäonnistui (%1$d): %2$s</string>
+    <string name="atu_falhou">Päivitystä ei asennettu (koodi %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Version %2$s asennus epäonnistui %1$d kertaa, joten Sofaly odottaa uudempaa.</string>
     <string name="atu_ruim">versio %1$d kaatui tällä TV:llä heti asennuksen jälkeen: sitä ei asenneta uudelleen</string>
     <string name="atu_segurada">versio %1$d on pidätetty (ongelmia muissa televisioissa): odotan seuraavaa</string>
     <string name="atu_sem_espaco">tila ei riitä version %1$d asentamiseen: tarvitaan %2$s vapaata, on %3$s</string>
@@ -710,7 +711,7 @@
     <string name="legenda_acertada">Tekstitys sovitettu puheeseen · %1$s</string>
     <string name="legenda_pronta">Tekstitys valmis</string>
     <string name="legenda_nenhuma">Tälle videolle ei ole tekstitystä TV:n kielellä</string>
-    <string name="legenda_erro">Tekstitysten haku epäonnistui</string>
+    <string name="legenda_erro">Tekstitysten haku epäonnistui. Tarkista internetyhteys ja yritä uudelleen.</string>
     <string name="legenda_invalida">Ladattu tiedosto ei ole tekstitys</string>
     <string name="legenda_sem_conta">Lisää OpenSubtitles-avaimesi kohdassa Asetukset › TV ja elokuvat › Elokuvat ja sarjat</string>
     <string name="legenda_escolher">Tekstitys: ”%1$s”</string>

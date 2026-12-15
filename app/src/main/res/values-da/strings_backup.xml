@@ -13,7 +13,7 @@
     <string name="bkn_senha_curta">Adgangskoden skal have 12 til 128 tegn.</string>
     <string name="bkn_senha_diferente">De to adgangskoder stemte ikke overens.</string>
     <string name="bkn_senha_gravada">Adgangskoden er gemt. Opbevar den et sikkert sted.</string>
-    <string name="bkn_senha_erro">Kunne ikke gemme adgangskoden.</string>
+    <string name="bkn_senha_erro">Kunne ikke gemme adgangskoden. Prøv igen.</string>
     <string name="bkn_horario">Tidspunkt</string>
     <string name="bkn_extra">Ekstra kopi</string>
     <string name="bkn_destino_tv">Kun tv\'et</string>

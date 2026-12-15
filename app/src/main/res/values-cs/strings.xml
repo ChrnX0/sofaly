@@ -290,7 +290,7 @@
     <string name="som_rampa2">Zesiluje 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mb/s (staženo %2$.0f MB za %3$.1f s)</string>
-    <string name="vel_falhou">Test selhal (žádný internet nebo nefunkční server)</string>
+    <string name="vel_falhou">Test rychlosti se nedokončil. Zkontrolujte internet a zkuste to znovu.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  aktuální"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">zatím nezkontrolováno</string>
     <string name="atu_android9">vyžaduje Android 9 nebo novější</string>
     <string name="atu_ocupado">už se kontroluje</string>
-    <string name="atu_erro">chyba: %1$s %2$s</string>
+    <string name="atu_erro">Aktualizace se nepodařilo vyhledat: %1$s</string>
     <string name="atu_em_dia">aktuální (nainstalováno %1$d, nejnovější %2$d)</string>
     <string name="atu_sem_tag">Nejnovější Release nemá ve značce verzi</string>
     <string name="atu_sem_apk">Release %1$d bez souboru aplikace nebo kontrolního kódu</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">verze se od poslední kontroly změnila</string>
     <string name="atu_instalando">instaluje se %1$d (nainstalováno %2$d)</string>
     <string name="atu_ok">aktualizováno</string>
-    <string name="atu_falhou">instalace selhala (%1$d): %2$s</string>
+    <string name="atu_falhou">Aktualizace se nenainstalovala (kód %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Verzi %2$s se nepodařilo nainstalovat %1$dkrát, proto Sofaly počká na novější.</string>
     <string name="atu_ruim">verze %1$d na tomto televizoru spadla hned po instalaci: znovu se nenainstaluje</string>
     <string name="atu_segurada">verze %1$d je pozastavena (problémy na jiných televizích): čekám na další</string>
     <string name="atu_sem_espaco">nedostatek místa pro instalaci %1$d: potřebuje %2$s volného, je %3$s</string>
@@ -713,7 +714,7 @@
     <string name="legenda_acertada">Titulky sladěné s řečí · %1$s</string>
     <string name="legenda_pronta">Titulky připraveny</string>
     <string name="legenda_nenhuma">Pro toto video nejsou titulky v jazyce televizoru</string>
-    <string name="legenda_erro">Titulky se nepodařilo vyhledat</string>
+    <string name="legenda_erro">Titulky se nepodařilo vyhledat. Zkontrolujte internet a zkuste to znovu.</string>
     <string name="legenda_invalida">Stažený soubor nejsou titulky</string>
     <string name="legenda_sem_conta">Přidejte svůj klíč OpenSubtitles v Nastavení › TV a filmy › Filmy a seriály</string>
     <string name="legenda_escolher">Titulky pro \"%1$s\"</string>

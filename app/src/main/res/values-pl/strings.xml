@@ -242,7 +242,7 @@
     <string name="som_rampa1">Narasta przez 1½ min</string>
     <string name="som_rampa2">Narasta przez 2 min</string>
     <string name="vel_resultado">Internet: %1$.0f Mb/s (pobrano %2$.0f MB w %3$.1f s)</string>
-    <string name="vel_falhou">Test nieudany (brak internetu lub serwer niedostępny)</string>
+    <string name="vel_falhou">Test szybkości nie zakończył się. Sprawdź internet i spróbuj ponownie.</string>
     <string name="esc_atual">"  ·  bieżący"</string>
     <string name="esc_botao">Przycisk %1$s otwiera:</string>
     <string name="fd_nascer">wschód %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">jeszcze nie sprawdzono</string>
     <string name="atu_android9">wymaga Androida 9 lub nowszego</string>
     <string name="atu_ocupado">sprawdzanie już trwa</string>
-    <string name="atu_erro">błąd: %1$s %2$s</string>
+    <string name="atu_erro">Nie udało się sprawdzić aktualizacji: %1$s</string>
     <string name="atu_em_dia">aktualna (zainstalowana %1$d, najnowsza %2$d)</string>
     <string name="atu_sem_tag">Najnowsze wydanie nie ma wersji w tagu</string>
     <string name="atu_sem_apk">Release %1$d bez pliku aplikacji lub kodu weryfikacyjnego</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">wersja zmieniła się od ostatniego sprawdzenia</string>
     <string name="atu_instalando">instalowanie %1$d (zainstalowana %2$d)</string>
     <string name="atu_ok">zaktualizowano</string>
-    <string name="atu_falhou">instalacja nieudana (%1$d): %2$s</string>
+    <string name="atu_falhou">Aktualizacja nie została zainstalowana (kod %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Wersja %2$s nie zainstalowała się %1$d razy, więc Sofaly poczeka na nowszą.</string>
     <string name="atu_ruim">wersja %1$d uległa awarii na tym telewizorze tuż po instalacji: nie zostanie zainstalowana ponownie</string>
     <string name="atu_segurada">wersja %1$d jest wstrzymana (problemy na innych telewizorach): czekam na następną</string>
     <string name="atu_sem_espaco">za mało miejsca, aby zainstalować %1$d: potrzeba %2$s wolnego, jest %3$s</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">Napisy dopasowane do mowy · %1$s</string>
     <string name="legenda_pronta">Napisy gotowe</string>
     <string name="legenda_nenhuma">Brak napisów w języku telewizora dla tego wideo</string>
-    <string name="legenda_erro">Nie udało się wyszukać napisów</string>
+    <string name="legenda_erro">Nie udało się wyszukać napisów. Sprawdź internet i spróbuj ponownie.</string>
     <string name="legenda_invalida">Pobrany plik nie jest napisami</string>
     <string name="legenda_sem_conta">Dodaj klucz OpenSubtitles w Ustawienia › TV i filmy › Filmy i seriale</string>
     <string name="legenda_escolher">Napisy do „%1$s”</string>

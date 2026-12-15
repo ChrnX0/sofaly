@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">글꼴</string>
     <string name="fc_baixando">다운로드 중…</string>
-    <string name="fc_falhou">다운로드하지 못했습니다. 인터넷을 확인하세요</string>
+    <string name="fc_falhou">다운로드하지 못했습니다. 인터넷을 확인하고 다시 시도하세요.</string>
     <string name="ck_formato">시간 형식</string>
     <string name="ck_auto">자동</string>
     <string name="ck_24">24시간 (15:40)</string>

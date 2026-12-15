@@ -242,7 +242,7 @@
     <string name="som_rampa1">1.5분에 걸쳐 커짐</string>
     <string name="som_rampa2">2분에 걸쳐 커짐</string>
     <string name="vel_resultado">인터넷: %1$.0f Mbps(%3$.1f초 동안 %2$.0f MB 다운로드)</string>
-    <string name="vel_falhou">테스트 실패(인터넷 없음 또는 서버 장애)</string>
+    <string name="vel_falhou">속도 테스트가 끝나지 않았습니다. 인터넷을 확인하고 다시 시도하세요.</string>
     <string name="esc_atual">"  ·  현재"</string>
     <string name="esc_botao">%1$s 버튼으로 열기:</string>
     <string name="fd_nascer">일출 %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">아직 확인 안 함</string>
     <string name="atu_android9">Android 9 이상 필요</string>
     <string name="atu_ocupado">이미 확인 중</string>
-    <string name="atu_erro">오류: %1$s %2$s</string>
+    <string name="atu_erro">업데이트를 확인하지 못했습니다: %1$s</string>
     <string name="atu_em_dia">최신 상태(설치됨 %1$d, 최신 %2$d)</string>
     <string name="atu_sem_tag">최신 릴리스의 태그에 버전이 없음</string>
     <string name="atu_sem_apk">앱 파일 또는 확인 코드가 없는 Release %1$d</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">마지막 확인 이후 버전이 바뀜</string>
     <string name="atu_instalando">%1$d 설치 중(설치됨 %2$d)</string>
     <string name="atu_ok">업데이트됨</string>
-    <string name="atu_falhou">설치 실패(%1$d): %2$s</string>
+    <string name="atu_falhou">업데이트가 설치되지 않았습니다(코드 %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">버전 %2$s 설치가 %1$d번 실패해서 Sofaly가 더 새로운 버전을 기다립니다.</string>
     <string name="atu_ruim">버전 %1$d이(가) 설치 직후 이 TV에서 비정상 종료됨: 다시 설치하지 않음</string>
     <string name="atu_segurada">버전 %1$d은(는) 보류 중입니다(다른 TV에서 문제 발생): 다음 버전을 기다립니다</string>
     <string name="atu_sem_espaco">%1$d 설치 공간 부족: %2$s 필요, 남은 공간 %3$s</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">자막을 대사에 맞췄어요 · %1$s</string>
     <string name="legenda_pronta">자막 준비됨</string>
     <string name="legenda_nenhuma">이 동영상에는 TV 언어 자막이 없습니다</string>
-    <string name="legenda_erro">자막을 검색할 수 없습니다</string>
+    <string name="legenda_erro">자막을 검색하지 못했습니다. 인터넷을 확인하고 다시 시도하세요.</string>
     <string name="legenda_invalida">다운로드한 파일은 자막이 아닙니다</string>
     <string name="legenda_sem_conta">설정 › TV 및 영화 › 영화 및 시리즈에서 OpenSubtitles 키를 추가하세요</string>
     <string name="legenda_escolher">‘%1$s’ 자막</string>

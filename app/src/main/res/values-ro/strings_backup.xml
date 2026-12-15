@@ -13,7 +13,7 @@
     <string name="bkn_senha_curta">Parola trebuie să aibă între 12 și 128 de caractere.</string>
     <string name="bkn_senha_diferente">Cele două parole nu s-au potrivit.</string>
     <string name="bkn_senha_gravada">Parolă salvată. Păstrați-o undeva sigur.</string>
-    <string name="bkn_senha_erro">Nu s-a putut salva parola.</string>
+    <string name="bkn_senha_erro">Nu s-a putut salva parola. Încearcă din nou.</string>
     <string name="bkn_horario">Ora</string>
     <string name="bkn_extra">Copie suplimentară</string>
     <string name="bkn_destino_tv">Doar TV-ul</string>

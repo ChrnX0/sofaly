@@ -290,7 +290,7 @@
     <string name="som_rampa2">Crește în 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (descărcat %2$.0f MB în %3$.1f s)</string>
-    <string name="vel_falhou">Test eșuat (fără internet sau server indisponibil)</string>
+    <string name="vel_falhou">Testul de viteză nu s-a încheiat. Verifică internetul și încearcă din nou.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  curent"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">încă neverificat</string>
     <string name="atu_android9">necesită Android 9 sau mai nou</string>
     <string name="atu_ocupado">se verifică deja</string>
-    <string name="atu_erro">eroare: %1$s %2$s</string>
+    <string name="atu_erro">Nu s-au putut căuta actualizări: %1$s</string>
     <string name="atu_em_dia">la zi (instalată %1$d, cea mai nouă %2$d)</string>
     <string name="atu_sem_tag">Cel mai nou Release nu are versiune în etichetă</string>
     <string name="atu_sem_apk">Release %1$d fără fișierul aplicației sau codul de verificare</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">versiunea s-a schimbat de la ultima verificare</string>
     <string name="atu_instalando">se instalează %1$d (instalată %2$d)</string>
     <string name="atu_ok">actualizat</string>
-    <string name="atu_falhou">instalarea a eșuat (%1$d): %2$s</string>
+    <string name="atu_falhou">Actualizarea nu a fost instalată (cod %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versiunea %2$s nu s-a instalat de %1$d ori, așa că Sofaly așteaptă una mai nouă.</string>
     <string name="atu_ruim">versiunea %1$d s-a blocat pe acest TV imediat după instalare: nu va fi instalată din nou</string>
     <string name="atu_segurada">versiunea %1$d este reținută (probleme pe alte televizoare): aștept următoarea</string>
     <string name="atu_sem_espaco">spațiu insuficient pentru a instala %1$d: necesită %2$s liber, are %3$s</string>
@@ -713,7 +714,7 @@
     <string name="legenda_acertada">Subtitrări sincronizate cu vorbirea · %1$s</string>
     <string name="legenda_pronta">Subtitrările sunt gata</string>
     <string name="legenda_nenhuma">Nicio subtitrare în limba TV-ului pentru acest videoclip</string>
-    <string name="legenda_erro">Nu s-au putut căuta subtitrări</string>
+    <string name="legenda_erro">Nu s-au putut căuta subtitrările. Verifică internetul și încearcă din nou.</string>
     <string name="legenda_invalida">Fișierul descărcat nu este o subtitrare</string>
     <string name="legenda_sem_conta">Adăugați cheia OpenSubtitles în Setări › TV și filme › Filme și seriale</string>
     <string name="legenda_escolher">Subtitrări pentru \"%1$s\"</string>

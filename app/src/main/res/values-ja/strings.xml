@@ -242,7 +242,7 @@
     <string name="som_rampa1">1.5 分かけて大きく</string>
     <string name="som_rampa2">2 分かけて大きく</string>
     <string name="vel_resultado">インターネット: %1$.0f Mbps（%2$.0f MB を %3$.1f 秒でダウンロード）</string>
-    <string name="vel_falhou">測定に失敗しました（インターネットがないか、サーバーが停止中）</string>
+    <string name="vel_falhou">速度テストが完了しませんでした。インターネットを確認して、もう一度お試しください。</string>
     <string name="esc_atual">"  ·  現在"</string>
     <string name="esc_botao">%1$s ボタンで開くもの:</string>
     <string name="fd_nascer">日の出 %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">まだ確認していません</string>
     <string name="atu_android9">Android 9 以降が必要です</string>
     <string name="atu_ocupado">確認中です</string>
-    <string name="atu_erro">エラー: %1$s %2$s</string>
+    <string name="atu_erro">アップデートを確認できませんでした: %1$s</string>
     <string name="atu_em_dia">最新です（インストール済み %1$d、最新 %2$d）</string>
     <string name="atu_sem_tag">最新リリースのタグにバージョンがありません</string>
     <string name="atu_sem_apk">Release %1$d：アプリのファイルまたは検証コードがありません</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">前回の確認からバージョンが変わりました</string>
     <string name="atu_instalando">%1$d をインストール中（インストール済み %2$d）</string>
     <string name="atu_ok">アップデート完了</string>
-    <string name="atu_falhou">インストールに失敗しました（%1$d）: %2$s</string>
+    <string name="atu_falhou">アップデートをインストールできませんでした（コード %1$d）: %2$s</string>
+    <string name="atu_falhou_vezes">バージョン %2$s のインストールが %1$d 回失敗したため、Sofalyは新しいバージョンを待ちます。</string>
     <string name="atu_ruim">バージョン %1$d はインストール直後にこの TV でクラッシュしました。再度インストールしません</string>
     <string name="atu_segurada">バージョン %1$d は保留中です(他のテレビで問題が発生):次を待ちます</string>
     <string name="atu_sem_espaco">%1$d をインストールする空き容量がありません:%2$s 必要、空きは %3$s</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">字幕をせりふに合わせました · %1$s</string>
     <string name="legenda_pronta">字幕の準備ができました</string>
     <string name="legenda_nenhuma">この動画には TV の言語の字幕がありません</string>
-    <string name="legenda_erro">字幕を検索できませんでした</string>
+    <string name="legenda_erro">字幕を検索できませんでした。インターネットを確認して、もう一度お試しください。</string>
     <string name="legenda_invalida">ダウンロードしたファイルは字幕ではありません</string>
     <string name="legenda_sem_conta">設定 › TV と映画 › 映画とシリーズ で OpenSubtitles のキーを追加してください</string>
     <string name="legenda_escolher">「%1$s」の字幕</string>

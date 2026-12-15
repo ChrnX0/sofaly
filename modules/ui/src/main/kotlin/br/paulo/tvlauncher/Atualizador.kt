@@ -162,7 +162,7 @@ object Atualizador {
         Fundo.rodar {
             var erro = false
             val r = try { verificarAgora(app, instalar, soComTelaApagada) }
-                catch (e: Throwable) { erro = true; txt(R.string.atu_erro, ErroClaro.texto(app, e), "").trim() }
+                catch (e: Throwable) { erro = true; txt(R.string.atu_erro, ErroClaro.texto(app, e)) }
                 finally { ocupado.set(false) }   // finally: um Error (falta de memória) deixava "ocupado" até reiniciar
             // Erro (Wi-Fi caiu, 5xx, limite da API): a próxima tentativa é em 30 min, não em 6 h. Na TV que só fica
             // apagada de madrugada, 6 h perdiam o dia.
@@ -198,7 +198,7 @@ object Atualizador {
         // Instalação que já falhou [MAX_FALHAS] vezes com este código (disco cheio, dex): não baixa 12 MB a cada 6 h para
         // falhar de novo. Um Release maior tenta do zero.
         val falhas = if (prefs(app).getLong(FALHOU_CODIGO, 0L) == codigo) prefs(app).getInt(FALHOU_N, 0) else 0
-        if (falhas >= MAX_FALHAS) return txt(R.string.atu_falhou, falhas, "v$codigo")
+        if (falhas >= MAX_FALHAS) return txt(R.string.atu_falhou_vezes, falhas, "v$codigo")
         // Atualização vigiada: um Release maior que a versão que caiu tira a pausa; uma versão que já caiu nesta TV
         // nunca é instalada de novo (nem baixa: não adianta).
         VigiaAtualizacao.aoVerRelease(app, codigo)

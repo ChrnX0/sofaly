@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">字体</string>
     <string name="fc_baixando">正在下载…</string>
-    <string name="fc_falhou">无法下载。请检查网络</string>
+    <string name="fc_falhou">无法下载。请检查网络后重试。</string>
     <string name="ck_formato">时间格式</string>
     <string name="ck_auto">自动</string>
     <string name="ck_24">24 小时 (15:40)</string>

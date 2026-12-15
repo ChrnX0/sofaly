@@ -290,7 +290,7 @@
     <string name="som_rampa2">Наростає за 2 хв</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Інтернет: %1$.0f Мбіт/с (завантажено %2$.0f МБ за %3$.1f с)</string>
-    <string name="vel_falhou">Перевірка не вдалася (немає інтернету або сервер недоступний)</string>
+    <string name="vel_falhou">Тест швидкості не завершився. Перевірте інтернет і повторіть спробу.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  поточний"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">ще не перевірено</string>
     <string name="atu_android9">потрібен Android 9 або новіший</string>
     <string name="atu_ocupado">вже перевіряється</string>
-    <string name="atu_erro">помилка: %1$s %2$s</string>
+    <string name="atu_erro">Не вдалося перевірити оновлення: %1$s</string>
     <string name="atu_em_dia">актуальна (встановлено %1$d, остання %2$d)</string>
     <string name="atu_sem_tag">Останній Release не має версії в тегу</string>
     <string name="atu_sem_apk">Release %1$d без файлу застосунку або коду перевірки</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">версія змінилася після останньої перевірки</string>
     <string name="atu_instalando">встановлюється %1$d (встановлено %2$d)</string>
     <string name="atu_ok">оновлено</string>
-    <string name="atu_falhou">встановлення не вдалося (%1$d): %2$s</string>
+    <string name="atu_falhou">Оновлення не встановлено (код %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Версія %2$s не встановилася %1$d разів, тому Sofaly дочекається новішої.</string>
     <string name="atu_ruim">версія %1$d аварійно завершилася на цьому телевізорі одразу після встановлення: більше не встановлюватиметься</string>
     <string name="atu_segurada">версію %1$d притримано (збої на інших ТВ): чекаю наступну</string>
     <string name="atu_sem_espaco">недостатньо місця для встановлення %1$d: потрібно %2$s вільно, є %3$s</string>
@@ -716,7 +717,7 @@
     <string name="legenda_acertada">Субтитри синхронізовано з мовленням · %1$s</string>
     <string name="legenda_pronta">Субтитри готові</string>
     <string name="legenda_nenhuma">Немає субтитрів мовою телевізора для цього відео</string>
-    <string name="legenda_erro">Не вдалося знайти субтитри</string>
+    <string name="legenda_erro">Не вдалося знайти субтитри. Перевірте інтернет і повторіть спробу.</string>
     <string name="legenda_invalida">Завантажений файл не є субтитрами</string>
     <string name="legenda_sem_conta">Додайте свій ключ OpenSubtitles у Налаштування › ТБ і фільми › Фільми й серіали</string>
     <string name="legenda_escolher">Субтитри для \"%1$s\"</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Phông chữ</string>
     <string name="fc_baixando">đang tải…</string>
-    <string name="fc_falhou">Không tải được. Hãy kiểm tra internet</string>
+    <string name="fc_falhou">Không tải xuống được. Hãy kiểm tra internet và thử lại.</string>
     <string name="ck_formato">Định dạng giờ</string>
     <string name="ck_auto">Tự động</string>
     <string name="ck_24">24 giờ (15:40)</string>

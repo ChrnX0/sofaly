@@ -14,7 +14,7 @@
     <string name="bkn_senha_curta">Le mot de passe doit avoir de 12 à 128 caractères.</string>
     <string name="bkn_senha_diferente">Les deux mots de passe ne correspondent pas.</string>
     <string name="bkn_senha_gravada">Mot de passe enregistré. Gardez-le en lieu sûr.</string>
-    <string name="bkn_senha_erro">Impossible d’enregistrer le mot de passe.</string>
+    <string name="bkn_senha_erro">Impossible d\'enregistrer le mot de passe. Réessayez.</string>
     <string name="bkn_horario">Heure</string>
     <string name="bkn_extra">Copie supplémentaire</string>
     <string name="bkn_destino_tv">TV uniquement</string>

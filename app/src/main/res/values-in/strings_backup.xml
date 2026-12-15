@@ -14,7 +14,7 @@
     <string name="bkn_senha_curta">Kata sandi harus 12 sampai 128 karakter.</string>
     <string name="bkn_senha_diferente">Kedua kata sandi tidak cocok.</string>
     <string name="bkn_senha_gravada">Kata sandi disimpan. Simpan di tempat aman.</string>
-    <string name="bkn_senha_erro">Tidak bisa menyimpan kata sandi.</string>
+    <string name="bkn_senha_erro">Tidak bisa menyimpan kata sandi. Coba lagi.</string>
     <string name="bkn_horario">Jam</string>
     <string name="bkn_extra">Salinan tambahan</string>
     <string name="bkn_destino_tv">Hanya TV</string>

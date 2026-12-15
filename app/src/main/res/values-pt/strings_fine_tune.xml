@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Letra</string>
     <string name="fc_baixando">baixando…</string>
-    <string name="fc_falhou">Não deu para baixar. Confira a internet</string>
+    <string name="fc_falhou">Não deu para baixar. Confira a internet e tente de novo.</string>
     <string name="ck_formato">Formato da hora</string>
     <string name="ck_auto">Automático</string>
     <string name="ck_24">24 h (15:40)</string>

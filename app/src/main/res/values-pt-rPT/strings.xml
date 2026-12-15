@@ -242,7 +242,7 @@
     <string name="som_rampa1">Sobe em 1 min e meio</string>
     <string name="som_rampa2">Sobe em 2 min</string>
     <string name="vel_resultado">Internet: %1$.0f Mbps (transferiu %2$.0f MB em %3$.1f s)</string>
-    <string name="vel_falhou">Teste falhou (sem internet ou servidor fora do ar)</string>
+    <string name="vel_falhou">O teste de velocidade não terminou. Verifique a Internet e tente novamente.</string>
     <string name="esc_atual">"  ·  atual"</string>
     <string name="esc_botao">Botão %1$s abre:</string>
     <string name="fd_nascer">nascer %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">ainda não verificou</string>
     <string name="atu_android9">precisa do Android 9 ou mais novo</string>
     <string name="atu_ocupado">já está a verificar</string>
-    <string name="atu_erro">erro: %1$s %2$s</string>
+    <string name="atu_erro">Não foi possível procurar atualizações: %1$s</string>
     <string name="atu_em_dia">em dia (instalada %1$d, última %2$d)</string>
     <string name="atu_sem_tag">O último Release não tem versão na tag</string>
     <string name="atu_sem_apk">Release %1$d sem o ficheiro da app ou o código de verificação</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">a versão mudou desde a última procura</string>
     <string name="atu_instalando">a instalar %1$d (instalada %2$d)</string>
     <string name="atu_ok">atualizado</string>
-    <string name="atu_falhou">instalação falhou (%1$d): %2$s</string>
+    <string name="atu_falhou">A atualização não foi instalada (código %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">A versão %2$s falhou %1$d vezes na instalação, por isso o Sofaly aguarda uma mais recente.</string>
     <string name="atu_ruim">a versão %1$d caiu nesta TV logo depois de instalar: não instalo de novo</string>
     <string name="atu_segurada">a versão %1$d está retida (deu problemas noutras TVs): espero pela próxima</string>
     <string name="atu_sem_espaco">sem espaço para instalar a %1$d: precisa de %2$s livres, tem %3$s</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">Legendas acertadas pela fala · %1$s</string>
     <string name="legenda_pronta">Legenda pronta</string>
     <string name="legenda_nenhuma">Nenhuma legenda em português para este vídeo</string>
-    <string name="legenda_erro">Não consegui buscar a legenda</string>
+    <string name="legenda_erro">Não foi possível procurar a legenda. Verifique a Internet e tente novamente.</string>
     <string name="legenda_invalida">O ficheiro transferido não é uma legenda</string>
     <string name="legenda_sem_conta">Registe a chave do OpenSubtitles em Definições › TV e filmes › Filmes e séries</string>
     <string name="legenda_escolher">Legendas para \"%1$s\"</string>
