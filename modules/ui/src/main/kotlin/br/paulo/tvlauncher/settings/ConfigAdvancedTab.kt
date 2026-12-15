@@ -231,10 +231,10 @@ internal fun ConfigLauncherActivity.ligarRecurso(r: Recursos.Recurso) {
     }
 }
 
-/** Guarda a leitura da limpeza; se o índice da busca saiu sem ela, ele é refeito na próxima busca. */
+/** Guarda a leitura da limpeza; se o índice da busca saiu sem ela, ele é refeito já, agora com as linhas de cada app. */
 internal fun ConfigLauncherActivity.guardarLimpeza(d: DadosLimpeza) {
     limpezaLida = d
-    if (indiceSemLimpeza) { indiceSemLimpeza = false; indice = null }
+    if (indiceSemLimpeza) { indiceSemLimpeza = false; indice = null; indiceDosAjustes() }
 }
 
 private var lendoLimpeza = false
