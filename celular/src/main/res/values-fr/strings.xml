@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">Vos téléviseurs</string>
     <string name="cel_mandar_para">Envoyer vers quel téléviseur ?</string>
+    <string name="cel_enviar_outra_tv">Envoyer vers un autre téléviseur</string>
     <string name="cel_ler_qr">Lire le code QR du téléviseur</string>
     <string name="cel_vazio">Aucun téléviseur pour l’instant. Sur le téléviseur, ouvrez Paramètres › Maison et accès à distance › Accès à distance › Se connecter avec le téléphone, puis touchez le bouton ci-dessous et visez le code avec l’appareil photo.</string>
     <string name="cel_pareada_segura">%1$s · connexion sécurisée</string>

@@ -2,6 +2,7 @@
 <resources>
     <string name="cel_titulo">Suas TVs</string>
     <string name="cel_mandar_para">Mandar para qual TV?</string>
+    <string name="cel_enviar_outra_tv">Mandar para outra TV</string>
     <string name="cel_ler_qr">Ler o QR da TV</string>
     <string name="cel_vazio">Nenhuma TV ainda. Na TV, abra Configurações › Casa e acesso remoto › Acesso remoto › Entrar pelo celular; depois toque no botão abaixo e aponte a câmera para o código.</string>
     <string name="cel_pareada_segura">%1$s · conexão segura</string>

@@ -2,6 +2,7 @@
 <resources>
     <string name="cel_titulo">Dine fjernsyn</string>
     <string name="cel_mandar_para">Send til hvilket fjernsyn?</string>
+    <string name="cel_enviar_outra_tv">Send til et andet fjernsyn</string>
     <string name="cel_ler_qr">Scan fjernsynets QR-kode</string>
     <string name="cel_vazio">Intet fjernsyn endnu. Åbn Indstillinger › Hjem og fjernadgang › Fjernadgang › Log ind fra din telefon på fjernsynet, tryk derefter på knappen nedenfor og ret kameraet mod koden.</string>
     <string name="cel_pareada_segura">%1$s · sikker forbindelse</string>

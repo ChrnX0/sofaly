@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">As suas TV</string>
     <string name="cel_mandar_para">Enviar para que TV?</string>
+    <string name="cel_enviar_outra_tv">Enviar para outra TV</string>
     <string name="cel_ler_qr">Ler o código QR da TV</string>
     <string name="cel_vazio">Ainda não há TV. Na TV, abra Definições › Casa e acesso remoto › Acesso remoto › Entrar pelo telemóvel; depois toque no botão abaixo e aponte a câmara para o código.</string>
     <string name="cel_pareada_segura">%1$s · ligação segura</string>

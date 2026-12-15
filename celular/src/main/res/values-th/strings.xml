@@ -2,6 +2,7 @@
 <resources>
     <string name="cel_titulo">ทีวีของคุณ</string>
     <string name="cel_mandar_para">ส่งไปที่ทีวีเครื่องไหน</string>
+    <string name="cel_enviar_outra_tv">ส่งไปทีวีเครื่องอื่น</string>
     <string name="cel_ler_qr">สแกนคิวอาร์โค้ดของทีวี</string>
     <string name="cel_vazio">ยังไม่มีทีวี บนทีวีให้เปิด การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › ลงชื่อเข้าใช้จากโทรศัพท์ จากนั้นแตะปุ่มด้านล่างแล้วหันกล้องไปที่โค้ด</string>
     <string name="cel_pareada_segura">%1$s · การเชื่อมต่อที่ปลอดภัย</string>

@@ -2,6 +2,7 @@
 <resources>
     <string name="cel_titulo">Οι τηλεοράσεις σου</string>
     <string name="cel_mandar_para">Αποστολή σε ποια τηλεόραση;</string>
+    <string name="cel_enviar_outra_tv">Αποστολή σε άλλη τηλεόραση</string>
     <string name="cel_ler_qr">Σάρωση του QR code της τηλεόρασης</string>
     <string name="cel_vazio">Καμία τηλεόραση ακόμα. Στην τηλεόραση άνοιξε Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Σύνδεση από το κινητό, μετά πάτα το κουμπί παρακάτω και στόχευσε την κάμερα στον κωδικό.</string>
     <string name="cel_pareada_segura">%1$s · ασφαλής σύνδεση</string>

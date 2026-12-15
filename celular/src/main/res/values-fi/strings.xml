@@ -2,6 +2,7 @@
 <resources>
     <string name="cel_titulo">Televisiosi</string>
     <string name="cel_mandar_para">Mihin televisioon lähetetään?</string>
+    <string name="cel_enviar_outra_tv">Lähetä toiseen televisioon</string>
     <string name="cel_ler_qr">Lue television QR-koodi</string>
     <string name="cel_vazio">Ei vielä televisiota. Avaa televisiossa Asetukset › Koti ja etäkäyttö › Etäkäyttö › Kirjaudu puhelimesta, napauta sitten alla olevaa painiketta ja osoita kamera koodiin.</string>
     <string name="cel_pareada_segura">%1$s · suojattu yhteys</string>

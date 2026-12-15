@@ -2,6 +2,7 @@
 <resources>
     <string name="cel_titulo">Vaše televize</string>
     <string name="cel_mandar_para">Poslat do které televize?</string>
+    <string name="cel_enviar_outra_tv">Poslat do jiné televize</string>
     <string name="cel_ler_qr">Načíst QR kód televize</string>
     <string name="cel_vazio">Zatím žádná televize. V televizi otevřete Nastavení › Domácnost a vzdálený přístup › Vzdálený přístup › Přihlásit se z telefonu, pak klepněte na tlačítko níže a namiřte kameru na kód.</string>
     <string name="cel_pareada_segura">%1$s · zabezpečené připojení</string>

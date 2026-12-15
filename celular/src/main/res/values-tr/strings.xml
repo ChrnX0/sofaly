@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">TV\'leriniz</string>
     <string name="cel_mandar_para">Hangi TV\'ye gönderilsin?</string>
+    <string name="cel_enviar_outra_tv">Başka bir TV\'ye gönder</string>
     <string name="cel_ler_qr">TV\'nin QR kodunu okut</string>
     <string name="cel_vazio">Henüz TV yok. TV\'de Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › Telefondan oturum aç bölümünü açın, ardından aşağıdaki düğmeye dokunup kamerayı koda tutun.</string>
     <string name="cel_pareada_segura">%1$s · güvenli bağlantı</string>
