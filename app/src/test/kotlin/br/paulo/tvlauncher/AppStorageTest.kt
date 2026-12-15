@@ -7,6 +7,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import br.paulo.tvlauncher.backup.StorageFailure.Tipo
 
 class AppStorageTest {
     private val nosso = "tv.sofaly.launcher"
@@ -55,26 +56,25 @@ class AppStorageTest {
 
 class StorageFailureTest {
     private fun c(s: String?) = br.paulo.tvlauncher.backup.StorageFailure.classificar(s)
-    private val T = br.paulo.tvlauncher.backup.StorageFailure.Tipo
 
     @Test fun motivosDoBackendViramCategoria() {
-        assertEquals(T.SEM_SHELL, c("shell"))
-        assertEquals(T.SEM_PENDRIVE, c("sem_adotado"))
-        assertEquals(T.MEDIR, c(br.paulo.tvlauncher.backup.StorageFailure.MEDIR))
-        assertEquals(T.ILEGIVEL, c("sem ler: DCIM, Movies"))
-        assertEquals(T.SEM_ESPACO, c("Failure [MOVE_FAILED_INSUFFICIENT_STORAGE]"))
-        assertEquals(T.SEM_ESPACO, c("write failed: No space left on device"))
+        assertEquals(Tipo.SEM_SHELL, c("shell"))
+        assertEquals(Tipo.SEM_PENDRIVE, c("sem_adotado"))
+        assertEquals(Tipo.MEDIR, c(br.paulo.tvlauncher.backup.StorageFailure.MEDIR))
+        assertEquals(Tipo.ILEGIVEL, c("sem ler: DCIM, Movies"))
+        assertEquals(Tipo.SEM_ESPACO, c("Failure [MOVE_FAILED_INSUFFICIENT_STORAGE]"))
+        assertEquals(Tipo.SEM_ESPACO, c("write failed: No space left on device"))
     }
 
     @Test fun nomeDoAppNaFrenteNaoEscondeOMotivo() {
-        assertEquals(T.SEM_ESPACO, c("RetroArch: Failure [MOVE_FAILED_INSUFFICIENT_STORAGE]"))
-        assertEquals(T.SEM_PENDRIVE, c("Jogo: sem_adotado"))
+        assertEquals(Tipo.SEM_ESPACO, c("RetroArch: Failure [MOVE_FAILED_INSUFFICIENT_STORAGE]"))
+        assertEquals(Tipo.SEM_PENDRIVE, c("Jogo: sem_adotado"))
     }
 
     @Test fun textoDesconhecidoNuncaVazaCru() {
-        assertEquals(T.GENERICO, c("invalid"))
-        assertEquals(T.GENERICO, c("?"))
-        assertEquals(T.GENERICO, c(null))
-        assertEquals(T.GENERICO, c("java.lang.IllegalStateException: boom"))
+        assertEquals(Tipo.GENERICO, c("invalid"))
+        assertEquals(Tipo.GENERICO, c("?"))
+        assertEquals(Tipo.GENERICO, c(null))
+        assertEquals(Tipo.GENERICO, c("java.lang.IllegalStateException: boom"))
     }
 }
