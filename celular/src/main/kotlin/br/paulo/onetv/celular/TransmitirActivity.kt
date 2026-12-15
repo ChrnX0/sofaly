@@ -102,6 +102,8 @@ class TransmitirActivity : Activity() {
             val e = TransmitirRegras.estado(if (r.codigo == 200) r.json else null)
             ui.post {
                 if (!vivo(minha)) return@post
+                // Sessão caída (401): perguntar de novo só repetiria o 401 até o prazo e acabaria em "sem confirmação". Pede o PIN já.
+                if (r.codigo == 401) { parar.visibility = View.GONE; situacao.dizer(textoDeFalha(TransmitirRegras.envio(401))); return@post }
                 if (TransmitirRegras.definitivo(e.situacao) || restantes <= 1) mostrarEstado(e, false, nome)
                 else { situacao.dizer(getString(R.string.cel_cast_enviando, nome)); ui.postDelayed({ if (vivo(minha)) perguntar(minha, nome, restantes - 1) }, PERGUNTA_MS) }
             }
