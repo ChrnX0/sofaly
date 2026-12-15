@@ -56,10 +56,19 @@ class AppsActivity : Activity() {
         carregar()
     }
 
-    private fun carregar() = ApiTv.emOrdem {
+    // Um pedido por vez: voltar à tela (onResume) com a lista ainda vazia disparava um segundo GET enquanto o primeiro corria.
+    private var carregando = false
+    private fun carregar() {
+        if (carregando) return
+        carregando = true
+        carregarDaTv()
+    }
+
+    private fun carregarDaTv() = ApiTv.emOrdem {
         val r = ApiTv.chamar(tv, "GET", "/api/apps")
         val lista = if (r.codigo == 200) AppsRegras.lista(r.json) else emptyList()
         ui.post {
+            carregando = false
             if (isDestroyed) return@post
             todos = lista
             situacao.dizer(when {

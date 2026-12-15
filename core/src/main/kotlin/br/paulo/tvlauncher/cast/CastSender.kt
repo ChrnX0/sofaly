@@ -73,7 +73,9 @@ class CastSender(
             l.connect()
         } catch (e: Exception) {
             identityChanged = e is CastPinMismatch
-            session.fail(e.message ?: e.javaClass.simpleName); publish(); return
+            session.fail(e.message ?: e.javaClass.simpleName); publish()
+            io.shutdown() // um stop() antes da falha já criou a thread cast-io: sem isto ela fica ociosa para sempre
+            return
         }
         synchronized(this) { if (!stopped.get()) rn.start(clock()) else { session.stopCasting(); l.close() } }
         publish()
