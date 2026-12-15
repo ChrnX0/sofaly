@@ -2048,3 +2048,23 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 @media (min-width: 900px) {
   #abaControle .teclas > button:nth-child(-n+3) { min-height: 64px; font-size: 17px; font-weight: 800; }
 }
+
+/* Painel UX v11 (15/12/2026): Casa e automações, Família e Acesso remoto.
+   Porquê: campos do Home Assistant com o exemplo cortado ("Sensor da campainha (ex.: b"), dias do lembrete empilhados em
+   coluna com um vazio enorme ao lado, e a lista "Escolha o app" como texto solto no fim de uma página de 5000 px.
+   Para quê: o exemplo do campo se lê inteiro (carga cognitiva: o formato certo à vista), os dias viram uma fileira de
+   pílulas de 44 px (Fitts + proximidade) e cada app de IA vira um cartão que abre sozinho (Hick: escolher um, ver os passos).
+   Como: só CSS, zero texto novo. Referências Mobbin: Home Assistant, Plane, Linear (formulários em grade). */
+#formCasa input, #formCampainha input, #formAvisos input { flex: 1 1 280px; min-width: 0; }
+#formCasa, #formCampainha, #formAvisos { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+#formCasa button, #formCampainha button, #formAvisos button { flex: 0 0 auto; min-height: 44px; }
+#diasLembreteCasa { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+#diasLembreteCasa label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie2); font-weight: 700; cursor: pointer; }
+#diasLembreteCasa label:has(input:checked) { border-color: var(--laranja, #FF6A2B); }
+#formLembreteCasa input[type=text] { flex: 1 1 240px; }
+#iaClientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+#iaClientes details { border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie2); padding: 4px 16px; }
+#iaClientes details[open] { grid-column: 1 / -1; padding-bottom: 14px; }
+#iaClientes summary { min-height: 52px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+#formCampainha input, #formAvisos input { flex: 1 1 46%; }
+#formAvisos input { flex: 1 1 100%; }
