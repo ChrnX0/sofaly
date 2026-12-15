@@ -68,6 +68,15 @@ class ControleActivity : Activity() {
         setContentView(montar())
         // Recriada com o teclado aberto: volta aberto (o texto do campo o Android devolve pelo id).
         if (savedInstanceState?.getBoolean(TECLADO_ABERTO) == true) { tecladoAberto = true; campo.visibility = View.VISIBLE }
+    }
+
+    // Vieses rodada 3 (15/12/2026): a permissão de notificação (o controle na barra) era pedida ao ABRIR, antes de a pessoa
+    // ver o controle funcionar; pedido sem contexto é negado mais, e o Android para de perguntar após 2 nãos. Agora pede
+    // uma vez por abertura, logo depois da 1ª tecla que a TV aceitou (o valor já foi visto).
+    private var pediuNotificacao = false
+    private fun pedirNotificacaoDepoisDeUsar() {
+        if (pediuNotificacao) return
+        pediuNotificacao = true
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
     }
@@ -336,7 +345,7 @@ class ControleActivity : Activity() {
         if (erroNaLinha) erroEm = System.nanoTime()
         when (codigo) {
             202 -> situacao.text = getString(R.string.cel_ctrl_fora)   // foi pelo relay (fora de casa): ApiTv.pelaCaixa
-            in 200..299 -> { situacao.text = ""; oferecerFora(codigo) }
+            in 200..299 -> { situacao.text = ""; oferecerFora(codigo); if (ativo) pedirNotificacaoDepoisDeUsar() }
             401 -> entrarPrimeiro()
             0, ApiTv.DEMOROU -> situacao.text = getString(R.string.cel_ctrl_sem_tv)
             ApiTv.CERTIFICADO_TROCOU -> situacao.text = getString(R.string.cel_ctrl_cert_novo)
