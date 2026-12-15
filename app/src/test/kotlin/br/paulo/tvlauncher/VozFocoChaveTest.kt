@@ -119,6 +119,28 @@ class VozFocoChaveTest {
     }
 
     /**
+     * Boot da Sala (14/12/2026, v501109): a 1ª frase da cruz esperava 350 ms e mais a fila da tela (3 mensagens de
+     * 118-281 ms), e a 1ª fala saiu a 0,15 s do teto de 8 s. A 1ª da cruz no processo vai na frente da fila, sem espera;
+     * as seguintes esperam o item parar, para andar rápido não virar enxurrada.
+     */
+    @Test fun primeiraFraseDaCruzNoBootNaoEspera() {
+        val antes = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        val (_, um, dois) = bootComAChaveLigada(comFoco = false)
+        um.isFocusable = true; dois.isFocusable = true
+        um.requestFocus()
+        VozFoco.anunciar(um)   // a cruz: o foco não sai dela, só o rótulo aparece
+        esperar(0)
+        assertNotSame("a 1ª frase da cruz foi pedida na hora (abre o motor)", antes, ShadowTextToSpeech.getLastTextToSpeechInstance())
+        val voz = abrirMotor()
+        assertEquals(listOf("Rádio"), voz.spokenTextList)
+        dois.requestFocus()
+        VozFoco.anunciar(dois); esperar(0)
+        assertEquals("a 2ª espera o item parar", listOf("Rádio"), voz.spokenTextList)
+        esperar(500)
+        assertEquals(listOf("Rádio", "Podcasts"), voz.spokenTextList)
+    }
+
+    /**
      * Boot com a chave já ligada: a chave está ligada ANTES de a tela voltar, e quem chama [VozFoco.aoRetomar] é o
      * LauncherApp no onResume (o Robolectric usa o app de verdade). Ligar a chave com a tela já aberta é outro caminho
      * (fala na hora, [ligarAChaveNaTelaJaAbertaFalaNaHora]).
