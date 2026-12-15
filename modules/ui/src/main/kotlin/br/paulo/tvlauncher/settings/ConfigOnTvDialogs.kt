@@ -26,6 +26,7 @@ import java.util.Date
 private fun ConfigLauncherActivity.campo(dica: String, texto: String? = null, senha: Boolean = false): EditText =
     EditText(this).apply {
         hint = dica
+        contentDescription = dica // o leitor de tela diz o nome do campo (SenhaTemNomeTest)
         setSingleLine()
         if (texto != null) setText(texto)
         inputType = InputType.TYPE_CLASS_TEXT or

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
 <resources>
-    <string name="tvc_casa_titulo">Home Assistant</string>
     <string name="tvc_casa_det">Home Assistant adresiniz ve jetonunuz</string>
     <string name="tvc_endereco_dica">Adres (ör. 192.168.1.10:8123)</string>
     <string name="tvc_token_dica">Uzun ömürlü erişim jetonu</string>
