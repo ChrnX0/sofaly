@@ -20,6 +20,18 @@ object MenuApp {
     fun ocultarPedePin(risco: String) = risco != "seguro"
 
     /**
+     * Congelar pela tela "Todos os apps": ficha que não diz "seguro" passa por [pedirPin] antes de [fazer]; "seguro" faz
+     * direto. A decisão mora aqui (e não dentro do MainActivity) para o teste rodar a regra de verdade, com o PIN
+     * trocado por um espião, em vez de procurar o texto no fonte.
+     */
+    fun congelarComPinSeArriscado(risco: String, pedirPin: (() -> Unit) -> Unit, fazer: () -> Unit) {
+        if (ocultarPedePin(risco)) pedirPin(fazer) else fazer()
+    }
+
+    /** O menu do card só oferece "Congelar" quando a política deixa ([podeCongelar]) e o app não é uma entrada da TV (HDMI etc.). */
+    fun oferecerCongelar(podeCongelar: Boolean, entradaDaTv: Boolean) = podeCongelar && !entradaDaTv
+
+    /**
      * Desinstalar só app que o usuário instalou ([sistema] = false: app de fábrica do Chromecast não sai, o Android
      * recusa; para esses fica o "Ocultar") e que não está [protegido] (ver PainelApps.protegido). O próprio launcher é
      * barrado aqui também, mesmo que alguém o tire da lista de protegidos: ele carrega a HOME, o Device Owner (perder é

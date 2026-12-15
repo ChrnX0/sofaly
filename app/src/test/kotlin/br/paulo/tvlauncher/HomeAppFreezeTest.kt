@@ -1,5 +1,7 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.home.MenuApp
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -24,12 +26,28 @@ class HomeAppFreezeTest {
         }
     }
 
+    /** Comportamento: roda a regra com um PIN espião (antes era `contains` no fonte). */
     @Test fun congelarPelaTelaAindaPedeOPinQuandoArriscado() {
-        val freeze = CodeSource.file("HomeAppFreeze.kt").readText()
-        val congelarTodos = freeze.substringAfter("internal fun MainActivity.congelarTodos(").substringBefore("\n}")
-        assertTrue("congelar sem ficha segura não pede mais o PIN", "if (MenuApp.ocultarPedePin(risco)) comPinDoDono(" in congelarTodos)
-        val host = CodeSource.file("HomeAllAppsHost.kt").readText()
-        val menu = host.substringAfter("internal fun MainActivity.menuTodos(").substringBefore("\n}")
-        assertTrue("o menu não oferece mais congelar só quando pode", "if (podeCongelar() && !EntradasTv.eh(p))" in menu)
+        for (risco in listOf("cuidado", "essencial", "sem informação", "")) {
+            var pediu = 0; var fez = 0
+            MenuApp.congelarComPinSeArriscado(risco, { seguir -> pediu++; assertEquals("nada antes do PIN", 0, fez); seguir() }, { fez++ })
+            assertEquals("$risco pede o PIN uma vez", 1, pediu)
+            assertEquals("$risco congela depois do PIN", 1, fez)
+        }
+        var pediu = 0; var fez = 0
+        MenuApp.congelarComPinSeArriscado("seguro", { pediu++ }, { fez++ })
+        assertEquals("seguro não pede PIN", 0, pediu)
+        assertEquals("seguro congela direto", 1, fez)
+        // PIN errado: o espião não chama `seguir`, então nada é congelado.
+        var congelou = false
+        MenuApp.congelarComPinSeArriscado("cuidado", { /* PIN errado */ }, { congelou = true })
+        assertFalse("PIN errado não congela", congelou)
+    }
+
+    @Test fun oMenuSoOfereceCongelarQuandoPodeEONaoEEntradaDaTv() {
+        assertTrue(MenuApp.oferecerCongelar(podeCongelar = true, entradaDaTv = false))
+        assertFalse("versão da Play", MenuApp.oferecerCongelar(podeCongelar = false, entradaDaTv = false))
+        assertFalse("HDMI não congela", MenuApp.oferecerCongelar(podeCongelar = true, entradaDaTv = true))
+        assertFalse(MenuApp.oferecerCongelar(podeCongelar = false, entradaDaTv = true))
     }
 }
