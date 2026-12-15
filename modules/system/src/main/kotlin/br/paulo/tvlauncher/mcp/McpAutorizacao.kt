@@ -338,7 +338,7 @@ class McpAutorizacao(
             // arquivo corrompido toda vez (disco ruim, escrita cortada) parece "o Claude pede login do nada".
             // Só o NOME da exceção vai ao log: a mensagem do JSON cita pedaços do texto, que tem hashes de token.
             clientes.clear(); tokens.clear(); usados.clear()
-            LOG.log(Level.WARNING, "estado do MCP ilegível (${e.javaClass.simpleName}): logins apagados, o Claude vai pedir login de novo")
+            LOG.log(Level.WARNING, "estado do MCP ilegível (${e::class.java.simpleName}): logins apagados, o Claude vai pedir login de novo")
         }
     }
 }
