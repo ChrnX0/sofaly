@@ -3,6 +3,7 @@
     <string name="cel_nome" translatable="false">Sofaly</string>
     <string name="cel_titulo">Your TVs</string>
     <string name="cel_mandar_para">Send to which TV?</string>
+    <string name="cel_enviar_outra_tv">Send to another TV</string>
     <string name="cel_ler_qr">Read the TV\'s QR code</string>
     <string name="cel_vazio">No TV yet. On the TV, open Settings › Home and remote access › Remote access › Sign in from your phone, then tap the button below and point the camera at the code.</string>
     <string name="cel_pareada_segura">%1$s · secure connection</string>

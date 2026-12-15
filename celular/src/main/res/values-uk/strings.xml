@@ -2,6 +2,7 @@
 <resources>
     <string name="cel_titulo">Ваші телевізори</string>
     <string name="cel_mandar_para">На який телевізор надіслати?</string>
+    <string name="cel_enviar_outra_tv">Надіслати на інший телевізор</string>
     <string name="cel_ler_qr">Скануйте QR-код телевізора</string>
     <string name="cel_vazio">Телевізора ще немає. На телевізорі відкрийте Налаштування › Дім і віддалений доступ › Віддалений доступ › Увійти з телефона, потім торкніться кнопки нижче й наведіть камеру на код.</string>
     <string name="cel_pareada_segura">%1$s · захищене з’єднання</string>

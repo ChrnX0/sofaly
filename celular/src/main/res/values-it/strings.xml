@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">Le tue TV</string>
     <string name="cel_mandar_para">A quale TV inviare?</string>
+    <string name="cel_enviar_outra_tv">Invia a un\'altra TV</string>
     <string name="cel_ler_qr">Leggi il codice QR della TV</string>
     <string name="cel_vazio">Ancora nessuna TV. Sulla TV apri Impostazioni › Casa e accesso remoto › Accesso remoto › Accedi dal telefono, poi tocca il pulsante qui sotto e inquadra il codice con la fotocamera.</string>
     <string name="cel_pareada_segura">%1$s · connessione sicura</string>

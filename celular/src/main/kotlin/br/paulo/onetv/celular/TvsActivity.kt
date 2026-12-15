@@ -23,7 +23,8 @@ import java.net.Inet4Address
 
 /**
  * Tela inicial do app: as TVs salvas (toque abre o painel), as achadas na rede (mDNS) e "Ler o QR da TV".
- * Também recebe o "Compartilhar" do Android: com uma TV só, manda direto; com várias, pergunta qual.
+ * Também recebe o "Compartilhar" do Android: vai direto para a única TV ou para a última usada ([FirstRun.shareTarget]);
+ * sem nenhuma das duas, pergunta qual. Sem TV salva, abre a câmera do QR sozinha ([FirstRun.openCamera]).
  */
 class TvsActivity : Activity() {
     companion object {
@@ -33,6 +34,10 @@ class TvsActivity : Activity() {
         private const val TIPO_MDNS = "_tvlauncher._tcp."
         /** O "Compartilhar" que abriu esta tela já foi usado (a tela recriada não manda de novo). */
         private const val USOU_COMPARTILHADO = "usou_compartilhado"
+        /** A [EnviarActivity] devolve o "Compartilhar" com isto quando a pessoa toca "Mandar para outra TV": mostra a lista. */
+        const val EXTRA_ESCOLHER = "escolher_tv"
+        /** A pessoa já negou a câmera uma vez: a 1ª abertura não abre mais o leitor sozinha (o botão fica). */
+        private const val NEGOU_CAMERA = "negou_camera"
         /**
          * Resultado do "Juntar TVs" que terminou sem tela na frente (girou, saiu da tela): a Activity nova mostra no onResume.
          * Antes o aviso era descartado e a pessoa nunca soube se as TVs foram ligadas (caça 09/12/2026).
@@ -77,9 +82,14 @@ class TvsActivity : Activity() {
         setContentView(raiz)
         // QR lido pela câmera comum do celular (caça 15/12/2026): o link do QR abre aqui, não no navegador que ficava "carregando".
         if (savedInstanceState == null && intent?.action == Intent.ACTION_VIEW) { linkDoQr(intent); return }
-        // Uma TV só e veio um "compartilhar": vai direto, sem perguntar.
+        // Veio um "compartilhar": vai direto para a única TV ou para a última usada, sem perguntar (proposta C, vieses
+        // 15/12/2026). "Mandar para outra TV" na tela de envio volta aqui com EXTRA_ESCOLHER e mostra a lista.
         val salvas = Tvs.lista(this)
-        if (compartilhado != null && salvas.size == 1) { abrir(salvas[0]); finish(); return }
+        if (compartilhado != null) destinoDoCompartilhar(salvas, intent)?.let { abrir(it); finish(); return }
+        // Sem TV nenhuma, o único passo útil é ler o QR da TV: aberto pelo ícone, a câmera abre sozinha (proposta C). Não
+        // ao girar e nunca depois de a pessoa negar a câmera (o botão "Ler o QR" continua embaixo).
+        if (FirstRun.openCamera(salvas.isEmpty(), savedInstanceState != null, peloIcone = intent?.action == Intent.ACTION_MAIN,
+                negouCamera = prefsPrimeiroUso().getBoolean(NEGOU_CAMERA, false))) { lerQr(); return }
         // Viés #22 (estudo de vieses 10/12/2026): com uma TV só, aberto pelo ícone, o uso mais comum é o controle; a lista
         // no meio era um toque sempre igual. Vai direto, e a lista fica atrás (voltar) para juntar outra TV ou ler um QR.
         // Só na 1ª abertura: girar ou voltar do controle não repete (savedInstanceState / onResume não chamam isto).
@@ -98,9 +108,14 @@ class TvsActivity : Activity() {
         if (nova.action != Intent.ACTION_SEND && nova.action != Intent.ACTION_SEND_MULTIPLE) return
         compartilhado = nova
         titulo.setText(R.string.cel_mandar_para)
-        val salvas = Tvs.lista(this)
-        if (salvas.size == 1) { abrir(salvas[0]); finish() }
+        destinoDoCompartilhar(Tvs.lista(this), nova)?.let { abrir(it); finish() }
     }
+
+    /** A TV que recebe o "Compartilhar" sem perguntar ([FirstRun.shareTarget]); null = mostrar a lista. */
+    private fun destinoDoCompartilhar(salvas: List<Pareamento.Tv>, i: Intent?): Pareamento.Tv? =
+        FirstRun.shareTarget(salvas, ApiTv.ultima(this)?.let { Pareamento.chave(it) }, i?.getBooleanExtra(EXTRA_ESCOLHER, false) == true)
+
+    private fun prefsPrimeiroUso() = getSharedPreferences("primeiro_uso", MODE_PRIVATE)
 
     /**
      * Link `http://<ip>:8080/#qr=...` aberto pela câmera comum. Pergunta antes (um link de página não pode parear sozinho) e,
@@ -329,6 +344,7 @@ class TvsActivity : Activity() {
         // Vazio = a pergunta foi fechada sem resposta (tocou fora): não insiste.
         if (pedido != PEDIDO_CAMERA || resultados.isEmpty()) return
         if (resultados[0] == PackageManager.PERMISSION_GRANTED) { abrirLeitor(); return }
+        prefsPrimeiroUso().edit().putBoolean(NEGOU_CAMERA, true).apply()
         // Depois de "Não permitir" duas vezes o Android não pergunta mais: só os ajustes do app liberam.
         val deVez = !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)
         val d = AlertDialog.Builder(this).setNegativeButton(android.R.string.cancel, null)

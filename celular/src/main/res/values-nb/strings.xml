@@ -2,6 +2,7 @@
 <resources>
     <string name="cel_titulo">TV-ene dine</string>
     <string name="cel_mandar_para">Send til hvilken TV?</string>
+    <string name="cel_enviar_outra_tv">Send til en annen TV</string>
     <string name="cel_ler_qr">Les TV-ens QR-kode</string>
     <string name="cel_vazio">Ingen TV ennå. Åpne Innstillinger › Hjem og fjerntilgang › Fjerntilgang › Logg inn fra telefonen på TV-en, trykk så på knappen nedenfor og rett kameraet mot koden.</string>
     <string name="cel_pareada_segura">%1$s · sikker tilkobling</string>

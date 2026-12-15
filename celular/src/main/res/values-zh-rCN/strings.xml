@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">你的电视</string>
     <string name="cel_mandar_para">发送到哪台电视？</string>
+    <string name="cel_enviar_outra_tv">发送到另一台电视</string>
     <string name="cel_ler_qr">扫描电视上的二维码</string>
     <string name="cel_vazio">还没有电视。在电视上打开 设置 › 家居和远程访问 › 远程访问 › 用手机登录，然后点下面的按钮，把摄像头对准二维码。</string>
     <string name="cel_pareada_segura">%1$s · 安全连接</string>

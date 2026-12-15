@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">TV Anda</string>
     <string name="cel_mandar_para">Kirim ke TV mana?</string>
+    <string name="cel_enviar_outra_tv">Kirim ke TV lain</string>
     <string name="cel_ler_qr">Pindai kode QR di TV</string>
     <string name="cel_vazio">Belum ada TV. Di TV, buka Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Masuk dari ponsel, lalu ketuk tombol di bawah dan arahkan kamera ke kode.</string>
     <string name="cel_pareada_segura">%1$s · koneksi aman</string>

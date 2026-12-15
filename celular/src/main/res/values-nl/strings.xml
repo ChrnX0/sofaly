@@ -2,6 +2,7 @@
 <resources>
     <string name="cel_titulo">Je tv\'s</string>
     <string name="cel_mandar_para">Naar welke tv sturen?</string>
+    <string name="cel_enviar_outra_tv">Naar een andere tv sturen</string>
     <string name="cel_ler_qr">Scan de QR-code van de tv</string>
     <string name="cel_vazio">Nog geen tv. Open op de tv Instellingen › Huis en toegang op afstand › Toegang op afstand › Inloggen vanaf je telefoon, tik dan op de knop hieronder en richt de camera op de code.</string>
     <string name="cel_pareada_segura">%1$s · beveiligde verbinding</string>
