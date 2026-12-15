@@ -52,7 +52,7 @@ object ConfigGroups {
         "fm_titulo" to Grupo.TELA_INICIAL,
         "fp_linha" to Grupo.TELA_INICIAL,
         "ft_abrir" to Grupo.TELA_INICIAL,
-        "home_retomar" to Grupo.TELA_INICIAL,
+        "home_retomar" to Grupo.SISTEMA,   // a mesma linha de "Devolver" (ConfigSystemTab): não pula de grupo ao tocar
         "isl_tocando_telas" to Grupo.TELA_INICIAL,
         "oc_titulo" to Grupo.TELA_INICIAL,
         "pb_titulo" to Grupo.TELA_INICIAL,

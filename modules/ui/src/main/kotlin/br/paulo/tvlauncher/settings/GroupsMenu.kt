@@ -132,6 +132,7 @@ internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) {
             for (k in secoesAntes until secoesDaAba.size) abaDe[secoesDaAba[k].second] = t
             val filhos = (inicio until conteudo.childCount).map { conteudo.getChildAt(it) }
             val manter = HashSet<View>()
+            val vistosAntes = HashSet(vistos)   // só repete o que veio de OUTRA aba: duas linhas com o mesmo título na mesma aba ficam
             var cabecalho: View? = null
             var atual: Grupo? = null
             for ((i, v) in filhos.withIndex()) {
@@ -149,7 +150,8 @@ internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) {
                 if (nome != null && nome in tambemNaAba) gv = grupoPadraoDaAba(t).takeIf { it == g } ?: gv
                 atual = gv
                 if (gv != g) continue
-                if (nome != null && !vistos.add(nome)) continue   // a mesma linha em duas abas: fica uma só
+                if (nome != null && nome in vistosAntes) continue   // a mesma linha em duas abas: fica uma só
+                if (nome != null) vistos += nome
                 cabecalho?.let { manter += it; cabecalho = null }
                 manter += v
             }
@@ -157,9 +159,13 @@ internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) {
         }
     } finally { montandoGrupo = false }
     secoesDaAba.retainAll { it.second.parent === conteudo }
-    abasG.firstOrNull()?.let { abaAtual = it; abaMontada = it }
+    // A aba pedida (EXTRA_ABA, estado salvo) fica a atual quando é deste grupo; senão, a 1ª aba dele.
+    (abaAtual.takeIf { it in abasG } ?: abasG.firstOrNull())?.let { abaAtual = it; abaMontada = it }
     if (g == Grupo.TELA_INICIAL) agruparCartoes()
     montarConversasDoGrupo(g, abaDe)
+    // "Ajuda desta aba" no fim, como no modo abas: o assunto da aba que é a casa do grupo (a atual, se for dele).
+    (abaAtual.takeIf { grupoPadraoDaAba(it) == g } ?: abasG.firstOrNull { grupoPadraoDaAba(it) == g })
+        ?.let { linhaAjudaDaAba(it) }
 }
 
 /**
