@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Πίνακας οικογένειας</string>
+    <string name="tvm_mostrar">Εμφάνιση στην τηλεόραση: %1$s</string>
+    <string name="tvm_mostrar_det">Σημειώματα στην προφύλαξη οθόνης και στο Νησί</string>
+    <string name="tvm_compras">Λίστα αγορών (%1$d)</string>
+    <string name="tvm_recados">Καρφιτσωμένα σημειώματα (%1$d)</string>
+    <string name="tvm_adicionar">Προσθήκη…</string>
+    <string name="tvm_cheia">Η λίστα είναι γεμάτη: διαγράψτε πρώτα ένα</string>
+    <string name="tvm_recado_novo_det">Έως 3· το παλαιότερο φεύγει</string>
+    <string name="tvm_item_apagar">Το OK το διαγράφει</string>
+    <string name="tvm_lido">Αναγνωσμένο</string>
+    <string name="tvm_nao_lido">Μη αναγνωσμένο</string>
+    <string name="tvm_marcar_lido">Σήμανση ως αναγνωσμένο</string>
+    <string name="tvm_marcar_nao_lido">Σήμανση ως μη αναγνωσμένο</string>
+    <string name="tvm_limpar">Άδειασμα λίστας</string>
+    <string name="tvm_limpar_pergunta">Διαγραφή όλων των στοιχείων της λίστας;</string>
+    <string name="tvm_texto_dica">Γράψτε εδώ</string>
+    <string name="tvm_salvo">Αποθηκεύτηκε</string>
+    <string name="tvm_cena_secao">Οι σκηνές σας</string>
+    <string name="tvm_cena_criar">Δημιουργία σκηνής…</string>
+    <string name="tvm_cena_criar_det">Έως 5 ενέργειες, με το τηλεχειριστήριο</string>
+    <string name="tvm_cena_apagar">Διαγραφή σκηνής…</string>
+    <string name="tvm_cena_apagar_det">Ρωτά πριν τη διαγραφή</string>
+    <string name="tvm_cena_apagar_sim">Διαγραφή</string>
+    <string name="tvm_cena_nome">Όνομα σκηνής</string>
+    <string name="tvm_cena_repetida">Υπάρχει ήδη σκηνή με αυτό το όνομα</string>
+    <string name="tvm_cena_nova">Σκηνή: %1$s</string>
+    <string name="tvm_cena_add">Προσθήκη ενέργειας…</string>
+    <string name="tvm_cena_max">Έως 5 ενέργειες</string>
+    <string name="tvm_cena_salvar">Αποθήκευση σκηνής</string>
+    <string name="tvm_cena_vazia">Προσθέστε τουλάχιστον μία ενέργεια</string>
+    <string name="tvm_cena_apagar_pergunta">Διαγραφή της σκηνής «%1$s»;</string>
+    <string name="tvm_cena_erro">Η αποθήκευση απέτυχε: %1$s</string>
+    <string name="tvm_k_app">Άνοιγμα εφαρμογής</string>
+    <string name="tvm_k_tela">Άνοιγμα οθόνης</string>
+    <string name="tvm_k_volume">Αλλαγή έντασης</string>
+    <string name="tvm_k_midia">Αναπαραγωγή ή παύση</string>
+    <string name="tvm_k_visita">Λειτουργία επισκέπτη</string>
+    <string name="tvm_k_filtro">Νυχτερινό φίλτρο</string>
+    <string name="tvm_k_desligar">Σβήσιμο τηλεόρασης αργότερα</string>
+    <string name="tvm_k_timer">Έναρξη χρονομέτρου</string>
+    <string name="tvm_k_recado">Σημείωμα στην οθόνη</string>
+    <string name="tvm_k_canal">Τηλεοπτικό κανάλι</string>
+    <string name="tvm_k_compras">Προσθήκη στη λίστα αγορών</string>
+    <string name="tvm_k_titulo">Αναπαραγωγή ταινίας ή σειράς</string>
+    <string name="tvm_k_continuar">Συνέχεια παρακολούθησης</string>
+    <string name="cenas_vazio">Δεν υπάρχουν ακόμη σκηνές. Δημιουργήστε μία παρακάτω.</string>
+    <string name="cenas_det">Δημιουργήστε και διαγράψτε τες εδώ ή στο κινητό.</string>
+</resources>

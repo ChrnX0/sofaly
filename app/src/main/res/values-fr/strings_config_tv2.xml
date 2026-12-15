@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Tableau de la famille</string>
+    <string name="tvm_mostrar">Afficher sur la TV : %1$s</string>
+    <string name="tvm_mostrar_det">Messages sur l\'écran de veille et l\'Île</string>
+    <string name="tvm_compras">Liste de courses (%1$d)</string>
+    <string name="tvm_recados">Messages épinglés (%1$d)</string>
+    <string name="tvm_adicionar">Ajouter…</string>
+    <string name="tvm_cheia">Liste pleine : supprimez-en un d\'abord</string>
+    <string name="tvm_recado_novo_det">Jusqu\'à 3 ; le plus ancien part</string>
+    <string name="tvm_item_apagar">OK le supprime</string>
+    <string name="tvm_lido">Lu</string>
+    <string name="tvm_nao_lido">Non lu</string>
+    <string name="tvm_marcar_lido">Marquer comme lu</string>
+    <string name="tvm_marcar_nao_lido">Marquer comme non lu</string>
+    <string name="tvm_limpar">Vider la liste</string>
+    <string name="tvm_limpar_pergunta">Supprimer tous les éléments de cette liste ?</string>
+    <string name="tvm_texto_dica">Écrivez ici</string>
+    <string name="tvm_salvo">Enregistré</string>
+    <string name="tvm_cena_secao">Vos scènes</string>
+    <string name="tvm_cena_criar">Créer une scène…</string>
+    <string name="tvm_cena_criar_det">Jusqu\'à 5 actions, choisies avec la télécommande</string>
+    <string name="tvm_cena_apagar">Supprimer une scène…</string>
+    <string name="tvm_cena_apagar_det">Demande avant de supprimer</string>
+    <string name="tvm_cena_apagar_sim">Supprimer</string>
+    <string name="tvm_cena_nome">Nom de la scène</string>
+    <string name="tvm_cena_repetida">Une scène porte déjà ce nom</string>
+    <string name="tvm_cena_nova">Scène : %1$s</string>
+    <string name="tvm_cena_add">Ajouter une action…</string>
+    <string name="tvm_cena_max">Jusqu\'à 5 actions</string>
+    <string name="tvm_cena_salvar">Enregistrer la scène</string>
+    <string name="tvm_cena_vazia">Ajoutez au moins une action</string>
+    <string name="tvm_cena_apagar_pergunta">Supprimer la scène « %1$s » ?</string>
+    <string name="tvm_cena_erro">Impossible d\'enregistrer : %1$s</string>
+    <string name="tvm_k_app">Ouvrir une appli</string>
+    <string name="tvm_k_tela">Ouvrir un écran</string>
+    <string name="tvm_k_volume">Changer le volume</string>
+    <string name="tvm_k_midia">Lire ou mettre en pause</string>
+    <string name="tvm_k_visita">Mode visite</string>
+    <string name="tvm_k_filtro">Filtre de nuit</string>
+    <string name="tvm_k_desligar">Éteindre la TV plus tard</string>
+    <string name="tvm_k_timer">Lancer un minuteur</string>
+    <string name="tvm_k_recado">Message à l\'écran</string>
+    <string name="tvm_k_canal">Chaîne TV</string>
+    <string name="tvm_k_compras">Ajouter à la liste de courses</string>
+    <string name="tvm_k_titulo">Lire un film ou une série</string>
+    <string name="tvm_k_continuar">Reprendre la lecture</string>
+    <string name="cenas_vazio">Aucune scène pour l\'instant. Créez-en une ci-dessous.</string>
+    <string name="cenas_det">Créez-les et supprimez-les ici ou sur votre téléphone.</string>
+</resources>

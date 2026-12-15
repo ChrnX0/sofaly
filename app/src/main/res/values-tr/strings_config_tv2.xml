@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Aile panosu</string>
+    <string name="tvm_mostrar">TV\'de göster: %1$s</string>
+    <string name="tvm_mostrar_det">Ekran koruyucuda ve Ada\'da notlar</string>
+    <string name="tvm_compras">Alışveriş listesi (%1$d)</string>
+    <string name="tvm_recados">Sabitlenmiş notlar (%1$d)</string>
+    <string name="tvm_adicionar">Ekle…</string>
+    <string name="tvm_cheia">Liste dolu: önce birini silin</string>
+    <string name="tvm_recado_novo_det">En fazla 3; en eskisi çıkar</string>
+    <string name="tvm_item_apagar">OK siler</string>
+    <string name="tvm_lido">Okundu</string>
+    <string name="tvm_nao_lido">Okunmadı</string>
+    <string name="tvm_marcar_lido">Okundu olarak işaretle</string>
+    <string name="tvm_marcar_nao_lido">Okunmadı olarak işaretle</string>
+    <string name="tvm_limpar">Listeyi temizle</string>
+    <string name="tvm_limpar_pergunta">Bu listedeki tüm öğeler silinsin mi?</string>
+    <string name="tvm_texto_dica">Buraya yazın</string>
+    <string name="tvm_salvo">Kaydedildi</string>
+    <string name="tvm_cena_secao">Sahneleriniz</string>
+    <string name="tvm_cena_criar">Sahne oluştur…</string>
+    <string name="tvm_cena_criar_det">Kumandayla seçilen en fazla 5 işlem</string>
+    <string name="tvm_cena_apagar">Sahne sil…</string>
+    <string name="tvm_cena_apagar_det">Silmeden önce sorar</string>
+    <string name="tvm_cena_apagar_sim">Sil</string>
+    <string name="tvm_cena_nome">Sahne adı</string>
+    <string name="tvm_cena_repetida">Bu adda bir sahne zaten var</string>
+    <string name="tvm_cena_nova">Sahne: %1$s</string>
+    <string name="tvm_cena_add">İşlem ekle…</string>
+    <string name="tvm_cena_max">En fazla 5 işlem</string>
+    <string name="tvm_cena_salvar">Sahneyi kaydet</string>
+    <string name="tvm_cena_vazia">En az bir işlem ekleyin</string>
+    <string name="tvm_cena_apagar_pergunta">\"%1$s\" sahnesi silinsin mi?</string>
+    <string name="tvm_cena_erro">Kaydedilemedi: %1$s</string>
+    <string name="tvm_k_app">Uygulama aç</string>
+    <string name="tvm_k_tela">Ekran aç</string>
+    <string name="tvm_k_volume">Sesi değiştir</string>
+    <string name="tvm_k_midia">Oynat veya duraklat</string>
+    <string name="tvm_k_visita">Misafir modu</string>
+    <string name="tvm_k_filtro">Gece filtresi</string>
+    <string name="tvm_k_desligar">TV\'yi sonra kapat</string>
+    <string name="tvm_k_timer">Zamanlayıcı başlat</string>
+    <string name="tvm_k_recado">Ekranda not</string>
+    <string name="tvm_k_canal">TV kanalı</string>
+    <string name="tvm_k_compras">Alışveriş listesine ekle</string>
+    <string name="tvm_k_titulo">Film veya dizi oynat</string>
+    <string name="tvm_k_continuar">İzlemeye devam et</string>
+    <string name="cenas_vazio">Henüz sahne yok. Aşağıdan bir tane oluşturun.</string>
+    <string name="cenas_det">Onları burada veya telefonda oluşturup silin.</string>
+</resources>

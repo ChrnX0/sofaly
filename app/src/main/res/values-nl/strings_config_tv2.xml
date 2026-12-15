@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Familieprikbord</string>
+    <string name="tvm_mostrar">Op de tv tonen: %1$s</string>
+    <string name="tvm_mostrar_det">Berichten op de schermbeveiliging en het Eiland</string>
+    <string name="tvm_compras">Boodschappenlijst (%1$d)</string>
+    <string name="tvm_recados">Vastgezette berichten (%1$d)</string>
+    <string name="tvm_adicionar">Toevoegen…</string>
+    <string name="tvm_cheia">Lijst vol: verwijder er eerst een</string>
+    <string name="tvm_recado_novo_det">Maximaal 3; de oudste verdwijnt</string>
+    <string name="tvm_item_apagar">OK verwijdert het</string>
+    <string name="tvm_lido">Gelezen</string>
+    <string name="tvm_nao_lido">Ongelezen</string>
+    <string name="tvm_marcar_lido">Markeren als gelezen</string>
+    <string name="tvm_marcar_nao_lido">Markeren als ongelezen</string>
+    <string name="tvm_limpar">Lijst leegmaken</string>
+    <string name="tvm_limpar_pergunta">Alle items van deze lijst verwijderen?</string>
+    <string name="tvm_texto_dica">Schrijf hier</string>
+    <string name="tvm_salvo">Opgeslagen</string>
+    <string name="tvm_cena_secao">Jouw scènes</string>
+    <string name="tvm_cena_criar">Scène maken…</string>
+    <string name="tvm_cena_criar_det">Maximaal 5 acties, gekozen met de afstandsbediening</string>
+    <string name="tvm_cena_apagar">Scène verwijderen…</string>
+    <string name="tvm_cena_apagar_det">Vraagt eerst om bevestiging</string>
+    <string name="tvm_cena_apagar_sim">Verwijderen</string>
+    <string name="tvm_cena_nome">Naam van de scène</string>
+    <string name="tvm_cena_repetida">Er bestaat al een scène met deze naam</string>
+    <string name="tvm_cena_nova">Scène: %1$s</string>
+    <string name="tvm_cena_add">Actie toevoegen…</string>
+    <string name="tvm_cena_max">Maximaal 5 acties</string>
+    <string name="tvm_cena_salvar">Scène opslaan</string>
+    <string name="tvm_cena_vazia">Voeg minstens één actie toe</string>
+    <string name="tvm_cena_apagar_pergunta">Scène \"%1$s\" verwijderen?</string>
+    <string name="tvm_cena_erro">Opslaan mislukt: %1$s</string>
+    <string name="tvm_k_app">Een app openen</string>
+    <string name="tvm_k_tela">Een scherm openen</string>
+    <string name="tvm_k_volume">Volume wijzigen</string>
+    <string name="tvm_k_midia">Afspelen of pauzeren</string>
+    <string name="tvm_k_visita">Bezoekmodus</string>
+    <string name="tvm_k_filtro">Nachtfilter</string>
+    <string name="tvm_k_desligar">Tv later uitzetten</string>
+    <string name="tvm_k_timer">Timer starten</string>
+    <string name="tvm_k_recado">Bericht op het scherm</string>
+    <string name="tvm_k_canal">Tv-zender</string>
+    <string name="tvm_k_compras">Op de boodschappenlijst zetten</string>
+    <string name="tvm_k_titulo">Film of serie afspelen</string>
+    <string name="tvm_k_continuar">Verder kijken</string>
+    <string name="cenas_vazio">Nog geen scènes. Maak er hieronder een.</string>
+    <string name="cenas_det">Maak en verwijder ze hier of op je telefoon.</string>
+</resources>

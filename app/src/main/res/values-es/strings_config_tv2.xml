@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Mural familiar</string>
+    <string name="tvm_mostrar">Mostrar en la TV: %1$s</string>
+    <string name="tvm_mostrar_det">Notas en el salvapantallas y en la Isla</string>
+    <string name="tvm_compras">Lista de la compra (%1$d)</string>
+    <string name="tvm_recados">Notas fijas (%1$d)</string>
+    <string name="tvm_adicionar">Añadir…</string>
+    <string name="tvm_cheia">Lista llena: borra uno antes</string>
+    <string name="tvm_recado_novo_det">Hasta 3; sale la más antigua</string>
+    <string name="tvm_item_apagar">OK lo borra</string>
+    <string name="tvm_lido">Leído</string>
+    <string name="tvm_nao_lido">No leído</string>
+    <string name="tvm_marcar_lido">Marcar como leído</string>
+    <string name="tvm_marcar_nao_lido">Marcar como no leído</string>
+    <string name="tvm_limpar">Vaciar la lista</string>
+    <string name="tvm_limpar_pergunta">¿Borrar todos los elementos de esta lista?</string>
+    <string name="tvm_texto_dica">Escribe aquí</string>
+    <string name="tvm_salvo">Guardado</string>
+    <string name="tvm_cena_secao">Tus escenas</string>
+    <string name="tvm_cena_criar">Crear escena…</string>
+    <string name="tvm_cena_criar_det">Hasta 5 acciones, elegidas con el mando</string>
+    <string name="tvm_cena_apagar">Borrar una escena…</string>
+    <string name="tvm_cena_apagar_det">Pregunta antes de borrar</string>
+    <string name="tvm_cena_apagar_sim">Borrar</string>
+    <string name="tvm_cena_nome">Nombre de la escena</string>
+    <string name="tvm_cena_repetida">Ya existe una escena con ese nombre</string>
+    <string name="tvm_cena_nova">Escena: %1$s</string>
+    <string name="tvm_cena_add">Añadir acción…</string>
+    <string name="tvm_cena_max">Hasta 5 acciones</string>
+    <string name="tvm_cena_salvar">Guardar la escena</string>
+    <string name="tvm_cena_vazia">Añade al menos una acción</string>
+    <string name="tvm_cena_apagar_pergunta">¿Borrar la escena \"%1$s\"?</string>
+    <string name="tvm_cena_erro">No se pudo guardar: %1$s</string>
+    <string name="tvm_k_app">Abrir una app</string>
+    <string name="tvm_k_tela">Abrir una pantalla</string>
+    <string name="tvm_k_volume">Cambiar el volumen</string>
+    <string name="tvm_k_midia">Reproducir o pausar</string>
+    <string name="tvm_k_visita">Modo visita</string>
+    <string name="tvm_k_filtro">Filtro nocturno</string>
+    <string name="tvm_k_desligar">Apagar la TV más tarde</string>
+    <string name="tvm_k_timer">Iniciar un temporizador</string>
+    <string name="tvm_k_recado">Aviso en pantalla</string>
+    <string name="tvm_k_canal">Canal de TV</string>
+    <string name="tvm_k_compras">Añadir a la lista de la compra</string>
+    <string name="tvm_k_titulo">Reproducir película o serie</string>
+    <string name="tvm_k_continuar">Seguir viendo</string>
+    <string name="cenas_vazio">Aún no hay escenas. Crea una aquí abajo.</string>
+    <string name="cenas_det">Créalas y bórralas aquí o en el móvil.</string>
+</resources>

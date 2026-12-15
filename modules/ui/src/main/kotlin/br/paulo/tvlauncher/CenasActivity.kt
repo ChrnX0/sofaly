@@ -13,14 +13,21 @@ import android.widget.TextView
 import br.paulo.tvlauncher.mcp.ComandosIa
 import br.paulo.tvlauncher.network.Cenas
 import br.paulo.tvlauncher.network.CenasProntas
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.player.CanalBusca
+import br.paulo.tvlauncher.settings.OpcaoTv
+import br.paulo.tvlauncher.settings.listaNaTv
+import br.paulo.tvlauncher.settings.textoNaTv
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * Tela "Cenas" na TV (14/11/2026, ideia 4). Antes a cena só rodava por link; agora também pelo controle: abre pelo
  * tile Cenas do painel rápido ou por voz ("Ok Google, abrir Cenas", alias VozCenas em AtalhoVozActivity).
  * Uma linha por cena (nome + o que ela faz); OK roda pelo mesmo caminho do link ([Cenas.rodar] → PedidoIa, com as
  * Confirmações e o aviso do que fez) e fecha a tela, para a cena abrir o que precisar por cima da HOME.
- * Criar e editar continua no painel web (Extras › Cenas): montar ação por ação com o controle seria lento demais.
+ * Criar e apagar também na TV (15/12/2026, Paulo: "nada o que eu faça no celular pode faltar na TV"): nome pelo teclado,
+ * até [ComandosIa.MAX_ACOES] ações escolhidas em listas ([montar]); o painel web continua como atalho ("Fazer no celular").
  * Visual igual ao das Rotinas (Estilo), copiado de propósito.
  */
 class CenasActivity : Activity() {
@@ -64,6 +71,17 @@ class CenasActivity : Activity() {
                 if (m.pedeCanal) pedirCanal(nomes.getValue(m)) { canal -> criar(m, nomes.getValue(m), canal) } else criar(m, nomes.getValue(m), null)
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
         }
+        // Criar, apagar e o atalho do celular (15/12/2026): tudo o que o painel faz com cenas também pelo controle.
+        lista.addView(Estilo.secao(this, getString(R.string.tvm_cena_secao)))
+        lista.addView(linha(getString(R.string.tvm_cena_criar), getString(R.string.tvm_cena_criar_det)) { criarNaTv() },
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
+        if (cenas.isNotEmpty()) lista.addView(linha(getString(R.string.tvm_cena_apagar), getString(R.string.tvm_cena_apagar_det)) { apagarNaTv() },
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
+        lista.addView(linha(getString(R.string.cfg_no_celular), getString(R.string.qrd_cenas_det)) {
+            startActivity(TvScreens.intent(this, TvScreens.PANEL_QR)
+                .putExtra(TvScreens.PANEL_QR_EXTRA_TARGET, DestinoPainel.CENAS.name)
+                .putExtra(TvScreens.PANEL_QR_EXTRA_TITLE, getString(R.string.cenas_titulo)))
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
         setContentView(raiz)
         (0 until lista.childCount).map { lista.getChildAt(it) }.firstOrNull { it.isFocusable }?.requestFocus()
     }
@@ -71,6 +89,7 @@ class CenasActivity : Activity() {
     private fun pedirCanal(titulo: String, aoEscolher: (String) -> Unit) {
         val campo = android.widget.EditText(this).apply {
             hint = getString(R.string.cpr_canal_dica); isSingleLine = true
+            contentDescription = hint   // o leitor de tela diz o nome do campo (SenhaTemNomeTest)
             filters = arrayOf(android.text.InputFilter.LengthFilter(CanalBusca.MAX_TERMO))
         }
         CaixaTv(this).setTitle(getString(R.string.cpr_canal, titulo))
@@ -86,6 +105,102 @@ class CenasActivity : Activity() {
         if (r.startsWith("erro:")) { android.widget.Toast.makeText(this, r.removePrefix("erro:").trim(), android.widget.Toast.LENGTH_LONG).show(); return }
         recreateOnce()
     }
+
+    /** Pede o nome e abre o montador. Nome repetido é recusado já aqui (o painel também não deixa duas com o mesmo nome). */
+    private fun criarNaTv() {
+        textoNaTv(getString(R.string.tvm_cena_nome), getString(R.string.tvm_cena_nome), max = 40) { nome ->
+            if (Cenas.lista(this).any { it.nome.equals(nome, ignoreCase = true) }) aviso(getString(R.string.tvm_cena_repetida))
+            else montar(nome, ArrayList())
+        }
+    }
+
+    /**
+     * O montador: cada ação já escolhida é uma linha (OK tira), depois "Adicionar ação…" e "Salvar". As frases são as do
+     * aviso que a TV mostra ao rodar ([ComandosIa.conferir]), já no idioma da TV: o que se vê aqui é o que vai acontecer.
+     */
+    private fun montar(nome: String, acoes: MutableList<JSONObject>) {
+        val apps = Cenas.appsInstalados(this)
+        val frases = try { ComandosIa.conferir(json(acoes), apps).acoes.map { it.descricao } } catch (_: Exception) { emptyList() }
+        val opcoes = ArrayList<OpcaoTv>()
+        acoes.forEachIndexed { i, _ ->
+            opcoes += OpcaoTv(frases.getOrElse(i) { "?" }, getString(R.string.tvm_item_apagar)) { acoes.removeAt(i); montar(nome, acoes) }
+        }
+        if (acoes.size < ComandosIa.MAX_ACOES) opcoes += OpcaoTv(getString(R.string.tvm_cena_add), getString(R.string.tvm_cena_max)) {
+            escolherTipo(apps) { nova -> acoes += nova; montar(nome, acoes) }
+        }
+        opcoes += OpcaoTv(getString(R.string.tvm_cena_salvar), null) {
+            if (acoes.isEmpty()) { aviso(getString(R.string.tvm_cena_vazia)); montar(nome, acoes); return@OpcaoTv }
+            val r = Cenas.criar(this, nome, json(acoes), apps)
+            if (r.startsWith("erro:")) aviso(getString(R.string.tvm_cena_erro, r.removePrefix("erro:").trim())) else recreateOnce()
+        }
+        listaNaTv(getString(R.string.tvm_cena_nova, nome), opcoes, foco = acoes.size)
+    }
+
+    private fun json(acoes: List<JSONObject>) = JSONObject().put("acoes", JSONArray(acoes)).toString()
+
+    /** 1º nível: o tipo de ação. Os tipos são os do catálogo fechado [ComandosIa] (os mesmos do painel). */
+    private fun escolherTipo(apps: Map<String, String>, aoEscolher: (JSONObject) -> Unit) {
+        fun a(tipo: String) = JSONObject().put("tipo", tipo)
+        fun texto(rot: Int, max: Int, montar: (String) -> JSONObject) = OpcaoTv(getString(rot)) {
+            textoNaTv(getString(rot), getString(rot), max = max) { aoEscolher(montar(it)) }
+        }
+        val tipos = listOf(
+            OpcaoTv(getString(R.string.tvm_k_app)) {
+                escolher(getString(R.string.tvm_k_app), apps.entries.sortedBy { it.value.lowercase() }.map { a("abrir_app").put("pacote", it.key) }, apps, aoEscolher)
+            },
+            OpcaoTv(getString(R.string.tvm_k_tela)) {
+                escolher(getString(R.string.tvm_k_tela), ComandosIa.TELAS.keys.map { a("abrir_tela").put("tela", it) }, apps, aoEscolher)
+            },
+            OpcaoTv(getString(R.string.tvm_k_volume)) {
+                escolher(getString(R.string.tvm_k_volume), listOf(a("volume").put("acao", "subir").put("vezes", 3),
+                    a("volume").put("acao", "descer").put("vezes", 3), a("volume").put("acao", "mudo")), apps, aoEscolher)
+            },
+            OpcaoTv(getString(R.string.tvm_k_midia)) {
+                escolher(getString(R.string.tvm_k_midia), ComandosIa.MIDIA.keys.map { a("midia").put("acao", it) }, apps, aoEscolher)
+            },
+            OpcaoTv(getString(R.string.tvm_k_visita)) {
+                escolher(getString(R.string.tvm_k_visita), listOf(true, false).map { a("modo_visita").put("ligado", it) }, apps, aoEscolher)
+            },
+            OpcaoTv(getString(R.string.tvm_k_filtro)) {
+                escolher(getString(R.string.tvm_k_filtro), listOf(true, false).map { a("filtro_noturno").put("ligado", it) }, apps, aoEscolher)
+            },
+            OpcaoTv(getString(R.string.tvm_k_desligar)) {
+                escolher(getString(R.string.tvm_k_desligar), listOf(15, 30, 60, 90, 120, 0).map { a("desligar_em").put("minutos", it) }, apps, aoEscolher)
+            },
+            OpcaoTv(getString(R.string.tvm_k_timer)) {
+                escolher(getString(R.string.tvm_k_timer), listOf(5, 10, 15, 30, 60).map { a("timer").put("minutos", it) }, apps, aoEscolher)
+            },
+            texto(R.string.tvm_k_recado, 200) { a("recado").put("texto", it) },
+            texto(R.string.tvm_k_canal, CanalBusca.MAX_TERMO) { a("tocar_canal").put("canal", it) },
+            texto(R.string.tvm_k_compras, 60) { a("mural").put("lista", "compras").put("texto", it) },
+            texto(R.string.tvm_k_titulo, ComandosIa.MAX_TITULO) { a("tocar_titulo").put("titulo", it) },
+            OpcaoTv(getString(R.string.tvm_k_continuar)) { aoEscolher(a("continuar")) },
+        )
+        listaNaTv(getString(R.string.tvm_cena_add), tipos)
+    }
+
+    /** 2º nível: as opções do tipo, cada uma com a frase que a TV vai dizer. O que o catálogo recusar não aparece. */
+    private fun escolher(titulo: String, candidatas: List<JSONObject>, apps: Map<String, String>, aoEscolher: (JSONObject) -> Unit) {
+        val opcoes = candidatas.mapNotNull { o ->
+            val f = try { ComandosIa.conferir(json(listOf(o)), apps).acoes.firstOrNull()?.descricao } catch (_: Exception) { null }
+            f?.let { OpcaoTv(it) { aoEscolher(o) } }
+        }
+        if (opcoes.isEmpty()) { aviso(getString(R.string.tvm_cena_vazia)); return }
+        listaNaTv(titulo, opcoes)
+    }
+
+    private fun apagarNaTv() {
+        listaNaTv(getString(R.string.tvm_cena_apagar), Cenas.lista(this).map { c ->
+            OpcaoTv(c.nome) {
+                CaixaTv(this).setTitle(getString(R.string.tvm_cena_apagar_pergunta, c.nome))
+                    .setNegativeButton(getString(R.string.cl_cancelar), null)
+                    .setPositiveButton(getString(R.string.tvm_cena_apagar_sim)) { _, _ -> if (Cenas.apagar(this, c.nome)) recreateOnce() }
+                    .show()
+            }
+        })
+    }
+
+    private fun aviso(t: String) = android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_LONG).show()
 
     private fun linha(titulo: String, detalhe: String, aoClicar: () -> Unit): TextView = TextView(this).apply {
         isFocusable = true

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">가족 게시판</string>
+    <string name="tvm_mostrar">TV에 표시: %1$s</string>
+    <string name="tvm_mostrar_det">화면 보호기와 아일랜드에 메모 표시</string>
+    <string name="tvm_compras">장보기 목록(%1$d)</string>
+    <string name="tvm_recados">고정된 메모(%1$d)</string>
+    <string name="tvm_adicionar">추가…</string>
+    <string name="tvm_cheia">목록이 가득 찼습니다. 먼저 하나를 삭제하세요</string>
+    <string name="tvm_recado_novo_det">최대 3개, 가장 오래된 것이 빠집니다</string>
+    <string name="tvm_item_apagar">OK로 삭제</string>
+    <string name="tvm_lido">읽음</string>
+    <string name="tvm_nao_lido">읽지 않음</string>
+    <string name="tvm_marcar_lido">읽음으로 표시</string>
+    <string name="tvm_marcar_nao_lido">읽지 않음으로 표시</string>
+    <string name="tvm_limpar">목록 비우기</string>
+    <string name="tvm_limpar_pergunta">이 목록의 항목을 모두 삭제할까요?</string>
+    <string name="tvm_texto_dica">여기에 입력</string>
+    <string name="tvm_salvo">저장됨</string>
+    <string name="tvm_cena_secao">내 장면</string>
+    <string name="tvm_cena_criar">장면 만들기…</string>
+    <string name="tvm_cena_criar_det">리모컨으로 고르는 최대 5개 동작</string>
+    <string name="tvm_cena_apagar">장면 삭제…</string>
+    <string name="tvm_cena_apagar_det">삭제 전에 확인합니다</string>
+    <string name="tvm_cena_apagar_sim">삭제</string>
+    <string name="tvm_cena_nome">장면 이름</string>
+    <string name="tvm_cena_repetida">같은 이름의 장면이 이미 있습니다</string>
+    <string name="tvm_cena_nova">장면: %1$s</string>
+    <string name="tvm_cena_add">동작 추가…</string>
+    <string name="tvm_cena_max">최대 5개 동작</string>
+    <string name="tvm_cena_salvar">장면 저장</string>
+    <string name="tvm_cena_vazia">동작을 하나 이상 추가하세요</string>
+    <string name="tvm_cena_apagar_pergunta">\"%1$s\" 장면을 삭제할까요?</string>
+    <string name="tvm_cena_erro">저장하지 못했습니다: %1$s</string>
+    <string name="tvm_k_app">앱 열기</string>
+    <string name="tvm_k_tela">화면 열기</string>
+    <string name="tvm_k_volume">볼륨 변경</string>
+    <string name="tvm_k_midia">재생 또는 일시정지</string>
+    <string name="tvm_k_visita">방문 모드</string>
+    <string name="tvm_k_filtro">야간 필터</string>
+    <string name="tvm_k_desligar">나중에 TV 끄기</string>
+    <string name="tvm_k_timer">타이머 시작</string>
+    <string name="tvm_k_recado">화면에 메모</string>
+    <string name="tvm_k_canal">TV 채널</string>
+    <string name="tvm_k_compras">장보기 목록에 추가</string>
+    <string name="tvm_k_titulo">영화나 시리즈 재생</string>
+    <string name="tvm_k_continuar">이어서 보기</string>
+    <string name="cenas_vazio">아직 장면이 없습니다. 아래에서 만드세요.</string>
+    <string name="cenas_det">여기나 휴대폰에서 만들고 삭제하세요.</string>
+</resources>

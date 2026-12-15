@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Rodinná nástěnka</string>
+    <string name="tvm_mostrar">Zobrazit na televizi: %1$s</string>
+    <string name="tvm_mostrar_det">Vzkazy na spořiči a na Ostrově</string>
+    <string name="tvm_compras">Nákupní seznam (%1$d)</string>
+    <string name="tvm_recados">Připnuté vzkazy (%1$d)</string>
+    <string name="tvm_adicionar">Přidat…</string>
+    <string name="tvm_cheia">Seznam je plný: nejdřív jednu položku smažte</string>
+    <string name="tvm_recado_novo_det">Až 3; nejstarší odejde</string>
+    <string name="tvm_item_apagar">OK smaže</string>
+    <string name="tvm_lido">Přečteno</string>
+    <string name="tvm_nao_lido">Nepřečteno</string>
+    <string name="tvm_marcar_lido">Označit jako přečtené</string>
+    <string name="tvm_marcar_nao_lido">Označit jako nepřečtené</string>
+    <string name="tvm_limpar">Vyprázdnit seznam</string>
+    <string name="tvm_limpar_pergunta">Smazat všechny položky tohoto seznamu?</string>
+    <string name="tvm_texto_dica">Pište sem</string>
+    <string name="tvm_salvo">Uloženo</string>
+    <string name="tvm_cena_secao">Vaše scény</string>
+    <string name="tvm_cena_criar">Vytvořit scénu…</string>
+    <string name="tvm_cena_criar_det">Až 5 akcí vybraných ovladačem</string>
+    <string name="tvm_cena_apagar">Smazat scénu…</string>
+    <string name="tvm_cena_apagar_det">Před smazáním se zeptá</string>
+    <string name="tvm_cena_apagar_sim">Smazat</string>
+    <string name="tvm_cena_nome">Název scény</string>
+    <string name="tvm_cena_repetida">Scéna s tímto názvem už existuje</string>
+    <string name="tvm_cena_nova">Scéna: %1$s</string>
+    <string name="tvm_cena_add">Přidat akci…</string>
+    <string name="tvm_cena_max">Až 5 akcí</string>
+    <string name="tvm_cena_salvar">Uložit scénu</string>
+    <string name="tvm_cena_vazia">Přidejte aspoň jednu akci</string>
+    <string name="tvm_cena_apagar_pergunta">Smazat scénu „%1$s“?</string>
+    <string name="tvm_cena_erro">Uložení se nezdařilo: %1$s</string>
+    <string name="tvm_k_app">Otevřít aplikaci</string>
+    <string name="tvm_k_tela">Otevřít obrazovku</string>
+    <string name="tvm_k_volume">Změnit hlasitost</string>
+    <string name="tvm_k_midia">Přehrát nebo pozastavit</string>
+    <string name="tvm_k_visita">Režim návštěvy</string>
+    <string name="tvm_k_filtro">Noční filtr</string>
+    <string name="tvm_k_desligar">Vypnout televizi později</string>
+    <string name="tvm_k_timer">Spustit časovač</string>
+    <string name="tvm_k_recado">Vzkaz na obrazovce</string>
+    <string name="tvm_k_canal">Televizní kanál</string>
+    <string name="tvm_k_compras">Přidat na nákupní seznam</string>
+    <string name="tvm_k_titulo">Přehrát film nebo seriál</string>
+    <string name="tvm_k_continuar">Pokračovat ve sledování</string>
+    <string name="cenas_vazio">Zatím žádné scény. Vytvořte jednu níže.</string>
+    <string name="cenas_det">Vytvářejte a mažte je tady nebo v telefonu.</string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Avizierul familiei</string>
+    <string name="tvm_mostrar">Arată pe televizor: %1$s</string>
+    <string name="tvm_mostrar_det">Mesaje pe protectorul de ecran și pe Insulă</string>
+    <string name="tvm_compras">Listă de cumpărături (%1$d)</string>
+    <string name="tvm_recados">Mesaje fixate (%1$d)</string>
+    <string name="tvm_adicionar">Adaugă…</string>
+    <string name="tvm_cheia">Listă plină: șterge mai întâi unul</string>
+    <string name="tvm_recado_novo_det">Până la 3; cel mai vechi pleacă</string>
+    <string name="tvm_item_apagar">OK îl șterge</string>
+    <string name="tvm_lido">Citit</string>
+    <string name="tvm_nao_lido">Necitit</string>
+    <string name="tvm_marcar_lido">Marchează ca citit</string>
+    <string name="tvm_marcar_nao_lido">Marchează ca necitit</string>
+    <string name="tvm_limpar">Golește lista</string>
+    <string name="tvm_limpar_pergunta">Ștergi toate elementele din această listă?</string>
+    <string name="tvm_texto_dica">Scrie aici</string>
+    <string name="tvm_salvo">Salvat</string>
+    <string name="tvm_cena_secao">Scenele tale</string>
+    <string name="tvm_cena_criar">Creează o scenă…</string>
+    <string name="tvm_cena_criar_det">Până la 5 acțiuni, alese cu telecomanda</string>
+    <string name="tvm_cena_apagar">Șterge o scenă…</string>
+    <string name="tvm_cena_apagar_det">Întreabă înainte de ștergere</string>
+    <string name="tvm_cena_apagar_sim">Șterge</string>
+    <string name="tvm_cena_nome">Numele scenei</string>
+    <string name="tvm_cena_repetida">Există deja o scenă cu acest nume</string>
+    <string name="tvm_cena_nova">Scenă: %1$s</string>
+    <string name="tvm_cena_add">Adaugă o acțiune…</string>
+    <string name="tvm_cena_max">Până la 5 acțiuni</string>
+    <string name="tvm_cena_salvar">Salvează scena</string>
+    <string name="tvm_cena_vazia">Adaugă cel puțin o acțiune</string>
+    <string name="tvm_cena_apagar_pergunta">Ștergi scena „%1$s”?</string>
+    <string name="tvm_cena_erro">Nu s-a putut salva: %1$s</string>
+    <string name="tvm_k_app">Deschide o aplicație</string>
+    <string name="tvm_k_tela">Deschide un ecran</string>
+    <string name="tvm_k_volume">Schimbă volumul</string>
+    <string name="tvm_k_midia">Redă sau pune pauză</string>
+    <string name="tvm_k_visita">Mod vizită</string>
+    <string name="tvm_k_filtro">Filtru de noapte</string>
+    <string name="tvm_k_desligar">Oprește televizorul mai târziu</string>
+    <string name="tvm_k_timer">Pornește un cronometru</string>
+    <string name="tvm_k_recado">Mesaj pe ecran</string>
+    <string name="tvm_k_canal">Canal TV</string>
+    <string name="tvm_k_compras">Adaugă pe lista de cumpărături</string>
+    <string name="tvm_k_titulo">Redă un film sau un serial</string>
+    <string name="tvm_k_continuar">Continuă vizionarea</string>
+    <string name="cenas_vazio">Încă nu ai scene. Creează una mai jos.</string>
+    <string name="cenas_det">Creează-le și șterge-le aici sau pe telefon.</string>
+</resources>

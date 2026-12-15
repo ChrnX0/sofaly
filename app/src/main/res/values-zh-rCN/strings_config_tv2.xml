@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">家庭留言板</string>
+    <string name="tvm_mostrar">在电视上显示：%1$s</string>
+    <string name="tvm_mostrar_det">在屏保和灵动岛上显示留言</string>
+    <string name="tvm_compras">购物清单（%1$d）</string>
+    <string name="tvm_recados">置顶留言（%1$d）</string>
+    <string name="tvm_adicionar">添加…</string>
+    <string name="tvm_cheia">清单已满：请先删除一项</string>
+    <string name="tvm_recado_novo_det">最多 3 条，最早的一条会移除</string>
+    <string name="tvm_item_apagar">按 OK 删除</string>
+    <string name="tvm_lido">已读</string>
+    <string name="tvm_nao_lido">未读</string>
+    <string name="tvm_marcar_lido">标为已读</string>
+    <string name="tvm_marcar_nao_lido">标为未读</string>
+    <string name="tvm_limpar">清空清单</string>
+    <string name="tvm_limpar_pergunta">删除此清单中的所有项目？</string>
+    <string name="tvm_texto_dica">在此输入</string>
+    <string name="tvm_salvo">已保存</string>
+    <string name="tvm_cena_secao">你的场景</string>
+    <string name="tvm_cena_criar">创建场景…</string>
+    <string name="tvm_cena_criar_det">最多 5 个操作，用遥控器选择</string>
+    <string name="tvm_cena_apagar">删除场景…</string>
+    <string name="tvm_cena_apagar_det">删除前会询问</string>
+    <string name="tvm_cena_apagar_sim">删除</string>
+    <string name="tvm_cena_nome">场景名称</string>
+    <string name="tvm_cena_repetida">已有同名场景</string>
+    <string name="tvm_cena_nova">场景：%1$s</string>
+    <string name="tvm_cena_add">添加操作…</string>
+    <string name="tvm_cena_max">最多 5 个操作</string>
+    <string name="tvm_cena_salvar">保存场景</string>
+    <string name="tvm_cena_vazia">请至少添加一个操作</string>
+    <string name="tvm_cena_apagar_pergunta">删除场景“%1$s”？</string>
+    <string name="tvm_cena_erro">无法保存：%1$s</string>
+    <string name="tvm_k_app">打开应用</string>
+    <string name="tvm_k_tela">打开页面</string>
+    <string name="tvm_k_volume">调节音量</string>
+    <string name="tvm_k_midia">播放或暂停</string>
+    <string name="tvm_k_visita">访客模式</string>
+    <string name="tvm_k_filtro">夜间滤镜</string>
+    <string name="tvm_k_desligar">稍后关闭电视</string>
+    <string name="tvm_k_timer">开始计时</string>
+    <string name="tvm_k_recado">屏幕留言</string>
+    <string name="tvm_k_canal">电视频道</string>
+    <string name="tvm_k_compras">加入购物清单</string>
+    <string name="tvm_k_titulo">播放电影或剧集</string>
+    <string name="tvm_k_continuar">继续观看</string>
+    <string name="cenas_vazio">还没有场景。在下方创建一个。</string>
+    <string name="cenas_det">可在这里或手机上创建和删除。</string>
+</resources>

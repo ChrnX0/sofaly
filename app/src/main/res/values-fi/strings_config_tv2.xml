@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Perheen ilmoitustaulu</string>
+    <string name="tvm_mostrar">Näytä televisiossa: %1$s</string>
+    <string name="tvm_mostrar_det">Viestit näytönsäästäjässä ja Saarella</string>
+    <string name="tvm_compras">Ostoslista (%1$d)</string>
+    <string name="tvm_recados">Kiinnitetyt viestit (%1$d)</string>
+    <string name="tvm_adicionar">Lisää…</string>
+    <string name="tvm_cheia">Lista täynnä: poista ensin yksi</string>
+    <string name="tvm_recado_novo_det">Enintään 3; vanhin poistuu</string>
+    <string name="tvm_item_apagar">OK poistaa sen</string>
+    <string name="tvm_lido">Luettu</string>
+    <string name="tvm_nao_lido">Lukematon</string>
+    <string name="tvm_marcar_lido">Merkitse luetuksi</string>
+    <string name="tvm_marcar_nao_lido">Merkitse lukemattomaksi</string>
+    <string name="tvm_limpar">Tyhjennä lista</string>
+    <string name="tvm_limpar_pergunta">Poistetaanko kaikki listan kohteet?</string>
+    <string name="tvm_texto_dica">Kirjoita tähän</string>
+    <string name="tvm_salvo">Tallennettu</string>
+    <string name="tvm_cena_secao">Omat näkymäsi</string>
+    <string name="tvm_cena_criar">Luo näkymä…</string>
+    <string name="tvm_cena_criar_det">Enintään 5 toimintoa, valitaan kaukosäätimellä</string>
+    <string name="tvm_cena_apagar">Poista näkymä…</string>
+    <string name="tvm_cena_apagar_det">Kysyy ennen poistamista</string>
+    <string name="tvm_cena_apagar_sim">Poista</string>
+    <string name="tvm_cena_nome">Näkymän nimi</string>
+    <string name="tvm_cena_repetida">Tämän niminen näkymä on jo olemassa</string>
+    <string name="tvm_cena_nova">Näkymä: %1$s</string>
+    <string name="tvm_cena_add">Lisää toiminto…</string>
+    <string name="tvm_cena_max">Enintään 5 toimintoa</string>
+    <string name="tvm_cena_salvar">Tallenna näkymä</string>
+    <string name="tvm_cena_vazia">Lisää vähintään yksi toiminto</string>
+    <string name="tvm_cena_apagar_pergunta">Poistetaanko näkymä \"%1$s\"?</string>
+    <string name="tvm_cena_erro">Tallennus epäonnistui: %1$s</string>
+    <string name="tvm_k_app">Avaa sovellus</string>
+    <string name="tvm_k_tela">Avaa näkymä TV:ssä</string>
+    <string name="tvm_k_volume">Muuta äänenvoimakkuutta</string>
+    <string name="tvm_k_midia">Toista tai keskeytä</string>
+    <string name="tvm_k_visita">Vierailutila</string>
+    <string name="tvm_k_filtro">Yösuodatin</string>
+    <string name="tvm_k_desligar">Sammuta TV myöhemmin</string>
+    <string name="tvm_k_timer">Käynnistä ajastin</string>
+    <string name="tvm_k_recado">Viesti ruudulla</string>
+    <string name="tvm_k_canal">TV-kanava</string>
+    <string name="tvm_k_compras">Lisää ostoslistaan</string>
+    <string name="tvm_k_titulo">Toista elokuva tai sarja</string>
+    <string name="tvm_k_continuar">Jatka katsomista</string>
+    <string name="cenas_vazio">Ei vielä näkymiä. Luo yksi alta.</string>
+    <string name="cenas_det">Luo ja poista ne täällä tai puhelimessa.</string>
+</resources>

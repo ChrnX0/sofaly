@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Familjens anslagstavla</string>
+    <string name="tvm_mostrar">Visa på tv:n: %1$s</string>
+    <string name="tvm_mostrar_det">Meddelanden på skärmsläckaren och Ön</string>
+    <string name="tvm_compras">Inköpslista (%1$d)</string>
+    <string name="tvm_recados">Fästa meddelanden (%1$d)</string>
+    <string name="tvm_adicionar">Lägg till…</string>
+    <string name="tvm_cheia">Listan är full: ta bort en först</string>
+    <string name="tvm_recado_novo_det">Upp till 3; den äldsta försvinner</string>
+    <string name="tvm_item_apagar">OK tar bort den</string>
+    <string name="tvm_lido">Läst</string>
+    <string name="tvm_nao_lido">Oläst</string>
+    <string name="tvm_marcar_lido">Markera som läst</string>
+    <string name="tvm_marcar_nao_lido">Markera som oläst</string>
+    <string name="tvm_limpar">Töm listan</string>
+    <string name="tvm_limpar_pergunta">Ta bort alla objekt i listan?</string>
+    <string name="tvm_texto_dica">Skriv här</string>
+    <string name="tvm_salvo">Sparat</string>
+    <string name="tvm_cena_secao">Dina scener</string>
+    <string name="tvm_cena_criar">Skapa scen…</string>
+    <string name="tvm_cena_criar_det">Upp till 5 åtgärder, valda med fjärrkontrollen</string>
+    <string name="tvm_cena_apagar">Ta bort en scen…</string>
+    <string name="tvm_cena_apagar_det">Frågar innan borttagning</string>
+    <string name="tvm_cena_apagar_sim">Ta bort</string>
+    <string name="tvm_cena_nome">Scenens namn</string>
+    <string name="tvm_cena_repetida">Det finns redan en scen med det namnet</string>
+    <string name="tvm_cena_nova">Scen: %1$s</string>
+    <string name="tvm_cena_add">Lägg till åtgärd…</string>
+    <string name="tvm_cena_max">Upp till 5 åtgärder</string>
+    <string name="tvm_cena_salvar">Spara scenen</string>
+    <string name="tvm_cena_vazia">Lägg till minst en åtgärd</string>
+    <string name="tvm_cena_apagar_pergunta">Ta bort scenen \"%1$s\"?</string>
+    <string name="tvm_cena_erro">Kunde inte spara: %1$s</string>
+    <string name="tvm_k_app">Öppna en app</string>
+    <string name="tvm_k_tela">Öppna en skärm</string>
+    <string name="tvm_k_volume">Ändra volymen</string>
+    <string name="tvm_k_midia">Spela eller pausa</string>
+    <string name="tvm_k_visita">Besöksläge</string>
+    <string name="tvm_k_filtro">Nattfilter</string>
+    <string name="tvm_k_desligar">Stäng av tv:n senare</string>
+    <string name="tvm_k_timer">Starta en timer</string>
+    <string name="tvm_k_recado">Meddelande på skärmen</string>
+    <string name="tvm_k_canal">Tv-kanal</string>
+    <string name="tvm_k_compras">Lägg till i inköpslistan</string>
+    <string name="tvm_k_titulo">Spela film eller serie</string>
+    <string name="tvm_k_continuar">Fortsätt titta</string>
+    <string name="cenas_vazio">Inga scener ännu. Skapa en nedan.</string>
+    <string name="cenas_det">Skapa och ta bort dem här eller i mobilen.</string>
+</resources>

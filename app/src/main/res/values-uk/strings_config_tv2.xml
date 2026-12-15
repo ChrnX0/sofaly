@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Сімейна дошка</string>
+    <string name="tvm_mostrar">Показувати на телевізорі: %1$s</string>
+    <string name="tvm_mostrar_det">Записки на заставці та на Острові</string>
+    <string name="tvm_compras">Список покупок (%1$d)</string>
+    <string name="tvm_recados">Закріплені записки (%1$d)</string>
+    <string name="tvm_adicionar">Додати…</string>
+    <string name="tvm_cheia">Список повний: спершу видаліть один пункт</string>
+    <string name="tvm_recado_novo_det">До 3; найстаріша зникає</string>
+    <string name="tvm_item_apagar">OK видаляє</string>
+    <string name="tvm_lido">Прочитано</string>
+    <string name="tvm_nao_lido">Не прочитано</string>
+    <string name="tvm_marcar_lido">Позначити як прочитане</string>
+    <string name="tvm_marcar_nao_lido">Позначити як непрочитане</string>
+    <string name="tvm_limpar">Очистити список</string>
+    <string name="tvm_limpar_pergunta">Видалити всі пункти цього списку?</string>
+    <string name="tvm_texto_dica">Пишіть тут</string>
+    <string name="tvm_salvo">Збережено</string>
+    <string name="tvm_cena_secao">Ваші сцени</string>
+    <string name="tvm_cena_criar">Створити сцену…</string>
+    <string name="tvm_cena_criar_det">До 5 дій, вибраних пультом</string>
+    <string name="tvm_cena_apagar">Видалити сцену…</string>
+    <string name="tvm_cena_apagar_det">Питає перед видаленням</string>
+    <string name="tvm_cena_apagar_sim">Видалити</string>
+    <string name="tvm_cena_nome">Назва сцени</string>
+    <string name="tvm_cena_repetida">Сцена з такою назвою вже є</string>
+    <string name="tvm_cena_nova">Сцена: %1$s</string>
+    <string name="tvm_cena_add">Додати дію…</string>
+    <string name="tvm_cena_max">До 5 дій</string>
+    <string name="tvm_cena_salvar">Зберегти сцену</string>
+    <string name="tvm_cena_vazia">Додайте хоча б одну дію</string>
+    <string name="tvm_cena_apagar_pergunta">Видалити сцену «%1$s»?</string>
+    <string name="tvm_cena_erro">Не вдалося зберегти: %1$s</string>
+    <string name="tvm_k_app">Відкрити застосунок</string>
+    <string name="tvm_k_tela">Відкрити екран</string>
+    <string name="tvm_k_volume">Змінити гучність</string>
+    <string name="tvm_k_midia">Відтворити або пауза</string>
+    <string name="tvm_k_visita">Режим гостей</string>
+    <string name="tvm_k_filtro">Нічний фільтр</string>
+    <string name="tvm_k_desligar">Вимкнути телевізор пізніше</string>
+    <string name="tvm_k_timer">Запустити таймер</string>
+    <string name="tvm_k_recado">Записка на екрані</string>
+    <string name="tvm_k_canal">Телеканал</string>
+    <string name="tvm_k_compras">Додати до списку покупок</string>
+    <string name="tvm_k_titulo">Увімкнути фільм або серіал</string>
+    <string name="tvm_k_continuar">Продовжити перегляд</string>
+    <string name="cenas_vazio">Сцен поки немає. Створіть сцену нижче.</string>
+    <string name="cenas_det">Створюйте та видаляйте їх тут або в телефоні.</string>
+</resources>

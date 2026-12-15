@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Family board</string>
+    <string name="tvm_mostrar">Show on the TV: %1$s</string>
+    <string name="tvm_mostrar_det">Notes on the screensaver and the Island</string>
+    <string name="tvm_compras">Shopping list (%1$d)</string>
+    <string name="tvm_recados">Pinned notes (%1$d)</string>
+    <string name="tvm_adicionar">Add…</string>
+    <string name="tvm_cheia">List full: delete one first</string>
+    <string name="tvm_recado_novo_det">Up to 3; the oldest one leaves</string>
+    <string name="tvm_item_apagar">OK deletes it</string>
+    <string name="tvm_lido">Read</string>
+    <string name="tvm_nao_lido">Not read</string>
+    <string name="tvm_marcar_lido">Mark as read</string>
+    <string name="tvm_marcar_nao_lido">Mark as not read</string>
+    <string name="tvm_limpar">Clear the list</string>
+    <string name="tvm_limpar_pergunta">Delete every item of this list?</string>
+    <string name="tvm_texto_dica">Write here</string>
+    <string name="tvm_salvo">Saved</string>
+    <string name="tvm_cena_secao">Your scenes</string>
+    <string name="tvm_cena_criar">Create a scene…</string>
+    <string name="tvm_cena_criar_det">Up to 5 actions, chosen with the remote</string>
+    <string name="tvm_cena_apagar">Delete a scene…</string>
+    <string name="tvm_cena_apagar_det">Asks before deleting</string>
+    <string name="tvm_cena_apagar_sim">Delete</string>
+    <string name="tvm_cena_nome">Scene name</string>
+    <string name="tvm_cena_repetida">A scene with this name already exists</string>
+    <string name="tvm_cena_nova">Scene: %1$s</string>
+    <string name="tvm_cena_add">Add an action…</string>
+    <string name="tvm_cena_max">Up to 5 actions</string>
+    <string name="tvm_cena_salvar">Save the scene</string>
+    <string name="tvm_cena_vazia">Add at least one action</string>
+    <string name="tvm_cena_apagar_pergunta">Delete the scene \"%1$s\"?</string>
+    <string name="tvm_cena_erro">Couldn\'t save: %1$s</string>
+    <string name="tvm_k_app">Open an app</string>
+    <string name="tvm_k_tela">Open a screen</string>
+    <string name="tvm_k_volume">Change the volume</string>
+    <string name="tvm_k_midia">Play or pause</string>
+    <string name="tvm_k_visita">Visit mode</string>
+    <string name="tvm_k_filtro">Night filter</string>
+    <string name="tvm_k_desligar">Turn the TV off later</string>
+    <string name="tvm_k_timer">Start a timer</string>
+    <string name="tvm_k_recado">Notice on the screen</string>
+    <string name="tvm_k_canal">TV channel</string>
+    <string name="tvm_k_compras">Add to the shopping list</string>
+    <string name="tvm_k_titulo">Play a movie or series</string>
+    <string name="tvm_k_continuar">Continue watching</string>
+    <string name="cenas_vazio">No scenes yet. Create one below.</string>
+    <string name="cenas_det">Create and delete them here or on your phone.</string>
+</resources>

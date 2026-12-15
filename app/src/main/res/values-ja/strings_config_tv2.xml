@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">家族の伝言板</string>
+    <string name="tvm_mostrar">テレビに表示: %1$s</string>
+    <string name="tvm_mostrar_det">スクリーンセーバーとアイランドに伝言を表示</string>
+    <string name="tvm_compras">買い物リスト（%1$d）</string>
+    <string name="tvm_recados">固定した伝言（%1$d）</string>
+    <string name="tvm_adicionar">追加…</string>
+    <string name="tvm_cheia">リストがいっぱいです。先に1つ削除してください</string>
+    <string name="tvm_recado_novo_det">最大3件。いちばん古いものが消えます</string>
+    <string name="tvm_item_apagar">OKで削除</string>
+    <string name="tvm_lido">既読</string>
+    <string name="tvm_nao_lido">未読</string>
+    <string name="tvm_marcar_lido">既読にする</string>
+    <string name="tvm_marcar_nao_lido">未読にする</string>
+    <string name="tvm_limpar">リストを空にする</string>
+    <string name="tvm_limpar_pergunta">このリストの項目をすべて削除しますか？</string>
+    <string name="tvm_texto_dica">ここに入力</string>
+    <string name="tvm_salvo">保存しました</string>
+    <string name="tvm_cena_secao">あなたのシーン</string>
+    <string name="tvm_cena_criar">シーンを作成…</string>
+    <string name="tvm_cena_criar_det">リモコンで選ぶ最大5つの操作</string>
+    <string name="tvm_cena_apagar">シーンを削除…</string>
+    <string name="tvm_cena_apagar_det">削除の前に確認します</string>
+    <string name="tvm_cena_apagar_sim">削除</string>
+    <string name="tvm_cena_nome">シーン名</string>
+    <string name="tvm_cena_repetida">同じ名前のシーンがすでにあります</string>
+    <string name="tvm_cena_nova">シーン: %1$s</string>
+    <string name="tvm_cena_add">操作を追加…</string>
+    <string name="tvm_cena_max">最大5つの操作</string>
+    <string name="tvm_cena_salvar">シーンを保存</string>
+    <string name="tvm_cena_vazia">操作を1つ以上追加してください</string>
+    <string name="tvm_cena_apagar_pergunta">シーン「%1$s」を削除しますか？</string>
+    <string name="tvm_cena_erro">保存できませんでした: %1$s</string>
+    <string name="tvm_k_app">アプリを開く</string>
+    <string name="tvm_k_tela">画面を開く</string>
+    <string name="tvm_k_volume">音量を変える</string>
+    <string name="tvm_k_midia">再生または一時停止</string>
+    <string name="tvm_k_visita">来客モード</string>
+    <string name="tvm_k_filtro">夜間フィルター</string>
+    <string name="tvm_k_desligar">あとでテレビを消す</string>
+    <string name="tvm_k_timer">タイマーを開始</string>
+    <string name="tvm_k_recado">画面に伝言</string>
+    <string name="tvm_k_canal">テレビのチャンネル</string>
+    <string name="tvm_k_compras">買い物リストに追加</string>
+    <string name="tvm_k_titulo">映画やシリーズを再生</string>
+    <string name="tvm_k_continuar">続きを見る</string>
+    <string name="cenas_vazio">シーンはまだありません。下から作成できます。</string>
+    <string name="cenas_det">ここかスマートフォンで作成・削除できます。</string>
+</resources>

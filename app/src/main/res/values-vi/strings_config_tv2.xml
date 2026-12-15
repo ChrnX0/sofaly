@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Bảng tin gia đình</string>
+    <string name="tvm_mostrar">Hiện trên TV: %1$s</string>
+    <string name="tvm_mostrar_det">Lời nhắn trên trình bảo vệ màn hình và Đảo</string>
+    <string name="tvm_compras">Danh sách mua sắm (%1$d)</string>
+    <string name="tvm_recados">Lời nhắn đã ghim (%1$d)</string>
+    <string name="tvm_adicionar">Thêm…</string>
+    <string name="tvm_cheia">Danh sách đầy: hãy xóa một mục trước</string>
+    <string name="tvm_recado_novo_det">Tối đa 3; cái cũ nhất bị bỏ</string>
+    <string name="tvm_item_apagar">OK để xóa</string>
+    <string name="tvm_lido">Đã đọc</string>
+    <string name="tvm_nao_lido">Chưa đọc</string>
+    <string name="tvm_marcar_lido">Đánh dấu đã đọc</string>
+    <string name="tvm_marcar_nao_lido">Đánh dấu chưa đọc</string>
+    <string name="tvm_limpar">Xóa hết danh sách</string>
+    <string name="tvm_limpar_pergunta">Xóa mọi mục trong danh sách này?</string>
+    <string name="tvm_texto_dica">Viết ở đây</string>
+    <string name="tvm_salvo">Đã lưu</string>
+    <string name="tvm_cena_secao">Cảnh của bạn</string>
+    <string name="tvm_cena_criar">Tạo cảnh…</string>
+    <string name="tvm_cena_criar_det">Tối đa 5 thao tác, chọn bằng điều khiển</string>
+    <string name="tvm_cena_apagar">Xóa một cảnh…</string>
+    <string name="tvm_cena_apagar_det">Hỏi trước khi xóa</string>
+    <string name="tvm_cena_apagar_sim">Xóa</string>
+    <string name="tvm_cena_nome">Tên cảnh</string>
+    <string name="tvm_cena_repetida">Đã có cảnh trùng tên</string>
+    <string name="tvm_cena_nova">Cảnh: %1$s</string>
+    <string name="tvm_cena_add">Thêm thao tác…</string>
+    <string name="tvm_cena_max">Tối đa 5 thao tác</string>
+    <string name="tvm_cena_salvar">Lưu cảnh</string>
+    <string name="tvm_cena_vazia">Hãy thêm ít nhất một thao tác</string>
+    <string name="tvm_cena_apagar_pergunta">Xóa cảnh \"%1$s\"?</string>
+    <string name="tvm_cena_erro">Không lưu được: %1$s</string>
+    <string name="tvm_k_app">Mở ứng dụng</string>
+    <string name="tvm_k_tela">Mở màn hình</string>
+    <string name="tvm_k_volume">Đổi âm lượng</string>
+    <string name="tvm_k_midia">Phát hoặc tạm dừng</string>
+    <string name="tvm_k_visita">Chế độ khách</string>
+    <string name="tvm_k_filtro">Bộ lọc ban đêm</string>
+    <string name="tvm_k_desligar">Tắt TV sau</string>
+    <string name="tvm_k_timer">Bắt đầu hẹn giờ</string>
+    <string name="tvm_k_recado">Lời nhắn trên màn hình</string>
+    <string name="tvm_k_canal">Kênh TV</string>
+    <string name="tvm_k_compras">Thêm vào danh sách mua sắm</string>
+    <string name="tvm_k_titulo">Phát phim hoặc phim bộ</string>
+    <string name="tvm_k_continuar">Xem tiếp</string>
+    <string name="cenas_vazio">Chưa có cảnh nào. Hãy tạo một cảnh ở dưới.</string>
+    <string name="cenas_det">Tạo và xóa ở đây hoặc trên điện thoại.</string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Mural da família</string>
+    <string name="tvm_mostrar">Mostrar na TV: %1$s</string>
+    <string name="tvm_mostrar_det">Recados no descanso e na Ilha</string>
+    <string name="tvm_compras">Lista de compras (%1$d)</string>
+    <string name="tvm_recados">Recados fixos (%1$d)</string>
+    <string name="tvm_adicionar">Adicionar…</string>
+    <string name="tvm_cheia">Lista cheia: apague um antes</string>
+    <string name="tvm_recado_novo_det">Até 3; o mais antigo sai</string>
+    <string name="tvm_item_apagar">OK apaga</string>
+    <string name="tvm_lido">Lido</string>
+    <string name="tvm_nao_lido">Não lido</string>
+    <string name="tvm_marcar_lido">Marcar como lido</string>
+    <string name="tvm_marcar_nao_lido">Marcar como não lido</string>
+    <string name="tvm_limpar">Limpar a lista</string>
+    <string name="tvm_limpar_pergunta">Apagar todos os itens desta lista?</string>
+    <string name="tvm_texto_dica">Escreva aqui</string>
+    <string name="tvm_salvo">Salvo</string>
+    <string name="tvm_cena_secao">Suas cenas</string>
+    <string name="tvm_cena_criar">Criar cena…</string>
+    <string name="tvm_cena_criar_det">Até 5 ações, escolhidas com o controle</string>
+    <string name="tvm_cena_apagar">Apagar uma cena…</string>
+    <string name="tvm_cena_apagar_det">Pergunta antes de apagar</string>
+    <string name="tvm_cena_apagar_sim">Apagar</string>
+    <string name="tvm_cena_nome">Nome da cena</string>
+    <string name="tvm_cena_repetida">Já existe uma cena com esse nome</string>
+    <string name="tvm_cena_nova">Cena: %1$s</string>
+    <string name="tvm_cena_add">Adicionar ação…</string>
+    <string name="tvm_cena_max">Até 5 ações</string>
+    <string name="tvm_cena_salvar">Salvar a cena</string>
+    <string name="tvm_cena_vazia">Adicione pelo menos uma ação</string>
+    <string name="tvm_cena_apagar_pergunta">Apagar a cena \"%1$s\"?</string>
+    <string name="tvm_cena_erro">Não deu para salvar: %1$s</string>
+    <string name="tvm_k_app">Abrir um app</string>
+    <string name="tvm_k_tela">Abrir uma tela</string>
+    <string name="tvm_k_volume">Mudar o volume</string>
+    <string name="tvm_k_midia">Tocar ou pausar</string>
+    <string name="tvm_k_visita">Modo visita</string>
+    <string name="tvm_k_filtro">Filtro noturno</string>
+    <string name="tvm_k_desligar">Desligar a TV depois</string>
+    <string name="tvm_k_timer">Iniciar um timer</string>
+    <string name="tvm_k_recado">Recado na tela</string>
+    <string name="tvm_k_canal">Canal da TV</string>
+    <string name="tvm_k_compras">Pôr na lista de compras</string>
+    <string name="tvm_k_titulo">Tocar filme ou série</string>
+    <string name="tvm_k_continuar">Continuar assistindo</string>
+    <string name="cenas_vazio">Nenhuma cena ainda. Crie uma aqui embaixo.</string>
+    <string name="cenas_det">Crie e apague aqui ou no celular.</string>
+</resources>

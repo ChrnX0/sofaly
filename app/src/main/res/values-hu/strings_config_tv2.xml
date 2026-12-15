@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">Családi üzenőfal</string>
+    <string name="tvm_mostrar">Megjelenítés a tévén: %1$s</string>
+    <string name="tvm_mostrar_det">Üzenetek a képernyővédőn és a Szigeten</string>
+    <string name="tvm_compras">Bevásárlólista (%1$d)</string>
+    <string name="tvm_recados">Kitűzött üzenetek (%1$d)</string>
+    <string name="tvm_adicionar">Hozzáadás…</string>
+    <string name="tvm_cheia">A lista megtelt: előbb törölj egyet</string>
+    <string name="tvm_recado_novo_det">Legfeljebb 3; a legrégebbi kikerül</string>
+    <string name="tvm_item_apagar">Az OK törli</string>
+    <string name="tvm_lido">Olvasott</string>
+    <string name="tvm_nao_lido">Olvasatlan</string>
+    <string name="tvm_marcar_lido">Megjelölés olvasottként</string>
+    <string name="tvm_marcar_nao_lido">Megjelölés olvasatlanként</string>
+    <string name="tvm_limpar">Lista ürítése</string>
+    <string name="tvm_limpar_pergunta">Törlöd a lista összes elemét?</string>
+    <string name="tvm_texto_dica">Írj ide</string>
+    <string name="tvm_salvo">Mentve</string>
+    <string name="tvm_cena_secao">Jeleneteid</string>
+    <string name="tvm_cena_criar">Jelenet létrehozása…</string>
+    <string name="tvm_cena_criar_det">Legfeljebb 5 művelet, a távirányítóval választva</string>
+    <string name="tvm_cena_apagar">Jelenet törlése…</string>
+    <string name="tvm_cena_apagar_det">Törlés előtt rákérdez</string>
+    <string name="tvm_cena_apagar_sim">Törlés</string>
+    <string name="tvm_cena_nome">A jelenet neve</string>
+    <string name="tvm_cena_repetida">Már van ilyen nevű jelenet</string>
+    <string name="tvm_cena_nova">Jelenet: %1$s</string>
+    <string name="tvm_cena_add">Művelet hozzáadása…</string>
+    <string name="tvm_cena_max">Legfeljebb 5 művelet</string>
+    <string name="tvm_cena_salvar">Jelenet mentése</string>
+    <string name="tvm_cena_vazia">Adj hozzá legalább egy műveletet</string>
+    <string name="tvm_cena_apagar_pergunta">Törlöd a(z) „%1$s” jelenetet?</string>
+    <string name="tvm_cena_erro">Nem sikerült menteni: %1$s</string>
+    <string name="tvm_k_app">Alkalmazás megnyitása</string>
+    <string name="tvm_k_tela">Képernyő megnyitása</string>
+    <string name="tvm_k_volume">Hangerő módosítása</string>
+    <string name="tvm_k_midia">Lejátszás vagy szünet</string>
+    <string name="tvm_k_visita">Vendégmód</string>
+    <string name="tvm_k_filtro">Éjszakai szűrő</string>
+    <string name="tvm_k_desligar">Tévé kikapcsolása később</string>
+    <string name="tvm_k_timer">Időzítő indítása</string>
+    <string name="tvm_k_recado">Üzenet a képernyőn</string>
+    <string name="tvm_k_canal">Tévécsatorna</string>
+    <string name="tvm_k_compras">Hozzáadás a bevásárlólistához</string>
+    <string name="tvm_k_titulo">Film vagy sorozat lejátszása</string>
+    <string name="tvm_k_continuar">Nézés folytatása</string>
+    <string name="cenas_vazio">Még nincs jelenet. Hozz létre egyet lent.</string>
+    <string name="cenas_det">Itt vagy a telefonon hozhatod létre és törölheted őket.</string>
+</resources>
