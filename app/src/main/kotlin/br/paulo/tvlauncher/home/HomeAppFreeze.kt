@@ -54,7 +54,7 @@ internal fun MainActivity.congelarTodos(p: String) {
                     }
                 }
             }
-            if (MenuApp.ocultarPedePin(risco)) comPinDoDono(getString(R.string.aa_freeze)) { fazer() } else fazer()
+            MenuApp.congelarComPinSeArriscado(risco, { seguir -> comPinDoDono(getString(R.string.aa_freeze), seguir) }, fazer)
         }
     }
 }

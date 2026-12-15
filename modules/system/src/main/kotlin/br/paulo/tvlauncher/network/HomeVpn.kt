@@ -53,10 +53,18 @@ object HomeVpn {
     fun installed(ctx: Context): List<String> = try {
         @Suppress("DEPRECATION")
         val servicos = ctx.packageManager.queryIntentServices(Intent(ACAO_VPN), PackageManager.GET_META_DATA)
-        vpnPackages(servicos.filter { it.serviceInfo?.metaData?.getBoolean(META_SEMPRE_ATIVA, true) != false &&
-                (it.serviceInfo?.applicationInfo?.targetSdkVersion ?: 0) >= android.os.Build.VERSION_CODES.N }
+        vpnPackages(servicos.filter { aceitaSempreAtiva(it.serviceInfo?.metaData?.getBoolean(META_SEMPRE_ATIVA, true),
+                it.serviceInfo?.applicationInfo?.targetSdkVersion ?: 0) }
             .mapNotNull { it.serviceInfo?.packageName }, ctx.packageName)
     } catch (e: Exception) { emptyList() }
+
+    /**
+     * Lógica pura (HomeVpnTest). [declarou] = o que o meta-data SUPPORTS_ALWAYS_ON diz (null = o app não declarou nada,
+     * e sem declaração vale "aceita"). Só `false` recusa. targetSdk abaixo do Android 7 também recusa: o
+     * setAlwaysOnVpnPackage não funciona com ele.
+     */
+    fun aceitaSempreAtiva(declarou: Boolean?, targetSdk: Int): Boolean =
+        declarou != false && targetSdk >= android.os.Build.VERSION_CODES.N
 
     /** Lógica pura (HomeVpnTest): sem repetidos, sem o próprio launcher, em ordem estável. */
     fun vpnPackages(pacotes: List<String>, nosso: String): List<String> =
