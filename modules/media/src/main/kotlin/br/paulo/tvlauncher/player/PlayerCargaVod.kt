@@ -82,6 +82,28 @@ internal fun <T : Any> PlayerCarga.lerGuardado(arq: File, ler: (File) -> List<T>
 }
 
 /**
+ * O catálogo do disco pela cópia binária (CatalogBin, 15/12/2026: ~10× mais rápida que o JSON); sem cópia válida,
+ * lê o JSON como antes e deixa a cópia pronta para a próxima abertura, em segundo plano (gravar já na leitura
+ * tiraria tempo da tela que está esperando). A marca do JSON é pega ANTES de lê-lo: se ele mudar no meio, a
+ * cópia sai com a marca velha e é ignorada.
+ */
+private fun PlayerCarga.filmesDoDisco(json: File, fonteId: String): List<Filme> {
+    CatalogBin.lerFilmes(json, fonteId)?.let { Log.i(TAG, "catálogo ${json.name}: cópia binária"); return it }
+    val marca = CatalogBin.marca(json)
+    return Vod.filmesDeArquivo(json, fonteId).also { l ->
+        if (l.isNotEmpty()) br.paulo.tvlauncher.Fundo.rodar("catalogo-bin") { CatalogBin.gravarFilmes(json, marca, l) }
+    }
+}
+
+private fun PlayerCarga.seriesDoDisco(json: File, fonteId: String): List<Serie> {
+    CatalogBin.lerSeries(json, fonteId)?.let { Log.i(TAG, "catálogo ${json.name}: cópia binária"); return it }
+    val marca = CatalogBin.marca(json)
+    return Series.seriesDeArquivo(json, fonteId).also { l ->
+        if (l.isNotEmpty()) br.paulo.tvlauncher.Fundo.rodar("catalogo-bin") { CatalogBin.gravarSeries(json, marca, l) }
+    }
+}
+
+/**
  * O catálogo para abrir a tela de Filmes ou Séries (refatoração G, 04/12/2026; a regra estava copiada nas duas telas):
  * pelo cache na hora; se ele venceu, baixa em segundo plano para a próxima vez (sem trocar a grade na mão de quem já
  * está navegando). Sem cache nenhum, espera o download. A outra tela do catálogo vai para a memória junto: trocar de
@@ -115,9 +137,9 @@ private fun PlayerCarga.filmesDasContas(ctx: Context, forcar: Boolean, soCache: 
     val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).filmes
     val cache = arquivoFilmes(ctx, fonte.id)
     // soCache: quem chama não pode baixar (ex.: a HOME montando a lista de categorias infantis)
-    if (soCache) return@flatMap lerGuardado(cache) { Vod.filmesDeArquivo(it, fonte.id) }
+    if (soCache) return@flatMap lerGuardado(cache) { filmesDoDisco(it, fonte.id) }
     val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
-    if (fresco && !forcar) lerGuardado(cache) { Vod.filmesDeArquivo(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
+    if (fresco && !forcar) lerGuardado(cache) { filmesDoDisco(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
     val baixados = runCatching {
         val cats = categoriasOuFalha(Vod.urlCategoriasFilmes(conta))   // falhou: fica a guardada
         abrir(Vod.urlFilmes(conta), MAX_FLUXO).use { Vod.lerFilmes(JsonEmFluxo.objetos(it.reader()), fonte.id, cats) }
@@ -126,7 +148,7 @@ private fun PlayerCarga.filmesDasContas(ctx: Context, forcar: Boolean, soCache: 
         ServidorSaude.deuCerto(ctx, fonte.id)
         gravarAtomicoEscrevendo(cache) { Vod.escreverFilmes(baixados, it) }
         baixados
-    } else if (cache.exists()) Vod.filmesDeArquivo(cache, fonte.id) else emptyList()
+    } else if (cache.exists()) filmesDoDisco(cache, fonte.id) else emptyList()
 }
 
 /**
@@ -185,9 +207,9 @@ fun PlayerCarga.series(ctx: Context, forcar: Boolean = false, soCache: Boolean =
 private fun PlayerCarga.seriesDasContas(ctx: Context, forcar: Boolean, soCache: Boolean): List<Serie> = PlayerArmazem.fontes(ctx).flatMap { fonte ->
     val conta = fonte.xtream ?: return@flatMap catalogoM3u(ctx, fonte, soCache, forcar).series
     val cache = arquivoSeries(ctx, fonte.id)
-    if (soCache) return@flatMap lerGuardado(cache) { Series.seriesDeArquivo(it, fonte.id) }
+    if (soCache) return@flatMap lerGuardado(cache) { seriesDoDisco(it, fonte.id) }
     val fresco = cache.exists() && ClockAge.of(cache.lastModified()) < VALIDADE_LISTA
-    if (fresco && !forcar) lerGuardado(cache) { Series.seriesDeArquivo(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
+    if (fresco && !forcar) lerGuardado(cache) { seriesDoDisco(it, fonte.id) }.takeIf { it.isNotEmpty() }?.let { return@flatMap it }
     val baixadas = runCatching {
         val cats = categoriasOuFalha(Series.urlCategorias(conta))   // falhou: fica a guardada
         abrir(Series.urlSeries(conta), MAX_FLUXO).use { Series.lerSeries(JsonEmFluxo.objetos(it.reader()), fonte.id, cats) }
@@ -196,7 +218,7 @@ private fun PlayerCarga.seriesDasContas(ctx: Context, forcar: Boolean, soCache: 
         ServidorSaude.deuCerto(ctx, fonte.id)
         gravarAtomicoEscrevendo(cache) { Series.escreverSeries(baixadas, it) }
         baixadas
-    } else if (cache.exists()) Series.seriesDeArquivo(cache, fonte.id) else emptyList()
+    } else if (cache.exists()) seriesDoDisco(cache, fonte.id) else emptyList()
 }
 
 /** Ficha e episódios de uma série. Rede primeiro (episódio novo aparece na hora); sem rede, a do disco (ideia 22). */

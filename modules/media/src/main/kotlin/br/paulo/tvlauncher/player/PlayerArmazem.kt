@@ -65,9 +65,9 @@ object PlayerArmazem {
     fun nomeCanais(fonte: FonteTv): String =
         if (PlayerDados.cacheSemSegredo(fonte)) "${fonte.id}.canais.json" else "${fonte.id}.m3u-canais.json"
 
-    /** Arquivo de catálogo (pode ir para o pen drive), inclusive os temporários de uma gravação que não terminou. */
+    /** Arquivo de catálogo (pode ir para o pen drive), inclusive as cópias binárias (CatalogBin) e os temporários de uma gravação que não terminou. */
     fun ehCatalogo(nome: String): Boolean =
-        Regex("""^[A-Za-z0-9_-]+\.(canais|filmes|series)\.json(\.tmp-[0-9a-f]+)?$""").matches(nome)
+        Regex("""^[A-Za-z0-9_-]+\.(canais|filmes|series)\.json(\.bin)?(\.tmp-[0-9a-f]+)?$""").matches(nome)
 
     // ---------------------------------------------------------------- contas
 
