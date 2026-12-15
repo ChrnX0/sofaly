@@ -66,6 +66,8 @@ object UsoLocal {
             a.getString(R.string.l51_uso_linha, nome, tipo, vezes, quando)
         }
         val corpo = android.widget.ScrollView(a).apply {
+            // A rolagem não pega o foco: ele abre no texto, que o D-pad rola e mostra destacado.
+            isFocusable = false
             addView(Estilo.texto(a, Estilo.Papel.LEGENDA, texto).apply { setPaddingRelative(48, 8, 48, 8); isFocusable = true })
         }
         CaixaTv(a, android.R.style.Theme_Material_Dialog_Alert)
