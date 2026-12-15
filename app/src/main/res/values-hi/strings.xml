@@ -68,7 +68,7 @@
     <string name="bv_titulo">स्वागत है</string>
     <string name="bv_texto">होम स्क्रीन, घड़ी, मौसम, अलार्म और स्क्रीनसेवर पहले से काम करते हैं। चाहें तो बाकी यहाँ चालू करें (%1$s)।</string>
     <string name="bv_comecar">शुरू करें</string>
-    <string name="bv_comecar_det">होम स्क्रीन पर जाता है</string>
+    <string name="bv_comecar_det">बाकी सब सेटिंग्स में मिलेगा</string>
     <string name="bv_perm">कैलेंडर, स्थान और खाते चालू करें</string>
     <string name="bv_perm_det">कैलेंडर इवेंट, आपके शहर का मौसम, प्रोफ़ाइल पर खाते का पहला अक्षर</string>
     <string name="bv_teclas">कुंजी सेवा चालू करें</string>

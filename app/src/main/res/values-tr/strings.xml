@@ -68,7 +68,7 @@
     <string name="bv_titulo">Hoş geldiniz</string>
     <string name="bv_texto">Ana ekran, saat, hava durumu, alarm ve ekran koruyucu zaten çalışıyor. İsterseniz gerisini buradan açın (%1$s).</string>
     <string name="bv_comecar">Başla</string>
-    <string name="bv_comecar_det">Ana ekrana gider</string>
+    <string name="bv_comecar_det">Kalanlar Ayarlar\'da</string>
     <string name="bv_perm">Takvim, konum ve hesapları aç</string>
     <string name="bv_perm_det">Takvim etkinlikleri, şehrinizin hava durumu, profilde hesabın baş harfi</string>
     <string name="bv_teclas">Tuş hizmetini aç</string>

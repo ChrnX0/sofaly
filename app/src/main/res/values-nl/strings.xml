@@ -71,7 +71,7 @@
     <string name="bv_titulo">Welkom</string>
     <string name="bv_texto">Het startscherm, de klok, het weer, de wekker en de schermbeveiliging werken al. Zet hier de rest aan als je wilt (%1$s).</string>
     <string name="bv_comecar">Beginnen</string>
-    <string name="bv_comecar_det">Gaat naar het startscherm</string>
+    <string name="bv_comecar_det">De rest staat in Instellingen</string>
     <string name="bv_perm">Agenda, locatie en accounts aanzetten</string>
     <string name="bv_perm_det">Afspraken in de agenda, het weer voor je stad, de initiaal van het account op het profiel</string>
     <string name="bv_teclas">De toetsenservice aanzetten</string>

@@ -68,7 +68,7 @@
     <string name="bv_titulo">환영합니다</string>
     <string name="bv_texto">홈 화면, 시계, 날씨, 알람, 화면 보호기는 이미 작동합니다. 원하면 나머지를 여기서 켜세요(%1$s).</string>
     <string name="bv_comecar">시작</string>
-    <string name="bv_comecar_det">홈 화면으로 이동</string>
+    <string name="bv_comecar_det">나머지는 설정에 있어요</string>
     <string name="bv_perm">캘린더, 위치, 계정 켜기</string>
     <string name="bv_perm_det">캘린더 일정, 내 도시 날씨, 프로필의 계정 이니셜</string>
     <string name="bv_teclas">키 서비스 켜기</string>

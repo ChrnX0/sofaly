@@ -71,7 +71,7 @@
     <string name="bv_titulo">Chào mừng</string>
     <string name="bv_texto">Màn hình chính, đồng hồ, thời tiết, báo thức và trình bảo vệ màn hình đã hoạt động. Bật phần còn lại ở đây nếu muốn (%1$s).</string>
     <string name="bv_comecar">Bắt đầu</string>
-    <string name="bv_comecar_det">Đi đến màn hình chính</string>
+    <string name="bv_comecar_det">Phần còn lại nằm trong Cài đặt</string>
     <string name="bv_perm">Bật lịch, vị trí và tài khoản</string>
     <string name="bv_perm_det">Sự kiện lịch, thời tiết thành phố của bạn, chữ cái đầu tài khoản trên hồ sơ</string>
     <string name="bv_teclas">Bật dịch vụ phím</string>

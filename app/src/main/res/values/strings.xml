@@ -71,7 +71,7 @@
     <string name="bv_titulo">Welcome</string>
     <string name="bv_texto">The home screen, clock, weather, alarm and screensaver already work. Turn on the rest here if you want (%1$s).</string>
     <string name="bv_comecar">Start</string>
-    <string name="bv_comecar_det">Goes to the home screen</string>
+    <string name="bv_comecar_det">Anything left stays in Settings</string>
     <string name="bv_perm">Turn on calendar, location and accounts</string>
     <string name="bv_perm_det">Calendar events, weather for your city, account initial on the profile</string>
     <string name="bv_teclas">Turn on the key service</string>

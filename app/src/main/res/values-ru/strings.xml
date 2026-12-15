@@ -68,7 +68,7 @@
     <string name="bv_titulo">Добро пожаловать</string>
     <string name="bv_texto">Главный экран, часы, погода, будильник и заставка уже работают. Остальное можно включить здесь (%1$s).</string>
     <string name="bv_comecar">Начать</string>
-    <string name="bv_comecar_det">Перейти на главный экран</string>
+    <string name="bv_comecar_det">Остальное — в Настройках</string>
     <string name="bv_perm">Включить календарь, местоположение и аккаунты</string>
     <string name="bv_perm_det">События календаря, погода в вашем городе, инициал аккаунта в профиле</string>
     <string name="bv_teclas">Включить службу кнопок</string>

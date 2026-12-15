@@ -71,7 +71,7 @@
     <string name="bv_titulo">Καλώς ήρθατε</string>
     <string name="bv_texto">Η αρχική οθόνη, το ρολόι, ο καιρός, το ξυπνητήρι και η προφύλαξη οθόνης ήδη λειτουργούν. Ενεργοποιήστε τα υπόλοιπα εδώ αν θέλετε (%1$s).</string>
     <string name="bv_comecar">Έναρξη</string>
-    <string name="bv_comecar_det">Πηγαίνει στην αρχική οθόνη</string>
+    <string name="bv_comecar_det">Ό,τι λείπει βρίσκεται στις Ρυθμίσεις</string>
     <string name="bv_perm">Ενεργοποίηση ημερολογίου, τοποθεσίας και λογαριασμών</string>
     <string name="bv_perm_det">Συμβάντα ημερολογίου, καιρός για την πόλη σας, αρχικό λογαριασμού στο προφίλ</string>
     <string name="bv_teclas">Ενεργοποίηση υπηρεσίας κουμπιών</string>
