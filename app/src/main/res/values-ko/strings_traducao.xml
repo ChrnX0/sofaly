@@ -169,7 +169,7 @@
     <string name="qr_entrou">휴대폰이 패널에 로그인했습니다.</string>
     <string name="qr_venceu">코드가 만료되었습니다(유효 시간 2분).\n‘%1$s’을(를) 눌러 새 코드를 표시하세요.</string>
     <string name="qr_instrucoes">휴대폰은 집 Wi-Fi에 연결되어 있어야 합니다. 휴대폰 카메라로 옆의 코드를 스캔하세요. 휴대폰에서 패널이 열리고 PIN 없이 로그인됩니다.\n\n코드는 한 번만 사용할 수 있으며 %1$s 남았습니다.\n설치, 제거, 백업 복원은 여전히 PIN이 필요합니다.</string>
-    <string name="qr_destino">휴대전화가 바로 이 화면으로 열립니다: “%1$s”.</string>
+    <string name="qr_destino">휴대폰이 바로 이 화면으로 열립니다: “%1$s”.</string>
     <string name="cc_dica_conta">휴대폰에서 ‘Google로 로그인’을 누르고 %1$s(이 TV의 계정)을(를) 사용하세요.</string>
     <string name="cc_pin">먼저 PIN</string>
     <string name="cc_pin_det">설정 › 홈 및 원격 액세스 › 원격 액세스 › 브라우저 패널에서 PIN을 설정하세요.\nClaude가 TV 로그인을 요청할 때 입력하는 PIN입니다.</string>
