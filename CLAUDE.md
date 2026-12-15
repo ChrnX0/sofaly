@@ -153,7 +153,9 @@ any preferred-activity setting, so `Home.kt` + the accessibility service handle 
 ## adb-only commands (receivers protected by `android.permission.DUMP`)
 
 `am broadcast -n tv.sofaly.launcher/br.paulo.tvlauncher.ControleShizukuAdbReceiver -a <action>` (on a TV still on the old
-package: `-n br.paulo.tvlauncher/.ControleShizukuAdbReceiver`; action names keep the `br.paulo.tvlauncher.` prefix): `br.paulo.tvlauncher.shizuku.INICIAR`
+package: `-n br.paulo.tvlauncher/.ControleShizukuAdbReceiver`; action names keep the `br.paulo.tvlauncher.` prefix, and ONLY `INICIAR`/`ESTADO` also carry `.shizuku.`, e.g.
+`br.paulo.tvlauncher.shizuku.INICIAR`; every other action is `br.paulo.tvlauncher.<NAME>`, e.g. `br.paulo.tvlauncher.REINICIAR`: a wrong
+name ends with `result=0` and does nothing, so confirm a restart by the new `pidof tv.sofaly.launcher`): `INICIAR`
 / `ESTADO` (shell status), `ROTULOS`, `OCULTAR --es pacote <pkg> --ez oculto true|false`, `REINICIAR` (restarts the
 launcher process; shell `force-stop` can't kill a device owner with accessibility), `IA_TESTE` (open a screen via the
 closed action catalog, e.g. `{"acoes":[{"tipo":"abrir_tela","tela":"previsao"}]}`), `EXTRAS --es o <cmd>`
