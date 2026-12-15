@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Dodaj…</string>
     <string name="tvm_cheia">Lista pełna: najpierw usuń jedną pozycję</string>
     <string name="tvm_recado_novo_det">Do 3; najstarsza znika</string>
-    <string name="tvm_item_apagar">OK usuwa</string>
+    <string name="tvm_item_apagar">Usuń</string>
     <string name="tvm_lido">Przeczytane</string>
     <string name="tvm_nao_lido">Nieprzeczytane</string>
     <string name="tvm_marcar_lido">Oznacz jako przeczytane</string>

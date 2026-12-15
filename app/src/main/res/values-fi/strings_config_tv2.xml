@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Lisää…</string>
     <string name="tvm_cheia">Lista täynnä: poista ensin yksi</string>
     <string name="tvm_recado_novo_det">Enintään 3; vanhin poistuu</string>
-    <string name="tvm_item_apagar">OK poistaa sen</string>
+    <string name="tvm_item_apagar">Poista</string>
     <string name="tvm_lido">Luettu</string>
     <string name="tvm_nao_lido">Lukematon</string>
     <string name="tvm_marcar_lido">Merkitse luetuksi</string>

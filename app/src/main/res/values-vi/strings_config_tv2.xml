@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Thêm…</string>
     <string name="tvm_cheia">Danh sách đầy: hãy xóa một mục trước</string>
     <string name="tvm_recado_novo_det">Tối đa 3; cái cũ nhất bị bỏ</string>
-    <string name="tvm_item_apagar">OK để xóa</string>
+    <string name="tvm_item_apagar">Xóa</string>
     <string name="tvm_lido">Đã đọc</string>
     <string name="tvm_nao_lido">Chưa đọc</string>
     <string name="tvm_marcar_lido">Đánh dấu đã đọc</string>

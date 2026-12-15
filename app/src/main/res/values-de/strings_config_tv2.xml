@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Hinzufügen…</string>
     <string name="tvm_cheia">Liste voll: zuerst einen Eintrag löschen</string>
     <string name="tvm_recado_novo_det">Bis zu 3; die älteste fällt weg</string>
-    <string name="tvm_item_apagar">OK löscht ihn</string>
+    <string name="tvm_item_apagar">Löschen</string>
     <string name="tvm_lido">Gelesen</string>
     <string name="tvm_nao_lido">Ungelesen</string>
     <string name="tvm_marcar_lido">Als gelesen markieren</string>

@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Tambah…</string>
     <string name="tvm_cheia">Daftar penuh: hapus satu dulu</string>
     <string name="tvm_recado_novo_det">Hingga 3; yang terlama keluar</string>
-    <string name="tvm_item_apagar">OK menghapusnya</string>
+    <string name="tvm_item_apagar">Hapus</string>
     <string name="tvm_lido">Dibaca</string>
     <string name="tvm_nao_lido">Belum dibaca</string>
     <string name="tvm_marcar_lido">Tandai sudah dibaca</string>

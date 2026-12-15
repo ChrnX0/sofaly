@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Προσθήκη…</string>
     <string name="tvm_cheia">Η λίστα είναι γεμάτη: διαγράψτε πρώτα ένα</string>
     <string name="tvm_recado_novo_det">Έως 3· το παλαιότερο φεύγει</string>
-    <string name="tvm_item_apagar">Το OK το διαγράφει</string>
+    <string name="tvm_item_apagar">Διαγραφή</string>
     <string name="tvm_lido">Αναγνωσμένο</string>
     <string name="tvm_nao_lido">Μη αναγνωσμένο</string>
     <string name="tvm_marcar_lido">Σήμανση ως αναγνωσμένο</string>

@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Adaugă…</string>
     <string name="tvm_cheia">Listă plină: șterge mai întâi unul</string>
     <string name="tvm_recado_novo_det">Până la 3; cel mai vechi pleacă</string>
-    <string name="tvm_item_apagar">OK îl șterge</string>
+    <string name="tvm_item_apagar">Șterge</string>
     <string name="tvm_lido">Citit</string>
     <string name="tvm_nao_lido">Necitit</string>
     <string name="tvm_marcar_lido">Marchează ca citit</string>

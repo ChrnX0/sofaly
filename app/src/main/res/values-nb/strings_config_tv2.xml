@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Legg til…</string>
     <string name="tvm_cheia">Listen er full: slett en først</string>
     <string name="tvm_recado_novo_det">Opptil 3; den eldste forsvinner</string>
-    <string name="tvm_item_apagar">OK sletter den</string>
+    <string name="tvm_item_apagar">Slett</string>
     <string name="tvm_lido">Lest</string>
     <string name="tvm_nao_lido">Ulest</string>
     <string name="tvm_marcar_lido">Merk som lest</string>

@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">जोड़ें…</string>
     <string name="tvm_cheia">सूची भरी है: पहले एक हटाएँ</string>
     <string name="tvm_recado_novo_det">ज़्यादा से ज़्यादा 3; सबसे पुराना हटता है</string>
-    <string name="tvm_item_apagar">OK हटाता है</string>
+    <string name="tvm_item_apagar">हटाएँ</string>
     <string name="tvm_lido">पढ़ा गया</string>
     <string name="tvm_nao_lido">नहीं पढ़ा</string>
     <string name="tvm_marcar_lido">पढ़ा हुआ चिह्नित करें</string>

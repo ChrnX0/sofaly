@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Hozzáadás…</string>
     <string name="tvm_cheia">A lista megtelt: előbb törölj egyet</string>
     <string name="tvm_recado_novo_det">Legfeljebb 3; a legrégebbi kikerül</string>
-    <string name="tvm_item_apagar">Az OK törli</string>
+    <string name="tvm_item_apagar">Törlés</string>
     <string name="tvm_lido">Olvasott</string>
     <string name="tvm_nao_lido">Olvasatlan</string>
     <string name="tvm_marcar_lido">Megjelölés olvasottként</string>

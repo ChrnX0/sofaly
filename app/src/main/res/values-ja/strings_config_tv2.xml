@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">追加…</string>
     <string name="tvm_cheia">リストがいっぱいです。先に1つ削除してください</string>
     <string name="tvm_recado_novo_det">最大3件。いちばん古いものが消えます</string>
-    <string name="tvm_item_apagar">OKで削除</string>
+    <string name="tvm_item_apagar">削除</string>
     <string name="tvm_lido">既読</string>
     <string name="tvm_nao_lido">未読</string>
     <string name="tvm_marcar_lido">既読にする</string>

@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Ekle…</string>
     <string name="tvm_cheia">Liste dolu: önce birini silin</string>
     <string name="tvm_recado_novo_det">En fazla 3; en eskisi çıkar</string>
-    <string name="tvm_item_apagar">OK siler</string>
+    <string name="tvm_item_apagar">Sil</string>
     <string name="tvm_lido">Okundu</string>
     <string name="tvm_nao_lido">Okunmadı</string>
     <string name="tvm_marcar_lido">Okundu olarak işaretle</string>

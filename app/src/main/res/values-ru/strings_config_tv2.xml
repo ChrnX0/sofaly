@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Добавить…</string>
     <string name="tvm_cheia">Список полон: сначала удалите один пункт</string>
     <string name="tvm_recado_novo_det">До 3; самая старая уходит</string>
-    <string name="tvm_item_apagar">OK удаляет</string>
+    <string name="tvm_item_apagar">Удалить</string>
     <string name="tvm_lido">Прочитано</string>
     <string name="tvm_nao_lido">Не прочитано</string>
     <string name="tvm_marcar_lido">Отметить как прочитанное</string>

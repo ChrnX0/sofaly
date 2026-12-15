@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">إضافة…</string>
     <string name="tvm_cheia">القائمة ممتلئة: احذف عنصرًا أولًا</string>
     <string name="tvm_recado_novo_det">حتى 3؛ تخرج الأقدم</string>
-    <string name="tvm_item_apagar">زر OK يحذفه</string>
+    <string name="tvm_item_apagar">حذف</string>
     <string name="tvm_lido">مقروءة</string>
     <string name="tvm_nao_lido">غير مقروءة</string>
     <string name="tvm_marcar_lido">وضع علامة مقروءة</string>

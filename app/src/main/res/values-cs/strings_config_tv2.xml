@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Přidat…</string>
     <string name="tvm_cheia">Seznam je plný: nejdřív jednu položku smažte</string>
     <string name="tvm_recado_novo_det">Až 3; nejstarší odejde</string>
-    <string name="tvm_item_apagar">OK smaže</string>
+    <string name="tvm_item_apagar">Smazat</string>
     <string name="tvm_lido">Přečteno</string>
     <string name="tvm_nao_lido">Nepřečteno</string>
     <string name="tvm_marcar_lido">Označit jako přečtené</string>

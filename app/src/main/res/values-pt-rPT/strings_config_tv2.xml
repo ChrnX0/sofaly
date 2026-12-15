@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">Adicionar…</string>
     <string name="tvm_cheia">Lista cheia: apague um primeiro</string>
     <string name="tvm_recado_novo_det">Até 3; o mais antigo sai</string>
-    <string name="tvm_item_apagar">OK apaga</string>
+    <string name="tvm_item_apagar">Apagar</string>
     <string name="tvm_lido">Lido</string>
     <string name="tvm_nao_lido">Não lido</string>
     <string name="tvm_marcar_lido">Marcar como lido</string>

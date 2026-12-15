@@ -9,7 +9,7 @@
     <string name="tvm_adicionar">เพิ่ม…</string>
     <string name="tvm_cheia">รายการเต็ม: ลบออกหนึ่งรายการก่อน</string>
     <string name="tvm_recado_novo_det">สูงสุด 3 ข้อความ อันเก่าสุดจะออก</string>
-    <string name="tvm_item_apagar">กด OK เพื่อลบ</string>
+    <string name="tvm_item_apagar">ลบ</string>
     <string name="tvm_lido">อ่านแล้ว</string>
     <string name="tvm_nao_lido">ยังไม่อ่าน</string>
     <string name="tvm_marcar_lido">ทำเครื่องหมายว่าอ่านแล้ว</string>
