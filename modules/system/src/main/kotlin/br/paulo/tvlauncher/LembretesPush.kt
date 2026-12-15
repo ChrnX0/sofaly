@@ -116,14 +116,14 @@ object LembretesPush {
 
     /** Puro: o plano mudou o bastante para valer um envio? (mudou, ou passaram 20 h; e ainda cabe no teto do dia). */
     fun precisaEnviar(hashNovo: String, ultimo: String?, ultimoEm: Long, agora: Long, enviosHoje: Int): Boolean =
-        enviosHoje < MAX_ENVIOS_DIA && (hashNovo != ultimo || agora - ultimoEm >= REENVIO_MS)
+        enviosHoje < MAX_ENVIOS_DIA && (hashNovo != ultimo || ClockAge.elapsed(ultimoEm, agora) >= REENVIO_MS)
 
     fun hashDe(itens: List<Item>): String = MessageDigest.getInstance("SHA-1")
         .digest(itens.joinToString(";") { "${it.id}@${it.at}" }.toByteArray()).joinToString("") { "%02x".format(it) }
 
     /** A TV, ao disparar [chave], pergunta: o servidor já cobre este aviso? Se sim, ela não manda o seu (não dobra no celular). */
     fun cobre(ctx: Context, chave: String, agora: Long = System.currentTimeMillis()): Boolean =
-        on(ctx) && ler(ctx)?.let { chave in it.chaves && agora - it.em < COBRE_MS } == true
+        on(ctx) && ler(ctx)?.let { chave in it.chaves && ClockAge.elapsed(it.em, agora) < COBRE_MS } == true
 
     /** Quantos avisos o servidor tem agendados para esta casa (do último envio; 0 se desligado). Só para a tela de opt-in. */
     fun cobertos(ctx: Context): Int = if (on(ctx)) ler(ctx)?.chaves?.size ?: 0 else 0
