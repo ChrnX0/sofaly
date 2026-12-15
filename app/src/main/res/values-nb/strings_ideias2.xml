@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">lysstyrke</string>
     <string name="casa_tecla_segurar_ok">HOLD OK</string>
     <string name="ca_liberado">Frigjorde %1$s. Ledig nå: %2$s.</string>
-    <string name="ca_sem_shell">Det innebygde skallet er av, så hurtigbufferen kunne ikke tømmes.</string>
-    <string name="ca_falhou">Kunne ikke tømme hurtigbufferen: %1$s</string>
+    <string name="ca_sem_shell">Sofalys avanserte tilgang er slått av, så de midlertidige filene ble ikke ryddet.</string>
+    <string name="ca_falhou">Kunne ikke rydde midlertidige filer: %1$s</string>
     <string name="ta_desligado">Av. Slå på «%1$s» i %2$s.</string>
     <string name="ta_nada">Ingenting spilles.</string>
     <string name="ta_sem_acesso">Ingen tilgang til det som spilles (varseltilgang er av).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Wi-Fi-sone</string>
     <string name="cr_servico">Android-systemet (tjeneste %1$d)</string>
     <string name="cr_nada">Ingenting målt ennå.</string>
-    <string name="cr_sem_acesso">Ingen tilgang til appbruk. Skallets selvreparasjon gir den.</string>
+    <string name="cr_sem_acesso">Ingen tilgang til appbruk. Sofalys avanserte tilgang ordner det selv.</string>
     <string name="noite_teto_casa">Volumgrense om natten for alle</string>
 </resources>

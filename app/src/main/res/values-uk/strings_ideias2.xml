@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">яскравість</string>
     <string name="casa_tecla_segurar_ok">УТРИМУЙТЕ OK</string>
     <string name="ca_liberado">Звільнено %1$s. Вільно зараз: %2$s.</string>
-    <string name="ca_sem_shell">Власна оболонка вимкнена, тому кеш не вдалося очистити.</string>
-    <string name="ca_falhou">Не вдалося очистити кеш: %1$s</string>
+    <string name="ca_sem_shell">Розширений доступ Sofaly вимкнено, тому тимчасові файли не видалено.</string>
+    <string name="ca_falhou">Не вдалося видалити тимчасові файли: %1$s</string>
     <string name="ta_desligado">Вимк. Увімкніть «%1$s» у %2$s.</string>
     <string name="ta_nada">Нічого не відтворюється.</string>
     <string name="ta_sem_acesso">Немає доступу до того, що відтворюється (доступ до сповіщень вимкнено).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Точка доступу</string>
     <string name="cr_servico">Система Android (служба %1$d)</string>
     <string name="cr_nada">Ще нічого не виміряно.</string>
-    <string name="cr_sem_acesso">Немає доступу до використання застосунків. Самовідновлення оболонки його надає.</string>
+    <string name="cr_sem_acesso">Немає доступу до даних про використання застосунків. Розширений доступ Sofaly виправить це сам.</string>
     <string name="noite_teto_casa">Нічна межа гучності для всіх</string>
 </resources>

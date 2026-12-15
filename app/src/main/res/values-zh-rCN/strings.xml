@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">已固定 %1$s，但已断开（没有 VPN 也能上网）</string>
     <string name="diag_vpn_nao_validada">%1$s 已连接，但 Android 未验证隧道</string>
     <string name="diag_vpn_ok">%1$s 已连接且工作正常</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv 正常响应:天气、播客、转写等都在运行</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv 没有响应。家里的功能照常使用;天气、播客搜索和插件暂时等待</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv 正在维护,暂停中。家里的功能照常使用</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv 有响应,但这部分出故障了:%1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online 正常响应:天气、播客、转写等都在运行</string>
+    <string name="diag_sofaly_sem">Sofaly online 没有响应。家里的功能照常使用;天气、播客搜索和插件暂时等待</string>
+    <string name="diag_sofaly_desligado">Sofaly online 正在维护,暂停中。家里的功能照常使用</string>
+    <string name="diag_sofaly_falta">Sofaly online 有响应,但这部分出故障了:%1$s</string>
     <string name="diag_sofaly_clima">天气</string>
     <string name="diag_sofaly_podcasts">播客搜索</string>
     <string name="diag_sofaly_ia">转写和摘要</string>

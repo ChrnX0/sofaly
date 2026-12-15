@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">%1$s připnuta, ale ODPOJENA (internet funguje i bez VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s připojena, ale Android tunel neověřil</string>
     <string name="diag_vpn_ok">%1$s připojena a funguje</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv odpovídá: počasí, podcasty, přepis a ostatní fungují</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv neodpověděl. Doma vše funguje dál; počasí, hledání podcastů a pluginy počkají</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv je pozastaven kvůli údržbě. Doma vše funguje dál</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv odpovídá, ale tato část nefunguje: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online odpovídá: počasí, podcasty, přepis a ostatní fungují</string>
+    <string name="diag_sofaly_sem">Sofaly online neodpověděl. Doma vše funguje dál; počasí, hledání podcastů a pluginy počkají</string>
+    <string name="diag_sofaly_desligado">Sofaly online je pozastaven kvůli údržbě. Doma vše funguje dál</string>
+    <string name="diag_sofaly_falta">Sofaly online odpovídá, ale tato část nefunguje: %1$s</string>
     <string name="diag_sofaly_clima">počasí</string>
     <string name="diag_sofaly_podcasts">hledání podcastů</string>
     <string name="diag_sofaly_ia">přepisy a shrnutí</string>

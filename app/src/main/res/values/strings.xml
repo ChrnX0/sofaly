@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">%1$s pinned, but DISCONNECTED (internet keeps working without VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s connected, but Android did not validate the tunnel</string>
     <string name="diag_vpn_ok">%1$s connected and working</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv answering: weather, podcasts, transcripts and the rest are working</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv did not answer. Everything at home keeps working; weather, podcast search and plugins wait</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv is paused for maintenance. Everything at home keeps working</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv is answering, but this part is down: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online answering: weather, podcasts, transcripts and the rest are working</string>
+    <string name="diag_sofaly_sem">Sofaly online did not answer. Everything at home keeps working; weather, podcast search and plugins wait</string>
+    <string name="diag_sofaly_desligado">Sofaly online is paused for maintenance. Everything at home keeps working</string>
+    <string name="diag_sofaly_falta">Sofaly online is answering, but this part is down: %1$s</string>
     <string name="diag_sofaly_clima">weather</string>
     <string name="diag_sofaly_podcasts">podcast search</string>
     <string name="diag_sofaly_ia">transcripts and summaries</string>

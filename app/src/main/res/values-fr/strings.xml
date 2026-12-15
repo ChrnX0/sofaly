@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">%1$s fixé, mais DÉCONNECTÉ (internet continue sans VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s connecté, mais Android n’a pas validé le tunnel</string>
     <string name="diag_vpn_ok">%1$s connecté et fonctionnel</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv répond : météo, podcasts, transcription et le reste fonctionnent</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv n’a pas répondu. Tout fonctionne à la maison ; météo, recherche de podcasts et plugins attendent</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv est en pause pour maintenance. Tout fonctionne à la maison</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv répond, mais cette partie est en panne : %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online répond : météo, podcasts, transcription et le reste fonctionnent</string>
+    <string name="diag_sofaly_sem">Sofaly online n’a pas répondu. Tout fonctionne à la maison ; météo, recherche de podcasts et plugins attendent</string>
+    <string name="diag_sofaly_desligado">Sofaly online est en pause pour maintenance. Tout fonctionne à la maison</string>
+    <string name="diag_sofaly_falta">Sofaly online répond, mais cette partie est en panne : %1$s</string>
     <string name="diag_sofaly_clima">météo</string>
     <string name="diag_sofaly_podcasts">recherche de podcasts</string>
     <string name="diag_sofaly_ia">transcriptions et résumés</string>
