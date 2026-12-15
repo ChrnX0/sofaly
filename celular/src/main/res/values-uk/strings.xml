@@ -120,4 +120,6 @@
     <string name="cel_ip_invalido">Це не адреса домашньої мережі (наприклад, 192.168.1.20).</string>
     <string name="cel_sem_seletor">На цьому телефоні немає застосунку, який може вибирати файли. Установіть файловий менеджер і спробуйте ще раз.</string>
     <string name="cel_link_nao_abre">Не вдалося відкрити посилання: на цьому телефоні немає застосунку, який може його відкрити.</string>
+    <string name="cel_outra_tv">Інший телевізор або QR-код</string>
+    <string name="cel_qr_link_pergunta">Підключити застосунок до телевізора за адресою %1$s?</string>
 </resources>

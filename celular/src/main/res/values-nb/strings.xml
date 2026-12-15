@@ -120,4 +120,6 @@
     <string name="cel_ip_invalido">Det er ikke en adresse på et hjemmenettverk (for eksempel 192.168.1.20).</string>
     <string name="cel_sem_seletor">Ingen app på denne telefonen kan velge filer. Installer en filbehandler og prøv igjen.</string>
     <string name="cel_link_nao_abre">Kunne ikke åpne lenken: ingen app på denne telefonen kan åpne den.</string>
+    <string name="cel_outra_tv">Annen TV eller QR-kode</string>
+    <string name="cel_qr_link_pergunta">Koble appen til TV-en på %1$s?</string>
 </resources>

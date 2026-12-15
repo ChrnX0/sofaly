@@ -120,4 +120,6 @@
     <string name="cel_ip_invalido">Ez nem otthoni hálózati cím (például 192.168.1.20).</string>
     <string name="cel_sem_seletor">A telefon egyetlen alkalmazása sem tud fájlt választani. Telepítsen fájlkezelőt, és próbálja újra.</string>
     <string name="cel_link_nao_abre">A hivatkozást nem sikerült megnyitni: a telefon egyetlen alkalmazása sem tudja megnyitni.</string>
+    <string name="cel_outra_tv">Másik tévé vagy QR-kód</string>
+    <string name="cel_qr_link_pergunta">Összekapcsolja az alkalmazást a(z) %1$s címen lévő tévével?</string>
 </resources>

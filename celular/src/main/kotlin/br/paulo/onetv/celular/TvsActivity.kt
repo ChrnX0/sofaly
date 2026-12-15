@@ -75,6 +75,8 @@ class TvsActivity : Activity() {
         raiz.addView(ScrollView(this).apply { addView(lista) }, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = dp(16) })
         raiz.addView(Visual.botao(this, getString(R.string.cel_ler_qr)) { lerQr() }, LinearLayout.LayoutParams(-1, -2))
         setContentView(raiz)
+        // QR lido pela câmera comum do celular (caça 15/12/2026): o link do QR abre aqui, não no navegador que ficava "carregando".
+        if (savedInstanceState == null && intent?.action == Intent.ACTION_VIEW) { linkDoQr(intent); return }
         // Uma TV só e veio um "compartilhar": vai direto, sem perguntar.
         val salvas = Tvs.lista(this)
         if (compartilhado != null && salvas.size == 1) { abrir(salvas[0]); finish(); return }
@@ -92,11 +94,25 @@ class TvsActivity : Activity() {
     override fun onNewIntent(nova: Intent) {
         super.onNewIntent(nova)
         setIntent(nova)
+        if (nova.action == Intent.ACTION_VIEW) { linkDoQr(nova); return }
         if (nova.action != Intent.ACTION_SEND && nova.action != Intent.ACTION_SEND_MULTIPLE) return
         compartilhado = nova
         titulo.setText(R.string.cel_mandar_para)
         val salvas = Tvs.lista(this)
         if (salvas.size == 1) { abrir(salvas[0]); finish() }
+    }
+
+    /**
+     * Link `http://<ip>:8080/#qr=...` aberto pela câmera comum. Pergunta antes (um link de página não pode parear sozinho) e,
+     * se não for um link de TV, fica na lista (sem o atalho do controle, que só vale para o ícone).
+     */
+    private fun linkDoQr(i: Intent) {
+        val texto = i.dataString
+        val lido = Pareamento.ler(texto)
+        if (lido == null) { intent = Intent(this, TvsActivity::class.java); return }
+        AlertDialog.Builder(this).setMessage(getString(R.string.cel_qr_link_pergunta, lido.ip))
+            .setPositiveButton(android.R.string.ok) { _, _ -> tratarQr(texto) }
+            .setNegativeButton(android.R.string.cancel, null).mostrar()
     }
 
     /** Diálogos abertos: dispensados no onDestroy, senão a recriação (girar) vaza a janela. */
@@ -335,7 +351,12 @@ class TvsActivity : Activity() {
     override fun onActivityResult(pedido: Int, resultado: Int, dados: Intent?) {
         super.onActivityResult(pedido, resultado, dados)
         if (pedido != PEDIDO_QR || resultado != RESULT_OK) return
-        val lido = Pareamento.ler(dados?.getStringExtra(Intents.Scan.RESULT))
+        tratarQr(dados?.getStringExtra(Intents.Scan.RESULT))
+    }
+
+    /** O texto do QR da TV (lido pelo leitor do app ou vindo do link aberto pela câmera comum): guarda a TV e abre o controle. */
+    private fun tratarQr(texto: String?) {
+        val lido = Pareamento.ler(texto)
         if (lido == null) {
             AlertDialog.Builder(this).setMessage(R.string.cel_qr_invalido).setPositiveButton(android.R.string.ok, null).mostrar()
             return

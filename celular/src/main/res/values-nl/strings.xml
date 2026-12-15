@@ -120,4 +120,6 @@
     <string name="cel_ip_invalido">Dit is geen adres van een thuisnetwerk (bijvoorbeeld 192.168.1.20).</string>
     <string name="cel_sem_seletor">Geen enkele app op deze telefoon kan bestanden kiezen. Installeer een bestandsbeheerder en probeer het opnieuw.</string>
     <string name="cel_link_nao_abre">Kan deze link niet openen: geen enkele app op deze telefoon kan hem openen.</string>
+    <string name="cel_outra_tv">Andere tv of QR-code</string>
+    <string name="cel_qr_link_pergunta">Deze app verbinden met de tv op %1$s?</string>
 </resources>
