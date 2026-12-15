@@ -3,4 +3,8 @@
 <resources>
     <!-- A label and its value in one accessibility name, e.g. "Works with: Confirmations". Only the punctuation changes per language. -->
     <string name="a11y_label_value">%1$s: %2$s</string>
+    <string name="anuncio_pronto">Klar</string>
+    <string name="anuncio_pausado">Pausad</string>
+    <string name="anuncio_tocando">Spelas upp</string>
+    <string name="anuncio_canal">Kanal %1$d, %2$s</string>
 </resources>

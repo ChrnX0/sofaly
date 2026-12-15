@@ -3,4 +3,9 @@
 <resources>
     <!-- A label and its value in one accessibility name, e.g. "Works with: Confirmations". Only the punctuation changes per language. -->
     <string name="a11y_label_value">%1$s: %2$s</string>
+    <!-- Said by the screen reader when the player changes state (loading, ready, paused, playing, channel zap). -->
+    <string name="anuncio_pronto">Ready</string>
+    <string name="anuncio_pausado">Paused</string>
+    <string name="anuncio_tocando">Playing</string>
+    <string name="anuncio_canal">Channel %1$d, %2$s</string>
 </resources>
