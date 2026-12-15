@@ -36,4 +36,13 @@ class MuralCenasNaTvTest {
         assertTrue("linha de Cenas abre a tela da TV", "CenasActivity::class.java" in t)
         assertTrue("Cenas não volta a ser só QR", "linhaQr(c, DestinoPainel.CENAS" !in t)
     }
+
+    /** queryIntentActivities + loadLabel de todos os apps trava a tela da TV de 32 bits: só no fundo (comApps). */
+    @Test fun cenasLeAppsForaDaThreadDaTela() {
+        val t = CodeSource.file("CenasActivity.kt").readText()
+        val chamadas = Regex("""Cenas\.appsInstalados\(""").findAll(t).toList()
+        assertTrue("uma leitura só, em comApps", chamadas.size == 1)
+        val fundo = t.indexOf("Fundo.rodar(\"cenas-apps\")")
+        assertTrue("a leitura fica dentro do Fundo.rodar", fundo >= 0 && chamadas[0].range.first in fundo..fundo + 200)
+    }
 }
