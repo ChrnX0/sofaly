@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Alltag</string>
+    <string name="cfgg_bloco_casa">Das Zuhause</string>
+    <string name="cfgg_bloco_manut">Wartung</string>
+    <string name="cfgg_g1">Startbildschirm und Aussehen</string>
+    <string name="cfgg_g2">Ansehen</string>
+    <string name="cfgg_g3">Kinder</string>
+    <string name="cfgg_g4">Besuch und Gäste</string>
+    <string name="cfgg_g5">Ein, aus und Nacht</string>
+    <string name="cfgg_g6">Hinweise auf dem Bildschirm</string>
+    <string name="cfgg_g7">Smart Home</string>
+    <string name="cfgg_g8">Handy und Fernzugriff</string>
+    <string name="cfgg_g9">System und Sicherung</string>
+    <string name="cfgg_g10">Hilfe</string>
+    <string name="cfgg_g11">Erweitert</string>
+    <string name="cfgg_g1_det">Design, Hintergrund, Karten, Töne</string>
+    <string name="cfgg_g2_det">Audio, Untertitel, TV und Filme</string>
+    <string name="cfgg_g3_det">PIN, Kindermodus, Schlafenszeit</string>
+    <string name="cfgg_g4_det">Besuchsmodus, Gäste-WLAN, Hausregeln</string>
+    <string name="cfgg_g5_det">Bildschirmschoner, Auto-Aus, Nachtfilter</string>
+    <string name="cfgg_g6_det">Wetter, Türklingel, Familienpinnwand</string>
+    <string name="cfgg_g7_det">Szenen, Automationen, Fernbedienung, Netzwerk</string>
+    <string name="cfgg_g8_det">Panel, Handy, Familie, Netzlaufwerk</string>
+    <string name="cfgg_g9_det">Sprache, Sicherung, Speicher, Updates</string>
+    <string name="cfgg_g10_det">Handbuch, Diagnose, Problem melden</string>
+    <string name="cfgg_g11_det">Extras und technische Werkzeuge</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">매일</string>
+    <string name="cfgg_bloco_casa">집</string>
+    <string name="cfgg_bloco_manut">관리</string>
+    <string name="cfgg_g1">홈 화면과 모양</string>
+    <string name="cfgg_g2">시청</string>
+    <string name="cfgg_g3">아이</string>
+    <string name="cfgg_g4">방문객과 손님</string>
+    <string name="cfgg_g5">켜기, 끄기, 밤</string>
+    <string name="cfgg_g6">화면 알림</string>
+    <string name="cfgg_g7">스마트 홈</string>
+    <string name="cfgg_g8">휴대폰과 원격 접속</string>
+    <string name="cfgg_g9">시스템과 백업</string>
+    <string name="cfgg_g10">도움말</string>
+    <string name="cfgg_g11">고급</string>
+    <string name="cfgg_g1_det">테마, 배경, 카드, 소리</string>
+    <string name="cfgg_g2_det">오디오, 자막, TV와 영화</string>
+    <string name="cfgg_g3_det">PIN, 어린이 모드, 잘 시간</string>
+    <string name="cfgg_g4_det">방문 모드, 손님 Wi-Fi, 집 규칙</string>
+    <string name="cfgg_g5_det">화면 보호기, 자동 끄기, 야간 필터</string>
+    <string name="cfgg_g6_det">날씨, 초인종, 가족 게시판</string>
+    <string name="cfgg_g7_det">장면, 자동화, 리모컨, 네트워크</string>
+    <string name="cfgg_g8_det">패널, 휴대폰, 가족, 네트워크 드라이브</string>
+    <string name="cfgg_g9_det">언어, 백업, 저장 공간, 업데이트</string>
+    <string name="cfgg_g10_det">설명서, 진단, 문제 신고</string>
+    <string name="cfgg_g11_det">추가 기능과 기술 도구</string>
+</resources>

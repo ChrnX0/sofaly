@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">毎日</string>
+    <string name="cfgg_bloco_casa">家</string>
+    <string name="cfgg_bloco_manut">メンテナンス</string>
+    <string name="cfgg_g1">ホーム画面と見た目</string>
+    <string name="cfgg_g2">視聴</string>
+    <string name="cfgg_g3">子ども</string>
+    <string name="cfgg_g4">来客とゲスト</string>
+    <string name="cfgg_g5">電源と夜</string>
+    <string name="cfgg_g6">画面のお知らせ</string>
+    <string name="cfgg_g7">スマートホーム</string>
+    <string name="cfgg_g8">スマホと外からのアクセス</string>
+    <string name="cfgg_g9">システムとバックアップ</string>
+    <string name="cfgg_g10">ヘルプ</string>
+    <string name="cfgg_g11">詳細設定</string>
+    <string name="cfgg_g1_det">テーマ、背景、カード、サウンド</string>
+    <string name="cfgg_g2_det">音声、字幕、テレビと映画</string>
+    <string name="cfgg_g3_det">PIN、キッズモード、おやすみ時間</string>
+    <string name="cfgg_g4_det">来客モード、ゲストWi-Fi、家のルール</string>
+    <string name="cfgg_g5_det">スクリーンセーバー、自動オフ、夜間フィルター</string>
+    <string name="cfgg_g6_det">天気、インターホン、家族の掲示板</string>
+    <string name="cfgg_g7_det">シーン、オートメーション、リモコン、ネットワーク</string>
+    <string name="cfgg_g8_det">パネル、スマホ、家族、ネットワークドライブ</string>
+    <string name="cfgg_g9_det">言語、バックアップ、ストレージ、アップデート</string>
+    <string name="cfgg_g10_det">マニュアル、診断、問題を報告</string>
+    <string name="cfgg_g11_det">エクストラと技術ツール</string>
+</resources>

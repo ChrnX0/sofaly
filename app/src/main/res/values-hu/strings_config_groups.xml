@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Mindennap</string>
+    <string name="cfgg_bloco_casa">Az otthon</string>
+    <string name="cfgg_bloco_manut">Karbantartás</string>
+    <string name="cfgg_g1">Kezdőképernyő és megjelenés</string>
+    <string name="cfgg_g2">Nézés</string>
+    <string name="cfgg_g3">Gyerekek</string>
+    <string name="cfgg_g4">Látogatók és vendégek</string>
+    <string name="cfgg_g5">Be, ki és éjszaka</string>
+    <string name="cfgg_g6">Értesítések a képernyőn</string>
+    <string name="cfgg_g7">Okosotthon</string>
+    <string name="cfgg_g8">Telefon és távoli hozzáférés</string>
+    <string name="cfgg_g9">Rendszer és biztonsági mentés</string>
+    <string name="cfgg_g10">Súgó</string>
+    <string name="cfgg_g11">Speciális</string>
+    <string name="cfgg_g1_det">Téma, háttér, kártyák, hangok</string>
+    <string name="cfgg_g2_det">Hang, felirat, TV és filmek</string>
+    <string name="cfgg_g3_det">PIN, gyerekmód, lefekvés</string>
+    <string name="cfgg_g4_det">Látogató mód, vendég Wi-Fi, házirend</string>
+    <string name="cfgg_g5_det">Képernyővédő, automatikus kikapcsolás, éjszakai szűrő</string>
+    <string name="cfgg_g6_det">Időjárás, kapucsengő, családi üzenőfal</string>
+    <string name="cfgg_g7_det">Jelenetek, automatizálások, távirányító, hálózat</string>
+    <string name="cfgg_g8_det">Panel, telefon, család, hálózati meghajtó</string>
+    <string name="cfgg_g9_det">Nyelv, mentés, tárhely, frissítések</string>
+    <string name="cfgg_g10_det">Útmutató, diagnosztika, hiba bejelentése</string>
+    <string name="cfgg_g11_det">Extrák és technikai eszközök</string>
+</resources>

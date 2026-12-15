@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Na co dzień</string>
+    <string name="cfgg_bloco_casa">Dom</string>
+    <string name="cfgg_bloco_manut">Konserwacja</string>
+    <string name="cfgg_g1">Ekran główny i wygląd</string>
+    <string name="cfgg_g2">Oglądanie</string>
+    <string name="cfgg_g3">Dzieci</string>
+    <string name="cfgg_g4">Goście</string>
+    <string name="cfgg_g5">Włączanie, wyłączanie i noc</string>
+    <string name="cfgg_g6">Powiadomienia na ekranie</string>
+    <string name="cfgg_g7">Inteligentny dom</string>
+    <string name="cfgg_g8">Telefon i dostęp zdalny</string>
+    <string name="cfgg_g9">System i kopia zapasowa</string>
+    <string name="cfgg_g10">Pomoc</string>
+    <string name="cfgg_g11">Zaawansowane</string>
+    <string name="cfgg_g1_det">Motyw, tło, karty, dźwięki</string>
+    <string name="cfgg_g2_det">Dźwięk, napisy, TV i filmy</string>
+    <string name="cfgg_g3_det">PIN, tryb dziecięcy, pora snu</string>
+    <string name="cfgg_g4_det">Tryb gościa, Wi-Fi dla gości, zasady domu</string>
+    <string name="cfgg_g5_det">Wygaszacz, autowyłączanie, filtr nocny</string>
+    <string name="cfgg_g6_det">Pogoda, dzwonek, tablica rodzinna</string>
+    <string name="cfgg_g7_det">Sceny, automatyzacje, pilot, sieć</string>
+    <string name="cfgg_g8_det">Panel, telefon, rodzina, dysk sieciowy</string>
+    <string name="cfgg_g9_det">Język, kopia zapasowa, pamięć, aktualizacje</string>
+    <string name="cfgg_g10_det">Instrukcja, diagnostyka, zgłoś problem</string>
+    <string name="cfgg_g11_det">Dodatki i narzędzia techniczne</string>
+</resources>

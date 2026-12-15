@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Everyday</string>
+    <string name="cfgg_bloco_casa">The home</string>
+    <string name="cfgg_bloco_manut">Upkeep</string>
+    <string name="cfgg_g1">Home screen and look</string>
+    <string name="cfgg_g2">Watching</string>
+    <string name="cfgg_g3">Kids</string>
+    <string name="cfgg_g4">Visitors and guests</string>
+    <string name="cfgg_g5">On, off and night</string>
+    <string name="cfgg_g6">On-screen alerts</string>
+    <string name="cfgg_g7">Smart home</string>
+    <string name="cfgg_g8">Phone and remote access</string>
+    <string name="cfgg_g9">System and backup</string>
+    <string name="cfgg_g10">Help</string>
+    <string name="cfgg_g11">Advanced</string>
+    <string name="cfgg_g1_det">Theme, background, cards, sounds</string>
+    <string name="cfgg_g2_det">Audio, subtitles, TV and movies</string>
+    <string name="cfgg_g3_det">PIN, kids mode, bedtime</string>
+    <string name="cfgg_g4_det">Visit mode, guest Wi-Fi, house rules</string>
+    <string name="cfgg_g5_det">Screensaver, auto-off, night filter</string>
+    <string name="cfgg_g6_det">Weather, doorbell, family board</string>
+    <string name="cfgg_g7_det">Scenes, automations, remote, network</string>
+    <string name="cfgg_g8_det">Panel, phone, family, network drive</string>
+    <string name="cfgg_g9_det">Language, backup, storage, updates</string>
+    <string name="cfgg_g10_det">Manual, diagnosis, report a problem</string>
+    <string name="cfgg_g11_det">Extras and technical tools</string>
+</resources>
