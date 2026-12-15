@@ -29,4 +29,11 @@ class MuralCenasNaTvTest {
         assertTrue("apagar cena na TV", "Cenas.apagar(" in t)
         assertTrue("o celular continua como atalho", "TvScreens.PANEL_QR" in t && "DestinoPainel.CENAS" in t)
     }
+
+    @Test fun configAbreCenasNaTv() {
+        val t = CodeSource.file("ConfigHomeNetworkTab.kt").readText()
+        // A linha de Cenas em Configurações abre a tela da TV; o QR do celular fica só como atalho dentro dela.
+        assertTrue("linha de Cenas abre a tela da TV", "CenasActivity::class.java" in t)
+        assertTrue("Cenas não volta a ser só QR", "linhaQr(c, DestinoPainel.CENAS" !in t)
+    }
 }
