@@ -671,8 +671,18 @@ function carregarEstadoNaTv() {
     estadoDaPorta('estadoNatvApps', [`${mostrados} de ${r.apps.length} apps na TV (${r.apps.length - sistema} instalados por você, ${sistema} do sistema)`], 'ok');
   }).catch(() => {});
   chamar('GET', '/api/arquivos?caminho=').then((r) => {
+    // Sem os dois números a linha ficaria "— de —": melhor nenhuma linha do que uma sem dado.
+    if (!Number.isFinite(r.livre) || !Number.isFinite(r.total) || !(r.total > 0)) return;
     desenharPreviaEspaco(r.livre, r.total);
     estadoDaPorta('estadoNatvArquivos', [`Livre na TV: ${tamanhoLegivel(r.livre)} de ${tamanhoLegivel(r.total)}`], 'ok');
+  }).catch(() => {});
+  // Prévia da loja curada (v10): os nomes dos primeiros apps (dados, sem texto novo) mostram o que a porta guarda.
+  chamar('GET', '/api/extras/loja').then((r) => {
+    const alvo = $('previaNatvLoja');
+    if (!alvo || !Array.isArray(r.apps)) return;
+    alvo.replaceChildren(...r.apps.slice(0, 4).map((a) => {
+      const c = document.createElement('span'); c.textContent = a.nome; return c;
+    }));
   }).catch(() => {});
 }
 document.addEventListener('aba', () => { if (paginaAtual === 'natv') carregarEstadoNaTv(); });

@@ -2023,3 +2023,28 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 #espacoArquivos { display: flex; flex-direction: column; gap: 8px; margin: 0; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
 #espacoArquivos:empty { display: none; }
 #espacoArquivos::after { content: ""; display: block; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--texto) var(--usado, 0%), var(--superficie2) var(--usado, 0%)); }
+
+/* Painel UX v10 (15/12/2026): Na TV, Instalar apps e Controle.
+   Porquê: Na TV tinha cartões com metade vazia e uma linha "— de —" quando o dado faltava; Instalar apps era um cartão pequeno
+   numa tela vazia; no Controle todas as teclas pesavam igual.
+   Para quê: cada porta mostra o que há dentro (Gestalt: proximidade), a loja é a primeira coisa da página (Hick: a escolha
+   principal à frente) e as teclas se agrupam por uso (Fitts: Voltar/Início grandes, perigo e energia afastados).
+   Como: só CSS + dados que a página já pedia; zero texto novo. Referências Mobbin: Plane, Expensify, Roku, Google TV. */
+.previa-chips { display: none; }
+@media (min-width: 900px) {
+  #abaNatv .linha-hub { min-height: 200px; }
+  #abaNatv .previa-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #abaNatv .previa-chips:empty { display: none; }
+  #abaNatv .previa-chips > span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 14px; font-weight: 700; }
+}
+.cartao .lista-loja, .lista-loja { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; background: none; border: none; padding: 0; margin-bottom: 16px; }
+.lista-loja .linha-registro { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie2); }
+.lista-loja .linha-registro strong { font-family: var(--letra-titulo); font-size: 18px; }
+.lista-loja .linha-registro .quando { flex: 1; }
+.cartao .lista-loja { background: none; }
+.lista-loja .linha-registro button { align-self: stretch; min-height: 44px; margin-top: 8px; justify-content: center; text-align: center; }
+#cartaoLojaCurada .lista-loja + .aviso { margin-top: 20px; }
+#cartaoLojaCurada .form-pasta { margin-top: 4px; }
+@media (min-width: 900px) {
+  #abaControle .teclas > button:nth-child(-n+3) { min-height: 64px; font-size: 17px; font-weight: 800; }
+}
