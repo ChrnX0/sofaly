@@ -63,12 +63,12 @@ class AppsActivity : Activity() {
         ui.post {
             if (isDestroyed) return@post
             todos = lista
-            situacao.text = when {
+            situacao.dizer(when {
                 r.codigo == 200 && lista.isNotEmpty() -> ""
                 r.codigo == 200 -> getString(R.string.cel_apps_vazio)
                 r.codigo == 401 -> entrar()
                 else -> getString(R.string.cel_apps_so_em_casa)
-            }
+            })
             mostrar(termo)
         }
     }
@@ -82,15 +82,15 @@ class AppsActivity : Activity() {
     }
 
     private fun abrir(app: AppsRegras.App) {
-        situacao.text = ""
+        situacao.dizer("")
         ApiTv.emOrdem {
             val r = ApiTv.chamar(tv, "POST", "/api/apps/${app.pacote}/abrir")
             ui.post {
                 if (isDestroyed) return@post
                 when {
                     r.codigo in 200..299 -> finish()
-                    r.codigo == 401 -> situacao.text = entrar()
-                    else -> situacao.text = getString(R.string.cel_ctrl_recusou)
+                    r.codigo == 401 -> situacao.dizer(entrar())
+                    else -> situacao.dizer(getString(R.string.cel_ctrl_recusou))
                 }
             }
         }

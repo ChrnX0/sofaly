@@ -81,10 +81,10 @@ export class Reminders extends DurableObject {
           body: fromB64(it.body),
         });
         status = r.status;
-      } catch { status = 0; }
-      const ok = status >= 200 && status < 300;
-      if (ok) sent += 1; // só 2xx conta como enviado (3xx não é seguido: o endereço não vale)
-      if (status >= 300 && status < 400) { // redirecionamento: endereço inválido, nada mais a fazer por esta casa
+      } catch (e) { status = 0; console.warn('reminders: envio falhou', e?.name); }
+      // Só conta no teto do dia o que o serviço de push aceitou (2xx): falha de rede e 3xx não gastam a cota (MAX_TRIES já limita as repetições).
+      if (status >= 200 && status < 300) sent += 1;
+      if (status >= 300 && status < 400) { // redirecionamento não é seguido: o endereço não vale, nada mais a fazer por esta casa
         this.sql.exec('DELETE FROM items');
         break;
       }

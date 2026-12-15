@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"Windows 为这个驱动器显示的可用空间是电脑自身磁盘的空间，而不是电视的：Windows 对所有这类驱动器都这样显示。真实空间显示在“此电脑”中电视的项目上。",
 "Baixar o conector do Windows":"下载 Windows 连接器",
 "A TV não respondeu":"电视没有响应",
+"A TV voltou":"电视已恢复连接",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"请确认电视已接通电源，并与此设备在同一网络。在外面时，必须开启 Tailscale。",
 "Tentar de novo":"重试",
 "A TV está pedindo texto":"电视正在请求输入文字",

@@ -71,7 +71,7 @@
     <string name="bv_titulo">Velkommen</string>
     <string name="bv_texto">Startskærmen, uret, vejret, vækkeuret og pauseskærmen virker allerede. Slå resten til her, hvis du vil (%1$s).</string>
     <string name="bv_comecar">Start</string>
-    <string name="bv_comecar_det">Går til startskærmen</string>
+    <string name="bv_comecar_det">Resten finder du i Indstillinger</string>
     <string name="bv_perm">Slå kalender, placering og konti til</string>
     <string name="bv_perm_det">Kalenderbegivenheder, vejret for din by, kontoens forbogstav på profilen</string>
     <string name="bv_teclas">Slå knaptjenesten til</string>

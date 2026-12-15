@@ -71,7 +71,7 @@
     <string name="bv_titulo">Üdvözöljük</string>
     <string name="bv_texto">A kezdőképernyő, az óra, az időjárás, az ébresztő és a képernyővédő már működik. A többit itt kapcsolhatja be, ha szeretné (%1$s).</string>
     <string name="bv_comecar">Kezdés</string>
-    <string name="bv_comecar_det">A kezdőképernyőre lép</string>
+    <string name="bv_comecar_det">A többi a Beállításokban marad</string>
     <string name="bv_perm">Naptár, helymeghatározás és fiókok bekapcsolása</string>
     <string name="bv_perm_det">Naptáresemények, a város időjárása, a fiók kezdőbetűje a profilon</string>
     <string name="bv_teclas">A gombszolgáltatás bekapcsolása</string>

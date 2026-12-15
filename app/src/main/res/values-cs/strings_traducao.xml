@@ -198,7 +198,7 @@
     <string name="qr_pronto">Hotovo</string>
     <string name="qr_entrou">Telefon se přihlásil do panelu.</string>
     <string name="qr_venceu">Kód vypršel (platí 2 min).\nStiskněte \"%1$s\" pro zobrazení nového.</string>
-    <string name="qr_instrucoes">Namiřte fotoaparát telefonu na kód vedle. Telefon otevře panel a přihlásí se, bez PINu.\n\nTelefon musí být v domácí Wi‑Fi. Kód funguje jen jednou, ještě %1$s.\nInstalace, odinstalace a obnova zálohy se stále ptají na PIN.</string>
+    <string name="qr_instrucoes">Telefon musí být v domácí Wi‑Fi. Namiřte fotoaparát telefonu na kód vedle. Telefon otevře panel a přihlásí se, bez PINu.\n\nKód funguje jen jednou, ještě %1$s.\nInstalace, odinstalace a obnova zálohy se stále ptají na PIN.</string>
     <string name="qr_destino">Telefon se otevře rovnou na: „%1$s“.</string>
     <string name="cc_dica_conta">V telefonu klepněte na \"Přihlásit se přes Google\" a použijte %1$s (účet tohoto televizoru).</string>
     <string name="cc_pin">Nejdřív PIN</string>

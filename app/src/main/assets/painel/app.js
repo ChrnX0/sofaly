@@ -86,6 +86,8 @@ let relogioSemTv = null;
 function tvRespondeu() {
   falhasSeguidas = 0;
   const f = $('faixaSemTv');
+  // Leitor de tela: o sumiço é falado (a faixa é role=alert); a volta também, mas só se a faixa chegou a aparecer.
+  if (f && !f.hidden) falarNaRegiao('A TV voltou');
   if (f) f.hidden = true;
   clearInterval(relogioSemTv); relogioSemTv = null;
 }
@@ -177,8 +179,14 @@ function mostrar(el, texto) { el.textContent = texto; el.hidden = !texto; falarR
  * (resposta a um clique): descrições que carregam com a aba não são faladas, e quem já é região viva não fala duas vezes.
  */
 function falarResultado(el, texto) {
+  if (!texto || !/^status/.test(el.id || '') || el.closest('[aria-live],[role="alert"],[role="status"]')) return;
+  falarNaRegiao(texto);
+}
+
+/** Fala um texto (na língua do painel) pela região viva única #falaPainel; para estados que mudam sozinhos, sem elemento próprio. */
+function falarNaRegiao(texto) {
   const regiao = document.getElementById('falaPainel');
-  if (!regiao || !texto || !/^status/.test(el.id || '') || el.closest('[aria-live],[role="alert"],[role="status"]')) return;
+  if (!regiao || !texto) return;
   const fala = (window.traduzirPainel && window.traduzirPainel(String(texto))) || String(texto);
   regiao.textContent = '';   // limpa antes: o mesmo texto de novo ("Salvo" duas vezes) também precisa ser falado
   setTimeout(() => { regiao.textContent = fala; }, 60);

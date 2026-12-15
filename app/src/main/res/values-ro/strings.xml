@@ -71,7 +71,7 @@
     <string name="bv_titulo">Bun venit</string>
     <string name="bv_texto">Ecranul principal, ceasul, vremea, alarma și screensaverul funcționează deja. Activați restul aici dacă doriți (%1$s).</string>
     <string name="bv_comecar">Start</string>
-    <string name="bv_comecar_det">Merge la ecranul principal</string>
+    <string name="bv_comecar_det">Restul rămâne în Setări</string>
     <string name="bv_perm">Activați calendarul, locația și conturile</string>
     <string name="bv_perm_det">Evenimente din calendar, vremea din orașul dvs., inițiala contului pe profil</string>
     <string name="bv_teclas">Activați serviciul de taste</string>

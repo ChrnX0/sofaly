@@ -68,7 +68,7 @@
     <string name="bv_titulo">Benvenuto</string>
     <string name="bv_texto">La schermata Home, l’orologio, il meteo, la sveglia e il salvaschermo funzionano già. Attiva il resto qui se vuoi (%1$s).</string>
     <string name="bv_comecar">Inizia</string>
-    <string name="bv_comecar_det">Va alla schermata Home</string>
+    <string name="bv_comecar_det">Il resto rimane nelle Impostazioni</string>
     <string name="bv_perm">Attiva calendario, posizione e account</string>
     <string name="bv_perm_det">Eventi del calendario, meteo della tua città, iniziale dell’account nel profilo</string>
     <string name="bv_teclas">Attiva il servizio dei tasti</string>

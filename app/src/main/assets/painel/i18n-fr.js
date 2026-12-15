@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"L'espace libre que Windows affiche pour ce lecteur est celui du disque du PC, pas celui de la TV : Windows fait ainsi pour tout lecteur de ce type. L'espace réel apparaît dans Ce PC, sur l'élément de la TV.",
 "Baixar o conector do Windows":"Télécharger le connecteur Windows",
 "A TV não respondeu":"La TV n'a pas répondu",
+"A TV voltou":"La TV est de retour",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"Vérifiez que la TV est branchée et sur le même réseau que cet appareil. Hors de la maison, Tailscale doit être activé.",
 "Tentar de novo":"Réessayer",
 "A TV está pedindo texto":"La TV demande du texte",

@@ -68,7 +68,7 @@
     <string name="bv_titulo">ようこそ</string>
     <string name="bv_texto">ホーム画面、時計、天気、アラーム、スクリーンセーバーはすでに使えます。必要ならその他の機能をここでオンにしてください（%1$s）。</string>
     <string name="bv_comecar">始める</string>
-    <string name="bv_comecar_det">ホーム画面へ移動します</string>
+    <string name="bv_comecar_det">残りは設定にあります</string>
     <string name="bv_perm">カレンダー、位置情報、アカウントをオン</string>
     <string name="bv_perm_det">カレンダーの予定、お住まいの都市の天気、プロフィールのアカウント頭文字</string>
     <string name="bv_teclas">キーサービスをオン</string>

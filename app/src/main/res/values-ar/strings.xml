@@ -68,7 +68,7 @@
     <string name="bv_titulo">مرحبًا</string>
     <string name="bv_texto">الشاشة الرئيسية والساعة والطقس والمنبّه وشاشة التوقف تعمل بالفعل. فعّل الباقي هنا إن أردت (%1$s).</string>
     <string name="bv_comecar">ابدأ</string>
-    <string name="bv_comecar_det">يذهب إلى الشاشة الرئيسية</string>
+    <string name="bv_comecar_det">ما تبقى تجده في الإعدادات</string>
     <string name="bv_perm">تفعيل التقويم والموقع والحسابات</string>
     <string name="bv_perm_det">أحداث التقويم، طقس مدينتك، الحرف الأول من الحساب في الملف الشخصي</string>
     <string name="bv_teclas">تفعيل خدمة الأزرار</string>

@@ -29,7 +29,6 @@ class HoraMudouReceiver : BroadcastReceiver() {
         Rotinas.agendar(app)
         runCatching { CuidarDeLongeTv.agendar(app) }   // Cuidar de longe: o próximo lembrete/aviso
         Timer.reagendar(app)   // o fim do timer não muda; só arma de novo (ou limpa se já passou)
-        LembretesTv.agendar(app)   // lembretes da grade (12/11/2026)
         ManutencaoNoturna.agendar(app)   // "4h" no fuso novo
         // Também em hora de parede (caça de 04/12/2026: faltavam aqui). Agenda da família: "14:00 -> perfil do Pedro" tocava
         // na hora do fuso velho até o próximo alarme; Retrospectiva: "domingo 20h".
@@ -37,6 +36,8 @@ class HoraMudouReceiver : BroadcastReceiver() {
         runCatching { Retrospectiva.agendar(app) }
         // Hora de dormir: confere a trava do relógio e, se o pulo caiu dentro do horário, fecha já o app proibido.
         TravaRelogio.aoMudarHora(app)
-        Fundo.rodar { BackupNoturno.agendar(app) }   // "3:30" no fuso novo (lê as prefs do disco: fora da thread da tela)
+        // Fora da thread da tela, porque leem do disco: backup ("3:30" no fuso novo, prefs) e lembretes da grade
+        // (12/11/2026; lembretes.json, visto pelo ReceiversNaTelaTest em 15/12/2026).
+        Fundo.rodar { BackupNoturno.agendar(app); LembretesTv.agendar(app) }
     }
 }
