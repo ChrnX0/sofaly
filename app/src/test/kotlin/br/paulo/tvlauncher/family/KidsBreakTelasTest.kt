@@ -30,7 +30,7 @@ class KidsBreakTelasTest {
         "IconPickerActivity", "LicencasActivity", "MainActivity", "ModoSimplesActivity", "PainelBlocosActivity",
         "PedidoDhizukuActivity", "PedidoShizukuActivity", "PhoneCameraActivity", "PluginsActivity", "PrevisaoActivity",
         "RecadoVideoActivity", "ReceberTvActivity", "ReceitasActivity", "RelatarProblemaActivity", "RotinasActivity",
-        "SincronizarActivity", "SofyMemoryActivity", "StorageActivity", "TeclasActivity", "TesteTeclasActivity",
+        "SincronizarActivity", "SofyMemoryActivity", "StorageActivity", "TeclasActivity", "TesteTeclasActivity", "VaultActivity",
         "VindoDoProjectivyActivity",
     )
 
