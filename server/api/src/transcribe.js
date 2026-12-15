@@ -79,6 +79,16 @@ async function allowed(limiter, key) {
 
 const quotaError = (e) => /quota|limit|neuron|429|capacity/i.test(String(e?.message ?? e));
 
+// AI Gateway da Cloudflare (opcional). Porquê: o Workers AI direto não mostra quantos pedidos, quanto custo nem quanto
+// cache. Para quê: o gateway dá painel de uso, limite e cache sem mudar o resultado. Como: o Paulo cria o gateway no painel
+// e coloca o id em AI_GATEWAY_ID (fora de [vars], como DISABLED). Ausente = chamada direta, igual a antes.
+// ATENÇÃO: o gateway guarda prompt e resposta (aqui: áudio e texto de podcast) enquanto "Logging" estiver ligado nele;
+// desligar o log de conteúdo no painel do gateway antes de pôr o id.
+export function gatewayOptions(env) {
+  const id = String(env?.AI_GATEWAY_ID ?? '').trim();
+  return id ? { gateway: { id } } : undefined;
+}
+
 export async function handleTranscribe(kind, req, url, env, { ip, take = async () => true }) {
   if (!env.AI) return reply({ error: 'unavailable' }, 503);
   if (!(await allowed(env.TRANSCRIBE_IP_LIMITER, `ip:${homeNet(ip)}`))) return reply({ error: 'rate limited' }, 429);
@@ -93,7 +103,7 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
     if (!looksBase64(audio)) return reply({ error: 'bad audio' }, 400);
     if (!(await take(kind))) return reply({ error: 'quota' }, 429);
     try {
-      const res = await env.AI.run(WHISPER, { audio, task: 'transcribe', vad_filter: true, ...(lang ? { language: lang } : {}) });
+      const res = await env.AI.run(WHISPER, { audio, task: 'transcribe', vad_filter: true, ...(lang ? { language: lang } : {}) }, gatewayOptions(env));
       return reply({ segments: cleanSegments(res) });
     } catch (e) {
       return quotaError(e) ? reply({ error: 'quota' }, 429) : reply({ error: 'failed' }, 502);
@@ -110,7 +120,7 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
   if (text.length < 200) return reply({ error: 'too short' }, 400);
   if (!(await take(kind))) return reply({ error: 'quota' }, 429);
   try {
-    const res = await env.AI.run(LLM, { messages: summaryPrompt(String(body.title ?? '').slice(0, 200), text, lang || 'en'), max_tokens: 500 });
+    const res = await env.AI.run(LLM, { messages: summaryPrompt(String(body.title ?? '').slice(0, 200), text, lang || 'en'), max_tokens: 500 }, gatewayOptions(env));
     return reply(parseSummary(res));
   } catch (e) {
     return quotaError(e) ? reply({ error: 'quota' }, 429) : reply({ error: 'failed' }, 502);
