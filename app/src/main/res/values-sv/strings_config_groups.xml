@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Vardag</string>
+    <string name="cfgg_bloco_casa">Hemmet</string>
+    <string name="cfgg_bloco_manut">Underhåll</string>
+    <string name="cfgg_g1">Startskärm och utseende</string>
+    <string name="cfgg_g2">Titta</string>
+    <string name="cfgg_g3">Barn</string>
+    <string name="cfgg_g4">Besök och gäster</string>
+    <string name="cfgg_g5">På, av och natt</string>
+    <string name="cfgg_g6">Aviseringar på skärmen</string>
+    <string name="cfgg_g7">Smarta hemmet</string>
+    <string name="cfgg_g8">Mobil och fjärråtkomst</string>
+    <string name="cfgg_g9">System och säkerhetskopia</string>
+    <string name="cfgg_g10">Hjälp</string>
+    <string name="cfgg_g11">Avancerat</string>
+    <string name="cfgg_g1_det">Tema, bakgrund, kort, ljud</string>
+    <string name="cfgg_g2_det">Ljud, undertexter, tv och filmer</string>
+    <string name="cfgg_g3_det">PIN, barnläge, läggdags</string>
+    <string name="cfgg_g4_det">Besöksläge, gäst-wifi, husregler</string>
+    <string name="cfgg_g5_det">Skärmsläckare, auto-av, nattfilter</string>
+    <string name="cfgg_g6_det">Väder, dörrklocka, familjetavla</string>
+    <string name="cfgg_g7_det">Scener, automatiseringar, fjärrkontroll, nätverk</string>
+    <string name="cfgg_g8_det">Panel, mobil, familj, nätverksenhet</string>
+    <string name="cfgg_g9_det">Språk, säkerhetskopia, lagring, uppdateringar</string>
+    <string name="cfgg_g10_det">Handbok, felsökning, rapportera ett problem</string>
+    <string name="cfgg_g11_det">Extra och tekniska verktyg</string>
+</resources>

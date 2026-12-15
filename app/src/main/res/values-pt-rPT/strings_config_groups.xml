@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Dia a dia</string>
+    <string name="cfgg_bloco_casa">A casa</string>
+    <string name="cfgg_bloco_manut">Manutenção</string>
+    <string name="cfgg_g1">Ecrã inicial e aspeto</string>
+    <string name="cfgg_g2">Ver</string>
+    <string name="cfgg_g3">Crianças</string>
+    <string name="cfgg_g4">Visitas e hóspedes</string>
+    <string name="cfgg_g5">Ligar, desligar e noite</string>
+    <string name="cfgg_g6">Avisos no ecrã</string>
+    <string name="cfgg_g7">Casa ligada</string>
+    <string name="cfgg_g8">Telemóvel e acesso de fora</string>
+    <string name="cfgg_g9">Sistema e cópia</string>
+    <string name="cfgg_g10">Ajuda</string>
+    <string name="cfgg_g11">Avançado</string>
+    <string name="cfgg_g1_det">Tema, fundo, cartões, sons</string>
+    <string name="cfgg_g2_det">Áudio, legendas, TV e filmes</string>
+    <string name="cfgg_g3_det">PIN, modo infantil, hora de dormir</string>
+    <string name="cfgg_g4_det">Modo visita, Wi-Fi das visitas, regras</string>
+    <string name="cfgg_g5_det">Proteção de ecrã, desligar sozinha, filtro noturno</string>
+    <string name="cfgg_g6_det">Tempo, campainha, mural</string>
+    <string name="cfgg_g7_det">Cenas, automações, comando, rede</string>
+    <string name="cfgg_g8_det">Painel, telemóvel, família, unidade de rede</string>
+    <string name="cfgg_g9_det">Idioma, cópia, armazenamento, versão</string>
+    <string name="cfgg_g10_det">Manual, diagnóstico, relatar problema</string>
+    <string name="cfgg_g11_det">Extras e ferramentas técnicas</string>
+</resources>

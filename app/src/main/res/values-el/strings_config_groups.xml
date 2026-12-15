@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Καθημερινά</string>
+    <string name="cfgg_bloco_casa">Το σπίτι</string>
+    <string name="cfgg_bloco_manut">Συντήρηση</string>
+    <string name="cfgg_g1">Αρχική οθόνη και εμφάνιση</string>
+    <string name="cfgg_g2">Παρακολούθηση</string>
+    <string name="cfgg_g3">Παιδιά</string>
+    <string name="cfgg_g4">Επισκέψεις και φιλοξενούμενοι</string>
+    <string name="cfgg_g5">Άναμμα, σβήσιμο και νύχτα</string>
+    <string name="cfgg_g6">Ειδοποιήσεις στην οθόνη</string>
+    <string name="cfgg_g7">Έξυπνο σπίτι</string>
+    <string name="cfgg_g8">Κινητό και απομακρυσμένη πρόσβαση</string>
+    <string name="cfgg_g9">Σύστημα και αντίγραφο ασφαλείας</string>
+    <string name="cfgg_g10">Βοήθεια</string>
+    <string name="cfgg_g11">Για προχωρημένους</string>
+    <string name="cfgg_g1_det">Θέμα, φόντο, κάρτες, ήχοι</string>
+    <string name="cfgg_g2_det">Ήχος, υπότιτλοι, TV και ταινίες</string>
+    <string name="cfgg_g3_det">PIN, παιδική λειτουργία, ώρα για ύπνο</string>
+    <string name="cfgg_g4_det">Λειτουργία επίσκεψης, Wi-Fi επισκεπτών, κανόνες</string>
+    <string name="cfgg_g5_det">Προφύλαξη οθόνης, αυτόματο σβήσιμο, νυχτερινό φίλτρο</string>
+    <string name="cfgg_g6_det">Καιρός, κουδούνι, οικογενειακός πίνακας</string>
+    <string name="cfgg_g7_det">Σκηνές, αυτοματισμοί, τηλεχειριστήριο, δίκτυο</string>
+    <string name="cfgg_g8_det">Πίνακας, κινητό, οικογένεια, μονάδα δικτύου</string>
+    <string name="cfgg_g9_det">Γλώσσα, αντίγραφο ασφαλείας, χώρος, ενημερώσεις</string>
+    <string name="cfgg_g10_det">Οδηγός, διάγνωση, αναφορά προβλήματος</string>
+    <string name="cfgg_g11_det">Πρόσθετα και τεχνικά εργαλεία</string>
+</resources>
