@@ -4,7 +4,6 @@ import android.app.Activity
 import android.app.Dialog
 import android.text.InputFilter
 import android.text.InputType
-import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -42,15 +41,19 @@ internal fun Activity.listaNaTv(
         }, LinearLayout.LayoutParams(-1, -2))
     }
     val rolagem = ScrollView(this).apply { addView(lista); isVerticalScrollBarEnabled = false }
-    val b = CaixaTv(this).setTitle(titulo).setView(rolagem).setNegativeButton(getString(R.string.cl_cancelar), null)
+    // Lista longa não empurra os botões para fora da tela: a rolagem fica com no máximo ~metade da altura.
+    // A medida vai num FrameLayout próprio: a caixa põe a vista num LinearLayout, e um ViewGroup.LayoutParams
+    // cru ali derruba a medição (ClassCastException no LinearLayout.measureVertical).
+    val alturaMax = (resources.displayMetrics.heightPixels * 0.55f).toInt()
+    val corpo = android.widget.FrameLayout(this).apply {
+        addView(rolagem, android.widget.FrameLayout.LayoutParams(-1, if (opcoes.size > 5) alturaMax else -2))
+    }
+    val b = CaixaTv(this).setTitle(titulo).setView(corpo).setNegativeButton(getString(R.string.cl_cancelar), null)
     if (mensagem != null) b.setMessage(mensagem)
     if (neutro != null) b.setNeutralButton(neutro.first) { _, _ -> neutro.second() }
     val c = b.create()
     caixa = c
     c.setOnShowListener { lista.getChildAt(foco.coerceIn(0, (opcoes.size - 1).coerceAtLeast(0)))?.requestFocus() }
-    // Lista longa não empurra os botões para fora da tela: a rolagem fica com no máximo metade da altura.
-    val alturaMax = (resources.displayMetrics.heightPixels * 0.55f).toInt()
-    rolagem.layoutParams = ViewGroup.LayoutParams(-1, if (opcoes.size > 5) alturaMax else -2)
     c.show()
     return c
 }
