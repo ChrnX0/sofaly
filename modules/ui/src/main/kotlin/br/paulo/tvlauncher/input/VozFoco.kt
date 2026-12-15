@@ -303,7 +303,7 @@ object VozFoco {
                 // de voz): no máximo 1 volta por minuto por esse caminho, para uma fila de atualizações não virar laço.
                 val agora = SystemClock.elapsedRealtime()
                 if (i.action != Intent.ACTION_SCREEN_ON) {
-                    if (voltaPorPacoteEm != 0L && agora - voltaPorPacoteEm < 60_000) return
+                    if (voltaPorPacoteEm != 0L && ClockAge.elapsed(voltaPorPacoteEm, agora) < 60_000) return
                     voltaPorPacoteEm = agora
                 }
                 Log.i(TAG, "abrindo o motor de voz de novo (${if (i.action == Intent.ACTION_SCREEN_ON) "tela acendeu" else "app $pacote instalado ou atualizado"})")
