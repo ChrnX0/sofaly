@@ -131,7 +131,14 @@ function medirPagina(celular) {
 //     da volta completa o Tab recomeça do início, o que não conta como salto.
 async function conferirTeclado(page) {
   const semFoco = []; const saltos = []; let antId = '', armadilha = null, topoAnt = null, nomeAnt = '', n = 0;
-  await page.evaluate(() => { document.querySelectorAll('[data-tabvisto]').forEach((e) => { delete e.dataset.tabvisto; }); document.activeElement?.blur(); });
+  // Ponto de partida do Tab: o Chrome guarda o último controle focado (mesmo depois do blur) e o 1º Tab segue dali. Na página
+  // seguinte isso pulava o início (botão Voltar) e, na volta completa, ele era visto pela 1ª vez DEPOIS do último controle: falso
+  // "salto" de ordem (o 'permissoes' em árabe reprovou 1 vez na CI, #2162). Um marcador no começo do documento, focado e removido,
+  // leva o ponto de partida ao início, igual ao de quem acabou de abrir a página.
+  await page.evaluate(() => {
+    document.querySelectorAll('[data-tabvisto]').forEach((e) => { delete e.dataset.tabvisto; }); document.activeElement?.blur();
+    const m = document.createElement('span'); m.tabIndex = -1; document.body.prepend(m); m.focus(); m.remove();
+  });
   for (let i = 0; i < 60; i++) {
     await page.keyboard.press('Tab');
     const f = await page.evaluate(() => {
