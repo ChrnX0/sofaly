@@ -1984,9 +1984,12 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
   .miniatura:has(img:not([hidden])) .miniatura-vazia { display: none; }
 }
 @media (min-width: 1200px) {
-  /* "dense": os cartões da direita preenchem o vão ao lado do herói em vez de cair numa linha só deles */
-  #abaInicio { grid-auto-flow: row dense; }
-  #abaInicio:has(#cartaoSeusAtalhos[hidden]) > #bloco-inicio-2 { grid-row: span 2; }
+  /* Herói e Pedir ocupam a largura toda; atalhos e mais usados dividem a linha de baixo. A ordem do HTML já é a da tela
+     (o Tab segue o que se vê) e não sobra vão ao lado do herói. Sem atalhos, "mais usados" ocupa a linha inteira. */
+  #abaInicio > .heroi { grid-column: 1 / -1; grid-row: auto; }
+  #abaInicio > #cartaoSeusAtalhos { grid-column: 1 / span 6; }
+  #abaInicio > #bloco-inicio-2 { grid-column: 7 / -1; }
+  #abaInicio:has(#cartaoSeusAtalhos[hidden]) > #bloco-inicio-2 { grid-column: 1 / -1; }
 }
 .lista-uso > .aviso:only-child, .lista-uso > .vazio-sofy:only-child { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 140px; padding: 20px; margin: 0; border: 1px dashed var(--borda-forte); border-radius: 16px; color: var(--texto-fraco); }
 
