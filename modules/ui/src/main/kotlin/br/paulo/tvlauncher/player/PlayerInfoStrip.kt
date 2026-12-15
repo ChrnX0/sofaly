@@ -24,6 +24,7 @@ internal fun PlayerActivity.mostrarInfo() {
     if (lista.aberta || grade.aberta) return
     atualizarInfo()
     info.visibility = View.VISIBLE
+    atual?.let { LiveAnnounce.say(info, getString(R.string.anuncio_canal, it.numero, it.nome)) }
     tela.removeCallbacks(esconderInfo)
     tela.postDelayed(esconderInfo, PlayerActivity.ESCONDER_INFO_MS)
 }
@@ -63,6 +64,6 @@ internal fun PlayerActivity.posicionarAviso() {
     aviso.layoutParams = lp
 }
 
-internal fun PlayerActivity.mostrarAviso(t: String) { tela.removeCallbacks(esconderAvisoDepois); aviso.text = t; aviso.visibility = View.VISIBLE }
-internal fun PlayerActivity.esconderAviso() { tela.removeCallbacks(avisoCarregando); tela.removeCallbacks(esconderAvisoDepois); aviso.visibility = View.GONE }
+internal fun PlayerActivity.mostrarAviso(t: String) { tela.removeCallbacks(esconderAvisoDepois); aviso.text = t; aviso.visibility = View.VISIBLE; LiveAnnounce.say(aviso, t) }
+internal fun PlayerActivity.esconderAviso() { tela.removeCallbacks(avisoCarregando); tela.removeCallbacks(esconderAvisoDepois); aviso.visibility = View.GONE; LiveAnnounce.forget(aviso) }
 internal fun PlayerActivity.mostrarAvisoBreve(t: String, ms: Long = 2_500) { mostrarAviso(t); tela.postDelayed(esconderAvisoDepois, ms) }
