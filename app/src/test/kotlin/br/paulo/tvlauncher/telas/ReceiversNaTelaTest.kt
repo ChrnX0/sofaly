@@ -89,13 +89,20 @@ class ReceiversNaTelaTest {
         receptores.forEach { c -> fase("receptor ${c.nome}") { receber(c) } }
 
         fase("serviço de notificações") {
-            val s = Robolectric.buildService(Class.forName("br.paulo.tvlauncher.OuvinteNotificacoes") as Class<Service>).create().get()
-            s.javaClass.getMethod("onListenerConnected").invoke(s)
+            val ctl = Robolectric.buildService(Class.forName("br.paulo.tvlauncher.OuvinteNotificacoes") as Class<Service>).create()
+            try { ctl.get().javaClass.getMethod("onListenerConnected").invoke(ctl.get()); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS) }
+            finally { ctl.destroy() }
         }
-        fase("serviço do dono") { Robolectric.buildService(Class.forName("br.paulo.tvlauncher.OwnerAdminService") as Class<Service>).create() }
+        fase("serviço do dono") {
+            val ctl = Robolectric.buildService(Class.forName("br.paulo.tvlauncher.OwnerAdminService") as Class<Service>).create()
+            ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS); ctl.destroy()
+        }
         fase("serviço de teclas") {
-            val s = Robolectric.buildService(Class.forName("br.paulo.tvlauncher.AutorizaShizukuService") as Class<Service>).create().get()
-            s.javaClass.getDeclaredMethod("onServiceConnected").apply { isAccessible = true }.invoke(s)
+            val ctl = Robolectric.buildService(Class.forName("br.paulo.tvlauncher.AutorizaShizukuService") as Class<Service>).create()
+            val s = ctl.get()
+            try { s.javaClass.getDeclaredMethod("onServiceConnected").apply { isAccessible = true }.invoke(s); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS) }
+            // Desliga no fim: a instância estática ligada fazia outros testes da mesma JVM acharem a acessibilidade ligada.
+            finally { ctl.destroy() }
         }
         // MCP: as ferramentas rodam na thread do servidor; o que elas pedem à tela entra na fila e roda aqui.
         fase("mcp: estado e apps") {
