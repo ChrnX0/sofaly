@@ -2181,6 +2181,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "O espaço livre que o Windows mostra nessa unidade é o do disco do próprio PC, não o da TV: o Windows faz isso com toda unidade desse tipo. O espaço de verdade aparece em Este Computador, no item da TV.":"Windowsin tälle asemalle näyttämä vapaa tila on PC:n oma levy, ei TV:n: Windows tekee näin kaikille tällaisille asemille. Todellinen tila näkyy kohdassa Tämä tietokone, TV:n kohdalla.",
 "Baixar o conector do Windows":"Lataa Windows-liitin",
 "A TV não respondeu":"TV ei vastannut",
+"A TV voltou":"Televisio vastaa taas",
 "Confira se a TV está ligada na tomada e na mesma rede que este aparelho. Fora de casa, o Tailscale precisa estar ligado.":"Tarkista, että TV on kytketty ja samassa verkossa kuin tämä laite. Kodin ulkopuolella Tailscalen on oltava päällä.",
 "Tentar de novo":"Yritä uudelleen",
 "A TV está pedindo texto":"Televisio pyytää tekstiä",

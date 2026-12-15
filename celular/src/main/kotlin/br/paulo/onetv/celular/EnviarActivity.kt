@@ -109,7 +109,7 @@ class EnviarActivity : Activity() {
 
     private fun oferecer() {
         botoes.removeAllViews()
-        if (itens.isEmpty()) { situacao.text = getString(R.string.cel_enviar_nada); botoes.addView(Visual.botao(this, getString(R.string.cel_enviar_fechar), false) { finish() }); return }
+        if (itens.isEmpty()) { situacao.dizer(getString(R.string.cel_enviar_nada)); botoes.addView(Visual.botao(this, getString(R.string.cel_enviar_fechar), false) { finish() }); return }
         val um = itens.singleOrNull()
         situacao.text = if (um != null) um.nome else getString(R.string.cel_enviar_n, itens.size)
         val mostravel = um != null && (um.tipo == Compartilhar.Tipo.IMAGEM ||
@@ -222,7 +222,7 @@ class EnviarActivity : Activity() {
         if (isFinishing || isDestroyed) return
         barra.visibility = View.GONE
         ocupado = false
-        situacao.text = getString(textoFinal(cod))
+        situacao.dizer(getString(textoFinal(cod)))
         botoes.removeAllViews()
         if (cod == 401) {
             startActivity(Intent(this, PainelActivity::class.java)
