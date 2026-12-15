@@ -57,6 +57,9 @@ class CenasTelaFluxoTest {
         return a
     }
 
+    /** Os apps são lidos no fundo (comApps): espera a volta à thread da tela. */
+    private fun esperarCena() = repeat(100) { if (Cenas.lista(app).isEmpty()) { Thread.sleep(50); ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS) } }
+
     private fun textos(v: View): List<TextView> = when (v) {
         is TextView -> listOf(v)
         is ViewGroup -> (0 until v.childCount).flatMap { textos(v.getChildAt(it)) }
@@ -83,6 +86,7 @@ class CenasTelaFluxoTest {
 
         l.getValue(dormir).performClick()
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        esperarCena()
         assertEquals("a cena foi criada", listOf(dormir), Cenas.lista(app).map { it.nome })
         // A tela se refaz: a nova em cima, a pronta sai da seção.
         val b = abrir()
@@ -103,6 +107,7 @@ class CenasTelaFluxoTest {
         campo.setText("Globo")
         d.getButton(DialogInterface.BUTTON_POSITIVE)!!.performClick()
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        esperarCena()
         val c = Cenas.lista(app).single()
         assertEquals(novela, c.nome)
         assertTrue("a cena guarda o canal: ${c.acoes}", c.acoes.contains("Globo"))
@@ -112,6 +117,7 @@ class CenasTelaFluxoTest {
         val a0 = abrir()
         linhas(a0).getValue(app.getString(R.string.cpr_dormir)).performClick()
         ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        esperarCena()
         val a = abrir()
         val nome = app.getString(R.string.cpr_dormir)
         val antes = PedidoIa.ultimo()

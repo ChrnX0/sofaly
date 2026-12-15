@@ -31,6 +31,22 @@ import org.json.JSONObject
  * Visual igual ao das Rotinas (Estilo), copiado de propósito.
  */
 class CenasActivity : Activity() {
+    /**
+     * Apps instalados (pacote -> nome), lidos uma vez no fundo: queryIntentActivities + loadLabel de cada app travava a
+     * thread da tela na TV de 32 bits a cada abertura e a cada ação no montador (revisão da Depuração, 15/12/2026).
+     */
+    private var apps: Map<String, String>? = null
+
+    /** Roda [f] na thread da tela com os apps; na 1ª vez lê no fundo e volta por runOnUiThread. */
+    private fun comApps(f: (Map<String, String>) -> Unit) {
+        apps?.let { f(it); return }
+        val ctx = applicationContext
+        Fundo.rodar("cenas-apps") {
+            val m = Cenas.appsInstalados(ctx)
+            runOnUiThread { apps = m; if (!isDestroyed && !isFinishing) f(m) }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
@@ -50,14 +66,20 @@ class CenasActivity : Activity() {
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = dp(16) })
         // O que a cena faz, em vez de "3 ações" (Sala, 17/11/2026: as prontas diziam o que faziam e, criadas, viravam um
         // número). As mesmas frases do aviso que a TV mostra ao rodar; sem conseguir ler, fica a contagem.
-        val apps = if (cenas.isEmpty()) emptyMap() else Cenas.appsInstalados(this)
+        // Primeiro a contagem; as frases chegam quando os apps forem lidos no fundo (comApps).
+        val linhasCenas = ArrayList<Pair<TextView, Cenas.Cena>>()
         for (c in cenas) {
             val n = Cenas.contarAcoes(c.acoes)
-            val faz = try { ComandosIa.conferir(c.acoes, apps).acoes.joinToString(" · ") { it.descricao } } catch (_: Exception) { "" }
-            lista.addView(linha(c.nome, faz.ifEmpty { resources.getQuantityString(R.plurals.cenas_acoes, n, n) }) {
+            lista.addView(linha(c.nome, resources.getQuantityString(R.plurals.cenas_acoes, n, n)) {
                 Fundo.rodar { Cenas.rodar(applicationContext, c.nome, "tela") }   // lê disco e confere: fora da thread da tela
                 finish()
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
+            }.also { linhasCenas += it to c }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
+        }
+        if (cenas.isNotEmpty()) comApps { apps ->
+            for ((v, c) in linhasCenas) {
+                val faz = try { ComandosIa.conferir(c.acoes, apps).acoes.joinToString(" · ") { it.descricao } } catch (_: Exception) { "" }
+                if (faz.isNotEmpty()) trocarDetalhe(v, faz)
+            }
         }
         // Degrau 3: as cenas prontas que ainda não existem, com um OK (as que pedem canal perguntam o nome antes).
         val nomes = mapOf(CenasProntas.Modelo.DORMIR to getString(R.string.cpr_dormir),
@@ -101,9 +123,11 @@ class CenasActivity : Activity() {
 
     /** Cria a cena e reabre a tela (a nova aparece em cima, pronta para o OK). O token do link não é mostrado aqui. */
     private fun criar(m: CenasProntas.Modelo, nome: String, canal: String?) {
-        val r = Cenas.criar(this, nome, CenasProntas.acoes(m, canal), Cenas.appsInstalados(this))
-        if (r.startsWith("erro:")) { android.widget.Toast.makeText(this, r.removePrefix("erro:").trim(), android.widget.Toast.LENGTH_LONG).show(); return }
-        recreateOnce()
+        comApps { apps ->
+            val r = Cenas.criar(this, nome, CenasProntas.acoes(m, canal), apps)
+            if (r.startsWith("erro:")) android.widget.Toast.makeText(this, r.removePrefix("erro:").trim(), android.widget.Toast.LENGTH_LONG).show()
+            else recreateOnce()
+        }
     }
 
     /** Pede o nome e abre o montador. Nome repetido é recusado já aqui (o painel também não deixa duas com o mesmo nome). */
@@ -118,8 +142,7 @@ class CenasActivity : Activity() {
      * O montador: cada ação já escolhida é uma linha (OK tira), depois "Adicionar ação…" e "Salvar". As frases são as do
      * aviso que a TV mostra ao rodar ([ComandosIa.conferir]), já no idioma da TV: o que se vê aqui é o que vai acontecer.
      */
-    private fun montar(nome: String, acoes: MutableList<JSONObject>) {
-        val apps = Cenas.appsInstalados(this)
+    private fun montar(nome: String, acoes: MutableList<JSONObject>): Unit = comApps { apps ->
         val frases = try { ComandosIa.conferir(json(acoes), apps).acoes.map { it.descricao } } catch (_: Exception) { emptyList() }
         val opcoes = ArrayList<OpcaoTv>()
         acoes.forEachIndexed { i, _ ->
@@ -135,6 +158,10 @@ class CenasActivity : Activity() {
         }
         listaNaTv(getString(R.string.tvm_cena_nova, nome), opcoes, foco = acoes.size)
     }
+
+    /** Troca a 2ª linha de uma [linha] mantendo as cores do foco. */
+    @Suppress("UNCHECKED_CAST")
+    private fun trocarDetalhe(v: TextView, detalhe: String) = (v.tag as? (String) -> Unit)?.invoke(detalhe)
 
     private fun json(acoes: List<JSONObject>) = JSONObject().put("acoes", JSONArray(acoes)).toString()
 
@@ -202,7 +229,8 @@ class CenasActivity : Activity() {
 
     private fun aviso(t: String) = android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_LONG).show()
 
-    private fun linha(titulo: String, detalhe: String, aoClicar: () -> Unit): TextView = TextView(this).apply {
+    private fun linha(titulo: String, detalheInicial: String, aoClicar: () -> Unit): TextView = TextView(this).apply {
+        var detalhe = detalheInicial
         isFocusable = true
         isClickable = true
         Estilo.comoBotao(this)
@@ -220,6 +248,7 @@ class CenasActivity : Activity() {
             text = sb
         }
         pintar(false)
+        tag = { novo: String -> detalhe = novo; pintar(isFocused) }   // trocarDetalhe
         setOnClickListener { aoClicar() }
         setOnFocusChangeListener { v, temFoco ->
             Estilo.focarLinha(v, temFoco)
