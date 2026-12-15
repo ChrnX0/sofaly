@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
@@ -121,6 +122,8 @@ class AutomacoesActivity : Activity() {
         linha(t, link, "links", resources.getQuantityString(R.plurals.aut_links, cenas.size, cenas.size), "", getString(R.string.aut_link_det)) {
             startActivity(Intent(this, CenasActivity::class.java))
         }
+        // TV primeiro, celular dentro (Paulo 15/12/2026): o painel é atalho, a tela da TV faz tudo.
+        AjustarNoCelular.naColuna(this, t, link, DestinoPainel.AUTOMACOES, getString(R.string.aut_titulo))
 
         setContentView(t.root)
         // Volta ao item que estava em foco (os editores voltam para cá e a tela se redesenha no onResume).

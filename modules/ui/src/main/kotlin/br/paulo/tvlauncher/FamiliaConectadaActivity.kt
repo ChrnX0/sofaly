@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.Planos
 import br.paulo.tvlauncher.settings.PlanosTv
@@ -85,6 +86,8 @@ class FamiliaConectadaActivity : Activity() {
         col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_desligar)).apply {
             setOnClickListener { FamiliaConectada.desligar(this@FamiliaConectadaActivity); finish() }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        col.addView(AjustarNoCelular.linha(this, DestinoPainel.FAMILIA_CONECTADA, getString(R.string.famc_titulo)), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
         // Auditoria de telas (27/11/2026): os cartões tinham 300 dp e cortavam o texto ("junto e passar…"), e a coluna
         // passava da altura da tela. Agora ocupam a largura da coluna e a coluna rola.
         val rolagem = android.widget.ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFocusable = false; addView(col) }   // foco nas linhas, não na rolagem sem destaque (04/12/2026)

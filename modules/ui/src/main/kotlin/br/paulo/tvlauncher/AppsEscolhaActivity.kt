@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.os.Bundle
@@ -129,6 +130,8 @@ class AppsEscolhaActivity : Activity() {
             linhas += t to texto
         }
         if (apps.isEmpty()) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.oc_nenhum)))
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026): o painel abre nos apps escondidos, então só neste modo.
+        if (modo == MODO_OCULTOS) coluna.addView(AjustarNoCelular.linha(this, DestinoPainel.APPS_ESCOLHA, getString(R.string.oc_titulo)), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
         linhas.firstOrNull()?.first?.requestFocus()
     }
 }

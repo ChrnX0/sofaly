@@ -6,6 +6,7 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Φωτογραφίες προφύλαξης από το κινητό</string>
     <string name="qrd_fotos_det">Δείχνει κωδικό: το κινητό ανοίγει τον πίνακα κατευθείαν στη σελίδα φωτογραφιών</string>
+    <string name="cfg_no_celular_det">Δείχνει κωδικό: το κινητό ανοίγει τον πίνακα κατευθείαν σε αυτή την οθόνη</string>
     <string name="qrd_mural">Οικογενειακός πίνακας από το κινητό</string>
     <string name="qrd_mural_det">Λίστα αγορών και καρφιτσωμένες σημειώσεις</string>
     <string name="qrd_cenas_det">Δημιουργία και δοκιμή σκηνών στον πίνακα web</string>
@@ -37,7 +38,6 @@
     <string name="cfg2_aba_avancado_det">Δίκτυο, εργαλεία, εργοστασιακές εφαρμογές, άδειες και shell. Σπάνια χρειάζεται.</string>
     <string name="cfg2_sec_visitas">Επισκέπτες</string>
     <string name="cfg_no_celular">Ρύθμιση από το κινητό</string>
-    <string name="extras_sec_direto_tv">Απευθείας στην τηλεόραση</string>
     <string name="cfg2_sec_ferramentas">Εργαλεία</string>
     <string name="cfg2_sec_ocultos_sistema">Εφαρμογές συστήματος κρυμμένες από τη Sofaly</string>
     <string name="cfg2_apps_visita_det">Επιλέξτε ποιες εφαρμογές εξαφανίζονται όσο είναι ενεργή η λειτουργία επισκέπτη</string>

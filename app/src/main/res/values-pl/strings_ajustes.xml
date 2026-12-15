@@ -4,6 +4,7 @@
     <string name="cfg_extras_secao">Więcej opcji</string>
     <string name="qrd_fotos">Zdjęcia wygaszacza z telefonu</string>
     <string name="qrd_fotos_det">Pokazuje kod: telefon otwiera panel od razu na stronie zdjęć</string>
+    <string name="cfg_no_celular_det">Pokazuje kod: telefon otwiera panel od razu na tym ekranie</string>
     <string name="qrd_mural">Tablica rodzinna z telefonu</string>
     <string name="qrd_mural_det">Lista zakupów i przypięte notatki</string>
     <string name="qrd_cenas_det">Twórz i testuj sceny w panelu WWW</string>
@@ -33,7 +34,6 @@
     <string name="cfg2_aba_avancado_det">Sieć, narzędzia, aplikacje fabryczne, uprawnienia i powłoka. Rzadko potrzebne</string>
     <string name="cfg2_sec_visitas">Goście</string>
     <string name="cfg_no_celular">Ustaw w telefonie</string>
-    <string name="extras_sec_direto_tv">Prosto na telewizorze</string>
     <string name="cfg2_sec_ferramentas">Narzędzia</string>
     <string name="cfg2_sec_ocultos_sistema">Aplikacje systemowe ukryte przez Sofaly</string>
     <string name="cfg2_apps_visita_det">Wybierz, które aplikacje znikają w trybie gościa</string>

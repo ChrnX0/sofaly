@@ -4,6 +4,7 @@
     <string name="cfg_extras_secao">更多选项</string>
     <string name="qrd_fotos">从手机设置屏幕保护程序照片</string>
     <string name="qrd_fotos_det">显示代码：手机会直接打开面板的照片页面</string>
+    <string name="cfg_no_celular_det">显示代码：手机会直接打开面板的这个页面</string>
     <string name="qrd_mural">从手机设置家庭留言板</string>
     <string name="qrd_mural_det">购物清单和便签</string>
     <string name="qrd_cenas_det">在网页面板中创建和测试场景</string>
@@ -33,7 +34,6 @@
     <string name="cfg2_aba_avancado_det">网络、工具、预装应用、权限和 Shell。很少需要</string>
     <string name="cfg2_sec_visitas">访客</string>
     <string name="cfg_no_celular">在手机上设置</string>
-    <string name="extras_sec_direto_tv">直接在电视上</string>
     <string name="cfg2_sec_ferramentas">工具</string>
     <string name="cfg2_sec_ocultos_sistema">Sofaly 隐藏的系统应用</string>
     <string name="cfg2_apps_visita_det">选择访客模式开启时要隐藏的应用</string>

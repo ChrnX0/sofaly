@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.os.Bundle
 import android.text.InputType
@@ -116,6 +117,7 @@ class BackupNoturnoActivity : Activity() {
         linha(getString(R.string.bkn_ultimo), { BackupNoturno.ultimo(this).ifEmpty { getString(R.string.bkn_nunca) } }) {
             AvisoTv.rapido(this, getString(R.string.bkn_titulo), getString(R.string.bkn_ultimo) + ": " + BackupNoturno.ultimo(this).ifEmpty { getString(R.string.bkn_nunca) })
         }
+        AjustarNoCelular.naColuna(this, tela, coluna, DestinoPainel.BACKUP, getString(R.string.bkn_titulo))
     }
 
     private fun mudarHorario(delta: Int) =

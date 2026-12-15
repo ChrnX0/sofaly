@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
@@ -59,6 +60,7 @@ class SofyMemoryActivity : Activity() {
             startActivity(android.content.Intent(this, HelpOtherHomesActivity::class.java)
                 .putExtra(HelpOtherHomesActivity.EXTRA_MODE, HelpOtherHomesActivity.MODE_SETTINGS))
         }
+        AjustarNoCelular.naColuna(this, t, lista, DestinoPainel.SOFY_MEMORY, getString(R.string.smem_titulo))
         setContentView(t.root)
         t.start(linhas.getOrNull(focar.coerceIn(0, linhas.size - 1)))
     }

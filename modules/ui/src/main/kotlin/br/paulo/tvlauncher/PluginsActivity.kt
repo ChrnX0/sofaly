@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.settings.PlanosTv
 import android.app.Activity
 import android.content.Intent
@@ -173,6 +174,7 @@ class PluginsActivity : Activity() {
                 setOnClickListener { if (ja) montar() else oferecer(e) }
             }, t.lpRow())
         }
+        AjustarNoCelular.naColuna(this, t, coluna, DestinoPainel.PLUGINS, getString(R.string.plg_titulo))
         coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.plg_seguranca)).apply { setPaddingRelative(0, 24, 0, 0) })
         setContentView(t.root)
         t.start()   // começa no trilho: o tipo de plugin primeiro, como nas Configurações

@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.os.Bundle
 import android.view.ViewGroup
@@ -53,6 +54,7 @@ class AgendaFamiliaActivity : Activity() {
                 }
             }, t.lpRow())
         }
+        AjustarNoCelular.naColuna(this, t, coluna, DestinoPainel.AGENDA_FAMILIA, getString(R.string.agf_titulo))
         setContentView(t.root)
         t.start(add)
     }

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.content.Intent
@@ -91,8 +92,11 @@ class RotinasActivity : Activity() {
             adicionar(lista, linha(TimeText.hourMinute(r.hora, r.minuto) + "  ·  " + Rotinas.descricao(this, r),
                 Despertador.diasTexto(this, r.dias) + if (r.ativa) "" else getString(R.string.rot_desligada_sufixo)) { mostrarEditor(r) })
         }
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        adicionar(lista, AjustarNoCelular.linha(this, DestinoPainel.ROTINAS, getString(R.string.cfg_rotinas)))
         setContentView(raiz)
-        (lista.getChildAt(1) ?: nova).requestFocus()
+        // Foco na 1ª rotina; sem rotina, em "Nova" (a linha do celular, no fim, não conta).
+        (if (lista.childCount > 2) lista.getChildAt(1) else nova).requestFocus()
     }
 
     private fun mostrarEditor(original: Rotinas.Rotina?) {
