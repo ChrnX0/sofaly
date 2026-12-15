@@ -169,6 +169,7 @@
     <string name="qr_entrou">手机已登录面板。</string>
     <string name="qr_venceu">代码已过期（有效期 2 分钟）。\n按“%1$s”显示新代码。</string>
     <string name="qr_instrucoes">用手机摄像头扫描旁边的代码。手机会打开面板并登录，无需 PIN。\n\n手机必须连接家庭 Wi-Fi。代码只能使用一次，剩余 %1$s。\n安装、卸载和恢复备份仍需要 PIN。</string>
+    <string name="qr_destino">手机会直接打开：“%1$s”。</string>
     <string name="cc_dica_conta">在手机上点按“使用 Google 账号登录”，并使用 %1$s（此电视的账号）。</string>
     <string name="cc_pin">首先，设置 PIN</string>
     <string name="cc_pin_det">请在 设置 › 家居和远程访问 › 远程访问 › 浏览器面板 中设置 PIN。\n当 Claude 请求登录电视时，你需要输入它。</string>

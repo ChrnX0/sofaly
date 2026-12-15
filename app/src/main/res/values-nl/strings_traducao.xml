@@ -193,6 +193,7 @@
     <string name="qr_entrou">De telefoon is ingelogd op het paneel.</string>
     <string name="qr_venceu">De code is verlopen (hij is 2 min geldig).\nDruk op \"%1$s\" om een nieuwe te tonen.</string>
     <string name="qr_instrucoes">Richt de camera van de telefoon op de code hiernaast. De telefoon opent het paneel en logt in, zonder pincode.\n\nDe telefoon moet op de thuiswifi zitten. De code werkt maar één keer, nog %1$s.\nInstalleren, verwijderen en een back-up terugzetten vragen nog steeds om de pincode.</string>
+    <string name="qr_destino">De telefoon opent direct op: “%1$s”.</string>
     <string name="cc_dica_conta">Tik op de telefoon op \"Inloggen met Google\" en gebruik %1$s (het account van deze tv).</string>
     <string name="cc_pin">Eerst een pincode</string>
     <string name="cc_pin_det">Stel de pincode in bij Instellingen › Huis en toegang op afstand › Toegang op afstand › Browserpaneel.\nDie typ je als Claude vraagt om op de tv in te loggen.</string>

@@ -193,6 +193,7 @@
     <string name="qr_entrou">The phone signed in to the panel.</string>
     <string name="qr_venceu">The code expired (it lasts 2 min).\nPress \"%1$s\" to show a new one.</string>
     <string name="qr_instrucoes">Point the phone\'s camera at the code beside this. The phone opens the panel and signs in, no PIN needed.\n\nThe phone must be on the home Wi-Fi. The code works only once, for %1$s more.\nInstalling, uninstalling and restoring a backup still ask for the PIN.</string>
+    <string name="qr_destino">The phone opens straight on: “%1$s”.</string>
     <string name="cc_dica_conta">On the phone, tap \"Sign in with Google\" and use %1$s (this TV\'s account).</string>
     <string name="cc_pin">First, a PIN</string>
     <string name="cc_pin_det">Set the PIN in Settings › Home and remote access › Remote access › Browser panel.\nIt\'s what you type when Claude asks to sign in to the TV.</string>
