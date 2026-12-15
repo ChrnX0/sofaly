@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">आपके टीवी</string>
     <string name="cel_mandar_para">किस टीवी पर भेजें?</string>
+    <string name="cel_enviar_outra_tv">दूसरे टीवी पर भेजें</string>
     <string name="cel_ler_qr">टीवी का QR कोड पढ़ें</string>
     <string name="cel_vazio">अभी कोई टीवी नहीं है। टीवी पर सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › फ़ोन से साइन इन करें खोलें, फिर नीचे वाला बटन दबाएँ और कैमरा कोड की ओर करें।</string>
     <string name="cel_pareada_segura">%1$s · सुरक्षित कनेक्शन</string>

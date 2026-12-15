@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">Twoje telewizory</string>
     <string name="cel_mandar_para">Na który telewizor wysłać?</string>
+    <string name="cel_enviar_outra_tv">Wyślij na inny telewizor</string>
     <string name="cel_ler_qr">Zeskanuj kod QR z telewizora</string>
     <string name="cel_vazio">Nie ma jeszcze telewizora. Na telewizorze otwórz Ustawienia › Dom i dostęp zdalny › Dostęp zdalny › Logowanie z telefonu, potem dotknij przycisku poniżej i skieruj aparat na kod.</string>
     <string name="cel_pareada_segura">%1$s · bezpieczne połączenie</string>

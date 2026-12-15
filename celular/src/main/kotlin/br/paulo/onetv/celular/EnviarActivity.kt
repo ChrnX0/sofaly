@@ -117,7 +117,27 @@ class EnviarActivity : Activity() {
         if (mostravel) botoes.addView(Visual.botao(this, getString(
             if (um!!.tipo == Compartilhar.Tipo.IMAGEM) R.string.cel_enviar_mostrar else R.string.cel_enviar_tocar)) { comecar { mostrar(um) } }, espaco)
         botoes.addView(Visual.botao(this, getString(R.string.cel_enviar_guardar), primario = !mostravel) { comecar { guardar() } }, espaco)
+        // O "Compartilhar" veio direto para a última TV usada (FirstRun.shareTarget): com outras TVs salvas, a troca fica aqui.
+        if (Tvs.lista(this).size > 1) botoes.addView(Visual.botao(this, getString(R.string.cel_enviar_outra_tv), false) { outraTv() }, espaco)
         botoes.addView(Visual.botao(this, getString(android.R.string.cancel), false) { finish() }, espaco)
+    }
+
+    /**
+     * Devolve os mesmos arquivos à lista de TVs, com [TvsActivity.EXTRA_ESCOLHER] para ela perguntar qual em vez de vir
+     * de novo para esta. A leitura dos arquivos vai junto (clipData + FLAG_GRANT_READ_URI_PERMISSION), como na ida.
+     */
+    private fun outraTv() {
+        if (ocupado) return
+        @Suppress("DEPRECATION")
+        val uris = intent.getParcelableArrayListExtra<Uri>(EXTRA_ARQUIVOS).orEmpty()
+        if (uris.isEmpty()) return
+        val i = Intent(this, TvsActivity::class.java).setAction(Intent.ACTION_SEND_MULTIPLE)
+            .putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
+            .putExtra(TvsActivity.EXTRA_ESCOLHER, true)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        i.clipData = android.content.ClipData.newRawUri("", uris[0]).apply { uris.drop(1).forEach { addItem(android.content.ClipData.Item(it)) } }
+        startActivity(i)
+        finish()
     }
 
     private fun comecar(trabalho: () -> Int) {
@@ -223,6 +243,8 @@ class EnviarActivity : Activity() {
         ocupado = false
         situacao.dizer(getString(textoFinal(cod)))
         botoes.removeAllViews()
+        // Envio que deu certo marca esta como a última TV usada: o próximo "Compartilhar" vem direto para ela (FirstRun.shareTarget).
+        if (cod in 200..299) ApiTv.lembrar(this, tv)
         if (cod == 401) {
             startActivity(Intent(this, PainelActivity::class.java)
                 .putExtra(PainelActivity.EXTRA_IP, tv.ip).putExtra(PainelActivity.EXTRA_CHAVE, Pareamento.chave(tv)))

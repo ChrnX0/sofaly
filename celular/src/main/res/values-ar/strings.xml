@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">أجهزة التلفزيون لديك</string>
     <string name="cel_mandar_para">إلى أي تلفزيون تريد الإرسال؟</string>
+    <string name="cel_enviar_outra_tv">إرسال إلى تلفزيون آخر</string>
     <string name="cel_ler_qr">امسح رمز QR من التلفزيون</string>
     <string name="cel_vazio">لا يوجد تلفزيون بعد. على التلفزيون افتح الإعدادات › المنزل والوصول عن بُعد › الوصول عن بُعد › سجّل الدخول من هاتفك، ثم اضغط الزر أدناه ووجّه الكاميرا إلى الرمز.</string>
     <string name="cel_pareada_segura">%1$s · اتصال آمن</string>

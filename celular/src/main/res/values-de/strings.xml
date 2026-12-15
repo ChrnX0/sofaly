@@ -3,6 +3,7 @@
 <resources>
     <string name="cel_titulo">Deine Fernseher</string>
     <string name="cel_mandar_para">An welchen Fernseher senden?</string>
+    <string name="cel_enviar_outra_tv">An anderen Fernseher senden</string>
     <string name="cel_ler_qr">QR-Code des Fernsehers lesen</string>
     <string name="cel_vazio">Noch kein Fernseher. Öffne auf dem Fernseher Einstellungen › Zuhause und Fernzugriff › Fernzugriff › Mit dem Handy anmelden, tippe dann unten auf die Schaltfläche und richte die Kamera auf den Code.</string>
     <string name="cel_pareada_segura">%1$s · sichere Verbindung</string>
