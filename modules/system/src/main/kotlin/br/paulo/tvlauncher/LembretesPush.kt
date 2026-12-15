@@ -40,6 +40,8 @@ object LembretesPush {
     const val HORIZONTE_MS = 24 * 3_600_000L
     /** Por casa o servidor aceita 12 gravações por dia; a TV usa no máximo 10 e deixa 2 para ligar/desligar. */
     const val MAX_ENVIOS_DIA = 10
+    /** O teto de gravações do servidor por casa e por dia: o DELETE também conta. */
+    const val MAX_OPERACOES_DIA = 12
     private const val REENVIO_MS = 20 * 3_600_000L
     private const val COBRE_MS = 26 * 3_600_000L
 
@@ -103,7 +105,24 @@ object LembretesPush {
     } catch (e: IOException) { Res.SEM_REDE to "" }
 
     // ---- estado local: o que o servidor tem (só para não repetir envio e para a TV saber o que ele cobre) ----
-    private class Estado(val hash: String, val em: Long, val chaves: Set<String>, val dia: Long, val envios: Int)
+    class Estado(val hash: String, val em: Long, val chaves: Set<String>, val dia: Long, val envios: Int)
+
+    /** Puro: quantas gravações já foram hoje (o contador zera só quando o dia vira, nunca ao apagar o plano). */
+    fun enviosDe(antes: Estado?, hoje: Long): Int = if (antes?.dia == hoje) antes.envios else 0
+
+    /**
+     * Puro: o estado local depois de pedir ao servidor para apagar o plano. Deu certo: nada coberto, e o DELETE conta no dia
+     * (o servidor limita gravações, e zerar aqui deixava ligar/desligar passar do teto). Falhou: o servidor ainda tem o plano,
+     * então o estado fica como estava (a TV sabe o que ele cobre e tenta apagar de novo, em vez de avisar duas vezes).
+     */
+    fun aposApagar(antes: Estado?, res: Res, hoje: Long, agora: Long): Estado? =
+        if (res != Res.OK) antes else Estado("", agora, emptySet(), hoje, enviosDe(antes, hoje) + 1)
+
+    private fun apagarPlano(app: Context, antes: Estado?, agora: Long): Res {
+        val r = chamar("DELETE", null).first
+        gravar(app, aposApagar(antes, r, agora / 86_400_000L, agora))
+        return r
+    }
 
     private fun ler(ctx: Context): Estado? = runCatching {
         val j = JSONObject(Extras.texto(ctx, ESTADO).ifEmpty { return null })
@@ -150,19 +169,20 @@ object LembretesPush {
         val agora = System.currentTimeMillis()
         val antes = ler(app)
         val celular = Avisos.inscricoes(app).maxByOrNull { it.desde }
+        val hoje = agora / 86_400_000L
+        val envios = enviosDe(antes, hoje)
+        val temPlano = antes != null && antes.chaves.isNotEmpty()
         if (celular == null) {
-            if (antes != null) { chamar("DELETE", null); gravar(app, null) }
+            if (temPlano && envios < MAX_OPERACOES_DIA) apagarPlano(app, antes, agora)
             return Res.SEM_CELULAR
         }
         val lista = if (Avisos.ligado(app, Avisos.Tipo.LEMBRETE)) LembretesTv.listar(app) else emptyList()
         val itens = montar(lista, agora) { itemDe(app, celular, it) }
         if (itens.isEmpty()) {
-            if (antes != null && antes.chaves.isNotEmpty()) { chamar("DELETE", null); gravar(app, null) }
+            if (temPlano && envios < MAX_OPERACOES_DIA) apagarPlano(app, antes, agora)
             return Res.OK
         }
         val h = hashDe(itens)
-        val hoje = agora / 86_400_000L
-        val envios = if (antes?.dia == hoje) antes.envios else 0
         if (!precisaEnviar(h, antes?.hash, antes?.em ?: 0, agora, envios)) return Res.OK
         val (res, cod) = chamar("PUT", corpo(celular.endpoint, itens))
         Log.i(TAG, "plano de ${itens.size}: $res $cod")
@@ -175,8 +195,7 @@ object LembretesPush {
 
     /** Desligar: apaga o plano no servidor e o estado local. Bloqueia (rede). */
     fun apagar(ctx: Context): Res {
-        val r = chamar("DELETE", null).first
-        gravar(ctx.applicationContext, null)
-        return r
+        val app = ctx.applicationContext
+        return apagarPlano(app, ler(app), System.currentTimeMillis())
     }
 }

@@ -76,4 +76,17 @@ class LembretesPushTest {
         assertEquals(LembretesPush.hashDe(listOf(a, b)), LembretesPush.hashDe(listOf(a, b)))
         assertFalse(LembretesPush.hashDe(listOf(a)) == LembretesPush.hashDe(listOf(a, b)))
     }
+
+    @Test fun apagarContaNoDiaEFalhaMantemOPlano() {
+        val hoje = agora / 86_400_000L
+        val antes = LembretesPush.Estado("h", agora - h, setOf("a|1"), hoje, 9)
+        val ok = LembretesPush.aposApagar(antes, LembretesPush.Res.OK, hoje, agora)!!
+        assertEquals(10, ok.envios)                 // o DELETE conta; antes zerava e dava para passar do teto do servidor
+        assertTrue(ok.chaves.isEmpty())             // nada mais coberto: a TV volta a avisar sozinha
+        assertFalse(LembretesPush.precisaEnviar("x", ok.hash, ok.em, agora, ok.envios))  // 10 gravações: sem mais envios hoje
+        for (falha in listOf(LembretesPush.Res.SEM_REDE, LembretesPush.Res.INDISPONIVEL, LembretesPush.Res.LIMITE_DO_DIA, LembretesPush.Res.RECUSADO))
+            assertTrue(LembretesPush.aposApagar(antes, falha, hoje, agora) === antes)   // servidor ainda avisa: não dobrar
+        assertEquals(1, LembretesPush.aposApagar(null, LembretesPush.Res.OK, hoje, agora)!!.envios)
+        assertEquals(0, LembretesPush.enviosDe(antes, hoje + 1))   // virou o dia: zera
+    }
 }
