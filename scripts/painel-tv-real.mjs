@@ -76,7 +76,7 @@ for (const l of LINGUAS) for (const v0 of VISOES) {
       const vis = (el) => { const s = getComputedStyle(el); const b = el.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
       const nome = (el) => (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)?.textContent) || el.closest('label')?.textContent || el.getAttribute('placeholder') || el.value || '').trim();
       const semNome = [...document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [role=button]')].filter((el) => vis(el) && !(el.matches('input[type=checkbox], input[type=radio]') && el.closest('label')) && !nome(el)).map((el) => el.outerHTML.slice(0, 80));
-      const cortados = [...document.querySelectorAll('body *')].filter((el) => vis(el) && el.textContent.trim() && ![...el.children].some((c) => getComputedStyle(c).display !== 'inline') && getComputedStyle(el).textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent.trim().slice(0, 50));
+      const cortados = [...document.querySelectorAll('body *')].filter((el) => vis(el) && el.textContent.trim() && ![...el.children].some((c) => getComputedStyle(c).display !== 'inline') && getComputedStyle(el).textOverflow === 'ellipsis' && el.clientWidth > 1 && el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent.trim().slice(0, 50));
       return { lang: document.documentElement.lang, dir: document.documentElement.dir, semNome, cortados };
     });
     if (l !== 'pt' && q.lang !== l) achados.push(`${onde}: lang="${q.lang}"`);
