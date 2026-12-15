@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mural e Cenas na TV (15/12/2026): o que só se fazia pelo painel web agora também pelo controle. -->
+<resources>
+    <string name="tvm_mural_titulo">परिवार का बोर्ड</string>
+    <string name="tvm_mostrar">टीवी पर दिखाएँ: %1$s</string>
+    <string name="tvm_mostrar_det">स्क्रीनसेवर और आइलैंड पर संदेश</string>
+    <string name="tvm_compras">ख़रीदारी सूची (%1$d)</string>
+    <string name="tvm_recados">पिन किए संदेश (%1$d)</string>
+    <string name="tvm_adicionar">जोड़ें…</string>
+    <string name="tvm_cheia">सूची भरी है: पहले एक हटाएँ</string>
+    <string name="tvm_recado_novo_det">ज़्यादा से ज़्यादा 3; सबसे पुराना हटता है</string>
+    <string name="tvm_item_apagar">हटाएँ</string>
+    <string name="tvm_lido">पढ़ा गया</string>
+    <string name="tvm_nao_lido">नहीं पढ़ा</string>
+    <string name="tvm_marcar_lido">पढ़ा हुआ चिह्नित करें</string>
+    <string name="tvm_marcar_nao_lido">न पढ़ा चिह्नित करें</string>
+    <string name="tvm_limpar">सूची ख़ाली करें</string>
+    <string name="tvm_limpar_pergunta">इस सूची की सभी चीज़ें हटाएँ?</string>
+    <string name="tvm_texto_dica">यहाँ लिखें</string>
+    <string name="tvm_salvo">सेव हो गया</string>
+    <string name="tvm_cena_secao">आपके सीन</string>
+    <string name="tvm_cena_criar">सीन बनाएँ…</string>
+    <string name="tvm_cena_criar_det">रिमोट से चुने गए 5 तक काम</string>
+    <string name="tvm_cena_apagar">सीन हटाएँ…</string>
+    <string name="tvm_cena_apagar_det">हटाने से पहले पूछता है</string>
+    <string name="tvm_cena_apagar_sim">हटाएँ</string>
+    <string name="tvm_cena_nome">सीन का नाम</string>
+    <string name="tvm_cena_repetida">इस नाम का सीन पहले से है</string>
+    <string name="tvm_cena_nova">सीन: %1$s</string>
+    <string name="tvm_cena_add">काम जोड़ें…</string>
+    <string name="tvm_cena_max">5 तक काम</string>
+    <string name="tvm_cena_salvar">सीन सेव करें</string>
+    <string name="tvm_cena_vazia">कम से कम एक काम जोड़ें</string>
+    <string name="tvm_cena_apagar_pergunta">सीन \"%1$s\" हटाएँ?</string>
+    <string name="tvm_cena_erro">सेव नहीं हो सका: %1$s</string>
+    <string name="tvm_k_app">ऐप खोलें</string>
+    <string name="tvm_k_tela">स्क्रीन खोलें</string>
+    <string name="tvm_k_volume">आवाज़ बदलें</string>
+    <string name="tvm_k_midia">चलाएँ या रोकें</string>
+    <string name="tvm_k_visita">मेहमान मोड</string>
+    <string name="tvm_k_filtro">रात का फ़िल्टर</string>
+    <string name="tvm_k_desligar">टीवी बाद में बंद करें</string>
+    <string name="tvm_k_timer">टाइमर शुरू करें</string>
+    <string name="tvm_k_recado">स्क्रीन पर संदेश</string>
+    <string name="tvm_k_canal">टीवी चैनल</string>
+    <string name="tvm_k_compras">ख़रीदारी सूची में जोड़ें</string>
+    <string name="tvm_k_titulo">फ़िल्म या सीरीज़ चलाएँ</string>
+    <string name="tvm_k_continuar">देखना जारी रखें</string>
+    <string name="cenas_vazio">अभी कोई सीन नहीं। नीचे एक बनाएँ।</string>
+    <string name="cenas_det">इन्हें यहाँ या फ़ोन पर बनाएँ और हटाएँ।</string>
+</resources>

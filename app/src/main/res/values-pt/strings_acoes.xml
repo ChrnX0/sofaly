@@ -32,8 +32,6 @@
     <string name="lbl_cenas">Cenas</string>
     <string name="pr_cenas">Cenas</string>
     <string name="cenas_titulo">Cenas</string>
-    <string name="cenas_det">Crie e edite no painel web › Casa e automações › Cenas.</string>
-    <string name="cenas_vazio">Nenhuma cena ainda. Crie uma no painel web › Casa e automações › Cenas.</string>
     <plurals name="cenas_acoes">
         <item quantity="one">%d ação</item>
         <item quantity="many">%d ações</item>

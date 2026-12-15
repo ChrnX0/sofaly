@@ -8,7 +8,6 @@
     <string name="qrd_fotos_det">Kódot mutat: a telefon közvetlenül a fotók oldalán nyitja meg a panelt</string>
     <string name="qrd_mural">Családi tábla a telefonjáról</string>
     <string name="qrd_mural_det">Bevásárlólista és kitűzött jegyzetek</string>
-    <string name="qrd_cenas">Jelenetek a telefonjáról</string>
     <string name="qrd_cenas_det">Jelenetek létrehozása és kipróbálása a webpanelen</string>
     <string name="qrd_casa">Home Assistant a telefonjáról</string>
     <string name="qrd_casa_det">A Home Assistant címe és tokenje a webpanelen</string>
@@ -37,7 +36,6 @@
     <string name="cfg2_aba_avancado">Haladó</string>
     <string name="cfg2_aba_avancado_det">Hálózat, eszközök, gyári alkalmazások, engedélyek és shell. Ritkán kell.</string>
     <string name="cfg2_sec_visitas">Vendégek</string>
-    <string name="cfg2_sec_celular">A telefonjáról</string>
     <string name="cfg_no_celular">Beállítás telefonon</string>
     <string name="extras_sec_direto_tv">Közvetlenül a tévén</string>
     <string name="cfg2_sec_ferramentas">Eszközök</string>

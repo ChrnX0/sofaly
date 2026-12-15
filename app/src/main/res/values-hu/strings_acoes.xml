@@ -32,8 +32,6 @@
     <string name="lbl_cenas">Jelenetek</string>
     <string name="pr_cenas">Jelenetek</string>
     <string name="cenas_titulo">Jelenetek</string>
-    <string name="cenas_det">Létrehozni és szerkeszteni a webpanel › Otthon és automatizálás › Jelenetek menüben lehet.</string>
-    <string name="cenas_vazio">Még nincsenek jelenetek. Hozzon létre egyet a webpanel › Otthon és automatizálás › Jelenetek menüben.</string>
     <plurals name="cenas_acoes">
         <item quantity="one">%d művelet</item>
         <item quantity="other">%d művelet</item>

@@ -68,16 +68,18 @@ class ConfigNavegacaoTest {
 
     @Test fun conversaComOutraAbaFicaNela() {
         ScreenStyle.set(app, ScreenStyle.GLASS)   // menu à esquerda (fora do painel)
-        val a = abrir(naAba(4))   // Casa: "Pelo celular" conversa com "Painel no navegador" do Acesso remoto (aba 5)
-        val inicio = app.getString(R.string.cl_painel_navegador) + " · "
+        // Acesso remoto: "Claude pela internet" conversa com as Confirmações do Avançado (aba 8). 15/12/2026: a seção
+        // "Pelo celular" saiu da Casa (o celular é só atalho em cada linha), e com ela o par Casa ↔ Painel no navegador.
+        val a = abrir(naAba(5))
+        val inicio = app.getString(R.string.cl_sec_confirmacoes) + " · "
         val rotulo = textos(a).firstOrNull { it.text.startsWith(inicio) }
-        assertNotNull("a pílula \"$inicio…\" devia estar na Casa", rotulo)
+        assertNotNull("a pílula \"$inicio…\" devia estar no Acesso remoto", rotulo)
         val pilula = rotulo!!.parent as View
         pilula.requestFocus()
         pilula.performClick()
         ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS)
-        assertEquals("aba atual depois do salto", 5, a.abaAtual)
-        assertEquals("aba desenhada depois do salto", 5, a.abaMontada)
+        assertEquals("aba atual depois do salto", 8, a.abaAtual)
+        assertEquals("aba desenhada depois do salto", 8, a.abaMontada)
         a.finish()
     }
 

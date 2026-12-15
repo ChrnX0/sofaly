@@ -6,7 +6,6 @@
     <string name="qrd_fotos_det">Menampilkan kode: ponsel membuka panel langsung di halaman foto</string>
     <string name="qrd_mural">Papan keluarga dari ponsel</string>
     <string name="qrd_mural_det">Daftar belanja dan catatan tersemat</string>
-    <string name="qrd_cenas">Adegan dari ponsel</string>
     <string name="qrd_cenas_det">Buat dan uji adegan di panel web</string>
     <string name="qrd_casa">Home Assistant dari ponsel</string>
     <string name="qrd_casa_det">Alamat dan token Home Assistant Anda, di panel web</string>
@@ -33,7 +32,6 @@
     <string name="cfg2_aba_avancado">Lanjutan</string>
     <string name="cfg2_aba_avancado_det">Jaringan, alat, aplikasi bawaan pabrik, izin, dan shell. Jarang diperlukan</string>
     <string name="cfg2_sec_visitas">Tamu</string>
-    <string name="cfg2_sec_celular">Dari ponsel</string>
     <string name="cfg_no_celular">Atur di ponsel</string>
     <string name="extras_sec_direto_tv">Langsung di TV</string>
     <string name="cfg2_sec_ferramentas">Alat</string>

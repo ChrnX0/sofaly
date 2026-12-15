@@ -634,10 +634,9 @@ class ConfigLauncherActivity : Activity() {
     /**
      * Grupos que conversam (aba, título da seção). O primeiro de cada lista aponta para os outros, e cada outro aponta de
      * volta para o primeiro, como a tabela RELACOES do painel (shortcuts.js). Só pares conferidos no código:
-     * o painel abre pelo QR do "Pelo celular"; as Confirmações valem para o Claude pela internet e para o empréstimo.
+     * as Confirmações valem para o Claude pela internet e para o empréstimo.
      */
     internal val relacoes: List<List<Pair<Int, Int>>> = listOf(
-        listOf(ABA_REMOTO to R.string.cl_painel_navegador, 4 to R.string.cfg2_sec_celular),
         listOf(2 to R.string.cfg2_sec_visitas, 2 to R.string.hos_titulo),
         listOf(ABA_AVANCADO to R.string.cl_sec_confirmacoes, ABA_AVANCADO to R.string.emp_secao, ABA_REMOTO to R.string.cl_claude_internet),
     )

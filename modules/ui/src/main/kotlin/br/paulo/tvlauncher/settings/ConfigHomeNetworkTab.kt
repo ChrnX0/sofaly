@@ -34,9 +34,10 @@ internal fun ConfigLauncherActivity.abaCasa(c: LinearLayout) {
     // dentro de cada caixa, "Ajustar no celular" abre o QR da mesma página do painel.
     c.addView(linha(getString(R.string.tvc_casa_titulo), getString(R.string.tvc_casa_det), seta = true) { casaNaTv() }, lp())
     c.addView(linha(getString(R.string.tvc_time_titulo), getString(R.string.qrd_time_det), seta = true) { timeNaTv() }, lp())
-    // Ideia 43: o que ainda só se configura pelo painel web, com o QR que abre a página certa no celular.
-    secao(c, getString(R.string.cfg2_sec_celular))
-    linhaQr(c, DestinoPainel.CENAS, R.string.qrd_cenas, R.string.qrd_cenas_det)
+    // Cenas (15/12/2026): criar e apagar agora também na TV; a linha abre a tela, o painel faz o mesmo (linhaCelular).
+    c.addView(linhaCelular(getString(R.string.pr_cenas), getString(R.string.tvm_cena_criar_det), DestinoPainel.CENAS) {
+        startActivity(Intent(this, CenasActivity::class.java))
+    }, lp())
 }
 
 // VPN da casa (01/12/2026, HomeVpn): OK passa por "nenhuma" e cada app de VPN instalado (Rethink, WireGuard, o do

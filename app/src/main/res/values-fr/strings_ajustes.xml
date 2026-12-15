@@ -6,7 +6,6 @@
     <string name="qrd_fotos_det">Affiche un code : le téléphone ouvre le panneau directement sur la page des photos</string>
     <string name="qrd_mural">Tableau familial depuis le téléphone</string>
     <string name="qrd_mural_det">Liste de courses et notes épinglées</string>
-    <string name="qrd_cenas">Scènes depuis le téléphone</string>
     <string name="qrd_cenas_det">Créer et tester des scènes dans le panneau web</string>
     <string name="qrd_casa">Home Assistant depuis le téléphone</string>
     <string name="qrd_casa_det">Adresse et jeton de votre Home Assistant, dans le panneau web</string>
@@ -33,7 +32,6 @@
     <string name="cfg2_aba_avancado">Avancé</string>
     <string name="cfg2_aba_avancado_det">Réseau, outils, apps d’usine, autorisations et shell. Rarement nécessaire</string>
     <string name="cfg2_sec_visitas">Invités</string>
-    <string name="cfg2_sec_celular">Depuis le téléphone</string>
     <string name="cfg_no_celular">Régler sur le téléphone</string>
     <string name="extras_sec_direto_tv">Directement sur la TV</string>
     <string name="cfg2_sec_ferramentas">Outils</string>

@@ -6,7 +6,6 @@
     <string name="qrd_fotos_det">Muestra un código: el teléfono abre el panel directo en la página de fotos</string>
     <string name="qrd_mural">Mural de la familia desde tu teléfono</string>
     <string name="qrd_mural_det">Lista de compras y notas fijadas</string>
-    <string name="qrd_cenas">Escenas desde tu teléfono</string>
     <string name="qrd_cenas_det">Crea y prueba escenas en el panel web</string>
     <string name="qrd_casa">Home Assistant desde tu teléfono</string>
     <string name="qrd_casa_det">Dirección y token de tu Home Assistant, en el panel web</string>
@@ -33,7 +32,6 @@
     <string name="cfg2_aba_avancado">Avanzado</string>
     <string name="cfg2_aba_avancado_det">Red, herramientas, apps de fábrica, permisos y shell. Rara vez hace falta</string>
     <string name="cfg2_sec_visitas">Invitados</string>
-    <string name="cfg2_sec_celular">Desde tu teléfono</string>
     <string name="cfg_no_celular">Ajustar en el teléfono</string>
     <string name="extras_sec_direto_tv">Directo en la tele</string>
     <string name="cfg2_sec_ferramentas">Herramientas</string>

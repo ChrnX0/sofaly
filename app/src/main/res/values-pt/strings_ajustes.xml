@@ -8,7 +8,6 @@
     <string name="qrd_fotos_det">Mostra um código: o celular abre o painel já na página das fotos</string>
     <string name="qrd_mural">Mural da família pelo celular</string>
     <string name="qrd_mural_det">Lista de compras e recados fixos</string>
-    <string name="qrd_cenas">Cenas pelo celular</string>
     <string name="qrd_cenas_det">Criar e testar cenas no painel web</string>
     <string name="qrd_casa">Home Assistant pelo celular</string>
     <string name="qrd_casa_det">Endereço e token do seu Home Assistant, no painel web</string>
@@ -37,7 +36,6 @@
     <string name="cfg2_aba_avancado">Avançado</string>
     <string name="cfg2_aba_avancado_det">Rede, ferramentas, apps de fábrica, permissões e shell. Raramente precisa.</string>
     <string name="cfg2_sec_visitas">Visitas</string>
-    <string name="cfg2_sec_celular">Pelo celular</string>
     <string name="cfg_no_celular">Ajustar no celular</string>
     <string name="extras_sec_direto_tv">Direto na TV</string>
     <string name="cfg2_sec_ferramentas">Ferramentas</string>
