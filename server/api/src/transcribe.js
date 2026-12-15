@@ -43,7 +43,13 @@ export function cleanSegments(res) {
 export function parseSummary(raw) {
   // O Workers AI devolve `response` JÁ COMO OBJETO quando a saída do modelo é um JSON válido (doc "JSON Mode"); antes
   // String(objeto) virava "[object Object]" e o resumo saía sempre vazio.
-  const r = raw && typeof raw === 'object' ? raw.response : raw;
+  // Formato OpenAI (chat-completion): o texto está em choices[0].message.content; `response` é só um getter de
+  // compatibilidade que pode sumir. Lemos o formato oficial primeiro e caímos em `response` (formato antigo).
+  let r = raw;
+  if (raw && typeof raw === 'object') {
+    const c = raw.choices?.[0]?.message?.content;
+    r = c !== undefined && c !== null && c !== '' ? c : raw.response;
+  }
   let o = {};
   if (r && typeof r === 'object') o = r;
   else {
