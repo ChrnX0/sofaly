@@ -64,7 +64,6 @@ class ControleActivity : Activity() {
         if (!ApiTv.podeUsar(tv)) { abrirPainel(); finish(); return }
         ApiTv.lembrar(this, tv)
         window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
-        if (Visual.claro) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         setContentView(montar())
         // Recriada com o teclado aberto: volta aberto (o texto do campo o Android devolve pelo id).
         if (savedInstanceState?.getBoolean(TECLADO_ABERTO) == true) { tecladoAberto = true; campo.visibility = View.VISIBLE }

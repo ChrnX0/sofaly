@@ -63,7 +63,6 @@ class PainelActivity : Activity() {
         Visual.atualizar(this)
         window.statusBarColor = Visual.FUNDO
         // Ícones escuros na barra de cima quando o fundo é claro (senão somem).
-        if (Visual.claro) window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         window.navigationBarColor = Visual.FUNDO
         val ip = intent.getStringExtra(EXTRA_IP)
         // Checklist 403 (03/12/2026): a TV achada na rede (não salva) vem com a chave "ip:|<ip>". Procurar pelo IP aqui
