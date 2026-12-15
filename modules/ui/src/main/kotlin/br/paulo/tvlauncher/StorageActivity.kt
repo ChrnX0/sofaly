@@ -5,7 +5,6 @@ import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.os.Bundle
 import android.text.format.Formatter
-import android.view.KeyEvent
 import android.widget.LinearLayout
 import android.widget.TextView
 import br.paulo.tvlauncher.backup.StorageBackup
@@ -130,13 +129,15 @@ class StorageActivity : Activity() {
             if (primeira == null) primeira = l
             if (pen.modo != StorageModeRules.Modo.COMUM)
                 linha(getString(if (pen.adotadoUuid != null) R.string.st_voltar_comum else R.string.st_usar_comum)) { confirmarFormatar(pen, StorageModeRules.Modo.COMUM) }
-            val lm = linha(getString(R.string.st_usar_misto, misto)) { confirmarFormatar(pen, StorageModeRules.Modo.MISTO) }
-            lm.setOnKeyListener { v, code, ev ->
-                if (ev.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
-                val passo = when (code) { KeyEvent.KEYCODE_DPAD_LEFT -> -25; KeyEvent.KEYCODE_DPAD_RIGHT -> 25; else -> return@setOnKeyListener false }
-                misto = (misto + passo).coerceIn(25, 75)
-                (v as TextView).text = getString(R.string.st_usar_misto, misto)
-                true
+            // Misto: OK abre a lista das 3 divisões (25/50/75% comum), com a atual marcada. Antes a divisão só mudava
+            // com ◀▶ na própria linha, sem nada na tela dizendo isso (regra: sem dicas de teclas), então ninguém achava.
+            linha(getString(R.string.st_usar_misto, misto)) {
+                val partes = listOf(25, 50, 75)
+                Estilo.lista(this, nomeModo(StorageModeRules.Modo.MISTO), partes.map { getString(R.string.st_usar_misto, it) },
+                    marcadas = listOf(partes.indexOf(misto).coerceAtLeast(0))) { i ->
+                    misto = partes[i]
+                    confirmarFormatar(pen, StorageModeRules.Modo.MISTO)
+                }
             }
             if (pen.modo != StorageModeRules.Modo.MEMORIA_TV)
                 linha(getString(R.string.st_usar_tv)) { confirmarFormatar(pen, StorageModeRules.Modo.MEMORIA_TV) }
