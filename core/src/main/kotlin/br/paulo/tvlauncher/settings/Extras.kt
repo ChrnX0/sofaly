@@ -51,8 +51,12 @@ object Extras {
         MURAL(true),
         /** Presença pelo roteador UniFi: todos os celulares saíram há 15 min e ninguém mexe no controle = TV dorme. */
         PRESENCA(false),
-        /** "Hoje na TV" na tela Buscar (caixa vazia): o que passa agora e nas próximas 3 h nos canais que interessam. */
-        HOJE_NA_TV(false),
+        /**
+         * "Hoje na TV" na tela Buscar (caixa vazia): o que passa agora e nas próximas 3 h nos canais que interessam.
+         * Ligado por padrão desde 15/12/2026 (vieses rodada 2, OK do Paulo): função escondida atrás de chave desligada
+         * ninguém descobre (efeito padrão); sem guia ou favoritos a caixa continua só com a dica.
+         */
+        HOJE_NA_TV(true),
         /** Retrospectiva da semana: domingo à noite, um cartão no protetor e no painel. */
         RETROSPECTIVA(false),
         /** Modo simples (para quem tem dificuldade com o controle): HOME com 6 cards grandes e nome falado. Desligar pede o PIN. */
