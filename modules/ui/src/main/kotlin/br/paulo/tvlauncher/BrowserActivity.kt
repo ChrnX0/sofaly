@@ -129,10 +129,10 @@ class BrowserActivity : Activity() {
         try {
             val config = WebViewStartUpConfig.Builder { tarefa -> Fundo.rodar("webview-startup") { tarefa.run() } }.build()
             val t0 = android.os.SystemClock.elapsedRealtime()
-            WebViewCompat.startUpWebView(applicationContext, config) { r ->
+            WebViewCompat.startUpWebView(applicationContext, config, WebViewCompat.WebViewStartUpCallback { r ->
                 android.util.Log.i("TvLauncher.Browser", "startUpWebView pronto em ${android.os.SystemClock.elapsedRealtime() - t0} ms; " +
                     "na thread da tela: ${r.totalTimeInUiThreadMillis} ms")
-            }
+            })
         } catch (e: Throwable) {
             android.util.Log.w("TvLauncher.Browser", "startUpWebView indisponível: ${e.javaClass.simpleName}")
         }
