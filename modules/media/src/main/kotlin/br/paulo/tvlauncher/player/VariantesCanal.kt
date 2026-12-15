@@ -68,7 +68,8 @@ object VariantesCanal {
      */
     fun chave(nome: String): String {
         val semMarca = marcadores.replace(nome.takeSafe(NOME_MAX), " ")
-        val semAcento = acentos.replace(Normalizer.normalize(semMarca, Normalizer.Form.NFD), "")
+        // Nome só em ASCII (quase todos) não tem acento a tirar: o NFD e a regex dos acentos o devolveriam igual.
+        val semAcento = if (semMarca.all { it < '\u0080' }) semMarca else acentos.replace(Normalizer.normalize(semMarca, Normalizer.Form.NFD), "")
         return espacos.replace(pontuacao.replace(semAcento.lowercase(), " "), " ").trim()
     }
 
@@ -76,7 +77,9 @@ object VariantesCanal {
     // Normalizer pesam na TV de 2 GB. Os nomes quase nunca mudam entre uma chamada e outra.
     private val chaves = HashMap<String, String>()
 
-    @Synchronized private fun chaveGuardada(nome: String): String {
+    // Também usada pelo SharedGuideId ao montar a lista guardada (15/12/2026): a chave feita ali já serve ao agrupar da
+    // tela, no mesmo processo, sem refazer as regex de cada nome.
+    @Synchronized internal fun chaveGuardada(nome: String): String {
         chaves[nome]?.let { return it }
         if (chaves.size > 50_000) chaves.clear()
         return chave(nome).also { chaves[nome] = it }
