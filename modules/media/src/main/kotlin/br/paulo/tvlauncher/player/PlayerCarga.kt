@@ -187,7 +187,14 @@ object PlayerCarga {
     fun canaisDoArquivo(cache: File, fonte: FonteTv): List<Canal> {
         if (!cache.isFile) return emptyList()
         // Cópia binária (CatalogBin, 15/12/2026): mesma lista, sem converter o JSON caractere a caractere.
-        CatalogBin.lerCanais(cache)?.let { Log.i(TAG, "lista ${cache.name}: cópia binária"); return PlayerDados.canaisDeGuardados(it, fonte) }
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        CatalogBin.lerCanais(cache)?.let {
+            val lido = android.os.SystemClock.elapsedRealtime() - t0
+            val tempos = LongArray(2)
+            val canais = PlayerDados.canaisDeGuardados(it, fonte, tempos)
+            Log.i(TAG, "lista ${cache.name}: cópia binária (ler $lido ms, canais ${tempos[0]} ms, guia ${tempos[1]} ms)")
+            return canais
+        }
         val marca = CatalogBin.marca(cache)
         val texto = try { cache.readText() } catch (e: java.io.IOException) {
             Log.w(TAG, "lista guardada não abre: ${e.javaClass.simpleName}"); return emptyList()
