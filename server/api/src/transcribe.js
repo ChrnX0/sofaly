@@ -41,10 +41,15 @@ export function cleanSegments(res) {
 
 /** Lê a resposta do modelo de texto: {"summary": "...", "ads": [[ini, fim]]}; o que vier fora disso é descartado. */
 export function parseSummary(raw) {
-  const t = typeof raw === 'string' ? raw : String(raw?.response ?? '');
-  const m = t.match(/\{[\s\S]*\}/);
+  // O Workers AI devolve `response` JÁ COMO OBJETO quando a saída do modelo é um JSON válido (doc "JSON Mode"); antes
+  // String(objeto) virava "[object Object]" e o resumo saía sempre vazio.
+  const r = raw && typeof raw === 'object' ? raw.response : raw;
   let o = {};
-  try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; }
+  if (r && typeof r === 'object') o = r;
+  else {
+    const m = String(r ?? '').match(/\{[\s\S]*\}/);
+    try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; }
+  }
   const summary = String(o.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 1200);
   const ads = (Array.isArray(o.ads) ? o.ads : [])
     .map((a) => (Array.isArray(a) ? [Number(a[0]), Number(a[1])] : null))
@@ -121,7 +126,10 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
   if (!(await take(kind))) return reply({ error: 'quota' }, 429);
   try {
     const res = await env.AI.run(LLM, { messages: summaryPrompt(String(body.title ?? '').slice(0, 200), text, lang || 'en'), max_tokens: 500 }, gatewayOptions(env));
-    return reply(parseSummary(res));
+    const out = parseSummary(res);
+    // Diagnóstico (Observability): forma real da resposta da IA; sem texto de podcast nem do resumo, só tipos e tamanhos.
+    console.log(JSON.stringify({ ev: 'summary_ai', rawType: typeof res, responseType: res?.response === null ? 'null' : typeof res?.response, keys: res && typeof res === 'object' ? Object.keys(res).slice(0, 8) : [], emptySummary: !out.summary }));
+    return reply(out);
   } catch (e) {
     return quotaError(e) ? reply({ error: 'quota' }, 429) : reply({ error: 'failed' }, 502);
   }

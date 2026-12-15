@@ -73,6 +73,12 @@ test('cota só gasta com pedido válido', async () => {
   assert.equal(gastos, 1);
 });
 
+test('parseSummary: response já vem como objeto (Workers AI com saída em JSON)', () => {
+  const r = parseSummary({ response: { summary: 'Fala de  vacinas.', ads: [[10, 40]] } });
+  assert.deepEqual(r, { summary: 'Fala de vacinas.', ads: [[10, 40]] });
+  assert.deepEqual(parseSummary({ response: null }), { summary: '', ads: [] });
+});
+
 test('AI Gateway: só vai o 3º argumento quando AI_GATEWAY_ID existe', async () => {
   assert.equal(gatewayOptions({}), undefined);
   assert.equal(gatewayOptions({ AI_GATEWAY_ID: '  ' }), undefined);
