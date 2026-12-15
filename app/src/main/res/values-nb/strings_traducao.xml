@@ -192,7 +192,7 @@
     <string name="qr_pronto">Ferdig</string>
     <string name="qr_entrou">Telefonen logget inn på panelet.</string>
     <string name="qr_venceu">Koden er utløpt (den varer 2 min).\nTrykk på \"%1$s\" for å vise en ny.</string>
-    <string name="qr_instrucoes">Rett telefonkameraet mot koden ved siden av. Telefonen åpner panelet og logger inn, uten PIN-kode.\n\nTelefonen må være på hjemmets Wi-Fi. Koden virker bare én gang, i %1$s til.\nInstallering, avinstallering og gjenoppretting av en sikkerhetskopi ber fortsatt om PIN-koden.</string>
+    <string name="qr_instrucoes">Telefonen må være på hjemmets Wi-Fi. Rett telefonkameraet mot koden ved siden av. Telefonen åpner panelet og logger inn, uten PIN-kode.\n\nKoden virker bare én gang, i %1$s til.\nInstallering, avinstallering og gjenoppretting av en sikkerhetskopi ber fortsatt om PIN-koden.</string>
     <string name="qr_destino">Telefonen åpner direkte på: «%1$s».</string>
     <string name="cc_dica_conta">På telefonen, trykk \"Logg på med Google\" og bruk %1$s (denne TV-ens konto).</string>
     <string name="cc_pin">Først en PIN-kode</string>
