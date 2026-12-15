@@ -142,7 +142,7 @@ object HomeAssistantFinder {
             override fun onServiceFound(s: NsdServiceInfo) { achados += s }
         }
         try { nsd.discoverServices("_home-assistant._tcp", NsdManager.PROTOCOL_DNS_SD, ouvinte) } catch (e: Exception) { return emptyList() }
-        try { Thread.sleep(ANUNCIO_MS) } catch (e: InterruptedException) {}
+        try { Thread.sleep(ANUNCIO_MS) } catch (e: InterruptedException) { Thread.currentThread().interrupt() }   // cancelado: devolve o aviso e segue só com o que já achou
         runCatching { nsd.stopServiceDiscovery(ouvinte) }
         val saida = java.util.Collections.synchronizedList(ArrayList<Triple<String, Int, String?>>())
         for (s in achados.toList().take(4)) {   // um resolve por vez (Android antigo não aceita dois juntos)

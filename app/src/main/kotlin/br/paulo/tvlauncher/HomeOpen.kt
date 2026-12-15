@@ -46,7 +46,7 @@ internal fun MainActivity.abrirAssistenteAntigo() {
         Intent("android.search.action.GLOBAL_SEARCH"),
     )
     for (i in tentativas) {
-        try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return } catch (e: Exception) { }
+        try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return } catch (e: Exception) { /* este intent não tem quem atenda: tenta o próximo; se nenhum, avisa abaixo */ }
     }
     AvisoTv.rapido(this, getString(R.string.home_busca_voz), getString(R.string.home_voz_indisponivel), 4)
 }
