@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Σάρωση του QR code της τηλεόρασης</string>
     <string name="cel_vazio">Καμία τηλεόραση ακόμα. Στην τηλεόραση άνοιξε Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Σύνδεση από το κινητό, μετά πάτα το κουμπί παρακάτω και στόχευσε την κάμερα στον κωδικό.</string>
     <string name="cel_pareada_segura">%1$s · ασφαλής σύνδεση</string>
+    <string name="cel_pareada_segura_curta">Αντιστοιχισμένη · ασφαλής σύνδεση</string>
     <string name="cel_pareada_http">%1$s · οικιακό δίκτυο</string>
+    <string name="cel_pareada_http_curta">Αντιστοιχισμένη · οικιακό δίκτυο</string>
     <string name="cel_na_rede">Βρέθηκε στο δίκτυο</string>
     <string name="cel_achada">%1$s · δεν έχει συζευχθεί ακόμα</string>
     <string name="cel_achada_explica">Για ασφαλή σύνδεση, σάρωσε το QR code μία φορά: στην τηλεόραση, Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Σύνδεση από το κινητό. Ή άνοιξέ την τώρα και συνδέσου με το PIN.</string>

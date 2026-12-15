@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Scan de QR-code van de tv</string>
     <string name="cel_vazio">Nog geen tv. Open op de tv Instellingen › Huis en toegang op afstand › Toegang op afstand › Inloggen vanaf je telefoon, tik dan op de knop hieronder en richt de camera op de code.</string>
     <string name="cel_pareada_segura">%1$s · beveiligde verbinding</string>
+    <string name="cel_pareada_segura_curta">Gekoppeld · beveiligde verbinding</string>
     <string name="cel_pareada_http">%1$s · thuisnetwerk</string>
+    <string name="cel_pareada_http_curta">Gekoppeld · thuisnetwerk</string>
     <string name="cel_na_rede">Gevonden op het netwerk</string>
     <string name="cel_achada">%1$s · nog niet gekoppeld</string>
     <string name="cel_achada_explica">Scan de QR-code één keer voor een beveiligde verbinding: op de tv, Instellingen › Huis en toegang op afstand › Toegang op afstand › Inloggen vanaf je telefoon. Of open hem nu en log in met de pincode.</string>

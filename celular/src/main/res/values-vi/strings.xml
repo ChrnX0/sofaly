@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Quét mã QR của TV</string>
     <string name="cel_vazio">Chưa có TV nào. Trên TV, hãy mở Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Đăng nhập từ điện thoại, rồi chạm nút bên dưới và hướng camera vào mã.</string>
     <string name="cel_pareada_segura">%1$s · kết nối bảo mật</string>
+    <string name="cel_pareada_segura_curta">Đã ghép nối · kết nối bảo mật</string>
     <string name="cel_pareada_http">%1$s · mạng gia đình</string>
+    <string name="cel_pareada_http_curta">Đã ghép nối · mạng gia đình</string>
     <string name="cel_na_rede">Tìm thấy trong mạng</string>
     <string name="cel_achada">%1$s · chưa ghép nối</string>
     <string name="cel_achada_explica">Để có kết nối bảo mật, hãy quét mã QR một lần: trên TV, Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Đăng nhập từ điện thoại. Hoặc mở ngay và đăng nhập bằng mã PIN.</string>

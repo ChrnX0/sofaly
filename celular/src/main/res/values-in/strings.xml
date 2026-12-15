@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">Pindai kode QR di TV</string>
     <string name="cel_vazio">Belum ada TV. Di TV, buka Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Masuk dari ponsel, lalu ketuk tombol di bawah dan arahkan kamera ke kode.</string>
     <string name="cel_pareada_segura">%1$s · koneksi aman</string>
+    <string name="cel_pareada_segura_curta">Terhubung · koneksi aman</string>
     <string name="cel_pareada_http">%1$s · jaringan rumah</string>
+    <string name="cel_pareada_http_curta">Terhubung · jaringan rumah</string>
     <string name="cel_na_rede">Ditemukan di jaringan</string>
     <string name="cel_achada">%1$s · belum dipasangkan</string>
     <string name="cel_achada_explica">Untuk koneksi aman, pindai kode QR sekali: di TV, Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Masuk dari ponsel. Atau buka sekarang dan masuk dengan PIN.</string>

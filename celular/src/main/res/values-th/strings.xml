@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">สแกนคิวอาร์โค้ดของทีวี</string>
     <string name="cel_vazio">ยังไม่มีทีวี บนทีวีให้เปิด การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › ลงชื่อเข้าใช้จากโทรศัพท์ จากนั้นแตะปุ่มด้านล่างแล้วหันกล้องไปที่โค้ด</string>
     <string name="cel_pareada_segura">%1$s · การเชื่อมต่อที่ปลอดภัย</string>
+    <string name="cel_pareada_segura_curta">จับคู่แล้ว · การเชื่อมต่อที่ปลอดภัย</string>
     <string name="cel_pareada_http">%1$s · เครือข่ายในบ้าน</string>
+    <string name="cel_pareada_http_curta">จับคู่แล้ว · เครือข่ายในบ้าน</string>
     <string name="cel_na_rede">พบในเครือข่าย</string>
     <string name="cel_achada">%1$s · ยังไม่ได้จับคู่</string>
     <string name="cel_achada_explica">เพื่อการเชื่อมต่อที่ปลอดภัย ให้สแกนคิวอาร์โค้ดหนึ่งครั้ง: บนทีวี การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › ลงชื่อเข้าใช้จากโทรศัพท์ หรือเปิดตอนนี้แล้วลงชื่อเข้าใช้ด้วยรหัส PIN</string>

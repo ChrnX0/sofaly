@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Скануйте QR-код телевізора</string>
     <string name="cel_vazio">Телевізора ще немає. На телевізорі відкрийте Налаштування › Дім і віддалений доступ › Віддалений доступ › Увійти з телефона, потім торкніться кнопки нижче й наведіть камеру на код.</string>
     <string name="cel_pareada_segura">%1$s · захищене з’єднання</string>
+    <string name="cel_pareada_segura_curta">Спарено · захищене з’єднання</string>
     <string name="cel_pareada_http">%1$s · домашня мережа</string>
+    <string name="cel_pareada_http_curta">Спарено · домашня мережа</string>
     <string name="cel_na_rede">Знайдено в мережі</string>
     <string name="cel_achada">%1$s · ще не спарено</string>
     <string name="cel_achada_explica">Для захищеного з’єднання скануйте QR-код один раз: на телевізорі Налаштування › Дім і віддалений доступ › Віддалений доступ › Увійти з телефона. Або відкрийте його зараз і ввійдіть за PIN-кодом.</string>

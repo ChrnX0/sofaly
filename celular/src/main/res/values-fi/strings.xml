@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Lue television QR-koodi</string>
     <string name="cel_vazio">Ei vielä televisiota. Avaa televisiossa Asetukset › Koti ja etäkäyttö › Etäkäyttö › Kirjaudu puhelimesta, napauta sitten alla olevaa painiketta ja osoita kamera koodiin.</string>
     <string name="cel_pareada_segura">%1$s · suojattu yhteys</string>
+    <string name="cel_pareada_segura_curta">Yhdistetty · suojattu yhteys</string>
     <string name="cel_pareada_http">%1$s · kotiverkko</string>
+    <string name="cel_pareada_http_curta">Yhdistetty · kotiverkko</string>
     <string name="cel_na_rede">Löytyi verkosta</string>
     <string name="cel_achada">%1$s · ei vielä paritettu</string>
     <string name="cel_achada_explica">Suojattua yhteyttä varten lue QR-koodi kerran: televisiossa Asetukset › Koti ja etäkäyttö › Etäkäyttö › Kirjaudu puhelimesta. Tai avaa se nyt ja kirjaudu PIN-koodilla.</string>

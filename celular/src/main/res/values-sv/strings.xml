@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Läs tv:ns QR-kod</string>
     <string name="cel_vazio">Ingen tv än. Öppna Inställningar › Hem och fjärråtkomst › Fjärråtkomst › Logga in från telefonen på tv:n, tryck sedan på knappen nedan och rikta kameran mot koden.</string>
     <string name="cel_pareada_segura">%1$s · säker anslutning</string>
+    <string name="cel_pareada_segura_curta">Parkopplad · säker anslutning</string>
     <string name="cel_pareada_http">%1$s · hemmanätverk</string>
+    <string name="cel_pareada_http_curta">Parkopplad · hemmanätverk</string>
     <string name="cel_na_rede">Hittad på nätverket</string>
     <string name="cel_achada">%1$s · inte ihopparad än</string>
     <string name="cel_achada_explica">För en säker anslutning läser du QR-koden en gång: på tv:n, Inställningar › Hem och fjärråtkomst › Fjärråtkomst › Logga in från telefonen. Eller öppna den nu och logga in med PIN-koden.</string>

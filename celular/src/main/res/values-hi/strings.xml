@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">टीवी का QR कोड पढ़ें</string>
     <string name="cel_vazio">अभी कोई टीवी नहीं है। टीवी पर सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › फ़ोन से साइन इन करें खोलें, फिर नीचे वाला बटन दबाएँ और कैमरा कोड की ओर करें।</string>
     <string name="cel_pareada_segura">%1$s · सुरक्षित कनेक्शन</string>
+    <string name="cel_pareada_segura_curta">जोड़ी गई · सुरक्षित कनेक्शन</string>
     <string name="cel_pareada_http">%1$s · घर का नेटवर्क</string>
+    <string name="cel_pareada_http_curta">जोड़ी गई · घर का नेटवर्क</string>
     <string name="cel_na_rede">नेटवर्क पर मिले</string>
     <string name="cel_achada">%1$s · अभी जोड़ा नहीं गया</string>
     <string name="cel_achada_explica">सुरक्षित कनेक्शन के लिए QR कोड एक बार पढ़ें: टीवी पर, सेटिंग्स › घर और रिमोट एक्सेस › रिमोट एक्सेस › फ़ोन से साइन इन करें। या अभी खोलें और PIN से लॉग इन करें।</string>

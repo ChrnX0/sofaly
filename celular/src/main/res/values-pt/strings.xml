@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Ler o QR da TV</string>
     <string name="cel_vazio">Nenhuma TV ainda. Na TV, abra Configurações › Casa e acesso remoto › Acesso remoto › Entrar pelo celular; depois toque no botão abaixo e aponte a câmera para o código.</string>
     <string name="cel_pareada_segura">%1$s · conexão segura</string>
+    <string name="cel_pareada_segura_curta">Pareada · conexão segura</string>
     <string name="cel_pareada_http">%1$s · rede de casa</string>
+    <string name="cel_pareada_http_curta">Pareada · rede de casa</string>
     <string name="cel_na_rede">Achadas na rede</string>
     <string name="cel_achada">%1$s · ainda não pareada</string>
     <string name="cel_achada_explica">Para a conexão segura, leia o QR uma vez: na TV, Configurações › Casa e acesso remoto › Acesso remoto › Entrar pelo celular. Ou abra agora e entre com o PIN.</string>

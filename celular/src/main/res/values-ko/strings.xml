@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">TV의 QR 코드 읽기</string>
     <string name="cel_vazio">아직 TV가 없습니다. TV에서 설정 › 홈 및 원격 액세스 › 원격 액세스 › 휴대폰으로 로그인을(를) 연 다음, 아래 버튼을 누르고 카메라를 코드에 맞추세요.</string>
     <string name="cel_pareada_segura">%1$s · 보안 연결</string>
+    <string name="cel_pareada_segura_curta">페어링됨 · 보안 연결</string>
     <string name="cel_pareada_http">%1$s · 집 네트워크</string>
+    <string name="cel_pareada_http_curta">페어링됨 · 집 네트워크</string>
     <string name="cel_na_rede">네트워크에서 찾음</string>
     <string name="cel_achada">%1$s · 아직 페어링 안 됨</string>
     <string name="cel_achada_explica">보안 연결을 위해 QR 코드를 한 번 읽으세요: TV에서 설정 › 홈 및 원격 액세스 › 원격 액세스 › 휴대폰으로 로그인. 또는 지금 열고 PIN으로 로그인하세요.</string>

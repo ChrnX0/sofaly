@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">Считать QR-код телевизора</string>
     <string name="cel_vazio">Телевизоров пока нет. На телевизоре откройте Настройки › Дом и удалённый доступ › Удалённый доступ › Войти с телефона, затем нажмите кнопку ниже и наведите камеру на код.</string>
     <string name="cel_pareada_segura">%1$s · защищённое соединение</string>
+    <string name="cel_pareada_segura_curta">Сопряжён · защищённое соединение</string>
     <string name="cel_pareada_http">%1$s · домашняя сеть</string>
+    <string name="cel_pareada_http_curta">Сопряжён · домашняя сеть</string>
     <string name="cel_na_rede">Найдены в сети</string>
     <string name="cel_achada">%1$s · ещё не сопряжён</string>
     <string name="cel_achada_explica">Для защищённого соединения считайте QR-код один раз: на телевизоре Настройки › Дом и удалённый доступ › Удалённый доступ › Войти с телефона. Или откройте сейчас и войдите по PIN-коду.</string>

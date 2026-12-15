@@ -178,7 +178,7 @@ class ForgetAndRemoteOutsideTest {
         assertTrue(linha(lista, "Sala").performLongClick())
         val d = ultimoDialogo()
         assertEquals("Sala", shadowOf(d).title.toString())
-        assertEquals(s(R.string.cel_esquecer_explica), shadowOf(d).message.toString())
+        assertEquals(s(R.string.cel_esquecer_explica) + "\n\n127.0.0.1", shadowOf(d).message.toString())
         assertEquals(s(R.string.cel_esquecer), d.getButton(AlertDialog.BUTTON_POSITIVE).text.toString())
         assertEquals(s(android.R.string.cancel), d.getButton(AlertDialog.BUTTON_NEGATIVE).text.toString())
         d.getButton(AlertDialog.BUTTON_NEGATIVE).performClick()

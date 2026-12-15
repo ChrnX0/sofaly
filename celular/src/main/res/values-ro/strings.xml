@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Scanează codul QR al televizorului</string>
     <string name="cel_vazio">Niciun televizor încă. Pe televizor deschide Setări › Casă și acces la distanță › Acces la distanță › Conectare de pe telefon, apoi atinge butonul de mai jos și îndreaptă camera spre cod.</string>
     <string name="cel_pareada_segura">%1$s · conexiune securizată</string>
+    <string name="cel_pareada_segura_curta">Asociat · conexiune securizată</string>
     <string name="cel_pareada_http">%1$s · rețea de acasă</string>
+    <string name="cel_pareada_http_curta">Asociat · rețea de acasă</string>
     <string name="cel_na_rede">Găsit în rețea</string>
     <string name="cel_achada">%1$s · încă neîmperecheat</string>
     <string name="cel_achada_explica">Pentru o conexiune securizată, scanează codul QR o dată: pe televizor, Setări › Casă și acces la distanță › Acces la distanță › Conectare de pe telefon. Sau deschide-l acum și conectează-te cu PIN-ul.</string>
