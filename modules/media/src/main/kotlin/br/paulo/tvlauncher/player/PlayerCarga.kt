@@ -67,8 +67,8 @@ object PlayerCarga {
         // Os dois lugares do cache de canais (conta Xtream no catálogo; lista M3U no interno: PlayerArmazem.arquivoCanais).
         File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json").delete()
         File(PlayerArmazem.pasta(ctx), "$id.m3u-canais.json").delete()
-        arquivoFilmes(ctx, id).delete()
-        arquivoSeries(ctx, id).delete()
+        // Com as cópias binárias (CatalogBin): sem o JSON elas já não valeriam, mas não ficam ocupando o disco.
+        listOf(arquivoFilmes(ctx, id), arquivoSeries(ctx, id)).forEach { it.delete(); CatalogBin.arquivo(it).delete() }
         // O guia é de todas as contas juntas: refaz na próxima abertura.
         synchronized(this) { ultimaTentativaGuia = 0L }
         marcaTentativa(ctx).delete()
