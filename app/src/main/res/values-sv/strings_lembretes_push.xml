@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Påminnelser i telefonen</string>
+    <string name="lpush_explica">Skickar den här tv:ns påminnelser till den parkopplade telefonen, även när tv:n är avstängd. Av som standard. Bara redan krypterade aviseringar lämnar tv:n; servern kan inte läsa dem.</string>
+    <string name="lpush_celular">Parkopplad telefon</string>
+    <string name="lpush_celular_sim">ja</string>
+    <string name="lpush_celular_nao">ingen (parkoppla under Aviseringar)</string>
+    <string name="lpush_agendados">Påminnelser som väntar i molnet</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Memento-uri pe telefon</string>
+    <string name="lpush_explica">Trimite memento-urile acestui televizor pe telefonul asociat, chiar și cu televizorul oprit. Dezactivat implicit. Din televizor pleacă doar notificări deja criptate; serverul nu le poate citi.</string>
+    <string name="lpush_celular">Telefon asociat</string>
+    <string name="lpush_celular_sim">da</string>
+    <string name="lpush_celular_nao">niciunul (asociază unul în Notificări)</string>
+    <string name="lpush_agendados">Memento-uri în așteptare în cloud</string>
+</resources>

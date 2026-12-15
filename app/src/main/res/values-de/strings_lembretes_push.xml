@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Erinnerungen auf dem Handy</string>
+    <string name="lpush_explica">Sendet die Erinnerungen dieses Fernsehers an das gekoppelte Handy, auch bei ausgeschaltetem Fernseher. Standardmäßig aus. Nur bereits verschlüsselte Hinweise verlassen den Fernseher; der Server kann sie nicht lesen.</string>
+    <string name="lpush_celular">Gekoppeltes Handy</string>
+    <string name="lpush_celular_sim">ja</string>
+    <string name="lpush_celular_nao">keines (unter Hinweise koppeln)</string>
+    <string name="lpush_agendados">Erinnerungen in der Cloud</string>
+</resources>
