@@ -130,18 +130,24 @@ class ColunaCategorias(
                 text = titulo; textSize = Estilo.Papel.TITULO.sp; typeface = Fontes.nunito(700); setTextColor(papel); maxLines = 1
                 ellipsize = TextUtils.TruncateAt.END; setPaddingRelative(dp(6), 0, dp(6), 0)
                 br.paulo.tvlauncher.home.WorldMark.marcar(act, this)   // azulejo + traço na cor do mundo (Filmes, Séries, TV)
-                // Ao lado da busca e do filtro sobra pouco: "Фильмы" saía "Филь…" e "シリーズ" cortado (telas com dados em
-                // russo e japonês, 02/12/2026). A letra encolhe até caber, no mínimo 70% do título; só então as reticências.
+                // Ao lado da busca e do filtro sobra pouco: "Фильмы" saía "Филь…" (02/12/2026) e, depois do azulejo do
+                // mundo, até "Filmes" saía "Film…" (telas com dados, 15/12/2026). Letra e azulejo encolhem juntos até
+                // caber (TitleFit, no mínimo 60%); só então as reticências.
                 val cheio = textSize
+                val iconeCheio = compoundDrawablesRelative[0]?.bounds?.width()?.toFloat() ?: 0f
                 addOnLayoutChangeListener { v, l, _, r, _, antesL, _, antesR, _ ->
                     if (r - l == antesR - antesL) return@addOnLayoutChangeListener
                     val tv = v as TextView
-                    val livre = (r - l - tv.totalPaddingLeft - tv.totalPaddingRight).toFloat()
-                    if (livre <= 0f) return@addOnLayoutChangeListener
-                    val medida = android.text.TextPaint(tv.paint).apply { textSize = cheio }.measureText(tv.text.toString())
-                    val alvo = if (medida <= livre) cheio else maxOf(cheio * 0.7f, cheio * livre * 0.97f / medida)
-                    if (alvo != tv.textSize) tv.post {
-                        tv.textSize = alvo / android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, tv.resources.displayMetrics)
+                    val livre = (r - l - tv.paddingLeft - tv.paddingRight).toFloat()
+                    val texto = android.text.TextPaint(tv.paint).apply { textSize = cheio }.measureText(tv.text.toString())
+                    val s = TitleFit.escala(livre, texto, iconeCheio, tv.compoundDrawablePadding.toFloat())
+                    if (cheio * s != tv.textSize) tv.post {
+                        tv.textSize = cheio * s / android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, tv.resources.displayMetrics)
+                        tv.compoundDrawablesRelative[0]?.let { ic ->
+                            val lado = (iconeCheio * s).toInt()
+                            ic.setBounds(0, 0, lado, lado)
+                            tv.setCompoundDrawablesRelative(ic, null, null, null)
+                        }
                     }
                 }
             }, LinearLayout.LayoutParams(0, -2, 1f))
