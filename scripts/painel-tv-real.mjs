@@ -56,7 +56,11 @@ for (const l of LINGUAS) for (const v0 of VISOES) {
   });
   await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForFunction(() => typeof chamar === 'function', null, { timeout: 15000 });
-  await page.evaluate((pin) => chamar('POST', '/api/entrar', { pin }), PIN);
+  // O painel pode recarregar a página sozinho ao abrir; se o contexto some no meio, espera assentar e tenta de novo.
+  for (let t = 0; ; t++) {
+    try { await page.evaluate((pin) => chamar('POST', '/api/entrar', { pin }), PIN); break; }
+    catch (e) { if (t >= 3 || !/context was destroyed|navigation/i.test(e.message)) throw e; await page.waitForLoadState('load'); await page.waitForTimeout(500); }
+  }
   await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForFunction(() => !document.getElementById('telaPainel').hidden, null, { timeout: 20000 });
   const paginas = await page.evaluate(() => Object.keys(PAGINAS));
