@@ -407,6 +407,40 @@ class ParearPeloQrTest {
         assertEquals("ex.: Praia, Casa da mãe", acharNa(ultimoDialogo().window!!.decorView, EditText::class.java)!!.hint.toString())
     }
 
+    // ------------------------------------------------------------------ proposta C (vieses 15/12): 1ª abertura
+
+    /** Aberto pelo ícone do app, como o Android abre (ACTION_MAIN). */
+    private fun peloIcone(): TvsActivity = Robolectric.buildActivity(TvsActivity::class.java, Intent(Intent.ACTION_MAIN)).setup().get()
+
+    @Test fun primeiraAberturaPeloIconeJaAbreOLeitor() {
+        shadowOf(app).grantPermissions(Manifest.permission.CAMERA)
+        val a = peloIcone()
+        val r = proximoPedido(a) ?: error("sem TV, aberto pelo ícone, o leitor não abriu sozinho")
+        assertEquals(7, r.requestCode)
+        assertNull("abre uma vez só", proximoPedido(a))
+    }
+
+    @Test fun primeiraAberturaSemCameraPedeACamera() {
+        shadowOf(app).denyPermissions(Manifest.permission.CAMERA)
+        val a = peloIcone()
+        assertEquals(8, shadowOf(a).lastRequestedPermission?.requestCode)
+        pedidoPermissao = proximoPedido(a)?.intent
+        assertEquals(PEDIR_PERMISSAO, pedidoPermissao?.action)
+        responder(a, arrayOf(Manifest.permission.CAMERA), intArrayOf(PackageManager.PERMISSION_DENIED))
+        // Negou: na próxima abertura não insiste, só mostra a lista com o botão.
+        val b = peloIcone()
+        assertNull("negou a câmera: não pede de novo sozinho", shadowOf(b).nextStartedActivityForResult)
+        comTexto(b, s(R.string.cel_ler_qr))
+    }
+
+    @Test fun comTvSalvaOIconeNaoAbreOLeitor() {
+        shadowOf(app).grantPermissions(Manifest.permission.CAMERA)
+        Tvs.guardar(app, Pareamento.Tv("Sala", "192.168.1.50", "", "", "aaaa0001", ""))
+        Tvs.guardar(app, Pareamento.Tv("Quarto", "192.168.1.51", "", "", "aaaa0002", ""))
+        val a = peloIcone()
+        assertNull("já tem TV: mostra a lista", shadowOf(a).nextStartedActivityForResult)
+    }
+
     // ------------------------------------------------------------------ 416: câmera negada
 
     private fun negarCamera(a: TvsActivity): org.robolectric.shadows.ShadowActivity.PermissionsRequest {
