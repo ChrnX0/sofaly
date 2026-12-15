@@ -108,7 +108,16 @@ class PainelNoNavegadorFluxoTest {
     }
 
     private fun linhaPainel(c: ConfigLauncherActivity) = linha(c.window.decorView, app.getString(R.string.cl_painel))!!
-    private fun linhaPin(c: ConfigLauncherActivity) = linha(c.window.decorView, app.getString(R.string.cl_cf_pin))!!
+    // Com os grupos (duas colunas) todas as abas ficam na mesma árvore, e o Controle dos pais também tem uma linha "PIN"
+    // (a do PIN dos pais, com cl_cf_pin_det). A do painel é a outra.
+    private fun linhaPin(c: ConfigLauncherActivity): View {
+        val titulo = app.getString(R.string.cl_cf_pin); val dosPais = app.getString(R.string.cl_cf_pin_det)
+        fun achar(v: View): View? {
+            if (v.javaClass.simpleName == "LinhaCfg" && textos(v).firstOrNull() == titulo && dosPais !in textos(v)) return v
+            return (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { achar(g.getChildAt(it)) } }
+        }
+        return achar(c.window.decorView)!!
+    }
 
     /** A caixa de PIN aberta agora: confere o título, digita [digitos] e aperta OK. */
     private fun digitarPin(titulo: String, digitos: String) {
