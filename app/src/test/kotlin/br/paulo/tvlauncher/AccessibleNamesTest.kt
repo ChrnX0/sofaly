@@ -151,4 +151,24 @@ class AccessibleNamesTest {
         etiqueta.visibility = View.GONE; selo.visibility = View.VISIBLE
         assertEquals("Duna (2021), Legendado", PosterName.of(nome, selo, etiqueta))
     }
+
+    /** A ★ do pôster (na lista para assistir) não é texto: o leitor de tela diz "na sua lista" no nome do pôster. */
+    @Test fun posterNaListaDizOQueAEstrelaMostra() {
+        val nome = TextView(a).apply { text = "Duna (2021)" }
+        val selo = TextView(a).apply { text = a.getString(R.string.filmes_selo_leg); visibility = View.GONE }
+        val etiqueta = TextView(a).apply { text = ""; visibility = View.GONE }
+        assertEquals("Duna (2021)", PosterName.of(nome, selo, etiqueta))
+        assertEquals("Duna (2021), ${a.getString(R.string.filmes_na_lista)}", PosterName.of(nome, selo, etiqueta, naLista = true))
+    }
+
+    /** A linha de canal favorito diz "favorito" (a estrela é só desenho, fora do leitor) e o logo não repete o nome. */
+    @Test fun linhaDeCanalDizFavoritoEEscondeOsDesenhos() {
+        val tela = CodeSource.file("PlayerListaTela.kt").readText()
+        assertTrue(tela.contains("if (c.id in favoritos) act.getString(R.string.player_canal_favorito)"))
+        val linha = CodeSource.file("PlayerListRow.kt").readText()
+        val logo = linha.substringAfter("val logo = ImageView").substringBefore("linha.addView(logo")
+        assertTrue("logo do canal fora do leitor", "IMPORTANT_FOR_ACCESSIBILITY_NO" in logo)
+        val estrela = linha.substringAfter("val estrela = ImageView").substringBefore("\n")
+        assertTrue("estrela fora do leitor", "IMPORTANT_FOR_ACCESSIBILITY_NO" in estrela)
+    }
 }

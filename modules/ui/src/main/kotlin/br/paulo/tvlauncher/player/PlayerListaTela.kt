@@ -392,7 +392,7 @@ class PlayerListaTela(
             PlayerLogos.carregar(act, c.logo, l.logo)
             // Nome para o leitor de tela e a automação, escrito aqui e não por delegate: a ListView troca o delegate das
             // linhas pelo dela (Revisão na Sala, v484635: com o delegate do #1156 a linha seguia sem texto).
-            v.contentDescription = Estilo.textosAVista(v)
+            v.contentDescription = listOfNotNull(Estilo.textosAVista(v), if (c.id in favoritos) act.getString(R.string.player_canal_favorito) else null).joinToString(", ")
             return v
         }
     }

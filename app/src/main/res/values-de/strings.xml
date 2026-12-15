@@ -625,6 +625,8 @@
     <string name="idioma_original">Original mit Untertiteln</string>
     <string name="idioma_dublado">Synchronisiert</string>
     <string name="idioma_legendado">Untertitelt</string>
+    <string name="player_canal_favorito">Favorit</string>
+    <string name="filmes_na_lista">auf Ihrer Merkliste</string>
     <string name="idioma_dublado_curto">Synchro</string>
     <string name="idioma_versao_legendada">Untertitelte Fassung</string>
     <string name="idioma_versao_dublada">Synchronisierte Fassung</string>

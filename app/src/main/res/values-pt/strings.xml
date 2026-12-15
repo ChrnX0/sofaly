@@ -706,6 +706,8 @@
     <string name="idioma_original">Original com legenda</string>
     <string name="idioma_dublado">Dublado</string>
     <string name="idioma_legendado">Legendado</string>
+    <string name="player_canal_favorito">favorito</string>
+    <string name="filmes_na_lista">na sua lista para assistir</string>
     <string name="idioma_dublado_curto">Dublado</string>
     <string name="idioma_versao_legendada">Versão legendada</string>
     <string name="idioma_versao_dublada">Versão dublada</string>

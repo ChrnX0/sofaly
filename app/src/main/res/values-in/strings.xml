@@ -625,6 +625,8 @@
     <string name="idioma_original">Asli dengan subtitle</string>
     <string name="idioma_dublado">Sulih suara</string>
     <string name="idioma_legendado">Bersubtitle</string>
+    <string name="player_canal_favorito">favorit</string>
+    <string name="filmes_na_lista">di daftar tontonan Anda</string>
     <string name="idioma_dublado_curto">Sulih suara</string>
     <string name="idioma_versao_legendada">Versi bersubtitle</string>
     <string name="idioma_versao_dublada">Versi sulih suara</string>

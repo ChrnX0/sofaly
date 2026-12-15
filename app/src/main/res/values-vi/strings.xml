@@ -701,6 +701,8 @@
     <string name="idioma_original">Bản gốc có phụ đề</string>
     <string name="idioma_dublado">Lồng tiếng</string>
     <string name="idioma_legendado">Phụ đề</string>
+    <string name="player_canal_favorito">yêu thích</string>
+    <string name="filmes_na_lista">trong danh sách xem của bạn</string>
     <string name="idioma_dublado_curto">Lồng tiếng</string>
     <string name="idioma_versao_legendada">Bản phụ đề</string>
     <string name="idioma_versao_dublada">Bản lồng tiếng</string>

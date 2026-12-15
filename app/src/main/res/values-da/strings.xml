@@ -701,6 +701,8 @@
     <string name="idioma_original">Original med undertekster</string>
     <string name="idioma_dublado">Eftersynkroniseret</string>
     <string name="idioma_legendado">Med undertekster</string>
+    <string name="player_canal_favorito">favorit</string>
+    <string name="filmes_na_lista">på din ønskeliste</string>
     <string name="idioma_dublado_curto">Eftersynkroniseret</string>
     <string name="idioma_versao_legendada">Version med undertekster</string>
     <string name="idioma_versao_dublada">Eftersynkroniseret version</string>

@@ -625,6 +625,8 @@
     <string name="idioma_original">原声带字幕</string>
     <string name="idioma_dublado">配音</string>
     <string name="idioma_legendado">字幕</string>
+    <string name="player_canal_favorito">收藏</string>
+    <string name="filmes_na_lista">在你的待看清单中</string>
     <string name="idioma_dublado_curto">配音</string>
     <string name="idioma_versao_legendada">字幕版</string>
     <string name="idioma_versao_dublada">配音版</string>

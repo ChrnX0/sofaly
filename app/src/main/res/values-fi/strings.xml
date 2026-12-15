@@ -701,6 +701,8 @@
     <string name="idioma_original">Alkuperäinen tekstityksellä</string>
     <string name="idioma_dublado">Dubattu</string>
     <string name="idioma_legendado">Tekstitetty</string>
+    <string name="player_canal_favorito">suosikki</string>
+    <string name="filmes_na_lista">katselulistallasi</string>
     <string name="idioma_dublado_curto">Dubattu</string>
     <string name="idioma_versao_legendada">Tekstitetty versio</string>
     <string name="idioma_versao_dublada">Dubattu versio</string>

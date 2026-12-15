@@ -35,6 +35,7 @@ internal fun PlayerListaTela.novaLinhaCanal(): View {
         scaleType = ImageView.ScaleType.FIT_CENTER
         background = GradientDrawable().apply { cornerRadius = dp(br.paulo.tvlauncher.Estilo.RAIO_PEQUENO).toFloat(); setColor(Estilo.BORDA) }
         setPaddingRelative(dp(3), dp(3), dp(3), dp(3))
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // o nome do canal já está no texto da linha
     }
     linha.addView(logo, LinearLayout.LayoutParams(dp(58), dp(40)).apply { marginEnd = dp(12) })
     val col = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL }
@@ -62,7 +63,7 @@ internal fun PlayerListaTela.novaLinhaCanal(): View {
     linhaBarra.addView(tempo, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(10) })
     col.addView(linhaBarra, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2) })
     linha.addView(col, LinearLayout.LayoutParams(0, -2, 1f))
-    val estrela = ImageView(act).apply { setImageDrawable(IconePlayer(IconePlayer.Tipo.ESTRELA, ambar)) }
+    val estrela = ImageView(act).apply { setImageDrawable(IconePlayer(IconePlayer.Tipo.ESTRELA, ambar)); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }   // "favorito" é dito pela linha (PlayerListaTela)
     linha.addView(estrela, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = dp(10) })
     linha.tag = LinhaCanal(numero, logo, nome, sub, tempo, barra, estrela, vivo)
     return linha

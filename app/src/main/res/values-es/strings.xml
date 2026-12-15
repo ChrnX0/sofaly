@@ -625,6 +625,8 @@
     <string name="idioma_original">Original con subtítulos</string>
     <string name="idioma_dublado">Doblado</string>
     <string name="idioma_legendado">Subtitulado</string>
+    <string name="player_canal_favorito">favorito</string>
+    <string name="filmes_na_lista">en tu lista para ver</string>
     <string name="idioma_dublado_curto">Doblado</string>
     <string name="idioma_versao_legendada">Versión subtitulada</string>
     <string name="idioma_versao_dublada">Versión doblada</string>

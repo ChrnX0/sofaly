@@ -701,6 +701,8 @@
     <string name="idioma_original">Eredeti felirattal</string>
     <string name="idioma_dublado">Szinkronizált</string>
     <string name="idioma_legendado">Feliratos</string>
+    <string name="player_canal_favorito">kedvenc</string>
+    <string name="filmes_na_lista">a megnézendő listádon</string>
     <string name="idioma_dublado_curto">Szinkronizált</string>
     <string name="idioma_versao_legendada">Feliratos változat</string>
     <string name="idioma_versao_dublada">Szinkronizált változat</string>
