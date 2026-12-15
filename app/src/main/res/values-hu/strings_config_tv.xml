@@ -8,7 +8,7 @@
     <string name="tvc_salvo">Mentve</string>
     <string name="tvc_time_titulo">A csapatom és emlékeztetők</string>
     <string name="tvc_time_dica">Vesszővel elválasztott szavak</string>
-    <string name="tvc_roteador_titulo">UniFi router</string>
+    <string name="tvc_roteador_titulo">UniFi útválasztó</string>
     <string name="tvc_roteador_det">A UniFi router címe, API-kulcsa és tanúsítványa</string>
     <string name="tvc_un_endereco">Router címe</string>
     <string name="tvc_un_endereco_dica">A router IP-címe, pl. 192.168.1.1</string>
