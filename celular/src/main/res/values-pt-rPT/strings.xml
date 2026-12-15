@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">Ler o código QR da TV</string>
     <string name="cel_vazio">Ainda não há TV. Na TV, abra Definições › Casa e acesso remoto › Acesso remoto › Entrar pelo telemóvel; depois toque no botão abaixo e aponte a câmara para o código.</string>
     <string name="cel_pareada_segura">%1$s · ligação segura</string>
+    <string name="cel_pareada_segura_curta">Emparelhada · ligação segura</string>
     <string name="cel_pareada_http">%1$s · rede de casa</string>
+    <string name="cel_pareada_http_curta">Emparelhada · rede de casa</string>
     <string name="cel_na_rede">Encontradas na rede</string>
     <string name="cel_achada">%1$s · ainda não emparelhada</string>
     <string name="cel_achada_explica">Para uma ligação segura, leia o código QR uma vez: na TV, Definições › Casa e acesso remoto › Acesso remoto › Entrar pelo telemóvel. Ou abra agora e entre com o PIN.</string>

@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">A tévé QR-kódjának beolvasása</string>
     <string name="cel_vazio">Még nincs tévé. A tévén nyissa meg ezt: Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Bejelentkezés a telefonjáról, majd koppintson az alábbi gombra, és irányítsa a kamerát a kódra.</string>
     <string name="cel_pareada_segura">%1$s · biztonságos kapcsolat</string>
+    <string name="cel_pareada_segura_curta">Párosítva · biztonságos kapcsolat</string>
     <string name="cel_pareada_http">%1$s · otthoni hálózat</string>
+    <string name="cel_pareada_http_curta">Párosítva · otthoni hálózat</string>
     <string name="cel_na_rede">Megtalálva a hálózaton</string>
     <string name="cel_achada">%1$s · még nincs párosítva</string>
     <string name="cel_achada_explica">A biztonságos kapcsolathoz olvassa be egyszer a QR-kódot: a tévén Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Bejelentkezés a telefonjáról. Vagy nyissa meg most, és jelentkezzen be a PIN-kóddal.</string>

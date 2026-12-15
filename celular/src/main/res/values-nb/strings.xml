@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Les TV-ens QR-kode</string>
     <string name="cel_vazio">Ingen TV ennå. Åpne Innstillinger › Hjem og fjerntilgang › Fjerntilgang › Logg inn fra telefonen på TV-en, trykk så på knappen nedenfor og rett kameraet mot koden.</string>
     <string name="cel_pareada_segura">%1$s · sikker tilkobling</string>
+    <string name="cel_pareada_segura_curta">Paret · sikker tilkobling</string>
     <string name="cel_pareada_http">%1$s · hjemmenettverk</string>
+    <string name="cel_pareada_http_curta">Paret · hjemmenettverk</string>
     <string name="cel_na_rede">Funnet på nettverket</string>
     <string name="cel_achada">%1$s · ikke paret ennå</string>
     <string name="cel_achada_explica">For en sikker tilkobling leser du QR-koden én gang: på TV-en, Innstillinger › Hjem og fjerntilgang › Fjerntilgang › Logg inn fra telefonen. Eller åpne den nå og logg inn med PIN-koden.</string>

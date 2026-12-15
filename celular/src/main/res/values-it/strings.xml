@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">Leggi il codice QR della TV</string>
     <string name="cel_vazio">Ancora nessuna TV. Sulla TV apri Impostazioni › Casa e accesso remoto › Accesso remoto › Accedi dal telefono, poi tocca il pulsante qui sotto e inquadra il codice con la fotocamera.</string>
     <string name="cel_pareada_segura">%1$s · connessione sicura</string>
+    <string name="cel_pareada_segura_curta">Associata · connessione sicura</string>
     <string name="cel_pareada_http">%1$s · rete di casa</string>
+    <string name="cel_pareada_http_curta">Associata · rete di casa</string>
     <string name="cel_na_rede">Trovate in rete</string>
     <string name="cel_achada">%1$s · non ancora associata</string>
     <string name="cel_achada_explica">Per una connessione sicura, leggi il codice QR una volta: sulla TV, Impostazioni › Casa e accesso remoto › Accesso remoto › Accedi dal telefono. Oppure aprila ora e accedi con il PIN.</string>

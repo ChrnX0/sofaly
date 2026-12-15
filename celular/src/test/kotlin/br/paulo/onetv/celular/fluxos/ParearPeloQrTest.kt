@@ -160,7 +160,7 @@ class ParearPeloQrTest {
         assertEquals("192.168.1.50", painel.getStringExtra(PainelActivity.EXTRA_IP))
         // Volta para a lista: a TV aparece com a conexão segura; tocar abre o controle, segurar oferece esquecer.
         c.pause().resume()
-        comTexto(a, s(R.string.cel_pareada_segura, "192.168.1.50"))
+        comTexto(a, s(R.string.cel_pareada_segura_curta))
         val l = linha(a, "TV")
         assertTrue(l.hasOnLongClickListeners())
         l.performClick()
@@ -182,7 +182,7 @@ class ParearPeloQrTest {
         assertNull("sem certificado fixado, sem ponte de downloads", shadowOf(web).getJavascriptInterface("OneTvBaixar"))
         // Na lista ela fica "rede de casa"; tocar abre o painel (entrar com o PIN), não o controle nativo.
         c.pause().resume()
-        comTexto(a, s(R.string.cel_pareada_http, "192.168.1.50"))
+        comTexto(a, s(R.string.cel_pareada_http_curta))
         linha(a, "TV").performClick()
         val depois = proximaTela(a) ?: error("tocar na TV não abriu nada")
         assertEquals(PainelActivity::class.java.name, depois.component?.className)

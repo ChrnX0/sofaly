@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">امسح رمز QR من التلفزيون</string>
     <string name="cel_vazio">لا يوجد تلفزيون بعد. على التلفزيون افتح الإعدادات › المنزل والوصول عن بُعد › الوصول عن بُعد › سجّل الدخول من هاتفك، ثم اضغط الزر أدناه ووجّه الكاميرا إلى الرمز.</string>
     <string name="cel_pareada_segura">%1$s · اتصال آمن</string>
+    <string name="cel_pareada_segura_curta">مقترنة · اتصال آمن</string>
     <string name="cel_pareada_http">%1$s · شبكة المنزل</string>
+    <string name="cel_pareada_http_curta">مقترنة · شبكة المنزل</string>
     <string name="cel_na_rede">تم العثور عليها في الشبكة</string>
     <string name="cel_achada">%1$s · لم يُقرن بعد</string>
     <string name="cel_achada_explica">للحصول على اتصال آمن امسح رمز QR مرة واحدة: على التلفزيون، الإعدادات › المنزل والوصول عن بُعد › الوصول عن بُعد › سجّل الدخول من هاتفك. أو افتحه الآن وادخل برمز PIN.</string>

@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Scan fjernsynets QR-kode</string>
     <string name="cel_vazio">Intet fjernsyn endnu. Åbn Indstillinger › Hjem og fjernadgang › Fjernadgang › Log ind fra din telefon på fjernsynet, tryk derefter på knappen nedenfor og ret kameraet mod koden.</string>
     <string name="cel_pareada_segura">%1$s · sikker forbindelse</string>
+    <string name="cel_pareada_segura_curta">Parret · sikker forbindelse</string>
     <string name="cel_pareada_http">%1$s · hjemmenetværk</string>
+    <string name="cel_pareada_http_curta">Parret · hjemmenetværk</string>
     <string name="cel_na_rede">Fundet på netværket</string>
     <string name="cel_achada">%1$s · endnu ikke parret</string>
     <string name="cel_achada_explica">For en sikker forbindelse skal du scanne QR-koden én gang: på fjernsynet, Indstillinger › Hjem og fjernadgang › Fjernadgang › Log ind fra din telefon. Eller åbn den nu og log ind med PIN-koden.</string>

@@ -235,7 +235,7 @@ class FindOnNetworkTest {
         anunciar("Quarto 2b3c4d5e", "192.168.1.60", "Quarto", "2b3c4d5e")
         assertEquals(listOf(Pareamento.Tv("Quarto", "192.168.1.60", fpA, "", "2b3c4d5e", "")), Tvs.lista(app))
         comTexto(a, "Quarto")
-        comTexto(a, s(R.string.cel_pareada_segura, "192.168.1.60"))
+        comTexto(a, s(R.string.cel_pareada_segura_curta))
         assertFalse(s(R.string.cel_na_rede) in todos(a))
     }
 

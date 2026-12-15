@@ -5,7 +5,9 @@
     <string name="cel_ler_qr">Načíst QR kód televize</string>
     <string name="cel_vazio">Zatím žádná televize. V televizi otevřete Nastavení › Domácnost a vzdálený přístup › Vzdálený přístup › Přihlásit se z telefonu, pak klepněte na tlačítko níže a namiřte kameru na kód.</string>
     <string name="cel_pareada_segura">%1$s · zabezpečené připojení</string>
+    <string name="cel_pareada_segura_curta">Spárováno · zabezpečené připojení</string>
     <string name="cel_pareada_http">%1$s · domácí síť</string>
+    <string name="cel_pareada_http_curta">Spárováno · domácí síť</string>
     <string name="cel_na_rede">Nalezeno v síti</string>
     <string name="cel_achada">%1$s · ještě nespárováno</string>
     <string name="cel_achada_explica">Pro zabezpečené připojení jednou načtěte QR kód: v televizi Nastavení › Domácnost a vzdálený přístup › Vzdálený přístup › Přihlásit se z telefonu. Nebo ji otevřete hned a přihlaste se PINem.</string>

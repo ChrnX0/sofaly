@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">Lire le code QR du téléviseur</string>
     <string name="cel_vazio">Aucun téléviseur pour l’instant. Sur le téléviseur, ouvrez Paramètres › Maison et accès à distance › Accès à distance › Se connecter avec le téléphone, puis touchez le bouton ci-dessous et visez le code avec l’appareil photo.</string>
     <string name="cel_pareada_segura">%1$s · connexion sécurisée</string>
+    <string name="cel_pareada_segura_curta">Associée · connexion sécurisée</string>
     <string name="cel_pareada_http">%1$s · réseau de la maison</string>
+    <string name="cel_pareada_http_curta">Associée · réseau de la maison</string>
     <string name="cel_na_rede">Trouvés sur le réseau</string>
     <string name="cel_achada">%1$s · pas encore associé</string>
     <string name="cel_achada_explica">Pour une connexion sécurisée, lisez le code QR une fois : sur le téléviseur, Paramètres › Maison et accès à distance › Accès à distance › Se connecter avec le téléphone. Ou ouvrez-le maintenant avec le code PIN.</string>

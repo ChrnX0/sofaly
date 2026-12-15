@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">Leer el código QR de la TV</string>
     <string name="cel_vazio">Todavía no hay ninguna TV. En la TV, abre Ajustes › Casa y acceso remoto › Acceso remoto › Iniciar sesión desde el teléfono; luego toca el botón de abajo y apunta la cámara al código.</string>
     <string name="cel_pareada_segura">%1$s · conexión segura</string>
+    <string name="cel_pareada_segura_curta">Vinculada · conexión segura</string>
     <string name="cel_pareada_http">%1$s · red de casa</string>
+    <string name="cel_pareada_http_curta">Vinculada · red de casa</string>
     <string name="cel_na_rede">Encontradas en la red</string>
     <string name="cel_achada">%1$s · aún sin vincular</string>
     <string name="cel_achada_explica">Para una conexión segura, lee el código QR una vez: en la TV, Ajustes › Casa y acceso remoto › Acceso remoto › Iniciar sesión desde el teléfono. O ábrela ahora y entra con el PIN.</string>

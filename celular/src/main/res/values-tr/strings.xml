@@ -6,7 +6,9 @@
     <string name="cel_ler_qr">TV\'nin QR kodunu okut</string>
     <string name="cel_vazio">Henüz TV yok. TV\'de Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › Telefondan oturum aç bölümünü açın, ardından aşağıdaki düğmeye dokunup kamerayı koda tutun.</string>
     <string name="cel_pareada_segura">%1$s · güvenli bağlantı</string>
+    <string name="cel_pareada_segura_curta">Eşleşti · güvenli bağlantı</string>
     <string name="cel_pareada_http">%1$s · ev ağı</string>
+    <string name="cel_pareada_http_curta">Eşleşti · ev ağı</string>
     <string name="cel_na_rede">Ağda bulunanlar</string>
     <string name="cel_achada">%1$s · henüz eşlenmedi</string>
     <string name="cel_achada_explica">Güvenli bağlantı için QR kodunu bir kez okutun: TV\'de Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › Telefondan oturum aç. Ya da şimdi açıp PIN ile girin.</string>
