@@ -3,7 +3,9 @@ package br.paulo.tvlauncher.home
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.atualizarPilulaAlarme
+import br.paulo.tvlauncher.atualizarPilulaComeca
 import br.paulo.tvlauncher.atualizarPilulaJogo
+import br.paulo.tvlauncher.atualizarPilulaVoltar
 import br.paulo.tvlauncher.atualizarPilulasCartoes
 import br.paulo.tvlauncher.recolherBarra
 
@@ -58,6 +60,8 @@ internal class HomeIslandTasks(private val a: MainActivity) {
                 if (diaDasPilulas != 0L) { a.atualizarPilulaJogo(); a.atualizarPilulaAlarme() }
                 diaDasPilulas = dia
             }
+            // IlhaCanal: a volta ao canal vence em 2 min e o "Começa em X min" muda a cada minuto.
+            a.atualizarPilulaVoltar(); a.atualizarPilulaComeca()
             a.filaApps.execute { runCatching { a.lerFontesIlha() }; a.ui.post { a.atualizarIlha() } }
             // Cartões (visto na Sala 19/11/2026): o serviço só era testado ao voltar à HOME, então com a TV parada na
             // tela inicial o "fora do ar" nunca aparecia. Aqui ele e a cotação seguem o próprio intervalo (5 min e 3 h).

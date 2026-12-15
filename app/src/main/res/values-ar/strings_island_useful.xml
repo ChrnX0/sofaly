@@ -10,4 +10,7 @@
     <string name="sh_em_min">بعد %1$d دقيقة</string>
     <string name="sh_chuva_as">مطر نحو %1$s</string>
     <string name="sh_chuva_para">يتوقف المطر نحو %1$s</string>
+    <string name="ilha_voltar_canal">العودة إلى %1$s</string>
+    <string name="ilha_voltar_canal_prog">العودة إلى %1$s · %2$s</string>
+    <string name="ilha_comeca">يبدأ خلال %1$d د · %2$s · %3$s</string>
 </resources>
