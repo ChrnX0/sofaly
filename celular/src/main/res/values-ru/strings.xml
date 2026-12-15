@@ -124,4 +124,19 @@
     <string name="cel_link_nao_abre">Не удалось открыть ссылку: на этом телефоне нет приложения, которое может её открыть.</string>
     <string name="cel_outra_tv">Другой телевизор или QR-код</string>
     <string name="cel_qr_link_pergunta">Подключить приложение к телевизору по адресу %1$s?</string>
+    <string name="cel_ctrl_mais">Ещё</string>
+    <string name="cel_ctrl_grupo_volume">Громкость</string>
+    <string name="cel_ctrl_grupo_midia">Воспроизведение</string>
+    <string name="cel_ctrl_grupo_canal">Канал</string>
+    <string name="cel_ctrl_canal_mais_fala">Следующий канал</string>
+    <string name="cel_ctrl_canal_menos_fala">Предыдущий канал</string>
+    <string name="cel_ctrl_grupo_entrada">Вход</string>
+    <string name="cel_ctrl_entrada">Сменить вход</string>
+    <string name="cel_ctrl_grupo_energia">Питание</string>
+    <string name="cel_ctrl_ao_vivo">В эфире</string>
+    <string name="cel_ctrl_faltam">Осталось %1$d мин</string>
+    <string name="cel_ctrl_pausar">Пауза</string>
+    <string name="cel_ctrl_continuar">Продолжить</string>
+    <string name="cel_ctrl_anterior">Назад</string>
+    <string name="cel_ctrl_proxima">Далее</string>
 </resources>

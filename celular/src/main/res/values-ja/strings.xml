@@ -124,4 +124,19 @@
     <string name="cel_link_nao_abre">このリンクを開けませんでした。このスマートフォンには開けるアプリがありません。</string>
     <string name="cel_outra_tv">別のテレビまたはQRコード</string>
     <string name="cel_qr_link_pergunta">このアプリを %1$s のテレビに接続しますか？</string>
+    <string name="cel_ctrl_mais">その他</string>
+    <string name="cel_ctrl_grupo_volume">音量</string>
+    <string name="cel_ctrl_grupo_midia">再生</string>
+    <string name="cel_ctrl_grupo_canal">チャンネル</string>
+    <string name="cel_ctrl_canal_mais_fala">次のチャンネル</string>
+    <string name="cel_ctrl_canal_menos_fala">前のチャンネル</string>
+    <string name="cel_ctrl_grupo_entrada">入力</string>
+    <string name="cel_ctrl_entrada">入力切替</string>
+    <string name="cel_ctrl_grupo_energia">電源</string>
+    <string name="cel_ctrl_ao_vivo">ライブ</string>
+    <string name="cel_ctrl_faltam">残り%1$d分</string>
+    <string name="cel_ctrl_pausar">一時停止</string>
+    <string name="cel_ctrl_continuar">再開</string>
+    <string name="cel_ctrl_anterior">前へ</string>
+    <string name="cel_ctrl_proxima">次へ</string>
 </resources>

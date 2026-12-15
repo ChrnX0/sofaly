@@ -122,4 +122,19 @@
     <string name="cel_link_nao_abre">Linkkiä ei voitu avata: mikään tämän puhelimen sovellus ei osaa avata sitä.</string>
     <string name="cel_outra_tv">Toinen TV tai QR-koodi</string>
     <string name="cel_qr_link_pergunta">Yhdistetäänkö sovellus televisioon osoitteessa %1$s?</string>
+    <string name="cel_ctrl_mais">Lisää</string>
+    <string name="cel_ctrl_grupo_volume">Äänenvoimakkuus</string>
+    <string name="cel_ctrl_grupo_midia">Toisto</string>
+    <string name="cel_ctrl_grupo_canal">Kanava</string>
+    <string name="cel_ctrl_canal_mais_fala">Seuraava kanava</string>
+    <string name="cel_ctrl_canal_menos_fala">Edellinen kanava</string>
+    <string name="cel_ctrl_grupo_entrada">Tulo</string>
+    <string name="cel_ctrl_entrada">Vaihda tuloa</string>
+    <string name="cel_ctrl_grupo_energia">Virta</string>
+    <string name="cel_ctrl_ao_vivo">Suora</string>
+    <string name="cel_ctrl_faltam">%1$d min jäljellä</string>
+    <string name="cel_ctrl_pausar">Tauko</string>
+    <string name="cel_ctrl_continuar">Jatka</string>
+    <string name="cel_ctrl_anterior">Edellinen</string>
+    <string name="cel_ctrl_proxima">Seuraava</string>
 </resources>

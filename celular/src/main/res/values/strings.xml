@@ -123,4 +123,19 @@
     <string name="cel_link_nao_abre">Could not open this link: no app on this phone can handle it.</string>
     <string name="cel_outra_tv">Other TV or QR code</string>
     <string name="cel_qr_link_pergunta">Connect this app to the TV at %1$s?</string>
+    <string name="cel_ctrl_mais">More</string>
+    <string name="cel_ctrl_grupo_volume">Volume</string>
+    <string name="cel_ctrl_grupo_midia">Playback</string>
+    <string name="cel_ctrl_grupo_canal">Channel</string>
+    <string name="cel_ctrl_canal_mais_fala">Next channel</string>
+    <string name="cel_ctrl_canal_menos_fala">Previous channel</string>
+    <string name="cel_ctrl_grupo_entrada">Input</string>
+    <string name="cel_ctrl_entrada">Switch input</string>
+    <string name="cel_ctrl_grupo_energia">Power</string>
+    <string name="cel_ctrl_ao_vivo">Live</string>
+    <string name="cel_ctrl_faltam">%1$d min left</string>
+    <string name="cel_ctrl_pausar">Pause</string>
+    <string name="cel_ctrl_continuar">Resume</string>
+    <string name="cel_ctrl_anterior">Previous</string>
+    <string name="cel_ctrl_proxima">Next</string>
 </resources>

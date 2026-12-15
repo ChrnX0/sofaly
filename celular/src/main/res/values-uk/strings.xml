@@ -122,4 +122,19 @@
     <string name="cel_link_nao_abre">Не вдалося відкрити посилання: на цьому телефоні немає застосунку, який може його відкрити.</string>
     <string name="cel_outra_tv">Інший телевізор або QR-код</string>
     <string name="cel_qr_link_pergunta">Підключити застосунок до телевізора за адресою %1$s?</string>
+    <string name="cel_ctrl_mais">Більше</string>
+    <string name="cel_ctrl_grupo_volume">Гучність</string>
+    <string name="cel_ctrl_grupo_midia">Відтворення</string>
+    <string name="cel_ctrl_grupo_canal">Канал</string>
+    <string name="cel_ctrl_canal_mais_fala">Наступний канал</string>
+    <string name="cel_ctrl_canal_menos_fala">Попередній канал</string>
+    <string name="cel_ctrl_grupo_entrada">Вхід</string>
+    <string name="cel_ctrl_entrada">Змінити вхід</string>
+    <string name="cel_ctrl_grupo_energia">Живлення</string>
+    <string name="cel_ctrl_ao_vivo">Наживо</string>
+    <string name="cel_ctrl_faltam">Залишилось %1$d хв</string>
+    <string name="cel_ctrl_pausar">Пауза</string>
+    <string name="cel_ctrl_continuar">Продовжити</string>
+    <string name="cel_ctrl_anterior">Назад</string>
+    <string name="cel_ctrl_proxima">Далі</string>
 </resources>

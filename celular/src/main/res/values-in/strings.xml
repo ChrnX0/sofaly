@@ -124,4 +124,19 @@
     <string name="cel_link_nao_abre">Tautan tidak bisa dibuka: tidak ada aplikasi di ponsel ini yang bisa membukanya.</string>
     <string name="cel_outra_tv">TV lain atau kode QR</string>
     <string name="cel_qr_link_pergunta">Hubungkan aplikasi ini ke TV di %1$s?</string>
+    <string name="cel_ctrl_mais">Lainnya</string>
+    <string name="cel_ctrl_grupo_volume">Volume</string>
+    <string name="cel_ctrl_grupo_midia">Pemutaran</string>
+    <string name="cel_ctrl_grupo_canal">Saluran</string>
+    <string name="cel_ctrl_canal_mais_fala">Saluran berikutnya</string>
+    <string name="cel_ctrl_canal_menos_fala">Saluran sebelumnya</string>
+    <string name="cel_ctrl_grupo_entrada">Input</string>
+    <string name="cel_ctrl_entrada">Ganti input</string>
+    <string name="cel_ctrl_grupo_energia">Daya</string>
+    <string name="cel_ctrl_ao_vivo">Langsung</string>
+    <string name="cel_ctrl_faltam">Sisa %1$d mnt</string>
+    <string name="cel_ctrl_pausar">Jeda</string>
+    <string name="cel_ctrl_continuar">Lanjutkan</string>
+    <string name="cel_ctrl_anterior">Sebelumnya</string>
+    <string name="cel_ctrl_proxima">Berikutnya</string>
 </resources>

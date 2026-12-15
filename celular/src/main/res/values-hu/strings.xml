@@ -122,4 +122,19 @@
     <string name="cel_link_nao_abre">A hivatkozást nem sikerült megnyitni: a telefon egyetlen alkalmazása sem tudja megnyitni.</string>
     <string name="cel_outra_tv">Másik tévé vagy QR-kód</string>
     <string name="cel_qr_link_pergunta">Összekapcsolja az alkalmazást a(z) %1$s címen lévő tévével?</string>
+    <string name="cel_ctrl_mais">Több</string>
+    <string name="cel_ctrl_grupo_volume">Hangerő</string>
+    <string name="cel_ctrl_grupo_midia">Lejátszás</string>
+    <string name="cel_ctrl_grupo_canal">Csatorna</string>
+    <string name="cel_ctrl_canal_mais_fala">Következő csatorna</string>
+    <string name="cel_ctrl_canal_menos_fala">Előző csatorna</string>
+    <string name="cel_ctrl_grupo_entrada">Bemenet</string>
+    <string name="cel_ctrl_entrada">Bemenet váltása</string>
+    <string name="cel_ctrl_grupo_energia">Be/ki</string>
+    <string name="cel_ctrl_ao_vivo">Élő</string>
+    <string name="cel_ctrl_faltam">Még %1$d perc</string>
+    <string name="cel_ctrl_pausar">Szünet</string>
+    <string name="cel_ctrl_continuar">Folytatás</string>
+    <string name="cel_ctrl_anterior">Előző</string>
+    <string name="cel_ctrl_proxima">Következő</string>
 </resources>

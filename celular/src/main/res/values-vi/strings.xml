@@ -122,4 +122,19 @@
     <string name="cel_link_nao_abre">Không mở được liên kết này: không có ứng dụng nào trên điện thoại này mở được.</string>
     <string name="cel_outra_tv">TV khác hoặc mã QR</string>
     <string name="cel_qr_link_pergunta">Kết nối ứng dụng này với TV tại %1$s?</string>
+    <string name="cel_ctrl_mais">Thêm</string>
+    <string name="cel_ctrl_grupo_volume">Âm lượng</string>
+    <string name="cel_ctrl_grupo_midia">Phát</string>
+    <string name="cel_ctrl_grupo_canal">Kênh</string>
+    <string name="cel_ctrl_canal_mais_fala">Kênh tiếp theo</string>
+    <string name="cel_ctrl_canal_menos_fala">Kênh trước</string>
+    <string name="cel_ctrl_grupo_entrada">Đầu vào</string>
+    <string name="cel_ctrl_entrada">Đổi đầu vào</string>
+    <string name="cel_ctrl_grupo_energia">Nguồn</string>
+    <string name="cel_ctrl_ao_vivo">Trực tiếp</string>
+    <string name="cel_ctrl_faltam">Còn %1$d phút</string>
+    <string name="cel_ctrl_pausar">Tạm dừng</string>
+    <string name="cel_ctrl_continuar">Tiếp tục</string>
+    <string name="cel_ctrl_anterior">Trước</string>
+    <string name="cel_ctrl_proxima">Tiếp</string>
 </resources>

@@ -151,6 +151,9 @@ class ControleActivity : Activity() {
             Visual.comoBotao(this)
         }
         addView(fora)
+        // Cartão "tocando agora" (proposta A): some quando a TV não diz o que toca.
+        cartaoTocando = montarCartao()
+        addView(cartaoTocando, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
         centro = FrameLayout(context).apply { minimumHeight = dp(224) }   // 3 filas de botões de 56 dp + folgas
         addView(centro, LinearLayout.LayoutParams(-1, 0, 1f))
         campo = EditText(context).apply {
@@ -164,18 +167,17 @@ class ControleActivity : Activity() {
             setOnEditorActionListener { _, _, _ -> mandarTexto(); true }
         }
         addView(campo, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
-        // Fila de baixo: os 3 botões que não cabem num gesto. ⏯ é o principal (o único preenchido), como na TV.
-        // Quatro botões numa fila: o recuo padrão (20 dp de cada lado) quebrava "Voltar" em duas linhas e cortava a
-        // segunda num celular de 411 dp (teste de telas do celular, 02/12/2026). Recuo menor e sempre uma linha só.
-        // Com letra grande ou tela estreita nem a letra mínima cabe em 1/4 da largura ("Voltar" quebrava a 320 dp com
-        // letra 200%): aí são duas filas de dois (caça 10/12/2026).
+        // Proposta A (vieses, 15/12/2026): como o app do Google TV, a fila principal fica com o que se usa toda hora
+        // (Voltar, Início, ⏯ e Mais) e as teclas raras (volume, «/», canal, entrada, ligar/dormir) vão para a folha "Mais",
+        // agrupadas (Gestalt: proximidade) e com Energia por último, longe do polegar (Fitts: o toque errado custa caro).
+        // Quatro botões numa fila: recuo pequeno e uma linha só; com letra grande ou tela estreita, duas filas de dois
+        // (teste de telas do celular, 02/12 e 10/12/2026).
         fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1; encolherAteCaber() } // isSingleLine NÃO: ele troca o minHeight de 56 dp por 1 linha
         val bVoltar = Visual.botao(context, getString(R.string.cel_ctrl_voltar), primario = false) { tecla("voltar") }.fila()
         val bInicio = Visual.botao(context, getString(R.string.cel_ctrl_inicio), primario = false) { tecla("inicio") }.fila()
-        // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11).
+        // Símbolos sem texto: o leitor de tela precisa do nome (revisor 26/11). \uFE0E pede a forma de texto, não emoji.
         val bPlay = Visual.botao(context, "⏯\uFE0E") { tecla("play") }.fila().apply { contentDescription = getString(R.string.cel_ctrl_play) }
-        val bTeclado = Visual.botao(context, "⌨\uFE0E", primario = false) { mostrarTeclado(!tecladoAberto) }.fila()
-            .apply { contentDescription = getString(R.string.cel_ctrl_digite) }
+        val bMais = Visual.botao(context, getString(R.string.cel_ctrl_mais), primario = false) { abrirMais() }.fila()
         fun filaDe(vararg bs: TextView) = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             bs.forEachIndexed { i, b ->
@@ -184,42 +186,15 @@ class ControleActivity : Activity() {
         }
         if (apertado) {
             addView(filaDe(bVoltar, bInicio), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
-            addView(filaDe(bPlay, bTeclado), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+            addView(filaDe(bPlay, bMais), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         } else {
-            addView(filaDe(bVoltar, bInicio, bPlay, bTeclado), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+            addView(filaDe(bVoltar, bInicio, bPlay, bMais), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         }
-        // Voltar e adiantar o vídeo (a TV já aceita; o painel web tem): quem assiste do sofá não acha o controle de verdade.
-        // « e », como no painel (passe de design 03/12/2026): ⏪/⏩ viravam emoji laranja, e o laranja é só da marca e da
-        // seleção. O \uFE0E pede a forma de texto (traço branco) do ⏯ e do ⌨, que alguns celulares pintam como emoji.
-        addView(LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            addView(Visual.botao(context, "«", primario = false) { tecla(ControleTeclas.RETROCEDER) }
-                .apply { contentDescription = getString(R.string.cel_ctrl_retroceder) }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) })
-            addView(Visual.botao(context, "»", primario = false) { tecla(ControleTeclas.AVANCAR) }
-                .apply { contentDescription = getString(R.string.cel_ctrl_avancar) }, LinearLayout.LayoutParams(0, -2, 1f))
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        addView(LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
-            // "Vol −" e "Vol +" são curtos para caber; o leitor de tela fala o nome inteiro, traduzido (o sinal − e a sigla "Vol" saíam iguais em todas as línguas).
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_vol_menos), primario = false) { tecla("volume-") }
-                .apply { contentDescription = getString(R.string.cel_ctrl_vol_menos_fala) }, lp())
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_mudo), primario = false) { tecla("mudo") }, lp())
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_vol_mais), primario = false) { tecla("volume+") }
-                .apply { contentDescription = getString(R.string.cel_ctrl_vol_mais_fala) }, LinearLayout.LayoutParams(0, -2, 1f))
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        // Ligar e dormir a TV (os dois rivais têm) e o botão que troca entre deslizar e setas (ControleModo).
-        addView(LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            fun lp() = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) }
-            // Uma linha e recuo curto, como a fila de 4 (teste de telas em alemão, 02/12/2026: "Einschalten" quebrava em
-            // "Einschalt/en" e a 2ª linha saía cortada no pé da tela).
-            fun TextView.fila() = apply { setPadding(dp(4), 0, dp(4), 0); maxLines = 1; encolherAteCaber() }
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_ligar), primario = false) { tecla(ControleTeclas.LIGAR) }.fila(), lp())
-            addView(Visual.botao(context, getString(R.string.cel_ctrl_dormir), primario = false) { tecla(ControleTeclas.DORMIR) }.fila(), lp())
-            botaoModo = Visual.botao(context, "", primario = false) { trocarModo() }.fila()
-            addView(botaoModo, LinearLayout.LayoutParams(0, -2, 1f))
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // Segunda fila: digitar na TV e trocar entre deslizar e setas (ControleModo).
+        val bTeclado = Visual.botao(context, "⌨\uFE0E", primario = false) { mostrarTeclado(!tecladoAberto) }.fila()
+            .apply { contentDescription = getString(R.string.cel_ctrl_digite) }
+        botaoModo = Visual.botao(context, "", primario = false) { trocarModo() }.fila()
+        addView(filaDe(bTeclado, botaoModo), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         // Transmitir o que toca para outra TV da casa (03/12/2026): uma linha só, igual ao painel web.
         addView(Visual.botao(context, getString(R.string.cel_cast_botao), primario = false) {
             startActivity(Intent(this@ControleActivity, TransmitirActivity::class.java).putExtra(TransmitirActivity.EXTRA_CHAVE, Pareamento.chave(tv)))
@@ -230,6 +205,193 @@ class ControleActivity : Activity() {
             startActivity(Intent(this@ControleActivity, TvsActivity::class.java))
         }.apply { maxLines = 1; setPadding(dp(4), 0, dp(4), 0); encolherAteCaber() }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         mostrarModo()   // por último: precisa do botaoModo já criado
+    }
+
+    // ---- Cartão "tocando agora" (proposta A, vieses 15/12/2026) ----
+    // Como o app do Google TV: o que a TV toca fica no topo (capa, título, barra), com os 3 botões que se usam vendo algo.
+    // Porquê: o celular mandava teclas às cegas; quem pausa quer ver o QUE pausou e quanto falta (carga cognitiva menor).
+    // Liga-se ao resto: os dados vêm de GET /api/extras/tocando (a mesma sessão de mídia da ilha e do descanso na TV).
+    private lateinit var cartaoTocando: LinearLayout
+    private lateinit var capa: android.widget.ImageView
+    private lateinit var tituloTocando: TextView
+    private lateinit var detalheTocando: TextView
+    private lateinit var barraTocando: android.widget.ProgressBar
+    private lateinit var tempoTocando: TextView
+    private lateinit var bAlternar: TextView
+    /** Capa já mostrada (ou pedida): só baixa de novo quando o que toca muda. */
+    private var capaDe: String? = null
+    /** Conta as voltas da pergunta de 2 s: o "tocando" vai em voltas alternadas (4 s), para não dobrar o tráfego. */
+    private var volta = 0
+
+    private fun montarCartao(): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        background = Visual.cartao(context)
+        setPadding(dp(12), dp(12), dp(12), dp(12))
+        visibility = View.GONE
+        val topo = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        capa = android.widget.ImageView(context).apply {
+            scaleType = android.widget.ImageView.ScaleType.CENTER_CROP; visibility = View.GONE
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // decorativa: o título já diz o que toca
+            clipToOutline = true
+            outlineProvider = object : android.view.ViewOutlineProvider() {
+                override fun getOutline(v: View, o: android.graphics.Outline) { o.setRoundRect(0, 0, v.width, v.height, dp(8).toFloat()) }
+            }
+        }
+        topo.addView(capa, LinearLayout.LayoutParams(dp(56), dp(56)).apply { marginEnd = dp(12) })
+        val textos = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+        tituloTocando = Visual.texto(context, "", 17f, Visual.TEXTO, negrito = true).apply {
+            maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
+        }
+        detalheTocando = Visual.texto(context, "", 14f, Visual.TEXTO_2).apply {
+            maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
+        }
+        textos.addView(tituloTocando); textos.addView(detalheTocando)
+        topo.addView(textos, LinearLayout.LayoutParams(0, -2, 1f))
+        addView(topo)
+        barraTocando = android.widget.ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = 1000; isIndeterminate = false
+            progressTintList = android.content.res.ColorStateList.valueOf(Visual.TEXTO)
+            progressBackgroundTintList = android.content.res.ColorStateList.valueOf(Visual.TEXTO_2)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // o texto ao lado ("Faltam 12 min") fala por ela
+        }
+        addView(barraTocando, LinearLayout.LayoutParams(-1, dp(4)).apply { topMargin = dp(12) })
+        tempoTocando = Visual.texto(context, "", 14f, Visual.TEXTO_2).apply { setPadding(0, dp(4), 0, 0) }
+        addView(tempoTocando)
+        // Os botões do cartão no fundo da tela (não na cor do cartão), senão somem sobre ele.
+        fun TextView.noCartao() = apply {
+            setPadding(dp(4), 0, dp(4), 0); maxLines = 1
+            (background as? android.graphics.drawable.GradientDrawable)?.setColor(Visual.FUNDO)
+        }
+        val bAnterior = Visual.botao(context, "⏮\uFE0E", primario = false) { acaoDoCartao(NowPlayingCard.Companion.Button.PREVIOUS) }
+            .noCartao().apply { contentDescription = getString(R.string.cel_ctrl_anterior) }
+        bAlternar = Visual.botao(context, "⏯\uFE0E", primario = false) { acaoDoCartao(NowPlayingCard.Companion.Button.TOGGLE) }
+            .noCartao()
+        val bProxima = Visual.botao(context, "⏭\uFE0E", primario = false) { acaoDoCartao(NowPlayingCard.Companion.Button.NEXT) }
+            .noCartao().apply { contentDescription = getString(R.string.cel_ctrl_proxima) }
+        addView(LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            listOf(bAnterior, bAlternar, bProxima).forEachIndexed { i, b ->
+                addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i < 2) marginEnd = dp(8) })
+            }
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+    }
+
+    /** Mostra (ou esconde, com null) o que a TV toca. Só mexe na capa quando o que toca mudou. */
+    private fun mostrarCartao(c: NowPlayingCard?) {
+        if (c == null) { cartaoTocando.visibility = View.GONE; capaDe = null; capa.visibility = View.GONE; return }
+        cartaoTocando.visibility = View.VISIBLE
+        tituloTocando.text = c.title
+        detalheTocando.text = c.artist.ifEmpty { c.app }
+        detalheTocando.visibility = if (detalheTocando.text.isEmpty()) View.GONE else View.VISIBLE
+        val fr = c.fraction
+        barraTocando.visibility = if (fr == null) View.GONE else View.VISIBLE
+        if (fr != null) barraTocando.progress = (fr * 1000).toInt()
+        val falta = c.minutesLeft
+        tempoTocando.text = when {
+            c.live -> getString(R.string.cel_ctrl_ao_vivo)
+            falta != null -> getString(R.string.cel_ctrl_faltam, falta)
+            else -> ""
+        }
+        tempoTocando.visibility = if (tempoTocando.text.isEmpty()) View.GONE else View.VISIBLE
+        // O nome diz o que o toque FAZ agora (pausar ou continuar), não o símbolo: a pessoa sabe o estado sem olhar a TV.
+        bAlternar.contentDescription = getString(if (c.playing) R.string.cel_ctrl_pausar else R.string.cel_ctrl_continuar)
+        bAlternar.text = if (c.playing) "⏸\uFE0E" else "▶\uFE0E"
+        if (c.coverKey != capaDe) {
+            capaDe = c.coverKey
+            capa.visibility = View.GONE
+            if (c.hasCover) {
+                val minha = rodada
+                val chave = c.coverKey
+                ApiTv.emSegundoPlano {
+                    val bytes = ApiTv.capa(tv)
+                    // Capa de no máximo 512 KB (ApiTv.CAPA_MAX); decodificada já reduzida para 2x o tamanho do quadro.
+                    val bmp = bytes?.let { b ->
+                        val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                        android.graphics.BitmapFactory.decodeByteArray(b, 0, b.size, o)
+                        var amostra = 1
+                        while (o.outWidth / (amostra * 2) >= dp(112) && o.outHeight / (amostra * 2) >= dp(112)) amostra *= 2
+                        android.graphics.BitmapFactory.decodeByteArray(b, 0, b.size,
+                            android.graphics.BitmapFactory.Options().apply { inSampleSize = amostra })
+                    }
+                    ui.post {
+                        if (isFinishing || minha != rodada || capaDe != chave || bmp == null) return@post
+                        capa.setImageBitmap(bmp); capa.visibility = View.VISIBLE
+                    }
+                }
+            }
+        }
+    }
+
+    /** Botão do cartão: a ação de mídia da TV; se ela não souber agir (fora de casa, TV antiga, sem sessão), a tecla. */
+    private fun acaoDoCartao(b: NowPlayingCard.Companion.Button) {
+        window.decorView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+        ApiTv.emOrdem {
+            val r = ApiTv.tocandoAcao(tv, b.action)
+            if (NowPlayingCard.fallbackToKey(r.codigo)) {
+                val t = ApiTv.tecla(tv, b.key)
+                ui.post { tratar(t.codigo) }
+            } else ui.post { tratar(r.codigo) }
+        }
+    }
+
+    // ---- Folha "Mais" (proposta A) ----
+    /** Aberta em onDestroy é fechada: a recriação da tela (tema claro/escuro) a deixava vazar, como a do PIN. */
+    private var janelaMais: android.app.Dialog? = null
+
+    /**
+     * As teclas raras, agrupadas (Gestalt: proximidade + título por grupo) em vez de 4 filas soltas na tela principal.
+     * Ordem: o que se usa mais em cima; Energia por último, no pé da folha e longe do polegar (Fitts: dormir a TV sem
+     * querer custa caro). Cada tecla é a mesma do painel web e da TV (PainelControle.TECLAS, ControleModoTest).
+     */
+    private fun abrirMais() {
+        janelaMais?.dismiss()
+        val d = android.app.Dialog(this)
+        val corpo = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(24), dp(20), dp(24), dp(20))
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(DesignTokens.RADIUS_MEDIUM).toFloat(); setColor(Visual.FUNDO)
+            }
+        }
+        fun grupo(titulo: Int, vararg botoes: TextView) {
+            corpo.addView(Visual.texto(this, getString(titulo), 15f, Visual.TEXTO_2, cabecalho = true).apply {
+                setPadding(0, if (corpo.childCount == 0) 0 else dp(16), 0, dp(8))
+            })
+            corpo.addView(LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                botoes.forEachIndexed { i, b ->
+                    b.setPadding(dp(4), 0, dp(4), 0); b.maxLines = 1; b.encolherAteCaber()
+                    addView(b, LinearLayout.LayoutParams(0, -2, 1f).apply { if (i < botoes.size - 1) marginEnd = dp(8) })
+                }
+            })
+        }
+        fun b(texto: String, nome: String, fala: Int? = null) =
+            Visual.botao(this, texto, primario = false) { tecla(nome) }.apply { if (fala != null) contentDescription = getString(fala) }
+        grupo(R.string.cel_ctrl_grupo_volume,
+            b(getString(R.string.cel_ctrl_vol_menos), "volume-", R.string.cel_ctrl_vol_menos_fala),
+            b(getString(R.string.cel_ctrl_mudo), "mudo"),
+            b(getString(R.string.cel_ctrl_vol_mais), "volume+", R.string.cel_ctrl_vol_mais_fala))
+        grupo(R.string.cel_ctrl_grupo_midia,
+            b("«", ControleTeclas.RETROCEDER, R.string.cel_ctrl_retroceder),
+            b("»", ControleTeclas.AVANCAR, R.string.cel_ctrl_avancar))
+        grupo(R.string.cel_ctrl_grupo_canal,
+            b("−", ControleTeclas.CANAL_MENOS, R.string.cel_ctrl_canal_menos_fala),
+            b("+", ControleTeclas.CANAL_MAIS, R.string.cel_ctrl_canal_mais_fala))
+        grupo(R.string.cel_ctrl_grupo_entrada, b(getString(R.string.cel_ctrl_entrada), ControleTeclas.ENTRADA))
+        grupo(R.string.cel_ctrl_grupo_energia,
+            b(getString(R.string.cel_ctrl_ligar), ControleTeclas.LIGAR),
+            b(getString(R.string.cel_ctrl_dormir), ControleTeclas.DORMIR))
+        corpo.addView(Visual.botao(this, getString(R.string.cel_enviar_fechar)) { d.dismiss() },
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
+        // Com letra grande do sistema a folha passa da altura da tela: ela rola.
+        d.setContentView(android.widget.ScrollView(this).apply { addView(corpo) })
+        d.window?.let { w ->
+            w.setBackgroundDrawableResource(android.R.color.transparent)
+            w.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), android.view.WindowManager.LayoutParams.WRAP_CONTENT)
+        }
+        d.setOnDismissListener { if (janelaMais === d) janelaMais = null }
+        janelaMais = d
+        d.show()
     }
 
     private lateinit var centro: FrameLayout
@@ -418,6 +580,9 @@ class ControleActivity : Activity() {
                 val voltou = semSessao && ApiTv.reentrar(tv)
                 if (r.codigo == 200) r.json?.optString("aparelho")?.let { Tvs.renomear(applicationContext, tv, it) }   // caça 27/11
                 if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optString("visual"))   // tema da TV (28/11/2026)
+                // "Tocando agora" a cada 2ª volta (4 s); fora de casa a rota não passa pelo relay e o cartão some.
+                val perguntaTocando = r.codigo == 200 && volta++ % 2 == 0
+                val tocando = if (perguntaTocando) ApiTv.tocando(tv).let { t -> if (t.codigo == 200) NowPlayingCard.from(t.json) else null } else null
                 ui.post {
                     if (isFinishing || !ativo || minha != rodada) return@post
                     if (semSessao && !voltou) { entrarPrimeiro(); return@post }
@@ -429,6 +594,7 @@ class ControleActivity : Activity() {
                     if (pede && !pediaAntes) { window.decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); mostrarTeclado(true) }
                     if (!pede && pediaAntes && campo.text.isEmpty()) mostrarTeclado(false)
                     pediaAntes = pede
+                    if (perguntaTocando || r.codigo != 200) mostrarCartao(tocando)
                     ui.postDelayed(this, PERGUNTAR_MS)
                 }
             }
@@ -457,5 +623,5 @@ class ControleActivity : Activity() {
         estado.putBoolean(TECLADO_ABERTO, tecladoAberto)
     }
 
-    override fun onDestroy() { ui.removeCallbacksAndMessages(null); janelaFora?.dismiss(); janelaFora = null; super.onDestroy() }
+    override fun onDestroy() { ui.removeCallbacksAndMessages(null); janelaFora?.dismiss(); janelaFora = null; janelaMais?.dismiss(); janelaMais = null; super.onDestroy() }
 }

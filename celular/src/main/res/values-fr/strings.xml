@@ -124,4 +124,19 @@
     <string name="cel_link_nao_abre">Impossible d\'ouvrir ce lien : aucune application de ce téléphone ne sait l\'ouvrir.</string>
     <string name="cel_outra_tv">Autre TV ou code QR</string>
     <string name="cel_qr_link_pergunta">Connecter cette appli à la TV à l\'adresse %1$s ?</string>
+    <string name="cel_ctrl_mais">Plus</string>
+    <string name="cel_ctrl_grupo_volume">Volume</string>
+    <string name="cel_ctrl_grupo_midia">Lecture</string>
+    <string name="cel_ctrl_grupo_canal">Chaîne</string>
+    <string name="cel_ctrl_canal_mais_fala">Chaîne suivante</string>
+    <string name="cel_ctrl_canal_menos_fala">Chaîne précédente</string>
+    <string name="cel_ctrl_grupo_entrada">Entrée</string>
+    <string name="cel_ctrl_entrada">Changer d’entrée</string>
+    <string name="cel_ctrl_grupo_energia">Alimentation</string>
+    <string name="cel_ctrl_ao_vivo">En direct</string>
+    <string name="cel_ctrl_faltam">Encore %1$d min</string>
+    <string name="cel_ctrl_pausar">Pause</string>
+    <string name="cel_ctrl_continuar">Reprendre</string>
+    <string name="cel_ctrl_anterior">Précédent</string>
+    <string name="cel_ctrl_proxima">Suivant</string>
 </resources>
