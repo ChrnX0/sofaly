@@ -43,13 +43,21 @@ jobs:
           if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+$'; then echo "::error::tag inválida: use v<versionCode>"; exit 1; fi
           PRE=$(gh release view "$TAG" --repo "$DESTINO" --json isPrerelease --jq .isPrerelease)
           if [ "$PRE" != "true" ]; then echo "::error::$TAG não é pré-lançamento (já é de todos?)"; exit 1; fi
+          # Só "ainda não existe Release de todos" deixa a conferência vazia. Qualquer outra falha (rede, limite da API,
+          # permissão) parava de proteger o "latest" em silêncio quando era engolida por `|| true` (15/12/2026).
+          release_de_todos() {
+            local saida
+            if saida=$(gh release view --repo "$DESTINO" --json tagName --jq .tagName 2>&1); then printf '%s' "$saida"
+            elif printf '%s' "$saida" | grep -qi 'release not found'; then return 0
+            else echo "::error::não consegui ler o Release de todos: $saida" >&2; return 1; fi
+          }
           # Promover um teste mais velho que o Release de todos faria o "latest" andar para trás.
-          ATUAL=$(gh release view --repo "$DESTINO" --json tagName --jq .tagName 2>/dev/null || true)
+          ATUAL=$(release_de_todos) || exit 1
           if printf '%s' "$ATUAL" | grep -Eq '^v[0-9]+$' && [ "${TAG#v}" -le "${ATUAL#v}" ]; then
             echo "::error::$TAG é mais antigo que o Release de todos ($ATUAL)"; exit 1; fi
           # Confere de novo logo antes de editar: um Release de todos que saiu depois da leitura acima (fora da fila,
           # ex.: criado à mão) não pode ser empurrado para trás.
-          ATUAL=$(gh release view --repo "$DESTINO" --json tagName --jq .tagName 2>/dev/null || true)
+          ATUAL=$(release_de_todos) || exit 1
           if printf '%s' "$ATUAL" | grep -Eq '^v[0-9]+$' && [ "${TAG#v}" -le "${ATUAL#v}" ]; then
             echo "::error::$TAG é mais antigo que o Release de todos ($ATUAL), publicado agora"; exit 1; fi
           gh release edit "$TAG" --repo "$DESTINO" --prerelease=false --latest
