@@ -169,6 +169,7 @@
     <string name="qr_entrou">Ponsel sudah masuk ke panel.</string>
     <string name="qr_venceu">Kode kedaluwarsa (berlaku 2 mnt).\nTekan \"%1$s\" untuk menampilkan kode baru.</string>
     <string name="qr_instrucoes">Arahkan kamera ponsel ke kode di sebelah ini. Ponsel membuka panel dan masuk, tanpa PIN.\n\nPonsel harus berada di Wi-Fi rumah. Kode hanya berlaku sekali, selama %1$s lagi.\nMemasang, mencopot, dan memulihkan cadangan tetap meminta PIN.</string>
+    <string name="qr_destino">Ponsel langsung terbuka di: “%1$s”.</string>
     <string name="cc_dica_conta">Di ponsel, ketuk \"Masuk dengan Google\" dan gunakan %1$s (akun TV ini).</string>
     <string name="cc_pin">Pertama, PIN</string>
     <string name="cc_pin_det">Atur PIN di Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Panel browser.\nItulah yang Anda ketik saat Claude meminta masuk ke TV.</string>

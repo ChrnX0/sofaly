@@ -193,6 +193,7 @@
     <string name="qr_entrou">Telefonen loggede ind på panelet.</string>
     <string name="qr_venceu">Koden er udløbet (den varer 2 min).\nTryk på \"%1$s\" for at vise en ny.</string>
     <string name="qr_instrucoes">Ret telefonens kamera mod koden ved siden af. Telefonen åbner panelet og logger ind, ingen PIN-kode nødvendig.\n\nTelefonen skal være på hjemmets wifi. Koden virker kun én gang, i %1$s mere.\nInstallation, afinstallation og gendannelse af en sikkerhedskopi beder stadig om PIN-koden.</string>
+    <string name="qr_destino">Telefonen åbner direkte på: “%1$s”.</string>
     <string name="cc_dica_conta">På telefonen, tryk på \"Log ind med Google\", og brug %1$s (dette tv\'s konto).</string>
     <string name="cc_pin">Først en PIN-kode</string>
     <string name="cc_pin_det">Angiv PIN-koden i Indstillinger › Hjem og fjernadgang › Fjernadgang › Browserpanel.\nDet er den, du skriver, når Claude beder om at logge ind på tv\'et.</string>
