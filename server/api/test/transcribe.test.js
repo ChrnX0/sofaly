@@ -89,3 +89,11 @@ test('AI Gateway: só vai o 3º argumento quando AI_GATEWAY_ID existe', async ()
   await handleTranscribe('transcribe', new Request(url, { method: 'POST', body: 'SUQzBAAA' }), url, env, { ip: '1' });
   assert.deepEqual(vistos, [{ gateway: { id: 'sofaly' } }]);
 });
+
+test('parseSummary: formato OpenAI (choices[0].message.content), string ou objeto', () => {
+  const j = '{"summary":"Fala de  vacinas.","ads":[[10,40]]}';
+  assert.deepEqual(parseSummary({ choices: [{ message: { content: j } }] }), { summary: 'Fala de vacinas.', ads: [[10, 40]] });
+  assert.deepEqual(parseSummary({ choices: [{ message: { content: { summary: 'Oi', ads: [] } } }] }), { summary: 'Oi', ads: [] });
+  // sem content, cai em response
+  assert.equal(parseSummary({ choices: [{ message: { content: null } }], response: { summary: 'X', ads: [] } }).summary, 'X');
+});
