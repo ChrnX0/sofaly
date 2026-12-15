@@ -116,7 +116,10 @@ export async function handleTranscribe(kind, req, url, env, { ip, take = async (
   if (!(await take(kind))) return reply({ error: 'quota' }, 429);
   try {
     const res = await env.AI.run(LLM, { messages: summaryPrompt(String(body.title ?? '').slice(0, 200), text, lang || 'en'), max_tokens: 500 });
-    return reply(parseSummary(res));
+    const out = parseSummary(res);
+    // Diagnóstico (Observability): forma real da resposta da IA; sem texto de podcast nem do resumo, só tipos e tamanhos.
+    console.log(JSON.stringify({ ev: 'summary_ai', rawType: typeof res, responseType: res?.response === null ? 'null' : typeof res?.response, keys: res && typeof res === 'object' ? Object.keys(res).slice(0, 8) : [], emptySummary: !out.summary }));
+    return reply(out);
   } catch (e) {
     return quotaError(e) ? reply({ error: 'quota' }, 429) : reply({ error: 'failed' }, 502);
   }
