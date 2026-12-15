@@ -388,6 +388,75 @@ class VozFocoChaveTest {
         assertEquals("5 tentativas e para", 5, abertos.size)
     }
 
+    /** Leva o motor a desistir: 5 aberturas com erro seguidas. Devolve quantos motores foram abertos. */
+    private fun desistirDoMotor(): Int {
+        val abertos = HashSet<TextToSpeech>()
+        repeat(7) {
+            val t = ShadowTextToSpeech.getLastTextToSpeechInstance()
+            if (abertos.add(t)) shadowOf(t).onInitListener.onInit(TextToSpeech.ERROR)
+            esperar(2_100)
+        }
+        return abertos.size
+    }
+
+    /**
+     * Depois da 5ª falha a voz não fica muda até religar a leitura: o próximo pedido de fala abre o motor de novo, e o
+     * motivo da falha fica registrado (15/12/2026).
+     */
+    @Test fun depoisDeDesistirOProximoFocoAbreOMotorDeNovo() {
+        val (_, um, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        assertEquals(5, desistirDoMotor())
+        assertNotNull("o motivo da falha fica registrado", VozFoco.motivoUltimaFalha)
+        val desistiu = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        um.requestFocus(); esperar(500)
+        assertNotSame("o próximo foco abre outro motor", desistiu, ShadowTextToSpeech.getLastTextToSpeechInstance())
+        assertEquals("e fala o que pediu", "Rádio", abrirMotor().lastSpokenText)
+        assertNull("motor aberto limpa o motivo", VozFoco.motivoUltimaFalha)
+    }
+
+    /** Depois de desistir, a tela acender (TV saindo do descanso) abre o motor de novo, sem esperar uma fala. */
+    @Test fun depoisDeDesistirATelaAcenderAbreOMotorDeNovo() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        val (_, _, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        assertEquals(5, desistirDoMotor())
+        val desistiu = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        app.sendBroadcast(android.content.Intent(android.content.Intent.ACTION_SCREEN_ON)); esperar(100)
+        assertNotSame("tela acesa abre outro motor", desistiu, ShadowTextToSpeech.getLastTextToSpeechInstance())
+    }
+
+    /** Depois de desistir, o app de voz ser atualizado (ou instalado) abre o motor de novo. */
+    @Test fun depoisDeDesistirOMotorAtualizadoAbreDeNovo() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        val (_, _, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        assertEquals(5, desistirDoMotor())
+        val desistiu = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        app.sendBroadcast(android.content.Intent(android.content.Intent.ACTION_PACKAGE_REPLACED,
+            android.net.Uri.parse("package:com.google.android.tts"))); esperar(100)
+        assertNotSame("motor atualizado abre outro motor", desistiu, ShadowTextToSpeech.getLastTextToSpeechInstance())
+        // Uma fila de atualizações não vira laço: outra instalação logo depois não abre mais um motor.
+        val reaberto = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        shadowOf(reaberto).onInitListener.onInit(TextToSpeech.ERROR); esperar(100)
+        val depois = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        app.sendBroadcast(android.content.Intent(android.content.Intent.ACTION_PACKAGE_ADDED,
+            android.net.Uri.parse("package:com.exemplo.outro"))); esperar(100)
+        assertSame("no máximo 1 volta por minuto por instalação", depois, ShadowTextToSpeech.getLastTextToSpeechInstance())
+    }
+
+    /** A volta só existe com a leitura ligada: com a chave desligada, tela acesa não abre motor nenhum. */
+    @Test fun comALeituraDesligadaATelaAcesaNaoAbreMotor() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        val (_, _, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        desistirDoMotor()
+        Extras.definir(app, Extras.Chave.LER_FOCO, false); esperar(10)
+        val antes = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        app.sendBroadcast(android.content.Intent(android.content.Intent.ACTION_SCREEN_ON)); esperar(2_500)
+        assertSame(antes, ShadowTextToSpeech.getLastTextToSpeechInstance())
+    }
+
     /**
      * A gravação que a lista conhece sumiu do disco (o sistema limpa o cache quando falta espaço): antes a frase se
      * perdia em silêncio, porque já tinha saído da fila do motor, e a mesma frase falhava de novo a cada vez. Agora a

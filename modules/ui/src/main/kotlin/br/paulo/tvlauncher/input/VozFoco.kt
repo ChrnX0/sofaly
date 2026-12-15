@@ -1,11 +1,15 @@
 package br.paulo.tvlauncher.input
 
 import android.app.Activity
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaPlayer
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -81,6 +85,13 @@ object VozFoco {
     // ligação). Até [ABRIR_TENTATIVAS] tentativas, uma a cada [ABRIR_DEPOIS_MS]; zera quando um motor abre.
     private var falhasAbrir = 0
     private const val ABRIR_TENTATIVAS = 5
+    // Depois das tentativas a fala não fica muda à espera de alguém religar a chave: o próximo pedido de fala abre o
+    // motor de novo ([falar]), e também a tela acender e o app do motor ser instalado ou atualizado ([ouvirVolta]).
+    private var ouvinteVolta: BroadcastReceiver? = null
+    private var voltaPorPacoteEm = 0L
+    /** Para os testes e o log: por que o motor não abriu da última vez (null = abriu ou nunca falhou). */
+    @Volatile var motivoUltimaFalha: String? = null
+        private set
     // A última frase pedida por quem usa (foco, cruz, chave) e quando: ver [REPETIDA_MS].
     private var ultimaFrase: String? = null
     private var ultimaFraseEm = 0L
@@ -228,14 +239,19 @@ object VozFoco {
             if (s != TextToSpeech.SUCCESS) {
                 // Antes isto só voltava: o motor que não abriu ficava em [voz], [falar] nunca abria outro (voz != null) e a
                 // leitura ficava muda até desligar e ligar a chave ou reiniciar o launcher. Agora solta e tenta de novo.
+                val motivo = motivoDaFalha(nova, s)
                 runCatching { nova.shutdown() }
                 voz = null; pronta = false; aquecida = false; aquecerPedido = false
                 falhasAbrir++
-                Log.w(TAG, "motor de voz não abriu ($s), tentativa $falhasAbrir de $ABRIR_TENTATIVAS")
+                motivoUltimaFalha = motivo
+                Log.w(TAG, "motor de voz não abriu ($motivo), tentativa $falhasAbrir de $ABRIR_TENTATIVAS" +
+                    if (falhasAbrir < ABRIR_TENTATIVAS) "" else "; volta no próximo pedido de fala, ao acender a tela ou ao atualizar o motor")
+                ouvirVolta(ctx)
                 if (falhasAbrir < ABRIR_TENTATIVAS) agendarLigar()
                 return@TextToSpeech
             }
             falhasAbrir = 0
+            motivoUltimaFalha = null
             // Voz de acessibilidade (como a do TalkBack), não música: com o padrão (STREAM_MUSIC) a leitura do foco
             // contava como "outro app tocou" para o OuvirServico, que parava de vez a rádio ou o podcast pausado (r27 listen-3).
             runCatching { nova.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
@@ -248,6 +264,64 @@ object VozFoco {
             if (f != null) { naFila = null; naFilaCurta = null; falar(f, k) } else if (pronta) aquecer(nova, ctx)
         }
         voz = nova
+    }
+
+    /** O que dá para saber do erro: o onInit só diz ERROR, então junta qual é o motor padrão e quais estão instalados. */
+    private fun motivoDaFalha(tts: TextToSpeech, s: Int): String {
+        val padrao = runCatching { tts.defaultEngine }.getOrNull()
+        val instalados = runCatching { tts.engines.map { it.name } }.getOrDefault(emptyList())
+        return when {
+            instalados.isEmpty() -> "status $s, nenhum motor de voz instalado"
+            padrao != null && padrao !in instalados -> "status $s, motor padrão $padrao não está instalado (há ${instalados.joinToString()})"
+            else -> "status $s, motor ${padrao ?: "?"} não respondeu"
+        }
+    }
+
+    /**
+     * Ouve a tela acender e a instalação ou atualização de app (o motor de voz é um app: a Play atualiza o Google TTS e
+     * no boot ele pode ainda não aceitar a ligação). Só é posto depois de uma falha, para não pesar no boot normal. Na
+     * volta zera as tentativas e abre o motor; se o app atualizado é o do motor em uso, abre um novo (o antigo perdeu a
+     * ligação e só se notaria na próxima fala que falhasse).
+     */
+    private fun ouvirVolta(c: Context) {
+        if (ouvinteVolta != null) return
+        val app = c.applicationContext
+        val r = object : BroadcastReceiver() {
+            override fun onReceive(ctx: Context, i: Intent) {
+                if (!Extras.ligado(app, Extras.Chave.LER_FOCO)) return
+                val pacote = i.data?.schemeSpecificPart
+                if (i.action != Intent.ACTION_SCREEN_ON) {
+                    val emUso = voz?.let { v -> runCatching { v.defaultEngine }.getOrNull() }
+                    if (voz != null && pacote != null && pacote == emUso) {
+                        Log.i(TAG, "motor de voz $pacote atualizado: abrindo de novo")
+                        runCatching { voz?.shutdown() }
+                        voz = null; pronta = false; aquecida = false; aquecerPedido = false
+                    }
+                }
+                if (voz != null) return
+                // Instalação de app qualquer também chega aqui (não dá para saber sem QUERY_ALL_PACKAGES se é motor
+                // de voz): no máximo 1 volta por minuto por esse caminho, para uma fila de atualizações não virar laço.
+                val agora = SystemClock.elapsedRealtime()
+                if (i.action != Intent.ACTION_SCREEN_ON) {
+                    if (voltaPorPacoteEm != 0L && agora - voltaPorPacoteEm < 60_000) return
+                    voltaPorPacoteEm = agora
+                }
+                Log.i(TAG, "abrindo o motor de voz de novo (${if (i.action == Intent.ACTION_SCREEN_ON) "tela acendeu" else "app $pacote instalado ou atualizado"})")
+                falhasAbrir = 0
+                ligar(app)
+            }
+        }
+        val telaAcesa = IntentFilter(Intent.ACTION_SCREEN_ON)
+        val pacotes = IntentFilter().apply {
+            addAction(Intent.ACTION_PACKAGE_ADDED); addAction(Intent.ACTION_PACKAGE_REPLACED); addAction(Intent.ACTION_PACKAGE_CHANGED)
+            addDataScheme("package")
+        }
+        runCatching {
+            for (f in listOf(telaAcesa, pacotes)) {
+                if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(r, f, Context.RECEIVER_NOT_EXPORTED) else app.registerReceiver(r, f)
+            }
+            ouvinteVolta = r
+        }.onFailure { Log.w(TAG, "não deu para ouvir a volta do motor de voz", it) }
     }
 
     /**
@@ -533,6 +607,9 @@ object VozFoco {
         cancelarAbertura()
         ultimaReligada = 0L
         falhasAbrir = 0
+        motivoUltimaFalha = null
+        ouvinteVolta?.let { o -> app?.let { runCatching { it.unregisterReceiver(o) } } }
+        ouvinteVolta = null; voltaPorPacoteEm = 0L
         ultimaFrase = null; ultimaFraseEm = 0L
         pararClipe()
         voz?.shutdown(); voz = null; pronta = false; aquecida = false; aquecerPedido = false
