@@ -227,7 +227,7 @@ Formato de cada área: **porquê / para quê**, **como** (arquivos-chave), **dad
 - **Porquê / para quê:** a TV como despertador e relógio da casa (alarme à prova de falha, hora de dormir, lembretes
   da grade, aniversários, agenda), e rotinas por horário.
 - **Como:** `Despertador`, `AlarmeGarantia`, `NoiteRegras`, `Agenda`, `HoraDormirTv` (`system/alarm`); `AutoDesligar`,
-  `SonoSuave` (`ui/alarm`); `Lembretes` (`media/alarm`); `Rotinas`, `Gatilhos`, `LembretesTv` (raiz de `system`).
+  `SonoSuave` (`ui/alarm`; a película de tela cheia dele e do Filtro noturno é a `ScreenFilm`, raiz de `ui`); `Lembretes` (`media/alarm`); `Rotinas`, `Gatilhos`, `LembretesTv` (raiz de `system`).
 - **Dados:** `despertador`, `timer`. **Usado por:** observer (10), home (10), weather (8), panel (8), mcp (8).
 
 ### Áreas menores
