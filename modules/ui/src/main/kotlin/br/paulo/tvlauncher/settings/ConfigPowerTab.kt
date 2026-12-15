@@ -176,9 +176,13 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         soClassico.forEach { it.visibility = v }
         soIlha.forEach { it.visibility = if (v == android.view.View.VISIBLE) android.view.View.GONE else android.view.View.VISIBLE }
     }
-    // O descanso igual à Ilha (02/12/2026): o primeiro da lista, porque troca o desenho inteiro.
-    linhaLook(R.string.slk_ilha, R.string.slk_ilha_det, SleepingLook.KEY_ISLAND, SleepingLookNomes.ISLAND,
+    // O descanso igual à Ilha (02/12/2026): troca o desenho inteiro e decide quais linhas aparecem.
+    // Vieses rodada 3 (15/12/2026): sobe para logo depois de "Modo" (antes ficava no meio da lista, abaixo de linhas
+    // que ele mesmo esconde); a escolha que muda a tela vem antes dos detalhes dela.
+    val linhaJeito = linhaLook(R.string.slk_ilha, R.string.slk_ilha_det, SleepingLook.KEY_ISLAND, SleepingLookNomes.ISLAND,
         { SleepingLook.island(this).ordinal }, SleepingLook.Island.entries.map { it.name }) { mostrarClassico(it) }
+    c.removeView(linhaJeito)
+    c.addView(linhaJeito, c.indexOfChild(linhaModo) + 1)
     soClassico += linhaLook(R.string.slk_hora, R.string.slk_hora_det, SleepingLook.KEY_CLOCK, SleepingLookNomes.CLOCK,
         { SleepingLook.clock(this).ordinal }, SleepingLook.Clock.entries.map { it.name })
     soClassico += linhaLook(R.string.slk_cartao, R.string.slk_cartao_det, SleepingLook.KEY_CARD, SleepingLookNomes.CARD,
