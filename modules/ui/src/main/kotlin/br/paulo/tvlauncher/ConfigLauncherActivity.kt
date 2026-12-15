@@ -196,7 +196,7 @@ class ConfigLauncherActivity : Activity() {
     internal lateinit var caixaMenu: View
     private var naGradeAoAbrir = false
     // Duas colunas (Paulo 15/12/2026, settings/GroupsMenu.kt): à esquerda a busca e os 11 grupos, à direita as linhas do
-    // grupo. Fora do painel ao lado, do guiado e dos usos Simples/Para quem cuida (que seguem com as portas e abas).
+    // grupo. Fora do painel ao lado e dos usos Simples/Para quem cuida (que seguem com as portas e abas).
     internal var modoGrupos = false
     internal var grupoAtual = Grupo.TELA_INICIAL
     internal var grupoMontado: Grupo? = null
@@ -242,6 +242,11 @@ class ConfigLauncherActivity : Activity() {
         super.onCreate(savedInstanceState)
         guiado = br.paulo.tvlauncher.home.ScreenStyle.guided(this)
         janelaPainel = SidePanel.janela(this, br.paulo.tvlauncher.home.ScreenStyle.panel(this))
+        // "B + duas colunas" (Paulo, 15/12/2026): no uso Completo, fora do painel estreito ao lado da HOME, os 11 grupos
+        // ficam fixos à esquerda e as linhas do grupo à direita, também no GUIADO (o padrão). Antes o guiado contava como
+        // painel e a lista de grupos nunca aparecia na Sala: ao entrar num grupo só sobrava a explicação à esquerda.
+        modoGrupos = !janelaPainel && UsoTv.atual(this) == UsoTv.COMPLETO
+        if (modoGrupos) guiado = false
         // O GUIADO usa a mesma lista estreita do painel (abas numa fileira em cima, ◀▶ mudam o valor), em tela cheia.
         painel = janelaPainel || guiado
         // Elevação 2.11: toda mudança feita aqui vira um passo com "Desfazer" por 10 s (Desfazer.kt).
@@ -250,7 +255,6 @@ class ConfigLauncherActivity : Activity() {
         linhaSalva = savedInstanceState?.getInt(ESTADO_LINHA, -1) ?: -1
         nomeLinhaSalva = savedInstanceState?.getString(ESTADO_LINHA_NOME)
         naGradeAoAbrir = savedInstanceState?.getBoolean(ESTADO_GRADE) ?: (!intent.hasExtra(EXTRA_ABA) && !intent.hasExtra(EXTRA_BUSCA))
-        modoGrupos = !painel && UsoTv.atual(this) == UsoTv.COMPLETO
         if (modoGrupos) {
             naGradeAoAbrir = false
             grupoAtual = savedInstanceState?.getString(ESTADO_GRUPO)
