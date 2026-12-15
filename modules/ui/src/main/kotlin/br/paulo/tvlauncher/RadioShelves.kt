@@ -9,6 +9,7 @@ import br.paulo.tvlauncher.listen.CruzOuvir
 import br.paulo.tvlauncher.listen.IconeOuvir
 import br.paulo.tvlauncher.listen.MenuSom
 import br.paulo.tvlauncher.listen.Radios
+import br.paulo.tvlauncher.listen.SleepNoise
 import android.content.Context.MODE_PRIVATE
 import br.paulo.tvlauncher.RadioActivity.Companion.CHAVE_CONTINUAR
 import br.paulo.tvlauncher.RadioActivity.Companion.PREFS
@@ -80,16 +81,19 @@ internal fun RadioActivity.montar(focar: Pair<String, String?>? = null, focarIni
             else lista.map { itemRadio("res:", it) })
     }
     // Sons para dormir: à noite, logo depois do que toca (a primeira coisa vista); de dia, depois das Recentes.
+    // Só para quem já tocou um som (a escolha do timer fica guardada em CHAVE_RUIDO_MIN desde o 1º uso).
     val noite = naNoite()
     val dormir = prateleiraDormir(noite)
-    if (noite) l.add(l.indexOfFirst { it.id == "tocando" } + 1, dormir)
+    val dormirPrimeiro = SleepNoise.dormirPrimeiro(noite,
+        getSharedPreferences(RadioActivity.PREFS, MODE_PRIVATE).contains(RadioActivity.CHAVE_RUIDO_MIN))
+    if (dormirPrimeiro) l.add(l.indexOfFirst { it.id == "tocando" } + 1, dormir)
     l += CruzOuvir.Prateleira("fav", getString(R.string.ra_favoritas), IconeOuvir.Tipo.FAVORITAS,
         if (favoritas.isEmpty()) listOf(aviso("fav:vazio", getString(R.string.ouv_sem_favoritas), "", IconeOuvir.Tipo.FAVORITAS))
         else favoritas.mapIndexed { i, x -> itemRadio("fav:", x, numero = if (i < 9) i + 1 else null) })
     l += CruzOuvir.Prateleira("rec", getString(R.string.ouv_recentes), IconeOuvir.Tipo.RECENTES,
         if (recentes.isEmpty()) listOf(aviso("rec:vazio", getString(R.string.ouv_sem_recentes), getString(R.string.ouv_sem_recentes_det), IconeOuvir.Tipo.RECENTES))
         else recentes.map { itemRadio("rec:", it) })
-    if (!noite) l += dormir
+    if (!dormirPrimeiro) l += dormir
     if (carregando) {
         l += CruzOuvir.Prateleira("perto", getString(R.string.ra_perto), IconeOuvir.Tipo.PERTO,
             listOf(aviso("perto:carregando", getString(R.string.ra_carregando), "", IconeOuvir.Tipo.PERTO)))
@@ -123,7 +127,7 @@ internal fun RadioActivity.montar(focar: Pair<String, String?>? = null, focarIni
     val inicio = when {
         !focarInicio -> null
         r != null || rc != null -> "tocando" to null
-        noite -> "dormir" to null
+        dormirPrimeiro -> "dormir" to null
         favoritas.isNotEmpty() -> "fav" to null
         recentes.isNotEmpty() -> "rec" to null
         else -> "pais" to null
