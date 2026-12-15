@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">تذكيرات على الهاتف</string>
+    <string name="lpush_explica">يرسل تذكيرات هذا التلفزيون إلى الهاتف المقترن حتى والتلفزيون مطفأ. متوقف افتراضيًا. لا تغادر التلفزيون إلا إشعارات مشفرة بالفعل، ولا يستطيع الخادم قراءتها.</string>
+    <string name="lpush_celular">الهاتف المقترن</string>
+    <string name="lpush_celular_sim">نعم</string>
+    <string name="lpush_celular_nao">لا يوجد (اقرن هاتفًا في الإشعارات)</string>
+    <string name="lpush_agendados">تذكيرات تنتظر في السحابة</string>
+</resources>

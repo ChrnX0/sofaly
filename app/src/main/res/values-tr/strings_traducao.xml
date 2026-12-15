@@ -168,7 +168,7 @@
     <string name="qr_pronto">Tamam</string>
     <string name="qr_entrou">Telefon panelde oturum açtı.</string>
     <string name="qr_venceu">Kodun süresi doldu (2 dk geçerlidir).\nYenisini göstermek için «%1$s»e basın.</string>
-    <string name="qr_instrucoes">Telefon kamerasını yandaki koda tutun. Telefon paneli açar ve PIN olmadan oturum açar.\n\nTelefon ev Wi-Fi’sinde olmalı. Kod yalnızca bir kez, %1$s daha çalışır.\nYükleme, kaldırma ve yedek geri yükleme yine PIN ister.</string>
+    <string name="qr_instrucoes">Telefon ev Wi-Fi’sinde olmalı. Telefon kamerasını yandaki koda tutun. Telefon paneli açar ve PIN olmadan oturum açar.\n\nKod yalnızca bir kez, %1$s daha çalışır.\nYükleme, kaldırma ve yedek geri yükleme yine PIN ister.</string>
     <string name="qr_destino">Telefon doğrudan şuraya açılır: “%1$s”.</string>
     <string name="cc_dica_conta">Telefonda «Google ile oturum aç»a dokunun ve %1$s hesabını (bu TV’nin hesabı) kullanın.</string>
     <string name="cc_pin">Önce bir PIN</string>

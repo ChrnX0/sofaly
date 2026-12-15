@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Pengingat di ponsel</string>
+    <string name="lpush_explica">Mengirim pengingat TV ini ke ponsel yang dipasangkan, bahkan saat TV mati. Nonaktif secara default. Hanya pemberitahuan yang sudah terenkripsi yang keluar dari TV; server tidak dapat membacanya.</string>
+    <string name="lpush_celular">Ponsel terpasang</string>
+    <string name="lpush_celular_sim">ya</string>
+    <string name="lpush_celular_nao">tidak ada (pasangkan di Pemberitahuan)</string>
+    <string name="lpush_agendados">Pengingat yang menunggu di cloud</string>
+</resources>

@@ -42,7 +42,8 @@ export class Reminders extends DurableObject {
 
   async wipe() {
     this.sql.exec('DELETE FROM items');
-    this.sql.exec('DELETE FROM home');
+    // Apaga o endereço do push, mas o contador do dia fica: apagar e reenviar o plano não zera o teto de envios.
+    this.sql.exec("UPDATE home SET endpoint = ''");
     await this.ctx.storage.deleteAlarm();
     return { ok: true };
   }
@@ -81,8 +82,12 @@ export class Reminders extends DurableObject {
         });
         status = r.status;
       } catch (e) { status = 0; console.warn('reminders: envio falhou', e?.name); }
-      // Só conta no teto do dia o que chegou ao serviço de push: falha de rede não gasta a cota (MAX_TRIES já limita as repetições).
-      if (status !== 0) sent += 1;
+      // Só conta no teto do dia o que o serviço de push aceitou (2xx): falha de rede e 3xx não gastam a cota (MAX_TRIES já limita as repetições).
+      if (status >= 200 && status < 300) sent += 1;
+      if (status >= 300 && status < 400) { // redirecionamento não é seguido: o endereço não vale, nada mais a fazer por esta casa
+        this.sql.exec('DELETE FROM items');
+        break;
+      }
       if (status === 404 || status === 410) { // inscrição morreu: nada mais a fazer por esta casa
         this.sql.exec('DELETE FROM items');
         break;

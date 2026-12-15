@@ -192,7 +192,7 @@
     <string name="qr_pronto">Valmis</string>
     <string name="qr_entrou">Puhelin kirjautui paneeliin.</string>
     <string name="qr_venceu">Koodi vanheni (se on voimassa 2 min).\nPaina \"%1$s\" näyttääksesi uuden.</string>
-    <string name="qr_instrucoes">Osoita puhelimen kameralla tämän vieressä olevaa koodia. Puhelin avaa paneelin ja kirjautuu, PIN-koodia ei tarvita.\n\nPuhelimen on oltava kodin Wi-Fissä. Koodi toimii vain kerran, vielä %1$s.\nAsentaminen, poistaminen ja varmuuskopion palauttaminen kysyvät edelleen PIN-koodia.</string>
+    <string name="qr_instrucoes">Puhelimen on oltava kodin Wi-Fissä. Osoita puhelimen kameralla tämän vieressä olevaa koodia. Puhelin avaa paneelin ja kirjautuu, PIN-koodia ei tarvita.\n\nKoodi toimii vain kerran, vielä %1$s.\nAsentaminen, poistaminen ja varmuuskopion palauttaminen kysyvät edelleen PIN-koodia.</string>
     <string name="qr_destino">Puhelin avautuu suoraan kohtaan: ”%1$s”.</string>
     <string name="cc_dica_conta">Napauta puhelimessa \"Kirjaudu Googlella\" ja käytä tiliä %1$s (tämän TV:n tili).</string>
     <string name="cc_pin">Ensin PIN</string>

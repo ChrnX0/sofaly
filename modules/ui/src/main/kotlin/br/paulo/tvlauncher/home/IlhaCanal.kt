@@ -11,8 +11,9 @@ import br.paulo.tvlauncher.player.Programa
  * Porquê: sair do canal por engano (BACK) custava achar o canal de novo; e o jogo/novela do canal favorito
  * começava sem ninguém lembrar. Para quê: um toque volta ao canal, e a ilha avisa 10 min antes do que a casa
  * costuma ver. Como: o player marca a saída (PlayerArmazem.marcarSaida); a HOME lê guia em cache, favoritos e
- * recentes, e mostra uma pílula na ilha. Os dois seguem o interruptor da ilha útil (SleepingHome.KEY_ISLAND_COUNTDOWN)
- * e nunca mostram canal oculto ou bloqueado pelo controle dos pais.
+ * recentes, e mostra uma pílula na ilha. O aviso "Começa em" segue o interruptor da ilha útil
+ * (SleepingHome.KEY_ISLAND_COUNTDOWN, "Quanto falta"); a volta ao canal não tem interruptor: vale só para a sessão atual
+ * (2 min, só o canal recém-visto). Nenhum dos dois mostra canal oculto ou bloqueado pelo controle dos pais.
  */
 object IlhaCanal {
     /** Por quanto tempo depois de sair do player a ilha oferece a volta. */

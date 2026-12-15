@@ -51,6 +51,7 @@ def fonts(prefix):
     return css
 
 
+FIRST = {}  # texto do 1º cartão por idioma (para pré-renderizar o centro no HTML)
 ASSET_NAMES = {}  # preenchido por write_assets: nomes com hash dos arquivos de idioma
 
 
@@ -73,6 +74,7 @@ def write_assets(out):
         assert not missing, f"{code}: features without text in content/{code}.json: {missing}"
         extra = {i: v for i, v in row.get("f", {}).items() if i not in set(all_ids)}
         row["f"] = {**extra, **{i: list(c["features"][i][:3]) for i in all_ids}}
+        FIRST[code] = {"f": row["f"], "ch": row.get("ch", {}), "dir": row.get("dir", "ltr")}
         row["sh"] = {
             "fp": c["features_page"]["title"],
             "chd": {k: v[1] for k, v in c["chapters"].items()},
@@ -101,6 +103,39 @@ def write_assets(out):
 
 
 FREE_TEST = {'en': 'Free during the testing period', 'pt': 'Grátis durante o período de testes', 'pt-PT': 'Grátis durante o período de testes', 'es': 'Gratis durante el período de pruebas', 'fr': 'Gratuit pendant la période de test', 'de': 'Kostenlos während der Testphase', 'it': 'Gratis durante il periodo di prova', 'nl': 'Gratis tijdens de testperiode', 'sv': 'Gratis under testperioden', 'da': 'Gratis i testperioden', 'nb': 'Gratis i testperioden', 'fi': 'Ilmainen testijakson ajan', 'pl': 'Za darmo w okresie testowym', 'cs': 'Zdarma po dobu testovacího období', 'hu': 'Ingyenes a tesztidőszak alatt', 'ro': 'Gratuit în perioada de testare', 'el': 'Δωρεάν κατά την περίοδο δοκιμής', 'tr': 'Test döneminde ücretsiz', 'ru': 'Бесплатно на время тестирования', 'uk': 'Безкоштовно на час тестування', 'ar': 'مجاني خلال فترة الاختبار', 'hi': 'परीक्षण अवधि के दौरान निःशुल्क', 'id': 'Gratis selama masa uji coba', 'vi': 'Miễn phí trong thời gian thử nghiệm', 'th': 'ฟรีตลอดช่วงทดลองใช้', 'ja': 'テスト期間中は無料', 'ko': '테스트 기간 동안 무료', 'zh': '测试期间免费'}
+
+
+def prerender_center(code):
+    """Centro da página (LCP): o texto do 1º cartão da Home já vem no HTML, igual ao que setLang+setCenter montam.
+    Espelha o JS de stage.html (mesma regra de eyebrow, `f` do idioma, `rel` por T2I e rótulo "Works with"). O JS refaz
+    o mesmo texto ao subir; se for idêntico, não anima de novo (sem piscar)."""
+    import re
+    cards = json.loads((HERE / "cards.json").read_text())
+    c0 = cards["home"][0]
+    st = (HERE / "stage.html").read_text()
+    tr = json.loads(re.search(r"^const TR=(\{.*\});\s*$", st, re.M).group(1))
+    t2i = {c["l"]: c["id"] for cs in cards.values() for c in cs if c.get("id")}
+    en = code == "en"
+    fi = FIRST[code]
+    ch, wh, rel = c0["ch"], c0.get("wh", ""), c0.get("rel") or []
+    l, d = c0["l"], c0["d"]
+    if not en:
+        n = fi["ch"].get("home") or "Home"
+        ch = fi["ch"].get("home") or c0["ch"]
+        f = fi["f"].get(c0.get("id"))
+        assert f, f"{code}: first card without text"
+        l, d, wh = f[0], f[1], (f[2] if len(f) > 2 else "")
+        rel = [fi["f"][t2i[x]][0] if x in t2i and t2i[x] in fi["f"] else x for x in rel]
+    else:
+        n = "Home"
+    cey = "" if ch == n else ch
+    works = (tr.get(code) or tr.get(code.split("-")[0]) or tr["en"]).get("works") or tr["en"]["works"]
+    e = html.escape
+    cm = '<span class="rl">' + e(works + " · ".join(rel)) + "</span>" if rel else ""
+    attr = (' dir="rtl"' if fi["dir"] == "rtl" else ' dir="ltr"') + ' style="--wc:#F2B84B"'
+    inner = (f'<div class="ey" id="cey">{e(cey)}</div><h1 id="ct">{e(l)}</h1><p class="cd" id="cd">{e(d)}</p>'
+             f'<p class="cw" id="cw">{e(wh)}</p><p class="cm" id="cm">{cm}</p>')
+    return attr, inner
 
 
 def page_stage(L, B):
@@ -145,6 +180,8 @@ def page_stage(L, B):
         "__LANGSCRIPT__": "" if L.code == "en" else '<script src="%sassets/stage/%s"></script>' % (L.prefix, ASSET_NAMES["langs"][L.code]),
         "__PRELOAD__": "".join('<link rel="preload" as="font" type="font/woff2" crossorigin href="%sassets/stage/fonts/%s-latin-%s-normal.woff2">\n' % (L.prefix, f, w)
                                for f, w in PRELOAD_FONTS),
+        "__CENTER_ATTR__": prerender_center(L.code)[0],
+        "__CENTER_HTML__": prerender_center(L.code)[1],
         "__P__": L.prefix,
     }.items():
         assert k in t, k

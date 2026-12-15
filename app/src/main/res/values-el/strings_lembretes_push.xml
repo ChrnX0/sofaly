@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Υπενθυμίσεις στο κινητό</string>
+    <string name="lpush_explica">Στέλνει τις υπενθυμίσεις αυτής της τηλεόρασης στο συνδεδεμένο κινητό, ακόμη και με σβηστή τηλεόραση. Απενεργοποιημένο από προεπιλογή. Από την τηλεόραση φεύγουν μόνο ήδη κρυπτογραφημένες ειδοποιήσεις· ο διακομιστής δεν μπορεί να τις διαβάσει.</string>
+    <string name="lpush_celular">Συνδεδεμένο κινητό</string>
+    <string name="lpush_celular_sim">ναι</string>
+    <string name="lpush_celular_nao">κανένα (συνδέστε ένα στις Ειδοποιήσεις)</string>
+    <string name="lpush_agendados">Υπενθυμίσεις που περιμένουν στο cloud</string>
+</resources>
