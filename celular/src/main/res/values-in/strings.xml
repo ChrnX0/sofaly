@@ -139,4 +139,12 @@
     <string name="cel_ctrl_continuar">Lanjutkan</string>
     <string name="cel_ctrl_anterior">Sebelumnya</string>
     <string name="cel_ctrl_proxima">Berikutnya</string>
+    <string name="cel_hoje_botao">Hari ini di TV</string>
+    <string name="cel_hoje_continuar">Lanjutkan menonton</string>
+    <string name="cel_hoje_agenda">Jadwal</string>
+    <string name="cel_hoje_apps">Aplikasi Anda</string>
+    <string name="cel_hoje_dia_todo">Sepanjang hari</string>
+    <string name="cel_hoje_vazio">Belum ada apa-apa hari ini.</string>
+    <string name="cel_hoje_abriu">Dibuka di TV</string>
+    <string name="cel_hoje_nao_abriu">TV tidak dapat membukanya.</string>
 </resources>

@@ -137,4 +137,12 @@
     <string name="cel_ctrl_continuar">Jatka</string>
     <string name="cel_ctrl_anterior">Edellinen</string>
     <string name="cel_ctrl_proxima">Seuraava</string>
+    <string name="cel_hoje_botao">Tänään TV:ssä</string>
+    <string name="cel_hoje_continuar">Jatka katsomista</string>
+    <string name="cel_hoje_agenda">Kalenteri</string>
+    <string name="cel_hoje_apps">Omat sovellukset</string>
+    <string name="cel_hoje_dia_todo">Koko päivän</string>
+    <string name="cel_hoje_vazio">Ei vielä mitään tälle päivälle.</string>
+    <string name="cel_hoje_abriu">Avattu TV:ssä</string>
+    <string name="cel_hoje_nao_abriu">TV ei voinut avata sitä.</string>
 </resources>

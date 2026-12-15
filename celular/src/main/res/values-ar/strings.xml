@@ -139,4 +139,12 @@
     <string name="cel_ctrl_continuar">استئناف</string>
     <string name="cel_ctrl_anterior">السابق</string>
     <string name="cel_ctrl_proxima">التالي</string>
+    <string name="cel_hoje_botao">اليوم على التلفاز</string>
+    <string name="cel_hoje_continuar">متابعة المشاهدة</string>
+    <string name="cel_hoje_agenda">المواعيد</string>
+    <string name="cel_hoje_apps">تطبيقاتك</string>
+    <string name="cel_hoje_dia_todo">طوال اليوم</string>
+    <string name="cel_hoje_vazio">لا شيء لليوم بعد.</string>
+    <string name="cel_hoje_abriu">فُتح على التلفاز</string>
+    <string name="cel_hoje_nao_abriu">تعذّر على التلفاز فتحه.</string>
 </resources>

@@ -137,4 +137,12 @@
     <string name="cel_ctrl_continuar">Genoptag</string>
     <string name="cel_ctrl_anterior">Forrige</string>
     <string name="cel_ctrl_proxima">Næste</string>
+    <string name="cel_hoje_botao">I dag på tv</string>
+    <string name="cel_hoje_continuar">Fortsæt med at se</string>
+    <string name="cel_hoje_agenda">Kalender</string>
+    <string name="cel_hoje_apps">Dine apps</string>
+    <string name="cel_hoje_dia_todo">Hele dagen</string>
+    <string name="cel_hoje_vazio">Intet for i dag endnu.</string>
+    <string name="cel_hoje_abriu">Åbnet på tv’et</string>
+    <string name="cel_hoje_nao_abriu">Tv’et kunne ikke åbne det.</string>
 </resources>

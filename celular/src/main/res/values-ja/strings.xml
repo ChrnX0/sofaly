@@ -139,4 +139,12 @@
     <string name="cel_ctrl_continuar">再開</string>
     <string name="cel_ctrl_anterior">前へ</string>
     <string name="cel_ctrl_proxima">次へ</string>
+    <string name="cel_hoje_botao">今日のTV</string>
+    <string name="cel_hoje_continuar">続きを見る</string>
+    <string name="cel_hoje_agenda">予定</string>
+    <string name="cel_hoje_apps">アプリ</string>
+    <string name="cel_hoje_dia_todo">終日</string>
+    <string name="cel_hoje_vazio">今日はまだ何もありません。</string>
+    <string name="cel_hoje_abriu">TVで開きました</string>
+    <string name="cel_hoje_nao_abriu">TVで開けませんでした。</string>
 </resources>

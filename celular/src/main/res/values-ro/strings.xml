@@ -137,4 +137,12 @@
     <string name="cel_ctrl_continuar">Reia</string>
     <string name="cel_ctrl_anterior">Anterior</string>
     <string name="cel_ctrl_proxima">Următor</string>
+    <string name="cel_hoje_botao">Azi la TV</string>
+    <string name="cel_hoje_continuar">Continuă vizionarea</string>
+    <string name="cel_hoje_agenda">Agendă</string>
+    <string name="cel_hoje_apps">Aplicațiile tale</string>
+    <string name="cel_hoje_dia_todo">Toată ziua</string>
+    <string name="cel_hoje_vazio">Încă nimic pentru azi.</string>
+    <string name="cel_hoje_abriu">Deschis pe TV</string>
+    <string name="cel_hoje_nao_abriu">Televizorul nu a putut deschide.</string>
 </resources>

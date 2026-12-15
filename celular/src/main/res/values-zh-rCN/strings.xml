@@ -139,4 +139,12 @@
     <string name="cel_ctrl_continuar">继续</string>
     <string name="cel_ctrl_anterior">上一个</string>
     <string name="cel_ctrl_proxima">下一个</string>
+    <string name="cel_hoje_botao">今日电视</string>
+    <string name="cel_hoje_continuar">继续观看</string>
+    <string name="cel_hoje_agenda">日程</string>
+    <string name="cel_hoje_apps">你的应用</string>
+    <string name="cel_hoje_dia_todo">全天</string>
+    <string name="cel_hoje_vazio">今天还没有内容。</string>
+    <string name="cel_hoje_abriu">已在电视上打开</string>
+    <string name="cel_hoje_nao_abriu">电视无法打开。</string>
 </resources>

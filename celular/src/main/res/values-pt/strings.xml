@@ -137,4 +137,12 @@
     <string name="cel_ctrl_continuar">Continuar</string>
     <string name="cel_ctrl_anterior">Anterior</string>
     <string name="cel_ctrl_proxima">Próxima</string>
+    <string name="cel_hoje_botao">Hoje na TV</string>
+    <string name="cel_hoje_continuar">Continuar assistindo</string>
+    <string name="cel_hoje_agenda">Agenda</string>
+    <string name="cel_hoje_apps">Seus apps</string>
+    <string name="cel_hoje_dia_todo">Dia todo</string>
+    <string name="cel_hoje_vazio">Nada para hoje ainda.</string>
+    <string name="cel_hoje_abriu">Abriu na TV</string>
+    <string name="cel_hoje_nao_abriu">A TV não conseguiu abrir.</string>
 </resources>
