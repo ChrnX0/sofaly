@@ -318,7 +318,6 @@ class ServicosFilmesActivity : Activity() {
         super.onDestroy()
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 
     /** A falha no idioma da TV. Erro de rede ou interno vira "o serviço não respondeu" em vez do texto cru do Java. */
     private fun textoFalha(e: Throwable): String {

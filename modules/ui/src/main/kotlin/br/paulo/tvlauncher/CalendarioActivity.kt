@@ -280,5 +280,4 @@ class CalendarioActivity : Activity() {
         if (fonte != null) typeface = fonte
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }
