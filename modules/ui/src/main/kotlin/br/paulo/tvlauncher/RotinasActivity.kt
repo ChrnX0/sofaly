@@ -226,7 +226,6 @@ class RotinasActivity : Activity() {
         setPaddingRelative(dp(20), dp(12), dp(20), dp(12))
     }
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
 
     private fun texto(sp: Float, cor: Int, fonte: Typeface? = null): TextView = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)

@@ -168,5 +168,4 @@ class EntrarPeloQrActivity : Activity() {
     /** Botão padrão do sistema de design (pílula; foco = branco). */
     private fun botao(rotulo: String, acao: () -> Unit) = Estilo.botao(this, rotulo).apply { setOnClickListener { acao() } }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

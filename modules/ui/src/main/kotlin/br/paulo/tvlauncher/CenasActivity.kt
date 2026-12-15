@@ -113,5 +113,4 @@ class CenasActivity : Activity() {
         }
     }
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
 }

@@ -525,5 +525,4 @@ class AlarmeTocandoActivity : Activity() {
         setTextColor(cor)
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

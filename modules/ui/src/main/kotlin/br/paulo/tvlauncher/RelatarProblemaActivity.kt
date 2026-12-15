@@ -88,5 +88,4 @@ class RelatarProblemaActivity : Activity() {
         campo.requestFocus()
     }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

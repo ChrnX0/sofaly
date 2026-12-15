@@ -202,5 +202,4 @@ class TeclasActivity : Activity() {
         setPaddingRelative(dp(20), dp(12), dp(20), dp(12))
     }
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
 }

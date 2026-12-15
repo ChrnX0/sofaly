@@ -159,5 +159,4 @@ class ElencoActivity : Activity() {
 
     override fun onDestroy() { rede.shutdownNow(); ui.removeCallbacksAndMessages(null); super.onDestroy() }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }

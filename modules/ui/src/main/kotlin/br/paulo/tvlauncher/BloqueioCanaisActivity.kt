@@ -303,5 +303,4 @@ class BloqueioCanaisActivity : Activity() {
     private fun vidro(focado: Boolean): android.graphics.drawable.Drawable =
         if (focado) Estilo.fundo(this, Estilo.SUPERFICIE_ALTA, Estilo.RAIO, Estilo.FOCO, 2) else Estilo.superficie(this, false)
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
 }
