@@ -69,31 +69,61 @@ internal fun MainActivity.lerDadosTodos(foco: String?) {
         val t2 = android.os.SystemClock.elapsedRealtime()
         val sistema = instalados.filter { PainelApps.eSistema(this, it.pacote) }.map { it.pacote }.toSet()
         val t3 = android.os.SystemClock.elapsedRealtime()
+        // 1ª abertura (15/12/2026): a varredura dos congelados custa ~200 ms (todos os pacotes × estaOculto) e a grade
+        // esperava por ela. Agora mostra já com os congelados da última varredura (só esses pacotes são conferidos) e a
+        // varredura inteira vem depois; só redesenha se a lista mudou.
+        val guardados = if (todosEstado.dadosTodos == null) runCatching { congeladosGuardados(pm) }.getOrNull() else null
+        if (guardados != null) {
+            val tg = android.os.SystemClock.elapsedRealtime()
+            ui.post {
+                if (isDestroyed || todosEstado.dadosTodos != null) return@post
+                todosEstado.dadosTodos = DadosTodos(sistema, guardados)
+                if (todosAbertos) montarTodos(foco ?: (currentFocus?.tag as? AllAppsScreen.Card)?.pkg)
+                android.util.Log.i("TvLauncher.Todos", "dados guardados: ${guardados.size} congelados em ${tg - t3} ms (total ${android.os.SystemClock.elapsedRealtime() - t0})")
+            }
+        }
         val congelados = runCatching { appsCongelados(pm) }.getOrDefault(emptyList())
         val t4 = android.os.SystemClock.elapsedRealtime()
+        runCatching { prefsApps().edit().putStringSet(CHAVE_CONGELADOS, congelados.map { it.pacote }.toSet()).apply() }
         ui.post {
             if (isDestroyed) return@post
             val t5 = android.os.SystemClock.elapsedRealtime()
+            val antes = todosEstado.dadosTodos
             todosEstado.dadosTodos = DadosTodos(sistema, congelados)
-            if (todosAbertos) montarTodos(foco ?: (currentFocus?.tag as? AllAppsScreen.Card)?.pkg)
+            val igual = guardados != null && antes != null && antes.congelados.map { it.pacote } == congelados.map { it.pacote }
+            if (todosAbertos && !igual) montarTodos(foco ?: (currentFocus?.tag as? AllAppsScreen.Card)?.pkg)
             android.util.Log.i("TvLauncher.Todos", "dados: espera ${t1 - t0}, fichas ${t2 - t1}, sistema ${t3 - t2}, congelados ${t4 - t3}, fila ${t5 - t4}, montar ${android.os.SystemClock.elapsedRealtime() - t5} ms (total ${android.os.SystemClock.elapsedRealtime() - t0})")
         }
     }
 }
 
+/** Pacotes congelados da última varredura (prefs da cruz), para a 1ª abertura não esperar a varredura inteira. */
+private const val CHAVE_CONGELADOS = "todos_congelados"
+
+private const val FLAGS_CONGELADOS = android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES or android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS
+
 /** Apps de TV congelados (ocultos pelo dono ou desativados pelo shell): só os que têm tela de abrir. */
-internal fun MainActivity.appsCongelados(pm: android.content.pm.PackageManager): List<Item> {
-    val flags = android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES or android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS
-    val saida = ArrayList<Item>()
-    for (ai in pm.getInstalledApplications(flags)) {
-        val p = ai.packageName
-        if (p == packageName || !PrivilegioDO.estaOculto(this, p)) continue
-        val tela = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER).setPackage(p)
-        if (pm.queryIntentActivities(tela, flags).isEmpty()) continue
-        val icone = runCatching { DesenhoHome.iconeRedondo(resources, Images.systemIcon("home/HomeAllApps", pm, ai)) }.getOrNull() ?: continue
-        saida += Item(p, ai.loadLabel(pm).toString(), icone)
-    }
-    return saida.sortedBy { it.nome.lowercase() }
+internal fun MainActivity.appsCongelados(pm: android.content.pm.PackageManager): List<Item> =
+    pm.getInstalledApplications(FLAGS_CONGELADOS).mapNotNull { itemCongelado(pm, it) }.sortedBy { it.nome.lowercase() }
+
+/**
+ * Os congelados da última varredura, conferidos um a um (ainda instalados e ainda ocultos); null = nunca varreu.
+ * Um app congelado depois da última varredura só aparece quando a varredura inteira chega, logo em seguida.
+ */
+internal fun MainActivity.congeladosGuardados(pm: android.content.pm.PackageManager): List<Item>? {
+    val pacotes = prefsApps().getStringSet(CHAVE_CONGELADOS, null) ?: return null
+    return pacotes.mapNotNull { p ->
+        runCatching { pm.getApplicationInfo(p, FLAGS_CONGELADOS) }.getOrNull()?.let { itemCongelado(pm, it) }
+    }.sortedBy { it.nome.lowercase() }
+}
+
+private fun MainActivity.itemCongelado(pm: android.content.pm.PackageManager, ai: android.content.pm.ApplicationInfo): Item? {
+    val p = ai.packageName
+    if (p == packageName || !PrivilegioDO.estaOculto(this, p)) return null
+    val tela = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER).setPackage(p)
+    if (pm.queryIntentActivities(tela, FLAGS_CONGELADOS).isEmpty()) return null
+    val icone = runCatching { DesenhoHome.iconeRedondo(resources, Images.systemIcon("home/HomeAllApps", pm, ai)) }.getOrNull() ?: return null
+    return Item(p, ai.loadLabel(pm).toString(), icone)
 }
 
 /** Monta as prateleiras com o que está na memória (rápido, na thread da tela). */
