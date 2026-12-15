@@ -63,7 +63,11 @@ class ReceiversNaTelaTest {
     private fun receber(c: Caso) {
         val r = Class.forName("br.paulo.tvlauncher.${c.classe}").getDeclaredConstructor().newInstance() as BroadcastReceiver
         // goAsync() precisa de um PendingResult; o Robolectric dá um igual ao do sistema.
-        val pr = org.robolectric.shadows.ShadowBroadcastPendingResult.create(0, null, null, false)
+        // create() é package-private no Robolectric: chamada por reflexão.
+        val pr = org.robolectric.shadows.ShadowBroadcastPendingResult::class.java
+            .getDeclaredMethod("create", Int::class.javaPrimitiveType, String::class.java, android.os.Bundle::class.java, Boolean::class.javaPrimitiveType)
+            .apply { isAccessible = true }
+            .invoke(null, 0, null, null, false)
         BroadcastReceiver::class.java.getMethod("setPendingResult", BroadcastReceiver.PendingResult::class.java).invoke(r, pr)
         val i = Intent(c.acao).setClassName(app, "br.paulo.tvlauncher.${c.classe}")
         c.extras.forEach { (k, v) -> when (v) { is Boolean -> i.putExtra(k, v); is Int -> i.putExtra(k, v); else -> i.putExtra(k, v.toString()) } }
