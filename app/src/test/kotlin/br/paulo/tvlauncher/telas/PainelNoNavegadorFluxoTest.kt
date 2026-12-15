@@ -95,6 +95,9 @@ class PainelNoNavegadorFluxoTest {
         else -> emptyList()
     }
 
+    // Fora do guiado (as duas colunas desligam o guiado) o valor vem com a seta: "Definido  ›"; no guiado, sozinho embaixo do nome.
+    private fun temValor(v: View, valor: String) = textos(v).any { it == valor || it == "$valor  ›" }
+
     private fun linha(v: View, titulo: String): View? {
         if (v.javaClass.simpleName == "LinhaCfg" && textos(v).firstOrNull() == titulo) return v
         return (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { linha(g.getChildAt(it), titulo) } }
@@ -139,7 +142,7 @@ class PainelNoNavegadorFluxoTest {
         val p = linhaPainel(c)
         assertEquals("${app.getString(R.string.cl_painel)}: ${app.getString(R.string.cl_desligado)}", p.contentDescription)
         assertTrue(textos(p).contains(app.getString(R.string.cl_painel_defina)))
-        assertTrue(textos(linhaPin(c)).contains(app.getString(R.string.cl_nao_definido)))
+        assertTrue("valor do PIN: ${textos(linhaPin(c))}", temValor(linhaPin(c), app.getString(R.string.cl_nao_definido)))
         p.performClick()
         esperar(1000)
         assertTrue("manda definir o PIN: ${textos(p)}", textos(p).contains(app.getString(R.string.cl_painel_pin_primeiro)))
@@ -155,7 +158,7 @@ class PainelNoNavegadorFluxoTest {
         digitarPin(app.getString(R.string.cl_pin_de_novo), pin)
         esperar(3000)   // PBKDF2 fora da thread da tela, depois a porta abre numa thread própria
         assertTrue("PIN gravado", PainelArmazem.temPin(app) && PainelArmazem.conferirPin(app, pin))
-        assertTrue(textos(linhaPin(c)).contains(app.getString(R.string.cl_definido)))
+        assertTrue("valor do PIN: ${textos(linhaPin(c))}", temValor(linhaPin(c), app.getString(R.string.cl_definido)))
         val p = linhaPainel(c)
         assertEquals("definir o PIN liga o painel", "${app.getString(R.string.cl_painel)}: ${app.getString(R.string.cl_ligado)}", p.contentDescription)
         assertTrue("porta 8080 aberta", PainelWeb.ligado())
@@ -184,7 +187,7 @@ class PainelNoNavegadorFluxoTest {
     @Test fun trocarPinPedeOAtualEOErradoNaoDeixa() {
         PainelArmazem.definirPin(app, pin)
         val c = abrir()
-        assertTrue(textos(linhaPin(c)).contains(app.getString(R.string.cl_definido)))
+        assertTrue("valor do PIN: ${textos(linhaPin(c))}", temValor(linhaPin(c), app.getString(R.string.cl_definido)))
         linhaPin(c).performClick()
         digitarPin(app.getString(R.string.cl_pin_atual), "999999")
         esperar(1500)
