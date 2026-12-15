@@ -20,6 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { auditarLeitor, controleNegativoLeitor } from './guarda-leitor.mjs';
+import { RESPOSTAS } from './painel-tv-falsa.mjs';
 import { ESTADOS, RESTAURAR_ESTADO, listaDeEstados, abrirTela, fecharTela } from './painel-estados.mjs';
 
 const require = createRequire(import.meta.url);
@@ -39,15 +40,6 @@ const LINGUAS = arg('--linguas') ? arg('--linguas').split(',') : TODAS;
 // ---------- a TV de mentira ----------
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
   '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
-const RESPOSTAS = {
-  '/api/estado': { logado: true, aparelho: 'TV de teste', naTela: 'Tela inicial' },
-  // 12 apps com os três botões por linha: a TV de verdade tem 130+ e repete "Detalhes", "Esconder" e "Desinstalar" em cada um.
-  '/api/apps': { apps: Array.from({ length: 12 }, (_, i) => ({
-    pacote: 'com.exemplo.app' + i, nome: 'App ' + (i + 1), oculto: false, sistema: false, podeOcultar: true, podeDesinstalar: true })) },
-  '/api/tvs': { tvs: [] },
-  '/api/extras/diario-tv': { itens: [], webhook: '', origens: [], ultimo: '', passos: [] },
-  '/api/papeis': { convites: [{ id: 'ab12cd34', papel: 'convidado', criado: 1795000000000, vence: 1795086400000 }, { id: 'ef56ab78', papel: 'familia', criado: 1795000000000, vence: null }] },
-};
 const servidor = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.startsWith('/api/')) {
