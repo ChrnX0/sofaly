@@ -61,16 +61,24 @@ def write_assets(out):
     dest.mkdir(parents=True, exist_ok=True)
     # Texts of the glass sheets (Features, Plans, Developers) come from content/<l>.json, so they are never typed twice.
     # Plans: only the neutral sentence ("everything is free for now"); plans_page (Basic/Pro/Ultra) is NOT used.
+    fj = json.loads((HERE.parent / "features.json").read_text())["chapters"]
+    all_ids = [f[0] for ch in fj for f in ch["features"]]
     for code, row in data.items():
         c = json.loads((HERE.parent / "content" / (code + ".json")).read_text())
         dv, h = c["dev_page"], c["home"]
+        # Feature texts: content/<l>.json is the single source. i18n.json keeps only the extra home-card
+        # ids that are not in features.json; every id of features.json must have text, or the build fails
+        # (before, a hand-kept copy silently left 9 features out of the Features sheet in all languages).
+        missing = [i for i in all_ids if i not in c["features"]]
+        assert not missing, f"{code}: features without text in content/{code}.json: {missing}"
+        extra = {i: v for i, v in row.get("f", {}).items() if i not in set(all_ids)}
+        row["f"] = {**extra, **{i: list(c["features"][i][:3]) for i in all_ids}}
         row["sh"] = {
             "fp": c["features_page"]["title"],
             "chd": {k: v[1] for k, v in c["chapters"].items()},
             "pl": [FREE_TEST[code], h["plans_text"]],
             "dv": {k: dv[k] for k in ("h1", "lead", "cta_spec", "why_title", "why", "can_title", "can")},
         }
-    fj = json.loads((HERE.parent / "features.json").read_text())["chapters"]
     feats = [{"id": c["id"], "c": c["color"], "f": [f[0] for f in c["features"]]} for c in fj]
     # i18n.<hash>.js: inglês completo + só rótulo/direção dos outros (para o seletor) + o mapa idioma -> arquivo.
     # Cada idioma tem seu arquivo i18n-<l>.<hash>.js. O hash do conteúdo vai no nome: o arquivo pode ter cache de 1 ano
