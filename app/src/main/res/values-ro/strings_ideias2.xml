@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">luminozitate</string>
     <string name="casa_tecla_segurar_ok">ȚINEȚI OK</string>
     <string name="ca_liberado">Eliberat %1$s. Liber acum: %2$s.</string>
-    <string name="ca_sem_shell">Shellul propriu este dezactivat, așa că cache-ul nu a putut fi golit.</string>
-    <string name="ca_falhou">Nu s-a putut goli cache-ul: %1$s</string>
+    <string name="ca_sem_shell">Accesul avansat Sofaly este oprit, deci fișierele temporare nu au fost șterse.</string>
+    <string name="ca_falhou">Nu s-au putut șterge fișierele temporare: %1$s</string>
     <string name="ta_desligado">Dezactivat. Activați „%1$s” în %2$s.</string>
     <string name="ta_nada">Nu rulează nimic.</string>
     <string name="ta_sem_acesso">Fără acces la ce rulează (accesul la notificări este dezactivat).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">Sistemul Android (serviciul %1$d)</string>
     <string name="cr_nada">Încă nimic măsurat.</string>
-    <string name="cr_sem_acesso">Fără acces la utilizarea aplicațiilor. Autoreparația shellului îl acordă.</string>
+    <string name="cr_sem_acesso">Fără acces la utilizarea aplicațiilor. Accesul avansat Sofaly repară asta singur.</string>
     <string name="noite_teto_casa">Limită de volum noaptea, pentru toți</string>
 </resources>

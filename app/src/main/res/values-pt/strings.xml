@@ -353,10 +353,10 @@
     <string name="diag_vpn_desc">%1$s fixada, mas DESCONECTADA (a internet segue sem VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s conectada, mas o Android não validou o túnel</string>
     <string name="diag_vpn_ok">%1$s conectada e funcionando</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv respondendo: clima, podcasts, transcrição e o resto funcionando</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv não respondeu. Tudo em casa segue funcionando; clima, busca de podcasts e plugins esperam</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv está pausado para manutenção. Tudo em casa segue funcionando</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv responde, mas esta parte está fora: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online respondendo: clima, podcasts, transcrição e o resto funcionando</string>
+    <string name="diag_sofaly_sem">Sofaly online não respondeu. Tudo em casa segue funcionando; clima, busca de podcasts e plugins esperam</string>
+    <string name="diag_sofaly_desligado">Sofaly online está pausado para manutenção. Tudo em casa segue funcionando</string>
+    <string name="diag_sofaly_falta">Sofaly online responde, mas esta parte está fora: %1$s</string>
     <string name="diag_sofaly_clima">clima</string>
     <string name="diag_sofaly_podcasts">busca de podcasts</string>
     <string name="diag_sofaly_ia">transcrição e resumos</string>

@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">jas</string>
     <string name="casa_tecla_segurar_ok">PODRŽTE OK</string>
     <string name="ca_liberado">Uvolněno %1$s. Nyní volno: %2$s.</string>
-    <string name="ca_sem_shell">Vestavěný shell je vypnutý, takže mezipaměť nešlo vymazat.</string>
-    <string name="ca_falhou">Mezipaměť se nepodařilo vymazat: %1$s</string>
+    <string name="ca_sem_shell">Pokročilý přístup Sofaly je vypnutý, proto se dočasné soubory nesmazaly.</string>
+    <string name="ca_falhou">Dočasné soubory se nepodařilo smazat: %1$s</string>
     <string name="ta_desligado">Vypnuto. Zapněte „%1$s“ v %2$s.</string>
     <string name="ta_nada">Nic nehraje.</string>
     <string name="ta_sem_acesso">Bez přístupu k tomu, co hraje (přístup k oznámením je vypnutý).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">Systém Android (služba %1$d)</string>
     <string name="cr_nada">Zatím nic nezměřeno.</string>
-    <string name="cr_sem_acesso">Bez přístupu k využití aplikací. Samooprava shellu ho udělí.</string>
+    <string name="cr_sem_acesso">Chybí přístup k využití aplikací. Pokročilý přístup Sofaly to opraví sám.</string>
     <string name="noite_teto_casa">Noční limit hlasitosti pro všechny</string>
 </resources>

@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">độ sáng</string>
     <string name="casa_tecla_segurar_ok">GIỮ OK</string>
     <string name="ca_liberado">Đã giải phóng %1$s. Hiện còn trống: %2$s.</string>
-    <string name="ca_sem_shell">Shell tích hợp đang tắt nên không xóa được bộ nhớ đệm.</string>
-    <string name="ca_falhou">Không xóa được bộ nhớ đệm: %1$s</string>
+    <string name="ca_sem_shell">Quyền truy cập nâng cao của Sofaly đang tắt nên chưa xóa được tệp tạm.</string>
+    <string name="ca_falhou">Không xóa được tệp tạm: %1$s</string>
     <string name="ta_desligado">Đang tắt. Hãy bật “%1$s” trong %2$s.</string>
     <string name="ta_nada">Không có gì đang phát.</string>
     <string name="ta_sem_acesso">Không có quyền xem nội dung đang phát (quyền truy cập thông báo đang tắt).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Điểm phát sóng</string>
     <string name="cr_servico">Hệ thống Android (dịch vụ %1$d)</string>
     <string name="cr_nada">Chưa đo gì.</string>
-    <string name="cr_sem_acesso">Không có quyền xem mức sử dụng ứng dụng. Tính năng tự sửa của shell sẽ cấp quyền này.</string>
+    <string name="cr_sem_acesso">Không có quyền xem mức dùng ứng dụng. Quyền truy cập nâng cao của Sofaly tự khắc phục việc này.</string>
     <string name="noite_teto_casa">Giới hạn âm lượng ban đêm cho mọi người</string>
 </resources>

@@ -51,8 +51,8 @@
     <string name="casa_dica_brilho">brilho</string>
     <string name="casa_tecla_segurar_ok">SEGURE OK</string>
     <string name="ca_liberado">Liberou %1$s. Livre agora: %2$s.</string>
-    <string name="ca_sem_shell">O shell próprio está desligado, então o cache não foi limpo.</string>
-    <string name="ca_falhou">Não deu para limpar o cache: %1$s</string>
+    <string name="ca_sem_shell">O acesso avançado do Sofaly está desligado, então os arquivos temporários não foram limpos.</string>
+    <string name="ca_falhou">Não deu para limpar os arquivos temporários: %1$s</string>
     <string name="ta_desligado">Desligado. Ligue “%1$s” em %2$s.</string>
     <string name="ta_nada">Nada está tocando.</string>
     <string name="ta_sem_acesso">Sem acesso ao que está tocando (o acesso às notificações está desligado).</string>
@@ -62,6 +62,6 @@
     <string name="cr_ponto">Ponto de acesso</string>
     <string name="cr_servico">Sistema Android (serviço %1$d)</string>
     <string name="cr_nada">Nada medido ainda.</string>
-    <string name="cr_sem_acesso">Sem acesso ao uso dos apps. A autocura do shell concede.</string>
+    <string name="cr_sem_acesso">Sem acesso ao uso dos apps. O acesso avançado do Sofaly conserta isso sozinho.</string>
     <string name="noite_teto_casa">Teto de volume à noite, para todos</string>
 </resources>

@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">helderheid</string>
     <string name="casa_tecla_segurar_ok">OK INGEDRUKT HOUDEN</string>
     <string name="ca_liberado">%1$s vrijgemaakt. Nu vrij: %2$s.</string>
-    <string name="ca_sem_shell">De ingebouwde shell staat uit, dus de cache kon niet worden gewist.</string>
-    <string name="ca_falhou">Kon de cache niet wissen: %1$s</string>
+    <string name="ca_sem_shell">De geavanceerde toegang van Sofaly staat uit, dus de tijdelijke bestanden zijn niet gewist.</string>
+    <string name="ca_falhou">Tijdelijke bestanden wissen is niet gelukt: %1$s</string>
     <string name="ta_desligado">Uit. Zet “%1$s” aan in %2$s.</string>
     <string name="ta_nada">Er speelt niets.</string>
     <string name="ta_sem_acesso">Geen toegang tot wat er speelt (toegang tot meldingen staat uit).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">Android-systeem (service %1$d)</string>
     <string name="cr_nada">Nog niets gemeten.</string>
-    <string name="cr_sem_acesso">Geen toegang tot app-gebruik. Het zelfherstel van de shell geeft die toegang.</string>
+    <string name="cr_sem_acesso">Geen toegang tot het app-gebruik. De geavanceerde toegang van Sofaly herstelt dat vanzelf.</string>
     <string name="noite_teto_casa">Volumelimiet \'s nachts, voor iedereen</string>
 </resources>
