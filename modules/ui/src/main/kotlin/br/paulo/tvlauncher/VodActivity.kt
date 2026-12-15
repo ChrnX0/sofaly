@@ -451,6 +451,7 @@ class VodActivity : Activity() {
         junto?.desligar()
         pararTraducao.set(true); tela.removeCallbacksAndMessages(null)
         sonda?.fechar(); sonda = null
+        JanelaTv.fecharDe(this)   // ficha, legendas ou pergunta ainda abertas não seguram esta tela fechada
         super.onDestroy()
     }
 

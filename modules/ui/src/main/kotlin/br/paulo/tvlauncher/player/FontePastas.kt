@@ -65,8 +65,11 @@ class FontePastas(private val ctx: Context) : BaseDataSource(true) {
     }
 
     /** Fábrica do player: smb://, arq:// e gravando:// vêm para cá; o resto (http, https, file) vai para a fábrica de sempre. */
-    class Fabrica(private val ctx: Context, private val outra: DataSource.Factory) : DataSource.Factory {
-        override fun createDataSource(): DataSource = Escolhe(ctx.applicationContext, outra.createDataSource())
+    class Fabrica(ctx: Context, private val outra: DataSource.Factory) : DataSource.Factory {
+        // Só o contexto do app (15/12/2026): o media3 guarda esta fábrica na fonte de mídia, e um release preso numa
+        // leitura de rede segurava a tela do player fechada até o tempo da leitura acabar.
+        private val ctx = ctx.applicationContext
+        override fun createDataSource(): DataSource = Escolhe(ctx, outra.createDataSource())
     }
 
     private class Escolhe(private val ctx: Context, private val outra: DataSource) : DataSource {
