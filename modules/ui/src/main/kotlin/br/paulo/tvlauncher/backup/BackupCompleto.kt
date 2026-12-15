@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.backup
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.backup.BackupNoturno
+import br.paulo.tvlauncher.LembretesPush
 import br.paulo.tvlauncher.RecuperacaoTv
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.Timer
@@ -82,6 +83,7 @@ object BackupCompleto {
      * "atualizador", "aviso_tv" e "loja_curada" (estado passageiro ou cache baixado de novo).
      */
     val FORA_DE_PROPOSITO = setOf("confirmacoes",
+        "ilha_canal",   // avisos "começa em" já dispensados (15/12/2026): passageiros, somem em 6 h
         "campainha_em",   // hora da última campainha (03/12/2026): arquivo em noBackupFilesDir para o ":player" ler, passageiro (3 min)
         "cast_pins",   // certificados fixados dos Chromecasts (03/12/2026): confiança de ESTA TV, outra TV refaz o pino no 1º envio
         "browser_hist",   // histórico do navegador por perfil (02/12/2026): o que cada pessoa visitou é privado e não viaja no backup
@@ -494,7 +496,7 @@ object BackupCompleto {
      * Trakt/Simkl e Cuidar de longe: o backup não leva (a Play e a política dizem "só depois do Sim na TV"). Restaurar numa TV
      * zerada, ou trazer de outra TV, deixa desligado e a TV pergunta; na mesma TV, o que ela tem hoje fica.
      */
-    val CONSENTIMENTOS_DA_TV = setOf(br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_SHARE, br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_FLEET, br.paulo.tvlauncher.observer.SentryTv.KEY)
+    val CONSENTIMENTOS_DA_TV = setOf(br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_SHARE, br.paulo.tvlauncher.observer.SofyCommunityTv.KEY_FLEET, br.paulo.tvlauncher.observer.SentryTv.KEY, VaultTv.KEY, LembretesPush.KEY, LembretesPush.ESTADO)
 
     /** Puro (BackupAcessoTest): [doBackup] (prefs "extras" do arquivo) perde os consentimentos e ganha os de [hoje], se houver. */
     fun manterConsentimentosDaTv(doBackup: JSONObject, hoje: JSONObject) {

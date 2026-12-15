@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">الخط</string>
     <string name="fc_baixando">جارٍ التنزيل…</string>
-    <string name="fc_falhou">تعذّر التنزيل. تحقّق من الإنترنت</string>
+    <string name="fc_falhou">تعذّر التنزيل. تحقّق من الإنترنت وحاول مرة أخرى.</string>
     <string name="ck_formato">تنسيق الوقت</string>
     <string name="ck_auto">تلقائي</string>
     <string name="ck_24">24 ساعة (15:40)</string>

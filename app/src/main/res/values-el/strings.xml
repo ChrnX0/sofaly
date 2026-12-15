@@ -71,7 +71,7 @@
     <string name="bv_titulo">Καλώς ήρθατε</string>
     <string name="bv_texto">Η αρχική οθόνη, το ρολόι, ο καιρός, το ξυπνητήρι και η προφύλαξη οθόνης ήδη λειτουργούν. Ενεργοποιήστε τα υπόλοιπα εδώ αν θέλετε (%1$s).</string>
     <string name="bv_comecar">Έναρξη</string>
-    <string name="bv_comecar_det">Πηγαίνει στην αρχική οθόνη</string>
+    <string name="bv_comecar_det">Ό,τι λείπει βρίσκεται στις Ρυθμίσεις</string>
     <string name="bv_perm">Ενεργοποίηση ημερολογίου, τοποθεσίας και λογαριασμών</string>
     <string name="bv_perm_det">Συμβάντα ημερολογίου, καιρός για την πόλη σας, αρχικό λογαριασμού στο προφίλ</string>
     <string name="bv_teclas">Ενεργοποίηση υπηρεσίας κουμπιών</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Δυναμώνει σε 2 λεπ.</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (λήφθηκαν %2$.0f MB σε %3$.1f δ.)</string>
-    <string name="vel_falhou">Η δοκιμή απέτυχε (χωρίς internet ή ο διακομιστής εκτός λειτουργίας)</string>
+    <string name="vel_falhou">Η δοκιμή ταχύτητας δεν ολοκληρώθηκε. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  τρέχον"</string>
@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">%1$s κλειδωμένο, αλλά ΑΠΟΣΥΝΔΕΔΕΜΕΝΟ (το internet λειτουργεί χωρίς VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s συνδεδεμένο, αλλά το Android δεν επικύρωσε τη σήραγγα</string>
     <string name="diag_vpn_ok">%1$s συνδεδεμένο και λειτουργεί</string>
-    <string name="diag_sofaly_ok">Το api.sofaly.tv απαντά: καιρός, podcast, απομαγνητοφώνηση και τα υπόλοιπα λειτουργούν</string>
-    <string name="diag_sofaly_sem">Το api.sofaly.tv δεν απάντησε. Όλα στο σπίτι συνεχίζουν να λειτουργούν· καιρός, αναζήτηση podcast και πρόσθετα περιμένουν</string>
-    <string name="diag_sofaly_desligado">Το api.sofaly.tv είναι σε παύση για συντήρηση. Όλα στο σπίτι συνεχίζουν να λειτουργούν</string>
-    <string name="diag_sofaly_falta">Το api.sofaly.tv απαντά, αλλά αυτό το μέρος δεν λειτουργεί: %1$s</string>
+    <string name="diag_sofaly_ok">Το Sofaly online απαντά: καιρός, podcast, απομαγνητοφώνηση και τα υπόλοιπα λειτουργούν</string>
+    <string name="diag_sofaly_sem">Το Sofaly online δεν απάντησε. Όλα στο σπίτι συνεχίζουν να λειτουργούν· καιρός, αναζήτηση podcast και πρόσθετα περιμένουν</string>
+    <string name="diag_sofaly_desligado">Το Sofaly online είναι σε παύση για συντήρηση. Όλα στο σπίτι συνεχίζουν να λειτουργούν</string>
+    <string name="diag_sofaly_falta">Το Sofaly online απαντά, αλλά αυτό το μέρος δεν λειτουργεί: %1$s</string>
     <string name="diag_sofaly_clima">καιρός</string>
     <string name="diag_sofaly_podcasts">αναζήτηση podcast</string>
     <string name="diag_sofaly_ia">απομαγνητοφωνήσεις και περιλήψεις</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">δεν ελέγχθηκε ακόμα</string>
     <string name="atu_android9">χρειάζεται Android 9 ή νεότερο</string>
     <string name="atu_ocupado">ήδη σε έλεγχο</string>
-    <string name="atu_erro">σφάλμα: %1$s %2$s</string>
+    <string name="atu_erro">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις: %1$s</string>
     <string name="atu_em_dia">ενημερωμένο (εγκατεστημένη %1$d, τελευταία %2$d)</string>
     <string name="atu_sem_tag">Το τελευταίο Release δεν έχει έκδοση στην ετικέτα του</string>
     <string name="atu_sem_apk">Release %1$d χωρίς αρχείο εφαρμογής ή κωδικό επαλήθευσης</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">η έκδοση άλλαξε από τον τελευταίο έλεγχο</string>
     <string name="atu_instalando">εγκατάσταση %1$d (εγκατεστημένη %2$d)</string>
     <string name="atu_ok">ενημερώθηκε</string>
-    <string name="atu_falhou">η εγκατάσταση απέτυχε (%1$d): %2$s</string>
+    <string name="atu_falhou">Η ενημέρωση δεν εγκαταστάθηκε (κωδικός %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Η έκδοση %2$s απέτυχε να εγκατασταθεί %1$d φορές, οπότε το Sofaly θα περιμένει νεότερη.</string>
     <string name="atu_ruim">η έκδοση %1$d κατέρρευσε σε αυτή την τηλεόραση αμέσως μετά την εγκατάσταση: δεν θα εγκατασταθεί ξανά</string>
     <string name="atu_segurada">η έκδοση %1$d είναι σε αναμονή (προβλήματα σε άλλες τηλεοράσεις): περιμένω την επόμενη</string>
     <string name="atu_sem_espaco">δεν υπάρχει αρκετός χώρος για την εγκατάσταση της %1$d: χρειάζεται %2$s ελεύθερα, υπάρχουν %3$s</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Πρωτότυπο με υπότιτλους</string>
     <string name="idioma_dublado">Μεταγλωττισμένο</string>
     <string name="idioma_legendado">Με υπότιτλους</string>
+    <string name="player_canal_favorito">αγαπημένο</string>
+    <string name="filmes_na_lista">στη λίστα παρακολούθησής σας</string>
     <string name="idioma_dublado_curto">Μεταγλωττισμένο</string>
     <string name="idioma_versao_legendada">Έκδοση με υπότιτλους</string>
     <string name="idioma_versao_dublada">Μεταγλωττισμένη έκδοση</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">Υπότιτλοι συγχρονισμένοι με την ομιλία · %1$s</string>
     <string name="legenda_pronta">Οι υπότιτλοι είναι έτοιμοι</string>
     <string name="legenda_nenhuma">Δεν υπάρχουν υπότιτλοι στη γλώσσα της τηλεόρασης για αυτό το βίντεο</string>
-    <string name="legenda_erro">Δεν ήταν δυνατή η αναζήτηση υποτίτλων</string>
+    <string name="legenda_erro">Δεν ήταν δυνατή η αναζήτηση υποτίτλων. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="legenda_invalida">Το αρχείο που κατέβηκε δεν είναι υπότιτλος</string>
     <string name="legenda_sem_conta">Προσθέστε το κλειδί OpenSubtitles στις Ρυθμίσεις › TV και ταινίες › Ταινίες και σειρές</string>
     <string name="legenda_escolher">Υπότιτλοι για \"%1$s\"</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Διαμόρφωση… μπορεί να πάρει λίγα λεπτά.</string>
     <string name="st_pronto">Έγινε.</string>
     <string name="st_falhou">Δεν πέτυχε: %1$s</string>
+    <string name="st_f_sem_espaco">δεν υπάρχει αρκετός ελεύθερος χώρος</string>
+    <string name="st_f_ilegivel">ορισμένοι φάκελοι δεν διαβάστηκαν</string>
+    <string name="st_f_medir">δεν μετρήθηκε η ταχύτητα</string>
+    <string name="st_f_generico">απροσδόκητο σφάλμα (λεπτομέρειες στο αρχείο καταγραφής)</string>
     <string name="st_depois">Τώρα επιλέξτε ποιες εφαρμογές πάνε στο USB στικ.</string>
     <string name="st_pin">PIN του πίνακα για αλλαγή του USB στικ</string>
     <string name="st_copiar_titulo">Αντιγραφή του περιεχομένου πρώτα; (%1$s)</string>

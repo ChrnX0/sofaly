@@ -71,7 +71,7 @@
     <string name="bv_titulo">Ласкаво просимо</string>
     <string name="bv_texto">Головний екран, годинник, погода, будильник і заставка вже працюють. Решту ввімкніть тут, якщо хочете (%1$s).</string>
     <string name="bv_comecar">Почати</string>
-    <string name="bv_comecar_det">Переходить на головний екран</string>
+    <string name="bv_comecar_det">Решта — у Налаштуваннях</string>
     <string name="bv_perm">Увімкнути календар, місцезнаходження й облікові записи</string>
     <string name="bv_perm_det">Події календаря, погода для вашого міста, ініціал облікового запису в профілі</string>
     <string name="bv_teclas">Увімкнути службу клавіш</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Наростає за 2 хв</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Інтернет: %1$.0f Мбіт/с (завантажено %2$.0f МБ за %3$.1f с)</string>
-    <string name="vel_falhou">Перевірка не вдалася (немає інтернету або сервер недоступний)</string>
+    <string name="vel_falhou">Тест швидкості не завершився. Перевірте інтернет і повторіть спробу.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  поточний"</string>
@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">%1$s закріплено, але ВІДКЛЮЧЕНО (інтернет працює без VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s підключено, але Android не перевірив тунель</string>
     <string name="diag_vpn_ok">%1$s підключено й працює</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv відповідає: погода, подкасти, розшифровка й решта працюють</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv не відповів. Удома все працює; погода, пошук подкастів і плагіни чекають</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv призупинено на обслуговування. Удома все працює</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv відповідає, але ця частина не працює: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online відповідає: погода, подкасти, розшифровка й решта працюють</string>
+    <string name="diag_sofaly_sem">Sofaly online не відповів. Удома все працює; погода, пошук подкастів і плагіни чекають</string>
+    <string name="diag_sofaly_desligado">Sofaly online призупинено на обслуговування. Удома все працює</string>
+    <string name="diag_sofaly_falta">Sofaly online відповідає, але ця частина не працює: %1$s</string>
     <string name="diag_sofaly_clima">погода</string>
     <string name="diag_sofaly_podcasts">пошук подкастів</string>
     <string name="diag_sofaly_ia">розшифровки й підсумки</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">ще не перевірено</string>
     <string name="atu_android9">потрібен Android 9 або новіший</string>
     <string name="atu_ocupado">вже перевіряється</string>
-    <string name="atu_erro">помилка: %1$s %2$s</string>
+    <string name="atu_erro">Не вдалося перевірити оновлення: %1$s</string>
     <string name="atu_em_dia">актуальна (встановлено %1$d, остання %2$d)</string>
     <string name="atu_sem_tag">Останній Release не має версії в тегу</string>
     <string name="atu_sem_apk">Release %1$d без файлу застосунку або коду перевірки</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">версія змінилася після останньої перевірки</string>
     <string name="atu_instalando">встановлюється %1$d (встановлено %2$d)</string>
     <string name="atu_ok">оновлено</string>
-    <string name="atu_falhou">встановлення не вдалося (%1$d): %2$s</string>
+    <string name="atu_falhou">Оновлення не встановлено (код %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Версія %2$s не встановилася %1$d разів, тому Sofaly дочекається новішої.</string>
     <string name="atu_ruim">версія %1$d аварійно завершилася на цьому телевізорі одразу після встановлення: більше не встановлюватиметься</string>
     <string name="atu_segurada">версію %1$d притримано (збої на інших ТВ): чекаю наступну</string>
     <string name="atu_sem_espaco">недостатньо місця для встановлення %1$d: потрібно %2$s вільно, є %3$s</string>
@@ -706,6 +707,8 @@
     <string name="idioma_original">Оригінал із субтитрами</string>
     <string name="idioma_dublado">Дубляж</string>
     <string name="idioma_legendado">Із субтитрами</string>
+    <string name="player_canal_favorito">обране</string>
+    <string name="filmes_na_lista">у вашому списку для перегляду</string>
     <string name="idioma_dublado_curto">Дубляж</string>
     <string name="idioma_versao_legendada">Версія із субтитрами</string>
     <string name="idioma_versao_dublada">Дубльована версія</string>
@@ -716,7 +719,7 @@
     <string name="legenda_acertada">Субтитри синхронізовано з мовленням · %1$s</string>
     <string name="legenda_pronta">Субтитри готові</string>
     <string name="legenda_nenhuma">Немає субтитрів мовою телевізора для цього відео</string>
-    <string name="legenda_erro">Не вдалося знайти субтитри</string>
+    <string name="legenda_erro">Не вдалося знайти субтитри. Перевірте інтернет і повторіть спробу.</string>
     <string name="legenda_invalida">Завантажений файл не є субтитрами</string>
     <string name="legenda_sem_conta">Додайте свій ключ OpenSubtitles у Налаштування › ТБ і фільми › Фільми й серіали</string>
     <string name="legenda_escolher">Субтитри для \"%1$s\"</string>
@@ -855,6 +858,10 @@
     <string name="st_formatando">Форматування… це може тривати кілька хвилин.</string>
     <string name="st_pronto">Готово.</string>
     <string name="st_falhou">Не вдалося: %1$s</string>
+    <string name="st_f_sem_espaco">недостатньо вільного місця</string>
+    <string name="st_f_ilegivel">не вдалося прочитати деякі теки</string>
+    <string name="st_f_medir">не вдалося виміряти швидкість</string>
+    <string name="st_f_generico">неочікувана помилка (подробиці в журналі)</string>
     <string name="st_depois">Тепер виберіть, які застосунки йдуть на USB-накопичувач.</string>
     <string name="st_pin">PIN панелі для зміни USB-накопичувача</string>
     <string name="st_copiar_titulo">Спершу скопіювати те, що на ньому? (%1$s)</string>

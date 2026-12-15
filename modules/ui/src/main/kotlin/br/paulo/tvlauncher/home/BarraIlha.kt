@@ -22,7 +22,7 @@ object BarraIlha {
     @Volatile var agora: org.json.JSONArray? = null
 
     /** Em ordem de importância: o primeiro presente abre a fila. */
-    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, CLIMA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL, RESUMO, AMANHA }
+    enum class Tipo { SEM_INTERNET, CAMPAINHA, SERVICO_FORA, TIMER, ALARME, LEMBRETE, VOLTAR, COMECA, TOCANDO, SOFY, RECADO, LEMBRETE_CASA, AGENDA, CLIMA, ANIVERSARIO, JOGO, VENCIMENTO, CONTAGEM, CEU, SOL, RESUMO, AMANHA }
 
     data class Evento(val tipo: Tipo, val texto: String, val tocando: Boolean = false) {
         /** Pede atenção (texto em âmbar e ponto âmbar/vermelho). */
@@ -42,6 +42,10 @@ object BarraIlha {
         /** Programa com lembrete marcado no guia ("Jornal · 20:30"); entra dentro de [LEMBRETE_JANELA_MS]. */
         val lembrete: String? = null,
         val lembreteFaltaMs: Long? = null,
+        /** "Voltar para Globo · Jornal" nos minutos depois de sair da TV ao vivo ([IlhaCanal.voltar]): OK reabre o canal. */
+        val voltar: String? = null,
+        /** "Começa em 8 min · Jornal · Globo" de um canal favorito ou dos mais vistos ([IlhaCanal.comeca]): OK abre o canal. */
+        val comeca: String? = null,
         val tocandoTitulo: String? = null,
         val tocando: Boolean = false,
         /** Palavra "Pausado" (traduzida): com a mídia pausada, a ilha diz isso em vez de parecer que ainda toca. Null = não marca. */
@@ -99,7 +103,7 @@ object BarraIlha {
      */
     fun corDoPonto(t: Tipo): String? = when (t) {
         Tipo.SEM_INTERNET, Tipo.CAMPAINHA, Tipo.SERVICO_FORA -> null
-        Tipo.TIMER -> "timer"; Tipo.ALARME -> "despertador"; Tipo.LEMBRETE -> "tv"; Tipo.TOCANDO -> "tocando"
+        Tipo.TIMER -> "timer"; Tipo.ALARME -> "despertador"; Tipo.LEMBRETE, Tipo.VOLTAR, Tipo.COMECA -> "tv"; Tipo.TOCANDO -> "tocando"
         Tipo.SOFY -> "ia"; Tipo.RECADO -> "recado"; Tipo.LEMBRETE_CASA -> "casa"; Tipo.AGENDA, Tipo.CONTAGEM -> "calendario"
         Tipo.ANIVERSARIO -> "estrela"; Tipo.JOGO -> "esporte"; Tipo.VENCIMENTO -> "chave"; Tipo.CEU -> "lua"; Tipo.SOL -> "sol"; Tipo.AMANHA, Tipo.CLIMA -> "clima"
         Tipo.RESUMO -> "tv"
@@ -137,6 +141,8 @@ object BarraIlha {
         add(Tipo.TIMER, e.timer)
         if (dentro(e.alarmeFaltaMs, ALARME_JANELA_MS)) add(Tipo.ALARME, e.alarme)
         if (dentro(e.lembreteFaltaMs, LEMBRETE_JANELA_MS, LEMBRETE_ATRASO_MS)) add(Tipo.LEMBRETE, e.lembrete)
+        add(Tipo.VOLTAR, e.voltar)
+        add(Tipo.COMECA, e.comeca)
         add(Tipo.TOCANDO, textoTocando(e), e.tocando)
         add(Tipo.SOFY, e.sofy)
         add(Tipo.RECADO, e.recado)
@@ -193,7 +199,7 @@ object BarraIlha {
     // ------------------------------------------------------------------ Ilha que cresce
 
     /** Tipos que, ao CHEGAR, fazem a Ilha crescer por [CRESCER_MS] com a dica da ação (como a Dynamic Island). */
-    private val CRESCEM = setOf(Tipo.SEM_INTERNET, Tipo.CAMPAINHA, Tipo.LEMBRETE, Tipo.AGENDA, Tipo.ALARME, Tipo.CEU, Tipo.SOL, Tipo.SOFY, Tipo.RECADO)
+    private val CRESCEM = setOf(Tipo.SEM_INTERNET, Tipo.CAMPAINHA, Tipo.LEMBRETE, Tipo.VOLTAR, Tipo.COMECA, Tipo.AGENDA, Tipo.ALARME, Tipo.CEU, Tipo.SOL, Tipo.SOFY, Tipo.RECADO)
     const val CRESCER_MS = 5_000L
 
     /**

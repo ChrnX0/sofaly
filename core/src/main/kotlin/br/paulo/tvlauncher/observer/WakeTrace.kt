@@ -4,6 +4,10 @@ import android.content.Context
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
+import br.paulo.tvlauncher.AppContext
+import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.family.Diario
 import java.io.File
 
 /**
@@ -26,6 +30,16 @@ object WakeTrace {
     private const val GUARDADAS = 5
     const val FLAG_AMOSTRAR = "amostrar_acordar"
     private const val AMOSTRA_MS = 4L
+
+    /**
+     * Teto do acordar (15/12/2026). Na v496124 a tela ficou ocupada 1525 ms com travadas de 112-205 ms na saída da logo;
+     * da v501109 em diante, 576-682 ms e nenhuma mensagem acima de 54 ms, sem que se saiba qual commit trouxe o ganho.
+     * Sem teste de JVM que meça isso, quem vigia é o próprio app: passou de um destes, anota no diário da TV.
+     */
+    const val TETO_OCUPADA_MS = 1_000L
+    const val TETO_MENSAGEM_MS = 100L
+    private const val AVISO_INTERVALO_MS = 6 * 60 * 60_000L
+    @Volatile private var ultimoAviso = 0L
 
     /** Um acordar: mensagens lentas (nome, início e duração em ms desde o SCREEN_ON), ocupação total e o 1º quadro. */
     data class Acordar(
@@ -121,6 +135,26 @@ object WakeTrace {
         val a = j.fechar(synchronized(amostras) { amostras.toList() }.sortedByDescending { it.second }.take(40))
         synchronized(guardadas) { guardadas.addFirst(a); while (guardadas.size > GUARDADAS) guardadas.removeLast() }
         Log.i(TAG, resumo(a))
+        val motivo = travou(a) ?: return
+        Log.w(TAG, "acordar travado: $motivo")
+        val agora = SystemClock.elapsedRealtime()
+        if (ultimoAviso != 0L && ClockAge.elapsed(ultimoAviso, agora) < AVISO_INTERVALO_MS) return
+        ultimoAviso = agora
+        val app = runCatching { AppContext.app }.getOrNull() ?: return
+        Fundo.rodar("acordar-aviso") { runCatching { Diario.anotar(app, "tv", "Acordar travado", motivo) } }
+    }
+
+    /**
+     * Puro (WakeTraceTest): por que este acordar passou do teto, ou null. Com as fotos da pilha ligadas não avisa
+     * (elas pausam a thread e inflam os tempos).
+     */
+    fun travou(a: Acordar): String? {
+        if (a.amostras.isNotEmpty()) return null
+        val pior = a.lentas.maxByOrNull { it.third }
+        val partes = ArrayList<String>()
+        if (a.ocupadaMs > TETO_OCUPADA_MS) partes += "tela ocupada ${a.ocupadaMs} ms (teto $TETO_OCUPADA_MS)"
+        if (pior != null && pior.third >= TETO_MENSAGEM_MS) partes += "${pior.first} ${pior.third} ms@${pior.second} (teto $TETO_MENSAGEM_MS)"
+        return partes.takeIf { it.isNotEmpty() }?.joinToString("; ")
     }
 
     private fun amostrar(c: Context, zero: Long, amostras: HashMap<String, Int>) {

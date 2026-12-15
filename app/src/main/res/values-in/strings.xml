@@ -68,7 +68,7 @@
     <string name="bv_titulo">Selamat datang</string>
     <string name="bv_texto">Layar utama, jam, cuaca, alarm, dan screensaver sudah berfungsi. Aktifkan sisanya di sini jika mau (%1$s).</string>
     <string name="bv_comecar">Mulai</string>
-    <string name="bv_comecar_det">Ke layar utama</string>
+    <string name="bv_comecar_det">Sisanya ada di Setelan</string>
     <string name="bv_perm">Aktifkan kalender, lokasi, dan akun</string>
     <string name="bv_perm_det">Acara kalender, cuaca kota Anda, inisial akun di profil</string>
     <string name="bv_teclas">Aktifkan layanan tombol</string>
@@ -242,7 +242,7 @@
     <string name="som_rampa1">Naik dalam 1½ mnt</string>
     <string name="som_rampa2">Naik dalam 2 mnt</string>
     <string name="vel_resultado">Internet: %1$.0f Mbps (mengunduh %2$.0f MB dalam %3$.1f dtk)</string>
-    <string name="vel_falhou">Uji gagal (tanpa internet atau server mati)</string>
+    <string name="vel_falhou">Tes kecepatan tidak selesai. Periksa internet dan coba lagi.</string>
     <string name="esc_atual">"  ·  saat ini"</string>
     <string name="esc_botao">Tombol %1$s membuka:</string>
     <string name="fd_nascer">terbit %1$s</string>
@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">%1$s dikunci, tetapi TERPUTUS (internet tetap jalan tanpa VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s terhubung, tetapi Android tidak memvalidasi terowongan</string>
     <string name="diag_vpn_ok">%1$s terhubung dan berfungsi</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv menjawab: cuaca, podcast, transkrip, dan lainnya berjalan</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv tidak menjawab. Semua di rumah tetap berjalan; cuaca, pencarian podcast, dan plugin menunggu</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv dijeda untuk pemeliharaan. Semua di rumah tetap berjalan</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv menjawab, tapi bagian ini mati: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online menjawab: cuaca, podcast, transkrip, dan lainnya berjalan</string>
+    <string name="diag_sofaly_sem">Sofaly online tidak menjawab. Semua di rumah tetap berjalan; cuaca, pencarian podcast, dan plugin menunggu</string>
+    <string name="diag_sofaly_desligado">Sofaly online dijeda untuk pemeliharaan. Semua di rumah tetap berjalan</string>
+    <string name="diag_sofaly_falta">Sofaly online menjawab, tapi bagian ini mati: %1$s</string>
     <string name="diag_sofaly_clima">cuaca</string>
     <string name="diag_sofaly_podcasts">pencarian podcast</string>
     <string name="diag_sofaly_ia">transkrip dan ringkasan</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">belum diperiksa</string>
     <string name="atu_android9">perlu Android 9 atau lebih baru</string>
     <string name="atu_ocupado">sedang memeriksa</string>
-    <string name="atu_erro">galat: %1$s %2$s</string>
+    <string name="atu_erro">Tidak bisa memeriksa pembaruan: %1$s</string>
     <string name="atu_em_dia">terbaru (terpasang %1$d, terbaru %2$d)</string>
     <string name="atu_sem_tag">Rilis terbaru tidak punya versi di tag-nya</string>
     <string name="atu_sem_apk">Release %1$d tanpa berkas aplikasi atau kode verifikasi</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">versi berubah sejak pemeriksaan terakhir</string>
     <string name="atu_instalando">memasang %1$d (terpasang %2$d)</string>
     <string name="atu_ok">diperbarui</string>
-    <string name="atu_falhou">pemasangan gagal (%1$d): %2$s</string>
+    <string name="atu_falhou">Pembaruan tidak terpasang (kode %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versi %2$s gagal terpasang %1$d kali, jadi Sofaly menunggu versi yang lebih baru.</string>
     <string name="atu_ruim">versi %1$d crash di TV ini tepat setelah dipasang: tidak akan dipasang lagi</string>
     <string name="atu_segurada">versi %1$d ditahan (bermasalah di TV lain): menunggu versi berikutnya</string>
     <string name="atu_sem_espaco">ruang tidak cukup untuk memasang %1$d: perlu %2$s kosong, tersedia %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">Asli dengan subtitle</string>
     <string name="idioma_dublado">Sulih suara</string>
     <string name="idioma_legendado">Bersubtitle</string>
+    <string name="player_canal_favorito">favorit</string>
+    <string name="filmes_na_lista">di daftar tontonan Anda</string>
     <string name="idioma_dublado_curto">Sulih suara</string>
     <string name="idioma_versao_legendada">Versi bersubtitle</string>
     <string name="idioma_versao_dublada">Versi sulih suara</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">Subtitle disesuaikan dengan ucapan · %1$s</string>
     <string name="legenda_pronta">Subtitle siap</string>
     <string name="legenda_nenhuma">Tidak ada subtitle dalam bahasa TV untuk video ini</string>
-    <string name="legenda_erro">Tidak bisa mencari subtitle</string>
+    <string name="legenda_erro">Tidak bisa mencari subtitel. Periksa internet dan coba lagi.</string>
     <string name="legenda_invalida">File yang diunduh bukan subtitle</string>
     <string name="legenda_sem_conta">Tambahkan kunci OpenSubtitles Anda di Setelan › TV dan film › Film dan serial</string>
     <string name="legenda_escolher">Subtitle untuk \"%1$s\"</string>
@@ -807,6 +810,10 @@
     <string name="st_formatando">Memformat… bisa beberapa menit.</string>
     <string name="st_pronto">Selesai.</string>
     <string name="st_falhou">Gagal: %1$s</string>
+    <string name="st_f_sem_espaco">ruang kosong tidak cukup</string>
+    <string name="st_f_ilegivel">beberapa folder tidak dapat dibaca</string>
+    <string name="st_f_medir">kecepatan tidak dapat diukur</string>
+    <string name="st_f_generico">kesalahan tak terduga (detail ada di log)</string>
     <string name="st_depois">Sekarang pilih aplikasi yang dipindah ke flashdisk.</string>
     <string name="st_pin">PIN panel untuk mengubah flashdisk</string>
     <string name="st_copiar_titulo">Salin isinya dulu? (%1$s)</string>

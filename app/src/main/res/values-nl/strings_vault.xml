@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Cloudkluis</string>
+    <string name="vlt_explica">Een versleutelde kopie van de instellingen van deze tv, 90 dagen bewaard. Standaard uit. Alleen het al versleutelde bestand verlaat de tv; het wachtwoord nooit.</string>
+    <string name="vlt_ligado">aan</string>
+    <string name="vlt_desligado">uit</string>
+    <string name="vlt_enviar">Nu een kopie versturen</string>
+    <string name="vlt_restaurar">Herstellen uit de cloud</string>
+    <string name="vlt_apagar">Cloudkopie verwijderen</string>
+    <string name="vlt_copia">Kopie in de cloud</string>
+    <string name="vlt_copia_nenhuma">geen</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Zet eerst de cloudkluis aan.</string>
+    <string name="vlt_enviado">Kopie naar de cloud gestuurd.</string>
+    <string name="vlt_vazio">Er staat geen kopie in de cloud.</string>
+    <string name="vlt_apagar_pergunta">De kopie in de cloud verwijderen? Deze tv verandert niet.</string>
+    <string name="vlt_apagado">Cloudkopie verwijderd.</string>
+    <string name="vlt_apagar_ok">Verwijderen</string>
+    <string name="vlt_erro_grande">De back-up is groter dan 1 MB, de limiet van de cloud.</string>
+    <string name="vlt_erro_limite">Daglimiet bereikt. Probeer het morgen opnieuw.</string>
+    <string name="vlt_erro_indisp">De cloudkluis is nu niet beschikbaar.</string>
+    <string name="vlt_erro_rede">Geen verbinding met de Sofaly-server.</string>
+    <string name="vlt_erro_recusado">De server weigerde het verzoek.</string>
+</resources>

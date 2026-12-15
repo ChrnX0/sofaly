@@ -68,7 +68,7 @@
     <string name="bv_titulo">Hoş geldiniz</string>
     <string name="bv_texto">Ana ekran, saat, hava durumu, alarm ve ekran koruyucu zaten çalışıyor. İsterseniz gerisini buradan açın (%1$s).</string>
     <string name="bv_comecar">Başla</string>
-    <string name="bv_comecar_det">Ana ekrana gider</string>
+    <string name="bv_comecar_det">Kalanlar Ayarlar\'da</string>
     <string name="bv_perm">Takvim, konum ve hesapları aç</string>
     <string name="bv_perm_det">Takvim etkinlikleri, şehrinizin hava durumu, profilde hesabın baş harfi</string>
     <string name="bv_teclas">Tuş hizmetini aç</string>
@@ -242,7 +242,7 @@
     <string name="som_rampa1">1½ dakikada yükselir</string>
     <string name="som_rampa2">2 dakikada yükselir</string>
     <string name="vel_resultado">İnternet: %1$.0f Mbps (%3$.1f sn’de %2$.0f MB indirildi)</string>
-    <string name="vel_falhou">Test başarısız (internet yok veya sunucu kapalı)</string>
+    <string name="vel_falhou">Hız testi tamamlanmadı. İnterneti kontrol edip tekrar deneyin.</string>
     <string name="esc_atual">"  ·  geçerli"</string>
     <string name="esc_botao">%1$s tuşu şunu açar:</string>
     <string name="fd_nascer">gün doğumu %1$s</string>
@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">%1$s sabitli ama BAĞLI DEĞİL (internet VPN olmadan çalışmaya devam eder)</string>
     <string name="diag_vpn_nao_validada">%1$s bağlı ama Android tüneli doğrulamadı</string>
     <string name="diag_vpn_ok">%1$s bağlı ve çalışıyor</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv yanıt veriyor: hava durumu, podcast\'ler, döküm ve diğerleri çalışıyor</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv yanıt vermedi. Evde her şey çalışmaya devam ediyor; hava durumu, podcast arama ve eklentiler bekliyor</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv bakım için duraklatıldı. Evde her şey çalışmaya devam ediyor</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv yanıt veriyor ama bu bölüm çalışmıyor: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online yanıt veriyor: hava durumu, podcast\'ler, döküm ve diğerleri çalışıyor</string>
+    <string name="diag_sofaly_sem">Sofaly online yanıt vermedi. Evde her şey çalışmaya devam ediyor; hava durumu, podcast arama ve eklentiler bekliyor</string>
+    <string name="diag_sofaly_desligado">Sofaly online bakım için duraklatıldı. Evde her şey çalışmaya devam ediyor</string>
+    <string name="diag_sofaly_falta">Sofaly online yanıt veriyor ama bu bölüm çalışmıyor: %1$s</string>
     <string name="diag_sofaly_clima">hava durumu</string>
     <string name="diag_sofaly_podcasts">podcast arama</string>
     <string name="diag_sofaly_ia">döküm ve özetler</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">henüz denetlenmedi</string>
     <string name="atu_android9">Android 9 veya üstü gerekir</string>
     <string name="atu_ocupado">zaten denetleniyor</string>
-    <string name="atu_erro">hata: %1$s %2$s</string>
+    <string name="atu_erro">Güncellemeler denetlenemedi: %1$s</string>
     <string name="atu_em_dia">güncel (yüklü %1$d, en yeni %2$d)</string>
     <string name="atu_sem_tag">Son sürümün etiketinde sürüm numarası yok</string>
     <string name="atu_sem_apk">Uygulama dosyası veya doğrulama kodu olmayan Release %1$d</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">son denetimden beri sürüm değişti</string>
     <string name="atu_instalando">%1$d yükleniyor (yüklü %2$d)</string>
     <string name="atu_ok">güncellendi</string>
-    <string name="atu_falhou">yükleme başarısız (%1$d): %2$s</string>
+    <string name="atu_falhou">Güncelleme yüklenmedi (kod %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">%2$s sürümü %1$d kez yüklenemedi, bu yüzden Sofaly daha yeni birini bekleyecek.</string>
     <string name="atu_ruim">%1$d sürümü bu TV’de yüklendikten hemen sonra çöktü: yeniden yüklenmeyecek</string>
     <string name="atu_segurada">%1$d sürümü bekletiliyor (başka TV\'lerde sorun çıktı): bir sonrakini bekliyorum</string>
     <string name="atu_sem_espaco">%1$d sürümünü yüklemek için yer yok: %2$s boş alan gerekiyor, %3$s var</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">Altyazılı orijinal</string>
     <string name="idioma_dublado">Dublaj</string>
     <string name="idioma_legendado">Altyazılı</string>
+    <string name="player_canal_favorito">favori</string>
+    <string name="filmes_na_lista">izleme listenizde</string>
     <string name="idioma_dublado_curto">Dublaj</string>
     <string name="idioma_versao_legendada">Altyazılı sürüm</string>
     <string name="idioma_versao_dublada">Dublajlı sürüm</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">Altyazı konuşmaya göre ayarlandı · %1$s</string>
     <string name="legenda_pronta">Altyazı hazır</string>
     <string name="legenda_nenhuma">Bu video için TV dilinde altyazı yok</string>
-    <string name="legenda_erro">Altyazı aranamadı</string>
+    <string name="legenda_erro">Altyazılar aranamadı. İnterneti kontrol edip tekrar deneyin.</string>
     <string name="legenda_invalida">İndirilen dosya bir altyazı değil</string>
     <string name="legenda_sem_conta">OpenSubtitles anahtarınızı Ayarlar › TV ve filmler › Filmler ve diziler’e ekleyin</string>
     <string name="legenda_escolher">«%1$s» için altyazı</string>
@@ -810,6 +813,10 @@
     <string name="st_formatando">Biçimlendiriliyor… birkaç dakika sürebilir.</string>
     <string name="st_pronto">Tamam.</string>
     <string name="st_falhou">Olmadı: %1$s</string>
+    <string name="st_f_sem_espaco">yeterli boş alan yok</string>
+    <string name="st_f_ilegivel">bazı klasörler okunamadı</string>
+    <string name="st_f_medir">hız ölçülemedi</string>
+    <string name="st_f_generico">beklenmeyen hata (ayrıntılar günlükte)</string>
     <string name="st_depois">Şimdi hangi uygulamaların USB belleğe gideceğini seçin.</string>
     <string name="st_pin">USB belleği değiştirmek için panel PIN\'i</string>
     <string name="st_copiar_titulo">Önce içindekiler kopyalansın mı? (%1$s)</string>

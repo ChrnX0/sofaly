@@ -85,13 +85,8 @@ class BoasVindasActivity : Activity() {
             if (rec == null) montar()
             else { montar(); abrir(Intent(this, ReceitasActivity::class.java).putExtra(ReceitasActivity.EXTRA_CONFIRMAR, rec.name)) }
         })
-        // Uma opção recomendada (crítica de design 19/11/2026): quem não sabe escolher fica com a Essencial, que já vem focada.
-        opcao(PrimeiraPergunta.Resposta.ESSENCIAL, R.string.uso_simples, R.string.uso_simples_det, recomendada = true)
-        opcao(PrimeiraPergunta.Resposta.CASA, R.string.pp_casa, R.string.uso_completo_det)
-        opcao(PrimeiraPergunta.Resposta.VO, R.string.rec_vo, R.string.pp_vo_det)
-        opcao(PrimeiraPergunta.Resposta.CRIANCAS, R.string.rec_criancas, R.string.rec_criancas_det)
-        opcao(PrimeiraPergunta.Resposta.GAMER, R.string.rec_gamer, R.string.rec_gamer_det)
-        opcao(PrimeiraPergunta.Resposta.ALUGUEL, R.string.rec_aluguel, R.string.rec_aluguel_det)
+        // Vieses rodada 5 (15/12/2026): a linha vem ANTES das seis respostas. Abaixo delas ficava fora da tela e quem
+        // trocou de TV respondia a pergunta antes de ver que podia trazer tudo. O foco continua na Essencial.
         // Brainstorm item 14 (26/11/2026): quem troca de TV não recomeça do zero. Antes da pergunta valer, a TV nova
         // pode receber tudo da antiga (QR, ReceberTvActivity) ou de um backup no Drive (BackupNoturnoActivity).
         // Vieses fase 2 (11/12/2026), regra "uma escolha nova por tela": a origem era uma 2ª pergunta com 2 linhas
@@ -107,16 +102,24 @@ class BoasVindasActivity : Activity() {
         var focoOrigem: android.view.View? = null
         if (origemAberta) origens.forEachIndexed { i, o ->
             val v = linha(o.first, o.second, o.third)
-            lista.addView(v, LinearLayout.LayoutParams(-1, -2).apply { if (i == 0) topMargin = dp(12) })
+            lista.addView(v, LinearLayout.LayoutParams(-1, -2).apply { if (i == origens.lastIndex) bottomMargin = dp(12) })
             if (i == 0) focoOrigem = v
         } else {
             val v = linha(getString(R.string.bv_ja_usava), origens.joinToString("  ·  ") { it.first }) {
                 if (origens.size == 1) origens[0].third() else { origemAberta = true; montarEscolha() }
             }
-            lista.addView(v, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+            lista.addView(v, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
         }
+        // Uma opção recomendada (crítica de design 19/11/2026): quem não sabe escolher fica com a Essencial, que já vem focada.
+        val essencial = lista.childCount
+        opcao(PrimeiraPergunta.Resposta.ESSENCIAL, R.string.uso_simples, R.string.uso_simples_det, recomendada = true)
+        opcao(PrimeiraPergunta.Resposta.CASA, R.string.pp_casa, R.string.uso_completo_det)
+        opcao(PrimeiraPergunta.Resposta.VO, R.string.rec_vo, R.string.pp_vo_det)
+        opcao(PrimeiraPergunta.Resposta.CRIANCAS, R.string.rec_criancas, R.string.rec_criancas_det)
+        opcao(PrimeiraPergunta.Resposta.GAMER, R.string.rec_gamer, R.string.rec_gamer_det)
+        opcao(PrimeiraPergunta.Resposta.ALUGUEL, R.string.rec_aluguel, R.string.rec_aluguel_det)
         setContentView(raiz)
-        (focoOrigem ?: lista.getChildAt(0))?.requestFocus()
+        (focoOrigem ?: lista.getChildAt(essencial))?.requestFocus()
     }
 
     /** A linha "Já usava…" foi aberta: as origens aparecem no lugar dela. */
@@ -138,7 +141,7 @@ class BoasVindasActivity : Activity() {
 
         val faltam = Recursos.perigosasFaltando(this)
         // Rede de Sofys (27/11/2026): ao começar, a pergunta "Vamos ajudar outras casas?" uma vez só (opt-in).
-        val comecar = linha(getString(R.string.bv_comecar), getString(R.string.bv_comecar_det)) { HelpOtherHomesActivity.askOnce(this); finish() }
+        val comecar = linha(getString(R.string.mtv_ir_inicio), getString(R.string.bv_comecar_det)) { HelpOtherHomesActivity.askOnce(this); finish() }
         // Os passos que valem agora, na ordem em que fazem sentido. Cada um é (título, explicação, ação).
         val passos = mutableListOf<Triple<String, String, () -> Unit>>()
         fun passo(titulo: String, det: String, acao: () -> Unit) { passos += Triple(titulo, det, acao) }
@@ -222,7 +225,7 @@ class BoasVindasActivity : Activity() {
         Settings.Global.getInt(contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
 
     private fun abrir(i: Intent) = try { startActivity(i) } catch (e: Exception) {
-        try { startActivity(Intent(Settings.ACTION_SETTINGS)) } catch (_: Exception) {}
+        AbrirOuAvisar.tela(this, Intent(Settings.ACTION_SETTINGS))
     }
 
     // ---------------------------------------------------------------- peças (mesmo estilo das Configurações)

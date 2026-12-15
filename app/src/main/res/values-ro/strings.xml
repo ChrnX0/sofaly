@@ -71,7 +71,7 @@
     <string name="bv_titulo">Bun venit</string>
     <string name="bv_texto">Ecranul principal, ceasul, vremea, alarma și screensaverul funcționează deja. Activați restul aici dacă doriți (%1$s).</string>
     <string name="bv_comecar">Start</string>
-    <string name="bv_comecar_det">Merge la ecranul principal</string>
+    <string name="bv_comecar_det">Restul rămâne în Setări</string>
     <string name="bv_perm">Activați calendarul, locația și conturile</string>
     <string name="bv_perm_det">Evenimente din calendar, vremea din orașul dvs., inițiala contului pe profil</string>
     <string name="bv_teclas">Activați serviciul de taste</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Crește în 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (descărcat %2$.0f MB în %3$.1f s)</string>
-    <string name="vel_falhou">Test eșuat (fără internet sau server indisponibil)</string>
+    <string name="vel_falhou">Testul de viteză nu s-a încheiat. Verifică internetul și încearcă din nou.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  curent"</string>
@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">%1$s fixat, dar DECONECTAT (internetul funcționează și fără VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s conectat, dar Android nu a validat tunelul</string>
     <string name="diag_vpn_ok">%1$s conectat și funcțional</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv răspunde: vremea, podcasturile, transcrierea și restul funcționează</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv nu a răspuns. Totul acasă funcționează în continuare; vremea, căutarea de podcasturi și pluginurile așteaptă</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv este în pauză pentru întreținere. Totul acasă funcționează în continuare</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv răspunde, dar această parte nu merge: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online răspunde: vremea, podcasturile, transcrierea și restul funcționează</string>
+    <string name="diag_sofaly_sem">Sofaly online nu a răspuns. Totul acasă funcționează în continuare; vremea, căutarea de podcasturi și pluginurile așteaptă</string>
+    <string name="diag_sofaly_desligado">Sofaly online este în pauză pentru întreținere. Totul acasă funcționează în continuare</string>
+    <string name="diag_sofaly_falta">Sofaly online răspunde, dar această parte nu merge: %1$s</string>
     <string name="diag_sofaly_clima">vremea</string>
     <string name="diag_sofaly_podcasts">căutare de podcasturi</string>
     <string name="diag_sofaly_ia">transcrieri și rezumate</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">încă neverificat</string>
     <string name="atu_android9">necesită Android 9 sau mai nou</string>
     <string name="atu_ocupado">se verifică deja</string>
-    <string name="atu_erro">eroare: %1$s %2$s</string>
+    <string name="atu_erro">Nu s-au putut căuta actualizări: %1$s</string>
     <string name="atu_em_dia">la zi (instalată %1$d, cea mai nouă %2$d)</string>
     <string name="atu_sem_tag">Cel mai nou Release nu are versiune în etichetă</string>
     <string name="atu_sem_apk">Release %1$d fără fișierul aplicației sau codul de verificare</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">versiunea s-a schimbat de la ultima verificare</string>
     <string name="atu_instalando">se instalează %1$d (instalată %2$d)</string>
     <string name="atu_ok">actualizat</string>
-    <string name="atu_falhou">instalarea a eșuat (%1$d): %2$s</string>
+    <string name="atu_falhou">Actualizarea nu a fost instalată (cod %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versiunea %2$s nu s-a instalat de %1$d ori, așa că Sofaly așteaptă una mai nouă.</string>
     <string name="atu_ruim">versiunea %1$d s-a blocat pe acest TV imediat după instalare: nu va fi instalată din nou</string>
     <string name="atu_segurada">versiunea %1$d este reținută (probleme pe alte televizoare): aștept următoarea</string>
     <string name="atu_sem_espaco">spațiu insuficient pentru a instala %1$d: necesită %2$s liber, are %3$s</string>
@@ -703,6 +704,8 @@
     <string name="idioma_original">Original cu subtitrări</string>
     <string name="idioma_dublado">Dublat</string>
     <string name="idioma_legendado">Subtitrat</string>
+    <string name="player_canal_favorito">favorit</string>
+    <string name="filmes_na_lista">în lista ta de vizionare</string>
     <string name="idioma_dublado_curto">Dublat</string>
     <string name="idioma_versao_legendada">Versiune subtitrată</string>
     <string name="idioma_versao_dublada">Versiune dublată</string>
@@ -713,7 +716,7 @@
     <string name="legenda_acertada">Subtitrări sincronizate cu vorbirea · %1$s</string>
     <string name="legenda_pronta">Subtitrările sunt gata</string>
     <string name="legenda_nenhuma">Nicio subtitrare în limba TV-ului pentru acest videoclip</string>
-    <string name="legenda_erro">Nu s-au putut căuta subtitrări</string>
+    <string name="legenda_erro">Nu s-au putut căuta subtitrările. Verifică internetul și încearcă din nou.</string>
     <string name="legenda_invalida">Fișierul descărcat nu este o subtitrare</string>
     <string name="legenda_sem_conta">Adăugați cheia OpenSubtitles în Setări › TV și filme › Filme și seriale</string>
     <string name="legenda_escolher">Subtitrări pentru \"%1$s\"</string>
@@ -852,6 +855,10 @@
     <string name="st_formatando">Se formatează… poate dura câteva minute.</string>
     <string name="st_pronto">Gata.</string>
     <string name="st_falhou">Nu a funcționat: %1$s</string>
+    <string name="st_f_sem_espaco">spațiu liber insuficient</string>
+    <string name="st_f_ilegivel">unele foldere nu au putut fi citite</string>
+    <string name="st_f_medir">viteza nu a putut fi măsurată</string>
+    <string name="st_f_generico">eroare neașteptată (detalii în jurnal)</string>
     <string name="st_depois">Acum alegeți ce aplicații merg pe stickul USB.</string>
     <string name="st_pin">PIN-ul panoului pentru a schimba stickul USB</string>
     <string name="st_copiar_titulo">Copiați mai întâi ce conține? (%1$s)</string>

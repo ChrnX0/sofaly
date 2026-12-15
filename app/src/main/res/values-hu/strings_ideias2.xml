@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">fényerő</string>
     <string name="casa_tecla_segurar_ok">OK NYOMVA</string>
     <string name="ca_liberado">Felszabadítva: %1$s. Most szabad: %2$s.</string>
-    <string name="ca_sem_shell">A beépített shell ki van kapcsolva, így a gyorsítótárat nem sikerült üríteni.</string>
-    <string name="ca_falhou">Nem sikerült üríteni a gyorsítótárat: %1$s</string>
+    <string name="ca_sem_shell">A Sofaly speciális hozzáférése ki van kapcsolva, ezért az ideiglenes fájlok nem törlődtek.</string>
+    <string name="ca_falhou">Nem sikerült törölni az ideiglenes fájlokat: %1$s</string>
     <string name="ta_desligado">Ki. Kapcsolja be a(z) „%1$s” lehetőséget itt: %2$s.</string>
     <string name="ta_nada">Semmi sem szól.</string>
     <string name="ta_sem_acesso">Nincs hozzáférés ahhoz, ami szól (az értesítési hozzáférés ki van kapcsolva).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">Android rendszer (%1$d szolgáltatás)</string>
     <string name="cr_nada">Még nincs mérés.</string>
-    <string name="cr_sem_acesso">Nincs hozzáférés az alkalmazáshasználathoz. A shell önjavítása megadja.</string>
+    <string name="cr_sem_acesso">Nincs hozzáférés az alkalmazáshasználathoz. A Sofaly speciális hozzáférése magától helyreállítja.</string>
     <string name="noite_teto_casa">Éjszakai hangerőkorlát mindenkinek</string>
 </resources>

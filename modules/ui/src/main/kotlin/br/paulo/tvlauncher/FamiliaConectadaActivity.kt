@@ -73,18 +73,31 @@ class FamiliaConectadaActivity : Activity() {
             }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         // Validade do link: sem limite (padrão), 7 ou 30 dias. Vencido, o link vale como desligado e a tela faz outro.
+        // OK abre a lista com as 3 escolhas à vista, em vez de girar um valor por toque (simplificação das telas, 15/12/2026).
         val dias = FamiliaConectada.validadeDias(this)
+        val opcoesDias = FamiliaConectada.Regras.VALIDADES   // a mesma lista que o painel oferece (PanelConnectedFamily)
         col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_validade), getString(R.string.famc_validade_det),
             Estilo.valor(this, getString(when (dias) { 7 -> R.string.famc_validade_7; 30 -> R.string.famc_validade_30; else -> R.string.famc_validade_sempre }), seta = false)).apply {
             setOnClickListener {
-                FamiliaConectada.definirValidade(this@FamiliaConectadaActivity, FamiliaConectada.Regras.proximaValidade(dias)); recreateOnce()
+                val a = this@FamiliaConectadaActivity
+                Estilo.lista(a, getString(R.string.famc_validade),
+                    opcoesDias.map { getString(when (it) { 7 -> R.string.famc_validade_7; 30 -> R.string.famc_validade_30; else -> R.string.famc_validade_sempre }) },
+                    marcadas = listOf(opcoesDias.indexOf(dias).coerceAtLeast(0))) { i ->
+                    FamiliaConectada.definirValidade(a, opcoesDias[i]); recreateOnce()
+                }
             }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_trocar), getString(R.string.famc_trocar_det)).apply {
-            setOnClickListener { FamiliaConectada.novoLink(this@FamiliaConectadaActivity); recreateOnce() }
-        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        col.addView(Estilo.linhaOpcao(this, getString(R.string.famc_desligar)).apply {
-            setOnClickListener { FamiliaConectada.desligar(this@FamiliaConectadaActivity); finish() }
+        // Trocar o link e desligar: ações raras (e desligar corta a família), então ficam um degrau abaixo, numa lista só,
+        // em vez de duas linhas sempre à vista (lei de Hick; antes eram 8 linhas na coluna).
+        col.addView(Estilo.linhaOpcao(this, getString(R.string.cont_mais_opcoes)).apply {
+            setOnClickListener {
+                val a = this@FamiliaConectadaActivity
+                Estilo.lista(a, getString(R.string.famc_titulo),
+                    listOf(Estilo.comInfo(getString(R.string.famc_trocar), getString(R.string.famc_trocar_det)), getString(R.string.famc_desligar)),
+                    separarUltimo = true) { i ->
+                    if (i == 0) { FamiliaConectada.novoLink(a); recreateOnce() } else { FamiliaConectada.desligar(a); finish() }
+                }
+            }
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
         col.addView(AjustarNoCelular.linha(this, DestinoPainel.FAMILIA_CONECTADA, getString(R.string.famc_titulo)), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })

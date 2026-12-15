@@ -135,23 +135,55 @@ object PlayerDados {
         return canaisDeArray(a, fonte)
     }
 
+    /**
+     * Um canal como está no cache da conta, antes de remontar o endereço com a conta Xtream: os mesmos campos do JSON
+     * ([canaisParaJson]) e da cópia binária ([CatalogBin.lerCanais], 15/12/2026). As duas leituras passam por
+     * [canaisDeGuardados], então a regra (endereço, TV de volta, ids antigos, guia repetido) é uma só.
+     */
+    data class CanalGuardado(
+        val id: String, val nome: String, val numero: Int, val grupo: String, val logo: String, val url: String,
+        val guia: String, val ua: String, val arq: Int, val add: Long, val dg: String,
+    )
+
+    /** Os canais do JSON do cache como estão guardados (item que não é objeto fica de fora, como sempre). */
+    fun guardadosDeArray(a: JSONArray): List<CanalGuardado> = (0 until a.length()).mapNotNull { i ->
+        val o = a.optJSONObject(i) ?: return@mapNotNull null
+        CanalGuardado(o.optString("id"), o.optString("nome"), o.optInt("n"), o.optString("g"), o.optString("logo"),
+            o.optString("url"), o.optString("guia"), o.optString("ua"), o.optInt("arq"), o.optLong("add"), o.optString("dg"))
+    }
+
     /** Converte a lista já aberta. Quem precisa saber que o texto NÃO era uma lista abre o [JSONArray] e chama esta (sem ler duas vezes). */
-    fun canaisDeArray(a: JSONArray, fonte: FonteTv): List<Canal> {
+    fun canaisDeArray(a: JSONArray, fonte: FonteTv): List<Canal> = canaisDeGuardados(guardadosDeArray(a), fonte)
+
+    /**
+     * [tempos], se vier: recebe os ms de [0] montar endereços e canais e [1] limpar o guia repetido (SharedGuideId), para o
+     * log da abertura dizer qual parte pesa.
+     */
+    fun canaisDeGuardados(guardados: List<CanalGuardado>, fonte: FonteTv, tempos: LongArray? = null): List<Canal> {
+        val t0 = System.nanoTime()
         val conta = fonte.xtream
-        val lidos = (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("id")
+        // Xtream: o começo do endereço é o mesmo em todos os canais; feito e conferido uma vez. Aceito o começo, o
+        // endereço inteiro também é (o resto é o id codificado, sem espaço, e ".ts"); senão confere canal a canal.
+        val prefixo = conta?.let { Xtream.prefixoCanal(it) }
+        val prefixoAceito = prefixo != null && M3u.urlAceita(prefixo)
+        val lidos = guardados.mapNotNull { g ->
+            val id = g.id
             // Xtream: id "x123" -> stream 123. Sem conta (fonte M3U), vale o endereço guardado.
-            val url = if (conta != null) id.removePrefix("x").takeIf { id.startsWith("x") && it.isNotEmpty() }?.let { Xtream.urlCanal(conta, it) }
-                else o.optString("url")
-            if (url == null || !M3u.urlAceita(url)) null
-            else Canal(id, o.optString("nome"), o.optInt("n"), o.optString("g"), o.optString("logo"), url,
-                o.optString("guia"), o.optString("ua"), TvDeVolta.dias(o.optInt("arq")), o.optLong("add").coerceAtLeast(0),
-                o.optString("dg"))
+            val url = if (prefixo != null) id.removePrefix("x").takeIf { id.startsWith("x") && it.isNotEmpty() }?.let { Xtream.urlCanal(prefixo, it) }
+                else g.url
+            if (url == null || (!prefixoAceito && !M3u.urlAceita(url))) null
+            else Canal(id, g.nome, g.numero, g.grupo, g.logo, url, g.guia, g.ua, TvDeVolta.dias(g.arq), g.add.coerceAtLeast(0), g.dg)
         }
+        val t1 = System.nanoTime()
+        val saida = montarIds(lidos, conta != null)
+        if (tempos != null && tempos.size >= 2) { tempos[0] = (t1 - t0) / 1_000_000; tempos[1] = (System.nanoTime() - t1) / 1_000_000 }
+        return saida
+    }
+
+    private fun montarIds(lidos: List<Canal>, xtream: Boolean): List<Canal> {
         // Cache gravado antes do id estável (player-8) ainda tem a URL como id: refaz os ids do mesmo jeito que M3u.ler,
         // senão o favorito migrado não acharia o canal por até 12 h (validade do cache).
-        if (conta != null || lidos.none { IdCanal.pareceUrl(it.id) }) return SharedGuideId.clean(lidos)
+        if (xtream || lidos.none { IdCanal.pareceUrl(it.id) }) return SharedGuideId.clean(lidos)
         // O id é refeito com o tvg-id ORIGINAL (IdCanal.estavel usa o guiaId): o guia repetido só é limpo depois.
         return SharedGuideId.clean(M3u.desduplicarIds(lidos.map { c ->
             // "Canal N" é o nome de reserva de canal sem nome (M3u.ler): o id dele é o resumo da URL, como na lista nova.

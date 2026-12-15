@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">แบบอักษร</string>
     <string name="fc_baixando">กำลังดาวน์โหลด…</string>
-    <string name="fc_falhou">ดาวน์โหลดไม่ได้ ตรวจสอบอินเทอร์เน็ต</string>
+    <string name="fc_falhou">ดาวน์โหลดไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
     <string name="ck_formato">รูปแบบเวลา</string>
     <string name="ck_auto">อัตโนมัติ</string>
     <string name="ck_24">24 ชม. (15:40)</string>

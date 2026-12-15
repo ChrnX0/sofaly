@@ -53,7 +53,7 @@ internal fun MainActivity.avaliarSemInternet() {
     ui.removeCallbacks(tarefaSemInternet)
     // HOME parada = não rearma o ciclo de 60 s: o NetworkCallback pode ter deixado um post na fila depois do onPause.
     // O onResume põe homeNaFrente = true antes de chamar esta função, então a volta continua avaliando.
-    if (isDestroyed || !homeNaFrente || !semRede.pronta) return
+    if (!SemInternet.podeAvaliar(isDestroyed, homeNaFrente, semRede.pronta)) return
     // getAllNetworks + getNetworkCapabilities de cada rede são chamadas ao sistema: fora da thread da tela (atrace da Sala,
     // 09/12/2026). Só vale a resposta da avaliação mais nova; a pílula fica como estava até ela chegar.
     val app = applicationContext

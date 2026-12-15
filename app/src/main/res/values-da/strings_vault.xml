@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Skyboks</string>
+    <string name="vlt_explica">En krypteret kopi af denne tv\'s indstillinger, gemt i 90 dage. Slået fra som standard. Kun den allerede krypterede fil forlader tv\'et; adgangskoden aldrig.</string>
+    <string name="vlt_ligado">til</string>
+    <string name="vlt_desligado">fra</string>
+    <string name="vlt_enviar">Send en kopi nu</string>
+    <string name="vlt_restaurar">Gendan fra skyen</string>
+    <string name="vlt_apagar">Slet kopien i skyen</string>
+    <string name="vlt_copia">Kopi i skyen</string>
+    <string name="vlt_copia_nenhuma">ingen</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Slå først skyboksen til.</string>
+    <string name="vlt_enviado">Kopi sendt til skyen.</string>
+    <string name="vlt_vazio">Der er ingen kopi i skyen.</string>
+    <string name="vlt_apagar_pergunta">Slet kopien gemt i skyen? Dette tv ændres ikke.</string>
+    <string name="vlt_apagado">Kopien i skyen er slettet.</string>
+    <string name="vlt_apagar_ok">Slet</string>
+    <string name="vlt_erro_grande">Sikkerhedskopien er over 1 MB, skyens grænse.</string>
+    <string name="vlt_erro_limite">Daglig grænse nået. Prøv igen i morgen.</string>
+    <string name="vlt_erro_indisp">Skyboksen er ikke tilgængelig lige nu.</string>
+    <string name="vlt_erro_rede">Ingen forbindelse til Sofalys server.</string>
+    <string name="vlt_erro_recusado">Serveren afviste anmodningen.</string>
+</resources>

@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.network.SemInternet
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -28,8 +30,12 @@ class HomeOfflineStateTest {
 
     // Defeito de 08/12/2026: um post do NetworkCallback que roda depois do onPause rearmava o ciclo de 60 s com a HOME parada.
     @Test fun avaliarSemInternetNaoRodaComAHomeParada() {
-        val f = CodeSource.file("HomeOffline.kt").readText()
-        val corpo = f.substringAfter("fun MainActivity.avaliarSemInternet()").substringBefore("tarefaSemInternet, ")
-        assertTrue("guarda com homeNaFrente em avaliarSemInternet", Regex("""if \(isDestroyed \|\| !homeNaFrente""").containsMatchIn(corpo))
+        assertTrue(SemInternet.podeAvaliar(destruida = false, homeNaFrente = true, pronta = true))
+        assertFalse("HOME parada", SemInternet.podeAvaliar(destruida = false, homeNaFrente = false, pronta = true))
+        assertFalse("HOME destruída", SemInternet.podeAvaliar(destruida = true, homeNaFrente = true, pronta = true))
+        assertFalse("pílula ainda não pronta", SemInternet.podeAvaliar(destruida = false, homeNaFrente = true, pronta = false))
+        // e a MainActivity de fato pergunta antes de avaliar (o fio entre a regra e o código)
+        val corpo = CodeSource.file("HomeOffline.kt").readText().substringAfter("fun MainActivity.avaliarSemInternet()").substringBefore("tarefaSemInternet, ")
+        assertTrue(corpo.contains("SemInternet.podeAvaliar(isDestroyed, homeNaFrente, semRede.pronta)"))
     }
 }

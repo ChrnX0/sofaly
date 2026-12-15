@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">lysstyrke</string>
     <string name="casa_tecla_segurar_ok">HOLD OK</string>
     <string name="ca_liberado">Frigjorde %1$s. Ledigt nu: %2$s.</string>
-    <string name="ca_sem_shell">Den indbyggede shell er slået fra, så cachen kunne ikke ryddes.</string>
-    <string name="ca_falhou">Kunne ikke rydde cachen: %1$s</string>
+    <string name="ca_sem_shell">Sofalys avancerede adgang er slået fra, så de midlertidige filer blev ikke ryddet.</string>
+    <string name="ca_falhou">Kunne ikke rydde midlertidige filer: %1$s</string>
     <string name="ta_desligado">Fra. Slå „%1$s“ til i %2$s.</string>
     <string name="ta_nada">Intet afspilles.</string>
     <string name="ta_sem_acesso">Ingen adgang til, hvad der afspilles (adgang til notifikationer er slået fra).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Hotspot</string>
     <string name="cr_servico">Android-systemet (tjeneste %1$d)</string>
     <string name="cr_nada">Intet målt endnu.</string>
-    <string name="cr_sem_acesso">Ingen adgang til appbrug. Shellens selvreparation giver den.</string>
+    <string name="cr_sem_acesso">Ingen adgang til appbrug. Sofalys avancerede adgang løser det selv.</string>
     <string name="noite_teto_casa">Lydgrænse om natten for alle</string>
 </resources>

@@ -69,10 +69,10 @@
     <string name="rec_tudo">nada faltando</string>
     <string name="rec_faltam">%1$d de %2$d recursos faltando</string>
     <!-- BoasVindasActivity.kt -->
-    <string name="bv_titulo">Bem-vindo</string>
+    <string name="bv_titulo">Boas-vindas</string>
     <string name="bv_texto">A tela inicial, o relógio, o clima, o despertador e o protetor já funcionam. O resto liga aqui, se você quiser (%1$s).</string>
     <string name="bv_comecar">Começar</string>
-    <string name="bv_comecar_det">Vai para a tela inicial</string>
+    <string name="bv_comecar_det">O que faltar fica em Configurações</string>
     <string name="bv_perm">Ligar agenda, localização e contas</string>
     <string name="bv_perm_det">Eventos no calendário, clima da sua cidade, inicial da conta no perfil</string>
     <string name="bv_teclas">Ligar o serviço de teclas</string>
@@ -292,7 +292,7 @@
     <string name="som_rampa2">Sobe em 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (baixou %2$.0f MB em %3$.1f s)</string>
-    <string name="vel_falhou">Teste falhou (sem internet ou servidor fora do ar)</string>
+    <string name="vel_falhou">O teste de velocidade não terminou. Confira a internet e tente de novo.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  atual"</string>
@@ -353,10 +353,10 @@
     <string name="diag_vpn_desc">%1$s fixada, mas DESCONECTADA (a internet segue sem VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s conectada, mas o Android não validou o túnel</string>
     <string name="diag_vpn_ok">%1$s conectada e funcionando</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv respondendo: clima, podcasts, transcrição e o resto funcionando</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv não respondeu. Tudo em casa segue funcionando; clima, busca de podcasts e plugins esperam</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv está pausado para manutenção. Tudo em casa segue funcionando</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv responde, mas esta parte está fora: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online respondendo: clima, podcasts, transcrição e o resto funcionando</string>
+    <string name="diag_sofaly_sem">Sofaly online não respondeu. Tudo em casa segue funcionando; clima, busca de podcasts e plugins esperam</string>
+    <string name="diag_sofaly_desligado">Sofaly online está pausado para manutenção. Tudo em casa segue funcionando</string>
+    <string name="diag_sofaly_falta">Sofaly online responde, mas esta parte está fora: %1$s</string>
     <string name="diag_sofaly_clima">clima</string>
     <string name="diag_sofaly_podcasts">busca de podcasts</string>
     <string name="diag_sofaly_ia">transcrição e resumos</string>
@@ -407,7 +407,7 @@
     <string name="atu_nunca">ainda não verificou</string>
     <string name="atu_android9">precisa do Android 9 ou mais novo</string>
     <string name="atu_ocupado">já está verificando</string>
-    <string name="atu_erro">erro: %1$s %2$s</string>
+    <string name="atu_erro">Não deu para procurar atualizações: %1$s</string>
     <string name="atu_em_dia">em dia (instalada %1$d, última %2$d)</string>
     <string name="atu_sem_tag">O último Release não tem versão na tag</string>
     <string name="atu_sem_apk">Release %1$d sem o arquivo do app ou o código de verificação</string>
@@ -422,7 +422,8 @@
     <string name="atu_trocou">a versão mudou desde a última procura</string>
     <string name="atu_instalando">instalando %1$d (instalada %2$d)</string>
     <string name="atu_ok">atualizado</string>
-    <string name="atu_falhou">instalação falhou (%1$d): %2$s</string>
+    <string name="atu_falhou">A atualização não foi instalada (código %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">A versão %2$s falhou %1$d vezes na instalação, então o Sofaly espera uma mais nova.</string>
     <string name="atu_ruim">a versão %1$d caiu nesta TV logo depois de instalar: não instalo de novo</string>
     <string name="atu_segurada">a versão %1$d está segurada (deu problema em outras TVs): espero a próxima</string>
     <string name="atu_sem_espaco">sem espaço para instalar a %1$d: precisa de %2$s livres, tem %3$s</string>
@@ -705,6 +706,8 @@
     <string name="idioma_original">Original com legenda</string>
     <string name="idioma_dublado">Dublado</string>
     <string name="idioma_legendado">Legendado</string>
+    <string name="player_canal_favorito">favorito</string>
+    <string name="filmes_na_lista">na sua lista para assistir</string>
     <string name="idioma_dublado_curto">Dublado</string>
     <string name="idioma_versao_legendada">Versão legendada</string>
     <string name="idioma_versao_dublada">Versão dublada</string>
@@ -715,7 +718,7 @@
     <string name="legenda_acertada">Legenda acertada pela fala · %1$s</string>
     <string name="legenda_pronta">Legenda pronta</string>
     <string name="legenda_nenhuma">Nenhuma legenda em português para este vídeo</string>
-    <string name="legenda_erro">Não consegui buscar a legenda</string>
+    <string name="legenda_erro">Não deu para buscar a legenda. Confira a internet e tente de novo.</string>
     <string name="legenda_invalida">O arquivo baixado não é uma legenda</string>
     <string name="legenda_sem_conta">Cadastre a chave do OpenSubtitles em Configurações › TV e filmes › Filmes e séries</string>
     <string name="legenda_escolher">Legendas para \"%1$s\"</string>
@@ -854,6 +857,10 @@
     <string name="st_formatando">Formatando… pode levar alguns minutos.</string>
     <string name="st_pronto">Pronto.</string>
     <string name="st_falhou">Não deu certo: %1$s</string>
+    <string name="st_f_sem_espaco">não há espaço livre suficiente</string>
+    <string name="st_f_ilegivel">algumas pastas não puderam ser lidas</string>
+    <string name="st_f_medir">não deu para medir a velocidade</string>
+    <string name="st_f_generico">erro inesperado (detalhes no registro)</string>
     <string name="st_depois">Agora escolha quais apps vão para o pendrive.</string>
     <string name="st_pin">PIN do painel para mexer no pendrive</string>
     <string name="st_copiar_titulo">Copiar o que tem nele antes? (%1$s)</string>

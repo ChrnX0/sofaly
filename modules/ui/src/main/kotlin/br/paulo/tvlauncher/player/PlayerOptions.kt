@@ -294,12 +294,13 @@ internal fun PlayerActivity.alternarPausa() {
     tela.removeCallbacks(pausaEstourou)
     tela.postDelayed(pausaEstourou, estoura)
     mostrarInfo()
+    LiveAnnounce.toggle(vivo, false, getString(R.string.anuncio_pausado), getString(R.string.anuncio_tocando))
 }
 
 internal fun PlayerActivity.continuarPausa() {
     val p = player ?: return
     tela.removeCallbacks(pausaEstourou)
-    if (pausa.continuar(p)) mostrarInfo() else { voltarAoVivo(); mostrarAvisoBreve(getString(R.string.pausa_voltou)) }
+    if (pausa.continuar(p)) { mostrarInfo(); LiveAnnounce.toggle(vivo, true, getString(R.string.anuncio_pausado), getString(R.string.anuncio_tocando)) } else { voltarAoVivo(); mostrarAvisoBreve(getString(R.string.pausa_voltou)) }
 }
 
 /** Ao vivo de novo, no mesmo canal: recomeça a mídia (o tocar descarta o que estava na memória). */

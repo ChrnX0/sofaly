@@ -53,7 +53,9 @@ object PlayerArmazem {
     fun arquivoCanais(ctx: Context, fonte: FonteTv): File {
         if (PlayerDados.cacheSemSegredo(fonte)) return File(pastaCatalogo(ctx), nomeCanais(fonte))
         if (m3uLimpas.add(fonte.id)) runCatching {
-            pastaCatalogo(ctx).listFiles { f -> f.name == "${fonte.id}.canais.json" || f.name.startsWith("${fonte.id}.canais.json.tmp-") }
+            pastaCatalogo(ctx).listFiles { f -> f.name == "${fonte.id}.canais.json" || f.name.startsWith("${fonte.id}.canais.json.tmp-") ||
+                // e a cópia binária dele (CatalogBin), que também leva os endereços
+                f.name == "${fonte.id}.canais.json.bin" || f.name.startsWith("${fonte.id}.canais.json.bin.tmp-") }
                 ?.forEach { it.delete() }
         }
         return File(pasta(ctx), nomeCanais(fonte))
@@ -65,9 +67,9 @@ object PlayerArmazem {
     fun nomeCanais(fonte: FonteTv): String =
         if (PlayerDados.cacheSemSegredo(fonte)) "${fonte.id}.canais.json" else "${fonte.id}.m3u-canais.json"
 
-    /** Arquivo de catálogo (pode ir para o pen drive), inclusive os temporários de uma gravação que não terminou. */
+    /** Arquivo de catálogo (pode ir para o pen drive), inclusive as cópias binárias (CatalogBin) e os temporários de uma gravação que não terminou. */
     fun ehCatalogo(nome: String): Boolean =
-        Regex("""^[A-Za-z0-9_-]+\.(canais|filmes|series)\.json(\.tmp-[0-9a-f]+)?$""").matches(nome)
+        Regex("""^[A-Za-z0-9_-]+\.(canais|filmes|series)\.json(\.bin)?(\.tmp-[0-9a-f]+)?$""").matches(nome)
 
     // ---------------------------------------------------------------- contas
 
@@ -518,6 +520,31 @@ object PlayerArmazem {
         }
         Ultimo(o.getString("id"), o.optInt("numero"), o.optString("nome").takeSafe(60), programas, o.optString("g").take(120))
     }.getOrNull()
+
+    // ---- saída do player (ilha "Voltar para o canal", 15/12/2026)
+    // Fica FORA de files/player: a memória do "ultimoLiberado" da HOME olha os arquivos dessa pasta, e a marca muda
+    // a cada saída. Arquivo (não prefs) porque quem grava é o processo ":player" e quem lê é a HOME.
+    private fun arquivoSaida(ctx: Context) = File(ctx.filesDir, "player_saida.json")
+
+    /** Marca que a pessoa saiu do canal [id] agora (a HOME oferece a volta por alguns minutos). */
+    fun marcarSaida(ctx: Context, id: String, agora: Long = System.currentTimeMillis()) {
+        val destino = arquivoSaida(ctx)
+        val tmp = File.createTempFile("player_saida.", ".tmp", ctx.filesDir)
+        try {
+            tmp.writeText(JSONObject().put("id", id).put("em", agora).toString())
+            if (!tmp.renameTo(destino)) destino.writeText(tmp.readText())
+        } catch (e: Exception) {
+            Log.w(TAG, "saida: ${e.javaClass.simpleName}")
+        } finally { tmp.delete() }
+    }
+
+    /** Canal e instante da última saída do player, ou null. */
+    fun saida(ctx: Context): Pair<String, Long>? = runCatching {
+        val o = JSONObject(arquivoSaida(ctx).readText())
+        o.getString("id").takeIf { it.isNotEmpty() }?.let { it to o.getLong("em") }
+    }.getOrNull()
+
+    fun limparSaida(ctx: Context) { arquivoSaida(ctx).delete() }
 
     fun ultimoCanal(ctx: Context): String? = ultimo(ctx)?.id ?: prefs(ctx).getString("ultimo", null)?.takeUnless(IdCanal::pareceUrl)
 

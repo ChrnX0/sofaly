@@ -7,6 +7,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import br.paulo.tvlauncher.backup.StorageFailure.Tipo
 
 class AppStorageTest {
     private val nosso = "tv.sofaly.launcher"
@@ -50,5 +51,30 @@ class AppStorageTest {
         assertTrue(AppStorageRules.arriscado(300 * mb, 1))
         assertTrue(AppStorageRules.arriscado(50 * mb, 20))
         assertFalse(AppStorageRules.arriscado(299 * mb, 19))
+    }
+}
+
+class StorageFailureTest {
+    private fun c(s: String?) = br.paulo.tvlauncher.backup.StorageFailure.classificar(s)
+
+    @Test fun motivosDoBackendViramCategoria() {
+        assertEquals(Tipo.SEM_SHELL, c("shell"))
+        assertEquals(Tipo.SEM_PENDRIVE, c("sem_adotado"))
+        assertEquals(Tipo.MEDIR, c(br.paulo.tvlauncher.backup.StorageFailure.MEDIR))
+        assertEquals(Tipo.ILEGIVEL, c("sem ler: DCIM, Movies"))
+        assertEquals(Tipo.SEM_ESPACO, c("Failure [MOVE_FAILED_INSUFFICIENT_STORAGE]"))
+        assertEquals(Tipo.SEM_ESPACO, c("write failed: No space left on device"))
+    }
+
+    @Test fun nomeDoAppNaFrenteNaoEscondeOMotivo() {
+        assertEquals(Tipo.SEM_ESPACO, c("RetroArch: Failure [MOVE_FAILED_INSUFFICIENT_STORAGE]"))
+        assertEquals(Tipo.SEM_PENDRIVE, c("Jogo: sem_adotado"))
+    }
+
+    @Test fun textoDesconhecidoNuncaVazaCru() {
+        assertEquals(Tipo.GENERICO, c("invalid"))
+        assertEquals(Tipo.GENERICO, c("?"))
+        assertEquals(Tipo.GENERICO, c(null))
+        assertEquals(Tipo.GENERICO, c("java.lang.IllegalStateException: boom"))
     }
 }

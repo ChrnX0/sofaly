@@ -35,7 +35,7 @@ class ArquivosAvisoActivity : Activity() {
         val porApp = Intent(ACAO_POR_APP, Uri.parse("package:$packageName"))
         val geral = Intent(ACAO_GERAL)
         for (i in listOf(porApp, geral)) {
-            try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return } catch (_: ActivityNotFoundException) { }
+            try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return } catch (_: ActivityNotFoundException) { /* sem app para esse tipo: cai no próximo jeito de abrir */ }
         }
     }
 

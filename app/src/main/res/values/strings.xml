@@ -71,7 +71,7 @@
     <string name="bv_titulo">Welcome</string>
     <string name="bv_texto">The home screen, clock, weather, alarm and screensaver already work. Turn on the rest here if you want (%1$s).</string>
     <string name="bv_comecar">Start</string>
-    <string name="bv_comecar_det">Goes to the home screen</string>
+    <string name="bv_comecar_det">Anything left stays in Settings</string>
     <string name="bv_perm">Turn on calendar, location and accounts</string>
     <string name="bv_perm_det">Calendar events, weather for your city, account initial on the profile</string>
     <string name="bv_teclas">Turn on the key service</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Rises over 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (downloaded %2$.0f MB in %3$.1f s)</string>
-    <string name="vel_falhou">Test failed (no internet or server down)</string>
+    <string name="vel_falhou">The speed test did not finish. Check the internet and try again.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  current"</string>
@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">%1$s pinned, but DISCONNECTED (internet keeps working without VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s connected, but Android did not validate the tunnel</string>
     <string name="diag_vpn_ok">%1$s connected and working</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv answering: weather, podcasts, transcripts and the rest are working</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv did not answer. Everything at home keeps working; weather, podcast search and plugins wait</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv is paused for maintenance. Everything at home keeps working</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv is answering, but this part is down: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online answering: weather, podcasts, transcripts and the rest are working</string>
+    <string name="diag_sofaly_sem">Sofaly online did not answer. Everything at home keeps working; weather, podcast search and plugins wait</string>
+    <string name="diag_sofaly_desligado">Sofaly online is paused for maintenance. Everything at home keeps working</string>
+    <string name="diag_sofaly_falta">Sofaly online is answering, but this part is down: %1$s</string>
     <string name="diag_sofaly_clima">weather</string>
     <string name="diag_sofaly_podcasts">podcast search</string>
     <string name="diag_sofaly_ia">transcripts and summaries</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">not checked yet</string>
     <string name="atu_android9">needs Android 9 or newer</string>
     <string name="atu_ocupado">already checking</string>
-    <string name="atu_erro">error: %1$s %2$s</string>
+    <string name="atu_erro">Could not check for updates: %1$s</string>
     <string name="atu_em_dia">up to date (installed %1$d, latest %2$d)</string>
     <string name="atu_sem_tag">The latest Release has no version in its tag</string>
     <string name="atu_sem_apk">Release %1$d has no app file or checksum</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">the version changed since the last check</string>
     <string name="atu_instalando">installing %1$d (installed %2$d)</string>
     <string name="atu_ok">updated</string>
-    <string name="atu_falhou">install failed (%1$d): %2$s</string>
+    <string name="atu_falhou">The update did not install (code %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Version %2$s failed to install %1$d times, so Sofaly will wait for a newer one.</string>
     <string name="atu_ruim">version %1$d crashed on this TV right after installing: will not install it again</string>
     <string name="atu_segurada">version %1$d is on hold (it had problems on other TVs): waiting for the next one</string>
     <string name="atu_sem_espaco">not enough space to install %1$d: needs %2$s free, has %3$s</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Original with subtitles</string>
     <string name="idioma_dublado">Dubbed</string>
     <string name="idioma_legendado">Subtitled</string>
+    <string name="player_canal_favorito">favorite</string>
+    <string name="filmes_na_lista">on your watchlist</string>
     <string name="idioma_dublado_curto">Dubbed</string>
     <string name="idioma_versao_legendada">Subtitled version</string>
     <string name="idioma_versao_dublada">Dubbed version</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">Subtitles matched to the speech · %1$s</string>
     <string name="legenda_pronta">Subtitles ready</string>
     <string name="legenda_nenhuma">No subtitles in the TV’s language for this video</string>
-    <string name="legenda_erro">Could not search for subtitles</string>
+    <string name="legenda_erro">Could not search for subtitles. Check the internet and try again.</string>
     <string name="legenda_invalida">The downloaded file is not a subtitle</string>
     <string name="legenda_sem_conta">Add your OpenSubtitles key in Settings › TV and movies › Movies and series</string>
     <string name="legenda_escolher">Subtitles for \"%1$s\"</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Formatting… this can take a few minutes.</string>
     <string name="st_pronto">Done.</string>
     <string name="st_falhou">It didn\'t work: %1$s</string>
+    <string name="st_f_sem_espaco">not enough free space</string>
+    <string name="st_f_ilegivel">some folders could not be read</string>
+    <string name="st_f_medir">could not measure the speed</string>
+    <string name="st_f_generico">unexpected error (details in the log)</string>
     <string name="st_depois">Now choose which apps go to the USB drive.</string>
     <string name="st_pin">Panel PIN to change the USB drive</string>
     <string name="st_copiar_titulo">Copy what\'s on it first? (%1$s)</string>

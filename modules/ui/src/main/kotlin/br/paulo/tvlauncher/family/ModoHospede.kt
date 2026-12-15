@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.AbrirOuAvisar
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.app.AlarmManager
@@ -204,6 +205,6 @@ object ModoHospede {
     fun talvezBoasVindas(a: Activity) {
         if (!ativo(a) || !prefs(a).getBoolean(BOAS_VINDAS, false)) return
         prefs(a).edit().putBoolean(BOAS_VINDAS, false).apply()
-        try { a.startActivity(TvScreens.intent(a, TvScreens.GUEST_WELCOME)) } catch (_: Exception) {}
+        AbrirOuAvisar.tela(a, TvScreens.intent(a, TvScreens.GUEST_WELCOME))
     }
 }

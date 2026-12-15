@@ -68,7 +68,7 @@
     <string name="bv_titulo">欢迎</string>
     <string name="bv_texto">主屏幕、时钟、天气、闹钟和屏幕保护程序已经可以使用。如需其他功能，可在此开启（%1$s）。</string>
     <string name="bv_comecar">开始</string>
-    <string name="bv_comecar_det">前往主屏幕</string>
+    <string name="bv_comecar_det">其余的都在设置里</string>
     <string name="bv_perm">开启日历、位置和账号</string>
     <string name="bv_perm_det">日历日程、你所在城市的天气、个人资料上的账号首字母</string>
     <string name="bv_teclas">开启按键服务</string>
@@ -242,7 +242,7 @@
     <string name="som_rampa1">1.5 分钟内渐强</string>
     <string name="som_rampa2">2 分钟内渐强</string>
     <string name="vel_resultado">网速：%1$.0f Mbps（%3$.1f 秒下载 %2$.0f MB）</string>
-    <string name="vel_falhou">测试失败（无网络或服务器中断）</string>
+    <string name="vel_falhou">速度测试未完成。请检查网络后重试。</string>
     <string name="esc_atual">"  ·  当前"</string>
     <string name="esc_botao">%1$s 按钮打开：</string>
     <string name="fd_nascer">日出 %1$s</string>
@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">已固定 %1$s，但已断开（没有 VPN 也能上网）</string>
     <string name="diag_vpn_nao_validada">%1$s 已连接，但 Android 未验证隧道</string>
     <string name="diag_vpn_ok">%1$s 已连接且工作正常</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv 正常响应:天气、播客、转写等都在运行</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv 没有响应。家里的功能照常使用;天气、播客搜索和插件暂时等待</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv 正在维护,暂停中。家里的功能照常使用</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv 有响应,但这部分出故障了:%1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online 正常响应:天气、播客、转写等都在运行</string>
+    <string name="diag_sofaly_sem">Sofaly online 没有响应。家里的功能照常使用;天气、播客搜索和插件暂时等待</string>
+    <string name="diag_sofaly_desligado">Sofaly online 正在维护,暂停中。家里的功能照常使用</string>
+    <string name="diag_sofaly_falta">Sofaly online 有响应,但这部分出故障了:%1$s</string>
     <string name="diag_sofaly_clima">天气</string>
     <string name="diag_sofaly_podcasts">播客搜索</string>
     <string name="diag_sofaly_ia">转写和摘要</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">尚未检查</string>
     <string name="atu_android9">需要 Android 9 或更高版本</string>
     <string name="atu_ocupado">正在检查</string>
-    <string name="atu_erro">错误：%1$s %2$s</string>
+    <string name="atu_erro">无法检查更新：%1$s</string>
     <string name="atu_em_dia">已是最新（已安装 %1$d，最新 %2$d）</string>
     <string name="atu_sem_tag">最新发布的标签中没有版本号</string>
     <string name="atu_sem_apk">Release %1$d 缺少应用文件或校验码</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">自上次检查后版本已变化</string>
     <string name="atu_instalando">正在安装 %1$d（已安装 %2$d）</string>
     <string name="atu_ok">已更新</string>
-    <string name="atu_falhou">安装失败（%1$d）：%2$s</string>
+    <string name="atu_falhou">更新未安装（代码 %1$d）：%2$s</string>
+    <string name="atu_falhou_vezes">版本 %2$s 安装失败 %1$d 次，因此 Sofaly 将等待更新的版本。</string>
     <string name="atu_ruim">版本 %1$d 安装后立即在此电视上崩溃：不会再次安装</string>
     <string name="atu_segurada">版本 %1$d 已暂缓(在其他电视上出了问题):等待下一个版本</string>
     <string name="atu_sem_espaco">空间不足,无法安装 %1$d:需要 %2$s 可用空间,当前 %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">原声带字幕</string>
     <string name="idioma_dublado">配音</string>
     <string name="idioma_legendado">字幕</string>
+    <string name="player_canal_favorito">收藏</string>
+    <string name="filmes_na_lista">在你的待看清单中</string>
     <string name="idioma_dublado_curto">配音</string>
     <string name="idioma_versao_legendada">字幕版</string>
     <string name="idioma_versao_dublada">配音版</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">字幕已按语音对齐 · %1$s</string>
     <string name="legenda_pronta">字幕已就绪</string>
     <string name="legenda_nenhuma">此视频没有电视语言的字幕</string>
-    <string name="legenda_erro">无法搜索字幕</string>
+    <string name="legenda_erro">无法搜索字幕。请检查网络后重试。</string>
     <string name="legenda_invalida">下载的文件不是字幕</string>
     <string name="legenda_sem_conta">请在 设置 › 电视和电影 › 电影和剧集 中添加你的 OpenSubtitles 密钥</string>
     <string name="legenda_escolher">“%1$s”的字幕</string>
@@ -807,6 +810,10 @@
     <string name="st_formatando">正在格式化… 可能需要几分钟。</string>
     <string name="st_pronto">完成。</string>
     <string name="st_falhou">没有成功：%1$s</string>
+    <string name="st_f_sem_espaco">可用空间不足</string>
+    <string name="st_f_ilegivel">有些文件夹无法读取</string>
+    <string name="st_f_medir">无法测量速度</string>
+    <string name="st_f_generico">出现意外错误（详情见日志）</string>
     <string name="st_depois">现在选择要移到 U 盘的应用。</string>
     <string name="st_pin">修改 U 盘需要面板 PIN</string>
     <string name="st_copiar_titulo">先复制上面的内容吗？（%1$s）</string>

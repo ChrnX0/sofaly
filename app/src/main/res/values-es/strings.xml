@@ -68,7 +68,7 @@
     <string name="bv_titulo">Bienvenida</string>
     <string name="bv_texto">La pantalla de inicio, el reloj, el clima, la alarma y el protector ya funcionan. Activa el resto aquí si quieres (%1$s).</string>
     <string name="bv_comecar">Empezar</string>
-    <string name="bv_comecar_det">Va a la pantalla de inicio</string>
+    <string name="bv_comecar_det">Lo que falte queda en Ajustes</string>
     <string name="bv_perm">Activar calendario, ubicación y cuentas</string>
     <string name="bv_perm_det">Eventos del calendario, clima de tu ciudad, inicial de la cuenta en el perfil</string>
     <string name="bv_teclas">Activar el servicio de teclas</string>
@@ -242,7 +242,7 @@
     <string name="som_rampa1">Sube en 1½ min</string>
     <string name="som_rampa2">Sube en 2 min</string>
     <string name="vel_resultado">Internet: %1$.0f Mbps (descargó %2$.0f MB en %3$.1f s)</string>
-    <string name="vel_falhou">La prueba falló (sin internet o servidor caído)</string>
+    <string name="vel_falhou">La prueba de velocidad no terminó. Revisa internet e inténtalo de nuevo.</string>
     <string name="esc_atual">"  ·  actual"</string>
     <string name="esc_botao">El botón %1$s abre:</string>
     <string name="fd_nascer">amanecer %1$s</string>
@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">%1$s fijada, pero DESCONECTADA (internet sigue funcionando sin VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s conectada, pero Android no validó el túnel</string>
     <string name="diag_vpn_ok">%1$s conectada y funcionando</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv responde: clima, podcasts, transcripción y lo demás funcionan</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv no respondió. Todo en casa sigue funcionando; clima, búsqueda de podcasts y plugins esperan</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv está en pausa por mantenimiento. Todo en casa sigue funcionando</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv responde, pero esta parte está caída: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online responde: clima, podcasts, transcripción y lo demás funcionan</string>
+    <string name="diag_sofaly_sem">Sofaly online no respondió. Todo en casa sigue funcionando; clima, búsqueda de podcasts y plugins esperan</string>
+    <string name="diag_sofaly_desligado">Sofaly online está en pausa por mantenimiento. Todo en casa sigue funcionando</string>
+    <string name="diag_sofaly_falta">Sofaly online responde, pero esta parte está caída: %1$s</string>
     <string name="diag_sofaly_clima">clima</string>
     <string name="diag_sofaly_podcasts">búsqueda de podcasts</string>
     <string name="diag_sofaly_ia">transcripción y resúmenes</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">aún no verificado</string>
     <string name="atu_android9">requiere Android 9 o más nuevo</string>
     <string name="atu_ocupado">ya está verificando</string>
-    <string name="atu_erro">error: %1$s %2$s</string>
+    <string name="atu_erro">No se pudo comprobar si hay actualizaciones: %1$s</string>
     <string name="atu_em_dia">al día (instalada %1$d, última %2$d)</string>
     <string name="atu_sem_tag">La última versión no tiene número en la etiqueta</string>
     <string name="atu_sem_apk">Release %1$d sin el archivo de la app o el código de verificación</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">la versión cambió desde la última verificación</string>
     <string name="atu_instalando">instalando %1$d (instalada %2$d)</string>
     <string name="atu_ok">actualizado</string>
-    <string name="atu_falhou">la instalación falló (%1$d): %2$s</string>
+    <string name="atu_falhou">La actualización no se instaló (código %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">La versión %2$s falló %1$d veces al instalarse, así que Sofaly esperará una más nueva.</string>
     <string name="atu_ruim">la versión %1$d se cerró en esta TV justo después de instalarse: no se volverá a instalar</string>
     <string name="atu_segurada">la versión %1$d está retenida (falló en otras TV): espero la siguiente</string>
     <string name="atu_sem_espaco">no hay espacio para instalar la %1$d: necesita %2$s libres, hay %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">Original con subtítulos</string>
     <string name="idioma_dublado">Doblado</string>
     <string name="idioma_legendado">Subtitulado</string>
+    <string name="player_canal_favorito">favorito</string>
+    <string name="filmes_na_lista">en tu lista para ver</string>
     <string name="idioma_dublado_curto">Doblado</string>
     <string name="idioma_versao_legendada">Versión subtitulada</string>
     <string name="idioma_versao_dublada">Versión doblada</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">Subtítulos ajustados a las voces · %1$s</string>
     <string name="legenda_pronta">Subtítulos listos</string>
     <string name="legenda_nenhuma">No hay subtítulos en el idioma de la TV para este video</string>
-    <string name="legenda_erro">No se pudieron buscar subtítulos</string>
+    <string name="legenda_erro">No se pudieron buscar los subtítulos. Revisa internet e inténtalo de nuevo.</string>
     <string name="legenda_invalida">El archivo descargado no es un subtítulo</string>
     <string name="legenda_sem_conta">Agrega tu clave de OpenSubtitles en Ajustes › TV y películas › Películas y series</string>
     <string name="legenda_escolher">Subtítulos para \"%1$s\"</string>
@@ -813,6 +816,10 @@
     <string name="st_formatando">Formateando… puede tardar unos minutos.</string>
     <string name="st_pronto">Listo.</string>
     <string name="st_falhou">No funcionó: %1$s</string>
+    <string name="st_f_sem_espaco">no hay espacio libre suficiente</string>
+    <string name="st_f_ilegivel">no se pudieron leer algunas carpetas</string>
+    <string name="st_f_medir">no se pudo medir la velocidad</string>
+    <string name="st_f_generico">error inesperado (detalles en el registro)</string>
     <string name="st_depois">Ahora elige qué apps van a la memoria USB.</string>
     <string name="st_pin">PIN del panel para cambiar la memoria USB</string>
     <string name="st_copiar_titulo">¿Copiar su contenido antes? (%1$s)</string>

@@ -325,6 +325,25 @@ class PlayerActivity : Activity() {
         return true
     }
 
+    override fun onPause() {
+        super.onPause()
+        // Ilha "Voltar para o canal" (15/12/2026): marca a saída só de canal que pode aparecer na HOME (nem oculto,
+        // nem bloqueado pelo controle dos pais); a HOME oferece a volta por 2 minutos.
+        // AQUI e SÍNCRONO (Revisão v501551): o Android só retoma a HOME depois que este onPause termina
+        // (A.onPause, B.onResume, A.onStop). Gravando no onStop, ou em outra thread, a HOME lia o arquivo antes
+        // e a pílula só aparecia no tique de 60 s. Um arquivo pequeno com rename atômico: poucos ms.
+        val c = atual
+        if (c != null && PlayerFiltro.podeIrParaHome(c, filtro.ocultas, parental)) PlayerArmazem.marcarSaida(applicationContext, c.id)
+        // Uma linha por saída: na prova da Sala (15/12/2026) não havia como ver se a marca foi gravada (o arquivo é privado).
+        val estado = when {
+            c == null -> "sem canal"
+            c.id.isEmpty() -> "id vazio"
+            PlayerFiltro.podeIrParaHome(c, filtro.ocultas, parental) -> "marcada"
+            else -> "canal oculto ou bloqueado"
+        }
+        android.util.Log.i("TvLauncher.Pilulas", "saida: $estado")
+    }
+
     override fun onStop() {
         super.onStop()
         visivel = false
@@ -351,6 +370,8 @@ class PlayerActivity : Activity() {
         // que ele ainda não pegou (o endereço tem usuário e senha da lista) não fica na memória do :player.
         gravacaoPedida?.let { Gravacoes.esquecerPedido(it) }
         tela.removeCallbacksAndMessages(null)
+        caixaFalha = null
+        JanelaTv.fecharDe(this)   // caixa de falha, busca, filtros ou PIN ainda abertas não seguram esta tela fechada
         disco.shutdown()   // não "Now": deixa terminar a última gravação (canal, recentes)
         super.onDestroy()
     }

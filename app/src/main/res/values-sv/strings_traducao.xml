@@ -192,7 +192,8 @@
     <string name="qr_pronto">Klart</string>
     <string name="qr_entrou">Telefonen loggade in på panelen.</string>
     <string name="qr_venceu">Koden har gått ut (den gäller i 2 min).\nTryck på \"%1$s\" för att visa en ny.</string>
-    <string name="qr_instrucoes">Rikta telefonkameran mot koden här bredvid. Telefonen öppnar panelen och loggar in, ingen PIN-kod behövs.\n\nTelefonen måste vara på hemmets wifi. Koden fungerar bara en gång, i %1$s till.\nInstallation, avinstallation och återställning av säkerhetskopia frågar fortfarande efter PIN-koden.</string>
+    <string name="qr_instrucoes">Telefonen måste vara på hemmets wifi. Rikta telefonkameran mot koden här bredvid. Telefonen öppnar panelen och loggar in, ingen PIN-kod behövs.\n\nKoden fungerar bara en gång, i %1$s till.\nInstallation, avinstallation och återställning av säkerhetskopia frågar fortfarande efter PIN-koden.</string>
+    <string name="qr_destino">Telefonen öppnas direkt på: ”%1$s”.</string>
     <string name="cc_dica_conta">På telefonen, tryck på \"Logga in med Google\" och använd %1$s (den här tv:ns konto).</string>
     <string name="cc_pin">Först, en PIN-kod</string>
     <string name="cc_pin_det">Ange PIN-koden i Inställningar › Hem och fjärråtkomst › Fjärråtkomst › Webbläsarpanel.\nDet är den du skriver när Claude ber om att logga in på tv:n.</string>

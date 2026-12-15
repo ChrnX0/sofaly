@@ -77,8 +77,23 @@ object Xtream {
      * Endereço do vídeo de um canal. "ts" é o padrão do protocolo; "m3u8" (HLS) quando o servidor permitir, porque
      * o Media3 se recupera melhor de queda de rede com HLS.
      */
-    fun urlCanal(conta: Conta, streamId: String, formato: String = "ts"): String =
-        "${conta.servidor}/live/${cod(conta.usuario)}/${cod(conta.senha)}/${cod(streamId)}.${if (formato == "m3u8") "m3u8" else "ts"}"
+    fun urlCanal(conta: Conta, streamId: String, formato: String = "ts"): String = urlCanal(prefixoCanal(conta), streamId, formato)
+
+    /**
+     * O começo do endereço de canal ("<servidor>/live/<usuário>/<senha>/"), igual para todos os canais da conta. Quem monta
+     * milhares de endereços (a lista guardada, PlayerDados.canaisDeGuardados) faz este uma vez só: antes eram 3
+     * URLEncoder por canal, 2 deles sempre com o mesmo usuário e senha (15/12/2026).
+     */
+    fun prefixoCanal(conta: Conta): String = "${conta.servidor}/live/${cod(conta.usuario)}/${cod(conta.senha)}/"
+
+    fun urlCanal(prefixo: String, streamId: String, formato: String = "ts"): String =
+        "$prefixo${codId(streamId)}.${if (formato == "m3u8") "m3u8" else "ts"}"
+
+    /** O stream_id quase sempre é só número: o URLEncoder o devolveria igual, então nem passa por ele. */
+    private fun codId(v: String): String {
+        for (ch in v) if (ch !in 'a'..'z' && ch !in 'A'..'Z' && ch !in '0'..'9' && ch != '.' && ch != '-' && ch != '_' && ch != '*') return cod(v)
+        return v
+    }
 
     /** Por que um canal não abre, segundo a própria conta (18/11/2026: "usar tudo o que a lista dá a nosso favor"). */
     enum class Motivo { VENCIDA, INATIVA, TELAS_CHEIAS }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">클라우드 금고</string>
+    <string name="vlt_explica">이 TV 설정의 암호화된 사본을 90일간 보관합니다. 기본값은 꺼짐입니다. 이미 암호화된 파일만 TV 밖으로 나가며, 비밀번호는 절대 나가지 않습니다.</string>
+    <string name="vlt_ligado">켜짐</string>
+    <string name="vlt_desligado">꺼짐</string>
+    <string name="vlt_enviar">지금 사본 보내기</string>
+    <string name="vlt_restaurar">클라우드에서 복원</string>
+    <string name="vlt_apagar">클라우드 사본 삭제</string>
+    <string name="vlt_copia">클라우드 사본</string>
+    <string name="vlt_copia_nenhuma">없음</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">먼저 클라우드 금고를 켜세요.</string>
+    <string name="vlt_enviado">사본을 클라우드로 보냈습니다.</string>
+    <string name="vlt_vazio">클라우드에 사본이 없습니다.</string>
+    <string name="vlt_apagar_pergunta">클라우드에 저장된 사본을 삭제할까요? 이 TV는 바뀌지 않습니다.</string>
+    <string name="vlt_apagado">클라우드 사본을 삭제했습니다.</string>
+    <string name="vlt_apagar_ok">삭제</string>
+    <string name="vlt_erro_grande">백업이 1 MB를 넘습니다(클라우드 한도).</string>
+    <string name="vlt_erro_limite">일일 한도에 도달했습니다. 내일 다시 시도하세요.</string>
+    <string name="vlt_erro_indisp">클라우드 금고를 지금 사용할 수 없습니다.</string>
+    <string name="vlt_erro_rede">Sofaly 서버에 연결할 수 없습니다.</string>
+    <string name="vlt_erro_recusado">서버가 요청을 거부했습니다.</string>
+</resources>

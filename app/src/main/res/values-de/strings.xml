@@ -68,7 +68,7 @@
     <string name="bv_titulo">Willkommen</string>
     <string name="bv_texto">Startbildschirm, Uhr, Wetter, Wecker und Bildschirmschoner funktionieren schon. Den Rest kannst du hier einschalten (%1$s).</string>
     <string name="bv_comecar">Los geht\'s</string>
-    <string name="bv_comecar_det">Geht zum Startbildschirm</string>
+    <string name="bv_comecar_det">Der Rest bleibt in den Einstellungen</string>
     <string name="bv_perm">Kalender, Standort und Konten einschalten</string>
     <string name="bv_perm_det">Kalendertermine, Wetter für deine Stadt, Anfangsbuchstabe des Kontos im Profil</string>
     <string name="bv_teclas">Tastendienst einschalten</string>
@@ -242,7 +242,7 @@
     <string name="som_rampa1">Steigt über 1½ Min.</string>
     <string name="som_rampa2">Steigt über 2 Min.</string>
     <string name="vel_resultado">Internet: %1$.0f Mbit/s (%2$.0f MB in %3$.1f s geladen)</string>
-    <string name="vel_falhou">Test fehlgeschlagen (kein Internet oder Server ausgefallen)</string>
+    <string name="vel_falhou">Der Geschwindigkeitstest wurde nicht beendet. Prüfe das Internet und versuche es erneut.</string>
     <string name="esc_atual">"  ·  aktuell"</string>
     <string name="esc_botao">Die Taste %1$s öffnet:</string>
     <string name="fd_nascer">Sonnenaufgang %1$s</string>
@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">%1$s festgelegt, aber GETRENNT (das Internet funktioniert ohne VPN weiter)</string>
     <string name="diag_vpn_nao_validada">%1$s verbunden, aber Android hat den Tunnel nicht bestätigt</string>
     <string name="diag_vpn_ok">%1$s verbunden und funktioniert</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv antwortet: Wetter, Podcasts, Transkription und der Rest funktionieren</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv hat nicht geantwortet. Zu Hause funktioniert alles weiter; Wetter, Podcastsuche und Plugins warten</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv ist wegen Wartung pausiert. Zu Hause funktioniert alles weiter</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv antwortet, aber dieser Teil ist ausgefallen: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online antwortet: Wetter, Podcasts, Transkription und der Rest funktionieren</string>
+    <string name="diag_sofaly_sem">Sofaly online hat nicht geantwortet. Zu Hause funktioniert alles weiter; Wetter, Podcastsuche und Plugins warten</string>
+    <string name="diag_sofaly_desligado">Sofaly online ist wegen Wartung pausiert. Zu Hause funktioniert alles weiter</string>
+    <string name="diag_sofaly_falta">Sofaly online antwortet, aber dieser Teil ist ausgefallen: %1$s</string>
     <string name="diag_sofaly_clima">Wetter</string>
     <string name="diag_sofaly_podcasts">Podcastsuche</string>
     <string name="diag_sofaly_ia">Transkripte und Zusammenfassungen</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">noch nicht geprüft</string>
     <string name="atu_android9">benötigt Android 9 oder neuer</string>
     <string name="atu_ocupado">Prüfung läuft bereits</string>
-    <string name="atu_erro">Fehler: %1$s %2$s</string>
+    <string name="atu_erro">Suche nach Updates nicht möglich: %1$s</string>
     <string name="atu_em_dia">aktuell (installiert %1$d, neueste %2$d)</string>
     <string name="atu_sem_tag">Das neueste Release hat keine Version im Tag</string>
     <string name="atu_sem_apk">Release %1$d ohne App-Datei oder Prüfcode</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">die Version hat sich seit der letzten Prüfung geändert</string>
     <string name="atu_instalando">%1$d wird installiert (installiert %2$d)</string>
     <string name="atu_ok">aktualisiert</string>
-    <string name="atu_falhou">Installation fehlgeschlagen (%1$d): %2$s</string>
+    <string name="atu_falhou">Das Update wurde nicht installiert (Code %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Version %2$s ließ sich %1$d-mal nicht installieren, deshalb wartet Sofaly auf eine neuere.</string>
     <string name="atu_ruim">Version %1$d ist auf diesem Fernseher direkt nach der Installation abgestürzt: wird nicht erneut installiert</string>
     <string name="atu_segurada">Version %1$d ist zurückgehalten (Probleme auf anderen Fernsehern): ich warte auf die nächste</string>
     <string name="atu_sem_espaco">nicht genug Speicher, um %1$d zu installieren: braucht %2$s frei, hat %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">Original mit Untertiteln</string>
     <string name="idioma_dublado">Synchronisiert</string>
     <string name="idioma_legendado">Untertitelt</string>
+    <string name="player_canal_favorito">Favorit</string>
+    <string name="filmes_na_lista">auf Ihrer Merkliste</string>
     <string name="idioma_dublado_curto">Synchro</string>
     <string name="idioma_versao_legendada">Untertitelte Fassung</string>
     <string name="idioma_versao_dublada">Synchronisierte Fassung</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">Untertitel an die Sprache angepasst · %1$s</string>
     <string name="legenda_pronta">Untertitel bereit</string>
     <string name="legenda_nenhuma">Keine Untertitel in der Sprache des Fernsehers für dieses Video</string>
-    <string name="legenda_erro">Suche nach Untertiteln nicht möglich</string>
+    <string name="legenda_erro">Untertitel konnten nicht gesucht werden. Prüfe das Internet und versuche es erneut.</string>
     <string name="legenda_invalida">Die heruntergeladene Datei ist kein Untertitel</string>
     <string name="legenda_sem_conta">Trage deinen OpenSubtitles-Schlüssel unter Einstellungen › TV und Filme › Filme und Serien ein</string>
     <string name="legenda_escolher">Untertitel für \"%1$s\"</string>
@@ -810,6 +813,10 @@
     <string name="st_formatando">Wird formatiert… das kann einige Minuten dauern.</string>
     <string name="st_pronto">Fertig.</string>
     <string name="st_falhou">Hat nicht geklappt: %1$s</string>
+    <string name="st_f_sem_espaco">nicht genug freier Speicherplatz</string>
+    <string name="st_f_ilegivel">einige Ordner konnten nicht gelesen werden</string>
+    <string name="st_f_medir">die Geschwindigkeit konnte nicht gemessen werden</string>
+    <string name="st_f_generico">unerwarteter Fehler (Details im Protokoll)</string>
     <string name="st_depois">Wähle jetzt, welche Apps auf den USB-Stick kommen.</string>
     <string name="st_pin">Panel-PIN, um den USB-Stick zu ändern</string>
     <string name="st_copiar_titulo">Vorher Inhalt kopieren? (%1$s)</string>

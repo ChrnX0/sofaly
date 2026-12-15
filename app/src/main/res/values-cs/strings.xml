@@ -71,7 +71,7 @@
     <string name="bv_titulo">Vítejte</string>
     <string name="bv_texto">Domovská obrazovka, hodiny, počasí, budík a spořič obrazovky už fungují. Zbytek zapněte zde, pokud chcete (%1$s).</string>
     <string name="bv_comecar">Začít</string>
-    <string name="bv_comecar_det">Přejde na domovskou obrazovku</string>
+    <string name="bv_comecar_det">Zbytek najdete v Nastavení</string>
     <string name="bv_perm">Zapnout kalendář, polohu a účty</string>
     <string name="bv_perm_det">Události kalendáře, počasí pro vaše město, iniciála účtu na profilu</string>
     <string name="bv_teclas">Zapnout službu tlačítek</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Zesiluje 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mb/s (staženo %2$.0f MB za %3$.1f s)</string>
-    <string name="vel_falhou">Test selhal (žádný internet nebo nefunkční server)</string>
+    <string name="vel_falhou">Test rychlosti se nedokončil. Zkontrolujte internet a zkuste to znovu.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  aktuální"</string>
@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">%1$s připnuta, ale ODPOJENA (internet funguje i bez VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s připojena, ale Android tunel neověřil</string>
     <string name="diag_vpn_ok">%1$s připojena a funguje</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv odpovídá: počasí, podcasty, přepis a ostatní fungují</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv neodpověděl. Doma vše funguje dál; počasí, hledání podcastů a pluginy počkají</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv je pozastaven kvůli údržbě. Doma vše funguje dál</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv odpovídá, ale tato část nefunguje: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online odpovídá: počasí, podcasty, přepis a ostatní fungují</string>
+    <string name="diag_sofaly_sem">Sofaly online neodpověděl. Doma vše funguje dál; počasí, hledání podcastů a pluginy počkají</string>
+    <string name="diag_sofaly_desligado">Sofaly online je pozastaven kvůli údržbě. Doma vše funguje dál</string>
+    <string name="diag_sofaly_falta">Sofaly online odpovídá, ale tato část nefunguje: %1$s</string>
     <string name="diag_sofaly_clima">počasí</string>
     <string name="diag_sofaly_podcasts">hledání podcastů</string>
     <string name="diag_sofaly_ia">přepisy a shrnutí</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">zatím nezkontrolováno</string>
     <string name="atu_android9">vyžaduje Android 9 nebo novější</string>
     <string name="atu_ocupado">už se kontroluje</string>
-    <string name="atu_erro">chyba: %1$s %2$s</string>
+    <string name="atu_erro">Aktualizace se nepodařilo vyhledat: %1$s</string>
     <string name="atu_em_dia">aktuální (nainstalováno %1$d, nejnovější %2$d)</string>
     <string name="atu_sem_tag">Nejnovější Release nemá ve značce verzi</string>
     <string name="atu_sem_apk">Release %1$d bez souboru aplikace nebo kontrolního kódu</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">verze se od poslední kontroly změnila</string>
     <string name="atu_instalando">instaluje se %1$d (nainstalováno %2$d)</string>
     <string name="atu_ok">aktualizováno</string>
-    <string name="atu_falhou">instalace selhala (%1$d): %2$s</string>
+    <string name="atu_falhou">Aktualizace se nenainstalovala (kód %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Verzi %2$s se nepodařilo nainstalovat %1$dkrát, proto Sofaly počká na novější.</string>
     <string name="atu_ruim">verze %1$d na tomto televizoru spadla hned po instalaci: znovu se nenainstaluje</string>
     <string name="atu_segurada">verze %1$d je pozastavena (problémy na jiných televizích): čekám na další</string>
     <string name="atu_sem_espaco">nedostatek místa pro instalaci %1$d: potřebuje %2$s volného, je %3$s</string>
@@ -703,6 +704,8 @@
     <string name="idioma_original">Originál s titulky</string>
     <string name="idioma_dublado">Dabing</string>
     <string name="idioma_legendado">S titulky</string>
+    <string name="player_canal_favorito">oblíbený</string>
+    <string name="filmes_na_lista">na vašem seznamu k zhlédnutí</string>
     <string name="idioma_dublado_curto">Dabované</string>
     <string name="idioma_versao_legendada">Verze s titulky</string>
     <string name="idioma_versao_dublada">Dabovaná verze</string>
@@ -713,7 +716,7 @@
     <string name="legenda_acertada">Titulky sladěné s řečí · %1$s</string>
     <string name="legenda_pronta">Titulky připraveny</string>
     <string name="legenda_nenhuma">Pro toto video nejsou titulky v jazyce televizoru</string>
-    <string name="legenda_erro">Titulky se nepodařilo vyhledat</string>
+    <string name="legenda_erro">Titulky se nepodařilo vyhledat. Zkontrolujte internet a zkuste to znovu.</string>
     <string name="legenda_invalida">Stažený soubor nejsou titulky</string>
     <string name="legenda_sem_conta">Přidejte svůj klíč OpenSubtitles v Nastavení › TV a filmy › Filmy a seriály</string>
     <string name="legenda_escolher">Titulky pro \"%1$s\"</string>
@@ -852,6 +855,10 @@
     <string name="st_formatando">Formátuje se… může to trvat několik minut.</string>
     <string name="st_pronto">Hotovo.</string>
     <string name="st_falhou">Nepovedlo se: %1$s</string>
+    <string name="st_f_sem_espaco">není dost volného místa</string>
+    <string name="st_f_ilegivel">některé složky nešlo přečíst</string>
+    <string name="st_f_medir">rychlost se nepodařilo změřit</string>
+    <string name="st_f_generico">neočekávaná chyba (podrobnosti v protokolu)</string>
     <string name="st_depois">Nyní vyberte, které aplikace půjdou na USB disk.</string>
     <string name="st_pin">PIN panelu pro změnu USB disku</string>
     <string name="st_copiar_titulo">Nejprve zkopírovat jeho obsah? (%1$s)</string>

@@ -103,7 +103,7 @@ object ConfirmacoesTv {
     }
 
     private fun registrar(app: Context, quem: String, oQue: String, resultado: String) {
-        try { PainelArmazem.registrar(app, quem, "confirmação: $oQue", resultado) } catch (_: Exception) {}
+        try { PainelArmazem.registrar(app, quem, "confirmação: $oQue", resultado) } catch (e: Exception) { android.util.Log.w("Painel", "registro no painel falhou: ${e::class.java.simpleName}") }
     }
 
     /** Para a PerguntaTvActivity. O título sai no idioma da TV (os textos de Confirmacoes.kt ficam para a IA). */

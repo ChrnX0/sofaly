@@ -188,7 +188,7 @@ object JogosTv {
                 // Só com a chave ligada e a NOSSA HOME na tela: nunca tira a pessoa de um filme ou de um app.
                 if (!Extras.ligado(app, Extras.Chave.CONTROLE_ABRE_JOGOS) || !cardLigado(app)) return
                 if (!ehControle(id) || !JanelaNaFrente.homeNaFrente(app)) return
-                try { app.startActivity(TvScreens.intent(app, TvScreens.GAMES).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
+                try { app.startActivity(TvScreens.intent(app, TvScreens.GAMES).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { android.util.Log.w("JogosTv", "não abriu os jogos: ${e::class.java.simpleName}") }
             }
             override fun onInputDeviceRemoved(id: Int) {}
             override fun onInputDeviceChanged(id: Int) {}
@@ -197,13 +197,13 @@ object JogosTv {
             val im = app.getSystemService(android.hardware.input.InputManager::class.java)
             im.registerInputDeviceListener(l, android.os.Handler(android.os.Looper.getMainLooper()))
             ouvinte = l; gerente = im
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // limpeza do atalho antigo; já estando solto, não muda nada
     }
 
     fun pararControles() {
         val l = ouvinte ?: return
         ouvinte = null
-        try { gerente?.unregisterInputDeviceListener(l) } catch (_: Exception) {}
+        try { gerente?.unregisterInputDeviceListener(l) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         gerente = null
     }
 

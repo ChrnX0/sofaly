@@ -71,7 +71,7 @@
     <string name="bv_titulo">ยินดีต้อนรับ</string>
     <string name="bv_texto">หน้าจอหลัก นาฬิกา สภาพอากาศ นาฬิกาปลุก และโปรแกรมรักษาหน้าจอใช้งานได้แล้ว เปิดส่วนที่เหลือได้ที่นี่ถ้าต้องการ (%1$s)</string>
     <string name="bv_comecar">เริ่ม</string>
-    <string name="bv_comecar_det">ไปที่หน้าจอหลัก</string>
+    <string name="bv_comecar_det">ส่วนที่เหลืออยู่ในการตั้งค่า</string>
     <string name="bv_perm">เปิดปฏิทิน ตำแหน่ง และบัญชี</string>
     <string name="bv_perm_det">กิจกรรมในปฏิทิน สภาพอากาศของเมืองคุณ อักษรย่อบัญชีบนโปรไฟล์</string>
     <string name="bv_teclas">เปิดบริการปุ่ม</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">ดังขึ้นทีละน้อยใน 2 นาที</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">อินเทอร์เน็ต: %1$.0f Mbps (ดาวน์โหลด %2$.0f MB ใน %3$.1f วินาที)</string>
-    <string name="vel_falhou">ทดสอบไม่สำเร็จ (ไม่มีอินเทอร์เน็ตหรือเซิร์ฟเวอร์ล่ม)</string>
+    <string name="vel_falhou">การทดสอบความเร็วไม่เสร็จสิ้น ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  ปัจจุบัน"</string>
@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">ตรึง %1$s ไว้ แต่ไม่ได้เชื่อมต่อ (อินเทอร์เน็ตยังใช้ได้โดยไม่มี VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s เชื่อมต่อแล้ว แต่ Android ยังไม่ยืนยันอุโมงค์</string>
     <string name="diag_vpn_ok">%1$s เชื่อมต่อและใช้งานได้</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv ตอบสนอง: สภาพอากาศ พอดแคสต์ การถอดความ และอื่น ๆ ทำงานอยู่</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv ไม่ตอบสนอง ทุกอย่างในบ้านยังใช้ได้ สภาพอากาศ การค้นหาพอดแคสต์ และปลั๊กอินจะรอ</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv หยุดชั่วคราวเพื่อบำรุงรักษา ทุกอย่างในบ้านยังใช้ได้</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv ตอบสนอง แต่ส่วนนี้ใช้ไม่ได้: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online ตอบสนอง: สภาพอากาศ พอดแคสต์ การถอดความ และอื่น ๆ ทำงานอยู่</string>
+    <string name="diag_sofaly_sem">Sofaly online ไม่ตอบสนอง ทุกอย่างในบ้านยังใช้ได้ สภาพอากาศ การค้นหาพอดแคสต์ และปลั๊กอินจะรอ</string>
+    <string name="diag_sofaly_desligado">Sofaly online หยุดชั่วคราวเพื่อบำรุงรักษา ทุกอย่างในบ้านยังใช้ได้</string>
+    <string name="diag_sofaly_falta">Sofaly online ตอบสนอง แต่ส่วนนี้ใช้ไม่ได้: %1$s</string>
     <string name="diag_sofaly_clima">สภาพอากาศ</string>
     <string name="diag_sofaly_podcasts">การค้นหาพอดแคสต์</string>
     <string name="diag_sofaly_ia">การถอดความและสรุป</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">ยังไม่ได้ตรวจสอบ</string>
     <string name="atu_android9">ต้องใช้ Android 9 ขึ้นไป</string>
     <string name="atu_ocupado">กำลังตรวจสอบอยู่แล้ว</string>
-    <string name="atu_erro">ข้อผิดพลาด: %1$s %2$s</string>
+    <string name="atu_erro">ตรวจหาการอัปเดตไม่ได้: %1$s</string>
     <string name="atu_em_dia">เป็นเวอร์ชันล่าสุด (ติดตั้ง %1$d, ล่าสุด %2$d)</string>
     <string name="atu_sem_tag">Release ล่าสุดไม่มีเวอร์ชันในแท็ก</string>
     <string name="atu_sem_apk">Release %1$d ไม่มีไฟล์แอปหรือรหัสตรวจสอบ</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">เวอร์ชันเปลี่ยนไปตั้งแต่ตรวจครั้งล่าสุด</string>
     <string name="atu_instalando">กำลังติดตั้ง %1$d (ติดตั้งอยู่ %2$d)</string>
     <string name="atu_ok">อัปเดตแล้ว</string>
-    <string name="atu_falhou">ติดตั้งไม่สำเร็จ (%1$d): %2$s</string>
+    <string name="atu_falhou">ติดตั้งการอัปเดตไม่สำเร็จ (รหัส %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">เวอร์ชัน %2$s ติดตั้งไม่สำเร็จ %1$d ครั้ง Sofaly จึงจะรอเวอร์ชันที่ใหม่กว่า</string>
     <string name="atu_ruim">เวอร์ชัน %1$d ขัดข้องบนทีวีนี้ทันทีหลังติดตั้ง: จะไม่ติดตั้งอีก</string>
     <string name="atu_segurada">เวอร์ชัน %1$d ถูกระงับไว้ (มีปัญหาในทีวีเครื่องอื่น): รอเวอร์ชันถัดไป</string>
     <string name="atu_sem_espaco">พื้นที่ไม่พอสำหรับติดตั้ง %1$d: ต้องการว่าง %2$s มีอยู่ %3$s</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">ต้นฉบับพร้อมคำบรรยาย</string>
     <string name="idioma_dublado">พากย์</string>
     <string name="idioma_legendado">ซับไตเติล</string>
+    <string name="player_canal_favorito">รายการโปรด</string>
+    <string name="filmes_na_lista">ในรายการที่อยากดูของคุณ</string>
     <string name="idioma_dublado_curto">พากย์</string>
     <string name="idioma_versao_legendada">เวอร์ชันซับไตเติล</string>
     <string name="idioma_versao_dublada">เวอร์ชันพากย์</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">คำบรรยายตรงกับเสียงพูดแล้ว · %1$s</string>
     <string name="legenda_pronta">คำบรรยายพร้อมแล้ว</string>
     <string name="legenda_nenhuma">ไม่มีคำบรรยายในภาษาของทีวีสำหรับวิดีโอนี้</string>
-    <string name="legenda_erro">ค้นหาคำบรรยายไม่ได้</string>
+    <string name="legenda_erro">ค้นหาคำบรรยายไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
     <string name="legenda_invalida">ไฟล์ที่ดาวน์โหลดไม่ใช่คำบรรยาย</string>
     <string name="legenda_sem_conta">เพิ่มคีย์ OpenSubtitles ของคุณใน การตั้งค่า › ทีวีและภาพยนตร์ › ภาพยนตร์และซีรีส์</string>
     <string name="legenda_escolher">คำบรรยายสำหรับ \"%1$s\"</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">กำลังฟอร์แมต… อาจใช้เวลาสักครู่</string>
     <string name="st_pronto">เรียบร้อย</string>
     <string name="st_falhou">ไม่สำเร็จ: %1$s</string>
+    <string name="st_f_sem_espaco">พื้นที่ว่างไม่พอ</string>
+    <string name="st_f_ilegivel">อ่านบางโฟลเดอร์ไม่ได้</string>
+    <string name="st_f_medir">วัดความเร็วไม่ได้</string>
+    <string name="st_f_generico">เกิดข้อผิดพลาดที่ไม่คาดคิด (ดูรายละเอียดในบันทึก)</string>
     <string name="st_depois">ตอนนี้เลือกแอปที่จะย้ายไปไดรฟ์ USB</string>
     <string name="st_pin">PIN ของแผงควบคุมเพื่อเปลี่ยนไดรฟ์ USB</string>
     <string name="st_copiar_titulo">คัดลอกสิ่งที่อยู่ในไดรฟ์ก่อนไหม (%1$s)</string>

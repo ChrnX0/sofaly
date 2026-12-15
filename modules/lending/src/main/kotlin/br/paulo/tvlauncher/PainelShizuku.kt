@@ -26,7 +26,7 @@ object PainelShizuku {
         for (pacote in ShizukuEmbutido.clientesInstalados(ctx).sorted()) {
             val ai = try { pm.getApplicationInfo(pacote, 0) } catch (_: Exception) { continue }
             val a = JSONObject().put("pacote", pacote).put("nome", try { ai.loadLabel(pm).toString() } catch (_: Exception) { pacote })
-            if (rodando) try { a.put("permitido", AutorizacoesShizuku.permitido(ai.uid)) } catch (_: Throwable) {}
+            if (rodando) try { a.put("permitido", AutorizacoesShizuku.permitido(ai.uid)) } catch (_: Throwable) {} // campo extra da lista; sem ele o app aparece sem a marca de permitido
             apps.put(a)
         }
         return o.put("apps", apps)

@@ -95,7 +95,7 @@ class HomeSeguraActivity : Activity() {
         finish()
     }
 
-    private fun abrir(i: Intent) = try { startActivity(i) } catch (_: Exception) {}
+    private fun abrir(i: Intent) { AbrirOuAvisar.tela(this, i) }
 
     private fun linha(titulo: String, detalhe: String?, aoClicar: () -> Unit) = Estilo.linhaOpcao(this, titulo, detalhe).apply {
         setOnClickListener { aoClicar() }

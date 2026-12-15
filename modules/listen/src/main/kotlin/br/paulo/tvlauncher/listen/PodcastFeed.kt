@@ -62,7 +62,7 @@ object PodcastFeed {
      * Ordem: mais novo primeiro.
      */
     fun ler(p: XmlPullParser): Feed? {
-        try { p.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false) } catch (_: Exception) {}
+        try { p.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false) } catch (_: Exception) {} // o parser já ignora namespaces por padrão; a opção é só reforço
         var titulo = ""; var autor = ""; var descricao = ""; var capa = ""; var link = ""; var idioma = ""; var explicito = false
         var temCanal = false
         val categorias = LinkedHashSet<String>()

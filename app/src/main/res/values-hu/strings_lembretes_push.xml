@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Emlékeztetők a telefonon</string>
+    <string name="lpush_explica">A tévé emlékeztetőit elküldi a párosított telefonra, akkor is, ha a tévé ki van kapcsolva. Alapértelmezés szerint ki. Csak már titkosított értesítések hagyják el a tévét; a szerver nem tudja elolvasni őket.</string>
+    <string name="lpush_celular">Párosított telefon</string>
+    <string name="lpush_celular_sim">igen</string>
+    <string name="lpush_celular_nao">nincs (párosítson az Értesítésekben)</string>
+    <string name="lpush_agendados">A felhőben váró emlékeztetők</string>
+</resources>

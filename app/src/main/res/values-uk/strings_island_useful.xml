@@ -10,4 +10,7 @@
     <string name="sh_em_min">за %1$d хв</string>
     <string name="sh_chuva_as">Дощ близько %1$s</string>
     <string name="sh_chuva_para">Дощ припиниться близько %1$s</string>
+    <string name="ilha_voltar_canal">Повернутися на %1$s</string>
+    <string name="ilha_voltar_canal_prog">Повернутися на %1$s · %2$s</string>
+    <string name="ilha_comeca">Початок за %1$d хв · %2$s · %3$s</string>
 </resources>

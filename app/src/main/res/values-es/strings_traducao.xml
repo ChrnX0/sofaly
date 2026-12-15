@@ -168,7 +168,8 @@
     <string name="qr_pronto">Listo</string>
     <string name="qr_entrou">El teléfono inició sesión en el panel.</string>
     <string name="qr_venceu">El código venció (dura 2 min).\nPulsa \"%1$s\" para mostrar uno nuevo.</string>
-    <string name="qr_instrucoes">Apunta la cámara del teléfono al código de al lado. El teléfono abre el panel e inicia sesión, sin PIN.\n\nEl teléfono debe estar en el Wi-Fi de casa. El código sirve una sola vez, durante %1$s más.\nInstalar, desinstalar y restaurar una copia siguen pidiendo el PIN.</string>
+    <string name="qr_instrucoes">El teléfono debe estar en el Wi-Fi de casa. Apunta la cámara del teléfono al código de al lado. El teléfono abre el panel e inicia sesión, sin PIN.\n\nEl código sirve una sola vez, durante %1$s más.\nInstalar, desinstalar y restaurar una copia siguen pidiendo el PIN.</string>
+    <string name="qr_destino">El teléfono abre directamente en: «%1$s».</string>
     <string name="cc_dica_conta">En el teléfono, toca \"Iniciar sesión con Google\" y usa %1$s (la cuenta de esta TV).</string>
     <string name="cc_pin">Primero, un PIN</string>
     <string name="cc_pin_det">Define el PIN en Ajustes › Casa y acceso remoto › Acceso remoto › Panel del navegador.\nEs lo que escribes cuando Claude pide iniciar sesión en la TV.</string>

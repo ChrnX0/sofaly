@@ -68,7 +68,7 @@
     <string name="bv_titulo">مرحبًا</string>
     <string name="bv_texto">الشاشة الرئيسية والساعة والطقس والمنبّه وشاشة التوقف تعمل بالفعل. فعّل الباقي هنا إن أردت (%1$s).</string>
     <string name="bv_comecar">ابدأ</string>
-    <string name="bv_comecar_det">يذهب إلى الشاشة الرئيسية</string>
+    <string name="bv_comecar_det">ما تبقى تجده في الإعدادات</string>
     <string name="bv_perm">تفعيل التقويم والموقع والحسابات</string>
     <string name="bv_perm_det">أحداث التقويم، طقس مدينتك، الحرف الأول من الحساب في الملف الشخصي</string>
     <string name="bv_teclas">تفعيل خدمة الأزرار</string>
@@ -242,7 +242,7 @@
     <string name="som_rampa1">يرتفع خلال دقيقة ونصف</string>
     <string name="som_rampa2">يرتفع خلال دقيقتين</string>
     <string name="vel_resultado">الإنترنت: %1$.0f ميغابت/ث (نزّل %2$.0f ميغابايت في %3$.1f ث)</string>
-    <string name="vel_falhou">فشل الاختبار (لا إنترنت أو الخادم متوقف)</string>
+    <string name="vel_falhou">لم يكتمل اختبار السرعة. تحقّق من الإنترنت وحاول مرة أخرى.</string>
     <string name="esc_atual">"  ·  الحالي"</string>
     <string name="esc_botao">زر %1$s يفتح:</string>
     <string name="fd_nascer">الشروق %1$s</string>
@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">%1$s مثبّت لكنه غير متصل (الإنترنت يعمل بدون VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s متصل، لكن Android لم يتحقق من النفق</string>
     <string name="diag_vpn_ok">%1$s متصل ويعمل</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv يستجيب: الطقس والبودكاست والتفريغ وباقي الخدمات تعمل</string>
-    <string name="diag_sofaly_sem">لم يستجب api.sofaly.tv. كل شيء في البيت يعمل؛ الطقس والبحث عن البودكاست والإضافات تنتظر</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv متوقف مؤقتاً للصيانة. كل شيء في البيت يعمل</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv يستجيب، لكن هذا الجزء متوقف: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online يستجيب: الطقس والبودكاست والتفريغ وباقي الخدمات تعمل</string>
+    <string name="diag_sofaly_sem">لم يستجب Sofaly online. كل شيء في البيت يعمل؛ الطقس والبحث عن البودكاست والإضافات تنتظر</string>
+    <string name="diag_sofaly_desligado">Sofaly online متوقف مؤقتاً للصيانة. كل شيء في البيت يعمل</string>
+    <string name="diag_sofaly_falta">Sofaly online يستجيب، لكن هذا الجزء متوقف: %1$s</string>
     <string name="diag_sofaly_clima">الطقس</string>
     <string name="diag_sofaly_podcasts">البحث عن البودكاست</string>
     <string name="diag_sofaly_ia">التفريغ والملخصات</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">لم يُفحص بعد</string>
     <string name="atu_android9">يحتاج Android 9 أو أحدث</string>
     <string name="atu_ocupado">جارٍ الفحص بالفعل</string>
-    <string name="atu_erro">خطأ: %1$s %2$s</string>
+    <string name="atu_erro">تعذّر البحث عن تحديثات: %1$s</string>
     <string name="atu_em_dia">محدّث (المثبّت %1$d، الأحدث %2$d)</string>
     <string name="atu_sem_tag">آخر إصدار لا يحمل رقم إصدار في الوسم</string>
     <string name="atu_sem_apk">Release %1$d بلا ملف التطبيق أو رمز التحقق</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">تغيّر الإصدار منذ آخر فحص</string>
     <string name="atu_instalando">جارٍ تثبيت %1$d (المثبّت %2$d)</string>
     <string name="atu_ok">محدّث</string>
-    <string name="atu_falhou">فشل التثبيت (%1$d): %2$s</string>
+    <string name="atu_falhou">لم يتم تثبيت التحديث (الرمز %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">فشل تثبيت الإصدار %2$s %1$d مرات، لذلك سينتظر Sofaly إصدارًا أحدث.</string>
     <string name="atu_ruim">الإصدار %1$d تعطّل على هذا التلفزيون بعد تثبيته مباشرة: لن يُثبّت مجددًا</string>
     <string name="atu_segurada">الإصدار %1$d موقوف (حدثت مشكلات في أجهزة تلفزيون أخرى): بانتظار الإصدار التالي</string>
     <string name="atu_sem_espaco">لا توجد مساحة كافية لتثبيت %1$d: يلزم %2$s فارغة، والمتاح %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">الأصلي مع ترجمة</string>
     <string name="idioma_dublado">مدبلج</string>
     <string name="idioma_legendado">مترجم</string>
+    <string name="player_canal_favorito">مفضّلة</string>
+    <string name="filmes_na_lista">في قائمة المشاهدة الخاصة بك</string>
     <string name="idioma_dublado_curto">مدبلج</string>
     <string name="idioma_versao_legendada">النسخة المترجمة</string>
     <string name="idioma_versao_dublada">النسخة المدبلجة</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">تمت مزامنة الترجمة مع الكلام · %1$s</string>
     <string name="legenda_pronta">الترجمة جاهزة</string>
     <string name="legenda_nenhuma">لا توجد ترجمة بلغة التلفزيون لهذا الفيديو</string>
-    <string name="legenda_erro">تعذّر البحث عن ترجمة</string>
+    <string name="legenda_erro">تعذّر البحث عن الترجمات. تحقّق من الإنترنت وحاول مرة أخرى.</string>
     <string name="legenda_invalida">الملف الذي نُزّل ليس ترجمة</string>
     <string name="legenda_sem_conta">أضف مفتاح OpenSubtitles في الإعدادات › التلفزيون والأفلام › أفلام ومسلسلات</string>
     <string name="legenda_escolher">ترجمة لـ\"%1$s\"</string>
@@ -822,6 +825,10 @@
     <string name="st_formatando">جارٍ التهيئة… قد يستغرق بضع دقائق.</string>
     <string name="st_pronto">تم.</string>
     <string name="st_falhou">لم ينجح: %1$s</string>
+    <string name="st_f_sem_espaco">لا توجد مساحة فارغة كافية</string>
+    <string name="st_f_ilegivel">تعذرت قراءة بعض المجلدات</string>
+    <string name="st_f_medir">تعذر قياس السرعة</string>
+    <string name="st_f_generico">خطأ غير متوقع (التفاصيل في السجل)</string>
     <string name="st_depois">اختر الآن التطبيقات التي ستنتقل إلى ذاكرة USB.</string>
     <string name="st_pin">رمز PIN للوحة لتغيير ذاكرة USB</string>
     <string name="st_copiar_titulo">نسخ ما عليها أولًا؟ (%1$s)</string>

@@ -10,4 +10,7 @@
     <string name="sh_em_min">%1$d mnt lagi</string>
     <string name="sh_chuva_as">Hujan sekitar %1$s</string>
     <string name="sh_chuva_para">Hujan berhenti sekitar %1$s</string>
+    <string name="ilha_voltar_canal">Kembali ke %1$s</string>
+    <string name="ilha_voltar_canal_prog">Kembali ke %1$s · %2$s</string>
+    <string name="ilha_comeca">Mulai dalam %1$d mnt · %2$s · %3$s</string>
 </resources>

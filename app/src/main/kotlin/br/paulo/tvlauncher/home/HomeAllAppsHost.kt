@@ -86,7 +86,7 @@ internal fun MainActivity.menuTodos(card: AllAppsScreen.Card) {
     opcoes += Opcao(getString(R.string.cruz_mover)) { moverPrateleira(p) }
     opcoes += if (card.kind == AllAppsScreen.Kind.HIDDEN) Opcao(getString(R.string.home_mostrar)) { Organizacao.mostrar(this, p); atualizarAposMudanca(null); montarTodos(p) }
     else Opcao(getString(R.string.home_ocultar)) { Organizacao.ocultar(this, p); atualizarAposMudanca(null); montarTodos(null); avisarOculto() }
-    if (podeCongelar() && !EntradasTv.eh(p)) opcoes += Opcao(getString(R.string.aa_freeze)) { congelarTodos(p) }
+    if (MenuApp.oferecerCongelar(podeCongelar(), EntradasTv.eh(p))) opcoes += Opcao(getString(R.string.aa_freeze)) { congelarTodos(p) }
     opcoes += Opcao(getString(R.string.wp_trocar_icone)) { trocarIconeCruz(p) }
     opcoes += Opcao(getString(R.string.wo_renomear_app)) {
         pedirNome(getString(R.string.wo_renomear_app), AppNames.custom(this, p) ?: nomeDe(p), AppNames.MAX) { novo ->

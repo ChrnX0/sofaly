@@ -162,7 +162,17 @@ class EntrarPeloQrActivity : Activity() {
         }
         val falta = ((geradoEm + c.validadeMs - System.currentTimeMillis()) / 1000).coerceAtLeast(0)
         val tempo = "%d:%02d".format(falta / 60, falta % 60)
-        texto.text = if (primeira) getString(R.string.pc_instrucoes, tempo) else getString(R.string.qr_instrucoes, tempo)
+        texto.text = if (primeira) getString(R.string.pc_instrucoes, tempo) else getString(R.string.qr_instrucoes, tempo) + paraOnde()
+    }
+
+    /**
+     * Quando o QR leva a um cartão do painel, a instrução diz qual (o título da tela da TV, que é o nome que a pessoa
+     * acabou de ler). Sem isso o texto só falava "abre o painel" e quem não via o celular não sabia onde ia cair.
+     */
+    private fun paraOnde(): String {
+        if (DestinoPainel.porNome(intent.getStringExtra(EXTRA_DESTINO)) == null) return ""
+        val nome = intent.getStringExtra(EXTRA_TITULO)?.takeIf { it.isNotBlank() } ?: return ""
+        return "\n\n" + getString(R.string.qr_destino, nome)
     }
 
     /** Botão padrão do sistema de design (pílula; foco = branco). */

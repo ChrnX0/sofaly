@@ -18,6 +18,12 @@ object SemInternet {
      */
     class Estado(val redeLocal: Boolean, val pendrive: Boolean, val servidores: List<String>, val destinoGravacao: String?)
 
+    /**
+     * Vale avaliar agora? Não com a HOME destruída, parada (fora da frente) ou ainda sem a pílula pronta. Defeito de
+     * 08/12/2026: um post do NetworkCallback que roda depois do onPause rearmava o ciclo de 60 s com a HOME parada.
+     */
+    fun podeAvaliar(destruida: Boolean, homeNaFrente: Boolean, pronta: Boolean): Boolean = !destruida && homeNaFrente && pronta
+
     /** Espera antes de mostrar: no boot e na troca de rede o Android leva alguns segundos para validar a internet. */
     const val ESPERA_MS = 20_000L
 

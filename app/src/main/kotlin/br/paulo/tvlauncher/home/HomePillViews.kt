@@ -19,6 +19,14 @@ internal class HomePillViews {
     lateinit var txtVencimento: TextView
     lateinit var jogo: LinearLayout
     lateinit var txtJogo: TextView
+    // Ilha de canal (IlhaCanal, 15/12/2026): "Voltar para <canal>" e "Começa em X min" do favorito
+    lateinit var voltar: LinearLayout
+    lateinit var txtVoltar: TextView
+    lateinit var comeca: LinearLayout
+    lateinit var txtComeca: TextView
+    /** Canal e chave do aviso "Começa em" mostrado agora (o OK abre o canal e dispensa a chave). */
+    var comecaCanal: String? = null
+    var comecaChave: String? = null
     lateinit var aniversario: LinearLayout
     lateinit var txtAniversario: TextView
     // Cartões próprios da tela inicial (HomeCards, 18/11/2026)

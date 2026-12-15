@@ -71,7 +71,7 @@
     <string name="bv_titulo">Tervetuloa</string>
     <string name="bv_texto">Aloitusnäyttö, kello, sää, herätys ja näytönsäästäjä toimivat jo. Kytke loput päälle täällä, jos haluat (%1$s).</string>
     <string name="bv_comecar">Aloita</string>
-    <string name="bv_comecar_det">Siirtyy aloitusnäyttöön</string>
+    <string name="bv_comecar_det">Loput löytyvät Asetuksista</string>
     <string name="bv_perm">Kytke päälle kalenteri, sijainti ja tilit</string>
     <string name="bv_perm_det">Kalenterin tapahtumat, kaupunkisi sää, tilin alkukirjain profiilissa</string>
     <string name="bv_teclas">Kytke näppäinpalvelu päälle</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Voimistuu 2 minuutissa</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (ladattiin %2$.0f Mt %3$.1f sekunnissa)</string>
-    <string name="vel_falhou">Testi epäonnistui (ei internetiä tai palvelin alhaalla)</string>
+    <string name="vel_falhou">Nopeustesti ei valmistunut. Tarkista internetyhteys ja yritä uudelleen.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  nykyinen"</string>
@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">%1$s kiinnitetty, mutta EI YHTEYTTÄ (internet toimii edelleen ilman VPN:ää)</string>
     <string name="diag_vpn_nao_validada">%1$s yhdistetty, mutta Android ei vahvistanut tunnelia</string>
     <string name="diag_vpn_ok">%1$s yhdistetty ja toimii</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv vastaa: sää, podcastit, litterointi ja muut toimivat</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv ei vastannut. Kotona kaikki toimii edelleen; sää, podcast-haku ja lisäosat odottavat</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv on tauolla huollon vuoksi. Kotona kaikki toimii edelleen</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv vastaa, mutta tämä osa ei toimi: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online vastaa: sää, podcastit, litterointi ja muut toimivat</string>
+    <string name="diag_sofaly_sem">Sofaly online ei vastannut. Kotona kaikki toimii edelleen; sää, podcast-haku ja lisäosat odottavat</string>
+    <string name="diag_sofaly_desligado">Sofaly online on tauolla huollon vuoksi. Kotona kaikki toimii edelleen</string>
+    <string name="diag_sofaly_falta">Sofaly online vastaa, mutta tämä osa ei toimi: %1$s</string>
     <string name="diag_sofaly_clima">sää</string>
     <string name="diag_sofaly_podcasts">podcast-haku</string>
     <string name="diag_sofaly_ia">litteroinnit ja tiivistelmät</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">ei vielä tarkistettu</string>
     <string name="atu_android9">vaatii Android 9:n tai uudemman</string>
     <string name="atu_ocupado">tarkistetaan jo</string>
-    <string name="atu_erro">virhe: %1$s %2$s</string>
+    <string name="atu_erro">Päivitysten haku epäonnistui: %1$s</string>
     <string name="atu_em_dia">ajan tasalla (asennettu %1$d, uusin %2$d)</string>
     <string name="atu_sem_tag">Uusimman Releasen tagissa ei ole versiota</string>
     <string name="atu_sem_apk">Release %1$d ilman sovellustiedostoa tai tarkistuskoodia</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">versio muuttui viime tarkistuksen jälkeen</string>
     <string name="atu_instalando">asennetaan %1$d (asennettu %2$d)</string>
     <string name="atu_ok">päivitetty</string>
-    <string name="atu_falhou">asennus epäonnistui (%1$d): %2$s</string>
+    <string name="atu_falhou">Päivitystä ei asennettu (koodi %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Version %2$s asennus epäonnistui %1$d kertaa, joten Sofaly odottaa uudempaa.</string>
     <string name="atu_ruim">versio %1$d kaatui tällä TV:llä heti asennuksen jälkeen: sitä ei asenneta uudelleen</string>
     <string name="atu_segurada">versio %1$d on pidätetty (ongelmia muissa televisioissa): odotan seuraavaa</string>
     <string name="atu_sem_espaco">tila ei riitä version %1$d asentamiseen: tarvitaan %2$s vapaata, on %3$s</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Alkuperäinen tekstityksellä</string>
     <string name="idioma_dublado">Dubattu</string>
     <string name="idioma_legendado">Tekstitetty</string>
+    <string name="player_canal_favorito">suosikki</string>
+    <string name="filmes_na_lista">katselulistallasi</string>
     <string name="idioma_dublado_curto">Dubattu</string>
     <string name="idioma_versao_legendada">Tekstitetty versio</string>
     <string name="idioma_versao_dublada">Dubattu versio</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">Tekstitys sovitettu puheeseen · %1$s</string>
     <string name="legenda_pronta">Tekstitys valmis</string>
     <string name="legenda_nenhuma">Tälle videolle ei ole tekstitystä TV:n kielellä</string>
-    <string name="legenda_erro">Tekstitysten haku epäonnistui</string>
+    <string name="legenda_erro">Tekstitysten haku epäonnistui. Tarkista internetyhteys ja yritä uudelleen.</string>
     <string name="legenda_invalida">Ladattu tiedosto ei ole tekstitys</string>
     <string name="legenda_sem_conta">Lisää OpenSubtitles-avaimesi kohdassa Asetukset › TV ja elokuvat › Elokuvat ja sarjat</string>
     <string name="legenda_escolher">Tekstitys: ”%1$s”</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Alustetaan… tämä voi kestää muutaman minuutin.</string>
     <string name="st_pronto">Valmis.</string>
     <string name="st_falhou">Se ei onnistunut: %1$s</string>
+    <string name="st_f_sem_espaco">vapaata tilaa ei ole tarpeeksi</string>
+    <string name="st_f_ilegivel">joitakin kansioita ei voitu lukea</string>
+    <string name="st_f_medir">nopeutta ei voitu mitata</string>
+    <string name="st_f_generico">odottamaton virhe (lisätiedot lokissa)</string>
     <string name="st_depois">Valitse nyt, mitkä sovellukset siirtyvät USB-asemalle.</string>
     <string name="st_pin">Paneelin PIN-koodi USB-aseman muuttamiseen</string>
     <string name="st_copiar_titulo">Kopioidaanko sen sisältö ensin? (%1$s)</string>

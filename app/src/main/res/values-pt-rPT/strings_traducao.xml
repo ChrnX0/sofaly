@@ -168,7 +168,8 @@
     <string name="qr_pronto">Pronto</string>
     <string name="qr_entrou">O telemóvel entrou no painel.</string>
     <string name="qr_venceu">O código venceu (vale 2 min).\nAperte \"%1$s\" para mostrar um novo.</string>
-    <string name="qr_instrucoes">Aponte a câmara do telemóvel para o código ao lado. O telemóvel abre o painel e já entra, sem escrever o PIN.\n\nO telemóvel precisa de estar no Wi-Fi da casa. O código vale uma vez só, por mais %1$s.\nInstalar, desinstalar e restaurar backup continuam a pedir o PIN.</string>
+    <string name="qr_instrucoes">O telemóvel precisa de estar no Wi-Fi da casa. Aponte a câmara do telemóvel para o código ao lado. O telemóvel abre o painel e já entra, sem escrever o PIN.\n\nO código vale uma vez só, por mais %1$s.\nInstalar, desinstalar e restaurar backup continuam a pedir o PIN.</string>
+    <string name="qr_destino">O telemóvel abre diretamente em: “%1$s”.</string>
     <string name="cc_dica_conta">No telemóvel, toque em \"Sign in with Google\" e use %1$s (a conta desta TV).</string>
     <string name="cc_pin">Primeiro, um PIN</string>
     <string name="cc_pin_det">Defina o PIN em Definições › Casa e acesso remoto › Acesso remoto › Painel no navegador.\nÉ ele que digita quando o Claude pedir para entrar na TV.</string>

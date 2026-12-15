@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Przypomnienia na telefonie</string>
+    <string name="lpush_explica">Wysyła przypomnienia z tego telewizora na sparowany telefon, nawet gdy telewizor jest wyłączony. Domyślnie wyłączone. Z telewizora wychodzą tylko już zaszyfrowane powiadomienia; serwer nie może ich odczytać.</string>
+    <string name="lpush_celular">Sparowany telefon</string>
+    <string name="lpush_celular_sim">tak</string>
+    <string name="lpush_celular_nao">brak (sparuj w Powiadomieniach)</string>
+    <string name="lpush_agendados">Przypomnienia czekające w chmurze</string>
+</resources>

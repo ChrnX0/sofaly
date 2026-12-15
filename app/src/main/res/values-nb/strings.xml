@@ -71,7 +71,7 @@
     <string name="bv_titulo">Velkommen</string>
     <string name="bv_texto">Startskjermen, klokken, været, alarmen og skjermspareren virker allerede. Slå på resten her hvis du vil (%1$s).</string>
     <string name="bv_comecar">Start</string>
-    <string name="bv_comecar_det">Går til startskjermen</string>
+    <string name="bv_comecar_det">Resten finner du i Innstillinger</string>
     <string name="bv_perm">Slå på kalender, posisjon og kontoer</string>
     <string name="bv_perm_det">Kalenderhendelser, vær for byen din, kontoens forbokstav på profilen</string>
     <string name="bv_teclas">Slå på tastetjenesten</string>
@@ -290,7 +290,7 @@
     <string name="som_rampa2">Stiger over 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internett: %1$.0f Mbps (lastet ned %2$.0f MB på %3$.1f s)</string>
-    <string name="vel_falhou">Testen mislyktes (ingen internett eller serveren er nede)</string>
+    <string name="vel_falhou">Hastighetstesten ble ikke ferdig. Sjekk internett og prøv igjen.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  gjeldende"</string>
@@ -351,10 +351,10 @@
     <string name="diag_vpn_desc">%1$s festet, men FRAKOBLET (internett virker fortsatt uten VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s tilkoblet, men Android godkjente ikke tunnelen</string>
     <string name="diag_vpn_ok">%1$s tilkoblet og virker</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv svarer: vær, podkaster, transkripsjon og resten fungerer</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv svarte ikke. Alt hjemme fungerer fortsatt; vær, podkastsøk og plugins venter</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv er satt på pause for vedlikehold. Alt hjemme fungerer fortsatt</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv svarer, men denne delen er nede: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online svarer: vær, podkaster, transkripsjon og resten fungerer</string>
+    <string name="diag_sofaly_sem">Sofaly online svarte ikke. Alt hjemme fungerer fortsatt; vær, podkastsøk og plugins venter</string>
+    <string name="diag_sofaly_desligado">Sofaly online er satt på pause for vedlikehold. Alt hjemme fungerer fortsatt</string>
+    <string name="diag_sofaly_falta">Sofaly online svarer, men denne delen er nede: %1$s</string>
     <string name="diag_sofaly_clima">vær</string>
     <string name="diag_sofaly_podcasts">podkastsøk</string>
     <string name="diag_sofaly_ia">transkripsjoner og sammendrag</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">ikke sjekket ennå</string>
     <string name="atu_android9">krever Android 9 eller nyere</string>
     <string name="atu_ocupado">sjekker allerede</string>
-    <string name="atu_erro">feil: %1$s %2$s</string>
+    <string name="atu_erro">Kunne ikke søke etter oppdateringer: %1$s</string>
     <string name="atu_em_dia">oppdatert (installert %1$d, nyeste %2$d)</string>
     <string name="atu_sem_tag">Den nyeste Release har ingen versjon i taggen</string>
     <string name="atu_sem_apk">Release %1$d uten appfil eller kontrollkode</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">versjonen er endret siden forrige sjekk</string>
     <string name="atu_instalando">installerer %1$d (installert %2$d)</string>
     <string name="atu_ok">oppdatert</string>
-    <string name="atu_falhou">installering mislyktes (%1$d): %2$s</string>
+    <string name="atu_falhou">Oppdateringen ble ikke installert (kode %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versjon %2$s kunne ikke installeres %1$d ganger, så Sofaly venter på en nyere.</string>
     <string name="atu_ruim">versjon %1$d krasjet på denne TV-en rett etter installering: installeres ikke igjen</string>
     <string name="atu_segurada">versjon %1$d er holdt tilbake (problemer på andre TV-er): venter på neste</string>
     <string name="atu_sem_espaco">ikke nok plass til å installere %1$d: trenger %2$s ledig, har %3$s</string>
@@ -700,6 +701,8 @@
     <string name="idioma_original">Original med undertekster</string>
     <string name="idioma_dublado">Dubbet</string>
     <string name="idioma_legendado">Med undertekster</string>
+    <string name="player_canal_favorito">favoritt</string>
+    <string name="filmes_na_lista">på ønskelisten din</string>
     <string name="idioma_dublado_curto">Dubbet</string>
     <string name="idioma_versao_legendada">Versjon med undertekster</string>
     <string name="idioma_versao_dublada">Dubbet versjon</string>
@@ -710,7 +713,7 @@
     <string name="legenda_acertada">Undertekster tilpasset talen · %1$s</string>
     <string name="legenda_pronta">Undertekstene er klare</string>
     <string name="legenda_nenhuma">Ingen undertekster på TV-ens språk for denne videoen</string>
-    <string name="legenda_erro">Kunne ikke søke etter undertekster</string>
+    <string name="legenda_erro">Kunne ikke søke etter undertekster. Sjekk internett og prøv igjen.</string>
     <string name="legenda_invalida">Den nedlastede filen er ikke en undertekst</string>
     <string name="legenda_sem_conta">Legg til OpenSubtitles-nøkkelen din i Innstillinger › TV og filmer › Filmer og serier</string>
     <string name="legenda_escolher">Undertekster for \"%1$s\"</string>
@@ -849,6 +852,10 @@
     <string name="st_formatando">Formaterer… dette kan ta noen minutter.</string>
     <string name="st_pronto">Ferdig.</string>
     <string name="st_falhou">Det virket ikke: %1$s</string>
+    <string name="st_f_sem_espaco">ikke nok ledig plass</string>
+    <string name="st_f_ilegivel">noen mapper kunne ikke leses</string>
+    <string name="st_f_medir">hastigheten kunne ikke måles</string>
+    <string name="st_f_generico">uventet feil (detaljer i loggen)</string>
     <string name="st_depois">Velg nå hvilke apper som skal til USB-stasjonen.</string>
     <string name="st_pin">Panelets PIN-kode for å endre USB-stasjonen</string>
     <string name="st_copiar_titulo">Kopiere det som er på den først? (%1$s)</string>

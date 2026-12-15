@@ -68,7 +68,7 @@
     <string name="bv_titulo">Benvenuto</string>
     <string name="bv_texto">La schermata Home, l’orologio, il meteo, la sveglia e il salvaschermo funzionano già. Attiva il resto qui se vuoi (%1$s).</string>
     <string name="bv_comecar">Inizia</string>
-    <string name="bv_comecar_det">Va alla schermata Home</string>
+    <string name="bv_comecar_det">Il resto rimane nelle Impostazioni</string>
     <string name="bv_perm">Attiva calendario, posizione e account</string>
     <string name="bv_perm_det">Eventi del calendario, meteo della tua città, iniziale dell’account nel profilo</string>
     <string name="bv_teclas">Attiva il servizio dei tasti</string>
@@ -242,7 +242,7 @@
     <string name="som_rampa1">Sale in 1½ min</string>
     <string name="som_rampa2">Sale in 2 min</string>
     <string name="vel_resultado">Internet: %1$.0f Mbps (%2$.0f MB scaricati in %3$.1f s)</string>
-    <string name="vel_falhou">Test non riuscito (niente internet o server non disponibile)</string>
+    <string name="vel_falhou">Il test di velocità non è terminato. Controlla internet e riprova.</string>
     <string name="esc_atual">"  ·  attuale"</string>
     <string name="esc_botao">Il tasto %1$s apre:</string>
     <string name="fd_nascer">alba %1$s</string>
@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">%1$s fissata, ma DISCONNESSA (internet funziona senza VPN)</string>
     <string name="diag_vpn_nao_validada">%1$s connessa, ma Android non ha convalidato il tunnel</string>
     <string name="diag_vpn_ok">%1$s connessa e funzionante</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv risponde: meteo, podcast, trascrizione e il resto funzionano</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv non ha risposto. A casa tutto continua a funzionare; meteo, ricerca podcast e plugin aspettano</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv è in pausa per manutenzione. A casa tutto continua a funzionare</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv risponde, ma questa parte non funziona: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online risponde: meteo, podcast, trascrizione e il resto funzionano</string>
+    <string name="diag_sofaly_sem">Sofaly online non ha risposto. A casa tutto continua a funzionare; meteo, ricerca podcast e plugin aspettano</string>
+    <string name="diag_sofaly_desligado">Sofaly online è in pausa per manutenzione. A casa tutto continua a funzionare</string>
+    <string name="diag_sofaly_falta">Sofaly online risponde, ma questa parte non funziona: %1$s</string>
     <string name="diag_sofaly_clima">meteo</string>
     <string name="diag_sofaly_podcasts">ricerca podcast</string>
     <string name="diag_sofaly_ia">trascrizioni e riassunti</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">non ancora controllato</string>
     <string name="atu_android9">richiede Android 9 o successivo</string>
     <string name="atu_ocupado">controllo già in corso</string>
-    <string name="atu_erro">errore: %1$s %2$s</string>
+    <string name="atu_erro">Impossibile cercare aggiornamenti: %1$s</string>
     <string name="atu_em_dia">aggiornato (installata %1$d, ultima %2$d)</string>
     <string name="atu_sem_tag">L’ultima release non ha la versione nel tag</string>
     <string name="atu_sem_apk">Release %1$d senza il file dell\'app o il codice di verifica</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">la versione è cambiata dall’ultimo controllo</string>
     <string name="atu_instalando">installazione di %1$d (installata %2$d)</string>
     <string name="atu_ok">aggiornato</string>
-    <string name="atu_falhou">installazione non riuscita (%1$d): %2$s</string>
+    <string name="atu_falhou">L\'aggiornamento non è stato installato (codice %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">La versione %2$s non si è installata per %1$d volte, quindi Sofaly aspetta una più recente.</string>
     <string name="atu_ruim">la versione %1$d si è bloccata su questa TV subito dopo l’installazione: non verrà reinstallata</string>
     <string name="atu_segurada">la versione %1$d è sospesa (problemi su altre TV): aspetto la prossima</string>
     <string name="atu_sem_espaco">spazio insufficiente per installare la %1$d: servono %2$s liberi, ci sono %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">Originale con sottotitoli</string>
     <string name="idioma_dublado">Doppiato</string>
     <string name="idioma_legendado">Sottotitolato</string>
+    <string name="player_canal_favorito">preferito</string>
+    <string name="filmes_na_lista">nella tua lista da guardare</string>
     <string name="idioma_dublado_curto">Doppiato</string>
     <string name="idioma_versao_legendada">Versione sottotitolata</string>
     <string name="idioma_versao_dublada">Versione doppiata</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">Sottotitoli allineati al parlato · %1$s</string>
     <string name="legenda_pronta">Sottotitoli pronti</string>
     <string name="legenda_nenhuma">Nessun sottotitolo nella lingua della TV per questo video</string>
-    <string name="legenda_erro">Impossibile cercare i sottotitoli</string>
+    <string name="legenda_erro">Impossibile cercare i sottotitoli. Controlla internet e riprova.</string>
     <string name="legenda_invalida">Il file scaricato non è un sottotitolo</string>
     <string name="legenda_sem_conta">Aggiungi la tua chiave OpenSubtitles in Impostazioni › TV e film › Film e serie</string>
     <string name="legenda_escolher">Sottotitoli per «%1$s»</string>
@@ -813,6 +816,10 @@
     <string name="st_formatando">Formattazione… può richiedere alcuni minuti.</string>
     <string name="st_pronto">Fatto.</string>
     <string name="st_falhou">Non è riuscito: %1$s</string>
+    <string name="st_f_sem_espaco">spazio libero insufficiente</string>
+    <string name="st_f_ilegivel">alcune cartelle non sono state lette</string>
+    <string name="st_f_medir">non è stato possibile misurare la velocità</string>
+    <string name="st_f_generico">errore imprevisto (dettagli nel registro)</string>
     <string name="st_depois">Ora scegli quali app vanno sulla chiavetta.</string>
     <string name="st_pin">PIN del pannello per modificare la chiavetta</string>
     <string name="st_copiar_titulo">Copiare prima il contenuto? (%1$s)</string>

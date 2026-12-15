@@ -200,7 +200,10 @@ class PlaybackFailureTest {
      */
     @Test fun o_player_liga_o_ja_tocou_e_zera_as_tentativas() {
         val src = CodeSource.file("VodActivity.kt").readText()
-        assertTrue("setLoadErrorHandlingPolicy(VodLoadPolicy { jaTocou })" in src)
+        // a política lê o sinal (AtomicBoolean) e não a tela: um lambda com a tela prendia a VodActivity no Loader do Media3
+        assertTrue("setLoadErrorHandlingPolicy(VodLoadPolicy { sinal.get() })" in src)
+        assertTrue("val sinal = tocouSinal" in src)
+        assertTrue(Regex("set\\(v\\) = tocouSinal\\.set\\(v\\)").containsMatchIn(src))
         // os eventos do player moraram no VodActivity.kt até a fase 5 da refatoração G (VodPlayerEvents.kt)
         val eventos = CodeSource.file("VodPlayerEvents.kt").readText()
         assertTrue(Regex("Player\\.STATE_READY -> \\{[^}]*jaTocou = true").containsMatchIn(eventos))

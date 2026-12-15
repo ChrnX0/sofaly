@@ -3,8 +3,8 @@
 <resources>
     <string name="pc_titulo">Sett opp med telefonen</string>
     <string name="pc_linha_det">Anbefalt. Rett telefonkameraet mot en kode og fullfør med noen få korte trinn: PIN-kode, språk, direkte-TV, by og filmtjenester.</string>
-    <string name="pc_instrucoes">Rett telefonkameraet mot koden ved siden av. Telefonen åpner et kort oppsett, trinn for trinn.\n\nTelefonen må være på hjemmets Wi-Fi. Hold denne skjermen åpen til du lager PIN-koden på telefonen (%1$s igjen).</string>
+    <string name="pc_instrucoes">Telefonen må være på hjemmets Wi-Fi. Rett telefonkameraet mot koden ved siden av. Telefonen åpner et kort oppsett, trinn for trinn.\n\nHold denne skjermen åpen til du lager PIN-koden på telefonen (%1$s igjen).</string>
     <string name="pc_entrou">Fortsett på telefonen.</string>
-    <string name="pc_venceu">Koden er utløpt.\nTrykk på \"%1$s\" for å vise en ny.</string>
+    <string name="pc_venceu">Koden er utløpt (den varer 15 min).\nTrykk på \"%1$s\" for å vise en ny.</string>
     <string name="pc_sem_rede">TV-en er ikke på et nettverk.\nKoble den til hjemmets Wi-Fi og prøv igjen.</string>
 </resources>

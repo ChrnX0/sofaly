@@ -269,7 +269,7 @@ object AutoDesligar {
         principal.removeCallbacks(contar)
         val j = janela ?: return
         janela = null; textoAviso = null
-        try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {}
+        try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
     }
 
     // ---------------------------------------------------------------- desligar

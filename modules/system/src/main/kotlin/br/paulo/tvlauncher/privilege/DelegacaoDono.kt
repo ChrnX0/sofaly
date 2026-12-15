@@ -77,7 +77,7 @@ object DelegacaoDono {
             val (sumidos, trocar) = planoDaVarredura(todos, { instalado(ctx, it) }, legado)
             sumidos.forEach { revogar(ctx, it) }
             trocar.forEach { definir(ctx, it, ESCOPOS_OFERECIDOS) }
-        } catch (_: Exception) { }
+        } catch (_: Exception) { } // limpeza do aviso de delegação; já estando solto, não muda nada
     }
 
     private fun instalado(ctx: Context, pacote: String): Boolean = try { ctx.packageManager.getPackageInfo(pacote, 0); true } catch (_: Exception) { false }
@@ -96,7 +96,7 @@ object DelegacaoDono {
             }
         }
         val f = android.content.IntentFilter(android.content.Intent.ACTION_PACKAGE_FULLY_REMOVED).apply { addDataScheme("package") }
-        try { if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(aviso, f, Context.RECEIVER_NOT_EXPORTED) else app.registerReceiver(aviso, f) } catch (_: Exception) { }
+        try { if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(aviso, f, Context.RECEIVER_NOT_EXPORTED) else app.registerReceiver(aviso, f) } catch (_: Exception) { } // receptor do aviso é opcional; a delegação funciona sem ele
     }
 
     fun delegar(ctx: Context, pacote: String): Resultado = definir(ctx, pacote, ESCOPOS_OFERECIDOS)

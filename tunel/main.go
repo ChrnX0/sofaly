@@ -65,6 +65,27 @@ import (
 	"tailscale.com/tsnet"
 )
 
+// gravarPid escreve o número do processo onde o launcher o procura para encerrar um túnel antigo.
+func gravarPid(dir string, pid int) error {
+	return os.WriteFile(filepath.Join(dir, "tunel.pid"), []byte(strconv.Itoa(pid)), 0o600)
+}
+
+// lerPonte lê o HTTPS_PROXY. Vazio = sem ponte (nil, nil). Valor que não é endereço com host é erro: antes o erro era
+// engolido, a ponte sumia e o DNS e o TCP tentavam sair direto.
+func lerPonte(valor string) (*url.URL, error) {
+	if valor == "" {
+		return nil, nil
+	}
+	u, err := url.Parse(valor)
+	if err != nil {
+		return nil, fmt.Errorf("HTTPS_PROXY inválido: %w", err)
+	}
+	if u.Host == "" {
+		return nil, fmt.Errorf("HTTPS_PROXY sem endereço: %q", valor)
+	}
+	return u, nil
+}
+
 func main() {
 	dir := os.Getenv("TUNEL_DIR")
 	nome := os.Getenv("TUNEL_NOME")
@@ -79,7 +100,10 @@ func main() {
 		os.Exit(2)
 	}
 	// O launcher lê este número para encerrar um túnel antigo que tenha sobrado (dois túneis com o mesmo estado brigam).
-	_ = os.WriteFile(filepath.Join(dir, "tunel.pid"), []byte(strconv.Itoa(os.Getpid())), 0o600)
+	// Sem o pid o launcher não acha um túnel velho para encerrar: avisa em vez de calar (não é fatal, o túnel sobe).
+	if err := gravarPid(dir, os.Getpid()); err != nil {
+		fmt.Println("AVISO sem gravar tunel.pid:", err)
+	}
 
 	// O Android não tem /etc/resolv.conf: sem isto o Go perguntaria a 127.0.0.1:53 e nada resolveria.
 	// Com a ponte (HTTPS_PROXY), o DNS também vai por ela: o UDP direto deste processo não sai da TV, como o TCP
@@ -88,7 +112,12 @@ func main() {
 	if dns == "" {
 		dns = "1.1.1.1"
 	}
-	ponte, _ := url.Parse(os.Getenv("HTTPS_PROXY"))
+	ponte, err := lerPonte(os.Getenv("HTTPS_PROXY"))
+	if err != nil {
+		// Seguir sem a ponte mandaria o tráfego direto, que na TV não sai (medido na Sala, 06/11/2026): melhor parar com o motivo.
+		fmt.Println("ERRO", err)
+		os.Exit(2)
+	}
 	net.DefaultResolver = &net.Resolver{
 		PreferGo: true,
 		Dial: func(ctx context.Context, network, _ string) (net.Conn, error) {
@@ -195,7 +224,11 @@ func main() {
 		}
 	}
 
-	destino, _ := url.Parse("http://" + alvo)
+	destino, err := url.Parse("http://" + alvo)
+	if err != nil {
+		fmt.Println("ERRO TUNEL_ALVO inválido:", err)
+		os.Exit(2)
+	}
 	proxy := httputil.NewSingleHostReverseProxy(destino)
 	original := proxy.Director
 	proxy.Director = func(r *http.Request) {

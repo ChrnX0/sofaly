@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Seif în cloud</string>
+    <string name="vlt_explica">O copie criptată a setărilor acestui televizor, păstrată 90 de zile. Dezactivat implicit. Din televizor iese doar fișierul deja criptat; parola niciodată.</string>
+    <string name="vlt_ligado">activat</string>
+    <string name="vlt_desligado">dezactivat</string>
+    <string name="vlt_enviar">Trimite o copie acum</string>
+    <string name="vlt_restaurar">Restaurează din cloud</string>
+    <string name="vlt_apagar">Șterge copia din cloud</string>
+    <string name="vlt_copia">Copie în cloud</string>
+    <string name="vlt_copia_nenhuma">niciuna</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Activează mai întâi seiful în cloud.</string>
+    <string name="vlt_enviado">Copie trimisă în cloud.</string>
+    <string name="vlt_vazio">Nu există nicio copie în cloud.</string>
+    <string name="vlt_apagar_pergunta">Ștergi copia păstrată în cloud? Acest televizor nu se schimbă.</string>
+    <string name="vlt_apagado">Copia din cloud a fost ștearsă.</string>
+    <string name="vlt_apagar_ok">Șterge</string>
+    <string name="vlt_erro_grande">Copia de siguranță depășește 1 MB, limita cloudului.</string>
+    <string name="vlt_erro_limite">Limita zilnică a fost atinsă. Încearcă mâine.</string>
+    <string name="vlt_erro_indisp">Seiful în cloud nu este disponibil acum.</string>
+    <string name="vlt_erro_rede">Fără conexiune la serverul Sofaly.</string>
+    <string name="vlt_erro_recusado">Serverul a refuzat cererea.</string>
+</resources>

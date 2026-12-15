@@ -27,12 +27,12 @@ class ScreenFilm {
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
         )
-        try { svc.getSystemService(WindowManager::class.java).addView(v, p); view = v } catch (_: Exception) {}
+        try { svc.getSystemService(WindowManager::class.java).addView(v, p); view = v } catch (_: Exception) {} // filme é só um enfeite sobre a tela; sem janela, a tela segue normal
     }
 
     fun remove() {
         val v = view ?: return
         view = null
-        try { v.context.getSystemService(WindowManager::class.java).removeView(v) } catch (_: Exception) {}
+        try { v.context.getSystemService(WindowManager::class.java).removeView(v) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
     }
 }

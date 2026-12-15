@@ -38,6 +38,15 @@ class HomeVpnTest {
         assertNull(HomeVpn.plan("", "", null))
     }
 
+    @Test fun soListaQuemAceitaSempreAtiva() {
+        val n = android.os.Build.VERSION_CODES.N
+        assertTrue("sem meta-data: aceita", HomeVpn.aceitaSempreAtiva(null, n))
+        assertTrue("meta-data true: aceita", HomeVpn.aceitaSempreAtiva(true, 34))
+        assertFalse("meta-data false: recusa", HomeVpn.aceitaSempreAtiva(false, 34))
+        assertFalse("mira antes do Android 7: recusa", HomeVpn.aceitaSempreAtiva(null, n - 1))
+        assertFalse("sem targetSdk lido (0): recusa", HomeVpn.aceitaSempreAtiva(true, 0))
+    }
+
     @Test fun vpnFixaSaiuDoCodigo() {
         assertFalse(CodeSource.file("Config.kt").readText().contains("const val VPN_FIXA"))
         val doDono = CodeSource.file("PrivilegioDO.kt").readText()
@@ -72,7 +81,6 @@ class HomeVpnTest {
         // caça 02/12/2026: o OK seguinte parte da VPN que recusou, e sem Device Owner a linha diz o porquê
         assertTrue(tela.contains("HomeVpn.next(vpnRecusada.ifEmpty { anterior }, instaladas)"))
         assertTrue(tela.contains("if (!TvOwner.isOwner(this)) { linhaVpn.detalhe(getString(R.string.cl_vpn_precisa_dono))"))
-        assertTrue(CodeSource.file("HomeVpn.kt").readText().contains("getBoolean(META_SEMPRE_ATIVA, true) != false"))
         // 2) a trava de parar/limpar acompanha a troca, sem esperar o boot
         val doDono = CodeSource.file("PrivilegioDO.kt").readText()
         val f = doDono.substringAfter("fun aplicarVpnDaCasa").substringBefore("\n    }")

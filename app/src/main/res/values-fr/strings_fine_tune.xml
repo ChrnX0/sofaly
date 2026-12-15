@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Police</string>
     <string name="fc_baixando">téléchargement…</string>
-    <string name="fc_falhou">Téléchargement impossible. Vérifiez Internet</string>
+    <string name="fc_falhou">Impossible de le télécharger. Vérifiez Internet et réessayez.</string>
     <string name="ck_formato">Format de l’heure</string>
     <string name="ck_auto">Automatique</string>
     <string name="ck_24">24 h (15:40)</string>

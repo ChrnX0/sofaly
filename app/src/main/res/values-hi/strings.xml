@@ -68,7 +68,7 @@
     <string name="bv_titulo">स्वागत है</string>
     <string name="bv_texto">होम स्क्रीन, घड़ी, मौसम, अलार्म और स्क्रीनसेवर पहले से काम करते हैं। चाहें तो बाकी यहाँ चालू करें (%1$s)।</string>
     <string name="bv_comecar">शुरू करें</string>
-    <string name="bv_comecar_det">होम स्क्रीन पर जाता है</string>
+    <string name="bv_comecar_det">बाकी सब सेटिंग्स में मिलेगा</string>
     <string name="bv_perm">कैलेंडर, स्थान और खाते चालू करें</string>
     <string name="bv_perm_det">कैलेंडर इवेंट, आपके शहर का मौसम, प्रोफ़ाइल पर खाते का पहला अक्षर</string>
     <string name="bv_teclas">कुंजी सेवा चालू करें</string>
@@ -242,7 +242,7 @@
     <string name="som_rampa1">1½ मिनट में बढ़ती है</string>
     <string name="som_rampa2">2 मिनट में बढ़ती है</string>
     <string name="vel_resultado">इंटरनेट: %1$.0f Mbps (%3$.1f s में %2$.0f MB डाउनलोड)</string>
-    <string name="vel_falhou">जाँच विफल (इंटरनेट नहीं या सर्वर बंद)</string>
+    <string name="vel_falhou">स्पीड टेस्ट पूरा नहीं हुआ। इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="esc_atual">"  ·  मौजूदा"</string>
     <string name="esc_botao">%1$s बटन खोलता है:</string>
     <string name="fd_nascer">सूर्योदय %1$s</string>
@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">%1$s स्थिर है, पर डिस्कनेक्टेड (इंटरनेट बिना VPN के चलता रहता है)</string>
     <string name="diag_vpn_nao_validada">%1$s कनेक्टेड, पर Android ने टनल सत्यापित नहीं किया</string>
     <string name="diag_vpn_ok">%1$s कनेक्टेड और काम कर रहा है</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv जवाब दे रहा है: मौसम, पॉडकास्ट, ट्रांसक्रिप्ट और बाकी सब चल रहे हैं</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv ने जवाब नहीं दिया। घर में सब चलता रहेगा; मौसम, पॉडकास्ट खोज और प्लगइन रुके रहेंगे</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv रखरखाव के लिए रुका है। घर में सब चलता रहेगा</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv जवाब दे रहा है, पर यह हिस्सा बंद है: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online जवाब दे रहा है: मौसम, पॉडकास्ट, ट्रांसक्रिप्ट और बाकी सब चल रहे हैं</string>
+    <string name="diag_sofaly_sem">Sofaly online ने जवाब नहीं दिया। घर में सब चलता रहेगा; मौसम, पॉडकास्ट खोज और प्लगइन रुके रहेंगे</string>
+    <string name="diag_sofaly_desligado">Sofaly online रखरखाव के लिए रुका है। घर में सब चलता रहेगा</string>
+    <string name="diag_sofaly_falta">Sofaly online जवाब दे रहा है, पर यह हिस्सा बंद है: %1$s</string>
     <string name="diag_sofaly_clima">मौसम</string>
     <string name="diag_sofaly_podcasts">पॉडकास्ट खोज</string>
     <string name="diag_sofaly_ia">ट्रांसक्रिप्ट और सारांश</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">अभी तक नहीं देखा</string>
     <string name="atu_android9">Android 9 या नया चाहिए</string>
     <string name="atu_ocupado">पहले से देखा जा रहा है</string>
-    <string name="atu_erro">त्रुटि: %1$s %2$s</string>
+    <string name="atu_erro">अपडेट नहीं खोजे जा सके: %1$s</string>
     <string name="atu_em_dia">अप-टू-डेट (इंस्टॉल %1$d, नवीनतम %2$d)</string>
     <string name="atu_sem_tag">नवीनतम रिलीज़ के टैग में संस्करण नहीं है</string>
     <string name="atu_sem_apk">Release %1$d बिना ऐप फ़ाइल या सत्यापन कोड के</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">पिछली जाँच के बाद वर्शन बदल गया</string>
     <string name="atu_instalando">%1$d इंस्टॉल हो रहा है (इंस्टॉल %2$d)</string>
     <string name="atu_ok">अपडेट हो गया</string>
-    <string name="atu_falhou">इंस्टॉल विफल (%1$d): %2$s</string>
+    <string name="atu_falhou">अपडेट इंस्टॉल नहीं हुआ (कोड %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">वर्शन %2$s %1$d बार इंस्टॉल नहीं हो सका, इसलिए Sofaly नए वर्शन का इंतज़ार करेगा।</string>
     <string name="atu_ruim">वर्शन %1$d इंस्टॉल के तुरंत बाद इस TV पर क्रैश हुआ: इसे फिर इंस्टॉल नहीं करेगा</string>
     <string name="atu_segurada">संस्करण %1$d रोका गया है (दूसरे टीवी पर दिक्कत आई): अगले का इंतज़ार</string>
     <string name="atu_sem_espaco">%1$d इंस्टॉल करने के लिए जगह कम है: %2$s खाली चाहिए, %3$s है</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">मूल भाषा सबटाइटल के साथ</string>
     <string name="idioma_dublado">डब</string>
     <string name="idioma_legendado">सबटाइटल वाली</string>
+    <string name="player_canal_favorito">पसंदीदा</string>
+    <string name="filmes_na_lista">आपकी देखने की सूची में</string>
     <string name="idioma_dublado_curto">डब</string>
     <string name="idioma_versao_legendada">सबटाइटल वाला वर्शन</string>
     <string name="idioma_versao_dublada">डब वर्शन</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">सबटाइटल आवाज़ से मिला दिए गए · %1$s</string>
     <string name="legenda_pronta">सबटाइटल तैयार</string>
     <string name="legenda_nenhuma">इस वीडियो के लिए TV की भाषा में सबटाइटल नहीं</string>
-    <string name="legenda_erro">सबटाइटल खोजे नहीं जा सके</string>
+    <string name="legenda_erro">सबटाइटल नहीं खोजे जा सके। इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="legenda_invalida">डाउनलोड की गई फ़ाइल सबटाइटल नहीं है</string>
     <string name="legenda_sem_conta">सेटिंग्स › TV और फ़िल्में › फ़िल्में और सीरीज़ में अपनी OpenSubtitles कुंजी जोड़ें</string>
     <string name="legenda_escolher">“%1$s” के सबटाइटल</string>
@@ -810,6 +813,10 @@
     <string name="st_formatando">फ़ॉर्मैट हो रहा है… कुछ मिनट लग सकते हैं।</string>
     <string name="st_pronto">हो गया।</string>
     <string name="st_falhou">नहीं हुआ: %1$s</string>
+    <string name="st_f_sem_espaco">पर्याप्त खाली जगह नहीं है</string>
+    <string name="st_f_ilegivel">कुछ फ़ोल्डर पढ़े नहीं जा सके</string>
+    <string name="st_f_medir">गति नहीं मापी जा सकी</string>
+    <string name="st_f_generico">अप्रत्याशित त्रुटि (विवरण लॉग में)</string>
     <string name="st_depois">अब चुनें कि कौन से ऐप्स USB ड्राइव पर जाएं।</string>
     <string name="st_pin">USB ड्राइव बदलने के लिए पैनल PIN</string>
     <string name="st_copiar_titulo">पहले इसका डेटा कॉपी करें? (%1$s)</string>

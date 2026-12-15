@@ -41,6 +41,8 @@ internal fun MainActivity.atualizarIlha() {
         agendaFaltaMs = ilha.agenda?.let { it.second - agora },
         aniversario = pilulas.txtAniversario.se(pilulas.aniversario),
         jogo = pilulas.txtJogo.se(pilulas.jogo),
+        voltar = pilulas.txtVoltar.se(pilulas.voltar),
+        comeca = pilulas.txtComeca.se(pilulas.comeca),
         vencimento = pilulas.txtVencimento.se(pilulas.vencimento),
         servicoFora = pilulas.txtServico.se(pilulas.servico),
         lembreteCasa = pilulas.txtLembreteCasa.se(pilulas.lembreteCasa),
@@ -129,7 +131,7 @@ internal fun MainActivity.aplicarIlha() {
             BarraIlha.Tipo.SEM_INTERNET -> IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO)
             BarraIlha.Tipo.TIMER -> IconeApp(IconeApp.Tipo.TIMER)
             BarraIlha.Tipo.ALARME -> IconeLinha(IconeLinha.Tipo.DESPERTADOR)
-            BarraIlha.Tipo.JOGO, BarraIlha.Tipo.LEMBRETE, BarraIlha.Tipo.RESUMO -> IconeApp(IconeApp.Tipo.TV)
+            BarraIlha.Tipo.JOGO, BarraIlha.Tipo.VOLTAR, BarraIlha.Tipo.COMECA, BarraIlha.Tipo.LEMBRETE, BarraIlha.Tipo.RESUMO -> IconeApp(IconeApp.Tipo.TV)
             BarraIlha.Tipo.AGENDA -> IconeLinha(IconeLinha.Tipo.CALENDARIO)
             BarraIlha.Tipo.SERVICO_FORA -> IconeApp(IconeApp.Tipo.SEM_REDE, Estilo.ATENCAO)
             BarraIlha.Tipo.LEMBRETE_CASA, BarraIlha.Tipo.RECADO -> IconeLinha(IconeLinha.Tipo.RECADO)

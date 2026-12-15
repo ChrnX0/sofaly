@@ -205,8 +205,25 @@ object VozFoco {
         pendente?.get()?.let { raiz.removeCallbacks(it) }
         val r = Runnable { if (v.isFocused) pedir(textoDe(v), curta) }
         pendente = WeakReference(r)
-        raiz.postDelayed(r, ESPERA_MS)
+        agendar(raiz, r)
     }
+
+    /**
+     * Quando a frase da cruz roda. Com algo já pedido, depois de [ESPERA_MS] parado no item (andar rápido não vira
+     * enxurrada). A 1ª do processo vai na FRENTE da fila da tela, sem espera: é a cruz dizendo onde a HOME abriu, ninguém
+     * andou ainda. Boot da Sala (14/12/2026, v501109, 2 reboots no mudo): o rótulo da cruz saiu em +7,0 s e a frase só
+     * foi pedida em +7,7 s, porque além dos 350 ms ela esperou na fila da tela atrás de 3 mensagens de 118-281 ms (log
+     * "depois do 1º quadro"); a 1ª fala, em +7,85 s, ficou a 0,15 s do teto de 8 s. Só a cruz: o ouvinte de foco segue
+     * com a espera, porque no boot o foco pode passar por um item antes de parar no certo.
+     */
+    private fun agendar(raiz: View, r: Runnable) {
+        // O Handler da view só existe com ela na janela; sem ele (raro), o caminho de sempre.
+        val h = raiz.handler
+        if (primeiraNaFrente(ultimaFrase) && h != null) h.postAtFrontOfQueue(r) else raiz.postDelayed(r, ESPERA_MS)
+    }
+
+    /** A frase da cruz vai sem espera, na frente da fila? Só enquanto nada foi pedido neste processo. */
+    internal fun primeiraNaFrente(ultima: String?): Boolean = ultima == null
 
     /** O que a view em foco diz: a descrição dela, ou os textos visíveis dentro dela (nome, detalhe, valor). */
     fun textoDe(v: View): String {
@@ -598,7 +615,7 @@ object VozFoco {
         for (ref in telas) {
             val raiz = ref.get() ?: continue
             val o = raiz.getTag(R.id.voice_focus_listener) as? ViewTreeObserver.OnGlobalFocusChangeListener ?: continue
-            try { raiz.viewTreeObserver.removeOnGlobalFocusChangeListener(o) } catch (_: Exception) {}
+            try { raiz.viewTreeObserver.removeOnGlobalFocusChangeListener(o) } catch (_: Exception) {} // limpeza: se o ouvinte já foi solto, não há o que fazer
             raiz.setTag(R.id.voice_focus_listener, null)
         }
         telas.clear()

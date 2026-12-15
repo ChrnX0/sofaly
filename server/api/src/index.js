@@ -27,6 +27,8 @@
 //   GET    /v1/community/recipes   pública: as receitas da última noite (src/recipes.js), só dado; a TV começa em sombra
 //   GET    /v1/updates/hold        pública: versões que as TVs não devem instalar (src/updates.js, variável UPDATES_HOLD)
 //   POST   /v1/report              assinada: relato de problema, guardado em particular (src/reports.js)
+//   PUT/GET/DELETE /v1/vault       assinadas: cofre de backup na nuvem, só envelope cifrado pela TV (src/vault.js; opt-in)
+//   PUT/GET/DELETE /v1/reminders   assinadas: avisos pré-cifrados para o Web Push com a TV desligada (src/reminders.js; opt-in)
 //   GET    /v1/reports             só com o REPORTS_TOKEN: a fila de relatos, para a Sofy virar issue sem dado pessoal
 //   POST   /v1/telegram/webhook    só o Telegram (segredo no cabeçalho): bot do grupo de testadores (src/telegram.js)
 //   POST   /v1/telegram/announce   só com o TELEGRAM_ANNOUNCE_TOKEN: posta no grupo o que mudou na versão de teste
@@ -45,6 +47,8 @@ import { handleHold } from './updates.js';
 import { healthBody, deepAllowed } from './health.js';
 import { identify, quotaFor, firstUse } from './quota.js';
 import { handleReportPost, handleReportList } from './reports.js';
+import { handleRemindersPut, handleRemindersGet, handleRemindersDelete } from './reminders.js'
+import { handleVaultPut, handleVaultGet, handleVaultDelete, MAX_BYTES as VAULT_MAX } from './vault.js';
 import { handleWebhook, handleAnnounce, weeklyPolls, WEEKLY_CRON } from './telegram.js';
 import { BASE_PATH as PD_BASE, handlePublicDomain } from './publicdomain.js';
 import { readCapped } from './body.js';
@@ -55,6 +59,8 @@ export { Community } from './communityStore.js';
 export { Fleet } from './fleetStore.js';
 export { Quota } from './quotaStore.js';
 export { Reports } from './reportsStore.js';
+export { Vault } from './vaultStore.js'
+export { Reminders } from './remindersStore.js';
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
@@ -155,7 +161,7 @@ const handler = {
 
     if (await slowDown()) return json({ error: 'slow down' }, 429);
     // Daqui para baixo, só quem assinou. O corpo é lido inteiro porque entra na assinatura (máx. 64 KiB + folga).
-    const body = await readCapped(req, 70 * 1024);
+    const body = await readCapped(req, path === '/v1/vault' && req.method === 'PUT' ? VAULT_MAX + 1024 : 70 * 1024);
     if (body === null) return json({ error: 'too large' }, 413);
     const who = await verifySignature({
       method: req.method, path, headers: req.headers, body, nowSec: Math.floor(Date.now() / 1000),
@@ -169,6 +175,20 @@ const handler = {
 
     if (path === '/v1/report' && req.method === 'POST') {
       return handleReportPost(body, env, who.id, quotaFor(env, who.id, ip));
+    }
+
+    if (path === '/v1/reminders') {
+      const take = quotaFor(env, who.id, ip);
+      if (req.method === 'PUT') return handleRemindersPut(body, env, who.id, take);
+      if (req.method === 'GET') return handleRemindersGet(env, who.id, take);
+      if (req.method === 'DELETE') return handleRemindersDelete(env, who.id, take);
+    }
+
+    if (path === '/v1/vault') {
+      const take = quotaFor(env, who.id, ip);
+      if (req.method === 'PUT') return handleVaultPut(body, env, who.id, take);
+      if (req.method === 'GET') return handleVaultGet(url, env, who.id, take);
+      if (req.method === 'DELETE') return handleVaultDelete(env, who.id, take);
     }
 
     const envelope = path.match(/^\/v1\/envelope\/([a-z2-7]{20})$/);

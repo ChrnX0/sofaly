@@ -10,4 +10,7 @@
     <string name="sh_em_min">om %1$d min</string>
     <string name="sh_chuva_as">Regn omkring %1$s</string>
     <string name="sh_chuva_para">Regnen stopper omkring %1$s</string>
+    <string name="ilha_voltar_canal">Tilbage til %1$s</string>
+    <string name="ilha_voltar_canal_prog">Tilbage til %1$s · %2$s</string>
+    <string name="ilha_comeca">Starter om %1$d min · %2$s · %3$s</string>
 </resources>

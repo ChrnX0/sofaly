@@ -78,7 +78,7 @@
   },
   "sistema": {
    "resumo": "Yeni sürümler, neler değişti, teşhis",
-   "texto": "Ayarlar › Sistem:\n• TV’yi teşhis et: internet, DNS, VPN ve bir uygulamanın neden durduğu, hepsi birden (veya «Ok Google, aç TV teşhisi»).\n• Yeni sürümü denetle: Sofaly kendisi denetler ve ekran kapalıyken yükler; burada hemen denetlersiniz.\n• Neler değişti: yüklü sürümdeki yenilikler.\n• TV’de kontrol et: değişenleri kumandayla denemek için kısa bir liste.\n• Neler kullanılıyor: kullanıma göre ekranlar ve seçenekler, yalnızca bu TV’de sayılır.\n• Güvenli mod: yalnızca yeni bir sürüm yüklendikten hemen sonra çöktüyse görünür.\n\nAndroid sistem güncellemeleri bir filmi bölmemek için sabahın erken saatlerini (3–5) bekler. Yalnızca Sofaly TV'nin sahibi olduğunda.\n\nAyarlar › Sistem › Gelişmiş’te ağ (Özel DNS, hız testi), Ekstralar, gizli fabrika uygulamaları, izinler ve Sofaly’nin kendi kabuğu vardır. Nadiren dokunmanız gerekir.",
+   "texto": "Ayarlar › Sistem:\n• TV’yi teşhis et: internet, DNS, VPN ve bir uygulamanın neden durduğu, hepsi birden (veya «Ok Google, aç TV teşhisi»).\n• Yeni sürümü denetle: Sofaly kendisi denetler ve ekran kapalıyken yükler; burada hemen denetlersiniz.\n• Neler değişti: yüklü sürümdeki yenilikler.\n• Neler kullanılıyor: kullanıma göre ekranlar ve seçenekler, yalnızca bu TV’de sayılır.\n• Güvenli mod: yalnızca yeni bir sürüm yüklendikten hemen sonra çöktüyse görünür.\n\nAndroid sistem güncellemeleri bir filmi bölmemek için sabahın erken saatlerini (3–5) bekler. Yalnızca Sofaly TV'nin sahibi olduğunda.\n\nAyarlar › Sistem › Gelişmiş’te ağ (Özel DNS, hız testi), Ekstralar, gizli fabrika uygulamaları, izinler ve Sofaly’nin kendi kabuğu vardır. Nadiren dokunmanız gerekir.",
    "titulo": "Güncellemeler ve sorunlar"
   },
   "tv": {

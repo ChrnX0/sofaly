@@ -50,8 +50,8 @@
     <string name="casa_dica_brilho">kirkkaus</string>
     <string name="casa_tecla_segurar_ok">PIDÄ OK</string>
     <string name="ca_liberado">Vapautettiin %1$s. Vapaana nyt: %2$s.</string>
-    <string name="ca_sem_shell">Sisäänrakennettu komentotulkki on pois päältä, joten välimuistia ei voitu tyhjentää.</string>
-    <string name="ca_falhou">Välimuistin tyhjentäminen epäonnistui: %1$s</string>
+    <string name="ca_sem_shell">Sofalyn laajennettu käyttöoikeus on pois päältä, joten väliaikaisia tiedostoja ei tyhjennetty.</string>
+    <string name="ca_falhou">Väliaikaisten tiedostojen tyhjennys epäonnistui: %1$s</string>
     <string name="ta_desligado">Pois. Kytke ”%1$s” päälle kohdassa %2$s.</string>
     <string name="ta_nada">Mikään ei soi.</string>
     <string name="ta_sem_acesso">Ei pääsyä siihen, mitä soi (ilmoitusten käyttöoikeus on pois).</string>
@@ -61,6 +61,6 @@
     <string name="cr_ponto">Yhteyspiste</string>
     <string name="cr_servico">Android-järjestelmä (palvelu %1$d)</string>
     <string name="cr_nada">Mitään ei ole vielä mitattu.</string>
-    <string name="cr_sem_acesso">Ei pääsyä sovellusten käyttöön. Komentotulkin itsekorjaus myöntää sen.</string>
+    <string name="cr_sem_acesso">Ei pääsyä sovellusten käyttötietoihin. Sofalyn laajennettu käyttöoikeus korjaa sen itse.</string>
     <string name="noite_teto_casa">Yön äänenvoimakkuusraja kaikille</string>
 </resources>

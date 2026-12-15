@@ -198,7 +198,8 @@
     <string name="qr_pronto">Gata</string>
     <string name="qr_entrou">Telefonul s-a conectat la panou.</string>
     <string name="qr_venceu">Codul a expirat (durează 2 min).\nApăsați \"%1$s\" pentru a afișa unul nou.</string>
-    <string name="qr_instrucoes">Îndreptați camera telefonului spre codul de alături. Telefonul deschide panoul și se conectează, fără PIN.\n\nTelefonul trebuie să fie în Wi-Fi-ul casei. Codul funcționează o singură dată, încă %1$s.\nInstalarea, dezinstalarea și restaurarea unei copii cer în continuare PIN-ul.</string>
+    <string name="qr_instrucoes">Telefonul trebuie să fie în Wi-Fi-ul casei. Îndreptați camera telefonului spre codul de alături. Telefonul deschide panoul și se conectează, fără PIN.\n\nCodul funcționează o singură dată, încă %1$s.\nInstalarea, dezinstalarea și restaurarea unei copii cer în continuare PIN-ul.</string>
+    <string name="qr_destino">Telefonul se deschide direct la: „%1$s”.</string>
     <string name="cc_dica_conta">Pe telefon, atingeți \"Sign in with Google\" și folosiți %1$s (contul acestui TV).</string>
     <string name="cc_pin">Mai întâi, un PIN</string>
     <string name="cc_pin_det">Setați PIN-ul în Setări › Casă și acces la distanță › Acces la distanță › Panou în browser.\nEste ce tastați când Claude cere să se conecteze la TV.</string>

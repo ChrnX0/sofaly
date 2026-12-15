@@ -14,7 +14,7 @@
     <string name="bkn_senha_curta">Пароль должен содержать от 12 до 128 символов.</string>
     <string name="bkn_senha_diferente">Пароли не совпадают.</string>
     <string name="bkn_senha_gravada">Пароль сохранён. Храните его в надёжном месте.</string>
-    <string name="bkn_senha_erro">Не удалось сохранить пароль.</string>
+    <string name="bkn_senha_erro">Не удалось сохранить пароль. Повторите попытку.</string>
     <string name="bkn_horario">Время</string>
     <string name="bkn_extra">Доп. копия</string>
     <string name="bkn_destino_tv">Только ТВ</string>

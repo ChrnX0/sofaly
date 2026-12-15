@@ -68,7 +68,7 @@
     <string name="bv_titulo">환영합니다</string>
     <string name="bv_texto">홈 화면, 시계, 날씨, 알람, 화면 보호기는 이미 작동합니다. 원하면 나머지를 여기서 켜세요(%1$s).</string>
     <string name="bv_comecar">시작</string>
-    <string name="bv_comecar_det">홈 화면으로 이동</string>
+    <string name="bv_comecar_det">나머지는 설정에 있어요</string>
     <string name="bv_perm">캘린더, 위치, 계정 켜기</string>
     <string name="bv_perm_det">캘린더 일정, 내 도시 날씨, 프로필의 계정 이니셜</string>
     <string name="bv_teclas">키 서비스 켜기</string>
@@ -242,7 +242,7 @@
     <string name="som_rampa1">1.5분에 걸쳐 커짐</string>
     <string name="som_rampa2">2분에 걸쳐 커짐</string>
     <string name="vel_resultado">인터넷: %1$.0f Mbps(%3$.1f초 동안 %2$.0f MB 다운로드)</string>
-    <string name="vel_falhou">테스트 실패(인터넷 없음 또는 서버 장애)</string>
+    <string name="vel_falhou">속도 테스트가 끝나지 않았습니다. 인터넷을 확인하고 다시 시도하세요.</string>
     <string name="esc_atual">"  ·  현재"</string>
     <string name="esc_botao">%1$s 버튼으로 열기:</string>
     <string name="fd_nascer">일출 %1$s</string>
@@ -296,10 +296,10 @@
     <string name="diag_vpn_desc">%1$s 고정됨, 그러나 연결 끊김(VPN 없이 인터넷은 계속 작동)</string>
     <string name="diag_vpn_nao_validada">%1$s 연결됨, 그러나 Android가 터널을 검증하지 않음</string>
     <string name="diag_vpn_ok">%1$s 연결되어 작동 중</string>
-    <string name="diag_sofaly_ok">api.sofaly.tv 응답 중: 날씨, 팟캐스트, 받아쓰기 등이 작동합니다</string>
-    <string name="diag_sofaly_sem">api.sofaly.tv가 응답하지 않았습니다. 집 안 기능은 계속 작동합니다. 날씨, 팟캐스트 검색, 플러그인은 대기합니다</string>
-    <string name="diag_sofaly_desligado">api.sofaly.tv가 점검으로 일시 중지되었습니다. 집 안 기능은 계속 작동합니다</string>
-    <string name="diag_sofaly_falta">api.sofaly.tv는 응답하지만 이 부분이 멈췄습니다: %1$s</string>
+    <string name="diag_sofaly_ok">Sofaly online 응답 중: 날씨, 팟캐스트, 받아쓰기 등이 작동합니다</string>
+    <string name="diag_sofaly_sem">Sofaly online가 응답하지 않았습니다. 집 안 기능은 계속 작동합니다. 날씨, 팟캐스트 검색, 플러그인은 대기합니다</string>
+    <string name="diag_sofaly_desligado">Sofaly online가 점검으로 일시 중지되었습니다. 집 안 기능은 계속 작동합니다</string>
+    <string name="diag_sofaly_falta">Sofaly online는 응답하지만 이 부분이 멈췄습니다: %1$s</string>
     <string name="diag_sofaly_clima">날씨</string>
     <string name="diag_sofaly_podcasts">팟캐스트 검색</string>
     <string name="diag_sofaly_ia">받아쓰기와 요약</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">아직 확인 안 함</string>
     <string name="atu_android9">Android 9 이상 필요</string>
     <string name="atu_ocupado">이미 확인 중</string>
-    <string name="atu_erro">오류: %1$s %2$s</string>
+    <string name="atu_erro">업데이트를 확인하지 못했습니다: %1$s</string>
     <string name="atu_em_dia">최신 상태(설치됨 %1$d, 최신 %2$d)</string>
     <string name="atu_sem_tag">최신 릴리스의 태그에 버전이 없음</string>
     <string name="atu_sem_apk">앱 파일 또는 확인 코드가 없는 Release %1$d</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">마지막 확인 이후 버전이 바뀜</string>
     <string name="atu_instalando">%1$d 설치 중(설치됨 %2$d)</string>
     <string name="atu_ok">업데이트됨</string>
-    <string name="atu_falhou">설치 실패(%1$d): %2$s</string>
+    <string name="atu_falhou">업데이트가 설치되지 않았습니다(코드 %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">버전 %2$s 설치가 %1$d번 실패해서 Sofaly가 더 새로운 버전을 기다립니다.</string>
     <string name="atu_ruim">버전 %1$d이(가) 설치 직후 이 TV에서 비정상 종료됨: 다시 설치하지 않음</string>
     <string name="atu_segurada">버전 %1$d은(는) 보류 중입니다(다른 TV에서 문제 발생): 다음 버전을 기다립니다</string>
     <string name="atu_sem_espaco">%1$d 설치 공간 부족: %2$s 필요, 남은 공간 %3$s</string>
@@ -624,6 +625,8 @@
     <string name="idioma_original">원어(자막)</string>
     <string name="idioma_dublado">더빙</string>
     <string name="idioma_legendado">자막</string>
+    <string name="player_canal_favorito">즐겨찾기</string>
+    <string name="filmes_na_lista">시청 목록에 있음</string>
     <string name="idioma_dublado_curto">더빙</string>
     <string name="idioma_versao_legendada">자막 버전</string>
     <string name="idioma_versao_dublada">더빙 버전</string>
@@ -633,7 +636,7 @@
     <string name="legenda_acertada">자막을 대사에 맞췄어요 · %1$s</string>
     <string name="legenda_pronta">자막 준비됨</string>
     <string name="legenda_nenhuma">이 동영상에는 TV 언어 자막이 없습니다</string>
-    <string name="legenda_erro">자막을 검색할 수 없습니다</string>
+    <string name="legenda_erro">자막을 검색하지 못했습니다. 인터넷을 확인하고 다시 시도하세요.</string>
     <string name="legenda_invalida">다운로드한 파일은 자막이 아닙니다</string>
     <string name="legenda_sem_conta">설정 › TV 및 영화 › 영화 및 시리즈에서 OpenSubtitles 키를 추가하세요</string>
     <string name="legenda_escolher">‘%1$s’ 자막</string>
@@ -807,6 +810,10 @@
     <string name="st_formatando">포맷 중… 몇 분 걸릴 수 있습니다.</string>
     <string name="st_pronto">완료.</string>
     <string name="st_falhou">실패: %1$s</string>
+    <string name="st_f_sem_espaco">여유 공간이 부족합니다</string>
+    <string name="st_f_ilegivel">읽지 못한 폴더가 있습니다</string>
+    <string name="st_f_medir">속도를 측정하지 못했습니다</string>
+    <string name="st_f_generico">예기치 않은 오류 (자세한 내용은 로그)</string>
     <string name="st_depois">이제 USB 드라이브로 옮길 앱을 고르세요.</string>
     <string name="st_pin">USB 드라이브를 바꾸기 위한 패널 PIN</string>
     <string name="st_copiar_titulo">먼저 내용을 복사할까요? (%1$s)</string>

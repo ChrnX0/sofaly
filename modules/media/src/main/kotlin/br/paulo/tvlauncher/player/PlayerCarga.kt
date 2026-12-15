@@ -65,10 +65,10 @@ object PlayerCarga {
         // título de cada filme e série que ela viu (HistoricoEstavel; a conta nova do mesmo provedor o recebe).
         HistoricoEstavel.arquivar(ctx, lerGuardado(arquivoFilmes(ctx, id)) { Vod.filmesDeArquivo(it, id) }, lerGuardado(arquivoSeries(ctx, id)) { Series.seriesDeArquivo(it, id) })
         // Os dois lugares do cache de canais (conta Xtream no catálogo; lista M3U no interno: PlayerArmazem.arquivoCanais).
-        File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json").delete()
-        File(PlayerArmazem.pasta(ctx), "$id.m3u-canais.json").delete()
-        arquivoFilmes(ctx, id).delete()
-        arquivoSeries(ctx, id).delete()
+        listOf(File(PlayerArmazem.pastaCatalogo(ctx), "$id.canais.json"), File(PlayerArmazem.pasta(ctx), "$id.m3u-canais.json"))
+            .forEach { it.delete(); CatalogBin.arquivo(it).delete() }
+        // Com as cópias binárias (CatalogBin): sem o JSON elas já não valeriam, mas não ficam ocupando o disco.
+        listOf(arquivoFilmes(ctx, id), arquivoSeries(ctx, id)).forEach { it.delete(); CatalogBin.arquivo(it).delete() }
         // O guia é de todas as contas juntas: refaz na próxima abertura.
         synchronized(this) { ultimaTentativaGuia = 0L }
         marcaTentativa(ctx).delete()
@@ -117,7 +117,7 @@ object PlayerCarga {
     fun canaisDoCache(ctx: Context): List<Canal> =
         comCatalogo(ctx, PlayerDados.juntar(PlayerArmazem.fontes(ctx).map { f ->
             val cache = arquivoCanais(ctx, f)
-            f to (if (cache.exists()) runCatching { PlayerDados.canaisDeJson(cache.readText(), f) }.getOrDefault(emptyList()) else emptyList())
+            f to (if (cache.exists()) runCatching { CatalogBin.lerCanais(cache)?.let { PlayerDados.canaisDeGuardados(it, f) } ?: PlayerDados.canaisDeJson(cache.readText(), f) }.getOrDefault(emptyList()) else emptyList())
         }))
 
     /** Os programas guardados de alguns canais, lidos em fluxo do cache do guia (nunca baixa). Sem cache: guia vazio. */
@@ -172,7 +172,7 @@ object PlayerCarga {
             .getOrNull()
         if (!baixados.isNullOrEmpty()) {
             ServidorSaude.deuCerto(ctx, fonte.id)
-            gravarAtomico(cache, PlayerDados.canaisParaJson(baixados, fonte))
+            if (gravarAtomico(cache, PlayerDados.canaisParaJson(baixados, fonte))) copiaCanaisAposBaixar(cache)
             return baixados
         }
         return if (cache.exists()) canaisDoArquivo(cache, fonte) else emptyList()
@@ -186,12 +186,38 @@ object PlayerCarga {
      */
     fun canaisDoArquivo(cache: File, fonte: FonteTv): List<Canal> {
         if (!cache.isFile) return emptyList()
+        // Cópia binária (CatalogBin, 15/12/2026): mesma lista, sem converter o JSON caractere a caractere.
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        CatalogBin.lerCanais(cache)?.let {
+            val lido = android.os.SystemClock.elapsedRealtime() - t0
+            val tempos = LongArray(2)
+            val canais = PlayerDados.canaisDeGuardados(it, fonte, tempos)
+            Log.i(TAG, "lista ${cache.name}: cópia binária (ler $lido ms, canais ${tempos[0]} ms, guia ${tempos[1]} ms)")
+            return canais
+        }
+        val marca = CatalogBin.marca(cache)
         val texto = try { cache.readText() } catch (e: java.io.IOException) {
             Log.w(TAG, "lista guardada não abre: ${e.javaClass.simpleName}"); return emptyList()
         }
-        return try { PlayerDados.canaisDeArray(org.json.JSONArray(texto), fonte) } catch (e: Exception) {
+        val guardados = try { PlayerDados.guardadosDeArray(org.json.JSONArray(texto)) } catch (e: Exception) {
             Log.w(TAG, "lista guardada estragada (${e.javaClass.simpleName}): apagada para baixar de novo")
-            cache.delete(); emptyList()
+            cache.delete(); return emptyList()
+        }
+        if (guardados.isNotEmpty()) br.paulo.tvlauncher.Fundo.rodar("catalogo-bin") { CatalogBin.gravarCanais(cache, marca, guardados) }
+        return PlayerDados.canaisDeGuardados(guardados, fonte)
+    }
+
+    /**
+     * Cópia binária da lista logo depois de baixar (15/12/2026), como no catálogo de filmes: relê o JSON recém-gravado
+     * em segundo plano, para a cópia ser exatamente o que a leitura do JSON daria. Sem isso, a 1ª abertura fria depois de
+     * cada download (a cada 12 h) ainda pagava a conversão do JSON.
+     */
+    private fun copiaCanaisAposBaixar(cache: File) {
+        br.paulo.tvlauncher.Fundo.rodar("catalogo-bin") {
+            val marca = CatalogBin.marca(cache)
+            val t0 = android.os.SystemClock.elapsedRealtime()
+            val ok = runCatching { CatalogBin.gravarCanais(cache, marca, PlayerDados.guardadosDeArray(org.json.JSONArray(cache.readText()))) }.getOrDefault(false)
+            Log.i(TAG, "lista ${cache.name}: cópia binária após baixar ${if (ok) "pronta" else "não gravada"} em ${android.os.SystemClock.elapsedRealtime() - t0} ms")
         }
     }
 
@@ -395,8 +421,21 @@ object PlayerCarga {
         val tmp = File(arquivo.path + ".tmp-" + java.util.UUID.randomUUID().toString().take(8))
         return runCatching {
             java.io.FileOutputStream(tmp).use { o -> o.write(texto.toByteArray(Charsets.UTF_8)); o.fd.sync() }
-            tmp.renameTo(arquivo).also { if (!it) tmp.delete() }
+            trocar(tmp, arquivo)
         }.onFailure { tmp.delete() }.getOrDefault(false)
+    }
+
+    /**
+     * Põe o temporário no lugar do arquivo e carimba a data de agora. No pen drive (FAT pelo FUSE do Android), trocar por
+     * cima de um arquivo que já existe troca o conteúdo mas, segundos depois, a data volta a ser a do arquivo VELHO
+     * (medido na Sala, 15/12/2026: a lista de canais seguia com a data de 07/12 depois de cada download). Efeitos: a
+     * lista parecia sempre vencida e era baixada de novo a cada abertura da TV ao vivo, e a cópia binária (CatalogBin,
+     * selada pela data) nunca valia. A data vai em segundos pares, a resolução do FAT, para não mudar depois de lida.
+     */
+    private fun trocar(tmp: File, arquivo: File): Boolean {
+        if (!tmp.renameTo(arquivo)) { tmp.delete(); return false }
+        arquivo.setLastModified(System.currentTimeMillis() / 2000 * 2000)
+        return true
     }
 
     /** Como [gravarAtomico], mas o texto é escrito aos poucos (catálogo grande: sem montar um texto de vários MB na memória). */
@@ -407,7 +446,7 @@ object PlayerCarga {
                 java.io.BufferedWriter(java.io.OutputStreamWriter(o, Charsets.UTF_8), 64 * 1024).also { w -> escrever(w); w.flush() }
                 o.fd.sync()
             }
-            tmp.renameTo(arquivo).also { if (!it) tmp.delete() }
+            trocar(tmp, arquivo)
         }.onFailure { tmp.delete() }.getOrDefault(false)
     }
 

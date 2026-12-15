@@ -212,7 +212,7 @@ class BluetoothAudioActivity : Activity() {
     }
 
     private fun abrirConfig() {
-        try { startActivity(Intent(Settings.ACTION_SETTINGS)) } catch (_: Exception) {}
+        AbrirOuAvisar.tela(this, Intent(Settings.ACTION_SETTINGS))
     }
 
     /** Uma linha: [titulo], [sob] embaixo (estado), [acao] à direita, [explica] na coluna da direita. */

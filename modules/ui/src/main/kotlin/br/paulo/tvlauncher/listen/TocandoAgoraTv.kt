@@ -205,7 +205,7 @@ object TocandoAgoraTv {
                     val m = ctx.getSystemService(MediaSessionManager::class.java) ?: return@rodar
                     m.addOnActiveSessionsChangedListener(sessoes, componente(ctx), ui)
                     trocar(m.getActiveSessions(componente(ctx)).orEmpty())
-                } catch (e: SecurityException) { }
+                } catch (e: SecurityException) { /* sem acesso às notificações: fica sem "tocando agora", avisar() mostra o estado */ }
                 ui.post(avisar)
             }
         }

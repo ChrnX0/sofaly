@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Promemoria sul telefono</string>
+    <string name="lpush_explica">Invia i promemoria di questa TV al telefono associato, anche a TV spenta. Disattivato per impostazione predefinita. Dalla TV escono solo avvisi già cifrati; il server non può leggerli.</string>
+    <string name="lpush_celular">Telefono associato</string>
+    <string name="lpush_celular_sim">sì</string>
+    <string name="lpush_celular_nao">nessuno (associane uno in Avvisi)</string>
+    <string name="lpush_agendados">Promemoria in attesa nel cloud</string>
+</resources>

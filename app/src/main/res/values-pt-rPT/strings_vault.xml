@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Cofre na nuvem</string>
+    <string name="vlt_explica">Uma cópia cifrada das definições desta TV, guardada durante 90 dias. Desligado por predefinição. Só o ficheiro já cifrado sai da TV; a palavra-passe nunca sai.</string>
+    <string name="vlt_ligado">ligado</string>
+    <string name="vlt_desligado">desligado</string>
+    <string name="vlt_enviar">Enviar uma cópia agora</string>
+    <string name="vlt_restaurar">Restaurar da nuvem</string>
+    <string name="vlt_apagar">Apagar a cópia da nuvem</string>
+    <string name="vlt_copia">Cópia na nuvem</string>
+    <string name="vlt_copia_nenhuma">nenhuma</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Ligue primeiro o cofre na nuvem.</string>
+    <string name="vlt_enviado">Cópia enviada para a nuvem.</string>
+    <string name="vlt_vazio">Não existe cópia na nuvem.</string>
+    <string name="vlt_apagar_pergunta">Apagar a cópia guardada na nuvem? Esta TV não muda.</string>
+    <string name="vlt_apagado">Cópia da nuvem apagada.</string>
+    <string name="vlt_apagar_ok">Apagar</string>
+    <string name="vlt_erro_grande">A cópia de segurança excede 1 MB, o limite da nuvem.</string>
+    <string name="vlt_erro_limite">Limite diário atingido. Tente amanhã.</string>
+    <string name="vlt_erro_indisp">O cofre na nuvem está indisponível neste momento.</string>
+    <string name="vlt_erro_rede">Sem ligação ao servidor do Sofaly.</string>
+    <string name="vlt_erro_recusado">O servidor recusou o pedido.</string>
+</resources>

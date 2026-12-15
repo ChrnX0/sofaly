@@ -168,7 +168,8 @@
     <string name="qr_pronto">完了</string>
     <string name="qr_entrou">スマートフォンがパネルにログインしました。</string>
     <string name="qr_venceu">コードの有効期限が切れました（有効期間 2 分）。\n新しいコードを表示するには「%1$s」を押してください。</string>
-    <string name="qr_instrucoes">スマートフォンのカメラを横のコードに向けてください。スマートフォンでパネルが開き、PIN なしでログインします。\n\nスマートフォンはホームの Wi-Fi に接続している必要があります。コードは 1 回限り、あと %1$s 有効です。\nインストール、アンインストール、バックアップの復元では引き続き PIN が必要です。</string>
+    <string name="qr_instrucoes">スマートフォンはホームの Wi-Fi に接続している必要があります。スマートフォンのカメラを横のコードに向けてください。スマートフォンでパネルが開き、PIN なしでログインします。\n\nコードは 1 回限り、あと %1$s 有効です。\nインストール、アンインストール、バックアップの復元では引き続き PIN が必要です。</string>
+    <string name="qr_destino">スマートフォンは次のページを直接開きます：「%1$s」。</string>
     <string name="cc_dica_conta">スマートフォンで「Google でログイン」をタップし、%1$s（この TV のアカウント）を使ってください。</string>
     <string name="cc_pin">まず PIN</string>
     <string name="cc_pin_det">設定 › ホームとリモートアクセス › リモートアクセス › ブラウザのパネル で PIN を設定してください。\nClaude が TV へのログインを求めたときに入力するものです。</string>
@@ -289,6 +290,6 @@
     <string name="erro_sem_rede">接続がありません</string>
     <string name="erro_gravacao">書き込みエラー</string>
     <string name="erro_inesperado">予期しないエラー</string>
-    <string name="bn_parcial">コピーは TV に保存しました。%1$s は失敗しました（%2$s）</string>
+    <string name="bn_parcial">コピーはテレビに保存しました。%1$s は失敗しました（%2$s）</string>
     <string name="tm_marcar_q">%1$sのタイマーを設定しますか？</string>
 </resources>
