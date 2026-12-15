@@ -52,7 +52,7 @@ object ConfigGroups {
         "fm_titulo" to Grupo.TELA_INICIAL,
         "fp_linha" to Grupo.TELA_INICIAL,
         "ft_abrir" to Grupo.TELA_INICIAL,
-        "home_retomar" to Grupo.TELA_INICIAL,
+        "home_retomar" to Grupo.SISTEMA,   // a mesma linha de "Devolver" (ConfigSystemTab): não pula de grupo ao tocar
         "isl_tocando_telas" to Grupo.TELA_INICIAL,
         "oc_titulo" to Grupo.TELA_INICIAL,
         "pb_titulo" to Grupo.TELA_INICIAL,
@@ -244,6 +244,12 @@ object ConfigGroups {
         "DEBLOAT_POS_OTA" to Grupo.AVANCADO,
         "TRAVAR_CRITICOS" to Grupo.AVANCADO,
     )
+
+    /**
+     * Portas que têm um grupo próprio mas também ficam no grupo da aba onde aparecem (15/12/2026): a porta de Extras mora
+     * em Avançado, mas a de Sistema existe para estar sempre à vista (diagnóstico e relato), então fica nos dois.
+     */
+    val TAMBEM_NO_GRUPO_DA_ABA: Set<String> = setOf("extras_titulo")
 
     /**
      * Títulos que não são um ajuste: portas que levam a outra aba, avisos de estado ("ligado", "liberado"), textos de

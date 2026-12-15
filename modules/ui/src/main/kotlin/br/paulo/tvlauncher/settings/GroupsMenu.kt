@@ -84,14 +84,25 @@ private fun ConfigLauncherActivity.abasDoGrupo(g: Grupo): List<Int> {
     return ((porGrupo[g] ?: emptySet()) + padrao).filter { it in abas.indices }.distinct().sorted()
 }
 
-/** O grupo de uma linha montada: pela chave do Extras, pelo título, ou null (fica com a vizinha de cima). */
-private fun ConfigLauncherActivity.grupoDaView(v: View, titulos: Map<String, Grupo>): Grupo? {
+/**
+ * O grupo de uma linha montada: pela chave do Extras, pelo título, ou null (fica com a vizinha de cima). Um texto solto só
+ * decide quando é a própria linha: dentro de um cartão, o rótulo de um "rótulo: valor" pode repetir o título de um ajuste
+ * de outro grupo (o "PIN" do "Como funciona" da Família é também a linha do PIN em Celular) e levava o cartão inteiro.
+ */
+private fun ConfigLauncherActivity.grupoDaView(v: View, titulos: Map<String, Grupo>, raiz: Boolean = true): Grupo? {
     (v.tag as? String)?.takeIf { it.startsWith("extra:") }?.let { return ConfigGroups.grupoDaChave(it.removePrefix("extra:")) }
     if (v is LinhaCfg) return titulos[v.tituloTexto.trim()]
-    if (v is ViewGroup) for (i in 0 until v.childCount) grupoDaView(v.getChildAt(i), titulos)?.let { return it }
-    if (v is TextView) return titulos[v.text.toString().trim()]
+    if (v is ViewGroup) for (i in 0 until v.childCount) grupoDaView(v.getChildAt(i), titulos, raiz = false)?.let { return it }
+    if (v is TextView && raiz) return titulos[v.text.toString().trim()]
     return null
 }
+
+/** Títulos (na língua da TV) das portas que também ficam no grupo da aba onde aparecem. */
+private fun ConfigLauncherActivity.titulosTambemNaAba(): Set<String> =
+    ConfigGroups.TAMBEM_NO_GRUPO_DA_ABA.mapNotNull { nome ->
+        val id = resources.getIdentifier(nome, "string", packageName)
+        if (id == 0) null else runCatching { getString(id).trim() }.getOrNull()
+    }.toSet()
 
 private fun tituloDaView(v: View): String? = when (v) {
     is LinhaCfg -> v.tituloTexto.trim()
@@ -108,6 +119,7 @@ internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) {
     secoesDaAba.clear()
     val titulos = grupoDoTituloNaTela()
     val vistos = HashSet<String>()
+    val tambemNaAba = titulosTambemNaAba()
     val abasG = abasDoGrupo(g)
     val abaDe = HashMap<View, Int>()   // de que aba veio cada cabeçalho de seção (para o "Conversa com")
     montandoGrupo = true
@@ -120,15 +132,26 @@ internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) {
             for (k in secoesAntes until secoesDaAba.size) abaDe[secoesDaAba[k].second] = t
             val filhos = (inicio until conteudo.childCount).map { conteudo.getChildAt(it) }
             val manter = HashSet<View>()
+            val vistosAntes = HashSet(vistos)   // só repete o que veio de OUTRA aba: duas linhas com o mesmo título na mesma aba ficam
             var cabecalho: View? = null
             var atual: Grupo? = null
-            for (v in filhos) {
-                if (v.tag == "secao") { cabecalho = v; continue }
-                val gv = grupoDaView(v, titulos) ?: atual ?: grupoPadraoDaAba(t)
+            for ((i, v) in filhos.withIndex()) {
+                if (v.tag == "secao") {
+                    cabecalho = v
+                    // Seção nova começa do zero: vale o grupo da primeira linha dela que diz o seu (como grupoDaSecao), senão
+                    // o da aba. Sem isso o cartão "Como funciona" da Família herdava o Mural de cima (Avisos) e sumia de Crianças.
+                    atual = filhos.drop(i + 1).takeWhile { it.tag != "secao" }.firstNotNullOfOrNull { grupoDaView(it, titulos) }
+                        ?: grupoPadraoDaAba(t)
+                    continue
+                }
+                var gv = grupoDaView(v, titulos) ?: atual ?: grupoPadraoDaAba(t)
+                val nome = tituloDaView(v)
+                // Porta com grupo próprio que também fica no grupo da aba (Extras em Sistema): conta como da aba.
+                if (nome != null && nome in tambemNaAba) gv = grupoPadraoDaAba(t).takeIf { it == g } ?: gv
                 atual = gv
                 if (gv != g) continue
-                val nome = tituloDaView(v)
-                if (nome != null && !vistos.add(nome)) continue   // a mesma linha em duas abas: fica uma só
+                if (nome != null && nome in vistosAntes) continue   // a mesma linha em duas abas: fica uma só
+                if (nome != null) vistos += nome
                 cabecalho?.let { manter += it; cabecalho = null }
                 manter += v
             }
@@ -136,9 +159,13 @@ internal fun ConfigLauncherActivity.mostrarGrupo(g: Grupo) {
         }
     } finally { montandoGrupo = false }
     secoesDaAba.retainAll { it.second.parent === conteudo }
-    abasG.firstOrNull()?.let { abaAtual = it; abaMontada = it }
+    // A aba pedida (EXTRA_ABA, estado salvo) fica a atual quando é deste grupo; senão, a 1ª aba dele.
+    (abaAtual.takeIf { it in abasG } ?: abasG.firstOrNull())?.let { abaAtual = it; abaMontada = it }
     if (g == Grupo.TELA_INICIAL) agruparCartoes()
     montarConversasDoGrupo(g, abaDe)
+    // "Ajuda desta aba" no fim, como no modo abas: o assunto da aba que é a casa do grupo (a atual, se for dele).
+    (abaAtual.takeIf { grupoPadraoDaAba(it) == g } ?: abasG.firstOrNull { grupoPadraoDaAba(it) == g })
+        ?.let { linhaAjudaDaAba(it) }
 }
 
 /**

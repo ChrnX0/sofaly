@@ -87,8 +87,11 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
     // As linhas da limpeza leem o catálogo (194 KB de JSON), a lista da comunidade, todos os apps do sistema e as medidas
     // (caça 03/12/2026: travava a aba na thread da tela). Montadas fora dela, num lugar guardado logo abaixo do título; o
     // índice da busca (indexando) continua montando na hora, para achar as linhas.
-    if (indexando >= 0) linhasDaLimpeza(c, dadosDaLimpeza(this))
-    else {
+    // No modo grupos o índice monta ao abrir a tela (para saber o grupo de cada linha): sem os dados já lidos, ele segue
+    // sem as linhas de cada app e é refeito na próxima busca, quando a leitura de fundo tiver chegado.
+    if (indexando >= 0) {
+        limpezaLida?.let { linhasDaLimpeza(c, it) } ?: run { indiceSemLimpeza = true; lerLimpezaAoFundo() }
+    } else {
         val lugar = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         c.addView(lugar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         val app = applicationContext
@@ -96,6 +99,7 @@ internal fun ConfigLauncherActivity.abaAvancado(c: LinearLayout) {
             val d = dadosDaLimpeza(app)
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
+                guardarLimpeza(d)
                 linhasDaLimpeza(lugar, d)
                 focarAlvoAdiado(lugar)   // a busca levou a uma destas linhas antes de elas chegarem
             }
@@ -223,6 +227,28 @@ internal fun ConfigLauncherActivity.ligarRecurso(r: Recursos.Recurso) {
         reconstruirAoVoltar = true
         try { startActivity(p) } catch (e: Exception) {
             try { startActivity(Intent(android.provider.Settings.ACTION_SETTINGS)) } catch (_: Exception) { reconstruirAoVoltar = false }
+        }
+    }
+}
+
+/** Guarda a leitura da limpeza; se o índice da busca saiu sem ela, ele é refeito já, agora com as linhas de cada app. */
+internal fun ConfigLauncherActivity.guardarLimpeza(d: DadosLimpeza) {
+    limpezaLida = d
+    if (indiceSemLimpeza) { indiceSemLimpeza = false; indice = null; indiceDosAjustes() }
+}
+
+private var lendoLimpeza = false
+
+/** Lê a limpeza fora da thread da tela, uma vez, só para o índice (a aba aberta lê a sua). */
+internal fun ConfigLauncherActivity.lerLimpezaAoFundo() {
+    if (lendoLimpeza || limpezaLida != null) return
+    lendoLimpeza = true
+    val app = applicationContext
+    Fundo.rodar("limpeza-indice") {
+        val d = runCatching { dadosDaLimpeza(app) }.getOrNull()
+        runOnUiThread {
+            lendoLimpeza = false
+            if (d != null && !isDestroyed) guardarLimpeza(d)
         }
     }
 }

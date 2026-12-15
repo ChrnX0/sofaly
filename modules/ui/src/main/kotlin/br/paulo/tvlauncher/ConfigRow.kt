@@ -78,7 +78,7 @@ internal class LinhaCfg(private val tela: ConfigLauncherActivity, focavel: Boole
                 v.background = tela.vidro(temFoco)
                 pintarTextos()
                 // Guiado: a pílula não cresce (no Projectivy só a faixa clara aparece; a linha fica parada no lugar).
-                val escala = if (temFoco && !tela.guiado) Estilo.ESCALA_LINHA else 1f
+                val escala = if (temFoco && !tela.linhaGuiada) Estilo.ESCALA_LINHA else 1f
                 v.animate().scaleX(escala).scaleY(escala).setDuration(Estilo.FOCO_MS).start()
                 if (temFoco) tela.mostrarDica(noMenu = false)
             }
@@ -103,7 +103,7 @@ internal class LinhaCfg(private val tela: ConfigLauncherActivity, focavel: Boole
         // Só o Quadro (fundo branco) escurece o texto. Vale também no guiado (28/11/2026, Sala v477422: no Vidro
         // colorido, que vem de fábrica com o Quadro, a linha focada do guiado ficava branca com o texto creme).
         val escura = focada && Estilo.focoEscurece(context)
-        tValorBaixo.setTextColor(when { escura -> Estilo.ACENTO_NO_FOCO; tela.guiado -> Estilo.ACENTO; else -> Estilo.TEXTO_2 })
+        tValorBaixo.setTextColor(when { escura -> Estilo.ACENTO_NO_FOCO; tela.linhaGuiada -> Estilo.ACENTO; else -> Estilo.TEXTO_2 })
         tTitulo.setTextColor(if (escura) Estilo.TEXTO_NO_FOCO else Estilo.TEXTO)
         tDetalhe.setTextColor(if (escura) Estilo.TEXTO_NO_FOCO_2 else Estilo.TEXTO_2)
         tValor?.setTextColor(if (escura) Estilo.TEXTO_NO_FOCO_2 else Estilo.TEXTO_2)   // valor sem laranja (crítica de design 19/11/2026)
@@ -155,7 +155,7 @@ internal class LinhaCfg(private val tela: ConfigLauncherActivity, focavel: Boole
             direita.addView(it, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.CENTER_VERTICAL or Gravity.END))
             tValor = it
         }
-        if (tela.guiado) {   // ▾ = abre uma lista de opções; o valor desce para baixo do nome
+        if (tela.linhaGuiada) {   // ▾ = abre uma lista de opções; o valor desce para baixo do nome
             tValorBaixo.text = v; tValorBaixo.visibility = View.VISIBLE
             t.text = "▾"
         } else t.text = "$v  ›"
@@ -166,7 +166,7 @@ internal class LinhaCfg(private val tela: ConfigLauncherActivity, focavel: Boole
         direita.removeAllViews()
         // A mesma seta do valor ("Escuro  ›"): antes era uma seta fina no tamanho de título, de outro desenho.
         // Guiado: ▸ = abre outra página (o sinal do Projectivy); nos outros jeitos, a seta fina de sempre.
-        direita.addView(Estilo.texto(context, Estilo.Papel.CORPO, if (tela.guiado) "▸" else "›").also { tSeta = it })
+        direita.addView(Estilo.texto(context, Estilo.Papel.CORPO, if (tela.linhaGuiada) "▸" else "›").also { tSeta = it })
         pintarTextos()
     }
 }
