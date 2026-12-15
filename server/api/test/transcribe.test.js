@@ -72,3 +72,9 @@ test('cota só gasta com pedido válido', async () => {
   assert.equal((await handleTranscribe('summary', req(JSON.stringify({ text: 'a'.repeat(300) })), url, ok, { ip: '1', take })).status, 200);
   assert.equal(gastos, 1);
 });
+
+test('parseSummary: response já vem como objeto (Workers AI com saída em JSON)', () => {
+  const r = parseSummary({ response: { summary: 'Fala de  vacinas.', ads: [[10, 40]] } });
+  assert.deepEqual(r, { summary: 'Fala de vacinas.', ads: [[10, 40]] });
+  assert.deepEqual(parseSummary({ response: null }), { summary: '', ads: [] });
+});

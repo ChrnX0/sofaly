@@ -41,10 +41,15 @@ export function cleanSegments(res) {
 
 /** Lê a resposta do modelo de texto: {"summary": "...", "ads": [[ini, fim]]}; o que vier fora disso é descartado. */
 export function parseSummary(raw) {
-  const t = typeof raw === 'string' ? raw : String(raw?.response ?? '');
-  const m = t.match(/\{[\s\S]*\}/);
+  // O Workers AI devolve `response` JÁ COMO OBJETO quando a saída do modelo é um JSON válido (doc "JSON Mode"); antes
+  // String(objeto) virava "[object Object]" e o resumo saía sempre vazio.
+  const r = raw && typeof raw === 'object' ? raw.response : raw;
   let o = {};
-  try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; }
+  if (r && typeof r === 'object') o = r;
+  else {
+    const m = String(r ?? '').match(/\{[\s\S]*\}/);
+    try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; }
+  }
   const summary = String(o.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 1200);
   const ads = (Array.isArray(o.ads) ? o.ads : [])
     .map((a) => (Array.isArray(a) ? [Number(a[0]), Number(a[1])] : null))
