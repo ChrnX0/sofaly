@@ -47,3 +47,12 @@ test('sem o segredo do sal a ficha é recusada (503) e nada é gravado', async (
   assert.equal((await handleCommunity(req(), { ...env, COMMUNITY_SALT: 'um-segredo-de-verdade' }, { ip: '203.0.113.7' })).status, 200);
   assert.equal(gravou, true);
 });
+
+test('o runtime chama alarm({retryCount, isRetry}): o objeto não vira relógio (NaN)', async () => {
+  const c = ctx(); const d = new Community(c, {});
+  const hoje = Date.now();
+  await d.report('casa1', ['com.a.b@1:crashy'], hoje);
+  await d.alarm({ retryCount: 0, isRetry: false });
+  assert.equal(rows(c), 1, 'dentro da janela nada some');
+  assert.ok(Number.isFinite(c.alarmAt()), 'reagendou com um número de verdade');
+});

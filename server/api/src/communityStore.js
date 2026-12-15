@@ -25,7 +25,9 @@ export class Community extends DurableObject {
   }
 
   // Todo dia: apaga o que passou da janela; reagenda só se ainda sobrou linha.
-  async alarm(now = Date.now()) {
+  // O runtime chama alarm({retryCount, isRetry}); só um número (teste) vale como relógio.
+  async alarm(info) {
+    const now = typeof info === 'number' ? info : Date.now();
     const day = Math.floor(now / DAY_MS);
     this.sql.exec('DELETE FROM reports WHERE day < ?', day - WINDOW_DAYS);
     if (this.sql.exec('SELECT COUNT(*) AS n FROM reports').one().n > 0) await this.ctx.storage.setAlarm(now + DAY_MS);
