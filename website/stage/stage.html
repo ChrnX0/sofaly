@@ -47,13 +47,13 @@ html:not(.rdy) .island,html:not(.rdy):not(.pre) .center,html:not(.rdy) .exits,ht
 .bpm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}.bp[aria-expanded=true]+.bpm{grid-template-rows:1fr}
 .bpm>div{overflow:hidden;display:flex;flex-direction:column;padding:0 calc(6*var(--u))}.bp[aria-expanded=true]+.bpm>div{padding-bottom:calc(8*var(--u))}
 .bpm a{display:flex;align-items:center;gap:calc(8*var(--u));height:calc(36*var(--u));min-height:44px;padding:0 calc(12*var(--u));border-radius:calc(18*var(--u));color:var(--cream);text-decoration:none;font:700 max(14px,calc(14*var(--u))) Manrope}
-.bpm a:hover,.bpm a:focus-visible{background:rgba(255,243,230,.12);outline:0}.bpm a:focus-visible{box-shadow:inset 0 0 0 2px var(--cream)}
+.bpm a:hover,.bpm a:focus-visible{background:rgba(255,243,230,.12);outline:0}.bpm a:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,243,230,.7);background:rgba(255,255,255,.16)}
 .bpm a[aria-current=page]{background:rgba(255,106,43,.18)}.bpm a[aria-current=page]::before{content:"";width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:var(--orange);margin-left:calc(-4*var(--u))}
-.bp:focus-visible{outline:2px solid var(--cream);outline-offset:-2px;border-radius:calc(22*var(--u))}
+.bp:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:-2px;border-radius:calc(22*var(--u))}
 .tools{position:absolute;top:calc(22*var(--u));right:calc(18*var(--u));display:flex;gap:calc(8*var(--u));z-index:6}
 .tools button{height:calc(40*var(--u));min-width:calc(40*var(--u));padding:0 calc(14*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);
   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);font:700 max(14px,calc(12*var(--u))) Manrope;color:var(--cream);display:flex;align-items:center;gap:calc(8*var(--u));justify-content:center}
-.tools select{height:calc(40*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);color:var(--cream);font:700 max(14px,calc(13*var(--u))) Manrope;padding:0 calc(12*var(--u));width:calc(112*var(--u));text-overflow:ellipsis}.tools select option{background:#1E1E1E;color:#FFF3E6}.tools select:focus-visible{outline:2px solid var(--cream);outline-offset:2px}.tools button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.tools select{height:calc(40*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);color:var(--cream);font:700 max(14px,calc(13*var(--u))) Manrope;padding:0 calc(12*var(--u));width:calc(112*var(--u));text-overflow:ellipsis}.tools select option{background:#1E1E1E;color:#FFF3E6}.tools select:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:2px;background-color:rgba(255,255,255,.16)}.tools button:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:2px;background-color:rgba(255,255,255,.16)}
 .langw{position:relative;height:calc(40*var(--u));display:flex;align-items:center;gap:calc(8*var(--u));padding:0 calc(14*var(--u));border-radius:999px;background:rgba(18,18,18,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px);color:var(--cream);cursor:pointer}
 .langw .gl{width:calc(20*var(--u));height:calc(20*var(--u));flex:none}.langw .fl{font:400 calc(20*var(--u)) "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",Manrope;line-height:1}
 .tools .langw select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}.langw:focus-within{outline:2px solid var(--cream);outline-offset:2px}
@@ -86,7 +86,7 @@ html:not(.rdy) .island,html:not(.rdy):not(.pre) .center,html:not(.rdy) .exits,ht
 .wi.cur{cursor:default}
 /* celular: o trilho encosta na borda esquerda e o alvo de 44 px era cortado (36 px úteis); empurra o alvo invisível para dentro da tela, sem mexer no desenho */
 @media (max-width:699px){.wi:not(.cur)::after{transform:translate(calc(-50% + 9px/var(--sc,1)),-50%)}}
-.wi:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:6px}
+.wi:focus-visible{outline:2px solid rgba(255,243,230,.7);background:rgba(255,255,255,.16);outline-offset:4px;border-radius:6px}
 .wline{position:absolute;left:calc((var(--M) + 42)*var(--u));right:calc(40*var(--u));bottom:calc(134*var(--u));min-height:calc(32*var(--u));display:flex;align-items:flex-end;gap:0}
 .wname{font:400 calc(24*var(--u)) Nunito;color:#fff;flex:none}
 .wsep{width:1px;align-self:stretch;background:rgba(255,255,255,.35);margin:calc(4*var(--u)) calc(14*var(--u));flex:none}
@@ -220,7 +220,7 @@ html:not(.rdy) .island,html:not(.rdy):not(.pre) .center,html:not(.rdy) .exits,ht
 .shx{all:unset;box-sizing:border-box;cursor:pointer;width:max(44px,calc(44*var(--u)));height:max(44px,calc(44*var(--u)));border-radius:50%;display:grid;place-items:center;background:rgba(255,243,230,.08);border:1px solid rgba(255,243,230,.16);color:var(--cream);flex:none;transition:background .15s}
 .shx:hover{background:rgba(255,243,230,.16)}.shx svg{width:42%;height:42%}
 .shb{flex:1;min-height:0;overflow:auto;padding:calc(6*var(--u)) calc(28*var(--u)) calc(28*var(--u));color:var(--cream);font:600 var(--t2) Manrope;scrollbar-width:thin;scrollbar-color:rgba(255,243,230,.25) transparent}
-.shb:focus-visible,.shx:focus-visible,.shn button:focus-visible,.shcta:focus-visible,.shl:focus-visible,.hq:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.shb:focus-visible,.shx:focus-visible,.shn button:focus-visible,.shcta:focus-visible,.shl:focus-visible,.hq:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:2px;background-color:rgba(255,255,255,.16)}
 .shf{display:grid;grid-template-columns:calc(240*var(--u)) 1fr;gap:calc(28*var(--u));align-items:start}
 .shn{display:flex;flex-direction:column;gap:calc(4*var(--u));position:sticky;top:0}
 .sg{display:block;margin:calc(18*var(--u)) 0 calc(2*var(--u));padding:0 calc(14*var(--u));font:800 var(--t1) Manrope;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}.shn .sg:first-child,.shh2 .sg:first-child{margin-top:0}
@@ -273,7 +273,7 @@ html:not(.rdy) .island,html:not(.rdy):not(.pre) .center,html:not(.rdy) .exits,ht
 /* WCAG 2.2.2/2.3.3: a Sofy parada (respira e anda em laço infinito) fica quieta com "reduzir movimento"; sem isso o laço só encurtava para 0,01 ms e seguia rodando. */
 @media (prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}.sofy .body,.sofy.walk .body,.sofy.walk .fl,.sofy.walk .fr,.sofy.walk .arml{animation:none!important}}
 /* WCAG 2.4.7: os botões Funções/Planos só mudavam de fundo no foco; agora têm anel igual ao resto da página. */
-.exits a:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.exits a:focus-visible{outline:2px solid rgba(255,243,230,.7);outline-offset:3px}
 </style>
 <script>/* LCP: o texto do centro já vem no HTML (1º cartão da Home). Aqui só: escala --u antes da 1ª pintura (mesma conta de metrics()) e a classe "pre" que mostra esse texto; a página raiz em inglês só mostra se o idioma escolhido pela pessoa também for inglês, senão apareceria em inglês e trocaria. */
 (function(){var d=document.documentElement,s=d.style,w=innerWidth,h=innerHeight,m=w<700,u=m?w/400:Math.min(w/960,h/540);
