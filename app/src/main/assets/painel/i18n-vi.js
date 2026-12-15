@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Bỏ đóng băng",
 "Seus atalhos":"Lối tắt của bạn",
 "Nenhum atalho fixado.":"Chưa ghim lối tắt nào.",
+"Nenhum jogo instalado na TV.":"Không có trò chơi nào được cài trên TV.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Chạm vào ngôi sao ở bất kỳ cài đặt nào để ghim vào đây.",
 "Conversa com":"Hoạt động với",
 "Fixar na Início":"Ghim vào Trang chủ",

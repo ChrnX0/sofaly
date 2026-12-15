@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Dondurmayı kaldır",
 "Seus atalhos":"Kısayollarınız",
 "Nenhum atalho fixado.":"Sabitlenmiş kısayol yok.",
+"Nenhum jogo instalado na TV.":"TV'de yüklü oyun yok.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Buraya sabitlemek için herhangi bir ayarın yıldızına dokunun.",
 "Conversa com":"Birlikte çalışır",
 "Fixar na Início":"Ana sayfaya sabitle",

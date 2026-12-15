@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Odmroź",
 "Seus atalhos":"Twoje skróty",
 "Nenhum atalho fixado.":"Brak przypiętych skrótów.",
+"Nenhum jogo instalado na TV.":"Na telewizorze nie ma zainstalowanych gier.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Dotknij gwiazdki przy dowolnym ustawieniu, aby przypiąć je tutaj.",
 "Conversa com":"Działa razem z",
 "Fixar na Início":"Przypnij do ekranu głównego",

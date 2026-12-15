@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Dezghețați",
 "Seus atalhos":"Scurtăturile dumneavoastră",
 "Nenhum atalho fixado.":"Nicio scurtătură fixată.",
+"Nenhum jogo instalado na TV.":"Nu există jocuri instalate pe televizor.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Atingeți steaua de lângă orice setare ca s-o fixați aici.",
 "Conversa com":"Funcționează cu",
 "Fixar na Início":"Fixați pe ecranul principal",

@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Ξεπάγωμα",
 "Seus atalhos":"Οι συντομεύσεις σας",
 "Nenhum atalho fixado.":"Καμία καρφιτσωμένη συντόμευση.",
+"Nenhum jogo instalado na TV.":"Δεν υπάρχουν εγκατεστημένα παιχνίδια στην τηλεόραση.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Πατήστε το αστέρι σε οποιαδήποτε ρύθμιση για να την καρφιτσώσετε εδώ.",
 "Conversa com":"Λειτουργεί με",
 "Fixar na Início":"Καρφίτσωμα στην Αρχική",

@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Scongela",
 "Seus atalhos":"Le tue scorciatoie",
 "Nenhum atalho fixado.":"Nessuna scorciatoia fissata.",
+"Nenhum jogo instalado na TV.":"Nessun gioco installato sulla TV.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Tocca la stella di qualsiasi impostazione per fissarla qui.",
 "Conversa com":"Funziona con",
 "Fixar na Início":"Fissa in Home",

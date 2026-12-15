@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Tø op",
 "Seus atalhos":"Dine genveje",
 "Nenhum atalho fixado.":"Ingen genveje fastgjort.",
+"Nenhum jogo instalado na TV.":"Der er ingen spil installeret på tv'et.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Tryk på stjernen ved en indstilling for at fastgøre den her.",
 "Conversa com":"Virker med",
 "Fixar na Início":"Fastgør til Start",

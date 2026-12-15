@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"解冻",
 "Seus atalhos":"你的快捷方式",
 "Nenhum atalho fixado.":"没有固定的快捷方式。",
+"Nenhum jogo instalado na TV.":"电视上没有安装游戏。",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"点按任一设置旁的星标，即可固定到这里。",
 "Conversa com":"相关设置",
 "Fixar na Início":"固定到首页",

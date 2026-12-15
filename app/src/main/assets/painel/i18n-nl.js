@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Ontdooien",
 "Seus atalhos":"Je snelkoppelingen",
 "Nenhum atalho fixado.":"Geen snelkoppelingen vastgezet.",
+"Nenhum jogo instalado na TV.":"Er zijn geen games op de tv geïnstalleerd.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Tik op de ster bij een instelling om die hier vast te zetten.",
 "Conversa com":"Werkt met",
 "Fixar na Início":"Vastzetten op Start",

@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Poista jäädytys",
 "Seus atalhos":"Pikakuvakkeesi",
 "Nenhum atalho fixado.":"Ei kiinnitettyjä pikakuvakkeita.",
+"Nenhum jogo instalado na TV.":"Televisioon ei ole asennettu pelejä.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Napauta minkä tahansa asetuksen tähteä kiinnittääksesi sen tänne.",
 "Conversa com":"Toimii yhdessä",
 "Fixar na Início":"Kiinnitä aloitukseen",

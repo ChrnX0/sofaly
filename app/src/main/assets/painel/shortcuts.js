@@ -220,6 +220,8 @@ async function desenharAtalhos() {
   }
   lista.replaceChildren(...linhas);
   $('vazioAtalhos').hidden = linhas.length > 0;
+  // vieses rodada 4 (15/12/2026): cartão vazio no topo do Início rouba o lugar nobre; some até a 1ª estrela
+  $('cartaoSeusAtalhos').hidden = linhas.length === 0;
   porEstrelas();
 }
 

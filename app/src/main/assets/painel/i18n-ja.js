@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"停止を解除",
 "Seus atalhos":"あなたのショートカット",
 "Nenhum atalho fixado.":"固定したショートカットはありません。",
+"Nenhum jogo instalado na TV.":"テレビにゲームがインストールされていません。",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"設定の星をタップすると、ここに固定できます。",
 "Conversa com":"連動する設定",
 "Fixar na Início":"ホームに固定",

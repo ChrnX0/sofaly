@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Rozmrazit",
 "Seus atalhos":"Vaše zkratky",
 "Nenhum atalho fixado.":"Žádné připnuté zkratky.",
+"Nenhum jogo instalado na TV.":"V televizi nejsou nainstalované žádné hry.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Klepněte na hvězdičku u libovolného nastavení a připněte ho sem.",
 "Conversa com":"Funguje s",
 "Fixar na Início":"Připnout na domovskou obrazovku",
