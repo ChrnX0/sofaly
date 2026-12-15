@@ -104,6 +104,21 @@ private fun PlayerCarga.seriesDoDisco(json: File, fonteId: String): List<Serie> 
 }
 
 /**
+ * Cópia binária logo depois de baixar a lista (15/12/2026): sem isso, a 1ª abertura de Filmes depois de cada download
+ * (a cada 12 h) ainda pagava ~3,3 s lendo o JSON na Sala. Roda em segundo plano e relê o JSON recém-gravado, em vez de
+ * gravar a lista baixada: assim a cópia é exatamente o que a leitura do JSON daria (mesma regra da cópia feita na
+ * abertura). A marca é pega antes de ler; se o JSON mudar no meio, a cópia sai com marca velha e é ignorada.
+ */
+private fun PlayerCarga.copiaAposBaixar(json: File, gravar: (marca: Pair<Long, Long>) -> Boolean) {
+    br.paulo.tvlauncher.Fundo.rodar("catalogo-bin") {
+        val marca = CatalogBin.marca(json)
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        val ok = runCatching { gravar(marca) }.getOrDefault(false)
+        Log.i(TAG, "catálogo ${json.name}: cópia binária após baixar ${if (ok) "pronta" else "não gravada"} em ${android.os.SystemClock.elapsedRealtime() - t0} ms")
+    }
+}
+
+/**
  * O catálogo para abrir a tela de Filmes ou Séries (refatoração G, 04/12/2026; a regra estava copiada nas duas telas):
  * pelo cache na hora; se ele venceu, baixa em segundo plano para a próxima vez (sem trocar a grade na mão de quem já
  * está navegando). Sem cache nenhum, espera o download. A outra tela do catálogo vai para a memória junto: trocar de
@@ -147,6 +162,7 @@ private fun PlayerCarga.filmesDasContas(ctx: Context, forcar: Boolean, soCache: 
     if (!baixados.isNullOrEmpty()) {
         ServidorSaude.deuCerto(ctx, fonte.id)
         gravarAtomicoEscrevendo(cache) { Vod.escreverFilmes(baixados, it) }
+        copiaAposBaixar(cache) { m -> Vod.filmesDeArquivo(cache, fonte.id).let { it.isNotEmpty() && CatalogBin.gravarFilmes(cache, m, it) } }
         baixados
     } else if (cache.exists()) filmesDoDisco(cache, fonte.id) else emptyList()
 }
@@ -217,6 +233,7 @@ private fun PlayerCarga.seriesDasContas(ctx: Context, forcar: Boolean, soCache: 
     if (!baixadas.isNullOrEmpty()) {
         ServidorSaude.deuCerto(ctx, fonte.id)
         gravarAtomicoEscrevendo(cache) { Series.escreverSeries(baixadas, it) }
+        copiaAposBaixar(cache) { m -> Series.seriesDeArquivo(cache, fonte.id).let { it.isNotEmpty() && CatalogBin.gravarSeries(cache, m, it) } }
         baixadas
     } else if (cache.exists()) seriesDoDisco(cache, fonte.id) else emptyList()
 }
