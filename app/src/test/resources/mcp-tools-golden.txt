@@ -14,7 +14,7 @@ casa_acionar sala+play 4a0897877929d388
 casa_listar sala+play ca3b5ecbb452b3bc
 celular_tv sala+play 151e2a0a4cb416bf
 clima sala+play d488e277e8549e7e
-controle_remoto sala+play 0d4dfcad3a935593
+controle_remoto sala+play 174599791405db33
 desinstalar_app sala+play 770a6977a360599d
 despertadores sala+play 5c1254bd9acee768
 diagnostico_rede sala+play e41d1989f7e66d0f
