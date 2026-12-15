@@ -2,6 +2,7 @@ package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
 import android.graphics.drawable.Drawable
+import android.util.Log
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -181,7 +182,7 @@ internal fun MainActivity.atualizarPilulaAlarme() {
  */
 internal fun MainActivity.atualizarPilulaVoltar() {
     Fundo.rodar {
-        val texto = runCatching { textoVoltar() }.getOrNull()
+        val texto = try { textoVoltar() } catch (e: Exception) { Log.w("TvLauncher.Pilulas", "pílula Voltar falhou: ${e::class.java.simpleName}"); null }
         ui.post {
             if (isDestroyed) return@post
             if (texto == null) { if (pilulas.voltar.hasFocus()) focoPadrao(); pilulas.voltar.visibility = View.GONE }
@@ -218,7 +219,7 @@ internal fun MainActivity.voltarAoCanal() {
  */
 internal fun MainActivity.atualizarPilulaComeca() {
     Fundo.rodar {
-        val achado = runCatching { avisoComeca() }.getOrNull()
+        val achado = try { avisoComeca() } catch (e: Exception) { Log.w("TvLauncher.Pilulas", "pílula Começa falhou: ${e::class.java.simpleName}"); null }
         ui.post {
             if (isDestroyed) return@post
             if (achado == null) {
