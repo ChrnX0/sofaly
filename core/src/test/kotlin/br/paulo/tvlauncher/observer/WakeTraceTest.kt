@@ -47,4 +47,13 @@ class WakeTraceTest {
         assertEquals(t, "marcas: ab_logo_leve_desligado 0 ms, logo_esmaece 1180 ms", t.lines()[1])
         assertFalse(WakeTrace.texto(WakeTrace.Acordar(emptyList(), 3, 1, null)).contains("marcas:"))
     }
+
+    @Test fun custosSaemNumaLinhaPropriaEForaDaJanelaNaoEntram() {
+        val j = WakeTrace.Janela(janelaMs = 5_000)
+        j.custo("cartoes_apps", 120L, 45L)
+        j.custo("tarde", 6_000L, 9L)
+        val t = WakeTrace.texto(j.fechar())
+        assertTrue(t, t.contains("custos: cartoes_apps 45 ms@120\n"))
+        assertFalse(t, t.contains("tarde"))
+    }
 }

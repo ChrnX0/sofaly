@@ -35,6 +35,7 @@ object WakeTrace {
         val quadroMs: Long?,
         val amostras: List<Pair<String, Int>> = emptyList(),
         val marcas: List<Pair<String, Long>> = emptyList(),
+        val custos: List<Triple<String, Long, Long>> = emptyList(),
     )
 
     private val guardadas = ArrayDeque<Acordar>()
@@ -48,6 +49,12 @@ object WakeTrace {
         var mensagens = 0; private set
         @Volatile var quadro: Long? = null
         val marcas = ArrayList<Pair<String, Long>>()   // momentos com nome (a logo esmaece, a logo saiu), só na thread da tela
+        /** Leituras cronometradas de qualquer thread (nome, início e duração em ms desde o SCREEN_ON); sincronizada. */
+        val custos = ArrayList<Triple<String, Long, Long>>()
+
+        fun custo(nome: String, inicio: Long, dur: Long) {
+            if (inicio < janelaMs) synchronized(custos) { if (custos.size < MAX_LENTAS) custos += Triple(nome, inicio, dur) }
+        }
 
         /** [inicio] em ms desde o SCREEN_ON. Devolve true quando a janela acabou (a mensagem já conta). */
         fun mensagem(nome: () -> String, inicio: Long, dur: Long): Boolean {
@@ -60,7 +67,7 @@ object WakeTrace {
         }
 
         fun fechar(amostras: List<Pair<String, Int>> = emptyList()) =
-            Acordar(lentas.toList(), ocupada, mensagens, quadro, amostras, marcas.toList())
+            Acordar(lentas.toList(), ocupada, mensagens, quadro, amostras, marcas.toList(), synchronized(custos) { custos.toList() })
     }
 
     /**
@@ -92,6 +99,16 @@ object WakeTrace {
     fun marcar(nome: String) {
         val j = atual ?: return
         j.marcas += nome to (SystemClock.uptimeMillis() - zeroAtual)
+    }
+
+    /**
+     * Quanto custou uma leitura que roda na volta à HOME ([nome], de qualquer thread), se cair num acordar (15/12/2026):
+     * os cartões dos apps (#2118) e as contas do "Quem está vendo?" (#2117) saíram de antes do 1º quadro, mas a leitura em
+     * si continua; a fila principal não a vê quando roda em fundo. [inicioUptime] = SystemClock.uptimeMillis() antes dela.
+     */
+    fun custo(nome: String, inicioUptime: Long) {
+        val j = atual ?: return
+        j.custo(nome, inicioUptime - zeroAtual, SystemClock.uptimeMillis() - inicioUptime)
     }
 
     /** O 1º quadro da HOME depois do SCREEN_ON, em ms desde ele (CompatibilidadeTv.quadroDaHome). */
@@ -130,6 +147,7 @@ object WakeTrace {
         sb.append("1º quadro da HOME: ").append(a.quadroMs?.let { "$it ms" } ?: "fora da janela")
             .append(" | thread da tela ocupada ${a.ocupadaMs} ms em ${a.mensagens} mensagens (janela ${JANELA_MS / 1000} s)\n")
         if (a.marcas.isNotEmpty()) sb.append("marcas: ").append(a.marcas.joinToString(", ") { (n, t) -> "$n ${t} ms" }).append('\n')
+        if (a.custos.isNotEmpty()) sb.append("custos: ").append(a.custos.joinToString(", ") { (n, t, d) -> "$n ${d} ms@$t" }).append('\n')
         if (a.lentas.isEmpty()) sb.append("nenhuma mensagem de $LENTA_MS ms ou mais\n")
         for ((n, t, d) in a.lentas.sortedBy { it.second }) sb.append("%-44s começa %5d ms  leva %4d ms\n".format(n, t, d))
         if (a.amostras.isNotEmpty()) {

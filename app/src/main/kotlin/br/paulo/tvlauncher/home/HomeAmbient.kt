@@ -86,7 +86,9 @@ internal fun MainActivity.talvezPerguntarQuemVe() {
     // As contas (getAccountsAsUser no sistema) só quando o resto já deixa perguntar: a cada volta à HOME fora da janela
     // do acordar elas eram lidas à toa na thread da tela (atrace da Sala, 09/12/2026). Mesma regra, em dois passos.
     val semContar = CruzOnda3.perguntaQuemVe(ligado, CruzOnda3.QUEM_MIN_PERFIS, telaEstado.dormiuMs, desde, visita)
+    val t0 = android.os.SystemClock.uptimeMillis()
     val contas = if (semContar) Perfil.perfis(this) else emptyList()   // contas Google + perfis locais (01/12/2026)
+    if (semContar) br.paulo.tvlauncher.observer.WakeTrace.custo("quem_contas", t0)
     if (!semContar || !CruzOnda3.perguntaQuemVe(ligado, contas.size, telaEstado.dormiuMs, desde, visita)) {
         if (desde > CruzOnda3.QUEM_JANELA_MS) telaEstado.perguntouNestaVez = true
         return

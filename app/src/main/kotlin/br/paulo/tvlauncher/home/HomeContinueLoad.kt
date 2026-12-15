@@ -56,7 +56,11 @@ internal fun MainActivity.preencherContinuar() {
         // Card não é data class: compara pelo que a cruz mostra, senão toda volta à HOME redesenharia duas vezes.
         fun chaveCartoes() = deFora.apps.map { listOf(it.id, it.titulo, it.detalhe, it.canal, it.poster) }
         val cartoesAntes = chaveCartoes()
-        if (cruz != null) deFora.apps = br.paulo.tvlauncher.home.AppChannels.ler(this)
+        if (cruz != null) {
+            val t0 = android.os.SystemClock.uptimeMillis()
+            deFora.apps = br.paulo.tvlauncher.home.AppChannels.ler(this)
+            br.paulo.tvlauncher.observer.WakeTrace.custo("cartoes_apps", t0)   // só anota dentro de um acordar
+        }
         marcarBoot("continuar cartões")
         // "Para ver" (#1583): os interesses de filmes e séries do perfil contra o catálogo em cache (soCache: nunca baixa).
         // Modo infantil não mostra o cartão: a lista vem de fora e não passa pelas categorias dos pais.
