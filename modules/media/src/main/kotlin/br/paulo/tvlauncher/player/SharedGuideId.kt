@@ -25,6 +25,12 @@ object SharedGuideId {
     /** Até 2 famílias dividindo um id é normal (par regional, "+1"); 3 ou mais diferentes é id de enfeite. */
     const val MAX_FAMILIES = 2
 
+    /**
+     * Versão da regra de [clean]. A cópia binária dos canais guarda com qual versão conferiu que a lista já saiu limpa
+     * (CatalogBin.lerCanaisComGuia) e a abertura pula a limpeza só com a versão igual: MUDOU A REGRA, SOBE ESTE NÚMERO.
+     */
+    const val REGRA = 1
+
     fun clean(canais: List<Canal>): List<Canal> {
         // Id usado por até MAX_FAMILIES canais não tem como ter mais famílias que isso: nem faz a chave do nome deles
         // (regex por nome; na Sala, 2792 canais, era a maior parte da montagem da lista, 15/12/2026). Mesmo resultado.

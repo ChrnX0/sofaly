@@ -77,4 +77,65 @@ class CatalogBinCanaisTest {
             assertTrue("cópia ${tBin / 1_000_000} ms não é mais rápida que o JSON ${tJson / 1_000_000} ms", tBin < tJson)
         } finally { dir.deleteRecursively() }
     }
+
+    // ---- guia já limpo (15/12/2026): a abertura pula SharedGuideId.clean só quando dá a mesma lista
+
+    /** 5 maratonas de nomes diferentes com o id da TV Cultura, fora do grupo do dono: limpar tira o guia delas. */
+    private fun comGuiaRepetido(donoUrl: String = "http://video.invalid/dono.ts"): List<Canal> =
+        listOf(Canal("dono", "TV Cultura HD", 1, "Abertos", url = donoUrl, guiaId = "TVCultura.br")) +
+            listOf("EPTV Campinas", "RBS TV Porto Alegre", "NSC TV Floripa").mapIndexed { i, n ->
+                Canal("a$i", n, 2 + i, "Abertos", url = "http://video.invalid/a$i.ts", guiaId = "TVCultura.br")   // no grupo do dono: ficam
+            } +
+            List(5) { i -> Canal("m$i", "DC 24 Horas Herói $i", 10 + i, "Maratonas", url = "http://video.invalid/m$i.ts", guiaId = "TVCultura.br") } +
+            canais(50, xtream = false)
+
+    private fun gravaELe(fonte: FonteTv, lista: List<Canal>, conferir: (File, CatalogBin.Canais) -> Unit) {
+        val dir = pasta()
+        try {
+            val arq = json(dir, "${fonte.id}.canais.json", PlayerDados.canaisParaJson(lista, fonte))
+            assertTrue(CatalogBin.gravarCanais(arq, CatalogBin.marca(arq), PlayerDados.guardadosDeArray(org.json.JSONArray(arq.readText()))))
+            val lida = CatalogBin.lerCanaisComGuia(arq)!!
+            assertEquals("pela cópia (com ou sem pular a limpeza) igual ao JSON", PlayerDados.canaisDeJson(arq.readText(), fonte),
+                PlayerDados.canaisDeGuardados(lida.guardados, fonte, guiaLimpo = lida.guiaLimpo))
+            conferir(arq, lida)
+        } finally { dir.deleteRecursively() }
+    }
+
+    @Test fun listaBaixadaJaLimpaGanhaAMarca() =
+        // o download limpa antes de gravar (Xtream.lerCanais, M3u.ler): é a lista que fica no disco
+        gravaELe(m3u, SharedGuideId.clean(comGuiaRepetido())) { _, lida -> assertTrue("marcada como limpa", lida.guiaLimpo) }
+
+    @Test fun listaSujaNaoGanhaAMarcaEContinuaLimpandoNaAbertura() =
+        gravaELe(m3u, comGuiaRepetido()) { _, lida ->
+            assertEquals(false, lida.guiaLimpo)
+            val canais = PlayerDados.canaisDeGuardados(lida.guardados, m3u, guiaLimpo = lida.guiaLimpo)
+            assertEquals("a maratona perdeu o guia", "", canais.first { it.id == "m0" }.guiaId)
+        }
+
+    @Test fun canalQueFicaDeForaNaLeituraFazLimparDeNovo() {
+        // O dono tem endereço não aceito (rtmp) e fica de fora na leitura. Limpa COM ele, a lista guarda o id nas 3 afiliadas
+        // do grupo dele; sem ele, as 3 (famílias diferentes, nenhum dono) perdem o guia: a marca não pode pular isso.
+        val lista = SharedGuideId.clean(comGuiaRepetido(donoUrl = "rtmp://video.invalid/dono"))
+        gravaELe(m3u, lista) { _, lida ->
+            assertTrue(lida.guiaLimpo)
+            val canais = PlayerDados.canaisDeGuardados(lida.guardados, m3u, guiaLimpo = true)
+            assertTrue("dono fora da lista", canais.none { it.id == "dono" })
+            assertEquals("na lista guardada a afiliada tinha o guia", "TVCultura.br", lida.guardados.first { it.id == "a0" }.guia)
+            assertEquals("limpou de novo sem o dono", "", canais.first { it.id == "a0" }.guiaId)
+        }
+    }
+
+    @Test fun copiaSemMarcaDeVersaoAntigaContinuaValendo() {
+        // A cópia de antes desta marca (tipo CANAIS) ainda é lida, só sem pular a limpeza.
+        val dir = pasta()
+        try {
+            val arq = json(dir, "${xt.id}.canais.json", PlayerDados.canaisParaJson(canais(100, xtream = true), xt))
+            val guardados = PlayerDados.guardadosDeArray(org.json.JSONArray(arq.readText()))
+            assertTrue(CatalogBin.gravarCanais(arq, CatalogBin.marca(arq), guardados, guiaLimpo = false))
+            val lida = CatalogBin.lerCanaisComGuia(arq)!!
+            assertEquals(false, lida.guiaLimpo)
+            assertEquals(guardados, lida.guardados)
+            assertEquals(guardados, CatalogBin.lerCanais(arq))
+        } finally { dir.deleteRecursively() }
+    }
 }
