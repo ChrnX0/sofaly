@@ -358,6 +358,63 @@ class VozFocoChaveTest {
         return b.array()
     }
 
+    /**
+     * No boot o serviço do Google TTS pode ainda não aceitar a ligação e o motor responde com erro. Antes o motor morto
+     * ficava guardado, nenhum outro abria e a leitura ficava muda até desligar a chave; agora abre outro e a frase que
+     * esperava é dita nele (15/12/2026).
+     */
+    @Test fun motorQueNaoAbreTentaDeNovoEFalaAFraseQueEsperava() {
+        val (_, _, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        val falhou = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        assertNotNull(falhou)
+        shadowOf(falhou).onInitListener.onInit(TextToSpeech.ERROR)
+        esperar(2_100)
+        val novo = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        assertNotSame("abriu outro motor depois do erro", falhou, novo)
+        assertEquals("a frase que esperava é dita no motor novo", "Podcasts", abrirMotor().lastSpokenText)
+    }
+
+    /** Tentativas limitadas: um motor que nunca abre não vira laço. */
+    @Test fun motorQueNuncaAbreParaDeTentar() {
+        val (_, _, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        val abertos = HashSet<TextToSpeech>()
+        repeat(8) {
+            val t = ShadowTextToSpeech.getLastTextToSpeechInstance()
+            if (abertos.add(t)) shadowOf(t).onInitListener.onInit(TextToSpeech.ERROR)
+            esperar(2_100)
+        }
+        assertEquals("5 tentativas e para", 5, abertos.size)
+    }
+
+    /**
+     * A gravação que a lista conhece sumiu do disco (o sistema limpa o cache quando falta espaço): antes a frase se
+     * perdia em silêncio, porque já tinha saído da fila do motor, e a mesma frase falhava de novo a cada vez. Agora a
+     * gravação sai da lista e a frase é dita pelo motor quando ele abrir (15/12/2026).
+     */
+    @Test fun gravacaoQueSumiuVoltaParaOMotor() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        val chave = SpokenPhraseCache.keyFor(app, "Podcasts")
+        val gravada = java.io.File(SpokenPhraseCache.dir(app).apply { mkdirs() }, "$chave.wav")
+        gravada.writeBytes(wavPcm(24000, 4800))
+        SpokenPhraseCache.esquecer()
+        SpokenPhraseCache.aquecer(app)
+        val limite = System.currentTimeMillis() + 5_000
+        while (!SpokenPhraseCache.pronta && System.currentTimeMillis() < limite) Thread.sleep(20)
+        assertNotNull("a lista conhece a gravação", SpokenPhraseCache.find(app, chave))
+        assertTrue(gravada.delete())
+
+        val (_, _, dois) = bootComAChaveLigada()
+        dois.requestFocus(); esperar(500)
+        val ate = System.currentTimeMillis() + 5_000
+        // A fila tira a gravação da lista e depois avisa a tela, que devolve a frase ao motor.
+        while ((SpokenPhraseCache.find(app, chave) != null || VozFoco.tocandoGuardada) && System.currentTimeMillis() < ate) esperar(20)
+        assertNull("a gravação que sumiu saiu da lista", SpokenPhraseCache.find(app, chave))
+        assertFalse(VozFoco.tocandoGuardada)
+        assertEquals("e a frase é dita pelo motor", "Podcasts", abrirMotor().lastSpokenText)
+    }
+
     /** Frase sem gravação, com o motor abrindo: espera o motor, como antes (nada toca). */
     @Test fun fraseNovaNoBootEsperaOMotor() {
         val (_, _, dois) = bootComAChaveLigada()

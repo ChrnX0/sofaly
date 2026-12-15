@@ -67,11 +67,15 @@ object SpokenPhraseCache {
         carregando = true
         val app = c.applicationContext
         fila.rodar {
-            val d = dir(app).apply { mkdirs() }
-            d.listFiles()?.forEach { f ->
-                if (f.name.endsWith(EXT)) conhecidas += f.name.removeSuffix(EXT) else if (f.name.endsWith(TMP)) f.delete()
-            }
-            carregada = true; carregando = false
+            // Uma falha ao ler a pasta não pode deixar [carregando] preso: aí nenhuma leitura nova seria tentada e toda
+            // frase contaria como nova até reiniciar o processo.
+            try {
+                val d = dir(app).apply { mkdirs() }
+                d.listFiles()?.forEach { f ->
+                    if (f.name.endsWith(EXT)) conhecidas += f.name.removeSuffix(EXT) else if (f.name.endsWith(TMP)) f.delete()
+                }
+                carregada = true
+            } finally { carregando = false }
             Log.i(TAG, "gravações conhecidas: ${conhecidas.size}")
             runCatching { aoCarregar?.invoke() }
         }
@@ -93,6 +97,18 @@ object SpokenPhraseCache {
         if (!t.isFile || t.length() == 0L) { t.delete(); return }
         if (t.renameTo(File(dir(c), key + EXT))) { conhecidas += key; Log.i(TAG, "frase gravada (${conhecidas.size})") }
         prune(dir(c), MAX_FILES, MAX_BYTES)
+    }
+
+    /** A chave de uma gravação ([find] devolve o arquivo com este nome). */
+    fun keyOf(f: File): String = f.name.removeSuffix(EXT)
+
+    /**
+     * A gravação não tocou (o sistema limpou o cache, ou o arquivo está estragado): sai da lista e do disco, para a mesma
+     * frase não tentar de novo uma gravação que não existe. Chamar fora da thread da tela.
+     */
+    fun forget(c: Context, key: String) {
+        conhecidas -= key
+        File(dir(c), key + EXT).delete()
     }
 
     fun discard(c: Context, key: String) { File(dir(c), key + TMP).delete() }

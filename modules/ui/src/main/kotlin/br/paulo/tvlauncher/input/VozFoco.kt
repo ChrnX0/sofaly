@@ -77,6 +77,10 @@ object VozFoco {
     private var abrirAgendado: Runnable? = null
     private var abrirNo: Handler? = null
     private var ultimaReligada = 0L
+    // Aberturas seguidas do motor que responderam com erro (no boot o serviço do Google TTS pode ainda não aceitar a
+    // ligação). Até [ABRIR_TENTATIVAS] tentativas, uma a cada [ABRIR_DEPOIS_MS]; zera quando um motor abre.
+    private var falhasAbrir = 0
+    private const val ABRIR_TENTATIVAS = 5
     // A última frase pedida por quem usa (foco, cruz, chave) e quando: ver [REPETIDA_MS].
     private var ultimaFrase: String? = null
     private var ultimaFraseEm = 0L
@@ -220,7 +224,18 @@ object VozFoco {
         nova = TextToSpeech(ctx) { s ->
             Log.i(TAG, "motor de voz respondeu ($s) em ${ClockAge.elapsed(abriu, SystemClock.elapsedRealtime())} ms")
             // Um motor trocado (religado ou solto) antes de abrir não mexe no estado do atual.
-            if (s != TextToSpeech.SUCCESS || voz !== nova) return@TextToSpeech
+            if (voz !== nova) return@TextToSpeech
+            if (s != TextToSpeech.SUCCESS) {
+                // Antes isto só voltava: o motor que não abriu ficava em [voz], [falar] nunca abria outro (voz != null) e a
+                // leitura ficava muda até desligar e ligar a chave ou reiniciar o launcher. Agora solta e tenta de novo.
+                runCatching { nova.shutdown() }
+                voz = null; pronta = false; aquecida = false; aquecerPedido = false
+                falhasAbrir++
+                Log.w(TAG, "motor de voz não abriu ($s), tentativa $falhasAbrir de $ABRIR_TENTATIVAS")
+                if (falhasAbrir < ABRIR_TENTATIVAS) agendarLigar()
+                return@TextToSpeech
+            }
+            falhasAbrir = 0
             // Voz de acessibilidade (como a do TalkBack), não música: com o padrão (STREAM_MUSIC) a leitura do foco
             // contava como "outro app tocou" para o OuvirServico, que parava de vez a rádio ou o podcast pausado (r27 listen-3).
             runCatching { nova.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
@@ -260,7 +275,7 @@ object VozFoco {
                 val f = naFila
                 val c = app
                 if (!pronta && f != null && c != null) {
-                    gravacaoDe(c, f, naFilaCurta)?.let { tocarGuardada(it); naFila = null; naFilaCurta = null }
+                    gravacaoDe(c, f, naFilaCurta)?.let { tocarGuardada(it, f); naFila = null; naFilaCurta = null }
                 }
             }
         }
@@ -317,7 +332,7 @@ object VozFoco {
             // Motor aberto, voz ainda carregando: a gravação toca na hora; sem gravação, o motor fala quando puder.
             val guardada = c?.let { gravacaoDe(it, frase, curta) }
             if (guardada != null) {
-                naFila = null; naFilaCurta = null; tocarGuardada(guardada)
+                naFila = null; naFilaCurta = null; tocarGuardada(guardada, frase)
                 // A gravação não esquenta o motor: sem isto, a frase que chegou com o motor abrindo tocava da gravação, o
                 // aquecimento do onInit não rodava e a 1ª frase SEM gravação esperava a voz carregar inteira (~21 s).
                 voz?.let { v -> c?.let { aquecer(v, it) } }
@@ -327,7 +342,7 @@ object VozFoco {
         if (!pronta) {
             // Motor ainda abrindo (no boot, ~30 s): a mesma frase já dita antes toca da gravação, sem esperar por ele.
             val guardada = c?.let { gravacaoDe(it, frase, curta) }
-            if (guardada != null) { tocarGuardada(guardada); naFila = null; naFilaCurta = null }
+            if (guardada != null) { tocarGuardada(guardada, frase); naFila = null; naFilaCurta = null }
             else {
                 pararClipe(); naFila = frase; naFilaCurta = curta
                 Log.i(TAG, "frase sem gravação (lista ${if (SpokenPhraseCache.pronta) "lida, ${SpokenPhraseCache.total}" else "ainda lendo"})")
@@ -386,11 +401,12 @@ object VozFoco {
      * por ela atrasava o som em ~1 s (Sala, 11/12/2026: 1,9 s entre pedir a frase e tocar). A tela só fica sabendo depois,
      * para guardar o [clipe] e poder parar; se outra frase foi pedida nesse meio tempo, ela para e solta o player.
      */
-    private fun tocarGuardada(f: File) {
+    private fun tocarGuardada(f: File, frase: String) {
         pararClipe()
         val g = ++geracao
         clipePedido = true
         val pedida = SystemClock.elapsedRealtime()
+        val contexto = app
         val tela = Handler(Looper.getMainLooper())
         SpokenPhraseCache.fila.rodar {
             val naFila = SystemClock.elapsedRealtime()
@@ -402,7 +418,12 @@ object VozFoco {
             val tocador = (runCatching { pcm(f, g, fim) }.getOrNull()?.let { "AudioTrack" to it }
                 ?: runCatching { player(f, g, fim) }.getOrNull()?.let { "MediaPlayer" to it })
             if (tocador == null) {
-                tela.post { if (g == geracao) clipePedido = false }
+                // A gravação não tocou (o sistema limpou o cache, ou o arquivo estragou). Antes a frase se perdia: quem
+                // pediu já tinha tirado ela da fila do motor, então nada soava, e a chave seguia na lista (a mesma
+                // frase falhava de novo a cada vez). Agora a gravação sai da lista e a frase volta para o motor.
+                Log.w(TAG, "gravação não tocou: a frase volta para o motor")
+                contexto?.let { c -> runCatching { SpokenPhraseCache.forget(c, SpokenPhraseCache.keyOf(f)) } }
+                tela.post { if (g == geracao) { clipePedido = false; falar(frase) } }
                 return@rodar
             }
             val (nome, clip) = tocador
@@ -511,6 +532,7 @@ object VozFoco {
         naFila = null; naFilaCurta = null
         cancelarAbertura()
         ultimaReligada = 0L
+        falhasAbrir = 0
         ultimaFrase = null; ultimaFraseEm = 0L
         pararClipe()
         voz?.shutdown(); voz = null; pronta = false; aquecida = false; aquecerPedido = false
