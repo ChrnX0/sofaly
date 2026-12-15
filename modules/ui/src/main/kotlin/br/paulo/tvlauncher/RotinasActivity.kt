@@ -75,7 +75,8 @@ class RotinasActivity : Activity() {
         raiz.addView(Estilo.tituloTela(this, titulo))
         if (subtitulo != null) raiz.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, subtitulo), LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(4) })
         val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPaddingRelative(dp(8), dp(4), dp(8), dp(4)); clipChildren = false; clipToPadding = false }
-        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; clipChildren = false; addView(lista) },
+        // A rolagem não pega o foco (mesma correção de Casas, 04/12/2026): com a linha do celular, ela ficava com o foco ao abrir.
+        raiz.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFocusable = false; clipChildren = false; addView(lista) },
             LinearLayout.LayoutParams(MATCH, 0, 1f).apply { topMargin = dp(16) })
         return raiz to lista
     }
