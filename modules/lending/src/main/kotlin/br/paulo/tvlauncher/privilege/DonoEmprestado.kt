@@ -80,7 +80,7 @@ object DonoEmprestado {
                 val app = App(k, a.getInt("uid"), a.optBoolean("total", false), a.optString("assinatura", ""))
                 r[app.uid] = app
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // limpeza ao desligar o empréstimo; já estando solto, não muda nada
         cache = r
         return r
     }

@@ -60,21 +60,21 @@ internal fun PainelWeb.abrirTls(minha: Int, e: CertificadoX509.Emissao) {
             s = novo
             break
         } catch (ex: IOException) {
-            try { novo.close() } catch (_: IOException) {}
+            try { novo.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
             if (vez == 3) { Log.w(TAG, "não consegui abrir a porta https ${PainelTls.PORTA}: $ex"); return }
             try { Thread.sleep(500) } catch (_: InterruptedException) { return }
         }
     }
     val porta = s ?: return
     synchronized(this) {
-        if (geracao != minha || servidor == null) { try { porta.close() } catch (_: IOException) {}; return }
+        if (geracao != minha || servidor == null) { try { porta.close() } catch (_: IOException) {}; return }   // limpeza: se já estava fechado/solto, não muda nada
         servidorTls = porta
     }
     Log.i(TAG, "painel https ligado na porta ${PainelTls.PORTA}")
     if (PainelDav.ligado(app)) AnuncioDav.ligar(app)
     aceitar(porta, https = true)
     synchronized(this) { if (servidorTls === porta) servidorTls = null }
-    try { porta.close() } catch (_: IOException) {}
+    try { porta.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
 }
 
 internal fun PainelWeb.ligadoTls(): Boolean = servidorTls?.isClosed == false

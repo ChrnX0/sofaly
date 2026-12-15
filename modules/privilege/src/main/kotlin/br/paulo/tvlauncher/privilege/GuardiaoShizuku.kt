@@ -222,7 +222,7 @@ object GuardiaoShizuku {
                 anotar(app, "tentativa ${n + 1}: id sem resposta")
                 // Derrubar mata também o comando da pista rápida (conexão compartilhada). Só derruba se a conexão já caiu
                 // ou se o id falhou de novo com ela "de pé" (aí ela está quebrada de verdade e precisa reconectar).
-                if (!m.isConnected || idFalhouConectado) try { m.disconnect() } catch (_: Exception) {}
+                if (!m.isConnected || idFalhouConectado) try { m.disconnect() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
                 idFalhouConectado = !idFalhouConectado && m.isConnected
                 continue
             }

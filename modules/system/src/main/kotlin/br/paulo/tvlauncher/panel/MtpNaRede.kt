@@ -204,7 +204,7 @@ object MtpNaRede {
     @Synchronized private fun desligarJa() {
         servico?.parar()
         servico = null
-        receptor?.let { r -> try { ondeRegistrei?.unregisterReceiver(r) } catch (_: Exception) {} }
+        receptor?.let { r -> try { ondeRegistrei?.unregisterReceiver(r) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         receptor = null
     }
 

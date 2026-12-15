@@ -53,7 +53,7 @@ object RetroLibraryTv {
             if (guardada(ctx).isNotEmpty()) return null
             return RetroLibrary.montar(saida.trimEnd().substringBeforeLast('\n', ""))
         }
-        try { File(ctx.cacheDir, CACHE).writeText(saida) } catch (_: Exception) {}
+        try { File(ctx.cacheDir, CACHE).writeText(saida) } catch (_: Exception) {} // cache é só aceleração; sem ele a lista é montada de novo
         return RetroLibrary.montar(saida)
     }
 
@@ -158,7 +158,7 @@ object RetroLibraryTv {
         if (nucleo == null) {
             val i = ctx.packageManager.getLaunchIntentForPackage(RetroLibrary.RETROARCH)
                 ?: ctx.packageManager.getLeanbackLaunchIntentForPackage(RetroLibrary.RETROARCH)
-            try { i?.let { ctx.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } catch (_: Exception) {}
+            try { i?.let { ctx.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } catch (e: Exception) { android.util.Log.w("RetroLibraryTv", "não abriu a tela: ${e::class.java.simpleName}") }
             return Resultado.SEM_NUCLEO
         }
         val destino: String

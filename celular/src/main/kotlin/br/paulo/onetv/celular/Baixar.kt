@@ -80,9 +80,9 @@ object Baixar {
     }
 
     private fun fechar(ctx: Context, uri: Uri, s: OutputStream, ok: Boolean) {
-        try { s.close() } catch (_: Exception) {}
+        try { s.close() } catch (_: Exception) {} // limpeza do fluxo já terminado
         if (ok) ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
-        else try { ctx.contentResolver.delete(uri, null, null) } catch (_: Exception) {}
+        else try { ctx.contentResolver.delete(uri, null, null) } catch (_: Exception) {} // limpeza do arquivo parcial; se não apagar, o sistema recolhe depois
     }
 
     /** Arquivo servido pela TV: baixa aqui, em segundo plano. */

@@ -33,7 +33,7 @@ class ContinuarActivity : Activity() {
                             .putExtra(PlayerActivity.EXTRA_CANAL_NOME, c.chave.removePrefix("canal:")))
                         else -> startActivity(Intent(this@ContinuarActivity, BuscaActivity::class.java))
                     }
-                } catch (_: Exception) {}
+                } catch (_: Exception) {} // prévia opcional do item; sem ela a lista continua usável
                 finish()
             }
         }

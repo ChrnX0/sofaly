@@ -238,13 +238,13 @@ object PainelWeb {
                 s.bind(InetSocketAddress(InetAddress.getByAddress(byteArrayOf(0, 0, 0, 0)), Config.PAINEL_PORTA), 16)
             } catch (e: IOException) {
                 Log.w(TAG, "não consegui abrir a porta ${Config.PAINEL_PORTA}: $e")
-                try { s.close() } catch (_: IOException) {}
+                try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
                 synchronized(this) { if (geracao == minha) iniciando = false }
                 return@Thread
             }
             synchronized(this) {
                 // Desligaram (ou religaram) enquanto abria? Então esta porta não vale mais: fecha já.
-                if (geracao != minha || !iniciando) { try { s.close() } catch (_: IOException) {}; return@Thread }
+                if (geracao != minha || !iniciando) { try { s.close() } catch (_: IOException) {}; return@Thread }   // limpeza: se já estava fechado/solto, não muda nada
                 servidor = s
                 iniciando = false
             }
@@ -255,16 +255,16 @@ object PainelWeb {
             aceitar(s, https = false)
             // Saiu do laço: se não foi um parar() (a porta ainda é a atual), limpa para o próximo ajustar() religar.
             synchronized(this) { if (servidor === s) servidor = null }
-            try { s.close() } catch (_: IOException) {}
+            try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
         }, "Painel-aceita").apply { priority = Thread.MIN_PRIORITY; isDaemon = true }.start()
     }
 
     @Synchronized private fun parar() {
         iniciando = false
         geracao++
-        try { servidor?.close() } catch (_: IOException) {}
+        try { servidor?.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
         servidor = null
-        try { servidorTls?.close() } catch (_: IOException) {}
+        try { servidorTls?.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
         servidorTls = null
         sessoes.encerrarTodas()
         PainelVizinhos.desligar()
@@ -291,7 +291,7 @@ object PainelWeb {
         }
     }
 
-    private fun fechar(c: Socket) = try { c.close() } catch (_: IOException) {}
+    private fun fechar(c: Socket) = try { c.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
 
     // ---------------------------------------------------------------- de onde vem a conexão
 

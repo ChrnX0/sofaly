@@ -61,23 +61,23 @@ internal fun BuscaActivity.resultados(d: Dados, termo: String): List<Grupo> {
     val ajuda = BuscaUnica.filtrar(d.ajuda, termo, max = 3, tolerante = tol) { it.second }
     if (ajuda.isNotEmpty()) grupos += Grupo(getString(R.string.elv_bf_ajuda), ajuda.map { (i, nome) ->
         Item(nome, getString(R.string.elv_bf_ajuda_det)) {
-            try { startActivity(Intent(this, AjudaActivity::class.java).putExtra(AjudaActivity.EXTRA_TOPICO, i)) } catch (_: Exception) {}
+            AbrirOuAvisar.tela(this, Intent(this, AjudaActivity::class.java).putExtra(AjudaActivity.EXTRA_TOPICO, i))
         }
     })
     val pods = BuscaUnica.filtrar(d.podcasts, termo, max = 4, tolerante = tol) { it.titulo }
     if (pods.isNotEmpty()) grupos += Grupo(getString(R.string.pod_meus), pods.map { a ->
         Item(a.titulo, a.autor.ifBlank { getString(R.string.pod_titulo) }) {
-            try { startActivity(TvScreens.intent(this, TvScreens.PODCASTS).putExtra(TvScreens.PODCASTS_EXTRA_FEED, a.url)) } catch (_: Exception) {}
+            AbrirOuAvisar.tela(this, TvScreens.intent(this, TvScreens.PODCASTS).putExtra(TvScreens.PODCASTS_EXTRA_FEED, a.url))
         }
     })
     val maisLonge = ArrayList<Item>()
     // Brainstorm item 13: o termo também procura nos ajustes (abre a busca das Configurações já com ele).
     if (termo.length >= 3) maisLonge += Item(getString(R.string.elv_bf_procurar_ajustes, termo), getString(R.string.elv_bf_procurar_ajustes_det)) {
-        try { startActivity(TvScreens.intent(this, TvScreens.CONFIG).putExtra(TvScreens.SEARCH_EXTRA, termo)) } catch (_: Exception) {}
+        AbrirOuAvisar.tela(this, TvScreens.intent(this, TvScreens.CONFIG).putExtra(TvScreens.SEARCH_EXTRA, termo))
     }
     if (termo.length >= 3) maisLonge += Item(getString(R.string.elv_bf_procurar_radio, termo), getString(R.string.elv_bf_procurar_radio_det)) { abrirRadio(termo) }
     if (termo.length >= 2 && d.temServidorMidia) maisLonge += Item(getString(R.string.elv_bf_procurar_rede, termo), getString(R.string.elv_bf_procurar_rede_det)) {
-        try { startActivity(TvScreens.intent(this, TvScreens.NETWORK_MEDIA).putExtra(TvScreens.SEARCH_EXTRA, termo)) } catch (_: Exception) {}
+        AbrirOuAvisar.tela(this, TvScreens.intent(this, TvScreens.NETWORK_MEDIA).putExtra(TvScreens.SEARCH_EXTRA, termo))
     }
     if (maisLonge.isNotEmpty()) grupos += Grupo(getString(R.string.elv_bf_procurar), maisLonge)
     // Ideia 14: no fim, continuar a busca no Google TV, YouTube, Netflix e Prime Video (só os instalados). Mesma linha dos apps.

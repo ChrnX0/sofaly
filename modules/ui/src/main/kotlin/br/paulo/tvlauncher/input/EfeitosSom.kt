@@ -67,7 +67,7 @@ class EfeitosSom {
     }
 
     fun soltar() {
-        try { efeito?.release() } catch (_: Exception) {}
+        try { efeito?.release() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         efeito = null; sessao = 0
     }
 

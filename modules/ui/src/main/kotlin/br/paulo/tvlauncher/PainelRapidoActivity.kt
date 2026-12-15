@@ -369,7 +369,7 @@ class PainelRapidoActivity : Activity() {
             startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             br.paulo.tvlauncher.observer.SofyRepairTv.expectScreen(applicationContext, "tile:" + (i.component?.shortClassName ?: i.action ?: "tela"), i)
         }
-        catch (_: Exception) { try { startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {} }
+        catch (_: Exception) { AbrirOuAvisar.tela(this, Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         finish()
     }
 

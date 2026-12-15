@@ -89,7 +89,7 @@ internal fun MainActivity.voltarAFrente() {
     motivoDeRecriar()?.let { recriar(it); return }
     // Modo simples (12/11/2026, ideia 10; desligado por padrão): a HOME vira a tela de cards grandes.
     if (ModoSimples.ligado(this)) {
-        try { startActivity(Intent(this, ModoSimplesActivity::class.java)); return } catch (_: Exception) {}
+        try { startActivity(Intent(this, ModoSimplesActivity::class.java)); return } catch (_: Exception) { /* não abriu o modo simples: segue para a home normal logo abaixo */ }
     }
     DesempenhoTv.ligar(this)   // conta o tempo de cada quadro da HOME, numa thread própria (DesempenhoTv)
     ligarMovimento()
