@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_det">Διεύθυνση και token του Home Assistant</string>
+    <string name="tvc_endereco_dica">Διεύθυνση (π.χ. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Token πρόσβασης μακράς διάρκειας</string>
+    <string name="tvc_token_manter">Token (κενό κρατά το αποθηκευμένο)</string>
+    <string name="tvc_salvo">Αποθηκεύτηκε</string>
+    <string name="tvc_time_titulo">Η ομάδα μου και υπενθυμίσεις</string>
+    <string name="tvc_time_dica">Λέξεις χωρισμένες με κόμμα</string>
+    <string name="tvc_roteador_titulo">Δρομολογητής UniFi</string>
+    <string name="tvc_roteador_det">Διεύθυνση, κλειδί API και πιστοποιητικό του δρομολογητή UniFi</string>
+    <string name="tvc_un_endereco">Διεύθυνση δρομολογητή</string>
+    <string name="tvc_un_endereco_dica">IP του δρομολογητή, π.χ. 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Χρησιμοποιήστε την IP του δρομολογητή στο οικιακό δίκτυο, π.χ. 192.168.1.1</string>
+    <string name="tvc_un_chave">Κλειδί API</string>
+    <string name="tvc_un_chave_err">Δεν μοιάζει με κλειδί API του UniFi</string>
+    <string name="tvc_un_chave_vazia">Κλειδί API (κενό διαγράφει το αποθηκευμένο)</string>
+    <string name="tvc_un_falta_endereco">Ορίστε πρώτα τη διεύθυνση του δρομολογητή</string>
+    <string name="tvc_un_cert">Πιστοποιητικό δρομολογητή</string>
+    <string name="tvc_un_cert_confirmar">Εμπιστεύεστε αυτό το πιστοποιητικό;\n\nΑποτύπωμα: %1$s\nΕκδόθηκε για: %2$s\nΙσχύει έως: %3$s</string>
+    <string name="tvc_un_cert_falha">Δεν ήταν δυνατή η σύνδεση με τον δρομολογητή στο %1$s</string>
+    <string name="tvc_un_confiar">Εμπιστεύομαι</string>
+    <string name="tvc_un_ligado">Χρήση δρομολογητή</string>
+    <string name="tvc_un_aviso">Ειδοποίηση για νέες συσκευές</string>
+    <string name="tvc_nao_definido">Δεν ορίστηκε</string>
+    <string name="tvc_confirmado">Επιβεβαιώθηκε</string>
+</resources>
