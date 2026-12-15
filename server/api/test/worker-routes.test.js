@@ -255,3 +255,26 @@ test('cofre: PUT assinado guarda, GET devolve, DELETE apaga; envelope estranho v
   assert.equal((await tv.pedir(env, 'DELETE', '/v1/vault')).status, 200);
   assert.equal((await tv.pedir(env, 'GET', '/v1/vault')).status, 404);
 });
+
+test('lembretes: PUT assinado planeja, GET mostra só contagem, DELETE apaga; plano estranho volta 400', async () => {
+  const tv = await aparelho();
+  const env = ambiente();
+  let plano = null;
+  env.REMINDERS = { idFromName: (k) => k, get: () => ({
+    plan: async (endpoint, items) => { plano = { endpoint, items }; return { count: items.length, next: items[0]?.at ?? null }; },
+    meta: async () => ({ count: plano ? plano.items.length : 0, next: null }),
+    wipe: async () => { plano = null; },
+  }) };
+  const enc = (o) => new TextEncoder().encode(JSON.stringify(o));
+  const item = { id: 'a1', at: Date.now() + 3_600_000, auth: 'vapid t=x.y.z, k=abc', body: 'AAAA' };
+  assert.equal((await tv.pedir(env, 'PUT', '/v1/reminders', enc({ v: 1, endpoint: 'https://evil.example/x', items: [] }))).status, 400);
+  assert.equal((await tv.pedir(env, 'PUT', '/v1/reminders', enc({ v: 1, endpoint: 'https://fcm.googleapis.com/fcm/send/abc', items: [item] }))).status, 201);
+  assert.equal(plano.items.length, 1);
+  const got = await tv.pedir(env, 'GET', '/v1/reminders');
+  assert.equal((await got.json()).count, 1);
+  env.REMINDERS_DISABLED = '1';
+  assert.equal((await tv.pedir(env, 'PUT', '/v1/reminders', enc({ v: 1, endpoint: 'https://fcm.googleapis.com/x', items: [] }))).status, 503);
+  // Desligado, apagar continua valendo (quem tira a TV do ar não fica com plano guardado).
+  assert.equal((await tv.pedir(env, 'DELETE', '/v1/reminders')).status, 200);
+  assert.equal(plano, null);
+});
