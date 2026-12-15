@@ -701,6 +701,8 @@
     <string name="idioma_original">ต้นฉบับพร้อมคำบรรยาย</string>
     <string name="idioma_dublado">พากย์</string>
     <string name="idioma_legendado">ซับไตเติล</string>
+    <string name="player_canal_favorito">รายการโปรด</string>
+    <string name="filmes_na_lista">ในรายการที่อยากดูของคุณ</string>
     <string name="idioma_dublado_curto">พากย์</string>
     <string name="idioma_versao_legendada">เวอร์ชันซับไตเติล</string>
     <string name="idioma_versao_dublada">เวอร์ชันพากย์</string>

@@ -625,6 +625,8 @@
     <string name="idioma_original">मूल भाषा सबटाइटल के साथ</string>
     <string name="idioma_dublado">डब</string>
     <string name="idioma_legendado">सबटाइटल वाली</string>
+    <string name="player_canal_favorito">पसंदीदा</string>
+    <string name="filmes_na_lista">आपकी देखने की सूची में</string>
     <string name="idioma_dublado_curto">डब</string>
     <string name="idioma_versao_legendada">सबटाइटल वाला वर्शन</string>
     <string name="idioma_versao_dublada">डब वर्शन</string>

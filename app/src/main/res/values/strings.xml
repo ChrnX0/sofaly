@@ -701,6 +701,8 @@
     <string name="idioma_original">Original with subtitles</string>
     <string name="idioma_dublado">Dubbed</string>
     <string name="idioma_legendado">Subtitled</string>
+    <string name="player_canal_favorito">favorite</string>
+    <string name="filmes_na_lista">on your watchlist</string>
     <string name="idioma_dublado_curto">Dubbed</string>
     <string name="idioma_versao_legendada">Subtitled version</string>
     <string name="idioma_versao_dublada">Dubbed version</string>

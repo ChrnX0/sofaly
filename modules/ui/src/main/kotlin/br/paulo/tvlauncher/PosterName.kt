@@ -11,9 +11,11 @@ import br.paulo.tvlauncher.resources.R
  */
 object PosterName {
     /** O selo "LEG"/"SUB" é lido por extenso ("Legendado"): a sigla solta não diz nada ao ouvido. */
-    fun of(nome: TextView, selo: TextView, etiqueta: TextView): String = listOfNotNull(
+    fun of(nome: TextView, selo: TextView, etiqueta: TextView, naLista: Boolean = false): String = listOfNotNull(
         nome.text.toString(),
         if (selo.visibility == View.VISIBLE) selo.context.getString(R.string.idioma_legendado) else null,
         etiqueta.text?.toString()?.takeIf { etiqueta.visibility == View.VISIBLE && it.isNotBlank() },
+        // A ★ do canto é só desenho: o leitor de tela diz "na sua lista" no lugar dela.
+        if (naLista) nome.context.getString(R.string.filmes_na_lista) else null,
     ).joinToString(", ")
 }

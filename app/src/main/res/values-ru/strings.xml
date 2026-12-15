@@ -625,6 +625,8 @@
     <string name="idioma_original">Оригинал с субтитрами</string>
     <string name="idioma_dublado">Дубляж</string>
     <string name="idioma_legendado">С субтитрами</string>
+    <string name="player_canal_favorito">избранное</string>
+    <string name="filmes_na_lista">в вашем списке к просмотру</string>
     <string name="idioma_dublado_curto">Дубляж</string>
     <string name="idioma_versao_legendada">Версия с субтитрами</string>
     <string name="idioma_versao_dublada">Дублированная версия</string>

@@ -701,6 +701,8 @@
     <string name="idioma_original">Origineel met ondertiteling</string>
     <string name="idioma_dublado">Nagesynchroniseerd</string>
     <string name="idioma_legendado">Ondertiteld</string>
+    <string name="player_canal_favorito">favoriet</string>
+    <string name="filmes_na_lista">op je kijklijst</string>
     <string name="idioma_dublado_curto">Nagesynchroniseerd</string>
     <string name="idioma_versao_legendada">Ondertitelde versie</string>
     <string name="idioma_versao_dublada">Nagesynchroniseerde versie</string>

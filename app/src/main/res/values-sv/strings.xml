@@ -701,6 +701,8 @@
     <string name="idioma_original">Original med undertexter</string>
     <string name="idioma_dublado">Dubbat</string>
     <string name="idioma_legendado">Textat</string>
+    <string name="player_canal_favorito">favorit</string>
+    <string name="filmes_na_lista">på din bevakningslista</string>
     <string name="idioma_dublado_curto">Dubbat</string>
     <string name="idioma_versao_legendada">Textad version</string>
     <string name="idioma_versao_dublada">Dubbad version</string>

@@ -625,6 +625,8 @@
     <string name="idioma_original">الأصلي مع ترجمة</string>
     <string name="idioma_dublado">مدبلج</string>
     <string name="idioma_legendado">مترجم</string>
+    <string name="player_canal_favorito">مفضّلة</string>
+    <string name="filmes_na_lista">في قائمة المشاهدة الخاصة بك</string>
     <string name="idioma_dublado_curto">مدبلج</string>
     <string name="idioma_versao_legendada">النسخة المترجمة</string>
     <string name="idioma_versao_dublada">النسخة المدبلجة</string>

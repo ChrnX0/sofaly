@@ -625,6 +625,8 @@
     <string name="idioma_original">Altyazılı orijinal</string>
     <string name="idioma_dublado">Dublaj</string>
     <string name="idioma_legendado">Altyazılı</string>
+    <string name="player_canal_favorito">favori</string>
+    <string name="filmes_na_lista">izleme listenizde</string>
     <string name="idioma_dublado_curto">Dublaj</string>
     <string name="idioma_versao_legendada">Altyazılı sürüm</string>
     <string name="idioma_versao_dublada">Dublajlı sürüm</string>

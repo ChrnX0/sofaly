@@ -704,6 +704,8 @@
     <string name="idioma_original">Original cu subtitrări</string>
     <string name="idioma_dublado">Dublat</string>
     <string name="idioma_legendado">Subtitrat</string>
+    <string name="player_canal_favorito">favorit</string>
+    <string name="filmes_na_lista">în lista ta de vizionare</string>
     <string name="idioma_dublado_curto">Dublat</string>
     <string name="idioma_versao_legendada">Versiune subtitrată</string>
     <string name="idioma_versao_dublada">Versiune dublată</string>

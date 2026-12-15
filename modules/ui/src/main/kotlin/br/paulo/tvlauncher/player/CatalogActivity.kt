@@ -495,6 +495,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         val estrela = TextView(this).apply {
             text = "★"; textSize = 18f; setTextColor(ambar); setPaddingRelative(dp(6), dp(1), dp(6), dp(2))
             background = vidro(Estilo.RAIO_PEQUENO)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO   // a ★ é lida no nome do pôster (PosterName)
         }
         moldura.addView(estrela, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.END).apply { setMargins(0, dp(5), dp(5), 0) })
         // 19/11/2026: o nome saiu de cima do pôster (repetia o título da arte e gastava 48 dp por fileira). Fica POR CIMA
@@ -545,7 +546,7 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
         PlayerLogos.carregar(this, capa, c.capa, lado = 360)
         // Nome do pôster para o leitor de tela: título, legendado e etiqueta. O nome escrito some quando o pôster
         // chega, e o item da grade ficava sem nome no nó (árvore de acessibilidade da Sala, 03/12/2026).
-        v.contentDescription = PosterName.of(c.nome, c.selo, c.etiqueta)
+        v.contentDescription = PosterName.of(c.nome, c.selo, c.etiqueta, naLista = interesse)
     }
 
     /** Vidro escuro dos selos do pôster e do aviso de carregando. */

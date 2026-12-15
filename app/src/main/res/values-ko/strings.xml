@@ -625,6 +625,8 @@
     <string name="idioma_original">원어(자막)</string>
     <string name="idioma_dublado">더빙</string>
     <string name="idioma_legendado">자막</string>
+    <string name="player_canal_favorito">즐겨찾기</string>
+    <string name="filmes_na_lista">시청 목록에 있음</string>
     <string name="idioma_dublado_curto">더빙</string>
     <string name="idioma_versao_legendada">자막 버전</string>
     <string name="idioma_versao_dublada">더빙 버전</string>

@@ -701,6 +701,8 @@
     <string name="idioma_original">Πρωτότυπο με υπότιτλους</string>
     <string name="idioma_dublado">Μεταγλωττισμένο</string>
     <string name="idioma_legendado">Με υπότιτλους</string>
+    <string name="player_canal_favorito">αγαπημένο</string>
+    <string name="filmes_na_lista">στη λίστα παρακολούθησής σας</string>
     <string name="idioma_dublado_curto">Μεταγλωττισμένο</string>
     <string name="idioma_versao_legendada">Έκδοση με υπότιτλους</string>
     <string name="idioma_versao_dublada">Μεταγλωττισμένη έκδοση</string>

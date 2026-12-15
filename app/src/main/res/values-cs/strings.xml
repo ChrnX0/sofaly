@@ -704,6 +704,8 @@
     <string name="idioma_original">Originál s titulky</string>
     <string name="idioma_dublado">Dabing</string>
     <string name="idioma_legendado">S titulky</string>
+    <string name="player_canal_favorito">oblíbený</string>
+    <string name="filmes_na_lista">na vašem seznamu k zhlédnutí</string>
     <string name="idioma_dublado_curto">Dabované</string>
     <string name="idioma_versao_legendada">Verze s titulky</string>
     <string name="idioma_versao_dublada">Dabovaná verze</string>

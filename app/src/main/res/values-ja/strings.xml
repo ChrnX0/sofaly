@@ -625,6 +625,8 @@
     <string name="idioma_original">字幕付きオリジナル</string>
     <string name="idioma_dublado">吹き替え</string>
     <string name="idioma_legendado">字幕</string>
+    <string name="player_canal_favorito">お気に入り</string>
+    <string name="filmes_na_lista">ウォッチリストに追加済み</string>
     <string name="idioma_dublado_curto">吹替</string>
     <string name="idioma_versao_legendada">字幕版</string>
     <string name="idioma_versao_dublada">吹き替え版</string>

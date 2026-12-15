@@ -625,6 +625,8 @@
     <string name="idioma_original">Oryginał z napisami</string>
     <string name="idioma_dublado">Dubbing</string>
     <string name="idioma_legendado">Z napisami</string>
+    <string name="player_canal_favorito">ulubiony</string>
+    <string name="filmes_na_lista">na Twojej liście do obejrzenia</string>
     <string name="idioma_dublado_curto">Dubbing</string>
     <string name="idioma_versao_legendada">Wersja z napisami</string>
     <string name="idioma_versao_dublada">Wersja z dubbingiem</string>
