@@ -38,4 +38,20 @@ class ConfigNaTvTest {
         assertTrue(Regex("""fun ConfigLauncherActivity\.casaNaTv\(\)[\s\S]{0,200}pedirPinParental""").containsMatchIn(caixas))
         assertTrue(Regex("""fun ConfigLauncherActivity\.roteadorNaTv\(\)[\s\S]{0,200}pedirPinParental""").containsMatchIn(caixas))
     }
+
+    /**
+     * definirEndereco grava com commit() e definirChave cifra no Keystore (binder) e grava com commit(): no OK da
+     * caixa isso rodava na thread da tela (revisão da Depuração, 15/12/2026). Cada chamada com valor tem que estar
+     * dentro de um trabalho.execute, como casaNaTv/timeNaTv já faziam.
+     */
+    @Test fun gravacoesDoRoteadorFicamForaDaThreadDaTela() {
+        for (f in listOf("roteadorEndereco", "roteadorChave")) {
+            val corpo = Regex("""fun ConfigLauncherActivity\.$f\(\)[\s\S]*?\n}""").find(caixas)?.value ?: error("sem $f")
+            val exec = corpo.indexOf("trabalho.execute")
+            assertTrue("$f sem trabalho.execute", exec >= 0)
+            for (m in Regex("""UnifiArmazem\.definir(Endereco|Chave)\(""").findAll(corpo)) {
+                assertTrue("$f: ${m.value} fora do trabalho.execute", m.range.first > exec)
+            }
+        }
+    }
 }

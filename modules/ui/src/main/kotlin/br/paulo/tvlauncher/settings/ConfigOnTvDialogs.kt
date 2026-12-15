@@ -132,12 +132,13 @@ private fun ConfigLauncherActivity.roteadorEndereco() {
         .setView(caixaDeCampos(end))
         .setPositiveButton("OK") { _, _ ->
             val e = Unifi.enderecoValido(end.text.toString())
-            if (e == null) aviso(getString(R.string.tvc_un_endereco_err))
-            else {
+            if (e == null) { aviso(getString(R.string.tvc_un_endereco_err)); caixaRoteador() }
+            else trabalho.execute {
+                // Gravar usa commit() (disco): fora da thread da tela, como casaNaTv/timeNaTv.
                 if (e != UnifiArmazem.endereco(this)) UnifiArmazem.definirEndereco(this, e)   // apaga chave e certificado, como no painel
                 UnifiCliente.limparCache()
+                ui.post { if (!isDestroyed) caixaRoteador() }
             }
-            caixaRoteador()
         }
         .setNegativeButton(getString(R.string.cl_cancelar)) { _, _ -> caixaRoteador() }
         .show()
@@ -153,13 +154,14 @@ private fun ConfigLauncherActivity.roteadorChave() {
         .setPositiveButton("OK") { _, _ ->
             val bruta = chave.text.toString()
             val valida = Unifi.chaveValida(bruta)
-            when {
-                bruta.isBlank() -> { UnifiArmazem.definirChave(this, null); UnifiCliente.limparCache() }
-                valida == null -> aviso(getString(R.string.tvc_un_chave_err))
-                !UnifiArmazem.definirChave(this, valida) -> aviso(getString(R.string.tvc_un_chave_err))
-                else -> UnifiCliente.limparCache()
+            if (!bruta.isBlank() && valida == null) { aviso(getString(R.string.tvc_un_chave_err)); caixaRoteador() }
+            else trabalho.execute {
+                // Cifrar no Keystore (binder) e gravar com commit() (disco): fora da thread da tela.
+                val ok = if (bruta.isBlank()) { UnifiArmazem.definirChave(this, null); true }
+                         else UnifiArmazem.definirChave(this, valida)
+                if (ok) UnifiCliente.limparCache()
+                ui.post { if (!isDestroyed) { if (!ok) aviso(getString(R.string.tvc_un_chave_err)); caixaRoteador() } }
             }
-            caixaRoteador()
         }
         .setNegativeButton(getString(R.string.cl_cancelar)) { _, _ -> caixaRoteador() }
         .show()
