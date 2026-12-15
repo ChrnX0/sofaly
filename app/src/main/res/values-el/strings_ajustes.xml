@@ -8,7 +8,6 @@
     <string name="qrd_fotos_det">Δείχνει κωδικό: το κινητό ανοίγει τον πίνακα κατευθείαν στη σελίδα φωτογραφιών</string>
     <string name="qrd_mural">Οικογενειακός πίνακας από το κινητό</string>
     <string name="qrd_mural_det">Λίστα αγορών και καρφιτσωμένες σημειώσεις</string>
-    <string name="qrd_cenas">Σκηνές από το κινητό</string>
     <string name="qrd_cenas_det">Δημιουργία και δοκιμή σκηνών στον πίνακα web</string>
     <string name="qrd_casa">Home Assistant από το κινητό</string>
     <string name="qrd_casa_det">Διεύθυνση και token του Home Assistant σας, στον πίνακα web</string>
@@ -37,7 +36,6 @@
     <string name="cfg2_aba_avancado">Για προχωρημένους</string>
     <string name="cfg2_aba_avancado_det">Δίκτυο, εργαλεία, εργοστασιακές εφαρμογές, άδειες και shell. Σπάνια χρειάζεται.</string>
     <string name="cfg2_sec_visitas">Επισκέπτες</string>
-    <string name="cfg2_sec_celular">Από το κινητό</string>
     <string name="cfg_no_celular">Ρύθμιση από το κινητό</string>
     <string name="extras_sec_direto_tv">Απευθείας στην τηλεόραση</string>
     <string name="cfg2_sec_ferramentas">Εργαλεία</string>

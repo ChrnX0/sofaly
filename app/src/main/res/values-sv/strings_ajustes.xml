@@ -8,7 +8,6 @@
     <string name="qrd_fotos_det">Visar en kod: telefonen öppnar panelen direkt på fotosidan</string>
     <string name="qrd_mural">Familjetavla från telefonen</string>
     <string name="qrd_mural_det">Inköpslista och fästa anteckningar</string>
-    <string name="qrd_cenas">Scener från telefonen</string>
     <string name="qrd_cenas_det">Skapa och testa scener i webbpanelen</string>
     <string name="qrd_casa">Home Assistant från telefonen</string>
     <string name="qrd_casa_det">Adress och token för din Home Assistant, i webbpanelen</string>
@@ -37,7 +36,6 @@
     <string name="cfg2_aba_avancado">Avancerat</string>
     <string name="cfg2_aba_avancado_det">Nätverk, verktyg, fabriksappar, behörigheter och skal. Behövs sällan.</string>
     <string name="cfg2_sec_visitas">Gäster</string>
-    <string name="cfg2_sec_celular">Från telefonen</string>
     <string name="cfg_no_celular">Ställ in på telefonen</string>
     <string name="extras_sec_direto_tv">Direkt på tv:n</string>
     <string name="cfg2_sec_ferramentas">Verktyg</string>

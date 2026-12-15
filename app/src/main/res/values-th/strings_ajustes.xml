@@ -8,7 +8,6 @@
     <string name="qrd_fotos_det">แสดงรหัส: โทรศัพท์จะเปิดแผงควบคุมที่หน้ารูปภาพโดยตรง</string>
     <string name="qrd_mural">กระดานครอบครัวจากโทรศัพท์</string>
     <string name="qrd_mural_det">รายการซื้อของและโน้ตที่ปักหมุด</string>
-    <string name="qrd_cenas">ฉากจากโทรศัพท์</string>
     <string name="qrd_cenas_det">สร้างและทดสอบฉากในแผงควบคุมเว็บ</string>
     <string name="qrd_casa">Home Assistant จากโทรศัพท์</string>
     <string name="qrd_casa_det">ที่อยู่และโทเค็นของ Home Assistant ในแผงควบคุมเว็บ</string>
@@ -37,7 +36,6 @@
     <string name="cfg2_aba_avancado">ขั้นสูง</string>
     <string name="cfg2_aba_avancado_det">เครือข่าย เครื่องมือ แอปจากโรงงาน สิทธิ์ และเชลล์ ไม่ค่อยจำเป็นต้องใช้</string>
     <string name="cfg2_sec_visitas">ผู้เยี่ยมชม</string>
-    <string name="cfg2_sec_celular">จากโทรศัพท์ของคุณ</string>
     <string name="cfg_no_celular">ตั้งค่าบนโทรศัพท์</string>
     <string name="extras_sec_direto_tv">ตั้งบนทีวีโดยตรง</string>
     <string name="cfg2_sec_ferramentas">เครื่องมือ</string>

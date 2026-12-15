@@ -6,7 +6,6 @@
     <string name="qrd_fotos_det">يعرض رمزًا: يفتح الهاتف اللوحة مباشرة على صفحة الصور</string>
     <string name="qrd_mural">لوحة العائلة من هاتفك</string>
     <string name="qrd_mural_det">قائمة التسوق والملاحظات المثبتة</string>
-    <string name="qrd_cenas">المشاهد من هاتفك</string>
     <string name="qrd_cenas_det">أنشئ المشاهد واختبرها في لوحة الويب</string>
     <string name="qrd_casa">Home Assistant من هاتفك</string>
     <string name="qrd_casa_det">عنوان Home Assistant الخاص بك ورمزه، في لوحة الويب</string>
@@ -33,7 +32,6 @@
     <string name="cfg2_aba_avancado">متقدم</string>
     <string name="cfg2_aba_avancado_det">الشبكة، الأدوات، تطبيقات المصنع، الأذونات والصدفة. نادرًا ما تحتاجها</string>
     <string name="cfg2_sec_visitas">الضيوف</string>
-    <string name="cfg2_sec_celular">من هاتفك</string>
     <string name="cfg_no_celular">الضبط من الهاتف</string>
     <string name="extras_sec_direto_tv">مباشرة على التلفزيون</string>
     <string name="cfg2_sec_ferramentas">الأدوات</string>

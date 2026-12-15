@@ -8,7 +8,6 @@
     <string name="qrd_fotos_det">Shows a code: the phone opens the panel straight on the photos page</string>
     <string name="qrd_mural">Family board from your phone</string>
     <string name="qrd_mural_det">Shopping list and pinned notes</string>
-    <string name="qrd_cenas">Scenes from your phone</string>
     <string name="qrd_cenas_det">Create and test scenes in the web panel</string>
     <string name="qrd_casa">Home Assistant from your phone</string>
     <string name="qrd_casa_det">Address and token of your Home Assistant, in the web panel</string>
@@ -37,7 +36,6 @@
     <string name="cfg2_aba_avancado">Advanced</string>
     <string name="cfg2_aba_avancado_det">Network, tools, factory apps, permissions and shell. Rarely needed.</string>
     <string name="cfg2_sec_visitas">Guests</string>
-    <string name="cfg2_sec_celular">From your phone</string>
     <string name="cfg_no_celular">Set up on phone</string>
     <string name="extras_sec_direto_tv">Right on the TV</string>
     <string name="cfg2_sec_ferramentas">Tools</string>

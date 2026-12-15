@@ -8,7 +8,6 @@
     <string name="qrd_fotos_det">Arată un cod: telefonul deschide panoul direct pe pagina de fotografii</string>
     <string name="qrd_mural">Panoul familiei de pe telefon</string>
     <string name="qrd_mural_det">Lista de cumpărături și notițe fixate</string>
-    <string name="qrd_cenas">Scene de pe telefon</string>
     <string name="qrd_cenas_det">Creați și testați scene în panoul web</string>
     <string name="qrd_casa">Home Assistant de pe telefon</string>
     <string name="qrd_casa_det">Adresa și tokenul Home Assistant-ului dvs., în panoul web</string>
@@ -37,7 +36,6 @@
     <string name="cfg2_aba_avancado">Avansat</string>
     <string name="cfg2_aba_avancado_det">Rețea, instrumente, aplicații de fabrică, permisiuni și shell. Rareori necesar.</string>
     <string name="cfg2_sec_visitas">Invitați</string>
-    <string name="cfg2_sec_celular">De pe telefon</string>
     <string name="cfg_no_celular">Setează pe telefon</string>
     <string name="extras_sec_direto_tv">Direct pe TV</string>
     <string name="cfg2_sec_ferramentas">Instrumente</string>
