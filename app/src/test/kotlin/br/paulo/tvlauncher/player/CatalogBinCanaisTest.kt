@@ -66,11 +66,13 @@ class CatalogBinCanaisTest {
         try {
             val arq = json(dir, "${m3u.id}.canais.json", PlayerDados.canaisParaJson(canais(20_000, xtream = false), m3u))
             CatalogBin.gravarCanais(arq, CatalogBin.marca(arq), PlayerDados.guardadosDeArray(org.json.JSONArray(arq.readText())))
-            fun pelaCopia() = PlayerDados.canaisDeGuardados(CatalogBin.lerCanais(arq)!!, m3u)
-            fun peloJson() = PlayerDados.canaisDeJson(arq.readText(), m3u)
+            // Compara só a parte que muda: ler a cópia × ler e converter o JSON. A regra comum
+            // (canaisDeGuardados) é igual nos dois caminhos e no PC do CI encobria a diferença (teste instável).
+            fun pelaCopia() = CatalogBin.lerCanais(arq)!!
+            fun peloJson() = PlayerDados.guardadosDeArray(org.json.JSONArray(arq.readText()))
             repeat(2) { peloJson(); pelaCopia() }   // aquece o JIT
-            val t0 = System.nanoTime(); peloJson(); val tJson = System.nanoTime() - t0
-            val t1 = System.nanoTime(); pelaCopia(); val tBin = System.nanoTime() - t1
+            fun melhor(f: () -> Any) = (1..5).minOf { val t = System.nanoTime(); f(); System.nanoTime() - t }
+            val tJson = melhor(::peloJson); val tBin = melhor(::pelaCopia)
             println("20.000 canais: JSON ${tJson / 1_000_000} ms, cópia ${tBin / 1_000_000} ms")
             assertTrue("cópia ${tBin / 1_000_000} ms não é mais rápida que o JSON ${tJson / 1_000_000} ms", tBin < tJson)
         } finally { dir.deleteRecursively() }
