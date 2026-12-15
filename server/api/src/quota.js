@@ -22,6 +22,7 @@ export const DAILY = {
   fleet: 4,            // pacote do dia da rede de Sofys (src/fleet.js; a TV manda 1x por dia)
   pairing: 20,         // códigos de pareamento pedidos/tentados (revisão 04/12/2026: cada chute criava um Durable Object)
   vault: 12,           // cópias/leituras/apagamentos do cofre de backup na nuvem (src/vault.js; a TV manda ~1x por dia)
+  reminders: 12,       // planos de lembretes enviados ao servidor (src/reminders.js; a TV manda ~1x por dia e quando muda um aviso)
   tester: 30,          // mensagens do grupo de testadores guardadas como relato, por testador (src/telegram.js)
 };
 export const NET_FACTOR = 10;
