@@ -8,7 +8,7 @@
     <string name="em_servidor_invalido">Esa dirección de servidor no es válida</string>
     <string name="em_conta_sumiu">Esa cuenta ya no existe</string>
     <string name="em_mesmo_endereco">Esa ya es la dirección actual</string>
-    <string name="em_aceite_termos">Acepta los términos de las listas en la tele antes de añadir</string>
+    <string name="em_aceite_termos">Acepta los términos de las listas en la TV antes de añadir</string>
     <string name="em_limite_contas">Ya tienes 8 cuentas. Borra una antes</string>
     <string name="em_cidade_invalida">Escribe un nombre de ciudad válido</string>
     <string name="em_cidade_nao_achada">Ciudad no encontrada</string>
