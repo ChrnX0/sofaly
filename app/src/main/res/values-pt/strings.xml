@@ -292,7 +292,7 @@
     <string name="som_rampa2">Sobe em 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (baixou %2$.0f MB em %3$.1f s)</string>
-    <string name="vel_falhou">Teste falhou (sem internet ou servidor fora do ar)</string>
+    <string name="vel_falhou">O teste de velocidade não terminou. Confira a internet e tente de novo.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  atual"</string>
@@ -407,7 +407,7 @@
     <string name="atu_nunca">ainda não verificou</string>
     <string name="atu_android9">precisa do Android 9 ou mais novo</string>
     <string name="atu_ocupado">já está verificando</string>
-    <string name="atu_erro">erro: %1$s %2$s</string>
+    <string name="atu_erro">Não deu para procurar atualizações: %1$s</string>
     <string name="atu_em_dia">em dia (instalada %1$d, última %2$d)</string>
     <string name="atu_sem_tag">O último Release não tem versão na tag</string>
     <string name="atu_sem_apk">Release %1$d sem o arquivo do app ou o código de verificação</string>
@@ -422,7 +422,8 @@
     <string name="atu_trocou">a versão mudou desde a última procura</string>
     <string name="atu_instalando">instalando %1$d (instalada %2$d)</string>
     <string name="atu_ok">atualizado</string>
-    <string name="atu_falhou">instalação falhou (%1$d): %2$s</string>
+    <string name="atu_falhou">A atualização não foi instalada (código %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">A versão %2$s falhou %1$d vezes na instalação, então o Sofaly espera uma mais nova.</string>
     <string name="atu_ruim">a versão %1$d caiu nesta TV logo depois de instalar: não instalo de novo</string>
     <string name="atu_segurada">a versão %1$d está segurada (deu problema em outras TVs): espero a próxima</string>
     <string name="atu_sem_espaco">sem espaço para instalar a %1$d: precisa de %2$s livres, tem %3$s</string>
@@ -715,7 +716,7 @@
     <string name="legenda_acertada">Legenda acertada pela fala · %1$s</string>
     <string name="legenda_pronta">Legenda pronta</string>
     <string name="legenda_nenhuma">Nenhuma legenda em português para este vídeo</string>
-    <string name="legenda_erro">Não consegui buscar a legenda</string>
+    <string name="legenda_erro">Não deu para buscar a legenda. Confira a internet e tente de novo.</string>
     <string name="legenda_invalida">O arquivo baixado não é uma legenda</string>
     <string name="legenda_sem_conta">Cadastre a chave do OpenSubtitles em Configurações › TV e filmes › Filmes e séries</string>
     <string name="legenda_escolher">Legendas para \"%1$s\"</string>

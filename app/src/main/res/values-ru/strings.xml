@@ -242,7 +242,7 @@
     <string name="som_rampa1">Нарастает за 1½ мин</string>
     <string name="som_rampa2">Нарастает за 2 мин</string>
     <string name="vel_resultado">Интернет: %1$.0f Мбит/с (%2$.0f МБ за %3$.1f с)</string>
-    <string name="vel_falhou">Проверка не удалась (нет интернета или сервер недоступен)</string>
+    <string name="vel_falhou">Тест скорости не завершился. Проверьте интернет и повторите попытку.</string>
     <string name="esc_atual">"  ·  текущее"</string>
     <string name="esc_botao">Кнопка %1$s открывает:</string>
     <string name="fd_nascer">восход %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">ещё не проверялось</string>
     <string name="atu_android9">требуется Android 9 или новее</string>
     <string name="atu_ocupado">проверка уже идёт</string>
-    <string name="atu_erro">ошибка: %1$s %2$s</string>
+    <string name="atu_erro">Не удалось проверить обновления: %1$s</string>
     <string name="atu_em_dia">актуально (установлена %1$d, последняя %2$d)</string>
     <string name="atu_sem_tag">В последнем выпуске нет версии в теге</string>
     <string name="atu_sem_apk">Release %1$d без файла приложения или кода проверки</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">версия изменилась после последней проверки</string>
     <string name="atu_instalando">установка %1$d (установлена %2$d)</string>
     <string name="atu_ok">обновлено</string>
-    <string name="atu_falhou">установка не удалась (%1$d): %2$s</string>
+    <string name="atu_falhou">Обновление не установлено (код %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Версия %2$s не установилась %1$d раз, поэтому Sofaly дождётся более новой.</string>
     <string name="atu_ruim">версия %1$d аварийно завершилась на этом ТВ сразу после установки: повторно ставиться не будет</string>
     <string name="atu_segurada">версия %1$d придержана (сбои на других ТВ): жду следующую</string>
     <string name="atu_sem_espaco">недостаточно места для установки %1$d: нужно %2$s свободно, есть %3$s</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">Субтитры подогнаны под речь · %1$s</string>
     <string name="legenda_pronta">Субтитры готовы</string>
     <string name="legenda_nenhuma">Для этого видео нет субтитров на языке ТВ</string>
-    <string name="legenda_erro">Не удалось найти субтитры</string>
+    <string name="legenda_erro">Не удалось найти субтитры. Проверьте интернет и повторите попытку.</string>
     <string name="legenda_invalida">Загруженный файл — не субтитры</string>
     <string name="legenda_sem_conta">Добавьте ключ OpenSubtitles в Настройки › ТВ и фильмы › Фильмы и сериалы</string>
     <string name="legenda_escolher">Субтитры для «%1$s»</string>

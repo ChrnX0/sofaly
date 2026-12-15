@@ -290,7 +290,7 @@
     <string name="som_rampa2">ดังขึ้นทีละน้อยใน 2 นาที</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">อินเทอร์เน็ต: %1$.0f Mbps (ดาวน์โหลด %2$.0f MB ใน %3$.1f วินาที)</string>
-    <string name="vel_falhou">ทดสอบไม่สำเร็จ (ไม่มีอินเทอร์เน็ตหรือเซิร์ฟเวอร์ล่ม)</string>
+    <string name="vel_falhou">การทดสอบความเร็วไม่เสร็จสิ้น ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  ปัจจุบัน"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">ยังไม่ได้ตรวจสอบ</string>
     <string name="atu_android9">ต้องใช้ Android 9 ขึ้นไป</string>
     <string name="atu_ocupado">กำลังตรวจสอบอยู่แล้ว</string>
-    <string name="atu_erro">ข้อผิดพลาด: %1$s %2$s</string>
+    <string name="atu_erro">ตรวจหาการอัปเดตไม่ได้: %1$s</string>
     <string name="atu_em_dia">เป็นเวอร์ชันล่าสุด (ติดตั้ง %1$d, ล่าสุด %2$d)</string>
     <string name="atu_sem_tag">Release ล่าสุดไม่มีเวอร์ชันในแท็ก</string>
     <string name="atu_sem_apk">Release %1$d ไม่มีไฟล์แอปหรือรหัสตรวจสอบ</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">เวอร์ชันเปลี่ยนไปตั้งแต่ตรวจครั้งล่าสุด</string>
     <string name="atu_instalando">กำลังติดตั้ง %1$d (ติดตั้งอยู่ %2$d)</string>
     <string name="atu_ok">อัปเดตแล้ว</string>
-    <string name="atu_falhou">ติดตั้งไม่สำเร็จ (%1$d): %2$s</string>
+    <string name="atu_falhou">ติดตั้งการอัปเดตไม่สำเร็จ (รหัส %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">เวอร์ชัน %2$s ติดตั้งไม่สำเร็จ %1$d ครั้ง Sofaly จึงจะรอเวอร์ชันที่ใหม่กว่า</string>
     <string name="atu_ruim">เวอร์ชัน %1$d ขัดข้องบนทีวีนี้ทันทีหลังติดตั้ง: จะไม่ติดตั้งอีก</string>
     <string name="atu_segurada">เวอร์ชัน %1$d ถูกระงับไว้ (มีปัญหาในทีวีเครื่องอื่น): รอเวอร์ชันถัดไป</string>
     <string name="atu_sem_espaco">พื้นที่ไม่พอสำหรับติดตั้ง %1$d: ต้องการว่าง %2$s มีอยู่ %3$s</string>
@@ -710,7 +711,7 @@
     <string name="legenda_acertada">คำบรรยายตรงกับเสียงพูดแล้ว · %1$s</string>
     <string name="legenda_pronta">คำบรรยายพร้อมแล้ว</string>
     <string name="legenda_nenhuma">ไม่มีคำบรรยายในภาษาของทีวีสำหรับวิดีโอนี้</string>
-    <string name="legenda_erro">ค้นหาคำบรรยายไม่ได้</string>
+    <string name="legenda_erro">ค้นหาคำบรรยายไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
     <string name="legenda_invalida">ไฟล์ที่ดาวน์โหลดไม่ใช่คำบรรยาย</string>
     <string name="legenda_sem_conta">เพิ่มคีย์ OpenSubtitles ของคุณใน การตั้งค่า › ทีวีและภาพยนตร์ › ภาพยนตร์และซีรีส์</string>
     <string name="legenda_escolher">คำบรรยายสำหรับ \"%1$s\"</string>

@@ -290,7 +290,7 @@
     <string name="som_rampa2">Wordt luider in 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (%2$.0f MB gedownload in %3$.1f s)</string>
-    <string name="vel_falhou">Test mislukt (geen internet of server onbereikbaar)</string>
+    <string name="vel_falhou">De snelheidstest is niet afgerond. Controleer het internet en probeer het opnieuw.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  huidig"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">nog niet gecontroleerd</string>
     <string name="atu_android9">vereist Android 9 of nieuwer</string>
     <string name="atu_ocupado">al bezig met controleren</string>
-    <string name="atu_erro">fout: %1$s %2$s</string>
+    <string name="atu_erro">Zoeken naar updates is niet gelukt: %1$s</string>
     <string name="atu_em_dia">bijgewerkt (geïnstalleerd %1$d, nieuwste %2$d)</string>
     <string name="atu_sem_tag">De laatste Release heeft geen versie in de tag</string>
     <string name="atu_sem_apk">Release %1$d zonder app-bestand of controlecode</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">de versie is veranderd sinds de laatste controle</string>
     <string name="atu_instalando">%1$d installeren (geïnstalleerd %2$d)</string>
     <string name="atu_ok">bijgewerkt</string>
-    <string name="atu_falhou">installatie mislukt (%1$d): %2$s</string>
+    <string name="atu_falhou">De update is niet geïnstalleerd (code %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versie %2$s kon %1$d keer niet worden geïnstalleerd, dus Sofaly wacht op een nieuwere.</string>
     <string name="atu_ruim">versie %1$d crashte op deze tv direct na de installatie: wordt niet opnieuw geïnstalleerd</string>
     <string name="atu_segurada">versie %1$d wordt tegengehouden (problemen op andere tv’s): ik wacht op de volgende</string>
     <string name="atu_sem_espaco">niet genoeg ruimte om %1$d te installeren: nodig %2$s vrij, beschikbaar %3$s</string>
@@ -710,7 +711,7 @@
     <string name="legenda_acertada">Ondertiteling afgestemd op de spraak · %1$s</string>
     <string name="legenda_pronta">Ondertiteling klaar</string>
     <string name="legenda_nenhuma">Geen ondertiteling in de taal van de tv voor deze video</string>
-    <string name="legenda_erro">Kon niet naar ondertiteling zoeken</string>
+    <string name="legenda_erro">Ondertitels zoeken is niet gelukt. Controleer het internet en probeer het opnieuw.</string>
     <string name="legenda_invalida">Het gedownloade bestand is geen ondertiteling</string>
     <string name="legenda_sem_conta">Voeg je OpenSubtitles-sleutel toe in Instellingen › Tv en films › Films en series</string>
     <string name="legenda_escolher">Ondertiteling voor \"%1$s\"</string>

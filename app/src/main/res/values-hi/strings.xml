@@ -242,7 +242,7 @@
     <string name="som_rampa1">1½ मिनट में बढ़ती है</string>
     <string name="som_rampa2">2 मिनट में बढ़ती है</string>
     <string name="vel_resultado">इंटरनेट: %1$.0f Mbps (%3$.1f s में %2$.0f MB डाउनलोड)</string>
-    <string name="vel_falhou">जाँच विफल (इंटरनेट नहीं या सर्वर बंद)</string>
+    <string name="vel_falhou">स्पीड टेस्ट पूरा नहीं हुआ। इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="esc_atual">"  ·  मौजूदा"</string>
     <string name="esc_botao">%1$s बटन खोलता है:</string>
     <string name="fd_nascer">सूर्योदय %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">अभी तक नहीं देखा</string>
     <string name="atu_android9">Android 9 या नया चाहिए</string>
     <string name="atu_ocupado">पहले से देखा जा रहा है</string>
-    <string name="atu_erro">त्रुटि: %1$s %2$s</string>
+    <string name="atu_erro">अपडेट नहीं खोजे जा सके: %1$s</string>
     <string name="atu_em_dia">अप-टू-डेट (इंस्टॉल %1$d, नवीनतम %2$d)</string>
     <string name="atu_sem_tag">नवीनतम रिलीज़ के टैग में संस्करण नहीं है</string>
     <string name="atu_sem_apk">Release %1$d बिना ऐप फ़ाइल या सत्यापन कोड के</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">पिछली जाँच के बाद वर्शन बदल गया</string>
     <string name="atu_instalando">%1$d इंस्टॉल हो रहा है (इंस्टॉल %2$d)</string>
     <string name="atu_ok">अपडेट हो गया</string>
-    <string name="atu_falhou">इंस्टॉल विफल (%1$d): %2$s</string>
+    <string name="atu_falhou">अपडेट इंस्टॉल नहीं हुआ (कोड %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">वर्शन %2$s %1$d बार इंस्टॉल नहीं हो सका, इसलिए Sofaly नए वर्शन का इंतज़ार करेगा।</string>
     <string name="atu_ruim">वर्शन %1$d इंस्टॉल के तुरंत बाद इस TV पर क्रैश हुआ: इसे फिर इंस्टॉल नहीं करेगा</string>
     <string name="atu_segurada">संस्करण %1$d रोका गया है (दूसरे टीवी पर दिक्कत आई): अगले का इंतज़ार</string>
     <string name="atu_sem_espaco">%1$d इंस्टॉल करने के लिए जगह कम है: %2$s खाली चाहिए, %3$s है</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">सबटाइटल आवाज़ से मिला दिए गए · %1$s</string>
     <string name="legenda_pronta">सबटाइटल तैयार</string>
     <string name="legenda_nenhuma">इस वीडियो के लिए TV की भाषा में सबटाइटल नहीं</string>
-    <string name="legenda_erro">सबटाइटल खोजे नहीं जा सके</string>
+    <string name="legenda_erro">सबटाइटल नहीं खोजे जा सके। इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="legenda_invalida">डाउनलोड की गई फ़ाइल सबटाइटल नहीं है</string>
     <string name="legenda_sem_conta">सेटिंग्स › TV और फ़िल्में › फ़िल्में और सीरीज़ में अपनी OpenSubtitles कुंजी जोड़ें</string>
     <string name="legenda_escolher">“%1$s” के सबटाइटल</string>

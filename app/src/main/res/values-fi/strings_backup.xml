@@ -13,7 +13,7 @@
     <string name="bkn_senha_curta">Salasanassa on oltava 12–128 merkkiä.</string>
     <string name="bkn_senha_diferente">Salasanat eivät täsmänneet.</string>
     <string name="bkn_senha_gravada">Salasana tallennettu. Säilytä se turvallisessa paikassa.</string>
-    <string name="bkn_senha_erro">Salasanan tallentaminen epäonnistui.</string>
+    <string name="bkn_senha_erro">Salasanan tallennus epäonnistui. Yritä uudelleen.</string>
     <string name="bkn_horario">Aika</string>
     <string name="bkn_extra">Lisäkopio</string>
     <string name="bkn_destino_tv">Vain TV</string>

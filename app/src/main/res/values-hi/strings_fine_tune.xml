@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">फ़ॉन्ट</string>
     <string name="fc_baixando">डाउनलोड हो रहा है…</string>
-    <string name="fc_falhou">डाउनलोड नहीं हुआ। इंटरनेट देखें</string>
+    <string name="fc_falhou">डाउनलोड नहीं हो सका। इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="ck_formato">समय का फ़ॉर्मैट</string>
     <string name="ck_auto">अपने-आप</string>
     <string name="ck_24">24 घंटे (15:40)</string>

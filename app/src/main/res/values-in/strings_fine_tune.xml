@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Huruf</string>
     <string name="fc_baixando">mengunduh…</string>
-    <string name="fc_falhou">Gagal mengunduh. Periksa internet</string>
+    <string name="fc_falhou">Tidak bisa mengunduh. Periksa internet dan coba lagi.</string>
     <string name="ck_formato">Format jam</string>
     <string name="ck_auto">Otomatis</string>
     <string name="ck_24">24 jam (15:40)</string>

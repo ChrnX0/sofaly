@@ -290,7 +290,7 @@
     <string name="som_rampa2">Stiger over 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbit/s (downloadede %2$.0f MB på %3$.1f s)</string>
-    <string name="vel_falhou">Testen mislykkedes (intet internet eller serveren nede)</string>
+    <string name="vel_falhou">Hastighedstesten blev ikke færdig. Tjek internettet, og prøv igen.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  aktuel"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">ikke tjekket endnu</string>
     <string name="atu_android9">kræver Android 9 eller nyere</string>
     <string name="atu_ocupado">tjekker allerede</string>
-    <string name="atu_erro">fejl: %1$s %2$s</string>
+    <string name="atu_erro">Kunne ikke søge efter opdateringer: %1$s</string>
     <string name="atu_em_dia">opdateret (installeret %1$d, seneste %2$d)</string>
     <string name="atu_sem_tag">Den seneste Release mangler version i tagget</string>
     <string name="atu_sem_apk">Release %1$d uden appfil eller kontrolkode</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">versionen er ændret siden sidste tjek</string>
     <string name="atu_instalando">installerer %1$d (installeret %2$d)</string>
     <string name="atu_ok">opdateret</string>
-    <string name="atu_falhou">installationen mislykkedes (%1$d): %2$s</string>
+    <string name="atu_falhou">Opdateringen blev ikke installeret (kode %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Version %2$s kunne ikke installeres %1$d gange, så Sofaly venter på en nyere.</string>
     <string name="atu_ruim">version %1$d gik ned på dette tv lige efter installationen: installeres ikke igen</string>
     <string name="atu_segurada">version %1$d er sat i bero (problemer på andre tv): venter på den næste</string>
     <string name="atu_sem_espaco">ikke nok plads til at installere %1$d: kræver %2$s ledig, har %3$s</string>
@@ -710,7 +711,7 @@
     <string name="legenda_acertada">Underteksterne tilpasset talen · %1$s</string>
     <string name="legenda_pronta">Underteksterne er klar</string>
     <string name="legenda_nenhuma">Ingen undertekster på tv\'ets sprog til denne video</string>
-    <string name="legenda_erro">Kunne ikke søge efter undertekster</string>
+    <string name="legenda_erro">Kunne ikke søge efter undertekster. Tjek internettet, og prøv igen.</string>
     <string name="legenda_invalida">Den downloadede fil er ikke en undertekst</string>
     <string name="legenda_sem_conta">Tilføj din OpenSubtitles-nøgle i Indstillinger › Tv og film › Film og serier</string>
     <string name="legenda_escolher">Undertekster til \"%1$s\"</string>

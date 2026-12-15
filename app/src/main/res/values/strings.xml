@@ -290,7 +290,7 @@
     <string name="som_rampa2">Rises over 2 min</string>
     <!-- Velocidade.kt -->
     <string name="vel_resultado">Internet: %1$.0f Mbps (downloaded %2$.0f MB in %3$.1f s)</string>
-    <string name="vel_falhou">Test failed (no internet or server down)</string>
+    <string name="vel_falhou">The speed test did not finish. Check the internet and try again.</string>
     <!-- Rede.kt -->
     <!-- EscolherAppActivity.kt -->
     <string name="esc_atual">"  ·  current"</string>
@@ -405,7 +405,7 @@
     <string name="atu_nunca">not checked yet</string>
     <string name="atu_android9">needs Android 9 or newer</string>
     <string name="atu_ocupado">already checking</string>
-    <string name="atu_erro">error: %1$s %2$s</string>
+    <string name="atu_erro">Could not check for updates: %1$s</string>
     <string name="atu_em_dia">up to date (installed %1$d, latest %2$d)</string>
     <string name="atu_sem_tag">The latest Release has no version in its tag</string>
     <string name="atu_sem_apk">Release %1$d has no app file or checksum</string>
@@ -420,7 +420,8 @@
     <string name="atu_trocou">the version changed since the last check</string>
     <string name="atu_instalando">installing %1$d (installed %2$d)</string>
     <string name="atu_ok">updated</string>
-    <string name="atu_falhou">install failed (%1$d): %2$s</string>
+    <string name="atu_falhou">The update did not install (code %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Version %2$s failed to install %1$d times, so Sofaly will wait for a newer one.</string>
     <string name="atu_ruim">version %1$d crashed on this TV right after installing: will not install it again</string>
     <string name="atu_segurada">version %1$d is on hold (it had problems on other TVs): waiting for the next one</string>
     <string name="atu_sem_espaco">not enough space to install %1$d: needs %2$s free, has %3$s</string>
@@ -710,7 +711,7 @@
     <string name="legenda_acertada">Subtitles matched to the speech · %1$s</string>
     <string name="legenda_pronta">Subtitles ready</string>
     <string name="legenda_nenhuma">No subtitles in the TV’s language for this video</string>
-    <string name="legenda_erro">Could not search for subtitles</string>
+    <string name="legenda_erro">Could not search for subtitles. Check the internet and try again.</string>
     <string name="legenda_invalida">The downloaded file is not a subtitle</string>
     <string name="legenda_sem_conta">Add your OpenSubtitles key in Settings › TV and movies › Movies and series</string>
     <string name="legenda_escolher">Subtitles for \"%1$s\"</string>

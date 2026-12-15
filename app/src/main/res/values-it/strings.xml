@@ -242,7 +242,7 @@
     <string name="som_rampa1">Sale in 1½ min</string>
     <string name="som_rampa2">Sale in 2 min</string>
     <string name="vel_resultado">Internet: %1$.0f Mbps (%2$.0f MB scaricati in %3$.1f s)</string>
-    <string name="vel_falhou">Test non riuscito (niente internet o server non disponibile)</string>
+    <string name="vel_falhou">Il test di velocità non è terminato. Controlla internet e riprova.</string>
     <string name="esc_atual">"  ·  attuale"</string>
     <string name="esc_botao">Il tasto %1$s apre:</string>
     <string name="fd_nascer">alba %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">non ancora controllato</string>
     <string name="atu_android9">richiede Android 9 o successivo</string>
     <string name="atu_ocupado">controllo già in corso</string>
-    <string name="atu_erro">errore: %1$s %2$s</string>
+    <string name="atu_erro">Impossibile cercare aggiornamenti: %1$s</string>
     <string name="atu_em_dia">aggiornato (installata %1$d, ultima %2$d)</string>
     <string name="atu_sem_tag">L’ultima release non ha la versione nel tag</string>
     <string name="atu_sem_apk">Release %1$d senza il file dell\'app o il codice di verifica</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">la versione è cambiata dall’ultimo controllo</string>
     <string name="atu_instalando">installazione di %1$d (installata %2$d)</string>
     <string name="atu_ok">aggiornato</string>
-    <string name="atu_falhou">installazione non riuscita (%1$d): %2$s</string>
+    <string name="atu_falhou">L\'aggiornamento non è stato installato (codice %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">La versione %2$s non si è installata per %1$d volte, quindi Sofaly aspetta una più recente.</string>
     <string name="atu_ruim">la versione %1$d si è bloccata su questa TV subito dopo l’installazione: non verrà reinstallata</string>
     <string name="atu_segurada">la versione %1$d è sospesa (problemi su altre TV): aspetto la prossima</string>
     <string name="atu_sem_espaco">spazio insufficiente per installare la %1$d: servono %2$s liberi, ci sono %3$s</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">Sottotitoli allineati al parlato · %1$s</string>
     <string name="legenda_pronta">Sottotitoli pronti</string>
     <string name="legenda_nenhuma">Nessun sottotitolo nella lingua della TV per questo video</string>
-    <string name="legenda_erro">Impossibile cercare i sottotitoli</string>
+    <string name="legenda_erro">Impossibile cercare i sottotitoli. Controlla internet e riprova.</string>
     <string name="legenda_invalida">Il file scaricato non è un sottotitolo</string>
     <string name="legenda_sem_conta">Aggiungi la tua chiave OpenSubtitles in Impostazioni › TV e film › Film e serie</string>
     <string name="legenda_escolher">Sottotitoli per «%1$s»</string>

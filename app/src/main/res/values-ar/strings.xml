@@ -242,7 +242,7 @@
     <string name="som_rampa1">يرتفع خلال دقيقة ونصف</string>
     <string name="som_rampa2">يرتفع خلال دقيقتين</string>
     <string name="vel_resultado">الإنترنت: %1$.0f ميغابت/ث (نزّل %2$.0f ميغابايت في %3$.1f ث)</string>
-    <string name="vel_falhou">فشل الاختبار (لا إنترنت أو الخادم متوقف)</string>
+    <string name="vel_falhou">لم يكتمل اختبار السرعة. تحقّق من الإنترنت وحاول مرة أخرى.</string>
     <string name="esc_atual">"  ·  الحالي"</string>
     <string name="esc_botao">زر %1$s يفتح:</string>
     <string name="fd_nascer">الشروق %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">لم يُفحص بعد</string>
     <string name="atu_android9">يحتاج Android 9 أو أحدث</string>
     <string name="atu_ocupado">جارٍ الفحص بالفعل</string>
-    <string name="atu_erro">خطأ: %1$s %2$s</string>
+    <string name="atu_erro">تعذّر البحث عن تحديثات: %1$s</string>
     <string name="atu_em_dia">محدّث (المثبّت %1$d، الأحدث %2$d)</string>
     <string name="atu_sem_tag">آخر إصدار لا يحمل رقم إصدار في الوسم</string>
     <string name="atu_sem_apk">Release %1$d بلا ملف التطبيق أو رمز التحقق</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">تغيّر الإصدار منذ آخر فحص</string>
     <string name="atu_instalando">جارٍ تثبيت %1$d (المثبّت %2$d)</string>
     <string name="atu_ok">محدّث</string>
-    <string name="atu_falhou">فشل التثبيت (%1$d): %2$s</string>
+    <string name="atu_falhou">لم يتم تثبيت التحديث (الرمز %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">فشل تثبيت الإصدار %2$s %1$d مرات، لذلك سينتظر Sofaly إصدارًا أحدث.</string>
     <string name="atu_ruim">الإصدار %1$d تعطّل على هذا التلفزيون بعد تثبيته مباشرة: لن يُثبّت مجددًا</string>
     <string name="atu_segurada">الإصدار %1$d موقوف (حدثت مشكلات في أجهزة تلفزيون أخرى): بانتظار الإصدار التالي</string>
     <string name="atu_sem_espaco">لا توجد مساحة كافية لتثبيت %1$d: يلزم %2$s فارغة، والمتاح %3$s</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">تمت مزامنة الترجمة مع الكلام · %1$s</string>
     <string name="legenda_pronta">الترجمة جاهزة</string>
     <string name="legenda_nenhuma">لا توجد ترجمة بلغة التلفزيون لهذا الفيديو</string>
-    <string name="legenda_erro">تعذّر البحث عن ترجمة</string>
+    <string name="legenda_erro">تعذّر البحث عن الترجمات. تحقّق من الإنترنت وحاول مرة أخرى.</string>
     <string name="legenda_invalida">الملف الذي نُزّل ليس ترجمة</string>
     <string name="legenda_sem_conta">أضف مفتاح OpenSubtitles في الإعدادات › التلفزيون والأفلام › أفلام ومسلسلات</string>
     <string name="legenda_escolher">ترجمة لـ\"%1$s\"</string>

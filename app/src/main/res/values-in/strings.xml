@@ -242,7 +242,7 @@
     <string name="som_rampa1">Naik dalam 1½ mnt</string>
     <string name="som_rampa2">Naik dalam 2 mnt</string>
     <string name="vel_resultado">Internet: %1$.0f Mbps (mengunduh %2$.0f MB dalam %3$.1f dtk)</string>
-    <string name="vel_falhou">Uji gagal (tanpa internet atau server mati)</string>
+    <string name="vel_falhou">Tes kecepatan tidak selesai. Periksa internet dan coba lagi.</string>
     <string name="esc_atual">"  ·  saat ini"</string>
     <string name="esc_botao">Tombol %1$s membuka:</string>
     <string name="fd_nascer">terbit %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">belum diperiksa</string>
     <string name="atu_android9">perlu Android 9 atau lebih baru</string>
     <string name="atu_ocupado">sedang memeriksa</string>
-    <string name="atu_erro">galat: %1$s %2$s</string>
+    <string name="atu_erro">Tidak bisa memeriksa pembaruan: %1$s</string>
     <string name="atu_em_dia">terbaru (terpasang %1$d, terbaru %2$d)</string>
     <string name="atu_sem_tag">Rilis terbaru tidak punya versi di tag-nya</string>
     <string name="atu_sem_apk">Release %1$d tanpa berkas aplikasi atau kode verifikasi</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">versi berubah sejak pemeriksaan terakhir</string>
     <string name="atu_instalando">memasang %1$d (terpasang %2$d)</string>
     <string name="atu_ok">diperbarui</string>
-    <string name="atu_falhou">pemasangan gagal (%1$d): %2$s</string>
+    <string name="atu_falhou">Pembaruan tidak terpasang (kode %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Versi %2$s gagal terpasang %1$d kali, jadi Sofaly menunggu versi yang lebih baru.</string>
     <string name="atu_ruim">versi %1$d crash di TV ini tepat setelah dipasang: tidak akan dipasang lagi</string>
     <string name="atu_segurada">versi %1$d ditahan (bermasalah di TV lain): menunggu versi berikutnya</string>
     <string name="atu_sem_espaco">ruang tidak cukup untuk memasang %1$d: perlu %2$s kosong, tersedia %3$s</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">Subtitle disesuaikan dengan ucapan · %1$s</string>
     <string name="legenda_pronta">Subtitle siap</string>
     <string name="legenda_nenhuma">Tidak ada subtitle dalam bahasa TV untuk video ini</string>
-    <string name="legenda_erro">Tidak bisa mencari subtitle</string>
+    <string name="legenda_erro">Tidak bisa mencari subtitel. Periksa internet dan coba lagi.</string>
     <string name="legenda_invalida">File yang diunduh bukan subtitle</string>
     <string name="legenda_sem_conta">Tambahkan kunci OpenSubtitles Anda di Setelan › TV dan film › Film dan serial</string>
     <string name="legenda_escolher">Subtitle untuk \"%1$s\"</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Czcionka</string>
     <string name="fc_baixando">pobieranie…</string>
-    <string name="fc_falhou">Nie udało się pobrać. Sprawdź internet</string>
+    <string name="fc_falhou">Nie udało się pobrać. Sprawdź internet i spróbuj ponownie.</string>
     <string name="ck_formato">Format godziny</string>
     <string name="ck_auto">Automatyczny</string>
     <string name="ck_24">24 h (15:40)</string>

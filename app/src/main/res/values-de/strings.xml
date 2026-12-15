@@ -242,7 +242,7 @@
     <string name="som_rampa1">Steigt über 1½ Min.</string>
     <string name="som_rampa2">Steigt über 2 Min.</string>
     <string name="vel_resultado">Internet: %1$.0f Mbit/s (%2$.0f MB in %3$.1f s geladen)</string>
-    <string name="vel_falhou">Test fehlgeschlagen (kein Internet oder Server ausgefallen)</string>
+    <string name="vel_falhou">Der Geschwindigkeitstest wurde nicht beendet. Prüfe das Internet und versuche es erneut.</string>
     <string name="esc_atual">"  ·  aktuell"</string>
     <string name="esc_botao">Die Taste %1$s öffnet:</string>
     <string name="fd_nascer">Sonnenaufgang %1$s</string>
@@ -348,7 +348,7 @@
     <string name="atu_nunca">noch nicht geprüft</string>
     <string name="atu_android9">benötigt Android 9 oder neuer</string>
     <string name="atu_ocupado">Prüfung läuft bereits</string>
-    <string name="atu_erro">Fehler: %1$s %2$s</string>
+    <string name="atu_erro">Suche nach Updates nicht möglich: %1$s</string>
     <string name="atu_em_dia">aktuell (installiert %1$d, neueste %2$d)</string>
     <string name="atu_sem_tag">Das neueste Release hat keine Version im Tag</string>
     <string name="atu_sem_apk">Release %1$d ohne App-Datei oder Prüfcode</string>
@@ -361,7 +361,8 @@
     <string name="atu_trocou">die Version hat sich seit der letzten Prüfung geändert</string>
     <string name="atu_instalando">%1$d wird installiert (installiert %2$d)</string>
     <string name="atu_ok">aktualisiert</string>
-    <string name="atu_falhou">Installation fehlgeschlagen (%1$d): %2$s</string>
+    <string name="atu_falhou">Das Update wurde nicht installiert (Code %1$d): %2$s</string>
+    <string name="atu_falhou_vezes">Version %2$s ließ sich %1$d-mal nicht installieren, deshalb wartet Sofaly auf eine neuere.</string>
     <string name="atu_ruim">Version %1$d ist auf diesem Fernseher direkt nach der Installation abgestürzt: wird nicht erneut installiert</string>
     <string name="atu_segurada">Version %1$d ist zurückgehalten (Probleme auf anderen Fernsehern): ich warte auf die nächste</string>
     <string name="atu_sem_espaco">nicht genug Speicher, um %1$d zu installieren: braucht %2$s frei, hat %3$s</string>
@@ -633,7 +634,7 @@
     <string name="legenda_acertada">Untertitel an die Sprache angepasst · %1$s</string>
     <string name="legenda_pronta">Untertitel bereit</string>
     <string name="legenda_nenhuma">Keine Untertitel in der Sprache des Fernsehers für dieses Video</string>
-    <string name="legenda_erro">Suche nach Untertiteln nicht möglich</string>
+    <string name="legenda_erro">Untertitel konnten nicht gesucht werden. Prüfe das Internet und versuche es erneut.</string>
     <string name="legenda_invalida">Die heruntergeladene Datei ist kein Untertitel</string>
     <string name="legenda_sem_conta">Trage deinen OpenSubtitles-Schlüssel unter Einstellungen › TV und Filme › Filme und Serien ein</string>
     <string name="legenda_escolher">Untertitel für \"%1$s\"</string>

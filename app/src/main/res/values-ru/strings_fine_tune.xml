@@ -2,7 +2,7 @@
 <resources>
     <string name="fc_titulo">Шрифт</string>
     <string name="fc_baixando">загрузка…</string>
-    <string name="fc_falhou">Не удалось скачать. Проверьте интернет</string>
+    <string name="fc_falhou">Не удалось скачать. Проверьте интернет и повторите попытку.</string>
     <string name="ck_formato">Формат времени</string>
     <string name="ck_auto">Автоматически</string>
     <string name="ck_24">24 ч (15:40)</string>
