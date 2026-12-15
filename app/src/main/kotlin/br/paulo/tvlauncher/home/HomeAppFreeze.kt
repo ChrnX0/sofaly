@@ -40,7 +40,7 @@ internal fun MainActivity.congelarTodos(p: String) {
         val risco = PainelApps.risco(this, p) ?: "sem informação"
         ui.post {
             if (isDestroyed) return@post
-            val fazer = {
+            val fazer: () -> Unit = {
                 mostrarAviso(getString(R.string.aa_freezing, nome))
                 Fundo.rodar("Congelar") {
                     val antes = runCatching { ObserverTv.beforeFreeze(this) }.getOrNull()
