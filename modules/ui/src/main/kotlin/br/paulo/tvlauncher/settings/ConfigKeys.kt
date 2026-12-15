@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.settings
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.ConfigLauncherActivity
+import br.paulo.tvlauncher.ConfigLauncherActivity.Companion.BUSCA
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Rtl
