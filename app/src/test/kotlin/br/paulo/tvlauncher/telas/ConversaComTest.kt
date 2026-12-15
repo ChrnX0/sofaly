@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * "Conversa com" nas Configurações (checklist 551; 04/12/2026), sem TV, na tela de verdade: nas abas que têm assuntos
- * ligados (Família, Casa, Acesso remoto, Avançado), cada atalho tem nome na tela e no leitor de tela ("Conversa com:
+ * ligados (Família, Acesso remoto, Avançado), cada atalho tem nome na tela e no leitor de tela ("Conversa com:
  * Visitas"), e o OK leva ao grupo dele: o cabeçalho do grupo está na aba aberta e o foco fica nela. Na Sala (v484947)
  * apareceu um atalho sem nome; o nome no nó do leitor veio depois (item 593).
  */
@@ -62,7 +62,8 @@ class ConversaComTest {
         PainelArmazem.definirPin(app, "135790")   // a Família só mostra os grupos com o PIN do painel definido
         val rotulo = app.getString(R.string.cfg_related_label)
         var vistos = 0
-        for (aba in listOf(2, 4, TvScreens.CONFIG_TAB_REMOTE, TvScreens.CONFIG_TAB_ADVANCED)) {
+        // A Casa (4) saiu em 15/12/2026: a seção "Pelo celular" virou linhas que abrem a tela da TV.
+        for (aba in listOf(2, TvScreens.CONFIG_TAB_REMOTE, TvScreens.CONFIG_TAB_ADVANCED)) {
             val c = abrir(aba)
             val bs = blocos(c.window.decorView, rotulo)
             assertTrue("aba $aba tem \"Conversa com\"", bs.isNotEmpty())

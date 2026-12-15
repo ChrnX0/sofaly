@@ -75,7 +75,9 @@ class CenasTelaFluxoTest {
         assertTrue("seção das prontas", todos.any { it.equals(app.getString(R.string.cpr_secao), ignoreCase = true) })
         val l = linhas(a)
         val dormir = app.getString(R.string.cpr_dormir)
-        assertEquals("as 3 prontas", setOf(dormir, app.getString(R.string.cpr_novela), app.getString(R.string.cpr_jogo)), l.keys)
+        // Desde 15/12/2026 a tela também tem "Criar cena…" e "Ajustar no celular" (TV primeiro, celular dentro).
+        assertEquals("as 3 prontas + criar + celular", setOf(dormir, app.getString(R.string.cpr_novela), app.getString(R.string.cpr_jogo),
+            app.getString(R.string.tvm_cena_criar), app.getString(R.string.cfg_no_celular)), l.keys)
         assertEquals("a primeira linha do controle", dormir, textos(a.window.decorView).first { it.isFocusable }.text.toString().substringBefore("\n"))
         assertTrue("diz o que faz", l.getValue(dormir).text.toString().contains(app.getString(R.string.cpr_dormir_det)))
 
