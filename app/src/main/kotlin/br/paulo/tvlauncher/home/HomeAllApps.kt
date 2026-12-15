@@ -32,7 +32,11 @@ internal fun MainActivity.abrirTodos() {
     }
     tela.visibility = View.VISIBLE
     tela.bringToFront()
-    if (todosEstado.dadosTodos != null) montarTodos(null)   // mostra já com o que sabia; os dados novos redesenham em seguida
+    if (todosEstado.dadosTodos != null) {
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        montarTodos(null)   // mostra já com o que sabia; os dados novos redesenham em seguida
+        android.util.Log.i("TvLauncher.Todos", "abrir: montar com o que sabia ${android.os.SystemClock.elapsedRealtime() - t0} ms")
+    }
     lerDadosTodos(null)
 }
 
@@ -56,15 +60,23 @@ internal fun MainActivity.trancarEscondidos() {
 }
 
 internal fun MainActivity.lerDadosTodos(foco: String?) {
+    // Tempo de cada parte no log (15/12/2026): na 1ª abertura a grade só aparece quando estes dados chegam, e não havia número.
+    val t0 = android.os.SystemClock.elapsedRealtime()
     Fundo.rodar("TodosApps") {
         val pm = packageManager
+        val t1 = android.os.SystemClock.elapsedRealtime()
         if (catsFicha == null) catsFicha = runCatching { AppShelf.sheetCategories(ComunidadeApps.fichasJuntas(this)) }.getOrDefault(emptyMap())
+        val t2 = android.os.SystemClock.elapsedRealtime()
         val sistema = instalados.filter { PainelApps.eSistema(this, it.pacote) }.map { it.pacote }.toSet()
+        val t3 = android.os.SystemClock.elapsedRealtime()
         val congelados = runCatching { appsCongelados(pm) }.getOrDefault(emptyList())
+        val t4 = android.os.SystemClock.elapsedRealtime()
         ui.post {
             if (isDestroyed) return@post
+            val t5 = android.os.SystemClock.elapsedRealtime()
             todosEstado.dadosTodos = DadosTodos(sistema, congelados)
             if (todosAbertos) montarTodos(foco ?: (currentFocus?.tag as? AllAppsScreen.Card)?.pkg)
+            android.util.Log.i("TvLauncher.Todos", "dados: espera ${t1 - t0}, fichas ${t2 - t1}, sistema ${t3 - t2}, congelados ${t4 - t3}, fila ${t5 - t4}, montar ${android.os.SystemClock.elapsedRealtime() - t5} ms (total ${android.os.SystemClock.elapsedRealtime() - t0})")
         }
     }
 }
