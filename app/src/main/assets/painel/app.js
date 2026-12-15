@@ -3594,6 +3594,9 @@ function desenharArquivos(r) {
   const lista = $('listaArquivos');
   lista.replaceChildren();
   $('espacoArquivos').textContent = `Livre na TV: ${tamanhoLegivel(r.livre)} de ${tamanhoLegivel(r.total)}`;
+  // Barra de espaço usado (v9): só a largura vai por propriedade CSS (a CSP não aceita style="" no HTML).
+  const usado = r.total > 0 ? Math.min(100, Math.max(0, Math.round((1 - r.livre / r.total) * 100))) : 0;
+  $('espacoArquivos').style.setProperty('--usado', usado + '%');
   mostrar($('statusArquivos'), !r.itens.length ? 'Pasta vazia.' : (r.cortado ? 'Pasta grande: mostrando os 2000 primeiros.' : ''));
   for (const it of r.itens) {
     const linha = document.createElement('div');
