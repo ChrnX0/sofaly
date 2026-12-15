@@ -5,6 +5,7 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.AppContext
+import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.family.Diario
 import java.io.File
@@ -137,7 +138,7 @@ object WakeTrace {
         val motivo = travou(a) ?: return
         Log.w(TAG, "acordar travado: $motivo")
         val agora = SystemClock.elapsedRealtime()
-        if (ultimoAviso != 0L && agora - ultimoAviso < AVISO_INTERVALO_MS) return
+        if (ultimoAviso != 0L && ClockAge.elapsed(ultimoAviso, agora) < AVISO_INTERVALO_MS) return
         ultimoAviso = agora
         val app = runCatching { AppContext.app }.getOrNull() ?: return
         Fundo.rodar("acordar-aviso") { runCatching { Diario.anotar(app, "tv", "Acordar travado", motivo) } }
