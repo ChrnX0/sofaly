@@ -22,14 +22,6 @@ object IlhaCanal {
     /** Quantos canais entram na busca (favoritos primeiro, depois os mais recentes): o guia em cache é por canal. */
     const val MAX_CANDIDATOS = 12
 
-    /**
-     * Releituras da saída depois que a HOME volta à frente (Revisão, v501551: a pílula não apareceu em ~1 min).
-     * O Android retoma a HOME ANTES do onStop do player (A.onPause, B.onResume, A.onStop), e o player grava a saída no
-     * onStop, em outro processo (":player"): a leitura do onResume chegava cedo e a próxima só vinha no tique de 60 s.
-     * Duas releituras curtas pegam a gravação sem vigiar o arquivo.
-     */
-    val RELEITURAS_MS = longArrayOf(1_500L, 4_000L)
-
     /** A saída marcada ainda vale e é do mesmo canal que a HOME conhece como último. */
     fun voltaValida(saidaId: String, saidaEm: Long, ultimoId: String, agora: Long): Boolean =
         saidaId.isNotEmpty() && saidaId == ultimoId && agora - saidaEm in 0..JANELA_VOLTA_MS

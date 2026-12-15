@@ -71,12 +71,4 @@ class IlhaCanalTest {
         val nova = IlhaCanal.chave("b", agora + 5 * min)
         assertEquals(setOf(recente, nova), IlhaCanal.dispensar(setOf(velha, recente, "lixo"), nova, agora))
     }
-    // Revisão v501551: a HOME volta antes do onStop do player gravar a saída; as releituras pegam a gravação
-    // em poucos segundos, sempre dentro da janela de volta (e não no tique de 60 s).
-    @Test fun releiturasCedoCrescentesEDentroDaJanela() {
-        val r = IlhaCanal.RELEITURAS_MS
-        assertTrue(r.isNotEmpty() && r[0] in 1..2_000L)
-        assertTrue(r.toList() == r.sorted())
-        assertTrue(r.all { it < IlhaCanal.JANELA_VOLTA_MS })
-    }
 }
