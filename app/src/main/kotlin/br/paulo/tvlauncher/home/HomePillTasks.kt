@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.MainActivity
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.atualizarAvisos
 import br.paulo.tvlauncher.atualizarPilulaAlarme
+import br.paulo.tvlauncher.atualizarPilulaVoltar
 import br.paulo.tvlauncher.image.Images
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.mostrarTocando
@@ -47,6 +48,15 @@ internal class HomePillTasks(private val a: MainActivity) {
     }
     val ouvinteTimer = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         a.ui.post { a.ui.removeCallbacks(timer); a.ui.post(timer) }
+    }
+
+    /** Releitura da pílula "Voltar para <canal>" logo depois da volta à HOME ([IlhaCanal.RELEITURAS_MS]). */
+    val voltar = Runnable { a.atualizarPilulaVoltar() }
+
+    /** Agenda as releituras; o onPause tira as que faltam (removeCallbacks com o mesmo Runnable). */
+    fun agendarVoltar() {
+        a.ui.removeCallbacks(voltar)
+        for (ms in IlhaCanal.RELEITURAS_MS) a.ui.postDelayed(voltar, ms)
     }
 
     // Context da aplicação (04/12/2026): o binder que o sistema guardar não segura a HOME.
