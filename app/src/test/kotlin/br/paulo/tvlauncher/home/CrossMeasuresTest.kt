@@ -1,57 +1,37 @@
 package br.paulo.tvlauncher.home
 
-import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.CodeSource
 import java.lang.reflect.Modifier
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * A HomeCruz (no :app) e o CrossMeasures (no :ui, para Ouvir, Alarmes, Todos os apps, o player de podcast e a coluna de
- * ajustes) guardam as mesmas medidas da cruz (refatoração G, 02/12/2026; pedido da Design 2: a HomeCruz fica intocada e
- * mudar uma medida de um lado só tem de reprovar). Lê os dois lados por reflexão: as const (campos estáticos) e os val
- * com get (métodos sem parâmetro), só os nomes em maiúsculas. Mesmos nomes, e mesmos valores em todo ritmo, com e sem alto
- * contraste.
+ * As medidas da cruz moram só no CrossMeasures (:ui). Até 14/12/2026 o companion da HomeCruz guardava uma cópia igual,
+ * de quando a HomeCruz ficava no :app, e este teste comparava os dois lados. A HomeCruz foi para o :ui em 02/12/2026, a
+ * cópia saiu e o teste agora garante que ela não volta: a HomeCruz não declara nenhuma medida em maiúsculas (nem em
+ * companion, nem estática), e o CrossMeasures continua com todas as que a HOME e as outras cruzes leem.
  */
 class CrossMeasuresTest {
-    private val ritmoAntes = CrossRhythm.atual
-    private val contrasteAntes = Estilo.altoContraste
-    @After fun volta() { CrossRhythm.atual = ritmoAntes; Estilo.altoContraste = contrasteAntes }
-
     private val nome = Regex("[A-Z][A-Z0-9_]*")
 
-    private fun medidas(constantes: Class<*>, getters: Class<*>, dono: Any): Map<String, Any?> {
-        val m = sortedMapOf<String, Any?>()
-        for (f in constantes.declaredFields) {
-            if (!Modifier.isStatic(f.modifiers) || !nome.matches(f.name) || f.name == "INSTANCE") continue
-            f.isAccessible = true
-            m[f.name] = f.get(null)
-        }
-        for (g in getters.declaredMethods) {
-            if (Modifier.isStatic(g.modifiers) || g.parameterCount != 0 || !g.name.startsWith("get")) continue
-            val n = g.name.removePrefix("get")
-            if (!nome.matches(n)) continue
-            g.isAccessible = true
-            m[n] = g.invoke(dono)
-        }
-        return m
+    @Test fun homeCruzNaoGuardaCopiaDasMedidas() {
+        assertTrue("HomeCruz não tem companion", HomeCruz::class.java.declaredClasses.none { it.simpleName == "Companion" })
+        val estaticas = HomeCruz::class.java.declaredFields
+            .filter { Modifier.isStatic(it.modifiers) && nome.matches(it.name) }.map { it.name }
+        assertEquals("medidas estáticas na HomeCruz", emptyList<String>(), estaticas)
+        val fonte = CodeSource.file("HomeCruz.kt").readText()
+        assertTrue("HomeCruz não declara companion", "companion object" !in fonte)
     }
 
-    private fun daHome() = medidas(HomeCruz::class.java, HomeCruz.Companion::class.java, HomeCruz.Companion)
-    private fun doUi() = medidas(CrossMeasures::class.java, CrossMeasures::class.java, CrossMeasures)
-
-    @Test fun mesmosNomes() {
-        val home = daHome().keys
-        assertTrue("a reflexão achou as medidas da HomeCruz (${home.size})", home.size >= 40 && "LINHA" in home && "SUB_LINHAS" in home)
-        assertEquals(home, doUi().keys)
-    }
-
-    @Test fun mesmosValoresEmTodoRitmo() {
-        for (r in CrossRhythm.entries) for (alto in listOf(false, true)) {
-            CrossRhythm.atual = r
-            Estilo.altoContraste = alto
-            assertEquals("ritmo $r, alto contraste $alto", daHome(), doUi())
-        }
+    @Test fun crossMeasuresTemTodasAsMedidas() {
+        val c = CrossMeasures::class.java
+        val nomes = (c.declaredFields.filter { Modifier.isStatic(it.modifiers) }.map { it.name } +
+            c.declaredMethods.filter { it.parameterCount == 0 && it.name.startsWith("get") }.map { it.name.removePrefix("get") })
+            .filter { nome.matches(it) && it != "INSTANCE" }.toSet()
+        for (n in listOf("LINHA", "COLUNA", "ICONE_L", "ICONE_A", "SUB_LINHAS", "TEXTO_MAX", "ALFA_COLUNA",
+            "REPETICAO_RAPIDA", "SOM_A_CADA", "MOVER_AVISO_MS", "NAO_ABRIU_MS", "COR_SUB"))
+            assertTrue("CrossMeasures.$n", n in nomes)
+        assertTrue("as 42 medidas (${nomes.size})", nomes.size >= 42)
     }
 }
