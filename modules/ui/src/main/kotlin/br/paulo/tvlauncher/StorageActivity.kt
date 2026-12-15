@@ -43,20 +43,33 @@ class StorageActivity : Activity() {
         val (raiz, col) = Estilo.telaLista(this, getString(R.string.st_titulo), getString(R.string.st_explica))
         coluna = col
         setContentView(raiz)
-        // "Carregando" com o foco enquanto lê o pendrive pelo shell (alguns segundos): na TV não existe tela sem foco,
-        // senão o controle "não anda" (a Sofy achou a tela sem foco de madrugada, #518).
+        // Na hora, o que se sabe sem o shell (memória da TV e o pen da última leitura); o "Carregando" fica com o foco
+        // enquanto o shell lê o resto: na TV não existe tela sem foco, senão o controle "não anda" (#518). Antes a tela
+        // ficava ~3 s só com "Carregando…" (Sala, 15/12/2026).
         linha(getString(R.string.pp_carregando)) {}.requestFocus()
-        recarregar()
+        recarregar(rapido = true)
     }
 
     private fun tam(b: Long) = Formatter.formatShortFileSize(this, b)
 
-    private fun recarregar() {
+    private fun recarregar(rapido: Boolean = false) {
         val app = applicationContext
         Fundo.rodar("Storage") {
+            // statfs + volumes do sistema (binder): fora da thread da tela, mas chega em milissegundos, bem antes do shell.
+            if (rapido) runCatching { StorageMode.rapido(app) }.getOrNull()?.let { r ->
+                runOnUiThread { if (!isDestroyed && estado == null) mostrarRapido(r) }
+            }
             val e = runCatching { StorageMode.ler(app) }.getOrNull()
             runOnUiThread { if (!isDestroyed) { estado = e; montar() } }
         }
+    }
+
+    /** Acima do "Carregando" (que segue com o foco): a memória da TV e o pen como estavam na última leitura. */
+    private fun mostrarRapido(r: StorageMode.Rapido) {
+        var i = 0
+        coluna.addView(Estilo.linhaTexto(this, getString(R.string.st_tv_livre, tam(r.livreTv), tam(r.totalTv))).apply { isFocusable = false },
+            i++, Estilo.lpLinha(this))
+        for ((tamanho, modo) in r.pens) coluna.addView(Estilo.secao(this, getString(R.string.st_pen, tam(tamanho), nomeModo(modo))), i++)
     }
 
     private fun linha(texto: String, ao: (() -> Unit)?): TextView {
