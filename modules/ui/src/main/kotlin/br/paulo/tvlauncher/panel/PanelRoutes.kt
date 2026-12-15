@@ -201,6 +201,11 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             if (req.metodo == "POST") corpoJson(req) else null, sessoes.elevada(token), ip)
             ?.let { return json(it.first, it.second) }
     }
+    if (req.caminho == "/api/today" || req.caminho == "/api/today/open") {   // 15/12/2026: "Hoje na TV" do celular (TodayOnTv.kt)
+        TodayOnTv.rotear(app, req.metodo, req.caminho.removePrefix("/api/today"),
+            if (req.metodo == "POST") corpoJson(req) else null, papel == PapeisPainel.Papel.CONVIDADO, ip)
+            ?.let { return json(it.first, it.second) }
+    }
     if (req.caminho == "/api/addons" || req.caminho.startsWith("/api/addons/")) {   // 16/11/2026: PainelAddons.kt
         PainelAddons.rotear(app, req.metodo, req.caminho.removePrefix("/api/addons"),
             if (req.metodo == "POST") corpoJson(req) else null, sessoes.elevada(token), ip)
