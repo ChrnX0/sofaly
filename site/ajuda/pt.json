@@ -78,7 +78,7 @@
   },
   "sistema": {
    "resumo": "Versões novas, o que mudou, diagnóstico",
-   "texto": "Configurações › Sistema:\n• Diagnosticar a TV: internet, DNS, VPN e por que um app parou, tudo de uma vez (ou “Ok Google, abrir Diagnóstico da TV”).\n• Procurar versão nova: o Sofaly confere sozinho e instala com a tela apagada; aqui você procura na hora.\n• O que mudou: as novidades da versão instalada.\n• Conferir na TV: um roteiro curto para conferir com o controle o que mudou.\n• O que é usado: telas e opções por uso, contadas só nesta TV.\n• Modo seguro: aparece só se uma versão nova caiu logo depois de instalar.\n\nA atualização do sistema Android fica para a madrugada (3h às 5h), para não cortar um filme. Só com o Sofaly como dono da TV.\n\nConfigurações › Sistema › Avançado tem a rede (DNS privado, teste de velocidade), Extras, os apps de fábrica escondidos, as permissões e o shell próprio. Raramente é preciso mexer lá.",
+   "texto": "Configurações › Sistema:\n• Diagnosticar a TV: internet, DNS, VPN e por que um app parou, tudo de uma vez (ou “Ok Google, abrir Diagnóstico da TV”).\n• Procurar versão nova: o Sofaly confere sozinho e instala com a tela apagada; aqui você procura na hora.\n• O que mudou: as novidades da versão instalada.\n• O que é usado: telas e opções por uso, contadas só nesta TV.\n• Modo seguro: aparece só se uma versão nova caiu logo depois de instalar.\n\nA atualização do sistema Android fica para a madrugada (3h às 5h), para não cortar um filme. Só com o Sofaly como dono da TV.\n\nConfigurações › Sistema › Avançado tem a rede (DNS privado, teste de velocidade), Extras, os apps de fábrica escondidos, as permissões e o shell próprio. Raramente é preciso mexer lá.",
    "titulo": "Atualizações e problemas"
   },
   "tv": {

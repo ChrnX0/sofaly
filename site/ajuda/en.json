@@ -78,7 +78,7 @@
   },
   "sistema": {
    "resumo": "New versions, what changed, diagnostics",
-   "texto": "Settings › System:\n• Diagnose the TV: internet, DNS, VPN and why an app stopped, all at once (or “Ok Google, open TV diagnostics”).\n• Check for a new version: Sofaly checks by itself and installs with the screen off; here you check right away.\n• What changed: what is new in the installed version.\n• Check on the TV: a short checklist to try what changed with the remote.\n• What gets used: screens and options by use, counted only on this TV.\n• Safe mode: appears only if a new version crashed right after installing.\n\nAndroid system updates wait for the early morning (3 to 5 am), so they don't interrupt a movie. Only when Sofaly is the TV's owner.\n\nSettings › System › Advanced has the network (Private DNS, speed test), Extras, hidden factory apps, permissions and Sofaly's own shell. You rarely need to touch it.",
+   "texto": "Settings › System:\n• Diagnose the TV: internet, DNS, VPN and why an app stopped, all at once (or “Ok Google, open TV diagnostics”).\n• Check for a new version: Sofaly checks by itself and installs with the screen off; here you check right away.\n• What changed: what is new in the installed version.\n• What gets used: screens and options by use, counted only on this TV.\n• Safe mode: appears only if a new version crashed right after installing.\n\nAndroid system updates wait for the early morning (3 to 5 am), so they don't interrupt a movie. Only when Sofaly is the TV's owner.\n\nSettings › System › Advanced has the network (Private DNS, speed test), Extras, hidden factory apps, permissions and Sofaly's own shell. You rarely need to touch it.",
    "titulo": "Updates and problems"
   },
   "tv": {

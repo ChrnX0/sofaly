@@ -46,7 +46,7 @@
 (async () => {
   const p = new URLSearchParams(location.search);
   const pedido = (p.get("l") || navigator.language || "en");
-  const idiomas = ["en", "pt", "pt-PT", "es", "de", "fr", "it", "ru", "pl", "tr", "ja", "zh", "ko", "hi", "id", "ar"];
+  const idiomas = ["en", "pt", "pt-PT", "es", "de", "fr", "it", "ru", "pl", "tr", "ja", "zh", "ko", "hi", "id", "ar", "cs", "da", "el", "fi", "hu", "nb", "nl", "ro", "sv", "th", "uk", "vi"];
   const curto = pedido.split("-")[0].toLowerCase();
   const l = idiomas.includes(pedido) ? pedido : (curto === "in" ? "id" : (idiomas.includes(curto) ? curto : "en"));
   document.documentElement.lang = l;

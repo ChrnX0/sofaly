@@ -12,7 +12,9 @@ SAIDA = os.path.join(RAIZ, "site/ajuda")
 # pasta values -> código do idioma no site (o mesmo que o launcher põe no link do QR: Locale.toLanguageTag curto)
 IDIOMAS = {"values": "en", "values-pt": "pt", "values-pt-rPT": "pt-PT", "values-es": "es", "values-de": "de",
            "values-fr": "fr", "values-it": "it", "values-ru": "ru", "values-pl": "pl", "values-tr": "tr", "values-ja": "ja",
-           "values-zh-rCN": "zh", "values-ko": "ko", "values-hi": "hi", "values-in": "id", "values-ar": "ar"}
+           "values-zh-rCN": "zh", "values-ko": "ko", "values-hi": "hi", "values-in": "id", "values-ar": "ar",
+           "values-cs": "cs", "values-da": "da", "values-el": "el", "values-fi": "fi", "values-hu": "hu", "values-nb": "nb",
+           "values-nl": "nl", "values-ro": "ro", "values-sv": "sv", "values-th": "th", "values-uk": "uk", "values-vi": "vi"}
 
 def limpar(t):
     """O texto como o Android mostra: tira as aspas de fora e os escapes \\n, \\', \\"."""
