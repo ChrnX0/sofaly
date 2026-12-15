@@ -253,7 +253,8 @@ class PlayerActivity : Activity() {
             aoGravacoes = { startActivity(android.content.Intent(this, GravacoesActivity::class.java)) },
             // 14/12/2026: a TV ao vivo oficial entra por aqui (uma linha na coluna da TV), não por um 2º card na HOME.
             // Na Play não existe a linha; no modo infantil a própria tela da lista se fecha.
-            aoVivoOficial = if (br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) ({ startActivity(android.content.Intent(this, LiveTvListActivity::class.java)) }) else null)
+            aoVivoOficial = if (br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) ({ startActivity(android.content.Intent(this, LiveTvListActivity::class.java)) }) else null,
+            infantil = { parental.infantil })
         raiz.addView(lista.raiz, FrameLayout.LayoutParams(-1, -1))
         grade = PlayerGradeView(this, aoAssistir = { c -> grade.fechar(); lista.fechar(); if (c.id != atual?.id) sintonizar(c) else mostrarInfo() },
             aoFechar = { grade.fechar(); if (lista.aberta) lista.voltarFoco() })

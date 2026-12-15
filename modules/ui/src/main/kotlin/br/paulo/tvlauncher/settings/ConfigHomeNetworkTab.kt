@@ -30,11 +30,13 @@ internal fun ConfigLauncherActivity.abaCasa(c: LinearLayout) {
     if (CasaHA.configurado(this)) c.addView(linha(getString(R.string.casa_titulo), getString(R.string.cfg2_casa_det), seta = true) {
         startActivity(Intent(this, CasaActivity::class.java))
     }, lp())
-    // Ideia 43: o que só se configura pelo painel web, com o QR que abre a página certa no celular.
+    // Paulo, 14/12/2026: nada do celular pode faltar na TV. Home Assistant e Meu time se ajustam aqui;
+    // dentro de cada caixa, "Ajustar no celular" abre o QR da mesma página do painel.
+    c.addView(linha(getString(R.string.tvc_casa_titulo), getString(R.string.tvc_casa_det), seta = true) { casaNaTv() }, lp())
+    c.addView(linha(getString(R.string.tvc_time_titulo), getString(R.string.qrd_time_det), seta = true) { timeNaTv() }, lp())
+    // Ideia 43: o que ainda só se configura pelo painel web, com o QR que abre a página certa no celular.
     secao(c, getString(R.string.cfg2_sec_celular))
     linhaQr(c, DestinoPainel.CENAS, R.string.qrd_cenas, R.string.qrd_cenas_det)
-    linhaQr(c, DestinoPainel.CASA, R.string.qrd_casa, R.string.qrd_casa_det)
-    linhaQr(c, DestinoPainel.TIME, R.string.qrd_time, R.string.qrd_time_det)
 }
 
 // VPN da casa (01/12/2026, HomeVpn): OK passa por "nenhuma" e cada app de VPN instalado (Rethink, WireGuard, o do
@@ -107,6 +109,6 @@ internal fun ConfigLauncherActivity.abaRede(c: LinearLayout) {
         }
     }
     c.addView(linhaVelocidade, lp())
-    linhaQr(c, DestinoPainel.ROTEADOR, R.string.qrd_roteador, R.string.qrd_roteador_det)
+    c.addView(linha(getString(R.string.tvc_roteador_titulo), getString(R.string.tvc_roteador_det), seta = true) { roteadorNaTv() }, lp())
     extrasDaAba(c, ExtrasAbas.Aba.REDE, comSecao = false)
 }

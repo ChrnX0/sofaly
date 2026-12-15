@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_det">عنوان ورمز Home Assistant الخاص بك</string>
+    <string name="tvc_endereco_dica">العنوان (مثل 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">رمز وصول طويل الأمد</string>
+    <string name="tvc_token_manter">الرمز (اتركه فارغًا للإبقاء على المحفوظ)</string>
+    <string name="tvc_salvo">تم الحفظ</string>
+    <string name="tvc_time_titulo">فريقي والتذكيرات</string>
+    <string name="tvc_time_dica">كلمات مفصولة بفواصل</string>
+    <string name="tvc_roteador_titulo">موجّه UniFi</string>
+    <string name="tvc_roteador_det">العنوان ومفتاح API وشهادة موجّه UniFi</string>
+    <string name="tvc_un_endereco">عنوان الموجّه</string>
+    <string name="tvc_un_endereco_dica">عنوان IP للموجّه، مثل 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">استخدم عنوان IP للموجّه في شبكة المنزل، مثل 192.168.1.1</string>
+    <string name="tvc_un_chave">مفتاح API</string>
+    <string name="tvc_un_chave_err">لا يبدو هذا مفتاح API من UniFi</string>
+    <string name="tvc_un_chave_vazia">مفتاح API (الفراغ يحذف المحفوظ)</string>
+    <string name="tvc_un_falta_endereco">حدّد عنوان الموجّه أولًا</string>
+    <string name="tvc_un_cert">شهادة الموجّه</string>
+    <string name="tvc_un_cert_confirmar">هل تثق بهذه الشهادة؟\n\nالبصمة: %1$s\nصادرة إلى: %2$s\nصالحة حتى: %3$s</string>
+    <string name="tvc_un_cert_falha">تعذّر الوصول إلى الموجّه على %1$s</string>
+    <string name="tvc_un_confiar">ثقة</string>
+    <string name="tvc_un_ligado">استخدام الموجّه</string>
+    <string name="tvc_un_aviso">التنبيه بالأجهزة الجديدة</string>
+    <string name="tvc_nao_definido">غير محدد</string>
+    <string name="tvc_confirmado">مؤكَّد</string>
+</resources>

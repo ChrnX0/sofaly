@@ -42,4 +42,20 @@ export const RESPOSTAS = {
     { id: 1, hora: 6, minuto: 30, horario: '06:30', dias: 0b0111110, som: 0, nome: 'Trabalho', ativo: true, bomDia: true, cena: '', proxima: AGORA + 3600000 },
     { id: 2, hora: 9, minuto: 0, horario: '09:00', dias: 0b1000001, som: 0, nome: '', ativo: false, bomDia: false, cena: '' },
   ], cenas: [], rampas: [90, 120] },
+  // Sofy (mascote): partes e movimentos no mesmo formato do SofyMotion.toJson (sofy.js carregar/desenhar leem exatamente estes campos).
+  // parts = ponto de giro [x, y] de cada parte; clip.tracks = [parte, início ms, duração ms, curva, [[t, rot, tx, ty, sx, sy]...]].
+  '/api/sofy': (() => {
+    const pose = (p) => [p, 0, 600, 'OUT', [[0, 0, 0, 0, 1, 1], [1, 4, 0, -2, 1, 1]]];
+    const clip = (olhos, boca, ant) => ({
+      length_ms: 1200, faces: [[0, olhos, boca]], antennas: ant,
+      tracks: ['BODY', 'ANTENNA_LEFT', 'ANTENNA_RIGHT', 'ARM_LEFT', 'ARM_RIGHT', 'FOOT_LEFT', 'FOOT_RIGHT'].map(pose),
+    });
+    return {
+      enabled: false, parts: { BODY: [60, 99], ANTENNA_LEFT: [60, 36], ANTENNA_RIGHT: [60, 36], ARM_LEFT: [14, 62],
+        ARM_RIGHT: [106, 62], FOOT_LEFT: [17, 99], FOOT_RIGHT: [103, 99] },
+      clips: { HAPPY: clip('^ ^', 'v', [36, 8, 84, 8, false]), SLEEPING: clip('- -', '', [40, 14, 80, 14, false]),
+        ATTENTIVE: clip('o o', '-', [34, 6, 86, 6, false]), WORRIED: clip('; ;', '~', [44, 16, 76, 16, false]),
+        SURPRISED: clip('O O', 'o', [30, 4, 90, 4, true]) },
+    };
+  })(),
 };

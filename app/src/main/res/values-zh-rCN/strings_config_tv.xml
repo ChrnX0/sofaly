@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_det">Home Assistant 的地址和令牌</string>
+    <string name="tvc_endereco_dica">地址（如 192.168.1.10:8123）</string>
+    <string name="tvc_token_dica">长期访问令牌</string>
+    <string name="tvc_token_manter">令牌（留空则保留已保存的）</string>
+    <string name="tvc_salvo">已保存</string>
+    <string name="tvc_time_titulo">我的球队和提醒</string>
+    <string name="tvc_time_dica">用逗号分隔的词</string>
+    <string name="tvc_roteador_titulo">UniFi 路由器</string>
+    <string name="tvc_roteador_det">UniFi 路由器的地址、API 密钥和证书</string>
+    <string name="tvc_un_endereco">路由器地址</string>
+    <string name="tvc_un_endereco_dica">路由器 IP，如 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">请使用路由器在家庭网络中的 IP，如 192.168.1.1</string>
+    <string name="tvc_un_chave">API 密钥</string>
+    <string name="tvc_un_chave_err">这看起来不像 UniFi API 密钥</string>
+    <string name="tvc_un_chave_vazia">API 密钥（留空则删除已保存的）</string>
+    <string name="tvc_un_falta_endereco">请先设置路由器地址</string>
+    <string name="tvc_un_cert">路由器证书</string>
+    <string name="tvc_un_cert_confirmar">信任此证书吗？\n\n指纹：%1$s\n颁发给：%2$s\n有效期至：%3$s</string>
+    <string name="tvc_un_cert_falha">无法连接 %1$s 上的路由器</string>
+    <string name="tvc_un_confiar">信任</string>
+    <string name="tvc_un_ligado">使用路由器</string>
+    <string name="tvc_un_aviso">提醒新设备</string>
+    <string name="tvc_nao_definido">未设置</string>
+    <string name="tvc_confirmado">已确认</string>
+</resources>

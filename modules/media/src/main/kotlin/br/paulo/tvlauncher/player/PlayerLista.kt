@@ -129,6 +129,13 @@ object PlayerLista {
     /** Posição do canal na lista (para a lista abrir já no canal que está passando), ou 0. */
     fun posicao(lista: List<Canal>, id: String?): Int = lista.indexOfFirst { it.id == id }.coerceAtLeast(0)
 
+    /**
+     * A linha "TV ao vivo oficial" aparece na coluna? Só se a versão tem o catálogo ([temAcao]: na Play não tem), fora do modo
+     * simples e fora do modo infantil: lá a tela da lista se fecha sozinha (as lives são de emissoras de notícia), então a linha
+     * seria um botão que não faz nada (caça 15/12/2026).
+     */
+    fun mostraAoVivoOficial(temAcao: Boolean, simples: Boolean, infantil: Boolean): Boolean = temAcao && !simples && !infantil
+
     // ---------------------------------------------------------------- arquivo (lista de ids em JSON)
 
     fun idsParaJson(ids: Collection<String>): String = JSONArray().apply { ids.forEach { put(it) } }.toString()

@@ -95,8 +95,11 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
             return
         }
         // Ideia 58: o que chegou pelo adb entra no diário da TV (só a ação; os extras podem ter texto pessoal).
-        if (this is ControleShizukuAdbReceiver && intent.action != ESTADO)
-            runCatching { Diario.anotar(ctx, "adb", intent.action.orEmpty().substringAfterLast('.'), "") }
+        if (this is ControleShizukuAdbReceiver && intent.action != ESTADO) {
+            // O diário é só registro: se falhar, a ação segue, mas a falha fica escrita (antes o runCatching a engolia).
+            try { Diario.anotar(ctx, "adb", intent.action.orEmpty().substringAfterLast('.'), "") }
+            catch (e: Exception) { ServidorShizuku.anotar(ctx, "[controle] diário não gravou ${intent.action}: ${e::class.java.simpleName}") }
+        }
         when (intent.action) {
             INICIAR -> {
                 ligar(ctx)
@@ -135,7 +138,9 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
                         Fundo.rodar {
                             try {
                                 definirPinDoPainel(ctx, pin)
-                                Thread.sleep(500)   // a porta abre numa thread à parte
+                                // A porta abre numa thread à parte: espera ELA ficar pronta (até 3 s), em vez de um sleep fixo
+                                // que lia "ligado" cedo demais num aparelho lento e perdia tempo num rápido.
+                                AcoesControle.esperar(3_000, 50, System::currentTimeMillis, Thread::sleep) { PainelWeb.ligado() }
                                 pendente.resultData = "ok ligado=${PainelWeb.ligado()} endereco=${PainelWeb.endereco()}"
                             } finally { pendente.finish() }
                         }
@@ -158,12 +163,12 @@ open class ControleShizukuReceiver : BroadcastReceiver() {
             }
             // Só chega pelo receiver do adb (o filtro de ROTULOS está só nele): o painel do PC pergunta o nome real
             // dos apps, que o adb não sabe dizer. Resposta: JSON {pacote: nome}.
-            ROTULOS -> resultData = try {
+            // Falha NÃO vira "{}" (que parece "nenhum app"): devolve "erro em ROTULOS: ..." e escreve no registro; o painel
+            // do PC não consegue ler isso como JSON e usa os nomes derivados do pacote, como com um launcher antigo.
+            ROTULOS -> resultData = AcoesControle.rotulosJson({
                 val pm = ctx.packageManager
-                org.json.JSONObject().apply {
-                    for (ai in pm.getInstalledApplications(0)) put(ai.packageName, pm.getApplicationLabel(ai).toString())
-                }.toString()
-            } catch (e: Exception) { "{}" }
+                pm.getInstalledApplications(0).associate { it.packageName to pm.getApplicationLabel(it).toString() }
+            }) { ServidorShizuku.anotar(ctx, "[controle] ROTULOS falhou: ${it::class.java.simpleName}") }
             // Só pelo adb (filtro só no receiver DUMP): ocultar/reexibir um app pelo Device Owner, para testar e desfazer
             // sem rebuild. Ex.: am broadcast -a br.paulo.tvlauncher.OCULTAR --es pacote <pkg> --ez oculto false
             //   -n br.paulo.tvlauncher/.ControleShizukuAdbReceiver
@@ -356,6 +361,24 @@ object AcoesControle {
     val DOS_APPS = setOf(ControleShizukuReceiver.INICIAR, ControleShizukuReceiver.PARAR, ControleShizukuReceiver.ESTADO)
 
     fun permitida(acao: String?, viaAdb: Boolean): Boolean = viaAdb || acao in DOS_APPS
+
+    /** ROTULOS: o JSON {pacote: nome}, ou "erro em ROTULOS: <exceção>" (avisando [aoFalhar]); nunca "{}" para uma falha. */
+    fun rotulosJson(listar: () -> Map<String, String>, aoFalhar: (Throwable) -> Unit): String = try {
+        org.json.JSONObject(listar()).toString()
+    } catch (e: Exception) {
+        aoFalhar(e)
+        "erro em ROTULOS: ${e::class.java.simpleName}"
+    }
+
+    /** Espera [pronto] ficar verdadeiro, olhando a cada [passoMs], até [maxMs]. Devolve o último valor (falso = estourou). */
+    fun esperar(maxMs: Long, passoMs: Long, agora: () -> Long, dormir: (Long) -> Unit, pronto: () -> Boolean): Boolean {
+        val fim = agora() + maxMs
+        while (true) {
+            if (pronto()) return true
+            if (agora() >= fim) return false
+            dormir(passoMs)
+        }
+    }
 }
 
 /** O mesmo controle, para o adb (permission=DUMP no manifest). */

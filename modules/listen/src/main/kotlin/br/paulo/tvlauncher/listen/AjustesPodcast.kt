@@ -51,9 +51,10 @@ object AjustesPodcast {
         return runCatching {
             val o = JSONObject(t)
             Ajuste(
-                if (o.has("v")) o.getDouble("v").toFloat().takeIf { it in 0.5f..3f } else null,
-                if (o.has("voz")) o.getBoolean("voz") else null,
-                if (o.has("sil")) o.getBoolean("sil") else null,
+                // "v": null (ou lixo) só tira a velocidade própria; não pode derrubar voz, silêncio, abertura e fim
+                o.optDouble("v", Double.NaN).toFloat().takeIf { !o.isNull("v") && it in 0.5f..3f },
+                if (o.isNull("voz")) null else o.optBoolean("voz"),
+                if (o.isNull("sil")) null else o.optBoolean("sil"),
                 o.optInt("ab", 0).coerceIn(0, 600),
                 o.optInt("fim", 0).coerceIn(0, 600),
             ).takeUnless { it.vazio }

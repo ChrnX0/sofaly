@@ -1,8 +1,11 @@
 package main
 
 import (
+	"errors"
 	"net"
 	"testing"
+
+	"tailscale.com/ipn/ipnstate"
 )
 
 type connFalsa struct {
@@ -24,5 +27,28 @@ func TestLinhaOrigem(t *testing.T) {
 	// Origem que não é IP:porta: nada é escrito (o túnel não repassa sem origem).
 	if got := linhaOrigem(connFalsa{de: &net.UnixAddr{Name: "x", Net: "unix"}}, "192.168.1.50:8080"); got != "" {
 		t.Fatalf("unix: %q", got)
+	}
+}
+
+func TestNomeDoHost(t *testing.T) {
+	ok := &ipnstate.Status{Self: &ipnstate.PeerStatus{DNSName: "sofaly-sala.tail1234.ts.net."}}
+	if got, err := nomeDoHost(ok, nil); err != nil || got != "sofaly-sala.tail1234.ts.net" {
+		t.Fatalf("nome válido: %q, %v", got, err)
+	}
+	// Cada um destes já saía como "NOME " vazio; agora tem de ser falha.
+	casos := map[string]struct {
+		st  *ipnstate.Status
+		err error
+	}{
+		"erro do Tailscale": {ok, errors.New("socket fechado")},
+		"estado nulo":       {nil, nil},
+		"sem o próprio nó":  {&ipnstate.Status{}, nil},
+		"nome ainda vazio":  {&ipnstate.Status{Self: &ipnstate.PeerStatus{DNSName: ""}}, nil},
+		"só o ponto final":  {&ipnstate.Status{Self: &ipnstate.PeerStatus{DNSName: "."}}, nil},
+	}
+	for nome, c := range casos {
+		if got, err := nomeDoHost(c.st, c.err); err == nil || got != "" {
+			t.Errorf("%s: esperava falha, veio %q, %v", nome, got, err)
+		}
 	}
 }

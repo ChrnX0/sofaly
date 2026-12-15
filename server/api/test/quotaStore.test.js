@@ -60,3 +60,16 @@ test('o limite e o anti-replay seguem iguais', async () => {
   for (let i = 0; i < 3; i++) assert.equal(await o.q.take('report', 3, 5), true);
   assert.equal(await o.q.take('report', 3, 5), false);
 });
+
+test('o runtime chama alarm({retryCount, isRetry}): o objeto não vira relógio (NaN) e a faxina roda', async () => {
+  const o = objeto();
+  const agora = Math.floor(Date.now() / 1000) - 10_000; // assinatura já vencida
+  await o.q.once('h1', agora, agora);
+  await o.q.alarm({ retryCount: 0, isRetry: false });
+  assert.equal(o.apagou(), 1);
+  const a = objeto();
+  await a.q.take('pairing', 20, Math.floor(Date.now() / 86_400_000));
+  await a.q.alarm({ retryCount: 1, isRetry: true });   // dentro do dia: não apaga e reagenda em número real
+  assert.equal(a.apagou(), 0);
+  assert.ok(Number.isFinite(a.alarme()));
+});
