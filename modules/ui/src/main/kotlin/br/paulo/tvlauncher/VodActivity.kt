@@ -275,7 +275,12 @@ class VodActivity : Activity() {
     internal var tentativas = 0
     // O vídeo já tocou (1º STATE_READY): daí em diante um 404 é de um pedaço do HLS e merece as tentativas
     // (PlaybackFailure, VodLoadPolicy, que lê isto na thread de carga do Media3).
-    @Volatile internal var jaTocou = false
+    // Fica num AtomicBoolean à parte (15/12/2026, TelasComDadosSoltaTest): a VodLoadPolicy vai para o Loader do Media3,
+    // cujo ReleaseTask sobrevive à tela até a leitura de rede expirar; um lambda lendo o campo da tela prendia a VodActivity.
+    internal val tocouSinal = java.util.concurrent.atomic.AtomicBoolean(false)
+    internal var jaTocou: Boolean
+        get() = tocouSinal.get()
+        set(v) = tocouSinal.set(v)
     // Pendrive, pasta da rede, FTP, WebDAV (PlaybackFailure.localSource): a caixa de falha não fala de provedor nem de conta.
     internal var fonteLocal = false
     internal var tamLegendaSp = FimDoVideo.LEGENDA_PADRAO   // ideia 21
@@ -471,7 +476,8 @@ class VodActivity : Activity() {
         val dados = PlayerEngine.data(this, headers = cabecalhos,
             destinoAceito = if (intent.getBooleanExtra(EXTRA_DE_ADDON, false)) AddonsProtocolo::urlDeMidiaPermitida else null)
         // 404/410 antes de tocar, 401 e 512 não são pedidos de novo pelo Media3 (VodLoadPolicy): a caixa vem na hora.
-        val fontes = FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(VodLoadPolicy { jaTocou })
+        val sinal = tocouSinal   // só o sinal vai para o Media3, nunca a tela (ver tocouSinal)
+        val fontes = FontesPlayer.fabrica(dados).setLoadErrorHandlingPolicy(VodLoadPolicy { sinal.get() })
         val sel = SegundaLegenda.Seletor(this, segunda).also { seletor = it }
         val saida2 = androidx.media3.exoplayer.text.TextOutput { cg -> mostrarSegunda(cg) }
         val p = PlayerEngine.build(this, EfeitosSom.fabrica(this, assAjustes, segunda to saida2)) {
