@@ -1828,7 +1828,7 @@ html[data-contraste="alto"] svg.i { color: currentColor !important; }
 
 /* v15 · Mais opções (paridade com a TV): porquê = a TV tem ajustes raros da cruz que o painel não mostrava; para quê = achar
    tudo sem mais um item no menu (Hick); como = os raros ficam recolhidos num <details> dentro do cartão que já existe. */
-.mais-opcoes { margin-top: 8px; }
+.mais-opcoes { margin-top: 16px; }   /* 8 px colava o "Mais opções" no botão de cima (Família, 15/12/2026); 16 px = o respiro dos outros blocos do cartão */
 .mais-opcoes > summary { min-height: 44px; display: flex; align-items: center; margin-top: 0; font-size: 15px; }
 .mais-opcoes[open] > summary { color: var(--texto); }
 
