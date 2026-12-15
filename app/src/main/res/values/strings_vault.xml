@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Cloud vault</string>
+    <string name="vlt_explica">An encrypted copy of this TV\'s settings, kept for 90 days. Off by default. Only the already-encrypted file leaves the TV; the password never does.</string>
+    <string name="vlt_ligado">on</string>
+    <string name="vlt_desligado">off</string>
+    <string name="vlt_enviar">Send a copy now</string>
+    <string name="vlt_restaurar">Restore from the cloud</string>
+    <string name="vlt_apagar">Delete the cloud copy</string>
+    <string name="vlt_copia">Copy in the cloud</string>
+    <string name="vlt_copia_nenhuma">none</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Turn the cloud vault on first.</string>
+    <string name="vlt_enviado">Copy sent to the cloud.</string>
+    <string name="vlt_vazio">There is no copy in the cloud.</string>
+    <string name="vlt_apagar_pergunta">Delete the copy stored in the cloud? This TV is not changed.</string>
+    <string name="vlt_apagado">Cloud copy deleted.</string>
+    <string name="vlt_apagar_ok">Delete</string>
+    <string name="vlt_erro_grande">The backup is over 1 MB, the cloud limit.</string>
+    <string name="vlt_erro_limite">Daily limit reached. Try again tomorrow.</string>
+    <string name="vlt_erro_indisp">The cloud vault is unavailable right now.</string>
+    <string name="vlt_erro_rede">No connection to the Sofaly server.</string>
+    <string name="vlt_erro_recusado">The server refused the request.</string>
+</resources>

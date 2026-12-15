@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Coffre dans le cloud</string>
+    <string name="vlt_explica">Une copie chiffrée des réglages de cette TV, conservée 90 jours. Désactivé par défaut. Seul le fichier déjà chiffré quitte la TV ; le mot de passe ne la quitte jamais.</string>
+    <string name="vlt_ligado">activé</string>
+    <string name="vlt_desligado">désactivé</string>
+    <string name="vlt_enviar">Envoyer une copie maintenant</string>
+    <string name="vlt_restaurar">Restaurer depuis le cloud</string>
+    <string name="vlt_apagar">Supprimer la copie du cloud</string>
+    <string name="vlt_copia">Copie dans le cloud</string>
+    <string name="vlt_copia_nenhuma">aucune</string>
+    <string name="vlt_copia_tem">%1$d Ko · %2$s</string>
+    <string name="vlt_ligue_antes">Activez d\'abord le coffre dans le cloud.</string>
+    <string name="vlt_enviado">Copie envoyée dans le cloud.</string>
+    <string name="vlt_vazio">Il n\'y a aucune copie dans le cloud.</string>
+    <string name="vlt_apagar_pergunta">Supprimer la copie stockée dans le cloud ? Cette TV ne change pas.</string>
+    <string name="vlt_apagado">Copie du cloud supprimée.</string>
+    <string name="vlt_apagar_ok">Supprimer</string>
+    <string name="vlt_erro_grande">La sauvegarde dépasse 1 Mo, la limite du cloud.</string>
+    <string name="vlt_erro_limite">Limite du jour atteinte. Réessayez demain.</string>
+    <string name="vlt_erro_indisp">Le coffre dans le cloud est indisponible pour le moment.</string>
+    <string name="vlt_erro_rede">Pas de connexion au serveur Sofaly.</string>
+    <string name="vlt_erro_recusado">Le serveur a refusé la requête.</string>
+</resources>

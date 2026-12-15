@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Molnvalv</string>
+    <string name="vlt_explica">En krypterad kopia av den här TV:ns inställningar, sparad i 90 dagar. Av som standard. Bara den redan krypterade filen lämnar TV:n; lösenordet aldrig.</string>
+    <string name="vlt_ligado">på</string>
+    <string name="vlt_desligado">av</string>
+    <string name="vlt_enviar">Skicka en kopia nu</string>
+    <string name="vlt_restaurar">Återställ från molnet</string>
+    <string name="vlt_apagar">Radera molnkopian</string>
+    <string name="vlt_copia">Kopia i molnet</string>
+    <string name="vlt_copia_nenhuma">ingen</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Slå först på molnvalvet.</string>
+    <string name="vlt_enviado">Kopian skickades till molnet.</string>
+    <string name="vlt_vazio">Det finns ingen kopia i molnet.</string>
+    <string name="vlt_apagar_pergunta">Radera kopian som sparats i molnet? Den här TV:n ändras inte.</string>
+    <string name="vlt_apagado">Molnkopian raderades.</string>
+    <string name="vlt_apagar_ok">Radera</string>
+    <string name="vlt_erro_grande">Säkerhetskopian är över 1 MB, molnets gräns.</string>
+    <string name="vlt_erro_limite">Dagsgränsen nådd. Försök igen i morgon.</string>
+    <string name="vlt_erro_indisp">Molnvalvet är inte tillgängligt just nu.</string>
+    <string name="vlt_erro_rede">Ingen anslutning till Sofalys server.</string>
+    <string name="vlt_erro_recusado">Servern avvisade begäran.</string>
+</resources>

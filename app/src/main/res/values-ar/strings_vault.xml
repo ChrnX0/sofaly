@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">الخزنة السحابية</string>
+    <string name="vlt_explica">نسخة مشفّرة من إعدادات هذا التلفاز، تُحفظ 90 يومًا. متوقفة افتراضيًا. لا يغادر التلفاز إلا الملف المشفّر مسبقًا، أما كلمة المرور فلا تغادره أبدًا.</string>
+    <string name="vlt_ligado">مفعّلة</string>
+    <string name="vlt_desligado">متوقفة</string>
+    <string name="vlt_enviar">إرسال نسخة الآن</string>
+    <string name="vlt_restaurar">الاستعادة من السحابة</string>
+    <string name="vlt_apagar">حذف النسخة السحابية</string>
+    <string name="vlt_copia">النسخة في السحابة</string>
+    <string name="vlt_copia_nenhuma">لا توجد</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">فعّل الخزنة السحابية أولًا.</string>
+    <string name="vlt_enviado">أُرسلت النسخة إلى السحابة.</string>
+    <string name="vlt_vazio">لا توجد نسخة في السحابة.</string>
+    <string name="vlt_apagar_pergunta">هل تريد حذف النسخة المحفوظة في السحابة؟ لن يتغير هذا التلفاز.</string>
+    <string name="vlt_apagado">حُذفت النسخة السحابية.</string>
+    <string name="vlt_apagar_ok">حذف</string>
+    <string name="vlt_erro_grande">النسخة الاحتياطية أكبر من 1 MB وهو حد السحابة.</string>
+    <string name="vlt_erro_limite">بلغت الحد اليومي. حاول غدًا.</string>
+    <string name="vlt_erro_indisp">الخزنة السحابية غير متاحة الآن.</string>
+    <string name="vlt_erro_rede">لا يوجد اتصال بخادم Sofaly.</string>
+    <string name="vlt_erro_recusado">رفض الخادم الطلب.</string>
+</resources>
