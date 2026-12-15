@@ -33,7 +33,7 @@ object PapeisPainel {
     private val CONVIDADO_ROTAS = setOf(
         "GET /api/apps", "GET /api/uso",
         "POST /api/tela/tecla", "POST /api/tela/texto",
-        "GET /api/extras/tocando", "POST /api/extras/tocando",
+        "GET /api/extras/tocando", "POST /api/extras/tocando", "GET /api/extras/tocando/capa",
     )
     /** /api/apps/<pacote>/<ação> liberadas ao convidado. */
     private val CONVIDADO_APP = setOf("GET icone", "POST abrir")

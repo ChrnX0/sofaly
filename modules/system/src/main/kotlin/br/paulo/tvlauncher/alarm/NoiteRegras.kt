@@ -157,6 +157,22 @@ object TocandoAgora {
     fun ouvinteNecessario(tocandoAgora: Boolean, protetorGaleria: Boolean, descansoTocando: Boolean, telasTocando: Boolean): Boolean =
         tocandoAgora || protetorGaleria || descansoTocando || telasTocando
 
+    /**
+     * Onde a mídia está AGORA (celular, cartão "Tocando agora", 15/12/2026). A sessão guarda a posição de quando ela
+     * mudou ([atualizadoMs], relógio desde o boot) e a velocidade; tocando, o tempo passado desde então anda junto.
+     * Pausada = a posição guardada. Nunca passa da duração (quando se sabe, [duracaoMs] > 0) nem fica negativa.
+     * -1 = a sessão não informa posição (live, rádio): o celular esconde a barra.
+     */
+    fun posicaoAgora(posicaoMs: Long, atualizadoMs: Long, velocidade: Float, tocando: Boolean, duracaoMs: Long, agoraMs: Long): Long {
+        if (posicaoMs < 0) return -1
+        val andou = if (tocando && atualizadoMs > 0 && agoraMs > atualizadoMs) ((agoraMs - atualizadoMs) * velocidade).toLong() else 0L
+        val p = (posicaoMs + andou).coerceAtLeast(0)
+        return if (duracaoMs > 0) p.coerceAtMost(duracaoMs) else p
+    }
+
+    /** Lado maior da capa que vai ao celular: o cartão mostra ~96 dp, 3x = nítida em tela densa, e o JPEG fica pequeno. */
+    const val CAPA_LADO = 288
+
     /** O segundo texto da pílula: o artista quando há (música), senão o nome do app (filme, série). */
     fun subtitulo(artista: String, app: String): String = artista.trim().ifEmpty { app.trim() }
 

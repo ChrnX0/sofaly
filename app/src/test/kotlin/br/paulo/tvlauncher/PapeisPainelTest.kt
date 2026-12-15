@@ -39,7 +39,7 @@ class PapeisPainelTest {
     // "POST /api/extras/acordar" (acorda o COMPUTADOR; Acordar/Dormir da TV vão por /api/tela/tecla) e, da família,
     // /api/fotos (o envio de fotos do protetor fica em Tela e energia, página que ela não abre).
     private val convidadoPode = setOf("GET /api/apps", "GET /api/uso", "POST /api/tela/tecla", "POST /api/tela/texto",
-        "GET /api/extras/tocando", "POST /api/extras/tocando",
+        "GET /api/extras/tocando", "POST /api/extras/tocando", "GET /api/extras/tocando/capa",
         "POST /api/apps/com.exemplo/abrir", "GET /api/apps/com.exemplo/icone")
     private val familiaPode = convidadoPode + setOf("GET /api/clima", "GET /api/tela/foto", "POST /api/recado",
         "POST /api/extras/recado-foto", "GET /api/apps/com.exemplo/ficha")
