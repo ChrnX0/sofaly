@@ -2,6 +2,10 @@ package br.paulo.tvlauncher
 
 import android.content.Context
 import java.io.File
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -25,7 +29,16 @@ class VigiaRegistroPendenteTest {
     private val ctx: Context get() = RuntimeEnvironment.getApplication()
     private val arquivo get() = File(ctx.filesDir, "vigia-atualizacao.txt")
 
+    /**
+     * O LauncherApp.onCreate do Robolectric já disparou VigiaAtualizacao.aoIniciar em segundo plano (Fundo): ele lê e
+     * regrava este mesmo arquivo. Sem esperar, a escrita do teste (sem a trava) corria com ele e a marca sumia.
+     */
+    private fun esperarFundo() = runBlocking {
+        withTimeout(10_000) { Fundo.escopo.coroutineContext[Job]!!.children.toList().joinAll() }
+    }
+
     private fun pendente() {
+        esperarFundo()
         arquivo.writeText(VigiaRegras.paraTexto(VigiaRegras.Estado(pausaPor = 123L, registroPendente = true)))
     }
     private fun estado() = VigiaRegras.deTexto(arquivo.readText())
