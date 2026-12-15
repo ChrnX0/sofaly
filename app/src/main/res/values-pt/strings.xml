@@ -69,10 +69,10 @@
     <string name="rec_tudo">nada faltando</string>
     <string name="rec_faltam">%1$d de %2$d recursos faltando</string>
     <!-- BoasVindasActivity.kt -->
-    <string name="bv_titulo">Bem-vindo</string>
+    <string name="bv_titulo">Boas-vindas</string>
     <string name="bv_texto">A tela inicial, o relógio, o clima, o despertador e o protetor já funcionam. O resto liga aqui, se você quiser (%1$s).</string>
     <string name="bv_comecar">Começar</string>
-    <string name="bv_comecar_det">Vai para a tela inicial</string>
+    <string name="bv_comecar_det">O que faltar fica em Configurações</string>
     <string name="bv_perm">Ligar agenda, localização e contas</string>
     <string name="bv_perm_det">Eventos no calendário, clima da sua cidade, inicial da conta no perfil</string>
     <string name="bv_teclas">Ligar o serviço de teclas</string>

@@ -68,7 +68,7 @@
     <string name="bv_titulo">Witaj</string>
     <string name="bv_texto">Ekran główny, zegar, pogoda, budzik i wygaszacz już działają. Resztę włącz tutaj, jeśli chcesz (%1$s).</string>
     <string name="bv_comecar">Zacznij</string>
-    <string name="bv_comecar_det">Przechodzi do ekranu głównego</string>
+    <string name="bv_comecar_det">Resztę znajdziesz w Ustawieniach</string>
     <string name="bv_perm">Włącz kalendarz, lokalizację i konta</string>
     <string name="bv_perm_det">Wydarzenia z kalendarza, pogoda dla Twojego miasta, inicjał konta na profilu</string>
     <string name="bv_teclas">Włącz usługę przycisków</string>

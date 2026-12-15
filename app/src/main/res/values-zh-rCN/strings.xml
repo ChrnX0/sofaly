@@ -68,7 +68,7 @@
     <string name="bv_titulo">欢迎</string>
     <string name="bv_texto">主屏幕、时钟、天气、闹钟和屏幕保护程序已经可以使用。如需其他功能，可在此开启（%1$s）。</string>
     <string name="bv_comecar">开始</string>
-    <string name="bv_comecar_det">前往主屏幕</string>
+    <string name="bv_comecar_det">其余的都在设置里</string>
     <string name="bv_perm">开启日历、位置和账号</string>
     <string name="bv_perm_det">日历日程、你所在城市的天气、个人资料上的账号首字母</string>
     <string name="bv_teclas">开启按键服务</string>

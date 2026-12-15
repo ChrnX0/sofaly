@@ -71,7 +71,7 @@
     <string name="bv_titulo">Tervetuloa</string>
     <string name="bv_texto">Aloitusnäyttö, kello, sää, herätys ja näytönsäästäjä toimivat jo. Kytke loput päälle täällä, jos haluat (%1$s).</string>
     <string name="bv_comecar">Aloita</string>
-    <string name="bv_comecar_det">Siirtyy aloitusnäyttöön</string>
+    <string name="bv_comecar_det">Loput löytyvät Asetuksista</string>
     <string name="bv_perm">Kytke päälle kalenteri, sijainti ja tilit</string>
     <string name="bv_perm_det">Kalenterin tapahtumat, kaupunkisi sää, tilin alkukirjain profiilissa</string>
     <string name="bv_teclas">Kytke näppäinpalvelu päälle</string>

@@ -68,7 +68,7 @@
     <string name="bv_titulo">Bienvenida</string>
     <string name="bv_texto">La pantalla de inicio, el reloj, el clima, la alarma y el protector ya funcionan. Activa el resto aquí si quieres (%1$s).</string>
     <string name="bv_comecar">Empezar</string>
-    <string name="bv_comecar_det">Va a la pantalla de inicio</string>
+    <string name="bv_comecar_det">Lo que falte queda en Ajustes</string>
     <string name="bv_perm">Activar calendario, ubicación y cuentas</string>
     <string name="bv_perm_det">Eventos del calendario, clima de tu ciudad, inicial de la cuenta en el perfil</string>
     <string name="bv_teclas">Activar el servicio de teclas</string>
