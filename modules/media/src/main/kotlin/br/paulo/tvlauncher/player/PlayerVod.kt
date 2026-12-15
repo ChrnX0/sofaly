@@ -77,13 +77,15 @@ object Vod {
     fun urlFilmes(conta: Xtream.Conta) = Xtream.urlApi(conta, "get_vod_streams")
     fun urlFichaFilme(conta: Xtream.Conta, id: String) = Xtream.urlApi(conta, "get_vod_info", mapOf("vod_id" to id))
 
+    /** Extensão do arquivo: só letras/números curtos (o valor vem do servidor e entra no endereço). */
+    fun extensaoSegura(e: String?): String = e?.trim()?.lowercase()?.takeIf { it.matches(Regex("[a-z0-9]{2,5}")) } ?: "mp4"
+
     /**
-     * Extensão do arquivo: só letras/números curtos (o valor vem do servidor e entra no endereço). "null" fica de fora:
-     * o optString do Android devolve esse texto quando o painel manda `"container_extension": null`, e o endereço virava
-     * `.../10.null` (o player não reconhece o formato).
+     * Texto do campo, aparado; "" se faltar ou for null do JSON. Causa do ".null" no endereço: o optString do Android
+     * devolve o TEXTO "null" para `"campo": null`. Aqui o null é tratado na origem (isNull), então um filme que de
+     * fato se chama "null" continua valendo (igual a [Xtream]).
      */
-    fun extensaoSegura(e: String?): String =
-        e?.trim()?.lowercase()?.takeIf { it != "null" && it.matches(Regex("[a-z0-9]{2,5}")) } ?: "mp4"
+    private fun texto(o: JSONObject, campo: String): String = if (o.isNull(campo)) "" else o.optString(campo, "").trim()
 
     fun urlFilme(conta: Xtream.Conta, f: Filme): String =
         "${conta.servidor}/movie/${cod(conta.usuario)}/${cod(conta.senha)}/${cod(f.id)}.${extensaoSegura(f.extensao)}"
@@ -187,16 +189,16 @@ object Vod {
         for (o in itens) {
             if (saida.size >= MAX_FILMES) break
             val id = o.opt("stream_id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: continue
-            val nome = o.optString("name", "").trim()
-            if (nome.isEmpty() || nome == "null") continue   // "name": null vira o texto "null" no optString: não é título
-            val capa = o.optString("stream_icon", "").trim()
+            val nome = texto(o, "name")
+            if (nome.isEmpty()) continue
+            val capa = texto(o, "stream_icon")
             saida += Filme(
                 id = id, fonteId = fonteId, nome = nome,
                 grupo = PlayerFiltro.grupoDoServidor(grupos[o.opt("category_id")?.toString()].orEmpty(), o.opt("is_adult")),
                 capa = if (M3u.urlAceita(capa)) capa else "",
                 nota = notaDaLista(numero(o, "rating")),
                 ano = anoDoNome(nome) ?: numero(o, "year")?.toInt()?.takeIf { it in 1900..2100 },
-                extensao = extensaoSegura(o.optString("container_extension")),
+                extensao = extensaoSegura(texto(o, "container_extension")),
                 adicionado = numero(o, "added")?.toLong() ?: 0,
                 tmdb = InfoExterna.tmdbDoXtream(o),
             )

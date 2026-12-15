@@ -23,7 +23,7 @@
     <string name="cfg_instalando">downloading and checking…</string>
     <string name="cfg_sec_rede">Network</string>
     <string name="cfg_dns">Private DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s did not answer, switched back to automatic"</string>
+    <string name="cfg_dns_reserva">" · %1$s did not answer. In use: %2$s, until it is back"</string>
     <string name="cfg_velocidade">Test internet speed</string>
     <string name="cfg_velocidade_det">Downloads 25 MB and measures</string>
     <string name="cfg_testando">Testing…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">encryption NOT active</string>
     <string name="diag_resolve">resolves names (%1$d ms)</string>
     <string name="diag_nao_resolve">does NOT resolve names</string>
-    <string name="diag_caiu">%1$s failed earlier and I switched back to automatic</string>
+    <string name="diag_reserva">%1$s failed. In use: %2$s, until it is back</string>
     <string name="diag_nenhum_app">no app</string>
     <string name="diag_vpn_nada">no VPN pinned or on</string>
     <string name="diag_vpn_desc">%1$s pinned, but DISCONNECTED (internet keeps working without VPN)</string>

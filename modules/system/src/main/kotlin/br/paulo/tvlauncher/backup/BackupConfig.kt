@@ -70,7 +70,7 @@ object BackupConfig {
         "despertador" to mapOf("alarmes" to "s", "soneca_em" to "l", "soneca_id" to "i", "sonecas" to "s", "volume_minimo" to "i"),
         "launcher" to mapOf("ordem" to "s", "pilhas" to "s", "ocultos" to "ss", "tema" to "s", "perfil_ativo" to "s",
             "protetor_estilo" to "s", "pilhas_auto" to "b", "auto_fora" to "ss", "frente_auto" to "s"),
-        "dns" to mapOf("salvos" to "ss", "caiu_de" to "s"),
+        "dns" to mapOf("salvos" to "ss", "caiu_de" to "s", "caiu_reserva" to "s", "caiu_tentou_em" to "l", "caiu_tentativas" to "i"),
     )
 
     /**

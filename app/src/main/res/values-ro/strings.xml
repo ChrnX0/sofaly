@@ -23,7 +23,7 @@
     <string name="cfg_instalando">se descarcă și se verifică…</string>
     <string name="cfg_sec_rede">Rețea</string>
     <string name="cfg_dns">DNS privat</string>
-    <string name="cfg_dns_caiu">" · %1$s nu a răspuns, s-a revenit la automat"</string>
+    <string name="cfg_dns_reserva">" · %1$s nu a răspuns. În uz: %2$s, până revine"</string>
     <string name="cfg_velocidade">Testează viteza internetului</string>
     <string name="cfg_velocidade_det">Descarcă 25 MB și măsoară</string>
     <string name="cfg_testando">Se testează…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">criptare NEACTIVĂ</string>
     <string name="diag_resolve">rezolvă nume (%1$d ms)</string>
     <string name="diag_nao_resolve">NU rezolvă nume</string>
-    <string name="diag_caiu">%1$s a eșuat mai devreme și am revenit la automat</string>
+    <string name="diag_reserva">%1$s a căzut. În uz: %2$s, până revine</string>
     <string name="diag_nenhum_app">nicio aplicație</string>
     <string name="diag_vpn_nada">niciun VPN fixat sau activ</string>
     <string name="diag_vpn_desc">%1$s fixat, dar DECONECTAT (internetul funcționează și fără VPN)</string>

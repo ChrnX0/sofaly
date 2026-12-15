@@ -22,7 +22,7 @@
     <string name="cfg_instalando">mengunduh dan memeriksa…</string>
     <string name="cfg_sec_rede">Jaringan</string>
     <string name="cfg_dns">DNS pribadi</string>
-    <string name="cfg_dns_caiu">" · %1$s tidak menjawab, kembali ke otomatis"</string>
+    <string name="cfg_dns_reserva">" · %1$s tidak merespons. Dipakai: %2$s, sampai kembali"</string>
     <string name="cfg_velocidade">Uji kecepatan internet</string>
     <string name="cfg_velocidade_det">Mengunduh 25 MB lalu mengukur</string>
     <string name="cfg_testando">Menguji…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">enkripsi TIDAK aktif</string>
     <string name="diag_resolve">meresolusi nama (%1$d ms)</string>
     <string name="diag_nao_resolve">TIDAK meresolusi nama</string>
-    <string name="diag_caiu">%1$s gagal sebelumnya dan saya kembali ke otomatis</string>
+    <string name="diag_reserva">%1$s gagal. Dipakai: %2$s, sampai kembali</string>
     <string name="diag_nenhum_app">tidak ada aplikasi</string>
     <string name="diag_vpn_nada">tidak ada VPN yang dikunci atau aktif</string>
     <string name="diag_vpn_desc">%1$s dikunci, tetapi TERPUTUS (internet tetap jalan tanpa VPN)</string>

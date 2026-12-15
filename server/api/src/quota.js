@@ -28,6 +28,9 @@ export const NET_FACTOR = 10;
 // cada TV, então a rede só segura quem fabrica ids).
 export const SIGNED_NET_FACTOR = 50;
 export const BUCKETS = new Set(Object.keys(DAILY));
+// Contadores que protegem GASTO (Workers AI, pago por uso): se o contador cair, o pedido é recusado em vez de ficar sem
+// teto. Os outros baldes protegem só o fornecedor gratuito e seguem abertos (o limite por minuto continua valendo).
+export const FAIL_CLOSED = new Set(['transcribe', 'summary']);
 
 /** As chaves que pagam este pedido: o aparelho (se assinou) e a rede. */
 export function keysFor(id, ip) {
@@ -75,7 +78,11 @@ export function quotaFor(env, id, ip, now = () => Date.now()) {
       try {
         const stub = env.QUOTA.get(env.QUOTA.idFromName(await keyName(key, env.QUOTA_SALT)));
         if (!(await stub.take(bucket, limitFor(bucket, key, !!id), day))) return false;
-      } catch { /* contador fora do ar: não derruba o serviço (os limites por minuto continuam) */ }
+      } catch (e) {
+        // Contador fora do ar: nunca em silêncio. Balde que protege gasto recusa; os demais seguem (limite por minuto vale).
+        console.error(`quota: contador fora do ar (${bucket}):`, String(e?.message ?? e));
+        if (FAIL_CLOSED.has(bucket)) return false;
+      }
     }
     return true;
   };
@@ -89,7 +96,7 @@ export const READS_ONCE = new Set(['/v1/inbox/pending']);
 
 /**
  * Pedido assinado repetido (replay): true = é a primeira vez e pode seguir; false = a mesma assinatura já foi usada dentro da
- * janela de relógio. Sem o binding QUOTA (testes, preview) ou com o Durable Object fora do ar, deixa passar: disponibilidade
+ * janela de relógio. Sem o binding QUOTA (testes, preview) ou com o Durable Object fora do ar, deixa passar (e registra o erro no log): disponibilidade
  * antes de proteção extra (a janela e a assinatura continuam valendo). Vale para método que muda algo e, entre as leituras,
  * só para as de READS_ONCE; o resto de GET fica livre, e a TV reconecta o WebSocket no mesmo segundo.
  */
@@ -100,5 +107,8 @@ export async function firstUse(env, who, signature, method, nowSec, path = '') {
     const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(signature));
     const h = [...new Uint8Array(d)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
     return await stub.once(h, nowSec + 2 * LIMITS.clockSkewSec + 60, nowSec);
-  } catch { return true; }
+  } catch (e) {
+    console.error('quota: anti-replay fora do ar, pedido segue:', String(e?.message ?? e));
+    return true;
+  }
 }

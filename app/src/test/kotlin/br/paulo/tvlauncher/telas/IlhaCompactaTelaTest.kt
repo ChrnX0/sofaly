@@ -82,7 +82,7 @@ class IlhaCompactaTelaTest {
     @Test fun mudancasNaIlhaPedemMedidaNova() {
         // A gaveta saiu para HomeIslandDrawer.kt, a atualização para HomeIslandUpdate.kt e as asas para HomeIslandWings.kt
         // (refatoração G, 08/12/2026): as partes da Ilha são lidas juntas.
-        val l = listOf("HomeIsland.kt", "HomeIslandDrawer.kt", "HomeIslandUpdate.kt", "HomeIslandWings.kt", "HomeIslandSignals.kt", "HomeIslandWingParts.kt", "HomeIslandGrow.kt").flatMap { CodeSource.file(it).readLines() }
+        val l = listOf("HomeIsland.kt", "HomeIslandDrawer.kt", "HomeIslandDrawerChips.kt", "HomeIslandUpdate.kt", "HomeIslandWings.kt", "HomeIslandSignals.kt", "HomeIslandWingParts.kt", "HomeIslandGrow.kt").flatMap { CodeSource.file(it).readLines() }
         fun corpo(inicio: String): List<String> {
             val i = l.indexOfFirst { inicio in it }
             assertTrue("sumiu: $inicio", i >= 0)

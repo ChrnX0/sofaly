@@ -23,7 +23,7 @@
     <string name="cfg_instalando">λήψη και έλεγχος…</string>
     <string name="cfg_sec_rede">Δίκτυο</string>
     <string name="cfg_dns">Ιδιωτικό DNS</string>
-    <string name="cfg_dns_caiu">" · ο %1$s δεν απάντησε, επιστροφή στο αυτόματο"</string>
+    <string name="cfg_dns_reserva">" · Το %1$s δεν απάντησε. Σε χρήση: %2$s, μέχρι να επιστρέψει"</string>
     <string name="cfg_velocidade">Δοκιμή ταχύτητας internet</string>
     <string name="cfg_velocidade_det">Κατεβάζει 25 MB και μετράει</string>
     <string name="cfg_testando">Δοκιμή…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">κρυπτογράφηση ΑΝΕΝΕΡΓΗ</string>
     <string name="diag_resolve">επιλύει ονόματα (%1$d ms)</string>
     <string name="diag_nao_resolve">ΔΕΝ επιλύει ονόματα</string>
-    <string name="diag_caiu">ο %1$s απέτυχε νωρίτερα και επέστρεψα στο αυτόματο</string>
+    <string name="diag_reserva">Το %1$s απέτυχε. Σε χρήση: %2$s, μέχρι να επιστρέψει</string>
     <string name="diag_nenhum_app">καμία εφαρμογή</string>
     <string name="diag_vpn_nada">κανένα VPN κλειδωμένο ή ενεργό</string>
     <string name="diag_vpn_desc">%1$s κλειδωμένο, αλλά ΑΠΟΣΥΝΔΕΔΕΜΕΝΟ (το internet λειτουργεί χωρίς VPN)</string>

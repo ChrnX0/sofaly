@@ -233,6 +233,15 @@ class PodcastPlayerActivity : Activity() {
         desenharFoco(animar = true)
     }
 
+    /**
+     * O serviço, só se ele já está no episódio que a tela mostra. Ao trocar de episódio o serviço ainda toca o antigo
+     * até o novo carregar: ⏪, ⏩ e a busca na barra agiam nele (a tela mostrava um e o som andava no outro).
+     */
+    private fun servicoDoEpisodio(): OuvirServico? {
+        val s = OuvirServico.instancia ?: return null
+        return if (PodcastPlayerLogic.noEpisodio(s.episodio?.ep?.guid, ep?.ep?.guid)) s else null
+    }
+
     /** A cada meio segundo: a barra, os tempos e o timer (sem medir de novo a tela: os textos têm largura fixa). */
     internal fun atualizarTempo() {
         val s = OuvirServico.instancia
@@ -371,8 +380,8 @@ class PodcastPlayerActivity : Activity() {
         val s = OuvirServico.instancia
         if (palcoAberto && teclaNoPalco(e)) return true
         when (e.keyCode) {
-            KeyEvent.KEYCODE_MEDIA_REWIND -> { s?.pular(-OuvirServico.VOLTAR_MS); atualizarTempo(); return true }
-            KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { s?.pular(OuvirServico.AVANCAR_MS); atualizarTempo(); return true }
+            KeyEvent.KEYCODE_MEDIA_REWIND -> { servicoDoEpisodio()?.pular(-OuvirServico.VOLTAR_MS); atualizarTempo(); return true }
+            KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { servicoDoEpisodio()?.pular(OuvirServico.AVANCAR_MS); atualizarTempo(); return true }
             // ▶ e ⏸ separados (controle da LG pelo HDMI) fazem o que dizem; só a tecla ⏯ alterna.
             KeyEvent.KEYCODE_MEDIA_PLAY -> { if (e.repeatCount == 0) s?.continuar(); return true }
             KeyEvent.KEYCODE_MEDIA_PAUSE -> { if (e.repeatCount == 0) s?.pausar(); return true }
@@ -386,7 +395,7 @@ class PodcastPlayerActivity : Activity() {
         when (andar) {
             ANDAR_BARRA -> when (e.keyCode) {
                 KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                    val sv = s ?: return true
+                    val sv = servicoDoEpisodio() ?: return true
                     val d = if (e.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) -PodcastPlayerLogic.PASSO_BARRA_MS else PodcastPlayerLogic.PASSO_BARRA_MS
                     // Segurando a seta, o passo cresce (10 s, 20 s, 30 s...): atravessar um episódio longo não leva minutos.
                     val vezes = 1 + minOf(e.repeatCount / 5, 5)
@@ -416,8 +425,8 @@ class PodcastPlayerActivity : Activity() {
     private fun acionar(a: Acao) {
         val s = OuvirServico.instancia
         when (a) {
-            Acao.VOLTAR -> { s?.pular(-OuvirServico.VOLTAR_MS); atualizarTempo() }
-            Acao.AVANCAR -> { s?.pular(OuvirServico.AVANCAR_MS); atualizarTempo() }
+            Acao.VOLTAR -> { servicoDoEpisodio()?.pular(-OuvirServico.VOLTAR_MS); atualizarTempo() }
+            Acao.AVANCAR -> { servicoDoEpisodio()?.pular(OuvirServico.AVANCAR_MS); atualizarTempo() }
             Acao.ALTERNAR -> s?.alternar()
             Acao.VELOCIDADE -> {
                 val v = OuvirServico.efetivo(this, ep?.feed).velocidade

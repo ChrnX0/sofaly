@@ -258,6 +258,25 @@
 
     <section id="abaControle" class="painel-aba" hidden>
       <h1 class="titulo-pagina">Controle</h1>
+      <div class="controle">
+        <div class="dpad">
+          <span></span><button data-tecla="cima" aria-label="Cima">▲</button><span></span>
+          <button data-tecla="esquerda" aria-label="Esquerda">◀</button><button data-tecla="ok" class="ok">OK</button><button data-tecla="direita" aria-label="Direita">▶</button>
+          <span></span><button data-tecla="baixo" aria-label="Baixo">▼</button><span></span>
+        </div>
+        <div id="touchpad" class="touchpad" role="application" aria-label="Touchpad: arraste para mover, toque para OK">
+          <span>Arraste para mover · toque = OK · segure = voltar</span>
+        </div>
+        <div class="teclas">
+          <button data-tecla="voltar">Voltar</button><button data-tecla="inicio">Início</button><button data-tecla="menu">Menu</button>
+          <button data-tecla="retroceder" aria-label="Retroceder"><svg class="i" aria-hidden="true"><use href="#i-retroceder"/></svg></button><button data-tecla="play" aria-label="Tocar ou pausar"><svg class="i" aria-hidden="true"><use href="#i-tocar"/></svg></button><button data-tecla="avancar" aria-label="Avançar"><svg class="i" aria-hidden="true"><use href="#i-avancar"/></svg></button>
+          <button data-tecla="volume-">Vol −</button><button data-tecla="volume+">Vol +</button><button data-tecla="mudo">Mudo</button>
+          <button data-tecla="ligar">Acordar</button><button data-tecla="apagar">Dormir</button>
+        </div>
+        <p id="statusControle" class="aviso" hidden></p>
+      </div>
+      <!-- Estudo global 20/11/2026 (ideia 11): por quê, a página tinha 4 telas de altura e a cruz sumia ao rolar; para quê,
+           controlar sem procurar; como, o controle fica em cima e o resto vira abas, uma de cada vez. -->
       <!-- Ideia 17 (estudo global 20/11): só no computador (ponteiro fino), onde dá para arrastar arquivos. -->
       <p id="dicaArrastar" class="aviso so-ponteiro-fino">Arraste um vídeo, música ou foto para esta página e veja na TV.</p>
       <!-- Item 20 (Brainstorm 26/11): no navegador do celular Android oferece o app (some dentro do app e depois de "Agora não"). -->
@@ -290,25 +309,6 @@
           <button id="btnPararVideoControle" type="button" class="botao-secundario botao-pequeno" hidden>Voltar à foto</button>
         </div>
       </div>
-      <div class="controle">
-        <div class="dpad">
-          <span></span><button data-tecla="cima" aria-label="Cima">▲</button><span></span>
-          <button data-tecla="esquerda" aria-label="Esquerda">◀</button><button data-tecla="ok" class="ok">OK</button><button data-tecla="direita" aria-label="Direita">▶</button>
-          <span></span><button data-tecla="baixo" aria-label="Baixo">▼</button><span></span>
-        </div>
-        <div id="touchpad" class="touchpad" role="application" aria-label="Touchpad: arraste para mover, toque para OK">
-          <span>Arraste para mover · toque = OK · segure = voltar</span>
-        </div>
-        <div class="teclas">
-          <button data-tecla="voltar">Voltar</button><button data-tecla="inicio">Início</button><button data-tecla="menu">Menu</button>
-          <button data-tecla="retroceder" aria-label="Retroceder"><svg class="i" aria-hidden="true"><use href="#i-retroceder"/></svg></button><button data-tecla="play" aria-label="Tocar ou pausar"><svg class="i" aria-hidden="true"><use href="#i-tocar"/></svg></button><button data-tecla="avancar" aria-label="Avançar"><svg class="i" aria-hidden="true"><use href="#i-avancar"/></svg></button>
-          <button data-tecla="volume-">Vol −</button><button data-tecla="volume+">Vol +</button><button data-tecla="mudo">Mudo</button>
-          <button data-tecla="ligar">Acordar</button><button data-tecla="apagar">Dormir</button>
-        </div>
-        <p id="statusControle" class="aviso" hidden></p>
-      </div>
-      <!-- Estudo global 20/11/2026 (ideia 11): por quê, a página tinha 4 telas de altura e a cruz sumia ao rolar; para quê,
-           controlar sem procurar; como, o controle fica em cima e o resto vira abas, uma de cada vez. -->
       <div class="abas-controle" role="tablist" aria-label="Mais do controle">
         <button type="button" role="tab" data-painel="pcTeclado" aria-selected="true">Teclado</button>
         <button type="button" role="tab" data-painel="cartaoRecado" aria-selected="false">Recado</button>

@@ -22,7 +22,7 @@
     <string name="cfg_instalando">indiriliyor ve denetleniyor…</string>
     <string name="cfg_sec_rede">Ağ</string>
     <string name="cfg_dns">Özel DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s yanıt vermedi, otomatiğe geri dönüldü"</string>
+    <string name="cfg_dns_reserva">" · %1$s yanıt vermedi. Kullanılan: %2$s, geri gelene kadar"</string>
     <string name="cfg_velocidade">İnternet hızını test et</string>
     <string name="cfg_velocidade_det">25 MB indirir ve ölçer</string>
     <string name="cfg_testando">Test ediliyor…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">şifreleme etkin DEĞİL</string>
     <string name="diag_resolve">adları çözümlüyor (%1$d ms)</string>
     <string name="diag_nao_resolve">adları ÇÖZÜMLEMİYOR</string>
-    <string name="diag_caiu">%1$s daha önce başarısız oldu ve otomatiğe geri döndüm</string>
+    <string name="diag_reserva">%1$s çöktü. Kullanılan: %2$s, geri gelene kadar</string>
     <string name="diag_nenhum_app">uygulama yok</string>
     <string name="diag_vpn_nada">sabitlenmiş veya açık VPN yok</string>
     <string name="diag_vpn_desc">%1$s sabitli ama BAĞLI DEĞİL (internet VPN olmadan çalışmaya devam eder)</string>

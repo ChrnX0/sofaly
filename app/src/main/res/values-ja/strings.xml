@@ -22,7 +22,7 @@
     <string name="cfg_instalando">ダウンロードして確認中…</string>
     <string name="cfg_sec_rede">ネットワーク</string>
     <string name="cfg_dns">プライベート DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s が応答しなかったため自動に戻しました"</string>
+    <string name="cfg_dns_reserva">" · %1$s が応答しません。使用中: %2$s（復旧まで）"</string>
     <string name="cfg_velocidade">インターネット速度を測定</string>
     <string name="cfg_velocidade_det">25 MB をダウンロードして測定します</string>
     <string name="cfg_testando">測定中…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">暗号化は無効</string>
     <string name="diag_resolve">名前を解決できます（%1$d ms）</string>
     <string name="diag_nao_resolve">名前を解決できません</string>
-    <string name="diag_caiu">%1$s が先ほど失敗したため自動に戻しました</string>
+    <string name="diag_reserva">%1$s が停止しました。使用中: %2$s（復旧まで）</string>
     <string name="diag_nenhum_app">アプリなし</string>
     <string name="diag_vpn_nada">固定または有効な VPN はありません</string>
     <string name="diag_vpn_desc">%1$s を固定していますが切断中です（VPN なしでもインターネットは使えます）</string>

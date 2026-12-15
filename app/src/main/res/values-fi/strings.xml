@@ -23,7 +23,7 @@
     <string name="cfg_instalando">ladataan ja tarkistetaan…</string>
     <string name="cfg_sec_rede">Verkko</string>
     <string name="cfg_dns">Yksityinen DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s ei vastannut, palattiin automaattiseen"</string>
+    <string name="cfg_dns_reserva">" · %1$s ei vastannut. Käytössä: %2$s, kunnes se palaa"</string>
     <string name="cfg_velocidade">Testaa internetin nopeus</string>
     <string name="cfg_velocidade_det">Lataa 25 Mt ja mittaa</string>
     <string name="cfg_testando">Testataan…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">salaus EI aktiivinen</string>
     <string name="diag_resolve">selvittää nimiä (%1$d ms)</string>
     <string name="diag_nao_resolve">EI selvitä nimiä</string>
-    <string name="diag_caiu">%1$s epäonnistui aiemmin ja palasin automaattiseen</string>
+    <string name="diag_reserva">%1$s lakkasi toimimasta. Käytössä: %2$s, kunnes se palaa</string>
     <string name="diag_nenhum_app">ei sovellusta</string>
     <string name="diag_vpn_nada">ei VPN:ää kiinnitettynä tai päällä</string>
     <string name="diag_vpn_desc">%1$s kiinnitetty, mutta EI YHTEYTTÄ (internet toimii edelleen ilman VPN:ää)</string>

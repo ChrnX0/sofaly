@@ -91,6 +91,23 @@ test('sem o contador (testes, preview), sempre pode; contador com defeito não d
   assert.equal(await quotaFor(quebrado, null, '1.2.3.4')('weather'), true);
 });
 
+test('contador fora do ar: balde que protege gasto (IA paga) recusa, os gratuitos seguem', async () => {
+  const quebrado = { QUOTA: { idFromName: (k) => k, get: () => ({ take: async () => { throw new Error('fora'); } }) } };
+  const log = console.error; console.error = () => {};
+  try {
+    assert.equal(await quotaFor(quebrado, 'tv1', '1.2.3.4')('transcribe'), false);
+    assert.equal(await quotaFor(quebrado, 'tv1', '1.2.3.4')('summary'), false);
+    assert.equal(await quotaFor(quebrado, 'tv1', '1.2.3.4')('podcasts'), true);
+  } finally { console.error = log; }
+});
+
+test('contador fora do ar deixa rastro no log (nunca em silêncio)', async () => {
+  const quebrado = { QUOTA: { idFromName: (k) => k, get: () => ({ take: async () => { throw new Error('fora-do-ar'); } }) } };
+  const linhas = []; const log = console.error; console.error = (...a) => linhas.push(a.join(' '));
+  try { await quotaFor(quebrado, null, '1.2.3.4')('weather'); } finally { console.error = log; }
+  assert.ok(linhas.some((l) => l.includes('fora-do-ar')));
+});
+
 test('rede de pedido assinado ganha mais (CGNAT)', () => {
   assert.equal(limitFor('weather', 'net:x', true), DAILY.weather * SIGNED_NET_FACTOR);
   assert.equal(limitFor('weather', 'net:x', false), DAILY.weather * NET_FACTOR);

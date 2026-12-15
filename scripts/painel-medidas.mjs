@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { RESPOSTAS } from './painel-tv-falsa.mjs';
 import { ESTADOS, RESTAURAR_ESTADO, listaDeEstados, abrirTela, fecharTela } from './painel-estados.mjs';
 
 const require = createRequire(import.meta.url);
@@ -30,13 +31,6 @@ fs.mkdirSync(SAIDA, { recursive: true });
 
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
   '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
-const RESPOSTAS = {
-  '/api/estado': { logado: true, aparelho: 'TV de teste', naTela: 'Tela inicial' },
-  '/api/apps': { apps: [{ pacote: 'com.exemplo.video', nome: 'Vídeo', oculto: false, sistema: false }] },
-  '/api/tvs': { tvs: [] },
-  '/api/addons': { addons: [] },
-  '/api/extras/diario-tv': { itens: [], webhook: '', origens: [], ultimo: '', passos: [] },
-};
 const servidor = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.startsWith('/api/')) {
@@ -58,7 +52,7 @@ const VISOES = [
   { nome: 'computador', viewport: { width: 1280, height: 800 } },
   { nome: 'celular', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
 ];
-const TEMAS = ['dark', 'light'];
+const TEMAS = process.env.TABSO ? ['dark'] : ['dark', 'light'];   // TABSO=<página>: só essa página (depurar o Tab)
 
 // Roda dentro da página: devolve os achados de medida.
 function medirPagina(celular) {
@@ -128,6 +122,47 @@ function medirPagina(celular) {
   return { achados, tamanhos: t, controles: controles.length };
 }
 
+
+// Teclado (Sofy, 14/12/2026): Tab pelos controles da página aberta. Acha três coisas:
+//  1) FOCO INVISÍVEL: o controle focado não ganha contorno nem sombra (WCAG 2.4.7);
+//  2) ARMADILHA: o Tab não sai de um controle (2.1.2);
+//  3) ORDEM DE LEITURA: o Tab volta para cima de um controle que já ficou para trás (2.4.3). Anda-se só para baixo
+//     na página (com folga de 48 px para linhas lado a lado); controle fixo (barra do alto) fica de fora, e depois
+//     da volta completa o Tab recomeça do início, o que não conta como salto.
+async function conferirTeclado(page) {
+  const semFoco = []; const saltos = []; let antId = '', armadilha = null, topoAnt = null, nomeAnt = '', n = 0;
+  await page.evaluate(() => { document.querySelectorAll('[data-tabvisto]').forEach((e) => { delete e.dataset.tabvisto; }); document.activeElement?.blur(); });
+  for (let i = 0; i < 60; i++) {
+    await page.keyboard.press('Tab');
+    const f = await page.evaluate(() => {
+      const el = document.activeElement; if (!el || el === document.body) return null;
+      const s = getComputedStyle(el);
+      const visto = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== 'none')
+        || (el.matches('audio[controls],video[controls]') && !el.matches(':focus'));   // 2º Tab dentro do player nativo: o foco já está num botão interno dele (o anel do 1º Tab foi conferido)
+      const rc = el.getBoundingClientRect(); el.dataset.tabvisto = (+(el.dataset.tabvisto || 0) + 1); el.dataset.tabid ||= String(Math.random());
+      let fixo = false; for (let e = el; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).position === 'fixed' || getComputedStyle(e).position === 'sticky') { fixo = true; break; }
+      return { visto, fixo, topo: Math.round(rc.top + scrollY), vezes: +el.dataset.tabvisto, id: el.dataset.tabid, partes: el.matches('input[type=time],input[type=date],input[type=datetime-local],input[type=month],input[type=week],audio[controls],video[controls]') || !!el.closest('dialog:modal'), // diálogo modal (busca rápida): o Tab fica dentro dele de propósito e o Esc sai (2.1.2 permite); hora/dia e player nativo: o Tab anda entre os pedaços do mesmo controle (play, barra, volume), não é armadilha
+         nome: (el.getAttribute('aria-label') || el.textContent || el.tagName).replace(/\s+/g, ' ').trim().slice(0, 40) };
+    });
+    if (!f) { if (n === 0 && i < 2) continue; break; }   // 1º Tab pode cair fora da página (início perdido ao esconder a tela anterior): tenta mais uma vez
+    n++;
+    if (!f.visto) semFoco.push(f.nome);
+    // Deu a volta no documento (voltou a um controle já visto): fim. Travou = o Tab não saiu do mesmo controle.
+    if (f.vezes > 1 && !f.partes) { if (antId === f.id) armadilha = f.nome; break; }
+    if (!f.fixo) {
+      if (topoAnt !== null && f.topo < topoAnt - 48) saltos.push(`"${nomeAnt}" → "${f.nome}" (${topoAnt - f.topo}px acima)`);
+      topoAnt = f.topo; nomeAnt = f.nome;
+    }
+    antId = f.id;
+  }
+  const out = [];
+  if (semFoco.length) out.push(`FOCO INVISÍVEL ao usar Tab (2.4.7): ${[...new Set(semFoco)].slice(0, 6).map((x) => `"${x}"`).join(', ')}`);
+  if (armadilha) out.push(`ARMADILHA DE TECLADO (2.1.2): o Tab não sai de "${armadilha}"`);
+  if (saltos.length) out.push(`ORDEM DO TAB NÃO SEGUE A TELA (2.4.3): ${saltos.slice(0, 3).join('; ')}`);
+  if (!n) out.push('TAB NÃO ALCANÇA NENHUM CONTROLE da página');
+  return out;
+}
+
 const iChrome = args.indexOf('--chrome'); const chrome = iChrome >= 0 ? args[iChrome + 1] : null;
 const navegador = await pw.chromium.launch(chrome ? { executablePath: chrome } : (process.env.CI ? { channel: 'chrome' } : {}));  // como painel-navegador.mjs: na CI usa o Chrome do runner
 const COMPLETO = true;
@@ -140,33 +175,30 @@ for (const tema of TEMAS) for (const v of VISOES) {
   await page.waitForFunction(() => !document.getElementById('telaPainel').hidden, null, { timeout: 15000 });
   const paginas = await page.evaluate(() => Object.keys(PAGINAS));
   for (const p of listaDeEstados(paginas, COMPLETO)) {
+    if (process.env.TABSO && p !== process.env.TABSO) continue;
     await abrirTela(page, p);
     await page.waitForTimeout(150);
     const r = await page.evaluate(medirPagina, v.nome === 'celular');
-    // Foco visível: Tab até 25 controles e compara contorno/sombra com e sem foco.
-    const semFoco = []; let antId = '', armadilha = null;
-    await page.evaluate(() => { document.querySelectorAll('[data-tabvisto]').forEach((e) => { delete e.dataset.tabvisto; }); document.activeElement?.blur(); });
-    for (let i = 0; i < 25; i++) {
-      await page.keyboard.press('Tab');
-      const f = await page.evaluate(() => {
-        const el = document.activeElement; if (!el || el === document.body) return null;
-        const s = getComputedStyle(el);
-        const visto = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== 'none');
-        const rc = el.getBoundingClientRect(); el.dataset.tabvisto = (+(el.dataset.tabvisto || 0) + 1); el.dataset.tabid ||= String(Math.random());
-        return { visto, topo: Math.round(rc.top + scrollY), vezes: +el.dataset.tabvisto, id: el.dataset.tabid, partes: el.matches('input[type=time],input[type=date],input[type=datetime-local],input[type=month],input[type=week]'), // hora/dia: o Tab anda entre os pedaços do mesmo campo
-           nome: (el.getAttribute('aria-label') || el.textContent || el.tagName).replace(/\s+/g, ' ').trim().slice(0, 40) };
-      });
-      if (!f) break;
-      if (!f.visto) semFoco.push(f.nome);
-      // Deu a volta no documento (voltou a um controle já visto): fim. Travou = o Tab não saiu do mesmo controle.
-      if (f.vezes > 1 && !f.partes) { if (antId === f.id) armadilha = f.nome; break; }
-      antId = f.id;
-    }
-    if (semFoco.length) r.achados.push(`FOCO INVISÍVEL ao usar Tab (2.4.7): ${[...new Set(semFoco)].slice(0, 6).map((n) => `"${n}"`).join(', ')}`);
-    if (armadilha) r.achados.push(`ARMADILHA DE TECLADO (2.1.2): o Tab não sai de "${armadilha}"`);
+    r.achados.push(...await conferirTeclado(page));
     const chave = `${tema}/${v.nome}/${p}`;
     tudo[chave] = r;
     await page.screenshot({ path: path.join(SAIDA, `${tema}-${v.nome}-${p.replace(':', '-')}.png`), fullPage: true });
+    await fecharTela(page, p);
+  }
+  await ctx.close();
+}
+
+// Teclado em inglês e árabe (direita para a esquerda): mesma conferência, só no escuro, para a ordem do Tab valer também lá.
+for (const lingua of ['en', 'ar']) for (const v of VISOES) {
+  const ctx = await navegador.newContext({ ...v, locale: lingua, colorScheme: 'dark', serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  await page.goto(BASE, { waitUntil: 'load' });
+  await page.waitForFunction(() => !document.getElementById('telaPainel').hidden, null, { timeout: 15000 });
+  const paginas = await page.evaluate(() => Object.keys(PAGINAS));
+  for (const p of listaDeEstados(paginas, COMPLETO)) {
+    await abrirTela(page, p);
+    await page.waitForTimeout(150);
+    tudo[`teclado-${lingua}/${v.nome}/${p}`] = { achados: await conferirTeclado(page) };
     await fecharTela(page, p);
   }
   await ctx.close();
@@ -189,6 +221,6 @@ console.log(md.slice(0, 120).join('\n'));
 // --reprova (Sofy, 04/12/2026): o que a norma pede e a CI ainda não cobrava sai com código 1: contraste, foco invisível
 // ao usar Tab e alvo menor que 24 px no celular. O resto (44 px, grade, escala) continua só relatório.
 if (args.includes('--reprova')) {
-  const graves = [...porAchado.keys()].filter((a) => /^(CONTRASTE|FOCO INVISÍVEL|ARMADILHA DE TECLADO|ALVO MENOR QUE 24px)/.test(a));
+  const graves = [...porAchado.keys()].filter((a) => /^(CONTRASTE|FOCO INVISÍVEL|ARMADILHA DE TECLADO|ORDEM DO TAB|TAB NÃO ALCANÇA|ALVO MENOR QUE 24px)/.test(a));
   if (graves.length) { console.error('\nREPROVADO (acessibilidade):\n' + graves.map((a) => '- ' + a).join('\n')); process.exit(1); }
 }

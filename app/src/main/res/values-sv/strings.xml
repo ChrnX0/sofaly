@@ -23,7 +23,7 @@
     <string name="cfg_instalando">laddar ner och kontrollerar…</string>
     <string name="cfg_sec_rede">Nätverk</string>
     <string name="cfg_dns">Privat DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s svarade inte, bytte tillbaka till automatiskt"</string>
+    <string name="cfg_dns_reserva">" · %1$s svarade inte. Används: %2$s, tills den är tillbaka"</string>
     <string name="cfg_velocidade">Testa internethastigheten</string>
     <string name="cfg_velocidade_det">Laddar ner 25 MB och mäter</string>
     <string name="cfg_testando">Testar…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">kryptering INTE aktiv</string>
     <string name="diag_resolve">slår upp namn (%1$d ms)</string>
     <string name="diag_nao_resolve">slår INTE upp namn</string>
-    <string name="diag_caiu">%1$s misslyckades tidigare och jag bytte tillbaka till automatiskt</string>
+    <string name="diag_reserva">%1$s föll bort. Används: %2$s, tills den är tillbaka</string>
     <string name="diag_nenhum_app">ingen app</string>
     <string name="diag_vpn_nada">ingen VPN fast eller på</string>
     <string name="diag_vpn_desc">%1$s fast, men FRÅNKOPPLAD (internet fungerar vidare utan VPN)</string>

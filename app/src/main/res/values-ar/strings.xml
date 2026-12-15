@@ -22,7 +22,7 @@
     <string name="cfg_instalando">جارٍ التنزيل والتحقق…</string>
     <string name="cfg_sec_rede">الشبكة</string>
     <string name="cfg_dns">DNS خاص</string>
-    <string name="cfg_dns_caiu">" · %1$s لم يستجب، تمت العودة إلى التلقائي"</string>
+    <string name="cfg_dns_reserva">" · لم يستجب %1$s. المستخدم الآن: %2$s، حتى يعود"</string>
     <string name="cfg_velocidade">اختبار سرعة الإنترنت</string>
     <string name="cfg_velocidade_det">ينزّل 25 ميغابايت ويقيس</string>
     <string name="cfg_testando">جارٍ الاختبار…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">التشفير غير نشط</string>
     <string name="diag_resolve">يحل الأسماء (%1$d مللي ث)</string>
     <string name="diag_nao_resolve">لا يحل الأسماء</string>
-    <string name="diag_caiu">فشل %1$s سابقًا فعدتُ إلى التلقائي</string>
+    <string name="diag_reserva">تعطّل %1$s. المستخدم الآن: %2$s، حتى يعود</string>
     <string name="diag_nenhum_app">لا تطبيق</string>
     <string name="diag_vpn_nada">لا يوجد VPN مثبّت أو مفعّل</string>
     <string name="diag_vpn_desc">%1$s مثبّت لكنه غير متصل (الإنترنت يعمل بدون VPN)</string>

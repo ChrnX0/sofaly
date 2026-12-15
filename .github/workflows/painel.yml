@@ -8,6 +8,8 @@ on:
     paths:
       - 'app/src/main/assets/painel/**'
       - 'scripts/painel-navegador.mjs'
+      - 'scripts/painel-medidas.mjs'
+      - 'scripts/painel-tv-falsa.mjs'
       - 'scripts/painel-interacao.mjs'
       - 'scripts/padrao-visual*'
       - 'site/**'

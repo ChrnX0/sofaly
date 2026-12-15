@@ -23,7 +23,7 @@
     <string name="cfg_instalando">downloaden en controleren…</string>
     <string name="cfg_sec_rede">Netwerk</string>
     <string name="cfg_dns">Privé-DNS</string>
-    <string name="cfg_dns_caiu">" · %1$s antwoordde niet, teruggezet naar automatisch"</string>
+    <string name="cfg_dns_reserva">" · %1$s reageerde niet. In gebruik: %2$s, tot het terug is"</string>
     <string name="cfg_velocidade">Internetsnelheid testen</string>
     <string name="cfg_velocidade_det">Downloadt 25 MB en meet</string>
     <string name="cfg_testando">Testen…</string>
@@ -345,7 +345,7 @@
     <string name="diag_sem_cripto">versleuteling NIET actief</string>
     <string name="diag_resolve">zoekt namen op (%1$d ms)</string>
     <string name="diag_nao_resolve">zoekt GEEN namen op</string>
-    <string name="diag_caiu">%1$s faalde eerder en ik ben teruggegaan naar automatisch</string>
+    <string name="diag_reserva">%1$s viel uit. In gebruik: %2$s, tot het terug is</string>
     <string name="diag_nenhum_app">geen app</string>
     <string name="diag_vpn_nada">geen VPN vastgezet of aan</string>
     <string name="diag_vpn_desc">%1$s vastgezet, maar NIET VERBONDEN (internet blijft werken zonder VPN)</string>

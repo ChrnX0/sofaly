@@ -130,11 +130,12 @@ object AdGuardTv {
     }
 
     /**
-     * O DNS de agora ainda é o que a pausa pôs? Também vale o automático quando foi a rede de segurança
-     * ([Dns.voltarAoAutomaticoSeQuebrado]) que trocou o servidor fixo da pausa por ele: isso não é escolha da pessoa.
+     * O DNS de agora ainda é o que a pausa pôs? Também vale o reserva ou o automático quando foi a rede de segurança
+     * ([Dns.voltarAoAutomaticoSeQuebrado]) que trocou o servidor fixo da pausa por eles: isso não é escolha da pessoa
+     * ([Dns.servidorQueCaiu] só devolve algo enquanto o sistema segue no estado que a queda pôs).
      */
     private fun aindaDaPausa(ctx: Context, atual: Dns.Estado, pausa: Dns.Estado): Boolean =
-        DnsSeguro.igual(atual, pausa) || (atual.modo == Dns.Modo.AUTOMATICO && Dns.servidorQueCaiu(ctx).let { caiu ->
+        DnsSeguro.igual(atual, pausa) || (Dns.servidorQueCaiu(ctx).let { caiu ->
             // A rede de segurança derrubou o servidor fixo da pausa, ou o próprio AdGuard no meio de uma tentativa de
             // volta (revisão do #794): nenhum dos dois é escolha da pessoa.
             (pausa.modo == Dns.Modo.HOST && caiu.equals(pausa.host, ignoreCase = true)) ||

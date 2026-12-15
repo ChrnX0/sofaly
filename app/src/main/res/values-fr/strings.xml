@@ -22,7 +22,7 @@
     <string name="cfg_instalando">téléchargement et vérification…</string>
     <string name="cfg_sec_rede">Réseau</string>
     <string name="cfg_dns">DNS privé</string>
-    <string name="cfg_dns_caiu">" · %1$s n’a pas répondu, retour en automatique"</string>
+    <string name="cfg_dns_reserva">" · %1$s n’a pas répondu. Utilisé : %2$s, jusqu’à son retour"</string>
     <string name="cfg_velocidade">Tester la vitesse d’internet</string>
     <string name="cfg_velocidade_det">Télécharge 25 Mo et mesure</string>
     <string name="cfg_testando">Test en cours…</string>
@@ -290,7 +290,7 @@
     <string name="diag_sem_cripto">chiffrement NON actif</string>
     <string name="diag_resolve">résout les noms (%1$d ms)</string>
     <string name="diag_nao_resolve">ne résout PAS les noms</string>
-    <string name="diag_caiu">%1$s a échoué plus tôt et je suis revenu en automatique</string>
+    <string name="diag_reserva">%1$s a échoué. Utilisé : %2$s, jusqu’à son retour</string>
     <string name="diag_nenhum_app">aucune app</string>
     <string name="diag_vpn_nada">aucun VPN fixé ou actif</string>
     <string name="diag_vpn_desc">%1$s fixé, mais DÉCONNECTÉ (internet continue sans VPN)</string>
