@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">البث المباشر الرسمي</string>
+    <string name="live_tv_title">قنوات مجانية</string>
     <string name="live_tv_sub">بث تنشره القنوات نفسها</string>
     <string name="live_now">مباشر الآن</string>
     <string name="live_off">خارج البث الآن</string>

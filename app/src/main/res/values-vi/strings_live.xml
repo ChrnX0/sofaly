@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">TV trực tiếp chính thức</string>
+    <string name="live_tv_title">Kênh miễn phí</string>
     <string name="live_tv_sub">Các luồng do chính đài phát hành</string>
     <string name="live_now">Đang trực tiếp</string>
     <string name="live_off">Hiện không phát sóng</string>

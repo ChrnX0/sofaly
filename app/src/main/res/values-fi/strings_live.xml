@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">Virallinen live-TV</string>
+    <string name="live_tv_title">Ilmaiskanavat</string>
     <string name="live_tv_sub">Lähetykset, jotka kanavat itse julkaisevat</string>
     <string name="live_now">Livenä nyt</string>
     <string name="live_off">Ei lähetyksessä nyt</string>

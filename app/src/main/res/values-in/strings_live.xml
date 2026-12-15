@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">TV langsung resmi</string>
+    <string name="live_tv_title">Saluran gratis</string>
     <string name="live_tv_sub">Siaran yang dipublikasikan sendiri oleh stasiun</string>
     <string name="live_now">Siaran langsung sekarang</string>
     <string name="live_off">Sedang tidak mengudara</string>
