@@ -1957,3 +1957,14 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 .storage-compartilhado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--borda); }
 
 
+
+/* Painel UX v8 (15/12/2026): o 7º cartão de Configurações fecha a linha em vez de ficar sozinho.
+   Porquê: "Dia a dia" tem 7 cartões; em 3 colunas (900-1499 px) o último ficava só na 3ª linha e em 4 colunas (≥1500 px) sobrava 1 vaga.
+   Para quê: linha completa, sem buraco (Gestalt: fechamento), alvo maior (Fitts); sem texto novo (nada a traduzir).
+   Como: só o 7º cartão ocupa a linha inteira (1 / -1, vale com 2 ou 3 colunas: "span 3" criava uma 3ª coluna e gerava rolagem lateral em ru a 130%, CI do #2258) e, em 4 colunas, o resto da linha; abaixo de 900 px (1 coluna) nada muda. Relaciona-se com v3/v6. */
+@media (min-width: 900px) {
+  #abaAjustes .lista-hub .linha-hub:nth-child(7):last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1500px) {
+  #abaAjustes .lista-hub .linha-hub:nth-child(7):last-child { grid-column: span 2; }
+}
