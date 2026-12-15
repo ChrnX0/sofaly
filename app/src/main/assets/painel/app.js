@@ -2240,26 +2240,33 @@ async function carregarSaude() {
     const rapido = await chamar('GET', '/api/saude?rapido=1');   // os números na hora; a lista leva uns segundos
     desenharNumeros(rapido);
     desenharAcesso(rapido.acesso);
-    lista.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: 'Lendo…' }));
+    // A última lista lida aparece na hora (a nova leva ~4 s com a TV dormindo) e é trocada quando chega.
+    if (rapido.apps && rapido.apps.length) desenharPesados(lista, rapido.apps);
+    else lista.replaceChildren(Object.assign(document.createElement('p'), { className: 'aviso', textContent: 'Lendo…' }));
     const s = await chamar('GET', '/api/saude');
     desenharNumeros(s);
-    lista.replaceChildren();
-    if (s.semShell) { mostrar(status, 'O acesso avançado do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
-    for (const a of s.apps || []) {
-      const linha = document.createElement('div');
-      linha.className = 'linha-registro';
-      const q = document.createElement('span'); q.className = 'quando'; q.textContent = mb(a.kb * 1024);
-      linha.append(q, ' ', a.nome);
-      // Quem está pesando (estudo do Tellyscope, 22/11/2026): processador no último minuto e internet de hoje.
-      if (a.cpu >= 1 || a.rede > 0) {
-        const x = document.createElement('span'); x.className = 'aviso-curto';
-        x.textContent = [a.cpu >= 1 ? ` · CPU ${Math.round(a.cpu)}%` : '', a.rede > 0 ? ` · ↓↑ ${mb(a.rede)}` : ''].join('');
-        linha.appendChild(x);
-      }
-      if (a.nome !== a.processo) { const p = document.createElement('span'); p.className = 'aviso-curto'; p.textContent = ` ${a.processo}`; linha.appendChild(p); }
-      lista.appendChild(linha);
-    }
+    if (s.semShell) { lista.replaceChildren(); mostrar(status, 'O acesso avançado do Sofaly não respondeu: sem a lista de memória e sem liberar (a depuração sem fio está ligada?).'); return; }
+    desenharPesados(lista, s.apps || []);
   } catch (e) { mostrar(status, textoErro(e)); }
+}
+
+/** Quem mais segura memória (lista da aba Saúde): a guardada no ?rapido=1 e a nova usam o mesmo desenho. */
+function desenharPesados(lista, apps) {
+  lista.replaceChildren();
+  for (const a of apps) {
+    const linha = document.createElement('div');
+    linha.className = 'linha-registro';
+    const q = document.createElement('span'); q.className = 'quando'; q.textContent = mb(a.kb * 1024);
+    linha.append(q, ' ', a.nome);
+    // Quem está pesando (estudo do Tellyscope, 22/11/2026): processador no último minuto e internet de hoje.
+    if (a.cpu >= 1 || a.rede > 0) {
+      const x = document.createElement('span'); x.className = 'aviso-curto';
+      x.textContent = [a.cpu >= 1 ? ` · CPU ${Math.round(a.cpu)}%` : '', a.rede > 0 ? ` · ↓↑ ${mb(a.rede)}` : ''].join('');
+      linha.appendChild(x);
+    }
+    if (a.nome !== a.processo) { const p = document.createElement('span'); p.className = 'aviso-curto'; p.textContent = ` ${a.processo}`; linha.appendChild(p); }
+    lista.appendChild(linha);
+  }
 }
 
 $('btnLiberar').addEventListener('click', async () => {
