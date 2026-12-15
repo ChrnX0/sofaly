@@ -90,7 +90,7 @@ object Visual {
     fun fonteTitulo(ctx: Context): Typeface =
         titulo ?: (runCatching { ctx.resources.getFont(R.font.nunito_700) }.getOrNull() ?: Typeface.DEFAULT_BOLD).also { titulo = it }
 
-    fun dp(ctx: Context, v: Int) = (v * ctx.resources.displayMetrics.density + 0.5f).toInt()
+    fun dp(ctx: Context, v: Int) = Dp.px(ctx, v)
 
     /**
      * [cabecalho] marca o texto como título para o TalkBack: quem usa o leitor navega por cabeçalhos e pula direto de uma
