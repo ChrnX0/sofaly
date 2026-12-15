@@ -9,11 +9,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
 import org.robolectric.shadows.ShadowLog
 
 /** Pílula da HOME que falha some, mas o motivo tem que ficar no log (antes o getOrNull() engolia tudo, #2199). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
+@ConscryptMode(ConscryptMode.Mode.OFF)
 class PilulaFalhaLogTest {
     @Before fun limpa() { ShadowLog.clear() }
 
