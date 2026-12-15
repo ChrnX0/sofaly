@@ -168,7 +168,7 @@
     <string name="qr_pronto">Gotowe</string>
     <string name="qr_entrou">Telefon zalogował się do panelu.</string>
     <string name="qr_venceu">Kod wygasł (jest ważny 2 min).\nNaciśnij „%1$s”, by pokazać nowy.</string>
-    <string name="qr_instrucoes">Skieruj aparat telefonu na kod obok. Telefon otworzy panel i zaloguje się bez PIN-u.\n\nTelefon musi być w domowym Wi-Fi. Kod działa raz, jeszcze przez %1$s.\nInstalowanie, usuwanie i przywracanie kopii nadal wymagają PIN-u.</string>
+    <string name="qr_instrucoes">Telefon musi być w domowym Wi-Fi. Skieruj aparat telefonu na kod obok. Telefon otworzy panel i zaloguje się bez PIN-u.\n\nKod działa raz, jeszcze przez %1$s.\nInstalowanie, usuwanie i przywracanie kopii nadal wymagają PIN-u.</string>
     <string name="qr_destino">Telefon otworzy od razu: „%1$s”.</string>
     <string name="cc_dica_conta">Na telefonie stuknij „Zaloguj przez Google” i użyj %1$s (konta tego telewizora).</string>
     <string name="cc_pin">Najpierw PIN</string>

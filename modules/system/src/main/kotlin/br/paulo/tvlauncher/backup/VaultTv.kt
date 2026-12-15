@@ -58,7 +58,17 @@ object VaultTv {
         else Estado(Res.OK, o.optLong("bytes", 0), o.optLong("at", 0))
     } catch (_: Exception) { Estado(Res.RECUSADO) }
 
-    private fun chamar(metodo: String, caminho: String, corpo: ByteArray? = null): Pair<Res, String?> = try {
+    /**
+     * Nenhuma chamada deixa a exceção escapar: quem chama (VaultActivity) liga `rodando = true` antes e só o volta a
+     * false depois da resposta, então um erro que não fosse de rede travava a tela. Sem rede = [Res.SEM_REDE];
+     * qualquer outro erro (resposta que não dá para ler, bug) = [Res.RECUSADO], como em [lerMeta]. Pura (testada na JVM).
+     */
+    fun proteger(chamada: () -> Pair<Res, String?>): Pair<Res, String?> = try {
+        chamada()
+    } catch (_: IOException) { Res.SEM_REDE to null
+    } catch (_: Exception) { Res.RECUSADO to null }
+
+    private fun chamar(metodo: String, caminho: String, corpo: ByteArray? = null): Pair<Res, String?> = proteger {
         Http.call(Http.Request(
             "$SERVIDOR$caminho", method = metodo, body = corpo, fixedLength = corpo != null,
             contentType = if (corpo != null) "application/json" else null,
@@ -68,7 +78,7 @@ object VaultTv {
             // O envelope volta como texto (limite do servidor + folga); outra resposta não interessa.
             res to (if (res == Res.OK && metodo == "GET") r.text(LIMITE_BYTES + 1024) else if (res == Res.OK) r.text(4096) else null)
         }
-    } catch (_: IOException) { Res.SEM_REDE to null }
+    }
 
     /** Sobe [envelope] (já cifrado pela TV). Só chame com o cofre ligado e depois de [cabe]. */
     fun enviar(envelope: String): Res =

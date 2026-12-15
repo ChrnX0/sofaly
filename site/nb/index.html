@@ -43,6 +43,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/stage/fonts/nunito-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/stage/fonts/nunito-latin-500-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/stage/fonts/nunito-latin-700-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/stage/fonts/nunito-latin-900-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/stage/fonts/manrope-latin-700-normal.woff2">
@@ -114,7 +115,7 @@ button{all:unset;cursor:pointer;box-sizing:border-box}
   transition:background-position 1.1s var(--ease),transform 1.4s var(--ease);animation:drift 46s ease-in-out infinite alternate}
 @media (max-width:700px){.bg{background-image:url(../assets/stage/wallpaper-sky-m.webp)}}
 /* Antes do 1º quadro montado pelo JS, só o papel de parede aparece: evita o salto de layout (CLS) quando ilha, texto e linha entram. */
-html:not(.rdy) .island,html:not(.rdy) .center,html:not(.rdy) #rail,html:not(.rdy) .wline,html:not(.rdy) .clip,html:not(.rdy) .tools,html:not(.rdy) .brandpill{visibility:hidden}
+html:not(.rdy) .island,html:not(.rdy):not(.pre) .center,html:not(.rdy) .exits,html:not(.rdy) #rail,html:not(.rdy) .wline,html:not(.rdy) .clip,html:not(.rdy) .tools,html:not(.rdy) .brandpill{visibility:hidden}
 /* o céu respira devagar: deriva de 1% (propriedade translate, separada do zoom por mundo) */
 @keyframes drift{from{translate:-1% .4%}to{translate:1% -.6%}}
 @media (prefers-reduced-motion:reduce){.bg{animation:none}}
@@ -315,7 +316,7 @@ html:not(.rdy) .island,html:not(.rdy) .center,html:not(.rdy) #rail,html:not(.rdy
 .shx{all:unset;box-sizing:border-box;cursor:pointer;width:max(44px,calc(44*var(--u)));height:max(44px,calc(44*var(--u)));border-radius:50%;display:grid;place-items:center;background:rgba(255,243,230,.08);border:1px solid rgba(255,243,230,.16);color:var(--cream);flex:none;transition:background .15s}
 .shx:hover{background:rgba(255,243,230,.16)}.shx svg{width:42%;height:42%}
 .shb{flex:1;min-height:0;overflow:auto;padding:calc(6*var(--u)) calc(28*var(--u)) calc(28*var(--u));color:var(--cream);font:600 var(--t2) Manrope;scrollbar-width:thin;scrollbar-color:rgba(255,243,230,.25) transparent}
-.shx:focus-visible,.shn button:focus-visible,.shcta:focus-visible,.shl:focus-visible,.hq:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.shb:focus-visible,.shx:focus-visible,.shn button:focus-visible,.shcta:focus-visible,.shl:focus-visible,.hq:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 .shf{display:grid;grid-template-columns:calc(240*var(--u)) 1fr;gap:calc(28*var(--u));align-items:start}
 .shn{display:flex;flex-direction:column;gap:calc(4*var(--u));position:sticky;top:0}
 .sg{display:block;margin:calc(18*var(--u)) 0 calc(2*var(--u));padding:0 calc(14*var(--u));font:800 var(--t1) Manrope;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}.shn .sg:first-child,.shh2 .sg:first-child{margin-top:0}
@@ -327,7 +328,7 @@ html:not(.rdy) .island,html:not(.rdy) .center,html:not(.rdy) #rail,html:not(.rdy
 .shp .ld{margin:0 0 calc(18*var(--u));color:var(--text2);max-width:60ch;line-height:1.5}
 .shg{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(250*var(--u)),1fr));gap:calc(12*var(--u))}
 .shc{transition:transform .15s var(--ease),background .15s;padding:calc(16*var(--u)) calc(18*var(--u));border-radius:calc(18*var(--u));background:rgba(255,243,230,.05);border:1px solid rgba(255,243,230,.09)}
-.shc:hover{transform:translateY(calc(-2*var(--u)));background:rgba(255,243,230,.08)}.shc h4{line-height:1.2;text-wrap:balance;margin:0 0 calc(6*var(--u));font:800 var(--t3) Nunito;color:var(--cream)}
+.shc:hover{transform:translateY(calc(-2*var(--u)));background:rgba(255,243,230,.08)}.shc h3,.shc h5{line-height:1.2;text-wrap:balance;margin:0 0 calc(6*var(--u));font:800 var(--t3) Nunito;color:var(--cream)}
 .shc p{margin:0;color:var(--text2);font:600 var(--t2) Manrope;line-height:1.45}
 .shl,.shcta{display:inline-flex;align-items:center;gap:calc(8*var(--u));min-height:max(44px,calc(44*var(--u)));color:var(--cream);text-decoration:none;font:800 var(--t2) Nunito}
 .shl{margin-top:calc(18*var(--u));padding:0 calc(4*var(--u));color:var(--text2)}.shl:hover{color:var(--cream)}
@@ -343,7 +344,7 @@ html:not(.rdy) .island,html:not(.rdy) .center,html:not(.rdy) #rail,html:not(.rdy
 .shch b{margin-inline-start:auto;font:800 var(--t2) Nunito;color:var(--cream)}
 @media (min-width:700px){.shch{max-width:calc(780*var(--u));display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column}.shch div{min-height:max(44px,calc(48*var(--u)))}.shch div:nth-child(n+7){border-inline-start:1px solid rgba(255,243,230,.07)}.shch div:nth-child(7){border-top:0}}
 .shd h3{font:800 var(--t4) Nunito;line-height:1.14;text-wrap:balance;margin:0 0 calc(10*var(--u));color:var(--cream);max-width:30ch}
-.shd h5{margin:calc(26*var(--u)) 0 calc(10*var(--u));font:800 var(--t1) Nunito;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}
+.shd>h4{margin:calc(26*var(--u)) 0 calc(10*var(--u));font:800 var(--t1) Nunito;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}
 .shd .shg{grid-template-columns:repeat(auto-fit,minmax(calc(230*var(--u)),1fr))}
 .shc .ic{width:calc(34*var(--u));min-width:28px;aspect-ratio:1;border-radius:calc(10*var(--u));background:color-mix(in srgb,var(--wc) 18%,transparent);display:grid;place-items:center;margin-bottom:calc(10*var(--u))}.shc .ic svg{width:55%;height:55%}
 .shc em{display:block;margin-top:calc(6*var(--u));font:700 var(--t1) Manrope;font-style:normal;color:var(--cream);opacity:.85}
@@ -370,6 +371,14 @@ html:not(.rdy) .island,html:not(.rdy) .center,html:not(.rdy) #rail,html:not(.rdy
 /* WCAG 2.4.7: os botões Funções/Planos só mudavam de fundo no foco; agora têm anel igual ao resto da página. */
 .exits a:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 </style>
+<script>/* LCP: o texto do centro já vem no HTML (1º cartão da Home). Aqui só: escala --u antes da 1ª pintura (mesma conta de metrics()) e a classe "pre" que mostra esse texto; a página raiz em inglês só mostra se o idioma escolhido pela pessoa também for inglês, senão apareceria em inglês e trocaria. */
+(function(){var d=document.documentElement,s=d.style,w=innerWidth,h=innerHeight,m=w<700,u=m?w/400:Math.min(w/960,h/540);
+s.setProperty('--u',u+'px');s.setProperty('--M',m?34:60);s.setProperty('--RX',m?14:32);s.setProperty('--cw',m?136:132);s.setProperty('--RB',m?140:114);s.setProperty('--gap',14);s.setProperty('--tl',m?42:16);
+var ok=d.dataset.lang!=='en'||!d.dataset.base&&0;
+if(d.dataset.lang==='en'||!d.dataset.lang){var g=null;try{g=localStorage.getItem('sofaly_lang')}catch(e){}var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+var n=((navigator.languages||[navigator.language||''])[0]||'en').toLowerCase();ok=!q&&(g?g==='en':n.indexOf('en')===0)}
+else ok=true;
+if(ok)d.className+=' pre'})();</script>
 </head>
 <body>
 <noscript><div style="position:fixed;inset:0;z-index:99;background:#121212;color:#FFF3E6;padding:32px;font:18px/1.5 system-ui,sans-serif"><h1>Sofaly</h1><p>Sofaly er startskjermen for Google TV og Android TV: én stripe med apper etter kategori, stor tekst og ingen reklame.</p><p><a style="color:#FF6A2B" href="./">Sofaly</a> · <a style="color:#FF6A2B" href="features.html">Funksjoner</a> · <a style="color:#FF6A2B" href="features.html#planos">Abonnementer</a> · <a style="color:#FF6A2B" href="features.html#dev">Utviklere</a> · <a style="color:#FF6A2B" href="../help.html?l=nb">Hjelp</a></p></div></noscript>
@@ -378,10 +387,10 @@ html:not(.rdy) .island,html:not(.rdy) .center,html:not(.rdy) #rail,html:not(.rdy
   <div class="island" id="island" role="status" aria-live="polite"><div class="in" id="islandIn"></div></div>
   <!-- Folhas antes da pílula e das ferramentas no DOM: com uma folha aberta, o Tab alcança o Fechar primeiro (WCAG 2.4.3). O empilhamento vem do z-index, não da ordem. -->
   <div class="screen" id="screen" role="dialog" aria-labelledby="scT" tabindex="-1"><div class="shead"><button class="sback" id="sback" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="scT"><i></i><span id="scTx"></span></h2></div><div class="sbody" id="sbody"></div></div>
-  <div class="sheet" id="sheet" data-feat="features.html" data-plug="../plugins.html" data-help="../help.html?l=nb" role="dialog" aria-labelledby="shT" tabindex="-1"><div class="sheetp" id="sheetp"><div class="shh"><h2 id="shT"><i></i><span id="shTx"></span></h2><button class="shx" id="shx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="shb" id="shb"></div></div></div>
-  <div class="brandpill" id="brandpill"><button class="bp" id="bp" aria-expanded="false" aria-controls="bpm" aria-haspopup="true" aria-label="Sofaly"><svg class="lm" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span class="wm">Sofa<b>ly</b></span><i class="chev"></i></button><nav class="bpm" id="bpm"><div><a href="./" aria-current="page" id="nv_home"></a><a href="./#features" id="nv_features"></a><a href="./#plans" id="nv_plans"></a><a href="./#developers" id="nv_developers"></a><a href="./#help" id="nv_help"></a></div></nav></div>
+  <div class="sheet" id="sheet" data-feat="features.html" data-plug="../plugins.html" data-help="../help.html?l=nb" role="dialog" aria-labelledby="shT" tabindex="-1"><div class="sheetp" id="sheetp"><div class="shh"><h2 id="shT"><i></i><span id="shTx"></span></h2><button class="shx" id="shx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="shb" id="shb" tabindex="0"></div></div></div>
+  <div class="brandpill" id="brandpill"><button class="bp" id="bp" aria-expanded="false" aria-controls="bpm" aria-haspopup="true" aria-label="Sofaly"><svg class="lm" viewBox="0 -10 120 112" aria-hidden="true"><path d="M60 26 L35 8 M60 26 L89 14" stroke="#FF6A2B" stroke-width="8.5" stroke-linecap="round"/><path d="M51 28 A9 9 0 0 1 69 28 Z" fill="#FF6A2B"/><rect x="23.75" y="25.25" width="72.5" height="57.5" rx="15.75" fill="#1E1E1E" stroke="#FF6A2B" stroke-width="13.5"/><rect x="3.5" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="96" y="49" width="20.5" height="40.5" rx="9.5" fill="#FF6A2B"/><rect x="12" y="76" width="96" height="13.5" rx="5" fill="#FF6A2B"/><path d="M12.5 82 H24.5 L17 98.8 Q16 101 13.6 101 H11.4 Q9 101 9.3 98.6 Z" fill="#FF6A2B"/><path d="M107.5 82 H95.5 L103 98.8 Q104 101 106.4 101 H108.6 Q111 101 110.7 98.6 Z" fill="#FF6A2B"/><path d="M37 55 Q37 44 48 43" fill="none" stroke="#FFF3E6" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></svg><span class="wm">Sofa<b>ly</b></span><i class="chev"></i></button><nav class="bpm" id="bpm" aria-label="Sofaly"><div><a href="./" aria-current="page" id="nv_home"></a><a href="./#features" id="nv_features"></a><a href="./#plans" id="nv_plans"></a><a href="./#developers" id="nv_developers"></a><a href="./#help" id="nv_help"></a></div></nav></div>
   <div class="tools"><label class="langw"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg><span class="fl" id="flag" aria-hidden="true"></span><select id="lang" aria-label="Language"></select></label><button id="sofyswitch" aria-pressed="true" aria-label="Sofaly tour"><i class="dot"></i><span>Sofy</span></button></div>
-  <div class="center" id="center" aria-live="polite"><div class="ey" id="cey"></div><h1 id="ct"></h1><p class="cd" id="cd"></p><p class="cw" id="cw"></p><p class="cm" id="cm"></p><nav class="exits" id="exits"><a id="ex_features" href="./#features" data-k="features"></a><a id="ex_plans" href="./#plans" data-k="plans"></a></nav></div>
+  <div class="center" id="center" aria-live="polite" dir="ltr" style="--wc:#F2B84B"><div class="ey" id="cey"></div><h1 id="ct">Én stripe med apper</h1><p class="cd" id="cd">Appene dine i én stripe, med kategorien rett over (Verktøy, Se, Lytt, Spill og Apper). Resten av skjermen er fri for bakgrunnen din, med stor tekst.</p><p class="cw" id="cw">Det er startskjermen: den kommer fram når du trykker på HOME.</p><p class="cm" id="cm"><span class="rl">Fungerer med: Fortsett · Kort fra andre apper</span></p><nav class="exits" id="exits"><a id="ex_features" href="./#features" data-k="features"></a><a id="ex_plans" href="./#plans" data-k="plans"></a></nav></div>
   <div id="rail"></div>
   <div class="wline" id="wline"><span class="wname" id="wname"></span><i class="wsep"></i><span class="seg" id="seg"><span class="segin" id="segin"></span></span></div>
   <div class="clip" id="clip"></div>
@@ -475,7 +484,7 @@ if(lsGet('sofaly_night')==='1')$('stage').classList.add('night');
 const PL=p=>p?((I18N[LANG]&&I18N[LANG].ui['plan_'+p])||p):p;
 const FLAG={ar:'🇸🇦',cs:'🇨🇿',da:'🇩🇰',de:'🇩🇪',el:'🇬🇷',en:'🇺🇸',es:'🇪🇸',fi:'🇫🇮',fr:'🇫🇷',hi:'🇮🇳',hu:'🇭🇺',id:'🇮🇩',it:'🇮🇹',ja:'🇯🇵',ko:'🇰🇷',nb:'🇳🇴',nl:'🇳🇱',pl:'🇵🇱',pt:'🇧🇷','pt-PT':'🇵🇹',ro:'🇷🇴',ru:'🇷🇺',sv:'🇸🇪',th:'🇹🇭',tr:'🇹🇷',uk:'🇺🇦',vi:'🇻🇳',zh:'🇨🇳'};
 const HOMEL={en:'Home',pt:'Início','pt-PT':'Início',es:'Inicio',fr:'Accueil',de:'Start',it:'Home',nl:'Home',da:'Hjem',nb:'Hjem',sv:'Hem',fi:'Koti',pl:'Start',cs:'Domů',hu:'Kezdőlap',ro:'Acasă',tr:'Ana sayfa',ru:'Главная',uk:'Головна',el:'Αρχική',id:'Beranda',vi:'Trang chủ',th:'หน้าแรก',ja:'ホーム',ko:'홈',zh:'首页',hi:'होम',ar:'الرئيسية'};
-function navLabels(){const u=(I18N[LANG]&&I18N[LANG].ui)||{};const nv={nv_home:HOMEL[LANG]||'Home',nv_features:u.nav_features||'Features',nv_plans:u.nav_plans||'Plans',nv_developers:u.nav_developers||'Developers',nv_help:u.nav_help||'Help'};for(const k in nv)$(k).textContent=nv[k];$('ex_features').textContent=nv.nv_features;$('ex_plans').textContent=nv.nv_plans;}
+function navLabels(){const u=(I18N[LANG]&&I18N[LANG].ui)||{};const nv={nv_home:HOMEL[LANG]||'Home',nv_features:u.nav_features||'Features',nv_plans:u.nav_plans||'Plans',nv_developers:u.nav_developers||'Developers',nv_help:u.nav_help||'Help'};for(const k in nv)$(k).textContent=nv[k];$('ex_features').textContent=nv.nv_features;$('ex_plans').textContent=nv.nv_plans;$('exits').setAttribute('aria-label',nv.nv_features+' · '+nv.nv_plans);}
 const bp=$('bp');function bpSet(o){bp.setAttribute('aria-expanded',o);}
 bp.addEventListener('click',e=>{e.stopPropagation();bpSet(bp.getAttribute('aria-expanded')!=='true')});
 $('brandpill').addEventListener('keydown',e=>{if(e.key==='Escape'){bpSet(false);bp.focus()}e.stopPropagation()});
@@ -486,7 +495,7 @@ function setLang(code){const L=I18N[code]||I18N.en;LANG=I18N[code]?code:'en';
     Object.assign(c,{l:o.l,d:o.d,wh:o.wh,wh2:o.wh2,ch:o.ch,rel:o.rel});if(LANG!=='en'&&o.rel)c.rel=o.rel.map(x=>{const g=T2I[x],h=g&&L.f[g];return h?h[0]:x});
     if(LANG!=='en'){c.ch=L.ch[CHK[k]]||o.ch;if(f){c.l=f[0];c.d=f[1];c.wh=f[2]||'';c.wh2=''}else{c.wh2='';const n=NOID[o.l];if(n){c.l=TX(n+'l');c.d=TX(n+'d');c.wh=''}}}});
   const de=document.documentElement;de.lang=LANG;const rtl=L.dir==='rtl';$('center').dir=rtl?'rtl':'ltr';$('wline').dir=rtl?'rtl':'ltr';
-  navLabels();$('flag').textContent=FLAG[LANG]||'🌐';$('lang').setAttribute('aria-label',(L.ui&&L.ui.language)||'Language');$('sofyswitch').setAttribute('aria-label',(L.ui&&L.ui.sofy_tour)||'Sofaly tour');$('bubbleX').setAttribute('aria-label',(L.ui&&L.ui.dismiss)||'Dismiss');
+  navLabels();$('flag').textContent=FLAG[LANG]||'🌐';$('lang').setAttribute('aria-label',(L.ui&&L.ui.language)||'Language');$('sofyswitch').setAttribute('aria-label','Sofy · '+((L.ui&&L.ui.sofy_tour)||'Sofaly tour'));$('bubbleX').setAttribute('aria-label',(L.ui&&L.ui.dismiss)||'Dismiss');
   $('screen').dir=rtl?'rtl':'ltr';$('sback').setAttribute('aria-label',SX('back'));
   $('sheet').dir=rtl?'rtl':'ltr';$('shx').setAttribute('aria-label',(L.ui&&L.ui.dismiss)||'Close');
   if(scr){$('scTx').textContent=SX(scr.t);if(scr.render)scr.render()}if(sh)renderSheet(false)}
@@ -518,10 +527,11 @@ function setLine(wchanged,dir){
   else anim($('seg'),[{opacity:0},{opacity:1}],160);
   $('segin').innerHTML='<b></b><span></span>';$('segin').firstChild.textContent=c.l;$('segin').lastChild.textContent=SHORT(c.d);
   marquee()}
-function setCenter(dir){const k=ORDER[cur],c=CARDS[k][sel[cur]];
+let centerFirst=true;function setCenter(dir){const k=ORDER[cur],c=CARDS[k][sel[cur]];const prevTx=centerFirst?$('ct').textContent+'|'+$('cd').textContent:null;
   $('cey').textContent=(c.ch===W[k].n)?'':c.ch;$('ct').textContent=c.l;$('cd').textContent=c.d;$('cw').textContent=c.wh2?'':c.wh;const cm=$('cm');cm.textContent='';const pl=document.createElement('span');pl.className='pl';/* planos ainda não decididos: o site fica neutro, sem etiqueta de plano (Paulo 08/12) */if(c.ex){const e=document.createElement('span');e.className='pl ex';e.textContent=TX('only');cm.appendChild(e)}if(c.wh2){const f=document.createElement('span');f.className='fi';f.textContent='Find it: '+c.wh2;cm.appendChild(f)}if(c.rel&&c.rel.length){const s=document.createElement('span');s.className='rl';s.textContent=TX('works')+c.rel.join(' · ');cm.appendChild(s)}
   const ct=$('center');ct.style.setProperty('--wc',wcol(k));
   fitCenter();
+  if(centerFirst){centerFirst=false;if(prevTx===c.l+'|'+c.d)return}
   [$('cey'),$('ct'),$('cd'),$('cw'),$('cm')].forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY('+(6*U*(dir||1))+'px)'},{opacity:1,transform:'none'}],320,i*30,'cubic-bezier(.45,0,.2,1)'))}
 function fitCenter(){const c=$('center');c.style.transform='';c.style.transformOrigin='';const i=$('island').getBoundingClientRect(),r=c.getBoundingClientRect(),room=r.bottom-(i.bottom+8*U);if(room>0&&r.height>room){c.style.transformOrigin='50% 100%';c.style.transform='translateX(-50%) scale('+Math.max(.72,room/r.height).toFixed(3)+')'}}
 /* ---------- fileira ---------- */
@@ -746,13 +756,13 @@ const SIC=['<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 
 const shSv=p=>'<svg viewBox="0 0 24 24" fill="none" class="shi" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const shData=()=>(I18N[LANG]&&I18N[LANG].sh)||I18N.en.sh,shL=()=>I18N[LANG]||I18N.en;
 function chapHTML(i){const FE=window.SOFALY_FEATS,c=FE[i],L=shL(),S=shData(),F=I18N[LANG].f&&Object.keys(I18N[LANG].f).length?I18N[LANG].f:I18N.en.f;
-  return '<p class="ld">'+esc(S.chd[c.id])+'</p><div class="shg">'+c.f.filter(id=>F[id]).map(id=>'<div class="shc"><h4>'+esc(F[id][0])+'</h4><p>'+esc(F[id][1])+'</p></div>').join('')+'</div>'}
+  return '<p class="ld">'+esc(S.chd[c.id])+'</p><div class="shg">'+c.f.filter(id=>F[id]).map(id=>'<div class="shc"><h3>'+esc(F[id][0])+'</h3><p>'+esc(F[id][1])+'</p></div>').join('')+'</div>'}
 function featsHTML(){const FE=window.SOFALY_FEATS,L=shL();
   return '<div class="shf"><div class="shn" role="tablist" aria-orientation="vertical">'+FE.map((x,i)=>(i===0?'<span class="sg">'+esc(L.ui.grp_screen)+'</span>':i===5?'<span class="sg">'+esc(L.ui.grp_house)+'</span>':i===8?'<span class="sg">'+esc(L.ui.grp_care)+'</span>':'')+'<button type="button" role="tab" id="shc_'+x.id+'" data-g data-ch="'+i+'" aria-selected="'+(i===shChap)+'" tabindex="'+(i===shChap?0:-1)+'" style="--c:'+x.c+'"><i></i>'+esc(L.ch[x.id]||x.id)+'</button>').join('')+'</div><div><div class="shp" id="shpanel" role="tabpanel" aria-labelledby="shc_'+FE[shChap].id+'">'+chapHTML(shChap)+'</div><a class="shl" href="'+esc(sheetEl.dataset.feat)+'">'+esc(shData().fp)+' →</a></div></div>'}
 function plansHTML(){const FE=window.SOFALY_FEATS,L=shL(),S=shData();
   return '<div class="shpl"><div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>'+esc(S.pl[0])+'</h3><p class="ld">'+esc(S.pl[1])+'</p><div class="shch">'+FE.slice().sort((a,b)=>b.f.length-a.f.length).map(x=>'<div style="--c:'+x.c+';--p:'+Math.round(x.f.length/FE.reduce((m,y)=>Math.max(m,y.f.length),1)*100)+'"><svg viewBox="0 0 24 24" fill="none" stroke="'+x.c+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>'+esc(L.ch[x.id]||x.id)+'<b>'+x.f.length+'</b></div>').join('')+'</div></div>'}
 function devHTML(){const D=shData().dv;
-  return '<div class="shd"><h3>'+esc(D.h1)+'</h3><p class="ld">'+esc(D.lead)+'</p><h5>'+esc(D.why_title)+'</h5><div class="shg">'+D.why.map((w,i)=>'<div class="shc"><div class="ic">'+shSv(SIC[i%3])+'</div><h4>'+esc(w[1])+'</h4><p>'+esc(w[2])+'</p></div>').join('')+'</div><h5>'+esc(D.can_title)+'</h5><div class="shg">'+D.can.map(c=>'<div class="shc"><h4>'+esc(c[0])+'</h4><em>'+esc(c[1])+'</em></div>').join('')+'</div><a class="shcta" href="'+esc(sheetEl.dataset.plug)+'">'+esc(D.cta_spec)+' →</a></div>'}
+  return '<div class="shd"><h3>'+esc(D.h1)+'</h3><p class="ld">'+esc(D.lead)+'</p><h4>'+esc(D.why_title)+'</h4><div class="shg">'+D.why.map((w,i)=>'<div class="shc"><div class="ic">'+shSv(SIC[i%3])+'</div><h5>'+esc(w[1])+'</h5><p>'+esc(w[2])+'</p></div>').join('')+'</div><h4>'+esc(D.can_title)+'</h4><div class="shg">'+D.can.map(c=>'<div class="shc"><h5>'+esc(c[0])+'</h5><em>'+esc(c[1])+'</em></div>').join('')+'</div><a class="shcta" href="'+esc(sheetEl.dataset.plug)+'">'+esc(D.cta_spec)+' →</a></div>'}
 const HG=[['hg_start',['inicio','controle','voz','painel','celular']],['hg_media',['tv','filmes','servicos','jogos']],['hg_home',['casa','relogio','clima','familia','lg']],['hg_system',['protetor','sistema','backup','unidade','claude']]];
 function helpTopics(j){const T=j.topicos||{},L=shL(),seen={};const gs=HG.map(g=>[g[0],g[1].filter(id=>T[id]&&(seen[id]=1))]);Object.keys(T).forEach(id=>{if(!seen[id])gs[gs.length-1][1].push(id)});
   return gs.filter(g=>g[1].length).map(g=>'<span class="sg">'+esc(L.ui[g[0]])+'</span>'+g[1].map(id=>'<button class="hq" type="button" data-g data-t="'+esc(id)+'" id="hq_'+esc(id)+'" aria-expanded="false" aria-controls="ha_'+esc(id)+'">'+esc(T[id].titulo)+'</button><div class="ha" id="ha_'+esc(id)+'" role="region" aria-labelledby="hq_'+esc(id)+'" hidden><b>'+esc(T[id].resumo)+'</b>'+esc(T[id].texto)+'</div>').join('')).join('')}

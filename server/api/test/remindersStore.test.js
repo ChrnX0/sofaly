@@ -102,3 +102,37 @@ test('wipe apaga tudo e cancela o alarme', async () => {
   assert.deepEqual(await r.meta(), { count: 0, next: null });
   assert.equal(c.alarm(), null);
 });
+
+test('apagar e reenviar o plano no mesmo dia não zera o contador de envios', async () => {
+  const { r, calls } = box();
+  const first = Array.from({ length: MAX_SENDS_PER_DAY }, (_, i) => it('a' + i, NOW + 1000 + i));
+  await r.plan(EP, first, NOW);
+  await r.alarm(NOW + 5000);
+  assert.equal(calls.length, MAX_SENDS_PER_DAY);
+  await r.wipe();
+  await r.plan(EP, [it('z', NOW + 6000)], NOW + 5500);
+  await r.alarm(NOW + 6000);
+  assert.equal(calls.length, MAX_SENDS_PER_DAY); // o novo item foi descartado pelo teto
+});
+
+test('redirecionamento (3xx) não conta como enviado e encerra o plano', async () => {
+  const { r, calls } = box(302);
+  await r.plan(EP, [it('a', NOW + 1000), it('b', NOW + 1001)], NOW);
+  await r.alarm(NOW + 2000);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(await r.meta(), { count: 0, next: null });
+  const sent = r.sql.exec('SELECT sent FROM home WHERE k = 1').toArray()[0].sent;
+  assert.equal(sent, 0);
+});
+
+test('falha de rede ao enviar não gasta o teto do dia (só resposta do serviço conta)', async () => {
+  const c = ctx(); const r = new Reminders(c, {});
+  let n = 0;
+  r.send = async () => { n += 1; throw new Error('rede caiu'); };
+  const items = Array.from({ length: MAX_SENDS_PER_DAY + 5 }, (_, i) => it(`a${i}`, NOW + 1000 + i));
+  await r.plan(EP, items, NOW);
+  await r.alarm(NOW + 2000);
+  // Antes, cada falha contava como envio: só MAX_SENDS_PER_DAY eram tentados e os 5 últimos eram descartados.
+  assert.equal(n, MAX_SENDS_PER_DAY + 5);
+  assert.equal((await r.meta()).count, MAX_SENDS_PER_DAY + 5); // todos seguem agendados para nova tentativa
+});

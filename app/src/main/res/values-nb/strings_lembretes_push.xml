@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Påminnelser på telefonen</string>
+    <string name="lpush_explica">Sender påminnelsene fra denne TV-en til den parede telefonen, selv når TV-en er av. Av som standard. Bare allerede krypterte varsler forlater TV-en; serveren kan ikke lese dem.</string>
+    <string name="lpush_celular">Paret telefon</string>
+    <string name="lpush_celular_sim">ja</string>
+    <string name="lpush_celular_nao">ingen (par en under Varsler)</string>
+    <string name="lpush_agendados">Påminnelser som venter i skyen</string>
+</resources>

@@ -80,4 +80,16 @@ class StorageModeRulesTest {
         val gb = 1024L * 1024 * 1024
         assertEquals(StorageModeRules.Motivo.PEN_LENTO, StorageModeRules.recomendar(1 * gb, 64 * gb, 8.0).motivo)
     }
+
+    @Test fun leituraNaoDeixaTemporarioOrfao() {
+        val c = br.paulo.tvlauncher.backup.StorageMode.comandoLer()
+        // Saída normal ou por prazo (SIGTERM): o trap apaga os 4 arquivos desta leitura.
+        assertTrue(c.contains("trap 'rm -f "))
+        assertTrue(c.contains(" EXIT;"))
+        // O trap vem ANTES de criar qualquer arquivo e o rm do fim não existe mais (era o único jeito de limpar).
+        assertTrue(c.indexOf("trap") < c.indexOf("> /data/local/tmp/sofaly-storage-"))
+        assertFalse(c.contains("; rm -f"))
+        // SIGKILL não roda trap: o início apaga leituras antigas, sem tocar numa em andamento (-mmin +2).
+        assertTrue(c.contains("-name 'sofaly-storage-*' -mmin +2"))
+    }
 }

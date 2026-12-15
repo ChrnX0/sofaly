@@ -53,7 +53,9 @@ object PlayerArmazem {
     fun arquivoCanais(ctx: Context, fonte: FonteTv): File {
         if (PlayerDados.cacheSemSegredo(fonte)) return File(pastaCatalogo(ctx), nomeCanais(fonte))
         if (m3uLimpas.add(fonte.id)) runCatching {
-            pastaCatalogo(ctx).listFiles { f -> f.name == "${fonte.id}.canais.json" || f.name.startsWith("${fonte.id}.canais.json.tmp-") }
+            pastaCatalogo(ctx).listFiles { f -> f.name == "${fonte.id}.canais.json" || f.name.startsWith("${fonte.id}.canais.json.tmp-") ||
+                // e a cópia binária dele (CatalogBin), que também leva os endereços
+                f.name == "${fonte.id}.canais.json.bin" || f.name.startsWith("${fonte.id}.canais.json.bin.tmp-") }
                 ?.forEach { it.delete() }
         }
         return File(pasta(ctx), nomeCanais(fonte))
