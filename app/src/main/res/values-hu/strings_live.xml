@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">Hivatalos élő TV</string>
+    <string name="live_tv_title">Ingyenes csatornák</string>
     <string name="live_tv_sub">A csatornák saját maguk által közzétett adásai</string>
     <string name="live_now">Most élő</string>
     <string name="live_off">Most nincs adásban</string>

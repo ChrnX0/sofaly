@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">Offisiell direkte-TV</string>
+    <string name="live_tv_title">Gratis kanaler</string>
     <string name="live_tv_sub">Sendinger kanalene selv publiserer</string>
     <string name="live_now">Direkte nå</string>
     <string name="live_off">Ikke på lufta nå</string>
