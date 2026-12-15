@@ -332,9 +332,16 @@ class PlayerActivity : Activity() {
         // AQUI e SÍNCRONO (Revisão v501551): o Android só retoma a HOME depois que este onPause termina
         // (A.onPause, B.onResume, A.onStop). Gravando no onStop, ou em outra thread, a HOME lia o arquivo antes
         // e a pílula só aparecia no tique de 60 s. Um arquivo pequeno com rename atômico: poucos ms.
-        atual?.takeIf { PlayerFiltro.podeIrParaHome(it, filtro.ocultas, parental) }?.id?.let { id ->
-            PlayerArmazem.marcarSaida(applicationContext, id)
+        val c = atual
+        if (c != null && PlayerFiltro.podeIrParaHome(c, filtro.ocultas, parental)) PlayerArmazem.marcarSaida(applicationContext, c.id)
+        // Uma linha por saída: na prova da Sala (15/12/2026) não havia como ver se a marca foi gravada (o arquivo é privado).
+        val estado = when {
+            c == null -> "sem canal"
+            c.id.isEmpty() -> "id vazio"
+            PlayerFiltro.podeIrParaHome(c, filtro.ocultas, parental) -> "marcada"
+            else -> "canal oculto ou bloqueado"
         }
+        android.util.Log.i("TvLauncher.Pilulas", "saida: $estado")
     }
 
     override fun onStop() {
