@@ -67,7 +67,7 @@ class PedidoDhizukuActivity : Activity() {
             respondido = true
             try {
                 ouvinte?.onRequestPermission(if (permitido) PackageManager.PERMISSION_GRANTED else PackageManager.PERMISSION_DENIED)
-            } catch (_: Throwable) {}
+            } catch (_: Throwable) {} // enfeite do pedido (ícone/rótulo); a decisão com PIN não depende dele
         }
         if (!isFinishing) finish()
     }

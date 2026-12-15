@@ -101,9 +101,9 @@ object PareamentoNaTv {
     fun fechar(ctx: Context) {
         val app = ctx.applicationContext
         principal.removeCallbacks(prazo)
-        ouvinte?.let { try { (app.getSystemService(Context.NSD_SERVICE) as NsdManager).stopServiceDiscovery(it) } catch (_: Exception) {} }
+        ouvinte?.let { try { (app.getSystemService(Context.NSD_SERVICE) as NsdManager).stopServiceDiscovery(it) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         ouvinte = null
-        janela?.let { j -> try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {} }
+        janela?.let { j -> try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         janela = null; botaoParear = null
     }
 
@@ -204,7 +204,7 @@ object PareamentoNaTv {
         // Vai para baixo à esquerda: na tela "Parear com o dispositivo" da TV o CÓDIGO fica na metade direita, e a
         // esquerda só tem o título. Medido em 04/11/2026: no canto superior direito a janela cobria o código.
         p.gravity = Gravity.BOTTOM or Gravity.START
-        try { j.context.getSystemService(WindowManager::class.java).updateViewLayout(j, p) } catch (_: Exception) {}
+        try { j.context.getSystemService(WindowManager::class.java).updateViewLayout(j, p) } catch (_: Exception) {} // ajuste de posição da janela de ajuda; se falhar, ela fica onde estava
         // Código já lido da tela: o foco vai direto para "Parear" (falta só o OK no controle); senão, para o teclado.
         (if (codigo.length == 6) botaoParear else j.tag as? View)?.requestFocus()
     }
@@ -271,7 +271,7 @@ object PareamentoNaTv {
             .ifEmpty { listOfNotNull(try { svc.rootInActiveWindow } catch (_: Exception) { null }) }
         for (raiz in raizes) {
             if (raiz.packageName?.toString() == svc.packageName) continue   // a nossa janela tem os dígitos do teclado
-            try { andar(raiz, 0) } catch (_: Exception) {}
+            try { andar(raiz, 0) } catch (_: Exception) {} // a leitura do código pela acessibilidade tenta de novo no próximo evento de tela
         }
         return saida
     }

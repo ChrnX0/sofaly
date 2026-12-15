@@ -82,12 +82,12 @@ object PainelFicha {
         try {
             val dpm = ctx.getSystemService(DevicePolicyManager::class.java)
             dpm.activeAdmins?.forEach { if (it.packageName != ctx.packageName) por(it.packageName, "administrador do aparelho") }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // campo opcional da ficha; sem ele o item sai sem essa linha
         try {
             val r = ctx.packageManager.resolveActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://exemplo.com")),
                 PackageManager.MATCH_DEFAULT_ONLY)
             r?.activityInfo?.packageName?.takeIf { it != "android" }?.let { por(it, "abre os links (navegador padrão)") }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // campo opcional da ficha; sem ele o item sai sem essa linha
         return m.mapValues { it.value.distinct() }
     }
 

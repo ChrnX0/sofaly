@@ -222,7 +222,7 @@ class BoasVindasActivity : Activity() {
         Settings.Global.getInt(contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
 
     private fun abrir(i: Intent) = try { startActivity(i) } catch (e: Exception) {
-        try { startActivity(Intent(Settings.ACTION_SETTINGS)) } catch (_: Exception) {}
+        AbrirOuAvisar.tela(this, Intent(Settings.ACTION_SETTINGS))
     }
 
     // ---------------------------------------------------------------- peças (mesmo estilo das Configurações)

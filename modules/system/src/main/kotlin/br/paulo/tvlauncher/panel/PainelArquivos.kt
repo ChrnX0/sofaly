@@ -205,7 +205,7 @@ object PainelArquivos {
 
     /** Foto, vídeo e música recebidos aparecem logo nos apps de mídia da TV (sem esperar o Android varrer sozinho). */
     fun avisarGaleria(ctx: Context, f: File) {
-        try { MediaScannerConnection.scanFile(ctx, arrayOf(f.path), null, null) } catch (_: Exception) {}
+        try { MediaScannerConnection.scanFile(ctx, arrayOf(f.path), null, null) } catch (_: Exception) {} // indexar na galeria é conveniência; o arquivo já foi gravado
     }
 
     // ---------------------------------------------------------------- nova pasta e apagar

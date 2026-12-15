@@ -52,7 +52,7 @@ object ServidorShizuku {
             // Rotação (revisão de 04/11/2026): o log crescia sem limite — o guardião escreve a cada boot e a cada 10 min.
             if (f.length() > LOG_MAX) f.renameTo(File(f.path + ".1"))
             f.appendText("[shizuku] $linha\n")
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // limpeza ao parar o servidor; já estando fechado, não muda nada
     }
 
     /** Teto da saída guardada na memória (auditoria 10/11/2026): um `cat` de vídeo ou `cat /dev/zero` pelo MCP lotava a
@@ -175,10 +175,10 @@ object ServidorShizuku {
                 // Vale também na pista RÁPIDA (exceção consciente ao "só a lenta mexe na conexão", revisão de 10/11/2026):
                 // o open() não tem outro jeito de acordar, e um openStream sem OKAY por [limiteMs] quer dizer que a
                 // conexão está quebrada para todos (inclusive para um comando longo da lenta). A próxima chamada reconecta.
-                if (f != null) try { f.close() } catch (_: Exception) {}
+                if (f != null) try { f.close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
                 // AdbConnection.close() não usa a trava do gerenciador: fecha o socket, e isso acorda o open() com erro.
                 // (m.disconnect() aqui ficaria esperando a mesma trava que o open() preso segura: travava as duas threads.)
-                else if (abrindo.get()) try { conexaoRef.get()?.close() } catch (_: Exception) {}
+                else if (abrindo.get()) try { conexaoRef.get()?.close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
             }
         }
         return try {
@@ -191,10 +191,10 @@ object ServidorShizuku {
             val fluxo = try { m.openStream("shell:${ComandoAscii.preparar(cmd)}") /* acento quebra a libadb: ver ComandoAscii */ } finally { abrindo.set(false) }
             fluxoRef.set(fluxo)
             // Na libadb 3.1.1 isto só faz flush (não manda CLSE nem fecha o stdin do comando); fica por inofensivo.
-            try { fluxo.openOutputStream().close() } catch (_: Exception) {}
+            try { fluxo.openOutputStream().close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
             val lido = lerAteOFim(ctx, fluxo)
             acabou.compareAndSet(false, true)   // terminou antes do vigia: a saída é inteira
-            try { fluxo.close() } catch (_: Exception) {}
+            try { fluxo.close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
             Log.i(TAG, "comando '${resumo(cmd)}' em ${android.os.SystemClock.elapsedRealtime() - inicio} ms (sem o autoConnect)")
             resultado(lido, estourou.get(), limiteMs)
         } catch (e: Throwable) {
@@ -203,7 +203,7 @@ object ServidorShizuku {
             // o comando que a outra pista estiver rodando. Então só derruba (limpeza) se a conexão já caiu de fato; uma
             // conexão travada é tratada pelo vigia acima (openStream sem resposta). A próxima chamada reconecta.
             // Na pista rápida não mexe nunca: quem confere é a lenta (GuardiaoShizuku.conferirConexao).
-            if (gerenciaConexao && !m.isConnected) try { m.disconnect() } catch (_: Exception) {}
+            if (gerenciaConexao && !m.isConnected) try { m.disconnect() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
             null
         } finally {
             acabou.set(true)

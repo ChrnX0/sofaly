@@ -94,7 +94,7 @@ object ShellProprio {
             }
             try {
                 nsd.discoverServices(tipo, NsdManager.PROTOCOL_DNS_SD, ouvinte)
-                Handler(Looper.getMainLooper()).postDelayed({ try { nsd.stopServiceDiscovery(ouvinte) } catch (_: Exception) {} }, 6000)
+                Handler(Looper.getMainLooper()).postDelayed({ try { nsd.stopServiceDiscovery(ouvinte) } catch (_: Exception) {} }, 6000)   // limpeza: se já estava fechado/solto, não muda nada
             } catch (e: Exception) { Log.w(TAG, "discoverServices $tipo: $e") }
         }
     }

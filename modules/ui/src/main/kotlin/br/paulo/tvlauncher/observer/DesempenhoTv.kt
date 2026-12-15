@@ -177,7 +177,7 @@ object DesempenhoTv {
                 }
             }
         }
-        try { a.window.addOnFrameMetricsAvailableListener(o, Handler(fio.looper)); ouvinte = o } catch (_: Exception) {}
+        try { a.window.addOnFrameMetricsAvailableListener(o, Handler(fio.looper)); ouvinte = o } catch (_: Exception) {} // medição de desempenho é opcional; sem ela o app roda igual
     }
 
     fun desligar(a: Activity) {
@@ -188,7 +188,7 @@ object DesempenhoTv {
         // e reabrir o trecho: a próxima visita somaria o tempo fora da HOME (revisão do #764). Fechado, nada conta até o
         // próximo ligar(), que volta a marcar o início.
         contarDesde = Long.MAX_VALUE
-        try { a.window.removeOnFrameMetricsAvailableListener(o) } catch (_: Exception) {}
+        try { a.window.removeOnFrameMetricsAvailableListener(o) } catch (_: Exception) {} // limpeza: se o ouvinte já foi solto, não há o que fazer
         // Rodada começada no aquecimento do processo e não fechada: sem zerar, ela terminaria horas depois e seria jogada
         // fora como aquecimento. Só essa é zerada: as outras seguem somando visitas curtas à HOME (uma ida de 5-10 s
         // nunca chega a 600 quadros sozinha; revisão 30/11/2026). Na thread dos quadros, a mesma do julgar().

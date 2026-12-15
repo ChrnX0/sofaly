@@ -239,7 +239,7 @@ class BuscaActivity : Activity() {
     }
 
     internal fun abrirRadio(termo: String) {
-        try { startActivity(TvScreens.intent(this, TvScreens.RADIO).putExtra(TvScreens.SEARCH_EXTRA, termo)) } catch (_: Exception) {}
+        AbrirOuAvisar.tela(this, TvScreens.intent(this, TvScreens.RADIO).putExtra(TvScreens.SEARCH_EXTRA, termo))
     }
 
     private fun idsDoCatalogo(serie: Boolean): Set<Int> = runCatching {

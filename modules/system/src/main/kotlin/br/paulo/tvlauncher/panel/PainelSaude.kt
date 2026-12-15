@@ -42,18 +42,18 @@ object PainelSaude {
             val meminfo = lerMeminfo(File("/proc/meminfo").readText())
             meminfo["SwapTotal"]?.let { o.put("swapTotal", it) }
             meminfo["SwapFree"]?.let { o.put("swapLivre", it) }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // sensor opcional: aparelho sem ele só não mostra esse campo
         try {
             val s = StatFs(Environment.getDataDirectory().path)
             o.put("discoLivre", s.availableBytes).put("discoTotal", s.totalBytes)
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // sensor opcional: aparelho sem ele só não mostra esse campo
         o.put("ligadaHa", SystemClock.elapsedRealtime())
         try {   // ideia 41: quando o armazenamento enche, pela medida de cada dia
             val s = StatFs(Environment.getDataDirectory().path)
             TendenciaDisco.diasAteEncher(DiskTrend.points(ctx), LocalDate.now(), s.totalBytes)?.let { o.put("discoDiasAteEncher", it) }
             o.put("discoMedidas", DiskTrend.points(ctx).size)
-        } catch (_: Exception) {}
-        try { o.put("termico", rotuloTermico(ctx.getSystemService(PowerManager::class.java).currentThermalStatus)) } catch (_: Exception) {}
+        } catch (_: Exception) {} // sensor opcional: aparelho sem ele só não mostra esse campo
+        try { o.put("termico", rotuloTermico(ctx.getSystemService(PowerManager::class.java).currentThermalStatus)) } catch (_: Exception) {} // sensor opcional: aparelho sem ele só não mostra esse campo
 
         var zonas = lerZonasDireto()
         if (zonas.isEmpty() && comShell) zonas = TvShell.run(ctx, CMD_TEMPERATURA)?.let { lerZonas(it) } ?: emptyList()
