@@ -80,8 +80,9 @@ export class Reminders extends DurableObject {
           body: fromB64(it.body),
         });
         status = r.status;
-      } catch { status = 0; }
-      sent += 1;
+      } catch (e) { status = 0; console.warn('reminders: envio falhou', e?.name); }
+      // Só conta no teto do dia o que chegou ao serviço de push: falha de rede não gasta a cota (MAX_TRIES já limita as repetições).
+      if (status !== 0) sent += 1;
       if (status === 404 || status === 410) { // inscrição morreu: nada mais a fazer por esta casa
         this.sql.exec('DELETE FROM items');
         break;

@@ -28,4 +28,11 @@ class VaultTvTest {
         assertEquals(VaultTv.Res.OK, e.res); assertEquals(123L, e.bytes); assertEquals(1700000000000L, e.em)
         assertEquals(VaultTv.Res.VAZIO, VaultTv.lerMeta("""{"exists":false}""").res)
     }
+
+    @Test fun erroQueNaoEDeRedeNaoEscapa() {
+        assertEquals(VaultTv.Res.SEM_REDE to null, VaultTv.proteger { throw java.io.IOException("sem rede") })
+        // Antes só IOException era pega: um erro de outro tipo subia até a tela e deixava `rodando = true`.
+        assertEquals(VaultTv.Res.RECUSADO to null, VaultTv.proteger { throw IllegalStateException("resposta ilegível") })
+        assertEquals(VaultTv.Res.OK to "x", VaultTv.proteger { VaultTv.Res.OK to "x" })
+    }
 }
