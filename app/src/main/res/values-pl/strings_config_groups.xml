@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Język, kopia zapasowa, pamięć, aktualizacje</string>
     <string name="cfgg_g10_det">Instrukcja, diagnostyka, zgłoś problem</string>
     <string name="cfgg_g11_det">Dodatki i narzędzia techniczne</string>
+    <string name="cfgg_cartoes">Karty ekranu głównego · włączone %1$d z %2$d</string>
 </resources>

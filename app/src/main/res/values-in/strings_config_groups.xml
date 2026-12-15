@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Bahasa, cadangan, penyimpanan, pembaruan</string>
     <string name="cfgg_g10_det">Panduan, diagnosis, laporkan masalah</string>
     <string name="cfgg_g11_det">Ekstra dan alat teknis</string>
+    <string name="cfgg_cartoes">Kartu layar utama · %1$d dari %2$d aktif</string>
 </resources>

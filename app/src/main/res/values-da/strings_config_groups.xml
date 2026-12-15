@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Sprog, sikkerhedskopi, lager, opdateringer</string>
     <string name="cfgg_g10_det">Manual, fejlfinding, rapportér et problem</string>
     <string name="cfgg_g11_det">Ekstra og tekniske værktøjer</string>
+    <string name="cfgg_cartoes">Kort på startskærmen · %1$d af %2$d slået til</string>
 </resources>

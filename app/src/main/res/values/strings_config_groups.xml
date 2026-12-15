@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Language, backup, storage, updates</string>
     <string name="cfgg_g10_det">Manual, diagnosis, report a problem</string>
     <string name="cfgg_g11_det">Extras and technical tools</string>
+    <string name="cfgg_cartoes">Home screen cards · %1$d of %2$d on</string>
 </resources>

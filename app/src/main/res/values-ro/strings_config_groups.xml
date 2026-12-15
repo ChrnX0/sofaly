@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Limbă, copie de rezervă, stocare, actualizări</string>
     <string name="cfgg_g10_det">Manual, diagnostic, raportează o problemă</string>
     <string name="cfgg_g11_det">Extra și instrumente tehnice</string>
+    <string name="cfgg_cartoes">Carduri pe ecranul principal · %1$d din %2$d pornite</string>
 </resources>

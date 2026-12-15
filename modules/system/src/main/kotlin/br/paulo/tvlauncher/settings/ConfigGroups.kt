@@ -9,9 +9,9 @@ import br.paulo.tvlauncher.resources.R
  * Porquê: Paulo achou a tela de Configurações ruim de navegar (9 abas com nomes de sistema, ~217 ajustes) e pediu
  * "algo melhor classificado/agrupado". Para quê: achar o ajuste pela tarefa, sem decorar onde ele mora.
  * Como: cada linha que existe hoje na TV aponta para um [Grupo] pelo nome do seu título ([POR_TITULO]) e cada chave
- * dos Extras pelo seu nome ([POR_CHAVE_EXTRAS]). O mapa é a base comum das 3 propostas de tela (duas colunas,
- * mosaico, busca primeiro; desenhos em design/config-agrupada/ nos arquivos do projeto) e ainda NÃO muda nada na
- * tela: a escolha da proposta é do Paulo. Com o que se liga: a busca dos ajustes ([BuscaAjustes]) e o mapa de abas
+ * dos Extras pelo seu nome ([POR_CHAVE_EXTRAS]). Paulo escolheu "B + duas colunas" (15/12/2026): no uso Completo a
+ * tela mostra à esquerda a busca e os 11 grupos e à direita as linhas do grupo (GroupsMenu.kt, em :ui), com os
+ * cartões da tela inicial num cabeçalho que abre no lugar. Com o que se liga: a busca dos ajustes ([BuscaAjustes]) e o mapa de abas
  * dos Extras ([ExtrasAbas]). ConfigGroupsTest garante que toda linha nova das Configurações e toda chave nova dos
  * Extras ganhe um grupo.
  */

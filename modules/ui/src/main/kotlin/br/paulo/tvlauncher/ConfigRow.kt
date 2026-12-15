@@ -31,6 +31,9 @@ internal class LinhaCfg(private val tela: ConfigLauncherActivity, focavel: Boole
     private var tSeta: TextView? = null
     private var focada = false
     private var ligadoAgora: Boolean? = null
+    /** O nome da linha (a tela de grupos classifica a linha por ele) e o estado da chave, se ela tiver uma. */
+    val tituloTexto: String get() = tTitulo.text.toString()
+    val estaLigado: Boolean? get() = ligadoAgora
     private val direita = FrameLayout(tela)
     private var trilho: View? = null
     private var bolinha: View? = null

@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">语言、备份、存储、更新</string>
     <string name="cfgg_g10_det">说明书、诊断、报告问题</string>
     <string name="cfgg_g11_det">附加功能和技术工具</string>
+    <string name="cfgg_cartoes">主屏幕卡片 · 已开启 %1$d/%2$d</string>
 </resources>

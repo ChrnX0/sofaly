@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">ภาษา สำรองข้อมูล พื้นที่เก็บข้อมูล อัปเดต</string>
     <string name="cfgg_g10_det">คู่มือ การวินิจฉัย แจ้งปัญหา</string>
     <string name="cfgg_g11_det">ส่วนเสริมและเครื่องมือทางเทคนิค</string>
+    <string name="cfgg_cartoes">การ์ดหน้าจอหลัก · เปิด %1$d จาก %2$d</string>
 </resources>

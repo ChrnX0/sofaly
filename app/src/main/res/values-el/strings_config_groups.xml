@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Γλώσσα, αντίγραφο ασφαλείας, χώρος, ενημερώσεις</string>
     <string name="cfgg_g10_det">Οδηγός, διάγνωση, αναφορά προβλήματος</string>
     <string name="cfgg_g11_det">Πρόσθετα και τεχνικά εργαλεία</string>
+    <string name="cfgg_cartoes">Κάρτες αρχικής οθόνης · %1$d από %2$d ενεργές</string>
 </resources>

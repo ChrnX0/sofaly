@@ -19,7 +19,7 @@ private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
 /** As seções das Configurações: cabeçalho, assuntos relacionados, índice e o salto para uma seção (refatoração G, 03/12/2026). Só mudou de arquivo: são extensões da ConfigLauncherActivity. */
 
 internal fun ConfigLauncherActivity.secao(c: LinearLayout, titulo: String) {
-    val v = Estilo.secao(this, titulo).apply { setPaddingRelative(dp(8), dp(Estilo.E3), 0, dp(Estilo.E1)) }
+    val v = Estilo.secao(this, titulo).apply { setPaddingRelative(dp(8), dp(Estilo.E3), 0, dp(Estilo.E1)); tag = "secao" }
     c.addView(v)
     if (c === conteudo && indexando < 0) secoesDaAba += titulo to v   // para o índice e o "Conversa com"
 }
@@ -100,7 +100,7 @@ internal fun ConfigLauncherActivity.irParaSecao(aba: Int, titulo: String) {
         // foco no 1º item visível do menu (a 1ª aba da porta), o ouvinte dele trocava abaAtual e, 140 ms depois, a aba
         // dele abria por cima: Casa > "Painel no navegador · Acesso remoto" voltava para a Casa (caça r31, 03/12/2026).
         mostrarAbasDoUso()   // o menu já é o da porta do destino: o item [aba] fica visível e pode receber o foco
-        itensMenu.getOrNull(aba)?.requestFocus()
+        itemDoMenu(aba)?.requestFocus()
         ui.removeCallbacks(trocarAba)
         mostrarAba(aba)
         itensMenu.forEachIndexed { j, t -> pintarItemMenu(t, foco = false, escolhido = j == abaAtual) }

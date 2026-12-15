@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Dil, yedek, depolama, güncellemeler</string>
     <string name="cfgg_g10_det">Kılavuz, tanılama, sorun bildir</string>
     <string name="cfgg_g11_det">Ekstralar ve teknik araçlar</string>
+    <string name="cfgg_cartoes">Ana ekran kartları · %2$d karttan %1$d açık</string>
 </resources>

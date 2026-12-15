@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">اللغة والنسخ الاحتياطي والتخزين والتحديثات</string>
     <string name="cfgg_g10_det">الدليل والتشخيص والإبلاغ عن مشكلة</string>
     <string name="cfgg_g11_det">الإضافات والأدوات التقنية</string>
+    <string name="cfgg_cartoes">بطاقات الشاشة الرئيسية · %1$d من %2$d مفعّلة</string>
 </resources>

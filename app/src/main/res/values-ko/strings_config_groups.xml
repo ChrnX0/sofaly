@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">언어, 백업, 저장 공간, 업데이트</string>
     <string name="cfgg_g10_det">설명서, 진단, 문제 신고</string>
     <string name="cfgg_g11_det">추가 기능과 기술 도구</string>
+    <string name="cfgg_cartoes">홈 화면 카드 · %2$d개 중 %1$d개 켜짐</string>
 </resources>

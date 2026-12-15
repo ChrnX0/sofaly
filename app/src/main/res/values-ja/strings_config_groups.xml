@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">言語、バックアップ、ストレージ、アップデート</string>
     <string name="cfgg_g10_det">マニュアル、診断、問題を報告</string>
     <string name="cfgg_g11_det">エクストラと技術ツール</string>
+    <string name="cfgg_cartoes">ホーム画面のカード · %2$d 件中 %1$d 件オン</string>
 </resources>

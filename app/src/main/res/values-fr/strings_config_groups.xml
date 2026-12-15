@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Langue, sauvegarde, stockage, mises à jour</string>
     <string name="cfgg_g10_det">Manuel, diagnostic, signaler un problème</string>
     <string name="cfgg_g11_det">Extras et outils techniques</string>
+    <string name="cfgg_cartoes">Cartes de l’écran d’accueil · %1$d sur %2$d activées</string>
 </resources>

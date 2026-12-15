@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Ngôn ngữ, sao lưu, bộ nhớ, cập nhật</string>
     <string name="cfgg_g10_det">Hướng dẫn, chẩn đoán, báo lỗi</string>
     <string name="cfgg_g11_det">Tiện ích thêm và công cụ kỹ thuật</string>
+    <string name="cfgg_cartoes">Thẻ màn hình chính · bật %1$d/%2$d</string>
 </resources>

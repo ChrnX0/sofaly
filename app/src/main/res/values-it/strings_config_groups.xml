@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Lingua, backup, memoria, aggiornamenti</string>
     <string name="cfgg_g10_det">Manuale, diagnosi, segnala un problema</string>
     <string name="cfgg_g11_det">Extra e strumenti tecnici</string>
+    <string name="cfgg_cartoes">Schede della schermata Home · %1$d di %2$d attive</string>
 </resources>

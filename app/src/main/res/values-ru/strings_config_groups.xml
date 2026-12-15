@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Язык, резервная копия, память, обновления</string>
     <string name="cfgg_g10_det">Руководство, диагностика, сообщить о проблеме</string>
     <string name="cfgg_g11_det">Дополнения и технические инструменты</string>
+    <string name="cfgg_cartoes">Карточки главного экрана · включено %1$d из %2$d</string>
 </resources>

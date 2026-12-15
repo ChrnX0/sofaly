@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Kieli, varmuuskopio, tallennustila, päivitykset</string>
     <string name="cfgg_g10_det">Käyttöopas, vianmääritys, ilmoita ongelmasta</string>
     <string name="cfgg_g11_det">Lisäosat ja tekniset työkalut</string>
+    <string name="cfgg_cartoes">Aloitusnäytön kortit · %1$d/%2$d päällä</string>
 </resources>

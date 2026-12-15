@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Jazyk, záloha, úložiště, aktualizace</string>
     <string name="cfgg_g10_det">Návod, diagnostika, nahlásit problém</string>
     <string name="cfgg_g11_det">Doplňky a technické nástroje</string>
+    <string name="cfgg_cartoes">Karty domovské obrazovky · zapnuto %1$d z %2$d</string>
 </resources>

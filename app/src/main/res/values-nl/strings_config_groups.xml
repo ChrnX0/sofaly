@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Taal, back-up, opslag, updates</string>
     <string name="cfgg_g10_det">Handleiding, diagnose, probleem melden</string>
     <string name="cfgg_g11_det">Extra’s en technische hulpmiddelen</string>
+    <string name="cfgg_cartoes">Kaarten op het startscherm · %1$d van %2$d aan</string>
 </resources>

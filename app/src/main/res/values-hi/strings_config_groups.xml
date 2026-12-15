@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">भाषा, बैकअप, स्टोरेज, अपडेट</string>
     <string name="cfgg_g10_det">गाइड, जाँच, समस्या बताएँ</string>
     <string name="cfgg_g11_det">अतिरिक्त और तकनीकी टूल</string>
+    <string name="cfgg_cartoes">होम स्क्रीन कार्ड · %2$d में से %1$d चालू</string>
 </resources>

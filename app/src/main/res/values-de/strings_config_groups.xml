@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Sprache, Sicherung, Speicher, Updates</string>
     <string name="cfgg_g10_det">Handbuch, Diagnose, Problem melden</string>
     <string name="cfgg_g11_det">Extras und technische Werkzeuge</string>
+    <string name="cfgg_cartoes">Karten im Startbildschirm · %1$d von %2$d an</string>
 </resources>

@@ -26,4 +26,5 @@
     <string name="cfgg_g9_det">Idioma, copia, almacenamiento, versión</string>
     <string name="cfgg_g10_det">Manual, diagnóstico, informar de un problema</string>
     <string name="cfgg_g11_det">Extras y herramientas técnicas</string>
+    <string name="cfgg_cartoes">Tarjetas de la pantalla de inicio · %1$d de %2$d activadas</string>
 </resources>
