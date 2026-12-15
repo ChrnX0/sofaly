@@ -42,7 +42,8 @@ export class Reminders extends DurableObject {
 
   async wipe() {
     this.sql.exec('DELETE FROM items');
-    this.sql.exec('DELETE FROM home');
+    // Apaga o endereço do push, mas o contador do dia fica: apagar e reenviar o plano não zera o teto de envios.
+    this.sql.exec("UPDATE home SET endpoint = ''");
     await this.ctx.storage.deleteAlarm();
     return { ok: true };
   }
@@ -81,7 +82,12 @@ export class Reminders extends DurableObject {
         });
         status = r.status;
       } catch { status = 0; }
-      sent += 1;
+      const ok = status >= 200 && status < 300;
+      if (ok) sent += 1; // só 2xx conta como enviado (3xx não é seguido: o endereço não vale)
+      if (status >= 300 && status < 400) { // redirecionamento: endereço inválido, nada mais a fazer por esta casa
+        this.sql.exec('DELETE FROM items');
+        break;
+      }
       if (status === 404 || status === 410) { // inscrição morreu: nada mais a fazer por esta casa
         this.sql.exec('DELETE FROM items');
         break;
