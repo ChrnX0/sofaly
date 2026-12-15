@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Recordatorios en el móvil</string>
+    <string name="lpush_explica">Envía los recordatorios de esta TV al móvil que vinculaste, incluso con la TV apagada. Desactivado por defecto. Solo salen de la TV avisos ya cifrados; el servidor no puede leerlos.</string>
+    <string name="lpush_celular">Móvil vinculado</string>
+    <string name="lpush_celular_sim">sí</string>
+    <string name="lpush_celular_nao">ninguno (vincula uno en Avisos)</string>
+    <string name="lpush_agendados">Recordatorios esperando en la nube</string>
+</resources>

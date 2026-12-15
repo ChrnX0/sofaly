@@ -37,10 +37,10 @@ class BackupAcessoTest {
 
     @Test fun consentimentoDeAjudarOutrasCasasNaoViajaNoBackup() {
         val k = BackupCompleto.CONSENTIMENTOS_DA_TV.toList()
-        assertEquals(setOf("sofy_community_share", "sofy_fleet_consent", "sentry_report", "vault_cloud"), BackupCompleto.CONSENTIMENTOS_DA_TV)
-        val backup = JSONObject().put(k[0], n(2)).put(k[1], n(2)).put(k[2], n(2)).put(k[3], n(2)).put("outra", n(1))
+        assertEquals(setOf("sofy_community_share", "sofy_fleet_consent", "sentry_report", "vault_cloud", "reminders_push", "reminders_push_estado"), BackupCompleto.CONSENTIMENTOS_DA_TV)
+        val backup = JSONObject().put(k[0], n(2)).put(k[1], n(2)).put(k[2], n(2)).put(k[3], n(2)).put(k[4], n(2)).put(k[5], n(2)).put("outra", n(1))
         BackupCompleto.manterConsentimentosDaTv(backup, JSONObject())   // TV zerada: fica desligado
-        assertFalse(backup.has(k[0])); assertFalse(backup.has(k[1])); assertFalse(backup.has(k[2])); assertFalse(backup.has(k[3]))
+        assertFalse(backup.has(k[0])); assertFalse(backup.has(k[1])); assertFalse(backup.has(k[2])); assertFalse(backup.has(k[3])); assertFalse(backup.has(k[4])); assertFalse(backup.has(k[5]))
         assertTrue(backup.has("outra"))
     }
 

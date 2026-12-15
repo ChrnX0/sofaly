@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">휴대폰 알림 미리 받기</string>
+    <string name="lpush_explica">TV가 꺼져 있어도 이 TV의 미리 알림을 연결된 휴대폰으로 보냅니다. 기본값은 꺼짐입니다. 이미 암호화된 알림만 TV 밖으로 나가며 서버는 읽을 수 없습니다.</string>
+    <string name="lpush_celular">연결된 휴대폰</string>
+    <string name="lpush_celular_sim">있음</string>
+    <string name="lpush_celular_nao">없음(알림에서 연결)</string>
+    <string name="lpush_agendados">클라우드에서 대기 중인 미리 알림</string>
+</resources>

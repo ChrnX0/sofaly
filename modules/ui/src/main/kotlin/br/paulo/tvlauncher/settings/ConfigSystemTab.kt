@@ -81,6 +81,11 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.VAULT))
     }, lp())
+    // Lembretes no celular (LembretesPush.kt, 15/12/2026): desligado por padrão; só com celular inscrito em Avisos.
+    c.addView(linha(getString(R.string.lpush_titulo), getString(R.string.lpush_explica), seta = true) {
+        reconstruirAoVoltar = true
+        startActivity(TvScreens.intent(this, TvScreens.REMINDERS_PUSH))
+    }, lp())
 
     // Pen drive e armazenamento (20/11/2026, StorageActivity): comum, misto ou memória da TV, e quais apps vão para ele.
     // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).

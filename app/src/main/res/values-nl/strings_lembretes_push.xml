@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Herinneringen op je telefoon</string>
+    <string name="lpush_explica">Stuurt de herinneringen van deze tv naar de gekoppelde telefoon, ook als de tv uit staat. Standaard uit. Alleen al versleutelde meldingen verlaten de tv; de server kan ze niet lezen.</string>
+    <string name="lpush_celular">Gekoppelde telefoon</string>
+    <string name="lpush_celular_sim">ja</string>
+    <string name="lpush_celular_nao">geen (koppel er een bij Meldingen)</string>
+    <string name="lpush_agendados">Herinneringen die in de cloud wachten</string>
+</resources>

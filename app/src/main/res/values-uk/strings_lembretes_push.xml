@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Нагадування на телефоні</string>
+    <string name="lpush_explica">Надсилає нагадування цього телевізора на прив\'язаний телефон, навіть коли телевізор вимкнено. За замовчуванням вимкнено. З телевізора виходять лише вже зашифровані сповіщення; сервер не може їх прочитати.</string>
+    <string name="lpush_celular">Прив\'язаний телефон</string>
+    <string name="lpush_celular_sim">так</string>
+    <string name="lpush_celular_nao">немає (прив\'яжіть у Сповіщеннях)</string>
+    <string name="lpush_agendados">Нагадування, що чекають у хмарі</string>
+</resources>
