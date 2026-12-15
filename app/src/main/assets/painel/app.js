@@ -86,6 +86,8 @@ let relogioSemTv = null;
 function tvRespondeu() {
   falhasSeguidas = 0;
   const f = $('faixaSemTv');
+  // Leitor de tela: o sumiço é falado (a faixa é role=alert); a volta também, mas só se a faixa chegou a aparecer.
+  if (f && !f.hidden) falarNaRegiao('A TV voltou');
   if (f) f.hidden = true;
   clearInterval(relogioSemTv); relogioSemTv = null;
 }
@@ -177,8 +179,14 @@ function mostrar(el, texto) { el.textContent = texto; el.hidden = !texto; falarR
  * (resposta a um clique): descrições que carregam com a aba não são faladas, e quem já é região viva não fala duas vezes.
  */
 function falarResultado(el, texto) {
+  if (!texto || !/^status/.test(el.id || '') || el.closest('[aria-live],[role="alert"],[role="status"]')) return;
+  falarNaRegiao(texto);
+}
+
+/** Fala um texto (na língua do painel) pela região viva única #falaPainel; para estados que mudam sozinhos, sem elemento próprio. */
+function falarNaRegiao(texto) {
   const regiao = document.getElementById('falaPainel');
-  if (!regiao || !texto || !/^status/.test(el.id || '') || el.closest('[aria-live],[role="alert"],[role="status"]')) return;
+  if (!regiao || !texto) return;
   const fala = (window.traduzirPainel && window.traduzirPainel(String(texto))) || String(texto);
   regiao.textContent = '';   // limpa antes: o mesmo texto de novo ("Salvo" duas vezes) também precisa ser falado
   setTimeout(() => { regiao.textContent = fala; }, 60);
@@ -475,7 +483,13 @@ function mudarAba(nome, historico = true) {
 // Um ouvinte só, no documento: vale também para os botões criados depois (a tela "Mais", os atalhos do Início).
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-aba]');
-  if (b && !$('telaPainel').hidden) { ev.preventDefault(); mudarAba(b.dataset.aba); }
+  if (b && !$('telaPainel').hidden) {
+    ev.preventDefault();
+    // Porta com prateleira (Jogar → Jogos, vieses rodada 4): a lista de Apps abre já na prateleira, sem busca por cima.
+    if (b.dataset.prateleira) { prateleiraPendente = b.dataset.prateleira; $('busca').value = ''; }
+    mudarAba(b.dataset.aba);
+    if (b.dataset.prateleira) irAPrateleira();
+  }
 });
 // Toque num aviso do celular com o painel já aberto (sw.js, ideia 38): vai para a aba que resolve o aviso.
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (ev) => {
@@ -616,6 +630,7 @@ async function carregarApps() {
     const r = await chamar('GET', '/api/apps');
     apps = r.apps.sort((a, b) => a.nome.localeCompare(b.nome, localPainel()));
     desenharApps();
+    irAPrateleira();   // veio pela porta Jogar do Início: rola até a prateleira Jogos
   } catch (e) {
     mostrar($('statusApps'), 'Não consegui listar: ' + textoErro(e));
     estadoApps(true);   // erro: cartão centralizado com o botão de tentar de novo (em vez de só uma linha cinza)
@@ -663,8 +678,10 @@ function carregarEstadoNaTv() {
 document.addEventListener('aba', () => { if (paginaAtual === 'natv') carregarEstadoNaTv(); });
 
 $('busca').addEventListener('input', desenharApps);
-// "apps do sistema" vem marcado (todos os apps) e o navegador lembra a escolha.
-try { if (localStorage.getItem('mostrarSistema') === '0') $('mostrarSistema').checked = false; } catch (e) { /* sem armazenamento */ }
+// "apps do sistema" vem DESMARCADO (vieses rodada 4, 15/12/2026: padrão marcado enchia a lista de pacotes do sistema que
+// ninguém abre; os do sistema que abrem e os ocultos continuam na lista) e o navegador lembra a escolha da pessoa.
+$('mostrarSistema').checked = false;
+try { if (localStorage.getItem('mostrarSistema') === '1') $('mostrarSistema').checked = true; } catch (e) { /* sem armazenamento */ }
 $('mostrarSistema').addEventListener('change', () => {
   try { localStorage.setItem('mostrarSistema', $('mostrarSistema').checked ? '1' : '0'); } catch (e) { /* tanto faz */ }
   desenharApps();
@@ -706,7 +723,7 @@ function desenharApps() {
     for (const [id, nome] of PRATELEIRAS) {
       const doGrupo = resto.filter((a) => (PRATELEIRAS.has(a.categoria) ? a.categoria : 'other') === id);
       if (!doGrupo.length) continue;
-      lista.appendChild(tituloPrateleira(nome));
+      lista.appendChild(tituloPrateleira(nome, id));
       for (const a of doGrupo) lista.appendChild(linhaApp(a));
     }
     if (congelados.length) {
@@ -731,11 +748,26 @@ function desenharApps() {
 }
 
 let escondidosAbertos = false;
-function tituloPrateleira(nome) {
+function tituloPrateleira(nome, id) {
   const t = document.createElement('h3');
   t.className = 'titulo-prateleira';
   t.textContent = nome;
+  if (id) t.id = 'prateleira-' + id;
   return t;
+}
+
+/** Prateleira que uma porta pediu (ex.: Jogar → 'games'); a lista pode chegar depois do clique, então carregarApps tenta de novo. */
+let prateleiraPendente = '';
+function irAPrateleira() {
+  if (!prateleiraPendente) return;
+  const alvo = $('prateleira-' + prateleiraPendente);
+  if (!alvo) {
+    // Lista já carregada e sem essa prateleira: diz o porquê em vez de parar no topo calado.
+    if (apps.length) { mostrar($('statusApps'), 'Nenhum jogo instalado na TV.'); prateleiraPendente = ''; }
+    return;
+  }
+  prateleiraPendente = '';
+  setTimeout(() => manterNaVista(alvo), 150);
 }
 
 

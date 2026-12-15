@@ -65,6 +65,7 @@ internal fun VodActivity.ouvinteDoPlayer(): Player.Listener = object : Player.Li
         player?.let { tunel.onState(it, estado) }
         when (estado) {
             Player.STATE_READY -> {
+                LiveAnnounce.ready(aviso, getString(R.string.anuncio_pronto))
                 esconderAviso()
                 medida.pronto()
                 tentativas = 0
@@ -84,6 +85,7 @@ internal fun VodActivity.ouvinteDoPlayer(): Player.Listener = object : Player.Li
     }
     override fun onIsPlayingChanged(tocando: Boolean) {
         medida.tocando(tocando, android.os.SystemClock.elapsedRealtime())
+        if (player?.playbackState == Player.STATE_READY) LiveAnnounce.toggle(barra, tocando, getString(R.string.anuncio_pausado), getString(R.string.anuncio_tocando))
         Gatilhos.avisarDoPlayer(this@ouvinteDoPlayer, tocando); atualizarBarra(); if (!tocando) mostrarBarra(fixa = true) else mostrarBarra()
         player?.let { junto?.mudou(tocando, it.currentPosition) }
         // Trakt/Simkl: começou ou voltou a tocar = "vendo agora"; pausou no meio = pausa (o fim é tratado no avisar).

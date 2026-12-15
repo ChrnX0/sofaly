@@ -71,7 +71,7 @@
     <string name="bv_titulo">Vítejte</string>
     <string name="bv_texto">Domovská obrazovka, hodiny, počasí, budík a spořič obrazovky už fungují. Zbytek zapněte zde, pokud chcete (%1$s).</string>
     <string name="bv_comecar">Začít</string>
-    <string name="bv_comecar_det">Přejde na domovskou obrazovku</string>
+    <string name="bv_comecar_det">Zbytek najdete v Nastavení</string>
     <string name="bv_perm">Zapnout kalendář, polohu a účty</string>
     <string name="bv_perm_det">Události kalendáře, počasí pro vaše město, iniciála účtu na profilu</string>
     <string name="bv_teclas">Zapnout službu tlačítek</string>

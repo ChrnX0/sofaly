@@ -646,6 +646,7 @@ class VodActivity : Activity() {
 
     // Com a cortina na frente o aviso vai para dentro dela, embaixo do título (no meio da tela ficava por cima dele).
     internal fun mostrarAviso(t: String) {
+        br.paulo.tvlauncher.player.LiveAnnounce.say(aviso, t)
         cortina?.let { CortinaVideo.aviso(it, t); aviso.visibility = View.GONE; return }
         aviso.text = t; aviso.visibility = View.VISIBLE
     }

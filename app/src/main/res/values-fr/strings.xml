@@ -68,7 +68,7 @@
     <string name="bv_titulo">Bienvenue</string>
     <string name="bv_texto">L’écran d’accueil, l’horloge, la météo, le réveil et l’économiseur d’écran fonctionnent déjà. Activez le reste ici si vous voulez (%1$s).</string>
     <string name="bv_comecar">Commencer</string>
-    <string name="bv_comecar_det">Va à l’écran d’accueil</string>
+    <string name="bv_comecar_det">Le reste se trouve dans les Paramètres</string>
     <string name="bv_perm">Activer l’agenda, la localisation et les comptes</string>
     <string name="bv_perm_det">Événements de l’agenda, météo de votre ville, initiale du compte sur le profil</string>
     <string name="bv_teclas">Activer le service des touches</string>

@@ -68,7 +68,7 @@
     <string name="bv_titulo">Willkommen</string>
     <string name="bv_texto">Startbildschirm, Uhr, Wetter, Wecker und Bildschirmschoner funktionieren schon. Den Rest kannst du hier einschalten (%1$s).</string>
     <string name="bv_comecar">Los geht\'s</string>
-    <string name="bv_comecar_det">Geht zum Startbildschirm</string>
+    <string name="bv_comecar_det">Der Rest bleibt in den Einstellungen</string>
     <string name="bv_perm">Kalender, Standort und Konten einschalten</string>
     <string name="bv_perm_det">Kalendertermine, Wetter für deine Stadt, Anfangsbuchstabe des Kontos im Profil</string>
     <string name="bv_teclas">Tastendienst einschalten</string>

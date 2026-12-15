@@ -344,12 +344,12 @@ class ControleActivity : Activity() {
         erroNaLinha = codigo !in 200..299
         if (erroNaLinha) erroEm = System.nanoTime()
         when (codigo) {
-            202 -> situacao.text = getString(R.string.cel_ctrl_fora)   // foi pelo relay (fora de casa): ApiTv.pelaCaixa
-            in 200..299 -> { situacao.text = ""; oferecerFora(codigo); if (ativo) pedirNotificacaoDepoisDeUsar() }
+            202 -> situacao.dizer(getString(R.string.cel_ctrl_fora))   // foi pelo relay (fora de casa): ApiTv.pelaCaixa
+            in 200..299 -> { situacao.dizer(""); oferecerFora(codigo); if (ativo) pedirNotificacaoDepoisDeUsar() }
             401 -> entrarPrimeiro()
-            0, ApiTv.DEMOROU -> situacao.text = getString(R.string.cel_ctrl_sem_tv)
-            ApiTv.CERTIFICADO_TROCOU -> situacao.text = getString(R.string.cel_ctrl_cert_novo)
-            else -> situacao.text = getString(R.string.cel_ctrl_recusou)
+            0, ApiTv.DEMOROU -> situacao.dizer(getString(R.string.cel_ctrl_sem_tv))
+            ApiTv.CERTIFICADO_TROCOU -> situacao.dizer(getString(R.string.cel_ctrl_cert_novo))
+            else -> situacao.dizer(getString(R.string.cel_ctrl_recusou))
         }
     }
 
@@ -369,13 +369,13 @@ class ControleActivity : Activity() {
     private fun perguntarFora() {
         janelaFora = ForaDeCasa.perguntar(this, tv) {
             fora.visibility = View.GONE
-            situacao.text = getString(R.string.cel_fora_pronto)
+            situacao.dizer(getString(R.string.cel_fora_pronto))
         }
     }
 
     /** Sem sessão (nunca entrou ou passou 30 min sem uso): o painel abre para o PIN, e o controle volta a valer. */
     private fun entrarPrimeiro() {
-        situacao.text = getString(R.string.cel_ctrl_entrar)
+        situacao.dizer(getString(R.string.cel_ctrl_entrar))
         if (!abriuPainel) { abriuPainel = true; abrirPainel() }
     }
 
@@ -420,7 +420,7 @@ class ControleActivity : Activity() {
                     if (!semSessao) oferecerFora(r.codigo)
                     // Caça 09/12/2026: "Entre no painel" / "sem TV" ficava na tela depois de a pessoa entrar (ou a TV voltar)
                     // até a próxima tecla; a pergunta de 2 s já sabe que a TV respondeu e está logada.
-                    if (r.codigo == 200 && !semSessao && erroNaLinha && inicio > erroEm) { situacao.text = ""; erroNaLinha = false }
+                    if (r.codigo == 200 && !semSessao && erroNaLinha && inicio > erroEm) { situacao.dizer(""); erroNaLinha = false }
                     val pede = r.json?.optBoolean("pedeTexto") == true
                     if (pede && !pediaAntes) { window.decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); mostrarTeclado(true) }
                     if (!pede && pediaAntes && campo.text.isEmpty()) mostrarTeclado(false)
