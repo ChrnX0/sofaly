@@ -70,11 +70,15 @@ object StorageMode {
      * Os 3 `sm` sobem cada um uma JVM (app_process) e levavam ~2,9 s em fila nesta TV de 32 bits (Sala, 15/12/2026):
      * rodam ao mesmo tempo, cada um no seu arquivo, e a saída sai na ordem de antes.
      */
-    internal fun comandoLer(): String {
+    fun comandoLer(): String {
         val t = "/data/local/tmp/sofaly-storage-$$"
-        return "sm list-disks adoptable > $t.a 2>/dev/null & sm list-volumes all > $t.b 2>/dev/null & " +
+        // O shell pode ser morto pelo prazo (15 s em ler): o `trap` limpa nas saídas normais e o `find` apaga o que
+        // um SIGKILL deixou de leituras antigas (>2 min, para não tirar o arquivo de uma leitura em andamento).
+        return "find /data/local/tmp -maxdepth 1 -name 'sofaly-storage-*' -mmin +2 -exec rm -f {} + 2>/dev/null; " +
+            "trap 'rm -f $t.a $t.b $t.c $t.d' EXIT; " +
+            "sm list-disks adoptable > $t.a 2>/dev/null & sm list-volumes all > $t.b 2>/dev/null & " +
             "sm get-primary-storage-uuid > $t.c 2>/dev/null & df -k /mnt/expand/* > $t.d 2>/dev/null; wait; " +
-            "cat $t.a; echo ---; cat $t.b; echo ---; cat $t.c; echo ---; cat $t.d; rm -f $t.a $t.b $t.c $t.d"
+            "cat $t.a; echo ---; cat $t.b; echo ---; cat $t.c; echo ---; cat $t.d"
     }
 
     /** Lê discos e volumes pelo shell. null = sem shell. */
