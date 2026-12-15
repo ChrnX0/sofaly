@@ -125,4 +125,19 @@
     <string name="cel_link_nao_abre">Bu bağlantı açılamadı: bu telefondaki hiçbir uygulama onu açamıyor.</string>
     <string name="cel_outra_tv">Başka TV veya QR kodu</string>
     <string name="cel_qr_link_pergunta">Bu uygulama %1$s adresindeki TV\'ye bağlansın mı?</string>
+    <string name="cel_ctrl_mais">Daha fazla</string>
+    <string name="cel_ctrl_grupo_volume">Ses</string>
+    <string name="cel_ctrl_grupo_midia">Oynatma</string>
+    <string name="cel_ctrl_grupo_canal">Kanal</string>
+    <string name="cel_ctrl_canal_mais_fala">Sonraki kanal</string>
+    <string name="cel_ctrl_canal_menos_fala">Önceki kanal</string>
+    <string name="cel_ctrl_grupo_entrada">Giriş</string>
+    <string name="cel_ctrl_entrada">Girişi değiştir</string>
+    <string name="cel_ctrl_grupo_energia">Güç</string>
+    <string name="cel_ctrl_ao_vivo">Canlı</string>
+    <string name="cel_ctrl_faltam">%1$d dk kaldı</string>
+    <string name="cel_ctrl_pausar">Duraklat</string>
+    <string name="cel_ctrl_continuar">Devam et</string>
+    <string name="cel_ctrl_anterior">Önceki</string>
+    <string name="cel_ctrl_proxima">Sonraki</string>
 </resources>

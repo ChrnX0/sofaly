@@ -123,4 +123,19 @@
     <string name="cel_link_nao_abre">Odkaz se nepodařilo otevřít: žádná aplikace v tomto telefonu ho neumí otevřít.</string>
     <string name="cel_outra_tv">Jiná TV nebo QR kód</string>
     <string name="cel_qr_link_pergunta">Připojit aplikaci k televizi na %1$s?</string>
+    <string name="cel_ctrl_mais">Další</string>
+    <string name="cel_ctrl_grupo_volume">Hlasitost</string>
+    <string name="cel_ctrl_grupo_midia">Přehrávání</string>
+    <string name="cel_ctrl_grupo_canal">Kanál</string>
+    <string name="cel_ctrl_canal_mais_fala">Další kanál</string>
+    <string name="cel_ctrl_canal_menos_fala">Předchozí kanál</string>
+    <string name="cel_ctrl_grupo_entrada">Vstup</string>
+    <string name="cel_ctrl_entrada">Přepnout vstup</string>
+    <string name="cel_ctrl_grupo_energia">Napájení</string>
+    <string name="cel_ctrl_ao_vivo">Živě</string>
+    <string name="cel_ctrl_faltam">Zbývá %1$d min</string>
+    <string name="cel_ctrl_pausar">Pozastavit</string>
+    <string name="cel_ctrl_continuar">Pokračovat</string>
+    <string name="cel_ctrl_anterior">Předchozí</string>
+    <string name="cel_ctrl_proxima">Další</string>
 </resources>

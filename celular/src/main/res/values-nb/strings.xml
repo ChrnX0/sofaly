@@ -123,4 +123,19 @@
     <string name="cel_link_nao_abre">Kunne ikke åpne lenken: ingen app på denne telefonen kan åpne den.</string>
     <string name="cel_outra_tv">Annen TV eller QR-kode</string>
     <string name="cel_qr_link_pergunta">Koble appen til TV-en på %1$s?</string>
+    <string name="cel_ctrl_mais">Mer</string>
+    <string name="cel_ctrl_grupo_volume">Volum</string>
+    <string name="cel_ctrl_grupo_midia">Avspilling</string>
+    <string name="cel_ctrl_grupo_canal">Kanal</string>
+    <string name="cel_ctrl_canal_mais_fala">Neste kanal</string>
+    <string name="cel_ctrl_canal_menos_fala">Forrige kanal</string>
+    <string name="cel_ctrl_grupo_entrada">Inngang</string>
+    <string name="cel_ctrl_entrada">Bytt inngang</string>
+    <string name="cel_ctrl_grupo_energia">Av/på</string>
+    <string name="cel_ctrl_ao_vivo">Direkte</string>
+    <string name="cel_ctrl_faltam">%1$d min igjen</string>
+    <string name="cel_ctrl_pausar">Pause</string>
+    <string name="cel_ctrl_continuar">Fortsett</string>
+    <string name="cel_ctrl_anterior">Forrige</string>
+    <string name="cel_ctrl_proxima">Neste</string>
 </resources>

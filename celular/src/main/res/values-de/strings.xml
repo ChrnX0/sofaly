@@ -125,4 +125,19 @@
     <string name="cel_link_nao_abre">Der Link konnte nicht geöffnet werden: Keine App auf diesem Telefon kann ihn öffnen.</string>
     <string name="cel_outra_tv">Anderer Fernseher oder QR-Code</string>
     <string name="cel_qr_link_pergunta">App mit dem Fernseher unter %1$s verbinden?</string>
+    <string name="cel_ctrl_mais">Mehr</string>
+    <string name="cel_ctrl_grupo_volume">Lautstärke</string>
+    <string name="cel_ctrl_grupo_midia">Wiedergabe</string>
+    <string name="cel_ctrl_grupo_canal">Sender</string>
+    <string name="cel_ctrl_canal_mais_fala">Nächster Sender</string>
+    <string name="cel_ctrl_canal_menos_fala">Vorheriger Sender</string>
+    <string name="cel_ctrl_grupo_entrada">Eingang</string>
+    <string name="cel_ctrl_entrada">Eingang wechseln</string>
+    <string name="cel_ctrl_grupo_energia">Ein/Aus</string>
+    <string name="cel_ctrl_ao_vivo">Live</string>
+    <string name="cel_ctrl_faltam">Noch %1$d Min.</string>
+    <string name="cel_ctrl_pausar">Pause</string>
+    <string name="cel_ctrl_continuar">Fortsetzen</string>
+    <string name="cel_ctrl_anterior">Zurück</string>
+    <string name="cel_ctrl_proxima">Weiter</string>
 </resources>

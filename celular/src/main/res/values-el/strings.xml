@@ -123,4 +123,19 @@
     <string name="cel_link_nao_abre">Δεν ήταν δυνατό το άνοιγμα του συνδέσμου: καμία εφαρμογή σε αυτό το τηλέφωνο δεν μπορεί να τον ανοίξει.</string>
     <string name="cel_outra_tv">Άλλη τηλεόραση ή κωδικός QR</string>
     <string name="cel_qr_link_pergunta">Σύνδεση της εφαρμογής με την τηλεόραση στη διεύθυνση %1$s;</string>
+    <string name="cel_ctrl_mais">Περισσότερα</string>
+    <string name="cel_ctrl_grupo_volume">Ένταση</string>
+    <string name="cel_ctrl_grupo_midia">Αναπαραγωγή</string>
+    <string name="cel_ctrl_grupo_canal">Κανάλι</string>
+    <string name="cel_ctrl_canal_mais_fala">Επόμενο κανάλι</string>
+    <string name="cel_ctrl_canal_menos_fala">Προηγούμενο κανάλι</string>
+    <string name="cel_ctrl_grupo_entrada">Είσοδος</string>
+    <string name="cel_ctrl_entrada">Αλλαγή εισόδου</string>
+    <string name="cel_ctrl_grupo_energia">Τροφοδοσία</string>
+    <string name="cel_ctrl_ao_vivo">Ζωντανά</string>
+    <string name="cel_ctrl_faltam">Απομένουν %1$d λεπ.</string>
+    <string name="cel_ctrl_pausar">Παύση</string>
+    <string name="cel_ctrl_continuar">Συνέχεια</string>
+    <string name="cel_ctrl_anterior">Προηγούμενο</string>
+    <string name="cel_ctrl_proxima">Επόμενο</string>
 </resources>

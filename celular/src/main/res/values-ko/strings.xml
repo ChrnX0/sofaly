@@ -125,4 +125,19 @@
     <string name="cel_link_nao_abre">이 링크를 열 수 없습니다. 이 휴대전화에는 열 수 있는 앱이 없습니다.</string>
     <string name="cel_outra_tv">다른 TV 또는 QR 코드</string>
     <string name="cel_qr_link_pergunta">이 앱을 %1$s의 TV에 연결할까요?</string>
+    <string name="cel_ctrl_mais">더보기</string>
+    <string name="cel_ctrl_grupo_volume">볼륨</string>
+    <string name="cel_ctrl_grupo_midia">재생</string>
+    <string name="cel_ctrl_grupo_canal">채널</string>
+    <string name="cel_ctrl_canal_mais_fala">다음 채널</string>
+    <string name="cel_ctrl_canal_menos_fala">이전 채널</string>
+    <string name="cel_ctrl_grupo_entrada">입력</string>
+    <string name="cel_ctrl_entrada">입력 전환</string>
+    <string name="cel_ctrl_grupo_energia">전원</string>
+    <string name="cel_ctrl_ao_vivo">라이브</string>
+    <string name="cel_ctrl_faltam">%1$d분 남음</string>
+    <string name="cel_ctrl_pausar">일시정지</string>
+    <string name="cel_ctrl_continuar">계속</string>
+    <string name="cel_ctrl_anterior">이전</string>
+    <string name="cel_ctrl_proxima">다음</string>
 </resources>

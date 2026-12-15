@@ -125,4 +125,19 @@
     <string name="cel_link_nao_abre">تعذّر فتح هذا الرابط: لا يوجد تطبيق على هذا الهاتف يستطيع فتحه.</string>
     <string name="cel_outra_tv">تلفاز آخر أو رمز QR</string>
     <string name="cel_qr_link_pergunta">هل تريد ربط هذا التطبيق بالتلفاز على %1$s؟</string>
+    <string name="cel_ctrl_mais">المزيد</string>
+    <string name="cel_ctrl_grupo_volume">الصوت</string>
+    <string name="cel_ctrl_grupo_midia">التشغيل</string>
+    <string name="cel_ctrl_grupo_canal">القناة</string>
+    <string name="cel_ctrl_canal_mais_fala">القناة التالية</string>
+    <string name="cel_ctrl_canal_menos_fala">القناة السابقة</string>
+    <string name="cel_ctrl_grupo_entrada">المدخل</string>
+    <string name="cel_ctrl_entrada">تبديل المدخل</string>
+    <string name="cel_ctrl_grupo_energia">الطاقة</string>
+    <string name="cel_ctrl_ao_vivo">مباشر</string>
+    <string name="cel_ctrl_faltam">متبقٍ %1$d د</string>
+    <string name="cel_ctrl_pausar">إيقاف مؤقت</string>
+    <string name="cel_ctrl_continuar">استئناف</string>
+    <string name="cel_ctrl_anterior">السابق</string>
+    <string name="cel_ctrl_proxima">التالي</string>
 </resources>

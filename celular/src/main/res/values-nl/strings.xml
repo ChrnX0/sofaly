@@ -123,4 +123,19 @@
     <string name="cel_link_nao_abre">Kan deze link niet openen: geen enkele app op deze telefoon kan hem openen.</string>
     <string name="cel_outra_tv">Andere tv of QR-code</string>
     <string name="cel_qr_link_pergunta">Deze app verbinden met de tv op %1$s?</string>
+    <string name="cel_ctrl_mais">Meer</string>
+    <string name="cel_ctrl_grupo_volume">Volume</string>
+    <string name="cel_ctrl_grupo_midia">Afspelen</string>
+    <string name="cel_ctrl_grupo_canal">Zender</string>
+    <string name="cel_ctrl_canal_mais_fala">Volgende zender</string>
+    <string name="cel_ctrl_canal_menos_fala">Vorige zender</string>
+    <string name="cel_ctrl_grupo_entrada">Ingang</string>
+    <string name="cel_ctrl_entrada">Ingang wisselen</string>
+    <string name="cel_ctrl_grupo_energia">Aan/uit</string>
+    <string name="cel_ctrl_ao_vivo">Live</string>
+    <string name="cel_ctrl_faltam">Nog %1$d min</string>
+    <string name="cel_ctrl_pausar">Pauzeren</string>
+    <string name="cel_ctrl_continuar">Hervatten</string>
+    <string name="cel_ctrl_anterior">Vorige</string>
+    <string name="cel_ctrl_proxima">Volgende</string>
 </resources>

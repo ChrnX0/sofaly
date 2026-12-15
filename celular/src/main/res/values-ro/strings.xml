@@ -123,4 +123,19 @@
     <string name="cel_link_nao_abre">Linkul nu a putut fi deschis: nicio aplicație de pe acest telefon nu îl poate deschide.</string>
     <string name="cel_outra_tv">Alt televizor sau cod QR</string>
     <string name="cel_qr_link_pergunta">Conectezi aplicația la televizorul de la %1$s?</string>
+    <string name="cel_ctrl_mais">Mai mult</string>
+    <string name="cel_ctrl_grupo_volume">Volum</string>
+    <string name="cel_ctrl_grupo_midia">Redare</string>
+    <string name="cel_ctrl_grupo_canal">Canal</string>
+    <string name="cel_ctrl_canal_mais_fala">Canalul următor</string>
+    <string name="cel_ctrl_canal_menos_fala">Canalul anterior</string>
+    <string name="cel_ctrl_grupo_entrada">Intrare</string>
+    <string name="cel_ctrl_entrada">Schimbă intrarea</string>
+    <string name="cel_ctrl_grupo_energia">Pornire</string>
+    <string name="cel_ctrl_ao_vivo">În direct</string>
+    <string name="cel_ctrl_faltam">Mai sunt %1$d min</string>
+    <string name="cel_ctrl_pausar">Pauză</string>
+    <string name="cel_ctrl_continuar">Reia</string>
+    <string name="cel_ctrl_anterior">Anterior</string>
+    <string name="cel_ctrl_proxima">Următor</string>
 </resources>

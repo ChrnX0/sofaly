@@ -125,4 +125,19 @@
     <string name="cel_link_nao_abre">无法打开此链接：此手机上没有能打开它的应用。</string>
     <string name="cel_outra_tv">其他电视或二维码</string>
     <string name="cel_qr_link_pergunta">要将此应用连接到 %1$s 的电视吗？</string>
+    <string name="cel_ctrl_mais">更多</string>
+    <string name="cel_ctrl_grupo_volume">音量</string>
+    <string name="cel_ctrl_grupo_midia">播放</string>
+    <string name="cel_ctrl_grupo_canal">频道</string>
+    <string name="cel_ctrl_canal_mais_fala">下一个频道</string>
+    <string name="cel_ctrl_canal_menos_fala">上一个频道</string>
+    <string name="cel_ctrl_grupo_entrada">输入源</string>
+    <string name="cel_ctrl_entrada">切换输入源</string>
+    <string name="cel_ctrl_grupo_energia">电源</string>
+    <string name="cel_ctrl_ao_vivo">直播</string>
+    <string name="cel_ctrl_faltam">还剩 %1$d 分钟</string>
+    <string name="cel_ctrl_pausar">暂停</string>
+    <string name="cel_ctrl_continuar">继续</string>
+    <string name="cel_ctrl_anterior">上一个</string>
+    <string name="cel_ctrl_proxima">下一个</string>
 </resources>

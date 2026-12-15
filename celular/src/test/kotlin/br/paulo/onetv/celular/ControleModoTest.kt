@@ -37,7 +37,10 @@ class ControleModoTest {
 
     @Test fun cadaTextoNovoTemTraducaoEmTodasAsLinguasDoApp() {
         val chaves = listOf("cel_ctrl_ligar", "cel_ctrl_dormir", "cel_ctrl_setas", "cel_ctrl_deslizar", "cel_ctrl_cima",
-            "cel_ctrl_baixo", "cel_ctrl_esquerda", "cel_ctrl_direita", "cel_ctrl_selecionar", "cel_ctrl_retroceder", "cel_ctrl_avancar")
+            "cel_ctrl_baixo", "cel_ctrl_esquerda", "cel_ctrl_direita", "cel_ctrl_selecionar", "cel_ctrl_retroceder", "cel_ctrl_avancar",
+            "cel_ctrl_mais", "cel_ctrl_grupo_volume", "cel_ctrl_grupo_midia", "cel_ctrl_grupo_canal", "cel_ctrl_canal_mais_fala",
+            "cel_ctrl_canal_menos_fala", "cel_ctrl_grupo_entrada", "cel_ctrl_entrada", "cel_ctrl_grupo_energia", "cel_ctrl_ao_vivo",
+            "cel_ctrl_faltam", "cel_ctrl_pausar", "cel_ctrl_continuar", "cel_ctrl_anterior", "cel_ctrl_proxima")
         val res = listOf(File("src/main/res"), File("celular/src/main/res")).first { it.isDirectory }
         val pastas = res.listFiles { f -> f.isDirectory && f.name.startsWith("values") && File(f, "strings.xml").isFile }!!
         assertTrue(pastas.size >= 15)

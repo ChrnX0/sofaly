@@ -123,4 +123,19 @@
     <string name="cel_link_nao_abre">เปิดลิงก์นี้ไม่ได้: ไม่มีแอปในโทรศัพท์เครื่องนี้ที่เปิดลิงก์ได้</string>
     <string name="cel_outra_tv">ทีวีเครื่องอื่นหรือรหัส QR</string>
     <string name="cel_qr_link_pergunta">เชื่อมต่อแอปนี้กับทีวีที่ %1$s ไหม</string>
+    <string name="cel_ctrl_mais">เพิ่มเติม</string>
+    <string name="cel_ctrl_grupo_volume">ระดับเสียง</string>
+    <string name="cel_ctrl_grupo_midia">การเล่น</string>
+    <string name="cel_ctrl_grupo_canal">ช่อง</string>
+    <string name="cel_ctrl_canal_mais_fala">ช่องถัดไป</string>
+    <string name="cel_ctrl_canal_menos_fala">ช่องก่อนหน้า</string>
+    <string name="cel_ctrl_grupo_entrada">อินพุต</string>
+    <string name="cel_ctrl_entrada">สลับอินพุต</string>
+    <string name="cel_ctrl_grupo_energia">พลังงาน</string>
+    <string name="cel_ctrl_ao_vivo">สด</string>
+    <string name="cel_ctrl_faltam">เหลือ %1$d นาที</string>
+    <string name="cel_ctrl_pausar">หยุดชั่วคราว</string>
+    <string name="cel_ctrl_continuar">เล่นต่อ</string>
+    <string name="cel_ctrl_anterior">ก่อนหน้า</string>
+    <string name="cel_ctrl_proxima">ถัดไป</string>
 </resources>
