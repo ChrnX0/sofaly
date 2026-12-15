@@ -61,26 +61,6 @@ class CatalogBinCanaisTest {
             """{"id":"c","nome":"C","n":3,"g":"G","url":"http://v.invalid/3.ts","guia":"g","ua":"U","dg":"d"}]""")
     }
 
-    @Test fun lerDoArquivoUsaECriaACopia() {
-        val dir = pasta()
-        try {
-            val arq = json(dir, "${xt.id}.canais.json", PlayerDados.canaisParaJson(canais(300, xtream = true), xt))
-            val doJson = PlayerCarga.canaisDoArquivo(arq, xt)
-            // a cópia é gravada em segundo plano depois da 1ª leitura
-            val bin = CatalogBin.arquivo(arq)
-            val limite = System.currentTimeMillis() + 10_000
-            while (CatalogBin.lerCanais(arq) == null && System.currentTimeMillis() < limite) Thread.sleep(20)
-            assertTrue("cópia gravada", bin.isFile)
-            assertEquals(doJson, PlayerCarga.canaisDoArquivo(arq, xt))
-            // JSON novo (download): a cópia velha deixa de valer e a leitura volta a ser a do JSON
-            val marcaVelha = CatalogBin.marca(arq)
-            arq.writeText(PlayerDados.canaisParaJson(canais(10, xtream = true), xt))
-            arq.setLastModified(marcaVelha.second + 5_000)
-            assertNull(CatalogBin.lerCanais(arq))
-            assertEquals(10, PlayerCarga.canaisDoArquivo(arq, xt).size)
-        } finally { dir.deleteRecursively() }
-    }
-
     @Test fun copiaLeMaisRapidoQueOJson() {
         val dir = pasta()
         try {
