@@ -211,7 +211,7 @@ for (const l of LINGUAS) {
       if ((l === 'ar') !== (r.dir === 'rtl')) falhas.push(`${onde}: dir="${r.dir}"`);
     }
     for (const e of erros) {
-      if (/SyntaxError|ReferenceError/.test(e.name + e.message)) falhas.push(`${l}/${v.nome}: erro de script: ${e.name}: ${e.message}`);
+      if (/SyntaxError|ReferenceError|TypeError|RangeError/.test(e.name + e.message)) falhas.push(`${l}/${v.nome}: erro de script: ${e.name}: ${e.message}`);
       else avisos.add(`${e.name}: ${e.message}`.slice(0, 160));
     }
     await ctx.close();
@@ -223,7 +223,7 @@ servidor.close();
 const linhas = [`## Painel no navegador`, '', `${conferidas} páginas conferidas (${LINGUAS.length} línguas × computador e celular).`, ''];
 if (falhas.length) linhas.push(`### ${falhas.length} problema(s)`, '', ...falhas.slice(0, 200).map((f) => '- ' + f), '');
 else linhas.push('Nenhum problema.', '');
-if (avisos.size) linhas.push('### Avisos (dado faltando na TV de mentira, não reprovam)', '', ...[...avisos].slice(0, 30).map((a) => '- ' + a));
+if (avisos.size) linhas.push('### Avisos (só erros que não são de script; TypeError/RangeError reprovam desde que a TV de mentira tem /api/sofy)', '', ...[...avisos].slice(0, 30).map((a) => '- ' + a));
 const relatorio = linhas.join('\n');
 console.log(relatorio);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, relatorio + '\n');
