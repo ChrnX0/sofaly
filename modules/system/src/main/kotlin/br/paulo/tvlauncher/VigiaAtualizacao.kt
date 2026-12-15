@@ -111,8 +111,16 @@ object VigiaAtualizacao {
         // cache das prefs do principal apagaria a linha; e lá o AvisoTv nunca tem a acessibilidade.
         if (!processoPrincipal(ctx)) return
         val app = ctx.applicationContext ?: ctx
-        Fundo.rodar("vigia-iniciar") { anotarAbertura(app) }
+        inicio = Fundo.rodar("vigia-iniciar") { anotarAbertura(app) }
     }
+
+    /**
+     * A tarefa da última abertura ([aoIniciar]). Só para testes esperarem a vigia terminar de ler e regravar o arquivo
+     * de estado: o [Fundo.escopo] é do processo inteiro e guarda também tarefas longas de outras partes (no Robolectric,
+     * até as deixadas por outras classes de teste), então esperar o escopo todo estourava o tempo (15/12/2026).
+     */
+    @Volatile var inicio: kotlinx.coroutines.Job? = null
+        private set
 
     private fun anotarAbertura(ctx: Context) {
         val saidas = saidas(ctx)
