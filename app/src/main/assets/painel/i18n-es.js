@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Descongelar",
 "Seus atalhos":"Tus atajos",
 "Nenhum atalho fixado.":"Ningún atajo fijado.",
+"Nenhum jogo instalado na TV.":"No hay juegos instalados en la TV.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Toca la estrella de cualquier ajuste para fijarlo aquí.",
 "Conversa com":"Funciona con",
 "Fixar na Início":"Fijar en Inicio",

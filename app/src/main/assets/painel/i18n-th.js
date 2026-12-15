@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"เลิกแช่แข็ง",
 "Seus atalhos":"ทางลัดของคุณ",
 "Nenhum atalho fixado.":"ยังไม่ได้ปักหมุดทางลัด",
+"Nenhum jogo instalado na TV.":"ไม่มีเกมที่ติดตั้งบนทีวี",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"แตะดาวที่การตั้งค่าใดก็ได้เพื่อปักหมุดไว้ที่นี่",
 "Conversa com":"ใช้งานร่วมกับ",
 "Fixar na Início":"ปักหมุดที่หน้าแรก",

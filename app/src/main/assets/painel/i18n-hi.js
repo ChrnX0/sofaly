@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"फ़्रीज़ हटाएँ",
 "Seus atalhos":"आपके शॉर्टकट",
 "Nenhum atalho fixado.":"कोई शॉर्टकट पिन नहीं है।",
+"Nenhum jogo instalado na TV.":"टीवी पर कोई गेम इंस्टॉल नहीं है।",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"किसी भी सेटिंग का तारा छूकर उसे यहाँ पिन करें।",
 "Conversa com":"इनके साथ काम करता है",
 "Fixar na Início":"होम पर पिन करें",

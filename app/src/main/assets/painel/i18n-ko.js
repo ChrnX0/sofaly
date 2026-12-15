@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"정지 해제",
 "Seus atalhos":"내 바로가기",
 "Nenhum atalho fixado.":"고정된 바로가기가 없습니다.",
+"Nenhum jogo instalado na TV.":"TV에 설치된 게임이 없습니다.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"설정의 별을 눌러 여기에 고정하세요.",
 "Conversa com":"함께 작동",
 "Fixar na Início":"홈에 고정",

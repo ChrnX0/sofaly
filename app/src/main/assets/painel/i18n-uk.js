@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Розморозити",
 "Seus atalhos":"Ваші ярлики",
 "Nenhum atalho fixado.":"Немає закріплених ярликів.",
+"Nenhum jogo instalado na TV.":"На телевізорі не встановлено жодної гри.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Торкніться зірочки біля будь-якого налаштування, щоб закріпити його тут.",
 "Conversa com":"Працює з",
 "Fixar na Início":"Закріпити на головному екрані",

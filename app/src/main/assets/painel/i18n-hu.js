@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Feloldás",
 "Seus atalhos":"Az Ön parancsikonjai",
 "Nenhum atalho fixado.":"Nincs kitűzött parancsikon.",
+"Nenhum jogo instalado na TV.":"Nincs telepített játék a tévén.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Koppintson bármely beállítás csillagára, hogy ide tűzze.",
 "Conversa com":"Működik ezzel:",
 "Fixar na Início":"Kitűzés a Kezdőképernyőre",

@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"إلغاء التجميد",
 "Seus atalhos":"اختصاراتك",
 "Nenhum atalho fixado.":"لا توجد اختصارات مثبتة.",
+"Nenhum jogo instalado na TV.":"لا توجد ألعاب مثبتة على التلفزيون.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"المس النجمة بجانب أي إعداد لتثبيته هنا.",
 "Conversa com":"يعمل مع",
 "Fixar na Início":"تثبيت في الرئيسية",

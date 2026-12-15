@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Batalkan pembekuan",
 "Seus atalhos":"Pintasan Anda",
 "Nenhum atalho fixado.":"Tidak ada pintasan yang disematkan.",
+"Nenhum jogo instalado na TV.":"Tidak ada game yang terpasang di TV.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Ketuk bintang di pengaturan mana pun untuk menyematkannya di sini.",
 "Conversa com":"Terkait dengan",
 "Fixar na Início":"Sematkan di Beranda",

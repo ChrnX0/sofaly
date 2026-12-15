@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Unfreeze",
 "Seus atalhos":"Your shortcuts",
 "Nenhum atalho fixado.":"No shortcuts pinned.",
+"Nenhum jogo instalado na TV.":"No games installed on the TV.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Tap the star on any setting to pin it here.",
 "Conversa com":"Works with",
 "Fixar na Início":"Pin to Home",

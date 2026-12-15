@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Dégeler",
 "Seus atalhos":"Vos raccourcis",
 "Nenhum atalho fixado.":"Aucun raccourci épinglé.",
+"Nenhum jogo instalado na TV.":"Aucun jeu installé sur la TV.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Touchez l'étoile d'un réglage pour l'épingler ici.",
 "Conversa com":"Fonctionne avec",
 "Fixar na Início":"Épingler à l'accueil",

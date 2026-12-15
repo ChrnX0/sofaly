@@ -198,6 +198,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Descongelar":"Auftauen",
 "Seus atalhos":"Deine Verknüpfungen",
 "Nenhum atalho fixado.":"Keine Verknüpfungen angeheftet.",
+"Nenhum jogo instalado na TV.":"Auf dem Fernseher sind keine Spiele installiert.",
 "Toque na estrela de qualquer ajuste para fixar aqui.":"Tippe auf den Stern einer Einstellung, um sie hier anzuheften.",
 "Conversa com":"Hängt zusammen mit",
 "Fixar na Início":"An Start anheften",
