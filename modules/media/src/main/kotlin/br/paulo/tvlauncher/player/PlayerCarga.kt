@@ -414,8 +414,21 @@ object PlayerCarga {
         val tmp = File(arquivo.path + ".tmp-" + java.util.UUID.randomUUID().toString().take(8))
         return runCatching {
             java.io.FileOutputStream(tmp).use { o -> o.write(texto.toByteArray(Charsets.UTF_8)); o.fd.sync() }
-            tmp.renameTo(arquivo).also { if (!it) tmp.delete() }
+            trocar(tmp, arquivo)
         }.onFailure { tmp.delete() }.getOrDefault(false)
+    }
+
+    /**
+     * Põe o temporário no lugar do arquivo e carimba a data de agora. No pen drive (FAT pelo FUSE do Android), trocar por
+     * cima de um arquivo que já existe troca o conteúdo mas, segundos depois, a data volta a ser a do arquivo VELHO
+     * (medido na Sala, 15/12/2026: a lista de canais seguia com a data de 07/12 depois de cada download). Efeitos: a
+     * lista parecia sempre vencida e era baixada de novo a cada abertura da TV ao vivo, e a cópia binária (CatalogBin,
+     * selada pela data) nunca valia. A data vai em segundos pares, a resolução do FAT, para não mudar depois de lida.
+     */
+    private fun trocar(tmp: File, arquivo: File): Boolean {
+        if (!tmp.renameTo(arquivo)) { tmp.delete(); return false }
+        arquivo.setLastModified(System.currentTimeMillis() / 2000 * 2000)
+        return true
     }
 
     /** Como [gravarAtomico], mas o texto é escrito aos poucos (catálogo grande: sem montar um texto de vários MB na memória). */
@@ -426,7 +439,7 @@ object PlayerCarga {
                 java.io.BufferedWriter(java.io.OutputStreamWriter(o, Charsets.UTF_8), 64 * 1024).also { w -> escrever(w); w.flush() }
                 o.fd.sync()
             }
-            tmp.renameTo(arquivo).also { if (!it) tmp.delete() }
+            trocar(tmp, arquivo)
         }.onFailure { tmp.delete() }.getOrDefault(false)
     }
 
