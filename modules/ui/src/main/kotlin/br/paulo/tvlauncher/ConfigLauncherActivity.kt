@@ -643,7 +643,7 @@ class ConfigLauncherActivity : Activity() {
 
     internal fun lp() = LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(8) }
 
-    internal fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(valor: Int): Int = Estilo.dp(this, valor)
 
     private fun texto(sp: Float, cor: Int, fonte: Typeface? = null): TextView = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)

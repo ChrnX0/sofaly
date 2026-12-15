@@ -649,5 +649,5 @@ class VodActivity : Activity() {
         cornerRadius = dp(raio).toFloat(); setColor(0xD9121212.toInt())
     }
 
-    internal fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(this, v)
 }

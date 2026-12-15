@@ -428,7 +428,7 @@ class PlayerListaTela(
         setPaddingRelative(dp(10), dp(4), dp(10), dp(8)); maxLines = 1; ellipsize = TextUtils.TruncateAt.END
     }
 
-    internal fun dp(v: Int) = (v * act.resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(act, v)
 
     // Segundo init, no FIM da classe de propósito: o Kotlin inicia as propriedades na ordem em que aparecem, e os
     // adaptadores acima só existem a partir daqui (no 1º init seriam null).

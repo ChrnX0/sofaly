@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.dpf
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
@@ -40,8 +41,8 @@ class StripLayer(ctx: Context) : FrameLayout(ctx) {
     private var baseAvisada = -1f
 
     internal val dm = resources.displayMetrics
-    internal fun dp(v: Float) = v * dm.density
-    internal fun dpi(v: Float) = (v * dm.density + 0.5f).toInt()
+    internal fun dp(v: Float) = context.dpf(v)
+    internal fun dpi(v: Float) = (dp(v) + 0.5f).toInt()
     private val curva = PathInterpolator(0.22f, 1f, 0.36f, 1f)
     /** Curva do voo do mundo: entra e sai devagar (ease-in-out suave), sem o arranque da [curva]. */
     private val curvaVoo = PathInterpolator(0.45f, 0f, 0.2f, 1f)

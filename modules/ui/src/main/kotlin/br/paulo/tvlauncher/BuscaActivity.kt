@@ -137,7 +137,7 @@ class BuscaActivity : Activity() {
 
     override fun onDestroy() { super.onDestroy(); ui.removeCallbacksAndMessages(null); geracao++ }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int) = Estilo.dp(this, v)
 
     private val buscaAdiada = Runnable { buscarJa() }
 

@@ -83,7 +83,7 @@ class ModoSimplesActivity : Activity() {
     /** VOLTAR não sai daqui: esta é a HOME. */
     @Deprecated("Activity") override fun onBackPressed() {}
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int) = Estilo.dp(this, v)
 
     /** O que a faixa de cima diz (fora da thread da tela): tempo agora, despertador das próximas 24 h, recado não lido. */
     private fun lerFaixa(): List<String> {

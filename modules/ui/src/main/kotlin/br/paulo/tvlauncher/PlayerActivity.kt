@@ -606,5 +606,5 @@ class PlayerActivity : Activity() {
     /** "19 min" ou "1 h 05 min". */
     internal fun minutosTexto(m: Int) = BarraTempo.duracao(m * 60_000L - 59_999L)
 
-    internal fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(this, v)
 }

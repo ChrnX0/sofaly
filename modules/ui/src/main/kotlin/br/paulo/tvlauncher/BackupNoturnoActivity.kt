@@ -46,7 +46,7 @@ class BackupNoturnoActivity : Activity() {
 
     override fun onResume() { super.onResume(); atualizar() }
 
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int) = Estilo.dp(this, v)
 
     private fun montar() {
         linha(getString(R.string.bkn_titulo), { getString(if (BackupNoturno.ligado(this)) R.string.bkn_ligado else R.string.bkn_desligado) }) {

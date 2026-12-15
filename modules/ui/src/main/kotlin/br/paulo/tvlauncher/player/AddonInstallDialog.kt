@@ -29,7 +29,7 @@ object AddonInstallDialog {
 
     /** [aoMudar] roda na thread da tela quando um addon entrou (para a tela atualizar a contagem/lista). */
     fun mostrar(tela: Activity, aoMudar: () -> Unit) {
-        fun dp(v: Int) = (v * tela.resources.displayMetrics.density).toInt()
+        fun dp(v: Int) = Estilo.dp(tela, v)
         val corpo = LinearLayout(tela).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
             setPaddingRelative(dp(24), dp(8), dp(24), 0)
