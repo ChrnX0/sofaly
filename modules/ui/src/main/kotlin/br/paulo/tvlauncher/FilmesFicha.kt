@@ -74,7 +74,7 @@ internal fun FilmesActivity.desenharFicha(f: Filme, info: FichaFilme?, manterFoc
         FichaAcoes.adicionar(acoes, FichaAcoes.acao(this, getString(R.string.elenco_botao), marca = "elenco") { ElencoActivity.abrir(this, id, serie = false, nome = Vod.nomeLimpo(f.nome)) })
     }
     FichaAcoes.ondeAssistir(this, acoes, f.nome, f.ano ?: info?.lancamento?.take(4)?.toIntOrNull(), googleTv)
-    FichaAcoes.conviteSimkl(this, acoes)
+    FichaAcoes.conviteSimkl(this, acoes, "f|" + f.chave)
     // O mesmo filme na outra versão do catálogo (dublado x legendado): abre a ficha dela.
     outraVersao(f)?.let { o ->
         val r = if (Idioma.versaoComPar(o.nome, o.grupo, f.nome, f.grupo) == Idioma.Versao.LEGENDADA) R.string.idioma_versao_legendada else R.string.idioma_versao_dublada
