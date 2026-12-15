@@ -25,6 +25,7 @@ object StorageMode {
     private const val TAG = "TvLauncher.Storage"
     private const val PREFS = "app_storage"
     private const val CHAVE_MISTOS = "mixed_public_uuids"
+    private const val CHAVE_ULTIMOS = "last_pens"
 
     /** Um pen drive/cartão: [disco] = "disk:8,0"; [comum] = caminho da parte comum montada (para medir e copiar). */
     data class Pen(
@@ -48,11 +49,37 @@ object StorageMode {
         val s = StatFs(caminho); s.totalBytes to s.availableBytes
     } catch (_: Exception) { null }
 
+    /**
+     * O que se sabe SEM o shell, na hora: a memória da TV e os pens montados agora, com o tamanho e o modo da última
+     * leitura completa ([ler] guarda). A tela mostra isso enquanto o shell lê (os 3 `sm` levam ~3 s nesta TV).
+     */
+    data class Rapido(val livreTv: Long, val totalTv: Long, val pens: List<Pair<Long, StorageModeRules.Modo>>)
+
+    fun rapido(ctx: Context): Rapido {
+        val tv = statfs(Environment.getDataDirectory().absolutePath) ?: (0L to 0L)
+        val guardados = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getStringSet(CHAVE_ULTIMOS, null).orEmpty()
+            .mapNotNull { linha -> linha.split('|').takeIf { it.size == 3 } }
+            .associate { (u, m, t) -> u.lowercase() to (t.toLongOrNull() to runCatching { StorageModeRules.Modo.valueOf(m) }.getOrNull()) }
+        val sm = ctx.getSystemService(StorageManager::class.java)
+        val pens = sm.storageVolumes.filter { it.isRemovable && it.state == Environment.MEDIA_MOUNTED }
+            .mapNotNull { v -> guardados[v.uuid?.lowercase() ?: return@mapNotNull null]?.let { (t, m) -> if (t != null && m != null) t to m else null } }
+        return Rapido(tv.second, tv.first, pens)
+    }
+
+    /**
+     * Os 3 `sm` sobem cada um uma JVM (app_process) e levavam ~2,9 s em fila nesta TV de 32 bits (Sala, 15/12/2026):
+     * rodam ao mesmo tempo, cada um no seu arquivo, e a saída sai na ordem de antes.
+     */
+    internal fun comandoLer(): String {
+        val t = "/data/local/tmp/sofaly-storage-$$"
+        return "sm list-disks adoptable > $t.a 2>/dev/null & sm list-volumes all > $t.b 2>/dev/null & " +
+            "sm get-primary-storage-uuid > $t.c 2>/dev/null & df -k /mnt/expand/* > $t.d 2>/dev/null; wait; " +
+            "cat $t.a; echo ---; cat $t.b; echo ---; cat $t.c; echo ---; cat $t.d; rm -f $t.a $t.b $t.c $t.d"
+    }
+
     /** Lê discos e volumes pelo shell. null = sem shell. */
     fun ler(ctx: Context): Estado? {
-        val saida = TvShell.run(ctx,
-            "sm list-disks adoptable; echo ---; sm list-volumes all; echo ---; sm get-primary-storage-uuid; echo ---; df -k /mnt/expand/* 2>/dev/null",
-            15_000) ?: return null
+        val saida = TvShell.run(ctx, comandoLer(), 15_000) ?: return null
         val partes = saida.split(Regex("(?m)^---\\s*$"))
         val discos = StorageModeRules.discos(partes.getOrElse(0) { "" })
         val vols = StorageModeRules.volumes(partes.getOrElse(1) { "" })
@@ -73,7 +100,11 @@ object StorageMode {
         // Parte comum de um misto: guardada para gravaveis() (que roda sem shell) dizer MIXED_PUBLIC.
         val mistos = pens.filter { it.modo == StorageModeRules.Modo.MISTO }.flatMap { p ->
             p.volumes.filter { it.tipo == StorageModeRules.Tipo.PUBLICO }.mapNotNull { it.fsUuid } }.toSet()
-        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putStringSet(CHAVE_MISTOS, mistos).apply()
+        // Tamanho e modo de cada pen pela parte comum: rapido() mostra isso na próxima abertura, antes do shell.
+        val ultimos = pens.flatMap { p -> p.volumes.filter { it.tipo == StorageModeRules.Tipo.PUBLICO }.mapNotNull { it.fsUuid }
+            .map { u -> "${u.lowercase()}|${p.modo.name}|${p.tamanho}" } }.toSet()
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putStringSet(CHAVE_MISTOS, mistos)
+            .putStringSet(CHAVE_ULTIMOS, ultimos).apply()
         val tv = statfs(Environment.getDataDirectory().absolutePath) ?: (0L to 0L)
         return Estado(pens, livreTv = tv.second, totalTv = tv.first,
             primarioNoPen = primario.isNotEmpty() && primario != "null" && pens.any { it.adotadoUuid == primario })
