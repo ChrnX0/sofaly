@@ -265,7 +265,8 @@ class ControleActivity : Activity() {
         val bAnterior = Visual.botao(context, "⏮\uFE0E", primario = false) { acaoDoCartao(NowPlayingCard.Companion.Button.PREVIOUS) }
             .noCartao().apply { contentDescription = getString(R.string.cel_ctrl_anterior) }
         bAlternar = Visual.botao(context, "⏯\uFE0E", primario = false) { acaoDoCartao(NowPlayingCard.Companion.Button.TOGGLE) }
-            .noCartao()
+            // Nome falado desde o início: o cartão só troca para "pausar"/"continuar" quando sabe o estado.
+            .noCartao().apply { contentDescription = getString(R.string.cel_ctrl_play) }
         val bProxima = Visual.botao(context, "⏭\uFE0E", primario = false) { acaoDoCartao(NowPlayingCard.Companion.Button.NEXT) }
             .noCartao().apply { contentDescription = getString(R.string.cel_ctrl_proxima) }
         addView(LinearLayout(context).apply {
