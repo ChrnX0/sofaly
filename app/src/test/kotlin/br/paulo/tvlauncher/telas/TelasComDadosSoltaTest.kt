@@ -28,6 +28,9 @@ import java.util.concurrent.TimeUnit
  * abrir a ficha) não tinha prova de que solta a tela. Aqui cada tela abre com a lista de TV de [DadosDeTeste], aperta
  * as teclas de [CASOS], fecha, e no fim a coleta confere que nenhuma ficou presa. O [VigiaDisco] anota disco/rede pedidos
  * pelo nosso código na thread da tela e commit() de preferências, como no TodaTelaSoltaTest. Só roda com -Ptelas.
+ * Desde 15/12/2026 também rádio, podcasts, player de podcast, jogos, configurações, pendrive ("Na rede"), navegador e o
+ * descanso (SleepingHome, o que o ProtetorTela mostra), e na 1ª abertura de cada tela confere o D-pad: o foco não pode
+ * ficar preso (nenhuma seta sai dele havendo outros itens focáveis) e Voltar fecha a tela em até [VOLTAS] toques.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -50,7 +53,18 @@ class TelasComDadosSoltaTest {
             Triple("VodActivity", { i -> i.putExtra("url", "http://192.168.0.20:8096/videos/ferias-2025.mkv")
                 .putExtra("titulo", "Férias") }, listOf(C, C)),
             Triple("BuscaActivity", {}, listOf(B, B)),
+            // Demais telas (15/12/2026): rádio (OK toca uma favorita: o media3 tenta a rede e falha no proxy morto),
+            // podcasts e o player de podcast, jogos, configurações, o pendrive em "Na rede" e o navegador (:browser).
+            Triple("RadioActivity", {}, listOf(B, C, VOLTA)),
+            Triple("PodcastsActivity", {}, listOf(C, VOLTA, B)),
+            Triple("PodcastPlayerActivity", { i -> i.putExtra("ep", DadosDeTeste.episodioTocando("pt")) }, listOf(C, B, B, C)),
+            Triple("JogosActivity", {}, listOf(B, C)),
+            Triple("ConfigLauncherActivity", {}, listOf(B, C, VOLTA)),
+            Triple("MidiaRedeActivity", {}, listOf(C, B, VOLTA)),
+            Triple("BrowserActivity", { i -> i.putExtra("url", "http://127.0.0.1:9/") }, listOf(B, C)),
         )
+        /** Quantas vezes a tecla Voltar pode ser apertada até a tela fechar (submenus, painéis, a lista do player). */
+        const val VOLTAS = 8
     }
 
     private val app get() = RuntimeEnvironment.getApplication()
@@ -76,6 +90,8 @@ class TelasComDadosSoltaTest {
         val vazias = ArrayList<String>()
         val disco = LinkedHashMap<String, Map<String, String>>()
         val commits = LinkedHashMap<String, Map<String, String>>()
+        val presoFoco = ArrayList<String>()
+        val semSaida = ArrayList<String>()
         for ((nome, extras, teclas) in CASOS) {
             val cls = Class.forName("${AppIdentity.NAMESPACE}.$nome").asSubclass(Activity::class.java)
             DadosDeTeste.preparar(app, nome, "pt")
@@ -90,6 +106,8 @@ class TelasComDadosSoltaTest {
                     if (a.isFinishing) { vazias += "$nome (abertura $vez)"; runCatching { c.pause().stop().destroy() }; break }
                     try { teclas.forEach { tecla(a, it); esperar(600) } }
                     catch (t: Throwable) { quedas += "$nome (teclas $vez): ${t.javaClass.simpleName}: ${t.message?.take(160)}" }
+                    if (vez == 1) try { foco(a)?.let { presoFoco += "$nome: $it" }; if (!saiComVoltar(a)) semSaida += nome }
+                    catch (t: Throwable) { quedas += "$nome (foco/voltar): ${t.javaClass.simpleName}: ${t.message?.take(160)}" }
                     refs += "$nome#$vez" to WeakReference(a)
                     try { c.pause().stop().destroy() } catch (t: Throwable) { quedas += "$nome (fechar $vez): ${t.javaClass.simpleName}: ${t.message?.take(160)}" }
                     esperar(300)
@@ -102,6 +120,24 @@ class TelasComDadosSoltaTest {
             }
         }
 
+        // Descanso (DreamService ProtetorTela): o serviço só monta o SleepingHome na janela dele e solta no fim; aqui ele
+        // mora numa Activity simples (como no SleepingHomeTelaTest), anda pela faixa, recebe tecla, solta e fecha.
+        for (vez in 1..VEZES) {
+            try {
+                val c = Robolectric.buildActivity(Activity::class.java).setup()
+                val a = c.get()
+                val s = br.paulo.tvlauncher.screensaver.SleepingHome(a)
+                a.setContentView(s.montar(), android.widget.FrameLayout.LayoutParams(-1, -1))
+                esperar(2000)
+                s.mover(1); esperar(300); s.mover(-1); esperar(300); s.tecla(); esperar(300)
+                s.soltar()
+                refs += "Descanso#$vez" to WeakReference(a)
+                descansos += WeakReference(s)
+                c.pause().stop().destroy()
+                esperar(300)
+            } catch (t: Throwable) { quedas += "Descanso ($vez): ${t.javaClass.simpleName}: ${t.message?.take(160)}" }
+        }
+
         repeat(20) { esperar(1000); Thread.sleep(300) }   // tarefas em fundo terminam e o que elas postaram roda
         val ate = System.currentTimeMillis() + 120_000
         while (emFundo().isNotEmpty() && System.currentTimeMillis() < ate) { esperar(500); Thread.sleep(500) }
@@ -111,11 +147,13 @@ class TelasComDadosSoltaTest {
         esquecerCaixasFechadas()
         tirarFadesDeRolagem()
         repeat(4) { System.gc(); System.runFinalization(); esperar(200); Thread.sleep(100) }
-        val presas = refs.filter { it.second.get() != null }.map { it.first }
+        val presas = refs.filter { it.second.get() != null }.map { it.first } +
+            descansos.filter { it.get() != null }.map { "SleepingHome" }.distinct()
         val porQue = presas.map { it.substringBefore('#') }.distinct().take(4)
-            .joinToString("\n") { n -> "$n:\n" + QuemSegura.relatorio("${AppIdentity.NAMESPACE}.$n") }
+            .joinToString("\n") { n -> "$n:\n" + QuemSegura.relatorio(classeDe(n)) }
 
-        println("TelasComDadosSolta abertas: ${refs.size} de ${CASOS.size * VEZES}")
+        println("TelasComDadosSolta abertas: ${refs.size} de ${(CASOS.size + 1) * VEZES}")
+        println("TelasComDadosSolta foco preso: $presoFoco\nsem saída pelo Voltar: $semSaida")
         println("TelasComDadosSolta quedas:\n" + quedas.joinToString("\n"))
         println("TelasComDadosSolta disco:\n" + disco.entries.joinToString("\n") { "${it.key}:\n" + VigiaDisco.relato(it.value) })
         println("TelasComDadosSolta commits:\n" + commits.entries.joinToString("\n") { "${it.key}: ${it.value}" })
@@ -123,10 +161,46 @@ class TelasComDadosSoltaTest {
         assertTrue("Telas que fecharam sozinhas mesmo com dados (a preparação não serviu): $vazias", vazias.isEmpty())
         assertTrue("Telas fechadas ainda na memória (Fundo vivo: ${emFundo()}): $presas\n$porQue", presas.isEmpty())
         assertTrue("Quedas ao abrir, usar ou fechar:\n" + quedas.joinToString("\n"), quedas.isEmpty())
+        assertTrue("Foco preso (o foco não sai para nenhum lado, mas há outros itens que recebem foco):\n" +
+            presoFoco.joinToString("\n"), presoFoco.isEmpty())
+        assertTrue("Telas que não fecham com Voltar em $VOLTAS toques: $semSaida", semSaida.isEmpty())
         assertTrue("commit() de preferências na thread da tela (use apply ou Fundo):\n" +
             commits.entries.joinToString("\n") { "${it.key}: ${it.value}" }, commits.isEmpty())
         assertTrue("Disco/rede na thread da tela (leve para Fundo.rodar ou ponha em VigiaDisco.PERMITIDOS com o motivo):\n" +
             disco.entries.joinToString("\n") { "${it.key}:\n" + VigiaDisco.relato(it.value) }, disco.isEmpty())
+    }
+
+    private val descansos = ArrayList<WeakReference<Any>>()
+
+    /** Classe que o [QuemSegura] procura no relatório: a Activity pelo nome, o descanso pela classe dele. */
+    private fun classeDe(n: String) = when (n) {
+        "Descanso" -> "android.app.Activity"
+        "SleepingHome" -> "br.paulo.tvlauncher.screensaver.SleepingHome"
+        else -> "${AppIdentity.NAMESPACE}.$n"
+    }
+
+    /**
+     * Foco preso: há um foco, há outros itens visíveis que recebem foco, e o focusSearch nas 4 setas não leva a nenhum
+     * deles. Listas (AbsListView/RecyclerView) andam por dentro com as setas: só contam como presas se nem dentro delas
+     * houver para onde ir. Devolve a descrição do foco preso ou null.
+     */
+    private fun foco(a: Activity): String? {
+        val f = a.currentFocus ?: return null
+        val raiz = a.window.decorView
+        val outros = ArrayList<View>().also { raiz.addFocusables(it, View.FOCUS_DOWN) }.filter { it !== f && it.isShown }
+        if (outros.isEmpty()) return null
+        val dirs = listOf(View.FOCUS_UP, View.FOCUS_DOWN, View.FOCUS_LEFT, View.FOCUS_RIGHT)
+        if (dirs.any { d -> f.focusSearch(d).let { it != null && it !== f } }) return null
+        if (f is android.widget.AbsListView && f.count > 1) return null
+        if (f.javaClass.name.endsWith("RecyclerView") && (f as android.view.ViewGroup).childCount > 1) return null
+        return "${f.javaClass.simpleName}#${runCatching { a.resources.getResourceEntryName(f.id) }.getOrDefault(f.id.toString())} " +
+            "(\"${(f as? android.widget.TextView)?.text ?: f.contentDescription ?: ""}\"), ${outros.size} outros focáveis"
+    }
+
+    /** Aperta Voltar até [VOLTAS] vezes; true se a tela pediu para fechar (ninguém fica preso numa tela). */
+    private fun saiComVoltar(a: Activity): Boolean {
+        repeat(VOLTAS) { if (a.isFinishing) return true; tecla(a, VOLTA); esperar(400) }
+        return a.isFinishing
     }
 
     private fun emFundo(): List<String> = br.paulo.tvlauncher.Fundo.escopo.coroutineContext[kotlinx.coroutines.Job]!!.children

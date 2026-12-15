@@ -27,7 +27,8 @@ object DadosDeTeste {
 
     /** As telas que [preparar] sabe encher (nome simples da Activity). */
     val TELAS = setOf("FilmesActivity", "SeriesActivity", "PlayerActivity", "VodActivity", "RadioActivity", "PodcastsActivity",
-        "CasaActivity", "PrevisaoActivity", "JogosActivity", "ConfigLauncherActivity", "PainelRapidoActivity")
+        "CasaActivity", "PrevisaoActivity", "JogosActivity", "ConfigLauncherActivity", "PainelRapidoActivity",
+        "PodcastPlayerActivity", "MidiaRedeActivity")
 
     /** Prepara os dados que a tela [tela] (nome simples da Activity) precisa, no idioma [lingua] ("pt"/"en"). */
     fun preparar(ctx: Context, tela: String, lingua: String) {
@@ -35,7 +36,8 @@ object DadosDeTeste {
         when (tela) {
             "FilmesActivity", "SeriesActivity", "PlayerActivity", "VodActivity" -> listaDeTv(ctx, lingua)
             "RadioActivity" -> radios(ctx, lingua)
-            "PodcastsActivity" -> podcasts(ctx, lingua)
+            "PodcastsActivity", "PodcastPlayerActivity" -> podcasts(ctx, lingua)
+            "MidiaRedeActivity" -> pendrive(ctx)
             "CasaActivity" -> casa(ctx, lingua)
             "PrevisaoActivity" -> clima()
             "JogosActivity" -> jogos(ctx, lingua)
@@ -48,6 +50,7 @@ object DadosDeTeste {
     /** Desfaz o que não fica no disco do teste: a rede de mentira e a previsão guardada na memória. Chamar depois da foto. */
     fun limpar() {
         RedeDeTeste.desligar()
+        tirarPendrive()
         br.paulo.tvlauncher.PrevisaoActivity.dadosDeTeste = null
         br.paulo.tvlauncher.weather.Forecast.dadosDeTeste = null
     }
@@ -186,12 +189,49 @@ object DadosDeTeste {
         }
     }
 
+    /**
+     * O episódio que a tela do player de podcast recebe no extra "ep" (o 2º do 1º podcast de [podcasts], o mesmo da
+     * posição guardada), no formato de [br.paulo.tvlauncher.OuvirServico.EpisodioTocando.paraJson].
+     */
+    fun episodioTocando(l: String): String {
+        val ep = PodcastFeed.Episodio("g0-2", pt(l, "Episódio 2: ", "Episode 2: ") + temas(l)[5 % temas(l).size],
+            pt(l, "Uma conversa sem pressa sobre o assunto, com convidados.", "An unhurried talk about the topic, with guests."),
+            System.currentTimeMillis() - 3 * 86_400_000L, 2040, "https://podcast.exemplo/0/2.mp3", "audio/mpeg", 0, "", false,
+            0, 2, emptyList(), "")
+        return br.paulo.tvlauncher.OuvirServico.EpisodioTocando("https://podcast.exemplo/feed0.xml",
+            pt(l, "Café com Ciência", "Coffee and Science"), "", ep).paraJson()
+    }
+
     private fun temas(l: String) = if (l == "pt")
         listOf("o sono", "o café", "as estrelas", "o mar", "os vulcões", "a memória", "os pássaros", "o pão", "as abelhas", "o vento")
     else listOf("sleep", "coffee", "the stars", "the sea", "volcanoes", "memory", "birds", "bread", "bees", "the wind")
 
     /** O mesmo nome de arquivo que o Podcasts usa para a cópia do feed (SHA-1, 20 letras). */
     private fun hash(s: String) = MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }.take(20)
+
+    // ================================================================ pendrive (Na rede > Na TV)
+
+    /**
+     * Um pendrive de mentira montado (removível, MEDIA_MOUNTED) com pastas de filmes e fotos, para a tela "Na rede"
+     * (MidiaRedeActivity) listar o volume e entrar nele. Os arquivos são vazios: a lista só lê nomes e tamanhos.
+     */
+    fun pendrive(ctx: Context) {
+        val raiz = File(ctx.cacheDir, "pendrive-teste").apply { deleteRecursively(); mkdirs() }
+        File(raiz, "Filmes").mkdirs(); File(raiz, "Fotos").mkdirs()
+        listOf("Filmes/Ferias 2025.mkv", "Filmes/Aniversario.mp4", "Fotos/Praia.jpg", "Musica.mp3").forEach { File(raiz, it).createNewFile() }
+        val v = org.robolectric.shadows.StorageVolumeBuilder("pendrive-teste", raiz, "Pendrive", android.os.Process.myUserHandle(),
+            android.os.Environment.MEDIA_MOUNTED).setIsRemovable(true).setFsUuid("1234-ABCD").build()
+        sombraArmazem(ctx).addStorageVolume(v)
+    }
+
+    private fun tirarPendrive() {
+        val ctx = org.robolectric.RuntimeEnvironment.getApplication()
+        sombraArmazem(ctx).resetStorageVolumeList()
+        File(ctx.cacheDir, "pendrive-teste").deleteRecursively()
+    }
+
+    private fun sombraArmazem(ctx: Context): org.robolectric.shadows.ShadowStorageManager =
+        org.robolectric.shadow.api.Shadow.extract(ctx.getSystemService(android.os.storage.StorageManager::class.java))
 
     // ================================================================ Casa (Home Assistant)
 
