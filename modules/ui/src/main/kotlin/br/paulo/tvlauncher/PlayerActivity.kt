@@ -356,6 +356,8 @@ class PlayerActivity : Activity() {
         // que ele ainda não pegou (o endereço tem usuário e senha da lista) não fica na memória do :player.
         gravacaoPedida?.let { Gravacoes.esquecerPedido(it) }
         tela.removeCallbacksAndMessages(null)
+        caixaFalha = null
+        JanelaTv.fecharDe(this)   // caixa de falha, busca, filtros ou PIN ainda abertas não seguram esta tela fechada
         disco.shutdown()   // não "Now": deixa terminar a última gravação (canal, recentes)
         super.onDestroy()
     }
