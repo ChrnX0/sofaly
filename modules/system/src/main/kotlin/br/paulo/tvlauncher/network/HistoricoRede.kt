@@ -170,7 +170,7 @@ object HistoricoRede {
             // senão uma queda de 40 s ficava registrada como de 5 min e o ReparoWifi reagia tarde.
             if (!a.internet && proxima?.cancel(false) == true)
                 proxima = exec?.schedule({ amostrar(app) }, INTERVALO_FALHA_MS, TimeUnit.MILLISECONDS)
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) { Log.w(TAG, "amostra avulsa: $e") }
     }
 
     /**
@@ -183,6 +183,7 @@ object HistoricoRede {
         if (antes == false && a.internet) runCatching { avisarVolta(app) }.onFailure { Log.w(TAG, "aviso de volta: $it") }
         runCatching { cuidarDoWifi(app, a) }.onFailure { Log.w(TAG, "reparo do Wi-Fi: $it") }
         runCatching { ObserverStore.onNetworkSample(app, a.internet, a.latMs, a.dbm) }   // a batida do Observador é esta amostra
+            .onFailure { Log.w(TAG, "observador: $it") }
         val hoje = LocalDate.now()
         if (hoje != ultimoDiaDiario) {
             ultimoDiaDiario = hoje

@@ -9,6 +9,10 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
+import java.util.logging.Handler
+import java.util.logging.Level
+import java.util.logging.LogRecord
+import java.util.logging.Logger
 
 /** O login OAuth do MCP (McpAutorizacao). Roda no computador: gradlew testReleaseUnitTest. */
 class McpAutorizacaoTest {
@@ -31,6 +35,42 @@ class McpAutorizacaoTest {
         a.conferirPedido(cliente, volta, "code", desafio, "S256")
         val codigo = a.criarCodigo(cliente, volta, desafio)
         return a.trocarCodigo(codigo, cliente, volta, verifier)
+    }
+
+    /** Capta os avisos do logger do MCP enquanto roda [bloco]. */
+    private fun avisos(bloco: () -> Unit): List<LogRecord> {
+        val logger = Logger.getLogger(McpAutorizacao.LOG_NOME)
+        val lidos = mutableListOf<LogRecord>()
+        val h = object : Handler() {
+            override fun publish(r: LogRecord) { lidos += r }
+            override fun flush() {}
+            override fun close() {}
+        }
+        logger.addHandler(h)
+        try { bloco() } finally { logger.removeHandler(h) }
+        return lidos
+    }
+
+    @Test fun estadoIlegivelApagaOsLoginsEAvisaNoLog() {
+        val segredo = "hash-secreto-do-token"
+        val lidos = avisos {
+            val a = nova("{\"clientes\": [{\"id\": \"$segredo\"")   // JSON cortado no meio
+            assertEquals(0, a.quantosLogins())
+        }
+        assertEquals(1, lidos.size)
+        assertEquals(Level.WARNING, lidos[0].level)
+        assertTrue(lidos[0].message.contains("JSONException"))
+        // O log não pode vazar pedaço do arquivo (tem hash de token): só o nome da exceção.
+        assertFalse(lidos[0].message.contains(segredo))
+    }
+
+    @Test fun estadoVazioOuValidoNaoAvisaNada() {
+        val lidos = avisos {
+            nova(null); nova("")
+            val a = nova(); registrar(a)
+            nova(salvo)
+        }
+        assertEquals(emptyList<LogRecord>(), lidos)
     }
 
     @Test fun soAceitaVoltaParaOClaudeOuLocal() {
