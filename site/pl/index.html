@@ -740,7 +740,7 @@ addEventListener('resize',()=>{metrics();fitCenter();railLayout();ringTo(true);s
 addEventListener('hashchange',()=>{const i=ORDER.indexOf(location.hash.slice(1));if(i>=0&&i!==cur)goWorld(i,false)});
 /* ---------- folhas de vidro: Funções, Planos, Desenvolvedores, Ajuda ---------- */
 const SA={features:'features',funcoes:'features',plans:'plans',planos:'plans',developers:'developers',desenvolvedores:'developers',dev:'developers',help:'help',ajuda:'help'};
-const sheetEl=$('sheet'),shb=$('shb'),HL=['en','pt','pt-PT','es','de','fr','it','ru','pl','tr','ja','zh','ko','hi','id','ar'],HELPC={};
+const sheetEl=$('sheet'),shb=$('shb'),HL=['en','pt','pt-PT','es','de','fr','it','ru','pl','tr','ja','zh','ko','hi','id','ar','cs','da','el','fi','hu','nb','nl','ro','sv','th','uk','vi'],HELPC={};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SIC=['<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>','<path d="M10 4a2 2 0 114 0v2h4v4h-2a2 2 0 100 4h2v4h-4v-2a2 2 0 10-4 0v2H6v-4h2a2 2 0 100-4H6V6h4z"/>','<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'];
 const shSv=p=>'<svg viewBox="0 0 24 24" fill="none" class="shi" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
