@@ -63,6 +63,11 @@ class_name = "Reports"
 name = "FLEET"
 class_name = "Fleet"
 
+# Cofre de backup na nuvem (src/vault.js): um Durable Object por TV, só envelope já cifrado pela TV. Opt-in na TV.
+[[durable_objects.bindings]]
+name = "VAULT"
+class_name = "Vault"
+
 # SQLite nos Durable Objects: único tipo aceito no plano grátis.
 [[migrations]]
 tag = "v1"
@@ -79,6 +84,10 @@ new_sqlite_classes = ["Quota", "Reports"]
 [[migrations]]
 tag = "v4"
 new_sqlite_classes = ["Fleet"]
+
+[[migrations]]
+tag = "v5"
+new_sqlite_classes = ["Vault"]
 
 # Limites da previsão do tempo (src/weather.js). Rate Limiting dos Workers: contadores por borda, period 10 ou 60 s.
 # Por IP: uma TV pede no máximo umas poucas vezes por hora; 30/min sobra para uma casa com várias TVs atrás do mesmo IP.
