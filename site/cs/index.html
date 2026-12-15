@@ -562,6 +562,7 @@ function showRow(enter){
   if(enter&&!RM&&track.animate)cards.forEach(c=>c.animate([{opacity:0,transform:'translateY('+(10*U)+'px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}
 /* ---------- trocar de mundo ---------- */
 function goWorld(wi,sound,instant){wi=Math.max(0,Math.min(N-1,wi));if(wi===cur&&!instant)return;
+  liveStop(false);
   const dir=wi>cur?1:-1;cur=wi;const k=ORDER[cur];
   if(sound)Snd.play('GRUPO',cur);
   railLayout();root.setProperty('--wc',wcol(k));
@@ -590,6 +591,18 @@ function islandHTML(k){const w=W[k],it=islTxt(k);
 function setIsland(k,instant){const apply=()=>{inn.innerHTML=islandHTML(k);inn.classList.remove('cut');if(inn.scrollWidth>innerWidth*.92-2)inn.classList.add('cut');isl.style.width=inn.scrollWidth+'px';requestAnimationFrame(()=>inn.classList.remove('out'))};
   if(instant||RM){apply();return}inn.classList.add('out');setTimeout(apply,160)}
 setInterval(()=>{const c=inn.querySelector('.clk');if(c)c.outerHTML=clock()},20000);
+/* ---------- ilha viva: na 1ª tela a ilha mostra, sozinha, o que sabe fazer (continuar, rádio, tempo), usando os textos que já existem.
+   Para ao 1º gesto, ao trocar de mundo/abrir folha/tela, com a aba oculta e, sem movimento, nunca começa. Só 2 voltas. */
+const LIVE=['watch','listen','rest','home'];let liveT=0,liveI=0,liveOn=false;
+function liveShow(k){inn.classList.add('out');setTimeout(()=>{if(!liveOn)return;inn.innerHTML=islandHTML(k);const d=inn.querySelector('.dot');if(d)d.style.background=W[k].c;
+  inn.classList.remove('cut');if(inn.scrollWidth>innerWidth*.92-2)inn.classList.add('cut');isl.style.width=inn.scrollWidth+'px';requestAnimationFrame(()=>inn.classList.remove('out'))},160)}
+function liveStep(){if(!liveOn)return;if(document.hidden||sh||scr||ORDER[cur]!=='home'){liveStop(true);return}
+  const k=LIVE[liveI%LIVE.length];liveI++;liveShow(k);
+  if(liveI>=LIVE.length*2)liveT=setTimeout(()=>liveStop(false),3400);else liveT=setTimeout(liveStep,3400)}
+function liveStop(restore){if(!liveOn)return;liveOn=false;clearTimeout(liveT);isl.setAttribute('aria-live','polite');if(restore)setTimeout(()=>setIsland(ORDER[cur]),0)}
+function liveStart(){if(RM||liveOn)return;liveOn=true;liveI=0;isl.setAttribute('aria-live','off');liveT=setTimeout(liveStep,3800)}
+['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>liveStop(true),{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)liveStop(true)});
 /* ---------- Sofy ---------- */
 const sofy=$('sofy'),flip=$('flip');let sx=null,tour=true,walkT;
 function place(k,instant){const w=W[k].sofy,vw=innerWidth,wd=sofy.offsetWidth;
@@ -822,8 +835,14 @@ function pickLang(){const F=document.documentElement.dataset.lang;if(F&&F!=='en'
 function rerender(){icons.forEach((e,i)=>e.setAttribute('aria-label',W[ORDER[i]].n));showRow(false);setLine(true,0);setCenter(1);setIsland(ORDER[cur],true);marquee()}
 setTimeout(()=>{try{hideHint()}catch(e){}},5000);sel0.addEventListener('change',()=>{const c=sel0.value;storeSet(c);const d=document.documentElement.dataset;
   if(d.base!==undefined){location.href=(d.base+(c==='en'?'':c+'/')+(d.index||'')||'./')+(sh?'#'+sh:'');return}ensureLang(c,()=>{setLang(c);rerender()})});
+/* entrada coreografada da 1ª tela: ilha desce, texto e botões sobem, cartões entram em sequência. Texto/botões só com transform (sem opacidade) para não atrasar o LCP. */
+function entrance(){if(RM)return;const E='cubic-bezier(.22,1,.36,1)';
+  anim(isl,[{opacity:0,transform:'translateX(-50%) translateY('+(-16*U)+'px) scale(.92)'},{opacity:1,transform:'translateX(-50%)'}],640,60,E);
+  anim($('center'),[{transform:'translateX(-50%) translateY('+(14*U)+'px)'},{transform:'translateX(-50%)'}],620,160,E);
+  anim($('exits'),[{transform:'translateY('+(10*U)+'px)'},{transform:'none'}],560,300,E);
+  cards.forEach((c,i)=>anim(c,[{opacity:0,transform:'translateY('+(22*U)+'px)'},{opacity:1,transform:'none'}],520,360+i*70,E))}
 function boot(){setLang(pickLang());sel0.value=LANG;icons.forEach((e,i)=>e.setAttribute("aria-label",W[ORDER[i]].n));railLayout();showRow(false);setLine(true,0);setCenter(1);setBg(ORDER[cur]);root.setProperty('--wc',wcol(ORDER[cur]));setIsland(ORDER[cur],true);
-requestAnimationFrame(()=>{ringTo(true);place(ORDER[cur],true);document.documentElement.classList.add('rdy')});
+requestAnimationFrame(()=>{ringTo(true);place(ORDER[cur],true);document.documentElement.classList.add('rdy');entrance();liveStart()});
 {const id0=SA[location.hash.slice(1)];if(id0)openSheet(id0,{quiet:true,from:bp})}
 document.fonts&&document.fonts.ready.then(()=>{ringTo(true);setIsland(ORDER[cur],true);marquee()})}
 setTimeout(()=>document.documentElement.classList.add('rdy'),4000);
