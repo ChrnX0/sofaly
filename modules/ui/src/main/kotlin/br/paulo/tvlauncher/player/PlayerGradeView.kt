@@ -78,8 +78,7 @@ class PlayerGradeView(
     init {
         isFocusable = true
         isFocusableInTouchMode = true
-        background = Estilo.fundoTela(context)   // a arte com véu, como em toda tela (26/11/2026)
-        visibility = GONE
+        visibility = GONE   // o fundo (decodifica um JPEG) só nasce ao abrir a grade: custava ~16 ms no onCreate do player
     }
 
     val aberta: Boolean get() = visibility == VISIBLE
@@ -87,6 +86,7 @@ class PlayerGradeView(
     fun abrir(canais: List<Canal>, guia: Guia, titulo: String, atual: Canal?) {
         this.canais = canais; this.guia = guia; this.titulo = titulo; atualId = atual?.id
         val agora = System.currentTimeMillis()
+        if (background == null) background = Estilo.fundoTela(context)   // a arte com véu, como em toda tela (26/11/2026)
         linha = canais.indexOfFirst { it.id == atualId }.coerceAtLeast(0)
         topo = PlayerGrade.ajustarTopo(linha - visiveis() / 2, linha, visiveis(), canais.size)
         foco = agora
