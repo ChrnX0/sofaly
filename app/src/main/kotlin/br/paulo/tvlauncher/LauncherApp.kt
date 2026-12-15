@@ -88,6 +88,7 @@ class LauncherApp : Application() {
             catch (_: Exception) { false }
 
     override fun onCreate() {
+        android.util.Log.i("TvLauncher.Player", "abertura: app_onCreate +${android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()} ms do processo")
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_onCreate")   // abertura a frio em etapas (EXTRAS abertura)
         super.onCreate()
         // Abertura a frio (ColdOpenDefer): o trabalho de fundo que não desenha espera o 1º quadro da HOME. Lido antes de tudo.
@@ -238,6 +239,7 @@ class LauncherApp : Application() {
                 }
             }, 120_000L)
         }
+        android.util.Log.i("TvLauncher.Player", "abertura: app_pronto +${android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()} ms do processo")
         br.paulo.tvlauncher.observer.StartupTrace.marcar("app_pronto")
     }
 

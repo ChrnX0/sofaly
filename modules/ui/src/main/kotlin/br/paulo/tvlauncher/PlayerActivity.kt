@@ -212,7 +212,13 @@ class PlayerActivity : Activity() {
     internal lateinit var aviso: TextView
     internal lateinit var seloGravando: TextView   // "● GRAVANDO até 22:05" fixo no canto enquanto grava este canal
 
+    /** Abertura a frio em etapas (15/12/2026): ms desde o nascimento do processo :player até cada ponto; só um log, nenhum trabalho. */
+    private fun marca(etapa: String) {
+        android.util.Log.i("TvLauncher.Player", "abertura: $etapa +${android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()} ms do processo")
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        marca("onCreate")
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)   // a TV não dorme no meio do jogo
@@ -241,6 +247,7 @@ class PlayerActivity : Activity() {
             setPaddingRelative(dp(18), dp(8), dp(18), dp(10)); visibility = View.GONE
         }
         raiz.addView(seloGravando, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(28), dp(Estilo.MARGEM_LATERAL), 0) })
+        marca("faixa e ilha montadas")
         janelas = PlayerJanelas(this)
         medidor.addEventListener(tela, ouvirBanda)
         // Sessão junto (degrau 4): canal ao vivo = "mesmo canal" + reações; quem troca, a outra TV acompanha.
@@ -255,6 +262,7 @@ class PlayerActivity : Activity() {
             // Na Play não existe a linha; no modo infantil a própria tela da lista se fecha.
             aoVivoOficial = if (br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) ({ startActivity(android.content.Intent(this, LiveTvListActivity::class.java)) }) else null,
             infantil = { parental.infantil })
+        marca("lista montada")
         raiz.addView(lista.raiz, FrameLayout.LayoutParams(-1, -1))
         grade = PlayerGradeView(this, aoAssistir = { c -> grade.fechar(); lista.fechar(); if (c.id != atual?.id) sintonizar(c) else mostrarInfo() },
             aoFechar = { grade.fechar(); if (lista.aberta) lista.voltarFoco() })
@@ -272,13 +280,18 @@ class PlayerActivity : Activity() {
         // Com a lista de canais aberta, o aviso no meio caía em cima das linhas (teste de telas com dados, 28/11/2026):
         // vai para o pé da coluna de detalhes, à direita. Abrir e fechar a lista refaz o layout e passa por aqui.
         raiz.listenWhileAttached(layout = { posicionarAviso() })   // só enquanto na janela (WindowListeners)
+        marca("antes do setContentView")
         setContentView(raiz)
+        marca("depois do setContentView")
+        android.view.Choreographer.getInstance().postFrameCallback { marca("1º quadro começa"); android.view.Choreographer.getInstance().postFrameCallback { marca("2º quadro começa") } }
         Gravacoes.ouvir(mudouGravacao)
         Gravacoes.canaisNaTela = canaisDaTela   // a gravação acha o canal aqui, sem reler o cache neste processo
         carregar()
+        marca("fim do onCreate")
     }
 
     override fun onStart() {
+        marca("onStart")
         super.onStart()
         visivel = true
         if (canais.isEmpty()) return   // 1ª abertura: o carregar() sintoniza
