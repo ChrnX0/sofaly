@@ -7,7 +7,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Contar também como foram os consertos?":"هل تريد مشاركة كيف سارت الإصلاحات أيضًا؟",
 "Uma vez por dia, sem dizer de qual casa: o modelo da TV, o que quebrou e o que consertou. O que nunca sai está em \"Como funciona\", nesta mesma página.":"مرة واحدة يوميًا ودون ذكر أي منزل: طراز التلفزيون وما تعطّل وما أصلحه. وما لا يخرج أبدًا موجود تحت «كيف يعمل» في الصفحة نفسها.",
 "Sim, contar":"نعم، شارك",
-"Confira pelo telefone se a outra TV mostra os mesmos números":"تأكّدا بالهاتف أن التلفاز الآخر يعرض الأرقام نفسها",
+"Confira pelo telefone se a outra TV mostra os mesmos números":"تأكّد بالهاتف أن التلفاز الآخر يعرض الأرقام نفسها",
 "Se forem diferentes, cancele":"إذا كانت مختلفة، فألغِ",
 "Outras casas":"بيوت أخرى",
 "Ligue esta TV à TV de um parente para assistir junto, mesmo longe. Só vão play, pausa e reações, tudo cifrado. Ninguém precisa criar conta.":"اربط هذا التلفاز بتلفاز أحد أقاربك لتشاهدا معًا ولو من بعيد. لا يُرسل إلا التشغيل والإيقاف المؤقت والتفاعلات، وكلها مشفّرة. لا يحتاج أحد إلى حساب.",
