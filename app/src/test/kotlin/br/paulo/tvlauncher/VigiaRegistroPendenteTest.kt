@@ -2,8 +2,6 @@ package br.paulo.tvlauncher
 
 import android.content.Context
 import java.io.File
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
@@ -32,9 +30,11 @@ class VigiaRegistroPendenteTest {
     /**
      * O LauncherApp.onCreate do Robolectric já disparou VigiaAtualizacao.aoIniciar em segundo plano (Fundo): ele lê e
      * regrava este mesmo arquivo. Sem esperar, a escrita do teste (sem a trava) corria com ele e a marca sumia.
+     * Espera só essa tarefa: o Fundo.escopo é estático e, no mesmo sandbox, traz tarefas de outras classes de teste
+     * (sleeps de 10 s, laços), que estouravam o tempo conforme a ordem das classes (15/12/2026).
      */
     private fun esperarFundo() = runBlocking {
-        withTimeout(10_000) { Fundo.escopo.coroutineContext[Job]!!.children.toList().joinAll() }
+        VigiaAtualizacao.inicio?.let { withTimeout(10_000) { it.join() } }
     }
 
     private fun pendente() {
