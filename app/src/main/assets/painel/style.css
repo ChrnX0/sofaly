@@ -1968,3 +1968,55 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 @media (min-width: 1500px) {
   #abaAjustes .lista-hub .linha-hub:nth-child(7):last-child { grid-column: span 2; }
 }
+
+/* Painel UX v9 (15/12/2026): Início, Sofy e Arquivos deixam de parecer telas vazias e ganham ritmo.
+   Porquê: no painel real as 3 telas mais sem graça eram: Início (a coluna da direita ficava vazia ao lado do herói e "Mais usados" caía sozinho embaixo, sobrando buracos), Sofy (cartões colados, vazio em texto cinza) e Arquivos (barra solta, "Livre na TV" em texto corrido, muito vazio).
+   Para quê: o olho acha o "agora" (herói), o "pedir" e o "mais usado" de relance (hierarquia, Gestalt: proximidade/fechamento), estados vazios dizem que está tudo bem em vez de parecer quebrado (Mobbin: Expensify "All caught up", Plane/Dovetail cartões de ação rítmicos), espaço da TV vira uma barra legível (Fitts: alvos ≥ 44 px). Sem texto novo: reusa "Abrir o controle e a tela ao vivo" e os avisos que já existem nas 26 línguas.
+   Como: só CSS + um ícone no herói (e a largura da barra de espaço, por propriedade CSS). Laranja só em seleção/foco; grafite neutro; raios 8/16/pílula. Relaciona-se com v2 (grade do Início), v4/v7 (Sofy) e a identidade da HOME. */
+
+/* ---- Início ---- */
+.miniatura-vazia { display: none; }
+@media (min-width: 900px) {
+  .heroi > .miniatura { position: relative; }
+  .miniatura-vazia { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
+  .miniatura-vazia svg.i { width: 56px; height: 56px; }
+  .heroi > .miniatura:hover .miniatura-vazia { color: var(--texto); }
+  .miniatura:has(img:not([hidden])) .miniatura-vazia { display: none; }
+}
+@media (min-width: 1200px) {
+  /* "dense": os cartões da direita preenchem o vão ao lado do herói em vez de cair numa linha só deles */
+  #abaInicio { grid-auto-flow: row dense; }
+  #abaInicio:has(#cartaoSeusAtalhos[hidden]) > #bloco-inicio-2 { grid-row: span 2; }
+}
+.lista-uso > .aviso:only-child, .lista-uso > .vazio-sofy:only-child { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 140px; padding: 20px; margin: 0; border: 1px dashed var(--borda-forte); border-radius: 16px; color: var(--texto-fraco); }
+
+/* ---- Sofy ---- */
+#abaSofy > .cabeca-sofy { margin-bottom: 20px; }
+#abaSofy > .cabeca-sofy .explica-pagina { margin: 4px 0 0; }
+#abaSofy > .cartao { margin-bottom: var(--gap, 16px); }
+#abaSofy .cartao > h2 { margin-bottom: 12px; }
+#abaSofy .cartao > .aviso { margin: 0 0 12px; }
+.lista-recados > .aviso:only-child { display: flex; align-items: center; gap: 14px; min-height: 96px; margin: 0; padding: 16px 20px; border: 1px dashed var(--borda-forte); border-radius: 16px; font-size: 17px; color: var(--texto); }
+.lista-recados > .aviso:only-child::before { content: "✓"; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--superficie2); color: var(--ok); font-size: 22px; font-weight: 900; }
+#abaSofy .mais-opcoes > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 15px; font-weight: 700; cursor: pointer; }
+#abaSofy .mais-opcoes > summary:hover { color: var(--texto); }
+#abaSofy .mais-opcoes[open] > summary { color: var(--texto); }
+@media (min-width: 1200px) and (min-height: 800px) {
+  /* Recados e memória lado a lado; as portas continuam a linha inteira e crescem até o pé */
+  #abaSofy:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap, 16px); align-content: start; min-height: calc(100vh - 96px); }
+  #abaSofy > * { grid-column: 1 / -1; min-width: 0; }
+  #abaSofy > #cartaoRecadosDeHoje, #abaSofy > #cartaoMemoriaSofy { grid-column: auto; }
+  #abaSofy > .portas-sofy { align-self: stretch; max-height: 360px; margin-top: 0; }
+  #abaSofy > #cartaoSofyHoje { grid-column: 1 / -1; }
+}
+
+/* ---- Arquivos ---- */
+.barra-arquivos { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.barra-arquivos .barra-acoes { margin-bottom: 0; }
+.barra-arquivos .trilha { gap: 6px; }
+.barra-arquivos .trilha button, .barra-arquivos .trilha .atual { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); font-weight: 700; }
+.barra-arquivos .trilha .atual { color: var(--texto); }
+.barra-arquivos .trilha button:hover { color: var(--texto); }
+#espacoArquivos { display: flex; flex-direction: column; gap: 8px; margin: 0; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
+#espacoArquivos:empty { display: none; }
+#espacoArquivos::after { content: ""; display: block; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--texto) var(--usado, 0%), var(--superficie2) var(--usado, 0%)); }
