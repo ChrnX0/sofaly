@@ -59,9 +59,12 @@ internal fun ConfigLauncherActivity.linhaVisuaisProntos(c: LinearLayout) {
             if (l == focar) v.post { v.requestFocus() }
         }
         if (tinhaFoco) {
-            fila.isFocusable = false; fila.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+            // O foco passa ao cartão ANTES de a fileira deixar de ser focável: uma View focada que vira não focável larga o
+            // foco, e ele ia parar na busca, que trocava a página (CI 15/12/2026, foco=busca, nenhum cartão na tela).
+            fila.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
             val alvo = HomeLooks.Look.entries.indexOf(focar).takeIf { it >= 0 }?.let { it + (if (fotoVisuais != null) 1 else 0) } ?: 0
             fila.getChildAt(alvo)?.requestFocus()
+            fila.isFocusable = false
         }
     }
     montar(null)
