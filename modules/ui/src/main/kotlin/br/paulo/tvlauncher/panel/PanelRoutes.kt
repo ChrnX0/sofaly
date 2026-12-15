@@ -237,6 +237,9 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             return Resposta(200, null, ByteArray(0), fluxo = { PainelExtras.video(app, it) })
         // Ícones da cruz (21/11/2026, PanelIcons.kt): conjunto, troca item a item e a prévia de cada desenho.
         when {
+            // Capa do que está tocando (15/12/2026): o cartão "Tocando agora" do celular; o JSON diz se há ("capa").
+            req.caminho == "/api/extras/tocando/capa" && req.metodo == "GET" ->
+                return br.paulo.tvlauncher.listen.TocandoAgoraTv.capa(app)?.let { Resposta(200, "image/jpeg", it) } ?: erro(404, "sem capa")
             req.caminho == "/api/extras/icons/image" && req.metodo == "GET" ->
                 return PanelIcons.image(app, req.consulta["style"], req.consulta["type"])
                     ?.let { Resposta(200, "image/webp", it) } ?: erro(404, "não existe")
