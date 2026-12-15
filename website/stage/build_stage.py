@@ -15,7 +15,17 @@ HERE = Path(__file__).resolve().parent
 NUNITO = (300, 400, 500, 700, 900)
 MANROPE = (500, 700, 800)
 # Fontes do primeiro quadro (texto do centro, ilha, botões): vêm junto com a página, sem trocar de fonte depois (CLS).
-PRELOAD_FONTS = (('nunito', 400), ('nunito', 700), ('nunito', 900), ('manrope', 700))
+PRELOAD_FONTS = (('nunito', 400), ('nunito', 500), ('nunito', 700), ('nunito', 900), ('manrope', 700))
+# Alfabeto que o texto da Home usa em cada língua (as que não estão aqui usam latin).
+# Sem o preload do alfabeto certo a fonte chega depois do 1º quadro e o texto muda de largura (CLS).
+SCRIPT_OF = {"ru": "cyrillic", "uk": "cyrillic"}
+
+
+def preload_fonts(code):
+    sub = SCRIPT_OF.get(code, "latin")
+    ws = PRELOAD_FONTS
+    fdir = HERE.parent / "assets" / "stage" / "fonts"
+    return [(sub, f, w) for f, w in ws if (fdir / f"{f}-{sub}-{w}-normal.woff2").exists()]
 
 
 # Subconjuntos de cada fonte (mesmos recortes do Google Fonts): o navegador só baixa o arquivo
@@ -178,8 +188,8 @@ def page_stage(L, B):
         "__LINK_HELP_HASH__": L.url("index") + "#help",
         "__I18NMAIN__": ASSET_NAMES["main"],
         "__LANGSCRIPT__": "" if L.code == "en" else '<script src="%sassets/stage/%s"></script>' % (L.prefix, ASSET_NAMES["langs"][L.code]),
-        "__PRELOAD__": "".join('<link rel="preload" as="font" type="font/woff2" crossorigin href="%sassets/stage/fonts/%s-latin-%s-normal.woff2">\n' % (L.prefix, f, w)
-                               for f, w in PRELOAD_FONTS),
+        "__PRELOAD__": "".join('<link rel="preload" as="font" type="font/woff2" crossorigin href="%sassets/stage/fonts/%s-%s-%s-normal.woff2">\n' % (L.prefix, f, sub, w)
+                               for sub, f, w in preload_fonts(L.code)),
         "__CENTER_ATTR__": prerender_center(L.code)[0],
         "__CENTER_HTML__": prerender_center(L.code)[1],
         "__P__": L.prefix,
