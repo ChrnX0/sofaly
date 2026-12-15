@@ -35,7 +35,7 @@ const val COR_DICA_DESCANSO: Int = 0xD9FFF3E6.toInt()
  */
 class DimClock(private val ctx: Context) : LinearLayout(ctx) {
     private val d = ctx.resources.displayMetrics.density
-    private fun dp(v: Int) = (v * d + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(ctx, v)
     private val fina: Typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
     private val leve: Typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
     private val ui = Handler(Looper.getMainLooper())

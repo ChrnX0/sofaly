@@ -132,8 +132,8 @@ class PodcastPlayerActivity : Activity() {
     private var capVisto = -2
 
     private val dm by lazy { resources.displayMetrics }
-    internal fun dp(v: Float) = v * dm.density
-    internal fun dpi(v: Int) = (v * dm.density).toInt()
+    internal fun dp(v: Float) = dpf(v)
+    internal fun dpi(v: Int) = Estilo.dp(this, v)
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)

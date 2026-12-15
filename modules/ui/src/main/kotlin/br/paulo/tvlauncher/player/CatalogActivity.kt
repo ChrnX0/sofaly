@@ -551,5 +551,5 @@ abstract class CatalogActivity<T>(protected val kind: String, protected val isSe
     /** Vidro escuro dos selos do pôster e do aviso de carregando. */
     protected fun vidro(raio: Int) = GradientDrawable().apply { cornerRadius = dp(raio).toFloat(); setColor(VIDRO) }
 
-    internal fun dp(v: Int) = (v * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(this, v)
 }

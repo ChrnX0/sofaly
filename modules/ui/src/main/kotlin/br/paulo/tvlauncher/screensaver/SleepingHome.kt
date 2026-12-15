@@ -146,7 +146,7 @@ class SleepingHome(internal val ctx: Context) {
 
     internal val ui = Handler(Looper.getMainLooper())
     private val d = ctx.resources.displayMetrics.density
-    internal fun dp(v: Int) = (v * d + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(ctx, v)
     internal val suave = Estilo.TEXTO_2
     internal val azulChuva = 0xD98EC5FF.toInt()
     private val curva = PathInterpolator(0.22f, 1f, 0.36f, 1f)

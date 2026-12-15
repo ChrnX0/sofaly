@@ -361,7 +361,7 @@ class MainActivity : Activity() {
 
     // ---------------------------------------------------------------- utilidades
 
-    internal fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(valor: Int): Int = Estilo.dp(this, valor)
 
     internal fun texto(sp: Float, cor: Int, fonte: Typeface? = null): TextView = TextView(this).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)

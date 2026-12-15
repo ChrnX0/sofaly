@@ -39,7 +39,7 @@ class SleepingClock(
     private val movimento: Boolean,
 ) {
     private val d = ctx.resources.displayMetrics.density
-    private fun dp(v: Int) = (v * d + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(ctx, v)
     private val ui = Handler(Looper.getMainLooper())
     private val animados = mutableListOf<View>()
 

@@ -54,7 +54,7 @@ class AllAppsScreen(ctx: Context, private val host: Host, val mode: AllAppsLayou
     class Info(val title: String, val lines: List<String>, val tip: String?, val hint: String)
 
     private val d = resources.displayMetrics.density
-    private fun dp(v: Int) = (v * d + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(context, v)
     private fun sp(t: TextView, v: Float) = t.setTextSize(TypedValue.COMPLEX_UNIT_SP, v)
     private val forte: Typeface = Fontes.nunito(800)
     private val medio: Typeface = Fontes.nunito(600)

@@ -96,7 +96,7 @@ class PainelCatalogo(private val act: Activity) {
         faixa.visibility = if (linha.isEmpty()) View.INVISIBLE else View.VISIBLE
     }
 
-    private fun dp(v: Int) = (v * act.resources.displayMetrics.density + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(act, v)
 
     companion object {
         const val TITULO_SP = 24f
@@ -110,7 +110,7 @@ class PainelCatalogo(private val act: Activity) {
          */
         fun escolherLetra(act: Activity, aoEscolher: (Char) -> Unit) {
             val d = br.paulo.tvlauncher.JanelaTv(act)
-            fun dp(v: Int) = (v * act.resources.displayMetrics.density + 0.5f).toInt()
+            fun dp(v: Int) = Estilo.dp(act, v)
             val grade = android.widget.GridLayout(act).apply { columnCount = COLUNAS_LETRAS; useDefaultMargins = false }
             val celulas = ColunaRegras.LETRAS.map { letra ->
                 TextView(act).apply {

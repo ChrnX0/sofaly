@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.dpf
 import br.paulo.tvlauncher.ShortText
 import br.paulo.tvlauncher.takeSafe
 
@@ -45,7 +46,7 @@ class CapaOuvir(ctx: Context, private val raioDp: Float = 14f) : ImageView(ctx) 
         set(v) { field = v; scaleType = if (v) ScaleType.CENTER_CROP else ScaleType.FIT_CENTER; ajustarMargem() }
 
     private val dm = resources.displayMetrics
-    private fun dp(v: Float) = v * dm.density
+    private fun dp(v: Float) = context.dpf(v)
     private val fundo = Paint(Paint.ANTI_ALIAS_FLAG)
     private val letra = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = Typeface.DEFAULT_BOLD }
     private val trilho = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x59FFFFFF }

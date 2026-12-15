@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.dpf
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -142,8 +143,8 @@ class CruzOuvir(ctx: Context, internal val fonte: Typeface, internal val fonteFo
     private var assinatura: List<String>? = null
     internal val mola = MolaViews(this)
     internal val dm = resources.displayMetrics
-    internal fun dp(v: Float) = v * dm.density
-    internal fun dpi(v: Int) = (v * dm.density + 0.5f).toInt()
+    internal fun dp(v: Float) = context.dpf(v)
+    internal fun dpi(v: Int) = Estilo.dp(context, v)
     internal var amortece = MolaViews.AMORTECE
 
     internal val arte: ImageView

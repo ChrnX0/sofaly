@@ -47,7 +47,7 @@ class PlayerIsland(
     private val fonte: (Context) -> BarraIlha.Estado? = { SleepingIsland.ler(it, comMidia = false).estado },
 ) {
     private val d = ctx.resources.displayMetrics.density
-    private fun dp(v: Int) = (v * d + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(ctx, v)
     private val ui = Handler(Looper.getMainLooper())
 
     private var fila: List<BarraIlha.Evento> = emptyList()

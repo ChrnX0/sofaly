@@ -384,7 +384,7 @@ class ColunaCategorias(
     /** 20975 -> "20.975" (pt) / "20,975" (en): o separador de milhar do idioma da TV. */
     internal fun milhar(n: Int) = String.format(java.util.Locale.getDefault(), "%,d", n)
 
-    internal fun dp(v: Int) = (v * act.resources.displayMetrics.density + 0.5f).toInt()
+    internal fun dp(v: Int) = Estilo.dp(act, v)
 
     internal companion object {
         const val ESPERA_MS = 180L

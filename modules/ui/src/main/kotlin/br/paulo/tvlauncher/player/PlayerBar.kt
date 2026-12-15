@@ -40,7 +40,7 @@ object PlayerBar {
         teclas.toString().split(" · ").joinToString("\u00A0· ") { it.trim().replace(' ', '\u00A0') }   // o "·" fica com o de antes
 
     fun montar(ctx: Context, teclas: CharSequence): Partes {
-        fun dp(v: Int) = (v * ctx.resources.displayMetrics.density + 0.5f).toInt()
+        fun dp(v: Int) = Estilo.dp(ctx, v)
         val raiz = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             background = Estilo.fundo(ctx, Estilo.alfa(Estilo.FUNDO, 0xD9), Estilo.RAIO)

@@ -13,7 +13,6 @@ import android.net.nsd.NsdServiceInfo
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.util.TypedValue
 import android.view.Gravity
 import android.view.InputDevice
 import android.view.KeyCharacterMap
@@ -110,7 +109,7 @@ object PareamentoNaTv {
 
     // ---------------------------------------------------------------- janela
 
-    private fun dp(ctx: Context, v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), ctx.resources.displayMetrics).toInt()
+    private fun dp(ctx: Context, v: Int) = Estilo.dp(ctx, v)
 
     private fun mostrarJanela(app: Context) {
         fun texto(t: String, tam: Float, cor: Int = Color.WHITE) = TextView(app).apply { text = t; textSize = tam; setTextColor(cor) }

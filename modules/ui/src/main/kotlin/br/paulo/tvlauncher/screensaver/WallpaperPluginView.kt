@@ -114,7 +114,7 @@ class WallpaperPluginView(ctx: Context, @Suppress("UNUSED_PARAMETER") filaDaHome
 
     override fun atualizar(e: EstadoCeu) {}   // o fundo é do plugin: não muda com o céu
 
-    private fun dp(v: Int) = (v * dm.density + 0.5f).toInt()
+    private fun dp(v: Int) = Estilo.dp(context, v)
 
     private fun imagem() = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP; alpha = 0f }
 

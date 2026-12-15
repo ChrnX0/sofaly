@@ -211,5 +211,5 @@ class AutomacoesActivity : Activity() {
         return Triple(row, value, label)
     }
 
-    private fun dp(valor: Int): Int = (valor * resources.displayMetrics.density + 0.5f).toInt()
+    private fun dp(valor: Int): Int = Estilo.dp(this, valor)
 }

@@ -46,7 +46,7 @@ class FineTuneActivity : Activity() {
         super.onCreate(salvo)
         aberto = true
         val d = resources.displayMetrics.density
-        fun dp(v: Int) = (v * d + 0.5f).toInt()
+        fun dp(v: Int) = Estilo.dp(this, v)
 
         val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
         painel = LinearLayout(this).apply {

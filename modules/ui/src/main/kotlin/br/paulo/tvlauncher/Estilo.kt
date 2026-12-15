@@ -297,8 +297,8 @@ object Estilo {
     /** A mesma cor com outra opacidade ([a] de 0 a 255): o véu escuro do player é o [FUNDO] a 80%, por exemplo. */
     fun alfa(cor: Int, a: Int): Int = (a.coerceIn(0, 255) shl 24) or (cor and 0xFFFFFF)
 
-    fun dp(ctx: Context, v: Int): Int =
-        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), ctx.resources.displayMetrics).toInt()
+    /** dp em pixels, pela conta única de `Dp.kt` (arredonda para o inteiro mais perto). */
+    fun dp(ctx: Context, v: Int): Int = ctx.dp(v)
 
     // ------------------------------------------------------------------ peças básicas
 
