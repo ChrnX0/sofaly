@@ -188,6 +188,7 @@ class AccessibleNamesTest {
         val pai = FrameLayout(a)
         val aviso = TextView(a).also { pai.addView(it) }
         val barra = TextView(a).also { pai.addView(it) }
+        a.setContentView(pai)   // anexada à janela: view solta não manda o evento
         val ditos = faladoPor(aviso) {
             LiveAnnounce.say(aviso, "Carregando")
             LiveAnnounce.say(aviso, "Carregando")           // igual ao último: não repete
