@@ -4,6 +4,7 @@
     <string name="cfg_extras_secao">その他のオプション</string>
     <string name="qrd_fotos">スマートフォンからスクリーンセーバーの写真</string>
     <string name="qrd_fotos_det">コードを表示: スマートフォンでパネルの写真ページが直接開きます</string>
+    <string name="cfg_no_celular_det">コードを表示: スマートフォンでパネルのこの画面が直接開きます</string>
     <string name="qrd_mural">スマートフォンから家族ボード</string>
     <string name="qrd_mural_det">買い物リストと貼ったメモ</string>
     <string name="qrd_cenas_det">ウェブパネルでシーンを作成・テスト</string>
@@ -33,7 +34,6 @@
     <string name="cfg2_aba_avancado_det">ネットワーク、ツール、プリインストールアプリ、権限、シェル。ほとんど不要です</string>
     <string name="cfg2_sec_visitas">ゲスト</string>
     <string name="cfg_no_celular">スマホで設定</string>
-    <string name="extras_sec_direto_tv">テレビで直接</string>
     <string name="cfg2_sec_ferramentas">ツール</string>
     <string name="cfg2_sec_ocultos_sistema">Sofaly が隠したシステムアプリ</string>
     <string name="cfg2_apps_visita_det">ゲストモード中に隠すアプリを選びます</string>

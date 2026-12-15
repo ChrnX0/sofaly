@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.graphics.Typeface
@@ -121,6 +122,8 @@ class DnsActivity : Activity() {
                 aoSegurar = { pedirRemocao(s, emUso(s.host)) }))
         }
         adicionar(linha(getString(R.string.dns_adicionar), getString(R.string.dns_adicionar_det), false, { dialogoAdicionar() }))
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        adicionar(AjustarNoCelular.linha(this, DestinoPainel.DNS, getString(R.string.cfg_dns)))
 
         lista.post { linhaMarcada?.requestFocus() }
         mostrarStatus("")

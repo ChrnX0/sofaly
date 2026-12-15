@@ -6,6 +6,7 @@
     <!-- Ideia 43: QR que abre a página certa do painel web -->
     <string name="qrd_fotos">Fotos do protetor pelo celular</string>
     <string name="qrd_fotos_det">Mostra um código: o celular abre o painel já na página das fotos</string>
+    <string name="cfg_no_celular_det">Mostra um código: o celular abre o painel já nesta tela</string>
     <string name="qrd_mural">Mural da família pelo celular</string>
     <string name="qrd_mural_det">Lista de compras e recados fixos</string>
     <string name="qrd_cenas_det">Criar e testar cenas no painel web</string>
@@ -37,7 +38,6 @@
     <string name="cfg2_aba_avancado_det">Rede, ferramentas, apps de fábrica, permissões e shell. Raramente precisa.</string>
     <string name="cfg2_sec_visitas">Visitas</string>
     <string name="cfg_no_celular">Ajustar no celular</string>
-    <string name="extras_sec_direto_tv">Direto na TV</string>
     <string name="cfg2_sec_ferramentas">Ferramentas</string>
     <string name="cfg2_sec_ocultos_sistema">Apps do sistema escondidos pela Sofaly</string>
     <string name="cfg2_apps_visita_det">Escolha quais apps somem enquanto o modo visita está ligado</string>

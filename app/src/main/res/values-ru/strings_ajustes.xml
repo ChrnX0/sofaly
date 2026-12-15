@@ -4,6 +4,7 @@
     <string name="cfg_extras_secao">Другие параметры</string>
     <string name="qrd_fotos">Фото заставки с телефона</string>
     <string name="qrd_fotos_det">Показывает код: телефон открывает панель сразу на странице фото</string>
+    <string name="cfg_no_celular_det">Показывает код: телефон открывает панель сразу на этом экране</string>
     <string name="qrd_mural">Семейная доска с телефона</string>
     <string name="qrd_mural_det">Список покупок и заметки</string>
     <string name="qrd_cenas_det">Создавайте и проверяйте сцены в веб-панели</string>
@@ -33,7 +34,6 @@
     <string name="cfg2_aba_avancado_det">Сеть, инструменты, заводские приложения, разрешения и оболочка. Нужны редко</string>
     <string name="cfg2_sec_visitas">Гости</string>
     <string name="cfg_no_celular">Настроить на телефоне</string>
-    <string name="extras_sec_direto_tv">Прямо на телевизоре</string>
     <string name="cfg2_sec_ferramentas">Инструменты</string>
     <string name="cfg2_sec_ocultos_sistema">Системные приложения, скрытые Sofaly</string>
     <string name="cfg2_apps_visita_det">Какие приложения исчезают в гостевом режиме</string>

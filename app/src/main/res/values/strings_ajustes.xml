@@ -6,6 +6,7 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Screensaver photos from your phone</string>
     <string name="qrd_fotos_det">Shows a code: the phone opens the panel straight on the photos page</string>
+    <string name="cfg_no_celular_det">Shows a code: the phone opens the panel straight on this screen</string>
     <string name="qrd_mural">Family board from your phone</string>
     <string name="qrd_mural_det">Shopping list and pinned notes</string>
     <string name="qrd_cenas_det">Create and test scenes in the web panel</string>
@@ -37,7 +38,6 @@
     <string name="cfg2_aba_avancado_det">Network, tools, factory apps, permissions and shell. Rarely needed.</string>
     <string name="cfg2_sec_visitas">Guests</string>
     <string name="cfg_no_celular">Set up on phone</string>
-    <string name="extras_sec_direto_tv">Right on the TV</string>
     <string name="cfg2_sec_ferramentas">Tools</string>
     <string name="cfg2_sec_ocultos_sistema">System apps hidden by Sofaly</string>
     <string name="cfg2_apps_visita_det">Choose which apps disappear while guest mode is on</string>

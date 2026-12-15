@@ -4,6 +4,7 @@
     <string name="cfg_extras_secao">Más opciones</string>
     <string name="qrd_fotos">Fotos del protector desde tu teléfono</string>
     <string name="qrd_fotos_det">Muestra un código: el teléfono abre el panel directo en la página de fotos</string>
+    <string name="cfg_no_celular_det">Muestra un código: el teléfono abre el panel directo en esta pantalla</string>
     <string name="qrd_mural">Mural de la familia desde tu teléfono</string>
     <string name="qrd_mural_det">Lista de compras y notas fijadas</string>
     <string name="qrd_cenas_det">Crea y prueba escenas en el panel web</string>
@@ -33,7 +34,6 @@
     <string name="cfg2_aba_avancado_det">Red, herramientas, apps de fábrica, permisos y shell. Rara vez hace falta</string>
     <string name="cfg2_sec_visitas">Invitados</string>
     <string name="cfg_no_celular">Ajustar en el teléfono</string>
-    <string name="extras_sec_direto_tv">Directo en la tele</string>
     <string name="cfg2_sec_ferramentas">Herramientas</string>
     <string name="cfg2_sec_ocultos_sistema">Apps del sistema ocultadas por Sofaly</string>
     <string name="cfg2_apps_visita_det">Elige qué apps desaparecen mientras el modo invitado está activo</string>

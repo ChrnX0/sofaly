@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -233,6 +234,7 @@ class HelpOtherHomesActivity : Activity() {
                 AvisoTv.rapido(applicationContext, getString(R.string.hoh_title_short), getString(R.string.hoh_forgot))
             }
         }
+        AjustarNoCelular.naColuna(this, t, lista, DestinoPainel.AJUDAR_CASAS, getString(R.string.hoh_title_short))
         setContentView(t.root)
         t.start(primeira)
     }

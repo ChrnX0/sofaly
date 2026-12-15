@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher
 
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.resources.R
 import android.app.Activity
 import android.os.Bundle
@@ -85,6 +86,12 @@ class StorageActivity : Activity() {
     })
 
     private fun montar() {
+        montarConteudo()
+        // Também pelo celular (TV primeiro, celular dentro; Paulo 15/12/2026).
+        coluna.addView(AjustarNoCelular.linha(this, DestinoPainel.STORAGE, getString(R.string.st_titulo)), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+    }
+
+    private fun montarConteudo() {
         coluna.removeAllViews()
         val e = estado
         if (e == null) {
