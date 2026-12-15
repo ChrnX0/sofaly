@@ -66,21 +66,19 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
             .setPositiveButton("OK", null).show()
     }, lp())
     // O que a Sofy sabe, com Esquecer (Brainstorm item 28).
-    // 14/12/2026: o painel faz a função inteira (cartaoMemoriaSofy: as 5 memórias com Esquecer, Esquecer tudo, PIN);
-    // com o painel ligado a linha leva ao celular (QR) e a tela da TV fica em Extras › Direto na TV.
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     c.addView(linhaCelular(getString(R.string.smem_titulo), getString(R.string.smem_linha_det), DestinoPainel.SOFY_MEMORY) {
         startActivity(TvScreens.intent(this, TvScreens.SOFY_MEMORY))
     }, lp())
     // Backup noturno cifrado (BackupNoturno.kt): as opções ficam numa tela própria; ao voltar, o resumo se atualiza.
-    // Vieses fase 2 (11/12/2026): com o painel ligado, ajusta-se no celular (QR no cartão); a tela da TV fica em Extras.
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     c.addView(linhaCelular(getString(R.string.bkn_titulo), BackupNoturno.resumo(this), DestinoPainel.BACKUP) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP))
     }, lp())
 
     // Pen drive e armazenamento (20/11/2026, StorageActivity): comum, misto ou memória da TV, e quais apps vão para ele.
-    // 14/12/2026 (Paulo): o painel faz a função inteira (cartaoStorage, PainelStorage); com ele ligado a linha leva ao
-    // celular e a tela da TV fica em Extras › Direto na TV.
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     c.addView(linhaCelular(getString(R.string.st_titulo), getString(R.string.st_linha_det), DestinoPainel.STORAGE) {
         startActivity(Intent(this, StorageActivity::class.java))
     }, lp())

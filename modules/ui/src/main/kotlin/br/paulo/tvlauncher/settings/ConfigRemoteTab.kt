@@ -174,16 +174,12 @@ internal fun ConfigLauncherActivity.linhaQr(c: LinearLayout, destino: DestinoPai
 }
 
 /**
- * Vieses fase 2, proposta Forte (Paulo, 11/12/2026): telas de muitas escolhas se ajustam melhor no celular (teclado,
- * tela de perto, sem ninguém esperando na frente da TV). Com o painel ligado, a linha diz "Ajustar no celular" e o OK
- * abre o QR que entra no painel já no cartão [destino]; sem painel, abre a tela da TV ([naTv]), que também fica em Extras.
+ * Linha de uma tela que também se ajusta pelo painel no celular. Regra do Paulo (14/12/2026): o celular é só um
+ * facilitador, nada que se faz nele pode faltar na TV. Por isso o OK abre sempre a tela da TV ([naTv]); [destino] é o
+ * cartão do painel equivalente, para o atalho "Fazer no celular" de dentro da tela.
  */
-internal fun ConfigLauncherActivity.linhaCelular(titulo: String, detalhe: String, destino: DestinoPainel, naTv: () -> Unit): LinhaCfg {
-    val noCelular = painelNoCelular()
-    return linha(titulo, detalhe, valor = if (noCelular) getString(R.string.cfg_no_celular) else null, seta = true) {
-        if (painelNoCelular()) abrirQrPainel(destino, titulo) else naTv()
-    }
-}
+internal fun ConfigLauncherActivity.linhaCelular(titulo: String, detalhe: String, @Suppress("UNUSED_PARAMETER") destino: DestinoPainel, naTv: () -> Unit): LinhaCfg =
+    linha(titulo, detalhe, seta = true) { naTv() }
 
 /** O painel pode abrir agora: só então o QR leva a algum lugar. */
 internal fun ConfigLauncherActivity.painelNoCelular(): Boolean = PainelArmazem.podeLigar(this) && PainelWeb.ligado()

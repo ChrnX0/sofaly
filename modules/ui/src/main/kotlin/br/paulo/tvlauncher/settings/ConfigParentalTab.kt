@@ -63,7 +63,7 @@ internal fun ConfigLauncherActivity.abaParental(c: LinearLayout) {
     // Canais e categorias só vêm das contas de TV (PlayPolicy.Power.LIVE_TV_LISTS): na Play a escolha abriria uma lista
     // sempre vazia que manda adicionar uma conta que lá não existe.
     val temCanais = PlayPolicy.allowed(PlayPolicy.Power.LIVE_TV_LISTS, BuildConfig.PLAY)
-    // Vieses fase 2 (14/12/2026): marcar canal a canal se faz melhor no celular (cartão Bloqueio da aba Família).
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     if (temCanais) c.addView(linhaCelular(getString(R.string.cl_escolher_bloqueados), getString(R.string.cl_escolher_bloqueados_det), DestinoPainel.BLOQUEIO_CANAIS) {
         pedirPinParental {
             reconstruirAoVoltar = true

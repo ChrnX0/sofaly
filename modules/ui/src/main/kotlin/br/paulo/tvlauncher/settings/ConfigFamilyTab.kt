@@ -25,12 +25,11 @@ import br.paulo.tvlauncher.family.ModoHospede
 internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     abaParental(c)
     // Agenda da família (degrau 2, AgendaPerfisTv): o perfil troca sozinho no horário. Atrás do PIN dos pais.
-    // 14/12/2026: o painel faz a função inteira (cartaoAgendaFamilia: lista, apagar, perfil + dias + hora, PIN ao salvar);
-    // com o painel ligado a linha leva ao celular (QR) e a tela da TV fica em Extras › Direto na TV.
+    // O painel também faz a função inteira (cartaoAgendaFamilia); a linha abre sempre a tela da TV (regra do Paulo,
+    // 14/12/2026: o celular é só um facilitador, nada pode faltar na TV).
     val agfTitulo = getString(R.string.agf_titulo)
     c.addView(linha(agfTitulo, getString(R.string.agf_cfg_det, AgendaPerfisTv.lista(this).size),
-        valor = if (painelNoCelular()) getString(R.string.cfg_no_celular) else null, seta = true) {
-        if (painelNoCelular()) { abrirQrPainel(DestinoPainel.AGENDA_FAMILIA, agfTitulo); return@linha }
+        seta = true) {
         pedirPinParental(getString(R.string.cl_pin_painel)) {
             reconstruirAoVoltar = true
             startActivity(Intent(this, AgendaFamiliaActivity::class.java))
@@ -38,14 +37,12 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     }, lp())
     // Família conectada (degrau 3, FamiliaConectada.kt): filhos e netos mandam foto e recado por um link. Atrás do PIN
     // dos pais (o link abre a TV para quem o tiver). Abrir a tela liga o link; "Desligar" lá dentro desliga.
-    // 14/12/2026 (Paulo): o painel faz a função inteira (cartaoFamiliaConectada, PanelConnectedFamily); com o painel
-    // ligado a linha leva ao celular (QR no cartão) e a tela da TV fica em Extras › Direto na TV.
+    // O painel também faz a função inteira (cartaoFamiliaConectada, PanelConnectedFamily); a linha abre a tela da TV.
     val famcTitulo = getString(R.string.famc_titulo)
     c.addView(linha(famcTitulo, getString(if (FamiliaConectada.ligado(this)) R.string.famc_ligado else R.string.famc_det),
-        valor = if (painelNoCelular()) getString(R.string.cfg_no_celular) else null, seta = true) {
+        seta = true) {
         // Plano (17/11/2026): o link de fora de casa é Pro; quem já ligou antes ainda entra para DESLIGAR.
         if (!FamiliaConectada.ligado(this) && !PlanosTv.pedir(this, Planos.Recurso.FAMILIA_LINK)) return@linha
-        if (painelNoCelular()) { abrirQrPainel(DestinoPainel.FAMILIA_CONECTADA, famcTitulo); return@linha }
         pedirPinParental(getString(R.string.cl_pin_painel)) {
             reconstruirAoVoltar = true
             startActivity(TvScreens.intent(this, TvScreens.CONNECTED_FAMILY))
@@ -53,12 +50,10 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     }, lp())
     // Outras casas (26/11/2026, CasasActivity): ligar a TV de um parente por código de 8 letras para Assistir junto, sem
     // Tailscale. Atrás do PIN dos pais (uma casa ligada pode mandar convites para esta TV).
-    // 14/12/2026: o painel faz a função inteira (cartaoCasas: mostrar e digitar código, conferir os 4 números, lista e
-    // remover com PIN); com o painel ligado a linha leva ao celular (QR) e a tela da TV fica em Extras › Direto na TV.
+    // O painel também faz a função inteira (cartaoCasas); a linha abre a tela da TV.
     val casasTitulo = getString(R.string.casas_menu)
     c.addView(linha(casasTitulo, getString(R.string.casas_menu_det),
-        valor = if (painelNoCelular()) getString(R.string.cfg_no_celular) else null, seta = true) {
-        if (painelNoCelular()) { abrirQrPainel(DestinoPainel.CASAS, casasTitulo); return@linha }
+        seta = true) {
         pedirPinParental(getString(R.string.cl_pin_painel)) {
             reconstruirAoVoltar = true
             startActivity(Intent(this, CasasActivity::class.java))
@@ -66,7 +61,7 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
     }, lp())
     // Cuidar de longe (ideias 77-79, 15/11/2026): pedido de ajuda, lembrete com aviso, TV que não ligou. Desligado de fábrica.
     secao(c, getString(R.string.cuidar_titulo))
-    // Vieses fase 2 (11/12/2026): lembretes e contatos se ajustam no celular; o "sim" de quem mora segue na TV (painel: "Perguntar na TV").
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     c.addView(linhaCelular(getString(R.string.cuidar_titulo), getString(
         if (CuidarDeLonge.consentido(CuidarDeLongeTv.config(this))) R.string.cuidar_cfg_ligado else R.string.cuidar_cfg_det), DestinoPainel.CUIDAR) {
         reconstruirAoVoltar = true
@@ -91,7 +86,7 @@ internal fun ConfigLauncherActivity.abaFamilia(c: LinearLayout) {
         WifiVisita.mostrarQr(this)
     }, lp())
     // A lista de apps do modo visita era longa e ficava aberta aqui; agora é uma tela própria (AppsEscolhaActivity).
-    // 14/12/2026: com o painel ligado, vai ao cartão de listas de apps no celular (chip "visita"); a tela da TV fica em Extras.
+    // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).
     c.addView(linhaCelular(getString(R.string.cl_apps_visita), getString(R.string.cfg2_apps_visita_det), DestinoPainel.APPS_ESCOLHA) {
         startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_VISITA))
     }, lp())

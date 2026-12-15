@@ -23,7 +23,7 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     SERVICOS("tvfilmes", "cartaoServicos"),
     SOFY_MEMORY("sofy", "cartaoMemoriaSofy"),   // O que a Sofy sabe (14/12/2026): as 5 memórias, Esquecer e Esquecer tudo
     AJUDAR_CASAS("sistema", "cartaoObservador"),
-    // 14/12/2026 (Paulo): telas que o painel já faz por inteiro saem da TV (a tela antiga fica em Extras).
+    // 14/12/2026 (Paulo): o painel faz estas telas por inteiro, mas a TV também (o celular é só facilitador).
     FAMILIA_CONECTADA("familia", "cartaoFamiliaConectada"),
     STORAGE("sistema", "cartaoStorage"),
     // As listas de apps (ocultos, visita, hóspede) vão ao cartão;
