@@ -358,7 +358,10 @@ class BuscaActivity : Activity() {
         if (grupos.isEmpty()) {
             val msg = when {
                 termo.length >= 2 -> getString(R.string.bu_nada, termo)
-                Extras.ligado(this, Extras.Chave.HOJE_NA_TV) -> getString(R.string.bu_digite) + " " + getString(R.string.bu_sem_sugestoes)
+                // Só fala de canais favoritos a quem tem TV ao vivo (15/12/2026, "Hoje na TV" ligado de fábrica):
+                // a dica sobre uma função que a pessoa não tem é só carga a mais.
+                Extras.ligado(this, Extras.Chave.HOJE_NA_TV) && dados?.canais?.isNotEmpty() == true ->
+                    getString(R.string.bu_digite) + " " + getString(R.string.bu_sem_sugestoes)
                 else -> getString(R.string.bu_digite)
             }
             lista.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, msg).apply { setPaddingRelative(dp(4), dp(Estilo.E3), 0, 0) })
