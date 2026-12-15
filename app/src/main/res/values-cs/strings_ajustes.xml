@@ -6,6 +6,7 @@
     <!-- Ideia 43: QR that opens the right page of the web panel -->
     <string name="qrd_fotos">Fotky spořiče z telefonu</string>
     <string name="qrd_fotos_det">Ukáže kód: telefon otevře panel přímo na stránce fotek</string>
+    <string name="cfg_no_celular_det">Ukáže kód: telefon otevře panel přímo na této obrazovce</string>
     <string name="qrd_mural">Rodinná nástěnka z telefonu</string>
     <string name="qrd_mural_det">Nákupní seznam a připnuté poznámky</string>
     <string name="qrd_cenas_det">Vytvářejte a testujte scény ve webovém panelu</string>
@@ -37,7 +38,6 @@
     <string name="cfg2_aba_avancado_det">Síť, nástroje, tovární aplikace, oprávnění a shell. Potřeba jen zřídka.</string>
     <string name="cfg2_sec_visitas">Hosté</string>
     <string name="cfg_no_celular">Nastavit v telefonu</string>
-    <string name="extras_sec_direto_tv">Přímo na TV</string>
     <string name="cfg2_sec_ferramentas">Nástroje</string>
     <string name="cfg2_sec_ocultos_sistema">Systémové aplikace skryté Sofaly</string>
     <string name="cfg2_apps_visita_det">Vyberte, které aplikace zmizí, když je zapnutý režim pro hosty</string>

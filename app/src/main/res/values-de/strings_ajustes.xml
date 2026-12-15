@@ -4,6 +4,7 @@
     <string name="cfg_extras_secao">Weitere Optionen</string>
     <string name="qrd_fotos">Fotos für den Bildschirmschoner vom Handy</string>
     <string name="qrd_fotos_det">Zeigt einen Code: das Handy öffnet das Panel direkt auf der Fotoseite</string>
+    <string name="cfg_no_celular_det">Zeigt einen Code: das Handy öffnet das Panel direkt auf diesem Bildschirm</string>
     <string name="qrd_mural">Familienpinnwand vom Handy</string>
     <string name="qrd_mural_det">Einkaufsliste und angeheftete Notizen</string>
     <string name="qrd_cenas_det">Szenen im Web-Panel erstellen und testen</string>
@@ -33,7 +34,6 @@
     <string name="cfg2_aba_avancado_det">Netzwerk, Werkzeuge, Werks-Apps, Berechtigungen und Shell. Selten nötig</string>
     <string name="cfg2_sec_visitas">Gäste</string>
     <string name="cfg_no_celular">Am Handy einstellen</string>
-    <string name="extras_sec_direto_tv">Direkt am Fernseher</string>
     <string name="cfg2_sec_ferramentas">Werkzeuge</string>
     <string name="cfg2_sec_ocultos_sistema">Von Sofaly ausgeblendete System-Apps</string>
     <string name="cfg2_apps_visita_det">Wähle, welche Apps verschwinden, solange der Gastmodus an ist</string>

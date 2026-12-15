@@ -18,7 +18,7 @@ class OuvinteNotificacoes : NotificationListenerService() {
         // (ou ESPERA_HOME_MS, se a HOME não desenhar: tela apagada); HOME já desenhada = roda na hora, como antes.
         br.paulo.tvlauncher.observer.AfterFirstFrame.run(ESPERA_HOME_MS) {
             if (instancia !== this) return@run
-            try { activeNotifications?.forEach { adiarAvisoDepuracao(it) } } catch (_: Exception) {}
+            try { activeNotifications?.forEach { adiarAvisoDepuracao(it) } } catch (_: Exception) {} // adiar avisos antigos é conveniência; os novos são tratados um a um
             releiaAgora()
         }
     }
@@ -53,7 +53,7 @@ class OuvinteNotificacoes : NotificationListenerService() {
      */
     private fun adiarAvisoDepuracao(sbn: android.service.notification.StatusBarNotification) {
         if (sbn.packageName != "android" || sbn.notification?.channelId != "DEVELOPER_IMPORTANT" || !sbn.isOngoing) return
-        try { snoozeNotification(sbn.key, ADIAR_MS) } catch (_: Exception) {}
+        try { snoozeNotification(sbn.key, ADIAR_MS) } catch (_: Exception) {} // adiar o aviso é conveniência; se o sistema recusar, ele só aparece
     }
 
     companion object {

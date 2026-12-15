@@ -78,7 +78,7 @@ internal fun PainelWeb.transmitirEventos(token: String?, saida: java.io.OutputSt
                     ev.getNextEvent(e)
                     if (e.eventType == android.app.usage.UsageEvents.Event.ACTIVITY_RESUMED) ultimo = e.packageName
                 }
-            } catch (_: Exception) {}
+            } catch (_: Exception) {} // o cliente do painel fechou a conexão; não há para quem avisar
             naTela = when {
                 ultimo != null -> PainelApps.rotuloNaTela(app, ultimo)
                 naTela == "em espera" -> PainelApps.naTela(app)   // acordou sem abrir nada novo: recalcula inteiro
@@ -177,7 +177,7 @@ internal fun PainelWeb.desligarPorErros(ip: String) {
     // Fecha a porta logo depois de responder (a conexão atual continua aberta até a resposta sair).
     Handler(Looper.getMainLooper()).post {
         ajustar(app)
-        try { Toast.makeText(app, app.getString(R.string.painel_desligado_pin), Toast.LENGTH_LONG).show() } catch (_: Exception) {}
+        try { Toast.makeText(app, app.getString(R.string.painel_desligado_pin), Toast.LENGTH_LONG).show() } catch (_: Exception) {} // o toast é só reforço; o painel já respondeu "desligado" ao navegador
     }
 }
 

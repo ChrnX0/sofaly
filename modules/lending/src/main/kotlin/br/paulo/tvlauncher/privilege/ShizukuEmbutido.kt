@@ -119,7 +119,7 @@ object ShizukuEmbutido {
     fun parar(ctx: Context, motivo: String) {
         val app = ctx.applicationContext
         fila.execute {
-            try { if (rodando()) { Shizuku.exit(); anotar(app, "encerrado ($motivo)") } } catch (_: Throwable) {}
+            try { if (rodando()) { Shizuku.exit(); anotar(app, "encerrado ($motivo)") } } catch (_: Throwable) {}   // limpeza: se já estava fechado/solto, não muda nada
         }
     }
 

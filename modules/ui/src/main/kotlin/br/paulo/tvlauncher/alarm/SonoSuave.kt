@@ -66,7 +66,7 @@ object SonoSuave {
             if (volumeAntes > 0) try {
                 val alvo = volume(volumeAntes, f)
                 if (am.getStreamVolume(AudioManager.STREAM_MUSIC) > alvo) am.setStreamVolume(AudioManager.STREAM_MUSIC, alvo, 0)
-            } catch (_: Exception) {}
+            } catch (_: Exception) {} // limpeza do fim do sono suave; o volume é refeito na próxima sessão
             val lg = lgAntes
             if (lg > 0) { val app = svc.applicationContext; Fundo.rodar("SonoSuave-lg") { VolumeLg.baixarAte(app, volume(lg, f)) } }
             pelicula.put(svc, Color.argb(alfa(f), 0, 0, 0))
@@ -107,7 +107,7 @@ object SonoSuave {
             lgAntes = -1
             if (lg > 0) ui.postDelayed({ Fundo.rodar("SonoSuave-lg") { VolumeLg.irPara(app, lg) } }, esperarMs)
             if (v > 0) ui.postDelayed({
-                try { app.getSystemService(AudioManager::class.java).setStreamVolume(AudioManager.STREAM_MUSIC, v, 0) } catch (_: Exception) {}
+                try { app.getSystemService(AudioManager::class.java).setStreamVolume(AudioManager.STREAM_MUSIC, v, 0) } catch (_: Exception) {} // o passo de volume é um entre muitos; o próximo passo corrige
             }, esperarMs)
         }
     }

@@ -481,7 +481,7 @@ object Atualizador {
             } catch (e: Exception) {
                 // Erro ao copiar (ex.: disco cheio): o close() do use não desfaz a sessão; sem o abandon() ela ficava
                 // órfã, com os bytes já gravados, até o Android expirar. Uma a cada tentativa que falhasse.
-                try { sessao.abandon() } catch (_: Exception) {}
+                try { sessao.abandon() } catch (_: Exception) {} // limpeza: abandonar uma sessão já fechada não muda nada
                 throw e
             }
             val aviso = Intent(app, Resultado::class.java).setAction(ACAO_RESULTADO)

@@ -441,7 +441,7 @@ class TvsActivity : Activity() {
     private fun parar() {
         val b = busca ?: return
         busca = null
-        try { nsd?.stopServiceDiscovery(b) } catch (_: Exception) {}
+        try { nsd?.stopServiceDiscovery(b) } catch (_: Exception) {} // limpeza: se a busca já parou, não há o que fazer
     }
 }
 

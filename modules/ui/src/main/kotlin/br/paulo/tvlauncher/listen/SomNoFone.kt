@@ -100,7 +100,7 @@ object SomNoFone {
     fun parar() {
         val s = servidor ?: return
         servidor = null; token = null
-        try { s.close() } catch (_: Exception) {}
+        try { s.close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         ouvintes.forEach { it.fila.clear(); it.fila.offer(ByteArray(0)) }   // pedaço vazio = fim (a thread do celular sai)
         ouvintes.clear()
         aoMudar?.invoke()
@@ -137,7 +137,7 @@ object SomNoFone {
     private fun aceitar(s: ServerSocket) {
         while (!s.isClosed) {
             val c = try { s.accept() } catch (_: Exception) { break }
-            if (conexoes >= SomNoFoneRegras.MAX_CELULARES * 3) { try { c.close() } catch (_: Exception) {}; continue }
+            if (conexoes >= SomNoFoneRegras.MAX_CELULARES * 3) { try { c.close() } catch (_: Exception) {}; continue }   // limpeza: se já estava fechado/solto, não muda nada
             Thread({ atender(c) }, "fone-conexao").apply { isDaemon = true }.start()
         }
     }
@@ -171,7 +171,7 @@ object SomNoFone {
         } catch (_: Exception) {
         } finally {
             synchronized(this) { conexoes-- }
-            try { c.close() } catch (_: Exception) {}
+            try { c.close() } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         }
     }
 

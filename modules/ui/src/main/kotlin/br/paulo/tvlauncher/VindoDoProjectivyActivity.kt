@@ -114,7 +114,7 @@ class VindoDoProjectivyActivity : Activity() {
     private fun aviso(t: String) = AvisoTv.rapido(this, getString(R.string.vp_titulo), t, 4)
 
     private fun abrir(i: Intent) = try { startActivity(i) } catch (e: Exception) {
-        try { startActivity(Intent(Settings.ACTION_SETTINGS)) } catch (_: Exception) {}
+        AbrirOuAvisar.tela(this, Intent(Settings.ACTION_SETTINGS))
     }
 
     private fun linha(titulo: String, detalhe: String, aoClicar: () -> Unit) = Estilo.linhaOpcao(this, titulo, detalhe).apply {

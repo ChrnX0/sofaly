@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.resources.R
+import br.paulo.tvlauncher.panel.DestinoPainel
 import android.app.Activity
 import android.os.Bundle
 import android.os.Handler
@@ -83,6 +84,7 @@ class ServicosFilmesActivity : Activity() {
                 val visiveis = estados.filter { it.situacao != Situacao.INDISPONIVEL }
                 if (visiveis.isEmpty()) {
                     lista.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.sv_sem_chave)).apply { textSize = Estilo.Leitura.AVISO })
+                    AjustarNoCelular.naColuna(this, t, lista, DestinoPainel.SERVICOS, getString(R.string.sv_titulo))
                     setContentView(t.root); t.start()
                     return@post
                 }
@@ -103,6 +105,7 @@ class ServicosFilmesActivity : Activity() {
                     lista.addView(linha, t.lpRow())
                     if (e.servico == foco || focar == null) focar = linha
                 }
+                AjustarNoCelular.naColuna(this, t, lista, DestinoPainel.SERVICOS, getString(R.string.sv_titulo))
                 setContentView(t.root)
                 t.start(focar)
             }

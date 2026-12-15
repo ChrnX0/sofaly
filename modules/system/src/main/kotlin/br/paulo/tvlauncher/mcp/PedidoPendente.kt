@@ -59,6 +59,6 @@ object PedidoPendente {
     }
 
     fun apagar(ctx: Context, idNotif: Int) {
-        try { ctx.getSystemService(NotificationManager::class.java)?.cancel(idNotif) } catch (_: Exception) {}
+        try { ctx.getSystemService(NotificationManager::class.java)?.cancel(idNotif) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
     }
 }

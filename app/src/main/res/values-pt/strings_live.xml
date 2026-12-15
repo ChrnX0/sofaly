@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_title">TV ao vivo oficial</string>
+    <string name="live_tv_title">Canais grátis</string>
     <string name="live_tv_sub">Transmissões que as próprias emissoras publicam</string>
     <string name="live_now">Ao vivo agora</string>
     <string name="live_off">Fora do ar agora</string>

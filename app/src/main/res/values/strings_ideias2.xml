@@ -7,7 +7,7 @@
     <string name="dormir_fim">Ends</string>
     <string name="dormir_teto">Max volume</string>
     <string name="recado_link_titulo">Message</string>
-    <string name="extras_HORA_DORMIR">Bedtime (allowed apps only, capped volume)</string>
+    <string name="extras_HORA_DORMIR">Bedtime (allowed apps only, max volume)</string>
     <string name="extras_TOCANDO_AGORA">Now playing (reads what is playing)</string>
     <string name="extras_MODO_LEVE">Light mode (shorter animations)</string>
     <string name="extras_SOM_NAVEGACAO">Click when moving in the other screens</string>

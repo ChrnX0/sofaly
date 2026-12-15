@@ -190,7 +190,7 @@ object VigiaAtualizacao {
     /** Configurações > Modo seguro > OK: religa a tela bloqueada e a atualização (a versão ruim continua proibida). */
     fun liberar(ctx: Context) {
         mexer(ctx) { VigiaRegras.liberar(it) to Unit }
-        try { PainelArmazem.registrar(ctx, "tv", "atualização: modo seguro desligado pelo dono", "ok") } catch (_: Exception) {}
+        try { PainelArmazem.registrar(ctx, "tv", "atualização: modo seguro desligado pelo dono", "ok") } catch (e: Exception) { android.util.Log.w("Painel", "registro no painel falhou: ${e::class.java.simpleName}") }
     }
 
     /** Texto para as Configurações / estado do Atualizador, ou null se não há pausa nem modo seguro. */
@@ -206,23 +206,34 @@ object VigiaAtualizacao {
      * Mostra o aviso na TV e escreve no registro do painel, se a última queda marcou a versão como ruim.
      * true = nada mais pendente. Chamado na abertura e pelo relógio de 10 min (Atualizador.talvezVerificar).
      */
-    fun avisarSePendente(ctx: Context): Boolean {
+    fun avisarSePendente(ctx: Context): Boolean = avisarSePendente(ctx, PainelArmazem::registrar)
+
+    /**
+     * [registrar] é separado só para o teste provar o que acontece quando o registro do painel falha: a marca
+     * `registroPendente` só sai se o registro foi gravado (antes saía de qualquer jeito e a queda sumia do painel).
+     */
+    fun avisarSePendente(ctx: Context, registrar: (Context, String, String, String) -> Unit): Boolean {
         if (!processoPrincipal(ctx)) return true
         val e = ler(ctx)
         if (!e.avisoPendente && !e.registroPendente) return true
         val v = e.pausaPor.takeIf { it != 0L } ?: versao()
         val texto = textoPausa(ctx) ?: txt(R.string.vig_pausada, v)
+        var gravou = true
         if (e.registroPendente) {
-            try { PainelArmazem.registrar(ctx, "tv", "atualização: versão $v caiu ${VigiaRegras.QUEDAS_PARA_RUIM} vezes", texto) } catch (_: Exception) {}
-            mexer(ctx) { it.copy(registroPendente = false) to Unit }
+            gravou = try {
+                registrar(ctx, "tv", "atualização: versão $v caiu ${VigiaRegras.QUEDAS_PARA_RUIM} vezes", texto)
+                true
+            } catch (ex: Exception) { Log.w(TAG, "registro no painel falhou, tenta de novo no próximo ciclo: ${ex::class.java.simpleName}"); false }
+            // Falhou: a marca fica e o relógio de 10 min (Atualizador.talvezVerificar) tenta de novo; limpar aqui perderia o registro.
+            if (gravou) mexer(ctx) { it.copy(registroPendente = false) to Unit }
         }
-        if (!e.avisoPendente) return true
+        if (!e.avisoPendente) return !e.registroPendente || gravou
         val r = try {
             TvNotice.show(ctx, txt(R.string.vig_aviso_titulo), texto, seconds = 20, sound = false, keepIfScreenOff = true)
         } catch (ex: Exception) { TvNotice.Result.NO_ACCESSIBILITY }
         if (r == TvNotice.Result.SHOWN || r == TvNotice.Result.KEPT || r == TvNotice.Result.HELD) {
             mexer(ctx) { it.copy(avisoPendente = false) to Unit }
-            return true
+            return gravou
         }
         return false
     }
@@ -253,7 +264,7 @@ object VigiaAtualizacao {
                 if (!VigiaRegras.telaBloqueada(lerRapido(app), versao(), classe)) return
                 Log.w(TAG, "modo seguro: $classe não abre nesta versão")
                 fechadas += a
-                try { Toast.makeText(app, txt(R.string.vig_tela_bloqueada), Toast.LENGTH_LONG).show() } catch (_: Exception) {}
+                try { Toast.makeText(app, txt(R.string.vig_tela_bloqueada), Toast.LENGTH_LONG).show() } catch (_: Exception) {} // o toast é só reforço; o aviso principal já foi dado
                 a.finish()
             }
             override fun onActivityStarted(a: Activity) {}

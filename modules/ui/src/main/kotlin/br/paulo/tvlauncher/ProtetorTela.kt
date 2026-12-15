@@ -97,7 +97,7 @@ class ProtetorTela : DreamService() {
         fun fecharSeAberto() {
             val p = atual?.get() ?: return
             manterAcordada(p.applicationContext)
-            android.os.Handler(android.os.Looper.getMainLooper()).post { try { p.fechar() } catch (_: Exception) {} }
+            android.os.Handler(android.os.Looper.getMainLooper()).post { try { p.fechar() } catch (_: Exception) {} } // limpeza: se o protetor já fechou, não muda nada
         }
 
         /**
@@ -112,7 +112,7 @@ class ProtetorTela : DreamService() {
                 ctx.getSystemService(android.os.PowerManager::class.java)
                     ?.newWakeLock(android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK or android.os.PowerManager.ON_AFTER_RELEASE,
                         "onetv:sai-do-protetor")?.acquire(20_000L)
-            } catch (_: Exception) {}
+            } catch (_: Exception) {} // limpeza do protetor de tela, sem consequência se já estava solto
         }
 
     }

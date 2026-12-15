@@ -116,7 +116,7 @@ object AvisoTv {
     fun rapido(ctx: Context, titulo: String, texto: String, segundos: Int = 5) {
         val r = mostrar(ctx, titulo, texto, segundos, som = false, guardarSeApagada = false, historico = false)
         if (r == Resultado.SEM_ACESSIBILIDADE) principal.post {
-            try { android.widget.Toast.makeText(ctx.applicationContext, "$titulo: $texto", android.widget.Toast.LENGTH_LONG).show() } catch (_: Exception) {}
+            try { android.widget.Toast.makeText(ctx.applicationContext, "$titulo: $texto", android.widget.Toast.LENGTH_LONG).show() } catch (_: Exception) {} // o toast é um reforço do aviso; a notificação principal já foi mostrada
         }
     }
 
@@ -176,7 +176,7 @@ object AvisoTv {
         // como o serviço de acessibilidade segura o processo, é suficiente. Sai assim que entrega o recado.
         app.registerReceiver(object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) {
-                try { app.unregisterReceiver(this) } catch (_: Exception) {}
+                try { app.unregisterReceiver(this) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
                 ouvindoTela = false
                 // 3 s: dá tempo da imagem voltar na TV antes do cartão aparecer.
                 principal.postDelayed({ entregarGuardado(app) }, 3000)
@@ -315,7 +315,7 @@ object AvisoTv {
     private fun fechar() {
         fecharDepois?.let { principal.removeCallbacks(it) }
         fecharDepois = null
-        janela?.let { j -> try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {} }
+        janela?.let { j -> try { j.context.getSystemService(WindowManager::class.java).removeView(j) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         janela = null
         vistoAtual = null
     }

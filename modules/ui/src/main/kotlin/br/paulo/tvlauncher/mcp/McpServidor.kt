@@ -102,14 +102,14 @@ object McpServidor {
                 s.reuseAddress = true
                 s.bind(InetSocketAddress(LOCAL_IPV4, Config.MCP_PORTA), 16)
             } catch (e: IOException) {
-                Log.w(TAG, "não consegui abrir 127.0.0.1:${Config.MCP_PORTA}: $e"); try { s.close() } catch (_: IOException) {}
+                Log.w(TAG, "não consegui abrir 127.0.0.1:${Config.MCP_PORTA}: $e"); try { s.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
                 return
             }
             servidor = s
             Thread({ aceitar(s) }, "Mcp-aceitar").apply { isDaemon = true }.start()
             Log.i(TAG, "MCP ligado em 127.0.0.1:${Config.MCP_PORTA}")
         } else if (!querLigado && servidor != null) {
-            try { servidor?.close() } catch (_: IOException) {}
+            try { servidor?.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
             servidor = null
             Log.i(TAG, "MCP desligado")
         }
@@ -158,7 +158,7 @@ object McpServidor {
     /** Rotas cujo corpo vira JSON (o resto é formulário: /authorize e /token). */
     private val ROTAS_JSON = setOf("/register", "/mcp")
 
-    private fun fechar(c: Socket) = try { c.close() } catch (_: IOException) {}
+    private fun fechar(c: Socket) = try { c.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
 
     internal class Resposta(val codigo: Int, val tipo: String?, val corpo: ByteArray, val extras: Map<String, String> = emptyMap())
 

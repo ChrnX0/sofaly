@@ -89,7 +89,7 @@ class JuntoNoPlayer(private val a: Activity, private val aplicar: (tocando: Bool
     fun desligar() {
         SomNoFone.playerFechou()   // som no fone vive enquanto há player (com folga para o próximo episódio)
         tela.removeCallbacks(pulso)
-        try { a.unregisterReceiver(receptor) } catch (_: Exception) {}
+        try { a.unregisterReceiver(receptor) } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
     }
 
     /** O que está tocando aqui (chave de JuntoRegras.chave). Mudou para o título da sessão: entra. */

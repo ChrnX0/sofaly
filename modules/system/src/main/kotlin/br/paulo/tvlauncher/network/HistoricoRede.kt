@@ -114,7 +114,7 @@ object HistoricoRede {
         try {
             Socket().use { it.connect(InetSocketAddress("1.1.1.1", 443), 3000) }
             lat = (SystemClock.elapsedRealtime() - ini).toInt()
-        } catch (_: Exception) {}
+        } catch (_: Exception) {} // histórico é só consulta; falha de leitura de um item não derruba o relatório
 
         // DNS: o mesmo caminho dos apps (rede ativa, com o DNS privado se houver). Pode vir do cache do Android, e
         // isso é o que os apps também veem.

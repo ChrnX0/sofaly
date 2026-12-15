@@ -41,7 +41,7 @@ object AnuncioDav {
         AnuncioUpnp.mostrarMtp(false)   // o atalho "· painel" em Rede continua (é do painel, não da unidade)
         MtpNaRede.desligar()
         val m = nsd ?: return
-        try { registro?.let { m.unregisterService(it) } } catch (_: Exception) {}
+        try { registro?.let { m.unregisterService(it) } } catch (_: Exception) {}   // limpeza: se já estava fechado/solto, não muda nada
         registro = null
     }
 }

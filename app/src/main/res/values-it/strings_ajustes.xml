@@ -4,6 +4,7 @@
     <string name="cfg_extras_secao">Altre opzioni</string>
     <string name="qrd_fotos">Foto del salvaschermo dal telefono</string>
     <string name="qrd_fotos_det">Mostra un codice: il telefono apre il pannello direttamente sulla pagina delle foto</string>
+    <string name="cfg_no_celular_det">Mostra un codice: il telefono apre il pannello direttamente su questa schermata</string>
     <string name="qrd_mural">Bacheca di famiglia dal telefono</string>
     <string name="qrd_mural_det">Lista della spesa e note appese</string>
     <string name="qrd_cenas_det">Crea e prova le scene nel pannello web</string>
@@ -33,7 +34,6 @@
     <string name="cfg2_aba_avancado_det">Rete, strumenti, app di fabbrica, permessi e shell. Raramente necessario</string>
     <string name="cfg2_sec_visitas">Ospiti</string>
     <string name="cfg_no_celular">Imposta dal telefono</string>
-    <string name="extras_sec_direto_tv">Direttamente sulla TV</string>
     <string name="cfg2_sec_ferramentas">Strumenti</string>
     <string name="cfg2_sec_ocultos_sistema">App di sistema nascoste da Sofaly</string>
     <string name="cfg2_apps_visita_det">Scegli quali app spariscono quando la modalità ospiti è attiva</string>

@@ -125,7 +125,7 @@ object PedidoIa {
                     plano.acoes.any { it is ComandosIa.Acao.AbrirApp || it is ComandosIa.Acao.AbrirTela })
                 if (modo == Confirmacoes.Modo.BLOQUEAR) {
                     falhar("bloqueado na TV (Configurações › Sistema › Avançado › Confirmações)")
-                    try { PainelArmazem.registrar(app, origem, "confirmação: ações da IA", "bloqueado nas Confirmações") } catch (_: Exception) {}
+                    try { PainelArmazem.registrar(app, origem, "confirmação: ações da IA", "bloqueado nas Confirmações") } catch (e: Exception) { android.util.Log.w("Painel", "registro no painel falhou: ${e::class.java.simpleName}") }
                     // Pela voz ninguém lê o ver_pedido: diz na TV que não fez.
                     if (naFrente(origem)) ui.post { CanalTv.avisar(app, app.getString(R.string.pi_bloqueado)) }
                     return@execute
@@ -277,7 +277,7 @@ object PedidoIa {
                 if (!TvActions.homeReady(app)) return "a casa não está configurada (painel > Extras > Casa)"
                 filaCasa.execute {
                     val r = try { TvActions.homeAction(app, a.entidade, a.acao); "ok" } catch (e: Exception) { e.message ?: ErroMotivo.fraseEmPt(e) }
-                    try { PainelArmazem.registrar(app, "cena/ia", "casa: ${a.entidade} ${a.acao}", r) } catch (_: Exception) {}
+                    try { PainelArmazem.registrar(app, "cena/ia", "casa: ${a.entidade} ${a.acao}", r) } catch (e: Exception) { android.util.Log.w("Painel", "registro no painel falhou: ${e::class.java.simpleName}") }
                 }
             }
             // Ideia 2 (14/11/2026): o que já existia por outro caminho (painel, voz), agora também no catálogo.

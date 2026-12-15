@@ -35,7 +35,7 @@ private val vigiaTique = object : Runnable {
         if (!vigiaRodando) return
         // Volta anterior ainda rodando: pula esta (a próxima vem no próximo tique).
         if (vigiaOcupado.compareAndSet(false, true)) vigiaTrabalho.execute {
-            try { CasaHA.vigiar(c) } catch (_: Exception) {} finally { vigiaOcupado.set(false) }
+            try { CasaHA.vigiar(c) } catch (_: Exception) {} finally { vigiaOcupado.set(false) } // vigia periódico: a próxima rodada tenta de novo, o finally libera o ocupado
         }
         // Campainha a cada 3 s só com a tela acesa: apagada, o aviso nem aparece (AvisoTv descarta), basta 30 s.
         val telaAcesa = c.getSystemService(PowerManager::class.java)?.isInteractive != false
@@ -60,7 +60,7 @@ fun CasaHA.iniciar(ctx: Context) {
 
 private fun CasaHA.vigiar(ctx: Context) {
     if (!configurado(ctx)) return
-    try { publicarEstado(ctx) } catch (_: Exception) {}
+    try { publicarEstado(ctx) } catch (_: Exception) {} // publicar o estado é periódico; o próximo ciclo repete
     for (tipo in HouseAlerts.Tipo.entries) {
         // Interruptor desligado: nem pergunta ao Home Assistant, e zera a borda para o próximo "ligar" não disparar por estado velho.
         if (!avisoAtivo(ctx, tipo)) { vigiaBordas[tipo]?.disparou(""); continue }

@@ -4,6 +4,7 @@
     <string name="cfg_extras_secao">Plus d’options</string>
     <string name="qrd_fotos">Photos de l’économiseur depuis le téléphone</string>
     <string name="qrd_fotos_det">Affiche un code : le téléphone ouvre le panneau directement sur la page des photos</string>
+    <string name="cfg_no_celular_det">Affiche un code : le téléphone ouvre le panneau directement sur cet écran</string>
     <string name="qrd_mural">Tableau familial depuis le téléphone</string>
     <string name="qrd_mural_det">Liste de courses et notes épinglées</string>
     <string name="qrd_cenas_det">Créer et tester des scènes dans le panneau web</string>
@@ -33,7 +34,6 @@
     <string name="cfg2_aba_avancado_det">Réseau, outils, apps d’usine, autorisations et shell. Rarement nécessaire</string>
     <string name="cfg2_sec_visitas">Invités</string>
     <string name="cfg_no_celular">Régler sur le téléphone</string>
-    <string name="extras_sec_direto_tv">Directement sur la TV</string>
     <string name="cfg2_sec_ferramentas">Outils</string>
     <string name="cfg2_sec_ocultos_sistema">Apps système masquées par Sofaly</string>
     <string name="cfg2_apps_visita_det">Choisissez quelles apps disparaissent en mode invité</string>

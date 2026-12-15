@@ -106,7 +106,7 @@ object RetroLibraryRede {
                 else -> v.arquivos.map { RetroLibrary.caminhoRede(c.id, it) }
             }
         }
-        try { File(ctx.cacheDir, CACHE).writeText(novas.values.flatten().joinToString("\n")) } catch (_: Exception) {}
+        try { File(ctx.cacheDir, CACHE).writeText(novas.values.flatten().joinToString("\n")) } catch (_: Exception) {} // cache é só aceleração; sem ele a lista é montada de novo
         return montar(novas.values.flatten(), novas.keys)
     }
 }

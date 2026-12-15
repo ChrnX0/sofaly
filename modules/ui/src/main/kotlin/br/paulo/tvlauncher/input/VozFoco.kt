@@ -615,7 +615,7 @@ object VozFoco {
         for (ref in telas) {
             val raiz = ref.get() ?: continue
             val o = raiz.getTag(R.id.voice_focus_listener) as? ViewTreeObserver.OnGlobalFocusChangeListener ?: continue
-            try { raiz.viewTreeObserver.removeOnGlobalFocusChangeListener(o) } catch (_: Exception) {}
+            try { raiz.viewTreeObserver.removeOnGlobalFocusChangeListener(o) } catch (_: Exception) {} // limpeza: se o ouvinte já foi solto, não há o que fazer
             raiz.setTag(R.id.voice_focus_listener, null)
         }
         telas.clear()

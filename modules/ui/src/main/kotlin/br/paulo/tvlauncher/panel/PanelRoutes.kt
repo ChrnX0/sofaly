@@ -54,7 +54,7 @@ internal fun PainelWeb.renovarCertificado(req: Requisicao, token: String?, ip: S
     if (e == null) return erro(500, "a TV não conseguiu gerar o certificado")
     val minha = synchronized(this) { geracao }
     // Fecha a porta velha (as conexões já abertas, inclusive esta, continuam até responder) e abre com o novo.
-    try { servidorTls?.close() } catch (_: IOException) {}
+    try { servidorTls?.close() } catch (_: IOException) {}   // limpeza: se já estava fechado/solto, não muda nada
     Thread({ abrirTls(minha, e) }, "Painel-https").apply { priority = Thread.MIN_PRIORITY; isDaemon = true }.start()
     return json(200, PainelTls.estado(app, ipsDaRede(), true))
 }

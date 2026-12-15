@@ -184,7 +184,7 @@ object TvScreens {
 
     /** Abre o painel rápido por cima de tudo (era o PainelRapidoActivity.abrir, que passa a chamar este). */
     fun openQuickPanel(ctx: Context) {
-        try { ctx.startActivity(intent(ctx, QUICK_PANEL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)) } catch (_: Exception) {}
+        try { ctx.startActivity(intent(ctx, QUICK_PANEL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)) } catch (_: Exception) { /* núcleo sem tela nem Log aqui; quem chama já tem o painel rápido como atalho opcional */ }
     }
 
     /**

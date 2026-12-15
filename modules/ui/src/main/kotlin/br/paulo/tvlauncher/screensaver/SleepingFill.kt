@@ -35,12 +35,12 @@ internal fun SleepingHome.lerAgenda(): List<Triple<String, String, String>> {
         Agenda.eventosDaTv(ctx, agora, agora + 2 * 86_400_000L).filter { it.fim > agora }.take(3).forEach { e ->
             saida += Triple("calendar", e.titulo, quando(e.inicio, e.diaInteiro))
         }
-    } catch (_: Exception) {}
+    } catch (_: Exception) {} // enfeite do descanso; sem ele a tela fica só escura
     try {
         Despertador.proximo(ctx)?.let { (a, ms) ->
             if (ms - agora < 2 * 86_400_000L) saida += Triple("alarm", a.nome.ifBlank { ctx.getString(R.string.lbl_despertador) }, quando(ms, false))
         }
-    } catch (_: Exception) {}
+    } catch (_: Exception) {} // enfeite do descanso; sem ele a tela fica só escura
     return saida.take(3)
 }
 

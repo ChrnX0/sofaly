@@ -135,7 +135,7 @@ object PartsInstall {
                     sessao.fsync(saida)
                 }
             } catch (e: Exception) {
-                try { sessao.abandon() } catch (_: Exception) {}
+                try { sessao.abandon() } catch (_: Exception) {} // limpeza: abandonar uma sessão já fechada não muda nada
                 throw e
             }
             val aviso = TvScreens.intent(app, TvScreens.PART_INSTALL_RECEIVER).setAction(ACTION).putExtra(EXTRA_PART, part)

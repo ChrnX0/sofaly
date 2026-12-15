@@ -234,3 +234,24 @@ test('limites por rede usam o /64 no IPv6: trocar o fim do endereço não renova
   assert.equal(chaves[0], chaves[1]);
   assert.equal(chaves[0], 'ip:2001:db8:1:2::/64');
 });
+
+test('cofre: PUT assinado guarda, GET devolve, DELETE apaga; envelope estranho volta 400', async () => {
+  const tv = await aparelho();
+  const env = ambiente();
+  let guardado = null;
+  env.VAULT = { idFromName: (k) => k, get: () => ({
+    put: async (t, now) => { guardado = t; return { bytes: t.length, at: now }; },
+    get: async () => (guardado ? { data: guardado } : null),
+    meta: async () => ({ exists: !!guardado }),
+    wipe: async () => { guardado = null; },
+  }) };
+  const envelope = JSON.stringify({ tipo: 'tv-launcher-backup-cifrado', versao: 1, voltas: 1, sal: 'a', iv: 'b', dados: 'eA==' });
+  const enc = (s) => new TextEncoder().encode(s);
+  assert.equal((await tv.pedir(env, 'PUT', '/v1/vault', enc('{"tipo":"x"}'))).status, 400);
+  assert.equal((await tv.pedir(env, 'PUT', '/v1/vault', enc(envelope))).status, 201);
+  const got = await tv.pedir(env, 'GET', '/v1/vault');
+  assert.equal(got.status, 200);
+  assert.equal(await got.text(), envelope);
+  assert.equal((await tv.pedir(env, 'DELETE', '/v1/vault')).status, 200);
+  assert.equal((await tv.pedir(env, 'GET', '/v1/vault')).status, 404);
+});

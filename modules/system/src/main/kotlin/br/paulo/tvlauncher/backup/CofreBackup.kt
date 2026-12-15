@@ -121,7 +121,7 @@ object CofreBackup {
     fun abrir(envelope: String, senha: String): String {
         // Parece código: tenta a chave; se não for, segue como senha (uma senha que começa com "sofaly-" também vale).
         if (ChaveRecuperacao.pareceCodigo(senha) && temRecuperacao(envelope)) {
-            try { return abrirComChave(envelope, senha) } catch (_: SenhaErrada) { }
+            try { return abrirComChave(envelope, senha) } catch (_: SenhaErrada) { } // senha errada para esta chave: tenta a próxima; se nenhuma serve, falha logo abaixo
         }
         val o = runCatching { JSONObject(envelope) }.getOrNull() ?: throw IllegalArgumentException("não é um backup cifrado")
         if (o.optString("tipo") == TIPO && o.optInt("versao") == 2) {

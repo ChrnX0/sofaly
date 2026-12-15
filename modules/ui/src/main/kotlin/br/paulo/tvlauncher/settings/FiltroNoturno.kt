@@ -111,7 +111,7 @@ object FiltroNoturno {
 
     fun parar() {
         ui.removeCallbacks(relogio); pelicula.remove()
-        vigiaTela?.let { r -> try { servico?.unregisterReceiver(r) } catch (_: Exception) {} }
+        vigiaTela?.let { r -> try { servico?.unregisterReceiver(r) } catch (_: Exception) {} }   // limpeza: se já estava fechado/solto, não muda nada
         vigiaTela = null; servico = null
     }
 
