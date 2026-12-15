@@ -140,7 +140,9 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
         }
     }
     c.addView(linhaTocando, lp())
-    // A ilha do descanso mais útil (03/12/2026, 3 propostas): cada uma desligada por padrão, só no descanso.
+    // A ilha do descanso mais útil (03/12/2026, 3 propostas), só no descanso. Clima e amanhã só entram na fila da ilha:
+    // no Clássico não fazem nada e somem (vieses rodada 3, 15/12/2026); a contagem fica, a pílula da HOME também a usa.
+    val soIlha = mutableListOf<android.view.View>()
     for ((chave, titulo, det) in listOf(
         Triple(SleepingHome.KEY_ISLAND_WEATHER, R.string.sh_ilha_clima, R.string.sh_ilha_clima_det),
         Triple(SleepingHome.KEY_ISLAND_COUNTDOWN, R.string.sh_ilha_contagem, R.string.sh_ilha_contagem_det),
@@ -150,6 +152,7 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
             SleepingHome.setIslandOption(this, chave, !SleepingHome.islandOption(this, chave)); l.ligado(SleepingHome.islandOption(this, chave))
         }
         c.addView(l, lp())
+        if (chave != SleepingHome.KEY_ISLAND_COUNTDOWN) soIlha += l
     }
     // Jeito dos widgets do descanso (25/11/2026): a hora (7 jeitos), o que passa embaixo e o canto (SleepingLook).
     fun linhaLook(titulo: Int, det: Int, chave: String, nomes: List<Int>, atual: () -> Int, valores: List<String>,
@@ -171,6 +174,7 @@ internal fun ConfigLauncherActivity.abaEnergia(c: LinearLayout) {
     fun mostrarClassico(ilha: String) {
         val v = if (ilha == SleepingLook.Island.CLASSIC.name) android.view.View.VISIBLE else android.view.View.GONE
         soClassico.forEach { it.visibility = v }
+        soIlha.forEach { it.visibility = if (v == android.view.View.VISIBLE) android.view.View.GONE else android.view.View.VISIBLE }
     }
     // O descanso igual à Ilha (02/12/2026): o primeiro da lista, porque troca o desenho inteiro.
     linhaLook(R.string.slk_ilha, R.string.slk_ilha_det, SleepingLook.KEY_ISLAND, SleepingLookNomes.ISLAND,
