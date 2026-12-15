@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">Adresse og token til din Home Assistant</string>
+    <string name="tvc_endereco_dica">Adresse (f.eks. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Langtidsgyldigt adgangstoken</string>
+    <string name="tvc_token_manter">Token (tom beholder det gemte)</string>
+    <string name="tvc_salvo">Gemt</string>
+    <string name="tvc_time_titulo">Mit hold og påmindelser</string>
+    <string name="tvc_time_dica">Ord adskilt af kommaer</string>
+    <string name="tvc_roteador_titulo">UniFi-router</string>
+    <string name="tvc_roteador_det">Adresse, API-nøgle og certifikat til din UniFi-router</string>
+    <string name="tvc_un_endereco">Routerens adresse</string>
+    <string name="tvc_un_endereco_dica">Routerens IP, f.eks. 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Brug routerens IP på hjemmenetværket, f.eks. 192.168.1.1</string>
+    <string name="tvc_un_chave">API-nøgle</string>
+    <string name="tvc_un_chave_err">Det ligner ikke en UniFi-API-nøgle</string>
+    <string name="tvc_un_chave_vazia">API-nøgle (tom sletter den gemte)</string>
+    <string name="tvc_un_falta_endereco">Angiv routerens adresse først</string>
+    <string name="tvc_un_cert">Routerens certifikat</string>
+    <string name="tvc_un_cert_confirmar">Stol på dette certifikat?\n\nFingeraftryk: %1$s\nUdstedt til: %2$s\nGyldigt til: %3$s</string>
+    <string name="tvc_un_cert_falha">Kunne ikke nå routeren på %1$s</string>
+    <string name="tvc_un_confiar">Stol på</string>
+    <string name="tvc_un_ligado">Brug routeren</string>
+    <string name="tvc_un_aviso">Advar om nye enheder</string>
+    <string name="tvc_nao_definido">Ikke angivet</string>
+    <string name="tvc_confirmado">Bekræftet</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">Адреса й токен вашого Home Assistant</string>
+    <string name="tvc_endereco_dica">Адреса (напр. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Довготривалий токен доступу</string>
+    <string name="tvc_token_manter">Токен (порожньо — залишити збережений)</string>
+    <string name="tvc_salvo">Збережено</string>
+    <string name="tvc_time_titulo">Моя команда й нагадування</string>
+    <string name="tvc_time_dica">Слова через кому</string>
+    <string name="tvc_roteador_titulo">Роутер UniFi</string>
+    <string name="tvc_roteador_det">Адреса, ключ API та сертифікат роутера UniFi</string>
+    <string name="tvc_un_endereco">Адреса роутера</string>
+    <string name="tvc_un_endereco_dica">IP роутера, наприклад 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Вкажіть IP роутера в домашній мережі, наприклад 192.168.1.1</string>
+    <string name="tvc_un_chave">Ключ API</string>
+    <string name="tvc_un_chave_err">Це не схоже на ключ API UniFi</string>
+    <string name="tvc_un_chave_vazia">Ключ API (порожньо — видалити збережений)</string>
+    <string name="tvc_un_falta_endereco">Спершу вкажіть адресу роутера</string>
+    <string name="tvc_un_cert">Сертифікат роутера</string>
+    <string name="tvc_un_cert_confirmar">Довіряти цьому сертифікату?\n\nВідбиток: %1$s\nВидано для: %2$s\nДійсний до: %3$s</string>
+    <string name="tvc_un_cert_falha">Не вдалося зв’язатися з роутером за адресою %1$s</string>
+    <string name="tvc_un_confiar">Довіряти</string>
+    <string name="tvc_un_ligado">Використовувати роутер</string>
+    <string name="tvc_un_aviso">Повідомляти про нові пристрої</string>
+    <string name="tvc_nao_definido">Не задано</string>
+    <string name="tvc_confirmado">Підтверджено</string>
+</resources>

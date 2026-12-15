@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">Home Assistantin osoite ja tunnus</string>
+    <string name="tvc_endereco_dica">Osoite (esim. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Pitkäikäinen käyttötunnus</string>
+    <string name="tvc_token_manter">Tunnus (tyhjä säilyttää tallennetun)</string>
+    <string name="tvc_salvo">Tallennettu</string>
+    <string name="tvc_time_titulo">Oma joukkue ja muistutukset</string>
+    <string name="tvc_time_dica">Sanat pilkuilla erotettuina</string>
+    <string name="tvc_roteador_titulo">UniFi-reititin</string>
+    <string name="tvc_roteador_det">UniFi-reitittimen osoite, API-avain ja varmenne</string>
+    <string name="tvc_un_endereco">Reitittimen osoite</string>
+    <string name="tvc_un_endereco_dica">Reitittimen IP, esim. 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Käytä reitittimen kotiverkon IP:tä, esim. 192.168.1.1</string>
+    <string name="tvc_un_chave">API-avain</string>
+    <string name="tvc_un_chave_err">Tämä ei näytä UniFi-API-avaimelta</string>
+    <string name="tvc_un_chave_vazia">API-avain (tyhjä poistaa tallennetun)</string>
+    <string name="tvc_un_falta_endereco">Aseta ensin reitittimen osoite</string>
+    <string name="tvc_un_cert">Reitittimen varmenne</string>
+    <string name="tvc_un_cert_confirmar">Luotetaanko tähän varmenteeseen?\n\nSormenjälki: %1$s\nMyönnetty: %2$s\nVoimassa: %3$s asti</string>
+    <string name="tvc_un_cert_falha">Reititintä ei tavoitettu osoitteesta %1$s</string>
+    <string name="tvc_un_confiar">Luota</string>
+    <string name="tvc_un_ligado">Käytä reititintä</string>
+    <string name="tvc_un_aviso">Varoita uusista laitteista</string>
+    <string name="tvc_nao_definido">Ei asetettu</string>
+    <string name="tvc_confirmado">Vahvistettu</string>
+</resources>

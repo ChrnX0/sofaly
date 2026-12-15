@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">ที่อยู่และโทเค็นของ Home Assistant</string>
+    <string name="tvc_endereco_dica">ที่อยู่ (เช่น 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">โทเค็นการเข้าถึงระยะยาว</string>
+    <string name="tvc_token_manter">โทเค็น (เว้นว่างเพื่อใช้อันที่บันทึกไว้)</string>
+    <string name="tvc_salvo">บันทึกแล้ว</string>
+    <string name="tvc_time_titulo">ทีมของฉันและการแจ้งเตือน</string>
+    <string name="tvc_time_dica">คำที่คั่นด้วยจุลภาค</string>
+    <string name="tvc_roteador_titulo">เราเตอร์ UniFi</string>
+    <string name="tvc_roteador_det">ที่อยู่ คีย์ API และใบรับรองของเราเตอร์ UniFi</string>
+    <string name="tvc_un_endereco">ที่อยู่เราเตอร์</string>
+    <string name="tvc_un_endereco_dica">IP ของเราเตอร์ เช่น 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">ใช้ IP ของเราเตอร์ในเครือข่ายบ้าน เช่น 192.168.1.1</string>
+    <string name="tvc_un_chave">คีย์ API</string>
+    <string name="tvc_un_chave_err">ดูไม่เหมือนคีย์ API ของ UniFi</string>
+    <string name="tvc_un_chave_vazia">คีย์ API (เว้นว่างเพื่อลบอันที่บันทึกไว้)</string>
+    <string name="tvc_un_falta_endereco">ตั้งที่อยู่เราเตอร์ก่อน</string>
+    <string name="tvc_un_cert">ใบรับรองของเราเตอร์</string>
+    <string name="tvc_un_cert_confirmar">เชื่อถือใบรับรองนี้ไหม\n\nลายนิ้วมือ: %1$s\nออกให้: %2$s\nใช้ได้ถึง: %3$s</string>
+    <string name="tvc_un_cert_falha">ติดต่อเราเตอร์ที่ %1$s ไม่ได้</string>
+    <string name="tvc_un_confiar">เชื่อถือ</string>
+    <string name="tvc_un_ligado">ใช้เราเตอร์</string>
+    <string name="tvc_un_aviso">แจ้งเตือนอุปกรณ์ใหม่</string>
+    <string name="tvc_nao_definido">ยังไม่ได้ตั้ง</string>
+    <string name="tvc_confirmado">ยืนยันแล้ว</string>
+</resources>

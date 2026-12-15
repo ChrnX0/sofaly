@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">Endereço e token do seu Home Assistant</string>
+    <string name="tvc_endereco_dica">Endereço (ex.: 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Token de acesso de longa duração</string>
+    <string name="tvc_token_manter">Token (vazio mantém o atual)</string>
+    <string name="tvc_salvo">Salvo</string>
+    <string name="tvc_time_titulo">Meu time e lembretes</string>
+    <string name="tvc_time_dica">Palavras separadas por vírgula</string>
+    <string name="tvc_roteador_titulo">Roteador UniFi</string>
+    <string name="tvc_roteador_det">Endereço, chave de API e certificado do seu roteador UniFi</string>
+    <string name="tvc_un_endereco">Endereço do roteador</string>
+    <string name="tvc_un_endereco_dica">IP do roteador, como 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Use o IP da rede de casa do roteador, como 192.168.1.1</string>
+    <string name="tvc_un_chave">Chave de API</string>
+    <string name="tvc_un_chave_err">Isso não parece uma chave de API do UniFi</string>
+    <string name="tvc_un_chave_vazia">Chave de API (vazio apaga a salva)</string>
+    <string name="tvc_un_falta_endereco">Defina o endereço do roteador primeiro</string>
+    <string name="tvc_un_cert">Certificado do roteador</string>
+    <string name="tvc_un_cert_confirmar">Confiar neste certificado?\n\nImpressão digital: %1$s\nEmitido para: %2$s\nVálido até: %3$s</string>
+    <string name="tvc_un_cert_falha">Não consegui falar com o roteador em %1$s</string>
+    <string name="tvc_un_confiar">Confiar</string>
+    <string name="tvc_un_ligado">Usar o roteador</string>
+    <string name="tvc_un_aviso">Avisar aparelhos novos</string>
+    <string name="tvc_nao_definido">Não definido</string>
+    <string name="tvc_confirmado">Confirmado</string>
+</resources>

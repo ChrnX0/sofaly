@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">A Home Assistant címe és tokenje</string>
+    <string name="tvc_endereco_dica">Cím (pl. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Hosszú élettartamú hozzáférési token</string>
+    <string name="tvc_token_manter">Token (üresen marad a mentett)</string>
+    <string name="tvc_salvo">Mentve</string>
+    <string name="tvc_time_titulo">A csapatom és emlékeztetők</string>
+    <string name="tvc_time_dica">Vesszővel elválasztott szavak</string>
+    <string name="tvc_roteador_titulo">UniFi router</string>
+    <string name="tvc_roteador_det">A UniFi router címe, API-kulcsa és tanúsítványa</string>
+    <string name="tvc_un_endereco">Router címe</string>
+    <string name="tvc_un_endereco_dica">A router IP-címe, pl. 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">A router otthoni hálózati IP-címét add meg, pl. 192.168.1.1</string>
+    <string name="tvc_un_chave">API-kulcs</string>
+    <string name="tvc_un_chave_err">Ez nem tűnik UniFi API-kulcsnak</string>
+    <string name="tvc_un_chave_vazia">API-kulcs (üresen törli a mentettet)</string>
+    <string name="tvc_un_falta_endereco">Előbb add meg a router címét</string>
+    <string name="tvc_un_cert">Router tanúsítványa</string>
+    <string name="tvc_un_cert_confirmar">Megbízol ebben a tanúsítványban?\n\nUjjlenyomat: %1$s\nKiállítva: %2$s\nÉrvényes: %3$s</string>
+    <string name="tvc_un_cert_falha">Nem érhető el a router itt: %1$s</string>
+    <string name="tvc_un_confiar">Megbízom</string>
+    <string name="tvc_un_ligado">Router használata</string>
+    <string name="tvc_un_aviso">Figyelmeztetés új eszközökről</string>
+    <string name="tvc_nao_definido">Nincs megadva</string>
+    <string name="tvc_confirmado">Megerősítve</string>
+</resources>

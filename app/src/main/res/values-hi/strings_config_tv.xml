@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">आपके Home Assistant का पता और टोकन</string>
+    <string name="tvc_endereco_dica">पता (जैसे 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">लंबी अवधि का एक्सेस टोकन</string>
+    <string name="tvc_token_manter">टोकन (खाली छोड़ने पर सहेजा हुआ रहेगा)</string>
+    <string name="tvc_salvo">सहेजा गया</string>
+    <string name="tvc_time_titulo">मेरी टीम और रिमाइंडर</string>
+    <string name="tvc_time_dica">कॉमा से अलग किए शब्द</string>
+    <string name="tvc_roteador_titulo">UniFi राउटर</string>
+    <string name="tvc_roteador_det">आपके UniFi राउटर का पता, API कुंजी और प्रमाणपत्र</string>
+    <string name="tvc_un_endereco">राउटर का पता</string>
+    <string name="tvc_un_endereco_dica">राउटर का IP, जैसे 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">घर के नेटवर्क में राउटर का IP डालें, जैसे 192.168.1.1</string>
+    <string name="tvc_un_chave">API कुंजी</string>
+    <string name="tvc_un_chave_err">यह UniFi API कुंजी जैसी नहीं लगती</string>
+    <string name="tvc_un_chave_vazia">API कुंजी (खाली छोड़ने पर सहेजी हुई मिट जाएगी)</string>
+    <string name="tvc_un_falta_endereco">पहले राउटर का पता डालें</string>
+    <string name="tvc_un_cert">राउटर का प्रमाणपत्र</string>
+    <string name="tvc_un_cert_confirmar">क्या इस प्रमाणपत्र पर भरोसा करें?\n\nफ़िंगरप्रिंट: %1$s\nजारी किया गया: %2$s\nमान्य: %3$s तक</string>
+    <string name="tvc_un_cert_falha">%1$s पर राउटर से संपर्क नहीं हो सका</string>
+    <string name="tvc_un_confiar">भरोसा करें</string>
+    <string name="tvc_un_ligado">राउटर इस्तेमाल करें</string>
+    <string name="tvc_un_aviso">नए डिवाइस पर चेतावनी दें</string>
+    <string name="tvc_nao_definido">सेट नहीं</string>
+    <string name="tvc_confirmado">पुष्टि हुई</string>
+</resources>

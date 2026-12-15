@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">Alamat dan token Home Assistant Anda</string>
+    <string name="tvc_endereco_dica">Alamat (mis. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Token akses jangka panjang</string>
+    <string name="tvc_token_manter">Token (kosong tetap memakai yang tersimpan)</string>
+    <string name="tvc_salvo">Tersimpan</string>
+    <string name="tvc_time_titulo">Tim saya dan pengingat</string>
+    <string name="tvc_time_dica">Kata dipisahkan koma</string>
+    <string name="tvc_roteador_titulo">Router UniFi</string>
+    <string name="tvc_roteador_det">Alamat, kunci API, dan sertifikat router UniFi Anda</string>
+    <string name="tvc_un_endereco">Alamat router</string>
+    <string name="tvc_un_endereco_dica">IP router, seperti 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Gunakan IP router di jaringan rumah, seperti 192.168.1.1</string>
+    <string name="tvc_un_chave">Kunci API</string>
+    <string name="tvc_un_chave_err">Ini tidak tampak seperti kunci API UniFi</string>
+    <string name="tvc_un_chave_vazia">Kunci API (kosong menghapus yang tersimpan)</string>
+    <string name="tvc_un_falta_endereco">Atur alamat router terlebih dahulu</string>
+    <string name="tvc_un_cert">Sertifikat router</string>
+    <string name="tvc_un_cert_confirmar">Percayai sertifikat ini?\n\nSidik jari: %1$s\nDiterbitkan untuk: %2$s\nBerlaku hingga: %3$s</string>
+    <string name="tvc_un_cert_falha">Tidak dapat menghubungi router di %1$s</string>
+    <string name="tvc_un_confiar">Percayai</string>
+    <string name="tvc_un_ligado">Gunakan router</string>
+    <string name="tvc_un_aviso">Beri tahu perangkat baru</string>
+    <string name="tvc_nao_definido">Belum diatur</string>
+    <string name="tvc_confirmado">Dikonfirmasi</string>
+</resources>

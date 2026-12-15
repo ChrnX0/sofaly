@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">Home Assistant adresiniz ve jetonunuz</string>
+    <string name="tvc_endereco_dica">Adres (ör. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Uzun ömürlü erişim jetonu</string>
+    <string name="tvc_token_manter">Jeton (boş bırakılırsa kayıtlı olan kalır)</string>
+    <string name="tvc_salvo">Kaydedildi</string>
+    <string name="tvc_time_titulo">Takımım ve hatırlatıcılar</string>
+    <string name="tvc_time_dica">Virgülle ayrılmış kelimeler</string>
+    <string name="tvc_roteador_titulo">UniFi yönlendirici</string>
+    <string name="tvc_roteador_det">UniFi yönlendiricinizin adresi, API anahtarı ve sertifikası</string>
+    <string name="tvc_un_endereco">Yönlendirici adresi</string>
+    <string name="tvc_un_endereco_dica">Yönlendirici IP\'si, ör. 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Yönlendiricinin ev ağındaki IP\'sini kullanın, ör. 192.168.1.1</string>
+    <string name="tvc_un_chave">API anahtarı</string>
+    <string name="tvc_un_chave_err">Bu bir UniFi API anahtarına benzemiyor</string>
+    <string name="tvc_un_chave_vazia">API anahtarı (boş bırakılırsa kayıtlı olan silinir)</string>
+    <string name="tvc_un_falta_endereco">Önce yönlendirici adresini girin</string>
+    <string name="tvc_un_cert">Yönlendirici sertifikası</string>
+    <string name="tvc_un_cert_confirmar">Bu sertifikaya güvenilsin mi?\n\nParmak izi: %1$s\nVerildiği: %2$s\nGeçerlilik: %3$s</string>
+    <string name="tvc_un_cert_falha">%1$s adresindeki yönlendiriciye ulaşılamadı</string>
+    <string name="tvc_un_confiar">Güven</string>
+    <string name="tvc_un_ligado">Yönlendiriciyi kullan</string>
+    <string name="tvc_un_aviso">Yeni cihazlarda uyar</string>
+    <string name="tvc_nao_definido">Ayarlanmadı</string>
+    <string name="tvc_confirmado">Onaylandı</string>
+</resources>

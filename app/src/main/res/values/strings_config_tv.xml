@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">Address and token of your Home Assistant</string>
+    <string name="tvc_endereco_dica">Address (e.g. 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Long-lived access token</string>
+    <string name="tvc_token_manter">Token (empty keeps the saved one)</string>
+    <string name="tvc_salvo">Saved</string>
+    <string name="tvc_time_titulo">My team and reminders</string>
+    <string name="tvc_time_dica">Words separated by commas</string>
+    <string name="tvc_roteador_titulo">UniFi router</string>
+    <string name="tvc_roteador_det">Address, API key and certificate of your UniFi router</string>
+    <string name="tvc_un_endereco">Router address</string>
+    <string name="tvc_un_endereco_dica">Router IP, like 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Use the router\'s home network IP, like 192.168.1.1</string>
+    <string name="tvc_un_chave">API key</string>
+    <string name="tvc_un_chave_err">This doesn\'t look like a UniFi API key</string>
+    <string name="tvc_un_chave_vazia">API key (empty deletes the saved one)</string>
+    <string name="tvc_un_falta_endereco">Set the router address first</string>
+    <string name="tvc_un_cert">Router certificate</string>
+    <string name="tvc_un_cert_confirmar">Trust this certificate?\n\nFingerprint: %1$s\nIssued to: %2$s\nValid until: %3$s</string>
+    <string name="tvc_un_cert_falha">Couldn\'t reach the router at %1$s</string>
+    <string name="tvc_un_confiar">Trust</string>
+    <string name="tvc_un_ligado">Use the router</string>
+    <string name="tvc_un_aviso">Warn about new devices</string>
+    <string name="tvc_nao_definido">Not set</string>
+    <string name="tvc_confirmado">Confirmed</string>
+</resources>

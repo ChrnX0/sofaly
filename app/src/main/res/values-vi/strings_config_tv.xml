@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">Địa chỉ và token Home Assistant của bạn</string>
+    <string name="tvc_endereco_dica">Địa chỉ (vd: 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">Token truy cập dài hạn</string>
+    <string name="tvc_token_manter">Token (để trống giữ token đã lưu)</string>
+    <string name="tvc_salvo">Đã lưu</string>
+    <string name="tvc_time_titulo">Đội của tôi và lời nhắc</string>
+    <string name="tvc_time_dica">Các từ cách nhau bằng dấu phẩy</string>
+    <string name="tvc_roteador_titulo">Bộ định tuyến UniFi</string>
+    <string name="tvc_roteador_det">Địa chỉ, khóa API và chứng chỉ của bộ định tuyến UniFi</string>
+    <string name="tvc_un_endereco">Địa chỉ bộ định tuyến</string>
+    <string name="tvc_un_endereco_dica">IP bộ định tuyến, như 192.168.1.1</string>
+    <string name="tvc_un_endereco_err">Dùng IP của bộ định tuyến trong mạng gia đình, như 192.168.1.1</string>
+    <string name="tvc_un_chave">Khóa API</string>
+    <string name="tvc_un_chave_err">Đây không giống khóa API UniFi</string>
+    <string name="tvc_un_chave_vazia">Khóa API (để trống sẽ xóa khóa đã lưu)</string>
+    <string name="tvc_un_falta_endereco">Hãy đặt địa chỉ bộ định tuyến trước</string>
+    <string name="tvc_un_cert">Chứng chỉ bộ định tuyến</string>
+    <string name="tvc_un_cert_confirmar">Tin cậy chứng chỉ này?\n\nDấu vân tay: %1$s\nCấp cho: %2$s\nHiệu lực đến: %3$s</string>
+    <string name="tvc_un_cert_falha">Không kết nối được bộ định tuyến tại %1$s</string>
+    <string name="tvc_un_confiar">Tin cậy</string>
+    <string name="tvc_un_ligado">Dùng bộ định tuyến</string>
+    <string name="tvc_un_aviso">Cảnh báo thiết bị mới</string>
+    <string name="tvc_nao_definido">Chưa đặt</string>
+    <string name="tvc_confirmado">Đã xác nhận</string>
+</resources>

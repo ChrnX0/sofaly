@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ajustes que eram só do painel e agora também se fazem na TV (14/12/2026). -->
+<resources>
+    <string name="tvc_casa_titulo">Home Assistant</string>
+    <string name="tvc_casa_det">Home Assistant 주소와 토큰</string>
+    <string name="tvc_endereco_dica">주소(예: 192.168.1.10:8123)</string>
+    <string name="tvc_token_dica">장기 액세스 토큰</string>
+    <string name="tvc_token_manter">토큰(비우면 저장된 토큰 유지)</string>
+    <string name="tvc_salvo">저장됨</string>
+    <string name="tvc_time_titulo">내 팀과 알림</string>
+    <string name="tvc_time_dica">쉼표로 구분한 단어</string>
+    <string name="tvc_roteador_titulo">UniFi 라우터</string>
+    <string name="tvc_roteador_det">UniFi 라우터의 주소, API 키, 인증서</string>
+    <string name="tvc_un_endereco">라우터 주소</string>
+    <string name="tvc_un_endereco_dica">라우터 IP(예: 192.168.1.1)</string>
+    <string name="tvc_un_endereco_err">집 네트워크의 라우터 IP를 입력하세요(예: 192.168.1.1)</string>
+    <string name="tvc_un_chave">API 키</string>
+    <string name="tvc_un_chave_err">UniFi API 키가 아닌 것 같습니다</string>
+    <string name="tvc_un_chave_vazia">API 키(비우면 저장된 키 삭제)</string>
+    <string name="tvc_un_falta_endereco">먼저 라우터 주소를 설정하세요</string>
+    <string name="tvc_un_cert">라우터 인증서</string>
+    <string name="tvc_un_cert_confirmar">이 인증서를 신뢰할까요?\n\n지문: %1$s\n발급 대상: %2$s\n유효 기간: %3$s까지</string>
+    <string name="tvc_un_cert_falha">%1$s의 라우터에 연결할 수 없습니다</string>
+    <string name="tvc_un_confiar">신뢰</string>
+    <string name="tvc_un_ligado">라우터 사용</string>
+    <string name="tvc_un_aviso">새 기기 알림</string>
+    <string name="tvc_nao_definido">설정 안 됨</string>
+    <string name="tvc_confirmado">확인됨</string>
+</resources>
