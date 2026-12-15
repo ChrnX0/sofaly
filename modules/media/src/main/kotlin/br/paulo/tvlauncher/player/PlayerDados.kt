@@ -135,19 +135,35 @@ object PlayerDados {
         return canaisDeArray(a, fonte)
     }
 
+    /**
+     * Um canal como está no cache da conta, antes de remontar o endereço com a conta Xtream: os mesmos campos do JSON
+     * ([canaisParaJson]) e da cópia binária ([CatalogBin.lerCanais], 15/12/2026). As duas leituras passam por
+     * [canaisDeGuardados], então a regra (endereço, TV de volta, ids antigos, guia repetido) é uma só.
+     */
+    data class CanalGuardado(
+        val id: String, val nome: String, val numero: Int, val grupo: String, val logo: String, val url: String,
+        val guia: String, val ua: String, val arq: Int, val add: Long, val dg: String,
+    )
+
+    /** Os canais do JSON do cache como estão guardados (item que não é objeto fica de fora, como sempre). */
+    fun guardadosDeArray(a: JSONArray): List<CanalGuardado> = (0 until a.length()).mapNotNull { i ->
+        val o = a.optJSONObject(i) ?: return@mapNotNull null
+        CanalGuardado(o.optString("id"), o.optString("nome"), o.optInt("n"), o.optString("g"), o.optString("logo"),
+            o.optString("url"), o.optString("guia"), o.optString("ua"), o.optInt("arq"), o.optLong("add"), o.optString("dg"))
+    }
+
     /** Converte a lista já aberta. Quem precisa saber que o texto NÃO era uma lista abre o [JSONArray] e chama esta (sem ler duas vezes). */
-    fun canaisDeArray(a: JSONArray, fonte: FonteTv): List<Canal> {
+    fun canaisDeArray(a: JSONArray, fonte: FonteTv): List<Canal> = canaisDeGuardados(guardadosDeArray(a), fonte)
+
+    fun canaisDeGuardados(guardados: List<CanalGuardado>, fonte: FonteTv): List<Canal> {
         val conta = fonte.xtream
-        val lidos = (0 until a.length()).mapNotNull { i ->
-            val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("id")
+        val lidos = guardados.mapNotNull { g ->
+            val id = g.id
             // Xtream: id "x123" -> stream 123. Sem conta (fonte M3U), vale o endereço guardado.
             val url = if (conta != null) id.removePrefix("x").takeIf { id.startsWith("x") && it.isNotEmpty() }?.let { Xtream.urlCanal(conta, it) }
-                else o.optString("url")
+                else g.url
             if (url == null || !M3u.urlAceita(url)) null
-            else Canal(id, o.optString("nome"), o.optInt("n"), o.optString("g"), o.optString("logo"), url,
-                o.optString("guia"), o.optString("ua"), TvDeVolta.dias(o.optInt("arq")), o.optLong("add").coerceAtLeast(0),
-                o.optString("dg"))
+            else Canal(id, g.nome, g.numero, g.grupo, g.logo, url, g.guia, g.ua, TvDeVolta.dias(g.arq), g.add.coerceAtLeast(0), g.dg)
         }
         // Cache gravado antes do id estável (player-8) ainda tem a URL como id: refaz os ids do mesmo jeito que M3u.ler,
         // senão o favorito migrado não acharia o canal por até 12 h (validade do cache).
