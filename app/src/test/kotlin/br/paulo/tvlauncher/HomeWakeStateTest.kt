@@ -23,9 +23,13 @@ class HomeWakeStateTest {
         for (c in campos) assertTrue("$c em HomeWakeState", Regex("""\bvar $c\b""").containsMatchIn(estado))
     }
 
+    /** Comportamento real: instancia o estado e lê os valores iniciais (antes era regex no fonte). */
     @Test fun abrirOLauncherNaoEhLigarATv() {
-        assertTrue(Regex("""var perguntouNestaVez = true\b""").containsMatchIn(estado))
-        assertTrue(Regex("""var engolirTecla = -1\b""").containsMatchIn(estado))
+        val e = br.paulo.tvlauncher.home.HomeWakeState()
+        assertTrue("começa true: abrir o launcher não é \"ligar a TV\"", e.perguntouNestaVez)
+        assertEquals("-1 = nenhuma tecla a engolir", -1, e.engolirTecla)
+        assertEquals(0L, e.splashPendenteAte)
+        assertEquals(0L, e.ultimoVoltar)
     }
 
     @Test fun oModoAmbienteDaCruzNaoVolta() {
