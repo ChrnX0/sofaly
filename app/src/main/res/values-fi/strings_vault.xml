@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Pilvivarasto</string>
+    <string name="vlt_explica">Salattu kopio tämän television asetuksista, säilytetään 90 päivää. Oletuksena pois päältä. Vain jo salattu tiedosto poistuu televisiosta, salasana ei koskaan.</string>
+    <string name="vlt_ligado">päällä</string>
+    <string name="vlt_desligado">pois</string>
+    <string name="vlt_enviar">Lähetä kopio nyt</string>
+    <string name="vlt_restaurar">Palauta pilvestä</string>
+    <string name="vlt_apagar">Poista pilvikopio</string>
+    <string name="vlt_copia">Kopio pilvessä</string>
+    <string name="vlt_copia_nenhuma">ei ole</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Ota ensin pilvivarasto käyttöön.</string>
+    <string name="vlt_enviado">Kopio lähetetty pilveen.</string>
+    <string name="vlt_vazio">Pilvessä ei ole kopiota.</string>
+    <string name="vlt_apagar_pergunta">Poistetaanko pilveen tallennettu kopio? Tämä televisio ei muutu.</string>
+    <string name="vlt_apagado">Pilvikopio poistettu.</string>
+    <string name="vlt_apagar_ok">Poista</string>
+    <string name="vlt_erro_grande">Varmuuskopio on yli 1 Mt, pilven raja.</string>
+    <string name="vlt_erro_limite">Päiväraja täynnä. Yritä huomenna uudelleen.</string>
+    <string name="vlt_erro_indisp">Pilvivarasto ei ole nyt käytettävissä.</string>
+    <string name="vlt_erro_rede">Ei yhteyttä Sofalyn palvelimeen.</string>
+    <string name="vlt_erro_recusado">Palvelin hylkäsi pyynnön.</string>
+</resources>

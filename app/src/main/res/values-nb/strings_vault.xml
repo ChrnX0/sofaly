@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Skyhvelv</string>
+    <string name="vlt_explica">En kryptert kopi av innstillingene på denne TV-en, lagret i 90 dager. Av som standard. Bare den allerede krypterte filen forlater TV-en; passordet aldri.</string>
+    <string name="vlt_ligado">på</string>
+    <string name="vlt_desligado">av</string>
+    <string name="vlt_enviar">Send en kopi nå</string>
+    <string name="vlt_restaurar">Gjenopprett fra skyen</string>
+    <string name="vlt_apagar">Slett kopien i skyen</string>
+    <string name="vlt_copia">Kopi i skyen</string>
+    <string name="vlt_copia_nenhuma">ingen</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Slå på skyhvelvet først.</string>
+    <string name="vlt_enviado">Kopien ble sendt til skyen.</string>
+    <string name="vlt_vazio">Det finnes ingen kopi i skyen.</string>
+    <string name="vlt_apagar_pergunta">Slette kopien lagret i skyen? Denne TV-en endres ikke.</string>
+    <string name="vlt_apagado">Skykopien er slettet.</string>
+    <string name="vlt_apagar_ok">Slett</string>
+    <string name="vlt_erro_grande">Sikkerhetskopien er over 1 MB, grensen i skyen.</string>
+    <string name="vlt_erro_limite">Daglig grense nådd. Prøv igjen i morgen.</string>
+    <string name="vlt_erro_indisp">Skyhvelvet er utilgjengelig akkurat nå.</string>
+    <string name="vlt_erro_rede">Ingen tilkobling til Sofalys server.</string>
+    <string name="vlt_erro_recusado">Serveren avviste forespørselen.</string>
+</resources>

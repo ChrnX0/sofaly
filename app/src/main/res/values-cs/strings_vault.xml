@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Cloudový trezor</string>
+    <string name="vlt_explica">Šifrovaná kopie nastavení této televize, uložená 90 dní. Ve výchozím stavu vypnuto. Z televize odchází jen už zašifrovaný soubor, heslo nikdy.</string>
+    <string name="vlt_ligado">zapnuto</string>
+    <string name="vlt_desligado">vypnuto</string>
+    <string name="vlt_enviar">Odeslat kopii teď</string>
+    <string name="vlt_restaurar">Obnovit z cloudu</string>
+    <string name="vlt_apagar">Smazat kopii v cloudu</string>
+    <string name="vlt_copia">Kopie v cloudu</string>
+    <string name="vlt_copia_nenhuma">žádná</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Nejdřív zapněte cloudový trezor.</string>
+    <string name="vlt_enviado">Kopie odeslána do cloudu.</string>
+    <string name="vlt_vazio">V cloudu není žádná kopie.</string>
+    <string name="vlt_apagar_pergunta">Smazat kopii uloženou v cloudu? Tato televize se nezmění.</string>
+    <string name="vlt_apagado">Kopie v cloudu smazána.</string>
+    <string name="vlt_apagar_ok">Smazat</string>
+    <string name="vlt_erro_grande">Záloha má přes 1 MB, limit cloudu.</string>
+    <string name="vlt_erro_limite">Denní limit dosažen. Zkuste to zítra.</string>
+    <string name="vlt_erro_indisp">Cloudový trezor teď není dostupný.</string>
+    <string name="vlt_erro_rede">Žádné připojení k serveru Sofaly.</string>
+    <string name="vlt_erro_recusado">Server požadavek odmítl.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Θησαυροφυλάκιο cloud</string>
+    <string name="vlt_explica">Ένα κρυπτογραφημένο αντίγραφο των ρυθμίσεων αυτής της τηλεόρασης, που φυλάσσεται για 90 ημέρες. Απενεργοποιημένο από προεπιλογή. Μόνο το ήδη κρυπτογραφημένο αρχείο φεύγει από την τηλεόραση· ο κωδικός ποτέ.</string>
+    <string name="vlt_ligado">ενεργό</string>
+    <string name="vlt_desligado">ανενεργό</string>
+    <string name="vlt_enviar">Αποστολή αντιγράφου τώρα</string>
+    <string name="vlt_restaurar">Επαναφορά από το cloud</string>
+    <string name="vlt_apagar">Διαγραφή αντιγράφου cloud</string>
+    <string name="vlt_copia">Αντίγραφο στο cloud</string>
+    <string name="vlt_copia_nenhuma">κανένα</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Ενεργοποίησε πρώτα το θησαυροφυλάκιο cloud.</string>
+    <string name="vlt_enviado">Το αντίγραφο στάλθηκε στο cloud.</string>
+    <string name="vlt_vazio">Δεν υπάρχει αντίγραφο στο cloud.</string>
+    <string name="vlt_apagar_pergunta">Να διαγραφεί το αντίγραφο στο cloud; Αυτή η τηλεόραση δεν αλλάζει.</string>
+    <string name="vlt_apagado">Το αντίγραφο cloud διαγράφηκε.</string>
+    <string name="vlt_apagar_ok">Διαγραφή</string>
+    <string name="vlt_erro_grande">Το αντίγραφο ασφαλείας ξεπερνά το 1 MB, το όριο του cloud.</string>
+    <string name="vlt_erro_limite">Συμπληρώθηκε το ημερήσιο όριο. Δοκίμασε αύριο.</string>
+    <string name="vlt_erro_indisp">Το θησαυροφυλάκιο cloud δεν είναι διαθέσιμο τώρα.</string>
+    <string name="vlt_erro_rede">Δεν υπάρχει σύνδεση με τον διακομιστή του Sofaly.</string>
+    <string name="vlt_erro_recusado">Ο διακομιστής απέρριψε το αίτημα.</string>
+</resources>

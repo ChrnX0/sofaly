@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Облачное хранилище</string>
+    <string name="vlt_explica">Зашифрованная копия настроек этого телевизора, хранится 90 дней. По умолчанию выключено. Из телевизора уходит только уже зашифрованный файл; пароль — никогда.</string>
+    <string name="vlt_ligado">вкл</string>
+    <string name="vlt_desligado">выкл</string>
+    <string name="vlt_enviar">Отправить копию сейчас</string>
+    <string name="vlt_restaurar">Восстановить из облака</string>
+    <string name="vlt_apagar">Удалить копию из облака</string>
+    <string name="vlt_copia">Копия в облаке</string>
+    <string name="vlt_copia_nenhuma">нет</string>
+    <string name="vlt_copia_tem">%1$d КБ · %2$s</string>
+    <string name="vlt_ligue_antes">Сначала включите облачное хранилище.</string>
+    <string name="vlt_enviado">Копия отправлена в облако.</string>
+    <string name="vlt_vazio">В облаке нет копии.</string>
+    <string name="vlt_apagar_pergunta">Удалить копию, хранящуюся в облаке? Этот телевизор не изменится.</string>
+    <string name="vlt_apagado">Копия в облаке удалена.</string>
+    <string name="vlt_apagar_ok">Удалить</string>
+    <string name="vlt_erro_grande">Копия больше 1 МБ — это предел облака.</string>
+    <string name="vlt_erro_limite">Дневной лимит исчерпан. Попробуйте завтра.</string>
+    <string name="vlt_erro_indisp">Облачное хранилище сейчас недоступно.</string>
+    <string name="vlt_erro_rede">Нет соединения с сервером Sofaly.</string>
+    <string name="vlt_erro_recusado">Сервер отклонил запрос.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">Bulut kasası</string>
+    <string name="vlt_explica">Bu TV\'nin ayarlarının 90 gün saklanan şifreli bir kopyası. Varsayılan olarak kapalı. TV\'den yalnızca zaten şifrelenmiş dosya çıkar; parola asla çıkmaz.</string>
+    <string name="vlt_ligado">açık</string>
+    <string name="vlt_desligado">kapalı</string>
+    <string name="vlt_enviar">Şimdi bir kopya gönder</string>
+    <string name="vlt_restaurar">Buluttan geri yükle</string>
+    <string name="vlt_apagar">Bulut kopyasını sil</string>
+    <string name="vlt_copia">Buluttaki kopya</string>
+    <string name="vlt_copia_nenhuma">yok</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">Önce bulut kasasını aç.</string>
+    <string name="vlt_enviado">Kopya buluta gönderildi.</string>
+    <string name="vlt_vazio">Bulutta kopya yok.</string>
+    <string name="vlt_apagar_pergunta">Bulutta saklanan kopya silinsin mi? Bu TV değişmez.</string>
+    <string name="vlt_apagado">Bulut kopyası silindi.</string>
+    <string name="vlt_apagar_ok">Sil</string>
+    <string name="vlt_erro_grande">Yedek 1 MB\'ı aşıyor, bulut sınırı bu.</string>
+    <string name="vlt_erro_limite">Günlük sınıra ulaşıldı. Yarın tekrar dene.</string>
+    <string name="vlt_erro_indisp">Bulut kasası şu an kullanılamıyor.</string>
+    <string name="vlt_erro_rede">Sofaly sunucusuyla bağlantı yok.</string>
+    <string name="vlt_erro_recusado">Sunucu isteği reddetti.</string>
+</resources>

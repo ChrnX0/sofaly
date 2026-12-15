@@ -76,6 +76,11 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
         reconstruirAoVoltar = true
         startActivity(TvScreens.intent(this, TvScreens.NIGHTLY_BACKUP))
     }, lp())
+    // Cofre na nuvem (VaultTv.kt, 15/12/2026): desligado por padrão; tudo se faz na própria TV.
+    c.addView(linha(getString(R.string.vlt_titulo), getString(R.string.vlt_explica), seta = true) {
+        reconstruirAoVoltar = true
+        startActivity(TvScreens.intent(this, TvScreens.VAULT))
+    }, lp())
 
     // Pen drive e armazenamento (20/11/2026, StorageActivity): comum, misto ou memória da TV, e quais apps vão para ele.
     // 14/12/2026 (Paulo): o celular é só facilitador; a linha abre a tela da TV, o painel faz o mesmo (linhaCelular).

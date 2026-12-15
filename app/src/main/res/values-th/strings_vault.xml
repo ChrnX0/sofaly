@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vlt_titulo">ตู้นิรภัยบนคลาวด์</string>
+    <string name="vlt_explica">สำเนาที่เข้ารหัสของการตั้งค่าทีวีเครื่องนี้ เก็บไว้ 90 วัน ปิดไว้เป็นค่าเริ่มต้น เฉพาะไฟล์ที่เข้ารหัสแล้วเท่านั้นที่ออกจากทีวี รหัสผ่านไม่ออกไปเลย</string>
+    <string name="vlt_ligado">เปิด</string>
+    <string name="vlt_desligado">ปิด</string>
+    <string name="vlt_enviar">ส่งสำเนาตอนนี้</string>
+    <string name="vlt_restaurar">กู้คืนจากคลาวด์</string>
+    <string name="vlt_apagar">ลบสำเนาบนคลาวด์</string>
+    <string name="vlt_copia">สำเนาบนคลาวด์</string>
+    <string name="vlt_copia_nenhuma">ไม่มี</string>
+    <string name="vlt_copia_tem">%1$d KB · %2$s</string>
+    <string name="vlt_ligue_antes">เปิดตู้นิรภัยบนคลาวด์ก่อน</string>
+    <string name="vlt_enviado">ส่งสำเนาไปยังคลาวด์แล้ว</string>
+    <string name="vlt_vazio">ไม่มีสำเนาบนคลาวด์</string>
+    <string name="vlt_apagar_pergunta">ลบสำเนาที่เก็บบนคลาวด์ไหม ทีวีเครื่องนี้ไม่เปลี่ยนแปลง</string>
+    <string name="vlt_apagado">ลบสำเนาบนคลาวด์แล้ว</string>
+    <string name="vlt_apagar_ok">ลบ</string>
+    <string name="vlt_erro_grande">ข้อมูลสำรองเกิน 1 MB ซึ่งเป็นขีดจำกัดของคลาวด์</string>
+    <string name="vlt_erro_limite">ถึงขีดจำกัดรายวันแล้ว ลองใหม่พรุ่งนี้</string>
+    <string name="vlt_erro_indisp">ตู้นิรภัยบนคลาวด์ใช้งานไม่ได้ในขณะนี้</string>
+    <string name="vlt_erro_rede">เชื่อมต่อเซิร์ฟเวอร์ Sofaly ไม่ได้</string>
+    <string name="vlt_erro_recusado">เซิร์ฟเวอร์ปฏิเสธคำขอ</string>
+</resources>
