@@ -145,7 +145,7 @@ fun ConfigLauncherActivity.palavrasDaBuscaTabela(): List<Pair<String, String>> {
         extra(Extras.Chave.TOCANDO_AGORA) to voz,                     // lê em voz alta o que está tocando
         getString(R.string.aj_voz_titulo) to voz,                     // ajuda: "Ok Google" e a busca por voz
         extra(Extras.Chave.CARTAO_PLACAR) to placar,                  // próximo jogo do seu time
-        getString(R.string.qrd_time) to placar,                       // "Meu time" pelo celular
+        getString(R.string.tvc_time_titulo) to placar,                // "Meu time", na TV e pelo celular
         getString(R.string.tec_titulo) to "${getString(R.string.elv_aj_kw_botoes)},$marcas",   // botão Netflix/YouTube do controle
         getString(R.string.su_titulo) to marcas,                      // ao ligar a TV, abrir um app
         getString(R.string.hos_apps) to marcas,                       // logins dos apps de streaming apagados na saída

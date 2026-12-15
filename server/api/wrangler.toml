@@ -99,6 +99,15 @@ name = "PODCASTS_UPSTREAM_LIMITER"
 namespace_id = "1004"
 simple = { limit = 60, period = 60 }
 
+# Logs do Worker (15/12/2026): liga o Workers Logs da Cloudflare (painel > Workers > sofaly-api > Observability).
+# Porquê: hoje um erro 502/429 da API só aparece se alguém reclamar; sem log não dá para ver quem falha nem quanto custa.
+# Para quê: consultar erros e latência de cada rota por 7 dias. Os console.* do código (6 hoje) só escrevem mensagem de erro e o
+# id do grupo do Telegram; não verifiquei o que a linha automática da chamada guarda (URL/IP): conferir no painel antes de confiar.
+# Custo: Workers Paid inclui 20 milhões de eventos/mês; acima disso US$ 0,60 por milhão (li em developers.cloudflare.com/workers/observability/logs/workers-logs/).
+# Reverter: tirar este bloco (ou enabled = false). IGUAL nos dois wrangler.toml (config.test.js confere).
+[observability]
+enabled = true
+
 # Texto da fala e resumo (src/transcribe.js, 21/11/2026): Workers AI. No plano Free, 10 mil neurônios/dia e para (não cobra).
 [ai]
 binding = "AI"

@@ -60,6 +60,7 @@ import (
 	_ "tailscale.com/feature/androidbin"
 	// Saída pelo proxy do ambiente (HTTPS_PROXY = a ponte Java do launcher, PonteTunel.kt): sem isto o tsnet ignora o proxy.
 	_ "tailscale.com/feature/useproxy"
+	"tailscale.com/ipn/ipnstate"
 	"tailscale.com/tailcfg"
 	"tailscale.com/tsnet"
 )
@@ -161,10 +162,13 @@ func main() {
 		fmt.Println("ERRO Funnel (ligue HTTPS e Funnel no console do Tailscale):", err)
 		os.Exit(4)
 	}
-	estado, _ = lc.StatusWithoutPeers(ctx)
-	host := ""
-	if estado != nil && estado.Self != nil {
-		host = strings.TrimSuffix(estado.Self.DNSName, ".")
+	// Sem o nome o launcher não sabe o endereço do túnel (ele só aceita "NOME x.ts.net"); antes o erro era engolido e
+	// saía "NOME " vazio, com o túnel de pé e a TV sem mostrar o endereço. Agora é falha: o launcher religa o programa.
+	estado, errNome := lc.StatusWithoutPeers(ctx)
+	host, errNome := nomeDoHost(estado, errNome)
+	if errNome != nil {
+		fmt.Println("ERRO nome do aparelho no Tailscale:", errNome)
+		os.Exit(4)
 	}
 	fmt.Println("NOME", host)
 	go vigiarSessao(lc)
@@ -518,4 +522,20 @@ func vigiarPedidoDePerfil(pasta string) {
 			inicio.UTC().Format(time.RFC3339), seg, conexoes.Load()-c0, pedidos.Load()-p0, retomadas.Load()-r0)
 		_ = os.WriteFile(filepath.Join(pasta, "tunel-perfil.txt"), []byte(resumo), 0o660)
 	}
+}
+
+// nomeDoHost tira o nome público (x.tailnet.ts.net) do estado do Tailscale. Erro ao ler o estado, estado sem o próprio
+// aparelho ou nome vazio são falhas, nunca um nome em branco.
+func nomeDoHost(estado *ipnstate.Status, err error) (string, error) {
+	if err != nil {
+		return "", err
+	}
+	if estado == nil || estado.Self == nil {
+		return "", fmt.Errorf("estado do Tailscale sem o próprio aparelho")
+	}
+	host := strings.TrimSuffix(estado.Self.DNSName, ".")
+	if host == "" {
+		return "", fmt.Errorf("o Tailscale ainda não deu nome ao aparelho")
+	}
+	return host, nil
 }

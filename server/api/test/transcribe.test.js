@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLang, looksBase64, cleanSegments, parseSummary, handleTranscribe, MAX_B64 } from '../src/transcribe.js';
+import { cleanLang, looksBase64, cleanSegments, parseSummary, handleTranscribe, gatewayOptions, MAX_B64 } from '../src/transcribe.js';
 
 test('idioma e base64', () => {
   assert.equal(cleanLang('pt-BR'), 'pt');
@@ -71,4 +71,15 @@ test('cota só gasta com pedido válido', async () => {
   assert.equal(gastos, 0);
   assert.equal((await handleTranscribe('summary', req(JSON.stringify({ text: 'a'.repeat(300) })), url, ok, { ip: '1', take })).status, 200);
   assert.equal(gastos, 1);
+});
+
+test('AI Gateway: só vai o 3º argumento quando AI_GATEWAY_ID existe', async () => {
+  assert.equal(gatewayOptions({}), undefined);
+  assert.equal(gatewayOptions({ AI_GATEWAY_ID: '  ' }), undefined);
+  assert.deepEqual(gatewayOptions({ AI_GATEWAY_ID: 'sofaly' }), { gateway: { id: 'sofaly' } });
+  const url = new URL('https://api.sofaly.tv/v1/transcribe?lang=pt');
+  const vistos = [];
+  const env = { AI_GATEWAY_ID: 'sofaly', AI: { run: async (m, i, o) => { vistos.push(o); return { segments: [] }; } } };
+  await handleTranscribe('transcribe', new Request(url, { method: 'POST', body: 'SUQzBAAA' }), url, env, { ip: '1' });
+  assert.deepEqual(vistos, [{ gateway: { id: 'sofaly' } }]);
 });

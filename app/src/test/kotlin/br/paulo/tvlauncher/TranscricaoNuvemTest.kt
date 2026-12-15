@@ -41,6 +41,16 @@ class TranscricaoNuvemTest {
         assertEquals("", r.first)   // resumo null não aparece como "null" na tela
     }
 
+    @Test fun trechoSemTempoENaoVaiParaOComecoDoPedaco() {
+        val l = TranscricaoNuvem.ler("""{"segments":[{"text":"sem tempo"},{"start":1,"text":"sem fim"},{"start":5,"end":2,"text":"volta"},{"start":1,"end":2,"text":"ok"}]}""", 60_000)
+        assertEquals(listOf(Transcricao.Trecho(61_000, 62_000, "ok")), l)
+    }
+
+    @Test fun anuncioRuimNaoDerrubaOResumo() {
+        val r = TranscricaoNuvem.lerResumo("""{"summary":"S","ads":[[null,5],[10,40],["x"]]}""")!!
+        assertEquals("S", r.first); assertEquals(listOf(10_000L..40_000L), r.second)
+    }
+
     @Test fun unirEResumo() {
         val a = listOf(Transcricao.Trecho(5_000, 6_000, "b"))
         val b = listOf(Transcricao.Trecho(1_000, 2_000, "a"), Transcricao.Trecho(5_000, 6_000, "b"))
