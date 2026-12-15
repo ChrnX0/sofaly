@@ -55,6 +55,8 @@ class PlayerListaTela(
     private val aoGravacoes: () -> Unit = {},
     /** "TV ao vivo oficial" (14/12/2026): null = a linha não aparece (Play, modo infantil). Junta as duas TVs num card só na HOME. */
     private val aoVivoOficial: (() -> Unit)? = null,
+    /** Lido a cada abertura da lista: o controle parental pode mudar nas Configurações enquanto o player está parado. */
+    private val infantil: () -> Boolean = { false },
     /** Modo simples da HOME (ModoSimples): bloco fixo só com Buscar, Favoritos e Recentes, letra maior. */
     private val simples: Boolean = false,
 ) {
@@ -200,7 +202,7 @@ class PlayerListaTela(
         // Pedido do Paulo (18/11/2026): Guia sai das linhas (vai para o lado de "LISTAS") e Rádio sai da TV (está em Ouvir).
         val acoes = listOfNotNull(porChave.getValue(PlayerLista.FAVORITOS), porChave.getValue(PlayerLista.RECENTES),
             GrupoCanais(PlayerLista.ACAO_GRAVACOES, "", -1),
-            GrupoCanais(PlayerLista.ACAO_AO_VIVO_OFICIAL, "", -1).takeIf { aoVivoOficial != null && !simples })
+            GrupoCanais(PlayerLista.ACAO_AO_VIVO_OFICIAL, "", -1).takeIf { PlayerLista.mostraAoVivoOficial(aoVivoOficial != null, simples, infantil()) })
             .let { a -> if (simples) PlayerAcessivel.blocoSimples(a, { it.chave }, setOf(PlayerLista.FAVORITOS, PlayerLista.RECENTES)) else a }
         botoesListas = listOf(porChave.getValue(PlayerLista.TODOS), GrupoCanais(PlayerLista.ACAO_GUIA, "", -1))
             .let { b -> if (simples) b.filter { it.chave == PlayerLista.TODOS } else b }   // modo simples: sem a grade do guia, como antes
