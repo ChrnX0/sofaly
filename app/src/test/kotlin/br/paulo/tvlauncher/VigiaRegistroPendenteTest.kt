@@ -2,6 +2,8 @@ package br.paulo.tvlauncher
 
 import android.content.Context
 import java.io.File
+import kotlinx.coroutines.CoroutineName
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
@@ -34,7 +36,13 @@ class VigiaRegistroPendenteTest {
      * regrava este mesmo arquivo. Sem esperar, a escrita do teste (sem a trava) corria com ele e a marca sumia.
      */
     private fun esperarFundo() = runBlocking {
-        withTimeout(10_000) { Fundo.escopo.coroutineContext[Job]!!.children.toList().joinAll() }
+        // Só as tarefas da própria vigia (nome "vigia-…"): outra tarefa de fundo que nunca termina, deixada por um teste
+        // que rodou antes no mesmo processo, não pode travar esta espera (antes: joinAll em TODAS e estourava 10 s).
+        withTimeout(10_000) {
+            Fundo.escopo.coroutineContext[Job]!!.children
+                .filter { (it as? CoroutineScope)?.coroutineContext?.get(CoroutineName)?.name?.startsWith("vigia-") == true }
+                .toList().joinAll()
+        }
     }
 
     private fun pendente() {
