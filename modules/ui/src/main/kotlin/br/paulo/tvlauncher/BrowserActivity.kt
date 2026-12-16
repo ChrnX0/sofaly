@@ -76,9 +76,11 @@ class BrowserActivity : Activity() {
         titulo = Estilo.tituloTela(this, "").apply { setTextColor(Estilo.TEXTO_3) }
         botaoVideo = Estilo.botao(this, getString(R.string.browser_play)).apply {
             visibility = View.GONE
-            setOnClickListener { tocarNoSofaly() }
+            setOnClickListener { if (webPronto()) tocarNoSofaly() }
         }
-        botaoAbas = Estilo.botao(this, getString(R.string.browser_tabs, 1), false).apply { setOnClickListener { abrirAbas() } }
+        botaoAbas = Estilo.botao(this, getString(R.string.browser_tabs, 1), false).apply { setOnClickListener { if (webPronto()) abrirAbas() } }
+        // Os botões da barra existem antes da página (a WebView nasce depois de dois post, #2267): sem webPronto() um OK
+        // rápido em Mais/Favoritos/Endereço/Abas/Tocar lia `web` antes de existir e fechava o navegador (Depuração, 16/12/2026).
         barra = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             // O botão em foco cresce um pouco: sem isto a borda esquerda do "Voltar" saía cortada na margem (TelasTest, 02/12/2026).
@@ -86,14 +88,14 @@ class BrowserActivity : Activity() {
             // Margem segura da TV (varredura de design, 01/12/2026): os botões ficavam a 9 dp do topo e a 24 dp dos lados.
             setPaddingRelative(dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL), dp(Estilo.MARGEM_LATERAL), dp(8))
             addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_back), false).apply { setOnClickListener { onBackPressed() } })
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { pedirEndereco() } },
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_address), false).apply { setOnClickListener { if (webPronto()) pedirEndereco() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { abrirFavoritos() } },
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.browser_favs), false).apply { setOnClickListener { if (webPronto()) abrirFavoritos() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(botaoAbas, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             // "Mais" (02/12/2026, achado da varredura): 7 botões em fila passavam dos 960 dp ("Reading mode" saía cortado e "Clean page" nem
             // aparecia). Página inicial, modo leitura e limpar página moram nesta janela; o título (erro de SSL) e o botão de vídeo ficam à vista.
-            addView(Estilo.botao(this@BrowserActivity, getString(R.string.ad_mais), false).apply { setOnClickListener { abrirMais() } },
+            addView(Estilo.botao(this@BrowserActivity, getString(R.string.ad_mais), false).apply { setOnClickListener { if (webPronto()) abrirMais() } },
                 LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(Estilo.E2) })
             addView(titulo, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(Estilo.E3); marginEnd = dp(Estilo.E2) })
             addView(botaoVideo, LinearLayout.LayoutParams(-2, -2))
