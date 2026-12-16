@@ -34,6 +34,12 @@ internal class LinhaCfg(private val tela: ConfigLauncherActivity, focavel: Boole
     /** O nome da linha (a tela de grupos classifica a linha por ele) e o estado da chave, se ela tiver uma. */
     val tituloTexto: String get() = tTitulo.text.toString()
     val estaLigado: Boolean? get() = ligadoAgora
+    /**
+     * Linha que abre/recolhe um grupo (cabeçalho dos cartões): true = aberta, false = recolhida, null = não é desse tipo.
+     * O leitor de tela fala o estado pela ação EXPAND/COLLAPSE (o sistema traduz "expandido/recolhido"); os glifos ▴▾ do
+     * texto só desenham e não são lidos (Revisão 16/12/2026: o leitor dizia o nome do triângulo e nunca o estado).
+     */
+    var expandido: Boolean? = null
     private val direita = FrameLayout(tela)
     private var trilho: View? = null
     private var bolinha: View? = null
@@ -44,6 +50,15 @@ internal class LinhaCfg(private val tela: ConfigLauncherActivity, focavel: Boole
         // (teste de submenus medidos). O meio cortado só ajuda em nome de arquivo, que em 2 linhas cabe inteiro.
         maxLines = 2; ellipsize = TextUtils.TruncateAt.END; visibility = View.GONE; setPaddingRelative(0, tela.dp(2), 0, 0)
     }
+    override fun onInitializeAccessibilityNodeInfo(info: android.view.accessibility.AccessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(info)
+        when (expandido) {
+            true -> info.addAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_COLLAPSE)
+            false -> info.addAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_EXPAND)
+            null -> {}
+        }
+    }
+
     /** ◀ numa linha de valor: volta um passo (quem monta a linha diz como; sem isto, ◀ não muda nada). */
     var anterior: (() -> Unit)? = null
     /** O nome com que o UsoLocal conta esta linha ("opcao:<título>"); o modo Simples mostra as mais usadas. */

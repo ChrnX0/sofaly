@@ -232,6 +232,7 @@ private fun ConfigLauncherActivity.agruparCartoes() {
     val cab = LinhaCfg(this, focavel = true)
     fun pintar() {
         cab.montarLinha(getString(R.string.cfgg_cartoes, ligados, cartoes.size) + if (aberto) "  ▴" else "  ▾", "")
+        cab.expandido = aberto
         cartoes.forEach { it.visibility = if (aberto) View.VISIBLE else View.GONE }
     }
     cab.tag = "cartoes"
