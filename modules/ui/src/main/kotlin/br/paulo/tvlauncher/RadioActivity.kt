@@ -162,8 +162,13 @@ class RadioActivity : Activity() {
         }
     }
 
+    private var jaRetomou = false
+
     override fun onResume() {
         super.onResume()
+        // 1ª vez: o onCreate já pediu as listas (carregarListas) e monta ao receber; ler de novo agora só remontaria a cruz com as
+        // mesmas listas ainda vazias (abertura a frio, 16/12/2026).
+        if (!jaRetomou) { jaRetomou = true; return }
         // Favoritas podem ter mudado pelo painel (rádio colada) e recentes pelo serviço, com a tela atrás.
         val app = applicationContext
         Fundo.rodar("radios") {
@@ -221,8 +226,11 @@ class RadioActivity : Activity() {
         if (agora != visto) {
             // Começou a tocar (OK numa rádio): o foco fica onde está; o cartão de cima à direita já mostra o que toca.
             val reinicia = reiniciaEscuro(visto, agora)
+            // 1ª leitura (onStart logo após o onCreate): o montar() do onCreate já leu o estado do serviço; montar de novo
+            // aqui, antes do 1º quadro, só repetia o trabalho (abertura a frio, 16/12/2026).
+            val primeira = visto == null
             visto = agora
-            montar()
+            if (!primeira) montar()
             if (reinicia) mexeu()
         }
     }
