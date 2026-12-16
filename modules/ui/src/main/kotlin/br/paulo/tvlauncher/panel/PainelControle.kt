@@ -101,6 +101,8 @@ object PainelControle {
         "voltar" to 4, "inicio" to 3, "menu" to 82, "play" to 85, "avancar" to 90, "retroceder" to 89,
         "volume+" to 24, "volume-" to 25, "mudo" to 164, "ligar" to 224, "apagar" to 223,
         "apagar_letra" to 67, "entrar" to 66,
+        // Celular, folha "Mais" (15/12/2026): canal e entrada da TV, as teclas raras que o controle do celular agrupa.
+        "canal+" to 166, "canal-" to 167, "entrada" to 178,
     )
 
     /** Teclas de volume que vão direto para a LG pela rede quando ela está pareada ([VolumeLg]). */

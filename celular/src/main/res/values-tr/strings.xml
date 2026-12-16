@@ -3,10 +3,13 @@
 <resources>
     <string name="cel_titulo">TV\'leriniz</string>
     <string name="cel_mandar_para">Hangi TV\'ye gönderilsin?</string>
+    <string name="cel_enviar_outra_tv">Başka bir TV\'ye gönder</string>
     <string name="cel_ler_qr">TV\'nin QR kodunu okut</string>
     <string name="cel_vazio">Henüz TV yok. TV\'de Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › Telefondan oturum aç bölümünü açın, ardından aşağıdaki düğmeye dokunup kamerayı koda tutun.</string>
     <string name="cel_pareada_segura">%1$s · güvenli bağlantı</string>
+    <string name="cel_pareada_segura_curta">Eşleşti · güvenli bağlantı</string>
     <string name="cel_pareada_http">%1$s · ev ağı</string>
+    <string name="cel_pareada_http_curta">Eşleşti · ev ağı</string>
     <string name="cel_na_rede">Ağda bulunanlar</string>
     <string name="cel_achada">%1$s · henüz eşlenmedi</string>
     <string name="cel_achada_explica">Güvenli bağlantı için QR kodunu bir kez okutun: TV\'de Ayarlar › Ev ve uzaktan erişim › Uzaktan erişim › Telefondan oturum aç. Ya da şimdi açıp PIN ile girin.</string>
@@ -120,4 +123,29 @@
     <string name="cel_ip_invalido">Bu bir ev ağı adresi değil (örneğin 192.168.1.20).</string>
     <string name="cel_sem_seletor">Bu telefondaki hiçbir uygulama dosya seçemiyor. Bir dosya yöneticisi yükleyip tekrar deneyin.</string>
     <string name="cel_link_nao_abre">Bu bağlantı açılamadı: bu telefondaki hiçbir uygulama onu açamıyor.</string>
+    <string name="cel_outra_tv">Başka TV veya QR kodu</string>
+    <string name="cel_qr_link_pergunta">Bu uygulama %1$s adresindeki TV\'ye bağlansın mı?</string>
+    <string name="cel_ctrl_mais">Daha fazla</string>
+    <string name="cel_ctrl_grupo_volume">Ses</string>
+    <string name="cel_ctrl_grupo_midia">Oynatma</string>
+    <string name="cel_ctrl_grupo_canal">Kanal</string>
+    <string name="cel_ctrl_canal_mais_fala">Sonraki kanal</string>
+    <string name="cel_ctrl_canal_menos_fala">Önceki kanal</string>
+    <string name="cel_ctrl_grupo_entrada">Giriş</string>
+    <string name="cel_ctrl_entrada">Girişi değiştir</string>
+    <string name="cel_ctrl_grupo_energia">Güç</string>
+    <string name="cel_ctrl_ao_vivo">Canlı</string>
+    <string name="cel_ctrl_faltam">%1$d dk kaldı</string>
+    <string name="cel_ctrl_pausar">Duraklat</string>
+    <string name="cel_ctrl_continuar">Devam et</string>
+    <string name="cel_ctrl_anterior">Önceki</string>
+    <string name="cel_ctrl_proxima">Sonraki</string>
+    <string name="cel_hoje_botao">Bugün TV’de</string>
+    <string name="cel_hoje_continuar">İzlemeye devam et</string>
+    <string name="cel_hoje_agenda">Takvim</string>
+    <string name="cel_hoje_apps">Uygulamaların</string>
+    <string name="cel_hoje_dia_todo">Tüm gün</string>
+    <string name="cel_hoje_vazio">Bugün için henüz bir şey yok.</string>
+    <string name="cel_hoje_abriu">TV’de açıldı</string>
+    <string name="cel_hoje_nao_abriu">TV bunu açamadı.</string>
 </resources>

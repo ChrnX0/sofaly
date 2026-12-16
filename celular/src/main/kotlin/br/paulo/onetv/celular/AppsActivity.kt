@@ -29,7 +29,6 @@ class AppsActivity : Activity() {
         Visual.atualizar(this)
         tv = Tvs.porChave(this, intent.getStringExtra(EXTRA_CHAVE)) ?: ApiTv.ultima(this) ?: run { finish(); return }
         window.statusBarColor = Visual.FUNDO; window.navigationBarColor = Visual.FUNDO
-        if (Visual.claro) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         val raiz = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Visual.FUNDO)
             setPadding(Visual.dp(this@AppsActivity, 20), Visual.dp(this@AppsActivity, 24), Visual.dp(this@AppsActivity, 20), Visual.dp(this@AppsActivity, 20))
@@ -57,10 +56,19 @@ class AppsActivity : Activity() {
         carregar()
     }
 
-    private fun carregar() = ApiTv.emOrdem {
+    // Um pedido por vez: voltar à tela (onResume) com a lista ainda vazia disparava um segundo GET enquanto o primeiro corria.
+    private var carregando = false
+    private fun carregar() {
+        if (carregando) return
+        carregando = true
+        carregarDaTv()
+    }
+
+    private fun carregarDaTv() = ApiTv.emOrdem {
         val r = ApiTv.chamar(tv, "GET", "/api/apps")
         val lista = if (r.codigo == 200) AppsRegras.lista(r.json) else emptyList()
         ui.post {
+            carregando = false
             if (isDestroyed) return@post
             todos = lista
             situacao.dizer(when {

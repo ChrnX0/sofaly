@@ -1957,3 +1957,114 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 .storage-compartilhado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--borda); }
 
 
+
+/* Painel UX v8 (15/12/2026): o 7º cartão de Configurações fecha a linha em vez de ficar sozinho.
+   Porquê: "Dia a dia" tem 7 cartões; em 3 colunas (900-1499 px) o último ficava só na 3ª linha e em 4 colunas (≥1500 px) sobrava 1 vaga.
+   Para quê: linha completa, sem buraco (Gestalt: fechamento), alvo maior (Fitts); sem texto novo (nada a traduzir).
+   Como: só o 7º cartão ocupa a linha inteira (1 / -1, vale com 2 ou 3 colunas: "span 3" criava uma 3ª coluna e gerava rolagem lateral em ru a 130%, CI do #2258) e, em 4 colunas, o resto da linha; abaixo de 900 px (1 coluna) nada muda. Relaciona-se com v3/v6. */
+@media (min-width: 900px) {
+  #abaAjustes .lista-hub .linha-hub:nth-child(7):last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1500px) {
+  #abaAjustes .lista-hub .linha-hub:nth-child(7):last-child { grid-column: span 2; }
+}
+
+/* Painel UX v9 (15/12/2026): Início, Sofy e Arquivos deixam de parecer telas vazias e ganham ritmo.
+   Porquê: no painel real as 3 telas mais sem graça eram: Início (a coluna da direita ficava vazia ao lado do herói e "Mais usados" caía sozinho embaixo, sobrando buracos), Sofy (cartões colados, vazio em texto cinza) e Arquivos (barra solta, "Livre na TV" em texto corrido, muito vazio).
+   Para quê: o olho acha o "agora" (herói), o "pedir" e o "mais usado" de relance (hierarquia, Gestalt: proximidade/fechamento), estados vazios dizem que está tudo bem em vez de parecer quebrado (Mobbin: Expensify "All caught up", Plane/Dovetail cartões de ação rítmicos), espaço da TV vira uma barra legível (Fitts: alvos ≥ 44 px). Sem texto novo: reusa "Abrir o controle e a tela ao vivo" e os avisos que já existem nas 26 línguas.
+   Como: só CSS + um ícone no herói (e a largura da barra de espaço, por propriedade CSS). Laranja só em seleção/foco; grafite neutro; raios 8/16/pílula. Relaciona-se com v2 (grade do Início), v4/v7 (Sofy) e a identidade da HOME. */
+
+/* ---- Início ---- */
+.miniatura-vazia { display: none; }
+@media (min-width: 900px) {
+  .heroi > .miniatura { position: relative; }
+  .miniatura-vazia { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
+  .miniatura-vazia svg.i { width: 56px; height: 56px; }
+  .heroi > .miniatura:hover .miniatura-vazia { color: var(--texto); }
+  .miniatura:has(img:not([hidden])) .miniatura-vazia { display: none; }
+}
+@media (min-width: 1200px) {
+  /* Herói e Pedir ocupam a largura toda; atalhos e mais usados dividem a linha de baixo. A ordem do HTML já é a da tela
+     (o Tab segue o que se vê) e não sobra vão ao lado do herói. Sem atalhos, "mais usados" ocupa a linha inteira. */
+  #abaInicio > .heroi { grid-column: 1 / -1; grid-row: auto; }
+  #abaInicio > #cartaoSeusAtalhos { grid-column: 1 / span 6; }
+  #abaInicio > #bloco-inicio-2 { grid-column: 7 / -1; }
+  #abaInicio:has(#cartaoSeusAtalhos[hidden]) > #bloco-inicio-2 { grid-column: 1 / -1; }
+}
+.lista-uso > .aviso:only-child, .lista-uso > .vazio-sofy:only-child { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 140px; padding: 20px; margin: 0; border: 1px dashed var(--borda-forte); border-radius: 16px; color: var(--texto-fraco); }
+
+/* ---- Sofy ---- */
+#abaSofy > .cabeca-sofy { margin-bottom: 20px; }
+#abaSofy > .cabeca-sofy .explica-pagina { margin: 4px 0 0; }
+#abaSofy > .cartao { margin-bottom: var(--gap, 16px); }
+#abaSofy .cartao > h2 { margin-bottom: 12px; }
+#abaSofy .cartao > .aviso { margin: 0 0 12px; }
+.lista-recados > .aviso:only-child { display: flex; align-items: center; gap: 14px; min-height: 96px; margin: 0; padding: 16px 20px; border: 1px dashed var(--borda-forte); border-radius: 16px; font-size: 17px; color: var(--texto); }
+.lista-recados > .aviso:only-child::before { content: "✓"; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--superficie2); color: var(--ok); font-size: 22px; font-weight: 900; }
+#abaSofy .mais-opcoes > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 15px; font-weight: 700; cursor: pointer; }
+#abaSofy .mais-opcoes > summary:hover { color: var(--texto); }
+#abaSofy .mais-opcoes[open] > summary { color: var(--texto); }
+@media (min-width: 1200px) and (min-height: 800px) {
+  /* Recados e memória lado a lado; as portas continuam a linha inteira e crescem até o pé */
+  #abaSofy:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap, 16px); align-content: start; min-height: calc(100vh - 96px); }
+  #abaSofy > * { grid-column: 1 / -1; min-width: 0; }
+  #abaSofy > #cartaoRecadosDeHoje, #abaSofy > #cartaoMemoriaSofy { grid-column: auto; }
+  #abaSofy > .portas-sofy { align-self: stretch; max-height: 360px; margin-top: 0; }
+  #abaSofy > #cartaoSofyHoje { grid-column: 1 / -1; }
+}
+
+/* ---- Arquivos ---- */
+.barra-arquivos { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.barra-arquivos .barra-acoes { margin-bottom: 0; }
+.barra-arquivos .trilha { gap: 6px; }
+.barra-arquivos .trilha button, .barra-arquivos .trilha .atual { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); font-weight: 700; }
+.barra-arquivos .trilha .atual { color: var(--texto); }
+.barra-arquivos .trilha button:hover { color: var(--texto); }
+#espacoArquivos { display: flex; flex-direction: column; gap: 8px; margin: 0; font-size: 15px; font-weight: 700; color: var(--texto-fraco); }
+#espacoArquivos:empty { display: none; }
+#espacoArquivos::after { content: ""; display: block; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--texto) var(--usado, 0%), var(--superficie2) var(--usado, 0%)); }
+
+/* Painel UX v10 (15/12/2026): Na TV, Instalar apps e Controle.
+   Porquê: Na TV tinha cartões com metade vazia e uma linha "— de —" quando o dado faltava; Instalar apps era um cartão pequeno
+   numa tela vazia; no Controle todas as teclas pesavam igual.
+   Para quê: cada porta mostra o que há dentro (Gestalt: proximidade), a loja é a primeira coisa da página (Hick: a escolha
+   principal à frente) e as teclas se agrupam por uso (Fitts: Voltar/Início grandes, perigo e energia afastados).
+   Como: só CSS + dados que a página já pedia; zero texto novo. Referências Mobbin: Plane, Expensify, Roku, Google TV. */
+.previa-chips { display: none; }
+@media (min-width: 900px) {
+  #abaNatv .linha-hub { min-height: 200px; }
+  #abaNatv .previa-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  #abaNatv .previa-chips:empty { display: none; }
+  #abaNatv .previa-chips > span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 14px; font-weight: 700; }
+}
+.cartao .lista-loja, .lista-loja { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; background: none; border: none; padding: 0; margin-bottom: 16px; }
+.lista-loja .linha-registro { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie2); }
+.lista-loja .linha-registro strong { font-family: var(--letra-titulo); font-size: 18px; }
+.lista-loja .linha-registro .quando { flex: 1; }
+.cartao .lista-loja { background: none; }
+.lista-loja .linha-registro button { align-self: stretch; min-height: 44px; margin-top: 8px; justify-content: center; text-align: center; }
+#cartaoLojaCurada .lista-loja + .aviso { margin-top: 20px; }
+#cartaoLojaCurada .form-pasta { margin-top: 4px; }
+@media (min-width: 900px) {
+  #abaControle .teclas > button:nth-child(-n+3) { min-height: 64px; font-size: 17px; font-weight: 800; }
+}
+
+/* Painel UX v11 (15/12/2026): Casa e automações, Família e Acesso remoto.
+   Porquê: campos do Home Assistant com o exemplo cortado ("Sensor da campainha (ex.: b"), dias do lembrete empilhados em
+   coluna com um vazio enorme ao lado, e a lista "Escolha o app" como texto solto no fim de uma página de 5000 px.
+   Para quê: o exemplo do campo se lê inteiro (carga cognitiva: o formato certo à vista), os dias viram uma fileira de
+   pílulas de 44 px (Fitts + proximidade) e cada app de IA vira um cartão que abre sozinho (Hick: escolher um, ver os passos).
+   Como: só CSS, zero texto novo. Referências Mobbin: Home Assistant, Plane, Linear (formulários em grade). */
+#formCasa input, #formCampainha input, #formAvisos input { flex: 1 1 280px; min-width: 0; }
+#formCasa, #formCampainha, #formAvisos { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+#formCasa button, #formCampainha button, #formAvisos button { flex: 0 0 auto; min-height: 44px; }
+#diasLembreteCasa { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+#diasLembreteCasa label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie2); font-weight: 700; cursor: pointer; }
+#diasLembreteCasa label:has(input:checked) { border-color: var(--laranja, #FF6A2B); }
+#formLembreteCasa input[type=text] { flex: 1 1 240px; }
+#iaClientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+#iaClientes details { border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie2); padding: 4px 16px; }
+#iaClientes details[open] { grid-column: 1 / -1; padding-bottom: 14px; }
+#iaClientes summary { min-height: 52px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+#formCampainha input, #formAvisos input { flex: 1 1 46%; }
+#formAvisos input { flex: 1 1 100%; }

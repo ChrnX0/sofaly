@@ -2,10 +2,13 @@
 <resources>
     <string name="cel_titulo">Dine fjernsyn</string>
     <string name="cel_mandar_para">Send til hvilket fjernsyn?</string>
+    <string name="cel_enviar_outra_tv">Send til et andet fjernsyn</string>
     <string name="cel_ler_qr">Scan fjernsynets QR-kode</string>
     <string name="cel_vazio">Intet fjernsyn endnu. Åbn Indstillinger › Hjem og fjernadgang › Fjernadgang › Log ind fra din telefon på fjernsynet, tryk derefter på knappen nedenfor og ret kameraet mod koden.</string>
     <string name="cel_pareada_segura">%1$s · sikker forbindelse</string>
+    <string name="cel_pareada_segura_curta">Parret · sikker forbindelse</string>
     <string name="cel_pareada_http">%1$s · hjemmenetværk</string>
+    <string name="cel_pareada_http_curta">Parret · hjemmenetværk</string>
     <string name="cel_na_rede">Fundet på netværket</string>
     <string name="cel_achada">%1$s · endnu ikke parret</string>
     <string name="cel_achada_explica">For en sikker forbindelse skal du scanne QR-koden én gang: på fjernsynet, Indstillinger › Hjem og fjernadgang › Fjernadgang › Log ind fra din telefon. Eller åbn den nu og log ind med PIN-koden.</string>
@@ -118,4 +121,29 @@
     <string name="cel_ip_invalido">Det er ikke en adresse på et hjemmenetværk (f.eks. 192.168.1.20).</string>
     <string name="cel_sem_seletor">Ingen app på denne telefon kan vælge filer. Installer en filhåndtering, og prøv igen.</string>
     <string name="cel_link_nao_abre">Linket kunne ikke åbnes: ingen app på denne telefon kan åbne det.</string>
+    <string name="cel_outra_tv">Anden tv eller QR-kode</string>
+    <string name="cel_qr_link_pergunta">Forbinde appen til tv\'et på %1$s?</string>
+    <string name="cel_ctrl_mais">Mere</string>
+    <string name="cel_ctrl_grupo_volume">Lydstyrke</string>
+    <string name="cel_ctrl_grupo_midia">Afspilning</string>
+    <string name="cel_ctrl_grupo_canal">Kanal</string>
+    <string name="cel_ctrl_canal_mais_fala">Næste kanal</string>
+    <string name="cel_ctrl_canal_menos_fala">Forrige kanal</string>
+    <string name="cel_ctrl_grupo_entrada">Indgang</string>
+    <string name="cel_ctrl_entrada">Skift indgang</string>
+    <string name="cel_ctrl_grupo_energia">Tænd/sluk</string>
+    <string name="cel_ctrl_ao_vivo">Direkte</string>
+    <string name="cel_ctrl_faltam">%1$d min tilbage</string>
+    <string name="cel_ctrl_pausar">Pause</string>
+    <string name="cel_ctrl_continuar">Genoptag</string>
+    <string name="cel_ctrl_anterior">Forrige</string>
+    <string name="cel_ctrl_proxima">Næste</string>
+    <string name="cel_hoje_botao">I dag på tv</string>
+    <string name="cel_hoje_continuar">Fortsæt med at se</string>
+    <string name="cel_hoje_agenda">Kalender</string>
+    <string name="cel_hoje_apps">Dine apps</string>
+    <string name="cel_hoje_dia_todo">Hele dagen</string>
+    <string name="cel_hoje_vazio">Intet for i dag endnu.</string>
+    <string name="cel_hoje_abriu">Åbnet på tv’et</string>
+    <string name="cel_hoje_nao_abriu">Tv’et kunne ikke åbne det.</string>
 </resources>

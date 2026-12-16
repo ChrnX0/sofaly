@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Připomínky v telefonu</string>
+    <string name="lpush_explica">Posílá připomínky této televize do spárovaného telefonu, i když je televize vypnutá. Ve výchozím stavu vypnuto. Z televize odcházejí jen již zašifrovaná oznámení; server je nemůže přečíst.</string>
+    <string name="lpush_celular">Spárovaný telefon</string>
+    <string name="lpush_celular_sim">ano</string>
+    <string name="lpush_celular_nao">žádný (spárujte v Oznámeních)</string>
+    <string name="lpush_agendados">Připomínky čekající v cloudu</string>
+</resources>

@@ -168,7 +168,7 @@
     <string name="qr_pronto">Fertig</string>
     <string name="qr_entrou">Das Handy hat sich im Panel angemeldet.</string>
     <string name="qr_venceu">Der Code ist abgelaufen (er gilt 2 Min.).\nDrücke „%1$s“, um einen neuen zu zeigen.</string>
-    <string name="qr_instrucoes">Richte die Handykamera auf den Code daneben. Das Handy öffnet das Panel und meldet sich an, ohne PIN.\n\nDas Handy muss im WLAN zu Hause sein. Der Code funktioniert nur einmal, noch %1$s.\nInstallieren, Deinstallieren und Wiederherstellen eines Backups fragen weiterhin nach der PIN.</string>
+    <string name="qr_instrucoes">Das Handy muss im WLAN zu Hause sein. Richte die Handykamera auf den Code daneben. Das Handy öffnet das Panel und meldet sich an, ohne PIN.\n\nDer Code funktioniert nur einmal, noch %1$s.\nInstallieren, Deinstallieren und Wiederherstellen eines Backups fragen weiterhin nach der PIN.</string>
     <string name="qr_destino">Das Handy öffnet direkt: „%1$s“.</string>
     <string name="cc_dica_conta">Tippe auf dem Handy auf „Mit Google anmelden“ und nutze %1$s (das Konto dieses Fernsehers).</string>
     <string name="cc_pin">Zuerst eine PIN</string>

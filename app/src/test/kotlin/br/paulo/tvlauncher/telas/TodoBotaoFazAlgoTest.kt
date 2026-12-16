@@ -63,6 +63,11 @@ class TodoBotaoFazAlgoTest {
             if (v is TextView) sb.append(v.text).append('|')
             if (v is android.widget.Checkable) sb.append(if (v.isChecked) "[x]" else "[ ]")
             if (v.isActivated) sb.append("A"); if (v.isSelected) sb.append("S")
+            // A chave da linha de configuração é desenhada (trilho + bolinha, não Checkable): o estado dela está no
+            // contentDescription ("<título>: ligado"). E o foco que vai para outro item também é resposta ao OK
+            // (o grupo das Configurações em duas colunas leva o foco para as linhas dele).
+            v.contentDescription?.let { sb.append('{').append(it).append('}') }
+            if (v.isFocused) sb.append("F")
             if (v is ViewGroup) for (k in 0 until v.childCount) andar(v.getChildAt(k))
         }
         andar(raiz)

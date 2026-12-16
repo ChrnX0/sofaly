@@ -2,10 +2,13 @@
 <resources>
     <string name="cel_titulo">ทีวีของคุณ</string>
     <string name="cel_mandar_para">ส่งไปที่ทีวีเครื่องไหน</string>
+    <string name="cel_enviar_outra_tv">ส่งไปทีวีเครื่องอื่น</string>
     <string name="cel_ler_qr">สแกนคิวอาร์โค้ดของทีวี</string>
     <string name="cel_vazio">ยังไม่มีทีวี บนทีวีให้เปิด การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › ลงชื่อเข้าใช้จากโทรศัพท์ จากนั้นแตะปุ่มด้านล่างแล้วหันกล้องไปที่โค้ด</string>
     <string name="cel_pareada_segura">%1$s · การเชื่อมต่อที่ปลอดภัย</string>
+    <string name="cel_pareada_segura_curta">จับคู่แล้ว · การเชื่อมต่อที่ปลอดภัย</string>
     <string name="cel_pareada_http">%1$s · เครือข่ายในบ้าน</string>
+    <string name="cel_pareada_http_curta">จับคู่แล้ว · เครือข่ายในบ้าน</string>
     <string name="cel_na_rede">พบในเครือข่าย</string>
     <string name="cel_achada">%1$s · ยังไม่ได้จับคู่</string>
     <string name="cel_achada_explica">เพื่อการเชื่อมต่อที่ปลอดภัย ให้สแกนคิวอาร์โค้ดหนึ่งครั้ง: บนทีวี การตั้งค่า › บ้านและการเข้าถึงระยะไกล › การเข้าถึงระยะไกล › ลงชื่อเข้าใช้จากโทรศัพท์ หรือเปิดตอนนี้แล้วลงชื่อเข้าใช้ด้วยรหัส PIN</string>
@@ -118,4 +121,29 @@
     <string name="cel_ip_invalido">นี่ไม่ใช่ที่อยู่เครือข่ายในบ้าน (เช่น 192.168.1.20)</string>
     <string name="cel_sem_seletor">ไม่มีแอปในโทรศัพท์เครื่องนี้ที่เลือกไฟล์ได้ ติดตั้งแอปจัดการไฟล์แล้วลองอีกครั้ง</string>
     <string name="cel_link_nao_abre">เปิดลิงก์นี้ไม่ได้: ไม่มีแอปในโทรศัพท์เครื่องนี้ที่เปิดลิงก์ได้</string>
+    <string name="cel_outra_tv">ทีวีเครื่องอื่นหรือรหัส QR</string>
+    <string name="cel_qr_link_pergunta">เชื่อมต่อแอปนี้กับทีวีที่ %1$s ไหม</string>
+    <string name="cel_ctrl_mais">เพิ่มเติม</string>
+    <string name="cel_ctrl_grupo_volume">ระดับเสียง</string>
+    <string name="cel_ctrl_grupo_midia">การเล่น</string>
+    <string name="cel_ctrl_grupo_canal">ช่อง</string>
+    <string name="cel_ctrl_canal_mais_fala">ช่องถัดไป</string>
+    <string name="cel_ctrl_canal_menos_fala">ช่องก่อนหน้า</string>
+    <string name="cel_ctrl_grupo_entrada">อินพุต</string>
+    <string name="cel_ctrl_entrada">สลับอินพุต</string>
+    <string name="cel_ctrl_grupo_energia">พลังงาน</string>
+    <string name="cel_ctrl_ao_vivo">สด</string>
+    <string name="cel_ctrl_faltam">เหลือ %1$d นาที</string>
+    <string name="cel_ctrl_pausar">หยุดชั่วคราว</string>
+    <string name="cel_ctrl_continuar">เล่นต่อ</string>
+    <string name="cel_ctrl_anterior">ก่อนหน้า</string>
+    <string name="cel_ctrl_proxima">ถัดไป</string>
+    <string name="cel_hoje_botao">วันนี้บนทีวี</string>
+    <string name="cel_hoje_continuar">ดูต่อ</string>
+    <string name="cel_hoje_agenda">กำหนดการ</string>
+    <string name="cel_hoje_apps">แอปของคุณ</string>
+    <string name="cel_hoje_dia_todo">ทั้งวัน</string>
+    <string name="cel_hoje_vazio">วันนี้ยังไม่มีอะไร</string>
+    <string name="cel_hoje_abriu">เปิดบนทีวีแล้ว</string>
+    <string name="cel_hoje_nao_abriu">ทีวีเปิดไม่ได้</string>
 </resources>

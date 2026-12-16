@@ -19,7 +19,7 @@ private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 
 /** Busca nos ajustes (elevação 12.2). Saiu da ConfigLauncherActivity na refatoração de 21/11/2026: funções de extensão; o estado continua lá. */
 
-internal fun ConfigLauncherActivity.voltarAoMenu() { (if (abaMontada == BUSCA) itemBusca else itensMenu[abaAtual])?.requestFocus() }
+internal fun ConfigLauncherActivity.voltarAoMenu() { (if (abaMontada == BUSCA) itemBusca else itemDoMenu(abaAtual))?.requestFocus() }
 
 /** "Buscar" no alto do menu: foco nele mostra a caixa e a lista "mexidos há pouco" no lugar da aba. */
 internal fun ConfigLauncherActivity.itemDaBusca(): TextView = TextView(this).apply {
@@ -31,7 +31,7 @@ internal fun ConfigLauncherActivity.itemDaBusca(): TextView = TextView(this).app
     pintarItemMenu(this, foco = false, escolhido = false)
     setOnFocusChangeListener { v, temFoco ->
         pintarItemMenu(this, foco = temFoco, escolhido = abaMontada == BUSCA)
-        if (temFoco) { ui.removeCallbacks(trocarAba); if (abaMontada != BUSCA) mostrarBusca(); mostrarDica(noMenu = true) }
+        if (temFoco) { ui.removeCallbacks(trocarAba); ui.removeCallbacks(trocarGrupo); if (abaMontada != BUSCA) mostrarBusca(); mostrarDica(noMenu = true) }
         v.animate().scaleX(if (temFoco) Estilo.ESCALA_LINHA else 1f).scaleY(if (temFoco) Estilo.ESCALA_LINHA else 1f).setDuration(Estilo.FOCO_MS).start()
     }
     setOnClickListener { if (abaMontada != BUSCA) mostrarBusca(); campoBusca?.requestFocus() }
@@ -46,7 +46,9 @@ internal fun ConfigLauncherActivity.itemDaBusca(): TextView = TextView(this).app
  */
 internal fun ConfigLauncherActivity.mostrarBusca(termo: String? = null) {
     abaMontada = BUSCA
+    grupoMontado = null
     itensMenu.forEachIndexed { j, t -> pintarItemMenu(t, foco = t.hasFocus(), escolhido = false) }
+    if (modoGrupos) pintarGrupos()
     conteudo.removeAllViews()
     rolagem.scrollTo(0, 0)
     conteudo.addView(Estilo.texto(this, Estilo.Papel.TITULO, getString(R.string.elv_aj_buscar)).apply { textSize = 24f; setPaddingRelative(dp(8), dp(4), 0, 0) })
@@ -165,6 +167,18 @@ fun ConfigLauncherActivity.palavrasDaBuscaTabela(): List<Pair<String, String>> {
 
 /** Abre a aba [aba] e põe o foco na linha [titulo] (rolando até ela). */
 internal fun ConfigLauncherActivity.irPara(aba: Int, titulo: String) {
+    if (modoGrupos) {   // modo dos grupos: abre o grupo da linha e põe o foco nela
+        grupoAtual = grupoDoTituloNaTela()[titulo] ?: grupoPadraoDaAba(aba)
+        ui.removeCallbacks(trocarAba); ui.removeCallbacks(trocarGrupo)
+        itemDoMenu(aba)?.requestFocus()
+        ui.removeCallbacks(trocarGrupo)
+        mostrarGrupo(grupoAtual)
+        pintarGrupos()
+        itemBusca?.let { pintarItemMenu(it, foco = false, escolhido = false) }
+        alvoAdiado = null
+        conteudo.post { focarLinhaDaBusca(focaveis(conteudo).firstOrNull { temTexto(it, titulo) } ?: primeiroFocavel(conteudo)) }
+        return
+    }
     abasAbertas += aba   // achado pela busca: a aba inteira, mesmo no modo Simples (a linha pode estar no "Mais ajustes")
     abaAtual = aba
     // O foco sai da linha da busca ANTES de a busca sumir (23/11/2026, achado na Sala): ao apagar o conteúdo, o Android

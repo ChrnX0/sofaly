@@ -3,10 +3,13 @@
 <resources>
     <string name="cel_titulo">TV Anda</string>
     <string name="cel_mandar_para">Kirim ke TV mana?</string>
+    <string name="cel_enviar_outra_tv">Kirim ke TV lain</string>
     <string name="cel_ler_qr">Pindai kode QR di TV</string>
     <string name="cel_vazio">Belum ada TV. Di TV, buka Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Masuk dari ponsel, lalu ketuk tombol di bawah dan arahkan kamera ke kode.</string>
     <string name="cel_pareada_segura">%1$s · koneksi aman</string>
+    <string name="cel_pareada_segura_curta">Terhubung · koneksi aman</string>
     <string name="cel_pareada_http">%1$s · jaringan rumah</string>
+    <string name="cel_pareada_http_curta">Terhubung · jaringan rumah</string>
     <string name="cel_na_rede">Ditemukan di jaringan</string>
     <string name="cel_achada">%1$s · belum dipasangkan</string>
     <string name="cel_achada_explica">Untuk koneksi aman, pindai kode QR sekali: di TV, Setelan › Rumah dan akses jarak jauh › Akses jarak jauh › Masuk dari ponsel. Atau buka sekarang dan masuk dengan PIN.</string>
@@ -120,4 +123,29 @@
     <string name="cel_ip_invalido">Itu bukan alamat jaringan rumah (contoh: 192.168.1.20).</string>
     <string name="cel_sem_seletor">Tidak ada aplikasi di ponsel ini yang bisa memilih berkas. Pasang pengelola berkas lalu coba lagi.</string>
     <string name="cel_link_nao_abre">Tautan tidak bisa dibuka: tidak ada aplikasi di ponsel ini yang bisa membukanya.</string>
+    <string name="cel_outra_tv">TV lain atau kode QR</string>
+    <string name="cel_qr_link_pergunta">Hubungkan aplikasi ini ke TV di %1$s?</string>
+    <string name="cel_ctrl_mais">Lainnya</string>
+    <string name="cel_ctrl_grupo_volume">Volume</string>
+    <string name="cel_ctrl_grupo_midia">Pemutaran</string>
+    <string name="cel_ctrl_grupo_canal">Saluran</string>
+    <string name="cel_ctrl_canal_mais_fala">Saluran berikutnya</string>
+    <string name="cel_ctrl_canal_menos_fala">Saluran sebelumnya</string>
+    <string name="cel_ctrl_grupo_entrada">Input</string>
+    <string name="cel_ctrl_entrada">Ganti input</string>
+    <string name="cel_ctrl_grupo_energia">Daya</string>
+    <string name="cel_ctrl_ao_vivo">Langsung</string>
+    <string name="cel_ctrl_faltam">Sisa %1$d mnt</string>
+    <string name="cel_ctrl_pausar">Jeda</string>
+    <string name="cel_ctrl_continuar">Lanjutkan</string>
+    <string name="cel_ctrl_anterior">Sebelumnya</string>
+    <string name="cel_ctrl_proxima">Berikutnya</string>
+    <string name="cel_hoje_botao">Hari ini di TV</string>
+    <string name="cel_hoje_continuar">Lanjutkan menonton</string>
+    <string name="cel_hoje_agenda">Jadwal</string>
+    <string name="cel_hoje_apps">Aplikasi Anda</string>
+    <string name="cel_hoje_dia_todo">Sepanjang hari</string>
+    <string name="cel_hoje_vazio">Belum ada apa-apa hari ini.</string>
+    <string name="cel_hoje_abriu">Dibuka di TV</string>
+    <string name="cel_hoje_nao_abriu">TV tidak dapat membukanya.</string>
 </resources>

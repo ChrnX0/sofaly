@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Reminders on your phone</string>
+    <string name="lpush_explica">Sends this TV\'s reminders to the phone you paired, even when the TV is off. Off by default. Only already-encrypted notices leave the TV; the server cannot read them.</string>
+    <string name="lpush_celular">Paired phone</string>
+    <string name="lpush_celular_sim">yes</string>
+    <string name="lpush_celular_nao">none (pair one in Notices)</string>
+    <string name="lpush_agendados">Reminders waiting in the cloud</string>
+</resources>

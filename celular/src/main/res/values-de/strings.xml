@@ -3,10 +3,13 @@
 <resources>
     <string name="cel_titulo">Deine Fernseher</string>
     <string name="cel_mandar_para">An welchen Fernseher senden?</string>
+    <string name="cel_enviar_outra_tv">An anderen Fernseher senden</string>
     <string name="cel_ler_qr">QR-Code des Fernsehers lesen</string>
     <string name="cel_vazio">Noch kein Fernseher. Öffne auf dem Fernseher Einstellungen › Zuhause und Fernzugriff › Fernzugriff › Mit dem Handy anmelden, tippe dann unten auf die Schaltfläche und richte die Kamera auf den Code.</string>
     <string name="cel_pareada_segura">%1$s · sichere Verbindung</string>
+    <string name="cel_pareada_segura_curta">Gekoppelt · sichere Verbindung</string>
     <string name="cel_pareada_http">%1$s · Heimnetz</string>
+    <string name="cel_pareada_http_curta">Gekoppelt · Heimnetz</string>
     <string name="cel_na_rede">Im Netzwerk gefunden</string>
     <string name="cel_achada">%1$s · noch nicht gekoppelt</string>
     <string name="cel_achada_explica">Für eine sichere Verbindung den QR-Code einmal lesen: auf dem Fernseher Einstellungen › Zuhause und Fernzugriff › Fernzugriff › Mit dem Handy anmelden. Oder jetzt öffnen und mit der PIN anmelden.</string>
@@ -120,4 +123,29 @@
     <string name="cel_ip_invalido">Das ist keine Adresse eines Heimnetzwerks (zum Beispiel 192.168.1.20).</string>
     <string name="cel_sem_seletor">Keine App auf diesem Telefon kann Dateien auswählen. Installieren Sie einen Dateimanager und versuchen Sie es erneut.</string>
     <string name="cel_link_nao_abre">Der Link konnte nicht geöffnet werden: Keine App auf diesem Telefon kann ihn öffnen.</string>
+    <string name="cel_outra_tv">Anderer Fernseher oder QR-Code</string>
+    <string name="cel_qr_link_pergunta">App mit dem Fernseher unter %1$s verbinden?</string>
+    <string name="cel_ctrl_mais">Mehr</string>
+    <string name="cel_ctrl_grupo_volume">Lautstärke</string>
+    <string name="cel_ctrl_grupo_midia">Wiedergabe</string>
+    <string name="cel_ctrl_grupo_canal">Sender</string>
+    <string name="cel_ctrl_canal_mais_fala">Nächster Sender</string>
+    <string name="cel_ctrl_canal_menos_fala">Vorheriger Sender</string>
+    <string name="cel_ctrl_grupo_entrada">Eingang</string>
+    <string name="cel_ctrl_entrada">Eingang wechseln</string>
+    <string name="cel_ctrl_grupo_energia">Ein/Aus</string>
+    <string name="cel_ctrl_ao_vivo">Live</string>
+    <string name="cel_ctrl_faltam">Noch %1$d Min.</string>
+    <string name="cel_ctrl_pausar">Pause</string>
+    <string name="cel_ctrl_continuar">Fortsetzen</string>
+    <string name="cel_ctrl_anterior">Zurück</string>
+    <string name="cel_ctrl_proxima">Weiter</string>
+    <string name="cel_hoje_botao">Heute im TV</string>
+    <string name="cel_hoje_continuar">Weiterschauen</string>
+    <string name="cel_hoje_agenda">Termine</string>
+    <string name="cel_hoje_apps">Deine Apps</string>
+    <string name="cel_hoje_dia_todo">Ganztägig</string>
+    <string name="cel_hoje_vazio">Heute noch nichts.</string>
+    <string name="cel_hoje_abriu">Auf dem TV geöffnet</string>
+    <string name="cel_hoje_nao_abriu">Der TV konnte es nicht öffnen.</string>
 </resources>

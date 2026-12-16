@@ -2,10 +2,13 @@
 <resources>
     <string name="cel_titulo">Dina tv-apparater</string>
     <string name="cel_mandar_para">Skicka till vilken tv?</string>
+    <string name="cel_enviar_outra_tv">Skicka till en annan tv</string>
     <string name="cel_ler_qr">Läs tv:ns QR-kod</string>
     <string name="cel_vazio">Ingen tv än. Öppna Inställningar › Hem och fjärråtkomst › Fjärråtkomst › Logga in från telefonen på tv:n, tryck sedan på knappen nedan och rikta kameran mot koden.</string>
     <string name="cel_pareada_segura">%1$s · säker anslutning</string>
+    <string name="cel_pareada_segura_curta">Parkopplad · säker anslutning</string>
     <string name="cel_pareada_http">%1$s · hemmanätverk</string>
+    <string name="cel_pareada_http_curta">Parkopplad · hemmanätverk</string>
     <string name="cel_na_rede">Hittad på nätverket</string>
     <string name="cel_achada">%1$s · inte ihopparad än</string>
     <string name="cel_achada_explica">För en säker anslutning läser du QR-koden en gång: på tv:n, Inställningar › Hem och fjärråtkomst › Fjärråtkomst › Logga in från telefonen. Eller öppna den nu och logga in med PIN-koden.</string>
@@ -118,4 +121,29 @@
     <string name="cel_ip_invalido">Det är inte en adress i ett hemnätverk (till exempel 192.168.1.20).</string>
     <string name="cel_sem_seletor">Ingen app på den här telefonen kan välja filer. Installera en filhanterare och försök igen.</string>
     <string name="cel_link_nao_abre">Det gick inte att öppna länken: ingen app på den här telefonen kan öppna den.</string>
+    <string name="cel_outra_tv">Annan tv eller QR-kod</string>
+    <string name="cel_qr_link_pergunta">Ansluta appen till tv:n på %1$s?</string>
+    <string name="cel_ctrl_mais">Mer</string>
+    <string name="cel_ctrl_grupo_volume">Volym</string>
+    <string name="cel_ctrl_grupo_midia">Uppspelning</string>
+    <string name="cel_ctrl_grupo_canal">Kanal</string>
+    <string name="cel_ctrl_canal_mais_fala">Nästa kanal</string>
+    <string name="cel_ctrl_canal_menos_fala">Föregående kanal</string>
+    <string name="cel_ctrl_grupo_entrada">Ingång</string>
+    <string name="cel_ctrl_entrada">Byt ingång</string>
+    <string name="cel_ctrl_grupo_energia">Av/på</string>
+    <string name="cel_ctrl_ao_vivo">Live</string>
+    <string name="cel_ctrl_faltam">%1$d min kvar</string>
+    <string name="cel_ctrl_pausar">Pausa</string>
+    <string name="cel_ctrl_continuar">Fortsätt</string>
+    <string name="cel_ctrl_anterior">Föregående</string>
+    <string name="cel_ctrl_proxima">Nästa</string>
+    <string name="cel_hoje_botao">I dag på tv</string>
+    <string name="cel_hoje_continuar">Fortsätt titta</string>
+    <string name="cel_hoje_agenda">Kalender</string>
+    <string name="cel_hoje_apps">Dina appar</string>
+    <string name="cel_hoje_dia_todo">Hela dagen</string>
+    <string name="cel_hoje_vazio">Inget för i dag ännu.</string>
+    <string name="cel_hoje_abriu">Öppnat på tv:n</string>
+    <string name="cel_hoje_nao_abriu">Tv:n kunde inte öppna det.</string>
 </resources>

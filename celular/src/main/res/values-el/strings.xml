@@ -2,10 +2,13 @@
 <resources>
     <string name="cel_titulo">Οι τηλεοράσεις σου</string>
     <string name="cel_mandar_para">Αποστολή σε ποια τηλεόραση;</string>
+    <string name="cel_enviar_outra_tv">Αποστολή σε άλλη τηλεόραση</string>
     <string name="cel_ler_qr">Σάρωση του QR code της τηλεόρασης</string>
     <string name="cel_vazio">Καμία τηλεόραση ακόμα. Στην τηλεόραση άνοιξε Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Σύνδεση από το κινητό, μετά πάτα το κουμπί παρακάτω και στόχευσε την κάμερα στον κωδικό.</string>
     <string name="cel_pareada_segura">%1$s · ασφαλής σύνδεση</string>
+    <string name="cel_pareada_segura_curta">Αντιστοιχισμένη · ασφαλής σύνδεση</string>
     <string name="cel_pareada_http">%1$s · οικιακό δίκτυο</string>
+    <string name="cel_pareada_http_curta">Αντιστοιχισμένη · οικιακό δίκτυο</string>
     <string name="cel_na_rede">Βρέθηκε στο δίκτυο</string>
     <string name="cel_achada">%1$s · δεν έχει συζευχθεί ακόμα</string>
     <string name="cel_achada_explica">Για ασφαλή σύνδεση, σάρωσε το QR code μία φορά: στην τηλεόραση, Ρυθμίσεις › Σπίτι και απομακρυσμένη πρόσβαση › Απομακρυσμένη πρόσβαση › Σύνδεση από το κινητό. Ή άνοιξέ την τώρα και συνδέσου με το PIN.</string>
@@ -118,4 +121,29 @@
     <string name="cel_ip_invalido">Αυτή δεν είναι διεύθυνση οικιακού δικτύου (π.χ. 192.168.1.20).</string>
     <string name="cel_sem_seletor">Καμία εφαρμογή σε αυτό το τηλέφωνο δεν μπορεί να επιλέξει αρχεία. Εγκαταστήστε έναν διαχειριστή αρχείων και δοκιμάστε ξανά.</string>
     <string name="cel_link_nao_abre">Δεν ήταν δυνατό το άνοιγμα του συνδέσμου: καμία εφαρμογή σε αυτό το τηλέφωνο δεν μπορεί να τον ανοίξει.</string>
+    <string name="cel_outra_tv">Άλλη τηλεόραση ή κωδικός QR</string>
+    <string name="cel_qr_link_pergunta">Σύνδεση της εφαρμογής με την τηλεόραση στη διεύθυνση %1$s;</string>
+    <string name="cel_ctrl_mais">Περισσότερα</string>
+    <string name="cel_ctrl_grupo_volume">Ένταση</string>
+    <string name="cel_ctrl_grupo_midia">Αναπαραγωγή</string>
+    <string name="cel_ctrl_grupo_canal">Κανάλι</string>
+    <string name="cel_ctrl_canal_mais_fala">Επόμενο κανάλι</string>
+    <string name="cel_ctrl_canal_menos_fala">Προηγούμενο κανάλι</string>
+    <string name="cel_ctrl_grupo_entrada">Είσοδος</string>
+    <string name="cel_ctrl_entrada">Αλλαγή εισόδου</string>
+    <string name="cel_ctrl_grupo_energia">Τροφοδοσία</string>
+    <string name="cel_ctrl_ao_vivo">Ζωντανά</string>
+    <string name="cel_ctrl_faltam">Απομένουν %1$d λεπ.</string>
+    <string name="cel_ctrl_pausar">Παύση</string>
+    <string name="cel_ctrl_continuar">Συνέχεια</string>
+    <string name="cel_ctrl_anterior">Προηγούμενο</string>
+    <string name="cel_ctrl_proxima">Επόμενο</string>
+    <string name="cel_hoje_botao">Σήμερα στην TV</string>
+    <string name="cel_hoje_continuar">Συνέχεια παρακολούθησης</string>
+    <string name="cel_hoje_agenda">Ημερολόγιο</string>
+    <string name="cel_hoje_apps">Οι εφαρμογές σου</string>
+    <string name="cel_hoje_dia_todo">Όλη μέρα</string>
+    <string name="cel_hoje_vazio">Τίποτα για σήμερα ακόμα.</string>
+    <string name="cel_hoje_abriu">Άνοιξε στην TV</string>
+    <string name="cel_hoje_nao_abriu">Η TV δεν μπόρεσε να το ανοίξει.</string>
 </resources>

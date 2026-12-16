@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">手机提醒</string>
+    <string name="lpush_explica">即使电视已关闭，也会把这台电视的提醒发送到已配对的手机。默认关闭。离开电视的只有已加密的通知，服务器无法读取。</string>
+    <string name="lpush_celular">已配对的手机</string>
+    <string name="lpush_celular_sim">是</string>
+    <string name="lpush_celular_nao">无（请在通知中配对）</string>
+    <string name="lpush_agendados">云端待发送的提醒</string>
+</resources>

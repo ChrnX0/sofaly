@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.settings
 
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.ConfigLauncherActivity
+import br.paulo.tvlauncher.ConfigLauncherActivity.Companion.BUSCA
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.Rtl
@@ -34,7 +35,8 @@ internal fun ConfigLauncherActivity.ehAncestral(pai: View, filho: View): Boolean
 
 internal fun ConfigLauncherActivity.entrarNoConteudo() {
     ui.removeCallbacks(trocarAba)
-    if (abaMontada != abaAtual) mostrarAba(abaAtual)
+    if (modoGrupos) { ui.removeCallbacks(trocarGrupo); if (grupoMontado != grupoAtual || abaMontada == BUSCA) mostrarGrupo(grupoAtual) }
+    else if (abaMontada != abaAtual) mostrarAba(abaAtual)
     primeiroFocavel(conteudo)?.requestFocus()
 }
 

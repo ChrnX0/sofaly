@@ -70,9 +70,14 @@ class BuscaHojeNaTvTest {
         return t.also { a.finish() }
     }
 
-    @Test fun desligadaDeFabricaNaoMostra() {
+    @Test fun ligadaDeFabrica() {
         prepara()
-        assertFalse(Extras.ligado(app, Extras.Chave.HOJE_NA_TV))
+        assertTrue(Extras.ligado(app, Extras.Chave.HOJE_NA_TV))
+    }
+
+    @Test fun desligadaNaoMostra() {
+        prepara()
+        Extras.prefs(app).edit().putBoolean(Extras.Chave.HOJE_NA_TV.name, false).commit()
         val t = telaVazia()
         assertFalse(t.toString(), t.contains(app.getString(R.string.bu_hoje_tv)))
         assertFalse(t.toString(), t.any { it.contains("Clássico da Rodada") })

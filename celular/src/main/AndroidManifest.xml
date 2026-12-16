@@ -25,6 +25,13 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- QR da TV lido pela câmera comum (caça 15/12/2026): o link http://<ip>:8080/#qr=... oferece abrir aqui. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" android:port="8080" android:host="*" android:pathPrefix="/" />
+            </intent-filter>
             <!-- "Compartilhar" do Android: link ou texto vai para a TV (o painel pergunta antes de mandar). -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

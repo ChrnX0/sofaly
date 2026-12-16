@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">फ़ोन पर रिमाइंडर</string>
+    <string name="lpush_explica">इस टीवी के रिमाइंडर आपके जोड़े गए फ़ोन पर भेजता है, टीवी बंद होने पर भी। डिफ़ॉल्ट रूप से बंद। टीवी से केवल पहले से एन्क्रिप्टेड सूचनाएँ निकलती हैं; सर्वर उन्हें पढ़ नहीं सकता।</string>
+    <string name="lpush_celular">जुड़ा हुआ फ़ोन</string>
+    <string name="lpush_celular_sim">हाँ</string>
+    <string name="lpush_celular_nao">कोई नहीं (सूचनाओं में जोड़ें)</string>
+    <string name="lpush_agendados">क्लाउड में प्रतीक्षा कर रहे रिमाइंडर</string>
+</resources>

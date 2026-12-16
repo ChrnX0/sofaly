@@ -74,6 +74,24 @@ class AuditoriaPlayerTest {
         } finally { dir.deleteRecursively() }
     }
 
+    /** No pen drive a troca por cima mantinha a data do arquivo velho (15/12/2026): quem grava carimba a data de agora. */
+    @Test fun gravarAtomicoCarimbaADataDeAgora() {
+        org.junit.Assume.assumeFalse("só no Linux/Android", System.getProperty("os.name").startsWith("Windows"))
+        val dir = Files.createTempDirectory("cache").toFile()
+        try {
+            val arq = File(dir, "x.canais.json")
+            arq.writeText("antigo"); arq.setLastModified(1_700_000_000_000L)
+            val antes = System.currentTimeMillis()
+            PlayerCarga.gravarAtomico(arq, "novo")
+            val data = arq.lastModified()
+            assertTrue("data nova: $data", data >= antes - 2000 && data <= System.currentTimeMillis())
+            assertEquals("segundo par (resolução do FAT)", 0L, data % 2000)
+            PlayerCarga.gravarAtomicoEscrevendo(arq) { it.write("outro") }
+            assertEquals("outro", arq.readText())
+            assertEquals(0L, arq.lastModified() % 2000)
+        } finally { dir.deleteRecursively() }
+    }
+
     // ---------------------------------------------------------------- player-3: XML com defeito no meio
 
     @Test fun guiaComEComercialSoltoNaoSePerde() {

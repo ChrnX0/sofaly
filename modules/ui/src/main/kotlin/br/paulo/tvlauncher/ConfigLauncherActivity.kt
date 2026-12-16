@@ -38,6 +38,11 @@ import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.PinNaTela
 import br.paulo.tvlauncher.family.UsoLocal
 import br.paulo.tvlauncher.family.UsoTv
+import br.paulo.tvlauncher.settings.Grupo
+import br.paulo.tvlauncher.settings.grupoPadraoDaAba
+import br.paulo.tvlauncher.settings.itemDoMenu
+import br.paulo.tvlauncher.settings.mostrarGrupo
+import br.paulo.tvlauncher.settings.pintarGrupos
 import br.paulo.tvlauncher.home.WrapRow
 import br.paulo.tvlauncher.settings.linhasAoLigar
 import br.paulo.tvlauncher.mcp.McpServidor
@@ -130,6 +135,7 @@ class ConfigLauncherActivity : Activity() {
         private const val ESTADO_LINHA = "linha_foco"
         private const val ESTADO_LINHA_NOME = "linha_foco_nome"
         private const val ESTADO_GRADE = "na_grade"
+        private const val ESTADO_GRUPO = "grupo"
         internal const val TAG = "TvLauncher.Config"
         /** [abaMontada] quando o conteúdo mostra a busca nos ajustes (12.2), não uma aba. */
         internal const val BUSCA = -2
@@ -185,14 +191,35 @@ class ConfigLauncherActivity : Activity() {
     }
     /** Jeito GUIADO (ScreenStyle.GUIDED, 26/11/2026, molde do Projectivy): explicação à esquerda, lista estreita à direita. */
     internal var guiado = false
+    /** O visual das linhas no GUIADO (valor embaixo do nome, ▾, foco em pílula). Nas duas colunas o layout deixa de ser
+     *  o guiado (a coluna da esquerda é dos grupos), mas as linhas continuam com a cara que a pessoa já conhece. */
+    internal var linhaGuiada = false
     internal var guia: br.paulo.tvlauncher.settings.GuidedPane? = null
     /** O que segura o menu das abas (no painel, uma fileira em cima que some quando a porta tem uma aba só). */
     internal lateinit var caixaMenu: View
     private var naGradeAoAbrir = false
+    // Duas colunas (Paulo 15/12/2026, settings/GroupsMenu.kt): à esquerda a busca e os 11 grupos, à direita as linhas do
+    // grupo. Fora do painel ao lado e dos usos Simples/Para quem cuida (que seguem com as portas e abas).
+    var modoGrupos = false
+    internal var grupoAtual = Grupo.TELA_INICIAL
+    internal var grupoMontado: Grupo? = null
+    val itensGrupo = LinkedHashMap<Grupo, TextView>()
+    internal var montandoGrupo = false
+    internal var mapaTitulos: Map<String, Grupo>? = null
+    internal var abasPorGrupo: Map<Grupo, Set<Int>>? = null
+    internal val gruposDasSecoes = HashMap<String, Grupo>()   // "aba|seção" -> grupo, para as pílulas "Conversa com"
+    internal var cartoesAbertos = false
+    internal val trocarGrupo = Runnable { mostrarGrupo(grupoAtual) }
+    /** Mostra o grupo [g] à direita, como o foco no item dele faz (os testes de tela usam para chegar a um grupo). */
+    fun abrirGrupo(g: Grupo) { grupoAtual = g; mostrarGrupo(g); pintarGrupos() }
     var abaMontada = -1   // qual aba está desenhada no conteúdo agora
     // Elevação 12.2: busca nos ajustes. [indexando] = a aba sendo montada só para o índice (-1 = montagem de verdade).
     internal var indexando = -1
     internal var indice: List<BuscaAjustes.Entrada>? = null
+    /** O que a limpeza de apps leu fora da thread da tela (dadosDaLimpeza), para o índice não ler de novo nela. */
+    internal var limpezaLida: br.paulo.tvlauncher.settings.DadosLimpeza? = null
+    /** O índice foi montado sem as linhas da limpeza (ainda não lidas): refazer na próxima busca. */
+    internal var indiceSemLimpeza = false
     /**
      * A linha que a busca pediu ([irPara]) e que ainda não estava na aba: as linhas da limpeza (aba Avançado) chegam do
      * fundo depois da montagem, e quem chega procura o alvo aqui (revisão da caça 03/12/2026).
@@ -223,7 +250,13 @@ class ConfigLauncherActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         guiado = br.paulo.tvlauncher.home.ScreenStyle.guided(this)
+        linhaGuiada = guiado
         janelaPainel = SidePanel.janela(this, br.paulo.tvlauncher.home.ScreenStyle.panel(this))
+        // "B + duas colunas" (Paulo, 15/12/2026): no uso Completo, fora do painel estreito ao lado da HOME, os 11 grupos
+        // ficam fixos à esquerda e as linhas do grupo à direita, também no GUIADO (o padrão). Antes o guiado contava como
+        // painel e a lista de grupos nunca aparecia na Sala: ao entrar num grupo só sobrava a explicação à esquerda.
+        modoGrupos = !janelaPainel && UsoTv.atual(this) == UsoTv.COMPLETO
+        if (modoGrupos) guiado = false
         // O GUIADO usa a mesma lista estreita do painel (abas numa fileira em cima, ◀▶ mudam o valor), em tela cheia.
         painel = janelaPainel || guiado
         // Elevação 2.11: toda mudança feita aqui vira um passo com "Desfazer" por 10 s (Desfazer.kt).
@@ -232,6 +265,12 @@ class ConfigLauncherActivity : Activity() {
         linhaSalva = savedInstanceState?.getInt(ESTADO_LINHA, -1) ?: -1
         nomeLinhaSalva = savedInstanceState?.getString(ESTADO_LINHA_NOME)
         naGradeAoAbrir = savedInstanceState?.getBoolean(ESTADO_GRADE) ?: (!intent.hasExtra(EXTRA_ABA) && !intent.hasExtra(EXTRA_BUSCA))
+        if (modoGrupos) {
+            naGradeAoAbrir = false
+            grupoAtual = savedInstanceState?.getString(ESTADO_GRUPO)
+                ?.let { n -> Grupo.entries.firstOrNull { it.name == n } }
+                ?: grupoPadraoDaAba(abaAtual)
+        }
         if (savedInstanceState == null) buscaPedida = intent.getStringExtra(EXTRA_BUSCA)?.trim()?.takeIf { it.isNotEmpty() }
         // Modo hóspede (degrau 2): as Configurações só abrem com o PIN (o hóspede não desliga a limpeza nem mexe na TV).
         // "liberado" vem do estado salvo só quando a tela foi recriada com o PIN já certo (controle/teclado ligado, giro);
@@ -257,7 +296,7 @@ class ConfigLauncherActivity : Activity() {
     private var nomeLinhaSalva: String? = null
 
     /** O 1º texto visível dentro de [v] (o título de uma linha, o texto de uma pílula). */
-    private fun primeiroTexto(v: View): String? {
+    internal fun primeiroTexto(v: View): String? {
         if (v.visibility != View.VISIBLE) return null
         if (v is TextView) return v.text?.toString()?.takeIf { it.isNotBlank() }
         if (v is ViewGroup) for (k in 0 until v.childCount) primeiroTexto(v.getChildAt(k))?.let { return it }
@@ -293,6 +332,17 @@ class ConfigLauncherActivity : Activity() {
         // (a 1ª aba da porta), e o ouvinte do item trocava abaAtual para ela. Aberta na aba 5 mostrava a Casa; na 7, o
         // Sistema (fotos com dados, 28/11/2026). Aqui a aba pedida volta, se o foco inicial a trocou.
         val pedida = abaAtual
+        if (modoGrupos) {
+            val item = itemDoMenu(pedida) ?: return
+            item.post {
+                val todas = focaveis(conteudo)
+                val alvo = nomeLinha?.let { n -> todas.firstOrNull { primeiroTexto(it) == n } }
+                    ?: if (linha >= 0) todas.getOrNull(linha) else null
+                (alvo ?: item).requestFocus()
+                pintarGrupos()
+            }
+            return
+        }
         itensMenu[pedida].post {
             if (abaAtual != pedida) { ui.removeCallbacks(trocarAba); abaAtual = pedida; mostrarAba(pedida); mostrarAbasDoUso() }
             // Pelo título primeiro (item 594 do checklist, 03/12/2026: ligar o alto contraste caía em "Tema" ou "Ilha nos
@@ -315,6 +365,7 @@ class ConfigLauncherActivity : Activity() {
         }
         estado.putBoolean(ESTADO_LIBERADO, liberadoHospede)
         if (::grade.isInitialized) estado.putBoolean(ESTADO_GRADE, naGrade)
+        if (modoGrupos) estado.putString(ESTADO_GRUPO, grupoAtual.name)
     }
 
     private var saindo = false
@@ -418,6 +469,7 @@ class ConfigLauncherActivity : Activity() {
     internal val trocarAba = Runnable { mostrarAba(abaAtual) }
 
     internal fun mostrarAba(i: Int) {
+        if (modoGrupos && indexando < 0 && !montandoGrupo) { mostrarGrupo(grupoAtual); return }
         abaMontada = i
         conteudo.removeAllViews()
         rolagem.scrollTo(0, 0)
@@ -435,7 +487,12 @@ class ConfigLauncherActivity : Activity() {
         // Modo Simples (23/11/2026): até 8 linhas e "Mais ajustes"; sem índice nem "Conversa com", que são para quem explora.
         if (UsoTv.atual(this) == UsoTv.SIMPLES) recolherNoSimples(i, inicio)
         else { montarConversas(i); if (!painel) montarIndice() }   // no painel estreito o índice em pílulas não cabe
-        // Ajuda por QR (degrau 2): no fim de cada aba, o assunto do manual dela, com o QR para ler no celular.
+        linhaAjudaDaAba(i)
+        if (painel && indexando < 0 && !recarregando) SidePanel.escalonar(this, conteudo)
+    }
+
+    /** Ajuda por QR (degrau 2): no fim de cada aba (e de cada grupo), o assunto do manual dela, com o QR para ler no celular. */
+    internal fun linhaAjudaDaAba(i: Int) {
         AjudaQr.topicoDaAba(i, BuildConfig.PLAY)?.let { id ->
             val n = Manual.topicos(BuildConfig.PLAY).indexOf(id)
             if (n >= 0) conteudo.addView(linha(getString(R.string.ajq_linha), getString(R.string.ajq_linha_det,
@@ -443,7 +500,6 @@ class ConfigLauncherActivity : Activity() {
                 startActivity(Intent(this, AjudaActivity::class.java).putExtra(AjudaActivity.EXTRA_TOPICO, n))
             }, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(16); bottomMargin = dp(8) })
         }
-        if (painel && indexando < 0 && !recarregando) SidePanel.escalonar(this, conteudo)
     }
 
     /** Redesenho no lugar (uma opção mudou): as linhas não entram de novo uma a uma, só na troca de aba. */
@@ -459,7 +515,7 @@ class ConfigLauncherActivity : Activity() {
         val focado = conteudo.findFocus()
         val indice = antes.indexOfFirst { it === focado || (focado != null && ehAncestral(it, focado)) }
         val tinhaFocoNoConteudo = focado != null
-        if (tinhaFocoNoConteudo) itensMenu[abaAtual].requestFocus()
+        if (tinhaFocoNoConteudo) itemDoMenu(abaAtual)?.requestFocus()
         recarregando = true
         try { mostrarAba(abaAtual) } finally { recarregando = false }
         if (tinhaFocoNoConteudo) conteudo.post {
@@ -491,6 +547,7 @@ class ConfigLauncherActivity : Activity() {
             when (Rtl.tecla(e.keyCode, window.decorView)) {   // 16.8: no árabe o menu fica à direita
                 KeyEvent.KEYCODE_DPAD_LEFT -> if (noConteudo && foco !is android.widget.EditText && !irmaNaLinha(foco!!, e.keyCode)) { voltarAoMenu(); return true }
                 KeyEvent.KEYCODE_BACK -> if (noConteudo) { engoliuVoltar = true; voltarAoMenu(); return true }
+                    else if (noMenu && modoGrupos) { engoliuVoltar = true; finish(); return true }   // sem portas: do menu, sai
                     else if (noMenu) { engoliuVoltar = true; mostrarPortas(); return true }   // do menu, volta às seis portas
                 KeyEvent.KEYCODE_DPAD_RIGHT -> if (noMenu) {
                     if (foco === itemBusca) { if (abaMontada != BUSCA) mostrarBusca(); campoBusca?.requestFocus() } else entrarNoConteudo()
@@ -657,7 +714,7 @@ class ConfigLauncherActivity : Activity() {
     internal fun vidro(focado: Boolean): android.graphics.drawable.Drawable? = when {
         // Guiado (molde do Projectivy): sem fio entre as linhas; foco = pílula clara de ponta a ponta, sem borda.
         // Padrão único (Paulo, 26/11/2026: "sem exceção"): o foco é a caixa clara com a borda creme de todas as telas.
-        guiado -> if (focado) Estilo.fundoFocado(this, Estilo.RAIO) else null
+        linhaGuiada -> if (focado) Estilo.fundoFocado(this, Estilo.RAIO) else null
         focado -> Estilo.fundoFocado(this, Estilo.RAIO, Estilo.fioBaixo(this))
         else -> Estilo.fioBaixo(this)
     }

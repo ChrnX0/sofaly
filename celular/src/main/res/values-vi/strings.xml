@@ -2,10 +2,13 @@
 <resources>
     <string name="cel_titulo">Các TV của bạn</string>
     <string name="cel_mandar_para">Gửi tới TV nào?</string>
+    <string name="cel_enviar_outra_tv">Gửi tới TV khác</string>
     <string name="cel_ler_qr">Quét mã QR của TV</string>
     <string name="cel_vazio">Chưa có TV nào. Trên TV, hãy mở Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Đăng nhập từ điện thoại, rồi chạm nút bên dưới và hướng camera vào mã.</string>
     <string name="cel_pareada_segura">%1$s · kết nối bảo mật</string>
+    <string name="cel_pareada_segura_curta">Đã ghép nối · kết nối bảo mật</string>
     <string name="cel_pareada_http">%1$s · mạng gia đình</string>
+    <string name="cel_pareada_http_curta">Đã ghép nối · mạng gia đình</string>
     <string name="cel_na_rede">Tìm thấy trong mạng</string>
     <string name="cel_achada">%1$s · chưa ghép nối</string>
     <string name="cel_achada_explica">Để có kết nối bảo mật, hãy quét mã QR một lần: trên TV, Cài đặt › Nhà và truy cập từ xa › Truy cập từ xa › Đăng nhập từ điện thoại. Hoặc mở ngay và đăng nhập bằng mã PIN.</string>
@@ -118,4 +121,29 @@
     <string name="cel_ip_invalido">Đây không phải địa chỉ mạng gia đình (ví dụ 192.168.1.20).</string>
     <string name="cel_sem_seletor">Không có ứng dụng nào trên điện thoại này chọn được tệp. Hãy cài trình quản lý tệp rồi thử lại.</string>
     <string name="cel_link_nao_abre">Không mở được liên kết này: không có ứng dụng nào trên điện thoại này mở được.</string>
+    <string name="cel_outra_tv">TV khác hoặc mã QR</string>
+    <string name="cel_qr_link_pergunta">Kết nối ứng dụng này với TV tại %1$s?</string>
+    <string name="cel_ctrl_mais">Thêm</string>
+    <string name="cel_ctrl_grupo_volume">Âm lượng</string>
+    <string name="cel_ctrl_grupo_midia">Phát</string>
+    <string name="cel_ctrl_grupo_canal">Kênh</string>
+    <string name="cel_ctrl_canal_mais_fala">Kênh tiếp theo</string>
+    <string name="cel_ctrl_canal_menos_fala">Kênh trước</string>
+    <string name="cel_ctrl_grupo_entrada">Đầu vào</string>
+    <string name="cel_ctrl_entrada">Đổi đầu vào</string>
+    <string name="cel_ctrl_grupo_energia">Nguồn</string>
+    <string name="cel_ctrl_ao_vivo">Trực tiếp</string>
+    <string name="cel_ctrl_faltam">Còn %1$d phút</string>
+    <string name="cel_ctrl_pausar">Tạm dừng</string>
+    <string name="cel_ctrl_continuar">Tiếp tục</string>
+    <string name="cel_ctrl_anterior">Trước</string>
+    <string name="cel_ctrl_proxima">Tiếp</string>
+    <string name="cel_hoje_botao">Hôm nay trên TV</string>
+    <string name="cel_hoje_continuar">Xem tiếp</string>
+    <string name="cel_hoje_agenda">Lịch</string>
+    <string name="cel_hoje_apps">Ứng dụng của bạn</string>
+    <string name="cel_hoje_dia_todo">Cả ngày</string>
+    <string name="cel_hoje_vazio">Hôm nay chưa có gì.</string>
+    <string name="cel_hoje_abriu">Đã mở trên TV</string>
+    <string name="cel_hoje_nao_abriu">TV không mở được.</string>
 </resources>

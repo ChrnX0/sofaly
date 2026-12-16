@@ -202,11 +202,15 @@ internal fun MainActivity.atualizarPilulaVoltar() {
 }
 
 private fun MainActivity.textoVoltar(): String? {
-    if (!SleepingHome.islandOption(this, SleepingHome.KEY_ISLAND_COUNTDOWN)) return null
     val (id, em) = PlayerArmazem.saida(this) ?: return null
-    val u = PlayerArmazem.ultimo(this) ?: return null
-    if (!IlhaCanal.voltaValida(id, em, u.id, System.currentTimeMillis())) return null
-    if (!ultimoLiberado(u)) return null
+    // Com saída marcada, diz no log por que a pílula não aparece (prova na Sala, 15/12/2026: sem isso não dá para saber
+    // se faltou a marca, o último canal, a janela de 2 min, o interruptor ou o controle dos pais). Só ids, sem nomes.
+    fun nao(motivo: String): String? { Log.i("TvLauncher.Pilulas", "voltar: nao ($motivo, ha ${System.currentTimeMillis() - em} ms)"); return null }
+    // Sem interruptor (15/12/2026): a volta é só da sessão atual (2 min depois de sair do player, só o canal que a pessoa
+    // acabou de ver). Ligá-la ao "Quanto falta no protetor de tela" a escondia de quem desligou uma opção do descanso.
+    val u = PlayerArmazem.ultimo(this) ?: return nao("sem ultimo canal")
+    if (!IlhaCanal.voltaValida(id, em, u.id, System.currentTimeMillis())) return nao(if (id != u.id) "saida de outro canal" else "fora da janela")
+    if (!ultimoLiberado(u)) return nao("canal oculto ou bloqueado")
     val agora = System.currentTimeMillis()
     val prog = programasDeAgora(u).programas.firstOrNull { it.inicio <= agora && agora < it.fim }?.titulo?.takeIf { it.isNotBlank() }
     return if (prog == null) getString(R.string.ilha_voltar_canal, u.nome)

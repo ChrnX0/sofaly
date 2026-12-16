@@ -165,6 +165,7 @@ object LembretesTv {
     fun agendar(ctx: Context) {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         val quando = Lembretes.proximoAviso(listar(ctx), System.currentTimeMillis())
+        LembretesPush.sincronizarDepois(ctx)   // 15/12: o servidor avisa o celular mesmo com a TV desligada (desligado por padrão)
         if (quando == null) { am.cancel(pendente(ctx)); return }
         try {
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quando, pendente(ctx))
@@ -194,7 +195,10 @@ object LembretesTv {
             devidos.filter { it !== primeiro }.forEach {
                 if (acesa) TvNotice.quick(app, txt(R.string.lb_comeca_as, TimeText.clock(it.inicio)), "${it.titulo} · ${it.canalNome}", 12)
             }
-            if (!primeiro.trocar) Avisos.enviar(app, Avisos.Tipo.LEMBRETE, txt(R.string.lb_comeca_as, TimeText.clock(primeiro.inicio)), "${primeiro.titulo} · ${primeiro.canalNome}")
+            // Se o servidor já cobre este aviso (LembretesPush), ele manda ao celular: a TV não manda de novo.
+            if (!primeiro.trocar && !LembretesPush.cobre(app, primeiro.chave)) Avisos.enviar(app, Avisos.Tipo.LEMBRETE, txt(R.string.lb_comeca_as, TimeText.clock(primeiro.inicio)), "${primeiro.titulo} · ${primeiro.canalNome}")
+            // Espera mais que o normal: o servidor dispara na mesma hora e um plano novo não pode tirar o aviso antes.
+            LembretesPush.sincronizarDepois(app, 90_000)
         }
         agendar(app)
     }

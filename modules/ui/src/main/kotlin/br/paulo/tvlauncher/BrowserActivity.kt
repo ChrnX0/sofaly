@@ -10,6 +10,8 @@ import android.view.KeyEvent
 import android.view.View
 import android.webkit.WebChromeClient
 import android.webkit.WebView
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewStartUpConfig
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -70,7 +72,6 @@ class BrowserActivity : Activity() {
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
         fun dp(v: Int) = Estilo.dp(this, v)
         raiz = FrameLayout(this).apply { background = Estilo.fundoTela(context) }
-        porWebView(criarWebView())
 
         titulo = Estilo.tituloTela(this, "").apply { setTextColor(Estilo.TEXTO_3) }
         botaoVideo = Estilo.botao(this, getString(R.string.browser_play)).apply {
@@ -107,6 +108,40 @@ class BrowserActivity : Activity() {
             cursor.mover(cx, cy)
         }
 
+        // O WebView (Chromium: ~0,35 s só para subir, mais ~1,5 s no 1º desenho dele) nasce DEPOIS do 1º quadro da tela:
+        // fundo, barra e "Carregando…" aparecem na hora (medido 15/12/2026: Displayed 1673 ms com o WebView no onCreate).
+        // Dois post() em fila: o 1º roda no início do 1º traversal, o 2º já depois dele.
+        titulo.text = getString(R.string.ad_carregando)
+        aquecerWebView()
+        raiz.post { raiz.post { if (!isFinishing && !isDestroyed) iniciarPagina(savedInstanceState) } }
+        // Lição da Sofy (#1005): uma segunda tela do navegador por cima da primeira escondia as abas.
+        if (vivas++ > 0) br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_second_screen", ok = false)
+    }
+
+    /**
+     * Sobe o Chromium numa thread de fundo enquanto o 1º quadro sai. Sem isto, `WebView(this)` (em `criarWebView`) carrega
+     * o provedor (`WebViewFactory.getProvider`) NA thread da tela e a tela fica ~0,7 s parada (trace 15/12/2026).
+     * Com `startUpWebView` o carregamento do APK do WebView roda fora da thread da tela. Se o WebView do aparelho for
+     * velho demais para a API, ela lança e a tela segue como antes (cria o WebView na thread da tela).
+     */
+    @androidx.annotation.OptIn(WebViewCompat.ExperimentalAsyncStartUp::class)
+    private fun aquecerWebView() {
+        try {
+            val config = WebViewStartUpConfig.Builder { tarefa -> Fundo.rodar("webview-startup") { tarefa.run() } }.build()
+            val t0 = android.os.SystemClock.elapsedRealtime()
+            WebViewCompat.startUpWebView(applicationContext, config, WebViewCompat.WebViewStartUpCallback { r ->
+                android.util.Log.i("TvLauncher.Browser", "startUpWebView pronto em ${android.os.SystemClock.elapsedRealtime() - t0} ms; " +
+                    "na thread da tela: ${r.totalTimeInUiThreadMillis} ms")
+            })
+        } catch (e: Throwable) {
+            android.util.Log.w("TvLauncher.Browser", "startUpWebView indisponível: ${e.javaClass.simpleName}")
+        }
+    }
+
+    /** O resto do onCreate que precisa do WebView: criado aqui, depois do 1º quadro (ver onCreate). */
+    private fun iniciarPagina(savedInstanceState: Bundle?) {
+        porWebView(criarWebView())
+        titulo.text = ""
         uaPadrao = web.settings.userAgentString
         // Uma leitura aqui, antes da primeira página (ela não pode abrir sem saber do modo infantil); depois, a cópia
         // [infantilDisco]/[sitesDisco] é mantida fora da thread da tela (vigia da pasta, onResume, cada navegação).
@@ -134,8 +169,6 @@ class BrowserActivity : Activity() {
             irPara(inicio)
         }
         vigiarModoInfantil()
-        // Lição da Sofy (#1005): uma segunda tela do navegador por cima da primeira escondia as abas.
-        if (vivas++ > 0) br.paulo.tvlauncher.observer.SofyBusTv.emit(applicationContext, br.paulo.tvlauncher.observer.SofyBus.Source.SOFY, "browser_second_screen", ok = false)
     }
 
     private var uaPadrao: String = ""
@@ -359,6 +392,7 @@ class BrowserActivity : Activity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (!webPronto()) return   // ainda subindo: iniciarPagina lê o endereço novo do intent
         atualizarModoInfantil()   // o pedido de fora passa pela regra de agora, não pela de quando a tela abriu (achado F1)
         val pedido = intent.getStringExtra(EXTRA_URL)?.takeIf { it.isNotBlank() }?.let { BrowserRules.toUrl(it) } ?: return
         val nova = BrowserTabs.open(abas, pedido)

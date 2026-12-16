@@ -2,10 +2,13 @@
 <resources>
     <string name="cel_titulo">Az Ön tévéi</string>
     <string name="cel_mandar_para">Melyik tévére küldje?</string>
+    <string name="cel_enviar_outra_tv">Küldés másik tévére</string>
     <string name="cel_ler_qr">A tévé QR-kódjának beolvasása</string>
     <string name="cel_vazio">Még nincs tévé. A tévén nyissa meg ezt: Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Bejelentkezés a telefonjáról, majd koppintson az alábbi gombra, és irányítsa a kamerát a kódra.</string>
     <string name="cel_pareada_segura">%1$s · biztonságos kapcsolat</string>
+    <string name="cel_pareada_segura_curta">Párosítva · biztonságos kapcsolat</string>
     <string name="cel_pareada_http">%1$s · otthoni hálózat</string>
+    <string name="cel_pareada_http_curta">Párosítva · otthoni hálózat</string>
     <string name="cel_na_rede">Megtalálva a hálózaton</string>
     <string name="cel_achada">%1$s · még nincs párosítva</string>
     <string name="cel_achada_explica">A biztonságos kapcsolathoz olvassa be egyszer a QR-kódot: a tévén Beállítások › Otthon és távoli hozzáférés › Távoli hozzáférés › Bejelentkezés a telefonjáról. Vagy nyissa meg most, és jelentkezzen be a PIN-kóddal.</string>
@@ -118,4 +121,29 @@
     <string name="cel_ip_invalido">Ez nem otthoni hálózati cím (például 192.168.1.20).</string>
     <string name="cel_sem_seletor">A telefon egyetlen alkalmazása sem tud fájlt választani. Telepítsen fájlkezelőt, és próbálja újra.</string>
     <string name="cel_link_nao_abre">A hivatkozást nem sikerült megnyitni: a telefon egyetlen alkalmazása sem tudja megnyitni.</string>
+    <string name="cel_outra_tv">Másik tévé vagy QR-kód</string>
+    <string name="cel_qr_link_pergunta">Összekapcsolja az alkalmazást a(z) %1$s címen lévő tévével?</string>
+    <string name="cel_ctrl_mais">Több</string>
+    <string name="cel_ctrl_grupo_volume">Hangerő</string>
+    <string name="cel_ctrl_grupo_midia">Lejátszás</string>
+    <string name="cel_ctrl_grupo_canal">Csatorna</string>
+    <string name="cel_ctrl_canal_mais_fala">Következő csatorna</string>
+    <string name="cel_ctrl_canal_menos_fala">Előző csatorna</string>
+    <string name="cel_ctrl_grupo_entrada">Bemenet</string>
+    <string name="cel_ctrl_entrada">Bemenet váltása</string>
+    <string name="cel_ctrl_grupo_energia">Be/ki</string>
+    <string name="cel_ctrl_ao_vivo">Élő</string>
+    <string name="cel_ctrl_faltam">Még %1$d perc</string>
+    <string name="cel_ctrl_pausar">Szünet</string>
+    <string name="cel_ctrl_continuar">Folytatás</string>
+    <string name="cel_ctrl_anterior">Előző</string>
+    <string name="cel_ctrl_proxima">Következő</string>
+    <string name="cel_hoje_botao">Ma a tévén</string>
+    <string name="cel_hoje_continuar">Nézd tovább</string>
+    <string name="cel_hoje_agenda">Naptár</string>
+    <string name="cel_hoje_apps">Alkalmazásaid</string>
+    <string name="cel_hoje_dia_todo">Egész nap</string>
+    <string name="cel_hoje_vazio">Mára még nincs semmi.</string>
+    <string name="cel_hoje_abriu">Megnyitva a tévén</string>
+    <string name="cel_hoje_nao_abriu">A tévé nem tudta megnyitni.</string>
 </resources>

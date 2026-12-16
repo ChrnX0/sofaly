@@ -201,6 +201,11 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             if (req.metodo == "POST") corpoJson(req) else null, sessoes.elevada(token), ip)
             ?.let { return json(it.first, it.second) }
     }
+    if (req.caminho == "/api/today" || req.caminho == "/api/today/open") {   // 15/12/2026: "Hoje na TV" do celular (TodayOnTv.kt)
+        TodayOnTv.rotear(app, req.metodo, req.caminho.removePrefix("/api/today"),
+            if (req.metodo == "POST") corpoJson(req) else null, papel == PapeisPainel.Papel.CONVIDADO, ip)
+            ?.let { return json(it.first, it.second) }
+    }
     if (req.caminho == "/api/addons" || req.caminho.startsWith("/api/addons/")) {   // 16/11/2026: PainelAddons.kt
         PainelAddons.rotear(app, req.metodo, req.caminho.removePrefix("/api/addons"),
             if (req.metodo == "POST") corpoJson(req) else null, sessoes.elevada(token), ip)
@@ -237,6 +242,9 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
             return Resposta(200, null, ByteArray(0), fluxo = { PainelExtras.video(app, it) })
         // Ícones da cruz (21/11/2026, PanelIcons.kt): conjunto, troca item a item e a prévia de cada desenho.
         when {
+            // Capa do que está tocando (15/12/2026): o cartão "Tocando agora" do celular; o JSON diz se há ("capa").
+            req.caminho == "/api/extras/tocando/capa" && req.metodo == "GET" ->
+                return br.paulo.tvlauncher.listen.TocandoAgoraTv.capa(app)?.let { Resposta(200, "image/jpeg", it) } ?: erro(404, "sem capa")
             req.caminho == "/api/extras/icons/image" && req.metodo == "GET" ->
                 return PanelIcons.image(app, req.consulta["style"], req.consulta["type"])
                     ?.let { Resposta(200, "image/webp", it) } ?: erro(404, "não existe")

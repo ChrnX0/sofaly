@@ -92,7 +92,10 @@ class VisuaisProntosFluxoTest {
         ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
         assertEquals(HomeLooks.Look.MOUNTAIN, HomeLooks.atual(app))
 
-        cartao(c, app.getString(R.string.hl_voltar))!!.performClick()
+        val voltar = cartao(c, app.getString(R.string.hl_voltar))
+        assertNotNull("\"Como estava\" depois do segundo visual: ${descricoes(c)}; foco=${c.currentFocus?.let {
+            "${it.javaClass.simpleName} ${(it as? android.widget.TextView)?.text ?: it.contentDescription}" }}", voltar)
+        voltar!!.performClick()
         ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS)
         assertEquals("tudo como antes do primeiro OK", antes, HomeLooks.foto(app))
         assertNull(HomeLooks.atual(app))

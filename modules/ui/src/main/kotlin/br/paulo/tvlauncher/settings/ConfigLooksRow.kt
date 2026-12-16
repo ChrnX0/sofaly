@@ -4,6 +4,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Outline
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
@@ -35,6 +36,11 @@ internal fun ConfigLauncherActivity.linhaVisuaisProntos(c: LinearLayout) {
     c.addView(rolagem, lp())
 
     fun montar(focar: HomeLooks.Look?) {
+        // Tirar o cartão com o foco deixava o Android escolher outro foco; no menu de grupos fixo à esquerda ele caía num
+        // grupo vizinho, que então abria no lugar desta página (VisuaisProntosFluxoTest). A fileira segura o foco enquanto
+        // os cartões são trocados e o devolve ao cartão novo na hora.
+        val tinhaFoco = fila.hasFocus()
+        if (tinhaFoco) { fila.descendantFocusability = ViewGroup.FOCUS_BEFORE_DESCENDANTS; fila.isFocusable = true; fila.requestFocus() }
         fila.removeAllViews()
         val atual = HomeLooks.atual(this)
         fotoVisuais?.let { foto ->
@@ -51,6 +57,14 @@ internal fun ConfigLauncherActivity.linhaVisuaisProntos(c: LinearLayout) {
             }
             fila.addView(v)
             if (l == focar) v.post { v.requestFocus() }
+        }
+        if (tinhaFoco) {
+            // O foco passa ao cartão ANTES de a fileira deixar de ser focável: uma View focada que vira não focável larga o
+            // foco, e ele ia parar na busca, que trocava a página (CI 15/12/2026, foco=busca, nenhum cartão na tela).
+            fila.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+            val alvo = HomeLooks.Look.entries.indexOf(focar).takeIf { it >= 0 }?.let { it + (if (fotoVisuais != null) 1 else 0) } ?: 0
+            fila.getChildAt(alvo)?.requestFocus()
+            fila.isFocusable = false
         }
     }
     montar(null)

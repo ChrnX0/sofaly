@@ -23,6 +23,7 @@ object VigiaDisco {
         "BrowserKidsModeKt.lerModoInfantilDoDisco" to "(BrowserKidsMode.kt) a 1ª página não pode abrir sem saber do modo infantil (as seguintes releem no fundo)",
         "ModoSeguro.estado" to "decide ANTES de a HOME desenhar se entra no modo seguro (um exists)",
         "PerfilDados.chaveAtiva" to "chave do perfil, arquivo de poucos bytes que o :player também lê; já com cópia em memória na troca",
+        "PlayerArmazem.marcarSaida" to "saída do canal (poucos bytes) gravada no onPause do :player: o Android só retoma a HOME depois dele, então a ilha \"Voltar para\" a lê já pronta; em outra thread a HOME lia antes (Revisão v501551)",
     )
 
     private val IO_DIRETO = listOf("java.io.", "java.nio.", "kotlin.io.", "java.net.", "java.util.zip.")

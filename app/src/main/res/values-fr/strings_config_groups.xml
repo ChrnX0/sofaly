@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Au quotidien</string>
+    <string name="cfgg_bloco_casa">La maison</string>
+    <string name="cfgg_bloco_manut">Entretien</string>
+    <string name="cfgg_g1">Écran d\'accueil et apparence</string>
+    <string name="cfgg_g2">Regarder</string>
+    <string name="cfgg_g3">Enfants</string>
+    <string name="cfgg_g4">Visiteurs et invités</string>
+    <string name="cfgg_g5">Allumer, éteindre et nuit</string>
+    <string name="cfgg_g6">Alertes à l\'écran</string>
+    <string name="cfgg_g7">Maison connectée</string>
+    <string name="cfgg_g8">Téléphone et accès à distance</string>
+    <string name="cfgg_g9">Système et sauvegarde</string>
+    <string name="cfgg_g10">Aide</string>
+    <string name="cfgg_g11">Avancé</string>
+    <string name="cfgg_g1_det">Thème, fond, cartes, sons</string>
+    <string name="cfgg_g2_det">Audio, sous-titres, TV et films</string>
+    <string name="cfgg_g3_det">PIN, mode enfant, heure du coucher</string>
+    <string name="cfgg_g4_det">Mode visite, Wi-Fi invités, règles</string>
+    <string name="cfgg_g5_det">Économiseur d\'écran, arrêt auto, filtre de nuit</string>
+    <string name="cfgg_g6_det">Météo, sonnette, tableau familial</string>
+    <string name="cfgg_g7_det">Scènes, automatisations, télécommande, réseau</string>
+    <string name="cfgg_g8_det">Panneau, téléphone, famille, lecteur réseau</string>
+    <string name="cfgg_g9_det">Langue, sauvegarde, stockage, mises à jour</string>
+    <string name="cfgg_g10_det">Manuel, diagnostic, signaler un problème</string>
+    <string name="cfgg_g11_det">Extras et outils techniques</string>
+    <string name="cfgg_cartoes">Cartes de l’écran d’accueil · %1$d sur %2$d activées</string>
+</resources>

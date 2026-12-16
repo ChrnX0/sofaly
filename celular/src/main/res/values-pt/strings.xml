@@ -2,10 +2,13 @@
 <resources>
     <string name="cel_titulo">Suas TVs</string>
     <string name="cel_mandar_para">Mandar para qual TV?</string>
+    <string name="cel_enviar_outra_tv">Mandar para outra TV</string>
     <string name="cel_ler_qr">Ler o QR da TV</string>
     <string name="cel_vazio">Nenhuma TV ainda. Na TV, abra Configurações › Casa e acesso remoto › Acesso remoto › Entrar pelo celular; depois toque no botão abaixo e aponte a câmera para o código.</string>
     <string name="cel_pareada_segura">%1$s · conexão segura</string>
+    <string name="cel_pareada_segura_curta">Pareada · conexão segura</string>
     <string name="cel_pareada_http">%1$s · rede de casa</string>
+    <string name="cel_pareada_http_curta">Pareada · rede de casa</string>
     <string name="cel_na_rede">Achadas na rede</string>
     <string name="cel_achada">%1$s · ainda não pareada</string>
     <string name="cel_achada_explica">Para a conexão segura, leia o QR uma vez: na TV, Configurações › Casa e acesso remoto › Acesso remoto › Entrar pelo celular. Ou abra agora e entre com o PIN.</string>
@@ -118,4 +121,29 @@
     <string name="cel_ip_invalido">Esse não é um endereço de rede doméstica (por exemplo 192.168.1.20).</string>
     <string name="cel_sem_seletor">Nenhum app deste celular consegue escolher arquivos. Instale um gerenciador de arquivos e tente de novo.</string>
     <string name="cel_link_nao_abre">Não foi possível abrir este link: nenhum app deste celular sabe abri-lo.</string>
+    <string name="cel_outra_tv">Outra TV ou QR</string>
+    <string name="cel_qr_link_pergunta">Conectar este app à TV em %1$s?</string>
+    <string name="cel_ctrl_mais">Mais</string>
+    <string name="cel_ctrl_grupo_volume">Volume</string>
+    <string name="cel_ctrl_grupo_midia">Reprodução</string>
+    <string name="cel_ctrl_grupo_canal">Canal</string>
+    <string name="cel_ctrl_canal_mais_fala">Próximo canal</string>
+    <string name="cel_ctrl_canal_menos_fala">Canal anterior</string>
+    <string name="cel_ctrl_grupo_entrada">Entrada</string>
+    <string name="cel_ctrl_entrada">Trocar entrada</string>
+    <string name="cel_ctrl_grupo_energia">Energia</string>
+    <string name="cel_ctrl_ao_vivo">Ao vivo</string>
+    <string name="cel_ctrl_faltam">Faltam %1$d min</string>
+    <string name="cel_ctrl_pausar">Pausar</string>
+    <string name="cel_ctrl_continuar">Continuar</string>
+    <string name="cel_ctrl_anterior">Anterior</string>
+    <string name="cel_ctrl_proxima">Próxima</string>
+    <string name="cel_hoje_botao">Hoje na TV</string>
+    <string name="cel_hoje_continuar">Continuar assistindo</string>
+    <string name="cel_hoje_agenda">Agenda</string>
+    <string name="cel_hoje_apps">Seus apps</string>
+    <string name="cel_hoje_dia_todo">Dia todo</string>
+    <string name="cel_hoje_vazio">Nada para hoje ainda.</string>
+    <string name="cel_hoje_abriu">Abriu na TV</string>
+    <string name="cel_hoje_nao_abriu">A TV não conseguiu abrir.</string>
 </resources>

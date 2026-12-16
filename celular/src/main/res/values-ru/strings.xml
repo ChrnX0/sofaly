@@ -3,10 +3,13 @@
 <resources>
     <string name="cel_titulo">Ваши телевизоры</string>
     <string name="cel_mandar_para">На какой телевизор отправить?</string>
+    <string name="cel_enviar_outra_tv">Отправить на другой телевизор</string>
     <string name="cel_ler_qr">Считать QR-код телевизора</string>
     <string name="cel_vazio">Телевизоров пока нет. На телевизоре откройте Настройки › Дом и удалённый доступ › Удалённый доступ › Войти с телефона, затем нажмите кнопку ниже и наведите камеру на код.</string>
     <string name="cel_pareada_segura">%1$s · защищённое соединение</string>
+    <string name="cel_pareada_segura_curta">Сопряжён · защищённое соединение</string>
     <string name="cel_pareada_http">%1$s · домашняя сеть</string>
+    <string name="cel_pareada_http_curta">Сопряжён · домашняя сеть</string>
     <string name="cel_na_rede">Найдены в сети</string>
     <string name="cel_achada">%1$s · ещё не сопряжён</string>
     <string name="cel_achada_explica">Для защищённого соединения считайте QR-код один раз: на телевизоре Настройки › Дом и удалённый доступ › Удалённый доступ › Войти с телефона. Или откройте сейчас и войдите по PIN-коду.</string>
@@ -120,4 +123,29 @@
     <string name="cel_ip_invalido">Это не адрес домашней сети (например, 192.168.1.20).</string>
     <string name="cel_sem_seletor">На этом телефоне нет приложения, которое может выбирать файлы. Установите файловый менеджер и повторите попытку.</string>
     <string name="cel_link_nao_abre">Не удалось открыть ссылку: на этом телефоне нет приложения, которое может её открыть.</string>
+    <string name="cel_outra_tv">Другой телевизор или QR-код</string>
+    <string name="cel_qr_link_pergunta">Подключить приложение к телевизору по адресу %1$s?</string>
+    <string name="cel_ctrl_mais">Ещё</string>
+    <string name="cel_ctrl_grupo_volume">Громкость</string>
+    <string name="cel_ctrl_grupo_midia">Воспроизведение</string>
+    <string name="cel_ctrl_grupo_canal">Канал</string>
+    <string name="cel_ctrl_canal_mais_fala">Следующий канал</string>
+    <string name="cel_ctrl_canal_menos_fala">Предыдущий канал</string>
+    <string name="cel_ctrl_grupo_entrada">Вход</string>
+    <string name="cel_ctrl_entrada">Сменить вход</string>
+    <string name="cel_ctrl_grupo_energia">Питание</string>
+    <string name="cel_ctrl_ao_vivo">В эфире</string>
+    <string name="cel_ctrl_faltam">Осталось %1$d мин</string>
+    <string name="cel_ctrl_pausar">Пауза</string>
+    <string name="cel_ctrl_continuar">Продолжить</string>
+    <string name="cel_ctrl_anterior">Назад</string>
+    <string name="cel_ctrl_proxima">Далее</string>
+    <string name="cel_hoje_botao">Сегодня на ТВ</string>
+    <string name="cel_hoje_continuar">Продолжить просмотр</string>
+    <string name="cel_hoje_agenda">Расписание</string>
+    <string name="cel_hoje_apps">Ваши приложения</string>
+    <string name="cel_hoje_dia_todo">Весь день</string>
+    <string name="cel_hoje_vazio">На сегодня пока ничего.</string>
+    <string name="cel_hoje_abriu">Открыто на ТВ</string>
+    <string name="cel_hoje_nao_abriu">Телевизор не смог открыть.</string>
 </resources>

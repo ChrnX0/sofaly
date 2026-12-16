@@ -30,6 +30,7 @@ dependencies {
     // Mesmas versões do :app (nada novo entra no APK).
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("androidx.annotation:annotation:1.11.0")
+    implementation("androidx.webkit:webkit:1.18.0")
     implementation("com.google.zxing:core:3.5.4")
     // Cobrança da Play (16/11/2026, CobrancaPlay.kt; veio do :app na refatoração G, 02/12/2026): só é usada no build
     // -Pplay; no APK do site o cliente nunca liga. A Play exige a versão 8 ou mais nova da biblioteca nos apps novos.

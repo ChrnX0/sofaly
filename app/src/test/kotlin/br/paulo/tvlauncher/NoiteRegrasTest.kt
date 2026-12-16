@@ -99,6 +99,21 @@ class NoiteRegrasTest {
         assertNull(TocandoAgora.escolher(emptyList()))
     }
 
+    @Test fun posicaoDoTocandoAgoraParaOCelular() {   // cartão "Tocando agora" do celular, 15/12/2026
+        // Tocando: anda o tempo passado desde a última atualização, na velocidade da sessão.
+        assertEquals(70_000L, TocandoAgora.posicaoAgora(60_000, 1_000, 1f, true, 3_600_000, 11_000))
+        assertEquals(80_000L, TocandoAgora.posicaoAgora(60_000, 1_000, 2f, true, 3_600_000, 11_000))
+        // Pausada: fica onde parou, por mais tempo que passe.
+        assertEquals(60_000L, TocandoAgora.posicaoAgora(60_000, 1_000, 1f, false, 3_600_000, 999_000))
+        // Nunca passa da duração; sem duração (live) não tem teto.
+        assertEquals(100_000L, TocandoAgora.posicaoAgora(95_000, 1_000, 1f, true, 100_000, 60_000))
+        assertEquals(154_000L, TocandoAgora.posicaoAgora(95_000, 1_000, 1f, true, -1, 60_000))
+        // Sem posição = -1 (o celular esconde a barra); relógio para trás não anda nem fica negativo.
+        assertEquals(-1L, TocandoAgora.posicaoAgora(-1, 1_000, 1f, true, 100_000, 60_000))
+        assertEquals(5_000L, TocandoAgora.posicaoAgora(5_000, 9_000, 1f, true, 100_000, 1_000))
+        assertEquals(0L, TocandoAgora.posicaoAgora(5_000, 1_000, -1f, true, 100_000, 60_000))
+    }
+
     @Test fun pilulaTocandoAgora() {   // ideia 75
         assertTrue(TocandoAgora.mostrarPilula("Round 6", true, -1))
         assertTrue(TocandoAgora.mostrarPilula("Round 6", false, 60_000))

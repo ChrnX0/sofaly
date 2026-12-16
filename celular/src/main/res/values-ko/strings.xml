@@ -3,10 +3,13 @@
 <resources>
     <string name="cel_titulo">내 TV</string>
     <string name="cel_mandar_para">어느 TV로 보낼까요?</string>
+    <string name="cel_enviar_outra_tv">다른 TV로 보내기</string>
     <string name="cel_ler_qr">TV의 QR 코드 읽기</string>
     <string name="cel_vazio">아직 TV가 없습니다. TV에서 설정 › 홈 및 원격 액세스 › 원격 액세스 › 휴대폰으로 로그인을(를) 연 다음, 아래 버튼을 누르고 카메라를 코드에 맞추세요.</string>
     <string name="cel_pareada_segura">%1$s · 보안 연결</string>
+    <string name="cel_pareada_segura_curta">페어링됨 · 보안 연결</string>
     <string name="cel_pareada_http">%1$s · 집 네트워크</string>
+    <string name="cel_pareada_http_curta">페어링됨 · 집 네트워크</string>
     <string name="cel_na_rede">네트워크에서 찾음</string>
     <string name="cel_achada">%1$s · 아직 페어링 안 됨</string>
     <string name="cel_achada_explica">보안 연결을 위해 QR 코드를 한 번 읽으세요: TV에서 설정 › 홈 및 원격 액세스 › 원격 액세스 › 휴대폰으로 로그인. 또는 지금 열고 PIN으로 로그인하세요.</string>
@@ -120,4 +123,29 @@
     <string name="cel_ip_invalido">가정 내 네트워크 주소가 아닙니다 (예: 192.168.1.20).</string>
     <string name="cel_sem_seletor">이 휴대전화에는 파일을 선택할 수 있는 앱이 없습니다. 파일 관리자를 설치한 뒤 다시 시도하세요.</string>
     <string name="cel_link_nao_abre">이 링크를 열 수 없습니다. 이 휴대전화에는 열 수 있는 앱이 없습니다.</string>
+    <string name="cel_outra_tv">다른 TV 또는 QR 코드</string>
+    <string name="cel_qr_link_pergunta">이 앱을 %1$s의 TV에 연결할까요?</string>
+    <string name="cel_ctrl_mais">더보기</string>
+    <string name="cel_ctrl_grupo_volume">볼륨</string>
+    <string name="cel_ctrl_grupo_midia">재생</string>
+    <string name="cel_ctrl_grupo_canal">채널</string>
+    <string name="cel_ctrl_canal_mais_fala">다음 채널</string>
+    <string name="cel_ctrl_canal_menos_fala">이전 채널</string>
+    <string name="cel_ctrl_grupo_entrada">입력</string>
+    <string name="cel_ctrl_entrada">입력 전환</string>
+    <string name="cel_ctrl_grupo_energia">전원</string>
+    <string name="cel_ctrl_ao_vivo">라이브</string>
+    <string name="cel_ctrl_faltam">%1$d분 남음</string>
+    <string name="cel_ctrl_pausar">일시정지</string>
+    <string name="cel_ctrl_continuar">계속</string>
+    <string name="cel_ctrl_anterior">이전</string>
+    <string name="cel_ctrl_proxima">다음</string>
+    <string name="cel_hoje_botao">오늘의 TV</string>
+    <string name="cel_hoje_continuar">이어서 보기</string>
+    <string name="cel_hoje_agenda">일정</string>
+    <string name="cel_hoje_apps">내 앱</string>
+    <string name="cel_hoje_dia_todo">하루 종일</string>
+    <string name="cel_hoje_vazio">오늘은 아직 없어요.</string>
+    <string name="cel_hoje_abriu">TV에서 열었어요</string>
+    <string name="cel_hoje_nao_abriu">TV에서 열 수 없어요.</string>
 </resources>

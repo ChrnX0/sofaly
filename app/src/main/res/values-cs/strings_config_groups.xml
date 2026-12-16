@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<resources>
+    <string name="cfgg_bloco_dia">Každý den</string>
+    <string name="cfgg_bloco_casa">Domov</string>
+    <string name="cfgg_bloco_manut">Údržba</string>
+    <string name="cfgg_g1">Domovská obrazovka a vzhled</string>
+    <string name="cfgg_g2">Sledování</string>
+    <string name="cfgg_g3">Děti</string>
+    <string name="cfgg_g4">Návštěvy a hosté</string>
+    <string name="cfgg_g5">Zapnutí, vypnutí a noc</string>
+    <string name="cfgg_g6">Upozornění na obrazovce</string>
+    <string name="cfgg_g7">Chytrá domácnost</string>
+    <string name="cfgg_g8">Telefon a vzdálený přístup</string>
+    <string name="cfgg_g9">Systém a záloha</string>
+    <string name="cfgg_g10">Nápověda</string>
+    <string name="cfgg_g11">Pokročilé</string>
+    <string name="cfgg_g1_det">Motiv, pozadí, karty, zvuky</string>
+    <string name="cfgg_g2_det">Zvuk, titulky, TV a filmy</string>
+    <string name="cfgg_g3_det">PIN, dětský režim, večerka</string>
+    <string name="cfgg_g4_det">Režim návštěvy, Wi-Fi pro hosty, pravidla</string>
+    <string name="cfgg_g5_det">Spořič obrazovky, automatické vypnutí, noční filtr</string>
+    <string name="cfgg_g6_det">Počasí, zvonek, rodinná nástěnka</string>
+    <string name="cfgg_g7_det">Scény, automatizace, ovladač, síť</string>
+    <string name="cfgg_g8_det">Panel, telefon, rodina, síťová jednotka</string>
+    <string name="cfgg_g9_det">Jazyk, záloha, úložiště, aktualizace</string>
+    <string name="cfgg_g10_det">Návod, diagnostika, nahlásit problém</string>
+    <string name="cfgg_g11_det">Doplňky a technické nástroje</string>
+    <string name="cfgg_cartoes">Karty domovské obrazovky · zapnuto %1$d z %2$d</string>
+</resources>

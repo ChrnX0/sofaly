@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Påmindelser på telefonen</string>
+    <string name="lpush_explica">Sender dette tv\'s påmindelser til den parrede telefon, selv når tv\'et er slukket. Slået fra som standard. Kun allerede krypterede meddelelser forlader tv\'et; serveren kan ikke læse dem.</string>
+    <string name="lpush_celular">Parret telefon</string>
+    <string name="lpush_celular_sim">ja</string>
+    <string name="lpush_celular_nao">ingen (par en under Meddelelser)</string>
+    <string name="lpush_agendados">Påmindelser, der venter i skyen</string>
+</resources>

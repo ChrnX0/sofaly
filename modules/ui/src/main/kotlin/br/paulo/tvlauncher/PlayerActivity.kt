@@ -212,7 +212,13 @@ class PlayerActivity : Activity() {
     internal lateinit var aviso: TextView
     internal lateinit var seloGravando: TextView   // "● GRAVANDO até 22:05" fixo no canto enquanto grava este canal
 
+    /** Abertura a frio em etapas (15/12/2026): ms desde o nascimento do processo :player até cada ponto; só um log, nenhum trabalho. */
+    private fun marca(etapa: String) {
+        android.util.Log.i("TvLauncher.Player", "abertura: $etapa +${android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()} ms do processo")
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        marca("onCreate")
         super.onCreate(savedInstanceState)
         if (VigiaAtualizacao.fechada(this)) return   // modo seguro: tela que derrubou esta versão (VigiaAtualizacao)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)   // a TV não dorme no meio do jogo
@@ -230,10 +236,13 @@ class PlayerActivity : Activity() {
         val raiz = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
         video = SurfaceView(this)
         raiz.addView(video, FrameLayout.LayoutParams(-1, -1, Gravity.CENTER))
+        marca("antes da faixa")
         raiz.addView(montarInfo(), FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply { setMargins(dp(Estilo.MARGEM_LATERAL), 0, dp(Estilo.MARGEM_LATERAL), dp(Estilo.MARGEM_VERTICAL)) })
+        marca("faixa montada")
         // A Ilha nos vídeos (03/12/2026): hora e avisos da casa no alto, só enquanto a faixa do canal está na tela.
         raiz.addView(br.paulo.tvlauncher.player.PlayerIsland(this).also { it.seguir(info) }.view,
             FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = dp(Estilo.MARGEM_VERTICAL) })
+        marca("ilha montada")
         // Selo de gravação (pedido do dono, 15/11/2026): fica no canto de cima mesmo com a faixa escondida. Entra antes da
         // lista e do guia, que cobrem o selo quando abertos.
         seloGravando = TextView(this).apply {
@@ -241,6 +250,7 @@ class PlayerActivity : Activity() {
             setPaddingRelative(dp(18), dp(8), dp(18), dp(10)); visibility = View.GONE
         }
         raiz.addView(seloGravando, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.END).apply { setMargins(0, dp(28), dp(Estilo.MARGEM_LATERAL), 0) })
+        marca("faixa e ilha montadas")
         janelas = PlayerJanelas(this)
         medidor.addEventListener(tela, ouvirBanda)
         // Sessão junto (degrau 4): canal ao vivo = "mesmo canal" + reações; quem troca, a outra TV acompanha.
@@ -255,6 +265,7 @@ class PlayerActivity : Activity() {
             // Na Play não existe a linha; no modo infantil a própria tela da lista se fecha.
             aoVivoOficial = if (br.paulo.tvlauncher.player.CatalogoOficialConfig.existe()) ({ startActivity(android.content.Intent(this, LiveTvListActivity::class.java)) }) else null,
             infantil = { parental.infantil })
+        marca("lista montada")
         raiz.addView(lista.raiz, FrameLayout.LayoutParams(-1, -1))
         grade = PlayerGradeView(this, aoAssistir = { c -> grade.fechar(); lista.fechar(); if (c.id != atual?.id) sintonizar(c) else mostrarInfo() },
             aoFechar = { grade.fechar(); if (lista.aberta) lista.voltarFoco() })
@@ -272,13 +283,18 @@ class PlayerActivity : Activity() {
         // Com a lista de canais aberta, o aviso no meio caía em cima das linhas (teste de telas com dados, 28/11/2026):
         // vai para o pé da coluna de detalhes, à direita. Abrir e fechar a lista refaz o layout e passa por aqui.
         raiz.listenWhileAttached(layout = { posicionarAviso() })   // só enquanto na janela (WindowListeners)
+        marca("antes do setContentView")
         setContentView(raiz)
+        marca("depois do setContentView")
+        android.view.Choreographer.getInstance().postFrameCallback { marca("1º quadro começa"); android.view.Choreographer.getInstance().postFrameCallback { marca("2º quadro começa") } }
         Gravacoes.ouvir(mudouGravacao)
         Gravacoes.canaisNaTela = canaisDaTela   // a gravação acha o canal aqui, sem reler o cache neste processo
         carregar()
+        marca("fim do onCreate")
     }
 
     override fun onStart() {
+        marca("onStart")
         super.onStart()
         visivel = true
         if (canais.isEmpty()) return   // 1ª abertura: o carregar() sintoniza
@@ -325,15 +341,29 @@ class PlayerActivity : Activity() {
         return true
     }
 
+    override fun onPause() {
+        super.onPause()
+        // Ilha "Voltar para o canal" (15/12/2026): marca a saída só de canal que pode aparecer na HOME (nem oculto,
+        // nem bloqueado pelo controle dos pais); a HOME oferece a volta por 2 minutos.
+        // AQUI e SÍNCRONO (Revisão v501551): o Android só retoma a HOME depois que este onPause termina
+        // (A.onPause, B.onResume, A.onStop). Gravando no onStop, ou em outra thread, a HOME lia o arquivo antes
+        // e a pílula só aparecia no tique de 60 s. Um arquivo pequeno com rename atômico: poucos ms.
+        val c = atual
+        if (c != null && PlayerFiltro.podeIrParaHome(c, filtro.ocultas, parental)) PlayerArmazem.marcarSaida(applicationContext, c.id)
+        // Uma linha por saída: na prova da Sala (15/12/2026) não havia como ver se a marca foi gravada (o arquivo é privado).
+        val estado = when {
+            c == null -> "sem canal"
+            c.id.isEmpty() -> "id vazio"
+            PlayerFiltro.podeIrParaHome(c, filtro.ocultas, parental) -> "marcada"
+            else -> "canal oculto ou bloqueado"
+        }
+        android.util.Log.i("TvLauncher.Pilulas", "saida: $estado")
+    }
+
     override fun onStop() {
         super.onStop()
         visivel = false
         cronCanal.cancelar()
-        // Ilha "Voltar para o canal" (15/12/2026): marca a saída só de canal que pode aparecer na HOME (nem oculto,
-        // nem bloqueado pelo controle dos pais); a HOME oferece a volta por 2 minutos.
-        atual?.takeIf { PlayerFiltro.podeIrParaHome(it, filtro.ocultas, parental) }?.id?.let { id ->
-            gravar { PlayerArmazem.marcarSaida(applicationContext, id) }
-        }
         // O PIN vale só enquanto o player está na frente: saiu (HOME, outro app, tela apagou), tranca de novo.
         if (filtro.mostrarOcultas) filtro = filtro.copy(mostrarOcultas = false)
         // Saiu da tela (HOME, outro app): solta o vídeo na hora (e a pausa curta junto: ela não sobrevive a sair).

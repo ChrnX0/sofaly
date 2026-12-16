@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">Напоминания на телефоне</string>
+    <string name="lpush_explica">Отправляет напоминания этого телевизора на привязанный телефон, даже если телевизор выключен. По умолчанию выключено. Из телевизора уходят только уже зашифрованные уведомления; сервер не может их прочитать.</string>
+    <string name="lpush_celular">Привязанный телефон</string>
+    <string name="lpush_celular_sim">да</string>
+    <string name="lpush_celular_nao">нет (привяжите в Уведомлениях)</string>
+    <string name="lpush_agendados">Напоминания, ждущие в облаке</string>
+</resources>

@@ -11,6 +11,7 @@ import br.paulo.tvlauncher.family.UsoTv
 import br.paulo.tvlauncher.home.ScreenStyle
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.settings.PortasConfig
+import br.paulo.tvlauncher.settings.itemDoMenu
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -121,9 +122,9 @@ class ConfigNavegacaoTest {
         val foco = a.currentFocus
         assertTrue("o foco devia estar nas opções", foco != null && a.itensMenu.none { it === foco })
         tecla(a, KeyEvent.KEYCODE_BACK)          // 1ª descida: volta ao menu
-        assertTrue("o 1º VOLTAR leva ao menu", a.itensMenu[a.abaAtual].hasFocus())
+        assertTrue("o 1º VOLTAR leva ao menu", a.itemDoMenu(a.abaAtual)!!.hasFocus())
         tecla(a, KeyEvent.KEYCODE_BACK, repeticao = 1)   // a tecla continua apertada
-        assertTrue("a repetição do VOLTAR não pode ir para as portas", a.itensMenu[a.abaAtual].isShown && a.itensMenu[a.abaAtual].hasFocus())
+        assertTrue("a repetição do VOLTAR não pode ir para as portas", a.itemDoMenu(a.abaAtual)!!.isShown && a.itemDoMenu(a.abaAtual)!!.hasFocus())
         a.finish()
     }
 }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lpush_titulo">การเตือนบนโทรศัพท์</string>
+    <string name="lpush_explica">ส่งการเตือนของทีวีเครื่องนี้ไปยังโทรศัพท์ที่จับคู่ไว้ แม้ปิดทีวีอยู่ ปิดไว้เป็นค่าเริ่มต้น มีเพียงการแจ้งเตือนที่เข้ารหัสแล้วเท่านั้นที่ออกจากทีวี เซิร์ฟเวอร์อ่านไม่ได้</string>
+    <string name="lpush_celular">โทรศัพท์ที่จับคู่</string>
+    <string name="lpush_celular_sim">มี</string>
+    <string name="lpush_celular_nao">ไม่มี (จับคู่ในการแจ้งเตือน)</string>
+    <string name="lpush_agendados">การเตือนที่รออยู่บนคลาวด์</string>
+</resources>
