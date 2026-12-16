@@ -95,6 +95,12 @@ class CapaOuvir(ctx: Context, private val raioDp: Float = 14f) : ImageView(ctx) 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { super.onSizeChanged(w, h, ow, oh); invalidateOutline() }
 
     override fun onDraw(c: Canvas) {
+        // Marca só para o atrace (custo ~zero com o rastro desligado): mostra quanto as capas pesam no desenho da tela.
+        android.os.Trace.beginSection("CapaOuvir.onDraw")
+        try { desenhar(c) } finally { android.os.Trace.endSection() }
+    }
+
+    private fun desenhar(c: Canvas) {
         val ic = icone
         if (ic != null) {
             ic.setBounds(0, 0, width, height)
