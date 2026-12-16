@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
 <resources>
     <string name="cfgg_bloco_dia">Zi de zi</string>
     <string name="cfgg_bloco_casa">Casa</string>
     <string name="cfgg_bloco_manut">Întreținere</string>
     <string name="cfgg_g1">Ecran de pornire și aspect</string>
     <string name="cfgg_g2">Vizionare</string>
-    <string name="cfgg_g3">Copii</string>
-    <string name="cfgg_g4">Vizite și oaspeți</string>
-    <string name="cfgg_g5">Pornire, oprire și noapte</string>
-    <string name="cfgg_g6">Alerte pe ecran</string>
-    <string name="cfgg_g7">Casă conectată</string>
-    <string name="cfgg_g8">Telefon și acces de la distanță</string>
-    <string name="cfgg_g9">Sistem și copie de rezervă</string>
-    <string name="cfgg_g10">Ajutor</string>
-    <string name="cfgg_g11">Avansat</string>
+    <string name="cfgg_g3">Familie și vizitatori</string>
+    <string name="cfgg_g4">Zi, noapte și alerte</string>
+    <string name="cfgg_g5">Casă și telefon</string>
+    <string name="cfgg_g6">Sistem și avansat</string>
+    <string name="cfgg_g7">Ajutor</string>
     <string name="cfgg_g1_det">Temă, fundal, carduri, sunete</string>
     <string name="cfgg_g2_det">Audio, subtitrări, TV și filme</string>
-    <string name="cfgg_g3_det">PIN, mod copii, ora de culcare</string>
-    <string name="cfgg_g4_det">Mod vizită, Wi-Fi pentru oaspeți, reguli</string>
-    <string name="cfgg_g5_det">Economizor de ecran, oprire automată, filtru de noapte</string>
-    <string name="cfgg_g6_det">Vreme, sonerie, panou de familie</string>
-    <string name="cfgg_g7_det">Scene, automatizări, telecomandă, rețea</string>
-    <string name="cfgg_g8_det">Panou, telefon, familie, unitate de rețea</string>
-    <string name="cfgg_g9_det">Limbă, copie de rezervă, stocare, actualizări</string>
-    <string name="cfgg_g10_det">Manual, diagnostic, raportează o problemă</string>
-    <string name="cfgg_g11_det">Extra și instrumente tehnice</string>
+    <string name="cfgg_g3_det">PIN, mod copii, ora de culcare, oaspeți</string>
+    <string name="cfgg_g4_det">Economizor ecran, oprire automată, vreme, sonerie</string>
+    <string name="cfgg_g5_det">Scene, telecomandă, rețea, panou, telefon</string>
+    <string name="cfgg_g6_det">Limbă, copie, actualizări, Extra</string>
+    <string name="cfgg_g7_det">Manual, diagnostic, raportează o problemă</string>
     <string name="cfgg_cartoes">Carduri pe ecranul principal · %1$d din %2$d pornite</string>
 </resources>

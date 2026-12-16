@@ -48,7 +48,7 @@ internal fun ConfigLauncherActivity.montarTela(): View {
     menu.addView(itemDaBusca(), LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(10) })
     abas.forEachIndexed { i, aba -> menu.addView(itemMenu(i, aba), LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(4) }) }
     // O corte fica numa moldura que não rola: clipBounds num ScrollView é contado com a rolagem no desenho por software
-    // (Robolectric, camada de software) e sem ela no por hardware. Com os 11 grupos a lista rola, e no software a parte de
+    // (Robolectric, camada de software) e sem ela no por hardware. Com os 7 grupos a lista rola, e no software a parte de
     // cima subia por cima do título e o resto sumia (achado do teste de tela com dados, 15/12/2026).
     caixaMenu = android.widget.FrameLayout(this).apply { clipChildren = false
         addView(ScrollView(this@montarTela).apply { isVerticalScrollBarEnabled = false; clipChildren = false; addView(menu) },
@@ -56,7 +56,7 @@ internal fun ConfigLauncherActivity.montarTela(): View {
         // Igual ao conteúdo: corta embaixo (a última aba não passa por cima da barra de dicas; achado do teste de tela,
         // ideia 96) e deixa 16 dp dos lados para a pílula com foco crescer.
         addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ -> v.clipBounds = android.graphics.Rect(-dp(16), 0, v.width + dp(16), v.height) } }
-    if (modoGrupos) montarMenuDosGrupos(menu)   // "B + duas colunas" (Paulo, 15/12/2026): os 11 grupos à esquerda
+    if (modoGrupos) montarMenuDosGrupos(menu)   // "B + duas colunas" (Paulo, 15/12/2026): os 7 grupos à esquerda
     mostrarAbasDoUso()
     colunas.addView(caixaMenu, LinearLayout.LayoutParams(dp(if (modoGrupos) 300 else 270), MATCH))
     // Sem linha separando menu e conteúdo (nenhuma outra tela tem): o espaço já separa as duas colunas.

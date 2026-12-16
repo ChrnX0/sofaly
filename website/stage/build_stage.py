@@ -58,7 +58,30 @@ def fonts(prefix):
                 css += _face(prefix, fam, w, "greek", "manrope", w)
             else:
                 css += _face(prefix, fam, w, "greek", "manrope", GREEK_FOR_NUNITO[w])
-    return css
+    return css + FALLBACK_FACES
+
+
+# Fontes do sistema com a medida da Nunito/Manrope (size-adjust e ascent/descent medidos no Chromium, 16/12):
+# enquanto a fonte da web não chega, o texto já ocupa o mesmo espaço e o centro não pula na troca (CLS).
+# A = Arial/Liberation Sans (Windows, Mac, Linux); R = Roboto (Android).
+def _fallback(fam, wr, locs, size, asc, desc):
+    src = ",".join(f'local("{n}")' for n in locs)
+    return (f"@font-face{{font-family:{fam};font-weight:{wr};src:{src};size-adjust:{size}%;"
+            f"ascent-override:{asc}%;descent-override:{desc}%;line-gap-override:0%}}\n")
+
+
+_ARIAL = ("Arial", "ArialMT", "Liberation Sans")
+_ARIAL_B = ("Arial Bold", "Arial-BoldMT", "Liberation Sans Bold")
+_ROBOTO = ("Roboto", "Roboto-Regular", "Roboto Regular")
+_ROBOTO_B = ("Roboto Bold", "Roboto-Bold")
+FALLBACK_FACES = (
+    _fallback("NunitoA", "100 599", _ARIAL, 100.89, 100.21, 34.99)
+    + _fallback("NunitoA", "600 1000", _ARIAL_B, 96.94, 104.29, 36.41)
+    + _fallback("NunitoR", "100 599", _ROBOTO, 101.65, 99.46, 34.73)
+    + _fallback("NunitoR", "600 1000", _ROBOTO_B, 102.90, 98.25, 34.31)
+    + _fallback("ManropeA", "100 1000", _ARIAL_B, 99.55, 107.08, 30.14)
+    + _fallback("ManropeR", "100 1000", _ROBOTO_B, 105.67, 100.88, 28.39)
+)
 
 
 FIRST = {}  # texto do 1º cartão por idioma (para pré-renderizar o centro no HTML)

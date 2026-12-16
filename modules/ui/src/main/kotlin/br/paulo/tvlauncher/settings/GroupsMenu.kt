@@ -14,7 +14,7 @@ import br.paulo.tvlauncher.home.IconeCruz
 import br.paulo.tvlauncher.resources.R
 
 /*
- * Configurações em duas colunas (Paulo 15/12/2026, "B + duas colunas"): à esquerda a busca e os 11 grupos de
+ * Configurações em duas colunas (Paulo 15/12/2026, "B + duas colunas"): à esquerda a busca e os 7 grupos de
  * [ConfigGroups] em 3 blocos (Dia a dia, A casa, Manutenção); à direita as linhas do grupo escolhido.
  *
  * Porquê: 9 abas técnicas + portas obrigavam a saber ONDE mora cada ajuste (Hick: escolher entre 9 nomes abstratos).
@@ -30,28 +30,22 @@ private const val TAG_GRUPOS = "ConfigGrupos"
 private fun iconeDoGrupo(g: Grupo): IconeCruz.Tipo = when (g) {
     Grupo.TELA_INICIAL -> IconeCruz.Tipo.APLICATIVOS
     Grupo.ASSISTIR -> IconeCruz.Tipo.TV
-    Grupo.CRIANCAS -> IconeCruz.Tipo.SOFA
-    Grupo.VISITAS -> IconeCruz.Tipo.CENTRAL
-    Grupo.NOITE -> IconeCruz.Tipo.DORMIR
-    Grupo.AVISOS -> IconeCruz.Tipo.DESPERTADOR
-    Grupo.CASA_CONECTADA -> IconeCruz.Tipo.CASA
-    Grupo.CELULAR -> IconeCruz.Tipo.PAINEL
+    Grupo.FAMILIA -> IconeCruz.Tipo.SOFA
+    Grupo.ROTINA -> IconeCruz.Tipo.DORMIR
+    Grupo.CASA -> IconeCruz.Tipo.CASA
     Grupo.SISTEMA -> IconeCruz.Tipo.CONFIG
     Grupo.AJUDA -> IconeCruz.Tipo.AJUDA
-    Grupo.AVANCADO -> IconeCruz.Tipo.AJUSTE
 }
 
 /** O grupo que uma aba antiga abre por padrão (pedido por EXTRA_ABA, estado salvo antigo, linha sem dono conhecido). */
 internal fun grupoPadraoDaAba(aba: Int): Grupo = when (aba) {
     0 -> Grupo.TELA_INICIAL
     1 -> Grupo.ASSISTIR
-    2 -> Grupo.CRIANCAS
-    3 -> Grupo.NOITE
-    4 -> Grupo.CASA_CONECTADA
-    5 -> Grupo.CELULAR
-    6 -> Grupo.SISTEMA
+    2 -> Grupo.FAMILIA
+    3 -> Grupo.ROTINA
+    4, 5 -> Grupo.CASA
     7 -> Grupo.AJUDA
-    else -> Grupo.AVANCADO
+    else -> Grupo.SISTEMA
 }
 
 /** Título da linha na língua da TV -> grupo. Montado uma vez, das mesmas tabelas que o ConfigGroupsTest confere. */

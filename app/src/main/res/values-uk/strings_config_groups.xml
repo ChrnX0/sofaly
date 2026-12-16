@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
 <resources>
     <string name="cfgg_bloco_dia">Щодня</string>
     <string name="cfgg_bloco_casa">Дім</string>
     <string name="cfgg_bloco_manut">Обслуговування</string>
     <string name="cfgg_g1">Головний екран і вигляд</string>
     <string name="cfgg_g2">Перегляд</string>
-    <string name="cfgg_g3">Діти</string>
-    <string name="cfgg_g4">Гості</string>
-    <string name="cfgg_g5">Увімкнення, вимкнення і ніч</string>
-    <string name="cfgg_g6">Сповіщення на екрані</string>
-    <string name="cfgg_g7">Розумний дім</string>
-    <string name="cfgg_g8">Телефон і віддалений доступ</string>
-    <string name="cfgg_g9">Система і резервна копія</string>
-    <string name="cfgg_g10">Довідка</string>
-    <string name="cfgg_g11">Додатково</string>
+    <string name="cfgg_g3">Родина і гості</string>
+    <string name="cfgg_g4">День, ніч і сповіщення</string>
+    <string name="cfgg_g5">Дім і телефон</string>
+    <string name="cfgg_g6">Система і додатково</string>
+    <string name="cfgg_g7">Довідка</string>
     <string name="cfgg_g1_det">Тема, фон, картки, звуки</string>
     <string name="cfgg_g2_det">Звук, субтитри, ТБ і фільми</string>
-    <string name="cfgg_g3_det">PIN, дитячий режим, час сну</string>
-    <string name="cfgg_g4_det">Режим гостей, гостьовий Wi-Fi, правила</string>
-    <string name="cfgg_g5_det">Заставка, автовимкнення, нічний фільтр</string>
-    <string name="cfgg_g6_det">Погода, дверний дзвінок, сімейна дошка</string>
-    <string name="cfgg_g7_det">Сцени, автоматизації, пульт, мережа</string>
-    <string name="cfgg_g8_det">Панель, телефон, родина, мережевий диск</string>
-    <string name="cfgg_g9_det">Мова, резервна копія, пам’ять, оновлення</string>
-    <string name="cfgg_g10_det">Посібник, діагностика, повідомити про проблему</string>
-    <string name="cfgg_g11_det">Доповнення і технічні інструменти</string>
+    <string name="cfgg_g3_det">PIN, дитячий режим, час сну, гості</string>
+    <string name="cfgg_g4_det">Заставка, автовимкнення, погода, дзвінок</string>
+    <string name="cfgg_g5_det">Сцени, пульт, мережа, панель, телефон</string>
+    <string name="cfgg_g6_det">Мова, копія, оновлення, Додатки</string>
+    <string name="cfgg_g7_det">Посібник, діагностика, повідомити про проблему</string>
     <string name="cfgg_cartoes">Картки головного екрана · увімкнено %1$d з %2$d</string>
 </resources>

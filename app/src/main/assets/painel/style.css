@@ -2068,3 +2068,13 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 #iaClientes summary { min-height: 52px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 #formCampainha input, #formAvisos input { flex: 1 1 46%; }
 #formAvisos input { flex: 1 1 100%; }
+
+/* Painel UX v12 (15/12/2026): Celular e TV, "Mais opções" das páginas de Configurações e campos da IA no Sistema.
+   Porquê: Celular e TV gastava 4 linhas altas para 4 medidas curtas; o "Mais opções" era texto cinza solto, difícil de achar
+   e de acertar (Fitts); os campos da IA esticavam por 1000 px para digitar um modelo ou uma chave.
+   Para quê: ver as 4 medidas de uma vez (Gestalt: iguais ficam juntas), achar a gaveta como botão, digitar em campo do tamanho do conteúdo.
+   Como: só CSS, sem mexer na ordem do DOM (a ordem do Tab segue a visual). Referências Mobbin: Linear (configurações), Raycast, Home Assistant. */
+#celularImagemResultado { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pagina-ajustes .mais-opcoes > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 15px; font-weight: 700; cursor: pointer; }
+.pagina-ajustes .mais-opcoes > summary:hover, .pagina-ajustes .mais-opcoes[open] > summary { color: var(--texto); }
+#cartaoSofyIa input[type=text], #cartaoSofyIa input[type=password], #cartaoSofyIa input[type=number], #cartaoSofyIa input[type=url] { max-width: 560px; }

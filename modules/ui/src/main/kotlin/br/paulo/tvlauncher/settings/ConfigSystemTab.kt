@@ -16,6 +16,7 @@ import br.paulo.tvlauncher.LinhaCfg
 import br.paulo.tvlauncher.settings.Desfazer
 import br.paulo.tvlauncher.Estilo
 import br.paulo.tvlauncher.ExtrasActivity
+import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.StorageActivity
 import br.paulo.tvlauncher.settings.TelaMudancas
@@ -103,12 +104,19 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     secao(c, getString(R.string.cfg_sec_atualizacao))
     lateinit var linhaAtualiza: LinhaCfg
     lateinit var linhaInstalar: LinhaCfg
+    // pendente() e estado() leem o arquivo do vigia (com trava): sempre no fundo, a linha é preenchida depois
+    // (DiscoNasTelasCasaTest, 16/12/2026: com 7 grupos a aba Sistema é montada ao abrir Casa, Ajuda e Sistema).
     fun mostrarInstalar() {
-        val n = Atualizador.pendente(this)
-        linhaInstalar.visibility = if (n == null) View.GONE else View.VISIBLE
-        if (n != null) linhaInstalar.montarLinha(getString(R.string.cfg_instalar, n), getString(R.string.cfg_instalar_det))
+        Fundo.rodar("cfg-atualiza") {
+            val n = Atualizador.pendente(this)
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                linhaInstalar.visibility = if (n == null) View.GONE else View.VISIBLE
+                if (n != null) linhaInstalar.montarLinha(getString(R.string.cfg_instalar, n), getString(R.string.cfg_instalar_det))
+            }
+        }
     }
-    linhaAtualiza = linha(getString(R.string.cfg_atualizar), getString(R.string.cfg_atualizar_det, versaoInstalada().toString(), Atualizador.estado(this).substringBefore(" · OK")), seta = true) {
+    linhaAtualiza = linha(getString(R.string.cfg_atualizar), getString(R.string.cfg_atualizar_det, versaoInstalada().toString(), "…"), seta = true) {
         linhaAtualiza.detalhe(getString(R.string.cfg_procurando))
         Atualizador.verificar(this, instalar = false) { r -> runOnUiThread { if (!isDestroyed) { linhaAtualiza.detalhe(r); mostrarInstalar() } } }
     }
@@ -119,6 +127,13 @@ internal fun ConfigLauncherActivity.abaSistema(c: LinearLayout) {
     }
     c.addView(linhaAtualiza, lp())
     c.addView(linhaInstalar, lp())
+    linhaInstalar.visibility = View.GONE
+    Fundo.rodar("cfg-atualiza") {
+        val estado = Atualizador.estado(this).substringBefore(" · OK")
+        runOnUiThread {
+            if (!isDestroyed) linhaAtualiza.detalhe(getString(R.string.cfg_atualizar_det, versaoInstalada().toString(), estado))
+        }
+    }
     mostrarInstalar()
     // Esta versão (14/11/2026, ideias 45 e 63): o que mudou e o roteiro de conferência com o controle.
     val novidades = Novidades.itens(this)

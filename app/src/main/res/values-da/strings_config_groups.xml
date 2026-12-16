@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
 <resources>
     <string name="cfgg_bloco_dia">Hverdag</string>
     <string name="cfgg_bloco_casa">Hjemmet</string>
     <string name="cfgg_bloco_manut">Vedligeholdelse</string>
     <string name="cfgg_g1">Startskærm og udseende</string>
     <string name="cfgg_g2">Se</string>
-    <string name="cfgg_g3">Børn</string>
-    <string name="cfgg_g4">Besøg og gæster</string>
-    <string name="cfgg_g5">Tænd, sluk og nat</string>
-    <string name="cfgg_g6">Beskeder på skærmen</string>
-    <string name="cfgg_g7">Smart hjem</string>
-    <string name="cfgg_g8">Mobil og fjernadgang</string>
-    <string name="cfgg_g9">System og sikkerhedskopi</string>
-    <string name="cfgg_g10">Hjælp</string>
-    <string name="cfgg_g11">Avanceret</string>
+    <string name="cfgg_g3">Familie og gæster</string>
+    <string name="cfgg_g4">Dag, nat og beskeder</string>
+    <string name="cfgg_g5">Hjem og telefon</string>
+    <string name="cfgg_g6">System og avanceret</string>
+    <string name="cfgg_g7">Hjælp</string>
     <string name="cfgg_g1_det">Tema, baggrund, kort, lyde</string>
     <string name="cfgg_g2_det">Lyd, undertekster, tv og film</string>
-    <string name="cfgg_g3_det">PIN, børnetilstand, sengetid</string>
-    <string name="cfgg_g4_det">Besøgstilstand, gæste-wifi, husregler</string>
-    <string name="cfgg_g5_det">Pauseskærm, auto-sluk, natfilter</string>
-    <string name="cfgg_g6_det">Vejr, dørklokke, familietavle</string>
-    <string name="cfgg_g7_det">Scener, automatiseringer, fjernbetjening, netværk</string>
-    <string name="cfgg_g8_det">Panel, mobil, familie, netværksdrev</string>
-    <string name="cfgg_g9_det">Sprog, sikkerhedskopi, lager, opdateringer</string>
-    <string name="cfgg_g10_det">Manual, fejlfinding, rapportér et problem</string>
-    <string name="cfgg_g11_det">Ekstra og tekniske værktøjer</string>
+    <string name="cfgg_g3_det">PIN, børnetilstand, sengetid, gæster</string>
+    <string name="cfgg_g4_det">Pauseskærm, auto-sluk, vejr, dørklokke</string>
+    <string name="cfgg_g5_det">Scener, fjernbetjening, netværk, panel, telefon</string>
+    <string name="cfgg_g6_det">Sprog, backup, opdateringer, Ekstra</string>
+    <string name="cfgg_g7_det">Manual, fejlfinding, rapportér et problem</string>
     <string name="cfgg_cartoes">Kort på startskærmen · %1$d af %2$d slået til</string>
 </resources>

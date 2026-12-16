@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
 <resources>
     <string name="cfgg_bloco_dia">Día a día</string>
     <string name="cfgg_bloco_casa">La casa</string>
     <string name="cfgg_bloco_manut">Mantenimiento</string>
     <string name="cfgg_g1">Pantalla de inicio y aspecto</string>
     <string name="cfgg_g2">Ver</string>
-    <string name="cfgg_g3">Niños</string>
-    <string name="cfgg_g4">Visitas e invitados</string>
-    <string name="cfgg_g5">Encender, apagar y noche</string>
-    <string name="cfgg_g6">Avisos en pantalla</string>
-    <string name="cfgg_g7">Casa conectada</string>
-    <string name="cfgg_g8">Móvil y acceso remoto</string>
-    <string name="cfgg_g9">Sistema y copia</string>
-    <string name="cfgg_g10">Ayuda</string>
-    <string name="cfgg_g11">Avanzado</string>
+    <string name="cfgg_g3">Familia y visitas</string>
+    <string name="cfgg_g4">Día, noche y avisos</string>
+    <string name="cfgg_g5">Casa y móvil</string>
+    <string name="cfgg_g6">Sistema y avanzado</string>
+    <string name="cfgg_g7">Ayuda</string>
     <string name="cfgg_g1_det">Tema, fondo, tarjetas, sonidos</string>
     <string name="cfgg_g2_det">Audio, subtítulos, TV y películas</string>
-    <string name="cfgg_g3_det">PIN, modo infantil, hora de dormir</string>
-    <string name="cfgg_g4_det">Modo visita, Wi-Fi de invitados, reglas</string>
-    <string name="cfgg_g5_det">Salvapantallas, apagado automático, filtro nocturno</string>
-    <string name="cfgg_g6_det">Tiempo, timbre, tablón familiar</string>
-    <string name="cfgg_g7_det">Escenas, automatizaciones, mando, red</string>
-    <string name="cfgg_g8_det">Panel, móvil, familia, unidad de red</string>
-    <string name="cfgg_g9_det">Idioma, copia, almacenamiento, versión</string>
-    <string name="cfgg_g10_det">Manual, diagnóstico, informar de un problema</string>
-    <string name="cfgg_g11_det">Extras y herramientas técnicas</string>
+    <string name="cfgg_g3_det">PIN, modo infantil, hora de dormir, invitados</string>
+    <string name="cfgg_g4_det">Salvapantallas, apagado automático, tiempo, timbre</string>
+    <string name="cfgg_g5_det">Escenas, mando, red, panel, móvil</string>
+    <string name="cfgg_g6_det">Idioma, copia, actualizaciones, Extras</string>
+    <string name="cfgg_g7_det">Manual, diagnóstico, informar de un problema</string>
     <string name="cfgg_cartoes">Tarjetas de la pantalla de inicio · %1$d de %2$d activadas</string>
 </resources>
