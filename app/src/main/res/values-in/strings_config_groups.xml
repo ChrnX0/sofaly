@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
 <resources>
     <string name="cfgg_bloco_dia">Sehari-hari</string>
     <string name="cfgg_bloco_casa">Rumah</string>
     <string name="cfgg_bloco_manut">Perawatan</string>
     <string name="cfgg_g1">Layar utama dan tampilan</string>
     <string name="cfgg_g2">Menonton</string>
-    <string name="cfgg_g3">Anak-anak</string>
-    <string name="cfgg_g4">Kunjungan dan tamu</string>
-    <string name="cfgg_g5">Nyala, mati, dan malam</string>
-    <string name="cfgg_g6">Pemberitahuan di layar</string>
-    <string name="cfgg_g7">Rumah pintar</string>
-    <string name="cfgg_g8">Ponsel dan akses jarak jauh</string>
-    <string name="cfgg_g9">Sistem dan cadangan</string>
-    <string name="cfgg_g10">Bantuan</string>
-    <string name="cfgg_g11">Lanjutan</string>
+    <string name="cfgg_g3">Keluarga dan tamu</string>
+    <string name="cfgg_g4">Siang, malam, dan peringatan</string>
+    <string name="cfgg_g5">Rumah dan ponsel</string>
+    <string name="cfgg_g6">Sistem dan lanjutan</string>
+    <string name="cfgg_g7">Bantuan</string>
     <string name="cfgg_g1_det">Tema, latar, kartu, suara</string>
     <string name="cfgg_g2_det">Audio, subtitel, TV dan film</string>
-    <string name="cfgg_g3_det">PIN, mode anak, waktu tidur</string>
-    <string name="cfgg_g4_det">Mode kunjungan, Wi-Fi tamu, aturan rumah</string>
-    <string name="cfgg_g5_det">Screensaver, mati otomatis, filter malam</string>
-    <string name="cfgg_g6_det">Cuaca, bel pintu, papan keluarga</string>
-    <string name="cfgg_g7_det">Adegan, otomatisasi, remote, jaringan</string>
-    <string name="cfgg_g8_det">Panel, ponsel, keluarga, drive jaringan</string>
-    <string name="cfgg_g9_det">Bahasa, cadangan, penyimpanan, pembaruan</string>
-    <string name="cfgg_g10_det">Panduan, diagnosis, laporkan masalah</string>
-    <string name="cfgg_g11_det">Ekstra dan alat teknis</string>
+    <string name="cfgg_g3_det">PIN, mode anak, jam tidur, tamu</string>
+    <string name="cfgg_g4_det">Screensaver, mati otomatis, cuaca, bel pintu</string>
+    <string name="cfgg_g5_det">Adegan, remote, jaringan, panel, ponsel</string>
+    <string name="cfgg_g6_det">Bahasa, cadangan, pembaruan, Ekstra</string>
+    <string name="cfgg_g7_det">Panduan, diagnosis, laporkan masalah</string>
     <string name="cfgg_cartoes">Kartu layar utama · %1$d dari %2$d aktif</string>
 </resources>

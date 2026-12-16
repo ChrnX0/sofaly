@@ -3,14 +3,14 @@ package br.paulo.tvlauncher.settings
 import br.paulo.tvlauncher.resources.R
 
 /**
- * As Configurações agrupadas por tarefa (15/12/2026): 3 blocos e 11 grupos, para quem procura um ajuste pelo que
+ * As Configurações agrupadas por tarefa (15/12/2026): 3 blocos e 7 grupos (16/12/2026: eram 11; Hick, menos escolhas na 1ª coluna), para quem procura um ajuste pelo que
  * quer fazer ("as crianças", "a noite") e não pelo nome técnico.
  *
  * Porquê: Paulo achou a tela de Configurações ruim de navegar (9 abas com nomes de sistema, ~217 ajustes) e pediu
  * "algo melhor classificado/agrupado". Para quê: achar o ajuste pela tarefa, sem decorar onde ele mora.
  * Como: cada linha que existe hoje na TV aponta para um [Grupo] pelo nome do seu título ([POR_TITULO]) e cada chave
  * dos Extras pelo seu nome ([POR_CHAVE_EXTRAS]). Paulo escolheu "B + duas colunas" (15/12/2026): no uso Completo a
- * tela mostra à esquerda a busca e os 11 grupos e à direita as linhas do grupo (GroupsMenu.kt, em :ui), com os
+ * tela mostra à esquerda a busca e os 7 grupos e à direita as linhas do grupo (GroupsMenu.kt, em :ui), com os
  * cartões da tela inicial num cabeçalho que abre no lugar. Com o que se liga: a busca dos ajustes ([BuscaAjustes]) e o mapa de abas
  * dos Extras ([ExtrasAbas]). ConfigGroupsTest garante que toda linha nova das Configurações e toda chave nova dos
  * Extras ganhe um grupo.
@@ -24,15 +24,11 @@ enum class Bloco(val titulo: Int) {
 enum class Grupo(val bloco: Bloco, val titulo: Int, val detalhe: Int) {
     TELA_INICIAL(Bloco.DIA_A_DIA, R.string.cfgg_g1, R.string.cfgg_g1_det),
     ASSISTIR(Bloco.DIA_A_DIA, R.string.cfgg_g2, R.string.cfgg_g2_det),
-    CRIANCAS(Bloco.DIA_A_DIA, R.string.cfgg_g3, R.string.cfgg_g3_det),
-    VISITAS(Bloco.DIA_A_DIA, R.string.cfgg_g4, R.string.cfgg_g4_det),
-    NOITE(Bloco.CASA, R.string.cfgg_g5, R.string.cfgg_g5_det),
-    AVISOS(Bloco.CASA, R.string.cfgg_g6, R.string.cfgg_g6_det),
-    CASA_CONECTADA(Bloco.CASA, R.string.cfgg_g7, R.string.cfgg_g7_det),
-    CELULAR(Bloco.CASA, R.string.cfgg_g8, R.string.cfgg_g8_det),
-    SISTEMA(Bloco.MANUTENCAO, R.string.cfgg_g9, R.string.cfgg_g9_det),
-    AJUDA(Bloco.MANUTENCAO, R.string.cfgg_g10, R.string.cfgg_g10_det),
-    AVANCADO(Bloco.MANUTENCAO, R.string.cfgg_g11, R.string.cfgg_g11_det),
+    FAMILIA(Bloco.DIA_A_DIA, R.string.cfgg_g3, R.string.cfgg_g3_det),
+    ROTINA(Bloco.CASA, R.string.cfgg_g4, R.string.cfgg_g4_det),
+    CASA(Bloco.CASA, R.string.cfgg_g5, R.string.cfgg_g5_det),
+    SISTEMA(Bloco.MANUTENCAO, R.string.cfgg_g6, R.string.cfgg_g6_det),
+    AJUDA(Bloco.MANUTENCAO, R.string.cfgg_g7, R.string.cfgg_g7_det),
 }
 
 object ConfigGroups {
@@ -80,88 +76,88 @@ object ConfigGroups {
         "legenda_conta_titulo" to Grupo.ASSISTIR,
         "quadros_opcao" to Grupo.ASSISTIR,
         "sv_linha" to Grupo.ASSISTIR,
-        // CRIANCAS
-        "browser_kids_sites" to Grupo.CRIANCAS,
-        "cfg_infantil" to Grupo.CRIANCAS,
-        "cfg_infantil_escolher" to Grupo.CRIANCAS,
-        "cl_aba_parental" to Grupo.CRIANCAS,
-        "cl_definir_pin" to Grupo.CRIANCAS,
-        "cl_escolher_bloqueados" to Grupo.CRIANCAS,
-        "cl_liberar_todos" to Grupo.CRIANCAS,
-        "fam_pin" to Grupo.CRIANCAS,
-        "idade_titulo" to Grupo.CRIANCAS,
-        // VISITAS
-        "cfg_visita" to Grupo.VISITAS,
-        "cl_apps_visita" to Grupo.VISITAS,
-        "hos_apps" to Grupo.VISITAS,
-        "hos_encerrar" to Grupo.VISITAS,
-        "hos_hora" to Grupo.VISITAS,
-        "hos_regras" to Grupo.VISITAS,
-        "hos_saida" to Grupo.VISITAS,
-        "hos_titulo" to Grupo.VISITAS,
-        "hos_total" to Grupo.VISITAS,
-        "l51_wifi_qr_titulo" to Grupo.VISITAS,
-        "l51_wifi_titulo" to Grupo.VISITAS,
-        // NOITE
-        "cl_desligar" to Grupo.NOITE,
-        "cl_protetor" to Grupo.NOITE,
-        "cl_sono_titulo" to Grupo.NOITE,
-        "ds_comecar" to Grupo.NOITE,
-        "qrd_fotos" to Grupo.NOITE,
-        "rw_voltar2" to Grupo.NOITE,
-        "sh_fundo" to Grupo.NOITE,
-        "sh_ilha_amanha" to Grupo.NOITE,
-        "sh_ilha_clima" to Grupo.NOITE,
-        "sh_ilha_contagem" to Grupo.NOITE,
-        "sh_modo" to Grupo.NOITE,
-        "sh_rodar" to Grupo.NOITE,
-        "sh_tocando" to Grupo.NOITE,
-        "sh_vidro" to Grupo.NOITE,
-        "slk_hora" to Grupo.NOITE,
-        "slk_ilha" to Grupo.NOITE,
-        "slk_lugar" to Grupo.NOITE,
-        "su_acordar" to Grupo.NOITE,
-        "su_esperar" to Grupo.NOITE,
-        "su_horario" to Grupo.NOITE,
-        "su_titulo" to Grupo.NOITE,
-        // AVISOS
-        "ao_cfg" to Grupo.AVISOS,
-        "cl_aviso_chuva" to Grupo.AVISOS,
-        "cl_end_clima" to Grupo.AVISOS,
-        "rc_titulo" to Grupo.AVISOS,
-        "tp_cfg" to Grupo.AVISOS,
-        "tvm_mural_titulo" to Grupo.AVISOS,
-        // CASA_CONECTADA
-        "aut_titulo" to Grupo.CASA_CONECTADA,
-        "casa_titulo" to Grupo.CASA_CONECTADA,
-        "cfg_dns" to Grupo.CASA_CONECTADA,
-        "cfg_velocidade" to Grupo.CASA_CONECTADA,
-        "pr_cenas" to Grupo.CASA_CONECTADA,
-        "tec_titulo" to Grupo.CASA_CONECTADA,
-        "tvc_roteador_titulo" to Grupo.CASA_CONECTADA,
-        "tvc_time_titulo" to Grupo.CASA_CONECTADA,
-        "tvc_un_aviso" to Grupo.CASA_CONECTADA,
-        "tvc_un_cert" to Grupo.CASA_CONECTADA,
-        "tvc_un_chave" to Grupo.CASA_CONECTADA,
-        "tvc_un_endereco" to Grupo.CASA_CONECTADA,
-        "tvc_un_ligado" to Grupo.CASA_CONECTADA,
-        // CELULAR
-        "cl_acesso_claude" to Grupo.CELULAR,
-        "cl_cf_pin" to Grupo.CELULAR,
-        "cl_conectar_qr" to Grupo.CELULAR,
-        "cl_entrar_celular" to Grupo.CELULAR,
-        "cl_logins" to Grupo.CELULAR,
-        "cl_painel" to Grupo.CELULAR,
-        "cl_rede_tailscale" to Grupo.CELULAR,
-        "cl_shell_claude" to Grupo.CELULAR,
-        "cuidar_titulo" to Grupo.CELULAR,
-        "mtp_pcs" to Grupo.CELULAR,
-        "ur_titulo" to Grupo.CELULAR,
+        // FAMILIA (crianças)
+        "browser_kids_sites" to Grupo.FAMILIA,
+        "cfg_infantil" to Grupo.FAMILIA,
+        "cfg_infantil_escolher" to Grupo.FAMILIA,
+        "cl_aba_parental" to Grupo.FAMILIA,
+        "cl_definir_pin" to Grupo.FAMILIA,
+        "cl_escolher_bloqueados" to Grupo.FAMILIA,
+        "cl_liberar_todos" to Grupo.FAMILIA,
+        "fam_pin" to Grupo.FAMILIA,
+        "idade_titulo" to Grupo.FAMILIA,
+        // FAMILIA (visitas)
+        "cfg_visita" to Grupo.FAMILIA,
+        "cl_apps_visita" to Grupo.FAMILIA,
+        "hos_apps" to Grupo.FAMILIA,
+        "hos_encerrar" to Grupo.FAMILIA,
+        "hos_hora" to Grupo.FAMILIA,
+        "hos_regras" to Grupo.FAMILIA,
+        "hos_saida" to Grupo.FAMILIA,
+        "hos_titulo" to Grupo.FAMILIA,
+        "hos_total" to Grupo.FAMILIA,
+        "l51_wifi_qr_titulo" to Grupo.FAMILIA,
+        "l51_wifi_titulo" to Grupo.FAMILIA,
+        // ROTINA (noite)
+        "cl_desligar" to Grupo.ROTINA,
+        "cl_protetor" to Grupo.ROTINA,
+        "cl_sono_titulo" to Grupo.ROTINA,
+        "ds_comecar" to Grupo.ROTINA,
+        "qrd_fotos" to Grupo.ROTINA,
+        "rw_voltar2" to Grupo.ROTINA,
+        "sh_fundo" to Grupo.ROTINA,
+        "sh_ilha_amanha" to Grupo.ROTINA,
+        "sh_ilha_clima" to Grupo.ROTINA,
+        "sh_ilha_contagem" to Grupo.ROTINA,
+        "sh_modo" to Grupo.ROTINA,
+        "sh_rodar" to Grupo.ROTINA,
+        "sh_tocando" to Grupo.ROTINA,
+        "sh_vidro" to Grupo.ROTINA,
+        "slk_hora" to Grupo.ROTINA,
+        "slk_ilha" to Grupo.ROTINA,
+        "slk_lugar" to Grupo.ROTINA,
+        "su_acordar" to Grupo.ROTINA,
+        "su_esperar" to Grupo.ROTINA,
+        "su_horario" to Grupo.ROTINA,
+        "su_titulo" to Grupo.ROTINA,
+        // ROTINA (avisos)
+        "ao_cfg" to Grupo.ROTINA,
+        "cl_aviso_chuva" to Grupo.ROTINA,
+        "cl_end_clima" to Grupo.ROTINA,
+        "rc_titulo" to Grupo.ROTINA,
+        "tp_cfg" to Grupo.ROTINA,
+        "tvm_mural_titulo" to Grupo.ROTINA,
+        // CASA (casa conectada)
+        "aut_titulo" to Grupo.CASA,
+        "casa_titulo" to Grupo.CASA,
+        "cfg_dns" to Grupo.CASA,
+        "cfg_velocidade" to Grupo.CASA,
+        "pr_cenas" to Grupo.CASA,
+        "tec_titulo" to Grupo.CASA,
+        "tvc_roteador_titulo" to Grupo.CASA,
+        "tvc_time_titulo" to Grupo.CASA,
+        "tvc_un_aviso" to Grupo.CASA,
+        "tvc_un_cert" to Grupo.CASA,
+        "tvc_un_chave" to Grupo.CASA,
+        "tvc_un_endereco" to Grupo.CASA,
+        "tvc_un_ligado" to Grupo.CASA,
+        // CASA (celular)
+        "cl_acesso_claude" to Grupo.CASA,
+        "cl_cf_pin" to Grupo.CASA,
+        "cl_conectar_qr" to Grupo.CASA,
+        "cl_entrar_celular" to Grupo.CASA,
+        "cl_logins" to Grupo.CASA,
+        "cl_painel" to Grupo.CASA,
+        "cl_rede_tailscale" to Grupo.CASA,
+        "cl_shell_claude" to Grupo.CASA,
+        "cuidar_titulo" to Grupo.CASA,
+        "mtp_pcs" to Grupo.CASA,
+        "ur_titulo" to Grupo.CASA,
         // SISTEMA
         "app_language_title" to Grupo.SISTEMA,
         "bkn_titulo" to Grupo.SISTEMA,
         "vlt_titulo" to Grupo.SISTEMA,
-        "lpush_titulo" to Grupo.CELULAR,
+        "lpush_titulo" to Grupo.CASA,
         "brand_splash" to Grupo.SISTEMA,
         "cfg_atualizar" to Grupo.SISTEMA,
         "cfg_instalar" to Grupo.SISTEMA,
@@ -177,20 +173,20 @@ object ConfigGroups {
         "ver_novidades" to Grupo.SISTEMA,
         // AJUDA
         "cl_demo" to Grupo.AJUDA,
-        // AVANCADO
-        "cfg_parear" to Grupo.AVANCADO,
-        "cfg_perm_fixas" to Grupo.AVANCADO,
-        "cfg_vig_liberar" to Grupo.AVANCADO,
-        "cl_liberar_tudo" to Grupo.AVANCADO,
-        "cl_mostrar_todos" to Grupo.AVANCADO,
-        "dd_titulo" to Grupo.AVANCADO,
-        "elv_lp_titulo" to Grupo.AVANCADO,
-        "emd_titulo" to Grupo.AVANCADO,
-        "emp_titulo" to Grupo.AVANCADO,
-        "extras_titulo" to Grupo.AVANCADO,
-        "fb_desfazer" to Grupo.AVANCADO,
-        "fb_titulo" to Grupo.AVANCADO,
-        "osh_titulo" to Grupo.AVANCADO,
+        // SISTEMA (avançado)
+        "cfg_parear" to Grupo.SISTEMA,
+        "cfg_perm_fixas" to Grupo.SISTEMA,
+        "cfg_vig_liberar" to Grupo.SISTEMA,
+        "cl_liberar_tudo" to Grupo.SISTEMA,
+        "cl_mostrar_todos" to Grupo.SISTEMA,
+        "dd_titulo" to Grupo.SISTEMA,
+        "elv_lp_titulo" to Grupo.SISTEMA,
+        "emd_titulo" to Grupo.SISTEMA,
+        "emp_titulo" to Grupo.SISTEMA,
+        "extras_titulo" to Grupo.SISTEMA,
+        "fb_desfazer" to Grupo.SISTEMA,
+        "fb_titulo" to Grupo.SISTEMA,
+        "osh_titulo" to Grupo.SISTEMA,
     )
 
     /** Chave dos Extras (ExtrasAbas.MAPA) → grupo. */
@@ -213,36 +209,36 @@ object ConfigGroups {
         // ASSISTIR
         "ENTRADAS_TV" to Grupo.ASSISTIR,
         "MODO_JOGO" to Grupo.ASSISTIR,
-        // CRIANCAS
-        "HORA_DORMIR" to Grupo.CRIANCAS,
-        "PIN_HOME" to Grupo.CRIANCAS,
-        "TEMPO_TELA" to Grupo.CRIANCAS,
-        // NOITE
-        "FILTRO_NOTURNO" to Grupo.NOITE,
-        "PRESENCA" to Grupo.NOITE,
-        "SONO_SUAVE" to Grupo.NOITE,
-        // AVISOS
-        "AGENDA_TODAS" to Grupo.AVISOS,
-        "AVISO_ALARME" to Grupo.AVISOS,
-        "AVISO_CAMPAINHA" to Grupo.AVISOS,
-        "AVISO_PESSOA" to Grupo.AVISOS,
-        "MURAL" to Grupo.AVISOS,
-        "NAO_PERTURBE" to Grupo.AVISOS,
-        "NAO_PERTURBE_FILME" to Grupo.AVISOS,
-        // CASA_CONECTADA
-        "DIARIO_DNS" to Grupo.CASA_CONECTADA,
-        // CELULAR
-        "RECADO_LINK" to Grupo.CELULAR,
-        "VER_TELA" to Grupo.CELULAR,
+        // FAMILIA (crianças)
+        "HORA_DORMIR" to Grupo.FAMILIA,
+        "PIN_HOME" to Grupo.FAMILIA,
+        "TEMPO_TELA" to Grupo.FAMILIA,
+        // ROTINA (noite)
+        "FILTRO_NOTURNO" to Grupo.ROTINA,
+        "PRESENCA" to Grupo.ROTINA,
+        "SONO_SUAVE" to Grupo.ROTINA,
+        // ROTINA (avisos)
+        "AGENDA_TODAS" to Grupo.ROTINA,
+        "AVISO_ALARME" to Grupo.ROTINA,
+        "AVISO_CAMPAINHA" to Grupo.ROTINA,
+        "AVISO_PESSOA" to Grupo.ROTINA,
+        "MURAL" to Grupo.ROTINA,
+        "NAO_PERTURBE" to Grupo.ROTINA,
+        "NAO_PERTURBE_FILME" to Grupo.ROTINA,
+        // CASA (casa conectada)
+        "DIARIO_DNS" to Grupo.CASA,
+        // CASA (celular)
+        "RECADO_LINK" to Grupo.CASA,
+        "VER_TELA" to Grupo.CASA,
         // SISTEMA
         "JANELA_OTA" to Grupo.SISTEMA,
         "MODO_LEVE" to Grupo.SISTEMA,
         "RETROSPECTIVA" to Grupo.SISTEMA,
         "RETROSPECTIVA_ANO" to Grupo.SISTEMA,
-        // AVANCADO
-        "ABERTURA_PRONTA" to Grupo.AVANCADO,
-        "DEBLOAT_POS_OTA" to Grupo.AVANCADO,
-        "TRAVAR_CRITICOS" to Grupo.AVANCADO,
+        // SISTEMA (avançado)
+        "ABERTURA_PRONTA" to Grupo.SISTEMA,
+        "DEBLOAT_POS_OTA" to Grupo.SISTEMA,
+        "TRAVAR_CRITICOS" to Grupo.SISTEMA,
     )
 
     /**

@@ -373,7 +373,7 @@ internal fun ConfigLauncherActivity.mostrarDicaDasPortas() {
 
 /** Menu da esquerda com a porta aberta: só as abas dela (ou só "Buscar", na busca). */
 internal fun ConfigLauncherActivity.menuDaPorta() {
-    if (modoGrupos) {   // modo dos grupos: as abas ficam escondidas, o menu é "Buscar" + os 11 grupos
+    if (modoGrupos) {   // modo dos grupos: as abas ficam escondidas, o menu é "Buscar" + os 7 grupos
         itemBusca?.visibility = View.VISIBLE
         itensMenu.forEach { it.visibility = View.GONE }
         return

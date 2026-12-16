@@ -57,7 +57,7 @@ class ConversaComTest {
             Intent(app, ConfigLauncherActivity::class.java).putExtra(ConfigLauncherActivity.EXTRA_ABA, aba)).setup().get()
         ShadowLooper.idleMainLooper(1500, TimeUnit.MILLISECONDS)
         // A aba 2 abre o grupo Crianças; as seções de relação ("Visitas") ficam no grupo Visitas, que traz o "Conversa com".
-        if (aba == 2 && c.modoGrupos) { c.abrirGrupo(Grupo.VISITAS); ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS) }
+        if (aba == 2 && c.modoGrupos) { c.abrirGrupo(Grupo.FAMILIA); ShadowLooper.idleMainLooper(500, TimeUnit.MILLISECONDS) }
         return c
     }
 
