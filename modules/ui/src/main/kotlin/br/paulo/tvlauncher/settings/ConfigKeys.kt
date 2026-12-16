@@ -48,14 +48,20 @@ internal fun ConfigLauncherActivity.primeiroFocavel(v: View): View? {
 }
 
 internal fun ConfigLauncherActivity.mostrarDica(noMenu: Boolean) {
+    // Cada foco chamava isto e refazia a barra de dicas (views novas + layout) mesmo sem mudar nada (Depuração, 16/12/2026).
+    // A barra montada leva a sua chave na tag; a das portas (mostrarDicaDasPortas) não leva, então sempre é trocada.
+    val chave = "dica|$painel|$noMenu"
+    if (dica.childCount == 1 && dica.getChildAt(0).tag == chave) return
     dica.removeAllViews()
-    if (painel) {   // painel: abas em cima (◀▶), opções embaixo; ◀▶ também mudam o valor da linha
-        dica.addView(if (noMenu) Estilo.barraDicas(this, "◀▶" to getString(R.string.cl_dica_aba), "▼ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar))
-            else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "◀▶ OK" to getString(R.string.cl_dica_mudar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar)))
-        return
+    val barra = if (painel) {   // painel: abas em cima (◀▶), opções embaixo; ◀▶ também mudam o valor da linha
+        if (noMenu) Estilo.barraDicas(this, "◀▶" to getString(R.string.cl_dica_aba), "▼ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar))
+        else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "◀▶ OK" to getString(R.string.cl_dica_mudar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar))
+    } else {
+        if (noMenu) Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_aba), "▶ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_sair))
+        else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "OK" to getString(R.string.cl_dica_mudar), "◀ " + getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar))
     }
-    dica.addView(if (noMenu) Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_aba), "▶ OK" to getString(R.string.cl_dica_entrar), getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_sair))
-        else Estilo.barraDicas(this, "▲▼" to getString(R.string.cl_dica_escolher), "OK" to getString(R.string.cl_dica_mudar), "◀ " + getString(R.string.cl_tecla_voltar) to getString(R.string.cl_dica_voltar)))
+    barra.tag = chave
+    dica.addView(barra)
 }
 
 /**

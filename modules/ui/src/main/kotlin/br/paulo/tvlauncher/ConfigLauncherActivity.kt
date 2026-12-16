@@ -209,7 +209,9 @@ class ConfigLauncherActivity : Activity() {
     internal var abasPorGrupo: Map<Grupo, Set<Int>>? = null
     internal val gruposDasSecoes = HashMap<String, Grupo>()   // "aba|seção" -> grupo, para as pílulas "Conversa com"
     internal var cartoesAbertos = false
-    internal val trocarGrupo = Runnable { mostrarGrupo(grupoAtual) }
+    // Marcas de atrace (`atrace -a tv.sofaly.launcher view`): mostram quanto custa montar o grupo/aba à direita a cada
+    // pausa do foco no menu, o suspeito maior do p99 das Configurações (Depuração, 16/12/2026).
+    internal val trocarGrupo = Runnable { android.os.Trace.beginSection("cfg:grupo"); try { mostrarGrupo(grupoAtual) } finally { android.os.Trace.endSection() } }
     /** Mostra o grupo [g] à direita, como o foco no item dele faz (os testes de tela usam para chegar a um grupo). */
     fun abrirGrupo(g: Grupo) { grupoAtual = g; mostrarGrupo(g); pintarGrupos() }
     var abaMontada = -1   // qual aba está desenhada no conteúdo agora
@@ -454,7 +456,17 @@ class ConfigLauncherActivity : Activity() {
     }
 
     /** Menu das abas no sistema de design: foco = pílula branca com texto escuro; aba aberta = pílula clara. */
+    /**
+     * Último estado pintado de cada item do menu (Depuração, 16/12/2026). O foco repinta o menu inteiro a cada ▲▼, e cada
+     * pintura criava fundos novos e trocava a fonte (pede novo layout) até em item que não mudou: p99 de 900 ms nas
+     * Configurações. Com a chave igual (foco, escolhido, jeito do foco), o item fica como está.
+     */
+    private val pintado = java.util.WeakHashMap<TextView, Int>()
+
     internal fun pintarItemMenu(t: TextView, foco: Boolean, escolhido: Boolean) {
+        val chave = (if (foco) 1 else 0) or (if (escolhido) 2 else 0) or (Estilo.focoAtual(this).ordinal shl 2)
+        if (pintado[t] == chave) return
+        pintado[t] = chave
         // Régua 22/11/2026: o foco no jeito escolhido (Fio, Véu ou Quadro); só o Quadro escurece o texto.
         t.setTextColor(when { foco && Estilo.focoEscurece(this) -> Estilo.TEXTO_NO_FOCO; foco || escolhido -> Estilo.TEXTO; else -> Estilo.TEXTO_2 })
         t.typeface = Estilo.fonte(if (foco || escolhido) 400 else 300)
@@ -466,7 +478,7 @@ class ConfigLauncherActivity : Activity() {
         }
     }
 
-    internal val trocarAba = Runnable { mostrarAba(abaAtual) }
+    internal val trocarAba = Runnable { android.os.Trace.beginSection("cfg:aba"); try { mostrarAba(abaAtual) } finally { android.os.Trace.endSection() } }
 
     internal fun mostrarAba(i: Int) {
         if (modoGrupos && indexando < 0 && !montandoGrupo) { mostrarGrupo(grupoAtual); return }
