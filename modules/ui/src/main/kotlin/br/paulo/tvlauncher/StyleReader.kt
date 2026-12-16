@@ -15,7 +15,7 @@ object StyleReader {
      * Setas que só desenham o caminho (› nos jeitos comuns; ▸ abre página e ▾ abre opções no guiado): o leitor não as
      * lê. Antes só o › saía, e a Sala falava "Pendrive e armazenamento, Ajustar no celular, …, ▾" (Depuração, 14/12/2026).
      */
-    private val SETAS = Regex("[›▸▾]")
+    private val SETAS = Regex("[›▸▾▴]")
 
     fun nomePelosTextos(linha: View) {
         with(Estilo) {

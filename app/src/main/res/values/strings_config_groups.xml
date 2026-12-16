@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
 <resources>
-    <string name="cfgg_bloco_dia">Everyday</string>
+    <string name="cfgg_bloco_dia">Day to day</string>
     <string name="cfgg_bloco_casa">The home</string>
     <string name="cfgg_bloco_manut">Upkeep</string>
     <string name="cfgg_g1">Home screen and look</string>
