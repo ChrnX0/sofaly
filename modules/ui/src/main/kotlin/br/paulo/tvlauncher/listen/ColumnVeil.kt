@@ -27,7 +27,8 @@ class ColumnVeil(ctx: Context, private val larguraEsquerda: Int) : View(ctx) {
     }
 
     override fun onDraw(c: Canvas) {
-        if (pinta.shader != null) c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), pinta)
+        android.os.Trace.beginSection("ColumnVeil.onDraw")
+        try { if (pinta.shader != null) c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), pinta) } finally { android.os.Trace.endSection() }
     }
 
     override fun hasOverlappingRendering() = false
