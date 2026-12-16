@@ -7,6 +7,7 @@ import br.paulo.tvlauncher.BuscaActivity.Grupo
 import br.paulo.tvlauncher.BuscaActivity.Item
 import br.paulo.tvlauncher.alarm.Lembretes
 import br.paulo.tvlauncher.home.BibliotecaUnica
+import br.paulo.tvlauncher.panel.TodayOnTv
 import br.paulo.tvlauncher.player.Idioma
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
@@ -132,6 +133,13 @@ internal fun BuscaActivity.itemPrograma(c: Lembretes.Candidato, agora: Long, mot
 
 internal fun BuscaActivity.hoje(d: Dados): List<Grupo> {
     if (!Extras.ligado(this, Extras.Chave.HOJE_NA_TV)) return emptyList()
+    // Mesma fonte do /api/today (painel e celular): o que dá para continuar, os apps de costume e a
+    // agenda de hoje. Sem guia de IPTV a busca vazia ainda mostra o dia da casa, não uma tela em branco.
+    return listOfNotNull(guiaDeHoje(d)) + diaDaCasa()
+}
+
+/** O que passa hoje nos canais que interessam (favoritos, recentes, Meu time); null sem guia ou sem sugestão. */
+private fun BuscaActivity.guiaDeHoje(d: Dados): Grupo? {
     val agora = System.currentTimeMillis()
     val meuTime = LembretesTv.palavras(this)
     val favoritos = PlayerArmazem.favoritos(this)
@@ -139,7 +147,7 @@ internal fun BuscaActivity.hoje(d: Dados): List<Grupo> {
     val interessa = favoritos + recentes
     // Só os canais que podem render sugestão (favoritos, recentes) ou, com o Meu time, todos.
     val porGuia = d.canais.filter { it.guiaId.isNotEmpty() && (meuTime.isNotEmpty() || it.id in interessa) }.groupBy { it.guiaId }
-    if (porGuia.isEmpty()) return emptyList()
+    if (porGuia.isEmpty()) return null
     val itens = ArrayList<Lembretes.Candidato>()
     PlayerCarga.varrerGuia(this, agora - 6 * 3_600_000L, agora + BuscaUnica.JANELA_HOJE_MS) { p ->
         if (p.fim <= agora) return@varrerGuia
@@ -149,8 +157,8 @@ internal fun BuscaActivity.hoje(d: Dados): List<Grupo> {
         itens += Lembretes.Candidato(c.id, c.nome, c.numero, p)
     }
     val sug = BuscaUnica.hojeNaTv(itens.asSequence(), agora, meuTime, favoritos, recentes)
-    if (sug.isEmpty()) return emptyList()
-    return listOf(Grupo(getString(R.string.bu_hoje_tv), sug.map { s ->
+    if (sug.isEmpty()) return null
+    return Grupo(getString(R.string.bu_hoje_tv), sug.map { s ->
         itemPrograma(Lembretes.Candidato(s.canalId, s.canalNome, s.numero, s.programa), agora, when (s.motivo) {
             // BuscaUnica (lógica pura) devolve o motivo em português; aqui ele sai no idioma da TV.
             "Meu time" -> getString(R.string.bu_motivo_time)
@@ -158,5 +166,24 @@ internal fun BuscaActivity.hoje(d: Dados): List<Grupo> {
             "Você assistiu" -> getString(R.string.bu_motivo_assistiu)
             else -> s.motivo
         })
-    }))
+    })
+}
+
+/** Continuar, apps de costume e agenda: cada parte falha sozinha (runCatching) sem derrubar as outras. */
+private fun BuscaActivity.diaDaCasa(): List<Grupo> {
+    val app = applicationContext
+    // Abrir passa pelo mesmo TodayOnTv.lancar do painel: um caminho só, a mesma regra de pacote válido.
+    fun abrir(id: String): () -> Unit = { Fundo.rodar("busca-hoje") { TodayOnTv.lancar(app, id) } }
+    val continuar = runCatching { TodayOnTv.continuar(app) }.getOrDefault(emptyList())
+        .map { c -> Item(c.titulo, c.detalhe, abrir(c.id)) }
+    // Quatro apps bastam para a busca vazia (Hick): o resto está a uma tecla, na fileira da HOME.
+    val apps = runCatching { TodayOnTv.apps(app) }.getOrDefault(emptyList()).take(4)
+        .map { (pkg, nome) -> Item(nome, "", abrir("app:$pkg")) }
+    val agenda = runCatching { TodayOnTv.agenda(app) }.getOrDefault(emptyList())
+        .map { e -> Item(e.titulo, if (e.diaInteiro) getString(R.string.cal_dia_todo) else TimeText.clock(e.inicio)) {} }
+    return listOfNotNull(
+        continuar.takeIf { it.isNotEmpty() }?.let { Grupo(getString(R.string.tvm_k_continuar), it) },
+        apps.takeIf { it.isNotEmpty() }?.let { Grupo(getString(R.string.cruz_aplicativos), it) },
+        agenda.takeIf { it.isNotEmpty() }?.let { Grupo(getString(R.string.rec_agenda), it) },
+    )
 }

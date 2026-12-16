@@ -61,7 +61,7 @@ object TodayOnTv {
         }))
 
     /** O Continuar da HOME (HomeContinueLoad): TV ao vivo, série e filme, com as mesmas travas. */
-    private fun continuar(app: Context): List<TodayRules.Continuar> {
+    internal fun continuar(app: Context): List<TodayRules.Continuar> {
         if (!PlayerArmazem.temContas(app)) return emptyList()
         val agora = System.currentTimeMillis()
         val itens = ArrayList<TodayRules.Continuar>()
@@ -96,7 +96,7 @@ object TodayOnTv {
     }.getOrDefault(false)
 
     /** Os apps da HOME na mesma ordem (fixados, frequência, último uso), até [TodayRules.MAX_APPS]. */
-    private fun apps(app: Context): List<Pair<String, String>> {
+    internal fun apps(app: Context): List<Pair<String, String>> {
         val pm = app.packageManager
         val nomes = HashMap<String, String>()
         for (cat in listOf(Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER)) {
@@ -119,7 +119,7 @@ object TodayOnTv {
     }
 
     /** Compromissos de hoje que ainda não acabaram. */
-    private fun agenda(app: Context): List<Agenda.Evento> {
+    internal fun agenda(app: Context): List<Agenda.Evento> {
         val agora = System.currentTimeMillis()
         val c = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }
         val de = c.timeInMillis
@@ -129,21 +129,32 @@ object TodayOnTv {
 
     private fun abrir(app: Context, id: String?, ip: String): Pair<Int, JSONObject> {
         val alvo = TodayRules.alvo(id) ?: return erro(400, "item desconhecido")
-        val falha: String? = when (alvo) {
-            is TodayRules.Alvo.App -> if (!ChecagensPainel.pacoteValido(alvo.pacote)) "pacote inválido" else PainelControle.abrir(app, alvo.pacote)
-            else -> runCatching {
-                val i = when (alvo) {
-                    TodayRules.Alvo.Tv -> TvScreens.intent(app, TvScreens.PLAYER)
-                    TodayRules.Alvo.Serie -> Intent(app, SeriesActivity::class.java)
-                    else -> Intent(app, FilmesActivity::class.java)
-                }
-                app.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                null
-            }.getOrElse { "não abriu" }
-        }
+        val falha = lancar(app, alvo)
         val rotulo = when (alvo) { is TodayRules.Alvo.App -> if (ChecagensPainel.pacoteValido(alvo.pacote)) alvo.pacote else "?"; else -> id }
         PainelArmazem.registrar(app, ip, "hoje na tv: abrir $rotulo", falha ?: "ok")
         return if (falha == null) 200 to JSONObject().put("ok", true) else erro(409, falha)
+    }
+
+    /**
+     * Abre um item do Hoje na TV na própria TV; devolve o motivo da falha ou null. O mesmo caminho serve ao celular
+     * (POST /api/today/open) e à Busca da TV (caixa vazia), para os dois abrirem igual.
+     */
+    internal fun lancar(app: Context, id: String): String? {
+        val alvo = TodayRules.alvo(id) ?: return "item desconhecido"
+        return lancar(app, alvo)
+    }
+
+    private fun lancar(app: Context, alvo: TodayRules.Alvo): String? = when (alvo) {
+        is TodayRules.Alvo.App -> if (!ChecagensPainel.pacoteValido(alvo.pacote)) "pacote inválido" else PainelControle.abrir(app, alvo.pacote)
+        else -> runCatching {
+            val i = when (alvo) {
+                TodayRules.Alvo.Tv -> TvScreens.intent(app, TvScreens.PLAYER)
+                TodayRules.Alvo.Serie -> Intent(app, SeriesActivity::class.java)
+                else -> Intent(app, FilmesActivity::class.java)
+            }
+            app.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            null
+        }.getOrElse { "não abriu" }
     }
 
     private fun erro(codigo: Int, msg: String) = codigo to JSONObject().put("erro", msg)
