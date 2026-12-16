@@ -83,7 +83,7 @@ details.indice li.lingua{border-top:1px solid var(--linha);margin-top:.4rem;padd
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* celular: marca numa linha, páginas numa fileira que rola de lado (não empilha); topo não gruda para não roubar tela */
-@media (max-width:699px){.topo{position:relative;gap:.6rem}.topo nav{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.topo nav::-webkit-scrollbar{display:none}.topo nav a{flex:none}.topo nav .idioma{margin-left:0}html{scroll-padding-top:1rem}}
+@media (max-width:699px){.topo{position:relative;gap:.6rem}.topo nav{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.topo nav::-webkit-scrollbar{display:none}.topo nav a{flex:none}.topo nav .idioma{margin-left:0}html{scroll-padding-top:1rem}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 /* volta: a linha em português é texto de apoio, não chip; tabelas: nome de coluna em código não quebra no meio */
 #msg .data{display:block;border:0;background:none;padding:0;margin-top:.5rem;font-size:1rem}
 td code{white-space:nowrap;font-size:.95em}
