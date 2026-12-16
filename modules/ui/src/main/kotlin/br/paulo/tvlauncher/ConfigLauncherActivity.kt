@@ -198,7 +198,7 @@ class ConfigLauncherActivity : Activity() {
     /** O que segura o menu das abas (no painel, uma fileira em cima que some quando a porta tem uma aba só). */
     internal lateinit var caixaMenu: View
     private var naGradeAoAbrir = false
-    // Duas colunas (Paulo 15/12/2026, settings/GroupsMenu.kt): à esquerda a busca e os 11 grupos, à direita as linhas do
+    // Duas colunas (Paulo 15/12/2026, settings/GroupsMenu.kt): à esquerda a busca e os 7 grupos, à direita as linhas do
     // grupo. Fora do painel ao lado e dos usos Simples/Para quem cuida (que seguem com as portas e abas).
     var modoGrupos = false
     internal var grupoAtual = Grupo.TELA_INICIAL
@@ -252,7 +252,7 @@ class ConfigLauncherActivity : Activity() {
         guiado = br.paulo.tvlauncher.home.ScreenStyle.guided(this)
         linhaGuiada = guiado
         janelaPainel = SidePanel.janela(this, br.paulo.tvlauncher.home.ScreenStyle.panel(this))
-        // "B + duas colunas" (Paulo, 15/12/2026): no uso Completo, fora do painel estreito ao lado da HOME, os 11 grupos
+        // "B + duas colunas" (Paulo, 15/12/2026): no uso Completo, fora do painel estreito ao lado da HOME, os 7 grupos
         // ficam fixos à esquerda e as linhas do grupo à direita, também no GUIADO (o padrão). Antes o guiado contava como
         // painel e a lista de grupos nunca aparecia na Sala: ao entrar num grupo só sobrava a explicação à esquerda.
         modoGrupos = !janelaPainel && UsoTv.atual(this) == UsoTv.COMPLETO

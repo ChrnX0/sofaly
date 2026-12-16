@@ -81,7 +81,7 @@ class ConfigGroupsTest {
         val falta = (ConfigGroups.POR_TITULO.keys + ConfigGroups.NAO_SAO_AJUSTE) - existem
         assertEquals("Nomes sem texto em values/strings*.xml", emptySet<String>(), falta)
         val dosGrupos = listOf("cfgg_bloco_dia", "cfgg_bloco_casa", "cfgg_bloco_manut") +
-            (1..11).flatMap { listOf("cfgg_g$it", "cfgg_g${it}_det") }
+            (1..7).flatMap { listOf("cfgg_g$it", "cfgg_g${it}_det") }
         assertEquals(emptySet<String>(), dosGrupos.toSet() - existem)
     }
 
@@ -89,7 +89,7 @@ class ConfigGroupsTest {
     fun todoGrupoTemAoMenosUmAjuste() {
         val usados = ConfigGroups.POR_TITULO.values.toSet() + ConfigGroups.POR_CHAVE_EXTRAS.values.toSet()
         assertEquals("Grupos vazios", emptySet<Grupo>(), Grupo.entries.toSet() - usados)
-        assertEquals(11, Grupo.entries.size)
+        assertEquals(7, Grupo.entries.size)
     }
 
     @Test

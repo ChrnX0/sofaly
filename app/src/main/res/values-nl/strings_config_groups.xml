@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
 <resources>
     <string name="cfgg_bloco_dia">Dagelijks</string>
     <string name="cfgg_bloco_casa">Het huis</string>
     <string name="cfgg_bloco_manut">Onderhoud</string>
     <string name="cfgg_g1">Startscherm en uiterlijk</string>
     <string name="cfgg_g2">Kijken</string>
-    <string name="cfgg_g3">Kinderen</string>
-    <string name="cfgg_g4">Bezoek en gasten</string>
-    <string name="cfgg_g5">Aan, uit en nacht</string>
-    <string name="cfgg_g6">Meldingen op het scherm</string>
-    <string name="cfgg_g7">Slim huis</string>
-    <string name="cfgg_g8">Telefoon en toegang op afstand</string>
-    <string name="cfgg_g9">Systeem en back-up</string>
-    <string name="cfgg_g10">Hulp</string>
-    <string name="cfgg_g11">Geavanceerd</string>
+    <string name="cfgg_g3">Gezin en bezoek</string>
+    <string name="cfgg_g4">Dag, nacht en meldingen</string>
+    <string name="cfgg_g5">Huis en telefoon</string>
+    <string name="cfgg_g6">Systeem en geavanceerd</string>
+    <string name="cfgg_g7">Hulp</string>
     <string name="cfgg_g1_det">Thema, achtergrond, kaarten, geluiden</string>
     <string name="cfgg_g2_det">Audio, ondertiteling, tv en films</string>
-    <string name="cfgg_g3_det">Pincode, kindermodus, bedtijd</string>
-    <string name="cfgg_g4_det">Bezoekmodus, gasten-wifi, huisregels</string>
-    <string name="cfgg_g5_det">Schermbeveiliging, automatisch uit, nachtfilter</string>
-    <string name="cfgg_g6_det">Weer, deurbel, gezinsprikbord</string>
-    <string name="cfgg_g7_det">Scènes, automatiseringen, afstandsbediening, netwerk</string>
-    <string name="cfgg_g8_det">Paneel, telefoon, gezin, netwerkschijf</string>
-    <string name="cfgg_g9_det">Taal, back-up, opslag, updates</string>
-    <string name="cfgg_g10_det">Handleiding, diagnose, probleem melden</string>
-    <string name="cfgg_g11_det">Extra’s en technische hulpmiddelen</string>
+    <string name="cfgg_g3_det">PIN, kindermodus, bedtijd, gasten</string>
+    <string name="cfgg_g4_det">Schermbeveiliging, auto-uit, weer, deurbel</string>
+    <string name="cfgg_g5_det">Scènes, afstandsbediening, netwerk, paneel, telefoon</string>
+    <string name="cfgg_g6_det">Taal, back-up, updates, Extra\'s</string>
+    <string name="cfgg_g7_det">Handleiding, diagnose, probleem melden</string>
     <string name="cfgg_cartoes">Kaarten op het startscherm · %1$d van %2$d aan</string>
 </resources>

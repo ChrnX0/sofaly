@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
 <resources>
     <string name="cfgg_bloco_dia">ทุกวัน</string>
     <string name="cfgg_bloco_casa">บ้าน</string>
     <string name="cfgg_bloco_manut">การดูแลรักษา</string>
     <string name="cfgg_g1">หน้าจอหลักและหน้าตา</string>
     <string name="cfgg_g2">การดู</string>
-    <string name="cfgg_g3">เด็ก</string>
-    <string name="cfgg_g4">แขกและผู้มาเยือน</string>
-    <string name="cfgg_g5">เปิด ปิด และกลางคืน</string>
-    <string name="cfgg_g6">การแจ้งเตือนบนจอ</string>
-    <string name="cfgg_g7">บ้านอัจฉริยะ</string>
-    <string name="cfgg_g8">โทรศัพท์และการเข้าถึงจากระยะไกล</string>
-    <string name="cfgg_g9">ระบบและการสำรองข้อมูล</string>
-    <string name="cfgg_g10">ความช่วยเหลือ</string>
-    <string name="cfgg_g11">ขั้นสูง</string>
+    <string name="cfgg_g3">ครอบครัวและแขก</string>
+    <string name="cfgg_g4">กลางวัน กลางคืน และการแจ้งเตือน</string>
+    <string name="cfgg_g5">บ้านและโทรศัพท์</string>
+    <string name="cfgg_g6">ระบบและขั้นสูง</string>
+    <string name="cfgg_g7">ความช่วยเหลือ</string>
     <string name="cfgg_g1_det">ธีม พื้นหลัง การ์ด เสียง</string>
     <string name="cfgg_g2_det">เสียง คำบรรยาย ทีวีและภาพยนตร์</string>
-    <string name="cfgg_g3_det">PIN โหมดเด็ก เวลานอน</string>
-    <string name="cfgg_g4_det">โหมดแขก Wi-Fi สำหรับแขก กฎของบ้าน</string>
-    <string name="cfgg_g5_det">ภาพพักหน้าจอ ปิดอัตโนมัติ ตัวกรองกลางคืน</string>
-    <string name="cfgg_g6_det">อากาศ กริ่งประตู กระดานครอบครัว</string>
-    <string name="cfgg_g7_det">ฉาก ระบบอัตโนมัติ รีโมต เครือข่าย</string>
-    <string name="cfgg_g8_det">แผงควบคุม โทรศัพท์ ครอบครัว ไดรฟ์เครือข่าย</string>
-    <string name="cfgg_g9_det">ภาษา สำรองข้อมูล พื้นที่เก็บข้อมูล อัปเดต</string>
-    <string name="cfgg_g10_det">คู่มือ การวินิจฉัย แจ้งปัญหา</string>
-    <string name="cfgg_g11_det">ส่วนเสริมและเครื่องมือทางเทคนิค</string>
+    <string name="cfgg_g3_det">PIN, โหมดเด็ก, เวลานอน, แขก</string>
+    <string name="cfgg_g4_det">โปรแกรมรักษาหน้าจอ, ปิดอัตโนมัติ, สภาพอากาศ, กริ่งประตู</string>
+    <string name="cfgg_g5_det">ฉาก, รีโมต, เครือข่าย, แผงควบคุม, โทรศัพท์</string>
+    <string name="cfgg_g6_det">ภาษา, สำรองข้อมูล, อัปเดต, ส่วนเสริม</string>
+    <string name="cfgg_g7_det">คู่มือ การวินิจฉัย แจ้งปัญหา</string>
     <string name="cfgg_cartoes">การ์ดหน้าจอหลัก · เปิด %1$d จาก %2$d</string>
 </resources>

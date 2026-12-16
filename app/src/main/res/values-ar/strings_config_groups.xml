@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Os 3 blocos e os 11 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
+<!-- Os 3 blocos e os 7 grupos das Configurações por tarefa (15/12/2026, ConfigGroups.kt). -->
 <resources>
     <string name="cfgg_bloco_dia">كل يوم</string>
     <string name="cfgg_bloco_casa">المنزل</string>
     <string name="cfgg_bloco_manut">الصيانة</string>
     <string name="cfgg_g1">الشاشة الرئيسية والمظهر</string>
     <string name="cfgg_g2">المشاهدة</string>
-    <string name="cfgg_g3">الأطفال</string>
-    <string name="cfgg_g4">الزوار والضيوف</string>
-    <string name="cfgg_g5">التشغيل والإيقاف والليل</string>
-    <string name="cfgg_g6">التنبيهات على الشاشة</string>
-    <string name="cfgg_g7">المنزل الذكي</string>
-    <string name="cfgg_g8">الهاتف والوصول عن بُعد</string>
-    <string name="cfgg_g9">النظام والنسخ الاحتياطي</string>
-    <string name="cfgg_g10">المساعدة</string>
-    <string name="cfgg_g11">متقدم</string>
+    <string name="cfgg_g3">العائلة والزوار</string>
+    <string name="cfgg_g4">النهار والليل والتنبيهات</string>
+    <string name="cfgg_g5">المنزل والهاتف</string>
+    <string name="cfgg_g6">النظام والمتقدم</string>
+    <string name="cfgg_g7">المساعدة</string>
     <string name="cfgg_g1_det">السمة والخلفية والبطاقات والأصوات</string>
     <string name="cfgg_g2_det">الصوت والترجمة والتلفاز والأفلام</string>
-    <string name="cfgg_g3_det">الرقم السري ووضع الأطفال ووقت النوم</string>
-    <string name="cfgg_g4_det">وضع الزيارة وشبكة الضيوف وقواعد المنزل</string>
-    <string name="cfgg_g5_det">شاشة التوقف والإيقاف التلقائي وفلتر الليل</string>
-    <string name="cfgg_g6_det">الطقس وجرس الباب ولوحة العائلة</string>
-    <string name="cfgg_g7_det">المشاهد والأتمتة وجهاز التحكم والشبكة</string>
-    <string name="cfgg_g8_det">اللوحة والهاتف والعائلة ومحرك الشبكة</string>
-    <string name="cfgg_g9_det">اللغة والنسخ الاحتياطي والتخزين والتحديثات</string>
-    <string name="cfgg_g10_det">الدليل والتشخيص والإبلاغ عن مشكلة</string>
-    <string name="cfgg_g11_det">الإضافات والأدوات التقنية</string>
+    <string name="cfgg_g3_det">رمز PIN، وضع الأطفال، وقت النوم، الضيوف</string>
+    <string name="cfgg_g4_det">شاشة التوقف، الإيقاف التلقائي، الطقس، جرس الباب</string>
+    <string name="cfgg_g5_det">المشاهد، جهاز التحكم، الشبكة، اللوحة، الهاتف</string>
+    <string name="cfgg_g6_det">اللغة، النسخ الاحتياطي، التحديثات، الإضافات</string>
+    <string name="cfgg_g7_det">الدليل والتشخيص والإبلاغ عن مشكلة</string>
     <string name="cfgg_cartoes">بطاقات الشاشة الرئيسية · %1$d من %2$d مفعّلة</string>
 </resources>
