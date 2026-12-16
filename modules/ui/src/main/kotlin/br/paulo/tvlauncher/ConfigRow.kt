@@ -34,6 +34,8 @@ internal class LinhaCfg(private val tela: ConfigLauncherActivity, focavel: Boole
     /** O nome da linha (a tela de grupos classifica a linha por ele) e o estado da chave, se ela tiver uma. */
     val tituloTexto: String get() = tTitulo.text.toString()
     val estaLigado: Boolean? get() = ligadoAgora
+    /** Chamado depois que a chave desta linha muda de estado: o cabeçalho que conta "N de M ligados" se repinta por aqui. */
+    var aoMudarChave: (() -> Unit)? = null
     /**
      * Linha que abre/recolhe um grupo (cabeçalho dos cartões): true = aberta, false = recolhida, null = não é desse tipo.
      * O leitor de tela fala o estado pela ação EXPAND/COLLAPSE (o sistema traduz "expandido/recolhido"); os glifos ▴▾ do
@@ -143,6 +145,7 @@ internal class LinhaCfg(private val tela: ConfigLauncherActivity, focavel: Boole
         }
         bolinha!!.requestLayout()
         contentDescription = "${tTitulo.text}: ${if (sim) tela.getString(R.string.cl_ligado) else tela.getString(R.string.cl_desligado)}"
+        aoMudarChave?.invoke()
     }
 
     /** Interruptor: ligado = acento (no foco, acento escuro); desligado = trilho apagado. */

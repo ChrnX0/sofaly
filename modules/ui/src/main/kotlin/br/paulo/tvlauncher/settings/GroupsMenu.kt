@@ -224,7 +224,10 @@ private fun ConfigLauncherActivity.agruparCartoes() {
     val ligados = cartoes.count { (it as? LinhaCfg)?.estaLigado == true }
     var aberto = cartoesAbertos
     val cab = LinhaCfg(this, focavel = true)
+    // Conta de novo a cada pintura: antes o "N de M ligados" era fixado ao abrir o grupo e ficava errado depois de ligar
+    // ou desligar um cartão ali mesmo (a linha do cartão muda, o cabeçalho não).
     fun pintar() {
+        val ligados = cartoes.count { (it as? LinhaCfg)?.estaLigado == true }
         cab.montarLinha(getString(R.string.cfgg_cartoes, ligados, cartoes.size) + if (aberto) "  ▴" else "  ▾", "")
         cab.expandido = aberto
         cartoes.forEach { it.visibility = if (aberto) View.VISIBLE else View.GONE }
@@ -233,6 +236,7 @@ private fun ConfigLauncherActivity.agruparCartoes() {
     cab.setOnClickListener { aberto = !aberto; cartoesAbertos = aberto; pintar() }
     val pos = conteudo.indexOfChild(cartoes.first())
     conteudo.addView(cab, pos)
+    cartoes.forEach { (it as? LinhaCfg)?.aoMudarChave = { pintar() } }
     cartoes.forEach { it.setPaddingRelative(it.paddingStart + dp(24), it.paddingTop, it.paddingEnd, it.paddingBottom) }
     pintar()
 }
