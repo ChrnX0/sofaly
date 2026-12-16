@@ -195,6 +195,9 @@ class ControleActivity : Activity() {
             .apply { contentDescription = getString(R.string.cel_ctrl_digite) }
         botaoModo = Visual.botao(context, "", primario = false) { trocarModo() }.fila()
         addView(filaDe(bTeclado, botaoModo), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        // "Hoje na TV" (proposta B, vieses 15/12/2026): o resumo do dia da HOME, na mão; um toque abre na TV.
+        addView(Visual.botao(context, getString(R.string.cel_hoje_botao), primario = false) { abrirHoje() }
+            .apply { maxLines = 1; setPadding(dp(4), 0, dp(4), 0); encolherAteCaber() }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
         // Transmitir o que toca para outra TV da casa (03/12/2026): uma linha só, igual ao painel web.
         addView(Visual.botao(context, getString(R.string.cel_cast_botao), primario = false) {
             startActivity(Intent(this@ControleActivity, TransmitirActivity::class.java).putExtra(TransmitirActivity.EXTRA_CHAVE, Pareamento.chave(tv)))
@@ -393,6 +396,93 @@ class ControleActivity : Activity() {
         d.setOnDismissListener { if (janelaMais === d) janelaMais = null }
         janelaMais = d
         d.show()
+    }
+
+    // ---- Folha "Hoje na TV" (proposta B) ----
+    // Porquê: saber o que dá para ver obrigava a ligar a TV e procurar na HOME. Para quê: o dia (continuar, agenda, apps e
+    // o aviso da ilha) cabe num olhar no celular, e um toque abre na TV. Como: GET /api/today é a MESMA lista da HOME, já
+    // com as travas de lá (parental, infantil, convidado); POST /api/today/open abre pelo mesmo caminho da TV.
+    private var janelaHoje: android.app.Dialog? = null
+
+    private fun abrirHoje() {
+        janelaHoje?.dismiss()
+        val d = android.app.Dialog(this)
+        val corpo = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(24), dp(20), dp(24), dp(20))
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(DesignTokens.RADIUS_MEDIUM).toFloat(); setColor(Visual.FUNDO)
+            }
+        }
+        val lista = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        corpo.addView(Visual.texto(this, getString(R.string.cel_hoje_botao), 22f, Visual.TEXTO, negrito = true, cabecalho = true))
+        // Enquanto a TV responde: uma linha de espera (a folha abre na hora, Doherty: resposta visível < 400 ms).
+        lista.addView(Visual.texto(this, "…", 17f, Visual.TEXTO_2).apply { setPadding(0, dp(12), 0, 0) })
+        corpo.addView(lista)
+        corpo.addView(Visual.botao(this, getString(R.string.cel_enviar_fechar)) { d.dismiss() },
+            LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(20) })
+        d.setContentView(android.widget.ScrollView(this).apply { addView(corpo) })
+        d.window?.let { w ->
+            w.setBackgroundDrawableResource(android.R.color.transparent)
+            w.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), android.view.WindowManager.LayoutParams.WRAP_CONTENT)
+        }
+        d.setOnDismissListener { if (janelaHoje === d) janelaHoje = null }
+        janelaHoje = d
+        d.show()
+        val alvo = tv
+        ApiTv.emSegundoPlano {
+            val r = ApiTv.hoje(alvo)
+            val hoje = if (r.codigo == 200) TodayOnPhone.from(r.json) else null
+            ui.post {
+                if (isFinishing || janelaHoje !== d) return@post
+                lista.removeAllViews()
+                if (hoje == null) { lista.addView(Visual.texto(this, getString(R.string.cel_ctrl_sem_tv), 17f, Visual.TEXTO_2)); return@post }
+                preencherHoje(lista, hoje, d)
+            }
+        }
+    }
+
+    /** Ordem (Hick): o aviso de agora, o que continuar, os compromissos, e por último os apps (o mais longo). */
+    private fun preencherHoje(lista: LinearLayout, hoje: TodayOnPhone, d: android.app.Dialog) {
+        if (hoje.empty) { lista.addView(Visual.texto(this, getString(R.string.cel_hoje_vazio), 17f, Visual.TEXTO_2)); return }
+        fun titulo(res: Int) = lista.addView(Visual.texto(this, getString(res), 15f, Visual.TEXTO_2, cabecalho = true).apply {
+            setPadding(0, dp(16), 0, dp(6))
+        })
+        hoje.notes.forEach { lista.addView(Visual.texto(this, it, 17f, Visual.TEXTO).apply { setPadding(0, dp(12), 0, 0) }) }
+        fun abrivel(item: TodayOnPhone.Item) {
+            val linha = Visual.botao(this, if (item.subtitle.isEmpty()) item.title else item.title + " · " + item.subtitle, primario = false) {
+                abrirNaTv(item.id, d)
+            }.apply { maxLines = 2; setPadding(dp(12), 0, dp(12), 0); gravity = android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL }
+            lista.addView(linha, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
+            item.progress?.let { p ->
+                // Quanto já foi visto: barra fina sob a linha, como nos cards da HOME (#738).
+                lista.addView(android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+                    max = 100; progress = (p * 100).toInt(); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                }, LinearLayout.LayoutParams(-1, dp(4)).apply { topMargin = dp(2) })
+            }
+        }
+        if (hoje.resume.isNotEmpty()) { titulo(R.string.cel_hoje_continuar); hoje.resume.forEach(::abrivel) }
+        if (hoje.agenda.isNotEmpty()) {
+            titulo(R.string.cel_hoje_agenda)
+            val hora = android.text.format.DateFormat.getTimeFormat(this)
+            hoje.agenda.forEach { e ->
+                val quando = if (e.allDay) getString(R.string.cel_hoje_dia_todo) else hora.format(java.util.Date(e.start))
+                lista.addView(Visual.texto(this, "$quando  ${e.title}", 17f, Visual.TEXTO).apply { setPadding(0, dp(4), 0, dp(4)) })
+            }
+        }
+        if (hoje.apps.isNotEmpty()) { titulo(R.string.cel_hoje_apps); hoje.apps.forEach(::abrivel) }
+    }
+
+    private fun abrirNaTv(id: String, d: android.app.Dialog) {
+        val alvo = tv
+        ApiTv.emSegundoPlano {
+            val ok = ApiTv.hojeAbrir(alvo, id).codigo == 200
+            ui.post {
+                if (isFinishing) return@post
+                if (ok) d.dismiss()
+                situacao.dizer(getString(if (ok) R.string.cel_hoje_abriu else R.string.cel_hoje_nao_abriu))
+            }
+        }
     }
 
     private lateinit var centro: FrameLayout
@@ -624,5 +714,5 @@ class ControleActivity : Activity() {
         estado.putBoolean(TECLADO_ABERTO, tecladoAberto)
     }
 
-    override fun onDestroy() { ui.removeCallbacksAndMessages(null); janelaFora?.dismiss(); janelaFora = null; janelaMais?.dismiss(); janelaMais = null; super.onDestroy() }
+    override fun onDestroy() { ui.removeCallbacksAndMessages(null); janelaFora?.dismiss(); janelaFora = null; janelaMais?.dismiss(); janelaMais = null; janelaHoje?.dismiss(); janelaHoje = null; super.onDestroy() }
 }

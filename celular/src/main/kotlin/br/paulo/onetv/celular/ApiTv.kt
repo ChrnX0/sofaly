@@ -386,6 +386,12 @@ object ApiTv {
     /** Pausar/tocar, próxima ou anterior no que toca na TV ("alternar", "proxima", "anterior"). 409 = nada tocando. */
     fun tocandoAcao(tv: Pareamento.Tv, acao: String): Resposta = chamar(tv, "POST", "/api/extras/tocando", JSONObject().put("acao", acao))
 
+    /** "Hoje na TV" (proposta B): o resumo do dia da HOME. Ver [TodayOnPhone]. */
+    fun hoje(tv: Pareamento.Tv): Resposta = chamar(tv, "GET", "/api/today")
+
+    /** Abre na TV um item do "Hoje na TV" (continuar ou app). 409 = a TV não conseguiu (trava, app sumiu). */
+    fun hojeAbrir(tv: Pareamento.Tv, id: String): Resposta = chamar(tv, "POST", "/api/today/open", JSONObject().put("id", id))
+
     /** Capa do que toca (JPEG pequeno), pela mesma conexão de certificado fixado. Null sem capa ou fora de casa. */
     fun capa(tv: Pareamento.Tv): ByteArray? = conversar(tv, "GET", "/api/extras/tocando/capa", 8_000, binario = true) { }.bytes
 

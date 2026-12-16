@@ -138,4 +138,12 @@
     <string name="cel_ctrl_continuar">Продовжити</string>
     <string name="cel_ctrl_anterior">Назад</string>
     <string name="cel_ctrl_proxima">Далі</string>
+    <string name="cel_hoje_botao">Сьогодні на ТБ</string>
+    <string name="cel_hoje_continuar">Продовжити перегляд</string>
+    <string name="cel_hoje_agenda">Розклад</string>
+    <string name="cel_hoje_apps">Ваші застосунки</string>
+    <string name="cel_hoje_dia_todo">Увесь день</string>
+    <string name="cel_hoje_vazio">На сьогодні поки нічого.</string>
+    <string name="cel_hoje_abriu">Відкрито на ТБ</string>
+    <string name="cel_hoje_nao_abriu">Телевізор не зміг відкрити.</string>
 </resources>

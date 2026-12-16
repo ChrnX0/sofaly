@@ -138,4 +138,12 @@
     <string name="cel_ctrl_continuar">Fortsätt</string>
     <string name="cel_ctrl_anterior">Föregående</string>
     <string name="cel_ctrl_proxima">Nästa</string>
+    <string name="cel_hoje_botao">I dag på tv</string>
+    <string name="cel_hoje_continuar">Fortsätt titta</string>
+    <string name="cel_hoje_agenda">Kalender</string>
+    <string name="cel_hoje_apps">Dina appar</string>
+    <string name="cel_hoje_dia_todo">Hela dagen</string>
+    <string name="cel_hoje_vazio">Inget för i dag ännu.</string>
+    <string name="cel_hoje_abriu">Öppnat på tv:n</string>
+    <string name="cel_hoje_nao_abriu">Tv:n kunde inte öppna det.</string>
 </resources>

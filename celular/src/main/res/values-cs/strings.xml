@@ -138,4 +138,12 @@
     <string name="cel_ctrl_continuar">Pokračovat</string>
     <string name="cel_ctrl_anterior">Předchozí</string>
     <string name="cel_ctrl_proxima">Další</string>
+    <string name="cel_hoje_botao">Dnes v TV</string>
+    <string name="cel_hoje_continuar">Pokračovat ve sledování</string>
+    <string name="cel_hoje_agenda">Kalendář</string>
+    <string name="cel_hoje_apps">Vaše aplikace</string>
+    <string name="cel_hoje_dia_todo">Celý den</string>
+    <string name="cel_hoje_vazio">Na dnešek zatím nic.</string>
+    <string name="cel_hoje_abriu">Otevřeno v TV</string>
+    <string name="cel_hoje_nao_abriu">Televize to nemohla otevřít.</string>
 </resources>

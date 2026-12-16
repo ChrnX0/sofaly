@@ -140,4 +140,12 @@
     <string name="cel_ctrl_continuar">फिर चलाएं</string>
     <string name="cel_ctrl_anterior">पिछला</string>
     <string name="cel_ctrl_proxima">अगला</string>
+    <string name="cel_hoje_botao">आज टीवी पर</string>
+    <string name="cel_hoje_continuar">देखना जारी रखें</string>
+    <string name="cel_hoje_agenda">कार्यक्रम</string>
+    <string name="cel_hoje_apps">आपके ऐप</string>
+    <string name="cel_hoje_dia_todo">पूरा दिन</string>
+    <string name="cel_hoje_vazio">आज के लिए अभी कुछ नहीं।</string>
+    <string name="cel_hoje_abriu">टीवी पर खुला</string>
+    <string name="cel_hoje_nao_abriu">टीवी इसे खोल नहीं सका।</string>
 </resources>

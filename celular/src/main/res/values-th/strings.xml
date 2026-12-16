@@ -138,4 +138,12 @@
     <string name="cel_ctrl_continuar">เล่นต่อ</string>
     <string name="cel_ctrl_anterior">ก่อนหน้า</string>
     <string name="cel_ctrl_proxima">ถัดไป</string>
+    <string name="cel_hoje_botao">วันนี้บนทีวี</string>
+    <string name="cel_hoje_continuar">ดูต่อ</string>
+    <string name="cel_hoje_agenda">กำหนดการ</string>
+    <string name="cel_hoje_apps">แอปของคุณ</string>
+    <string name="cel_hoje_dia_todo">ทั้งวัน</string>
+    <string name="cel_hoje_vazio">วันนี้ยังไม่มีอะไร</string>
+    <string name="cel_hoje_abriu">เปิดบนทีวีแล้ว</string>
+    <string name="cel_hoje_nao_abriu">ทีวีเปิดไม่ได้</string>
 </resources>

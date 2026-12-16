@@ -138,4 +138,12 @@
     <string name="cel_ctrl_continuar">Συνέχεια</string>
     <string name="cel_ctrl_anterior">Προηγούμενο</string>
     <string name="cel_ctrl_proxima">Επόμενο</string>
+    <string name="cel_hoje_botao">Σήμερα στην TV</string>
+    <string name="cel_hoje_continuar">Συνέχεια παρακολούθησης</string>
+    <string name="cel_hoje_agenda">Ημερολόγιο</string>
+    <string name="cel_hoje_apps">Οι εφαρμογές σου</string>
+    <string name="cel_hoje_dia_todo">Όλη μέρα</string>
+    <string name="cel_hoje_vazio">Τίποτα για σήμερα ακόμα.</string>
+    <string name="cel_hoje_abriu">Άνοιξε στην TV</string>
+    <string name="cel_hoje_nao_abriu">Η TV δεν μπόρεσε να το ανοίξει.</string>
 </resources>

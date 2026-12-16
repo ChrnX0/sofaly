@@ -138,4 +138,12 @@
     <string name="cel_ctrl_continuar">Folytatás</string>
     <string name="cel_ctrl_anterior">Előző</string>
     <string name="cel_ctrl_proxima">Következő</string>
+    <string name="cel_hoje_botao">Ma a tévén</string>
+    <string name="cel_hoje_continuar">Nézd tovább</string>
+    <string name="cel_hoje_agenda">Naptár</string>
+    <string name="cel_hoje_apps">Alkalmazásaid</string>
+    <string name="cel_hoje_dia_todo">Egész nap</string>
+    <string name="cel_hoje_vazio">Mára még nincs semmi.</string>
+    <string name="cel_hoje_abriu">Megnyitva a tévén</string>
+    <string name="cel_hoje_nao_abriu">A tévé nem tudta megnyitni.</string>
 </resources>

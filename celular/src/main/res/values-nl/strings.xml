@@ -138,4 +138,12 @@
     <string name="cel_ctrl_continuar">Hervatten</string>
     <string name="cel_ctrl_anterior">Vorige</string>
     <string name="cel_ctrl_proxima">Volgende</string>
+    <string name="cel_hoje_botao">Vandaag op tv</string>
+    <string name="cel_hoje_continuar">Verder kijken</string>
+    <string name="cel_hoje_agenda">Agenda</string>
+    <string name="cel_hoje_apps">Je apps</string>
+    <string name="cel_hoje_dia_todo">Hele dag</string>
+    <string name="cel_hoje_vazio">Nog niets voor vandaag.</string>
+    <string name="cel_hoje_abriu">Geopend op de tv</string>
+    <string name="cel_hoje_nao_abriu">De tv kon het niet openen.</string>
 </resources>

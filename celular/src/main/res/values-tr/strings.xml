@@ -140,4 +140,12 @@
     <string name="cel_ctrl_continuar">Devam et</string>
     <string name="cel_ctrl_anterior">Önceki</string>
     <string name="cel_ctrl_proxima">Sonraki</string>
+    <string name="cel_hoje_botao">Bugün TV’de</string>
+    <string name="cel_hoje_continuar">İzlemeye devam et</string>
+    <string name="cel_hoje_agenda">Takvim</string>
+    <string name="cel_hoje_apps">Uygulamaların</string>
+    <string name="cel_hoje_dia_todo">Tüm gün</string>
+    <string name="cel_hoje_vazio">Bugün için henüz bir şey yok.</string>
+    <string name="cel_hoje_abriu">TV’de açıldı</string>
+    <string name="cel_hoje_nao_abriu">TV bunu açamadı.</string>
 </resources>

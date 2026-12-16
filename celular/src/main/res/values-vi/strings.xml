@@ -138,4 +138,12 @@
     <string name="cel_ctrl_continuar">Tiếp tục</string>
     <string name="cel_ctrl_anterior">Trước</string>
     <string name="cel_ctrl_proxima">Tiếp</string>
+    <string name="cel_hoje_botao">Hôm nay trên TV</string>
+    <string name="cel_hoje_continuar">Xem tiếp</string>
+    <string name="cel_hoje_agenda">Lịch</string>
+    <string name="cel_hoje_apps">Ứng dụng của bạn</string>
+    <string name="cel_hoje_dia_todo">Cả ngày</string>
+    <string name="cel_hoje_vazio">Hôm nay chưa có gì.</string>
+    <string name="cel_hoje_abriu">Đã mở trên TV</string>
+    <string name="cel_hoje_nao_abriu">TV không mở được.</string>
 </resources>
