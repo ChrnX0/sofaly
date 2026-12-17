@@ -42,8 +42,10 @@ object PodcastFeed {
         val temporada: Int, val numero: Int, val transcricoes: List<Transcricao>, val capitulos: String,
     ) {
         /** Vídeo no feed (alguns podcasts publicam o episódio filmado): abre como vídeo no player. */
-        val video: Boolean get() = tipo.startsWith("video/") || url.substringBefore('?').lowercase().let { u ->
-            u.endsWith(".mp4") || u.endsWith(".m4v") || u.endsWith(".mov") || u.endsWith(".m3u8") && tipo.startsWith("video") }
+        val video: Boolean get() = tipo.startsWith("video/") ||
+            url.substringAfter("://", "").substringBefore('#').substringBefore('?').substringAfter('/', "").lowercase().let { u ->
+                u.endsWith(".mp4") || u.endsWith(".m4v") || u.endsWith(".mov") || (u.endsWith(".m3u8") && tipo.startsWith("video"))
+            }
     }
 
     data class Feed(val titulo: String, val autor: String, val descricao: String, val capa: String, val link: String,
@@ -238,7 +240,8 @@ object PodcastFeed {
             conferir()
             if (resta <= 0) return -1
             val c = try { super.read() } catch (e: java.io.IOException) { falhou = true; throw e }
-            return c.also { if (it >= 0) { resta--; olhar(it) } }
+            if (c >= 0) { resta--; olhar(c); if (recusou) throw java.io.IOException("feed com entidades no DTD") }
+            return c
         }
 
         override fun read(b: ByteArray, off: Int, len: Int): Int {
@@ -282,7 +285,8 @@ object PodcastFeed {
         append("</body>\n</opml>\n")
     }
 
-    private fun xml(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+    private fun xml(s: String) = s.filter { c -> c == '\t' || c == '\n' || c == '\r' || c >= ' ' }
+        .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
 
     // ---------------------------------------------------------------- pedaços
 
@@ -352,6 +356,11 @@ object PodcastFeed {
             .replace(Regex("&([a-zA-Z]{2,8});")) { m -> ENTIDADES[m.groupValues[1]] ?: m.value }
             .replace("&amp;", "&")
         val j = ent.replace(Regex("\\s+"), " ").trim()
-        return if (j.length <= max) j else j.takeSafe(max - 1).trimEnd() + "…"
+        return when {
+            max <= 0 -> ""
+            j.length <= max -> j
+            max == 1 -> j.takeSafe(1)
+            else -> j.takeSafe(max - 1).trimEnd() + "…"
+        }
     }
 }

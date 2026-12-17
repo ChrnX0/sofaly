@@ -18,8 +18,15 @@ object SavedWeather {
             .putInt("codigo", r.codigo).putBoolean("eDia", r.eDia)
             .putInt("umidade", r.umidade ?: -1).putInt("chuva", r.chuvaHoje)
             .putInt("max", r.max).putInt("min", r.min)   // máxima e mínima de hoje: a barra do protetor mostra
-            .apply { r.amanha?.let { (aMax, aMin, aCod, aChuva) ->   // previsão de amanhã: a ilha à noite (TomorrowLine)
-                putInt("amanha_max", aMax).putInt("amanha_min", aMin).putInt("amanha_codigo", aCod).putInt("amanha_chuva", aChuva) } }
+            .apply {
+                val a = r.amanha
+                if (a != null) {   // previsão de amanhã: a ilha à noite (TomorrowLine)
+                    val (aMax, aMin, aCod, aChuva) = a
+                    putInt("amanha_max", aMax).putInt("amanha_min", aMin).putInt("amanha_codigo", aCod).putInt("amanha_chuva", aChuva)
+                } else {
+                    remove("amanha_max").remove("amanha_min").remove("amanha_codigo").remove("amanha_chuva")
+                }
+            }
             .putFloat("lat", r.ponto.lat.toFloat()).putFloat("lon", r.ponto.lon.toFloat())
             .putString("linha", r.linha)
             .putInt("chance", if (r.chovendo) -1 else r.picoChuva)   // a chance curta da linha (mostrarChance)

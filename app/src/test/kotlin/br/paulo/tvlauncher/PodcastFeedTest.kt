@@ -291,4 +291,28 @@ class PodcastFeedTest {
         // Do canal, na ordem do feed, com o subassunto junto; os do episódio não entram.
         assertEquals(listOf("News", "Daily News", "Society & Culture"), f!!.categorias)
     }
+
+    @Test fun entradaReadUmByteRecusaEntidadeNaHora() {
+        val en = PodcastFeed.Entrada("<!ENTITY".byteInputStream(), 1000)
+        repeat(7) { en.read() }
+        assertTrue(runCatching { en.read() }.isFailure)
+        assertTrue(en.recusou)
+    }
+
+    @Test fun episodioVideoIgnoraFragmentoENaoConfundeHost() {
+        fun ep(u: String) = PodcastFeed.Episodio("g", "t", "", 0L, 0, u, "", 0L, "", false, 0, 0, emptyList(), "")
+        assertTrue(ep("https://ex.com/ep.mp4#t=10").video)
+        assertFalse(ep("https://site.mp4").video)
+    }
+
+    @Test fun paraOpmlRemoveControlesInvalidosEmXml10() {
+        val opml = PodcastFeed.paraOpml(listOf(PodcastFeed.ItemOpml("https://a.b/f.xml", "Café\u0000\u0007Novo")), "Lista\u000B")
+        val lidos = PodcastFeed.lerOpml(parser(opml))
+        assertEquals(listOf("CaféNovo"), lidos.map { it.titulo })
+    }
+
+    @Test fun limparComLimiteZeroOuUmNaoLanca() {
+        assertEquals("", PodcastFeed.limpar("abc", 0))
+        assertEquals("a", PodcastFeed.limpar("abc", 1))
+    }
 }
