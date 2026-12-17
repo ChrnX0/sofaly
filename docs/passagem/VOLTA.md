@@ -1,7 +1,7 @@
 # Passagem de volta (Antigravity -> Claude)
 
-> Atualizado em 17/12/2026 (~22:06Z / 19:06 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
-> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `7e580eb` (#2294). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
+> Atualizado em 17/12/2026 (~23:06Z / 20:06 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
+> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `70573eb` (#2297). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
 
 ## Sessão de 17/12/2026
 
@@ -25,6 +25,12 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 4. **#2294** (`7e580eb`) — Navegador: corrige título null, espaços na URL e autoridade/teto no zoom (`BrowserFavorites.kt`, `BrowserHistory.kt`, `BrowserZoom.kt` + 3 arquivos de teste em `:core`).
    - `BrowserFavorites` e `BrowserHistory`: tratam `"t": null` sem virar `"null"` literal no `org.json` do Android e fazem `trim()` da URL em `key()`/`add()` (evita duplicatas com espaços).
    - `BrowserZoom`: `site()` usa último `@` e corta em `\`, `?` e `#` (alinhado com `BrowserRules` e `BrowserKids`); `parse()` respeita o teto `MAX_SITES` (200).
+5. **#2296** (`b80682f`) — PodcastFeed: corrige `read()` de DTD, detecção de vídeo, XML 1.0 no OPML e `limpar(max <= 1)` (`PodcastFeed.kt`, `PodcastFeedTest.kt`).
+   - `Entrada.read()` (1 byte) agora lança `IOException` assim que detecta `<!ENTITY` (igual a `read(b, off, len)`).
+   - `Episodio.video` analisa só o caminho após o host e antes de `?` e `#` (aceita `.mp4#t=10` e rejeita `https://site.mp4`).
+   - `paraOpml` remove controles inválidos em XML 1.0 (`\u0000`–`\u001F`); `limpar()` trata `max <= 1` sem devolver `"…"` em limite 0.
+6. **#2297** (`70573eb`) — SavedWeather: limpa previsão velha de amanhã quando a busca vem sem amanhã (`SavedWeather.kt`, `SavedWeatherTest.kt`).
+   - `SavedWeather.save()` agora remove `amanha_max`, `amanha_min`, `amanha_codigo` e `amanha_chuva` quando `r.amanha == null`, evitando que `SavedWeather.tomorrow()` e `TomorrowLine` mostrem previsão de dias anteriores com o novo timestamp `em`.
 
 ### Deixado aberto
 
@@ -37,6 +43,8 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 - **#2289**: `TodayOnPhoneTest.campoNullNaoViraTextoLiteral` e `NowPlayingCardTest.campoNullNaoViraTextoLiteral` falharam com `:android-json` antes da correção (`NowPlayingCard(title=null, ...)` e 3 itens em vez de 1) e passaram depois em `bash gradlew :celular:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50115180529`, já contra `main` com `#2288`) verdes.
 - **#2290**: 5 novos testes em `BrowserRulesTest`, `BrowserKidsTest`, `BrowserTabsTest` e `VideoSnifferTest` falharam antes das correções e toda a suíte `bash gradlew :core:testReleaseUnitTest` passou depois. CI completa (16/16 checks) + `merge-gate.yml` (run `50129690771`, já contra `main` com `#2288` e `#2289`) verdes.
 - **#2294**: 3 novos testes em `BrowserFavoritesTest`, `BrowserHistoryTest` e `BrowserZoomTest` falharam antes das correções e toda a suíte `bash gradlew :core:testReleaseUnitTest` passou depois. CI completa (16/16 checks) + `merge-gate.yml` (run `50166363892`, já contra `main` com `#2288`–`#2290`) verdes.
+- **#2296**: 4 novos testes em `PodcastFeedTest` falharam antes das correções e os 24 testes passaram depois em `bash gradlew :app:testReleaseUnitTest --tests br.paulo.tvlauncher.PodcastFeedTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50174876120`, contra `main` em `7e580eb`) verdes.
+- **#2297**: compilado localmente (`:app:compileReleaseUnitTestKotlin`) e validado em Robolectric na CI completa (14/14 checks, incluindo `SavedWeatherTest.buscaSemAmanhaLimpaPrevisaoVelhaDeAmanha`) + `merge-gate.yml` (run `50177529043`, já contra `main` com `#2296`) verdes.
 - **Nota operacional da VM**: `gradlew` no git está sem `+x`, então rodei com `bash gradlew`. O SDK instalou `platforms;android-37.0` e `build-tools;36.0.0` localmente, permitindo rodar testes JVM puros de `:app` e `:celular`; testes Robolectric locais dão HTTP 403 em `maven-central.storage-download.googleapis.com` na VM e foram validados integralmente na CI do GitHub Actions e no `merge-gate.yml`.
 
 ### Achados de triagem (lidos no código da `main`; **não verifiquei em TV**)
@@ -47,7 +55,6 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 - **#2286 / #1443 (`REPAIR_INCOHERENT` / `PAIR_BROKEN` após update): só diagnóstico de leitura.** `SofyNorms.pairs()` exige que `bk` apareça em 100% dos dias passados com `a` (quando `bk` não está em `always`); em dia de atualização/reinício (ex.: `update.check` às 03:29 UTC), `SofyNormsTv.daily()` não marca o dia como incompleto nem aplica carência por update, gerando o `PAIR_BROKEN`. Decisão de design da Sofy deixada para o Paulo/Claude.
 - **#2249 (`ControleShizukuAdbReceiver.onReceive` IllegalStateException): não investiguei** (`:privilege`, área restrita nesta passagem).
 - **#1910 e #1598:** o VOLTA de 12/12 já registrou como corrigidos na `main`; não reconferi agora.
-- **Achado extra em `SavedWeather.kt` (linhas 21–22, não corrigido ainda):** quando uma nova busca de clima chega com `r.amanha == null`, `SavedWeather.save()` não remove as chaves `amanha_max`/`amanha_min`/`amanha_codigo`/`amanha_chuva` gravadas numa busca anterior — elas ficam velhas com o novo timestamp `em`, e `SavedWeather.tomorrow()` passa a devolver previsão de dias anteriores como se fosse de amanhã.
 - **Achado menor em `GroupsMenu.kt` (linha 224, não alterado):** variável local `val ligados` shadowed logo abaixo dentro de `pintar()`.
 
 ### Não verifiquei
@@ -58,7 +65,7 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 
 ### Para o Claude ao voltar
 
-1. A `main` avançou com `#2288` (`3388d0d`), `#2289` (`98ee4bc`), `#2290` (`ee333ea`) e `#2294` (`7e580eb`).
+1. A `main` avançou com `#2288` (`3388d0d`), `#2289` (`98ee4bc`), `#2290` (`ee333ea`), `#2294` (`7e580eb`), `#2296` (`b80682f`) e `#2297` (`70573eb`).
 2. Pode fechar `#1597`; `#1595` depois de medir na Sala; `#2248` só se não repetir.
 3. `#2286`/`#1443` têm diagnóstico acima em `SofyNorms.kt` / `SofyNormsTv.kt` caso queiram decidir carência em dia de atualização.
 
