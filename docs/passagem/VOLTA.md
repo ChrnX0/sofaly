@@ -1,7 +1,7 @@
 # Passagem de volta (Antigravity -> Claude)
 
-> Atualizado em 17/12/2026 (~18:59Z / 15:59 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
-> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `ee333ea` (#2290). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
+> Atualizado em 17/12/2026 (~22:06Z / 19:06 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
+> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `7e580eb` (#2294). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
 
 ## Sessão de 17/12/2026
 
@@ -22,6 +22,9 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
    - `BrowserKids.parse`: faz `trim()` antes de `removePrefix("www.")`, ignora `null` e valida com `SITE`.
    - `BrowserTabs.fromJson`: trata `"title": null` sem virar `"null"` literal e rejeita `id == Int.MAX_VALUE` (overflow negativo em `nextId`).
    - `VideoSniffer.kindOf`: lê a extensão só no caminho após o host (evita falso positivo em `https://site.mp4`).
+4. **#2294** (`7e580eb`) — Navegador: corrige título null, espaços na URL e autoridade/teto no zoom (`BrowserFavorites.kt`, `BrowserHistory.kt`, `BrowserZoom.kt` + 3 arquivos de teste em `:core`).
+   - `BrowserFavorites` e `BrowserHistory`: tratam `"t": null` sem virar `"null"` literal no `org.json` do Android e fazem `trim()` da URL em `key()`/`add()` (evita duplicatas com espaços).
+   - `BrowserZoom`: `site()` usa último `@` e corta em `\`, `?` e `#` (alinhado com `BrowserRules` e `BrowserKids`); `parse()` respeita o teto `MAX_SITES` (200).
 
 ### Deixado aberto
 
@@ -33,6 +36,7 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 - **#2288**: `TodayRulesTest.continuarComQuandoMinimoFicaPorUltimo` falhou antes da correção (`expected:<[novo, velho]> but was:<[velho, novo]>`) e passou depois junto com os novos testes de `esconderPessoal`, `filtrarApps` e `podeAbrir` em `bash gradlew :app:testReleaseUnitTest --tests br.paulo.tvlauncher.TodayRulesTest`. CI completa (14/14 checks, incluindo `testes`, `build`, `partes`, `telas` e `telas-celular`) + `merge-gate.yml` (run `50113369936`) verdes.
 - **#2289**: `TodayOnPhoneTest.campoNullNaoViraTextoLiteral` e `NowPlayingCardTest.campoNullNaoViraTextoLiteral` falharam com `:android-json` antes da correção (`NowPlayingCard(title=null, ...)` e 3 itens em vez de 1) e passaram depois em `bash gradlew :celular:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50115180529`, já contra `main` com `#2288`) verdes.
 - **#2290**: 5 novos testes em `BrowserRulesTest`, `BrowserKidsTest`, `BrowserTabsTest` e `VideoSnifferTest` falharam antes das correções e toda a suíte `bash gradlew :core:testReleaseUnitTest` passou depois. CI completa (16/16 checks) + `merge-gate.yml` (run `50129690771`, já contra `main` com `#2288` e `#2289`) verdes.
+- **#2294**: 3 novos testes em `BrowserFavoritesTest`, `BrowserHistoryTest` e `BrowserZoomTest` falharam antes das correções e toda a suíte `bash gradlew :core:testReleaseUnitTest` passou depois. CI completa (16/16 checks) + `merge-gate.yml` (run `50166363892`, já contra `main` com `#2288`–`#2290`) verdes.
 - **Nota operacional da VM**: `gradlew` no git está sem `+x`, então rodei com `bash gradlew`. O SDK instalou `platforms;android-37.0` e `build-tools;36.0.0` localmente, permitindo rodar testes JVM puros de `:app` e `:celular`; testes Robolectric locais dão HTTP 403 em `maven-central.storage-download.googleapis.com` na VM e foram validados integralmente na CI do GitHub Actions e no `merge-gate.yml`.
 
 ### Achados de triagem (lidos no código da `main`; **não verifiquei em TV**)
@@ -43,6 +47,8 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 - **#2286 / #1443 (`REPAIR_INCOHERENT` / `PAIR_BROKEN` após update): só diagnóstico de leitura.** `SofyNorms.pairs()` exige que `bk` apareça em 100% dos dias passados com `a` (quando `bk` não está em `always`); em dia de atualização/reinício (ex.: `update.check` às 03:29 UTC), `SofyNormsTv.daily()` não marca o dia como incompleto nem aplica carência por update, gerando o `PAIR_BROKEN`. Decisão de design da Sofy deixada para o Paulo/Claude.
 - **#2249 (`ControleShizukuAdbReceiver.onReceive` IllegalStateException): não investiguei** (`:privilege`, área restrita nesta passagem).
 - **#1910 e #1598:** o VOLTA de 12/12 já registrou como corrigidos na `main`; não reconferi agora.
+- **Achado extra em `SavedWeather.kt` (linhas 21–22, não corrigido ainda):** quando uma nova busca de clima chega com `r.amanha == null`, `SavedWeather.save()` não remove as chaves `amanha_max`/`amanha_min`/`amanha_codigo`/`amanha_chuva` gravadas numa busca anterior — elas ficam velhas com o novo timestamp `em`, e `SavedWeather.tomorrow()` passa a devolver previsão de dias anteriores como se fosse de amanhã.
+- **Achado menor em `GroupsMenu.kt` (linha 224, não alterado):** variável local `val ligados` shadowed logo abaixo dentro de `pintar()`.
 
 ### Não verifiquei
 
@@ -52,7 +58,7 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 
 ### Para o Claude ao voltar
 
-1. A `main` avançou com `#2288` (`3388d0d`), `#2289` (`98ee4bc`) e `#2290` (`ee333ea`).
+1. A `main` avançou com `#2288` (`3388d0d`), `#2289` (`98ee4bc`), `#2290` (`ee333ea`) e `#2294` (`7e580eb`).
 2. Pode fechar `#1597`; `#1595` depois de medir na Sala; `#2248` só se não repetir.
 3. `#2286`/`#1443` têm diagnóstico acima em `SofyNorms.kt` / `SofyNormsTv.kt` caso queiram decidir carência em dia de atualização.
 
