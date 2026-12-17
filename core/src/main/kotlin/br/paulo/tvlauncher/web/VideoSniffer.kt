@@ -26,7 +26,8 @@ object VideoSniffer {
     fun kindOf(url: String): Kind? {
         val u = url.trim()
         if (!u.startsWith("http://", true) && !u.startsWith("https://", true)) return null
-        val path = u.substringBefore('#').substringBefore('?')
+        val path = u.substringAfter("://").substringBefore('#').substringBefore('?').substringAfter('/', "")
+        if (path.isEmpty()) return null
         val name = path.substringAfterLast('/')
         if (!name.contains('.')) return null
         return EXT[name.substringAfterLast('.').lowercase()]

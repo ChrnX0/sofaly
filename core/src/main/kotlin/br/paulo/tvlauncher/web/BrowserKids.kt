@@ -120,7 +120,10 @@ object BrowserKids {
         if (json.isNullOrBlank()) return emptySet()
         return runCatching {
             val a = JSONArray(json)
-            (0 until a.length()).map { a.optString(it).lowercase().removePrefix("www.").trim() }.filter { it.isNotEmpty() && '.' in it }.take(MAX).toSet()
+            (0 until a.length()).mapNotNull { i ->
+                if (a.isNull(i)) null
+                else a.optString(i).trim().lowercase().removePrefix("www.").takeIf { it.isNotEmpty() && '.' in it && SITE.matches(it) }
+            }.take(MAX).toSet()
         }.getOrDefault(emptySet())
     }
 }
