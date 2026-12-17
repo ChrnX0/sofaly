@@ -1,7 +1,7 @@
 # Passagem de volta (Antigravity -> Claude)
 
-> Atualizado em 17/12/2026 (~17:46Z / 14:46 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
-> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `98ee4bc` (#2289). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
+> Atualizado em 17/12/2026 (~18:59Z / 15:59 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
+> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `ee333ea` (#2290). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
 
 ## Sessão de 17/12/2026
 
@@ -17,6 +17,11 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 2. **#2289** (`98ee4bc`) — Celular: campos null em JSON não viram texto `"null"` em Hoje na TV e Tocando agora (`celular/build.gradle.kts`, `TodayOnPhone.kt`, `NowPlayingCard.kt`, `TodayOnPhoneTest.kt`, `NowPlayingCardTest.kt`).
    - `celular/build.gradle.kts` trocou `org.json:json` (Maven) por `project(":android-json")` (AOSP), igual ao `:app`, expondo o comportamento real do Android onde `optString()` devolve `"null"` para `JSONObject.NULL`.
    - `TodayOnPhone.from()` e `NowPlayingCard.from()` passam a checar `isNull` antes de `optString`, e `progress` em `TodayOnPhone` checa `isFinite()`.
+3. **#2290** (`ee333ea`) — Navegador: corrige autoridade de URL, parse infantil, título null em abas e detecção de vídeo (`BrowserRules.kt`, `BrowserKids.kt`, `BrowserTabs.kt`, `VideoSniffer.kt` + 4 arquivos de teste em `:core`).
+   - `BrowserRules`: `refererOf`, `siteName` e `siteHost` cortam autoridade em `/`, `\`, `?` e `#` e usam último `@` (evita vazamento de `?token`/`#hash` no `Referer` e divergência do Chromium); `toUrl` rejeita qualquer whitespace (`\t`, `\n`).
+   - `BrowserKids.parse`: faz `trim()` antes de `removePrefix("www.")`, ignora `null` e valida com `SITE`.
+   - `BrowserTabs.fromJson`: trata `"title": null` sem virar `"null"` literal e rejeita `id == Int.MAX_VALUE` (overflow negativo em `nextId`).
+   - `VideoSniffer.kindOf`: lê a extensão só no caminho após o host (evita falso positivo em `https://site.mp4`).
 
 ### Deixado aberto
 
@@ -27,6 +32,7 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 
 - **#2288**: `TodayRulesTest.continuarComQuandoMinimoFicaPorUltimo` falhou antes da correção (`expected:<[novo, velho]> but was:<[velho, novo]>`) e passou depois junto com os novos testes de `esconderPessoal`, `filtrarApps` e `podeAbrir` em `bash gradlew :app:testReleaseUnitTest --tests br.paulo.tvlauncher.TodayRulesTest`. CI completa (14/14 checks, incluindo `testes`, `build`, `partes`, `telas` e `telas-celular`) + `merge-gate.yml` (run `50113369936`) verdes.
 - **#2289**: `TodayOnPhoneTest.campoNullNaoViraTextoLiteral` e `NowPlayingCardTest.campoNullNaoViraTextoLiteral` falharam com `:android-json` antes da correção (`NowPlayingCard(title=null, ...)` e 3 itens em vez de 1) e passaram depois em `bash gradlew :celular:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50115180529`, já contra `main` com `#2288`) verdes.
+- **#2290**: 5 novos testes em `BrowserRulesTest`, `BrowserKidsTest`, `BrowserTabsTest` e `VideoSnifferTest` falharam antes das correções e toda a suíte `bash gradlew :core:testReleaseUnitTest` passou depois. CI completa (16/16 checks) + `merge-gate.yml` (run `50129690771`, já contra `main` com `#2288` e `#2289`) verdes.
 - **Nota operacional da VM**: `gradlew` no git está sem `+x`, então rodei com `bash gradlew`. O SDK instalou `platforms;android-37.0` e `build-tools;36.0.0` localmente, permitindo rodar testes JVM puros de `:app` e `:celular`; testes Robolectric locais dão HTTP 403 em `maven-central.storage-download.googleapis.com` na VM e foram validados integralmente na CI do GitHub Actions e no `merge-gate.yml`.
 
 ### Achados de triagem (lidos no código da `main`; **não verifiquei em TV**)
@@ -46,7 +52,7 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 
 ### Para o Claude ao voltar
 
-1. A `main` avançou com `#2288` (`3388d0d`) e `#2289` (`98ee4bc`).
+1. A `main` avançou com `#2288` (`3388d0d`), `#2289` (`98ee4bc`) e `#2290` (`ee333ea`).
 2. Pode fechar `#1597`; `#1595` depois de medir na Sala; `#2248` só se não repetir.
 3. `#2286`/`#1443` têm diagnóstico acima em `SofyNorms.kt` / `SofyNormsTv.kt` caso queiram decidir carência em dia de atualização.
 
