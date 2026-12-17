@@ -27,6 +27,12 @@ class TodayRulesTest {
         assertEquals(listOf("b", "a", "c"), r.map { it.id })
     }
 
+    @Test fun continuarComQuandoMinimoFicaPorUltimo() {
+        fun c(id: String, q: Long) = TodayRules.Continuar(id, "tv", id, "", null, q)
+        val r = TodayRules.ordenar(listOf(c("velho", Long.MIN_VALUE), c("novo", 10)))
+        assertEquals(listOf("novo", "velho"), r.map { it.id })
+    }
+
     @Test fun programaAgoraPegaOQueEstaNoAr() {
         val p = listOf(Triple(0L, 100L, "Antes"), Triple(100L, 200L, ""), Triple(100L, 200L, "Agora"))
         assertEquals("Agora", TodayRules.programaAgora(p, 150)?.third)
@@ -52,5 +58,32 @@ class TodayRulesTest {
         assertEquals(2.5 to 99L, TodayRules.frequencia("2.5;99"))
         assertEquals(0.0 to 0L, TodayRules.frequencia("x;y"))
         assertEquals(0.0 to 0L, TodayRules.frequencia(null))
+    }
+
+    @Test fun modoVisitaEscondePessoalMesmoParaDono() {
+        assertFalse(TodayRules.esconderPessoal(convidado = false, modoVisita = false))
+        assertTrue(TodayRules.esconderPessoal(convidado = true, modoVisita = false))
+        assertTrue(TodayRules.esconderPessoal(convidado = false, modoVisita = true))
+        assertTrue(TodayRules.esconderPessoal(convidado = true, modoVisita = true))
+    }
+
+    @Test fun filtrarAppsRespeitaOcultosEModoVisita() {
+        val todos = listOf("com.a", "com.oculto", "com.visita", "com.b")
+        assertEquals(listOf("com.a", "com.visita", "com.b"),
+            TodayRules.filtrarApps(todos, ocultos = setOf("com.oculto"), modoVisita = false, appsDaVisita = setOf("com.visita")))
+        assertEquals(listOf("com.a", "com.b"),
+            TodayRules.filtrarApps(todos, ocultos = setOf("com.oculto"), modoVisita = true, appsDaVisita = setOf("com.visita")))
+    }
+
+    @Test fun podeAbrirBloqueiaVodNoInfantilEAppDaVisita() {
+        val daVisita = setOf("com.privado")
+        assertTrue(TodayRules.podeAbrir(Alvo.Tv, infantil = true, modoVisita = true, appsDaVisita = daVisita))
+        assertFalse(TodayRules.podeAbrir(Alvo.Serie, infantil = true, modoVisita = false, appsDaVisita = emptySet()))
+        assertFalse(TodayRules.podeAbrir(Alvo.Filme, infantil = true, modoVisita = false, appsDaVisita = emptySet()))
+        assertTrue(TodayRules.podeAbrir(Alvo.Serie, infantil = false, modoVisita = false, appsDaVisita = emptySet()))
+        assertTrue(TodayRules.podeAbrir(Alvo.Filme, infantil = false, modoVisita = false, appsDaVisita = emptySet()))
+        assertFalse(TodayRules.podeAbrir(Alvo.App("com.privado"), infantil = false, modoVisita = true, appsDaVisita = daVisita))
+        assertTrue(TodayRules.podeAbrir(Alvo.App("com.privado"), infantil = false, modoVisita = false, appsDaVisita = daVisita))
+        assertTrue(TodayRules.podeAbrir(Alvo.App("com.livre"), infantil = false, modoVisita = true, appsDaVisita = daVisita))
     }
 }

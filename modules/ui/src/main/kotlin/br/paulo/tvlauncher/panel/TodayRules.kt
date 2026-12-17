@@ -31,7 +31,7 @@ object TodayRules {
 
     /** Mais recente primeiro; empate fica na ordem de entrada (TV, série, filme, como na HOME). */
     fun ordenar(itens: List<Continuar>): List<Continuar> = itens.withIndex()
-        .sortedWith(compareBy({ -it.value.quando }, { it.index })).map { it.value }
+        .sortedWith(compareByDescending<IndexedValue<Continuar>> { it.value.quando }.thenBy { it.index }).map { it.value }
 
     /** O programa no ar agora (início ≤ agora < fim, com título). */
     fun programaAgora(programas: List<Triple<Long, Long, String>>, agora: Long): Triple<Long, Long, String>? =
@@ -48,6 +48,20 @@ object TodayRules {
     val ILHA_DO_CONVIDADO = setOf("clima", "ceu", "sol", "tocando", "sem_internet")
 
     fun ilhaPodeVer(tipo: String, convidado: Boolean): Boolean = !convidado || tipo in ILHA_DO_CONVIDADO
+
+    /** Agenda e ilha pessoal somem para o convidado do painel ou quando o Modo Visita está ligado na TV. */
+    fun esconderPessoal(convidado: Boolean, modoVisita: Boolean): Boolean = convidado || modoVisita
+
+    /** Mesma visibilidade da HOME: tira apps escondidos e, no Modo Visita, os apps reservados ao dono. */
+    fun filtrarApps(pacotes: Iterable<String>, ocultos: Set<String>, modoVisita: Boolean, appsDaVisita: Set<String>): List<String> =
+        pacotes.filter { it !in ocultos && (!modoVisita || it !in appsDaVisita) }
+
+    /** Abrir pelo Hoje na TV respeita o modo infantil (sem filmes/séries) e o Modo Visita (sem apps reservados). */
+    fun podeAbrir(alvo: Alvo, infantil: Boolean, modoVisita: Boolean, appsDaVisita: Set<String>): Boolean = when (alvo) {
+        Alvo.Serie, Alvo.Filme -> !infantil
+        is Alvo.App -> !modoVisita || alvo.pacote !in appsDaVisita
+        Alvo.Tv -> true
+    }
 
     /** "pontos;desde" das prefs cruz_apps (o mesmo formato da HOME); texto estragado vira zero. */
     fun frequencia(v: String?): Pair<Double, Long> {
