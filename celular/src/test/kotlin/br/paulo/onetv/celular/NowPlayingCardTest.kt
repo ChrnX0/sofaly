@@ -62,4 +62,11 @@ class NowPlayingCardTest {
         // As teclas de reserva também precisam existir na TV (ControleModoTest.teclasExistemNoPainelDaTv).
         for (b in NowPlayingCard.Companion.Button.values()) assertTrue(b.key == "play" || b.key in ControleTeclas.TODAS)
     }
+
+    @Test fun campoNullNaoViraTextoLiteral() {
+        assertNull(NowPlayingCard.from(tocando("titulo" to JSONObject.NULL)))
+        val c = NowPlayingCard.from(tocando("titulo" to "Filme", "artista" to JSONObject.NULL, "app" to JSONObject.NULL))!!
+        assertEquals("", c.artist)
+        assertEquals("", c.app)
+    }
 }

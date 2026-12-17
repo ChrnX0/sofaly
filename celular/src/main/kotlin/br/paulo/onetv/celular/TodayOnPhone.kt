@@ -30,29 +30,31 @@ data class TodayOnPhone(
         /** Teto por seção (Hick: lista curta se lê de relance; o resto está na TV). */
         const val MAX = 6
 
+        private fun JSONObject.texto(chave: String): String = if (isNull(chave)) "" else optString(chave).trim()
+
         fun from(json: JSONObject?): TodayOnPhone? {
             if (json == null) return null
             fun itens(chave: String): List<Item> {
                 val a = json.optJSONArray(chave) ?: return emptyList()
                 return (0 until a.length()).mapNotNull { i ->
                     val o = a.optJSONObject(i) ?: return@mapNotNull null
-                    val id = o.optString("id").trim()
-                    val titulo = o.optString("title").trim()
+                    val id = o.texto("id")
+                    val titulo = o.texto("title")
                     if (id.isEmpty() || titulo.isEmpty()) return@mapNotNull null   // sem id não dá para abrir
                     // progress: 0..1; fora disso (ou ausente) a barra some.
-                    val p = if (o.has("progress")) o.optDouble("progress", Double.NaN).toFloat() else Float.NaN
-                    Item(id, titulo, o.optString("subtitle").trim(), p.takeIf { !it.isNaN() && it > 0f }?.coerceAtMost(1f))
+                    val p = if (!o.isNull("progress")) o.optDouble("progress", Double.NaN).toFloat() else Float.NaN
+                    Item(id, titulo, o.texto("subtitle"), p.takeIf { it.isFinite() && it > 0f }?.coerceAtMost(1f))
                 }.take(MAX)
             }
             val agenda = json.optJSONArray("agenda")?.let { a ->
                 (0 until a.length()).mapNotNull { i ->
                     val o = a.optJSONObject(i) ?: return@mapNotNull null
-                    val t = o.optString("title").trim()
+                    val t = o.texto("title")
                     if (t.isEmpty()) null else Event(t, o.optLong("start"), o.optLong("end"), o.optBoolean("allDay"))
                 }.take(MAX)
             } ?: emptyList()
             val notas = json.optJSONObject("island")?.optJSONArray("itens")?.let { a ->
-                (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.optString("texto")?.trim()?.takeIf { it.isNotEmpty() } }
+                (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.texto("texto")?.takeIf { it.isNotEmpty() } }
                     .distinct().take(3)
             } ?: emptyList()
             return TodayOnPhone(notas, itens("continue"), agenda, itens("apps"))

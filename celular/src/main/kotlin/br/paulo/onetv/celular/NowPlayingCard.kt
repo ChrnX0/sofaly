@@ -32,15 +32,17 @@ data class NowPlayingCard(
     val coverKey: String get() = "$app|$title|$artist"
 
     companion object {
+        private fun JSONObject.texto(chave: String): String = if (isNull(chave)) "" else optString(chave).trim()
+
         /** O cartão só aparece com a TV ligada, algo tocando e um título para mostrar; senão null (cartão some). */
         fun from(json: JSONObject?): NowPlayingCard? {
             if (json == null || !json.optBoolean("ligado") || json.optBoolean("nada")) return null
-            val titulo = json.optString("titulo").trim()
+            val titulo = json.texto("titulo")
             if (titulo.isEmpty()) return null
             return NowPlayingCard(
                 title = titulo,
-                artist = json.optString("artista").trim(),
-                app = json.optString("app").trim(),
+                artist = json.texto("artista"),
+                app = json.texto("app"),
                 playing = json.optBoolean("tocando"),
                 positionMs = json.optLong("posicao_ms", -1),
                 durationMs = json.optLong("duracao_ms", -1),
