@@ -54,4 +54,11 @@ class BrowserZoomTest {
         assertTrue(BrowserZoom.parse(null).isEmpty())
         assertEquals(mapOf("ok.com" to 150), BrowserZoom.parse("""{"ok.com":150,"ruim.com":137,"":200}"""))
     }
+
+    @Test fun siteComBarraInvertidaUltimoArrobaEParseComTeto() {
+        assertEquals("b.com", BrowserZoom.site("https://a@evil.com@www.b.com/x"))
+        assertEquals("evil.com", BrowserZoom.site("https://evil.com\\.youtube.com/tv"))
+        val muitos = (1..(BrowserZoom.MAX_SITES + 25)).joinToString(",", "{", "}") { "\"s$it.com\":150" }
+        assertEquals(BrowserZoom.MAX_SITES, BrowserZoom.parse(muitos).size)
+    }
 }
