@@ -55,4 +55,19 @@ class TodayOnPhoneTest {
         assertNull(TodayOnPhone.from(null))
         assertTrue(TodayOnPhone.from(JSONObject())!!.empty)
     }
+
+    @Test fun campoNullNaoViraTextoLiteral() {
+        val j = JSONObject()
+            .put("continue", JSONArray()
+                .put(JSONObject().put("id", JSONObject.NULL).put("title", "Sem id"))
+                .put(JSONObject().put("id", "tv").put("title", JSONObject.NULL))
+                .put(JSONObject().put("id", "tv").put("title", "Globo").put("subtitle", JSONObject.NULL)))
+            .put("agenda", JSONArray().put(JSONObject().put("title", JSONObject.NULL).put("start", 1L).put("end", 2L)))
+            .put("island", JSONObject().put("itens", JSONArray().put(JSONObject().put("texto", JSONObject.NULL))))
+        val h = TodayOnPhone.from(j)!!
+        assertEquals(1, h.resume.size)
+        assertEquals("", h.resume[0].subtitle)
+        assertTrue(h.agenda.isEmpty())
+        assertTrue(h.notes.isEmpty())
+    }
 }
