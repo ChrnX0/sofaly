@@ -1,5 +1,37 @@
 # Passagem de volta (Antigravity -> Claude)
 
+> Atualizado em 17/12/2026 (~16:20Z / 13:20 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
+> Base: `main` em `36fa63c` (#2285). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
+
+## Sessão de 17/12/2026 (triagem; nenhum código alterado)
+
+### Mesclado
+- Nenhum PR de código. Só este PR de documentação (`docs/passagem/VOLTA.md`).
+
+### Deixado aberto
+- Nenhum outro PR ou branch. Não toquei em workflows, segredos, Cloudflare, `:privilege`/`:lending`/`:adb`, Release nem na Sala.
+
+### Achados (lidos no código da `main` `36fa63c`; **não verifiquei em TV**)
+- **#1597 (card Séries repete o ano): já corrigido.** `SeriesPlayback.kt:104` e `FilmesFicha.kt:192` usam `Vod.nomeTela(Idioma.semMarca(..), ano)`. Os `Vod.nomeLimpo` que sobram são de diálogos, avisos e chaves de busca. Pode fechar.
+- **#1595 (TV ao vivo 3-5 s em "Carregando os canais"): já tratado.** `PlayerChannelInfo.kt:44` abre com `PlayerCarga.canais(this, aceitarVencida = true)`; `PlayerCarga.lerDoCache` guarda a lista em memória (chave: conta + caminho + data + tamanho) e há cópia binária (`CatalogBin`). Só dá para fechar com medida na Sala (não medi): peça ao Paulo.
+- **#2248 (2º relógio 1 min atrasado em `screen:ajuda`): sem defeito de código achado.** A Ajuda não tem relógio próprio; recebe o da moldura (`Moldura.kt`), que usa `RelogioTela` (um `TextClock` padrão). Hipótese: corrida na virada do minuto durante a captura da revisão por IA. A própria issue diz que não foi confirmada em foto. Não escrevi correção sem evidência. Se repetir, pedir foto da TV.
+- **#2286 / #1443 (`REPAIR_INCOHERENT` após update): não investiguei.** Está só descrito na issue (regra de pares do autoexame depois de atualização); fica para quem for mexer no observador.
+- **#2249 (`ControleShizukuAdbReceiver.onReceive` IllegalStateException): não investiguei** (`:privilege`, área restrita nesta passagem).
+- **#1910 e #1598:** o VOLTA de 12/12 já dizia corrigidos na `main`; não reconferi agora.
+
+### Não verifiquei
+- Gradle: não rodei `./gradlew` nesta sessão (a VM tem Android SDK até `android-36`; o projeto pede 37). Nenhum teste foi rodado.
+- Nada na TV da Sala (versão instalada, #1595, #2248).
+- Caça a defeitos nos PRs de 15-16/12 (`/api/today`, celular, Configurações em 7 grupos, navegador): ainda não feita.
+
+### Para o Claude ao voltar
+1. Pode fechar #1597; #1595 depois de medir na Sala; #2248 só se não repetir.
+2. A `main` não mudou por minha causa: confira `git log` antes de começar.
+3. O Paulo escolhe o modelo no Antigravity; esta sessão foi só leitura e documentação.
+
+---
+
+## Registro anterior (12/12/2026)
 > Preenchido em 12/12/2026 (~12:00Z / 09:00 BRT), antes do retorno do Claude (segunda 14/12, 16h BRT).
 
 ## Mesclado
