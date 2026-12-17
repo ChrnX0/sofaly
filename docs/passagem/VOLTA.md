@@ -1,33 +1,54 @@
 # Passagem de volta (Antigravity -> Claude)
 
-> Atualizado em 17/12/2026 (~16:20Z / 13:20 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
-> Base: `main` em `36fa63c` (#2285). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
+> Atualizado em 17/12/2026 (~17:46Z / 14:46 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
+> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `98ee4bc` (#2289). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
 
-## Sessão de 17/12/2026 (triagem; nenhum código alterado)
+## Sessão de 17/12/2026
 
 ### Mesclado
-- Nenhum PR de código. Só este PR de documentação (`docs/passagem/VOLTA.md`).
+
+Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI completa do PR verde (14/14 checks) e `merge-gate.yml` verde contra o `main` do momento:
+
+1. **#2288** (`3388d0d`) — Hoje na TV: respeita ocultos, Modo Visita e modo infantil (`TodayRules.kt`, `TodayOnTv.kt`, `TodayRulesTest.kt`).
+   - `TodayOnTv.apps()` passa a filtrar apps escondidos (`Organizacao.ocultos`), apps reservados no Modo Visita (`ModoVisita.apps` quando `ModoVisita.ativo`) e `Config.PACOTE_CONFIG` (`HomeApps.isOurs`).
+   - `TodayOnTv.agenda()` e a ilha em `TodayOnTv.hoje()` respeitam `ModoVisita.ativo()`, protegendo tanto `/api/today` quanto a Busca da TV (`BuscaResults.kt`).
+   - `TodayOnTv.lancar()` bloqueia `serie`/`filme` no modo infantil (`PlayerArmazem.parental.infantil`) e apps reservados no Modo Visita.
+   - `TodayRules.ordenar()` corrigido com `compareByDescending` para não dar overflow em `Long.MIN_VALUE`.
+2. **#2289** (`98ee4bc`) — Celular: campos null em JSON não viram texto `"null"` em Hoje na TV e Tocando agora (`celular/build.gradle.kts`, `TodayOnPhone.kt`, `NowPlayingCard.kt`, `TodayOnPhoneTest.kt`, `NowPlayingCardTest.kt`).
+   - `celular/build.gradle.kts` trocou `org.json:json` (Maven) por `project(":android-json")` (AOSP), igual ao `:app`, expondo o comportamento real do Android onde `optString()` devolve `"null"` para `JSONObject.NULL`.
+   - `TodayOnPhone.from()` e `NowPlayingCard.from()` passam a checar `isNull` antes de `optString`, e `progress` em `TodayOnPhone` checa `isFinite()`.
 
 ### Deixado aberto
-- Nenhum outro PR ou branch. Não toquei em workflows, segredos, Cloudflare, `:privilege`/`:lending`/`:adb`, Release nem na Sala.
 
-### Achados (lidos no código da `main` `36fa63c`; **não verifiquei em TV**)
-- **#1597 (card Séries repete o ano): já corrigido.** `SeriesPlayback.kt:104` e `FilmesFicha.kt:192` usam `Vod.nomeTela(Idioma.semMarca(..), ano)`. Os `Vod.nomeLimpo` que sobram são de diálogos, avisos e chaves de busca. Pode fechar.
-- **#1595 (TV ao vivo 3-5 s em "Carregando os canais"): já tratado.** `PlayerChannelInfo.kt:44` abre com `PlayerCarga.canais(this, aceitarVencida = true)`; `PlayerCarga.lerDoCache` guarda a lista em memória (chave: conta + caminho + data + tamanho) e há cópia binária (`CatalogBin`). Só dá para fechar com medida na Sala (não medi): peça ao Paulo.
-- **#2248 (2º relógio 1 min atrasado em `screen:ajuda`): sem defeito de código achado.** A Ajuda não tem relógio próprio; recebe o da moldura (`Moldura.kt`), que usa `RelogioTela` (um `TextClock` padrão). Hipótese: corrida na virada do minuto durante a captura da revisão por IA. A própria issue diz que não foi confirmada em foto. Não escrevi correção sem evidência. Se repetir, pedir foto da TV.
-- **#2286 / #1443 (`REPAIR_INCOHERENT` após update): não investiguei.** Está só descrito na issue (regra de pares do autoexame depois de atualização); fica para quem for mexer no observador.
+- **#2287** (`passagem-triagem-17-12`) — este PR de documentação (`docs/passagem/VOLTA.md`), pronto para mesclar quando o Paulo encerrar a passagem ou continuar.
+- Nenhum outro PR ou branch meu ficou aberto. Não toquei em workflows, segredos, Cloudflare/Workers, `:privilege`/`:lending`/`:adb`, `MainActivity`, Play Store, Release nem na TV da Sala.
+
+### O que foi testado e como
+
+- **#2288**: `TodayRulesTest.continuarComQuandoMinimoFicaPorUltimo` falhou antes da correção (`expected:<[novo, velho]> but was:<[velho, novo]>`) e passou depois junto com os novos testes de `esconderPessoal`, `filtrarApps` e `podeAbrir` em `bash gradlew :app:testReleaseUnitTest --tests br.paulo.tvlauncher.TodayRulesTest`. CI completa (14/14 checks, incluindo `testes`, `build`, `partes`, `telas` e `telas-celular`) + `merge-gate.yml` (run `50113369936`) verdes.
+- **#2289**: `TodayOnPhoneTest.campoNullNaoViraTextoLiteral` e `NowPlayingCardTest.campoNullNaoViraTextoLiteral` falharam com `:android-json` antes da correção (`NowPlayingCard(title=null, ...)` e 3 itens em vez de 1) e passaram depois em `bash gradlew :celular:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50115180529`, já contra `main` com `#2288`) verdes.
+- **Nota operacional da VM**: `gradlew` no git está sem `+x`, então rodei com `bash gradlew`. O SDK instalou `platforms;android-37.0` e `build-tools;36.0.0` localmente, permitindo rodar testes JVM puros de `:app` e `:celular`; testes Robolectric locais dão HTTP 403 em `maven-central.storage-download.googleapis.com` na VM e foram validados integralmente na CI do GitHub Actions e no `merge-gate.yml`.
+
+### Achados de triagem (lidos no código da `main`; **não verifiquei em TV**)
+
+- **#1597 (card Séries repete o ano): já corrigido.** `SeriesPlayback.kt:104` e `FilmesFicha.kt:192` usam `Vod.nomeTela(Idioma.semMarca(...), ano)`. Os `Vod.nomeLimpo` restantes são de diálogos, avisos e chaves de busca. Pode fechar.
+- **#1595 (TV ao vivo 3–5 s em "Carregando os canais"): já tratado no código.** `PlayerChannelInfo.kt:44` abre com `PlayerCarga.canais(this, aceitarVencida = true)`; `PlayerCarga.lerDoCache` guarda a lista em memória (chave: conta + caminho + data + tamanho) e há cópia binária (`CatalogBin`). Só fechar depois de medir na Sala (não medi).
+- **#2248 (2º relógio 1 min atrasado em `screen:ajuda`): sem defeito de código achado.** A Ajuda não tem relógio próprio; recebe o da moldura (`Moldura.kt`), que usa `RelogioTela` (`TextClock` padrão). Hipótese: corrida na virada do minuto na captura da revisão por IA (a própria issue diz que não foi confirmada em foto). Sem correção sem evidência; se repetir, pedir foto da TV.
+- **#2286 / #1443 (`REPAIR_INCOHERENT` / `PAIR_BROKEN` após update): só diagnóstico de leitura.** `SofyNorms.pairs()` exige que `bk` apareça em 100% dos dias passados com `a` (quando `bk` não está em `always`); em dia de atualização/reinício (ex.: `update.check` às 03:29 UTC), `SofyNormsTv.daily()` não marca o dia como incompleto nem aplica carência por update, gerando o `PAIR_BROKEN`. Decisão de design da Sofy deixada para o Paulo/Claude.
 - **#2249 (`ControleShizukuAdbReceiver.onReceive` IllegalStateException): não investiguei** (`:privilege`, área restrita nesta passagem).
-- **#1910 e #1598:** o VOLTA de 12/12 já dizia corrigidos na `main`; não reconferi agora.
+- **#1910 e #1598:** o VOLTA de 12/12 já registrou como corrigidos na `main`; não reconferi agora.
 
 ### Não verifiquei
-- Gradle: não rodei `./gradlew` nesta sessão (a VM tem Android SDK até `android-36`; o projeto pede 37). Nenhum teste foi rodado.
-- Nada na TV da Sala (versão instalada, #1595, #2248).
-- Caça a defeitos nos PRs de 15-16/12 (`/api/today`, celular, Configurações em 7 grupos, navegador): ainda não feita.
+
+- **TV da Sala**: não mexi nem li estado da Sala (versão instalada, `#1595`, `#2248`, Modo Visita e modo infantil em TV real).
+- **Celular físico**: não testei `#2289` em aparelho físico nem o fluxo real com `/api/today` e `/api/extras/tocando`.
+- **Demais PRs de 15–16/12**: ainda não fiz caça a defeitos em Configurações em 7 grupos (`#2277`/`#2280`/`#2284`) nem no navegador com WebView em segundo plano (`#2266`/`#2267`/`#2278`).
 
 ### Para o Claude ao voltar
-1. Pode fechar #1597; #1595 depois de medir na Sala; #2248 só se não repetir.
-2. A `main` não mudou por minha causa: confira `git log` antes de começar.
-3. O Paulo escolhe o modelo no Antigravity; esta sessão foi só leitura e documentação.
+
+1. A `main` avançou com `#2288` (`3388d0d`) e `#2289` (`98ee4bc`).
+2. Pode fechar `#1597`; `#1595` depois de medir na Sala; `#2248` só se não repetir.
+3. `#2286`/`#1443` têm diagnóstico acima em `SofyNorms.kt` / `SofyNormsTv.kt` caso queiram decidir carência em dia de atualização.
 
 ---
 
