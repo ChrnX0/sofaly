@@ -84,4 +84,16 @@ class SavedWeatherTest {
         val v = br.paulo.tvlauncher.weather.Forecast.topo(ctx)
         assertEquals(listOf<Any?>(null, false, null, null), listOf(v.temp, v.chovendo, v.codigo, v.umidade))
     }
+
+    @Test fun buscaSemAmanhaLimpaPrevisaoVelhaDeAmanha() {
+        val ponto = Localizacao.Ponto(-10.5, -40.25, "teste")
+        val comAmanha = ClimaFontes.Resultado(ponto, temp = 27, umidade = 61, max = 31, min = 19,
+            amanha = listOf(30, 18, 3, 40), codigo = 2, chovendo = false, eDia = true, picoChuva = 35, linha = "Sol", icone = "sol")
+        SavedWeather.save(ctx, comAmanha, "pt-BR", agora = 1000L)
+        assertEquals(30, SavedWeather.tomorrow(ctx)!!.max)
+        val semAmanha = ClimaFontes.Resultado(ponto, temp = 27, umidade = 61, max = 31, min = 19,
+            amanha = null, codigo = 2, chovendo = false, eDia = true, picoChuva = 35, linha = "Sol", icone = "sol")
+        SavedWeather.save(ctx, semAmanha, "pt-BR", agora = 2000L)
+        assertEquals(null, SavedWeather.tomorrow(ctx))
+    }
 }
