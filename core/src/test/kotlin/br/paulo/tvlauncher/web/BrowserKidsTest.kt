@@ -78,6 +78,12 @@ class BrowserKidsTest {
         assertEquals(setOf("a.com"), BrowserKids.parse("""["www.A.com","semponto",""]"""))
     }
 
+    @Test fun parseTiraEspacoAntesDeWwwERecusaHostInvalido() {
+        val parsed = BrowserKids.parse("""["  www.YouTube.com  ","evil.com/path","a.b c",null]""")
+        assertEquals(setOf("youtube.com"), parsed)
+        assertTrue(BrowserKids.allows(parsed, "https://www.youtube.com/watch?v=1"))
+    }
+
     // ---- quadros de dentro (iframe), achado F7
 
     private val html = mapOf("Accept" to "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
