@@ -34,4 +34,9 @@ class BrowserHistoryTest {
         assertTrue(BrowserHistory.parse(null).isEmpty())
         assertEquals(1, BrowserHistory.parse("""[{"u":"javascript:x","t":"x"},{"u":"https://ok.com/","t":""}]""").size)
     }
+
+    @Test fun tituloNullUsaNomeDoSite() {
+        val parsed = BrowserHistory.parse("""[{"u":"https://g1.globo.com/a","t":null}]""")
+        assertEquals("g1.globo.com", parsed.single().title)
+    }
 }

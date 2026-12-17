@@ -18,8 +18,10 @@ object BrowserZoom {
     /** Site da página sem "www." e em minúsculas; vazio se o endereço não for http/https. */
     fun site(url: String): String {
         if (!BrowserRules.allowed(url)) return ""
-        return url.trim().substringAfter("://").substringBefore('/').substringBefore('?').substringBefore('#')
-            .substringAfter('@').substringBefore(':').lowercase().removePrefix("www.")
+        val depois = url.trim().substringAfter("://")
+        val fim = depois.indexOfFirst { it == '/' || it == '\\' || it == '?' || it == '#' }
+        val autoridade = if (fim < 0) depois else depois.substring(0, fim)
+        return autoridade.substringAfterLast('@').substringBefore(':').lowercase().removePrefix("www.")
     }
 
     /** O passo vizinho de [atual] (que pode ser qualquer número: vai para o passo mais próximo antes); nas pontas fica onde está. */
@@ -51,7 +53,12 @@ object BrowserZoom {
         return runCatching {
             val o = JSONObject(json)
             val m = LinkedHashMap<String, Int>()
-            o.keys().forEach { k -> val v = o.optInt(k, -1); if (k.isNotEmpty() && v in STEPS) m[k] = v }
+            val it = o.keys()
+            while (it.hasNext() && m.size < MAX_SITES) {
+                val k = it.next()
+                val v = o.optInt(k, -1)
+                if (k.isNotEmpty() && v in STEPS) m[k] = v
+            }
             m.toMap()
         }.getOrDefault(emptyMap())
     }
