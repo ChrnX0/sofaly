@@ -15,7 +15,7 @@ object Recado {
      */
     fun limpar(bruto: String?): String? {
         if (bruto == null) return null
-        val semControle = bruto.replace("\r\n", "\n").filter { it == '\n' || !it.isISOControl() }
+        val semControle = bruto.replace("\r\n", "\n").replace('\r', '\n').filter { it == '\n' || !it.isISOControl() }
         val linhas = semControle.split('\n').map { it.replace(Regex("\\s+"), " ").trim() }.filter { it.isNotEmpty() }.take(3)
         val t = linhas.joinToString("\n")
         if (t.isEmpty() || t.length > MAX_CARACTERES) return null

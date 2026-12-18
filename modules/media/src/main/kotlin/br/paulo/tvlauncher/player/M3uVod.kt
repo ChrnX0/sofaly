@@ -26,7 +26,7 @@ object M3uVod {
 
     /** Caminho do endereço, sem esquema, servidor e consulta (a parte que diz o tipo do arquivo). */
     private fun caminho(url: String): String =
-        url.substringAfter("://", url).substringAfter('/', "").substringBefore('?').substringBefore('#').lowercase()
+        url.substringAfter("://", url).substringBefore('#').substringBefore('?').substringAfter('/', "").lowercase()
 
     /** "mkv" de ".../filme.mkv?token=..."; null sem extensão. */
     fun extensao(url: String): String? =
