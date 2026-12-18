@@ -168,15 +168,30 @@ fun ConfigLauncherActivity.palavrasDaBuscaTabela(): List<Pair<String, String>> {
 /** Abre a aba [aba] e põe o foco na linha [titulo] (rolando até ela). */
 internal fun ConfigLauncherActivity.irPara(aba: Int, titulo: String) {
     if (modoGrupos) {   // modo dos grupos: abre o grupo da linha e põe o foco nela
-        grupoAtual = grupoDoTituloNaTela()[titulo] ?: grupoPadraoDaAba(aba)
+        val tituloLimpo = titulo.trim()
+        val alvoGrupo = grupoDoTituloNaTela()[tituloLimpo] ?: grupoPadraoDaAba(aba)
+        grupoAtual = alvoGrupo
         ui.removeCallbacks(trocarAba); ui.removeCallbacks(trocarGrupo)
         itemDoMenu(aba)?.requestFocus()
         ui.removeCallbacks(trocarGrupo)
-        mostrarGrupo(grupoAtual)
+        mostrarGrupo(alvoGrupo)
         pintarGrupos()
         itemBusca?.let { pintarItemMenu(it, foco = false, escolhido = false) }
         alvoAdiado = null
-        conteudo.post { focarLinhaDaBusca(focaveis(conteudo).firstOrNull { temTexto(it, titulo) } ?: primeiroFocavel(conteudo)) }
+        conteudo.post {
+            var achado = focaveis(conteudo).firstOrNull { temTexto(it, tituloLimpo) }
+            if (achado == null && !cartoesAbertos) {
+                val escondido = (0 until conteudo.childCount).map { conteudo.getChildAt(it) }
+                    .firstOrNull { it.visibility != View.VISIBLE && temTexto(it, tituloLimpo) }
+                if (escondido != null) {
+                    conteudo.findViewWithTag<View>("cartoes")?.performClick()
+                    achado = focaveis(conteudo).firstOrNull { temTexto(it, tituloLimpo) }
+                }
+            }
+            // Linha que ainda vem do fundo (limpeza do Avançado): o foco vai para ela quando chegar ([focarAlvoAdiado]).
+            alvoAdiado = if (achado == null && grupoMontado == alvoGrupo) tituloLimpo else null
+            focarLinhaDaBusca(achado ?: primeiroFocavel(conteudo))
+        }
         return
     }
     abasAbertas += aba   // achado pela busca: a aba inteira, mesmo no modo Simples (a linha pode estar no "Mais ajustes")

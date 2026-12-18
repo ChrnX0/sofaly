@@ -335,12 +335,19 @@ class ConfigLauncherActivity : Activity() {
         // Sistema (fotos com dados, 28/11/2026). Aqui a aba pedida volta, se o foco inicial a trocou.
         val pedida = abaAtual
         if (modoGrupos) {
+            val grupoPedido = grupoAtual
             val item = itemDoMenu(pedida) ?: return
             item.post {
+                if (grupoAtual != grupoPedido || grupoMontado != grupoPedido) {
+                    ui.removeCallbacks(trocarGrupo)
+                    grupoAtual = grupoPedido
+                    mostrarGrupo(grupoPedido)
+                }
                 val todas = focaveis(conteudo)
                 val alvo = nomeLinha?.let { n -> todas.firstOrNull { primeiroTexto(it) == n } }
                     ?: if (linha >= 0) todas.getOrNull(linha) else null
                 (alvo ?: item).requestFocus()
+                ui.removeCallbacks(trocarGrupo)
                 pintarGrupos()
             }
             return
