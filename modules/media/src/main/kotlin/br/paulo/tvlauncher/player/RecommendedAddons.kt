@@ -102,13 +102,14 @@ object RecommendedAddons {
         val out = ArrayList<Entry>()
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val id = o.optString("id").trim(); val url = o.optString("url").trim()
-            val kind = o.optString("kind").trim().ifEmpty { "catalog" }
+            fun txt(k: String) = if (o.isNull(k)) "" else o.optString(k).trim()
+            val id = txt("id"); val url = txt("url")
+            val kind = txt("kind").ifEmpty { "catalog" }
             if (id.isEmpty() || id.length > 100 || out.any { it.id == id }) continue
-            if (!url.startsWith("https://") || !url.endsWith("/manifest.json") || url.length > 500) continue
+            if (!url.startsWith("https://") || !url.endsWith("/manifest.json") || url.length > 500 || url.any { it.isWhitespace() || it.isISOControl() }) continue
             if (url.contains("torrent", ignoreCase = true) || id.contains("torrent", ignoreCase = true)) continue
             if (kind !in setOf("catalog", "subtitles", "stream")) continue
-            val group = o.optString("group").trim().takeIf { it in GROUPS } ?: groupOfKind(kind)
+            val group = txt("group").takeIf { it in GROUPS } ?: groupOfKind(kind)
             out += Entry(id, url, kind, group)
             if (out.size >= MAX) break
         }
