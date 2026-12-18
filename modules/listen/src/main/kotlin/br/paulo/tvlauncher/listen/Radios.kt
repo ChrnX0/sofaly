@@ -223,10 +223,12 @@ object Radios {
         val a = JSONArray(t ?: return emptyList())
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val url = o.optString("url")
-            if (!enderecoValido(url) || o.optString("nome").isBlank()) null
-            else Radio(o.optString("id").ifBlank { "url:" + url.hashCode() }, o.optString("nome").take(80), url, o.optString("pais"),
-                o.optString("tags"), o.optInt("bitrate"), o.optString("codec"), logoValido(o.optString("logo")))
+            fun txt(k: String) = if (o.isNull(k)) "" else o.optString(k)
+            val url = txt("url")
+            val nome = txt("nome")
+            if (!enderecoValido(url) || nome.isBlank()) null
+            else Radio(txt("id").ifBlank { "url:" + url.hashCode() }, nome.take(80), url, txt("pais"),
+                txt("tags"), o.optInt("bitrate"), txt("codec"), logoValido(txt("logo")))
         }.distinctBy { it.id }.take(MAX_FAVORITAS)
     }.getOrDefault(emptyList())
 
