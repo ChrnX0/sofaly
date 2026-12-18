@@ -148,6 +148,15 @@ class NoiteRegrasTest {
         assertNull(RecadoLink.ler("""{"message":"   "}"""))
     }
 
+    @Test fun recadoComCamposNullNaoViraTextoNull() {
+        assertNull(RecadoLink.ler("""{"title":null,"message":null}"""))
+        assertEquals(RecadoLink.Pedido("", "Jantar pronto", 10), RecadoLink.ler("""{"title":null,"message":"Jantar pronto"}"""))
+        assertEquals(RecadoLink.Pedido("", "Aviso", 10), RecadoLink.ler("""{"title":"Aviso","message":null}"""))
+        // Emoji na posição 59-60 do título não pode partir par substituto.
+        val t = RecadoLink.ler("""{"title":"${"a".repeat(59)}\uD83C\uDF89fim","message":"ok"}""")!!.titulo
+        assertFalse(t.last().isHighSurrogate())
+    }
+
     @Test fun tokenDoLink() {
         val t = Cenas.gerarToken()
         val guardado = Cenas.resumo(t)

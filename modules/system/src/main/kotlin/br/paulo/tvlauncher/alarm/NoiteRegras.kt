@@ -207,9 +207,10 @@ object RecadoLink {
 
     fun ler(json: String?): Pedido? = try {
         val o = JSONObject(json ?: "")
-        val titulo = Recado.limpar(o.optString("title").ifBlank { o.optString("titulo") })?.take(60) ?: ""
-        val texto = Recado.limpar(o.optString("message").ifBlank { o.optString("texto") })
-        val seg = if (o.has("duration")) o.optInt("duration", 10) else o.optInt("segundos", 10)
+        fun txt(k: String) = if (o.isNull(k)) "" else o.optString(k)
+        val titulo = Recado.limpar(txt("title").ifBlank { txt("titulo") })?.takeSafe(60) ?: ""
+        val texto = Recado.limpar(txt("message").ifBlank { txt("texto") })
+        val seg = if (!o.isNull("duration")) o.optInt("duration", 10) else o.optInt("segundos", 10)
         when {
             texto != null -> Pedido(titulo, texto, seg.coerceIn(MIN_SEGUNDOS, MAX_SEGUNDOS))
             titulo.isNotEmpty() -> Pedido("", titulo, seg.coerceIn(MIN_SEGUNDOS, MAX_SEGUNDOS))
