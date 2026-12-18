@@ -1,7 +1,7 @@
 # Passagem de volta (Antigravity -> Claude)
 
-> Atualizado em 18/12/2026 (~02:40Z / 23:40 BRT de 17/12). O Paulo confirmou que o Claude estava parado durante esta sessão.
-> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `a675d86` (#2298). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
+> Atualizado em 18/12/2026 (~02:59Z / 23:59 BRT de 17/12). O Paulo confirmou que o Claude estava parado durante esta sessão.
+> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `c1619e2` (#2299). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
 
 ## Sessão de 17/12/2026
 
@@ -35,6 +35,9 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
    - `M3uVod.tipoDe()`: extrai caminho com `substringBefore('?').substringBefore('#')` antes de `substringAfter('/')`, evitando que `http://host?a=/movie/1.mp4` seja classificado como VOD.
    - `M3u.urlAceita()`: passa a rejeitar qualquer whitespace (`\t`, `\n`, `\r`) e caracteres de controle ISO (antes só checava `' ' !in u`).
    - `Recado.limpar()`: normaliza `\r` solto para espaço junto com `\n`, evitando quebra de linha indevida em recados.
+8. **#2299** (`c1619e2`) — Jellyfin e Plex: fecha contorno de userinfo no `doRemetente` e rejeita `code: null` (`Jellyfin.kt`, `Plex.kt`, `JellyfinTest.kt`, `PlexCacaTest.kt`).
+   - `Jellyfin.doRemetente()`: um pacote UDP local com `http://<ip>:8096@ataque.example` (ou `?`, `#`, `\`) passava na checagem `host == ip` porque `substringBefore(':')` lia o userinfo antes do `@`; agora só aceita autoridade limpa (sem `@`, `?`, `#`, `\`, whitespace/controle), reescrevendo para `http://<ip>:<porta>` caso contrário.
+   - `Plex.lerCodigo()`: checa `o.isNull("code")` antes de `optString`, evitando que `{"id":123,"code":null}` vire o código literal `"NULL"`.
 
 ### Deixado aberto
 
@@ -50,6 +53,7 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 - **#2296**: 4 novos testes em `PodcastFeedTest` falharam antes das correções e os 24 testes passaram depois em `bash gradlew :app:testReleaseUnitTest --tests br.paulo.tvlauncher.PodcastFeedTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50174876120`, contra `main` em `7e580eb`) verdes.
 - **#2297**: compilado localmente (`:app:compileReleaseUnitTestKotlin`) e validado em Robolectric na CI completa (14/14 checks, incluindo `SavedWeatherTest.buscaSemAmanhaLimpaPrevisaoVelhaDeAmanha`) + `merge-gate.yml` (run `50177529043`, já contra `main` com `#2296`) verdes.
 - **#2298**: 3 novos testes em `M3uVodTest` e `M3uRecadoCacaTest` falharam antes das correções e passaram depois junto com `PlayerBaseTest` em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50209206855`, contra `main` em `70573eb`) verdes.
+- **#2299**: 2 novos testes em `JellyfinTest` e `PlexCacaTest` falharam antes das correções e passaram depois junto com `PlexMarcaTest` em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50211529763`, contra `main` em `a675d86`) verdes.
 - **Nota operacional da VM**: `gradlew` no git está sem `+x`, então rodei com `bash gradlew`. O SDK instalou `platforms;android-37.0` e `build-tools;36.0.0` localmente, permitindo rodar testes JVM puros de `:app` e `:celular`; testes Robolectric locais dão HTTP 403 em `maven-central.storage-download.googleapis.com` na VM e foram validados integralmente na CI do GitHub Actions e no `merge-gate.yml`.
 
 ### Achados de triagem (lidos no código da `main`; **não verifiquei em TV**)
@@ -70,7 +74,7 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 
 ### Para o Claude ao voltar
 
-1. A `main` avançou com `#2288` (`3388d0d`), `#2289` (`98ee4bc`), `#2290` (`ee333ea`), `#2294` (`7e580eb`), `#2296` (`b80682f`), `#2297` (`70573eb`) e `#2298` (`a675d86`).
+1. A `main` avançou com `#2288` (`3388d0d`), `#2289` (`98ee4bc`), `#2290` (`ee333ea`), `#2294` (`7e580eb`), `#2296` (`b80682f`), `#2297` (`70573eb`), `#2298` (`a675d86`) e `#2299` (`c1619e2`).
 2. Pode fechar `#1597`; `#1595` depois de medir na Sala; `#2248` só se não repetir.
 3. `#2286`/`#1443` têm diagnóstico acima em `SofyNorms.kt` / `SofyNormsTv.kt` caso queiram decidir carência em dia de atualização.
 
