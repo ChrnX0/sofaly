@@ -175,4 +175,34 @@ class UnifiTest {
         assertEquals("rc=ok, 0 itens", Unifi.resumoResposta("""{"meta":{"rc":"ok"},"data":[]}"""))
         assertTrue(Unifi.resumoResposta("<html>login</html>").startsWith("não é JSON"))
     }
+
+    @Test fun camposNullNaoViramTextoNullOuZero() {
+        val (lista, _) = Unifi.lerPaginaAparelhos("""{"totalCount":2,"data":[
+            {"id":null,"name":"ignorar"},
+            {"id":"c1","name":null,"macAddress":"aa:bb:cc:00:00:01","ipAddress":null,"type":null,"connectedAt":null,"uplinkDeviceId":null}
+        ]}""")
+        assertEquals(1, lista.size)
+        assertEquals("aa:bb:cc:00:00:01", lista[0].nome)
+        assertNull(lista[0].ip)
+        assertEquals("?", lista[0].tipo)
+        assertNull(lista[0].desde)
+        assertNull(lista[0].pontoDeAcesso)
+
+        val site = Unifi.lerSite("""{"data":[{"id":null,"internalReference":"default"},{"id":"s1","internalReference":null}]}""")!!
+        assertEquals("s1", site.id)
+        assertEquals("default", site.ref)
+
+        val ap = Unifi.lerPontoDeAcesso(
+            """{"name":null,"model":null,"interfaces":{"radios":[{"frequencyGHz":null,"channel":6},{"frequencyGHz":"5","channel":null,"channelWidthMHz":null}]}}""",
+            """{"cpuUtilizationPct":null,"interfaces":{"radios":[{"frequencyGHz":"5","txRetriesPct":null}]}}""",
+        )
+        assertEquals("ponto de acesso", ap.nome)
+        assertNull(ap.modelo)
+        assertNull(ap.cpuPct)
+        assertEquals(1, ap.radios.size)
+        assertEquals("5", ap.radios[0].ghz)
+        assertNull(ap.radios[0].canal)
+        assertNull(ap.radios[0].larguraMhz)
+        assertNull(ap.radios[0].retransmissoesPct)
+    }
 }
