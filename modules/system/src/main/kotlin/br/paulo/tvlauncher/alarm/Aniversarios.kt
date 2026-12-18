@@ -73,7 +73,7 @@ object Aniversarios {
         val a = try { JSONArray(texto ?: return emptyList()) } catch (_: Exception) { return emptyList() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            criar(o.optString("nome"), o.optInt("dia"), o.optInt("mes"), if (o.has("ano")) o.optInt("ano") else null)
+            criar(if (o.isNull("nome")) "" else o.optString("nome"), o.optInt("dia"), o.optInt("mes"), if (!o.isNull("ano")) o.optInt("ano") else null)
         }.take(MAX)
     }
 
