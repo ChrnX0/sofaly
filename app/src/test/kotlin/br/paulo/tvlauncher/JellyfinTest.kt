@@ -36,6 +36,19 @@ class JellyfinTest {
         assertNull(Jellyfin.doRemetente(doNas, ""))
     }
 
+    @Test fun achadoComUserinfoOuSeparadorInvalidoNaoPassa() {
+        for (url in listOf(
+            "http://192.168.0.5:8096@ataque.example",
+            "https://192.168.0.5:8920@ataque.example",
+            "http://192.168.0.5:8096?x=1",
+            "http://192.168.0.5:8096#x",
+            "http://192.168.0.5:8096\\ataque.example",
+        )) {
+            val a = Jellyfin.Achado("NAS", url)
+            assertEquals("url=$url", "http://192.168.0.5:8096", Jellyfin.doRemetente(a, "192.168.0.5")!!.endereco)
+        }
+    }
+
     /** Caça r27 (media-10): o token no X-Emby-Authorization não segue um redirecionamento para outro host. */
     @Test fun redirecionamentoSoNoMesmoServidor() {
         assertTrue(Jellyfin.mesmoServidor("http://nas:8096/Users/x", "http://nas:8096/jellyfin/Users/x"))

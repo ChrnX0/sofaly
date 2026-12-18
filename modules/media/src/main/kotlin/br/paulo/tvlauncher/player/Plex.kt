@@ -103,7 +103,7 @@ object Plex {
 
     fun lerCodigo(texto: String): Codigo {
         val o = JSONObject(texto)
-        val codigo = o.optString("code")
+        val codigo = if (o.isNull("code")) "" else o.optString("code")
         require(o.optLong("id") > 0 && codigo.length in 4..32 && codigo.all { it.isLetterOrDigit() }) { "código inválido" }
         return Codigo(o.getLong("id"), codigo.uppercase(), o.optInt("expiresIn", 900))
     }
