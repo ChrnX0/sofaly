@@ -211,4 +211,22 @@ class AdGuardDnsTest {
         val semRede = AdGuardDns.Api("k".repeat(20)) { _, _, _, _ -> throw java.net.UnknownHostException("x") }
         try { semRede.servidores(); fail() } catch (e: AdGuardDns.Falha) { assertEquals(AdGuardDns.Erro.REDE, e.erro) }
     }
+
+    @Test fun camposNullNaoViramTextoNull() {
+        val srvs = AdGuardDns.lerServidores("""[{"id":null,"name":"x"},{"id":"s1","name":null,"devices_count":null,"device_ids":["a","b"]}]""")
+        assertEquals(1, srvs.size)
+        assertEquals("", srvs[0].nome)
+        assertEquals(2, srvs[0].aparelhos)
+
+        val aps = AdGuardDns.lerAparelhos("""[{"id":null},{"id":"a1","name":null,"device_type":null,"dns_server_id":null,"dns_addresses":{"dns_over_tls_url":null}}]""")
+        assertEquals(1, aps.size)
+        assertEquals("", aps[0].nome)
+        assertEquals("", aps[0].tipo)
+        assertEquals("", aps[0].servidorId)
+        assertNull(aps[0].hostDot)
+
+        assertTrue(AdGuardDns.lerDominios("""{"stats":[{"domain":null,"value":{"queries":5,"blocked":1}}]}""").isEmpty())
+        assertTrue(AdGuardDns.lerServicos("""[{"id":null,"name":"x"}]""").isEmpty())
+        assertTrue(AdGuardDns.servicosBloqueados(JSONObject("""{"blocked_services":[{"id":null,"enabled":true}]}""")).isEmpty())
+    }
 }

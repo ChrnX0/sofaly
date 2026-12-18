@@ -54,22 +54,24 @@ object AdGuardDns {
     }
     class Servico(val id: String, val nome: String)
 
+    private fun txt(o: JSONObject, k: String) = if (o.isNull(k)) "" else o.optString(k)
+
     fun lerServidores(json: String): List<Servidor> {
         val a = JSONArray(json)
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("id").ifEmpty { return@mapNotNull null }
+            val id = txt(o, "id").ifEmpty { return@mapNotNull null }
             val ids = o.optJSONArray("device_ids")
-            Servidor(id, o.optString("name"), o.optBoolean("default"),
-                if (o.has("devices_count")) o.optInt("devices_count") else ids?.length() ?: 0,
+            Servidor(id, txt(o, "name"), o.optBoolean("default"),
+                if (!o.isNull("devices_count")) o.optInt("devices_count") else ids?.length() ?: 0,
                 o.optJSONObject("settings")?.optJSONObject("parental_control_settings"))
         }
     }
 
     fun lerAparelho(o: JSONObject): Aparelho? {
-        val id = o.optString("id").ifEmpty { return null }
-        val tls = o.optJSONObject("dns_addresses")?.optString("dns_over_tls_url")
-        return Aparelho(id, o.optString("name"), o.optString("device_type"), o.optString("dns_server_id"), hostDeTls(tls))
+        val id = txt(o, "id").ifEmpty { return null }
+        val tls = o.optJSONObject("dns_addresses")?.let { txt(it, "dns_over_tls_url") }
+        return Aparelho(id, txt(o, "name"), txt(o, "device_type"), txt(o, "dns_server_id"), hostDeTls(tls))
     }
 
     fun lerAparelhos(json: String): List<Aparelho> {
@@ -105,7 +107,7 @@ object AdGuardDns {
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val v = o.optJSONObject("value") ?: return@mapNotNull null
-            Dominio(o.optString("domain").ifEmpty { return@mapNotNull null }, v.optLong("queries"), v.optLong("blocked"))
+            Dominio(txt(o, "domain").ifEmpty { return@mapNotNull null }, v.optLong("queries"), v.optLong("blocked"))
         }.sortedByDescending { it.consultas }.take(limite)
     }
 
@@ -114,7 +116,7 @@ object AdGuardDns {
         val a = JSONArray(json)
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Servico(o.optString("id").ifEmpty { return@mapNotNull null }, o.optString("name"))
+            Servico(txt(o, "id").ifEmpty { return@mapNotNull null }, txt(o, "name"))
         }.sortedBy { it.nome.lowercase() }
     }
 
@@ -204,7 +206,7 @@ object AdGuardDns {
     /** Ids bloqueados agora no servidor (parental_control_settings.blocked_services com enabled = true). */
     fun servicosBloqueados(parental: JSONObject?): Set<String> {
         val a = parental?.optJSONArray("blocked_services") ?: return emptySet()
-        return (0 until a.length()).mapNotNull { a.optJSONObject(it)?.takeIf { o -> o.optBoolean("enabled") }?.optString("id")?.ifEmpty { null } }.toSet()
+        return (0 until a.length()).mapNotNull { a.optJSONObject(it)?.takeIf { o -> o.optBoolean("enabled") }?.let { o -> txt(o, "id").ifEmpty { null } } }.toSet()
     }
 
     // ---------------------------------------------------------------- erros
