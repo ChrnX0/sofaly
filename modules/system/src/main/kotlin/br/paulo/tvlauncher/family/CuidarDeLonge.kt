@@ -232,20 +232,21 @@ object CuidarDeLonge {
 
     fun deJson(texto: String?): Config {
         val o = try { JSONObject(texto ?: return Config()) } catch (_: Exception) { return Config() }
-        fun lista(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
+        fun txt(j: JSONObject, k: String) = if (j.isNull(k)) "" else j.optString(k)
+        fun lista(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).mapNotNull { if (a.isNull(it)) null else a.optString(it) } }.orEmpty()
         val lembretes = lembretesDeJson(o.optJSONArray("lembretes"))
         val hf = o.optInt("horaFixa", -1)
         return Config(
-            nome = limparNome(o.optString("nome")),
+            nome = limparNome(txt(o, "nome")),
             aparelhos = lista("aparelhos").filter { idValido(it) }.distinct().take(Avisos.MAX_INSCRICOES),
             avisos = lista("avisos").mapNotNull { n -> Aviso.values().firstOrNull { it.name == n } }.toSet(),
-            tecla = Tecla.values().firstOrNull { it.name == o.optString("tecla") } ?: Tecla.VOLTAR,
+            tecla = Tecla.values().firstOrNull { it.name == txt(o, "tecla") } ?: Tecla.VOLTAR,
             prazoMin = prazoValido(o.optInt("prazo", PADRAO_PRAZO)),
             margemMin = margemValida(o.optInt("margem", PADRAO_MARGEM)),
             horaFixa = if (hf in 0 until 24 * 60) hf else -1,
             lembretes = lembretes,
             acender = o.optBoolean("acender", true),
-            consentimento = o.optString("consentimento"),
+            consentimento = txt(o, "consentimento"),
             consentidoEm = o.optLong("consentidoEm"),
         )
     }
@@ -258,8 +259,9 @@ object CuidarDeLonge {
         var lista = emptyList<Lembrete>()
         if (a != null) for (i in 0 until a.length()) {
             val x = a.optJSONObject(i) ?: continue
+            val t = if (x.isNull("texto")) "" else x.optString("texto")
             lista = salvarLembrete(lista, Lembrete(x.optInt("id"), x.optInt("hora", -1), x.optInt("minuto", -1),
-                x.optInt("dias", TODO_DIA), x.optString("texto"), x.optBoolean("feito", true)))
+                x.optInt("dias", TODO_DIA), t, x.optBoolean("feito", true)))
         }
         return lista
     }
@@ -335,7 +337,7 @@ object CuidarDeLonge {
         o.optJSONArray("marcas")?.let { a ->
             for (i in 0 until minOf(a.length(), 200)) {
                 val x = a.optJSONObject(i) ?: continue
-                val c = x.optString("c").takeIf { it.isNotEmpty() } ?: continue
+                val c = (if (x.isNull("c")) "" else x.optString("c")).takeIf { it.isNotEmpty() } ?: continue
                 marcas += Marca(c, x.optLong("m"), x.optLong("f"), x.optLong("a"), x.optInt("t"), x.optLong("e"))
             }
         }
