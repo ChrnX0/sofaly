@@ -227,7 +227,7 @@ object Radios {
             val url = txt("url")
             val nome = txt("nome")
             if (!enderecoValido(url) || nome.isBlank()) null
-            else Radio(txt("id").ifBlank { "url:" + url.hashCode() }, nome.take(80), url, txt("pais"),
+            else Radio(txt("id").ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, txt("pais"),
                 txt("tags"), o.optInt("bitrate"), txt("codec"), logoValido(txt("logo")))
         }.distinctBy { it.id }.take(MAX_FAVORITAS)
     }.getOrDefault(emptyList())
