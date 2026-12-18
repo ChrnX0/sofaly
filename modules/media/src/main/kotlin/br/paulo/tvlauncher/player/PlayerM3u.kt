@@ -174,7 +174,7 @@ object M3u {
     /** Só http e https: o Media3 toca esses, e um "file://" numa lista baixada da internet poderia ler arquivo da TV. */
     fun urlAceita(url: String): Boolean {
         val u = url.trim().lowercase()
-        return (u.startsWith("http://") || u.startsWith("https://")) && u.length > 10 && ' ' !in u
+        return (u.startsWith("http://") || u.startsWith("https://")) && u.length > 10 && u.none { it.isWhitespace() || it.isISOControl() }
     }
 
     /**
