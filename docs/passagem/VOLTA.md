@@ -1,7 +1,7 @@
 # Passagem de volta (Antigravity -> Claude)
 
-> Atualizado em 18/12/2026 (~03:24Z / 00:24 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
-> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `8990f01` (#2301). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
+> Atualizado em 18/12/2026 (~03:36Z / 00:36 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão.
+> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `831c626` (#2302). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
 
 ## Sessão de 17/12/2026
 
@@ -45,6 +45,9 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 10. **#2301** (`8990f01`) — CuidarDeLonge e Rádios: campos `null` em JSON não viram texto `"null"` (`CuidarDeLonge.kt`, `Radios.kt`, `CuidarRadiosNullTest.kt`).
     - `CuidarDeLonge.deJson()`, `lembretesDeJson()` e `estadoDeJson()`: checam `isNull` em `nome`, `aparelhos[]`, `avisos[]`, `tecla`, `consentimento`, `texto` de lembrete e `c` de marca (antes `aparelhos: [null]` passava em `idValido("null")`).
     - `Radios.deJson()`: checa `isNull` em `url`, `nome`, `id`, `pais`, `tags`, `codec` e `logo`, usando `ShortText.name(nome, 80)` (portão `ShortTextTest`).
+11. **#2302** (`831c626`) — RecommendedAddons e Podcasts: corrige campos `null` em JSON e controle na URL (`RecommendedAddons.kt`, `Podcasts.kt`, `AddonsPodcastsNullTest.kt`).
+    - `RecommendedAddons.parse()`: checa `isNull` em `id`, `url`, `kind` (voltando ao padrão `"catalog"`) e `group`, e rejeita whitespace/controles ISO na `url`.
+    - `Podcasts`: checa `isNull` em `assinaturasDeJsonOuNull`, `posicoesDeJsonOuNull` e `feedDeJson` (evitando `titulo: "null"` e cabeçalhos `etag`/`modificado: "null"`).
 
 ### Deixado aberto
 
@@ -63,6 +66,7 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 - **#2299**: 2 novos testes em `JellyfinTest` e `PlexCacaTest` falharam antes das correções e passaram depois junto com `PlexMarcaTest` em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50211529763`, contra `main` em `a675d86`) verdes.
 - **#2300**: 4 novos testes em `NoiteRegrasTest`, `TurmaDiscordTest` e `MuralAniversariosNullTest` falharam antes das correções e os 44 testes passaram depois em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50213510098`, contra `main` em `c1619e2`) verdes.
 - **#2301**: 2 novos testes em `CuidarRadiosNullTest` falharam antes das correções e passaram depois junto com `ShortTextTest`, `RadiosTrocaDeArquivoTest` e `RadiosMusicaTest` em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50214770543`, contra `main` em `96a185a`) verdes.
+- **#2302**: 2 novos testes em `AddonsPodcastsNullTest` falharam antes das correções e passaram depois em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50216874483`, contra `main` em `8990f01`) verdes.
 - **Nota operacional da VM**: `gradlew` no git está sem `+x`, então rodei com `bash gradlew`. O SDK instalou `platforms;android-37.0` e `build-tools;36.0.0` localmente, permitindo rodar testes JVM puros de `:app` e `:celular`; testes Robolectric locais dão HTTP 403 em `maven-central.storage-download.googleapis.com` na VM e foram validados integralmente na CI do GitHub Actions e no `merge-gate.yml`.
 
 ### Achados de triagem (lidos no código da `main`; **não verifiquei em TV**)
@@ -83,7 +87,7 @@ Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI com
 
 ### Para o Claude ao voltar
 
-1. A `main` avançou com `#2288` (`3388d0d`), `#2289` (`98ee4bc`), `#2290` (`ee333ea`), `#2294` (`7e580eb`), `#2296` (`b80682f`), `#2297` (`70573eb`), `#2298` (`a675d86`), `#2299` (`c1619e2`), `#2300` (`96a185a`) e `#2301` (`8990f01`).
+1. A `main` avançou com `#2288` (`3388d0d`), `#2289` (`98ee4bc`), `#2290` (`ee333ea`), `#2294` (`7e580eb`), `#2296` (`b80682f`), `#2297` (`70573eb`), `#2298` (`a675d86`), `#2299` (`c1619e2`), `#2300` (`96a185a`), `#2301` (`8990f01`) e `#2302` (`831c626`).
 2. Pode fechar `#1597`; `#1595` depois de medir na Sala; `#2248` só se não repetir.
 3. `#2286`/`#1443` têm diagnóstico acima em `SofyNorms.kt` / `SofyNormsTv.kt` caso queiram decidir carência em dia de atualização.
 
