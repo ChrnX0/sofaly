@@ -173,6 +173,7 @@ private fun BrowserActivity.procurarVideoNaPagina(v: WebView) {
     val js = "(function(){try{return Array.prototype.map.call(document.querySelectorAll('video,video source')," +
         "function(e){return e.currentSrc||e.src||''}).join('\\n')}catch(e){return ''}})()"
     v.evaluateJavascript(js) { r ->
+        if (v !== web) return@evaluateJavascript
         val texto = runCatching { org.json.JSONTokener(r).nextValue() as? String }.getOrNull().orEmpty()
         texto.split('\n').map { it.trim() }.filter { it.isNotEmpty() && VideoSniffer.kindOf(it) != null }.forEach {
             if (videos.size < BrowserActivity.MAX_VIDEOS && !videos.contains(it)) videos.add(it)
