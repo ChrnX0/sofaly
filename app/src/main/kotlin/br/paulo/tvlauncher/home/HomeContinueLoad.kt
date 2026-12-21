@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.LauncherApp
@@ -28,7 +29,7 @@ internal fun MainActivity.preencherContinuar() {
         val ultimo = if (temTv) PlayerArmazem.ultimo(this)?.takeIf { ultimoLiberado(it) }?.let { programasDeAgora(it) } else null
         // Séries e Filmes: conta Xtream, ou lista M3U que traz filmes/episódios (ideia 26). fontes() decifra: fora da tela.
         val temVod = temTv && PlayerCarga.temVod(this)
-        continuarCruz.infantil = runCatching { PlayerArmazem.parental(this).infantil }.getOrDefault(true)
+        continuarCruz.infantil = runCatching { PlayerArmazem.parental(this).infantil }.logFailure("TvLauncher.Continuar", "parental").getOrDefault(true)
         extrasCruz.gravando = if (temTv) Gravacoes.resumoParaHome(this) else null
         // Os "apps recentes" saíram desta linha (10/11/2026, dono: "por que esses cards repetem os apps de baixo?").
         // A linha de apps já vem ordenada por uso recente, então os 4 recentes eram sempre os 4 primeiros apps de
@@ -70,7 +71,7 @@ internal fun MainActivity.preencherContinuar() {
                 if (pf.isEmpty()) emptyList() else PlayerCarga.filmes(this, soCache = true),
                 if (ps.isEmpty()) emptyList() else PlayerCarga.series(this, soCache = true),
                 pf, ps, capasDaHome.posicoes.filterValues { it.ms > 0 }.keys)
-        }.getOrNull() else null
+        }.logFailure("TvLauncher.Continuar", "ultimo").getOrNull() else null
         // "Continuar nos outros apps" (Watch Next): chave própria, desligada de fábrica (CHAVE_OUTROS); fora do modo infantil (o conteúdo
         // vem de outros apps e não passa pelas categorias dos pais). Tabela vazia (Google TV da Sala) = sem cartão.
         capasDaHome.outros = if (!continuarCruz.infantil && br.paulo.tvlauncher.home.CruzOnda3.ligado(this, br.paulo.tvlauncher.home.CruzOnda3.CHAVE_OUTROS)) runCatching {
@@ -79,7 +80,7 @@ internal fun MainActivity.preencherContinuar() {
                 val app = runCatching { packageManager.getApplicationInfo(p.programa.pacote, 0).loadLabel(packageManager).toString() }.getOrDefault(p.programa.pacote)
                 br.paulo.tvlauncher.home.HomeCoverState.OutrosApps(p, app, c.size)
             }
-        }.getOrNull() else null
+        }.logFailure("TvLauncher.Continuar", "programas").getOrNull() else null
         marcarBoot("continuar extras")
         if (capasDaHome.paraVer != paraVerAntes || capasDaHome.outros != outrosAntes || chaveCartoes() != cartoesAntes)
             ui.post { if (!isDestroyed) desenharContinuar(temTv, temVod, ultimo, ultimoEm) }
@@ -107,7 +108,7 @@ internal fun MainActivity.programasDeAgora(u: PlayerArmazem.Ultimo): PlayerArmaz
     if (u.programas.any { it.inicio <= agora && agora < it.fim }) return u   // o gravado ainda vale
     val guiaId = u.guiaId.ifEmpty {
         extrasCruz.guiaIdAchado?.takeIf { it.first == u.id }?.second ?: run {
-            val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrNull()
+            val canais = runCatching { PlayerCarga.canaisDoCache(this) }.logFailure("TvLauncher.Continuar", "canais").getOrNull()
             val achado = canais?.firstOrNull { it.id == u.id }?.guiaId.orEmpty()
             // Só guarda o que a lista respondeu de verdade. Lista ainda ausente (pen drive do catálogo não montado no
             // boot, 1º download) não fixa "" até recriar a HOME: tenta de novo na próxima volta (caça r26, home_split-7).
@@ -116,7 +117,7 @@ internal fun MainActivity.programasDeAgora(u: PlayerArmazem.Ultimo): PlayerArmaz
         }
     }
     if (guiaId.isEmpty()) return u
-    val novos = runCatching { PlayerCarga.guiaDoCache(this, setOf(guiaId)).proximos(guiaId, agora, 4) }.getOrNull()
+    val novos = runCatching { PlayerCarga.guiaDoCache(this, setOf(guiaId)).proximos(guiaId, agora, 4) }.logFailure("TvLauncher.Continuar", "guia").getOrNull()
     if (novos.isNullOrEmpty()) atualizarGuiaNoFundo()
     return if (novos.isNullOrEmpty()) u else u.copy(programas = novos)
 }
@@ -135,7 +136,7 @@ internal fun MainActivity.atualizarGuiaNoFundo() {
     // Espera o 1º quadro da HOME (teto ADIAR_MS); depois dele o bloco roda na hora.
     AfterFirstFrame.run(LauncherApp.ADIAR_MS) {
         if (!isDestroyed) Fundo.rodar("guia-home") {
-            val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())
+            val canais = runCatching { PlayerCarga.canaisDoCache(this) }.logFailure("TvLauncher.Continuar", "canais").getOrDefault(emptyList())
             if (canais.isEmpty()) return@rodar
             if (runCatching { PlayerCarga.guia(this, canais) }.isSuccess) ui.post { if (!isDestroyed) preencherContinuar() }
         }
@@ -162,7 +163,7 @@ internal fun MainActivity.ultimoLiberado(u: PlayerArmazem.Ultimo): Boolean {
         .filter { it.isFile && it.name != "ultimo.json" }.sortedBy { it.name }
         .joinToString(",") { "${it.name}:${it.length()}:${it.lastModified()}" })
     HomeConstants.liberadoMemo?.let { (k, v) -> if (k == chave) return v }
-    val canais = runCatching { PlayerCarga.canaisDoCache(this) }.getOrDefault(emptyList())
+    val canais = runCatching { PlayerCarga.canaisDoCache(this) }.logFailure("TvLauncher.Continuar", "canais").getOrDefault(emptyList())
     val ocultas = PlayerFiltro.ocultasEfetivas(canais, PlayerArmazem.gruposEscondidos(this), PlayerArmazem.gruposLiberados(this))
     return PlayerFiltro.ultimoPodeAparecer(u.id, canais.firstOrNull { it.id == u.id }, ocultas, parental)
         .also { HomeConstants.liberadoMemo = chave to it }

@@ -467,6 +467,8 @@ class ConfigLauncherActivity : Activity() {
         val chave = (if (foco) 1 else 0) or (if (escolhido) 2 else 0) or (Estilo.focoAtual(this).ordinal shl 2)
         if (pintado[t] == chave) return
         pintado[t] = chave
+        // Leitor de tela: a cor marca o escolhido para quem vê; "selecionado" diz o mesmo para quem ouve.
+        t.isSelected = escolhido
         // Régua 22/11/2026: o foco no jeito escolhido (Fio, Véu ou Quadro); só o Quadro escurece o texto.
         t.setTextColor(when { foco && Estilo.focoEscurece(this) -> Estilo.TEXTO_NO_FOCO; foco || escolhido -> Estilo.TEXTO; else -> Estilo.TEXTO_2 })
         t.typeface = Estilo.fonte(if (foco || escolhido) 400 else 300)

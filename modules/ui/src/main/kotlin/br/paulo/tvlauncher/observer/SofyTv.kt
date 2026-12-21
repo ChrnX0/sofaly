@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.media.AudioManager
@@ -29,7 +30,7 @@ object SofyTv {
         val app = ctx.applicationContext
         val now = now(app)
         runCatching { phone(app, now) }.onFailure { Log.w(TAG, "celular: $it") }   // antes da TV marcar o recado como visto
-        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList()).filter { it.canAppear(now.at) }
+        val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList()).filter { it.canAppear(now.at) }
         for (n in notes.reversed()) {   // do mais velho para o mais novo
             val d = SofyPolicy.decide(n, now)
             if (d.place != SofyPolicy.Place.OVERLAY) continue
@@ -57,7 +58,7 @@ object SofyTv {
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val sent = p.getString("phone_sent", "").orEmpty().split(',').filter { it.isNotEmpty() }
         val sentAt = p.getString("phone_at", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { now.at - it < DAY_MS }
-        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList())
+        val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList())
         val n = notes.reversed().firstOrNull { it.id !in sent && SofyPolicy.toPhone(it, now, sentAt) } ?: return
         val title = texto(app, n.titleKey, n.args) ?: return
         val text = texto(app, n.textKey, n.args).orEmpty()
@@ -79,7 +80,7 @@ object SofyTv {
         val now = now(app)
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val on = p.getString("island", "").orEmpty().split(',').filter { it.isNotEmpty() }
-        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList())
+        val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList())
         val n = SofyPolicy.islandNote(notes, now, on.toSet()) ?: return null
         val title = texto(app, n.titleKey, n.args) ?: return null
         if (n.id !in on) {
@@ -94,7 +95,7 @@ object SofyTv {
     fun morningLine(ctx: Context): IslandLine? {
         val app = ctx.applicationContext
         val now = now(app)
-        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList())
+        val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList())
         val l = SofyPolicy.morningNotes(notes, now) { at -> Calendar.getInstance().apply { timeInMillis = at }.let { it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE) } }
         val titles = l.mapNotNull { n -> texto(app, n.titleKey, n.args)?.let { n.id to it } }
         if (titles.isEmpty()) return null
@@ -190,5 +191,5 @@ object SofyTv {
     private fun <T> lerMapa(s: String?, conv: (String) -> T): Map<String, T> = runCatching {
         val o = JSONObject(s ?: return emptyMap())
         o.keys().asSequence().associateWith { conv(o.get(it).toString()) }
-    }.getOrDefault(emptyMap())
+    }.logFailure("TvLauncher.Sofy", "textos").getOrDefault(emptyMap())
 }

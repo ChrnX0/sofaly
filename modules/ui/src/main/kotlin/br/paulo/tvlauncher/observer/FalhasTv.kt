@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.TvScreens
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.HttpDate
@@ -29,18 +30,18 @@ object FalhasTv {
         val app = ctx.applicationContext
         val agora = System.currentTimeMillis()
         val (hora, certErrado) = if (comRede) horaDaInternet() else null to false
-        val vencidas = runCatching { PlayerArmazem.vencimentos(app).count { it.second * 1000 < agora } }.getOrDefault(0)
+        val vencidas = runCatching { PlayerArmazem.vencimentos(app).count { it.second * 1000 < agora } }.logFailure("TvLauncher.Falhas", "vencimentos").getOrDefault(0)
         return Falhas.Sinais(
             agora = agora,
-            livreMb = runCatching { app.filesDir.usableSpace / 1_048_576 }.getOrNull(),
+            livreMb = runCatching { app.filesDir.usableSpace / 1_048_576 }.logFailure("TvLauncher.Falhas", "espaco").getOrNull(),
             horaDaInternet = hora, certificadoForaDaData = certErrado,
             listasVencidas = vencidas,
             // Shell e túnel pelo vigia do acesso, um runCatching por campo: um sinal que falha não apaga os outros.
-            shellOk = runCatching { if (SaudeAcesso.shellEsperado(app)) SaudeAcesso.shellOk() else null }.getOrNull(),
-            tunelFaltaLogin = runCatching { SaudeAcesso.tunelFaltaLogin(app) }.getOrDefault(false),
-            backupLigado = runCatching { BackupNoturno.ligado(app) }.getOrDefault(false),
-            ultimoBackupOk = runCatching { BackupNoturno.ultimoOkEm(app) }.getOrDefault(0L),
-            backupDesde = runCatching { BackupNoturno.ligadoDesde(app) }.getOrDefault(0L),
+            shellOk = runCatching { if (SaudeAcesso.shellEsperado(app)) SaudeAcesso.shellOk() else null }.logFailure("TvLauncher.Falhas", "shell").getOrNull(),
+            tunelFaltaLogin = runCatching { SaudeAcesso.tunelFaltaLogin(app) }.logFailure("TvLauncher.Falhas", "tunel").getOrDefault(false),
+            backupLigado = runCatching { BackupNoturno.ligado(app) }.logFailure("TvLauncher.Falhas", "backupLigado").getOrDefault(false),
+            ultimoBackupOk = runCatching { BackupNoturno.ultimoOkEm(app) }.logFailure("TvLauncher.Falhas", "ultimoBackup").getOrDefault(0L),
+            backupDesde = runCatching { BackupNoturno.ligadoDesde(app) }.logFailure("TvLauncher.Falhas", "backupDesde").getOrDefault(0L),
         )
     }
 
