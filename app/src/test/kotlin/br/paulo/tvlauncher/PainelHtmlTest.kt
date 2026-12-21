@@ -97,7 +97,7 @@ class PainelHtmlTest {
      * funções que ainda não existiam ("desenharUso is not defined", 21/12/2026) e ficava sem a contagem de apps.
      */
     @Test fun aPortaNaTvEsperaOsScriptsQueUsa() {
-        val js = CodeSource.file("app.js").readText()
+        val js = listOf("src/main/assets/painel/app.js", "app/src/main/assets/painel/app.js").map(::File).first { it.isFile }.readText()
         val corpo = js.substringAfter("function carregarEstadoNaTv()").substringBefore("desenharUso(")
         assertTrue(corpo.contains("typeof estadoDaPorta !== 'function'") && corpo.contains("DOMContentLoaded"))
     }
