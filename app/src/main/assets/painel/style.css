@@ -2078,3 +2078,76 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 .pagina-ajustes .mais-opcoes > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 15px; font-weight: 700; cursor: pointer; }
 .pagina-ajustes .mais-opcoes > summary:hover, .pagina-ajustes .mais-opcoes[open] > summary { color: var(--texto); }
 #cartaoSofyIa input[type=text], #cartaoSofyIa input[type=password], #cartaoSofyIa input[type=number], #cartaoSofyIa input[type=url] { max-width: 560px; }
+
+/* Painel UX vieses-1 (21/12/2026): os cartões que faltavam (Sofy, Apps, Família, Casa, Sistema e DNS).
+   Porquê: em DNS o servidor EM USO era o mais apagado da lista; na Agenda e em Outras casas o botão grudava no texto e a linha
+   encostava na borda; as categorias infantis viravam blocos de 180 px; no Observador as medidas ficavam depois de três
+   chaves de configuração; no celular uma chave cobria o próprio rótulo.
+   Para quê: o que está valendo é o que mais aparece (saliência), cada ação fica ligada à sua linha (Gestalt: proximidade) e
+   a resposta vem antes do ajuste (Hick). Como: CSS, a ordem do Observador no HTML e a barra de espaço (storage.js). Zero
+   texto novo. Referências (Mobbin): Microsoft Copilot (rotina = nome, horário e chave na mesma linha), Philips Hue. */
+
+/* Linhas de lista: texto à esquerda, ação à direita, sempre com respiro e divisória */
+.lista-registro > .cena-linha { flex-wrap: nowrap; justify-content: space-between; gap: 12px; min-height: 64px; padding: 8px 16px; border-bottom: 1px solid var(--borda); }
+.lista-registro > .cena-linha:last-child { border-bottom: none; }
+.lista-registro > .cena-linha > span { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.lista-registro > .cena-linha > span > span { font-weight: 400; color: var(--texto-fraco); }
+.lista-registro > .cena-linha > button { flex: none; }
+.lista-registro > h3 { margin: 0; padding: 12px 16px 4px; font-size: 15px; color: var(--texto-fraco); }
+#listaAgendaFamilia, #listaCasas { margin-bottom: 12px; }
+.casas-numeros { white-space: nowrap; }
+
+/* DNS: escolha única com a bolinha de rádio; a que está em uso acende em vez de apagar */
+#listaDns { gap: 4px; padding: 8px; margin-bottom: 12px; }
+#listaDns .linha-dns { flex-wrap: nowrap; padding: 0; }
+#listaDns .linha-dns > button:first-child { display: flex; align-items: center; justify-content: flex-start; gap: 12px; min-height: 52px; min-width: 0; padding: 8px 16px; border-color: transparent; background: transparent; color: var(--texto-fraco); }
+#listaDns .linha-dns > button:first-child:hover { background: var(--superficie2); color: var(--texto); }
+#listaDns .linha-dns > button:first-child::before { content: ""; flex: none; box-sizing: border-box; width: 20px; height: 20px; border: 2px solid var(--texto-apagado); border-radius: 50%; }
+#listaDns .linha-dns > button:first-child:disabled { opacity: 1; background: var(--superficie2); color: var(--texto); }
+#listaDns .linha-dns > button:first-child:disabled::before { border: 6px solid var(--acento); }
+#listaDns .linha-dns > .link { flex: none; padding: 0 12px; }
+
+/* Canais bloqueados: as categorias infantis em pílulas lado a lado; "Canais" longe da borda */
+#listaBloqueio, #listaInfantis { padding: 8px; }
+#listaInfantis { flex-flow: row wrap; gap: 8px; }
+#listaInfantis > .alternar { flex: 0 1 auto; }
+.linha-canal { flex-wrap: nowrap; }
+.linha-canal:has(> .canais-da-categoria:not([hidden])) { flex-wrap: wrap; }
+.linha-canal > .alternar { flex: 1 1 0; min-width: 0; flex-wrap: wrap; column-gap: 12px; row-gap: 0; height: auto; padding-block: 8px; }
+.linha-canal > .link { flex: none; padding: 0 12px; }
+
+/* Cuidar de longe: chaves com respiro; o lembrete em uma linha só, com a situação ao lado do texto */
+#aparelhosCuidar, #avisosCuidar { margin-bottom: 12px; padding: 0 16px; }
+#aparelhosCuidar > :first-child label, #avisosCuidar > :first-child label { border-top: none; }
+#lembretesCuidar .linha-registro { flex-flow: row wrap; align-items: center; gap: 8px; padding: 8px 16px; }
+#lembretesCuidar .linha-registro > span { color: var(--texto-fraco); }
+#lembretesCuidar .linha-registro > span:first-child { font-weight: 700; color: var(--texto); }
+#lembretesCuidar .linha-registro > button { margin-inline-start: auto; }
+
+/* Observador: as medidas são quadros, o aviso de agora é destaque e cada anotação cabe em uma linha */
+#numerosObservador { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+#numerosObservador .numero { background: var(--superficie2); }
+#agoraObservador { font-size: 17px; color: var(--texto); }
+#listaObservador { margin-bottom: 20px; }
+#listaObservador .linha-registro { flex-flow: row wrap; align-items: baseline; gap: 4px 12px; }
+#cartaoObservador .marcar { white-space: normal; }
+#cartaoObservador .sofy-linha .marcar + .aviso-curto { margin: 0 0 16px; }
+#cartaoObservador .sofy-linha { align-items: flex-start; padding-top: 16px; border-top: 1px solid var(--borda); }
+#cartaoObservador .sofy-linha > div { flex: 1; min-width: 0; }
+
+/* Pendrive: a memória da TV em barra e um quadro para cada pendrive */
+#storageTv { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; font-size: 15px; font-weight: 700; }
+#storageTv:empty { display: none; }
+#storageTv::after { content: ""; display: block; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--texto) var(--usado, 0%), var(--superficie2) var(--usado, 0%)); }
+[dir=rtl] #storageTv::after { background: linear-gradient(270deg, var(--texto) var(--usado, 0%), var(--superficie2) var(--usado, 0%)); }
+#storagePens { display: grid; gap: 12px; }
+#storagePens > .storage-pen { align-items: stretch; padding: 16px; border: none; border-radius: 16px; background: var(--afundado); }
+#storagePens > .storage-pen > span:first-child { font-size: 17px; font-weight: 700; }
+
+/* Memória da Sofy e listas de apps no celular: a ação ao lado, não embaixo */
+@media (max-width: 899px) {
+  #listaMemoriaSofy .linha-registro.prova { flex-wrap: nowrap; gap: 12px; }
+  #listaMemoriaSofy .memoria-texto { flex-basis: 0; }
+  #cartaoObservador .sofy-linha { flex-direction: column; }
+  #cartaoObservador .sofy-linha > div { width: 100%; }
+}
