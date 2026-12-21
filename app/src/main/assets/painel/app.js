@@ -55,6 +55,12 @@ async function chamar(metodo, caminho, corpo, corpoCru) {
     // O navegador só diz "Failed to fetch"/"Load failed": a porta está fechada ou a TV saiu da rede.
     throw new Error('Não consegui falar com a TV. Confira se ela está ligada e se o painel está ligado na TV, em Configurações › Casa e acesso remoto › Acesso remoto.');
   }
+  // Uma página HTML no lugar do JSON (roteador ou portal no meio do caminho, caça 04/12/2026): vira o mesmo aviso de
+  // resposta inesperada, no status da página, em vez de seguir com {} e quebrar mais adiante.
+  if (resp.ok && /text\/html/i.test(resp.headers.get('Content-Type') || '')) {
+    fim();
+    throw new Error(MSG_RESPOSTA_INESPERADA);
+  }
   // O prazo também cobre o CORPO (09/12/2026): a TV que manda o cabeçalho e trava no meio deixava a barra de
   // carregando girando para sempre, porque o relógio era desligado assim que chegava o cabeçalho.
   let dados;
@@ -164,11 +170,33 @@ function textoErro(e) {
     return 'Não consegui falar com a TV. Confira se ela está ligada e na mesma rede.';
   if (e instanceof TypeError || e instanceof ReferenceError || e instanceof SyntaxError || e instanceof RangeError) {
     console.warn('painel:', e);
-    return 'A TV respondeu de um jeito que esta tela não esperava. Recarregue a página; se continuar, '
-      + 'o Sofaly da TV e o painel podem estar em versões diferentes.';
+    return MSG_RESPOSTA_INESPERADA;
   }
   return e.message || String(e);
 }
+
+const MSG_RESPOSTA_INESPERADA = 'A TV respondeu de um jeito que esta tela não esperava. Recarregue a página; se continuar, '
+  + 'o Sofaly da TV e o painel podem estar em versões diferentes.';
+
+/**
+ * Erro de script sem dono (caça 04/12/2026): a resposta da TV veio sem um campo que a página usa (TV de outra versão, ou
+ * o painel guardado no celular mais velho que o launcher) e a carga parou no meio, sem aviso nenhum. Agora aparece a
+ * mesma frase do textoErro numa faixa no alto. Só para erro de programa: falha de rede já tem a faixa "A TV não respondeu".
+ */
+function avisarErroSemDono(e) {
+  if (!(e instanceof TypeError || e instanceof ReferenceError || e instanceof RangeError || e instanceof SyntaxError)) return;
+  if (e instanceof TypeError && /fetch|load failed|network/i.test(e.message || '')) return;
+  const f = $('faixaErroTela');
+  if (!f) return;
+  $('faixaErroTexto').textContent = textoErro(e);
+  f.hidden = false;
+}
+window.addEventListener('unhandledrejection', (ev) => avisarErroSemDono(ev.reason));
+window.addEventListener('error', (ev) => avisarErroSemDono(ev.error));
+document.addEventListener('DOMContentLoaded', () => {
+  const b = $('btnErroTelaFechar');
+  if (b) b.addEventListener('click', () => { $('faixaErroTela').hidden = true; });
+});
 
 function mostrar(el, texto) { el.textContent = texto; el.hidden = !texto; falarResultado(el, texto); }
 
