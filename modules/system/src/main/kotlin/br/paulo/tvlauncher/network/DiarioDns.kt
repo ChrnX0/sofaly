@@ -134,7 +134,8 @@ object DiarioDns {
 
     private fun limparAntigos(ctx: Context, agora: Long) {
         val manter = AgregadorDns.diasParaManter(agora, DIAS).toSet()
-        pasta(ctx).listFiles()?.forEach { f -> if (f.name.removeSuffix(".json") !in manter) f.delete() }
+        // A data é o que vem antes de ".json": a cópia de um dia estragado (StoredFile, ".json.unreadable") vive o mesmo que o dia.
+        pasta(ctx).listFiles()?.forEach { f -> if (f.name.substringBefore(".json") !in manter) f.delete() }
     }
 
     fun apagarTudo(ctx: Context) { File(ctx.filesDir, PASTA).deleteRecursively() }
