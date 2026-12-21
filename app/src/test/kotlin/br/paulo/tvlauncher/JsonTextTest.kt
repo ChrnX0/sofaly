@@ -14,7 +14,8 @@ class JsonTextTest {
         assertEquals("", o.optText("n"))
         assertEquals("", o.optText("falta"))
         assertEquals("padrao", o.optText("n", "padrao"))
-        assertNull(o.optText("n", null))
+        assertNull(o.optTextOrNull("n"))
+        assertNull(o.optTextOrNull("falta"))
     }
 
     @Test fun oRestoFicaIgualAoOptString() {
@@ -27,5 +28,6 @@ class JsonTextTest {
         assertEquals("x", a.optText(0))
         assertEquals("", a.optText(1))
         assertEquals("", a.optText(5))
+        assertEquals(listOf("x"), (0 until a.length()).mapNotNull { a.optTextOrNull(it) })
     }
 }

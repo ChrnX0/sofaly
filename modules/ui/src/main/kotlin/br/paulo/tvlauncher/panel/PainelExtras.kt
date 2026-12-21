@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.alarm.NoiteCasa
 import android.content.Context
 import android.util.Base64
 import br.paulo.tvlauncher.optText
+import br.paulo.tvlauncher.optTextOrNull
 import br.paulo.tvlauncher.settings.Desfazer
 import br.paulo.tvlauncher.DesfazerRegras
 import br.paulo.tvlauncher.Fundo
@@ -195,8 +196,8 @@ object PainelExtras {
             // Turma do Discord da tela Jogos: o webhook nunca volta inteiro para o navegador (só se existe).
             get && rota == "turma" -> ok(JSONObject().put("servidor", TurmaDiscordTv.servidor(app)).put("webhook", TurmaDiscordTv.temWebhook(app)))
             post && rota == "turma" -> {
-                corpo?.optText("servidor", null)?.let { if (!TurmaDiscordTv.guardarServidor(app, it)) return erro(400, "ID do servidor inválido (17 a 20 números)") }
-                corpo?.optText("webhook", null)?.let { if (!TurmaDiscordTv.guardarWebhook(app, it)) return erro(400, "Webhook inválido (https://discord.com/api/webhooks/...)") }
+                corpo?.optTextOrNull("servidor")?.let { if (!TurmaDiscordTv.guardarServidor(app, it)) return erro(400, "ID do servidor inválido (17 a 20 números)") }
+                corpo?.optTextOrNull("webhook")?.let { if (!TurmaDiscordTv.guardarWebhook(app, it)) return erro(400, "Webhook inválido (https://discord.com/api/webhooks/...)") }
                 ok(JSONObject().put("servidor", TurmaDiscordTv.servidor(app)).put("webhook", TurmaDiscordTv.temWebhook(app)))
             }
             post && rota == "acordar" -> {

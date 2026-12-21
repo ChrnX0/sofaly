@@ -8,17 +8,14 @@ import org.json.JSONObject
  * `optString` quando o campo é o `null` do JSON; isso virava nome "null", "23,5 null" na Casa ou "null" falado pela IA, e
  * vinha sendo remendado arquivo por arquivo. Aqui `null` vale o mesmo que campo ausente. O `optString` é recusado no
  * código por JsonTextGateTest. Esta pasta é compilada no :core e no app do celular (um arquivo só para os dois).
- *
- * [fallback] é genérico para o padrão `null` devolver `String?` e o padrão texto devolver `String`.
  */
-@Suppress("UNCHECKED_CAST")
-fun <T : String?> JSONObject.optText(key: String, fallback: T): T =
-    if (isNull(key)) fallback else optString(key) as T
+fun JSONObject.optText(key: String, fallback: String = ""): String =
+    if (isNull(key)) fallback else optString(key)
 
-fun JSONObject.optText(key: String): String = optText(key, "")
+/** Null quando o campo falta ou é null. Função própria: um padrão genérico inferia `Nothing?` e quebrava em execução. */
+fun JSONObject.optTextOrNull(key: String): String? = if (isNull(key)) null else optString(key)
 
-@Suppress("UNCHECKED_CAST")
-fun <T : String?> JSONArray.optText(index: Int, fallback: T): T =
-    if (isNull(index)) fallback else optString(index) as T
+fun JSONArray.optText(index: Int, fallback: String = ""): String =
+    if (isNull(index)) fallback else optString(index)
 
-fun JSONArray.optText(index: Int): String = optText(index, "")
+fun JSONArray.optTextOrNull(index: Int): String? = if (isNull(index)) null else optString(index)

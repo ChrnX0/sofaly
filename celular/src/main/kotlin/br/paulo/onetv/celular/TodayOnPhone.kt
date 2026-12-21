@@ -54,7 +54,7 @@ data class TodayOnPhone(
                 }.take(MAX)
             } ?: emptyList()
             val notas = json.optJSONObject("island")?.optJSONArray("itens")?.let { a ->
-                (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.optText("texto").trim()?.takeIf { it.isNotEmpty() } }
+                (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.optText("texto")?.trim()?.takeIf { it.isNotEmpty() } }
                     .distinct().take(3)
             } ?: emptyList()
             return TodayOnPhone(notas, itens("continue"), agenda, itens("apps"))

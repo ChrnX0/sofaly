@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.observer
 
 import br.paulo.tvlauncher.optText
+import br.paulo.tvlauncher.optTextOrNull
 import org.json.JSONObject
 
 /**
@@ -606,7 +607,7 @@ object SofyLessons {
             active = o.optJSONObject("active")?.let { m -> m.keys().asSequence().mapNotNull { k ->
                 val l = Lesson.entries.firstOrNull { it.name == k } ?: return@mapNotNull null
                 val a = m.optJSONArray(k) ?: return@mapNotNull null
-                l to (0 until a.length()).mapNotNull { a.optText(it, null) }.toSet()
+                l to (0 until a.length()).mapNotNull { a.optTextOrNull(it) }.toSet()
             }.toMap() }.orEmpty(),
         )
     }
