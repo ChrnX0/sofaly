@@ -21,7 +21,10 @@ private const val MATCH = android.view.ViewGroup.LayoutParams.MATCH_PARENT
 internal fun ConfigLauncherActivity.secao(c: LinearLayout, titulo: String) {
     val v = Estilo.secao(this, titulo).apply { setPaddingRelative(dp(8), dp(Estilo.E3), 0, dp(Estilo.E1)); tag = "secao" }
     c.addView(v)
-    if (c === conteudo && indexando < 0) secoesDaAba += titulo to v   // para o índice e o "Conversa com"
+    if (indexando >= 0) return
+    val m = montagem
+    if (m != null && c === m.coluna) m.secoes += titulo to v   // grupo sendo montado fora da tela
+    else if (c === conteudo) secoesDaAba += titulo to v        // para o índice e o "Conversa com"
 }
 
 internal fun ConfigLauncherActivity.relacionados(aba: Int, titulo: String): List<Pair<Int, String>> {

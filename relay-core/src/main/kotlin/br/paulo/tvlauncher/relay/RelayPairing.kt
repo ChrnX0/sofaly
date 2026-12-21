@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.relay
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -20,11 +21,11 @@ object RelayPairing {
      */
     fun lerPedido(o: JSONObject?): Pedido? {
         o ?: return null
-        val id = o.optString("id")
-        val ed = runCatching { RelayCrypto.deB64url(o.optString("ed")) }.getOrNull() ?: return null
-        val x = runCatching { RelayCrypto.deB64url(o.optString("x")) }.getOrNull() ?: return null
+        val id = o.optText("id")
+        val ed = runCatching { RelayCrypto.deB64url(o.optText("ed")) }.getOrNull() ?: return null
+        val x = runCatching { RelayCrypto.deB64url(o.optText("x")) }.getOrNull() ?: return null
         if (ed.size != 32 || x.size != 32 || !RelayCrypto.ID_RE.matches(id) || RelayCrypto.idDe(ed) != id) return null
-        val nome = o.optString("name").replace(Regex("\\p{Cntrl}"), "").trim().take(40).ifEmpty { "Celular" }
+        val nome = o.optText("name").replace(Regex("\\p{Cntrl}"), "").trim().take(40).ifEmpty { "Celular" }
         return Pedido(id, ed, x, nome)
     }
 
@@ -65,8 +66,8 @@ object RelayPairing {
 
     /** Traduz uma mensagem aberta num comando da lista fechada; null = fora da lista ou dados ruins. */
     fun comando(m: RelayEnvelope.Mensagem): Comando? = when (m.tipo) {
-        TECLA -> m.dados.optString("key").takeIf { it.isNotEmpty() && it.length <= 40 }?.let { Comando.Tecla(it) }
-        TEXTO -> m.dados.optString("text").takeIf { it.isNotEmpty() && it.length <= 500 }?.let { Comando.Texto(it) }
+        TECLA -> m.dados.optText("key").takeIf { it.isNotEmpty() && it.length <= 40 }?.let { Comando.Tecla(it) }
+        TEXTO -> m.dados.optText("text").takeIf { it.isNotEmpty() && it.length <= 500 }?.let { Comando.Texto(it) }
         else -> null
     }
 

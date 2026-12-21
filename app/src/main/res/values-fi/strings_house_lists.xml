@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Kodin päivät ja luettelot</string>
+    <string name="tvl_titulo_det">Syntymäpäivät, lähtölaskennat, muistutukset, omat palvelut ja valuutat</string>
+    <string name="tvl_aniversarios">Syntymäpäivät (%1$d)</string>
+    <string name="tvl_contagens">Lähtölaskennat (%1$d)</string>
+    <string name="tvl_lembretes">Kodin muistutukset (%1$d)</string>
+    <string name="tvl_servicos">Omat palvelut (%1$d)</string>
+    <string name="tvl_nome">Mikä nimi?</string>
+    <string name="tvl_mes">Mikä kuukausi?</string>
+    <string name="tvl_dia">Mikä päivä?</string>
+    <string name="tvl_ano">Mikä vuosi?</string>
+    <string name="tvl_ano_escrever">Kirjoita vuosi</string>
+    <string name="tvl_ano_det">Kun syntymävuosi on annettu, TV näyttää myös iän</string>
+    <string name="tvl_sem_ano">Ilman vuotta</string>
+    <string name="tvl_dia_todo">Koko päivän</string>
+    <string name="tvl_mudar">Muuta</string>
+    <string name="tvl_texto">Mistä TV:n pitää muistuttaa?</string>
+    <string name="tvl_url">Palvelun osoite</string>
+    <string name="tvl_invalido">Tallennus ei onnistunut. Tarkista teksti, päivämäärä tai osoite</string>
+    <string name="tvl_moedas_max">Enintään %1$d valuuttaa</string>
+    <string name="tvl_lembrete_novo">Kirjoita muistutus</string>
+    <string name="tvl_lembrete_novo_det">Mistä, minä päivinä ja mihin aikaan</string>
+</resources>

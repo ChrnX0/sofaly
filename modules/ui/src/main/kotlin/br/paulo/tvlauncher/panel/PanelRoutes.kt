@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.DeviceName
 import br.paulo.tvlauncher.TvAccessibility
@@ -42,7 +43,7 @@ import org.json.JSONObject
  */
 internal fun PainelWeb.renovarCertificado(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
-    val novoNome = corpoJson(req)?.optString("nome", "")?.trim()?.lowercase().orEmpty()
+    val novoNome = corpoJson(req)?.optText("nome", "")?.trim()?.lowercase().orEmpty()
     if (novoNome.isNotEmpty()) {
         if (!ChecagensPainel.nomeCertificadoValido(novoNome))
             return erro(400, "nome inválido: uma palavra só, com letras, números e hífen (ex.: tv-sala)")
@@ -377,7 +378,7 @@ internal fun PainelWeb.rotear(req: Requisicao, ip: String, https: Boolean): Resp
                 val o = corpoJson(req) ?: return erro(400, "JSON inválido")
                 return when (val r = PainelConfig.mudar(app, o, sessoes.elevada(token)) { PainelArmazem.registrar(app, ip, it, "ok") }) {
                     is PainelConfig.Resultado.Ok -> {
-                        if (o.optString("campo") == "pinPainel") pinTrocadoPeloPainel(token)
+                        if (o.optText("campo") == "pinPainel") pinTrocadoPeloPainel(token)
                         json(200, r.estado)
                     }
                     is PainelConfig.Resultado.Erro -> erro(400, r.mensagem)

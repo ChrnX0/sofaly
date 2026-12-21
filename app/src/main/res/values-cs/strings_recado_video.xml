@@ -2,6 +2,7 @@
 <!-- Recado em vídeo (degrau 4, 17/11/2026). Gerado por gerar.py; tradução por IA, sem revisão de nativo. -->
 <resources>
     <string name="vid_de">Video od %1$s</string>
+    <string name="vid_novo">Nové</string>
     <string name="vid_mural">poslal(a) video</string>
     <string name="vid_onde">Ke zhlédnutí: %1$s.</string>
     <string name="vid_depois">Později</string>

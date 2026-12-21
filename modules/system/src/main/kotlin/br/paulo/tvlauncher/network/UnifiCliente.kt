@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 
 import br.paulo.tvlauncher.ClockAge
@@ -106,7 +107,7 @@ object UnifiCliente {
         val t0 = System.nanoTime()
         val info = pegar(app, endereco, cert, chave, "/info")
         val respostaMs = (System.nanoTime() - t0) / 1_000_000
-        val versao = try { org.json.JSONObject(info).optString("applicationVersion").takeIf { it.isNotEmpty() } } catch (e: Exception) { null }
+        val versao = try { org.json.JSONObject(info).optText("applicationVersion").takeIf { it.isNotEmpty() } } catch (e: Exception) { null }
 
         val idSite = (site?.takeIf { it.first == endereco }?.second
             ?: (Unifi.lerSite(pegar(app, endereco, cert, chave, "/sites")) ?: throw Falha("o roteador não tem nenhum site"))
@@ -344,8 +345,8 @@ object UnifiCliente {
             if (antiga) {
                 // A API antiga responde {"meta":{"rc":"ok"|"error","msg":"api.err.…"},"data":[…]}.
                 val meta = try { org.json.JSONObject(texto).optJSONObject("meta") } catch (e: Exception) { null }
-                if (meta != null && meta.optString("rc") != "ok")
-                    throw Falha("o roteador recusou: ${meta.optString("msg").take(80).ifEmpty { "erro sem detalhe" }}")
+                if (meta != null && meta.optText("rc") != "ok")
+                    throw Falha("o roteador recusou: ${meta.optText("msg").take(80).ifEmpty { "erro sem detalhe" }}")
             }
             return texto
         } finally { c.disconnect() }

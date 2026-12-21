@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -31,7 +32,7 @@ object FrasesApps {
         val m = HashMap<String, Ficha>()
         for (p in o.keys()) {
             val x = o.optJSONObject(p) ?: continue
-            m[p] = Ficha(x.optString("d").takeIf { it.isNotBlank() }, x.optString("en").takeIf { it.isNotBlank() })
+            m[p] = Ficha(x.optText("d").takeIf { it.isNotBlank() }, x.optText("en").takeIf { it.isNotBlank() })
         }
         m
     } catch (e: Exception) { emptyMap() }

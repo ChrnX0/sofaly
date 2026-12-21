@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.backup
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -47,9 +48,9 @@ object DriveRegras {
         val arr = JSONObject(json).optJSONArray("files") ?: return emptyList()
         val lista = (0 until arr.length()).mapNotNull { i ->
             val f = arr.optJSONObject(i) ?: return@mapNotNull null
-            val id = f.optString("id"); val nome = f.optString("name")
+            val id = f.optText("id"); val nome = f.optText("name")
             if (!idValido(id) || !BackupNoturnoRegras.nomeValido(nome)) null
-            else Copia(id, nome, f.optString("size").toLongOrNull() ?: 0L, f.optString("modifiedTime"))
+            else Copia(id, nome, f.optText("size").toLongOrNull() ?: 0L, f.optText("modifiedTime"))
         }
         return lista.sortedWith(compareByDescending<Copia> { it.nome }.thenByDescending { it.modificado })
     }
@@ -82,7 +83,7 @@ object DriveRegras {
      * mudou ou (cliente em modo teste) passaram os 7 dias: só entrando de novo pelo celular.
      */
     enum class Renovacao { OK, ENTRAR_DE_NOVO, TENTAR_DEPOIS }
-    fun renovacao(resposta: JSONObject): Renovacao = renovacao(resposta.optString("access_token"), resposta.optString("error"))
+    fun renovacao(resposta: JSONObject): Renovacao = renovacao(resposta.optText("access_token"), resposta.optText("error"))
 
     /** O mesmo com os campos já lidos (GoogleToken; null = ausente). */
     fun renovacao(acesso: String?, erro: String?): Renovacao = when {

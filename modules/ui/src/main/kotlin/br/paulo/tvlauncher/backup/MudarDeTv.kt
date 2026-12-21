@@ -7,6 +7,7 @@ import android.net.Uri
 import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Diario
@@ -123,7 +124,7 @@ object MudarDeTv {
         val base = "http://${c.ip}:${c.porta}"
         // 1. A chave da TV nova, conferida pela digital que veio no QR: alguém na rede não troca a chave no meio.
         val chave = chamar(base, "/api/mudar/chave", null, null)
-        val pub = chave.second?.optString("publica")?.let { runCatching { Base64.getDecoder().decode(it) }.getOrNull() }
+        val pub = chave.second?.optText("publica")?.let { runCatching { Base64.getDecoder().decode(it) }.getOrNull() }
             ?: throw IllegalArgumentException(if (chave.first == 0) "a TV nova não respondeu (mesma rede?)" else "a TV nova não está esperando (abra 'Trazer de outra TV' nela)")
         if (MudarDeTvRegras.digital(pub) != c.digital) throw IllegalArgumentException("a chave da TV nova não confere com o código")
         // 2. O backup completo com uma senha descartável (vai junto, dentro do envelope) e os apps que a pessoa usa.
@@ -134,14 +135,14 @@ object MudarDeTv {
         val lista = PainelApps.listar(app)
         val apps = (0 until lista.length()).mapNotNull { i ->
             val o = lista.optJSONObject(i) ?: return@mapNotNull null
-            if (o.optBoolean("sistema") || !o.optBoolean("abrivel")) null else MudarDeTvRegras.App(o.optString("pacote"), o.optString("nome"))
+            if (o.optBoolean("sistema") || !o.optBoolean("abrivel")) null else MudarDeTvRegras.App(o.optText("pacote"), o.optText("nome"))
         }
         val env = MudarDeTvRegras.selar(pub, MudarDeTvRegras.pacote(senha, backup, apps, PainelVizinhos.nomeDaTv(app)), c.segredo)
         // 3. Envia. A TV nova confere o segredo antes de ler o corpo e restaura na hora.
         val r = chamar(base, "/api/mudar/receber", env.toString(), MudarDeTvRegras.prova(c.segredo))
-        if (r.first != 200) throw IllegalArgumentException(r.second?.optString("erro")?.ifBlank { null } ?: "a TV nova recusou (${r.first})")
+        if (r.first != 200) throw IllegalArgumentException(r.second?.optText("erro")?.ifBlank { null } ?: "a TV nova recusou (${r.first})")
         Diario.anotar(app, "tv", app.getString(R.string.mtv_diario_enviado, apps.size), "ok")
-        return r.second?.optString("de") ?: ""
+        return r.second?.optText("de") ?: ""
     }
 
     /** GET (sem corpo) ou POST na outra TV da rede de casa. Devolve (código HTTP, JSON); 0 = sem resposta. */

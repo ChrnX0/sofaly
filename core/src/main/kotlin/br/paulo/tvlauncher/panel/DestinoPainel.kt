@@ -12,6 +12,8 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     CENAS("casa", "cartaoCenas"),
     TIME("casa", "cartaoTime"),
     MURAL("energia", "cartaoMural"),
+    ANIVERSARIOS("familia", "cartaoAniversarios"),   // 21/12/2026: a TV edita as mesmas listas (ConfigOnTvLists.kt)
+    CARTOES_HOME("familia", "cartaoCartoesHome"),
     CUIDAR("familia", "cartaoCuidar"),   // Cuidar de longe (15/11/2026): lembretes e quem recebe
     CASAS("familia", "cartaoCasas"),   // Outras casas (14/12/2026): código, ligar, lista e remover
     FOTOS("energia", "cartaoFotosDoProtetorDeTela"),
@@ -33,6 +35,7 @@ enum class DestinoPainel(val aba: String, val cartao: String = "") {
     ROTINAS("casa", "cartaoRotinas"),
     // As 4 telas parciais (14/12/2026): o painel faz a função inteira, então saem da TV como as de cima.
     DNS("avancado", "cartaoDns"),
+    ADGUARD("avancado", "cartaoAdGuard"),   // 21/12/2026: a mesma conta, também configurada na TV (AdGuardOnTv.kt)
     // Vai direto à lista (um <details>, que o painel abre ao chegar); o "Ver mais" cobre categorias de mais de 300 canais.
     BLOQUEIO_CANAIS("familia", "detBloqueio"),
     // Automações = rotinas, botões do controle, eventos e "só se": os cartões ficam juntos na aba Casa, a partir das Rotinas.

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONTokener
 
@@ -18,9 +19,9 @@ object HomeAssistantRooms {
         val m = LinkedHashMap<String, String>()
         for (i in 0 until a.length()) {
             val pair = a.optJSONArray(i) ?: continue
-            val id = pair.optString(0)
+            val id = pair.optText(0)
             if (!HomeAssistantRules.isValidId(id) || pair.isNull(1)) continue
-            val area = pair.optString(1).trim().take(40)
+            val area = pair.optText(1).trim().take(40)
             if (area.isNotEmpty()) m[id] = area
         }
         return m

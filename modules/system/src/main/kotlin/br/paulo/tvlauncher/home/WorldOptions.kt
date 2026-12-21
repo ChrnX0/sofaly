@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -62,9 +63,9 @@ object WorldOptions {
             val o = JSONObject(json ?: return Options())
             val m = o.optJSONArray("manual")
             Options(
-                sort = Sort.entries.firstOrNull { it.id == o.optString("sort") } ?: Sort.USAGE,
+                sort = Sort.entries.firstOrNull { it.id == o.optText("sort") } ?: Sort.USAGE,
                 manual = if (m == null) emptyList() else (0 until m.length()).map { m.getString(it) },
-                name = o.optString("name").trim().takeIf { it.isNotEmpty() },
+                name = o.optText("name").trim().takeIf { it.isNotEmpty() },
                 hidden = o.optBoolean("hidden", false),
                 iconOnly = o.optBoolean("iconOnly", false),
                 cards = if (o.has("cards")) o.optInt("cards", -1).takeIf { it >= 0 } else null,

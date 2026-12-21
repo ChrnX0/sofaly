@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -99,7 +100,7 @@ object Confirmacoes {
         o.optJSONObject("modos")?.let { m ->
             for (k in m.keys()) {
                 val a = Acao.de(k) ?: continue
-                val modo = Modo.de(m.optString(k)) ?: continue
+                val modo = Modo.de(m.optText(k)) ?: continue
                 if (modo in a.modos) modos[a] = modo
             }
         }

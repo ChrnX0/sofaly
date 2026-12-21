@@ -94,4 +94,29 @@ class SofyNormsTest {
         assertEquals(mapOf("k1" to (2 to 5)), b.streak)
         assertEquals(mapOf("k1" to 7), b.accepted)
     }
+
+    @Test fun diaDeAtualizacaoPulaPairBrokenMasMantemSpike() {
+        // #2286 / #1443: atualização reinicia o app e pode separar pares noturnos (backup + experimento),
+        // mas um pico real de falha continua sendo acusado.
+        val b = book(*days(10) {
+            if (it <= 8) mapOf("count.backup.night_backup.ok" to 1.0, "count.sofy.experiment_night.ok" to 1.0, "count.player.open.fail" to 0.0)
+            else mapOf("count.player.open.fail" to 0.0)
+        })
+        val semUpdate = SofyNorms.check(b, Day(11, mapOf("count.backup.night_backup.ok" to 1.0, "count.player.open.fail" to 0.0)))
+        assertEquals(listOf("PAIR_BROKEN:count.backup.night_backup.ok=>count.sofy.experiment_night.ok"), semUpdate.map { it.id })
+
+        val comUpdate = SofyNorms.check(b, Day(11, mapOf("count.backup.night_backup.ok" to 1.0, "count.player.open.fail" to 0.0)), afterUpdate = true)
+        assertTrue("em dia de atualização PAIR_BROKEN não deve disparar falso alarme", comUpdate.isEmpty())
+
+        val comUpdateESpike = SofyNorms.check(b, Day(11, mapOf("count.backup.night_backup.ok" to 1.0, "count.player.open.fail" to 9.0)), afterUpdate = true)
+        assertEquals("pico real de falha continua acusado mesmo em dia de atualização", listOf(Kind.SPIKE), comUpdateESpike.map { it.kind })
+    }
+
+    @Test fun droppedDaysCobreLacunaEntreDiaVistoEPrimeiroEvento() {
+        assertEquals(10..12, SofyNorms.droppedDays(10, 12))
+        assertEquals(12..12, SofyNorms.droppedDays(12, 12))
+        assertEquals(10..10, SofyNorms.droppedDays(12, 10))
+        // Lacuna enorme fica limitada a KEEP_DAYS.
+        assertEquals(71..100, SofyNorms.droppedDays(1, 100))
+    }
 }

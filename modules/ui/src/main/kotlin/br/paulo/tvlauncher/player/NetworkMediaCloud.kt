@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
 import android.graphics.Color
@@ -176,7 +177,7 @@ internal fun MidiaRedeActivity.codigoOneDrive(appId: String) {
             val t = runCatching { Nuvem.postarForm("${Nuvem.MS_LOGIN}/token", mapOf("client_id" to appId, "device_code" to cod.dispositivo,
                 "grant_type" to "urn:ietf:params:oauth:grant-type:device_code")) }.getOrNull() ?: continue
             if (t.codigo != 200) {
-                when (runCatching { org.json.JSONObject(t.corpo).optString("error") }.getOrDefault("")) {
+                when (runCatching { org.json.JSONObject(t.corpo).optText("error") }.getOrDefault("")) {
                     "authorization_pending" -> continue
                     "slow_down" -> { intervalo += 5; continue }
                     else -> { naTela { estado.text = getString(R.string.rede_nuvem_recusado); codigoTv.alpha = 0.3f }; return@rodar }
@@ -188,7 +189,7 @@ internal fun MidiaRedeActivity.codigoOneDrive(appId: String) {
             // Nome que aparece na lista: o dono do OneDrive (Files.Read basta para ler /me/drive).
             val nome = runCatching {
                 org.json.JSONObject(Nuvem.conferir(Nuvem.get("${Nuvem.GRAPH}/me/drive?\$select=owner", tokens.acesso)))
-                    .optJSONObject("owner")?.optJSONObject("user")?.optString("displayName")
+                    .optJSONObject("owner")?.optJSONObject("user")?.optText("displayName")
             }.getOrNull()?.takeIf { it.isNotBlank() } ?: "OneDrive"
             if (!cancelar.get()) salvarNuvem(ContaMidia.ONEDRIVE, "OneDrive", nome, appId, tokens.renovacao!!, estado)
             return@rodar
@@ -259,7 +260,7 @@ internal fun MidiaRedeActivity.codigoDropbox(chave: String) {
             if (tokens?.renovacao == null) { naTela { estado.text = getString(R.string.rede_nuvem_recusado); ok.isEnabled = true }; return@rodar }
             val nome = runCatching {
                 org.json.JSONObject(Nuvem.conferir(Nuvem.postarJson("${Nuvem.DBX_API}/2/users/get_current_account", tokens.acesso, "null")))
-                    .let { o -> o.optJSONObject("name")?.optString("display_name")?.takeIf { it.isNotBlank() } ?: o.optString("email") }
+                    .let { o -> o.optJSONObject("name")?.optText("display_name")?.takeIf { it.isNotBlank() } ?: o.optText("email") }
             }.getOrNull()?.takeIf { it.isNotBlank() } ?: "Dropbox"
             if (!cancelar.get()) salvarNuvem(ContaMidia.DROPBOX, "Dropbox", nome, chave, tokens.renovacao!!, estado)
         }
@@ -282,7 +283,7 @@ internal fun MidiaRedeActivity.loginBox() {
             trocar = { codigo -> Nuvem.postarForm(Nuvem.BOX_TOKEN, mapOf("grant_type" to "authorization_code", "code" to codigo,
                 "client_id" to id, "client_secret" to segredo)) },
             nome = { acesso -> org.json.JSONObject(Nuvem.conferir(Nuvem.get("${Nuvem.BOX_API}/users/me?fields=name,login", acesso)))
-                .let { o -> o.optString("name").takeIf { it.isNotBlank() } ?: o.optString("login") } },
+                .let { o -> o.optText("name").takeIf { it.isNotBlank() } ?: o.optText("login") } },
             tipo = ContaMidia.BOX, appId = id, segredo = segredo)
     }
 }
@@ -309,7 +310,7 @@ internal fun MidiaRedeActivity.loginDrive() {
             trocar = { codigo -> Nuvem.postarForm(Nuvem.GOOGLE_TOKEN, mapOf("grant_type" to "authorization_code", "code" to codigo,
                 "client_id" to id, "client_secret" to segredo, "redirect_uri" to Nuvem.RETORNO, "code_verifier" to verificador)) },
             nome = { acesso -> org.json.JSONObject(Nuvem.conferir(Nuvem.get("${Nuvem.DRIVE_API}/about?fields=user(displayName,emailAddress)", acesso)))
-                .optJSONObject("user")?.let { u -> u.optString("displayName").takeIf { it.isNotBlank() } ?: u.optString("emailAddress") }.orEmpty() },
+                .optJSONObject("user")?.let { u -> u.optText("displayName").takeIf { it.isNotBlank() } ?: u.optText("emailAddress") }.orEmpty() },
             tipo = ContaMidia.GDRIVE, appId = id, segredo = segredo)
     }
 }

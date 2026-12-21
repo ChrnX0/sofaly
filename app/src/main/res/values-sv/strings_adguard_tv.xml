@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Annonsblockering och föräldrakontroll på tv:n, via ditt AdGuard DNS-konto.</string>
+    <string name="adgt_sobre">Tv:n skapar en egen server (\"Sofaly · tv:ns namn\") och rör inte de andra servrarna i kontot. Nyckeln förvaras krypterad på tv:n.</string>
+    <string name="adgt_dica_chave">Skapad i AdGuard DNS, under Inställningar → API-nycklar</string>
+    <string name="adgt_ligar">Anslut tv:n till AdGuard</string>
+    <string name="adgt_pais">Föräldrakontroll i AdGuard</string>
+    <string name="adgt_youtube">Säkert YouTube</string>
+    <string name="adgt_busca">Säker sökning</string>
+    <string name="adgt_adulto">Blockera vuxensajter</string>
+    <string name="adgt_servicos">Blockerade tjänster</string>
+    <string name="adgt_salvar_pais">Spara föräldrakontrollen</string>
+    <string name="adgt_dia">Senaste 24 h</string>
+    <string name="adgt_falta_ligar">Nyckeln sparad. Tv:n behöver anslutas.</string>
+    <string name="adgt_ativo">På: tv:ns internet går via AdGuard.</string>
+    <string name="adgt_fora">Kopplad till kontot, men tv:ns internet går inte via AdGuard just nu.</string>
+    <string name="adgt_nao_gravou">Föräldrakontrollen sparades inte i AdGuard förra gången.</string>
+    <string name="adgt_ligando">Ansluter… (upp till 30 s)</string>
+    <string name="adgt_voltou">AdGuard svarade inte; tv:n gick tillbaka till den tidigare internetservern.</string>
+    <string name="adgt_desligar_q">Stänga av AdGuard på tv:n?</string>
+    <string name="adgt_desligar_msg">Tv:ns internetserver går tillbaka till den gamla och nyckeln raderas från tv:n. Inget ändras på ditt AdGuard-konto: radera servern ”Sofaly · …” på webbplatsen om du vill.</string>
+    <string name="adgt_err_chave">AdGuard avvisade nyckeln (kontrollera att hela kopierades)</string>
+    <string name="adgt_err_plano">AdGuard-kontots abonnemang tillåter inte detta</string>
+    <string name="adgt_err_limite">AdGuard-kontot har nått gränsen för enheter eller servrar</string>
+    <string name="adgt_err_espere">AdGuard bad oss vänta; försök igen om 1 minut</string>
+    <string name="adgt_err_servidor">Tv:ns server i AdGuard har bytt namn eller raderats; anslut igen</string>
+    <string name="adgt_err_rede">Tv:n kunde inte nå AdGuard (internet?)</string>
+    <string name="adgt_err_outro">AdGuard gav ett oväntat svar</string>
+    <string name="adgt_chave_invalida">Ogiltig nyckel (klistra in hela nyckeln som skapades i AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">Kunde inte lagra den krypterade nyckeln</string>
+    <string name="adgt_desligar">Stäng av AdGuard på tv:n</string>
+    <string name="adgt_desligar_det">Internetservern går tillbaka till den gamla</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d blockerade)</string>
+</resources>

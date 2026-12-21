@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import org.json.JSONObject
 
@@ -23,7 +24,7 @@ private fun PainelWeb.guardarAparelhos(l: List<AparelhosPareados.Aparelho>) {
  */
 internal fun PainelWeb.emitirAparelho(req: Requisicao, ip: String, https: Boolean): Resposta {
     if (!https) return erro(403, "só pelo https com o certificado da TV")
-    val nome = corpoJson(req)?.optString("nome")
+    val nome = corpoJson(req)?.optText("nome")
     val (chave, id, saiu) = synchronized(travaAparelhos) {
         val antes = aparelhos()
         val (lista, chave) = AparelhosPareados.emitir(antes, nome, System.currentTimeMillis())
@@ -74,7 +75,7 @@ internal fun PainelWeb.revogarTodosAparelhos(manter: String? = null) {
 
 /** Revogar não tem volta para o celular (precisa ler o QR de novo). Pede o PIN (rota em PainelWeb). */
 internal fun PainelWeb.revogarAparelho(req: Requisicao, ip: String): Resposta {
-    val id = corpoJson(req)?.optString("id").orEmpty()
+    val id = corpoJson(req)?.optText("id").orEmpty()
     // Celular só de fora de casa (linha "relay:<id>"): sai da lista do relay; as teclas dele param de valer na hora.
     if (id.startsWith(AparelhosPareados.PREFIXO_RELAY)) {
         val rid = id.removePrefix(AparelhosPareados.PREFIXO_RELAY)

@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.weather
 
 import android.util.Log
 import br.paulo.tvlauncher.alarm.FaixaDias
+import br.paulo.tvlauncher.optText
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
@@ -68,11 +69,11 @@ object WeatherApiSource {
             val b = met.optJSONObject(bloco) ?: continue
             val tA = a.optJSONArray("time") ?: continue
             val tB = b.optJSONArray("time") ?: continue
-            val ultimo = if (tA.length() > 0) tA.optString(tA.length() - 1) else ""
+            val ultimo = if (tA.length() > 0) tA.optText(tA.length() - 1) else ""
             val chaves = a.keys().asSequence().toList()
             if (chaves.any { b.optJSONArray(it)?.length() != tB.length() }) continue   // formato diferente: não mistura
             for (i in 0 until tB.length()) {
-                if (tB.optString(i) <= ultimo) continue
+                if (tB.optText(i) <= ultimo) continue
                 for (k in chaves) a.getJSONArray(k).put(b.getJSONArray(k).get(i))
             }
         }

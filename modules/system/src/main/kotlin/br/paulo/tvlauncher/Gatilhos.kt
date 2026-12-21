@@ -56,7 +56,7 @@ object Gatilhos {
     /** {"midia_tocou": "Cinema"}: evento → nome da cena. Ignora evento desconhecido e nome inválido. Pura. */
     fun lerJson(texto: String?): Map<Evento, String> = try {
         val o = JSONObject(texto ?: "{}")
-        Evento.values().mapNotNull { e -> o.optString(e.chave).trim().takeIf { SceneNames.valid(it) }?.let { e to it } }.toMap()
+        Evento.values().mapNotNull { e -> o.optText(e.chave).trim().takeIf { SceneNames.valid(it) }?.let { e to it } }.toMap()
     } catch (e: Exception) { emptyMap() }
 
     fun paraJson(m: Map<Evento, String>): String = JSONObject().apply { for ((e, c) in m) put(e.chave, c) }.toString()

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Hemmets datum och listor</string>
+    <string name="tvl_titulo_det">Födelsedagar, nedräkningar, påminnelser, dina tjänster och valutor</string>
+    <string name="tvl_aniversarios">Födelsedagar (%1$d)</string>
+    <string name="tvl_contagens">Nedräkningar (%1$d)</string>
+    <string name="tvl_lembretes">Hemmets påminnelser (%1$d)</string>
+    <string name="tvl_servicos">Dina tjänster (%1$d)</string>
+    <string name="tvl_nome">Vilket namn?</string>
+    <string name="tvl_mes">Vilken månad?</string>
+    <string name="tvl_dia">Vilken dag?</string>
+    <string name="tvl_ano">Vilket år?</string>
+    <string name="tvl_ano_escrever">Skriv året</string>
+    <string name="tvl_ano_det">Med födelseåret visar tv:n även åldern</string>
+    <string name="tvl_sem_ano">Utan året</string>
+    <string name="tvl_dia_todo">Hela dagen</string>
+    <string name="tvl_mudar">Ändra</string>
+    <string name="tvl_texto">Vad ska tv:n påminna om?</string>
+    <string name="tvl_url">Tjänstens adress</string>
+    <string name="tvl_invalido">Det gick inte att spara. Kontrollera texten, datumet eller adressen</string>
+    <string name="tvl_moedas_max">Upp till %1$d valutor</string>
+    <string name="tvl_lembrete_novo">Skriv en påminnelse</string>
+    <string name="tvl_lembrete_novo_det">Vad, vilka dagar och vilken tid</string>
+</resources>

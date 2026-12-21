@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.observer
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -65,12 +66,12 @@ object SofyExperiment {
         })
 
     fun fromJson(o: JSONObject?, name: String): State {
-        if (o == null || o.optString("name") != name) return State(name)
+        if (o == null || o.optText("name") != name) return State(name)
         val arr = o.optJSONArray("nights") ?: JSONArray()
         val nights = (0 until arr.length()).mapNotNull { i -> arr.optJSONObject(i)?.let { n ->
             val ms = n.optJSONArray("ms") ?: JSONArray()
             Night(n.optLong("at"), n.optBoolean("on"), (0 until ms.length()).map { ms.optInt(it) })
         } }
-        return State(name, nights, if (o.isNull("keep_on") || !o.has("keep_on")) null else o.optBoolean("keep_on"), o.optLong("decided_at"), o.optString("why"))
+        return State(name, nights, if (o.isNull("keep_on") || !o.has("keep_on")) null else o.optBoolean("keep_on"), o.optLong("decided_at"), o.optText("why"))
     }
 }

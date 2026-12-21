@@ -6,6 +6,7 @@ import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.family.Classificacao
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.PinFamilia
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.Idioma
 import br.paulo.tvlauncher.player.IdiomaPlayer
 import br.paulo.tvlauncher.player.PlayerArmazem
@@ -133,7 +134,7 @@ object PainelConfig {
      * [registrar] recebe o que mudou, para o registro de acessos (nunca o PIN).
      */
     fun mudar(app: Context, o: JSONObject, elevada: Boolean, registrar: (String) -> Unit): Resultado {
-        val campo = o.optString("campo")
+        val campo = o.optText("campo")
         val v = o.opt("valor")
         when (campo) {
             "tema" -> {
@@ -315,13 +316,13 @@ object PainelConfig {
                 val antes = ConfirmacoesTv.regras(app)
                 val novas = if (campo == "liberarTudo") antes.copy(liberarTudo = v as? Boolean ?: return Resultado.Erro("valor inválido"))
                 else {
-                    val acao = Confirmacoes.Acao.entries.firstOrNull { it.chave == o.optString("acao") } ?: return Resultado.Erro("ação desconhecida")
+                    val acao = Confirmacoes.Acao.entries.firstOrNull { it.chave == o.optText("acao") } ?: return Resultado.Erro("ação desconhecida")
                     val modo = acao.modos.firstOrNull { it.chave == v } ?: return Resultado.Erro("modo inválido")
                     antes.copy(modos = antes.modos + (acao to modo))
                 }
                 if (Confirmacoes.pedePin(antes, novas) && !elevada) return Resultado.PrecisaPin
                 ConfirmacoesTv.definir(app, novas)
-                registrar(if (campo == "liberarTudo") "confirmações: liberar tudo ${novas.liberarTudo}" else "confirmação ${o.optString("acao")}: $v")
+                registrar(if (campo == "liberarTudo") "confirmações: liberar tudo ${novas.liberarTudo}" else "confirmação ${o.optText("acao")}: $v")
             }
             else -> return Resultado.Erro("opção desconhecida")
         }

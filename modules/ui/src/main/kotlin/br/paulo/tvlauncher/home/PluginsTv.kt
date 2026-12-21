@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.home
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
@@ -79,7 +80,7 @@ object PluginsTv {
     /** Plugins instalados (qualquer app com um provider que responde a [acao]; padrão: cartão). */
     fun instalados(ctx: Context, acao: String = PluginCartao.ACAO): List<Instalado> {
         val pm = ctx.packageManager
-        return runCatching { pm.queryIntentContentProviders(Intent(acao), 0) }.getOrDefault(emptyList())
+        return runCatching { pm.queryIntentContentProviders(Intent(acao), 0) }.logFailure("TvLauncher.Plugins", "provedores").getOrDefault(emptyList())
             .mapNotNull { r ->
                 val p = r.providerInfo ?: return@mapNotNull null
                 if (!p.exported || p.packageName == ctx.packageName) return@mapNotNull null
@@ -145,7 +146,7 @@ object PluginsTv {
             } ?: c0
             true to c1
         }
-    }.getOrDefault(false to null)
+    }.logFailure("TvLauncher.Plugins", "leitura").getOrDefault(false to null)
 
     /** A imagem do cartão (v2), reduzida a no máximo 256 px, com o mesmo prazo de 2 s. FORA da thread da tela. */
     fun imagem(ctx: Context, c: PluginCartao.Cartao): android.graphics.drawable.Drawable? {
@@ -216,7 +217,7 @@ object PluginTilesTv {
                 val i = c.getColumnIndex(col); if (i < 0) null else runCatching { c.getString(i) }.getOrNull()
             })
         }
-    }.getOrDefault(false to null)
+    }.logFailure("TvLauncher.Plugins", "leituraPainel").getOrDefault(false to null)
 
     /** Os botões ligados (no máximo [PluginTile.MAX]), com a autoridade para o clique. FORA da thread da tela. */
     fun botoes(ctx: Context): List<Pair<PluginsTv.Instalado, PluginTile.Botao>> {
@@ -229,7 +230,7 @@ object PluginTilesTv {
     /** OK no botão: o app faz a ação dele; devolve a linha nova (ou null se ele não respondeu). FORA da thread da tela. */
     fun clicar(ctx: Context, p: PluginsTv.Instalado): PluginTile.Botao? = comPrazo(ctx, p.pacote) {
         val uri = Uri.parse("content://${p.autoridade}/${PluginTile.CAMINHO}")
-        val feito = runCatching { ctx.contentResolver.call(uri, PluginTile.METODO_CLIQUE, null, null); true }.getOrDefault(false)
+        val feito = runCatching { ctx.contentResolver.call(uri, PluginTile.METODO_CLIQUE, null, null); true }.logFailure("TvLauncher.Plugins", "clique").getOrDefault(false)
         if (!feito) false to null else ler(ctx, p)
     }
 }

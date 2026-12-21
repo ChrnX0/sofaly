@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">INDIETRO</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Promemoria</string>
-    <string name="cuidar_sem_lembretes">Nessun promemoria. Scrivili sul telefono (riga qui sotto).</string>
+    <string name="cuidar_sem_lembretes">Nessun promemoria.</string>
     <string name="cuidar_lembrete_celular">Scrivi i promemoria sul telefono</string>
     <string name="cuidar_lembrete_celular_det">Apre il pannello già su Assistenza a distanza</string>
     <string name="cuidar_prazo">Tempo per confermare</string>

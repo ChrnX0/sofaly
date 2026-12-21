@@ -5,6 +5,7 @@ import android.os.Build
 import android.util.Log
 import br.paulo.tvlauncher.AppContext
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -80,7 +81,7 @@ object ErrosTratados {
         val a = JSONArray(t ?: "[]")
         (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { o ->
             val p = o.optJSONArray("pilha") ?: JSONArray()
-            Entrada(o.optString("origem"), o.optString("tipo"), (0 until p.length()).map { p.optString(it) },
+            Entrada(o.optText("origem"), o.optText("tipo"), (0 until p.length()).map { p.optText(it) },
                 o.optInt("vezes", 1), o.optLong("ultimo"), o.optLong("versao"))
         } }
     } catch (_: Exception) { emptyList() }

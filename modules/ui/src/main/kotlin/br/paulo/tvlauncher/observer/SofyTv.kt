@@ -1,10 +1,12 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.TvNotice
 import android.content.Context
 import android.media.AudioManager
 import android.util.Log
 import br.paulo.tvlauncher.Avisos
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Diario
 import java.util.Calendar
@@ -28,7 +30,7 @@ object SofyTv {
         val app = ctx.applicationContext
         val now = now(app)
         runCatching { phone(app, now) }.onFailure { Log.w(TAG, "celular: $it") }   // antes da TV marcar o recado como visto
-        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList()).filter { it.canAppear(now.at) }
+        val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList()).filter { it.canAppear(now.at) }
         for (n in notes.reversed()) {   // do mais velho para o mais novo
             val d = SofyPolicy.decide(n, now)
             if (d.place != SofyPolicy.Place.OVERLAY) continue
@@ -56,7 +58,7 @@ object SofyTv {
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val sent = p.getString("phone_sent", "").orEmpty().split(',').filter { it.isNotEmpty() }
         val sentAt = p.getString("phone_at", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { now.at - it < DAY_MS }
-        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList())
+        val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList())
         val n = notes.reversed().firstOrNull { it.id !in sent && SofyPolicy.toPhone(it, now, sentAt) } ?: return
         val title = texto(app, n.titleKey, n.args) ?: return
         val text = texto(app, n.textKey, n.args).orEmpty()
@@ -78,7 +80,7 @@ object SofyTv {
         val now = now(app)
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val on = p.getString("island", "").orEmpty().split(',').filter { it.isNotEmpty() }
-        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList())
+        val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList())
         val n = SofyPolicy.islandNote(notes, now, on.toSet()) ?: return null
         val title = texto(app, n.titleKey, n.args) ?: return null
         if (n.id !in on) {
@@ -93,7 +95,7 @@ object SofyTv {
     fun morningLine(ctx: Context): IslandLine? {
         val app = ctx.applicationContext
         val now = now(app)
-        val notes = runCatching { ObserverStore.notes(app) }.getOrDefault(emptyList())
+        val notes = runCatching { ObserverStore.notes(app) }.logFailure("TvLauncher.Sofy", "recados").getOrDefault(emptyList())
         val l = SofyPolicy.morningNotes(notes, now) { at -> Calendar.getInstance().apply { timeInMillis = at }.let { it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE) } }
         val titles = l.mapNotNull { n -> texto(app, n.titleKey, n.args)?.let { n.id to it } }
         if (titles.isEmpty()) return null
@@ -164,15 +166,15 @@ object SofyTv {
         for (i in 0 until notes.length()) {
             val n = notes.optJSONObject(i) ?: continue
             val a = n.optJSONArray("args")
-            val args = if (a == null) emptyList() else List(a.length()) { a.optString(it) }
-            texto(c, n.optString("titleKey"), args)?.let { n.put("title", it) }
-            texto(c, n.optString("textKey"), args)?.let { n.put("text", it) }
-            SofyAnswersTv.evidence(c, n.optString("kind"))?.let { n.put("evidence", it) }   // ideia 50: como ela sabe
+            val args = if (a == null) emptyList() else List(a.length()) { a.optText(it) }
+            texto(c, n.optText("titleKey"), args)?.let { n.put("title", it) }
+            texto(c, n.optText("textKey"), args)?.let { n.put("text", it) }
+            SofyAnswersTv.evidence(c, n.optText("kind"))?.let { n.put("evidence", it) }   // ideia 50: como ela sabe
         }
         // Ideia 49: o que ela fez hoje, na mesma língua.
         report.optJSONArray("today")?.let { a ->
             val items = List(a.length()) { a.optJSONObject(it) }.mapNotNull { o ->
-                SofyAnswers.Today.entries.firstOrNull { it.code == o?.optString("code") }?.let { it to o!!.optInt("count") } }
+                SofyAnswers.Today.entries.firstOrNull { it.code == o?.optText("code") }?.let { it to o!!.optInt("count") } }
             report.put("today_title", c.getString(R.string.sofy_today_title))
             report.put("today_lines", org.json.JSONArray(SofyAnswersTv.todayLines(c, items)))
         }
@@ -189,5 +191,5 @@ object SofyTv {
     private fun <T> lerMapa(s: String?, conv: (String) -> T): Map<String, T> = runCatching {
         val o = JSONObject(s ?: return emptyMap())
         o.keys().asSequence().associateWith { conv(o.get(it).toString()) }
-    }.getOrDefault(emptyMap())
+    }.logFailure("TvLauncher.Sofy", "textos").getOrDefault(emptyMap())
 }

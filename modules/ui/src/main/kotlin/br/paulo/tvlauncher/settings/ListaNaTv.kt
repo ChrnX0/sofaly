@@ -40,14 +40,12 @@ internal fun Activity.listaNaTv(
             setOnClickListener { caixa?.dismiss(); o.acao() }
         }, LinearLayout.LayoutParams(-1, -2))
     }
-    val rolagem = ScrollView(this).apply { addView(lista); isVerticalScrollBarEnabled = false }
-    // Lista longa não empurra os botões para fora da tela: a rolagem fica com no máximo ~metade da altura.
-    // A medida vai num FrameLayout próprio: a caixa põe a vista num LinearLayout, e um ViewGroup.LayoutParams
-    // cru ali derruba a medição (ClassCastException no LinearLayout.measureVertical).
-    val alturaMax = (resources.displayMetrics.heightPixels * 0.55f).toInt()
-    val corpo = android.widget.FrameLayout(this).apply {
-        addView(rolagem, android.widget.FrameLayout.LayoutParams(-1, if (opcoes.size > 5) alturaMax else -2))
-    }
+    // Lista longa não empurra os botões para fora da tela: a rolagem fica com no máximo ~metade da altura (menos quando há
+    // frase em cima). O teto é pela altura, não pela contagem: 5 opções com explicação já passavam dos 540 dp (21/12/2026).
+    val alturaMax = (resources.displayMetrics.heightPixels * (if (mensagem != null) 0.45f else 0.55f)).toInt()
+    val corpo = object : ScrollView(this) {
+        override fun onMeasure(w: Int, h: Int) = super.onMeasure(w, MeasureSpec.makeMeasureSpec(alturaMax, MeasureSpec.AT_MOST))
+    }.apply { addView(lista); isVerticalScrollBarEnabled = false }
     val b = CaixaTv(this).setTitle(titulo).setView(corpo).setNegativeButton(getString(R.string.cl_cancelar), null)
     if (mensagem != null) b.setMessage(mensagem)
     if (neutro != null) b.setNeutralButton(neutro.first) { _, _ -> neutro.second() }
@@ -65,6 +63,7 @@ internal fun Activity.textoNaTv(
     inicial: String? = null,
     max: Int = 60,
     numero: Boolean = false,
+    endereco: Boolean = false,
     aoSalvar: (String) -> Unit,
 ) {
     val campo = EditText(this).apply {
@@ -72,7 +71,11 @@ internal fun Activity.textoNaTv(
         contentDescription = dica // o leitor de tela diz o nome do campo (SenhaTemNomeTest)
         setSingleLine()
         filters = arrayOf(InputFilter.LengthFilter(max))
-        inputType = if (numero) InputType.TYPE_CLASS_NUMBER else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        inputType = when {
+            numero -> InputType.TYPE_CLASS_NUMBER
+            endereco -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI   // sem maiúscula nem corretor
+            else -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        }
         if (inicial != null) { setText(inicial); setSelection(inicial.length.coerceAtMost(max)) }
     }
     val corpo = LinearLayout(this).apply {

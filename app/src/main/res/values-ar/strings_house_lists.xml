@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">تواريخ المنزل وقوائمه</string>
+    <string name="tvl_titulo_det">أعياد الميلاد والعد التنازلي والتذكيرات وخدماتك والعملات</string>
+    <string name="tvl_aniversarios">أعياد الميلاد (%1$d)</string>
+    <string name="tvl_contagens">العد التنازلي (%1$d)</string>
+    <string name="tvl_lembretes">تذكيرات المنزل (%1$d)</string>
+    <string name="tvl_servicos">خدماتك (%1$d)</string>
+    <string name="tvl_nome">ما الاسم؟</string>
+    <string name="tvl_mes">أي شهر؟</string>
+    <string name="tvl_dia">أي يوم؟</string>
+    <string name="tvl_ano">أي سنة؟</string>
+    <string name="tvl_ano_escrever">اكتب السنة</string>
+    <string name="tvl_ano_det">مع سنة الميلاد يعرض التلفزيون العمر أيضًا</string>
+    <string name="tvl_sem_ano">بدون السنة</string>
+    <string name="tvl_dia_todo">طوال اليوم</string>
+    <string name="tvl_mudar">تغيير</string>
+    <string name="tvl_texto">بماذا يذكّرك التلفزيون؟</string>
+    <string name="tvl_url">عنوان الخدمة</string>
+    <string name="tvl_invalido">تعذّر الحفظ. تحقق من النص أو التاريخ أو العنوان</string>
+    <string name="tvl_moedas_max">الحد الأقصى للعملات: %1$d</string>
+    <string name="tvl_lembrete_novo">اكتب تذكيرًا</string>
+    <string name="tvl_lembrete_novo_det">بماذا، وفي أي أيام، وفي أي ساعة</string>
+</resources>

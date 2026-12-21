@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.mcp
 
 import br.paulo.tvlauncher.ErroMotivo
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.takeSafe
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.PlayPolicy
@@ -49,14 +50,14 @@ object McpProtocolo {
     fun tratar(texto: String, ferramentas: Ferramentas): JSONObject? {
         val msg = try { JSONObject(texto) } catch (e: Exception) { return erro(null, -32700, "JSON inválido") }
         val id = msg.opt("id")?.takeIf { it is String || it is Number }
-        val metodo = msg.optString("method")
+        val metodo = msg.optText("method")
         if (metodo.isEmpty()) return null                       // resposta do cliente a algo nosso: nada a fazer
-        if (msg.optString("jsonrpc") != "2.0") return erro(id, -32600, "falta jsonrpc 2.0")
+        if (msg.optText("jsonrpc") != "2.0") return erro(id, -32600, "falta jsonrpc 2.0")
         if (id == null) return null                             // notificação (ex.: notifications/initialized)
         val params = msg.optJSONObject("params") ?: JSONObject()
         return when (metodo) {
             "initialize" -> ok(id, JSONObject()
-                .put("protocolVersion", params.optString("protocolVersion").takeIf { it in VERSOES } ?: VERSOES.first())
+                .put("protocolVersion", params.optText("protocolVersion").takeIf { it in VERSOES } ?: VERSOES.first())
                 .put("capabilities", JSONObject().put("tools", JSONObject().put("listChanged", false))
                     .put("prompts", JSONObject().put("listChanged", false))
                     .put("resources", JSONObject().put("listChanged", false).put("subscribe", false)))
@@ -65,10 +66,10 @@ object McpProtocolo {
             "ping" -> ok(id, JSONObject())
             "tools/list" -> ok(id, JSONObject().put("tools", ferramentas.lista()))
             "tools/call" -> {
-                val nome = params.optString("name")
+                val nome = params.optText("name")
                 val args = semNulos(params.optJSONObject("arguments"))
                 val lista = ferramentas.lista()   // monta a lista UMA vez (antes era montada de novo a cada item)
-                val conhecida = (0 until lista.length()).any { lista.getJSONObject(it).optString("name") == nome }
+                val conhecida = (0 until lista.length()).any { lista.getJSONObject(it).optText("name") == nome }
                 if (!conhecida) return erro(id, -32602, "ferramenta desconhecida: ${nome.takeSafe(40)}")
                 try {
                     val blocos = (ferramentas as? ComConteudo)?.conteudo(nome, args)
@@ -81,9 +82,9 @@ object McpProtocolo {
             }
             "prompts/list" -> ok(id, JSONObject().put("prompts", JSONArray().apply { prompts().forEach { put(it.json()) } }))
             "prompts/get" -> {
-                val p = prompts().firstOrNull { it.nome == params.optString("name") } ?: return erro(id, -32602, "prompt desconhecido")
+                val p = prompts().firstOrNull { it.nome == params.optText("name") } ?: return erro(id, -32602, "prompt desconhecido")
                 val args = semNulos(params.optJSONObject("arguments"))
-                val faltando = p.argumentos.filter { it.third && args.optString(it.first).isBlank() }.map { it.first }
+                val faltando = p.argumentos.filter { it.third && args.optText(it.first).isBlank() }.map { it.first }
                 if (faltando.isNotEmpty()) return erro(id, -32602, "falta o argumento: ${faltando.joinToString()}")
                 ok(id, JSONObject().put("description", p.descricao).put("messages", JSONArray().put(JSONObject().put("role", "user")
                     .put("content", JSONObject().put("type", "text").put("text", p.texto(args))))))
@@ -93,7 +94,7 @@ object McpProtocolo {
             }))
             "resources/templates/list" -> ok(id, JSONObject().put("resourceTemplates", JSONArray()))
             "resources/read" -> {
-                val uri = params.optString("uri")
+                val uri = params.optText("uri")
                 val r = RECURSOS.firstOrNull { it.uri == uri } ?: return erro(id, -32002, "recurso não encontrado")
                 val texto = try { ferramentas.chamar(r.ferramenta, JSONObject(r.argumentos)) } catch (e: ErroFerramenta) {
                     JSONObject().put("erro", e.message).toString()
@@ -138,16 +139,16 @@ object McpProtocolo {
                 "Se a opção de ver a tela estiver desligada, diga só o app na frente."
         },
         Prompt("assistir", "Abre algo para assistir na TV", listOf(Triple("o_que", "filme, série, canal ou vídeo", true))) {
-            "Quero assistir \"${it.optString("o_que").take(200)}\" na TV. Descubra em que app está (apps_instalados; " +
+            "Quero assistir \"${it.optText("o_que").take(200)}\" na TV. Descubra em que app está (apps_instalados; " +
                 "pense em Netflix, YouTube, Prime Video, Disney+, Max, Globoplay), abra com a ferramenta abrir (use link de " +
                 "busca quando o app aceitar) e navegue com ${navegacao(BuildConfig.PLAY)}, até começar " +
                 "a tocar; confirme com midia."
         },
         Prompt("recado", "Manda um recado para a tela da TV", listOf(Triple("mensagem", "o que aparece na TV", true))) {
-            "Mostre na TV, com aviso_na_tv e som, o recado: \"${it.optString("mensagem").take(200)}\"."
+            "Mostre na TV, com aviso_na_tv e som, o recado: \"${it.optText("mensagem").take(200)}\"."
         },
         Prompt("despertador", "Cria um despertador na TV", listOf(Triple("quando", "ex.: 6:30 nos dias úteis", true))) {
-            "Crie um despertador na TV com a ferramenta despertadores para: ${it.optString("quando").take(100)}. " +
+            "Crie um despertador na TV com a ferramenta despertadores para: ${it.optText("quando").take(100)}. " +
                 "Depois liste os despertadores para confirmar."
         },
         Prompt("faxina", "Sugere o que limpar ou remover da TV", emptyList()) {

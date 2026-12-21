@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.network.AdGuardDns
 import br.paulo.tvlauncher.network.AdGuardStore
 import br.paulo.tvlauncher.network.AdGuardTv
 import br.paulo.tvlauncher.network.Dns
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import org.json.JSONArray
 import org.json.JSONObject
@@ -66,7 +67,7 @@ internal fun PainelWeb.adguardRetomar(ip: String): Resposta {
 /** {"chave": "..."}: confere com uma leitura (servidores e aparelhos) ANTES de guardar. */
 internal fun PainelWeb.adguardChave(req: Requisicao, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val c = AdGuardDns.chaveValida(o.optString("chave")) ?: return erro(400, "chave inválida (cole a chave inteira criada no AdGuard DNS)")
+    val c = AdGuardDns.chaveValida(o.optText("chave")) ?: return erro(400, "chave inválida (cole a chave inteira criada no AdGuard DNS)")
     val (servidores, aparelhos) = try { AdGuardDns.Api(c).let { it.servidores().size to it.aparelhos().size } }
         catch (e: AdGuardDns.Falha) { PainelArmazem.registrar(app, ip, "adguard: chave", e.erro.name); return erro(502, textoErro(e.erro)) }
     if (!AdGuardStore.definirChave(app, c)) return erro(500, "não consegui guardar a chave cifrada")
@@ -90,7 +91,7 @@ internal fun PainelWeb.adguardFamilia(req: Requisicao, token: String?, ip: Strin
     // destravado não libera o YouTube.
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val ids = o.optJSONArray("servicos")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
+    val ids = o.optJSONArray("servicos")?.let { a -> (0 until a.length()).map { a.optText(it) } }.orEmpty()
         .filter { it.matches(Regex("^[a-z0-9_.-]{1,64}$")) }.toSet()
     AdGuardStore.guardarFamilia(app, o.optBoolean("ligada"), o.optBoolean("dormir", true), o.optBoolean("youtubeSeguro", true),
         o.optBoolean("buscaSegura", true), o.optBoolean("adulto", true), ids)

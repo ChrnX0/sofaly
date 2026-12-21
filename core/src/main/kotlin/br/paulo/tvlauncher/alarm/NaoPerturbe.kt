@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.alarm
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -71,7 +72,7 @@ object NaoPerturbe {
     fun ler(t: String?): List<Guardado> = runCatching {
         val a = JSONArray(t ?: return emptyList())
         // Item estragado é pulado sozinho (caça 02/12/2026): antes um só apagava todos os avisos guardados.
-        (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { runCatching { Guardado(it.getString("t"), it.optString("x"), it.getLong("em")) }.getOrNull() } }
+        (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { runCatching { Guardado(it.getString("t"), it.optText("x"), it.getLong("em")) }.getOrNull() } }
             .also { br.paulo.tvlauncher.observer.StoreSkips.skipped("held_notices", a.length() - it.size) }   // lição da Sofy
     }.getOrDefault(emptyList())
 }

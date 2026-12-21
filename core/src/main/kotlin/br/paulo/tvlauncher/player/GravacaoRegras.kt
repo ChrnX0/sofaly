@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Calendar
@@ -146,8 +147,8 @@ object GravacaoRegras {
         val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Agendada(o.optString("id"), o.optString("canal"), o.optString("canalNome"), o.optString("programa"),
-                o.optLong("inicio"), o.optLong("fim"), o.optBoolean("semanal"), o.optString("destino")).takeIf { valida(it) }
+            Agendada(o.optText("id"), o.optText("canal"), o.optText("canalNome"), o.optText("programa"),
+                o.optLong("inicio"), o.optLong("fim"), o.optBoolean("semanal"), o.optText("destino")).takeIf { valida(it) }
         }.take(MAX_AGENDADAS)
     }
 

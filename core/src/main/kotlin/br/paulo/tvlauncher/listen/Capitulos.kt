@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -45,7 +46,7 @@ object Capitulos {
                 val s = o.optDouble("startTime", Double.NaN)
                 if (s.isNaN() || s < 0) return@mapNotNull null
                 // "title": null no JSON viraria o texto "null" (optString); título nulo = sem título (some em [arrumar]).
-                Capitulo((s * 1000).toLong(), if (o.isNull("title")) "" else o.optString("title"))
+                Capitulo((s * 1000).toLong(), o.optText("title"))
             })
         }.getOrDefault(emptyList())
     }

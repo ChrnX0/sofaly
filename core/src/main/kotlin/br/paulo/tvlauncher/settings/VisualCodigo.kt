@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import java.util.Base64
 
@@ -82,18 +83,18 @@ object VisualCodigo {
         fun int(k: String, ok: (Int) -> Boolean) = if (j.has(k)) j.optInt(k, Int.MIN_VALUE).takeIf(ok) else null
         fun bool(k: String) = if (j.has(k)) j.opt(k) as? Boolean else null
         return Visual(
-            tema = j.optString("t", "").takeIf { it in TEMAS },
+            tema = j.optText("t", "").takeIf { it in TEMAS },
             texto = int("x") { it in setOf(100, 110, 120) },
-            icones = if (j.has("i")) j.optString("i").takeIf { it.isEmpty() || Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+").matches(it) } else null,
+            icones = if (j.has("i")) j.optText("i").takeIf { it.isEmpty() || Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+").matches(it) } else null,
             corDoFundo = bool("c"),
             brilho = int("b") { it in -100..100 },
             contraste = int("k") { it in -100..100 },
-            letra = j.optString("f", "").takeIf { Regex("[a-z0-9]{2,20}").matches(it) },
+            letra = j.optText("f", "").takeIf { Regex("[a-z0-9]{2,20}").matches(it) },
             fino = j.optJSONObject("a")?.let { a ->
                 FINO.mapNotNull { (k, n) -> if (a.has(k)) a.optInt(k, -1).takeIf { it in 0 until n }?.let { k to it } else null }.toMap()
                     .takeIf { it.isNotEmpty() }
             },
-            fundo = fundoLink(j.optString("u", "")),
+            fundo = fundoLink(j.optText("u", "")),
         )
     }
 

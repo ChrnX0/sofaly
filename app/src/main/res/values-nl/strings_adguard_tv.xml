@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Reclame blokkeren en ouderlijk toezicht op de tv, via je AdGuard DNS-account.</string>
+    <string name="adgt_sobre">De tv maakt een eigen server aan (\"Sofaly · naam van de tv\") en laat de andere servers in het account met rust. De sleutel blijft versleuteld op de tv.</string>
+    <string name="adgt_dica_chave">Gemaakt in AdGuard DNS, onder Instellingen → API-sleutels</string>
+    <string name="adgt_ligar">Tv verbinden met AdGuard</string>
+    <string name="adgt_pais">Ouderlijk toezicht in AdGuard</string>
+    <string name="adgt_youtube">Veilige YouTube</string>
+    <string name="adgt_busca">Veilig zoeken</string>
+    <string name="adgt_adulto">Sites voor volwassenen blokkeren</string>
+    <string name="adgt_servicos">Geblokkeerde diensten</string>
+    <string name="adgt_salvar_pais">Ouderlijk toezicht opslaan</string>
+    <string name="adgt_dia">Laatste 24 uur</string>
+    <string name="adgt_falta_ligar">Sleutel opgeslagen. De tv moet nog verbonden worden.</string>
+    <string name="adgt_ativo">Aan: het internet van de tv loopt via AdGuard.</string>
+    <string name="adgt_fora">Gekoppeld aan het account, maar het internet van de tv loopt nu niet via AdGuard.</string>
+    <string name="adgt_nao_gravou">Ouderlijk toezicht is de vorige keer niet in AdGuard opgeslagen.</string>
+    <string name="adgt_ligando">Verbinden… (tot 30 s)</string>
+    <string name="adgt_voltou">AdGuard reageerde niet; de tv is teruggegaan naar de vorige internetserver.</string>
+    <string name="adgt_desligar_q">AdGuard uitzetten op de tv?</string>
+    <string name="adgt_desligar_msg">De internetserver van de tv gaat terug naar die van daarvoor en de sleutel wordt van de tv gewist. In je AdGuard-account verandert niets: verwijder de server \"Sofaly · …\" op de site als je wilt.</string>
+    <string name="adgt_err_chave">AdGuard weigerde de sleutel (controleer of hij helemaal gekopieerd is)</string>
+    <string name="adgt_err_plano">Het abonnement van het AdGuard-account staat dit niet toe</string>
+    <string name="adgt_err_limite">Het AdGuard-account heeft de limiet van apparaten of servers bereikt</string>
+    <string name="adgt_err_espere">AdGuard vraagt te wachten; probeer het over 1 minuut opnieuw</string>
+    <string name="adgt_err_servidor">De server van de tv in AdGuard is hernoemd of verwijderd; verbind opnieuw</string>
+    <string name="adgt_err_rede">De tv kon AdGuard niet bereiken (internet?)</string>
+    <string name="adgt_err_outro">AdGuard gaf een onverwacht antwoord</string>
+    <string name="adgt_chave_invalida">Ongeldige sleutel (plak de hele sleutel die in AdGuard DNS is gemaakt)</string>
+    <string name="adgt_nao_guardou">Kon de versleutelde sleutel niet bewaren</string>
+    <string name="adgt_desligar">AdGuard op de tv uitzetten</string>
+    <string name="adgt_desligar_det">De internetserver gaat terug naar die van daarvoor</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d geblokkeerd)</string>
+</resources>

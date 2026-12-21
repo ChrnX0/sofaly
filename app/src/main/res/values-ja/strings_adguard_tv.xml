@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">AdGuard DNS アカウントで、テレビの広告ブロックとペアレンタルコントロール。</string>
+    <string name="adgt_sobre">テレビは専用のサーバー（「Sofaly · テレビ名」）を作り、アカウント内の他のサーバーには触れません。キーはテレビ内で暗号化されます。</string>
+    <string name="adgt_dica_chave">AdGuard DNS の 設定 → API キー で作成したもの</string>
+    <string name="adgt_ligar">テレビを AdGuard につなぐ</string>
+    <string name="adgt_pais">AdGuard でペアレンタルコントロール</string>
+    <string name="adgt_youtube">安全な YouTube</string>
+    <string name="adgt_busca">セーフサーチ</string>
+    <string name="adgt_adulto">アダルトサイトをブロック</string>
+    <string name="adgt_servicos">ブロックするサービス</string>
+    <string name="adgt_salvar_pais">ペアレンタルコントロールを保存</string>
+    <string name="adgt_dia">過去24時間</string>
+    <string name="adgt_falta_ligar">キーを保存しました。あとはテレビをつなぐだけです。</string>
+    <string name="adgt_ativo">オン: テレビのインターネットは AdGuard を通っています。</string>
+    <string name="adgt_fora">アカウントには連携済みですが、今はテレビのインターネットが AdGuard を通っていません。</string>
+    <string name="adgt_nao_gravou">前回、ペアレンタルコントロールを AdGuard に保存できませんでした。</string>
+    <string name="adgt_ligando">接続中…（最大 30 秒）</string>
+    <string name="adgt_voltou">AdGuard が応答しなかったため、テレビは前のインターネットサーバーに戻りました。</string>
+    <string name="adgt_desligar_q">テレビの AdGuard をオフにしますか？</string>
+    <string name="adgt_desligar_msg">テレビのインターネットサーバーは元に戻り、キーはテレビから削除されます。AdGuard アカウント側は何も変わりません。必要ならサイトで「Sofaly · …」サーバーを削除してください。</string>
+    <string name="adgt_err_chave">AdGuard がキーを拒否しました（全部コピーされたか確認してください）</string>
+    <string name="adgt_err_plano">AdGuard アカウントのプランでは利用できません</string>
+    <string name="adgt_err_limite">AdGuard アカウントのデバイスまたはサーバーの上限に達しました</string>
+    <string name="adgt_err_espere">AdGuard から待つよう求められました。1 分後にもう一度お試しください</string>
+    <string name="adgt_err_servidor">AdGuard のテレビ用サーバーの名前が変わったか削除されました。もう一度つないでください</string>
+    <string name="adgt_err_rede">テレビが AdGuard に接続できません（インターネット？）</string>
+    <string name="adgt_err_outro">AdGuard から予期しない応答がありました</string>
+    <string name="adgt_chave_invalida">無効なキーです（AdGuard DNS で作成したキーを丸ごと貼り付けてください）</string>
+    <string name="adgt_nao_guardou">暗号化したキーを保存できませんでした</string>
+    <string name="adgt_desligar">テレビの AdGuard をオフにする</string>
+    <string name="adgt_desligar_det">インターネットサーバーは元に戻ります</string>
+    <string name="adgt_dominio">%1$s：%2$d（%3$d 件ブロック）</string>
+</resources>

@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.optText
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -298,7 +299,7 @@ object AddonsProtocolo {
         val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val b = base(o.optString("base")) ?: return@mapNotNull null
+            val b = base(o.optText("base")) ?: return@mapNotNull null
             (lerManifesto(o.optJSONObject("manifesto")?.toString() ?: return@mapNotNull null) as? Leitura.Ok)?.let { Instalado(b, it.m) }
         }.distinctBy { it.base }.take(MAX_ADDONS)
     }

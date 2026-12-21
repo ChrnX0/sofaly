@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.FamiliaVistos
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Config
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.ContinuarOutraTv
 import br.paulo.tvlauncher.family.FamiliaConectada
 import br.paulo.tvlauncher.JsonSeguro
@@ -288,7 +289,7 @@ object McpServidor {
                 app.assets.open("familia/index.html").use { it.readBytes() }, CABECALHOS_FAMILIA)
             acao == "recado" && req.metodo == "POST" -> {
                 val o = JsonSeguro.objeto(req.corpoTexto()) ?: return json(400, JSONObject().put("erro", "json"), CABECALHOS_FAMILIA)
-                FamiliaConectada.receber(app, o.optString("nome"), o.optString("texto"), null, o.optString("rid"))
+                FamiliaConectada.receber(app, o.optText("nome"), o.optText("texto"), null, o.optText("rid"))
             }
             // Degrau 4: o que a página precisa saber (o botão "Gravar vídeo" só aparece com os vídeos aceitos na TV).
             acao == "estado" && req.metodo == "GET" -> return json(200, JSONObject().put("video", RecadoVideo.aceita(app))

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">วันที่และรายการของบ้าน</string>
+    <string name="tvl_titulo_det">วันเกิด การนับถอยหลัง การเตือน บริการของคุณ และสกุลเงิน</string>
+    <string name="tvl_aniversarios">วันเกิด (%1$d)</string>
+    <string name="tvl_contagens">การนับถอยหลัง (%1$d)</string>
+    <string name="tvl_lembretes">การเตือนของบ้าน (%1$d)</string>
+    <string name="tvl_servicos">บริการของคุณ (%1$d)</string>
+    <string name="tvl_nome">ชื่ออะไร</string>
+    <string name="tvl_mes">เดือนไหน</string>
+    <string name="tvl_dia">วันที่เท่าไร</string>
+    <string name="tvl_ano">ปีไหน</string>
+    <string name="tvl_ano_escrever">พิมพ์ปี</string>
+    <string name="tvl_ano_det">ถ้าใส่ปีเกิด ทีวีจะแสดงอายุด้วย</string>
+    <string name="tvl_sem_ano">ไม่ใส่ปี</string>
+    <string name="tvl_dia_todo">ทั้งวัน</string>
+    <string name="tvl_mudar">เปลี่ยน</string>
+    <string name="tvl_texto">ให้ทีวีเตือนเรื่องอะไร</string>
+    <string name="tvl_url">ที่อยู่ของบริการ</string>
+    <string name="tvl_invalido">บันทึกไม่ได้ ตรวจสอบข้อความ วันที่ หรือที่อยู่</string>
+    <string name="tvl_moedas_max">สูงสุด %1$d สกุลเงิน</string>
+    <string name="tvl_lembrete_novo">เขียนการเตือน</string>
+    <string name="tvl_lembrete_novo_det">เรื่องอะไร วันไหน และกี่โมง</string>
+</resources>

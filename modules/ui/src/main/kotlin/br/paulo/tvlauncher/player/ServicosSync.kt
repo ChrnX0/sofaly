@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.ModoVisita
 import br.paulo.tvlauncher.family.Perfil
@@ -131,14 +132,14 @@ object ServicosSync {
 
     internal fun mudarEstado(ctx: Context, f: (JSONObject) -> Unit) = synchronized(trava) { val o = lerEstado(ctx); f(o); gravarEstado(ctx, o) }
 
-    internal fun mapa(o: JSONObject?): Map<String, String> = o?.keys()?.asSequence()?.associateWith { o.optString(it) }.orEmpty()
+    internal fun mapa(o: JSONObject?): Map<String, String> = o?.keys()?.asSequence()?.associateWith { o.optText(it) }.orEmpty()
     internal fun conjunto(a: JSONArray?): Set<Int>? = a?.let { (0 until it.length()).mapNotNull { i -> it.optInt(i, 0).takeIf { v -> v > 0 } }.toSet() }
     internal fun arranjo(s: Set<Int>) = JSONArray().apply { s.sorted().forEach { put(it) } }
 
     fun ultima(ctx: Context, s: Servico): Long = lerEstado(ctx).optLong("ultima_${s.id}", 0)
 
     /** Aviso para a tela da conta ("Sua lista no Trakt está cheia"), ou null. */
-    fun aviso(ctx: Context, s: Servico): String? = lerEstado(ctx).optString("aviso_${s.id}").takeIf { it.isNotBlank() }
+    fun aviso(ctx: Context, s: Servico): String? = lerEstado(ctx).optText("aviso_${s.id}").takeIf { it.isNotBlank() }
 
     /** Esquece tudo da conta (ao sair dela): a próxima vez começa do zero, só unindo. */
     fun esquecer(ctx: Context, s: Servico) = mudarEstado(ctx) { o ->

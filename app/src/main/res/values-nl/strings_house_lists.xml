@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Datums en lijsten voor thuis</string>
+    <string name="tvl_titulo_det">Verjaardagen, aftellingen, herinneringen, je diensten en valuta</string>
+    <string name="tvl_aniversarios">Verjaardagen (%1$d)</string>
+    <string name="tvl_contagens">Aftellingen (%1$d)</string>
+    <string name="tvl_lembretes">Herinneringen voor thuis (%1$d)</string>
+    <string name="tvl_servicos">Je diensten (%1$d)</string>
+    <string name="tvl_nome">Welke naam?</string>
+    <string name="tvl_mes">Welke maand?</string>
+    <string name="tvl_dia">Welke dag?</string>
+    <string name="tvl_ano">Welk jaar?</string>
+    <string name="tvl_ano_escrever">Jaar invoeren</string>
+    <string name="tvl_ano_det">Met het geboortejaar toont de tv ook de leeftijd</string>
+    <string name="tvl_sem_ano">Zonder het jaar</string>
+    <string name="tvl_dia_todo">De hele dag</string>
+    <string name="tvl_mudar">Wijzigen</string>
+    <string name="tvl_texto">Waaraan moet de tv je herinneren?</string>
+    <string name="tvl_url">Adres van de dienst</string>
+    <string name="tvl_invalido">Opslaan lukt niet. Controleer de tekst, de datum of het adres</string>
+    <string name="tvl_moedas_max">Maximaal %1$d valuta</string>
+    <string name="tvl_lembrete_novo">Een herinnering schrijven</string>
+    <string name="tvl_lembrete_novo_det">Waaraan, op welke dagen en hoe laat</string>
+</resources>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -233,7 +234,7 @@ object Gravacoes {
         val o = runCatching { JSONObject(f.readText()) }.getOrNull() ?: return null
         val fim = o.optLong("fim")
         if (fim < System.currentTimeMillis()) return null   // o processo morreu sem apagar
-        return txt(R.string.grv_ate, o.optString("canal"), TimeText.clock(fim))
+        return txt(R.string.grv_ate, o.optText("canal"), TimeText.clock(fim))
     }
 
 }

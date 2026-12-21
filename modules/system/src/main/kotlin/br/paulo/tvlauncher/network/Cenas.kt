@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.network
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.mcp.ComandosIa
 import br.paulo.tvlauncher.mcp.PedidoIa
@@ -53,7 +54,7 @@ object Cenas {
         val a = JSONArray(texto ?: "[]")
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            Cena(o.optString("nome"), o.optString("acoes"), o.optString("hash"))
+            Cena(o.optText("nome"), o.optText("acoes"), o.optText("hash"))
         }
     } catch (e: Exception) { emptyList() }
 

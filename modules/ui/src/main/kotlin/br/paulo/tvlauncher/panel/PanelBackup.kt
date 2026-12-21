@@ -16,6 +16,7 @@ import br.paulo.tvlauncher.backup.CofreBackup
 import br.paulo.tvlauncher.backup.DriveBackup
 import br.paulo.tvlauncher.backup.DriveRegras
 import br.paulo.tvlauncher.backup.MudarDeTv
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.TimeUnit
@@ -31,7 +32,7 @@ internal fun PainelWeb.restaurar(req: Requisicao, token: String?, ip: String): R
 
 internal fun PainelWeb.backupCompleto(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
-    val senha = corpoJson(req)?.optString("senha") ?: return erro(400, "JSON inválido")
+    val senha = corpoJson(req)?.optText("senha") ?: return erro(400, "JSON inválido")
     if (!CofreBackup.senhaNovaValida(senha)) return erro(400, "a senha nova do backup precisa ter de 12 a 128 caracteres")
     val texto = try { BackupCompleto.exportar(app, senha) } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, "baixar backup completo", "falhou: ${ErroMotivo.fraseEmPt(e)}")
@@ -67,7 +68,7 @@ internal fun PainelWeb.recuperacao(req: Requisicao, token: String?, ip: String):
 internal fun PainelWeb.restaurarCompleto(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val senha = o.optString("senha"); val arquivo = o.optString("arquivo")
+    val senha = o.optText("senha"); val arquivo = o.optText("arquivo")
     return try {
         restaurarTexto(arquivo, token, ip, "restaurar backup completo", completo = true) { BackupCompleto.importar(app, it, senha) }
     } catch (e: CofreBackup.SenhaErrada) {
@@ -119,7 +120,7 @@ internal fun PainelWeb.backupNoturnoConfig(req: Requisicao, token: String?, ip: 
         ?: return erro(400, "horário inválido") else null
     var destinoNome = ""
     val destino = if (o.has("destino")) {
-        val d = o.optString("destino")
+        val d = o.optText("destino")
         when {
             d == BackupNoturnoRegras.SO_TV || d == BackupNoturnoRegras.PENDRIVE -> d
             // Google Drive: só com a conta já conectada NA TV (o login é pelo código no celular, na tela da TV).
@@ -142,7 +143,7 @@ internal fun PainelWeb.backupNoturnoConfig(req: Requisicao, token: String?, ip: 
             }
         }
     } else null
-    val senha = if (o.has("senha")) o.optString("senha").takeIf { CofreBackup.senhaNovaValida(it) }
+    val senha = if (o.has("senha")) o.optText("senha").takeIf { CofreBackup.senhaNovaValida(it) }
         ?: return erro(400, "a senha nova do backup precisa ter de 12 a 128 caracteres") else null
     if (senha != null) {
         if (!BackupNoturno.definirSenha(app, senha)) return erro(500, "não consegui guardar a senha na TV")
@@ -209,8 +210,8 @@ internal fun PainelWeb.driveLoginEstado(): JSONObject {
 internal fun PainelWeb.driveRestaurar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val id = o.optString("id").takeIf { DriveRegras.idValido(it) } ?: return erro(400, "cópia inválida")
-    val senha = o.optString("senha")
+    val id = o.optText("id").takeIf { DriveRegras.idValido(it) } ?: return erro(400, "cópia inválida")
+    val senha = o.optText("senha")
     if (!CofreBackup.senhaValida(senha)) return erro(400, "a senha do backup precisa ter de 8 a 128 caracteres")
     val texto = try { DriveBackup.baixar(app, id) } catch (e: Exception) {
         PainelArmazem.registrar(app, ip, "restaurar do Google Drive", "falhou: ${ErroMotivo.fraseEmPt(e)}")
@@ -261,7 +262,7 @@ internal fun PainelWeb.restaurarTexto(texto: String, token: String?, ip: String,
  */
 internal fun PainelWeb.enviarParaTvNova(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
-    val codigo = corpoJson(req)?.optString("codigo").orEmpty()
+    val codigo = corpoJson(req)?.optText("codigo").orEmpty()
     val de = try { MudarDeTv.enviar(app, codigo) } catch (e: IllegalArgumentException) {
         PainelArmazem.registrar(app, ip, "levar para TV nova", "recusado: ${e.message}")
         return erro(400, e.message ?: "não deu")
@@ -369,8 +370,8 @@ internal fun PainelWeb.backupNoturnoCopia(req: Requisicao, token: String?, ip: S
 internal fun PainelWeb.backupNoturnoRestaurar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val nome = o.optString("nome")
-    val senha = o.optString("senha")
+    val nome = o.optText("nome")
+    val senha = o.optText("senha")
     if (!CofreBackup.senhaValida(senha)) return erro(400, "a senha do backup precisa ter de 8 a 128 caracteres")
     val f = BackupNoturno.localCopy(app, nome) ?: return erro(404, "essa cópia não existe")
     return try {
