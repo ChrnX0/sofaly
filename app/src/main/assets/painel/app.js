@@ -660,6 +660,9 @@ function desenharPreviaEspaco(livre, total) {
 }
 let estadoNatvEm = 0;
 function carregarEstadoNaTv() {
+  // Usa funções de ui.js e sofy-page.js, que carregam depois deste arquivo: abrindo o painel direto em #natv o pedido
+  // chegava antes deles ("desenharUso is not defined") e a porta ficava sem contagem. Espera todos os scripts.
+  if (typeof estadoDaPorta !== 'function') { document.addEventListener('DOMContentLoaded', carregarEstadoNaTv, { once: true }); return; }
   if (Date.now() - estadoNatvEm < 30000) return;
   estadoNatvEm = Date.now();
   desenharUso('natvUso');

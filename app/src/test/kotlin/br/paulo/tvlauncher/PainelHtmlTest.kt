@@ -91,4 +91,14 @@ class PainelHtmlTest {
     @Test fun semEstiloInline() {
         assertTrue("index.html tem style=\"...\" (a CSP ignora; use uma classe)", !html.contains(" style=\""))
     }
+
+    /**
+     * app.js roda antes de ui.js e sofy-page.js (todos "defer"). Abrindo o painel direto em #natv, a porta chamava
+     * funções que ainda não existiam ("desenharUso is not defined", 21/12/2026) e ficava sem a contagem de apps.
+     */
+    @Test fun aPortaNaTvEsperaOsScriptsQueUsa() {
+        val js = CodeSource.file("app.js").readText()
+        val corpo = js.substringAfter("function carregarEstadoNaTv()").substringBefore("desenharUso(")
+        assertTrue(corpo.contains("typeof estadoDaPorta !== 'function'") && corpo.contains("DOMContentLoaded"))
+    }
 }
