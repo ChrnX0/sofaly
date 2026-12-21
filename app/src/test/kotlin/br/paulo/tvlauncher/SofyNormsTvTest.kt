@@ -46,7 +46,7 @@ class SofyNormsTvTest {
             val d = endDay - i
             val vals = if (i > 2) mapOf(
                 "count.backup.night_backup.ok" to 1.0,
-                "count.sofy.experiment_night.ok" to 1.0,
+                "count.house.auto_off.ok" to 1.0,
                 "count.player.open.fail" to 0.0,
             ) else mapOf("count.player.open.fail" to 0.0)
             b = SofyNorms.record(b, SofyNorms.Day(d, vals))
@@ -74,7 +74,7 @@ class SofyNormsTvTest {
             .putString("norms_pending", JSONObject().toString())
             .apply()
 
-        // Ontem teve night_backup sem experiment_night (quebra de par causada pela atualização),
+        // Ontem teve night_backup sem auto_off (quebra de par causada pela atualização),
         // e também 1 evento em `seen` para não cair na regra de lacuna.
         val linhas = listOf(
             SofyBus.line(SofyBus.Event(seen, SofyBus.Source.SOFY, "tick", true)),
