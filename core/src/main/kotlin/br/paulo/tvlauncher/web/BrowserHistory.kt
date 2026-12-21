@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.web
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -36,8 +37,8 @@ object BrowserHistory {
             val a = JSONArray(json)
             (0 until a.length()).mapNotNull { i ->
                 val o = a.optJSONObject(i) ?: return@mapNotNull null
-                val u = if (o.isNull("u")) "" else o.optString("u").trim()
-                val t = if (o.isNull("t")) "" else o.optString("t").trim()
+                val u = o.optText("u").trim()
+                val t = o.optText("t").trim()
                 if (!BrowserRules.allowed(u)) null else Item(u, t.ifBlank { BrowserRules.siteName(u) })
             }.take(MAX)
         }.getOrDefault(emptyList())

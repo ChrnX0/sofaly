@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -102,14 +103,13 @@ object RecommendedAddons {
         val out = ArrayList<Entry>()
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            fun txt(k: String) = if (o.isNull(k)) "" else o.optString(k).trim()
-            val id = txt("id"); val url = txt("url")
-            val kind = txt("kind").ifEmpty { "catalog" }
+            val id = o.optText("id").trim(); val url = o.optText("url").trim()
+            val kind = o.optText("kind").trim().ifEmpty { "catalog" }
             if (id.isEmpty() || id.length > 100 || out.any { it.id == id }) continue
             if (!url.startsWith("https://") || !url.endsWith("/manifest.json") || url.length > 500 || url.any { it.isWhitespace() || it.isISOControl() }) continue
             if (url.contains("torrent", ignoreCase = true) || id.contains("torrent", ignoreCase = true)) continue
             if (kind !in setOf("catalog", "subtitles", "stream")) continue
-            val group = txt("group").takeIf { it in GROUPS } ?: groupOfKind(kind)
+            val group = o.optText("group").trim().takeIf { it in GROUPS } ?: groupOfKind(kind)
             out += Entry(id, url, kind, group)
             if (out.size >= MAX) break
         }

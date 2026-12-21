@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.parts
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -47,7 +48,7 @@ object PartsPlan {
         val arr = o.getJSONArray("files")
         val files = (0 until arr.length()).map { i ->
             val f = arr.getJSONObject(i)
-            val file = File(f.getString("name"), f.getString("split"), f.optString("abi", ""), f.getString("sha256").lowercase(), f.getLong("size"))
+            val file = File(f.getString("name"), f.getString("split"), f.optText("abi", ""), f.getString("sha256").lowercase(), f.getLong("size"))
             // Só o valor booleano true marca a parte como sob demanda (o texto "true" ou 1 não valem).
             file to (f.opt("onDemand") == true)
         }.let { lidos -> lidos.map { it.first }.also { sobDemanda = lidos.filter { it.second }.map { it.first }.toSet() } }

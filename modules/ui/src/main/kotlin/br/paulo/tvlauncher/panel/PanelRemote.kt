@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.ConectarClaudeActivity
 import br.paulo.tvlauncher.LoginGoogle
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.mcp.AtalhosTunel
 import br.paulo.tvlauncher.mcp.McpServidor
@@ -32,12 +33,12 @@ internal fun PainelWeb.roteadorConfig(req: Requisicao, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
     val mudou = ArrayList<String>()
     if (o.has("endereco")) {
-        val e = Unifi.enderecoValido(o.optString("endereco"))
+        val e = Unifi.enderecoValido(o.optText("endereco"))
             ?: return erro(400, "endereço inválido: use o IP do roteador na rede de casa (ex.: 192.168.0.1)")
         if (e != UnifiArmazem.endereco(app)) { UnifiArmazem.definirEndereco(app, e); certificadoPendente = null; mudou.add("endereço") }
     }
     if (o.has("chave")) {
-        val bruta = o.optString("chave")
+        val bruta = o.optText("chave")
         if (bruta.isEmpty()) { UnifiArmazem.definirChave(app, null); mudou.add("chave apagada") } else {
             val c = Unifi.chaveValida(bruta) ?: return erro(400, "chave inválida (cole a chave inteira criada em Integrações do UniFi)")
             if (UnifiArmazem.endereco(app) == null) return erro(400, "salve o endereço do roteador antes da chave")
@@ -66,7 +67,7 @@ internal fun PainelWeb.roteadorCertificado(ip: String): Resposta {
 internal fun PainelWeb.roteadorConfiar(req: Requisicao, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
     val pendente = certificadoPendente
-    if (pendente == null || pendente.first != UnifiArmazem.endereco(app) || pendente.second != o.optString("impressao"))
+    if (pendente == null || pendente.first != UnifiArmazem.endereco(app) || pendente.second != o.optText("impressao"))
         return erro(409, "leia o certificado de novo antes de confirmar")
     UnifiArmazem.definirCertificado(app, pendente.second)
     certificadoPendente = null
@@ -149,7 +150,7 @@ internal fun PainelWeb.mcpConfig(req: Requisicao, token: String?, ip: String): R
     // Abrir a TV para fora (MCP na internet, painel na rede Tailscale, atalhos para aparelhos da casa) pede o PIN de
     // novo, como instalar e desinstalar: um cookie roubado na Wi-Fi (o painel é HTTP) não pode publicar a TV
     // (revisão 09/11/2026). Desligar e revogar continuam sem PIN: fechar nunca deve ser difícil.
-    val abre = o.optBoolean("ligado") || o.optBoolean("rede") || o.optString("atalhos").isNotBlank()
+    val abre = o.optBoolean("ligado") || o.optBoolean("rede") || o.optText("atalhos").isNotBlank()
     if (abre && !sessoes.elevada(token)) return precisaPin()
     // Confirmações primeiro, antes de mudar qualquer coisa: abrir a TV para fora de casa.
     if (o.optBoolean("ligado") && !McpServidor.ligado(app))
@@ -159,7 +160,7 @@ internal fun PainelWeb.mcpConfig(req: Requisicao, token: String?, ip: String): R
     val mudou = ArrayList<String>()
     if (o.has("chave")) {
         if (!sessoes.elevada(token)) return precisaPin()
-        val c = o.optString("chave").trim()
+        val c = o.optText("chave").trim()
         if (!TunelTailscale.chaveValida(c)) return erro(400, "chave inválida: cole a chave inteira, que começa com tskey-")
         if (!TunelTailscale.definirChave(app, c)) return erro(500, "não consegui guardar a chave cifrada")
         mudou.add("chave do Tailscale")
@@ -170,7 +171,7 @@ internal fun PainelWeb.mcpConfig(req: Requisicao, token: String?, ip: String): R
     }
     if (o.has("google_id")) {
         if (!sessoes.elevada(token)) return precisaPin()
-        val id = o.optString("google_id").trim(); val seg = o.optString("google_segredo").trim()
+        val id = o.optText("google_id").trim(); val seg = o.optText("google_segredo").trim()
         if (id.isEmpty()) { LoginGoogle.definir(app, null, null); mudou.add("login Google desligado") }
         else {
             if (!LoginGoogle.idValido(id)) return erro(400, "id inválido: termina em .apps.googleusercontent.com")
@@ -180,7 +181,7 @@ internal fun PainelWeb.mcpConfig(req: Requisicao, token: String?, ip: String): R
     }
     if (o.optBoolean("revogar")) { McpServidor.revogar(app); mudou.add("revogar logins") }
     if (o.has("atalhos")) {
-        if (!TunelTailscale.definirAtalhos(app, o.optString("atalhos")))
+        if (!TunelTailscale.definirAtalhos(app, o.optText("atalhos")))
             return erro(400, "atalhos inválidos: use aparelho:porta separados por vírgula (máximo ${AtalhosTunel.MAXIMO}), ex.: nas:8096")
         mudou.add("atalhos")
     }

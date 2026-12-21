@@ -179,7 +179,7 @@ object Atualizador {
         val json = CanalAtualizacao.escolher(GitHubFiles.text(CanalAtualizacao.url(Config.ATUALIZACAO_REPO, canalTeste(app))))
             ?: return txt(R.string.atu_sem_tag)
         // A tag é "v<versionCode>" (o workflow cria assim).
-        val codigo = CanalAtualizacao.codigo(json.optString("tag_name")) ?: return txt(R.string.atu_sem_tag)
+        val codigo = CanalAtualizacao.codigo(json.optText("tag_name")) ?: return txt(R.string.atu_sem_tag)
         val meu = instalado(app).longVersionCode
         // Troca de pacote (19/11/2026, PackageMigration.kt): no app ANTIGO, um Release com o APK do app novo
         // (sofaly-launcher*.apk) não é atualização, é a mudança para tv.sofaly.launcher. Vem ANTES do "em dia" (na Sala, 20/11/2026, vinha depois e a troca nunca começava pelo MCP): a ponte
@@ -187,7 +187,7 @@ object Atualizador {
         if (migration?.allowed(app, soComTelaApagada) == true) {
             val nomesRelease = HashSet<String>()
             val lista = json.optJSONArray("assets")
-            for (i in 0 until (lista?.length() ?: 0)) nomesRelease += lista!!.getJSONObject(i).optString("name")
+            for (i in 0 until (lista?.length() ?: 0)) nomesRelease += lista!!.getJSONObject(i).optText("name")
             PackageMigrationRules.pickAsset(nomesRelease, android.os.Process.is64Bit())?.let { nome ->
                 return migrar(app, json, codigo, nome, instalar, soComTelaApagada)
             }
@@ -340,13 +340,13 @@ object Atualizador {
     /** Release do GitHub -> mapa nome do arquivo -> link de download (o updater e as partes sob demanda leem igual). */
     fun links(release: JSONObject): Map<String, String> {
         val assets = release.optJSONArray("assets") ?: return emptyMap()
-        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optString("name") to it.optString("browser_download_url") } }
+        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optText("name") to it.optText("browser_download_url") } }
     }
 
     /** Release do GitHub -> mapa nome do arquivo -> tamanho em bytes (0 quando o GitHub não diz). */
     fun tamanhos(release: JSONObject): Map<String, Long> {
         val assets = release.optJSONArray("assets") ?: return emptyMap()
-        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optString("name") to it.optLong("size", 0L) } }
+        return (0 until assets.length()).associate { i -> assets.getJSONObject(i).let { it.optText("name") to it.optLong("size", 0L) } }
     }
 
     /** Onde o download vai: a pasta de cache do app no pen drive quando há um (ExternalStore), senão o cache interno. */

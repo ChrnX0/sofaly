@@ -6,6 +6,7 @@ import android.content.Context
 import android.media.AudioManager
 import android.util.Log
 import br.paulo.tvlauncher.Avisos
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.family.Diario
 import java.util.Calendar
@@ -165,15 +166,15 @@ object SofyTv {
         for (i in 0 until notes.length()) {
             val n = notes.optJSONObject(i) ?: continue
             val a = n.optJSONArray("args")
-            val args = if (a == null) emptyList() else List(a.length()) { a.optString(it) }
-            texto(c, n.optString("titleKey"), args)?.let { n.put("title", it) }
-            texto(c, n.optString("textKey"), args)?.let { n.put("text", it) }
-            SofyAnswersTv.evidence(c, n.optString("kind"))?.let { n.put("evidence", it) }   // ideia 50: como ela sabe
+            val args = if (a == null) emptyList() else List(a.length()) { a.optText(it) }
+            texto(c, n.optText("titleKey"), args)?.let { n.put("title", it) }
+            texto(c, n.optText("textKey"), args)?.let { n.put("text", it) }
+            SofyAnswersTv.evidence(c, n.optText("kind"))?.let { n.put("evidence", it) }   // ideia 50: como ela sabe
         }
         // Ideia 49: o que ela fez hoje, na mesma língua.
         report.optJSONArray("today")?.let { a ->
             val items = List(a.length()) { a.optJSONObject(it) }.mapNotNull { o ->
-                SofyAnswers.Today.entries.firstOrNull { it.code == o?.optString("code") }?.let { it to o!!.optInt("count") } }
+                SofyAnswers.Today.entries.firstOrNull { it.code == o?.optText("code") }?.let { it to o!!.optInt("count") } }
             report.put("today_title", c.getString(R.string.sofy_today_title))
             report.put("today_lines", org.json.JSONArray(SofyAnswersTv.todayLines(c, items)))
         }

@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.panel
 import br.paulo.tvlauncher.ErroMotivo
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.ServicosContas
 import br.paulo.tvlauncher.player.ServicosFilmes
 import br.paulo.tvlauncher.player.ServicosFilmes.Servico
@@ -91,9 +92,9 @@ object PainelServicos {
      * LIGAR uma sincronização ou escolher listas (decidem o que sai da casa). Desligar, ver as listas e sincronizar já não.
      */
     fun agir(app: Context, o: JSONObject, elevada: Boolean, registrar: (String, String) -> Unit): Resultado {
-        val acao = o.optString("acao")
+        val acao = o.optText("acao")
         if (acao == "escolherListas") return escolherListas(app, o, elevada, registrar)
-        val s = Servico.de(o.optString("servico")) ?: return Resultado.Erro(400, "serviço desconhecido")
+        val s = Servico.de(o.optText("servico")) ?: return Resultado.Erro(400, "serviço desconhecido")
         val semPin = acao == "cancelar" || acao == "listasDisponiveis" || acao == "sincronizar" || (acao == "opcao" && !o.optBoolean("valor"))
         if (!semPin && !elevada) return Resultado.PrecisaPin
         if (s != Servico.OPENSUBTITLES && !ServicosContas.disponivel(s)) return Resultado.Erro(400, "esta versão do Sofaly não tem a chave do ${s.nome}")
@@ -111,7 +112,7 @@ object PainelServicos {
             "opcao" -> {
                 if (s != Servico.TRAKT && s != Servico.SIMKL) return Resultado.Erro(400, "o ${s.nome} não sincroniza")
                 if (ServicosContas.conta(app, s) == null) return Resultado.Erro(400, "entre no ${s.nome} primeiro")
-                val campo = o.optString("campo").takeIf { it in OPCOES } ?: return Resultado.Erro(400, "opção desconhecida")
+                val campo = o.optText("campo").takeIf { it in OPCOES } ?: return Resultado.Erro(400, "opção desconhecida")
                 val v = o.optBoolean("valor")
                 val a = ServicosSync.opcoes(app, s)
                 val nova = when (campo) {
@@ -132,14 +133,14 @@ object PainelServicos {
             }
             "chave" -> {
                 if (s != Servico.MDBLIST) return Resultado.Erro(400, "só o MDBList usa chave pessoal")
-                ServicosContas.definirMdblist(app, o.optString("chave")).onFailure {
+                ServicosContas.definirMdblist(app, o.optText("chave")).onFailure {
                     registrar("MDBList: chave", "recusada"); return Resultado.Erro(400, it.message ?: "chave recusada")
                 }
                 registrar("MDBList: chave", "ok")
             }
             "senha" -> {
                 if (s != Servico.OPENSUBTITLES) return Resultado.Erro(400, "só o OpenSubtitles usa usuário e senha")
-                ServicosContas.definirOpenSubtitles(app, o.optString("usuario"), o.optString("senha")).onFailure {
+                ServicosContas.definirOpenSubtitles(app, o.optText("usuario"), o.optText("senha")).onFailure {
                     registrar("OpenSubtitles: conta", "recusada"); return Resultado.Erro(400, it.message ?: "conta recusada")
                 }
                 registrar("OpenSubtitles: conta", "ok")

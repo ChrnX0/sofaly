@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.privilege
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -53,7 +54,7 @@ object FactoryBaselineRules {
         val o = JSONObject(t ?: return null)
         val a = o.getJSONArray("ocultos")
         Snapshot(o.getLong("quando"), (0 until a.length()).map { a.getString(it) }.toSet(),
-            o.optString("dnsModo").takeIf { !o.isNull("dnsModo") && it.isNotEmpty() },
-            o.optString("dnsHost").takeIf { !o.isNull("dnsHost") && it.isNotEmpty() })
+            o.optText("dnsModo").takeIf { !o.isNull("dnsModo") && it.isNotEmpty() },
+            o.optText("dnsHost").takeIf { !o.isNull("dnsHost") && it.isNotEmpty() })
     }.getOrNull()
 }

@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.listen
 
 import br.paulo.tvlauncher.NotificationConsent
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import android.content.Context
 import android.media.MediaMetadata
@@ -261,7 +262,7 @@ object TocandoAgoraTv {
         when {
             !it.optBoolean("ligado") -> ctx.getString(R.string.ta_desligado, ctx.getString(R.string.extras_tocando), ctx.getString(R.string.extras_titulo))
             it.optBoolean("nada") -> ctx.getString(if (it.optBoolean("acesso")) R.string.ta_nada else R.string.ta_sem_acesso)
-            else -> "${if (it.optBoolean("tocando")) "▶" else "⏸"} ${it.optString("titulo")} — ${it.optString("artista")} (${it.optString("app")})"
+            else -> "${if (it.optBoolean("tocando")) "▶" else "⏸"} ${it.optText("titulo")} — ${it.optText("artista")} (${it.optText("app")})"
         }
     }
 

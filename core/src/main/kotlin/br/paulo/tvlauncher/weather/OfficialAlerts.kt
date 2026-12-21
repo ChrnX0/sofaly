@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.weather
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -194,13 +195,13 @@ object InmetAlerts : AlertSource {
 
     private fun aviso(o: JSONObject): OfficialAlert? {
         if (o.optBoolean("encerrado", false)) return null
-        val areas = areas(o.optString("poligono"))
+        val areas = areas(o.optText("poligono"))
         if (areas.isEmpty()) return null
         val inicio = momento(o.getString("data_inicio"), o.getString("hora_inicio"))
         val fim = momento(o.getString("data_fim"), o.getString("hora_fim"))
         return OfficialAlert(
             source = name, id = o.get("id_aviso").toString(), title = o.getString("descricao").trim(),
-            level = nivel(o.optString("severidade")), startMs = inicio, endMs = fim,
+            level = nivel(o.optText("severidade")), startMs = inicio, endMs = fim,
             risks = textos(o.optJSONArray("riscos")), instructions = textos(o.optJSONArray("instrucoes")), areas = areas,
         )
     }
@@ -220,7 +221,7 @@ object InmetAlerts : AlertSource {
         LocalDate.parse(dia.take(10)).atTime(LocalTime.parse(hora)).atZone(BRASILIA).toInstant().toEpochMilli()
 
     private fun textos(a: JSONArray?): List<String> =
-        if (a == null) emptyList() else (0 until a.length()).map { a.optString(it).trim() }.filter { it.isNotEmpty() }
+        if (a == null) emptyList() else (0 until a.length()).map { a.optText(it).trim() }.filter { it.isNotEmpty() }
 
     private fun areas(geojson: String): List<AlertPolygon> =
         GeoAreas.fromGeometry(runCatching { JSONObject(geojson) }.getOrNull())
@@ -231,7 +232,7 @@ object GeoAreas {
     fun fromGeometry(g: JSONObject?): List<AlertPolygon> {
         if (g == null) return emptyList()
         val c = g.optJSONArray("coordinates") ?: return emptyList()
-        return when (g.optString("type")) {
+        return when (g.optText("type")) {
             "Polygon" -> listOfNotNull(poligono(c))
             "MultiPolygon" -> (0 until c.length()).mapNotNull { c.optJSONArray(it)?.let(::poligono) }
             else -> emptyList()
@@ -266,20 +267,20 @@ object NwsAlerts : AlertSource {
 
     private fun aviso(f: JSONObject): OfficialAlert? {
         val p = f.getJSONObject("properties")
-        if (p.optString("status") != "Actual" || p.optString("messageType") == "Cancel") return null
-        val inicio = hora(txt(p, "onset").ifEmpty { txt(p, "effective") }) ?: return null
+        if (p.optText("status") != "Actual" || p.optText("messageType") == "Cancel") return null
+        val inicio = hora(p.optText("onset").ifEmpty { p.optText("effective") }) ?: return null
         // `ends` null: o perigo não tem fim marcado. Vale `expires` (a validade desta mensagem) para o aviso sair da lista
         // se a NWS parar de renovar, mas o cartão diz "até novo aviso" ([OfficialAlert.endKnown]).
-        val fimDoPerigo = hora(txt(p, "ends"))
-        val fim = fimDoPerigo ?: hora(txt(p, "expires")) ?: return null
+        val fimDoPerigo = hora(p.optText("ends"))
+        val fim = fimDoPerigo ?: hora(p.optText("expires")) ?: return null
         val areas = GeoAreas.fromGeometry(f.optJSONObject("geometry"))
         val id = p.getString("id")
         val titulo = p.getString("event").trim()
         return OfficialAlert(
-            source = name, id = id, title = titulo, level = nivel(p.optString("severity")),
+            source = name, id = id, title = titulo, level = nivel(p.optText("severity")),
             startMs = inicio, endMs = fim,
-            risks = listOf(txt(p, "description").trim()).filter { it.isNotEmpty() },
-            instructions = listOf(txt(p, "instruction").trim()).filter { it.isNotEmpty() },
+            risks = listOf(p.optText("description").trim()).filter { it.isNotEmpty() },
+            instructions = listOf(p.optText("instruction").trim()).filter { it.isNotEmpty() },
             areas = areas, preFiltered = areas.isEmpty(), endKnown = fimDoPerigo != null,
             // Sem VTEC: a 1ª mensagem (sem references) e as reedições usam a mesma forma, título|id da mensagem original.
             thread = evento(p) ?: "$titulo|${referenciaMaisVelha(p) ?: id}",
@@ -293,7 +294,7 @@ object NwsAlerts : AlertSource {
     internal fun evento(p: JSONObject): String? {
         val vtec = p.optJSONObject("parameters")?.optJSONArray("VTEC") ?: return null
         for (i in 0 until vtec.length()) {
-            val partes = vtec.optString(i).trim('/').split('.')
+            val partes = vtec.optText(i).trim('/').split('.')
             if (partes.size >= 6 && partes[0] in setOf("O", "T", "E", "X")) return partes.subList(2, 6).joinToString(".")
         }
         return null
@@ -303,15 +304,13 @@ object NwsAlerts : AlertSource {
     private fun referenciaMaisVelha(p: JSONObject): String? {
         val refs = p.optJSONArray("references") ?: return null
         return (0 until refs.length()).mapNotNull { refs.optJSONObject(it) }
-            .minByOrNull { txt(it, "sent") }?.let { txt(it, "identifier").ifEmpty { null } }
+            .minByOrNull { it.optText("sent") }?.let { it.optText("identifier").ifEmpty { null } }
     }
 
     /** O ponto da casa para a NWS com 2 casas (~1 km), como a build da Play: ela já acha a zona do aviso assim. */
     fun url(lat: Double, lon: Double): String =
         "https://api.weather.gov/alerts/active?point=${"%.2f".format(java.util.Locale.US, lat)},${"%.2f".format(java.util.Locale.US, lon)}"
 
-    /** `"ends": null` na NWS é comum; o org.json do Android devolve o TEXTO "null" em optString, então confere antes. */
-    private fun txt(o: JSONObject, k: String) = if (o.isNull(k)) "" else o.optString(k, "")
 
     internal fun nivel(s: String) = when (s) {
         "Extreme" -> AlertLevel.EXTREME

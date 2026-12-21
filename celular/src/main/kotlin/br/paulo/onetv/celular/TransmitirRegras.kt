@@ -1,5 +1,6 @@
 package br.paulo.onetv.celular
 
+import br.paulo.tvlauncher.optText
 import java.net.URLEncoder
 import org.json.JSONObject
 
@@ -22,10 +23,10 @@ object TransmitirRegras {
         val saida = ArrayList<Aparelho>()
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val id = o.optString("id", "")
-            val nome = o.optString("nome", "").trim()
+            val id = o.optText("id", "")
+            val nome = o.optText("nome", "").trim()
             if (id.isEmpty() || nome.isEmpty()) continue
-            saida.add(Aparelho(id, nome, o.optString("modelo", "").takeIf { it.isNotEmpty() && it != "null" }))
+            saida.add(Aparelho(id, nome, o.optText("modelo", "").takeIf { it.isNotEmpty() && it != "null" }))
         }
         return saida.sortedBy { it.nome.lowercase() }
     }
@@ -59,9 +60,9 @@ object TransmitirRegras {
      */
     fun estado(resposta: JSONObject?): Estado {
         if (resposta == null) return Estado(Situacao.DESCONHECIDA, null)
-        val destino = resposta.optString("destino", "").takeIf { it.isNotEmpty() && it != "null" }
+        val destino = resposta.optText("destino", "").takeIf { it.isNotEmpty() && it != "null" }
         val transmitindo = if (resposta.isNull("transmitindo")) null else resposta.optBoolean("transmitindo")
-        val s = when (resposta.optString("situacao", "")) {
+        val s = when (resposta.optText("situacao", "")) {
             "desconhecido" -> Situacao.DESCONHECIDA
             "enviando" -> Situacao.ENVIANDO
             "tocando" -> Situacao.TOCANDO

@@ -171,9 +171,9 @@ class OuvirServico : Service() {
         companion object {
             fun deJson(t: String?): EpisodioTocando? = runCatching {
                 val o = org.json.JSONObject(t ?: return null)
-                val ep = Podcasts.feedDeJson(o.optString("f"))?.episodios?.firstOrNull() ?: return null
-                val feed = o.optString("feed").takeIf { PodcastFeed.urlValida(it) } ?: return null
-                EpisodioTocando(feed, o.optString("podcast"), o.optString("capa"), ep)
+                val ep = Podcasts.feedDeJson(o.optText("f"))?.episodios?.firstOrNull() ?: return null
+                val feed = o.optText("feed").takeIf { PodcastFeed.urlValida(it) } ?: return null
+                EpisodioTocando(feed, o.optText("podcast"), o.optText("capa"), ep)
             }.getOrNull()
         }
     }

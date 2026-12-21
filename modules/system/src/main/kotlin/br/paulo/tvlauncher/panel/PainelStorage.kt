@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.backup.StorageMode
 import br.paulo.tvlauncher.backup.StorageModeRules
 import br.paulo.tvlauncher.home.AppStorage
 import br.paulo.tvlauncher.home.AppStorageRules
+import br.paulo.tvlauncher.optText
 import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
@@ -94,7 +95,7 @@ object PainelStorage {
             get && rota == "" -> ok(estado(app))
             post && rota == "/app" -> {
                 if (!elevada) return pin()
-                val pacote = corpo?.optString("pacote").orEmpty()
+                val pacote = corpo?.optText("pacote").orEmpty()
                 val externo = corpo?.optBoolean("externo") == true
                 val pode = AppStorage.destino(app, pacote)
                 val esperado = if (externo) AppStorageRules.Destino.EXTERNO else AppStorageRules.Destino.DISPOSITIVO
@@ -106,8 +107,8 @@ object PainelStorage {
             }
             post && rota == "/formatar" -> {
                 if (!elevada) return pin()
-                val disco = corpo?.optString("disco").orEmpty()
-                val modo = runCatching { StorageModeRules.Modo.valueOf(corpo?.optString("modo").orEmpty()) }.getOrNull()
+                val disco = corpo?.optText("disco").orEmpty()
+                val modo = runCatching { StorageModeRules.Modo.valueOf(corpo?.optText("modo").orEmpty()) }.getOrNull()
                     ?: return erro(422, "modo inválido", "INVALIDO")
                 val comum = corpo?.optInt("comum", 50) ?: 50
                 if (StorageModeRules.comandoParticao(disco, modo, comum) == null) return erro(422, "pedido inválido", "INVALIDO")
@@ -124,7 +125,7 @@ object PainelStorage {
                 }
             }
             post && rota == "/medir" -> {
-                val disco = corpo?.optString("disco").orEmpty()
+                val disco = corpo?.optText("disco").orEmpty()
                 if (StorageModeRules.comandoParticao(disco, StorageModeRules.Modo.COMUM, 100) == null) {
                     return erro(422, "disco inválido", "INVALIDO")
                 }
@@ -135,7 +136,7 @@ object PainelStorage {
                 }
             }
             post && rota == "/inspecionar" -> {
-                val disco = corpo?.optString("disco").orEmpty()
+                val disco = corpo?.optText("disco").orEmpty()
                 if (StorageModeRules.comandoParticao(disco, StorageModeRules.Modo.COMUM, 100) == null) {
                     return erro(422, "disco inválido", "INVALIDO")
                 }
@@ -162,8 +163,8 @@ object PainelStorage {
             }
             post && rota == "/copiar" -> {
                 if (!elevada) return pin()
-                val disco = corpo?.optString("disco").orEmpty()
-                val contaId = corpo?.optString("contaId").orEmpty()
+                val disco = corpo?.optText("disco").orEmpty()
+                val contaId = corpo?.optText("contaId").orEmpty()
                 if (StorageModeRules.comandoParticao(disco, StorageModeRules.Modo.COMUM, 100) == null) {
                     return erro(422, "disco inválido", "INVALIDO")
                 }
@@ -178,7 +179,7 @@ object PainelStorage {
             }
             post && rota == "/compartilhado" -> {
                 if (!elevada) return pin()
-                val uuid = corpo?.optString("uuid", "").orEmpty().trim().takeIf { it.isNotEmpty() && it != "null" }
+                val uuid = corpo?.optText("uuid", "").orEmpty().trim().takeIf { it.isNotEmpty() && it != "null" }
                 if (uuid != null && !StorageModeRules.uuidSeguro(uuid)) {
                     return erro(422, "volume adotado não encontrado", "INVALIDO")
                 }

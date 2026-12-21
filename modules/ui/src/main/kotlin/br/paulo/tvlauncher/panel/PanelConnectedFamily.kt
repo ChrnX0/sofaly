@@ -7,6 +7,7 @@ import br.paulo.tvlauncher.family.FamiliaConectada
 import br.paulo.tvlauncher.family.RecadoVideo
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.EntreTvs
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.settings.Planos
 import org.json.JSONArray
@@ -104,7 +105,7 @@ object PanelConnectedFamily {
 
     fun playVideo(app: Context, body: JSONObject?, ip: String): Pair<Int, JSONObject> {
         val o = body ?: return err(400, "JSON inválido")
-        val file = o.optString("file").trim()
+        val file = o.optText("file").trim()
         if (!RecadoVideo.Regras.nomeValido(file) || RecadoVideo.lista(app).none { it.arquivo == file }) {
             return err(404, "vídeo não encontrado")
         }
@@ -120,7 +121,7 @@ object PanelConnectedFamily {
     fun deleteVideo(app: Context, body: JSONObject?, elevated: Boolean, ip: String): Pair<Int, JSONObject> {
         if (!elevated) return pin()
         val o = body ?: return err(400, "JSON inválido")
-        val file = o.optString("file").trim()
+        val file = o.optText("file").trim()
         if (!RecadoVideo.Regras.nomeValido(file) || RecadoVideo.lista(app).none { it.arquivo == file }) {
             return err(404, "vídeo não encontrado")
         }

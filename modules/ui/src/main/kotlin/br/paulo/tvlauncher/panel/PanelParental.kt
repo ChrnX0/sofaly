@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.family.CategoriasInfantis
 import br.paulo.tvlauncher.family.ControleParental
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
@@ -80,8 +81,8 @@ internal fun PainelWeb.parentalCanais(req: Requisicao): Resposta {
 internal fun PainelWeb.parentalAlternar(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val tipo = o.optString("tipo")
-    val valor = o.optString("valor")
+    val tipo = o.optText("tipo")
+    val valor = o.optText("valor")
     if (valor.isEmpty() || valor.length > 2000) return erro(400, "valor inválido")
     val antes = PlayerArmazem.parental(app)
     val depois = when (tipo) {

@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -36,11 +37,11 @@ object AppFolders {
             // salvava a lista vazia por cima.
             (0 until a.length()).mapNotNull { i ->
                 val o = a.optJSONObject(i) ?: return@mapNotNull null
-                val id = o.optString("id"); val name = o.optString("name").trim()
+                val id = o.optText("id"); val name = o.optText("name").trim()
                 if (id.isEmpty() || name.isEmpty()) return@mapNotNull null
                 val apps = o.optJSONArray("apps")
-                Folder(id, name, if (apps == null) emptyList() else (0 until apps.length()).mapNotNull { apps.optString(it).takeIf { p -> p.isNotEmpty() } }.distinct(),
-                    o.optString("pinned").takeIf { it.isNotEmpty() })
+                Folder(id, name, if (apps == null) emptyList() else (0 until apps.length()).mapNotNull { apps.optText(it).takeIf { p -> p.isNotEmpty() } }.distinct(),
+                    o.optText("pinned").takeIf { it.isNotEmpty() })
             }.also { br.paulo.tvlauncher.observer.StoreSkips.skipped("app_folders", a.length() - it.size) }   // lição da Sofy
                 .distinctBy { it.id }
         }.getOrDefault(emptyList())

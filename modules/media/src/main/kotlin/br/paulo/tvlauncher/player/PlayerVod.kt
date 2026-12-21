@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.JsonEmFluxo
 import br.paulo.tvlauncher.TrailerLink
+import br.paulo.tvlauncher.optText
 import java.net.URLEncoder
 import org.json.JSONArray
 import org.json.JSONObject
@@ -85,7 +86,6 @@ object Vod {
      * devolve o TEXTO "null" para `"campo": null`. Aqui o null é tratado na origem (isNull), então um filme que de
      * fato se chama "null" continua valendo (igual a [Xtream]).
      */
-    private fun texto(o: JSONObject, campo: String): String = if (o.isNull(campo)) "" else o.optString(campo, "").trim()
 
     fun urlFilme(conta: Xtream.Conta, f: Filme): String =
         "${conta.servidor}/movie/${cod(conta.usuario)}/${cod(conta.senha)}/${cod(f.id)}.${extensaoSegura(f.extensao)}"
@@ -189,16 +189,16 @@ object Vod {
         for (o in itens) {
             if (saida.size >= MAX_FILMES) break
             val id = o.opt("stream_id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: continue
-            val nome = texto(o, "name")
+            val nome = o.optText("name").trim()
             if (nome.isEmpty()) continue
-            val capa = texto(o, "stream_icon")
+            val capa = o.optText("stream_icon").trim()
             saida += Filme(
                 id = id, fonteId = fonteId, nome = nome,
                 grupo = PlayerFiltro.grupoDoServidor(grupos[o.opt("category_id")?.toString()].orEmpty(), o.opt("is_adult")),
                 capa = if (M3u.urlAceita(capa)) capa else "",
                 nota = notaDaLista(numero(o, "rating")),
                 ano = anoDoNome(nome) ?: numero(o, "year")?.toInt()?.takeIf { it in 1900..2100 },
-                extensao = extensaoSegura(texto(o, "container_extension")),
+                extensao = extensaoSegura(o.optText("container_extension").trim()),
                 adicionado = numero(o, "added")?.toLong() ?: 0,
                 tmdb = InfoExterna.tmdbDoXtream(o),
             )
@@ -422,10 +422,10 @@ object Vod {
     }
 
     private fun filmeDoCache(o: JSONObject, fonteId: String, unico: (String) -> String): Filme? {
-        val id = o.optString("i").ifEmpty { return null }
-        return Filme(id, fonteId, o.optString("n"), unico(o.optString("g")), o.optString("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
+        val id = o.optText("i").ifEmpty { return null }
+        return Filme(id, fonteId, o.optText("n"), unico(o.optText("g")), o.optText("c").takeIf { M3u.urlAceita(it) }.orEmpty(),
             o.optDouble("r", 0.0).toFloat().takeIf { it > 0f }, o.optInt("a").takeIf { it > 0 },
-            unico(extensaoSegura(o.optString("e"))), o.optLong("d"), o.optInt("t").takeIf { it > 0 })
+            unico(extensaoSegura(o.optText("e"))), o.optLong("d"), o.optInt("t").takeIf { it > 0 })
     }
 
     /** O mesmo vale para o texto e para o arquivo; o arquivo é lido sem montar a árvore JSON inteira. */

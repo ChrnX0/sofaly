@@ -23,6 +23,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import br.paulo.tvlauncher.optText
 
 /**
  * O painel da TV dentro do app (WebView). Só três coisas próprias:
@@ -111,8 +112,8 @@ class PainelActivity : Activity() {
             val r = ApiTv.estado(tv)
             if (r.codigo == 200 && r.json?.optBoolean("logado") == false) ApiTv.reentrar(tv)
             // Caça 27/11: logado, a TV diz o próprio nome ("aparelho"); a lista deixa de mostrar "TV".
-            if (r.codigo == 200) r.json?.optString("aparelho")?.let { Tvs.renomear(applicationContext, tv, it) }
-            if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optString("visual"))   // tema da TV (28/11/2026)
+            if (r.codigo == 200) r.json?.optText("aparelho")?.let { Tvs.renomear(applicationContext, tv, it) }
+            if (r.codigo == 200) Visual.guardarLook(applicationContext, r.json?.optText("visual"))   // tema da TV (28/11/2026)
             runOnUiThread { if (!isDestroyed) web.loadUrl(endereco) }
         } else web.loadUrl(endereco)
     }

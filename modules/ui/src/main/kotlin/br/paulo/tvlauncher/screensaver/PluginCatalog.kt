@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.player.LojaCurada
 import org.json.JSONObject
@@ -49,17 +50,17 @@ object PluginCatalog {
         val out = ArrayList<Entrada>()
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
-            val id = o.optString("id").trim()
+            val id = o.optText("id").trim()
             if (!ID.matches(id) || out.any { it.id == id }) continue
             val embutida = LISTA.firstOrNull { it.id == id }
             if (embutida != null) { out += embutida; continue }
-            val tipo = when (o.optString("type")) { "wallpaper" -> Tipo.FUNDO; "icons" -> Tipo.ICONES; else -> continue }
-            val nome = o.optString("name").filter { !it.isISOControl() }.trim()
+            val tipo = when (o.optText("type")) { "wallpaper" -> Tipo.FUNDO; "icons" -> Tipo.ICONES; else -> continue }
+            val nome = o.optText("name").filter { !it.isISOControl() }.trim()
             if (nome.isEmpty() || nome.length > 40 || nome.contains("projectivy", ignoreCase = true)) continue
-            val play = o.optString("play").trim().takeIf { PACOTE.matches(it) && it.length <= 150 } ?: continue
-            val pacote = o.optString("package").trim().ifEmpty { play }.takeIf { PACOTE.matches(it) && it.length <= 150 } ?: continue
+            val play = o.optText("play").trim().takeIf { PACOTE.matches(it) && it.length <= 150 } ?: continue
+            val pacote = o.optText("package").trim().ifEmpty { play }.takeIf { PACOTE.matches(it) && it.length <= 150 } ?: continue
             val d = o.optJSONObject("description")
-            val texto = (d?.optString(idioma).orEmpty().ifEmpty { d?.optString("en").orEmpty() })
+            val texto = (d?.optText(idioma).orEmpty().ifEmpty { d?.optText("en").orEmpty() })
                 .filter { !it.isISOControl() }.trim().take(120)
             out += Entrada(id, tipo, nome, 0, pacote, play, texto = texto)
             if (out.size >= MAX) break
@@ -73,7 +74,7 @@ object PluginCatalog {
      */
     fun bloqueados(text: String?): Set<String>? = runCatching {
         val a = JSONObject(text ?: return null).optJSONArray("blocked") ?: return null
-        (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optString("package")?.trim()?.takeIf { p -> PACOTE.matches(p) && p.length <= 150 } }
+        (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optText("package")?.trim()?.takeIf { p -> PACOTE.matches(p) && p.length <= 150 } }
             .take(200).toSet()
     }.getOrNull()
 

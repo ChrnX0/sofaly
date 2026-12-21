@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.player
 import android.content.Context
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.family.ModoVisita
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.ServicosFilmes.Servico
 import br.paulo.tvlauncher.player.ServicosSync.Indice
 import br.paulo.tvlauncher.player.ServicosSync.Mudou
@@ -63,7 +64,7 @@ internal fun ServicosSync.simkl(ctx: Context, tipo: Tipo, catalogo: List<Titulo>
         r.second.forEach { (item, q) -> bib = SincronizarFilmes.simklMarcar(bib, item, "completed", q) }
     }
     if (o.continuar) {
-        val bruto = lerEstado(ctx).optString("pausas_${s.id}")
+        val bruto = lerEstado(ctx).optText("pausas_${s.id}")
         val pausas = SincronizarFilmes.simklLerPausas(bruto).filter { it.item.tipo == tipo }
         mp = aplicarPausas(ctx, s, tipo, ind, pausas) || mp
     }

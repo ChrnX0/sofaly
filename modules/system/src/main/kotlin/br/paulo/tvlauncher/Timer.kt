@@ -74,7 +74,7 @@ object TimerRegras {
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val fim = o.optLong("fim", 0)
-            if (fim <= 0) null else Item(o.optLong("id", fim), o.optLong("inicio", fim), fim, o.optString("nome", "").take(40))
+            if (fim <= 0) null else Item(o.optLong("id", fim), o.optLong("inicio", fim), fim, o.optText("nome", "").take(40))
         }
     } catch (e: Exception) { emptyList() }
 

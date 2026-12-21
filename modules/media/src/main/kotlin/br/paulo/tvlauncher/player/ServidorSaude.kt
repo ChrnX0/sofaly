@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import java.io.File
 import java.io.InterruptedIOException
 import java.net.SocketException
@@ -64,7 +65,7 @@ object ServidorSaude {
         val o = JSONObject(f.readText())
         o.keys().asSequence().mapNotNull { id ->
             val e = o.optJSONObject(id) ?: return@mapNotNull null
-            val causa = runCatching { Causa.valueOf(e.optString("causa")) }.getOrNull() ?: return@mapNotNull null
+            val causa = runCatching { Causa.valueOf(e.optText("causa")) }.getOrNull() ?: return@mapNotNull null
             id to Estado(e.optLong("desde"), e.optInt("falhas"), causa)
         }.toMap()
     }.getOrDefault(emptyMap())
