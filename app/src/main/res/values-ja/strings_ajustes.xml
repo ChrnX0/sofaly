@@ -2,8 +2,6 @@
 <!-- Tradução (ja) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">その他のオプション</string>
-    <string name="qrd_fotos">スマートフォンからスクリーンセーバーの写真</string>
-    <string name="qrd_fotos_det">コードを表示: スマートフォンでパネルの写真ページが直接開きます</string>
     <string name="cfg_no_celular_det">コードを表示: スマートフォンでパネルのこの画面が直接開きます</string>
     <string name="qrd_mural">スマートフォンから家族ボード</string>
     <string name="qrd_mural_det">買い物リストと貼ったメモ</string>

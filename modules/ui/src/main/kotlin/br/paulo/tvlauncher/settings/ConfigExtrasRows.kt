@@ -1,6 +1,8 @@
 package br.paulo.tvlauncher.settings
 
+import android.content.Intent
 import android.widget.LinearLayout
+import br.paulo.tvlauncher.AppsEscolhaActivity
 import br.paulo.tvlauncher.CaixaTv
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.LinhaCfg
@@ -8,6 +10,8 @@ import br.paulo.tvlauncher.EntradasTv
 import br.paulo.tvlauncher.TvOwner
 import br.paulo.tvlauncher.family.PinTv
 import br.paulo.tvlauncher.network.CasaHA
+import br.paulo.tvlauncher.network.Presenca
+import br.paulo.tvlauncher.panel.DestinoPainel
 import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.resources.R
 
@@ -60,7 +64,20 @@ internal fun ConfigLauncherActivity.extrasDaAba(c: LinearLayout, aba: ExtrasAbas
         c.addView(l, lp())
         // Watts e tarifa logo abaixo da Retrospectiva da semana, que transforma as horas em kWh (caça 03/12/2026).
         if (k == Extras.Chave.RETROSPECTIVA) linhasEnergia(c)
+        // O que cada chave usa fica logo abaixo dela (21/12/2026): antes a chave ligava aqui e a escolha só existia no painel.
+        if (k == Extras.Chave.MODO_SIMPLES) c.addView(linhaCelular(getString(R.string.tvr_simples), getString(R.string.tvr_simples_sub), DestinoPainel.APPS_ESCOLHA) {
+            startActivity(Intent(this, AppsEscolhaActivity::class.java).putExtra(AppsEscolhaActivity.EXTRA_MODO, AppsEscolhaActivity.MODO_SIMPLES))
+        }, lp())
+        if (k == Extras.Chave.PRESENCA) linhaPresenca(c)
     }
+}
+
+/** Os celulares que contam para a Presença, com quantos já foram escolhidos (PresenceOnTv.kt). */
+private fun ConfigLauncherActivity.linhaPresenca(c: LinearLayout) {
+    fun quantos() = "${Presenca.escolhidos(this).size + Presenca.entidades(this).size + Presenca.ips(this).size}"
+    lateinit var l: LinhaCfg
+    l = linha(getString(R.string.tvr_presenca), "", valor = quantos()) { presencaNaTv { l.valor(quantos()) } }
+    c.addView(l, lp())
 }
 
 /** As 3 chaves de [br.paulo.tvlauncher.network.HouseAlerts]: todas dependem de um sensor do Home Assistant. */

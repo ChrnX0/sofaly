@@ -4,8 +4,6 @@
     <!-- Ideia 46: Extras dentro das abas -->
     <string name="cfg_extras_secao">Mai multe opțiuni</string>
     <!-- Ideia 43: QR that opens the right page of the web panel -->
-    <string name="qrd_fotos">Fotografii pentru economizor de ecran de pe telefon</string>
-    <string name="qrd_fotos_det">Arată un cod: telefonul deschide panoul direct pe pagina de fotografii</string>
     <string name="cfg_no_celular_det">Arată un cod: telefonul deschide panoul direct pe acest ecran</string>
     <string name="qrd_mural">Panoul familiei de pe telefon</string>
     <string name="qrd_mural_det">Lista de cumpărături și notițe fixate</string>

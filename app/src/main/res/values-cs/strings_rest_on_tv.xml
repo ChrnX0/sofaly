@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">Aplikace Snadné obrazovky</string>
+    <string name="tvr_simples_sub">Až 6 velkých karet. Když nevyberete žádnou, použijí se nejpoužívanější.</string>
+    <string name="tvr_cartao">karta %1$d</string>
+    <string name="tvr_roteador">Telefony, které vidí router UniFi</string>
+    <string name="tvr_ha">Osoby v Home Assistantu</string>
+    <string name="tvr_presenca">Telefony, podle kterých je někdo doma</string>
+    <string name="tvr_sem_resposta">%1$s neodpovídá nebo v něm není nikdo zaregistrovaný. Zkontrolujte to v Nastavení.</string>
+    <string name="tvr_pc_roteador">Vybrat ze seznamu routeru</string>
+    <string name="tvr_loja">Vybraný obchod</string>
+    <string name="tvr_somar">Přidat repozitář</string>
+    <string name="tvr_somar_dica">vlastník/název nebo odkaz GitHub</string>
+    <string name="tvr_somar_det">Jakýkoli projekt, který publikuje aplikaci na GitHub Releases. Televize si vybere vhodný soubor.</string>
+    <string name="tvr_mac">MAC adresa PC (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP počítače (volitelné, pro Hrát na PC)</string>
+    <string name="tvr_mac_invalido">Neplatná MAC (např. AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">Neplatná IP (např. 192.168.1.10)</string>
+    <string name="tvr_ips">IP adresy telefonů</string>
+    <string name="tvr_acordar">Probudit počítač</string>
+    <string name="tvr_tirar">Odebrat</string>
+    <string name="tvr_loja_sobre">Aplikace s otevřeným kódem stažené z oficiálního GitHubu každého projektu. Při 1. instalaci si TV zapamatuje, kdo ji podepsal; poté přijme jen stejný podpis.</string>
+</resources>

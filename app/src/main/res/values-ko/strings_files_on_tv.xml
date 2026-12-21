@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">화면 보호기 사진</string>
+    <string name="tvf_videos">화면보호기 동영상</string>
+    <string name="tvf_foto_perfil">프로필 사진</string>
+    <string name="tvf_escolher">사진 선택</string>
+    <string name="tvf_foto_tirada">사진을 삭제했습니다: 원에 다시 이니셜이 표시됩니다.</string>
+    <string name="tvf_foto_ok">사진을 변경했습니다. 홈 화면이 다시 열리면 TV에 표시됩니다.</string>
+    <string name="tvf_mais">더 보기</string>
+    <string name="tvf_opml_importar">목록 가져오기(OPML)</string>
+    <string name="tvf_opml_exportar">목록 내보내기(OPML)</string>
+    <string name="tvf_opml_grande">목록이 너무 큽니다.</string>
+    <string name="tvf_acessos">다른 사람의 접근</string>
+    <string name="tvf_celulares">접근 가능한 휴대폰</string>
+    <string name="tvf_sem_celular">접근 가능한 휴대폰이 없습니다.</string>
+    <string name="tvf_uso">마지막 사용</string>
+    <string name="tvf_de_fora">집 밖에서 TV를 조작</string>
+    <string name="tvf_convite_familia">가족 초대</string>
+    <string name="tvf_convite_dia">하루 초대(방문)</string>
+    <string name="tvf_familia">가족</string>
+    <string name="tvf_visita">하루 방문</string>
+    <string name="tvf_familia_det">링크를 연 사람은 취소할 때까지 리모컨을 쓰고, 앱을 열고, 메시지와 사진을 보냅니다.</string>
+    <string name="tvf_visita_det">링크를 연 사람은 내일 이 시간까지 리모컨을 쓰고 앱을 엽니다.</string>
+    <string name="tvf_criar">초대를 만들까요?</string>
+    <string name="tvf_revogar">취소</string>
+    <string name="tvf_revogar_convite">초대를 취소할까요?</string>
+    <string name="tvf_revogar_convite_det">초대로 들어온 사람은 지금 패널에서 나갑니다.</string>
+    <string name="tvf_revogar_celular">이 휴대폰의 접근을 취소할까요?</string>
+    <string name="tvf_revogar_celular_det">패널에서 나가며 TV의 QR 코드를 스캔해야만 돌아옵니다.</string>
+    <string name="tvf_vence">초대 만료 %1$s</string>
+    <string name="tvf_criado">초대 생성 %1$s</string>
+    <string name="tvf_todos">모두 추가 (%1$d)</string>
+    <string name="tvf_contagem">추가됨: %2$d개 중 %1$d개</string>
+    <string name="tvf_fora">제외됨: 파일이 너무 크거나 형식이 다르거나 TV에 공간이 없습니다.</string>
+    <string name="tvf_de_onde">TV 저장소, USB 드라이브 또는 네트워크 폴더에서 선택</string>
+    <string name="tvf_acessos_det">접근 가능한 휴대폰 · 가족 초대</string>
+</resources>

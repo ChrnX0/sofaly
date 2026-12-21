@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Foton för skärmsläckaren</string>
+    <string name="tvf_videos">Skärmsläckarens videor</string>
+    <string name="tvf_foto_perfil">Profilbild</string>
+    <string name="tvf_escolher">Välj foto</string>
+    <string name="tvf_foto_tirada">Fotot borttaget: cirkeln visar initialen igen.</string>
+    <string name="tvf_foto_ok">Fotot ändrat. Det visas på tv:n när startskärmen öppnas igen.</string>
+    <string name="tvf_mais">Visa mer</string>
+    <string name="tvf_opml_importar">Importera lista (OPML)</string>
+    <string name="tvf_opml_exportar">Exportera lista (OPML)</string>
+    <string name="tvf_opml_grande">Listan är för stor.</string>
+    <string name="tvf_acessos">Åtkomst för andra</string>
+    <string name="tvf_celulares">Telefoner med åtkomst</string>
+    <string name="tvf_sem_celular">Inga telefoner med åtkomst.</string>
+    <string name="tvf_uso">Senast använd</string>
+    <string name="tvf_de_fora">Styr tv:n utanför hemmet</string>
+    <string name="tvf_convite_familia">Inbjudan för familjen</string>
+    <string name="tvf_convite_dia">Endagsinbjudan (besök)</string>
+    <string name="tvf_familia">Familj</string>
+    <string name="tvf_visita">Endagsbesök</string>
+    <string name="tvf_familia_det">Den som öppnar länken använder fjärrkontrollen, öppnar appar och skickar meddelanden och foton, tills du återkallar den.</string>
+    <string name="tvf_visita_det">Den som öppnar länken använder fjärrkontrollen och öppnar appar till den här tiden i morgon.</string>
+    <string name="tvf_criar">Skapa inbjudan?</string>
+    <string name="tvf_revogar">Återkalla</string>
+    <string name="tvf_revogar_convite">Återkalla inbjudan?</string>
+    <string name="tvf_revogar_convite_det">Den som kom in via inbjudan lämnar panelen nu.</string>
+    <string name="tvf_revogar_celular">Återkalla telefonens åtkomst?</string>
+    <string name="tvf_revogar_celular_det">Den lämnar panelen och kommer bara tillbaka genom att skanna tv:ns QR-kod.</string>
+    <string name="tvf_vence">Inbjudan går ut %1$s</string>
+    <string name="tvf_criado">Inbjudan skapad %1$s</string>
+    <string name="tvf_todos">Lägg till alla (%1$d)</string>
+    <string name="tvf_contagem">Tillagda: %1$d av %2$d</string>
+    <string name="tvf_fora">Uteslutet: filen är för stor, i ett annat format eller så saknas utrymme på tv:n.</string>
+    <string name="tvf_de_onde">Välj från tv:ns minne, ett USB-minne eller en nätverksmapp</string>
+    <string name="tvf_acessos_det">Telefoner med åtkomst · Inbjudan för familjen</string>
+</resources>

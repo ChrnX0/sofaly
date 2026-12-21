@@ -2,8 +2,6 @@
 <!-- Tradução (it) de values/strings_ajustes.xml. Gerado a partir do inglês; os nomes seguem iguais. -->
 <resources>
     <string name="cfg_extras_secao">Altre opzioni</string>
-    <string name="qrd_fotos">Foto del salvaschermo dal telefono</string>
-    <string name="qrd_fotos_det">Mostra un codice: il telefono apre il pannello direttamente sulla pagina delle foto</string>
     <string name="cfg_no_celular_det">Mostra un codice: il telefono apre il pannello direttamente su questa schermata</string>
     <string name="qrd_mural">Bacheca di famiglia dal telefono</string>
     <string name="qrd_mural_det">Lista della spesa e note appese</string>

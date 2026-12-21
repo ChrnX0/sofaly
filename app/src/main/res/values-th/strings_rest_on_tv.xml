@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">แอปของหน้าจอแบบง่าย</string>
+    <string name="tvr_simples_sub">การ์ดใหญ่สูงสุด 6 ใบ ถ้าไม่เลือก จะใช้แอปที่ใช้บ่อยที่สุด</string>
+    <string name="tvr_cartao">การ์ด %1$d</string>
+    <string name="tvr_roteador">โทรศัพท์ที่เราเตอร์ UniFi เห็น</string>
+    <string name="tvr_ha">บุคคลใน Home Assistant</string>
+    <string name="tvr_presenca">โทรศัพท์ที่นับว่ามีคนอยู่บ้าน</string>
+    <string name="tvr_sem_resposta">%1$s ไม่ตอบหรือยังไม่มีใครลงทะเบียน ตรวจสอบได้ในการตั้งค่า</string>
+    <string name="tvr_pc_roteador">เลือกจากรายการของเราเตอร์</string>
+    <string name="tvr_loja">ร้านค้าคัดสรร</string>
+    <string name="tvr_somar">เพิ่มที่เก็บ</string>
+    <string name="tvr_somar_dica">เจ้าของ/ชื่อ หรือลิงก์ GitHub</string>
+    <string name="tvr_somar_det">โปรเจกต์ใดก็ตามที่เผยแพร่แอปบน GitHub Releases ทีวีจะเลือกไฟล์ที่เหมาะกับตัวเอง</string>
+    <string name="tvr_mac">MAC ของคอมพิวเตอร์ (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP ของคอมพิวเตอร์ (ไม่บังคับ สำหรับเล่นบน PC)</string>
+    <string name="tvr_mac_invalido">MAC ไม่ถูกต้อง (เช่น AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">IP ไม่ถูกต้อง (เช่น 192.168.1.10)</string>
+    <string name="tvr_ips">IP ของโทรศัพท์</string>
+    <string name="tvr_acordar">ปลุกคอมพิวเตอร์</string>
+    <string name="tvr_tirar">ลบ</string>
+    <string name="tvr_loja_sobre">แอปโอเพนซอร์ส ดาวน์โหลดจาก GitHub ทางการของแต่ละโปรเจกต์ ในการติดตั้งครั้งแรก ทีวีจะจำว่าใครเป็นผู้ลงนาม หลังจากนั้นจะรับเฉพาะลายเซ็นเดียวกัน</string>
+</resources>

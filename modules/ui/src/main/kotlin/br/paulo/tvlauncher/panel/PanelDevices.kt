@@ -56,9 +56,12 @@ internal fun PainelWeb.entrarComAparelho(req: Requisicao, ip: String, https: Boo
     return json(200, JSONObject().put("ok", true), cookieSessao(token))
 }
 
-internal fun PainelWeb.listarAparelhos(): Resposta {
+internal fun PainelWeb.listarAparelhos(): Resposta = json(200, JSONObject().put("aparelhos", celularesComAcesso()))
+
+/** Os celulares com acesso (os daqui e os de fora de casa), para o painel e para as Configurações da TV. */
+internal fun PainelWeb.celularesComAcesso(): org.json.JSONArray {
     val fora = br.paulo.tvlauncher.relay.RelayTv.pareados(app).filterNot { it.tv }.map { AparelhosPareados.DeFora(it.id, it.nome, it.aparelho) }
-    return json(200, JSONObject().put("aparelhos", AparelhosPareados.listaDoPainel(aparelhos(), fora)))
+    return AparelhosPareados.listaDoPainel(aparelhos(), fora)
 }
 
 /** O id (em "Celulares com acesso") do celular que mandou a chave de aparelho em X-Aparelho, ou null. Não marca uso. */
@@ -74,24 +77,28 @@ internal fun PainelWeb.revogarTodosAparelhos(manter: String? = null) {
 }
 
 /** Revogar não tem volta para o celular (precisa ler o QR de novo). Pede o PIN (rota em PainelWeb). */
-internal fun PainelWeb.revogarAparelho(req: Requisicao, ip: String): Resposta {
-    val id = corpoJson(req)?.optText("id").orEmpty()
+internal fun PainelWeb.revogarAparelho(req: Requisicao, ip: String): Resposta =
+    if (revogarAcesso(corpoJson(req)?.optText("id").orEmpty(), ip)) json(200, JSONObject().put("ok", true))
+    else erro(404, "esse aparelho já não tem acesso")
+
+/** Tira o acesso do celular [id] (painel e TV). False = ele já não tinha. */
+internal fun PainelWeb.revogarAcesso(id: String, ip: String): Boolean {
     // Celular só de fora de casa (linha "relay:<id>"): sai da lista do relay; as teclas dele param de valer na hora.
     if (id.startsWith(AparelhosPareados.PREFIXO_RELAY)) {
         val rid = id.removePrefix(AparelhosPareados.PREFIXO_RELAY)
         val nome = br.paulo.tvlauncher.relay.RelayTv.pareados(app).firstOrNull { it.id == rid && !it.tv }?.nome
-        if (nome == null || !br.paulo.tvlauncher.relay.RelayTv.esquecer(app, rid)) return erro(404, "esse aparelho já não tem acesso")
+        if (nome == null || !br.paulo.tvlauncher.relay.RelayTv.esquecer(app, rid)) return false
         PainelArmazem.registrar(app, ip, "acesso de fora de casa revogado: $nome", "ok")
-        return json(200, JSONObject().put("ok", true))
+        return true
     }
     val nome = synchronized(travaAparelhos) {
         val lista = aparelhos()
-        val a = lista.firstOrNull { it.id == id } ?: return erro(404, "esse aparelho já não tem acesso")
+        val a = lista.firstOrNull { it.id == id } ?: return false
         guardarAparelhos(AparelhosPareados.revogar(lista, id))
         a.nome
     }
     sessoes.encerrarAparelho(id)
     br.paulo.tvlauncher.relay.RelayTv.esquecerDoAparelho(app, id)   // o mesmo celular também perde o acesso de fora
     PainelArmazem.registrar(app, ip, "acesso revogado: $nome", "ok")
-    return json(200, JSONObject().put("ok", true))
+    return true
 }

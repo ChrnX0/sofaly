@@ -73,6 +73,12 @@ object FotosRede {
         java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "fotos-rede-origem").apply { isDaemon = true } }
     }
 
+    /**
+     * Só para testes: espera as escolhas na fila chegarem ao disco. A fila e [aCaminho] são do object, que sobrevive de um
+     * teste para o outro na mesma JVM; sem esperar, o teste seguinte via a escolha do anterior como "já em uso".
+     */
+    fun awaitPendingChoice() { fila.submit {}.get(10, java.util.concurrent.TimeUnit.SECONDS) }
+
     /** Escolhe a pasta (e copia as fotos na hora, fora da tela) ou, com null, para de usar e apaga as cópias. */
     fun escolher(ctx: Context, o: Origem?) {
         val app = ctx.applicationContext

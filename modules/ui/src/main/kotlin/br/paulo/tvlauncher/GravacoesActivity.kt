@@ -58,6 +58,8 @@ class GravacoesActivity : Activity() {
     private var problemaPendrive: String? = null
     private var nomeReserva: String? = null
     private var copiasNaFila = 0
+    /** Places whose recording list could not be read this time (unreachable share, pulled drive). */
+    private var unreadPlaces: List<String> = emptyList()
 
     private class Gravada(val partes: List<String>, val inicio: Long?, val titulo: String, val bytes: Long, val destino: String, val onde: String)
 
@@ -76,6 +78,7 @@ class GravacoesActivity : Activity() {
             }
             // 20/11/2026: as gravações podem estar em vários lugares (cada uma onde a pessoa escolheu): lista todos.
             val todas = ArrayList<Gravada>()
+            val unread = ArrayList<String>()
             for (o in runCatching { GravacaoDestino.opcoes(app) }.logFailure("TvLauncher.Gravacoes", "destinos").getOrDefault(emptyList())) runCatching {
                 GravacaoDestino.abrir(app, o.id)?.takeIf { it.id == o.id }?.use { d ->
                     val itens = d.listar()
@@ -86,7 +89,7 @@ class GravacoesActivity : Activity() {
                         todas += Gravada(partes, ini, tit, partes.sumOf { tam[it] ?: 0L }, d.id, d.nome)
                     }
                 }
-            }
+            }.onFailure { unread += o.nome }.logFailure("TvLauncher.Gravacoes", "listar")
             gravadas = todas.sortedByDescending { it.inicio ?: 0L }
             val variosLugares = gravadas.map { it.destino }.distinct().size > 1
             if (!variosLugares) gravadas = gravadas.map { Gravada(it.partes, it.inicio, it.titulo, it.bytes, it.destino, "") }
@@ -100,7 +103,7 @@ class GravacoesActivity : Activity() {
             }.logFailure("TvLauncher.Gravacoes", "destino").getOrNull()
             runOnUiThread {
                 if (!isDestroyed) {
-                    uris = mapa; nomeNuvem = nuvem; copiasNaFila = naFila; problemaPendrive = problema; nomeReserva = reserva
+                    uris = mapa; unreadPlaces = unread; nomeNuvem = nuvem; copiasNaFila = naFila; problemaPendrive = problema; nomeReserva = reserva
                     montar(ag, gravadas, nomeDestino, livre)
                 }
             }
@@ -130,7 +133,9 @@ class GravacoesActivity : Activity() {
                 segurar = { confirmar(getString(R.string.grv_cancelar_pergunta, a.programa), getString(R.string.grv_cancelar_agendada)) { cancelar(a) } })
         }
         coluna.addView(Estilo.secao(this, getString(R.string.grv_gravadas)))
-        if (gravadas.isEmpty()) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA,
+        for (n in unreadPlaces) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.grv_nao_leu, n))
+            .apply { setPaddingRelative(0, Estilo.dp(this@GravacoesActivity, 8), 0, 0) })
+        if (gravadas.isEmpty() && unreadPlaces.isEmpty()) coluna.addView(Estilo.texto(this, Estilo.Papel.LEGENDA,
             getString(if (destino == null) R.string.grv_vazio_sem_destino else R.string.grv_vazio)).apply { setPaddingRelative(0, Estilo.dp(this@GravacoesActivity, 8), 0, 0) })
         for (g in gravadas) {
             val partes = if (g.partes.size > 1) " · " + getString(R.string.grv_partes, g.partes.size) else ""
@@ -182,8 +187,14 @@ class GravacoesActivity : Activity() {
     private fun apagar(g: Gravada) {
         val app = applicationContext
         Fundo.rodar("gravacoes") {
-            runCatching { GravacaoDestino.abrir(app, g.destino)?.takeIf { it.id == g.destino }?.use { d -> g.partes.forEach { d.apagar(it) } } }
-            runOnUiThread { if (!isDestroyed) carregar() }
+            val deleted = runCatching {
+                GravacaoDestino.abrir(app, g.destino)?.takeIf { it.id == g.destino }?.use { d -> g.partes.forEach { d.apagar(it) }; true } ?: false
+            }.logFailure("TvLauncher.Gravacoes", "apagar").getOrDefault(false)
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                if (!deleted) AvisoTv.rapido(this, g.titulo, getString(R.string.grv_nao_apagou), 8)
+                carregar()
+            }
         }
     }
 

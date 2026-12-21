@@ -88,4 +88,6 @@
     <string name="grv_apagar_depois_explica">Frigör USB-minnet eller mappen när molnkopian är klar</string>
     <string name="grv_sem_nuvem">Logga in på OneDrive, Dropbox eller Box under Nätverk, eller anslut Google Drive i Automatisk säkerhetskopiering.</string>
     <string name="grv_memoria_tv">Tv-lagring</string>
+    <string name="grv_nao_leu">Kunde inte läsa %1$s just nu. Inspelningarna där visas inte.</string>
+    <string name="grv_nao_apagou">Kunde inte radera. Kontrollera enheten eller nätverksmappen.</string>
 </resources>

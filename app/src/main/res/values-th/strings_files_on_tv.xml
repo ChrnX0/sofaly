@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">รูปภาพสำหรับโปรแกรมรักษาหน้าจอ</string>
+    <string name="tvf_videos">วิดีโอสกรีนเซฟเวอร์</string>
+    <string name="tvf_foto_perfil">รูปโปรไฟล์</string>
+    <string name="tvf_escolher">เลือกรูป</string>
+    <string name="tvf_foto_tirada">นำรูปออกแล้ว: วงกลมจะแสดงอักษรแรกอีกครั้ง</string>
+    <string name="tvf_foto_ok">เปลี่ยนรูปแล้ว จะแสดงบนทีวีเมื่อหน้าจอหลักเปิดอีกครั้ง</string>
+    <string name="tvf_mais">ดูเพิ่มเติม</string>
+    <string name="tvf_opml_importar">นำเข้ารายการ (OPML)</string>
+    <string name="tvf_opml_exportar">ส่งออกรายการ (OPML)</string>
+    <string name="tvf_opml_grande">รายการใหญ่เกินไป</string>
+    <string name="tvf_acessos">สิทธิ์เข้าถึงสำหรับคนอื่น</string>
+    <string name="tvf_celulares">โทรศัพท์ที่เข้าถึงได้</string>
+    <string name="tvf_sem_celular">ไม่มีโทรศัพท์ที่เข้าถึงได้</string>
+    <string name="tvf_uso">ใช้ล่าสุด</string>
+    <string name="tvf_de_fora">ควบคุมทีวีจากนอกบ้าน</string>
+    <string name="tvf_convite_familia">คำเชิญสำหรับครอบครัว</string>
+    <string name="tvf_convite_dia">คำเชิญหนึ่งวัน (แขก)</string>
+    <string name="tvf_familia">ครอบครัว</string>
+    <string name="tvf_visita">แขกหนึ่งวัน</string>
+    <string name="tvf_familia_det">ผู้ที่เปิดลิงก์จะใช้รีโมต เปิดแอป และส่งข้อความกับรูปภาพได้ จนกว่าคุณจะเพิกถอน</string>
+    <string name="tvf_visita_det">ผู้ที่เปิดลิงก์จะใช้รีโมตและเปิดแอปได้จนถึงเวลานี้ของพรุ่งนี้</string>
+    <string name="tvf_criar">สร้างคำเชิญไหม</string>
+    <string name="tvf_revogar">เพิกถอน</string>
+    <string name="tvf_revogar_convite">เพิกถอนคำเชิญไหม</string>
+    <string name="tvf_revogar_convite_det">ผู้ที่เข้ามาด้วยคำเชิญจะออกจากแผงควบคุมทันที</string>
+    <string name="tvf_revogar_celular">เพิกถอนการเข้าถึงของโทรศัพท์นี้?</string>
+    <string name="tvf_revogar_celular_det">โทรศัพท์จะออกจากแผงควบคุม และกลับมาได้ด้วยการสแกน QR ของทีวีเท่านั้น</string>
+    <string name="tvf_vence">คำเชิญหมดอายุ %1$s</string>
+    <string name="tvf_criado">สร้างคำเชิญเมื่อ %1$s</string>
+    <string name="tvf_todos">เพิ่มทั้งหมด (%1$d)</string>
+    <string name="tvf_contagem">เพิ่มแล้ว %1$d จาก %2$d</string>
+    <string name="tvf_fora">ไม่ได้เพิ่ม: ไฟล์ใหญ่เกินไป เป็นรูปแบบอื่น หรือทีวีไม่มีพื้นที่</string>
+    <string name="tvf_de_onde">เลือกจากหน่วยความจำทีวี ไดรฟ์ USB หรือโฟลเดอร์ในเครือข่าย</string>
+    <string name="tvf_acessos_det">โทรศัพท์ที่เข้าถึงได้ · คำเชิญสำหรับครอบครัว</string>
+</resources>

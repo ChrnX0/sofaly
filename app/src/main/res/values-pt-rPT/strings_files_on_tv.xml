@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Fotos do protetor de ecrã</string>
+    <string name="tvf_videos">Vídeos do protetor de ecrã</string>
+    <string name="tvf_foto_perfil">Foto do perfil</string>
+    <string name="tvf_escolher">Escolher foto</string>
+    <string name="tvf_foto_tirada">Foto removida: a bolinha volta a mostrar a inicial.</string>
+    <string name="tvf_foto_ok">Foto trocada. Aparece na TV quando o ecrã inicial for aberto de novo.</string>
+    <string name="tvf_mais">Ver mais</string>
+    <string name="tvf_opml_importar">Importar lista (OPML)</string>
+    <string name="tvf_opml_exportar">Exportar lista (OPML)</string>
+    <string name="tvf_opml_grande">Lista grande demais.</string>
+    <string name="tvf_acessos">Acesso de outras pessoas</string>
+    <string name="tvf_celulares">Telemóveis com acesso</string>
+    <string name="tvf_sem_celular">Nenhum telemóvel com acesso.</string>
+    <string name="tvf_uso">Última utilização</string>
+    <string name="tvf_de_fora">Controla a TV de fora de casa</string>
+    <string name="tvf_convite_familia">Convite para a família</string>
+    <string name="tvf_convite_dia">Convite de um dia (visita)</string>
+    <string name="tvf_familia">Família</string>
+    <string name="tvf_visita">Visita de um dia</string>
+    <string name="tvf_familia_det">Quem abrir a ligação usa o comando, abre apps e envia recados e fotos, até o revogar.</string>
+    <string name="tvf_visita_det">Quem abrir a ligação usa o comando e abre apps até amanhã a esta hora.</string>
+    <string name="tvf_criar">Criar convite?</string>
+    <string name="tvf_revogar">Revogar</string>
+    <string name="tvf_revogar_convite">Revogar convite?</string>
+    <string name="tvf_revogar_convite_det">Quem entrou por convite sai do painel agora.</string>
+    <string name="tvf_revogar_celular">Revogar o acesso deste telemóvel?</string>
+    <string name="tvf_revogar_celular_det">Sai do painel e só volta ao ler o QR da TV.</string>
+    <string name="tvf_vence">Convite vence em %1$s</string>
+    <string name="tvf_criado">Convite criado em %1$s</string>
+    <string name="tvf_todos">Adicionar todos (%1$d)</string>
+    <string name="tvf_contagem">Adicionados: %1$d de %2$d</string>
+    <string name="tvf_fora">Ficou de fora: ficheiro demasiado grande, de outro formato ou sem espaço na TV.</string>
+    <string name="tvf_de_onde">Escolha da memória da TV, de uma pen USB ou de uma pasta da rede</string>
+    <string name="tvf_acessos_det">Telemóveis com acesso · Convite para a família</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvr_simples">تطبيقات الشاشة السهلة</string>
+    <string name="tvr_simples_sub">حتى 6 بطاقات كبيرة. إن لم تختر شيئًا، تُستخدم الأكثر استخدامًا.</string>
+    <string name="tvr_cartao">البطاقة %1$d</string>
+    <string name="tvr_roteador">الهواتف التي يراها راوتر UniFi</string>
+    <string name="tvr_ha">الأشخاص في Home Assistant</string>
+    <string name="tvr_presenca">الهواتف التي تعني أن أحدًا في المنزل</string>
+    <string name="tvr_sem_resposta">لم يستجب %1$s أو لا يوجد فيه أحد مسجّل. تحقق من ذلك في الإعدادات.</string>
+    <string name="tvr_pc_roteador">الاختيار من قائمة الراوتر</string>
+    <string name="tvr_loja">متجر مختار</string>
+    <string name="tvr_somar">إضافة مستودع</string>
+    <string name="tvr_somar_dica">المالك/الاسم أو رابط GitHub</string>
+    <string name="tvr_somar_det">أي مشروع ينشر تطبيقه على GitHub Releases. يختار التلفاز الملف المناسب له.</string>
+    <string name="tvr_mac">عنوان MAC للكمبيوتر (AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip">IP الكمبيوتر (اختياري، لميزة اللعب على الكمبيوتر)</string>
+    <string name="tvr_mac_invalido">MAC غير صالح (مثل AA:BB:CC:DD:EE:FF)</string>
+    <string name="tvr_ip_invalido">IP غير صالح (مثل 192.168.1.10)</string>
+    <string name="tvr_ips">عناوين IP للهواتف</string>
+    <string name="tvr_acordar">إيقاظ الكمبيوتر</string>
+    <string name="tvr_tirar">إزالة</string>
+    <string name="tvr_loja_sobre">تطبيقات مفتوحة المصدر، تُنزّل من GitHub الرسمي لكل مشروع. في التثبيت الأول يتذكر التلفزيون من وقّعها؛ وبعد ذلك لا يقبل إلا التوقيع نفسه.</string>
+</resources>

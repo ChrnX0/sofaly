@@ -88,4 +88,6 @@
     <string name="grv_apagar_depois_explica">Libera la chiavetta o la cartella quando la copia nel cloud è completa</string>
     <string name="grv_sem_nuvem">Accedi a OneDrive, Dropbox o Box in Rete, o collega Google Drive in Backup automatico.</string>
     <string name="grv_memoria_tv">Memoria della TV</string>
+    <string name="grv_nao_leu">Impossibile leggere %1$s ora. Le sue registrazioni non sono in elenco.</string>
+    <string name="grv_nao_apagou">Eliminazione non riuscita. Controlla l\'unità o la cartella di rete.</string>
 </resources>

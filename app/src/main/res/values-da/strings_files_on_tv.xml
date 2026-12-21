@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Billeder til pauseskærmen</string>
+    <string name="tvf_videos">Pauseskærmens videoer</string>
+    <string name="tvf_foto_perfil">Profilbillede</string>
+    <string name="tvf_escolher">Vælg billede</string>
+    <string name="tvf_foto_tirada">Billede fjernet: cirklen viser forbogstavet igen.</string>
+    <string name="tvf_foto_ok">Billede ændret. Det vises på tv\'et, når startskærmen åbnes igen.</string>
+    <string name="tvf_mais">Se mere</string>
+    <string name="tvf_opml_importar">Importér liste (OPML)</string>
+    <string name="tvf_opml_exportar">Eksportér liste (OPML)</string>
+    <string name="tvf_opml_grande">Listen er for stor.</string>
+    <string name="tvf_acessos">Adgang for andre</string>
+    <string name="tvf_celulares">Telefoner med adgang</string>
+    <string name="tvf_sem_celular">Ingen telefoner med adgang.</string>
+    <string name="tvf_uso">Sidst brugt</string>
+    <string name="tvf_de_fora">Styrer tv\'et uden for hjemmet</string>
+    <string name="tvf_convite_familia">Invitation til familien</string>
+    <string name="tvf_convite_dia">Endagsinvitation (besøg)</string>
+    <string name="tvf_familia">Familie</string>
+    <string name="tvf_visita">Endagsbesøg</string>
+    <string name="tvf_familia_det">Den, der åbner linket, kan bruge fjernbetjeningen, åbne apps og sende beskeder og billeder, indtil du tilbagekalder den.</string>
+    <string name="tvf_visita_det">Den, der åbner linket, kan bruge fjernbetjeningen og åbne apps indtil samme tid i morgen.</string>
+    <string name="tvf_criar">Opret invitation?</string>
+    <string name="tvf_revogar">Tilbagekald</string>
+    <string name="tvf_revogar_convite">Tilbagekald invitation?</string>
+    <string name="tvf_revogar_convite_det">Den, der kom ind via invitationen, forlader panelet nu.</string>
+    <string name="tvf_revogar_celular">Tilbagekald denne telefons adgang?</string>
+    <string name="tvf_revogar_celular_det">Den forlader panelet og kommer kun tilbage ved at scanne tv\'ets QR-kode.</string>
+    <string name="tvf_vence">Invitationen udløber %1$s</string>
+    <string name="tvf_criado">Invitation oprettet %1$s</string>
+    <string name="tvf_todos">Tilføj alle (%1$d)</string>
+    <string name="tvf_contagem">Tilføjet: %1$d af %2$d</string>
+    <string name="tvf_fora">Udeladt: filen er for stor, i et andet format, eller der mangler plads på tv’et.</string>
+    <string name="tvf_de_onde">Vælg fra tv’ets hukommelse, et USB-drev eller en netværksmappe</string>
+    <string name="tvf_acessos_det">Telefoner med adgang · Invitation til familien</string>
+</resources>

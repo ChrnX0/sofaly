@@ -89,7 +89,7 @@ const Sofy = (() => {
   }
 
   function desenhar(svg, expr, ms) {
-    const s = svg._sofy, clip = dados.clips[expr];
+    const s = svg._sofy, clip = dados?.clips?.[expr];   // sem os desenhos (TV de outra versão): a Sofy fica parada
     if (!clip) return;
     const t = Math.min(ms, clip.length_ms);
     const a = clip.antennas;
@@ -114,7 +114,7 @@ const Sofy = (() => {
   /** Troca a expressão e toca o movimento dela uma vez. Sem movimento no aparelho: só o rosto muda. */
   function tocar(svg, expr) {
     const s = svg._sofy;
-    if (!s || !dados.clips[expr]) return;
+    if (!s || !dados?.clips?.[expr]) return;
     s.expr = expr;
     cancelAnimationFrame(s.raf);
     if (semMovimento()) { desenhar(svg, expr, Infinity); return; }

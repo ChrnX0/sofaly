@@ -154,6 +154,17 @@ object CasaHA {
         }.sortedBy { it.nome.lowercase() }
     }
 
+    /** Resposta de GET /api/states -> as pessoas e, depois, os aparelhos rastreados, cada grupo por nome. Pura. */
+    fun lerPessoas(texto: String): List<Pair<String, String>> {
+        val a = try { JSONArray(texto) } catch (e: Exception) { return emptyList() }
+        return (0 until a.length()).mapNotNull { i ->
+            val o = a.optJSONObject(i) ?: return@mapNotNull null
+            val id = o.optText("entity_id")
+            if (!idValido(id) || id.substringBefore('.') !in setOf("person", "device_tracker")) return@mapNotNull null
+            id to ShortText.name(o.optJSONObject("attributes")?.optText("friendly_name")?.takeIf { it.isNotBlank() } ?: id, 60)
+        }.sortedWith(compareBy({ !it.first.startsWith("person.") }, { it.second.lowercase() }))
+    }
+
     // ---------------------------------------------------------------- sensores e ar-condicionado (ideia 51)
 
     /** "23.456" + "°C" -> "23,5 °C" (no máximo 1 casa, vírgula ou ponto conforme o idioma). Não numérico: null. Pura. */
@@ -415,6 +426,9 @@ object CasaHA {
     } catch (e: Exception) { null }
 
     fun listar(ctx: Context): List<Entidade> = lerEstados(String(pedir(ctx, "GET", "/api/states")))
+
+    /** Quem o Home Assistant sabe se está em casa (id, nome), para a Presença escolhida na TV. Rede: fora da thread da tela. */
+    fun pessoas(ctx: Context): List<Pair<String, String>> = lerPessoas(String(pedir(ctx, "GET", "/api/states")))
 
     /** Cômodo de cada aparelho (entity_id -> nome da área). Erra com [Erro] se o token não for de administrador. */
     fun areas(ctx: Context): Map<String, String> =

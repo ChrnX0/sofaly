@@ -231,6 +231,10 @@ if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_S
 import { spawnSync } from 'node:child_process';
 const medidas = LETRA !== 1 ? { status: 0 } : spawnSync(process.execPath, [path.join(RAIZ, 'scripts/painel-medidas.mjs'), '--reprova', '--saida', path.join(RAIZ, 'app/build/painel-medidas')], { encoding: 'utf8' });
 if (medidas.status) console.error(medidas.stderr || medidas.stdout);
+// TV falhando no meio do uso (caça 04/12/2026, ~1 min): nenhuma página pode ficar muda depois de um erro.
+const semTv = LETRA !== 1 || arg('--linguas') ? { status: 0, stdout: '' } : spawnSync(process.execPath, [path.join(RAIZ, 'scripts/panel-tv-drops.mjs'), ...(chrome ? ['--chrome', chrome] : [])], { encoding: 'utf8' });
+console.log(semTv.stdout);
+if (semTv.status) console.error(semTv.stderr);
 // Letra grande (Sofy, 09/12/2026): a mesma conferência com o texto a 130%, em línguas de palavras longas (de, ru, cs), pt, en e árabe.
 let letraStatus = 0;
 if (LETRA === 1 && !arg('--linguas')) {
@@ -245,4 +249,4 @@ if (LETRA === 1 && !arg('--linguas')) {
   siteStatus = g.status || 0;
   if (siteStatus) console.error('### Site\n' + (g.stdout || g.stderr));
 }
-process.exit(falhas.length || medidas.status || letraStatus || siteStatus ? 1 : 0);
+process.exit(falhas.length || medidas.status || semTv.status || letraStatus || siteStatus ? 1 : 0);

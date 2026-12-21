@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Fotky spořiče obrazovky</string>
+    <string name="tvf_videos">Videa spořiče obrazovky</string>
+    <string name="tvf_foto_perfil">Profilová fotka</string>
+    <string name="tvf_escolher">Vybrat fotku</string>
+    <string name="tvf_foto_tirada">Fotka odebrána: v kroužku je opět iniciála.</string>
+    <string name="tvf_foto_ok">Fotka změněna. Na TV se zobrazí, až se domovská obrazovka znovu otevře.</string>
+    <string name="tvf_mais">Zobrazit více</string>
+    <string name="tvf_opml_importar">Importovat seznam (OPML)</string>
+    <string name="tvf_opml_exportar">Exportovat seznam (OPML)</string>
+    <string name="tvf_opml_grande">Seznam je příliš velký.</string>
+    <string name="tvf_acessos">Přístup pro další lidi</string>
+    <string name="tvf_celulares">Telefony s přístupem</string>
+    <string name="tvf_sem_celular">Žádný telefon s přístupem.</string>
+    <string name="tvf_uso">Naposledy použito</string>
+    <string name="tvf_de_fora">Ovládá televizi mimo domov</string>
+    <string name="tvf_convite_familia">Pozvánka pro rodinu</string>
+    <string name="tvf_convite_dia">Jednodenní pozvánka (návštěva)</string>
+    <string name="tvf_familia">Rodina</string>
+    <string name="tvf_visita">Jednodenní návštěva</string>
+    <string name="tvf_familia_det">Kdo otevře odkaz, používá ovladač, otevírá aplikace a posílá zprávy a fotky, dokud to nezrušíte.</string>
+    <string name="tvf_visita_det">Kdo otevře odkaz, používá ovladač a otevírá aplikace až do zítřka do této doby.</string>
+    <string name="tvf_criar">Vytvořit pozvánku?</string>
+    <string name="tvf_revogar">Odebrat</string>
+    <string name="tvf_revogar_convite">Zrušit pozvánku?</string>
+    <string name="tvf_revogar_convite_det">Kdo přišel přes pozvánku, z panelu teď odejde.</string>
+    <string name="tvf_revogar_celular">Odebrat přístup tohoto telefonu?</string>
+    <string name="tvf_revogar_celular_det">Opustí panel a vrátí se jen načtením QR kódu z televize.</string>
+    <string name="tvf_vence">Pozvánka vyprší %1$s</string>
+    <string name="tvf_criado">Pozvánka vytvořena %1$s</string>
+    <string name="tvf_todos">Přidat vše (%1$d)</string>
+    <string name="tvf_contagem">Přidáno: %1$d z %2$d</string>
+    <string name="tvf_fora">Vynecháno: soubor je příliš velký, v jiném formátu nebo na TV není místo.</string>
+    <string name="tvf_de_onde">Vyberte z paměti TV, USB disku nebo síťové složky</string>
+    <string name="tvf_acessos_det">Telefony s přístupem · Pozvánka pro rodinu</string>
+</resources>

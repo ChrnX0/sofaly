@@ -18,6 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -148,6 +149,9 @@ class IdleRecapPhotosTest {
     }
 
     // ---------------------------------------------------------------- fotos da rede com a home que escurece
+
+    /** A escolha de fotos de outro teste pode ainda estar indo para o disco (a CI de 21/12/2026 falhou em "a pergunta abriu"). */
+    @Before fun semEscolhaPendente() = FotosRede.awaitPendingChoice()
 
     /**
      * A tela de mídia da rede aberta, com a home em "vai escurecendo" ([escurece]) e uma pasta com fotos. A conta não existe

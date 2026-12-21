@@ -576,8 +576,11 @@ async function carregarLoja() {
   for (const a of r.apps) {
     const linha = document.createElement('div'); linha.className = 'linha-registro';
     const nome = document.createElement('strong'); nome.textContent = a.nome + (a.instalado ? ' (instalado)' : '');
-    const desc = document.createElement('span'); desc.className = 'quando'; desc.textContent = `${a.descricao} · github.com/${a.repo}`;
-    const botao = document.createElement('button'); botao.type = 'button'; botao.className = 'botao-secundario';
+    const desc = document.createElement('span'); desc.className = 'quando'; desc.textContent = a.descricao;
+    // o endereço do GitHub vira uma linha menor: a pessoa lê primeiro o que o app faz, o endereço é só conferência
+    const repo = document.createElement('span'); repo.className = 'loja-repo'; repo.textContent = `github.com/${a.repo}`;
+    // Instalar é a ação principal do cartão (botão cheio); Atualizar, que já está instalado, fica discreto
+    const botao = document.createElement('button'); botao.type = 'button'; botao.className = a.instalado ? 'botao-secundario' : 'botao-primario';
     botao.textContent = a.instalado ? 'Atualizar' : 'Instalar';
     botao.addEventListener('click', async () => {
       try {
@@ -586,7 +589,7 @@ async function carregarLoja() {
         if (res) { mostrar($('statusLoja'), res.resultado); carregarLoja(); }
       } catch (e) { mostrar($('statusLoja'), textoErro(e)); }
     });
-    linha.append(nome, desc, botao);
+    linha.append(nome, desc, repo, botao);
     if (a.extra) {   // ideia 69: repositório somado pela pessoa pode sair da lista
       const tirar = document.createElement('button'); tirar.type = 'button'; tirar.className = 'botao-secundario';
       tirar.textContent = 'Tirar';

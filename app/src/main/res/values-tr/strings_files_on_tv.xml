@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvf_fotos">Ekran koruyucu fotoğrafları</string>
+    <string name="tvf_videos">Ekran koruyucu videoları</string>
+    <string name="tvf_foto_perfil">Profil fotoğrafı</string>
+    <string name="tvf_escolher">Fotoğraf seç</string>
+    <string name="tvf_foto_tirada">Fotoğraf kaldırıldı: daire yine baş harfi gösterir.</string>
+    <string name="tvf_foto_ok">Fotoğraf değişti. Ana ekran yeniden açıldığında TV\'de görünür.</string>
+    <string name="tvf_mais">Daha fazla</string>
+    <string name="tvf_opml_importar">Liste içe aktar (OPML)</string>
+    <string name="tvf_opml_exportar">Listeyi dışa aktar (OPML)</string>
+    <string name="tvf_opml_grande">Liste çok büyük.</string>
+    <string name="tvf_acessos">Diğer kişiler için erişim</string>
+    <string name="tvf_celulares">Erişimi olan telefonlar</string>
+    <string name="tvf_sem_celular">Erişimi olan telefon yok.</string>
+    <string name="tvf_uso">Son kullanım</string>
+    <string name="tvf_de_fora">TV\'yi evin dışından kontrol eder</string>
+    <string name="tvf_convite_familia">Aile için davet</string>
+    <string name="tvf_convite_dia">Bir günlük davet (ziyaret)</string>
+    <string name="tvf_familia">Aile</string>
+    <string name="tvf_visita">Bir günlük ziyaret</string>
+    <string name="tvf_familia_det">Bağlantıyı açan, siz iptal edene kadar kumandayı kullanır, uygulama açar, mesaj ve fotoğraf gönderir.</string>
+    <string name="tvf_visita_det">Bağlantıyı açan, yarın bu saate kadar kumandayı kullanır ve uygulama açar.</string>
+    <string name="tvf_criar">Davet oluşturulsun mu?</string>
+    <string name="tvf_revogar">İptal et</string>
+    <string name="tvf_revogar_convite">Davet iptal edilsin mi?</string>
+    <string name="tvf_revogar_convite_det">Davetle girenler şimdi panelden çıkar.</string>
+    <string name="tvf_revogar_celular">Bu telefonun erişimi iptal edilsin mi?</string>
+    <string name="tvf_revogar_celular_det">Panelden çıkar ve yalnızca TV\'nin QR kodunu okutarak geri döner.</string>
+    <string name="tvf_vence">Davet %1$s tarihinde sona erer</string>
+    <string name="tvf_criado">Davet %1$s tarihinde oluşturuldu</string>
+    <string name="tvf_todos">Tümünü ekle (%1$d)</string>
+    <string name="tvf_contagem">Eklenen: %1$d / %2$d</string>
+    <string name="tvf_fora">Dışarıda kaldı: dosya çok büyük, başka biçimde veya TV’de yer yok.</string>
+    <string name="tvf_de_onde">TV belleğinden, USB bellekten veya ağ klasöründen seçin</string>
+    <string name="tvf_acessos_det">Erişimi olan telefonlar · Aile için davet</string>
+</resources>

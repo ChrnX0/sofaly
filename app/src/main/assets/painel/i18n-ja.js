@@ -358,7 +358,7 @@ traduzirPainelCom({T:{"Não perturbe durante filmes: os avisos comuns esperam e 
 "Automações, casa conectada e o que se configura pelo celular":"オートメーション、スマートホーム、スマホから設定する項目",
 "Avançado":"詳細",
 "Backup":"バックアップ",
-"Casa e automações":"ホームと自動化",
+"Casa e automações":"ホームとオートメーション",
 "Contas de canais, áudio, legendas, serviços de filmes e addons":"チャンネルのアカウント、音声、字幕、映画サービス、アドオン",
 "Controle parental, PIN das crianças, hora de dormir, visitas, mural e cuidar de longe":"ペアレンタル コントロール、子ども用 PIN、就寝時間、来客、家族ボード、離れて見守る",
 "Deixa a tela mais quente à noite. A chave fica em \"Ligar e desligar\", no fim desta página.":"夜は画面を暖かい色にします。スイッチはこのページの下にある「オンとオフ」にあります。",
