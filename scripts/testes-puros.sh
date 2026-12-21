@@ -105,7 +105,7 @@ for teste in "${!FONTES[@]}"; do
   [ -n "${1:-}" ] && [ "$teste" != "$1" ] && continue   # "bash scripts/testes-puros.sh AcmeClientTest" roda só um
   saida="$CACHE/out-$teste"; rm -rf "$saida"
   # Desde a refatoração de 21/11/2026 os fontes moram em subpacotes (observer/, home/...): acha cada um pelo nome.
-  arquivos=("$T/$teste.kt"); for f in ${FONTES[$teste]}; do arquivos+=("$(find "$M" "$MC" "${MM[@]}" -name "$f.kt" | head -1)"); done
+  arquivos=("$T/$teste.kt" "$RAIZ/core/src/shared/kotlin/br/paulo/tvlauncher/JsonText.kt"); for f in ${FONTES[$teste]}; do arquivos+=("$(find "$M" "$MC" "${MM[@]}" -name "$f.kt" | head -1)"); done
   "$CACHE/kotlinc/bin/kotlinc" "${arquivos[@]}" -cp "$CP" -d "$saida" -nowarn 2>&1 | grep -v JAVA_TOOL_OPTIONS || true
   if java -cp "$saida:$CP:$CACHE/kotlinc/lib/kotlin-stdlib.jar" org.junit.runner.JUnitCore "br.paulo.tvlauncher.$teste" > "$saida.log" 2>&1; then
     echo "ok     $teste: $(grep -E '^OK' "$saida.log")"

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Reklámszűrés és szülői felügyelet a tévén az AdGuard DNS-fiókoddal.</string>
+    <string name="adgt_sobre">A tévé saját szervert hoz létre („Sofaly · a tévé neve”), és nem nyúl a fiók többi szerveréhez. A kulcs titkosítva marad a tévén.</string>
+    <string name="adgt_dica_chave">Az AdGuard DNS-ben, a Beállítások → API-kulcsok alatt létrehozva</string>
+    <string name="adgt_ligar">A tévé összekapcsolása az AdGuarddal</string>
+    <string name="adgt_pais">Szülői felügyelet az AdGuardban</string>
+    <string name="adgt_youtube">Biztonságos YouTube</string>
+    <string name="adgt_busca">Biztonságos keresés</string>
+    <string name="adgt_adulto">Felnőtt oldalak tiltása</string>
+    <string name="adgt_servicos">Tiltott szolgáltatások</string>
+    <string name="adgt_salvar_pais">Szülői felügyelet mentése</string>
+    <string name="adgt_dia">Utolsó 24 óra</string>
+    <string name="adgt_falta_ligar">Kulcs mentve. Még össze kell kapcsolni a tévét.</string>
+    <string name="adgt_ativo">Bekapcsolva: a tévé internete az AdGuardon keresztül megy.</string>
+    <string name="adgt_fora">Fiókhoz kötve, de a tévé internete most nem az AdGuardon keresztül megy.</string>
+    <string name="adgt_nao_gravou">A szülői felügyelet legutóbb nem mentődött az AdGuardba.</string>
+    <string name="adgt_ligando">Kapcsolódás… (legfeljebb 30 mp)</string>
+    <string name="adgt_voltou">Az AdGuard nem válaszolt; a tévé visszaállt a korábbi internetszerverre.</string>
+    <string name="adgt_desligar_q">Kikapcsolod az AdGuardot a tévén?</string>
+    <string name="adgt_desligar_msg">A tévé internetszervere visszaáll a korábbira, a kulcs pedig törlődik a tévéről. Az AdGuard-fiókodban semmi sem változik: ha szeretnéd, töröld a „Sofaly · …” szervert a weboldalon.</string>
+    <string name="adgt_err_chave">Az AdGuard elutasította a kulcsot (nézd meg, hogy teljesen át lett-e másolva)</string>
+    <string name="adgt_err_plano">Az AdGuard-fiók csomagja ezt nem engedi</string>
+    <string name="adgt_err_limite">Az AdGuard-fiók elérte az eszközök vagy szerverek korlátját</string>
+    <string name="adgt_err_espere">Az AdGuard várakozást kért; próbáld újra 1 perc múlva</string>
+    <string name="adgt_err_servidor">A tévé szerverét átnevezték vagy törölték az AdGuardban; kapcsold össze újra</string>
+    <string name="adgt_err_rede">A tévé nem érte el az AdGuardot (internet?)</string>
+    <string name="adgt_err_outro">Az AdGuard váratlan választ adott</string>
+    <string name="adgt_chave_invalida">Érvénytelen kulcs (illeszd be az AdGuard DNS-ben létrehozott teljes kulcsot)</string>
+    <string name="adgt_nao_guardou">Nem sikerült tárolni a titkosított kulcsot</string>
+    <string name="adgt_desligar">AdGuard kikapcsolása a tévén</string>
+    <string name="adgt_desligar_det">Az internetszerver visszaáll a korábbira</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d tiltva)</string>
+</resources>

@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -82,7 +83,7 @@ object AparelhosPareados {
     fun ler(t: String?): List<Aparelho> = runCatching {
         val a = JSONArray(t ?: return emptyList())
         // Item estragado é pulado sozinho (caça 02/12/2026): antes um só desfazia o pareamento de todos os aparelhos.
-        (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { runCatching { Aparelho(it.getString("id"), it.getString("h"), it.optString("n"), it.optLong("c"), it.optLong("u")) }.getOrNull() } }
+        (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { runCatching { Aparelho(it.getString("id"), it.getString("h"), it.optText("n"), it.optLong("c"), it.optLong("u")) }.getOrNull() } }
             .also { br.paulo.tvlauncher.observer.StoreSkips.skipped("paired_devices", a.length() - it.size) }   // lição da Sofy
     }.getOrDefault(emptyList())
 

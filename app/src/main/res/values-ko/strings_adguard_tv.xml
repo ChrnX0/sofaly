@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">AdGuard DNS 계정으로 TV에서 광고 차단과 자녀 보호.</string>
+    <string name="adgt_sobre">TV는 자기 전용 서버(\"Sofaly · TV 이름\")를 만들고 계정의 다른 서버는 건드리지 않습니다. 키는 TV에 암호화되어 저장됩니다.</string>
+    <string name="adgt_dica_chave">AdGuard DNS의 설정 → API 키에서 만든 키</string>
+    <string name="adgt_ligar">TV를 AdGuard에 연결</string>
+    <string name="adgt_pais">AdGuard 자녀 보호</string>
+    <string name="adgt_youtube">안전한 YouTube</string>
+    <string name="adgt_busca">세이프서치</string>
+    <string name="adgt_adulto">성인 사이트 차단</string>
+    <string name="adgt_servicos">차단된 서비스</string>
+    <string name="adgt_salvar_pais">자녀 보호 저장</string>
+    <string name="adgt_dia">최근 24시간</string>
+    <string name="adgt_falta_ligar">키를 저장했습니다. 이제 TV를 연결하세요.</string>
+    <string name="adgt_ativo">켜짐: TV 인터넷이 AdGuard를 거칩니다.</string>
+    <string name="adgt_fora">계정에는 연결되어 있지만 지금은 TV 인터넷이 AdGuard를 거치지 않습니다.</string>
+    <string name="adgt_nao_gravou">지난번에 자녀 보호가 AdGuard에 저장되지 않았습니다.</string>
+    <string name="adgt_ligando">연결 중… (최대 30초)</string>
+    <string name="adgt_voltou">AdGuard가 응답하지 않아 TV가 이전 인터넷 서버로 돌아갔습니다.</string>
+    <string name="adgt_desligar_q">TV에서 AdGuard를 끌까요?</string>
+    <string name="adgt_desligar_msg">TV의 인터넷 서버가 이전으로 돌아가고 키가 TV에서 삭제됩니다. AdGuard 계정에는 아무 변화가 없습니다. 원하면 사이트에서 \"Sofaly · …\" 서버를 삭제하세요.</string>
+    <string name="adgt_err_chave">AdGuard가 키를 거부했습니다(전부 복사됐는지 확인하세요)</string>
+    <string name="adgt_err_plano">AdGuard 계정 요금제에서는 허용되지 않습니다</string>
+    <string name="adgt_err_limite">AdGuard 계정이 기기 또는 서버 한도에 도달했습니다</string>
+    <string name="adgt_err_espere">AdGuard가 기다리라고 합니다. 1분 뒤 다시 시도하세요</string>
+    <string name="adgt_err_servidor">AdGuard의 TV 서버 이름이 바뀌었거나 삭제됐습니다. 다시 연결하세요</string>
+    <string name="adgt_err_rede">TV가 AdGuard에 연결하지 못했습니다(인터넷?)</string>
+    <string name="adgt_err_outro">AdGuard가 예상하지 못한 응답을 보냈습니다</string>
+    <string name="adgt_chave_invalida">잘못된 키입니다(AdGuard DNS에서 만든 키 전체를 붙여넣으세요)</string>
+    <string name="adgt_nao_guardou">암호화된 키를 저장할 수 없습니다</string>
+    <string name="adgt_desligar">TV에서 AdGuard 끄기</string>
+    <string name="adgt_desligar_det">인터넷 서버가 이전 상태로 돌아갑니다</string>
+    <string name="adgt_dominio">%1$s: %2$d (차단 %3$d)</string>
+</resources>

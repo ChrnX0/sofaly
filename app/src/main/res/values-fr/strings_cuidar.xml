@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">RETOUR</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Rappels</string>
-    <string name="cuidar_sem_lembretes">Aucun rappel. Écrivez-les sur le téléphone (ligne ci-dessous).</string>
+    <string name="cuidar_sem_lembretes">Aucun rappel.</string>
     <string name="cuidar_lembrete_celular">Écrire les rappels sur le téléphone</string>
     <string name="cuidar_lembrete_celular_det">Ouvre le panneau directement sur Veiller à distance</string>
     <string name="cuidar_prazo">Délai pour confirmer</string>

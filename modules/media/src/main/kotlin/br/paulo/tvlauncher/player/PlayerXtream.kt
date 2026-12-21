@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.JsonEmFluxo
 import br.paulo.tvlauncher.TvDeVolta
+import br.paulo.tvlauncher.optText
 import java.net.URLEncoder
 import org.json.JSONArray
 import org.json.JSONObject
@@ -129,7 +130,7 @@ object Xtream {
     fun lerSituacao(json: String): Situacao? {
         val raiz = runCatching { JSONObject(json) }.getOrNull() ?: return null
         val u = raiz.optJSONObject("user_info") ?: return null
-        val status = texto(u, "status")
+        val status = u.optText("status").trim()
         // Alguns servidores mandam número como texto ("1735689600"), outros como número, outros null.
         fun numero(chave: String): Long? = when (val v = u.opt(chave)) {
             is Number -> v.toLong()
@@ -137,18 +138,18 @@ object Xtream {
             else -> null
         }
         // auth 1 = usuário e senha certos; mesmo assim a conta pode estar vencida ("Expired"), por isso olha os dois.
-        val autenticou = u.optString("auth", "0").trim() == "1"
+        val autenticou = u.optText("auth", "0").trim() == "1"
         return Situacao(
             ativa = autenticou && (status.isEmpty() || status.equals("Active", ignoreCase = true)),
             status = status,
             expiraEm = numero("exp_date")?.let(::segundosDeData),
             telasMax = numero("max_connections")?.takeIf { it >= 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt(),
             telasEmUso = numero("active_cons")?.takeIf { it >= 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt(),
-            usuario = u.optString("username", "").let { if (it == "null") "" else it.trim() }.take(80),
+            usuario = u.optText("username", "").let { if (it == "null") "" else it.trim() }.take(80),
             criadaEm = numero("created_at")?.let(::segundosDeData),
-            teste = u.optString("is_trial", "0").trim() == "1",
-            mensagem = u.optString("message", "").let { if (it == "null") "" else it.trim() }.take(200),
-            formatos = u.optJSONArray("allowed_output_formats")?.let { a -> (0 until a.length()).mapNotNull { if (a.isNull(it)) null else a.optString(it, "").trim().ifEmpty { null } } }.orEmpty(),
+            teste = u.optText("is_trial", "0").trim() == "1",
+            mensagem = u.optText("message", "").let { if (it == "null") "" else it.trim() }.take(200),
+            formatos = u.optJSONArray("allowed_output_formats")?.let { a -> (0 until a.length()).mapNotNull { if (a.isNull(it)) null else a.optText(it, "").trim().ifEmpty { null } } }.orEmpty(),
         )
     }
 
@@ -170,15 +171,13 @@ object Xtream {
         return if (usuario.isEmpty() || senha.isEmpty()) null else Conta(servidor, usuario, senha)
     }
 
-    /** Texto do campo, aparado; "" se faltar ou for null (o optString do Android devolve o TEXTO "null" para um null do JSON). */
-    private fun texto(o: JSONObject, campo: String): String = if (o.isNull(campo)) "" else o.optString(campo, "").trim()
 
     fun lerCategorias(json: String): List<Categoria> {
         val a = runCatching { JSONArray(json) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val id = o.opt("category_id")?.toString()?.takeIf { it.isNotEmpty() && it != "null" } ?: return@mapNotNull null
-            Categoria(id, texto(o, "category_name"))
+            Categoria(id, o.optText("category_name").trim())
         }
     }
 
@@ -207,17 +206,17 @@ object Xtream {
             val numero = (o.opt("num")?.toString()?.toIntOrNull())?.takeIf { it in 1..99_999 && it !in usados }
                 ?: numeracao.livre(canais.size + 1)
             usados += numero
-            val logo = texto(o, "stream_icon")
+            val logo = o.optText("stream_icon").trim()
             canais += Canal(
                 id = "x$sid",
-                nome = M3u.curto(texto(o, "name")).ifEmpty { "Canal $numero" },
+                nome = M3u.curto(o.optText("name").trim()).ifEmpty { "Canal $numero" },
                 numero = numero,
                 grupo = PlayerFiltro.grupoDoServidor(M3u.curto(grupos[o.opt("category_id")?.toString()].orEmpty()), o.opt("is_adult")),
                 logo = if (M3u.urlAceita(logo)) logo else "",
                 url = urlCanal(conta, sid, formato),
-                guiaId = o.optString("epg_channel_id", "").let { if (it == "null") "" else it.trim() }.takeIf { it.length <= M3u.MAX_NOME }.orEmpty(),
+                guiaId = o.optText("epg_channel_id", "").let { if (it == "null") "" else it.trim() }.takeIf { it.length <= M3u.MAX_NOME }.orEmpty(),
                 // TV de volta: tv_archive = 1 e tv_archive_duration = dias guardados
-                arquivoDias = if (o.optString("tv_archive", "0").trim() == "1") TvDeVolta.dias(o.opt("tv_archive_duration")).coerceAtLeast(1) else 0,
+                arquivoDias = if (o.optText("tv_archive", "0").trim() == "1") TvDeVolta.dias(o.opt("tv_archive_duration")).coerceAtLeast(1) else 0,
                 // Quando o canal entrou na lista (vem como texto ou número): alimenta a categoria "Novos".
                 adicionado = o.opt("added")?.toString()?.trim()?.toLongOrNull()?.takeIf { it in 1..4_102_444_800L } ?: 0L,
             )

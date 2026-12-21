@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.observer
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -49,7 +50,7 @@ object SofyRecipesTv {
         if (recipes.isEmpty()) return
         val p = prefs(app)
         val judged = runCatching { org.json.JSONArray(p.getString("judged", "[]")) }.getOrDefault(org.json.JSONArray())
-        val seen = (0 until judged.length()).map { judged.optString(it) }.toMutableList()
+        val seen = (0 until judged.length()).map { judged.optText(it) }.toMutableList()
         val score = runCatching { JSONObject(p.getString("score", null) ?: "{}") }.getOrDefault(JSONObject())
         var mudou = false
         for (c in SofyRepairTv.cases(app)) {

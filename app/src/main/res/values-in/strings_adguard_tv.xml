@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Pemblokir iklan dan kontrol orang tua di TV, lewat akun AdGuard DNS Anda.</string>
+    <string name="adgt_sobre">TV membuat server sendiri (\"Sofaly · nama TV\") dan tidak menyentuh server lain di akun. Kuncinya tetap terenkripsi di TV.</string>
+    <string name="adgt_dica_chave">Dibuat di AdGuard DNS, di Pengaturan → Kunci API</string>
+    <string name="adgt_ligar">Hubungkan TV ke AdGuard</string>
+    <string name="adgt_pais">Kontrol orang tua di AdGuard</string>
+    <string name="adgt_youtube">YouTube aman</string>
+    <string name="adgt_busca">Pencarian aman</string>
+    <string name="adgt_adulto">Blokir situs dewasa</string>
+    <string name="adgt_servicos">Layanan diblokir</string>
+    <string name="adgt_salvar_pais">Simpan kontrol orang tua</string>
+    <string name="adgt_dia">24 jam terakhir</string>
+    <string name="adgt_falta_ligar">Kunci tersimpan. TV belum dihubungkan.</string>
+    <string name="adgt_ativo">Aktif: internet TV lewat AdGuard.</string>
+    <string name="adgt_fora">Terhubung ke akun, tetapi internet TV sedang tidak lewat AdGuard.</string>
+    <string name="adgt_nao_gravou">Kontrol orang tua tidak tersimpan di AdGuard terakhir kali.</string>
+    <string name="adgt_ligando">Menghubungkan… (hingga 30 dtk)</string>
+    <string name="adgt_voltou">AdGuard tidak menjawab; TV kembali ke server internet sebelumnya.</string>
+    <string name="adgt_desligar_q">Matikan AdGuard di TV?</string>
+    <string name="adgt_desligar_msg">Server internet TV kembali seperti semula dan kunci dihapus dari TV. Tidak ada yang berubah di akun AdGuard Anda: hapus server \"Sofaly · …\" di situs jika mau.</string>
+    <string name="adgt_err_chave">AdGuard menolak kunci (pastikan disalin utuh)</string>
+    <string name="adgt_err_plano">Paket akun AdGuard tidak mengizinkan ini</string>
+    <string name="adgt_err_limite">Akun AdGuard mencapai batas perangkat atau server</string>
+    <string name="adgt_err_espere">AdGuard meminta menunggu; coba lagi dalam 1 menit</string>
+    <string name="adgt_err_servidor">Server TV di AdGuard diganti nama atau dihapus; hubungkan lagi</string>
+    <string name="adgt_err_rede">TV tidak bisa menghubungi AdGuard (internet?)</string>
+    <string name="adgt_err_outro">AdGuard memberi jawaban tak terduga</string>
+    <string name="adgt_chave_invalida">Kunci tidak valid (tempel seluruh kunci yang dibuat di AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">Tidak bisa menyimpan kunci terenkripsi</string>
+    <string name="adgt_desligar">Matikan AdGuard di TV</string>
+    <string name="adgt_desligar_det">Server internet kembali seperti semula</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d diblokir)</string>
+</resources>

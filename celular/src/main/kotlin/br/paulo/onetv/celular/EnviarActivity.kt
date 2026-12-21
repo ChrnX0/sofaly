@@ -14,6 +14,7 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 
@@ -200,8 +201,8 @@ class EnviarActivity : Activity() {
         livre = r.json?.optLong("livre", Long.MAX_VALUE) ?: Long.MAX_VALUE
         val lista = r.json?.optJSONArray("itens") ?: return emptySet()
         val itens = (0 until lista.length()).mapNotNull { lista.optJSONObject(it) }
-        tamanhos = itens.associate { it.optString("nome") to it.optLong("tamanho", -1L) }
-        return itens.map { it.optString("nome") }.toSet()
+        tamanhos = itens.associate { it.optText("nome") to it.optLong("tamanho", -1L) }
+        return itens.map { it.optText("nome") }.toSet()
     }
 
     private fun mandar(item: Item, pasta: String, nome: String, indice: Int, total: Int): Int {

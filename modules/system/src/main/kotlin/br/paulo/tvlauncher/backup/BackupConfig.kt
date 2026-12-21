@@ -8,6 +8,7 @@ import br.paulo.tvlauncher.PackageMigrationRules
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.Timer
 import br.paulo.tvlauncher.alarm.Despertador
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.ChecagensPainel
 import java.io.File
 import org.json.JSONArray
@@ -113,7 +114,7 @@ object BackupConfig {
      */
     fun validar(ctx: Context, json: JSONObject): JSONObject {
         if (json.optInt("versao") != 2) throw IllegalArgumentException("versão de backup desconhecida: ${json.opt("versao")}")
-        if (json.optString("pacote") != ctx.packageName) throw IllegalArgumentException("backup de outro app: ${json.optString("pacote")}")
+        if (json.optText("pacote") != ctx.packageName) throw IllegalArgumentException("backup de outro app: ${json.optText("pacote")}")
         val arquivos = json.optJSONObject("arquivos") ?: throw IllegalArgumentException("sem \"arquivos\"")
         for (nome in arquivos.keys()) {
             if (nome !in ARQUIVOS) throw IllegalArgumentException("arquivo desconhecido no backup: $nome")
@@ -121,7 +122,7 @@ object BackupConfig {
             val prefs = arquivos.optJSONObject(nome) ?: throw IllegalArgumentException("\"$nome\" não é um objeto")
             for (chave in prefs.keys()) {
                 val item = prefs.optJSONObject(chave) ?: throw IllegalArgumentException("$nome/$chave não é um objeto")
-                val t = item.optString("t")
+                val t = item.optText("t")
                 if (t !in setOf("b", "i", "l", "f", "s", "ss")) throw IllegalArgumentException("$nome/$chave: tipo '$t' desconhecido")
                 if (!item.has("v") || item.isNull("v")) throw IllegalArgumentException("$nome/$chave: sem valor")
                 // Confere que o valor é do tipo dito (getX lança JSONException se não for).
@@ -163,7 +164,7 @@ object BackupConfig {
      * aberto, do mesmo jeito que a migração faz com as prefs. Nomes de classe (br.paulo.tvlauncher.X) não mudam.
      */
     fun doPacoteDeHoje(ctx: Context, texto: String): String {
-        val pacote = runCatching { JSONObject(texto).optString("pacote") }.getOrNull() ?: return texto
+        val pacote = runCatching { JSONObject(texto).optText("pacote") }.getOrNull() ?: return texto
         if (pacote == ctx.packageName || !AppIdentity.ours(pacote)) return texto
         return PackageMigrationRules.rewritePackage(texto, de = pacote, para = ctx.packageName)
     }

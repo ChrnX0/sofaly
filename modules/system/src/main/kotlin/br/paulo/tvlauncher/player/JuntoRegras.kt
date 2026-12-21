@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.ClockAge
 import br.paulo.tvlauncher.PlayPolicy
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -66,7 +67,7 @@ object JuntoRegras {
         val a = try { org.json.JSONArray(paresJson) } catch (_: Exception) { return emptyList() }
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val h = o.optString("nome").lowercase()
+            val h = o.optText("nome").lowercase()
             if (!br.paulo.tvlauncher.NomeNo.ehTv(h) || !HOST.matches(h) || h == eu) null else Tv(h, o.optBoolean("online"))
         }.distinctBy { it.host }.sortedWith(compareBy({ !it.online }, { it.host }))
     }
@@ -178,9 +179,9 @@ object JuntoRegras {
         o ?: return null
         val seq = o.optLong("seq", -1).takeIf { it >= 0 } ?: return null
         val pos = o.optLong("pos", -1).takeIf { it in 0..(48L * 3_600_000) } ?: return null
-        val chave = o.optString("chave").takeIf { it.isNotEmpty() }
+        val chave = o.optText("chave").takeIf { it.isNotEmpty() }
         if (chave != null && (chave.length > 220 || tipoDaChave(chave) == null)) return null
-        val reacao = o.optString("reacao").takeIf { it in REACOES }
+        val reacao = o.optText("reacao").takeIf { it in REACOES }
         return Evento(seq, o.optBoolean("tocando"), pos, o.optLong("atraso", 0).coerceIn(0, 5_000), chave, reacao, o.optBoolean("sair"))
     }
 
@@ -200,10 +201,10 @@ object JuntoRegras {
 
     fun conviteDeJson(o: JSONObject?, agora: Long): Convite? {
         o ?: return null
-        val t = o.optString("token").takeIf(::tokenValido) ?: return null
-        val de = hostCurto(o.optString("de")) ?: return null
-        val chave = o.optString("chave").takeIf { it.length <= 220 && tipoDaChave(it) != null } ?: return null
-        val titulo = o.optString("titulo").filter { it.isLetterOrDigit() || it in " .,:;!?'&()-·" }.replace(Regex("\\s+"), " ").trim().take(80)
+        val t = o.optText("token").takeIf(::tokenValido) ?: return null
+        val de = hostCurto(o.optText("de")) ?: return null
+        val chave = o.optText("chave").takeIf { it.length <= 220 && tipoDaChave(it) != null } ?: return null
+        val titulo = o.optText("titulo").filter { it.isLetterOrDigit() || it in " .,:;!?'&()-·" }.replace(Regex("\\s+"), " ").trim().take(80)
         return Convite(t, de, titulo.ifEmpty { "?" }, chave, agora)
     }
 
@@ -253,15 +254,15 @@ object JuntoRegras {
 
     fun continuarDeJson(o: JSONObject?): Continuar? {
         o ?: return null
-        val de = hostCurto(o.optString("de")) ?: return null
-        val chave = o.optString("chave").takeIf { it.length <= 220 && tipoDaChave(it) != null } ?: return null
+        val de = hostCurto(o.optText("de")) ?: return null
+        val chave = o.optText("chave").takeIf { it.length <= 220 && tipoDaChave(it) != null } ?: return null
         val pos = o.optLong("pos", -1).takeIf { it in 0..(48L * 3_600_000) } ?: return null
         // Sem o token de uso único não há como conferir de volta com a TV que diz ter mandado: recusa (revisor de segurança,
         // 24/11/2026: o "de" é o próprio chamador quem declara, e a rota está aberta na internet pelo Funnel).
-        val token = o.optString("token").takeIf { tokenValido(it) } ?: return null
-        val url = o.optString("url").takeIf { u -> u.length <= 2_000 && ESQUEMAS_CASA.any { u.startsWith(it) } && u.none { it.code < 32 } &&
+        val token = o.optText("token").takeIf { tokenValido(it) } ?: return null
+        val url = o.optText("url").takeIf { u -> u.length <= 2_000 && ESQUEMAS_CASA.any { u.startsWith(it) } && u.none { it.code < 32 } &&
             (!u.startsWith("http://") || hostDaCasa(u.removePrefix("http://").substringBefore('/').substringBefore('?').substringAfterLast('@'))) }
-        val titulo = o.optString("titulo").filter { it.isLetterOrDigit() || it in " .,:;!?'&()-·" }.replace(Regex("\\s+"), " ").trim().take(80)
+        val titulo = o.optText("titulo").filter { it.isLetterOrDigit() || it in " .,:;!?'&()-·" }.replace(Regex("\\s+"), " ").trim().take(80)
         return Continuar(titulo.ifEmpty { "?" }, chave, pos, url, de, token)
     }
 

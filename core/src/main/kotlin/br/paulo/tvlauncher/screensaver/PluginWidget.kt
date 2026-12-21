@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.screensaver
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -43,7 +44,7 @@ object PluginWidget {
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val id = o.optInt("id", -1)
-            val p = o.optString("provider")
+            val p = o.optText("provider")
             if (id < 0 || !componenteValido(p)) return@mapNotNull null
             val e = Escolhido(id, p, o.optInt("x"), o.optInt("y"), o.optInt("w"), o.optInt("h"))
             // Lugar fora da grade (grade mudou, arquivo velho): fica sem lugar e ganha um na próxima montagem.

@@ -1,5 +1,6 @@
 package br.paulo.onetv.celular
 
+import br.paulo.tvlauncher.optText
 import java.text.Normalizer
 import org.json.JSONObject
 
@@ -21,9 +22,9 @@ object AppsRegras {
         for (i in 0 until a.length()) {
             val o = a.optJSONObject(i) ?: continue
             if (!o.optBoolean("abrivel", false) || o.optBoolean("oculto", false) || o.optBoolean("desativado", false)) continue
-            val pacote = o.optString("pacote", "")
+            val pacote = o.optText("pacote", "")
             if (pacote.isEmpty() || !pacoteValido(pacote)) continue
-            val nome = o.optString("nome", "").trim().ifEmpty { pacote }
+            val nome = o.optText("nome", "").trim().ifEmpty { pacote }
             saida.add(App(pacote, nome))
         }
         return saida.sortedWith(compareBy({ chave(it.nome) }, { it.pacote }))

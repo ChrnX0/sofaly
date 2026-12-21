@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">VOLTAR</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Lembretes</string>
-    <string name="cuidar_sem_lembretes">Nenhum lembrete. Escreva pelo celular (linha abaixo).</string>
+    <string name="cuidar_sem_lembretes">Nenhum lembrete.</string>
     <string name="cuidar_lembrete_celular">Escrever lembretes pelo celular</string>
     <string name="cuidar_lembrete_celular_det">Abre o painel já no Cuidar de longe</string>
     <string name="cuidar_prazo">Prazo para confirmar</string>

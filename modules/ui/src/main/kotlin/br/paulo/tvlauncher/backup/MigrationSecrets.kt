@@ -5,6 +5,7 @@ import android.util.Log
 import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.UnifiArmazem
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerDados
 import br.paulo.tvlauncher.player.ServicosContas
@@ -59,24 +60,24 @@ object MigrationSecrets {
             if (!r) Log.w(TAG, "migração: $nome não passou")
         }
         passo("iptv") { PlayerArmazem.substituirContas(app, PlayerDados.fontesDeJson(s.optJSONArray("iptv")?.toString())) }
-        s.optString("unifi").ifEmpty { null }?.let { passo("unifi") { UnifiArmazem.definirChave(app, it) } }
-        s.optString("adguard").ifEmpty { null }?.let { passo("adguard") { br.paulo.tvlauncher.network.AdGuardStore.definirChave(app, it) } }
-        s.optString("tailscale").ifEmpty { null }?.let { passo("tailscale") { TunelTailscale.definirChave(app, it) } }
-        s.optString("casa_ha").ifEmpty { null }?.let { passo("casa_ha") { CasaHA.definirToken(app, it) } }
-        s.optString("servicos").ifEmpty { null }?.let { passo("servicos") { ServicosContas.restaurarDoBackup(app, it) } }
-        s.optString("noturno_senha").ifEmpty { null }?.let { passo("backup noturno") { BackupNoturno.definirSenha(app, it) } }
-        s.optString("relay").ifEmpty { null }?.let { passo("relay") { br.paulo.tvlauncher.relay.RelayTv.deMigracao(app, it) } }
-        val email = s.optString("drive_email"); val refresh = s.optString("drive_refresh")
+        s.optText("unifi").ifEmpty { null }?.let { passo("unifi") { UnifiArmazem.definirChave(app, it) } }
+        s.optText("adguard").ifEmpty { null }?.let { passo("adguard") { br.paulo.tvlauncher.network.AdGuardStore.definirChave(app, it) } }
+        s.optText("tailscale").ifEmpty { null }?.let { passo("tailscale") { TunelTailscale.definirChave(app, it) } }
+        s.optText("casa_ha").ifEmpty { null }?.let { passo("casa_ha") { CasaHA.definirToken(app, it) } }
+        s.optText("servicos").ifEmpty { null }?.let { passo("servicos") { ServicosContas.restaurarDoBackup(app, it) } }
+        s.optText("noturno_senha").ifEmpty { null }?.let { passo("backup noturno") { BackupNoturno.definirSenha(app, it) } }
+        s.optText("relay").ifEmpty { null }?.let { passo("relay") { br.paulo.tvlauncher.relay.RelayTv.deMigracao(app, it) } }
+        val email = s.optText("drive_email"); val refresh = s.optText("drive_refresh")
         if (email.isNotEmpty() && refresh.isNotEmpty()) passo("drive") { DriveBackup.guardarConta(app, email, refresh) }
-        s.optString("media_accounts").ifEmpty { null }?.let { passo("media") { br.paulo.tvlauncher.player.MidiaArmazem.deMigracao(app, it) } }
+        s.optText("media_accounts").ifEmpty { null }?.let { passo("media") { br.paulo.tvlauncher.player.MidiaArmazem.deMigracao(app, it) } }
         s.optJSONObject("subtitles_account")?.let { o ->
             passo("subtitles") {
                 br.paulo.tvlauncher.player.LegendaBaixar.definirConta(app,
-                    br.paulo.tvlauncher.player.LegendaBaixar.Conta(o.optString("key"), o.optString("user"), o.optString("password"))).isSuccess
+                    br.paulo.tvlauncher.player.LegendaBaixar.Conta(o.optText("key"), o.optText("user"), o.optText("password"))).isSuccess
             }
         }
         s.optJSONObject("sofy_ai_keys")?.let { o ->
-            for (slot in listOf("", br.paulo.tvlauncher.observer.SofyAi.BACKUP)) o.optString(slot.ifEmpty { "main" }).ifEmpty { null }?.let { k ->
+            for (slot in listOf("", br.paulo.tvlauncher.observer.SofyAi.BACKUP)) o.optText(slot.ifEmpty { "main" }).ifEmpty { null }?.let { k ->
                 passo("sofy_ai $slot") { br.paulo.tvlauncher.observer.SofyAi.restoreKeyFromMigration(app, slot, k) }
             }
         }

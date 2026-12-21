@@ -109,6 +109,7 @@ async function carregarStorage() {
   if (!r || typeof r.shell !== 'boolean') { mostrar(status, textoErro(RESPOSTA_INCOMPLETA())); return; }
   if (!r.shell) { mostrar(status, 'Precisa do acesso avançado do Sofaly (Configurações > Avançado).'); return; }
   $('storageTv').textContent = `Memória da TV: ${tamanhoLegivel(r.livreTv)} livres de ${tamanhoLegivel(r.totalTv)}`;
+  $('storageTv').style.setProperty('--usado', (r.totalTv > 0 ? 100 - (r.livreTv / r.totalTv) * 100 : 0) + '%');   // a barra embaixo do texto
   if (r.tarefa === 'copiar pen drive' && r.progresso && r.progresso.total > 0) {
     status.textContent = '';
     status.hidden = false;

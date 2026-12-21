@@ -14,7 +14,8 @@ import java.io.File
  * A/B no mesmo APK: `EXTRAS --es o abertura_ab --es desligar adiar` (vale na próxima abertura a frio; `nenhuma` religa).
  * Partes: `adiar` (esta chave), `gpu` ([RenderWarmUp]), `fundo` (a imagem pronta da foto depois do 1º quadro,
  * PhotoBackground) e `relogio` (a barra de cima sem os 3 relógios que a ilha no canto esconde, HomeScreenBuild); várias
- * com vírgula (`adiar,gpu`). Também valem para o ACORDAR (lidas no começo do processo): `logo_leve` e `logo_ocioso`
+ * com vírgula (`adiar,gpu`). Em toda tela com a foto de fundo: `vidro` (a imagem pronta do GlassDrawable feita fora da
+ * thread da tela). Também valem para o ACORDAR (lidas no começo do processo): `logo_leve` e `logo_ocioso`
  * (a saída da logo, SplashOverlay) e `quem_depois` ("Quem está vendo?" só depois da logo, HomeAmbient).
  */
 object ColdOpenDefer {

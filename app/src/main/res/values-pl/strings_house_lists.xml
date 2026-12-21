@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Domowe daty i listy</string>
+    <string name="tvl_titulo_det">Urodziny, odliczania, przypomnienia, Twoje usługi i waluty</string>
+    <string name="tvl_aniversarios">Urodziny (%1$d)</string>
+    <string name="tvl_contagens">Odliczania (%1$d)</string>
+    <string name="tvl_lembretes">Domowe przypomnienia (%1$d)</string>
+    <string name="tvl_servicos">Twoje usługi (%1$d)</string>
+    <string name="tvl_nome">Jaka nazwa?</string>
+    <string name="tvl_mes">Jaki miesiąc?</string>
+    <string name="tvl_dia">Jaki dzień?</string>
+    <string name="tvl_ano">Jaki rok?</string>
+    <string name="tvl_ano_escrever">Wpisz rok</string>
+    <string name="tvl_ano_det">Gdy podasz rok urodzenia, telewizor pokaże też wiek</string>
+    <string name="tvl_sem_ano">Bez roku</string>
+    <string name="tvl_dia_todo">Cały dzień</string>
+    <string name="tvl_mudar">Zmień</string>
+    <string name="tvl_texto">O czym ma przypomnieć telewizor?</string>
+    <string name="tvl_url">Adres usługi</string>
+    <string name="tvl_invalido">Nie udało się zapisać. Sprawdź tekst, datę lub adres</string>
+    <string name="tvl_moedas_max">Maksymalna liczba walut: %1$d</string>
+    <string name="tvl_lembrete_novo">Napisz przypomnienie</string>
+    <string name="tvl_lembrete_novo_det">O czym, w jakie dni i o której</string>
+</resources>

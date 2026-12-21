@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.Estilo
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -53,7 +54,7 @@ object MemoriaSerie {
         val o = JSONObject(t ?: "{}")
         o.keys().asSequence().mapNotNull { k ->
             val e = o.optJSONObject(k) ?: return@mapNotNull null
-            k to Escolha(if (e.has("l")) e.optString("l") else null, if (e.has("v")) e.optDouble("v").toFloat() else null,
+            k to Escolha(if (e.has("l")) e.optText("l") else null, if (e.has("v")) e.optDouble("v").toFloat() else null,
                 if (e.has("a")) e.optLong("a") else null, e.optLong("em"))
         }.toMap()
     } catch (_: Exception) { emptyMap() }

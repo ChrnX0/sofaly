@@ -13,6 +13,7 @@ import br.paulo.tvlauncher.home.CruzLogica
 import br.paulo.tvlauncher.home.HomeApps
 import br.paulo.tvlauncher.home.Organizacao
 import br.paulo.tvlauncher.home.ProgressRules
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.PlayerCarga
 import br.paulo.tvlauncher.player.PlayerFiltro
@@ -40,12 +41,12 @@ import org.json.JSONObject
 object TodayOnTv {
     fun rotear(app: Context, metodo: String, rota: String, corpo: JSONObject?, convidado: Boolean, ip: String): Pair<Int, JSONObject>? = when {
         metodo == "GET" && rota == "" -> 200 to hoje(app, convidado)
-        metodo == "POST" && rota == "/open" -> abrir(app, corpo?.optString("id"), ip)
+        metodo == "POST" && rota == "/open" -> abrir(app, corpo?.optText("id"), ip)
         else -> null
     }
 
     fun hoje(app: Context, convidado: Boolean): JSONObject {
-        val esconderPessoal = TodayRules.esconderPessoal(convidado, runCatching { ModoVisita.ativo(app) }.getOrDefault(false))
+        val esconderPessoal = TodayRules.esconderPessoal(convidado, ModoVisita.ativo(app))
         return JSONObject()
             .put("continue", JSONArray().also { a -> runCatching { continuar(app) }.getOrDefault(emptyList()).forEach { c ->
                 a.put(JSONObject().put("id", c.id).put("kind", c.tipo).put("title", c.titulo).put("subtitle", c.detalhe)
@@ -112,9 +113,11 @@ object TodayOnTv {
                     nomes[pkg] = runCatching { ri.loadLabel(pm).toString() }.getOrDefault(pkg)
             }
         }
-        val visita = runCatching { ModoVisita.ativo(app) }.getOrDefault(false)
-        val daVisita = if (visita) runCatching { ModoVisita.apps(app) }.getOrDefault(emptySet()) else emptySet()
-        val ocultos = runCatching { Organizacao.ocultos(app) }.getOrDefault(emptySet())
+        // Sem runCatching nas travas (21/12): se a leitura falhar, a lista inteira falha (quem chama devolve vazio) em vez
+        // de mostrar tudo como se não houvesse trava.
+        val visita = ModoVisita.ativo(app)
+        val daVisita = if (visita) ModoVisita.apps(app) else emptySet()
+        val ocultos = Organizacao.ocultos(app)
         val prefs = app.getSharedPreferences("cruz_apps", Context.MODE_PRIVATE)
         val agora = System.currentTimeMillis()
         val freq = prefs.all.mapNotNull { (k, v) ->
@@ -129,7 +132,7 @@ object TodayOnTv {
 
     /** Compromissos de hoje que ainda não acabaram (somem no Modo Visita, como na HOME). */
     internal fun agenda(app: Context): List<Agenda.Evento> {
-        if (runCatching { ModoVisita.ativo(app) }.getOrDefault(false)) return emptyList()
+        if (ModoVisita.ativo(app)) return emptyList()
         val agora = System.currentTimeMillis()
         val c = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }
         val de = c.timeInMillis
@@ -157,8 +160,8 @@ object TodayOnTv {
     private fun lancar(app: Context, alvo: TodayRules.Alvo): String? {
         val infantil = (alvo == TodayRules.Alvo.Serie || alvo == TodayRules.Alvo.Filme) &&
             runCatching { PlayerArmazem.parental(app).infantil }.getOrDefault(true)
-        val visita = alvo is TodayRules.Alvo.App && runCatching { ModoVisita.ativo(app) }.getOrDefault(false)
-        val daVisita = if (visita) runCatching { ModoVisita.apps(app) }.getOrDefault(emptySet()) else emptySet()
+        val visita = alvo is TodayRules.Alvo.App && ModoVisita.ativo(app)
+        val daVisita = if (visita) ModoVisita.apps(app) else emptySet()
         if (!TodayRules.podeAbrir(alvo, infantil, visita, daVisita)) return "indisponível neste modo"
         return when (alvo) {
             is TodayRules.Alvo.App -> if (!ChecagensPainel.pacoteValido(alvo.pacote)) "pacote inválido" else PainelControle.abrir(app, alvo.pacote)

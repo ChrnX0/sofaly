@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.network
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -29,7 +30,7 @@ object HomeAssistantLight {
     fun isDimmable(id: String, attributes: JSONObject?): Boolean {
         if (!id.startsWith("light.") || attributes == null) return false
         val modes = attributes.optJSONArray("supported_color_modes") ?: return attributes.has("brightness")
-        return (0 until modes.length()).any { modes.optString(it) != "onoff" }
+        return (0 until modes.length()).any { modes.optText(it) != "onoff" }
     }
 
     /** "brightness" do Home Assistant (0-255) em porcentagem, 1-100; null quando não vem (luz apagada). */
@@ -55,7 +56,7 @@ object HomeAssistantLight {
     fun tones(id: String, attributes: JSONObject?): List<Tone> {
         if (!id.startsWith("light.") || attributes == null) return emptyList()
         val a = attributes.optJSONArray("supported_color_modes") ?: return emptyList()
-        val modes = (0 until a.length()).map { a.optString(it) }.toSet()
+        val modes = (0 until a.length()).map { a.optText(it) }.toSet()
         val color = modes.any { it in setOf("hs", "xy", "rgb", "rgbw", "rgbww") }
         return when {
             color -> Tone.values().toList()

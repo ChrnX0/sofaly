@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -432,7 +433,7 @@ object ManutencaoRegras {
         val arr = o.getJSONArray("passos")
         Relatorio(o.getLong("em"), (0 until arr.length()).map { i ->
             val p = arr.getJSONObject(i)
-            Passo(p.getString("nome"), Resultado.valueOf(p.getString("resultado").uppercase()), p.optString("detalhe"))
+            Passo(p.getString("nome"), Resultado.valueOf(p.getString("resultado").uppercase()), p.optText("detalhe"))
         }, o.optBoolean("mostrado"))
     } catch (e: Exception) { null }
 }

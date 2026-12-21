@@ -13,11 +13,14 @@ import br.paulo.tvlauncher.panel.PainelArmazem
 import br.paulo.tvlauncher.panel.PainelWeb
 import br.paulo.tvlauncher.family.CuidarDeLongeTv
 import br.paulo.tvlauncher.home.ExtrasPlugin
+import br.paulo.tvlauncher.settings.diasNaTv
+import br.paulo.tvlauncher.settings.horaNaTv
+import br.paulo.tvlauncher.settings.textoNaTv
 
 /**
  * Configurações > Família > Cuidar de longe (ideias 77, 78, 79). Tudo desligado de fábrica. Aqui se escolhe quem recebe,
- * quais avisos, a tecla de ajuda, prazos e a hora de costume; os lembretes se escrevem pelo celular (painel, mais fácil
- * de digitar) e aqui só se veem e apagam. Ligar = a pergunta grande de consentimento (CuidarTelaActivity), que só aceita
+ * quais avisos, a tecla de ajuda, prazos, a hora de costume e os lembretes (escrever, mudar e apagar, desde 21/12/2026; o
+ * celular continua como atalho). Ligar = a pergunta grande de consentimento (CuidarTelaActivity), que só aceita
  * o controle de verdade. Desligar retira o consentimento na hora.
  */
 class CuidarDeLongeActivity : Activity() {
@@ -111,9 +114,16 @@ class CuidarDeLongeActivity : Activity() {
         if (c.lembretes.isEmpty()) lista.addView(Estilo.texto(this, Estilo.Papel.LEGENDA, getString(R.string.cuidar_sem_lembretes)).apply {
             textSize = Estilo.Leitura.ITEM_DETALHE; setPaddingRelative(Estilo.dp(context, 8), 0, 0, Estilo.dp(context, Estilo.E1)) })
         for (l in c.lembretes) linha("${l.hhmm}  ${l.texto}", diasTexto(l.dias), naLinha = true) {
-            Estilo.lista(this, "${l.hhmm}  ${l.texto}", listOf(getString(R.string.cuidar_apagar), getString(R.string.cuidar_cancelar))) { i ->
-                if (i == 0) { CuidarDeLongeTv.removerLembrete(this, l.id); montar() }
+            Estilo.lista(this, "${l.hhmm}  ${l.texto}", listOf(getString(R.string.tvl_mudar), getString(R.string.cuidar_apagar), getString(R.string.cuidar_cancelar))) { i ->
+                when (i) {
+                    0 -> escreverLembrete(l)
+                    1 -> { CuidarDeLongeTv.removerLembrete(this, l.id); montar() }
+                }
             }
+        }
+        linha(getString(R.string.tvl_lembrete_novo), getString(R.string.tvl_lembrete_novo_det)) {
+            if (c.lembretes.size >= CuidarDeLonge.MAX_LEMBRETES) AvisoTv.rapido(this, getString(R.string.cuidar_titulo), getString(R.string.tvm_cheia))
+            else escreverLembrete(null)
         }
         linha(getString(R.string.cuidar_lembrete_celular), getString(R.string.cuidar_lembrete_celular_det)) { qrPainel() }
         linha(getString(R.string.cuidar_prazo), getString(R.string.cuidar_prazo_det), getString(R.string.cuidar_minutos, c.prazoMin)) {
@@ -149,6 +159,20 @@ class CuidarDeLongeActivity : Activity() {
         val t = tela!!
         setContentView(t.root)
         t.start(linhas.getOrNull(if (foco >= 0) foco.coerceAtMost(linhas.size - 1) else 0))
+    }
+
+    /** Texto, dias e hora, na mesma regra do painel ([CuidarDeLonge.salvarLembrete]). Mudar mantém o id e o "Feito". */
+    private fun escreverLembrete(antes: CuidarDeLonge.Lembrete?) {
+        textoNaTv(getString(R.string.tvl_texto), getString(R.string.tvl_texto), antes?.texto, CuidarDeLonge.MAX_TEXTO) { texto ->
+            diasNaTv(antes?.dias ?: CuidarDeLonge.TODO_DIA) { dias ->
+                // "O dia todo" só existe sem o Feito (sem hora não há prazo para confirmar).
+                horaNaTv(antes?.takeIf { !it.diaTodo }?.let { it.hora * 60 + it.minuto }, diaTodo = antes?.feito == false) { minuto ->
+                    val l = CuidarDeLonge.Lembrete(antes?.id ?: 0, minuto?.div(60) ?: -1, minuto?.rem(60) ?: -1, dias, texto, antes?.feito ?: true)
+                    CuidarDeLongeTv.mudar(this) { it.copy(lembretes = CuidarDeLonge.salvarLembrete(it.lembretes, l)) }
+                    montar()
+                }
+            }
+        }
     }
 
     private fun diasTexto(dias: Int): String {

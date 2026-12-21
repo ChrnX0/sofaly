@@ -58,8 +58,8 @@ object Rotinas {
         return (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.mapNotNull {
             try {
                 Rotina(it.getInt("id"), it.getInt("hora").coerceIn(0, 23), it.getInt("minuto").coerceIn(0, 59),
-                    it.optInt("dias") and 0b1111111, Acao.valueOf(it.getString("acao")), it.optString("pacote"),
-                    it.optInt("ocioso"), it.optBoolean("ativa", true), it.optString("cena"))
+                    it.optInt("dias") and 0b1111111, Acao.valueOf(it.getString("acao")), it.optText("pacote"),
+                    it.optInt("ocioso"), it.optBoolean("ativa", true), it.optText("cena"))
             } catch (e: Exception) { null }   // item estragado (backup antigo, versão futura): ignora só ele
         }.sortedWith(compareBy({ it.hora }, { it.minuto }))
     }

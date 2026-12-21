@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.TvDeVolta
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -101,11 +102,11 @@ object PlayerDados {
         val a = runCatching { JSONArray(texto ?: return emptyList()) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val id = o.optString("id"); val tipo = o.optString("tipo"); val end = o.optString("endereco")
+            val id = o.optText("id"); val tipo = o.optText("tipo"); val end = o.optText("endereco")
             if (id.isEmpty() || end.isEmpty() || (tipo != FonteTv.TIPO_M3U && tipo != FonteTv.TIPO_XTREAM)) null
-            else FonteTv(id, o.optString("nome"), tipo, end, o.optString("usuario"), o.optString("senha"), o.optString("guia"),
-                o.optJSONArray("reservas")?.let { r -> (0 until r.length()).mapNotNull { j -> r.optString(j).takeIf { M3u.urlAceita(it) } } }.orEmpty().take(3),
-                o.optString("guiaExtra").takeIf { M3u.urlAceita(it) }.orEmpty())
+            else FonteTv(id, o.optText("nome"), tipo, end, o.optText("usuario"), o.optText("senha"), o.optText("guia"),
+                o.optJSONArray("reservas")?.let { r -> (0 until r.length()).mapNotNull { j -> r.optText(j).takeIf { M3u.urlAceita(it) } } }.orEmpty().take(3),
+                o.optText("guiaExtra").takeIf { M3u.urlAceita(it) }.orEmpty())
         }
     }
 
@@ -148,8 +149,8 @@ object PlayerDados {
     /** Os canais do JSON do cache como estão guardados (item que não é objeto fica de fora, como sempre). */
     fun guardadosDeArray(a: JSONArray): List<CanalGuardado> = (0 until a.length()).mapNotNull { i ->
         val o = a.optJSONObject(i) ?: return@mapNotNull null
-        CanalGuardado(o.optString("id"), o.optString("nome"), o.optInt("n"), o.optString("g"), o.optString("logo"),
-            o.optString("url"), o.optString("guia"), o.optString("ua"), o.optInt("arq"), o.optLong("add"), o.optString("dg"))
+        CanalGuardado(o.optText("id"), o.optText("nome"), o.optInt("n"), o.optText("g"), o.optText("logo"),
+            o.optText("url"), o.optText("guia"), o.optText("ua"), o.optInt("arq"), o.optLong("add"), o.optText("dg"))
     }
 
     /** Converte a lista já aberta. Quem precisa saber que o texto NÃO era uma lista abre o [JSONArray] e chama esta (sem ler duas vezes). */

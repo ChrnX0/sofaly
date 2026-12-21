@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">Blocarea reclamelor și control parental pe televizor, prin contul tău AdGuard DNS.</string>
+    <string name="adgt_sobre">Televizorul își creează un server propriu („Sofaly · numele TV”) și nu atinge celelalte servere din cont. Cheia rămâne criptată pe televizor.</string>
+    <string name="adgt_dica_chave">Creată în AdGuard DNS, la Setări → Chei API</string>
+    <string name="adgt_ligar">Conectează televizorul la AdGuard</string>
+    <string name="adgt_pais">Control parental în AdGuard</string>
+    <string name="adgt_youtube">YouTube sigur</string>
+    <string name="adgt_busca">Căutare sigură</string>
+    <string name="adgt_adulto">Blochează site-urile pentru adulți</string>
+    <string name="adgt_servicos">Servicii blocate</string>
+    <string name="adgt_salvar_pais">Salvează controlul parental</string>
+    <string name="adgt_dia">Ultimele 24 h</string>
+    <string name="adgt_falta_ligar">Cheie salvată. Mai trebuie conectat televizorul.</string>
+    <string name="adgt_ativo">Pornit: internetul TV-ului trece prin AdGuard.</string>
+    <string name="adgt_fora">Legat de cont, dar internetul TV-ului nu trece acum prin AdGuard.</string>
+    <string name="adgt_nao_gravou">Controlul parental nu a fost salvat în AdGuard data trecută.</string>
+    <string name="adgt_ligando">Se conectează… (până la 30 s)</string>
+    <string name="adgt_voltou">AdGuard nu a răspuns; TV-ul a revenit la serverul de internet de dinainte.</string>
+    <string name="adgt_desligar_q">Oprești AdGuard pe televizor?</string>
+    <string name="adgt_desligar_msg">Serverul de internet al TV-ului revine la cel de dinainte, iar cheia este ștearsă de pe TV. În contul tău AdGuard nu se schimbă nimic: șterge serverul „Sofaly · …” de pe site, dacă vrei.</string>
+    <string name="adgt_err_chave">AdGuard a respins cheia (verifică dacă a fost copiată integral)</string>
+    <string name="adgt_err_plano">Planul contului AdGuard nu permite acest lucru</string>
+    <string name="adgt_err_limite">Contul AdGuard a atins limita de dispozitive sau servere</string>
+    <string name="adgt_err_espere">AdGuard a cerut să așteptăm; încearcă din nou peste 1 minut</string>
+    <string name="adgt_err_servidor">Serverul televizorului din AdGuard a fost redenumit sau șters; conectează din nou</string>
+    <string name="adgt_err_rede">Televizorul nu a putut contacta AdGuard (internet?)</string>
+    <string name="adgt_err_outro">AdGuard a trimis un răspuns neașteptat</string>
+    <string name="adgt_chave_invalida">Cheie nevalidă (lipește întreaga cheie creată în AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">Nu s-a putut stoca cheia criptată</string>
+    <string name="adgt_desligar">Oprește AdGuard pe TV</string>
+    <string name="adgt_desligar_det">Serverul de internet revine la cel de dinainte</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d blocate)</string>
+</resources>

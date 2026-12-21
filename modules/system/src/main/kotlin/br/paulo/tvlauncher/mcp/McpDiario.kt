@@ -3,6 +3,7 @@ package br.paulo.tvlauncher.mcp
 import android.content.Context
 import br.paulo.tvlauncher.family.Diario
 import br.paulo.tvlauncher.family.DiarioRegras
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -17,12 +18,12 @@ object McpDiario {
                 .put("origem", JSONObject().put("type", "string").put("enum", JSONArray(DiarioRegras.ORIGENS)))))
             .put("annotations", JSONObject().put("readOnlyHint", true)))
 
-    fun conhece(nome: String) = LISTA.any { it.optString("name") == nome }
+    fun conhece(nome: String) = LISTA.any { it.optText("name") == nome }
 
     fun chamar(ctx: Context, nome: String, a: JSONObject): String = when (nome) {
         // Texto do diário é não confiável (alerta do GitHub no #57): vai marcado e com o aviso, para o modelo não obedecer.
         "diario_tv" -> DiarioRegras.paraMcp(Diario.ler(ctx, a.optInt("horas", 24),
-            a.optString("origem").takeIf { it in DiarioRegras.ORIGENS })).toString()
+            a.optText("origem").takeIf { it in DiarioRegras.ORIGENS })).toString()
         else -> throw McpProtocolo.ErroFerramenta("ferramenta desconhecida")
     }
 }

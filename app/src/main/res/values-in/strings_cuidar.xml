@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">KEMBALI</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Pengingat</string>
-    <string name="cuidar_sem_lembretes">Tidak ada pengingat. Tulis di ponsel (baris di bawah).</string>
+    <string name="cuidar_sem_lembretes">Tidak ada pengingat.</string>
     <string name="cuidar_lembrete_celular">Tulis pengingat di ponsel</string>
     <string name="cuidar_lembrete_celular_det">Membuka panel langsung di Peduli dari jauh</string>
     <string name="cuidar_prazo">Waktu untuk konfirmasi</string>

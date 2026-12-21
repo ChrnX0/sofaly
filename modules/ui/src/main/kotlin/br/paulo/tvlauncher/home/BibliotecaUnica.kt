@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.home
 
 import android.content.Context
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.Idioma
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.player.Vod
@@ -152,11 +153,11 @@ object BibliotecaIndice {
     }
 
     fun deJson(o: JSONObject): BibliotecaUnica.Fonte? {
-        val origem = BibliotecaUnica.Origem.de(o.optString("o")) ?: return null
-        val t = o.optString("t").takeIf { it.isNotBlank() } ?: return null
-        return BibliotecaUnica.Fonte(origem, o.optString("w"), t, o.optInt("a").takeIf { it > 0 }, o.optBoolean("s"),
-            o.optInt("tm").takeIf { it > 0 }, o.optString("im"), o.optInt("q"),
-            runCatching { Idioma.Versao.valueOf(o.optString("v")) }.getOrDefault(Idioma.Versao.DESCONHECIDA), o.optString("u"))
+        val origem = BibliotecaUnica.Origem.de(o.optText("o")) ?: return null
+        val t = o.optText("t").takeIf { it.isNotBlank() } ?: return null
+        return BibliotecaUnica.Fonte(origem, o.optText("w"), t, o.optInt("a").takeIf { it > 0 }, o.optBoolean("s"),
+            o.optInt("tm").takeIf { it > 0 }, o.optText("im"), o.optInt("q"),
+            runCatching { Idioma.Versao.valueOf(o.optText("v")) }.getOrDefault(Idioma.Versao.DESCONHECIDA), o.optText("u"))
     }
 
     /** Junta [novas] à lista guardada: a mesma fonte (origem, onde, título, endereço) é trocada e vai para o topo. */

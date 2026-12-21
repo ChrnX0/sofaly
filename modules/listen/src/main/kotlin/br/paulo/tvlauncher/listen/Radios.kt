@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.ShortText
 import android.content.Context
 import android.util.Log
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.PlayerArmazem
 import br.paulo.tvlauncher.weather.Localizacao
 import java.io.File
@@ -224,12 +225,11 @@ object Radios {
         val a = JSONArray(t ?: return emptyList())
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            fun txt(k: String) = if (o.isNull(k)) "" else o.optString(k)
-            val url = txt("url")
-            val nome = txt("nome")
+            val url = o.optText("url")
+            val nome = o.optText("nome")
             if (!enderecoValido(url) || nome.isBlank()) null
-            else Radio(txt("id").ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, txt("pais"),
-                txt("tags"), o.optInt("bitrate"), txt("codec"), logoValido(txt("logo")))
+            else Radio(o.optText("id").ifBlank { "url:" + url.hashCode() }, ShortText.name(nome, 80), url, o.optText("pais"),
+                o.optText("tags"), o.optInt("bitrate"), o.optText("codec"), logoValido(o.optText("logo")))
         }.distinctBy { it.id }.take(MAX_FAVORITAS)
     }.logFailure(TAG, "deJson").getOrDefault(emptyList())
 

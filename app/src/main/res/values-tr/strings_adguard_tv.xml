@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">AdGuard DNS hesabınızla TV\'de reklam engelleme ve ebeveyn denetimi.</string>
+    <string name="adgt_sobre">TV kendine ait bir sunucu oluşturur (\"Sofaly · TV adı\") ve hesaptaki diğer sunuculara dokunmaz. Anahtar TV\'de şifreli kalır.</string>
+    <string name="adgt_dica_chave">AdGuard DNS\'te Ayarlar → API anahtarları bölümünde oluşturuldu</string>
+    <string name="adgt_ligar">TV\'yi AdGuard\'a bağla</string>
+    <string name="adgt_pais">AdGuard\'da ebeveyn denetimi</string>
+    <string name="adgt_youtube">Güvenli YouTube</string>
+    <string name="adgt_busca">Güvenli arama</string>
+    <string name="adgt_adulto">Yetişkin sitelerini engelle</string>
+    <string name="adgt_servicos">Engellenen hizmetler</string>
+    <string name="adgt_salvar_pais">Ebeveyn denetimini kaydet</string>
+    <string name="adgt_dia">Son 24 saat</string>
+    <string name="adgt_falta_ligar">Anahtar kaydedildi. TV\'nin bağlanması gerekiyor.</string>
+    <string name="adgt_ativo">Açık: TV\'nin interneti AdGuard üzerinden geçiyor.</string>
+    <string name="adgt_fora">Hesaba bağlı, ama TV\'nin interneti şu an AdGuard üzerinden geçmiyor.</string>
+    <string name="adgt_nao_gravou">Ebeveyn denetimi geçen sefer AdGuard\'a kaydedilmedi.</string>
+    <string name="adgt_ligando">Bağlanıyor… (30 sn\'ye kadar)</string>
+    <string name="adgt_voltou">AdGuard yanıt vermedi; TV önceki internet sunucusuna döndü.</string>
+    <string name="adgt_desligar_q">TV\'de AdGuard kapatılsın mı?</string>
+    <string name="adgt_desligar_msg">TV\'nin internet sunucusu eskisine döner ve anahtar TV\'den silinir. AdGuard hesabınızda hiçbir şey değişmez: isterseniz sitedeki \"Sofaly · …\" sunucusunu silin.</string>
+    <string name="adgt_err_chave">AdGuard anahtarı reddetti (tamamen kopyalandığını kontrol edin)</string>
+    <string name="adgt_err_plano">AdGuard hesabının planı buna izin vermiyor</string>
+    <string name="adgt_err_limite">AdGuard hesabı cihaz veya sunucu sınırına ulaştı</string>
+    <string name="adgt_err_espere">AdGuard beklemenizi istedi; 1 dakika sonra tekrar deneyin</string>
+    <string name="adgt_err_servidor">TV\'nin AdGuard\'daki sunucusu yeniden adlandırıldı veya silindi; yeniden bağlayın</string>
+    <string name="adgt_err_rede">TV AdGuard\'a ulaşamadı (internet?)</string>
+    <string name="adgt_err_outro">AdGuard beklenmedik bir yanıt verdi</string>
+    <string name="adgt_chave_invalida">Geçersiz anahtar (AdGuard DNS\'te oluşturulan anahtarın tamamını yapıştırın)</string>
+    <string name="adgt_nao_guardou">Şifreli anahtar saklanamadı</string>
+    <string name="adgt_desligar">TV\'de AdGuard\'ı kapat</string>
+    <string name="adgt_desligar_det">Internet sunucusu eskisine döner</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d engellendi)</string>
+</resources>

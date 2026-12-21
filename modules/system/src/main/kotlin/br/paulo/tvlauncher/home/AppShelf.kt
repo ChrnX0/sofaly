@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.home
 
 import android.content.pm.ApplicationInfo
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -105,7 +106,7 @@ object AppShelf {
 
     fun fromJson(t: String?): Map<String, String> = runCatching {
         val o = JSONObject(t ?: "{}")
-        o.keys().asSequence().filter { Shelf.of(o.optString(it)) != null }.associateWith { o.getString(it) }
+        o.keys().asSequence().filter { Shelf.of(o.optText(it)) != null }.associateWith { o.getString(it) }
     }.getOrDefault(emptyMap())
 
     fun toJson(m: Map<String, String>): String = JSONObject(m as Map<*, *>).toString()
@@ -114,7 +115,7 @@ object AppShelf {
     fun sheetCategories(json: String?): Map<String, String> = runCatching {
         val o = JSONObject(json ?: "{}")
         val m = HashMap<String, String>()
-        for (p in o.keys()) o.optJSONObject(p)?.optString("cat")?.takeIf { Shelf.of(it) != null }?.let { m[p] = it }
+        for (p in o.keys()) o.optJSONObject(p)?.optText("cat")?.takeIf { Shelf.of(it) != null }?.let { m[p] = it }
         m
     }.getOrDefault(emptyMap())
 }

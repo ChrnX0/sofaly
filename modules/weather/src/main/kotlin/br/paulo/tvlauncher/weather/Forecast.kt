@@ -4,6 +4,7 @@ import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import br.paulo.tvlauncher.DicasClima
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.alarm.FaixaDias
 import org.json.JSONObject
@@ -141,7 +142,7 @@ object Forecast {
             lista(d, "sunrise") { a, i -> a.getString(i) }, lista(d, "sunset") { a, i -> a.getString(i) },
             d.getJSONArray("precipitation_sum").optDouble(0, 0.0),
             aqi,
-            j.optString("fonte"),
+            j.optText("fonte"),
             c.optInt("cloud_cover", -1),
         )
     }
