@@ -198,7 +198,10 @@ object GravacaoDestino {
                 ?.map { Item(it.name, it.length(), it.lastModified()) }.orEmpty()
             return GravacaoRegras.mesclarPastas(de(dir), de(legado)) { it.nome }
         }
-        override fun apagar(arquivo: String) { arquivo(arquivo).delete() }
+        override fun apagar(arquivo: String) {
+            val f = arquivo(arquivo)
+            if (!f.delete() && f.exists()) throw IOException("não apaguei do pendrive")
+        }
         override fun uri(arquivo: String): String = Uri.fromFile(arquivo(arquivo)).toString()
         override fun ler(arquivo: String): java.io.InputStream = java.io.FileInputStream(arquivo(arquivo))
         override fun tamanho(arquivo: String): Long = arquivo(arquivo).let { if (it.isFile) it.length() else throw java.io.FileNotFoundException(arquivo) }
@@ -227,16 +230,13 @@ object GravacaoDestino {
             return g.escrever(caminho(arquivo))
         }
         override fun listar(): List<Item> {
-            fun de(b: String) = runCatching {
-                p.listar(b).filter { !it.pasta && it.nome.endsWith(GravacaoRegras.EXTENSAO) }.map { Item(it.nome, it.tamanho, 0L) }
-            }.getOrDefault(emptyList())
-            val novas = de(base)
-            val antigas = de(baseLegada)
+            fun de(b: String) = p.listar(b).filter { !it.pasta && it.nome.endsWith(GravacaoRegras.EXTENSAO) }.map { Item(it.nome, it.tamanho, 0L) }
+            val (novas, antigas) = GravacaoRegras.readFolders({ de(base) }, { de(baseLegada) }) { p.listar(Pastas.inicio(c)) }
             val nomesNovos = novas.map { it.nome }.toSet()
             soNoLegado.clear(); soNoLegado.addAll(antigas.map { it.nome }.filter { it !in nomesNovos })
             return GravacaoRegras.mesclarPastas(novas, antigas) { it.nome }
         }
-        override fun apagar(arquivo: String) { runCatching { g.apagar(leitura(arquivo)) } }
+        override fun apagar(arquivo: String) { g.apagar(leitura(arquivo)) }
         override fun uri(arquivo: String): String = Pastas.uri(c, leitura(arquivo))
         override fun ler(arquivo: String): java.io.InputStream = p.ler(leitura(arquivo), 0)
         override fun tamanho(arquivo: String): Long = p.tamanho(leitura(arquivo))

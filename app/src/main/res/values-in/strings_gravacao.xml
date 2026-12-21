@@ -88,4 +88,6 @@
     <string name="grv_apagar_depois_explica">Mengosongkan flashdisk atau folder setelah salinan cloud selesai</string>
     <string name="grv_sem_nuvem">Masuk ke OneDrive, Dropbox, atau Box di Jaringan, atau hubungkan Google Drive di Cadangan otomatis.</string>
     <string name="grv_memoria_tv">Memori TV</string>
+    <string name="grv_nao_leu">%1$s tidak bisa dibaca sekarang. Rekaman di sana tidak ditampilkan.</string>
+    <string name="grv_nao_apagou">Gagal menghapus. Periksa drive atau folder jaringan.</string>
 </resources>

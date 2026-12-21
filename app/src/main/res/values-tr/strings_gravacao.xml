@@ -88,4 +88,6 @@
     <string name="grv_apagar_depois_explica">Bulut kopyası bitince USB belleği veya klasörü boşaltır</string>
     <string name="grv_sem_nuvem">Ağ bölümünde OneDrive, Dropbox veya Box\'a giriş yapın ya da Otomatik yedeklemede Google Drive\'ı bağlayın.</string>
     <string name="grv_memoria_tv">TV belleği</string>
+    <string name="grv_nao_leu">%1$s şu an okunamadı. Oradaki kayıtlar listede yok.</string>
+    <string name="grv_nao_apagou">Silinemedi. Sürücüyü veya ağ klasörünü kontrol edin.</string>
 </resources>
