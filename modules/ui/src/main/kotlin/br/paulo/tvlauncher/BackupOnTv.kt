@@ -146,11 +146,12 @@ internal fun BackupNoturnoActivity.levarParaTvNova() {
     }
 }
 
-/** A frase da TV para cada recusa de [MudarDeTv.enviar]. Pura. */
+/** A frase da TV para cada recusa de [MudarDeTv.enviar] (dele ou da TV nova, PanelRoutes). Pura. */
 internal fun motivoDaMudanca(motivo: String): Int = when {
-    motivo.startsWith("código inválido") -> R.string.tvp_codigo_invalido
+    motivo.startsWith("código inválido") || motivo.startsWith("código errado") -> R.string.tvp_codigo_invalido
+    motivo.startsWith("a TV nova não respondeu") -> R.string.tvp_levar_rede
     motivo.startsWith("a chave da TV nova") -> R.string.tvp_levar_chave
-    motivo.startsWith("a TV nova não está esperando") -> R.string.tvp_levar_espera
+    "não está esperando" in motivo -> R.string.tvp_levar_espera
     motivo.startsWith("o código venceu") -> R.string.tvp_levar_venceu
-    else -> R.string.tvp_levar_rede
+    else -> R.string.tvp_nao_gravou   // a TV nova recebeu e recusou: o motivo inteiro fica no Registro
 }

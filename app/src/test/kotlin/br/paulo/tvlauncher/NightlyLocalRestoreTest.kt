@@ -38,11 +38,11 @@ class NightlyLocalRestoreTest {
     @Test fun tvScreenRestoresACopyKeptOnTheTv() {
         val tela = CodeSource.file("BackupNoturnoActivity.kt").readText()
         assertTrue("falta a linha", "R.string.bkn_restaurar_local" in tela)
-        val listar = corpo(tela, "private fun restoreLocalCopy", "private fun pedirSenhaRestaurar")
+        val listar = corpo(tela, "private fun restoreLocalCopy", "internal fun pedirSenhaRestaurar")
         assertTrue("lista as cópias da TV", "BackupNoturno.listar(" in listar)
         assertTrue("sem cópia avisa", "R.string.bkn_nenhuma_local" in listar)
         assertTrue("lê a cópia da TV pelo nome validado", "BackupNoturno.localCopy(" in listar)
-        val restaurar = corpo(tela, "private fun pedirSenhaRestaurar", "private fun pedirSenha()")
+        val restaurar = corpo(tela, "internal fun pedirSenhaRestaurar", "private fun pedirSenha()")
         assertTrue("restaura pelo BackupCompleto", "BackupCompleto.importar(" in restaurar)
         assertTrue("senha errada tem aviso", "CofreBackup.SenhaErrada" in restaurar)
     }
