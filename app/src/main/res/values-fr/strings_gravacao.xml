@@ -88,4 +88,6 @@
     <string name="grv_apagar_depois_explica">Libère la clé USB ou le dossier une fois la copie cloud terminée</string>
     <string name="grv_sem_nuvem">Connectez OneDrive, Dropbox ou Box dans Réseau, ou Google Drive dans Sauvegarde automatique.</string>
     <string name="grv_memoria_tv">Mémoire de la TV</string>
+    <string name="grv_nao_leu">Impossible de lire %1$s pour l\'instant. Ses enregistrements ne sont pas listés.</string>
+    <string name="grv_nao_apagou">Suppression impossible. Vérifiez le disque ou le dossier réseau.</string>
 </resources>

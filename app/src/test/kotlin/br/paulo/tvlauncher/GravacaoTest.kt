@@ -263,6 +263,18 @@ class GravacaoTest {
         assertEquals(novas, GravacaoRegras.mesclarPastas(novas, emptyList()) { it })
     }
 
+    @Test fun unreachableShareIsAnErrorAndMissingFolderIsEmpty() {
+        val missing: () -> List<String> = { throw java.io.IOException("no folder") }
+        // Root lists: the folders just do not exist yet.
+        assertEquals(emptyList<String>() to emptyList<String>(), GravacaoRegras.readFolders(missing, missing) {})
+        // Only the legacy folder is missing: the recordings show, the root is not even asked.
+        assertEquals(listOf("a.ts") to emptyList<String>(), GravacaoRegras.readFolders({ listOf("a.ts") }, missing) { error("unused") })
+        // Not even the root lists: the error goes up.
+        org.junit.Assert.assertThrows(java.io.IOException::class.java) {
+            GravacaoRegras.readFolders(missing, missing) { throw java.io.IOException("off") }
+        }
+    }
+
     @Test fun soPerguntaComEscolha() {
         assertFalse(GravacaoRegras.perguntarOnde(0)); assertFalse(GravacaoRegras.perguntarOnde(1)); assertTrue(GravacaoRegras.perguntarOnde(2))
     }

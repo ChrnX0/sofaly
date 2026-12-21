@@ -166,6 +166,18 @@ object GravacaoRegras {
         return novas + antigas.filter { vistos.add(nome(it)) }
     }
 
+    /**
+     * Reads the current and the legacy recordings folders of a network account. A folder that does not exist yet also
+     * throws, so one failing means "empty"; with both failing, [root] tells the two cases apart: if not even the account
+     * root lists, the place is unreachable and the error goes up (instead of showing "nothing recorded").
+     */
+    fun <T> readFolders(current: () -> List<T>, legacy: () -> List<T>, root: () -> Unit): Pair<List<T>, List<T>> {
+        val c = runCatching(current).getOrNull()
+        val l = runCatching(legacy).getOrNull()
+        if (c == null && l == null) root()
+        return c.orEmpty() to l.orEmpty()
+    }
+
     /** Só pergunta quando há escolha de verdade. */
     fun perguntarOnde(quantas: Int) = quantas >= 2
 }

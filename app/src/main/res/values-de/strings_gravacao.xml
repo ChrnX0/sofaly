@@ -88,4 +88,6 @@
     <string name="grv_apagar_depois_explica">Gibt USB-Stick oder Ordner frei, sobald die Cloud-Kopie fertig ist</string>
     <string name="grv_sem_nuvem">Melde dich unter Netzwerk bei OneDrive, Dropbox oder Box an oder verbinde Google Drive unter Automatische Sicherung.</string>
     <string name="grv_memoria_tv">TV-Speicher</string>
+    <string name="grv_nao_leu">%1$s ist gerade nicht lesbar. Die Aufnahmen dort fehlen in der Liste.</string>
+    <string name="grv_nao_apagou">Löschen fehlgeschlagen. Prüfe das Laufwerk oder den Netzwerkordner.</string>
 </resources>
