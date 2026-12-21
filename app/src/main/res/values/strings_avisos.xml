@@ -15,4 +15,5 @@
     <string name="ds_lento_texto">Since version %1$d, the slow moments on screen take %2$d ms, up from %3$d ms (+%4$d%%).</string>
     <string name="cert_vence_titulo">Panel certificate expires soon</string>
     <string name="cert_vence_texto">The TV panel\'s security certificate expires in %1$d days. Renew it in the panel (Remote access) and install it again on your devices.</string>
+    <string name="av_teste_texto">The TV\'s notices arrive here.</string>
 </resources>

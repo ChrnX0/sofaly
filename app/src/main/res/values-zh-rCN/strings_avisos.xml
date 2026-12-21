@@ -15,4 +15,5 @@
     <string name="ds_lento_texto">自版本 %1$d 起,屏幕上较慢的时刻需要 %2$d 毫秒,之前为 %3$d 毫秒(+%4$d%%)。</string>
     <string name="cert_vence_titulo">面板证书即将过期</string>
     <string name="cert_vence_texto">电视面板的安全证书将在 %1$d 天后过期。请在面板（远程访问）中续订，并在设备上重新安装。</string>
+    <string name="av_teste_texto">电视的通知会到这里。</string>
 </resources>

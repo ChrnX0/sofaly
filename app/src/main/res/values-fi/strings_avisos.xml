@@ -15,4 +15,5 @@
     <string name="ds_lento_texto">Versiosta %1$d lähtien hitaat hetket ruudulla kestävät %2$d ms, aiemmin %3$d ms (+%4$d%%).</string>
     <string name="cert_vence_titulo">Paneelin varmenne vanhenee pian</string>
     <string name="cert_vence_texto">TV-paneelin suojausvarmenne vanhenee %1$d päivän kuluttua. Uusi se paneelissa (Etäkäyttö) ja asenna se uudelleen laitteisiin.</string>
+    <string name="av_teste_texto">TV:n ilmoitukset saapuvat tänne.</string>
 </resources>
