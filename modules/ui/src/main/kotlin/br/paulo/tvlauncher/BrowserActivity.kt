@@ -63,6 +63,9 @@ class BrowserActivity : Activity() {
     internal var abas = BrowserTabs.start(BrowserRules.HOME)
     internal val estadosDasAbas = HashMap<Int, Bundle>()
     private lateinit var botaoAbas: TextView
+    private var estadoPendente: Bundle? = null
+    private var urlPendente: String? = null
+    private var pausado = false
     internal var cx = 0f
     internal var cy = 0f
 
@@ -114,6 +117,7 @@ class BrowserActivity : Activity() {
         // fundo, barra e "Carregando…" aparecem na hora (medido 15/12/2026: Displayed 1673 ms com o WebView no onCreate).
         // Dois post() em fila: o 1º roda no início do 1º traversal, o 2º já depois dele.
         titulo.text = getString(R.string.ad_carregando)
+        estadoPendente = savedInstanceState?.let { Bundle(it) }
         aquecerWebView()
         raiz.post { raiz.post { if (!isFinishing && !isDestroyed) iniciarPagina(savedInstanceState) } }
         // Lição da Sofy (#1005): uma segunda tela do navegador por cima da primeira escondia as abas.
@@ -153,24 +157,30 @@ class BrowserActivity : Activity() {
         lerChaveDados()
         // Tela recriada (o Android matou o :browser com o vídeo no player, ou mudou a tela): volta às abas e ao histórico
         // guardados em onSaveInstanceState (achado F4); senão abre o endereço pedido.
-        val salvas = savedInstanceState?.let { BrowserTabs.fromJson(it.getString(ESTADO_ABAS)) }
+        val salvo = estadoPendente ?: savedInstanceState
+        estadoPendente = null
+        val pendente = urlPendente
+        urlPendente = null
+        val salvas = salvo?.let { BrowserTabs.fromJson(it.getString(ESTADO_ABAS)) }
         if (salvas != null) {
             abas = salvas
             // Modo infantil ligado com o :browser morto: o histórico dos pais não volta (revisão 02/12/2026).
-            val salvoInfantil = savedInstanceState?.takeIf { it.containsKey(ESTADO_INFANTIL) }?.getBoolean(ESTADO_INFANTIL)
-            val historicos = savedInstanceState?.getBundle(ESTADO_HISTORICOS)?.takeIf { BrowserKids.keepSavedHistories(salvoInfantil, infantil) }
+            val salvoInfantil = salvo.takeIf { it.containsKey(ESTADO_INFANTIL) }?.getBoolean(ESTADO_INFANTIL)
+            val historicos = salvo.getBundle(ESTADO_HISTORICOS)?.takeIf { BrowserKids.keepSavedHistories(salvoInfantil, infantil) }
             historicos?.keySet()?.forEach { k ->
                 val id = k.toIntOrNull() ?: return@forEach
                 val b = historicos.getBundle(k) ?: return@forEach
                 if (abas.tabs.any { it.id == id }) estadosDasAbas[id] = b
             }
             mostrarAba(novoWebView = false)
+            if (pendente != null) abrirEnderecoDeFora(pendente)
         } else {
-            val inicio = intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
+            val inicio = pendente ?: intent.getStringExtra(EXTRA_URL)?.let { BrowserRules.toUrl(it) } ?: BrowserRules.HOME
             abas = BrowserTabs.start(inicio)
             irPara(inicio)
         }
         vigiarModoInfantil()
+        if (pausado) web.onPause()
     }
 
     private var uaPadrao: String = ""
@@ -394,12 +404,18 @@ class BrowserActivity : Activity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (!webPronto()) return   // ainda subindo: iniciarPagina lê o endereço novo do intent
-        atualizarModoInfantil()   // o pedido de fora passa pela regra de agora, não pela de quando a tela abriu (achado F1)
         val pedido = intent.getStringExtra(EXTRA_URL)?.takeIf { it.isNotBlank() }?.let { BrowserRules.toUrl(it) } ?: return
+        if (!webPronto()) { urlPendente = pedido; return }   // ainda subindo: iniciarPagina abre depois de restaurar
+        abrirEnderecoDeFora(pedido)
+    }
+
+    private fun abrirEnderecoDeFora(pedido: String) {
+        val ligouAgora = atualizarModoInfantil()   // o pedido de fora passa pela regra de agora, não pela de quando a tela abriu (achado F1)
+        if (bloqueadoParaCrianca(pedido)) { avisarSiteNaoLiberado(pedido); return }
         val nova = BrowserTabs.open(abas, pedido)
         if (nova == null) { irPara(pedido); return }   // no limite de abas, a página atual troca de endereço
-        guardarAbaAtual(); abas = nova
+        if (!ligouAgora) guardarAbaAtual()
+        abas = nova
         trocarWebView()   // aba nova = WebView novo, sem o histórico de voltar da outra (achado F3)
         irPara(pedido); atualizarBotaoAbas()
     }
@@ -484,9 +500,10 @@ class BrowserActivity : Activity() {
         l.getItemAtIndex(l.currentIndex - 1)?.url
     }.getOrNull()?.takeIf { BrowserRules.allowed(it) }
 
-    override fun onPause() { super.onPause(); if (::web.isInitialized) web.onPause() }
+    override fun onPause() { super.onPause(); pausado = true; if (::web.isInitialized) web.onPause() }
     override fun onResume() {
         super.onResume()
+        pausado = false
         if (!::web.isInitialized) return
         web.onResume()
         atualizarModoInfantil()   // achado F1: os pais podem ter ligado o modo infantil com a tela atrás da HOME ou do player
@@ -501,7 +518,14 @@ class BrowserActivity : Activity() {
      */
     override fun onSaveInstanceState(out: Bundle) {
         super.onSaveInstanceState(out)
-        if (!::web.isInitialized) return
+        if (!::web.isInitialized) {
+            estadoPendente?.let { salvo ->
+                salvo.getString(ESTADO_ABAS)?.let { out.putString(ESTADO_ABAS, it) }
+                if (salvo.containsKey(ESTADO_INFANTIL)) out.putBoolean(ESTADO_INFANTIL, salvo.getBoolean(ESTADO_INFANTIL))
+                salvo.getBundle(ESTADO_HISTORICOS)?.let { out.putBundle(ESTADO_HISTORICOS, Bundle(it)) }
+            }
+            return
+        }
         out.putString(ESTADO_ABAS, BrowserTabs.toJson(abas))
         out.putBoolean(ESTADO_INFANTIL, infantil)
         val atual = Bundle().also { b -> runCatching { web.saveState(b) } }
