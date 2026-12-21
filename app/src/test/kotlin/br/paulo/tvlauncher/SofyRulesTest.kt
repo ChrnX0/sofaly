@@ -195,4 +195,11 @@ class SofyRulesSecondTest {
         assertEquals(listOf("Umidade 130% acima de 100 em $m 130%"), rev.defects)
         assertTrue(rev.rules.isEmpty())
     }
+
+    // #2248: o relógio que vai à IA é o da hora da leitura, não o do pedido.
+    @Test fun relogioDaLeitura() {
+        val lida = java.util.Calendar.getInstance().apply { clear(); set(2026, 11, 15, 0, 14, 59) }.timeInMillis
+        assertTrue(SofyRules.clockAt(lida) == "00:14")
+        assertTrue(SofyRules.clockAt(0) == "")
+    }
 }

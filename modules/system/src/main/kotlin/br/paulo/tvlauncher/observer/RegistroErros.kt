@@ -27,6 +27,12 @@ object RegistroErros {
     const val MAXIMO = 10
     private const val LIMITE_CHARS = 32_000   // uma pilha enorme (StackOverflow) não enche a pasta
 
+    /** A mensagem do erro de mentira do adb (TESTE_ERRO): é por ela que ele não conta como queda (#2249). */
+    const val MENSAGEM_TESTE = "teste do registro de erros (adb)"
+
+    /** O arquivo gravado é o erro de teste? Puro (ErrosFiltradosTest). */
+    fun deTeste(texto: String): Boolean = texto.lineSequence().any { it == "Erro: IllegalStateException: $MENSAGEM_TESTE" }
+
     fun pasta(ctx: Context) = File(ctx.filesDir, "erros")
 
     /**
@@ -121,8 +127,10 @@ object RegistroErros {
     class Entrada(val arquivo: File, val quando: Long, val resumo: String, val texto: String) {
         /** O erro foi gravado por esta versão ([codigo] = versionCode)? */
         fun daVersao(codigo: Long) = daVersao(texto, codigo)
-        /** Conta como queda da versão (compatibilidade, Relatar)? Saída do :player por memória ou sinal não (PlayerExitRules). */
-        val queda: Boolean get() = PlayerExitRules.contaComoQueda(resumo)
+        /** Erro de mentira do adb, para provar que o registro e o envio funcionam. */
+        val teste: Boolean get() = deTeste(texto)
+        /** Conta como queda da versão (compatibilidade, Relatar)? Teste não; saída do :player por memória ou sinal também não (PlayerExitRules). */
+        val queda: Boolean get() = !teste && PlayerExitRules.contaComoQueda(resumo)
     }
 
     /**

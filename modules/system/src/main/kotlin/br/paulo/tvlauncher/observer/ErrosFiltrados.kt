@@ -65,11 +65,14 @@ object ErrosFiltrados {
     fun nestaVersao(todos: List<Filtrado>, codigoAtual: Long): Int = todos.count { codigo(it.versao) == codigoAtual }
 
     fun json(ctx: Context, quantos: Int): JSONObject {
-        val todos = RegistroErros.listar(ctx).map { filtrar(it.texto) }
+        // O erro de mentira do adb sai à parte: a rotina da nuvem abria issue de queda por causa dele (#2249).
+        val (testes, reais) = RegistroErros.listar(ctx).partition { it.teste }
+        val todos = reais.map { filtrar(it.texto) }
         val codigoAtual = BuildConfig.VERSION_CODE.toLong()
         return JSONObject().put("versao_atual", "${BuildConfig.VERSION_NAME} ($codigoAtual)")   // mesmo formato do RegistroErros
             .put("erros_nesta_versao", nestaVersao(todos, codigoAtual))
             .put("total_guardados", todos.size)
+            .put("testes", testes.size)
             .put("erros", JSONArray().apply { todos.take(quantos).forEach { put(it.json()) } })
             // Erros que um catch genérico tratou (Fundo, painel): não derrubaram nada, mas são defeito (ErrosTratados).
             .put("tratados", JSONArray().apply { ErrosTratados.listar(ctx).take(quantos).forEach { put(ErrosTratados.json(it)) } })

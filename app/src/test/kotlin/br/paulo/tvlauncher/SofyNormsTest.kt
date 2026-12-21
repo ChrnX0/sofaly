@@ -45,6 +45,19 @@ class SofyNormsTest {
         assertEquals(listOf("PAIR_BROKEN:count.alarm.fired.ok=>count.house.tv_wake.ok"), f.map { it.id })
     }
 
+    @Test fun oQueAPropriaSofyAnotaNaoFormaPar() {
+        // #2286: backup e experimento noturno são alarmes independentes; vieram juntos por acaso.
+        val b = book(*days(10) { if (it <= 8) mapOf("count.backup.night_backup.ok" to 1.0, "count.sofy.experiment_night.ok" to 1.0) else emptyMap() })
+        assertTrue(SofyNorms.check(b, Day(11, mapOf("count.backup.night_backup.ok" to 1.0))).isEmpty())
+        assertTrue(SofyNorms.check(b, Day(11, mapOf("count.sofy.experiment_night.ok" to 1.0))).isEmpty())
+    }
+
+    @Test fun falhaQueParouNaoESilencio() {
+        // #1443: a falha de todo dia sumiu; isso é bom.
+        val b = book(*days(10) { mapOf("count.device.audio_route.fail" to 28.0) })
+        assertTrue(SofyNorms.check(b, Day(11, emptyMap())).isEmpty())
+    }
+
     @Test fun tresDiasSeguidosViramONovoNormalEElaCala() {
         var b = book(*days(10) { mapOf("count.update.check.ok" to 4.0) })
         var accepted = emptyList<SofyNorms.Finding>()

@@ -47,5 +47,5 @@ internal fun SofyScreenCheckTv.ler(raiz: AccessibilityNodeInfo, nome: String, wa
     // foco (o Despertador) aponta para a janela errada lida, não para a tela.
     val titulo = runCatching { raiz.window?.title?.toString() }.getOrNull().orEmpty().substringAfterLast('/').substringAfterLast('.')
     val janela = listOf(curto(raiz.className?.toString()), titulo).filter { it.isNotEmpty() && it != "nada" }.distinct().joinToString(" ") + " · $nos nós"
-    return SofyScreenCheck.Tela(nome, tudo.width(), tudo.height(), caixas, foco, janela = janela, semNome = semNome)
+    return SofyScreenCheck.Tela(nome, tudo.width(), tudo.height(), caixas, foco, janela = janela, semNome = semNome, lidaEm = System.currentTimeMillis())
 }
