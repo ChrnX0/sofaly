@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adgt_det">حظر الإعلانات والرقابة الأبوية على التلفاز عبر حسابك في AdGuard DNS.</string>
+    <string name="adgt_sobre">ينشئ التلفاز خادمًا خاصًا به (\"Sofaly · اسم التلفاز\") ولا يلمس الخوادم الأخرى في الحساب. يبقى المفتاح مشفّرًا على التلفاز.</string>
+    <string name="adgt_dica_chave">أُنشئ في AdGuard DNS، في الإعدادات ← مفاتيح API</string>
+    <string name="adgt_ligar">ربط التلفاز بـ AdGuard</string>
+    <string name="adgt_pais">الرقابة الأبوية في AdGuard</string>
+    <string name="adgt_youtube">يوتيوب الآمن</string>
+    <string name="adgt_busca">البحث الآمن</string>
+    <string name="adgt_adulto">حظر مواقع البالغين</string>
+    <string name="adgt_servicos">الخدمات المحظورة</string>
+    <string name="adgt_salvar_pais">حفظ الرقابة الأبوية</string>
+    <string name="adgt_dia">آخر 24 ساعة</string>
+    <string name="adgt_falta_ligar">تم حفظ المفتاح. بقي ربط التلفاز.</string>
+    <string name="adgt_ativo">مفعّل: إنترنت التلفزيون يمرّ عبر AdGuard.</string>
+    <string name="adgt_fora">مرتبط بالحساب، لكن إنترنت التلفزيون لا يمرّ عبر AdGuard الآن.</string>
+    <string name="adgt_nao_gravou">لم تُحفظ الرقابة الأبوية في AdGuard في المرة الأخيرة.</string>
+    <string name="adgt_ligando">جارٍ الربط… (حتى 30 ث)</string>
+    <string name="adgt_voltou">لم يستجب AdGuard؛ عاد التلفزيون إلى خادم الإنترنت السابق.</string>
+    <string name="adgt_desligar_q">إيقاف AdGuard على التلفاز؟</string>
+    <string name="adgt_desligar_msg">يعود خادم إنترنت التلفزيون كما كان ويُحذف المفتاح من التلفزيون. لا يتغير شيء في حسابك على AdGuard: احذف الخادم \"Sofaly · …\" من الموقع إن شئت.</string>
+    <string name="adgt_err_chave">رفض AdGuard المفتاح (تأكد من نسخه كاملًا)</string>
+    <string name="adgt_err_plano">خطة حساب AdGuard لا تسمح بذلك</string>
+    <string name="adgt_err_limite">بلغ حساب AdGuard حد الأجهزة أو الخوادم</string>
+    <string name="adgt_err_espere">طلب AdGuard الانتظار؛ أعد المحاولة بعد دقيقة</string>
+    <string name="adgt_err_servidor">أُعيدت تسمية خادم التلفاز في AdGuard أو حُذف؛ اربط من جديد</string>
+    <string name="adgt_err_rede">لم يتمكن التلفاز من الوصول إلى AdGuard (الإنترنت؟)</string>
+    <string name="adgt_err_outro">أرسل AdGuard ردًا غير متوقع</string>
+    <string name="adgt_chave_invalida">مفتاح غير صالح (الصق المفتاح كاملًا كما أُنشئ في AdGuard DNS)</string>
+    <string name="adgt_nao_guardou">تعذّر تخزين المفتاح المشفّر</string>
+    <string name="adgt_desligar">إيقاف AdGuard على التلفزيون</string>
+    <string name="adgt_desligar_det">يعود خادم الإنترنت كما كان</string>
+    <string name="adgt_dominio">%1$s: %2$d (%3$d محظور)</string>
+</resources>
