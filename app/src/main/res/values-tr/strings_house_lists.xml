@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Evin tarihleri ve listeleri</string>
+    <string name="tvl_titulo_det">Doğum günleri, geri sayımlar, hatırlatıcılar, hizmetleriniz ve para birimleri</string>
+    <string name="tvl_aniversarios">Doğum günleri (%1$d)</string>
+    <string name="tvl_contagens">Geri sayımlar (%1$d)</string>
+    <string name="tvl_lembretes">Ev hatırlatıcıları (%1$d)</string>
+    <string name="tvl_servicos">Hizmetleriniz (%1$d)</string>
+    <string name="tvl_nome">Hangi ad?</string>
+    <string name="tvl_mes">Hangi ay?</string>
+    <string name="tvl_dia">Hangi gün?</string>
+    <string name="tvl_ano">Hangi yıl?</string>
+    <string name="tvl_ano_escrever">Yılı yazın</string>
+    <string name="tvl_ano_det">Doğum yılı girilirse TV yaşı da gösterir</string>
+    <string name="tvl_sem_ano">Yıl olmadan</string>
+    <string name="tvl_dia_todo">Tüm gün</string>
+    <string name="tvl_mudar">Değiştir</string>
+    <string name="tvl_texto">TV neyi hatırlatsın?</string>
+    <string name="tvl_url">Hizmetin adresi</string>
+    <string name="tvl_invalido">Kaydedilemedi. Metni, tarihi veya adresi kontrol edin</string>
+    <string name="tvl_moedas_max">En fazla %1$d para birimi</string>
+    <string name="tvl_lembrete_novo">Hatırlatıcı yazın</string>
+    <string name="tvl_lembrete_novo_det">Ne, hangi günler ve saat kaçta</string>
+</resources>

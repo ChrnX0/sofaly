@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">WSTECZ</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Przypomnienia</string>
-    <string name="cuidar_sem_lembretes">Brak przypomnień. Napisz je na telefonie (wiersz poniżej).</string>
+    <string name="cuidar_sem_lembretes">Brak przypomnień.</string>
     <string name="cuidar_lembrete_celular">Napisz przypomnienia na telefonie</string>
     <string name="cuidar_lembrete_celular_det">Otwiera panel od razu na Opiece na odległość</string>
     <string name="cuidar_prazo">Czas na potwierdzenie</string>

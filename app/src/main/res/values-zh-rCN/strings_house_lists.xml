@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">家里的日期和列表</string>
+    <string name="tvl_titulo_det">生日、倒计时、提醒、你的服务和货币</string>
+    <string name="tvl_aniversarios">生日 (%1$d)</string>
+    <string name="tvl_contagens">倒计时 (%1$d)</string>
+    <string name="tvl_lembretes">家里的提醒 (%1$d)</string>
+    <string name="tvl_servicos">你的服务 (%1$d)</string>
+    <string name="tvl_nome">叫什么名字？</string>
+    <string name="tvl_mes">哪个月？</string>
+    <string name="tvl_dia">哪一天？</string>
+    <string name="tvl_ano">哪一年？</string>
+    <string name="tvl_ano_escrever">输入年份</string>
+    <string name="tvl_ano_det">填写出生年份后，电视还会显示年龄</string>
+    <string name="tvl_sem_ano">不填年份</string>
+    <string name="tvl_dia_todo">全天</string>
+    <string name="tvl_mudar">更改</string>
+    <string name="tvl_texto">要电视提醒什么？</string>
+    <string name="tvl_url">服务地址</string>
+    <string name="tvl_invalido">无法保存。请检查文字、日期或地址</string>
+    <string name="tvl_moedas_max">最多 %1$d 种货币</string>
+    <string name="tvl_lembrete_novo">写一条提醒</string>
+    <string name="tvl_lembrete_novo_det">提醒什么、哪几天、几点</string>
+</resources>

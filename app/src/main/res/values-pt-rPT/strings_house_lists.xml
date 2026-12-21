@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tvl_titulo">Datas e listas da casa</string>
+    <string name="tvl_titulo_det">Aniversários, contagens, lembretes, os seus serviços e moedas</string>
+    <string name="tvl_aniversarios">Aniversários (%1$d)</string>
+    <string name="tvl_contagens">Contagens decrescentes (%1$d)</string>
+    <string name="tvl_lembretes">Lembretes da casa (%1$d)</string>
+    <string name="tvl_servicos">Os seus serviços (%1$d)</string>
+    <string name="tvl_nome">Que nome?</string>
+    <string name="tvl_mes">Que mês?</string>
+    <string name="tvl_dia">Que dia?</string>
+    <string name="tvl_ano">Que ano?</string>
+    <string name="tvl_ano_escrever">Escrever o ano</string>
+    <string name="tvl_ano_det">Com o ano de nascimento, a TV mostra também a idade</string>
+    <string name="tvl_sem_ano">Sem o ano</string>
+    <string name="tvl_dia_todo">Todo o dia</string>
+    <string name="tvl_mudar">Alterar</string>
+    <string name="tvl_texto">O que deve a TV lembrar?</string>
+    <string name="tvl_url">Endereço do serviço</string>
+    <string name="tvl_invalido">Não foi possível guardar. Verifique o texto, a data ou o endereço</string>
+    <string name="tvl_moedas_max">Até %1$d moedas</string>
+    <string name="tvl_lembrete_novo">Escrever um lembrete</string>
+    <string name="tvl_lembrete_novo_det">O que lembrar, em que dias e a que horas</string>
+</resources>

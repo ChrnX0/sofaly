@@ -37,7 +37,7 @@
     <string name="cuidar_tecla_voltar">BACK</string>
     <string name="cuidar_tecla_ok">OK</string>
     <string name="cuidar_sec_lembretes">Nhắc nhở</string>
-    <string name="cuidar_sem_lembretes">Không có nhắc nhở. Viết trên điện thoại (dòng bên dưới).</string>
+    <string name="cuidar_sem_lembretes">Không có nhắc nhở.</string>
     <string name="cuidar_lembrete_celular">Viết nhắc nhở trên điện thoại</string>
     <string name="cuidar_lembrete_celular_det">Mở bảng điều khiển sẵn ở Chăm sóc từ xa</string>
     <string name="cuidar_prazo">Thời gian để xác nhận</string>
