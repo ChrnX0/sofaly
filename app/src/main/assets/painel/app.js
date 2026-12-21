@@ -2995,11 +2995,15 @@ function desenharDns(r) {
     b.className = ativo ? 'botao-primario' : 'botao-secundario';
     b.textContent = host ? `${nome}: ${host}` : nome;
     b.disabled = ativo;
+    // Qual está em uso: a bolinha é só CSS, então o leitor de tela precisa ouvir "pressionado".
+    b.setAttribute('aria-pressed', String(!!ativo));
+    b.id = `dnsOpcao${linhas.length}`;
     b.addEventListener('click', escolher);
     l.append(b);
     if (remover) {
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'link'; x.textContent = 'Remover';
+      x.setAttribute('aria-describedby', b.id);   // "Remover" sozinho não diz qual servidor
       x.addEventListener('click', remover);
       l.append(x);
     }
