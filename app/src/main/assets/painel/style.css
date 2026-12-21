@@ -2148,6 +2148,7 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 @media (max-width: 899px) {
   #listaMemoriaSofy .linha-registro.prova { flex-wrap: nowrap; gap: 12px; }
   #listaMemoriaSofy .memoria-texto { flex-basis: 0; }
+  #appcBusca { font-size: 16px; }   /* menor que 16 px o iPhone dá zoom sozinho ao tocar */
   #cartaoObservador .sofy-linha { flex-direction: column; }
   #cartaoObservador .sofy-linha > div { width: 100%; }
 }
