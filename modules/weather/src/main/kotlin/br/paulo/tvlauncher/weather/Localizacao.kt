@@ -9,6 +9,7 @@ import android.location.LocationManager
 import android.util.Log
 import br.paulo.tvlauncher.BuildConfig
 import br.paulo.tvlauncher.Prefs
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -77,7 +78,7 @@ object Localizacao {
         return try {
             val j = JSONObject(httpGet("https://ipwho.is/") ?: return null)
             if (!j.optBoolean("success")) return null
-            Ponto(j.getDouble("latitude"), j.getDouble("longitude"), "IP (${j.optString("city")})").also { guardadoIp = it }
+            Ponto(j.getDouble("latitude"), j.getDouble("longitude"), "IP (${j.optText("city")})").also { guardadoIp = it }
         } catch (e: Exception) {
             null
         }

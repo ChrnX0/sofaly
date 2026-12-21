@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.family
 
 import android.content.Context
 import br.paulo.tvlauncher.alarm.Lembretes
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.settings.Extras
 import org.json.JSONArray
 import org.json.JSONObject
@@ -88,7 +89,7 @@ object Mural {
 
     fun deJson(texto: String?): Conteudo {
         val o = try { JSONObject(texto ?: return Conteudo()) } catch (_: Exception) { return Conteudo() }
-        fun lista(k: String, max: Int) = o.optJSONArray(k)?.let { a -> (0 until a.length()).mapNotNull { if (a.isNull(it)) null else limpar(a.optString(it)).ifEmpty { null } } }
+        fun lista(k: String, max: Int) = o.optJSONArray(k)?.let { a -> (0 until a.length()).mapNotNull { if (a.isNull(it)) null else limpar(a.optText(it)).ifEmpty { null } } }
             .orEmpty().takeLast(max)
         val recados = lista("recados", MAX_RECADOS)
         val lidos = lista("lidos", MAX_RECADOS).filter { l -> recados.any { Lembretes.normalizar(it) == Lembretes.normalizar(l) } }

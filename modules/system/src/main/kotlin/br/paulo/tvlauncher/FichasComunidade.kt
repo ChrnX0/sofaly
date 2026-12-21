@@ -25,7 +25,7 @@ object FichasComunidade {
     fun pacoteValido(p: String) = p.length <= 150 && PACOTE.matches(p)
 
     private fun texto(o: JSONObject, k: String, max: Int): String? =
-        o.optString(k, "").trim().takeIf { it.isNotEmpty() && it.length <= max && it.none { c -> c < ' ' } }
+        o.optText(k, "").trim().takeIf { it.isNotEmpty() && it.length <= max && it.none { c -> c < ' ' } }
 
     /** As fichas de fora que passam na conferência (as outras são ignoradas, uma a uma). Null = arquivo inteiro inválido. */
     fun validarFichas(json: String): JSONObject? {
@@ -35,15 +35,15 @@ object FichasComunidade {
         for (p in o.keys()) {
             if (!pacoteValido(p)) continue
             val x = o.optJSONObject(p) ?: continue
-            val r = x.optString("r"); if (r !in RISCOS) continue
+            val r = x.optText("r"); if (r !in RISCOS) continue
             val d = texto(x, "d", 300) ?: continue
             val q = texto(x, "q", 300) ?: continue
             val f = JSONObject().put("r", r).put("d", d).put("q", q)
             texto(x, "en", 120)?.let { f.put("en", it) }
             // Categoria no padrão da Play (AppShelf, 20/11/2026): só um id conhecido passa.
-            x.optString("cat").takeIf { AppShelf.Shelf.of(it) != null }?.let { f.put("cat", it) }
+            x.optText("cat").takeIf { AppShelf.Shelf.of(it) != null }?.let { f.put("cat", it) }
             x.optJSONArray("dep")?.let { a ->
-                val deps = (0 until a.length()).map { a.optString(it) }.filter(::pacoteValido).take(20)
+                val deps = (0 until a.length()).map { a.optText(it) }.filter(::pacoteValido).take(20)
                 if (deps.isNotEmpty()) f.put("dep", JSONArray(deps))
             }
             saida.put(p, f)
@@ -58,7 +58,7 @@ object FichasComunidade {
             val fora = deFora.getJSONObject(p)
             val local = r.optJSONObject(p)
             if (local == null) { r.put(p, fora); continue }
-            val grave = maxOf(RISCOS.indexOf(local.optString("r")), RISCOS.indexOf(fora.optString("r")))
+            val grave = maxOf(RISCOS.indexOf(local.optText("r")), RISCOS.indexOf(fora.optText("r")))
             if (grave >= 0) local.put("r", RISCOS[grave])
             if (!local.has("en") && fora.has("en")) local.put("en", fora.getString("en"))
             if (!local.has("cat") && fora.has("cat")) local.put("cat", fora.getString("cat"))
@@ -72,7 +72,7 @@ object FichasComunidade {
         val a = runCatching { JSONArray(json) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val p = o.optString("pacote")
+            val p = o.optText("pacote")
             if (!pacoteValido(p) || p in nunca || p in jaTem) return@mapNotNull null
             val nome = texto(o, "nome", 60) ?: return@mapNotNull null
             val perde = texto(o, "perde", 200) ?: return@mapNotNull null

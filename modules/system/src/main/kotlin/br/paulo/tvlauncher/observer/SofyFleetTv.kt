@@ -10,6 +10,7 @@ import android.os.Environment
 import android.os.StatFs
 import android.os.SystemClock
 import br.paulo.tvlauncher.BuildConfig
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import java.io.File
 import java.security.SecureRandom
@@ -80,7 +81,7 @@ object SofyFleetTv {
     private fun states(app: Context): Map<String, SofyFleet.State> {
         val all = runCatching { JSONObject(prefs(app).getString("states", null) ?: "{}") }.getOrDefault(JSONObject())
         return all.keys().asSequence().mapNotNull { k ->
-            all.optJSONObject(k)?.let { k to SofyFleet.State(it.optLong("up"), it.optBoolean("low"), it.optString("net"), it.optInt("hour")) }
+            all.optJSONObject(k)?.let { k to SofyFleet.State(it.optLong("up"), it.optBoolean("low"), it.optText("net"), it.optInt("hour")) }
         }.toMap()
     }
 

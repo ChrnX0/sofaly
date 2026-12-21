@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -143,7 +144,7 @@ object SofyAiRules {
 
     /** Os ids da lista de modelos (os dois formatos usam {"data":[{"id":...}]}). */
     fun modelIds(response: JSONObject): Set<String> = response.optJSONArray("data")?.let { a ->
-        (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optString("id")?.trim()?.ifEmpty { null } }.toSet() }.orEmpty()
+        (0 until a.length()).mapNotNull { a.optJSONObject(it)?.optText("id")?.trim()?.ifEmpty { null } }.toSet() }.orEmpty()
 
     /** O endereço escolhido (o de fábrica do provedor, ou o que o dono escreveu) e o modelo. Null = não dá para usar. */
     fun resolve(provider: Provider?, base: String?, model: String?, key: String?): Settings? {
@@ -222,9 +223,9 @@ object SofyAiRules {
     /** O texto da resposta, nos dois formatos. */
     fun text(format: Format, response: JSONObject): String? = when (format) {
         Format.CLAUDE -> response.optJSONArray("content")?.let { a ->
-            (0 until a.length()).mapNotNull { a.optJSONObject(it)?.takeIf { o -> o.optString("type") == "text" }?.optString("text") }.joinToString("").ifEmpty { null }
+            (0 until a.length()).mapNotNull { a.optJSONObject(it)?.takeIf { o -> o.optText("type") == "text" }?.optText("text") }.joinToString("").ifEmpty { null }
         }
-        Format.OPENAI -> response.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("message")?.optString("content")?.ifEmpty { null }
+        Format.OPENAI -> response.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("message")?.optText("content")?.ifEmpty { null }
     }
 
     /** Tokens gastos (entrada + saída) que a própria resposta informa; 0 se ela não diz. */
@@ -339,8 +340,8 @@ object SofyAiRules {
 
     /** Por que veio sem texto (para o relatório): o motivo de parada e os tipos de bloco, sem conteúdo. */
     fun shape(response: JSONObject): String {
-        val stop = response.optString("stop_reason").ifEmpty { response.optJSONArray("choices")?.optJSONObject(0)?.optString("finish_reason").orEmpty() }
-        val tipos = response.optJSONArray("content")?.let { a -> (0 until a.length()).map { a.optJSONObject(it)?.optString("type").orEmpty() } }.orEmpty()
+        val stop = response.optText("stop_reason").ifEmpty { response.optJSONArray("choices")?.optJSONObject(0)?.optText("finish_reason").orEmpty() }
+        val tipos = response.optJSONArray("content")?.let { a -> (0 until a.length()).map { a.optJSONObject(it)?.optText("type").orEmpty() } }.orEmpty()
         return "parada=${stop.ifEmpty { "?" }} blocos=${tipos.joinToString(",").ifEmpty { "-" }}"
     }
 
@@ -350,7 +351,7 @@ object SofyAiRules {
         val i = answer.indexOf('{'); val j = answer.lastIndexOf('}')
         if (i < 0 || j <= i) return emptyList<SofyRepair.Tool>() to ""
         val o = runCatching { JSONObject(answer.substring(i, j + 1)) }.getOrNull() ?: return emptyList<SofyRepair.Tool>() to ""
-        val names = o.optJSONArray("tools")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
-        return SofyRepair.parseAiPlan(names) to o.optString("cause").take(160)
+        val names = o.optJSONArray("tools")?.let { a -> (0 until a.length()).map { a.optText(it) } }.orEmpty()
+        return SofyRepair.parseAiPlan(names) to o.optText("cause").take(160)
     }
 }

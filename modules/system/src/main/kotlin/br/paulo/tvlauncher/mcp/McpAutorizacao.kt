@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.mcp
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import java.net.URI
 import java.security.MessageDigest
 import java.security.SecureRandom
@@ -149,10 +150,10 @@ class McpAutorizacao(
         while (registrosRecentes.isNotEmpty() && ClockAge.of(registrosRecentes.first(), agora) > 60_000L) registrosRecentes.removeFirst()
         if (registrosRecentes.size >= MAX_REGISTROS_MIN) throw Erro("temporarily_unavailable", "registros demais; tente em 1 minuto")
         val lista = pedido.optJSONArray("redirect_uris") ?: throw Erro("invalid_redirect_uri", "faltam redirect_uris")
-        val redirects = (0 until lista.length()).map { lista.optString(it) }
+        val redirects = (0 until lista.length()).map { lista.optText(it) }
         if (redirects.isEmpty() || redirects.size > 5 || !redirects.all { redirectPermitido(it, hostsExtras()) })
             throw Erro("invalid_redirect_uri", "endereço de volta não permitido")
-        val nome = pedido.optString("client_name").filter { it.isLetterOrDigit() || it in " .-_()" }.take(60).ifBlank { "cliente" }
+        val nome = pedido.optText("client_name").filter { it.isLetterOrDigit() || it in " .-_()" }.take(60).ifBlank { "cliente" }
         // Cheio: sai o registro mais antigo SEM login vivo. O /register é aberto na internet (o OAuth exige): antes, 10
         // registros de qualquer um expulsavam o do Claude (revisão 09/11/2026). Só se todos tiverem login sai o mais antigo.
         limpar()
@@ -318,7 +319,7 @@ class McpAutorizacao(
             for (i in 0 until cs.length()) {
                 val c = cs.getJSONObject(i)
                 val r = c.getJSONArray("redirects")
-                clientes[c.getString("id")] = Cliente(c.getString("id"), c.optString("nome"), (0 until r.length()).map { r.getString(it) }, c.optLong("criado"))
+                clientes[c.getString("id")] = Cliente(c.getString("id"), c.optText("nome"), (0 until r.length()).map { r.getString(it) }, c.optLong("criado"))
             }
             val ts = o.optJSONArray("tokens") ?: JSONArray()
             for (i in 0 until ts.length()) {
@@ -329,7 +330,7 @@ class McpAutorizacao(
             for (i in 0 until us.length()) {
                 val u = us.getJSONObject(i)
                 // "u", "c" e "n" vieram em 10/11/2026: arquivo antigo fica sem tolerância (usadoEm 0).
-                usados[u.getString("h")] = Usado(u.getString("f"), u.getLong("e"), u.optLong("u", 0L), u.optString("c"),
+                usados[u.getString("h")] = Usado(u.getString("f"), u.getLong("e"), u.optLong("u", 0L), u.optText("c"),
                     if (u.has("n")) u.getString("n") else null)
             }
         } catch (e: Exception) {

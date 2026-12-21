@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.network
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -302,8 +303,8 @@ object InternetEmUmaFrase {
         var wan: String? = null; var www: String? = null; var lat: Int? = null
         if (dados != null) for (i in 0 until dados.length()) {
             val s = dados.optJSONObject(i) ?: continue
-            val st = s.optString("status").lowercase().takeIf { it in setOf("ok", "error", "warning") }
-            when (s.optString("subsystem")) {
+            val st = s.optText("status").lowercase().takeIf { it in setOf("ok", "error", "warning") }
+            when (s.optText("subsystem")) {
                 "wan" -> wan = st
                 "www" -> { www = st; if (s.has("latency") && !s.isNull("latency")) lat = s.optInt("latency").takeIf { it in 0..60_000 } }
             }

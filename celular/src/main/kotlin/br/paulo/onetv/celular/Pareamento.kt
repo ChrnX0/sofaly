@@ -1,5 +1,6 @@
 package br.paulo.onetv.celular
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -280,7 +281,7 @@ object Pareamento {
     fun deJson(s: String?): List<Tv> = try {
         val a = JSONArray(s ?: "[]")
         (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let {
-            Tv(it.optString("nome"), it.optString("ip"), it.optString("fp"), it.optString("ts"), it.optString("id"), nomeCasa(it.optString("casa")))
+            Tv(it.optText("nome"), it.optText("ip"), it.optText("fp"), it.optText("ts"), it.optText("id"), nomeCasa(it.optText("casa")))
         } }.filter { IPV4.matches(it.ip) }
     } catch (e: Exception) { emptyList() }
 

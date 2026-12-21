@@ -9,6 +9,7 @@ import android.os.SystemClock
 import android.util.Log
 import br.paulo.tvlauncher.ComunidadeApps
 import br.paulo.tvlauncher.Fundo
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.Rotinas
 import br.paulo.tvlauncher.TimeText
@@ -39,7 +40,7 @@ private fun ObserverTv.pulse(ctx: Context, now: Long): SofySelfCheck.Pulse {
     var night = 0L
     for (i in 0 until log.length()) {
         val o = log.getJSONObject(i)
-        if (o.optString("event") == "night" || o.optString("event") == "night_skipped") { night = maxOf(night, o.optLong("at")) }
+        if (o.optText("event") == "night" || o.optText("event") == "night_skipped") { night = maxOf(night, o.optLong("at")) }
     }
     return SofySelfCheck.Pulse(
         now = now, upSince = upSince(now),
@@ -124,7 +125,7 @@ private fun ObserverTv.versionGuard(app: Context, p: android.content.SharedPrefe
     fun openOf(ver: Long): Pair<Int?, Int> = home?.firstOrNull { it.first == ver }?.second?.let { Desempenho.mediana(it) to it.size } ?: (null to 0)
     val prev = SofyVersionGuard.Stats(pv.optLong("v"), pv.optDouble("hours", 0.0), pv.optInt("crashes"), pv.optInt("drops"), openOf(pv.optLong("v")).first, openOf(pv.optLong("v")).second)
     val cur = stats(v, g.optLong("since"), now, openOf(v))
-    val told = g.optString("told").split(',').filter { it.isNotEmpty() }.toMutableSet()
+    val told = g.optText("told").split(',').filter { it.isNotEmpty() }.toMutableSet()
     for (w in SofyVersionGuard.compare(prev, cur)) {
         if (!told.add(w.what.name)) continue
         ObserverStore.logShadow(app, "version_worse", w.why)

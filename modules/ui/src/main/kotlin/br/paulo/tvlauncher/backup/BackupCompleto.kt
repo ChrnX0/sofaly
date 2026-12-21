@@ -14,6 +14,7 @@ import br.paulo.tvlauncher.mcp.TunelTailscale
 import br.paulo.tvlauncher.network.CasaHA
 import br.paulo.tvlauncher.network.Unifi
 import br.paulo.tvlauncher.network.UnifiArmazem
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.ChecagensPainel
 import br.paulo.tvlauncher.panel.PinSeguro
 import br.paulo.tvlauncher.player.PlayerArmazem
@@ -238,7 +239,7 @@ object BackupCompleto {
     fun kidsSitesFromLegacyPrefs(arquivosDoBackup: Set<String>, extras: JSONObject): ByteArray? {
         if ("player/${br.paulo.tvlauncher.web.BrowserKids.SITES_FILE}" in arquivosDoBackup) return null
         val prefs = extras.optJSONObject("browser_kids") ?: return null
-        val sites = prefs.optJSONObject("sites")?.takeIf { it.optString("t") == "s" }?.optString("v")
+        val sites = prefs.optJSONObject("sites")?.takeIf { it.optText("t") == "s" }?.optText("v")
         return br.paulo.tvlauncher.web.BrowserKids.toJson(br.paulo.tvlauncher.web.BrowserKids.parse(sites)).toByteArray()
     }
 
@@ -336,7 +337,7 @@ object BackupCompleto {
         }
         val o = runCatching { JSONObject(BackupConfig.doPacoteDeHoje(app, claro)) }.getOrNull() ?: throw IllegalArgumentException("conteúdo ilegível")
         if (o.optInt("versao") != 3) throw IllegalArgumentException("versão de backup desconhecida")
-        if (o.optString("pacote") != app.packageName) throw IllegalArgumentException("backup de outro app")
+        if (o.optText("pacote") != app.packageName) throw IllegalArgumentException("backup de outro app")
         val prefs = o.optJSONObject("preferencias") ?: throw IllegalArgumentException("sem preferências")
 
         // 1. Confere. As do backup comum passam pela validação dele (tipos conhecidos, alarmes); as extras, pela de tipo.
@@ -351,7 +352,7 @@ object BackupCompleto {
         }
         BackupConfig.validar(app, JSONObject().put("versao", 2).put("pacote", app.packageName).put("arquivos", comuns))
         val segredos = o.optJSONObject("segredos") ?: JSONObject()
-        val ilegiveis = segredos.optJSONArray("unreadable")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }.orEmpty()
+        val ilegiveis = segredos.optJSONArray("unreadable")?.let { a -> (0 until a.length()).map { a.optText(it) }.toSet() }.orEmpty()
         // Sem "iptv" (as contas não abriram na hora do backup): as contas de TV ao vivo desta TV ficam como estão.
         val iptv = if (segredos.has("iptv")) {
             val arr = segredos.optJSONArray("iptv") ?: throw IllegalArgumentException("contas de TV inválidas no backup")
@@ -359,17 +360,17 @@ object BackupCompleto {
                 if (arr.length() > 0 && it.isEmpty()) throw IllegalArgumentException("contas de TV inválidas no backup")
             }
         } else null
-        val unifi = segredos.optString("unifi").ifEmpty { null }?.let {
+        val unifi = segredos.optText("unifi").ifEmpty { null }?.let {
             Unifi.chaveValida(it) ?: throw IllegalArgumentException("chave do UniFi inválida no backup")
         }
-        val adguard = segredos.optString("adguard").ifEmpty { null }?.let {
+        val adguard = segredos.optText("adguard").ifEmpty { null }?.let {
             br.paulo.tvlauncher.network.AdGuardDns.chaveValida(it) ?: throw IllegalArgumentException("chave do AdGuard inválida no backup")
         }
-        val tailscale = segredos.optString("tailscale").ifEmpty { null }
+        val tailscale = segredos.optText("tailscale").ifEmpty { null }
         if (tailscale != null && !TunelTailscale.chaveValida(tailscale)) throw IllegalArgumentException("chave do Tailscale inválida no backup")
-        val tokenCasa = segredos.optString("casa_ha").ifEmpty { null }
+        val tokenCasa = segredos.optText("casa_ha").ifEmpty { null }
         if (tokenCasa != null && !CasaHA.tokenValido(tokenCasa)) throw IllegalArgumentException("token do Home Assistant inválido no backup")
-        val servicos = segredos.optString("servicos").ifEmpty { null }
+        val servicos = segredos.optText("servicos").ifEmpty { null }
         if (servicos != null && ServicosFilmes.contasDeJson(servicos).isEmpty()) throw IllegalArgumentException("contas dos serviços de filmes inválidas no backup")
         val arquivos = o.optJSONObject("arquivos") ?: JSONObject()
         val bytes = mutableMapOf<String, ByteArray>()
@@ -524,7 +525,7 @@ object BackupCompleto {
         for (chave in p.keys().asSequence().toList()) {
             if (chave in CHAVES_DO_KEYSTORE) throw IllegalArgumentException("$nome/$chave não pode vir no backup")
             val item = p.optJSONObject(chave) ?: throw IllegalArgumentException("$nome/$chave não é um objeto")
-            val t = item.optString("t")
+            val t = item.optText("t")
             if (!item.has("v") || item.isNull("v")) throw IllegalArgumentException("$nome/$chave: sem valor")
             try {
                 when (t) {

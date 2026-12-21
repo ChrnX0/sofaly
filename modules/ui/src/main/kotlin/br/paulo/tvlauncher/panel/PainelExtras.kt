@@ -7,6 +7,7 @@ import br.paulo.tvlauncher.TvShell
 import br.paulo.tvlauncher.alarm.NoiteCasa
 import android.content.Context
 import android.util.Base64
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.settings.Desfazer
 import br.paulo.tvlauncher.DesfazerRegras
 import br.paulo.tvlauncher.Fundo
@@ -135,15 +136,15 @@ object PainelExtras {
             // Item 6 (Brainstorm 26/11): o relato vai assinado para o api.sofaly.tv, em particular (antes: issue pública).
             post && rota == "erros/relatar" -> when (br.paulo.tvlauncher.RelatarProblema.enviar(app,
                 br.paulo.tvlauncher.RelatarProblema.envioErros(br.paulo.tvlauncher.RelatarProblema.dados(app), ErrosFiltrados.json(app, 5),
-                    corpo?.optString("texto").orEmpty()))) {
+                    corpo?.optText("texto").orEmpty()))) {
                 br.paulo.tvlauncher.RelatarProblema.Resultado.ENVIADO -> ok(JSONObject().put("ok", true))
                 br.paulo.tvlauncher.RelatarProblema.Resultado.COTA -> erro(429, "esta TV já mandou 5 relatos hoje")
                 br.paulo.tvlauncher.RelatarProblema.Resultado.FALHOU -> erro(502, "não deu para enviar agora")
             }
             // Caixa de comando sem IA (ideia 10): frase -> uma ação do catálogo fechado (CaixaComandoTv).
-            post && rota == "comando" -> CaixaComandoTv.executar(app, corpo?.optString("frase"), ip)
+            post && rota == "comando" -> CaixaComandoTv.executar(app, corpo?.optText("frase"), ip)
             post && rota == "chave" -> {
-                val c = Extras.Chave.values().firstOrNull { it.name == corpo?.optString("chave") } ?: return erro(400, "chave desconhecida")
+                val c = Extras.Chave.values().firstOrNull { it.name == corpo?.optText("chave") } ?: return erro(400, "chave desconhecida")
                 if (c in CHAVES_COM_PIN && !elevada) return pin()
                 val sim = corpo!!.optBoolean("ligado")
                 Extras.definir(app, c, sim)
@@ -185,17 +186,17 @@ object PainelExtras {
                 ok(estado(app))
             }
             post && rota == "wol" -> {
-                if (!AcordarPc.guardarMac(app, corpo?.optString("mac") ?: "")) return erro(400, "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)")
+                if (!AcordarPc.guardarMac(app, corpo?.optText("mac") ?: "")) return erro(400, "MAC inválido (ex.: AA:BB:CC:DD:EE:FF)")
                 // IP do PC (opcional, card Jogos): com ele, "Jogar no PC" sabe quando o PC acordou em vez de esperar 20 s.
-                if (corpo?.has("ip") == true && !JogosTv.guardarIpPc(app, corpo.optString("ip"))) return erro(400, "IP inválido (ex.: 192.168.1.10)")
+                if (corpo?.has("ip") == true && !JogosTv.guardarIpPc(app, corpo.optText("ip"))) return erro(400, "IP inválido (ex.: 192.168.1.10)")
                 PainelArmazem.registrar(app, ip, "extras: MAC do computador guardado", "ok")
                 ok(estado(app))
             }
             // Turma do Discord da tela Jogos: o webhook nunca volta inteiro para o navegador (só se existe).
             get && rota == "turma" -> ok(JSONObject().put("servidor", TurmaDiscordTv.servidor(app)).put("webhook", TurmaDiscordTv.temWebhook(app)))
             post && rota == "turma" -> {
-                corpo?.optString("servidor", null)?.let { if (!TurmaDiscordTv.guardarServidor(app, it)) return erro(400, "ID do servidor inválido (17 a 20 números)") }
-                corpo?.optString("webhook", null)?.let { if (!TurmaDiscordTv.guardarWebhook(app, it)) return erro(400, "Webhook inválido (https://discord.com/api/webhooks/...)") }
+                corpo?.optText("servidor", null)?.let { if (!TurmaDiscordTv.guardarServidor(app, it)) return erro(400, "ID do servidor inválido (17 a 20 números)") }
+                corpo?.optText("webhook", null)?.let { if (!TurmaDiscordTv.guardarWebhook(app, it)) return erro(400, "Webhook inválido (https://discord.com/api/webhooks/...)") }
                 ok(JSONObject().put("servidor", TurmaDiscordTv.servidor(app)).put("webhook", TurmaDiscordTv.temWebhook(app)))
             }
             post && rota == "acordar" -> {
@@ -281,9 +282,9 @@ object PainelExtras {
                 if (!elevada) return pin()
                 val o = corpo ?: return erro(400, "JSON inválido")
                 val acoes = o.opt("acoes")?.toString() ?: ""   // {"acoes":[...]} como objeto ou como texto
-                val r = Cenas.criar(app, o.optString("nome"), acoes, Cenas.appsInstalados(app))
+                val r = Cenas.criar(app, o.optText("nome"), acoes, Cenas.appsInstalados(app))
                 if (r.startsWith("erro:")) return erro(400, r.removePrefix("erro:").trim())
-                PainelArmazem.registrar(app, ip, "cena criada: ${o.optString("nome")}", "ok")
+                PainelArmazem.registrar(app, ip, "cena criada: ${o.optText("nome")}", "ok")
                 ok(JSONObject().put("token", r))   // só aparece agora: a TV guarda só o resumo
             }
             // Testar uma cena sem salvar (14/11/2026, ideia 3): o mesmo caminho de uma cena de verdade (PedidoIa, com as
@@ -298,7 +299,7 @@ object PainelExtras {
             }
             post && rota == "cenas/apagar" -> {
                 if (!elevada) return pin()
-                val nome = corpo?.optString("nome") ?: ""
+                val nome = corpo?.optText("nome") ?: ""
                 if (!Cenas.apagar(app, nome)) return erro(404, "não existe")
                 PainelArmazem.registrar(app, ip, "cena apagada: $nome", "ok")
                 ok()
@@ -306,14 +307,14 @@ object PainelExtras {
             get && rota == "loja" -> ok(JSONObject().put("apps", LojaCurada.json(app)))
             post && rota == "loja/instalar" -> {
                 if (!elevada) return pin()
-                val id = corpo?.optString("id") ?: ""
+                val id = corpo?.optText("id") ?: ""
                 val r = LojaCurada.instalar(app, id)   // bloqueia até instalar (minutos): esta é a thread do pedido
                 PainelArmazem.registrar(app, ip, "loja: $id", r)
                 if (r.startsWith("erro:")) erro(409, r.removePrefix("erro:").trim()) else ok(JSONObject().put("resultado", r))
             }
             post && rota == "loja/repo" -> {
                 if (!elevada) return pin()   // um repositório novo é um app novo que a TV aceita instalar
-                val repo = corpo?.optString("repo").orEmpty()
+                val repo = corpo?.optText("repo").orEmpty()
                 val remover = corpo?.optBoolean("remover") ?: false
                 LojaCurada.definirRepo(app, repo, remover)?.let { return erro(400, it) }
                 PainelArmazem.registrar(app, ip, if (remover) "loja: repositório tirado" else "loja: repositório somado", repo.take(120))
@@ -321,8 +322,8 @@ object PainelExtras {
             }
             post && rota == "recado-foto" -> {
                 val o = corpo ?: return erro(400, "JSON inválido")
-                val bytes = try { Base64.decode(o.optString("imagem"), Base64.DEFAULT) } catch (e: Exception) { return erro(400, "imagem inválida") }
-                val r = RecadoImagem.mostrar(app, o.optString("texto").ifBlank { null }, bytes,
+                val bytes = try { Base64.decode(o.optText("imagem"), Base64.DEFAULT) } catch (e: Exception) { return erro(400, "imagem inválida") }
+                val r = RecadoImagem.mostrar(app, o.optText("texto").ifBlank { null }, bytes,
                     if (o.has("segundos")) o.optInt("segundos") else null) ?: return erro(400, "imagem inválida (JPEG, PNG ou WebP até 4 MB)")
                 PainelArmazem.registrar(app, ip, "recado com foto (${bytes.size / 1024} KB)", r.word)
                 if (r == TvNotice.Result.SHOWN) ok() else erro(409, "a acessibilidade do Sofaly está desligada, ou a TV está dormindo")
@@ -338,7 +339,7 @@ object PainelExtras {
             // Ouvir no celular (21/11/2026): o que a TV tocou por último no Ouvir, para o celular continuar.
             get && rota == "ouvir" -> ok(br.paulo.tvlauncher.listen.OuvirNoCelular.json(app))
             post && rota == "tocando" -> {
-                val a = corpo?.optString("acao") ?: ""
+                val a = corpo?.optText("acao") ?: ""
                 if (TocandoAgoraTv.controlar(app, a)) ok() else erro(409, "nada tocando (ou a chave está desligada)")
             }
             post && rota == "dormir" -> {
@@ -355,7 +356,7 @@ object PainelExtras {
                     })
                 }
                 if (o.has("apps")) Extras.definirTexto(app, HoraDormir.CHAVE_PERMITIDOS,
-                    HoraDormir.lerPermitidos(o.optString("apps")).joinToString(","))
+                    HoraDormir.lerPermitidos(o.optText("apps")).joinToString(","))
                 PainelArmazem.registrar(app, ip, "hora de dormir: horário/apps", "ok")
                 ok(estado(app))
             }
@@ -371,7 +372,7 @@ object PainelExtras {
             post && rota == "mcp/hosts" -> {
                 if (!elevada) return pin()
                 val a = corpo?.optJSONArray("hosts") ?: return erro(400, "faltou a lista")
-                val lista = (0 until a.length()).map { a.optString(it) }
+                val lista = (0 until a.length()).map { a.optText(it) }
                 if (!McpServidor.definirHostsExtras(app, lista))
                     return erro(400, "domínio inválido (ex.: app.exemplo.com, sem https:// e sem barra) ou mais de ${McpAutorizacao.MAX_HOSTS_EXTRAS}")
                 PainelArmazem.registrar(app, ip, "IA: domínios liberados", lista.joinToString(", ").take(200))
@@ -385,15 +386,15 @@ object PainelExtras {
             // Elevação 2.11: desfazer uma mudança feita nas telas da TV. Pede o PIN: volta ajustes de qualquer tipo.
             post && rota == "desfazer" -> {
                 if (!elevada) return pin()
-                val id = corpo?.optString("id").orEmpty()
+                val id = corpo?.optText("id").orEmpty()
                 if (!Regex("^[a-z0-9]{1,20}$").matches(id)) return erro(400, "id inválido")
                 val r = Desfazer.desfazer(app, id, ip) ?: return erro(404, "nada a desfazer")
                 ok(JSONObject().put("voltaram", r.voltaram).put("ficaram", r.ficaram))
             }
             post && rota == "diario/webhook" -> {
                 if (!elevada) return pin()   // um link novo recebe tudo o que acontece na TV: pede o PIN, como o recado por link
-                val origens = corpo?.optJSONArray("origens")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() } ?: emptySet()
-                if (!Diario.definirWebhook(app, corpo?.optString("url").orEmpty(), origens))
+                val origens = corpo?.optJSONArray("origens")?.let { a -> (0 until a.length()).map { a.optText(it) }.toSet() } ?: emptySet()
+                if (!Diario.definirWebhook(app, corpo?.optText("url").orEmpty(), origens))
                     return 400 to JSONObject().put("erro", "endereço inválido: https, ou http só dentro de casa (IP da rede, .local, .lan)")
                 PainelArmazem.registrar(app, ip, "webhook do diário", if (Diario.webhook(app).isEmpty()) "desligado" else "definido")
                 ok(JSONObject().put("ok", true))
@@ -410,20 +411,20 @@ object PainelExtras {
             }
             post && rota == "casa/config" -> {
                 if (!elevada) return pin()
-                CasaHA.configurar(app, corpo?.optString("endereco") ?: "", corpo?.optString("token") ?: "")?.let { return erro(400, it) }
+                CasaHA.configurar(app, corpo?.optText("endereco") ?: "", corpo?.optText("token") ?: "")?.let { return erro(400, it) }
                 PainelArmazem.registrar(app, ip, "casa: Home Assistant configurado", "ok")   // o token nunca vai para o registro
                 ok()
             }
             post && rota == "casa/campainha" -> {
                 if (!elevada) return pin()
-                CasaHA.configurarCampainha(app, corpo?.optString("sensor")?.trim() ?: "", corpo?.optString("camera")?.trim() ?: "")?.let { return erro(400, it) }
+                CasaHA.configurarCampainha(app, corpo?.optText("sensor")?.trim() ?: "", corpo?.optText("camera")?.trim() ?: "")?.let { return erro(400, it) }
                 ok()
             }
             post && rota == "casa/avisos" -> {   // pessoa desconhecida e alarme da casa (HouseAlerts); o interruptor de cada um é uma chave de Extras
                 if (!elevada) return pin()
                 CasaHA.configurarAvisos(app, mapOf(
-                    HouseAlerts.Tipo.PESSOA to (corpo?.optString("pessoa")?.trim() ?: ""),
-                    HouseAlerts.Tipo.ALARME to (corpo?.optString("alarme")?.trim() ?: ""),
+                    HouseAlerts.Tipo.PESSOA to (corpo?.optText("pessoa")?.trim() ?: ""),
+                    HouseAlerts.Tipo.ALARME to (corpo?.optText("alarme")?.trim() ?: ""),
                 ))?.let { return erro(400, it) }
                 PainelArmazem.registrar(app, ip, "casa: avisos de segurança", "ok")
                 ok()
@@ -433,7 +434,7 @@ object PainelExtras {
                 CasaHA.esquecer(app); PainelArmazem.registrar(app, ip, "casa: Home Assistant esquecido", "ok"); ok()
             }
             post && rota == "casa/acionar" -> try {
-                val id = corpo?.optString("id") ?: ""; val acao = corpo?.optString("acao") ?: ""
+                val id = corpo?.optText("id") ?: ""; val acao = corpo?.optText("acao") ?: ""
                 val r = CasaHA.acionar(app, id, acao)
                 PainelArmazem.registrar(app, ip, "casa: $id $acao", "ok")
                 ok(JSONObject().put("resultado", r))

@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.player
 
 import br.paulo.tvlauncher.ShortText
+import br.paulo.tvlauncher.optText
 import java.time.Instant
 import org.json.JSONArray
 import org.json.JSONObject
@@ -58,7 +59,7 @@ object SincronizarFilmes {
     /** Os ids de um item salvo na nossa cópia da biblioteca ([simklBibliotecaParaJson]); as respostas de fora usam [ids]. */
     fun lerIds(o: JSONObject?): Ids {
         if (o == null) return Ids()
-        val imdb = o.optString("imdb").trim().takeIf { InfoExterna.idImdbValido(it) }
+        val imdb = o.optText("imdb").trim().takeIf { InfoExterna.idImdbValido(it) }
         return Ids(inteiro(o, "tmdb"), imdb, inteiro(o, "trakt"), inteiro(o, "simkl") ?: inteiro(o, "simkl_id"))
     }
 
@@ -355,15 +356,14 @@ object SincronizarFilmes {
     /** Só as listas de um serviço em [connected] (ids, ex.: "trakt"): a de quem saiu da conta não vira categoria. Pura. */
     fun listsWithAccount(l: List<ListaFora>, connected: Set<String>): List<ListaFora> = l.filter { it.servico in connected }
 
-    internal fun JSONObject.textoJson(k: String): String = if (isNull(k)) "" else optString(k)
 
     fun listasDeJson(a: JSONArray?): List<ListaFora> {
         if (a == null) return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val s = o.textoJson("s").takeIf { it == "trakt" || it == "mdblist" } ?: return@mapNotNull null
-            val id = o.textoJson("id").takeIf { it.matches(Regex("[0-9]{1,12}")) } ?: return@mapNotNull null
-            ListaFora(s, id, o.textoJson("n").take(80), o.optInt("t"), o.textoJson("d").take(60))
+            val s = o.optText("s").takeIf { it == "trakt" || it == "mdblist" } ?: return@mapNotNull null
+            val id = o.optText("id").takeIf { it.matches(Regex("[0-9]{1,12}")) } ?: return@mapNotNull null
+            ListaFora(s, id, o.optText("n").take(80), o.optInt("t"), o.optText("d").take(60))
         }.distinctBy { it.chave }.take(MAX_LISTAS)
     }
 
@@ -379,7 +379,7 @@ object SincronizarFilmes {
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
             val ids = lerIds(o.optJSONObject("ids")).takeUnless { it.vazio } ?: return@mapNotNull null
-            Item(if (o.optBoolean("f")) Tipo.FILME else Tipo.SERIE, ids, o.textoJson("n"), o.optInt("a", 0).takeIf { it > 0 })
+            Item(if (o.optBoolean("f")) Tipo.FILME else Tipo.SERIE, ids, o.optText("n"), o.optInt("a", 0).takeIf { it > 0 })
         }
     }
 }

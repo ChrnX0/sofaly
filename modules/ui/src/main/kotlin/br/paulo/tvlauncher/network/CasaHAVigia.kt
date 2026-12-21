@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import br.paulo.tvlauncher.Gatilhos
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.NaoPerturbe
@@ -64,7 +65,7 @@ private fun CasaHA.vigiar(ctx: Context) {
     for (tipo in HouseAlerts.Tipo.entries) {
         // Interruptor desligado: nem pergunta ao Home Assistant, e zera a borda para o próximo "ligar" não disparar por estado velho.
         if (!avisoAtivo(ctx, tipo)) { vigiaBordas[tipo]?.disparou(""); continue }
-        val estado = try { JSONObject(String(pedir(ctx, "GET", "/api/states/${entidadeDoAviso(ctx, tipo)}"))).optString("state") } catch (e: Exception) { continue }
+        val estado = try { JSONObject(String(pedir(ctx, "GET", "/api/states/${entidadeDoAviso(ctx, tipo)}"))).optText("state") } catch (e: Exception) { continue }
         val borda = vigiaBordas.getOrPut(tipo) { HouseAlerts.Borda(tipo.estadoDisparo) }
         if (borda.disparou(estado)) {   // o estado já ficou guardado antes de buscar a foto
             if (tipo == HouseAlerts.Tipo.CAMPAINHA) tocouCampainha(ctx) else dispararSeguranca(ctx, tipo)

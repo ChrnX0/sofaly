@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.observer
 
 import android.content.Context
 import br.paulo.tvlauncher.TimeText
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.OnDemand
 import br.paulo.tvlauncher.player.OnDemandTv
 import org.json.JSONObject
@@ -95,6 +96,6 @@ fun ObserverTv.report(ctx: Context): String = buildString {
     for (i in 0 until minOf(10, log.length())) {
         val o = log.getJSONObject(i)
         appendLine("  ${java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.ROOT).format(o.getLong("at"))} " +
-            "${o.optString("event")} ${o.optString("kind")}: ${o.optString("why")}")
+            "${o.optText("event")} ${o.optText("kind")}: ${o.optText("why")}")
     }
 }

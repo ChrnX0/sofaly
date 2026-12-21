@@ -5,6 +5,7 @@ import br.paulo.tvlauncher.observer.ObserverTv
 import br.paulo.tvlauncher.observer.SofyHabitsTv
 import br.paulo.tvlauncher.observer.SofyNormsTv
 import br.paulo.tvlauncher.observer.SofyRulesTv
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import org.json.JSONArray
 import org.json.JSONObject
@@ -35,7 +36,7 @@ internal fun PainelWeb.sofyMemoryState(): Resposta {
 internal fun PainelWeb.sofyMemoryForget(req: Requisicao, token: String?, ip: String): Resposta {
     if (!sessoes.elevada(token)) return precisaPin()
     val o = try { JSONObject(req.corpoTexto()) } catch (e: Exception) { return erro(400, "JSON") }
-    val id = o.optString("id")
+    val id = o.optText("id")
     val quais = if (id == "all") MEMORIES else MEMORIES.filter { it.id == id }
     if (quais.isEmpty()) return erro(400, "memória desconhecida")
     quais.forEach { m -> runCatching { m.forget(app) } }

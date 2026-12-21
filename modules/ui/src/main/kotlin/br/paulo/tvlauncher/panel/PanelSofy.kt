@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.panel
 
 import br.paulo.tvlauncher.observer.SofyMotion
 import br.paulo.tvlauncher.observer.SofyVoice
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelWeb.Resposta
 import org.json.JSONObject
 
@@ -60,13 +61,13 @@ internal fun PainelWeb.sofyAiMudar(req: Requisicao, ip: String): Resposta {
     // {"backup":true,...} = a IA RESERVA (segunda chave; também dá a segunda opinião sobre regra nova).
     val slot = if (o.optBoolean("backup")) br.paulo.tvlauncher.observer.SofyAi.BACKUP else ""
     if (o.optBoolean("test")) return json(200, JSONObject().put("ok", br.paulo.tvlauncher.observer.SofyAi.test(app, slot)))
-    val pronto = br.paulo.tvlauncher.observer.SofyAi.save(app, o.optString("provider"), o.optString("base"), o.optString("model"),
-        if (o.has("key")) o.optString("key") else null, slot, if (o.has("model_review")) o.optString("model_review") else null)
+    val pronto = br.paulo.tvlauncher.observer.SofyAi.save(app, o.optText("provider"), o.optText("base"), o.optText("model"),
+        if (o.has("key")) o.optText("key") else null, slot, if (o.has("model_review")) o.optText("model_review") else null)
     // Teto do mês em dólares (0 = sem teto); chega em dólares e vira centavos.
     // Número ilegível (NaN, infinito) não muda nada: NaN viraria 0 = "sem teto" (SofyAiRules.centsFromUsd).
     if (o.has("budget_usd")) br.paulo.tvlauncher.observer.SofyAiRules.centsFromUsd(o.optDouble("budget_usd", 0.0))
         ?.let { br.paulo.tvlauncher.observer.SofyAi.setBudgetCents(app, it) }
-    PainelArmazem.registrar(app, ip, if (slot.isEmpty()) "IA da Sofy" else "IA reserva da Sofy", o.optString("provider").ifEmpty { "nenhuma" })
+    PainelArmazem.registrar(app, ip, if (slot.isEmpty()) "IA da Sofy" else "IA reserva da Sofy", o.optText("provider").ifEmpty { "nenhuma" })
     return json(200, JSONObject().put("ok", true).put("ready", pronto))
 }
 

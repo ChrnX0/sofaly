@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import br.paulo.tvlauncher.Http
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.screensaver.PluginCatalog
 import java.io.File
@@ -100,7 +101,7 @@ object LojaCurada {
     /** O que a pessoa somou, guardado como JSON: lista de "dono/nome", sem repetidos, até [MAX_REPOS]. Puro. */
     fun lerRepos(json: String?): List<String> = runCatching {
         val a = JSONArray(json ?: "[]")
-        (0 until a.length()).mapNotNull { repoDeEndereco(a.optString(it)) }.distinct().take(MAX_REPOS)
+        (0 until a.length()).mapNotNull { repoDeEndereco(a.optText(it)) }.distinct().take(MAX_REPOS)
     }.getOrDefault(emptyList())
 
     /** O item de um repositório somado: id "gh:dono/nome", nome = o do repositório. */
@@ -176,10 +177,10 @@ object LojaCurada {
             val tmp = File.createTempFile("loja", ".apk", ctx.cacheDir).also { criado = it }
             val rel = JSONObject(GitHubFiles.text("https://api.github.com/repos/${item.repo}/releases/latest", readMs = 60_000))
             val assets = rel.optJSONArray("assets") ?: JSONArray()
-            val nomes = (0 until assets.length()).map { assets.getJSONObject(it).optString("name") }
-            val nome = escolherApk(nomes, Build.SUPPORTED_ABIS.toList()) ?: return "erro: o Release ${rel.optString("tag_name")} não tem APK para esta TV"
-            val asset = (0 until assets.length()).map { assets.getJSONObject(it) }.first { it.optString("name") == nome }
-            val url = asset.optString("browser_download_url")
+            val nomes = (0 until assets.length()).map { assets.getJSONObject(it).optText("name") }
+            val nome = escolherApk(nomes, Build.SUPPORTED_ABIS.toList()) ?: return "erro: o Release ${rel.optText("tag_name")} não tem APK para esta TV"
+            val asset = (0 until assets.length()).map { assets.getJSONObject(it) }.first { it.optText("name") == nome }
+            val url = asset.optText("browser_download_url")
             if (!url.startsWith("https://github.com/${item.repo}/releases/download/")) return "erro: endereço do APK fora do projeto"
             if (asset.optLong("size") > LIMITE) return "erro: APK maior que 300 MB"
             GitHubFiles.download(url, tmp, readMs = 60_000, maxBytes = LIMITE)

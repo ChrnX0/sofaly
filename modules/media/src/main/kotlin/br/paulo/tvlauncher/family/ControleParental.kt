@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.Canal
 import br.paulo.tvlauncher.player.PlayerFiltro
 import org.json.JSONArray
@@ -116,7 +117,7 @@ object ControleParental {
         fun conjunto(chave: String, max: Int): Set<String> {
             val a = o.optJSONArray(chave) ?: return emptySet()
             val s = LinkedHashSet<String>()
-            for (i in 0 until minOf(a.length(), max)) a.optString(i, "").takeIf { it.isNotEmpty() && it.length <= 2000 }?.let { s += it }
+            for (i in 0 until minOf(a.length(), max)) a.optText(i, "").takeIf { it.isNotEmpty() && it.length <= 2000 }?.let { s += it }
             return s
         }
         // Adulta marcada como infantil (arquivo mexido à mão ou de versão velha) não vale: some na leitura.

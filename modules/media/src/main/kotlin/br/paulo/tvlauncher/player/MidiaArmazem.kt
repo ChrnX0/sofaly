@@ -2,6 +2,7 @@ package br.paulo.tvlauncher.player
 
 import android.content.Context
 import android.util.Log
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 import java.io.File
 import java.util.UUID
@@ -31,7 +32,7 @@ object MidiaArmazem {
         val f = arquivo(ctx)
         if (!f.exists()) return emptyList()
         val o = JSONObject(f.readText())
-        val claro = try { PlayerArmazem.decifrar(o.optString("dados"), o.optString("iv")) }
+        val claro = try { PlayerArmazem.decifrar(o.optText("dados"), o.optText("iv")) }
             catch (e: Exception) { Log.w(TAG, "contas de mídia ilegíveis: ${e.javaClass.simpleName}"); throw e }
         return MidiaContas.deJson(claro)
     }

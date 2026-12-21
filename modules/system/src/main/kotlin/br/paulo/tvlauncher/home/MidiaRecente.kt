@@ -10,6 +10,7 @@ import android.util.Log
 import br.paulo.tvlauncher.Config
 import br.paulo.tvlauncher.Fundo
 import br.paulo.tvlauncher.Gatilhos
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.PlayerCarga
 import java.io.File
 import org.json.JSONArray
@@ -79,9 +80,9 @@ object MidiaRecente {
         val a = JSONArray(t ?: "[]")
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val p = o.optString("p"); val ti = o.optString("t")
+            val p = o.optText("p"); val ti = o.optText("t")
             if (p.isEmpty() || ti.isEmpty()) null
-            else Registro(p, ti, o.optString("s"), o.optLong("pos"), o.optLong("dur"), o.optLong("q"), o.optString("k"))
+            else Registro(p, ti, o.optText("s"), o.optLong("pos"), o.optLong("dur"), o.optLong("q"), o.optText("k"))
         }
     }.getOrDefault(emptyList())
 

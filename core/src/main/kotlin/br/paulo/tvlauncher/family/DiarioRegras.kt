@@ -1,6 +1,7 @@
 package br.paulo.tvlauncher.family
 
 import br.paulo.tvlauncher.ClockAge
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -48,7 +49,7 @@ object DiarioRegras {
             for (i in 0 until atual.length()) {
                 val o = atual.optJSONObject(i) ?: continue
                 if (o.optLong("quando") < limite) continue
-                if (origem != null && o.optString("origem") != origem) continue
+                if (origem != null && o.optText("origem") != origem) continue
                 put(o)
             }
         }

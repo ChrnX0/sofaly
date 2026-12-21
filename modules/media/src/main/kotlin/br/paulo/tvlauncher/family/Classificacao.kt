@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.family
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.player.IdadesTmdb
 import br.paulo.tvlauncher.player.InfoExterna
 import br.paulo.tvlauncher.player.PlayerFiltro
@@ -55,7 +56,7 @@ object Classificacao {
         for (i in 0 until r.length()) {
             val o = r.optJSONObject(i) ?: continue
             val d = o.optJSONArray("release_dates") ?: continue
-            m[o.optString("iso_3166_1")] = (0 until d.length()).mapNotNull { d.optJSONObject(it)?.optString("certification")?.takeIf { c -> c.isNotBlank() } }
+            m[o.optText("iso_3166_1")] = (0 until d.length()).mapNotNull { d.optJSONObject(it)?.optText("certification")?.takeIf { c -> c.isNotBlank() } }
         }
         escolher(m)
     }.getOrNull()
@@ -66,7 +67,7 @@ object Classificacao {
         val m = HashMap<String, List<String>>()
         for (i in 0 until r.length()) {
             val o = r.optJSONObject(i) ?: continue
-            o.optString("rating").takeIf { it.isNotBlank() }?.let { m[o.optString("iso_3166_1")] = m[o.optString("iso_3166_1")].orEmpty() + it }
+            o.optText("rating").takeIf { it.isNotBlank() }?.let { m[o.optText("iso_3166_1")] = m[o.optText("iso_3166_1")].orEmpty() + it }
         }
         escolher(m)
     }.getOrNull()

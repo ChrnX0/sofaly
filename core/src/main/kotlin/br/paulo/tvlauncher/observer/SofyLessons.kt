@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.observer
 
+import br.paulo.tvlauncher.optText
 import org.json.JSONObject
 
 /**
@@ -595,7 +596,7 @@ object SofyLessons {
             }.toMap()
         }
         return Book(
-            counts = map("counts") { Count(it.optInt("n"), it.optLong("first"), it.optLong("last"), it.optString("detail").take(MAX_DETAIL)) },
+            counts = map("counts") { Count(it.optInt("n"), it.optLong("first"), it.optLong("last"), it.optText("detail").take(MAX_DETAIL)) },
             cures = map("cures") { Score(it.optInt("hit"), it.optInt("miss")) },
             pendingInstallAt = o.optLong("pending_install_at"), exitsSeenUntil = o.optLong("exits_seen_until"),
             busSeenUntil = o.optLong("bus_seen_until"),
@@ -605,7 +606,7 @@ object SofyLessons {
             active = o.optJSONObject("active")?.let { m -> m.keys().asSequence().mapNotNull { k ->
                 val l = Lesson.entries.firstOrNull { it.name == k } ?: return@mapNotNull null
                 val a = m.optJSONArray(k) ?: return@mapNotNull null
-                l to (0 until a.length()).mapNotNull { a.optString(it, null) }.toSet()
+                l to (0 until a.length()).mapNotNull { a.optText(it, null) }.toSet()
             }.toMap() }.orEmpty(),
         )
     }

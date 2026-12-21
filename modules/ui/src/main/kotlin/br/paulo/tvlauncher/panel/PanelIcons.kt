@@ -4,6 +4,7 @@ import android.content.Context
 import br.paulo.tvlauncher.home.IconSetArt
 import br.paulo.tvlauncher.home.IconeCruz
 import br.paulo.tvlauncher.home.LayoutHome
+import br.paulo.tvlauncher.optText
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -35,11 +36,11 @@ object PanelIcons {
     /** Muda o conjunto ou um tipo; null = corpo inválido. */
     fun change(app: Context, body: JSONObject): JSONObject? {
         if (body.has("set")) {
-            val e = IconeCruz.Estilo.entries.firstOrNull { it.name == body.optString("set") } ?: return null
+            val e = IconeCruz.Estilo.entries.firstOrNull { it.name == body.optText("set") } ?: return null
             LayoutHome.definirIconesCruz(app, e)
         } else {
-            val t = IconeCruz.Tipo.entries.firstOrNull { it.name == body.optString("type") } ?: return null
-            val nome = body.optString("style")
+            val t = IconeCruz.Tipo.entries.firstOrNull { it.name == body.optText("type") } ?: return null
+            val nome = body.optText("style")
             val e = if (nome.isEmpty()) null else IconeCruz.Estilo.entries.firstOrNull { it.name == nome } ?: return null
             LayoutHome.trocarIcone(app, t, e)
         }

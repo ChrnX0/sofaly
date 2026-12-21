@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.panel
 
+import br.paulo.tvlauncher.optText
 import br.paulo.tvlauncher.panel.PainelApps
 import br.paulo.tvlauncher.home.MenuApp
 import br.paulo.tvlauncher.observer.ObserverStore
@@ -44,8 +45,8 @@ internal fun PainelWeb.desinstalar(pacote: String, token: String?, ip: String): 
 
 internal fun PainelWeb.mudarPermissao(req: Requisicao, pacote: String, token: String?, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val permissao = o.optString("permissao")
-    val acao = o.optString("acao")
+    val permissao = o.optText("permissao")
+    val acao = o.optText("acao")
     // CONCEDER pede o PIN de novo (revisão 09/11/2026), como o Shizuku: um cookie roubado não pode dar câmera,
     // microfone ou localização a um app. Negar e voltar ao padrão continuam livres (só tiram poder).
     if (acao == "conceder" && !sessoes.elevada(token)) return precisaPin()
@@ -60,8 +61,8 @@ internal fun PainelWeb.mudarPermissao(req: Requisicao, pacote: String, token: St
 
 internal fun PainelWeb.mudarEspecial(req: Requisicao, pacote: String, token: String?, ip: String): Resposta {
     val o = corpoJson(req) ?: return erro(400, "JSON inválido")
-    val op = o.optString("op")
-    val acao = o.optString("acao")
+    val op = o.optText("op")
+    val acao = o.optText("acao")
     // PERMITIR pede o PIN de novo (revisão 09/11/2026): "instalar outros apps", "todos os arquivos" e "por cima de
     // outros apps" são poderes grandes. Negar e padrão continuam livres.
     if (acao == "permitir" && !sessoes.elevada(token)) return precisaPin()
