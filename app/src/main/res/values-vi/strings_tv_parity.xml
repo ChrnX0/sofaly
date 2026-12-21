@@ -19,7 +19,7 @@
     <string name="tvp_ts_esquecer_det">TV rời mạng Tailscale. Để quay lại, hãy dán khóa mới.</string>
     <string name="tvp_google">Đăng nhập bằng tài khoản Google</string>
     <string name="tvp_google_id_invalido">Id không hợp lệ: id kết thúc bằng .apps.googleusercontent.com</string>
-    <string name="tvp_google_segredo">Client secret</string>
+    <string name="tvp_google_segredo">Mã bí mật ứng dụng khách</string>
     <string name="tvp_google_segredo_invalido">Client secret không hợp lệ</string>
     <string name="tvp_google_det">Các phiên đăng nhập hiện tại bị thu hồi: mỗi ứng dụng sẽ đăng nhập lại, lần này bằng tài khoản Google.</string>
     <string name="tvp_ia_apps">Ứng dụng AI được phép</string>

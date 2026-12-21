@@ -59,7 +59,7 @@
     <string name="tvp_ia_modelo">Model (tom = standard)</string>
     <string name="tvp_ia_chave">API-nøgle</string>
     <string name="tvp_ia_esquecer">Glem nøglen</string>
-    <string name="tvp_ia_testar">Test</string>
+    <string name="tvp_ia_testar">Prøv</string>
     <string name="tvp_ia_respondeu">AI\'en svarede.</string>
     <string name="tvp_ia_calada">AI\'en svarede ikke. Tjek nøglen, adressen og modellen.</string>
     <string name="tvp_ia_teto">Månedsgrænse i dollar (US$, 0 = ingen grænse)</string>
@@ -79,7 +79,7 @@
     <string name="tvp_arquivo_apagar">Sletter filen fra tv\'et. Det kan ikke fortrydes.</string>
     <string name="tvp_apagar_erro">Kunne ikke slette</string>
     <string name="tvp_mover_erro">Android tillod ikke at flytte/omdøbe</string>
-    <string name="tvp_painel">Panel</string>
+    <string name="tvp_painel">Webpanelet</string>
     <string name="tvp_diario">Tv-dagbog</string>
     <string name="tvp_diario_vazio">Intet i dagbogen endnu.</string>
     <string name="tvp_webhook">Giv besked til et link, jeg har</string>

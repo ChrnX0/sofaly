@@ -79,7 +79,7 @@
     <string name="tvp_arquivo_apagar">Smaže soubor z TV. Nelze vrátit.</string>
     <string name="tvp_apagar_erro">Nepodařilo se smazat</string>
     <string name="tvp_mover_erro">Android nepovolil přesun/přejmenování</string>
-    <string name="tvp_painel">Panel</string>
+    <string name="tvp_painel">Webový panel</string>
     <string name="tvp_diario">Deník TV</string>
     <string name="tvp_diario_vazio">V deníku zatím nic není.</string>
     <string name="tvp_webhook">Upozornit na můj odkaz</string>

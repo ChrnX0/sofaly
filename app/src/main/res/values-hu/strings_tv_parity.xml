@@ -19,7 +19,7 @@
     <string name="tvp_ts_esquecer_det">A TV kilép a Tailscale-hálózatból. A visszatéréshez illesszen be új kulcsot.</string>
     <string name="tvp_google">Bejelentkezés Google-fiókkal</string>
     <string name="tvp_google_id_invalido">Érvénytelen azonosító: .apps.googleusercontent.com végződésű</string>
-    <string name="tvp_google_segredo">Client secret</string>
+    <string name="tvp_google_segredo">Ügyfél titkos kulcsa</string>
     <string name="tvp_google_segredo_invalido">Érvénytelen client secret</string>
     <string name="tvp_google_det">A jelenlegi bejelentkezések visszavonásra kerülnek: minden alkalmazás újra bejelentkezik, ezúttal a Google-fiókkal.</string>
     <string name="tvp_ia_apps">Engedélyezett AI-alkalmazások</string>
@@ -79,7 +79,7 @@
     <string name="tvp_arquivo_apagar">Törli a fájlt a TV-ről. Nem vonható vissza.</string>
     <string name="tvp_apagar_erro">Nem sikerült törölni</string>
     <string name="tvp_mover_erro">Az Android nem engedte az áthelyezést/átnevezést</string>
-    <string name="tvp_painel">Panel</string>
+    <string name="tvp_painel">Webes panel</string>
     <string name="tvp_diario">TV naplója</string>
     <string name="tvp_diario_vazio">Még nincs semmi a naplóban.</string>
     <string name="tvp_webhook">Értesítés egy saját linkre</string>

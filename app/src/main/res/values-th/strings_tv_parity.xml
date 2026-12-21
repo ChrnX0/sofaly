@@ -19,7 +19,7 @@
     <string name="tvp_ts_esquecer_det">ทีวีจะออกจากเครือข่าย Tailscale หากจะกลับมา ให้วางคีย์ใหม่</string>
     <string name="tvp_google">ลงชื่อเข้าใช้ด้วยบัญชี Google</string>
     <string name="tvp_google_id_invalido">Id ไม่ถูกต้อง: ต้องลงท้ายด้วย .apps.googleusercontent.com</string>
-    <string name="tvp_google_segredo">Client secret</string>
+    <string name="tvp_google_segredo">รหัสลับไคลเอนต์</string>
     <string name="tvp_google_segredo_invalido">Client secret ไม่ถูกต้อง</string>
     <string name="tvp_google_det">การลงชื่อเข้าใช้ปัจจุบันจะถูกเพิกถอน: แต่ละแอปต้องลงชื่อเข้าใช้ใหม่ คราวนี้ด้วยบัญชี Google</string>
     <string name="tvp_ia_apps">แอป AI ที่อนุญาต</string>

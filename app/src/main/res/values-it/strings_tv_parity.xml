@@ -19,7 +19,7 @@
     <string name="tvp_ts_esquecer_det">La TV esce dalla rete Tailscale. Per tornare, incolla una nuova chiave.</string>
     <string name="tvp_google">Accesso con account Google</string>
     <string name="tvp_google_id_invalido">Id non valido: termina con .apps.googleusercontent.com</string>
-    <string name="tvp_google_segredo">Client secret</string>
+    <string name="tvp_google_segredo">Segreto del client</string>
     <string name="tvp_google_segredo_invalido">Secret del client non valido</string>
     <string name="tvp_google_det">Gli accessi attuali vengono revocati: ogni app rientra, ora con l\'account Google.</string>
     <string name="tvp_ia_apps">App di IA consentite</string>

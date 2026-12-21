@@ -19,7 +19,7 @@
     <string name="tvp_ts_esquecer_det">Η τηλεόραση φεύγει από το δίκτυο Tailscale. Για επιστροφή, επικολλήστε νέο κλειδί.</string>
     <string name="tvp_google">Σύνδεση με λογαριασμό Google</string>
     <string name="tvp_google_id_invalido">Μη έγκυρο id: τελειώνει σε .apps.googleusercontent.com</string>
-    <string name="tvp_google_segredo">Client secret</string>
+    <string name="tvp_google_segredo">Μυστικό πελάτη</string>
     <string name="tvp_google_segredo_invalido">Μη έγκυρο client secret</string>
     <string name="tvp_google_det">Οι τρέχουσες συνδέσεις ανακαλούνται: κάθε εφαρμογή συνδέεται ξανά, τώρα με τον λογαριασμό Google.</string>
     <string name="tvp_ia_apps">Επιτρεπόμενες εφαρμογές AI</string>

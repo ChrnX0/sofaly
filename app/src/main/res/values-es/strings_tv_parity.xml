@@ -79,7 +79,7 @@
     <string name="tvp_arquivo_apagar">Borra el archivo de la TV. No se puede deshacer.</string>
     <string name="tvp_apagar_erro">No se pudo borrar</string>
     <string name="tvp_mover_erro">Android no permitió mover/cambiar el nombre</string>
-    <string name="tvp_painel">Panel</string>
+    <string name="tvp_painel">Panel web</string>
     <string name="tvp_diario">Diario de la TV</string>
     <string name="tvp_diario_vazio">Aún no hay nada en el diario.</string>
     <string name="tvp_webhook">Avisar a un enlace mío</string>

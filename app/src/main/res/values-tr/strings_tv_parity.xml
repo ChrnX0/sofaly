@@ -79,7 +79,7 @@
     <string name="tvp_arquivo_apagar">Dosyayı TV\'den siler. Geri alınamaz.</string>
     <string name="tvp_apagar_erro">Silinemedi</string>
     <string name="tvp_mover_erro">Android taşımaya/yeniden adlandırmaya izin vermedi</string>
-    <string name="tvp_painel">Panel</string>
+    <string name="tvp_painel">Web paneli</string>
     <string name="tvp_diario">TV günlüğü</string>
     <string name="tvp_diario_vazio">Günlükte henüz bir şey yok.</string>
     <string name="tvp_webhook">Kendi bağlantıma bildir</string>

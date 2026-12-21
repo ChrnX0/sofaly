@@ -79,7 +79,7 @@
     <string name="tvp_arquivo_apagar">Usuwa plik z telewizora. Nie można cofnąć.</string>
     <string name="tvp_apagar_erro">Nie udało się usunąć</string>
     <string name="tvp_mover_erro">Android nie pozwolił przenieść/zmienić nazwy</string>
-    <string name="tvp_painel">Panel</string>
+    <string name="tvp_painel">Panel internetowy</string>
     <string name="tvp_diario">Dziennik telewizora</string>
     <string name="tvp_diario_vazio">Jeszcze nic w dzienniku.</string>
     <string name="tvp_webhook">Powiadom mój link</string>
