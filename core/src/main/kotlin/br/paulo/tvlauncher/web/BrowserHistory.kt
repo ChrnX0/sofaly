@@ -19,10 +19,11 @@ object BrowserHistory {
 
     /** A página entra no começo; se já estava, só sobe e atualiza o título. Endereço que não é http/https é ignorado. */
     fun add(list: List<Item>, url: String, title: String): List<Item> {
-        if (!BrowserRules.allowed(url)) return list
-        val nome = title.trim().ifEmpty { BrowserRules.siteName(url) }
-        val chave = BrowserFavorites.key(url)
-        return (listOf(Item(url, nome)) + list.filter { BrowserFavorites.key(it.url) != chave }).take(MAX)
+        val u = url.trim()
+        if (!BrowserRules.allowed(u)) return list
+        val nome = title.trim().ifEmpty { BrowserRules.siteName(u) }
+        val chave = BrowserFavorites.key(u)
+        return (listOf(Item(u, nome)) + list.filter { BrowserFavorites.key(it.url) != chave }).take(MAX)
     }
 
     fun toJson(list: List<Item>): String =
@@ -35,8 +36,9 @@ object BrowserHistory {
             val a = JSONArray(json)
             (0 until a.length()).mapNotNull { i ->
                 val o = a.optJSONObject(i) ?: return@mapNotNull null
-                val u = o.optString("u")
-                if (!BrowserRules.allowed(u)) null else Item(u, o.optString("t").ifBlank { BrowserRules.siteName(u) })
+                val u = if (o.isNull("u")) "" else o.optString("u").trim()
+                val t = if (o.isNull("t")) "" else o.optString("t").trim()
+                if (!BrowserRules.allowed(u)) null else Item(u, t.ifBlank { BrowserRules.siteName(u) })
             }.take(MAX)
         }.getOrDefault(emptyList())
     }

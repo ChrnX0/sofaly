@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.listen
 
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.ClockAge
 import android.content.Context
 import android.util.Log
@@ -74,18 +75,20 @@ object Podcasts {
             .put("verificado_em", a.verificadoEm).put("desde", a.desde)) }
     }).toString()
 
+    private fun txt(o: JSONObject, k: String) = if (o.isNull(k)) "" else o.optString(k)
+
     /** Null = texto que não abre (arquivo estragado); vazio = sem assinaturas. */
     fun assinaturasDeJsonOuNull(t: String?): List<Assinatura>? = runCatching {
         val a = JSONObject(t ?: return emptyList()).optJSONArray("assinaturas") ?: return emptyList()
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val url = o.optString("url").trim()
+            val url = txt(o, "url").trim()
             if (!PodcastFeed.urlValida(url)) null
-            else Assinatura(url, o.optString("titulo").take(200).ifBlank { url }, o.optString("autor").take(200),
-                o.optString("capa").takeIf { PodcastFeed.urlValida(it) }.orEmpty(), o.optBoolean("explicito"),
-                o.optString("etag").take(300), o.optString("modificado").take(100), o.optLong("verificado_em"), o.optLong("desde"))
+            else Assinatura(url, txt(o, "titulo").take(200).ifBlank { url }, txt(o, "autor").take(200),
+                txt(o, "capa").takeIf { PodcastFeed.urlValida(it) }.orEmpty(), o.optBoolean("explicito"),
+                txt(o, "etag").take(300), txt(o, "modificado").take(100), o.optLong("verificado_em"), o.optLong("desde"))
         }.distinctBy { it.url }.take(MAX_ASSINATURAS)
-    }.getOrNull()
+    }.logFailure(TAG, "assinaturas").getOrNull()
 
     /** Assina (ou atualiza nome/capa se já assinado). A nova entra no fim; passou de [MAX_ASSINATURAS], não entra. */
     fun assinar(l: List<Assinatura>, a: Assinatura): List<Assinatura> {
@@ -125,12 +128,12 @@ object Podcasts {
         val a = JSONArray(t ?: return emptyMap())
         (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
-            val feed = o.optString("feed"); val guid = o.optString("guid")
+            val feed = txt(o, "feed"); val guid = txt(o, "guid")
             if (feed.isEmpty() || guid.isEmpty()) null
             else Posicao(feed, guid.take(MAX_GUID), o.optLong("ms").coerceAtLeast(0), o.optLong("dur").coerceAtLeast(0), o.optBoolean("ouvido"),
-                o.optLong("em"), o.optString("titulo").take(200), o.optString("podcast").take(200))
+                o.optLong("em"), txt(o, "titulo").take(200), txt(o, "podcast").take(200))
         }.associateBy { chave(it.feed, it.guid) }
-    }.getOrNull()
+    }.logFailure(TAG, "posicoes").getOrNull()
 
     fun ehOuvido(ms: Long, durMs: Long): Boolean = durMs > 0 && ms >= (durMs * FRACAO_OUVIDO).toLong()
 
@@ -196,19 +199,19 @@ object Podcasts {
         val a = o.optJSONArray("episodios") ?: JSONArray()
         val eps = (0 until a.length()).mapNotNull { i ->
             val e = a.optJSONObject(i) ?: return@mapNotNull null
-            val url = e.optString("url")
+            val url = txt(e, "url")
             if (!PodcastFeed.urlValida(url)) return@mapNotNull null
             val tr = e.optJSONArray("transcricoes") ?: JSONArray()
-            PodcastFeed.Episodio(e.optString("guid").ifEmpty { url }, e.optString("titulo"), e.optString("resumo"), e.optLong("data"),
-                e.optInt("dur"), url, e.optString("tipo"), e.optLong("tamanho"), e.optString("capa"), e.optBoolean("explicito"),
+            PodcastFeed.Episodio(txt(e, "guid").ifEmpty { url }, txt(e, "titulo"), txt(e, "resumo"), e.optLong("data"),
+                e.optInt("dur"), url, txt(e, "tipo"), e.optLong("tamanho"), txt(e, "capa"), e.optBoolean("explicito"),
                 e.optInt("temporada"), e.optInt("numero"),
-                (0 until tr.length()).mapNotNull { j -> tr.optJSONObject(j)?.let { PodcastFeed.Transcricao(it.optString("url"), it.optString("tipo"), it.optString("idioma")) } },
-                e.optString("capitulos"))
+                (0 until tr.length()).mapNotNull { j -> tr.optJSONObject(j)?.let { PodcastFeed.Transcricao(txt(it, "url"), txt(it, "tipo"), txt(it, "idioma")) } },
+                txt(e, "capitulos"))
         }
-        PodcastFeed.Feed(o.optString("titulo"), o.optString("autor"), o.optString("descricao"), o.optString("capa"), o.optString("link"),
-            o.optString("idioma"), o.optBoolean("explicito"), eps,
-            o.optJSONArray("categorias")?.let { c -> (0 until c.length()).map { c.optString(it) }.filter { it.isNotEmpty() } }.orEmpty())
-    }.getOrNull()
+        PodcastFeed.Feed(txt(o, "titulo"), txt(o, "autor"), txt(o, "descricao"), txt(o, "capa"), txt(o, "link"),
+            txt(o, "idioma"), o.optBoolean("explicito"), eps,
+            o.optJSONArray("categorias")?.let { c -> (0 until c.length()).mapNotNull { if (c.isNull(it)) null else c.optString(it).ifEmpty { null } } }.orEmpty())
+    }.logFailure(TAG, "feed").getOrNull()
 
     /** Cópia gravada antes dos assuntos (21/11/2026): relê o feed inteiro uma vez (sem etag) para ganhar os assuntos. */
     private fun semAssuntos(ctx: Context, url: String) = runCatching { !arqFeed(ctx, url).readText().contains("\"categorias\"") }.getOrDefault(false)
@@ -296,7 +299,7 @@ object Podcasts {
     fun feeds(ctx: Context): Map<String, PodcastFeed.Feed> = assinaturas(ctx).mapNotNull { a -> feed(ctx, a.url)?.let { a.url to it } }.toMap()
 
     /** O modo infantil ou o controle dos pais estão ligados? (esconde episódio explícito) */
-    fun protegido(ctx: Context): Boolean = runCatching { PlayerArmazem.parental(ctx).let { it.infantil || it.ligado } }.getOrDefault(true)
+    fun protegido(ctx: Context): Boolean = runCatching { PlayerArmazem.parental(ctx).let { it.infantil || it.ligado } }.logFailure(TAG, "protegido").getOrDefault(true)
 
     // ---------------------------------------------------------------- Android: rede
 

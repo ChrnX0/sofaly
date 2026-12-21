@@ -20,6 +20,8 @@ class M3uVodTest {
         assertFalse(M3uVod.ehVod("http://srv/canal/index.m3u8"))
         assertFalse(M3uVod.ehVod("http://srv/u/p/1"))
         assertFalse(M3uVod.ehVod("http://srv/movie.php?id=1"))   // "movie" sem barras não é o caminho /movie/
+        assertFalse(M3uVod.ehVod("http://srv?next=/movie/filme.mp4"))
+        assertFalse(M3uVod.ehVod("http://srv#a/series/ep.mkv"))
         assertEquals("mkv", M3uVod.extensao("http://srv/a/b.mkv#x"))
         assertNull(M3uVod.extensao("http://srv/a/b"))
     }

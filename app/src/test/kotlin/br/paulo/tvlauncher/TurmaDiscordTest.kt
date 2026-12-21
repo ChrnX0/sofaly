@@ -44,6 +44,22 @@ class TurmaDiscordTest {
         assertEquals(2, t.online)
     }
 
+    @Test fun camposNullNaoViramTextoNull() {
+        val t = TurmaDiscord.ler("""
+            {"name":null,"channels":[{"id":"1","name":null,"position":0}],
+             "members":[
+               {"username":null,"status":"online"},
+               {"username":"Ana","status":"online","channel_id":"1","activity":{"name":null}}
+             ]}
+        """.trimIndent())
+        assertEquals("", t.servidor)
+        assertEquals(1, t.salas.size)
+        assertEquals("", t.salas[0].nome)
+        assertEquals(listOf("Ana"), t.salas[0].membros.map { it.nome })
+        assertNull(t.salas[0].membros[0].jogo)
+        assertTrue(t.outros.isEmpty())
+    }
+
     @Test(expected = TurmaDiscord.WidgetDesligado::class) fun widgetDesligado() {
         TurmaDiscord.ler("""{"message": "Widget Disabled", "code": 50004}""")
     }

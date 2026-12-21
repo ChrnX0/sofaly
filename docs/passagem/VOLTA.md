@@ -1,5 +1,107 @@
 # Passagem de volta (Antigravity -> Claude)
 
+> Atualizado em 18/12/2026 (~11:50Z / 08:50 BRT). O Paulo confirmou que o Claude estava parado durante esta sessão e pediu para concluir o que já estava iniciado, atualizar esta nota e aguardar novo comando.
+> Base inicial: `main` em `36fa63c` (#2285). Estado após mesclas desta sessão: `c53e812` (#2303). O registro da sessão anterior (12/12) continua abaixo, sem alteração.
+
+## Sessão de 17/12/2026
+
+### Mesclado
+
+Todos os PRs abaixo foram mesclados por squash na `main`, um por vez, com CI completa do PR verde e `merge-gate.yml` verde contra o `main` do momento:
+
+1. **#2288** (`3388d0d`) — Hoje na TV: respeita ocultos, Modo Visita e modo infantil (`TodayRules.kt`, `TodayOnTv.kt`, `TodayRulesTest.kt`).
+   - `TodayOnTv.apps()` passa a filtrar apps escondidos (`Organizacao.ocultos`), apps reservados no Modo Visita (`ModoVisita.apps` quando `ModoVisita.ativo`) e `Config.PACOTE_CONFIG` (`HomeApps.isOurs`).
+   - `TodayOnTv.agenda()` e a ilha em `TodayOnTv.hoje()` respeitam `ModoVisita.ativo()`, protegendo tanto `/api/today` quanto a Busca da TV (`BuscaResults.kt`).
+   - `TodayOnTv.lancar()` bloqueia `serie`/`filme` no modo infantil (`PlayerArmazem.parental.infantil`) e apps reservados no Modo Visita.
+   - `TodayRules.ordenar()` corrigido com `compareByDescending` para não dar overflow em `Long.MIN_VALUE`.
+2. **#2289** (`98ee4bc`) — Celular: campos null em JSON não viram texto `"null"` em Hoje na TV e Tocando agora (`celular/build.gradle.kts`, `TodayOnPhone.kt`, `NowPlayingCard.kt`, `TodayOnPhoneTest.kt`, `NowPlayingCardTest.kt`).
+   - `celular/build.gradle.kts` trocou `org.json:json` (Maven) por `project(":android-json")` (AOSP), igual ao `:app`, expondo o comportamento real do Android onde `optString()` devolve `"null"` para `JSONObject.NULL`.
+   - `TodayOnPhone.from()` e `NowPlayingCard.from()` passam a checar `isNull` antes de `optString`, e `progress` em `TodayOnPhone` checa `isFinite()`.
+3. **#2290** (`ee333ea`) — Navegador: corrige autoridade de URL, parse infantil, título null em abas e detecção de vídeo (`BrowserRules.kt`, `BrowserKids.kt`, `BrowserTabs.kt`, `VideoSniffer.kt` + 4 arquivos de teste em `:core`).
+   - `BrowserRules`: `refererOf`, `siteName` e `siteHost` cortam autoridade em `/`, `\`, `?` e `#` e usam último `@` (evita vazamento de `?token`/`#hash` no `Referer` e divergência do Chromium); `toUrl` rejeita qualquer whitespace (`\t`, `\n`).
+   - `BrowserKids.parse`: faz `trim()` antes de `removePrefix("www.")`, ignora `null` e valida com `SITE`.
+   - `BrowserTabs.fromJson`: trata `"title": null` sem virar `"null"` literal e rejeita `id == Int.MAX_VALUE` (overflow negativo em `nextId`).
+   - `VideoSniffer.kindOf`: lê a extensão só no caminho após o host (evita falso positivo em `https://site.mp4`).
+4. **#2294** (`7e580eb`) — Navegador: corrige título null, espaços na URL e autoridade/teto no zoom (`BrowserFavorites.kt`, `BrowserHistory.kt`, `BrowserZoom.kt` + 3 arquivos de teste em `:core`).
+   - `BrowserFavorites` e `BrowserHistory`: tratam `"t": null` sem virar `"null"` literal no `org.json` do Android e fazem `trim()` da URL em `key()`/`add()` (evita duplicatas com espaços).
+   - `BrowserZoom`: `site()` usa último `@` e corta em `\`, `?` e `#` (alinhado com `BrowserRules` e `BrowserKids`); `parse()` respeita o teto `MAX_SITES` (200).
+5. **#2296** (`b80682f`) — PodcastFeed: corrige `read()` de DTD, detecção de vídeo, XML 1.0 no OPML e `limpar(max <= 1)` (`PodcastFeed.kt`, `PodcastFeedTest.kt`).
+   - `Entrada.read()` (1 byte) agora lança `IOException` assim que detecta `<!ENTITY` (igual a `read(b, off, len)`).
+   - `Episodio.video` analisa só o caminho após o host e antes de `?` e `#` (aceita `.mp4#t=10` e rejeita `https://site.mp4`).
+   - `paraOpml` remove controles inválidos em XML 1.0 (`\u0000`–`\u001F`); `limpar()` trata `max <= 1` sem devolver `"…"` em limite 0.
+6. **#2297** (`70573eb`) — SavedWeather: limpa previsão velha de amanhã quando a busca vem sem amanhã (`SavedWeather.kt`, `SavedWeatherTest.kt`).
+   - `SavedWeather.save()` agora remove `amanha_max`, `amanha_min`, `amanha_codigo` e `amanha_chuva` quando `r.amanha == null`, evitando que `SavedWeather.tomorrow()` e `TomorrowLine` mostrem previsão de dias anteriores com o novo timestamp `em`.
+7. **#2298** (`a675d86`) — M3U e Recado: corrige caminho VOD sem barra, whitespace/controle em URL e CR solto (`M3uVod.kt`, `PlayerM3u.kt`, `Recado.kt`, `M3uVodTest.kt`, `M3uRecadoCacaTest.kt`).
+   - `M3uVod.tipoDe()`: extrai caminho com `substringBefore('?').substringBefore('#')` antes de `substringAfter('/')`, evitando que `http://host?a=/movie/1.mp4` seja classificado como VOD.
+   - `M3u.urlAceita()`: passa a rejeitar qualquer whitespace (`\t`, `\n`, `\r`) e caracteres de controle ISO (antes só checava `' ' !in u`).
+   - `Recado.limpar()`: normaliza `\r` solto para espaço junto com `\n`, evitando quebra de linha indevida em recados.
+8. **#2299** (`c1619e2`) — Jellyfin e Plex: fecha contorno de userinfo no `doRemetente` e rejeita `code: null` (`Jellyfin.kt`, `Plex.kt`, `JellyfinTest.kt`, `PlexCacaTest.kt`).
+   - `Jellyfin.doRemetente()`: um pacote UDP local com `http://<ip>:8096@ataque.example` (ou `?`, `#`, `\`) passava na checagem `host == ip` porque `substringBefore(':')` lia o userinfo antes do `@`; agora só aceita autoridade limpa (sem `@`, `?`, `#`, `\`, whitespace/controle), reescrevendo para `http://<ip>:<porta>` caso contrário.
+   - `Plex.lerCodigo()`: checa `o.isNull("code")` antes de `optString`, evitando que `{"id":123,"code":null}` vire o código literal `"NULL"`.
+9. **#2300** (`96a185a`) — RecadoLink, Discord, Mural e Aniversários: campos `null` em JSON não viram texto `"null"` (`NoiteRegras.kt`, `TurmaDiscord.kt`, `Mural.kt`, `Aniversarios.kt`, `NoiteRegrasTest.kt`, `TurmaDiscordTest.kt`, `MuralAniversariosNullTest.kt`).
+   - `RecadoLink.ler()`: checa `isNull` em `title`/`titulo`/`message`/`texto`/`duration` e usa `takeSafe(60)` no título (evita partir par substituto de emoji).
+   - `TurmaDiscord.ler()`: checa `isNull` em `name`, `channels[].name`, `username`, `activity.name`/`game.name`, `channel_id` e `avatar_url`.
+   - `Mural.deJson()` e `Aniversarios.deJson()`: ignoram `null` nas listas e em `nome`/`ano`.
+10. **#2301** (`8990f01`) — CuidarDeLonge e Rádios: campos `null` em JSON não viram texto `"null"` (`CuidarDeLonge.kt`, `Radios.kt`, `CuidarRadiosNullTest.kt`).
+    - `CuidarDeLonge.deJson()`, `lembretesDeJson()` e `estadoDeJson()`: checam `isNull` em `nome`, `aparelhos[]`, `avisos[]`, `tecla`, `consentimento`, `texto` de lembrete e `c` de marca (antes `aparelhos: [null]` passava em `idValido("null")`).
+    - `Radios.deJson()`: checa `isNull` em `url`, `nome`, `id`, `pais`, `tags`, `codec` e `logo`, usando `ShortText.name(nome, 80)` (portão `ShortTextTest`).
+11. **#2302** (`831c626`) — RecommendedAddons e Podcasts: corrige campos `null` em JSON e controle na URL (`RecommendedAddons.kt`, `Podcasts.kt`, `AddonsPodcastsNullTest.kt`).
+    - `RecommendedAddons.parse()`: checa `isNull` em `id`, `url`, `kind` (voltando ao padrão `"catalog"`) e `group`, e rejeita whitespace/controles ISO na `url`.
+    - `Podcasts`: checa `isNull` em `assinaturasDeJsonOuNull`, `posicoesDeJsonOuNull` e `feedDeJson` (evitando `titulo: "null"` e cabeçalhos `etag`/`modificado: "null"`).
+12. **#2303** (`c53e812`) — Unifi e AdGuardDns: campos `null` em JSON não viram texto `"null"` nem `0`/`NaN` (`Unifi.kt`, `AdGuardDns.kt`, `UnifiTest.kt`, `AdGuardDnsTest.kt`).
+    - `Unifi`: checa `isNull` na leitura de dispositivos, clientes e estatísticas, evitando strings `"null"` e números inválidos.
+    - `AdGuardDns`: checa `isNull` na leitura da resposta JSON do AdGuard Home.
+
+### Deixado aberto
+
+- **#2287** (`passagem-triagem-17-12`) — este PR de documentação (`docs/passagem/VOLTA.md`), pronto para mesclar quando o Paulo encerrar a passagem ou continuar.
+- Nenhum outro PR ou branch meu ficou aberto. Não toquei em workflows, segredos, Cloudflare/Workers, `:privilege`/`:lending`/`:adb`, `MainActivity`, Play Store, Release nem na TV da Sala.
+
+### O que foi testado e como
+
+- **#2288**: `TodayRulesTest.continuarComQuandoMinimoFicaPorUltimo` falhou antes da correção (`expected:<[novo, velho]> but was:<[velho, novo]>`) e passou depois junto com os novos testes de `esconderPessoal`, `filtrarApps` e `podeAbrir` em `bash gradlew :app:testReleaseUnitTest --tests br.paulo.tvlauncher.TodayRulesTest`. CI completa (14/14 checks, incluindo `testes`, `build`, `partes`, `telas` e `telas-celular`) + `merge-gate.yml` (run `50113369936`) verdes.
+- **#2289**: `TodayOnPhoneTest.campoNullNaoViraTextoLiteral` e `NowPlayingCardTest.campoNullNaoViraTextoLiteral` falharam com `:android-json` antes da correção (`NowPlayingCard(title=null, ...)` e 3 itens em vez de 1) e passaram depois em `bash gradlew :celular:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50115180529`, já contra `main` com `#2288`) verdes.
+- **#2290**: 5 novos testes em `BrowserRulesTest`, `BrowserKidsTest`, `BrowserTabsTest` e `VideoSnifferTest` falharam antes das correções e toda a suíte `bash gradlew :core:testReleaseUnitTest` passou depois. CI completa (16/16 checks) + `merge-gate.yml` (run `50129690771`, já contra `main` com `#2288` e `#2289`) verdes.
+- **#2294**: 3 novos testes em `BrowserFavoritesTest`, `BrowserHistoryTest` e `BrowserZoomTest` falharam antes das correções e toda a suíte `bash gradlew :core:testReleaseUnitTest` passou depois. CI completa (16/16 checks) + `merge-gate.yml` (run `50166363892`, já contra `main` com `#2288`–`#2290`) verdes.
+- **#2296**: 4 novos testes em `PodcastFeedTest` falharam antes das correções e os 24 testes passaram depois em `bash gradlew :app:testReleaseUnitTest --tests br.paulo.tvlauncher.PodcastFeedTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50174876120`, contra `main` em `7e580eb`) verdes.
+- **#2297**: compilado localmente (`:app:compileReleaseUnitTestKotlin`) e validado em Robolectric na CI completa (14/14 checks, incluindo `SavedWeatherTest.buscaSemAmanhaLimpaPrevisaoVelhaDeAmanha`) + `merge-gate.yml` (run `50177529043`, já contra `main` com `#2296`) verdes.
+- **#2298**: 3 novos testes em `M3uVodTest` e `M3uRecadoCacaTest` falharam antes das correções e passaram depois junto com `PlayerBaseTest` em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50209206855`, contra `main` em `70573eb`) verdes.
+- **#2299**: 2 novos testes em `JellyfinTest` e `PlexCacaTest` falharam antes das correções e passaram depois junto com `PlexMarcaTest` em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50211529763`, contra `main` em `a675d86`) verdes.
+- **#2300**: 4 novos testes em `NoiteRegrasTest`, `TurmaDiscordTest` e `MuralAniversariosNullTest` falharam antes das correções e os 44 testes passaram depois em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50213510098`, contra `main` em `c1619e2`) verdes.
+- **#2301**: 2 novos testes em `CuidarRadiosNullTest` falharam antes das correções e passaram depois junto com `ShortTextTest`, `RadiosTrocaDeArquivoTest` e `RadiosMusicaTest` em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50214770543`, contra `main` em `96a185a`) verdes.
+- **#2302**: 2 novos testes em `AddonsPodcastsNullTest` falharam antes das correções e passaram depois em `bash gradlew :app:testReleaseUnitTest`. CI completa (14/14 checks) + `merge-gate.yml` (run `50216874483`, contra `main` em `8990f01`) verdes.
+- **#2303**: novos testes em `UnifiTest` e `AdGuardDnsTest` falharam antes das correções e passaram depois em `bash gradlew :core:testReleaseUnitTest` e `:app:testReleaseUnitTest` (incluindo `ShortTextTest`). CI completa (14/14 checks) + `merge-gate.yml` (run `50218401014`, contra `main` em `831c626`) verdes.
+- **Nota operacional da VM**: `gradlew` no git está sem `+x`, então rodei com `bash gradlew`. O SDK instalou `platforms;android-37.0` e `build-tools;36.0.0` localmente, permitindo rodar testes JVM puros de `:app` e `:celular`; testes Robolectric locais dão HTTP 403 em `maven-central.storage-download.googleapis.com` na VM e foram validados integralmente na CI do GitHub Actions e no `merge-gate.yml`.
+
+### Achados de triagem (lidos no código da `main`; **não verifiquei em TV**)
+
+- **#1597 (card Séries repete o ano): já corrigido.** `SeriesPlayback.kt:104` e `FilmesFicha.kt:192` usam `Vod.nomeTela(Idioma.semMarca(...), ano)`. Os `Vod.nomeLimpo` restantes são de diálogos, avisos e chaves de busca. Pode fechar.
+- **#1595 (TV ao vivo 3–5 s em "Carregando os canais"): já tratado no código.** `PlayerChannelInfo.kt:44` abre com `PlayerCarga.canais(this, aceitarVencida = true)`; `PlayerCarga.lerDoCache` guarda a lista em memória (chave: conta + caminho + data + tamanho) e há cópia binária (`CatalogBin`). Só fechar depois de medir na Sala (não medi).
+- **#2248 (2º relógio 1 min atrasado em `screen:ajuda`): sem defeito de código achado.** A Ajuda não tem relógio próprio; recebe o da moldura (`Moldura.kt`), que usa `RelogioTela` (`TextClock` padrão). Hipótese: corrida na virada do minuto na captura da revisão por IA (a própria issue diz que não foi confirmada em foto). Sem correção sem evidência; se repetir, pedir foto da TV.
+- **#2286 / #1443 (`REPAIR_INCOHERENT` / `PAIR_BROKEN` após update): só diagnóstico de leitura.** `SofyNorms.pairs()` exige que `bk` apareça em 100% dos dias passados com `a` (quando `bk` não está em `always`); em dia de atualização/reinício (ex.: `update.check` às 03:29 UTC), `SofyNormsTv.daily()` não marca o dia como incompleto nem aplica carência por update, gerando o `PAIR_BROKEN`. Decisão de design da Sofy deixada para o Paulo/Claude.
+- **#2249 (`ControleShizukuAdbReceiver.onReceive` IllegalStateException): não investiguei** (`:privilege`, área restrita nesta passagem).
+- **#1910 e #1598:** o VOLTA de 12/12 já registrou como corrigidos na `main`; não reconferi agora.
+- **Próximos alvos já auditados em leitura (ainda não editados):**
+  - `CasaHA.kt` (`lerEstados`, `atributosMidia`, `estadoDe`, `estadoNome`): `optString` sem `isNull` faz `friendly_name: null`, `state: null`, `unit_of_measurement: null` (vira `"23,5 null"`), `device_class: null`, `titulo: null` e `app: null` virarem `"null"` literal.
+  - `ComandosIa.kt` (`conferir`, `umaAcao`): `optString` sem `isNull` faz `resposta: null`, `nome: null` (despertador/timer), `texto: null` (recado/mural), `canal: null` e `titulo: null` virarem `"null"` literal quando a IA devolve `null` em campos opcionais.
+- **Achado menor em `GroupsMenu.kt` (linha 224, não alterado):** variável local `val ligados` shadowed logo abaixo dentro de `pintar()`.
+
+### Não verifiquei
+
+- **TV da Sala**: não mexi nem li estado da Sala (versão instalada, `#1595`, `#2248`, Modo Visita e modo infantil em TV real).
+- **Celular físico**: não testei `#2289` em aparelho físico nem o fluxo real com `/api/today` e `/api/extras/tocando`.
+- **Demais PRs de 15–16/12**: ainda não fiz caça a defeitos em Configurações em 7 grupos (`#2277`/`#2280`/`#2284`) nem no navegador com WebView em segundo plano (`#2266`/`#2267`/`#2278`).
+
+### Para o Claude ao voltar
+
+1. A `main` avançou com 12 PRs: `#2288` (`3388d0d`), `#2289` (`98ee4bc`), `#2290` (`ee333ea`), `#2294` (`7e580eb`), `#2296` (`b80682f`), `#2297` (`70573eb`), `#2298` (`a675d86`), `#2299` (`c1619e2`), `#2300` (`96a185a`), `#2301` (`8990f01`), `#2302` (`831c626`) e `#2303` (`c53e812`).
+2. Pode fechar `#1597`; `#1595` depois de medir na Sala; `#2248` só se não repetir.
+3. `#2286`/`#1443` têm diagnóstico acima em `SofyNorms.kt` / `SofyNormsTv.kt` caso queiram decidir carência em dia de atualização.
+4. `CasaHA.kt` e `ComandosIa.kt` já estão auditados para o próximo lote de `isNull` em JSON (nenhum código editado ainda).
+
+---
+
+## Registro anterior (12/12/2026)
 > Preenchido em 12/12/2026 (~12:00Z / 09:00 BRT), antes do retorno do Claude (segunda 14/12, 16h BRT).
 
 ## Mesclado

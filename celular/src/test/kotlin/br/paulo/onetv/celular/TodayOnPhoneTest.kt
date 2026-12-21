@@ -13,6 +13,11 @@ class TodayOnPhoneTest {
     private fun item(id: String, title: String, sub: String = "", p: Double? = null) =
         JSONObject().put("id", id).put("title", title).put("subtitle", sub).apply { if (p != null) put("progress", p) }
 
+    @Test fun nomeFaladoLevaOPercentualNaLinguaDoCelular() {
+        val p = java.text.NumberFormat.getPercentInstance(java.util.Locale.US)
+        assertEquals("Matrix · Netflix, 40%", TodayOnPhone.spoken("Matrix · Netflix", 0.4f, p))
+    }
+
     @Test fun leAsQuatroSecoes() {
         val j = JSONObject()
             .put("continue", JSONArray().put(item("series:1", "Série", "T1 E2", 0.4)).put(item("tv:9", "Globo")))
