@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.player
 
+import br.paulo.tvlauncher.StoredFile
 import br.paulo.tvlauncher.Http
 import br.paulo.tvlauncher.Fundo
 import android.content.Context
@@ -59,8 +60,8 @@ object ServicosContas {
     private fun lerOuFalhar(ctx: Context): Map<Servico, ServicosFilmes.Conta> {
         val arq = arquivo(ctx)
         if (!arq.exists()) return emptyMap()
-        val o = JSONObject(arq.readText())
-        val claro = try { PlayerArmazem.decifrar(o.getString("dados"), o.getString("iv")) }
+        val (dados, iv) = StoredFile.sealed(arq.readText())
+        val claro = try { PlayerArmazem.decifrar(dados, iv) }
             catch (e: Exception) { Log.w(TAG, "contas ilegíveis: ${e.javaClass.simpleName}"); throw e }
         return ServicosFilmes.contasDeJson(claro)
     }
@@ -84,15 +85,13 @@ object ServicosContas {
     private fun lerParaGravar(ctx: Context): Map<Servico, ServicosFilmes.Conta> = try { lerOuFalhar(ctx) } catch (e: Exception) {
         if (!nuncaVaiAbrir(e)) throw e
         val arq = arquivo(ctx)
-        val deLado = File(arq.parentFile, "$ARQUIVO.ilegivel")
-        deLado.delete()
-        if (!arq.renameTo(deLado)) throw e
+        if (!StoredFile.setAside(arq)) throw e
         Log.w(TAG, "contas ilegíveis postas de lado ($ARQUIVO.ilegivel)")
         emptyMap()
     }
 
     /** Erro de quem nunca vai abrir aqui (outra chave ou arquivo estragado), não de um soluço do Keystore. Pura. */
-    fun nuncaVaiAbrir(e: Throwable): Boolean = e is javax.crypto.AEADBadTagException || e is org.json.JSONException
+    fun nuncaVaiAbrir(e: Throwable): Boolean = StoredFile.neverOpens(e)
 
     /** Troca (ou tira, [c] null) uma conta. Arquivo ilegível por um soluço: não grava nada e devolve false (as outras ficam). */
     fun definir(ctx: Context, s: Servico, c: ServicosFilmes.Conta?): Boolean = synchronized(trava) {

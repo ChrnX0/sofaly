@@ -110,25 +110,36 @@ object PlayerArmazem {
         return lerContas(f)?.also { Log.i(TAG, "contas decifradas em ${android.os.SystemClock.elapsedRealtime() - t0} ms") }?.also { contasLidas = ContasLidas(f.path, data, tamanho, java.lang.ref.SoftReference(it)) }
     }
 
-    private fun lerContas(f: File): List<FonteTv>? {
-        val o = runCatching { JSONObject(f.readText()) }.getOrNull() ?: return null
-        val dados = o.optText("dados").ifEmpty { return null }
-        val iv = o.optText("iv").ifEmpty { return null }
-        val claro = runCatching { decifrar(dados, iv) }.onFailure { Log.w(TAG, "contas ilegíveis: ${it.javaClass.simpleName}") }.getOrNull()
-            ?: return null
-        return PlayerDados.fontesDeJson(claro)
+    private fun lerContasOuFalhar(f: File): List<FonteTv> {
+        val (dados, iv) = StoredFile.sealed(f.readText())
+        return PlayerDados.fontesDeJson(decifrar(dados, iv))
+    }
+
+    private fun lerContas(f: File): List<FonteTv>? =
+        runCatching { lerContasOuFalhar(f) }.onFailure { Log.w(TAG, "contas ilegíveis: ${it.javaClass.simpleName}") }.getOrNull()
+
+    /**
+     * Um contas.json que nunca vai abrir vai para o lado (contas.json.ilegivel) e a lista recomeça, para a pessoa poder
+     * cadastrar de novo. Null (soluço do Keystore, erro de leitura): nada muda.
+     */
+    private fun recomecarContas(ctx: Context): List<FonteTv>? {
+        val f = arquivoContas(ctx)
+        val e = runCatching { lerContasOuFalhar(f) }.exceptionOrNull() ?: return null
+        if (!StoredFile.neverOpens(e) || !StoredFile.setAside(f)) return null
+        contasLidas = null
+        return emptyList()
     }
 
     /**
      * Ler, mudar e gravar as contas sob uma trava de ARQUIVO: o player (:player) e o launcher gravam o mesmo
      * contas.json, e o @Synchronized só vale dentro de um processo (uma conta nova sumia quando o player promovia um
-     * servidor reserva com a lista antiga). Arquivo ilegível: não muda nada (antes virava lista vazia e a conta nova
+     * servidor reserva com a lista antiga). Não deu para ler agora: não muda nada (antes virava lista vazia e a conta nova
      * apagava todas as outras).
      */
     private fun <T> mudarContas(ctx: Context, falha: T, f: (List<FonteTv>) -> T): T = synchronized(this) {
         runCatching {
             java.io.RandomAccessFile(File(pasta(ctx), "contas.lock"), "rw").use { r ->
-                r.channel.lock().use { f(fontesOuNull(ctx) ?: return@use falha) }
+                r.channel.lock().use { f(fontesOuNull(ctx) ?: recomecarContas(ctx) ?: return@use falha) }
             }
         }.onFailure { Log.w(TAG, "contas: ${it.javaClass.simpleName}") }.getOrDefault(falha)
     }

@@ -1,7 +1,6 @@
 package br.paulo.tvlauncher
 
 import br.paulo.tvlauncher.backup.BackupCompleto
-import br.paulo.tvlauncher.player.MidiaArmazem
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -40,12 +39,12 @@ class BackupHandoverTest {
             assertTrue("o app novo não tranca de novo: $passo", passo in aplica)
     }
 
-    /** backup-1, rede de segurança: só a tag GCM que não confere (outra instalação) põe o midia.json de lado. */
+    /** backup-1, rede de segurança: um soluço do Keystore nunca põe o midia.json de lado. */
     @Test fun soChaveDeOutraInstalacaoPoeOArquivoDeLado() {
-        assertTrue(MidiaArmazem.chaveDeOutraInstalacao(javax.crypto.AEADBadTagException("tag")))
-        assertFalse(MidiaArmazem.chaveDeOutraInstalacao(java.security.KeyStoreException("soluço")))
-        assertFalse(MidiaArmazem.chaveDeOutraInstalacao(java.security.ProviderException("soluço")))
-        assertFalse(MidiaArmazem.chaveDeOutraInstalacao(org.json.JSONException("estragado")))
+        assertTrue(br.paulo.tvlauncher.StoredFile.neverOpens(javax.crypto.AEADBadTagException("tag")))
+        assertFalse(br.paulo.tvlauncher.StoredFile.neverOpens(java.security.KeyStoreException("soluço")))
+        assertFalse(br.paulo.tvlauncher.StoredFile.neverOpens(java.security.ProviderException("soluço")))
+        assertTrue(br.paulo.tvlauncher.StoredFile.neverOpens(org.json.JSONException("estragado")))
     }
 
     /** backup-2: o retrato do desfazer inclui o servicos.json, que o restaurar regrava. */

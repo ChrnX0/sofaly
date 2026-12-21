@@ -2,7 +2,7 @@ package br.paulo.tvlauncher.player
 
 import android.content.Context
 import android.util.Log
-import br.paulo.tvlauncher.optText
+import br.paulo.tvlauncher.StoredFile
 import org.json.JSONObject
 import java.io.File
 import java.util.UUID
@@ -36,30 +36,23 @@ object MidiaArmazem {
     private fun lerOuFalhar(ctx: Context): List<ContaMidia> {
         val f = arquivo(ctx)
         if (!f.exists()) return emptyList()
-        val o = JSONObject(f.readText())
-        val claro = try { PlayerArmazem.decifrar(o.optText("dados"), o.optText("iv")) }
+        val (dados, iv) = StoredFile.sealed(f.readText())
+        val claro = try { PlayerArmazem.decifrar(dados, iv) }
             catch (e: Exception) { Log.w(TAG, "contas de mídia ilegíveis: ${e.javaClass.simpleName}"); throw e }
         return MidiaContas.deJson(claro)
     }
 
     /**
-     * Para GRAVAR: como [lerOuFalhar], mas um arquivo que a chave DESTE app nunca vai abrir (a tag GCM não confere: veio
-     * de outra instalação, como o midia.json copiado na troca de pacote antes de 03/12/2026) é posto de lado como
+     * Para GRAVAR: como [lerOuFalhar], mas um arquivo que nunca vai abrir (envelope estragado, ou a tag GCM não confere:
+     * veio de outra instalação, como o midia.json copiado na troca de pacote antes de 03/12/2026) é posto de lado como
      * midia.json.ilegivel e a lista recomeça vazia. Sem isto salvar e apagar falhavam para sempre e a pessoa não conseguia
      * cadastrar nem tirar conta nenhuma. Outros erros (soluço do Keystore) continuam lançando: não apagam nada.
      */
     private fun lerParaGravar(ctx: Context): List<ContaMidia> = try { lerOuFalhar(ctx) } catch (e: Exception) {
-        if (!chaveDeOutraInstalacao(e)) throw e
-        val f = arquivo(ctx)
-        val deLado = File(f.parentFile, "midia.json.ilegivel")
-        deLado.delete()
-        if (!f.renameTo(deLado)) throw e
-        Log.w(TAG, "contas de mídia de outra instalação postas de lado (midia.json.ilegivel)")
+        if (!StoredFile.neverOpens(e) || !StoredFile.setAside(arquivo(ctx))) throw e
+        Log.w(TAG, "contas de mídia que nunca vão abrir postas de lado (midia.json.ilegivel)")
         emptyList()
     }
-
-    /** A tag GCM não conferiu: o arquivo foi cifrado por outra chave (outra instalação) e nunca vai abrir aqui. Pura. */
-    fun chaveDeOutraInstalacao(e: Throwable): Boolean = e is javax.crypto.AEADBadTagException
 
     fun conta(ctx: Context, id: String): ContaMidia? = contas(ctx).firstOrNull { it.id == id }
 
