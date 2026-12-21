@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">Geçersiz MAC (ör. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Geçersiz IP (ör. 192.168.1.10)</string>
     <string name="tvr_ips">Telefonların IP\'leri</string>
-    <string name="tvr_acordar">Uyandır</string>
+    <string name="tvr_acordar">Bilgisayarı uyandır</string>
     <string name="tvr_tirar">Kaldır</string>
     <string name="tvr_loja_sobre">Açık kaynak uygulamalar, her projenin resmi GitHub\'ından indirilir. İlk kurulumda TV imzalayanı hatırlar; sonra yalnızca aynı imzayı kabul eder.</string>
 </resources>

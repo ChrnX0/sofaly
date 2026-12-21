@@ -18,7 +18,7 @@
     <string name="tvr_mac_invalido">Invalid MAC (e.g. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Invalid IP (e.g. 192.168.1.10)</string>
     <string name="tvr_ips">Phone IPs</string>
-    <string name="tvr_acordar">Wake</string>
+    <string name="tvr_acordar">Wake the computer</string>
     <string name="tvr_tirar">Remove</string>
     <string name="tvr_loja_sobre">Open-source apps, downloaded from each project\'s official GitHub. On the 1st install the TV remembers who signed it; after that it only accepts the same signature.</string>
 </resources>

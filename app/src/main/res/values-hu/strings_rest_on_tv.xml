@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">Érvénytelen MAC (pl. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Érvénytelen IP (pl. 192.168.1.10)</string>
     <string name="tvr_ips">Telefonok IP-címei</string>
-    <string name="tvr_acordar">Ébresztés</string>
+    <string name="tvr_acordar">Számítógép ébresztése</string>
     <string name="tvr_tirar">Eltávolítás</string>
     <string name="tvr_loja_sobre">Nyílt forráskódú alkalmazások, minden projekt hivatalos GitHubjáról letöltve. Az 1. telepítéskor a TV megjegyzi, ki írta alá; utána csak ugyanazt az aláírást fogadja el.</string>
 </resources>

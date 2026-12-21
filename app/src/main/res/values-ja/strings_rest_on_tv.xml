@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">無効なMAC（例: AA:BB:CC:DD:EE:FF）</string>
     <string name="tvr_ip_invalido">無効なIP（例: 192.168.1.10）</string>
     <string name="tvr_ips">スマホのIP</string>
-    <string name="tvr_acordar">起動</string>
+    <string name="tvr_acordar">パソコンを起動</string>
     <string name="tvr_tirar">削除</string>
     <string name="tvr_loja_sobre">オープンソースのアプリ。各プロジェクトの公式GitHubからダウンロードします。初回インストール時にテレビが署名者を記憶し、以後は同じ署名だけを受け入れます。</string>
 </resources>

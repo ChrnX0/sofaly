@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">MAC tidak valid (mis. AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">IP tidak valid (mis. 192.168.1.10)</string>
     <string name="tvr_ips">IP ponsel</string>
-    <string name="tvr_acordar">Bangunkan</string>
+    <string name="tvr_acordar">Bangunkan komputer</string>
     <string name="tvr_tirar">Hapus</string>
     <string name="tvr_loja_sobre">Aplikasi sumber terbuka, diunduh dari GitHub resmi setiap proyek. Saat pemasangan pertama, TV mengingat siapa yang menandatanganinya; setelah itu hanya menerima tanda tangan yang sama.</string>
 </resources>

@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">MAC ไม่ถูกต้อง (เช่น AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">IP ไม่ถูกต้อง (เช่น 192.168.1.10)</string>
     <string name="tvr_ips">IP ของโทรศัพท์</string>
-    <string name="tvr_acordar">ปลุก</string>
+    <string name="tvr_acordar">ปลุกคอมพิวเตอร์</string>
     <string name="tvr_tirar">ลบ</string>
     <string name="tvr_loja_sobre">แอปโอเพนซอร์ส ดาวน์โหลดจาก GitHub ทางการของแต่ละโปรเจกต์ ในการติดตั้งครั้งแรก ทีวีจะจำว่าใครเป็นผู้ลงนาม หลังจากนั้นจะรับเฉพาะลายเซ็นเดียวกัน</string>
 </resources>

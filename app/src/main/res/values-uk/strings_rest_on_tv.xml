@@ -17,7 +17,7 @@
     <string name="tvr_mac_invalido">Неправильний MAC (напр., AA:BB:CC:DD:EE:FF)</string>
     <string name="tvr_ip_invalido">Неправильний IP (напр., 192.168.1.10)</string>
     <string name="tvr_ips">IP телефонів</string>
-    <string name="tvr_acordar">Розбудити</string>
+    <string name="tvr_acordar">Розбудити комп\'ютер</string>
     <string name="tvr_tirar">Вилучити</string>
     <string name="tvr_loja_sobre">Застосунки з відкритим кодом, завантажені з офіційного GitHub кожного проєкту. Під час 1-го встановлення телевізор запам\'ятовує, хто його підписав; далі приймає лише той самий підпис.</string>
 </resources>
