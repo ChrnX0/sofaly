@@ -1,5 +1,6 @@
 package br.paulo.tvlauncher.settings
 
+import br.paulo.tvlauncher.recreateOnce
 import br.paulo.tvlauncher.resources.R
 import br.paulo.tvlauncher.ConfigLauncherActivity
 import br.paulo.tvlauncher.Estilo
@@ -166,7 +167,7 @@ private fun ConfigLauncherActivity.visualDeOutraTv() {
     textoNaTv(titulo, getString(R.string.tvp_visual_codigo), max = 2000, endereco = true) { codigo ->
         // Como no painel, aplicar é fora da tela; null = o código não vale nada.
         foraDaTela({ VisualCodigoTv.aplicar(app, codigo)?.also { PainelArmazem.registrar(app, REGISTRO_TV, "visual aplicado", it.joinToString(", ")) } }) { feito ->
-            if (feito == null) aviso(getString(R.string.tvp_codigo_invalido)) else recreate()
+            if (feito == null) aviso(getString(R.string.tvp_codigo_invalido)) else recreateOnce()
         }
     }
 }

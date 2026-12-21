@@ -79,7 +79,7 @@
     <string name="tvp_arquivo_apagar">Raderar filen från tv:n. Det går inte att ångra.</string>
     <string name="tvp_apagar_erro">Kunde inte radera</string>
     <string name="tvp_mover_erro">Android tillät inte flytt/namnbyte</string>
-    <string name="tvp_painel">Panel</string>
+    <string name="tvp_painel">Panelen</string>
     <string name="tvp_diario">Tv-dagbok</string>
     <string name="tvp_diario_vazio">Inget i dagboken än.</string>
     <string name="tvp_webhook">Avisera en länk från mig</string>

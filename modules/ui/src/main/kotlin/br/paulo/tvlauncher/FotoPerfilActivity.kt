@@ -66,7 +66,7 @@ class FotoPerfilActivity : Activity() {
 
         // Sem o login Google da casa, configura-se aqui mesmo (21/12/2026; antes só no painel).
         if (!LoginGoogle.configurado(this)) col.addView(Estilo.botao(this, getString(R.string.tvp_google)).apply {
-            setOnClickListener { comPinNaTv { loginGoogleNaTv { recreate() } } }
+            setOnClickListener { comPinNaTv { loginGoogleNaTv { recreateOnce() } } }
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(Estilo.E2) })
         if (!LoginGoogle.configurado(this)) { terminou = true; texto.text = getString(if (drive) R.string.drv_sem_google else R.string.fp_sem_google); return }
         texto.text = getString(R.string.fp_pedindo)
