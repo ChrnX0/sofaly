@@ -2078,3 +2078,14 @@ label.marcar { min-height: 44px; display: inline-flex; align-items: center; gap:
 .pagina-ajustes .mais-opcoes > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--superficie2); color: var(--texto-fraco); font-size: 15px; font-weight: 700; cursor: pointer; }
 .pagina-ajustes .mais-opcoes > summary:hover, .pagina-ajustes .mais-opcoes[open] > summary { color: var(--texto); }
 #cartaoSofyIa input[type=text], #cartaoSofyIa input[type=password], #cartaoSofyIa input[type=number], #cartaoSofyIa input[type=url] { max-width: 560px; }
+
+/* Painel UX v13 (21/12/2026): celular sem rolagem de lado.
+   Porquê: textos sem espaço (códigos do diário da Sofy, endereço da IA) alargavam a página e as chaves do Observador ficavam por cima do texto.
+   Para quê: a tela cabe no celular e cada chave tem seu rótulo inteiro. Como: quebrar em qualquer ponto e empilhar o rosto da Sofy em telas estreitas. */
+.lista-registro .linha-registro, .lista-simples li, code#iaEndereco { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 600px) {
+  .marcar { white-space: normal; }
+  .sofy-linha { flex-direction: column; align-items: stretch; }
+  .sofy-rosto { align-self: center; }
+  .sofy-linha > div { min-width: 0; }
+}
