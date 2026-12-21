@@ -3,7 +3,7 @@ package br.paulo.tvlauncher.screensaver
 import android.content.Context
 import br.paulo.tvlauncher.LembretesTv
 import br.paulo.tvlauncher.TimeText
-import br.paulo.tvlauncher.logarFalha
+import br.paulo.tvlauncher.logFailure
 import br.paulo.tvlauncher.listen.TocandoAgoraTv
 import br.paulo.tvlauncher.alarm.Agenda
 import br.paulo.tvlauncher.alarm.Aniversarios
@@ -33,25 +33,25 @@ object SleepingIsland {
 
     /** [idle] = o descanso de tela (a TV parada): só ele mostra "Sua TV no ano" ([resumo]); player e painel não. */
     fun ler(ctx: Context, agora: Long = System.currentTimeMillis(), comMidia: Boolean = true, idle: Boolean = false): Leitura {
-        val visita = runCatching { ModoVisita.ativo(ctx) }.logarFalha(TAG_ILHA, "visita").getOrDefault(false)
+        val visita = runCatching { ModoVisita.ativo(ctx) }.logFailure(TAG_ILHA, "visita").getOrDefault(false)
         val hm = { ms: Long -> TimeText.clock(ms) }
         // Pelo arquivo: a ilha do rádio e dos vídeos roda no ":player", onde o campo em memória fica 0 (caça r31).
-        val campainhaEm = runCatching { CasaHA.campainhaEm(ctx) }.logarFalha(TAG_ILHA, "campainha").getOrDefault(0L).takeIf { it > 0 }
-        val alarme = runCatching { Despertador.proximo(ctx) }.logarFalha(TAG_ILHA, "despertador").getOrNull()
+        val campainhaEm = runCatching { CasaHA.campainhaEm(ctx) }.logFailure(TAG_ILHA, "campainha").getOrDefault(0L).takeIf { it > 0 }
+        val alarme = runCatching { Despertador.proximo(ctx) }.logFailure(TAG_ILHA, "despertador").getOrNull()
         val lembrete = runCatching {
             LembretesTv.listar(ctx).filter { it.inicio + BarraIlha.LEMBRETE_ATRASO_MS > agora }.minByOrNull { it.inicio }
-        }.logarFalha(TAG_ILHA, "lembrete").getOrNull()
+        }.logFailure(TAG_ILHA, "lembrete").getOrNull()
         val agenda = if (visita) null else runCatching {
             Agenda.eventosDaTv(ctx, agora - BarraIlha.AGENDA_ATRASO_MS, agora + BarraIlha.AGENDA_JANELA_MS)
                 .filter { !it.diaInteiro && it.inicio + BarraIlha.AGENDA_ATRASO_MS > agora }.minByOrNull { it.inicio }
-        }.logarFalha(TAG_ILHA, "agenda").getOrNull()
+        }.logFailure(TAG_ILHA, "agenda").getOrNull()
         // O player é a própria mídia tocando (PlayerIsland): lá não pergunta. A nossa rádio aparece sempre, como antes; a
         // música de outro app aparece com a chave da pílula da HOME (como antes) OU com a opção do descanso ("Tocando
         // agora no descanso", SleepingHome.nowPlaying), que antes só valia no Clássico (caça r29).
         val midia = if (!comMidia) null
-            else runCatching { TocandoAgoraTv.paraDescanso(ctx, exigeChave = !SleepingHome.nowPlaying(ctx)) }.logarFalha(TAG_ILHA, "midia").getOrNull()
+            else runCatching { TocandoAgoraTv.paraDescanso(ctx, exigeChave = !SleepingHome.nowPlaying(ctx)) }.logFailure(TAG_ILHA, "midia").getOrNull()
         // As 3 propostas da ilha útil (03/12/2026), só no descanso e cada uma com a sua chave (ligadas por padrão desde 10/12/2026).
-        fun opcao(k: String) = idle && runCatching { SleepingHome.islandOption(ctx, k) }.logarFalha(TAG_ILHA, "opcao $k").getOrDefault(false)
+        fun opcao(k: String) = idle && runCatching { SleepingHome.islandOption(ctx, k) }.logFailure(TAG_ILHA, "opcao $k").getOrDefault(false)
         val contagem = opcao(SleepingHome.KEY_ISLAND_COUNTDOWN)
         val emMin = { faltaMs: Long, inicio: Long ->
             emQuanto(faltaMs)?.takeIf { contagem }?.let { ctx.getString(R.string.sh_em_min, it) } ?: hm(inicio) }
@@ -60,12 +60,12 @@ object SleepingIsland {
             val topo = br.paulo.tvlauncher.weather.Forecast.topo(ctx)
             val e = f.entrada(topo.temp ?: Math.round(f.temp).toInt(), topo.chovendo)
             climaMudando(e)?.let { fr -> textoClima(ctx, fr) }
-        }.logarFalha(TAG_ILHA, "clima").getOrNull()
+        }.logFailure(TAG_ILHA, "clima").getOrNull()
         val amanhaAgenda = if (visita || !opcao(SleepingHome.KEY_ISLAND_TOMORROW)) null else runCatching {
             val (de, ate) = amanha(agora) ?: return@runCatching null
             Agenda.eventosDaTv(ctx, de, ate).filter { !it.diaInteiro && it.inicio >= de }.minByOrNull { it.inicio }
                 ?.let { "${ctx.getString(R.string.pr_amanha)} · ${it.titulo} · ${hm(it.inicio)}" }
-        }.logarFalha(TAG_ILHA, "amanhaAgenda").getOrNull()
+        }.logFailure(TAG_ILHA, "amanhaAgenda").getOrNull()
         val estado = BarraIlha.Estado(
             campainha = campainhaEm?.let { "${ctx.getString(R.string.casa_campainha)} · ${hm(it)}" },
             campainhaHaMs = campainhaEm?.let { agora - it },
@@ -77,23 +77,23 @@ object SleepingIsland {
             tocando = midia?.tocando == true,
             agenda = agenda?.let { "${it.titulo} · ${emMin(it.inicio - agora, it.inicio)}" },
             agendaFaltaMs = agenda?.let { it.inicio - agora },
-            aniversario = runCatching { Aniversarios.textos(ctx, agora) }.logarFalha(TAG_ILHA, "aniversario").getOrNull()
+            aniversario = runCatching { Aniversarios.textos(ctx, agora) }.logFailure(TAG_ILHA, "aniversario").getOrNull()
                 ?.let { aniversario(ctx.getString(R.string.an_rotulo), it) },
             jogo = runCatching {
                 if (Extras.ligado(ctx, Extras.Chave.CARTAO_PLACAR)) LembretesTv.proximoJogo(ctx, agora) else null
-            }.logarFalha(TAG_ILHA, "jogo").getOrNull()?.let { "${ctx.getString(R.string.cpr_jogo)} · $it" },
+            }.logFailure(TAG_ILHA, "jogo").getOrNull()?.let { "${ctx.getString(R.string.cpr_jogo)} · $it" },
             ceu = runCatching {
                 br.paulo.tvlauncher.weather.NightSkyTv.semEsperar(ctx, agora)
                     ?.takeIf { br.paulo.tvlauncher.weather.NightSky.naIlha(it, agora) }
                     ?.let { br.paulo.tvlauncher.weather.NightSkyTv.textoIlha(ctx, it) }
-            }.logarFalha(TAG_ILHA, "ceu").getOrNull(),
-            sofy = runCatching { br.paulo.tvlauncher.observer.SofyTv.islandLine(ctx)?.text }.logarFalha(TAG_ILHA, "sofy").getOrNull(),
+            }.logFailure(TAG_ILHA, "ceu").getOrNull(),
+            sofy = runCatching { br.paulo.tvlauncher.observer.SofyTv.islandLine(ctx)?.text }.logFailure(TAG_ILHA, "sofy").getOrNull(),
             recado = runCatching {
                 Mural.linhaIlha(Mural.visiveis(ctx), { ctx.getString(R.string.mur_ilha_um, it) },
                     { n, u -> ctx.getString(R.string.mur_ilha_varios, n, u) })
-            }.logarFalha(TAG_ILHA, "recado").getOrNull(),
-            resumo = runCatching { resumo(ctx, agora, idle) }.logarFalha(TAG_ILHA, "resumo").getOrNull(),
-            amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(ctx, agora) }.logarFalha(TAG_ILHA, "amanha").getOrNull(),
+            }.logFailure(TAG_ILHA, "recado").getOrNull(),
+            resumo = runCatching { resumo(ctx, agora, idle) }.logFailure(TAG_ILHA, "resumo").getOrNull(),
+            amanha = runCatching { br.paulo.tvlauncher.weather.TomorrowLine.ler(ctx, agora) }.logFailure(TAG_ILHA, "amanha").getOrNull(),
             clima = clima,
             amanhaAgenda = amanhaAgenda,
         )
@@ -110,10 +110,10 @@ object SleepingIsland {
      * os apps mais vistos, as horas e o canal favorito são da casa, como a agenda.
      */
     fun resumo(ctx: Context, agora: Long = System.currentTimeMillis(), idle: Boolean = false): String? {
-        if (runCatching { ModoVisita.ativo(ctx) }.logarFalha(TAG_ILHA, "visita").getOrDefault(false)) return null
+        if (runCatching { ModoVisita.ativo(ctx) }.logFailure(TAG_ILHA, "visita").getOrDefault(false)) return null
         return BarraIlha.linhaResumo(
-            runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx, agora) }.logarFalha(TAG_ILHA, "retrospectiva").getOrNull()
-                ?: if (idle) runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx, agora) }.logarFalha(TAG_ILHA, "retrospectivaAno").getOrNull() else null)
+            runCatching { br.paulo.tvlauncher.Retrospectiva.cartao(ctx, agora) }.logFailure(TAG_ILHA, "retrospectiva").getOrNull()
+                ?: if (idle) runCatching { br.paulo.tvlauncher.family.RetrospectivaAno.cartao(ctx, agora) }.logFailure(TAG_ILHA, "retrospectivaAno").getOrNull() else null)
     }
 
     /**

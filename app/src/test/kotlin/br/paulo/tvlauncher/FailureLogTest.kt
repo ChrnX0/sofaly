@@ -16,21 +16,21 @@ import org.robolectric.shadows.ShadowLog
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 @ConscryptMode(ConscryptMode.Mode.OFF)
-class FalhaLogTest {
+class FailureLogTest {
     @Before fun limpa() { ShadowLog.clear() }
 
-    @Test fun falhaVaiParaOLogEOResultadoNaoMuda() {
-        val texto: String? = runCatching<String> { error("agenda ilegível") }.logarFalha("TvLauncher.Teste", "agenda").getOrNull()
+    @Test fun failureIsLoggedAndResultKept() {
+        val texto: String? = runCatching<String> { error("agenda ilegível") }.logFailure("TvLauncher.Teste", "agenda").getOrNull()
         assertNull(texto)
-        val padrao = runCatching<Boolean> { error("x") }.logarFalha("TvLauncher.Teste", "visita").getOrDefault(false)
+        val padrao = runCatching<Boolean> { error("x") }.logFailure("TvLauncher.Teste", "visita").getOrDefault(false)
         assertEquals(false, padrao)
         val avisos = ShadowLog.getLogs().filter { it.type == Log.WARN && it.tag == "TvLauncher.Teste" }
         assertEquals(2, avisos.size)
         assertTrue(avisos[0].msg, "agenda" in avisos[0].msg && "agenda ilegível" in avisos[0].msg)
     }
 
-    @Test fun sucessoNaoLogaNada() {
-        assertEquals("ok", runCatching { "ok" }.logarFalha("TvLauncher.Teste", "agenda").getOrNull())
+    @Test fun successLogsNothing() {
+        assertEquals("ok", runCatching { "ok" }.logFailure("TvLauncher.Teste", "agenda").getOrNull())
         assertTrue(ShadowLog.getLogs().none { it.tag == "TvLauncher.Teste" })
     }
 }

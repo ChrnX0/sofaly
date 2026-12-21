@@ -9,7 +9,7 @@ import android.util.Log
  *
  * O `Log.w` fica dentro de um try: em teste JVM puro o Log do Android não está mockado e estoura RuntimeException.
  */
-fun <T> Result<T>.logarFalha(tag: String, nome: String): Result<T> = onFailure {
+fun <T> Result<T>.logFailure(tag: String, nome: String): Result<T> = onFailure {
     try {
         Log.w(tag, "$nome: ${it::class.java.simpleName}: ${it.message}")
     } catch (_: RuntimeException) {

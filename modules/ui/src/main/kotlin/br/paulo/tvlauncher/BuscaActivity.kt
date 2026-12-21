@@ -144,14 +144,14 @@ class BuscaActivity : Activity() {
     private fun carregar() {
         val d = try {
             val parental = PlayerArmazem.parental(this)
-            val todos = runCatching { PlayerCarga.canaisDoCache(this) }.logarFalha(TAG, "canais").getOrDefault(emptyList())
+            val todos = runCatching { PlayerCarga.canaisDoCache(this) }.logFailure(TAG, "canais").getOrDefault(emptyList())
             val ocultas = PlayerFiltro.ocultasEfetivas(todos, PlayerArmazem.gruposEscondidos(this), PlayerArmazem.gruposLiberados(this))
             val canais = todos.filter { PlayerFiltro.podeIrParaHome(it, ocultas, parental) }
             fun <T> semOcultas(l: List<T>, grupo: (T) -> String) = VodFiltro.visiveis(l, PlayerArmazem.gruposOcultos(this, l.map(grupo), parental), grupo)
             // Modo infantil com idade máxima: a mesma regra das telas Filmes e Séries (caça 02/12/2026).
-            val filmes = runCatching { PlayerCarga.filmes(this, soCache = true) }.logarFalha(TAG, "filmes").getOrDefault(emptyList())
+            val filmes = runCatching { PlayerCarga.filmes(this, soCache = true) }.logFailure(TAG, "filmes").getOrDefault(emptyList())
                 .let { l -> IdadesTmdb.filmesVisiveis(this, l) ?: semOcultas(l) { it.grupo } }
-            val series = runCatching { PlayerCarga.series(this, soCache = true) }.logarFalha(TAG, "series").getOrDefault(emptyList())
+            val series = runCatching { PlayerCarga.series(this, soCache = true) }.logFailure(TAG, "series").getOrDefault(emptyList())
                 .let { l -> IdadesTmdb.seriesVisiveis(this, l) ?: semOcultas(l) { it.grupo } }
             val t0 = System.currentTimeMillis()
             val listaApps = apps()
@@ -160,11 +160,11 @@ class BuscaActivity : Activity() {
                 comGoogleTv(this, listaApps.map { it.first }.toSet()),
                 // Ideia 82: ids TMDB do catálogo inteiro (com as ocultas: o que está escondido não vira "fora da sua lista").
                 idsDoCatalogo(false), idsDoCatalogo(true), radiosFavoritas(), topicosAjuda(), temServidorMidia(),
-                runCatching { PedidoIa.appsDaHome(this) }.logarFalha(TAG, "appsDaHome").getOrDefault(emptyMap()),
+                runCatching { PedidoIa.appsDaHome(this) }.logFailure(TAG, "appsDaHome").getOrDefault(emptyMap()),
                 // Modo infantil: o que veio de pasta, servidor ou addon não tem classificação conferida, então não entra.
-                BuscaUnica.indexar(if (parental.infantil) emptyList() else runCatching { BibliotecaIndice.todas(this) }.logarFalha(TAG, "biblioteca").getOrDefault(emptyList())) { it.titulo },
-                runCatching { Idioma.versaoDesejada(IdiomaPlayer.prefs(this).padrao) }.logarFalha(TAG, "idioma").getOrDefault(Idioma.Versao.DUBLADA),
-                runCatching { br.paulo.tvlauncher.listen.Podcasts.assinaturas(this) }.logarFalha(TAG, "podcasts").getOrDefault(emptyList()))
+                BuscaUnica.indexar(if (parental.infantil) emptyList() else runCatching { BibliotecaIndice.todas(this) }.logFailure(TAG, "biblioteca").getOrDefault(emptyList())) { it.titulo },
+                runCatching { Idioma.versaoDesejada(IdiomaPlayer.prefs(this).padrao) }.logFailure(TAG, "idioma").getOrDefault(Idioma.Versao.DUBLADA),
+                runCatching { br.paulo.tvlauncher.listen.Podcasts.assinaturas(this) }.logFailure(TAG, "podcasts").getOrDefault(emptyList()))
                 .also { Log.i(TAG, "índice: ${canais.size} canais, ${filmes.size} filmes, ${series.size} séries, " +
                     "${it.titulos.size} títulos do guia em ${System.currentTimeMillis() - t0} ms") }
         } catch (e: Exception) {
@@ -172,13 +172,13 @@ class BuscaActivity : Activity() {
             val listaApps = apps()
             Dados(emptyList(), emptyList(), emptyList(), emptyList(), BuscaUnica.indexar(listaApps) { it.second }, emptyMap(),
                 comGoogleTv(this, listaApps.map { it.first }.toSet()), ajuda = topicosAjuda(),
-                appsMapa = runCatching { PedidoIa.appsDaHome(this) }.logarFalha(TAG, "appsDaHome").getOrDefault(emptyMap()))
+                appsMapa = runCatching { PedidoIa.appsDaHome(this) }.logFailure(TAG, "appsDaHome").getOrDefault(emptyMap()))
         }
         dados = d
         ui.post { if (!isFinishing) buscarJa() }
     }
 
-    private fun radiosFavoritas(): List<Radios.Radio> = runCatching { Radios.favoritas(this) }.logarFalha(TAG, "radiosFavoritas").getOrDefault(emptyList())
+    private fun radiosFavoritas(): List<Radios.Radio> = runCatching { Radios.favoritas(this) }.logFailure(TAG, "radiosFavoritas").getOrDefault(emptyList())
 
     /** Os assuntos da Ajuda: (índice, "título resumo"), para achar "como pareio o controle" pelo resumo também. */
     private fun topicosAjuda(): List<Pair<Int, String>> = Manual.topicos(BuildConfig.PLAY).mapIndexed { i, id ->
@@ -187,7 +187,7 @@ class BuscaActivity : Activity() {
 
     private fun temServidorMidia(): Boolean = runCatching {
         MidiaArmazem.contas(this).any { it.ehJellyOuEmby || it.tipo == ContaMidia.PLEX }
-    }.logarFalha(TAG, "servidorMidia").getOrDefault(false)
+    }.logFailure(TAG, "servidorMidia").getOrDefault(false)
 
     /** Elevação 3.11: a linha "Fazer", se a frase pede algo. */
     internal fun fazer(d: Dados, termo: String): Item? {
@@ -245,7 +245,7 @@ class BuscaActivity : Activity() {
     private fun idsDoCatalogo(serie: Boolean): Set<Int> = runCatching {
         if (serie) PlayerCarga.series(this, soCache = true).mapNotNullTo(HashSet()) { it.tmdb ?: InfoExternaCache.guardado(this, it.chave)?.tmdb }
         else PlayerCarga.filmes(this, soCache = true).mapNotNullTo(HashSet()) { it.tmdb ?: InfoExternaCache.guardado(this, it.chave)?.tmdb }
-    }.logarFalha(TAG, "idsDoCatalogo").getOrDefault(emptySet())
+    }.logFailure(TAG, "idsDoCatalogo").getOrDefault(emptySet())
 
     /**
      * Ideia 82: o que o TMDB acha com o termo e NÃO está na lista, com onde assistir (assinatura ou grátis). OK abre a

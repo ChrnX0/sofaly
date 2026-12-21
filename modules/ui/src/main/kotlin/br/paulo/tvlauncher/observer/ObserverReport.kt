@@ -1,6 +1,6 @@
 package br.paulo.tvlauncher.observer
 
-import br.paulo.tvlauncher.logarFalha
+import br.paulo.tvlauncher.logFailure
 import android.content.Context
 import br.paulo.tvlauncher.TimeText
 import br.paulo.tvlauncher.player.OnDemand
@@ -21,7 +21,7 @@ fun ObserverTv.reportJson(ctx: Context, logMax: Int = 30): org.json.JSONObject {
     val snap = ObserverStore.blackBox.snapshot()
     val sinais = org.json.JSONObject()
     val (hw, hd) = ObserverStore.hours(agora)
-    val b = runCatching { ObserverStore.baseline(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)) }.logarFalha("TvLauncher.Observer", "base").getOrNull()
+    val b = runCatching { ObserverStore.baseline(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE)) }.logFailure("TvLauncher.Observer", "base").getOrNull()
     for ((s, r) in snap.entries.sortedBy { it.key.ordinal })
         sinais.put(s.name, org.json.JSONObject().put("value", r.value).put("unit", s.unit)
             .put("age_s", (agora - r.at) / 1000).put("in_black_box", ObserverStore.blackBox.series(s).size)
@@ -37,27 +37,27 @@ fun ObserverTv.reportJson(ctx: Context, logMax: Int = 30): org.json.JSONObject {
         .put("quiet_start_hour", runCatching { ObserverStore.quietStart(ctx) }.getOrDefault(ObserverHabit.DEFAULT_HOUR))
         .put("signals", sinais).put("now", agoraJson)
         .put("notes", ObserverCore.toJson(ObserverStore.notes(ctx)))
-        .put("morning", runCatching { morning(ctx).toJson() }.logarFalha("TvLauncher.Observer", "morning").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("packages", runCatching { packages(ctx).toJson() }.logarFalha("TvLauncher.Observer", "packages").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("trials", runCatching { org.json.JSONArray(ObserverTrial.toJson(ObserverTrial.fromJson(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("trials", null)))) }.logarFalha("TvLauncher.Observer", "trials").getOrNull() ?: org.json.JSONArray())
-        .put("checks", runCatching { org.json.JSONObject().apply { checks(ctx).forEach { (c, v) -> put(c.name, v) } } }.logarFalha("TvLauncher.Observer", "checks").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("on_demand", runCatching { org.json.JSONArray(OnDemand.toJson(OnDemandTv.entries(ctx))) }.logarFalha("TvLauncher.Observer", "on_demand").getOrNull() ?: org.json.JSONArray())
-        .put("google_home_trim", runCatching { GoogleHomeTrimTv.json(ctx) }.logarFalha("TvLauncher.Observer", "google_home_trim").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("apps", runCatching { AppProfileTv.report(ctx) }.logarFalha("TvLauncher.Observer", "apps").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("self_check", runCatching { selfCheckJson(ctx) }.logarFalha("TvLauncher.Observer", "self_check").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("house_norms", runCatching { SofyNormsTv.json(ctx) }.logarFalha("TvLauncher.Observer", "house_norms").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("ai_rules", runCatching { SofyRulesTv.json(ctx) }.logarFalha("TvLauncher.Observer", "ai_rules").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("learning", runCatching { SofyLearnTv.json(ctx) }.logarFalha("TvLauncher.Observer", "learning").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("habits", runCatching { SofyHabitsTv.json(ctx) }.logarFalha("TvLauncher.Observer", "habits").getOrNull() ?: org.json.JSONObject.NULL)
-        .put("today", runCatching { SofyAnswersTv.todayJson(ctx) }.logarFalha("TvLauncher.Observer", "today").getOrNull() ?: org.json.JSONArray())
-        .put("repair", runCatching { SofyRepairTv.reportJson(ctx) }.logarFalha("TvLauncher.Observer", "repair").getOrNull() ?: org.json.JSONObject())
-        .put("lessons", runCatching { SofyLessonsTv.json(ctx) }.logarFalha("TvLauncher.Observer", "lessons").getOrNull() ?: org.json.JSONObject())
+        .put("morning", runCatching { morning(ctx).toJson() }.logFailure("TvLauncher.Observer", "morning").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("packages", runCatching { packages(ctx).toJson() }.logFailure("TvLauncher.Observer", "packages").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("trials", runCatching { org.json.JSONArray(ObserverTrial.toJson(ObserverTrial.fromJson(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("trials", null)))) }.logFailure("TvLauncher.Observer", "trials").getOrNull() ?: org.json.JSONArray())
+        .put("checks", runCatching { org.json.JSONObject().apply { checks(ctx).forEach { (c, v) -> put(c.name, v) } } }.logFailure("TvLauncher.Observer", "checks").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("on_demand", runCatching { org.json.JSONArray(OnDemand.toJson(OnDemandTv.entries(ctx))) }.logFailure("TvLauncher.Observer", "on_demand").getOrNull() ?: org.json.JSONArray())
+        .put("google_home_trim", runCatching { GoogleHomeTrimTv.json(ctx) }.logFailure("TvLauncher.Observer", "google_home_trim").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("apps", runCatching { AppProfileTv.report(ctx) }.logFailure("TvLauncher.Observer", "apps").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("self_check", runCatching { selfCheckJson(ctx) }.logFailure("TvLauncher.Observer", "self_check").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("house_norms", runCatching { SofyNormsTv.json(ctx) }.logFailure("TvLauncher.Observer", "house_norms").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("ai_rules", runCatching { SofyRulesTv.json(ctx) }.logFailure("TvLauncher.Observer", "ai_rules").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("learning", runCatching { SofyLearnTv.json(ctx) }.logFailure("TvLauncher.Observer", "learning").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("habits", runCatching { SofyHabitsTv.json(ctx) }.logFailure("TvLauncher.Observer", "habits").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("today", runCatching { SofyAnswersTv.todayJson(ctx) }.logFailure("TvLauncher.Observer", "today").getOrNull() ?: org.json.JSONArray())
+        .put("repair", runCatching { SofyRepairTv.reportJson(ctx) }.logFailure("TvLauncher.Observer", "repair").getOrNull() ?: org.json.JSONObject())
+        .put("lessons", runCatching { SofyLessonsTv.json(ctx) }.logFailure("TvLauncher.Observer", "lessons").getOrNull() ?: org.json.JSONObject())
         .put("version_guard", runCatching { JSONObject(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("version_guard", null)!!) }.getOrNull() ?: org.json.JSONObject.NULL)
-        .put("events", runCatching { SofyBusTv.json(ctx) }.logarFalha("TvLauncher.Observer", "events").getOrNull() ?: org.json.JSONObject.NULL)
+        .put("events", runCatching { SofyBusTv.json(ctx) }.logFailure("TvLauncher.Observer", "events").getOrNull() ?: org.json.JSONObject.NULL)
         .put("last_drop", runCatching { org.json.JSONObject(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("last_drop", null)!!) }.getOrNull() ?: org.json.JSONObject.NULL)
-        .put("controllers", runCatching { ControllerBatteryTv.json() }.logarFalha("TvLauncher.Observer", "controllers").getOrNull() ?: org.json.JSONArray())
+        .put("controllers", runCatching { ControllerBatteryTv.json() }.logFailure("TvLauncher.Observer", "controllers").getOrNull() ?: org.json.JSONArray())
         .put("night_plan", runCatching { org.json.JSONArray(SofyNight.plan(ObserverStore.quietStart(ctx), br.paulo.tvlauncher.backup.BackupNoturno.horarioEscolhido(ctx)).map {
-            org.json.JSONObject().put("task", it.task.name).put("at", TimeText.minuteOfDay24(it.minuteOfDay)).put("learned", it.learned) }) }.logarFalha("TvLauncher.Observer", "night_plan").getOrNull() ?: org.json.JSONArray())
+            org.json.JSONObject().put("task", it.task.name).put("at", TimeText.minuteOfDay24(it.minuteOfDay)).put("learned", it.learned) }) }.logFailure("TvLauncher.Observer", "night_plan").getOrNull() ?: org.json.JSONArray())
         .put("log_total", log.length()).put("log", logNovo)
 }
 
@@ -80,15 +80,15 @@ fun ObserverTv.report(ctx: Context): String = buildString {
         "noite de ${java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.ROOT).format(m.night!!.at)} contra ${m.compared} anteriores; " +
         m.items.joinToString("; ") { "${it.signal.name} ${it.tonight} (normal ${it.usual}) ${it.change}" } +
         "; achados 24 h: ${m.events24h.ifEmpty { null } ?: "nenhum"}")
-    runCatching { packages(ctx) }.logarFalha("TvLauncher.Observer", "pacotes").getOrNull()?.let { inv ->
+    runCatching { packages(ctx) }.logFailure("TvLauncher.Observer", "pacotes").getOrNull()?.let { inv ->
         appendLine("pacotes${if (inv.complete) "" else " (só os visíveis: versão sem QUERY_ALL_PACKAGES)"}: ${inv.total} (${inv.system} de sistema, ${inv.frozen.size} congelados); por risco ${inv.byRisk}; " +
             "sem ficha ${inv.unknown.size}" + inv.unknown.take(20).joinToString("") { "\n  ? ${it.name}${if (it.system) " (sistema)" else ""}" })
     }
     val provas = ObserverTrial.fromJson(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("trials", null))
     appendLine("provas: " + if (provas.isEmpty()) "nenhuma" else provas.joinToString("; ") { "${it.pkg} há ${(agora - it.at) / 60_000} min" })
-    appendLine("conferências: " + runCatching { checks(ctx).entries.joinToString(" ") { "${it.key.name}=${it.value}" } }.logarFalha("TvLauncher.Observer", "conferencias").getOrDefault("?"))
-    appendLine(runCatching { OnDemandTv.report(ctx) }.logarFalha("TvLauncher.Observer", "sob demanda").getOrDefault("sob demanda: ?"))
-    appendLine(runCatching { GoogleHomeTrimTv.report(ctx) }.logarFalha("TvLauncher.Observer", "launcher do Google").getOrDefault("launcher do Google: ?"))
+    appendLine("conferências: " + runCatching { checks(ctx).entries.joinToString(" ") { "${it.key.name}=${it.value}" } }.logFailure("TvLauncher.Observer", "conferencias").getOrDefault("?"))
+    appendLine(runCatching { OnDemandTv.report(ctx) }.logFailure("TvLauncher.Observer", "sob demanda").getOrDefault("sob demanda: ?"))
+    appendLine(runCatching { GoogleHomeTrimTv.report(ctx) }.logFailure("TvLauncher.Observer", "launcher do Google").getOrDefault("launcher do Google: ?"))
     val n = ObserverStore.notes(ctx)
     appendLine("recados na fila: ${n.size}" + n.joinToString("") { "\n  ${it.kind} ${it.severity}${if (it.seen) " (visto)" else ""}" })
     val log = ObserverCore.readLog(ctx.getSharedPreferences(ObserverStore.PREFS, Context.MODE_PRIVATE).getString("log", null), agora)
